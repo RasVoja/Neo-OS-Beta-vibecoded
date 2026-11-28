@@ -89,13 +89,23 @@ pub fn set_layout_sink(port: Option<alloc::sync::Arc<crate::ipc::Port>>) {
 /// virtio keyboard): to the window in focus if there is one, else to the
 /// console.
 pub fn push(b: u8) {
+    push_key(b, 0);
+}
+
+/// Adds one byte typed with `modifiers` held (neo-keys' SHIFT, CTRL, ALT
+/// and NEO bits): a window in focus gets them as the event's second word.
+pub fn push_key(b: u8, modifiers: u64) {
+    KEYS_TYPED.fetch_add(1, Ordering::Relaxed);
     if let Some(port) = FOCUS.lock().as_ref() {
         // A slow window loses keys rather than stopping the keyboard.
-        port.try_send(crate::ipc::Message::new(EVENT_KEY, [b as u64, 0, 0]));
+        port.try_send(crate::ipc::Message::new(EVENT_KEY, [b as u64, modifiers, 0]));
         return;
     }
     push_console(b);
 }
+
+/// Bytes typed on any keyboard (not the serial line), for `USB` and tests.
+pub static KEYS_TYPED: AtomicU64 = AtomicU64::new(0);
 
 /// Adds one byte to the console input, whoever has the focus.
 pub fn push_console(b: u8) {

@@ -38,6 +38,8 @@ const TRB_PORT_CHANGE: u32 = 34;
 const PORT_CHANGES: u32 = 0x7F << 17;
 const TRB_ADDRESS_DEVICE: u32 = 11;
 const TRB_EVALUATE_CONTEXT: u32 = 13;
+const TRB_RESET_ENDPOINT: u32 = 14;
+const TRB_SET_DEQUEUE: u32 = 16;
 const TRB_TRANSFER_DONE: u32 = 32;
 const COMPLETION_SHORT: u32 = 13;
 const IDT: u32 = 1 << 6;
@@ -70,6 +72,8 @@ pub struct Device {
     pub kind: Kind,
     /// The boot interface's interrupt IN endpoint: (address, packet size, interval).
     pub endpoint: Option<(u8, u16, u8)>,
+    /// A mouse read in its own report protocol: where its fields are.
+    pub pointer: Option<crate::hid::Pointer>,
     pub error: Option<&'static str>,
     /// The first three words of its slot context: route and speed, root
     /// port, transaction translator. Configure Endpoint repeats them.
@@ -123,7 +127,17 @@ impl Device {
             self.slot,
             match self.kind {
                 Kind::Keyboard => "keyboard (boot protocol)".into(),
-                Kind::Mouse => "mouse (boot protocol)".into(),
+                Kind::Mouse => match self.pointer {
+                    None => "mouse (boot protocol)".into(),
+                    Some(p) => alloc::format!(
+                        "{} (report protocol{}, {}-bit {}{})",
+                        if p.absolute { "tablet" } else { "mouse" },
+                        p.report_id.map_or(alloc::string::String::new(), |id| alloc::format!(", report ID {}", id)),
+                        p.x.size,
+                        if p.absolute { "positions" } else { "movement" },
+                        if p.wheel.is_some() { ", wheel" } else { "" }
+                    ),
+                },
                 Kind::Hub(0) => "hub (its ports could not be read)".into(),
                 Kind::Hub(n) => alloc::format!("hub, {} ports", n),
                 // Class e0, subclass 01, protocol 01: a Bluetooth adapter. Found and
@@ -192,20 +206,38 @@ fn control(
     } else {
         2
     };
-    ring.push(Trb { param: packet, status: 8, control: TRB_SETUP << 10 | IDT | transfer_type << 16 });
-    if length > 0 {
-        ring.push(Trb { param: data, status: length as u32, control: TRB_DATA << 10 | if into { DIR_IN } else { 0 } });
-    }
+    let first = ring.push(Trb { param: packet, status: 8, control: TRB_SETUP << 10 | IDT | transfer_type << 16 });
+    let data_at = (length > 0).then(|| {
+        ring.push(Trb { param: data, status: length as u32, control: TRB_DATA << 10 | if into { DIR_IN } else { 0 } })
+    });
     // The status stage goes the other way from the data (IN when there is none).
     let status_in = length == 0 || !into;
     let at =
         ring.push(Trb { param: 0, status: 0, control: TRB_STATUS << 10 | IOC | if status_in { DIR_IN } else { 0 } });
     c.doorbell(slot, 1);
+    // A stall is reported on the TRB that stalled, not on the last one.
+    let ours = |p: u64| p == at || p == first || Some(p) == data_at;
     let ev =
-        c.wait_event(|ev| ev.kind() == TRB_TRANSFER_DONE && ev.param == at).ok_or("no answer to a control transfer")?;
+        c.wait_event(|ev| ev.kind() == TRB_TRANSFER_DONE && ours(ev.param)).ok_or("no answer to a control transfer")?;
     match ev.code() {
-        COMPLETION_SUCCESS | COMPLETION_SHORT => Ok(length as usize),
-        _ => Err("control transfer failed"),
+        COMPLETION_SUCCESS | COMPLETION_SHORT if ev.param == at => Ok(length as usize),
+        COMPLETION_SUCCESS | COMPLETION_SHORT => {
+            // A short data stage: the status stage still follows.
+            let _ = c.wait_event(|ev| ev.kind() == TRB_TRANSFER_DONE && ev.param == at);
+            Ok(length as usize)
+        }
+        _ => {
+            // The device said no (a stall): the controller halted endpoint
+            // 0. Reset it and move its ring past the failed transfer, so
+            // the next request works.
+            let _ = c.command(Trb { param: 0, status: 0, control: TRB_RESET_ENDPOINT << 10 | 1 << 16 | slot << 24 });
+            let _ = c.command(Trb {
+                param: ring.enqueue(),
+                status: 0,
+                control: TRB_SET_DEQUEUE << 10 | 1 << 16 | slot << 24,
+            });
+            Err("control transfer failed")
+        }
     }
 }
 
@@ -251,6 +283,7 @@ impl Device {
             product: 0,
             kind: Kind::Other,
             endpoint: None,
+            pointer: None,
             error: None,
             slot_ctx: [0; 3],
             hub: None,
@@ -349,9 +382,16 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     let cfg = unsafe { core::slice::from_raw_parts(buf as *const u8, n) };
     let config_value = cfg[5];
 
-    // Find a HID boot interface and its interrupt IN endpoint.
+    // The HID interfaces (number, subclass, protocol, interrupt IN
+    // endpoint): a boot keyboard or mouse is taken first; a HID interface
+    // without the boot subclass may still be a mouse (its report
+    // descriptor says so, below).
+    let mut hids: [(u8, u8, u8, Option<(u8, u16, u8)>); 4] = [(0, 0, 0, None); 4];
+    let mut n_hids = 0;
+    let mut in_hid = false;
+    // Report descriptor lengths from the HID descriptors, per interface.
+    let mut hid_lens = [0u16; 4];
     let mut i = 0;
-    let mut interface = None;
     // The first interrupt IN endpoint of any interface: a hub's status change.
     let mut any_interrupt_in = None;
     while i + 2 <= cfg.len() && cfg[i] >= 2 {
@@ -364,21 +404,22 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             let _ = write!(d.interfaces, " {:02x}.{:02x}.{:02x}", cfg[i + 5], cfg[i + 6], cfg[i + 7]);
         }
         match kind {
-            4 if len >= 9 && interface.is_none() && cfg[i + 5] == 3 && cfg[i + 6] == 1 => {
-                d.kind = match cfg[i + 7] {
-                    1 => Kind::Keyboard,
-                    2 => Kind::Mouse,
-                    _ => Kind::Other,
-                };
-                interface = Some(cfg[i + 2]);
+            4 if len >= 9 => {
+                // Alternate settings other than 0 are not used.
+                in_hid = cfg[i + 5] == 3 && cfg[i + 3] == 0 && n_hids < hids.len();
+                if in_hid {
+                    hids[n_hids] = (cfg[i + 2], cfg[i + 6], cfg[i + 7], None);
+                    n_hids += 1;
+                }
             }
+            0x21 if len >= 9 && in_hid => hid_lens[n_hids - 1] = u16::from_le_bytes([cfg[i + 7], cfg[i + 8]]),
             5 if len >= 7 => {
                 let address = cfg[i + 2];
                 if address & 0x80 != 0 && cfg[i + 3] & 3 == 3 {
                     let size = u16::from_le_bytes([cfg[i + 4], cfg[i + 5]]) & 0x7FF;
                     let ep = Some((address, size, cfg[i + 6]));
-                    if interface.is_some() && d.endpoint.is_none() {
-                        d.endpoint = ep;
+                    if in_hid && hids[n_hids - 1].3.is_none() {
+                        hids[n_hids - 1].3 = ep;
                     }
                     if any_interrupt_in.is_none() {
                         any_interrupt_in = ep;
@@ -388,6 +429,18 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             _ => {}
         }
         i += len;
+    }
+    let hids = &hids[..n_hids];
+    let boot = hids.iter().find(|h| h.1 == 1 && matches!(h.2, 1 | 2) && h.3.is_some());
+    let interface = boot.or_else(|| hids.iter().find(|h| h.3.is_some())).copied();
+    let hid_len = interface.and_then(|f| hids.iter().position(|h| h.0 == f.0)).map(|k| hid_lens[k]);
+    if let Some((_, sub, proto, ep)) = interface {
+        d.kind = match (sub, proto) {
+            (1, 1) => Kind::Keyboard,
+            (1, 2) => Kind::Mouse,
+            _ => Kind::Other,
+        };
+        d.endpoint = ep;
     }
 
     control(c, &mut ring, slot, (0x00, 9, config_value as u16, 0, 0), buf)?;
@@ -402,9 +455,35 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
         }
         return Ok(());
     }
-    if let (Some(iface), Kind::Keyboard | Kind::Mouse) = (interface, d.kind) {
+    let Some((iface, ..)) = interface else { return Ok(()) };
+    if d.kind != Kind::Keyboard {
+        // A mouse (or a HID device that may be one): its report descriptor
+        // says where its buttons and movement are. If it has X and Y, the
+        // device stays in its own report protocol (wheel, 16-bit movement,
+        // tablets); otherwise a boot mouse is switched to the boot protocol.
+        // The buffer still holds the configuration: clear it, so a short
+        // answer is followed by zeros (which the parser skips).
+        unsafe { (buf as *mut u8).write_bytes(0, 1024) };
+        let want = hid_len.filter(|&l| l > 0).unwrap_or(1024).min(1024);
+        let n = control(c, &mut ring, slot, (0x81, 6, 0x2200, iface as u16, want), buf).unwrap_or(0);
+        let desc = unsafe { core::slice::from_raw_parts(buf as *const u8, n.min(1024)) };
+        d.pointer = crate::hid::parse_pointer(desc);
+        if d.pointer.is_some() {
+            d.kind = Kind::Mouse;
+            // SET_PROTOCOL(report); a device that has only one protocol may
+            // refuse it, which is fine.
+            let _ = control(c, &mut ring, slot, (0x21, 0x0B, 1, iface as u16, 0), buf);
+            let _ = control(c, &mut ring, slot, (0x21, 0x0A, 0, iface as u16, 0), buf);
+            return Ok(());
+        }
+    }
+    if matches!(d.kind, Kind::Keyboard | Kind::Mouse) {
         // SET_PROTOCOL(boot); SET_IDLE(0) so a keyboard reports only changes.
-        control(c, &mut ring, slot, (0x21, 0x0B, 0, iface as u16, 0), buf)?;
+        // A device that stalls either is still read: many are in the boot
+        // layout already.
+        if control(c, &mut ring, slot, (0x21, 0x0B, 0, iface as u16, 0), buf).is_err() {
+            crate::kprintln!("  USB port {}: SET_PROTOCOL(boot) refused; reading it anyway", d.path);
+        }
         if d.kind == Kind::Keyboard {
             let _ = control(c, &mut ring, slot, (0x21, 0x0A, 0, iface as u16, 0), buf);
         }
@@ -608,6 +687,8 @@ const QUEUED: usize = 8;
 /// Keys pressed and mouse reports read, for the boot log and tests.
 pub static KEYS: AtomicU64 = AtomicU64::new(0);
 pub static MOUSE_REPORTS: AtomicU64 = AtomicU64::new(0);
+/// Reports that failed (and were tried again after an endpoint reset).
+pub static REPORT_ERRORS: AtomicU64 = AtomicU64::new(0);
 
 struct Reader {
     /// The controller it is on.
@@ -621,6 +702,8 @@ struct Reader {
     size: u16,
     previous: [u8; 8],
     keys: Keys,
+    /// A mouse in report protocol: its layout (None: the boot layout).
+    pointer: Option<crate::hid::Pointer>,
 }
 
 // The rings belong to the driver; access goes through the lock.
@@ -702,6 +785,7 @@ fn configure(c: &mut Controller, d: &Device, address: u8, size: u16, b_interval:
         size,
         previous: [0; 8],
         keys: Keys::default(),
+        pointer: d.pointer,
     };
     for i in 0..QUEUED as u64 {
         r.queue(buffers + 64 * i);
@@ -718,10 +802,26 @@ impl Reader {
     fn report(&mut self, data: &[u8]) {
         match self.kind {
             Kind::Keyboard if data.len() >= 8 => self.keyboard(data),
-            Kind::Mouse if data.len() >= 3 => {
-                MOUSE_REPORTS.fetch_add(1, Ordering::Relaxed);
-                crate::pointer::moved(data[1] as i8 as i64, data[2] as i8 as i64, (data[0] & 7) as u64);
-            }
+            Kind::Mouse => match &self.pointer {
+                Some(p) => {
+                    let Some(r) = p.decode(data) else { return };
+                    MOUSE_REPORTS.fetch_add(1, Ordering::Relaxed);
+                    if p.absolute {
+                        let range = (p.max.0.max(p.max.1) + 1).max(1) as u64;
+                        crate::pointer::absolute(Some(r.x.max(0) as u64), Some(r.y.max(0) as u64), r.buttons, range);
+                    } else {
+                        crate::pointer::moved(r.x, r.y, r.buttons);
+                    }
+                    if r.wheel != 0 {
+                        crate::pointer::wheel(r.wheel);
+                    }
+                }
+                None if data.len() >= 3 => {
+                    MOUSE_REPORTS.fetch_add(1, Ordering::Relaxed);
+                    crate::pointer::moved(data[1] as i8 as i64, data[2] as i8 as i64, (data[0] & 7) as u64);
+                }
+                None => {}
+            },
             _ => {}
         }
     }
@@ -766,7 +866,7 @@ impl Reader {
             crate::input::set_layout(self.keys.layout.number());
         }
         for &b in &out[..n] {
-            crate::input::push(b);
+            crate::input::push_key(b, self.keys.modifiers());
         }
     }
 }
@@ -857,6 +957,18 @@ fn poll_one(id: usize) {
                 } else {
                     r.report(data);
                 }
+            } else if matches!(ev.code(), 3 | 4 | 6) {
+                // Babble, a transaction error or a stall halted the
+                // endpoint: reset it and try the same transfer again
+                // (otherwise the mouse or keyboard would go quiet for good).
+                REPORT_ERRORS.fetch_add(1, Ordering::Relaxed);
+                let reset = TRB_RESET_ENDPOINT << 10 | dci << 16 | slot << 24;
+                let _ = c.command(Trb { param: 0, status: 0, control: reset });
+                let again = ev.param | (trb.control & 1) as u64;
+                let _ =
+                    c.command(Trb { param: again, status: 0, control: TRB_SET_DEQUEUE << 10 | dci << 16 | slot << 24 });
+                rang.push((slot, dci));
+                continue;
             }
             r.queue(trb.param);
             rang.push((slot, dci));

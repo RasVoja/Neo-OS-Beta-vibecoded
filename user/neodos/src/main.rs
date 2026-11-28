@@ -108,7 +108,8 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
     let mut draft = ([0u8; LINE_MAX], 0);
     // A letter of more than one byte, collected until it is whole.
     let (mut part, mut have) = ([0u8; 4], 0);
-    // Escape sequence: 0 none, 1 after ESC, 2 after ESC [, 3 after ESC [ 3.
+    // Escape sequence: 0 none, 1 after ESC, 2 after ESC [, 3 after ESC [ 3,
+    // 4 after ESC [ and another digit, 5 after ESC O.
     let mut esc = 0;
     loop {
         let b = keys.next()?;
@@ -121,6 +122,12 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
             (2, b'H') => (esc, _) = (0, ed.home()),
             (2, b'F') => (esc, _) = (0, ed.end()),
             (3, b'~') => (esc, _) = (0, ed.delete()),
+            // Insert, Page Up, Page Down (ESC [ 2 ~, 5 ~, 6 ~): not used yet.
+            (2, b'0'..=b'9') => esc = 4,
+            (4, _) => esc = 0,
+            // F1 to F4 (ESC O P to S): not used yet.
+            (1, b'O') => esc = 5,
+            (5, _) => esc = 0,
             (2, b'A') if back < hist.count => {
                 if back == 0 {
                     draft.0[..ed.len].copy_from_slice(&ed.line[..ed.len]);
@@ -147,6 +154,17 @@ fn read_line<'a>(keys: &mut Keyboard, line: &'a mut [u8; LINE_MAX], hist: &mut H
             (_, 0x04) => {
                 println!();
                 return Some("endcli");
+            }
+            // Ctrl+A and Ctrl+E: start and end of the line (as in bash).
+            (_, 0x01) => _ = ed.home(),
+            (_, 0x05) => _ = ed.end(),
+            // Ctrl+X (AmigaDOS) and Ctrl+U: clear the line.
+            (_, 0x18 | 0x15) => _ = ed.replace(b""),
+            // Ctrl+C: the AmigaDOS break; the line is dropped.
+            (_, 0x03) => {
+                ed.end();
+                println!(" ***Break");
+                return Some("");
             }
             (_, 0x08 | 0x7F) => {
                 if ed.left() {

@@ -314,6 +314,9 @@ struct Content {
     owner: u64,
     /// Where its events go, if it asked for them.
     events: Option<neo_rt::Handle>,
+    /// Its program was asked to close it (a click on X); the next click
+    /// closes it without asking.
+    asked: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -1092,6 +1095,8 @@ struct Desk {
     focus: Option<neo_rt::Handle>,
     /// The next window's place in the Bar's list.
     seq: u32,
+    /// Windows whose memory was given back.
+    freed: u64,
 }
 
 impl Desk {
@@ -1175,10 +1180,18 @@ impl Desk {
                         // A program is asked to close its own window; it
                         // answers with WINDOW_CLOSE. One without an event
                         // port cannot be asked, so its window stays.
-                        Some(Content { events: Some(port), .. }) => {
+                        // The second click on X closes it whatever the
+                        // program does (one that hangs, or has no event
+                        // port), as a force quit.
+                        Some(Content { events: Some(port), asked: false, .. }) => {
                             let _ = neo_rt::try_send(port, neo_rt::EVENT_QUIT, 0, 0);
+                            if let Some(Some(Content { asked, .. })) =
+                                self.windows[i].as_mut().map(|w| w.content.as_mut())
+                            {
+                                *asked = true;
+                            }
                         }
-                        Some(_) => {}
+                        Some(_) => return Some(self.close_at(i)),
                     }
                     return dirty.map(|d| union(d, bar_area_at()));
                 }
@@ -1222,14 +1235,26 @@ impl Desk {
     /// A program closes its window; returns the area it leaves.
     fn close(&mut self, owner: u64) -> Option<Rect> {
         let i = self.windows.iter().position(|w| w.is_some_and(|w| w.content.is_some_and(|c| c.owner == owner)))?;
-        let w = self.windows[i]?;
-        if let Some(Content { events: Some(port), .. }) = w.content {
-            if self.focus == Some(port) {
-                self.set_focus(None);
+        Some(self.close_at(i))
+    }
+
+    /// Takes window `i` off the desk for good: keys go back to the
+    /// console, its event port is closed and its pixels are unmapped, so
+    /// the memory goes back to the system (step 123). Returns the area.
+    fn close_at(&mut self, i: usize) -> Rect {
+        let Some(w) = self.windows[i] else { return bar_area_at() };
+        if let Some(c) = w.content {
+            if let Some(port) = c.events {
+                if self.focus == Some(port) {
+                    self.set_focus(None);
+                }
+                let _ = neo_rt::close(port);
             }
-            let _ = neo_rt::close(port);
+            if neo_rt::unmap(c.pixels as *const u8).is_ok() {
+                self.freed += 1;
+            }
         }
-        Some(union(self.remove(i), bar_area_at()))
+        union(self.remove(i), bar_area_at())
     }
 
     /// Minimizes window `i` to its button on the Bar; the keys go back to
@@ -1318,7 +1343,7 @@ impl Desk {
             None => None,
         };
         self.seq += 1;
-        let content = Some(Content { pixels: pixels as *const u32, w, h, owner, events });
+        let content = Some(Content { pixels: pixels as *const u32, w, h, owner, events, asked: false });
         let win = Window { at, title, seq: self.seq, hidden: false, content };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
@@ -1371,6 +1396,7 @@ fn neo_main() -> i64 {
         events: None,
         focus: None,
         seq: 0,
+        freed: 0,
     };
     let mut dog = Dijana::new();
     let mut calc = Calc::new();

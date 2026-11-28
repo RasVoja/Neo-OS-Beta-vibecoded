@@ -118,6 +118,22 @@ impl AddressSpace {
         true
     }
 
+    /// Takes a page of device or shared memory out of the program's space
+    /// (the memory itself belongs to someone else and is not freed here).
+    /// Returns whether it was mapped.
+    pub fn unmap_user_4k(&mut self, virt: u64) -> bool {
+        if self.user_entry(virt).is_none_or(|e| e & DEVICE == 0) {
+            return false;
+        }
+        let mut t = table(self.pml4);
+        for level in (1..=3).rev() {
+            t = table(t[idx(virt, level)] & ADDR_MASK);
+        }
+        t[idx(virt, 0)] = 0;
+        unsafe { asm!("invlpg [{}]", in(reg) virt, options(nostack, preserves_flags)) };
+        true
+    }
+
     fn user_entry(&self, virt: u64) -> Option<u64> {
         let mut t = table(self.pml4);
         for level in (1..=3).rev() {

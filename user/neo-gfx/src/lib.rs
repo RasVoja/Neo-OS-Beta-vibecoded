@@ -164,6 +164,15 @@ impl Canvas {
     }
 }
 
+/// The modifier keys held with the last key the window got
+/// (`neo_keys::SHIFT`, `CTRL`, `ALT`, `NEO` bits).
+static MODIFIERS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Shift, Ctrl, Alt and Neo as they were for the last `Event::Key`.
+pub fn modifiers() -> u64 {
+    MODIFIERS.load(core::sync::atomic::Ordering::Relaxed)
+}
+
 /// What a window's program hears about.
 pub enum Event {
     /// A click at x, y inside the window, with the buttons just pressed.
@@ -214,7 +223,10 @@ impl Window {
                 neo_rt::EVENT_CLICK => {
                     Event::Click { x: (m.a0 >> 16) as i32, y: (m.a0 & 0xFFFF) as i32, buttons: m.a1 }
                 }
-                neo_rt::EVENT_KEY => Event::Key(m.a0 as u8),
+                neo_rt::EVENT_KEY => {
+                    MODIFIERS.store(m.a1, core::sync::atomic::Ordering::Relaxed);
+                    Event::Key(m.a0 as u8)
+                }
                 neo_rt::EVENT_QUIT => Event::Quit,
                 _ => continue,
             }));

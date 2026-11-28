@@ -182,7 +182,7 @@ fn neo_main() -> i64 {
                 let _ = neo_rt::keyboard_layout(TYPING, keys.layout.number());
             }
             for &b in &out[..n] {
-                if neo_rt::type_byte(TYPING, b).is_ok() {
+                if neo_rt::type_key(TYPING, b, keys.modifiers()).is_ok() {
                     typed += 1;
                 }
             }

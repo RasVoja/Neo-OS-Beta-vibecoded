@@ -303,6 +303,16 @@ fn self_test() {
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
+    let hd = hid::self_test();
+    kprintln!(
+        "Self-test: HID report descriptors {}",
+        match hd {
+            Ok(()) => "ok",
+            Err(e) => e,
+        }
+    );
+    let hd = hd.is_ok();
+
     arch::exit_qemu(
         bp && fr
             && pg
@@ -325,6 +335,7 @@ fn self_test() {
             && tm
             && ly
             && ca
+            && hd
             && rg,
     );
 }
@@ -556,6 +567,7 @@ fn click_test() -> (bool, alloc::string::String) {
     let threads = sched::thread_count();
     let free = mem::frame::free_frames();
     let heap = mem::heap::stats().mapped;
+    let unmapped = process::UNMAPPED_PAGES.load(Ordering::Relaxed);
     let Some(screen) = display::start() else {
         return (false, alloc::string::String::from("display service refused"));
     };
@@ -607,6 +619,9 @@ fn click_test() -> (bool, alloc::string::String) {
     // and its button has left the Bar.
     let closed = wait_until(100, || px(721, 470) == px(5, 470) && px(184, bar_y) == 0xE4E8E5);
     ok &= closed;
+    // The display service gave the window's pixels back (step 123).
+    let freed = wait_until(50, || process::UNMAPPED_PAGES.load(Ordering::Relaxed) > unmapped);
+    ok &= freed;
     ok &= input::take(&mut stale) == 0;
     // With the window gone, keys go to the console again.
     ok &= [0x2D, 0xAD].iter().all(|&c| inject_scancode(c));
@@ -642,12 +657,13 @@ fn click_test() -> (bool, alloc::string::String) {
     (
         ok,
         alloc::format!(
-            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, its close box {} it, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
+            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, its close box {} it{}, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
             if turned { "turned" } else { "did NOT turn" },
             if typed { "showed" } else { "did NOT show" },
             if listed { "listed" } else { "did NOT list" },
             if minimized { "minimized" } else { "did NOT minimize" },
             if closed { "closed" } else { "did NOT close" },
+            if freed { " and its memory was given back" } else { " but its memory was NOT given back" },
             result,
             if back { "reach" } else { "do NOT reach" },
             if again { "closed and came back" } else { "did NOT close and come back" },

@@ -106,7 +106,7 @@ expect "6 x 7 = 42 (a longer line, sent in pieces of 16 bytes)"
 expect "Self-test: console service ok (client exit 0"
 expect "Screen: VGA (Bochs display) 800x600 at 0xfd000000"
 expect "Self-test: mouse and pointer ok (3 packets through IRQ 12, pointer at (440, 330) with button 1, arrow drawn, window dragged, 0 frames leaked)"
-expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, its close box closed it, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
+expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
@@ -212,13 +212,16 @@ expect "PCI: [0-9]* functions on 2 buses."
 expect "USB controller at PCI 01:00.0, registers at 0x"
 expect "USB: xHCI 1\.[0-9], [0-9]* ports, 3 with a device plugged in, [0-9]* scratchpad pages; command ring ok; interrupts by MSI-X"
 expect "USB port [0-9]*: 0627:0001, .*, keyboard (boot protocol), reports on endpoint 0x81, 8 bytes"
-expect "USB port [0-9]*: 0627:0001, .*, mouse (boot protocol), reports on endpoint 0x81, 4 bytes"
-expect "USB port [0-9]*: 0627:0001, .*, not a boot keyboard or mouse"
+# Mice and tablets are read in their own report protocol (step 121): the
+# report descriptor says where the buttons, movement and wheel are.
+expect "USB port [0-9]*: 0627:0001, .*, mouse (report protocol, 8-bit movement, wheel), reports on endpoint 0x81, 4 bytes"
+expect "USB port [0-9]*: 0627:0001, .*, tablet (report protocol, 16-bit positions, wheel), reports on endpoint 0x81, 8 bytes"
+expect "Self-test: HID report descriptors ok"
 extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
 extra="-device qemu-xhci -device usb-kbd -device usb-mouse -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 3 'echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -267,7 +270,7 @@ extra=""
 [ "$status" -eq 33 ] || fail "USB hub: exit status $status, expected 33"
 expect "USB port [0-9]*: 0409:55aa, full speed, slot 1, hub, 8 ports"
 expect "USB port [0-9]*\.1: 0627:0001, .*, keyboard (boot protocol)"
-expect "USB port [0-9]*\.3: 0627:0001, .*, mouse (boot protocol)"
+expect "USB port [0-9]*\.3: 0627:0001, .*, mouse (report protocol"
 expect "^Through the hub!"
 # USB lists what is there now, in port order.
 expect "^USB port [0-9]*: 0409:55aa, .*, hub, 8 ports"

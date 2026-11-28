@@ -18,6 +18,8 @@ mod console;
 mod diskfs;
 mod display;
 mod fbcon;
+#[cfg(target_arch = "x86_64")]
+mod hid;
 mod mem;
 #[cfg(target_arch = "x86_64")]
 mod nvme;

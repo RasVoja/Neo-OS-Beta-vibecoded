@@ -165,7 +165,7 @@ impl Device {
                         crate::input::set_layout(self.keys.layout.number());
                     }
                     for &b in &out[..n] {
-                        crate::input::push(b);
+                        crate::input::push_key(b, self.keys.modifiers());
                     }
                 }
                 EV_ABS if ev.code == 0 => (self.abs.0, self.touched) = (Some(ev.value as u64), true),
