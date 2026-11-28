@@ -57,7 +57,7 @@ The step "First boot on real PCs" in [STATUS.md](STATUS.md) is still open, and t
 | --- | --- | --- |
 | 0 | Live USB or CD, writes nothing | works |
 | 1 | **Manual dual boot, no new code.** In Windows shrink a data volume (the owner has a large second volume on the NVMe), make a small FAT32 partition for Neo, copy the `boot/` tree of the ISO there with GRUB, add a firmware boot entry. How to add the entry depends on the firmware; to be tested on the reference machine and written down here | to do |
-| 2 | **Installer program** in Neo: lists disks, offers only free space, asks to type the disk name to confirm, writes the A/B image and GRUB to its own partition, adds the boot entry, offers an undo | blocked: needs NVMe and AHCI drivers and a writable file system |
+| 2 | **Installer program** in Neo: lists disks, offers only free space, asks to type the disk name to confirm, writes the A/B image and GRUB to its own partition, adds the boot entry, offers an undo | planned as the graphical NBPOS Installer, steps 229 to 232 ([INSTALLER.md](INSTALLER.md)); needs a writable file system on NVMe |
 | 3 | Updates through Renewal onto the second half of the A/B image | after the installer |
 
 The Raspberry Pi 5 (and the Pi 4) comes after the PC path.

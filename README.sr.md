@@ -25,6 +25,7 @@ Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sist
 | Piši, pošalji, pričaj: Pero u tri režima, Pismo (pošta) i Razgovor (čet bez naloga), plan sa demoom i videom 0:47 | [strana](docs/WRITE-SEND-TALK.sr.md) · [demo](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) · [video](docs/video/sr/NBPOS-pisi-posalji-pricaj-sr.mp4) | [page](docs/WRITE-SEND-TALK.md) · [demo](docs/html/en/demo/neo-write-send-talk.html) · [video](docs/video/en/NBPOS-write-send-talk-en.mp4) |
 | Zadaci, temperatura i Mapa: plan sa demoom i videom 0:40 | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) |
 | Iz MorphOS-a: sedam malih radosti, plan sa demoom i videom 0:36 | [strana](docs/MORPHOS.sr.md) · [demo](docs/html/sr/demo/neo-morphos.html) · [video](docs/video/sr/NBPOS-iz-morphos-a-sr.mp4) | [page](docs/MORPHOS.md) · [demo](docs/html/en/demo/neo-morphos.html) · [video](docs/video/en/NBPOS-from-morphos-en.mp4) |
+| Instaler, drajveri i jedan kit: plan sa demoom i videom 0:45 | [instaler](docs/INSTALLER.sr.md) · [kit](docs/LOOK-AND-KIT.sr.md) · [demo](docs/html/sr/demo/neo-instaler.html) · [video](docs/video/sr/NBPOS-instaler-kit-sr.mp4) | [installer](docs/INSTALLER.md) · [kit](docs/LOOK-AND-KIT.md) · [demo](docs/html/en/demo/neo-installer.html) · [video](docs/video/en/NBPOS-installer-kit-en.mp4) |
 | Kako će pomoć raditi u sistemu (F1, slike pravog ekrana, bez mreže) | [docs/HELP.sr.md](docs/HELP.sr.md) | [docs/HELP.md](docs/HELP.md) |
 | Pravljenje pokretačke slike i prvo paljenje na PC-ju | [docs/BUILD-ISO.sr.md](docs/BUILD-ISO.sr.md) | [docs/BUILD-ISO.md](docs/BUILD-ISO.md) |
 | Proba na pravom računaru i izveštaj o tome šta se desilo | [docs/REAL-PC-TEST.sr.md](docs/REAL-PC-TEST.sr.md) | [docs/REAL-PC-TEST.md](docs/REAL-PC-TEST.md) |
@@ -137,6 +138,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Iz MorphOS-a**, sedam malih radosti: ISO montiran desnim klikom, traka putanje u Ormaru Pro, meniji na dugmićima prozora, istorija ostave na Traci, Amiga emulacija u prozoru, čarobnjak za Amigu u Arkadi u jednom koraku, i ceo disk kao jedan fajl za rezervne kopije ([docs/MORPHOS.sr.md](docs/MORPHOS.sr.md)).
 
+**Jedan izgled, jedan kit:** svaki Neo program koristi iste kontrole, ikone, obaveštenja i jedan fajl teme, kao što su MUI i MagicWB radili za Amigu ([docs/LOOK-AND-KIT.sr.md](docs/LOOK-AND-KIT.sr.md)). **Sa štapića na disk:** grafički Instaler koji nacrta tvoje diskove, nikad ne dira Windows, ceo plan kaže običnim rečenicama i može da ga vrati, plus pregled hardvera koji nudi prave drajvere sa izvorom i licencom ([docs/INSTALLER.sr.md](docs/INSTALLER.sr.md)). Instalera još nema; ovo je plan.
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |
@@ -154,6 +157,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/DREAMCATCHER.sr.md](docs/DREAMCATCHER.sr.md), [docs/TOGETHER.sr.md](docs/TOGETHER.sr.md), [docs/EVERYDAY-APPS.sr.md](docs/EVERYDAY-APPS.sr.md), [docs/PLAN9.sr.md](docs/PLAN9.sr.md) | Novo 28. novembra 2026: **DreamCatcher** („Svaka ideja ima svoje mesto”: mapa uma, beleške, zadaci), **Kanal** (YouTube bez reklama, FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), Školska klupa, Vreme, Kolekcija, VideoCraft; **Pametno spuštanje**; odeljci o pristupačnosti i generaciji Z u [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.sr.md); omaž **Planu 9** (Neo Razvodnik, `p9fs`, imenski prostori); **Školsko zvono**, omaž ZX Spectrumu |
 | [docs/WRITE-SEND-TALK.sr.md](docs/WRITE-SEND-TALK.sr.md) | Novo 28. novembra 2026: **piši, pošalji, pričaj**. Pero u tri režima (običan tekst, Markdown, HTML) sa izvozom u HTML, PDF i EPUB; **Pismo**, pošta po uzoru na YAM (Amiga) i Iris (MorphOS); **Razgovor**, čet i fajlovi na lokalnoj mreži bez naloga, po uzoru na WookieChat; Školska klupa na školskoj mreži |
 | [docs/TASKS.sr.md](docs/TASKS.sr.md), [docs/MAP.sr.md](docs/MAP.sr.md) | Novo 28. novembra 2026: program koji radi je **zadatak** (Domar, Neo DOS `TASKS`), **temperatura** pored sata na Traci (po uzoru na BeOS Deskbar i RISC OS ikonsku traku), i **Mapa** sa OpenStreetMap mapama bez interneta gde je svaka adresa u svakom programu mesto |
+| [docs/LOOK-AND-KIT.sr.md](docs/LOOK-AND-KIT.sr.md), [docs/INSTALLER.sr.md](docs/INSTALLER.sr.md) | Novo 28. novembra 2026: Neo Kit klase kontrola, ikone, obaveštenja i jedan fajl teme po uzoru na MUI, MagicWB i Enhancer; grafički Instaler sa particijama i ponuda drajvera posle pregleda hardvera |
 | [docs/HANDOFF.sr.md](docs/HANDOFF.sr.md), [docs/SCHEDULED-CODING.sr.md](docs/SCHEDULED-CODING.sr.md) | Kako nastaviti kodiranje, i kodiranje po rasporedu na sopstvenom PC-ju |
 
 ## Na temeljima otvorenog koda

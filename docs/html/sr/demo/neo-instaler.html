@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instaler i jedan kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ec;--panel:#f8f9f6;--fg:#1b2125;--muted:#56616a;--line:#cfd4cd;--accent:#0d6f78;--amber:#c86f00;--good:#2f7d32;--bad:#b3261e;--soft:#e2e6e0;--win:#fbfbf8;--title:#d9ddd6;
+  --font-display:"Chakra Petch","Bahnschrift",system-ui,sans-serif;--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px}
+h1{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);margin:0;line-height:1.05}
+.lead{margin:6px 0 0;color:var(--muted);max-width:82ch}
+.back{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}.back:hover{color:var(--accent)}
+.stripe{display:flex;gap:4px;height:6px;width:120px;margin:6px 0 8px}.stripe i{flex:1;background:var(--accent)}.stripe i:nth-child(2){background:var(--amber)}.stripe i:nth-child(3){background:var(--fg)}
+.tag{display:inline-block;font:600 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--amber);color:var(--amber)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 13px var(--font-body);border:0;background:transparent;color:var(--fg);padding:7px 12px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.btn{font:600 13px var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer;min-height:32px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mon{position:relative;width:100%;min-height:500px;border:10px solid #2b3134;border-radius:14px;background:linear-gradient(160deg,#7a9aa0,#4f6f78);overflow:hidden;padding:14px}
+.win{background:var(--win);color:var(--fg);border:1px solid #1b2125;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
+.tbar{background:var(--title);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:5px 10px;font:600 13px var(--font-display);flex-wrap:wrap}
+.tbar .box{width:12px;height:12px;border:1px solid var(--fg);border-radius:2px}.sp{flex:1}
+.inst{display:grid;grid-template-columns:170px 1fr;min-height:440px}
+.side{border-right:1px solid var(--line);padding:10px;display:grid;align-content:start;gap:4px;font-size:13px}
+.side div{padding:5px 8px;border-radius:6px;color:var(--muted)}.side div.on{background:var(--accent);color:var(--bg);font-weight:600}.side div.dn{color:var(--good)}
+.side img{width:56px;margin:0 auto 6px}
+.pane{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pane h2{font:700 20px var(--font-display);margin:0}
+.opts{display:grid;gap:6px}.opts label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.hw{width:100%;border-collapse:collapse;font-size:13px}.hw td{padding:5px 6px;border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}.ok{background:var(--good)}.amber{background:var(--amber)}.red{background:var(--bad)}
+.disk{display:flex;height:46px;border:1px solid var(--fg);border-radius:6px;overflow:hidden;font:600 11px var(--font-mono);color:#fff}
+.disk div{display:grid;place-items:center;transition:flex-basis .5s;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(255,255,255,.5)}
+.plan{margin:0;padding-left:20px}.plan li{margin:4px 0}
+.prog{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.nav{display:flex;gap:8px;justify-content:flex-end;margin-top:auto}
+.note{font:12px var(--font-mono);color:var(--muted)}
+.kit{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.lv{height:250px;overflow:auto;font-size:13px}.lv table{width:100%;border-collapse:collapse}.lv th{position:sticky;top:0;background:var(--title);text-align:left;padding:4px 8px;font:600 11px var(--font-mono)}.lv td{padding:3px 8px;border-bottom:1px solid var(--soft)}
+.cell{padding:10px}.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.pal i{height:20px;border-radius:3px}
+.ics{display:flex;gap:10px;align-items:end;margin-top:8px}.ics span{background:var(--accent);border-radius:22%;display:block;transition:box-shadow .2s}.ics span:hover,.ics span.glow{box-shadow:0 0 0 3px #ffd25a}
+.toastw{position:absolute;right:20px;top:20px;display:grid;gap:8px;z-index:5}
+.toast{background:var(--panel);color:var(--fg);border:1px solid var(--accent);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:13px;max-width:320px}.toast img{width:28px}
+.cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font:600 15px var(--font-body);padding:6px 14px;border-radius:8px;max-width:90%;text-align:center;pointer-events:none;z-index:9}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.how h2{font:700 20px var(--font-display);margin:0 0 6px}.how li{margin:4px 0}
+@media (max-width:760px){.inst,.kit{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(3,1fr)}.side img{display:none}}
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="neo-demoi.html">← Svi demoi</a> · <a class="back" href="../../en/demo/neo-installer.html">English</a>
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand"><img src="dijana.svg" alt="Dijana"><h1>Instaler, drajveri i jedan kit</h1></div>
+    <p class="lead">Grafički Instaler koji nacrta tvoje diskove, nikad ne dira Windows, plan kaže običnim rečenicama i može da ga vrati; pregled hardvera koji nudi drajvere sa izvorom; i Neo Kit kontrole, ikone i obaveštenja koji su isti u svakom programu. Maketa u pregledaču: ništa se ne upisuje. <span class="tag">plan, još nije kodirano</span></p>
+  </header>
+  <div class="ctl"><div class="seg" role="group" id="tabs"></div><button class="btn pri" id="play" type="button">▶ Pusti obilazak</button></div>
+  <div class="mon">
+    <div id="cap" class="cap" hidden></div>
+    <section class="win" data-p="0"><div class="tbar"><span class="box"></span>NBPOS Instaler</div>
+      <div class="inst"><div class="side" id="side"><img src="dijana.svg" alt=""></div><div class="pane" id="pane"></div></div></section>
+    <section data-p="1" hidden>
+      <div class="toastw" id="toasts"></div>
+      <div class="kit">
+        <div class="win"><div class="tbar"><span class="box"></span><span id="lvT"></span></div><div class="lv" id="lv"><table><thead><tr id="lvh"></tr></thead><tbody id="lvb"></tbody></table></div>
+          <div class="cell"><div class="note" id="progT"></div><div class="prog"><i id="kprog"></i></div></div></div>
+        <div style="display:grid;gap:12px">
+          <div class="win"><div class="tbar"><span class="box"></span><span id="pieT"></span></div><div class="cell" style="display:flex;gap:12px;align-items:center">
+            <svg viewBox="0 0 42 42" width="110" height="110" aria-hidden="true"><circle r="15.9" cx="21" cy="21" fill="transparent" stroke="#3b6fb6" stroke-width="8" stroke-dasharray="32 68" stroke-dashoffset="25"/><circle r="15.9" cx="21" cy="21" fill="transparent" stroke="#6a8fd0" stroke-width="8" stroke-dasharray="52 48" stroke-dashoffset="93"/><circle r="15.9" cx="21" cy="21" fill="transparent" stroke="#0d6f78" stroke-width="8" stroke-dasharray="15 85" stroke-dashoffset="41"/></svg>
+            <div class="note" id="pieL"></div></div></div>
+          <div class="win"><div class="tbar"><span class="box"></span><span id="icT"></span><span class="sp"></span><div class="seg" id="themes"></div></div><div class="cell"><div class="pal" id="pal"></div>
+            <div class="ics" id="ics"></div><div class="note" id="sizes"></div></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="how"><h2>Odakle dolazi svaka ideja</h2><ul id="how"></ul><p class="lead">Koraci kodiranja 222 do 232, oko 21 čovek-mesec. Detalji: LOOK-AND-KIT.sr.md i INSTALLER.sr.md u folderu docs.</p></section>
+</div>
+<script>
+var T={"lang": "sr-Latn", "file": "docs/html/sr/demo/neo-instaler.html", "other": "neo-installer.html", "otherdir": "../../en/demo/", "title": "Instaler i jedan kit", "back": "← Svi demoi", "index": "neo-demoi.html", "othername": "English", "h1": "Instaler, drajveri i jedan kit", "tag": "plan, još nije kodirano", "lead": "Grafički Instaler koji nacrta tvoje diskove, nikad ne dira Windows, plan kaže običnim rečenicama i može da ga vrati; pregled hardvera koji nudi drajvere sa izvorom; i Neo Kit kontrole, ikone i obaveštenja koji su isti u svakom programu. Maketa u pregledaču: ništa se ne upisuje.", "tabs": ["Instaler", "Jedan kit"], "play": "▶ Pusti obilazak", "steps": ["1 Jezik", "2 Ovaj računar", "3 Gde", "4 Plan", "5 Gotovo"], "next": "Dalje", "back2": "Nazad", "doit": "Uradi", "hw": [["Procesor", "AMD Ryzen Threadripper PRO 3945WX", "ok", "radi"], ["Grafika", "Intel Arc B580", "amber", "treba GuC/HuC firmver iz Riznice (Intel licenca za redistribuciju, iz linux-firmware)"], ["Disk", "NVMe 2 TB", "ok", "radi"], ["Mreža", "Intel I225 2.5 GbE", "ok", "radi"], ["Wi-Fi", "Wi-Fi 6E kartica", "amber", "treba firmver (na živom štapiću)"], ["Bluetooth", "na Wi-Fi kartici", "red", "još nije podržano · Prijavi"]], "getdrv": "Preuzmi 2 drajvera (14 MB)", "gotdrv": "2 drajvera instalirana · potpisani · mogu se ukloniti", "lang_opts": ["Srpski (latinica)", "Српски (ћирилица)", "English (UK)", "English (US)"], "where": ["Pored Windows-a", "Ceo disk", "Ručno"], "parts": [["EFI", 1, "#888"], ["Windows (C:)", 32, "#3b6fb6"], ["Podaci", 52, "#6a8fd0"], ["Neo", 15, "#0d6f78"]], "slider": "Neo dobija", "plan": ["Smanji „Podaci” sa 900 GB na 700 GB.", "Napravi „Neo” od 200 GB u oslobođenom prostoru.", "Upiši sistem (A i B) na „Neo”.", "Dodaj stavku za pokretanje „Neo Boing Platinum OS”.", "Windows i njegova EFI particija se ne diraju."], "undo": "Zapis za vraćanje sačuvan: stavka za pokretanje i „Neo” mogu se kasnije ukloniti sa živog štapića.", "done": "Gotovo · ponovo pokreni da krene NBPOS", "kitlv": "ListViewer · 100 000 redova", "cols": ["Ime", "Vrsta", "Veličina"], "notif": "Server za obaveštenja", "ntext": "Razgovor: Marko je poslao sliku", "ntext2": "Obnova: ažuriranje spremno, instalira se pri gašenju", "icons": "Neo ikone · osnovna paleta od 16 boja", "sizes": "24 · 48 · 96 · 192", "theme": "Jedan fajl teme", "themes": ["Platinum", "Grafit", "Prvi sto"], "pie": "Pita grafikon · disk NVMe0", "prog": "Traka napretka · kopiram 1,2 GB · još 40 s", "how_h": "Odakle dolazi svaka ideja", "how": ["<b>Instaler</b>: Enhancer PartitionWizard (AmigaOS 4) i MorphOS instaler za vođen stil; HDToolBox (AmigaOS, 1990); GParted (2004); Ubuntu Ubiquity i Boot Camp Assistant (2006) za klizač pored drugog sistema.", "<b>Ponuda drajvera</b>: Windows Update drajveri (1998), Ubuntu Dodatni drajveri (2008), fwupd i LVFS (2015).", "<b>Jedan kit</b>: MUI (Stefan Štuntz, 1993), MagicWB (Martin Hutenloher, 1993), GlowIcons (1999), Ringhio (AmigaOS 4.1, 2008), Enhancer Software (AmigaOS 4)."], "stepsTxt": "Koraci kodiranja 222 do 232, oko 21 čovek-mesec. Detalji: LOOK-AND-KIT.sr.md i INSTALLER.sr.md u folderu docs."};
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  var secs=[].slice.call(document.querySelectorAll("[data-p]"));
+  T.tabs.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){show(i)};$("tabs").appendChild(b)});
+  function show(i){secs.forEach(function(s,k){s.hidden=k!==i});[].forEach.call($("tabs").children,function(b,k){b.setAttribute("aria-pressed",k===i)})}
+  T.steps.forEach(function(s){var d=document.createElement("div");d.textContent=s;$("side").appendChild(d)});
+  var step=0,neo=15,drv=false;
+  function nav(){return '<div class="nav">'+(step>0&&step<4?'<button class="btn" type="button" id="bk">'+esc(T.back2)+'</button>':'')+(step<3?'<button class="btn pri" type="button" id="nx">'+esc(T.next)+'</button>':step===3?'<button class="btn pri" type="button" id="go">'+esc(T.doit)+'</button>':'')+'</div>'}
+  function diskHtml(){var p=T.parts.map(function(x){return x.slice()});p[2][1]=67-neo;p[3][1]=neo;return '<div class="disk">'+p.map(function(x){return '<div style="flex-basis:'+x[1]+'%;background:'+x[2]+'">'+esc(x[0])+'</div>'}).join("")+'</div>'}
+  function render(){
+    [].forEach.call($("side").querySelectorAll("div"),function(d,k){d.className=k===step?"on":k<step?"dn":""});
+    var h="<h2>"+esc(T.steps[step].slice(2))+"</h2>";
+    if(step===0)h+='<div class="opts">'+T.lang_opts.map(function(o,i){return '<label><input type="radio" name="l"'+(i===0?" checked":"")+'> '+esc(o)+'</label>'}).join("")+'</div>';
+    if(step===1){h+='<table class="hw">'+T.hw.map(function(r){var st=(drv&&r[2]==="amber")?"ok":r[2];return '<tr><td><span class="dot '+st+'"></span></td><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td class="note">'+esc(st==="ok"&&r[2]==="amber"?T.gotdrv:r[3])+'</td></tr>'}).join("")+'</table>';
+      h+=drv?'<div class="note">✓ '+esc(T.gotdrv)+'</div>':'<div><button class="btn" type="button" id="drv">'+esc(T.getdrv)+'</button></div>'}
+    if(step===2){h+='<div class="seg">'+T.where.map(function(w,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+esc(w)+'</button>'}).join("")+'</div>'+diskHtml()+'<label class="note">'+esc(T.slider)+': <b id="gb">'+Math.round(neo*13.33)+' GB</b> <input type="range" id="sl" min="5" max="40" value="'+neo+'"></label>'}
+    if(step===3)h+=diskHtml()+'<ol class="plan">'+T.plan.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ol>';
+    if(step===4)h+='<div class="prog"><i id="ip"></i></div><div class="note" id="dn"></div>';
+    $("pane").innerHTML=h+nav();
+    if($("nx"))$("nx").onclick=function(){step++;render()};if($("bk"))$("bk").onclick=function(){step--;render()};
+    if($("go"))$("go").onclick=function(){step=4;render();var p=0,t=setInterval(function(){p+=10;$("ip").style.width=p+"%";if(p>=100){clearInterval(t);$("dn").innerHTML="✓ "+esc(T.done)+"<br>↺ "+esc(T.undo)}},180)};
+    if($("drv"))$("drv").onclick=function(){drv=true;render()};
+    if($("sl"))$("sl").oninput=function(){neo=+this.value;var d=$("pane").querySelector(".disk");d.outerHTML=diskHtml();$("gb").textContent=Math.round(neo*13.33)+" GB"};
+  }
+  render();
+  // kit
+  $("lvT").textContent=T.kitlv;T.cols.forEach(function(c){$("lvh").appendChild(Object.assign(document.createElement("th"),{textContent:c}))});
+  var kinds=["JPEG","PDF","Markdown","MP3","Folder"],rows=0;
+  function more(n){var f=document.createDocumentFragment();for(var i=0;i<n&&rows<100000;i++,rows++){var tr=document.createElement("tr");tr.innerHTML="<td>file-"+String(rows+1).padStart(6,"0")+"</td><td>"+kinds[rows%5]+"</td><td>"+((rows*37)%900+12)+" KB</td>";f.appendChild(tr)}$("lvb").appendChild(f)}
+  more(200);$("lv").onscroll=function(){if(this.scrollTop+this.clientHeight>this.scrollHeight-200)more(200)};
+  $("progT").textContent=T.prog;$("pieT").textContent=T.pie;$("pieL").innerHTML=T.parts.slice(1).map(function(p){return '<span style="color:'+p[2]+'">■</span> '+esc(p[0])}).join("<br>");
+  $("icT").textContent=T.icons;$("sizes").textContent=T.sizes;
+  ["#000","#fff","#7b7b7b","#b9b9b9","#0d6f78","#4fb7bf","#c86f00","#f2a33a","#b3261e","#f2786d","#2f7d32","#6cc070","#3b6fb6","#6a8fd0","#8a5a2b","#e8d3a0"].forEach(function(c){$("pal").appendChild(Object.assign(document.createElement("i"),{style:"background:"+c}))});
+  [24,48,96,192].forEach(function(s){var e=document.createElement("span");var v=Math.min(s,96)*0.7;e.style.width=v+"px";e.style.height=v+"px";$("ics").appendChild(e)});
+  var themeCols=[["#0d6f78","#d9ddd6"],["#4fb7bf","#2c3438"],["#c86f00","#e8d3a0"]];
+  T.themes.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",i===0);b.onclick=function(){setTheme(i)};$("themes").appendChild(b)});
+  function setTheme(i){document.documentElement.style.setProperty("--accent",themeCols[i][0]);document.documentElement.style.setProperty("--title",themeCols[i][1]);[].forEach.call($("themes").children,function(b,k){b.setAttribute("aria-pressed",k===i)})}
+  function toast(t){var d=document.createElement("div");d.className="toast";d.innerHTML='<img src="dijana.svg" alt=""><span>'+esc(t)+'</span>';$("toasts").appendChild(d);setTimeout(function(){d.remove()},3200)}
+  T.how.forEach(function(h){var li=document.createElement("li");li.innerHTML=h;$("how").appendChild(li)});
+  function cap(t){$("cap").hidden=!t;$("cap").textContent=t||""}
+  var tour=[
+    [0,function(){show(0);step=0;drv=false;neo=15;render();cap(T.steps[0])}],
+    [1800,function(){step=1;render();cap(T.steps[1])}],
+    [2600,function(){$("drv").onclick();cap(T.getdrv)}],
+    [2400,function(){step=2;render();cap(T.where[0])}],
+    [1800,function(){var t=0,iv=setInterval(function(){neo=Math.min(neo+1,22);var d=$("pane").querySelector(".disk");if(d)d.outerHTML=diskHtml();var g=$("gb");if(g)g.textContent=Math.round(neo*13.33)+" GB";if(++t>7)clearInterval(iv)},150);cap(T.slider)}],
+    [2400,function(){step=3;render();cap(T.steps[3])}],
+    [3400,function(){$("go").onclick();cap(T.doit)}],
+    [3600,function(){cap(T.undo)}],
+    [3000,function(){show(1);cap(T.kitlv)}],
+    [1200,function(){var lv=$("lv"),y=0,iv=setInterval(function(){y+=220;lv.scrollTop=y;if(y>6000)clearInterval(iv)},60)}],
+    [2400,function(){$("kprog").style.width="60%";cap(T.prog)}],
+    [1800,function(){toast(T.ntext);cap(T.notif)}],
+    [1400,function(){toast(T.ntext2)}],
+    [1800,function(){[].forEach.call($("ics").children,function(e){e.classList.add("glow")});cap(T.icons)}],
+    [2000,function(){[].forEach.call($("ics").children,function(e){e.classList.remove("glow")});setTheme(1);cap(T.theme+": "+T.themes[1])}],
+    [1600,function(){setTheme(2);cap(T.theme+": "+T.themes[2])}],
+    [1600,function(){setTheme(0);cap("")}]
+  ];
+  function play(){var t=0;tour.forEach(function(s){t+=s[0];setTimeout(s[1],t)})}
+  $("play").onclick=play;window.neoTour=play;show(0);
+})();
+</script>

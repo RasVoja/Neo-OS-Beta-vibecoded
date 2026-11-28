@@ -50,6 +50,7 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Pero zajedno | jedan dokument koji piše više ljudi na lokalnoj mreži | Pero sa CRDT slojem; Collabora Online za pune kancelarijske dokumente |
 | Domar | monitor sistema: zadaci, procesor, memorija, temperatura (vidi [TASKS.sr.md](TASKS.sr.md)) | Neo sopstveni, ideje iz Haiku Process Controller-a i Windows Task Manager-a |
 | Mapa | mape bez interneta, rute, svaka adresa je mesto (vidi [MAP.sr.md](MAP.sr.md)) | mašina Organic Maps-a, podaci OpenStreetMap-a, libpostal |
+| Instaler | stavlja NBPOS na disk, sa particijama, planom rečima i vraćanjem (vidi [INSTALLER.sr.md](INSTALLER.sr.md)) | Neo sopstveni; GPT i smanjivanje NTFS-a preko Linux kutije (ntfsresize) |
 | Neo Razvodnik | šalje fajl, URL ili adresu pravom programu | plumber iz Plana 9 (vidi [PLAN9.sr.md](PLAN9.sr.md)) |
 | Školsko zvono | školska avantura | Originalno, omaž igri *Skool Daze* (ZX Spectrum) |
 | Spectrum kutija | emulator ZX Spectruma u Arkadi | Fuse |

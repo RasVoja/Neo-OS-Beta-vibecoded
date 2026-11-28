@@ -25,6 +25,7 @@ Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one syst
 | Write, send, talk: Quill in three modes, Letter (mail) and Talk (chat with no account), plan with demo and 0:47 video | [page](docs/WRITE-SEND-TALK.md) · [demo](docs/html/en/demo/neo-write-send-talk.html) · [video](docs/video/en/NBPOS-write-send-talk-en.mp4) | [strana](docs/WRITE-SEND-TALK.sr.md) · [demo](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) · [video](docs/video/sr/NBPOS-pisi-posalji-pricaj-sr.mp4) |
 | Tasks, temperature and Map: plan with demo and 0:40 video | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) |
 | From MorphOS: seven small joys, plan with demo and 0:36 video | [page](docs/MORPHOS.md) · [demo](docs/html/en/demo/neo-morphos.html) · [video](docs/video/en/NBPOS-from-morphos-en.mp4) | [strana](docs/MORPHOS.sr.md) · [demo](docs/html/sr/demo/neo-morphos.html) · [video](docs/video/sr/NBPOS-iz-morphos-a-sr.mp4) |
+| Installer, drivers and one kit: plan with demo and 0:45 video | [installer](docs/INSTALLER.md) · [kit](docs/LOOK-AND-KIT.md) · [demo](docs/html/en/demo/neo-installer.html) · [video](docs/video/en/NBPOS-installer-kit-en.mp4) | [instaler](docs/INSTALLER.sr.md) · [kit](docs/LOOK-AND-KIT.sr.md) · [demo](docs/html/sr/demo/neo-instaler.html) · [video](docs/video/sr/NBPOS-instaler-kit-sr.mp4) |
 | How help will work inside the system (F1, pictures of the real screen, offline) | [docs/HELP.md](docs/HELP.md) | [docs/HELP.sr.md](docs/HELP.sr.md) |
 | Building the bootable image and the first boot on a PC | [docs/BUILD-ISO.md](docs/BUILD-ISO.md) | [docs/BUILD-ISO.sr.md](docs/BUILD-ISO.sr.md) |
 | Trying it on a real PC and reporting what happened | [docs/REAL-PC-TEST.md](docs/REAL-PC-TEST.md) | [docs/REAL-PC-TEST.sr.md](docs/REAL-PC-TEST.sr.md) |
@@ -137,6 +138,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **From MorphOS**, seven small joys: mount an ISO by right-click, a breadcrumb bar in Cabinet Pro, menus on the window gadgets, a clipboard history on the Bar, Amiga emulation in a window, a one-step Amiga wizard in Arcade, and a whole disk as one file for backups ([docs/MORPHOS.md](docs/MORPHOS.md)).
 
+**One look, one kit:** every Neo program uses the same gadgets, icons, notifications and one theme file, as MUI and MagicWB did for the Amiga ([docs/LOOK-AND-KIT.md](docs/LOOK-AND-KIT.md)). **From the stick to the disk:** a graphical Installer that draws your disks, never touches Windows, tells you its whole plan in plain sentences and can undo it, plus a hardware check that offers the right drivers with their source and licence ([docs/INSTALLER.md](docs/INSTALLER.md)). There is no installer yet; this is the plan.
+
 ## Plans and feature lists
 
 | Page | What it covers |
@@ -154,6 +157,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/DREAMCATCHER.md](docs/DREAMCATCHER.md), [docs/TOGETHER.md](docs/TOGETHER.md), [docs/EVERYDAY-APPS.md](docs/EVERYDAY-APPS.md), [docs/PLAN9.md](docs/PLAN9.md) | New on 28 November 2026: **DreamCatcher** ("Every idea has its place": mind map, notes, tasks), **Channel** (YouTube without adverts, FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), SchoolDesk, Weather, Collection, VideoCraft; **Smart Drop**; accessibility and Gen Z sections in [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.md); homage to **Plan 9** (Neo Plumber, `p9fs`, namespaces); **School Bell**, a homage to the ZX Spectrum |
 | [docs/WRITE-SEND-TALK.md](docs/WRITE-SEND-TALK.md) | New on 28 November 2026: **write, send, talk**. Quill in three modes (plain text, Markdown, HTML) with export to HTML, PDF and EPUB; **Letter**, mail after YAM (Amiga) and Iris (MorphOS); **Talk**, chat and files on the local network with no account, after WookieChat; SchoolDesk on the school network |
 | [docs/TASKS.md](docs/TASKS.md), [docs/MAP.md](docs/MAP.md) | New on 28 November 2026: a running program is a **task** (Caretaker, Neo DOS `TASKS`), **temperature** next to the clock on the Bar (after the BeOS Deskbar and the RISC OS iconbar), and **Map** with offline OpenStreetMap maps where every address in every program is a place |
+| [docs/LOOK-AND-KIT.md](docs/LOOK-AND-KIT.md), [docs/INSTALLER.md](docs/INSTALLER.md) | New on 28 November 2026: Neo Kit gadget classes, icons, notifications and one theme file after MUI, MagicWB and Enhancer; the graphical Installer with partitions, and driver offers after a hardware check |
 | [docs/HANDOFF.md](docs/HANDOFF.md), [docs/SCHEDULED-CODING.md](docs/SCHEDULED-CODING.md) | How to continue coding, and coding on a schedule on your own PC |
 
 ## Built on open source

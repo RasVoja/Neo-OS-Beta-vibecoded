@@ -133,6 +133,16 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Clips [lite]** (clipboard history, earlier *Zbirka*): the last 50 copied items on the Bar, Neo + Shift + V, pinning, never passwords.
 - Coding steps 215 to 221, about 9 person-months.
 
+**One look, one kit** (added 28 November 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **System gadget classes [lite]:** ListViewer (100 000+ rows), Tabs, ToolBar, ProgressBar, PieChart in Neo Kit, the same in every program. Inspired by: MUI (Stefan Stuntz, Amiga, 1993), Enhancer Software (AmigaOS 4).
+- **SSH server as a folder [lite]** (`sftp://`, `SSH:`), **thumbnails as icons [lite]** through Datatypes, **one notification server [lite]** (after Ringhio, AmigaOS 4.1, 2008), **Neo icons [lite]** with one 16-colour core palette and four sizes (after MagicWB, Martin Huttenloher, 1993, and GlowIcons, 1999), **iconify to the desk [lite]** (AmigaOS 4, MorphOS), **one theme file [lite]** for every program (after MUI preferences).
+- Coding steps 222 to 228, about 11 person-months.
+
+**Installer and drivers** (added 28 November 2026; details in [INSTALLER.md](INSTALLER.md))
+- **NBPOS Installer [lite]:** five screens; a picture of every disk with named partitions; *Beside Windows* with a slider, *Whole disk* after typing its name, or *By hand* with the partition editor; the whole plan in plain sentences before anything is written; an undo record; never the Windows system or EFI partition. Inspired by: Enhancer PartitionWizard (AmigaOS 4), the MorphOS installer, HDToolBox (1990), GParted (2004), Ubuntu Ubiquity and Boot Camp (2006).
+- **Hardware check and driver offers [lite]:** every PCI, USB and ACPI device marked works, needs a driver from Treasury, or not supported yet; signed drivers and firmware offered with their source and licence; device firmware through fwupd and LVFS; common firmware on the live stick. Inspired by: Windows Update drivers (1998), Ubuntu Additional Drivers (2008), fwupd and LVFS (2015).
+- Coding steps 229 to 232, about 10 person-months.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.
@@ -218,10 +228,11 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 17. One document in three modes (plain text, Markdown, HTML), straight into mail (Quill and Letter)
 18. Talk: chat and files on the local network with no account
 19. Every address is a place: click an address in any program to open it in Map, offline
+20. An installer that shows its whole plan in plain sentences and can undo what it added
 
 ## Plan pages
 
-[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md)
+[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md)
 
 ## Concept hardware (separate, not needed)
 

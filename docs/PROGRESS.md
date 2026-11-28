@@ -1710,6 +1710,15 @@ where the boot stopped, so:
    clipboard history on the Bar; 219 emulation in a window; 220 the
    Arcade Amiga wizard; 221 a disk as a file in `DEVS:Disks/`. See
    [MORPHOS.md](MORPHOS.md).
+14. One look, one kit (planned 28 November 2026), steps 222 to 228:
+   Neo Kit ListViewer and Tabs, ToolBar, ProgressBar and charts, one
+   theme file, Neo icons, thumbnails as icons, one notification
+   server, iconify to the desk and `SSH:` as a disk. Inspired by MUI,
+   MagicWB and Enhancer. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md).
+15. Installer and drivers (planned 28 November 2026), steps 229 to
+   232: hardware check, partition engine, the Installer with its plan
+   and undo record, driver and firmware offers from Treasury and
+   fwupd. See [INSTALLER.md](INSTALLER.md).
 
 ## Reset keys and console print lock
 

@@ -133,6 +133,16 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Isečci [lite]** (istorija ostave, ranije *Zbirka*): poslednjih 50 kopiranih stavki na Traci, Neo + Shift + V, kačenje, nikad lozinke.
 - Koraci kodiranja 215 do 221, oko 9 čovek-meseci.
 
+**Jedan izgled, jedan kit** (dodato 28. novembra 2026; detalji i zasluge u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
+- **Sistemske klase kontrola [lite]:** ListViewer (100 000+ redova), Kartice, Traka alata, Traka napretka, Pita grafikon u Neo Kit-u, iste u svakom programu. Inspirisano sa: MUI (Stefan Štuntz, Amiga, 1993), Enhancer Software (AmigaOS 4).
+- **SSH server kao folder [lite]** (`sftp://`, `SSH:`), **sličice kao ikone [lite]** preko Datatypes, **jedan server za obaveštenja [lite]** (po uzoru na Ringhio, AmigaOS 4.1, 2008), **Neo ikone [lite]** sa jednom osnovnom paletom od 16 boja i četiri veličine (po uzoru na MagicWB, Martin Hutenloher, 1993, i GlowIcons, 1999), **ikonifikuj na sto [lite]** (AmigaOS 4, MorphOS), **jedan fajl teme [lite]** za svaki program (po uzoru na MUI podešavanja).
+- Koraci kodiranja 222 do 228, oko 11 čovek-meseci.
+
+**Instaler i drajveri** (dodato 28. novembra 2026; detalji u [INSTALLER.sr.md](INSTALLER.sr.md))
+- **NBPOS Instaler [lite]:** pet ekrana; slika svakog diska sa particijama i imenima; *Pored Windows-a* sa klizačem, *Ceo disk* pošto otkucaš njegovo ime, ili *Ručno* sa uređivačem particija; ceo plan običnim rečenicama pre nego što se išta upiše; zapis za vraćanje; nikad sistemska Windows ni EFI particija. Inspirisano sa: Enhancer PartitionWizard (AmigaOS 4), MorphOS instaler, HDToolBox (1990), GParted (2004), Ubuntu Ubiquity i Boot Camp (2006).
+- **Pregled hardvera i ponuda drajvera [lite]:** svaki PCI, USB i ACPI uređaj označen kao radi, treba drajver iz Riznice ili još nije podržan; potpisani drajveri i firmver nude se sa izvorom i licencom; firmver uređaja preko fwupd i LVFS; najčešći firmver na živom štapiću. Inspirisano sa: Windows Update drajveri (1998), Ubuntu Dodatni drajveri (2008), fwupd i LVFS (2015).
+- Koraci kodiranja 229 do 232, oko 10 čovek-meseci.
+
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
 - **`p9fs`:** interni mrežni prenos fajlova govori 9P2000 (9P2000.L za Linux kutiju): deljeni folderi između NBPOS računara, Linux kutije i virtuelnih mašina, a Zadruga radi kao komanda `cpu` iz Plana 9.
@@ -218,10 +228,11 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 17. Jedan dokument u tri režima (običan tekst, Markdown, HTML), pravo u mejl (Pero i Pismo)
 18. Razgovor: čet i fajlovi na lokalnoj mreži bez naloga
 19. Svaka adresa je mesto: klik na adresu u bilo kom programu je otvara u Mapi, bez interneta
+20. Instaler koji ceo plan pokaže običnim rečenicama i može da vrati ono što je dodao
 
 ## Strane plana
 
-[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md)
+[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md)
 
 ## Konceptni hardver (odvojeno, nije potreban)
 
