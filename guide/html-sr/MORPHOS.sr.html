@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MorphOS: ideje vredne preuzimanja</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="morphos-ideje-vredne-preuzimanja">MorphOS: ideje vredne
+preuzimanja</h1>
+<p><a href="../html-en/MORPHOS.html">English</a> · <strong>Srpski</strong> · Plan,
+28. novembar 2026.</p>
+<p><strong>MorphOS</strong> (prva javna izdanja od 2000, redovna izdanja
+od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu
+koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna
+površina <em>Ambient</em>, MUI programi, brzo pokretanje i miran,
+dosledan izgled. NBPOS već mnogo uzima od Amige (<a
+href="AMIGA.sr.html">AMIGA.sr.md</a>); ova strana navodi sedam
+svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je
+<strong>[lite]</strong>: samo softver, na običnim x86_64 i ARM
+računarima, Neo hardver nije potreban.</p>
+<p>Zasluge navodimo što poštenije možemo. Gde detalj iz MorphOS
+originala još treba proveriti na pravoj MorphOS mašini, red to i kaže;
+ispravke su dobrodošle kao issue.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Funkcija u NBPOS-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td><strong>ISO montiran desnim klikom</strong></td>
+<td>Desni klik na <code>.iso</code> (ili <code>.img</code>,
+<code>.dmg</code>, <code>.adf</code>, <code>.hdf</code>) u Ormaru Pro ›
+<em>Montiraj</em>: pojavi se kao ikona diska sa imenom na stolu i u Neo
+DOS-u (<code>CD0:</code>), podrazumevano samo za čitanje;
+<em>Izbaci</em> ga demontira. Datatypes prepoznaju sliku po sadržaju, pa
+radi i fajl sa pogrešnim nastavkom. Bez terminala i bez lozinke</td>
+<td>Montiranje slika diska iz Ambient-a u MorphOS-u (2002+)</td>
+<td>Windows 8 dvoklik na ISO (2012), macOS DiskImageMounter (2001),
+GNOME Disk Image Mounter</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td><strong>Arkada: čarobnjak za Amigu</strong></td>
+<td>Jedno vođeno podešavanje Amiga emulacije u Arkadi: nađi ili kupi
+legalne Kickstart ROM-ove (ili koristi besplatni AROS ROM), podesi
+Workbench 3.1 ili 3.2 sa svojih diskova, izaberi model (A500, A1200,
+A4000), dodaj WHDLoad igre iz foldera i sve sačuvaj kao jednu kutiju u
+Arkadi. Ništa zaštićeno autorskim pravom ne dolazi uz NBPOS</td>
+<td>MorphOS paketi zajednice kao Chrysalis koji podešavaju emulaciju
+odjednom (detalj treba proveriti); Amiga Forever (Cloanto, Windows,
+1997)</td>
+<td>čarobnjaci za podešavanje u WinUAE i FS-UAE</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td><strong>Meniji na dugmićima prozora</strong></td>
+<td>Desni klik na dugme za zatvaranje, uvećanje ili spuštanje prozora
+otvara mali meni: <em>Spusti sve ostale</em>, <em>Pošalji pozadi</em>,
+<em>Preko celog ekrana</em>, <em>Premesti na › Monitor 2</em>, <em>Uvek
+na vrhu</em>, <em>Smotaj u naslovnu traku</em>. Dugi pritisak radi isto
+na ekranu osetljivom na dodir</td>
+<td>Dugmići prozora u MorphOS Ambient-u (kako ih opisuju korisnici
+MorphOS-a; detalj treba proveriti)</td>
+<td>Windows sistemski meni na naslovnoj traci (1985), klasični Mac
+WindowShade (Mac OS 8, 1997)</td>
+</tr>
+<tr class="even">
+<td>M4</td>
+<td><strong>Disk kao fajl</strong></td>
+<td>Ormar Pro prikazuje svaki disk i particiju kao fajl u
+<code>DEVS:Diskovi/</code> (<code>NVMe0.raw</code>,
+<code>USB1-part2.raw</code>); kopiraš ga i dobiješ punu rezervnu kopiju,
+kopiraš sliku na njega i vratiš je. Uvek iza Brave i izričite potvrde
+<em>Upiši na disk</em> koja kaže ime, veličinu i model diska; sistemski
+disk je ovde samo za čitanje</td>
+<td>Direktan pristup uređaju u MorphOS-u (detalj treba proveriti); Unix
+fajlovi uređaja i <code>dd</code> (sedamdesete)</td>
+<td>Linux <code>/dev/sdX</code>, macOS <code>/dev/diskN</code>,
+Raspberry Pi Imager</td>
+</tr>
+<tr class="odd">
+<td>M5</td>
+<td><strong>Traka putanje (breadcrumb) u Ormaru Pro</strong></td>
+<td>Iznad fajlova putanja kao dugmad (<code>DH1:</code> ›
+<code>Posao</code> › <code>Škola</code> › <code>2026</code>); klik na
+jedno vraća nazad, spuštanje fajla na njega ga premešta tamo, desni klik
+pokazuje susedne foldere</td>
+<td>Traka za kretanje po fiokama u MorphOS Ambient-u (MorphOS je ima;
+AmigaOS 4.1 bez Directory Opus-a nema)</td>
+<td>Windows Vista Explorer (2007), GNOME Files, macOS Finder traka
+putanje</td>
+</tr>
+<tr class="even">
+<td>M6</td>
+<td><strong>Emulacija u prozoru</strong></td>
+<td>Svaki emulator u Arkadi može da radi u običnom prozoru na stolu,
+uvećan sa oštrim pikselima, pored drugih programa, a ne samo preko celog
+ekrana; Neo + Enter menja. Uz povlačenje ekrana (<a
+href="AMIGA.sr.html">AMIGA.sr.md</a>, A10) Amiga preko celog ekrana može
+da se povuče nadole da se vidi sto</td>
+<td>MorphOS E-UAE na javnom ekranu, <code>screen_type=public</code>
+(2000-te)</td>
+<td>WinUAE i FS-UAE u prozoru, RetroArch u prozoru</td>
+</tr>
+<tr class="odd">
+<td>M7</td>
+<td><strong>Istorija ostave (Isečci)</strong></td>
+<td>Poslednjih 50 kopiranih stavki (tekst, slike, fajlovi, veze) na
+Traci: klik na ikonu ostave ili Neo + Shift + V, izabereš stavku i ona
+se nalepi; često korišćene se mogu zakačiti; lozinke iz Ključara se
+nikad ne čuvaju; <em>Očisti</em> je prazni. U Dečjoj sobi isključeno dok
+odrasla osoba ne uključi</td>
+<td>MorphOS alati zajednice za ostavu (detalj treba proveriti); Amiga
+ConClip i clipboard jedinice (1990)</td>
+<td>Windows istorija ostave (2018), KDE Klipper, Ditto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ime:</strong> u ranom konceptu istorija ostave se zvala
+<em>Zbirka</em>. <em>Kolekcija</em> je sada program za katalog muzike,
+filmova i knjiga (<a
+href="EVERYDAY-APPS.sr.html">EVERYDAY-APPS.sr.md</a>), pa se istorija
+ostave od sada zove <strong>Isečci</strong> (EN: <em>Clips</em>), da se
+imena ne mešaju.</p>
+<h2 id="demo-i-video">Demo i video</h2>
+<p><code>docs/html/sr/demo/neo-morphos.html</code> (EN:
+<code>docs/html/en/demo/neo-morphos.html</code>) sa obilaskom, i video
+od 0:36 snimljen iz njega,
+<code>docs/video/sr/NBPOS-iz-morphos-a-sr.mp4</code> (EN:
+<code>docs/video/en/NBPOS-from-morphos-en.mp4</code>), sa oznakom „plan,
+još nije kodirano”.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 214 (<a href="MAP.sr.html">MAP.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>215</td>
+<td>Montiranje slike desnim klikom: čitač ISO 9660 i UDF u Tvrđavi (samo
+za čitanje), loop montiranje u Linux kutiji, <em>Montiraj</em> i
+<em>Izbaci</em> u Ormaru Pro i Neo DOS-u (<code>MOUNT</code>,
+<code>EJECT</code>)</td>
+</tr>
+<tr class="even">
+<td>216</td>
+<td>Traka putanje u Ormaru Pro, sa spuštanjem za premeštanje i menijima
+suseda</td>
+</tr>
+<tr class="odd">
+<td>217</td>
+<td>Meniji na dugmićima svakog Neo Kit prozora; isti meni na naslovnoj
+traci</td>
+</tr>
+<tr class="even">
+<td>218</td>
+<td>Isečci: istorija ostave na Traci, kačenje, izuzimanje Ključara,
+pravilo Dečje sobe</td>
+</tr>
+<tr class="odd">
+<td>219</td>
+<td>Emulacija u prozoru: režim prozora i oštro uvećanje piksela za svaki
+emulator u Arkadi, Neo + Enter</td>
+</tr>
+<tr class="even">
+<td>220</td>
+<td>Arkada čarobnjak za Amigu: nalaženje ROM-ova (Amiga Forever, AROS
+ROM), podešavanje Workbench-a sa korisnikovih diskova, uvoz WHDLoad
+foldera, jedna kutija u Arkadi</td>
+</tr>
+<tr class="odd">
+<td>221</td>
+<td>Disk kao fajl: sirove slike u <code>DEVS:Diskovi/</code> iza Brave,
+rezervna kopija i vraćanje uz potvrdu sa imenom diska</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>9 čovek-meseci</strong>: montiranje slika 1,5, traka
+putanje 0,5, meniji na dugmićima 1, Isečci 1, emulacija u prozoru 1,
+čarobnjak za Amigu 2,5, disk kao fajl 1,5. Svaki korak sa testom
+pokretanja ili testom snimka ekrana.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a>, <a
+href="NETWORK-DATA.sr.html">NETWORK-DATA.sr.md</a>.</p>
+</body>
+</html>

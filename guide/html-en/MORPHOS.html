@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MorphOS: ideas worth taking</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="morphos-ideas-worth-taking">MorphOS: ideas worth taking</h1>
+<p><strong>English</strong> · <a href="../html-sr/MORPHOS.sr.html">Srpski</a> · Plan,
+28 November 2026.</p>
+<p><strong>MorphOS</strong> (first public releases from 2000, steady
+releases from 2002 on PowerPC Macs and Pegasos boards) is the
+Amiga-style system that kept the Amiga feel and made it fast and modern:
+the <em>Ambient</em> desktop, MUI programs, a quick start and a calm,
+consistent look. NBPOS already borrows much from the Amiga (<a
+href="AMIGA.html">AMIGA.md</a>); this page lists seven everyday
+conveniences that MorphOS users love. Everything here is
+<strong>[lite]</strong>: software only, on ordinary x86_64 and ARM
+computers, no Neo hardware needed.</p>
+<p>Credits are given as fairly as we can. Where a detail of the MorphOS
+original still needs checking on a real MorphOS machine, the line says
+so; corrections are welcome as issues.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td><strong>Mount an ISO by right-click</strong></td>
+<td>Right-click an <code>.iso</code> (or <code>.img</code>,
+<code>.dmg</code>, <code>.adf</code>, <code>.hdf</code>) in Cabinet Pro
+› <em>Mount</em>: it appears as a disk icon with a name on the desk and
+in Neo DOS (<code>CD0:</code>), read-only by default; <em>Eject</em>
+unmounts. Datatypes recognise the image by its content, so a wrongly
+named file still works. No terminal and no password</td>
+<td>MorphOS image mounting from Ambient (2002+)</td>
+<td>Windows 8 double-click ISO (2012), macOS DiskImageMounter (2001),
+GNOME Disk Image Mounter</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td><strong>Arcade Amiga wizard</strong></td>
+<td>One guided setup for Amiga emulation in Arcade: find or buy legal
+Kickstart ROMs (or use the free AROS ROM), set up Workbench 3.1 or 3.2
+from the user's own disks, pick a model (A500, A1200, A4000), add
+WHDLoad games from a folder, and save it all as one Arcade box. Nothing
+copyrighted ships with NBPOS</td>
+<td>MorphOS community packs such as Chrysalis that set up emulation in
+one go (detail to be checked); Amiga Forever (Cloanto, Windows,
+1997)</td>
+<td>WinUAE and FS-UAE configuration wizards</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td><strong>Gadget menus</strong></td>
+<td>Right-click a window's close, zoom or minimise gadget for a small
+menu: <em>Minimise all others</em>, <em>Send to back</em>, <em>Full
+screen</em>, <em>Move to › Monitor 2</em>, <em>Keep on top</em>,
+<em>Roll up into title bar</em>. A long press does the same on
+touch</td>
+<td>MorphOS Ambient window gadgets (as described by MorphOS users;
+detail to be checked)</td>
+<td>Windows system menu on the title bar (1985), classic Mac WindowShade
+roll-up (Mac OS 8, 1997)</td>
+</tr>
+<tr class="even">
+<td>M4</td>
+<td><strong>A disk as a file</strong></td>
+<td>Cabinet Pro shows each disk and partition as a file in
+<code>DEVS:Disks/</code> (<code>NVMe0.raw</code>,
+<code>USB1-part2.raw</code>); copy it to make a full backup image, copy
+an image onto it to restore. Always behind Lock and an explicit
+<em>Write to disk</em> confirmation that names the disk, its size and
+its model; the system disk is read-only here</td>
+<td>MorphOS raw device access (detail to be checked); Unix device files
+and <code>dd</code> (1970s)</td>
+<td>Linux <code>/dev/sdX</code>, macOS <code>/dev/diskN</code>,
+Raspberry Pi Imager</td>
+</tr>
+<tr class="odd">
+<td>M5</td>
+<td><strong>Breadcrumb bar in Cabinet Pro</strong></td>
+<td>Above the files, the path as buttons (<code>DH1:</code> ›
+<code>Work</code> › <code>School</code> › <code>2026</code>); click one
+to jump back, drop a file on one to move it there, right-click one for
+its sibling folders</td>
+<td>MorphOS Ambient drawer navigation bar (MorphOS has it; AmigaOS 4.1
+needs Directory Opus for it)</td>
+<td>Windows Vista Explorer (2007), GNOME Files, macOS Finder path
+bar</td>
+</tr>
+<tr class="even">
+<td>M6</td>
+<td><strong>Emulation in a window</strong></td>
+<td>Every Arcade emulator can run in an ordinary window on the desk,
+scaled with sharp pixels, next to other programs, not only full screen;
+Neo + Enter switches. With screen drag (<a href="AMIGA.html">AMIGA.md</a>,
+A10) a full-screen Amiga can be pulled down to see the desk</td>
+<td>MorphOS E-UAE on a public screen, <code>screen_type=public</code>
+(2000s)</td>
+<td>WinUAE and FS-UAE windowed mode, RetroArch windowed mode</td>
+</tr>
+<tr class="odd">
+<td>M7</td>
+<td><strong>Clipboard history (Collection)</strong></td>
+<td>The last 50 copied items (text, pictures, files, links) on the Bar:
+click the clipboard icon or Neo + Shift + V, pick an item to paste it;
+pin items you use often; passwords from Keyring are never kept;
+<em>Clear</em> empties it. Off in the Kids' room unless an adult turns
+it on</td>
+<td>MorphOS clipboard tools from the community (detail to be checked);
+Amiga ConClip and clipboard units (1990)</td>
+<td>Windows clipboard history (2018), KDE Klipper, Ditto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Name:</strong> in the early concept the clipboard history was
+called <em>Zbirka</em> (Collection). <em>Collection</em> is now the
+catalogue program for music, films and books (<a
+href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a>), so the clipboard history
+is called <strong>Clips</strong> (SR: <em>Isečci</em>) from now on.</p>
+<h2 id="demo-and-video">Demo and video</h2>
+<p><code>docs/html/en/demo/neo-morphos.html</code> (SR:
+<code>docs/html/sr/demo/neo-morphos.html</code>) with a tour, and a 0:36
+video recorded from it,
+<code>docs/video/en/NBPOS-from-morphos-en.mp4</code> (SR:
+<code>docs/video/sr/NBPOS-iz-morphos-a-sr.mp4</code>), marked "plan, not
+yet coded".</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 214 (<a href="MAP.html">MAP.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>215</td>
+<td>Mount an image by right-click: ISO 9660 and UDF reader in the
+Fortress (read-only), loop mounting in the Linux box, <em>Mount</em> and
+<em>Eject</em> in Cabinet Pro and Neo DOS (<code>MOUNT</code>,
+<code>EJECT</code>)</td>
+</tr>
+<tr class="even">
+<td>216</td>
+<td>Breadcrumb bar in Cabinet Pro, with drop to move and sibling
+menus</td>
+</tr>
+<tr class="odd">
+<td>217</td>
+<td>Gadget menus on every Neo Kit window; the same menu on the title
+bar</td>
+</tr>
+<tr class="even">
+<td>218</td>
+<td>Clips: clipboard history on the Bar, pinning, Keyring exclusion,
+Kids' room rule</td>
+</tr>
+<tr class="odd">
+<td>219</td>
+<td>Emulation in a window: windowed mode and pixel-sharp scaling for
+every Arcade emulator, Neo + Enter</td>
+</tr>
+<tr class="even">
+<td>220</td>
+<td>Arcade Amiga wizard: ROM finder (Amiga Forever, AROS ROM), Workbench
+set-up from the user's disks, WHDLoad folder import, one Arcade box</td>
+</tr>
+<tr class="odd">
+<td>221</td>
+<td>A disk as a file: <code>DEVS:Disks/</code> raw images behind Lock,
+backup and restore with a named confirmation</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>9 person-months</strong>: image mounting 1.5,
+breadcrumbs 0.5, gadget menus 1, Clips 1, emulation in a window 1, the
+Amiga wizard 2.5, a disk as a file 1.5. Each step with a boot test or a
+screenshot test.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="AMIGA.html">AMIGA.md</a>, <a href="GAMES.html">GAMES.md</a>, <a
+href="NETWORK-DATA.html">NETWORK-DATA.md</a>.</p>
+</body>
+</html>

@@ -123,6 +123,16 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Map [lite]:** offline OpenStreetMap maps, routes on foot, by bike and by car, search with no account, GPX and KML files; **every address in every program is a place** (the address datatype: click to open in Map, Route from here); Send location in Talk, places in Calendar and DreamCatcher, Insert map in Quill and Letter; **school mode** with assembly points and trip meeting points through SchoolDesk. Inspired by: OpenStreetMap (2004), Organic Maps (2021), OsmAnd (2010), Amiga datatypes (1992), Apple data detectors (2007).
 - Coding steps 206 to 209 (tasks and temperature, about 4 person-months) and 210 to 214 (Map, about 10 person-months).
 
+**From MorphOS** (added 28 November 2026; all inspired by MorphOS, 2002 on, with other sources credited in [MORPHOS.md](MORPHOS.md))
+- **Mount an ISO by right-click [lite]:** `.iso`, `.img`, `.dmg`, `.adf`, `.hdf` become a named disk icon, read-only, *Eject* to unmount; also `MOUNT` and `EJECT` in Neo DOS.
+- **Arcade Amiga wizard [lite]:** legal Kickstart ROMs (or the free AROS ROM), Workbench 3.1 or 3.2 from the user's own disks, a model, WHDLoad games, all saved as one Arcade box. Also inspired by Amiga Forever (1997).
+- **Gadget menus [lite]:** right-click the close, zoom or minimise gadget for *Minimise all others*, *Send to back*, *Full screen*, *Move to › Monitor 2*, *Keep on top*, *Roll up*.
+- **A disk as a file [lite]:** every disk and partition as a raw image file in `DEVS:Disks/` for full backup and restore, behind Lock and a confirmation that names the disk.
+- **Breadcrumb bar in Cabinet Pro [lite]:** the path as buttons, drop on one to move, right-click for siblings.
+- **Emulation in a window [lite]:** every Arcade emulator in an ordinary window with pixel-sharp scaling, Neo + Enter for full screen (E-UAE `screen_type=public`).
+- **Clips [lite]** (clipboard history, earlier *Zbirka*): the last 50 copied items on the Bar, Neo + Shift + V, pinning, never passwords.
+- Coding steps 215 to 221, about 9 person-months.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.
@@ -211,7 +221,7 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 
 ## Plan pages
 
-[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md)
+[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md)
 
 ## Concept hardware (separate, not needed)
 

@@ -123,6 +123,16 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Mapa [lite]:** OpenStreetMap mape bez interneta, rute peške, biciklom i kolima, pretraga bez naloga, GPX i KML fajlovi; **svaka adresa u svakom programu je mesto** (tip podataka adresa: klik je otvara u Mapi, Ruta odavde); Pošalji lokaciju u Razgovoru, mesta u Rokovniku i DreamCatcher-u, Umetni mapu u Peru i Pismu; **školski režim** sa zbornim mestima i mestima okupljanja za izlet preko Školske klupe. Inspirisano sa: OpenStreetMap (2004), Organic Maps (2021), OsmAnd (2010), Amiga tipovi podataka (1992), Apple data detectors (2007).
 - Koraci kodiranja 206 do 209 (zadaci i temperatura, oko 4 čovek-meseca) i 210 do 214 (Mapa, oko 10 čovek-meseci).
 
+**Iz MorphOS-a** (dodato 28. novembra 2026; sve inspirisano MorphOS-om, od 2002, sa drugim izvorima navedenim u [MORPHOS.sr.md](MORPHOS.sr.md))
+- **ISO montiran desnim klikom [lite]:** `.iso`, `.img`, `.dmg`, `.adf`, `.hdf` postaju ikona diska sa imenom, samo za čitanje, *Izbaci* za demontiranje; i `MOUNT` i `EJECT` u Neo DOS-u.
+- **Arkada: čarobnjak za Amigu [lite]:** legalni Kickstart ROM-ovi (ili besplatni AROS ROM), Workbench 3.1 ili 3.2 sa korisnikovih diskova, model, WHDLoad igre, sve sačuvano kao jedna kutija u Arkadi. Inspirisano i sa Amiga Forever (1997).
+- **Meniji na dugmićima prozora [lite]:** desni klik na dugme za zatvaranje, uvećanje ili spuštanje za *Spusti sve ostale*, *Pošalji pozadi*, *Preko celog ekrana*, *Premesti na › Monitor 2*, *Uvek na vrhu*, *Smotaj*.
+- **Disk kao fajl [lite]:** svaki disk i particija kao sirova slika u `DEVS:Diskovi/` za punu rezervnu kopiju i vraćanje, iza Brave i potvrde koja imenuje disk.
+- **Traka putanje u Ormaru Pro [lite]:** putanja kao dugmad, spuštanje na dugme premešta, desni klik za susedne foldere.
+- **Emulacija u prozoru [lite]:** svaki emulator u Arkadi u običnom prozoru sa oštrim pikselima, Neo + Enter za ceo ekran (E-UAE `screen_type=public`).
+- **Isečci [lite]** (istorija ostave, ranije *Zbirka*): poslednjih 50 kopiranih stavki na Traci, Neo + Shift + V, kačenje, nikad lozinke.
+- Koraci kodiranja 215 do 221, oko 9 čovek-meseci.
+
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
 - **`p9fs`:** interni mrežni prenos fajlova govori 9P2000 (9P2000.L za Linux kutiju): deljeni folderi između NBPOS računara, Linux kutije i virtuelnih mašina, a Zadruga radi kao komanda `cpu` iz Plana 9.
@@ -211,7 +221,7 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 
 ## Strane plana
 
-[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md)
+[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md)
 
 ## Konceptni hardver (odvojeno, nije potreban)
 

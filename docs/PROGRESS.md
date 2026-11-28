@@ -1704,6 +1704,12 @@ where the boot stopped, so:
    GPX and KML; 212 the address datatype in Neo Kit; 213 Send location
    in Talk, Calendar, DreamCatcher, Insert map; 214 school mode with
    assembly and meeting points. See [MAP.md](MAP.md).
+13. From MorphOS (planned 28 November 2026), steps 215 to 221: 215
+   mount an ISO or disk image by right-click (`MOUNT`, `EJECT`); 216
+   breadcrumb bar in Cabinet Pro; 217 gadget menus; 218 Clips, the
+   clipboard history on the Bar; 219 emulation in a window; 220 the
+   Arcade Amiga wizard; 221 a disk as a file in `DEVS:Disks/`. See
+   [MORPHOS.md](MORPHOS.md).
 
 ## Reset keys and console print lock
 
