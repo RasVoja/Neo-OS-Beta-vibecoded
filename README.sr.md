@@ -23,6 +23,7 @@ Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sist
 | Beta priručnik radne površine (u izradi) | [neo-prirucnik-beta.html](docs/html/sr/neo-prirucnik-beta.html) | [neo-manual-beta.html](docs/html/en/neo-manual-beta.html) |
 | Za ljubitelje AmigaOS-a, klasičnog Mac OS-a, RISC OS-a, BeOS-a i Haiku-a: šta sistem pozajmljuje od svakog (stranica, PDF od 2 strane, video 0:58) | [neo-klasici.html](docs/html/sr/neo-klasici.html) · [PDF](guide/NBPOS-klasici-sr.pdf) · [video](docs/video/sr/NBPOS-klasici-sr.mp4) | [neo-classics.html](docs/html/en/neo-classics.html) · [PDF](guide/NBPOS-classics-en.pdf) · [video](docs/video/en/NBPOS-classics-en.mp4) |
 | Piši, pošalji, pričaj: Pero u tri režima, Pismo (pošta) i Razgovor (čet bez naloga), plan sa demoom i videom 0:47 | [strana](docs/WRITE-SEND-TALK.sr.md) · [demo](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) · [video](docs/video/sr/NBPOS-pisi-posalji-pricaj-sr.mp4) | [page](docs/WRITE-SEND-TALK.md) · [demo](docs/html/en/demo/neo-write-send-talk.html) · [video](docs/video/en/NBPOS-write-send-talk-en.mp4) |
+| Zadaci, temperatura i Mapa: plan sa demoom i videom 0:40 | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) |
 | Kako će pomoć raditi u sistemu (F1, slike pravog ekrana, bez mreže) | [docs/HELP.sr.md](docs/HELP.sr.md) | [docs/HELP.md](docs/HELP.md) |
 | Pravljenje pokretačke slike i prvo paljenje na PC-ju | [docs/BUILD-ISO.sr.md](docs/BUILD-ISO.sr.md) | [docs/BUILD-ISO.md](docs/BUILD-ISO.md) |
 | Proba na pravom računaru i izveštaj o tome šta se desilo | [docs/REAL-PC-TEST.sr.md](docs/REAL-PC-TEST.sr.md) | [docs/REAL-PC-TEST.md](docs/REAL-PC-TEST.md) |
@@ -131,6 +132,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Pero** piše običan tekst, Markdown ili HTML, na jedno dugme razmaka, i izvozi u HTML, PDF i EPUB. **Pismo** šalje isti dokument kao pravi HTML mejl sa slikama, a **Razgovor** ga šalje drugom Neo korisniku na mreži, bez naloga, kao živi fajl koji oboje menjate. Inspirisano Dreamweaver-om, MetalWeb-om i RocketCake-om, YAM-om na Amigi i Irisom na MorphOS-u, i WookieChat-om. Plan i koraci kodiranja: [docs/WRITE-SEND-TALK.sr.md](docs/WRITE-SEND-TALK.sr.md).
 
+**Mapa** drži celu zemlju na tvom disku: rute peške, biciklom i kolima sa isključenom mrežom, a svaka adresa koju napišeš u Peru, Pismu ili Razgovoru je mesto na jedan klik. Inspirisano OpenStreetMap-om, Organic Maps-om i Amiga tipovima podataka: [docs/MAP.sr.md](docs/MAP.sr.md). A Traka tiho pokazuje koliko je računar topao; klik pokaže koji zadatak to radi ([docs/TASKS.sr.md](docs/TASKS.sr.md)).
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |
@@ -147,6 +150,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/RESIDENTS.sr.md](docs/RESIDENTS.sr.md), [docs/MASCOT.sr.md](docs/MASCOT.sr.md) | Stanari: Dijana, i Zmija kao drugi |
 | [docs/DREAMCATCHER.sr.md](docs/DREAMCATCHER.sr.md), [docs/TOGETHER.sr.md](docs/TOGETHER.sr.md), [docs/EVERYDAY-APPS.sr.md](docs/EVERYDAY-APPS.sr.md), [docs/PLAN9.sr.md](docs/PLAN9.sr.md) | Novo 28. novembra 2026: **DreamCatcher** („Svaka ideja ima svoje mesto”: mapa uma, beleške, zadaci), **Kanal** (YouTube bez reklama, FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), Školska klupa, Vreme, Kolekcija, VideoCraft; **Pametno spuštanje**; odeljci o pristupačnosti i generaciji Z u [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.sr.md); omaž **Planu 9** (Neo Razvodnik, `p9fs`, imenski prostori); **Školsko zvono**, omaž ZX Spectrumu |
 | [docs/WRITE-SEND-TALK.sr.md](docs/WRITE-SEND-TALK.sr.md) | Novo 28. novembra 2026: **piši, pošalji, pričaj**. Pero u tri režima (običan tekst, Markdown, HTML) sa izvozom u HTML, PDF i EPUB; **Pismo**, pošta po uzoru na YAM (Amiga) i Iris (MorphOS); **Razgovor**, čet i fajlovi na lokalnoj mreži bez naloga, po uzoru na WookieChat; Školska klupa na školskoj mreži |
+| [docs/TASKS.sr.md](docs/TASKS.sr.md), [docs/MAP.sr.md](docs/MAP.sr.md) | Novo 28. novembra 2026: program koji radi je **zadatak** (Domar, Neo DOS `TASKS`), **temperatura** pored sata na Traci (po uzoru na BeOS Deskbar i RISC OS ikonsku traku), i **Mapa** sa OpenStreetMap mapama bez interneta gde je svaka adresa u svakom programu mesto |
 | [docs/HANDOFF.sr.md](docs/HANDOFF.sr.md), [docs/SCHEDULED-CODING.sr.md](docs/SCHEDULED-CODING.sr.md) | Kako nastaviti kodiranje, i kodiranje po rasporedu na sopstvenom PC-ju |
 
 ## Na temeljima otvorenog koda

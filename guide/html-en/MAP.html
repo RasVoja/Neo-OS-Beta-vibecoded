@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Map: offline maps, and every address is a place</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="map-offline-maps-and-every-address-is-a-place">Map: offline
+maps, and every address is a place</h1>
+<p><strong>English</strong> · <a href="../html-sr/MAP.sr.html">Srpski</a> · Plan, 28
+November 2026.</p>
+<p><strong>Map</strong> (SR: <em>Mapa</em>) is the NBPOS map program,
+built on OpenStreetMap: maps that work without the internet, routes on
+foot, by bike and by car, and one system idea that ties it to everything
+else, <strong>an address written anywhere is a place you can
+open</strong>. Everything here is <strong>[lite]</strong>: software
+only, on ordinary x86_64 and ARM computers, no Neo hardware needed.</p>
+<h2 id="what-map-does-lite">What Map does [lite]</h2>
+<ul>
+<li><strong>Offline maps:</strong> download a country or a region once
+(Serbia is a few hundred megabytes), then search, browse and plan with
+the network off. Updates are offered monthly, never forced.</li>
+<li><strong>Routes:</strong> walking, cycling (with hills shown) and
+driving, with turn-by-turn directions, also offline. Public transport
+where the city publishes open GTFS data, online.</li>
+<li><strong>Search without an account:</strong> places, addresses and
+points of interest are searched on your own computer; nothing about
+where you look goes to a company.</li>
+<li><strong>Bookmarks and tracks:</strong> saved places and walked
+tracks as ordinary GPX and KML files in Cabinet, so they open in any
+other map program.</li>
+<li><strong>Map layers:</strong> standard, outdoors (hiking paths and
+contour lines), cycling, and a large high-contrast map for low
+vision.</li>
+</ul>
+<h2 id="every-address-is-a-place-the-datatypes-idea">Every address is a
+place (the Datatypes idea)</h2>
+<p>The system knows an address the way it knows a picture: through
+<strong>Datatypes</strong>. When Quill, Letter, Talk, Browser, Reader,
+Calendar or even Neo DOS shows text that is an address, a place name or
+coordinates, it is underlined quietly. A click opens it in Map; a
+right-click offers <strong>Show on map</strong>, <strong>Route from
+here</strong> and <strong>Copy as coordinates</strong>. Smart Drop works
+too: drag an address onto Map on the Bar and Map shows it. Recognition
+runs on your own computer (libpostal for addresses, plain patterns for
+coordinates and plus codes), offline.</p>
+<h2 id="map-with-the-other-programs">Map with the other programs</h2>
+<ul>
+<li><strong>Send location in Talk:</strong> share the place you picked,
+or where you are now if the computer knows it, as a small map card; the
+friend opens it in their Map. It is a one-time position, never live
+tracking unless both turn it on for a set time.</li>
+<li><strong>Calendar:</strong> an event with a place shows a small map
+and <em>Leave by 17:40</em> for the route you usually take; a click
+opens the route.</li>
+<li><strong>DreamCatcher:</strong> a node can carry a place; a board can
+be shown as a map (a trip plan, a field project, a family tree of
+towns).</li>
+<li><strong>Letter and Quill:</strong> an address in a letter becomes a
+place; <em>Insert map</em> puts a small static map into a document or an
+HTML mail, drawn on your computer.</li>
+</ul>
+<h2 id="school-mode-meeting-points-and-assembly-points">School mode:
+meeting points and assembly points</h2>
+<p>With <strong>SchoolDesk</strong> the school can publish, on its own
+network:</p>
+<ul>
+<li><strong>assembly points</strong> for evacuation (the yard, the field
+across the street), shown in every pupil's Map and in the school's
+emergency help page, offline;</li>
+<li><strong>meeting points for a trip</strong> (the school gate at 9:00,
+the monastery parking), with the route and the time, sent to the class
+as a SchoolDesk card;</li>
+<li>a <strong>map of the school</strong> itself where the school draws
+one (classrooms, the gym, exits). No pupil location is collected; the
+map only shows places, not people.</li>
+</ul>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Inspired by (platform, year)</th>
+<th>What it did well</th>
+<th>What Map takes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OpenStreetMap</strong> (web, 2004)</td>
+<td>A free world map made by people, under an open licence</td>
+<td>All map data (ODbL), with credit on the map</td>
+</tr>
+<tr class="even">
+<td><strong>Organic Maps</strong> (Android, iOS, Linux and macOS,
+2021)</td>
+<td>Fast offline maps and routes, no tracking, no adverts</td>
+<td>The base engine and offline map format, first in the Linux box
+(Apache-2.0)</td>
+</tr>
+<tr class="odd">
+<td><strong>OsmAnd</strong> (Android, iOS, 2010)</td>
+<td>Rich offline layers: hiking, contour lines, cycling</td>
+<td>Outdoors and cycling layers, GPX tracks</td>
+</tr>
+<tr class="even">
+<td><strong>Amiga datatypes</strong> (AmigaOS 3.0, 1992)</td>
+<td>The system knows a type, every program uses it</td>
+<td>An address is a datatype; every program can open it in Map</td>
+</tr>
+<tr class="odd">
+<td><strong>Apple data detectors</strong> (Mac OS X 10.5, 2007)</td>
+<td>Addresses and dates in text become clickable</td>
+<td>The same in every NBPOS program, offline, with no account</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>Shared with tasks and temperature:
+<code>docs/html/en/demo/neo-tasks-map.html</code> (the <em>Map</em> tab)
+and the video <code>docs/video/en/NBPOS-tasks-map-en.mp4</code>; SR:
+<code>neo-zadaci-mapa.html</code>,
+<code>NBPOS-zadaci-mapa-sr.mp4</code>.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 209 (<a href="TASKS.html">TASKS.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>210</td>
+<td>Map in the Linux box: the Organic Maps desktop engine with a Neo
+theme, offline map download and update</td>
+</tr>
+<tr class="even">
+<td>211</td>
+<td>Routes (walking, cycling, driving), search, bookmarks and tracks as
+GPX and KML files</td>
+</tr>
+<tr class="odd">
+<td>212</td>
+<td>The address datatype: recognition in Neo Kit text, Show on map,
+Route from here, Smart Drop onto Map</td>
+</tr>
+<tr class="even">
+<td>213</td>
+<td>Send location in Talk, places in Calendar and DreamCatcher, Insert
+map in Quill and Letter</td>
+</tr>
+<tr class="odd">
+<td>214</td>
+<td>School mode: assembly points, trip meeting points and the school map
+through SchoolDesk</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>10 person-months</strong>: the engine in the Linux box
+and the Neo theme 3, routes, search and files 2, the address datatype 2,
+the links with other programs 2, school mode 1. Later, a Neo Kit
+interface for Map replaces the Qt one. Licences: OpenStreetMap data ODbL
+(credit shown), Organic Maps Apache-2.0, libpostal MIT; OsmAnd (GPL-3.0)
+only as a source of ideas.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a> (item 19), <a
+href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a>, <a
+href="DREAMCATCHER.html">DREAMCATCHER.md</a>, <a
+href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a>.</p>
+</body>
+</html>

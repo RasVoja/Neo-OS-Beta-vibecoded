@@ -18,7 +18,7 @@
 | H10 | **MIME tipovi koji nose atribute i omiljene programe** | BeOS | prihvaćeno | Hrani Tipove podataka: svaki tip kaže svoj podrazumevani pregledač, ikonu i dodatne kolone |
 | H11 | **Pošta kao upiti** | BeOS Mail | prihvaćeno | Pismo (mejl program) prikazuje foldere kao sačuvane upite nad atributima poruka, pa se ništa ne kopira |
 | H12 | Paketi kao slojevi | Haiku paketi | delimično u specifikaciji | Neo-ovi neopakovani programi u jednom fajlu to već rade; zadržati pogled „šta program instalira” |
-| H13 | Terminal i Process Controller | Haiku | u duhu u specifikaciji | Školjka i Domar |
+| H13 | Terminal i Process Controller | Haiku | u duhu u specifikaciji | Školjka i Domar; Domar prikazuje zadatke i otvara se sa pokazatelja temperature na Traci, po uzoru na replike u Deskbar-u ([TASKS.sr.md](TASKS.sr.md)) |
 
 ## Ne uzimati
 

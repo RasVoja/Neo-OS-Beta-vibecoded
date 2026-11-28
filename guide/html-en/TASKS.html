@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tasks and temperature: what runs, and how warm it is</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="tasks-and-temperature-what-runs-and-how-warm-it-is">Tasks and
+temperature: what runs, and how warm it is</h1>
+<p><strong>English</strong> · <a href="../html-sr/TASKS.sr.html">Srpski</a> · Plan,
+28 November 2026.</p>
+<p>Two small decisions that make the system easier to understand: a
+running program is called a <strong>task</strong>, and the Bar shows the
+<strong>temperature</strong> of the processor and the graphics card
+quietly next to the clock. Everything here is <strong>[lite]</strong>:
+software only, on ordinary x86_64 and ARM computers, no Neo hardware
+needed.</p>
+<h2 id="a-running-program-is-a-task">A running program is a task</h2>
+<p>In NBPOS a program that is running, or a system service running in
+the background, is a <strong>task</strong> (SR: <em>zadatak</em>). The
+word <em>process</em> stays only in technical text about the kernel and
+the Linux box, where it means a POSIX process.</p>
+<ul>
+<li><strong>Caretaker</strong> (SR: <em>Domar</em>), the system monitor,
+lists <strong>tasks</strong>: name, icon, what the task is based on,
+processor and memory use, network use (from Lock) and the screen it is
+on. Close, pause and <em>Why is this running?</em> work on a task.</li>
+<li><strong>Neo DOS</strong> gets <code>TASKS</code> (a list with
+numbers) and <code>BREAK n</code> (ask task <em>n</em> to stop, then
+stop it), as on the Amiga. <code>STATUS</code> stays as another name for
+<code>TASKS</code>, for Amiga habits.</li>
+<li><strong>Meter</strong> (the tile), <strong>Lock</strong> and
+<strong>Help</strong> use the same word.</li>
+<li>One running program can have several tasks (the program and its
+helpers); Caretaker groups them under the program so that nobody sees a
+list of forty strange names.</li>
+</ul>
+<p><strong>Why "task":</strong> it is the word AmigaOS used from 1985
+for everything the Exec kernel ran (<code>Exec</code> tasks, the
+<code>STATUS</code> and <code>BREAK</code> commands), it is a plain
+everyday word in both languages, and it is what Windows users already
+know from the <em>Task Manager</em>. Inspired by: AmigaOS Exec (Amiga,
+1985), Windows Task Manager (Windows NT 4.0, 1996).</p>
+<p><strong>Two other uses of the word are kept apart:</strong></p>
+<ul>
+<li>The Lisa-style <em>task workspaces</em> in the specification (all
+documents of one job together) are now called <strong>Projects</strong>
+(SR: <em>Projekti</em>), so that "task" means only a running program in
+system screens.</li>
+<li>A to-do in DreamCatcher or an assignment in SchoolDesk stays a to-do
+or an assignment card; the context makes it clear, and system screens
+never mix the two.</li>
+</ul>
+<h2 id="temperature-on-the-bar-lite">Temperature on the Bar [lite]</h2>
+<p>A small indicator next to the clock on the Bar: a thermometer and one
+number, for example <strong>54°</strong>, the warmer of the processor
+and the graphics card.</p>
+<ul>
+<li><strong>Quiet by default:</strong> grey when all is normal, amber
+when the processor or graphics card is close to its own limit, red when
+it is at the limit. No sound and no pop-up, unless a part reaches the
+point where the hardware would slow down or switch off; then one
+notification says what is hot and which task uses the most power.</li>
+<li><strong>Hover</strong> shows processor, graphics card and the
+fastest fan, each with its own limit, in Celsius or Fahrenheit by the
+system setting.</li>
+<li><strong>Click</strong> opens Caretaker on its <em>Temperature</em>
+page: a graph of the last hour for every sensor, and the tasks that used
+the most processor and graphics time in that hour.</li>
+<li><strong>Dijana</strong> fans herself with her ear when it is warm
+(only when the Calm level allows animation, never in reduced
+motion).</li>
+<li><strong>On or off:</strong> on in the Pro mode, off in the Easy
+mode, one switch in Settings › Bar. On a laptop it can show the
+battery's temperature too.</li>
+</ul>
+<p><strong>Where the numbers come from:</strong></p>
+<ul>
+<li>In the Linux box (first): the Linux <code>hwmon</code> and
+thermal-zone drivers. On the reference test PC (AMD Ryzen Threadripper
+PRO 3945WX, Zen 2) the processor is read through <code>k10temp</code>
+(Tctl and every CCD); the Intel Arc B580 through the <code>xe</code>
+driver's <code>hwmon</code> sensors on newer kernels; NVIDIA and AMD
+cards through their drivers; a Raspberry Pi 5 through its
+<code>cpu-thermal</code> zone; Intel processors through
+<code>coretemp</code>.</li>
+<li>In the Fortress (later): ACPI thermal zones and the processor's own
+registers, read by a small sensor service, only when the hardware has
+them.</li>
+<li>A computer without sensors (some virtual machines) simply shows no
+indicator.</li>
+</ul>
+<p><strong>Inspired by:</strong> BeOS Deskbar (BeOS, 1998), where small
+"replicants" next to the clock showed system state and opened their
+program on a click; RISC OS iconbar (RISC OS, 1987), where every status
+icon at the bottom of the screen is also its program's door. Closest
+existing things: the GNOME and KDE sensor applets, and third-party tools
+on Windows and macOS (HWiNFO, iStat Menus). NBPOS builds it in, keeps it
+quiet, and ties it to the tasks that cause the heat.</p>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>One demo for tasks, temperature and Map:
+<code>docs/html/en/demo/neo-tasks-map.html</code> (SR:
+<code>docs/html/sr/demo/neo-zadaci-mapa.html</code>), and a 0:40 video
+recorded from it, <code>docs/video/en/NBPOS-tasks-map-en.mp4</code> (SR:
+<code>docs/video/sr/NBPOS-zadaci-mapa-sr.mp4</code>), marked "plan, not
+yet coded".</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 205 (<a
+href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>206</td>
+<td>The word <em>task</em> in the Fortress and Neo DOS:
+<code>TASKS</code> (and <code>STATUS</code>), <code>BREAK n</code>;
+programs listed with their number, name and state</td>
+</tr>
+<tr class="even">
+<td>207</td>
+<td>Caretaker: tasks grouped by program, processor and memory per task,
+close, pause, <em>Why is this running?</em></td>
+</tr>
+<tr class="odd">
+<td>208</td>
+<td>Sensor service: <code>hwmon</code> and thermal zones in the Linux
+box, then ACPI thermal zones in the Fortress; one list of sensors with
+their limits</td>
+</tr>
+<tr class="even">
+<td>209</td>
+<td>The Bar indicator: number, colours, hover, click to Caretaker's
+<em>Temperature</em> page with the hour graph; Dijana fans herself; the
+Easy/Pro switch</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>4 person-months</strong>: tasks in Neo DOS and the
+Fortress 0.5, Caretaker 2, sensor service 1, Bar indicator 0.5. Each
+step with a boot test or a screenshot test, like the desk steps. Rename
+of the Lisa-style workspaces to Projects is in the documentation
+now.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>, <a
+href="RISC-OS.html">RISC-OS.md</a>, <a
+href="APP-NAMES.html">APP-NAMES.md</a>.</p>
+</body>
+</html>

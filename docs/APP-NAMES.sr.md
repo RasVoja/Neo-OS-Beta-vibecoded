@@ -48,6 +48,8 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Emisija | snimanje ekrana, strimovanje | OBS Studio |
 | DJ pult | DJ miksovanje | Mixxx |
 | Pero zajedno | jedan dokument koji piše više ljudi na lokalnoj mreži | Pero sa CRDT slojem; Collabora Online za pune kancelarijske dokumente |
+| Domar | monitor sistema: zadaci, procesor, memorija, temperatura (vidi [TASKS.sr.md](TASKS.sr.md)) | Neo sopstveni, ideje iz Haiku Process Controller-a i Windows Task Manager-a |
+| Mapa | mape bez interneta, rute, svaka adresa je mesto (vidi [MAP.sr.md](MAP.sr.md)) | mašina Organic Maps-a, podaci OpenStreetMap-a, libpostal |
 | Neo Razvodnik | šalje fajl, URL ili adresu pravom programu | plumber iz Plana 9 (vidi [PLAN9.sr.md](PLAN9.sr.md)) |
 | Školsko zvono | školska avantura | Originalno, omaž igri *Skool Daze* (ZX Spectrum) |
 | Spectrum kutija | emulator ZX Spectruma u Arkadi | Fuse |

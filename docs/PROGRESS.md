@@ -1692,6 +1692,18 @@ where the boot stopped, so:
    SchoolDesk class view, screen broadcast and local files. Inspired by
    Dreamweaver, MetalWeb, RocketCake, YAM, Iris, WookieChat, LocalSend
    and Veyon. See [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md).
+11. Tasks and temperature (planned 28 November 2026), steps 206 to
+   209: 206 the word *task* in the Fortress and Neo DOS (`TASKS`,
+   `STATUS`, `BREAK n`); 207 Caretaker, the system monitor; 208 a
+   sensor service (Linux `hwmon` and thermal zones first, ACPI in the
+   Fortress later); 209 the temperature indicator next to the clock on
+   the Bar, click to Caretaker. Inspired by AmigaOS Exec, the BeOS
+   Deskbar and the RISC OS iconbar. See [TASKS.md](TASKS.md).
+12. Map (planned 28 November 2026), steps 210 to 214: 210 the Organic
+   Maps engine in the Linux box with offline maps; 211 routes, search,
+   GPX and KML; 212 the address datatype in Neo Kit; 213 Send location
+   in Talk, Calendar, DreamCatcher, Insert map; 214 school mode with
+   assembly and meeting points. See [MAP.md](MAP.md).
 
 ## Reset keys and console print lock
 

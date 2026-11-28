@@ -48,6 +48,8 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Broadcast | screen recording, streaming | OBS Studio |
 | Decks | DJ mixing | Mixxx |
 | Quill Together | one document written by several people on the local network | Quill with a CRDT layer; Collabora Online for full office documents |
+| Caretaker | system monitor: tasks, processor, memory, temperature (see [TASKS.md](TASKS.md)) | Neo's own, ideas from Haiku's Process Controller and the Windows Task Manager |
+| Map | offline maps, routes, every address a place (see [MAP.md](MAP.md)) | Organic Maps engine, OpenStreetMap data, libpostal |
 | Neo Plumber | sends a file, URL or address to the right program | Plan 9's plumber (see [PLAN9.md](PLAN9.md)) |
 | School Bell | school adventure game | Original, a homage to *Skool Daze* (ZX Spectrum) |
 | Spectrum box | ZX Spectrum emulator in Arcade | Fuse |

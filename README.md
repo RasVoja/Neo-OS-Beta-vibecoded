@@ -23,6 +23,7 @@ Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one syst
 | Beta manual of the desktop (work in progress) | [neo-manual-beta.html](docs/html/en/neo-manual-beta.html) | [neo-prirucnik-beta.html](docs/html/sr/neo-prirucnik-beta.html) |
 | For fans of AmigaOS, classic Mac OS, RISC OS, BeOS and Haiku: what the system borrows from each (page, 2-page PDF, 0:58 video) | [neo-classics.html](docs/html/en/neo-classics.html) · [PDF](guide/NBPOS-classics-en.pdf) · [video](docs/video/en/NBPOS-classics-en.mp4) | [neo-klasici.html](docs/html/sr/neo-klasici.html) · [PDF](guide/NBPOS-klasici-sr.pdf) · [video](docs/video/sr/NBPOS-klasici-sr.mp4) |
 | Write, send, talk: Quill in three modes, Letter (mail) and Talk (chat with no account), plan with demo and 0:47 video | [page](docs/WRITE-SEND-TALK.md) · [demo](docs/html/en/demo/neo-write-send-talk.html) · [video](docs/video/en/NBPOS-write-send-talk-en.mp4) | [strana](docs/WRITE-SEND-TALK.sr.md) · [demo](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) · [video](docs/video/sr/NBPOS-pisi-posalji-pricaj-sr.mp4) |
+| Tasks, temperature and Map: plan with demo and 0:40 video | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) |
 | How help will work inside the system (F1, pictures of the real screen, offline) | [docs/HELP.md](docs/HELP.md) | [docs/HELP.sr.md](docs/HELP.sr.md) |
 | Building the bootable image and the first boot on a PC | [docs/BUILD-ISO.md](docs/BUILD-ISO.md) | [docs/BUILD-ISO.sr.md](docs/BUILD-ISO.sr.md) |
 | Trying it on a real PC and reporting what happened | [docs/REAL-PC-TEST.md](docs/REAL-PC-TEST.md) | [docs/REAL-PC-TEST.sr.md](docs/REAL-PC-TEST.sr.md) |
@@ -131,6 +132,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Quill** writes in plain text, Markdown or HTML, one button apart, and exports to HTML, PDF and EPUB. **Letter** sends the same document as a real HTML mail with its pictures, and **Talk** sends it to another Neo user on the network, with no account, as a live file you both edit. Inspired by Dreamweaver, MetalWeb and RocketCake, by YAM on the Amiga and Iris on MorphOS, and by WookieChat. Plan and coding steps: [docs/WRITE-SEND-TALK.md](docs/WRITE-SEND-TALK.md).
 
+**Map** keeps the whole country on your disk: routes on foot, by bike and by car with the network off, and any address you write in Quill, Letter or Talk is a place one click away. Inspired by OpenStreetMap, Organic Maps and the Amiga datatypes: [docs/MAP.md](docs/MAP.md). And the Bar shows, quietly, how warm the computer is; a click shows which task is doing it ([docs/TASKS.md](docs/TASKS.md)).
+
 ## Plans and feature lists
 
 | Page | What it covers |
@@ -147,6 +150,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/RESIDENTS.md](docs/RESIDENTS.md), [docs/MASCOT.md](docs/MASCOT.md) | Residents: Dijana, and the Snake as a second one |
 | [docs/DREAMCATCHER.md](docs/DREAMCATCHER.md), [docs/TOGETHER.md](docs/TOGETHER.md), [docs/EVERYDAY-APPS.md](docs/EVERYDAY-APPS.md), [docs/PLAN9.md](docs/PLAN9.md) | New on 28 November 2026: **DreamCatcher** ("Every idea has its place": mind map, notes, tasks), **Channel** (YouTube without adverts, FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), SchoolDesk, Weather, Collection, VideoCraft; **Smart Drop**; accessibility and Gen Z sections in [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.md); homage to **Plan 9** (Neo Plumber, `p9fs`, namespaces); **School Bell**, a homage to the ZX Spectrum |
 | [docs/WRITE-SEND-TALK.md](docs/WRITE-SEND-TALK.md) | New on 28 November 2026: **write, send, talk**. Quill in three modes (plain text, Markdown, HTML) with export to HTML, PDF and EPUB; **Letter**, mail after YAM (Amiga) and Iris (MorphOS); **Talk**, chat and files on the local network with no account, after WookieChat; SchoolDesk on the school network |
+| [docs/TASKS.md](docs/TASKS.md), [docs/MAP.md](docs/MAP.md) | New on 28 November 2026: a running program is a **task** (Caretaker, Neo DOS `TASKS`), **temperature** next to the clock on the Bar (after the BeOS Deskbar and the RISC OS iconbar), and **Map** with offline OpenStreetMap maps where every address in every program is a place |
 | [docs/HANDOFF.md](docs/HANDOFF.md), [docs/SCHEDULED-CODING.md](docs/SCHEDULED-CODING.md) | How to continue coding, and coding on a schedule on your own PC |
 
 ## Built on open source

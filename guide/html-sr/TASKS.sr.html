@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Zadaci i temperatura: šta radi i koliko je toplo</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="zadaci-i-temperatura-šta-radi-i-koliko-je-toplo">Zadaci i
+temperatura: šta radi i koliko je toplo</h1>
+<p><a href="../html-en/TASKS.html">English</a> · <strong>Srpski</strong> · Plan, 28.
+novembar 2026.</p>
+<p>Dve male odluke koje sistem čine razumljivijim: program koji radi
+zove se <strong>zadatak</strong>, a Traka tiho pored sata pokazuje
+<strong>temperaturu</strong> procesora i grafičke kartice. Sve ovde je
+<strong>[lite]</strong>: samo softver, na običnim x86_64 i ARM
+računarima, Neo hardver nije potreban.</p>
+<h2 id="program-koji-radi-je-zadatak">Program koji radi je zadatak</h2>
+<p>U NBPOS-u program koji radi, ili sistemska usluga koja radi u
+pozadini, je <strong>zadatak</strong> (EN: <em>task</em>). Reč
+<em>proces</em> ostaje samo u tehničkom tekstu o jezgru i Linux kutiji,
+gde znači POSIX proces.</p>
+<ul>
+<li><strong>Domar</strong> (EN: <em>Caretaker</em>), monitor sistema,
+prikazuje <strong>zadatke</strong>: ime, ikonu, na čemu je zasnovan,
+zauzeće procesora i memorije, mrežu (iz Brave) i ekran na kome je.
+Zatvori, Pauziraj i <em>Zašto ovo radi?</em> rade nad zadatkom.</li>
+<li><strong>Neo DOS</strong> dobija <code>TASKS</code> (spisak sa
+brojevima) i <code>BREAK n</code> (zamoli zadatak <em>n</em> da stane,
+pa ga zaustavi), kao na Amigi. <code>STATUS</code> ostaje kao drugo ime
+za <code>TASKS</code>, za Amiga navike.</li>
+<li><strong>Merač</strong> (pločica), <strong>Brava</strong> i
+<strong>Pomoć</strong> koriste istu reč.</li>
+<li>Jedan program može imati više zadataka (sam program i njegovi
+pomoćnici); Domar ih grupiše pod programom, da niko ne gleda spisak od
+četrdeset čudnih imena.</li>
+</ul>
+<p><strong>Zašto „zadatak”:</strong> to je reč koju AmigaOS koristi od
+1985. za sve što pokreće jezgro Exec (Exec zadaci, komande
+<code>STATUS</code> i <code>BREAK</code>), obična je svakodnevna reč u
+oba jezika, a korisnici Windows-a je već znaju iz <em>Task
+Manager</em>-a (Upravljač zadacima). Inspirisano sa: AmigaOS Exec
+(Amiga, 1985), Windows Task Manager (Windows NT 4.0, 1996).</p>
+<p><strong>Druge dve upotrebe reči ostaju odvojene:</strong></p>
+<ul>
+<li><em>Radni prostori zadataka</em> u Lisa stilu iz specifikacije (svi
+dokumenti jednog posla zajedno) sada se zovu <strong>Projekti</strong>
+(EN: <em>Projects</em>), da bi „zadatak” u sistemskim ekranima značio
+samo program koji radi.</li>
+<li>Stavka za uraditi u DreamCatcher-u ili zadatak za razred u Školskoj
+klupi ostaju kartice; iz konteksta je jasno o čemu se radi, a sistemski
+ekrani ih nikad ne mešaju.</li>
+</ul>
+<h2 id="temperatura-na-traci-lite">Temperatura na Traci [lite]</h2>
+<p>Mali pokazatelj pored sata na Traci: termometar i jedan broj, na
+primer <strong>54°</strong>, toplije od procesora i grafičke
+kartice.</p>
+<ul>
+<li><strong>Tih po podrazumevanom:</strong> siv kad je sve u redu,
+narandžast kad je procesor ili grafička kartica blizu svoje granice,
+crven kad je na granici. Bez zvuka i bez iskačućih prozora, osim ako deo
+dođe do tačke gde bi ga hardver usporio ili ugasio; tada jedno
+obaveštenje kaže šta je vruće i koji zadatak troši najviše struje.</li>
+<li><strong>Prelazak mišem</strong> pokazuje procesor, grafičku karticu
+i najbrži ventilator, svaki sa svojom granicom, u Celzijusima ili
+Farenhajtima po podešavanju sistema.</li>
+<li><strong>Klik</strong> otvara Domara na strani <em>Temperatura</em>:
+grafik poslednjeg sata za svaki senzor i zadaci koji su u tom satu
+najviše koristili procesor i grafiku.</li>
+<li><strong>Dijana</strong> se hladi uvom kad je toplo (samo kad nivo
+Mirno dozvoljava animaciju, nikad uz smanjeno kretanje).</li>
+<li><strong>Uključeno ili isključeno:</strong> uključeno u Pro režimu,
+isključeno u Lako režimu, jedan prekidač u Podešavanja › Traka. Na
+laptopu može da pokaže i temperaturu baterije.</li>
+</ul>
+<p><strong>Odakle stižu brojevi:</strong></p>
+<ul>
+<li>U Linux kutiji (prvo): Linux <code>hwmon</code> drajveri i termalne
+zone. Na referentnom test PC-ju (AMD Ryzen Threadripper PRO 3945WX, Zen
+2) procesor se čita preko <code>k10temp</code> (Tctl i svaki CCD); Intel
+Arc B580 preko <code>hwmon</code> senzora drajvera <code>xe</code> na
+novijim jezgrima; NVIDIA i AMD kartice preko svojih drajvera; Raspberry
+Pi 5 preko zone <code>cpu-thermal</code>; Intel procesori preko
+<code>coretemp</code>.</li>
+<li>U Tvrđavi (kasnije): ACPI termalne zone i registri samog procesora,
+preko male usluge za senzore, samo kad ih hardver ima.</li>
+<li>Računar bez senzora (neke virtuelne mašine) jednostavno nema
+pokazatelj.</li>
+</ul>
+<p><strong>Inspirisano sa:</strong> BeOS Deskbar (BeOS, 1998), gde su
+male „replike” pored sata pokazivale stanje sistema i klikom otvarale
+svoj program; RISC OS ikonska traka (RISC OS, 1987), gde je svaka ikona
+stanja na dnu ekrana i vrata njenog programa. Najbliže postojeće: GNOME
+i KDE apleti za senzore i alati drugih proizvođača na Windows-u i
+macOS-u (HWiNFO, iStat Menus). NBPOS to ugrađuje, drži tiho i vezuje za
+zadatke koji prave toplotu.</p>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Jedan demo za zadatke, temperaturu i Mapu:
+<code>docs/html/sr/demo/neo-zadaci-mapa.html</code> (EN:
+<code>docs/html/en/demo/neo-tasks-map.html</code>), i video od 0:40
+snimljen iz njega, <code>docs/video/sr/NBPOS-zadaci-mapa-sr.mp4</code>
+(EN: <code>docs/video/en/NBPOS-tasks-map-en.mp4</code>), sa oznakom
+„plan, još nije kodirano”.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 205 (<a
+href="WRITE-SEND-TALK.sr.html">WRITE-SEND-TALK.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>206</td>
+<td>Reč <em>zadatak</em> u Tvrđavi i Neo DOS-u: <code>TASKS</code> (i
+<code>STATUS</code>), <code>BREAK n</code>; programi sa brojem, imenom i
+stanjem</td>
+</tr>
+<tr class="even">
+<td>207</td>
+<td>Domar: zadaci grupisani po programu, procesor i memorija po zadatku,
+zatvori, pauziraj, <em>Zašto ovo radi?</em></td>
+</tr>
+<tr class="odd">
+<td>208</td>
+<td>Usluga za senzore: <code>hwmon</code> i termalne zone u Linux
+kutiji, zatim ACPI termalne zone u Tvrđavi; jedan spisak senzora sa
+granicama</td>
+</tr>
+<tr class="even">
+<td>209</td>
+<td>Pokazatelj na Traci: broj, boje, prelazak mišem, klik na stranu
+<em>Temperatura</em> u Domaru sa grafikom sata; Dijana se hladi;
+prekidač Lako/Pro</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>4 čovek-meseca</strong>: zadaci u Neo DOS-u i Tvrđavi
+0,5, Domar 2, usluga za senzore 1, pokazatelj na Traci 0,5. Svaki korak
+sa testom pokretanja ili testom snimka ekrana, kao koraci za radnu
+površinu. Preimenovanje radnih prostora u Lisa stilu u Projekte je već u
+dokumentaciji.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="BEOS-HAIKU.sr.html">BEOS-HAIKU.sr.md</a>, <a
+href="RISC-OS.sr.html">RISC-OS.sr.md</a>, <a
+href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>.</p>
+</body>
+</html>

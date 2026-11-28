@@ -271,8 +271,10 @@ link, Shift = ask; program icons on the Bar accept drops. Neo Kit gives
 it to every program; Linux box programs get the basics through the usual
 drag-and-drop protocols. About 4 person-months, coding steps 190 to 193
 (<a href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>).</li>
-<li>Tasks, Pads (templates), no Save button, Set aside, Jump key,
-universal Move/Copy/Properties/Again/Undo keys.</li>
+<li>Projects (the Lisa-style task workspaces, renamed so that
+<em>task</em> means a running program), Pads (templates), no Save
+button, Set aside, Jump key, universal Move/Copy/Properties/Again/Undo
+keys.</li>
 <li><strong>The language can be changed while the system runs</strong>,
 without a restart and without losing open documents: from a menu-bar
 item and from Settings. Latin and Cyrillic script switch separately from
@@ -323,11 +325,12 @@ test build (<a href="RESIDENTS.html">RESIDENTS.md</a>).</li>
 </ul>
 <p><strong>Apps (P0 first)</strong></p>
 <ul>
-<li>Cabinet (file manager, dual pane), Shell, Neo BASIC, Quill, Abacus,
-Letter (mail), Browser, Album, Gramophone, Cinema, Calendar and
-contacts, Keyring, Arcade (emulators and boxes, with a Classic Mac
-emulator: <a href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>),
-Keeper, Readers.</li>
+<li>Cabinet (file manager, dual pane), Caretaker (tasks and
+temperature), Map, Shell, Neo BASIC, Quill, Abacus, Letter (mail),
+Browser, Album, Gramophone, Cinema, Calendar and contacts, Keyring,
+Arcade (emulators and boxes, with a Classic Mac emulator: <a
+href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>), Keeper,
+Readers.</li>
 <li>Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen
 and a beatmaker, tracker exchange (<a href="MUSIC.html">MUSIC.md</a>);
 FilmCraft (video editor, based on Kdenlive), PhotoCraft (image editor,
@@ -424,6 +427,36 @@ line; HTML when a document needs layout or goes out as mail or an
 e-book.</li>
 <li>About 24 person-months, coding steps 194 to 205; an HTML demo and a
 short video (SR and EN).</li>
+</ul>
+<p><strong>Tasks, temperature and maps</strong> (added 28 November 2026;
+details in <a href="TASKS.html">TASKS.md</a> and <a
+href="MAP.html">MAP.md</a>)</p>
+<ul>
+<li><strong>A running program is a task [lite]:</strong> the same word
+in Caretaker (the system monitor), Neo DOS (<code>TASKS</code>,
+<code>STATUS</code>, <code>BREAK n</code>), Meter, Lock and Help;
+<em>process</em> only in kernel and Linux box text. Inspired by: AmigaOS
+Exec (Amiga, 1985), Windows Task Manager (1996).</li>
+<li><strong>Temperature on the Bar [lite]:</strong> a quiet thermometer
+and one number next to the clock (the warmer of processor and graphics
+card), grey, amber or red against each part's own limit; hover for every
+sensor, click for Caretaker's <em>Temperature</em> page with the last
+hour and the tasks that caused the heat. Pro mode on, Easy mode off.
+Read through Linux <code>hwmon</code> (<code>k10temp</code> for the Zen
+2 reference PC, <code>xe</code> for the Arc B580,
+<code>cpu-thermal</code> on the Raspberry Pi 5), later ACPI in the
+Fortress. Inspired by: BeOS Deskbar (1998), RISC OS iconbar (1987).</li>
+<li><strong>Map [lite]:</strong> offline OpenStreetMap maps, routes on
+foot, by bike and by car, search with no account, GPX and KML files;
+<strong>every address in every program is a place</strong> (the address
+datatype: click to open in Map, Route from here); Send location in Talk,
+places in Calendar and DreamCatcher, Insert map in Quill and Letter;
+<strong>school mode</strong> with assembly points and trip meeting
+points through SchoolDesk. Inspired by: OpenStreetMap (2004), Organic
+Maps (2021), OsmAnd (2010), Amiga datatypes (1992), Apple data detectors
+(2007).</li>
+<li>Coding steps 206 to 209 (tasks and temperature, about 4
+person-months) and 210 to 214 (Map, about 10 person-months).</li>
 </ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
 9 from Bell Labs and to Ed Wood's film <em>Plan 9 from Outer
@@ -712,6 +745,8 @@ everywhere</li>
 <li>One document in three modes (plain text, Markdown, HTML), straight
 into mail (Quill and Letter)</li>
 <li>Talk: chat and files on the local network with no account</li>
+<li>Every address is a place: click an address in any program to open it
+in Map, offline</li>
 </ol>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NETWORK-DATA.html">NETWORK-DATA.md</a> · <a
@@ -734,7 +769,8 @@ href="PLAN9.html">PLAN9.md</a> · <a
 href="DREAMCATCHER.html">DREAMCATCHER.md</a> · <a
 href="TOGETHER.html">TOGETHER.md</a> · <a
 href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a> · <a
-href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a></p>
+href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a> · <a
+href="TASKS.html">TASKS.md</a> · <a href="MAP.html">MAP.md</a></p>
 <h2 id="concept-hardware-separate-not-needed">Concept hardware
 (separate, not needed)</h2>
 <blockquote>
