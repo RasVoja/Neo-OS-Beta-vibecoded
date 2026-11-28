@@ -293,6 +293,38 @@ demand but the default image carries thousands</td>
 <td>[done] in part</td>
 </tr>
 <tr class="even">
+<td>20</td>
+<td><strong>An installer that shows its plan and can undo</strong></td>
+<td>Before writing anything the installer lists every step as a plain
+sentence (<em>Shrink "Data" from 900 GB to 700 GB. Make "Neo" 200
+GB.</em>), never touches the Windows system or EFI partition, and keeps
+an undo record that later removes only what it added, from the live
+stick (<a href="INSTALLER.html">INSTALLER.md</a>). Inspired by: Enhancer
+PartitionWizard (AmigaOS 4), HDToolBox (AmigaOS, 1990), Boot Camp
+Assistant (2006)</td>
+<td>Ubuntu and Fedora installers show a summary but no undo; Windows
+Setup and macOS have no plan in words</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td><strong>A start of the system you can read, edit and take
+back</strong></td>
+<td>The start stays one readable script,
+<code>S:Startup-Sequence</code>; the Startup Editor shows each line with
+the seconds it costs and a switch, and holding Esc (or both mouse
+buttons) at the splash opens a boot menu with <em>Safe start</em> and
+<em>Start as last time it worked</em> (<a
+href="ADVANCED.html">ADVANCED.md</a>). Inspired by: AmigaOS
+<code>Startup-Sequence</code> (1985) and Early Startup Control
+(Kickstart 2.0, 1990)</td>
+<td>Windows has msconfig and a Startup tab, but the start itself is
+hidden; Linux has readable systemd units and
+<code>systemd-analyze</code>, but no editor for ordinary users; macOS
+has only Login Items</td>
+<td>[lite]</td>
+</tr>
+<tr class="even">
 <td>18</td>
 <td><strong>Talk: chat and files with no account</strong></td>
 <td>Computers on the same network find each other by themselves (mDNS),

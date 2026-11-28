@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Napredne funkcije: dublje ideje, neke za 2.0</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="napredne-funkcije-dublje-ideje-neke-za-20">Napredne funkcije:
+dublje ideje, neke za 2.0</h1>
+<p><a href="../html-en/ADVANCED.html">English</a> · <strong>Srpski</strong> · Plan,
+28. novembar 2026.</p>
+<p>Ovih jedanaest ideja došlo je iz diskusije i teže su od većine plana:
+neke zalaze duboko u pokretanje sistema, neke traže mnogo posla oko
+kompatibilnosti. Sve su <strong>[lite]</strong> (samo softver, na
+običnim x86_64 i ARM računarima, Neo hardver nije potreban). X1 je
+<strong>materijal za 2.0</strong>; ostale mogu stići i pre 1.0 ako bude
+vremena. Gde deo već postoji u planu, red to kaže i računa se samo novi
+deo.</p>
+<p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
+proveriti, red to i kaže.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Funkcija u NBPOS-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X1</td>
+<td><strong>AxRT: AROS programi kao Neo programi</strong> (2.0)</td>
+<td>AROS i AmigaOS programi <strong>prevedeni iz izvornog koda</strong>
+uz AxRT runtime rade na Neo-u kao obični programi, bez emulatora:
+otvaraju Neo prozore i vide Neo volumene. To je brži put do sloja
+AmigaOS API-ja (A1 u <a href="AMIGA.sr.html">AMIGA.sr.md</a>); stari 68k
+programi bez izvornog koda i dalje rade u FS-UAE (A8). AxRT je pod AROS
+Public License, pa ide kao zaseban program</td>
+<td>AxRT, AROS runtime za Linux (oko 2019-2020; autora i godinu treba
+proveriti); AROS koji radi na Linux-u (od 1990-ih)</td>
+<td>Wine pokreće Windows programe bez emulatora; Darling za macOS
+programe</td>
+</tr>
+<tr class="even">
+<td>X2</td>
+<td><strong>Meni pri pokretanju držanjem tastera</strong></td>
+<td>Drži <strong>Esc</strong> (ili oba dugmeta miša, kao na Amigi, ili
+dug pritisak na ekranu osetljivom na dodir) dok se vidi Neo uvodna
+slika: meni sa uređajem za pokretanje, prethodnim sistemom (A ili B),
+<strong>Bezbednim pokretanjem</strong> (bez stavki za pokretanje,
+podrazumevana tema, 1920x1080), <strong>Prikaži svaki red</strong>
+(opširno pokretanje), <strong>Pokreni kao poslednji put kad je
+radilo</strong> i Uređivačem pokretanja (X3)</td>
+<td>Amiga Early Startup Control, oba dugmeta miša pri uključivanju
+(Kickstart 2.0, 1990); Mac Startup Manager, drži Option (doba Mac OS
+X-a)</td>
+<td>Windows F8 bezbedni režim (Windows 95, 1995), GRUB meni uz
+Shift</td>
+</tr>
+<tr class="odd">
+<td>X3</td>
+<td><strong>Neo uređivač pokretanja</strong></td>
+<td>Pokretanje sistema ostaje jedan čitljiv tekstualni fajl,
+<code>S:Startup-Sequence</code>, plus <code>S:User-Startup</code> za
+korisnikove redove. Uređivač prikazuje svaki red kao stavku: šta
+montira, koji servis ili program pokreće, <strong>koliko sekundi
+košta</strong>, prekidač za isključivanje, <em>Pokreni kasnije</em> (kad
+se sto već pojavi) i prevlačenje za redosled. Svaka promena se čuva, pa
+meni pri pokretanju može da se vrati na poslednje pokretanje koje je
+radilo</td>
+<td>AmigaOS <code>S:Startup-Sequence</code> (1985),
+<code>User-Startup</code> i <code>WBStartup</code> (AmigaOS 2.0,
+1990)</td>
+<td>Windows msconfig (1998) i kartica <em>Pokretanje</em> u Task
+Manager-u (2012), <code>systemd-analyze</code> (2010), macOS Login
+Items</td>
+</tr>
+<tr class="even">
+<td>X4</td>
+<td><strong>Stack &amp; Tile</strong></td>
+<td>Prevuci jezičak prozora na drugi prozor i postaju jedan prozor sa
+dve kartice (<strong>Stack</strong>); drži Super i prisloni dva prozora
+ivicom i pomeraju se i menjaju veličinu kao jedan
+(<strong>Tile</strong>); grupa se može sačuvati sa Projektom. Ne treba
+poseban menadžer prozora za slaganje, a za one koji ovo ne koriste ništa
+se ne menja. Opisano kao H3 u <a
+href="BEOS-HAIKU.sr.html">BEOS-HAIKU.sr.md</a>; ovaj korak to kodira</td>
+<td>Haiku Stack &amp; Tile (Haiku, 2010-te; počelo kao studentski
+projekat, detalj treba proveriti); BeOS jezičci prozora koji klize
+(1990-te)</td>
+<td>Windows Snap (2009) i Snap Layouts (2021), kartice prozora u macOS-u
+(2016), kartice u Fluxbox-u</td>
+</tr>
+<tr class="odd">
+<td>X5</td>
+<td><strong>Sistemsko iscrtavanje fontova</strong></td>
+<td>Jedan servis za fontove za svaki Neo program i za Linux kutiju:
+glačanje ivica (sivo ili po podpikselima), hinting (bez, blag, pun),
+blago podebljanje tankih poteza, po ekranu i po razmeri, podešeno jednom
+u Podešavanja › Fontovi. Srpski kako treba: kad je izabran srpski jezik,
+kurzivna ćirilična б, г, д, п, т dobijaju srpske oblike (OpenType
+<code>locl</code>)</td>
+<td>FreeType (1996) i HarfBuzz (2000-te); Amiga konturni fontovi preko
+<code>bullet.library</code> (AmigaOS 2.04, 1991); MorphOS mašina za
+fontove (detalj treba proveriti)</td>
+<td>Windows ClearType (2000), glačanje fontova u macOS-u</td>
+</tr>
+<tr class="even">
+<td>X6</td>
+<td><strong>Poseban ekran za program</strong></td>
+<td>Program može da zatraži <strong>svoj ekran</strong> (svoju
+rezoluciju, boje i osvežavanje) umesto prozora na zajedničkom stolu:
+Arkada, FilmCraft pregled preko celog ekrana, igre, prezentacija.
+Povlačenje ekrana (A10 u <a href="AMIGA.sr.html">AMIGA.sr.md</a>) ga
+spušta da se vidi sto iza; Super+M ide na sledeći ekran</td>
+<td>Amiga posebni ekrani u Intuition-u (AmigaOS 1.0, 1985), koje je
+MorphOS zadržao</td>
+<td>macOS prostori preko celog ekrana (2011), virtuelne radne površine u
+X11 menadžerima prozora</td>
+</tr>
+<tr class="odd">
+<td>X7</td>
+<td><strong>Jedna skripta upravlja svakim programom</strong></td>
+<td>Svaki Neo program već ima <strong>Lux port</strong> (<a
+href="FEATURES.sr.html">FEATURES.sr.md</a>). Most omogućava da Neo DOS
+skripta ili Lua skripta dohvati otvorene programe po imenu:
+<code>ADDRESS PERO OPEN "HOME:Izveštaj"</code>, pa
+<code>ADDRESS PISMO SEND TO "Marko"</code>. <strong>Gledaj me</strong>
+snima ono što radiš u programu kao skriptu koju možeš da pročitaš i
+izmeniš. Brava pita prvi put kad skripta jednog programa upravlja
+drugim</td>
+<td>ARexx (Vilijam S. Hejvs, Amiga, 1987; uz AmigaOS 2.0, 1990); Lua
+skripte na MorphOS-u (detalj treba proveriti); snimanje u AppleScript-u
+(1993)</td>
+<td>macOS Automator <em>Watch Me Do</em> (2009), Windows PowerShell COM
+skripte</td>
+</tr>
+<tr class="even">
+<td>X8</td>
+<td><strong>Mrežno štampanje bez drajvera</strong></td>
+<td>Štampači na mreži (IPP Everywhere, AirPrint) sami se pojave kao
+ikone <code>PRT:</code> na stolu; ništa se ne instalira na svakom
+računaru. Jedan Neo računar može da deli svoj USB štampač sa celom
+učionicom, a Školska klupa nastavniku pokazuje red štampanja
+odeljenja</td>
+<td>AmigaOS uređaji <code>PRT:</code> i <code>PAR:</code> (1985); mrežni
+uređaji za štampač u stilu <code>NETPAR:</code> na Amigi i MorphOS-u
+(detalj treba proveriti); CUPS (1999), IPP Everywhere (2013)</td>
+<td>Apple AirPrint (2010), Mopria (2013)</td>
+</tr>
+<tr class="odd">
+<td>X9</td>
+<td><strong>Unija foldera koja se vidi</strong></td>
+<td>Montiranje unije i pogled po programu već su u planu (Plan 9 koraci
+160 do 167, <a href="PLAN9.sr.html">PLAN9.sr.md</a>). Ovo dodaje vidljivi
+deo: u Ormaru Pro folder unije ima malu oznaku složenih slojeva, a
+<em>Prikaži slojeve</em> kaže koji fajl dolazi iz sistema, teme, od
+korisnika ili sa mreže. U Bravi se pogled svakog programa može otvoriti
+kao folder: ono čega nema u njemu za taj program ne postoji</td>
+<td>Plan 9 from Bell Labs union direktorijumi (1992); AmigaOS
+<code>ASSIGN ADD</code> (AmigaOS 2.0, 1990)</td>
+<td>UnionFS (2004), Linux overlayfs (2014)</td>
+</tr>
+<tr class="even">
+<td>X10</td>
+<td><strong>Neo mrežni disk</strong></td>
+<td>Folder na NAS-u, Raspberry Pi-ju ili drugom NBPOS računaru montira
+se kao ikona diska sa imenom (<code>PI:</code>, <code>NAS:</code>) preko
+<code>p9fs</code>, 9P prenosa koji je već u planu (<a
+href="PLAN9.sr.html">PLAN9.sr.md</a>); NBPOS računari i Pi ploče na kućnoj
+mreži nalaze se sami, a gde nema 9P koristi se SMB. Ključevi iz
+Ključara; Brava navodi vezu</td>
+<td>Plan 9 9P protokol (1992); RISC OS ShareFS (Acorn, rane 1990-te;
+godinu treba proveriti)</td>
+<td>SMB i deljeni folderi u Windows-u, NFS (1984), Apple AFP</td>
+</tr>
+<tr class="odd">
+<td>X11</td>
+<td><strong>Neo Starter Pack</strong></td>
+<td>Posle instalacije, prvo pokretanje postavlja nekoliko običnih
+pitanja, svako se može preskočiti: ime i nalog, mreža, koliko
+privatnosti (nivo Brave), koje pakete uzeti iz Riznice (Škola,
+Kancelarija, Stvaranje, Retro, Programer), tema, i moto ili koan kojim
+te Dijana pozdravlja. Ništa se nikud ne šalje</td>
+<td>Chrysalis, paket softvera MorphOS zajednice (godinu treba
+proveriti); podešavanje pri prvom pokretanju u Ubuntu-u (GNOME Initial
+Setup, 2010-te)</td>
+<td>macOS Setup Assistant (2001), Windows OOBE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-i-video">Demo i video</h2>
+<p><code>docs/html/sr/demo/neo-napredno.html</code> (EN:
+<code>neo-advanced.html</code>) i video
+<code>docs/video/sr/NBPOS-napredno-sr.mp4</code> (EN:
+<code>NBPOS-advanced-en.mp4</code>), sa oznakom „plan, još nije
+kodirano”.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 232 (<a href="INSTALLER.sr.html">INSTALLER.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>233</td>
+<td>AxRT kao zaseban program; tri AROS programa prevedena i pokrenuta u
+Neo prozorima (2.0)</td>
+</tr>
+<tr class="even">
+<td>234</td>
+<td>Meni pri pokretanju: provera držanog tastera na uvodnoj slici,
+bezbedno pokretanje, opširno pokretanje, prethodni sistem, <em>poslednji
+put kad je radilo</em></td>
+</tr>
+<tr class="odd">
+<td>235</td>
+<td>Neo uređivač pokretanja: <code>S:Startup-Sequence</code> i
+<code>S:User-Startup</code>, sekunde po redu, uključi i isključi,
+pokreni kasnije, istorija</td>
+</tr>
+<tr class="even">
+<td>236</td>
+<td>Stack &amp; Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa
+Projektima</td>
+</tr>
+<tr class="odd">
+<td>237</td>
+<td>Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i
+Linux kutiju, srpski <code>locl</code> oblici</td>
+</tr>
+<tr class="even">
+<td>238</td>
+<td>Poseban ekran: zahtev za ekran u Neo Kit-u, koriste ga Arkada i
+FilmCraft, uz povlačenje ekrana</td>
+</tr>
+<tr class="odd">
+<td>239</td>
+<td>Most za skripte: <code>ADDRESS</code> u Neo DOS-u, Lua veza sa Lux
+portovima, pitanje Brave</td>
+</tr>
+<tr class="even">
+<td>240</td>
+<td><em>Gledaj me</em> snimač za Lux skripte</td>
+</tr>
+<tr class="odd">
+<td>241</td>
+<td>Mrežno štampanje: pronalaženje IPP Everywhere i AirPrint štampača,
+ikone <code>PRT:</code>, deljenje USB štampača, red štampanja
+odeljenja</td>
+</tr>
+<tr class="even">
+<td>242</td>
+<td>Unija foldera u Ormaru Pro (oznaka slojeva, <em>Prikaži
+slojeve</em>) i pogled po programu u Bravi</td>
+</tr>
+<tr class="odd">
+<td>243</td>
+<td>Neo mrežni disk: pronalaženje na kućnoj mreži, <code>p9fs</code>
+montiran kao ikona diska, SMB kao rezerva</td>
+</tr>
+<tr class="even">
+<td>244</td>
+<td>Neo Starter Pack: pitanja pri prvom pokretanju, paketi iz Riznice,
+moto ili koan</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>22 čovek-meseca</strong> novog posla: AxRT 6, meni pri
+pokretanju 1, uređivač pokretanja 1,5, Stack &amp; Tile 2, fontovi 1,5,
+posebni ekrani 1,5, most za skripte i Gledaj me 3, mrežno štampanje 2,
+pogled na uniju 1, mrežni disk 1, Starter Pack 1,5. Samo montiranje
+unije, pogled po programu i <code>p9fs</code> ostaju računati u <a
+href="PLAN9.sr.html">PLAN9.sr.md</a>.</p>
+<p><strong>Jedinstvena funkcija 21</strong> (<a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>): pokretanje
+sistema koje možeš da pročitaš, izmeniš i vratiš.</p>
+<p>Vidi i <a href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
+href="PLAN9.sr.html">PLAN9.sr.md</a>, <a
+href="BEOS-HAIKU.sr.html">BEOS-HAIKU.sr.md</a>, <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>, <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>.</p>
+</body>
+</html>

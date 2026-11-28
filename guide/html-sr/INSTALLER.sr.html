@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Instaler i drajveri: sa štapića na disk, i pravi
+drajveri</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="instaler-i-drajveri-sa-štapića-na-disk-i-pravi-drajveri">Instaler i
+drajveri: sa štapića na disk, i pravi drajveri</h1>
+<p><a href="../html-en/INSTALLER.html">English</a> · <strong>Srpski</strong> · Plan,
+28. novembar 2026.</p>
+<p><strong>Gde smo danas:</strong> instalera još nema. ISO je živi
+sistem i sam ništa ne upisuje na disk (<a
+href="BUILD-ISO.sr.html">BUILD-ISO.sr.md</a>, odeljak 6). Tvrđava već
+pokreće drajver tek kad nađe njegov uređaj (USB, NVMe, virtio, ulaz),
+ali ništa se ne preuzima niti ažurira. Ova strana planira oboje. Sve
+ovde je <strong>[lite]</strong>: samo softver, na običnim x86_64 i ARM
+računarima.</p>
+<h2 id="nbpos-instaler-lite">NBPOS Instaler [lite]</h2>
+<p>Grafički instaler, pokreće se sa živog stola (<em>Instaliraj na ovaj
+računar</em>) ili iz menija pri pokretanju. Pet ekrana:</p>
+<ol type="1">
+<li><strong>Jezik i tastatura</strong> (srpski latinica ili ćirilica,
+engleski UK ili US, ostali).</li>
+<li><strong>Ovaj računar:</strong> šta je pregled hardvera našao
+(procesor, grafika, diskovi, mreža, zvuk), sa zelenom, narandžastom ili
+crvenom oznakom za svaki deo: radi, radi uz drajver iz Riznice, još nije
+podržano. Ništa se ne instalira ako sam disk nije podržan.</li>
+<li><strong>Gde:</strong> slika svakog diska kao traka obojenih
+particija sa imenima, veličinama i onim što je na njima (Windows, Linux,
+podaci, slobodno). Tri izbora:
+<ul>
+<li><strong>Pored Windows-a</strong> (podrazumevano kad se nađe
+Windows): koristi slobodan prostor, ili smanji particiju sa podacima
+koju korisnik izabere (nikad sistemsku Windows particiju), klizačem i sa
+veličinom koja ostaje svakoj;</li>
+<li><strong>Ceo disk</strong> (tek pošto se otkuca ime diska za
+potvrdu);</li>
+<li><strong>Ručno:</strong> uređivač particija (napravi, obriši, promeni
+veličinu, formatiraj, imenuj), isti alat kao kasniji program
+Diskovi.</li>
+</ul></li>
+<li><strong>Plan:</strong> po jedna obična rečenica za svaki korak
+(<em>Smanji „Podaci” sa 900 GB na 700 GB. Napravi „Neo” od 200 GB. Dodaj
+stavku za pokretanje „Neo Boing Platinum OS”</em>), i dugme
+<strong>Uradi</strong>. Pre toga se ništa ne upisuje.</li>
+<li><strong>Gotovo:</strong> napredak sa preostalim vremenom, pa
+<em>Ponovo pokreni</em>. Instaler čuva <strong>zapis za
+vraćanje</strong>: stavka za pokretanje i Neo particija mogu se kasnije
+ukloniti sa živog štapića, a Windows ostaje netaknut.</li>
+</ol>
+<p><strong>Pravila, uvek:</strong> nikad ne piši na sistemsku Windows
+particiju ni na njenu EFI sistemsku particiju (posebna mala Neo
+particija za fajlove za pokretanje kad god može); pokaži plan pre
+pisanja; traži ime diska pre nego što se išta obriše; vodi zapisnik koji
+korisnik može da pročita. Na referentnom PC-ju (ASUS WRX80, NVMe,
+Windows 11 pored) ovo je prvi put za testiranje.</p>
+<p><strong>Inspirisano sa (platforma, godina):</strong> Enhancer
+PartitionWizard (AmigaOS 4, 2010-te) i MorphOS instaler (od 2002) za
+jednostavan vođen stil (detalje treba proveriti); HDToolBox (AmigaOS,
+1990) za prikaz diska kao particija sa imenima; GParted (2004) za
+uređivač; Ubuntu Ubiquity instaler (2006) i macOS Boot Camp Assistant
+(2006) za <em>pored drugog sistema</em> sa klizačem.</p>
+<h2 id="pregled-hardvera-i-ponuda-drajvera-lite">Pregled hardvera i
+ponuda drajvera [lite]</h2>
+<p>Pri prvom pokretanju (i iz Podešavanja › Ovaj računar u svako doba)
+NBPOS navodi svaki <strong>PCI i USB uređaj</strong> i svaki ACPI uređaj
+koji može da pročita, i poredi ih sa lokalnom tabelom poznatih
+uređaja:</p>
+<ul>
+<li><strong>Radi:</strong> drajver Tvrđave ili Linux kutije je već u
+slici sistema.</li>
+<li><strong>Treba drajver ili firmver iz Riznice:</strong> na primer
+firmver za Wi-Fi, GuC i HuC firmver za Intel Arc karticu ili drajver za
+štampač. NBPOS pokaže ime uređaja, ime drajvera, <strong>na čemu je
+zasnovan, licencu i izvor</strong>, i veličinu, pa pita. Samo potpisani
+paketi; ista provera potpisa kao za Obnovu; drajver se jednim klikom
+može ponovo ukloniti.</li>
+<li><strong>Ažuriranja firmvera uređaja</strong> (SSD, dok, tastatura,
+BIOS gde ih proizvođač objavljuje) nude se preko <strong>fwupd i
+LVFS</strong>, nikad nasilno, uz napomenu da laptop bude na struji.</li>
+<li><strong>Još nije podržano:</strong> navedeno pošteno, sa vezom za
+prijavu (<a href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a>), da ga
+sledeće izdanje doda.</li>
+<li><strong>Bez interneta:</strong> živi štapić nosi najčešći firmver,
+pa Wi-Fi često radi i pre nego što ima mreže.</li>
+</ul>
+<p>Brava prikazuje svako preuzimanje; ništa se ne šalje o tvom hardveru
+osim ako izabereš <em>Pošalji ovaj spisak</em> da pomogneš projektu.</p>
+<p><strong>Inspirisano sa (platforma, godina):</strong> Windows Update
+koji nudi drajvere za uređaje (Windows 98, 1998, i od Windows Viste);
+Ubuntu <em>Dodatni drajveri</em> (2008) i njegov hardware enablement
+stack; fwupd i Linux Vendor Firmware Service (2015); spisak hardvera u
+Haiku-ovom <em>O ovom sistemu</em>; AmigaOS <code>DEVS:</code> gde je
+svaki drajver jedan vidljiv fajl.</p>
+<h2 id="demo-i-video">Demo i video</h2>
+<p><code>docs/html/sr/demo/neo-instaler.html</code> (EN:
+<code>neo-installer.html</code>) i video od 0:45
+<code>docs/video/sr/NBPOS-instaler-kit-sr.mp4</code> (EN:
+<code>NBPOS-installer-kit-en.mp4</code>), sa oznakom „plan, još nije
+kodirano”; zajedno sa <a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 228 (<a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>229</td>
+<td>Pregled hardvera: spiskovi PCI, USB i ACPI uređaja, tabela poznatih
+uređaja, strana Ovaj računar sa zelenim, narandžastim i crvenim
+oznakama</td>
+</tr>
+<tr class="even">
+<td>230</td>
+<td>Mašina za particije: čitanje GPT i MBR, pravljenje, promena veličine
+(smanjivanje NTFS-a preko ntfsresize u Linux kutiji), formatiranje FAT32
+i Neo fajl sistema; QEMU test sa slikom diska nalik Windows-u</td>
+</tr>
+<tr class="odd">
+<td>231</td>
+<td>Ekrani Instalera, rečenice plana, zapis za vraćanje, stavka za
+pokretanje (UEFI)</td>
+</tr>
+<tr class="even">
+<td>232</td>
+<td>Ponude drajvera i firmvera iz Riznice, fwupd i LVFS, uklanjanje
+drajvera, <em>Pošalji ovaj spisak</em></td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>10 čovek-meseci</strong>: pregled hardvera 2, mašina za
+particije 3, ekrani instalera i vraćanje 3, ponude drajvera 2. Faza 1 iz
+<a href="BUILD-ISO.sr.html">BUILD-ISO.sr.md</a> (ručni dual boot) ostaje
+način za testiranje pre koraka 231.</p>
+<p><strong>Jedinstvena funkcija 20</strong> (<a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>): instaler
+pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji
+uklanja samo ono što je dodao.</p>
+<p>Vidi i <a href="BUILD-ISO.sr.html">BUILD-ISO.sr.md</a>, <a
+href="SECURE-BOOT.sr.html">SECURE-BOOT.sr.md</a>, <a
+href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>.</p>
+</body>
+</html>

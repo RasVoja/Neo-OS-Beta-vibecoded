@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo DOS naredbe: šta radi danas i šta dolazi iz AmigaDOS-a i
+MorphOS-a</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="neo-dos-naredbe-šta-radi-danas-i-šta-dolazi-iz-amigados-a-i-morphos-a">Neo
+DOS naredbe: šta radi danas i šta dolazi iz AmigaDOS-a i MorphOS-a</h1>
+<p><a href="../html-en/NEO-DOS.html">English</a> · <strong>Srpski</strong> · Plan,
+28. novembar 2026.</p>
+<p>Neo DOS je komandna linija NBPOS-a, u duhu AmigaDOS-a: cele reči,
+argumenti sa imenima, greške običnim jezikom. Sve ovde je
+<strong>[lite]</strong>: samo softver, na običnim x86_64 i ARM
+računarima.</p>
+<h2 id="u-iso-u-danas">U ISO-u danas</h2>
+<p><code>DIR</code> sa šablonima <code>*</code> i <code>?</code>,
+<code>TYPE</code>, <code>MORE</code>, <code>EDIT</code>,
+<code>COPY</code>, <code>MOVE</code>, <code>DELETE</code>,
+<code>RENAME</code>, <code>TOUCH</code>, <code>TREE</code>,
+<code>FIND</code>, <code>SEARCH</code>, <code>HEAD</code>,
+<code>TAIL</code>, <code>SORT</code>, <code>UNIQ</code>,
+<code>TAC</code>, <code>NUMBER</code>, <code>WC</code>,
+<code>CMP</code>, <code>HEXDUMP</code>, <code>REPLACE</code>,
+<code>CALC</code>, <code>ECHO</code> sa <code>&gt;</code> i
+<code>&gt;&gt;</code>, <code>EXECUTE</code> skripte sa
+<code>IF [NOT] EXISTS</code>, <code>FOR ... IN ... DO</code>,
+<code>REPEAT</code>, <code>WAIT</code>, <code>SET</code>,
+<code>ALIAS</code>, <code>PROMPT</code>, <code>HISTORY</code> i
+<code>!!</code>, <code>SAVECFG</code> u <code>s/user-startup</code>,
+<code>RUN</code>, <code>CD</code>, <code>INFO</code>, <code>DATE</code>,
+<code>TIME</code>, <code>BOOTLOG</code>, <code>USB</code>,
+<code>PCI</code>, <code>VERSION</code>, <code>HELP</code>,
+<code>ENDCLI</code>, i skrivene naredbe iz <a
+href="EASTER-EGGS.sr.html">Skrivene škrinje</a> (<code>BOING</code>,
+<code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
+<code>ULLA</code>, <code>KNIGHT</code>). Izvorni kod:
+<code>user/neodos/src/main.rs</code>.</p>
+<h2 id="plan-iz-amigados-a">Plan: iz AmigaDOS-a</h2>
+<p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
+proveriti, red to i kaže.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Naredba u Neo DOS-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td><strong><code>ASSIGN</code> sa svim opcijama</strong></td>
+<td><code>ASSIGN POSAO: HOME:Firma/2026</code> pravi logičko ime;
+<code>ADD</code> dodaje još jedan folder iza imena
+(<code>ASSIGN FONTS: HOME:MojiFontovi ADD</code>), <code>PREPEND</code>
+ga stavlja ispred, <code>REMOVE</code> ga skida, <code>DEFER</code>
+razrešava ime tek kad se prvi put upotrebi, <code>PATH</code> čuva
+putanju i traži je svaki put. Neo dodatak: <code>ASSIGN SAVE</code> i
+<code>ASSIGN LOAD</code> čuvaju i vraćaju ceo skup imena. Ovo je Neo DOS
+lice unije montiranja iz <a href="PLAN9.sr.html">PLAN9.sr.md</a></td>
+<td>AmigaDOS <code>ASSIGN</code> (AmigaOS 1.0, 1985); <code>ADD</code>,
+<code>REMOVE</code>, <code>DEFER</code> i <code>PATH</code> (AmigaOS
+2.0, 1990); <code>PREPEND</code> (detalj treba proveriti)</td>
+<td>Unix simboličke veze i <code>mount --bind</code>, Windows
+<code>SUBST</code> (MS-DOS 3.1, 1985)</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td><strong>Šabloni: <code>NAREDBA ?</code></strong></td>
+<td>Svaka naredba opisuje svoje argumente jednim šablonom
+(<code>FROM/M/A,TO/A,ALL/S</code>); <code>COPY ?</code> ga prikaže i
+onda pita za svaki argument; <code>HELP COPY</code> to kaže rečima.
+Jezički paketi dodaju sinonime za ključne reči, pa radi i
+<code>KOPIRAJ OD ... DO ...</code></td>
+<td>AmigaDOS šabloni (1985), koje za svaku naredbu čita
+<code>ReadArgs</code> (AmigaOS 2.0, 1990)</td>
+<td>pomoć za parametre u PowerShell-u, <code>--help</code> u GNU
+alatima</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><strong>Šabloni sa <code>#?</code></strong></td>
+<td><code>COPY DH0:Docs/#? RAM:</code>, <code>CD SYS:Li#?</code>,
+<code>DELETE #?.bak</code>, <code>DIR ~(#?.info)</code> za „sve osim”.
+<code>*</code> i <code>?</code> rade i dalje kao danas</td>
+<td>AmigaDOS šabloni (AmigaOS 1.0, 1985)</td>
+<td>Unix glob šabloni, Windows džokeri</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td><strong><code>CHARSETCONVERT</code></strong></td>
+<td><code>CHARSETCONVERT stari.txt FROM CP1250 TO UTF-8</code>: pretvara
+tekst između UTF-8 i starijih kodnih strana, i srpskih (CP1250, CP1251,
+ISO 8859-2, ISO 8859-5, YUSCII); <code>FROM ?</code> pogodi kodnu stranu
+i kaže koliko je siguran</td>
+<td>alati za konverziju kodnih strana na AmigaOS 4 i MorphOS-u (detalj
+treba proveriti); Unix <code>iconv</code> (1990-te)</td>
+<td><code>recode</code>, meni <em>Encoding</em> u Notepad++</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td><strong><code>ASK</code> sa <code>IF WARN</code>, <code>ELSE</code>,
+<code>ENDIF</code></strong></td>
+<td>Interaktivne skripte: <code>ASK "Da kopiram i slike?"</code>
+odgovara da ili ne, a <code>IF WARN ... ELSE ... ENDIF</code> postupa po
+tome; uz to <code>SKIP</code> i <code>LAB</code> za skokove i
+<code>FAILAT</code> za to koliko greška sme da bude teška pre nego što
+skripta stane. Današnji <code>IF EXISTS</code> u jednom redu ostaje</td>
+<td>AmigaDOS <code>ASK</code>, <code>IF</code>, <code>ELSE</code>,
+<code>ENDIF</code>, <code>SKIP</code>, <code>LAB</code>,
+<code>FAILAT</code> (AmigaOS 1.0, 1985)</td>
+<td>Windows batch <code>CHOICE</code> i <code>IF ERRORLEVEL</code>
+(MS-DOS 6, 1993), <code>read</code> u ljusci</td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td><strong><code>CHANGETASKPRI</code></strong></td>
+<td><code>CHANGETASKPRI 2 TASK Pero</code> podiže ili spušta prioritet
+zadatka iz terminala (-5 do +5 za korisnika, više uz dozvolu Brave);
+isto što i klizač u Domaru (<a href="TASKS.sr.html">TASKS.sr.md</a>)</td>
+<td>AmigaDOS <code>CHANGETASKPRI</code> (AmigaOS 1.0, 1985)</td>
+<td>Unix <code>nice</code> i <code>renice</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="plan-iz-morphos-a">Plan: iz MorphOS-a</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Naredba u Neo DOS-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D7</td>
+<td><strong><code>MOUNT SSH:</code>, <code>SMB:</code>,
+<code>P9:</code></strong></td>
+<td><code>MOUNT SSH: korisnik@server</code>,
+<code>MOUNT SMB: //nas/slike AS SLIKE:</code>,
+<code>MOUNT P9: pi.local AS PI:</code>: mrežni folder postaje volumen sa
+imenom, isti onaj koji Ormar Pro prikazuje kao ikonu diska. Ključevi i
+lozinke iz Ključara; Brava navodi vezu. Neo DOS lice za
+<code>SSH:</code> (<a href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>
+K2) i Neo mrežni disk (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>
+X10)</td>
+<td>MorphOS fajl sistemi za SSH i SMB (2010-te; imena i godine treba
+proveriti); smbfs za AmigaOS (Olaf Bartel, 2000-te, detalj treba
+proveriti)</td>
+<td>sshfs (2004), <code>mount -t cifs</code>, Windows
+<code>NET USE</code></td>
+</tr>
+<tr class="even">
+<td>D8</td>
+<td><strong><code>MIRROR</code></strong></td>
+<td><code>MIRROR HOME:Slike TO NAS:Slike</code> čini jedno stablo
+foldera istim kao drugo, kopirajući samo ono što se promenilo. Uvek prvo
+pokaže plan (<em>kopiraj 12 fajlova, obriši 3</em>) i pita;
+<code>DELETE</code> je isključen dok ga ne zatražiš</td>
+<td>MorphOS alati u stilu MirrorCopy (detalj treba proveriti);
+<code>rsync</code> (1996)</td>
+<td>Windows <code>robocopy /MIR</code> (1990-te), FreeFileSync</td>
+</tr>
+<tr class="odd">
+<td>D9</td>
+<td><strong><code>AUTOMATE</code></strong></td>
+<td>Upravlja otvorenim programom iz skripte:
+<code>AUTOMATE PERO OPEN "HOME:Izveštaj"</code>,
+<code>AUTOMATE PISMO CLICK "Pošalji"</code>. Neo programi odgovaraju
+preko svog Lux porta (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a> X7);
+programi iz Linux kutije preko stabla pristupačnosti (AT-SPI2). Brava
+pita prvi put</td>
+<td>MorphOS alati za automatizaciju (detalj treba proveriti); ARexx
+(Amiga, 1987)</td>
+<td>macOS Automator (2005) i AppleScript, AutoHotkey (2003)</td>
+</tr>
+<tr class="even">
+<td>D10</td>
+<td><strong><code>NTP</code></strong></td>
+<td><code>NTP</code> odmah podesi sat sa mreže; <code>NTP AUTO</code> ga
+drži tačnim. Uz to vremenska zona za <code>DATE</code> i
+<code>TIME</code>, koji danas pokazuju UTC</td>
+<td>MorphOS alati za mrežni sat (detalj treba proveriti); Amiga SNTP
+alati; NTP (Dejvid L. Mils, 1985)</td>
+<td><code>chrony</code>, Windows Time servis</td>
+</tr>
+<tr class="odd">
+<td>D11</td>
+<td><strong><code>PING</code>, <code>ROUTE</code>,
+<code>TRACE</code></strong></td>
+<td>Provera mreže običnim rečima: <code>PING pi.local</code> (sa
+vremenom u ms i <em>nema odgovora</em> rečima), <code>ROUTE</code> za
+put iz ovog računara, <code>TRACE neo.example</code> za svaki skok na
+putu</td>
+<td>mrežne naredbe Amiga TCP stekova (AmiTCP, 1990-te) i MorphOS mrežnog
+steka (detalj treba proveriti); <code>ping</code> (Majk Mus, 1983),
+<code>traceroute</code> (Van Džejkobson, 1987)</td>
+<td>Windows <code>ping</code>, <code>route</code>,
+<code>tracert</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Kartica <em>Skripta</em> u
+<code>docs/html/sr/demo/neo-napredno.html</code> (EN:
+<code>neo-advanced.html</code>) kuca <code>ASSIGN</code>,
+<code>#?</code>, <code>ASK</code> i <code>AUTOMATE</code> u Neo DOS-u; i
+u videu <code>docs/video/sr/NBPOS-napredno-sr.mp4</code> (EN:
+<code>NBPOS-advanced-en.mp4</code>), sa oznakom „plan, još nije
+kodirano”.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 244 (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>245</td>
+<td>Šabloni <code>#?</code> i <code>~(...)</code> pored <code>*</code> i
+<code>?</code>; jedan šablon argumenata po naredbi,
+<code>NAREDBA ?</code>, sinonimi ključnih reči iz jezičkih paketa</td>
+</tr>
+<tr class="even">
+<td>246</td>
+<td><code>ASSIGN</code> sa <code>ADD</code>, <code>PREPEND</code>,
+<code>REMOVE</code>, <code>DEFER</code>, <code>PATH</code>,
+<code>SAVE</code> i <code>LOAD</code>, na Neo sistemu montiranja</td>
+</tr>
+<tr class="odd">
+<td>247</td>
+<td><code>ASK</code>, <code>IF WARN</code>, <code>ELSE</code>,
+<code>ENDIF</code>, <code>SKIP</code>, <code>LAB</code>,
+<code>FAILAT</code> u <code>EXECUTE</code> skriptama</td>
+</tr>
+<tr class="even">
+<td>248</td>
+<td><code>CHARSETCONVERT</code> (sa srpskim kodnim stranama) i
+<code>CHANGETASKPRI</code></td>
+</tr>
+<tr class="odd">
+<td>249</td>
+<td><code>MOUNT SSH:</code>, <code>SMB:</code>, <code>P9:</code> i
+<code>MIRROR</code> sa planom</td>
+</tr>
+<tr class="even">
+<td>250</td>
+<td><code>AUTOMATE</code>, <code>NTP</code> i vremenska zona,
+<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>5 čovek-meseci</strong>: šabloni 0,5, <code>ASSIGN</code>
+1, tok skripte 0,7, kodne strane i prioritet 0,5, montiranje i
+<code>MIRROR</code> 1,2, <code>AUTOMATE</code> i mrežne naredbe 1,1.
+Sami drajveri za montiranje ostaju računati u <a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a> i <a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a> (odeljak 8j, Neo
+DOS), <a href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>, <a
+href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>.</p>
+</body>
+</html>

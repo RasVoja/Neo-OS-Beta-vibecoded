@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Više u svakom programu, ne više programa</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="više-u-svakom-programu-ne-više-programa">Više u svakom programu,
+ne više programa</h1>
+<p><a href="../html-en/MORE-IN-EACH.html">English</a> · <strong>Srpski</strong> ·
+Plan, 28. novembar 2026.</p>
+<p><strong>Pravilo</strong> (Vojin, 28. novembar 2026): NBPOS raste tako
+što programi koje već ima dobijaju više posla, a ne tako što se dodaju
+novi programi. Ne trebaju nam dva pregledača, ali jedan pregledač može
+da ima dva web motora. Alatu za čišćenje ne treba posebna ikona kad
+Domar može da dobije karticu za to. Svaka ideja ispod prati to pravilo.
+Sve je <strong>[lite]</strong>: samo softver, na običnim x86_64 i ARM
+računarima.</p>
+<p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
+proveriti, red to i kaže.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Program</th>
+<th>Šta dobija</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td><strong>Pregledač: dva motora, jedan program</strong></td>
+<td>WPE WebKit ostaje glavni motor. Ako stranica ne radi, <em>Otvori ovu
+karticu drugim motorom</em> prebacuje samo tu karticu na drugi motor, a
+Pregledač to pamti za taj sajt. Drugi motor je Servo kad bude spreman za
+ugradnju; do tada Gecko prikaz iz Linux kutije. Jedan skup obeleživača,
+lozinki (Ključar), istorije i pravila Brave za oba</td>
+<td>Odyssey Web Browser, WebKit na MorphOS-u (2010-te; i na AROS-u,
+detalj treba proveriti); Microsoft Edge <em>IE režim</em>, drugi motor
+po kartici (2021), i dodatak IE Tab za Firefox (2006)</td>
+<td>Vivaldi i Brave dele jedan motor; Servo (za ugradnju, od 2023. pod
+Linux Foundation Europe)</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td><strong>Arkada: FinalBurn Neo pored ScummVM-a</strong></td>
+<td>ScummVM je već u Arkadi za klasične avanture; <strong>FinalBurn
+Neo</strong> mu se pridružuje za arkadne ploče. To su motori unutar
+Arkade, ne zasebni programi: Arkada pogleda igru i izabere motor
+(ScummVM za avanture, FinalBurn Neo za arkadne ploče, MAME za ostalo).
+FinalBurn Neo je pod nekomercijalnom licencom, pa je izborno preuzimanje
+iz Riznice, uz prikazanu licencu</td>
+<td>Chrysalis, paket MorphOS zajednice koji je okupio takve motore
+(godinu treba proveriti); RetroArch i njegova jezgra (2010)</td>
+<td>OpenEmu (macOS, 2013), Batocera</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td><strong>PhotoCraft: režim za pikselsku umetnost</strong></td>
+<td>Jedan prekidač pretvara foto uređivač u uređivač pikselske
+umetnosti: ograničena paleta (paleta Neo ikona od 16 boja, Amiga OCS 32
+boje ili tvoja), mreža, četke od dela slike, kruženje boja i traka za
+animaciju. <strong>RAW fotografije</strong> otvaraju se kroz korak uvoza
+(LibRaw) sa ekspozicijom, balansom bele i ispravkama objektiva pre
+uređivanja</td>
+<td>Deluxe Paint (Electronic Arts, Amiga, 1985); GrafX2 (Sunset Design,
+DOS, 1996, kasnije otvorenog koda i prenet na AmigaOS, MorphOS i AROS);
+SilkRAW, RAW konverter za MorphOS (detalj treba proveriti)</td>
+<td>Aseprite (od 2001), Pro Motion, darktable (2009) za RAW</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td><strong>Gramofon: dugme Produkcija</strong></td>
+<td><strong>Produkcija</strong> otvara, unutar Gramofona, softverski
+sintisajzer, step sekvencer i treker. Treker i bitmejker planirani u <a
+href="MUSIC.sr.html">MUSIC.sr.md</a> (M4, M5) postaju ovaj režim umesto
+zasebnih programa; gotova pesma ide pravo u biblioteku</td>
+<td>ProTrekkr (treker nastao iz NoiseTrekker-a, 2000-te, sa verzijama za
+AROS, AmigaOS i MorphOS; detalj treba proveriti); Amiga trekeri od
+Ultimate Soundtracker-a (1987)</td>
+<td>GarageBand (2004), LMMS (2004), Renoise</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td><strong>Domar: kartica Čišćenje („Neo Metlar”)</strong></td>
+<td>Bez novog programa: Domar dobija karticu <strong>Metlar</strong>
+(čišćenje). Pokazuje šta može da ode i koliko mesta oslobađa: privremeni
+fajlovi, Kanta, stari zapisnici, keš, stare verzije sistema posle
+poslednje dve, duplirana preuzimanja. Ništa se ne briše pre nego što
+vidiš spisak; lični fajlovi se nikad ne diraju bez pitanja. Za
+šifrovanje foldera upućuje na Bravu (E7)</td>
+<td>WitchCleaner, iz MorphOS paketa Chrysalis (detalj treba proveriti);
+upravljanje prostorom u macOS-u (2016)</td>
+<td>CCleaner (2004), BleachBit (2008, čija su pravila čišćenja
+otvorena)</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td><strong>DreamCatcher: tabele</strong></td>
+<td>Kartica <strong>Tabela</strong> za jednostavne evidencije sa vezama
+između njih, bez SQL-a: kolekcija ploča, zadaci odeljenja, spisak
+pozajmica. Kolone sa tipom (tekst, broj, datum, slika, veza na drugu
+tabelu), obrasci, filteri i sačuvani pogledi; izvoz u CSV i ODS.
+Kolekcija i Školska klupa mogu da otvore iste tabele</td>
+<td>MUIbase (Stefen Gutman, Amiga, 1990-te, nastao iz AmigaBase-a;
+kasnije na MorphOS-u; detalj treba proveriti)</td>
+<td>FileMaker (1985), Microsoft Access (1992), LibreOffice Base,
+Airtable (2012)</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td><strong>Brava: zaključaj folder</strong></td>
+<td>Desni klik na folder › <strong>Zaključaj</strong>: fajlovi se
+šifruju na disku i otvaraju kao i obično dok si prijavljen; na drugom
+računaru ili na ukradenom disku ne mogu da se pročitaju. Ključ je u
+Ključaru, a ključ za oporavak se jednom odštampa ili sačuva. To je
+funkcija Brave, ne program</td>
+<td>GiCryptoFileX na AROS One (detalj treba proveriti); Windows EFS
+(Windows 2000), šifrovane slike diska u macOS-u (Mac OS X, 2000-te);
+ispod Linux fscrypt (2015)</td>
+<td>Cryptomator (2016), VeraCrypt (2013). macOS FileVault šifruje ceo
+disk, ne folder</td>
+</tr>
+</tbody>
+</table>
+<h2 id="šta-se-time-menja-na-drugim-mestima">Šta se time menja na drugim
+mestima</h2>
+<ul>
+<li><a href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>: <em>Treker</em> i
+bitmejker više nisu zasebni programi; to je režim Produkcija u
+Gramofonu. Hydrogen ostaje izborni program iz Linux kutije za one koji
+ga žele.</li>
+<li><a href="FEATURES.sr.html">FEATURES.sr.md</a> nosi pravilo u spisku
+programa: prvo proširi program, pa tek onda dodaj novi.</li>
+</ul>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Za ovu grupu nema posebnog demoa: svaka stavka je režim nekog
+programa koji će dobiti svoj demo kad se taj program kodira. Pravilo je
+prikazano u spisku „Odakle je koja ideja” u demou <em>Napredne
+funkcije</em>.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 250 (<a href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>251</td>
+<td>Pregledač: drugi motor po kartici i po sajtu, zajednički
+obeleživači, Ključar i pravila Brave</td>
+</tr>
+<tr class="even">
+<td>252</td>
+<td>Arkada: motor FinalBurn Neo iz Riznice, izbor motora po vrsti
+igre</td>
+</tr>
+<tr class="odd">
+<td>253</td>
+<td>PhotoCraft: režim pikselske umetnosti (paleta, mreža, četke,
+kruženje boja, traka za animaciju) i RAW uvoz preko LibRaw</td>
+</tr>
+<tr class="even">
+<td>254</td>
+<td>Gramofon: režim Produkcija sa sintisajzerom, step sekvencerom i
+trekerom (zamenjuje zasebne programe M4 i M5)</td>
+</tr>
+<tr class="odd">
+<td>255</td>
+<td>Domar: kartica Metlar, sa spiskom pre nego što se išta obriše</td>
+</tr>
+<tr class="even">
+<td>256</td>
+<td>DreamCatcher: kartica Tabela, veze između tabela, obrasci, pogledi,
+CSV i ODS</td>
+</tr>
+<tr class="odd">
+<td>257</td>
+<td>Brava: zaključavanje foldera (fscrypt), ključ u Ključaru, ključ za
+oporavak</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>16 čovek-meseci</strong>: motor pregledača 4, Arkada 0,5,
+PhotoCraft 3, Gramofon 3 (deo ranije procene za M4 i M5 prelazi ovde),
+Metlar 1, tabele 3, zaključavanje foldera 1,5.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>, <a
+href="MUSIC.sr.html">MUSIC.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a>, <a
+href="CREATIVE-APPS.sr.html">CREATIVE-APPS.sr.md</a>, <a
+href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a>, <a
+href="TASKS.sr.html">TASKS.sr.md</a>.</p>
+</body>
+</html>

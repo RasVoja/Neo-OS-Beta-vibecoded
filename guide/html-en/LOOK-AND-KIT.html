@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>One look, one kit: ideas from MUI, MagicWB and Enhancer</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="one-look-one-kit-ideas-from-mui-magicwb-and-enhancer">One look,
+one kit: ideas from MUI, MagicWB and Enhancer</h1>
+<p><strong>English</strong> · <a href="../html-sr/LOOK-AND-KIT.sr.html">Srpski</a> ·
+Plan, 28 November 2026.</p>
+<p>On the Amiga three things made programs from different authors feel
+like one system: <strong>MUI</strong> (one set of gadgets every program
+used, set up once by the user), <strong>MagicWB</strong> (one small
+palette that made every icon fit together) and, on AmigaOS 4, the
+<strong>Enhancer Software</strong> pack (modern classes, handlers and
+tools on top of the system). NBPOS takes the same idea into <strong>Neo
+Kit</strong>, so that every Neo program looks and behaves the same.
+Everything here is <strong>[lite]</strong>: software only, on ordinary
+x86_64 and ARM computers, no Neo hardware needed.</p>
+<p>Credits are given as fairly as we can; where a detail of an original
+still needs checking, the line says so.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K1</td>
+<td><strong>System gadget classes in Neo Kit</strong></td>
+<td>One set of components every program uses:
+<strong>ListViewer</strong> (lazy, smooth with 100 000+ rows, sortable
+columns, type to find), <strong>Tabs</strong> inside a window,
+<strong>ToolBar</strong> (icons, text or both, by the user's choice),
+<strong>ProgressBar</strong> (with time left and Pause),
+<strong>PieChart</strong> and bar charts (for disks, Caretaker,
+Collection). One fix or one improvement reaches every program at
+once</td>
+<td>MUI custom classes (Stefan Stuntz, Amiga, 1993); Enhancer Software
+classes (AmigaOS 4, 2010s)</td>
+<td>Qt and GTK widgets, BeOS Interface Kit</td>
+</tr>
+<tr class="even">
+<td>K2</td>
+<td><strong>An SSH server as a folder</strong></td>
+<td><code>sftp://user@server/</code> in Cabinet Pro (or
+<code>MOUNT SSH:</code>) shows a remote computer as a named disk icon
+(<code>SERVER:</code>); keys from Keyring, no passwords in files; Lock
+lists the connection</td>
+<td>Enhancer SSH handler for AmigaOS 4 (detail to be checked); Amiga
+<code>ftp-handler</code> style handlers</td>
+<td>GVfs (GNOME), KIO (KDE), sshfs (2004), WinSCP</td>
+</tr>
+<tr class="odd">
+<td>K3</td>
+<td><strong>Thumbnails as icons</strong></td>
+<td>Icons are made from the file itself: a picture shows itself, a PDF
+its first page, a video a frame, a font a sample, a Quill document its
+first lines. Made through Datatypes in a sandbox, kept in a cache,
+switched off per folder</td>
+<td>Enhancer DT2ICO-style tools for AmigaOS 4 (detail to be checked);
+Amiga datatypes (1992)</td>
+<td>macOS Quick Look and Finder previews (2007), Windows Explorer
+thumbnails</td>
+</tr>
+<tr class="even">
+<td>K4</td>
+<td><strong>One notification server</strong></td>
+<td>Every program, Neo or Linux box, sends notices to one system server:
+one look, one history, one <em>Do not disturb</em>, one per-program
+rule; Dijana never interrupts and the Calm level holds them back</td>
+<td>Ringhio, the AmigaOS 4.1 notification server (2008); Enhancer
+notification tools</td>
+<td>freedesktop notifications (2004), macOS Notification Center (2012),
+Growl (2004)</td>
+</tr>
+<tr class="odd">
+<td>K5</td>
+<td><strong>Neo icons</strong></td>
+<td>One 16-colour core palette that every icon uses (so they fit
+together), a gentle hover glow, and sizes 24, 48, 96 and 192 pixels from
+one vector source, sharp at every scale, high-contrast versions for
+accessibility</td>
+<td>MagicWB (Martin Huttenloher, Amiga, 1993); GlowIcons (AmigaOS 3.5,
+1999, and AmigaOS 4)</td>
+<td>Tango icon guidelines (2005), macOS icon grid</td>
+</tr>
+<tr class="even">
+<td>K6</td>
+<td><strong>Iconify to the desk</strong></td>
+<td>Alt-click a window's minimise gadget and the window becomes an icon
+on the desk instead of going to the Bar; double-click it to bring it
+back. Good for things you park for hours</td>
+<td>AmigaOS 4 iconify gadget; MorphOS Ambient</td>
+<td>classic X11 window managers (twm, 1987)</td>
+</tr>
+<tr class="odd">
+<td>K7</td>
+<td><strong>One theme file</strong></td>
+<td>One JSON theme file sets colours, fonts, gadget shapes, spacing and
+sounds for every Neo program and, as far as they allow, for Linux box
+programs (GTK and Qt themes generated from it); themes are shared as
+single files</td>
+<td>MUI preferences (Amiga, 1993): the user set the look of every MUI
+program in one place</td>
+<td>KDE colour schemes, GTK themes, Windows themes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>The <em>One kit</em> tab of
+<code>docs/html/en/demo/neo-installer.html</code> and the second half of
+the video <code>docs/video/en/NBPOS-installer-kit-en.mp4</code> (SR:
+<code>neo-instaler.html</code>,
+<code>NBPOS-instaler-kit-sr.mp4</code>).</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 221 (<a href="MORPHOS.html">MORPHOS.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>222</td>
+<td>Neo Kit ListViewer and Tabs, with a 100 000-row test</td>
+</tr>
+<tr class="even">
+<td>223</td>
+<td>ToolBar, ProgressBar, PieChart and bar charts</td>
+</tr>
+<tr class="odd">
+<td>224</td>
+<td>The theme file: one JSON format, applied live to Neo Kit; GTK and Qt
+themes generated from it</td>
+</tr>
+<tr class="even">
+<td>225</td>
+<td>Neo icons: the 16-colour core palette, the vector source, the four
+sizes, hover glow, high-contrast set</td>
+</tr>
+<tr class="odd">
+<td>226</td>
+<td>Thumbnails as icons through Datatypes, in a sandbox, with a
+cache</td>
+</tr>
+<tr class="even">
+<td>227</td>
+<td>The notification server (also for Linux box programs through the
+freedesktop interface)</td>
+</tr>
+<tr class="odd">
+<td>228</td>
+<td>Iconify to the desk; <code>SSH:</code> and <code>sftp://</code>
+mounted as a disk icon</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>11 person-months</strong>: gadget classes 4, theme file
+2, icons 2 (mostly drawing), thumbnails 1, notification server 1,
+iconify and SSH 1.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="AMIGA.html">AMIGA.md</a>, <a href="MORPHOS.html">MORPHOS.md</a>, <a
+href="NETWORK-DATA.html">NETWORK-DATA.md</a>, <a
+href="INSTALLER.html">INSTALLER.md</a>.</p>
+</body>
+</html>

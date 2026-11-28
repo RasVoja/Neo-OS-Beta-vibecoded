@@ -1719,6 +1719,21 @@ where the boot stopped, so:
    232: hardware check, partition engine, the Installer with its plan
    and undo record, driver and firmware offers from Treasury and
    fwupd. See [INSTALLER.md](INSTALLER.md).
+16. Advanced features (planned 28 November 2026), steps 233 to
+   244: AxRT (2.0), boot menu, Neo Startup Editor, Stack & Tile,
+   font rendering, a screen of its own, the scripting bridge and
+   *Watch me*, network printing, union folders in Cabinet Pro, the
+   Neo network disk, Neo Starter Pack. See [ADVANCED.md](ADVANCED.md).
+17. Neo DOS commands from AmigaDOS and MorphOS (planned 28 November
+   2026), steps 245 to 250: `#?` patterns and templates, full
+   `ASSIGN`, `ASK` and `IF WARN`, `CHARSETCONVERT` and
+   `CHANGETASKPRI`, `MOUNT SSH:`/`SMB:`/`P9:` and `MIRROR`,
+   `AUTOMATE`, `NTP`, `PING`, `ROUTE`, `TRACE`. See [NEO-DOS.md](NEO-DOS.md).
+18. More in each program, not more programs (planned 28 November
+   2026), steps 251 to 257: two web engines in the Browser, FinalBurn
+   Neo in Arcade, PhotoCraft pixel art mode and RAW import, Gramophone
+   Production, Caretaker Cleaning tab, DreamCatcher tables, Lock a
+   folder. See [MORE-IN-EACH.md](MORE-IN-EACH.md).
 
 ## Reset keys and console print lock
 

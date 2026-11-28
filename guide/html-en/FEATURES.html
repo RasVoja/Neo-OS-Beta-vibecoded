@@ -488,6 +488,114 @@ screen (E-UAE <code>screen_type=public</code>).</li>
 pinning, never passwords.</li>
 <li>Coding steps 215 to 221, about 9 person-months.</li>
 </ul>
+<p><strong>One look, one kit</strong> (added 28 November 2026; details
+and credits in <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
+<ul>
+<li><strong>System gadget classes [lite]:</strong> ListViewer (100 000+
+rows), Tabs, ToolBar, ProgressBar, PieChart in Neo Kit, the same in
+every program. Inspired by: MUI (Stefan Stuntz, Amiga, 1993), Enhancer
+Software (AmigaOS 4).</li>
+<li><strong>SSH server as a folder [lite]</strong>
+(<code>sftp://</code>, <code>SSH:</code>), <strong>thumbnails as icons
+[lite]</strong> through Datatypes, <strong>one notification server
+[lite]</strong> (after Ringhio, AmigaOS 4.1, 2008), <strong>Neo icons
+[lite]</strong> with one 16-colour core palette and four sizes (after
+MagicWB, Martin Huttenloher, 1993, and GlowIcons, 1999), <strong>iconify
+to the desk [lite]</strong> (AmigaOS 4, MorphOS), <strong>one theme file
+[lite]</strong> for every program (after MUI preferences).</li>
+<li>Coding steps 222 to 228, about 11 person-months.</li>
+</ul>
+<p><strong>Installer and drivers</strong> (added 28 November 2026;
+details in <a href="INSTALLER.html">INSTALLER.md</a>)</p>
+<ul>
+<li><strong>NBPOS Installer [lite]:</strong> five screens; a picture of
+every disk with named partitions; <em>Beside Windows</em> with a slider,
+<em>Whole disk</em> after typing its name, or <em>By hand</em> with the
+partition editor; the whole plan in plain sentences before anything is
+written; an undo record; never the Windows system or EFI partition.
+Inspired by: Enhancer PartitionWizard (AmigaOS 4), the MorphOS
+installer, HDToolBox (1990), GParted (2004), Ubuntu Ubiquity and Boot
+Camp (2006).</li>
+<li><strong>Hardware check and driver offers [lite]:</strong> every PCI,
+USB and ACPI device marked works, needs a driver from Treasury, or not
+supported yet; signed drivers and firmware offered with their source and
+licence; device firmware through fwupd and LVFS; common firmware on the
+live stick. Inspired by: Windows Update drivers (1998), Ubuntu
+Additional Drivers (2008), fwupd and LVFS (2015).</li>
+<li>Coding steps 229 to 232, about 10 person-months.</li>
+</ul>
+<p><strong>Advanced features</strong> (added 28 November 2026; details
+and credits in <a href="ADVANCED.html">ADVANCED.md</a>)</p>
+<ul>
+<li><strong>Start of the system [lite]:</strong> a <strong>boot
+menu</strong> by holding Esc or both mouse buttons (safe start, verbose
+start, the previous system, <em>last time it worked</em>), after the
+Amiga Early Startup Control (Kickstart 2.0, 1990); the <strong>Neo
+Startup Editor</strong> for <code>S:Startup-Sequence</code> and
+<code>S:User-Startup</code>, with the seconds each line costs, after
+AmigaOS <code>Startup-Sequence</code> (1985).</li>
+<li><strong>Windows and screens [lite]:</strong> <strong>Stack &amp;
+Tile</strong> (Haiku, 2010s), a <strong>screen of its own</strong> for a
+program (Amiga custom screens, 1985, kept by MorphOS), <strong>system
+font rendering</strong> with FreeType and HarfBuzz and Serbian italic
+forms.</li>
+<li><strong>Programs working together [lite]:</strong> <strong>one
+script drives every program</strong> through the Lux ports, from Neo DOS
+(<code>ADDRESS QUILL ...</code>) or Lua, with a <em>Watch me</em>
+recorder (after ARexx, Amiga, 1987, and AppleScript, 1993);
+<strong>network printing without drivers</strong> as <code>PRT:</code>
+icons (IPP Everywhere, CUPS).</li>
+<li><strong>Folders and network [lite]:</strong> <strong>union folders
+you can see</strong> in Cabinet Pro and Lock (Plan 9, 1992), the
+<strong>Neo network disk</strong> over <code>p9fs</code> for a NAS or a
+Raspberry Pi (Plan 9 9P, RISC OS ShareFS).</li>
+<li><strong>AxRT [lite, 2.0]:</strong> AROS programs rebuilt from source
+run as Neo programs, no emulator (AxRT, AROS runtime for Linux).
+<strong>Neo Starter Pack [lite]:</strong> first-start questions and
+packs from Treasury (after the MorphOS Chrysalis pack and Ubuntu's
+first-start setup).</li>
+<li>Coding steps 233 to 244, about 22 person-months.</li>
+</ul>
+<p><strong>Neo DOS commands from AmigaDOS and MorphOS</strong> (added 28
+November 2026; details and credits in <a
+href="NEO-DOS.html">NEO-DOS.md</a>)</p>
+<ul>
+<li><strong>From AmigaDOS (1985 and 2.0, 1990) [lite]:</strong>
+<code>ASSIGN</code> with <code>ADD</code>, <code>PREPEND</code>,
+<code>REMOVE</code>, <code>DEFER</code>, <code>PATH</code>, plus
+<code>SAVE</code> and <code>LOAD</code>; templates with
+<code>COMMAND ?</code>; <code>#?</code> and <code>~(...)</code>
+patterns; <code>CHARSETCONVERT</code> with the Serbian code pages;
+<code>ASK</code> with <code>IF WARN</code>, <code>ELSE</code>,
+<code>ENDIF</code>; <code>CHANGETASKPRI</code>.</li>
+<li><strong>From MorphOS [lite]:</strong> <code>MOUNT SSH:</code>,
+<code>SMB:</code>, <code>P9:</code>; <code>MIRROR</code> that shows its
+plan first; <code>AUTOMATE</code> for open programs; <code>NTP</code>;
+<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code>.</li>
+<li>Coding steps 245 to 250, about 5 person-months.</li>
+</ul>
+<p><strong>More in each program, not more programs</strong> (rule set 28
+November 2026; details and credits in <a
+href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>)</p>
+<ul>
+<li><strong>The rule:</strong> grow a program before adding one. One
+Browser with <strong>two web engines</strong> (WebKit, and Servo or
+Gecko per tab when a page fails; after Odyssey on MorphOS and Edge IE
+mode, 2021); <strong>Arcade</strong> picks ScummVM or <strong>FinalBurn
+Neo</strong> by itself (after the MorphOS Chrysalis pack and RetroArch,
+2010).</li>
+<li><strong>PhotoCraft pixel art mode</strong> with limited palettes and
+RAW import (after Deluxe Paint, Amiga, 1985, GrafX2, 1996, and SilkRAW
+on MorphOS); <strong>Gramophone Production</strong> with synthesizer,
+step sequencer and tracker (after ProTrekkr and the Amiga trackers from
+1987); the separate Tracker and beatmaker fold into it.</li>
+<li><strong>Caretaker Cleaning tab, "Neo Metlar"</strong> (after
+WitchCleaner on MorphOS and BleachBit, 2008); <strong>DreamCatcher
+tables</strong> with links and no SQL (after MUIbase, Amiga, 1990s);
+<strong>Lock a folder</strong> by right-click, encrypted with fscrypt
+(after GiCryptoFileX on AROS One and Windows EFS, 2000).</li>
+<li>Coding steps 251 to 257, about 16 person-months.</li>
+</ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
 9 from Bell Labs and to Ed Wood's film <em>Plan 9 from Outer
 Space</em>)</p>
@@ -777,6 +885,10 @@ into mail (Quill and Letter)</li>
 <li>Talk: chat and files on the local network with no account</li>
 <li>Every address is a place: click an address in any program to open it
 in Map, offline</li>
+<li>An installer that shows its whole plan in plain sentences and can
+undo what it added</li>
+<li>A start of the system you can read, edit and take back: a boot menu
+and the Startup Editor with the cost of every line</li>
 </ol>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NETWORK-DATA.html">NETWORK-DATA.md</a> · <a
@@ -801,7 +913,11 @@ href="TOGETHER.html">TOGETHER.md</a> · <a
 href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a> · <a
 href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a> · <a
 href="TASKS.html">TASKS.md</a> · <a href="MAP.html">MAP.md</a> · <a
-href="MORPHOS.html">MORPHOS.md</a></p>
+href="MORPHOS.html">MORPHOS.md</a> · <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> · <a
+href="INSTALLER.html">INSTALLER.md</a> · <a
+href="ADVANCED.html">ADVANCED.md</a> · <a href="NEO-DOS.html">NEO-DOS.md</a>
+· <a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a></p>
 <h2 id="concept-hardware-separate-not-needed">Concept hardware
 (separate, not needed)</h2>
 <blockquote>

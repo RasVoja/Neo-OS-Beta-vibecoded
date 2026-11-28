@@ -38,7 +38,7 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Čuvar | rezervne kopije | Btrfs snimci, restic |
 | FilmCraft | video montaža | Kdenlive (kasnije Neo Kit interfejs) |
 | PhotoCraft | obrada slika i crtanje | GIMP i Inkscape (kasnije Neo Kit interfejs) |
-| Treker | muzika u modulima | libopenmpt, uz ideje iz Schism Trackera i MilkyTrackera |
+| Treker (sada režim Gramofona) | muzika u modulima, u režimu Produkcija u Gramofonu, ne zaseban program od 28. novembra 2026 ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)) | libopenmpt, uz ideje iz Schism Trackera, MilkyTrackera i ProTrekkr-a |
 | Bubnjevi | bubnjarska mašina | Hydrogen |
 | Torrent | preuzimanja | qBittorrent |
 | Karting, Carstva, Kocke, Mehurići, Wesnoth | igre | SuperTuxKart, 0 A.D., Luanti, Frozen Bubble, Battle for Wesnoth (vidi [GAMES.sr.md](GAMES.sr.md)) |

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Advanced features: deeper ideas, some of them for 2.0</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="advanced-features-deeper-ideas-some-of-them-for-20">Advanced
+features: deeper ideas, some of them for 2.0</h1>
+<p><strong>English</strong> · <a href="../html-sr/ADVANCED.sr.html">Srpski</a> ·
+Plan, 28 November 2026.</p>
+<p>These eleven ideas came up in the discussion and are harder than most
+of the plan: some go deep into the start of the system, some need a lot
+of compatibility work. All are <strong>[lite]</strong> (software only,
+on ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is
+<strong>2.0 material</strong>; the others can come before 1.0 if time
+allows. Where a part already exists in the plan, the row says so and
+only the new part is counted.</p>
+<p>Credits are given as fairly as we can; where a detail of an original
+still needs checking, the line says so.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X1</td>
+<td><strong>AxRT: AROS programs as Neo programs</strong> (2.0)</td>
+<td>AROS and AmigaOS programs <strong>rebuilt from source</strong> with
+the AxRT runtime run on Neo as ordinary programs, with no emulator: they
+open Neo windows and see Neo volumes. It is a faster road to the AmigaOS
+API layer (A1 in <a href="AMIGA.html">AMIGA.md</a>); old 68k programs
+without source still run in FS-UAE (A8). AxRT is under the AROS Public
+License, so it ships as a separate program</td>
+<td>AxRT, the AROS runtime for Linux (around 2019-2020; author and year
+to be checked); AROS hosted on Linux (1990s on)</td>
+<td>Wine runs Windows programs without an emulator; Darling for macOS
+programs</td>
+</tr>
+<tr class="even">
+<td>X2</td>
+<td><strong>Boot menu by holding a key</strong></td>
+<td>Hold <strong>Esc</strong> (or both mouse buttons, the Amiga way, or
+a long press on touch) while the Neo splash shows: a menu with the start
+device, the previous system (A or B), <strong>Safe start</strong> (no
+start items, default theme, 1920x1080), <strong>Show every line</strong>
+(verbose start), <strong>Start as last time it worked</strong> and the
+Startup Editor (X3)</td>
+<td>Amiga Early Startup Control, both mouse buttons at power-on
+(Kickstart 2.0, 1990); Mac Startup Manager, hold Option (Mac OS X
+era)</td>
+<td>Windows F8 safe mode (Windows 95, 1995), GRUB menu with Shift</td>
+</tr>
+<tr class="odd">
+<td>X3</td>
+<td><strong>Neo Startup Editor</strong></td>
+<td>The start of the system stays one readable text file,
+<code>S:Startup-Sequence</code>, plus <code>S:User-Startup</code> for
+the user's own lines. The editor shows each line as a row: what it
+mounts, which service or program it starts, <strong>how many seconds it
+costs</strong>, a switch to turn it off, <em>Start later</em> (after the
+desk is up) and drag to reorder. Every change is kept, so the boot menu
+can go back to the last start that worked</td>
+<td>AmigaOS <code>S:Startup-Sequence</code> (1985),
+<code>User-Startup</code> and <code>WBStartup</code> (AmigaOS 2.0,
+1990)</td>
+<td>Windows msconfig (1998) and the Task Manager <em>Startup</em> tab
+(2012), <code>systemd-analyze</code> (2010), macOS Login Items</td>
+</tr>
+<tr class="even">
+<td>X4</td>
+<td><strong>Stack &amp; Tile</strong></td>
+<td>Drag a window's tab onto another window and they become one window
+with two tabs (<strong>Stack</strong>); hold Super and push two windows
+together by an edge and they move and resize as one
+(<strong>Tile</strong>); a group can be saved with a Project. No tiling
+window manager needed, and nothing changes for those who never use it.
+Specified as H3 in <a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>; this step
+codes it</td>
+<td>Haiku Stack &amp; Tile (Haiku, 2010s; it began as a student project,
+detail to be checked); BeOS sliding window tabs (1990s)</td>
+<td>Windows Snap (2009) and Snap Layouts (2021), macOS window tabs
+(2016), Fluxbox tabs</td>
+</tr>
+<tr class="odd">
+<td>X5</td>
+<td><strong>System font rendering</strong></td>
+<td>One font service for every Neo program and for the Linux box:
+smoothing (grey or subpixel), hinting (none, slight, full), a slight
+darkening for thin strokes, per screen and per scale, set once in
+Settings › Fonts. Serbian is done right: with the Serbian language set,
+italic Cyrillic б, г, д, п, т take their Serbian forms (OpenType
+<code>locl</code>)</td>
+<td>FreeType (1996) and HarfBuzz (2000s); Amiga outline fonts through
+<code>bullet.library</code> (AmigaOS 2.04, 1991); the MorphOS font
+engine (detail to be checked)</td>
+<td>Windows ClearType (2000), macOS font smoothing</td>
+</tr>
+<tr class="even">
+<td>X6</td>
+<td><strong>A screen of its own for a program</strong></td>
+<td>A program can ask for its <strong>own screen</strong> (its own
+resolution, colours and refresh) instead of a window on the shared desk:
+Arcade, FilmCraft's full-screen preview, games, a presentation. Screen
+drag (A10 in <a href="AMIGA.html">AMIGA.md</a>) pulls it down to show the
+desk behind; Super+M goes to the next screen</td>
+<td>Amiga custom screens in Intuition (AmigaOS 1.0, 1985), kept by
+MorphOS</td>
+<td>macOS full-screen spaces (2011), virtual desktops in X11 window
+managers</td>
+</tr>
+<tr class="odd">
+<td>X7</td>
+<td><strong>One script drives every program</strong></td>
+<td>Every Neo program already has a <strong>Lux port</strong> (<a
+href="FEATURES.html">FEATURES.md</a>). The bridge lets a Neo DOS script or
+a Lua script reach the open programs by name:
+<code>ADDRESS QUILL OPEN "HOME:Report"</code>, then
+<code>ADDRESS LETTER SEND TO "Marko"</code>. <strong>Watch me</strong>
+records what you do in a program as a script you can read and edit. Lock
+asks the first time one program's script controls another</td>
+<td>ARexx (William S. Hawes, Amiga, 1987; bundled with AmigaOS 2.0,
+1990); Lua scripting on MorphOS (detail to be checked); AppleScript
+recording (1993)</td>
+<td>macOS Automator <em>Watch Me Do</em> (2009), Windows PowerShell COM
+scripting</td>
+</tr>
+<tr class="even">
+<td>X8</td>
+<td><strong>Network printing without drivers</strong></td>
+<td>Printers on the network (IPP Everywhere, AirPrint) appear by
+themselves as <code>PRT:</code> icons on the desk; nothing is installed
+on each computer. One Neo computer can share its USB printer with a
+whole classroom, and SchoolDesk shows the class queue to the
+teacher</td>
+<td>AmigaOS <code>PRT:</code> and <code>PAR:</code> devices (1985);
+<code>NETPAR:</code>-style network printer devices on Amiga and MorphOS
+(detail to be checked); CUPS (1999), IPP Everywhere (2013)</td>
+<td>Apple AirPrint (2010), Mopria (2013)</td>
+</tr>
+<tr class="odd">
+<td>X9</td>
+<td><strong>Union folders you can see</strong></td>
+<td>Union mounts and the per-program view are already planned (Plan 9
+steps 160 to 167, <a href="PLAN9.html">PLAN9.md</a>). This adds the
+visible part: in Cabinet Pro a union folder shows a small stack badge,
+and <em>Show layers</em> tells which file comes from the system, a
+theme, the user or the network. In Lock each program's own view can be
+opened as a folder: what is not in it does not exist for that
+program</td>
+<td>Plan 9 from Bell Labs union directories (1992); AmigaOS
+<code>ASSIGN ADD</code> (AmigaOS 2.0, 1990)</td>
+<td>UnionFS (2004), Linux overlayfs (2014)</td>
+</tr>
+<tr class="even">
+<td>X10</td>
+<td><strong>Neo network disk</strong></td>
+<td>A folder on a NAS, a Raspberry Pi or another NBPOS computer is
+mounted as a named disk icon (<code>PI:</code>, <code>NAS:</code>)
+through <code>p9fs</code>, the 9P transport already planned (<a
+href="PLAN9.html">PLAN9.md</a>); NBPOS computers and Pi boards on the home
+network are found by themselves, and SMB is used where 9P is missing.
+Keys from Keyring; Lock lists the connection</td>
+<td>Plan 9 9P protocol (1992); RISC OS ShareFS (Acorn, early 1990s; year
+to be checked)</td>
+<td>SMB and Windows shared folders, NFS (1984), Apple AFP</td>
+</tr>
+<tr class="odd">
+<td>X11</td>
+<td><strong>Neo Starter Pack</strong></td>
+<td>After the install, the first start asks a few plain questions, each
+one can be skipped: name and account, network, how private (Lock level),
+which packs to get from Treasury (School, Office, Creative, Retro,
+Developer), a theme, and a motto or koan Dijana greets you with. Nothing
+is sent anywhere</td>
+<td>Chrysalis, the MorphOS community software pack (year to be checked);
+Ubuntu first-start setup (GNOME Initial Setup, 2010s)</td>
+<td>macOS Setup Assistant (2001), Windows OOBE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-and-video">Demo and video</h2>
+<p><code>docs/html/en/demo/neo-advanced.html</code> (SR:
+<code>neo-napredno.html</code>) and the video
+<code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
+<code>NBPOS-napredno-sr.mp4</code>), marked "plan, not yet coded".</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 232 (<a href="INSTALLER.html">INSTALLER.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>233</td>
+<td>AxRT as a separate program; three AROS programs rebuilt and running
+in Neo windows (2.0)</td>
+</tr>
+<tr class="even">
+<td>234</td>
+<td>Boot menu: hold-key check in the splash, safe start, verbose start,
+the previous system, <em>last time it worked</em></td>
+</tr>
+<tr class="odd">
+<td>235</td>
+<td>Neo Startup Editor: <code>S:Startup-Sequence</code> and
+<code>S:User-Startup</code>, seconds per line, on and off, start later,
+history</td>
+</tr>
+<tr class="even">
+<td>236</td>
+<td>Stack &amp; Tile in the compositor and Neo Kit, groups saved with
+Projects</td>
+</tr>
+<tr class="odd">
+<td>237</td>
+<td>Font service: FreeType and HarfBuzz settings for Neo Kit and the
+Linux box, Serbian <code>locl</code> forms</td>
+</tr>
+<tr class="even">
+<td>238</td>
+<td>A screen of its own: the screen request in Neo Kit, used by Arcade
+and FilmCraft, with screen drag</td>
+</tr>
+<tr class="odd">
+<td>239</td>
+<td>Scripting bridge: <code>ADDRESS</code> in Neo DOS, Lua binding to
+Lux ports, Lock prompt</td>
+</tr>
+<tr class="even">
+<td>240</td>
+<td><em>Watch me</em> recorder for Lux scripts</td>
+</tr>
+<tr class="odd">
+<td>241</td>
+<td>Network printing: IPP Everywhere and AirPrint discovery,
+<code>PRT:</code> icons, sharing a USB printer, class queue</td>
+</tr>
+<tr class="even">
+<td>242</td>
+<td>Union folders in Cabinet Pro (stack badge, <em>Show layers</em>) and
+the per-program view in Lock</td>
+</tr>
+<tr class="odd">
+<td>243</td>
+<td>Neo network disk: discovery on the home network, <code>p9fs</code>
+mounts as disk icons, SMB fallback</td>
+</tr>
+<tr class="even">
+<td>244</td>
+<td>Neo Starter Pack: the first-start questions, packs from Treasury,
+motto or koan</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>22 person-months</strong> of new work: AxRT 6, boot
+menu 1, Startup Editor 1.5, Stack &amp; Tile 2, fonts 1.5, own screens
+1.5, scripting bridge and Watch me 3, network printing 2, union view 1,
+network disk 1, Starter Pack 1.5. The union mounts, the per-program view
+and <code>p9fs</code> themselves stay counted in <a
+href="PLAN9.html">PLAN9.md</a>.</p>
+<p><strong>Unique feature 21</strong> (<a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): a start of the system
+you can read, edit and take back.</p>
+<p>See also <a href="AMIGA.html">AMIGA.md</a>, <a
+href="PLAN9.html">PLAN9.md</a>, <a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>,
+<a href="MORPHOS.html">MORPHOS.md</a>, <a
+href="INSTALLER.html">INSTALLER.md</a>, <a
+href="FEATURES.html">FEATURES.md</a>.</p>
+</body>
+</html>

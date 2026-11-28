@@ -15,6 +15,8 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 | M5 | **Tracker** (OpenMPT with features of Schism Tracker and MilkyTracker) | OpenMPT BSD-3-Clause; Schism and MilkyTracker GPL (to check) | **Decided 27 November 2026: a Neo tracker**, built on libopenmpt, that adds Schism's and MilkyTracker's keyboard workflow and features. OpenMPT itself is Windows-only; running it in the Windows box stays an optional fallback | Audio server, MIDI ports |
 | M6 | **Mutual exchange** between tracker, Hydrogen and the beatmaker | n/a | Live MIDI between programs through named Exec-N ports (`midi.*`, plus USB MIDI devices). Stems as WAV files: each program exports to one shared Stems folder, others see new files at once (a Cabinet trigger) and can import them | M3 and M5, message ports (done) |
 
+**Since 28 November 2026** the beatmaker (M4) and the tracker (M5) are not separate programs: they live in Gramophone's **Production** mode, by the rule *grow a program before adding one* ([MORE-IN-EACH.md](MORE-IN-EACH.md), E4).
+
 ## Order
 
 1. Audio driver and audio server (everything below needs sound).

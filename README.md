@@ -26,6 +26,7 @@ Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one syst
 | Tasks, temperature and Map: plan with demo and 0:40 video | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) |
 | From MorphOS: seven small joys, plan with demo and 0:36 video | [page](docs/MORPHOS.md) · [demo](docs/html/en/demo/neo-morphos.html) · [video](docs/video/en/NBPOS-from-morphos-en.mp4) | [strana](docs/MORPHOS.sr.md) · [demo](docs/html/sr/demo/neo-morphos.html) · [video](docs/video/sr/NBPOS-iz-morphos-a-sr.mp4) |
 | Installer, drivers and one kit: plan with demo and 0:45 video | [installer](docs/INSTALLER.md) · [kit](docs/LOOK-AND-KIT.md) · [demo](docs/html/en/demo/neo-installer.html) · [video](docs/video/en/NBPOS-installer-kit-en.mp4) | [instaler](docs/INSTALLER.sr.md) · [kit](docs/LOOK-AND-KIT.sr.md) · [demo](docs/html/sr/demo/neo-instaler.html) · [video](docs/video/sr/NBPOS-instaler-kit-sr.mp4) |
+| Advanced features: boot menu, Startup Editor, Stack & Tile, one script for every program and more, plan with demo and 0:47 video | [page](docs/ADVANCED.md) · [demo](docs/html/en/demo/neo-advanced.html) · [video](docs/video/en/NBPOS-advanced-en.mp4) | [strana](docs/ADVANCED.sr.md) · [demo](docs/html/sr/demo/neo-napredno.html) · [video](docs/video/sr/NBPOS-napredno-sr.mp4) |
 | How help will work inside the system (F1, pictures of the real screen, offline) | [docs/HELP.md](docs/HELP.md) | [docs/HELP.sr.md](docs/HELP.sr.md) |
 | Building the bootable image and the first boot on a PC | [docs/BUILD-ISO.md](docs/BUILD-ISO.md) | [docs/BUILD-ISO.sr.md](docs/BUILD-ISO.sr.md) |
 | Trying it on a real PC and reporting what happened | [docs/REAL-PC-TEST.md](docs/REAL-PC-TEST.md) | [docs/REAL-PC-TEST.sr.md](docs/REAL-PC-TEST.sr.md) |
@@ -140,6 +141,12 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **One look, one kit:** every Neo program uses the same gadgets, icons, notifications and one theme file, as MUI and MagicWB did for the Amiga ([docs/LOOK-AND-KIT.md](docs/LOOK-AND-KIT.md)). **From the stick to the disk:** a graphical Installer that draws your disks, never touches Windows, tells you its whole plan in plain sentences and can undo it, plus a hardware check that offers the right drivers with their source and licence ([docs/INSTALLER.md](docs/INSTALLER.md)). There is no installer yet; this is the plan.
 
+**Deeper still:** hold Esc at the start for a boot menu with *Start as last time it worked*; see and edit the whole start of the system in the Startup Editor, with the seconds each line costs; glue windows together with Stack & Tile; let one script drive every open program, as ARexx did; print to any network printer with no driver; mount a Raspberry Pi as a disk named `PI:` ([docs/ADVANCED.md](docs/ADVANCED.md)). Plan, not yet coded; AxRT is for 2.0.
+
+**Neo DOS grows up:** full AmigaDOS `ASSIGN` (`ADD`, `DEFER`, `PATH`), `COMMAND ?` templates, `#?` patterns, `ASK` with `IF WARN`, `CHARSETCONVERT` for old Serbian code pages, and from MorphOS `MOUNT SSH:`, `MIRROR`, `AUTOMATE`, `NTP`, `PING` and `TRACE` ([docs/NEO-DOS.md](docs/NEO-DOS.md)). The hidden commands are all in the **Hidden Treasure** ([docs/EASTER-EGGS.md](docs/EASTER-EGGS.md)).
+
+**More in each program, not more programs:** one Browser with two web engines, Arcade that picks ScummVM or FinalBurn Neo by itself, a pixel art mode in PhotoCraft, a Production button in Gramophone, a Cleaning tab in Caretaker, tables in DreamCatcher and *Lock this folder* in Lock ([docs/MORE-IN-EACH.md](docs/MORE-IN-EACH.md)).
+
 ## Plans and feature lists
 
 | Page | What it covers |
@@ -158,6 +165,9 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/WRITE-SEND-TALK.md](docs/WRITE-SEND-TALK.md) | New on 28 November 2026: **write, send, talk**. Quill in three modes (plain text, Markdown, HTML) with export to HTML, PDF and EPUB; **Letter**, mail after YAM (Amiga) and Iris (MorphOS); **Talk**, chat and files on the local network with no account, after WookieChat; SchoolDesk on the school network |
 | [docs/TASKS.md](docs/TASKS.md), [docs/MAP.md](docs/MAP.md) | New on 28 November 2026: a running program is a **task** (Caretaker, Neo DOS `TASKS`), **temperature** next to the clock on the Bar (after the BeOS Deskbar and the RISC OS iconbar), and **Map** with offline OpenStreetMap maps where every address in every program is a place |
 | [docs/LOOK-AND-KIT.md](docs/LOOK-AND-KIT.md), [docs/INSTALLER.md](docs/INSTALLER.md) | New on 28 November 2026: Neo Kit gadget classes, icons, notifications and one theme file after MUI, MagicWB and Enhancer; the graphical Installer with partitions, and driver offers after a hardware check |
+| [docs/ADVANCED.md](docs/ADVANCED.md) | New on 28 November 2026: eleven advanced features with credits (boot menu, Startup Editor, Stack & Tile, scripting bridge, network printing, union folders, network disk, Starter Pack, AxRT for 2.0) |
+| [docs/NEO-DOS.md](docs/NEO-DOS.md), [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md) | New on 28 November 2026: Neo DOS commands from AmigaDOS and MorphOS (steps 245 to 250); the Easter eggs page is now the Hidden Treasure, with every hidden command at a glance |
+| [docs/MORE-IN-EACH.md](docs/MORE-IN-EACH.md) | New on 28 November 2026: the rule *grow a program before adding one*, with seven extensions of existing programs (steps 251 to 257) |
 | [docs/HANDOFF.md](docs/HANDOFF.md), [docs/SCHEDULED-CODING.md](docs/SCHEDULED-CODING.md) | How to continue coding, and coding on a schedule on your own PC |
 
 ## Built on open source

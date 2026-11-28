@@ -143,6 +143,25 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Hardware check and driver offers [lite]:** every PCI, USB and ACPI device marked works, needs a driver from Treasury, or not supported yet; signed drivers and firmware offered with their source and licence; device firmware through fwupd and LVFS; common firmware on the live stick. Inspired by: Windows Update drivers (1998), Ubuntu Additional Drivers (2008), fwupd and LVFS (2015).
 - Coding steps 229 to 232, about 10 person-months.
 
+**Advanced features** (added 28 November 2026; details and credits in [ADVANCED.md](ADVANCED.md))
+- **Start of the system [lite]:** a **boot menu** by holding Esc or both mouse buttons (safe start, verbose start, the previous system, *last time it worked*), after the Amiga Early Startup Control (Kickstart 2.0, 1990); the **Neo Startup Editor** for `S:Startup-Sequence` and `S:User-Startup`, with the seconds each line costs, after AmigaOS `Startup-Sequence` (1985).
+- **Windows and screens [lite]:** **Stack & Tile** (Haiku, 2010s), a **screen of its own** for a program (Amiga custom screens, 1985, kept by MorphOS), **system font rendering** with FreeType and HarfBuzz and Serbian italic forms.
+- **Programs working together [lite]:** **one script drives every program** through the Lux ports, from Neo DOS (`ADDRESS QUILL ...`) or Lua, with a *Watch me* recorder (after ARexx, Amiga, 1987, and AppleScript, 1993); **network printing without drivers** as `PRT:` icons (IPP Everywhere, CUPS).
+- **Folders and network [lite]:** **union folders you can see** in Cabinet Pro and Lock (Plan 9, 1992), the **Neo network disk** over `p9fs` for a NAS or a Raspberry Pi (Plan 9 9P, RISC OS ShareFS).
+- **AxRT [lite, 2.0]:** AROS programs rebuilt from source run as Neo programs, no emulator (AxRT, AROS runtime for Linux). **Neo Starter Pack [lite]:** first-start questions and packs from Treasury (after the MorphOS Chrysalis pack and Ubuntu's first-start setup).
+- Coding steps 233 to 244, about 22 person-months.
+
+**Neo DOS commands from AmigaDOS and MorphOS** (added 28 November 2026; details and credits in [NEO-DOS.md](NEO-DOS.md))
+- **From AmigaDOS (1985 and 2.0, 1990) [lite]:** `ASSIGN` with `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, plus `SAVE` and `LOAD`; templates with `COMMAND ?`; `#?` and `~(...)` patterns; `CHARSETCONVERT` with the Serbian code pages; `ASK` with `IF WARN`, `ELSE`, `ENDIF`; `CHANGETASKPRI`.
+- **From MorphOS [lite]:** `MOUNT SSH:`, `SMB:`, `P9:`; `MIRROR` that shows its plan first; `AUTOMATE` for open programs; `NTP`; `PING`, `ROUTE`, `TRACE`.
+- Coding steps 245 to 250, about 5 person-months.
+
+**More in each program, not more programs** (rule set 28 November 2026; details and credits in [MORE-IN-EACH.md](MORE-IN-EACH.md))
+- **The rule:** grow a program before adding one. One Browser with **two web engines** (WebKit, and Servo or Gecko per tab when a page fails; after Odyssey on MorphOS and Edge IE mode, 2021); **Arcade** picks ScummVM or **FinalBurn Neo** by itself (after the MorphOS Chrysalis pack and RetroArch, 2010).
+- **PhotoCraft pixel art mode** with limited palettes and RAW import (after Deluxe Paint, Amiga, 1985, GrafX2, 1996, and SilkRAW on MorphOS); **Gramophone Production** with synthesizer, step sequencer and tracker (after ProTrekkr and the Amiga trackers from 1987); the separate Tracker and beatmaker fold into it.
+- **Caretaker Cleaning tab, "Neo Metlar"** (after WitchCleaner on MorphOS and BleachBit, 2008); **DreamCatcher tables** with links and no SQL (after MUIbase, Amiga, 1990s); **Lock a folder** by right-click, encrypted with fscrypt (after GiCryptoFileX on AROS One and Windows EFS, 2000).
+- Coding steps 251 to 257, about 16 person-months.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.
@@ -229,10 +248,11 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 18. Talk: chat and files on the local network with no account
 19. Every address is a place: click an address in any program to open it in Map, offline
 20. An installer that shows its whole plan in plain sentences and can undo what it added
+21. A start of the system you can read, edit and take back: a boot menu and the Startup Editor with the cost of every line
 
 ## Plan pages
 
-[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md)
+[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md)
 
 ## Concept hardware (separate, not needed)
 

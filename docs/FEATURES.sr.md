@@ -143,6 +143,25 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Pregled hardvera i ponuda drajvera [lite]:** svaki PCI, USB i ACPI uređaj označen kao radi, treba drajver iz Riznice ili još nije podržan; potpisani drajveri i firmver nude se sa izvorom i licencom; firmver uređaja preko fwupd i LVFS; najčešći firmver na živom štapiću. Inspirisano sa: Windows Update drajveri (1998), Ubuntu Dodatni drajveri (2008), fwupd i LVFS (2015).
 - Koraci kodiranja 229 do 232, oko 10 čovek-meseci.
 
+**Napredne funkcije** (dodato 28. novembra 2026; detalji i zasluge u [ADVANCED.sr.md](ADVANCED.sr.md))
+- **Pokretanje sistema [lite]:** **meni pri pokretanju** držanjem Esc ili oba dugmeta miša (bezbedno pokretanje, opširno pokretanje, prethodni sistem, *poslednji put kad je radilo*), po uzoru na Amiga Early Startup Control (Kickstart 2.0, 1990); **Neo uređivač pokretanja** za `S:Startup-Sequence` i `S:User-Startup`, sa sekundama koje svaki red košta, po uzoru na AmigaOS `Startup-Sequence` (1985).
+- **Prozori i ekrani [lite]:** **Stack & Tile** (Haiku, 2010-te), **poseban ekran** za program (Amiga posebni ekrani, 1985, koje je MorphOS zadržao), **sistemsko iscrtavanje fontova** uz FreeType i HarfBuzz i srpske kurzivne oblike.
+- **Programi rade zajedno [lite]:** **jedna skripta upravlja svakim programom** preko Lux portova, iz Neo DOS-a (`ADDRESS PERO ...`) ili Lua-e, sa snimačem *Gledaj me* (po uzoru na ARexx, Amiga, 1987, i AppleScript, 1993); **mrežno štampanje bez drajvera** kao ikone `PRT:` (IPP Everywhere, CUPS).
+- **Folderi i mreža [lite]:** **unija foldera koja se vidi** u Ormaru Pro i Bravi (Plan 9, 1992), **Neo mrežni disk** preko `p9fs` za NAS ili Raspberry Pi (Plan 9 9P, RISC OS ShareFS).
+- **AxRT [lite, 2.0]:** AROS programi prevedeni iz izvornog koda rade kao Neo programi, bez emulatora (AxRT, AROS runtime za Linux). **Neo Starter Pack [lite]:** pitanja pri prvom pokretanju i paketi iz Riznice (po uzoru na MorphOS paket Chrysalis i Ubuntu podešavanje pri prvom pokretanju).
+- Koraci kodiranja 233 do 244, oko 22 čovek-meseca.
+
+**Neo DOS naredbe iz AmigaDOS-a i MorphOS-a** (dodato 28. novembra 2026; detalji i zasluge u [NEO-DOS.sr.md](NEO-DOS.sr.md))
+- **Iz AmigaDOS-a (1985 i 2.0, 1990) [lite]:** `ASSIGN` sa `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, plus `SAVE` i `LOAD`; šabloni sa `NAREDBA ?`; šabloni `#?` i `~(...)`; `CHARSETCONVERT` sa srpskim kodnim stranama; `ASK` sa `IF WARN`, `ELSE`, `ENDIF`; `CHANGETASKPRI`.
+- **Iz MorphOS-a [lite]:** `MOUNT SSH:`, `SMB:`, `P9:`; `MIRROR` koji prvo pokaže plan; `AUTOMATE` za otvorene programe; `NTP`; `PING`, `ROUTE`, `TRACE`.
+- Koraci kodiranja 245 do 250, oko 5 čovek-meseci.
+
+**Više u svakom programu, ne više programa** (pravilo od 28. novembra 2026; detalji i zasluge u [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md))
+- **Pravilo:** prvo proširi program, pa tek onda dodaj novi. Jedan Pregledač sa **dva web motora** (WebKit, i Servo ili Gecko po kartici kad stranica ne radi; po uzoru na Odyssey na MorphOS-u i Edge IE režim, 2021); **Arkada** sama bira ScummVM ili **FinalBurn Neo** (po uzoru na MorphOS paket Chrysalis i RetroArch, 2010).
+- **PhotoCraft režim pikselske umetnosti** sa ograničenim paletama i RAW uvozom (po uzoru na Deluxe Paint, Amiga, 1985, GrafX2, 1996, i SilkRAW na MorphOS-u); **Gramofon Produkcija** sa sintisajzerom, step sekvencerom i trekerom (po uzoru na ProTrekkr i Amiga trekere od 1987); zasebni Treker i bitmejker ulaze u nju.
+- **Domar, kartica Čišćenje, „Neo Metlar”** (po uzoru na WitchCleaner na MorphOS-u i BleachBit, 2008); **DreamCatcher tabele** sa vezama i bez SQL-a (po uzoru na MUIbase, Amiga, 1990-te); **Zaključaj folder** desnim klikom, šifrovano preko fscrypt (po uzoru na GiCryptoFileX na AROS One i Windows EFS, 2000).
+- Koraci kodiranja 251 do 257, oko 16 čovek-meseci.
+
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
 - **`p9fs`:** interni mrežni prenos fajlova govori 9P2000 (9P2000.L za Linux kutiju): deljeni folderi između NBPOS računara, Linux kutije i virtuelnih mašina, a Zadruga radi kao komanda `cpu` iz Plana 9.
@@ -229,10 +248,11 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 18. Razgovor: čet i fajlovi na lokalnoj mreži bez naloga
 19. Svaka adresa je mesto: klik na adresu u bilo kom programu je otvara u Mapi, bez interneta
 20. Instaler koji ceo plan pokaže običnim rečenicama i može da vrati ono što je dodao
+21. Pokretanje sistema koje možeš da pročitaš, izmeniš i vratiš: meni pri pokretanju i Uređivač pokretanja sa cenom svakog reda
 
 ## Strane plana
 
-[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md)
+[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)
 
 ## Konceptni hardver (odvojeno, nije potreban)
 

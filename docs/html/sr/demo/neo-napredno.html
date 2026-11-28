@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Napredne funkcije</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ec;--panel:#f8f9f6;--fg:#1b2125;--muted:#56616a;--line:#cfd4cd;--accent:#0d6f78;--amber:#c86f00;--good:#2f7d32;--bad:#b3261e;--soft:#e2e6e0;--win:#fbfbf8;--title:#d9ddd6;
+  --font-display:"Chakra Petch","Bahnschrift",system-ui,sans-serif;--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px}
+h1{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);margin:0;line-height:1.05}
+.lead{margin:6px 0 0;color:var(--muted);max-width:82ch}
+.back{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}.back:hover{color:var(--accent)}
+.stripe{display:flex;gap:4px;height:6px;width:120px;margin:6px 0 8px}.stripe i{flex:1;background:var(--accent)}.stripe i:nth-child(2){background:var(--amber)}.stripe i:nth-child(3){background:var(--fg)}
+.tag{display:inline-block;font:600 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--amber);color:var(--amber)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 13px var(--font-body);border:0;background:transparent;color:var(--fg);padding:7px 12px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.btn{font:600 13px var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 12px;border-radius:8px;cursor:pointer;min-height:32px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mon{position:relative;width:100%;min-height:500px;border:10px solid #2b3134;border-radius:14px;background:linear-gradient(160deg,#7a9aa0,#4f6f78);overflow:hidden;padding:14px}
+.win{background:var(--win);color:var(--fg);border:1px solid #1b2125;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
+.tbar{background:var(--title);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:5px 10px;font:600 13px var(--font-display);flex-wrap:wrap}
+.tbar .box{width:12px;height:12px;border:1px solid var(--fg);border-radius:2px}.sp{flex:1}
+.boot{background:#0b0f11;color:#cfe8ea;font:15px/1.6 var(--font-mono);min-height:440px;border-radius:6px;padding:24px;display:grid;align-content:center;justify-items:center;gap:14px}
+.boot img{width:90px}.boot .m{border:1px solid #4fb7bf;border-radius:8px;padding:10px 0;min-width:min(560px,100%);display:grid}
+.boot .m div{padding:4px 16px}.boot .m div.on{background:#4fb7bf;color:#0b0f11}
+.se{width:100%;border-collapse:collapse;font-size:13px}.se td,.se th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}.se th{font:600 11px var(--font-mono);background:var(--title)}
+.se td.c{font-family:var(--font-mono)}.se tr.off td.c{color:var(--muted);text-decoration:line-through}.se tr.lat td.c::after{content:"  ⏱";color:var(--amber)}
+.bar{height:8px;background:var(--accent);border-radius:4px;display:inline-block;vertical-align:middle;transition:width .4s}
+.cell{padding:10px}.tot{font:600 14px var(--font-mono);padding:10px}
+.stage{position:relative;height:440px}
+.sw{position:absolute;width:300px;height:200px;transition:left .7s,top .7s,width .7s}.sw .body{padding:10px;font-size:13px;color:var(--muted)}
+.tabsw{display:flex;gap:2px}.tabsw span{padding:2px 10px;border-radius:6px 6px 0 0;background:var(--soft);font:600 12px var(--font-display)}.tabsw span.on{background:var(--accent);color:var(--bg)}
+.glue{position:absolute;width:4px;background:var(--amber);border-radius:2px;transition:opacity .4s}
+.term{background:#0b0f11;color:#cfe8ea;font:14px/1.55 var(--font-mono);padding:12px 14px;min-height:400px;white-space:pre-wrap;overflow:auto;max-height:440px}
+.term .p{color:#4fb7bf}.term .d{color:#f2a33a}
+.toastw{position:absolute;right:20px;top:20px;display:grid;gap:8px;z-index:5}
+.toast{background:var(--panel);color:var(--fg);border:1px solid var(--accent);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:13px;max-width:320px}.toast img{width:28px}
+.cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font:600 15px var(--font-body);padding:6px 14px;border-radius:8px;max-width:90%;text-align:center;pointer-events:none;z-index:9}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.how h2{font:700 20px var(--font-display);margin:0 0 6px}.how li{margin:4px 0}
+@media (max-width:760px){.sw{width:46%}}
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="neo-demoi.html">← Svi demoi</a> · <a class="back" href="../../en/demo/neo-advanced.html">English</a>
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand"><img src="dijana.svg" alt="Dijana"><h1>Napredne funkcije i Neo DOS</h1></div>
+    <p class="lead">Drži Esc za meni pri pokretanju, vidi celo pokretanje sistema sa sekundama koje svaki red košta, slepi prozore sa Stack & Tile, i pusti da jedna Neo DOS skripta upravlja svakim otvorenim programom uz nove AmigaDOS i MorphOS naredbe. Maketa u pregledaču. <span class="tag">plan, još nije kodirano</span></p>
+  </header>
+  <div class="ctl"><div class="seg" role="group" id="tabs"></div><button class="btn pri" id="play" type="button">▶ Pusti obilazak</button></div>
+  <div class="mon">
+    <div id="cap" class="cap" hidden></div><div class="toastw" id="toasts"></div>
+    <section data-p="0"><div class="boot" id="boot"><img src="dijana.svg" alt=""><div id="splash">Neo Boing Platinum OS · drži Esc za meni pri pokretanju</div><div class="m" id="menu" hidden></div></div></section>
+    <section class="win" data-p="1" hidden><div class="tbar"><span class="box"></span>Neo uređivač pokretanja · S:Startup-Sequence</div>
+      <table class="se"><thead><tr id="seh"></tr></thead><tbody id="seb"></tbody></table><div class="tot" id="tot"></div><div class="cell note" id="kept"></div></section>
+    <section data-p="2" hidden><div class="stage" id="stage">
+      <div class="win sw" id="sw1" style="left:20px;top:20px"><div class="tbar"><span class="box"></span><div class="tabsw" id="tw"><span class="on">Pero · Izveštaj</span></div></div><div class="body" id="b1">…</div></div>
+      <div class="win sw" id="sw2" style="left:420px;top:150px"><div class="tbar"><span class="box"></span>Pismo · za Marka</div><div class="body">…</div></div>
+      <div class="win sw" id="sw3" style="left:640px;top:40px"><div class="tbar"><span class="box"></span>Mapa · Beograd</div><div class="body">🗺</div></div>
+      <div class="glue" id="glue" style="opacity:0"></div></div></section>
+    <section class="win" data-p="3" hidden><div class="tbar"><span class="box"></span>Neo DOS · Ljuska</div><div class="term" id="term"></div>
+      <div class="cell"><button class="btn" type="button" id="runs">▶ EXECUTE</button></div></section>
+  </div>
+  <section class="how"><h2>Odakle je koja ideja</h2><ul id="how"></ul><p class="lead">Koraci kodiranja 233 do 250 (ADVANCED.sr.md i NEO-DOS.sr.md), oko 27 čovek-meseci (i 251 do 257 za MORE-IN-EACH.sr.md). Ništa od ovoga još nije kodirano.</p></section>
+</div>
+<script>
+var T={"lang": "sr-Latn", "file": "docs/html/sr/demo/neo-napredno.html", "other": "neo-advanced.html", "otherdir": "../../en/demo/", "title": "Napredne funkcije", "back": "← Svi demoi", "index": "neo-demoi.html", "othername": "English", "h1": "Napredne funkcije i Neo DOS", "tag": "plan, još nije kodirano", "lead": "Drži Esc za meni pri pokretanju, vidi celo pokretanje sistema sa sekundama koje svaki red košta, slepi prozore sa Stack & Tile, i pusti da jedna Neo DOS skripta upravlja svakim otvorenim programom uz nove AmigaDOS i MorphOS naredbe. Maketa u pregledaču.", "tabs": ["Meni pri pokretanju", "Uređivač pokretanja", "Stack & Tile", "Skripta"], "play": "▶ Pusti obilazak", "splash": "Neo Boing Platinum OS · drži Esc za meni pri pokretanju", "held": "Esc je držan: meni pri pokretanju", "menu": ["Pokreni NBPOS (sistem A, danas)", "Pokreni prethodni sistem (B, 27. novembar)", "Bezbedno pokretanje: bez stavki, podrazumevana tema, 1920x1080", "Prikaži svaki red (opširno pokretanje)", "Pokreni kao poslednji put kad je radilo", "Uređivač pokretanja…"], "starting": "Pokrećem kao poslednji put kad je radilo…", "se_title": "Neo uređivač pokretanja · S:Startup-Sequence", "se_cols": ["Uklj.", "Red", "Sekunde", ""], "later": "Pokreni kasnije", "total": "Do stola", "se": [["MOUNT DH0: NVMe", 0.2, 0], ["MOUNT PI: p9fs pi.local", 1.8, 1], ["ASSIGN FONTS: HOME:MojiFontovi ADD", 0.0, 0], ["RUN Razgovor", 0.6, 1], ["RUN Gramofon", 0.9, 1], ["RUN Isečci", 0.1, 0], ["LOADDESK", 1.1, 0]], "kept": "Sačuvano. Meni pri pokretanju može da se vrati na poslednje pokretanje koje je radilo.", "st_title": "Stack & Tile", "w1": "Pero · Izveštaj", "w2": "Pismo · za Marka", "w3": "Mapa · Beograd", "stack": "Stack: dva prozora, jedan okvir sa karticama", "tile": "Tile: slepljeni ivicom, pomeraju se kao jedan", "term": "Neo DOS · Ljuska", "script": [["ASSIGN FONTS: HOME:MojiFontovi ADD", "FONTS: = SYS:Fonts + HOME:MojiFontovi"], ["DIR HOME:Dokumenti/#?.md", "Izveštaj.md  Beleške.md  Recept.md  (3 fajla)"], ["COPY ?", "FROM/M/A,TO/A,ALL/S,QUIET/S"], ["CHARSETCONVERT Stari.txt FROM ? TO UTF-8", "Stari.txt liči na CP1250 (srpska latinica), 97% sigurno. Pretvoreno."], ["MOUNT P9: pi.local AS PI:", "PI: montiran (p9fs, ključ iz Ključara)"], ["MIRROR HOME:Slike TO PI:Slike", "Plan: kopiraj 12 fajlova (84 MB), ne briši ništa. Može? d  · gotovo"], ["ASK \"Da pošaljem izveštaj Marku?\"", "Da ili Ne? d"], ["IF WARN ; AUTOMATE PERO OPEN \"HOME:Dokumenti/Izveštaj.md\" ; AUTOMATE PISMO SEND TO \"Marko\" ; ENDIF", "Pero: otvoren Izveštaj.md · Pismo: poslato Marku"], ["PING pi.local", "pi.local odgovara za 0,4 ms (4 od 4)"]], "q_open": "Pero je otvorila skripta", "q_sent": "Pismo: poslato Marku", "how_h": "Odakle je koja ideja", "how": ["<b>Meni pri pokretanju</b>: Amiga Early Startup Control, oba dugmeta miša (Kickstart 2.0, 1990); Mac Startup Manager (drži Option).", "<b>Uređivač pokretanja</b>: AmigaOS <code>S:Startup-Sequence</code> (1985), <code>User-Startup</code> i <code>WBStartup</code> (AmigaOS 2.0, 1990).", "<b>Stack &amp; Tile</b>: Haiku (2010-te); BeOS jezičci prozora koji klize.", "<b>Neo DOS</b>: AmigaDOS <code>ASSIGN</code>, šabloni argumenata, <code>#?</code>, <code>ASK</code>, <code>IF WARN</code>, <code>CHANGETASKPRI</code> (1985 i 2.0, 1990); MorphOS montiranje, <code>MIRROR</code>, <code>AUTOMATE</code>, <code>NTP</code> i mrežne naredbe (detalje treba proveriti); ARexx (1987).", "<b>Takođe na strani</b>: AxRT (2.0), fontovi, poseban ekran, mrežno štampanje, unija foldera, mrežni disk i Neo Starter Pack, sa zaslugama u ADVANCED.sr.md.", "<b>Pravilo</b>: prvo proširi program, pa dodaj novi. Jedan Pregledač sa dva web motora, Arkada sa ScummVM-om i FinalBurn Neo, PhotoCraft režim pikselske umetnosti, Gramofon Produkcija, Domar kartica Metlar, DreamCatcher tabele, Brava zaključava folder (MORE-IN-EACH.sr.md)."], "stepsTxt": "Koraci kodiranja 233 do 250 (ADVANCED.sr.md i NEO-DOS.sr.md), oko 27 čovek-meseci (i 251 do 257 za MORE-IN-EACH.sr.md). Ništa od ovoga još nije kodirano."};
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  var secs=[].slice.call(document.querySelectorAll("[data-p]"));
+  T.tabs.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){show(i)};$("tabs").appendChild(b)});
+  function show(i){secs.forEach(function(s,k){s.hidden=k!==i});[].forEach.call($("tabs").children,function(b,k){b.setAttribute("aria-pressed",k===i)})}
+  // boot menu
+  var sel=0;
+  function menu(){$("menu").hidden=false;$("menu").innerHTML=T.menu.map(function(m,i){return '<div'+(i===sel?' class="on"':'')+'>'+esc(m)+'</div>'}).join("");[].forEach.call($("menu").children,function(d,i){d.onclick=function(){sel=i;menu();pick()}})}
+  function pick(){if(sel===4){$("splash").textContent=T.starting}if(sel===5){show(1)}}
+  function held(){$("splash").textContent=T.held;menu()}
+  $("boot").onclick=function(e){if($("menu").hidden)held()};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!secs[0].hidden&&$("menu").hidden)held()});
+  // startup editor
+  T.se_cols.forEach(function(c){$("seh").appendChild(Object.assign(document.createElement("th"),{textContent:c}))});
+  var rows=T.se.map(function(r){return {c:r[0],s:r[1],on:true,lat:false}});
+  function se(){$("seb").innerHTML=rows.map(function(r,i){return '<tr class="'+(r.on?"":"off")+(r.lat?" lat":"")+'"><td><input type="checkbox" data-i="'+i+'"'+(r.on?" checked":"")+'></td><td class="c">'+esc(r.c)+'</td><td><span class="bar" style="width:'+(r.on&&!r.lat?r.s*60:2)+'px"></span> '+r.s.toFixed(1)+'</td><td>'+(T.se[i][2]?'<button class="btn" type="button" data-l="'+i+'">'+esc(T.later)+'</button>':'')+'</td></tr>'}).join("");
+    var t=rows.reduce(function(a,r){return a+(r.on&&!r.lat?r.s:0)},0.8);$("tot").textContent=T.total+": "+t.toFixed(1)+" s";
+    [].forEach.call($("seb").querySelectorAll("input"),function(x){x.onchange=function(){rows[+x.dataset.i].on=x.checked;se();$("kept").textContent=T.kept}});
+    [].forEach.call($("seb").querySelectorAll("button"),function(x){x.onclick=function(){var r=rows[+x.dataset.l];r.lat=!r.lat;se();$("kept").textContent=T.kept}})}
+  se();
+  // stack & tile
+  function stack(){var a=$("sw1"),b=$("sw2");b.style.left="20px";b.style.top="20px";setTimeout(function(){b.style.display="none";$("tw").innerHTML='<span>'+esc(T.w1)+'</span><span class="on">'+esc(T.w2)+'</span>'},700)}
+  function tile(){var a=$("sw1"),c=$("sw3");c.style.left="322px";c.style.top="20px";var g=$("glue");g.style.left="320px";g.style.top="24px";g.style.height="192px";setTimeout(function(){g.style.opacity=1},700)}
+  function moveBoth(){[$("sw1"),$("sw3"),$("glue")].forEach(function(e){e.style.top=(parseInt(e.style.top)+120)+"px"})}
+  function resetST(){$("sw2").style.display="";$("sw2").style.left="420px";$("sw2").style.top="150px";$("sw3").style.left="640px";$("sw3").style.top="40px";$("sw1").style.top="20px";$("glue").style.opacity=0;$("glue").style.top="24px";$("tw").innerHTML='<span class="on">'+esc(T.w1)+'</span>'}
+  // script
+  var line=0;
+  function typeLine(cb){if(line>=T.script.length){cb&&cb();return}var c=T.script[line][0],o=T.script[line][1],k=0,el=$("term");el.insertAdjacentHTML("beforeend",'<span class="p">1.Dom:&gt; </span>');var iv=setInterval(function(){el.insertAdjacentText("beforeend",c.charAt(k++));if(k>=c.length){clearInterval(iv);el.insertAdjacentHTML("beforeend",'\n<span class="d">'+esc(o)+'</span>\n');el.scrollTop=el.scrollHeight;if(line===7){toast(T.q_open);setTimeout(function(){toast(T.q_sent)},600)}line++;setTimeout(function(){typeLine(cb)},350)}},18)}
+  function runScript(){$("term").textContent="";line=0;typeLine()}
+  $("runs").onclick=runScript;
+  function toast(t){var d=document.createElement("div");d.className="toast";d.innerHTML='<img src="dijana.svg" alt=""><span>'+esc(t)+'</span>';$("toasts").appendChild(d);setTimeout(function(){d.remove()},3000)}
+  T.how.forEach(function(h){var li=document.createElement("li");li.innerHTML=h;$("how").appendChild(li)});
+  function cap(t){$("cap").hidden=!t;$("cap").textContent=t||""}
+  var tour=[
+    [0,function(){show(0);$("menu").hidden=true;$("splash").textContent=T.splash;sel=0;cap(T.splash)}],
+    [1800,function(){held();cap(T.held)}],
+    [1400,function(){sel=2;menu();cap(T.menu[2])}],
+    [1300,function(){sel=4;menu();cap(T.menu[4])}],
+    [1500,function(){sel=5;menu();cap(T.menu[5])}],
+    [1200,function(){show(1);rows.forEach(function(r){r.on=true;r.lat=false});se();$("kept").textContent="";cap(T.se_title)}],
+    [2000,function(){rows[1].lat=true;se();cap(T.later+": "+rows[1].c)}],
+    [1600,function(){rows[4].on=false;se();$("kept").textContent=T.kept;cap(T.kept)}],
+    [2600,function(){show(2);resetST();cap(T.st_title)}],
+    [1200,function(){stack();cap(T.stack)}],
+    [2200,function(){tile();cap(T.tile)}],
+    [1800,function(){moveBoth()}],
+    [1800,function(){show(3);cap(T.tabs[3]+": ASSIGN · #? · MIRROR · ASK · AUTOMATE");runScript()}],
+    [15500,function(){cap("")}]
+  ];
+  function play(){var t=0;tour.forEach(function(s){t+=s[0];setTimeout(s[1],t)})}
+  $("play").onclick=play;window.neoTour=play;show(0);
+})();
+</script>

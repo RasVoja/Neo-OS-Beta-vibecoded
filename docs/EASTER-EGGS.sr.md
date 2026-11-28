@@ -1,8 +1,24 @@
-# Uskršnja jaja, slogani i rečenice dana
+# Skrivena škrinja: uskršnja jaja, slogani i rečenice dana
 
 [English](EASTER-EGGS.md) · **Srpski** · 28. novembar 2026.
 
 Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi se na jednom mestu (*Podešavanja → Lični pečat → Male šale*), nikad se ne animira na bateriji i poštuje „smanji pokrete“. Za svaku stavku piše da li je **u ISO-u danas** (Neo Boing Platinum OS Lite, pravi kod koji CI pokreće) ili **u planu**.
+
+## Sve skriveno, na jednom mestu
+
+| Ukucaj ili uradi | Šta se desi | Stanje |
+| --- | --- | --- |
+| `BOING` u Neo DOS-u | platinasta loptica skače preko reda: „Svaka ideja ima svoje mesto.“ | **u ISO-u danas** |
+| `KOAN` (ili `FORTUNE`) | rečenica dana: nauka, naučna fantastika i stari kućni računari | **u ISO-u danas** |
+| `HAIKU` | pravi haiku 5-7-5 od sistema, na srpskom ili engleskom | **u ISO-u danas** |
+| `PLAN9` | leteći tanjir u ASCII-ju i Krizvelov pozdrav | **u ISO-u danas** |
+| `ULLA` | marsovski tronožac iz *Rata svetova* i „No panic“ | **u ISO-u danas** |
+| `KNIGHT` | „Ni! Ni! Ni! Bring us a shrubbery.“ | **u ISO-u danas** |
+| **5 klikova** na Dijanu u HTML demou | platinasta loptica (Boing loptica) upadne i skače | u demoima danas |
+| `SILLY` u Neo DOS-u, ili Neo taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
+| pad jezgra (kernel panic) | posle pravog razloga: „Don't panic: something went wrong with the universe.“ | u planu |
+
+Svaka stavka je opisana dole, sa poreklom.
 
 ## Platinasta loptica (Skočica)
 

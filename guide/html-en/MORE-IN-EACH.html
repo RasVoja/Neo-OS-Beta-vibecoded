@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>More in each program, not more programs</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="more-in-each-program-not-more-programs">More in each program,
+not more programs</h1>
+<p><strong>English</strong> · <a href="../html-sr/MORE-IN-EACH.sr.html">Srpski</a> ·
+Plan, 28 November 2026.</p>
+<p><strong>The rule</strong> (Vojin, 28 November 2026): NBPOS grows by
+giving the programs it already has more to do, not by adding new
+programs. We do not need two browsers, but one browser can have two web
+engines. A cleaning tool does not need its own icon when Caretaker can
+have a tab for it. Every idea below follows that rule. All of it is
+<strong>[lite]</strong>: software only, on ordinary x86_64 and ARM
+computers.</p>
+<p>Credits are given as fairly as we can; where a detail of an original
+still needs checking, the line says so.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Program</th>
+<th>What it gains</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td><strong>Browser: two engines, one program</strong></td>
+<td>WPE WebKit stays the main engine. If a page does not work, <em>Open
+this tab with the other engine</em> switches only that tab to a second
+engine, and the Browser remembers it for that site. The second engine is
+Servo once it is ready to embed; until then a Gecko view from the Linux
+box. One set of bookmarks, passwords (Keyring), history and Lock rules
+for both</td>
+<td>Odyssey Web Browser, WebKit on MorphOS (2010s; also on AROS, detail
+to be checked); Microsoft Edge <em>IE mode</em>, a second engine per tab
+(2021), and the IE Tab add-on for Firefox (2006)</td>
+<td>Vivaldi and Brave share one engine; Servo (embeddable, from 2023
+under Linux Foundation Europe)</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td><strong>Arcade: FinalBurn Neo next to ScummVM</strong></td>
+<td>ScummVM is already in Arcade for adventure classics;
+<strong>FinalBurn Neo</strong> joins it for arcade boards. They are
+engines inside Arcade, not programs of their own: Arcade looks at the
+game and picks the engine (ScummVM for adventures, FinalBurn Neo for
+arcade boards, MAME for the rest). FinalBurn Neo is under a
+non-commercial licence, so it is an optional download from Treasury with
+the licence shown</td>
+<td>Chrysalis, the MorphOS community pack that bundled such engines
+(year to be checked); RetroArch and its cores (2010)</td>
+<td>OpenEmu (macOS, 2013), Batocera</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td><strong>PhotoCraft: a pixel art mode</strong></td>
+<td>One switch turns the photo editor into a pixel art editor: a limited
+palette (the 16-colour Neo icon palette, Amiga OCS 32 colours, or your
+own), a grid, brushes made from a piece of the picture, colour cycling,
+and an animation strip. <strong>RAW photos</strong> open through an
+import step (LibRaw) with exposure, white balance and lens fixes before
+editing</td>
+<td>Deluxe Paint (Electronic Arts, Amiga, 1985); GrafX2 (Sunset Design,
+DOS, 1996, later open source and ported to AmigaOS, MorphOS and AROS);
+SilkRAW, a RAW converter for MorphOS (detail to be checked)</td>
+<td>Aseprite (2001 on), Pro Motion, darktable (2009) for RAW</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td><strong>Gramophone: a Production button</strong></td>
+<td><strong>Production</strong> opens, inside Gramophone, a software
+synthesizer, a step sequencer and the tracker. The tracker and the
+beatmaker planned in <a href="MUSIC.html">MUSIC.md</a> (M4, M5) become
+this mode instead of separate programs; a finished song goes straight
+into the library</td>
+<td>ProTrekkr (a tracker that grew from NoiseTrekker, 2000s, with builds
+for AROS, AmigaOS and MorphOS; detail to be checked); Amiga trackers
+from Ultimate Soundtracker (1987) on</td>
+<td>GarageBand (2004), LMMS (2004), Renoise</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td><strong>Caretaker: a Cleaning tab ("Neo Metlar")</strong></td>
+<td>No new program: Caretaker gets a <strong>Cleaning</strong> tab,
+called Metlar in Serbian. It shows what can go and how much space it
+frees: temporary files, the Bin, old logs, caches, old system versions
+beyond the last two, duplicate downloads. Nothing is removed before you
+see the list; personal files are never touched without asking. For
+folder encryption it points to Lock (E7)</td>
+<td>WitchCleaner, from the MorphOS Chrysalis pack (detail to be
+checked); macOS storage management (2016)</td>
+<td>CCleaner (2004), BleachBit (2008, whose cleaning rules are
+open)</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td><strong>DreamCatcher: tables</strong></td>
+<td>A <strong>Table</strong> tab for simple records with links between
+them, no SQL: a record collection, class tasks, a lending list. Columns
+with types (text, number, date, picture, link to another table), forms,
+filters and saved views; export to CSV and ODS. Collection and
+SchoolDesk can open the same tables</td>
+<td>MUIbase (Steffen Gutmann, Amiga, 1990s, grown from AmigaBase; later
+on MorphOS; detail to be checked)</td>
+<td>FileMaker (1985), Microsoft Access (1992), LibreOffice Base,
+Airtable (2012)</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td><strong>Lock: lock a folder</strong></td>
+<td>Right-click a folder › <strong>Lock</strong>: its files are
+encrypted on the disk and open as usual while you are signed in; on
+another computer or a stolen disk they are unreadable. The key lives in
+Keyring, and a recovery key is printed or saved once. It is a Lock
+function, not a program</td>
+<td>GiCryptoFileX on AROS One (detail to be checked); Windows EFS
+(Windows 2000), macOS encrypted disk images (Mac OS X, 2000s); Linux
+fscrypt (2015) underneath</td>
+<td>Cryptomator (2016), VeraCrypt (2013). macOS FileVault encrypts the
+whole disk, not a folder</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-this-changes-elsewhere">What this changes elsewhere</h2>
+<ul>
+<li><a href="APP-NAMES.html">APP-NAMES.md</a>: <em>Tracker</em> and the
+beatmaker are no longer separate programs; they are Gramophone's
+Production mode. Hydrogen stays an optional Linux box program for those
+who want it.</li>
+<li><a href="FEATURES.html">FEATURES.md</a> carries the rule in the Apps
+list: grow a program before adding one.</li>
+</ul>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>No separate demo for this batch: each item is a mode of a program
+that will get its own demo when its program is coded. The rule is shown
+in the <em>Advanced features</em> demo's "Where each idea comes from"
+list.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 250 (<a href="NEO-DOS.html">NEO-DOS.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>251</td>
+<td>Browser: the second engine per tab and per site, shared bookmarks,
+Keyring and Lock rules</td>
+</tr>
+<tr class="even">
+<td>252</td>
+<td>Arcade: FinalBurn Neo engine from Treasury, the engine chooser by
+game type</td>
+</tr>
+<tr class="odd">
+<td>253</td>
+<td>PhotoCraft: pixel art mode (palette, grid, brushes, colour cycling,
+animation strip) and RAW import through LibRaw</td>
+</tr>
+<tr class="even">
+<td>254</td>
+<td>Gramophone: Production mode with synthesizer, step sequencer and the
+tracker (replaces the separate M4 and M5 programs)</td>
+</tr>
+<tr class="odd">
+<td>255</td>
+<td>Caretaker: the Cleaning tab, with a list before anything is
+removed</td>
+</tr>
+<tr class="even">
+<td>256</td>
+<td>DreamCatcher: Table tab, links between tables, forms, views, CSV and
+ODS</td>
+</tr>
+<tr class="odd">
+<td>257</td>
+<td>Lock: lock a folder (fscrypt), Keyring key, recovery key</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>16 person-months</strong>: browser engine 4, Arcade
+0.5, PhotoCraft 3, Gramophone 3 (part of the earlier M4 and M5 estimate
+moves here), Cleaning 1, tables 3, folder lock 1.5.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="APP-NAMES.html">APP-NAMES.md</a>, <a href="MUSIC.html">MUSIC.md</a>,
+<a href="GAMES.html">GAMES.md</a>, <a
+href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>, <a
+href="DREAMCATCHER.html">DREAMCATCHER.md</a>, <a
+href="TASKS.html">TASKS.md</a>.</p>
+</body>
+</html>

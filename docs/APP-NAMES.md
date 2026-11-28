@@ -38,7 +38,7 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Keeper | backups | Btrfs snapshots, restic |
 | FilmCraft | video editing | Kdenlive (later a Neo Kit interface) |
 | PhotoCraft | image editing and drawing | GIMP and Inkscape (later a Neo Kit interface) |
-| Tracker | module music | libopenmpt, with ideas from Schism Tracker and MilkyTracker |
+| Tracker (now a mode of Gramophone) | module music, inside Gramophone's Production mode, not a separate program since 28 November 2026 ([MORE-IN-EACH.md](MORE-IN-EACH.md)) | libopenmpt, with ideas from Schism Tracker, MilkyTracker and ProTrekkr |
 | Drums | drum machine | Hydrogen |
 | Torrent | downloads | qBittorrent |
 | Kart, Empires, Blocks, Bubbles, Wesnoth | games | SuperTuxKart, 0 A.D., Luanti, Frozen Bubble, Battle for Wesnoth (see [GAMES.md](GAMES.md)) |

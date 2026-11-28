@@ -138,7 +138,7 @@ figcaption{font-size:13px;color:var(--muted)}
 <div class="wrap">
 <header class="top">
   <div class="stripe"><i></i><i></i><i></i></div>
-  <div class="eyebrow">Neo Boing Platinum OS beta · user manual · edition 1, 14 November 2026</div>
+  <div class="eyebrow">Neo Boing Platinum OS beta · user manual · edition 2, 28 November 2026</div>
   <h1>Neo Boing Platinum OS Beta Manual</h1>
   <p class="lead">Everything you need for your first day with Neo: how to start it, where things are on the Desk, how to find anything, how the Bar and Tiles work, Neo DOS, Cabinet Pro, First Desk, crunching and your phone. Short, with examples, for children, adults and experienced users.</p>
   <div class="who"><span class="pill k">Children</span><span class="pill o">Adults</span><span class="pill p">Pro</span></div>
@@ -164,6 +164,8 @@ figcaption{font-size:13px;color:var(--muted)}
 <li><a href="#keys">Shortcuts</a></li>
 <li><a href="#stuck">When something goes wrong</a></li>
 <li><a href="#beta">Tell us</a></li>
+<li><a href="#deeper">Going deeper</a></li>
+<li><a href="#treasure">Hidden Treasure</a></li>
 </ol>
 </details>
 </nav>
@@ -390,6 +392,26 @@ Copied 214 files (1.2 GB).
 <li><b>Pipes:</b> <code>Dir Home: | Search "invoice"</code>. History and completion work with the <kbd>Tab</kbd> key.</li>
 <li><b>Errors:</b> each one has a code (for example <code>NEO-FS-017</code>) and a <b>Why?</b> button that explains what happened.</li>
 </ul>
+<h3>Coming next: from AmigaDOS and MorphOS <span class="pill k">planned</span></h3>
+<p>These commands are planned for the next steps (245 to 250); today's Neo DOS already has <code>*</code> and <code>?</code> patterns and a one-line <code>If Exists</code>. Details and credits: <code>docs/NEO-DOS.md</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Command</th><th>What it will do</th></tr></thead>
+<tbody>
+<tr><td class="m">Assign … Add / Prepend / Remove / Defer / Path</td><td>more folders behind one name, a name resolved only when first used; <code>Assign Save</code> and <code>Assign Load</code> keep the whole set</td></tr>
+<tr><td class="m">Ask, If Warn, Else, EndIf</td><td>scripts that ask: <code>Ask "Copy the photos too?"</code>, then act on yes or no; <code>Skip</code>, <code>Lab</code>, <code>FailAt</code></td></tr>
+<tr><td class="m">CharsetConvert</td><td>old text to UTF-8, also from the Serbian code pages CP1250, CP1251 and YUSCII</td></tr>
+<tr><td class="m">ChangeTaskPri</td><td>a task's priority from the terminal, the same as the slider in Caretaker</td></tr>
+<tr><td class="m">Mount SSH: / SMB: / P9:</td><td>a network folder as a named volume, such as <code>PI:</code> or <code>NAS:</code></td></tr>
+<tr><td class="m">Mirror</td><td>makes one folder tree the same as another; shows the plan and asks first</td></tr>
+<tr><td class="m">Automate</td><td>drives an open program: <code>Automate Quill Open "Home:Report"</code></td></tr>
+<tr><td class="m">NTP, Ping, Route, Trace</td><td>sets the clock from the network; checks the network in plain words</td></tr>
+</tbody></table></div>
+<pre class="term"><span class="p">1.Home:&gt;</span> Assign Fonts: Home:MyFonts ADD
+<span class="p">1.Home:&gt;</span> Copy FROM Pictures/#?.jpg TO PI:Backup
+<span class="p">1.Home:&gt;</span> Ask "Send the report to Marko?"
+<span class="d">Yes or No? </span>y
+<span class="p">1.Home:&gt;</span> If Warn ; Automate Letter Send TO "Marko" ; EndIf
+<span class="d">Letter: sent to Marko.</span></pre>
 <h3>The Translator for Linux <span class="pill p">Pro</span></h3>
 <p>Switch it on with <code>Set Translate on</code> or the button in the Shell. Before each command you see its exact Linux equivalent. It works the other way too: type <code>ls -l</code> and Neo suggests "On Neo: List. Run it?".</p>
 <pre class="term"><span class="p">1.Home:&gt;</span> Copy FROM Pictures/#?.jpg TO Archive: ALL
@@ -549,11 +571,51 @@ Copied 214 files (1.2 GB).
 <p>The yardstick before 1.0 is simple: a new user should send an email, write a letter and find a photo in their first 10 minutes, with no manual. If it takes you longer, tell us.</p>
 </section>
 
+<section id="deeper">
+<h2><span class="n">15</span>Going deeper <span class="pill k">planned</span></h2>
+<p>These are the harder ideas, planned for steps 233 to 244 (details and credits in <code>docs/ADVANCED.md</code>). None of them is in the beta yet.</p>
+<div class="cols">
+<div class="card"><h4>Boot menu</h4><p>Hold <kbd>Esc</kbd> (or both mouse buttons, the Amiga way) while the splash shows: start device, the previous system, <b>Safe start</b>, <b>Show every line</b> and <b>Start as last time it worked</b>.</p></div>
+<div class="card"><h4>Startup Editor</h4><p>The whole start of the system as rows: what it mounts, what it starts and how many seconds each line costs. Switch a line off or choose <b>Start later</b>.</p></div>
+<div class="card"><h4>Stack &amp; Tile</h4><p>Drag a window's tab onto another window and they share one frame; hold <kbd>Super</kbd> and push two windows together and they move as one.</p></div>
+<div class="card"><h4>A screen of its own</h4><p>Arcade, games and full-screen previews can open on their own screen; pull its title bar down to see the Desk behind it.</p></div>
+<div class="card"><h4>One script for every program</h4><p>A Neo DOS or Lua script reaches open programs by name; <b>Watch me</b> records what you do as a script. Lock asks the first time.</p></div>
+<div class="card"><h4>Printing and network disks</h4><p>Network printers appear by themselves as <code>PRT:</code> icons, with no driver; a Raspberry Pi or a NAS mounts as a disk named <code>PI:</code> or <code>NAS:</code>.</p></div>
+<div class="card"><h4>Fonts</h4><p>Settings › Fonts sets smoothing and hinting once for every program; with Serbian chosen, italic Cyrillic letters take their Serbian forms.</p></div>
+<div class="card"><h4>Neo Starter Pack</h4><p>After the install a few plain questions, each one can be skipped: account, network, privacy, packs from Treasury, a theme and your motto for Dijana.</p></div>
+<div class="card"><h4>More in each program</h4><p>Neo grows its programs instead of adding new ones: the Browser can open a page with a second engine, Arcade picks the right engine by itself, PhotoCraft has a pixel art mode, Gramophone a <b>Production</b> button, Caretaker a <b>Cleaning</b> tab, DreamCatcher tables, and a right-click on a folder › <b>Lock</b> encrypts it.</p></div>
+</div>
+</section>
+
+<section id="treasure">
+<h2><span class="n">16</span>Hidden Treasure</h2>
+<p>Neo has a sense of humour, but it never gets in the way. Everything here is small, never animates on battery, respects "reduce motion" and is switched off in one place: <b>Settings › Personalization › Little jokes</b>. More in <code>docs/EASTER-EGGS.md</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Type or do this</th><th>What happens</th><th>State</th></tr></thead>
+<tbody>
+<tr><td class="m">BOING</td><td>the platinum ball bounces across the line: "Every idea has its place."</td><td>in the ISO today</td></tr>
+<tr><td class="m">KOAN</td><td>a line for the day (also <code>FORTUNE</code>): science, science fiction and the old home computers</td><td>in the ISO today</td></tr>
+<tr><td class="m">HAIKU</td><td>a real 5-7-5 haiku from the system, in English or Serbian</td><td>in the ISO today</td></tr>
+<tr><td class="m">PLAN9</td><td>a flying saucer in ASCII: "Greetings, my friend. We are all interested in the future."</td><td>in the ISO today</td></tr>
+<tr><td class="m">ULLA</td><td>a Martian tripod from <i>The War of the Worlds</i>: "No panic: it is only a radio play."</td><td>in the ISO today</td></tr>
+<tr><td class="m">KNIGHT</td><td>"Ni! Ni! Ni! Bring us a shrubbery."</td><td>in the ISO today</td></tr>
+<tr><td>Dijana, 5 clicks</td><td>in the HTML demos the platinum ball drops in, bounces three times and rolls out</td><td>in the demos today</td></tr>
+<tr><td class="m">SILLY</td><td>Silly mode (or the Neo key and S, I, L, L, Y): Dijana's silly walk, the Bin as the Holy Hand Grenade, answers in the spirit of a cheeky Futurama robot, Vogon poetry for a timeout, "Always look on the bright side of life" under long progress bars; off by itself at midnight</td><td>planned</td></tr>
+</tbody></table></div>
+<pre class="term"><span class="p">1.Home:&gt;</span> HAIKU
+<span class="d">Quiet code awakes,
+pixels reaching for the light,
+the screen yawns at dawn.</span>
+<span class="p">1.Home:&gt;</span> KNIGHT
+<span class="d">Ni! Ni! Ni! Bring us a shrubbery.</span></pre>
+<p>The real message always comes first; the joke is only a line under it. In the Kids' room a grown-up decides which jokes stay.</p>
+</section>
+
 </main>
 </div>
 
 <footer class="foot">
-<div>Neo Boing Platinum OS Beta Manual · edition 1 · 14 November 2026 · based on the Neo Boing Platinum OS 1.0 specification (parts 7d, 8b, 8c, 8h, 8i, 8j, 8k).</div>
+<div>Neo Boing Platinum OS Beta Manual · edition 2 · 28 November 2026 (edition 1: 14 November 2026) · based on the Neo Boing Platinum OS 1.0 specification (parts 7d, 8b, 8c, 8h, 8i, 8j, 8k).</div>
 <div>Neo is a concept for a family of computers; everything here is a plan, not a finished product.</div>
 </footer>
 </div>
