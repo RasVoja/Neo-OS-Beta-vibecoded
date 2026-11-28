@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zadaci, temperatura, Mapa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ec;--panel:#f8f9f6;--fg:#1b2125;--muted:#56616a;--line:#cfd4cd;--accent:#0d6f78;--amber:#c86f00;--good:#2f7d32;--bad:#b3261e;--soft:#e2e6e0;--win:#fbfbf8;--title:#d9ddd6;
+  --font-display:"Chakra Petch","Bahnschrift",system-ui,sans-serif;--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px}
+h1{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);margin:0;line-height:1.05}
+.lead{margin:6px 0 0;color:var(--muted);max-width:80ch}
+.back{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}.back:hover{color:var(--accent)}
+.stripe{display:flex;gap:4px;height:6px;width:120px;margin:6px 0 8px}.stripe i{flex:1;background:var(--accent)}.stripe i:nth-child(2){background:var(--amber)}.stripe i:nth-child(3){background:var(--fg)}
+.tag{display:inline-block;font:600 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--amber);color:var(--amber)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 13px var(--font-body);border:0;background:transparent;color:var(--fg);padding:7px 12px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.btn{font:600 13px var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 11px;border-radius:8px;cursor:pointer;min-height:32px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mon{position:relative;width:100%;min-height:480px;border:10px solid #2b3134;border-radius:14px;background:linear-gradient(160deg,#7a9aa0,#4f6f78);overflow:hidden;padding:14px 14px 54px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:42px;background:rgba(20,26,28,.88);display:flex;align-items:center;gap:8px;padding:0 10px;color:#e8ece9;font:600 12px var(--font-mono)}
+.bar img{width:26px;height:26px}.bar .app{padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.08)}
+.temp{display:inline-flex;gap:4px;align-items:center;padding:4px 8px;border-radius:6px;cursor:pointer;border:0;background:transparent;color:#cfd6d2;font:600 12px var(--font-mono)}
+.temp:hover,.temp.on{background:rgba(255,255,255,.12)}.temp.warm{color:#f2a33a}.temp.hot{color:#ff7b6e}
+.temp svg{width:12px;height:18px}
+.tip{position:absolute;right:60px;bottom:50px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12px var(--font-mono);box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:92%}
+.win{background:var(--win);color:var(--fg);border:1px solid #1b2125;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
+.tbar{background:var(--title);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:5px 10px;font:600 13px var(--font-display);flex-wrap:wrap}
+.tbar .box{width:12px;height:12px;border:1px solid var(--fg);border-radius:2px}.sp{flex:1}
+.twocol{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}th{font:600 11px var(--font-mono);text-transform:uppercase;color:var(--muted)}
+tr.hl td{background:color-mix(in srgb,var(--amber) 18%,transparent)}
+.dos{background:#101417;color:#cfe8d4;font:13px/1.5 var(--font-mono);white-space:pre;padding:10px 12px;min-height:180px;overflow:auto}
+.graph{padding:10px}.graph svg{width:100%;height:150px}
+.note{font:12px var(--font-mono);color:var(--muted);padding:6px 10px}
+.toast{position:absolute;right:16px;bottom:54px;max-width:360px;background:var(--panel);color:var(--fg);border:1px solid var(--amber);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:13px}
+.toast img{width:34px;height:34px}
+.doc{padding:14px 16px;font-size:15px}.addr{text-decoration:underline dotted var(--accent) 2px;text-underline-offset:3px;cursor:pointer;color:inherit}
+.ctx{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:13px;padding:4px;z-index:5}
+.ctx div{padding:5px 10px;border-radius:5px}.ctx div:first-child{background:var(--accent);color:var(--bg)}
+.mapw{position:relative;height:300px;background:#eef0e6;overflow:hidden}
+.mapw svg{width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);font:600 11px var(--font-mono);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:var(--bad);border-radius:50%;transform:translateX(-50%)}
+.pin.as::after{background:var(--good)}
+.cap{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font:600 15px var(--font-body);padding:6px 14px;border-radius:8px;max-width:90%;text-align:center;pointer-events:none;z-index:9}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.how h2{font:700 20px var(--font-display);margin:0 0 6px}.how li{margin:4px 0}
+@media (max-width:760px){.twocol{grid-template-columns:1fr}.mon{padding:8px 8px 54px}}
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="neo-demoi.html">← Svi demoi</a> · <a class="back" href="../../en/demo/neo-tasks-map.html">English</a>
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand"><img src="dijana.svg" alt="Dijana"><h1>Zadaci, temperatura i Mapa</h1></div>
+    <p class="lead">Program koji radi je zadatak. Traka tiho pokazuje koliko je računar topao, a klik pokaže koji zadatak to radi. Mapa drži zemlju bez interneta, a svaka adresa u svakom programu je mesto. Maketa u pregledaču. <span class="tag">plan, još nije kodirano</span></p>
+  </header>
+  <div class="ctl"><div class="seg" role="group" id="tabs"></div><button class="btn pri" id="play" type="button">▶ Pusti obilazak</button></div>
+  <div class="mon" id="mon">
+    <div id="cap" class="cap" hidden></div>
+    <section data-p="0">
+      <div class="twocol">
+        <div class="win" id="ctw" hidden>
+          <div class="tbar"><span class="box"></span><span id="ctT"></span><span class="sp"></span><div class="seg" id="ctTabs"></div></div>
+          <div id="ctTasks"><table><thead><tr id="thr"></tr></thead><tbody id="tb"></tbody></table><div class="tools" style="padding:8px"><button class="btn" type="button" id="whyB"></button></div></div>
+          <div id="ctTemp" class="graph" hidden><div class="note" id="hourL"></div><svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="20" x2="400" y2="20" stroke="var(--bad)" stroke-dasharray="4 4"/>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="0,105 40,100 80,102 120,96 160,98 200,90 240,70 280,52 320,40 360,38 400,36"/>
+            <polyline fill="none" stroke="var(--amber)" stroke-width="2.5" points="0,95 40,94 80,92 120,95 160,90 200,85 240,80 280,78 320,76 360,74 400,75"/></svg></div>
+        </div>
+        <div class="win"><div class="tbar"><span class="box"></span>Neo DOS</div><div class="dos" id="dos"></div></div>
+      </div>
+    </section>
+    <section data-p="1" hidden>
+      <div class="twocol">
+        <div class="win" style="position:relative"><div class="tbar"><span class="box"></span><span id="qT"></span></div><div class="doc" id="doc"></div><div class="ctx" id="ctx" hidden></div></div>
+        <div class="win"><div class="tbar"><span class="box"></span><span id="mapT">Map</span><span class="sp"></span><div class="seg" id="modes"></div></div>
+          <div class="mapw" id="mapw"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="300" fill="#eaeee0"/><path d="M0 220 C80 200 140 240 220 210 S360 180 400 200 L400 300 L0 300Z" fill="#a9d2e8"/>
+            <path d="M200 0 C220 60 260 90 330 110 L400 120 L400 0Z" fill="#cfe2b8"/><path d="M250 20 C280 40 320 50 380 40" stroke="#9cbf86" stroke-width="3" fill="none"/>
+            <g stroke="#fff" stroke-width="7" fill="none"><path d="M0 150 L400 140"/><path d="M120 0 L140 300"/><path d="M60 60 L300 220"/></g>
+            <g stroke="#d6dbd0" stroke-width="2" fill="none"><path d="M0 150 L400 140"/><path d="M120 0 L140 300"/></g>
+            <polyline id="routeL" points="132,168 180,140 240,110 300,70 340,46" fill="none" stroke="#0d6f78" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 7" hidden/></svg>
+            <span class="pin" id="pinA" style="left:33%;top:56%" hidden></span>
+            <span class="pin" id="pinB" style="left:85%;top:15%" hidden>Stražilovo</span>
+            <span class="pin as" id="pinAs" style="left:34%;top:76%" hidden></span>
+          </div>
+          <div class="note" id="routeN"></div>
+          <div class="tools" style="display:flex;gap:8px;flex-wrap:wrap;padding:8px"><label style="font-size:13px"><input type="checkbox" id="school"> <span id="schoolL"></span></label><span class="sp"></span><button class="btn" type="button" id="sendB"></button></div>
+        </div>
+      </div>
+    </section>
+    <div class="tip" id="tip" hidden></div>
+    <div class="toast" id="toast" hidden><img src="dijana.svg" alt=""><span id="toastT"></span></div>
+    <div class="bar"><img src="dijana.svg" alt="Dijana"><span class="app" id="b1"></span><span class="app" id="b2"></span><span class="sp"></span>
+      <button class="temp" id="temp" type="button" aria-label="temperature"><svg viewBox="0 0 12 18"><rect x="4" y="1" width="4" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="14" r="3" fill="currentColor"/></svg><span id="tempN">54°</span></button>
+      <span>23:12</span></div>
+  </div>
+  <section class="how"><h2>Kako to NBPOS radi</h2><ul id="how"></ul><p class="lead">Koraci kodiranja 206 do 214, oko 14 čovek-meseci. Detalji: TASKS.sr.md i MAP.sr.md u folderu docs.</p></section>
+</div>
+<script>
+var T={"lang": "sr-Latn", "file": "docs/html/sr/demo/neo-zadaci-mapa.html", "other": "neo-tasks-map.html", "otherdir": "../../en/demo/", "title": "Zadaci, temperatura, Mapa", "back": "← Svi demoi", "index": "neo-demoi.html", "othername": "English", "h1": "Zadaci, temperatura i Mapa", "tag": "plan, još nije kodirano", "lead": "Program koji radi je zadatak. Traka tiho pokazuje koliko je računar topao, a klik pokaže koji zadatak to radi. Mapa drži zemlju bez interneta, a svaka adresa u svakom programu je mesto. Maketa u pregledaču.", "tabs": ["Temperatura i zadaci", "Mapa"], "play": "▶ Pusti obilazak", "hover": "Procesor 54° (granica 95°) · Grafika 61° (granica 105°) · Ventilator 1 140 o/min", "ct": "Domar", "ctTabs": ["Zadaci", "Temperatura"], "cols": ["Zadatak", "Program", "Procesor", "Memorija"], "tasks": [["Pero", "Pero", "2%", "84 MB"], ["Pravopis za Pero", "Pero", "0%", "12 MB"], ["Trka kolica", "SuperTuxKart (Linux kutija)", "38%", "610 MB"], ["Pločice mape", "Mapa", "4%", "120 MB"], ["Razgovor", "Razgovor", "0%", "40 MB"]], "why": "Zašto ovo radi?", "hot": "Toplo: grafika 88°. Trka kolica najviše koristi grafičku karticu.", "hourLbl": "Poslednji sat", "dos": "1> TASKS\n  1  Traka           radi\n  2  Pero            radi\n  3  Trka kolica     radi\n  4  Pločice mape    čeka\n1> BREAK 3\n  Zadatak 3 (Trka kolica) zamoljen da stane. Zaustavljen.", "qdoc": "Pero · izlet.md", "doc": "Nalazimo se kod školske kapije, Njegoševa 12, Novi Sad, pa pešačimo do Stražilova.", "addr": "Njegoševa 12, Novi Sad", "menu": ["Prikaži na mapi", "Ruta odavde", "Kopiraj kao koordinate"], "route": "Peške · 11,2 km · 2 h 50 min · bez interneta", "modes": ["Peške", "Bicikl", "Kola"], "layer": "Školski režim: zborna mesta", "assembly": "Zborno mesto: školsko dvorište", "meet": "Mesto okupljanja: školska kapija, 9:00", "send": "Pošalji lokaciju u Razgovoru", "sent": "Kartica sa lokacijom poslata Marku (jednom, ne uživo)", "offline": "Srbija preuzeta · 412 MB · radi bez interneta", "how_h": "Kako to NBPOS radi", "how": ["<b>Zadatak</b> je svuda reč za program koji radi: Domar, Neo DOS (<code>TASKS</code>, <code>STATUS</code>, <code>BREAK n</code>), Merač, Brava. Inspirisano sa AmigaOS Exec (Amiga, 1985) i Windows Task Manager (1996).", "<b>Temperatura</b> pored sata: toplije od procesora i grafičke kartice, u boji prema granici svakog dela; klik otvara Domara. Čita se preko Linux hwmon (k10temp, xe, cpu-thermal). Inspirisano sa BeOS Deskbar (1998) i RISC OS ikonska traka (1987).", "<b>Mapa</b>: OpenStreetMap bez interneta preko mašine Organic Maps-a, rute peške, biciklom i kolima, tip podataka adresa u svakom programu, Pošalji lokaciju u Razgovoru, zborna mesta škole. Inspirisano sa OpenStreetMap (2004), Organic Maps (2021), OsmAnd (2010), Amiga tipovi podataka (1992) i Apple data detectors (2007)."], "steps": "Koraci kodiranja 206 do 214, oko 14 čovek-meseci. Detalji: TASKS.sr.md i MAP.sr.md u folderu docs."};
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var secs=[].slice.call(document.querySelectorAll("[data-p]"));
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  T.tabs.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){show(i)};$("tabs").appendChild(b)});
+  function show(i){secs.forEach(function(s,k){s.hidden=k!==i});[].forEach.call($("tabs").children,function(b,k){b.setAttribute("aria-pressed",k===i)});$("tip").hidden=true;$("ctx").hidden=true}
+  $("b1").textContent=T.tasks[0][1];$("b2").textContent=T.ctTabs?T.ct:"";
+  // temperature
+  var temp=54;function setTemp(v){temp=v;$("tempN").textContent=v+"°";var t=$("temp");t.classList.toggle("warm",v>=80&&v<90);t.classList.toggle("hot",v>=90)}
+  $("temp").onmouseenter=function(){$("tip").textContent=T.hover;$("tip").hidden=false};$("temp").onmouseleave=function(){$("tip").hidden=true};
+  $("temp").onclick=function(){show(0);$("ctw").hidden=false;ctTab(1)};
+  $("ctT").textContent=T.ct;$("whyB").textContent=T.why;$("hourL").textContent=T.hourLbl;
+  T.ctTabs.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){ctTab(i)};$("ctTabs").appendChild(b)});
+  function ctTab(i){$("ctTasks").hidden=i!==0;$("ctTemp").hidden=i!==1;[].forEach.call($("ctTabs").children,function(b,k){b.setAttribute("aria-pressed",k===i)})}
+  T.cols.forEach(function(c){var th=document.createElement("th");th.textContent=c;$("thr").appendChild(th)});
+  T.tasks.forEach(function(r,i){var tr=document.createElement("tr");if(i===2)tr.className="hl";r.forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td)});$("tb").appendChild(tr)});
+  $("whyB").onclick=function(){toast(T.hot)};
+  $("dos").textContent="1> ";
+  function typeDos(){var s=T.dos,i=0;$("dos").textContent="";var t=setInterval(function(){i+=3;$("dos").textContent=s.slice(0,i);if(i>=s.length)clearInterval(t)},40)}
+  function toast(t){$("toastT").textContent=t;$("toast").hidden=false;setTimeout(function(){$("toast").hidden=true},3000)}
+  // map
+  var d=T.doc,a=T.addr,k=d.indexOf(a);
+  $("doc").innerHTML=esc(d.slice(0,k))+'<a class="addr" id="addr" tabindex="0">'+esc(a)+'</a>'+esc(d.slice(k+a.length));
+  T.menu.forEach(function(m){var x=document.createElement("div");x.textContent=m;$("ctx").appendChild(x)});
+  $("ctx").style.left="40px";$("ctx").style.top="110px";
+  function openAddr(){$("ctx").hidden=true;$("pinA").textContent=a;$("pinA").hidden=false}
+  $("addr").onclick=openAddr;$("addr").oncontextmenu=function(e){e.preventDefault();$("ctx").hidden=false};
+  $("ctx").onclick=function(){openAddr();route()};
+  function route(){$("routeL").removeAttribute("hidden");$("pinB").hidden=false;$("routeN").textContent=T.route}
+  T.modes.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-pressed",i===0);b.onclick=function(){[].forEach.call($("modes").children,function(x,j){x.setAttribute("aria-pressed",j===i)})};$("modes").appendChild(b)});
+  $("mapT").textContent=T.tabs[1];$("qT").textContent=T.qdoc;$("routeN").textContent=T.offline;
+  $("schoolL").textContent=T.layer;$("pinAs").textContent=T.assembly;
+  $("school").onchange=function(){$("pinAs").hidden=!this.checked;if(this.checked&&!$("pinA").hidden)$("pinA").textContent=T.meet;else if(!$("pinA").hidden)$("pinA").textContent=a};
+  $("sendB").textContent=T.send;$("sendB").onclick=function(){toast(T.sent)};
+  T.how.forEach(function(h){var li=document.createElement("li");li.innerHTML=h;$("how").appendChild(li)});
+  function cap(t){$("cap").hidden=!t;$("cap").textContent=t||""}
+  var tour=[
+    [0,function(){show(0);setTemp(54);cap(T.hover.split(" · ")[0])}],
+    [1800,function(){$("tip").textContent=T.hover;$("tip").hidden=false;$("temp").classList.add("on")}],
+    [2200,function(){$("tip").hidden=true;$("temp").classList.remove("on");setTemp(82);cap("82°")}],
+    [1500,function(){setTemp(91);cap("91°")}],
+    [1500,function(){$("temp").onclick();cap(T.ct+" · "+T.ctTabs[1])}],
+    [2600,function(){ctTab(0);cap(T.ct+" · "+T.ctTabs[0])}],
+    [2000,function(){$("whyB").onclick();cap(T.why)}],
+    [2600,function(){typeDos();cap("Neo DOS · TASKS · BREAK")}],
+    [4200,function(){setTemp(55);show(1);cap(T.offline)}],
+    [2400,function(){$("ctx").hidden=false;cap(T.addr)}],
+    [2200,function(){$("ctx").onclick();cap(T.route)}],
+    [2600,function(){$("school").checked=true;$("school").onchange();cap(T.layer)}],
+    [2600,function(){$("sendB").onclick();cap(T.send)}],
+    [3000,function(){cap("")}]
+  ];
+  function play(){var t=0;tour.forEach(function(s){t+=s[0];setTimeout(s[1],t)})}
+  $("play").onclick=play;window.neoTour=play;
+  show(0);ctTab(0);
+})();
+</script>

@@ -1,0 +1,53 @@
+# Neo DOS naredbe: šta radi danas i šta dolazi iz AmigaDOS-a i MorphOS-a
+
+[English](NEO-DOS.md) · **Srpski** · Plan, 28. novembar 2026.
+
+Neo DOS je komandna linija NBPOS-a, u duhu AmigaDOS-a: cele reči, argumenti sa imenima, greške običnim jezikom. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+
+## U ISO-u danas
+
+`DIR` sa šablonima `*` i `?`, `TYPE`, `MORE`, `EDIT`, `COPY`, `MOVE`, `DELETE`, `RENAME`, `TOUCH`, `TREE`, `FIND`, `SEARCH`, `HEAD`, `TAIL`, `SORT`, `UNIQ`, `TAC`, `NUMBER`, `WC`, `CMP`, `HEXDUMP`, `REPLACE`, `CALC`, `ECHO` sa `>` i `>>`, `EXECUTE` skripte sa `IF [NOT] EXISTS`, `FOR ... IN ... DO`, `REPEAT`, `WAIT`, `SET`, `ALIAS`, `PROMPT`, `HISTORY` i `!!`, `SAVECFG` u `s/user-startup`, `RUN`, `CD`, `INFO`, `DATE`, `TIME`, `BOOTLOG`, `USB`, `PCI`, `VERSION`, `HELP`, `ENDCLI`, i skrivene naredbe iz [Skrivene škrinje](EASTER-EGGS.sr.md) (`BOING`, `KOAN`, `HAIKU`, `PLAN9`, `ULLA`, `KNIGHT`). Izvorni kod: `user/neodos/src/main.rs`.
+
+## Plan: iz AmigaDOS-a
+
+Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.
+
+| # | Naredba u Neo DOS-u | Šta radi | Inspirisano sa (platforma, godina) | Viđeno i u |
+| --- | --- | --- | --- | --- |
+| D1 | **`ASSIGN` sa svim opcijama** | `ASSIGN POSAO: HOME:Firma/2026` pravi logičko ime; `ADD` dodaje još jedan folder iza imena (`ASSIGN FONTS: HOME:MojiFontovi ADD`), `PREPEND` ga stavlja ispred, `REMOVE` ga skida, `DEFER` razrešava ime tek kad se prvi put upotrebi, `PATH` čuva putanju i traži je svaki put. Neo dodatak: `ASSIGN SAVE` i `ASSIGN LOAD` čuvaju i vraćaju ceo skup imena. Ovo je Neo DOS lice unije montiranja iz [PLAN9.sr.md](PLAN9.sr.md) | AmigaDOS `ASSIGN` (AmigaOS 1.0, 1985); `ADD`, `REMOVE`, `DEFER` i `PATH` (AmigaOS 2.0, 1990); `PREPEND` (detalj treba proveriti) | Unix simboličke veze i `mount --bind`, Windows `SUBST` (MS-DOS 3.1, 1985) |
+| D2 | **Šabloni: `NAREDBA ?`** | Svaka naredba opisuje svoje argumente jednim šablonom (`FROM/M/A,TO/A,ALL/S`); `COPY ?` ga prikaže i onda pita za svaki argument; `HELP COPY` to kaže rečima. Jezički paketi dodaju sinonime za ključne reči, pa radi i `KOPIRAJ OD ... DO ...` | AmigaDOS šabloni (1985), koje za svaku naredbu čita `ReadArgs` (AmigaOS 2.0, 1990) | pomoć za parametre u PowerShell-u, `--help` u GNU alatima |
+| D3 | **Šabloni sa `#?`** | `COPY DH0:Docs/#? RAM:`, `CD SYS:Li#?`, `DELETE #?.bak`, `DIR ~(#?.info)` za „sve osim”. `*` i `?` rade i dalje kao danas | AmigaDOS šabloni (AmigaOS 1.0, 1985) | Unix glob šabloni, Windows džokeri |
+| D4 | **`CHARSETCONVERT`** | `CHARSETCONVERT stari.txt FROM CP1250 TO UTF-8`: pretvara tekst između UTF-8 i starijih kodnih strana, i srpskih (CP1250, CP1251, ISO 8859-2, ISO 8859-5, YUSCII); `FROM ?` pogodi kodnu stranu i kaže koliko je siguran | alati za konverziju kodnih strana na AmigaOS 4 i MorphOS-u (detalj treba proveriti); Unix `iconv` (1990-te) | `recode`, meni *Encoding* u Notepad++ |
+| D5 | **`ASK` sa `IF WARN`, `ELSE`, `ENDIF`** | Interaktivne skripte: `ASK "Da kopiram i slike?"` odgovara da ili ne, a `IF WARN ... ELSE ... ENDIF` postupa po tome; uz to `SKIP` i `LAB` za skokove i `FAILAT` za to koliko greška sme da bude teška pre nego što skripta stane. Današnji `IF EXISTS` u jednom redu ostaje | AmigaDOS `ASK`, `IF`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` (AmigaOS 1.0, 1985) | Windows batch `CHOICE` i `IF ERRORLEVEL` (MS-DOS 6, 1993), `read` u ljusci |
+| D6 | **`CHANGETASKPRI`** | `CHANGETASKPRI 2 TASK Pero` podiže ili spušta prioritet zadatka iz terminala (-5 do +5 za korisnika, više uz dozvolu Brave); isto što i klizač u Domaru ([TASKS.sr.md](TASKS.sr.md)) | AmigaDOS `CHANGETASKPRI` (AmigaOS 1.0, 1985) | Unix `nice` i `renice` |
+
+## Plan: iz MorphOS-a
+
+| # | Naredba u Neo DOS-u | Šta radi | Inspirisano sa (platforma, godina) | Viđeno i u |
+| --- | --- | --- | --- | --- |
+| D7 | **`MOUNT SSH:`, `SMB:`, `P9:`** | `MOUNT SSH: korisnik@server`, `MOUNT SMB: //nas/slike AS SLIKE:`, `MOUNT P9: pi.local AS PI:`: mrežni folder postaje volumen sa imenom, isti onaj koji Ormar Pro prikazuje kao ikonu diska. Ključevi i lozinke iz Ključara; Brava navodi vezu. Neo DOS lice za `SSH:` ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) K2) i Neo mrežni disk ([ADVANCED.sr.md](ADVANCED.sr.md) X10) | MorphOS fajl sistemi za SSH i SMB (2010-te; imena i godine treba proveriti); smbfs za AmigaOS (Olaf Bartel, 2000-te, detalj treba proveriti) | sshfs (2004), `mount -t cifs`, Windows `NET USE` |
+| D8 | **`MIRROR`** | `MIRROR HOME:Slike TO NAS:Slike` čini jedno stablo foldera istim kao drugo, kopirajući samo ono što se promenilo. Uvek prvo pokaže plan (*kopiraj 12 fajlova, obriši 3*) i pita; `DELETE` je isključen dok ga ne zatražiš | MorphOS alati u stilu MirrorCopy (detalj treba proveriti); `rsync` (1996) | Windows `robocopy /MIR` (1990-te), FreeFileSync |
+| D9 | **`AUTOMATE`** | Upravlja otvorenim programom iz skripte: `AUTOMATE PERO OPEN "HOME:Izveštaj"`, `AUTOMATE PISMO CLICK "Pošalji"`. Neo programi odgovaraju preko svog Lux porta ([ADVANCED.sr.md](ADVANCED.sr.md) X7); programi iz Linux kutije preko stabla pristupačnosti (AT-SPI2). Brava pita prvi put | MorphOS alati za automatizaciju (detalj treba proveriti); ARexx (Amiga, 1987) | macOS Automator (2005) i AppleScript, AutoHotkey (2003) |
+| D10 | **`NTP`** | `NTP` odmah podesi sat sa mreže; `NTP AUTO` ga drži tačnim. Uz to vremenska zona za `DATE` i `TIME`, koji danas pokazuju UTC | MorphOS alati za mrežni sat (detalj treba proveriti); Amiga SNTP alati; NTP (Dejvid L. Mils, 1985) | `chrony`, Windows Time servis |
+| D11 | **`PING`, `ROUTE`, `TRACE`** | Provera mreže običnim rečima: `PING pi.local` (sa vremenom u ms i *nema odgovora* rečima), `ROUTE` za put iz ovog računara, `TRACE neo.example` za svaki skok na putu | mrežne naredbe Amiga TCP stekova (AmiTCP, 1990-te) i MorphOS mrežnog steka (detalj treba proveriti); `ping` (Majk Mus, 1983), `traceroute` (Van Džejkobson, 1987) | Windows `ping`, `route`, `tracert` |
+
+## Demo i video
+
+Kartica *Skripta* u `docs/html/sr/demo/neo-napredno.html` (EN: `neo-advanced.html`) kuca `ASSIGN`, `#?`, `ASK` i `AUTOMATE` u Neo DOS-u; i u videu `docs/video/sr/NBPOS-napredno-sr.mp4` (EN: `NBPOS-advanced-en.mp4`), sa oznakom „plan, još nije kodirano”.
+
+## Koraci kodiranja i procena
+
+Posle koraka 244 ([ADVANCED.sr.md](ADVANCED.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 245 | Šabloni `#?` i `~(...)` pored `*` i `?`; jedan šablon argumenata po naredbi, `NAREDBA ?`, sinonimi ključnih reči iz jezičkih paketa |
+| 246 | `ASSIGN` sa `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` i `LOAD`, na Neo sistemu montiranja |
+| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` u `EXECUTE` skriptama |
+| 248 | `CHARSETCONVERT` (sa srpskim kodnim stranama) i `CHANGETASKPRI` |
+| 249 | `MOUNT SSH:`, `SMB:`, `P9:` i `MIRROR` sa planom |
+| 250 | `AUTOMATE`, `NTP` i vremenska zona, `PING`, `ROUTE`, `TRACE` |
+
+Oko **5 čovek-meseci**: šabloni 0,5, `ASSIGN` 1, tok skripte 0,7, kodne strane i prioritet 0,5, montiranje i `MIRROR` 1,2, `AUTOMATE` i mrežne naredbe 1,1. Sami drajveri za montiranje ostaju računati u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) i [ADVANCED.sr.md](ADVANCED.sr.md).
+
+Vidi i [FEATURES.sr.md](FEATURES.sr.md) (odeljak 8j, Neo DOS), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md).

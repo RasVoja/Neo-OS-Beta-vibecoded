@@ -138,7 +138,7 @@ figcaption{font-size:13px;color:var(--muted)}
 <div class="wrap">
 <header class="top">
   <div class="stripe"><i></i><i></i><i></i></div>
-  <div class="eyebrow">Neo Boing Platinum OS beta · korisnički priručnik · izdanje 1, 14. novembar 2026.</div>
+  <div class="eyebrow">Neo Boing Platinum OS beta · korisnički priručnik · izdanje 2, 28. novembar 2026.</div>
   <h1>Priručnik za Neo Boing Platinum OS beta</h1>
   <p class="lead">Sve što vam treba za prvi dan sa Neo-om: kako se pali, gde je šta na Stolu, kako se nalaze stvari, kako rade Traka i Pločice, Neo DOS, Ormar Pro, Prvi Sto, zgušnjavanje i telefon. Kratko, sa primerima, za decu, odrasle i iskusne.</p>
   <div class="who"><span class="pill k">Deca</span><span class="pill o">Odrasli</span><span class="pill p">Pro</span></div>
@@ -164,6 +164,8 @@ figcaption{font-size:13px;color:var(--muted)}
 <li><a href="#tasteri">Brzi tasteri</a></li>
 <li><a href="#zapelo">Kad nešto zapne</a></li>
 <li><a href="#beta">Javite nam</a></li>
+<li><a href="#deeper">Još dublje</a></li>
+<li><a href="#treasure">Skrivena škrinja</a></li>
 </ol>
 </details>
 </nav>
@@ -390,6 +392,26 @@ Kopirano 214 fajlova (1,2 GB).
 <li><b>Cevi:</b> <code>Dir Dom: | Traži "račun"</code>. Istorija i dopuna rade tasterom <kbd>Tab</kbd>.</li>
 <li><b>Greške:</b> svaka ima kod (na primer <code>NEO-FS-017</code>) i dugme <b>Zašto?</b> koje objasni šta se desilo.</li>
 </ul>
+<h3>Uskoro: iz AmigaDOS-a i MorphOS-a <span class="pill k">u planu</span></h3>
+<p>Ove naredbe su u planu za sledeće korake (245 do 250); današnji Neo DOS već ima obrasce <code>*</code> i <code>?</code> i <code>If Exists</code> u jednom redu. Detalji i zasluge: <code>docs/NEO-DOS.sr.md</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Komanda</th><th>Šta će raditi</th></tr></thead>
+<tbody>
+<tr><td class="m">Assign … Add / Prepend / Remove / Defer / Path</td><td>više fascikli iza jednog imena, ime koje se razrešava tek pri prvoj upotrebi; <code>Assign Save</code> i <code>Assign Load</code> čuvaju ceo skup</td></tr>
+<tr><td class="m">Ask, If Warn, Else, EndIf</td><td>skripte koje pitaju: <code>Ask "Da kopiram i slike?"</code>, pa postupe po odgovoru da ili ne; <code>Skip</code>, <code>Lab</code>, <code>FailAt</code></td></tr>
+<tr><td class="m">CharsetConvert</td><td>stari tekst u UTF-8, i iz srpskih kodnih strana CP1250, CP1251 i YUSCII</td></tr>
+<tr><td class="m">ChangeTaskPri</td><td>prioritet zadatka iz terminala, isto što i klizač u Domaru</td></tr>
+<tr><td class="m">Mount SSH: / SMB: / P9:</td><td>mrežna fascikla kao volumen sa imenom, na primer <code>PI:</code> ili <code>NAS:</code></td></tr>
+<tr><td class="m">Mirror</td><td>čini jedno stablo fascikli istim kao drugo; prvo pokaže plan i pita</td></tr>
+<tr><td class="m">Automate</td><td>upravlja otvorenim programom: <code>Automate Pero Open "Dom:Izveštaj"</code></td></tr>
+<tr><td class="m">NTP, Ping, Route, Trace</td><td>podesi sat sa mreže; proveri mrežu običnim rečima</td></tr>
+</tbody></table></div>
+<pre class="term"><span class="p">1.Dom:&gt;</span> Assign Fonts: Dom:MojiFontovi ADD
+<span class="p">1.Dom:&gt;</span> Kopiraj OD Slike/#?.jpg DO PI:Rezerva
+<span class="p">1.Dom:&gt;</span> Ask "Da pošaljem izveštaj Marku?"
+<span class="d">Da ili Ne? </span>d
+<span class="p">1.Dom:&gt;</span> If Warn ; Automate Pismo Send TO "Marko" ; EndIf
+<span class="d">Pismo: poslato Marku.</span></pre>
 <h3>Prevodilac za Linux <span class="pill p">Pro</span></h3>
 <p>Uključite ga sa <code>Set Prevod uključeno</code> ili dugmetom u Školjki. Pre svake komande videćete tačan Linux ekvivalent. Važi i obrnuto: ako otkucate <code>ls -l</code>, Neo predloži „Na Neo-u: List. Izvršiti?”.</p>
 <pre class="term"><span class="p">1.Dom:&gt;</span> Copy FROM Slike/#?.jpg TO Arhiva: ALL
@@ -549,11 +571,51 @@ Kopirano 214 fajlova (1,2 GB).
 <p>Merilo pre izdanja 1.0 je jednostavno: nov korisnik treba da pošalje poštu, napiše dopis i pronađe sliku u prvih 10 minuta, bez uputstva. Ako vama za to treba više, recite nam.</p>
 </section>
 
+<section id="deeper">
+<h2><span class="n">15</span>Još dublje <span class="pill k">u planu</span></h2>
+<p>Ovo su teže ideje, u planu za korake 233 do 244 (detalji i zasluge u <code>docs/ADVANCED.sr.md</code>). Nijedna još nije u beti.</p>
+<div class="cols">
+<div class="card"><h4>Meni pri pokretanju</h4><p>Drži <kbd>Esc</kbd> (ili oba dugmeta miša, kao na Amigi) dok se vidi uvodna slika: uređaj za pokretanje, prethodni sistem, <b>Bezbedno pokretanje</b>, <b>Prikaži svaki red</b> i <b>Pokreni kao poslednji put kad je radilo</b>.</p></div>
+<div class="card"><h4>Uređivač pokretanja</h4><p>Celo pokretanje sistema kao redovi: šta montira, šta pokreće i koliko sekundi koji red košta. Isključi red ili izaberi <b>Pokreni kasnije</b>.</p></div>
+<div class="card"><h4>Stack &amp; Tile</h4><p>Prevuci jezičak prozora na drugi prozor i dele jedan okvir; drži <kbd>Super</kbd> i prisloni dva prozora i pomeraju se kao jedan.</p></div>
+<div class="card"><h4>Poseban ekran</h4><p>Arkada, igre i pregledi preko celog ekrana mogu da se otvore na svom ekranu; povuci njegovu naslovnu traku nadole i vidi se Sto iza.</p></div>
+<div class="card"><h4>Jedna skripta za svaki program</h4><p>Neo DOS ili Lua skripta dohvata otvorene programe po imenu; <b>Gledaj me</b> snima ono što radiš kao skriptu. Brava pita prvi put.</p></div>
+<div class="card"><h4>Štampanje i mrežni diskovi</h4><p>Mrežni štampači se sami pojave kao ikone <code>PRT:</code>, bez drajvera; Raspberry Pi ili NAS se montira kao disk <code>PI:</code> ili <code>NAS:</code>.</p></div>
+<div class="card"><h4>Fontovi</h4><p>Podešavanja › Fontovi jednom podese glačanje i hinting za svaki program; kad je izabran srpski, kurzivna ćirilična slova dobijaju srpske oblike.</p></div>
+<div class="card"><h4>Neo Starter Pack</h4><p>Posle instalacije nekoliko običnih pitanja, svako se može preskočiti: nalog, mreža, privatnost, paketi iz Riznice, tema i tvoj moto za Dijanu.</p></div>
+<div class="card"><h4>Više u svakom programu</h4><p>Neo proširuje programe umesto da dodaje nove: Pregledač može da otvori stranicu drugim motorom, Arkada sama bira pravi motor, PhotoCraft ima režim pikselske umetnosti, Gramofon dugme <b>Produkcija</b>, Domar karticu <b>Metlar</b>, DreamCatcher tabele, a desni klik na fasciklu › <b>Zaključaj</b> je šifruje.</p></div>
+</div>
+</section>
+
+<section id="treasure">
+<h2><span class="n">16</span>Skrivena škrinja</h2>
+<p>Neo ima smisao za humor, ali nikad ne smeta. Sve ovde je malo, nikad se ne animira na bateriji, poštuje „smanji pokrete” i gasi se na jednom mestu: <b>Podešavanja › Lični pečat › Male šale</b>. Više u <code>docs/EASTER-EGGS.sr.md</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Ukucaj ili uradi</th><th>Šta se desi</th><th>Stanje</th></tr></thead>
+<tbody>
+<tr><td class="m">BOING</td><td>platinasta loptica skače preko reda: „Svaka ideja ima svoje mesto.”</td><td>u ISO-u danas</td></tr>
+<tr><td class="m">KOAN</td><td>rečenica dana (i <code>FORTUNE</code>): nauka, naučna fantastika i stari kućni računari</td><td>u ISO-u danas</td></tr>
+<tr><td class="m">HAIKU</td><td>pravi haiku 5-7-5 od sistema, na srpskom ili engleskom</td><td>u ISO-u danas</td></tr>
+<tr><td class="m">PLAN9</td><td>leteći tanjir u ASCII-ju: „Greetings, my friend. We are all interested in the future.”</td><td>u ISO-u danas</td></tr>
+<tr><td class="m">ULLA</td><td>marsovski tronožac iz <i>Rata svetova</i>: „No panic: it is only a radio play.”</td><td>u ISO-u danas</td></tr>
+<tr><td class="m">KNIGHT</td><td>„Ni! Ni! Ni! Bring us a shrubbery.”</td><td>u ISO-u danas</td></tr>
+<tr><td>Dijana, 5 klikova</td><td>u HTML demoima platinasta loptica upadne, skoči tri puta i otkotrlja se</td><td>u demoima danas</td></tr>
+<tr><td class="m">SILLY</td><td>Šašavi mod (ili Neo taster i S, I, L, L, Y): Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u duhu drskog robota iz Futurame, vogonska poezija kad nešto istekne, „Always look on the bright side of life” ispod dugih traka napretka; sam se gasi u ponoć</td><td>u planu</td></tr>
+</tbody></table></div>
+<pre class="term"><span class="p">1.Dom:&gt;</span> HAIKU
+<span class="d">Kod se budi tih,
+pikseli traže svetlost,
+ekran zine dan.</span>
+<span class="p">1.Dom:&gt;</span> KNIGHT
+<span class="d">Ni! Ni! Ni! Bring us a shrubbery.</span></pre>
+<p>Prava poruka uvek ide prva; šala je samo red ispod nje. U Dečjoj sobi odrasla osoba odlučuje koje šale ostaju.</p>
+</section>
+
 </main>
 </div>
 
 <footer class="foot">
-<div>Priručnik za Neo Boing Platinum OS beta · izdanje 1 · 14. novembar 2026. · prema specifikaciji Neo Boing Platinum OS 1.0 (delovi 7d, 8b, 8c, 8h, 8i, 8j, 8k).</div>
+<div>Priručnik za Neo Boing Platinum OS beta · izdanje 2 · 28. novembar 2026. (izdanje 1: 14. novembar 2026.) · prema specifikaciji Neo Boing Platinum OS 1.0 (delovi 7d, 8b, 8c, 8h, 8i, 8j, 8k).</div>
 <div>Neo je koncept porodice računara; sve što ovde piše je plan, a ne gotov proizvod.</div>
 </footer>
 </div>

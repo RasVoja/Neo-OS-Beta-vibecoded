@@ -1,0 +1,39 @@
+# One look, one kit: ideas from MUI, MagicWB and Enhancer
+
+**English** · [Srpski](LOOK-AND-KIT.sr.md) · Plan, 28 November 2026.
+
+On the Amiga three things made programs from different authors feel like one system: **MUI** (one set of gadgets every program used, set up once by the user), **MagicWB** (one small palette that made every icon fit together) and, on AmigaOS 4, the **Enhancer Software** pack (modern classes, handlers and tools on top of the system). NBPOS takes the same idea into **Neo Kit**, so that every Neo program looks and behaves the same. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers, no Neo hardware needed.
+
+Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
+
+| # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
+| --- | --- | --- | --- | --- |
+| K1 | **System gadget classes in Neo Kit** | One set of components every program uses: **ListViewer** (lazy, smooth with 100 000+ rows, sortable columns, type to find), **Tabs** inside a window, **ToolBar** (icons, text or both, by the user's choice), **ProgressBar** (with time left and Pause), **PieChart** and bar charts (for disks, Caretaker, Collection). One fix or one improvement reaches every program at once | MUI custom classes (Stefan Stuntz, Amiga, 1993); Enhancer Software classes (AmigaOS 4, 2010s) | Qt and GTK widgets, BeOS Interface Kit |
+| K2 | **An SSH server as a folder** | `sftp://user@server/` in Cabinet Pro (or `MOUNT SSH:`) shows a remote computer as a named disk icon (`SERVER:`); keys from Keyring, no passwords in files; Lock lists the connection | Enhancer SSH handler for AmigaOS 4 (detail to be checked); Amiga `ftp-handler` style handlers | GVfs (GNOME), KIO (KDE), sshfs (2004), WinSCP |
+| K3 | **Thumbnails as icons** | Icons are made from the file itself: a picture shows itself, a PDF its first page, a video a frame, a font a sample, a Quill document its first lines. Made through Datatypes in a sandbox, kept in a cache, switched off per folder | Enhancer DT2ICO-style tools for AmigaOS 4 (detail to be checked); Amiga datatypes (1992) | macOS Quick Look and Finder previews (2007), Windows Explorer thumbnails |
+| K4 | **One notification server** | Every program, Neo or Linux box, sends notices to one system server: one look, one history, one *Do not disturb*, one per-program rule; Dijana never interrupts and the Calm level holds them back | Ringhio, the AmigaOS 4.1 notification server (2008); Enhancer notification tools | freedesktop notifications (2004), macOS Notification Center (2012), Growl (2004) |
+| K5 | **Neo icons** | One 16-colour core palette that every icon uses (so they fit together), a gentle hover glow, and sizes 24, 48, 96 and 192 pixels from one vector source, sharp at every scale, high-contrast versions for accessibility | MagicWB (Martin Huttenloher, Amiga, 1993); GlowIcons (AmigaOS 3.5, 1999, and AmigaOS 4) | Tango icon guidelines (2005), macOS icon grid |
+| K6 | **Iconify to the desk** | Alt-click a window's minimise gadget and the window becomes an icon on the desk instead of going to the Bar; double-click it to bring it back. Good for things you park for hours | AmigaOS 4 iconify gadget; MorphOS Ambient | classic X11 window managers (twm, 1987) |
+| K7 | **One theme file** | One JSON theme file sets colours, fonts, gadget shapes, spacing and sounds for every Neo program and, as far as they allow, for Linux box programs (GTK and Qt themes generated from it); themes are shared as single files | MUI preferences (Amiga, 1993): the user set the look of every MUI program in one place | KDE colour schemes, GTK themes, Windows themes |
+
+## Demo and video
+
+The *One kit* tab of `docs/html/en/demo/neo-installer.html` and the second half of the video `docs/video/en/NBPOS-installer-kit-en.mp4` (SR: `neo-instaler.html`, `NBPOS-instaler-kit-sr.mp4`).
+
+## Coding steps and estimate
+
+After step 221 ([MORPHOS.md](MORPHOS.md)):
+
+| Step | Work |
+| --- | --- |
+| 222 | Neo Kit ListViewer and Tabs, with a 100 000-row test |
+| 223 | ToolBar, ProgressBar, PieChart and bar charts |
+| 224 | The theme file: one JSON format, applied live to Neo Kit; GTK and Qt themes generated from it |
+| 225 | Neo icons: the 16-colour core palette, the vector source, the four sizes, hover glow, high-contrast set |
+| 226 | Thumbnails as icons through Datatypes, in a sandbox, with a cache |
+| 227 | The notification server (also for Linux box programs through the freedesktop interface) |
+| 228 | Iconify to the desk; `SSH:` and `sftp://` mounted as a disk icon |
+
+About **11 person-months**: gadget classes 4, theme file 2, icons 2 (mostly drawing), thumbnails 1, notification server 1, iconify and SSH 1.
+
+See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).

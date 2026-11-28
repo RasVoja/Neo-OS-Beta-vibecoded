@@ -1,8 +1,24 @@
-# Easter eggs, slogans and lines for the day
+# Hidden Treasure: Easter eggs, slogans and lines for the day
 
 **English** · [Srpski](EASTER-EGGS.sr.md) · 28 November 2026
 
 The system has a sense of humour, but it never gets in the way. Every joke here is small, can be switched off in one place (*Settings → Personalization → Little jokes*), never animates on battery and respects "reduce motion". Each item says whether it is **in the ISO today** (Neo Boing Platinum OS Lite, real code that CI boots) or **planned**.
+
+## Everything hidden, at a glance
+
+| Type or do this | What happens | State |
+| --- | --- | --- |
+| `BOING` in Neo DOS | the platinum ball bounces across the line: "Every idea has its place." | **in the ISO today** |
+| `KOAN` (or `FORTUNE`) | a line for the day: science, science fiction and the old home computers | **in the ISO today** |
+| `HAIKU` | a real 5-7-5 haiku from the system, in Serbian or English | **in the ISO today** |
+| `PLAN9` | a flying saucer in ASCII and Criswell's greeting | **in the ISO today** |
+| `ULLA` | a Martian tripod from *The War of the Worlds* and "No panic" | **in the ISO today** |
+| `KNIGHT` | "Ni! Ni! Ni! Bring us a shrubbery." | **in the ISO today** |
+| click Dijana **5 times** in an HTML demo | the platinum ball (Boing ball) drops in and bounces | in the demos today |
+| `SILLY` in Neo DOS, or the Neo key and S, I, L, L, Y | Silly mode: Dijana's silly walk, the Holy Hand Grenade Bin, Bender-style answers, Vogon poetry for a timeout | planned |
+| a kernel panic | after the real reason: "Don't panic: something went wrong with the universe." | planned |
+
+Every item is described below, with where it comes from.
 
 ## The platinum ball (Skočica)
 

@@ -38,7 +38,7 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Keeper | backups | Btrfs snapshots, restic |
 | FilmCraft | video editing | Kdenlive (later a Neo Kit interface) |
 | PhotoCraft | image editing and drawing | GIMP and Inkscape (later a Neo Kit interface) |
-| Tracker | module music | libopenmpt, with ideas from Schism Tracker and MilkyTracker |
+| Tracker (now a mode of Gramophone) | module music, inside Gramophone's Production mode, not a separate program since 28 November 2026 ([MORE-IN-EACH.md](MORE-IN-EACH.md)) | libopenmpt, with ideas from Schism Tracker, MilkyTracker and ProTrekkr |
 | Drums | drum machine | Hydrogen |
 | Torrent | downloads | qBittorrent |
 | Kart, Empires, Blocks, Bubbles, Wesnoth | games | SuperTuxKart, 0 A.D., Luanti, Frozen Bubble, Battle for Wesnoth (see [GAMES.md](GAMES.md)) |
@@ -48,6 +48,9 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Broadcast | screen recording, streaming | OBS Studio |
 | Decks | DJ mixing | Mixxx |
 | Quill Together | one document written by several people on the local network | Quill with a CRDT layer; Collabora Online for full office documents |
+| Caretaker | system monitor: tasks, processor, memory, temperature (see [TASKS.md](TASKS.md)) | Neo's own, ideas from Haiku's Process Controller and the Windows Task Manager |
+| Map | offline maps, routes, every address a place (see [MAP.md](MAP.md)) | Organic Maps engine, OpenStreetMap data, libpostal |
+| Installer | puts NBPOS on a disk, with partitions, a plan in words and undo (see [INSTALLER.md](INSTALLER.md)) | Neo's own; GPT and NTFS resizing through the Linux box (ntfsresize) |
 | Neo Plumber | sends a file, URL or address to the right program | Plan 9's plumber (see [PLAN9.md](PLAN9.md)) |
 | School Bell | school adventure game | Original, a homage to *Skool Daze* (ZX Spectrum) |
 | Spectrum box | ZX Spectrum emulator in Arcade | Fuse |

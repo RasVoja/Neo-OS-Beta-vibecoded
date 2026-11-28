@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mapa: mape bez interneta, i svaka adresa je mesto</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="mapa-mape-bez-interneta-i-svaka-adresa-je-mesto">Mapa: mape bez
+interneta, i svaka adresa je mesto</h1>
+<p><a href="../html-en/MAP.html">English</a> · <strong>Srpski</strong> · Plan, 28.
+novembar 2026.</p>
+<p><strong>Mapa</strong> (EN: <em>Map</em>) je NBPOS program za mape,
+zasnovan na OpenStreetMap-u: mape koje rade bez interneta, rute peške,
+biciklom i kolima, i jedna sistemska ideja koja je vezuje za sve ostalo,
+<strong>adresa napisana bilo gde je mesto koje možeš da
+otvoriš</strong>. Sve ovde je <strong>[lite]</strong>: samo softver, na
+običnim x86_64 i ARM računarima, Neo hardver nije potreban.</p>
+<h2 id="šta-mapa-radi-lite">Šta Mapa radi [lite]</h2>
+<ul>
+<li><strong>Mape bez interneta:</strong> jednom preuzmeš državu ili
+region (Srbija je nekoliko stotina megabajta), pa pretražuješ, razgledaš
+i planiraš sa isključenom mrežom. Ažuriranja se nude jednom mesečno,
+nikad nasilno.</li>
+<li><strong>Rute:</strong> peške, biciklom (sa prikazom uspona) i
+kolima, sa uputstvima skretanje po skretanje, i bez interneta. Javni
+prevoz gde grad objavljuje otvorene GTFS podatke, uz internet.</li>
+<li><strong>Pretraga bez naloga:</strong> mesta, adrese i zanimljive
+tačke traže se na tvom računaru; ništa o tome šta gledaš ne ide nekoj
+firmi.</li>
+<li><strong>Obeleživači i tragovi:</strong> sačuvana mesta i pređene
+staze kao obični GPX i KML fajlovi u Ormaru, pa se otvaraju u svakom
+drugom programu za mape.</li>
+<li><strong>Slojevi mape:</strong> standardna, planinarska (staze i
+izohipse), biciklistička i velika mapa visokog kontrasta za slabiji
+vid.</li>
+</ul>
+<h2 id="svaka-adresa-je-mesto-ideja-tipova-podataka">Svaka adresa je
+mesto (ideja tipova podataka)</h2>
+<p>Sistem prepoznaje adresu kao što prepoznaje sliku: preko
+<strong>Datatypes</strong> (tipova podataka). Kad Pero, Pismo, Razgovor,
+Vidik, Listaj, Rokovnik ili čak Neo DOS prikažu tekst koji je adresa,
+ime mesta ili koordinate, on je tiho podvučen. Klik ga otvara u Mapi;
+desni klik nudi <strong>Prikaži na mapi</strong>, <strong>Ruta
+odavde</strong> i <strong>Kopiraj kao koordinate</strong>. Radi i
+Pametno spuštanje: prevučeš adresu na Mapu na Traci i Mapa je prikaže.
+Prepoznavanje radi na tvom računaru (libpostal za adrese, obični obrasci
+za koordinate i plus kodove), bez interneta.</p>
+<h2 id="mapa-sa-drugim-programima">Mapa sa drugim programima</h2>
+<ul>
+<li><strong>Pošalji lokaciju u Razgovoru:</strong> podeliš izabrano
+mesto, ili gde si sada ako računar to zna, kao malu karticu sa mapom;
+prijatelj je otvara u svojoj Mapi. To je jednokratan položaj, nikad
+praćenje uživo, osim ako ga oboje uključe na zadato vreme.</li>
+<li><strong>Rokovnik:</strong> događaj sa mestom pokazuje malu mapu i
+<em>Kreni u 17:40</em> za rutu kojom obično ideš; klik otvara rutu.</li>
+<li><strong>DreamCatcher:</strong> čvor može da nosi mesto; tabla se
+može prikazati kao mapa (plan izleta, terenski projekat, porodično
+stablo po gradovima).</li>
+<li><strong>Pismo i Pero:</strong> adresa u pismu postaje mesto;
+<em>Umetni mapu</em> stavlja malu statičnu mapu u dokument ili HTML
+mejl, nacrtanu na tvom računaru.</li>
+</ul>
+<h2 id="školski-režim-zborna-mesta-i-mesta-okupljanja">Školski režim:
+zborna mesta i mesta okupljanja</h2>
+<p>Sa <strong>Školskom klupom</strong> škola može da objavi, na svojoj
+mreži:</p>
+<ul>
+<li><strong>zborna mesta</strong> za evakuaciju (dvorište, igralište
+preko puta), prikazana u Mapi svakog učenika i na školskoj strani za
+hitne slučajeve, bez interneta;</li>
+<li><strong>mesta okupljanja za izlet</strong> (školska kapija u 9:00,
+parking kod manastira), sa rutom i vremenom, poslata razredu kao kartica
+Školske klupe;</li>
+<li><strong>plan same škole</strong> gde ga škola nacrta (učionice,
+sala, izlazi). Lokacija učenika se ne prikuplja; mapa pokazuje samo
+mesta, ne ljude.</li>
+</ul>
+<h2 id="inspirisano-sa">Inspirisano sa</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Šta je radilo dobro</th>
+<th>Šta Mapa uzima</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OpenStreetMap</strong> (veb, 2004)</td>
+<td>Slobodna mapa sveta koju prave ljudi, pod otvorenom licencom</td>
+<td>Sve podatke mape (ODbL), sa navođenjem na mapi</td>
+</tr>
+<tr class="even">
+<td><strong>Organic Maps</strong> (Android, iOS, Linux i macOS,
+2021)</td>
+<td>Brze mape i rute bez interneta, bez praćenja i reklama</td>
+<td>Osnovnu mašinu i format mapa bez interneta, prvo u Linux kutiji
+(Apache-2.0)</td>
+</tr>
+<tr class="odd">
+<td><strong>OsmAnd</strong> (Android, iOS, 2010)</td>
+<td>Bogati slojevi bez interneta: planinarenje, izohipse,
+biciklizam</td>
+<td>Planinarski i biciklistički sloj, GPX tragove</td>
+</tr>
+<tr class="even">
+<td><strong>Amiga tipovi podataka</strong> (AmigaOS 3.0, 1992)</td>
+<td>Sistem zna tip, svaki program ga koristi</td>
+<td>Adresa je tip podataka; svaki program može da je otvori u Mapi</td>
+</tr>
+<tr class="odd">
+<td><strong>Apple data detectors</strong> (Mac OS X 10.5, 2007)</td>
+<td>Adrese i datumi u tekstu postaju klikabilni</td>
+<td>Isto u svakom NBPOS programu, bez interneta, bez naloga</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Zajedno sa zadacima i temperaturom:
+<code>docs/html/sr/demo/neo-zadaci-mapa.html</code> (kartica
+<em>Mapa</em>) i video
+<code>docs/video/sr/NBPOS-zadaci-mapa-sr.mp4</code>; EN:
+<code>neo-tasks-map.html</code>,
+<code>NBPOS-tasks-map-en.mp4</code>.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 209 (<a href="TASKS.sr.html">TASKS.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>210</td>
+<td>Mapa u Linux kutiji: desktop mašina Organic Maps-a sa Neo temom,
+preuzimanje i ažuriranje mapa bez interneta</td>
+</tr>
+<tr class="even">
+<td>211</td>
+<td>Rute (peške, biciklom, kolima), pretraga, obeleživači i tragovi kao
+GPX i KML fajlovi</td>
+</tr>
+<tr class="odd">
+<td>212</td>
+<td>Tip podataka adresa: prepoznavanje u Neo Kit tekstu, Prikaži na
+mapi, Ruta odavde, Pametno spuštanje na Mapu</td>
+</tr>
+<tr class="even">
+<td>213</td>
+<td>Pošalji lokaciju u Razgovoru, mesta u Rokovniku i DreamCatcher-u,
+Umetni mapu u Peru i Pismu</td>
+</tr>
+<tr class="odd">
+<td>214</td>
+<td>Školski režim: zborna mesta, mesta okupljanja za izlet i plan škole
+preko Školske klupe</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>10 čovek-meseci</strong>: mašina u Linux kutiji i Neo
+tema 3, rute, pretraga i fajlovi 2, tip podataka adresa 2, veze sa
+drugim programima 2, školski režim 1. Kasnije Neo Kit interfejs za Mapu
+zamenjuje Qt interfejs. Licence: podaci OpenStreetMap-a ODbL (navođenje
+se prikazuje), Organic Maps Apache-2.0, libpostal MIT; OsmAnd (GPL-3.0)
+samo kao izvor ideja.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a> (stavka 19), <a
+href="WRITE-SEND-TALK.sr.html">WRITE-SEND-TALK.sr.md</a>, <a
+href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a>, <a
+href="EVERYDAY-APPS.sr.html">EVERYDAY-APPS.sr.md</a>.</p>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo DOS commands: what works today, and what comes from
+AmigaDOS and MorphOS</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="neo-dos-commands-what-works-today-and-what-comes-from-amigados-and-morphos">Neo
+DOS commands: what works today, and what comes from AmigaDOS and
+MorphOS</h1>
+<p><strong>English</strong> · <a href="../html-sr/NEO-DOS.sr.html">Srpski</a> · Plan,
+28 November 2026.</p>
+<p>Neo DOS is NBPOS's command line, in the spirit of AmigaDOS: whole
+words, named arguments, errors in plain language. Everything here is
+<strong>[lite]</strong>: software only, on ordinary x86_64 and ARM
+computers.</p>
+<h2 id="in-the-iso-today">In the ISO today</h2>
+<p><code>DIR</code> with <code>*</code> and <code>?</code> patterns,
+<code>TYPE</code>, <code>MORE</code>, <code>EDIT</code>,
+<code>COPY</code>, <code>MOVE</code>, <code>DELETE</code>,
+<code>RENAME</code>, <code>TOUCH</code>, <code>TREE</code>,
+<code>FIND</code>, <code>SEARCH</code>, <code>HEAD</code>,
+<code>TAIL</code>, <code>SORT</code>, <code>UNIQ</code>,
+<code>TAC</code>, <code>NUMBER</code>, <code>WC</code>,
+<code>CMP</code>, <code>HEXDUMP</code>, <code>REPLACE</code>,
+<code>CALC</code>, <code>ECHO</code> with <code>&gt;</code> and
+<code>&gt;&gt;</code>, <code>EXECUTE</code> scripts with
+<code>IF [NOT] EXISTS</code>, <code>FOR ... IN ... DO</code>,
+<code>REPEAT</code>, <code>WAIT</code>, <code>SET</code>,
+<code>ALIAS</code>, <code>PROMPT</code>, <code>HISTORY</code> and
+<code>!!</code>, <code>SAVECFG</code> into <code>s/user-startup</code>,
+<code>RUN</code>, <code>CD</code>, <code>INFO</code>, <code>DATE</code>,
+<code>TIME</code>, <code>BOOTLOG</code>, <code>USB</code>,
+<code>PCI</code>, <code>VERSION</code>, <code>HELP</code>,
+<code>ENDCLI</code>, and the hidden ones in the <a
+href="EASTER-EGGS.html">Hidden Treasure</a> (<code>BOING</code>,
+<code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
+<code>ULLA</code>, <code>KNIGHT</code>). Source:
+<code>user/neodos/src/main.rs</code>.</p>
+<h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
+<p>Credits are given as fairly as we can; where a detail of an original
+still needs checking, the line says so.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Command in Neo DOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td><strong><code>ASSIGN</code> with all its options</strong></td>
+<td><code>ASSIGN WORK: HOME:Company/2026</code> makes a logical name;
+<code>ADD</code> puts one more folder behind a name
+(<code>ASSIGN FONTS: HOME:MyFonts ADD</code>), <code>PREPEND</code> puts
+it in front, <code>REMOVE</code> takes it off, <code>DEFER</code>
+resolves the name only when first used, <code>PATH</code> keeps the path
+and looks it up each time. Neo's own addition: <code>ASSIGN SAVE</code>
+and <code>ASSIGN LOAD</code> keep and bring back the whole set of names.
+This is the Neo DOS face of the union mounts in <a
+href="PLAN9.html">PLAN9.md</a></td>
+<td>AmigaDOS <code>ASSIGN</code> (AmigaOS 1.0, 1985); <code>ADD</code>,
+<code>REMOVE</code>, <code>DEFER</code> and <code>PATH</code> (AmigaOS
+2.0, 1990); <code>PREPEND</code> (detail to be checked)</td>
+<td>Unix symbolic links and <code>mount --bind</code>, Windows
+<code>SUBST</code> (MS-DOS 3.1, 1985)</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td><strong>Templates: <code>COMMAND ?</code></strong></td>
+<td>Every command describes its arguments in one template
+(<code>FROM/M/A,TO/A,ALL/S</code>); <code>COPY ?</code> shows it and
+then asks for each argument; <code>HELP COPY</code> says it in words.
+Language packs add synonyms for the keywords, so
+<code>KOPIRAJ OD ... U ...</code> works too</td>
+<td>AmigaDOS templates (1985), parsed for every command by
+<code>ReadArgs</code> (AmigaOS 2.0, 1990)</td>
+<td>PowerShell parameter help, <code>--help</code> in GNU tools</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><strong><code>#?</code> patterns</strong></td>
+<td><code>COPY DH0:Docs/#? RAM:</code>, <code>CD SYS:Li#?</code>,
+<code>DELETE #?.bak</code>, <code>DIR ~(#?.info)</code> for "everything
+except". <code>*</code> and <code>?</code> keep working as today</td>
+<td>AmigaDOS patterns (AmigaOS 1.0, 1985)</td>
+<td>Unix shell globs, Windows wildcards</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td><strong><code>CHARSETCONVERT</code></strong></td>
+<td><code>CHARSETCONVERT old.txt FROM CP1250 TO UTF-8</code>: turns text
+between UTF-8 and older code pages, also the Serbian ones (CP1250,
+CP1251, ISO 8859-2, ISO 8859-5, YUSCII); <code>FROM ?</code> guesses the
+code page and says how sure it is</td>
+<td>Charset conversion tools on AmigaOS 4 and MorphOS (detail to be
+checked); Unix <code>iconv</code> (1990s)</td>
+<td><code>recode</code>, Notepad++ <em>Encoding</em> menu</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td><strong><code>ASK</code> with <code>IF WARN</code>,
+<code>ELSE</code>, <code>ENDIF</code></strong></td>
+<td>Interactive scripts: <code>ASK "Copy the photos too?"</code> answers
+yes or no, and <code>IF WARN ... ELSE ... ENDIF</code> acts on it; also
+<code>SKIP</code> and <code>LAB</code> for jumps and <code>FAILAT</code>
+for how bad an error may be before the script stops. One-line
+<code>IF EXISTS</code> from today stays</td>
+<td>AmigaDOS <code>ASK</code>, <code>IF</code>, <code>ELSE</code>,
+<code>ENDIF</code>, <code>SKIP</code>, <code>LAB</code>,
+<code>FAILAT</code> (AmigaOS 1.0, 1985)</td>
+<td>Windows batch <code>CHOICE</code> and <code>IF ERRORLEVEL</code>
+(MS-DOS 6, 1993), shell <code>read</code></td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td><strong><code>CHANGETASKPRI</code></strong></td>
+<td><code>CHANGETASKPRI 2 TASK Quill</code> raises or lowers a task's
+priority from the terminal (-5 to +5 for a user, more with Lock's
+permission); the same as the slider in Caretaker (<a
+href="TASKS.html">TASKS.md</a>)</td>
+<td>AmigaDOS <code>CHANGETASKPRI</code> (AmigaOS 1.0, 1985)</td>
+<td>Unix <code>nice</code> and <code>renice</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="planned-from-morphos">Planned: from MorphOS</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Command in Neo DOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D7</td>
+<td><strong><code>MOUNT SSH:</code>, <code>SMB:</code>,
+<code>P9:</code></strong></td>
+<td><code>MOUNT SSH: user@server</code>,
+<code>MOUNT SMB: //nas/photos AS PHOTOS:</code>,
+<code>MOUNT P9: pi.local AS PI:</code>: a network folder becomes a named
+volume, the same one Cabinet Pro shows as a disk icon. Keys and
+passwords from Keyring; Lock lists the connection. The Neo DOS face of
+<code>SSH:</code> (<a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> K2) and
+the Neo network disk (<a href="ADVANCED.html">ADVANCED.md</a> X10)</td>
+<td>MorphOS SSH and SMB file systems (2010s; names and years to be
+checked); smbfs for AmigaOS (Olaf Barthel, 2000s, detail to be
+checked)</td>
+<td>sshfs (2004), <code>mount -t cifs</code>, Windows
+<code>NET USE</code></td>
+</tr>
+<tr class="even">
+<td>D8</td>
+<td><strong><code>MIRROR</code></strong></td>
+<td><code>MIRROR HOME:Photos TO NAS:Photos</code> makes one folder tree
+the same as another, copying only what changed. It always shows the plan
+first (<em>copy 12 files, delete 3</em>) and asks; <code>DELETE</code>
+is off unless you say so</td>
+<td>MorphOS MirrorCopy-style tools (detail to be checked);
+<code>rsync</code> (1996)</td>
+<td>Windows <code>robocopy /MIR</code> (1990s), FreeFileSync</td>
+</tr>
+<tr class="odd">
+<td>D9</td>
+<td><strong><code>AUTOMATE</code></strong></td>
+<td>Drives an open program from a script:
+<code>AUTOMATE QUILL OPEN "HOME:Report"</code>,
+<code>AUTOMATE LETTER CLICK "Send"</code>. Neo programs answer through
+their Lux port (<a href="ADVANCED.html">ADVANCED.md</a> X7); Linux box
+programs are reached through the accessibility tree (AT-SPI2). Lock asks
+the first time</td>
+<td>MorphOS automation tools (detail to be checked); ARexx (Amiga,
+1987)</td>
+<td>macOS Automator (2005) and AppleScript, AutoHotkey (2003)</td>
+</tr>
+<tr class="even">
+<td>D10</td>
+<td><strong><code>NTP</code></strong></td>
+<td><code>NTP</code> sets the clock from the network now;
+<code>NTP AUTO</code> keeps it right. Also a time zone for
+<code>DATE</code> and <code>TIME</code>, which show UTC today</td>
+<td>MorphOS network clock tools (detail to be checked); Amiga SNTP
+tools; NTP (David L. Mills, 1985)</td>
+<td><code>chrony</code>, Windows Time service</td>
+</tr>
+<tr class="odd">
+<td>D11</td>
+<td><strong><code>PING</code>, <code>ROUTE</code>,
+<code>TRACE</code></strong></td>
+<td>Network checks in plain words: <code>PING pi.local</code> (with the
+time in ms and <em>no answer</em> in words), <code>ROUTE</code> for the
+path out of this computer, <code>TRACE neo.example</code> for each hop
+on the way</td>
+<td>Network commands of Amiga TCP stacks (AmiTCP, 1990s) and the MorphOS
+network stack (detail to be checked); <code>ping</code> (Mike Muuss,
+1983), <code>traceroute</code> (Van Jacobson, 1987)</td>
+<td>Windows <code>ping</code>, <code>route</code>,
+<code>tracert</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>The <em>Script</em> tab of
+<code>docs/html/en/demo/neo-advanced.html</code> (SR:
+<code>neo-napredno.html</code>) types <code>ASSIGN</code>,
+<code>#?</code>, <code>ASK</code> and <code>AUTOMATE</code> in Neo DOS;
+also in the video <code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
+<code>NBPOS-napredno-sr.mp4</code>), marked "plan, not yet coded".</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 244 (<a href="ADVANCED.html">ADVANCED.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>245</td>
+<td><code>#?</code> and <code>~(...)</code> patterns next to
+<code>*</code> and <code>?</code>; one template per command,
+<code>COMMAND ?</code>, keyword synonyms from language packs</td>
+</tr>
+<tr class="even">
+<td>246</td>
+<td><code>ASSIGN</code> with <code>ADD</code>, <code>PREPEND</code>,
+<code>REMOVE</code>, <code>DEFER</code>, <code>PATH</code>,
+<code>SAVE</code> and <code>LOAD</code>, on the Neo mount system</td>
+</tr>
+<tr class="odd">
+<td>247</td>
+<td><code>ASK</code>, <code>IF WARN</code>, <code>ELSE</code>,
+<code>ENDIF</code>, <code>SKIP</code>, <code>LAB</code>,
+<code>FAILAT</code> in <code>EXECUTE</code> scripts</td>
+</tr>
+<tr class="even">
+<td>248</td>
+<td><code>CHARSETCONVERT</code> (with the Serbian code pages) and
+<code>CHANGETASKPRI</code></td>
+</tr>
+<tr class="odd">
+<td>249</td>
+<td><code>MOUNT SSH:</code>, <code>SMB:</code>, <code>P9:</code> and
+<code>MIRROR</code> with its plan</td>
+</tr>
+<tr class="even">
+<td>250</td>
+<td><code>AUTOMATE</code>, <code>NTP</code> and a time zone,
+<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code></td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>5 person-months</strong>: patterns and templates 0.5,
+<code>ASSIGN</code> 1, script flow 0.7, charset and priority 0.5, mounts
+and <code>MIRROR</code> 1.2, <code>AUTOMATE</code> and network commands
+1.1. The mount drivers themselves stay counted in <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> and <a
+href="ADVANCED.html">ADVANCED.md</a>.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a> (section 8j, Neo DOS),
+<a href="AMIGA.html">AMIGA.md</a>, <a href="MORPHOS.html">MORPHOS.md</a>, <a
+href="EASTER-EGGS.html">EASTER-EGGS.md</a>.</p>
+</body>
+</html>

@@ -1,0 +1,57 @@
+# Instaler i drajveri: sa štapića na disk, i pravi drajveri
+
+[English](INSTALLER.md) · **Srpski** · Plan, 28. novembar 2026.
+
+**Gde smo danas:** instalera još nema. ISO je živi sistem i sam ništa ne upisuje na disk ([BUILD-ISO.sr.md](BUILD-ISO.sr.md), odeljak 6). Tvrđava već pokreće drajver tek kad nađe njegov uređaj (USB, NVMe, virtio, ulaz), ali ništa se ne preuzima niti ažurira. Ova strana planira oboje. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima.
+
+## NBPOS Instaler [lite]
+
+Grafički instaler, pokreće se sa živog stola (*Instaliraj na ovaj računar*) ili iz menija pri pokretanju. Pet ekrana:
+
+1. **Jezik i tastatura** (srpski latinica ili ćirilica, engleski UK ili US, ostali).
+2. **Ovaj računar:** šta je pregled hardvera našao (procesor, grafika, diskovi, mreža, zvuk), sa zelenom, narandžastom ili crvenom oznakom za svaki deo: radi, radi uz drajver iz Riznice, još nije podržano. Ništa se ne instalira ako sam disk nije podržan.
+3. **Gde:** slika svakog diska kao traka obojenih particija sa imenima, veličinama i onim što je na njima (Windows, Linux, podaci, slobodno). Tri izbora:
+   - **Pored Windows-a** (podrazumevano kad se nađe Windows): koristi slobodan prostor, ili smanji particiju sa podacima koju korisnik izabere (nikad sistemsku Windows particiju), klizačem i sa veličinom koja ostaje svakoj;
+   - **Ceo disk** (tek pošto se otkuca ime diska za potvrdu);
+   - **Ručno:** uređivač particija (napravi, obriši, promeni veličinu, formatiraj, imenuj), isti alat kao kasniji program Diskovi.
+4. **Plan:** po jedna obična rečenica za svaki korak (*Smanji „Podaci” sa 900 GB na 700 GB. Napravi „Neo” od 200 GB. Dodaj stavku za pokretanje „Neo Boing Platinum OS”*), i dugme **Uradi**. Pre toga se ništa ne upisuje.
+5. **Gotovo:** napredak sa preostalim vremenom, pa *Ponovo pokreni*. Instaler čuva **zapis za vraćanje**: stavka za pokretanje i Neo particija mogu se kasnije ukloniti sa živog štapića, a Windows ostaje netaknut.
+
+**Pravila, uvek:** nikad ne piši na sistemsku Windows particiju ni na njenu EFI sistemsku particiju (posebna mala Neo particija za fajlove za pokretanje kad god može); pokaži plan pre pisanja; traži ime diska pre nego što se išta obriše; vodi zapisnik koji korisnik može da pročita. Na referentnom PC-ju (ASUS WRX80, NVMe, Windows 11 pored) ovo je prvi put za testiranje.
+
+**Inspirisano sa (platforma, godina):** Enhancer PartitionWizard (AmigaOS 4, 2010-te) i MorphOS instaler (od 2002) za jednostavan vođen stil (detalje treba proveriti); HDToolBox (AmigaOS, 1990) za prikaz diska kao particija sa imenima; GParted (2004) za uređivač; Ubuntu Ubiquity instaler (2006) i macOS Boot Camp Assistant (2006) za *pored drugog sistema* sa klizačem.
+
+## Pregled hardvera i ponuda drajvera [lite]
+
+Pri prvom pokretanju (i iz Podešavanja › Ovaj računar u svako doba) NBPOS navodi svaki **PCI i USB uređaj** i svaki ACPI uređaj koji može da pročita, i poredi ih sa lokalnom tabelom poznatih uređaja:
+
+- **Radi:** drajver Tvrđave ili Linux kutije je već u slici sistema.
+- **Treba drajver ili firmver iz Riznice:** na primer firmver za Wi-Fi, GuC i HuC firmver za Intel Arc karticu ili drajver za štampač. NBPOS pokaže ime uređaja, ime drajvera, **na čemu je zasnovan, licencu i izvor**, i veličinu, pa pita. Samo potpisani paketi; ista provera potpisa kao za Obnovu; drajver se jednim klikom može ponovo ukloniti.
+- **Ažuriranja firmvera uređaja** (SSD, dok, tastatura, BIOS gde ih proizvođač objavljuje) nude se preko **fwupd i LVFS**, nikad nasilno, uz napomenu da laptop bude na struji.
+- **Još nije podržano:** navedeno pošteno, sa vezom za prijavu ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md)), da ga sledeće izdanje doda.
+- **Bez interneta:** živi štapić nosi najčešći firmver, pa Wi-Fi često radi i pre nego što ima mreže.
+
+Brava prikazuje svako preuzimanje; ništa se ne šalje o tvom hardveru osim ako izabereš *Pošalji ovaj spisak* da pomogneš projektu.
+
+**Inspirisano sa (platforma, godina):** Windows Update koji nudi drajvere za uređaje (Windows 98, 1998, i od Windows Viste); Ubuntu *Dodatni drajveri* (2008) i njegov hardware enablement stack; fwupd i Linux Vendor Firmware Service (2015); spisak hardvera u Haiku-ovom *O ovom sistemu*; AmigaOS `DEVS:` gde je svaki drajver jedan vidljiv fajl.
+
+## Demo i video
+
+`docs/html/sr/demo/neo-instaler.html` (EN: `neo-installer.html`) i video od 0:45 `docs/video/sr/NBPOS-instaler-kit-sr.mp4` (EN: `NBPOS-installer-kit-en.mp4`), sa oznakom „plan, još nije kodirano”; zajedno sa [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md).
+
+## Koraci kodiranja i procena
+
+Posle koraka 228 ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 229 | Pregled hardvera: spiskovi PCI, USB i ACPI uređaja, tabela poznatih uređaja, strana Ovaj računar sa zelenim, narandžastim i crvenim oznakama |
+| 230 | Mašina za particije: čitanje GPT i MBR, pravljenje, promena veličine (smanjivanje NTFS-a preko ntfsresize u Linux kutiji), formatiranje FAT32 i Neo fajl sistema; QEMU test sa slikom diska nalik Windows-u |
+| 231 | Ekrani Instalera, rečenice plana, zapis za vraćanje, stavka za pokretanje (UEFI) |
+| 232 | Ponude drajvera i firmvera iz Riznice, fwupd i LVFS, uklanjanje drajvera, *Pošalji ovaj spisak* |
+
+Oko **10 čovek-meseci**: pregled hardvera 2, mašina za particije 3, ekrani instalera i vraćanje 3, ponude drajvera 2. Faza 1 iz [BUILD-ISO.sr.md](BUILD-ISO.sr.md) (ručni dual boot) ostaje način za testiranje pre koraka 231.
+
+**Jedinstvena funkcija 20** ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)): instaler pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji uklanja samo ono što je dodao.
+
+Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).

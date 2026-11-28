@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iz MorphOS-a</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ec;--panel:#f8f9f6;--fg:#1b2125;--muted:#56616a;--line:#cfd4cd;--accent:#0d6f78;--amber:#c86f00;--good:#2f7d32;--bad:#b3261e;--soft:#e2e6e0;--win:#fbfbf8;--title:#d9ddd6;
+  --font-display:"Chakra Petch","Bahnschrift",system-ui,sans-serif;--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--good:#6cc070;--bad:#f2786d;--soft:#252b2f;--win:#20262a;--title:#2c3438;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:52px;height:52px}
+h1{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);margin:0;line-height:1.05}
+.lead{margin:6px 0 0;color:var(--muted);max-width:80ch}
+.back{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}.back:hover{color:var(--accent)}
+.stripe{display:flex;gap:4px;height:6px;width:120px;margin:6px 0 8px}.stripe i{flex:1;background:var(--accent)}.stripe i:nth-child(2){background:var(--amber)}.stripe i:nth-child(3){background:var(--fg)}
+.tag{display:inline-block;font:600 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--amber);color:var(--amber)}
+.btn{font:600 13px var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:6px 11px;border-radius:8px;cursor:pointer;min-height:32px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mon{position:relative;width:100%;min-height:500px;border:10px solid #2b3134;border-radius:14px;background:linear-gradient(160deg,#7a9aa0,#4f6f78);overflow:hidden;padding:14px 14px 54px}
+.icons{position:absolute;right:16px;top:16px;display:grid;gap:10px;justify-items:center;color:#fff;font:600 11px var(--font-mono);text-shadow:0 1px 2px #000}
+.icons .di{display:grid;justify-items:center;gap:2px}.icons .di b{font-size:30px;line-height:1}
+.bar{position:absolute;left:0;right:0;bottom:0;height:42px;background:rgba(20,26,28,.88);display:flex;align-items:center;gap:8px;padding:0 10px;color:#e8ece9;font:600 12px var(--font-mono)}
+.bar img{width:26px;height:26px}.bar .app{padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.08);cursor:pointer;border:0;color:inherit;font:inherit}
+.win{position:absolute;background:var(--win);color:var(--fg);border:1px solid #1b2125;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column}
+.tbar{background:var(--title);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:5px 8px;font:600 13px var(--font-display)}
+.g{width:16px;height:16px;border:1px solid var(--fg);border-radius:3px;background:var(--panel);cursor:pointer;padding:0;display:grid;place-items:center;font:700 10px var(--font-mono);color:var(--fg)}
+.sp{flex:1}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+.crumbs button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:5px;padding:2px 8px;cursor:pointer;font:600 12px var(--font-body)}
+.crumbs button.cur{background:var(--accent);color:var(--bg)}.crumbs span{color:var(--muted);padding:0 2px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;padding:12px}
+.f{display:grid;justify-items:center;gap:2px;padding:6px;border-radius:6px;font-size:12px;cursor:default;text-align:center;word-break:break-all}.f b{font-size:28px;line-height:1}.f.sel{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.note{font:12px var(--font-mono);color:var(--muted);padding:6px 10px}
+.menu{position:absolute;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:13px;padding:4px;z-index:6;min-width:180px}
+.menu div{padding:5px 10px;border-radius:5px}.menu div.hi{background:var(--accent);color:var(--bg)}
+.emu{background:#0055aa;color:#fff;font:13px/1.4 var(--font-mono);flex:1;padding:8px;image-rendering:pixelated;position:relative;min-height:150px}
+.emu .wb{background:#aaa;color:#000;padding:2px 6px;font-weight:700}
+.emu .dsk{display:flex;gap:18px;padding:12px}.emu .dsk span{display:grid;justify-items:center;font-size:11px}.emu .dsk i{width:30px;height:24px;background:#fff;border:2px solid #000;display:block}
+.emu .wz{position:absolute;inset:16px 24px;background:#ccc;color:#000;border:2px solid #000;padding:8px;font-size:12px}
+.clips{position:absolute;left:120px;bottom:50px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:6px;min-width:260px;z-index:6}
+.clips b{display:block;font:600 11px var(--font-mono);text-transform:uppercase;color:var(--muted);padding:2px 6px}
+.clips div{padding:5px 8px;border-radius:5px;font-size:13px}.clips div:first-of-type{background:var(--soft)}
+.cap{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font:600 15px var(--font-body);padding:6px 14px;border-radius:8px;max-width:90%;text-align:center;pointer-events:none;z-index:9}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.how h2{font:700 20px var(--font-display);margin:0 0 6px}.how li{margin:4px 0}
+#cab{left:14px;top:14px;width:min(560px,92%)}
+#emu{left:min(420px,30%);top:200px;width:min(440px,64%)}
+#emu.full{left:0;top:0;width:100%;height:calc(100% - 42px);border-radius:0}
+@media (max-width:760px){#emu{left:14px;top:260px;width:92%}.mon{min-height:620px}}
+</style>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="neo-demoi.html">← Svi demoi</a> · <a class="back" href="../../en/demo/neo-morphos.html">English</a>
+    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="brand"><img src="dijana.svg" alt="Dijana"><h1>Iz MorphOS-a: sedam malih radosti</h1></div>
+    <p class="lead">ISO montiran desnim klikom, traka putanje, meniji na dugmićima prozora, istorija ostave na Traci, Amiga emulacija u prozoru i čarobnjak za Amigu u jednom koraku. Inspirisano MorphOS-om (od 2002). Maketa u pregledaču. <span class="tag">plan, još nije kodirano</span></p>
+  </header>
+  <div><button class="btn pri" id="play" type="button">▶ Pusti obilazak</button></div>
+  <div class="mon" id="mon">
+    <div id="cap" class="cap" hidden></div>
+    <div class="icons" id="icons"><div class="di"><b>🖴</b>DH1:</div></div>
+    <section class="win" id="cab">
+      <div class="tbar"><button class="g" id="gClose" type="button" aria-label="close">×</button><span id="cabT"></span><span class="sp"></span><button class="g" type="button" aria-label="zoom">□</button><button class="g" type="button" aria-label="minimise">_</button></div>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="files" id="files"></div>
+      <div class="note" id="cnote"></div>
+    </section>
+    <section class="win" id="emu">
+      <div class="tbar"><button class="g" type="button" aria-label="close">×</button><span id="emuT"></span><span class="sp"></span><button class="btn" id="fullB" type="button" style="min-height:22px;padding:1px 8px;font-size:11px"></button></div>
+      <div class="emu"><div class="wb">Workbench 3.2</div><div class="dsk"><span><i></i>Ram Disk</span><span><i></i>Workbench</span><span><i></i>Games</span></div>
+        <div class="wz" id="wz" hidden></div></div>
+    </section>
+    <div class="menu" id="menu" hidden></div>
+    <div class="clips" id="clips" hidden></div>
+    <div class="bar"><img src="dijana.svg" alt="Dijana"><button class="app" id="bCab" type="button"></button><button class="app" id="bEmu" type="button"></button><button class="app" id="bClips" type="button">📋</button><span class="sp"></span><span>23:30</span></div>
+  </div>
+  <section class="how"><h2>Odakle dolazi svaka ideja</h2><ul id="how"></ul><p class="lead">Koraci kodiranja 215 do 221, oko 9 čovek-meseci. Detalji: MORPHOS.sr.md u folderu docs. Redovi sa oznakom „treba proveriti” čekaju pogled na pravu MorphOS mašinu.</p></section>
+</div>
+<script>
+var T={"lang": "sr-Latn", "file": "docs/html/sr/demo/neo-morphos.html", "other": "neo-morphos.html", "otherdir": "../../en/demo/", "title": "Iz MorphOS-a", "back": "← Svi demoi", "index": "neo-demoi.html", "othername": "English", "h1": "Iz MorphOS-a: sedam malih radosti", "tag": "plan, još nije kodirano", "lead": "ISO montiran desnim klikom, traka putanje, meniji na dugmićima prozora, istorija ostave na Traci, Amiga emulacija u prozoru i čarobnjak za Amigu u jednom koraku. Inspirisano MorphOS-om (od 2002). Maketa u pregledaču.", "play": "▶ Pusti obilazak", "cab": "Ormar Pro", "crumbs": ["DH1:", "Posao", "Škola", "2026"], "files": [["📄", "izlet.md"], ["🖼", "brda.jpg"], ["💿", "Workbench-3.2.iso"], ["📦", "igre.lha"]], "isomenu": ["Montiraj", "Otvori pomoću…", "Kopiraj", "Svojstva"], "mounted": "Workbench-3.2 (CD0:)", "eject": "Izbaci", "gadget": ["Spusti sve ostale", "Pošalji pozadi", "Preko celog ekrana", "Premesti na › Monitor 2", "Uvek na vrhu", "Smotaj"], "clips": "Isečci", "cliplist": ["Njegoševa 12, Novi Sad", "brda.jpg (slika)", "https://www.openstreetmap.org", "Okupljanje u 9:00"], "emu": "Arkada · Amiga 1200", "emuwin": "U prozoru", "emufull": "Ceo ekran (Neo + Enter)", "wiz": "Čarobnjak za Amigu", "wizsteps": ["1. Kickstart ROM: nađen Amiga Forever ✓", "2. Workbench 3.2 sa tvojih diskova ✓", "3. Model: A1200, 2 MB chip RAM ✓", "4. WHDLoad folder: 38 igara ✓", "Sačuvano kao jedna kutija u Arkadi"], "disk": "DEVS:Diskovi/", "diskf": "USB1-part2.raw · 32 GB · kopiraj za rezervnu kopiju", "crumbnote": "Klik na deo putanje vraća nazad; spusti fajl na njega da ga premestiš tamo.", "how_h": "Odakle dolazi svaka ideja", "how": ["<b>ISO montiran</b>: MorphOS (od 2002); i Windows 8 (2012) i macOS DiskImageMounter (2001).", "<b>Traka putanje</b>: kretanje po fiokama u MorphOS Ambient-u; i Windows Vista (2007).", "<b>Meniji na dugmićima</b>: dugmići prozora u MorphOS Ambient-u; i Windows sistemski meni (1985) i Mac OS 8 WindowShade (1997).", "<b>Isečci</b>: MorphOS alati za ostavu i Amiga ConClip (1990); i Windows istorija ostave (2018).", "<b>Emulacija u prozoru</b>: MorphOS E-UAE <code>screen_type=public</code>; <b>čarobnjak za Amigu</b>: MorphOS paketi zajednice i Amiga Forever (1997); <b>disk kao fajl</b>: Unix fajlovi uređaja i dd."], "steps": "Koraci kodiranja 215 do 221, oko 9 čovek-meseci. Detalji: MORPHOS.sr.md u folderu docs. Redovi sa oznakom „treba proveriti” čekaju pogled na pravu MorphOS mašinu."};
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function cap(t){$("cap").hidden=!t;$("cap").textContent=t||""}
+  $("cabT").textContent=T.cab;$("bCab").textContent=T.cab;$("bEmu").textContent=T.emu.split(" · ")[0];$("emuT").textContent=T.emu;$("cnote").textContent=T.crumbnote;
+  var path=T.crumbs.length;
+  function crumbs(){var c=$("crumbs");c.innerHTML="";T.crumbs.slice(0,path).forEach(function(n,i){if(i)c.appendChild(Object.assign(document.createElement("span"),{textContent:"›"}));var b=document.createElement("button");b.type="button";b.textContent=n;if(i===path-1)b.className="cur";b.onclick=function(){path=i+1;crumbs()};c.appendChild(b)})}
+  crumbs();
+  T.files.forEach(function(f,i){var d=document.createElement("div");d.className="f";d.innerHTML="<b>"+f[0]+"</b>"+f[1];if(i===2){d.id="iso";d.oncontextmenu=function(e){e.preventDefault();isoMenu()}}$("files").appendChild(d)});
+  function place(m,el,dx,dy){var r=el.getBoundingClientRect(),R=$("mon").getBoundingClientRect();m.style.left=(r.left-R.left+(dx||0))+"px";m.style.top=(r.top-R.top+(dy||0))+"px"}
+  function menu(items,el,dx,dy,onFirst){var m=$("menu");m.innerHTML="";items.forEach(function(t,i){var d=document.createElement("div");d.textContent=t;if(i===0)d.className="hi";d.onclick=function(){m.hidden=true;if(i===0&&onFirst)onFirst()};m.appendChild(d)});m.hidden=false;place(m,el,dx,dy)}
+  function isoMenu(){$("iso").classList.add("sel");menu(T.isomenu,$("iso"),60,20,mount)}
+  var mountedOn=false;function mount(){if(mountedOn)return;mountedOn=true;var d=document.createElement("div");d.className="di";d.innerHTML="<b>💿</b>"+T.mounted;$("icons").appendChild(d);
+    var e=document.createElement("div");e.className="di";e.innerHTML="<b>💾</b>"+T.disk;$("icons").appendChild(e)}
+  $("gClose").oncontextmenu=function(e){e.preventDefault();menu(T.gadget,$("gClose"),0,20)};
+  document.addEventListener("click",function(e){if(!$("menu").contains(e.target))$("menu").hidden=true;if(!$("clips").contains(e.target)&&e.target!==$("bClips"))$("clips").hidden=true});
+  var cl=$("clips");cl.appendChild(Object.assign(document.createElement("b"),{textContent:T.clips+" · Neo + Shift + V"}));T.cliplist.forEach(function(t){var d=document.createElement("div");d.textContent=t;cl.appendChild(d)});
+  $("bClips").onclick=function(e){e.stopPropagation();cl.hidden=!cl.hidden};
+  var full=false;function setFull(f){full=f;$("emu").classList.toggle("full",f);$("fullB").textContent=f?T.emuwin:T.emufull}
+  $("fullB").onclick=function(){setFull(!full)};setFull(false);
+  function wizard(){var w=$("wz");w.hidden=false;w.innerHTML="<b>"+T.wiz+"</b>";var i=0;var t=setInterval(function(){var d=document.createElement("div");d.textContent=T.wizsteps[i];w.appendChild(d);i++;if(i>=T.wizsteps.length){clearInterval(t);setTimeout(function(){w.hidden=true},1600)}},700)}
+  T.how.forEach(function(h){var li=document.createElement("li");li.innerHTML=h;$("how").appendChild(li)});
+  var tour=[
+    [0,function(){cap(T.crumbnote)}],
+    [1600,function(){path=2;crumbs()}],
+    [1200,function(){path=4;crumbs();cap("")}],
+    [800,function(){isoMenu();cap(T.isomenu[0]+" · .iso")}],
+    [2200,function(){$("menu").hidden=true;mount();cap(T.mounted)}],
+    [2400,function(){menu(T.gadget,$("gClose"),0,20);cap(T.gadget.slice(0,3).join(" · "))}],
+    [3000,function(){$("menu").hidden=true;cl.hidden=false;cap(T.clips+" · Neo + Shift + V")}],
+    [2800,function(){cl.hidden=true;cap(T.emu+" · "+T.emuwin)}],
+    [2200,function(){setFull(true);cap(T.emufull)}],
+    [2200,function(){setFull(false);wizard();cap(T.wiz)}],
+    [4800,function(){cap(T.disk+" "+T.diskf)}],
+    [3000,function(){cap("")}]
+  ];
+  function play(){var t=0;tour.forEach(function(s){t+=s[0];setTimeout(s[1],t)})}
+  $("play").onclick=play;window.neoTour=play;
+})();
+</script>

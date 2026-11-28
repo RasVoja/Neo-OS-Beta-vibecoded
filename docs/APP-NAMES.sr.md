@@ -38,7 +38,7 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Čuvar | rezervne kopije | Btrfs snimci, restic |
 | FilmCraft | video montaža | Kdenlive (kasnije Neo Kit interfejs) |
 | PhotoCraft | obrada slika i crtanje | GIMP i Inkscape (kasnije Neo Kit interfejs) |
-| Treker | muzika u modulima | libopenmpt, uz ideje iz Schism Trackera i MilkyTrackera |
+| Treker (sada režim Gramofona) | muzika u modulima, u režimu Produkcija u Gramofonu, ne zaseban program od 28. novembra 2026 ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)) | libopenmpt, uz ideje iz Schism Trackera, MilkyTrackera i ProTrekkr-a |
 | Bubnjevi | bubnjarska mašina | Hydrogen |
 | Torrent | preuzimanja | qBittorrent |
 | Karting, Carstva, Kocke, Mehurići, Wesnoth | igre | SuperTuxKart, 0 A.D., Luanti, Frozen Bubble, Battle for Wesnoth (vidi [GAMES.sr.md](GAMES.sr.md)) |
@@ -48,6 +48,9 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Emisija | snimanje ekrana, strimovanje | OBS Studio |
 | DJ pult | DJ miksovanje | Mixxx |
 | Pero zajedno | jedan dokument koji piše više ljudi na lokalnoj mreži | Pero sa CRDT slojem; Collabora Online za pune kancelarijske dokumente |
+| Domar | monitor sistema: zadaci, procesor, memorija, temperatura (vidi [TASKS.sr.md](TASKS.sr.md)) | Neo sopstveni, ideje iz Haiku Process Controller-a i Windows Task Manager-a |
+| Mapa | mape bez interneta, rute, svaka adresa je mesto (vidi [MAP.sr.md](MAP.sr.md)) | mašina Organic Maps-a, podaci OpenStreetMap-a, libpostal |
+| Instaler | stavlja NBPOS na disk, sa particijama, planom rečima i vraćanjem (vidi [INSTALLER.sr.md](INSTALLER.sr.md)) | Neo sopstveni; GPT i smanjivanje NTFS-a preko Linux kutije (ntfsresize) |
 | Neo Razvodnik | šalje fajl, URL ili adresu pravom programu | plumber iz Plana 9 (vidi [PLAN9.sr.md](PLAN9.sr.md)) |
 | Školsko zvono | školska avantura | Originalno, omaž igri *Skool Daze* (ZX Spectrum) |
 | Spectrum kutija | emulator ZX Spectruma u Arkadi | Fuse |

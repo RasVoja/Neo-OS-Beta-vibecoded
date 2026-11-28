@@ -57,7 +57,7 @@ Korak „Prvo paljenje na pravim PC-jevima” u [STATUS.sr.md](STATUS.sr.md) jo�
 | --- | --- | --- |
 | 0 | Živ USB ili CD, ništa ne upisuje | radi |
 | 1 | **Ručni dual boot, bez novog koda.** U Windowsu smanji jedan podatkovni volumen (vlasnik ima veliki drugi volumen na NVMe-u), napravi malu FAT32 particiju za Neo, kopiraj stablo `boot/` sa ISO-a tamo uz GRUB, dodaj stavku za paljenje u firmveru. Kako se stavka dodaje zavisi od firmvera; treba probati na referentnom računaru i ovde zapisati | za uraditi |
-| 2 | **Instaler** u Neo-u: nabraja diskove, nudi samo slobodan prostor, traži da se ukuca ime diska za potvrdu, upisuje A/B sliku i GRUB na sopstvenu particiju, dodaje stavku za paljenje, nudi poništavanje | blokirano: traži NVMe i AHCI drajvere i fajl sistem za pisanje |
+| 2 | **Instaler** u Neo-u: nabraja diskove, nudi samo slobodan prostor, traži da se ukuca ime diska za potvrdu, upisuje A/B sliku i GRUB na sopstvenu particiju, dodaje stavku za paljenje, nudi poništavanje | planirano kao grafički NBPOS Instaler, koraci 229 do 232 ([INSTALLER.sr.md](INSTALLER.sr.md)); treba upisiv fajl sistem na NVMe |
 | 3 | Ažuriranja preko Obnove u drugu polovinu A/B slike | posle instalera |
 
 Raspberry Pi 5 (i Pi 4) dolazi posle puta za PC.

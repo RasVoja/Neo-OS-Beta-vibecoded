@@ -1692,6 +1692,48 @@ where the boot stopped, so:
    SchoolDesk class view, screen broadcast and local files. Inspired by
    Dreamweaver, MetalWeb, RocketCake, YAM, Iris, WookieChat, LocalSend
    and Veyon. See [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md).
+11. Tasks and temperature (planned 28 November 2026), steps 206 to
+   209: 206 the word *task* in the Fortress and Neo DOS (`TASKS`,
+   `STATUS`, `BREAK n`); 207 Caretaker, the system monitor; 208 a
+   sensor service (Linux `hwmon` and thermal zones first, ACPI in the
+   Fortress later); 209 the temperature indicator next to the clock on
+   the Bar, click to Caretaker. Inspired by AmigaOS Exec, the BeOS
+   Deskbar and the RISC OS iconbar. See [TASKS.md](TASKS.md).
+12. Map (planned 28 November 2026), steps 210 to 214: 210 the Organic
+   Maps engine in the Linux box with offline maps; 211 routes, search,
+   GPX and KML; 212 the address datatype in Neo Kit; 213 Send location
+   in Talk, Calendar, DreamCatcher, Insert map; 214 school mode with
+   assembly and meeting points. See [MAP.md](MAP.md).
+13. From MorphOS (planned 28 November 2026), steps 215 to 221: 215
+   mount an ISO or disk image by right-click (`MOUNT`, `EJECT`); 216
+   breadcrumb bar in Cabinet Pro; 217 gadget menus; 218 Clips, the
+   clipboard history on the Bar; 219 emulation in a window; 220 the
+   Arcade Amiga wizard; 221 a disk as a file in `DEVS:Disks/`. See
+   [MORPHOS.md](MORPHOS.md).
+14. One look, one kit (planned 28 November 2026), steps 222 to 228:
+   Neo Kit ListViewer and Tabs, ToolBar, ProgressBar and charts, one
+   theme file, Neo icons, thumbnails as icons, one notification
+   server, iconify to the desk and `SSH:` as a disk. Inspired by MUI,
+   MagicWB and Enhancer. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md).
+15. Installer and drivers (planned 28 November 2026), steps 229 to
+   232: hardware check, partition engine, the Installer with its plan
+   and undo record, driver and firmware offers from Treasury and
+   fwupd. See [INSTALLER.md](INSTALLER.md).
+16. Advanced features (planned 28 November 2026), steps 233 to
+   244: AxRT (2.0), boot menu, Neo Startup Editor, Stack & Tile,
+   font rendering, a screen of its own, the scripting bridge and
+   *Watch me*, network printing, union folders in Cabinet Pro, the
+   Neo network disk, Neo Starter Pack. See [ADVANCED.md](ADVANCED.md).
+17. Neo DOS commands from AmigaDOS and MorphOS (planned 28 November
+   2026), steps 245 to 250: `#?` patterns and templates, full
+   `ASSIGN`, `ASK` and `IF WARN`, `CHARSETCONVERT` and
+   `CHANGETASKPRI`, `MOUNT SSH:`/`SMB:`/`P9:` and `MIRROR`,
+   `AUTOMATE`, `NTP`, `PING`, `ROUTE`, `TRACE`. See [NEO-DOS.md](NEO-DOS.md).
+18. More in each program, not more programs (planned 28 November
+   2026), steps 251 to 257: two web engines in the Browser, FinalBurn
+   Neo in Arcade, PhotoCraft pixel art mode and RAW import, Gramophone
+   Production, Caretaker Cleaning tab, DreamCatcher tables, Lock a
+   folder. See [MORE-IN-EACH.md](MORE-IN-EACH.md).
 
 ## Reset keys and console print lock
 

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Installer and drivers: from the stick to the disk, and the
+right drivers</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="installer-and-drivers-from-the-stick-to-the-disk-and-the-right-drivers">Installer
+and drivers: from the stick to the disk, and the right drivers</h1>
+<p><strong>English</strong> · <a href="../html-sr/INSTALLER.sr.html">Srpski</a> ·
+Plan, 28 November 2026.</p>
+<p><strong>Where we are today:</strong> there is no installer yet. The
+ISO is a live system and writes nothing to a disk by itself (<a
+href="BUILD-ISO.html">BUILD-ISO.md</a>, section 6). The Fortress already
+starts a driver only when it finds its device (USB, NVMe, virtio,
+input), but nothing is downloaded or updated. This page plans both.
+Everything here is <strong>[lite]</strong>: software only, on ordinary
+x86_64 and ARM computers.</p>
+<h2 id="the-nbpos-installer-lite">The NBPOS Installer [lite]</h2>
+<p>A graphical installer, started from the live desk (<em>Install on
+this computer</em>) or from the boot menu. Five screens:</p>
+<ol type="1">
+<li><strong>Language and keyboard</strong> (Serbian Latin or Cyrillic,
+English UK or US, others).</li>
+<li><strong>This computer:</strong> what the hardware check found
+(processor, graphics, disks, network, sound) with a green, amber or red
+mark for each: works, works with a driver from Treasury, not yet
+supported. Nothing is installed if the disk itself is not
+supported.</li>
+<li><strong>Where:</strong> a picture of every disk as a bar of coloured
+partitions with names, sizes and what is on them (Windows, Linux, data,
+free space). Three choices:
+<ul>
+<li><strong>Beside Windows</strong> (the default when Windows is found):
+use free space, or shrink a data partition the user picks (never the
+Windows system partition), with a slider and the size left for
+each;</li>
+<li><strong>The whole disk</strong> (only after typing the disk's name
+to confirm);</li>
+<li><strong>By hand:</strong> the partition editor (make, delete,
+resize, format, label), the same tool as the Disks program later.</li>
+</ul></li>
+<li><strong>The plan:</strong> one plain sentence per step (<em>Shrink
+"Data" from 900 GB to 700 GB. Make "Neo" 200 GB. Add a boot entry "Neo
+Boing Platinum OS"</em>), and the button <strong>Do it</strong>. Nothing
+is written before this.</li>
+<li><strong>Done:</strong> progress with time left, then
+<em>Restart</em>. The installer keeps an <strong>undo record</strong>:
+the boot entry and the Neo partition can be removed later from the live
+stick, and Windows is untouched.</li>
+</ol>
+<p><strong>Rules, always:</strong> never write to the Windows system
+partition or its EFI System Partition (a separate small Neo partition
+for the boot files when possible); show the plan before writing; ask for
+the disk's name before erasing anything; keep a log the user can read.
+On the reference PC (ASUS WRX80, NVMe, Windows 11 beside) this is the
+path to test first.</p>
+<p><strong>Inspired by (platform, year):</strong> Enhancer
+PartitionWizard (AmigaOS 4, 2010s) and the MorphOS installer (2002 on)
+for the simple guided style (details to be checked); HDToolBox (AmigaOS,
+1990) for showing a disk as named partitions; GParted (2004) for the
+editor; the Ubuntu Ubiquity installer (2006) and macOS Boot Camp
+Assistant (2006) for <em>beside the other system</em> with a slider.</p>
+<h2 id="hardware-check-and-driver-offers-lite">Hardware check and driver
+offers [lite]</h2>
+<p>At the first start (and from Settings › This computer at any time)
+NBPOS lists every <strong>PCI and USB device</strong> and every ACPI
+device it can read, and matches each against a local table of known
+devices:</p>
+<ul>
+<li><strong>Works:</strong> a Fortress driver or a Linux box driver is
+already in the system image.</li>
+<li><strong>Needs a driver or firmware from Treasury:</strong> for
+example Wi-Fi firmware, the GuC and HuC firmware for an Intel Arc card,
+or a printer driver. NBPOS shows the device's name, the driver's name,
+<strong>what it is based on, its licence and its source</strong>, and
+the size, then asks. Signed packages only; the same signature check as
+Renewal; a driver can be removed again with one click.</li>
+<li><strong>Device firmware updates</strong> (SSD, dock, keyboard, BIOS
+where the maker publishes them) are offered through <strong>fwupd and
+LVFS</strong>, never forced, with a note to keep the laptop plugged
+in.</li>
+<li><strong>Not supported yet:</strong> listed honestly, with a link to
+report it (<a href="REAL-PC-TEST.html">REAL-PC-TEST.md</a>), so that the
+next release can add it.</li>
+<li><strong>Offline:</strong> the live stick carries the most common
+firmware, so Wi-Fi often works before there is any network.</li>
+</ul>
+<p>Lock shows each download; nothing is sent about your hardware unless
+you choose <em>Send this list</em> to help the project.</p>
+<p><strong>Inspired by (platform, year):</strong> Windows Update
+offering device drivers (Windows 98, 1998, and Windows Vista on); Ubuntu
+<em>Additional Drivers</em> (2008) and its hardware enablement stack;
+fwupd and the Linux Vendor Firmware Service (2015); Haiku's hardware
+list in <em>About this system</em>; AmigaOS <code>DEVS:</code> where
+each driver is one visible file.</p>
+<h2 id="demo-and-video">Demo and video</h2>
+<p><code>docs/html/en/demo/neo-installer.html</code> (SR:
+<code>neo-instaler.html</code>) and the 0:45 video
+<code>docs/video/en/NBPOS-installer-kit-en.mp4</code> (SR:
+<code>NBPOS-instaler-kit-sr.mp4</code>), marked "plan, not yet coded";
+shared with <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 228 (<a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>229</td>
+<td>Hardware check: PCI, USB and ACPI lists, the known-device table, the
+This computer page with green, amber and red marks</td>
+</tr>
+<tr class="even">
+<td>230</td>
+<td>Partition engine: read GPT and MBR, make, resize (NTFS shrink
+through ntfsresize in the Linux box), format FAT32 and the Neo file
+system; a QEMU test with a Windows-like disk image</td>
+</tr>
+<tr class="odd">
+<td>231</td>
+<td>The Installer screens, the plan sentence, the undo record, the boot
+entry (UEFI)</td>
+</tr>
+<tr class="even">
+<td>232</td>
+<td>Driver and firmware offers from Treasury, fwupd and LVFS, removing a
+driver, <em>Send this list</em></td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>10 person-months</strong>: hardware check 2, partition
+engine 3, installer screens and undo 3, driver offers 2. Stage 1 of <a
+href="BUILD-ISO.html">BUILD-ISO.md</a> (manual dual boot) stays as the way
+to test before step 231.</p>
+<p><strong>Unique feature 20</strong> (<a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): the installer shows
+its whole plan in plain sentences and keeps an undo record that removes
+only what it added.</p>
+<p>See also <a href="BUILD-ISO.html">BUILD-ISO.md</a>, <a
+href="SECURE-BOOT.html">SECURE-BOOT.md</a>, <a
+href="TEST-MACHINES.html">TEST-MACHINES.md</a>, <a
+href="FEATURES.html">FEATURES.md</a>.</p>
+</body>
+</html>

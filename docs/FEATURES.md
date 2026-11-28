@@ -86,7 +86,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - Neo Kit (one toolkit, Easy/Pro switch), Lux (scripting port in every app), Datatypes (1 000+ formats, decoders in a sandbox), Undo everywhere.
 - Retro style with the Calm level only, Neo Silver look, First Desk theme, Serbian Latin and Cyrillic and English (UK and US), voice and "Ask Neo" with local models.
 - **Smart Drop [lite]** (unique feature, added 28 November 2026): drag and drop that knows the type of what you drag (Datatypes) and shows on the target, before you let go, what will happen; converts on the fly (TIFF to JPEG for a web form, a URL to a link note in DreamCatcher); a **Shelf** on the screen edge as a parking place between programs; none = move, Ctrl = copy, Alt = link, Shift = ask; program icons on the Bar accept drops. Neo Kit gives it to every program; Linux box programs get the basics through the usual drag-and-drop protocols. About 4 person-months, coding steps 190 to 193 ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)).
-- Tasks, Pads (templates), no Save button, Set aside, Jump key, universal Move/Copy/Properties/Again/Undo keys.
+- Projects (the Lisa-style task workspaces, renamed so that *task* means a running program), Pads (templates), no Save button, Set aside, Jump key, universal Move/Copy/Properties/Again/Undo keys.
 - **The language can be changed while the system runs**, without a restart and without losing open documents: from a menu-bar item and from Settings. Latin and Cyrillic script switch separately from the language; the keyboard layout is separate too. Programs show text only from language catalogs, never hard-coded strings. Programs from the Linux box follow where they can and may ask for a restart.
 - **Open Translation [lite]:** right-click a document, a web page or selected text (in Cabinet, Quill, Browser, Readers and Letter) and choose *Translate to…*, then a major world language: English, Spanish, French, German, Portuguese, Italian, Russian, Chinese, Japanese, Korean, Arabic, Hindi, Turkish and more, Serbian where a model exists. The translation opens as a new document beside the original and keeps the layout where the format allows. The engine is **LibreTranslate** (AGPL-3.0, self-hosted) with **Argos Translate** models (MIT), as a local service, first in the Linux box. Language packs are downloaded once and then work offline. Nothing goes to Google Translate or any other cloud service; Lock shows that the service has no network access once the packs are in place. LibreTranslate ships as a separate program because of its licence; licences are re-checked before code is merged.
 - **Screen drag [lite]** (added 28 November 2026), after the Amiga: pull the title bar of a full-screen program down and the desk, or the program behind it, shows underneath; it stays where you drop it. A depth button, Super+M for the next screen, three fingers down on touch. Optional Windows-style slide: windows slide into the Bar when they minimise and back out when they open, with No motion / Calm / Brisk, and no motion when the system asks for reduced motion. Done in the compositor (a full-screen program is one surface that it moves), after "a buffer per window". See [AMIGA.md](AMIGA.md) (A10) and the [demo](html/en/demo/neo-screen-drag.html).
@@ -94,7 +94,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - Dijana as resident and guide that never interrupts ([MASCOT.md](MASCOT.md)); the Snake as a second resident for a test build ([RESIDENTS.md](RESIDENTS.md)).
 
 **Apps (P0 first)**
-- Cabinet (file manager, dual pane), Shell, Neo BASIC, Quill, Abacus, Letter (mail), Browser, Album, Gramophone, Cinema, Calendar and contacts, Keyring, Arcade (emulators and boxes, with a Classic Mac emulator: [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md)), Keeper, Readers.
+- Cabinet (file manager, dual pane), Caretaker (tasks and temperature), Map, Shell, Neo BASIC, Quill, Abacus, Letter (mail), Browser, Album, Gramophone, Cinema, Calendar and contacts, Keyring, Arcade (emulators and boxes, with a Classic Mac emulator: [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md)), Keeper, Readers.
 - Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen and a beatmaker, tracker exchange ([MUSIC.md](MUSIC.md)); FilmCraft (video editor, based on Kdenlive), PhotoCraft (image editor, based on GIMP and Inkscape) and Album (image viewer, based on gThumb) ([CREATIVE-APPS.md](CREATIVE-APPS.md)).
 - Ready-made free games through Flatpak in the Linux box: SuperTuxKart, 0 A.D., Luanti (Minetest), Frozen Bubble, Battle for Wesnoth; Arcade with MAME, DOSBox, ScummVM, RetroArch and a ZX Spectrum box (Fuse); **School Bell**, Neo's own school adventure and a homage to the Spectrum's *Skool Daze*, with questions from Neo School ([GAMES.md](GAMES.md)).
 - Every program shows a simple name and says what it is based on, on its splash screen, in About, in Help and in the documentation ([APP-NAMES.md](APP-NAMES.md)).
@@ -116,6 +116,51 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **SchoolDesk on the school network [lite]:** the teacher sees every computer in the class, broadcasts a screen to every monitor, hands out and collects files locally (not over the internet), and DreamCatcher tasks arrive with a quiet note on the pupil's desk; the pupil always sees when the screen is watched. Inspired by: Veyon (2017, earlier iTALC 2004), Google Classroom (2014).
 - **Plain text, Markdown or HTML:** plain text for notes and code; Markdown as the better middle for everything else, because it stays plain text, AI writes it naturally and Git compares it line by line; HTML when a document needs layout or goes out as mail or an e-book.
 - About 24 person-months, coding steps 194 to 205; an HTML demo and a short video (SR and EN).
+
+**Tasks, temperature and maps** (added 28 November 2026; details in [TASKS.md](TASKS.md) and [MAP.md](MAP.md))
+- **A running program is a task [lite]:** the same word in Caretaker (the system monitor), Neo DOS (`TASKS`, `STATUS`, `BREAK n`), Meter, Lock and Help; *process* only in kernel and Linux box text. Inspired by: AmigaOS Exec (Amiga, 1985), Windows Task Manager (1996).
+- **Temperature on the Bar [lite]:** a quiet thermometer and one number next to the clock (the warmer of processor and graphics card), grey, amber or red against each part's own limit; hover for every sensor, click for Caretaker's *Temperature* page with the last hour and the tasks that caused the heat. Pro mode on, Easy mode off. Read through Linux `hwmon` (`k10temp` for the Zen 2 reference PC, `xe` for the Arc B580, `cpu-thermal` on the Raspberry Pi 5), later ACPI in the Fortress. Inspired by: BeOS Deskbar (1998), RISC OS iconbar (1987).
+- **Map [lite]:** offline OpenStreetMap maps, routes on foot, by bike and by car, search with no account, GPX and KML files; **every address in every program is a place** (the address datatype: click to open in Map, Route from here); Send location in Talk, places in Calendar and DreamCatcher, Insert map in Quill and Letter; **school mode** with assembly points and trip meeting points through SchoolDesk. Inspired by: OpenStreetMap (2004), Organic Maps (2021), OsmAnd (2010), Amiga datatypes (1992), Apple data detectors (2007).
+- Coding steps 206 to 209 (tasks and temperature, about 4 person-months) and 210 to 214 (Map, about 10 person-months).
+
+**From MorphOS** (added 28 November 2026; all inspired by MorphOS, 2002 on, with other sources credited in [MORPHOS.md](MORPHOS.md))
+- **Mount an ISO by right-click [lite]:** `.iso`, `.img`, `.dmg`, `.adf`, `.hdf` become a named disk icon, read-only, *Eject* to unmount; also `MOUNT` and `EJECT` in Neo DOS.
+- **Arcade Amiga wizard [lite]:** legal Kickstart ROMs (or the free AROS ROM), Workbench 3.1 or 3.2 from the user's own disks, a model, WHDLoad games, all saved as one Arcade box. Also inspired by Amiga Forever (1997).
+- **Gadget menus [lite]:** right-click the close, zoom or minimise gadget for *Minimise all others*, *Send to back*, *Full screen*, *Move to › Monitor 2*, *Keep on top*, *Roll up*.
+- **A disk as a file [lite]:** every disk and partition as a raw image file in `DEVS:Disks/` for full backup and restore, behind Lock and a confirmation that names the disk.
+- **Breadcrumb bar in Cabinet Pro [lite]:** the path as buttons, drop on one to move, right-click for siblings.
+- **Emulation in a window [lite]:** every Arcade emulator in an ordinary window with pixel-sharp scaling, Neo + Enter for full screen (E-UAE `screen_type=public`).
+- **Clips [lite]** (clipboard history, earlier *Zbirka*): the last 50 copied items on the Bar, Neo + Shift + V, pinning, never passwords.
+- Coding steps 215 to 221, about 9 person-months.
+
+**One look, one kit** (added 28 November 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **System gadget classes [lite]:** ListViewer (100 000+ rows), Tabs, ToolBar, ProgressBar, PieChart in Neo Kit, the same in every program. Inspired by: MUI (Stefan Stuntz, Amiga, 1993), Enhancer Software (AmigaOS 4).
+- **SSH server as a folder [lite]** (`sftp://`, `SSH:`), **thumbnails as icons [lite]** through Datatypes, **one notification server [lite]** (after Ringhio, AmigaOS 4.1, 2008), **Neo icons [lite]** with one 16-colour core palette and four sizes (after MagicWB, Martin Huttenloher, 1993, and GlowIcons, 1999), **iconify to the desk [lite]** (AmigaOS 4, MorphOS), **one theme file [lite]** for every program (after MUI preferences).
+- Coding steps 222 to 228, about 11 person-months.
+
+**Installer and drivers** (added 28 November 2026; details in [INSTALLER.md](INSTALLER.md))
+- **NBPOS Installer [lite]:** five screens; a picture of every disk with named partitions; *Beside Windows* with a slider, *Whole disk* after typing its name, or *By hand* with the partition editor; the whole plan in plain sentences before anything is written; an undo record; never the Windows system or EFI partition. Inspired by: Enhancer PartitionWizard (AmigaOS 4), the MorphOS installer, HDToolBox (1990), GParted (2004), Ubuntu Ubiquity and Boot Camp (2006).
+- **Hardware check and driver offers [lite]:** every PCI, USB and ACPI device marked works, needs a driver from Treasury, or not supported yet; signed drivers and firmware offered with their source and licence; device firmware through fwupd and LVFS; common firmware on the live stick. Inspired by: Windows Update drivers (1998), Ubuntu Additional Drivers (2008), fwupd and LVFS (2015).
+- Coding steps 229 to 232, about 10 person-months.
+
+**Advanced features** (added 28 November 2026; details and credits in [ADVANCED.md](ADVANCED.md))
+- **Start of the system [lite]:** a **boot menu** by holding Esc or both mouse buttons (safe start, verbose start, the previous system, *last time it worked*), after the Amiga Early Startup Control (Kickstart 2.0, 1990); the **Neo Startup Editor** for `S:Startup-Sequence` and `S:User-Startup`, with the seconds each line costs, after AmigaOS `Startup-Sequence` (1985).
+- **Windows and screens [lite]:** **Stack & Tile** (Haiku, 2010s), a **screen of its own** for a program (Amiga custom screens, 1985, kept by MorphOS), **system font rendering** with FreeType and HarfBuzz and Serbian italic forms.
+- **Programs working together [lite]:** **one script drives every program** through the Lux ports, from Neo DOS (`ADDRESS QUILL ...`) or Lua, with a *Watch me* recorder (after ARexx, Amiga, 1987, and AppleScript, 1993); **network printing without drivers** as `PRT:` icons (IPP Everywhere, CUPS).
+- **Folders and network [lite]:** **union folders you can see** in Cabinet Pro and Lock (Plan 9, 1992), the **Neo network disk** over `p9fs` for a NAS or a Raspberry Pi (Plan 9 9P, RISC OS ShareFS).
+- **AxRT [lite, 2.0]:** AROS programs rebuilt from source run as Neo programs, no emulator (AxRT, AROS runtime for Linux). **Neo Starter Pack [lite]:** first-start questions and packs from Treasury (after the MorphOS Chrysalis pack and Ubuntu's first-start setup).
+- Coding steps 233 to 244, about 22 person-months.
+
+**Neo DOS commands from AmigaDOS and MorphOS** (added 28 November 2026; details and credits in [NEO-DOS.md](NEO-DOS.md))
+- **From AmigaDOS (1985 and 2.0, 1990) [lite]:** `ASSIGN` with `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, plus `SAVE` and `LOAD`; templates with `COMMAND ?`; `#?` and `~(...)` patterns; `CHARSETCONVERT` with the Serbian code pages; `ASK` with `IF WARN`, `ELSE`, `ENDIF`; `CHANGETASKPRI`.
+- **From MorphOS [lite]:** `MOUNT SSH:`, `SMB:`, `P9:`; `MIRROR` that shows its plan first; `AUTOMATE` for open programs; `NTP`; `PING`, `ROUTE`, `TRACE`.
+- Coding steps 245 to 250, about 5 person-months.
+
+**More in each program, not more programs** (rule set 28 November 2026; details and credits in [MORE-IN-EACH.md](MORE-IN-EACH.md))
+- **The rule:** grow a program before adding one. One Browser with **two web engines** (WebKit, and Servo or Gecko per tab when a page fails; after Odyssey on MorphOS and Edge IE mode, 2021); **Arcade** picks ScummVM or **FinalBurn Neo** by itself (after the MorphOS Chrysalis pack and RetroArch, 2010).
+- **PhotoCraft pixel art mode** with limited palettes and RAW import (after Deluxe Paint, Amiga, 1985, GrafX2, 1996, and SilkRAW on MorphOS); **Gramophone Production** with synthesizer, step sequencer and tracker (after ProTrekkr and the Amiga trackers from 1987); the separate Tracker and beatmaker fold into it.
+- **Caretaker Cleaning tab, "Neo Metlar"** (after WitchCleaner on MorphOS and BleachBit, 2008); **DreamCatcher tables** with links and no SQL (after MUIbase, Amiga, 1990s); **Lock a folder** by right-click, encrypted with fscrypt (after GiCryptoFileX on AROS One and Windows EFS, 2000).
+- Coding steps 251 to 257, about 16 person-months.
 
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
@@ -201,10 +246,13 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 16. A sense of humour you can switch off [done, first part]
 17. One document in three modes (plain text, Markdown, HTML), straight into mail (Quill and Letter)
 18. Talk: chat and files on the local network with no account
+19. Every address is a place: click an address in any program to open it in Map, offline
+20. An installer that shows its whole plan in plain sentences and can undo what it added
+21. A start of the system you can read, edit and take back: a boot menu and the Startup Editor with the cost of every line
 
 ## Plan pages
 
-[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)
+[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md)
 
 ## Concept hardware (separate, not needed)
 
