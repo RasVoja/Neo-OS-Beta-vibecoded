@@ -147,6 +147,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **More in each program, not more programs:** one Browser with two web engines, Arcade that picks ScummVM or FinalBurn Neo by itself, a pixel art mode in PhotoCraft, a Production button in Gramophone, a Cleaning tab in Caretaker, tables in DreamCatcher and *Lock this folder* in Lock ([docs/MORE-IN-EACH.md](docs/MORE-IN-EACH.md)).
 
+**Neo BASIC grows, and a QL look:** the best of Sinclair QL SuperBASIC with Toolkit II, the ZX Spectrum Next's NextBASIC and the MEGA65's BASIC 65 go into Neo BASIC: named procedures and loops, `WHEN ERRor`, Toolkit II files and tasks, sprites, `PLAY`, a split editor and a freeze key. The optional **ICE Look** theme brings the QL's paper and ink colours and square windows, and the **SymbOS Look** a compact Windows 95 style desk after SymbOS on the Amstrad CPC; try both in the [themes demo](docs/html/en/demo/neo-themes.html) ([docs/NEO-BASIC.md](docs/NEO-BASIC.md), [docs/THEMES.md](docs/THEMES.md)). From **OS-9** (Microware, 1979): modules checked before they load, shared modules, named shared data and task groups ([docs/ADVANCED.md](docs/ADVANCED.md), steps 270 to 273).
+
 ## Plans and feature lists
 
 | Page | What it covers |
@@ -168,6 +170,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/ADVANCED.md](docs/ADVANCED.md) | New on 28 November 2026: eleven advanced features with credits (boot menu, Startup Editor, Stack & Tile, scripting bridge, network printing, union folders, network disk, Starter Pack, AxRT for 2.0) |
 | [docs/NEO-DOS.md](docs/NEO-DOS.md), [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md) | New on 28 November 2026: Neo DOS commands from AmigaDOS and MorphOS (steps 245 to 250); the Easter eggs page is now the Hidden Treasure, with every hidden command at a glance |
 | [docs/MORE-IN-EACH.md](docs/MORE-IN-EACH.md) | New on 28 November 2026: the rule *grow a program before adding one*, with seven extensions of existing programs (steps 251 to 257) |
+| [docs/NEO-BASIC.md](docs/NEO-BASIC.md), [docs/THEMES.md](docs/THEMES.md) | New on 29 November 2026: Neo BASIC with the best of SuperBASIC and Toolkit II, NextBASIC and BASIC 65 (56 items with credits), the themes with the new ICE Look and SymbOS Look (steps 258 to 269) |
 | [docs/HANDOFF.md](docs/HANDOFF.md), [docs/SCHEDULED-CODING.md](docs/SCHEDULED-CODING.md) | How to continue coding, and coding on a schedule on your own PC |
 
 ## Built on open source

@@ -34,7 +34,7 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Rokovnik | beleške, kalendar | Evolution Data Server, CalDAV |
 | Ključar | lozinke | KeePassXC format |
 | Arkada | igre, retro | RetroArch, libretro, MAME, DOSBox, ScummVM, FS-UAE |
-| Neo BASIC | prvi programi | jezgro SmallBASIC-a |
+| Neo BASIC | prvi programi | jezgro SmallBASIC-a, prošireno idejama iz SuperBASIC-a, Toolkit II, NextBASIC-a i BASIC-a 65 ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)) |
 | Čuvar | rezervne kopije | Btrfs snimci, restic |
 | FilmCraft | video montaža | Kdenlive (kasnije Neo Kit interfejs) |
 | PhotoCraft | obrada slika i crtanje | GIMP i Inkscape (kasnije Neo Kit interfejs) |

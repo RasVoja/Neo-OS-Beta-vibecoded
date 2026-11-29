@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo BASIC: najbolje iz SuperBASIC-a i njegovih Toolkit-ova,
+NextBASIC-a i BASIC-a 65</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="neo-basic-najbolje-iz-superbasic-a-i-njegovih-toolkit-ova-nextbasic-a-i-basic-a-65">Neo
+BASIC: najbolje iz SuperBASIC-a i njegovih Toolkit-ova, NextBASIC-a i
+BASIC-a 65</h1>
+<p><a href="../html-en/NEO-BASIC.html">English</a> · <strong>Srpski</strong> · Plan,
+29. novembar 2026.</p>
+<p>Neo BASIC je prvi jezik NBPOS-a: pokreće se u prozoru, dete može da
+otkuca <code>PRINT "Zdravo"</code> i pritisne Enter, a odrastao može u
+istom prozoru da napiše pravi program. Jezgro mu je SmallBASIC (<a
+href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>). Ova strana planira šta
+uzima iz BASIC-a koje su korisnici decenijama poboljšavali:
+<strong>SuperBASIC</strong> sa Sinclair QL-a sa <strong>Toolkit
+II</strong> i Toolkit-ovima zajednice, <strong>SMSQ/E SBASIC</strong>,
+<strong>NextBASIC</strong> sa ZX Spectrum Next-a i <strong>BASIC
+65</strong> sa MEGA65. Sve je <strong>[lite]</strong>: samo softver, na
+običnim x86_64 i ARM računarima.</p>
+<p><strong>Pravilo</strong> (Vojin, 28. novembar 2026): bez novih
+programa. Svaka ideja na ovoj strani daje Neo BASIC-u (ili programu sa
+kojim već razgovara) više posla. Uređivač sprajtova nije nova
+aplikacija: <code>SPRITE EDIT</code> otvara režim pikselske umetnosti u
+PhotoCraft-u. „Zamrzivač” nije nova aplikacija: to je taster u Neo
+BASIC-u i u Arkadi.</p>
+<p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
+proveriti, red to i kaže.</p>
+<h2 id="odakle-su-ideje">Odakle su ideje</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Platforma, godina</th>
+<th>Ko</th>
+<th>Napomena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SuperBASIC</strong></td>
+<td>Sinclair QL, 1984</td>
+<td>Jan Jones, Sinclair Research</td>
+<td>Procedure sa parametrima, petlje sa imenom, <code>SELect</code>,
+sečenje stringova, ključne reči koje smeš da skratiš. Nije Microsoft
+BASIC</td>
+</tr>
+<tr class="even">
+<td><strong>Toolkit II</strong></td>
+<td>Sinclair QL, od 1986. (priručnik do V2.13)</td>
+<td>Tony Tebby, QJump</td>
+<td>Oko 115 ključnih reči: fajlovi, folderi, poslovi, formatiranje,
+greške, uređivač. Izvor: priručnik za Toolkit II (sinclairql.net, DJW
+biblioteka)</td>
+</tr>
+<tr class="odd">
+<td><strong>SMSQ/E SBASIC</strong></td>
+<td>QL kompatibilni (Atari ST/QL, QXL, QPC, Q40, Q68), od 1990-ih</td>
+<td>Tony Tebby, kasnije zajednica (otvoren kod)</td>
+<td>Svaki SBASIC program može biti zaseban posao; Toolkit II ugrađen;
+<code>WHEN ERRor</code> radi kako treba (detalje treba proveriti)</td>
+</tr>
+<tr class="even">
+<td><strong>Toolkit-ovi zajednice</strong></td>
+<td>Sinclair QL, od 1980-ih do danas</td>
+<td>DIY Toolkit (Simon Goodwin, QL World), Turbo Toolkit, TinyToolkit,
+Minerva, DJToolkit, Math Package</td>
+<td>Indeks priručnika <em>SBASIC/SuperBASIC Reference Manual Online</em>
+(superbasic-manual.readthedocs.io). Iz kog Toolkit-a je koja reč treba
+proveriti za svaku reč</td>
+</tr>
+<tr class="odd">
+<td><strong>NextBASIC</strong></td>
+<td>ZX Spectrum Next, od 2017. (1. izdanje priručnika 2020)</td>
+<td>Garry Lancaster</td>
+<td>Proširuje Sinclair BASIC (Nine Tiles, 1982); nije Microsoft BASIC.
+Provereno u priručniku: meni Edit, prenumerisanje sa referencama,
+32/64/85 kolona, podeljeni uređivač, kursor u boji režima. Ostatak
+spiska ispod treba proveriti u poglavljima od 3. nadalje</td>
+</tr>
+<tr class="even">
+<td><strong>BASIC 65</strong></td>
+<td>MEGA65, od 2020.</td>
+<td>Tim MEGA65, iz Commodore 65 BASIC-a 10 (1991)</td>
+<td>Proširuje Commodore BASIC, koji potiče iz <strong>Microsoft</strong>
+6502 BASIC-a (1977). Većina struktura već postoji u Commodore 128
+BASIC-u 7.0 (1985). Knjiga MEGA65 nije mogla da se pročita odavde, pa
+redove za BASIC 65 treba proveriti</td>
+</tr>
+</tbody>
+</table>
+<p>Na pitanje „da li su poboljšavali Microsoft BASIC?”: MEGA65 jeste
+(Commodore BASIC je Microsoft BASIC koji je Commodore proširio);
+Spectrum Next i QL nisu, oni su proširili Sinclair-ove sopstvene
+BASIC-e.</p>
+<h2 id="1-struktura-jezik">1. Struktura (jezik)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1</td>
+<td><strong><code>DEFine PROCedure ime(a, b)</code> ...
+<code>END DEFine</code></strong></td>
+<td>Procedura sa imenom i parametrima, poziva se imenom kao ugrađena
+naredba: <code>nacrtaj_kucu 10, 20</code>.
+<code>DEFine FuNction povrsina(s, v)</code> vraća vrednost sa
+<code>RETurn</code>. Prihvataju se i kratki oblici
+<code>DEF PROC</code>, <code>DEFPROC ... ENDPROC</code> i
+<code>PROC ime</code>, pa rade listinzi sa sva tri računara</td>
+<td>SuperBASIC (Sinclair QL, 1984); NextBASIC
+<code>DEFPROC</code>/<code>ENDPROC</code> (ZX Spectrum Next, detalje
+treba proveriti); BBC BASIC <code>DEF PROC</code> (Acorn, 1981)</td>
+<td>QBasic <code>SUB</code> (1991)</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td><strong><code>LOCal</code></strong></td>
+<td>Promenljive i nizovi koji žive samo unutar procedure</td>
+<td>SuperBASIC <code>LOCal</code> (1984); NextBASIC <code>LOCAL</code>
+(treba proveriti)</td>
+<td>BBC BASIC <code>LOCAL</code></td>
+</tr>
+<tr class="odd">
+<td>B3</td>
+<td><strong>Parametri po referenci i po vrednosti</strong></td>
+<td>Parametar koji je promenljiva procedura menja; <code>(x)</code> u
+zagradi predaje samo vrednost. <code>PARTYP</code>, <code>PARUSE</code>,
+<code>PARNAM$</code>, <code>PARSTR$</code> kažu proceduri šta je dobila
+(broj, string, niz, ime)</td>
+<td>SuperBASIC (1984); Toolkit II <code>PARTYP</code>,
+<code>PARUSE</code>, <code>PARNAM$</code>, <code>PARSTR$</code> (QJump,
+od 1986)</td>
+<td>Pascal <code>var</code> parametri</td>
+</tr>
+<tr class="even">
+<td>B4</td>
+<td><strong>Petlje sa imenom: <code>REPeat ime</code> ...
+<code>END REPeat ime</code>, <code>EXIT ime</code>,
+<code>NEXT ime</code></strong></td>
+<td>Petlja ima ime, pa <code>EXIT spoljna</code> napušta pravu petlju, a
+<code>NEXT spoljna</code> počinje njen sledeći krug, i duboko iznutra.
+<code>FOR</code> petlja može posle <code>NEXT</code> da ima blok koji se
+izvršava samo kad se petlja završi normalno (SuperBASIC epilog)</td>
+<td>SuperBASIC <code>REPeat</code>/<code>EXIT</code>/<code>NEXT</code> i
+epilozi petlji (1984)</td>
+<td>oznake petlji u Adi i Rust-u</td>
+</tr>
+<tr class="odd">
+<td>B5</td>
+<td><strong><code>DO</code> ... <code>LOOP WHILE</code> /
+<code>LOOP UNTIL</code>, <code>REPEAT</code> ... <code>UNTIL</code>,
+<code>WHILE</code> ... <code>WEND</code>,
+<code>EXIT</code></strong></td>
+<td>Petlje poznate iz drugih BASIC-a, kao sinonimi za B4, pa listing sa
+Commodore-a ili Spectrum Next-a radi kakav jeste</td>
+<td>Commodore BASIC 7.0
+<code>DO</code>/<code>LOOP</code>/<code>EXIT</code> (C128, 1985),
+zadržano u BASIC-u 65 (MEGA65, 2020, treba proveriti); NextBASIC
+<code>REPEAT</code>/<code>WHILE</code>/<code>REPEAT UNTIL</code> (treba
+proveriti)</td>
+<td>QBasic <code>DO</code>/<code>LOOP</code> (1991)</td>
+</tr>
+<tr class="even">
+<td>B6</td>
+<td><strong><code>FOR</code> sa spiskom i opsezima</strong></td>
+<td><code>FOR i = 1 TO 5, 10, 20 TO 30 STEP 2</code>: jedna petlja preko
+više opsega i pojedinačnih vrednosti</td>
+<td>SuperBASIC <code>FOR</code> sa opsezima (1984)</td>
+<td>Python <code>for x in [...]</code></td>
+</tr>
+<tr class="odd">
+<td>B7</td>
+<td><strong><code>SELect ON x</code> ... <code>= 1 TO 9</code> ...
+<code>= REMAINDER</code> ... <code>END SELect</code></strong></td>
+<td>Izbor po vrednosti ili opsegu, sa <code>REMAINDER</code> za „sve
+ostalo”; radi i sa stringovima</td>
+<td>SuperBASIC <code>SELect ON</code> (1984)</td>
+<td>QBasic <code>SELECT CASE</code> (1991)</td>
+</tr>
+<tr class="even">
+<td>B8</td>
+<td><strong><code>IF</code> ... <code>ELSE</code> ...
+<code>END IF</code> u više redova; blokovi <code>BEGIN</code> ...
+<code>BEND</code></strong></td>
+<td>Dugi <code>IF</code> blokovi; <code>BEGIN</code>/<code>BEND</code>
+drži grupu redova zajedno posle jednorednog
+<code>IF ... THEN</code></td>
+<td>SuperBASIC <code>END IF</code> (1984); Commodore BASIC 7.0
+<code>BEGIN</code>/<code>BEND</code> (1985), u BASIC-u 65 (treba
+proveriti)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B9</td>
+<td><strong>Sečenje sa <code>TO</code></strong></td>
+<td><code>ime$(1 TO 3)</code>, <code>ime$(5 TO)</code>,
+<code>a(2 TO 4)</code>: deo stringa ili niza, i sa leve strane
+<code>=</code>. <code>LEFT$</code>, <code>MID$</code>,
+<code>RIGHT$</code> ostaju za stare listinge</td>
+<td>Sečenje stringova i nizova u SuperBASIC-u (1984), po Sinclair
+ZX81/Spectrum BASIC-u (1981, 1982)</td>
+<td>Python isečci</td>
+</tr>
+<tr class="even">
+<td>B10</td>
+<td><strong>Ključne reči koje smeš da skratiš, prikazane velikim
+slovima</strong></td>
+<td><code>DEFine PROCedure</code> može da se otkuca
+<code>def proc</code>; listing uvek pokazuje dugu reč sa kratkim delom
+velikim slovima, pa dete vidi koja slova su dovoljna. Isto i za srpske
+ključne reči (<code>DEFiniši PROCeduru</code>), iz jezičkog paketa</td>
+<td>Prikaz ključnih reči u SuperBASIC-u (1984)</td>
+<td>AmigaDOS šabloni; skraćenice u Vim-u</td>
+</tr>
+<tr class="odd">
+<td>B11</td>
+<td><strong>Celobrojne promenljive i brzi celobrojni
+računi</strong></td>
+<td><code>broj%</code> je ceo broj; <code>%</code> ispred izraza
+(<code>%a+b*2</code>) traži brzu, samo celobrojnu aritmetiku. Celobrojne
+<code>FOR</code> petlje</td>
+<td>SuperBASIC <code>%</code> celi brojevi (1984); NextBASIC celobrojni
+izrazi <code>%</code> (provereno: 26 celobrojnih promenljivih u Next
+priručniku); SMSQ/E celobrojni <code>FOR</code> (treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td><strong>Duga imena, imena u Unicode-u</strong></td>
+<td>Imena bilo koje dužine, na bilo kom jeziku: <code>brojač</code>,
+<code>površina_kuće</code></td>
+<td>SuperBASIC duga imena (1984); SMSQ/E (treba proveriti)</td>
+<td>moderni jezici</td>
+</tr>
+<tr class="odd">
+<td>B13</td>
+<td><strong>Oznake umesto brojeva redova</strong></td>
+<td>Brojevi redova nisu obavezni. <code>GO TO</code>,
+<code>GO SUB</code> i <code>RESTORE</code> primaju oznaku
+(<code>@pocetak</code>) ili broj, pa stari listinzi i dalje rade</td>
+<td>NextBASIC oznake redova (treba proveriti); procedure u SuperBASIC-u
+zamenile su većinu <code>GO SUB</code> (1984)</td>
+<td>BBC BASIC V (Acorn Archimedes, 1987)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-greške">2. Greške</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B14</td>
+<td><strong><code>WHEN ERRor</code> ...
+<code>END WHEN</code></strong></td>
+<td>Blok koji se izvršava kad se greška desi bilo gde ispod njega; može
+da pročita grešku i onda <code>RETRY</code> za ponavljanje reda,
+<code>CONTINUE</code> za nastavak posle njega, ili da stane sa
+porukom</td>
+<td>SuperBASIC <code>WHEN ERRor</code> (osmišljen 1984, radi od Minerve
+i SMSQ/E; detalje treba proveriti)</td>
+<td><code>try</code>/<code>catch</code></td>
+</tr>
+<tr class="even">
+<td>B15</td>
+<td><strong><code>ERNUM</code>, <code>ERLIN</code>, <code>REPORT</code>,
+<code>RETRY</code>, <code>CONTINUE</code></strong></td>
+<td>Broj i red greške; <code>REPORT</code> je ispisuje rečima na jeziku
+korisnika; <code>RETRY</code> i <code>CONTINUE</code> primaju red ili
+oznaku</td>
+<td>Rukovanje greškama u Toolkit II (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B16</td>
+<td><strong><code>ERR_NF</code>, <code>ERR_EX</code>,
+<code>ERR_DF</code> ...</strong></td>
+<td>Da/ne funkcije za svaku vrstu greške („nije nađeno”, „već postoji”,
+„disk pun”), pa se kod čita kao rečenica:
+<code>IF ERR_NF THEN PRINT "Nema tog fajla"</code></td>
+<td>Toolkit II funkcije <code>ERR_xx</code> (QJump, od 1986;
+<code>ERR_DF</code> provereno, ostale treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B17</td>
+<td><strong><code>TRAP @oznaka</code> / <code>RESUME</code>,
+<code>ON ERROR GO TO</code></strong></td>
+<td>Način Commodore-a i Microsoft-a, za stare listinge: skok na oznaku
+kod greške, pa <code>RESUME</code> ili <code>RESUME NEXT</code></td>
+<td>Commodore BASIC 7.0 <code>TRAP</code>/<code>RESUME</code> (1985), u
+BASIC-u 65 (treba proveriti); Microsoft BASIC <code>ON ERROR GOTO</code>
+(1980-te); NextBASIC <code>ON ERROR</code> (treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B18</td>
+<td><strong><code>HELP</code> posle greške</strong></td>
+<td>Posle greške <code>HELP</code> pokazuje red sa označenim pogrešnim
+delom, kaže običnim rečima šta nije u redu i nudi Dijanin savet</td>
+<td>Commodore BASIC 7.0 <code>HELP</code> (1985), u BASIC-u 65 (treba
+proveriti); NextBASIC crveni znak greške u kursoru (provereno)</td>
+<td>poruke kompajlera za Elm i Rust</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-fajlovi-i-kanali">3. Fajlovi i kanali</h2>
+<p>Neo BASIC sa fajlovima razgovara kroz numerisane
+<strong>kanale</strong>, kao SuperBASIC. Putanje su Neo DOS putanje sa
+logičkim imenima (<code>POSAO:Pisma/</code>), pa Neo BASIC i Neo DOS
+vide iste diskove (<a href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B19</td>
+<td><strong><code>OPEN_IN</code>, <code>OPEN_NEW</code>,
+<code>OPEN_OVER</code>, <code>OPEN_DIR</code>, <code>OPEN</code>,
+<code>CLOSE</code></strong></td>
+<td>Otvara fajl za čitanje, nov fajl (greška ako postoji), fajl za
+prepisivanje, folder za listanje, ili za čitanje i pisanje;
+<code>CLOSE</code> bez kanala zatvara sve</td>
+<td>SuperBASIC <code>OPEN</code> (1984); Toolkit II
+<code>OPEN_IN</code>, <code>OPEN_NEW</code>, <code>OPEN_OVER</code>,
+<code>OPEN_DIR</code> (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B20</td>
+<td><strong><code>FOPEN</code>, <code>FOP_IN</code>,
+<code>FOP_NEW</code>, <code>FOP_OVER</code>,
+<code>FOP_DIR</code></strong></td>
+<td>Ista otvaranja kao funkcije: vraćaju kanal, ili negativan kod greške
+umesto da zaustave program. <code>FTEST</code> proverava fajl bez
+otvaranja</td>
+<td>Toolkit II (QJump, od 1986)</td>
+<td>C <code>fopen</code> koji vraća NULL</td>
+</tr>
+<tr class="odd">
+<td>B21</td>
+<td><strong><code>FLEN</code>, <code>FTYP</code>, <code>FDAT</code>,
+<code>FXTRA</code>, <code>FNAME$</code>, <code>FUPDT</code>,
+<code>FBKDT</code></strong></td>
+<td>Podaci o fajlu: dužina, vrsta, dodatni podaci, ime, poslednja
+izmena, poslednja rezervna kopija. U Neo-u čitaju i Datatypes (šta fajl
+jeste)</td>
+<td>Podaci o fajlu u Toolkit II (QJump, od 1986); <code>FBKDT</code> iz
+kasnijih Toolkit-ova (treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B22</td>
+<td><strong><code>BGET</code>, <code>BPUT</code>, <code>GET</code>,
+<code>PUT</code>, <code>FPOS</code>, <code>TRUNCATE</code>,
+<code>FLUSH</code></strong></td>
+<td>Direktan pristup: čitanje ili pisanje bajtova ili vrednosti na nekom
+mestu, pitanje za mesto, skraćivanje fajla, upis bafera odmah</td>
+<td>Direktan pristup u Toolkit II (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B23</td>
+<td><strong><code>DATA_USE</code>, <code>PROG_USE</code>,
+<code>DEST_USE</code>, <code>DLIST</code>, <code>DDOWN</code>,
+<code>DUP</code>, <code>DNEXT</code></strong></td>
+<td>Podrazumevani folderi za podatke, programe i kopije, i kretanje
+gore-dole po stablu. U Neo-u su tanko lice Neo DOS naredbi
+<code>CD</code> i <code>ASSIGN</code></td>
+<td>Podrazumevani folderi u Toolkit II (QJump, od 1986)</td>
+<td>Neo DOS <code>ASSIGN</code> (<a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>, D1)</td>
+</tr>
+<tr class="even">
+<td>B24</td>
+<td><strong><code>WDIR</code>, <code>WSTAT</code>, <code>WCOPY</code>,
+<code>WDEL</code>, <code>WREN</code></strong></td>
+<td>Rad sa fajlovima po šablonu koji pita za svaki fajl: „Kopiram
+Pismo1.txt? Da, Ne, Sve, Kraj”. Šabloni su Neo DOS <code>#?</code>
+šabloni</td>
+<td>Naredbe sa džokerima u Toolkit II (QJump, od 1986)</td>
+<td>Neo DOS <code>#?</code> (<a href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>,
+D3)</td>
+</tr>
+<tr class="odd">
+<td>B25</td>
+<td><strong><code>COPY</code>, <code>COPY_O</code>, <code>COPY_N</code>,
+<code>COPY_H</code>, <code>DELETE</code>, <code>RENAME</code>,
+<code>SPL</code>, <code>SPLF</code></strong></td>
+<td>Kopiranje (pita, prepisuje, bez zaglavlja, sa zaglavljem), brisanje,
+preimenovanje, štampa u pozadini</td>
+<td>Toolkit II (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B26</td>
+<td><strong><code>CHANNELS</code></strong></td>
+<td>Spisak svih otvorenih kanala: broj, na šta pokazuje, mesto</td>
+<td><code>CHANNELS</code> iz jednog QL Toolkit-a (indeks SuperBASIC
+priručnika; iz kog Toolkit-a treba proveriti)</td>
+<td><code>lsof</code></td>
+</tr>
+<tr class="odd">
+<td>B27</td>
+<td><strong><code>FSERVE</code>, <code>NFS_USE</code></strong></td>
+<td>Deli fajlove ovog računara sa drugim NBPOS računarom i daje mrežnom
+disku kratko ime. U Neo-u ovo ide preko Neo mrežnog diska i Brave</td>
+<td>Mrežni server fajlova u Toolkit II (QJump, od 1986)</td>
+<td>Neo mrežni disk (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-tekst-brojevi-i-formatiranje">4. Tekst, brojevi i
+formatiranje</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B28</td>
+<td><strong><code>PRINT_USING</code></strong></td>
+<td>Ispis u zadatom obliku:
+<code>PRINT_USING "Ukupno: ####.## din", zbir</code></td>
+<td>Toolkit II <code>PRINT_USING</code> (QJump, od 1986)</td>
+<td>Microsoft BASIC <code>PRINT USING</code> (1970-te)</td>
+</tr>
+<tr class="even">
+<td>B29</td>
+<td><strong><code>FDEC$</code>, <code>IDEC$</code>, <code>CDEC$</code>,
+<code>FEXP$</code></strong></td>
+<td>Broj kao tekst sa zadatim brojem decimala, skaliran, sa razdvajačem
+hiljada (po jeziku korisnika: <code>1.234,50</code> na srpskom), ili u
+eksponencijalnom obliku</td>
+<td>Funkcije za format u Toolkit II (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B30</td>
+<td><strong><code>HEX$</code>, <code>BIN$</code>, <code>HEX</code>,
+<code>BIN</code></strong></td>
+<td>Brojevi u heksadecimalni ili binarni tekst i nazad</td>
+<td>Toolkit II (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B31</td>
+<td><strong><code>INSTR</code></strong></td>
+<td>Traži tekst u tekstu: <code>IF "ana" INSTR ime$ THEN ...</code>
+(SuperBASIC ga piše kao operator), i <code>INSTR(tekst$, deo$)</code>
+kao funkcija za druge listinge. <code>INSTR_CASE</code> ne gleda velika
+i mala slova</td>
+<td>SuperBASIC operator <code>INSTR</code> (1984);
+<code>INSTR_CASE</code> iz jednog Toolkit-a (treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B32</td>
+<td><strong><code>FILL$</code></strong></td>
+<td><code>FILL$("-", 40)</code>: string od jednog dela ponovljenog više
+puta</td>
+<td>SuperBASIC <code>FILL$</code> (1984)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B33</td>
+<td><strong><code>UPPER$</code>, <code>LOWER$</code>,
+<code>TRIM$</code>, <code>PAD$</code></strong></td>
+<td>Velika i mala slova (tačno za srpsku latinicu i ćirilicu, i za
+<code>Lj</code> i <code>Dž</code>), skidanje razmaka, dopuna do širine.
+<code>LOWER$</code> i <code>UPPER$</code> prate imena iz Toolkit-ova
+(treba proveriti); <code>PAD$</code> i <code>TRIM$</code> su
+Neo-ovi</td>
+<td>QL Toolkit-ovi <code>LOWER$</code>, <code>UPPER$</code> (indeks
+SuperBASIC priručnika, treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B34</td>
+<td><strong><code>DATE$</code>, <code>DAY$</code>, <code>CLOCK</code>,
+<code>ALARM</code></strong></td>
+<td>Datum i dan rečima na jeziku korisnika; <code>CLOCK</code> stavlja
+mali sat u prozor; <code>ALARM 7,30</code> zvoni u 7:30</td>
+<td>SuperBASIC <code>DATE$</code>, <code>DAY$</code> (1984); Toolkit II
+<code>CLOCK</code>, <code>ALARM</code> (QJump, od 1986)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-programi-kao-zadaci">5. Programi kao zadaci</h2>
+<p>Neo BASIC program koji radi je <strong>zadatak</strong> kao i svaki
+drugi, vidi se u Domaru i u Neo DOS naredbi <code>TASKS</code> (<a
+href="TASKS.sr.html">TASKS.sr.md</a>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B35</td>
+<td><strong>Svaki program svoj zadatak</strong></td>
+<td>Dva Neo BASIC programa rade u isto vreme, svaki u svom prozoru i sa
+svojim interpreterom; ako jedan padne, drugi radi dalje</td>
+<td>SMSQ/E SBASIC: svaki SBASIC program zaseban posao (1990-te, detalje
+treba proveriti)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B36</td>
+<td><strong><code>EX</code>, <code>EW</code>,
+<code>ET</code></strong></td>
+<td>Pokreni drugi program i nastavi (<code>EX</code>), pokreni ga i
+čekaj (<code>EW</code>), ili ga pokreni zaustavljenog za dibager
+(<code>ET</code>); kanali mu mogu biti ulaz i izlaz</td>
+<td>Toolkit II <code>EX</code>, <code>EW</code>, <code>ET</code> (QJump,
+od 1986)</td>
+<td>Unix <code>&amp;</code>, <code>wait</code></td>
+</tr>
+<tr class="odd">
+<td>B37</td>
+<td><strong><code>JOBS</code>, <code>RJOB</code>, <code>SPJOB</code>,
+<code>AJOB</code>; <code>JOB$</code>, <code>PJOB</code>,
+<code>OJOB</code>, <code>NXJOB</code></strong></td>
+<td>Spisak zadataka, uklanjanje jednog, postavljanje prioriteta,
+buđenje; i funkcije za ime, prioritet, vlasnika i sledeći u stablu. Ista
+pravila kao u Domaru: diraš samo svoje zadatke</td>
+<td>Upravljanje poslovima u Toolkit II (QJump, od 1986)</td>
+<td>Domar, Neo DOS <code>CHANGETASKPRI</code> (<a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>)</td>
+</tr>
+<tr class="even">
+<td>B38</td>
+<td><strong><code>EXTRAS</code>, <code>TK2_EXT</code></strong></td>
+<td><code>EXTRAS</code> nabraja svaku naredbu i funkciju koju Neo BASIC
+zna, sa paketom proširenja; <code>TK2_EXT</code> vraća Toolkit II
+značenje reči koju je drugi paket promenio</td>
+<td>Toolkit II <code>EXTRAS</code>, <code>TK2_EXT</code> (QJump, od
+1986)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B39</td>
+<td><strong>Paketi proširenja</strong></td>
+<td>Nove naredbe dolaze u paketima iz Riznice (grafički paket, zvučni
+paket, paket za QL kompatibilnost), potpisane i u sandboksu, nikad kao
+sirov mašinski kod. Ovde završava QL-ov <code>LRESPR</code>, u bezbednom
+obliku</td>
+<td>Toolkit II <code>LRESPR</code> i mnogi QL Toolkit-ovi (od
+1980-ih)</td>
+<td>Python paketi</td>
+</tr>
+<tr class="even">
+<td>B40</td>
+<td><strong><code>FREE_MEM</code>; <code>BUFFER</code></strong></td>
+<td>Koliko memorije program još sme da koristi; <code>BUFFER</code> je
+bezbedan blok bajtova za <code>BGET</code>/<code>BPUT</code>. Nema
+<code>PEEK</code>/<code>POKE</code> u sistem: ideje iz Toolkit II
+<code>ALCHP</code>/<code>RECHP</code> postaju <code>BUFFER</code></td>
+<td>Toolkit II <code>FREE_MEM</code>, <code>ALCHP</code>,
+<code>RECHP</code> (QJump, od 1986)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-matrice">6. Matrice</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B41</td>
+<td><strong><code>MATADD</code>, <code>MATSUB</code>,
+<code>MATMULT</code>, <code>MATTRN</code>, <code>MATINV</code>,
+<code>MATIDN</code>, <code>MATSUM</code>, <code>MATMAX</code>,
+<code>MATMIN</code>, <code>MATMEAN</code>, <code>MATSEQ</code>,
+<code>MATRND</code></strong></td>
+<td>Račun nad celim nizom: sabiranje, oduzimanje, množenje,
+transponovanje, inverzija, jedinična matrica, zbir, najveći, najmanji,
+prosek, niz brojeva, nasumično punjenje. Dobro za školsku matematiku
+(Neo Škola) i za igre</td>
+<td>QL Math Package (imena iz indeksa SuperBASIC priručnika, koji navodi
+i <code>MATPROD</code>, <code>MATPLOT</code>, <code>MATREAD</code>,
+<code>MATINPUT</code>, <code>MATEQU</code>, <code>MATCOUNT</code>,
+<code>MATDEV</code>; autora i godinu paketa treba proveriti)</td>
+<td>Dartmouth BASIC <code>MAT</code> (1964), NumPy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-slike-i-zvuk-prvo-za-decu">7. Slike i zvuk (prvo za decu)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B42</td>
+<td><strong><code>SPRITE</code>, <code>MOVSPR</code>,
+<code>SPRITE EDIT</code></strong></td>
+<td>Pokaži malu sliku koja se sama kreće (<code>MOVSPR 1, 90#2</code>:
+smer 90, brzina 2) i javlja kad dodirne drugu.
+<code>SPRITE EDIT 1</code> otvara <strong>režim pikselske umetnosti u
+PhotoCraft-u</strong> (<a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>, E3) na tom sprajtu,
+bez posebnog uređivača</td>
+<td>Commodore BASIC 7.0 <code>SPRITE</code>, <code>MOVSPR</code>,
+uređivač sprajtova <code>SPRDEF</code> (C128, 1985), u BASIC-u 65 (treba
+proveriti); NextBASIC <code>SPRITE</code> (treba proveriti)</td>
+<td>Scratch (2007)</td>
+</tr>
+<tr class="even">
+<td>B43</td>
+<td><strong><code>LAYER</code>, <code>TILE</code>,
+<code>PALETTE</code></strong></td>
+<td>Crtanje po slojevima (pozadina, pločice, sprajtovi, tekst), nivo od
+pločica, menjanje boja palete za kruženje boja</td>
+<td>NextBASIC <code>LAYER</code>, <code>TILE</code>,
+<code>PALETTE</code> (ZX Spectrum Next, treba proveriti)</td>
+<td>PICO-8 (2015)</td>
+</tr>
+<tr class="odd">
+<td>B44</td>
+<td><strong><code>PAPER</code>, <code>INK</code>, <code>STRIP</code>,
+<code>BORDER</code>, <code>WINDOW</code>, <code>CSIZE</code>,
+<code>CURSEN</code>, <code>CURDIS</code>, <code>CHAR_USE</code>,
+<code>CHAR_INC</code></strong></td>
+<td>QL reči za ekran: papir (pozadina), mastilo (tekst), traka (iza
+jednog reda), okvir prozora; veličina prozora; veličina slova; kursor
+uključen i isključen; drugi font i razmak slova. Boje mogu biti osam QL
+boja ili bilo koja boja. U temi <strong>ICE Look</strong> (<a
+href="THEMES.sr.html">THEMES.sr.md</a>) prozor za ispis izgleda kao QL
+prozor</td>
+<td>SuperBASIC <code>PAPER</code>, <code>INK</code>, <code>STRIP</code>,
+<code>BORDER</code>, <code>WINDOW</code>, <code>CSIZE</code> (1984);
+Toolkit II <code>CURSEN</code>, <code>CURDIS</code>,
+<code>CHAR_USE</code>, <code>CHAR_INC</code> (QJump, od 1986)</td>
+<td>Spectrum <code>PAPER</code>, <code>INK</code>, <code>BORDER</code>
+(1982)</td>
+</tr>
+<tr class="even">
+<td>B45</td>
+<td><strong><code>LINE</code>, <code>CIRCLE</code>,
+<code>ELLIPSE</code>, <code>ARC</code>, <code>FILL</code>,
+<code>BOX</code>, <code>PAINT</code>, <code>SCALE</code>,
+<code>TURN</code>, <code>MOVE</code>, <code>PENUP</code>,
+<code>PENDOWN</code></strong></td>
+<td>Crtanje u sopstvenoj razmeri, i grafika kornjače (<code>TURN</code>,
+<code>MOVE</code>) za najmlađe</td>
+<td>SuperBASIC grafika i naredbe kornjače (1984); Commodore BASIC 7.0
+<code>BOX</code>, <code>PAINT</code> (1985)</td>
+<td>Logo (1967)</td>
+</tr>
+<tr class="odd">
+<td>B46</td>
+<td><strong><code>PLAY</code>, <code>SOUND</code>,
+<code>ENVELOPE</code>, <code>TEMPO</code>, <code>VOL</code>,
+<code>FILTER</code></strong></td>
+<td>Sviraj melodiju napisanu notama (<code>PLAY "O4 C D E F G"</code>),
+napravi zvuk, oblikuj ga; koristi sintisajzer iz režima Produkcija u
+<strong>Gramofonu</strong> (<a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>, E4), ne sopstveni
+zvučni motor</td>
+<td>Commodore BASIC 7.0 <code>PLAY</code>, <code>ENVELOPE</code>,
+<code>TEMPO</code>, <code>VOL</code>, <code>FILTER</code> (1985), u
+BASIC-u 65 (treba proveriti); SuperBASIC <code>BEEP</code> (1984);
+NextBASIC <code>PLAY</code> na AY čipovima (treba proveriti)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-uređivač">8. Uređivač</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B47</td>
+<td><strong><code>ED</code>: uređivač preko celog prozora</strong></td>
+<td>Kretanje kroz program strelicama, izmena bilo kog reda, listing se
+pomera; red se menja kad ga napustiš</td>
+<td>Toolkit II <code>ED</code> (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B48</td>
+<td><strong>Podeljeni uređivač i širina kolona</strong></td>
+<td>Program u donjoj polovini, ispis u gornjoj polovini netaknut; 40, 64
+ili 85 kolona jednim tasterom</td>
+<td>NextBASIC meni Edit: podela <em>Screen</em> i 32/64/85 kolona (ZX
+Spectrum Next, provereno u priručniku)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B49</td>
+<td><strong><code>RENUM</code> koji ispravlja svaku
+referencu</strong></td>
+<td>Prenumeriše u koracima od 10 (ili tvojim) i menja svaki
+<code>GO TO</code>, <code>GO SUB</code>, <code>RESTORE</code>,
+<code>RUN</code> i <code>LIST</code> koji je pokazivao na stare
+brojeve</td>
+<td>Prenumerisanje u NextBASIC-u (provereno u priručniku); Commodore
+BASIC 7.0 <code>RENUMBER</code> (1985); SuperBASIC <code>RENUM</code>
+(1984)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B50</td>
+<td><strong><code>AUTO</code>, <code>FIND</code>, <code>CHANGE</code>,
+<code>DELETE</code> redova</strong></td>
+<td>Automatski brojevi redova dok kucaš; nađi reč u programu; promeni je
+svuda (prvo pokaže svaku); obriši opseg redova</td>
+<td>Commodore BASIC 7.0 <code>AUTO</code>, <code>DELETE</code> (1985);
+BASIC 65 <code>FIND</code>, <code>CHANGE</code> (MEGA65, treba
+proveriti)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B51</td>
+<td><strong>Kursor koji pokazuje režim</strong></td>
+<td>Boja kursora pokazuje režim (kucanje, ključna reč, komandna linija)
+i postaje crvena na mestu greške</td>
+<td>NextBASIC kursor u boji režima i crveni znak greške (provereno u
+priručniku)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B52</td>
+<td><strong><code>ALTKEY</code>; Alt+Enter</strong></td>
+<td><code>ALTKEY "p", "PRINT "</code> stavlja celu reč na Alt+P;
+Alt+Enter vraća poslednji otkucani red</td>
+<td>Toolkit II <code>ALTKEY</code> i Alt+Enter (QJump, od 1986)</td>
+<td>Neo DOS <code>!!</code></td>
+</tr>
+<tr class="odd">
+<td>B53</td>
+<td><strong><code>DO fajl</code>, <code>LOAD</code>, <code>LRUN</code>,
+<code>MERGE</code>, <code>MRUN</code>, <code>SAVE_O</code></strong></td>
+<td>Izvrši naredbe iz fajla; učitaj, učitaj i pokreni, spoji u program,
+spoji i pokreni, sačuvaj preko starog fajla</td>
+<td>Toolkit II (QJump, od 1986)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B54</td>
+<td><strong>Taster za zamrzavanje</strong></td>
+<td>Neo + Pause zaustavlja program koji radi i otvara mali panel: svaka
+promenljiva sa vrednošću (možeš da je promeniš), red na kom je stao,
+<em>Nastavi</em>, <em>Korak</em>, <em>Sačuvaj snimak</em>. Snimak se
+kasnije otvara tačno tamo gde je stao</td>
+<td>MEGA65 Freezer (2020, treba proveriti); NMI meni na ZX Spectrum
+Next-u, zamena za Multiface (provereno u priručniku); Multiface
+(Romantic Robot, 1986) i Action Replay (Datel, C64, 1986)</td>
+<td>dibageri u razvojnim okruženjima</td>
+</tr>
+<tr class="odd">
+<td>B55</td>
+<td><strong>Otvara stare listinge</strong></td>
+<td><code>LOAD</code> čita listinge kao običan tekst iz SuperBASIC-a,
+NextBASIC-a, Commodore BASIC-a (<code>.bas</code>, <code>.txt</code>) i
+SmallBASIC-a; ono što ne može da izvrši označi u listingu sa
+razlogom</td>
+<td>Neo-ovo; Toolkit II <code>MERGE</code> (od 1986)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B56</td>
+<td><strong>Neo DOS unutar Neo BASIC-a</strong></td>
+<td>Red koji počinje tačkom je Neo DOS naredba:
+<code>.DIR POSAO:</code>, <code>.COPY a TO b</code>. Ispis ide u
+trenutni prozor</td>
+<td>NextBASIC naredbe sa tačkom (<code>.keyhelp</code> provereno u
+priručniku, ostale treba proveriti); esxDOS naredbe sa tačkom
+(2010-te)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="šta-dobijaju-drugi-programi-ne-novi-programi">Šta dobijaju drugi
+programi (ne novi programi)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Program</th>
+<th>Šta dobija</th>
+<th>Inspirisano sa (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td><strong>Arkada: zamrzni bilo koju igru</strong></td>
+<td>Taster za zamrzavanje (B54) radi i u Arkadi: snimak, zamena slike
+diska, menjanje podešavanja mašine, varanje menjanjem vrednosti, sličice
+sačuvanih snimaka</td>
+<td>MEGA65 Freezer (2020, treba proveriti); Multiface (1986), Action
+Replay (1986); NMI meni na ZX Spectrum Next-u (provereno)</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td><strong>Arkada: ličnosti mašina</strong></td>
+<td>Arkada pamti „ličnost” svake mašine (48K, 128K, +3, Timex; C64,
+C128; QL sa Toolkit II ili Minervom) i nudi ih u jednom spisku</td>
+<td>Ličnosti na ZX Spectrum Next-u, biraju se držanjem Space pri startu
+(provereno u priručniku)</td>
+</tr>
+<tr class="odd">
+<td>N3</td>
+<td><strong>Neo Škola: kurs BASIC-a sa Neo BASIC-om</strong></td>
+<td>Lekcije koje otvaraju Neo BASIC u podeljenom uređivaču (B48), sa
+Dijaninim savetima posle grešaka (B18)</td>
+<td>Poglavlja priručnika za ZX Spectrum Next pisana kao vežbe
+(provereno, 2020); QL <em>Beginner's Guide</em> (Sinclair, 1984)</td>
+</tr>
+<tr class="even">
+<td>N4</td>
+<td><strong>Pomoć: spisak tastera</strong></td>
+<td><code>HELP KEYS</code> u Neo BASIC-u i na Traci pokazuje svaku
+prečicu na slici tastature</td>
+<td>Pomoć sa tastaturom na ekranu i <code>.keyhelp</code> na ZX Spectrum
+Next-u (provereno u priručniku)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Planirano: jedan HTML demo <em>Neo BASIC</em>
+(<code>docs/html/en/demo/neo-basic.html</code> i
+<code>docs/html/sr/demo/neo-bejzik.html</code>) sa kratkim programom u
+podeljenom uređivaču, petljom sa imenom, <code>WHEN ERRor</code>,
+sprajtom i melodijom, nacrtan u temi <strong>ICE Look</strong>, i video
+od jednog minuta iz njega (SR i EN). Prave se kad se kodira korak 258,
+da pokažu pravu stvar.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 257 (<a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>258</td>
+<td>Jezik: <code>DEFine PROCedure</code>/<code>FuNction</code>,
+<code>LOCal</code>, parametri po referenci i funkcije
+<code>PAR...</code>, petlje sa imenom sa
+<code>EXIT</code>/<code>NEXT</code>, opsezi u <code>FOR</code>,
+<code>SELect ON</code>, sečenje sa <code>TO</code>, kratke ključne reči
+velikim slovima, celi brojevi i <code>%</code>, oznake; sinonimi iz
+NextBASIC-a i BASIC-a 65 (B1 do B13)</td>
+</tr>
+<tr class="even">
+<td>259</td>
+<td>Greške: <code>WHEN ERRor</code>,
+<code>ERNUM</code>/<code>ERLIN</code>/<code>REPORT</code>/<code>RETRY</code>/<code>CONTINUE</code>,
+<code>ERR_xx</code>,
+<code>TRAP</code>/<code>RESUME</code>/<code>ON ERROR</code>,
+<code>HELP</code> sa Dijaninim savetom (B14 do B18)</td>
+</tr>
+<tr class="odd">
+<td>260</td>
+<td>Fajlovi i kanali: <code>OPEN_*</code>, <code>FOP_*</code>, podaci o
+fajlu, direktan pristup, podrazumevani folderi, rad po šablonu, porodica
+kopiranja, <code>CHANNELS</code>, <code>FSERVE</code> preko Neo mrežnog
+diska (B19 do B27)</td>
+</tr>
+<tr class="even">
+<td>261</td>
+<td>Tekst i brojevi: <code>PRINT_USING</code>, porodica
+<code>FDEC$</code>, <code>HEX$</code>/<code>BIN$</code>,
+<code>INSTR</code>, <code>FILL$</code>,
+<code>UPPER$</code>/<code>LOWER$</code>/<code>TRIM$</code>/<code>PAD$</code>
+sa srpskim pravilima, datum rečima, <code>CLOCK</code>,
+<code>ALARM</code> (B28 do B34)</td>
+</tr>
+<tr class="odd">
+<td>262</td>
+<td>Programi kao zadaci: sopstveni interpreter za svaki program,
+<code>EX</code>/<code>EW</code>/<code>ET</code>, naredbe za poslove po
+pravilima Domara, <code>EXTRAS</code>, paketi proširenja iz Riznice,
+<code>BUFFER</code> (B35 do B40)</td>
+</tr>
+<tr class="even">
+<td>263</td>
+<td>Matrice (B41)</td>
+</tr>
+<tr class="odd">
+<td>264</td>
+<td>Slike i zvuk: sprajtovi sa <code>SPRITE EDIT</code> u PhotoCraft-u,
+slojevi i pločice, QL reči za ekran, crtanje i kornjača,
+<code>PLAY</code> preko Gramofona (B42 do B46)</td>
+</tr>
+<tr class="even">
+<td>265</td>
+<td>Uređivač: <code>ED</code>, podeljeni uređivač i kolone,
+<code>RENUM</code> sa referencama,
+<code>AUTO</code>/<code>FIND</code>/<code>CHANGE</code>, kursor režima,
+<code>ALTKEY</code>, porodica učitavanja, stari listinzi, naredbe sa
+tačkom (B47 do B53, B55, B56)</td>
+</tr>
+<tr class="odd">
+<td>266</td>
+<td>Taster za zamrzavanje u Neo BASIC-u i Arkadi, snimci; ličnosti u
+Arkadi; kurs u Neo Školi; <code>HELP KEYS</code> (B54, N1 do N4)</td>
+</tr>
+<tr class="even">
+<td>267</td>
+<td>Teme <strong>ICE Look</strong> i <strong>SymbOS Look</strong> (<a
+href="THEMES.sr.html">THEMES.sr.md</a>)</td>
+</tr>
+<tr class="odd">
+<td>268</td>
+<td>Demo <em>Neo BASIC</em> u ICE Look-u i video, SR i EN</td>
+</tr>
+<tr class="even">
+<td>269</td>
+<td>Iz SymbOS-a: pločice kao zadaci sa porukama, prozori opisani kao
+podaci, jedan interfejs za crtanje, budžet memorije stola (<a
+href="THEMES.sr.html">THEMES.sr.md</a>, S1 do S4)</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>20 čovek-meseci</strong>: jezik 4, greške 1,5, fajlovi
+2,5, tekst i brojevi 1, zadaci i paketi 2, matrice 0,5, slike i zvuk
+2,5, uređivač 2, taster za zamrzavanje i ostalo 1, ICE Look i SymbOS
+Look 1 (fajl teme i gedžeti dolaze iz koraka 224), demo i video 0,5,
+ideje iz SymbOS-a 1,5.</p>
+<p>Vidi i <a href="THEMES.sr.html">THEMES.sr.md</a>, <a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>, <a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>, <a
+href="TASKS.sr.html">TASKS.sr.md</a>, <a href="KIDS.sr.html">KIDS.sr.md</a>,
+<a href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a>.</p>
+</body>
+</html>

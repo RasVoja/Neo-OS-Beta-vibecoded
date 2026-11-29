@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Teme: jedan fajl teme, mnogo izgleda, i novi ICE Look i SymbOS
+Look</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="teme-jedan-fajl-teme-mnogo-izgleda-i-novi-ice-look-i-symbos-look">Teme:
+jedan fajl teme, mnogo izgleda, i novi ICE Look i SymbOS Look</h1>
+<p><a href="../html-en/THEMES.html">English</a> · <strong>Srpski</strong> · Plan, 29.
+novembar 2026.</p>
+<p>Svaki izgled NBPOS-a je <strong>jedan fajl teme</strong> (JSON) koji
+odjednom postavlja boje, fontove, oblike gedžeta, razmake i zvukove za
+svaki Neo program, a koliko dozvole i za programe iz Linux kutije (<a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>, K7, korak 224). Tema
+je fajl koji možeš da podeliš. Sve je <strong>[lite]</strong>: samo
+softver, na običnim x86_64 i ARM računarima.</p>
+<h2 id="teme">Teme</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Kako izgleda</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Gde je planirana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Neo Srebro</strong> (podrazumevana)</td>
+<td>Mirni srebrnosivi prozori, Neo ikone sa jednom osnovnom paletom od
+16 boja</td>
+<td>Klasični Mac OS Platinum (Mac OS 8, 1997); MagicWB (Amiga,
+1993)</td>
+<td><a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a> K5</td>
+</tr>
+<tr class="even">
+<td><strong>Prvi Sto</strong></td>
+<td>Naslovne trake sa prugama, kućice za zatvaranje i uvećanje, klasični
+meniji</td>
+<td>Lisa Office System (Apple, 1983), System 7 (Apple, 1991)</td>
+<td><a href="CLASSIC-MAC.sr.html">CLASSIC-MAC.sr.md</a> C1</td>
+</tr>
+<tr class="odd">
+<td><strong>Kristal</strong></td>
+<td>Staklasta, svetla, za stil Kristal; njen stanar je Zmija</td>
+<td>Neo-ova</td>
+<td><a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="RESIDENTS.sr.html">RESIDENTS.sr.md</a></td>
+</tr>
+<tr class="even">
+<td><strong>Visok kontrast</strong> (svetla i tamna)</td>
+<td>Jak kontrast, palete bezbedne za daltoniste, i u Neo DOS-u i na
+ekranima pri pokretanju</td>
+<td>Smernice pristupačnosti (WCAG 2.0, 2008)</td>
+<td><a href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a></td>
+</tr>
+<tr class="odd">
+<td><strong>ICE Look</strong> (novo)</td>
+<td>Sto Sinclair QL-a: boje papira i mastila, četvrtasti QL prozori sa
+okvirom u boji, gedžeti na gornjoj traci za pomeranje, veličinu i
+uspavljivanje, bitmap font u QL stilu</td>
+<td>QL ICE (Eidersoft, Sinclair QL, 1985); QJump Pointer Environment
+(Tony Tebby, Sinclair QL, od 1986); Window Manager 2 u visokim bojama
+(Marcel Kilgus, SMSQ/E, 2000-te, treba proveriti)</td>
+<td>Ova strana</td>
+</tr>
+<tr class="even">
+<td><strong>SymbOS Look</strong> (novo)</td>
+<td>Kompaktan 8-bitni pogled na sto Windows-a 95: sivi ispupčeni
+prozori, plava naslovna traka, dugme Start i traka zadataka, sitne oštre
+ikone</td>
+<td>SymbOS (Jörn „Prodatron” Mika, Amstrad CPC, od 2006; kasnije MSX,
+Amstrad PCW i Enterprise, godine treba proveriti), koji je i sam uzeo
+izgled Windows-a 95 (Microsoft, 1995)</td>
+<td>Ova strana</td>
+</tr>
+</tbody>
+</table>
+<p>Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) su odvojene i mogu da
+se kombinuju sa bilo kojim izgledom (<a
+href="FEATURES.sr.html">FEATURES.sr.md</a>).</p>
+<h2 id="ice-look">ICE Look</h2>
+<p><strong>Zašto</strong> (Vojin, 29. novembar 2026): „Meni se dopada i
+ICE Look”. QL-ovi grafički dodaci bili su među prvim stolovima sa
+ikonama na kućnom računaru, a njihov jednostavan model boja odgovara
+mirnom stilu NBPOS-a.</p>
+<p><strong>Šta kažu izvori.</strong> <strong>ICE</strong> (Icon
+Controlled Environment) firme <strong>Eidersoft</strong>, 1985, zamenio
+je QL naredbe za održavanje ekranom sa ikonama: sto sa kalkulatorom,
+kalendarom i satom, ikone fajlova po vrsti, i pokazivač koji se pomera
+tasterima, džojstikom ili mišem, sa Space ili dugmetom za pucanje kao
+„klikom” (Centre for Computing History; <em>Computer Trader</em>,
+septembar 1986). <strong>Pointer Environment</strong> firme QJump (QPTR,
+Window Manager, Hotkey System II; Tony Tebby, od 1986) dao je QL-u prave
+prozore sa „slobodnim stavkama” (dugmad koja zasvetle pod pokazivačem),
+prozorima sa informacijama i podprozorima programa. <strong>Window
+Manager 2</strong> (Marcel Kilgus) dodao je palete u visokim bojama na
+SMSQ/E (godinu treba proveriti). Kasniji QL stolovi pratili su raspored
+ICE-a, na primer QDesk (Erwin Dondorp). Tačne boje i okvire prozora
+ICE-a nismo mogli da proverimo iz izvora koje smo pročitali; tema ispod
+je Neo-ov sopstveni crtež u tom duhu, ne kopija QL crteža.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Deo teme</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td><strong>Papir, mastilo, traka, okvir</strong></td>
+<td>Svaki prozor ima četiri boje: <em>papir</em> (pozadina),
+<em>mastilo</em> (tekst i linije), <em>traka</em> (iza označenog reda
+ili izbora) i <em>okvir</em> sa debljinom okvira. Fajl teme dobija ova
+četiri ključa za svaku vrstu prozora, a Neo BASIC-ove reči
+<code>PAPER</code>, <code>INK</code>, <code>STRIP</code>,
+<code>BORDER</code> koriste ista imena (<a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, B44)</td>
+<td>SuperBASIC <code>PAPER</code>, <code>INK</code>, <code>STRIP</code>,
+<code>BORDER</code> (Sinclair QL, 1984)</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td><strong>Tri palete</strong></td>
+<td><em>ICE 4</em>: crna, crvena, zelena, bela, kao u QL MODE 4 (512 x
+256). <em>ICE 8</em>: crna, plava, crvena, ljubičasta, zelena, cijan,
+žuta, bela, kao u QL MODE 8 (256 x 256). <em>ICE visoke boje</em>: iste
+boje kao mekši savremeni tonovi za dug rad. Sve tri prolaze proveru
+kontrasta; ICE 4 nudi temu visokog kontrasta ako bi tekst bio
+preslab</td>
+<td>Ekranski režimi Sinclair QL-a (1984); palete Window Manager-a 2
+(SMSQ/E, treba proveriti)</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td><strong>Rasteri</strong></td>
+<td>Nedostupni gedžeti i pozadina stola mogu da koriste sitnu dvobojnu
+šaru umesto sive, kao što su QL boje mogle da mešaju dve boje u rasteru.
+Podrazumevano isključeno za one kojima šare zamaraju (smanjeno kretanje
+i mirna podešavanja)</td>
+<td>Rasteri boja na QL-u (Sinclair QL, 1984)</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td><strong>Četvrtasti prozori sa okvirom u boji</strong></td>
+<td>Bez zaobljenih uglova, bez senki; okvir od 2 piksela u boji okvira
+prozora (4 piksela na 1920 x 1080 i više), naslov na boji papira i traka
+sa informacijama na vrhu</td>
+<td>Prozori u QJump Pointer Environment-u (od 1986)</td>
+</tr>
+<tr class="odd">
+<td>Q5</td>
+<td><strong>Gedžeti na gornjoj traci</strong></td>
+<td>Mali četvrtasti gedžeti na gornjoj traci: <strong>Pomeri</strong>
+(četiri strelice), <strong>Veličina</strong> (ugao),
+<strong>Uspavaj</strong> (zZ: prozor postaje ikona na stolu, Neo-ovo
+<em>iconify</em>, <a href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>
+K6) i <strong>Esc</strong> (zatvori). Isti Neo Kit gedžeti, samo
+nacrtani u QL stilu</td>
+<td>Standardne stavke Pointer Environment-a Move, Resize, Sleep, Esc
+(QJump, detalje treba proveriti)</td>
+</tr>
+<tr class="even">
+<td>Q6</td>
+<td><strong>Slobodne stavke</strong></td>
+<td>Dugmad su ravni pravougaonici koji zasvetle u boji trake kad je
+pokazivač iznad njih; tri stanja: <em>dostupno</em>, <em>izabrano</em>,
+<em>nedostupno</em> (sa rasterom). Tastatura: podvučeno slovo bira
+stavku, kao na QL-u</td>
+<td>Slobodne stavke Pointer Environment-a i njihova stanja (QJump, od
+1986, detalje treba proveriti)</td>
+</tr>
+<tr class="odd">
+<td>Q7</td>
+<td><strong>ICE sto</strong></td>
+<td>Izborni raspored stola: velike ikone za alate na stolu (Kalkulator,
+Kalendar, Sat, Ormar, Školjka, Neo BASIC) u urednoj mreži, fioka duž
+dna, ikone fajlova po vrsti. To je raspored postojećeg stola, ne nov
+program</td>
+<td>QL ICE sto (Eidersoft, 1985); QDesk, po rasporedu ICE-a (Erwin
+Dondorp, treba proveriti)</td>
+</tr>
+<tr class="even">
+<td>Q8</td>
+<td><strong>Font Neo QL</strong></td>
+<td>Bitmap font nacrtan za Neo u duhu QL ekranskog fonta (ujednačen,
+uzak oblik na maloj ćeliji), sa srpskom latinicom i ćirilicom i
+znakovima za crtanje okvira; oštar na 1x, 2x i 3x, pa ostaje čist na
+1920 x 1080. Koristi se za naslove i Neo DOS; tekst ostaje u čitljivom
+fontu osim ako korisnik ne izabere drugačije</td>
+<td>ROM font Sinclair QL-a (1984)</td>
+</tr>
+<tr class="odd">
+<td>Q9</td>
+<td><strong>Pokazivač</strong></td>
+<td>Obična strelica, krst za Pomeri i ugao za Veličinu, i mali znak
+„čekaj”, sve u bojama mastila i papira</td>
+<td>Oblici pokazivača u Pointer Environment-u (QJump, detalje treba
+proveriti)</td>
+</tr>
+<tr class="even">
+<td>Q10</td>
+<td><strong>Zvuci</strong></td>
+<td>Kratak, dubok pisak za greške i tih klik za gedžete, napravljeni
+softverskim mikserom; mogu da se kombinuju sa bilo kojom zvučnom
+temom</td>
+<td>SuperBASIC <code>BEEP</code> (1984)</td>
+</tr>
+<tr class="odd">
+<td>Q11</td>
+<td><strong>Tasteri kao na QL-u</strong> (izborno)</td>
+<td>Ctrl+C prebacuje tastaturu na sledeći prozor, kao na QL-u; Alt+Enter
+vraća poslednji red u Neo DOS-u i Neo BASIC-u</td>
+<td>QL Ctrl+C između poslova (QDOS, 1984); Toolkit II Alt+Enter (QJump,
+od 1986)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Šta ICE Look ne menja.</strong> Programi rade isto; menja se
+samo crtež. Podešavanja pristupačnosti (razmera, kontrast, smanjeno
+kretanje, čitač ekrana) imaju prednost nad temom. Programi iz Linux
+kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla, bez QL
+okvira.</p>
+<p><strong>Za Neo BASIC.</strong> Kad je ICE Look uključen, prozor za
+ispis Neo BASIC-a otvara se kao QL prozor (papir, mastilo i okvir), a
+<code>MODE 4</code> / <code>MODE 8</code> u programu prebacuje samo taj
+prozor na paletu ICE 4 ili ICE 8, ne ceo sto.</p>
+<h2 id="symbos-look">SymbOS Look</h2>
+<p><strong>Zašto</strong> (Vojin, 29. novembar 2026): pokaži SymbOS
+pored ICE Look-a. <strong>SymbOS</strong> koji je napisao Jörn Mika
+(Prodatron) je višezadaćni sistem sa radnom površinom za 8-bitne Z80
+računare, prvo za Amstrad CPC (2006). Doneo je sto u stilu Windows-a 95
+(meni Start, traka zadataka, prozori jedan preko drugog, ikone na stolu)
+na mašine sa 64 do 576 KB memorije i četiri do šesnaest boja. NBPOS od
+njega ne uči samo izgled nego i to koliko je mali i uredan njegov sloj
+radne površine.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Deo teme</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Y1</td>
+<td><strong>Sivi ispupčeni prozori</strong></td>
+<td>Svetlosivi prozori sa svetlom ivicom od jednog piksela gore i levo i
+tamnom dole i desno, pa okviri i dugmad izgledaju ispupčeno; pritisnuto
+dugme izgleda udubljeno</td>
+<td>SymbOS prozori (2006), po Windows-u 95 (1995)</td>
+</tr>
+<tr class="even">
+<td>Y2</td>
+<td><strong>Plava naslovna traka</strong></td>
+<td>Tamnoplava naslovna traka sa belim tekstom za prozor u kom radiš,
+siva za ostale; kućice za smanjenje, uvećanje i zatvaranje desno</td>
+<td>SymbOS (2006); Windows 95 (1995)</td>
+</tr>
+<tr class="odd">
+<td>Y3</td>
+<td><strong>Dugme Start i traka zadataka</strong></td>
+<td>Traka može da dobije klasičan oblik: dugme Start sa Dijanom levo, po
+jedno dugme za svaki otvoren prozor, sat i fioka desno. Dugme Start
+otvara Neo meni; ništa novo, samo je Traka ovako nacrtana</td>
+<td>SymbOS traka zadataka i meni Start (2006); Windows 95 (1995)</td>
+</tr>
+<tr class="even">
+<td>Y4</td>
+<td><strong>Kompaktne, oštre ikone</strong></td>
+<td>Male ikone (24 piksela na 1x) nacrtane po pikselskoj mreži sa malo
+boja, natpisi ispod njih; ceo sto staje na mali ekran</td>
+<td>SymbOS ikone na stolu, 4 do 16 boja (2006)</td>
+</tr>
+<tr class="odd">
+<td>Y5</td>
+<td><strong>Palete od četiri i šesnaest boja</strong></td>
+<td><em>SymbOS 4</em>: crna, bela, siva i plava za okvir, kao na CPC
+ekranu od 4 boje; <em>SymbOS 16</em> sa više boja za ikone; crtež
+prozora ostaje čitljiv u obe</td>
+<td>SymbOS na Amstrad CPC režimu 1 (4 boje) i MSX2 (16 boja) (detalje
+treba proveriti)</td>
+</tr>
+<tr class="even">
+<td>Y6</td>
+<td><strong>Običan sitan font</strong></td>
+<td>Mali, ujednačen bitmap font bez serifa za naslove i menije, sa
+srpskom latinicom i ćirilicom</td>
+<td>Sistemski font SymbOS-a (2006)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ideje-iz-symbos-a-osim-izgleda">Ideje iz SymbOS-a osim
+izgleda</h2>
+<p>Ovo ulazi u programe i delove koje NBPOS već ima; bez novog
+programa.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Gde</th>
+<th>Šta dobija</th>
+<th>Inspirisano sa (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td><strong>Pločice (vidžeti) kao zasebni zadaci</strong></td>
+<td>Svaka pločica na stolu (Sat, Merač, Kalkulator, Vreme) je mali
+zaseban zadatak, u svom sandboksu, koji sa stolom razgovara samo
+porukama („nacrtaj ovo”, „korisnik je kliknuo ovde”). Pločica koja se
+zaglavi ili padne pokreće se ponovo sama; sto je nikad ne čeka. Domar
+prikazuje pločice kao zadatke</td>
+<td>SymbOS: programi i upravnik radne površine su odvojeni procesi koji
+razgovaraju porukama (Prodatron, 2006, detalje treba proveriti); i Exec
+poruke u AmigaOS-u (1985)</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><strong>Prozor opisan kao podaci</strong></td>
+<td>Neo Kit program može stolu da preda opis svog prozora (kontrole,
+njihova mesta, tekstove) umesto da crta svaki piksel; sto ga crta u
+trenutnoj temi i vraća događaje kao poruke. Mali programi, prozori Neo
+BASIC-a i pločice ostaju sićušni, a svaka tema (ICE Look, SymbOS Look,
+Prvi Sto) važi za njih besplatno</td>
+<td>SymbOS zapisi prozora i kontrola koje crta upravnik radne površine
+(2006, detalje treba proveriti); MUI (Amiga, 1993)</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td><strong>Jedan interfejs za crtanje na bilo kom ekranu</strong></td>
+<td>neo-gfx zadržava jedan mali interfejs za crtanje (pravougaonici,
+linije, tekst, slike) koji ne zavisi od grafičkog hardvera: isti sto na
+VGA, GOP, ramfb na ARM-u i GPU kompozitoru. Lite sto već tako radi na
+x86_64 i AArch64; sada je pravilo zapisano</td>
+<td>SymbOS: isti sto na Amstrad CPC-u, MSX-u, PCW-u i Enterprise-u kroz
+jedan sloj za ekran (detalje treba proveriti)</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td><strong>Malo je prednost</strong></td>
+<td>Budžet memorije i brzine za sam sto: osnovni sto sa Dijanom, Trakom
+i tri pločice mora da se pokrene i ostane gladak na Raspberry Pi 5 sa 2
+GB; Domar pokazuje koliko troši sam sto</td>
+<td>SymbOS koji pokreće ceo višezadaćni sto u 128 KB (Amstrad CPC 6128,
+2006)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-i-video">Demo i video</h2>
+<p><strong>Demo sada:</strong> <a
+href="../../docs/html/sr/demo/neo-teme.html">neo-teme.html</a> pokazuje oba izgleda
+jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE
+8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start,
+trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je
+u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video
+se pravi kad se kodira korak 267.</p>
+<p>Takođe planirano zajedno sa demoom za Neo BASIC (<a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>): strana demoa je nacrtana u
+ICE Look-u i ima prekidač između ICE 4, ICE 8 i ICE visokih boja. Pravi
+se kad se kodira korak 267.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>267</td>
+<td>ICE Look i SymbOS Look. ICE: četiri ključa boja u fajlu teme, tri
+palete sa proverom kontrasta, rasteri, četvrtasti prozori i gedžeti i
+slobodne stavke u QL stilu u neo-gfx i Neo Kit-u, raspored ICE stola,
+font Neo QL, pokazivač i zvuci, izborni QL tasteri. SymbOS: ispupčeni
+sivi okviri, klasičan oblik Trake sa Start, kompaktne ikone, dve palete,
+sitan font. Treba mu koraci 222 do 224 (klase gedžeta u Neo Kit-u i fajl
+teme)</td>
+</tr>
+<tr class="even">
+<td>269</td>
+<td>Pločice kao zasebni zadaci sa porukama (S1), prozori opisani kao
+podaci (S2), zapisan interfejs za crtanje (S3), budžet memorije stola u
+Domaru (S4)</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>2,5 čovek-meseca</strong>: ICE Look 0,5 i SymbOS Look 0,5
+povrh fajla teme (fontovi su najveći deo), i 1,5 za korak 269.</p>
+<p>Vidi i <a href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>, <a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, <a
+href="CLASSIC-MAC.sr.html">CLASSIC-MAC.sr.md</a>, <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>.</p>
+</body>
+</html>

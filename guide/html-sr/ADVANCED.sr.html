@@ -301,7 +301,138 @@ href="PLAN9.sr.html">PLAN9.sr.md</a>.</p>
 <p><strong>Jedinstvena funkcija 21</strong> (<a
 href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>): pokretanje
 sistema koje možeš da pročitaš, izmeniš i vratiš.</p>
+<h2 id="iz-os-9-dodato-29-novembra-2026">Iz OS-9 (dodato 29. novembra
+2026)</h2>
+<p><strong>OS-9</strong> firme Microware (sa Motorolom, za 6809, 1979;
+OS-9/68000 od 1983) je mali višezadaćni sistem za rad u realnom vremenu
+sa naredbama nalik Unix-u. Radio je na Tandy Color Computer-u (OS-9
+Level II, 1986), u fabrikama i u Philips CD-i plejerima (1991), a živi i
+dalje u otvorenom NitrOS-9. Njegove najbolje ideje tiču se
+<strong>modula</strong> i <strong>procesa</strong>, i uklapaju se u
+NBPOS bez novog programa. Zasluge navodimo što poštenije možemo; gde
+detalj još treba proveriti, red to i kaže.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Gde u NBPOS-u</th>
+<th>Šta dobija</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X12</td>
+<td><strong>Moduli provereni pre upotrebe: provera
+drajvera</strong></td>
+<td>Svaki drajver, biblioteka i deo programa je modul sa zaglavljem
+(ime, vrsta, verzija, veličina) i kontrolnim zbirom, a u Neo-u i
+potpisom. Ništa se ne učitava dok provera ne prođe; oštećen ili izmenjen
+modul se odbija uz poruku rečima. Provera hardvera u Instaleru (<a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>) koristi zaglavlja da kaže
+koji drajver odgovara kom uređaju pre nego što se išta instalira</td>
+<td>OS-9 memorijski moduli sa zaglavljem i CRC-om, koje kernel proverava
+pre upotrebe (Microware, 1979)</td>
+<td>potpisani moduli Linux kernela (2012), potpisivanje drajvera u
+Windows-u</td>
+</tr>
+<tr class="even">
+<td>X13</td>
+<td><strong>Jedna kopija, mnogo korisnika: deljeni moduli</strong></td>
+<td>Modul koji koristi više programa (Datatype, klasa Neo Kit-a, paket
+proširenja za Neo BASIC) je u memoriji jednom; svaki program se
+<em>poveže</em> sa njim, a oslobađa se kad se poslednji <em>odveže</em>.
+Domar dobija karticu <strong>Moduli</strong>: ime, verzija, koliko
+programa ga koristi, memorija. Neo DOS dobija <code>MDIR</code></td>
+<td>OS-9 deljeni moduli sa brojačem veza, <code>link</code>,
+<code>unlink</code>, <code>mdir</code> (Microware, 1979)</td>
+<td>deljene biblioteke (<code>.so</code>, <code>.dll</code>); AmigaOS
+biblioteke sa brojačem otvaranja (1985)</td>
+</tr>
+<tr class="odd">
+<td>X14</td>
+<td><strong>Imenovani deljeni podaci između pločica i
+programa</strong></td>
+<td>Pored poruka (SymbOS ideja S1 u <a
+href="THEMES.sr.html">THEMES.sr.md</a>), dva zadatka mogu da dele
+<strong>imenovani modul podataka</strong>: <code>VREME.PODACI</code>
+piše pločica Vreme, a čitaju pločica Sat i Traka, bez kopiranja. Brava
+odlučuje ko sme da čita ili piše; mala obaveštenja i dalje idu porukama,
+veliki podaci u imenovanom modulu</td>
+<td>OS-9 moduli podataka koji se nalaze po imenu (Microware, 1979,
+detalje treba proveriti)</td>
+<td>POSIX imenovana deljena memorija (<code>shm_open</code>, 1993), BeOS
+oblasti (1995)</td>
+</tr>
+<tr class="even">
+<td>X15</td>
+<td><strong>Zadaci u grupama</strong></td>
+<td>Domar i Neo DOS <code>TASKS</code> prikazuju zadatke u tri grupe,
+<strong>Sistem</strong>, <strong>Tvoji</strong> i <strong>U
+pozadini</strong>, sa vlasnikom, grupom i prioritetom iz opisa svakog
+zadatka; odmah vidiš šta je tvoje da zaustaviš, a šta pripada sistemu.
+Neo DOS <code>PROCS</code> je drugo ime za <code>TASKS</code>, za navike
+sa OS-9 i Unix-a</td>
+<td>OS-9 opisi procesa sa vlasnikom (grupa.korisnik) i prioritetom, i
+naredba <code>procs</code> (Microware, 1979)</td>
+<td>Unix grupe procesa i <code>ps</code> (1970-te), grupe u Windows Task
+Manager-u (Windows 10, 2015)</td>
+</tr>
+<tr class="odd">
+<td>X16</td>
+<td><strong>Pošteni redovi za zadatke koji čekaju</strong></td>
+<td>Zadatak koji dugo čeka na red polako dobija prioritet dok ne dođe na
+red, pa posao u pozadini nikad ne gladuje; zvuk u Gramofonovoj
+Produkciji zadržava prioritet realnog vremena koji niko drugi ne sme da
+uzme</td>
+<td>Starenje prioriteta u OS-9 raspoređivaču (Microware, detalje treba
+proveriti)</td>
+<td>pravednost Linux CFS-a (2007); zvučne niti realnog vremena u
+Haiku-u</td>
+</tr>
+</tbody>
+</table>
+<h3 id="koraci-kodiranja-za-ideje-iz-os-9">Koraci kodiranja za ideje iz
+OS-9</h3>
+<p>Posle koraka 269 (<a href="THEMES.sr.html">THEMES.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>270</td>
+<td>Zaglavlje modula, kontrolni zbir i potpis za drajvere, biblioteke i
+delove programa; poruka o odbijanju; provera hardvera u Instaleru čita
+zaglavlja (X12)</td>
+</tr>
+<tr class="even">
+<td>271</td>
+<td>Deljeni moduli sa brojačem veza, kartica <em>Moduli</em> u Domaru,
+Neo DOS <code>MDIR</code> (X13)</td>
+</tr>
+<tr class="odd">
+<td>272</td>
+<td>Imenovani moduli podataka između zadataka sa pravilima Brave; primer
+Vreme, Sat i Traka (X14)</td>
+</tr>
+<tr class="even">
+<td>273</td>
+<td>Grupe zadataka Sistem, Tvoji, U pozadini u Domaru i
+<code>TASKS</code>/<code>PROCS</code>; starenje prioriteta i izuzetak za
+zvuk (X15, X16)</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>6 čovek-meseci</strong>: provera modula i potpisi 2,
+deljeni moduli 1,5, imenovani podaci 1, grupe i starenje 1,5.</p>
 <p>Vidi i <a href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
+href="THEMES.sr.html">THEMES.sr.md</a>, <a
+href="TASKS.sr.html">TASKS.sr.md</a>, <a
 href="PLAN9.sr.html">PLAN9.sr.md</a>, <a
 href="BEOS-HAIKU.sr.html">BEOS-HAIKU.sr.md</a>, <a
 href="MORPHOS.sr.html">MORPHOS.sr.md</a>, <a

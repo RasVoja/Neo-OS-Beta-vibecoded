@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo BASIC: the best of SuperBASIC and its Toolkits, NextBASIC
+and BASIC 65</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="neo-basic-the-best-of-superbasic-and-its-toolkits-nextbasic-and-basic-65">Neo
+BASIC: the best of SuperBASIC and its Toolkits, NextBASIC and BASIC
+65</h1>
+<p><strong>English</strong> · <a href="../html-sr/NEO-BASIC.sr.html">Srpski</a> ·
+Plan, 29 November 2026.</p>
+<p>Neo BASIC is NBPOS's first language: it starts in a window, a child
+can type <code>PRINT "Hello"</code> and press Enter, and a grown-up can
+write a real program in the same window. Its core is SmallBASIC (<a
+href="APP-NAMES.html">APP-NAMES.md</a>). This page plans what it takes
+from the BASICs that users kept improving for decades: Sinclair QL
+<strong>SuperBASIC</strong> with <strong>Toolkit II</strong> and the
+community toolkits, <strong>SMSQ/E SBASIC</strong>, the ZX Spectrum
+Next's <strong>NextBASIC</strong> and the MEGA65's <strong>BASIC
+65</strong>. Everything here is <strong>[lite]</strong>: software only,
+on ordinary x86_64 and ARM computers.</p>
+<p><strong>The rule</strong> (Vojin, 28 November 2026): no new programs.
+Every idea on this page makes Neo BASIC (or a program it already talks
+to) do more. A sprite editor is not a new app: <code>SPRITE EDIT</code>
+opens PhotoCraft's pixel art mode. A freezer is not a new app: it is a
+key in Neo BASIC and in Arcade.</p>
+<p>Credits are given as fairly as we can; where a detail of an original
+still needs checking, the line says so.</p>
+<h2 id="where-the-ideas-come-from">Where the ideas come from</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform, year</th>
+<th>Who</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SuperBASIC</strong></td>
+<td>Sinclair QL, 1984</td>
+<td>Jan Jones, Sinclair Research</td>
+<td>Procedures with parameters, named loops, <code>SELect</code>, string
+slicing, keywords you may shorten. Not a Microsoft BASIC</td>
+</tr>
+<tr class="even">
+<td><strong>Toolkit II</strong></td>
+<td>Sinclair QL, 1986 on (manual up to V2.13)</td>
+<td>Tony Tebby, QJump</td>
+<td>About 115 keywords: files, directories, jobs, formatting, errors,
+editor. Source: the Toolkit II manual (sinclairql.net, DJW library)</td>
+</tr>
+<tr class="odd">
+<td><strong>SMSQ/E SBASIC</strong></td>
+<td>QL compatibles (Atari ST/QL, QXL, QPC, Q40, Q68), 1990s on</td>
+<td>Tony Tebby, later the community (open source)</td>
+<td>Every SBASIC program can be its own job; Toolkit II built in;
+<code>WHEN ERRor</code> working properly (details to be checked)</td>
+</tr>
+<tr class="even">
+<td><strong>Community toolkits</strong></td>
+<td>Sinclair QL, 1980s to today</td>
+<td>DIY Toolkit (Simon Goodwin, QL World), Turbo Toolkit, TinyToolkit,
+Minerva, DJToolkit, the Math Package</td>
+<td>Index of the <em>SBASIC/SuperBASIC Reference Manual Online</em>
+(superbasic-manual.readthedocs.io). Which keyword came from which
+toolkit is to be checked per keyword</td>
+</tr>
+<tr class="odd">
+<td><strong>NextBASIC</strong></td>
+<td>ZX Spectrum Next, 2017 on (manual 1st edition 2020)</td>
+<td>Garry Lancaster</td>
+<td>Grows Sinclair BASIC (Nine Tiles, 1982); not a Microsoft BASIC.
+Verified in the manual: the editor menu, renumber with references,
+32/64/85 columns, the split screen editor, the colour-coded cursor. The
+rest of the list below is to be checked in chapters 3 on</td>
+</tr>
+<tr class="even">
+<td><strong>BASIC 65</strong></td>
+<td>MEGA65, 2020 on</td>
+<td>The MEGA65 team, from Commodore 65 BASIC 10 (1991)</td>
+<td>Grows Commodore BASIC, which came from <strong>Microsoft</strong>
+6502 BASIC (1977). Most structures are already in Commodore 128 BASIC
+7.0 (1985). The MEGA65 Book could not be read from here, so the BASIC 65
+lines are to be checked</td>
+</tr>
+</tbody>
+</table>
+<p>To the question "did they improve Microsoft BASIC?": the MEGA65 did
+(Commodore BASIC is a Microsoft BASIC grown by Commodore); the Spectrum
+Next and the QL did not, they grew Sinclair's own BASICs.</p>
+<h2 id="1-structure-the-language">1. Structure (the language)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B1</td>
+<td><strong><code>DEFine PROCedure name(a, b)</code> ...
+<code>END DEFine</code></strong></td>
+<td>A named procedure with parameters, called by its name like a
+built-in command: <code>draw_house 10, 20</code>.
+<code>DEFine FuNction area(w, h)</code> returns a value with
+<code>RETurn</code>. Short forms <code>DEF PROC</code>,
+<code>DEFPROC ... ENDPROC</code> and <code>PROC name</code> are accepted
+too, so listings from any of the three machines run</td>
+<td>SuperBASIC (Sinclair QL, 1984); NextBASIC
+<code>DEFPROC</code>/<code>ENDPROC</code> (ZX Spectrum Next, details to
+be checked); BBC BASIC <code>DEF PROC</code> (Acorn, 1981)</td>
+<td>QBasic <code>SUB</code> (1991)</td>
+</tr>
+<tr class="even">
+<td>B2</td>
+<td><strong><code>LOCal</code></strong></td>
+<td>Variables and arrays that live only inside a procedure</td>
+<td>SuperBASIC <code>LOCal</code> (1984); NextBASIC <code>LOCAL</code>
+(to be checked)</td>
+<td>BBC BASIC <code>LOCAL</code></td>
+</tr>
+<tr class="odd">
+<td>B3</td>
+<td><strong>Parameters by reference and by value</strong></td>
+<td>A parameter that is a variable is changed by the procedure;
+<code>(x)</code> in brackets passes only its value. <code>PARTYP</code>,
+<code>PARUSE</code>, <code>PARNAM$</code>, <code>PARSTR$</code> tell the
+procedure what it was given (number, string, array, name)</td>
+<td>SuperBASIC (1984); Toolkit II <code>PARTYP</code>,
+<code>PARUSE</code>, <code>PARNAM$</code>, <code>PARSTR$</code> (QJump,
+1986 on)</td>
+<td>Pascal <code>var</code> parameters</td>
+</tr>
+<tr class="even">
+<td>B4</td>
+<td><strong>Named loops: <code>REPeat name</code> ...
+<code>END REPeat name</code>, <code>EXIT name</code>,
+<code>NEXT name</code></strong></td>
+<td>A loop has a name, so <code>EXIT outer</code> leaves the right loop
+and <code>NEXT outer</code> starts its next turn, even from deep inside.
+<code>FOR</code> loops may have a code block after <code>NEXT</code>
+that runs only when the loop ends normally (the SuperBASIC
+epilogue)</td>
+<td>SuperBASIC <code>REPeat</code>/<code>EXIT</code>/<code>NEXT</code>
+and loop epilogues (1984)</td>
+<td>Ada and Rust loop labels</td>
+</tr>
+<tr class="odd">
+<td>B5</td>
+<td><strong><code>DO</code> ... <code>LOOP WHILE</code> /
+<code>LOOP UNTIL</code>, <code>REPEAT</code> ... <code>UNTIL</code>,
+<code>WHILE</code> ... <code>WEND</code>,
+<code>EXIT</code></strong></td>
+<td>The loops people know from other BASICs, as synonyms of B4, so a
+listing from a Commodore or a Spectrum Next runs as it is</td>
+<td>Commodore BASIC 7.0
+<code>DO</code>/<code>LOOP</code>/<code>EXIT</code> (C128, 1985), kept
+in BASIC 65 (MEGA65, 2020, to be checked); NextBASIC
+<code>REPEAT</code>/<code>WHILE</code>/<code>REPEAT UNTIL</code> (to be
+checked)</td>
+<td>QBasic <code>DO</code>/<code>LOOP</code> (1991)</td>
+</tr>
+<tr class="even">
+<td>B6</td>
+<td><strong><code>FOR</code> with a list and ranges</strong></td>
+<td><code>FOR i = 1 TO 5, 10, 20 TO 30 STEP 2</code>: one loop over
+several ranges and single values</td>
+<td>SuperBASIC <code>FOR</code> with ranges (1984)</td>
+<td>Python <code>for x in [...]</code></td>
+</tr>
+<tr class="odd">
+<td>B7</td>
+<td><strong><code>SELect ON x</code> ... <code>= 1 TO 9</code> ...
+<code>= REMAINDER</code> ... <code>END SELect</code></strong></td>
+<td>Choose by value or by range, with <code>REMAINDER</code> for
+"anything else"; also on strings</td>
+<td>SuperBASIC <code>SELect ON</code> (1984)</td>
+<td>QBasic <code>SELECT CASE</code> (1991)</td>
+</tr>
+<tr class="even">
+<td>B8</td>
+<td><strong><code>IF</code> ... <code>ELSE</code> ...
+<code>END IF</code> on many lines; <code>BEGIN</code> ...
+<code>BEND</code> blocks</strong></td>
+<td>Long <code>IF</code> blocks; <code>BEGIN</code>/<code>BEND</code>
+keeps a group of lines together after a one-line
+<code>IF ... THEN</code></td>
+<td>SuperBASIC <code>END IF</code> (1984); Commodore BASIC 7.0
+<code>BEGIN</code>/<code>BEND</code> (1985), in BASIC 65 (to be
+checked)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B9</td>
+<td><strong>Slicing with <code>TO</code></strong></td>
+<td><code>name$(1 TO 3)</code>, <code>name$(5 TO)</code>,
+<code>a(2 TO 4)</code>: part of a string or of an array, also on the
+left of <code>=</code>. <code>LEFT$</code>, <code>MID$</code>,
+<code>RIGHT$</code> stay for old listings</td>
+<td>SuperBASIC string and array slicing (1984), after Sinclair
+ZX81/Spectrum BASIC (1981, 1982)</td>
+<td>Python slices</td>
+</tr>
+<tr class="even">
+<td>B10</td>
+<td><strong>Keywords you may shorten, shown in capitals</strong></td>
+<td><code>DEFine PROCedure</code> may be typed <code>def proc</code>;
+the listing always shows the long word with the short part in capitals,
+so a child sees which letters are enough. The same in Serbian keywords
+(<code>DEFiniši PROCeduru</code>), from the language pack</td>
+<td>SuperBASIC keyword display (1984)</td>
+<td>AmigaDOS templates; Vim abbreviations</td>
+</tr>
+<tr class="odd">
+<td>B11</td>
+<td><strong>Integer variables and fast integer sums</strong></td>
+<td><code>count%</code> is a whole number; <code>%</code> before an
+expression (<code>%a+b*2</code>) asks for integer-only, fast arithmetic.
+Integer <code>FOR</code> loops</td>
+<td>SuperBASIC <code>%</code> integers (1984); NextBASIC integer
+expressions <code>%</code> (verified: 26 integer variables in the Next
+manual); SMSQ/E integer <code>FOR</code> (to be checked)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td><strong>Long names, Unicode names</strong></td>
+<td>Names of any length, in any language: <code>brojač</code>,
+<code>površina_kuće</code></td>
+<td>SuperBASIC long names (1984); SMSQ/E (to be checked)</td>
+<td>Modern languages</td>
+</tr>
+<tr class="odd">
+<td>B13</td>
+<td><strong>Labels instead of line numbers</strong></td>
+<td>Line numbers are optional. <code>GO TO</code>, <code>GO SUB</code>
+and <code>RESTORE</code> take a label (<code>@start</code>) or a number,
+so old listings still run</td>
+<td>NextBASIC line labels (to be checked); SuperBASIC procedures
+replaced most <code>GO SUB</code> (1984)</td>
+<td>BBC BASIC V (Acorn Archimedes, 1987)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-errors">2. Errors</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B14</td>
+<td><strong><code>WHEN ERRor</code> ...
+<code>END WHEN</code></strong></td>
+<td>A block that runs when an error happens anywhere below it; it can
+read the error and then <code>RETRY</code> the line,
+<code>CONTINUE</code> after it, or stop with a message</td>
+<td>SuperBASIC <code>WHEN ERRor</code> (designed in 1984, working from
+Minerva and SMSQ/E; details to be checked)</td>
+<td><code>try</code>/<code>catch</code></td>
+</tr>
+<tr class="even">
+<td>B15</td>
+<td><strong><code>ERNUM</code>, <code>ERLIN</code>, <code>REPORT</code>,
+<code>RETRY</code>, <code>CONTINUE</code></strong></td>
+<td>The error's number and line; <code>REPORT</code> prints it in words
+in the user's language; <code>RETRY</code> and <code>CONTINUE</code>
+take a line or a label</td>
+<td>Toolkit II error handling (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B16</td>
+<td><strong><code>ERR_NF</code>, <code>ERR_EX</code>,
+<code>ERR_DF</code> ...</strong></td>
+<td>Yes/no functions for each kind of error ("not found", "already
+exists", "drive full"), so code reads like words:
+<code>IF ERR_NF THEN PRINT "No such file"</code></td>
+<td>Toolkit II <code>ERR_xx</code> functions (QJump, 1986 on;
+<code>ERR_DF</code> verified, the others to be checked)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B17</td>
+<td><strong><code>TRAP @label</code> / <code>RESUME</code>,
+<code>ON ERROR GO TO</code></strong></td>
+<td>The Commodore and Microsoft way, for old listings: jump to a label
+on error, then <code>RESUME</code> or <code>RESUME NEXT</code></td>
+<td>Commodore BASIC 7.0 <code>TRAP</code>/<code>RESUME</code> (1985), in
+BASIC 65 (to be checked); Microsoft BASIC <code>ON ERROR GOTO</code>
+(1980s); NextBASIC <code>ON ERROR</code> (to be checked)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B18</td>
+<td><strong><code>HELP</code> after an error</strong></td>
+<td>After an error, <code>HELP</code> shows the line with the wrong part
+marked, says what went wrong in plain words and offers Dijana's tip</td>
+<td>Commodore BASIC 7.0 <code>HELP</code> (1985), in BASIC 65 (to be
+checked); NextBASIC red error marker in the cursor (verified)</td>
+<td>Elm and Rust compiler messages</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-files-and-channels">3. Files and channels</h2>
+<p>Neo BASIC talks to files through numbered <strong>channels</strong>,
+as SuperBASIC did. Paths are Neo DOS paths with logical names
+(<code>WORK:Letters/</code>), so Neo BASIC and Neo DOS see the same
+disks (<a href="NEO-DOS.html">NEO-DOS.md</a>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B19</td>
+<td><strong><code>OPEN_IN</code>, <code>OPEN_NEW</code>,
+<code>OPEN_OVER</code>, <code>OPEN_DIR</code>, <code>OPEN</code>,
+<code>CLOSE</code></strong></td>
+<td>Open a file to read, a new file (error if it exists), a file to
+overwrite, a folder to list, or read and write; <code>CLOSE</code> with
+no channel closes them all</td>
+<td>SuperBASIC <code>OPEN</code> (1984); Toolkit II
+<code>OPEN_IN</code>, <code>OPEN_NEW</code>, <code>OPEN_OVER</code>,
+<code>OPEN_DIR</code> (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B20</td>
+<td><strong><code>FOPEN</code>, <code>FOP_IN</code>,
+<code>FOP_NEW</code>, <code>FOP_OVER</code>,
+<code>FOP_DIR</code></strong></td>
+<td>The same opens as functions: they return a channel, or a negative
+error code instead of stopping the program. <code>FTEST</code> checks a
+file without opening it</td>
+<td>Toolkit II (QJump, 1986 on)</td>
+<td>C <code>fopen</code> returning NULL</td>
+</tr>
+<tr class="odd">
+<td>B21</td>
+<td><strong><code>FLEN</code>, <code>FTYP</code>, <code>FDAT</code>,
+<code>FXTRA</code>, <code>FNAME$</code>, <code>FUPDT</code>,
+<code>FBKDT</code></strong></td>
+<td>Facts about a file: length, type, extra data, name, last change,
+last backup. In Neo they also read Datatypes (what the file is)</td>
+<td>Toolkit II file information (QJump, 1986 on); <code>FBKDT</code>
+from later toolkits (to be checked)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B22</td>
+<td><strong><code>BGET</code>, <code>BPUT</code>, <code>GET</code>,
+<code>PUT</code>, <code>FPOS</code>, <code>TRUNCATE</code>,
+<code>FLUSH</code></strong></td>
+<td>Direct access: read or write bytes or values at a position, ask the
+position, cut the file, write the buffers now</td>
+<td>Toolkit II direct access (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B23</td>
+<td><strong><code>DATA_USE</code>, <code>PROG_USE</code>,
+<code>DEST_USE</code>, <code>DLIST</code>, <code>DDOWN</code>,
+<code>DUP</code>, <code>DNEXT</code></strong></td>
+<td>Default folders for data, programs and copies, and moving up and
+down the tree. In Neo they are a thin face of Neo DOS <code>CD</code>
+and <code>ASSIGN</code></td>
+<td>Toolkit II directory defaults (QJump, 1986 on)</td>
+<td>Neo DOS <code>ASSIGN</code> (<a href="NEO-DOS.html">NEO-DOS.md</a>,
+D1)</td>
+</tr>
+<tr class="even">
+<td>B24</td>
+<td><strong><code>WDIR</code>, <code>WSTAT</code>, <code>WCOPY</code>,
+<code>WDEL</code>, <code>WREN</code></strong></td>
+<td>Wildcard file care that asks for each file: "Copy Letter1.txt? Yes,
+No, All, Quit". Patterns are Neo DOS <code>#?</code> patterns</td>
+<td>Toolkit II wildcard commands (QJump, 1986 on)</td>
+<td>Neo DOS <code>#?</code> (<a href="NEO-DOS.html">NEO-DOS.md</a>,
+D3)</td>
+</tr>
+<tr class="odd">
+<td>B25</td>
+<td><strong><code>COPY</code>, <code>COPY_O</code>, <code>COPY_N</code>,
+<code>COPY_H</code>, <code>DELETE</code>, <code>RENAME</code>,
+<code>SPL</code>, <code>SPLF</code></strong></td>
+<td>Copy (ask, overwrite, without header, with header), delete, rename,
+print in the background</td>
+<td>Toolkit II (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B26</td>
+<td><strong><code>CHANNELS</code></strong></td>
+<td>Lists every open channel: number, what it points to, position</td>
+<td><code>CHANNELS</code> from a QL toolkit (index of the SuperBASIC
+manual; which toolkit is to be checked)</td>
+<td><code>lsof</code></td>
+</tr>
+<tr class="odd">
+<td>B27</td>
+<td><strong><code>FSERVE</code>, <code>NFS_USE</code></strong></td>
+<td>Share this computer's files with another NBPOS computer, and give a
+network disk a short name. In Neo this goes through the Neo network disk
+and Lock</td>
+<td>Toolkit II network file server (QJump, 1986 on)</td>
+<td>Neo network disk (<a href="ADVANCED.html">ADVANCED.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-text-numbers-and-formatting">4. Text, numbers and
+formatting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B28</td>
+<td><strong><code>PRINT_USING</code></strong></td>
+<td>Fixed-format output:
+<code>PRINT_USING "Total: ####.## din", sum</code></td>
+<td>Toolkit II <code>PRINT_USING</code> (QJump, 1986 on)</td>
+<td>Microsoft BASIC <code>PRINT USING</code> (1970s)</td>
+</tr>
+<tr class="even">
+<td>B29</td>
+<td><strong><code>FDEC$</code>, <code>IDEC$</code>, <code>CDEC$</code>,
+<code>FEXP$</code></strong></td>
+<td>A number as text with a fixed number of decimals, scaled, with
+thousands separators (by the user's language: <code>1.234,50</code> in
+Serbian), or in exponent form</td>
+<td>Toolkit II format functions (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B30</td>
+<td><strong><code>HEX$</code>, <code>BIN$</code>, <code>HEX</code>,
+<code>BIN</code></strong></td>
+<td>Numbers to hexadecimal or binary text and back</td>
+<td>Toolkit II (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B31</td>
+<td><strong><code>INSTR</code></strong></td>
+<td>Finds text in text: <code>IF "ana" INSTR name$ THEN ...</code>
+(SuperBASIC writes it as an operator), and
+<code>INSTR(text$, part$)</code> as a function for other listings.
+<code>INSTR_CASE</code> ignores capital letters</td>
+<td>SuperBASIC <code>INSTR</code> operator (1984);
+<code>INSTR_CASE</code> from a toolkit (to be checked)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B32</td>
+<td><strong><code>FILL$</code></strong></td>
+<td><code>FILL$("-", 40)</code>: a string of one piece repeated</td>
+<td>SuperBASIC <code>FILL$</code> (1984)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B33</td>
+<td><strong><code>UPPER$</code>, <code>LOWER$</code>,
+<code>TRIM$</code>, <code>PAD$</code></strong></td>
+<td>Capitals and small letters (correct for Serbian Latin and Cyrillic,
+including <code>Lj</code> and <code>Dž</code>), trim spaces, pad to a
+width. <code>LOWER$</code> and <code>UPPER$</code> follow toolkit names
+(to be checked); <code>PAD$</code> and <code>TRIM$</code> are Neo's
+own</td>
+<td>QL toolkits <code>LOWER$</code>, <code>UPPER$</code> (index of the
+SuperBASIC manual, to be checked)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B34</td>
+<td><strong><code>DATE$</code>, <code>DAY$</code>, <code>CLOCK</code>,
+<code>ALARM</code></strong></td>
+<td>Date and day in words in the user's language; <code>CLOCK</code>
+puts a small clock in a window; <code>ALARM 7,30</code> rings at
+7:30</td>
+<td>SuperBASIC <code>DATE$</code>, <code>DAY$</code> (1984); Toolkit II
+<code>CLOCK</code>, <code>ALARM</code> (QJump, 1986 on)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-programs-as-tasks">5. Programs as tasks</h2>
+<p>A running Neo BASIC program is a <strong>task</strong> like any
+other, seen in Caretaker and in Neo DOS <code>TASKS</code> (<a
+href="TASKS.html">TASKS.md</a>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B35</td>
+<td><strong>Every program its own task</strong></td>
+<td>Two Neo BASIC programs run at once, each in its own window and its
+own interpreter; one crashing does not stop the other</td>
+<td>SMSQ/E SBASIC: each SBASIC program a job of its own (1990s, details
+to be checked)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B36</td>
+<td><strong><code>EX</code>, <code>EW</code>,
+<code>ET</code></strong></td>
+<td>Start another program and go on (<code>EX</code>), start it and wait
+(<code>EW</code>), or start it paused for the debugger
+(<code>ET</code>); with channels as its input and output</td>
+<td>Toolkit II <code>EX</code>, <code>EW</code>, <code>ET</code> (QJump,
+1986 on)</td>
+<td>Unix <code>&amp;</code>, <code>wait</code></td>
+</tr>
+<tr class="odd">
+<td>B37</td>
+<td><strong><code>JOBS</code>, <code>RJOB</code>, <code>SPJOB</code>,
+<code>AJOB</code>; <code>JOB$</code>, <code>PJOB</code>,
+<code>OJOB</code>, <code>NXJOB</code></strong></td>
+<td>List tasks, remove one, set its priority, wake it; and functions for
+a task's name, priority, owner and the next in the tree. The same rules
+as Caretaker: you can only touch your own tasks</td>
+<td>Toolkit II job control (QJump, 1986 on)</td>
+<td>Caretaker, Neo DOS <code>CHANGETASKPRI</code> (<a
+href="NEO-DOS.html">NEO-DOS.md</a>)</td>
+</tr>
+<tr class="even">
+<td>B38</td>
+<td><strong><code>EXTRAS</code>, <code>TK2_EXT</code></strong></td>
+<td><code>EXTRAS</code> lists every command and function Neo BASIC
+knows, with its extension pack; <code>TK2_EXT</code> brings back the
+Toolkit II meaning of a word that another pack changed</td>
+<td>Toolkit II <code>EXTRAS</code>, <code>TK2_EXT</code> (QJump, 1986
+on)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B39</td>
+<td><strong>Extension packs</strong></td>
+<td>New commands come in packs from Treasury (a graphics pack, a sound
+pack, a QL compatibility pack), signed and in a sandbox, never raw
+machine code. This is where <code>LRESPR</code> of the QL ends up, in a
+safe form</td>
+<td>Toolkit II <code>LRESPR</code> and the QL's many toolkits (1980s
+on)</td>
+<td>Python packages</td>
+</tr>
+<tr class="even">
+<td>B40</td>
+<td><strong><code>FREE_MEM</code>; <code>BUFFER</code></strong></td>
+<td>How much memory the program may still use; <code>BUFFER</code> is a
+safe block of bytes for <code>BGET</code>/<code>BPUT</code>. No
+<code>PEEK</code>/<code>POKE</code> into the system: the Toolkit II
+<code>ALCHP</code>/<code>RECHP</code> ideas become
+<code>BUFFER</code></td>
+<td>Toolkit II <code>FREE_MEM</code>, <code>ALCHP</code>,
+<code>RECHP</code> (QJump, 1986 on)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-matrices">6. Matrices</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B41</td>
+<td><strong><code>MATADD</code>, <code>MATSUB</code>,
+<code>MATMULT</code>, <code>MATTRN</code>, <code>MATINV</code>,
+<code>MATIDN</code>, <code>MATSUM</code>, <code>MATMAX</code>,
+<code>MATMIN</code>, <code>MATMEAN</code>, <code>MATSEQ</code>,
+<code>MATRND</code></strong></td>
+<td>Whole-array arithmetic: add, subtract, multiply, transpose, invert,
+identity, sum, largest, smallest, mean, a sequence, random fill. Good
+for school maths (Neo School) and for games</td>
+<td>The QL Math Package (keyword names from the SuperBASIC manual's
+index, which also lists <code>MATPROD</code>, <code>MATPLOT</code>,
+<code>MATREAD</code>, <code>MATINPUT</code>, <code>MATEQU</code>,
+<code>MATCOUNT</code>, <code>MATDEV</code>; the package's author and
+year are to be checked)</td>
+<td>Dartmouth BASIC <code>MAT</code> (1964), NumPy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-pictures-and-sound-for-children-first">7. Pictures and sound
+(for children first)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B42</td>
+<td><strong><code>SPRITE</code>, <code>MOVSPR</code>,
+<code>SPRITE EDIT</code></strong></td>
+<td>Show a small picture that moves by itself
+(<code>MOVSPR 1, 90#2</code>: direction 90, speed 2) and tells you when
+it touches another. <code>SPRITE EDIT 1</code> opens
+<strong>PhotoCraft's pixel art mode</strong> (<a
+href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>, E3) on that sprite, no
+separate editor</td>
+<td>Commodore BASIC 7.0 <code>SPRITE</code>, <code>MOVSPR</code>,
+<code>SPRDEF</code> sprite editor (C128, 1985), in BASIC 65 (to be
+checked); NextBASIC <code>SPRITE</code> (to be checked)</td>
+<td>Scratch (2007)</td>
+</tr>
+<tr class="even">
+<td>B43</td>
+<td><strong><code>LAYER</code>, <code>TILE</code>,
+<code>PALETTE</code></strong></td>
+<td>Draw on layers (background, tiles, sprites, text), make a level from
+tiles, change colours of a palette for colour cycling</td>
+<td>NextBASIC <code>LAYER</code>, <code>TILE</code>,
+<code>PALETTE</code> (ZX Spectrum Next, to be checked)</td>
+<td>PICO-8 (2015)</td>
+</tr>
+<tr class="odd">
+<td>B44</td>
+<td><strong><code>PAPER</code>, <code>INK</code>, <code>STRIP</code>,
+<code>BORDER</code>, <code>WINDOW</code>, <code>CSIZE</code>,
+<code>CURSEN</code>, <code>CURDIS</code>, <code>CHAR_USE</code>,
+<code>CHAR_INC</code></strong></td>
+<td>QL screen words: paper (background), ink (text), strip (behind one
+line), border of the window; window size; character size; cursor on and
+off; another font and character spacing. Colours can be the QL eight or
+any colour. In the <strong>ICE Look</strong> theme (<a
+href="THEMES.html">THEMES.md</a>) the output window looks like a QL
+window</td>
+<td>SuperBASIC <code>PAPER</code>, <code>INK</code>, <code>STRIP</code>,
+<code>BORDER</code>, <code>WINDOW</code>, <code>CSIZE</code> (1984);
+Toolkit II <code>CURSEN</code>, <code>CURDIS</code>,
+<code>CHAR_USE</code>, <code>CHAR_INC</code> (QJump, 1986 on)</td>
+<td>Spectrum <code>PAPER</code>, <code>INK</code>, <code>BORDER</code>
+(1982)</td>
+</tr>
+<tr class="even">
+<td>B45</td>
+<td><strong><code>LINE</code>, <code>CIRCLE</code>,
+<code>ELLIPSE</code>, <code>ARC</code>, <code>FILL</code>,
+<code>BOX</code>, <code>PAINT</code>, <code>SCALE</code>,
+<code>TURN</code>, <code>MOVE</code>, <code>PENUP</code>,
+<code>PENDOWN</code></strong></td>
+<td>Drawing with your own scale, and turtle graphics (<code>TURN</code>,
+<code>MOVE</code>) for the youngest</td>
+<td>SuperBASIC graphics and turtle commands (1984); Commodore BASIC 7.0
+<code>BOX</code>, <code>PAINT</code> (1985)</td>
+<td>Logo (1967)</td>
+</tr>
+<tr class="odd">
+<td>B46</td>
+<td><strong><code>PLAY</code>, <code>SOUND</code>,
+<code>ENVELOPE</code>, <code>TEMPO</code>, <code>VOL</code>,
+<code>FILTER</code></strong></td>
+<td>Play a tune written as notes (<code>PLAY "O4 C D E F G"</code>),
+make a sound, shape it; it uses <strong>Gramophone's</strong> Production
+synthesizer (<a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>, E4), not a
+sound engine of its own</td>
+<td>Commodore BASIC 7.0 <code>PLAY</code>, <code>ENVELOPE</code>,
+<code>TEMPO</code>, <code>VOL</code>, <code>FILTER</code> (1985), in
+BASIC 65 (to be checked); SuperBASIC <code>BEEP</code> (1984); NextBASIC
+<code>PLAY</code> on AY chips (to be checked)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-the-editor">8. The editor</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B47</td>
+<td><strong><code>ED</code>: a full-screen editor in a
+window</strong></td>
+<td>Move around the program with the arrows, change any line, the
+listing scrolls; a line changes when you leave it</td>
+<td>Toolkit II <code>ED</code> (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B48</td>
+<td><strong>Split editor and column widths</strong></td>
+<td>The program in the lower half, the output in the upper half
+undisturbed; 40, 64 or 85 columns with one key</td>
+<td>NextBASIC Edit menu: <em>Screen</em> split and 32/64/85 columns (ZX
+Spectrum Next, verified in the manual)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B49</td>
+<td><strong><code>RENUM</code> that fixes every reference</strong></td>
+<td>Renumber in steps of 10 (or your own) and change every
+<code>GO TO</code>, <code>GO SUB</code>, <code>RESTORE</code>,
+<code>RUN</code> and <code>LIST</code> that pointed at the old
+numbers</td>
+<td>NextBASIC renumber (verified in the manual); Commodore BASIC 7.0
+<code>RENUMBER</code> (1985); SuperBASIC <code>RENUM</code> (1984)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B50</td>
+<td><strong><code>AUTO</code>, <code>FIND</code>, <code>CHANGE</code>,
+<code>DELETE</code> lines</strong></td>
+<td>Automatic line numbers while typing; find a word in the program;
+change it everywhere (it shows each one first); delete a range of
+lines</td>
+<td>Commodore BASIC 7.0 <code>AUTO</code>, <code>DELETE</code> (1985);
+BASIC 65 <code>FIND</code>, <code>CHANGE</code> (MEGA65, to be
+checked)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>B51</td>
+<td><strong>A cursor that shows the mode</strong></td>
+<td>The cursor's colour shows the mode (typing, keyword, command line)
+and turns red on the spot of an error</td>
+<td>NextBASIC colour-coded cursor and red error marker (verified in the
+manual)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B52</td>
+<td><strong><code>ALTKEY</code>; Alt+Enter</strong></td>
+<td><code>ALTKEY "p", "PRINT "</code> puts a whole word on Alt+P;
+Alt+Enter brings back the last line typed</td>
+<td>Toolkit II <code>ALTKEY</code> and Alt+Enter (QJump, 1986 on)</td>
+<td>Neo DOS <code>!!</code></td>
+</tr>
+<tr class="odd">
+<td>B53</td>
+<td><strong><code>DO file</code>, <code>LOAD</code>, <code>LRUN</code>,
+<code>MERGE</code>, <code>MRUN</code>, <code>SAVE_O</code></strong></td>
+<td>Run commands from a file; load, load and run, merge into the
+program, merge and run, save over an old file</td>
+<td>Toolkit II (QJump, 1986 on)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B54</td>
+<td><strong>The freeze key</strong></td>
+<td>Neo + Pause stops a running program and opens a small panel: every
+variable with its value (change it if you like), the line it stopped on,
+<em>Continue</em>, <em>Step</em>, <em>Save a snapshot</em>. A snapshot
+opens later exactly where it stopped</td>
+<td>MEGA65 Freezer (2020, to be checked); ZX Spectrum Next NMI menu, a
+Multiface replacement (verified in the manual); Multiface (Romantic
+Robot, 1986) and Action Replay (Datel, C64, 1986)</td>
+<td>Debuggers in IDEs</td>
+</tr>
+<tr class="odd">
+<td>B55</td>
+<td><strong>Opens old listings</strong></td>
+<td><code>LOAD</code> reads plain-text listings of SuperBASIC,
+NextBASIC, Commodore BASIC (<code>.bas</code>, <code>.txt</code>) and
+SmallBASIC; what it cannot run, it marks in the listing with a
+reason</td>
+<td>Neo's own; Toolkit II <code>MERGE</code> (1986 on)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>B56</td>
+<td><strong>Neo DOS inside Neo BASIC</strong></td>
+<td>A line starting with a dot is a Neo DOS command:
+<code>.DIR WORK:</code>, <code>.COPY a TO b</code>. Output goes to the
+current window</td>
+<td>NextBASIC dot commands (<code>.keyhelp</code> verified in the
+manual, others to be checked); esxDOS dot commands (2010s)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-other-programs-gain-not-new-programs">What other programs
+gain (not new programs)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Program</th>
+<th>What it gains</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N1</td>
+<td><strong>Arcade: freeze any game</strong></td>
+<td>The freeze key (B54) works in Arcade too: snapshot, swap the disk
+image, change the machine's settings, cheat by changing a value,
+thumbnails of saved snapshots</td>
+<td>MEGA65 Freezer (2020, to be checked); Multiface (1986), Action
+Replay (1986); ZX Spectrum Next NMI menu (verified)</td>
+</tr>
+<tr class="even">
+<td>N2</td>
+<td><strong>Arcade: machine personalities</strong></td>
+<td>Arcade remembers the "personality" of each machine (48K, 128K, +3,
+Timex; C64, C128; QL with Toolkit II or Minerva) and offers them in one
+list</td>
+<td>ZX Spectrum Next personalities chosen by holding Space at start
+(verified in the manual)</td>
+</tr>
+<tr class="odd">
+<td>N3</td>
+<td><strong>Neo School: a BASIC course with Neo BASIC</strong></td>
+<td>Lessons that open Neo BASIC in the split editor (B48), with Dijana's
+tips after errors (B18)</td>
+<td>ZX Spectrum Next manual's chapters written as exercises (verified,
+2020); the QL <em>Beginner's Guide</em> (Sinclair, 1984)</td>
+</tr>
+<tr class="even">
+<td>N4</td>
+<td><strong>Help: the hidden key list</strong></td>
+<td><code>HELP KEYS</code> in Neo BASIC and on the Bar shows every
+shortcut on a picture of the keyboard</td>
+<td>ZX Spectrum Next on-screen keyboard help and <code>.keyhelp</code>
+(verified in the manual)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>Planned: one HTML demo <em>Neo BASIC</em>
+(<code>docs/html/en/demo/neo-basic.html</code> and
+<code>docs/html/sr/demo/neo-bejzik.html</code>) with a short program in
+the split editor, a named loop, <code>WHEN ERRor</code>, a sprite and a
+tune, drawn in the <strong>ICE Look</strong> theme, and a one-minute
+video from it (SR and EN). They will be made when step 258 is coded, so
+they show the real thing.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 257 (<a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>258</td>
+<td>Language: <code>DEFine PROCedure</code>/<code>FuNction</code>,
+<code>LOCal</code>, reference parameters and <code>PAR...</code>
+functions, named loops with <code>EXIT</code>/<code>NEXT</code>,
+<code>FOR</code> ranges, <code>SELect ON</code>, slicing with
+<code>TO</code>, short keywords in capitals, integers and
+<code>%</code>, labels; synonyms from NextBASIC and BASIC 65 (B1 to
+B13)</td>
+</tr>
+<tr class="even">
+<td>259</td>
+<td>Errors: <code>WHEN ERRor</code>,
+<code>ERNUM</code>/<code>ERLIN</code>/<code>REPORT</code>/<code>RETRY</code>/<code>CONTINUE</code>,
+<code>ERR_xx</code>,
+<code>TRAP</code>/<code>RESUME</code>/<code>ON ERROR</code>,
+<code>HELP</code> with Dijana's tip (B14 to B18)</td>
+</tr>
+<tr class="odd">
+<td>260</td>
+<td>Files and channels: <code>OPEN_*</code>, <code>FOP_*</code>, file
+facts, direct access, default folders, wildcard care, copy family,
+<code>CHANNELS</code>, <code>FSERVE</code> through the Neo network disk
+(B19 to B27)</td>
+</tr>
+<tr class="even">
+<td>261</td>
+<td>Text and numbers: <code>PRINT_USING</code>, <code>FDEC$</code>
+family, <code>HEX$</code>/<code>BIN$</code>, <code>INSTR</code>,
+<code>FILL$</code>,
+<code>UPPER$</code>/<code>LOWER$</code>/<code>TRIM$</code>/<code>PAD$</code>
+with Serbian rules, date words, <code>CLOCK</code>, <code>ALARM</code>
+(B28 to B34)</td>
+</tr>
+<tr class="odd">
+<td>262</td>
+<td>Programs as tasks: own interpreter per program,
+<code>EX</code>/<code>EW</code>/<code>ET</code>, job commands through
+Caretaker's rules, <code>EXTRAS</code>, extension packs from Treasury,
+<code>BUFFER</code> (B35 to B40)</td>
+</tr>
+<tr class="even">
+<td>263</td>
+<td>Matrices (B41)</td>
+</tr>
+<tr class="odd">
+<td>264</td>
+<td>Pictures and sound: sprites with <code>SPRITE EDIT</code> in
+PhotoCraft, layers and tiles, QL screen words, drawing and turtle,
+<code>PLAY</code> through Gramophone (B42 to B46)</td>
+</tr>
+<tr class="even">
+<td>265</td>
+<td>Editor: <code>ED</code>, split editor and columns,
+<code>RENUM</code> with references,
+<code>AUTO</code>/<code>FIND</code>/<code>CHANGE</code>, mode cursor,
+<code>ALTKEY</code>, load family, old listings, dot commands (B47 to
+B53, B55, B56)</td>
+</tr>
+<tr class="odd">
+<td>266</td>
+<td>The freeze key in Neo BASIC and Arcade, snapshots; Arcade
+personalities; Neo School course; <code>HELP KEYS</code> (B54, N1 to
+N4)</td>
+</tr>
+<tr class="even">
+<td>267</td>
+<td>The <strong>ICE Look</strong> and <strong>SymbOS Look</strong>
+themes (<a href="THEMES.html">THEMES.md</a>)</td>
+</tr>
+<tr class="odd">
+<td>268</td>
+<td>Demo <em>Neo BASIC</em> in ICE Look and the video, SR and EN</td>
+</tr>
+<tr class="even">
+<td>269</td>
+<td>From SymbOS: tiles as tasks with messages, windows described as
+data, one drawing interface, the desk's memory budget (<a
+href="THEMES.html">THEMES.md</a>, S1 to S4)</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>20 person-months</strong>: language 4, errors 1.5,
+files 2.5, text and numbers 1, tasks and packs 2, matrices 0.5, pictures
+and sound 2.5, editor 2, freeze key and the rest 1, ICE Look and SymbOS
+Look 1 (the theme file and gadgets come from step 224), demo and video
+0.5, SymbOS ideas 1.5.</p>
+<p>See also <a href="THEMES.html">THEMES.md</a>, <a
+href="NEO-DOS.html">NEO-DOS.md</a>, <a
+href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>, <a
+href="TASKS.html">TASKS.md</a>, <a href="KIDS.html">KIDS.md</a>, <a
+href="APP-NAMES.html">APP-NAMES.md</a>, <a
+href="GAMES.html">GAMES.md</a>.</p>
+</body>
+</html>

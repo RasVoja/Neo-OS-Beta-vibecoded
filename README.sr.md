@@ -147,6 +147,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Više u svakom programu, ne više programa:** jedan Pregledač sa dva web motora, Arkada koja sama bira ScummVM ili FinalBurn Neo, režim pikselske umetnosti u PhotoCraft-u, dugme Produkcija u Gramofonu, kartica Metlar u Domaru, tabele u DreamCatcher-u i *Zaključaj ovaj folder* u Bravi ([docs/MORE-IN-EACH.sr.md](docs/MORE-IN-EACH.sr.md)).
 
+**Neo BASIC raste, i izgled QL-a:** najbolje iz SuperBASIC-a sa Sinclair QL-a sa Toolkit II, NextBASIC-a sa ZX Spectrum Next-a i BASIC-a 65 sa MEGA65 ulazi u Neo BASIC: procedure i petlje sa imenom, `WHEN ERRor`, fajlovi i zadaci iz Toolkit II, sprajtovi, `PLAY`, podeljeni uređivač i taster za zamrzavanje. Izborna tema **ICE Look** donosi QL-ove boje papira i mastila i četvrtaste prozore, a **SymbOS Look** kompaktan sto u stilu Windows-a 95 po SymbOS-u sa Amstrad CPC-a; probaj oba u [demou tema](docs/html/sr/demo/neo-teme.html) ([docs/NEO-BASIC.sr.md](docs/NEO-BASIC.sr.md), [docs/THEMES.sr.md](docs/THEMES.sr.md)). Iz **OS-9** (Microware, 1979): moduli provereni pre učitavanja, deljeni moduli, imenovani deljeni podaci i grupe zadataka ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), koraci 270 do 273).
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |
@@ -168,6 +170,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/ADVANCED.sr.md](docs/ADVANCED.sr.md) | Novo 28. novembra 2026: jedanaest naprednih funkcija sa zaslugama (meni pri pokretanju, Uređivač pokretanja, Stack & Tile, most za skripte, mrežno štampanje, unija foldera, mrežni disk, Starter Pack, AxRT za 2.0) |
 | [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md) | Novo 28. novembra 2026: Neo DOS naredbe iz AmigaDOS-a i MorphOS-a (koraci 245 do 250); strana sa uskršnjim jajima je sada Skrivena škrinja, sa svim skrivenim naredbama na jednom mestu |
 | [docs/MORE-IN-EACH.sr.md](docs/MORE-IN-EACH.sr.md) | Novo 28. novembra 2026: pravilo *prvo proširi program, pa dodaj novi*, sa sedam proširenja postojećih programa (koraci 251 do 257) |
+| [docs/NEO-BASIC.sr.md](docs/NEO-BASIC.sr.md), [docs/THEMES.sr.md](docs/THEMES.sr.md) | Novo 29. novembra 2026: Neo BASIC sa najboljim iz SuperBASIC-a i Toolkit II, NextBASIC-a i BASIC-a 65 (56 stavki sa zaslugama), teme sa novim ICE Look-om i SymbOS Look-om (koraci 258 do 269) |
 | [docs/HANDOFF.sr.md](docs/HANDOFF.sr.md), [docs/SCHEDULED-CODING.sr.md](docs/SCHEDULED-CODING.sr.md) | Kako nastaviti kodiranje, i kodiranje po rasporedu na sopstvenom PC-ju |
 
 ## Na temeljima otvorenog koda
