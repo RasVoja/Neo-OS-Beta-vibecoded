@@ -208,6 +208,18 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Spectrum Look [lite]:** black screen, the 15 Spectrum colours, 8 x 8 attribute cells, the border as a frame, BRIGHT for emphasis, the 128 menu with rainbow stripes, a Next mode with 256 colours and 80 columns; attribute clash as a hidden `CLASH` easter egg. Inspired by: ZX Spectrum 128 (Sinclair Research, 1985 in Spain, 1986 in the UK), ZX Spectrum Next (SpecNext, Kickstarter 2017, shipped 2020).
 - Coding steps 304 to 309, about 5 person-months. No new programs: each look is one theme file.
 
+**Nine more looks: Windows, Linux and Atari TOS** (added 29 November 2026; details and credits in [THEMES.md](THEMES.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **Grey Office [lite]:** grey 3D bevels, blue title bars, compact windows, a classic one-column menu, no gloss, for people coming from NT and 2000. Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000 (Microsoft, 2000).
+- **Glass [lite]:** optional frosted glass title bars, rounded corners, depth, live window previews on the Bar; visual elements only, not the whole Aero stack. Inspired by: Windows Vista Aero (Microsoft, 2007), Windows 7 (Microsoft, 2009).
+- **Retro Window [lite, lower priority]:** 16 VGA colours, flat grey, program groups, a 95/ME variant. Inspired by: Windows 3.1 (Microsoft, 1992), Windows 95 (Microsoft, 1995), Windows ME (Microsoft, 2000).
+- **Clear Grey [lite]:** compact grey with a green-grey selection, two panels, three menus, Linux programs fit in best. Inspired by: GNOME 2 (2002), Clearlooks (2005), MATE Desktop (from 2011).
+- **Soft Dock [lite]:** modern and gentle, rounded corners, a dock at the bottom, a layout chooser for the Bar. Inspired by: Zorin OS (Zorin Group, from 2009), Ubuntu with Ubuntu Dock (Canonical, 2017).
+- **Frost [lite]:** animated and glassy, blurred panels, a full-screen launcher, two dock modes. Inspired by: Deepin Desktop Environment (Deepin, 2015 look; to be checked).
+- **GEM Look [lite]:** grey or green desk, black and white GEM windows, square edges, menus that drop when touched. Inspired by: Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research, 1985 to 1993).
+- **MiNT Look [lite]:** a more modern TOS with 3D objects, colour icons and iconify. Inspired by: FreeMiNT with N.AES and XaAES (1998 on; to be checked), AES 4.1 (Atari Falcon, 1992 to 1993).
+- **Press Desk [lite]:** a clean white page on a grey pasteboard, rulers, precise tool panels for DTP work. Inspired by: Calamus (Ditek and DMC, Atari ST, 1987).
+- The Windows looks have Neo's own names, because Windows, Luna and Aero are Microsoft's names. Coding steps 316 to 324, about 6 person-months. No new programs: each look is one theme file.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
@@ -278,7 +290,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Styles: Retro, Future Shock and the Crystal theme | Retro first; Future Shock and Crystal as the desktop allows. Crystal's host is the Snake ([RESIDENTS.md](RESIDENTS.md)) |
 | Easy/Pro switch, Kids' room, large profile, accessibility | Lite, with the kids' version ([KIDS.md](KIDS.md)) |
 | Sound themes (Neo basic, Crystal, Wood, Chip) | Lite, software mixer |
-| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum | Lite, one theme file each ([THEMES.md](THEMES.md)) |
+| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk | Lite, one theme file each ([THEMES.md](THEMES.md)) |
 | Pro tools: Chronos, Renewal, Lock, Keeper, Find, Treasury | Lite (section 3 above) |
 | Graphics, AI and physics that the Pro text gave to dedicated chips | The computer's own graphics card (Mesa, Vulkan) or software rendering, local models on the processor, software physics, emulators |
 | Help and user guide | In the system, HTML and PDF ([HELP.md](HELP.md)) |
