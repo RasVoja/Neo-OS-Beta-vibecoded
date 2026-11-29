@@ -657,6 +657,78 @@ Sistem, Tvoji i U pozadini, <code>PROCS</code>; starenje prioriteta da
 posao u pozadini nikad ne gladuje.</li>
 <li>Koraci kodiranja 270 do 273, oko 6 čovek-meseci.</li>
 </ul>
+<p><strong>Handleri, podešavanja, ažuriranja, brzina i zabava</strong>
+(dodato 29. novembra 2026; detalji i zasluge u <a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>, <a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>, <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <a
+href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>, <a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a>)</p>
+<ul>
+<li><strong>Imenovani U/I handleri u Neo DOS-u [lite]:</strong>
+<code>&gt;NIL:</code> baca izlaz, <code>PIPE:</code> spaja dva zadatka,
+<code>TCP:host:port</code> i <code>UDP:host:port</code> pretvaraju
+mrežnu vezu u fajl, uz Bravu koja prvo pita. Inspirisano: AmigaDOS
+<code>NIL:</code> (1985) i <code>PIPE:</code> (AmigaOS 1.3, 1988),
+handler <code>TCP:</code> iz AmiTCP-a (Amiga, 1990-e), Plan 9
+<code>/net</code> (Bell Labs, 1992).</li>
+<li><strong>SPEAK i Pročitaj naglas [lite]:</strong>
+<code>SPEAK "tekst"</code> i <code>&gt;SPEAK:</code> u Neo DOS-u,
+<em>Pročitaj naglas</em> na desni klik na bilo koji tekst u Peru, Pismu,
+Listaj i Pregledaču; samo lokalni glasovi (Piper, espeak-ng).
+Inspirisano: AmigaOS <code>SAY</code> i handler <code>SPEAK:</code>
+(Commodore, 1985).</li>
+<li><strong>Tvoja podešavanja su ENV:, čuvana i vraćana [lite]:</strong>
+sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su
+dokumenti i podešavanja; svaki program čuva podešavanja u svom
+izolovanom <code>ENV:</code> folderu, čuva se poslednjih 10 verzija za
+vraćanje jednim klikom, Čuvar prvo bekapuje <code>ENVARC:</code>,
+Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga
+nikad ne dira. Inspirisano: AmigaOS <code>ENV:</code> i
+<code>ENVARC:</code> (AmigaOS 2.0, 1990), NixOS generacije (2006).</li>
+<li><strong>Obnova na Grunch način [lite]:</strong> <em>Šta je novo</em>
+jednostavnim rečima i jedno dugme <em>Ažuriraj</em>; izdanja izvornih
+projekata i Neo zakrpe građeni i potpisani zajedno; diferencijalno
+preuzimanje samo promenjenih blokova. Inspirisano: Grunch (MorphOS, oko
+2012), OSTree statičke delte (2012).</li>
+<li><strong>AutoTune [lite]:</strong> prava verzija za ovaj procesor pri
+instalaciji (x86-64-v2/v3/v4, ARMv8.2), prepoznavanje mogućnosti
+procesora u radu (AVX2, AVX-512), izborna PGO ponovna gradnja posle oko
+24 sata upotrebe, čuvana pored originala, i GPU računanje za sličice i
+medije. Inspirisano: Apple Rosetta 2, prevod unapred (2020), Android
+ART, prevođenje po profilu (2016).</li>
+<li><strong>Čuvari ekrana iz Skrivene škrinje [lite]:</strong> Boing,
+leteći tanjiri iz Plana 9, Vitez, tronožac Ulla i Pesnik haikua kao
+čuvari ekrana i slike u mirovanju; desni klik na sto › <em>Čuvar
+ekrana</em>, ili <code>BLANKER BOING</code> u Neo DOS-u. Inspirisano:
+Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark (Berkeley
+Systems, 1989).</li>
+<li><strong>Vidžet vesti sa izvorima koje ti biraš [lite]:</strong>
+izvori u kategorijama koje sam praviš (<em>Škola</em>, <em>Grad</em>,
+<em>Nauka</em>), <strong>red za čitanje bez interneta</strong> (članci
+se preuzmu dok ima veze i čitaju kasnije, i u vozu) i <strong>filter po
+ključnim rečima</strong> koji sakriva ili ističe vesti po rečima koje
+zadaš; i dalje bez guranja, bez preporuka, bez propagande; korak 284,
+oko 1 čovek-mesec. Inspirisano: AmRSS (AmigaOS, 2008; detalj treba
+proveriti) i RSS čitači kao NetNewsWire (2002).</li>
+<li><strong>Pravila ICE Look-a u tamnoj i kontrastnoj temi
+[lite]:</strong> ivice od najmanje 3 piksela, beli tekst na dubokoj
+crnoj, jedan crveni ili narandžasti akcenat fokusa, četvrtasti uglovi;
+ICE Look i SymbOS Look ostaju zasebne teme. Inspirisano: QL ICE
+(Eidersoft, 1985) i QJump Pointer Environment (1986).</li>
+<li><strong>Potjera [lite, puna verzija kasnije]:</strong> originalna
+borbena vožnja, jurnjava i zaustavljanje automobila u bekstvu.
+Inspirisano: Chase H.Q. (Taito, 1988, i nastavci iz 1992), Road Blasters
+(Atari Games, 1987).</li>
+<li><strong>Zašto radi na svakom PC-ju:</strong> Amithlon (Haage &amp;
+Partner, 2002) i Umilator (početak 2000-ih) već su pokretali Amiga
+sistem iznad malog Linuxa koji je radio samo hardver; NBPOS je nativni
+OS iznad Linux HAL-a, ne desktop unutar Linuxa (<a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>).</li>
+<li>Koraci kodiranja 274 do 285, oko 18 čovek-meseci (Potjera se računa
+odvojeno, oko 14). Bez novih programa.</li>
+</ul>
 <p><strong>Ideje iz Plana 9</strong> (dodato 28. novembra 2026, omaž
 sistemu Plan 9 from Bell Labs i filmu Eda Vuda <em>Plan 9 from Outer
 Space</em>)</p>
@@ -947,6 +1019,9 @@ u Mapi, bez interneta</li>
 što je dodao</li>
 <li>Pokretanje sistema koje možeš da pročitaš, izmeniš i vratiš: meni
 pri pokretanju i Uređivač pokretanja sa cenom svakog reda</li>
+<li>Tvoja podešavanja kao verzije: podešavanja svakog programa u
+njegovom <code>ENV:</code> folderu, deset verzija unazad, ažuriranje ih
+nikad ne dira</li>
 </ol>
 <h2 id="strane-plana">Strane plana</h2>
 <p><a href="NETWORK-DATA.sr.html">NETWORK-DATA.sr.md</a> · <a

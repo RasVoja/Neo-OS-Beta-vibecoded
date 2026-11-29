@@ -63,12 +63,20 @@ Programs under GPL-2.0-only or with other licences ship as separate programs, ne
 
 Downloading game and music files through **qBittorrent** is also a Lite app; see [MUSIC.md](MUSIC.md) (M2).
 
+## Pursuit (working title "Potjera"): a combat racer for the full version (added 29 November 2026)
+
+| Game | Genre | Source | Plan |
+| --- | --- | --- | --- |
+| **Potjera** (Pursuit) | Combat racer: chase and stop getaway cars on highways, in towns and mountain passes, with a turbo, ramps and a partner on the radio | **Original**: own cars, roads, characters and music; a homage to the genre, not a copy of any game | **Full version, later** (after Block 70). Software 3D through Neo Kit's 3D or the Linux box; a pixel-art mode with sprite scaling for older PCs; split screen for two players; Kids' room gets a version with no weapons, only catching up and a "tag" |
+
+**Inspired by (platform, year):** the Chase H.Q. series (Taito, arcade, 1988; the 1992 sequels such as *Super Chase: Criminal Termination* and *Super H.Q.*, details to be checked) for the chase and the radio partner; Road Blasters (Atari Games, arcade, 1987) for driving with fuel and pickups. All names and art are Neo's own. About **14 person-months** (a game, counted apart from the system steps); it comes in **step 4** of the order below, after Block 70.
+
 ## Order
 
 1. Ready-made games and Arcade through Flatpak, as soon as the Linux box runs (needs the Linux box, sound and the games shelf).
 2. Solitaire and Minesweeper (needs Neo Kit and the desktop).
 3. Grandmaster, Crystal, Cosmos Pinball, Forest Bane.
-4. Block 70, Uskoks, Midnight Poker.
+4. Block 70, Uskoks, Midnight Poker, then Potjera (Pursuit).
 5. Warblade Neo only with a licence.
 
 Games use the same help rules as other programs ([HELP.md](HELP.md)): the simple name, the "based on" line, and a first page of "How to play".

@@ -646,6 +646,77 @@ tab and Neo DOS <code>MDIR</code>; named shared data between tiles
 <code>PROCS</code>; priority aging so background jobs never starve.</li>
 <li>Coding steps 270 to 273, about 6 person-months.</li>
 </ul>
+<p><strong>Handlers, settings, updates, speed and fun</strong> (added 29
+November 2026; details and credits in <a
+href="NEO-DOS.html">NEO-DOS.md</a>, <a href="ADVANCED.html">ADVANCED.md</a>,
+<a href="INSTALLER.html">INSTALLER.md</a>, <a
+href="EASTER-EGGS.html">EASTER-EGGS.md</a>, <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, <a
+href="GAMES.html">GAMES.md</a>)</p>
+<ul>
+<li><strong>Named I/O handlers in Neo DOS [lite]:</strong>
+<code>&gt;NIL:</code> throws output away, <code>PIPE:</code> joins two
+tasks, <code>TCP:host:port</code> and <code>UDP:host:port</code> make a
+network connection a file, with Lock asking first. Inspired by: AmigaDOS
+<code>NIL:</code> (1985) and <code>PIPE:</code> (AmigaOS 1.3, 1988), the
+AmiTCP <code>TCP:</code> handler (Amiga, 1990s), Plan 9
+<code>/net</code> (Bell Labs, 1992).</li>
+<li><strong>SPEAK and Read aloud [lite]:</strong>
+<code>SPEAK "text"</code> and <code>&gt;SPEAK:</code> in Neo DOS,
+<em>Read aloud</em> on right-click of any text in Quill, Letter, Reader
+and the Browser; local voices only (Piper, espeak-ng). Inspired by:
+AmigaOS <code>SAY</code> and the <code>SPEAK:</code> handler (Commodore,
+1985).</li>
+<li><strong>Your settings are ENV:, kept and taken back [lite]:</strong>
+the system is a signed read-only layer, so what is yours is documents
+and settings; every program keeps its settings in its own isolated
+<code>ENV:</code> folder, the last 10 versions are kept for one-click
+rollback, Keeper backs up <code>ENVARC:</code> first, Syncthing can
+carry it to your other computers, and an update never touches it.
+Inspired by: AmigaOS <code>ENV:</code> and <code>ENVARC:</code> (AmigaOS
+2.0, 1990), NixOS generations (2006).</li>
+<li><strong>Renewal, the Grunch way [lite]:</strong> <em>What is
+new</em> in plain words and one <em>Update</em> button; upstream
+releases and Neo patches built and signed together; differential
+downloads of only the changed blocks. Inspired by: Grunch (MorphOS,
+around 2012), OSTree static deltas (2012).</li>
+<li><strong>AutoTune [lite]:</strong> the right build for this processor
+at install (x86-64-v2/v3/v4, ARMv8.2), runtime CPU feature detection
+(AVX2, AVX-512), an optional PGO rebuild after about 24 hours of use,
+kept beside the original, and GPU compute for thumbnails and media.
+Inspired by: Apple Rosetta 2 ahead-of-time translation (2020), Android
+ART profile-guided compilation (2016).</li>
+<li><strong>Screen savers from the Hidden Treasure [lite]:</strong>
+Boing, Plan 9 flying saucers, the Knight, the Ulla tripod and a Haiku
+poet as screen savers and idle pictures; right-click the desk ›
+<em>Screen saver</em>, or <code>BLANKER BOING</code> in Neo DOS.
+Inspired by: the Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark
+(Berkeley Systems, 1989).</li>
+<li><strong>News widget with feeds you choose [lite]:</strong> feeds in
+categories you make (<em>School</em>, <em>Town</em>, <em>Science</em>),
+an <strong>offline queue</strong> (articles are fetched while online and
+read later, also on the train), and a <strong>keyword filter</strong>
+that hides or highlights stories by words you set; still no push, no
+recommendations, no propaganda; step 284, about 1 person-month. Inspired
+by: AmRSS (AmigaOS, 2008; detail to be checked), and RSS readers such as
+NetNewsWire (2002).</li>
+<li><strong>ICE Look rules in the dark and high-contrast themes
+[lite]:</strong> borders of at least 3 pixels, white text on deep black,
+one red or orange focus accent, square corners; ICE Look and SymbOS Look
+stay separate themes. Inspired by: QL ICE (Eidersoft, 1985) and the
+QJump Pointer Environment (1986).</li>
+<li><strong>Potjera (Pursuit) [lite, full version later]:</strong> an
+original combat racer, chase and stop getaway cars. Inspired by: Chase
+H.Q. (Taito, 1988, and its 1992 sequels), Road Blasters (Atari Games,
+1987).</li>
+<li><strong>Why it works on any PC:</strong> Amithlon (Haage &amp;
+Partner, 2002) and Umilator (early 2000s) already ran an Amiga system
+above a small Linux that did only the hardware; NBPOS is a native OS
+above a Linux HAL, not a desktop inside Linux (<a
+href="ADVANCED.html">ADVANCED.md</a>).</li>
+<li>Coding steps 274 to 285, about 18 person-months (Potjera counted
+apart, about 14). No new programs.</li>
+</ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
 9 from Bell Labs and to Ed Wood's film <em>Plan 9 from Outer
 Space</em>)</p>
@@ -939,6 +1010,9 @@ in Map, offline</li>
 undo what it added</li>
 <li>A start of the system you can read, edit and take back: a boot menu
 and the Startup Editor with the cost of every line</li>
+<li>Your settings as versions: every program's settings in its own
+<code>ENV:</code> folder, ten versions back, never touched by an
+update</li>
 </ol>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NETWORK-DATA.html">NETWORK-DATA.md</a> · <a

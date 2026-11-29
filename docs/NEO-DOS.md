@@ -50,4 +50,29 @@ After step 244 ([ADVANCED.md](ADVANCED.md)):
 
 About **5 person-months**: patterns and templates 0.5, `ASSIGN` 1, script flow 0.7, charset and priority 0.5, mounts and `MIRROR` 1.2, `AUTOMATE` and network commands 1.1. The mount drivers themselves stay counted in [LOOK-AND-KIT.md](LOOK-AND-KIT.md) and [ADVANCED.md](ADVANCED.md).
 
+## Planned: named I/O handlers and SPEAK (added 29 November 2026)
+
+In AmigaDOS a name with a colon is not always a disk: `NIL:` swallows everything, `CON:` is a window, `PIPE:` joins two programs, and network stacks added `TCP:`. Plan 9 took the same thought further: the network is a folder (`/net/tcp`). Neo DOS gets both, through the Neo mount system ([PLAN9.md](PLAN9.md)), so a handler works in every place a file name works: `>`, `>>`, `<`, `COPY`, `TYPE`, scripts and Neo BASIC `OPEN`.
+
+| # | In Neo DOS | What it does | Inspired by (platform, year) | Also seen in |
+| --- | --- | --- | --- | --- |
+| D12 | **`>NIL:`** | Throws output away: `COPY #? RAM: >NIL:` copies quietly; `<NIL:` gives a program an empty input. Error messages still go to the window unless you write `*>NIL:` | AmigaDOS `NIL:` (AmigaOS 1.0, 1985) | Unix `/dev/null` (1971), MS-DOS `NUL` |
+| D13 | **`PIPE:`** | A named pipe between two tasks: `LIST >PIPE:files` in one window, `SORT <PIPE:files` in another; `\|` on one line stays as today's short form | AmigaDOS `PIPE:` handler (AmigaOS 1.3, 1988); Unix pipes (1973) | Unix named pipes (`mkfifo`), Windows named pipes |
+| D14 | **`TCP:host:port` and `UDP:host:port`** | A network connection as a file: `ECHO "GET /" >TCP:pi.local:80`, `TYPE TCP:time.example:13`, `COPY report.txt TCP:nas.local:9000`; `TCP:LISTEN:9000` waits for one incoming connection. **Lock** asks the first time a script opens the network, lists every connection, and the Kids' room has no `TCP:` at all | `TCP:` handler of AmiTCP (Amiga, 1990s; detail to be checked); Plan 9 `/net/tcp` (Bell Labs, 1992) | `netcat` (1995), Bash `/dev/tcp` (1990s) |
+| D15 | **`SPEAK "text"` and `>SPEAK:`** | Reads text aloud: `SPEAK "Copy is done"`, `TYPE poem.txt >SPEAK:`, `SPEAK FILE HOME:Letter.txt VOICE Serbian RATE 90`. Local voices only, nothing goes to the internet: **Piper** for natural voices (Serbian and English UK/US first), **espeak-ng** as the small fallback for every other language. The same speech service gives **Read aloud** on right-click of any text in Quill, Letter, Reader and the Browser, with the word being read marked | AmigaOS `SAY` and the `SPEAK:` handler with `narrator.device` (Commodore, AmigaOS 1.0 to 1.3, 1985) | macOS `say` (2000s), Windows Narrator (2000), Orca |
+
+Rules: handlers obey Lock the same as files; `TCP:` and `UDP:` are off for scripts that came from the internet until you allow them; `SPEAK` stays quiet when the sound is muted and honours *Do not disturb*. `SPEAK` and *Read aloud* are also part of accessibility ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)).
+
+### Coding steps for handlers and SPEAK
+
+After step 273 ([ADVANCED.md](ADVANCED.md)):
+
+| Step | Work |
+| --- | --- |
+| 274 | `NIL:` and `PIPE:` as Neo mount handlers; `>`, `>>`, `<` and `*>` reach any handler; Neo BASIC `OPEN` too |
+| 275 | `TCP:` and `UDP:` handlers (connect and `LISTEN`), Lock prompt and connection list, off in the Kids' room |
+| 276 | Speech service (Piper, espeak-ng fallback), `SPEAK` and `SPEAK:`, *Read aloud* on right-click in Quill, Letter, Reader and the Browser |
+
+About **2.5 person-months**: `NIL:` and `PIPE:` 0.5, `TCP:` and `UDP:` with Lock 1, speech service and *Read aloud* 1. Voices for more languages come from language packs.
+
 See also [FEATURES.md](FEATURES.md) (section 8j, Neo DOS), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [EASTER-EGGS.md](EASTER-EGGS.md).

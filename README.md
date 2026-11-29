@@ -149,6 +149,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Neo BASIC grows, and a QL look:** the best of Sinclair QL SuperBASIC with Toolkit II, the ZX Spectrum Next's NextBASIC and the MEGA65's BASIC 65 go into Neo BASIC: named procedures and loops, `WHEN ERRor`, Toolkit II files and tasks, sprites, `PLAY`, a split editor and a freeze key. The optional **ICE Look** theme brings the QL's paper and ink colours and square windows, and the **SymbOS Look** a compact Windows 95 style desk after SymbOS on the Amstrad CPC; try both in the [themes demo](docs/html/en/demo/neo-themes.html) ([docs/NEO-BASIC.md](docs/NEO-BASIC.md), [docs/THEMES.md](docs/THEMES.md)). From **OS-9** (Microware, 1979): modules checked before they load, shared modules, named shared data and task groups ([docs/ADVANCED.md](docs/ADVANCED.md), steps 270 to 273).
 
+**Your part of the computer, kept better:** the system is a signed read-only layer, so what is really yours is your documents and your settings. Every program now keeps its settings in its own `ENV:` folder with ten versions back, Keeper backs them up first and an update never touches them (after AmigaOS `ENV:`/`ENVARC:` and NixOS generations). Also new in the plan: `>NIL:`, `PIPE:`, `TCP:` and `SPEAK` in Neo DOS, Renewal with one *Update* button after MorphOS Grunch, AutoTune for your processor, screen savers from the Hidden Treasure, a news widget with an offline queue, ICE Look rules in the dark and high-contrast themes, and the Potjera combat racer ([docs/ADVANCED.md](docs/ADVANCED.md), [docs/NEO-DOS.md](docs/NEO-DOS.md), steps 274 to 285).
+
 ## Plans and feature lists
 
 | Page | What it covers |

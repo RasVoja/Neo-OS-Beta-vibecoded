@@ -72,4 +72,52 @@ Posle koraka 269 ([THEMES.sr.md](THEMES.sr.md)):
 
 Oko **6 čovek-meseci**: provera modula i potpisi 2, deljeni moduli 1,5, imenovani podaci 1, grupe i starenje 1,5.
 
+## Tvoj deo računara: podešavanja u ENV:, čuvana i vraćana (dodato 29. novembra 2026)
+
+Pitanje iza ovog odeljka: *ako je sistem stabilan, zaštićen i programi ne mogu da ga promene, onda je tvoje zapravo samo tvoji dokumenti i tvoja podešavanja; zar ne bi podešavanja trebalo da se čuvaju i bekapuju mnogo bolje?* Da. NBPOS to pretvara u pravilo.
+
+**Tri sloja, a samo dva su tvoja:**
+
+1. **Sistem** (`SYS:`) je jedna potpisana slika samo za čitanje. Obnova je menja celu (A/B), pa ništa što program uradi ne može da je ošteti, i nikad joj ne treba rezervna kopija: sveža kopija je uvek jedno preuzimanje daleko.
+2. **Tvoji dokumenti** (`HOME:`) čuvaju Čuvar i Hronos, kao i danas.
+3. **Tvoja podešavanja** su `ENV:`. Svaki program, i sistemska Podešavanja, upisuju podešavanja **samo** tamo, nikad u `SYS:`. Keš i sličice idu u `T:` i nikad se ne bekapuju, jer uvek mogu ponovo da se naprave.
+
+| # | Mogućnost u NBPOS-u | Šta radi | Inspirisano (platforma, godina) | Viđeno i u |
+| --- | --- | --- | --- | --- |
+| X17 | **ENV: sa verzijama i rezervnom kopijom** | `ENV:` je živa kopija u memoriji, `ENVARC:` sačuvana kopija na disku, po Amiginom: *Koristi* menja samo `ENV:` (nestaje pri ponovnom pokretanju), *Sačuvaj* upisuje oba. Novo u NBPOS-u: svaki program dobija **svoj izolovani folder** (`ENV:Pero/`, `ENV:Pismo/`), a Brava pušta program da vidi samo svoj; svako *Sačuvaj* čuva **verziju**, **poslednjih 10** po programu, pa Podešavanja › *Istorija* pokazuju *Pero, juče 18:40, promenjen font* i vraćaju jednim klikom; Neo DOS `ENV HISTORY Pero` i `ENV RESTORE Pero 3` rade isto. **Obnova nikad ne dira `ENVARC:`**, pa novi sistem kreće sa svim tvojim podešavanjima; podešavanje koje nova verzija više ne razume sklanja se u stranu, ne briše. **Čuvar prvo bekapuje `ENVARC:`**, malo i često, a izborni **Syncthing** folder ga nosi na tvoje ostale NBPOS računare (po programu, po tvom izboru, šifrovano, bez naloga u oblaku). *Izvezi moja podešavanja* pravi jedan fajl koji možeš poneti na štapiću | AmigaOS `ENV:` i `ENVARC:` sa *Use* i *Save* (AmigaOS 2.0, 1990; `ENV:` već u AmigaOS 1.3, detalj treba proveriti); NixOS generacije u koje možeš da se vratiš pri pokretanju (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue sa OSTree (2018), macOS Time Machine za podešavanja, Windows roaming profili |
+
+Šta se time menja u radu: program koji piše van svog `ENV:` foldera (ili u `SYS:`) Brava odbija uz jasnu poruku, a Riznica takve programe označava. Programi iz Linux kutije dobijaju isto kroz svoj folder `ENV:LinuxBox/<program>/` mapiran na njihov `~/.config`.
+
+## AutoTune: sistem se sam podešava tvom računaru (dodato 29. novembra 2026)
+
+| # | Mogućnost u NBPOS-u | Šta radi | Inspirisano (platforma, godina) | Viđeno i u |
+| --- | --- | --- | --- | --- |
+| X18 | **AutoTune** | Tri koraka, svaki izborni i svaki povratni. **1. Prava verzija pri instalaciji:** Riznica i Obnova nose Neo programe izgrađene za više nivoa procesora (x86-64-v2, v3 sa AVX2, v4 sa AVX-512; ARMv8.0 i ARMv8.2 za Raspberry Pi 5) i instaliraju onu koju ovaj procesor ima; Neo biblioteke i u radu biraju najbrži put kroz kod (prepoznavanje mogućnosti procesora u toku rada), pa jedna slika radi na starom PC-ju i brza je na referentnom Zen 2. **2. Učenje iz upotrebe:** posle oko **24 sata stvarne upotrebe**, profil onoga što stvarno pokrećeš (broji se samo na ovom računaru, nikad se ne šalje) koristi se da se najkorišćeniji Neo programi ponovo izgrade sa optimizacijom po profilu (PGO), u pozadini, na struji, dok računar miruje; nova verzija se proveri, potpiše ključem ovog računara i čuva pored originala, a Podešavanja › *Ovaj računar* › *AutoTune* pokazuju šta je brže i mogu da vrate. **3. Pomaže grafička karta:** sličice, skaliranje slika, dekodiranje videa i pregledi u Albumu i Listaj idu na GPU računanje (Vulkan compute, VA-API) kad karta to ume, na Arc B580 i na VideoCore-u u Pi 5 | Apple Rosetta 2, prevod unapred, jednom pri instalaciji (macOS 11, 2020); Android ART, prevođenje po profilu iz stvarne upotrebe (Android 7, 2016) | Gentoo gradnja za lokalni procesor (2002), Clear Linux više verzija funkcija (2015), glibc hwcaps (2020) |
+
+Potpisana, ponovljiva verzija iz Riznice uvek ostaje referenca: AutoTune je nikad ne zamenjuje, a *Bezbedan start* u meniju pri pokretanju (X2) koristi samo originalne verzije.
+
+## Amithlon i Umilator: dokaz da je plan zdrav (dodato 29. novembra 2026)
+
+**Amithlon** (Haage & Partner, 2002, autor Bernie Meyer) pokretao je AmigaOS 3.9 na običnim PC računarima: malo, skraćeno Linux jezgro radilo je samo hardver (disk, mrežu, grafiku, zvuk), a Amiga sistem je radio **iznad njega** kao pravi operativni sistem, brži od bilo koje Amige tog vremena. **Umilator** (početak 2000-ih, detalje treba proveriti) radio je nešto slično: Linux osnova koja se odmah pokreće u Amiga sistem, pa korisnik Linux nikad ne vidi. Oba su pokazala da klasičan, mali, prijatan sistem može da živi na PC hardveru tako što **pozajmi Linux drajvere a da ne postane Linux desktop**.
+
+To je tačno NBPOS dizajn: Tvrđava, Neo servisi i Neo Kit su operativni sistem; Linux je samo **sloj za hardver** (domeni drajvera) i Linux kutija za gotove programe. NBPOS je **nativni OS iznad Linux HAL-a, ne desktop unutar Linuxa**. Šta NBPOS dodaje staroj lekciji: Linux deo je izolovan (ne može do tvojih fajlova ni do sistema), a dugoročni plan seli drajvere u nativne komponente Tvrđave jedan po jedan. Amithlon se ugasio zbog licenci za Amiga sistem, ne zbog tehnike; NBPOS je GPLv3 od prvog reda, pa ne može tako da se ugasi. Vidi i [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md).
+
+### Koraci kodiranja za ENV: i AutoTune
+
+Posle koraka 276 ([NEO-DOS.sr.md](NEO-DOS.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 277 | `ENV:` i `ENVARC:` sa *Koristi* i *Sačuvaj*, jedan izolovani folder po programu pod Bravom, `~/.config` iz Linux kutije mapiran u `ENV:LinuxBox/` |
+| 278 | Deset verzija po programu, Podešavanja › *Istorija* i `ENV HISTORY`/`ENV RESTORE`, Čuvar prvo bekapuje `ENVARC:`, izborni Syncthing po programu, *Izvezi moja podešavanja*; Obnova ne dira `ENVARC:` |
+
+Koraci 279 i 280 su prozor Obnove ([INSTALLER.sr.md](INSTALLER.sr.md)), pa onda:
+
+| Korak | Posao |
+| --- | --- |
+| 281 | AutoTune 1: verzije za više nivoa procesora u Riznici i Obnovi, instaler bira jednu; prepoznavanje mogućnosti procesora u toku rada u Neo bibliotekama |
+| 282 | AutoTune 2 i 3: lokalni profil upotrebe, PGO ponovna gradnja u pozadini sa ključem ovog računara i povratkom; GPU računanje za sličice, skaliranje i video |
+
+Oko **8 čovek-meseci**: `ENV:` sa izolacijom 1,5, verzije, istorija i bekap 2, AutoTune verzije i prepoznavanje 1,5, PGO i GPU računanje 3. Amithlon i Umilator su beleška o dizajnu, bez svog koraka.
+
 Vidi i [AMIGA.sr.md](AMIGA.sr.md), [THEMES.sr.md](THEMES.sr.md), [TASKS.sr.md](TASKS.sr.md), [PLAN9.sr.md](PLAN9.sr.md), [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [FEATURES.sr.md](FEATURES.sr.md).

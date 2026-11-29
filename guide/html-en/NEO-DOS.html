@@ -288,6 +288,126 @@ and <code>MIRROR</code> 1.2, <code>AUTOMATE</code> and network commands
 1.1. The mount drivers themselves stay counted in <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> and <a
 href="ADVANCED.html">ADVANCED.md</a>.</p>
+<h2
+id="planned-named-io-handlers-and-speak-added-29-november-2026">Planned:
+named I/O handlers and SPEAK (added 29 November 2026)</h2>
+<p>In AmigaDOS a name with a colon is not always a disk:
+<code>NIL:</code> swallows everything, <code>CON:</code> is a window,
+<code>PIPE:</code> joins two programs, and network stacks added
+<code>TCP:</code>. Plan 9 took the same thought further: the network is
+a folder (<code>/net/tcp</code>). Neo DOS gets both, through the Neo
+mount system (<a href="PLAN9.html">PLAN9.md</a>), so a handler works in
+every place a file name works: <code>&gt;</code>, <code>&gt;&gt;</code>,
+<code>&lt;</code>, <code>COPY</code>, <code>TYPE</code>, scripts and Neo
+BASIC <code>OPEN</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo DOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D12</td>
+<td><strong><code>&gt;NIL:</code></strong></td>
+<td>Throws output away: <code>COPY #? RAM: &gt;NIL:</code> copies
+quietly; <code>&lt;NIL:</code> gives a program an empty input. Error
+messages still go to the window unless you write
+<code>*&gt;NIL:</code></td>
+<td>AmigaDOS <code>NIL:</code> (AmigaOS 1.0, 1985)</td>
+<td>Unix <code>/dev/null</code> (1971), MS-DOS <code>NUL</code></td>
+</tr>
+<tr class="even">
+<td>D13</td>
+<td><strong><code>PIPE:</code></strong></td>
+<td>A named pipe between two tasks: <code>LIST &gt;PIPE:files</code> in
+one window, <code>SORT &lt;PIPE:files</code> in another; <code>|</code>
+on one line stays as today's short form</td>
+<td>AmigaDOS <code>PIPE:</code> handler (AmigaOS 1.3, 1988); Unix pipes
+(1973)</td>
+<td>Unix named pipes (<code>mkfifo</code>), Windows named pipes</td>
+</tr>
+<tr class="odd">
+<td>D14</td>
+<td><strong><code>TCP:host:port</code> and
+<code>UDP:host:port</code></strong></td>
+<td>A network connection as a file:
+<code>ECHO "GET /" &gt;TCP:pi.local:80</code>,
+<code>TYPE TCP:time.example:13</code>,
+<code>COPY report.txt TCP:nas.local:9000</code>;
+<code>TCP:LISTEN:9000</code> waits for one incoming connection.
+<strong>Lock</strong> asks the first time a script opens the network,
+lists every connection, and the Kids' room has no <code>TCP:</code> at
+all</td>
+<td><code>TCP:</code> handler of AmiTCP (Amiga, 1990s; detail to be
+checked); Plan 9 <code>/net/tcp</code> (Bell Labs, 1992)</td>
+<td><code>netcat</code> (1995), Bash <code>/dev/tcp</code> (1990s)</td>
+</tr>
+<tr class="even">
+<td>D15</td>
+<td><strong><code>SPEAK "text"</code> and
+<code>&gt;SPEAK:</code></strong></td>
+<td>Reads text aloud: <code>SPEAK "Copy is done"</code>,
+<code>TYPE poem.txt &gt;SPEAK:</code>,
+<code>SPEAK FILE HOME:Letter.txt VOICE Serbian RATE 90</code>. Local
+voices only, nothing goes to the internet: <strong>Piper</strong> for
+natural voices (Serbian and English UK/US first),
+<strong>espeak-ng</strong> as the small fallback for every other
+language. The same speech service gives <strong>Read aloud</strong> on
+right-click of any text in Quill, Letter, Reader and the Browser, with
+the word being read marked</td>
+<td>AmigaOS <code>SAY</code> and the <code>SPEAK:</code> handler with
+<code>narrator.device</code> (Commodore, AmigaOS 1.0 to 1.3, 1985)</td>
+<td>macOS <code>say</code> (2000s), Windows Narrator (2000), Orca</td>
+</tr>
+</tbody>
+</table>
+<p>Rules: handlers obey Lock the same as files; <code>TCP:</code> and
+<code>UDP:</code> are off for scripts that came from the internet until
+you allow them; <code>SPEAK</code> stays quiet when the sound is muted
+and honours <em>Do not disturb</em>. <code>SPEAK</code> and <em>Read
+aloud</em> are also part of accessibility (<a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>).</p>
+<h3 id="coding-steps-for-handlers-and-speak">Coding steps for handlers
+and SPEAK</h3>
+<p>After step 273 (<a href="ADVANCED.html">ADVANCED.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>274</td>
+<td><code>NIL:</code> and <code>PIPE:</code> as Neo mount handlers;
+<code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code> and
+<code>*&gt;</code> reach any handler; Neo BASIC <code>OPEN</code>
+too</td>
+</tr>
+<tr class="even">
+<td>275</td>
+<td><code>TCP:</code> and <code>UDP:</code> handlers (connect and
+<code>LISTEN</code>), Lock prompt and connection list, off in the Kids'
+room</td>
+</tr>
+<tr class="odd">
+<td>276</td>
+<td>Speech service (Piper, espeak-ng fallback), <code>SPEAK</code> and
+<code>SPEAK:</code>, <em>Read aloud</em> on right-click in Quill,
+Letter, Reader and the Browser</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>2.5 person-months</strong>: <code>NIL:</code> and
+<code>PIPE:</code> 0.5, <code>TCP:</code> and <code>UDP:</code> with
+Lock 1, speech service and <em>Read aloud</em> 1. Voices for more
+languages come from language packs.</p>
 <p>See also <a href="FEATURES.html">FEATURES.md</a> (section 8j, Neo DOS),
 <a href="AMIGA.html">AMIGA.md</a>, <a href="MORPHOS.html">MORPHOS.md</a>, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>.</p>

@@ -22,6 +22,10 @@ Vlasnik je odlučio da razdvoji dve stvari koje su u dokumentima, demoima i vide
 
 Svaka konceptualna strana, demo i video pokazuje vidljiv natpis „Koncept: traži hardver koji ne postoji”. Strane sistema nikad ne pominju konceptualni hardver kao uslov. Sistem se pokazuje kako radi u QEMU-u ili na pravom PC-ju; koncept se pokazuje kao crteži.
 
+## Amithlon i Umilator: zašto sistemu ne treba konceptni računar (dodato 29. novembra 2026)
+
+Amithlon (Haage & Partner, 2002) i Umilator (početak 2000-ih, detalje treba proveriti) pokretali su Amiga sistem na običnim PC računarima, sa skraćenim Linuxom samo za hardver i Amiga sistemom iznad njega kao pravim operativnim sistemom. To je dokaz da podela na ovoj strani radi: **Neo Boing Platinum OS je nativni OS iznad Linux sloja za hardver (HAL), ne desktop unutar Linuxa**, pa mu ne treba poseban hardver. Konceptni računar bi samo omogućio da isti sistem odbaci taj pozajmljeni sloj i pređe na nativne drajvere za poznate čipove; to je mogućnost za budućnost, nikad uslov. Detalji: [ADVANCED.sr.md](ADVANCED.sr.md), odeljak *Amithlon i Umilator*.
+
 ## Predloženi raspored repozitorijuma
 
 ```

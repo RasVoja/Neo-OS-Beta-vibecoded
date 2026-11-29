@@ -507,6 +507,85 @@ pa nema guranja ni reklama.</li>
 <p>Vidi <a href="../../README.sr.md#slogani">README</a>. Moto:
 <strong>Svaka ideja ima svoje mesto, u pravo vreme i sa pravim
 alatom.</strong></p>
+<h2
+id="čuvari-ekrana-iz-skrivene-škrinje-dodato-29-novembra-2026">Čuvari
+ekrana iz Skrivene škrinje (dodato 29. novembra 2026)</h2>
+<p>Skriveni drugari iz Neo DOS-a dobijaju drugi život kao <strong>čuvari
+ekrana</strong> i slike u mirovanju, koje Neo crta, u sopstvenom stilu
+sistema:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Čuvar ekrana</th>
+<th>Šta vidiš</th>
+<th>Ručno pokretanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Boing</strong></td>
+<td>platinasta loptica skače preko tamnog ekrana sa senkom i tihim
+<em>boing</em> na podu (zvuk je podrazumevano isključen)</td>
+<td><code>BLANKER BOING</code></td>
+</tr>
+<tr class="even">
+<td><strong>Plan 9</strong></td>
+<td>leteći tanjiri na vidljivim koncima plove iznad grada od kartona, a
+povremeno se dole pojavi Krizvelov pozdrav</td>
+<td><code>BLANKER PLAN9</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Vitez</strong></td>
+<td>vitez hoda preko livade, stane kod žbuna i nastavi dalje</td>
+<td><code>BLANKER KNIGHT</code></td>
+</tr>
+<tr class="even">
+<td><strong>Ulla</strong></td>
+<td>marsovski tronožac sporo korača preko brda u sumrak; <em>No
+panic</em></td>
+<td><code>BLANKER ULLA</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Pesnik haikua</strong></td>
+<td>taman, miran ekran; svakog minuta polako se pojavi novi haiku, na
+srpskom ili engleskom, iz HAIKU zbirke</td>
+<td><code>BLANKER HAIKU</code></td>
+</tr>
+<tr class="even">
+<td><strong>Dijanin dan</strong></td>
+<td>postojeći Dijanin čuvar ekrana, za dečje naloge</td>
+<td><code>BLANKER DIJANA</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Kako se pokreće:</strong> desni klik na sto › <strong>Čuvar
+ekrana</strong> › izaberi (sa malim živim pregledom i <em>Posle 5, 10,
+20 minuta</em>); ili <code>BLANKER &lt;ime&gt;</code> u Neo DOS-u
+pokreće odmah; <code>BLANKER AUTO</code> pušta sistem da svaki put
+izabere drugi; <code>BLANKER LIST</code> pokazuje sve. Rade i reči samih
+jaja: <code>BOING SAVER</code>.</li>
+<li><strong>Animacija u mirovanju:</strong> uz uključene <em>Slike u
+mirovanju</em>, posle nekoliko mirnih minuta izabrani se pusti samo u
+uglu stola, pre nego što se ekran zatamni.</li>
+<li><strong>Pravila iznad i dalje važe:</strong> nikad na bateriji (tada
+se ekran samo zatamni), nikad uz <em>smanji pokrete</em> (samo Pesnik
+haikua, koji se ne pomera), nikad tokom prezentacije, videa ili igre
+preko celog ekrana; svaki taster ili pomeranje miša ga odmah gasi, a
+zaključavanje ekrana, kad je uključeno, dolazi posle njega kao i obično.
+Dečji nalozi dobijaju Boing, Pesnika haikua i Dijanin dan.</li>
+</ul>
+<p><strong>Inspirisano (platforma, godina):</strong> Amiga Blanker
+commodity i zatamnjivači ekrana (AmigaOS 2.0, 1990); After Dark čuvari
+ekrana (Berkeley Systems, Mac, 1989); Amiga Boing Ball demo (1984) za
+lopticu. Svi crteži su Neo crteži.</p>
+<h3 id="koraci-kodiranja">Koraci kodiranja</h3>
+<p>Posle koraka 282 (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>):
+<strong>korak 283</strong>, servis Blanker u kompozitoru (brojač
+mirovanja, provere baterije, <em>smanji pokrete</em>, celog ekrana i
+prezentacije), šest čuvara ekrana, meni stola sa pregledom,
+<code>BLANKER</code> u Neo DOS-u. Oko <strong>1,5
+čovek-meseca</strong>.</p>
 <h2 id="pravila-za-svaku-šalu">Pravila za svaku šalu</h2>
 <ol type="1">
 <li>Nikad ne krije pravu poruku: greška prvo kaže šta se desilo i šta da

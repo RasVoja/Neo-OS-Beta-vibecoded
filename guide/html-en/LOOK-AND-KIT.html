@@ -188,6 +188,69 @@ mounted as a disk icon</td>
 <p>About <strong>11 person-months</strong>: gadget classes 4, theme file
 2, icons 2 (mostly drawing), thumbnails 1, notification server 1,
 iconify and SSH 1.</p>
+<h2
+id="ice-look-elements-in-the-dark-and-high-contrast-themes-added-29-november-2026">ICE
+Look elements in the dark and high-contrast themes (added 29 November
+2026)</h2>
+<p>The QL-style <strong>ICE Look</strong> (<a
+href="THEMES.html">THEMES.md</a>) turned out to be very readable, so four
+of its rules go into the system's <strong>dark</strong> and
+<strong>high-contrast</strong> themes as well. ICE Look and SymbOS Look
+stay separate themes of their own.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Rule</th>
+<th>In the dark theme</th>
+<th>In the high-contrast theme</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K8</td>
+<td><strong>Borders of at least 3 pixels</strong> on windows, buttons
+and fields, so edges are seen without looking for them</td>
+<td>3 px, dark grey</td>
+<td>3 px, white</td>
+<td>QL ICE (Eidersoft, 1985) and the QJump Pointer Environment (Sinclair
+QL, 1986)</td>
+</tr>
+<tr class="even">
+<td>K9</td>
+<td><strong>White text on deep black</strong>, no grey-on-grey</td>
+<td>text #FFFFFF on #0A0A0A for content; softer grey only for secondary
+labels, still above 7:1</td>
+<td>always #FFFFFF on #000000</td>
+<td>QL screen modes (Sinclair QL, 1984)</td>
+</tr>
+<tr class="odd">
+<td>K10</td>
+<td><strong>One warm focus accent</strong>: the window, field or button
+with the keyboard focus gets a red or orange frame, nothing else uses
+that colour</td>
+<td>orange #FF8A00</td>
+<td>red #FF3B30, 4 px</td>
+<td>the QL Pointer Environment's highlighted item (1986)</td>
+</tr>
+<tr class="even">
+<td>K11</td>
+<td><strong>Square corners</strong> (radius 0 to 2 px), so frames meet
+and nothing blurs at the edge</td>
+<td>2 px</td>
+<td>0 px</td>
+<td>QL ICE windows (1985)</td>
+</tr>
+</tbody>
+</table>
+<p>All values pass the contrast check in the theme file (K7); the screen
+reader and keyboard-only use (<a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>, accessibility) are not
+changed. <strong>Step 285</strong> (after the news widget, step 284 in
+<a href="FEATURES.html">FEATURES.md</a>): the four rules in the dark and
+high-contrast theme files, a contrast test, screenshots for both. About
+<strong>0.5 person-months</strong>.</p>
 <p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
 href="AMIGA.html">AMIGA.md</a>, <a href="MORPHOS.html">MORPHOS.md</a>, <a
 href="NETWORK-DATA.html">NETWORK-DATA.md</a>, <a

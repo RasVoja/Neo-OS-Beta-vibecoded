@@ -29,7 +29,7 @@
 <h1 id="neo-boing-platinum-os-stanje-i-ciljevi">Neo Boing Platinum OS:
 stanje i ciljevi</h1>
 <p><a href="../html-en/STATUS.html">English</a> · <strong>Srpski</strong> · Ažurirano
-28. novembra 2026.</p>
+29. novembra 2026.</p>
 <p>Ova strana prati šta je urađeno, a šta planirano, oblast po oblast.
 Takođe određuje <strong>prag za doprinose</strong>: trenutak kada se kod
 seli iz privatnog radnog repozitorijuma u ovaj, da bi drugi mogli da ga
@@ -222,6 +222,25 @@ vidi <a href="ADVANCED.sr.html">ADVANCED.sr.md</a></td>
 <td>[lite]: koraci 270 do 273; oko 6 čovek-meseci</td>
 </tr>
 <tr class="even">
+<td><strong>Handleri, podešavanja, ažuriranja, brzina i zabava</strong>
+(dodato 29. novembra 2026)</td>
+<td>Handleri <code>NIL:</code>, <code>PIPE:</code>, <code>TCP:</code>,
+<code>UDP:</code> i <code>SPEAK</code> u Neo DOS-u; podešavanja u
+<code>ENV:</code> po programu sa deset verzija i bekapom; Obnova sa
+jednim dugmetom i diferencijalnim ažuriranjima (po MorphOS Grunch-u);
+AutoTune; čuvari ekrana iz Skrivene škrinje; vidžet vesti sa
+kategorijama, redom bez interneta i filterom po rečima; pravila ICE
+Look-a u tamnoj i kontrastnoj temi; borbena vožnja Potjera (plan igara);
+vidi <a href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>, <a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>, <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <a
+href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>, <a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a></td>
+<td>[lite]: koraci 274 do 285; oko 18 čovek-meseci. Bez novih
+programa</td>
+</tr>
+<tr class="odd">
 <td><strong>Pristupačnost</strong> (dodato 28. novembra 2026)</td>
 <td>Tema visokog kontrasta, rad samo tastaturom, čitač ekrana preko
 AT-SPI2 (Orca), skalabilan interfejs, manje pokreta; vidi <a
@@ -357,6 +376,17 @@ razdelnika), poruke pri pokretanju i USB i PCI uređaji na ekranu
 (<code>BOOTLOG</code>, <code>USB</code>, <code>PCI</code> u Neo DOS-u),
 vodič za probu i šablon za izveštaj (<a
 href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a>)</label></li>
+<li><label><input type="checkbox" checked="" />Koraci 121 do 125 (28.
+novembar 2026): miševi i tableti u sopstvenom report protokolu (report
+deskriptori: ID izveštaja, 16-bitno pomeranje, točkić, apsolutne
+pozicije), USB krajnje tačke se resetuju posle zastoja; Ctrl, Alt, Shift
+i Neo taster stižu prozoru u fokusu uz svaki taster (Ctrl+C, Ctrl+X i
+ostali), numerička tastatura, Page Up i Down, F1 do F4; dugme za
+zatvaranje oslobađa memoriju prozora, drugi klik zatvara prozor programa
+koji ne odgovara; pokrenuta su sva jezgra procesora (ACPI MADT, INIT i
+SIPI, red poslova po jezgru sa krađom poslova, <code>CPU</code> u Neo
+DOS-u); framebuffer je write-combining (PAT) i kopira se po celim
+redovima</label></li>
 <li><label><input type="checkbox" />Prvo podizanje na pravim PC
 računarima</label></li>
 </ul></li>
@@ -407,10 +437,11 @@ href="HELP.sr.html">HELP.sr.md</a>).</li>
 <h2 id="ukupan-napredak-prema-specifikaciji">Ukupan napredak prema
 specifikaciji</h2>
 <p>Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350
-čovek-meseci. Do sada urađeno kodiranje iznosi oko 3 100 inženjerskih
-sati, otprilike 19,4 čovek-meseci ili 0,36% te procene. To je seme
-jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen
-prelaskom na Genode na seL4, pa je ovo gornja granica.</p>
+čovek-meseci. Do sada urađeno kodiranje iznosi oko 6 500 inženjerskih
+sati, otprilike 40,6 čovek-meseci ili 0,76% te procene (posle koraka
+125, 28. novembar 2026). To je seme jezgra i prva radna površina (sa
+Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je
+ovo gornja granica.</p>
 <h2 id="konceptni-hardver-odvojeno">Konceptni hardver (odvojeno)</h2>
 <blockquote>
 <p>Nije etapa sistema i ne koči ga. Neo 500, 2000 i 4000, ručni

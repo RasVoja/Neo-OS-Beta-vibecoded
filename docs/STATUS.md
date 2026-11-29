@@ -1,6 +1,6 @@
 # Neo Boing Platinum OS: status and targets
 
-**English** · [Srpski](STATUS.sr.md) · Updated 28 November 2026
+**English** · [Srpski](STATUS.sr.md) · Updated 29 November 2026
 
 This page tracks what is done and what is planned, area by area. It also sets the **contribution threshold**: the point at which the code moves from the private working repository into this one, so that others can build it, run it and add to it. The threshold was reached on 18 November 2026, and development continues here.
 
@@ -29,6 +29,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
 | **More in each program, not more programs** (rule set 28 November 2026) | Browser with two engines, FinalBurn Neo in Arcade, PhotoCraft pixel art mode, Gramophone Production (the Tracker and beatmaker fold into it), Caretaker Cleaning tab, DreamCatcher tables, Lock a folder; see [MORE-IN-EACH.md](MORE-IN-EACH.md) | [lite]: steps 251 to 257; about 16 person-months. No new programs |
 | **Neo BASIC from SuperBASIC, NextBASIC and BASIC 65; ICE Look theme** (added 29 November 2026) | Procedures, named loops, `SELect ON`, slicing, `WHEN ERRor`, Toolkit II files, channels, tasks and formatting, matrices, sprites and `PLAY` through PhotoCraft and Gramophone, the split editor with `RENUM`, a freeze key in Neo BASIC and Arcade; a QL-style theme with paper and ink colours and a SymbOS-style theme; tiles as tasks with messages; see [NEO-BASIC.md](NEO-BASIC.md), [THEMES.md](THEMES.md) | [lite]: steps 258 to 269; about 20 person-months. No new programs |
 | **Ideas from OS-9** (added 29 November 2026) | Modules checked before use (driver check), shared modules with link counts and `MDIR`, named shared data between tiles, task groups System/Yours/Background, priority aging; see [ADVANCED.md](ADVANCED.md) | [lite]: steps 270 to 273; about 6 person-months |
+| **Handlers, settings, updates, speed and fun** (added 29 November 2026) | `NIL:`, `PIPE:`, `TCP:`, `UDP:` handlers and `SPEAK` in Neo DOS; settings in per-program `ENV:` with ten versions and backup; Renewal with one button and differential updates (after MorphOS Grunch); AutoTune; screen savers from the Hidden Treasure; news widget with categories, offline queue and keyword filter; ICE Look rules in the dark and high-contrast themes; Potjera combat racer (games plan); see [NEO-DOS.md](NEO-DOS.md), [ADVANCED.md](ADVANCED.md), [INSTALLER.md](INSTALLER.md), [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [GAMES.md](GAMES.md) | [lite]: steps 274 to 285; about 18 person-months. No new programs |
 | **Accessibility** (added 28 November 2026) | High-contrast theme, keyboard-only use, screen reader over AT-SPI2 (Orca), scalable interface, reduced motion; see [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) | [lite]: coding steps 150 to 159, with the desktop and Neo Kit |
 
 ## M1 targets by area

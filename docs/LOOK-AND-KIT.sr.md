@@ -36,4 +36,17 @@ Posle koraka 221 ([MORPHOS.sr.md](MORPHOS.sr.md)):
 
 Oko **11 čovek-meseci**: klase kontrola 4, fajl teme 2, ikone 2 (uglavnom crtanje), sličice 1, server obaveštenja 1, ikonifikovanje i SSH 1.
 
+## Elementi ICE Look-a u tamnoj i kontrastnoj temi (dodato 29. novembra 2026)
+
+**ICE Look** po uzoru na QL ([THEMES.sr.md](THEMES.sr.md)) pokazao se kao vrlo čitljiv, pa četiri njegova pravila ulaze i u **tamnu** i **kontrastnu** temu sistema. ICE Look i SymbOS Look ostaju zasebne teme.
+
+| # | Pravilo | U tamnoj temi | U kontrastnoj temi | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- | --- |
+| K8 | **Ivice od najmanje 3 piksela** na prozorima, dugmićima i poljima, pa se ivice vide bez traženja | 3 px, tamnosiva | 3 px, bela | QL ICE (Eidersoft, 1985) i QJump Pointer Environment (Sinclair QL, 1986) |
+| K9 | **Beli tekst na dubokoj crnoj**, nikad sivo na sivom | tekst #FFFFFF na #0A0A0A za sadržaj; blaža siva samo za sporedne natpise, i dalje iznad 7:1 | uvek #FFFFFF na #000000 | QL režimi ekrana (Sinclair QL, 1984) |
+| K10 | **Jedan topao akcenat fokusa**: prozor, polje ili dugme sa fokusom tastature dobija crveni ili narandžasti okvir, ništa drugo ne koristi tu boju | narandžasta #FF8A00 | crvena #FF3B30, 4 px | istaknuta stavka u QL Pointer Environment-u (1986) |
+| K11 | **Četvrtasti uglovi** (poluprečnik 0 do 2 px), pa se okviri sastaju i ništa se ne zamućuje na ivici | 2 px | 0 px | QL ICE prozori (1985) |
+
+Sve vrednosti prolaze proveru kontrasta u fajlu teme (K7); čitač ekrana i rad samo tastaturom ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), pristupačnost) se ne menjaju. **Korak 285** (posle vidžeta vesti, korak 284 u [FEATURES.sr.md](FEATURES.sr.md)): četiri pravila u fajlovima tamne i kontrastne teme, test kontrasta, snimci ekrana za obe. Oko **0,5 čovek-meseci**.
+
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).
