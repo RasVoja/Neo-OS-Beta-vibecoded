@@ -51,6 +51,26 @@ Arcade (emulators and boxes) runs these through Flatpak first and natively later
 | Amiga | FS-UAE, from [AMIGA.md](AMIGA.md) | GPL-2.0+ | The Amiga emulator |
 | ZX Spectrum | Fuse (the Free Unix Spectrum Emulator), standalone and as a libretro core | GPL-2.0+ | The Spectrum 48K, 128K and +3. Amstrad allows the Spectrum ROMs to be shipped with emulators, so this box works from the first start; many authors have released their Spectrum games for free distribution |
 
+### The Arcade Hall: the launcher (added 29 November 2026)
+
+Arcade gets a face worth sitting in front of: the **Hall**, a view inside Arcade, not a new program. It opens when Arcade starts and works the same with a mouse, a keyboard or a gamepad.
+
+- **Big covers, like cartridges in a slot.** Every game is a large tile with its cover or marquee, the name, the year and the box it runs in. A row of tiles looks like the slots of a multi-game arcade cabinet; the chosen one comes forward a little.
+- **A moving picture when you stop on a game.** Hover with the mouse or move the focus with the gamepad and the cover turns into a short silent clip of the game (the attract mode, or a snap the user made), with sound only after a moment and only if the user wants it. *Reduced motion* shows a still picture instead.
+- **Shelves.** By genre (fighting, shoot 'em up, platform, puzzle, adventure, racing), by platform (arcade boards, Amiga, ZX Spectrum, DOS, consoles, Classic Mac), by number of players, by decade; *Favourites*, *Played lately* and *Not yet tried*. The Kids' room sees only the shelves the parent allows ([KIDS.md](KIDS.md)).
+- **Quick search.** Start typing anywhere and the Hall narrows as you type; on a gamepad a letter wheel. `ARCADE "name"` in Neo DOS starts a game straight away.
+- **The couch mode.** Neo + Enter makes the Hall full screen at 1920x1080 (or the monitor's own size) with large letters, for a TV across the room; the *Gaming* monitor profile can open it by itself ([MULTI-MONITOR.md](MULTI-MONITOR.md)).
+- **It knows your games without the internet.** The Hall reads names, makers, years and players from MAME's own list and from the open libretro database, and covers and clips from the user's own folders; an online picture source is only an option the user turns on. Neo ships no ROMs, as above.
+- **The engine is chosen for you.** The Hall starts every game in the right box (MAME, FinalBurn Neo, ScummVM, RetroArch, FS-UAE, Fuse; [MORE-IN-EACH.md](MORE-IN-EACH.md)), and the freeze key, saves and local high-score tables work the same everywhere.
+- **Attract mode as a screen saver.** When the computer is idle, the Hall can play clips of the user's own games, one after another (`BLANKER ARCADE`), next to the Hidden Treasure savers ([EASTER-EGGS.md](EASTER-EGGS.md)).
+- **A start of its own.** A short original start: the platinum Boing ball rolls in and Dijana pulls the curtain. No logo or sound from any console is used.
+
+**Inspired by (platform, year):** the Neo Geo MVS game select and the Neo Geo AES console (SNK, 1990); the 3DO Interactive Multiplayer start screen (The 3DO Company, 1993); the Amiga CD32 start screen (Commodore, 1993); MAME front ends such as EmulationStation (2012) and Attract-Mode (2013); Steam Big Picture (Valve, 2012) for the couch mode. Names, pictures and sounds in the Hall are Neo's own.
+
+**Fresh emulators, the Grunch way.** Arcade's emulators come through Renewal ([INSTALLER.md](INSTALLER.md)): the build service watches the upstream releases (MAME comes out about once a month), builds each one with the small Neo patches (the Neo Kit window, the freeze key, AutoTune builds per processor level), runs the test games, signs it and offers it as one line in *What is new*. This is automatic up to the tests; a release whose tests fail waits for a person. Because MAME's ROM sets change between versions, the Hall checks the user's ROM sets after an update and says plainly which games need a newer set, and the previous emulator version stays installed for one-click rollback. The user picks *Stable* (default) or *Newest*. Inspired by: Grunch (MorphOS, around 2012).
+
+Coding steps 292 to 297, about 8 person-months ([PROGRESS.md](PROGRESS.md)). A demo page and a video are planned for when the Hall runs (render at a milestone).
+
 ### The ZX Spectrum heritage
 
 Arcade (MAME and the retro boxes) is partly a homage to the home computers of the 1980s, and the **ZX Spectrum** most of all: in Yugoslavia and across Europe it was the first computer of a whole generation, often a home-made clone, with games loaded from cassette. *Skool Daze* (1984) and its sequel *Back to Skool* (1985) by David Reidy and Keith Warrington are the classic example: a school that lives by its timetable, with teachers who have names and habits.
