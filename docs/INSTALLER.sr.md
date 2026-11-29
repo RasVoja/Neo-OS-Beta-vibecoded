@@ -17,7 +17,7 @@ Grafički instaler, pokreće se sa živog stola (*Instaliraj na ovaj računar*) 
 4. **Plan:** po jedna obična rečenica za svaki korak (*Smanji „Podaci” sa 900 GB na 700 GB. Napravi „Neo” od 200 GB. Dodaj stavku za pokretanje „Neo Boing Platinum OS”*), i dugme **Uradi**. Pre toga se ništa ne upisuje.
 5. **Gotovo:** napredak sa preostalim vremenom, pa *Ponovo pokreni*. Instaler čuva **zapis za vraćanje**: stavka za pokretanje i Neo particija mogu se kasnije ukloniti sa živog štapića, a Windows ostaje netaknut.
 
-**Pravila, uvek:** nikad ne piši na sistemsku Windows particiju ni na njenu EFI sistemsku particiju (posebna mala Neo particija za fajlove za pokretanje kad god može); pokaži plan pre pisanja; traži ime diska pre nego što se išta obriše; vodi zapisnik koji korisnik može da pročita. Na referentnom PC-ju (ASUS WRX80, NVMe, Windows 11 pored) ovo je prvi put za testiranje.
+**Pravila, uvek:** nikad ne piši na sistemsku Windows particiju ni na njenu EFI sistemsku particiju (posebna mala Neo particija za fajlove za pokretanje kad god može); pokaži plan pre pisanja; traži ime diska pre nego što se išta obriše; vodi zapisnik koji korisnik može da pročita. Na referentnom PC-ju (ASUS WRX80, NVMe, Windows 11 pored) ovo je prvi put za testiranje. Korisnik nikad ne bira fajl sistem: NBPOS traži samo jednu slobodnu particiju, ili smanji poslednju i stane na kraj diska, a njegova particija u Windowsu ne dobija slovo ([FILESYSTEM.sr.md](FILESYSTEM.sr.md)).
 
 **Inspirisano sa (platforma, godina):** Enhancer PartitionWizard (AmigaOS 4, 2010-te) i MorphOS instaler (od 2002) za jednostavan vođen stil (detalje treba proveriti); HDToolBox (AmigaOS, 1990) za prikaz diska kao particija sa imenima; GParted (2004) za uređivač; Ubuntu Ubiquity instaler (2006) i macOS Boot Camp Assistant (2006) za *pored drugog sistema* sa klizačem.
 
@@ -75,5 +75,36 @@ Posle koraka 278 ([ADVANCED.sr.md](ADVANCED.sr.md)):
 | 280 | Diferencijalna ažuriranja: delte blokova slike sistema, nastavak posle prekinute veze, test koji u QEMU-u ažurira staru sliku u novu |
 
 Oko **4 čovek-meseca**: prozor Obnove i tok izvornih izdanja 2, diferencijalna ažuriranja 2.
+
+## Neo for Retro PC: stariji procesori i grafika (dodato 29. novembra 2026)
+
+Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[lite]**.
+
+**Minimum:** **x86_64** procesor (SSE2 je deo svakog x86_64 čipa) ili **ARMv8-A** (AArch64) ploča; grafika sa **OpenGL 2.1**, ili bez nje (softversko crtanje); 2 GB memorije za Sto, 4 GB za Linux kutiju.
+
+| Profil | Procesori | Šta NBPOS radi |
+|---|---|---|
+| **Rani x86_64** | AMD Athlon 64 i Opteron (od 2003), Intel Pentium 4 i Pentium D sa EM64T (od 2004) | Osnovni build (x86-64 nivo 1), efekti isključeni, Sto na 1024 x 768 ili 1920 x 1080, programi Linux kutije jedan ili dva odjednom |
+| **Klasa Core 2** | Intel Core 2 (od 2006, SSE4.1 od 2007), AMD Phenom | Build podešen za SSSE3 i SSE4.1 gde ih čip ima, laki efekti |
+| **Stariji ARM** | Raspberry Pi 3 i 4 (Cortex-A53, A72), ploče sa Allwinner H5 i H6, ploče sa Rockchip RK3399 | AArch64 build sa device tree-jem ploče, efekti isključeni na Pi 3. **Netestirano:** ARM build ima poznat, nepopravljen kernel panic i još nema ARM testera ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md)) |
+
+AutoTune ([ADVANCED.sr.md](ADVANCED.sr.md), X18) pri instalaciji bira pravi build čitajući procesor (`cpuid` na x86, ID registri na ARM-u); korisnik nikad ne mora da bira.
+
+**Gde mora da stane:** **Cyrix 6x86MX i MII**, **Pentium III** i 32-bitni **Pentium 4** su 32-bitni procesori bez x86_64 (i bez SSE2, osim Pentiuma 4). NBPOS kernel je samo 64-bitni, pa **ne mogu da ga pokrenu**. Za njih postoji ideja, ne obećanje: posebno malo izdanje *Neo Retro i686* sa Neo DOS-om i jednostavnim Stolom, samo ako ga preuzmu volonteri. Do tada takav računar može da koristi Neo DOS kroz `SSH:` ili Razgovor sa drugog NBPOS računara.
+
+**Grafika na starim karticama:** put kompatibilnosti Neo RTG-a, OpenGL 2.1 (i 1.2) za Intel GMA (klasa X3100 i novije), ATI Radeon X1000 i NVIDIA GeForce 6 i 7 kroz Mesa, softversko crtanje kao poslednja rezerva ([GRAPHICS.sr.md](GRAPHICS.sr.md)).
+
+**Inspirisano (platforma, godina):** Amithlon (Haage & Partner, 2002), AmigaOS na običnim x86 računarima iznad malog Linuxa za hardver; Amigina navika da jedan sistem radi na svakoj Amigi od A500 do A4000 sa karticama ubrzivača (Commodore, 1985 do 1994).
+
+### Koraci kodiranja za Neo for Retro PC
+
+Posle koraka 336 ([GRAPHICS.sr.md](GRAPHICS.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 337 | Profili procesora: osnovni build x86-64 nivo 1, build podešen za Core 2 i AArch64 build za starije ploče; prepoznavanje kroz `cpuid` i ID registre u AutoTune-u; poštena poruka na 32-bitnom procesoru („ovaj računar je 32-bitni; NBPOS traži x86_64“) |
+| 338 | Stara grafika i stare ploče: put OpenGL 2.1 testiran u QEMU-u i na GeForce 6/7 ili Radeon X1000 kartici kad je tester ima; BIOS pokretanje zadržano; device tree za Pi 3/4, H5, H6 i RK3399 označen kao netestiran; lista proverenih računara u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) |
+
+Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. Izdanje *Neo Retro i686* nije u proceni.
 
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).

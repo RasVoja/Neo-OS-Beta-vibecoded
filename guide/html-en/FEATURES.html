@@ -1032,6 +1032,52 @@ version kept for rollback. Inspired by: Grunch (MorphOS, around
 <li>Coding steps 292 to 297, about 8 person-months. No new
 programs.</li>
 </ul>
+<p><strong>Graphics, older PCs and file systems</strong> (added 29
+November 2026; details in <a href="GRAPHICS.html">GRAPHICS.md</a>, <a
+href="FILESYSTEM.html">FILESYSTEM.md</a>, <a
+href="INSTALLER.html">INSTALLER.md</a>)</p>
+<ul>
+<li><strong>Neo RTG [lite]:</strong> one graphics layer over every card:
+a capability record per card and monitor (Vulkan features, EDID, GOP
+modes), one API (Vulkan 1.4, OpenGL through Zink, Direct3D through DXVK
+in the Linux box), a light native display driver starting with the Intel
+Xe display of the Arc B580. Fallback resolutions 800 x 600, 1024 x 768
+and 1920 x 1080; native resolution at the highest shared refresh
+(Productivity); the Efficient, Pro and HDR profiles grey out what the
+card or monitor cannot do, with the reason; colour depth 8/16/24/30 bits
+like Amiga bitplanes. <em>Scales to GPU abilities, gives always best
+brighter sharpest display.</em> Inspired by: CyberGraphX (AmigaOS,
+1995), Picasso96 (AmigaOS, 1996), the ECS Productivity mode (Amiga,
+1990) and the AGA chipset with DblPAL (Amiga, 1992), BeOS graphics
+add-ons (BeOS, 1995 on).</li>
+<li><strong>Neo for Retro PC [lite]:</strong> processor profiles for
+early x86_64 (Athlon 64, Opteron, Pentium 4 with EM64T), Core 2 and
+older ARM boards (Raspberry Pi 3 and 4, Allwinner H5 and H6, Rockchip
+RK3399, untested); minimum x86_64 or ARMv8-A, graphics OpenGL 2.1 or
+software drawing; an OpenGL 2.1 path for Intel GMA, Radeon X1000 and
+GeForce 6/7. Cyrix 6x86MX/MII, Pentium III and 32-bit Pentium 4 cannot
+run the 64-bit kernel; a <em>Neo Retro i686</em> edition is only an
+idea. Inspired by: Amithlon (AmigaOS on x86 PCs, 2002).</li>
+<li><strong>The native Neo file system [lite]:</strong> no swap
+(compressed memory and an early warning instead), copy-on-write with
+extents so there is little fragmentation, a journal and checksums by
+itself, a B+ tree index for fast search, a <strong>dynamic disk
+cache</strong> that reads the disk's own cache and speed and helps a
+slower disk from RAM, a protected read-only system volume (A and B)
+until the system goes to ROM, and the user volume (<code>ENV:</code>,
+documents) ranked above every system component on update. Inspired by:
+BeOS BFS (BeOS, 1997), ZFS (Solaris, 2005), Plan 9 (Bell Labs,
+1992).</li>
+<li><strong>Every disk you have [lite]:</strong> read and write FAT32,
+exFAT, ext3/4, NTFS; btrfs, ISO 9660 and UDF read; Amiga OFS/FFS and SFS
+read and write, PFS3 read. A new file system is one module (a handler),
+no kernel rebuild. The installer needs one free partition or a smart
+resize at the end of the disk; the Neo partition gets no drive letter in
+Windows and is not mounted by Linux. Inspired by: AmigaOS FileSystem
+handlers (AmigaOS, 1985).</li>
+<li>Coding steps 333 to 344, about 58 person-months (graphics 20, Retro
+PC 4, file systems 34).</li>
+</ul>
 <p><strong>Inspiration lists</strong></p>
 <ul>
 <li>AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell
@@ -1344,8 +1390,9 @@ href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> · <a
 href="INSTALLER.html">INSTALLER.md</a> · <a
 href="ADVANCED.html">ADVANCED.md</a> · <a href="NEO-DOS.html">NEO-DOS.md</a>
 · <a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a> · <a
-href="NEO-BASIC.html">NEO-BASIC.md</a> · <a
-href="THEMES.html">THEMES.md</a></p>
+href="NEO-BASIC.html">NEO-BASIC.md</a> · <a href="THEMES.html">THEMES.md</a>
+· <a href="GRAPHICS.html">GRAPHICS.md</a> · <a
+href="FILESYSTEM.html">FILESYSTEM.md</a></p>
 <h2 id="concept-hardware-separate-not-needed">Concept hardware
 (separate, not needed)</h2>
 <blockquote>
