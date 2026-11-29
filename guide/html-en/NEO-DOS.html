@@ -50,9 +50,11 @@ computers.</p>
 <code>&gt;&gt;</code>, <code>EXECUTE</code> scripts with
 <code>IF [NOT] EXISTS</code>, <code>FOR ... IN ... DO</code>,
 <code>REPEAT</code>, <code>WAIT</code>, <code>SET</code>,
-<code>ALIAS</code>, <code>PROMPT</code>, <code>HISTORY</code> and
-<code>!!</code>, <code>SAVECFG</code> into <code>s/user-startup</code>,
-<code>RUN</code>, <code>CD</code>, <code>INFO</code>, <code>DATE</code>,
+<code>SETENV</code>, <code>GETENV</code>, <code>UNSETENV</code>,
+<code>ENV</code>, <code>ENVARC</code>, <code>ALIAS</code>,
+<code>PROMPT</code>, <code>HISTORY</code> and <code>!!</code>,
+<code>SAVECFG</code> into <code>s/user-startup</code>, <code>RUN</code>,
+<code>CD</code>, <code>INFO</code>, <code>DATE</code>,
 <code>TIME</code>, <code>BOOTLOG</code> (also <code>BOOT.LOG</code>),
 <code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
 (or <code>AVAIL</code>), <code>TASKS</code> (or <code>STATUS</code>),
@@ -76,6 +78,28 @@ AmigaDOS (Amiga, 1985) and ps (Unix, 1973).</em> Neo DOS starts on
 <code>WRITE test.txt text</code> there now goes to <code>DH0:</code> and
 says so, and a write to <code>BOOT:</code> explains how to write to the
 disk. <code>HELP</code> wraps on whole words at 80 columns.</p>
+<p>Since steps 134 to 136 (29 November 2026): <strong><code>ENV:</code>
+and <code>ENVARC:</code></strong>. <code>ENV:</code> is the settings in
+memory (the same table as <code>SET</code> and <code>$name</code>);
+<code>ENVARC:</code> is the kept copy on the disk
+(<code>DH0:envarc/</code>), and at every start Neo DOS loads it into
+<code>ENV:</code> ("ENV: has 2 settings from ENVARC:").
+<code>SETENV boja plava</code> changes <code>ENV:</code> only, gone at
+restart (the Amiga <em>Use</em>); <code>SETENV SAVE boja plava</code>
+writes both (the Amiga <em>Save</em>); <code>SETENV SAVE</code> alone
+keeps everything in <code>ENV:</code>; <code>GETENV boja</code> shows
+one, <code>ENV</code> lists <code>ENV:</code>, <code>ENVARC</code> lists
+the kept copy, <code>UNSETENV [SAVE] boja</code> takes one out.
+<code>ENVARC:</code> is <strong>protected</strong>: <code>DELETE</code>,
+<code>RENAME</code> and <code>MOVE</code> refuse it ("ENVARC: keeps your
+saved settings and is protected"), a pattern such as
+<code>DELETE DH0:envarc/*</code> leaves it alone, and only
+<code>DELETE &lt;file&gt; FORCE</code> or
+<code>UNSETENV SAVE &lt;name&gt;</code> take a setting away. This is the
+first piece of X17 (<a href="ADVANCED.html">ADVANCED.md</a>); versions,
+per-program folders and Keeper come later. <em>Inspired by:
+<code>ENV:</code> and <code>ENVARC:</code> with Use and Save in AmigaOS
+(Amiga, 1990).</em></p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>

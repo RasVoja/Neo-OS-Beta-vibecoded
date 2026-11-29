@@ -478,6 +478,14 @@ preferences, Windows roaming profiles</td>
 </tr>
 </tbody>
 </table>
+<p><strong>In the ISO since steps 134 to 136 (29 November
+2026):</strong> the first piece, in Neo DOS: <code>SETENV</code> (Use)
+and <code>SETENV SAVE</code> (Save), <code>GETENV</code>,
+<code>UNSETENV</code>, <code>ENV</code>, <code>ENVARC</code>;
+<code>ENVARC:</code> is <code>DH0:envarc/</code>, loaded into
+<code>ENV:</code> at every start, and protected from
+<code>DELETE</code>, <code>RENAME</code> and <code>MOVE</code> unless
+you add <code>FORCE</code> (<a href="NEO-DOS.html">NEO-DOS.md</a>).</p>
 <p>How this changes the work: a program that writes outside its
 <code>ENV:</code> folder (or into <code>SYS:</code>) is refused by Lock
 with a plain message, and Treasury marks such programs. Linux box
@@ -607,6 +615,130 @@ scaling and video</td>
 isolation 1.5, versions, history and backup 2, AutoTune builds and
 detection 1.5, PGO rebuild and GPU compute 3. Amithlon and Umilator are
 a design note, with no step of their own.</p>
+<h2 id="io-for-modern-hardware-added-29-november-2026">I/O for modern
+hardware (added 29 November 2026)</h2>
+<p>A computer of today is not slow at computing; it is slow at
+<strong>waiting</strong>: for the disk, for memory far away, for copies
+from one buffer to the next. An NVMe disk answers in about 10
+microseconds and can take a million requests a second, a graphics card
+has gigabytes of its own memory, a Threadripper has many cores and
+memory in several places. NBPOS is a microkernel, so every request is a
+message between services; done the old way (one request, one copy, one
+wait) that would waste most of the hardware. The rule here: <strong>no
+copy that is not needed, no wait that is not needed, no lock between
+processors where a ring will do</strong>. All of it is
+<strong>[lite]</strong>: software only, on the x86_64 and ARM computers
+of today.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X19</td>
+<td><strong>I/O for modern hardware</strong></td>
+<td><strong>Processor:</strong> the NVMe driver gives each core its
+<strong>own submission and completion queue</strong> and the disk writes
+straight into the program's memory by <strong>DMA</strong> (the kernel
+only checks the IOMMU mapping, no copy in between); programs hand in
+requests through <strong>shared rings, in the io_uring way</strong>:
+many requests at once, answers when they are ready, no system call per
+request; rings between services are <strong>lock-free</strong> (one
+writer, one reader, the <code>neo-ring</code> crate already in the
+tree). <strong>Memory:</strong> the file cache uses <strong>huge
+pages</strong> (2 MiB, on x86_64 and ARM), so the processor's page
+tables cover gigabytes with few entries; memory is given <strong>near
+the core that uses it</strong> (NUMA, from the ACPI SRAT table; the
+Threadripper PRO has several memory controllers, the Pi 5 one); the
+framebuffer is already <strong>write-combining</strong> (step 125).
+<strong>Graphics card:</strong> with a native Xe driver, the disk can
+fill the <strong>Arc B580's memory directly through its BAR (Resizable
+BAR, PCIe peer to peer)</strong>, so a big picture or video goes from
+NVMe to the card without passing through main memory; thumbnails live in
+<strong>one shared-memory cache</strong> that Cabinet, Album and the
+Desk all read, made once. <strong>Disk:</strong> <strong>NVMe
+namespaces</strong> can keep the system, your documents and scratch
+space apart on one disk; <strong>zstd</strong> compression in the file
+system layer (fast level, off for files that are already compressed);
+<strong>readahead by kind of file</strong>: a video is read far ahead in
+a straight line, a database by pages, a program's own file in the order
+it was read last time (<em>learned at start</em>)</td>
+<td>Plan 9 (Bell Labs, 1992): everything a message on one protocol, kept
+small; BeOS (Be Inc., 1995): media as streams with buffers handed over,
+not copied, and threads everywhere; io_uring (Jens Axboe, Linux 5.1,
+2019): shared submission and completion rings</td>
+<td>SPDK (Intel, 2015) and NVMe multi-queue in Linux (blk-mq, 2013);
+DirectStorage (Microsoft, 2020) and GPUDirect Storage (NVIDIA, 2019);
+ZFS ARC and Btrfs zstd (2017); Windows SuperFetch (2007)</td>
+</tr>
+</tbody>
+</table>
+<p>What this means for the steps already made: the job queue per
+processor (step 124) and the per-CPU block (step 126) are the base for
+per-core NVMe queues; write-combining (step 125) is the first piece for
+graphics. <strong>The GPU part needs a native Xe driver</strong> for
+Intel Arc (and later AMD), so until then a picture goes through main
+memory and nothing changes for the user except speed. Every part has a
+plain fallback: no IOMMU means bounce buffers, no NUMA table means one
+node, no Resizable BAR means copies; Caretaker shows which path is used
+(<em>Disk: NVMe, 24 queues, DMA direct</em>).</p>
+<h3 id="coding-steps-for-io">Coding steps for I/O</h3>
+<p>After step 297 (<a href="GAMES.html">GAMES.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>298</td>
+<td>NVMe driver in Fortress: a submission and completion queue per core,
+MSI-X per queue, DMA into program memory through the IOMMU (VT-d,
+AMD-Vi, SMMU), bounce buffers without one</td>
+</tr>
+<tr class="even">
+<td>299</td>
+<td>Neo I/O rings: shared submission and completion rings for programs
+and services (io_uring style), many requests in one go, waits only when
+asked; built on <code>neo-ring</code></td>
+</tr>
+<tr class="odd">
+<td>300</td>
+<td>Memory: huge pages for the file cache, NUMA nodes from ACPI SRAT,
+memory given near the core that asks, Caretaker shows it</td>
+</tr>
+<tr class="even">
+<td>301</td>
+<td>Disk: NVMe namespaces as separate volumes, zstd in the file system
+layer, readahead profiles by kind of file and <em>learned at
+start</em></td>
+</tr>
+<tr class="odd">
+<td>302</td>
+<td>Graphics: a shared-memory thumbnail cache for Cabinet, Album and the
+Desk; with the native Xe driver, NVMe to Arc B580 memory through
+Resizable BAR (peer to peer), with copies as the fallback</td>
+</tr>
+<tr class="even">
+<td>303</td>
+<td>Measuring: <code>IOSTAT</code> in Neo DOS and a Caretaker page
+(queues, depth, MB/s, which path), tests in CI with QEMU NVMe, help,
+demo and video</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>14 person-months</strong>: NVMe queues and IOMMU 4, I/O
+rings 2.5, huge pages and NUMA 2, namespaces, zstd and readahead 2, GPU
+P2P and thumbnail cache 2.5 (the native Xe driver itself is counted with
+the graphics work), measuring and docs 1.</p>
 <p>See also <a href="AMIGA.html">AMIGA.md</a>, <a
 href="THEMES.html">THEMES.md</a>, <a href="TASKS.html">TASKS.md</a>, <a
 href="PLAN9.html">PLAN9.md</a>, <a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>,

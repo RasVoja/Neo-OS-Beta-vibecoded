@@ -1771,7 +1771,7 @@ where the boot stopped, so:
    DNxHR proxy, AV1 delivery); 290 *Convert to…* by right-click, Smart
    Drop *Small for mail* and `CONVERT` in Neo DOS; 291 help, demo and
    video. Inspired by: Cinelerra (Linux, 2002), DaVinci Resolve proxies
-   (Blackmagic Design, 2010s), MovieShop (Amiga, 1990s). See
+   (Blackmagic Design, 2010s), MovieShop / VLab Motion (Macro System, Amiga, 1995). See
    [CREATIVE-APPS.md](CREATIVE-APPS.md). The leitmotiv *Ease of look,
    ease of feel, ease of work, and real fun* is official from this day
    (README, STATUS, FEATURES section 6, splash screen plan).
@@ -1788,6 +1788,14 @@ where the boot stopped, so:
    (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993),
    EmulationStation (2012), Attract-Mode (2013), Grunch (MorphOS,
    around 2012). About 8 person-months. See [GAMES.md](GAMES.md).
+24. I/O for modern hardware (planned 29 November 2026), steps 298 to
+   303: 298 NVMe with a queue per core and DMA through the IOMMU; 299
+   shared I/O rings in the io_uring way on `neo-ring`; 300 huge pages and
+   NUMA; 301 NVMe namespaces, zstd in the file system, readahead by kind
+   of file; 302 shared thumbnail cache and, with the native Xe driver,
+   NVMe to Arc B580 memory through Resizable BAR; 303 `IOSTAT`, Caretaker
+   page, tests. Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc.,
+   1995), io_uring (Linux, 2019). See [ADVANCED.md](ADVANCED.md), X19.
 
 ## Reset keys and console print lock
 
@@ -1994,3 +2002,28 @@ New:
   ps (Unix, 1973).
 - Test: a boot in `scripts/test-boot-x86_64.sh` types `write t1.txt hi`,
   `ver`, `mem`, `tasks`, `bootlg`, `boot.log usb`.
+
+## Steps 134 to 136: ENV: and ENVARC:
+
+The owner asked (29 November 2026) that ENVARC: be the protected copy of
+ENV:, the Amiga way. In Neo DOS now:
+
+- Step 134: `ENV:` is the settings in memory (the table `SET` and
+  `$name` use); `SETENV <name> <text>` changes only it (*Use*),
+  `SETENV SAVE <name> <text>` also writes `DH0:envarc/<name>` (*Save*);
+  `GETENV`, `UNSETENV [SAVE]`, `ENV` and `ENVARC` show and take away. At
+  every start `ENVARC:` is loaded into `ENV:` before the startup
+  sequence ("ENV: has N settings from ENVARC:").
+- Step 135: `ENVARC:` is protected: `DELETE`, `RENAME` and `MOVE` of a
+  file in it are refused with a plain message, a pattern (`DELETE
+  DH0:envarc/*`, `MOVE`) passes it by, and only `DELETE <file> FORCE`
+  or `UNSETENV SAVE <name>` take a setting away.
+- Step 136: `SETENV SAVE` alone keeps everything in `ENV:` in `ENVARC:`.
+- Inspired by: `ENV:` and `ENVARC:` with Use and Save in AmigaOS (Amiga,
+  1990).
+- Test: two boots in `scripts/test-boot-x86_64.sh`: the first saves
+  `boja`, is refused when deleting it (alone and by pattern); the second
+  finds it loaded from `ENVARC:`, saves all of `ENV:` and takes both away.
+- Also planned the same day: I/O for modern hardware (X19 in
+  [ADVANCED.md](ADVANCED.md), steps 298 to 303), and MovieShop credited
+  to Macro System (Amiga, 1995).

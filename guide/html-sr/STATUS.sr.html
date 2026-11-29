@@ -42,6 +42,11 @@ seli iz privatnog radnog repozitorijuma u ovaj, da bi drugi mogli da ga
 izgrade, pokrenu i dopune. Prag je dostignut 18. novembra 2026. i razvoj
 se nastavlja ovde.</p>
 <h2 id="oznake">Oznake</h2>
+<p><strong>ARM / aarch64: NETESTIRANO, NEISPRAVLJENO.</strong> Projekat
+nema Raspberry Pi 5 niti drugu ARM mašinu, pa aarch64 radi samo u
+QEMU-u; poznat je povremeni pad pri pokretanju i nije ispravljen. ARM
+testeri, molim prijavite kao Issue: <a
+href="../../fortress/src/arch/aarch64/README.sr.md">fortress/src/arch/aarch64/README.sr.md</a>.</p>
 <p>Svaka stavka ispod i u <a href="FEATURES.sr.html">FEATURES.sr.md</a>
 nosi jednu oznaku: <strong>[gotovo]</strong> radi i proverava se u CI-ju
 · <strong>[u izradi]</strong> gradi se sada · <strong>[lite]</strong>
@@ -420,6 +425,11 @@ novembar 2026), posle prvog izveštaja sa Threadripper-a: „Did you mean“
 za pogrešno otkucane komande (BOOT.LOG pokreće BOOTLOG), MEM/AVAIL,
 TASKS/STATUS, VER; običan WRITE na BOOT: (samo čitanje) ide na DH0:;
 HELP prelomljen na 80 kolona</label></li>
+<li><label><input type="checkbox" checked="" />Koraci 134 do 136 (29.
+novembar 2026): ENV: i ENVARC: u Neo DOS-u, po Amiginom: SETENV, GETENV,
+UNSETENV, ENV, ENVARC; ENVARC: na DH0: se učitava u ENV: pri svakom
+pokretanju i zaštićen je od DELETE, RENAME i MOVE (FORCE za izuzetak);
+SETENV SAVE čuva ceo ENV:</label></li>
 <li><label><input type="checkbox" checked="" />Koraci 126 do 130 (29.
 novembar 2026): sopstveni blok za svaki procesor (njegov broj, TSS i
 <code>syscall</code> stek, preko <code>swapgs</code>), osnova za niti na
@@ -481,9 +491,9 @@ href="HELP.sr.html">HELP.sr.md</a>).</li>
 <h2 id="ukupan-napredak-prema-specifikaciji">Ukupan napredak prema
 specifikaciji</h2>
 <p>Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350
-čovek-meseci. Do sada urađeno kodiranje iznosi oko 7 000 inženjerskih
-sati, otprilike 43,8 čovek-meseci ili 0,82% te procene (posle koraka
-133, 29. novembar 2026). To je seme jezgra i prva radna površina (sa
+čovek-meseci. Do sada urađeno kodiranje iznosi oko 7 160 inženjerskih
+sati, otprilike 44,8 čovek-meseci ili 0,84% te procene (posle koraka
+136, 29. novembar 2026). To je seme jezgra i prva radna površina (sa
 Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je
 ovo gornja granica.</p>
 <h2 id="konceptni-hardver-odvojeno">Konceptni hardver (odvojeno)</h2>

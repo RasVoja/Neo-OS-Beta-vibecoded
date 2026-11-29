@@ -738,8 +738,12 @@ dokumenti i podešavanja; svaki program čuva podešavanja u svom
 izolovanom <code>ENV:</code> folderu, čuva se poslednjih 10 verzija za
 vraćanje jednim klikom, Čuvar prvo bekapuje <code>ENVARC:</code>,
 Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga
-nikad ne dira. Inspirisano: AmigaOS <code>ENV:</code> i
-<code>ENVARC:</code> (AmigaOS 2.0, 1990), NixOS generacije (2006).</li>
+nikad ne dira. <strong>Prvi deo u ISO-u (koraci 134 do 136):</strong>
+<code>SETENV</code>, <code>SETENV SAVE</code>, <code>GETENV</code>,
+<code>ENV</code>, <code>ENVARC</code> u Neo DOS-u, <code>ENVARC:</code>
+se učitava pri pokretanju i zaštićen je od brisanja. Inspirisano:
+AmigaOS <code>ENV:</code> i <code>ENVARC:</code> (AmigaOS 2.0, 1990),
+NixOS generacije (2006).</li>
 <li><strong>Obnova na Grunch način [lite]:</strong> <em>Šta je novo</em>
 jednostavnim rečima i jedno dugme <em>Ažuriraj</em>; izdanja izvornih
 projekata i Neo zakrpe građeni i potpisani zajedno; diferencijalno
@@ -812,10 +816,31 @@ može; Smart Drop nudi <em>Malo za poštu</em>; <code>CONVERT</code> u Neo
 DOS-u.</li>
 <li>Inspirisano sa: Cinelerra (Heroine Virtual, Linux, 2002) i
 Cinelerra-GG (Linux, 2010-te), proksi tok rada DaVinci Resolve-a
-(Blackmagic Design, 2010-te), MovieShop (Amiga, 1990-te, VLab Motion;
-proizvođač i godina za proveru), preseti HandBrake-a (2003).</li>
+(Blackmagic Design, 2010-te), MovieShop / VLab Motion (Macro System,
+Amiga, 1995: nelinearna montaža, A/B roll prelazi, Motion-JPEG, slobodan
+pristup snimljenom materijalu), preseti HandBrake-a (2003).</li>
 <li>Koraci kodiranja 286 do 291, oko 9 čovek-meseci. Bez novih
 programa.</li>
+</ul>
+<p><strong>U/I za moderni hardver</strong> (dodato 29. novembra 2026;
+detalji u <a href="ADVANCED.sr.html">ADVANCED.sr.md</a>, X19)</p>
+<ul>
+<li><strong>Bez suvišne kopije, čekanja ili brave [lite]:</strong> NVMe
+sa redom po jezgru i DMA pravo u memoriju programa kroz IOMMU; zahtevi
+se predaju na deljenim prstenovima na io_uring način, mnogo odjednom;
+prstenovi bez brava između servisa.</li>
+<li><strong>Memorija blizu posla [lite]:</strong> velike stranice za keš
+fajlova, memorija blizu jezgra koje je koristi (NUMA), framebuffer
+write-combining (već urađeno, korak 125).</li>
+<li><strong>Sa diska na grafičku karticu [lite]:</strong> sa izvornim Xe
+drajverom NVMe pravo u memoriju Arc B580 kroz Resizable BAR; jedan
+zajednički keš sličica za Ormar, Album i Sto.</li>
+<li><strong>Disk [lite]:</strong> NVMe imenski prostori kao zasebni
+volumeni, zstd u sloju fajl sistema, čitanje unapred po vrsti
+fajla.</li>
+<li>Inspirisano sa: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995),
+io_uring (Linux, 2019).</li>
+<li>Koraci kodiranja 298 do 303, oko 14 čovek-meseci.</li>
 </ul>
 <p><strong>Ideje iz Plana 9</strong> (dodato 28. novembra 2026, omaž
 sistemu Plan 9 from Bell Labs i filmu Eda Vuda <em>Plan 9 from Outer

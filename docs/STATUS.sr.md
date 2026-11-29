@@ -8,6 +8,8 @@ Ova strana prati šta je urađeno, a šta planirano, oblast po oblast. Takođe o
 
 ## Oznake
 
+**ARM / aarch64: NETESTIRANO, NEISPRAVLJENO.** Projekat nema Raspberry Pi 5 niti drugu ARM mašinu, pa aarch64 radi samo u QEMU-u; poznat je povremeni pad pri pokretanju i nije ispravljen. ARM testeri, molim prijavite kao Issue: [fortress/src/arch/aarch64/README.sr.md](../fortress/src/arch/aarch64/README.sr.md).
+
 Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[gotovo]** radi i proverava se u CI-ju · **[u izradi]** gradi se sada · **[lite]** planirano za Neo Boing Platinum OS Lite na običnom x86_64 i ARM-u, može odmah u plan · **[koncept]** traži Neo hardver koji ne postoji (konceptni hardver). Sve što ne traži Neo hardver je [lite]. (U engleskoj verziji: [done], [next], [lite], [concept].)
 
 ## Prekretnice
@@ -85,6 +87,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
   - [x] Spremno za probe: USB uređaji se utiču i izvlače u radu (portovi na računaru i iza razdelnika), poruke pri pokretanju i USB i PCI uređaji na ekranu (`BOOTLOG`, `USB`, `PCI` u Neo DOS-u), vodič za probu i šablon za izveštaj ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md))
   - [x] Koraci 121 do 125 (28. novembar 2026): miševi i tableti u sopstvenom report protokolu (report deskriptori: ID izveštaja, 16-bitno pomeranje, točkić, apsolutne pozicije), USB krajnje tačke se resetuju posle zastoja; Ctrl, Alt, Shift i Neo taster stižu prozoru u fokusu uz svaki taster (Ctrl+C, Ctrl+X i ostali), numerička tastatura, Page Up i Down, F1 do F4; dugme za zatvaranje oslobađa memoriju prozora, drugi klik zatvara prozor programa koji ne odgovara; pokrenuta su sva jezgra procesora (ACPI MADT, INIT i SIPI, red poslova po jezgru sa krađom poslova, `CPU` u Neo DOS-u); framebuffer je write-combining (PAT) i kopira se po celim redovima
   - [x] Koraci 131 do 133 (29. novembar 2026), posle prvog izveštaja sa Threadripper-a: „Did you mean“ za pogrešno otkucane komande (BOOT.LOG pokreće BOOTLOG), MEM/AVAIL, TASKS/STATUS, VER; običan WRITE na BOOT: (samo čitanje) ide na DH0:; HELP prelomljen na 80 kolona
+  - [x] Koraci 134 do 136 (29. novembar 2026): ENV: i ENVARC: u Neo DOS-u, po Amiginom: SETENV, GETENV, UNSETENV, ENV, ENVARC; ENVARC: na DH0: se učitava u ENV: pri svakom pokretanju i zaštićen je od DELETE, RENAME i MOVE (FORCE za izuzetak); SETENV SAVE čuva ceo ENV:
   - [x] Koraci 126 do 130 (29. novembar 2026): sopstveni blok za svaki procesor (njegov broj, TSS i `syscall` stek, preko `swapgs`), osnova za niti na svim procesorima; sopstvena slika za svaki prozor (prevlačenje je samo pomera, program ništa ne crta); prozor može postati sopstveni ekran i povući se nadole za naslovnu traku, kao na Amigi (kutijica ekrana, kutijica dubine, Neo+F, Neo+M, Neo+N); prozori skliznu u Traku kad se umanje i iskliznu nazad; Sto tastaturom (Neo+Tab, Neo+H, Neo+W)
   - [ ] Prvo podizanje na pravim PC računarima
 - **Genode na seL4 (odluka 0001) [u izradi]:**
@@ -101,7 +104,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
 
 ## Ukupan napredak prema specifikaciji
 
-Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sada urađeno kodiranje iznosi oko 7 000 inženjerskih sati, otprilike 43,8 čovek-meseci ili 0,82% te procene (posle koraka 133, 29. novembar 2026). To je seme jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je ovo gornja granica.
+Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sada urađeno kodiranje iznosi oko 7 160 inženjerskih sati, otprilike 44,8 čovek-meseci ili 0,84% te procene (posle koraka 136, 29. novembar 2026). To je seme jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je ovo gornja granica.
 
 ## Konceptni hardver (odvojeno)
 
