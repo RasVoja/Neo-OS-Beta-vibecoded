@@ -54,4 +54,26 @@ Oko **10 čovek-meseci**: pregled hardvera 2, mašina za particije 3, ekrani ins
 
 **Jedinstvena funkcija 20** ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)): instaler pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji uklanja samo ono što je dodao.
 
+## Obnova na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra 2026)
+
+Obnova (potpisana A/B ažuriranja sa povratkom jednim klikom) već postoji u planu. Ovo joj daje lice koje svako može da koristi:
+
+- **Jedan prozor, jedno dugme.** Obnova pokazuje *Šta je novo* kao kratak spisak jednostavnim rečima za svaki deo (*Pregledač: stranice sa videom kreću brže*; *Tvrđava: ispravka za USB habove*), grupisano u **Sistem**, **Programi** i **Drajveri**, a svaki red može da se otvori za ceo spisak izmena i izvor. Ispod jedno dugme: **Ažuriraj**. Ništa drugo ne moraš da biraš, osim ako otvoriš *Detalji*, gde svaki program može da se zadrži.
+- **Izvorni projekti i Neo zajedno.** Mnogi delovi dolaze iz izvornih projekata (Mesa, Linux kod drajvera, WebKit, Piper, gThumb). Obnova sama prati njihova izdanja, dodaje Neo zakrpe, gradi ih i testira na Neo serverima za gradnju (ponovljivo, potpisano) i nudi ih kao jedno ažuriranje; nikad ne juriš više izvora.
+- **Samo ono što je promenjeno.** Ažuriranja su **diferencijalna**: preuzimaju se samo promenjeni blokovi slike sistema (statičke delte po uzoru na OSTree ili zchunk), pa je mala ispravka nekoliko megabajta, i na Raspberry Pi-ju sa sporom vezom. Cela slika ostaje dostupna za svežu kopiju.
+- **Tvoja podešavanja ostaju.** Novi sistem kreće sa netaknutim `ENVARC:` ([ADVANCED.sr.md](ADVANCED.sr.md), X17); ako nešto krene naopako, *Vrati nazad* jednim klikom vraća prethodni sistem.
+
+**Inspirisano (platforma, godina):** Grunch, MorphOS alat za ažuriranje programa sa spiskom izmena i jednim dugmetom (MorphOS, oko 2012; autora i godinu treba proveriti); OSTree statičke delte (2012) i zchunk (2018) za diferencijalno preuzimanje; ChromeOS A/B ažuriranja (2010-e).
+
+### Koraci kodiranja za prozor Obnove
+
+Posle koraka 278 ([ADVANCED.sr.md](ADVANCED.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 279 | Prozor Obnove: *Šta je novo* jednostavnim rečima po Sistemu, Programima i Drajverima, jedno dugme *Ažuriraj*, *Detalji* sa zadržavanjem po programu, *Vrati nazad*; tok izvornih izdanja sa Neo zakrpama na serverima za gradnju |
+| 280 | Diferencijalna ažuriranja: delte blokova slike sistema, nastavak posle prekinute veze, test koji u QEMU-u ažurira staru sliku u novu |
+
+Oko **4 čovek-meseca**: prozor Obnove i tok izvornih izdanja 2, diferencijalna ažuriranja 2.
+
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).

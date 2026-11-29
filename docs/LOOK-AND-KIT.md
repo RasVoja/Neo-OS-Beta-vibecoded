@@ -36,4 +36,17 @@ After step 221 ([MORPHOS.md](MORPHOS.md)):
 
 About **11 person-months**: gadget classes 4, theme file 2, icons 2 (mostly drawing), thumbnails 1, notification server 1, iconify and SSH 1.
 
+## ICE Look elements in the dark and high-contrast themes (added 29 November 2026)
+
+The QL-style **ICE Look** ([THEMES.md](THEMES.md)) turned out to be very readable, so four of its rules go into the system's **dark** and **high-contrast** themes as well. ICE Look and SymbOS Look stay separate themes of their own.
+
+| # | Rule | In the dark theme | In the high-contrast theme | Inspired by (platform, year) |
+| --- | --- | --- | --- | --- |
+| K8 | **Borders of at least 3 pixels** on windows, buttons and fields, so edges are seen without looking for them | 3 px, dark grey | 3 px, white | QL ICE (Eidersoft, 1985) and the QJump Pointer Environment (Sinclair QL, 1986) |
+| K9 | **White text on deep black**, no grey-on-grey | text #FFFFFF on #0A0A0A for content; softer grey only for secondary labels, still above 7:1 | always #FFFFFF on #000000 | QL screen modes (Sinclair QL, 1984) |
+| K10 | **One warm focus accent**: the window, field or button with the keyboard focus gets a red or orange frame, nothing else uses that colour | orange #FF8A00 | red #FF3B30, 4 px | the QL Pointer Environment's highlighted item (1986) |
+| K11 | **Square corners** (radius 0 to 2 px), so frames meet and nothing blurs at the edge | 2 px | 0 px | QL ICE windows (1985) |
+
+All values pass the contrast check in the theme file (K7); the screen reader and keyboard-only use ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), accessibility) are not changed. **Step 285** (after the news widget, step 284 in [FEATURES.md](FEATURES.md)): the four rules in the dark and high-contrast theme files, a contrast test, screenshots for both. About **0.5 person-months**.
+
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).

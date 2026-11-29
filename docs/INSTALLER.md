@@ -54,4 +54,26 @@ About **10 person-months**: hardware check 2, partition engine 3, installer scre
 
 **Unique feature 20** ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)): the installer shows its whole plan in plain sentences and keeps an undo record that removes only what it added.
 
+## Renewal, the Grunch way: one window, one button (added 29 November 2026)
+
+Renewal (signed A/B updates with one-click return) already exists in the plan. This gives it a face that anyone can use:
+
+- **One window, one button.** Renewal shows *What is new* as a short list in plain words for each part (*Browser: pages with video start faster*; *Fortress: fix for USB hubs*), grouped into **System**, **Programs** and **Drivers**, each line openable for the full change log and its source. Below it one button: **Update**. Nothing else to choose, unless you open *Details*, where each program can be held back.
+- **Upstream and Neo together.** Many parts come from upstream projects (Mesa, the Linux driver code, WebKit, Piper, gThumb). Renewal follows their releases by itself, applies the Neo patches on top, builds and tests them on the Neo build servers (reproducible, signed), and offers them as one update; you never chase several sources.
+- **Only what changed.** Updates are **differential**: only the changed blocks of the system image are downloaded (OSTree-style static deltas or zchunk), so a small fix is a few megabytes, also on a Raspberry Pi on a slow line. The full image stays available for a fresh copy.
+- **Your settings stay.** The new system starts with your `ENVARC:` untouched ([ADVANCED.md](ADVANCED.md), X17); if anything goes wrong, *Go back* returns the previous system in one click.
+
+**Inspired by (platform, year):** Grunch, the MorphOS software update tool with a list of changes and one update button (MorphOS, around 2012; author and year to be checked); OSTree static deltas (2012) and zchunk (2018) for differential downloads; ChromeOS A/B updates (2010s).
+
+### Coding steps for the Renewal window
+
+After step 278 ([ADVANCED.md](ADVANCED.md)):
+
+| Step | Work |
+| --- | --- |
+| 279 | Renewal window: *What is new* in plain words by System, Programs and Drivers, one *Update* button, *Details* with hold-back per program, *Go back*; the upstream feed with Neo patches on the build servers |
+| 280 | Differential updates: block deltas of the system image, resume after a lost connection, a test that updates an old image to a new one in QEMU |
+
+About **4 person-months**: Renewal window and the upstream feed 2, differential updates 2.
+
 See also [BUILD-ISO.md](BUILD-ISO.md), [SECURE-BOOT.md](SECURE-BOOT.md), [TEST-MACHINES.md](TEST-MACHINES.md), [FEATURES.md](FEATURES.md).

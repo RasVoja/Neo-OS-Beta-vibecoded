@@ -288,6 +288,121 @@ kodirano”.</p>
 Sami drajveri za montiranje ostaju računati u <a
 href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a> i <a
 href="ADVANCED.sr.html">ADVANCED.sr.md</a>.</p>
+<h2 id="u-planu-imenovani-ui-handleri-i-speak-dodato-29-novembra-2026">U
+planu: imenovani U/I handleri i SPEAK (dodato 29. novembra 2026)</h2>
+<p>U AmigaDOS-u ime sa dvotačkom nije uvek disk: <code>NIL:</code> guta
+sve, <code>CON:</code> je prozor, <code>PIPE:</code> spaja dva programa,
+a mrežni stekovi su dodali <code>TCP:</code>. Plan 9 je istu misao odveo
+dalje: mreža je folder (<code>/net/tcp</code>). Neo DOS dobija oboje,
+kroz Neo sistem montiranja (<a href="PLAN9.sr.html">PLAN9.sr.md</a>), pa
+handler radi svuda gde radi ime fajla: <code>&gt;</code>,
+<code>&gt;&gt;</code>, <code>&lt;</code>, <code>COPY</code>,
+<code>TYPE</code>, skripte i Neo BASIC <code>OPEN</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo DOS-u</th>
+<th>Šta radi</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D12</td>
+<td><strong><code>&gt;NIL:</code></strong></td>
+<td>Baca izlaz: <code>COPY #? RAM: &gt;NIL:</code> kopira tiho;
+<code>&lt;NIL:</code> daje programu prazan ulaz. Poruke o greškama i
+dalje idu u prozor, osim ako napišeš <code>*&gt;NIL:</code></td>
+<td>AmigaDOS <code>NIL:</code> (AmigaOS 1.0, 1985)</td>
+<td>Unix <code>/dev/null</code> (1971), MS-DOS <code>NUL</code></td>
+</tr>
+<tr class="even">
+<td>D13</td>
+<td><strong><code>PIPE:</code></strong></td>
+<td>Imenovana cev između dva zadatka: <code>LIST &gt;PIPE:fajlovi</code>
+u jednom prozoru, <code>SORT &lt;PIPE:fajlovi</code> u drugom;
+<code>|</code> u jednom redu ostaje kao današnji kratki oblik</td>
+<td>AmigaDOS handler <code>PIPE:</code> (AmigaOS 1.3, 1988); Unix cevi
+(1973)</td>
+<td>Unix imenovane cevi (<code>mkfifo</code>), Windows named pipes</td>
+</tr>
+<tr class="odd">
+<td>D14</td>
+<td><strong><code>TCP:host:port</code> i
+<code>UDP:host:port</code></strong></td>
+<td>Mrežna veza kao fajl: <code>ECHO "GET /" &gt;TCP:pi.local:80</code>,
+<code>TYPE TCP:time.example:13</code>,
+<code>COPY izvestaj.txt TCP:nas.local:9000</code>;
+<code>TCP:LISTEN:9000</code> čeka jednu dolaznu vezu.
+<strong>Brava</strong> pita prvi put kad skripta otvori mrežu, beleži
+svaku vezu, a Dečja soba uopšte nema <code>TCP:</code></td>
+<td>Handler <code>TCP:</code> iz AmiTCP-a (Amiga, 1990-e; detalj treba
+proveriti); Plan 9 <code>/net/tcp</code> (Bell Labs, 1992)</td>
+<td><code>netcat</code> (1995), Bash <code>/dev/tcp</code> (1990-e)</td>
+</tr>
+<tr class="even">
+<td>D15</td>
+<td><strong><code>SPEAK "tekst"</code> i
+<code>&gt;SPEAK:</code></strong></td>
+<td>Čita tekst naglas: <code>SPEAK "Kopiranje je gotovo"</code>,
+<code>TYPE pesma.txt &gt;SPEAK:</code>,
+<code>SPEAK FILE HOME:Pismo.txt VOICE srpski RATE 90</code>. Samo
+lokalni glasovi, ništa ne ide na internet: <strong>Piper</strong> za
+prirodne glasove (prvo srpski i engleski UK/US),
+<strong>espeak-ng</strong> kao mala zamena za svaki drugi jezik. Isti
+govorni servis daje <strong>Pročitaj naglas</strong> na desni klik na
+bilo koji tekst u Peru, Pismu, Listaj i Pregledaču, sa označenom reči
+koja se čita</td>
+<td>AmigaOS <code>SAY</code> i handler <code>SPEAK:</code> sa
+<code>narrator.device</code> (Commodore, AmigaOS 1.0 do 1.3, 1985)</td>
+<td>macOS <code>say</code> (2000-e), Windows Narrator (2000), Orca</td>
+</tr>
+</tbody>
+</table>
+<p>Pravila: handleri slušaju Bravu isto kao fajlovi; <code>TCP:</code> i
+<code>UDP:</code> su isključeni za skripte koje su stigle sa interneta
+dok ih ne dozvoliš; <code>SPEAK</code> ćuti kad je zvuk utišan i poštuje
+<em>Ne uznemiravaj</em>. <code>SPEAK</code> i <em>Pročitaj naglas</em>
+su deo i pristupačnosti (<a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>).</p>
+<h3 id="koraci-kodiranja-za-handlere-i-speak">Koraci kodiranja za
+handlere i SPEAK</h3>
+<p>Posle koraka 273 (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>274</td>
+<td><code>NIL:</code> i <code>PIPE:</code> kao Neo handleri montiranja;
+<code>&gt;</code>, <code>&gt;&gt;</code>, <code>&lt;</code> i
+<code>*&gt;</code> stižu do bilo kog handlera; i Neo BASIC
+<code>OPEN</code></td>
+</tr>
+<tr class="even">
+<td>275</td>
+<td>Handleri <code>TCP:</code> i <code>UDP:</code> (povezivanje i
+<code>LISTEN</code>), pitanje Brave i spisak veza, isključeno u Dečjoj
+sobi</td>
+</tr>
+<tr class="odd">
+<td>276</td>
+<td>Govorni servis (Piper, espeak-ng kao zamena), <code>SPEAK</code> i
+<code>SPEAK:</code>, <em>Pročitaj naglas</em> na desni klik u Peru,
+Pismu, Listaj i Pregledaču</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>2,5 čovek-meseca</strong>: <code>NIL:</code> i
+<code>PIPE:</code> 0,5, <code>TCP:</code> i <code>UDP:</code> sa Bravom
+1, govorni servis i <em>Pročitaj naglas</em> 1. Glasovi za ostale jezike
+dolaze iz jezičkih paketa.</p>
 <p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a> (odeljak 8j, Neo
 DOS), <a href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
 href="MORPHOS.sr.html">MORPHOS.sr.md</a>, <a

@@ -149,6 +149,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Neo BASIC raste, i izgled QL-a:** najbolje iz SuperBASIC-a sa Sinclair QL-a sa Toolkit II, NextBASIC-a sa ZX Spectrum Next-a i BASIC-a 65 sa MEGA65 ulazi u Neo BASIC: procedure i petlje sa imenom, `WHEN ERRor`, fajlovi i zadaci iz Toolkit II, sprajtovi, `PLAY`, podeljeni uređivač i taster za zamrzavanje. Izborna tema **ICE Look** donosi QL-ove boje papira i mastila i četvrtaste prozore, a **SymbOS Look** kompaktan sto u stilu Windows-a 95 po SymbOS-u sa Amstrad CPC-a; probaj oba u [demou tema](docs/html/sr/demo/neo-teme.html) ([docs/NEO-BASIC.sr.md](docs/NEO-BASIC.sr.md), [docs/THEMES.sr.md](docs/THEMES.sr.md)). Iz **OS-9** (Microware, 1979): moduli provereni pre učitavanja, deljeni moduli, imenovani deljeni podaci i grupe zadataka ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), koraci 270 do 273).
 
+**Tvoj deo računara, bolje čuvan:** sistem je potpisan sloj samo za čitanje, pa su zaista tvoji samo dokumenti i podešavanja. Svaki program sada čuva podešavanja u svom `ENV:` folderu sa deset verzija unazad, Čuvar ih prvo bekapuje, a ažuriranje ih nikad ne dira (po AmigaOS `ENV:`/`ENVARC:` i NixOS generacijama). Novo u planu je i: `>NIL:`, `PIPE:`, `TCP:` i `SPEAK` u Neo DOS-u, Obnova sa jednim dugmetom *Ažuriraj* po MorphOS Grunch-u, AutoTune za tvoj procesor, čuvari ekrana iz Skrivene škrinje, vidžet vesti sa redom za čitanje bez interneta, pravila ICE Look-a u tamnoj i kontrastnoj temi i borbena vožnja Potjera ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), koraci 274 do 285).
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |

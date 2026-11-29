@@ -150,6 +150,29 @@ In the spirit of the *silly walk* option in some comedy games: a mode where the 
 
 See the [README](../README.md#slogans). The motto: **Every idea has its place, in the right time and with the right tool.**
 
+## Screen savers from the Hidden Treasure (added 29 November 2026)
+
+The hidden Neo DOS friends get a second life as **screen savers** and idle pictures, drawn by Neo, in the system's own style:
+
+| Screen saver | What you see | Start by hand |
+| --- | --- | --- |
+| **Boing** | the platinum ball bounces across the dark screen with its shadow and a soft *boing* on the floor (sound off by default) | `BLANKER BOING` |
+| **Plan 9** | flying saucers on visible strings drift over a cardboard city, with Criswell's greeting at the bottom now and then | `BLANKER PLAN9` |
+| **Knight** | the knight walks across a meadow, stops at a shrubbery, and walks on | `BLANKER KNIGHT` |
+| **Ulla** | the Martian tripod strides slowly over the hills at dusk; *No panic* | `BLANKER ULLA` |
+| **Haiku poet** | a dark, quiet screen; every minute a new haiku fades in, in Serbian or English, from the HAIKU set | `BLANKER HAIKU` |
+| **Dijana's day** | Dijana's existing screen saver, for children's accounts | `BLANKER DIJANA` |
+
+- **How to start one:** right-click the desk › **Screen saver** › pick one (with a small live preview and *After 5, 10, 20 minutes*); or `BLANKER <name>` in Neo DOS starts it now; `BLANKER AUTO` lets the system pick a different one each time; `BLANKER LIST` shows all. The command words of the eggs also work: `BOING SAVER`.
+- **Idle animation:** with *Idle pictures* on, after a few quiet minutes the chosen one plays in a corner of the desk only, before the screen goes dark.
+- **The rules above still hold:** never on battery (then the screen just goes dark), never with *reduce motion* (Haiku poet only, which does not move), never during a presentation, a video or a full-screen game; any key or mouse movement ends it at once, and the screen lock, when on, comes after it as usual. Children's accounts get Boing, Haiku poet and Dijana's day.
+
+**Inspired by (platform, year):** Amiga Blanker commodity and screen blankers (AmigaOS 2.0, 1990); After Dark screen savers (Berkeley Systems, Mac, 1989); the Amiga Boing Ball demo (1984) for the ball. All drawings are Neo's own.
+
+### Coding steps
+
+After step 282 ([ADVANCED.md](ADVANCED.md)): **step 283**, the Blanker service in the compositor (idle timer, battery, *reduce motion*, full-screen and presentation checks), the six screen savers, the desk menu with preview, `BLANKER` in Neo DOS. About **1.5 person-months**.
+
 ## Rules for every joke
 
 1. It never hides the real message: an error first says what happened and what to do.

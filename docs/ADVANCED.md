@@ -72,4 +72,52 @@ After step 269 ([THEMES.md](THEMES.md)):
 
 About **6 person-months**: module check and signatures 2, shared modules 1.5, named data 1, groups and aging 1.5.
 
+## Your part of the computer: settings in ENV:, kept and taken back (added 29 November 2026)
+
+The question behind this section: *if the system is stable, protected and cannot be changed by programs, then what is really yours is your documents and your settings, so should the settings not be kept and backed up much better?* Yes. NBPOS makes that the rule.
+
+**Three layers, and only two are yours:**
+
+1. **The system** (`SYS:`) is one signed, read-only image. Renewal replaces it whole (A/B), so nothing a program does can damage it, and it never needs a backup: a fresh copy is always one download away.
+2. **Your documents** (`HOME:`) are kept by Keeper and Chronos, as today.
+3. **Your settings** are `ENV:`. Every program, and the system's own Settings, writes its settings **only** there, never into `SYS:`. Caches and thumbnails go to `T:` and are never backed up, because they can always be made again.
+
+| # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
+| --- | --- | --- | --- | --- |
+| X17 | **ENV: with versions and a backup** | `ENV:` is the live copy in memory, `ENVARC:` the kept copy on disk, the Amiga way: *Use* changes `ENV:` only (gone at restart), *Save* writes both. New in NBPOS: every program gets **its own isolated folder** (`ENV:Quill/`, `ENV:Letter/`), and Lock lets a program see only its own; every *Save* keeps a **version**, the **last 10** per program, so Settings › *History* shows *Quill, yesterday 18:40, font changed* and takes it back with one click; Neo DOS `ENV HISTORY Quill` and `ENV RESTORE Quill 3` do the same. **Renewal never touches `ENVARC:`**, so a new system starts with all your settings; a setting the new version no longer understands is kept aside, not deleted. **Keeper backs up `ENVARC:` first**, small and often, and an optional **Syncthing** folder carries it to your other NBPOS computers (per program, your choice, encrypted, no cloud account). *Export my settings* makes one file you can carry on a stick | AmigaOS `ENV:` and `ENVARC:` with *Use* and *Save* (AmigaOS 2.0, 1990; `ENV:` already in AmigaOS 1.3, detail to be checked); NixOS generations you can boot back to (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue with OSTree (2018), macOS Time Machine for preferences, Windows roaming profiles |
+
+How this changes the work: a program that writes outside its `ENV:` folder (or into `SYS:`) is refused by Lock with a plain message, and Treasury marks such programs. Linux box programs get the same through their own `ENV:LinuxBox/<program>/` folder mapped to their `~/.config`.
+
+## AutoTune: the system tunes itself to your computer (added 29 November 2026)
+
+| # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
+| --- | --- | --- | --- | --- |
+| X18 | **AutoTune** | Three steps, each one optional and each one reversible. **1. The right build at install:** Treasury and Renewal carry Neo programs built for several processor levels (x86-64-v2, v3 with AVX2, v4 with AVX-512; ARMv8.0 and ARMv8.2 for the Raspberry Pi 5) and install the one this processor has; Neo libraries also choose the fastest code path while running (runtime CPU feature detection), so one image runs on an old PC and is fast on the Zen 2 reference. **2. Learning from use:** after about **24 hours of real use**, the profile of what you actually run (counted on this computer only, never sent) is used to rebuild the busiest Neo programs with profile-guided optimisation (PGO) in the background, on mains power, when the computer is idle; the new build is checked, signed with this computer's own key and kept beside the original, and Settings › *This computer* › *AutoTune* shows what got faster and can go back. **3. The graphics card helps:** thumbnails, picture scaling, video decoding and the Album and Reader previews go to GPU compute (Vulkan compute, VA-API) when the card can do it, on the Arc B580 and on the Pi 5's VideoCore | Apple Rosetta 2 ahead-of-time translation, done once at install (macOS 11, 2020); Android ART profile-guided compilation from real use (Android 7, 2016) | Gentoo builds for the local CPU (2002), Clear Linux function multi-versioning (2015), glibc hwcaps (2020) |
+
+The signed, reproducible build from Treasury always stays the reference: AutoTune never replaces it, and *Safe start* in the boot menu (X2) uses only the original builds.
+
+## Amithlon and Umilator: proof that the plan is sound (added 29 November 2026)
+
+**Amithlon** (Haage & Partner, 2002, by Bernie Meyer) ran AmigaOS 3.9 on ordinary PCs: a small, cut-down Linux kernel did only the hardware (disk, network, graphics, sound) and the Amiga system ran **above it** as the real operating system, faster than any Amiga of its day. **Umilator** (early 2000s, details to be checked) did a similar thing: a Linux base that started straight into an Amiga system, so the user never saw Linux. Both showed that a classic, small, friendly system can live on PC hardware by **borrowing Linux's drivers without becoming a Linux desktop**.
+
+That is exactly the NBPOS design: Fortress, the Neo services and Neo Kit are the operating system; Linux is only a **hardware layer** (driver domains) and the Linux box for ready-made programs. NBPOS is a **native OS above a Linux HAL, not a desktop inside Linux**. What NBPOS adds to the old lesson: the Linux part is isolated (it cannot reach your files or the system), and the long-term plan moves drivers into native Fortress components one by one. Amithlon ended over licensing of the Amiga system, not over technology; NBPOS is GPLv3 from the first line, so it cannot end that way. See also [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md).
+
+### Coding steps for ENV: and AutoTune
+
+After step 276 ([NEO-DOS.md](NEO-DOS.md)):
+
+| Step | Work |
+| --- | --- |
+| 277 | `ENV:` and `ENVARC:` with *Use* and *Save*, one isolated folder per program under Lock, Linux box `~/.config` mapped into `ENV:LinuxBox/` |
+| 278 | Ten versions per program, Settings › *History* and `ENV HISTORY`/`ENV RESTORE`, Keeper backs up `ENVARC:` first, optional Syncthing per program, *Export my settings*; Renewal leaves `ENVARC:` alone |
+
+Steps 279 and 280 are the Renewal window ([INSTALLER.md](INSTALLER.md)), then:
+
+| Step | Work |
+| --- | --- |
+| 281 | AutoTune 1: builds for several processor levels in Treasury and Renewal, the installer picks one; runtime CPU feature detection in Neo libraries |
+| 282 | AutoTune 2 and 3: local use profile, PGO rebuild in the background with this computer's key and a way back; GPU compute for thumbnails, scaling and video |
+
+About **8 person-months**: `ENV:` with isolation 1.5, versions, history and backup 2, AutoTune builds and detection 1.5, PGO rebuild and GPU compute 3. Amithlon and Umilator are a design note, with no step of their own.
+
 See also [AMIGA.md](AMIGA.md), [THEMES.md](THEMES.md), [TASKS.md](TASKS.md), [PLAN9.md](PLAN9.md), [BEOS-HAIKU.md](BEOS-HAIKU.md), [MORPHOS.md](MORPHOS.md), [INSTALLER.md](INSTALLER.md), [FEATURES.md](FEATURES.md).

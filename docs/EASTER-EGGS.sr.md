@@ -150,6 +150,29 @@ U duhu opcije *silly walk* iz nekih komičnih igara: mod u kom sistem pravi buda
 
 Vidi [README](../README.sr.md#slogani). Moto: **Svaka ideja ima svoje mesto, u pravo vreme i sa pravim alatom.**
 
+## Čuvari ekrana iz Skrivene škrinje (dodato 29. novembra 2026)
+
+Skriveni drugari iz Neo DOS-a dobijaju drugi život kao **čuvari ekrana** i slike u mirovanju, koje Neo crta, u sopstvenom stilu sistema:
+
+| Čuvar ekrana | Šta vidiš | Ručno pokretanje |
+| --- | --- | --- |
+| **Boing** | platinasta loptica skače preko tamnog ekrana sa senkom i tihim *boing* na podu (zvuk je podrazumevano isključen) | `BLANKER BOING` |
+| **Plan 9** | leteći tanjiri na vidljivim koncima plove iznad grada od kartona, a povremeno se dole pojavi Krizvelov pozdrav | `BLANKER PLAN9` |
+| **Vitez** | vitez hoda preko livade, stane kod žbuna i nastavi dalje | `BLANKER KNIGHT` |
+| **Ulla** | marsovski tronožac sporo korača preko brda u sumrak; *No panic* | `BLANKER ULLA` |
+| **Pesnik haikua** | taman, miran ekran; svakog minuta polako se pojavi novi haiku, na srpskom ili engleskom, iz HAIKU zbirke | `BLANKER HAIKU` |
+| **Dijanin dan** | postojeći Dijanin čuvar ekrana, za dečje naloge | `BLANKER DIJANA` |
+
+- **Kako se pokreće:** desni klik na sto › **Čuvar ekrana** › izaberi (sa malim živim pregledom i *Posle 5, 10, 20 minuta*); ili `BLANKER <ime>` u Neo DOS-u pokreće odmah; `BLANKER AUTO` pušta sistem da svaki put izabere drugi; `BLANKER LIST` pokazuje sve. Rade i reči samih jaja: `BOING SAVER`.
+- **Animacija u mirovanju:** uz uključene *Slike u mirovanju*, posle nekoliko mirnih minuta izabrani se pusti samo u uglu stola, pre nego što se ekran zatamni.
+- **Pravila iznad i dalje važe:** nikad na bateriji (tada se ekran samo zatamni), nikad uz *smanji pokrete* (samo Pesnik haikua, koji se ne pomera), nikad tokom prezentacije, videa ili igre preko celog ekrana; svaki taster ili pomeranje miša ga odmah gasi, a zaključavanje ekrana, kad je uključeno, dolazi posle njega kao i obično. Dečji nalozi dobijaju Boing, Pesnika haikua i Dijanin dan.
+
+**Inspirisano (platforma, godina):** Amiga Blanker commodity i zatamnjivači ekrana (AmigaOS 2.0, 1990); After Dark čuvari ekrana (Berkeley Systems, Mac, 1989); Amiga Boing Ball demo (1984) za lopticu. Svi crteži su Neo crteži.
+
+### Koraci kodiranja
+
+Posle koraka 282 ([ADVANCED.sr.md](ADVANCED.sr.md)): **korak 283**, servis Blanker u kompozitoru (brojač mirovanja, provere baterije, *smanji pokrete*, celog ekrana i prezentacije), šest čuvara ekrana, meni stola sa pregledom, `BLANKER` u Neo DOS-u. Oko **1,5 čovek-meseca**.
+
 ## Pravila za svaku šalu
 
 1. Nikad ne krije pravu poruku: greška prvo kaže šta se desilo i šta da se uradi.

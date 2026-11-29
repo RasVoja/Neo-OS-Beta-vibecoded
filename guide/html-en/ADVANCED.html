@@ -416,6 +416,197 @@ exception (X15, X16)</td>
 </table>
 <p>About <strong>6 person-months</strong>: module check and signatures
 2, shared modules 1.5, named data 1, groups and aging 1.5.</p>
+<h2
+id="your-part-of-the-computer-settings-in-env-kept-and-taken-back-added-29-november-2026">Your
+part of the computer: settings in ENV:, kept and taken back (added 29
+November 2026)</h2>
+<p>The question behind this section: <em>if the system is stable,
+protected and cannot be changed by programs, then what is really yours
+is your documents and your settings, so should the settings not be kept
+and backed up much better?</em> Yes. NBPOS makes that the rule.</p>
+<p><strong>Three layers, and only two are yours:</strong></p>
+<ol type="1">
+<li><strong>The system</strong> (<code>SYS:</code>) is one signed,
+read-only image. Renewal replaces it whole (A/B), so nothing a program
+does can damage it, and it never needs a backup: a fresh copy is always
+one download away.</li>
+<li><strong>Your documents</strong> (<code>HOME:</code>) are kept by
+Keeper and Chronos, as today.</li>
+<li><strong>Your settings</strong> are <code>ENV:</code>. Every program,
+and the system's own Settings, writes its settings <strong>only</strong>
+there, never into <code>SYS:</code>. Caches and thumbnails go to
+<code>T:</code> and are never backed up, because they can always be made
+again.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X17</td>
+<td><strong>ENV: with versions and a backup</strong></td>
+<td><code>ENV:</code> is the live copy in memory, <code>ENVARC:</code>
+the kept copy on disk, the Amiga way: <em>Use</em> changes
+<code>ENV:</code> only (gone at restart), <em>Save</em> writes both. New
+in NBPOS: every program gets <strong>its own isolated folder</strong>
+(<code>ENV:Quill/</code>, <code>ENV:Letter/</code>), and Lock lets a
+program see only its own; every <em>Save</em> keeps a
+<strong>version</strong>, the <strong>last 10</strong> per program, so
+Settings › <em>History</em> shows <em>Quill, yesterday 18:40, font
+changed</em> and takes it back with one click; Neo DOS
+<code>ENV HISTORY Quill</code> and <code>ENV RESTORE Quill 3</code> do
+the same. <strong>Renewal never touches <code>ENVARC:</code></strong>,
+so a new system starts with all your settings; a setting the new version
+no longer understands is kept aside, not deleted. <strong>Keeper backs
+up <code>ENVARC:</code> first</strong>, small and often, and an optional
+<strong>Syncthing</strong> folder carries it to your other NBPOS
+computers (per program, your choice, encrypted, no cloud account).
+<em>Export my settings</em> makes one file you can carry on a stick</td>
+<td>AmigaOS <code>ENV:</code> and <code>ENVARC:</code> with <em>Use</em>
+and <em>Save</em> (AmigaOS 2.0, 1990; <code>ENV:</code> already in
+AmigaOS 1.3, detail to be checked); NixOS generations you can boot back
+to (Eelco Dolstra, Nix 2003, NixOS 2006)</td>
+<td>Fedora Silverblue with OSTree (2018), macOS Time Machine for
+preferences, Windows roaming profiles</td>
+</tr>
+</tbody>
+</table>
+<p>How this changes the work: a program that writes outside its
+<code>ENV:</code> folder (or into <code>SYS:</code>) is refused by Lock
+with a plain message, and Treasury marks such programs. Linux box
+programs get the same through their own
+<code>ENV:LinuxBox/&lt;program&gt;/</code> folder mapped to their
+<code>~/.config</code>.</p>
+<h2
+id="autotune-the-system-tunes-itself-to-your-computer-added-29-november-2026">AutoTune:
+the system tunes itself to your computer (added 29 November 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X18</td>
+<td><strong>AutoTune</strong></td>
+<td>Three steps, each one optional and each one reversible. <strong>1.
+The right build at install:</strong> Treasury and Renewal carry Neo
+programs built for several processor levels (x86-64-v2, v3 with AVX2, v4
+with AVX-512; ARMv8.0 and ARMv8.2 for the Raspberry Pi 5) and install
+the one this processor has; Neo libraries also choose the fastest code
+path while running (runtime CPU feature detection), so one image runs on
+an old PC and is fast on the Zen 2 reference. <strong>2. Learning from
+use:</strong> after about <strong>24 hours of real use</strong>, the
+profile of what you actually run (counted on this computer only, never
+sent) is used to rebuild the busiest Neo programs with profile-guided
+optimisation (PGO) in the background, on mains power, when the computer
+is idle; the new build is checked, signed with this computer's own key
+and kept beside the original, and Settings › <em>This computer</em> ›
+<em>AutoTune</em> shows what got faster and can go back. <strong>3. The
+graphics card helps:</strong> thumbnails, picture scaling, video
+decoding and the Album and Reader previews go to GPU compute (Vulkan
+compute, VA-API) when the card can do it, on the Arc B580 and on the Pi
+5's VideoCore</td>
+<td>Apple Rosetta 2 ahead-of-time translation, done once at install
+(macOS 11, 2020); Android ART profile-guided compilation from real use
+(Android 7, 2016)</td>
+<td>Gentoo builds for the local CPU (2002), Clear Linux function
+multi-versioning (2015), glibc hwcaps (2020)</td>
+</tr>
+</tbody>
+</table>
+<p>The signed, reproducible build from Treasury always stays the
+reference: AutoTune never replaces it, and <em>Safe start</em> in the
+boot menu (X2) uses only the original builds.</p>
+<h2
+id="amithlon-and-umilator-proof-that-the-plan-is-sound-added-29-november-2026">Amithlon
+and Umilator: proof that the plan is sound (added 29 November 2026)</h2>
+<p><strong>Amithlon</strong> (Haage &amp; Partner, 2002, by Bernie
+Meyer) ran AmigaOS 3.9 on ordinary PCs: a small, cut-down Linux kernel
+did only the hardware (disk, network, graphics, sound) and the Amiga
+system ran <strong>above it</strong> as the real operating system,
+faster than any Amiga of its day. <strong>Umilator</strong> (early
+2000s, details to be checked) did a similar thing: a Linux base that
+started straight into an Amiga system, so the user never saw Linux. Both
+showed that a classic, small, friendly system can live on PC hardware by
+<strong>borrowing Linux's drivers without becoming a Linux
+desktop</strong>.</p>
+<p>That is exactly the NBPOS design: Fortress, the Neo services and Neo
+Kit are the operating system; Linux is only a <strong>hardware
+layer</strong> (driver domains) and the Linux box for ready-made
+programs. NBPOS is a <strong>native OS above a Linux HAL, not a desktop
+inside Linux</strong>. What NBPOS adds to the old lesson: the Linux part
+is isolated (it cannot reach your files or the system), and the
+long-term plan moves drivers into native Fortress components one by one.
+Amithlon ended over licensing of the Amiga system, not over technology;
+NBPOS is GPLv3 from the first line, so it cannot end that way. See also
+<a href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>.</p>
+<h3 id="coding-steps-for-env-and-autotune">Coding steps for ENV: and
+AutoTune</h3>
+<p>After step 276 (<a href="NEO-DOS.html">NEO-DOS.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>277</td>
+<td><code>ENV:</code> and <code>ENVARC:</code> with <em>Use</em> and
+<em>Save</em>, one isolated folder per program under Lock, Linux box
+<code>~/.config</code> mapped into <code>ENV:LinuxBox/</code></td>
+</tr>
+<tr class="even">
+<td>278</td>
+<td>Ten versions per program, Settings › <em>History</em> and
+<code>ENV HISTORY</code>/<code>ENV RESTORE</code>, Keeper backs up
+<code>ENVARC:</code> first, optional Syncthing per program, <em>Export
+my settings</em>; Renewal leaves <code>ENVARC:</code> alone</td>
+</tr>
+</tbody>
+</table>
+<p>Steps 279 and 280 are the Renewal window (<a
+href="INSTALLER.html">INSTALLER.md</a>), then:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>281</td>
+<td>AutoTune 1: builds for several processor levels in Treasury and
+Renewal, the installer picks one; runtime CPU feature detection in Neo
+libraries</td>
+</tr>
+<tr class="even">
+<td>282</td>
+<td>AutoTune 2 and 3: local use profile, PGO rebuild in the background
+with this computer's key and a way back; GPU compute for thumbnails,
+scaling and video</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>8 person-months</strong>: <code>ENV:</code> with
+isolation 1.5, versions, history and backup 2, AutoTune builds and
+detection 1.5, PGO rebuild and GPU compute 3. Amithlon and Umilator are
+a design note, with no step of their own.</p>
 <p>See also <a href="AMIGA.html">AMIGA.md</a>, <a
 href="THEMES.html">THEMES.md</a>, <a href="TASKS.html">TASKS.md</a>, <a
 href="PLAN9.html">PLAN9.md</a>, <a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>,

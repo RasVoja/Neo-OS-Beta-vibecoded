@@ -50,4 +50,29 @@ Posle koraka 244 ([ADVANCED.sr.md](ADVANCED.sr.md)):
 
 Oko **5 čovek-meseci**: šabloni 0,5, `ASSIGN` 1, tok skripte 0,7, kodne strane i prioritet 0,5, montiranje i `MIRROR` 1,2, `AUTOMATE` i mrežne naredbe 1,1. Sami drajveri za montiranje ostaju računati u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) i [ADVANCED.sr.md](ADVANCED.sr.md).
 
+## U planu: imenovani U/I handleri i SPEAK (dodato 29. novembra 2026)
+
+U AmigaDOS-u ime sa dvotačkom nije uvek disk: `NIL:` guta sve, `CON:` je prozor, `PIPE:` spaja dva programa, a mrežni stekovi su dodali `TCP:`. Plan 9 je istu misao odveo dalje: mreža je folder (`/net/tcp`). Neo DOS dobija oboje, kroz Neo sistem montiranja ([PLAN9.sr.md](PLAN9.sr.md)), pa handler radi svuda gde radi ime fajla: `>`, `>>`, `<`, `COPY`, `TYPE`, skripte i Neo BASIC `OPEN`.
+
+| # | U Neo DOS-u | Šta radi | Inspirisano (platforma, godina) | Viđeno i u |
+| --- | --- | --- | --- | --- |
+| D12 | **`>NIL:`** | Baca izlaz: `COPY #? RAM: >NIL:` kopira tiho; `<NIL:` daje programu prazan ulaz. Poruke o greškama i dalje idu u prozor, osim ako napišeš `*>NIL:` | AmigaDOS `NIL:` (AmigaOS 1.0, 1985) | Unix `/dev/null` (1971), MS-DOS `NUL` |
+| D13 | **`PIPE:`** | Imenovana cev između dva zadatka: `LIST >PIPE:fajlovi` u jednom prozoru, `SORT <PIPE:fajlovi` u drugom; `\|` u jednom redu ostaje kao današnji kratki oblik | AmigaDOS handler `PIPE:` (AmigaOS 1.3, 1988); Unix cevi (1973) | Unix imenovane cevi (`mkfifo`), Windows named pipes |
+| D14 | **`TCP:host:port` i `UDP:host:port`** | Mrežna veza kao fajl: `ECHO "GET /" >TCP:pi.local:80`, `TYPE TCP:time.example:13`, `COPY izvestaj.txt TCP:nas.local:9000`; `TCP:LISTEN:9000` čeka jednu dolaznu vezu. **Brava** pita prvi put kad skripta otvori mrežu, beleži svaku vezu, a Dečja soba uopšte nema `TCP:` | Handler `TCP:` iz AmiTCP-a (Amiga, 1990-e; detalj treba proveriti); Plan 9 `/net/tcp` (Bell Labs, 1992) | `netcat` (1995), Bash `/dev/tcp` (1990-e) |
+| D15 | **`SPEAK "tekst"` i `>SPEAK:`** | Čita tekst naglas: `SPEAK "Kopiranje je gotovo"`, `TYPE pesma.txt >SPEAK:`, `SPEAK FILE HOME:Pismo.txt VOICE srpski RATE 90`. Samo lokalni glasovi, ništa ne ide na internet: **Piper** za prirodne glasove (prvo srpski i engleski UK/US), **espeak-ng** kao mala zamena za svaki drugi jezik. Isti govorni servis daje **Pročitaj naglas** na desni klik na bilo koji tekst u Peru, Pismu, Listaj i Pregledaču, sa označenom reči koja se čita | AmigaOS `SAY` i handler `SPEAK:` sa `narrator.device` (Commodore, AmigaOS 1.0 do 1.3, 1985) | macOS `say` (2000-e), Windows Narrator (2000), Orca |
+
+Pravila: handleri slušaju Bravu isto kao fajlovi; `TCP:` i `UDP:` su isključeni za skripte koje su stigle sa interneta dok ih ne dozvoliš; `SPEAK` ćuti kad je zvuk utišan i poštuje *Ne uznemiravaj*. `SPEAK` i *Pročitaj naglas* su deo i pristupačnosti ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)).
+
+### Koraci kodiranja za handlere i SPEAK
+
+Posle koraka 273 ([ADVANCED.sr.md](ADVANCED.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 274 | `NIL:` i `PIPE:` kao Neo handleri montiranja; `>`, `>>`, `<` i `*>` stižu do bilo kog handlera; i Neo BASIC `OPEN` |
+| 275 | Handleri `TCP:` i `UDP:` (povezivanje i `LISTEN`), pitanje Brave i spisak veza, isključeno u Dečjoj sobi |
+| 276 | Govorni servis (Piper, espeak-ng kao zamena), `SPEAK` i `SPEAK:`, *Pročitaj naglas* na desni klik u Peru, Pismu, Listaj i Pregledaču |
+
+Oko **2,5 čovek-meseca**: `NIL:` i `PIPE:` 0,5, `TCP:` i `UDP:` sa Bravom 1, govorni servis i *Pročitaj naglas* 1. Glasovi za ostale jezike dolaze iz jezičkih paketa.
+
 Vidi i [FEATURES.sr.md](FEATURES.sr.md) (odeljak 8j, Neo DOS), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md).

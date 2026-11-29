@@ -22,6 +22,10 @@ The owner decided to separate two things that have been mixed together in the do
 
 Every concept page, demo and video shows a visible banner "Concept: needs hardware that does not exist". The system pages never mention concept hardware as a requirement. The system is shown running in QEMU or on a real PC; the concept is shown as drawings.
 
+## Amithlon and Umilator: why the system does not need the concept computer (added 29 November 2026)
+
+Amithlon (Haage & Partner, 2002) and Umilator (early 2000s, details to be checked) ran an Amiga system on ordinary PCs, with a cut-down Linux only for the hardware and the Amiga system above it as the real operating system. That is the proof that the split on this page works: **Neo Boing Platinum OS is a native OS above a Linux hardware layer (HAL), not a desktop inside Linux**, and so it needs no special hardware. The concept computer would only let the same system drop that borrowed layer for native drivers on known chips; it is a future option, never a requirement. Details: [ADVANCED.md](ADVANCED.md), section *Amithlon and Umilator*.
+
 ## Proposed layout of the repository
 
 ```

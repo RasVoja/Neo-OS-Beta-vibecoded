@@ -1747,6 +1747,21 @@ where the boot stopped, so:
    driver check), shared modules with link counts and `MDIR`, named
    data modules between tiles, task groups and priority aging. See
    [ADVANCED.md](ADVANCED.md).
+21. Handlers, settings, updates, speed and fun (planned 29 November
+   2026), steps 274 to 285: 274 `NIL:` and `PIPE:` handlers; 275
+   `TCP:` and `UDP:` with Lock; 276 the speech service, `SPEAK`,
+   `SPEAK:` and *Read aloud*; 277 per-program `ENV:` and `ENVARC:`;
+   278 ten versions, History, Keeper and Syncthing for `ENVARC:`;
+   279 the Renewal window with one button and the upstream feed
+   (after MorphOS Grunch); 280 differential updates; 281 AutoTune
+   builds per processor level and runtime detection; 282 AutoTune
+   PGO and GPU compute; 283 screen savers from the Hidden Treasure
+   (`BLANKER`); 284 the news widget with categories, offline queue
+   and keyword filter (after AmRSS); 285 ICE Look rules in the dark
+   and high-contrast themes. See [NEO-DOS.md](NEO-DOS.md),
+   [ADVANCED.md](ADVANCED.md), [INSTALLER.md](INSTALLER.md),
+   [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md).
+   The Potjera combat racer is in the games plan ([GAMES.md](GAMES.md)).
 
 ## Reset keys and console print lock
 

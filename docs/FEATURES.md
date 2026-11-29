@@ -186,6 +186,19 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **[lite]:** every driver and library is a module checked by header, check sum and signature before it loads (after OS-9 module CRC, Microware, 1979), which the Installer's driver check also reads; one shared copy with link counts in a Caretaker *Modules* tab and Neo DOS `MDIR`; named shared data between tiles (after OS-9 data modules); tasks in groups System, Yours and Background, `PROCS`; priority aging so background jobs never starve.
 - Coding steps 270 to 273, about 6 person-months.
 
+**Handlers, settings, updates, speed and fun** (added 29 November 2026; details and credits in [NEO-DOS.md](NEO-DOS.md), [ADVANCED.md](ADVANCED.md), [INSTALLER.md](INSTALLER.md), [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [GAMES.md](GAMES.md))
+- **Named I/O handlers in Neo DOS [lite]:** `>NIL:` throws output away, `PIPE:` joins two tasks, `TCP:host:port` and `UDP:host:port` make a network connection a file, with Lock asking first. Inspired by: AmigaDOS `NIL:` (1985) and `PIPE:` (AmigaOS 1.3, 1988), the AmiTCP `TCP:` handler (Amiga, 1990s), Plan 9 `/net` (Bell Labs, 1992).
+- **SPEAK and Read aloud [lite]:** `SPEAK "text"` and `>SPEAK:` in Neo DOS, *Read aloud* on right-click of any text in Quill, Letter, Reader and the Browser; local voices only (Piper, espeak-ng). Inspired by: AmigaOS `SAY` and the `SPEAK:` handler (Commodore, 1985).
+- **Your settings are ENV:, kept and taken back [lite]:** the system is a signed read-only layer, so what is yours is documents and settings; every program keeps its settings in its own isolated `ENV:` folder, the last 10 versions are kept for one-click rollback, Keeper backs up `ENVARC:` first, Syncthing can carry it to your other computers, and an update never touches it. Inspired by: AmigaOS `ENV:` and `ENVARC:` (AmigaOS 2.0, 1990), NixOS generations (2006).
+- **Renewal, the Grunch way [lite]:** *What is new* in plain words and one *Update* button; upstream releases and Neo patches built and signed together; differential downloads of only the changed blocks. Inspired by: Grunch (MorphOS, around 2012), OSTree static deltas (2012).
+- **AutoTune [lite]:** the right build for this processor at install (x86-64-v2/v3/v4, ARMv8.2), runtime CPU feature detection (AVX2, AVX-512), an optional PGO rebuild after about 24 hours of use, kept beside the original, and GPU compute for thumbnails and media. Inspired by: Apple Rosetta 2 ahead-of-time translation (2020), Android ART profile-guided compilation (2016).
+- **Screen savers from the Hidden Treasure [lite]:** Boing, Plan 9 flying saucers, the Knight, the Ulla tripod and a Haiku poet as screen savers and idle pictures; right-click the desk › *Screen saver*, or `BLANKER BOING` in Neo DOS. Inspired by: the Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark (Berkeley Systems, 1989).
+- **News widget with feeds you choose [lite]:** feeds in categories you make (*School*, *Town*, *Science*), an **offline queue** (articles are fetched while online and read later, also on the train), and a **keyword filter** that hides or highlights stories by words you set; still no push, no recommendations, no propaganda; step 284, about 1 person-month. Inspired by: AmRSS (AmigaOS, 2008; detail to be checked), and RSS readers such as NetNewsWire (2002).
+- **ICE Look rules in the dark and high-contrast themes [lite]:** borders of at least 3 pixels, white text on deep black, one red or orange focus accent, square corners; ICE Look and SymbOS Look stay separate themes. Inspired by: QL ICE (Eidersoft, 1985) and the QJump Pointer Environment (1986).
+- **Potjera (Pursuit) [lite, full version later]:** an original combat racer, chase and stop getaway cars. Inspired by: Chase H.Q. (Taito, 1988, and its 1992 sequels), Road Blasters (Atari Games, 1987).
+- **Why it works on any PC:** Amithlon (Haage & Partner, 2002) and Umilator (early 2000s) already ran an Amiga system above a small Linux that did only the hardware; NBPOS is a native OS above a Linux HAL, not a desktop inside Linux ([ADVANCED.md](ADVANCED.md)).
+- Coding steps 274 to 285, about 18 person-months (Potjera counted apart, about 14). No new programs.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.
@@ -273,6 +286,7 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 19. Every address is a place: click an address in any program to open it in Map, offline
 20. An installer that shows its whole plan in plain sentences and can undo what it added
 21. A start of the system you can read, edit and take back: a boot menu and the Startup Editor with the cost of every line
+22. Your settings as versions: every program's settings in its own `ENV:` folder, ten versions back, never touched by an update
 
 ## Plan pages
 

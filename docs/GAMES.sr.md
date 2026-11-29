@@ -63,12 +63,20 @@ Programi pod GPL-2.0-only ili drugim licencama idu kao posebni programi, nikad s
 
 Preuzimanje fajlova igara i muzike preko **qBittorrenta** je takođe Lite program; vidi [MUSIC.sr.md](MUSIC.sr.md) (M2).
 
+## Potjera: borbena vožnja za punu verziju (dodato 29. novembra 2026)
+
+| Igra | Žanr | Izvor | Plan |
+| --- | --- | --- | --- |
+| **Potjera** (radni naslov) | Borbena vožnja: juri i zaustavi automobile u bekstvu na autoputevima, kroz gradove i planinske prevoje, sa turbom, rampama i partnerom na radiju | **Originalno**: sopstveni automobili, putevi, likovi i muzika; omaž žanru, ne kopija neke igre | **Puna verzija, kasnije** (posle Bloka 70). Softverski 3D kroz 3D u Neo Kitu ili Linux kutiju; režim pikselske umetnosti sa skaliranjem sprajtova za starije računare; podeljen ekran za dva igrača; Dečja soba dobija verziju bez oružja, samo sustizanje i „tapka” |
+
+**Inspirisano (platforma, godina):** serijal Chase H.Q. (Taito, arkada, 1988; nastavci iz 1992. kao *Super Chase: Criminal Termination* i *Super H.Q.*, detalje treba proveriti) za potjeru i partnera na radiju; Road Blasters (Atari Games, arkada, 1987) za vožnju sa gorivom i dodacima. Sva imena i crteži su Neo. Oko **14 čovek-meseci** (igra, računa se odvojeno od koraka sistema); dolazi u **koraku 4** redosleda ispod, posle Bloka 70.
+
 ## Redosled
 
 1. Gotove igre i Arkada preko Flatpaka, čim Linux kutija proradi (traže Linux kutiju, zvuk i policu sa igrama).
 2. Pasijans i Minolovac (traže Neo Kit i radnu površinu).
 3. Velemajstor, Kristal, Fliper Kosmos, Šumski Bane.
-4. Blok 70, Uskoci, Ponoćni poker.
+4. Blok 70, Uskoci, Ponoćni poker, pa Potjera.
 5. Warblade Neo samo uz licencu.
 
 Igre koriste ista pravila pomoći kao ostali programi ([HELP.sr.md](HELP.sr.md)): jednostavno ime, red „zasnovano na” i prva strana „Kako se igra”.

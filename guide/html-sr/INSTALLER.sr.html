@@ -166,6 +166,68 @@ način za testiranje pre koraka 231.</p>
 href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>): instaler
 pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji
 uklanja samo ono što je dodao.</p>
+<h2
+id="obnova-na-grunch-način-jedan-prozor-jedno-dugme-dodato-29-novembra-2026">Obnova
+na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra
+2026)</h2>
+<p>Obnova (potpisana A/B ažuriranja sa povratkom jednim klikom) već
+postoji u planu. Ovo joj daje lice koje svako može da koristi:</p>
+<ul>
+<li><strong>Jedan prozor, jedno dugme.</strong> Obnova pokazuje <em>Šta
+je novo</em> kao kratak spisak jednostavnim rečima za svaki deo
+(<em>Pregledač: stranice sa videom kreću brže</em>; <em>Tvrđava:
+ispravka za USB habove</em>), grupisano u <strong>Sistem</strong>,
+<strong>Programi</strong> i <strong>Drajveri</strong>, a svaki red može
+da se otvori za ceo spisak izmena i izvor. Ispod jedno dugme:
+<strong>Ažuriraj</strong>. Ništa drugo ne moraš da biraš, osim ako
+otvoriš <em>Detalji</em>, gde svaki program može da se zadrži.</li>
+<li><strong>Izvorni projekti i Neo zajedno.</strong> Mnogi delovi dolaze
+iz izvornih projekata (Mesa, Linux kod drajvera, WebKit, Piper, gThumb).
+Obnova sama prati njihova izdanja, dodaje Neo zakrpe, gradi ih i testira
+na Neo serverima za gradnju (ponovljivo, potpisano) i nudi ih kao jedno
+ažuriranje; nikad ne juriš više izvora.</li>
+<li><strong>Samo ono što je promenjeno.</strong> Ažuriranja su
+<strong>diferencijalna</strong>: preuzimaju se samo promenjeni blokovi
+slike sistema (statičke delte po uzoru na OSTree ili zchunk), pa je mala
+ispravka nekoliko megabajta, i na Raspberry Pi-ju sa sporom vezom. Cela
+slika ostaje dostupna za svežu kopiju.</li>
+<li><strong>Tvoja podešavanja ostaju.</strong> Novi sistem kreće sa
+netaknutim <code>ENVARC:</code> (<a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>, X17); ako nešto krene naopako,
+<em>Vrati nazad</em> jednim klikom vraća prethodni sistem.</li>
+</ul>
+<p><strong>Inspirisano (platforma, godina):</strong> Grunch, MorphOS
+alat za ažuriranje programa sa spiskom izmena i jednim dugmetom
+(MorphOS, oko 2012; autora i godinu treba proveriti); OSTree statičke
+delte (2012) i zchunk (2018) za diferencijalno preuzimanje; ChromeOS A/B
+ažuriranja (2010-e).</p>
+<h3 id="koraci-kodiranja-za-prozor-obnove">Koraci kodiranja za prozor
+Obnove</h3>
+<p>Posle koraka 278 (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>279</td>
+<td>Prozor Obnove: <em>Šta je novo</em> jednostavnim rečima po Sistemu,
+Programima i Drajverima, jedno dugme <em>Ažuriraj</em>, <em>Detalji</em>
+sa zadržavanjem po programu, <em>Vrati nazad</em>; tok izvornih izdanja
+sa Neo zakrpama na serverima za gradnju</td>
+</tr>
+<tr class="even">
+<td>280</td>
+<td>Diferencijalna ažuriranja: delte blokova slike sistema, nastavak
+posle prekinute veze, test koji u QEMU-u ažurira staru sliku u novu</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>4 čovek-meseca</strong>: prozor Obnove i tok izvornih
+izdanja 2, diferencijalna ažuriranja 2.</p>
 <p>Vidi i <a href="BUILD-ISO.sr.html">BUILD-ISO.sr.md</a>, <a
 href="SECURE-BOOT.sr.html">SECURE-BOOT.sr.md</a>, <a
 href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>, <a

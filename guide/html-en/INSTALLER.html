@@ -164,6 +164,69 @@ to test before step 231.</p>
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): the installer shows
 its whole plan in plain sentences and keeps an undo record that removes
 only what it added.</p>
+<h2
+id="renewal-the-grunch-way-one-window-one-button-added-29-november-2026">Renewal,
+the Grunch way: one window, one button (added 29 November 2026)</h2>
+<p>Renewal (signed A/B updates with one-click return) already exists in
+the plan. This gives it a face that anyone can use:</p>
+<ul>
+<li><strong>One window, one button.</strong> Renewal shows <em>What is
+new</em> as a short list in plain words for each part (<em>Browser:
+pages with video start faster</em>; <em>Fortress: fix for USB
+hubs</em>), grouped into <strong>System</strong>,
+<strong>Programs</strong> and <strong>Drivers</strong>, each line
+openable for the full change log and its source. Below it one button:
+<strong>Update</strong>. Nothing else to choose, unless you open
+<em>Details</em>, where each program can be held back.</li>
+<li><strong>Upstream and Neo together.</strong> Many parts come from
+upstream projects (Mesa, the Linux driver code, WebKit, Piper, gThumb).
+Renewal follows their releases by itself, applies the Neo patches on
+top, builds and tests them on the Neo build servers (reproducible,
+signed), and offers them as one update; you never chase several
+sources.</li>
+<li><strong>Only what changed.</strong> Updates are
+<strong>differential</strong>: only the changed blocks of the system
+image are downloaded (OSTree-style static deltas or zchunk), so a small
+fix is a few megabytes, also on a Raspberry Pi on a slow line. The full
+image stays available for a fresh copy.</li>
+<li><strong>Your settings stay.</strong> The new system starts with your
+<code>ENVARC:</code> untouched (<a href="ADVANCED.html">ADVANCED.md</a>,
+X17); if anything goes wrong, <em>Go back</em> returns the previous
+system in one click.</li>
+</ul>
+<p><strong>Inspired by (platform, year):</strong> Grunch, the MorphOS
+software update tool with a list of changes and one update button
+(MorphOS, around 2012; author and year to be checked); OSTree static
+deltas (2012) and zchunk (2018) for differential downloads; ChromeOS A/B
+updates (2010s).</p>
+<h3 id="coding-steps-for-the-renewal-window">Coding steps for the
+Renewal window</h3>
+<p>After step 278 (<a href="ADVANCED.html">ADVANCED.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>279</td>
+<td>Renewal window: <em>What is new</em> in plain words by System,
+Programs and Drivers, one <em>Update</em> button, <em>Details</em> with
+hold-back per program, <em>Go back</em>; the upstream feed with Neo
+patches on the build servers</td>
+</tr>
+<tr class="even">
+<td>280</td>
+<td>Differential updates: block deltas of the system image, resume after
+a lost connection, a test that updates an old image to a new one in
+QEMU</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>4 person-months</strong>: Renewal window and the
+upstream feed 2, differential updates 2.</p>
 <p>See also <a href="BUILD-ISO.html">BUILD-ISO.md</a>, <a
 href="SECURE-BOOT.html">SECURE-BOOT.md</a>, <a
 href="TEST-MACHINES.html">TEST-MACHINES.md</a>, <a
