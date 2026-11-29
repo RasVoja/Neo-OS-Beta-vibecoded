@@ -323,6 +323,43 @@ task</td>
 </tr>
 </tbody>
 </table>
+<h2 id="4e-what-to-try-since-steps-134-to-136-29-november-2026">4e. What
+to try since steps 134 to 136 (29 November 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SETENV SAVE boja plava</code>, then
+<code>GETENV boja</code></td>
+<td>"boja = plava (kept in ENVARC:)", then <code>plava</code></td>
+</tr>
+<tr class="even">
+<td><code>DELETE DH0:envarc/boja</code></td>
+<td>"ENVARC: keeps your saved settings and is protected."</td>
+</tr>
+<tr class="odd">
+<td>restart, then <code>GETENV boja</code></td>
+<td>at start "ENV: has 1 setting from ENVARC:", then <code>plava</code>
+(on a PC whose disk is not a Neo disk, DH0: is in memory, so it is gone
+after power off)</td>
+</tr>
+<tr class="even">
+<td><code>UNSETENV SAVE boja</code></td>
+<td>"boja is gone from ENV: and ENVARC:"</td>
+</tr>
+<tr class="odd">
+<td><code>VER</code>, <code>VER ALL</code> (step 137)</td>
+<td>the release with the test build's date and commit; every program's
+version. <strong>Put the <code>VER</code> lines in every
+report.</strong></td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

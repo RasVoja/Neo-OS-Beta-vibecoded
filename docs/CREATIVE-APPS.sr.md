@@ -74,7 +74,7 @@ Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodi
 
 ### Inspirisano sa
 
-Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 2010-te); proksi i „optimized media” tok rada iz DaVinci Resolve-a (Blackmagic Design, 2010-te); MovieShop (Amiga, 1990-te, editor za karticu VLab Motion; proizvođač i godina za proveru); preseti iz HandBrake-a (2003).
+Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 2010-te); proksi i „optimized media” tok rada iz DaVinci Resolve-a (Blackmagic Design, 2010-te); MovieShop / VLab Motion (Macro System, Amiga, 1995: nelinearna montaža, A/B roll prelazi, Motion-JPEG, slobodan pristup snimljenom materijalu); preseti iz HandBrake-a (2003).
 
 ### Koraci kodiranja 286 do 291 (oko 9 čovek-meseci)
 

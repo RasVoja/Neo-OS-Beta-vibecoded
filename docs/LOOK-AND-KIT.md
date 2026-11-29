@@ -49,4 +49,19 @@ The QL-style **ICE Look** ([THEMES.md](THEMES.md)) turned out to be very readabl
 
 All values pass the contrast check in the theme file (K7); the screen reader and keyboard-only use ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), accessibility) are not changed. **Step 285** (after the news widget, step 284 in [FEATURES.md](FEATURES.md)): the four rules in the dark and high-contrast theme files, a contrast test, screenshots for both. About **0.5 person-months**.
 
+## Six more looks in the theme family (added 29 November 2026)
+
+Six new themes use the same theme file (K7), the same Neo Kit classes (K1) and the same Neo icons (K5); full details and credits in [THEMES.md](THEMES.md). Every one is **[lite]**.
+
+| # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| K12 | **Ambient Look** | Grey metal frames, rounded windows with gradients, the Bar as a bottom panel | Ambient (MorphOS Team, MorphOS, early 2000s; year to be checked) |
+| K13 | **Workbench Look** (AROS variant) | Grey and blue, flat bevels, square corners, the Neo Topaz font, pattern backdrops, optional right-button menus | AmigaOS Workbench 3.1 (Commodore, 1994); AROS (open source, from 1995) |
+| K14 | **AmigaOS 4 Look** | 24-bit icons, translucent windows, Reaction-style gadgets, a dock | AmigaOS 4.1 with ReAction and AmiDock (Hyperion, 2008) |
+| K15 | **Gold Cabinet** | Black and gold, pixel-perfect icons, gamepad focus navigation in every Neo Kit program | Neo Geo MVS and AES (SNK, 1990) |
+| K16 | **GEOS Look** | Black and white or four colours, fill patterns, small windows, the lightest drawing path ("retro lite") | GEOS (Berkeley Softworks, Commodore 64, 1986) |
+| K17 | **Spectrum Look** | 15 colours, 8 x 8 attribute cells, border frame, BRIGHT for focus, the 128 menu, a Next mode | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 to 2020) |
+
+What Neo Kit gains for them: gradient and translucency drawing in the compositor (K12, K14), gamepad focus navigation (K15), a light path with no effects (K16) and an attribute-cell renderer (K17). **Steps 304 to 309**, about **5 person-months** ([THEMES.md](THEMES.md)).
+
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).

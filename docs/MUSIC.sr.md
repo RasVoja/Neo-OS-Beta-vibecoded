@@ -55,16 +55,16 @@ Odluke vlasnika projekta, uz ono što svaka traži da bi mogla da počne. Licenc
 
 libcdio i libcdio-paranoia (GPL-3.0 ili novija i GPL), GStreamer (LGPL-2.1), projectM (LGPL-2.1), MusicBrainz podaci (osnovni podaci CC0) i Cover Art Archive (svaka slika pod svojim uslovima), GnuDB, LRCLIB (stihovi se prikazuju, nikad se ne čuvaju u sistemu), radio-browser.info.
 
-### Koraci kodiranja 292 do 297 (oko 6 čovek-meseci)
+### Koraci kodiranja 310 do 315 (oko 6 čovek-meseci)
 
 | Korak | Šta |
 | --- | --- |
-| 292 | Audio CD: drajver optičkog uređaja (ATAPI preko SATA i USB mass storage), samo montiranje, ikona diska, `CD0:`, Izbaci (ekran, taster, Kanta, `EJECT`) |
-| 293 | Disc ID, CD-Text, traženje na MusicBrainz-u, Cover Art Archive-u i GnuDB-u, čuva se offline |
-| 294 | Izgled Disk režima: disk koji se vrti, spisak pesama, četiri skina, tasteri džojpeda i daljinskog |
-| 295 | Koncertni režim: ceo ekran, projectM i svetlosna predstava, tekst pesme (po izboru) |
-| 296 | Gapless i ReplayGain, svi formati fajlova, slike diska, CD+G, Video CD u Bioskop |
-| 297 | Snimi u biblioteku (paranoia, AccurateRip, FLAC/Opus, oznake), internet radio, podkasti |
+| 310 | Audio CD: drajver optičkog uređaja (ATAPI preko SATA i USB mass storage), samo montiranje, ikona diska, `CD0:`, Izbaci (ekran, taster, Kanta, `EJECT`) |
+| 311 | Disc ID, CD-Text, traženje na MusicBrainz-u, Cover Art Archive-u i GnuDB-u, čuva se offline |
+| 312 | Izgled Disk režima: disk koji se vrti, spisak pesama, četiri skina, tasteri džojpeda i daljinskog |
+| 313 | Koncertni režim: ceo ekran, projectM i svetlosna predstava, tekst pesme (po izboru) |
+| 314 | Gapless i ReplayGain, svi formati fajlova, slike diska, CD+G, Video CD u Bioskop |
+| 315 | Snimi u biblioteku (paranoia, AccurateRip, FLAC/Opus, oznake), internet radio, podkasti |
 
 Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod), USB mass-storage drajver, Neo Kit; mreža za traženje podataka (svira i bez nje).
 
@@ -76,7 +76,7 @@ Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod), USB mass
 2. M1 HippoPlayer u Gramofonu, prvi čujan rezultat.
 3. Mreža, Linux box, zatim M2 qBittorrent.
 4. M3 Hydrogen, M5 treker, M6 razmena, pa M4 beatmaker.
-5. M7 Disk režim (koraci 292 do 297); deo za fajlove i radio može da počne odmah posle koraka 2.
+5. M7 Disk režim (koraci 310 do 315); deo za fajlove i radio može da počne odmah posle koraka 2.
 
 ## Otvorena pitanja
 

@@ -49,9 +49,11 @@ računarima.</p>
 <code>&gt;&gt;</code>, <code>EXECUTE</code> skripte sa
 <code>IF [NOT] EXISTS</code>, <code>FOR ... IN ... DO</code>,
 <code>REPEAT</code>, <code>WAIT</code>, <code>SET</code>,
-<code>ALIAS</code>, <code>PROMPT</code>, <code>HISTORY</code> i
-<code>!!</code>, <code>SAVECFG</code> u <code>s/user-startup</code>,
-<code>RUN</code>, <code>CD</code>, <code>INFO</code>, <code>DATE</code>,
+<code>SETENV</code>, <code>GETENV</code>, <code>UNSETENV</code>,
+<code>ENV</code>, <code>ENVARC</code>, <code>ALIAS</code>,
+<code>PROMPT</code>, <code>HISTORY</code> i <code>!!</code>,
+<code>SAVECFG</code> u <code>s/user-startup</code>, <code>RUN</code>,
+<code>CD</code>, <code>INFO</code>, <code>DATE</code>,
 <code>TIME</code>, <code>BOOTLOG</code> (i <code>BOOT.LOG</code>),
 <code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
 (ili <code>AVAIL</code>), <code>TASKS</code> (ili <code>STATUS</code>),
@@ -76,6 +78,40 @@ koja je samo za čitanje; običan <code>WRITE test.txt tekst</code> tu
 sada ide na <code>DH0:</code> i to kaže, a upis na <code>BOOT:</code>
 objašnjava kako se piše na disk. <code>HELP</code> se prelama po celim
 rečima na 80 kolona.</p>
+<p>Od koraka 134 do 136 (29. novembar 2026): <strong><code>ENV:</code> i
+<code>ENVARC:</code></strong>. <code>ENV:</code> su podešavanja u
+memoriji (ista tabela kao <code>SET</code> i <code>$ime</code>);
+<code>ENVARC:</code> je sačuvana kopija na disku
+(<code>DH0:envarc/</code>), i pri svakom pokretanju Neo DOS je učitava u
+<code>ENV:</code> („ENV: has 2 settings from ENVARC:“).
+<code>SETENV boja plava</code> menja samo <code>ENV:</code>, nestaje pri
+ponovnom pokretanju (Amigino <em>Use</em>);
+<code>SETENV SAVE boja plava</code> upisuje oba (Amigino <em>Save</em>);
+samo <code>SETENV SAVE</code> čuva sve iz <code>ENV:</code>;
+<code>GETENV boja</code> pokazuje jedno, <code>ENV</code> nabraja
+<code>ENV:</code>, <code>ENVARC</code> nabraja sačuvanu kopiju,
+<code>UNSETENV [SAVE] boja</code> uklanja jedno. <code>ENVARC:</code> je
+<strong>zaštićen</strong>: <code>DELETE</code>, <code>RENAME</code> i
+<code>MOVE</code> ga odbijaju („ENVARC: keeps your saved settings and is
+protected“), šablon kao <code>DELETE DH0:envarc/*</code> ga ne dira, i
+samo <code>DELETE &lt;fajl&gt; FORCE</code> ili
+<code>UNSETENV SAVE &lt;ime&gt;</code> uklanjaju podešavanje. To je prvi
+deo X17 (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>); verzije, folderi
+po programu i Čuvar dolaze kasnije. <em>Inspirisano sa:
+<code>ENV:</code> i <code>ENVARC:</code> sa Use i Save u AmigaOS-u
+(Amiga, 1990).</em></p>
+<p>Od koraka 137 (29. novembar 2026): <strong><code>VER</code> kazuje
+verziju sistema</strong>, za testere i za sve: <code>VER</code> pokazuje
+<code>Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)</code>
+(izdanje, datum i commit iz kog je napravljeno, procesor),
+<code>Kernel: Fortress 0.0.1</code> i Neo DOS; <code>VER display</code>
+pokazuje verziju jednog programa
+(<code>display 0.6 (29.11.2026)</code>), pročitanu iz niza
+<code>$VER:</code> u njegovom fajlu, kao na Amigi; <code>VER ALL</code>
+nabraja sve programe na <code>BOOT:</code>. Prijava greške sa redovima
+iz <code>VER</code> tačno kaže koji je to build. <em>Inspirisano sa:
+<code>VERSION</code> i niz <code>$VER:</code> u AmigaOS-u (Amiga, 1985 i
+1990).</em></p>
 <h2 id="plan-iz-amigados-a">Plan: iz AmigaDOS-a</h2>
 <p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
 proveriti, red to i kaže.</p>

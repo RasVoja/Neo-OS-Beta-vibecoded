@@ -69,6 +69,7 @@ boot "neo.test"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo Boing Platinum OS Lite: Fortress"
+expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
@@ -386,17 +387,46 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
 expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
 expect "^Neo DOS 0.6 on Fortress"
+# VER (step 137): the release, build and kernel; $VER strings in programs.
+expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
+expect "^Kernel: Fortress "
+expect "^display 0.6 (29.11.2026)"
+expect "^Programs on BOOT:"
+expect "^  terminal 0.3 (29.11.2026)"
+expect "^  crash (no version string)"
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*"
 expect "^[0-9]* tasks"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
+# ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
+# the disk, DELETE will not take it without FORCE, and the next boot loads
+# it into ENV: by itself.
+input='setenv save boja plava\rgetenv boja\rdelete dh0:envarc/boja\rdelete dh0:envarc/*\renvarc\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ENVARC: exit status $status, expected 33"
+expect "boja = plava (kept in ENVARC:)"
+expect "^plava"
+expect "ENVARC: keeps your saved settings and is protected."
+expect "(envarc/boja in ENVARC: left alone: it is protected)"
+expect "^boja = plava"
+input='getenv boja\renv\runsetenv save boja\rgetenv boja\rset kraj dobar\rsetenv save\runsetenv save kraj\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ENV: from ENVARC: exit status $status, expected 33"
+expect "ENV: has 1 setting from ENVARC:"
+expect "^plava"
+expect "boja is gone from ENV: and ENVARC:"
+expect "boja: not set in ENV:"
+expect "kraj = dobar (kept in ENVARC:)"
+expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
 input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'

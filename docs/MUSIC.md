@@ -55,16 +55,16 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 
 libcdio and libcdio-paranoia (GPL-3.0-or-later and GPL), GStreamer (LGPL-2.1), projectM (LGPL-2.1), MusicBrainz data (core data CC0) and the Cover Art Archive (each image under its own terms), GnuDB, LRCLIB (lyrics are shown, never stored in the system), radio-browser.info.
 
-### Coding steps 292 to 297 (about 6 person-months)
+### Coding steps 310 to 315 (about 6 person-months)
 
 | Step | What |
 | --- | --- |
-| 292 | Audio CD: optical drive driver (ATAPI over SATA and USB mass storage), auto-mount, the disc icon, `CD0:`, Eject (screen, key, Bin, `EJECT`) |
-| 293 | Disc ID, CD-Text, MusicBrainz, Cover Art Archive and GnuDB lookup, kept offline |
-| 294 | Disc mode look: the spinning disc, the track list, the four skins, controller and remote keys |
-| 295 | Concert mode: full screen, projectM and the light show, lyrics overlay (optional) |
-| 296 | Gapless and ReplayGain, every file format, disc images, CD+G, Video CD to Cinema |
-| 297 | Rip to library (paranoia, AccurateRip, FLAC/Opus, tags), internet radio, podcasts |
+| 310 | Audio CD: optical drive driver (ATAPI over SATA and USB mass storage), auto-mount, the disc icon, `CD0:`, Eject (screen, key, Bin, `EJECT`) |
+| 311 | Disc ID, CD-Text, MusicBrainz, Cover Art Archive and GnuDB lookup, kept offline |
+| 312 | Disc mode look: the spinning disc, the track list, the four skins, controller and remote keys |
+| 313 | Concert mode: full screen, projectM and the light show, lyrics overlay (optional) |
+| 314 | Gapless and ReplayGain, every file format, disc images, CD+G, Video CD to Cinema |
+| 315 | Rip to library (paranoia, AccurateRip, FLAC/Opus, tags), internet radio, podcasts |
 
 Needs first: the audio driver and audio server (step 1 of the order below), the USB mass-storage driver, Neo Kit; the network for the lookups (it plays without one).
 
@@ -76,7 +76,7 @@ Needs first: the audio driver and audio server (step 1 of the order below), the 
 2. M1 HippoPlayer in Gramophone, the first audible result.
 3. Network, Linux box, then M2 qBittorrent.
 4. M3 Hydrogen, M5 tracker, M6 exchange, then M4 the beatmaker.
-5. M7 Disc mode (steps 292 to 297); its file and radio parts can start right after step 2.
+5. M7 Disc mode (steps 310 to 315); its file and radio parts can start right after step 2.
 
 ## Open questions
 

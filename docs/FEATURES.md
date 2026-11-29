@@ -189,7 +189,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 **Handlers, settings, updates, speed and fun** (added 29 November 2026; details and credits in [NEO-DOS.md](NEO-DOS.md), [ADVANCED.md](ADVANCED.md), [INSTALLER.md](INSTALLER.md), [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [GAMES.md](GAMES.md))
 - **Named I/O handlers in Neo DOS [lite]:** `>NIL:` throws output away, `PIPE:` joins two tasks, `TCP:host:port` and `UDP:host:port` make a network connection a file, with Lock asking first. Inspired by: AmigaDOS `NIL:` (1985) and `PIPE:` (AmigaOS 1.3, 1988), the AmiTCP `TCP:` handler (Amiga, 1990s), Plan 9 `/net` (Bell Labs, 1992).
 - **SPEAK and Read aloud [lite]:** `SPEAK "text"` and `>SPEAK:` in Neo DOS, *Read aloud* on right-click of any text in Quill, Letter, Reader and the Browser; local voices only (Piper, espeak-ng). Inspired by: AmigaOS `SAY` and the `SPEAK:` handler (Commodore, 1985).
-- **Your settings are ENV:, kept and taken back [lite]:** the system is a signed read-only layer, so what is yours is documents and settings; every program keeps its settings in its own isolated `ENV:` folder, the last 10 versions are kept for one-click rollback, Keeper backs up `ENVARC:` first, Syncthing can carry it to your other computers, and an update never touches it. Inspired by: AmigaOS `ENV:` and `ENVARC:` (AmigaOS 2.0, 1990), NixOS generations (2006).
+- **Your settings are ENV:, kept and taken back [lite]:** the system is a signed read-only layer, so what is yours is documents and settings; every program keeps its settings in its own isolated `ENV:` folder, the last 10 versions are kept for one-click rollback, Keeper backs up `ENVARC:` first, Syncthing can carry it to your other computers, and an update never touches it. **First piece in the ISO (steps 134 to 136):** `SETENV`, `SETENV SAVE`, `GETENV`, `ENV`, `ENVARC` in Neo DOS, `ENVARC:` loaded at start and protected from deleting. Inspired by: AmigaOS `ENV:` and `ENVARC:` (AmigaOS 2.0, 1990), NixOS generations (2006).
 - **Renewal, the Grunch way [lite]:** *What is new* in plain words and one *Update* button; upstream releases and Neo patches built and signed together; differential downloads of only the changed blocks. Inspired by: Grunch (MorphOS, around 2012), OSTree static deltas (2012).
 - **AutoTune [lite]:** the right build for this processor at install (x86-64-v2/v3/v4, ARMv8.2), runtime CPU feature detection (AVX2, AVX-512), an optional PGO rebuild after about 24 hours of use, kept beside the original, and GPU compute for thumbnails and media. Inspired by: Apple Rosetta 2 ahead-of-time translation (2020), Android ART profile-guided compilation (2016).
 - **Screen savers from the Hidden Treasure [lite]:** Boing, Plan 9 flying saucers, the Knight, the Ulla tripod and a Haiku poet as screen savers and idle pictures; right-click the desk › *Screen saver*, or `BLANKER BOING` in Neo DOS. Inspired by: the Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark (Berkeley Systems, 1989).
@@ -199,14 +199,31 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Why it works on any PC:** Amithlon (Haage & Partner, 2002) and Umilator (early 2000s) already ran an Amiga system above a small Linux that did only the hardware; NBPOS is a native OS above a Linux HAL, not a desktop inside Linux ([ADVANCED.md](ADVANCED.md)).
 - Coding steps 274 to 285, about 18 person-months (Potjera counted apart, about 14). No new programs.
 
+**Six more looks** (added 29 November 2026; details and credits in [THEMES.md](THEMES.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **Ambient Look [lite]:** grey metal surfaces, rounded windows with gradients, the Bar as a bottom panel. Inspired by: Ambient (MorphOS Team, MorphOS, early 2000s; year to be checked).
+- **Workbench Look [lite], with an AROS variant:** grey and blue, flat bevelled edges, the Neo Topaz font, pattern backdrops, optional right-button menus. Inspired by: AmigaOS Workbench 3.1 (Commodore, 1994), AROS (open source, from 1995).
+- **AmigaOS 4 Look [lite] (Reaction):** 24-bit icons, translucent windows, Reaction-style gadgets, a dock. Inspired by: AmigaOS 4.1 (Hyperion, 2008), ReAction and AmiDock (AmigaOS 3.5, 1999).
+- **Gold Cabinet [lite]:** black and gold arcade look, pixel-perfect icons, bigger elements and focus navigation by gamepad in every Neo program. Inspired by: Neo Geo MVS and AES (SNK, 1990).
+- **GEOS Look [lite] ("retro lite"):** small windows, black and white or four colours, fill patterns, pages of files, the lightest look for a Raspberry Pi 5 or an old PC. Inspired by: GEOS (Berkeley Softworks, Commodore 64, 1986).
+- **Spectrum Look [lite]:** black screen, the 15 Spectrum colours, 8 x 8 attribute cells, the border as a frame, BRIGHT for emphasis, the 128 menu with rainbow stripes, a Next mode with 256 colours and 80 columns; attribute clash as a hidden `CLASH` easter egg. Inspired by: ZX Spectrum 128 (Sinclair Research, 1985 in Spain, 1986 in the UK), ZX Spectrum Next (SpecNext, Kickstarter 2017, shipped 2020).
+- Coding steps 304 to 309, about 5 person-months. No new programs: each look is one theme file.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
 - **Codecs out of the box [lite]:** H.264, H.265/HEVC, AV1, VP9, FFV1 and DNxHR read and write, ProRes read (and written as a proxy), through FFmpeg and MLT; licence check for H.264 and H.265 before the first release.
 - **Hardware encoding and decoding [lite]:** Intel Arc B580 with AV1 encode (VA-API and oneVPL, `xe` driver), AMD through VA-API, NVIDIA NVENC (with the NVIDIA driver), the processor as fallback (SVT-AV1, x264, x265); the engine in use is shown in one line.
 - **Convert to… [lite]:** right-click a video in Cabinet, Album, Letter or Channel, choose *Web*, *Phone*, *Archive*, *YouTube* or *For editing*; runs in the background (the VideoCraft engine, HandBrake and FFmpeg) on the graphics card when it can; Smart Drop offers *Small for mail*; `CONVERT` in Neo DOS.
-- Inspired by: Cinelerra (Heroine Virtual, Linux, 2002) and Cinelerra-GG (Linux, 2010s), the proxy workflow of DaVinci Resolve (Blackmagic Design, 2010s), MovieShop (Amiga, 1990s, VLab Motion; maker and year to be checked), HandBrake presets (2003).
+- Inspired by: Cinelerra (Heroine Virtual, Linux, 2002) and Cinelerra-GG (Linux, 2010s), the proxy workflow of DaVinci Resolve (Blackmagic Design, 2010s), MovieShop / VLab Motion (Macro System, Amiga, 1995: non-linear editing, A/B roll transitions, Motion-JPEG, random access to the recorded material), HandBrake presets (2003).
 - Coding steps 286 to 291, about 9 person-months. No new programs.
+
+**I/O for modern hardware** (added 29 November 2026; details in [ADVANCED.md](ADVANCED.md), X19)
+- **No needless copy, wait or lock [lite]:** NVMe with a queue per core and DMA straight into the program's memory through the IOMMU; requests handed in on shared rings in the io_uring way, many at once; lock-free rings between services.
+- **Memory near the work [lite]:** huge pages for the file cache, memory given near the core that uses it (NUMA), the framebuffer write-combining (already done, step 125).
+- **Disk to graphics card [lite]:** with the native Xe driver, NVMe straight into the Arc B580's memory through Resizable BAR; one shared thumbnail cache for Cabinet, Album and the Desk.
+- **Disk [lite]:** NVMe namespaces as separate volumes, zstd in the file system layer, readahead by kind of file.
+- Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995), io_uring (Linux, 2019).
+- Coding steps 298 to 303, about 14 person-months.
 
 **Disc mode, the Neo CD player** (added 29 November 2026; details in [MUSIC.md](MUSIC.md), M7)
 - **A mode of Gramophone, not a new program [lite]:** put a CD in and Gramophone opens on a **spinning disc** with the cover printed on it; cover art and track names found by themselves (MusicBrainz Disc ID, Cover Art Archive, GnuDB, CD-Text first), then kept offline.
@@ -214,7 +231,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Plays what those consoles never could [lite]:** FLAC, MP3, Ogg, Opus, AAC, WAV, ALAC and modules, disc images, CD+G, **gapless** and ReplayGain, **internet radio** (radio-browser.info) and **podcasts** in the offline queue of the News widget.
 - **Physical CD [lite]:** auto-mount with the album's name on the icon, `CD0:` in Neo DOS, **Eject** on screen, by key, by dragging to the Bin or `EJECT`; **Rip to library** with paranoia reading and an AccurateRip check.
 - Inspired by: 3DO CD Player (The 3DO Company, 1993; detail to be checked), Amiga CDTV Player (Commodore, 1991), Amiga CD32 audio CD player (Commodore, 1993), Virtual Light Machine (Atari Jaguar CD, Jeff Minter, 1995), Exact Audio Copy (1998) and AccurateRip (2002).
-- Coding steps 292 to 297, about 6 person-months. No new programs.
+- Coding steps 310 to 315, about 6 person-months. No new programs.
 
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
@@ -227,6 +244,11 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Several monitors [lite]:** one continuous desk across all monitors (windows carry on across the edge at the right size, even with mixed resolutions); every window remembers its monitor by the monitor's identity and goes back to it when the monitor is plugged in again; right-click the title bar for **Move to › Monitor 2**, or Neo + Shift + arrow; "always open here" rules per program; one Bar or a Bar on every monitor.
 - **Monitor profiles [lite]:** "Work", "Cinema", "Presenting", "Gaming" save the monitors, resolutions, the Bar and which program goes on which monitor; one click to switch, offered (not forced) when the monitors are plugged in.
 - **Video wall [lite]:** many monitors or projectors as one picture, drawn by the compositor as one large frame split across the screens, with bezel correction; later across several NBPOS computers (Co-op). **Show on › Projector** sends a live copy of one window only. Programs can ask for a monitor through Neo Kit, the user's rules win. Details and estimates (about 18 person-months on top of the graphics drivers): [MULTI-MONITOR.md](MULTI-MONITOR.md).
+
+**Arcade Hall, the game launcher** (added 29 November 2026; details in [GAMES.md](GAMES.md))
+- **The Hall [lite]:** a view inside Arcade with big cover tiles like cartridges in a slot, a short silent clip when you stop on a game, shelves by genre, platform, players and decade, quick search as you type, a couch mode for the TV, gamepad first; game data from MAME's list and the libretro database, offline; attract mode as a screen saver. Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012), Attract-Mode (2013).
+- **Emulators kept fresh [lite]:** upstream MAME and the other emulators are built with the Neo patches, tested, signed and offered through Renewal; ROM sets checked after an update, the previous version kept for rollback. Inspired by: Grunch (MorphOS, around 2012).
+- Coding steps 292 to 297, about 8 person-months. No new programs.
 
 **Inspiration lists**
 - AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
@@ -247,6 +269,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Styles: Retro, Future Shock and the Crystal theme | Retro first; Future Shock and Crystal as the desktop allows. Crystal's host is the Snake ([RESIDENTS.md](RESIDENTS.md)) |
 | Easy/Pro switch, Kids' room, large profile, accessibility | Lite, with the kids' version ([KIDS.md](KIDS.md)) |
 | Sound themes (Neo basic, Crystal, Wood, Chip) | Lite, software mixer |
+| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum | Lite, one theme file each ([THEMES.md](THEMES.md)) |
 | Pro tools: Chronos, Renewal, Lock, Keeper, Find, Treasury | Lite (section 3 above) |
 | Graphics, AI and physics that the Pro text gave to dedicated chips | The computer's own graphics card (Mesa, Vulkan) or software rendering, local models on the processor, software physics, emulators |
 | Help and user guide | In the system, HTML and PDF ([HELP.md](HELP.md)) |

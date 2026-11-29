@@ -1771,18 +1771,55 @@ where the boot stopped, so:
    DNxHR proxy, AV1 delivery); 290 *Convert to…* by right-click, Smart
    Drop *Small for mail* and `CONVERT` in Neo DOS; 291 help, demo and
    video. Inspired by: Cinelerra (Linux, 2002), DaVinci Resolve proxies
-   (Blackmagic Design, 2010s), MovieShop (Amiga, 1990s). See
+   (Blackmagic Design, 2010s), MovieShop / VLab Motion (Macro System, Amiga, 1995). See
    [CREATIVE-APPS.md](CREATIVE-APPS.md). The leitmotiv *Ease of look,
    ease of feel, ease of work, and real fun* is official from this day
    (README, STATUS, FEATURES section 6, splash screen plan).
-23. Disc mode, the Neo CD player (planned 29 November 2026), steps 292
-   to 297, a mode of Gramophone, no new programs: 292 optical drive
+23. Arcade Hall, the game launcher (planned 29 November 2026), steps
+   292 to 297, a view inside Arcade, no new programs: 292 the Hall with
+   cover tiles, shelves (genre, platform, players, decade), Favourites
+   and Played lately; 293 the game scanner, offline, from MAME's list,
+   the libretro database and the user's folders; 294 the clip on focus
+   (with *Reduced motion*) and attract mode as a screen saver
+   (`BLANKER ARCADE`); 295 gamepad, quick search, couch mode and
+   `ARCADE` in Neo DOS; 296 emulators from upstream through Renewal
+   (Neo patches, tests, signing, ROM set check, rollback); 297 help,
+   demo and video. Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO
+   (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993),
+   EmulationStation (2012), Attract-Mode (2013), Grunch (MorphOS,
+   around 2012). About 8 person-months. See [GAMES.md](GAMES.md).
+24. I/O for modern hardware (planned 29 November 2026), steps 298 to
+   303: 298 NVMe with a queue per core and DMA through the IOMMU; 299
+   shared I/O rings in the io_uring way on `neo-ring`; 300 huge pages and
+   NUMA; 301 NVMe namespaces, zstd in the file system, readahead by kind
+   of file; 302 shared thumbnail cache and, with the native Xe driver,
+   NVMe to Arc B580 memory through Resizable BAR; 303 `IOSTAT`, Caretaker
+   page, tests. Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc.,
+   1995), io_uring (Linux, 2019). See [ADVANCED.md](ADVANCED.md), X19.
+25. Six more looks (planned 29 November 2026), steps 304 to 309, one
+   theme file each, no new programs: 304 Ambient Look and AmigaOS 4 Look
+   (gradients, rounded corners, translucency and shadows, panel and dock,
+   24-bit icons, Reaction-style gadgets); 305 Workbench Look with an AROS
+   variant (4 and 8 colours, bevels, Neo Topaz font, pattern backdrops);
+   306 Gold Cabinet (black and gold, gamepad focus navigation shared with
+   step 295, pixel icons); 307 GEOS Look (1-bit and 4 colours, patterns,
+   pages of files, the light drawing path, Pi 5 2 GB memory test); 308
+   Spectrum Look (attribute-cell renderer, 15 colours, border, BRIGHT and
+   FLASH, the 128 menu, Neo Spectrum font, Next mode, `CLASH` egg); 309
+   theme picker with live previews, help, demo and video. Inspired by:
+   Ambient (MorphOS, early 2000s), AmigaOS Workbench 3.1 (Commodore,
+   1994), AROS (1995), AmigaOS 4.1 (Hyperion, 2008), Neo Geo MVS and AES
+   (SNK, 1990), GEOS (Berkeley Softworks, 1986), ZX Spectrum 128
+   (Sinclair Research, 1985/1986), ZX Spectrum Next (2017 to 2020). About
+   5 person-months. See [THEMES.md](THEMES.md).
+26. Disc mode, the Neo CD player (planned 29 November 2026), steps 310
+   to 315, a mode of Gramophone, no new programs: 310 optical drive
    (ATAPI over SATA and USB), auto-mount, the disc icon, `CD0:` and
-   Eject; 293 Disc ID, CD-Text, MusicBrainz, Cover Art Archive and
-   GnuDB lookup kept offline; 294 the spinning disc, track list, skins
-   *Platinum*, *CDTV*, *CD32*, *3DO*, controller and remote keys; 295
-   Concert mode with projectM and the light show, optional lyrics; 296
-   gapless, ReplayGain, every file format, disc images, CD+G; 297 rip
+   Eject; 311 Disc ID, CD-Text, MusicBrainz, Cover Art Archive and
+   GnuDB lookup kept offline; 312 the spinning disc, track list, skins
+   *Platinum*, *CDTV*, *CD32*, *3DO*, controller and remote keys; 313
+   Concert mode with projectM and the light show, optional lyrics; 314
+   gapless, ReplayGain, every file format, disc images, CD+G; 315 rip
    to library (paranoia, AccurateRip), internet radio, podcasts.
    Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
    CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
@@ -1993,3 +2030,48 @@ New:
   ps (Unix, 1973).
 - Test: a boot in `scripts/test-boot-x86_64.sh` types `write t1.txt hi`,
   `ver`, `mem`, `tasks`, `bootlg`, `boot.log usb`.
+
+## Steps 134 to 136: ENV: and ENVARC:
+
+The owner asked (29 November 2026) that ENVARC: be the protected copy of
+ENV:, the Amiga way. In Neo DOS now:
+
+- Step 134: `ENV:` is the settings in memory (the table `SET` and
+  `$name` use); `SETENV <name> <text>` changes only it (*Use*),
+  `SETENV SAVE <name> <text>` also writes `DH0:envarc/<name>` (*Save*);
+  `GETENV`, `UNSETENV [SAVE]`, `ENV` and `ENVARC` show and take away. At
+  every start `ENVARC:` is loaded into `ENV:` before the startup
+  sequence ("ENV: has N settings from ENVARC:").
+- Step 135: `ENVARC:` is protected: `DELETE`, `RENAME` and `MOVE` of a
+  file in it are refused with a plain message, a pattern (`DELETE
+  DH0:envarc/*`, `MOVE`) passes it by, and only `DELETE <file> FORCE`
+  or `UNSETENV SAVE <name>` take a setting away.
+- Step 136: `SETENV SAVE` alone keeps everything in `ENV:` in `ENVARC:`.
+- Inspired by: `ENV:` and `ENVARC:` with Use and Save in AmigaOS (Amiga,
+  1990).
+- Test: two boots in `scripts/test-boot-x86_64.sh`: the first saves
+  `boja`, is refused when deleting it (alone and by pattern); the second
+  finds it loaded from `ENVARC:`, saves all of `ENV:` and takes both away.
+- Also planned the same day: I/O for modern hardware (X19 in
+  [ADVANCED.md](ADVANCED.md), steps 298 to 303), and MovieShop credited
+  to Macro System (Amiga, 1995).
+
+## Step 137: VER tells the build
+
+The owner asked (29 November 2026) that `VER` show the system's version
+too, the test build for him, for us and for users, and each part's own
+version, as on the Amiga.
+
+- The kernel's build script takes the date and short commit from git
+  (the same commit always gives the same kernel); `hardware` call kind 4
+  (`HW_VERSION`) returns "Neo Boing Platinum OS Lite 0.1-dev (test build
+  DATE, COMMIT, ARCH)" and "Kernel: Fortress 0.0.1"; the boot log has a
+  `Release` line.
+- `neo_rt::version!("display 0.6 (29.11.2026)")` puts an AmigaOS-style
+  `$VER:` string in a program (Neo DOS, display, terminal, keyboard,
+  console have one); `VER <program>` finds it in the file, `VER ALL`
+  lists every program on `BOOT:`.
+- Inspired by: `VERSION` and the `$VER:` string in AmigaOS (Amiga, 1985
+  and 1990).
+- Test: the real-PC boot in `scripts/test-boot-x86_64.sh` types `ver`,
+  `ver display`, `ver all`.

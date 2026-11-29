@@ -189,7 +189,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 **Handleri, podešavanja, ažuriranja, brzina i zabava** (dodato 29. novembra 2026; detalji i zasluge u [NEO-DOS.sr.md](NEO-DOS.sr.md), [ADVANCED.sr.md](ADVANCED.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md), [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [GAMES.sr.md](GAMES.sr.md))
 - **Imenovani U/I handleri u Neo DOS-u [lite]:** `>NIL:` baca izlaz, `PIPE:` spaja dva zadatka, `TCP:host:port` i `UDP:host:port` pretvaraju mrežnu vezu u fajl, uz Bravu koja prvo pita. Inspirisano: AmigaDOS `NIL:` (1985) i `PIPE:` (AmigaOS 1.3, 1988), handler `TCP:` iz AmiTCP-a (Amiga, 1990-e), Plan 9 `/net` (Bell Labs, 1992).
 - **SPEAK i Pročitaj naglas [lite]:** `SPEAK "tekst"` i `>SPEAK:` u Neo DOS-u, *Pročitaj naglas* na desni klik na bilo koji tekst u Peru, Pismu, Listaj i Pregledaču; samo lokalni glasovi (Piper, espeak-ng). Inspirisano: AmigaOS `SAY` i handler `SPEAK:` (Commodore, 1985).
-- **Tvoja podešavanja su ENV:, čuvana i vraćana [lite]:** sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su dokumenti i podešavanja; svaki program čuva podešavanja u svom izolovanom `ENV:` folderu, čuva se poslednjih 10 verzija za vraćanje jednim klikom, Čuvar prvo bekapuje `ENVARC:`, Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga nikad ne dira. Inspirisano: AmigaOS `ENV:` i `ENVARC:` (AmigaOS 2.0, 1990), NixOS generacije (2006).
+- **Tvoja podešavanja su ENV:, čuvana i vraćana [lite]:** sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su dokumenti i podešavanja; svaki program čuva podešavanja u svom izolovanom `ENV:` folderu, čuva se poslednjih 10 verzija za vraćanje jednim klikom, Čuvar prvo bekapuje `ENVARC:`, Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga nikad ne dira. **Prvi deo u ISO-u (koraci 134 do 136):** `SETENV`, `SETENV SAVE`, `GETENV`, `ENV`, `ENVARC` u Neo DOS-u, `ENVARC:` se učitava pri pokretanju i zaštićen je od brisanja. Inspirisano: AmigaOS `ENV:` i `ENVARC:` (AmigaOS 2.0, 1990), NixOS generacije (2006).
 - **Obnova na Grunch način [lite]:** *Šta je novo* jednostavnim rečima i jedno dugme *Ažuriraj*; izdanja izvornih projekata i Neo zakrpe građeni i potpisani zajedno; diferencijalno preuzimanje samo promenjenih blokova. Inspirisano: Grunch (MorphOS, oko 2012), OSTree statičke delte (2012).
 - **AutoTune [lite]:** prava verzija za ovaj procesor pri instalaciji (x86-64-v2/v3/v4, ARMv8.2), prepoznavanje mogućnosti procesora u radu (AVX2, AVX-512), izborna PGO ponovna gradnja posle oko 24 sata upotrebe, čuvana pored originala, i GPU računanje za sličice i medije. Inspirisano: Apple Rosetta 2, prevod unapred (2020), Android ART, prevođenje po profilu (2016).
 - **Čuvari ekrana iz Skrivene škrinje [lite]:** Boing, leteći tanjiri iz Plana 9, Vitez, tronožac Ulla i Pesnik haikua kao čuvari ekrana i slike u mirovanju; desni klik na sto › *Čuvar ekrana*, ili `BLANKER BOING` u Neo DOS-u. Inspirisano: Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark (Berkeley Systems, 1989).
@@ -199,14 +199,31 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Zašto radi na svakom PC-ju:** Amithlon (Haage & Partner, 2002) i Umilator (početak 2000-ih) već su pokretali Amiga sistem iznad malog Linuxa koji je radio samo hardver; NBPOS je nativni OS iznad Linux HAL-a, ne desktop unutar Linuxa ([ADVANCED.sr.md](ADVANCED.sr.md)).
 - Koraci kodiranja 274 do 285, oko 18 čovek-meseci (Potjera se računa odvojeno, oko 14). Bez novih programa.
 
+**Još šest izgleda** (dodato 29. novembra 2026; detalji i zasluge u [THEMES.sr.md](THEMES.sr.md) i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
+- **Ambient Look [lite]:** sive metalne površine, zaobljeni prozori sa gradijentom, Traka kao panel pri dnu. Inspirisano: Ambient (MorphOS Team, MorphOS, početak 2000-ih; godinu treba proveriti).
+- **Workbench Look [lite], sa AROS varijantom:** sivo i plavo, ravne zakošene ivice, font Neo Topaz, pozadine sa šarom, izborni meniji na desno dugme. Inspirisano: AmigaOS Workbench 3.1 (Commodore, 1994), AROS (otvoren kod, od 1995).
+- **AmigaOS 4 Look [lite] (Reaction):** 24-bitne ikone, providni prozori, gedžeti u Reaction stilu, dok. Inspirisano: AmigaOS 4.1 (Hyperion, 2008), ReAction i AmiDock (AmigaOS 3.5, 1999).
+- **Zlatni ormarić [lite]:** crno-zlatni arkadni izgled, ikone savršene do piksela, krupniji elementi i navigacija fokusa gejmpedom u svakom Neo programu. Inspirisano: Neo Geo MVS i AES (SNK, 1990).
+- **GEOS Look [lite] („retro lite”):** mali prozori, crno-belo ili četiri boje, šare za popunu, stranice fajlova, najlakši izgled za Raspberry Pi 5 ili stari PC. Inspirisano: GEOS (Berkeley Softworks, Commodore 64, 1986).
+- **Spectrum Look [lite]:** crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, okvir ekrana kao ram, BRIGHT za naglasak, meni 128 sa duginim prugama, Next režim sa 256 boja i 80 kolona; sudar atributa kao skriveno uskršnje jaje `CLASH`. Inspirisano: ZX Spectrum 128 (Sinclair Research, 1985 u Španiji, 1986 u Britaniji), ZX Spectrum Next (SpecNext, Kickstarter 2017, isporuka 2020).
+- Koraci kodiranja 304 do 309, oko 5 čovek-meseci. Bez novih programa: svaki izgled je jedan fajl teme.
+
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
 - **Kodeci odmah po instalaciji [lite]:** H.264, H.265/HEVC, AV1, VP9, FFV1 i DNxHR čitanje i pisanje, ProRes čitanje (i pisanje kao proksi), preko FFmpeg-a i MLT-a; provera licenci za H.264 i H.265 pre prvog izdanja.
 - **Hardversko kodiranje i dekodiranje [lite]:** Intel Arc B580 sa AV1 kodiranjem (VA-API i oneVPL, `xe` drajver), AMD preko VA-API-ja, NVIDIA NVENC (uz NVIDIA drajver), procesor kao rezerva (SVT-AV1, x264, x265); motor koji radi prikazan je u jednom redu.
 - **Konvertuj u… [lite]:** desni klik na video u Ormaru, Albumu, Pismu ili Kanalu, pa *Veb*, *Mobilni*, *Arhiva*, *YouTube* ili *Za montažu*; radi u pozadini (VideoCraft motor, HandBrake i FFmpeg) na grafičkoj kartici kad može; Smart Drop nudi *Malo za poštu*; `CONVERT` u Neo DOS-u.
-- Inspirisano sa: Cinelerra (Heroine Virtual, Linux, 2002) i Cinelerra-GG (Linux, 2010-te), proksi tok rada DaVinci Resolve-a (Blackmagic Design, 2010-te), MovieShop (Amiga, 1990-te, VLab Motion; proizvođač i godina za proveru), preseti HandBrake-a (2003).
+- Inspirisano sa: Cinelerra (Heroine Virtual, Linux, 2002) i Cinelerra-GG (Linux, 2010-te), proksi tok rada DaVinci Resolve-a (Blackmagic Design, 2010-te), MovieShop / VLab Motion (Macro System, Amiga, 1995: nelinearna montaža, A/B roll prelazi, Motion-JPEG, slobodan pristup snimljenom materijalu), preseti HandBrake-a (2003).
 - Koraci kodiranja 286 do 291, oko 9 čovek-meseci. Bez novih programa.
+
+**U/I za moderni hardver** (dodato 29. novembra 2026; detalji u [ADVANCED.sr.md](ADVANCED.sr.md), X19)
+- **Bez suvišne kopije, čekanja ili brave [lite]:** NVMe sa redom po jezgru i DMA pravo u memoriju programa kroz IOMMU; zahtevi se predaju na deljenim prstenovima na io_uring način, mnogo odjednom; prstenovi bez brava između servisa.
+- **Memorija blizu posla [lite]:** velike stranice za keš fajlova, memorija blizu jezgra koje je koristi (NUMA), framebuffer write-combining (već urađeno, korak 125).
+- **Sa diska na grafičku karticu [lite]:** sa izvornim Xe drajverom NVMe pravo u memoriju Arc B580 kroz Resizable BAR; jedan zajednički keš sličica za Ormar, Album i Sto.
+- **Disk [lite]:** NVMe imenski prostori kao zasebni volumeni, zstd u sloju fajl sistema, čitanje unapred po vrsti fajla.
+- Inspirisano sa: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995), io_uring (Linux, 2019).
+- Koraci kodiranja 298 do 303, oko 14 čovek-meseci.
 
 **Disk režim, Neo CD plejer** (dodato 29. novembra 2026; detalji u [MUSIC.sr.md](MUSIC.sr.md), M7)
 - **Režim Gramofona, ne nov program [lite]:** ubaciš CD i Gramofon se otvori na **disku koji se vrti** sa odštampanim omotom; omot i imena pesama nađu se sami (MusicBrainz Disc ID, Cover Art Archive, GnuDB, prvo CD-Text), pa se čuvaju offline.
@@ -214,7 +231,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Svira ono što te konzole nikad nisu mogle [lite]:** FLAC, MP3, Ogg, Opus, AAC, WAV, ALAC i module, slike diska, CD+G, **bez pauza** (gapless) i ReplayGain, **internet radio** (radio-browser.info) i **podkaste** u offline redu vidžeta Vesti.
 - **Fizički CD [lite]:** samo se montira sa imenom albuma na ikoni, `CD0:` u Neo DOS-u, **Izbaci** na ekranu, tasterom, prevlačenjem u Kantu ili `EJECT`; **Snimi u biblioteku** sa paranoia čitanjem i proverom preko AccurateRip-a.
 - Inspirisano: 3DO CD Player (The 3DO Company, 1993; detalj proveriti), Amiga CDTV Player (Commodore, 1991), audio CD plejer na Amigi CD32 (Commodore, 1993), Virtual Light Machine (Atari Jaguar CD, Jeff Minter, 1995), Exact Audio Copy (1998) i AccurateRip (2002).
-- Koraci kodiranja 292 do 297, oko 6 čovek-meseci. Bez novih programa.
+- Koraci kodiranja 310 do 315, oko 6 čovek-meseci. Bez novih programa.
 
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
@@ -227,6 +244,11 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Više monitora [lite]:** jedan neprekidan sto preko svih monitora (prozori prirodno nastavljaju preko ivice u pravoj veličini, i kad su rezolucije različite); svaki prozor pamti svoj monitor po identitetu monitora i vraća se na njega kad se monitor ponovo utakne; desni klik na naslovnu traku za **Pomeri na › Monitor 2**, ili Neo + Shift + strelica; pravila „uvek otvaraj ovde” po programu; jedna Traka ili Traka na svakom monitoru.
 - **Profili monitora [lite]:** „Rad”, „Bioskop”, „Prezentacija”, „Igre” čuvaju monitore, rezolucije, Traku i koji program ide na koji monitor; jedan klik za prebacivanje, a profil se ponudi (ne nameće se) kad se monitori utaknu.
 - **Video zid [lite]:** mnogo monitora ili projektora kao jedna slika; kompozitor crta jednu veliku sliku podeljenu po ekranima, sa ispravkom okvira; kasnije i preko više NBPOS računara (Zadruga). **Prikaži na › Projektor** šalje živu kopiju samo jednog prozora. Programi mogu da zamole za monitor preko Neo Kit-a, a korisnikova pravila imaju prednost. Detalji i procene (oko 18 čovek-meseci povrh grafičkih drajvera): [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md).
+
+**Arkadna sala, pokretač igara** (dodato 29. novembra 2026; detalji u [GAMES.sr.md](GAMES.sr.md))
+- **Sala [lite]:** prikaz unutar Arkade sa velikim pločicama korica kao kertridži u slotu, kratak nemi isečak kad staneš na igru, police po žanru, platformi, broju igrača i deceniji, brza pretraga dok kucaš, režim za kauč za televizor, prvo džojped; podaci o igrama iz MAME-ovog spiska i libretro baze, bez interneta; attract mode kao čuvar ekrana. Inspirisano: Neo Geo MVS i AES (SNK, 1990), 3DO (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012), Attract-Mode (2013).
+- **Uvek sveži emulatori [lite]:** MAME i ostali emulatori uzvodno se grade sa Neo zakrpama, testiraju, potpisuju i nude kroz Obnovu; kompleti ROM-ova se proveravaju posle ažuriranja, prethodna verzija ostaje za povratak. Inspirisano: Grunch (MorphOS, oko 2012).
+- Koraci kodiranja 292 do 297, oko 8 čovek-meseci. Bez novih programa.
 
 **Liste uzora**
 - AmigaOS, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
@@ -247,6 +269,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Stilovi: Retro, Šok budućnosti i tema Kristal | Prvo Retro; Šok budućnosti i Kristal koliko radna površina dozvoli. Domaćin Kristala je Zmija ([RESIDENTS.sr.md](RESIDENTS.sr.md)) |
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
 | Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) | Lite, softverski mikser |
+| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
 | Pro alati: Hronos, Obnova, Brava, Čuvar, Traži, Riznica | Lite (odeljak 3 gore) |
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |

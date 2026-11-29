@@ -74,7 +74,7 @@ Video is one of the everyday trades of our time: school projects, family films, 
 
 ### Inspired by
 
-Cinelerra (Heroine Virtual, Linux, 2002) and its Cinelerra-GG line (Linux, 2010s); the proxy and optimized-media workflow of DaVinci Resolve (Blackmagic Design, 2010s); MovieShop (Amiga, 1990s, the editor for the VLab Motion card; maker and year to be checked); presets from HandBrake (2003).
+Cinelerra (Heroine Virtual, Linux, 2002) and its Cinelerra-GG line (Linux, 2010s); the proxy and optimized-media workflow of DaVinci Resolve (Blackmagic Design, 2010s); MovieShop / VLab Motion (Macro System, Amiga, 1995: non-linear editing, A/B roll transitions, Motion-JPEG, random access to the recorded material); presets from HandBrake (2003).
 
 ### Coding steps 286 to 291 (about 9 person-months)
 

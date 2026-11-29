@@ -42,6 +42,11 @@ which the code moves from the private working repository into this one,
 so that others can build it, run it and add to it. The threshold was
 reached on 18 November 2026, and development continues here.</p>
 <h2 id="tags">Tags</h2>
+<p><strong>ARM / aarch64: UNTESTED, UNFIXED.</strong> The project has no
+Raspberry Pi 5 or other ARM machine, so aarch64 runs only in QEMU; an
+intermittent boot failure is known and not fixed. ARM testers, please
+report as an Issue: <a
+href="../../fortress/src/arch/aarch64/README.md">fortress/src/arch/aarch64/README.md</a>.</p>
 <p>Every item below and in <a href="FEATURES.html">FEATURES.md</a> carries
 one tag: <strong>[done]</strong> works and is tested in CI ·
 <strong>[next]</strong> being built now · <strong>[lite]</strong>
@@ -241,6 +246,26 @@ href="GAMES.html">GAMES.md</a></td>
 programs</td>
 </tr>
 <tr class="odd">
+<td><strong>Six more looks</strong> (added 29 November 2026)</td>
+<td>Ambient (MorphOS), Workbench with an AROS variant, AmigaOS 4
+(Reaction), Gold Cabinet (after Neo Geo MVS/AES), GEOS ("retro lite")
+and Spectrum (ZX Spectrum 128 and Next) themes, each one theme file with
+"Inspired by" credits; see <a href="THEMES.html">THEMES.md</a></td>
+<td>[lite]: steps 304 to 309; about 5 person-months. No new
+programs</td>
+</tr>
+<tr class="even">
+<td><strong>Disc mode, the Neo CD player</strong> (added 29 November
+2026)</td>
+<td>Gramophone's Disc mode with the look of the 3DO and Amiga CDTV/CD32
+players: spinning disc, cover art and track names found by themselves,
+Concert mode with remote and game controller, optional lyrics; audio CD,
+files, gapless, internet radio, podcasts; auto-mount, Eject, rip to
+library; see <a href="MUSIC.html">MUSIC.md</a>, M7</td>
+<td>[lite]: steps 310 to 315; about 6 person-months. No new
+programs</td>
+</tr>
+<tr class="odd">
 <td><strong>Video, the trade of our day</strong> (added 29 November
 2026)</td>
 <td>FilmCraft as the default video program: FFV1 master, ProRes or DNxHR
@@ -253,14 +278,13 @@ href="CREATIVE-APPS.html">CREATIVE-APPS.md</a></td>
 programs</td>
 </tr>
 <tr class="even">
-<td><strong>Disc mode, the Neo CD player</strong> (added 29 November
+<td><strong>Arcade Hall, the game launcher</strong> (added 29 November
 2026)</td>
-<td>Gramophone's Disc mode with the look of the 3DO and Amiga CDTV/CD32
-players: spinning disc, cover art and track names found by themselves,
-Concert mode with remote and game controller, optional lyrics; audio CD,
-files, gapless, internet radio, podcasts; auto-mount, Eject, rip to
-library; see <a href="MUSIC.html">MUSIC.md</a>, M7</td>
-<td>[lite]: steps 292 to 297; about 6 person-months. No new
+<td>Big cover tiles, a clip on focus, shelves by genre and platform,
+quick search, couch mode and gamepad; emulators built from upstream and
+kept fresh through Renewal (after MorphOS Grunch); see <a
+href="GAMES.html">GAMES.md</a></td>
+<td>[lite]: steps 292 to 297; about 8 person-months. No new
 programs</td>
 </tr>
 <tr class="odd">
@@ -413,6 +437,15 @@ November 2026), after the first Threadripper report: "Did you mean" for
 mistyped commands (BOOT.LOG runs BOOTLOG), MEM/AVAIL, TASKS/STATUS, VER;
 a plain WRITE on read-only BOOT: goes to DH0:; HELP wrapped at 80
 columns</label></li>
+<li><label><input type="checkbox" checked="" />Steps 134 to 136 (29
+November 2026): ENV: and ENVARC: in Neo DOS, the Amiga way: SETENV,
+GETENV, UNSETENV, ENV, ENVARC; ENVARC: on DH0: is loaded into ENV: at
+every start and is protected from DELETE, RENAME and MOVE (FORCE to
+override); SETENV SAVE keeps all of ENV:</label></li>
+<li><label><input type="checkbox" checked="" />Step 137 (29 November
+2026): VER shows the release, the test build's date and commit, the
+processor and the kernel; VER <program> and VER ALL read each program's
+AmigaOS-style <code>$VER:</code> string</label></li>
 <li><label><input type="checkbox" checked="" />Steps 126 to 130 (29
 November 2026): a block of its own for every processor (its number, its
 TSS and its <code>syscall</code> stack, reached with
@@ -473,8 +506,8 @@ Help program, F1 and pictures of the real screen come with the desktop
 <h2 id="overall-progress-against-the-specification">Overall progress
 against the specification</h2>
 <p>The specification estimates Neo Boing Platinum OS 1.0 at 5 350
-person-months. The coding done so far is about 7 000 engineering hours,
-roughly 43.8 person-months or 0.82% of that estimate (after step 133, 29
+person-months. The coding done so far is about 7 210 engineering hours,
+roughly 45.1 person-months or 0.84% of that estimate (after step 137, 29
 November 2026). This counts the kernel seed and the first desk (with
 Dijana). Part of it may be replaced when the system moves to Genode on
 seL4, so it is an upper bound.</p>
