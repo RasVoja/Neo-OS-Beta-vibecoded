@@ -95,6 +95,15 @@ pub fn init() {
     }
 }
 
+/// Loads the IDT on another processor (they all share it).
+pub fn load() {
+    unsafe {
+        let idt = &*core::ptr::addr_of!(IDT);
+        let ptr = IdtPointer { limit: (core::mem::size_of::<[Gate; 256]>() - 1) as u16, base: idt.as_ptr() as u64 };
+        asm!("lidt [{}]", in(reg) &ptr, options(readonly, nostack, preserves_flags));
+    }
+}
+
 const NAMES: [&str; 32] = [
     "divide error",
     "debug",

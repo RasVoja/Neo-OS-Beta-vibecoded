@@ -327,6 +327,8 @@ pub fn stats() -> Result<Stats, Error> {
     Ok(Stats { ticks: v[0], idle_ticks: v[1], hz: v[2], ram_frames: v[3], free_frames: v[4], threads: v[5] })
 }
 pub const HW_PCI: u64 = 1;
+/// The processors: how many run, and the jobs each has done (step 124).
+pub const HW_CPU: u64 = 2;
 
 /// Waits until the interrupt line behind `irq` fires; returns how many
 /// times it fired since the last wait. Fails when the kernel takes the

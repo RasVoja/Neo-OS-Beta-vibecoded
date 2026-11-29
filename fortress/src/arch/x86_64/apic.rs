@@ -148,3 +148,45 @@ pub fn route_isa(line: u32) {
     ioapic_write(at, entry + 1, id << 24);
     ioapic_write(at, entry, low);
 }
+
+/// The vector that wakes another processor to look at its job queue.
+pub const WAKE_VECTOR: usize = 50;
+
+const REG_ICR_LOW: usize = 0x300;
+const REG_ICR_HIGH: usize = 0x310;
+
+/// This processor's local APIC ID.
+pub fn id() -> u32 {
+    read(0x20) >> 24
+}
+
+/// True if the firmware left the local APIC in x2APIC mode (registers
+/// through MSRs, which this driver does not speak yet).
+pub fn x2apic() -> bool {
+    rdmsr(0x1B) & (1 << 10) != 0
+}
+
+/// Turns this processor's local APIC on (another processor than the
+/// first: the PICs and the I/O APIC are set up already). No timer: the
+/// other processors only run jobs.
+pub fn init_ap() {
+    write(REG_TPR, 0);
+    write(REG_SVR, 0x100 | SPURIOUS_VECTOR as u32);
+}
+
+/// Sends an inter-processor interrupt: `low` is the command (vector and
+/// delivery mode), `apic_id` the processor it goes to. Waits until the
+/// APIC has sent it.
+pub fn send_ipi(apic_id: u32, low: u32) {
+    let irq = super::irq_save();
+    write(REG_ICR_HIGH, apic_id << 24);
+    write(REG_ICR_LOW, low);
+    // Delivery status (bit 12) goes back to 0 once it is sent.
+    for _ in 0..100_000 {
+        if read(REG_ICR_LOW) & (1 << 12) == 0 {
+            break;
+        }
+        core::hint::spin_loop();
+    }
+    super::irq_restore(irq);
+}

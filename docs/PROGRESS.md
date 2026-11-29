@@ -1717,3 +1717,81 @@ Every NVMe controller is looked at now, not only the first. A Neo disk is used f
 ## Step 120: Bluetooth, the start
 
 USB Bluetooth adapters are found and named (`USB`, boot log). The plan for HCI, pairing and the panel is in [BLUETOOTH.md](BLUETOOTH.md). Hubs that could not be walked now say so instead of "USB 3 hub".
+
+## Step 121: the mouse in the desk, on any mouse
+
+- Mice and tablets are read in their own report protocol, as Linux reads
+  them: `fortress/src/hid.rs` reads the report descriptor (report IDs,
+  buttons, 8- or 16-bit X and Y, the wheel, absolute positions for tablets
+  and KVM switches). A boot mouse whose descriptor has no X and Y is
+  switched to the boot protocol as before. A HID interface without the
+  boot subclass is taken when its descriptor shows a pointer.
+- A device that stalls a request (SET_PROTOCOL, SET_IDLE) no longer stops
+  its setup: endpoint 0 is reset (Reset Endpoint, Set TR Dequeue Pointer)
+  and setup goes on. An interrupt endpoint that halts (stall, babble,
+  transaction error) is reset and the transfer tried again, so a mouse
+  does not go quiet for good. `USB` says how each mouse is read.
+- Tests: the parser against a boot mouse, a gaming mouse with report ID
+  and 16-bit movement, and a tablet (`Self-test: HID report descriptors`);
+  QEMU's usb-mouse and usb-tablet in report protocol.
+
+## Step 122: the keyboard in the desk
+
+- neo-keys knows Ctrl (Ctrl+letter gives the control character, Ctrl+C
+  is 3), right Alt (AltGr), the Neo key, the number pad (Num Lock on),
+  Insert, Page Up, Page Down and F1 to F4 (VT100 sequences). Left and right
+  modifiers are tracked apart.
+- The modifiers go to the window in focus with every key (EVENT_KEY's
+  second word; `neo_rt::type_key`, `neo_gfx::modifiers()`), from the USB,
+  PS/2 (the keyboard service) and virtio keyboards alike.
+- Neo DOS: Ctrl+A and Ctrl+E (start, end), Ctrl+X (clear the line, as in
+  AmigaDOS) and Ctrl+U, Ctrl+C drops the line with `***Break`; Insert,
+  Page Up/Down and F1 to F4 no longer type stray characters.
+
+## Step 123: close and minimize
+
+- Call 30 `unmap`: a mapping `map_device` made goes away again; shared
+  memory is freed once nobody has it mapped, and the address range is
+  used again.
+- The display service unmaps a window's pixels when it closes, so a
+  closed window's memory goes back to the system (before, every window
+  opened kept its memory in the display service until shutdown). The
+  click test checks it.
+- The first click on X asks the program to close (EVENT_QUIT); a second
+  click closes the window anyway, also for a program that hangs or has
+  no event port. Minimize (the box with a bar, left of X) and the button
+  on the Bar work as before.
+
+## Step 124: every processor
+
+- The ACPI MADT gives each enabled processor's local APIC ID. Fortress
+  starts them one after the other with INIT, SIPI, SIPI: a trampoline in
+  a free page below 1 MiB goes from real mode straight into long mode
+  with a copy of the kernel's top page table, then each processor gets a
+  GDT and TSS of its own, the shared IDT, the kernel's page tables, the
+  same PAT and its local APIC (`arch/x86_64/smp.rs`).
+- `smp.rs`: a job queue per processor; `parallel(n, f)` spreads jobs
+  round the processors, wakes them with an interrupt (vector 50), helps,
+  and waits; an idle processor steals from the back of another's queue
+  and halts when there is nothing. `CPU` in Neo DOS (call 28, 2) lists
+  them. `neo.onecpu` on the command line keeps to the first processor.
+- Threads and programs still run on the first processor only; the next
+  step is a kernel stack, TSS and syscall stack per processor and thread
+  migration in the scheduler.
+- Tests: 4 processors in QEMU (`SMP: 4 processors listed, 4 running`),
+  256 jobs on all four (`Self-test: jobs on every processor`), and `CPU`
+  in Neo DOS with 2.
+
+## Step 125: faster drawing on the screen
+
+- The page attribute table's entry 1 is write-combining on every
+  processor, and the display service's framebuffer is mapped with it.
+  Write-combining wins over the firmware's uncached MTRR, so writes go to
+  the card in bursts. On the Intel Arc B580 (and any card the firmware
+  set up with GOP) this is the fastest path without a driver of its own.
+- The compositor copies whole rows from the back buffer (one copy per
+  row, the arrow's 19 rows pixel by pixel), then `sfence`.
+- Not done: the card's own 2D engine, page flips without tearing and
+  other modes need a native Xe (Battlemage) driver: firmware loading
+  (GuC), the GTT, the display engine. That is a large later step, or the
+  Linux driver domain on Genode as planned in the spec (12b).

@@ -49,6 +49,16 @@ impl Acpi {
 
 static ACPI: SpinLock<Option<Acpi>> = SpinLock::new(None);
 
+/// Local APIC IDs of the processors that are enabled (MADT), in table
+/// order: the first processor's is among them.
+static APIC_IDS: SpinLock<alloc::vec::Vec<u32>> = SpinLock::new(alloc::vec::Vec::new());
+
+/// The enabled processors' local APIC IDs (step 124 starts them).
+#[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+pub fn apic_ids() -> alloc::vec::Vec<u32> {
+    APIC_IDS.lock().clone()
+}
+
 /// The tables, if they were found.
 pub fn get() -> Option<Acpi> {
     *ACPI.lock()
@@ -149,8 +159,20 @@ fn madt(t: &[u8], a: &mut Acpi) {
         let e = &t[o..o + len];
         match kind {
             // Local APIC / x2APIC: enabled, or can be brought online.
-            0 if len >= 8 && u32_at(e, 4) & 3 != 0 => a.cpus += 1,
-            9 if len >= 16 && u32_at(e, 8) & 3 != 0 => a.cpus += 1,
+            0 if len >= 8 && u32_at(e, 4) & 3 != 0 => {
+                a.cpus += 1;
+                if u32_at(e, 4) & 1 != 0 {
+                    APIC_IDS.lock().push(e[3] as u32);
+                }
+            }
+            9 if len >= 16 && u32_at(e, 8) & 3 != 0 => {
+                a.cpus += 1;
+                // x2APIC entries: only IDs an xAPIC can reach are kept.
+                let id = u32_at(e, 4);
+                if u32_at(e, 8) & 1 != 0 && id < 255 && !APIC_IDS.lock().contains(&id) {
+                    APIC_IDS.lock().push(id);
+                }
+            }
             1 if len >= 12 && first_ioapic => {
                 a.ioapic = u32_at(e, 4) as u64;
                 a.gsi_base = u32_at(e, 8);

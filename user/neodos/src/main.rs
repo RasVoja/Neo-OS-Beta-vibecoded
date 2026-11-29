@@ -52,6 +52,7 @@
 //!                     only the lines with a word (`BOOTLOG USB`): on a
 //!                     real PC the screen is the only place to read them
 //! - `USB`, `PCI`      what the machine has right now, one device a line
+//! - `CPU`            the processors: how many run, and the jobs each did
 //!                     (for reports from real PCs)
 //! - `VERSION`, `HELP`, `ENDCLI`
 //! - `KOAN` (or `FORTUNE`) a line for the day: a short quote from science
@@ -1767,9 +1768,10 @@ fn help() {
     println!("  ALIAS <name> <text>, CALC <sum>.");
     println!("Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.");
     println!("Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).");
-    println!("System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI,");
+    println!("System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU,");
     println!("  KOAN (a line for the day), HAIKU, VERSION, HELP, ENDCLI.");
     println!("Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.");
+    println!("Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).");
     println!("Volumes: BOOT: (the boot image) and DH0: (the disk, if there is one).");
 }
 
@@ -2544,6 +2546,16 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         hardware(neo_rt::HW_USB, "USB");
     } else if is("pci") || is("lspci") {
         hardware(neo_rt::HW_PCI, "PCI");
+    } else if is("cpu") || is("cpus") || is("lscpu") {
+        let mut buf = [0u8; 8192];
+        match neo_rt::hardware(KEYBOARD, neo_rt::HW_CPU, &mut buf) {
+            Ok(n) => {
+                for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+                    println!("{}", l);
+                }
+            }
+            Err(e) => println!("CPU: cannot ask the kernel ({:?})", e),
+        }
     } else if is("history") {
         for back in (1..=hist.count).rev() {
             println!("{:3}  {}", hist.count - back + 1, core::str::from_utf8(hist.get(back)).unwrap_or("?"));

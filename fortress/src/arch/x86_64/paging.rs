@@ -16,6 +16,8 @@ const HUGE: u64 = 1 << 7;
 /// Bit 9 is free for the system: marks device memory, which is not RAM
 /// and must never go back to the frame allocator.
 const DEVICE: u64 = 1 << 9;
+/// PWT: with PCD clear it selects PAT entry 1 (write-combining, see `pat_init`).
+const WRITE_THROUGH: u64 = 1 << 3;
 const ADDR_MASK: u64 = 0x000F_FFFF_FFFF_F000;
 const SIZE_2M: u64 = 2 * 1024 * 1024;
 
@@ -92,6 +94,17 @@ impl AddressSpace {
         let pd = next_with(&mut pdpt[idx(virt, 2)], USER);
         let pt = next_with(&mut pd[idx(virt, 1)], USER);
         pt[idx(virt, 0)] = phys | DEVICE | WRITABLE | USER | PRESENT;
+    }
+
+    /// Maps a page of a framebuffer for the program, write-combining: PWT
+    /// alone selects PAT entry 1, which `pat_init` makes WC (step 125).
+    pub fn map_user_framebuffer_4k(&mut self, virt: u64, phys: u64) {
+        self.map_user_device_4k(virt, phys);
+        let pt = next_with(
+            &mut next_with(&mut next_with(&mut table(self.pml4)[idx(virt, 3)], USER)[idx(virt, 2)], USER)[idx(virt, 1)],
+            USER,
+        );
+        pt[idx(virt, 0)] |= WRITE_THROUGH;
     }
 
     /// Maps shared memory for user mode, writable; like device memory it is

@@ -133,6 +133,14 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         }
     }
 
+    // Step 124: the other processors. Their start code goes in two free
+    // pages below 1 MiB (RAM in the memory map that nothing of the boot
+    // uses; the frame allocator never hands that memory out).
+    if let Some((code, table)) = low_pages(&info) {
+        arch::smp::set_low_pages(code, table);
+    }
+    kprintln!("{}", smp::start_all(!info.cmdline().split(' ').any(|w| w == "neo.onecpu")));
+
     let cmdline = info.cmdline();
     if !cmdline.is_empty() {
         kprintln!("Command line: {}", cmdline);
@@ -224,6 +232,19 @@ fn init_frames(info: &pvh::BootInfo) {
     );
 }
 
+/// Two free 4 KiB pages below 1 MiB for the other processors' start code:
+/// RAM in the memory map, not where the boot information or the loader's
+/// data is, and not the first page.
+fn low_pages(info: &pvh::BootInfo) -> Option<(u64, u64)> {
+    let busy = info.occupied();
+    let free = |p: u64| {
+        info.memory_map().iter().any(|e| e.kind == pvh::E820_RAM && e.addr <= p && p + 0x1000 <= e.addr + e.size)
+            && busy.iter().all(|&(s, e)| e <= p || s >= p + 0x1000 || s == e)
+    };
+    let mut pages = (0x8000..0x9_F000).step_by(0x1000).filter(|&p| free(p));
+    Some((pages.next()?, pages.next()?))
+}
+
 /// Boot self-test used by scripts/test-boot-*.sh and CI.
 fn self_test() {
     arch::breakpoint();
@@ -303,6 +324,9 @@ fn self_test() {
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
+    let (mp, report) = smp::self_test();
+    kprintln!("Self-test: jobs on every processor {} ({})", if mp { "ok" } else { "FAILED" }, report);
+
     let hd = hid::self_test();
     kprintln!(
         "Self-test: HID report descriptors {}",
@@ -336,6 +360,7 @@ fn self_test() {
             && ly
             && ca
             && hd
+            && mp
             && rg,
     );
 }

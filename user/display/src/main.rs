@@ -133,16 +133,40 @@ struct Compositor {
     copied: u64,
 }
 
+/// Rows are copied whole where the framebuffer takes wide writes
+/// (x86_64); AArch64 maps it as device memory, which wants one aligned
+/// 32-bit write per pixel.
+const FAST_ROWS: bool = cfg!(target_arch = "x86_64");
+
 impl Compositor {
     /// Copies `area` of the back buffer to the screen, with the arrow (when
     /// it is there) on top.
     fn present(&mut self, (x, y, w, h): Rect) {
         let (x0, y0, x1, y1) = (x.max(0), y.max(0), (x + w).min(desk_w()), (y + h).min(desk_h()));
+        if x1 <= x0 || y1 <= y0 {
+            return;
+        }
+        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H);
         for yy in y0..y1 {
+            let row = (yy * desk_w()) as usize;
+            let out = (yy * self.pitch) as isize;
+            if !arrow_rows.contains(&yy) && FAST_ROWS {
+                // A whole row at once (step 125): the framebuffer is mapped
+                // write-combining on x86_64, so the CPU sends it in bursts
+                // instead of one 4-byte write after the other.
+                // Both buffers hold the row; the range is clipped above.
+                unsafe {
+                    core::ptr::copy_nonoverlapping(
+                        self.back.add(row + x0 as usize),
+                        self.front.offset(out + x0 as isize),
+                        (x1 - x0) as usize,
+                    )
+                };
+                continue;
+            }
             for xx in x0..x1 {
-                let i = (yy * desk_w() + xx) as usize;
                 // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
-                let mut c = unsafe { self.back.add(i).read() };
+                let mut c = unsafe { self.back.add(row + xx as usize).read() };
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
@@ -155,10 +179,15 @@ impl Compositor {
                 }
                 // One aligned 32-bit write per pixel: device memory (the
                 // framebuffer on AArch64) faults on wider unaligned ones.
-                unsafe { self.front.offset((yy * self.pitch + xx) as isize).write_volatile(c) };
+                unsafe { self.front.offset(out + xx as isize).write_volatile(c) };
             }
         }
-        self.copied += ((x1 - x0).max(0) * (y1 - y0).max(0)) as u64;
+        // Empty the write-combining buffers, so the picture is whole now.
+        #[cfg(target_arch = "x86_64")]
+        unsafe {
+            core::arch::asm!("sfence", options(nostack, preserves_flags))
+        };
+        self.copied += ((x1 - x0) * (y1 - y0)) as u64;
     }
 
     /// Moves the arrow: the old place gets the desk back, the new one the

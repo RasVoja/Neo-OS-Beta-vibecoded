@@ -30,7 +30,7 @@
 //! | 25  | focus_keys| key focus handle, port or NO_HANDLE | 0                  |
 //! | 26  | keyboard_layout | typing or key focus handle, 0/1 set, 2 switch, 3 ask | layout (0 US, 1 SR) |
 //! | 27  | read_log  | console handle, buffer, length, offset | bytes read        |
-//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI | full text length |
+//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI / 2 CPU | full text length |
 //! | 29  | stats     | buffer of 6 u64                 | 0                      |
 //! | 30  | unmap     | address map_device gave         | pages unmapped         |
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
@@ -477,11 +477,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     let text = match which {
         0 => crate::usb::listing(),
         1 => crate::pci::listing(),
+        2 => crate::smp::listing(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
     let text = match which {
         0 | 1 => alloc::string::String::new(),
+        2 => crate::smp::listing(),
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);

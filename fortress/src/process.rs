@@ -59,8 +59,9 @@ pub enum Cap {
     /// driver does.
     Pointer,
     /// A range of device memory (a framebuffer, say) that the program may
-    /// map into its address space.
-    Mem { phys: u64, pages: u64 },
+    /// map into its address space. `wc`: a framebuffer, mapped
+    /// write-combining where the CPU has it (x86_64 PAT, step 125).
+    Mem { phys: u64, pages: u64, wc: bool },
     /// May say which port keyboard bytes go to (the window in focus), as
     /// the display service does.
     KeyFocus,
@@ -227,9 +228,9 @@ impl Process {
     /// Maps the device memory behind `handle` into this program; returns
     /// where. Each call maps it again at a new address.
     pub fn map_device(&mut self, handle: u64) -> Option<u64> {
-        let (phys, pages, shared) = match self.handles.get(handle as usize).cloned() {
-            Some(Some(Cap::Mem { phys, pages })) => (phys, pages, None),
-            Some(Some(Cap::Shared(sh))) => (sh.phys, sh.pages, Some(sh)),
+        let (phys, pages, shared, wc) = match self.handles.get(handle as usize).cloned() {
+            Some(Some(Cap::Mem { phys, pages, wc })) => (phys, pages, None, wc),
+            Some(Some(Cap::Shared(sh))) => (sh.phys, sh.pages, Some(sh), false),
             _ => return None,
         };
         // A range given back earlier, if one is large enough; else new.
@@ -246,6 +247,8 @@ impl Process {
             let (v, f) = (at + i * PAGE_SIZE, phys + i * PAGE_SIZE);
             if shared.is_some() {
                 space.map_user_shared_4k(v, f);
+            } else if wc {
+                space.map_user_framebuffer_4k(v, f);
             } else {
                 space.map_user_device_4k(v, f);
             }

@@ -133,6 +133,12 @@ impl AddressSpace {
         self.map_4k(virt, phys, attrs);
     }
 
+    /// A framebuffer page: device memory, as `map_user_device_4k` (write
+    /// combining is an x86_64 step so far).
+    pub fn map_user_framebuffer_4k(&mut self, virt: u64, phys: u64) {
+        self.map_user_device_4k(virt, phys);
+    }
+
     /// Maps shared memory for EL0: normal cached RAM, writable, never
     /// executable, and not freed with the space (its owner,
     /// `process::Shared`, frees it).

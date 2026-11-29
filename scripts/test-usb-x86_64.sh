@@ -22,7 +22,7 @@ run() { # $1 = name, rest = firmware options
     shift
     set +e
     timeout 120 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio -no-reboot \
-        -device isa-debug-exit,iobase=0xf4,iosize=0x04 -device qemu-xhci -device usb-kbd "$@" -cdrom "$image" >"$log" 2>&1
+        -device isa-debug-exit,iobase=0xf4,iosize=0x04 -device qemu-xhci -device usb-kbd -smp 4 "$@" -cdrom "$image" >"$log" 2>&1
     status=$?
     set -e
     echo "--- $name (exit $status)"
@@ -36,6 +36,11 @@ run() { # $1 = name, rest = firmware options
     grep -aq "USB: xHCI" "$log" || fail "$name: the USB controller did not start"
     grep -a "^ACPI" "$log" || true
     grep -aq "power off ready" "$log" || fail "$name: ACPI tables not read"
+    # Every processor starts from a free page below 1 MiB, whatever the
+    # firmware left there (step 124).
+    grep -a "^SMP" "$log" || true
+    grep -aq "SMP: 4 processors listed, 4 running" "$log" || fail "$name: not every processor started"
+    grep -aq "Self-test: jobs on every processor ok (256 jobs on 4 of 4" "$log" || fail "$name: jobs not on every processor"
 }
 
 run BIOS

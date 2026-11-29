@@ -1,0 +1,253 @@
+//! Every processor at work (step 124): the other processors are started
+//! at boot and each gets a job queue of its own.
+//!
+//! A job is a function and a number. `parallel(n, f)` puts n jobs on the
+//! queues, one after the other round the processors (the first processor
+//! too), wakes the ones that got work with an interrupt and helps until
+//! all are done. A processor whose queue is empty steals from the back of
+//! another's queue (work stealing), so a long job on one processor does
+//! not hold up the jobs queued behind it. With nothing to do a processor
+//! halts until the next wake-up.
+//!
+//! Threads and programs still run on the first processor only: the
+//! others run kernel jobs (no user mode, no thread switches there yet).
+//! Moving threads between processors needs a kernel stack, a TSS and a
+//! `syscall` stack per processor and a scheduler lock that is held across
+//! the switch; that is the next step.
+
+use crate::sync::SpinLock;
+use alloc::collections::VecDeque;
+use core::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+
+/// At most this many processors are used.
+pub const MAX_CPUS: usize = 64;
+
+/// A job: call `f(i, cpu)` and count it done.
+#[derive(Clone, Copy)]
+struct Job {
+    f: *const (dyn Fn(usize, usize) + Sync),
+    i: usize,
+    left: *const AtomicUsize,
+}
+
+// The closure and the counter live until every job of `parallel` is done
+// (it waits for that), so a job may run on any processor.
+unsafe impl Send for Job {}
+
+struct Cpu {
+    queue: SpinLock<VecDeque<Job>>,
+    /// Its local APIC ID (x86_64).
+    apic: AtomicU64,
+    /// Jobs it ran, and how many of those it stole.
+    ran: AtomicU64,
+    stolen: AtomicU64,
+    wakes: AtomicU64,
+}
+
+#[allow(clippy::declare_interior_mutable_const)]
+const CPU: Cpu = Cpu {
+    queue: SpinLock::new(VecDeque::new()),
+    apic: AtomicU64::new(0),
+    ran: AtomicU64::new(0),
+    stolen: AtomicU64::new(0),
+    wakes: AtomicU64::new(0),
+};
+static CPUS: [Cpu; MAX_CPUS] = [CPU; MAX_CPUS];
+
+/// Processors running (the first one included).
+static ONLINE: AtomicUsize = AtomicUsize::new(1);
+/// Processors the ACPI tables list, and the ones that did not start.
+static LISTED: AtomicUsize = AtomicUsize::new(1);
+static FAILED: AtomicUsize = AtomicUsize::new(0);
+
+/// How many processors run jobs.
+pub fn online() -> usize {
+    ONLINE.load(Ordering::Acquire)
+}
+
+/// Starts every processor the ACPI tables list (x86_64). Returns a line
+/// for the boot log.
+#[cfg(target_arch = "x86_64")]
+pub fn start_all(enabled: bool) -> alloc::string::String {
+    use crate::arch::smp;
+    let ids = crate::acpi::apic_ids();
+    LISTED.store(ids.len().max(1), Ordering::Relaxed);
+    let me = smp::apic_id();
+    CPUS[0].apic.store(me as u64, Ordering::Relaxed);
+    if ids.len() <= 1 {
+        return alloc::string::String::from("SMP: one processor.");
+    }
+    if !enabled {
+        return alloc::format!("SMP: {} processors listed; only the first is used (neo.onecpu).", ids.len());
+    }
+    if let Some(why) = smp::unavailable() {
+        return alloc::format!("SMP: {} processors listed; only the first is used: {}.", ids.len(), why);
+    }
+    let mut failed = alloc::vec::Vec::new();
+    for &id in ids.iter().filter(|&&id| id != me) {
+        let cpu = online();
+        if cpu == MAX_CPUS {
+            break;
+        }
+        // 16 KiB of stack each, from the heap, for as long as the system runs.
+        let stack: &'static mut [u8] = alloc::vec![0u8; 16 * 1024].leak();
+        let top = (stack.as_ptr() as u64 + stack.len() as u64) & !0xF;
+        CPUS[cpu].apic.store(id as u64, Ordering::Relaxed);
+        if smp::start(id, cpu, top, ap_entry) {
+            ONLINE.store(cpu + 1, Ordering::Release);
+        } else {
+            failed.push(id);
+        }
+    }
+    FAILED.store(failed.len(), Ordering::Relaxed);
+    let mut s = alloc::format!(
+        "SMP: {} processors listed, {} running (local APIC IDs {})",
+        ids.len(),
+        online(),
+        ids.iter().map(|i| alloc::format!("{}", i)).collect::<alloc::vec::Vec<_>>().join(",")
+    );
+    if !failed.is_empty() {
+        s.push_str(&alloc::format!("; did not start: {:?}", failed));
+    }
+    s.push('.');
+    s
+}
+
+#[cfg(target_arch = "x86_64")]
+extern "C" fn ap_entry(cpu: u64) -> ! {
+    crate::arch::smp::ap_init();
+    worker(cpu as usize)
+}
+
+/// A processor other than the first: runs jobs, halts when there are none.
+#[cfg(target_arch = "x86_64")]
+fn worker(cpu: usize) -> ! {
+    loop {
+        if run_one(cpu) {
+            continue;
+        }
+        // Interrupts off while looking, then sti; hlt in one go: a wake-up
+        // that arrives after the look still ends the halt.
+        crate::arch::irq_save();
+        if has_work(cpu) {
+            crate::arch::enable_interrupts();
+            continue;
+        }
+        crate::arch::wait_for_interrupt();
+        CPUS[cpu].wakes.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+/// True if any queue holds a job (its own, or one to steal).
+fn has_work(_cpu: usize) -> bool {
+    (0..online()).any(|c| !CPUS[c].queue.lock().is_empty())
+}
+
+/// Runs one job: from the front of this processor's queue, or stolen from
+/// the back of another's. False if there was none.
+fn run_one(cpu: usize) -> bool {
+    let mut stolen = false;
+    let mut job = CPUS[cpu].queue.lock().pop_front();
+    if job.is_none() {
+        let n = online();
+        for k in 1..n {
+            let other = (cpu + k) % n;
+            if let Some(j) = CPUS[other].queue.lock().pop_back() {
+                job = Some(j);
+                stolen = true;
+                break;
+            }
+        }
+    }
+    let Some(job) = job else { return false };
+    let c = &CPUS[cpu];
+    c.ran.fetch_add(1, Ordering::Relaxed);
+    if stolen {
+        c.stolen.fetch_add(1, Ordering::Relaxed);
+    }
+    unsafe {
+        (*job.f)(job.i, cpu);
+        (*job.left).fetch_sub(1, Ordering::AcqRel);
+    }
+    true
+}
+
+/// Runs `f(i, cpu)` for every i in 0..n, spread over all processors, and
+/// returns when all are done. `cpu` is the number of the processor that
+/// ran it (0 is the first). Call it from a thread (on the first
+/// processor), not from an interrupt.
+pub fn parallel(n: usize, f: &(dyn Fn(usize, usize) + Sync)) {
+    let left = AtomicUsize::new(n);
+    let cpus = online();
+    let f: *const (dyn Fn(usize, usize) + Sync) = f;
+    // Make the lifetime 'static for the queue; `left` reaching 0 ends it.
+    let f: *const (dyn Fn(usize, usize) + Sync) = unsafe { core::mem::transmute(f) };
+    let mut woken = [false; MAX_CPUS];
+    for i in 0..n {
+        let cpu = i % cpus;
+        CPUS[cpu].queue.lock().push_back(Job { f, i, left: &left });
+        woken[cpu] = true;
+    }
+    #[cfg(target_arch = "x86_64")]
+    for (cpu, _) in woken.iter().enumerate().skip(1).filter(|(_, &w)| w) {
+        crate::arch::smp::wake(CPUS[cpu].apic.load(Ordering::Relaxed) as u32);
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = woken;
+    // Help, then wait for jobs others took.
+    while left.load(Ordering::Acquire) > 0 {
+        if !run_one(0) {
+            core::hint::spin_loop();
+        }
+    }
+}
+
+/// One line per processor: jobs run, stolen, wake-ups (Neo DOS `CPU`).
+pub fn listing() -> alloc::string::String {
+    let mut s = alloc::format!(
+        "{} processor{} running of {} listed{}\n",
+        online(),
+        if online() == 1 { "" } else { "s" },
+        LISTED.load(Ordering::Relaxed),
+        match FAILED.load(Ordering::Relaxed) {
+            0 => alloc::string::String::new(),
+            n => alloc::format!(", {} did not start", n),
+        }
+    );
+    for (i, c) in CPUS.iter().enumerate().take(online()) {
+        s.push_str(&alloc::format!(
+            "CPU {:2} (APIC {:3}): {} jobs, {} stolen, {} wake-ups{}\n",
+            i,
+            c.apic.load(Ordering::Relaxed),
+            c.ran.load(Ordering::Relaxed),
+            c.stolen.load(Ordering::Relaxed),
+            c.wakes.load(Ordering::Relaxed),
+            if i == 0 { ", runs the threads" } else { "" }
+        ));
+    }
+    s
+}
+
+/// The boot test: 256 jobs that each sum a slice of numbers; the total
+/// must be right, every job must run once, and with more than one
+/// processor more than one must have done some of them.
+pub fn self_test() -> (bool, alloc::string::String) {
+    const N: usize = 256;
+    const EACH: u64 = 20_000;
+    let total = AtomicU64::new(0);
+    let done = AtomicU64::new(0);
+    let by = [const { AtomicU64::new(0) }; MAX_CPUS];
+    parallel(N, &|i, cpu| {
+        let start = i as u64 * EACH;
+        let sum: u64 = (start..start + EACH).fold(0u64, |a, x| a.wrapping_add(x ^ (x >> 3)));
+        total.fetch_add(sum, Ordering::Relaxed);
+        done.fetch_add(1, Ordering::Relaxed);
+        by[cpu].fetch_add(1, Ordering::Relaxed);
+    });
+    let want = (0..N as u64 * EACH).fold(0u64, |a, x| a.wrapping_add(x ^ (x >> 3)));
+    let used = by.iter().filter(|c| c.load(Ordering::Relaxed) > 0).count();
+    let ok = total.load(Ordering::Relaxed) == want
+        && done.load(Ordering::Relaxed) == N as u64
+        && (online() == 1 || used > 1);
+    (ok, alloc::format!("{} jobs on {} of {} processors", done.load(Ordering::Relaxed), used, online()))
+}
