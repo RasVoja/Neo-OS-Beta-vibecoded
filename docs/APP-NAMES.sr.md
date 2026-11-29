@@ -28,7 +28,7 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Platno, Pozornica | crtanje, prezentacije | LibreOffice Draw, Impress |
 | Listaj | PDF, EPUB, MOBI, stripovi; beleške u PDF-u, spajanje i deljenje; polica | Poppler, Foliate, qpdf |
 | Album | pregled i organizacija slika | gThumb, sa Neo Kit interfejsom |
-| Gramofon | muzika: čista biblioteka sa žanrovskim kantama, vizualizacije i skinovi | GStreamer, HippoPlayer, projectM (vidi [MUSIC.sr.md](MUSIC.sr.md)) |
+| Gramofon | muzika: čista biblioteka sa žanrovskim kantama, vizualizacije i skinovi | GStreamer, HippoPlayer, projectM; Disk režim (Neo CD plejer) sa libcdio (vidi [MUSIC.sr.md](MUSIC.sr.md), M7) |
 | Bioskop | video | mpv |
 | Talas | audio editor | motor Audacity-ja |
 | Rokovnik | beleške, kalendar | Evolution Data Server, CalDAV |

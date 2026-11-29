@@ -1775,6 +1775,18 @@ where the boot stopped, so:
    [CREATIVE-APPS.md](CREATIVE-APPS.md). The leitmotiv *Ease of look,
    ease of feel, ease of work, and real fun* is official from this day
    (README, STATUS, FEATURES section 6, splash screen plan).
+23. Disc mode, the Neo CD player (planned 29 November 2026), steps 292
+   to 297, a mode of Gramophone, no new programs: 292 optical drive
+   (ATAPI over SATA and USB), auto-mount, the disc icon, `CD0:` and
+   Eject; 293 Disc ID, CD-Text, MusicBrainz, Cover Art Archive and
+   GnuDB lookup kept offline; 294 the spinning disc, track list, skins
+   *Platinum*, *CDTV*, *CD32*, *3DO*, controller and remote keys; 295
+   Concert mode with projectM and the light show, optional lyrics; 296
+   gapless, ReplayGain, every file format, disc images, CD+G; 297 rip
+   to library (paranoia, AccurateRip), internet radio, podcasts.
+   Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
+   CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
+   [MUSIC.md](MUSIC.md), M7.
 
 ## Reset keys and console print lock
 
