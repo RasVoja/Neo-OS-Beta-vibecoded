@@ -11,9 +11,12 @@
 //!
 //! Threads and programs still run on the first processor only: the
 //! others run kernel jobs (no user mode, no thread switches there yet).
-//! Moving threads between processors needs a kernel stack, a TSS and a
-//! `syscall` stack per processor and a scheduler lock that is held across
-//! the switch; that is the next step.
+//! Since step 126 every processor has a block of its own
+//! (`arch/x86_64/percpu.rs`: its number, its TSS, its `syscall` stack), so
+//! a job knows where it runs and a program could enter the kernel on any
+//! processor. Moving threads between processors still needs a scheduler
+//! that keeps a current thread per processor and holds its lock across the
+//! switch; that is the next step.
 
 use crate::sync::SpinLock;
 use alloc::collections::VecDeque;
@@ -38,6 +41,8 @@ struct Cpu {
     queue: SpinLock<VecDeque<Job>>,
     /// Its local APIC ID (x86_64).
     apic: AtomicU64,
+    /// Top of its own kernel stack (the one it started on).
+    stack: AtomicU64,
     /// Jobs it ran, and how many of those it stole.
     ran: AtomicU64,
     stolen: AtomicU64,
@@ -48,6 +53,7 @@ struct Cpu {
 const CPU: Cpu = Cpu {
     queue: SpinLock::new(VecDeque::new()),
     apic: AtomicU64::new(0),
+    stack: AtomicU64::new(0),
     ran: AtomicU64::new(0),
     stolen: AtomicU64::new(0),
     wakes: AtomicU64::new(0),
@@ -93,6 +99,7 @@ pub fn start_all(enabled: bool) -> alloc::string::String {
         let stack: &'static mut [u8] = alloc::vec![0u8; 16 * 1024].leak();
         let top = (stack.as_ptr() as u64 + stack.len() as u64) & !0xF;
         CPUS[cpu].apic.store(id as u64, Ordering::Relaxed);
+        CPUS[cpu].stack.store(top, Ordering::Relaxed);
         if smp::start(id, cpu, top, ap_entry) {
             ONLINE.store(cpu + 1, Ordering::Release);
         } else {
@@ -115,7 +122,9 @@ pub fn start_all(enabled: bool) -> alloc::string::String {
 
 #[cfg(target_arch = "x86_64")]
 extern "C" fn ap_entry(cpu: u64) -> ! {
-    crate::arch::smp::ap_init();
+    crate::arch::smp::ap_init(cpu as usize);
+    // Its own stack is where an interrupt from user mode would land.
+    crate::arch::set_kernel_stack(CPUS[cpu as usize].stack.load(Ordering::Relaxed));
     worker(cpu as usize)
 }
 
@@ -225,6 +234,11 @@ pub fn listing() -> alloc::string::String {
             if i == 0 { ", runs the threads" } else { "" }
         ));
     }
+    #[cfg(target_arch = "x86_64")]
+    {
+        let own = (0..online()).filter(|&c| crate::arch::percpu::about(c).0 != 0).count();
+        s.push_str(&alloc::format!("{} of {} with a block, TSS and syscall stack of their own\n", own, online()));
+    }
     s
 }
 
@@ -237,7 +251,12 @@ pub fn self_test() -> (bool, alloc::string::String) {
     let total = AtomicU64::new(0);
     let done = AtomicU64::new(0);
     let by = [const { AtomicU64::new(0) }; MAX_CPUS];
+    // Jobs that found themselves on another processor than they were told.
+    let lost = AtomicU64::new(0);
     parallel(N, &|i, cpu| {
+        if crate::arch::cpu() != cpu {
+            lost.fetch_add(1, Ordering::Relaxed);
+        }
         let start = i as u64 * EACH;
         let sum: u64 = (start..start + EACH).fold(0u64, |a, x| a.wrapping_add(x ^ (x >> 3)));
         total.fetch_add(sum, Ordering::Relaxed);
@@ -248,6 +267,34 @@ pub fn self_test() -> (bool, alloc::string::String) {
     let used = by.iter().filter(|c| c.load(Ordering::Relaxed) > 0).count();
     let ok = total.load(Ordering::Relaxed) == want
         && done.load(Ordering::Relaxed) == N as u64
+        && lost.load(Ordering::Relaxed) == 0
         && (online() == 1 || used > 1);
     (ok, alloc::format!("{} jobs on {} of {} processors", done.load(Ordering::Relaxed), used, online()))
+}
+
+/// The boot test for step 126: every processor has a block of its own,
+/// with a TSS and a syscall stack no other processor shares.
+#[cfg(target_arch = "x86_64")]
+pub fn blocks_test() -> (bool, alloc::string::String) {
+    use crate::arch::percpu::about;
+    let n = online();
+    let seen = AtomicU64::new(0);
+    parallel(n * 8, &|i, cpu| {
+        // Long enough (a few hundred microseconds) that every processor
+        // wakes up and takes some.
+        let sum = (0..200_000u64).fold(i as u64, |a, x| core::hint::black_box(a.wrapping_add(x)));
+        core::hint::black_box(sum);
+        seen.fetch_or(1 << (cpu as u64 & 63), Ordering::Relaxed);
+    });
+    let mut ok = n == 1 || seen.load(Ordering::Relaxed).count_ones() > 1;
+    for a in 0..n {
+        let (stack, tss, _) = about(a);
+        // The first processor's stack is set by the first thread switch.
+        ok &= tss != 0 && (stack != 0 || a == 0);
+        for b in 0..a {
+            let (s2, t2, _) = about(b);
+            ok &= tss != t2 && (stack == 0 || stack != s2);
+        }
+    }
+    (ok, alloc::format!("{} blocks, {} processors ran jobs", n, seen.load(Ordering::Relaxed).count_ones()))
 }

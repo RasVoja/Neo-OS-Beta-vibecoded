@@ -421,6 +421,10 @@ pub const LAYOUT_CHANGED: u64 = 9;
 /// the specification (8c) says: she speaks up by herself only at first
 /// start, after an error and when called. `a0` is one of the `TIP_` kinds.
 pub const DIJANA_TIP: u64 = 10;
+/// A Neo key combination for the desk (step 130), from the kernel to the
+/// display service: `a0` is the key (Tab, h, w, f, m or n, as typed with
+/// the Neo key held). It never reaches the window in focus.
+pub const DESK_KEY: u64 = 11;
 pub const TIP_UNKNOWN_COMMAND: u64 = 1;
 pub const TIP_NO_FILE: u64 = 2;
 pub const TIP_PROGRAM_STOPPED: u64 = 3;

@@ -35,7 +35,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 - Programi u korisničkom režimu, svaki u svom adresnom prostoru; pad zaustavlja samo taj program.
 - Imenovani portovi za poruke i sposobnosti (capabilities); prstenovi u deljenoj memoriji za velike poruke.
 - Rust biblioteka za programe (`neo-rt`), ELF učitavač, programi se učitavaju sa slike diska.
-- Servisi u korisničkom režimu: konzola, tastatura (PS/2, virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom samo za čitanje.
+- Servisi u korisničkom režimu: konzola, tastatura (PS/2, virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom u koji se može pisati.
 - Rasporedi tastature US i srpska latinica (č, ć, ž, š, đ), prebacivanje sa Alt+Shift.
 - Neo DOS 0.6 sa volumenima BOOT: i DH0:, uređivanje reda i istorija, BOOTLOG, USB i PCI; WRITE, COPY, RENAME i DELETE na DH0: kad se sme pisati, ECHO > i >>, skripte (EXECUTE i `s/startup-sequence`), DATE i TIME, i mali alati za tekst: SEARCH, FIND, HEAD, TAIL, WC, SORT, UNIQ, TAC, NUMBER, CMP, HEXDUMP, uz CALC, REPEAT, WAIT, ALIAS, DU, NEWEST i CRC; džokere u DIR, COPY i DELETE, TOUCH, REPLACE, promenljive (`SET`, `$ime`), `IF`, `FOR` i uređivač redova `EDIT`.
 - Prvi prozor koji se vuče mišem, pločice Sat, Merač i Kalkulator, crtane preko zadnjeg bafera (bez treperenja); Dijana na Traci, sa savetima posle greške i laku noć pri gašenju; Neo meni (O sistemu, Pomoć, Laku noć); prozori se zatvaraju dugmetom za zatvaranje, umanjuju se na Traku i navedeni su na njoj.
@@ -46,6 +46,8 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 - Vodič za saradnike, dvanaest početnih zadataka, GPLv3 ili novija.
 - Dijanina korpa: DELETE čuva kopiju u korpi (BIN, RESTORE, EMPTYBIN); NVMe diskovi: Neo disk ili prazan disk se upisuje kao DH0:, drugi diskovi se nikad ne upisuju (umesto toga memorijski disk); USB 3 hubovi.
 - Bluetooth adapteri se nalaze i imenuju (drajver sledi, vidi [BLUETOOTH.sr.md](BLUETOOTH.sr.md)).
+- Svaki procesor ima sopstveni blok (svoj broj, TSS i syscall stek), korak 126.
+- Prozori i ekrani (koraci 127 do 130): svaki prozor čuva sopstvenu sliku, pa ga prevlačenje samo pomera; kutijica ekrana (ili Neo+F) pravi od prozora sopstveni ekran, uvećan oštro na crnom, čija se naslovna traka povlači nadole da se iznad vidi Sto, a kutijica dubine (ili Neo+M) ga šalje iza Stola; umanjeni prozori skliznu u svoje dugme na Traci i iskliznu nazad. *Inspirisano: ekrani AmigaOS-a, kutijica dubine i Amiga+M/N (Amiga, 1985); animacija umanjivanja u Windows 95 (PC, 1995).*
 
 ## 1b. Tastaturne prečice i reset [gotovo]
 
@@ -56,6 +58,17 @@ Za sada samo USB tastature (PS/2 drajver je korisnički program i još ne vidi o
 | Ctrl + Alt + Del | Meki reset (glavni) | DOS, Windows |
 | Ctrl + Neo + Esc (Neo = taster sa logom, Win na PC-ju) | Meki reset | Amigin Ctrl+Amiga+Amiga (dovoljan je jedan taster sa logom) |
 | Levi Shift + desni Shift + Esc | Tvrdi reset: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+
+Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad ne stižu prozoru u fokusu.
+
+| Tasteri | Šta se desi | Poreklo |
+| --- | --- | --- |
+| Neo + Tab | Sledeći prozor, i umanjeni (isklize iz Trake) | *Inspirisano:* Windows Alt+Tab (PC, 1990) |
+| Neo + H | Umanji prednji prozor: sklizne u svoje dugme na Traci | *Inspirisano:* Hide u klasičnom Mac OS-u (Mac, 1988) |
+| Neo + W | Zatvori prednji prozor (program se prvo pita) | *Inspirisano:* Cmd+W (Mac, 1984) |
+| Neo + F | Prednji prozor postaje sopstveni ekran, i nazad | *Inspirisano:* sopstveni ekrani AmigaOS-a (Amiga, 1985) |
+| Neo + M | Ekran napred ili iza Stola | *Inspirisano:* Amiga+M (Amiga, 1985) |
+| Neo + N | Sto napred | *Inspirisano:* Amiga+N (Amiga, 1985) |
 
 Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 

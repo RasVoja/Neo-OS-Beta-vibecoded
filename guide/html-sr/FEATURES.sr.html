@@ -131,7 +131,7 @@ u deljenoj memoriji za velike poruke.</li>
 programi se učitavaju sa slike diska.</li>
 <li>Servisi u korisničkom režimu: konzola, tastatura (PS/2,
 virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom
-samo za čitanje.</li>
+u koji se može pisati.</li>
 <li>Rasporedi tastature US i srpska latinica (č, ć, ž, š, đ),
 prebacivanje sa Alt+Shift.</li>
 <li>Neo DOS 0.6 sa volumenima BOOT: i DH0:, uređivanje reda i istorija,
@@ -165,6 +165,16 @@ diskovi se nikad ne upisuju (umesto toga memorijski disk); USB 3
 hubovi.</li>
 <li>Bluetooth adapteri se nalaze i imenuju (drajver sledi, vidi <a
 href="BLUETOOTH.sr.html">BLUETOOTH.sr.md</a>).</li>
+<li>Svaki procesor ima sopstveni blok (svoj broj, TSS i syscall stek),
+korak 126.</li>
+<li>Prozori i ekrani (koraci 127 do 130): svaki prozor čuva sopstvenu
+sliku, pa ga prevlačenje samo pomera; kutijica ekrana (ili Neo+F) pravi
+od prozora sopstveni ekran, uvećan oštro na crnom, čija se naslovna
+traka povlači nadole da se iznad vidi Sto, a kutijica dubine (ili Neo+M)
+ga šalje iza Stola; umanjeni prozori skliznu u svoje dugme na Traci i
+iskliznu nazad. <em>Inspirisano: ekrani AmigaOS-a, kutijica dubine i
+Amiga+M/N (Amiga, 1985); animacija umanjivanja u Windows 95 (PC,
+1995).</em></li>
 </ul>
 <h2 id="1b-tastaturne-prečice-i-reset-gotovo">1b. Tastaturne prečice i
 reset [gotovo]</h2>
@@ -194,6 +204,49 @@ prođe:</p>
 <td>Levi Shift + desni Shift + Esc</td>
 <td>Tvrdi reset: čipset restartuje ceo računar, i uređaje</td>
 <td>RISC OS stil</td>
+</tr>
+</tbody>
+</table>
+<p>Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju
+Stolu i nikad ne stižu prozoru u fokusu.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tasteri</th>
+<th>Šta se desi</th>
+<th>Poreklo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo + Tab</td>
+<td>Sledeći prozor, i umanjeni (isklize iz Trake)</td>
+<td><em>Inspirisano:</em> Windows Alt+Tab (PC, 1990)</td>
+</tr>
+<tr class="even">
+<td>Neo + H</td>
+<td>Umanji prednji prozor: sklizne u svoje dugme na Traci</td>
+<td><em>Inspirisano:</em> Hide u klasičnom Mac OS-u (Mac, 1988)</td>
+</tr>
+<tr class="odd">
+<td>Neo + W</td>
+<td>Zatvori prednji prozor (program se prvo pita)</td>
+<td><em>Inspirisano:</em> Cmd+W (Mac, 1984)</td>
+</tr>
+<tr class="even">
+<td>Neo + F</td>
+<td>Prednji prozor postaje sopstveni ekran, i nazad</td>
+<td><em>Inspirisano:</em> sopstveni ekrani AmigaOS-a (Amiga, 1985)</td>
+</tr>
+<tr class="odd">
+<td>Neo + M</td>
+<td>Ekran napred ili iza Stola</td>
+<td><em>Inspirisano:</em> Amiga+M (Amiga, 1985)</td>
+</tr>
+<tr class="even">
+<td>Neo + N</td>
+<td>Sto napred</td>
+<td><em>Inspirisano:</em> Amiga+N (Amiga, 1985)</td>
 </tr>
 </tbody>
 </table>

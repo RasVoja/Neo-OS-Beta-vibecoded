@@ -1638,13 +1638,13 @@ where the boot stopped, so:
    [REAL-PC-TEST.md](REAL-PC-TEST.md)), and the fixes their reports
    show.
 2. USB 3 hubs (QEMU has none, so they need a real hub to test on).
-3. Dijana: more of chapter 8c as the desk grows (sniffing while Find
-   searches, the Bin); the desk itself: the rest of the compositor
-   (a buffer per window, moving windows without redrawing them), then
-   screen drag after the Amiga and the Windows-style window slide into
-   the Bar, and in the Pro mode widgets on a screen behind the programs
-   ([AMIGA.md](AMIGA.md) A10, demo
-   `docs/html/en/demo/neo-screen-drag.html`), then more tiles.
+3. Threads on every processor (a current thread per processor, after
+   step 126). Dijana: more of chapter 8c as the desk grows (sniffing
+   while Find searches, the Bin on the desk); the desk itself (a picture
+   per window, screens, screen drag and the slide into the Bar are done
+   in steps 127 to 130): in the Pro mode widgets on a screen behind the
+   programs and three fingers down on touch ([AMIGA.md](AMIGA.md) A10),
+   then more tiles.
 4. On Genode: wake waiters with a signal instead of polling, shared
    memory and handles in messages, then Neo DOS there.
 5. Several monitors and video walls (planned 28 November 2026, after
@@ -1837,3 +1837,75 @@ USB Bluetooth adapters are found and named (`USB`, boot log). The plan for HCI, 
   other modes need a native Xe (Battlemage) driver: firmware loading
   (GuC), the GTT, the display engine. That is a large later step, or the
   Linux driver domain on Genode as planned in the spec (12b).
+
+## Step 126: a block of its own for every processor
+
+- `arch/x86_64/percpu.rs`: every processor has a `PerCpu` block with its
+  number, its TSS and the kernel stack `syscall` lands on (and a slot for
+  the program's stack pointer). Its address sits in the processor's
+  `IA32_KERNEL_GS_BASE`; the `syscall` entry swaps it into GS with
+  `swapgs` for three instructions and swaps it back, so a program that
+  changes its own GS (on AMD a null selector clears the base) cannot
+  confuse the kernel.
+- `set_kernel_stack` writes this processor's TSS (rsp0) and syscall stack,
+  not one shared by the whole machine; every processor also gets the
+  `syscall` MSRs as it starts, and its starting stack as its kernel stack.
+- `arch::cpu()` says which processor runs the code; every job of the
+  self-test checks that it runs where `parallel` says it does.
+- `CPU` in Neo DOS ends with "N of N with a block, TSS and syscall stack
+  of their own".
+- Tests: `Self-test: a block per processor ok (4 blocks, …)` with four
+  processors: the TSS and stacks differ, and more than one processor ran
+  the jobs.
+- Still next: a current thread per processor in the scheduler, its lock
+  held across the switch, then threads moved between processors.
+
+## Step 127: a picture of its own for every window
+
+- The display service keeps a picture of every window (frame, title bar
+  and contents) in memory of its own. It is made again only when the
+  program says it drew something new (`WINDOW_DRAWN`); dragging a window
+  only copies its picture (row by row, `Canvas::blit` in neo-gfx), so the
+  program draws nothing and its shared memory is not read again.
+- A program's window picture is unmapped when the window closes; the
+  Welcome window's is kept for the next About.
+- The service's exit code also carries the pictures made and the window
+  moves, so the test can see that ten moves made no picture.
+
+## Step 128: a screen of its own, pulled down by its title bar (AMIGA A10)
+
+- A third box on every title bar, the screen box, or Neo+F, makes a
+  window a screen of its own: it fills the desk under a title bar of its
+  own, its contents scaled up by a whole number (nearest pixel, sharp) in
+  the middle on black (`Canvas::blit_scaled`). A program's 200 x 120
+  window becomes 800 x 480 on an 800 x 600 desk.
+- Pull the screen's title bar down and the desk shows above it; let go and
+  it stays there. The depth box at its right end, or Neo+M, sends it
+  behind the desk; Neo+M or its button on the Bar brings it back; Neo+N
+  brings the desk to the front. Clicks on the screen reach the program at
+  its own coordinates. The screen box on a screen makes it a window again.
+- Inspired by: AmigaOS screens, the depth gadget and Amiga+M/N (Amiga,
+  1985).
+
+## Step 129: windows slide into the Bar
+
+- A minimized window slides into its button on the Bar in eight frames
+  (its picture, made smaller), and slides out of it when it comes back
+  (from its button or Neo+Tab).
+- Inspired by: the minimize animation of Windows 95 (PC, 1995) and the
+  Mac OS X Dock (2001).
+
+## Step 130: the desk by keys
+
+- The kernel passes Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M and Neo+N to the
+  display service (`DESK_KEY`), never to the window in focus, from every
+  keyboard: Neo+Tab the next window (minimized ones too), Neo+H minimize,
+  Neo+W close (the program is asked first), Neo+F a screen of its own and
+  back, Neo+M and Neo+N as above.
+- Inspired by: Alt+Tab (Windows, 1990), Hide (classic Mac OS, 1988),
+  Cmd+W (Mac, 1984), Amiga+M/N (Amiga, 1985).
+- Test: `Self-test: window pictures, screens and desk keys ok (dragged in
+  10 moves with 11 window pictures made, screen at 4x, pulled down,
+  behind and in front, slid into the Bar and out, 7 desk keys, …)`.
+- Docs fixed on the way: FEATURES.sr.md still said the file system was
+  read-only.

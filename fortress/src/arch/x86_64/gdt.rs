@@ -62,12 +62,11 @@ static mut GDT: [u64; GDT_LEN] = [
     0,                     // 0x38 TSS, high half
 ];
 
-/// Sets the stack the CPU uses when an interrupt arrives in user mode.
-pub fn set_kernel_stack(top: u64) {
-    unsafe {
-        let tss = core::ptr::addr_of_mut!(TSS);
-        core::ptr::addr_of_mut!((*tss).rsp).cast::<u64>().write_unaligned(top);
-    }
+/// Sets the stack a processor uses when an interrupt arrives in user
+/// mode: `tss` is that processor's TSS (`init` or `init_ap` gave it).
+pub fn set_kernel_stack(tss: u64, top: u64) {
+    let tss = tss as *mut Tss;
+    unsafe { core::ptr::addr_of_mut!((*tss).rsp).cast::<u64>().write_unaligned(top) };
 }
 
 #[repr(C, packed)]
@@ -76,7 +75,8 @@ struct Pointer {
     base: u64,
 }
 
-pub fn init() {
+/// Loads the first processor's GDT and TSS; returns where its TSS is.
+pub fn init() -> u64 {
     unsafe {
         let stack = core::ptr::addr_of!(DOUBLE_FAULT_STACK) as u64;
         let tss = &mut *core::ptr::addr_of_mut!(TSS);
@@ -111,13 +111,15 @@ pub fn init() {
             tss = in(reg) TSS_SEL as u64,
             tmp = out(reg) _,
         );
+        core::ptr::addr_of!(TSS) as u64
     }
 }
 
 /// A GDT and TSS of its own for another processor (SMP): a TSS can only
 /// be loaded by one CPU at a time, so each one gets a copy of the GDT with
 /// its own TSS and double-fault stack. They live as long as the system.
-pub fn init_ap() {
+/// Returns where its TSS is.
+pub fn init_ap() -> u64 {
     use alloc::boxed::Box;
     // From the heap directly: a 16 KiB value would not fit on the AP's stack.
     let stack: &'static mut [u8] = alloc::vec![0u8; 16384].leak();
@@ -160,4 +162,5 @@ pub fn init_ap() {
             tmp = out(reg) _,
         );
     }
+    base
 }

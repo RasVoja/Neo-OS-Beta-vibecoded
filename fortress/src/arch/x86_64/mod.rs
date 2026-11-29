@@ -8,6 +8,7 @@ mod apic;
 mod gdt;
 mod idt;
 pub mod paging;
+pub mod percpu;
 pub mod smp;
 mod syscall;
 
@@ -21,8 +22,9 @@ use gdt::KERNEL_CS;
 
 /// Sets up what the CPU needs before anything else can go wrong.
 pub fn init_cpu() {
-    gdt::init();
+    let tss = gdt::init();
     idt::init();
+    percpu::init(0, tss);
     syscall::init();
     pat_init();
 }
@@ -57,6 +59,16 @@ pub fn pat_init() {
             asm!("mov {t}, cr3", "mov cr3, {t}", t = out(reg) _, options(nostack));
         }
     }
+}
+
+/// The number of the processor running this (0 is the first).
+pub fn cpu() -> usize {
+    percpu::cpu()
+}
+
+/// Gives this processor's syscall and interrupt stack (`CPU` shows it).
+pub fn set_kernel_stack(top: u64) {
+    syscall::set_kernel_stack(top);
 }
 
 /// Makes the next thread's address space and kernel stack current.

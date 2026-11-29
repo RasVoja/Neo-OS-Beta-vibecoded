@@ -6,8 +6,11 @@
 //! as zero, so no kernel value leaks to the program.
 //!
 //! On entry the CPU does not switch stacks, so the entry code moves to the
-//! running thread's kernel stack (`SYSCALL_STACK`, updated on every thread
-//! switch) before anything else. Interrupts stay off until it has.
+//! running thread's kernel stack before anything else. Interrupts stay off
+//! until it has. Since step 126 that stack and the place for the program's
+//! own stack pointer live in the processor's own block (`percpu`), which
+//! `swapgs` makes reachable through GS for the few instructions that need
+//! it, so every processor has its own syscall stack.
 
 use super::gdt;
 use core::arch::{asm, global_asm};
@@ -17,20 +20,16 @@ const STAR: u32 = 0xC000_0081;
 const LSTAR: u32 = 0xC000_0082;
 const FMASK: u32 = 0xC000_0084;
 
-/// Kernel stack top of the running thread, read by `syscall_entry`.
-#[no_mangle]
-static mut SYSCALL_STACK: u64 = 0;
-#[no_mangle]
-static mut SYSCALL_USER_RSP: u64 = 0;
-
 global_asm!(
     r#"
     .pushsection .text
     .global syscall_entry
 syscall_entry:
-    mov [rip + SYSCALL_USER_RSP], rsp
-    mov rsp, [rip + SYSCALL_STACK]
-    push qword ptr [rip + SYSCALL_USER_RSP]
+    swapgs                      // GS: this processor's block (percpu.rs)
+    mov gs:[16], rsp            // the program's stack pointer
+    mov rsp, gs:[8]             // the running thread's kernel stack
+    push qword ptr gs:[16]
+    swapgs                      // GS as the program left it
     push rcx                    // user rip
     push r11                    // user rflags
     sub rsp, 8                  // keep the stack 16-byte aligned
@@ -79,11 +78,10 @@ pub fn init() {
     wrmsr(FMASK, 0x700); // clear TF, IF and DF on entry
 }
 
-/// Where interrupts and system calls from user mode land: the top of the
-/// running thread's kernel stack.
+/// Where interrupts and system calls from user mode land on this
+/// processor: the top of the running thread's kernel stack.
 pub fn set_kernel_stack(top: u64) {
-    gdt::set_kernel_stack(top);
-    unsafe { SYSCALL_STACK = top };
+    super::percpu::set_kernel_stack(top);
 }
 
 /// Leaves the kernel for good on this thread: jumps to `entry` in ring 3
