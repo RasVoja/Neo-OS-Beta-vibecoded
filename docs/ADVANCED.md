@@ -86,6 +86,8 @@ The question behind this section: *if the system is stable, protected and cannot
 | --- | --- | --- | --- | --- |
 | X17 | **ENV: with versions and a backup** | `ENV:` is the live copy in memory, `ENVARC:` the kept copy on disk, the Amiga way: *Use* changes `ENV:` only (gone at restart), *Save* writes both. New in NBPOS: every program gets **its own isolated folder** (`ENV:Quill/`, `ENV:Letter/`), and Lock lets a program see only its own; every *Save* keeps a **version**, the **last 10** per program, so Settings › *History* shows *Quill, yesterday 18:40, font changed* and takes it back with one click; Neo DOS `ENV HISTORY Quill` and `ENV RESTORE Quill 3` do the same. **Renewal never touches `ENVARC:`**, so a new system starts with all your settings; a setting the new version no longer understands is kept aside, not deleted. **Keeper backs up `ENVARC:` first**, small and often, and an optional **Syncthing** folder carries it to your other NBPOS computers (per program, your choice, encrypted, no cloud account). *Export my settings* makes one file you can carry on a stick | AmigaOS `ENV:` and `ENVARC:` with *Use* and *Save* (AmigaOS 2.0, 1990; `ENV:` already in AmigaOS 1.3, detail to be checked); NixOS generations you can boot back to (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue with OSTree (2018), macOS Time Machine for preferences, Windows roaming profiles |
 
+**In the ISO since steps 134 to 136 (29 November 2026):** the first piece, in Neo DOS: `SETENV` (Use) and `SETENV SAVE` (Save), `GETENV`, `UNSETENV`, `ENV`, `ENVARC`; `ENVARC:` is `DH0:envarc/`, loaded into `ENV:` at every start, and protected from `DELETE`, `RENAME` and `MOVE` unless you add `FORCE` ([NEO-DOS.md](NEO-DOS.md)).
+
 How this changes the work: a program that writes outside its `ENV:` folder (or into `SYS:`) is refused by Lock with a plain message, and Treasury marks such programs. Linux box programs get the same through their own `ENV:LinuxBox/<program>/` folder mapped to their `~/.config`.
 
 ## AutoTune: the system tunes itself to your computer (added 29 November 2026)
@@ -119,5 +121,31 @@ Steps 279 and 280 are the Renewal window ([INSTALLER.md](INSTALLER.md)), then:
 | 282 | AutoTune 2 and 3: local use profile, PGO rebuild in the background with this computer's key and a way back; GPU compute for thumbnails, scaling and video |
 
 About **8 person-months**: `ENV:` with isolation 1.5, versions, history and backup 2, AutoTune builds and detection 1.5, PGO rebuild and GPU compute 3. Amithlon and Umilator are a design note, with no step of their own.
+
+
+## I/O for modern hardware (added 29 November 2026)
+
+A computer of today is not slow at computing; it is slow at **waiting**: for the disk, for memory far away, for copies from one buffer to the next. An NVMe disk answers in about 10 microseconds and can take a million requests a second, a graphics card has gigabytes of its own memory, a Threadripper has many cores and memory in several places. NBPOS is a microkernel, so every request is a message between services; done the old way (one request, one copy, one wait) that would waste most of the hardware. The rule here: **no copy that is not needed, no wait that is not needed, no lock between processors where a ring will do**. All of it is **[lite]**: software only, on the x86_64 and ARM computers of today.
+
+| # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
+| --- | --- | --- | --- | --- |
+| X19 | **I/O for modern hardware** | **Processor:** the NVMe driver gives each core its **own submission and completion queue** and the disk writes straight into the program's memory by **DMA** (the kernel only checks the IOMMU mapping, no copy in between); programs hand in requests through **shared rings, in the io_uring way**: many requests at once, answers when they are ready, no system call per request; rings between services are **lock-free** (one writer, one reader, the `neo-ring` crate already in the tree). **Memory:** the file cache uses **huge pages** (2 MiB, on x86_64 and ARM), so the processor's page tables cover gigabytes with few entries; memory is given **near the core that uses it** (NUMA, from the ACPI SRAT table; the Threadripper PRO has several memory controllers, the Pi 5 one); the framebuffer is already **write-combining** (step 125). **Graphics card:** with a native Xe driver, the disk can fill the **Arc B580's memory directly through its BAR (Resizable BAR, PCIe peer to peer)**, so a big picture or video goes from NVMe to the card without passing through main memory; thumbnails live in **one shared-memory cache** that Cabinet, Album and the Desk all read, made once. **Disk:** **NVMe namespaces** can keep the system, your documents and scratch space apart on one disk; **zstd** compression in the file system layer (fast level, off for files that are already compressed); **readahead by kind of file**: a video is read far ahead in a straight line, a database by pages, a program's own file in the order it was read last time (*learned at start*) | Plan 9 (Bell Labs, 1992): everything a message on one protocol, kept small; BeOS (Be Inc., 1995): media as streams with buffers handed over, not copied, and threads everywhere; io_uring (Jens Axboe, Linux 5.1, 2019): shared submission and completion rings | SPDK (Intel, 2015) and NVMe multi-queue in Linux (blk-mq, 2013); DirectStorage (Microsoft, 2020) and GPUDirect Storage (NVIDIA, 2019); ZFS ARC and Btrfs zstd (2017); Windows SuperFetch (2007) |
+
+What this means for the steps already made: the job queue per processor (step 124) and the per-CPU block (step 126) are the base for per-core NVMe queues; write-combining (step 125) is the first piece for graphics. **The GPU part needs a native Xe driver** for Intel Arc (and later AMD), so until then a picture goes through main memory and nothing changes for the user except speed. Every part has a plain fallback: no IOMMU means bounce buffers, no NUMA table means one node, no Resizable BAR means copies; Caretaker shows which path is used (*Disk: NVMe, 24 queues, DMA direct*).
+
+### Coding steps for I/O
+
+After step 291 ([CREATIVE-APPS.md](CREATIVE-APPS.md)):
+
+| Step | Work |
+| --- | --- |
+| 292 | NVMe driver in Fortress: a submission and completion queue per core, MSI-X per queue, DMA into program memory through the IOMMU (VT-d, AMD-Vi, SMMU), bounce buffers without one |
+| 293 | Neo I/O rings: shared submission and completion rings for programs and services (io_uring style), many requests in one go, waits only when asked; built on `neo-ring` |
+| 294 | Memory: huge pages for the file cache, NUMA nodes from ACPI SRAT, memory given near the core that asks, Caretaker shows it |
+| 295 | Disk: NVMe namespaces as separate volumes, zstd in the file system layer, readahead profiles by kind of file and *learned at start* |
+| 296 | Graphics: a shared-memory thumbnail cache for Cabinet, Album and the Desk; with the native Xe driver, NVMe to Arc B580 memory through Resizable BAR (peer to peer), with copies as the fallback |
+| 297 | Measuring: `IOSTAT` in Neo DOS and a Caretaker page (queues, depth, MB/s, which path), tests in CI with QEMU NVMe, help, demo and video |
+
+About **14 person-months**: NVMe queues and IOMMU 4, I/O rings 2.5, huge pages and NUMA 2, namespaces, zstd and readahead 2, GPU P2P and thumbnail cache 2.5 (the native Xe driver itself is counted with the graphics work), measuring and docs 1.
 
 See also [AMIGA.md](AMIGA.md), [THEMES.md](THEMES.md), [TASKS.md](TASKS.md), [PLAN9.md](PLAN9.md), [BEOS-HAIKU.md](BEOS-HAIKU.md), [MORPHOS.md](MORPHOS.md), [INSTALLER.md](INSTALLER.md), [FEATURES.md](FEATURES.md).

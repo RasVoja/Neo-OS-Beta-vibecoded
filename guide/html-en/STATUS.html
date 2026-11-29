@@ -402,6 +402,11 @@ November 2026), after the first Threadripper report: "Did you mean" for
 mistyped commands (BOOT.LOG runs BOOTLOG), MEM/AVAIL, TASKS/STATUS, VER;
 a plain WRITE on read-only BOOT: goes to DH0:; HELP wrapped at 80
 columns</label></li>
+<li><label><input type="checkbox" checked="" />Steps 134 to 136 (29
+November 2026): ENV: and ENVARC: in Neo DOS, the Amiga way: SETENV,
+GETENV, UNSETENV, ENV, ENVARC; ENVARC: on DH0: is loaded into ENV: at
+every start and is protected from DELETE, RENAME and MOVE (FORCE to
+override); SETENV SAVE keeps all of ENV:</label></li>
 <li><label><input type="checkbox" checked="" />Steps 126 to 130 (29
 November 2026): a block of its own for every processor (its number, its
 TSS and its <code>syscall</code> stack, reached with
@@ -462,8 +467,8 @@ Help program, F1 and pictures of the real screen come with the desktop
 <h2 id="overall-progress-against-the-specification">Overall progress
 against the specification</h2>
 <p>The specification estimates Neo Boing Platinum OS 1.0 at 5 350
-person-months. The coding done so far is about 7 000 engineering hours,
-roughly 43.8 person-months or 0.82% of that estimate (after step 133, 29
+person-months. The coding done so far is about 7 160 engineering hours,
+roughly 44.8 person-months or 0.84% of that estimate (after step 136, 29
 November 2026). This counts the kernel seed and the first desk (with
 Dijana). Part of it may be replaced when the system moves to Genode on
 seL4, so it is an upper bound.</p>

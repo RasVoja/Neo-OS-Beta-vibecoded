@@ -397,6 +397,28 @@ expect "^RAM  *[0-9]* *[0-9]* *[0-9]*"
 expect "^[0-9]* tasks"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
+# ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
+# the disk, DELETE will not take it without FORCE, and the next boot loads
+# it into ENV: by itself.
+input='setenv save boja plava\rgetenv boja\rdelete dh0:envarc/boja\rdelete dh0:envarc/*\renvarc\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ENVARC: exit status $status, expected 33"
+expect "boja = plava (kept in ENVARC:)"
+expect "^plava"
+expect "ENVARC: keeps your saved settings and is protected."
+expect "(envarc/boja in ENVARC: left alone: it is protected)"
+expect "^boja = plava"
+input='getenv boja\renv\runsetenv save boja\rgetenv boja\rset kraj dobar\rsetenv save\runsetenv save kraj\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ENV: from ENVARC: exit status $status, expected 33"
+expect "ENV: has 1 setting from ENVARC:"
+expect "^plava"
+expect "boja is gone from ENV: and ENVARC:"
+expect "boja: not set in ENV:"
+expect "kraj = dobar (kept in ENVARC:)"
+expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
 input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'

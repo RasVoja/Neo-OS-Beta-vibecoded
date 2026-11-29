@@ -323,6 +323,37 @@ zadatak</td>
 </tr>
 </tbody>
 </table>
+<h2 id="4e-šta-da-probaš-od-koraka-134-do-136-29-novembar-2026">4e. Šta
+da probaš od koraka 134 do 136 (29. novembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SETENV SAVE boja plava</code>, pa
+<code>GETENV boja</code></td>
+<td>„boja = plava (kept in ENVARC:)“, pa <code>plava</code></td>
+</tr>
+<tr class="even">
+<td><code>DELETE DH0:envarc/boja</code></td>
+<td>„ENVARC: keeps your saved settings and is protected.“</td>
+</tr>
+<tr class="odd">
+<td>ponovno pokretanje, pa <code>GETENV boja</code></td>
+<td>pri pokretanju „ENV: has 1 setting from ENVARC:“, pa
+<code>plava</code> (na računaru čiji disk nije Neo disk, DH0: je u
+memoriji, pa nestaje posle gašenja)</td>
+</tr>
+<tr class="even">
+<td><code>UNSETENV SAVE boja</code></td>
+<td>„boja is gone from ENV: and ENVARC:“</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

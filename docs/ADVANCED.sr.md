@@ -88,6 +88,8 @@ Pitanje iza ovog odeljka: *ako je sistem stabilan, zaštićen i programi ne mogu
 
 Šta se time menja u radu: program koji piše van svog `ENV:` foldera (ili u `SYS:`) Brava odbija uz jasnu poruku, a Riznica takve programe označava. Programi iz Linux kutije dobijaju isto kroz svoj folder `ENV:LinuxBox/<program>/` mapiran na njihov `~/.config`.
 
+**U ISO-u od koraka 134 do 136 (29. novembar 2026):** prvi deo, u Neo DOS-u: `SETENV` (Use) i `SETENV SAVE` (Save), `GETENV`, `UNSETENV`, `ENV`, `ENVARC`; `ENVARC:` je `DH0:envarc/`, učitava se u `ENV:` pri svakom pokretanju i zaštićen je od `DELETE`, `RENAME` i `MOVE` osim ako dodaš `FORCE` ([NEO-DOS.sr.md](NEO-DOS.sr.md)).
+
 ## AutoTune: sistem se sam podešava tvom računaru (dodato 29. novembra 2026)
 
 | # | Mogućnost u NBPOS-u | Šta radi | Inspirisano (platforma, godina) | Viđeno i u |
@@ -119,5 +121,31 @@ Koraci 279 i 280 su prozor Obnove ([INSTALLER.sr.md](INSTALLER.sr.md)), pa onda:
 | 282 | AutoTune 2 i 3: lokalni profil upotrebe, PGO ponovna gradnja u pozadini sa ključem ovog računara i povratkom; GPU računanje za sličice, skaliranje i video |
 
 Oko **8 čovek-meseci**: `ENV:` sa izolacijom 1,5, verzije, istorija i bekap 2, AutoTune verzije i prepoznavanje 1,5, PGO i GPU računanje 3. Amithlon i Umilator su beleška o dizajnu, bez svog koraka.
+
+
+## U/I za moderni hardver (dodato 29. novembra 2026)
+
+Današnji računar nije spor u računanju; spor je u **čekanju**: na disk, na daleku memoriju, na kopije iz jednog bafera u drugi. NVMe disk odgovara za oko 10 mikrosekundi i prima milion zahteva u sekundi, grafička kartica ima gigabajte svoje memorije, Threadripper ima mnogo jezgara i memoriju na više mesta. NBPOS je mikrojezgro, pa je svaki zahtev poruka između servisa; na stari način (jedan zahtev, jedna kopija, jedno čekanje) to bi bacilo veći deo hardvera. Pravilo ovde: **nijedna kopija koja ne treba, nijedno čekanje koje ne treba, nijedna brava između procesora gde je dovoljan prsten**. Sve je **[lite]**: samo softver, na današnjim x86_64 i ARM računarima.
+
+| # | Mogućnost u NBPOS-u | Šta radi | Inspirisano sa (platforma, godina) | Viđeno i u |
+| --- | --- | --- | --- | --- |
+| X19 | **U/I za moderni hardver** | **Procesor:** NVMe drajver daje svakom jezgru **sopstveni red za zahteve i odgovore**, a disk piše pravo u memoriju programa preko **DMA** (jezgro samo proverava IOMMU mapiranje, bez kopije između); programi predaju zahteve kroz **deljene prstenove, na io_uring način**: mnogo zahteva odjednom, odgovori kad su gotovi, bez sistemskog poziva po zahtevu; prstenovi između servisa su **bez brava** (jedan pisac, jedan čitalac, sanduk `neo-ring` koji već postoji u stablu). **Memorija:** keš fajlova koristi **velike stranice** (2 MiB, na x86_64 i ARM-u), pa tabele stranica procesora pokrivaju gigabajte sa malo unosa; memorija se daje **blizu jezgra koje je koristi** (NUMA, iz ACPI SRAT tabele; Threadripper PRO ima više memorijskih kontrolera, Pi 5 jedan); framebuffer je već **write-combining** (korak 125). **Grafička kartica:** sa izvornim Xe drajverom disk može da puni **memoriju Arc B580 direktno kroz njen BAR (Resizable BAR, PCIe peer to peer)**, pa velika slika ili video ide sa NVMe-a na karticu bez prolaska kroz glavnu memoriju; sličice žive u **jednom kešu u deljenoj memoriji** koji čitaju Ormar, Album i Sto, napravljene jednom. **Disk:** **NVMe imenski prostori** mogu da drže sistem, tvoje dokumente i prostor za rad odvojeno na jednom disku; **zstd** kompresija u sloju fajl sistema (brzi nivo, isključena za fajlove koji su već kompresovani); **čitanje unapred po vrsti fajla**: video se čita daleko unapred pravo, baza po stranicama, fajl programa redom kojim je čitan prošli put (*naučeno pri pokretanju*) | Plan 9 (Bell Labs, 1992): sve je poruka na jednom protokolu, malom; BeOS (Be Inc., 1995): mediji kao tokovi sa baferima koji se predaju, ne kopiraju, i niti svuda; io_uring (Jens Axboe, Linux 5.1, 2019): deljeni prstenovi za zahteve i odgovore | SPDK (Intel, 2015) i NVMe sa više redova u Linuxu (blk-mq, 2013); DirectStorage (Microsoft, 2020) i GPUDirect Storage (NVIDIA, 2019); ZFS ARC i Btrfs zstd (2017); Windows SuperFetch (2007) |
+
+Šta to znači za već urađene korake: red poslova po procesoru (korak 124) i blok po procesoru (korak 126) su osnova za NVMe redove po jezgru; write-combining (korak 125) je prvi deo za grafiku. **Deo za grafičku karticu traži izvorni Xe drajver** za Intel Arc (a kasnije AMD), pa do tada slika ide kroz glavnu memoriju i za korisnika se menja samo brzina. Svaki deo ima običan rezervni put: bez IOMMU-a bafer za prebacivanje, bez NUMA tabele jedan čvor, bez Resizable BAR-a kopije; Domar pokazuje koji se put koristi (*Disk: NVMe, 24 reda, DMA direktno*).
+
+### Koraci kodiranja za U/I
+
+Posle koraka 291 ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)):
+
+| Korak | Posao |
+| --- | --- |
+| 292 | NVMe drajver u Tvrđavi: red za zahteve i odgovore po jezgru, MSI-X po redu, DMA u memoriju programa kroz IOMMU (VT-d, AMD-Vi, SMMU), baferi za prebacivanje bez njega |
+| 293 | Neo U/I prstenovi: deljeni prstenovi za zahteve i odgovore za programe i servise (na io_uring način), mnogo zahteva odjednom, čeka samo kad se traži; na osnovu `neo-ring` |
+| 294 | Memorija: velike stranice za keš fajlova, NUMA čvorovi iz ACPI SRAT, memorija blizu jezgra koje traži, Domar to pokazuje |
+| 295 | Disk: NVMe imenski prostori kao zasebni volumeni, zstd u sloju fajl sistema, profili čitanja unapred po vrsti fajla i *naučeno pri pokretanju* |
+| 296 | Grafika: keš sličica u deljenoj memoriji za Ormar, Album i Sto; sa izvornim Xe drajverom NVMe u memoriju Arc B580 kroz Resizable BAR (peer to peer), sa kopijama kao rezervom |
+| 297 | Merenje: `IOSTAT` u Neo DOS-u i strana u Domaru (redovi, dubina, MB/s, koji put), testovi u CI-ju sa QEMU NVMe, pomoć, demo i video |
+
+Oko **14 čovek-meseci**: NVMe redovi i IOMMU 4, U/I prstenovi 2,5, velike stranice i NUMA 2, imenski prostori, zstd i čitanje unapred 2, GPU P2P i keš sličica 2,5 (sam izvorni Xe drajver se računa uz grafiku), merenje i dokumentacija 1.
 
 Vidi i [AMIGA.sr.md](AMIGA.sr.md), [THEMES.sr.md](THEMES.sr.md), [TASKS.sr.md](TASKS.sr.md), [PLAN9.sr.md](PLAN9.sr.md), [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [FEATURES.sr.md](FEATURES.sr.md).

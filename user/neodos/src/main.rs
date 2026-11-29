@@ -31,6 +31,12 @@
 //! - `EDIT <file>` a line editor (typed only, not in scripts).
 //! - `IF [NOT] EXISTS <file> <command>` / `IF [NOT] <a> = <b> <command>` run a command on a condition.
 //! - `SET <name> <text>` keeps a text to use as `$name` (8 at most).
+//! - `SETENV [SAVE] <name> <text>`, `GETENV`, `UNSETENV [SAVE]`, `ENV`, `ENVARC`:
+//!   ENV: is the settings in memory (the same table as SET); ENVARC: is the
+//!   kept copy on the disk (`DH0:envarc/`), loaded into ENV: at start and
+//!   protected from DELETE, RENAME and MOVE; `SETENV SAVE` alone keeps all
+//!   of ENV: (steps 134 to 136; inspired by
+//!   ENV: and ENVARC: in AmigaOS, Amiga, 1990).
 //! - `ALIAS <name> <text>` a short name for a command (8 at most).
 //! - `TAC <file>` the lines of a file, last first.
 //! - `NUMBER <file>` the lines of a file with their numbers.
@@ -730,6 +736,11 @@ impl Shell {
             if !wild_match(pattern.as_bytes(), file) {
                 continue;
             }
+            if remove && file.starts_with(b"envarc/") {
+                // MOVE leaves the kept settings where they are.
+                skipped += 1;
+                continue;
+            }
             let mut src = [0u8; 8 + 100];
             let mut dst = [0u8; LINE_MAX + 100];
             let (prefix, vol) = (VOLUMES[v].0.as_bytes(), b":");
@@ -1268,11 +1279,15 @@ impl Shell {
             println!("RENAME <from> <to>");
             return;
         };
-        let to = to.trim();
+        let (to, force) = strip_force(to.trim());
         let (Some((v1, p1)), Some((v2, _))) = (self.resolve(from), self.resolve(to)) else {
             println!("{}: no such volume", arg);
             return;
         };
+        if is_envarc(p1) && !force {
+            envarc_protected();
+            return;
+        }
         if v1 != v2 {
             println!("RENAME stays on one volume; use COPY and DELETE between volumes");
             return;
@@ -1301,14 +1316,21 @@ impl Shell {
     }
 
     fn delete(&self, name: &str) {
+        let (name, force) = strip_force(name);
         let Some((v, path)) = self.resolve(name) else {
             println!("{}: no such volume", name);
             return;
         };
-        if path.contains('*') || path.contains('?') {
+        let wild = path.contains('*') || path.contains('?');
+        if !wild && is_envarc(path) && !force {
+            envarc_protected();
+            return;
+        }
+        if wild {
             // Every file that fits. Each delete changes the list, so look again from the start.
             let dir = VOLUMES[v].1;
             let mut deleted = 0;
+            let mut kept_back = false;
             'again: while deleted < 200 {
                 let mut buf = [0u8; 100];
                 let mut index = 0;
@@ -1319,6 +1341,14 @@ impl Shell {
                         continue;
                     }
                     let Ok(file) = core::str::from_utf8(file) else { continue };
+                    if is_envarc(file) && !force {
+                        // A pattern never takes the kept settings.
+                        if !kept_back {
+                            println!("({} in ENVARC: left alone: it is protected)", file);
+                        }
+                        kept_back = true;
+                        continue;
+                    }
                     match neo_rt::remove(dir, file) {
                         Ok(()) => {
                             deleted += 1;
@@ -1576,13 +1606,14 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 78] = [
+const COMMANDS: [&str; 83] = [
     "alias", "avail", "bin", "bootlog", "calc", "cat", "cd", "cmp", "copy", "cpu", "crc", "date", "delete", "dir",
     "dmesg", "du", "echo", "edit", "emptybin", "endcli", "execute", "exit", "find", "for", "fortune", "grep", "haiku",
     "head", "help", "hexdump", "history", "if", "info", "koan", "ls", "lscpu", "lspci", "lsusb", "mem", "more", "move",
     "newest", "number", "pci", "prompt", "rename", "repeat", "replace", "restore", "run", "savecfg", "search", "set",
     "sort", "source", "status", "tac", "tail", "tasks", "time", "touch", "tree", "type", "uniq", "usb", "ver",
-    "version", "wait", "wc", "write", "del", "rm", "ren", "mv", "nl", "hex", "cpus", "ps",
+    "version", "wait", "wc", "write", "del", "rm", "ren", "mv", "nl", "hex", "cpus", "ps", "setenv", "getenv",
+    "unsetenv", "env", "envarc",
 ];
 
 /// How many letters must change to turn `a` into `b` (Levenshtein), up to 3.
@@ -1848,10 +1879,11 @@ fn easter_egg(lines: &[&str]) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 11] = [
+    const PARTS: [&str; 12] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
+        "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
         "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM (or AVAIL) the memory, TASKS (or STATUS) what runs, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
@@ -2607,6 +2639,16 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         }
     } else if is("set") {
         set_var(arg);
+    } else if is("setenv") {
+        setenv(arg);
+    } else if is("getenv") {
+        getenv(arg);
+    } else if is("unsetenv") {
+        unsetenv(arg);
+    } else if is("env") {
+        set_var("");
+    } else if is("envarc") {
+        load_envarc(false);
     } else if is("alias") {
         alias(arg);
     } else if is("tac") {
@@ -2735,8 +2777,13 @@ fn neo_main() -> i64 {
     let mut line = [0u8; LINE_MAX];
     let mut hist = History { lines: [[0; LINE_MAX]; HISTORY], lens: [0; HISTORY], count: 0, next: 0 };
     let mut keys = Keyboard { buf: [0; 16], at: 0, end: 0 };
-    // Like AmigaDOS: the disk may hold a startup sequence.
+    // Like AmigaOS: ENV: starts as a copy of ENVARC:, then the disk may
+    // hold a startup sequence.
     if present(VOLUMES[1].1) {
+        let n = load_envarc(true);
+        if n > 0 {
+            println!("ENV: has {} {} from ENVARC:", n, plural(n, "setting", "settings"));
+        }
         if let Ok(f) = neo_rt::open(VOLUMES[1].1, STARTUP) {
             let _ = neo_rt::close(f);
             println!("Running {}:{}", VOLUMES[1].0, STARTUP);
@@ -2783,4 +2830,187 @@ fn plural(n: usize, one: &'static str, many: &'static str) -> &'static str {
     } else {
         many
     }
+}
+
+/// The kept settings live in this folder on the disk (DH0:).
+const ENVARC: &str = "envarc/";
+
+/// Whether a path on a volume is one of the kept settings.
+fn is_envarc(path: &str) -> bool {
+    path.len() >= ENVARC.len() && path[..ENVARC.len()].eq_ignore_ascii_case(ENVARC)
+}
+
+/// Takes a final FORCE word off an argument: "x FORCE" is ("x", true).
+fn strip_force(arg: &str) -> (&str, bool) {
+    match arg.trim().rsplit_once(' ') {
+        Some((rest, w)) if w.eq_ignore_ascii_case("force") => (rest.trim(), true),
+        _ => (arg.trim(), false),
+    }
+}
+
+fn envarc_protected() {
+    println!("ENVARC: keeps your saved settings and is protected.");
+    println!("  UNSETENV SAVE <name> removes one; DELETE <file> FORCE if you really mean it.");
+}
+
+/// "envarc/<name>" in `buf`.
+fn env_path<'a>(buf: &'a mut [u8; 40], name: &str) -> &'a str {
+    let n = ENVARC.len() + name.len();
+    buf[..ENVARC.len()].copy_from_slice(ENVARC.as_bytes());
+    buf[ENVARC.len()..n].copy_from_slice(name.as_bytes());
+    core::str::from_utf8(&buf[..n]).unwrap_or("")
+}
+
+/// A setting's name: what SET takes (letters, digits, _).
+fn env_name_ok(name: &str) -> bool {
+    !name.is_empty() && name.len() <= VAR_NAME && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+}
+
+/// Takes a first SAVE word off an argument.
+fn strip_save(arg: &str) -> (&str, bool) {
+    match arg.trim().split_once(' ') {
+        Some((w, rest)) if w.eq_ignore_ascii_case("save") => (rest.trim(), true),
+        _ if arg.trim().eq_ignore_ascii_case("save") => ("", true),
+        _ => (arg.trim(), false),
+    }
+}
+
+/// SETENV [SAVE] <name> <text>: sets it in ENV:; SAVE keeps it in ENVARC: too.
+fn setenv(arg: &str) {
+    let (arg, save) = strip_save(arg);
+    if arg.is_empty() && save {
+        save_all_env();
+        return;
+    }
+    let Some((name, text)) = arg.split_once(' ').map(|(n, t)| (n, t.trim())) else {
+        println!("SETENV [SAVE] <name> <text>  (UNSETENV removes one)");
+        return;
+    };
+    if !env_name_ok(name) || text.is_empty() || text.len() > VAR_TEXT {
+        println!("SETENV: the name has up to {} letters, digits or _, the text up to {}.", VAR_NAME, VAR_TEXT);
+        return;
+    }
+    set_var(arg);
+    if var_value(name.as_bytes()).is_none() {
+        return;
+    }
+    if save {
+        let disk = VOLUMES[VOLUMES.len() - 1].1;
+        if !writable(disk) {
+            println!("SETENV: there is no disk to write to, so it stays in ENV: only.");
+            return;
+        }
+        let mut b = [0u8; 40];
+        let path = env_path(&mut b, name);
+        // The name and then the text, as put() takes them.
+        let mut all = [0u8; 40 + VAR_TEXT];
+        all[..path.len()].copy_from_slice(path.as_bytes());
+        all[path.len()..path.len() + text.len()].copy_from_slice(text.as_bytes());
+        match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
+            Ok(_) => println!("{} = {} (kept in ENVARC:)", name, text),
+            Err(e) => Shell::say_write_error("ENVARC:", e),
+        }
+    }
+}
+
+/// SETENV SAVE alone: everything in ENV: is kept in ENVARC: (step 136),
+/// as *Save* in an Amiga preferences program writes both.
+fn save_all_env() {
+    // Copied first: setenv() looks the table up again.
+    let table = unsafe { *core::ptr::addr_of!(VAR_TABLE) };
+    let mut saved = 0;
+    for v in table.iter().filter(|v| v.name_len > 0) {
+        let mut line = [0u8; 5 + VAR_NAME + 1 + VAR_TEXT];
+        let parts: [&[u8]; 4] = [b"save ", &v.name[..v.name_len as usize], b" ", &v.text[..v.text_len as usize]];
+        let mut n = 0;
+        for p in parts {
+            line[n..n + p.len()].copy_from_slice(p);
+            n += p.len();
+        }
+        setenv(core::str::from_utf8(&line[..n]).unwrap_or(""));
+        saved += 1;
+    }
+    if saved == 0 {
+        println!("ENV: is empty, so there is nothing to keep. SETENV <name> <text> sets one.");
+    }
+}
+
+/// GETENV <name>: the setting's text.
+fn getenv(arg: &str) {
+    let name = arg.trim();
+    match var_value(name.as_bytes()) {
+        Some(t) => println!("{}", core::str::from_utf8(t).unwrap_or("?")),
+        None if name.is_empty() => println!("GETENV <name>  (ENV lists them all)"),
+        None => println!("{}: not set in ENV:", name),
+    }
+}
+
+/// UNSETENV [SAVE] <name>: takes it out of ENV:; SAVE out of ENVARC: too.
+fn unsetenv(arg: &str) {
+    let (name, save) = strip_save(arg);
+    if !env_name_ok(name) {
+        println!("UNSETENV [SAVE] <name>");
+        return;
+    }
+    set_var(name);
+    if save {
+        let mut b = [0u8; 40];
+        match neo_rt::remove(VOLUMES[VOLUMES.len() - 1].1, env_path(&mut b, name)) {
+            Ok(()) => println!("{} is gone from ENV: and ENVARC:", name),
+            Err(Error::NotFound) => println!("{} is gone from ENV: (it was not in ENVARC:)", name),
+            Err(e) => Shell::say_write_error("ENVARC:", e),
+        }
+    }
+}
+
+/// Goes through ENVARC: on the disk; `load` puts each setting into ENV:,
+/// otherwise they are listed. Returns how many there are.
+fn load_envarc(load: bool) -> usize {
+    let disk = VOLUMES[VOLUMES.len() - 1].1;
+    if !present(disk) {
+        if !load {
+            println!("There is no disk, so there is no ENVARC:.");
+        }
+        return 0;
+    }
+    let (mut name, mut index, mut count) = ([0u8; 100], 0, 0);
+    while let Ok(n) = neo_rt::list(disk, index, &mut name) {
+        index += 1;
+        let file = &name[..n.min(name.len())];
+        let Some(setting) = file.strip_prefix(ENVARC.as_bytes()) else { continue };
+        let Ok(setting) = core::str::from_utf8(setting) else { continue };
+        let Ok(path) = core::str::from_utf8(file) else { continue };
+        if !env_name_ok(setting) {
+            continue;
+        }
+        let mut text = [0u8; VAR_TEXT];
+        let mut got = 0;
+        if let Ok(f) = neo_rt::open(disk, path) {
+            while got < text.len() {
+                match neo_rt::read(f, &mut text[got..], got as u64) {
+                    Ok(0) | Err(_) => break,
+                    Ok(k) => got += k,
+                }
+            }
+            let _ = neo_rt::close(f);
+        }
+        let t = core::str::from_utf8(&text[..got]).unwrap_or("").trim();
+        if t.is_empty() {
+            continue;
+        }
+        count += 1;
+        if load {
+            let mut line = [0u8; VAR_NAME + 1 + VAR_TEXT];
+            line[..setting.len()].copy_from_slice(setting.as_bytes());
+            line[setting.len()] = b' ';
+            line[setting.len() + 1..setting.len() + 1 + t.len()].copy_from_slice(t.as_bytes());
+            set_var(core::str::from_utf8(&line[..setting.len() + 1 + t.len()]).unwrap_or(""));
+        } else {
+            println!("{} = {}", setting, t);
+        }
+    }
+    if !load && count == 0 {
+        println!("ENVARC: is empty. SETENV SAVE <name> <text> keeps a setting there.");
+    }
+    count
 }

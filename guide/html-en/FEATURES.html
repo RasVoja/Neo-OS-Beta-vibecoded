@@ -726,8 +726,12 @@ and settings; every program keeps its settings in its own isolated
 <code>ENV:</code> folder, the last 10 versions are kept for one-click
 rollback, Keeper backs up <code>ENVARC:</code> first, Syncthing can
 carry it to your other computers, and an update never touches it.
-Inspired by: AmigaOS <code>ENV:</code> and <code>ENVARC:</code> (AmigaOS
-2.0, 1990), NixOS generations (2006).</li>
+<strong>First piece in the ISO (steps 134 to 136):</strong>
+<code>SETENV</code>, <code>SETENV SAVE</code>, <code>GETENV</code>,
+<code>ENV</code>, <code>ENVARC</code> in Neo DOS, <code>ENVARC:</code>
+loaded at start and protected from deleting. Inspired by: AmigaOS
+<code>ENV:</code> and <code>ENVARC:</code> (AmigaOS 2.0, 1990), NixOS
+generations (2006).</li>
 <li><strong>Renewal, the Grunch way [lite]:</strong> <em>What is
 new</em> in plain words and one <em>Update</em> button; upstream
 releases and Neo patches built and signed together; differential
@@ -799,10 +803,30 @@ card when it can; Smart Drop offers <em>Small for mail</em>;
 <code>CONVERT</code> in Neo DOS.</li>
 <li>Inspired by: Cinelerra (Heroine Virtual, Linux, 2002) and
 Cinelerra-GG (Linux, 2010s), the proxy workflow of DaVinci Resolve
-(Blackmagic Design, 2010s), MovieShop (Amiga, 1990s, VLab Motion; maker
-and year to be checked), HandBrake presets (2003).</li>
+(Blackmagic Design, 2010s), MovieShop / VLab Motion (Macro System,
+Amiga, 1995: non-linear editing, A/B roll transitions, Motion-JPEG,
+random access to the recorded material), HandBrake presets (2003).</li>
 <li>Coding steps 286 to 291, about 9 person-months. No new
 programs.</li>
+</ul>
+<p><strong>I/O for modern hardware</strong> (added 29 November 2026;
+details in <a href="ADVANCED.html">ADVANCED.md</a>, X19)</p>
+<ul>
+<li><strong>No needless copy, wait or lock [lite]:</strong> NVMe with a
+queue per core and DMA straight into the program's memory through the
+IOMMU; requests handed in on shared rings in the io_uring way, many at
+once; lock-free rings between services.</li>
+<li><strong>Memory near the work [lite]:</strong> huge pages for the
+file cache, memory given near the core that uses it (NUMA), the
+framebuffer write-combining (already done, step 125).</li>
+<li><strong>Disk to graphics card [lite]:</strong> with the native Xe
+driver, NVMe straight into the Arc B580's memory through Resizable BAR;
+one shared thumbnail cache for Cabinet, Album and the Desk.</li>
+<li><strong>Disk [lite]:</strong> NVMe namespaces as separate volumes,
+zstd in the file system layer, readahead by kind of file.</li>
+<li>Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995),
+io_uring (Linux, 2019).</li>
+<li>Coding steps 292 to 297, about 14 person-months.</li>
 </ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
 9 from Bell Labs and to Ed Wood's film <em>Plan 9 from Outer

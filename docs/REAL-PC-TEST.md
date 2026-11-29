@@ -95,6 +95,15 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 | `BOOT.LOG USB`, `BOOTLG` | the USB lines of the boot log; "Did you mean BOOTLOG?" |
 | `HELP` | no word cut at the window's right edge |
 
+## 4e. What to try since steps 134 to 136 (29 November 2026)
+
+| Try | Expect |
+| --- | --- |
+| `SETENV SAVE boja plava`, then `GETENV boja` | "boja = plava (kept in ENVARC:)", then `plava` |
+| `DELETE DH0:envarc/boja` | "ENVARC: keeps your saved settings and is protected." |
+| restart, then `GETENV boja` | at start "ENV: has 1 setting from ENVARC:", then `plava` (on a PC whose disk is not a Neo disk, DH0: is in memory, so it is gone after power off) |
+| `UNSETENV SAVE boja` | "boja is gone from ENV: and ENVARC:" |
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
