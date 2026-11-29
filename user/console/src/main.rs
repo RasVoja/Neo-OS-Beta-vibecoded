@@ -20,8 +20,11 @@ fn put(b: u8) -> Result<(), Error> {
     neo_rt::io_out(SERIAL, THR, b)
 }
 
+neo_rt::version!("console 0.2 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     // The port range is ours, but only those 8 bytes of it.
     if neo_rt::io_in(SERIAL, 8) != Err(Error::Denied) {
         return 101;

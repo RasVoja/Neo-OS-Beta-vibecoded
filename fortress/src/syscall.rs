@@ -479,6 +479,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         1 => crate::pci::listing(),
         2 => crate::smp::listing(),
         3 => crate::sched::listing(),
+        4 => crate::version_text(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
@@ -486,6 +487,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         0 | 1 => alloc::string::String::new(),
         2 => crate::smp::listing(),
         3 => crate::sched::listing(),
+        4 => crate::version_text(),
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);

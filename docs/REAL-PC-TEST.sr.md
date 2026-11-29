@@ -103,6 +103,7 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 | `DELETE DH0:envarc/boja` | „ENVARC: keeps your saved settings and is protected.“ |
 | ponovno pokretanje, pa `GETENV boja` | pri pokretanju „ENV: has 1 setting from ENVARC:“, pa `plava` (na računaru čiji disk nije Neo disk, DH0: je u memoriji, pa nestaje posle gašenja) |
 | `UNSETENV SAVE boja` | „boja is gone from ENV: and ENVARC:“ |
+| `VER`, `VER ALL` (korak 137) | izdanje sa datumom i commit-om test builda; verzija svakog programa. **Stavi redove iz `VER` u svaki izveštaj.** |
 
 ## 5. Javi nam
 

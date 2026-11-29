@@ -69,6 +69,7 @@ boot "neo.test"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo Boing Platinum OS Lite: Fortress"
+expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
@@ -386,13 +387,20 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
 expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
 expect "^Neo DOS 0.6 on Fortress"
+# VER (step 137): the release, build and kernel; $VER strings in programs.
+expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
+expect "^Kernel: Fortress "
+expect "^display 0.6 (29.11.2026)"
+expect "^Programs on BOOT:"
+expect "^  terminal 0.3 (29.11.2026)"
+expect "^  crash (no version string)"
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*"
 expect "^[0-9]* tasks"
 expect "  neodos  *running  *program"

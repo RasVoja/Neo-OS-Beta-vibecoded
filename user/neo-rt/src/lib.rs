@@ -331,6 +331,27 @@ pub const HW_PCI: u64 = 1;
 pub const HW_CPU: u64 = 2;
 /// The tasks (threads): number, name, state, program or kernel (step 133).
 pub const HW_TASKS: u64 = 3;
+/// The system's release, build and kernel version, for VER (step 137).
+pub const HW_VERSION: u64 = 4;
+
+/// Gives a program an AmigaOS-style version string, `$VER: name 0.6
+/// (29.11.2026)`, that `VER <program>` in Neo DOS finds inside the file.
+/// Call `neo_rt::keep_version!()` once in `neo_main` so the linker keeps it.
+#[macro_export]
+macro_rules! version {
+    ($text:literal) => {
+        #[used]
+        static NEO_VERSION: &str = concat!("$VER: ", $text, "\0");
+    };
+}
+
+/// Keeps the string from `version!` in the program (see there).
+#[macro_export]
+macro_rules! keep_version {
+    () => {
+        let _ = core::hint::black_box(NEO_VERSION.len());
+    };
+}
 
 /// Waits until the interrupt line behind `irq` fires; returns how many
 /// times it fired since the last wait. Fails when the kernel takes the

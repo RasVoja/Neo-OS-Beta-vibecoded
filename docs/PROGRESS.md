@@ -2027,3 +2027,23 @@ ENV:, the Amiga way. In Neo DOS now:
 - Also planned the same day: I/O for modern hardware (X19 in
   [ADVANCED.md](ADVANCED.md), steps 298 to 303), and MovieShop credited
   to Macro System (Amiga, 1995).
+
+## Step 137: VER tells the build
+
+The owner asked (29 November 2026) that `VER` show the system's version
+too, the test build for him, for us and for users, and each part's own
+version, as on the Amiga.
+
+- The kernel's build script takes the date and short commit from git
+  (the same commit always gives the same kernel); `hardware` call kind 4
+  (`HW_VERSION`) returns "Neo Boing Platinum OS Lite 0.1-dev (test build
+  DATE, COMMIT, ARCH)" and "Kernel: Fortress 0.0.1"; the boot log has a
+  `Release` line.
+- `neo_rt::version!("display 0.6 (29.11.2026)")` puts an AmigaOS-style
+  `$VER:` string in a program (Neo DOS, display, terminal, keyboard,
+  console have one); `VER <program>` finds it in the file, `VER ALL`
+  lists every program on `BOOT:`.
+- Inspired by: `VERSION` and the `$VER:` string in AmigaOS (Amiga, 1985
+  and 1990).
+- Test: the real-PC boot in `scripts/test-boot-x86_64.sh` types `ver`,
+  `ver display`, `ver all`.

@@ -63,6 +63,23 @@ use core::panic::PanicInfo;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+/// The system's release, the date and commit it was built from (step 137).
+pub const RELEASE: &str = "0.1-dev";
+pub const BUILD_DATE: &str = env!("NBPOS_BUILD_DATE");
+pub const COMMIT: &str = env!("NBPOS_COMMIT");
+
+/// What VER shows about the system: the release and the kernel.
+pub fn version_text() -> alloc::string::String {
+    alloc::format!(
+        "Neo Boing Platinum OS Lite {} (test build {}, {}, {})\nKernel: Fortress {}\n",
+        RELEASE,
+        BUILD_DATE,
+        COMMIT,
+        arch::NAME,
+        VERSION
+    )
+}
+
 extern "C" {
     static __kernel_start: u8;
     static __kernel_end: u8;

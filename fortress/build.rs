@@ -37,4 +37,25 @@ fn main() {
         println!("cargo:rustc-env=USER_ELF_{env}={}", bin.join(prog).display());
     }
     println!("cargo:rerun-if-changed={}", user.display());
+
+    // The build's date and commit, for VER (step 137). From git, so the same
+    // commit always gives the same kernel; "unknown" outside a git tree.
+    let git = |args: &[&str]| {
+        Command::new("git")
+            .current_dir(&dir)
+            .args(args)
+            .output()
+            .ok()
+            .filter(|o| o.status.success())
+            .and_then(|o| String::from_utf8(o.stdout).ok())
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| "unknown".into())
+    };
+    println!("cargo:rustc-env=NBPOS_BUILD_DATE={}", git(&["log", "-1", "--format=%cs"]));
+    println!("cargo:rustc-env=NBPOS_COMMIT={}", git(&["rev-parse", "--short=7", "HEAD"]));
+    let head = dir.parent().unwrap().join(".git/logs/HEAD");
+    if head.exists() {
+        println!("cargo:rerun-if-changed={}", head.display());
+    }
 }
