@@ -2075,3 +2075,24 @@ version, as on the Amiga.
   and 1990).
 - Test: the real-PC boot in `scripts/test-boot-x86_64.sh` types `ver`,
   `ver display`, `ver all`.
+
+## Fix: the second Threadripper report
+
+The owner tested the ISO of step 137 on the Threadripper (29 November
+2026): `CPU` (23 cores plus the boot one), `VER`, `MEM`, `BOOTLOG`,
+`WRITE`, `TASKS`, the hidden commands and *Did you mean* worked. Fixed:
+
+- `VER Neo DOS` said "no such program or file": names are matched
+  without spaces, dashes and case; `VER ALL:` and `VER Terminal:` ignore
+  the trailing colon. Every program has a `$VER:` string now (crash,
+  runner, hello-rust, hello-console, hello-window too).
+- `SETENV` was silent without `SAVE`; it says where the setting went,
+  `SETENV SAVE` says `Saved NAME=text to ENVARC:` and how many were kept;
+  `SET ENV …` hints *Did you mean: SETENV …?*.
+- `BOOTLOG` showed 20 of 77 lines: alone it shows them all now.
+- `TASKS` said "7 tasks" and then "8 TASKS devices" (the header line was
+  counted): the kernel line is now `7 tasks: 4 programs, 3 in the
+  kernel`, no footer; the Meter says *Zadaci · Tasks*.
+- `MEM` shows the total in GB and the percent in use.
+- Test: `scripts/test-boot-x86_64.sh` types `ver all:`, `ver neo dos`,
+  `ver Terminal:`, `set env a b`, `bootlog`, `bootlog 1`.
