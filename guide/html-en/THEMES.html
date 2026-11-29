@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Themes: one theme file, many looks, and the new ICE Look and
-SymbOS Look</title>
+  <title>Themes: one theme file, many looks: ICE, SymbOS, Ambient,
+Workbench, AmigaOS 4, Gold Cabinet, GEOS and Spectrum</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -28,8 +28,9 @@ SymbOS Look</title>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1
-id="themes-one-theme-file-many-looks-and-the-new-ice-look-and-symbos-look">Themes:
-one theme file, many looks, and the new ICE Look and SymbOS Look</h1>
+id="themes-one-theme-file-many-looks-ice-symbos-ambient-workbench-amigaos-4-gold-cabinet-geos-and-spectrum">Themes:
+one theme file, many looks: ICE, SymbOS, Ambient, Workbench, AmigaOS 4,
+Gold Cabinet, GEOS and Spectrum</h1>
 <p><strong>English</strong> · <a href="../html-sr/THEMES.sr.html">Srpski</a> · Plan,
 29 November 2026.</p>
 <p>Every look of NBPOS is <strong>one theme file</strong> (JSON) that
@@ -94,6 +95,51 @@ blue title bar, a Start button and a taskbar, small sharp icons</td>
 <td>SymbOS (Jörn "Prodatron" Mika, Amstrad CPC, from 2006; later MSX,
 Amstrad PCW and Enterprise, years to be checked), which itself took the
 look of Windows 95 (Microsoft, 1995)</td>
+<td>This page</td>
+</tr>
+<tr class="odd">
+<td><strong>Ambient Look</strong> (new)</td>
+<td>MorphOS: grey metal surfaces, rounded windows with gradients, a
+panel at the bottom</td>
+<td>Ambient (MorphOS Team, MorphOS, early 2000s; year to be
+checked)</td>
+<td>This page</td>
+</tr>
+<tr class="even">
+<td><strong>Workbench Look</strong> (new, with an AROS variant)</td>
+<td>The classic Amiga desk: grey and blue, flat bevelled edges, a
+Topaz-like font, pattern backdrop</td>
+<td>AmigaOS Workbench 3.1 (Commodore, 1994); AROS (open source, from
+1995)</td>
+<td>This page</td>
+</tr>
+<tr class="odd">
+<td><strong>AmigaOS 4 Look</strong> (new, Reaction)</td>
+<td>Modern Workbench: 24-bit icons, translucent windows, Reaction
+gadgets, a dock</td>
+<td>AmigaOS 4.1 (Hyperion, 2008)</td>
+<td>This page</td>
+</tr>
+<tr class="even">
+<td><strong>Gold Cabinet</strong> (new)</td>
+<td>Black and gold arcade cabinet, pixel-perfect icons, bigger elements
+for a gamepad</td>
+<td>Neo Geo MVS and AES (SNK, 1990)</td>
+<td>This page</td>
+</tr>
+<tr class="odd">
+<td><strong>GEOS Look</strong> (new, "retro lite")</td>
+<td>Small windows, black and white or four colours, fill patterns, the
+lightest look</td>
+<td>GEOS (Berkeley Softworks, Commodore 64, 1986)</td>
+<td>This page</td>
+</tr>
+<tr class="even">
+<td><strong>Spectrum Look</strong> (new)</td>
+<td>Black screen, 15 Spectrum colours, 8 x 8 attribute cells, the border
+as a frame, BRIGHT for emphasis, a Next mode</td>
+<td>ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next
+(2017 to 2020)</td>
 <td>This page</td>
 </tr>
 </tbody>
@@ -372,6 +418,396 @@ Raspberry Pi 5 with 2 GB; Caretaker shows what the desk itself uses</td>
 </tr>
 </tbody>
 </table>
+<h2
+id="six-more-looks-ambient-workbench-amigaos-4-gold-cabinet-geos-and-spectrum-added-29-november-2026">Six
+more looks: Ambient, Workbench, AmigaOS 4, Gold Cabinet, GEOS and
+Spectrum (added 29 November 2026)</h2>
+<p><strong>Why</strong> (Vojin, 29 November 2026): more looks from the
+systems NBPOS learns from, and "an advanced Spectrum theme à la ZX128
+and Spectrum Next". Each look is <strong>one theme file</strong> over
+the same Neo Kit (<a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, K7):
+programs do not change, only the drawing. All artwork, icons, fonts and
+sounds are drawn for Neo in the spirit of the original; no original
+artwork, ROM fonts or logos are copied. Everything here is
+<strong>[lite]</strong>.</p>
+<p>The arcade look is called <strong>Gold Cabinet</strong>, not "Neo Geo
+Look": the name belongs to SNK, and next to the system's own "Neo" it
+would confuse. The credit below says where it comes from.</p>
+<h3 id="ambient-look">Ambient Look</h3>
+<p>A MorphOS desk: grey metal surfaces, rounded windows with gradients,
+a panel at the bottom.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the theme</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td><strong>Grey metal surfaces</strong></td>
+<td>Brushed silver-grey frames, a soft vertical gradient in title bars,
+the active window a little lighter than the others</td>
+<td>Ambient, the MorphOS desktop (MorphOS Team, early 2000s; year to be
+checked)</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td><strong>Rounded windows with a gradient</strong></td>
+<td>Rounded top corners (6 px), gradient title bar, soft shadow from the
+compositor; with <em>Reduced motion</em> or <em>High contrast</em> the
+shadow and gradient go away</td>
+<td>MorphOS window decorations (MorphOS 2 and 3, 2009 on; to be
+checked)</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td><strong>A panel at the bottom</strong></td>
+<td>The Bar drawn as an Ambient-style panel: big program icons, open
+windows marked under them, the clock and tray at the end. Same Bar, only
+its shape</td>
+<td>Ambient panels (MorphOS, to be checked)</td>
+</tr>
+<tr class="even">
+<td>L4</td>
+<td><strong>Soft icons on a calm backdrop</strong></td>
+<td>Large shaded icons with labels on a gentle gradient desk; Cabinet
+Pro list rows with light stripes</td>
+<td>Ambient icons and backdrop (MorphOS)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="workbench-look-with-an-aros-variant">Workbench Look (with an
+AROS variant)</h3>
+<p>The classic Amiga desk: grey and blue, flat bevelled edges, a
+Topaz-like font, a pattern backdrop.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the theme</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W1</td>
+<td><strong>Four colours, grey and blue</strong></td>
+<td>Grey, black, white and blue for every frame, with an 8-colour option
+for icons; the blue backdrop can be turned turquoise. Exact original
+values to be checked; Neo's values pass the contrast check</td>
+<td>AmigaOS Workbench 2.0 (Commodore, 1990) and 3.1 (Commodore,
+1994)</td>
+</tr>
+<tr class="even">
+<td>W2</td>
+<td><strong>Flat bevelled edges</strong></td>
+<td>Thin raised edges (light top and left, dark bottom and right),
+square corners, the close gadget on the left, zoom and depth gadgets on
+the right of the title bar</td>
+<td>Workbench 2.0 and 3.x windows (Commodore, 1990 to 1994)</td>
+</tr>
+<tr class="odd">
+<td>W3</td>
+<td><strong>The screen title bar</strong></td>
+<td>One bar across the top with the screen's name and free memory;
+optional <em>Amiga menus</em>: the menus show only while the right mouse
+button is held</td>
+<td>Workbench screen title and right-button menus (AmigaOS, 1985
+on)</td>
+</tr>
+<tr class="even">
+<td>W4</td>
+<td><strong>Neo Topaz font</strong></td>
+<td>An 8-pixel bitmap font drawn for Neo in the spirit of Topaz, with
+Serbian Latin and Cyrillic; sharp at 2x and 3x at 1920 x 1080. Used for
+titles and Neo DOS</td>
+<td>Topaz, the Amiga ROM font (Commodore, 1985)</td>
+</tr>
+<tr class="odd">
+<td>W5</td>
+<td><strong>Pattern backdrop</strong></td>
+<td>A small tiled pattern on the desk and in drawer windows, picked in
+Settings like the WBPattern preferences; off by default for a calm
+desk</td>
+<td>WBPattern preferences (AmigaOS 2.0, 1990)</td>
+</tr>
+<tr class="even">
+<td>W6</td>
+<td><strong>AROS variant</strong></td>
+<td>The same theme with AROS's own colours and backdrop and Zune-style
+gadgets, for those who know the open Amiga desk</td>
+<td>AROS Research Operating System, Wanderer and Zune (open source,
+project from 1995)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="amigaos-4-look-reaction">AmigaOS 4 Look (Reaction)</h3>
+<p>The modern Amiga desk: true-colour icons, translucent windows,
+Reaction gadgets.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the theme</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>True-colour icons</strong></td>
+<td>24-bit icons with alpha, a soft glow when selected, the four Neo
+icon sizes (<a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, K5)</td>
+<td>AmigaOS 4 icons (Hyperion, 2006 on; to be checked); GlowIcons
+(AmigaOS 3.5, 1999)</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>Translucent windows</strong></td>
+<td>Window frames and menus a little see-through, with shadows from the
+compositor; inactive windows fade slightly. Off with <em>Reduced
+transparency</em></td>
+<td>AmigaOS 4.1 compositing (Hyperion, 2008)</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>Reaction gadgets</strong></td>
+<td>Rounded gradient buttons, tabs, lists with alternating rows; the Neo
+Kit classes (K1) drawn this way</td>
+<td>ReAction (from ClassAct, Amiga, 1990s; part of AmigaOS 3.5, 1999,
+and AmigaOS 4)</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>A dock</strong></td>
+<td>The Bar as a dock with sub-docks (a dock icon opens a small dock of
+its own)</td>
+<td>AmiDock (AmigaOS 3.5, 1999, and AmigaOS 4)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gold-cabinet-the-arcade-look">Gold Cabinet (the arcade
+look)</h3>
+<p>An arcade cabinet desk in black and gold, big enough for a
+gamepad.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the theme</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td><strong>Black and gold</strong></td>
+<td>Deep black base, gold frames and titles, white text, red only for
+warnings</td>
+<td>Neo Geo MVS cabinet and AES console (SNK, 1990)</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td><strong>Big elements for a gamepad</strong></td>
+<td>Buttons and spacing 1.5 times larger, a gold focus ring moved by the
+D-pad, A to choose, B to go back, Start for the Neo menu. Every Neo
+program can be used by gamepad in this theme; the same navigation as the
+Arcade Hall couch mode (step 295, <a href="GAMES.html">GAMES.md</a>)</td>
+<td>Neo Geo MVS game select (SNK, 1990); Steam Big Picture (Valve,
+2012)</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td><strong>Pixel-perfect icons</strong></td>
+<td>Icons drawn on a 16 and 32 pixel grid and scaled only by whole
+numbers (2x, 3x) with sharp pixels, so they stay crisp at 1920 x
+1080</td>
+<td>16-bit arcade sprite art (1990s)</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td><strong>A bold title font and game-select lists</strong></td>
+<td>A big bold pixel font for titles; lists with cover tiles, as in a
+game-select screen</td>
+<td>Neo Geo MVS game select (SNK, 1990)</td>
+</tr>
+<tr class="odd">
+<td>G5</td>
+<td><strong>Coin sounds</strong></td>
+<td>A short coin-in sound when a program starts and a select click,
+Neo's own; held back by the Calm level</td>
+<td>Arcade cabinets (1980s and 1990s)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="geos-look-retro-lite">GEOS Look ("retro lite")</h3>
+<p>The lightest look: small windows, black and white or four colours,
+patterns.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the theme</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O1</td>
+<td><strong>Black and white, or four colours</strong></td>
+<td>1-bit black and white as the base; a 4-colour option (black, white,
+light grey, blue)</td>
+<td>GEOS (Berkeley Softworks, Commodore 64, 1986)</td>
+</tr>
+<tr class="even">
+<td>O2</td>
+<td><strong>Small windows, thin frames</strong></td>
+<td>1-pixel frames, a striped title bar, compact menus at the top with
+the system menu on the left</td>
+<td>GEOS deskTop and applications (1986)</td>
+</tr>
+<tr class="odd">
+<td>O3</td>
+<td><strong>Fill patterns</strong></td>
+<td>Backgrounds and unavailable items use patterns from a small pattern
+palette instead of grey</td>
+<td>geoPaint pattern palette (Berkeley Softworks, 1986)</td>
+</tr>
+<tr class="even">
+<td>O4</td>
+<td><strong>Pages of files</strong></td>
+<td>A Cabinet Pro view: a page of file icons with a turned-down corner
+to go to the next page, the disk icons on the right</td>
+<td>GEOS deskTop file pages (1986)</td>
+</tr>
+<tr class="odd">
+<td>O5</td>
+<td><strong>Light on purpose</strong></td>
+<td>No shadows, no transparency, no animation, the fewest redraws: the
+theme suggested on a Raspberry Pi 5 with 2 GB, in a virtual machine or
+on an old PC; it keeps the desk's memory budget (S4) with room to
+spare</td>
+<td>GEOS running a whole desk in 64 KB (Commodore 64, 1986)</td>
+</tr>
+<tr class="even">
+<td>O6</td>
+<td><strong>Small sharp font</strong></td>
+<td>A small bitmap system font drawn for Neo in the GEOS spirit, with
+Serbian Latin and Cyrillic</td>
+<td>GEOS system font (1986)</td>
+</tr>
+</tbody>
+</table>
+<p>Also GEOS for the Apple II (1988) and the PC (GeoWorks Ensemble,
+1990) showed the same idea: a full desk on a very small computer.</p>
+<h3 id="spectrum-look-zx-spectrum-128-and-spectrum-next">Spectrum Look
+(ZX Spectrum 128 and Spectrum Next)</h3>
+<p>An advanced Spectrum desk: black screen, the 15 Spectrum colours, 8 x
+8 attribute cells, the border as a frame, BRIGHT for what matters.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part of the theme</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z1</td>
+<td><strong>Fifteen colours</strong></td>
+<td>Black, blue, red, magenta, green, cyan, yellow and white, each
+normal and BRIGHT (black is the same in both: 15 colours), on a black
+desk</td>
+<td>ZX Spectrum palette (Sinclair Research, 1982)</td>
+</tr>
+<tr class="even">
+<td>Z2</td>
+<td><strong>Attribute cells</strong></td>
+<td>The desk is drawn on a grid of 8 x 8 cells (scaled 2x to 4x at 1920
+x 1080); each cell has an INK and a PAPER colour, and windows, icons and
+text line up with the grid: a clean, blocky look. Neo BASIC's
+<code>INK</code>, <code>PAPER</code>, <code>BRIGHT</code>,
+<code>FLASH</code> and <code>BORDER</code> use the same names (<a
+href="NEO-BASIC.html">NEO-BASIC.md</a>)</td>
+<td>Spectrum attributes, 32 x 24 cells (1982)</td>
+</tr>
+<tr class="odd">
+<td>Z3</td>
+<td><strong>The border as a frame</strong></td>
+<td>A coloured border around the whole screen, of a colour you choose or
+following the active window; optional loading stripes in the border
+while a big program starts (off with <em>Reduced motion</em>)</td>
+<td>Spectrum <code>BORDER</code> and tape-loading stripes (1982)</td>
+</tr>
+<tr class="even">
+<td>Z4</td>
+<td><strong>BRIGHT for emphasis</strong></td>
+<td>The focused window, the default button and selected items use the
+BRIGHT version of their colour; nothing else is highlighted</td>
+<td>Spectrum BRIGHT attribute (1982)</td>
+</tr>
+<tr class="odd">
+<td>Z5</td>
+<td><strong>FLASH, sparingly</strong></td>
+<td>Only an important notice may slowly swap its ink and paper; never
+with <em>Reduced motion</em></td>
+<td>Spectrum FLASH attribute (1982)</td>
+</tr>
+<tr class="even">
+<td>Z6</td>
+<td><strong>The 128 menu</strong></td>
+<td>The Neo menu drawn like the Spectrum 128 start menu: a black title
+strip with the four rainbow stripes (red, yellow, green, cyan) at its
+right end, a white list and a cyan bar for the chosen line</td>
+<td>ZX Spectrum 128 start menu (Sinclair Research, 1985 in Spain, 1986
+in the UK); +2 (Amstrad, 1986)</td>
+</tr>
+<tr class="odd">
+<td>Z7</td>
+<td><strong>Next mode</strong></td>
+<td>The advanced variant: pictures and icons in a 256 or 512 colour
+palette while frames stay in attribute style, a sprite-like pointer, an
+80-column text mode for Neo DOS and Neo BASIC</td>
+<td>ZX Spectrum Next (SpecNext, Kickstarter 2017, shipped 2020): Layer
+2, sprites, tilemap, NextZXOS browser; Timex TS2068 hi-res (1983)</td>
+</tr>
+<tr class="even">
+<td>Z8</td>
+<td><strong>Neo Spectrum font</strong></td>
+<td>An 8 x 8 bitmap font drawn for Neo in the spirit of the Spectrum ROM
+font, with Serbian Latin and Cyrillic</td>
+<td>ZX Spectrum ROM character set (1982)</td>
+</tr>
+<tr class="odd">
+<td>Z9</td>
+<td><strong>Attribute clash</strong> (easter egg)</td>
+<td>Hidden in the Hidden Treasure (<a
+href="EASTER-EGGS.html">EASTER-EGGS.md</a>): <code>CLASH</code> in Neo DOS
+makes the pointer and moving windows take the colours of the cells they
+cross, like old Spectrum games; any key turns it off, never on by
+default</td>
+<td>Attribute clash on the ZX Spectrum (1982 on)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-these-six-looks-do-not-change">What these six looks do not
+change</h3>
+<p>The same rules as for the ICE Look: programs work the same,
+accessibility settings (scale, contrast, reduced motion and
+transparency, screen reader) win over any theme, every palette passes
+the contrast check in the theme file, and Linux box programs get
+matching GTK and Qt colours from the same file. All six can be mixed
+with any sound theme.</p>
 <h2 id="demo-and-video">Demo and video</h2>
 <p><strong>Demo now:</strong> <a
 href="../../docs/html/en/demo/neo-themes.html">neo-themes.html</a> shows both looks
@@ -380,6 +816,11 @@ and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start
 menu, taskbar and a tile that talks to the desk by messages. It is drawn
 in the browser as Neo's own artwork, not QL or SymbOS artwork. The video
 is made when step 267 is coded.</p>
+<p><strong>Planned for the six more looks:</strong> the same demo gains
+six tabs (Ambient, Workbench with AROS, AmigaOS 4, Gold Cabinet with
+gamepad keys, GEOS, Spectrum with the 128 menu, BRIGHT and the
+<code>CLASH</code> egg), and a video shows them one after another; both
+are made with step 309, at a milestone.</p>
 <p>Also planned together with the Neo BASIC demo (<a
 href="NEO-BASIC.html">NEO-BASIC.md</a>): the demo page is drawn in the ICE
 Look, and has a switch between ICE 4, ICE 8 and ICE High Colour. Made
@@ -409,11 +850,55 @@ the theme file)</td>
 data (S2), the drawing interface written down (S3), the desk's memory
 budget in Caretaker (S4)</td>
 </tr>
+<tr class="odd">
+<td>304</td>
+<td>Ambient Look and AmigaOS 4 Look: gradients, rounded corners,
+translucency and shadows in the compositor (with <em>Reduced motion</em>
+and <em>Reduced transparency</em> checks), the panel and dock shapes of
+the Bar, the 24-bit icon set, Reaction-style Neo Kit gadgets</td>
+</tr>
+<tr class="even">
+<td>305</td>
+<td>Workbench Look with the AROS variant: 4 and 8 colour palettes,
+bevels and gadgets, the screen title bar and optional right-button
+menus, the Neo Topaz font, pattern backdrops</td>
+</tr>
+<tr class="odd">
+<td>306</td>
+<td>Gold Cabinet: black and gold palette, gamepad focus navigation for
+every Neo Kit program (shared with the Arcade Hall couch mode, step
+295), integer-scaled pixel icons, title font, coin sounds</td>
+</tr>
+<tr class="even">
+<td>307</td>
+<td>GEOS Look: 1-bit and 4-colour palettes, fill patterns, the page view
+in Cabinet Pro, small font, the light drawing path (no compositor
+effects) with a memory test on a Raspberry Pi 5 with 2 GB</td>
+</tr>
+<tr class="odd">
+<td>308</td>
+<td>Spectrum Look: an attribute-cell renderer in neo-gfx (ink, paper,
+BRIGHT, FLASH per 8 x 8 cell), the 15-colour palette, border and loading
+stripes, the 128 menu, the Neo Spectrum font, Next mode, the
+<code>CLASH</code> easter egg</td>
+</tr>
+<tr class="even">
+<td>309</td>
+<td>The theme picker in Settings with a live preview of every look, help
+pages, the demo (the six looks added to the themes demo) and the video
+at the next milestone</td>
+</tr>
 </tbody>
 </table>
 <p>About <strong>2.5 person-months</strong>: ICE Look 0.5 and SymbOS
 Look 0.5 on top of the theme file (the fonts are the largest part), and
 1.5 for step 269.</p>
+<p>The six more looks, steps 304 to 309: about <strong>5
+person-months</strong> (Ambient and AmigaOS 4 1.5, because of the
+compositor effects and icons; Workbench 0.5; Gold Cabinet 1, mostly
+gamepad navigation; GEOS 0.5; Spectrum 1; picker, help and demo 0.5).
+They need steps 222 to 224 (Neo Kit and the theme file). No new
+programs.</p>
 <p>See also <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, <a
 href="NEO-BASIC.html">NEO-BASIC.md</a>, <a
 href="CLASSIC-MAC.html">CLASSIC-MAC.md</a>, <a

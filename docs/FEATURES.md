@@ -199,6 +199,15 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Why it works on any PC:** Amithlon (Haage & Partner, 2002) and Umilator (early 2000s) already ran an Amiga system above a small Linux that did only the hardware; NBPOS is a native OS above a Linux HAL, not a desktop inside Linux ([ADVANCED.md](ADVANCED.md)).
 - Coding steps 274 to 285, about 18 person-months (Potjera counted apart, about 14). No new programs.
 
+**Six more looks** (added 29 November 2026; details and credits in [THEMES.md](THEMES.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **Ambient Look [lite]:** grey metal surfaces, rounded windows with gradients, the Bar as a bottom panel. Inspired by: Ambient (MorphOS Team, MorphOS, early 2000s; year to be checked).
+- **Workbench Look [lite], with an AROS variant:** grey and blue, flat bevelled edges, the Neo Topaz font, pattern backdrops, optional right-button menus. Inspired by: AmigaOS Workbench 3.1 (Commodore, 1994), AROS (open source, from 1995).
+- **AmigaOS 4 Look [lite] (Reaction):** 24-bit icons, translucent windows, Reaction-style gadgets, a dock. Inspired by: AmigaOS 4.1 (Hyperion, 2008), ReAction and AmiDock (AmigaOS 3.5, 1999).
+- **Gold Cabinet [lite]:** black and gold arcade look, pixel-perfect icons, bigger elements and focus navigation by gamepad in every Neo program. Inspired by: Neo Geo MVS and AES (SNK, 1990).
+- **GEOS Look [lite] ("retro lite"):** small windows, black and white or four colours, fill patterns, pages of files, the lightest look for a Raspberry Pi 5 or an old PC. Inspired by: GEOS (Berkeley Softworks, Commodore 64, 1986).
+- **Spectrum Look [lite]:** black screen, the 15 Spectrum colours, 8 x 8 attribute cells, the border as a frame, BRIGHT for emphasis, the 128 menu with rainbow stripes, a Next mode with 256 colours and 80 columns; attribute clash as a hidden `CLASH` easter egg. Inspired by: ZX Spectrum 128 (Sinclair Research, 1985 in Spain, 1986 in the UK), ZX Spectrum Next (SpecNext, Kickstarter 2017, shipped 2020).
+- Coding steps 304 to 309, about 5 person-months. No new programs: each look is one theme file.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
@@ -252,6 +261,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Styles: Retro, Future Shock and the Crystal theme | Retro first; Future Shock and Crystal as the desktop allows. Crystal's host is the Snake ([RESIDENTS.md](RESIDENTS.md)) |
 | Easy/Pro switch, Kids' room, large profile, accessibility | Lite, with the kids' version ([KIDS.md](KIDS.md)) |
 | Sound themes (Neo basic, Crystal, Wood, Chip) | Lite, software mixer |
+| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum | Lite, one theme file each ([THEMES.md](THEMES.md)) |
 | Pro tools: Chronos, Renewal, Lock, Keeper, Find, Treasury | Lite (section 3 above) |
 | Graphics, AI and physics that the Pro text gave to dedicated chips | The computer's own graphics card (Mesa, Vulkan) or software rendering, local models on the processor, software physics, emulators |
 | Help and user guide | In the system, HTML and PDF ([HELP.md](HELP.md)) |

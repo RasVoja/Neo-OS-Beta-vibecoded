@@ -49,4 +49,19 @@ Oko **11 čovek-meseci**: klase kontrola 4, fajl teme 2, ikone 2 (uglavnom crtan
 
 Sve vrednosti prolaze proveru kontrasta u fajlu teme (K7); čitač ekrana i rad samo tastaturom ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), pristupačnost) se ne menjaju. **Korak 285** (posle vidžeta vesti, korak 284 u [FEATURES.sr.md](FEATURES.sr.md)): četiri pravila u fajlovima tamne i kontrastne teme, test kontrasta, snimci ekrana za obe. Oko **0,5 čovek-meseci**.
 
+## Još šest izgleda u porodici tema (dodato 29. novembra 2026)
+
+Šest novih tema koristi isti fajl teme (K7), iste Neo Kit klase (K1) i iste Neo ikone (K5); svi detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[lite]**.
+
+| # | Tema | Šta donosi Neo Kit-u | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| K12 | **Ambient Look** | Sivi metalni okviri, zaobljeni prozori sa gradijentom, Traka kao panel pri dnu | Ambient (MorphOS Team, MorphOS, početak 2000-ih; godinu treba proveriti) |
+| K13 | **Workbench Look** (AROS varijanta) | Sivo i plavo, ravne zakošene ivice, četvrtasti uglovi, font Neo Topaz, pozadine sa šarom, izborni meniji na desno dugme | AmigaOS Workbench 3.1 (Commodore, 1994); AROS (otvoren kod, od 1995) |
+| K14 | **AmigaOS 4 Look** | 24-bitne ikone, providni prozori, gedžeti u Reaction stilu, dok | AmigaOS 4.1 sa ReAction-om i AmiDock-om (Hyperion, 2008) |
+| K15 | **Zlatni ormarić** | Crno i zlatno, ikone savršene do piksela, navigacija fokusa gejmpedom u svakom Neo Kit programu | Neo Geo MVS i AES (SNK, 1990) |
+| K16 | **GEOS Look** | Crno-belo ili četiri boje, šare za popunu, mali prozori, najlakši put crtanja („retro lite”) | GEOS (Berkeley Softworks, Commodore 64, 1986) |
+| K17 | **Spectrum Look** | 15 boja, atributske ćelije 8 x 8, ram ekrana, BRIGHT za fokus, meni 128, Next režim | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 do 2020) |
+
+Šta Neo Kit dobija za njih: crtanje gradijenata i providnosti u kompozitoru (K12, K14), navigaciju fokusa gejmpedom (K15), lak put bez efekata (K16) i crtač atributskih ćelija (K17). **Koraci 304 do 309**, oko **5 čovek-meseci** ([THEMES.sr.md](THEMES.sr.md)).
+
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).

@@ -1796,6 +1796,22 @@ where the boot stopped, so:
    NVMe to Arc B580 memory through Resizable BAR; 303 `IOSTAT`, Caretaker
    page, tests. Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc.,
    1995), io_uring (Linux, 2019). See [ADVANCED.md](ADVANCED.md), X19.
+25. Six more looks (planned 29 November 2026), steps 304 to 309, one
+   theme file each, no new programs: 304 Ambient Look and AmigaOS 4 Look
+   (gradients, rounded corners, translucency and shadows, panel and dock,
+   24-bit icons, Reaction-style gadgets); 305 Workbench Look with an AROS
+   variant (4 and 8 colours, bevels, Neo Topaz font, pattern backdrops);
+   306 Gold Cabinet (black and gold, gamepad focus navigation shared with
+   step 295, pixel icons); 307 GEOS Look (1-bit and 4 colours, patterns,
+   pages of files, the light drawing path, Pi 5 2 GB memory test); 308
+   Spectrum Look (attribute-cell renderer, 15 colours, border, BRIGHT and
+   FLASH, the 128 menu, Neo Spectrum font, Next mode, `CLASH` egg); 309
+   theme picker with live previews, help, demo and video. Inspired by:
+   Ambient (MorphOS, early 2000s), AmigaOS Workbench 3.1 (Commodore,
+   1994), AROS (1995), AmigaOS 4.1 (Hyperion, 2008), Neo Geo MVS and AES
+   (SNK, 1990), GEOS (Berkeley Softworks, 1986), ZX Spectrum 128
+   (Sinclair Research, 1985/1986), ZX Spectrum Next (2017 to 2020). About
+   5 person-months. See [THEMES.md](THEMES.md).
 
 ## Reset keys and console print lock
 

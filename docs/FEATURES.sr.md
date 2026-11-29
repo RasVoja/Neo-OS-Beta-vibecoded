@@ -199,6 +199,15 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Zašto radi na svakom PC-ju:** Amithlon (Haage & Partner, 2002) i Umilator (početak 2000-ih) već su pokretali Amiga sistem iznad malog Linuxa koji je radio samo hardver; NBPOS je nativni OS iznad Linux HAL-a, ne desktop unutar Linuxa ([ADVANCED.sr.md](ADVANCED.sr.md)).
 - Koraci kodiranja 274 do 285, oko 18 čovek-meseci (Potjera se računa odvojeno, oko 14). Bez novih programa.
 
+**Još šest izgleda** (dodato 29. novembra 2026; detalji i zasluge u [THEMES.sr.md](THEMES.sr.md) i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
+- **Ambient Look [lite]:** sive metalne površine, zaobljeni prozori sa gradijentom, Traka kao panel pri dnu. Inspirisano: Ambient (MorphOS Team, MorphOS, početak 2000-ih; godinu treba proveriti).
+- **Workbench Look [lite], sa AROS varijantom:** sivo i plavo, ravne zakošene ivice, font Neo Topaz, pozadine sa šarom, izborni meniji na desno dugme. Inspirisano: AmigaOS Workbench 3.1 (Commodore, 1994), AROS (otvoren kod, od 1995).
+- **AmigaOS 4 Look [lite] (Reaction):** 24-bitne ikone, providni prozori, gedžeti u Reaction stilu, dok. Inspirisano: AmigaOS 4.1 (Hyperion, 2008), ReAction i AmiDock (AmigaOS 3.5, 1999).
+- **Zlatni ormarić [lite]:** crno-zlatni arkadni izgled, ikone savršene do piksela, krupniji elementi i navigacija fokusa gejmpedom u svakom Neo programu. Inspirisano: Neo Geo MVS i AES (SNK, 1990).
+- **GEOS Look [lite] („retro lite”):** mali prozori, crno-belo ili četiri boje, šare za popunu, stranice fajlova, najlakši izgled za Raspberry Pi 5 ili stari PC. Inspirisano: GEOS (Berkeley Softworks, Commodore 64, 1986).
+- **Spectrum Look [lite]:** crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, okvir ekrana kao ram, BRIGHT za naglasak, meni 128 sa duginim prugama, Next režim sa 256 boja i 80 kolona; sudar atributa kao skriveno uskršnje jaje `CLASH`. Inspirisano: ZX Spectrum 128 (Sinclair Research, 1985 u Španiji, 1986 u Britaniji), ZX Spectrum Next (SpecNext, Kickstarter 2017, isporuka 2020).
+- Koraci kodiranja 304 do 309, oko 5 čovek-meseci. Bez novih programa: svaki izgled je jedan fajl teme.
+
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
@@ -252,6 +261,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Stilovi: Retro, Šok budućnosti i tema Kristal | Prvo Retro; Šok budućnosti i Kristal koliko radna površina dozvoli. Domaćin Kristala je Zmija ([RESIDENTS.sr.md](RESIDENTS.sr.md)) |
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
 | Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) | Lite, softverski mikser |
+| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
 | Pro alati: Hronos, Obnova, Brava, Čuvar, Traži, Riznica | Lite (odeljak 3 gore) |
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |
