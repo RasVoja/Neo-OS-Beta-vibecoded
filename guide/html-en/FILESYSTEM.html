@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>File systems: the Neo disk, and every other disk</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="file-systems-the-neo-disk-and-every-other-disk">File systems:
+the Neo disk, and every other disk</h1>
+<p><strong>English</strong> · <a href="../html-sr/FILESYSTEM.sr.html">Srpski</a> ·
+Plan, 29 November 2026.</p>
+<p><strong>Where we are today:</strong> the Fortress has block devices
+(virtio, and NVMe on PCs, read only unless it is a Neo disk) and a first
+file system that can be written: files are appended to a ustar archive,
+so <code>tar</code> still reads it (<a href="STATUS.html">STATUS.md</a>).
+There is no native Neo file system yet, no foreign file systems and no
+installer (<a href="INSTALLER.html">INSTALLER.md</a>). This page plans
+them. Everything here is <strong>[lite]</strong>: software only, on
+ordinary x86_64 and ARM computers.</p>
+<h2 id="the-native-neo-file-system">The native Neo file system</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Property</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td><strong>No swap</strong></td>
+<td>NBPOS never writes memory to a swap partition or file: no slowdowns
+from paging, less wear on SSDs, and no secret copies of your memory on
+the disk. When memory gets short, a small <strong>compressed
+memory</strong> area (in RAM, like zram) takes the overflow, Caretaker
+warns early and names the task that uses the most, and a program is
+asked to save before anything is closed.</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td><strong>Little or no fragmentation</strong></td>
+<td>A <strong>copy-on-write</strong> layout with
+<strong>extents</strong>: a file is written in long runs in free space,
+never patched in the middle; small files are packed together, and a
+quiet background pass rejoins a file that got split, only on an idle
+machine and on mains power.</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td><strong>Journal and checksums by itself</strong></td>
+<td>Every change is first written to a short <strong>intent
+log</strong>, so a power cut leaves the disk either before or after the
+change, never in between; every block has a checksum, a damaged file is
+named, not silently served. Nothing to switch on.</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td><strong>Finding files fast</strong></td>
+<td>Names and attributes (tags, rating, author, date taken) are in a
+<strong>B+ tree index</strong> next to the data, so search and Cabinet's
+views answer at once, without a separate indexing database.</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td><strong>Dynamic disk cache</strong></td>
+<td>At mount, NBPOS reads what kind of disk it is (NVMe, SATA SSD, hard
+disk, USB stick, SD card), whether it has its own <strong>write
+cache</strong> and how big (from the NVMe and ATA identify data), and
+measures its speed for a few seconds. A fast NVMe gets a small RAM cache
+and direct writes; a slower disk gets more RAM for <strong>caching and
+buffering</strong>, longer readahead and grouped writes, sized against
+the free system memory and shrunk at once when programs need it.</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><strong>The system part is protected</strong></td>
+<td>NBPOS itself lives on a <strong>read-only, signed</strong> system
+volume in two copies (A and B, as in Renewal), mounted read only and
+checked at boot, until the system goes to ROM on the concept hardware.
+Programs and the user cannot change it by accident; an update writes the
+other copy and switches.</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td><strong>Your part comes first</strong></td>
+<td>Your settings (<code>ENV:</code> and <code>ENVARC:</code>, ten
+versions each, <a href="ADVANCED.html">ADVANCED.md</a>), your documents
+and your programs' data live on a <strong>separate user volume</strong>.
+It ranks <strong>above</strong> every system component: an update or a
+reset of the system never overwrites it, a <strong>snapshot</strong> is
+taken before every update, and a damaged system can be reinstalled while
+the user volume stays as it is.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by (platform, year):</strong> BeOS BFS (Be Inc.,
+Dominic Giampaolo, 1997) for the journal, attributes and the index; ZFS
+(Sun Microsystems, 2005) for copy-on-write, checksums and snapshots;
+Plan 9 from Bell Labs (1992) for a per-program view of the namespace;
+the read-only A/B system of ChromeOS (Google, 2011) and Android (Google,
+2017) for the protected system part.</p>
+<h2 id="every-other-disk-read-and-write">Every other disk: read and
+write</h2>
+<p>NBPOS reads and writes the disks you already have. Each file system
+is a <strong>handler</strong>: a small separate program that gives a
+disk a name (<code>USB0:</code>, <code>WIN:</code>, <code>WORK:</code>)
+in Neo DOS and an icon in Cabinet.</p>
+<table>
+<thead>
+<tr class="header">
+<th>File system</th>
+<th>Where you meet it</th>
+<th>Read</th>
+<th>Write</th>
+<th>Through</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FAT32</strong></td>
+<td>USB sticks, SD cards, EFI partitions</td>
+<td>yes</td>
+<td>yes</td>
+<td>Fortress handler</td>
+</tr>
+<tr class="even">
+<td><strong>exFAT</strong></td>
+<td>big USB sticks and SD cards, cameras</td>
+<td>yes</td>
+<td>yes</td>
+<td>Fortress handler (open specification since 2019)</td>
+</tr>
+<tr class="odd">
+<td><strong>ext3 / ext4</strong></td>
+<td>Linux disks, Raspberry Pi cards</td>
+<td>yes</td>
+<td>yes</td>
+<td>Linux driver domain</td>
+</tr>
+<tr class="even">
+<td><strong>NTFS</strong></td>
+<td>Windows disks</td>
+<td>yes</td>
+<td>yes</td>
+<td>Linux driver domain (kernel <code>ntfs3</code>, <code>ntfs-3g</code>
+as the fallback); never the Windows system partition while Windows is
+hibernated</td>
+</tr>
+<tr class="odd">
+<td><strong>btrfs</strong></td>
+<td>Linux disks (Fedora, openSUSE)</td>
+<td>yes</td>
+<td>no (later)</td>
+<td>Linux driver domain</td>
+</tr>
+<tr class="even">
+<td><strong>ISO 9660 / UDF</strong></td>
+<td>CDs, DVDs, ISO files</td>
+<td>yes</td>
+<td>no</td>
+<td>Fortress handler</td>
+</tr>
+<tr class="odd">
+<td><strong>OFS / FFS</strong> (Amiga Old and Fast File System)</td>
+<td>Amiga hard files, CF cards, ADF floppy images</td>
+<td>yes</td>
+<td>yes</td>
+<td>Linux <code>affs</code> driver at first, then a Neo handler</td>
+</tr>
+<tr class="even">
+<td><strong>SFS</strong> (Smart File System)</td>
+<td>AmigaOS 4, MorphOS and AROS disks</td>
+<td>yes</td>
+<td>yes</td>
+<td>Neo handler from the open SFS sources (licence to be checked, kept a
+separate program)</td>
+</tr>
+<tr class="odd">
+<td><strong>PFS3</strong> (Professional File System)</td>
+<td>classic Amiga hard disks</td>
+<td>yes</td>
+<td>no (later)</td>
+<td>Neo handler from the open pfs3aio sources (licence to be
+checked)</td>
+</tr>
+</tbody>
+</table>
+<p>Amiga disks show in Cabinet with their Amiga volume names
+(<code>Workbench:</code>, <code>Work:</code>), Amiga <code>.info</code>
+icons where the file has one, and can be handed straight to FS-UAE in
+Arcade.</p>
+<p><strong>Inspired by (platform, year):</strong> AmigaOS FileSystem
+handlers and mount lists (Commodore, 1985; FFS in 1988), with
+<code>L:FastFileSystem</code> and <code>DEVS:DOSDrivers</code>; Haiku's
+file system add-ons (2002 on); FUSE (2005).</p>
+<h2 id="adding-a-file-system-a-module-never-a-kernel-rebuild">Adding a
+file system: a module, never a kernel rebuild</h2>
+<p>A new file system is <strong>one signed module</strong> with a short
+description file (which partition types it serves, read or read and
+write, what it is based on, its licence). Drop it in <code>L:</code> or
+install it from Treasury, and <code>MOUNT</code> in Neo DOS or a
+double-click in Cabinet uses it at once, with no restart and no kernel
+rebuild. A handler runs as its own task with access only to its own
+disk, so a faulty handler cannot damage the system or another disk.
+Volunteers can write handlers for other systems (HFS+, BeOS BFS, RISC OS
+FileCore, QL and Spectrum disk images) in the same way.</p>
+<h2 id="installing-no-choice-of-file-system-no-fuss">Installing: no
+choice of file system, no fuss</h2>
+<p>The installer asks for <strong>one free partition</strong>, or does a
+<strong>smart resize</strong> of the last partition and puts NBPOS
+<strong>at the end of the disk</strong> when another system is already
+there (dual boot). The user never chooses a file system: NBPOS always
+makes its own system and user volumes inside its partition. The Neo
+partition has its own GPT type, so <strong>Windows gives it no drive
+letter and Linux does not mount it</strong>; disk tools still show that
+a partition exists (it is not hidden from them, only not opened), which
+keeps it honest and safe. Details and the plan sentences: <a
+href="INSTALLER.html">INSTALLER.md</a>.</p>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>Planned: <code>docs/html/en/demo/neo-disks.html</code> (SR:
+<code>neo-diskovi.html</code>) with Cabinet showing a Neo disk, a
+Windows disk, an Amiga hard file and a USB stick side by side, and the
+cache card for each; a 0:40 video recorded from it, marked "plan, not
+yet coded". Rendered at the next milestone, not now.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>After step 338 (<a href="INSTALLER.html">INSTALLER.md</a>, Neo for
+Retro PC):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>339</td>
+<td>Native Neo file system, part 1: copy-on-write with extents, intent
+log, block checksums; a QEMU power-cut test</td>
+</tr>
+<tr class="even">
+<td>340</td>
+<td>Part 2: B+ tree index for names and attributes, packing small files,
+the idle defragment pass; no swap, compressed memory and Caretaker's
+early warning</td>
+</tr>
+<tr class="odd">
+<td>341</td>
+<td>Dynamic disk cache: disk kind, its own write cache and speed read at
+mount; RAM cache, readahead and write grouping sized against free
+memory</td>
+</tr>
+<tr class="even">
+<td>342</td>
+<td>Protected system volume (read only, signed, A and B) and the user
+volume above it: snapshots before every update, reinstall without
+touching the user volume</td>
+</tr>
+<tr class="odd">
+<td>343</td>
+<td>Foreign handlers: FAT32, exFAT, ISO 9660 and UDF in the Fortress;
+ext3/4, NTFS and btrfs (read) through the Linux driver domain; Amiga
+OFS/FFS, SFS, PFS3 (read)</td>
+</tr>
+<tr class="even">
+<td>344</td>
+<td>Pluggable handlers: the module and description file, <code>L:</code>
+and Treasury, <code>MOUNT</code>, one task per handler; the installer's
+own GPT type, one free partition or smart resize at the end of the
+disk</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>34 person-months</strong>: the native file system 16
+(steps 339 and 340), cache 3, protected system and user volumes 4,
+foreign and Amiga handlers 8, pluggable handlers and the installer rule
+3.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="INSTALLER.html">INSTALLER.md</a>, <a
+href="ADVANCED.html">ADVANCED.md</a>, <a href="AMIGA.html">AMIGA.md</a>, <a
+href="GRAPHICS.html">GRAPHICS.md</a>.</p>
+</body>
+</html>
