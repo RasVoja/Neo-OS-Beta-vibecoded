@@ -1824,6 +1824,19 @@ where the boot stopped, so:
    Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
    CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
    [MUSIC.md](MUSIC.md), M7.
+27. Ideas from modern rivals (planned 29 November 2026), steps 355 to
+   360, new modes, no new programs: 355 Window to my Neo (your desk in
+   a browser, pairing code, home network first) and the Neo in a tab
+   live demo desk; 356 Home Server mode and Buddy Backup; 357 Guests,
+   free systems in a Neo window with `GUEST:` over 9P; 358 Guardian
+   (crashed drivers restarted), swap without restart in Renewal, Neo
+   Recipe; 359 Trust colours in every title bar and the permission
+   card; 360 live captions, Switch Access, head pointer, help, demo
+   and video plan. Inspired by: FlowOS (2020s), Friend OS (2014/2017),
+   HexOS (Eshtek, 2024), AnyVM (2020s), MINIX 3 (2005), Redox OS
+   (2015), Theseus OS (2020), NixOS (2003/2006), Qubes OS (2012),
+   Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
+   (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
 
 ## Reset keys and console print lock
 
