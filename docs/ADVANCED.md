@@ -47,4 +47,29 @@ About **22 person-months** of new work: AxRT 6, boot menu 1, Startup Editor 1.5,
 
 **Unique feature 21** ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)): a start of the system you can read, edit and take back.
 
-See also [AMIGA.md](AMIGA.md), [PLAN9.md](PLAN9.md), [BEOS-HAIKU.md](BEOS-HAIKU.md), [MORPHOS.md](MORPHOS.md), [INSTALLER.md](INSTALLER.md), [FEATURES.md](FEATURES.md).
+## From OS-9 (added 29 November 2026)
+
+**OS-9** from Microware (with Motorola, for the 6809, 1979; OS-9/68000 from 1983) is a small real-time, multitasking system with Unix-like commands. It ran on the Tandy Color Computer (OS-9 Level II, 1986), in factories and in Philips CD-i players (1991), and lives on in the open NitrOS-9. Its best ideas are about **modules** and **processes**, and they fit NBPOS without a new program. Credits are given as fairly as we can; where a detail still needs checking, the line says so.
+
+| # | Where in NBPOS | What it gains | Inspired by (platform, year) | Also seen in |
+| --- | --- | --- | --- | --- |
+| X12 | **Modules checked before use: the driver check** | Every driver, library and program part is a module with a header (name, type, version, size) and a check sum, and in Neo also a signature. Nothing is loaded until the check passes; a damaged or changed module is refused with a message in words. The hardware check in the Installer ([INSTALLER.md](INSTALLER.md)) uses the headers to say which driver fits which device before anything is installed | OS-9 memory modules with a header and CRC, checked by the kernel before use (Microware, 1979) | Linux signed kernel modules (2012), Windows driver signing |
+| X13 | **One copy, many users: shared modules** | A module that several programs use (a Datatype, a Neo Kit class, a Neo BASIC extension pack) is in memory once; each program *links* to it, and it is freed when the last one *unlinks*. Caretaker gets a **Modules** tab: name, version, how many programs use it, memory. Neo DOS gets `MDIR` | OS-9 re-entrant shared modules with link counts, `link`, `unlink`, `mdir` (Microware, 1979) | Shared libraries (`.so`, `.dll`); AmigaOS libraries with open counts (1985) |
+| X14 | **Named shared data between tiles and programs** | Besides messages (SymbOS idea S1 in [THEMES.md](THEMES.md)), two tasks can share a **named data module**: `WEATHER.DATA` is written by the Weather tile and read by the Clock tile and the Bar, without copying. Lock decides who may read or write it; small notices still go as messages, big data in the named module | OS-9 data modules found by name (Microware, 1979, details to be checked) | POSIX named shared memory (`shm_open`, 1993), BeOS areas (1995) |
+| X15 | **Tasks in groups** | Caretaker and Neo DOS `TASKS` show tasks in three groups, **System**, **Yours** and **Background**, with owner, group and priority from each task's description; you see at once what is yours to stop and what belongs to the system. Neo DOS `PROCS` is another name for `TASKS`, for OS-9 and Unix habits | OS-9 process descriptors with owner (group.user) and priority, and the `procs` command (Microware, 1979) | Unix process groups and `ps` (1970s), Windows Task Manager groups (Windows 10, 2015) |
+| X16 | **Fair turns for waiting tasks** | A task that waits long for its turn slowly gains priority until it runs, so a background job never starves; sound in Gramophone Production keeps a real-time priority that nothing else may take | OS-9 priority aging in the scheduler (Microware, details to be checked) | Linux CFS (2007) fairness; Haiku real-time sound threads |
+
+### Coding steps for the OS-9 ideas
+
+After step 269 ([THEMES.md](THEMES.md)):
+
+| Step | Work |
+| --- | --- |
+| 270 | Module header, check sum and signature for drivers, libraries and program parts; the refusal message; the Installer's hardware check reads the headers (X12) |
+| 271 | Shared modules with link counts, Caretaker *Modules* tab, Neo DOS `MDIR` (X13) |
+| 272 | Named data modules between tasks with Lock rules; the Weather, Clock and Bar example (X14) |
+| 273 | Task groups System, Yours, Background in Caretaker and `TASKS`/`PROCS`; priority aging and the sound exception (X15, X16) |
+
+About **6 person-months**: module check and signatures 2, shared modules 1.5, named data 1, groups and aging 1.5.
+
+See also [AMIGA.md](AMIGA.md), [THEMES.md](THEMES.md), [TASKS.md](TASKS.md), [PLAN9.md](PLAN9.md), [BEOS-HAIKU.md](BEOS-HAIKU.md), [MORPHOS.md](MORPHOS.md), [INSTALLER.md](INSTALLER.md), [FEATURES.md](FEATURES.md).

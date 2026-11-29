@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="sr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ICE Look and SymbOS Look</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=VT323&display=swap">
+<style>
+/* Layout: header, then two retro screens (ICE Look, SymbOS Look) switched by tabs, each with its notes; the screens commit to their own fixed retro colours, the page chrome follows the viewer's theme. */
+:root{
+  --bg:#eef0ec; --panel:#f8f9f6; --fg:#1b2125; --muted:#56616a; --line:#cfd4cd; --accent:#0d6f78; --amber:#c86f00;
+  --font-display:"Chakra Petch","Bahnschrift",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --font-ql:"VT323","IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px;display:grid;gap:18px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand img{width:84px;height:auto;flex:none}
+.brand h1{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);margin:0;line-height:1.05;text-wrap:balance}
+.brand p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.tag{display:inline-block;font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 13px var(--font-body);border:0;background:transparent;color:var(--fg);padding:8px 14px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.seg button:focus-visible,.btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.btn{font:600 13px var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:34px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.notes h2{font-family:var(--font-display);font-size:18px;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.notes li{font-size:14px}
+.notes .cr{display:block;color:var(--muted);font-size:12.5px}
+.screenbox{min-width:0;display:grid;gap:10px}
+.under{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+/* ---------- ICE screen (fixed QL colours, set from the palette switch) ---------- */
+.ice{--d-paper:#000;--d-ink:#00c000;--w-paper:#fff;--w-ink:#000;--strip:#00c000;--border:#e00000;--t-paper:#e00000;--t-ink:#fff;
+  position:relative;aspect-ratio:16/10;max-width:100%;width:100%;background:var(--d-paper);color:var(--d-ink);font-family:var(--font-ql);font-size:clamp(15px,2.1vw,21px);line-height:1.05;overflow:hidden;border-radius:6px;border:6px solid #2a2d2f;user-select:none}
+.ice.stip{background-image:repeating-conic-gradient(var(--d-paper) 0 25%,var(--d-alt,var(--d-paper)) 0 50%);background-size:4px 4px}
+.ice .desk{position:absolute;left:2%;top:4%;bottom:14%;width:22%;display:grid;grid-auto-rows:min-content;gap:3%}
+.ice .ico{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--d-ink);font:inherit;cursor:pointer;padding:2px 4px;text-align:left}
+.ice .ico svg{width:1.6em;height:1.6em;flex:none}
+.ice .ico:hover,.ice .ico:focus-visible{background:var(--strip);color:var(--d-paper);outline:none}
+.ice .tray{position:absolute;left:0;right:0;bottom:0;height:11%;background:var(--t-paper);color:var(--t-ink);display:flex;align-items:center;gap:12px;padding:0 2%}
+.ice .tray .sp{flex:1}
+.ice .tray button{font:inherit;color:inherit;background:none;border:2px solid var(--t-ink);padding:0 8px;cursor:pointer}
+.ice .win{position:absolute;left:27%;top:5%;width:70%;height:80%;background:var(--w-paper);color:var(--w-ink);border:4px solid var(--border);display:flex;flex-direction:column}
+.ice .wtitle{display:flex;align-items:center;gap:6px;background:var(--t-paper);color:var(--t-ink);padding:2px 4px}
+.ice .wtitle b{flex:1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ice .gad{width:1.25em;height:1.25em;display:grid;place-items:center;border:2px solid var(--t-ink);background:var(--t-paper);color:var(--t-ink);font:inherit;font-size:.8em;cursor:pointer;padding:0}
+.ice .gad:hover,.ice .gad:focus-visible{background:var(--t-ink);color:var(--t-paper);outline:none}
+.ice .items{display:flex;gap:6px;padding:4px;border-bottom:2px solid var(--border);flex-wrap:wrap}
+.ice .loose{font:inherit;background:var(--w-paper);color:var(--w-ink);border:2px solid var(--w-ink);padding:0 8px;cursor:pointer}
+.ice .loose u{text-decoration:underline}
+.ice .loose:hover,.ice .loose:focus-visible{background:var(--strip);outline:none}
+.ice .panes{flex:1;display:grid;grid-template-columns:3fr 2fr;min-height:0}
+.ice pre{margin:0;padding:4px 6px;font:inherit;white-space:pre;overflow:hidden}
+.ice .list .cur{background:var(--strip)}
+.ice .out{border-left:2px solid var(--border);overflow:hidden}
+.ice .help{padding:3px 6px;border-top:2px solid var(--border);min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ---------- SymbOS screen ---------- */
+.sym{--face:#c0c0c0;--hi:#ffffff;--lo:#808080;--dk:#000000;--title:#000080;--title2:#808080;--desk:#007b7b;--ink:#000;
+  position:relative;aspect-ratio:16/10;width:100%;max-width:100%;background:var(--desk);font:11px/1.25 Tahoma,"Segoe UI",Verdana,"DejaVu Sans",sans-serif;font-size:clamp(10px,1.35vw,13px);color:var(--ink);overflow:hidden;border-radius:6px;border:6px solid #2a2d2f;user-select:none}
+.sym.c4{--desk:#000080;--title:#000080;--face:#c0c0c0}
+.raised{background:var(--face);box-shadow:inset 1px 1px var(--hi),inset -1px -1px var(--dk),inset 2px 2px #dfdfdf,inset -2px -2px var(--lo)}
+.sunk{background:var(--face);box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--lo)}
+.sym .dico{position:absolute;left:1.2%;display:grid;justify-items:center;gap:2px;width:11%;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:2px}
+.sym .dico svg{width:2.1em;height:2.1em}
+.sym .dico span{padding:0 2px}
+.sym .dico:focus-visible span,.sym .dico:hover span{background:var(--title);outline:1px dotted #fff}
+.sym .swin{position:absolute;padding:3px;display:flex;flex-direction:column}
+.sym .stitle{display:flex;align-items:center;gap:4px;background:linear-gradient(90deg,var(--title2),#b5b5b5);color:#dcdcdc;padding:2px 3px;font-weight:700}
+.sym .swin.active .stitle{background:linear-gradient(90deg,var(--title),#1084d0);color:#fff}
+.sym .stitle b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sym .sbtn{width:1.35em;height:1.2em;display:grid;place-items:center;font:700 .85em/1 inherit;color:#000;border:0;padding:0;cursor:pointer}
+.sym .sbtn:active,.sym .tb.on,.sym .start.on{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--lo)}
+.sym .menu{display:flex;gap:10px;padding:2px 6px}
+.sym .body{flex:1;margin:2px;background:#fff;overflow:hidden;min-height:0}
+.sym table{border-collapse:collapse;width:100%}
+.sym td,.sym th{padding:1px 6px;text-align:left;white-space:nowrap}
+.sym th{font-weight:400}
+.sym tr.sel td{background:var(--title);color:#fff}
+.sym .tile{display:grid;place-items:center;font:700 2.2em/1 "IBM Plex Mono",monospace;color:#000}
+.sym .tile.dead{color:#888;font-size:1em;text-align:center;padding:4px}
+.sym .bar{position:absolute;left:0;right:0;bottom:0;height:9%;display:flex;align-items:center;gap:4px;padding:2px 3px}
+.sym .start{display:flex;align-items:center;gap:4px;font:700 1em inherit;height:100%;padding:0 6px;border:0;cursor:pointer;color:#000}
+.sym .start img{height:80%}
+.sym .tb{height:100%;min-width:0;flex:0 1 9em;border:0;font:inherit;text-align:left;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:#000}
+.sym .bar .sp{flex:1}
+.sym .clock{height:100%;display:grid;place-items:center;padding:0 8px}
+.sym .smenu{position:absolute;left:3px;bottom:9%;width:36%;padding:3px;display:flex}
+.sym .smenu .side{width:1.6em;background:linear-gradient(0deg,var(--title),#1084d0);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;padding:4px 2px;font-size:1.05em}
+.sym .smenu ul{list-style:none;margin:0;padding:2px;flex:1}
+.sym .smenu button{width:100%;display:block;text-align:left;border:0;background:none;font:inherit;padding:5px 8px;cursor:pointer;color:#000}
+.sym .smenu button:hover,.sym .smenu button:focus-visible{background:var(--title);color:#fff;outline:none}
+.log{font:12px/1.45 var(--font-mono);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;height:132px;overflow:auto;white-space:pre-wrap;color:var(--fg)}
+.log .m{color:var(--accent)}.log .w{color:var(--amber)}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="dijana.svg" alt="Dijana, the system logo">
+      <div>
+        <span class="tag" data-t="tag"></span>
+        <h1 data-t="h1"></h1>
+        <p data-t="lead"></p>
+      </div>
+    </div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Theme">
+        <button id="tab-ice" aria-pressed="true">ICE Look</button>
+        <button id="tab-sym" aria-pressed="false">SymbOS Look</button>
+      </div>
+      <div class="seg" role="group" aria-label="Language">
+        <button id="lang-en" aria-pressed="false">EN</button>
+        <button id="lang-sr" aria-pressed="false">SR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ICE -->
+  <section id="v-ice" class="stage">
+    <div class="screenbox">
+      <div class="ice" id="ice" aria-label="ICE Look screen">
+        <div class="desk" id="idesk"></div>
+        <div class="win" id="iwin">
+          <div class="wtitle">
+            <button class="gad" id="g-move" data-tt="gMove" aria-label="Move">✥</button>
+            <b id="ititle">Neo BASIC · stars_bas</b>
+            <button class="gad" id="g-size" data-tt="gSize" aria-label="Resize">◢</button>
+            <button class="gad" id="g-sleep" data-tt="gSleep" aria-label="Sleep">zZ</button>
+            <button class="gad" id="g-esc" data-tt="gEsc" aria-label="Esc">✕</button>
+          </div>
+          <div class="items">
+            <button class="loose" id="i-run"></button>
+            <button class="loose" id="i-err"></button>
+            <button class="loose" id="i-clr"></button>
+          </div>
+          <div class="panes">
+            <pre class="list" id="ilist"></pre>
+            <pre class="out" id="iout"></pre>
+          </div>
+          <div class="help" id="ihelp"></div>
+        </div>
+        <div class="tray"><span>NBPOS</span><span id="islept"></span><span class="sp"></span><span id="iclock">12:00</span></div>
+      </div>
+      <div class="under">
+        <span data-t="palette"></span>
+        <div class="seg" role="group" aria-label="Palette">
+          <button data-pal="4" aria-pressed="true">ICE 4</button>
+          <button data-pal="8" aria-pressed="false">ICE 8</button>
+          <button data-pal="hc" aria-pressed="false" data-t="hc"></button>
+        </div>
+        <button class="btn" id="stip" aria-pressed="false" data-t="stip"></button>
+      </div>
+    </div>
+    <aside class="notes">
+      <h2 data-t="iceH"></h2>
+      <ul id="iceNotes"></ul>
+    </aside>
+  </section>
+
+  <!-- SymbOS -->
+  <section id="v-sym" class="stage" hidden>
+    <div class="screenbox">
+      <div class="sym" id="sym" aria-label="SymbOS Look screen">
+        <div id="sdesk"></div>
+        <div class="swin raised active" id="w-cab" style="left:16%;top:5%;width:56%;height:62%">
+          <div class="stitle"><b data-t="cabT"></b><button class="sbtn raised" data-min="w-cab" aria-label="Minimise">_</button><button class="sbtn raised" aria-label="Maximise">□</button><button class="sbtn raised" data-close="w-cab" aria-label="Close">×</button></div>
+          <div class="menu" data-t="cabMenu"></div>
+          <div class="body sunk" style="background:#fff"><table id="files"></table></div>
+        </div>
+        <div class="swin raised" id="w-tile" style="left:66%;top:28%;width:31%;height:40%">
+          <div class="stitle"><b data-t="tileT"></b><button class="sbtn raised" data-min="w-tile" aria-label="Minimise">_</button><button class="sbtn raised" data-close="w-tile" aria-label="Close">×</button></div>
+          <div class="body sunk tile" id="tileBody">12:00:00</div>
+        </div>
+        <div class="smenu raised" id="smenu" hidden><div class="side">NBPOS</div><ul id="sitems"></ul></div>
+        <div class="bar raised">
+          <button class="start raised" id="start"><img src="dijana.svg" alt=""><span>Start</span></button>
+          <span id="tbs" style="display:flex;gap:4px;height:100%;min-width:0;flex:1"></span>
+          <span class="clock sunk" id="sclock">12:00</span>
+        </div>
+      </div>
+      <div class="under">
+        <span data-t="palette"></span>
+        <div class="seg" role="group" aria-label="Palette">
+          <button data-spal="16" aria-pressed="true">SymbOS 16</button>
+          <button data-spal="4" aria-pressed="false">SymbOS 4</button>
+        </div>
+        <button class="btn" id="crash" data-t="crash"></button>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+    <aside class="notes">
+      <h2 data-t="symH"></h2>
+      <ul id="symNotes"></ul>
+    </aside>
+  </section>
+
+  <p class="foot" data-t="foot"></p>
+</div>
+
+<script>
+const T={
+en:{tag:"OS demo · planned for Lite",h1:"ICE Look and SymbOS Look",
+lead:"Two optional retro themes for Neo Boing Platinum OS: a Sinclair QL desk after ICE and the QJump Pointer Environment, and a compact Windows 95 style desk after SymbOS. Click around: the gadgets, loose items, Start menu and taskbar work.",
+palette:"Palette:",hc:"ICE High Colour",stip:"Stippled desk",
+gMove:"Move: drag the window (QL Pointer Environment item)",gSize:"Resize: from the corner",gSleep:"Sleep: the window becomes a desk icon",gEsc:"Esc: close the window",
+run:"<u>R</u>un",err:"<u>E</u>rror test",clr:"<u>C</u>lear",
+helpRun:"RUN: the named loop 'rows' ends with EXIT rows.",helpErr:"WHEN ERRor caught: 'Not found' at line 220. RETRY or CONTINUE. Dijana: check the file name.",helpClr:"CLS: output window cleared.",helpIdle:"Point at a gadget or item. Keys: R, E, C.",
+slept:"zZ Neo BASIC",closed:"Window closed. Click Neo BASIC on the desk to open it.",
+icons:["Calculator","Calendar","Clock","Cabinet","Shell","Neo BASIC"],
+iceH:"In the ICE Look",
+iceN:[["Paper, ink, strip and border colours for every window","SuperBASIC PAPER, INK, STRIP, BORDER (Sinclair QL, 1984)"],["ICE 4 and ICE 8 palettes, plus soft High Colour","QL MODE 4 and MODE 8 (1984); Window Manager 2 (SMSQ/E, to be checked)"],["Square windows with Move, Resize, Sleep and Esc gadgets","QJump Pointer Environment (Tony Tebby, 1986 on)"],["Loose items that light up, with a key letter","Pointer Environment loose items (QJump)"],["A desk of big tool icons and a tray","QL ICE (Eidersoft, 1985)"],["The listing shows short keyword letters in capitals","SuperBASIC (1984); Neo BASIC step 258"]],
+cabT:"Cabinet - WORK:",cabMenu:"File  Edit  View  Help",tileT:"Clock tile",
+files:[["Name","Size","Type"],["Letters","","Folder"],["stars_bas","1 KB","Neo BASIC"],["school-notes.md","4 KB","Quill"],["photo-2026.jpg","2.1 MB","Picture"],["song.mod","96 KB","Gramophone"]],
+start:["Programs","Documents","Settings","Help","Shut down…"],startMsg:"Start menu: this is the Neo menu, drawn the SymbOS way.",
+crash:"Crash the tile",
+desk:["Cabinet","Shell","Neo BASIC","Bin"],
+symH:"In the SymbOS Look",
+symN:[["Grey raised windows, blue title bar for the active one","SymbOS (Prodatron, Amstrad CPC, 2006), after Windows 95 (1995)"],["Start button with Dijana and a taskbar","SymbOS taskbar (2006)"],["Compact icons on the pixel grid","SymbOS desk icons, 4 to 16 colours"],["Each tile is a task of its own and talks to the desk by messages: crash it, the desk keeps going","SymbOS processes and messages (2006, to be checked); AmigaOS Exec (1985)"],["A window can be handed to the desk as data, so every theme fits it","SymbOS control records (to be checked); MUI (Amiga, 1993)"]],
+logStart:"desk: started. tile:clock is a separate task.",logMsg:"tile:clock → desk  DRAW text",logCrash:"tile:clock stopped (crash test). desk still running, other windows untouched.",logRestart:"desk → Caretaker: restart tile:clock … restarted in 0.2 s.",logMin:"desk: window minimised to the taskbar",logClose:"desk: window closed",dead:"tile stopped\nrestarting…",
+foot:"Neo's own drawing in the spirit of the QL and SymbOS desks, not their artwork. Plan and details: docs/THEMES.md and docs/NEO-BASIC.md (steps 258 to 269). Nothing here is coded in the ISO yet."},
+sr:{tag:"Demo sistema · planirano za Lite",h1:"ICE Look i SymbOS Look",
+lead:"Dve izborne retro teme za Neo Boing Platinum OS: sto Sinclair QL-a po ICE-u i QJump Pointer Environment-u, i kompaktan sto u stilu Windows-a 95 po SymbOS-u. Klikći: gedžeti, slobodne stavke, meni Start i traka zadataka rade.",
+palette:"Paleta:",hc:"ICE visoke boje",stip:"Sto sa rasterom",
+gMove:"Pomeri: prevuci prozor (stavka QL Pointer Environment-a)",gSize:"Veličina: iz ugla",gSleep:"Uspavaj: prozor postaje ikona na stolu",gEsc:"Esc: zatvori prozor",
+run:"<u>P</u>okreni",err:"<u>G</u>reška",clr:"<u>O</u>čisti",
+helpRun:"RUN: petlja sa imenom 'redovi' završava se sa EXIT redovi.",helpErr:"WHEN ERRor uhvatio: 'Nije nađeno' u redu 220. RETRY ili CONTINUE. Dijana: proveri ime fajla.",helpClr:"CLS: prozor za ispis očišćen.",helpIdle:"Pokaži na gedžet ili stavku. Tasteri: P, G, O.",
+slept:"zZ Neo BASIC",closed:"Prozor zatvoren. Klikni Neo BASIC na stolu da ga otvoriš.",
+icons:["Kalkulator","Kalendar","Sat","Ormar","Školjka","Neo BASIC"],
+iceH:"U ICE Look-u",
+iceN:[["Boje papira, mastila, trake i okvira za svaki prozor","SuperBASIC PAPER, INK, STRIP, BORDER (Sinclair QL, 1984)"],["Palete ICE 4 i ICE 8, plus meke visoke boje","QL MODE 4 i MODE 8 (1984); Window Manager 2 (SMSQ/E, treba proveriti)"],["Četvrtasti prozori sa gedžetima Pomeri, Veličina, Uspavaj i Esc","QJump Pointer Environment (Tony Tebby, od 1986)"],["Slobodne stavke koje zasvetle, sa slovom za taster","Slobodne stavke Pointer Environment-a (QJump)"],["Sto sa velikim ikonama alata i fiokom","QL ICE (Eidersoft, 1985)"],["Listing pokazuje kratka slova ključnih reči velikim slovima","SuperBASIC (1984); Neo BASIC korak 258"]],
+cabT:"Ormar - POSAO:",cabMenu:"Fajl  Uredi  Prikaz  Pomoć",tileT:"Pločica Sat",
+files:[["Ime","Veličina","Vrsta"],["Pisma","","Folder"],["zvezde_bas","1 KB","Neo BASIC"],["beleske-skola.md","4 KB","Pero"],["slika-2026.jpg","2,1 MB","Slika"],["pesma.mod","96 KB","Gramofon"]],
+start:["Programi","Dokumenti","Podešavanja","Pomoć","Isključi…"],startMsg:"Meni Start: ovo je Neo meni, nacrtan na SymbOS način.",
+crash:"Obori pločicu",
+desk:["Ormar","Školjka","Neo BASIC","Kanta"],
+symH:"U SymbOS Look-u",
+symN:[["Sivi ispupčeni prozori, plava naslovna traka za aktivni","SymbOS (Prodatron, Amstrad CPC, 2006), po Windows-u 95 (1995)"],["Dugme Start sa Dijanom i traka zadataka","SymbOS traka zadataka (2006)"],["Kompaktne ikone po pikselskoj mreži","SymbOS ikone na stolu, 4 do 16 boja"],["Svaka pločica je zaseban zadatak i sa stolom razgovara porukama: obori je, sto radi dalje","SymbOS procesi i poruke (2006, treba proveriti); AmigaOS Exec (1985)"],["Prozor može stolu da se preda kao podaci, pa mu svaka tema odgovara","SymbOS zapisi kontrola (treba proveriti); MUI (Amiga, 1993)"]],
+logStart:"sto: pokrenut. pločica:sat je zaseban zadatak.",logMsg:"pločica:sat → sto  NACRTAJ tekst",logCrash:"pločica:sat stala (test pada). sto i dalje radi, ostali prozori netaknuti.",logRestart:"sto → Domar: ponovo pokreni pločica:sat … pokrenuta za 0,2 s.",logMin:"sto: prozor spušten na traku zadataka",logClose:"sto: prozor zatvoren",dead:"pločica stala\nponovo se pokreće…",
+foot:"Neo-ov sopstveni crtež u duhu QL i SymbOS stolova, ne njihov crtež. Plan i detalji: docs/THEMES.sr.md i docs/NEO-BASIC.sr.md (koraci 258 do 269). Ništa od ovoga još nije kodirano u ISO-u."}};
+let L="sr";
+const $=id=>document.getElementById(id);
+const LIST={en:["100 DEFine PROCedure stars(n)","110   LOCal i","120   FOR i = 1 TO n","130     PRINT FILL$(\"*\", i)","140   END FOR i","150 END DEFine","160 REPeat rows","170   stars 5","180   EXIT rows","190 END REPeat rows","200 WHEN ERRor","210   PRINT REPORT$","220   OPEN_IN #4, \"notes\"","230 END WHEN"],
+sr:["100 DEFine PROCedure zvezde(n)","110   LOCal i","120   FOR i = 1 TO n","130     PRINT FILL$(\"*\", i)","140   END FOR i","150 END DEFine","160 REPeat redovi","170   zvezde 5","180   EXIT redovi","190 END REPeat redovi","200 WHEN ERRor","210   PRINT REPORT$","220   OPEN_IN #4, \"beleske\"","230 END WHEN"]};
+const ICONS=[
+'<svg viewBox="0 0 16 16"><rect x="3" y="1" width="10" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="3" width="6" height="3" fill="currentColor"/><rect x="5" y="8" width="2" height="2" fill="currentColor"/><rect x="9" y="8" width="2" height="2" fill="currentColor"/><rect x="5" y="11" width="2" height="2" fill="currentColor"/><rect x="9" y="11" width="2" height="2" fill="currentColor"/></svg>',
+'<svg viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1.5" y="3" width="13" height="3" fill="currentColor"/><rect x="4" y="8" width="2" height="2" fill="currentColor"/><rect x="8" y="8" width="2" height="2" fill="currentColor"/><rect x="4" y="11" width="2" height="2" fill="currentColor"/></svg>',
+'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4h3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+'<svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 8h12M6 5h4M6 11h4" stroke="currentColor" stroke-width="1.5"/></svg>',
+'<svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 6l3 2-3 2M8 11h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+'<svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="8" y="11.5" font-size="8" text-anchor="middle" fill="currentColor" font-family="monospace">B</text></svg>'];
+const PAL={"4":{"--d-paper":"#000000","--d-alt":"#00c000","--d-ink":"#00c000","--w-paper":"#ffffff","--w-ink":"#000000","--strip":"#00c000","--border":"#e00000","--t-paper":"#e00000","--t-ink":"#ffffff"},
+"8":{"--d-paper":"#0000c8","--d-alt":"#000000","--d-ink":"#e0e000","--w-paper":"#ffffff","--w-ink":"#000000","--strip":"#00e0e0","--border":"#e000e0","--t-paper":"#e00000","--t-ink":"#ffffff"},
+"hc":{"--d-paper":"#1d2230","--d-alt":"#252b3b","--d-ink":"#d9b44a","--w-paper":"#f1efe6","--w-ink":"#1d2230","--strip":"#e7cf86","--border":"#c8453c","--t-paper":"#3d5fa8","--t-ink":"#f1efe6"}};
+let pal="4",cur=-1,timer=null;
+function setPal(p){pal=p;const s=$("ice").style;for(const[k,v]of Object.entries(PAL[p]))s.setProperty(k,v);document.querySelectorAll("[data-pal]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pal===p))}
+function drawList(){const t=LIST[L];$("ilist").innerHTML=t.map((l,i)=>'<span'+(i===cur?' class="cur"':'')+'>'+l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>').join("\n")}
+function help(k){$("ihelp").textContent=T[L][k]||k}
+function run(){clearInterval(timer);let lines=[],n=0;cur=6;drawList();timer=setInterval(()=>{n++;if(n<=5){cur=n%2?2:3;lines.push("*".repeat(n));$("iout").textContent=lines.join("\n");drawList()}else{cur=8;drawList();clearInterval(timer);help("helpRun")}},280)}
+function err(){clearInterval(timer);cur=12;drawList();$("iout").textContent+=(L==="sr"?"\nNije nađeno":"\nNot found");help("helpErr")}
+function clr(){clearInterval(timer);cur=-1;drawList();$("iout").textContent="";help("helpClr")}
+function sleepWin(){$("iwin").hidden=true;$("islept").innerHTML='<button id="wake">'+T[L].slept+'</button>';$("wake").onclick=wake}
+function wake(){$("iwin").hidden=false;$("islept").innerHTML="";help("helpIdle")}
+function escWin(){$("iwin").hidden=true;$("islept").textContent=T[L].closed}
+/* SymbOS */
+const SW=["w-cab","w-tile"];let crashed=false;
+function log(t,c){const d=document.createElement("div");if(c)d.className=c;const ts=new Date().toTimeString().slice(0,8);d.textContent=ts+"  "+t;$("log").appendChild(d);$("log").scrollTop=1e6;while($("log").children.length>60)$("log").firstChild.remove()}
+function activate(id){SW.forEach(w=>$(w).classList.toggle("active",w===id));$(id).style.zIndex=++z;drawTbs()}
+let z=5;
+function drawTbs(){const names={"w-cab":T[L].cabT,"w-tile":T[L].tileT};$("tbs").innerHTML=SW.filter(w=>!$(w).dataset.closed).map(w=>'<button class="tb raised'+($(w).classList.contains("active")&&!$(w).hidden?' on':'')+'" data-w="'+w+'">'+names[w]+'</button>').join("");$("tbs").querySelectorAll(".tb").forEach(b=>b.onclick=()=>{const w=$(b.dataset.w);if(w.hidden){w.hidden=false;activate(b.dataset.w)}else if(w.classList.contains("active")){w.hidden=true;drawTbs()}else activate(b.dataset.w)})}
+function drawFiles(){const f=T[L].files;$("files").innerHTML='<tr class="raised">'+f[0].map(h=>'<th>'+h+'</th>').join("")+'</tr>'+f.slice(1).map((r,i)=>'<tr'+(i===1?' class="sel"':'')+'>'+r.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("");$("files").querySelectorAll("tr:not(:first-child)").forEach(tr=>tr.onclick=()=>{$("files").querySelectorAll("tr").forEach(x=>x.classList.remove("sel"));tr.classList.add("sel")})}
+const DICO=['<svg viewBox="0 0 16 16"><rect x="1" y="4" width="14" height="10" fill="#e8c34a" stroke="#000"/><rect x="1" y="2" width="6" height="3" fill="#e8c34a" stroke="#000"/></svg>','<svg viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="12" fill="#000" stroke="#c0c0c0"/><path d="M3 6l3 2-3 2M7 11h5" stroke="#c0c0c0" fill="none"/></svg>','<svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" fill="#fff" stroke="#000"/><rect x="1" y="1" width="14" height="3" fill="#000080"/><text x="8" y="12.5" font-size="7" text-anchor="middle" font-family="monospace" fill="#000">B</text></svg>','<svg viewBox="0 0 16 16"><path d="M4 4h8l-1 11H5z" fill="#c0c0c0" stroke="#000"/><path d="M3 4h10M6 2h4" stroke="#000"/></svg>'];
+function drawDesk(){$("sdesk").innerHTML=T[L].desk.map((n,i)=>'<button class="dico" data-i="'+i+'" style="top:'+(3+i*20)+'%">'+DICO[i]+'<span>'+n+'</span></button>').join("");$("sdesk").querySelectorAll(".dico").forEach(b=>b.ondblclick=b.onclick=()=>{if(b.dataset.i==="0"){const w=$("w-cab");w.hidden=false;delete w.dataset.closed;activate("w-cab")}})}
+function drawStart(){$("sitems").innerHTML=T[L].start.map(s=>'<li><button>'+s+'</button></li>').join("");$("sitems").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("smenu").hidden=true;$("start").classList.remove("on");log(T[L].startMsg)})}
+function tick(){const d=new Date(),hm=d.toTimeString().slice(0,5),hms=d.toTimeString().slice(0,8);$("iclock").textContent=hm;$("sclock").textContent=hm;if(!crashed&&!$("v-sym").hidden){$("tileBody").textContent=hms;if(d.getSeconds()%5===0)log(T[L].logMsg+" '"+hms+"'","m")}}
+function crash(){if(crashed)return;crashed=true;const b=$("tileBody");b.classList.add("dead");b.textContent=T[L].dead;log(T[L].logCrash,"w");setTimeout(()=>{log(T[L].logRestart,"m");crashed=false;b.classList.remove("dead");tick()},2200)}
+/* language */
+function apply(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(typeof v==="string")e.textContent=v});
+document.querySelectorAll("[data-tt]").forEach(e=>e.title=T[L][e.dataset.tt]);
+$("i-run").innerHTML=T[L].run;$("i-err").innerHTML=T[L].err;$("i-clr").innerHTML=T[L].clr;
+$("idesk").innerHTML=T[L].icons.map((n,i)=>'<button class="ico" data-i="'+i+'">'+ICONS[i]+'<span>'+n+'</span></button>').join("");
+$("idesk").querySelectorAll(".ico").forEach(b=>b.onclick=()=>{if(b.dataset.i==="5")wake();else $("ihelp").textContent=b.textContent+": "+(L==="sr"?"alat na stolu (postojeći program, ne nov)":"a desk tool (an existing program, not a new one)")});
+const note=(id,a)=>$(id).innerHTML=a.map(([t,c])=>'<li>'+t+'<span class="cr">'+(L==="sr"?"Inspirisano sa: ":"Inspired by: ")+c+'</span></li>').join("");
+note("iceNotes",T[L].iceN);note("symNotes",T[L].symN);
+$("lang-en").setAttribute("aria-pressed",L==="en");$("lang-sr").setAttribute("aria-pressed",L==="sr");
+$("ititle").textContent="Neo BASIC · "+(L==="sr"?"zvezde_bas":"stars_bas");drawList();help("helpIdle");drawFiles();drawDesk();drawStart();drawTbs()}
+/* wiring */
+$("tab-ice").onclick=()=>{$("v-ice").hidden=false;$("v-sym").hidden=true;$("tab-ice").setAttribute("aria-pressed",true);$("tab-sym").setAttribute("aria-pressed",false)};
+$("tab-sym").onclick=()=>{$("v-ice").hidden=true;$("v-sym").hidden=false;$("tab-ice").setAttribute("aria-pressed",false);$("tab-sym").setAttribute("aria-pressed",true)};
+$("lang-en").onclick=()=>{L="en";apply()};$("lang-sr").onclick=()=>{L="sr";apply()};
+document.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>setPal(b.dataset.pal));
+$("stip").onclick=()=>{const on=$("ice").classList.toggle("stip");$("stip").setAttribute("aria-pressed",on)};
+$("i-run").onclick=run;$("i-err").onclick=err;$("i-clr").onclick=clr;
+$("g-sleep").onclick=sleepWin;$("g-esc").onclick=escWin;
+["g-move","g-size"].forEach(id=>{$(id).onclick=()=>help(id==="g-move"?"gMove":"gSize");$(id).onmouseenter=$(id).onclick});
+["g-sleep","g-esc"].forEach(id=>$(id).onmouseenter=()=>help(id==="g-sleep"?"gSleep":"gEsc"));
+$("ice").addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(k===(L==="sr"?"p":"r"))run();else if(k===(L==="sr"?"g":"e"))err();else if(k===(L==="sr"?"o":"c"))clr()});
+$("ice").tabIndex=0;
+document.querySelectorAll("[data-spal]").forEach(b=>b.onclick=()=>{$("sym").classList.toggle("c4",b.dataset.spal==="4");document.querySelectorAll("[data-spal]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("start").onclick=()=>{const m=$("smenu");m.hidden=!m.hidden;$("start").classList.toggle("on",!m.hidden);m.style.zIndex=++z};
+SW.forEach(id=>$(id).addEventListener("mousedown",()=>activate(id)));
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=e=>{e.stopPropagation();$(b.dataset.min).hidden=true;log(T[L].logMin);drawTbs()});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=e=>{e.stopPropagation();const w=$(b.dataset.close);w.hidden=true;w.dataset.closed="1";log(T[L].logClose);drawTbs()});
+$("crash").onclick=crash;
+setPal("4");apply();log(T[L].logStart);tick();setInterval(tick,1000);
+</script>
+</html>
