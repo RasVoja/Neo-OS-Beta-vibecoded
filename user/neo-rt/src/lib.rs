@@ -426,6 +426,9 @@ pub const EVENT_QUIT: u64 = 17;
 /// An event for a window: a key typed while it has the focus; `a0` is the
 /// byte.
 pub const EVENT_KEY: u64 = 18;
+/// The window's inside got a new size (step 139): a0 is width << 16 |
+/// height. A program that can draw at any size draws again at it.
+pub const EVENT_RESIZE: u64 = 19;
 
 /// Sends what the keyboards type to `port` (a window's event port), or back
 /// to the console with `None`. Needs the key focus handle the display
