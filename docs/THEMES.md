@@ -1,4 +1,4 @@
-# Themes: one theme file, many looks: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Gold Cabinet, GEOS, Spectrum, and Windows, Linux and Atari looks
+# Themes: one theme file, many looks: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Gold Cabinet, GEOS, Spectrum, and Windows, Linux and Atari looks, and three console looks
 
 **English** · [Srpski](THEMES.sr.md) · Plan, 29 November 2026.
 
@@ -29,6 +29,9 @@ Every look of NBPOS is **one theme file** (JSON) that sets colours, fonts, gadge
 | **GEM Look** (new, Atari TOS) | Grey or green desk, black and white GEM windows, square edges, menus that drop when the pointer touches them | Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research, 1985 to 1993) | This page |
 | **MiNT Look** (new) | A more modern TOS: 3D objects, colour icons, slightly rounded, iconify | FreeMiNT with N.AES and XaAES (1998 on; to be checked); AES 4.1 (Atari Falcon, 1992 to 1993) | This page |
 | **Press Desk** (new, DTP) | A clean white page on a grey pasteboard, rulers, precise tool panels, no decoration | Calamus (Ditek and DMC, Atari ST, 1987) | This page |
+| **Lilac Pad** (new, console look) | Soft lilac and light grey, round buttons in four pad colours (red, yellow, blue, green), shoulder keys switch tabs | Super Famicom and Super Nintendo (Nintendo, 1990 and 1991) | This page |
+| **Turbo Black** (new, console look, two modes) | Black with sharp corners; an *8-bit* mode with a red accent and a fine grid, a *16-bit* mode with a blue accent and chrome title bars | Sega Master System (Sega, Mark III 1985, Master System 1986); Sega Mega Drive / Genesis (Sega, 1988 and 1989) | This page |
+| **Night Cat** (new, console look) | Black with red-orange accents and a purple variant, heavy bevels, a rough early "64-bit" feel, a keypad overlay for shortcuts | Atari Jaguar (Atari Corp., 1993) | This page |
 
 Sound themes (Neo basic, Crystal, Wood, Chip) are separate and can be mixed with any look ([FEATURES.md](FEATURES.md)).
 
@@ -282,6 +285,54 @@ The default **Neo Silver** stays as it is; Linux users like it. From these looks
 
 The same rules as for the other themes: programs work the same, accessibility settings (scale, contrast, reduced motion and transparency, screen reader) win over any theme, every palette passes the contrast check in the theme file, and Linux box programs get matching GTK and Qt colours from the same file.
 
+## Three console looks: Lilac Pad, Turbo Black and Night Cat (added 29 November 2026)
+
+**Why** (Vojin, 29 November 2026): "Does it make sense to do Neo Geo, Atari Jaguar, Sega Master System and Genesis, and SNES themes? I would not touch PlayStation, because it is alive and the company is very protective." The Neo Geo already has its look, **Gold Cabinet** (G1 to G5 above, step 306). Three more follow here. Each is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7); programs do not change. Everything here is **[lite]**.
+
+All three follow the rule **Respecting console brands** ([LOOK-AND-KIT.md](LOOK-AND-KIT.md)): we take only the palette, the layout and the feel, give every look a Neo name, and use no logos, fonts, sounds or protected names of the console makers. The console names appear only in the "Inspired by" credits. **No PlayStation look is made** (Vojin, 29 November 2026): the brand is alive and its owner protects it closely.
+
+The same consoles also get a **skin for the Arcade Hall**, chosen apart from the theme of the system, and the whole system learns to know console games ([GAMES.md](GAMES.md), *Console skins for the Arcade Hall* and *Consoles in the whole system*).
+
+**A small preview** of the three looks and the Hall skins: [console-looks.svg](img/console-looks.svg). The demo tabs and the video come later, at a milestone.
+
+### Lilac Pad (after the Super Nintendo)
+
+A soft, friendly desk in the colours of the 16-bit Nintendo console and its pad.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| L1 | **Lilac and light grey** | Light grey windows, soft lilac title bars and selection, dark grey text; a dark variant with deep purple | Super Nintendo console and its US pad (Nintendo, 1991); Super Famicom (Nintendo, 1990) |
+| L2 | **Four round coloured buttons** | Dialog buttons are round: confirm green, cancel red, the other choices yellow and blue. Each always has its text, so colour is never the only sign, and the colour-blind palette swaps the hues | The four face buttons of the Super Famicom and European SNES pad (Nintendo, 1990 and 1992) |
+| L3 | **Shoulder keys switch tabs** | L and R on a gamepad (Ctrl+PageUp and Ctrl+PageDown on the keyboard) move between tabs, pages and screens in every Neo Kit program | The SNES pad's shoulder buttons (Nintendo, 1990) |
+| L4 | **A tilted floor backdrop** (optional) | The wallpaper can lie as a floor in perspective and turn slowly. Off with *Reduced motion* and off by default on a Raspberry Pi 5 | Mode 7 graphics (Super Famicom, 1990) |
+| L5 | **Soft 16-bit sounds** | Short sounds in the style of a 16-bit sampler, recorded for Neo; held back by the Calm level | 16-bit console sound (early 1990s) |
+
+### Turbo Black (after the Sega Master System and Mega Drive / Genesis; one theme, two modes)
+
+One theme file with two modes, picked in Settings › Look.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| T1 | **8-bit mode** | Black base, a red accent line under titles, a fine grid on the backdrop, a small bright palette, square pixel icons | Sega Master System (Sega, Mark III 1985, Master System 1986) |
+| T2 | **16-bit mode** | Black with a blue accent, a chrome-like gradient on title bars, a wide bold title font drawn for Neo | Sega Mega Drive (Sega, 1988) and Genesis (1989) |
+| T3 | **Sharp corners and speed** | No rounded corners anywhere; windows open with a quick slide (a plain fade with *Reduced motion*) | Sega 16-bit game menus (around 1990) |
+| T4 | **Three and six buttons** | The gamepad map of the theme knows three-button and six-button pads: A to choose, B to go back, C for the menu (X, Y and Z for tabs and search) | Mega Drive pads (Sega, 1988; six-button pad 1993) |
+
+### Night Cat (after the Atari Jaguar)
+
+A dark, heavy desk with the rough charm of early 3D.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| J1 | **Black and red-orange** | Deep black, red-orange accents, white text; a purple and orange variant | Atari Jaguar console and its packaging (Atari Corp., 1993; colours to be checked) |
+| J2 | **Heavy bevels and soft shading** | Thick bevels, chunky edges, large soft shadows and smooth colour gradients on large surfaces, drawn by the compositor | Jaguar 3D graphics with Gouraud shading (Atari Corp., 1993) |
+| J3 | **Keypad overlay** | A small 12-key panel (0 to 9, * and #) shows the shortcuts of the program in front, like the paper overlays slid into the Jaguar pad's keypad. Every program can bring its own overlay; it works with the number keys of the keyboard and of a pad | The Jaguar controller with keypad overlays (Atari Corp., 1993) |
+| J4 | **The light show plays along** | When Gramophone plays music in this theme, its Concert mode uses the light-show style by default ([MUSIC.md](MUSIC.md), M7) | Virtual Light Machine (Jeff Minter, Atari Jaguar CD, 1995) |
+
+### What these three looks do not change
+
+The same rules as for the other themes: programs work the same, accessibility settings (scale, contrast, reduced motion and transparency, screen reader) win over any theme, every palette passes the contrast check in the theme file, and Linux box programs get matching GTK and Qt colours from the same file. No console logo, font, startup sound or jingle is used; every picture and sound is drawn or recorded for Neo.
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.
@@ -289,6 +340,8 @@ The same rules as for the other themes: programs work the same, accessibility se
 **Planned for the six more looks:** the same demo gains six tabs (Ambient, Workbench with AROS, AmigaOS 4, Gold Cabinet with gamepad keys, GEOS, Spectrum with the 128 menu, BRIGHT and the `CLASH` egg), and a video shows them one after another; both are made with step 309, at a milestone.
 
 **Planned for the nine more looks:** nine more tabs in the same demo (Grey Office, Glass, Retro Window, Clear Grey, Soft Dock with the layout chooser, Frost, GEM Look with drop-on-touch menus, MiNT Look, Press Desk) and a video; both made with step 324, at a milestone.
+
+**Planned for the three console looks:** three more tabs in the same demo (Lilac Pad with the tilted floor, Turbo Black with the 8-bit and 16-bit switch, Night Cat with the keypad overlay) and a Hall page with the skin switcher; one video for both. Made with step 381, at a milestone. Now only the small preview [console-looks.svg](img/console-looks.svg).
 
 Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): the demo page is drawn in the ICE Look, and has a switch between ICE 4, ICE 8 and ICE High Colour. Made when step 267 is coded.
 
@@ -313,11 +366,19 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 322 | GEM Look: grey and green desks, GEM windows and gadgets, menus that drop on touch, the Neo GEM font, TOS 2 touches |
 | 323 | MiNT Look: 3D objects and colour icons, the iconify gadget, title-bar styles and the window list |
 | 324 | Press Desk: the pasteboard, docked tool panels with mm, pt and cicero, rulers and guides in Pero and PhotoCraft; then all nine looks in the theme picker, help pages, nine tabs in the themes demo and the video at the next milestone |
+| 376 | Lilac Pad: the lilac palette with dark and colour-blind variants, round four-colour buttons with labels, L and R tab switching in Neo Kit, the optional tilted floor backdrop with the *Reduced motion* check, the sounds |
+| 377 | Turbo Black: two modes in one theme file (8-bit and 16-bit), the grid backdrop and chrome title bars, the Neo wide title font, the three and six button pad maps |
+| 378 | Night Cat: the palette with its purple variant, heavy bevels and gradients in the compositor, the keypad overlay panel (each program's overlay is a small file in its bundle), the light show as Concert mode default |
+| 379 | Arcade Hall skins: the skin file (apart from the theme file), the skin picker in Arcade, *Follow the shelf*, seven skins: Platinum, Gold Cabinet, Silver Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat ([GAMES.md](GAMES.md)) |
+| 380 | Consoles in the whole system: console games known by their content (datatypes and the offline libretro database), the engine per console, controller profiles per console, the BIOS and firmware check, *Play in Arcade* from Cabinet, the *Consoles* shelf |
+| 381 | The three looks in the theme picker, the brand check in the theme and skin tools, help pages, the demo tabs and the video at the next milestone |
 
 About **2.5 person-months**: ICE Look 0.5 and SymbOS Look 0.5 on top of the theme file (the fonts are the largest part), and 1.5 for step 269.
 
 The six more looks, steps 304 to 309: about **5 person-months** (Ambient and AmigaOS 4 1.5, because of the compositor effects and icons; Workbench 0.5; Gold Cabinet 1, mostly gamepad navigation; GEOS 0.5; Spectrum 1; picker, help and demo 0.5). They need steps 222 to 224 (Neo Kit and the theme file). No new programs.
 
 The nine more looks, steps 316 to 324: about **6 person-months** (Grey Office 0.5; Glass 1, because of blur and live previews; Retro Window 0.5; Clear Grey 0.5; Soft Dock 0.75 with the layout chooser; Frost 1, because of blur and animations; GEM Look 0.5; MiNT Look 0.5; Press Desk with picker, help and demo 0.75). They need steps 222 to 224 (Neo Kit and the theme file) and the compositor effects of step 304. No new programs.
+
+The three console looks, Hall skins and console support, steps 376 to 381: about **6 person-months** (Lilac Pad 0.5; Turbo Black 0.75, two modes; Night Cat 0.75 with the keypad overlay; Hall skins 1.5; consoles in the whole system 2; picker, brand check, help and demo 0.5). They need steps 222 to 224 (Neo Kit and the theme file), the gamepad navigation of step 306 and the Arcade Hall, steps 292 to 297. No new programs.
 
 See also [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [NEO-BASIC.md](NEO-BASIC.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).

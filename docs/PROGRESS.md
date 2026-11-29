@@ -1841,6 +1841,26 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
+28. Console looks, Arcade Hall skins and consoles in the whole system
+   (planned 29 November 2026), steps 376 to 381, no new programs: 376
+   Lilac Pad (after the Super Nintendo: lilac palette, round four-colour
+   buttons, L and R tabs, optional Mode 7 style floor); 377 Turbo Black
+   (Sega Master System and Mega Drive / Genesis: one theme, 8-bit and
+   16-bit modes, three and six button pads); 378 Night Cat (Atari
+   Jaguar: heavy bevels, keypad overlay, light show in Concert mode);
+   379 Arcade Hall skins apart from the system theme (Platinum, Gold
+   Cabinet, Silver Remote for CDTV, Blue Disc for CD32, Lilac Pad, Turbo
+   Black, Night Cat; *Follow the shelf*); 380 consoles in the whole
+   system (known by content, *Play in Arcade* from Cabinet, free engine
+   per console, BIOS check, pad layouts); 381 theme picker, brand check,
+   help, demo tabs and video at a milestone. Rule *Respecting console
+   brands* in [LOOK-AND-KIT.md](LOOK-AND-KIT.md); no PlayStation look.
+   Inspired by: Super Famicom (Nintendo, 1990), Sega Master System
+   (1985/1986), Mega Drive (Sega, 1988), Atari Jaguar (Atari Corp.,
+   1993), Neo Geo MVS (SNK, 1990), Amiga CDTV (Commodore, 1991), Amiga
+   CD32 (Commodore, 1993), EmulationStation (2012), datatypes (AmigaOS
+   3.0, 1992). About 6 person-months. See [THEMES.md](THEMES.md) and
+   [GAMES.md](GAMES.md).
 
 ## Reset keys and console print lock
 

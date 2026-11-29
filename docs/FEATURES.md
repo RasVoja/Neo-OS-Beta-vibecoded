@@ -220,6 +220,14 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Press Desk [lite]:** a clean white page on a grey pasteboard, rulers, precise tool panels for DTP work. Inspired by: Calamus (Ditek and DMC, Atari ST, 1987).
 - The Windows looks have Neo's own names, because Windows, Luna and Aero are Microsoft's names. Coding steps 316 to 324, about 6 person-months. No new programs: each look is one theme file.
 
+**Three console looks, Arcade Hall skins and consoles in the whole system** (added 29 November 2026; details and credits in [THEMES.md](THEMES.md), [GAMES.md](GAMES.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **Lilac Pad [lite]:** soft lilac and light grey, round buttons in the four pad colours (always with text), L and R switch tabs, an optional tilted floor backdrop. Inspired by: Super Famicom and Super Nintendo (Nintendo, 1990 and 1991), Mode 7 (1990).
+- **Turbo Black [lite]:** black with sharp corners, one theme with an 8-bit mode (red accent, grid) and a 16-bit mode (blue accent, chrome title bars), three and six button pads. Inspired by: Sega Master System (Sega, 1985/1986), Mega Drive / Genesis (Sega, 1988/1989).
+- **Night Cat [lite]:** black and red-orange with a purple variant, heavy bevels, a keypad overlay that shows the shortcuts of the program in front. Inspired by: Atari Jaguar and its keypad overlays (Atari Corp., 1993), Virtual Light Machine (Jeff Minter, 1995).
+- **Arcade Hall skins [lite]:** the Hall's look is chosen apart from the system's theme: Platinum, Gold Cabinet (Neo Geo), Silver Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat; optionally it follows the shelf you open. Inspired by: EmulationStation system themes (2012), Neo Geo MVS (SNK, 1990), Amiga CDTV (1991) and CD32 (1993).
+- **Consoles in the whole system [lite]:** console games known by their content, *Play in Arcade* from Cabinet, the right free engine per console, the user's own BIOS checked, pads in the console's own layout. Inspired by: datatypes (AmigaOS 3.0, 1992), the libretro database (2010 on).
+- **Respecting console brands:** only palette, layout and feel; Neo names; no logos, fonts, sounds or protected names; no PlayStation look. Coding steps 376 to 381, about 6 person-months. No new programs.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
@@ -281,7 +289,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Styles: Retro, Future Shock and the Crystal theme | Retro first; Future Shock and Crystal as the desktop allows. Crystal's host is the Snake ([RESIDENTS.md](RESIDENTS.md)) |
 | Easy/Pro switch, Kids' room, large profile, accessibility | Lite, with the kids' version ([KIDS.md](KIDS.md)) |
 | Sound themes (Neo basic, Crystal, Wood, Chip) | Lite, software mixer |
-| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk | Lite, one theme file each ([THEMES.md](THEMES.md)) |
+| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk, Lilac Pad, Turbo Black, Night Cat | Lite, one theme file each ([THEMES.md](THEMES.md)) |
 | Pro tools: Chronos, Renewal, Lock, Keeper, Find, Treasury | Lite (section 3 above) |
 | Graphics, AI and physics that the Pro text gave to dedicated chips | The computer's own graphics card (Mesa, Vulkan) or software rendering, local models on the processor, software physics, emulators |
 | Help and user guide | In the system, HTML and PDF ([HELP.md](HELP.md)) |

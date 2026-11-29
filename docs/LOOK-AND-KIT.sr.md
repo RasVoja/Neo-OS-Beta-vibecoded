@@ -82,4 +82,29 @@ Devet novih tema nad istim fajlom teme (K7), Neo Kit klasama (K1) i Neo ikonama 
 
 Šta Neo Kit dobija za njih: zamućenje iza panela i žive preglede prozora u kompozitoru (K19, K23), Traku koja može da se podeli, pretvori u dok ili pomeri (K21, K22, K23), slova za pristup i redosled Tab u svakom dijalogu (K18), dugme iconify (K25) i precizna polja za brojeve sa štamparskim jedinicama (K26). **Koraci 316 do 324**, oko **6 čovek-meseci** ([THEMES.sr.md](THEMES.sr.md)).
 
+## Tri konzolna izgleda (dodato 29. novembra 2026)
+
+Još tri teme nad istim fajlom teme (K7); detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[lite]** i prati *Poštovanje konzolnih brendova* ispod.
+
+| # | Tema | Šta donosi Neo Kit-u | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- |
+| K27 | **Lila kontroler** | Lila i svetlosiva, okrugla dugmad u četiri boje koja uvek nose tekst, L i R menjaju kartice, izborna pozadina nagnutog poda | Super Famicom i Super Nintendo (Nintendo, 1990. i 1991) |
+| K28 | **Turbo crna** | Crno sa oštrim uglovima, dva režima u jednom fajlu: 8 bita (crveni akcenat, mreža) i 16 bita (plavi akcenat, hromirane naslovne trake), mape kontrolera sa tri i šest dugmadi | Sega Master System (Sega, 1985/1986); Mega Drive / Genesis (Sega, 1988/1989) |
+| K29 | **Noćna mačka** | Crno i crveno-narandžasto sa ljubičastom varijantom, teške ivice i meko senčenje, maska tastature sa prečicama programa u prvom planu | Atari Jaguar (Atari Corp., 1993) |
+
+Šta Neo Kit dobija za njih: menjanje kartica ramenim tasterima u svakom programu (K27), režime teme unutar jednog fajla teme (K28) i panel maske tastature koji svaki program može da popuni (K29). **Koraci 376 do 378 i 381** ([THEMES.sr.md](THEMES.sr.md)); skinovi Arkadne sale su koraci 379 i 380 ([GAMES.sr.md](GAMES.sr.md)).
+
+## Poštovanje konzolnih brendova (dodato 29. novembra 2026)
+
+Pravilo koje je postavio Vojin, 29. novembra 2026. Važi za svaku temu sistema, svaki skin Arkadne sale, skinove režima Disk u Gramofonu, i za demoe i videe koji ih pokazuju.
+
+1. **Uzimamo samo paletu, raspored i osećaj.** Nikad sam crtež.
+2. **Svaki izgled i skin ima Neo ime** (Zlatni ormarić, Lila kontroler, Turbo crna, Noćna mačka, Srebrni daljinski, Plavi disk). Ime konzole ili proizvođača stoji samo u zaslugama „Inspirisano”, kao običan podatak odakle je ideja.
+3. **Bez logotipa, natpisa brenda, maskota i likova iz igara; bez originalnih fontova, zvukova pokretanja, džinglova, animacija pokretanja i omota.** Svaka slika, font i zvuk su nacrtani ili snimljeni za Neo.
+4. **Bez zaštićenih imena u proizvodu.** Fajlovi tema i skinova, meniji i Podešavanja pokazuju samo Neo ime; zasluga je u panelu sa informacijama.
+5. **Ne isporučuju se ROM-ovi, BIOS ni firmver.** Uz Neo dolazi samo ono što vlasnici dozvoljavaju da se slobodno deli (slobodni ROM-ovi na mamedev.org, Spectrum ROM-ovi koje Amstrad dozvoljava).
+6. **Živi, zaštitnički brendovi se ne diraju.** PlayStation izgled ni skin se ne prave (Vojin, 29. novembar 2026): brend je živ, a vlasnik ga strogo štiti. Isto važi za konzole koje se danas prodaju, osim ako vlasnik dozvoli.
+7. **Ako vlasnik brenda zatraži, izgled se menja ili uklanja**, bez rasprave.
+8. **Provera u alatima.** Alati za teme i skinove upozoravaju kad fajl koristi ime sa liste zaštićenih imena, a birač tema pokazuje zaslugu pored svakog izgleda (korak 381).
+
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).
