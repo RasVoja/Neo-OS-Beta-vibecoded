@@ -39,6 +39,8 @@ pub struct Acpi {
     pm1: (u16, u16),
     s5: Option<(u8, u8)>,
     smi: (u16, u8),
+    /// The FADT's reset register when it is an I/O port, and its value.
+    reset: Option<(u16, u8)>,
 }
 
 impl Acpi {
@@ -130,6 +132,7 @@ pub fn init(rsdp: u64) -> Result<Acpi, &'static str> {
         pm1: (0, 0),
         s5: None,
         smi: (0, 0),
+        reset: None,
     };
     for o in (36..root.len()).step_by(step) {
         if o + step > root.len() {
@@ -197,6 +200,14 @@ fn fadt(t: &[u8], a: &mut Acpi) {
     }
     a.smi = (u32_at(t, 48) as u16, t[52]);
     a.pm1 = (u32_at(t, 64) as u16, u32_at(t, 68) as u16);
+    // RESET_REG_SUP (flags bit 10), RESET_REG (a generic address at 116,
+    // address space 1 = I/O) and RESET_VALUE (128): ACPI 2.0 and later.
+    if t.len() >= 129 && u32_at(t, 112) & (1 << 10) != 0 && t[116] == 1 {
+        let port = u64_at(t, 120);
+        if port != 0 && port <= 0xFFFF {
+            a.reset = Some((port as u16, t[128]));
+        }
+    }
     let dsdt = if t.len() >= 148 && u64_at(t, 140) != 0 { u64_at(t, 140) } else { u32_at(t, 40) as u64 };
     a.s5 = table(dsdt).and_then(s5);
 }
@@ -233,6 +244,13 @@ fn s5(dsdt: &[u8]) -> Option<(u8, u8)> {
     let typ_a = value()?;
     let typ_b = value().unwrap_or(0);
     Some((typ_a, typ_b))
+}
+
+/// The ACPI reset register (an I/O port) and the value to write, if the
+/// firmware gave one (step 138).
+#[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+pub fn reset_register() -> Option<(u16, u8)> {
+    get().and_then(|a| a.reset)
 }
 
 /// Switches the machine off (sleep state S5). Returns only if it did not.

@@ -353,6 +353,12 @@ pub fn exit_qemu(success: bool) {
 pub fn reset(hard: bool) -> ! {
     unsafe {
         asm!("cli", options(nomem, nostack));
+        // The firmware's own way first (step 138): the FADT's reset
+        // register, when it is an I/O port.
+        if let Some((port, value)) = crate::acpi::reset_register() {
+            outb(port, value);
+            delay_us(50_000);
+        }
         let kbc = || {
             for _ in 0..100_000 {
                 if inb(0x64) & 2 == 0 {

@@ -2096,3 +2096,27 @@ The owner tested the ISO of step 137 on the Threadripper (29 November
 - `MEM` shows the total in GB and the percent in use.
 - Test: `scripts/test-boot-x86_64.sh` types `ver all:`, `ver neo dos`,
   `ver Terminal:`, `set env a b`, `bootlog`, `bootlog 1`.
+
+## Step 138: Restart, and Ctrl+Amiga+Amiga
+
+The owner asked (29 November 2026) for a Restart button on the desk and
+for the Amiga's own reset keys. (Planned as 137 in the thread; 137 was
+already `VER`, so the new steps are 138 to 147.)
+
+- The Neo menu on the Bar has *Ponovo pokreni · Restart* above *Laku noć
+  · Shut down*: Dijana says "See you in a moment!", Neo DOS ends as with
+  `ENDCLI`, and then the PC starts again instead of switching off
+  (`shut_down` call 43 with 1, `neo_rt::restart`).
+- Ctrl + left Neo + right Neo (the keys with the logo, as Ctrl+Amiga+Amiga
+  on the Amiga) restarts at once, on a USB keyboard and now also on a
+  virtio keyboard; Ctrl+Alt+Del, Ctrl+Neo+Esc and Shift+Shift+Esc stay.
+- Every restart first writes the FADT's ACPI reset register (when it is
+  an I/O port, as on most PCs and the Threadripper's WRX80 board); the
+  boot log says "ACPI reset register: port 0xcf9, value 0x6". Then the
+  keyboard controller and the chipset, then a triple fault.
+- ARM: the restart switches off for now (PSCI reset comes with the ARM
+  tester, see the ARM note).
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Restart in the Special
+  menu (Macintosh, 1984).
+- Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
+  stops with 0 on the reset), and sends Ctrl+Neo+Neo to a USB keyboard.

@@ -302,6 +302,16 @@ fn run_shell() {
             if let Some(id) = terminal {
                 kprintln!("Terminal showed {} bytes.", process::wait(id));
             }
+            // The Neo menu's Restart (step 138): the PC starts again.
+            #[cfg(target_arch = "x86_64")]
+            if input::RESTART.load(core::sync::atomic::Ordering::Relaxed) {
+                kprintln!("Restarting.");
+                arch::reset(false);
+            }
+            #[cfg(not(target_arch = "x86_64"))]
+            if input::RESTART.load(core::sync::atomic::Ordering::Relaxed) {
+                kprintln!("Restart is not there yet on ARM: switching off instead.");
+            }
             arch::exit_qemu(code == 0);
             // Not in QEMU's test setup: switch a real PC off.
             #[cfg(target_arch = "x86_64")]
