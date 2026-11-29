@@ -806,6 +806,48 @@ shipped 2020).</li>
 <li>Coding steps 304 to 309, about 5 person-months. No new programs:
 each look is one theme file.</li>
 </ul>
+<p><strong>Nine more looks: Windows, Linux and Atari TOS</strong> (added
+29 November 2026; details and credits in <a
+href="THEMES.html">THEMES.md</a> and <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
+<ul>
+<li><strong>Grey Office [lite]:</strong> grey 3D bevels, blue title
+bars, compact windows, a classic one-column menu, no gloss, for people
+coming from NT and 2000. Inspired by: Windows NT 4.0 (Microsoft, 1996),
+Windows 2000 (Microsoft, 2000).</li>
+<li><strong>Glass [lite]:</strong> optional frosted glass title bars,
+rounded corners, depth, live window previews on the Bar; visual elements
+only, not the whole Aero stack. Inspired by: Windows Vista Aero
+(Microsoft, 2007), Windows 7 (Microsoft, 2009).</li>
+<li><strong>Retro Window [lite, lower priority]:</strong> 16 VGA
+colours, flat grey, program groups, a 95/ME variant. Inspired by:
+Windows 3.1 (Microsoft, 1992), Windows 95 (Microsoft, 1995), Windows ME
+(Microsoft, 2000).</li>
+<li><strong>Clear Grey [lite]:</strong> compact grey with a green-grey
+selection, two panels, three menus, Linux programs fit in best. Inspired
+by: GNOME 2 (2002), Clearlooks (2005), MATE Desktop (from 2011).</li>
+<li><strong>Soft Dock [lite]:</strong> modern and gentle, rounded
+corners, a dock at the bottom, a layout chooser for the Bar. Inspired
+by: Zorin OS (Zorin Group, from 2009), Ubuntu with Ubuntu Dock
+(Canonical, 2017).</li>
+<li><strong>Frost [lite]:</strong> animated and glassy, blurred panels,
+a full-screen launcher, two dock modes. Inspired by: Deepin Desktop
+Environment (Deepin, 2015 look; to be checked).</li>
+<li><strong>GEM Look [lite]:</strong> grey or green desk, black and
+white GEM windows, square edges, menus that drop when touched. Inspired
+by: Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research,
+1985 to 1993).</li>
+<li><strong>MiNT Look [lite]:</strong> a more modern TOS with 3D
+objects, colour icons and iconify. Inspired by: FreeMiNT with N.AES and
+XaAES (1998 on; to be checked), AES 4.1 (Atari Falcon, 1992 to
+1993).</li>
+<li><strong>Press Desk [lite]:</strong> a clean white page on a grey
+pasteboard, rulers, precise tool panels for DTP work. Inspired by:
+Calamus (Ditek and DMC, Atari ST, 1987).</li>
+<li>The Windows looks have Neo's own names, because Windows, Luna and
+Aero are Microsoft's names. Coding steps 316 to 324, about 6
+person-months. No new programs: each look is one theme file.</li>
+</ul>
 <p><strong>Video, the trade of our day</strong> (added 29 November 2026;
 details in <a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>)</p>
 <ul>
@@ -955,6 +997,52 @@ version kept for rollback. Inspired by: Grunch (MorphOS, around
 <li>Coding steps 292 to 297, about 8 person-months. No new
 programs.</li>
 </ul>
+<p><strong>Graphics, older PCs and file systems</strong> (added 29
+November 2026; details in <a href="GRAPHICS.html">GRAPHICS.md</a>, <a
+href="FILESYSTEM.html">FILESYSTEM.md</a>, <a
+href="INSTALLER.html">INSTALLER.md</a>)</p>
+<ul>
+<li><strong>Neo RTG [lite]:</strong> one graphics layer over every card:
+a capability record per card and monitor (Vulkan features, EDID, GOP
+modes), one API (Vulkan 1.4, OpenGL through Zink, Direct3D through DXVK
+in the Linux box), a light native display driver starting with the Intel
+Xe display of the Arc B580. Fallback resolutions 800 x 600, 1024 x 768
+and 1920 x 1080; native resolution at the highest shared refresh
+(Productivity); the Efficient, Pro and HDR profiles grey out what the
+card or monitor cannot do, with the reason; colour depth 8/16/24/30 bits
+like Amiga bitplanes. <em>Scales to GPU abilities, gives always best
+brighter sharpest display.</em> Inspired by: CyberGraphX (AmigaOS,
+1995), Picasso96 (AmigaOS, 1996), the ECS Productivity mode (Amiga,
+1990) and the AGA chipset with DblPAL (Amiga, 1992), BeOS graphics
+add-ons (BeOS, 1995 on).</li>
+<li><strong>Neo for Retro PC [lite]:</strong> processor profiles for
+early x86_64 (Athlon 64, Opteron, Pentium 4 with EM64T), Core 2 and
+older ARM boards (Raspberry Pi 3 and 4, Allwinner H5 and H6, Rockchip
+RK3399, untested); minimum x86_64 or ARMv8-A, graphics OpenGL 2.1 or
+software drawing; an OpenGL 2.1 path for Intel GMA, Radeon X1000 and
+GeForce 6/7. Cyrix 6x86MX/MII, Pentium III and 32-bit Pentium 4 cannot
+run the 64-bit kernel; a <em>Neo Retro i686</em> edition is only an
+idea. Inspired by: Amithlon (AmigaOS on x86 PCs, 2002).</li>
+<li><strong>The native Neo file system [lite]:</strong> no swap
+(compressed memory and an early warning instead), copy-on-write with
+extents so there is little fragmentation, a journal and checksums by
+itself, a B+ tree index for fast search, a <strong>dynamic disk
+cache</strong> that reads the disk's own cache and speed and helps a
+slower disk from RAM, a protected read-only system volume (A and B)
+until the system goes to ROM, and the user volume (<code>ENV:</code>,
+documents) ranked above every system component on update. Inspired by:
+BeOS BFS (BeOS, 1997), ZFS (Solaris, 2005), Plan 9 (Bell Labs,
+1992).</li>
+<li><strong>Every disk you have [lite]:</strong> read and write FAT32,
+exFAT, ext3/4, NTFS; btrfs, ISO 9660 and UDF read; Amiga OFS/FFS and SFS
+read and write, PFS3 read. A new file system is one module (a handler),
+no kernel rebuild. The installer needs one free partition or a smart
+resize at the end of the disk; the Neo partition gets no drive letter in
+Windows and is not mounted by Linux. Inspired by: AmigaOS FileSystem
+handlers (AmigaOS, 1985).</li>
+<li>Coding steps 333 to 344, about 58 person-months (graphics 20, Retro
+PC 4, file systems 34).</li>
+</ul>
 <p><strong>Inspiration lists</strong></p>
 <ul>
 <li>AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell
@@ -1025,7 +1113,9 @@ href="RESIDENTS.html">RESIDENTS.md</a>)</td>
 </tr>
 <tr class="odd">
 <td>Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS,
-Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum</td>
+Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey
+Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT,
+Press Desk</td>
 <td>Lite, one theme file each (<a href="THEMES.html">THEMES.md</a>)</td>
 </tr>
 <tr class="even">
@@ -1265,8 +1355,9 @@ href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> · <a
 href="INSTALLER.html">INSTALLER.md</a> · <a
 href="ADVANCED.html">ADVANCED.md</a> · <a href="NEO-DOS.html">NEO-DOS.md</a>
 · <a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a> · <a
-href="NEO-BASIC.html">NEO-BASIC.md</a> · <a
-href="THEMES.html">THEMES.md</a></p>
+href="NEO-BASIC.html">NEO-BASIC.md</a> · <a href="THEMES.html">THEMES.md</a>
+· <a href="GRAPHICS.html">GRAPHICS.md</a> · <a
+href="FILESYSTEM.html">FILESYSTEM.md</a></p>
 <h2 id="concept-hardware-separate-not-needed">Concept hardware
 (separate, not needed)</h2>
 <blockquote>
