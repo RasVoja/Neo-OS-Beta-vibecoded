@@ -159,6 +159,24 @@ Napredan Spectrum sto: crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, o
 
 Ista pravila kao za ICE Look: programi rade isto, podešavanja pristupačnosti (razmera, kontrast, smanjeno kretanje i providnost, čitač ekrana) imaju prednost nad svakom temom, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla. Svih šest može da se kombinuje sa bilo kojom zvučnom temom.
 
+## Pokazivač (dodato 29. novembra 2026)
+
+Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka pravila važe u svakoj temi:
+
+| | Šta |
+| --- | --- |
+| **Podrazumevano** | Bela strelica sa **crnom ivicom**, vidljiva na svetloj, tamnoj i šarenoj pozadini podjednako |
+| **Varijanta za pristupačnost** | Crna strelica sa **belom ivicom**; i u visokom kontrastu i velikom profilu |
+| **Veličina** | **1x, 2x i 3x** u Podešavanja › Pokazivač i sa Neo+Shift+P; crta se iz vektora, pa je oštar u svakoj veličini, i na HiDPI ekranima; veliki profil počinje od 2x |
+| **Nađi ga** | Izborno *protresi da nađeš*: brzo protresanje na trenutak uveća pokazivač |
+| **Po temi** | Workbench i AROS (crveno-bela strelica u Amiga stilu, Neo-ov sopstveni crtež), ICE (QL pokazivač), Spectrum (blok kursor sa BRIGHT), GEOS (1-bitna strelica), Prvi Sto (klasična crna strelica), Zlatni ormarić (zlatna strelica); svaki pokazivač teme zadržava ivicu koja se ističe na pozadini |
+| **Zauzet i drugi oblici** | Čekaj, tekst, pomeri, promeni veličinu, veza i zabranjeno u svakoj temi; pokazivač zauzetosti pokazuje Dijaninu lopticu samo u Neo izgledima |
+| **Uređivač pokazivača** | Mali uređivač u Podešavanjima: nacrtaj svoj pokazivač u nekoliko boja i sačuvaj ga u svoj fajl teme |
+
+Podešavanja pristupačnosti imaju prednost nad svakom temom: ako je korisnik izabrao veliki ili obrnuti pokazivač, tema ne može da ga smanji ni da mu skine ivicu.
+
+Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Commodore, 1985; hardverski sprajt širok 16 piksela u tri boje plus providna; ime „PointerX” iz zahteva je za proveru), veličina kursora u Mac OS X (Universal Access, Mac OS X 10.4, 2005) i protresi da nađeš (OS X 10.11 El Capitan, 2015). Koraci kodiranja 370 i 371, oko 2 čovek-meseca ([FEATURES.sr.md](FEATURES.sr.md)).
+
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.

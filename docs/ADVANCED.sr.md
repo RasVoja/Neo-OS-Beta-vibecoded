@@ -79,12 +79,12 @@ Pitanje iza ovog odeljka: *ako je sistem stabilan, zaštićen i programi ne mogu
 **Tri sloja, a samo dva su tvoja:**
 
 1. **Sistem** (`SYS:`) je jedna potpisana slika samo za čitanje. Obnova je menja celu (A/B), pa ništa što program uradi ne može da je ošteti, i nikad joj ne treba rezervna kopija: sveža kopija je uvek jedno preuzimanje daleko.
-2. **Tvoji dokumenti** (`HOME:`) čuvaju Čuvar i Hronos, kao i danas.
+2. **Tvoji dokumenti** (`HOME:`) čuvaju DeLorean i Hronos, kao i danas.
 3. **Tvoja podešavanja** su `ENV:`. Svaki program, i sistemska Podešavanja, upisuju podešavanja **samo** tamo, nikad u `SYS:`. Keš i sličice idu u `T:` i nikad se ne bekapuju, jer uvek mogu ponovo da se naprave.
 
 | # | Mogućnost u NBPOS-u | Šta radi | Inspirisano (platforma, godina) | Viđeno i u |
 | --- | --- | --- | --- | --- |
-| X17 | **ENV: sa verzijama i rezervnom kopijom** | `ENV:` je živa kopija u memoriji, `ENVARC:` sačuvana kopija na disku, po Amiginom: *Koristi* menja samo `ENV:` (nestaje pri ponovnom pokretanju), *Sačuvaj* upisuje oba. Novo u NBPOS-u: svaki program dobija **svoj izolovani folder** (`ENV:Pero/`, `ENV:Pismo/`), a Brava pušta program da vidi samo svoj; svako *Sačuvaj* čuva **verziju**, **poslednjih 10** po programu, pa Podešavanja › *Istorija* pokazuju *Pero, juče 18:40, promenjen font* i vraćaju jednim klikom; Neo DOS `ENV HISTORY Pero` i `ENV RESTORE Pero 3` rade isto. **Obnova nikad ne dira `ENVARC:`**, pa novi sistem kreće sa svim tvojim podešavanjima; podešavanje koje nova verzija više ne razume sklanja se u stranu, ne briše. **Čuvar prvo bekapuje `ENVARC:`**, malo i često, a izborni **Syncthing** folder ga nosi na tvoje ostale NBPOS računare (po programu, po tvom izboru, šifrovano, bez naloga u oblaku). *Izvezi moja podešavanja* pravi jedan fajl koji možeš poneti na štapiću | AmigaOS `ENV:` i `ENVARC:` sa *Use* i *Save* (AmigaOS 2.0, 1990; `ENV:` već u AmigaOS 1.3, detalj treba proveriti); NixOS generacije u koje možeš da se vratiš pri pokretanju (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue sa OSTree (2018), macOS Time Machine za podešavanja, Windows roaming profili |
+| X17 | **ENV: sa verzijama i rezervnom kopijom** | `ENV:` je živa kopija u memoriji, `ENVARC:` sačuvana kopija na disku, po Amiginom: *Koristi* menja samo `ENV:` (nestaje pri ponovnom pokretanju), *Sačuvaj* upisuje oba. Novo u NBPOS-u: svaki program dobija **svoj izolovani folder** (`ENV:Pero/`, `ENV:Pismo/`), a Brava pušta program da vidi samo svoj; svako *Sačuvaj* čuva **verziju**, **poslednjih 10** po programu, pa Podešavanja › *Istorija* pokazuju *Pero, juče 18:40, promenjen font* i vraćaju jednim klikom; Neo DOS `ENV HISTORY Pero` i `ENV RESTORE Pero 3` rade isto. **Obnova nikad ne dira `ENVARC:`**, pa novi sistem kreće sa svim tvojim podešavanjima; podešavanje koje nova verzija više ne razume sklanja se u stranu, ne briše. **DeLorean prvo bekapuje `ENVARC:`**, malo i često, a izborni **Syncthing** folder ga nosi na tvoje ostale NBPOS računare (po programu, po tvom izboru, šifrovano, bez naloga u oblaku). *Izvezi moja podešavanja* pravi jedan fajl koji možeš poneti na štapiću | AmigaOS `ENV:` i `ENVARC:` sa *Use* i *Save* (AmigaOS 2.0, 1990; `ENV:` već u AmigaOS 1.3, detalj treba proveriti); NixOS generacije u koje možeš da se vratiš pri pokretanju (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue sa OSTree (2018), macOS Time Machine za podešavanja, Windows roaming profili |
 
 Šta se time menja u radu: program koji piše van svog `ENV:` foldera (ili u `SYS:`) Brava odbija uz jasnu poruku, a Riznica takve programe označava. Programi iz Linux kutije dobijaju isto kroz svoj folder `ENV:LinuxBox/<program>/` mapiran na njihov `~/.config`.
 
@@ -111,7 +111,7 @@ Posle koraka 276 ([NEO-DOS.sr.md](NEO-DOS.sr.md)):
 | Korak | Posao |
 | --- | --- |
 | 277 | `ENV:` i `ENVARC:` sa *Koristi* i *Sačuvaj*, jedan izolovani folder po programu pod Bravom, `~/.config` iz Linux kutije mapiran u `ENV:LinuxBox/` |
-| 278 | Deset verzija po programu, Podešavanja › *Istorija* i `ENV HISTORY`/`ENV RESTORE`, Čuvar prvo bekapuje `ENVARC:`, izborni Syncthing po programu, *Izvezi moja podešavanja*; Obnova ne dira `ENVARC:` |
+| 278 | Deset verzija po programu, Podešavanja › *Istorija* i `ENV HISTORY`/`ENV RESTORE`, DeLorean prvo bekapuje `ENVARC:`, izborni Syncthing po programu, *Izvezi moja podešavanja*; Obnova ne dira `ENVARC:` |
 
 Koraci 279 i 280 su prozor Obnove ([INSTALLER.sr.md](INSTALLER.sr.md)), pa onda:
 

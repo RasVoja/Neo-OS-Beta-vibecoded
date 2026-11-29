@@ -128,7 +128,7 @@ The specification is a working draft. Every figure in it is an engineering estim
 | --- | --- |
 | Apps and games | File manager, browser, office, Arcade (MAME, DOSBox, ScummVM, RetroArch), programs from the Treasury catalogue, Linux programs in the Linux box |
 | Neo Kit and Lux | One windowing toolkit, themes, Datatypes, a scripting port in every app |
-| System services | Exec-N (message ports), Dispatcher, Chronos (snapshots), Renewal (A/B updates), Lock (privacy), Keeper (backups), Find |
+| System services | Exec-N (message ports), Dispatcher, Chronos (snapshots), Renewal (A/B updates), Lock (privacy), DeLorean (backups), Find |
 | Drivers | Native drivers in Rust; Linux driver code only inside isolated components |
 | Fortress | seL4-class microkernel that hands out memory, CPU time and capabilities |
 | Boot and Safe | Boot loader (GRUB or UEFI today), signed A/B system image, keys |
@@ -159,7 +159,9 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Six more looks:** a MorphOS **Ambient** look, the classic Amiga **Workbench** (with an AROS variant), **AmigaOS 4** with Reaction gadgets, the black and gold **Gold Cabinet** after the Neo Geo, a light **GEOS** look for small computers, and an advanced **Spectrum** look with 15 colours, attribute cells, the 128 menu and a Spectrum Next mode. Each is one theme file, every one credited ([docs/THEMES.md](docs/THEMES.md), steps 304 to 309).
 
-**Your part of the computer, kept better:** the system is a signed read-only layer, so what is really yours is your documents and your settings. Every program now keeps its settings in its own `ENV:` folder with ten versions back, Keeper backs them up first and an update never touches them (after AmigaOS `ENV:`/`ENVARC:` and NixOS generations). Also new in the plan: `>NIL:`, `PIPE:`, `TCP:` and `SPEAK` in Neo DOS, Renewal with one *Update* button after MorphOS Grunch, AutoTune for your processor, screen savers from the Hidden Treasure, a news widget with an offline queue, ICE Look rules in the dark and high-contrast themes, and the Potjera combat racer ([docs/ADVANCED.md](docs/ADVANCED.md), [docs/NEO-DOS.md](docs/NEO-DOS.md), steps 274 to 285).
+**Your part of the computer, kept better:** the system is a signed read-only layer, so what is really yours is your documents and your settings. Every program now keeps its settings in its own `ENV:` folder with ten versions back, DeLorean backs them up first and an update never touches them (after AmigaOS `ENV:`/`ENVARC:` and NixOS generations). Also new in the plan: `>NIL:`, `PIPE:`, `TCP:` and `SPEAK` in Neo DOS, Renewal with one *Update* button after MorphOS Grunch, AutoTune for your processor, screen savers from the Hidden Treasure, a news widget with an offline queue, ICE Look rules in the dark and high-contrast themes, and the Potjera combat racer ([docs/ADVANCED.md](docs/ADVANCED.md), [docs/NEO-DOS.md](docs/NEO-DOS.md), steps 274 to 285).
+
+**DeLorean, easy keeping of your data, a trip through time:** backup and restore drawn as a time-travelling car. One file that any system can open holds your settings, documents and Desk, never the system; restoring shows the date and a preview of the past, asks twice and keeps a return ticket. Help grows too: one search for the whole OS, a first-start tutorial and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics; a pointer you always see, in three sizes; a quick language switch by the clock. Plan: steps 361 to 374 ([docs/BACKUP.md](docs/BACKUP.md), [docs/HELP.md](docs/HELP.md)).
 
 ## Plans and feature lists
 

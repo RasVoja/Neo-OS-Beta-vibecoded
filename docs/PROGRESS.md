@@ -1824,6 +1824,33 @@ where the boot stopped, so:
    Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
    CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
    [MUSIC.md](MUSIC.md), M7.
+27. DeLorean, help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
+   the Help program grows): 361 the `.delorean` file (tar and zstd,
+   manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
+   password); 362 making a backup (only what changed, verify, USB,
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   restore with the date, a preview of the past, two confirmations, a
+   return ticket, single files, settings upgraded by their `ENV:`
+   versions, the Installer question; 364 DeLorean Rescue (partition
+   image and GPT, only for emergencies); 365 the drawn car, its
+   animation, slogans, help, demo and video; 366 help and search for the
+   whole OS; 367 the interactive first-start tutorial; 368 *If you are
+   coming from…* pages (Windows, macOS, Linux, AmigaOS/MorphOS/AROS,
+   QL/Spectrum/Commodore, consoles, rare computers); 369 promo videos
+   inside help, help packs through Renewal, review at every release;
+   370 the pointer (white with a black edge, inverse for accessibility,
+   1x/2x/3x from vectors); 371 pointers per theme, shake to find, the
+   pointer editor; 372 quick language switch by the clock, EN or SR
+   Latin at first start, Cyrillic as a choice; 373 bilingual Neo DOS;
+   374 Serbian Cyrillic keyboard layout and font check (not a blocker
+   for 1.0; the live switch of every open window is the 1.5 target).
+   Inspired by: Amiga Backup Version 3, AMI-Back, Diavolo Backup and
+   BackUp by Onyxsoft (Amiga, 1990s to 2020s), Time Machine (macOS
+   10.5, 2007), AmigaGuide (1992), Apple Guide (System 7.5, 1994), the
+   Amiga pointer editor (Workbench 1.0, 1985). About 29 person-months.
+   See [BACKUP.md](BACKUP.md), [HELP.md](HELP.md),
+   [THEMES.md](THEMES.md), [FEATURES.md](FEATURES.md).
 
 ## Reset keys and console print lock
 

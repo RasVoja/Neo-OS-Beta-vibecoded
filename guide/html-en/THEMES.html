@@ -808,6 +808,68 @@ transparency, screen reader) win over any theme, every palette passes
 the contrast check in the theme file, and Linux box programs get
 matching GTK and Qt colours from the same file. All six can be mixed
 with any sound theme.</p>
+<h2 id="the-pointer-added-29-november-2026">The pointer (added 29
+November 2026)</h2>
+<p>The pointer is part of every theme file, so a look brings its own
+pointer, but some rules hold in every theme:</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Default</strong></td>
+<td>A white arrow with a <strong>black edge</strong>, visible on light,
+dark and busy backgrounds alike</td>
+</tr>
+<tr class="even">
+<td><strong>Accessibility variant</strong></td>
+<td>A black arrow with a <strong>white edge</strong>; also in high
+contrast and the large profile</td>
+</tr>
+<tr class="odd">
+<td><strong>Size</strong></td>
+<td><strong>1x, 2x and 3x</strong> in Settings › Pointer and with
+Neo+Shift+P; drawn from vectors, so it is sharp at every size, also on
+HiDPI screens; the large profile starts at 2x</td>
+</tr>
+<tr class="even">
+<td><strong>Find it</strong></td>
+<td>Optional <em>shake to find</em>: a quick shake makes the pointer big
+for a moment</td>
+</tr>
+<tr class="odd">
+<td><strong>Per theme</strong></td>
+<td>Workbench and AROS (the red-and-white Amiga-style arrow, Neo's own
+drawing), ICE (the QL pointer), Spectrum (a block cursor with BRIGHT),
+GEOS (a 1-bit arrow), First Desk (a classic black arrow), Gold Cabinet
+(a gold arrow); every themed pointer keeps an edge that contrasts with
+the background</td>
+</tr>
+<tr class="even">
+<td><strong>Busy and other shapes</strong></td>
+<td>Wait, text, move, resize, link and forbidden shapes in every theme;
+the busy pointer shows Dijana's ball only in the Neo looks</td>
+</tr>
+<tr class="odd">
+<td><strong>Pointer editor</strong></td>
+<td>A small editor in Settings: draw your own pointer in a few colours
+and save it into your theme file</td>
+</tr>
+</tbody>
+</table>
+<p>Accessibility settings win over any theme: if the user chose a large
+or inverted pointer, a theme cannot make it smaller or remove its
+edge.</p>
+<p>Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0,
+Commodore, 1985; a hardware sprite 16 pixels wide in three colours plus
+transparent; the name "PointerX" given in the request is to be checked),
+Mac OS X cursor size (Universal Access, Mac OS X 10.4, 2005) and shake
+to locate (OS X 10.11 El Capitan, 2015). Coding steps 370 and 371, about
+2 person-months (<a href="FEATURES.html">FEATURES.md</a>).</p>
 <h2 id="demo-and-video">Demo and video</h2>
 <p><strong>Demo now:</strong> <a
 href="../../docs/html/en/demo/neo-themes.html">neo-themes.html</a> shows both looks

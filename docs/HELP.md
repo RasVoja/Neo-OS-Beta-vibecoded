@@ -53,6 +53,54 @@ Every help page is written once, in Markdown, in English and in Serbian (`help/e
 
 "What this program is based on", with the same facts as About ([APP-NAMES.md](APP-NAMES.md)), then "How to start". Games begin with "How to play" ([GAMES.md](GAMES.md)).
 
+## Help and search for the whole system (added 29 November 2026)
+
+The owner's goal: help and search that are **more interactive, more attractive and more intuitive**, easy for beginners, and work at the level of the **whole OS**, not only inside the documentation.
+
+- **One search box for everything.** Neo+Space (the command palette) and the search field of the Help program look in one local index (Find): help pages, **menu items of the open program**, **Settings pages**, programs, Neo DOS commands, your files and the "If you are coming from…" pages. Results are grouped by kind: *Do it* (a setting or menu command, opened in place), *Learn it* (a help page), *Watch it* (a short video), *Open it* (a file or program).
+- **Ask in your own words, in your own system's words.** Typing *Control Panel*, *Start menu*, *Finder*, *Workbench*, *Prefs* or *LOAD ""* finds the Neo thing that does the same job, with a line that says so (*In NBPOS this is Settings*). Works offline; spelling mistakes and Latin, Cyrillic or English words are all understood.
+- **"Show me" from every result.** A result that is a place on screen can be pointed at: a frame pulses around the real control, one step at a time, and the user clicks it themselves. It never clicks for the user.
+- **Try it safely.** Tutorial steps that change something run in a small practice folder, so a beginner cannot spoil real documents while learning.
+- Inspired by: AmigaGuide hypertext help (Commodore, AmigaOS, 1992; year of the first release to be checked), Apple Guide with its coach marks that circle the real control (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), the Help menu search that finds menu items (Mac OS X 10.5 Leopard, 2007), the BeOS User's Guide in the browser (Be Inc., late 1990s; to be checked).
+
+## First-start tutorial
+
+- Runs by itself at the **first start**, after the Neo Starter Pack questions ([ADVANCED.md](ADVANCED.md), X11). Every screen can be skipped, and the whole tour can be stopped and resumed.
+- Always available again from **Help › First steps** and from **Settings › Help and tutorial**.
+- Short, interactive lessons with pictures of the real interface: move and close a window, the Bar and the Neo menu, find a file, save a document, change the language, make a first DeLorean backup ([BACKUP.md](BACKUP.md)), meet Dijana.
+- After the first lesson it asks one question, *Where are you coming from?*, and adds the matching page below to the tour.
+
+## If you are coming from…
+
+Pages that make the move easier: they show **what is the same, what is different and where things are now**, with a table of keys and a short video for each. They are written in English and Serbian and are part of help inside the system, the HTML guide and the PDF.
+
+| Coming from | What the page shows |
+| --- | --- |
+| **Windows** | Start menu → Neo menu and Neo+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → DeLorean |
+| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Neo+Space; Time Machine → DeLorean; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
+| **Linux** | The Linux box for your programs (Flatpak); the shell → Neo DOS or the Linux shell; where `~/.config` went (`ENV:`); packages → Treasury |
+| **AmigaOS, MorphOS, AROS** | Workbench → the Desk; CLI and Shell → Neo DOS with the same commands; assigns, `ENV:`/`ENVARC:`, screens and screen drag; the Workbench and Ambient looks ([AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [THEMES.md](THEMES.md)) |
+| **Sinclair QL, ZX Spectrum, Commodore 64 and 128** | Neo BASIC from SuperBASIC and NextBASIC, `LOAD`/`SAVE` habits, the ICE, Spectrum and GEOS looks, emulators in Arcade ([NEO-BASIC.md](NEO-BASIC.md), [THEMES.md](THEMES.md)) |
+| **Consoles** (Neo Geo, CD32, 3DO and others) | The Arcade Hall with gamepad first, couch mode, the CD player in Gramophone ([GAMES.md](GAMES.md), [MUSIC.md](MUSIC.md)) |
+| **Rare 8- to 32-bit computers** (Atari ST and 8-bit Atari, Acorn and RISC OS, MSX, Amstrad CPC, BeOS and others) | One page per family, written as the community asks for it: which look, which emulator, which habits carry over ([RISC-OS.md](RISC-OS.md), [BEOS-HAIKU.md](BEOS-HAIKU.md)) |
+
+**Videos come from the promo section.** Each page shows the matching short video from [VIDEOS.md](VIDEOS.md) (for example *What the system owes the classics*, *From MorphOS*, *Neo DOS 0.4*); new feature videos are linked as they are made. Inside the system they play offline from the help pack.
+
+## Help that keeps growing with the system
+
+- Help, the tutorial and the *If you are coming from…* pages are **part of the OS**, not a separate download: they ship in the system image and are updated with every Renewal update as a **help pack**, so they never describe an older system.
+- They are **reviewed regularly**: at every release, and whenever a feature changes how something is done, the matching help page, its pictures and, at milestones, its video are updated in both languages.
+- Users can say *This page did not help* from any help page; the note stays on the computer until the user chooses to send it.
+
+## Coding steps 366 to 369 (about 12 person-months)
+
+| Step | What |
+| --- | --- |
+| 366 | System-wide search for help: one Find index for help pages, menu items, Settings pages, programs, Neo DOS commands and files; results by kind (*Do it*, *Learn it*, *Watch it*, *Open it*); words from other systems map to Neo names |
+| 367 | The interactive first-start tutorial with "Show me", the practice folder, stop and resume; from Help and Settings |
+| 368 | The *If you are coming from…* pages for Windows, macOS, Linux, AmigaOS/MorphOS/AROS, QL/Spectrum/Commodore, consoles and rare computers, SR and EN, with key tables |
+| 369 | Videos from the promo section inside help (offline), help packs through Renewal, the review checklist for every release, *This page did not help* |
+
 ## Pictures from the real system
 
 A boot test runs the system in QEMU, opens each program in its main states and saves a screenshot with a name from a list (`help/shots.list`). The Help program shows these files, and the HTML and PDF builds include the same files. When the interface changes, the pictures change with the next build. Today the repository already has screenshots of this kind in `docs/img/`.
@@ -73,3 +121,4 @@ The repository already has a beta manual (HTML) and demos in `docs/html/`, and s
 2. Screenshot test and annotation script.
 3. Help program, F1, error codes with links (after the desktop and Neo Kit).
 4. "Show me" and the first-start tour.
+5. System-wide help search, the interactive tutorial and the *If you are coming from…* pages (steps 366 to 369).

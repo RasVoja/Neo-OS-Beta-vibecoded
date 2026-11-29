@@ -267,7 +267,8 @@ prevlačenje, Neo meni, komandna paleta, pa izgled Neo Srebro.</li>
 <ul>
 <li>Obnova (jedno potpisano A/B ažuriranje sa povratkom jednim klikom),
 Hronos (snimci, „vrati na juče”), Brava (privatnost po programu, dnevnik
-odlaznog saobraćaja), Čuvar (rezervne kopije), Traži (jedan lokalni
+odlaznog saobraćaja), DeLorean (rezervne kopije i vraćanje, ranije ime
+Čuvar, <a href="BACKUP.sr.html">BACKUP.sr.md</a>), Traži (jedan lokalni
 indeks), Riznica (katalog programa otvorenog koda sa ponovljivom
 izgradnjom).</li>
 <li>Linux box (domen Aplikacije) za Flatpak i POSIX programe; Most
@@ -337,7 +338,10 @@ restarta i bez gubitka otvorenih dokumenata: iz stavke u traci menija i
 iz Podešavanja. Latinica i ćirilica se prebacuju odvojeno od jezika;
 raspored tastature je takođe odvojen. Programi prikazuju tekst samo iz
 jezičkih kataloga, nikad iz ugrađenih nizova. Programi iz Linux boxa
-prate promenu gde mogu, a mogu da traže restart.</li>
+prate promenu gde mogu, a mogu da traže restart. Promena uživo u svakom
+otvorenom prozoru je cilj za 1.5 (najkasnije 2.0); 1.0 ima izbor pri
+prvom paljenju, brzu promenu pored sata za novootvorene prozore i
+dvojezični Neo DOS (koraci 372 do 374 dole).</li>
 <li><strong>Otvoreni prevod [lite]:</strong> desni klik na dokument, veb
 stranu ili označen tekst (u Ormaru, Peru, Vidiku, Listaj i Pismu), pa
 <em>Prevedi na…</em> i jedan od velikih svetskih jezika: engleski,
@@ -387,7 +391,7 @@ build (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>).</li>
 Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Vidik (veb), Album,
 Gramofon, Bioskop, Rokovnik, Ključar, Arkada (emulatori i boxovi, sa
 emulatorom Classic Mac-a: <a
-href="SYSTEM7-REFERENCE.sr.html">SYSTEM7-REFERENCE.sr.md</a>), Čuvar,
+href="SYSTEM7-REFERENCE.sr.html">SYSTEM7-REFERENCE.sr.md</a>), DeLorean,
 Listaj.</li>
 <li>Dodato u novembru 2026: HippoPlayer kao audio engine, qBittorrent,
 Hydrogen i beatmaker, razmena sa trekerom (<a
@@ -736,7 +740,7 @@ Inspirisano: AmigaOS <code>SAY</code> i handler <code>SPEAK:</code>
 sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su
 dokumenti i podešavanja; svaki program čuva podešavanja u svom
 izolovanom <code>ENV:</code> folderu, čuva se poslednjih 10 verzija za
-vraćanje jednim klikom, Čuvar prvo bekapuje <code>ENVARC:</code>,
+vraćanje jednim klikom, DeLorean prvo bekapuje <code>ENVARC:</code>,
 Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga
 nikad ne dira. <strong>Prvi deo u ISO-u (koraci 134 do 136):</strong>
 <code>SETENV</code>, <code>SETENV SAVE</code>, <code>GETENV</code>,
@@ -969,6 +973,107 @@ verzija ostaje za povratak. Inspirisano: Grunch (MorphOS, oko
 <li>Koraci kodiranja 292 do 297, oko 8 čovek-meseci. Bez novih
 programa.</li>
 </ul>
+<p><strong>DeLorean, rezervne kopije i vraćanje</strong> (dodato 29.
+novembra 2026; detalji u <a href="BACKUP.sr.html">BACKUP.sr.md</a>)</p>
+<ul>
+<li><strong>DeLorean [lite]</strong> je program za rezervne kopije
+(ranije ime Čuvar), nacrtan kao auto vremeplov koji vozi napred dok
+pravi kopiju i nazad dok vraća. Čuva samo ono što je tvoje: podešavanja
+<code>ENV:</code>/<code>ENVARC:</code>, <code>DOCS:</code>, dokumente i
+raspored Stola, <code>TEMP:</code> ako štikliraš, i spisak instaliranih
+programa; nikad sistem, koji je potpisan sloj samo za čitanje.</li>
+<li><strong>Jedan fajl</strong> (<code>.delorean</code>, tar i zstd)
+koji svaki sistem može da otvori, sa manifestom, datumom, malom slikom
+Stola, kontrolnim zbirovima i izbornim PAR2 i lozinkom; deli se ispod 4
+GB za FAT32 ključeve; na USB, CD/DVD/Blu-ray,
+<code>SMB:</code>/<code>SSH:</code>/<code>NAS:</code> ili folder;
+<em>Samo ono što se promenilo</em> posle prve pune kopije; provera posle
+upisa.</li>
+<li><strong>Vraćanje bez velike pompe:</strong> otvori fajl, vidi datum
+i <strong>pregled</strong> kako bi stanje trebalo da izgleda (slika
+Stola iz kopije pored današnje i spisak promena), potvrdi <strong>dva
+puta</strong> (druga potvrda imenuje datum), a <strong>povratna
+karta</strong> jednim klikom poništava vraćanje. I pojedinačni fajlovi i
+podešavanja jednog programa; Instaler posle nove instalacije nudi
+DeLorean fajl, a stara podešavanja se pri nadogradnji prevode po svojim
+<code>ENV:</code> verzijama.</li>
+<li><strong>DeLorean Spas</strong>, odvojen i samo za hitne slučajeve:
+slika particije i kopija GPT-a iz menija za pokretanje ili sa USB ključa
+kad sistem ne može da se pokrene, u crvenom okviru sa dvostrukom
+potvrdom.</li>
+<li>Inspirisano sa: Amiga Backup Version 3 (AmigaOS 3.2, 2020-e), BackUp
+(Onyxsoft, AmigaOS 2.04, 1990-e), AMI-Back i Diavolo Backup (Amiga,
+1990-e), DiskPart i Amiga Guardian (Amiga, 2020-e), Video Backup System
+(Amiga, 1990-e), Time Machine (macOS 10.5, 2007); tačne godine za
+proveru (<a href="BACKUP.sr.html">BACKUP.sr.md</a>).</li>
+<li>Koraci kodiranja 361 do 365, oko 10 čovek-meseci. Bez novih
+programa: Čuvar raste u DeLorean.</li>
+</ul>
+<p><strong>Pomoć, tutorijal i „Ako prelazite sa…”</strong> (dodato 29.
+novembra 2026; detalji u <a href="HELP.sr.html">HELP.sr.md</a>)</p>
+<ul>
+<li><strong>Pomoć i pretraga na nivou celog OS-a [lite]:</strong> jedno
+polje nalazi strane pomoći, stavke menija, strane Podešavanja, programe,
+Neo DOS komande i fajlove, grupisano kao <em>Uradi</em>, <em>Nauči</em>,
+<em>Pogledaj</em>, <em>Otvori</em>; reči iz drugih sistema (<em>Control
+Panel</em>, <em>Finder</em>, <em>Workbench</em>) vode do Neo imena;
+„Pokaži mi” pokazuje pravo dugme.</li>
+<li><strong>Tutorijal pri prvom paljenju [lite]:</strong> interaktivan,
+može da se preskoči, sa folderom za vežbu; ponovo u svakom trenutku iz
+Pomoći i Podešavanja.</li>
+<li><strong>Ako prelazite sa… [lite]:</strong> Windows, macOS, Linux,
+AmigaOS/MorphOS/AROS, Sinclair QL, ZX Spectrum i Commodore, konzole i
+retki 8- do 32-bitni računari: šta je isto, šta je drugačije, gde su
+stvari sada, sa tabelama tastera i odgovarajućim promo videima.</li>
+<li><strong>Deo OS-a:</strong> pomoć se ažurira sa svakim ažuriranjem
+preko Obnove kao paket pomoći i pregleda se na svakom izdanju, na oba
+jezika.</li>
+<li>Inspirisano sa: AmigaGuide (Commodore, AmigaOS, 1992), oznake Apple
+Guide-a (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998),
+pretraga u meniju Help (Mac OS X 10.5, 2007), BeOS User's Guide (Be
+Inc., kraj 1990-ih; za proveru).</li>
+<li>Koraci kodiranja 366 do 369, oko 12 čovek-meseci. Bez novih
+programa: raste program Pomoć.</li>
+</ul>
+<p><strong>Pokazivač (kursor)</strong> (dodato 29. novembra 2026;
+detalji u <a href="THEMES.sr.html">THEMES.sr.md</a>)</p>
+<ul>
+<li><strong>Uvek vidljiv [lite]:</strong> podrazumevani pokazivač je
+<strong>beo sa crnom ivicom</strong>, čitljiv na svakoj pozadini;
+varijanta za pristupačnost je <strong>crna sa belom
+ivicom</strong>.</li>
+<li><strong>Tri veličine [lite]:</strong> 1x, 2x i 3x, oštar u svakoj
+veličini (crta se kao vektor, ne razvlači se); veliki profil počinje od
+2x; izborno <em>protresi da nađeš</em> ga na trenutak uveća.</li>
+<li><strong>Svaka tema ima svoj pokazivač [lite]:</strong> izgledi
+Workbench, ICE, Spectrum, GEOS i Prvi Sto donose svoj pokazivač u fajlu
+teme; mali uređivač pokazivača u Podešavanjima, po uzoru na Amiga
+Preferences.</li>
+<li>Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench
+1.0, 1985; sprajt širok 16 piksela u tri boje plus providna; „PointerX”,
+kako je navedeno u zahtevu, za proveru), veličina kursora u Mac OS X
+(Universal Access, Mac OS X 10.4, 2005) i protresi da nađeš (OS X 10.11,
+2015).</li>
+<li>Koraci kodiranja 370 i 371, oko 2 čovek-meseca.</li>
+</ul>
+<p><strong>Dva jezika i srpska ćirilica</strong> (dodato 29. novembra
+2026)</p>
+<ul>
+<li><strong>Brza promena jezika [lite]:</strong> stavka jezika pored
+sata na Traci i u sistemskom meniju; prvo paljenje nudi
+<strong>engleski</strong> ili <strong>srpski (latinica)</strong>,
+ćirilica je još jedan izbor.</li>
+<li><strong>Dvojezični Neo DOS [lite]:</strong> poruke i
+<code>HELP</code> na srpskom ili engleskom, komande ostaju iste reči na
+oba.</li>
+<li><strong>Realan redosled:</strong> za 1.0 izbor pri prvom paljenju,
+brza promena za novootvorene prozore i dvojezični Neo DOS;
+<strong>promena uživo u svakom otvorenom prozoru</strong> (gore) je cilj
+za 1.5, najkasnije 2.0. <strong>Srpski ćirilični raspored
+tastature</strong> i provereni ćirilični fontovi su u planu i nisu
+bloker za 1.0.</li>
+<li>Koraci kodiranja 372 do 374, oko 5 čovek-meseci.</li>
+</ul>
 <p><strong>Liste uzora</strong></p>
 <ul>
 <li>AmigaOS, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs,
@@ -1044,7 +1149,8 @@ Spectrum</td>
 href="THEMES.sr.html">THEMES.sr.md</a>)</td>
 </tr>
 <tr class="even">
-<td>Pro alati: Hronos, Obnova, Brava, Čuvar, Traži, Riznica</td>
+<td>Pro alati: Hronos, Obnova, Brava, DeLorean (Čuvar), Traži,
+Riznica</td>
 <td>Lite (odeljak 3 gore)</td>
 </tr>
 <tr class="odd">
@@ -1226,6 +1332,12 @@ nikad ne dira</li>
 <li>Jedan video, tri posla: original bez gubitka, proksiji i AV1 objava
 u FilmCraft-u, <em>Konvertuj u…</em> desnim klikom na bilo koji
 video</li>
+<li>DeLorean: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto
+tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji
+svaki sistem može da otvori</li>
+<li>Pomoć koja zna odakle dolaziš: jedna pretraga za pomoć, menije,
+Podešavanja i fajlove, i strane <em>Ako prelazite sa…</em> za Windows,
+Mac, Linux, Amigu i 8-bitne klasike</li>
 </ol>
 <h2 id="6-lajtmotiv-i-slogani-marketing">6. Lajtmotiv i slogani
 (marketing)</h2>
@@ -1242,7 +1354,9 @@ rad:</strong> jedan program za jedan posao, više u njemu. <strong>Prava
 zabava:</strong> igre, retro, Skrivena škrinja.</li>
 <li>Slogani koji idu uz njega: <em>Samo otvori kutiju s alatom i
 radi.</em> · <em>Najbolji fajlovi su tvoji: da ih gledaš, koristiš i
-praviš.</em> · <em>Majstor za sve.</em></li>
+praviš.</em> · <em>Majstor za sve.</em> · <em>Lako čuvanje
+podataka.</em> · <em>Put kroz vreme: nazad u prošlost, lako; nazad u
+budućnost.</em> (DeLorean, <a href="BACKUP.sr.html">BACKUP.sr.md</a>)</li>
 <li>Gde se pojavljuje: ispod naslova README-a i u brošuri; na
 <strong>ekranu pri paljenju</strong> ispod imena <em>Neo Boing Platinum
 OS</em> (sitnim slovima, u planu uz komad platine, <a
@@ -1262,6 +1376,7 @@ href="APP-NAMES.sr.html">APP-NAMES.sr.md</a> · <a
 href="KIDS.sr.html">KIDS.sr.md</a> · <a href="RAD.sr.html">RAD.sr.md</a> ·
 <a href="GAMES.sr.html">GAMES.sr.md</a> · <a
 href="HELP.sr.html">HELP.sr.md</a> · <a
+href="BACKUP.sr.html">BACKUP.sr.md</a> · <a
 href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a> · <a
 href="RESIDENTS.sr.html">RESIDENTS.sr.md</a> · <a
 href="SYSTEM7-REFERENCE.sr.html">SYSTEM7-REFERENCE.sr.md</a> · <a

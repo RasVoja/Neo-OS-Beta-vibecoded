@@ -128,7 +128,7 @@ Specifikacija je radni nacrt. Sve brojke u njoj su inženjerske procene, a ne me
 | --- | --- |
 | Aplikacije i igre | Menadžer fajlova, pregledač, kancelarija, Arkada (MAME, DOSBox, ScummVM, RetroArch), programi iz kataloga Riznica, Linux programi u Linux kutiji |
 | Neo Kit i Lux | Jedan alat za prozore, teme, Datatipovi, port za skripte u svakoj aplikaciji |
-| Sistemski servisi | Exec-N (portovi za poruke), Dispečer, Hronos (snimci stanja), Obnova (A/B ažuriranja), Brava (privatnost), Čuvar (rezervne kopije), Nađi |
+| Sistemski servisi | Exec-N (portovi za poruke), Dispečer, Hronos (snimci stanja), Obnova (A/B ažuriranja), Brava (privatnost), DeLorean (rezervne kopije), Nađi |
 | Drajveri | Izvorni drajveri u Rustu; kod Linux drajvera samo u izolovanim komponentama |
 | Tvrđava | Mikrojezgro klase seL4 koje deli memoriju, procesorsko vreme i ovlašćenja |
 | Pokretanje i Sef | Pokretač (danas GRUB ili UEFI), potpisana A/B slika sistema, ključevi |
@@ -159,7 +159,9 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Još šest izgleda:** MorphOS **Ambient**, klasičan Amiga **Workbench** (sa AROS varijantom), **AmigaOS 4** sa Reaction gedžetima, crno-zlatni **Zlatni ormarić** po Neo Geo-u, lak **GEOS** izgled za male računare, i napredan **Spectrum** izgled sa 15 boja, atributskim ćelijama, menijem 128 i Spectrum Next režimom. Svaki je jedan fajl teme, svaki sa zaslugama ([docs/THEMES.sr.md](docs/THEMES.sr.md), koraci 304 do 309).
 
-**Tvoj deo računara, bolje čuvan:** sistem je potpisan sloj samo za čitanje, pa su zaista tvoji samo dokumenti i podešavanja. Svaki program sada čuva podešavanja u svom `ENV:` folderu sa deset verzija unazad, Čuvar ih prvo bekapuje, a ažuriranje ih nikad ne dira (po AmigaOS `ENV:`/`ENVARC:` i NixOS generacijama). Novo u planu je i: `>NIL:`, `PIPE:`, `TCP:` i `SPEAK` u Neo DOS-u, Obnova sa jednim dugmetom *Ažuriraj* po MorphOS Grunch-u, AutoTune za tvoj procesor, čuvari ekrana iz Skrivene škrinje, vidžet vesti sa redom za čitanje bez interneta, pravila ICE Look-a u tamnoj i kontrastnoj temi i borbena vožnja Potjera ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), koraci 274 do 285).
+**Tvoj deo računara, bolje čuvan:** sistem je potpisan sloj samo za čitanje, pa su zaista tvoji samo dokumenti i podešavanja. Svaki program sada čuva podešavanja u svom `ENV:` folderu sa deset verzija unazad, DeLorean ih prvo bekapuje, a ažuriranje ih nikad ne dira (po AmigaOS `ENV:`/`ENVARC:` i NixOS generacijama). Novo u planu je i: `>NIL:`, `PIPE:`, `TCP:` i `SPEAK` u Neo DOS-u, Obnova sa jednim dugmetom *Ažuriraj* po MorphOS Grunch-u, AutoTune za tvoj procesor, čuvari ekrana iz Skrivene škrinje, vidžet vesti sa redom za čitanje bez interneta, pravila ICE Look-a u tamnoj i kontrastnoj temi i borbena vožnja Potjera ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), koraci 274 do 285).
+
+**DeLorean, lako čuvanje podataka, put kroz vreme:** rezervne kopije i vraćanje nacrtani kao auto vremeplov. Jedan fajl koji svaki sistem može da otvori čuva tvoja podešavanja, dokumente i Sto, nikad sistem; vraćanje pokaže datum i pregled prošlosti, pita dva puta i čuva povratnu kartu. Raste i pomoć: jedna pretraga za ceo OS, tutorijal pri prvom paljenju i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike; pokazivač koji se uvek vidi, u tri veličine; brza promena jezika pored sata. Plan: koraci 361 do 374 ([docs/BACKUP.sr.md](docs/BACKUP.sr.md), [docs/HELP.sr.md](docs/HELP.sr.md)).
 
 ## Planovi i liste mogućnosti
 

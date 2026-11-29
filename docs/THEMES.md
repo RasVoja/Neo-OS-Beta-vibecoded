@@ -159,6 +159,24 @@ An advanced Spectrum desk: black screen, the 15 Spectrum colours, 8 x 8 attribut
 
 The same rules as for the ICE Look: programs work the same, accessibility settings (scale, contrast, reduced motion and transparency, screen reader) win over any theme, every palette passes the contrast check in the theme file, and Linux box programs get matching GTK and Qt colours from the same file. All six can be mixed with any sound theme.
 
+## The pointer (added 29 November 2026)
+
+The pointer is part of every theme file, so a look brings its own pointer, but some rules hold in every theme:
+
+| | What |
+| --- | --- |
+| **Default** | A white arrow with a **black edge**, visible on light, dark and busy backgrounds alike |
+| **Accessibility variant** | A black arrow with a **white edge**; also in high contrast and the large profile |
+| **Size** | **1x, 2x and 3x** in Settings › Pointer and with Neo+Shift+P; drawn from vectors, so it is sharp at every size, also on HiDPI screens; the large profile starts at 2x |
+| **Find it** | Optional *shake to find*: a quick shake makes the pointer big for a moment |
+| **Per theme** | Workbench and AROS (the red-and-white Amiga-style arrow, Neo's own drawing), ICE (the QL pointer), Spectrum (a block cursor with BRIGHT), GEOS (a 1-bit arrow), First Desk (a classic black arrow), Gold Cabinet (a gold arrow); every themed pointer keeps an edge that contrasts with the background |
+| **Busy and other shapes** | Wait, text, move, resize, link and forbidden shapes in every theme; the busy pointer shows Dijana's ball only in the Neo looks |
+| **Pointer editor** | A small editor in Settings: draw your own pointer in a few colours and save it into your theme file |
+
+Accessibility settings win over any theme: if the user chose a large or inverted pointer, a theme cannot make it smaller or remove its edge.
+
+Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0, Commodore, 1985; a hardware sprite 16 pixels wide in three colours plus transparent; the name "PointerX" given in the request is to be checked), Mac OS X cursor size (Universal Access, Mac OS X 10.4, 2005) and shake to locate (OS X 10.11 El Capitan, 2015). Coding steps 370 and 371, about 2 person-months ([FEATURES.md](FEATURES.md)).
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.
