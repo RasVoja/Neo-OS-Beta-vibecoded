@@ -317,7 +317,13 @@ pub fn current_name() -> &'static str {
 pub fn listing() -> alloc::string::String {
     let guard = SCHED.lock();
     let Some(s) = guard.as_ref() else { return alloc::string::String::new() };
-    let mut out = alloc::format!("{} tasks\n", s.threads.len());
+    let programs = s.threads.iter().filter(|t| t.process.is_some()).count();
+    let mut out = alloc::format!(
+        "{} tasks: {} programs, {} in the kernel\n",
+        s.threads.len(),
+        programs,
+        s.threads.len() - programs
+    );
     for (i, t) in s.threads.iter().enumerate() {
         let state = match t.state {
             _ if i == s.current => "running",

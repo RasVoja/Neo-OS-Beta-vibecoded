@@ -77,7 +77,10 @@ partition or its EFI System Partition (a separate small Neo partition
 for the boot files when possible); show the plan before writing; ask for
 the disk's name before erasing anything; keep a log the user can read.
 On the reference PC (ASUS WRX80, NVMe, Windows 11 beside) this is the
-path to test first.</p>
+path to test first. The user never chooses a file system: NBPOS needs
+only one free partition, or shrinks the last one and goes at the end of
+the disk, and its own partition gets no drive letter in Windows (<a
+href="FILESYSTEM.html">FILESYSTEM.md</a>).</p>
 <p><strong>Inspired by (platform, year):</strong> Enhancer
 PartitionWizard (AmigaOS 4, 2010s) and the MorphOS installer (2002 on)
 for the simple guided style (details to be checked); HDToolBox (AmigaOS,
@@ -227,6 +230,103 @@ QEMU</td>
 </table>
 <p>About <strong>4 person-months</strong>: Renewal window and the
 upstream feed 2, differential updates 2.</p>
+<h2
+id="neo-for-retro-pc-older-processors-and-graphics-added-29-november-2026">Neo
+for Retro PC: older processors and graphics (added 29 November
+2026)</h2>
+<p>Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about
+2012 on). <strong>Neo for Retro PC</strong> goes further back, with an
+honest line where it has to stop. Everything is
+<strong>[lite]</strong>.</p>
+<p><strong>Minimum:</strong> an <strong>x86_64</strong> processor (SSE2
+is part of every x86_64 chip), or an <strong>ARMv8-A</strong> (AArch64)
+board; graphics with <strong>OpenGL 2.1</strong>, or none (software
+drawing); 2 GB of memory for the desk, 4 GB for the Linux box.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Profile</th>
+<th>Processors</th>
+<th>What NBPOS does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Early x86_64</strong></td>
+<td>AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and Pentium D
+with EM64T (2004 on)</td>
+<td>The baseline build (x86-64 level 1), effects off, the desk at 1024 x
+768 or 1920 x 1080, Linux box programs one or two at a time</td>
+</tr>
+<tr class="even">
+<td><strong>Core 2 class</strong></td>
+<td>Intel Core 2 (2006 on, SSE4.1 from 2007), AMD Phenom</td>
+<td>A build tuned for SSSE3 and SSE4.1 where the chip has them, effects
+light</td>
+</tr>
+<tr class="odd">
+<td><strong>Older ARM</strong></td>
+<td>Raspberry Pi 3 and 4 (Cortex-A53, A72), Allwinner H5 and H6 boards,
+Rockchip RK3399 boards</td>
+<td>The AArch64 build with the board's device tree, effects off on the
+Pi 3. <strong>Untested:</strong> the ARM build has a known, unfixed
+kernel panic and no ARM tester yet (<a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>AutoTune (<a href="ADVANCED.html">ADVANCED.md</a>, X18) picks the right
+build at install by reading the processor (<code>cpuid</code> on x86,
+the ID registers on ARM); the user never has to choose.</p>
+<p><strong>Where it has to stop:</strong> the <strong>Cyrix 6x86MX and
+MII</strong>, the <strong>Pentium III</strong> and the 32-bit
+<strong>Pentium 4</strong> are 32-bit processors without x86_64 (and
+without SSE2, except the Pentium 4). The NBPOS kernel is 64-bit only, so
+they <strong>cannot run it</strong>. For them there is an idea, not a
+promise: a separate small <em>Neo Retro i686</em> edition with Neo DOS
+and a simple desk, only if volunteers take it up. Until then such a PC
+can use Neo DOS through <code>SSH:</code> or Talk from another NBPOS
+computer.</p>
+<p><strong>Graphics on old cards:</strong> Neo RTG's compatibility path,
+OpenGL 2.1 (and 1.2) for Intel GMA (X3100 class and later), ATI Radeon
+X1000 and NVIDIA GeForce 6 and 7 through Mesa, software drawing as the
+last fallback (<a href="GRAPHICS.html">GRAPHICS.md</a>).</p>
+<p><strong>Inspired by (platform, year):</strong> Amithlon (Haage &amp;
+Partner, 2002), AmigaOS running on ordinary x86 PCs over a small Linux
+for the hardware; the AmigaOS habit of one system running on every Amiga
+from the A500 to the A4000 with accelerator cards (Commodore, 1985 to
+1994).</p>
+<h3 id="coding-steps-for-neo-for-retro-pc">Coding steps for Neo for
+Retro PC</h3>
+<p>After step 336 (<a href="GRAPHICS.html">GRAPHICS.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>337</td>
+<td>Processor profiles: the x86-64 level 1 baseline build, the Core 2
+tuned build and the AArch64 older-board build; detection by
+<code>cpuid</code> and ID registers in AutoTune; an honest message on a
+32-bit processor ("this PC is 32-bit; NBPOS needs x86_64")</td>
+</tr>
+<tr class="even">
+<td>338</td>
+<td>Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and
+on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot
+kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the
+checked-computers list in <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>4 person-months</strong>: builds and detection 2, old
+graphics and boards 2. The <em>Neo Retro i686</em> edition is not in the
+estimate.</p>
 <p>See also <a href="BUILD-ISO.html">BUILD-ISO.md</a>, <a
 href="SECURE-BOOT.html">SECURE-BOOT.md</a>, <a
 href="TEST-MACHINES.html">TEST-MACHINES.md</a>, <a
