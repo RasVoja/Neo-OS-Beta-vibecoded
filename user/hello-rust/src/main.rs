@@ -16,8 +16,11 @@ fn fib(n: u64) -> u64 {
     a
 }
 
+neo_rt::version!("hello-rust 0.2 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     println!("Hello from Rust in user mode!");
     let f = fib(50);
     println!("fib(50) = {}", f);
