@@ -1,6 +1,6 @@
 # NBPOS lista mogućnosti
 
-[English](FEATURES.md) · **Srpski** · Ažurirano 28. novembra 2026.
+[English](FEATURES.md) · **Srpski** · Ažurirano 29. novembra 2026.
 
 Jedna strana sa svim što NBPOS (Neo Boing Platinum OS) radi ili planira, sa oznakom obima. Detalji su u [STATUS.sr.md](STATUS.sr.md) (etape), specifikaciji (PDF) i stranama plana na kraju.
 
@@ -199,6 +199,15 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Zašto radi na svakom PC-ju:** Amithlon (Haage & Partner, 2002) i Umilator (početak 2000-ih) već su pokretali Amiga sistem iznad malog Linuxa koji je radio samo hardver; NBPOS je nativni OS iznad Linux HAL-a, ne desktop unutar Linuxa ([ADVANCED.sr.md](ADVANCED.sr.md)).
 - Koraci kodiranja 274 do 285, oko 18 čovek-meseci (Potjera se računa odvojeno, oko 14). Bez novih programa.
 
+**Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
+- **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
+- **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
+- **Kodeci odmah po instalaciji [lite]:** H.264, H.265/HEVC, AV1, VP9, FFV1 i DNxHR čitanje i pisanje, ProRes čitanje (i pisanje kao proksi), preko FFmpeg-a i MLT-a; provera licenci za H.264 i H.265 pre prvog izdanja.
+- **Hardversko kodiranje i dekodiranje [lite]:** Intel Arc B580 sa AV1 kodiranjem (VA-API i oneVPL, `xe` drajver), AMD preko VA-API-ja, NVIDIA NVENC (uz NVIDIA drajver), procesor kao rezerva (SVT-AV1, x264, x265); motor koji radi prikazan je u jednom redu.
+- **Konvertuj u… [lite]:** desni klik na video u Ormaru, Albumu, Pismu ili Kanalu, pa *Veb*, *Mobilni*, *Arhiva*, *YouTube* ili *Za montažu*; radi u pozadini (VideoCraft motor, HandBrake i FFmpeg) na grafičkoj kartici kad može; Smart Drop nudi *Malo za poštu*; `CONVERT` u Neo DOS-u.
+- Inspirisano sa: Cinelerra (Heroine Virtual, Linux, 2002) i Cinelerra-GG (Linux, 2010-te), proksi tok rada DaVinci Resolve-a (Blackmagic Design, 2010-te), MovieShop (Amiga, 1990-te, VLab Motion; proizvođač i godina za proveru), preseti HandBrake-a (2003).
+- Koraci kodiranja 286 do 291, oko 9 čovek-meseci. Bez novih programa.
+
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
 - **`p9fs`:** interni mrežni prenos fajlova govori 9P2000 (9P2000.L za Linux kutiju): deljeni folderi između NBPOS računara, Linux kutije i virtuelnih mašina, a Zadruga radi kao komanda `cpu` iz Plana 9.
@@ -287,6 +296,17 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 20. Instaler koji ceo plan pokaže običnim rečenicama i može da vrati ono što je dodao
 21. Pokretanje sistema koje možeš da pročitaš, izmeniš i vratiš: meni pri pokretanju i Uređivač pokretanja sa cenom svakog reda
 22. Tvoja podešavanja kao verzije: podešavanja svakog programa u njegovom `ENV:` folderu, deset verzija unazad, ažuriranje ih nikad ne dira
+23. Jedan video, tri posla: original bez gubitka, proksiji i AV1 objava u FilmCraft-u, *Konvertuj u…* desnim klikom na bilo koji video
+
+## 6. Lajtmotiv i slogani (marketing)
+
+Zvanični lajtmotiv, od 29. novembra 2026:
+
+> **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
+
+- **Lako za oko:** mirni, čitljivi ekrani (Neo Silver, Prvi sto, ICE Look). **Lako za ruku:** isti tasteri i meniji svuda, Dijana koja nikad ne prekida. **Lako za rad:** jedan program za jedan posao, više u njemu. **Prava zabava:** igre, retro, Skrivena škrinja.
+- Slogani koji idu uz njega: *Samo otvori kutiju s alatom i radi.* · *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.* · *Majstor za sve.*
+- Gde se pojavljuje: ispod naslova README-a i u brošuri; na **ekranu pri paljenju** ispod imena *Neo Boing Platinum OS* (sitnim slovima, u planu uz komad platine, [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)); na dobrodošlici pri prvom pokretanju, u O sistemu i na kraju videa. Moto *Svaka ideja ima svoje mesto* ostaje uz DreamCatcher.
 
 ## Strane plana
 

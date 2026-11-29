@@ -2,6 +2,8 @@
 
 **English** · [Srpski](STATUS.sr.md) · Updated 29 November 2026
 
+> **Ease of look, ease of feel, ease of work, and real fun.** (the official leitmotiv) · *Just open the toolbox and work.* · *The best files are yours to view, use and make.* · *Jack of all trades.*
+
 This page tracks what is done and what is planned, area by area. It also sets the **contribution threshold**: the point at which the code moves from the private working repository into this one, so that others can build it, run it and add to it. The threshold was reached on 18 November 2026, and development continues here.
 
 ## Tags
@@ -30,6 +32,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
 | **Neo BASIC from SuperBASIC, NextBASIC and BASIC 65; ICE Look theme** (added 29 November 2026) | Procedures, named loops, `SELect ON`, slicing, `WHEN ERRor`, Toolkit II files, channels, tasks and formatting, matrices, sprites and `PLAY` through PhotoCraft and Gramophone, the split editor with `RENUM`, a freeze key in Neo BASIC and Arcade; a QL-style theme with paper and ink colours and a SymbOS-style theme; tiles as tasks with messages; see [NEO-BASIC.md](NEO-BASIC.md), [THEMES.md](THEMES.md) | [lite]: steps 258 to 269; about 20 person-months. No new programs |
 | **Ideas from OS-9** (added 29 November 2026) | Modules checked before use (driver check), shared modules with link counts and `MDIR`, named shared data between tiles, task groups System/Yours/Background, priority aging; see [ADVANCED.md](ADVANCED.md) | [lite]: steps 270 to 273; about 6 person-months |
 | **Handlers, settings, updates, speed and fun** (added 29 November 2026) | `NIL:`, `PIPE:`, `TCP:`, `UDP:` handlers and `SPEAK` in Neo DOS; settings in per-program `ENV:` with ten versions and backup; Renewal with one button and differential updates (after MorphOS Grunch); AutoTune; screen savers from the Hidden Treasure; news widget with categories, offline queue and keyword filter; ICE Look rules in the dark and high-contrast themes; Potjera combat racer (games plan); see [NEO-DOS.md](NEO-DOS.md), [ADVANCED.md](ADVANCED.md), [INSTALLER.md](INSTALLER.md), [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [GAMES.md](GAMES.md) | [lite]: steps 274 to 285; about 18 person-months. No new programs |
+| **Video, the trade of our day** (added 29 November 2026) | FilmCraft as the default video program: FFV1 master, ProRes or DNxHR proxies made in the background, AV1 delivery, H.264/HEVC/AV1/VP9/FFV1 out of the box, hardware encoding (Intel Arc AV1, AMD VA-API, NVIDIA NVENC), *Convert to…* by right-click with Web, Phone, Archive, YouTube presets; see [CREATIVE-APPS.md](CREATIVE-APPS.md) | [lite]: steps 286 to 291; about 9 person-months. No new programs |
 | **Accessibility** (added 28 November 2026) | High-contrast theme, keyboard-only use, screen reader over AT-SPI2 (Orca), scalable interface, reduced motion; see [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) | [lite]: coding steps 150 to 159, with the desktop and Neo Kit |
 
 ## M1 targets by area

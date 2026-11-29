@@ -36,7 +36,7 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Arkada | igre, retro | RetroArch, libretro, MAME, DOSBox, ScummVM, FS-UAE |
 | Neo BASIC | prvi programi | jezgro SmallBASIC-a, prošireno idejama iz SuperBASIC-a, Toolkit II, NextBASIC-a i BASIC-a 65 ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)) |
 | Čuvar | rezervne kopije | Btrfs snimci, restic |
-| FilmCraft | video montaža | Kdenlive (kasnije Neo Kit interfejs) |
+| FilmCraft | video montaža, podrazumevani video program: proksiji, FFV1 original, AV1 objava, hardversko kodiranje (vidi [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)) | Kdenlive i MLT, FFmpeg (kasnije Neo Kit interfejs) |
 | PhotoCraft | obrada slika i crtanje | GIMP i Inkscape (kasnije Neo Kit interfejs) |
 | Treker (sada režim Gramofona) | muzika u modulima, u režimu Produkcija u Gramofonu, ne zaseban program od 28. novembra 2026 ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)) | libopenmpt, uz ideje iz Schism Trackera, MilkyTrackera i ProTrekkr-a |
 | Bubnjevi | bubnjarska mašina | Hydrogen |
@@ -58,6 +58,6 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Razgovor | čet na lokalnoj mreži bez naloga, slike u tekstu, fajlovi prevuci-i-pusti, opcioni most ka XMPP-u ili Matrix-u (izgled inspirisan WookieChat-om, Amiga) | Avahi (mDNS), LocalSend protokol, Noise; most ka XMPP-u ili Matrix-u (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
 | Vreme | vidžet i program za prognozu, radar | Open-Meteo, nacionalne meteorološke službe |
 | Kolekcija | katalog vaše muzike, filmova, knjiga, igara | SQLite, MusicBrainz; Discogs i TMDB po izboru |
-| VideoCraft | konvertor videa, grupe i preseti | HandBrake, FFmpeg |
+| VideoCraft | konvertor videa, grupe i preseti; njegov motor stoji iza *Konvertuj u…* na svakom videu | HandBrake, FFmpeg |
 
 Srpska imena sistemskih programa (Ormar, Pero, Abakus i tako dalje) ostaju kao u specifikaciji.
