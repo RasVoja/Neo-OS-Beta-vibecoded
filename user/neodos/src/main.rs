@@ -31,6 +31,8 @@
 //! - `EDIT <file>` a line editor (typed only, not in scripts).
 //! - `IF [NOT] EXISTS <file> <command>` / `IF [NOT] <a> = <b> <command>` run a command on a condition.
 //! - `SET <name> <text>` keeps a text to use as `$name` (8 at most).
+//! - `VER [ALL | <program>]` the release, build and kernel; with a program,
+//!   its `$VER:` string, as in AmigaOS (step 137).
 //! - `SETENV [SAVE] <name> <text>`, `GETENV`, `UNSETENV [SAVE]`, `ENV`, `ENVARC`:
 //!   ENV: is the settings in memory (the same table as SET); ENVARC: is the
 //!   kept copy on the disk (`DH0:envarc/`), loaded into ENV: at start and
@@ -1879,13 +1881,14 @@ fn easter_egg(lines: &[&str]) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 12] = [
+    const PARTS: [&str; 13] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
+"Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
         "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM (or AVAIL) the memory, TASKS (or STATUS) what runs, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2756,7 +2759,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("tasks") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
-        println!("Neo DOS 0.6 on Fortress (Neo Boing Platinum OS Lite)");
+        ver(arg);
     } else if is("help") {
         help();
     } else if is("endcli") || is("exit") {
@@ -2770,8 +2773,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     None
 }
 
+neo_rt::version!("neodos 0.6 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     println!("Neo DOS 0.6. Type HELP for the commands.");
     let mut shell = Shell { current: 0 };
     let mut line = [0u8; LINE_MAX];
@@ -3013,4 +3019,109 @@ fn load_envarc(load: bool) -> usize {
         println!("ENVARC: is empty. SETENV SAVE <name> <text> keeps a setting there.");
     }
     count
+}
+
+/// The `$VER:` string inside a file on a volume, as AmigaOS's VERSION
+/// finds it (step 137): the text after "$VER: " up to a 0 or a line end.
+fn find_ver(vol: Handle, path: &str, out: &mut [u8; 80]) -> Option<usize> {
+    // Matched as '$' and then "VER: ", so this code holds no "$VER: " of its own.
+    const TAIL: &[u8] = b"VER: ";
+    const LEN: usize = 1 + TAIL.len();
+    let f = neo_rt::open(vol, path).ok()?;
+    let size = neo_rt::file_size(f).unwrap_or(0);
+    // Pieces overlap by the longest string, so none is cut in two.
+    let mut buf = [0u8; 4096 + 80];
+    let mut at = 0u64;
+    let mut found = None;
+    'file: while at < size {
+        let mut got = 0;
+        while got < buf.len() {
+            match neo_rt::read(f, &mut buf[got..], at + got as u64) {
+                Ok(0) | Err(_) => break,
+                Ok(k) => got += k,
+            }
+        }
+        if got < LEN {
+            break;
+        }
+        let mut i = 0;
+        while i + LEN <= got {
+            if buf[i] == b'$' && &buf[i + 1..i + LEN] == TAIL {
+                let text = &buf[i + LEN..got];
+                let n = text.iter().position(|&c| c == 0 || c == b'\n').unwrap_or(text.len()).min(out.len());
+                if n > 0 && text[0].is_ascii_alphanumeric() {
+                    out[..n].copy_from_slice(&text[..n]);
+                    found = Some(n);
+                    break 'file;
+                }
+            }
+            i += 1;
+        }
+        if got < buf.len() {
+            break;
+        }
+        at += 4096;
+    }
+    let _ = neo_rt::close(f);
+    found
+}
+
+/// VER: the release, build and kernel. VER <program>: its `$VER:` string
+/// (from BOOT:bin/ or a path). VER ALL: both, for every program on BOOT:.
+/// Inspired by VERSION in AmigaOS (Amiga, 1985), which reads `$VER:`.
+fn ver(arg: &str) {
+    let arg = arg.trim();
+    if arg.is_empty() || arg.eq_ignore_ascii_case("all") {
+        let mut buf = [0u8; 512];
+        match neo_rt::hardware(KEYBOARD, neo_rt::HW_VERSION, &mut buf) {
+            Ok(n) => {
+                for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+                    println!("{}", l);
+                }
+            }
+            Err(e) => println!("VER: cannot ask the kernel ({:?})", e),
+        }
+        println!("Neo DOS 0.6 on Fortress");
+        if arg.is_empty() {
+            return;
+        }
+        println!("Programs on BOOT:");
+        let boot = VOLUMES[0].1;
+        let (mut name, mut index) = ([0u8; 100], 0);
+        while let Ok(n) = neo_rt::list(boot, index, &mut name) {
+            index += 1;
+            let file = &name[..n.min(name.len())];
+            let Some(prog) = file.strip_prefix(b"bin/") else { continue };
+            let (Ok(path), Ok(prog)) = (core::str::from_utf8(file), core::str::from_utf8(prog)) else { continue };
+            let mut v = [0u8; 80];
+            match find_ver(boot, path, &mut v) {
+                Some(k) => println!("  {}", core::str::from_utf8(&v[..k]).unwrap_or("?")),
+                None => println!("  {} (no version string)", prog),
+            }
+        }
+        return;
+    }
+    // A path with a volume, or a program in BOOT:bin/.
+    let mut b = [0u8; 100];
+    let (vol, path) = match arg.split_once(':') {
+        Some((v, p)) => match VOLUMES.iter().find(|(n, _)| n.eq_ignore_ascii_case(v)) {
+            Some((_, h)) => (*h, p),
+            None => {
+                println!("{}: no such volume", arg);
+                return;
+            }
+        },
+        None if arg.contains('/') || arg.len() > 90 => (VOLUMES[0].1, arg),
+        None => {
+            b[..4].copy_from_slice(b"bin/");
+            b[4..4 + arg.len()].copy_from_slice(arg.as_bytes());
+            (VOLUMES[0].1, core::str::from_utf8(&b[..4 + arg.len()]).unwrap_or(""))
+        }
+    };
+    let mut v = [0u8; 80];
+    match find_ver(vol, path, &mut v) {
+        Some(k) => println!("{}", core::str::from_utf8(&v[..k]).unwrap_or("?")),
+        None if neo_rt::open(vol, path).map(|f| neo_rt::close(f)).is_ok() => println!("{}: no version string", arg),
+        None => println!("{}: no such program or file", arg),
+    }
 }

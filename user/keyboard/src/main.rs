@@ -134,8 +134,11 @@ impl Mouse {
     }
 }
 
+neo_rt::version!("keyboard 0.3 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     if init().is_err() {
         return -1;
     }

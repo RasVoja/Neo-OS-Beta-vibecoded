@@ -11,6 +11,7 @@ use thread_tests::{fp_test, ipc_test, sched_test, sleep_test, wait_until};
 pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     arch::init_console();
     kprintln!("Neo Boing Platinum OS Lite: Fortress {} ({})", VERSION, arch::NAME);
+    kprintln!("Release {}, test build {} ({})", crate::RELEASE, crate::BUILD_DATE, crate::COMMIT);
     arch::init_cpu();
     kprintln!("Exception handlers installed.");
 
