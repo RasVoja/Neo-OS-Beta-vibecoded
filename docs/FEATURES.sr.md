@@ -214,7 +214,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Sa diska na grafičku karticu [lite]:** sa izvornim Xe drajverom NVMe pravo u memoriju Arc B580 kroz Resizable BAR; jedan zajednički keš sličica za Ormar, Album i Sto.
 - **Disk [lite]:** NVMe imenski prostori kao zasebni volumeni, zstd u sloju fajl sistema, čitanje unapred po vrsti fajla.
 - Inspirisano sa: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995), io_uring (Linux, 2019).
-- Koraci kodiranja 292 do 297, oko 14 čovek-meseci.
+- Koraci kodiranja 298 do 303, oko 14 čovek-meseci.
 
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
@@ -227,6 +227,11 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Više monitora [lite]:** jedan neprekidan sto preko svih monitora (prozori prirodno nastavljaju preko ivice u pravoj veličini, i kad su rezolucije različite); svaki prozor pamti svoj monitor po identitetu monitora i vraća se na njega kad se monitor ponovo utakne; desni klik na naslovnu traku za **Pomeri na › Monitor 2**, ili Neo + Shift + strelica; pravila „uvek otvaraj ovde” po programu; jedna Traka ili Traka na svakom monitoru.
 - **Profili monitora [lite]:** „Rad”, „Bioskop”, „Prezentacija”, „Igre” čuvaju monitore, rezolucije, Traku i koji program ide na koji monitor; jedan klik za prebacivanje, a profil se ponudi (ne nameće se) kad se monitori utaknu.
 - **Video zid [lite]:** mnogo monitora ili projektora kao jedna slika; kompozitor crta jednu veliku sliku podeljenu po ekranima, sa ispravkom okvira; kasnije i preko više NBPOS računara (Zadruga). **Prikaži na › Projektor** šalje živu kopiju samo jednog prozora. Programi mogu da zamole za monitor preko Neo Kit-a, a korisnikova pravila imaju prednost. Detalji i procene (oko 18 čovek-meseci povrh grafičkih drajvera): [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md).
+
+**Arkadna sala, pokretač igara** (dodato 29. novembra 2026; detalji u [GAMES.sr.md](GAMES.sr.md))
+- **Sala [lite]:** prikaz unutar Arkade sa velikim pločicama korica kao kertridži u slotu, kratak nemi isečak kad staneš na igru, police po žanru, platformi, broju igrača i deceniji, brza pretraga dok kucaš, režim za kauč za televizor, prvo džojped; podaci o igrama iz MAME-ovog spiska i libretro baze, bez interneta; attract mode kao čuvar ekrana. Inspirisano: Neo Geo MVS i AES (SNK, 1990), 3DO (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012), Attract-Mode (2013).
+- **Uvek sveži emulatori [lite]:** MAME i ostali emulatori uzvodno se grade sa Neo zakrpama, testiraju, potpisuju i nude kroz Obnovu; kompleti ROM-ova se proveravaju posle ažuriranja, prethodna verzija ostaje za povratak. Inspirisano: Grunch (MorphOS, oko 2012).
+- Koraci kodiranja 292 do 297, oko 8 čovek-meseci. Bez novih programa.
 
 **Liste uzora**
 - AmigaOS, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.

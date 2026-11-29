@@ -689,7 +689,7 @@ plain fallback: no IOMMU means bounce buffers, no NUMA table means one
 node, no Resizable BAR means copies; Caretaker shows which path is used
 (<em>Disk: NVMe, 24 queues, DMA direct</em>).</p>
 <h3 id="coding-steps-for-io">Coding steps for I/O</h3>
-<p>After step 291 (<a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>):</p>
+<p>After step 297 (<a href="GAMES.html">GAMES.md</a>):</p>
 <table>
 <thead>
 <tr class="header">
@@ -699,36 +699,36 @@ node, no Resizable BAR means copies; Caretaker shows which path is used
 </thead>
 <tbody>
 <tr class="odd">
-<td>292</td>
+<td>298</td>
 <td>NVMe driver in Fortress: a submission and completion queue per core,
 MSI-X per queue, DMA into program memory through the IOMMU (VT-d,
 AMD-Vi, SMMU), bounce buffers without one</td>
 </tr>
 <tr class="even">
-<td>293</td>
+<td>299</td>
 <td>Neo I/O rings: shared submission and completion rings for programs
 and services (io_uring style), many requests in one go, waits only when
 asked; built on <code>neo-ring</code></td>
 </tr>
 <tr class="odd">
-<td>294</td>
+<td>300</td>
 <td>Memory: huge pages for the file cache, NUMA nodes from ACPI SRAT,
 memory given near the core that asks, Caretaker shows it</td>
 </tr>
 <tr class="even">
-<td>295</td>
+<td>301</td>
 <td>Disk: NVMe namespaces as separate volumes, zstd in the file system
 layer, readahead profiles by kind of file and <em>learned at
 start</em></td>
 </tr>
 <tr class="odd">
-<td>296</td>
+<td>302</td>
 <td>Graphics: a shared-memory thumbnail cache for Cabinet, Album and the
 Desk; with the native Xe driver, NVMe to Arc B580 memory through
 Resizable BAR (peer to peer), with copies as the fallback</td>
 </tr>
 <tr class="even">
-<td>297</td>
+<td>303</td>
 <td>Measuring: <code>IOSTAT</code> in Neo DOS and a Caretaker page
 (queues, depth, MB/s, which path), tests in CI with QEMU NVMe, help,
 demo and video</td>

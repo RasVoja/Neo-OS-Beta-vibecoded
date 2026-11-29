@@ -135,16 +135,16 @@ What this means for the steps already made: the job queue per processor (step 12
 
 ### Coding steps for I/O
 
-After step 291 ([CREATIVE-APPS.md](CREATIVE-APPS.md)):
+After step 297 ([GAMES.md](GAMES.md)):
 
 | Step | Work |
 | --- | --- |
-| 292 | NVMe driver in Fortress: a submission and completion queue per core, MSI-X per queue, DMA into program memory through the IOMMU (VT-d, AMD-Vi, SMMU), bounce buffers without one |
-| 293 | Neo I/O rings: shared submission and completion rings for programs and services (io_uring style), many requests in one go, waits only when asked; built on `neo-ring` |
-| 294 | Memory: huge pages for the file cache, NUMA nodes from ACPI SRAT, memory given near the core that asks, Caretaker shows it |
-| 295 | Disk: NVMe namespaces as separate volumes, zstd in the file system layer, readahead profiles by kind of file and *learned at start* |
-| 296 | Graphics: a shared-memory thumbnail cache for Cabinet, Album and the Desk; with the native Xe driver, NVMe to Arc B580 memory through Resizable BAR (peer to peer), with copies as the fallback |
-| 297 | Measuring: `IOSTAT` in Neo DOS and a Caretaker page (queues, depth, MB/s, which path), tests in CI with QEMU NVMe, help, demo and video |
+| 298 | NVMe driver in Fortress: a submission and completion queue per core, MSI-X per queue, DMA into program memory through the IOMMU (VT-d, AMD-Vi, SMMU), bounce buffers without one |
+| 299 | Neo I/O rings: shared submission and completion rings for programs and services (io_uring style), many requests in one go, waits only when asked; built on `neo-ring` |
+| 300 | Memory: huge pages for the file cache, NUMA nodes from ACPI SRAT, memory given near the core that asks, Caretaker shows it |
+| 301 | Disk: NVMe namespaces as separate volumes, zstd in the file system layer, readahead profiles by kind of file and *learned at start* |
+| 302 | Graphics: a shared-memory thumbnail cache for Cabinet, Album and the Desk; with the native Xe driver, NVMe to Arc B580 memory through Resizable BAR (peer to peer), with copies as the fallback |
+| 303 | Measuring: `IOSTAT` in Neo DOS and a Caretaker page (queues, depth, MB/s, which path), tests in CI with QEMU NVMe, help, demo and video |
 
 About **14 person-months**: NVMe queues and IOMMU 4, I/O rings 2.5, huge pages and NUMA 2, namespaces, zstd and readahead 2, GPU P2P and thumbnail cache 2.5 (the native Xe driver itself is counted with the graphics work), measuring and docs 1.
 

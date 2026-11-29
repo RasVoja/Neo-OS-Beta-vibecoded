@@ -135,16 +135,16 @@ Današnji računar nije spor u računanju; spor je u **čekanju**: na disk, na d
 
 ### Koraci kodiranja za U/I
 
-Posle koraka 291 ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)):
+Posle koraka 297 ([GAMES.sr.md](GAMES.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 292 | NVMe drajver u Tvrđavi: red za zahteve i odgovore po jezgru, MSI-X po redu, DMA u memoriju programa kroz IOMMU (VT-d, AMD-Vi, SMMU), baferi za prebacivanje bez njega |
-| 293 | Neo U/I prstenovi: deljeni prstenovi za zahteve i odgovore za programe i servise (na io_uring način), mnogo zahteva odjednom, čeka samo kad se traži; na osnovu `neo-ring` |
-| 294 | Memorija: velike stranice za keš fajlova, NUMA čvorovi iz ACPI SRAT, memorija blizu jezgra koje traži, Domar to pokazuje |
-| 295 | Disk: NVMe imenski prostori kao zasebni volumeni, zstd u sloju fajl sistema, profili čitanja unapred po vrsti fajla i *naučeno pri pokretanju* |
-| 296 | Grafika: keš sličica u deljenoj memoriji za Ormar, Album i Sto; sa izvornim Xe drajverom NVMe u memoriju Arc B580 kroz Resizable BAR (peer to peer), sa kopijama kao rezervom |
-| 297 | Merenje: `IOSTAT` u Neo DOS-u i strana u Domaru (redovi, dubina, MB/s, koji put), testovi u CI-ju sa QEMU NVMe, pomoć, demo i video |
+| 298 | NVMe drajver u Tvrđavi: red za zahteve i odgovore po jezgru, MSI-X po redu, DMA u memoriju programa kroz IOMMU (VT-d, AMD-Vi, SMMU), baferi za prebacivanje bez njega |
+| 299 | Neo U/I prstenovi: deljeni prstenovi za zahteve i odgovore za programe i servise (na io_uring način), mnogo zahteva odjednom, čeka samo kad se traži; na osnovu `neo-ring` |
+| 300 | Memorija: velike stranice za keš fajlova, NUMA čvorovi iz ACPI SRAT, memorija blizu jezgra koje traži, Domar to pokazuje |
+| 301 | Disk: NVMe imenski prostori kao zasebni volumeni, zstd u sloju fajl sistema, profili čitanja unapred po vrsti fajla i *naučeno pri pokretanju* |
+| 302 | Grafika: keš sličica u deljenoj memoriji za Ormar, Album i Sto; sa izvornim Xe drajverom NVMe u memoriju Arc B580 kroz Resizable BAR (peer to peer), sa kopijama kao rezervom |
+| 303 | Merenje: `IOSTAT` u Neo DOS-u i strana u Domaru (redovi, dubina, MB/s, koji put), testovi u CI-ju sa QEMU NVMe, pomoć, demo i video |
 
 Oko **14 čovek-meseci**: NVMe redovi i IOMMU 4, U/I prstenovi 2,5, velike stranice i NUMA 2, imenski prostori, zstd i čitanje unapred 2, GPU P2P i keš sličica 2,5 (sam izvorni Xe drajver se računa uz grafiku), merenje i dokumentacija 1.
 

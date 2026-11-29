@@ -1775,12 +1775,25 @@ where the boot stopped, so:
    [CREATIVE-APPS.md](CREATIVE-APPS.md). The leitmotiv *Ease of look,
    ease of feel, ease of work, and real fun* is official from this day
    (README, STATUS, FEATURES section 6, splash screen plan).
-23. I/O for modern hardware (planned 29 November 2026), steps 292 to
-   297: 292 NVMe with a queue per core and DMA through the IOMMU; 293
-   shared I/O rings in the io_uring way on `neo-ring`; 294 huge pages and
-   NUMA; 295 NVMe namespaces, zstd in the file system, readahead by kind
-   of file; 296 shared thumbnail cache and, with the native Xe driver,
-   NVMe to Arc B580 memory through Resizable BAR; 297 `IOSTAT`, Caretaker
+23. Arcade Hall, the game launcher (planned 29 November 2026), steps
+   292 to 297, a view inside Arcade, no new programs: 292 the Hall with
+   cover tiles, shelves (genre, platform, players, decade), Favourites
+   and Played lately; 293 the game scanner, offline, from MAME's list,
+   the libretro database and the user's folders; 294 the clip on focus
+   (with *Reduced motion*) and attract mode as a screen saver
+   (`BLANKER ARCADE`); 295 gamepad, quick search, couch mode and
+   `ARCADE` in Neo DOS; 296 emulators from upstream through Renewal
+   (Neo patches, tests, signing, ROM set check, rollback); 297 help,
+   demo and video. Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO
+   (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993),
+   EmulationStation (2012), Attract-Mode (2013), Grunch (MorphOS,
+   around 2012). About 8 person-months. See [GAMES.md](GAMES.md).
+24. I/O for modern hardware (planned 29 November 2026), steps 298 to
+   303: 298 NVMe with a queue per core and DMA through the IOMMU; 299
+   shared I/O rings in the io_uring way on `neo-ring`; 300 huge pages and
+   NUMA; 301 NVMe namespaces, zstd in the file system, readahead by kind
+   of file; 302 shared thumbnail cache and, with the native Xe driver,
+   NVMe to Arc B580 memory through Resizable BAR; 303 `IOSTAT`, Caretaker
    page, tests. Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc.,
    1995), io_uring (Linux, 2019). See [ADVANCED.md](ADVANCED.md), X19.
 
@@ -2012,5 +2025,5 @@ ENV:, the Amiga way. In Neo DOS now:
   `boja`, is refused when deleting it (alone and by pattern); the second
   finds it loaded from `ENVARC:`, saves all of `ENV:` and takes both away.
 - Also planned the same day: I/O for modern hardware (X19 in
-  [ADVANCED.md](ADVANCED.md), steps 292 to 297), and MovieShop credited
+  [ADVANCED.md](ADVANCED.md), steps 298 to 303), and MovieShop credited
   to Macro System (Amiga, 1995).

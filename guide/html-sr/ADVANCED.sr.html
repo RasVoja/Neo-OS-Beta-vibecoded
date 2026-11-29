@@ -704,8 +704,7 @@ bafer za prebacivanje, bez NUMA tabele jedan čvor, bez Resizable BAR-a
 kopije; Domar pokazuje koji se put koristi (<em>Disk: NVMe, 24 reda, DMA
 direktno</em>).</p>
 <h3 id="koraci-kodiranja-za-ui">Koraci kodiranja za U/I</h3>
-<p>Posle koraka 291 (<a
-href="CREATIVE-APPS.sr.html">CREATIVE-APPS.sr.md</a>):</p>
+<p>Posle koraka 297 (<a href="GAMES.sr.html">GAMES.sr.md</a>):</p>
 <table>
 <thead>
 <tr class="header">
@@ -715,36 +714,36 @@ href="CREATIVE-APPS.sr.html">CREATIVE-APPS.sr.md</a>):</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>292</td>
+<td>298</td>
 <td>NVMe drajver u Tvrđavi: red za zahteve i odgovore po jezgru, MSI-X
 po redu, DMA u memoriju programa kroz IOMMU (VT-d, AMD-Vi, SMMU), baferi
 za prebacivanje bez njega</td>
 </tr>
 <tr class="even">
-<td>293</td>
+<td>299</td>
 <td>Neo U/I prstenovi: deljeni prstenovi za zahteve i odgovore za
 programe i servise (na io_uring način), mnogo zahteva odjednom, čeka
 samo kad se traži; na osnovu <code>neo-ring</code></td>
 </tr>
 <tr class="odd">
-<td>294</td>
+<td>300</td>
 <td>Memorija: velike stranice za keš fajlova, NUMA čvorovi iz ACPI SRAT,
 memorija blizu jezgra koje traži, Domar to pokazuje</td>
 </tr>
 <tr class="even">
-<td>295</td>
+<td>301</td>
 <td>Disk: NVMe imenski prostori kao zasebni volumeni, zstd u sloju fajl
 sistema, profili čitanja unapred po vrsti fajla i <em>naučeno pri
 pokretanju</em></td>
 </tr>
 <tr class="odd">
-<td>296</td>
+<td>302</td>
 <td>Grafika: keš sličica u deljenoj memoriji za Ormar, Album i Sto; sa
 izvornim Xe drajverom NVMe u memoriju Arc B580 kroz Resizable BAR (peer
 to peer), sa kopijama kao rezervom</td>
 </tr>
 <tr class="even">
-<td>297</td>
+<td>303</td>
 <td>Merenje: <code>IOSTAT</code> u Neo DOS-u i strana u Domaru (redovi,
 dubina, MB/s, koji put), testovi u CI-ju sa QEMU NVMe, pomoć, demo i
 video</td>
