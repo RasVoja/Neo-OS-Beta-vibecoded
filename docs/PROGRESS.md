@@ -2273,3 +2273,27 @@ volume, BOOTLOG usb and the GUI Restart work. Fixed after it:
   Idea for later: a "Zen index" after the benchmark (78 lines of BOOTLOG,
   the owner's joke on 42).
 - Test list: [REAL-PC-TEST.md](REAL-PC-TEST.md) (4g) and its Serbian copy.
+## Step 139: resize by the edges, double click to maximize
+
+The owner asked (29 November 2026) that windows change size by their
+edges and corners, and that a double click on the title bar maximize.
+
+- A press on a program window's right edge, bottom edge or lower right
+  corner (6 pixels) and a drag change its size, down to 120 x 40 inside
+  and up to the desk above the Bar. While it changes, the window is drawn
+  directly; when the button goes up it gets a new picture (step 127) of
+  its new size.
+- A double click on the title bar (two presses within half a second)
+  makes the window fill the desk above the Bar; a second double click
+  puts it back where it was, as large as it was.
+- The program keeps drawing at its own size for now: its pixels show from
+  the top left, cut when the window is smaller and with white around them
+  when it is larger. It is told the new inside (`EVENT_RESIZE`, tag 19,
+  width << 16 | height), so a program that can draw at any size can do it
+  (Neo Kit's windows will).
+- The Welcome window keeps its size.
+- Inspired by: the size gadget (Amiga, 1985), the zoom box (Macintosh,
+  1987), the double click on the title bar (Windows 95, 1995).
+- Test: the kernel's window test (`click_test`) drags hello-window's
+  corner larger, maximizes and restores it with double clicks and drags
+  it back to its own size.
