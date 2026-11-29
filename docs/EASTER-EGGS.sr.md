@@ -36,7 +36,7 @@ Omaž loptici koja skače iz starih Amiga demoa, nacrtan na naš način: **plati
 
 Vizuelni motiv iza imena *Platinum*: komad uglačane platine, srebrnobeo, preko kog prelazi meko hladno svetlo (omaž Platinum izgledu Mac OS 8 i 9, u našem crtežu).
 
-- **Pozadina ekrana pri paljenju**: komad leži u sredini, svetlo jednom pređe preko njega, zatim se pojave Dijana i ime *Neo Boing Platinum OS*. *U planu.*
+- **Pozadina ekrana pri paljenju**: komad leži u sredini, svetlo jednom pređe preko njega, zatim se pojave Dijana i ime *Neo Boing Platinum OS*, a ispod njih sitnim slovima lajtmotiv: *Lako za oko, lako za ruku, lako za rad, i prava zabava.* *U planu.*
 - **Animirani uvod** za videe i prvo pokretanje (2 do 3 sekunde, preskače se bilo kojim tasterom). *U planu.*
 - Boje vizuelnog identiteta: platina `#E5E4E2`, svetlo srebro `#F4F4F2`, senka `#8A8D91`, i Dijanina crvena `#C8102E` za zvezdu. Tema *Neo Platina* ih koristi.
 

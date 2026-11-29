@@ -28,7 +28,7 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1 id="nbpos-feature-list">NBPOS feature list</h1>
 <p><strong>English</strong> · <a href="../html-sr/FEATURES.sr.html">Srpski</a> ·
-Updated 28 November 2026</p>
+Updated 29 November 2026</p>
 <p>One page with everything NBPOS (Neo Boing Platinum OS) does or plans
 to do, tagged by scope. Details live in <a
 href="STATUS.html">STATUS.md</a> (milestones), the specification (PDF) and
@@ -770,6 +770,40 @@ href="ADVANCED.html">ADVANCED.md</a>).</li>
 <li>Coding steps 274 to 285, about 18 person-months (Potjera counted
 apart, about 14). No new programs.</li>
 </ul>
+<p><strong>Video, the trade of our day</strong> (added 29 November 2026;
+details in <a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>)</p>
+<ul>
+<li><strong>FilmCraft is the default video program [lite]</strong>, with
+the pro path inside it, not in a new program. One video, three jobs:
+<strong>FFV1</strong> (lossless master for editing and archive),
+<strong>ProRes or DNxHR proxies</strong> (smooth cutting),
+<strong>AV1</strong> (delivery to the web and YouTube).</li>
+<li><strong>Proxy editing [lite]:</strong> proxies are made in the
+background for 4K or on slow machines, you cut on them, the export reads
+the originals at full resolution; a <em>Proxy / Original</em> switch
+above the preview.</li>
+<li><strong>Codecs out of the box [lite]:</strong> H.264, H.265/HEVC,
+AV1, VP9, FFV1 and DNxHR read and write, ProRes read (and written as a
+proxy), through FFmpeg and MLT; licence check for H.264 and H.265 before
+the first release.</li>
+<li><strong>Hardware encoding and decoding [lite]:</strong> Intel Arc
+B580 with AV1 encode (VA-API and oneVPL, <code>xe</code> driver), AMD
+through VA-API, NVIDIA NVENC (with the NVIDIA driver), the processor as
+fallback (SVT-AV1, x264, x265); the engine in use is shown in one
+line.</li>
+<li><strong>Convert to… [lite]:</strong> right-click a video in Cabinet,
+Album, Letter or Channel, choose <em>Web</em>, <em>Phone</em>,
+<em>Archive</em>, <em>YouTube</em> or <em>For editing</em>; runs in the
+background (the VideoCraft engine, HandBrake and FFmpeg) on the graphics
+card when it can; Smart Drop offers <em>Small for mail</em>;
+<code>CONVERT</code> in Neo DOS.</li>
+<li>Inspired by: Cinelerra (Heroine Virtual, Linux, 2002) and
+Cinelerra-GG (Linux, 2010s), the proxy workflow of DaVinci Resolve
+(Blackmagic Design, 2010s), MovieShop (Amiga, 1990s, VLab Motion; maker
+and year to be checked), HandBrake presets (2003).</li>
+<li>Coding steps 286 to 291, about 9 person-months. No new
+programs.</li>
+</ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
 9 from Bell Labs and to Ed Wood's film <em>Plan 9 from Outer
 Space</em>)</p>
@@ -1066,7 +1100,32 @@ and the Startup Editor with the cost of every line</li>
 <li>Your settings as versions: every program's settings in its own
 <code>ENV:</code> folder, ten versions back, never touched by an
 update</li>
+<li>One video, three jobs: lossless master, proxies and AV1 delivery in
+FilmCraft, <em>Convert to…</em> by right-click on any video</li>
 </ol>
+<h2 id="6-leitmotiv-and-slogans-marketing">6. Leitmotiv and slogans
+(marketing)</h2>
+<p>The official leitmotiv, since 29 November 2026:</p>
+<blockquote>
+<p><strong>Ease of look, ease of feel, ease of work, and real
+fun.</strong></p>
+</blockquote>
+<ul>
+<li><strong>Ease of look:</strong> calm, readable screens (Neo Silver,
+First Desk, ICE Look). <strong>Ease of feel:</strong> the same keys and
+menus everywhere, Dijana who never interrupts. <strong>Ease of
+work:</strong> one program per job, more inside it. <strong>Real
+fun:</strong> games, retro, Hidden Treasure.</li>
+<li>Slogans that go with it: <em>Just open the toolbox and work.</em> ·
+<em>The best files are yours to view, use and make.</em> · <em>Jack of
+all trades.</em></li>
+<li>Where it appears: under the title of the README and in the brochure;
+on the <strong>splash screen</strong> under the name <em>Neo Boing
+Platinum OS</em> (small type, planned with the platinum piece, <a
+href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
+in About and at the end of the videos. The motto <em>Every idea has its
+place</em> stays with DreamCatcher.</li>
+</ul>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NETWORK-DATA.html">NETWORK-DATA.md</a> · <a
 href="AMIGA.html">AMIGA.md</a> · <a

@@ -29,7 +29,7 @@
 <h1 id="kreativni-programi-filmcraft-photocraft-i-album">Kreativni
 programi: FilmCraft, PhotoCraft i Album</h1>
 <p><a href="../html-en/CREATIVE-APPS.html">English</a> · <strong>Srpski</strong> ·
-Plan, osveženo 27. novembra 2026.</p>
+Plan, osveženo 29. novembra 2026.</p>
 <p>Sva tri su <strong>[lite]</strong>: rade na običnom x86_64 i ARM
 hardveru i ne čekaju Neo hardver. Svaki prvo radi kao zreo slobodan
 program u <strong>Linux kutiji</strong> (preko Flatpaka), pod
@@ -86,6 +86,218 @@ FilmCraft, prati se kao mogući kasniji motor; još je u ranoj fazi
 <li><strong>Prvo treba.</strong> Linux kutija, zvučni server, GPU ili
 softversko iscrtavanje preko Mese.</li>
 </ul>
+<h2
+id="filmcraft-za-današnji-video-rad-dodato-29-novembra-2026">FilmCraft
+za današnji video rad (dodato 29. novembra 2026)</h2>
+<p>Video je jedna od svakodnevnih delatnosti našeg doba: školski
+projekti, porodični filmovi, kanali, male firme i studiji. Zato je
+FilmCraft <strong>podrazumevani video program</strong> NBPOS-a, a
+profesionalni put živi u njemu. Novi program se ne dodaje: profesionalni
+režimi su režimi FilmCraft-a, a brza konverzija koristi VideoCraft motor
+(HandBrake i FFmpeg, <a
+href="EVERYDAY-APPS.sr.html">EVERYDAY-APPS.sr.md</a>) desnim klikom bilo
+gde. Sve ovde je <strong>[lite]</strong>: traži FFmpeg, MLT i grafičke
+drajvere, nikad Neo hardver.</p>
+<h3 id="jedan-video-tri-posla">Jedan video, tri posla</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Posao</th>
+<th>Format koji FilmCraft bira</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Čuvanje i montaža (original)</strong></td>
+<td><strong>FFV1</strong> u Matroski (MKV), zvuk u FLAC-u</td>
+<td>Bez gubitka i otvoren (IETF RFC 9043); filmski arhivi ga koriste;
+svaka kopija je tačna</td>
+</tr>
+<tr class="even">
+<td><strong>Glatko sečenje (proksi)</strong></td>
+<td><strong>ProRes 422 Proxy ili LT</strong>, ili <strong>DNxHR
+LB</strong>; mali H.264 na najslabijim mašinama</td>
+<td>Svaki kadar stoji sam za sebe, pa premotavanje i sečenje ostaju
+glatki i na Raspberry Pi 5</td>
+</tr>
+<tr class="odd">
+<td><strong>Objava (deljenje i slanje)</strong></td>
+<td><strong>AV1</strong> (sa Opus zvukom) za veb, YouTube i kopije za
+deljenje; H.264 za stare uređaje</td>
+<td>AV1 je otvoren i bez licencnih naknada i daje manji fajl od H.264
+pri istom kvalitetu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kodeci-odmah-po-instalaciji">Kodeci odmah po instalaciji</h3>
+<ul>
+<li>Čitanje i pisanje: <strong>H.264</strong>,
+<strong>H.265/HEVC</strong>, <strong>AV1</strong>, <strong>VP9</strong>,
+<strong>FFV1</strong>, DNxHR; <strong>ProRes</strong>: čitanje, a
+pisanje samo kao proksi. Sve preko FFmpeg-a i MLT-a (motor ispod
+Kdenlive-a).</li>
+<li>Svojstva video fajla u Ormaru pokazuju kodek, veličinu, broj kadrova
+u sekundi, dubinu boje i prostor boja (video tip podataka, iz
+<code>ffprobe</code>).</li>
+<li>H.264 i H.265 su u nekim zemljama pokriveni patentima. Pre prvog
+izdanja proveravamo kako se isporučuju (FFmpeg u Linux kutiji, kodeci
+grafičke kartice ili poseban paket kodeka, kao kod nekih Linux
+distribucija); ovo je <em>za proveru</em>.</li>
+</ul>
+<h3 id="montaža-preko-proksija">Montaža preko proksija</h3>
+<ul>
+<li>Kad je snimak 4K ili veći, ili je mašina spora (Raspberry Pi 5),
+FilmCraft pravi <strong>proksi fajlove u pozadini</strong> dok ti već
+radiš. Montiraš lake proksije; konačni izvoz uvek čita <strong>originale
+u punoj rezoluciji</strong>.</li>
+<li>Jedan prekidač iznad pregleda, <strong>Proksi / Original</strong>,
+pokazuje šta gledaš. Proksiji žive u kešu koji Domar može da
+očisti.</li>
+<li>Kdenlive već ima proksi klipove; NBPOS ih čini automatskim i
+podrazumevanim.</li>
+</ul>
+<h3 id="hardversko-kodiranje-i-dekodiranje">Hardversko kodiranje i
+dekodiranje</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Grafika</th>
+<th>Kako</th>
+<th>Šta radi u hardveru</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Intel Arc B580</strong> (Battlemage, test mašina)</td>
+<td>VA-API i oneVPL (Quick Sync), <code>xe</code> drajver, podrška za
+Battlemage od Linuxa 6.12</td>
+<td><strong>AV1 kodiranje i dekodiranje</strong>, HEVC i H.264 kodiranje
+i dekodiranje, VP9 dekodiranje</td>
+</tr>
+<tr class="even">
+<td><strong>AMD</strong> (Zen 2 APU, Radeon)</td>
+<td>VA-API preko Mese (VCN)</td>
+<td>H.264 i HEVC kodiranje i dekodiranje; AV1 kodiranje od Radeon RX
+7000 (RDNA 3)</td>
+</tr>
+<tr class="odd">
+<td><strong>NVIDIA</strong></td>
+<td>NVENC i NVDEC</td>
+<td>H.264 i HEVC; AV1 kodiranje od GeForce RTX 40; traži NVIDIA drajver,
+koji korisnik sam bira da instalira</td>
+</tr>
+<tr class="even">
+<td><strong>Raspberry Pi 5</strong></td>
+<td>V4L2</td>
+<td>Samo HEVC dekodiranje; kodiranje ide na procesoru, pa su proksiji
+ovde najvažniji</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>FilmCraft sam bira motor i pokazuje ga u jednom redu (<em>Izvoz na
+Intel Arc-u, AV1</em>). Bez hardverskog kodera koristi procesor
+(SVT-AV1, x264, x265). Vulkan Video dolazi kasnije, kad ga drajveri budu
+imali.</li>
+<li>Domar pokazuje izvoz koji traje kao zadatak, sa motorom i
+temperaturom.</li>
+</ul>
+<h3 id="konvertuj-u-desnim-klikom">Konvertuj u… desnim klikom</h3>
+<ul>
+<li>Desni klik na video u Ormaru, Albumu, Pismu ili preuzimanjima
+Kanala, pa <strong>Konvertuj u…</strong> i preset:
+<ul>
+<li><strong>Veb</strong>: AV1 i Opus u WebM-u (ili H.264 MP4 da radi
+svuda)</li>
+<li><strong>Mobilni</strong>: 1080p H.264 ili HEVC, mali</li>
+<li><strong>Arhiva</strong>: FFV1 i FLAC u MKV-u, bez gubitka</li>
+<li><strong>YouTube</strong>: AV1 ili H.264 sa protokom koji YouTube
+preporučuje</li>
+<li><strong>Za montažu</strong>: ProRes ili DNxHR proksi</li>
+</ul></li>
+<li>Radi u pozadini, na grafičkoj kartici kad može, vidi se kao zadatak
+u Domaru, a Dijana ostavi tihu poruku kad je gotovo. <strong>Smart
+Drop</strong>: spusti video na Pismo i pre nego što pustiš ponudi se
+<em>Malo za poštu</em>.</li>
+<li>Više fajlova odjednom: označi ih sve, isti meni. Neo DOS dobija
+<code>CONVERT film.mkv TO web</code>.</li>
+</ul>
+<h3 id="šta-očekivati-procena-nije-mereno">Šta očekivati (procena, nije
+mereno)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mašina</th>
+<th>FilmCraft</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raspberry Pi 5 (8 GB)</td>
+<td>1080p montaža sa proksijima; izvoz na procesoru, sporiji od realnog
+vremena</td>
+</tr>
+<tr class="even">
+<td>AMD Zen 2 PC (referenca)</td>
+<td>4K sa proksijima; 1080p AV1 izvoz na procesoru oko realnog
+vremena</td>
+</tr>
+<tr class="odd">
+<td>Test mašina: Threadripper PRO 3945WX, 64 GB, Intel Arc B580</td>
+<td>4K vremenska linija glatka sa proksijima; AV1 izvoz na Arc-u
+nekoliko puta brži od realnog vremena</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspirisano-sa">Inspirisano sa</h3>
+<p>Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija
+(Linux, 2010-te); proksi i „optimized media” tok rada iz DaVinci
+Resolve-a (Blackmagic Design, 2010-te); MovieShop (Amiga, 1990-te,
+editor za karticu VLab Motion; proizvođač i godina za proveru); preseti
+iz HandBrake-a (2003).</p>
+<h3 id="koraci-kodiranja-286-do-291-oko-9-čovek-meseci">Koraci kodiranja
+286 do 291 (oko 9 čovek-meseci)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>286</td>
+<td>Skup kodeka FFmpeg i MLT u Linux kutiji; video tip podataka
+(Svojstva iz <code>ffprobe</code>); provera licenci kodeka</td>
+</tr>
+<tr class="even">
+<td>287</td>
+<td>Prepoznavanje hardverskog motora (VA-API, oneVPL, NVENC, V4L2) i red
+sa motorom; rezerva na procesoru</td>
+</tr>
+<tr class="odd">
+<td>288</td>
+<td>Automatski proksiji u pozadini, prekidač <em>Proksi / Original</em>,
+izvoz iz originala; keš u Domaru</td>
+</tr>
+<tr class="even">
+<td>289</td>
+<td>Tri posla kao preseti izvoza u FilmCraft-u: Original (FFV1), Proksi
+(ProRes ili DNxHR), Objava (AV1)</td>
+</tr>
+<tr class="odd">
+<td>290</td>
+<td><em>Konvertuj u…</em> u Ormaru, Albumu, Pismu i Kanalu, Smart Drop
+<em>Malo za poštu</em>, <code>CONVERT</code> u Neo DOS-u, zadatak u
+pozadini i Dijanina poruka</td>
+</tr>
+<tr class="even">
+<td>291</td>
+<td>Strane pomoći, HTML demo i kratak video (SR i EN)</td>
+</tr>
+</tbody>
+</table>
 <h2 id="photocraft-editor-slika-gimp-i-inkscape">PhotoCraft: editor
 slika (GIMP i Inkscape)</h2>
 <ul>
@@ -122,7 +334,8 @@ podataka za formate.</li>
 <ol type="1">
 <li>Linux kutija sa Flatpakom.</li>
 <li>Album (gThumb), najmanji i najviše korišćen.</li>
-<li>FilmCraft (Kdenlive) i PhotoCraft (GIMP i Inkscape).</li>
+<li>FilmCraft (Kdenlive) i PhotoCraft (GIMP i Inkscape); zatim
+profesionalni video put FilmCraft-a (koraci 286 do 291).</li>
 <li>Neo Kit interfejsi za sva tri, posle radne površine.</li>
 </ol>
 </body>

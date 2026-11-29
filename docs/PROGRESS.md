@@ -1762,6 +1762,19 @@ where the boot stopped, so:
    [ADVANCED.md](ADVANCED.md), [INSTALLER.md](INSTALLER.md),
    [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md).
    The Potjera combat racer is in the games plan ([GAMES.md](GAMES.md)).
+22. Video, the trade of our day (planned 29 November 2026), steps 286
+   to 291, inside FilmCraft and VideoCraft, no new programs: 286 the
+   FFmpeg and MLT codec set and the video datatype; 287 hardware engine
+   detection (VA-API, oneVPL for Intel Arc AV1, NVENC, V4L2) with
+   processor fallback; 288 automatic proxies and the *Proxy / Original*
+   switch; 289 the three jobs as export presets (FFV1 master, ProRes or
+   DNxHR proxy, AV1 delivery); 290 *Convert to…* by right-click, Smart
+   Drop *Small for mail* and `CONVERT` in Neo DOS; 291 help, demo and
+   video. Inspired by: Cinelerra (Linux, 2002), DaVinci Resolve proxies
+   (Blackmagic Design, 2010s), MovieShop (Amiga, 1990s). See
+   [CREATIVE-APPS.md](CREATIVE-APPS.md). The leitmotiv *Ease of look,
+   ease of feel, ease of work, and real fun* is official from this day
+   (README, STATUS, FEATURES section 6, splash screen plan).
 
 ## Reset keys and console print lock
 

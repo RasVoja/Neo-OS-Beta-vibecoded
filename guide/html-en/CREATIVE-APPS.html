@@ -29,7 +29,7 @@
 <h1 id="creative-apps-filmcraft-photocraft-and-album">Creative apps:
 FilmCraft, PhotoCraft and Album</h1>
 <p><strong>English</strong> · <a href="../html-sr/CREATIVE-APPS.sr.html">Srpski</a> ·
-Plan, updated 27 November 2026</p>
+Plan, updated 29 November 2026</p>
 <p>All three are <strong>[lite]</strong>: they run on generic x86_64 and
 ARM hardware and do not wait for Neo hardware. Each one first runs as a
 mature free program in the <strong>Linux box</strong> (through Flatpak),
@@ -86,6 +86,217 @@ FilmCraft, is watched as a possible later engine; it is still early
 <li><strong>Needs first.</strong> Linux box, audio server, GPU or
 software rendering through Mesa.</li>
 </ul>
+<h2
+id="filmcraft-for-todays-video-work-added-29-november-2026">FilmCraft
+for today's video work (added 29 November 2026)</h2>
+<p>Video is one of the everyday trades of our time: school projects,
+family films, channels, small businesses and studios. So FilmCraft is
+the <strong>default video program</strong> of NBPOS, and the
+professional path lives inside it. No new program is added: the pro
+modes are FilmCraft modes, and quick conversion uses the VideoCraft
+engine (HandBrake and FFmpeg, <a
+href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a>) from a right-click
+anywhere. Everything here is <strong>[lite]</strong>: it needs FFmpeg,
+MLT and the graphics drivers, never Neo hardware.</p>
+<h3 id="one-video-three-jobs">One video, three jobs</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Job</th>
+<th>Format FilmCraft picks</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Keep and edit (master)</strong></td>
+<td><strong>FFV1</strong> in Matroska (MKV), sound in FLAC</td>
+<td>Lossless and open (IETF RFC 9043); film archives use it; every
+generation is an exact copy</td>
+</tr>
+<tr class="even">
+<td><strong>Cut smoothly (proxy)</strong></td>
+<td><strong>ProRes 422 Proxy or LT</strong>, or <strong>DNxHR
+LB</strong>; a small H.264 on the weakest machines</td>
+<td>Every frame stands alone, so scrubbing and cutting stay smooth even
+on a Raspberry Pi 5</td>
+</tr>
+<tr class="odd">
+<td><strong>Deliver (share and publish)</strong></td>
+<td><strong>AV1</strong> (with Opus sound) for the web, YouTube and
+copies to share; H.264 for old devices</td>
+<td>AV1 is open and royalty-free and gives a smaller file than H.264 at
+the same quality</td>
+</tr>
+</tbody>
+</table>
+<h3 id="codecs-out-of-the-box">Codecs out of the box</h3>
+<ul>
+<li>Read and write: <strong>H.264</strong>, <strong>H.265/HEVC</strong>,
+<strong>AV1</strong>, <strong>VP9</strong>, <strong>FFV1</strong>,
+DNxHR; <strong>ProRes</strong>: read, and written only as a proxy. All
+through FFmpeg and MLT (the engine under Kdenlive).</li>
+<li>Properties of a video file in Cabinet show codec, size, frame rate,
+bit depth and colour space (the video datatype, from
+<code>ffprobe</code>).</li>
+<li>H.264 and H.265 are covered by patents in some countries. Before the
+first release we check how they ship (FFmpeg in the Linux box, the
+codecs of the graphics card, or a separate codec pack as some Linux
+distributions do); this is <em>to be checked</em>.</li>
+</ul>
+<h3 id="proxy-editing">Proxy editing</h3>
+<ul>
+<li>When a clip is 4K or larger, or the machine is slow (Raspberry Pi
+5), FilmCraft makes <strong>proxy files in the background</strong> while
+you already work. You edit the light proxies; the final export always
+reads the <strong>originals at full resolution</strong>.</li>
+<li>One switch above the preview, <strong>Proxy / Original</strong>,
+shows which one you see. Proxies live in a cache that Caretaker can
+clean.</li>
+<li>Kdenlive already has proxy clips; NBPOS makes them automatic and the
+default.</li>
+</ul>
+<h3 id="hardware-encoding-and-decoding">Hardware encoding and
+decoding</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Graphics</th>
+<th>How</th>
+<th>What it does in hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Intel Arc B580</strong> (Battlemage, the test machine)</td>
+<td>VA-API and oneVPL (Quick Sync), <code>xe</code> driver, Battlemage
+support from Linux 6.12</td>
+<td><strong>AV1 encode and decode</strong>, HEVC and H.264 encode and
+decode, VP9 decode</td>
+</tr>
+<tr class="even">
+<td><strong>AMD</strong> (Zen 2 APUs, Radeon)</td>
+<td>VA-API through Mesa (VCN)</td>
+<td>H.264 and HEVC encode and decode; AV1 encode from Radeon RX 7000
+(RDNA 3)</td>
+</tr>
+<tr class="odd">
+<td><strong>NVIDIA</strong></td>
+<td>NVENC and NVDEC</td>
+<td>H.264 and HEVC; AV1 encode from GeForce RTX 40; needs the NVIDIA
+driver, which the user chooses to install</td>
+</tr>
+<tr class="even">
+<td><strong>Raspberry Pi 5</strong></td>
+<td>V4L2</td>
+<td>HEVC decode only; encoding runs on the processor, so proxies matter
+most here</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>FilmCraft picks the engine by itself and shows it in one line
+(<em>Exporting on Intel Arc, AV1</em>). With no hardware encoder it uses
+the processor (SVT-AV1, x264, x265). Vulkan Video comes later, when the
+drivers have it.</li>
+<li>Caretaker shows a running export as a task, with the engine and the
+temperature.</li>
+</ul>
+<h3 id="convert-to-by-right-click">Convert to… by right-click</h3>
+<ul>
+<li>Right-click a video in Cabinet, Album, Letter or Channel's downloads
+and choose <strong>Convert to…</strong>, then a preset:
+<ul>
+<li><strong>Web</strong>: AV1 and Opus in WebM (or H.264 MP4 for the
+widest reach)</li>
+<li><strong>Phone</strong>: 1080p H.264 or HEVC, small</li>
+<li><strong>Archive</strong>: FFV1 and FLAC in MKV, lossless</li>
+<li><strong>YouTube</strong>: AV1 or H.264 at the bit rate YouTube
+recommends</li>
+<li><strong>For editing</strong>: ProRes or DNxHR proxy</li>
+</ul></li>
+<li>It runs in the background on the graphics card when it can, shows as
+a task in Caretaker, and Dijana leaves a quiet note when it is done.
+<strong>Smart Drop</strong>: drop a video onto Letter and <em>Small for
+mail</em> is offered before you let go.</li>
+<li>Many files at once: select them all, same menu. Neo DOS gets
+<code>CONVERT film.mkv TO web</code>.</li>
+</ul>
+<h3 id="what-to-expect-estimate-not-measured">What to expect (estimate,
+not measured)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Machine</th>
+<th>FilmCraft</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raspberry Pi 5 (8 GB)</td>
+<td>1080p editing with proxies; export on the processor, slower than
+real time</td>
+</tr>
+<tr class="even">
+<td>AMD Zen 2 PC (reference)</td>
+<td>4K with proxies; 1080p AV1 export on the processor about real
+time</td>
+</tr>
+<tr class="odd">
+<td>Test machine: Threadripper PRO 3945WX, 64 GB, Intel Arc B580</td>
+<td>4K timeline smooth with proxies; AV1 export on the Arc several times
+faster than real time</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspired-by">Inspired by</h3>
+<p>Cinelerra (Heroine Virtual, Linux, 2002) and its Cinelerra-GG line
+(Linux, 2010s); the proxy and optimized-media workflow of DaVinci
+Resolve (Blackmagic Design, 2010s); MovieShop (Amiga, 1990s, the editor
+for the VLab Motion card; maker and year to be checked); presets from
+HandBrake (2003).</p>
+<h3 id="coding-steps-286-to-291-about-9-person-months">Coding steps 286
+to 291 (about 9 person-months)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>286</td>
+<td>FFmpeg and MLT codec set in the Linux box; the video datatype
+(Properties from <code>ffprobe</code>); codec licence check</td>
+</tr>
+<tr class="even">
+<td>287</td>
+<td>Hardware engine detection (VA-API, oneVPL, NVENC, V4L2) and the
+engine line; processor fallback</td>
+</tr>
+<tr class="odd">
+<td>288</td>
+<td>Automatic proxies in the background, the <em>Proxy / Original</em>
+switch, export from originals; cache in Caretaker</td>
+</tr>
+<tr class="even">
+<td>289</td>
+<td>The three jobs as FilmCraft export presets: Master (FFV1), Proxy
+(ProRes or DNxHR), Deliver (AV1)</td>
+</tr>
+<tr class="odd">
+<td>290</td>
+<td><em>Convert to…</em> in Cabinet, Album, Letter and Channel, Smart
+Drop <em>Small for mail</em>, <code>CONVERT</code> in Neo DOS,
+background task and Dijana's note</td>
+</tr>
+<tr class="even">
+<td>291</td>
+<td>Help pages, an HTML demo and a short video (SR and EN)</td>
+</tr>
+</tbody>
+</table>
 <h2 id="photocraft-image-editor-gimp-and-inkscape">PhotoCraft: image
 editor (GIMP and Inkscape)</h2>
 <ul>
@@ -119,7 +330,8 @@ Datatypes for formats.</li>
 <ol type="1">
 <li>Linux box with Flatpak.</li>
 <li>Album (gThumb), the smallest and most used.</li>
-<li>FilmCraft (Kdenlive) and PhotoCraft (GIMP and Inkscape).</li>
+<li>FilmCraft (Kdenlive) and PhotoCraft (GIMP and Inkscape); then
+FilmCraft's pro video path (steps 286 to 291).</li>
 <li>Neo Kit interfaces for all three, after the desktop.</li>
 </ol>
 </body>

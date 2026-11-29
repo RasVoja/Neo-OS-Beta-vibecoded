@@ -2,6 +2,8 @@
 
 [English](STATUS.md) · **Srpski** · Ažurirano 29. novembra 2026.
 
+> **Lako za oko, lako za ruku, lako za rad, i prava zabava.** (zvanični lajtmotiv) · *Samo otvori kutiju s alatom i radi.* · *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.* · *Majstor za sve.*
+
 Ova strana prati šta je urađeno, a šta planirano, oblast po oblast. Takođe određuje **prag za doprinose**: trenutak kada se kod seli iz privatnog radnog repozitorijuma u ovaj, da bi drugi mogli da ga izgrade, pokrenu i dopune. Prag je dostignut 18. novembra 2026. i razvoj se nastavlja ovde.
 
 ## Oznake
@@ -30,6 +32,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
 | **Neo BASIC iz SuperBASIC-a, NextBASIC-a i BASIC-a 65; tema ICE Look** (dodato 29. novembra 2026) | Procedure, petlje sa imenom, `SELect ON`, sečenje, `WHEN ERRor`, fajlovi, kanali, zadaci i formatiranje iz Toolkit II, matrice, sprajtovi i `PLAY` preko PhotoCraft-a i Gramofona, podeljeni uređivač sa `RENUM`, taster za zamrzavanje u Neo BASIC-u i Arkadi; tema u QL stilu sa bojama papira i mastila i tema u SymbOS stilu; pločice kao zadaci sa porukama; vidi [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [THEMES.sr.md](THEMES.sr.md) | [lite]: koraci 258 do 269; oko 20 čovek-meseci. Bez novih programa |
 | **Ideje iz OS-9** (dodato 29. novembra 2026) | Moduli provereni pre upotrebe (provera drajvera), deljeni moduli sa brojačem veza i `MDIR`, imenovani deljeni podaci između pločica, grupe zadataka Sistem/Tvoji/U pozadini, starenje prioriteta; vidi [ADVANCED.sr.md](ADVANCED.sr.md) | [lite]: koraci 270 do 273; oko 6 čovek-meseci |
 | **Handleri, podešavanja, ažuriranja, brzina i zabava** (dodato 29. novembra 2026) | Handleri `NIL:`, `PIPE:`, `TCP:`, `UDP:` i `SPEAK` u Neo DOS-u; podešavanja u `ENV:` po programu sa deset verzija i bekapom; Obnova sa jednim dugmetom i diferencijalnim ažuriranjima (po MorphOS Grunch-u); AutoTune; čuvari ekrana iz Skrivene škrinje; vidžet vesti sa kategorijama, redom bez interneta i filterom po rečima; pravila ICE Look-a u tamnoj i kontrastnoj temi; borbena vožnja Potjera (plan igara); vidi [NEO-DOS.sr.md](NEO-DOS.sr.md), [ADVANCED.sr.md](ADVANCED.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md), [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [GAMES.sr.md](GAMES.sr.md) | [lite]: koraci 274 do 285; oko 18 čovek-meseci. Bez novih programa |
+| **Video, delatnost današnjice** (dodato 29. novembra 2026) | FilmCraft kao podrazumevani video program: FFV1 original, ProRes ili DNxHR proksiji napravljeni u pozadini, AV1 objava, H.264/HEVC/AV1/VP9/FFV1 odmah po instalaciji, hardversko kodiranje (Intel Arc AV1, AMD VA-API, NVIDIA NVENC), *Konvertuj u…* desnim klikom sa presetima Veb, Mobilni, Arhiva, YouTube; vidi [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) | [lite]: koraci 286 do 291; oko 9 čovek-meseci. Bez novih programa |
 | **Pristupačnost** (dodato 28. novembra 2026) | Tema visokog kontrasta, rad samo tastaturom, čitač ekrana preko AT-SPI2 (Orca), skalabilan interfejs, manje pokreta; vidi [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) | [lite]: koraci kodiranja 150 do 159, uz desktop i Neo Kit |
 
 ## Ciljevi za M1 po oblastima
