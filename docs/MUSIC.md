@@ -1,10 +1,10 @@
-# Music and everyday apps: HippoPlayer, qBittorrent, Hydrogen, trackers, the Neo CD player
+# Music and everyday apps: HippoPlayer, qBittorrent, Hydrogen, trackers, the Neo CD player, Sonic Weapon
 
 **English** · [Srpski](MUSIC.sr.md) · Plan, 27 November 2026, updated 29 November 2026
 
 Decisions of the project owner, with what each one needs first. Licences are as found on 27 November 2026 and must be read again in the project's own files before any code is merged. NBPOS is GPLv3-or-later; a program under another licence ships as a **separate program** (see the rule in [AMIGA.md](AMIGA.md)).
 
-**Scope: all seven items are [lite].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
+**Scope: all eight items are [lite].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
 
 | # | Item | Licence (to re-check) | Plan | Needs first |
 | --- | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 | M5 | **Tracker** (OpenMPT with features of Schism Tracker and MilkyTracker) | OpenMPT BSD-3-Clause; Schism and MilkyTracker GPL (to check) | **Decided 27 November 2026: a Neo tracker**, built on libopenmpt, that adds Schism's and MilkyTracker's keyboard workflow and features. OpenMPT itself is Windows-only; running it in the Windows box stays an optional fallback | Audio server, MIDI ports |
 | M6 | **Mutual exchange** between tracker, Hydrogen and the beatmaker | n/a | Live MIDI between programs through named Exec-N ports (`midi.*`, plus USB MIDI devices). Stems as WAV files: each program exports to one shared Stems folder, others see new files at once (a Cabinet trigger) and can import them | M3 and M5, message ports (done) |
 | M7 | **Disc mode, the Neo CD player** (a mode of Gramophone, not a new program) | libcdio GPL-3.0-or-later, GStreamer LGPL (to check) | Audio CD, files, internet radio and podcasts with the look of the 3DO and CDTV/CD32 players: spinning disc, cover art found by itself, Concert mode, rip to library; see below | Audio server, USB mass storage, Neo Kit |
+| M8 | **Sonic Weapon, the sound system**, and the **music widget** with media keys ([WIDGETS.md](WIDGETS.md)) | ALSA LGPL/GPL, PipeWire MIT (to check) | One sound path from a Sound Blaster 16 to pro cards: HDA/AC'97/USB → ALSA → PipeWire, the best mode found by itself; Gramophone minimised is a widget; media keys and voice commands; see below | Linux driver domain, USB, Neo Kit |
 
 **Since 28 November 2026** the beatmaker (M4) and the tracker (M5) are not separate programs: they live in Gramophone's **Production** mode, by the rule *grow a program before adding one* ([MORE-IN-EACH.md](MORE-IN-EACH.md), E4).
 
@@ -70,9 +71,38 @@ Needs first: the audio driver and audio server (step 1 of the order below), the 
 
 **Demo and video (planned):** an HTML demo page *Neo CD player* (SR `neo-cd-plejer.html`, EN `neo-cd-player.html`) with the spinning disc, Concert mode and the four skins, and a short video, made at the next render milestone, not now.
 
+## M8: Sonic Weapon, the sound system (added 29 November 2026)
+
+**Decision of the project owner, 29 November 2026.** Motto: **"Low end sound chip required, best sound given always."** Any sound chip works, from a Sound Blaster 16 to a modern pro audio interface, and NBPOS always gives the best sound that chip can make, without the user choosing drivers, sample rates or buffers. **[lite]**: it runs on ordinary PCs and the Raspberry Pi 5; no Neo hardware.
+
+**How it is built (the chain):** sound chip → driver (Intel HDA, AC'97, USB Audio Class 1, 2 and 3, Sound Blaster 16 and compatibles, HDMI and DisplayPort audio from the graphics card, Bluetooth A2DP and LE Audio, pro cards) → the ALSA layer in the Linux driver domain → **PipeWire** as the one audio server for Neo programs and Linux box programs alike (PulseAudio and JACK programs work through it) → every program. Neo programs see one small audio API on top of this, in the way the Amiga's AHI gave every program one way to every sound card.
+
+- **Finds the card by itself and picks the best mode:** the highest bit depth and sample rate the chip really does (no needless resampling: a 44.1 kHz CD stays 44.1 kHz on a card that can), the right channel layout (stereo, 5.1, 7.1), and the output that is plugged in (jack sensing on HDA: headphones in, speakers off).
+- **Two profiles, chosen for you:** *Everyday* (larger buffer, saves power, no crackle on a slow PC) and *Studio* (small buffer, low latency, for Gramophone Production, Hydrogen, the tracker and Decks); Studio turns on by itself when a music program opens an input or MIDI port, and goes back after.
+- **Pro cards:** multichannel USB and PCIe audio interfaces (the kind that need ASIO on Windows) work as class-compliant devices through ALSA and PipeWire's pro-audio profile, all inputs and outputs by name, at low latency; a card that needs a firmware or a mixer panel of its own says so in plain words in Settings › Sound.
+- **Old and small chips get the best too:** a mixer in floating point, dithering to the chip's real bit depth, software volume when the chip has none, a 2x oversampled resampler only when it is needed; a Sound Blaster 16 in an old PC plays at its best 16-bit 44.1 kHz stereo, a Raspberry Pi 5 through HDMI or a USB DAC.
+- **Retro sound modes as engines, not as drivers:** "Paula mode" for MOD music (from the specification) and HippoPlayer's chip engines (M1) run in software on any card.
+- **One volume and one panel:** Settings › Sound shows the card, the mode it runs in (*24 bit, 96 kHz, stereo, Everyday*), every program's volume, and a test tone; the media keys and the music widget ([WIDGETS.md](WIDGETS.md), W3) control the same volume.
+- **Neo DOS:** `AUDIO` lists the cards and the active mode; `AUDIO TEST`, `VOLUME`; an `AUDIO:` handler for scripts (`COPY song.wav AUDIO:`), in the AHI way.
+
+### Inspired by
+
+- Inspired by: Amiga AHI, the Audio Hardware Interface (Martin Blom, Amiga, 1996), ALSA (Linux, 1998), PipeWire (Wim Taymans, Linux, 2017), JACK (Linux, 2002) for the low-latency studio path, the Sound Blaster 16 (Creative Labs, 1992) as the low end it must serve well.
+
+### Coding steps 331 and 332 (about 7 person-months)
+
+| Step | What |
+| --- | --- |
+| 331 | Sonic Weapon core: HDA, AC'97, USB Audio Class and HDMI audio through the Linux driver domain and ALSA; PipeWire as the audio server; the Neo audio API; detection of the card and its best mode; Everyday and Studio profiles; jack sensing |
+| 332 | Pro cards (multichannel USB/PCIe, pro-audio profile, low latency), Sound Blaster 16 and old chips, Bluetooth A2DP and LE Audio, the floating-point mixer with dithering, Settings › Sound, `AUDIO` and `AUDIO:` in Neo DOS, tests on the Threadripper PC (onboard HDA, Arc B580 HDMI) |
+
+This is step 1 of the order below, the audio driver and audio server everything else needs. The music widget and the media keys (steps 325 to 330) are in [WIDGETS.md](WIDGETS.md).
+
+**Demo and video (planned):** shown in the *Widget mode* demo (Settings › Sound and the mode line), video at the next render milestone.
+
 ## Order
 
-1. Audio driver and audio server (everything below needs sound).
+1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).
 2. M1 HippoPlayer in Gramophone, the first audible result.
 3. Network, Linux box, then M2 qBittorrent.
 4. M3 Hydrogen, M5 tracker, M6 exchange, then M4 the beatmaker.
