@@ -649,6 +649,33 @@ fn click_test() -> (bool, alloc::string::String) {
     ok &= mouse_to(230, bar_y, 1) && mouse_to(230, bar_y, 0);
     minimized &= wait_until(100, || px(dx, dy) == 0xC86F00 && px(190, bar_y - 8) == 0x0D6F78);
     ok &= minimized;
+    // Step 139: the lower right corner drags the window larger (white
+    // where the program drew nothing), a double click on the title bar
+    // fills the desk and a second one puts it back, and the corner drags
+    // it to its own size again.
+    let wall = px(5, 470);
+    let (rx, ry) = (570 + 201, 340 + 149);
+    // (The desk is 800 wide: the corner goes 20 to the right, 30 down.)
+    let outside = px(rx + 10, ry + 10);
+    ok &= mouse_to(rx, ry, 1) && mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx + 20, ry + 30, 0);
+    let mut resized = wait_until(100, || px(rx + 10, ry + 10) == 0xFFFFFF);
+    crate::kprintln!("DBG a {} {:x}", resized, px(rx + 10, ry + 10));
+    // A double click: two clicks with a moment between them, as a hand
+    // makes them (the display service sees each press).
+    let double = |x, y| {
+        let first = mouse_to(x, y, 1) && mouse_to(x, y, 0);
+        sched::sleep(4);
+        first && mouse_to(x, y, 1) && mouse_to(x, y, 0)
+    };
+    ok &= double(670, 354);
+    resized &= wait_until(100, || px(5, 470) == 0xFFFFFF);
+    crate::kprintln!("DBG b {} {:x}", resized, px(5, 470));
+    ok &= double(100, 14);
+    resized &= wait_until(100, || px(5, 470) == wall && px(rx + 10, ry + 10) == 0xFFFFFF);
+    crate::kprintln!("DBG c {} {:x} {:x} wall {:x}", resized, px(5, 470), px(rx + 10, ry + 10), wall);
+    ok &= mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx, ry, 1) && mouse_to(rx, ry, 0);
+    resized &= outside != 0xFFFFFF && wait_until(100, || px(rx + 10, ry + 10) == outside && px(dx, dy) == 0xC86F00);
+    ok &= resized;
     // A click on its close box (the X) asks it to close; it ends
     // as on Esc, with ten times its colour changes plus the typed line.
     ok &= mouse_to(570 + 186, 340 + 14, 1) && mouse_to(570 + 186, 340 + 14, 0);
@@ -697,11 +724,12 @@ fn click_test() -> (bool, alloc::string::String) {
     (
         ok,
         alloc::format!(
-            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, its close box {} it{}, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
+            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, {}, its close box {} it{}, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
             if turned { "turned" } else { "did NOT turn" },
             if typed { "showed" } else { "did NOT show" },
             if listed { "listed" } else { "did NOT list" },
             if minimized { "minimized" } else { "did NOT minimize" },
+            if resized { "resized and maximized" } else { "did NOT resize or maximize" },
             if closed { "closed" } else { "did NOT close" },
             if freed { " and its memory was given back" } else { " but its memory was NOT given back" },
             result,
