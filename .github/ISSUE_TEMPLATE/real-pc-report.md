@@ -5,6 +5,8 @@ title: "Real PC: <motherboard or PC model>"
 labels: real-hardware
 ---
 
+**VER:** <!-- what VER shows in Neo DOS: the release, test build date and commit (or a photo) -->
+
 **Computer:** <!-- PC or motherboard model, processor -->
 **Firmware:** <!-- BIOS or UEFI; Secure Boot off? -->
 **How the stick was written:** <!-- balenaEtcher, Rufus DD mode, dd … -->

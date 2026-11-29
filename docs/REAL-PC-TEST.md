@@ -103,6 +103,7 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 | `DELETE DH0:envarc/boja` | "ENVARC: keeps your saved settings and is protected." |
 | restart, then `GETENV boja` | at start "ENV: has 1 setting from ENVARC:", then `plava` (on a PC whose disk is not a Neo disk, DH0: is in memory, so it is gone after power off) |
 | `UNSETENV SAVE boja` | "boja is gone from ENV: and ENVARC:" |
+| `VER`, `VER ALL` (step 137) | the release with the test build's date and commit; every program's version. **Put the `VER` lines in every report.** |
 
 ## 5. Tell us
 

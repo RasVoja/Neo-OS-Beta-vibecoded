@@ -1804,8 +1804,11 @@ impl Desk {
     }
 }
 
+neo_rt::version!("display 0.6 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     if set_mode().is_err() {
         return 1;
     }

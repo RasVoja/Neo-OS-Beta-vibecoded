@@ -100,6 +100,19 @@ first piece of X17 (<a href="ADVANCED.html">ADVANCED.md</a>); versions,
 per-program folders and Keeper come later. <em>Inspired by:
 <code>ENV:</code> and <code>ENVARC:</code> with Use and Save in AmigaOS
 (Amiga, 1990).</em></p>
+<p>Since step 137 (29 November 2026): <strong><code>VER</code> tells the
+system's version</strong>, for testers and for everyone:
+<code>VER</code> shows
+<code>Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)</code>
+(the release, the date and commit it was built from, the processor),
+<code>Kernel: Fortress 0.0.1</code> and Neo DOS;
+<code>VER display</code> shows one program's own version
+(<code>display 0.6 (29.11.2026)</code>), read from the
+<code>$VER:</code> string inside its file, as on the Amiga;
+<code>VER ALL</code> lists every program on <code>BOOT:</code>. A bug
+report with the <code>VER</code> lines says exactly which build it was.
+<em>Inspired by: <code>VERSION</code> and the <code>$VER:</code> string
+in AmigaOS (Amiga, 1985 and 1990).</em></p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>

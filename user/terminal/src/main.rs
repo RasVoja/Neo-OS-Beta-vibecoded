@@ -162,7 +162,10 @@ fn run() -> Result<i64, Error> {
     }
 }
 
+neo_rt::version!("terminal 0.3 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     run().unwrap_or(-1)
 }
