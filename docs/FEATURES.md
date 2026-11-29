@@ -1,6 +1,6 @@
 # NBPOS feature list
 
-**English** · [Srpski](FEATURES.sr.md) · Updated 28 November 2026
+**English** · [Srpski](FEATURES.sr.md) · Updated 29 November 2026
 
 One page with everything NBPOS (Neo Boing Platinum OS) does or plans to do, tagged by scope. Details live in [STATUS.md](STATUS.md) (milestones), the specification (PDF) and the plan pages linked at the end.
 
@@ -199,6 +199,15 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Why it works on any PC:** Amithlon (Haage & Partner, 2002) and Umilator (early 2000s) already ran an Amiga system above a small Linux that did only the hardware; NBPOS is a native OS above a Linux HAL, not a desktop inside Linux ([ADVANCED.md](ADVANCED.md)).
 - Coding steps 274 to 285, about 18 person-months (Potjera counted apart, about 14). No new programs.
 
+**Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
+- **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
+- **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
+- **Codecs out of the box [lite]:** H.264, H.265/HEVC, AV1, VP9, FFV1 and DNxHR read and write, ProRes read (and written as a proxy), through FFmpeg and MLT; licence check for H.264 and H.265 before the first release.
+- **Hardware encoding and decoding [lite]:** Intel Arc B580 with AV1 encode (VA-API and oneVPL, `xe` driver), AMD through VA-API, NVIDIA NVENC (with the NVIDIA driver), the processor as fallback (SVT-AV1, x264, x265); the engine in use is shown in one line.
+- **Convert to… [lite]:** right-click a video in Cabinet, Album, Letter or Channel, choose *Web*, *Phone*, *Archive*, *YouTube* or *For editing*; runs in the background (the VideoCraft engine, HandBrake and FFmpeg) on the graphics card when it can; Smart Drop offers *Small for mail*; `CONVERT` in Neo DOS.
+- Inspired by: Cinelerra (Heroine Virtual, Linux, 2002) and Cinelerra-GG (Linux, 2010s), the proxy workflow of DaVinci Resolve (Blackmagic Design, 2010s), MovieShop (Amiga, 1990s, VLab Motion; maker and year to be checked), HandBrake presets (2003).
+- Coding steps 286 to 291, about 9 person-months. No new programs.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.
@@ -287,6 +296,17 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 20. An installer that shows its whole plan in plain sentences and can undo what it added
 21. A start of the system you can read, edit and take back: a boot menu and the Startup Editor with the cost of every line
 22. Your settings as versions: every program's settings in its own `ENV:` folder, ten versions back, never touched by an update
+23. One video, three jobs: lossless master, proxies and AV1 delivery in FilmCraft, *Convert to…* by right-click on any video
+
+## 6. Leitmotiv and slogans (marketing)
+
+The official leitmotiv, since 29 November 2026:
+
+> **Ease of look, ease of feel, ease of work, and real fun.**
+
+- **Ease of look:** calm, readable screens (Neo Silver, First Desk, ICE Look). **Ease of feel:** the same keys and menus everywhere, Dijana who never interrupts. **Ease of work:** one program per job, more inside it. **Real fun:** games, retro, Hidden Treasure.
+- Slogans that go with it: *Just open the toolbox and work.* · *The best files are yours to view, use and make.* · *Jack of all trades.*
+- Where it appears: under the title of the README and in the brochure; on the **splash screen** under the name *Neo Boing Platinum OS* (small type, planned with the platinum piece, [EASTER-EGGS.md](EASTER-EGGS.md)); on the first-start welcome, in About and at the end of the videos. The motto *Every idea has its place* stays with DreamCatcher.
 
 ## Plan pages
 

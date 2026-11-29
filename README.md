@@ -2,6 +2,8 @@
 
 # Neo Boing Platinum OS
 
+> **Ease of look, ease of feel, ease of work, and real fun.**
+
 **English** · [Srpski](README.sr.md)
 
 Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one system that is the same for a child, an adult and a professional. It is meant to be the only computer in the house, covering mail, web, office, photos, music, learning, games and retro, with no account and no telemetry.
@@ -80,7 +82,13 @@ Browser simulations of features of the system itself. They are made to show how 
 
 ## Slogans
 
+The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, ease of work, and real fun.**
+
 > **Every idea has its place, in the right time and with the right tool.**
+
+- *Just open the toolbox and work.*
+- *The best files are yours to view, use and make.*
+- *Jack of all trades.* (one system for mail, school, video, music, games and retro)
 
 - *An OS by people, for people.* (with the platinum ball)
 - *We are not from outer space, but our system is.* (a Plan 9 nod)
@@ -158,7 +166,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
-| [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album (gThumb) |
+| [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album (gThumb); FilmCraft for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange |
 | [docs/APP-NAMES.md](docs/APP-NAMES.md) | Simple app names and what each program is based on |
 | [docs/KIDS.md](docs/KIDS.md) | Neo Boing Platinum OS Lite for children |

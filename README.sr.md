@@ -2,6 +2,8 @@
 
 # Neo Boing Platinum OS
 
+> **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
+
 [English](README.md) · **Srpski**
 
 Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sistem, isti za dete, odraslog i profesionalca. Treba da bude jedini računar u kući: pošta, veb, kancelarija, fotografije, muzika, učenje, igre i retro, bez naloga i bez telemetrije.
@@ -80,7 +82,13 @@ Simulacije u pregledaču koje pokazuju mogućnosti samog sistema. Prave se da po
 
 ## Slogani
 
+Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
+
 > **Svaka ideja ima svoje mesto, u pravo vreme i sa pravim alatom.**
+
+- *Samo otvori kutiju s alatom i radi.*
+- *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
+- *Majstor za sve.* (jedan sistem za poštu, školu, video, muziku, igre i retro)
 
 - *OS od ljudi, za ljude.* (uz platinastu lopticu)
 - *Nismo iz svemira, ali naš OS jeste.* (omaž Planu 9)
@@ -158,7 +166,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
-| [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), Album (gThumb) |
+| [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), Album (gThumb); FilmCraft za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
 | [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom |
 | [docs/APP-NAMES.sr.md](docs/APP-NAMES.sr.md) | Jednostavna imena programa i na čemu je koji zasnovan |
 | [docs/KIDS.sr.md](docs/KIDS.sr.md) | Neo Boing Platinum OS Lite za decu |

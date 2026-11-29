@@ -36,7 +36,7 @@ A nod to the bouncing ball of the old Amiga demos, drawn our own way: a **platin
 
 The visual motif behind the name *Platinum*: a piece of polished platinum, silver-white, with a soft cold light moving across it (a nod to the Platinum look of Mac OS 8 and 9, in our own drawing).
 
-- **Splash screen background**: the piece lies at the centre, the light moves once across it, then Dijana and the name *Neo Boing Platinum OS* fade in. *Planned.*
+- **Splash screen background**: the piece lies at the centre, the light moves once across it, then Dijana and the name *Neo Boing Platinum OS* fade in, with the leitmotiv in small type underneath: *Ease of look, ease of feel, ease of work, and real fun.* *Planned.*
 - **Animated intro** for videos and the first start (2 to 3 seconds, can be skipped with any key). *Planned.*
 - Colours for the visual identity: platinum `#E5E4E2`, light silver `#F4F4F2`, shadow `#8A8D91`, plus Dijana's red `#C8102E` for the star. The theme *Neo Platinum* uses them.
 

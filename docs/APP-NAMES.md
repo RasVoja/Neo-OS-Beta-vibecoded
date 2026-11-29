@@ -36,7 +36,7 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Arcade | games, retro | RetroArch, libretro, MAME, DOSBox, ScummVM, FS-UAE |
 | Neo BASIC | first programs | SmallBASIC core, grown with SuperBASIC, Toolkit II, NextBASIC and BASIC 65 ideas ([NEO-BASIC.md](NEO-BASIC.md)) |
 | Keeper | backups | Btrfs snapshots, restic |
-| FilmCraft | video editing | Kdenlive (later a Neo Kit interface) |
+| FilmCraft | video editing, the default video program: proxies, FFV1 master, AV1 delivery, hardware encoding (see [CREATIVE-APPS.md](CREATIVE-APPS.md)) | Kdenlive and MLT, FFmpeg (later a Neo Kit interface) |
 | PhotoCraft | image editing and drawing | GIMP and Inkscape (later a Neo Kit interface) |
 | Tracker (now a mode of Gramophone) | module music, inside Gramophone's Production mode, not a separate program since 28 November 2026 ([MORE-IN-EACH.md](MORE-IN-EACH.md)) | libopenmpt, with ideas from Schism Tracker, MilkyTracker and ProTrekkr |
 | Drums | drum machine | Hydrogen |
@@ -58,6 +58,6 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Talk | chat on the local network with no account, pictures inline, files by drag and drop, optional XMPP or Matrix bridge (look inspired by WookieChat, Amiga) | Avahi (mDNS), LocalSend protocol, Noise; XMPP or Matrix bridge (see [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)) |
 | Weather | forecast widget and program, radar | Open-Meteo, national weather services |
 | Collection | catalogue of your music, films, books, games | SQLite, MusicBrainz; Discogs and TMDB optional |
-| VideoCraft | video converter, batches and presets | HandBrake, FFmpeg |
+| VideoCraft | video converter, batches and presets; its engine is behind *Convert to…* on every video | HandBrake, FFmpeg |
 
 The Serbian names of the system programs (Ormar, Pero, Abakus and so on) stay as in the specification.
