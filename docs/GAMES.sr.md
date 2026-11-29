@@ -51,6 +51,26 @@ Arkada (emulatori i kutije) ih prvo pokreće preko Flatpaka, a kasnije izvorno. 
 | Amiga | FS-UAE, iz [AMIGA.sr.md](AMIGA.sr.md) | GPL-2.0+ | Emulator Amige |
 | ZX Spectrum | Fuse (Free Unix Spectrum Emulator), samostalno i kao libretro jezgro | GPL-2.0+ | Spectrum 48K, 128K i +3. Amstrad dozvoljava da se Spectrum ROM-ovi isporučuju uz emulatore, pa ova kutija radi od prvog paljenja; mnogi autori su svoje Spectrum igre pustili u slobodnu distribuciju |
 
+### Arkadna sala: pokretač igara (dodato 29. novembra 2026)
+
+Arkada dobija lice pred kojim vredi sesti: **Salu**, prikaz unutar Arkade, ne novi program. Otvara se kad se Arkada pokrene i radi isto mišem, tastaturom ili džojpedom.
+
+- **Velike korice, kao kertridži u slotu.** Svaka igra je velika pločica sa koricom ili natpisom, imenom, godinom i kutijom u kojoj radi. Red pločica liči na slotove arkadnog ormana sa više igara; izabrana malo izađe napred.
+- **Pokretna slika kad staneš na igru.** Pređi mišem ili pomeri fokus džojpedom i korica postane kratak nemi isečak igre (attract mode, ili snimak koji je korisnik napravio), sa zvukom tek posle trenutka i samo ako korisnik to želi. *Manje pokreta* pokazuje mirnu sliku.
+- **Police.** Po žanru (tuče, pucačine, platforme, mozgalice, avanture, vožnja), po platformi (arkadne ploče, Amiga, ZX Spectrum, DOS, konzole, Classic Mac), po broju igrača, po deceniji; *Omiljene*, *Igrano skoro* i *Još neprobano*. Dečja soba vidi samo police koje roditelj dozvoli ([KIDS.sr.md](KIDS.sr.md)).
+- **Brza pretraga.** Počni da kucaš bilo gde i Sala se sužava dok kucaš; na džojpedu točak sa slovima. `ARCADE "ime"` u Neo DOS-u odmah pokreće igru.
+- **Režim za kauč.** Neo + Enter pravi Salu preko celog ekrana na 1920x1080 (ili u veličini monitora) sa krupnim slovima, za televizor preko sobe; profil monitora *Igre* može sam da je otvori ([MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md)).
+- **Zna tvoje igre i bez interneta.** Sala čita imena, proizvođače, godine i broj igrača iz MAME-ovog spiska i iz otvorene libretro baze, a korice i isečke iz korisnikovih foldera; izvor slika na mreži je samo opcija koju korisnik uključi. Neo ne isporučuje ROM-ove, kao gore.
+- **Motor se bira za tebe.** Sala pokreće svaku igru u pravoj kutiji (MAME, FinalBurn Neo, ScummVM, RetroArch, FS-UAE, Fuse; [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)), a taster za zamrzavanje, snimanje pozicija i lokalne tabele rekorda rade isto svuda.
+- **Attract mode kao čuvar ekrana.** Kad računar miruje, Sala može da pušta isečke korisnikovih igara jedan za drugim (`BLANKER ARCADE`), pored čuvara iz Skrivene škrinje ([EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)).
+- **Svoj početak.** Kratak originalan početak: platinasta Boing loptica se dokotrlja i Dijana razvuče zavesu. Ne koristi se logo ni zvuk nijedne konzole.
+
+**Inspirisano (platforma, godina):** izbor igara na Neo Geo MVS ormanu i konzola Neo Geo AES (SNK, 1990); početni ekran 3DO Interactive Multiplayer-a (The 3DO Company, 1993); početni ekran Amige CD32 (Commodore, 1993); MAME pokretači kao EmulationStation (2012) i Attract-Mode (2013); Steam Big Picture (Valve, 2012) za režim za kauč. Imena, slike i zvuci u Sali su Neo-ovi.
+
+**Sveži emulatori, na Grunch način.** Emulatori Arkade stižu kroz Obnovu ([INSTALLER.sr.md](INSTALLER.sr.md)): servis za gradnju prati izdanja uzvodno (MAME izlazi otprilike jednom mesečno), gradi svako sa malim Neo zakrpama (Neo Kit prozor, taster za zamrzavanje, AutoTune verzije po nivou procesora), pušta probne igre, potpisuje ga i nudi kao jedan red u *Šta je novo*. Ovo je automatski do testova; izdanje čiji testovi padnu čeka čoveka. Pošto se MAME-ovi kompleti ROM-ova menjaju između verzija, Sala posle ažuriranja proveri korisnikove komplete i jasno kaže kojim igrama treba noviji komplet, a prethodna verzija emulatora ostaje instalirana za povratak jednim klikom. Korisnik bira *Stabilno* (podrazumevano) ili *Najnovije*. Inspirisano: Grunch (MorphOS, oko 2012).
+
+Koraci kodiranja 292 do 297, oko 8 čovek-meseci ([PROGRESS.md](PROGRESS.md)). Demo stranica i video su planirani za kad Sala proradi (render na prekretnici).
+
 ### Nasleđe ZX Spectruma
 
 Arkada (MAME i retro kutije) je delom omaž kućnim računarima osamdesetih, a najviše **ZX Spectrumu**: u Jugoslaviji i širom Evrope bio je prvi računar cele jedne generacije, često domaći klon, sa igrama koje su se učitavale sa kasete. *Skool Daze* (1984) i nastavak *Back to Skool* (1985), autora Dejvida Rejdija i Kita Voringtona, klasičan su primer: škola koja živi po rasporedu časova, sa nastavnicima koji imaju imena i navike.

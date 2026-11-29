@@ -220,6 +220,11 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Monitor profiles [lite]:** "Work", "Cinema", "Presenting", "Gaming" save the monitors, resolutions, the Bar and which program goes on which monitor; one click to switch, offered (not forced) when the monitors are plugged in.
 - **Video wall [lite]:** many monitors or projectors as one picture, drawn by the compositor as one large frame split across the screens, with bezel correction; later across several NBPOS computers (Co-op). **Show on › Projector** sends a live copy of one window only. Programs can ask for a monitor through Neo Kit, the user's rules win. Details and estimates (about 18 person-months on top of the graphics drivers): [MULTI-MONITOR.md](MULTI-MONITOR.md).
 
+**Arcade Hall, the game launcher** (added 29 November 2026; details in [GAMES.md](GAMES.md))
+- **The Hall [lite]:** a view inside Arcade with big cover tiles like cartridges in a slot, a short silent clip when you stop on a game, shelves by genre, platform, players and decade, quick search as you type, a couch mode for the TV, gamepad first; game data from MAME's list and the libretro database, offline; attract mode as a screen saver. Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012), Attract-Mode (2013).
+- **Emulators kept fresh [lite]:** upstream MAME and the other emulators are built with the Neo patches, tested, signed and offered through Renewal; ROM sets checked after an update, the previous version kept for rollback. Inspired by: Grunch (MorphOS, around 2012).
+- Coding steps 292 to 297, about 8 person-months. No new programs.
+
 **Inspiration lists**
 - AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
