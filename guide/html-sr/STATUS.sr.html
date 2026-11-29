@@ -357,6 +357,26 @@ razdelnika), poruke pri pokretanju i USB i PCI uređaji na ekranu
 (<code>BOOTLOG</code>, <code>USB</code>, <code>PCI</code> u Neo DOS-u),
 vodič za probu i šablon za izveštaj (<a
 href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a>)</label></li>
+<li><label><input type="checkbox" checked="" />Koraci 121 do 125 (28.
+novembar 2026): miševi i tableti u sopstvenom report protokolu (report
+deskriptori: ID izveštaja, 16-bitno pomeranje, točkić, apsolutne
+pozicije), USB krajnje tačke se resetuju posle zastoja; Ctrl, Alt, Shift
+i Neo taster stižu prozoru u fokusu uz svaki taster (Ctrl+C, Ctrl+X i
+ostali), numerička tastatura, Page Up i Down, F1 do F4; dugme za
+zatvaranje oslobađa memoriju prozora, drugi klik zatvara prozor programa
+koji ne odgovara; pokrenuta su sva jezgra procesora (ACPI MADT, INIT i
+SIPI, red poslova po jezgru sa krađom poslova, <code>CPU</code> u Neo
+DOS-u); framebuffer je write-combining (PAT) i kopira se po celim
+redovima</label></li>
+<li><label><input type="checkbox" checked="" />Koraci 126 do 130 (29.
+novembar 2026): sopstveni blok za svaki procesor (njegov broj, TSS i
+<code>syscall</code> stek, preko <code>swapgs</code>), osnova za niti na
+svim procesorima; sopstvena slika za svaki prozor (prevlačenje je samo
+pomera, program ništa ne crta); prozor može postati sopstveni ekran i
+povući se nadole za naslovnu traku, kao na Amigi (kutijica ekrana,
+kutijica dubine, Neo+F, Neo+M, Neo+N); prozori skliznu u Traku kad se
+umanje i iskliznu nazad; Sto tastaturom (Neo+Tab, Neo+H,
+Neo+W)</label></li>
 <li><label><input type="checkbox" />Prvo podizanje na pravim PC
 računarima</label></li>
 </ul></li>
@@ -376,8 +396,10 @@ deo kompozitora (radna površina se crta u memoriji pa kopira na ekran,
 bez treperenja); [gotovo] pločica Merač (procesor, memorija, niti) ispod
 Sata i pločica Kalkulator; Neo meni na Traci (O sistemu, Pomoć, Laku
 noć); [gotovo] dugme za zatvaranje prozora, umanjivanje i spisak prozora
-na Traci; sledi ostatak kompozitora, Polica i Traka, prevlačenje, Neo
-meni i paleta komandi, pa izgled Neo Srebro.</li>
+na Traci; [gotovo] slika po prozoru, sopstveni ekrani koji se povlače za
+naslovnu traku (Amiga A10), klizanje u Traku, Sto tastaturom (Neo+Tab,
+H, W, F, M, N); sledi Polica i Traka, prevlačenje, Neo meni i paleta
+komandi, pa izgled Neo Srebro.</li>
 <li><strong>Fajlovi [lite]:</strong> Ormar Pro (dva panela, pravila
 Magelan), Zgusni (formati kompresije), Btrfs i EROFS.</li>
 <li><strong>Svakodnevne aplikacije [lite]:</strong> pregledač,
@@ -407,10 +429,11 @@ href="HELP.sr.html">HELP.sr.md</a>).</li>
 <h2 id="ukupan-napredak-prema-specifikaciji">Ukupan napredak prema
 specifikaciji</h2>
 <p>Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350
-čovek-meseci. Do sada urađeno kodiranje iznosi oko 3 100 inženjerskih
-sati, otprilike 19,4 čovek-meseci ili 0,36% te procene. To je seme
-jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen
-prelaskom na Genode na seL4, pa je ovo gornja granica.</p>
+čovek-meseci. Do sada urađeno kodiranje iznosi oko 6 840 inženjerskih
+sati, otprilike 42,8 čovek-meseci ili 0,80% te procene (posle koraka
+130, 29. novembar 2026). To je seme jezgra i prva radna površina (sa
+Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je
+ovo gornja granica.</p>
 <h2 id="konceptni-hardver-odvojeno">Konceptni hardver (odvojeno)</h2>
 <blockquote>
 <p>Nije etapa sistema i ne koči ga. Neo 500, 2000 i 4000, ručni

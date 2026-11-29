@@ -74,6 +74,18 @@ Fotografiši svaku stranu `BOOTLOG`-a i ispis komandi `USB` i `PCI`, pa otkucaj 
 
 Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`, krivac su ostala jezgra: u GRUB meniju pritisni `e`, dodaj ` neo.onecpu` na kraj reda `multiboot2` i pritisni F10; javi nam.
 
+## 4c. Šta da probaš od koraka 126 do 130 (29. novembar 2026)
+
+| Probaj | Očekuj | Ako ne radi, pošalji |
+| --- | --- | --- |
+| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` i `BOOTLOG SMP` |
+| Brzo vuci prozor programa (`RUN hello-window`) | prati strelicu; program ga ne crta ponovo | reci ako kasni ili ostavlja tragove |
+| Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Neo+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
+| Povuci naslovnu traku ekrana nadole i pusti | Sto se vidi iznad njega, ekran ostaje gde si ga pustio | fotografiju |
+| Neo+M, Neo+M; kutijica dubine na desnom kraju | ekran ode iza Stola i vrati se | koji taster nije radio |
+| Neo+H, pa Neo+Tab | prozor sklizne u svoje dugme na Traci, pa isklizne nazad | reci ako skoči umesto da klizi |
+| Neo+W | prednji prozor se zatvori (program se prvo pita) | |
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

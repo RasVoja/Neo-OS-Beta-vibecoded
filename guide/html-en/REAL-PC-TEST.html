@@ -165,11 +165,133 @@ it is)</td>
 <td>every PCI device, one a line (place, vendor:device, class and its
 name)</td>
 </tr>
+<tr class="even">
+<td><code>CPU</code></td>
+<td>the processors: how many run, and the jobs each one did (step
+124)</td>
+</tr>
+<tr class="odd">
+<td><code>BOOTLOG SMP</code></td>
+<td>whether every processor started, with their local APIC IDs</td>
+</tr>
 </tbody>
 </table>
 <p>Photograph every page of <code>BOOTLOG</code> and the output of
 <code>USB</code> and <code>PCI</code>, then type <code>ENDCLI</code>: on
 a PC with working ACPI the machine switches off by itself.</p>
+<h2 id="4b-what-to-try-since-steps-121-to-125-28-november-2026">4b. What
+to try since steps 121 to 125 (28 November 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Try</th>
+<th>Expect</th>
+<th>If not, send</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Move the mouse, click the Clock or a window, drag a title bar</td>
+<td>the arrow follows, clicks land</td>
+<td><code>USB</code> (the mouse line says "boot protocol" or "report
+protocol, 16-bit movement") and <code>BOOTLOG USB</code></td>
+</tr>
+<tr class="even">
+<td>A gaming mouse, a second mouse, a KVM switch or a tablet</td>
+<td>all of them move the arrow; a tablet (absolute positions) puts it
+where you point</td>
+<td>the same, and the mouse's make and model</td>
+</tr>
+<tr class="odd">
+<td>In Neo DOS type <code>abc</code>, then Ctrl+X</td>
+<td>the line is cleared (AmigaDOS); Ctrl+A and Ctrl+E go to its start
+and end, Ctrl+C drops it with <code>***Break</code></td>
+<td>which key did nothing</td>
+</tr>
+<tr class="even">
+<td>The number pad, Page Up/Down, F1 to F4</td>
+<td>the number pad types digits (Num Lock is taken as on); the others do
+nothing yet but no longer type stray letters</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Open a program window (Neo menu, About; or
+<code>RUN hello-window</code>), click its X</td>
+<td>it closes; click X twice on a program that hangs: it closes
+anyway</td>
+<td>a photo if a window stays</td>
+</tr>
+<tr class="even">
+<td><code>CPU</code></td>
+<td>on the Threadripper PRO 3945WX: <strong>24 processors running of 24
+listed</strong> (12 cores, two threads each), each with some jobs from
+the boot self-test (<code>neo.test</code>) or 0 on a normal start</td>
+<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+</tr>
+<tr class="odd">
+<td>Drag a window around quickly</td>
+<td>smoother than before: the screen is now written in bursts
+(write-combining)</td>
+<td>say if it got worse, or if the picture tears</td>
+</tr>
+</tbody>
+</table>
+<p>If the PC hangs or resets right after the line
+<code>Timer running at 100 Hz</code>, the other processors are the
+cause: press <code>e</code> in the GRUB menu, add
+<code> neo.onecpu</code> to the end of the <code>multiboot2</code> line
+and press F10; report it.</p>
+<h2 id="4c-what-to-try-since-steps-126-to-130-29-november-2026">4c. What
+to try since steps 126 to 130 (29 November 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Try</th>
+<th>Expect</th>
+<th>If not, send</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CPU</code></td>
+<td>the last line: <strong>24 of 24 with a block, TSS and syscall stack
+of their own</strong></td>
+<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+</tr>
+<tr class="even">
+<td>Drag a program window (<code>RUN hello-window</code>) quickly</td>
+<td>it follows the arrow; the program does not draw it again</td>
+<td>say if it lags or leaves traces</td>
+</tr>
+<tr class="odd">
+<td>Click the screen box (the third box from the right on the title
+bar), or press Neo+F</td>
+<td>the window fills the screen, its pixels larger and sharp, on
+black</td>
+<td>a photo</td>
+</tr>
+<tr class="even">
+<td>Pull the screen's title bar down, let go</td>
+<td>the Desk shows above it, the screen stays where you let go</td>
+<td>a photo</td>
+</tr>
+<tr class="odd">
+<td>Neo+M, Neo+M; the depth box at the right end</td>
+<td>the screen goes behind the Desk and comes back</td>
+<td>which key did nothing</td>
+</tr>
+<tr class="even">
+<td>Neo+H, then Neo+Tab</td>
+<td>the window slides into its button on the Bar, then out again</td>
+<td>say if it jumps instead</td>
+</tr>
+<tr class="odd">
+<td>Neo+W</td>
+<td>the front window closes (a program is asked first)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>
@@ -188,8 +310,13 @@ look.</p>
 <h2 id="known-limits">Known limits</h2>
 <ul>
 <li>No network, sound, disk or Wi-Fi drivers yet; nothing is saved.</li>
-<li>USB 3 hubs are listed, not walked; their keyboards still work
-through the hub's USB 2 side.</li>
+<li>Threads and programs still run on the first processor; the others
+run kernel jobs (step 124). Moving threads to every processor is the
+next step.</li>
+<li>The Intel Arc B580 is drawn on through the framebuffer the firmware
+set up (UEFI GOP), now write-combining. Its own 2D engine, page flipping
+without tearing and other resolutions need a native Xe driver, which is
+a large later step (or the Linux driver domain on Genode).</li>
 <li>The screen must be 800 x 600 at 32 bits; GRUB asks the firmware for
 it. If the firmware cannot, the desk does not appear (the self-test
 entry says so).</li>

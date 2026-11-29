@@ -319,6 +319,11 @@ pub struct Stopped {
     pub redraws: i64,
     /// Tips Dijana gave after errors.
     pub tips: i64,
+    /// Window pictures made, and window moves (step 127).
+    #[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+    pub pictures: i64,
+    #[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+    pub moves: i64,
 }
 
 /// Stops the display service, after Dijana's good night when the system
@@ -333,9 +338,14 @@ pub fn stop((id, control): (u64, Arc<ipc::Port>), good_night: bool) -> Stopped {
     let code = process::wait(id);
     // A program that was stopped answers with a negative code.
     if code < 0 {
-        return Stopped { redraws: code, tips: 0 };
+        return Stopped { redraws: code, tips: 0, pictures: 0, moves: 0 };
     }
-    Stopped { redraws: code & 0xFFFF_FFFF, tips: code >> 32 }
+    Stopped {
+        redraws: code & 0xFFFF_FFFF,
+        tips: code >> 32 & 0xFF,
+        pictures: code >> 40 & 0xFFF,
+        moves: code >> 52 & 0x7FF,
+    }
 }
 
 /// The display service draws the desk from user mode, through a device
@@ -395,7 +405,7 @@ pub fn self_test() -> (bool, String) {
     ok &= hers > 300 && moved;
     // Dijana's tip after an error (as Neo DOS asks for one): she answers.
     service.1.send(ipc::Message::new(DIJANA_TIP, [3, 0, 0]));
-    let Stopped { redraws, tips } = stop(service, false);
+    let Stopped { redraws, tips, .. } = stop(service, false);
     ok &= redraws >= 2 && tips == 1;
     ok &= crate::thread_tests::wait_until(100, || sched::thread_count() == threads);
     let heap_frames = (mem::heap::stats().mapped - heap) as u64 / mem::PAGE_SIZE;
@@ -523,6 +533,134 @@ pub fn window_test() -> (bool, String) {
             right,
             checks.len(),
             leaked
+        ),
+    )
+}
+
+/// Steps 127 to 130 on the desk, with bin/hello-window: its window is
+/// dragged (only its picture moves, the program draws nothing and the
+/// picture is not made again), made a screen of its own with Neo+F (its
+/// pixels four times larger), the screen is pulled down by its title bar
+/// so the desk shows above it, sent behind the desk and brought back with
+/// Neo+M, made a window again, minimized with Neo+H (it slides into the
+/// Bar), brought back with Neo+Tab (it slides out) and closed with Neo+W.
+#[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
+pub fn desk_test() -> (bool, String) {
+    let Some(fb) = find() else {
+        return (true, String::from("skipped: no screen"));
+    };
+    let Some(file) = crate::bootfs::image().and_then(|fs| fs.find("bin/hello-window")) else {
+        return (true, String::from("skipped: no boot image"));
+    };
+    let threads = sched::thread_count();
+    let free = mem::frame::free_frames();
+    let heap = mem::heap::stats().mapped;
+    let Some(service) = start() else {
+        return (false, String::from("display service refused"));
+    };
+    let id = match process::spawn_elf("hello-window", file, alloc::vec![], true) {
+        Ok(id) => id,
+        Err(e) => return (false, alloc::format!("refused: {}", e)),
+    };
+    let px = |x: u64, y: u64| pixel(view(fb), x, y);
+    let (teal, white, amber, title, black) = (0x0D6F78u32, 0xFFFFFF, 0xC86F00, 0xECECEA, 0);
+    let (dw, dh) = desk();
+    // Moves the pointer to (x, y) with `buttons` held.
+    let go = |x: u64, y: u64, buttons: u64| {
+        let (cx, cy, _) = crate::pointer::position();
+        crate::pointer::moved(x as i64 - cx, y as i64 - cy, buttons);
+        sched::sleep(3);
+    };
+    let keys = crate::input::DESK_KEYS.load(Ordering::Relaxed);
+    let neo = |k: u8| {
+        crate::input::push_key(k, 8);
+        sched::sleep(5);
+    };
+    let mut said = Vec::new();
+    let mut check = |what: &'static str, ok: bool| {
+        if !ok {
+            said.push(what);
+        }
+        ok
+    };
+    // Its window's contents start at (571, 369) and it has drawn all of
+    // its progress bar.
+    let (ox, oy) = (571, 369);
+    let mut ok = check(
+        "window",
+        crate::thread_tests::wait_until(200, || px(ox + 5, oy + 5) == teal && px(ox + 190, oy + 112) == amber),
+    );
+    sched::sleep(20);
+
+    // 127: drag it by its title bar, 200 left and 100 up, in ten moves.
+    go(ox + 150, oy - 15, 0);
+    go(ox + 150, oy - 15, 1);
+    for k in 1..=10 {
+        go(ox + 150 - 20 * k, oy - 15 - 10 * k, 1);
+    }
+    go(ox - 50, oy - 115, 0);
+    let (nx, ny) = (ox - 200, oy - 100);
+    ok &= check(
+        "dragged",
+        crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && px(nx + 190, ny + 112) == amber),
+    );
+
+    // 128: Neo+F makes it a screen: 200 x 120 pixels scaled by k in the
+    // middle under the screen's title bar.
+    let k = (dw / 200).min((dh - 28) / 120).max(1);
+    let (sx, sy) = ((dw - 200 * k) / 2, 28 + (dh - 28 - 120 * k) / 2);
+    neo(b'f');
+    let screen = |y: u64| px(dw - 80, y + 3) == title && px(sx + 2, y + sy + 2) == teal;
+    ok &= check("screen", crate::thread_tests::wait_until(50, || screen(0) && px(sx + 100 * k, sy + 60 * k) == white));
+    // Pulled down by its title bar, 300 pixels: the desk shows above it.
+    go(dw / 2, 10, 0);
+    go(dw / 2, 10, 1);
+    for step in 1..=10 {
+        go(dw / 2, 10 + 30 * step, 1);
+    }
+    go(dw / 2, 310, 0);
+    let desk_above = || px(5, 100) != black && px(5, 100) != teal && px(5, 100) == px(20, 100);
+    ok &= check("pulled down", crate::thread_tests::wait_until(50, || screen(300) && desk_above()));
+    // Neo+M: behind the desk; again: in front, at the top.
+    neo(b'm');
+    ok &= check("behind", crate::thread_tests::wait_until(50, || !screen(300) && !screen(0) && desk_above()));
+    neo(b'm');
+    ok &= check("in front", crate::thread_tests::wait_until(50, || screen(0)));
+    // Neo+F again: a window where it was.
+    neo(b'f');
+    ok &= check("window again", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && desk_above()));
+
+    // 129 and 130: Neo+H minimizes it (it slides into the Bar), Neo+Tab
+    // brings it back (it slides out), Neo+W closes it.
+    neo(b'h');
+    ok &= check("minimized", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) != teal));
+    neo(b'\t');
+    ok &= check("back", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal));
+    neo(b'w');
+    let code = process::wait(id);
+    ok &= check("closed", code == 0);
+    let passed = crate::input::DESK_KEYS.load(Ordering::Relaxed) - keys;
+    ok &= check("keys", passed == 7);
+    let st = stop(service, false);
+    // Without its own picture, every one of the ten moves would have made
+    // the window again; with it, only what the program drew (eleven
+    // times at most) and the Welcome window count.
+    ok &= check("pictures", st.moves >= 5 && st.pictures <= 13);
+    ok &= crate::thread_tests::wait_until(100, || sched::thread_count() == threads);
+    let heap_frames = (mem::heap::stats().mapped - heap) as u64 / mem::PAGE_SIZE;
+    let leaked = free as i64 - mem::frame::free_frames() as i64 - heap_frames as i64;
+    ok &= check("leak", leaked == 0);
+    (
+        ok,
+        alloc::format!(
+            "dragged in {} moves with {} window pictures made, screen at {}x, pulled down, behind and in front, slid into the Bar and out, {} desk keys, {} frames leaked{}{}",
+            st.moves,
+            st.pictures,
+            k,
+            passed,
+            leaked,
+            if said.is_empty() { "" } else { "; FAILED: " },
+            said.join(", ")
         ),
     )
 }

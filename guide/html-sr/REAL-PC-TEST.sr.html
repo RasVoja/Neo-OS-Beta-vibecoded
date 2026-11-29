@@ -165,11 +165,133 @@ brzina, šta je)</td>
 <td>svaki PCI uređaj, jedan po redu (mesto, proizvođač:uređaj, klasa i
 njen naziv)</td>
 </tr>
+<tr class="even">
+<td><code>CPU</code></td>
+<td>procesore: koliko ih radi i koliko je poslova svaki obavio (korak
+124)</td>
+</tr>
+<tr class="odd">
+<td><code>BOOTLOG SMP</code></td>
+<td>da li su se pokrenula sva jezgra, sa njihovim lokalnim APIC
+brojevima</td>
+</tr>
 </tbody>
 </table>
 <p>Fotografiši svaku stranu <code>BOOTLOG</code>-a i ispis komandi
 <code>USB</code> i <code>PCI</code>, pa otkucaj <code>ENDCLI</code>: na
 računaru gde ACPI radi mašina se sama ugasi.</p>
+<h2 id="4b-šta-da-probaš-od-koraka-121-do-125-28-novembar-2026">4b. Šta
+da probaš od koraka 121 do 125 (28. novembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Probaj</th>
+<th>Očekuj</th>
+<th>Ako ne radi, pošalji</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pomeraj miš, klikni Sat ili prozor, prevuci naslovnu traku</td>
+<td>strelica prati, klikovi pogađaju</td>
+<td><code>USB</code> (red za miš kaže „boot protocol" ili „report
+protocol, 16-bit movement") i <code>BOOTLOG USB</code></td>
+</tr>
+<tr class="even">
+<td>Gejmerski miš, drugi miš, KVM prekidač ili tablet</td>
+<td>svi pomeraju strelicu; tablet (apsolutne pozicije) je stavlja tamo
+gde pokažeš</td>
+<td>isto, i marku i model miša</td>
+</tr>
+<tr class="odd">
+<td>U Neo DOS-u otkucaj <code>abc</code>, pa Ctrl+X</td>
+<td>red se obriše (AmigaDOS); Ctrl+A i Ctrl+E idu na početak i kraj
+reda, Ctrl+C ga odbacuje uz <code>***Break</code></td>
+<td>koji taster nije uradio ništa</td>
+</tr>
+<tr class="even">
+<td>Numerička tastatura, Page Up/Down, F1 do F4</td>
+<td>numerička kuca cifre (Num Lock se smatra uključenim); ostali još
+ništa ne rade, ali više ne kucaju zalutala slova</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Otvori prozor programa (Neo meni, O sistemu; ili
+<code>RUN hello-window</code>), klikni njegov X</td>
+<td>zatvori se; dva klika na X kod programa koji se zaglavio: zatvori se
+svejedno</td>
+<td>fotografiju ako prozor ostane</td>
+</tr>
+<tr class="even">
+<td><code>CPU</code></td>
+<td>na Threadripper PRO 3945WX: <strong>24 processors running of 24
+listed</strong> (12 jezgara, po dve niti), svaki sa nekim poslovima iz
+samoprovere (<code>neo.test</code>) ili 0 pri običnom startu</td>
+<td>ispis <code>CPU</code> i <code>BOOTLOG SMP</code></td>
+</tr>
+<tr class="odd">
+<td>Brzo vuci prozor po ekranu</td>
+<td>glatkije nego pre: ekran se sad piše u naletima
+(write-combining)</td>
+<td>javi ako je gore, ili ako slika „cepa"</td>
+</tr>
+</tbody>
+</table>
+<p>Ako se računar zaledi ili restartuje odmah posle reda
+<code>Timer running at 100 Hz</code>, krivac su ostala jezgra: u GRUB
+meniju pritisni <code>e</code>, dodaj <code> neo.onecpu</code> na kraj
+reda <code>multiboot2</code> i pritisni F10; javi nam.</p>
+<h2 id="4c-šta-da-probaš-od-koraka-126-do-130-29-novembar-2026">4c. Šta
+da probaš od koraka 126 do 130 (29. novembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Probaj</th>
+<th>Očekuj</th>
+<th>Ako ne radi, pošalji</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CPU</code></td>
+<td>poslednji red: <strong>24 of 24 with a block, TSS and syscall stack
+of their own</strong> (svaki procesor ima svoj blok, TSS i syscall
+stek)</td>
+<td>ispis <code>CPU</code> i <code>BOOTLOG SMP</code></td>
+</tr>
+<tr class="even">
+<td>Brzo vuci prozor programa (<code>RUN hello-window</code>)</td>
+<td>prati strelicu; program ga ne crta ponovo</td>
+<td>reci ako kasni ili ostavlja tragove</td>
+</tr>
+<tr class="odd">
+<td>Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci)
+ili pritisni Neo+F</td>
+<td>prozor ispuni ekran, pikseli veći i oštri, na crnom</td>
+<td>fotografiju</td>
+</tr>
+<tr class="even">
+<td>Povuci naslovnu traku ekrana nadole i pusti</td>
+<td>Sto se vidi iznad njega, ekran ostaje gde si ga pustio</td>
+<td>fotografiju</td>
+</tr>
+<tr class="odd">
+<td>Neo+M, Neo+M; kutijica dubine na desnom kraju</td>
+<td>ekran ode iza Stola i vrati se</td>
+<td>koji taster nije radio</td>
+</tr>
+<tr class="even">
+<td>Neo+H, pa Neo+Tab</td>
+<td>prozor sklizne u svoje dugme na Traci, pa isklizne nazad</td>
+<td>reci ako skoči umesto da klizi</td>
+</tr>
+<tr class="odd">
+<td>Neo+W</td>
+<td>prednji prozor se zatvori (program se prvo pita)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>
@@ -189,8 +311,13 @@ tražiti.</p>
 <ul>
 <li>Još nema drajvera za mrežu, zvuk, diskove ni Wi-Fi; ništa se ne
 čuva.</li>
-<li>USB 3 razdelnici se navedu, ali se ne obilaze; njihove tastature
-ipak rade preko USB 2 strane razdelnika.</li>
+<li>Niti i programi i dalje rade na prvom jezgru; ostala jezgra rade
+poslove jezgra (korak 124). Prebacivanje niti na sva jezgra je sledeći
+korak.</li>
+<li>Na Intel Arc B580 se crta preko frejmbafera koji je podesio firmver
+(UEFI GOP), sada write-combining. Njen 2D mehanizam, smena slika bez
+cepanja i druge rezolucije traže pravi Xe drajver, što je veliki kasniji
+korak (ili Linux domen drajvera na Genode-u).</li>
 <li>Ekran mora biti 800 x 600 sa 32 bita; GRUB to traži od firmvera. Ako
 firmver ne može, radna površina se ne pojavi (stavka za samoproveru to
 kaže).</li>

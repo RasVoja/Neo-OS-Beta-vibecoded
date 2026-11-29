@@ -358,6 +358,29 @@ struct Window {
     hidden: bool,
     /// None for the first window, which this service draws itself.
     content: Option<Content>,
+    /// Its picture (step 127): the frame, title bar and contents, made in
+    /// memory of its own (`size()` pixels) when the program has drawn, and
+    /// only copied when the window moves or something above it changes.
+    /// Null if there was no memory for it: then it is drawn directly.
+    pic: *mut u32,
+    /// The picture must be made again (the program drew something new).
+    stale: bool,
+}
+
+/// Window pictures made (step 127), and how often windows moved; the
+/// exit code carries both, so the kernel's test can see that moving a
+/// window never made its picture again.
+static PICTURES: AtomicU64 = AtomicU64::new(0);
+static MOVES: AtomicU64 = AtomicU64::new(0);
+
+/// Memory for a `w` x `h` picture, or null.
+fn picture_memory(w: i32, h: i32) -> *mut u32 {
+    let pages = ((w * h * 4) as u64).div_ceil(4096);
+    let Ok(handle) = neo_rt::share(pages) else { return core::ptr::null_mut() };
+    let at = neo_rt::map_device(handle).map_or(core::ptr::null_mut(), |p| p as *mut u32);
+    // The mapping keeps the memory.
+    let _ = neo_rt::close(handle);
+    at
 }
 
 impl Window {
@@ -374,10 +397,36 @@ impl Window {
         (self.at.0, self.at.1, w + 6, h + 8)
     }
 
+    /// Makes the window's picture again, if it is stale.
+    fn refresh(&mut self) {
+        if !self.stale || self.pic.is_null() {
+            return;
+        }
+        let (w, h) = self.size();
+        // The picture holds w x h pixels (picture_memory).
+        let c = unsafe { Screen::new(self.pic, w, h) };
+        self.paint(&c, (0, 0));
+        self.stale = false;
+        PICTURES.fetch_add(1, Ordering::Relaxed);
+    }
+
+    /// Draws the window: its shadow, then its picture (or, without one,
+    /// the window itself).
     fn draw(&self, s: &Screen) {
         let (x, y) = self.at;
+        let (w, h) = self.size();
+        s.rect(x + 6, y + 8, w, h, mix(WALL_BOTTOM, 0, 1, 2));
+        if self.pic.is_null() || self.stale {
+            return self.paint(s, self.at);
+        }
+        // The picture holds w x h pixels.
+        unsafe { s.blit(x, y, self.pic, w, h, w) };
+    }
+
+    /// Paints frame and contents with the top left corner at `(x, y)`.
+    fn paint(&self, s: &Screen, (x, y): (i32, i32)) {
         let Some(c) = self.content else {
-            return welcome(s, self.at);
+            return welcome(s, (x, y));
         };
         let (w, wh) = self.size();
         frame(s, (x, y), (w, wh), core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0'));
@@ -402,21 +451,127 @@ fn union(a: Rect, b: Rect) -> Rect {
 }
 
 /// Draws everything inside `area`, back to front: wallpaper, the Clock
-/// tile, the windows (first to last), then the Bar and Dijana, which stay
-/// on top.
-fn repaint(s: &Screen, area: Rect, windows: &[Option<Window>], now: (i32, i32, i32), dog: &Dijana, calc: &Calc) {
+/// tile, the windows (first to last), a window sliding to or from the Bar,
+/// then the Bar and Dijana, which stay on top; over all of it a program's
+/// screen, from where it has been pulled down to (step 128).
+fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dijana, calc: &Calc) {
+    let windows = &desk.windows;
     s.set_clip(area);
     draw(s);
     clock(s, now);
     meter(s);
     calc.draw(s);
-    for w in windows.iter().flatten().filter(|w| !w.hidden) {
+    for w in windows.iter().flatten().filter(|w| !w.hidden && !desk.is_screen(w)) {
         w.draw(s);
+    }
+    if let Some(sl) = desk.slide {
+        if let Some(w) = windows.iter().flatten().find(|w| w.seq == sl.seq) {
+            sl.draw(s, w);
+        }
     }
     bar(s, now, windows);
     dog.draw(s);
     menu(s);
+    if let Some(sc) = desk.screen {
+        if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
+            let (x0, y0, x1, y1) = s.clip();
+            // Only the rows the screen covers.
+            if sc.y < y1 {
+                s.set_clip((x0, y0.max(sc.y), x1 - x0, y1 - y0.max(sc.y)));
+                draw_screen(s, sc.y, w);
+            }
+        }
+    }
     s.set_clip(full_at());
+}
+
+/// A program's screen (step 128): a window made a screen of its own, as a
+/// program on the Amiga opened its own screen. It fills the desk under a
+/// title bar of its own; its contents are scaled up by a whole number
+/// (nearest pixel, no blur) and stand in the middle on black, so a small
+/// program, or an old one made for 640 x 400, looks like its own screen.
+/// Pulling the title bar down shows the desk above it; let go and it stays
+/// there. Inspired by: AmigaOS screens (Amiga, 1985).
+#[derive(Clone, Copy)]
+struct ProgramScreen {
+    /// Which window (its `seq`).
+    seq: u32,
+    /// Where its title bar's top is: 0 in front, `desk_h()` behind the desk.
+    y: i32,
+    /// Held by its title bar: where the pointer took it, from the top.
+    grab: Option<i32>,
+}
+
+/// A screen's contents: the part of its window's picture inside the
+/// frame, and where it goes on the screen at `y`.
+fn screen_layout(y: i32, w: &Window) -> (Rect, i32, i32) {
+    let (ww, wh) = w.size();
+    let (cw, ch) = (ww - 2, wh - TITLE_H - 2);
+    let k = ((desk_w() / cw.max(1)).min((desk_h() - TITLE_H) / ch.max(1))).max(1);
+    let (dw, dh) = (cw * k, ch * k);
+    ((((desk_w() - dw) / 2), y + TITLE_H + (desk_h() - TITLE_H - dh) / 2, dw, dh), cw, ch)
+}
+
+fn draw_screen(s: &Screen, y: i32, w: &Window) {
+    s.rect(0, y, desk_w(), TITLE_H, WINDOW);
+    s.rect(0, y + TITLE_H - 1, desk_w(), 1, LINE);
+    s.text(10, y + 6, task_name(w), 1, INK);
+    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, MUTED);
+    screen_box(s, (desk_w() - 40, y + 14));
+    depth_box(s, (desk_w() - 16, y + 14));
+    s.rect(0, y + TITLE_H, desk_w(), desk_h() - y - TITLE_H, 0x000000);
+    let (to, cw, ch) = screen_layout(y, w);
+    let (ww, _) = w.size();
+    if w.pic.is_null() {
+        return;
+    }
+    // The contents start one pixel in and a title bar down in the picture,
+    // which holds ww x wh pixels.
+    unsafe { s.blit_scaled(to, w.pic.add((TITLE_H + 1) as usize * ww as usize + 1), cw, ch, ww) };
+}
+
+/// A window sliding into its button on the Bar as it is minimized, or out
+/// of it as it comes back (step 129): its picture, made smaller, moves
+/// along the way in a few frames. Inspired by: the minimize animation of
+/// Windows 95 (PC, 1995) and the Mac OS X Dock (2001).
+#[derive(Clone, Copy)]
+struct Slide {
+    seq: u32,
+    /// The window's place and its button's.
+    window: Rect,
+    button: Rect,
+    /// Frames done, of `SLIDE_FRAMES`.
+    frame: i32,
+    /// Into the Bar (minimizing), or out of it.
+    into: bool,
+}
+const SLIDE_FRAMES: i32 = 8;
+
+impl Slide {
+    /// Where the picture is now.
+    fn at(&self) -> Rect {
+        let t = if self.into { self.frame } else { SLIDE_FRAMES - self.frame };
+        let l = |a: i32, b: i32| a + (b - a) * t / SLIDE_FRAMES;
+        let (a, b) = (self.window, self.button);
+        (l(a.0, b.0), l(a.1, b.1), l(a.2, b.2).max(1), l(a.3, b.3).max(1))
+    }
+
+    fn draw(&self, s: &Screen, w: &Window) {
+        let (ww, wh) = w.size();
+        if w.pic.is_null() {
+            let (x, y, dw, dh) = self.at();
+            return s.frame(x, y, dw, dh, ACCENT);
+        }
+        // The picture holds ww x wh pixels.
+        unsafe { s.blit_scaled(self.at(), w.pic, ww, wh, ww) };
+    }
+}
+
+/// Window `i`'s button on the Bar.
+fn task_button(windows: &[Option<Window>], i: usize) -> Rect {
+    let (order, n) = tasks(windows);
+    let k = order[..n].iter().position(|&j| j == i).unwrap_or(0) as i32;
+    (TASK_X + k * TASK_STEP, task_y_at(), TASK_W, TASK_H)
 }
 
 fn draw(s: &Screen) {
@@ -847,9 +1002,9 @@ fn on_dot((x, y): (i32, i32), dot: (i32, i32), (px, py): (i32, i32)) -> bool {
     dx.abs() <= 7 && dy.abs() <= 7
 }
 
-/// A window's frame, shadow and title bar.
+/// A window's frame and title bar (the shadow is drawn under it by
+/// `Window::draw`).
 fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
-    s.rect(x + 6, y + 8, w, wh, mix(WALL_BOTTOM, 0, 1, 2)); // shadow
     s.rect(x, y, w, wh, WINDOW);
     s.frame(x, y, w, wh, LINE);
     s.rect(x + 1, y + TITLE_H, w - 2, 1, LINE);
@@ -862,7 +1017,31 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.rect(x + mx - 6, y + my - 6, 13, 13, PAGE);
     s.frame(x + mx - 6, y + my - 6, 13, 13, LINE);
     s.rect(x + mx - 4, y + my + 2, 9, 3, LINE);
+    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     s.text(x + 10, y + 6, title, 1, INK);
+}
+
+/// The screen box (step 128), left of the minimize box: a square with a
+/// smaller square in its top left corner, as the Amiga's zoom gadget. A
+/// click makes the window a screen of its own; on a screen's title bar
+/// it makes the screen a window again.
+fn zoom_dot(w: i32) -> (i32, i32) {
+    (w - 64, 14)
+}
+fn screen_box(s: &Screen, (cx, cy): (i32, i32)) {
+    s.rect(cx - 6, cy - 6, 13, 13, PAGE);
+    s.frame(cx - 6, cy - 6, 13, 13, LINE);
+    s.frame(cx - 4, cy - 4, 6, 5, LINE);
+}
+
+/// The depth box at the right end of a screen's title bar: two
+/// overlapping squares, as on the Amiga. A click sends the screen behind
+/// the desk (Neo+M brings it back, so does its button on the Bar).
+fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
+    s.rect(cx - 6, cy - 6, 13, 13, PAGE);
+    s.frame(cx - 6, cy - 6, 13, 13, LINE);
+    s.frame(cx - 4, cy - 4, 6, 6, LINE);
+    s.rect(cx - 1, cy - 1, 6, 6, LINE);
 }
 
 /// The first window, its top left corner at `(x, y)`.
@@ -1126,6 +1305,12 @@ struct Desk {
     seq: u32,
     /// Windows whose memory was given back.
     freed: u64,
+    /// A window that is a screen of its own (step 128), if one is.
+    screen: Option<ProgramScreen>,
+    /// A window sliding to or from the Bar (step 129).
+    slide: Option<Slide>,
+    /// The Welcome window's picture, kept while it is closed.
+    welcome_pic: *mut u32,
 }
 
 impl Desk {
@@ -1134,9 +1319,205 @@ impl Desk {
         (0..MAX_WINDOWS).rev().find(|&i| {
             self.windows[i].is_some_and(|w| {
                 let ((x, y), (ww, wh)) = (w.at, w.size());
-                !w.hidden && (x..x + ww).contains(&px) && (y..y + wh).contains(&py)
+                !w.hidden && !self.is_screen(&w) && (x..x + ww).contains(&px) && (y..y + wh).contains(&py)
             })
         })
+    }
+
+    /// Whether window `w` is a screen just now.
+    fn is_screen(&self, w: &Window) -> bool {
+        self.screen.is_some_and(|sc| sc.seq == w.seq)
+    }
+
+    fn index_of(&self, seq: u32) -> Option<usize> {
+        self.windows.iter().position(|w| w.is_some_and(|w| w.seq == seq))
+    }
+
+    /// Makes every stale window picture again (step 127).
+    fn refresh(&mut self) {
+        for w in self.windows.iter_mut().flatten() {
+            w.refresh();
+        }
+    }
+
+    /// Makes window `i` a screen of its own, in front (step 128); a screen
+    /// that was there becomes a window again. Returns the area to draw.
+    fn make_screen(&mut self, i: usize) -> Option<Rect> {
+        let w = self.windows[i]?;
+        self.screen = Some(ProgramScreen { seq: w.seq, y: 0, grab: None });
+        if let Some(wi) = self.windows[i].as_mut() {
+            wi.hidden = false;
+        }
+        self.grab = None;
+        self.set_focus(w.content.and_then(|c| c.events));
+        Some(full_at())
+    }
+
+    /// The screen becomes a window again, where it was.
+    fn unmake_screen(&mut self) -> Rect {
+        self.screen = None;
+        full_at()
+    }
+
+    /// Brings the screen to the front, or sends it behind the desk
+    /// (Neo+M, the depth box; `front` None toggles).
+    fn screen_to(&mut self, front: Option<bool>) -> Option<Rect> {
+        let sc = self.screen.as_mut()?;
+        let to_front = front.unwrap_or(sc.y >= desk_h());
+        sc.y = if to_front { 0 } else { desk_h() };
+        sc.grab = None;
+        let seq = sc.seq;
+        let events = self.index_of(seq).and_then(|i| self.windows[i]).and_then(|w| w.content).and_then(|c| c.events);
+        self.set_focus(if to_front { events } else { None });
+        Some(full_at())
+    }
+
+    /// The pointer on a screen (step 128): its title bar is held and pulled
+    /// down or up, its boxes clicked, or a click inside goes to its
+    /// program. Returns None if the screen does not take this report (the
+    /// desk does), else the area to draw.
+    fn screen_pointer(&mut self, (px, py): (i32, i32), buttons: u64) -> Option<Option<Rect>> {
+        let mut sc = self.screen?;
+        let i = self.index_of(sc.seq)?;
+        let w = self.windows[i]?;
+        let pressed = buttons & !self.buttons & 3;
+        if let Some(gy) = sc.grab {
+            self.buttons = buttons;
+            if buttons & 1 == 0 {
+                sc.grab = None;
+                self.screen = Some(sc);
+                return Some(None);
+            }
+            let old = sc.y;
+            sc.y = (py - gy).clamp(0, desk_h() - TITLE_H);
+            self.screen = Some(sc);
+            let top = old.min(sc.y);
+            return Some((old != sc.y).then_some((0, top, desk_w(), desk_h() - top)));
+        }
+        if pressed == 0 || py < sc.y {
+            return None;
+        }
+        self.buttons = buttons;
+        if py < sc.y + TITLE_H {
+            if pressed & 1 == 0 {
+                return Some(None);
+            }
+            let near = |cx: i32| (px - cx).abs() <= 7 && (py - sc.y - 14).abs() <= 7;
+            if near(desk_w() - 16) {
+                return Some(self.screen_to(Some(false)));
+            }
+            if near(desk_w() - 40) {
+                return Some(Some(self.unmake_screen()));
+            }
+            sc.grab = Some(py - sc.y);
+            self.screen = Some(sc);
+            self.set_focus(w.content.and_then(|c| c.events));
+            return Some(None);
+        }
+        // A click inside: in the program's own pixels, as in its window.
+        self.set_focus(w.content.and_then(|c| c.events));
+        let ((x, y, dw, dh), cw, ch) = screen_layout(sc.y, &w);
+        if let Some(Content { events: Some(port), .. }) = w.content {
+            if (x..x + dw).contains(&px) && (y..y + dh).contains(&py) {
+                let (cx, cy) = ((px - x) * cw / dw, (py - y) * ch / dh);
+                let _ = neo_rt::try_send(port, neo_rt::EVENT_CLICK, (cx as u64) << 16 | cy as u64, pressed);
+            }
+        }
+        Some(None)
+    }
+
+    /// The next frame of a slide; returns the area to draw (step 129).
+    fn tick_slide(&mut self) -> Option<Rect> {
+        let mut sl = self.slide?;
+        let before = sl.at();
+        sl.frame += 1;
+        let mut area = union(before, sl.at());
+        if sl.frame >= SLIDE_FRAMES {
+            self.slide = None;
+            if !sl.into {
+                // Out of the Bar: the window itself is back.
+                if let Some(i) = self.index_of(sl.seq) {
+                    if let Some(w) = self.windows[i].as_mut() {
+                        w.hidden = false;
+                        // Its button on the Bar is lit again too.
+                        area = union(union(area, w.area()), bar_area_at());
+                    }
+                }
+            }
+        } else {
+            self.slide = Some(sl);
+        }
+        Some(area)
+    }
+
+    /// A Neo key combination for the desk (step 130), as the kernel passes
+    /// them on: Neo+Tab the next window, Neo+H minimize, Neo+W close, Neo+F
+    /// a screen of its own (and back), Neo+M the screen to the front or
+    /// behind the desk, Neo+N the desk to the front. Returns the area.
+    fn key(&mut self, k: u8) -> Option<Rect> {
+        let front = front(&self.windows);
+        match k.to_ascii_lowercase() {
+            b'\t' => {
+                // The next window in the Bar's order after the front one,
+                // minimized ones too.
+                let (order, n) = tasks(&self.windows);
+                if n == 0 {
+                    return None;
+                }
+                let at = front.and_then(|f| order[..n].iter().position(|&i| i == f)).map_or(0, |k| (k + 1) % n);
+                self.bring_back(order[at])
+            }
+            b'h' => {
+                let f = front?;
+                Some(self.minimize(f))
+            }
+            b'w' => {
+                let f = front?;
+                let w = self.windows[f]?;
+                match w.content {
+                    None => Some(union(self.remove(f), bar_area_at())),
+                    Some(Content { events: Some(port), asked: false, .. }) => {
+                        let _ = neo_rt::try_send(port, neo_rt::EVENT_QUIT, 0, 0);
+                        if let Some(Some(c)) = self.windows[f].as_mut().map(|w| w.content.as_mut()) {
+                            c.asked = true;
+                        }
+                        None
+                    }
+                    Some(_) => Some(self.close_at(f)),
+                }
+            }
+            b'f' => {
+                if self.screen.is_some_and(|sc| Some(sc.seq) == front.and_then(|f| self.windows[f]).map(|w| w.seq)) {
+                    return Some(self.unmake_screen());
+                }
+                self.make_screen(front?)
+            }
+            b'm' => self.screen_to(None),
+            b'n' => self.screen_to(Some(false)),
+            _ => None,
+        }
+    }
+
+    /// Window `i` to the front with the keys; a minimized one slides out
+    /// of its button first (step 129). A screen comes to the front.
+    fn bring_back(&mut self, i: usize) -> Option<Rect> {
+        let i = self.raise(i);
+        let w = *self.windows[i].as_ref()?;
+        self.set_focus(w.content.and_then(|c| c.events));
+        if self.is_screen(&w) {
+            return self.screen_to(Some(true));
+        }
+        if w.hidden && self.slide.is_none() {
+            let (x, y) = w.at;
+            let (ww, wh) = w.size();
+            let button = task_button(&self.windows, i);
+            self.slide = Some(Slide { seq: w.seq, window: (x, y, ww, wh), button, frame: 0, into: false });
+            return Some(union(button, bar_area_at()));
+        }
+        if let Some(wi) = self.windows[i].as_mut() {
+            wi.hidden = false;
+        }
+        Some(union(w.area(), bar_area_at()))
     }
 
     /// Puts window `i` in front of the others; returns its new index.
@@ -1167,15 +1548,15 @@ impl Desk {
             // A window's button on the Bar: that window comes to the front
             // and gets the keys.
             if let Some(i) = task_at(&self.windows, (px, py)) {
-                if front(&self.windows) == Some(i) {
+                let screen_behind = self.windows[i].is_some_and(|w| self.is_screen(&w))
+                    && self.screen.is_some_and(|sc| sc.y >= desk_h());
+                if front(&self.windows) == Some(i) && !screen_behind {
+                    if self.windows[i].is_some_and(|w| self.is_screen(&w)) {
+                        return self.screen_to(Some(false));
+                    }
                     return Some(self.minimize(i));
                 }
-                let i = self.raise(i);
-                let w = self.windows[i].as_mut()?;
-                w.hidden = false;
-                let w = *w;
-                self.set_focus(w.content.and_then(|c| c.events));
-                return Some(union(w.area(), bar_area_at()));
+                return self.bring_back(i);
             }
         }
         let mut dirty = None;
@@ -1190,16 +1571,13 @@ impl Desk {
                     i = self.raise(i);
                     dirty = self.windows[i].map(|w| w.area());
                 }
-                let w = self.windows[i].unwrap_or(Window {
-                    at: (0, 0),
-                    title: [0; 8],
-                    seq: 0,
-                    hidden: false,
-                    content: None,
-                });
+                let Some(w) = self.windows[i] else { return dirty };
                 let (x, y) = w.at;
                 if pressed & 1 != 0 && on_dot(w.at, min_dot(w.size().0), (px, py)) {
                     return Some(self.minimize(i));
+                }
+                if pressed & 1 != 0 && on_dot(w.at, zoom_dot(w.size().0), (px, py)) {
+                    return self.make_screen(i);
                 }
                 if pressed & 1 != 0 && on_dot(w.at, close_dot(w.size().0), (px, py)) {
                     match w.content {
@@ -1289,9 +1667,19 @@ impl Desk {
     /// Minimizes window `i` to its button on the Bar; the keys go back to
     /// the console. Returns the area to draw again.
     fn minimize(&mut self, i: usize) -> Rect {
+        let button = task_button(&self.windows, i);
         let Some(w) = self.windows[i].as_mut() else { return bar_area_at() };
         w.hidden = true;
         let area = w.area();
+        let (x, y) = w.at;
+        let (ww, wh) = w.size();
+        // It slides into its button (step 129); one slide at a time.
+        if self.slide.is_none() {
+            self.slide = Some(Slide { seq: w.seq, window: (x, y, ww, wh), button, frame: 0, into: true });
+        }
+        if self.screen.is_some_and(|sc| sc.seq == w.seq) {
+            self.screen = None;
+        }
         self.grab = None;
         self.set_focus(None);
         union(area, bar_area_at())
@@ -1301,7 +1689,22 @@ impl Desk {
     /// move down one; a program's memory stays mapped (the next window gets
     /// its own).
     fn remove(&mut self, i: usize) -> Rect {
-        let area = self.windows[i].map_or((0, 0, 0, 0), |w| w.area());
+        let mut area = self.windows[i].map_or((0, 0, 0, 0), |w| w.area());
+        if let Some(w) = self.windows[i] {
+            // A program's window picture goes back to the system; the
+            // Welcome window's is kept for next time.
+            if w.content.is_some() && !w.pic.is_null() {
+                let _ = neo_rt::unmap(w.pic as *const u8);
+            }
+            if self.is_screen(&w) {
+                self.screen = None;
+                area = full_at();
+            }
+            if self.slide.is_some_and(|sl| sl.seq == w.seq) {
+                self.slide = None;
+                area = union(area, bar_area_at());
+            }
+        }
         for j in i..MAX_WINDOWS - 1 {
             self.windows[j] = self.windows[j + 1];
         }
@@ -1324,8 +1727,15 @@ impl Desk {
             None => {
                 let slot = self.windows.iter().position(|w| w.is_none())?;
                 self.seq += 1;
-                self.windows[slot] =
-                    Some(Window { at: (90, 100), title: [0; 8], seq: self.seq, hidden: false, content: None });
+                self.windows[slot] = Some(Window {
+                    at: (90, 100),
+                    title: [0; 8],
+                    seq: self.seq,
+                    hidden: false,
+                    content: None,
+                    pic: self.welcome_pic,
+                    stale: true,
+                });
                 slot
             }
         };
@@ -1373,16 +1783,24 @@ impl Desk {
         };
         self.seq += 1;
         let content = Some(Content { pixels: pixels as *const u32, w, h, owner, events, asked: false });
-        let win = Window { at, title, seq: self.seq, hidden: false, content };
+        let pic = picture_memory(ow, oh);
+        let win = Window { at, title, seq: self.seq, hidden: false, content, pic, stale: true };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
         self.set_focus(events);
         Some(union(win.area(), bar_area_at()))
     }
 
-    /// The area of `owner`'s window, to show what it drew.
-    fn drawn(&self, owner: u64) -> Option<Rect> {
-        self.windows.iter().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner)).map(|w| w.area())
+    /// The area of `owner`'s window, to show what it drew; its picture is
+    /// made again before the next drawing.
+    fn drawn(&mut self, owner: u64) -> Option<Rect> {
+        let screen = self.screen;
+        let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
+        w.stale = true;
+        Some(match screen {
+            Some(sc) if sc.seq == w.seq => (0, sc.y, desk_w(), desk_h() - sc.y),
+            _ => w.area(),
+        })
     }
 }
 
@@ -1416,7 +1834,9 @@ fn neo_main() -> i64 {
     // the back buffer is as large.
     let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
     let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, copied: 0 };
-    let welcome = Window { at: (90, 100), title: [0; 8], seq: 0, hidden: false, content: None };
+    let welcome_pic = picture_memory(WIN_W, WIN_H);
+    let welcome =
+        Window { at: (90, 100), title: [0; 8], seq: 0, hidden: false, content: None, pic: welcome_pic, stale: true };
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
         grab: None,
@@ -1426,13 +1846,17 @@ fn neo_main() -> i64 {
         focus: None,
         seq: 0,
         freed: 0,
+        screen: None,
+        slide: None,
+        welcome_pic,
     };
     let mut dog = Dijana::new();
     let mut calc = Calc::new();
     let mut readings = neo_rt::Stats::default();
     measure(&mut readings);
     let mut shown = time().unwrap_or((12, 0, 0));
-    repaint(&screen, full_at(), &desk.windows, shown, &dog, &calc);
+    desk.refresh();
+    repaint(&screen, full_at(), &desk, shown, &dog, &calc);
     out.present(full_at());
     let mut redraws = 1; // the first drawing counts
     let mut pointer = None;
@@ -1462,6 +1886,13 @@ fn neo_main() -> i64 {
                     let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
                     pointer = Some(p);
                     let buttons = m.a1 >> 16;
+                    // A program's screen in front takes the pointer first.
+                    if let Some(r) = desk.screen_pointer(p, buttons) {
+                        if let Some(r) = r {
+                            add(r);
+                        }
+                        continue;
+                    }
                     let clicked = buttons & !desk.buttons & 1 != 0;
                     // The Neo menu takes the click first.
                     let open = MENU_OPEN.load(Ordering::Relaxed);
@@ -1518,6 +1949,11 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::DESK_KEY => {
+                    if let Some(r) = desk.key(m.a0 as u8) {
+                        add(r);
+                    }
+                }
                 neo_rt::LAYOUT_CHANGED => {
                     LAYOUT.store(m.a0 & 1, Ordering::Relaxed);
                     add(layout_box_at());
@@ -1556,14 +1992,20 @@ fn neo_main() -> i64 {
         if let Some((i, to, _)) = desk.grab {
             if let Some(w) = desk.windows[i].as_mut() {
                 if w.at != to {
+                    // Only its picture moves (step 127): the program draws
+                    // nothing, and the picture is not made again.
                     let old = w.area();
                     w.at = to;
+                    MOVES.fetch_add(1, Ordering::Relaxed);
                     add(union(old, w.area()));
                 }
             }
         }
         // Each turn of the loop is about 20 ms (it sleeps two ticks).
         if let Some(r) = dog.tick(20) {
+            add(r);
+        }
+        if let Some(r) = desk.tick_slide() {
             add(r);
         }
         if let Some(left) = closing {
@@ -1576,22 +2018,28 @@ fn neo_main() -> i64 {
                         let _ = neo_rt::try_send(port, neo_rt::EVENT_QUIT, 0, 0);
                     }
                 }
-                return redraws | tips << 32;
+                // Clock redraws, tips (8 bits), window pictures made (12
+                // bits) and window moves (11 bits): the kernel's tests
+                // read them.
+                let pictures = PICTURES.load(Ordering::Relaxed).min(0xFFF) as i64;
+                let moves = MOVES.load(Ordering::Relaxed).min(0x7FF) as i64;
+                return (redraws & 0xFFFF_FFFF) | tips.min(0xFF) << 32 | pictures << 40 | moves << 52;
             }
             closing = Some(left - 20);
         }
         let now = time().unwrap_or((12, 0, 0));
         let clock_due = now != shown;
         // Draw in the back buffer, then copy what changed to the screen.
+        desk.refresh();
         if let Some(r) = dirty {
-            repaint(&screen, r, &desk.windows, now, &dog, &calc);
+            repaint(&screen, r, &desk, now, &dog, &calc);
             out.present(r);
         }
         if clock_due {
             // The tiles and the Bar's time, under windows that are over them.
             measure(&mut readings);
             for r in [(tx_at(), TY, TW, TH), meter_at(), (desk_w() - 60, desk_h() - 32, 48, 20)] {
-                repaint(&screen, r, &desk.windows, now, &dog, &calc);
+                repaint(&screen, r, &desk, now, &dog, &calc);
                 out.present(r);
             }
             shown = now;

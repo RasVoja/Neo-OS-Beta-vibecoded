@@ -308,6 +308,8 @@ fn self_test() {
 
     let (wn, report) = display::window_test();
     kprintln!("Self-test: a program's window {} ({})", if wn { "ok" } else { "FAILED" }, report);
+    let (dk, report) = display::desk_test();
+    kprintln!("Self-test: window pictures, screens and desk keys {} ({})", if dk { "ok" } else { "FAILED" }, report);
 
     let (ck, report) = click_test();
     kprintln!("Self-test: clicks and keys in a window {} ({})", if ck { "ok" } else { "FAILED" }, report);
@@ -326,6 +328,8 @@ fn self_test() {
 
     let (mp, report) = smp::self_test();
     kprintln!("Self-test: jobs on every processor {} ({})", if mp { "ok" } else { "FAILED" }, report);
+    let (own, report) = smp::blocks_test();
+    kprintln!("Self-test: a block per processor {} ({})", if own { "ok" } else { "FAILED" }, report);
 
     let hd = hid::self_test();
     kprintln!(

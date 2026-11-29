@@ -74,6 +74,18 @@ Photograph every page of `BOOTLOG` and the output of `USB` and `PCI`, then type 
 
 If the PC hangs or resets right after the line `Timer running at 100 Hz`, the other processors are the cause: press `e` in the GRUB menu, add ` neo.onecpu` to the end of the `multiboot2` line and press F10; report it.
 
+## 4c. What to try since steps 126 to 130 (29 November 2026)
+
+| Try | Expect | If not, send |
+| --- | --- | --- |
+| `CPU` | the last line: **24 of 24 with a block, TSS and syscall stack of their own** | the output of `CPU` and `BOOTLOG SMP` |
+| Drag a program window (`RUN hello-window`) quickly | it follows the arrow; the program does not draw it again | say if it lags or leaves traces |
+| Click the screen box (the third box from the right on the title bar), or press Neo+F | the window fills the screen, its pixels larger and sharp, on black | a photo |
+| Pull the screen's title bar down, let go | the Desk shows above it, the screen stays where you let go | a photo |
+| Neo+M, Neo+M; the depth box at the right end | the screen goes behind the Desk and comes back | which key did nothing |
+| Neo+H, then Neo+Tab | the window slides into its button on the Bar, then out again | say if it jumps instead |
+| Neo+W | the front window closes (a program is asked first) | |
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
