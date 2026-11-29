@@ -1,4 +1,4 @@
-# Teme: jedan fajl teme, mnogo izgleda: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Zlatni ormarić, GEOS i Spectrum
+# Teme: jedan fajl teme, mnogo izgleda: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Zlatni ormarić, GEOS, Spectrum te Windows, Linux i Atari izgledi
 
 [English](THEMES.md) · **Srpski** · Plan, 29. novembar 2026.
 
@@ -20,6 +20,15 @@ Svaki izgled NBPOS-a je **jedan fajl teme** (JSON) koji odjednom postavlja boje,
 | **Zlatni ormarić** (novo) | Crno-zlatni arkadni ormarić, ikone savršene do piksela, krupniji elementi za gejmped | Neo Geo MVS i AES (SNK, 1990) | Ova strana |
 | **GEOS Look** (novo, „retro lite”) | Mali prozori, crno-belo ili četiri boje, šare za popunu, najlakši izgled | GEOS (Berkeley Softworks, Commodore 64, 1986) | Ova strana |
 | **Spectrum Look** (novo) | Crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, okvir ekrana kao ram, BRIGHT za naglasak, Next režim | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 do 2020) | Ova strana |
+| **Siva kancelarija** (novo, po Windows NT 4.0 i 2000) | Sive 3D zakošene ivice, kompaktan prozor, plava naslovna traka, klasičan meni u jednoj koloni u stilu Start menija; bez sjaja | Windows NT 4.0 (Microsoft, 1996); Windows 2000 (Microsoft, 2000) | Ova strana |
+| **Staklo** (novo, po Windows Vista i 7) | Naslovne trake od mat stakla (izborno), zaobljeni uglovi, dubina i meke senke, pregled prozora na Traci | Windows Vista Aero (Microsoft, 2007); Windows 7 (Microsoft, 2009) | Ova strana |
+| **Retro prozor** (novo, niži prioritet) | Ravno sivo, 16 VGA boja, grupe programa; varijanta 95/ME | Windows 3.1 (Microsoft, 1992); Windows 95 (Microsoft, 1995); Windows ME (Microsoft, 2000) | Ova strana |
+| **Čisto sivo** (novo, po MATE-u) | Kompaktno sivo sa mekim zelenkasto-sivim izborom, panel gore i panel dole | GNOME 2 (2002) sa Clearlooks-om (2005); MATE Desktop (od 2011) | Ova strana |
+| **Meki dok** (novo, po Zorin OS-u i Ubuntu-u) | Moderno i blago: zaobljeni uglovi, dok pri dnu, birač rasporeda | Zorin OS (Zorin Group, od 2009); Ubuntu sa GNOME-om i Ubuntu Dock-om (Canonical, 2017) | Ova strana |
+| **Inje** (novo, po Deepin-u) | Paneli od zamućenog stakla, pokretač preko celog ekrana, dok sa dva režima, glatke animacije | Deepin Desktop Environment (Deepin, DDE od oko 2011, izgled iz 2015; treba proveriti) | Ova strana |
+| **GEM Look** (novo, Atari TOS) | Sivi ili zeleni sto, crno-beli GEM prozori, ravne ivice, meniji koji se spuste kad ih pokazivač dotakne | Atari TOS 1.x i 2.x sa GEM-om (Atari Corp. i Digital Research, 1985 do 1993) | Ova strana |
+| **MiNT Look** (novo) | Moderniji TOS: 3D objekti, ikone u boji, blago zaobljeno, iconify | FreeMiNT sa N.AES i XaAES (od 1998; treba proveriti); AES 4.1 (Atari Falcon, 1992 do 1993) | Ova strana |
+| **Štamparski sto** (novo, DTP) | Čista bela strana na sivoj podlozi, lenjiri, precizni paneli alata, bez ukrasa | Calamus (Ditek i DMC, Atari ST, 1987) | Ova strana |
 
 Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) su odvojene i mogu da se kombinuju sa bilo kojim izgledom ([FEATURES.sr.md](FEATURES.sr.md)).
 
@@ -159,6 +168,120 @@ Napredan Spectrum sto: crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, o
 
 Ista pravila kao za ICE Look: programi rade isto, podešavanja pristupačnosti (razmera, kontrast, smanjeno kretanje i providnost, čitač ekrana) imaju prednost nad svakom temom, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla. Svih šest može da se kombinuje sa bilo kojom zvučnom temom.
 
+## Još devet izgleda: Windows, Linux i Atari TOS (dodato 29. novembra 2026)
+
+**Zašto** (Vojin, 29. novembar 2026): „tema za hc Windows korisnike: WinNT/2000, Windows Vista ili neki element sedmice; Win 3.x do ME su manje lepi, ali razmotriti. Mislim da je default look lep za Linux korisnike, ali razmisliti o MATE, Zorin i Deepin temama i GUI elementima.” Uz njih idu Atari TOS i FreeMiNT izgledi i DTP izgled u duhu Calamus-a. Svaki izgled je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7); programi se ne menjaju. Sav crtež, ikone, fontovi i zvuci su nacrtani za Neo u duhu originala; nijedan originalni crtež, font, zvuk ili logo se ne kopira. Sve ovde je **[lite]**.
+
+**Imena:** Windows izgledi dobijaju Neo imena (*Siva kancelarija*, *Staklo*, *Retro prozor*), jer su Windows, Luna i Aero Microsoft-ova imena i nagoveštavala bi Microsoft softver; isto važi za *Čisto sivo*, *Meki dok*, *Inje* i *Štamparski sto*. Zasluge kažu odakle je svaki. **Ispravka:** Luna je bio izgled Windows XP-a (2001); Windows NT 4.0 i 2000 su koristili klasičan sivi izgled, pa ga *Siva kancelarija* prati, ravno i bez sjaja.
+
+### Siva kancelarija (po Windows NT 4.0 i 2000)
+
+Za one koji dolaze sa NT-a i 2000-ke i žele trezven, brz, kompaktan sto.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| N1 | **Sive 3D ivice** | Ispupčene i udubljene ivice od dva piksela, srebrnosivo lice, četvrtasti uglovi, bez sjaja i senki | Windows NT 4.0 (Microsoft, 1996) |
+| N2 | **Plava naslovna traka** | Tamnoplava traka (NT 4.0) ili prelaz od tamnoplave do svetloplave (2000); neaktivni prozori sivi; dugmad za smanjenje, uvećanje i zatvaranje desno | Windows NT 4.0 (1996) i Windows 2000 (2000), Microsoft |
+| N3 | **Kompaktni prozori** | Zbijen razmak, male ikone od 16 piksela u listama, statusna traka na dnu Ormara Pro, prikaz detalja sa kolonama kao podrazumevan | Windows 2000 Explorer (Microsoft, 2000) |
+| N4 | **Klasičan meni u jednoj koloni** | Neo meni kao jedna kolona sa uspravnom trakom levo i podmenijima koji se otvaraju u stranu; Neo taster ga otvara, strelice pomeraju | Start meni Windows NT 4.0 i 2000 (Microsoft, 1996 i 2000) |
+| N5 | **Tastatura svuda** | Podvučena slova za pristup u svakom meniju i dugmetu (Alt ih pokazuje), redosled Tab u svakom Neo Kit dijalogu; Domar se u ovoj temi otvara sa Ctrl+Shift+Esc | Rad tastaturom u Windows NT i 2000, Task Manager (Microsoft, 1996) |
+
+### Staklo (po Windows Vista i 7)
+
+Samo vizuelni elementi, ne ceo Aero sistem: nema posebnog upravljača prozorima, nema Flip 3D.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| V1 | **Mat staklo, izborno** | Naslovne trake i Traka zamute i oboje ono što je iza njih; podrazumevano isključeno na Raspberry Pi 5 i uz *Smanjenu providnost* (tada puna boja) | Windows Vista Aero Glass (Microsoft, 2007) |
+| V2 | **Zaobljeni uglovi i dubina** | Zaobljeni gornji uglovi, meka senka oko aktivnog prozora, jača dok se prozor pomera | Windows Vista i 7 (Microsoft, 2007 i 2009) |
+| V3 | **Dugmad koja zasijaju** | Smanji, uvećaj i zatvori blago zasijaju pod pokazivačem; zatvori postane crveno | Windows 7 (Microsoft, 2009) |
+| V4 | **Pregled na Traci** | Kad pokazivač stoji nad programom na Traci, pokažu se mali živi pregledi njegovih prozora; jedan klik vodi tamo | Sličice na traci zadataka i Aero Peek u Windows 7 (Microsoft, 2009) |
+
+### Retro prozor (po Windows 3.1, 95 i ME; niži prioritet)
+
+Za ljubitelje „retro Windows-a”. Oblik stola iz 95-ice već postoji u SymbOS Look-u, pa ovaj izgled deli njegove okvire i dodaje stranu 3.1.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| H1 | **Šesnaest boja** | 16 VGA boja, ravna siva lica, tanki crni okviri, tirkizni sto | Windows 3.1 (Microsoft, 1992) |
+| H2 | **Grupe programa** | Prikaz u Pločicama: grupe programa kao mali prozori sa ikonama, kao Program Manager; Traka može da se sakrije | Program Manager (Windows 3.x, Microsoft, 1990 do 1992) |
+| H3 | **Varijanta 95 i ME** | Ista tema sa Start dugmetom i trakom zadataka, deli okvire sa SymbOS Look-om | Windows 95 (Microsoft, 1995), Windows ME (Microsoft, 2000) |
+
+### Čisto sivo (po MATE-u i GNOME 2)
+
+Poznato korisnicima Linux desktopa: kompaktno, mirno, sivo sa zelenkasto-sivim dodirom.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| E1 | **Kontrole u stilu Clearlooks-a** | Svetlosiva lica, meki prelazi na dugmadima, zelenkasto-sivi ili plavkasto-sivi izbor, zbijen razmak | Clearlooks (GTK tema, podrazumevana u GNOME 2.12, 2005) |
+| E2 | **Dva panela** | Traka može da se podeli: meniji, mesta i sat gore, lista prozora i radni prostori dole | Paneli GNOME 2 (2002) i MATE-a (od 2011) |
+| E3 | **Tri menija** | Neo meni podeljen na *Programi*, *Mesta* i *Sistem*, kao na klasičnom Linux stolu | Meniji Applications, Places, System u GNOME 2 (2002); MATE (2011) |
+| E4 | **Linux programi se uklapaju** | GTK i Qt teme napravljene iz fajla teme (K7) izgledaju skoro isto, pa se programi iz Linux kutije ovde najbolje uklapaju | MATE Desktop (od 2011) |
+
+### Meki dok (po Zorin OS-u i Ubuntu-u)
+
+Moderno, blago, prijatno: ono što mnogi novi Linux korisnici već znaju.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| U1 | **Meko i zaobljeno** | Zaobljeni uglovi (8 do 12 px), meki pastelni akcenti, svetla i tamna varijanta jednim prekidačem | Zorin OS (Zorin Group, od 2009) |
+| U2 | **Dok pri dnu** | Traka kao centriran dok pri dnu, ili levo kao u Ubuntu-u; pokrenuti programi označeni tačkama | Ubuntu Dock (Canonical, 2017); traka Zorin OS-a |
+| U3 | **Birač rasporeda** | U Podešavanjima jedan klik bira raspored Trake: klasična traka, dok dole, dok levo ili dva panela (E2); menja se samo oblik | Zorin Appearance rasporedi (Zorin OS, od oko 2017; treba proveriti) |
+| U4 | **Prijatan prvi utisak** | Velike jasne ikone, mirna pozadina, širok razmak za dodir | Zorin OS i Ubuntu (od 2009 i 2017) |
+
+### Inje (po Deepin-u)
+
+Animiran, staklen, moderan sto.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| D1 | **Paneli od zamućenog stakla** | Traka, meniji i bočni paneli zamute ono što je iza njih, sa svetlom ili tamnom nijansom | Deepin Desktop Environment (Deepin, izgled iz 2015; treba proveriti) |
+| D2 | **Pokretač preko celog ekrana** | Neo meni može da se otvori preko celog ekrana kao mreža programa po grupama, sa pretragom gore | Deepin pokretač (DDE, od 2015) |
+| D3 | **Dok sa dva režima** | *Moderno*: centriran dok sa velikim ikonama; *Efikasno*: traka preko cele širine; menja se iz menija Trake | Deepin dok, režimi fashion i efficient (DDE, od 2015; treba proveriti) |
+| D4 | **Bočni kontrolni panel** | Brza podešavanja izlaze sa desne ivice; puna Podešavanja su na jedan klik | Deepin Control Center (DDE, od 2015) |
+| D5 | **Glatke animacije** | Prozori i paneli se otvaraju i zatvaraju kratkim animacijama; sve isključeno uz *Smanjeno kretanje* i na lakom putu (O5) | Deepin (DDE) |
+
+### GEM Look (po Atari TOS-u)
+
+Sto Atari ST-a: jednostavan, crno-beo, četvrtast.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| A1 | **Sivi ili zeleni sto** | Sivi sto sa šarom (kao u monohromnoj visokoj rezoluciji) ili zeleni sto (kao u boji), na njemu ikone diskova i kante | Atari TOS 1.0 desktop (Atari Corp., 1985) |
+| A2 | **Crno-beli GEM prozori** | Crni okviri od 1 piksela, naslovna traka sa šarom, dugme za zatvaranje gore levo, za uvećanje gore desno, za veličinu dole desno, strelice i klizači | GEM AES prozori (Digital Research, 1985) na TOS-u |
+| A3 | **Meniji koji se sami spuste** | Meni se otvori kad pokazivač dotakne njegov naslov, bez klika (izborno, podrazumevano isključeno) | GEM padajući meniji (Digital Research, 1985) |
+| A4 | **Font Neo GEM** | Sistemski bitmap font 8 x 16 nacrtan za Neo u duhu TOS fonta, sa srpskom latinicom i ćirilicom | Sistemski font Atari TOS-a (1985) |
+| A5 | **Dodiri TOS-a 2** | Novije opcije stola: ikone slobodno na stolu, tamnije sivo 3D dugme | TOS 2.06 (Atari Corp., 1991) |
+
+### MiNT Look (po FreeMiNT-u i N.AES-u)
+
+Malo moderniji TOS, za one koji znaju višeprocesni Atari sto.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| F1 | **3D objekti i ikone u boji** | Ispupčena 3D dugmad i ikone u boji, kako ih je doneo AES 4; blago zaobljeni uglovi (2 do 3 px) | AES 4.1 (Atari, TOS 4 na Falcon-u, 1992 do 1993) |
+| F2 | **Iconify** | Dodatno dugme na naslovnoj traci smanji prozor u malu ikonu na stolu; klik ga vraća | AES 4.1 iconify (1993); MultiTOS (Atari, 1993) |
+| F3 | **Teme prozora modernog AES-a** | Mirni sivi okviri, izbor stila naslovne trake, lista prozora iz trake menija | N.AES (Woller Systeme, sredina 1990-ih; treba proveriti); XaAES (otvoren kod, treba proveriti); FreeMiNT (od MiNT-a Erica Smitha, 1990; FreeMiNT od 1998, treba proveriti) |
+
+### Štamparski sto (po Calamus-u, za DTP)
+
+Za one koji prelamaju strane: čist, minimalistički, precizan radni prostor.
+
+| # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| P1 | **Bela strana na sivoj podlozi** | Dokumenti su bele strane na svetlosivoj podlozi; bez pozadinske slike, bez šarenih okvira | Calamus (Ditek i DMC, Atari ST, 1987) |
+| P2 | **Precizni paneli alata** | Paneli alata usidreni sa strane, polja za brojeve u mm, pt i ciceru, male tačne ikone | Calamus i Calamus SL (Atari ST, 1987 i 1990-e; treba proveriti) |
+| P3 | **Lenjiri i vođice** | Lenjiri, vođice i mreža osnovnih linija u prikazu strane u Peru i u PhotoCraft-u, tankim mirnim linijama | Calamus (1987); Atari ST kao DTP mašina (kraj 1980-ih) |
+| P4 | **Boja ostaje verna** | Sama tema je neutralno siva i bela, pa nikad ne boji ono što vidiš na slici ili strani | DTP praksa (od 1980-ih) |
+
+### Ideje za podrazumevani izgled (predlog, nije odlučeno)
+
+Podrazumevano **Neo Srebro** ostaje kakvo jeste; Linux korisnicima se dopada. Iz ovih izgleda, tri elementa bi mogla da se ponude i u Neo Srebru, svaki kao opcija u Podešavanjima: **birač rasporeda** (U3), **dva panela** (E2) i **režimi doka** (D3). Odluka je na Vojinu.
+
+### Šta ovih devet izgleda ne menja
+
+Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnosti (veličina, kontrast, smanjeno kretanje i providnost, čitač ekrana) su jača od svake teme, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla.
+
 ## Pokazivač (dodato 29. novembra 2026)
 
 Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka pravila važe u svakoj temi:
@@ -183,6 +306,8 @@ Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Comm
 
 **Planirano za još šest izgleda:** isti demo dobija šest kartica (Ambient, Workbench sa AROS-om, AmigaOS 4, Zlatni ormarić sa tasterima gejmpeda, GEOS, Spectrum sa menijem 128, BRIGHT i jajetom `CLASH`), a video ih pokazuje jedan za drugim; oba se prave uz korak 309, na prekretnici.
 
+**Planirano za još devet izgleda:** još devet kartica u istom demou (Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok sa biračem rasporeda, Inje, GEM Look sa menijima na dodir, MiNT Look, Štamparski sto) i video; oba se prave uz korak 324, na prekretnici.
+
 Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)): strana demoa je nacrtana u ICE Look-u i ima prekidač između ICE 4, ICE 8 i ICE visokih boja. Pravi se kad se kodira korak 267.
 
 ## Koraci kodiranja i procena
@@ -197,9 +322,20 @@ Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr
 | 307 | GEOS Look: jednobitna paleta i paleta od 4 boje, šare za popunu, prikaz po stranicama u Ormaru Pro, sitan font, lak put crtanja (bez efekata kompozitora) sa testom memorije na Raspberry Pi 5 sa 2 GB |
 | 308 | Spectrum Look: crtač atributskih ćelija u neo-gfx (mastilo, papir, BRIGHT, FLASH po ćeliji 8 x 8), paleta od 15 boja, ram i pruge učitavanja, meni 128, font Neo Spectrum, Next režim, uskršnje jaje `CLASH` |
 | 309 | Birač tema u Podešavanjima sa živim pregledom svakog izgleda, strane pomoći, demo (šest izgleda dodato u demo tema) i video na sledećoj prekretnici |
+| 316 | Siva kancelarija: sive 3D ivice, naslovne trake NT 4.0 i 2000, zbijen razmak, Neo meni u jednoj koloni sa trakom i podmenijima, slova za pristup i redosled Tab u svakom Neo Kit dijalogu |
+| 317 | Staklo: zamućenje i nijansa iza naslovnih traka i Trake u kompozitoru (isključeno uz *Smanjenu providnost* i podrazumevano na Pi 5), zaobljeni uglovi, senke, dugmad koja zasijaju, živi pregledi prozora na Traci |
+| 318 | Retro prozor (niži prioritet): 16 VGA boja, prikaz grupa programa u Pločicama, varijanta 95 i ME nad okvirima SymbOS Look-a |
+| 319 | Čisto sivo: kontrole u stilu Clearlooks-a, Traka podeljena na dva panela, tri menija, GTK i Qt teme provereni uz MATE programe |
+| 320 | Meki dok: zaobljena meka paleta sa svetlom i tamnom, dok dole ili levo, birač rasporeda u Podešavanjima (U3) |
+| 321 | Inje: zamućeni paneli, pokretač preko celog ekrana, dva režima doka, bočni kontrolni panel, animacije sa proverom *Smanjeno kretanje* |
+| 322 | GEM Look: sivi i zeleni sto, GEM prozori i dugmad, meniji koji se spuste na dodir, font Neo GEM, dodiri TOS-a 2 |
+| 323 | MiNT Look: 3D objekti i ikone u boji, dugme iconify, stilovi naslovne trake i lista prozora |
+| 324 | Štamparski sto: podloga, usidreni paneli alata sa mm, pt i cicerom, lenjiri i vođice u Peru i PhotoCraft-u; zatim svih devet izgleda u biraču tema, strane pomoći, devet kartica u demou tema i video na sledećoj prekretnici |
 
 Oko **2,5 čovek-meseca**: ICE Look 0,5 i SymbOS Look 0,5 povrh fajla teme (fontovi su najveći deo), i 1,5 za korak 269.
 
 Još šest izgleda, koraci 304 do 309: oko **5 čovek-meseci** (Ambient i AmigaOS 4 1,5, zbog efekata kompozitora i ikona; Workbench 0,5; Zlatni ormarić 1, najviše navigacija gejmpedom; GEOS 0,5; Spectrum 1; birač, pomoć i demo 0,5). Treba im koraci 222 do 224 (Neo Kit i fajl teme). Bez novih programa.
+
+Još devet izgleda, koraci 316 do 324: oko **6 čovek-meseci** (Siva kancelarija 0,5; Staklo 1, zbog zamućenja i živih pregleda; Retro prozor 0,5; Čisto sivo 0,5; Meki dok 0,75 sa biračem rasporeda; Inje 1, zbog zamućenja i animacija; GEM Look 0,5; MiNT Look 0,5; Štamparski sto sa biračem, pomoći i demoom 0,75). Treba im koraci 222 do 224 (Neo Kit i fajl teme) i efekti kompozitora iz koraka 304. Bez novih programa.
 
 Vidi i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).

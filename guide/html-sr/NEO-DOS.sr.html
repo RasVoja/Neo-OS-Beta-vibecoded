@@ -112,6 +112,23 @@ nabraja sve programe na <code>BOOT:</code>. Prijava greške sa redovima
 iz <code>VER</code> tačno kaže koji je to build. <em>Inspirisano sa:
 <code>VERSION</code> i niz <code>$VER:</code> u AmigaOS-u (Amiga, 1985 i
 1990).</em></p>
+<p>Od drugog izveštaja sa Threadripper-a (29. novembar 2026):
+<code>VER Neo DOS</code>, <code>VER neodos</code> i
+<code>VER Terminal:</code> rade (imena se porede bez razmaka, crtica i
+veličine slova, a dvotačka na kraju nije disk, pa je
+<code>VER ALL:</code> isto što i <code>VER ALL</code>); svaki program na
+<code>BOOT:</code> sada ima niz <code>$VER:</code>. <code>SETENV</code>
+uvek odgovara (<code>boja = plava in ENV: until restart</code>,
+<code>Saved boja=plava to ENVARC:</code>,
+<code>2 settings of ENV: saved to ENVARC:.</code>), a
+<code>SET ENV boja plava</code> pita <em>Did you mean: SETENV boja
+plava?</em>. <code>BOOTLOG</code> bez ičega pokazuje ceo zapis (terminal
+se pomera), <code>BOOTLOG 2</code> jednu stranu od 20 redova.
+<code>TASKS</code> počinje sa
+<code>7 tasks: 4 programs, 3 in the kernel</code> i više ne broji svoj
+naslov kao uređaj; i Merač ih zove <em>Zadaci</em>. <code>MEM</code>
+dodaje ukupno u GB i udeo u upotrebi:
+<code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
 <h2 id="plan-iz-amigados-a">Plan: iz AmigaDOS-a</h2>
 <p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
 proveriti, red to i kaže.</p>

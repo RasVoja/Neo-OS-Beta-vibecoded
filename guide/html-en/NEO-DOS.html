@@ -113,6 +113,24 @@ system's version</strong>, for testers and for everyone:
 report with the <code>VER</code> lines says exactly which build it was.
 <em>Inspired by: <code>VERSION</code> and the <code>$VER:</code> string
 in AmigaOS (Amiga, 1985 and 1990).</em></p>
+<p>Since the second Threadripper report (29 November 2026):
+<code>VER Neo DOS</code>, <code>VER neodos</code> and
+<code>VER Terminal:</code> all work (names are matched without spaces,
+dashes or case, and a trailing colon is not a volume, so
+<code>VER ALL:</code> is <code>VER ALL</code>); every program on
+<code>BOOT:</code> has a <code>$VER:</code> string now.
+<code>SETENV</code> always answers
+(<code>boja = plava in ENV: until restart</code>,
+<code>Saved boja=plava to ENVARC:</code>,
+<code>2 settings of ENV: saved to ENVARC:.</code>), and
+<code>SET ENV boja plava</code> asks <em>Did you mean: SETENV boja
+plava?</em>. <code>BOOTLOG</code> alone shows the whole log (the
+terminal scrolls), <code>BOOTLOG 2</code> one page of 20.
+<code>TASKS</code> starts with
+<code>7 tasks: 4 programs, 3 in the kernel</code> and no longer counts
+its header line as a device; the Meter calls them <em>Tasks</em> too.
+<code>MEM</code> adds the total in GB and the share in use:
+<code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>

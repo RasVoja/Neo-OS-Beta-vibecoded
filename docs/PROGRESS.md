@@ -1824,7 +1824,24 @@ where the boot stopped, so:
    Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
    CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
    [MUSIC.md](MUSIC.md), M7.
-27. DeLorean, help, the pointer and two languages (planned 29 November
+27. Nine more looks: Windows, Linux and Atari TOS (planned 29 November
+   2026), steps 316 to 324, one theme file each, no new programs: 316
+   Grey Office (Windows NT 4.0 and 2000: grey bevels, blue title bars,
+   one-column menu, access letters); 317 Glass (Vista and 7 visual
+   elements: optional blur, rounded corners, live previews on the Bar);
+   318 Retro Window (3.1, 95, ME; lower priority); 319 Clear Grey (MATE:
+   Clearlooks controls, two panels, three menus); 320 Soft Dock (Zorin
+   OS and Ubuntu: dock, layout chooser); 321 Frost (Deepin: blurred
+   panels, full-screen launcher, two dock modes); 322 GEM Look (Atari
+   TOS and GEM); 323 MiNT Look (FreeMiNT, N.AES, AES 4.1 iconify); 324
+   Press Desk (Calamus DTP) with the theme picker, help, demo and video.
+   Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000 (2000),
+   Windows Vista (2007), Windows 7 (2009), Windows 3.1 (1992), Windows
+   95 (1995), GNOME 2 (2002), MATE (2011), Zorin OS (2009), Ubuntu Dock
+   (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
+   and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
+   (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
+28. DeLorean, help, the pointer and two languages (planned 29 November
    2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
    the Help program grows): 361 the `.delorean` file (tar and zstd,
    manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
@@ -2102,3 +2119,24 @@ version, as on the Amiga.
   and 1990).
 - Test: the real-PC boot in `scripts/test-boot-x86_64.sh` types `ver`,
   `ver display`, `ver all`.
+
+## Fix: the second Threadripper report
+
+The owner tested the ISO of step 137 on the Threadripper (29 November
+2026): `CPU` (23 cores plus the boot one), `VER`, `MEM`, `BOOTLOG`,
+`WRITE`, `TASKS`, the hidden commands and *Did you mean* worked. Fixed:
+
+- `VER Neo DOS` said "no such program or file": names are matched
+  without spaces, dashes and case; `VER ALL:` and `VER Terminal:` ignore
+  the trailing colon. Every program has a `$VER:` string now (crash,
+  runner, hello-rust, hello-console, hello-window too).
+- `SETENV` was silent without `SAVE`; it says where the setting went,
+  `SETENV SAVE` says `Saved NAME=text to ENVARC:` and how many were kept;
+  `SET ENV …` hints *Did you mean: SETENV …?*.
+- `BOOTLOG` showed 20 of 77 lines: alone it shows them all now.
+- `TASKS` said "7 tasks" and then "8 TASKS devices" (the header line was
+  counted): the kernel line is now `7 tasks: 4 programs, 3 in the
+  kernel`, no footer; the Meter says *Zadaci · Tasks*.
+- `MEM` shows the total in GB and the percent in use.
+- Test: `scripts/test-boot-x86_64.sh` types `ver all:`, `ver neo dos`,
+  `ver Terminal:`, `set env a b`, `bootlog`, `bootlog 1`.
