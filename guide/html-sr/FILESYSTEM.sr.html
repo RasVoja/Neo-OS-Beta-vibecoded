@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Fajl sistemi: Neo disk, i svaki drugi disk</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="fajl-sistemi-neo-disk-i-svaki-drugi-disk">Fajl sistemi: Neo
+disk, i svaki drugi disk</h1>
+<p><a href="../html-en/FILESYSTEM.html">English</a> · <strong>Srpski</strong> · Plan,
+29. novembar 2026.</p>
+<p><strong>Gde smo danas:</strong> Tvrđava ima blok uređaje (virtio, i
+NVMe na računarima, samo za čitanje osim ako je to Neo disk) i prvi fajl
+sistem u koji može da se piše: fajlovi se dodaju u ustar arhivu, pa je
+<code>tar</code> i dalje čita (<a href="STATUS.sr.html">STATUS.sr.md</a>).
+Nativnog Neo fajl sistema još nema, ni stranih fajl sistema, ni
+instalera (<a href="INSTALLER.sr.html">INSTALLER.sr.md</a>). Ova strana ih
+planira. Sve ovde je <strong>[lite]</strong>: samo softver, na običnim
+x86_64 i ARM računarima.</p>
+<h2 id="nativni-neo-fajl-sistem">Nativni Neo fajl sistem</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Osobina</th>
+<th>Kako</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td><strong>Bez swapa</strong></td>
+<td>NBPOS nikad ne upisuje memoriju u swap particiju ili fajl: nema
+usporavanja od straničenja, manje se troši SSD i nema tajnih kopija
+tvoje memorije na disku. Kad memorije ponestane, mala oblast
+<strong>sažete memorije</strong> (u RAM-u, kao zram) primi višak, Domar
+rano upozori i kaže koji zadatak troši najviše, a program se zamoli da
+sačuva pre nego što se išta zatvori.</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td><strong>Malo ili nimalo fragmentacije</strong></td>
+<td><strong>Copy-on-write</strong> raspored sa
+<strong>ekstentima</strong>: fajl se upisuje u dugim nizovima u slobodan
+prostor, nikad se ne krpi u sredini; mali fajlovi se pakuju zajedno, a
+tihi prolaz u pozadini ponovo spaja fajl koji se razdelio, samo kad
+računar miruje i radi na struju.</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td><strong>Žurnal i kontrolni zbirovi sami od sebe</strong></td>
+<td>Svaka promena se prvo upiše u kratak <strong>dnevnik
+namera</strong>, pa nestanak struje ostavi disk ili pre ili posle
+promene, nikad između; svaki blok ima kontrolni zbir, oštećen fajl se
+imenuje, ne služi se tiho. Ništa ne treba uključivati.</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td><strong>Brzo nalaženje fajlova</strong></td>
+<td>Imena i atributi (oznake, ocena, autor, datum snimanja) stoje u
+<strong>indeksu B+ stabla</strong> pored podataka, pa pretraga i prikazi
+Ormara odgovaraju odmah, bez posebne baze za indeksiranje.</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td><strong>Dinamički keš diska</strong></td>
+<td>Pri montiranju NBPOS pročita kakav je disk (NVMe, SATA SSD, hard
+disk, USB štapić, SD kartica), da li ima sopstveni <strong>keš za
+upis</strong> i koliki (iz NVMe i ATA identify podataka) i nekoliko
+sekundi meri njegovu brzinu. Brz NVMe dobija mali RAM keš i direktne
+upise; sporiji disk dobija više RAM-a za <strong>keširanje i
+baferovanje</strong>, duže unapred čitanje i grupisane upise, po meri
+slobodne sistemske memorije, i odmah se smanjuje kad programima
+zatreba.</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><strong>Sistemski deo je zaštićen</strong></td>
+<td>Sam NBPOS živi na <strong>sistemskom volumenu samo za čitanje,
+potpisanom</strong>, u dve kopije (A i B, kao u Obnovi), montiranom samo
+za čitanje i proverenom pri pokretanju, dok sistem ne pređe u ROM na
+konceptnom hardveru. Programi i korisnik ne mogu slučajno da ga promene;
+ažuriranje upiše drugu kopiju i prebaci se.</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td><strong>Tvoj deo je na prvom mestu</strong></td>
+<td>Tvoja podešavanja (<code>ENV:</code> i <code>ENVARC:</code>, po
+deset verzija, <a href="ADVANCED.sr.html">ADVANCED.sr.md</a>), tvoji
+dokumenti i podaci tvojih programa žive na <strong>posebnom korisničkom
+volumenu</strong>. On je <strong>iznad</strong> svake sistemske
+komponente: ažuriranje ili reset sistema ga nikad ne prepisuje, pre
+svakog ažuriranja pravi se <strong>snimak stanja</strong>, a oštećen
+sistem može ponovo da se instalira dok korisnički volumen ostaje kakav
+jeste.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspirisano (platforma, godina):</strong> BeOS BFS (Be Inc.,
+Dominic Giampaolo, 1997) za žurnal, atribute i indeks; ZFS (Sun
+Microsystems, 2005) za copy-on-write, kontrolne zbirove i snimke stanja;
+Plan 9 iz Bell Labs (1992) za pogled na prostor imena po programu; A/B
+sistem samo za čitanje u ChromeOS-u (Google, 2011) i Androidu (Google,
+2017) za zaštićeni sistemski deo.</p>
+<h2 id="svaki-drugi-disk-čitanje-i-pisanje">Svaki drugi disk: čitanje i
+pisanje</h2>
+<p>NBPOS čita i piše diskove koje već imaš. Svaki fajl sistem je
+<strong>hendler</strong>: mali odvojeni program koji disku da ime
+(<code>USB0:</code>, <code>WIN:</code>, <code>WORK:</code>) u Neo DOS-u
+i ikonu u Ormaru.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Fajl sistem</th>
+<th>Gde ga srećeš</th>
+<th>Čitanje</th>
+<th>Pisanje</th>
+<th>Kroz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FAT32</strong></td>
+<td>USB štapići, SD kartice, EFI particije</td>
+<td>da</td>
+<td>da</td>
+<td>hendler u Tvrđavi</td>
+</tr>
+<tr class="even">
+<td><strong>exFAT</strong></td>
+<td>veliki USB štapići i SD kartice, kamere</td>
+<td>da</td>
+<td>da</td>
+<td>hendler u Tvrđavi (otvorena specifikacija od 2019)</td>
+</tr>
+<tr class="odd">
+<td><strong>ext3 / ext4</strong></td>
+<td>Linux diskovi, kartice Raspberry Pi-ja</td>
+<td>da</td>
+<td>da</td>
+<td>Linux domen drajvera</td>
+</tr>
+<tr class="even">
+<td><strong>NTFS</strong></td>
+<td>Windows diskovi</td>
+<td>da</td>
+<td>da</td>
+<td>Linux domen drajvera (kernelov <code>ntfs3</code>,
+<code>ntfs-3g</code> kao rezerva); nikad Windows sistemska particija dok
+je Windows u hibernaciji</td>
+</tr>
+<tr class="odd">
+<td><strong>btrfs</strong></td>
+<td>Linux diskovi (Fedora, openSUSE)</td>
+<td>da</td>
+<td>ne (kasnije)</td>
+<td>Linux domen drajvera</td>
+</tr>
+<tr class="even">
+<td><strong>ISO 9660 / UDF</strong></td>
+<td>CD, DVD, ISO fajlovi</td>
+<td>da</td>
+<td>ne</td>
+<td>hendler u Tvrđavi</td>
+</tr>
+<tr class="odd">
+<td><strong>OFS / FFS</strong> (Amigin Old i Fast File System)</td>
+<td>Amiga hard fajlovi, CF kartice, ADF slike disketa</td>
+<td>da</td>
+<td>da</td>
+<td>prvo Linux drajver <code>affs</code>, zatim Neo hendler</td>
+</tr>
+<tr class="even">
+<td><strong>SFS</strong> (Smart File System)</td>
+<td>AmigaOS 4, MorphOS i AROS diskovi</td>
+<td>da</td>
+<td>da</td>
+<td>Neo hendler iz otvorenih SFS izvora (licenca se proverava, ostaje
+odvojen program)</td>
+</tr>
+<tr class="odd">
+<td><strong>PFS3</strong> (Professional File System)</td>
+<td>klasični Amiga hard diskovi</td>
+<td>da</td>
+<td>ne (kasnije)</td>
+<td>Neo hendler iz otvorenih pfs3aio izvora (licenca se proverava)</td>
+</tr>
+</tbody>
+</table>
+<p>Amiga diskovi se u Ormaru vide sa svojim Amiga imenima volumena
+(<code>Workbench:</code>, <code>Work:</code>), sa Amiga
+<code>.info</code> ikonama gde ih fajl ima, i mogu odmah da se predaju
+FS-UAE-u u Arkadi.</p>
+<p><strong>Inspirisano (platforma, godina):</strong> AmigaOS FileSystem
+hendleri i liste za montiranje (Commodore, 1985; FFS 1988), sa
+<code>L:FastFileSystem</code> i <code>DEVS:DOSDrivers</code>; Haiku
+dodaci za fajl sisteme (od 2002); FUSE (2005).</p>
+<h2
+id="dodavanje-fajl-sistema-modul-nikad-ponovno-prevođenje-kernela">Dodavanje
+fajl sistema: modul, nikad ponovno prevođenje kernela</h2>
+<p>Novi fajl sistem je <strong>jedan potpisan modul</strong> sa kratkim
+fajlom opisa (koje tipove particija služi, samo čitanje ili čitanje i
+pisanje, na čemu se zasniva, licenca). Spusti ga u <code>L:</code> ili
+instaliraj iz Riznice, i <code>MOUNT</code> u Neo DOS-u ili dvoklik u
+Ormaru ga odmah koristi, bez restarta i bez ponovnog prevođenja kernela.
+Hendler radi kao sopstveni zadatak sa pristupom samo svom disku, pa
+neispravan hendler ne može da ošteti sistem ili drugi disk. Volonteri na
+isti način mogu da napišu hendlere za druge sisteme (HFS+, BeOS BFS,
+RISC OS FileCore, slike QL i Spectrum disketa).</p>
+<h2 id="instalacija-bez-biranja-fajl-sistema-bez-smaranja">Instalacija:
+bez biranja fajl sistema, bez smaranja</h2>
+<p>Instaler traži <strong>jednu slobodnu particiju</strong>, ili uradi
+<strong>pametnu promenu veličine</strong> poslednje particije i stavi
+NBPOS <strong>na kraj diska</strong> kad je drugi sistem već tu (dual
+boot). Korisnik nikad ne bira fajl sistem: NBPOS uvek sam pravi svoje
+sistemske i korisničke volumene unutar svoje particije. Neo particija
+ima sopstveni GPT tip, pa joj <strong>Windows ne daje slovo, a Linux je
+ne montira</strong>; alati za diskove i dalje pokazuju da particija
+postoji (nije sakrivena od njih, samo se ne otvara), što je čini
+poštenom i bezbednom. Detalji i rečenice plana: <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>.</p>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Planirano: <code>docs/html/sr/demo/neo-diskovi.html</code> (EN:
+<code>neo-disks.html</code>) sa Ormarom koji jedan pored drugog pokazuje
+Neo disk, Windows disk, Amiga hard fajl i USB štapić, i karticu keša za
+svaki; video od 0:40 snimljen iz njega, označen „plan, još nije
+kodirano“. Renderuje se na sledećoj prekretnici, ne sada.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 338 (<a href="INSTALLER.sr.html">INSTALLER.sr.md</a>, Neo
+for Retro PC):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>339</td>
+<td>Nativni Neo fajl sistem, deo 1: copy-on-write sa ekstentima, dnevnik
+namera, kontrolni zbirovi blokova; QEMU test nestanka struje</td>
+</tr>
+<tr class="even">
+<td>340</td>
+<td>Deo 2: indeks B+ stabla za imena i atribute, pakovanje malih
+fajlova, prolaz defragmentacije u mirovanju; bez swapa, sažeta memorija
+i rano upozorenje Domara</td>
+</tr>
+<tr class="odd">
+<td>341</td>
+<td>Dinamički keš diska: vrsta diska, njegov keš za upis i brzina
+pročitani pri montiranju; RAM keš, unapred čitanje i grupisanje upisa po
+meri slobodne memorije</td>
+</tr>
+<tr class="even">
+<td>342</td>
+<td>Zaštićen sistemski volumen (samo za čitanje, potpisan, A i B) i
+korisnički volumen iznad njega: snimci stanja pre svakog ažuriranja,
+ponovna instalacija bez diranja korisničkog volumena</td>
+</tr>
+<tr class="odd">
+<td>343</td>
+<td>Strani hendleri: FAT32, exFAT, ISO 9660 i UDF u Tvrđavi; ext3/4,
+NTFS i btrfs (čitanje) kroz Linux domen drajvera; Amiga OFS/FFS, SFS,
+PFS3 (čitanje)</td>
+</tr>
+<tr class="even">
+<td>344</td>
+<td>Hendleri kao moduli: modul i fajl opisa, <code>L:</code> i Riznica,
+<code>MOUNT</code>, jedan zadatak po hendleru; sopstveni GPT tip
+instalera, jedna slobodna particija ili pametna promena veličine na
+kraju diska</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>34 čovek-meseca</strong>: nativni fajl sistem 16 (koraci
+339 i 340), keš 3, zaštićeni sistemski i korisnički volumeni 4, strani i
+Amiga hendleri 8, hendleri kao moduli i pravilo instalera 3.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>, <a
+href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
+href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>.</p>
+</body>
+</html>

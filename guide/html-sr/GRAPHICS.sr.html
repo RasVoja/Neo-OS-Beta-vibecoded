@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Grafika: Neo RTG, jedan sloj iznad svake grafičke
+kartice</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="grafika-neo-rtg-jedan-sloj-iznad-svake-grafičke-kartice">Grafika:
+Neo RTG, jedan sloj iznad svake grafičke kartice</h1>
+<p><a href="../html-en/GRAPHICS.html">English</a> · <strong>Srpski</strong> · Plan,
+29. novembar 2026.</p>
+<blockquote>
+<p><strong>Prilagođava se mogućnostima kartice i uvek daje najbolju,
+najsvetliju i najoštriju sliku.</strong></p>
+</blockquote>
+<p><strong>Gde smo danas:</strong> Sto se crta na okvirnom baferu koji
+postavi pokretač sistema (UEFI GOP ili VBE), sa write-combining upisom,
+bez ubrzanja i bez nativnog grafičkog drajvera (<a
+href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>, <a
+href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a>). ISO traži 1920 x 1080
+sa 32 bita. Ova strana planira šta sledi. Sve ovde je
+<strong>[lite]</strong>: samo softver, na običnim x86_64 i ARM
+računarima, Neo hardver nije potreban.</p>
+<h2 id="ideja-po-uzoru-na-amiga-rtg">Ideja, po uzoru na Amiga RTG</h2>
+<p>Na Amigi je grafička kartica bilo kog proizvođača radila sa svakim
+programom zahvaljujući <strong>RTG-u</strong> (ReTargetable Graphics):
+CyberGraphX i Picasso96 stavili su jedan sloj između programa i kartice.
+Mali drajver kartice samo je govorio šta kartica ume (režimi, dubine
+boja, bliter), a sloj je radio ostalo. Program je tražio „ekran 1024 x
+768 sa 16 bita“, nikad registar.</p>
+<p><strong>Neo RTG</strong> radi isto na današnjim računarima:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Deo</th>
+<th>Šta radi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1</td>
+<td><strong>Karton kartice</strong></td>
+<td>Pri pokretanju Neo RTG čita jedan <strong>zapis mogućnosti</strong>
+svake grafičke kartice i monitora: Vulkan osobine i granice uređaja,
+memoriju, izlaze, EDID monitora (rezolucije, osvežavanja, HDR i dubina
+boje) i GOP režime pokretača kao sigurnu osnovu. Svaki program i svako
+podešavanje čita taj jedan zapis; ništa se ne pogađa.</td>
+</tr>
+<tr class="even">
+<td>G2</td>
+<td><strong>Jedan API za programe</strong></td>
+<td>Neo Kit i neo-gfx crtaju 2D isto na svakoj kartici (kao danas). 3D i
+računanje idu kroz <strong>Vulkan 1.4</strong>; OpenGL programi rade
+kroz <strong>Zink</strong> (OpenGL preko Vulkana); Direct3D u Linux
+kutiji kroz <strong>DXVK</strong> i <strong>VKD3D-Proton</strong>.
+Programi nikad ne pričaju sa drajverom proizvođača.</td>
+</tr>
+<tr class="odd">
+<td>G3</td>
+<td><strong>Lak nativni drajver za prikaz</strong></td>
+<td>Mali drajver u Tvrđavi <strong>samo za izlaz slike</strong>: postavi
+režim, menja stranice bez cepanja slike, hardverski kursor, više izlaza.
+To je mnogo manje od punog GPU drajvera i počinje od Intel Xe izlaza
+(Arc B580, test mašina). 3D i dalje dolazi od punog drajvera u Linux
+domenu drajvera (Mesa ANV, RADV, NVK ili NVIDIA drajver), pa Tvrđavi za
+svakodnevni Sto treba manje Linux delova, a za mirnu sliku nijedan.</td>
+</tr>
+<tr class="even">
+<td>G4</td>
+<td><strong>Režimi, rezervne rezolucije i osvežavanje</strong></td>
+<td>Tri rezervne rezolucije koje svaka kartica mora da ponudi:
+<strong>800 x 600</strong>, <strong>1024 x 768</strong> i <strong>1920 x
+1080</strong> (podrazumevana na test mašini sa Arc B580). Iznad toga,
+sopstvena nativna rezolucija monitora. Pravilo: <strong>nativna
+rezolucija na najvišem osvežavanju koje kartica i monitor dele</strong>,
+u duhu Amiginih režima <strong>Productivity</strong> i
+<strong>DblPAL</strong>, koji su istu sliku činili oštrom i mirnom na
+višoj frekvenciji. Režimi se zovu jasno: <em>1920 x 1080, 144 Hz
+(Productivity)</em>.</td>
+</tr>
+<tr class="odd">
+<td>G5</td>
+<td><strong>Profili sami ograničavaju opcije</strong></td>
+<td>Profili prikaza <strong>Efficient</strong>, <strong>Pro</strong> i
+<strong>HDR</strong> iz specifikacije. Neo RTG zasivi ono što kartica
+ili monitor ne mogu, sa razlogom u jednoj rečenici (<em>HDR: ovaj
+monitor ne prijavljuje HDR</em>). <strong>Dubina boje</strong> bira se
+kao Amigini <strong>bitplanovi</strong>: 8, 16, 24 ili 30 bita po
+pikselu, koliko kartica, monitor i profil dozvole. Efficient ograničava
+osvežavanje i efekte da štedi struju; Pro uzima najviše osvežavanje i
+pune boje; HDR dodaje 10-bitni izlaz i širok prostor boja samo gde ga
+podržavaju obe strane.</td>
+</tr>
+<tr class="even">
+<td>G6</td>
+<td><strong>Svetlije i oštrije od starta</strong></td>
+<td>Celobrojno uvećanje za niske rezolucije (oštri pikseli, bez
+mutnoće), crtanje fontova prema stvarnoj gustini piksela, pun RGB opseg
+monitora (bez isprane slike sa ograničenim opsegom na HDMI-ju) i slika
+za kalibraciju u Podešavanja › Ekran. Korisnik uvek može da promeni,
+profil samo bira početak.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspirisano (platforma, godina):</strong> CyberGraphX (Vision
+Factory Development, AmigaOS, 1995) i Picasso96 (Alexander Kneer i
+Tobias Abt, AmigaOS, 1996), dva Amiga RTG sistema; Amigin <strong>ECS
+Productivity režim</strong> (Commodore, 1990) i <strong>AGA
+čipset</strong> sa DblPAL-om i do 8 bitplanova (Commodore, A1200 i
+A4000, 1992); BeOS model grafičkih dodataka (Be Inc., od 1995), gde mali
+„accelerant“ drajver služi jednom app_serveru. Današnji uzor: Mesa Zink
+(od 2018) i Linux KMS API za prikaz.</p>
+<h2 id="neo-for-retro-pc-grafička-strana">Neo for Retro PC: grafička
+strana</h2>
+<p>Starije kartice služi isti sloj, kroz <strong>put
+kompatibilnosti</strong>: OpenGL 2.1 (i 1.2 za najjednostavnije
+programe) na starijim Mesa drajverima, za Intel GMA (klasa X3100 i
+novije), ATI Radeon X1000 i NVIDIA GeForce 6 i 7, i softversko crtanje
+(llvmpipe) kao poslednja rezerva. Na takvim karticama Sto radi bez
+efekata na 1024 x 768 ili 1920 x 1080, 24 bita, a Vulkan programi se ne
+nude. Procesorska strana je u <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>, odeljak <em>Neo for Retro
+PC</em>.</p>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Planirano: <code>docs/html/sr/demo/neo-rtg.html</code> (EN:
+<code>neo-rtg.html</code>) koji pokazuje zapis mogućnosti tri kartice i
+kako se podešavanja ekrana menjaju sa svakim profilom; video od 0:40
+snimljen iz njega, označen „plan, još nije kodirano“. Renderuje se na
+sledećoj prekretnici, ne sada.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Posle koraka 332:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>333</td>
+<td>Karton kartice: jedan zapis mogućnosti iz GOP režima, EDID-a i (sa
+Linux domenom drajvera) Vulkan osobina uređaja; <code>GFX</code> u Neo
+DOS-u ga ispisuje</td>
+</tr>
+<tr class="even">
+<td>334</td>
+<td>Režimi i rezerve: lista režima, 800 x 600, 1024 x 768, 1920 x 1080
+uvek prisutni, nativna rezolucija na najvišem zajedničkom osvežavanju,
+Productivity nazivi; Podešavanja › Ekran</td>
+</tr>
+<tr class="odd">
+<td>335</td>
+<td>Profili Efficient, Pro i HDR koji ograničavaju osvežavanje, dubinu
+boje (8/16/24/30 bita), HDR i efekte po zapisu, sa razlogom za svaku
+zasivljenu opciju; celobrojno uvećanje i pun RGB opseg</td>
+</tr>
+<tr class="even">
+<td>336</td>
+<td>Jedan API: Vulkan 1.4 kroz Linux domen drajvera, Zink za OpenGL, put
+kompatibilnosti OpenGL 2.1 i llvmpipe; zatim lak nativni drajver za
+Intel Xe izlaz (postavljanje režima, menjanje stranica, kursor)</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>20 čovek-meseci</strong>: karton kartice 2, režimi i
+Podešavanja 3, profili 3, API i put kompatibilnosti 4, nativni Xe
+drajver za prikaz 8 (Vulkan i 3D ostaju u Linux domenu drajvera).
+Nativni 3D drajver za bilo koju karticu <strong>nije</strong> u ovoj
+proceni.</p>
+<h2 id="konceptni-hardver-odvojeno-nije-potreban">Konceptni hardver
+(odvojeno, nije potreban)</h2>
+<blockquote>
+<p><strong>Konceptni hardver.</strong> Grafički čip VSA-6000 u Neo 500,
+2000 i 4000 bio bi samo još jedna kartica na kartonu, ništa više. Ništa
+od toga ne postoji i ništa gore ne zavisi od toga (<a
+href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>).</p>
+</blockquote>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="MULTI-MONITOR.sr.html">MULTI-MONITOR.sr.md</a>, <a
+href="THEMES.sr.html">THEMES.sr.md</a>, <a
+href="FILESYSTEM.sr.html">FILESYSTEM.sr.md</a>.</p>
+</body>
+</html>
