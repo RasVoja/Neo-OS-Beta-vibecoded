@@ -262,8 +262,23 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Emulators kept fresh [lite]:** upstream MAME and the other emulators are built with the Neo patches, tested, signed and offered through Renewal; ROM sets checked after an update, the previous version kept for rollback. Inspired by: Grunch (MorphOS, around 2012).
 - Coding steps 292 to 297, about 8 person-months. No new programs.
 
+**Atari: power for the people** (added 29 November 2026; details in [ATARI.md](ATARI.md))
+- **The looks are already planned:** GEM Look, MiNT Look and Press Desk (above, steps 322 to 324).
+- **GEM conveniences [lite]:** a live iconified window, *Run with parameters* for every command line program (the TTP way), a function key per program, a file mask per Cabinet Pro window. Inspired by: `.TTP` programs (TOS, 1985), *Install application* (TOS desktop), MultiTOS iconify (1993).
+- **Open drag and drop and program talk [lite]:** a public protocol in which receiver and sender agree on the best data type, plus desk messages such as *open this* and *this file changed*. Inspired by: GEM drag and drop protocol (Atari, 1993), AV protocol (Gemini desktop, early 1990s; to be checked).
+- **Arcade Atari box [lite]:** Hatari with the free EmuTOS by default (no copyrighted ROM needed), ST/STE/TT/Falcon, FreeMiNT + XaAES on ARAnyM, Atari consoles through RetroArch and MAME. Inspired by: Hatari (2001 to today), EmuTOS (2001 to today).
+- **Page mode in Quill and the Print room [lite]:** frames, linked text, master pages, masks, a separations preview, PDF/X-4 and rasterising for cheap printers. Quill grows, no new program. Inspired by: Calamus (DMC, Atari ST, 1987; invers Software, 1997 to 2017).
+- **MIDI from the first minute [lite]:** plug in a USB MIDI keyboard and it plays, with a General MIDI fallback synth and MIDI clock between programs. Inspired by: the built-in MIDI ports of the Atari ST (1985), Cubase (Steinberg, ST, 1989), Notator (C-Lab, ST, 1988).
+- Coding steps 345 to 350, about 17 person-months. No new programs.
+
+**Other Amiga roads: p.OS, Amithlon, Amiga Anywhere** (added 29 November 2026; details in [MORPHOS.md](MORPHOS.md))
+- **Tidy-up after a program [lite]:** when a program ends or crashes, NBPOS also takes back its Bar icons, tiles, ports, assigns and timers, and Caretaker says what was cleaned. Inspired by: p.OS resource tracking (proDAD, Amiga, 1996; to be checked).
+- **A classic session from the boot menu [lite]:** pick a saved Arcade box (an Amiga 1200, an Atari Falcon) in the boot menu and NBPOS starts straight into it in full screen, like a machine of its own. Inspired by: Amithlon (Harald Frank and Bernie Meyer, x86 PC, 2001).
+- **Neo Anywhere programs [lite]:** small programs as WebAssembly, one file for x86_64 and ARM, translated once into native code on install, each in its own sandbox. Inspired by: Tao Group VP and intent (1998), Amiga Anywhere (Amiga Inc., 2001; to be checked).
+- Coding steps 351 to 354, about 12 person-months.
+
 **Inspiration lists**
-- AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
+- AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 

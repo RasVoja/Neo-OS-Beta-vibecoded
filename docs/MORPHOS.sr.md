@@ -38,4 +38,45 @@ Posle koraka 214 ([MAP.sr.md](MAP.sr.md)):
 
 Oko **9 čovek-meseci**: montiranje slika 1,5, traka putanje 0,5, meniji na dugmićima 1, Isečci 1, emulacija u prozoru 1, čarobnjak za Amigu 2,5, disk kao fajl 1,5. Svaki korak sa testom pokretanja ili testom snimka ekrana.
 
-Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
+## Drugi Amiga putevi: p.OS, Amithlon i Amiga Anywhere (dodato 29. novembra 2026)
+
+MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su **[lite]**.
+
+### p.OS (proDAD, 1996 do 1998)
+
+**Istorija.** p.OS je bio nov operativni sistem za Amigu nemačke firme proDAD, prikazan 1996. i 1997. Prvo je radio na 68k Amigama i pisan je da bude prenosiv (planirani su PowerPC i drugi procesori; ovo i tačne datume treba proveriti). Imao je nov API zasnovan na objektima, sopstvenu radnu površinu i sloj saglasnosti za AmigaOS programe. Razvoj je stao kada je Gateway kupio Amigu i izabrao drugi put (detalj treba proveriti). PowerPC Amige tog vremena koristile su PowerUP (phase5, 1997) i WarpOS (Haage & Partner, 1998) uz AmigaOS, ne p.OS.
+
+**Šta je radilo dobro.** Dok je AmigaOS verovao svakom programu da vrati ono što je uzeo, p.OS je **pratio resurse**: memorija, otvoreni fajlovi, zaključavanja, prozori i portovi pripadali su zadatku i oslobađali se kad se zadatak završi ili sruši. API je bio zasnovan na objektima i verzionisan, a saglasnost sa starim programima planirana od prvog dana, a ne dodata kasnije.
+
+**Šta NBPOS uzima.** **P1, Pospremanje posle programa:** Tvrđava već oslobađa memoriju i fajlove kad se program završi; NBPOS ide dalje i vraća i ono što živi na površini i u servisima: ikone na Traci, pločice, unose u Isečcima, Exec-N portove za poruke, `ASSIGN`-ove koje je program napravio, privremene `ENV:` vrednosti, tajmere i pravila Plumber-a. Domar prikaže red „Pospremljeno posle Pera: 3 porta, 1 ikona na Traci, 12 MB", a Neo DOS `TASKS` pokazuje šta svaki program drži. Inspirisano: praćenje resursa u p.OS-u (proDAD, Amiga, 1996; detalj treba proveriti). Viđeno i u: čišćenje procesa u Unix-u (1970-te), BeOS aplikacioni server (1995).
+
+### Amithlon (Harald Frank i Bernd „Bernie" Meyer, 2001 do 2002)
+
+**Istorija.** Amithlon je pokretao AmigaOS 3.9 na običnom x86 PC-u, bez drugog sistema koji se prvo učitava. Najavljen je kao „AmigaOS x86" na AmiWest-u u julu 2001. (Harald Frank iz VMC-a i Bernie Meyer, autor UAE JIT-a) i prodavan uz AmigaOS 3.9 firme Haage & Partner (detalje prodaje treba proveriti). Ispod je bilo malo, izmenjeno Linux jezgro pokrenuto sa CD-a, samo kao sloj za hardver, sa brzim 68k JIT-om koji je pokretao AmigaOS, i Linux drajverima vidljivim AmigaOS-u za diskove, mrežu i zvuk (detalje dizajna treba proveriti u Amithlon FAQ-u). Prodaja je prestala 2002. zbog sporova oko licenci (to prenose korisnici, pročitani izvori to ne potvrđuju). Kasniji projekat otvorenog jezgra nastavio ga je neko vreme (2006).
+
+**Šta je radilo dobro.** Na jeftinom Pentiumu AmigaOS je delovao brže nego na bilo kojoj pravoj Amigi. CD za pokretanje, bez instalacije, drajveri samog PC-a, a Amiga programi radili su kao da su izvorni.
+
+**Šta NBPOS uzima.** Prvo potvrda: NBPOS već koristi Linux samo kao domen drajvera ispod Tvrđave, ista opklada kao Amithlon. **P2, klasična sesija iz menija za pokretanje:** u meniju za pokretanje NBPOS-a (drži Esc) korisnik može da izabere sačuvanu Arkadnu kutiju, na primer *Amiga 1200 sa Workbench 3.2* ili *Atari Falcon sa FreeMiNT-om* ([ATARI.sr.md](ATARI.sr.md), T8). NBPOS se pokrene sa najmanjim skupom servisa i ide pravo u taj emulator preko celog ekrana, sa uključenim JIT-om, mrežom preko bsdsocket mosta, deljenim folderom kao `DH1:` i zvukom; deluje kao zaseban računar. Izlazak iz sesije vraća u meni za pokretanje. Korisno i za retro PC klubove i štandove na sajmovima. Inspirisano: Amithlon (Harald Frank i Bernie Meyer, x86 PC, 2001). Viđeno i u: AmiKit i Icaros Desktop (AROS na x86, 2000-te i 2010-te), Batocera (2010-te).
+
+### Amiga Anywhere i Tao intent (Tao Group, 1998 do oko 2005)
+
+**Istorija.** Tao Group (UK, osnovan 1992; ideje programera igara Chrisa Hinsleyja, suosnivač Francis Charig) napravio je **VP**, virtuelni procesor: programi su pisani za VP (VP2 od 1998, koji izražava C, C++ i Javu), čuvani kao VP kod i prevođeni u kod pravog procesora pri učitavanju. Elate je bio ugrađeni sistem oko njega, kasnije nazvan **intent**, oko 500 KB za grafički interfejs, multimediju, fontove i Javu. Amiga Inc. ga je licencirao kao **Amiga Digital Environment (AmigaDE)** 2000; male igre i programi prodavani su kao **Amiga Anywhere** za Windows, Linux i ručne uređaje poput Sharp Zaurusa (godine i platforme treba proveriti). Isti Doom binarni fajl radio je na više procesora bez ponovnog prevođenja.
+
+**Šta je radilo dobro.** Jedan fajl programa za svaki procesor, sićušni programi, brzina skoro kao izvorni kod jer se prevođenje radi jednom pri učitavanju, a ne interpretira.
+
+**Šta NBPOS uzima.** **P3, Neo Anywhere programi:** mali Neo programi (pločice, igre iz Dečje sobe, prevedeni Neo BASIC programi, čuvari ekrana, školske vežbe) mogu da se spakuju kao **WebAssembly** sa WASI-jem umesto izvornog binarnog fajla. Jedan fajl radi na x86_64 i ARM-u; pri instalaciji NBPOS ga jednom prevede u izvorni kod (unapred, sa Wasmtime-om i Cranelift-om) i čuva rezultat u kešu, pa se pokreće izvornom brzinom. Svaki radi u pesku koji vidi samo foldere i portove koje Brava dozvoli. Isti fajl može da radi u pregledaču kao demo. Veliki programi ostaju izvorni. Inspirisano: Tao Group VP i intent (1998), Amiga Anywhere (Amiga Inc., 2001; godinu treba proveriti). Viđeno i u: Java (1995), .NET (2002), WebAssembly (2017).
+
+### Koraci
+
+Posle Atari dela ([ATARI.sr.md](ATARI.sr.md), koraci 345 do 350):
+
+| Korak | Posao |
+| --- | --- |
+| 351 | P1, Pospremanje posle programa: vlasništvo nad ikonama na Traci, pločicama, unosima u Isečcima, portovima, assign-ovima, privremenim `ENV:` vrednostima, tajmerima i pravilima Plumber-a; pospremanje na izlazu i pri padu; red u Domaru i detalji u `TASKS`; test pada |
+| 352 | P2, klasična sesija iz menija za pokretanje: sačuvane Arkadne kutije u meniju za pokretanje, minimalno pokretanje, emulator preko celog ekrana sa JIT-om, bsdsocket most, deljeni folder, zvuk, povratak u meni za pokretanje |
+| 353 | P3, Neo Anywhere okruženje: WebAssembly sa WASI-jem (Wasmtime), prevođenje unapred pri instalaciji sa kešom, pravila Brave po programu, test na x86_64 i na ARM-u |
+| 354 | P3, Neo Anywhere pakovanje: pločice, igre iz Dečje sobe i prevedeni Neo BASIC programi kao `.wasm` paketi, jedan fajl za oba procesora, demo u pregledaču |
+
+Oko **12 čovek-meseci**: Pospremanje 4, klasična sesija 3, Neo Anywhere okruženje 3, pakovanje 2. Sa Atari delom: koraci 345 do 354, oko 29 čovek-meseci.
+
+Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
