@@ -173,6 +173,10 @@ Skriveni drugari iz Neo DOS-a dobijaju drugi život kao **čuvari ekrana** i sli
 
 Posle koraka 282 ([ADVANCED.sr.md](ADVANCED.sr.md)): **korak 283**, servis Blanker u kompozitoru (brojač mirovanja, provere baterije, *smanji pokrete*, celog ekrana i prezentacije), šest čuvara ekrana, meni stola sa pregledom, `BLANKER` u Neo DOS-u. Oko **1,5 čovek-meseca**.
 
+## Sudar atributa (CLASH) (dodato 29. novembra 2026)
+
+Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo DOS-u uključuje **sudar atributa** iz zabave: pokazivač i svaki prozor koji pomeraš preuzimaju boje mastila i papira ćelija 8 x 8 preko kojih prelaze, baš ono razlivanje boja koje pamti svaki igrač Spectrum-a. Bilo koji taster ili `CLASH OFF` ga gasi; nikad nije uključen sam od sebe, nikad uz *smanjeno kretanje*, a u svakoj drugoj temi `CLASH` samo odgovori *„Samo na Spectrum-u, druže.”* **Inspirisano:** attribute clash na ZX Spectrum-u (Sinclair Research, od 1982). Deo koraka 308.
+
 ## Pravila za svaku šalu
 
 1. Nikad ne krije pravu poruku: greška prvo kaže šta se desilo i šta da se uradi.

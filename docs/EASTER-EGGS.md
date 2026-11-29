@@ -173,6 +173,10 @@ The hidden Neo DOS friends get a second life as **screen savers** and idle pictu
 
 After step 282 ([ADVANCED.md](ADVANCED.md)): **step 283**, the Blanker service in the compositor (idle timer, battery, *reduce motion*, full-screen and presentation checks), the six screen savers, the desk menu with preview, `BLANKER` in Neo DOS. About **1.5 person-months**.
 
+## Attribute clash (CLASH) (added 29 November 2026)
+
+With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS turns on **attribute clash** for fun: the pointer and any window you move take the ink and paper colours of the 8 x 8 cells they cross, exactly the colour bleeding every Spectrum player remembers. Any key or `CLASH OFF` ends it; it is never on by default, never with *reduce motion*, and in any other theme `CLASH` only answers *"Only on a Spectrum, friend."* **Inspired by:** attribute clash on the ZX Spectrum (Sinclair Research, 1982 on). Part of step 308.
+
 ## Rules for every joke
 
 1. It never hides the real message: an error first says what happened and what to do.
