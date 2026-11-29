@@ -64,4 +64,22 @@ Sve vrednosti prolaze proveru kontrasta u fajlu teme (K7); čitač ekrana i rad 
 
 Šta Neo Kit dobija za njih: crtanje gradijenata i providnosti u kompozitoru (K12, K14), navigaciju fokusa gejmpedom (K15), lak put bez efekata (K16) i crtač atributskih ćelija (K17). **Koraci 304 do 309**, oko **5 čovek-meseci** ([THEMES.sr.md](THEMES.sr.md)).
 
+## Još devet izgleda: Windows, Linux i Atari TOS (dodato 29. novembra 2026)
+
+Devet novih tema nad istim fajlom teme (K7), Neo Kit klasama (K1) i Neo ikonama (K5); svi detalji i zasluge u [THEMES.sr.md](THEMES.sr.md). Svaka je **[lite]**. Windows izgledi imaju Neo imena, jer su Windows, Luna i Aero Microsoft-ova imena.
+
+| # | Tema | Šta donosi Neo Kit-u | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| K18 | **Siva kancelarija** | Sive 3D ivice, plave naslovne trake, kompaktni prozori, meni u jednoj koloni sa podmenijima, slova za pristup svuda | Windows NT 4.0 (Microsoft, 1996); Windows 2000 (Microsoft, 2000) |
+| K19 | **Staklo** | Izborno mat staklo, zaobljeni uglovi, dubina, dugmad koja zasijaju, živi pregledi prozora na Traci (samo vizuelni elementi, ne Aero sistem) | Windows Vista Aero (Microsoft, 2007); Windows 7 (Microsoft, 2009) |
+| K20 | **Retro prozor** (niži prioritet) | 16 VGA boja, ravno sivo, grupe programa u Pločicama, varijanta 95/ME | Windows 3.1 (Microsoft, 1992); Windows 95 (1995); Windows ME (2000) |
+| K21 | **Čisto sivo** | Kontrole u stilu Clearlooks-a, dva panela, meniji *Programi*, *Mesta* i *Sistem* | GNOME 2 (2002), Clearlooks (2005), MATE Desktop (od 2011) |
+| K22 | **Meki dok** | Zaobljena meka paleta, dok dole ili levo, birač rasporeda Trake | Zorin OS (Zorin Group, od 2009); Ubuntu Dock (Canonical, 2017) |
+| K23 | **Inje** | Paneli od zamućenog stakla, pokretač preko celog ekrana, dva režima doka, bočni kontrolni panel, glatke animacije | Deepin Desktop Environment (Deepin, izgled iz 2015; treba proveriti) |
+| K24 | **GEM Look** | Sivi ili zeleni sto, crno-beli GEM prozori i dugmad, meniji koji se spuste na dodir, font Neo GEM | Atari TOS 1.x i 2.x sa GEM-om (Atari Corp. i Digital Research, 1985 do 1993) |
+| K25 | **MiNT Look** | 3D objekti, ikone u boji, blago zaobljeno, dugme iconify | FreeMiNT, N.AES i XaAES (od 1998; treba proveriti); AES 4.1 (Atari Falcon, 1992 do 1993) |
+| K26 | **Štamparski sto** | Bela strana na sivoj podlozi, usidreni precizni paneli alata sa mm, pt i cicerom, lenjiri i vođice | Calamus (Ditek i DMC, Atari ST, 1987) |
+
+Šta Neo Kit dobija za njih: zamućenje iza panela i žive preglede prozora u kompozitoru (K19, K23), Traku koja može da se podeli, pretvori u dok ili pomeri (K21, K22, K23), slova za pristup i redosled Tab u svakom dijalogu (K18), dugme iconify (K25) i precizna polja za brojeve sa štamparskim jedinicama (K26). **Koraci 316 do 324**, oko **6 čovek-meseci** ([THEMES.sr.md](THEMES.sr.md)).
+
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).
