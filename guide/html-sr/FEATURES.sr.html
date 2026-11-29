@@ -1063,6 +1063,51 @@ pri instalaciji, svaki u svom pesku. Inspirisano: Tao Group VP i intent
 (1998), Amiga Anywhere (Amiga Inc., 2001; treba proveriti).</li>
 <li>Koraci kodiranja 351 do 354, oko 12 čovek-meseci.</li>
 </ul>
+<p><strong>Grafika, stariji računari i fajl sistemi</strong> (dodato 29.
+novembra 2026; detalji u <a href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>, <a
+href="FILESYSTEM.sr.html">FILESYSTEM.sr.md</a>, <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>)</p>
+<ul>
+<li><strong>Neo RTG [lite]:</strong> jedan grafički sloj iznad svake
+kartice: zapis mogućnosti za svaku karticu i monitor (Vulkan osobine,
+EDID, GOP režimi), jedan API (Vulkan 1.4, OpenGL kroz Zink, Direct3D
+kroz DXVK u Linux kutiji), lak nativni drajver za prikaz koji počinje od
+Intel Xe izlaza na Arc B580. Rezervne rezolucije 800 x 600, 1024 x 768 i
+1920 x 1080; nativna rezolucija na najvišem zajedničkom osvežavanju
+(Productivity); profili Efficient, Pro i HDR zasive ono što kartica ili
+monitor ne mogu, sa razlogom; dubina boje 8/16/24/30 bita kao Amigini
+bitplanovi. <em>Prilagođava se mogućnostima kartice i uvek daje
+najbolju, najsvetliju i najoštriju sliku.</em> Inspirisano: CyberGraphX
+(AmigaOS, 1995), Picasso96 (AmigaOS, 1996), ECS Productivity režim
+(Amiga, 1990) i AGA čipset sa DblPAL-om (Amiga, 1992), BeOS grafički
+dodaci (BeOS, od 1995).</li>
+<li><strong>Neo for Retro PC [lite]:</strong> profili procesora za rane
+x86_64 (Athlon 64, Opteron, Pentium 4 sa EM64T), Core 2 i starije ARM
+ploče (Raspberry Pi 3 i 4, Allwinner H5 i H6, Rockchip RK3399,
+netestirano); minimum x86_64 ili ARMv8-A, grafika OpenGL 2.1 ili
+softversko crtanje; put OpenGL 2.1 za Intel GMA, Radeon X1000 i GeForce
+6/7. Cyrix 6x86MX/MII, Pentium III i 32-bitni Pentium 4 ne mogu da
+pokrenu 64-bitni kernel; izdanje <em>Neo Retro i686</em> je samo ideja.
+Inspirisano: Amithlon (AmigaOS na x86 računarima, 2002).</li>
+<li><strong>Nativni Neo fajl sistem [lite]:</strong> bez swapa (umesto
+toga sažeta memorija i rano upozorenje), copy-on-write sa ekstentima pa
+je fragmentacija mala, žurnal i kontrolni zbirovi sami od sebe, indeks
+B+ stabla za brzu pretragu, <strong>dinamički keš diska</strong> koji
+pročita keš i brzinu diska i sporijem disku pomogne iz RAM-a, zaštićen
+sistemski volumen samo za čitanje (A i B) dok sistem ne ode u ROM, i
+korisnički volumen (<code>ENV:</code>, dokumenti) iznad svake sistemske
+komponente pri ažuriranju. Inspirisano: BeOS BFS (BeOS, 1997), ZFS
+(Solaris, 2005), Plan 9 (Bell Labs, 1992).</li>
+<li><strong>Svaki disk koji imaš [lite]:</strong> čitanje i pisanje
+FAT32, exFAT, ext3/4, NTFS; čitanje btrfs, ISO 9660 i UDF; Amiga OFS/FFS
+i SFS čitanje i pisanje, PFS3 čitanje. Novi fajl sistem je jedan modul
+(hendler), bez ponovnog prevođenja kernela. Instaler traži jednu
+slobodnu particiju ili pametnu promenu veličine na kraju diska; Neo
+particija u Windowsu ne dobija slovo, a Linux je ne montira.
+Inspirisano: AmigaOS FileSystem hendleri (AmigaOS, 1985).</li>
+<li>Koraci kodiranja 333 do 344, oko 58 čovek-meseci (grafika 20, Retro
+PC 4, fajl sistemi 34).</li>
+</ul>
 <p><strong>Liste uzora</strong></p>
 <ul>
 <li>AmigaOS, Atari TOS i FreeMiNT, klasični Mac, BeOS i Haiku, RISC OS,
@@ -1377,7 +1422,9 @@ href="ADVANCED.sr.html">ADVANCED.sr.md</a> · <a
 href="NEO-DOS.sr.html">NEO-DOS.sr.md</a> · <a
 href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a> · <a
 href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a> · <a
-href="THEMES.sr.html">THEMES.sr.md</a></p>
+href="THEMES.sr.html">THEMES.sr.md</a> · <a
+href="GRAPHICS.sr.html">GRAPHICS.sr.md</a> · <a
+href="FILESYSTEM.sr.html">FILESYSTEM.sr.md</a></p>
 <h2 id="konceptni-hardver-odvojeno-nije-potreban">Konceptni hardver
 (odvojeno, nije potreban)</h2>
 <blockquote>
