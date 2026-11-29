@@ -125,6 +125,12 @@ impl ProducerRing {
         }
         at
     }
+
+    /// Where the next TRB goes, with the cycle bit (for Set TR Dequeue
+    /// Pointer after an endpoint stalled).
+    pub fn enqueue(&self) -> u64 {
+        (self.base + 16 * self.index as u64) | self.cycle as u64
+    }
 }
 
 pub struct Controller {

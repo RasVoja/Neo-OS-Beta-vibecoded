@@ -59,8 +59,9 @@ pub enum Cap {
     /// driver does.
     Pointer,
     /// A range of device memory (a framebuffer, say) that the program may
-    /// map into its address space.
-    Mem { phys: u64, pages: u64 },
+    /// map into its address space. `wc`: a framebuffer, mapped
+    /// write-combining where the CPU has it (x86_64 PAT, step 125).
+    Mem { phys: u64, pages: u64, wc: bool },
     /// May say which port keyboard bytes go to (the window in focus), as
     /// the display service does.
     KeyFocus,
@@ -75,6 +76,9 @@ pub struct Shared {
     pub phys: u64,
     pub pages: u64,
 }
+
+/// Pages programs have unmapped (call 30), for the boot log and tests.
+pub static UNMAPPED_PAGES: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
 
 /// The largest shared block a program may make (4 MiB).
 pub const MAX_SHARED_PAGES: u64 = 4096;
@@ -163,8 +167,11 @@ pub struct Process {
     device_next: u64,
     /// Programs this one started.
     children: Vec<u64>,
-    /// Shared memory this program has mapped.
-    mapped: Vec<Arc<Shared>>,
+    /// What this program has mapped of device and shared memory: where,
+    /// how many pages, and the shared block it keeps alive.
+    mapped: Vec<(u64, u64, Option<Arc<Shared>>)>,
+    /// Ranges given back with `unmap`, used again before `device_next`.
+    free_ranges: Vec<(u64, u64)>,
 }
 
 impl Process {
@@ -221,13 +228,18 @@ impl Process {
     /// Maps the device memory behind `handle` into this program; returns
     /// where. Each call maps it again at a new address.
     pub fn map_device(&mut self, handle: u64) -> Option<u64> {
-        let (phys, pages, shared) = match self.handles.get(handle as usize).cloned() {
-            Some(Some(Cap::Mem { phys, pages })) => (phys, pages, None),
-            Some(Some(Cap::Shared(sh))) => (sh.phys, sh.pages, Some(sh)),
+        let (phys, pages, shared, wc) = match self.handles.get(handle as usize).cloned() {
+            Some(Some(Cap::Mem { phys, pages, wc })) => (phys, pages, None, wc),
+            Some(Some(Cap::Shared(sh))) => (sh.phys, sh.pages, Some(sh), false),
             _ => return None,
         };
-        let at = self.device_next;
-        if at + pages * PAGE_SIZE > DEVICE_END {
+        // A range given back earlier, if one is large enough; else new.
+        let reuse = self.free_ranges.iter().position(|&(_, n)| n >= pages);
+        let at = match reuse {
+            Some(i) => self.free_ranges[i].0,
+            None => self.device_next,
+        };
+        if reuse.is_none() && at + pages * PAGE_SIZE > DEVICE_END {
             return None;
         }
         let space = self.space.as_mut()?;
@@ -235,16 +247,42 @@ impl Process {
             let (v, f) = (at + i * PAGE_SIZE, phys + i * PAGE_SIZE);
             if shared.is_some() {
                 space.map_user_shared_4k(v, f);
+            } else if wc {
+                space.map_user_framebuffer_4k(v, f);
             } else {
                 space.map_user_device_4k(v, f);
             }
         }
         // A mapping keeps shared memory alive even if the handle is closed.
-        if let Some(sh) = shared {
-            self.mapped.push(sh);
+        self.mapped.push((at, pages, shared));
+        match reuse {
+            Some(i) => {
+                let (start, n) = self.free_ranges[i];
+                if n > pages {
+                    self.free_ranges[i] = (start + pages * PAGE_SIZE, n - pages);
+                } else {
+                    self.free_ranges.swap_remove(i);
+                }
+            }
+            None => self.device_next = at + (pages + 1) * PAGE_SIZE, // one page apart
         }
-        self.device_next = at + (pages + 1) * PAGE_SIZE; // one page apart
         Some(at)
+    }
+
+    /// Takes the mapping that starts at `at` out of the program (call 30):
+    /// a window's pixels once the window is closed, say. Shared memory is
+    /// freed when nobody keeps it any more. Returns the pages unmapped.
+    pub fn unmap(&mut self, at: u64) -> Option<u64> {
+        let i = self.mapped.iter().position(|m| m.0 == at)?;
+        let (at, pages, shared) = self.mapped.swap_remove(i);
+        let space = self.space.as_mut()?;
+        for p in 0..pages {
+            space.unmap_user_4k(at + p * PAGE_SIZE);
+        }
+        drop(shared);
+        self.free_ranges.push((at, pages));
+        UNMAPPED_PAGES.fetch_add(pages, core::sync::atomic::Ordering::Relaxed);
+        Some(pages)
     }
 
     /// The size of the shared memory behind `handle`, in bytes.
@@ -338,6 +376,7 @@ fn load(image: &[u8]) -> Process {
         handles: Vec::new(),
         may_lookup: false,
         mapped: Vec::new(),
+        free_ranges: Vec::new(),
         device_next: DEVICE_BASE,
         children: Vec::new(),
     }
@@ -407,6 +446,7 @@ fn load_elf(file: &[u8]) -> Result<Process, &'static str> {
         handles: Vec::new(),
         may_lookup: false,
         mapped: Vec::new(),
+        free_ranges: Vec::new(),
         device_next: DEVICE_BASE,
         children: Vec::new(),
     })

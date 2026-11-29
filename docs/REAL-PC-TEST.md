@@ -55,8 +55,24 @@ A real PC has no serial line to read boot messages from, so Neo DOS shows them o
 | `BOOTLOG Screen` | which framebuffer the desk uses |
 | `USB` | the USB devices set up right now, one a line (port, ids, speed, what it is) |
 | `PCI` | every PCI device, one a line (place, vendor:device, class and its name) |
+| `CPU` | the processors: how many run, and the jobs each one did (step 124) |
+| `BOOTLOG SMP` | whether every processor started, with their local APIC IDs |
 
 Photograph every page of `BOOTLOG` and the output of `USB` and `PCI`, then type `ENDCLI`: on a PC with working ACPI the machine switches off by itself.
+
+## 4b. What to try since steps 121 to 125 (28 November 2026)
+
+| Try | Expect | If not, send |
+| --- | --- | --- |
+| Move the mouse, click the Clock or a window, drag a title bar | the arrow follows, clicks land | `USB` (the mouse line says "boot protocol" or "report protocol, 16-bit movement") and `BOOTLOG USB` |
+| A gaming mouse, a second mouse, a KVM switch or a tablet | all of them move the arrow; a tablet (absolute positions) puts it where you point | the same, and the mouse's make and model |
+| In Neo DOS type `abc`, then Ctrl+X | the line is cleared (AmigaDOS); Ctrl+A and Ctrl+E go to its start and end, Ctrl+C drops it with `***Break` | which key did nothing |
+| The number pad, Page Up/Down, F1 to F4 | the number pad types digits (Num Lock is taken as on); the others do nothing yet but no longer type stray letters | |
+| Open a program window (Neo menu, About; or `RUN hello-window`), click its X | it closes; click X twice on a program that hangs: it closes anyway | a photo if a window stays |
+| `CPU` | on the Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 cores, two threads each), each with some jobs from the boot self-test (`neo.test`) or 0 on a normal start | the output of `CPU` and `BOOTLOG SMP` |
+| Drag a window around quickly | smoother than before: the screen is now written in bursts (write-combining) | say if it got worse, or if the picture tears |
+
+If the PC hangs or resets right after the line `Timer running at 100 Hz`, the other processors are the cause: press `e` in the GRUB menu, add ` neo.onecpu` to the end of the `multiboot2` line and press F10; report it.
 
 ## 5. Tell us
 
@@ -72,5 +88,6 @@ Every report, also "black screen after GRUB", helps: it says where to look.
 ## Known limits
 
 - No network, sound, disk or Wi-Fi drivers yet; nothing is saved.
-- USB 3 hubs are listed, not walked; their keyboards still work through the hub's USB 2 side.
+- Threads and programs still run on the first processor; the others run kernel jobs (step 124). Moving threads to every processor is the next step.
+- The Intel Arc B580 is drawn on through the framebuffer the firmware set up (UEFI GOP), now write-combining. Its own 2D engine, page flipping without tearing and other resolutions need a native Xe driver, which is a large later step (or the Linux driver domain on Genode).
 - The screen must be 800 x 600 at 32 bits; GRUB asks the firmware for it. If the firmware cannot, the desk does not appear (the self-test entry says so).

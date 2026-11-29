@@ -72,6 +72,15 @@ pub fn absolute(x: Option<u64>, y: Option<u64>, buttons: u64, range: u64) {
     });
 }
 
+/// Wheel steps so far (positive: away from the user). The desk does not
+/// scroll yet; the count shows in the boot log and `USB`.
+pub static WHEEL: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
+
+/// The wheel turned by `steps`.
+pub fn wheel(steps: i64) {
+    WHEEL.fetch_add(steps, Ordering::Relaxed);
+}
+
 /// Where the pointer is and its buttons.
 pub fn position() -> (i64, i64, u64) {
     let s = STATE.lock();

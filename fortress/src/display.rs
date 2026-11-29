@@ -281,11 +281,11 @@ pub fn kind() -> &'static str {
 /// The capabilities the display service gets.
 fn caps(fb: u64, control: &Arc<ipc::Port>) -> Vec<process::Cap> {
     use process::{Cap, RIGHT_RECV};
-    let mut caps = alloc::vec![Cap::Mem { phys: fb, pages: pages() }, Cap::new(control.clone(), RIGHT_RECV)];
+    let mut caps = alloc::vec![Cap::Mem { phys: fb, pages: pages(), wc: true }, Cap::new(control.clone(), RIGHT_RECV)];
     #[cfg(target_arch = "x86_64")]
     caps.push(Cap::io(0x70, 2));
     #[cfg(target_arch = "aarch64")]
-    caps.push(Cap::Mem { phys: 0x0901_0000, pages: 1 }); // the PL031 clock
+    caps.push(Cap::Mem { phys: 0x0901_0000, pages: 1, wc: false }); // the PL031 clock
     caps.push(Cap::KeyFocus);
     // The card's mode registers, unless the loader has set the mode: then
     // the service has no handle 4 and keeps the mode it finds.

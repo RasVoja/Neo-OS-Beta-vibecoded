@@ -113,3 +113,51 @@ pub fn init() {
         );
     }
 }
+
+/// A GDT and TSS of its own for another processor (SMP): a TSS can only
+/// be loaded by one CPU at a time, so each one gets a copy of the GDT with
+/// its own TSS and double-fault stack. They live as long as the system.
+pub fn init_ap() {
+    use alloc::boxed::Box;
+    // From the heap directly: a 16 KiB value would not fit on the AP's stack.
+    let stack: &'static mut [u8] = alloc::vec![0u8; 16384].leak();
+    let tss: &'static mut Tss = Box::leak(Box::new(Tss {
+        reserved0: 0,
+        rsp: [0; 3],
+        reserved1: 0,
+        ist: [0; 7],
+        reserved2: 0,
+        reserved3: 0,
+        iomap_base: size_of::<Tss>() as u16,
+    }));
+    tss.ist[(DOUBLE_FAULT_IST - 1) as usize] = (stack.as_ptr() as u64 + stack.len() as u64) & !0xF;
+    let gdt: &'static mut [u64; GDT_LEN] = Box::leak(Box::new(unsafe { *core::ptr::addr_of!(GDT) }));
+    let base = tss as *const Tss as u64;
+    let limit = (size_of::<Tss>() - 1) as u64;
+    gdt[6] = (limit & 0xFFFF)
+        | ((base & 0xFF_FFFF) << 16)
+        | (0x89 << 40)
+        | (((limit >> 16) & 0xF) << 48)
+        | (((base >> 24) & 0xFF) << 56);
+    gdt[7] = base >> 32;
+    let ptr = Pointer { limit: (size_of::<[u64; GDT_LEN]>() - 1) as u16, base: gdt.as_ptr() as u64 };
+    unsafe {
+        asm!(
+            "lgdt [{ptr}]",
+            "push {cs}",
+            "lea {tmp}, [rip + 2f]",
+            "push {tmp}",
+            "retfq",
+            "2:",
+            "mov ds, {ds:x}",
+            "mov es, {ds:x}",
+            "mov ss, {ds:x}",
+            "ltr {tss:x}",
+            ptr = in(reg) &ptr,
+            cs = in(reg) KERNEL_CS as u64,
+            ds = in(reg) KERNEL_DS as u64,
+            tss = in(reg) TSS_SEL as u64,
+            tmp = out(reg) _,
+        );
+    }
+}

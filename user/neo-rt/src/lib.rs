@@ -200,6 +200,12 @@ pub fn map_device(mem: Handle) -> Result<*mut u8, Error> {
     check(unsafe { syscall(19, mem, 0, 0, 0) }).map(|a| a as *mut u8)
 }
 
+/// Takes a mapping that `map_device` made out of this program again (call
+/// 30); shared memory is freed once nobody has it mapped. Returns the pages.
+pub fn unmap(at: *const u8) -> Result<u64, Error> {
+    check(unsafe { syscall(30, at as u64, 0, 0, 0) })
+}
+
 /// Opens a file of the boot image through a directory handle.
 pub fn open(dir: Handle, name: &str) -> Result<Handle, Error> {
     check(unsafe { syscall(10, dir, name.as_ptr() as u64, name.len() as u64, 0) })
@@ -321,6 +327,8 @@ pub fn stats() -> Result<Stats, Error> {
     Ok(Stats { ticks: v[0], idle_ticks: v[1], hz: v[2], ram_frames: v[3], free_frames: v[4], threads: v[5] })
 }
 pub const HW_PCI: u64 = 1;
+/// The processors: how many run, and the jobs each has done (step 124).
+pub const HW_CPU: u64 = 2;
 
 /// Waits until the interrupt line behind `irq` fires; returns how many
 /// times it fired since the last wait. Fails when the kernel takes the
@@ -443,7 +451,13 @@ pub fn type_to_console(typing: Handle, b: u8) -> Result<(), Error> {
 /// Adds one byte to what the console reads (needs a typing handle); while
 /// a window has the keyboard focus, it goes to that window instead.
 pub fn type_byte(typing: Handle, b: u8) -> Result<(), Error> {
-    check(unsafe { syscall(18, typing, b as u64, 0, 0) }).map(|_| ())
+    type_key(typing, b, 0)
+}
+
+/// Types a byte with the modifier keys held (`neo_keys::SHIFT | CTRL |
+/// ALT | NEO`); the window in focus gets them with the byte.
+pub fn type_key(typing: Handle, b: u8, modifiers: u64) -> Result<(), Error> {
+    check(unsafe { syscall(18, typing, b as u64 | (modifiers & 0xF) << 8, 0, 0) }).map(|_| ())
 }
 
 /// The console service's protocol: tag `CONSOLE_TEXT | len << 8` carries up

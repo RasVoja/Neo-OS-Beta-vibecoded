@@ -64,13 +64,16 @@ boot() { # $1 = kernel command line; sets $status, output in $log
 fail() { echo "BOOT TEST FAILED: $1"; exit 1; }
 expect() { grep -q "$1" "$log" || fail "missing \"$1\""; }
 
-extra="-smp 2"
+extra="-smp 4"
 boot "neo.test"
 extra=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo Boing Platinum OS Lite: Fortress"
-# Two processors and the power registers, from the ACPI tables.
-expect "ACPI [0-9.+]*: 2 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
+# Four processors and the power registers, from the ACPI tables; all four
+# are started and share the jobs of the self-test (step 124).
+expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
+expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
+expect "ACPI [0-9.+]*: 4 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
 expect "Exception handlers installed."
 expect "Usable RAM: 5[01][0-9] MiB"
 expect "Fortress is up."
@@ -106,7 +109,7 @@ expect "6 x 7 = 42 (a longer line, sent in pieces of 16 bytes)"
 expect "Self-test: console service ok (client exit 0"
 expect "Screen: VGA (Bochs display) 800x600 at 0xfd000000"
 expect "Self-test: mouse and pointer ok (3 packets through IRQ 12, pointer at (440, 330) with button 1, arrow drawn, window dragged, 0 frames leaked)"
-expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, its close box closed it, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
+expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
@@ -212,13 +215,16 @@ expect "PCI: [0-9]* functions on 2 buses."
 expect "USB controller at PCI 01:00.0, registers at 0x"
 expect "USB: xHCI 1\.[0-9], [0-9]* ports, 3 with a device plugged in, [0-9]* scratchpad pages; command ring ok; interrupts by MSI-X"
 expect "USB port [0-9]*: 0627:0001, .*, keyboard (boot protocol), reports on endpoint 0x81, 8 bytes"
-expect "USB port [0-9]*: 0627:0001, .*, mouse (boot protocol), reports on endpoint 0x81, 4 bytes"
-expect "USB port [0-9]*: 0627:0001, .*, not a boot keyboard or mouse"
+# Mice and tablets are read in their own report protocol (step 121): the
+# report descriptor says where the buttons, movement and wheel are.
+expect "USB port [0-9]*: 0627:0001, .*, mouse (report protocol, 8-bit movement, wheel), reports on endpoint 0x81, 4 bytes"
+expect "USB port [0-9]*: 0627:0001, .*, tablet (report protocol, 16-bit positions, wheel), reports on endpoint 0x81, 8 bytes"
+expect "Self-test: HID report descriptors ok"
 extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
 extra="-device qemu-xhci -device usb-kbd -device usb-mouse -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 3 'echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -226,7 +232,8 @@ extra=""
 [ "$status" -eq 33 ] || fail "USB keyboard: exit status $status, expected 33"
 expect "USB keyboard and mouse: reading reports."
 expect "USB interrupts: MSI-X on vector 48 (a No-Op command raised one)."
-expect "BOOT:> echo Typed on USB!"
+# "abc" then Ctrl+X (AmigaDOS: clear the line), step 122.
+expect "BOOT:> abc.*echo Typed on USB!"
 expect "^Typed on USB!"
 expect "Neo DOS ended (code 0), 0 input interrupts."
 expect "Pointer: [1-9][0-9]* moves, at (4[0-9][0-9], 3[0-9][0-9])."
@@ -258,8 +265,8 @@ done
 
 # 8. Neo DOS on a USB keyboard and mouse behind a hub.
 extra="-device qemu-xhci,id=xhci -device usb-hub,bus=xhci.0,port=1 -device usb-kbd,bus=xhci.0,port=1.1"
-extra="$extra -device usb-mouse,bus=xhci.0,port=1.3 -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 3 'echo Through the hub!\r{mouse_move 30 20}usb\rendcli\r' &
+extra="$extra -device usb-mouse,bus=xhci.0,port=1.3 -monitor unix:$sock,server,nowait -smp 2"
+python3 scripts/sendkeys.py "$sock" 3 'echo Through the hub!\r{mouse_move 30 20}usb\rcpu\rendcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -267,12 +274,15 @@ extra=""
 [ "$status" -eq 33 ] || fail "USB hub: exit status $status, expected 33"
 expect "USB port [0-9]*: 0409:55aa, full speed, slot 1, hub, 8 ports"
 expect "USB port [0-9]*\.1: 0627:0001, .*, keyboard (boot protocol)"
-expect "USB port [0-9]*\.3: 0627:0001, .*, mouse (boot protocol)"
+expect "USB port [0-9]*\.3: 0627:0001, .*, mouse (report protocol"
 expect "^Through the hub!"
 # USB lists what is there now, in port order.
 expect "^USB port [0-9]*: 0409:55aa, .*, hub, 8 ports"
 expect "^USB port [0-9]*\.1: 0627:0001, .*, keyboard (boot protocol)"
 expect "^3 USB devices."
+# CPU: both processors run (step 124).
+expect "^2 processors running of 2 listed"
+expect "^CPU  1 (APIC   1): "
 expect "USB: [1-9][0-9]* keys, [1-9][0-9]* mouse reports, [1-9][0-9]* interrupts."
 
 # 10. A USB keyboard plugged in while Neo DOS runs, used, then pulled out.

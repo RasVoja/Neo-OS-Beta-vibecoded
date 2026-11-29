@@ -30,8 +30,9 @@
 //! | 25  | focus_keys| key focus handle, port or NO_HANDLE | 0                  |
 //! | 26  | keyboard_layout | typing or key focus handle, 0/1 set, 2 switch, 3 ask | layout (0 US, 1 SR) |
 //! | 27  | read_log  | console handle, buffer, length, offset | bytes read        |
-//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI | full text length |
+//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI / 2 CPU | full text length |
 //! | 29  | stats     | buffer of 6 u64                 | 0                      |
+//! | 30  | unmap     | address map_device gave         | pages unmapped         |
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
 //! | 41  | remove    | disk directory handle, name ptr, length | 0              |
 //! | 42  | volume_status | directory handle            | free bytes << 1, bit 0: writable |
@@ -173,6 +174,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         },
         16 => read_input(a0, a1, a2),
         17 => irq_wait(a0, a1),
+        30 => sched::with_current_process(|p| p.unmap(a0)).flatten().ok_or(ERR_BAD_HANDLE),
         19 => match sched::with_current_process(|p| (p.kind(a0), p.map_device(a0))) {
             Some((_, Some(at))) => Ok(at),
             Some((Some(_), None)) => Err(ERR_DENIED),
@@ -205,7 +207,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                 if a2 == 1 {
                     crate::input::push_console(a1 as u8);
                 } else {
-                    crate::input::push(a1 as u8);
+                    crate::input::push_key(a1 as u8, a1 >> 8 & 0xF);
                 }
                 Ok(0)
             }
@@ -475,11 +477,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     let text = match which {
         0 => crate::usb::listing(),
         1 => crate::pci::listing(),
+        2 => crate::smp::listing(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
     let text = match which {
         0 | 1 => alloc::string::String::new(),
+        2 => crate::smp::listing(),
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);

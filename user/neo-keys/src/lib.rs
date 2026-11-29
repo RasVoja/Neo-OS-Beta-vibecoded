@@ -13,6 +13,11 @@
 /// Keys 0-57 without and with Shift, US layout.
 const PLAIN: &[u8; 58] = b"\0\x1b1234567890-=\x08\tqwertyuiop[]\n\0asdfghjkl;'`\0\\zxcvbnm,./\0*\0 ";
 const SHIFTED: &[u8; 58] = b"\0\x1b!@#$%^&*()_+\x08\tQWERTYUIOP{}\n\0ASDFGHJKL:\"~\0|ZXCVBNM<>?\0*\0 ";
+const LCTRL: u16 = 29;
+const RCTRL: u16 = 97;
+const RALT: u16 = 100;
+const LNEO: u16 = 125;
+const RNEO: u16 = 126;
 const LSHIFT: u16 = 42;
 const RSHIFT: u16 = 54;
 const LALT: u16 = 56;
@@ -25,6 +30,21 @@ const RIGHT: u16 = 106;
 const END: u16 = 107;
 const DOWN: u16 = 108;
 const DELETE: u16 = 111;
+const INSERT: u16 = 110;
+const PAGE_UP: u16 = 104;
+const PAGE_DOWN: u16 = 109;
+const F1: u16 = 59;
+const F4: u16 = 62;
+const KP_ENTER: u16 = 96;
+const KP_SLASH: u16 = 98;
+
+/// Modifier bits, as `Keys::modifiers` gives them and windows get them
+/// with each typed key (EVENT_KEY's second word).
+pub const SHIFT: u64 = 1;
+pub const CTRL: u64 = 2;
+pub const ALT: u64 = 4;
+/// The logo key (Neo key; Amiga key on an Amiga keyboard).
+pub const NEO: u64 = 8;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -38,6 +58,15 @@ pub fn ps2_extended(code: u8) -> Option<u16> {
         0x4F => END,
         0x50 => DOWN,
         0x53 => DELETE,
+        0x52 => INSERT,
+        0x49 => PAGE_UP,
+        0x51 => PAGE_DOWN,
+        0x1C => KP_ENTER,
+        0x1D => RCTRL,
+        0x38 => RALT,
+        0x35 => KP_SLASH,
+        0x5B => LNEO,
+        0x5C => RNEO,
         _ => return None,
     })
 }
@@ -75,24 +104,69 @@ impl Layout {
     }
 }
 
-/// Shift, Alt and Caps Lock state, the layout, and the translation itself.
+/// The number pad (Num Lock on): key code and what it types.
+const KEYPAD: [(u16, u8); 15] = [
+    (71, b'7'),
+    (72, b'8'),
+    (73, b'9'),
+    (74, b'-'),
+    (75, b'4'),
+    (76, b'5'),
+    (77, b'6'),
+    (78, b'+'),
+    (79, b'1'),
+    (80, b'2'),
+    (81, b'3'),
+    (82, b'0'),
+    (83, b'.'),
+    (KP_ENTER, b'\n'),
+    (KP_SLASH, b'/'),
+];
+
+/// Shift, Ctrl, Alt, the Neo key and Caps Lock state, the layout, and the
+/// translation itself.
 #[derive(Default)]
 pub struct Keys {
     shift: bool,
+    /// Left and right Shift, Ctrl and the Neo keys apart, so letting go of
+    /// one while the other is held keeps the modifier.
+    shifts: u8,
+    ctrls: u8,
+    neos: u8,
     alt: bool,
+    /// Right Alt (AltGr) types like no Alt at all.
+    altgr: bool,
     caps: bool,
     pub layout: Layout,
 }
 
 impl Keys {
-    /// Feeds one key event; returns the character it types, if any.
+    /// Shift, Ctrl, Alt and Neo held down now (`SHIFT | CTRL | ...`).
+    pub fn modifiers(&self) -> u64 {
+        (self.shift as u64) * SHIFT
+            | (self.ctrls != 0) as u64 * CTRL
+            | (self.alt as u64) * ALT
+            | (self.neos != 0) as u64 * NEO
+    }
+
+    /// Feeds one key event; returns the character it types, if any. With
+    /// Ctrl held, a letter gives its control character (Ctrl+C is 3, as on
+    /// every terminal).
     pub fn key(&mut self, code: u16, down: bool) -> Option<char> {
+        let bit = |held: &mut u8, b: u8| {
+            if down {
+                *held |= b
+            } else {
+                *held &= !b
+            }
+        };
         match code {
             LSHIFT | RSHIFT => {
                 if down && !self.shift && self.alt {
                     self.switch();
                 }
-                self.shift = down;
+                bit(&mut self.shifts, if code == LSHIFT { 1 } else { 2 });
+                self.shift = self.shifts != 0;
             }
             LALT => {
                 if down && !self.alt && self.shift {
@@ -100,8 +174,30 @@ impl Keys {
                 }
                 self.alt = down;
             }
+            RALT => self.altgr = down,
+            LCTRL | RCTRL => bit(&mut self.ctrls, if code == LCTRL { 1 } else { 2 }),
+            LNEO | RNEO => bit(&mut self.neos, if code == LNEO { 1 } else { 2 }),
             CAPS if down => self.caps = !self.caps,
             _ if !down || self.alt => {}
+            k if self.ctrls != 0 => {
+                // Ctrl + a letter, [, backslash, ] or space: control characters.
+                let plain = *PLAIN.get(k as usize)?;
+                let plain = if self.layout == Layout::SerbianLatin && k == 21 {
+                    b'z'
+                } else if self.layout == Layout::SerbianLatin && k == 44 {
+                    b'y'
+                } else {
+                    plain
+                };
+                return match plain {
+                    b'a'..=b'z' => Some((plain - b'a' + 1) as char),
+                    b'[' => Some('\x1b'),
+                    b'\\' => Some('\x1c'),
+                    b']' => Some('\x1d'),
+                    b' ' => Some('\0'),
+                    _ => None,
+                };
+            }
             k if (k as usize) < PLAIN.len() => {
                 if self.layout == Layout::SerbianLatin {
                     if let Some(&(_, plain, shifted)) = SERBIAN.iter().find(|&&(key, _, _)| key == k) {
@@ -114,7 +210,11 @@ impl Keys {
                 let c = if upper { SHIFTED[k as usize] } else { plain };
                 return (c != 0).then_some(c as char);
             }
-            _ => {}
+            k => {
+                if let Some(&(_, c)) = KEYPAD.iter().find(|&&(key, _)| key == k) {
+                    return Some(c as char);
+                }
+            }
         }
         None
     }
@@ -134,6 +234,10 @@ impl Keys {
             HOME => b"\x1b[H",
             END => b"\x1b[F",
             DELETE => b"\x1b[3~",
+            INSERT => b"\x1b[2~",
+            PAGE_UP => b"\x1b[5~",
+            PAGE_DOWN => b"\x1b[6~",
+            F1..=F4 => &[b"\x1bOP", b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1) as usize][..],
             _ => b"",
         };
         if !seq.is_empty() {
@@ -141,6 +245,7 @@ impl Keys {
             return seq.len();
         }
         match self.key(code, down) {
+            // Ctrl+Space is NUL: a byte like any other.
             Some(c) => c.encode_utf8(out).len(),
             None => 0,
         }

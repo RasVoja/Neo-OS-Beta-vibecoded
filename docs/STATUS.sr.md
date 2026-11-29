@@ -76,6 +76,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
   - [x] USB tastatura i miš (xHCI kontroler, postavljanje uređaja, HID boot izveštaji, prekidi preko MSI ili MSI-X)
   - [x] Priprema za pravi PC: svi PCI busovi i visoki BAR-ovi, USB hubovi, ACPI tabele (procesori, rutiranje prekida, gašenje)
   - [x] Spremno za probe: USB uređaji se utiču i izvlače u radu (portovi na računaru i iza razdelnika), poruke pri pokretanju i USB i PCI uređaji na ekranu (`BOOTLOG`, `USB`, `PCI` u Neo DOS-u), vodič za probu i šablon za izveštaj ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md))
+  - [x] Koraci 121 do 125 (28. novembar 2026): miševi i tableti u sopstvenom report protokolu (report deskriptori: ID izveštaja, 16-bitno pomeranje, točkić, apsolutne pozicije), USB krajnje tačke se resetuju posle zastoja; Ctrl, Alt, Shift i Neo taster stižu prozoru u fokusu uz svaki taster (Ctrl+C, Ctrl+X i ostali), numerička tastatura, Page Up i Down, F1 do F4; dugme za zatvaranje oslobađa memoriju prozora, drugi klik zatvara prozor programa koji ne odgovara; pokrenuta su sva jezgra procesora (ACPI MADT, INIT i SIPI, red poslova po jezgru sa krađom poslova, `CPU` u Neo DOS-u); framebuffer je write-combining (PAT) i kopira se po celim redovima
   - [ ] Prvo podizanje na pravim PC računarima
 - **Genode na seL4 (odluka 0001) [u izradi]:**
   - [x] Neizmenjen Neo program radi kao Genode komponenta
@@ -91,7 +92,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
 
 ## Ukupan napredak prema specifikaciji
 
-Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sada urađeno kodiranje iznosi oko 3 100 inženjerskih sati, otprilike 19,4 čovek-meseci ili 0,36% te procene. To je seme jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je ovo gornja granica.
+Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sada urađeno kodiranje iznosi oko 6 500 inženjerskih sati, otprilike 40,6 čovek-meseci ili 0,76% te procene (posle koraka 125, 28. novembar 2026). To je seme jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je ovo gornja granica.
 
 ## Konceptni hardver (odvojeno)
 

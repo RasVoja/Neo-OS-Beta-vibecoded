@@ -18,6 +18,8 @@ mod console;
 mod diskfs;
 mod display;
 mod fbcon;
+#[cfg(target_arch = "x86_64")]
+mod hid;
 mod mem;
 #[cfg(target_arch = "x86_64")]
 mod nvme;
@@ -39,6 +41,7 @@ mod pvh;
 mod reset;
 mod ring_tests;
 mod sched;
+mod smp;
 #[cfg(target_arch = "x86_64")]
 mod start_x86_64;
 mod syscall;

@@ -16,6 +16,8 @@ const HUGE: u64 = 1 << 7;
 /// Bit 9 is free for the system: marks device memory, which is not RAM
 /// and must never go back to the frame allocator.
 const DEVICE: u64 = 1 << 9;
+/// PWT: with PCD clear it selects PAT entry 1 (write-combining, see `pat_init`).
+const WRITE_THROUGH: u64 = 1 << 3;
 const ADDR_MASK: u64 = 0x000F_FFFF_FFFF_F000;
 const SIZE_2M: u64 = 2 * 1024 * 1024;
 
@@ -94,6 +96,17 @@ impl AddressSpace {
         pt[idx(virt, 0)] = phys | DEVICE | WRITABLE | USER | PRESENT;
     }
 
+    /// Maps a page of a framebuffer for the program, write-combining: PWT
+    /// alone selects PAT entry 1, which `pat_init` makes WC (step 125).
+    pub fn map_user_framebuffer_4k(&mut self, virt: u64, phys: u64) {
+        self.map_user_device_4k(virt, phys);
+        let pt = next_with(
+            &mut next_with(&mut next_with(&mut table(self.pml4)[idx(virt, 3)], USER)[idx(virt, 2)], USER)[idx(virt, 1)],
+            USER,
+        );
+        pt[idx(virt, 0)] |= WRITE_THROUGH;
+    }
+
     /// Maps shared memory for user mode, writable; like device memory it is
     /// not freed with the space (its owner, `process::Shared`, frees it).
     pub fn map_user_shared_4k(&mut self, virt: u64, phys: u64) {
@@ -115,6 +128,22 @@ impl AddressSpace {
             }
             p += PAGE_SIZE;
         }
+        true
+    }
+
+    /// Takes a page of device or shared memory out of the program's space
+    /// (the memory itself belongs to someone else and is not freed here).
+    /// Returns whether it was mapped.
+    pub fn unmap_user_4k(&mut self, virt: u64) -> bool {
+        if self.user_entry(virt).is_none_or(|e| e & DEVICE == 0) {
+            return false;
+        }
+        let mut t = table(self.pml4);
+        for level in (1..=3).rev() {
+            t = table(t[idx(virt, level)] & ADDR_MASK);
+        }
+        t[idx(virt, 0)] = 0;
+        unsafe { asm!("invlpg [{}]", in(reg) virt, options(nostack, preserves_flags)) };
         true
     }
 

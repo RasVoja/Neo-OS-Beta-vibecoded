@@ -133,6 +133,12 @@ impl AddressSpace {
         self.map_4k(virt, phys, attrs);
     }
 
+    /// A framebuffer page: device memory, as `map_user_device_4k` (write
+    /// combining is an x86_64 step so far).
+    pub fn map_user_framebuffer_4k(&mut self, virt: u64, phys: u64) {
+        self.map_user_device_4k(virt, phys);
+    }
+
     /// Maps shared memory for EL0: normal cached RAM, writable, never
     /// executable, and not freed with the space (its owner,
     /// `process::Shared`, frees it).
@@ -156,6 +162,24 @@ impl AddressSpace {
                 _ => return false,
             }
             p += PAGE_SIZE;
+        }
+        true
+    }
+
+    /// Takes a page of device or shared memory out of the program's space
+    /// (the memory itself belongs to someone else and is not freed here).
+    /// Returns whether it was mapped.
+    pub fn unmap_user_4k(&mut self, virt: u64) -> bool {
+        if self.user_entry(virt).is_none_or(|e| e & SW_DEVICE == 0) {
+            return false;
+        }
+        let mut t = table(self.root);
+        for level in (1..=3).rev() {
+            t = table(t[idx(virt, level)] & ADDR_MASK);
+        }
+        t[idx(virt, 0)] = 0;
+        unsafe {
+            core::arch::asm!("dsb ishst", "tlbi vmalle1", "dsb ish", "isb", options(nostack, preserves_flags));
         }
         true
     }

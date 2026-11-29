@@ -76,6 +76,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
   - [x] USB keyboard and mouse (xHCI controller, device setup, HID boot reports, interrupts by MSI or MSI-X)
   - [x] Real-PC groundwork: every PCI bus and high BARs, USB hubs, ACPI tables (CPUs, interrupt routing, power off)
   - [x] Ready for testers: USB devices plugged in and pulled out while running (on the PC's ports and behind hubs), the boot messages and the USB and PCI devices on screen (`BOOTLOG`, `USB`, `PCI` in Neo DOS), a test guide and a report template ([REAL-PC-TEST.md](REAL-PC-TEST.md))
+  - [x] Steps 121 to 125 (28 November 2026): mice and tablets in their own report protocol (report descriptors: report IDs, 16-bit movement, wheel, absolute positions), USB endpoints reset after a stall; Ctrl, Alt, Shift and the Neo key reach the window in focus with every key (Ctrl+C, Ctrl+X and the rest), the number pad, Page Up and Down, F1 to F4; the close box frees a window's memory, a second click closes a window whose program does not answer; every processor started (ACPI MADT, INIT and SIPI, a job queue per processor with work stealing, `CPU` in Neo DOS); the framebuffer write-combining (PAT) and copied in whole rows
   - [ ] First boot on real PCs
 - **Genode on seL4 (decision 0001) [next]:**
   - [x] An unchanged Neo program runs as a Genode component
@@ -91,7 +92,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
 
 ## Overall progress against the specification
 
-The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. The coding done so far is about 3 100 engineering hours, roughly 19.4 person-months or 0.36% of that estimate. This counts the kernel seed and the first desk (with Dijana). Part of it may be replaced when the system moves to Genode on seL4, so it is an upper bound.
+The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. The coding done so far is about 6 500 engineering hours, roughly 40.6 person-months or 0.76% of that estimate (after step 125, 28 November 2026). This counts the kernel seed and the first desk (with Dijana). Part of it may be replaced when the system moves to Genode on seL4, so it is an upper bound.
 
 ## Concept hardware (separate)
 

@@ -8,6 +8,7 @@ mod apic;
 mod gdt;
 mod idt;
 pub mod paging;
+pub mod smp;
 mod syscall;
 
 pub use syscall::enter_user;
@@ -23,6 +24,39 @@ pub fn init_cpu() {
     gdt::init();
     idt::init();
     syscall::init();
+    pat_init();
+}
+
+pub fn rdmsr(msr: u32) -> u64 {
+    let (lo, hi): (u32, u32);
+    unsafe { asm!("rdmsr", in("ecx") msr, out("eax") lo, out("edx") hi, options(nomem, nostack)) };
+    (hi as u64) << 32 | lo as u64
+}
+
+pub fn wrmsr(msr: u32, v: u64) {
+    unsafe { asm!("wrmsr", in("ecx") msr, in("eax") v as u32, in("edx") (v >> 32) as u32, options(nostack)) };
+}
+
+/// The page attribute table: entry 1 (pages with only PWT set) becomes
+/// write-combining instead of write-through, for the framebuffer (step
+/// 125). Writes to it are then gathered into bursts across the PCI
+/// Express link instead of going one by one, even where the firmware's
+/// MTRRs make the framebuffer uncached. Every processor must have the
+/// same table, so the others set it too as they start. The rest of the
+/// table stays as the CPU starts it (WB, WT, UC-, UC).
+pub fn pat_init() {
+    const PAT: u32 = 0x277;
+    const WC: u64 = 0x01;
+    let pat = rdmsr(PAT);
+    let want = (pat & !(0xFF << 8)) | WC << 8;
+    if pat != want {
+        unsafe { asm!("wbinvd", options(nostack)) };
+        wrmsr(PAT, want);
+        unsafe {
+            // Flush the TLB (reload CR3) so no old attribute stays cached.
+            asm!("mov {t}, cr3", "mov cr3, {t}", t = out(reg) _, options(nostack));
+        }
+    }
 }
 
 /// Makes the next thread's address space and kernel stack current.
@@ -85,6 +119,9 @@ fn interrupt(vector: usize) {
             crate::irq::fire(crate::irq::USB);
             apic::eoi();
         }
+        // Another processor has a job for this one: it looks at its
+        // queue as soon as the interrupt returns (see smp.rs).
+        apic::WAKE_VECTOR => apic::eoi(),
         apic::SPURIOUS_VECTOR => {} // LAPIC spurious: no EOI
         0xF0..=0xFE => {}           // stray legacy PIC interrupt
         v => {

@@ -133,6 +133,14 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         }
     }
 
+    // Step 124: the other processors. Their start code goes in two free
+    // pages below 1 MiB (RAM in the memory map that nothing of the boot
+    // uses; the frame allocator never hands that memory out).
+    if let Some((code, table)) = low_pages(&info) {
+        arch::smp::set_low_pages(code, table);
+    }
+    kprintln!("{}", smp::start_all(!info.cmdline().split(' ').any(|w| w == "neo.onecpu")));
+
     let cmdline = info.cmdline();
     if !cmdline.is_empty() {
         kprintln!("Command line: {}", cmdline);
@@ -224,6 +232,19 @@ fn init_frames(info: &pvh::BootInfo) {
     );
 }
 
+/// Two free 4 KiB pages below 1 MiB for the other processors' start code:
+/// RAM in the memory map, not where the boot information or the loader's
+/// data is, and not the first page.
+fn low_pages(info: &pvh::BootInfo) -> Option<(u64, u64)> {
+    let busy = info.occupied();
+    let free = |p: u64| {
+        info.memory_map().iter().any(|e| e.kind == pvh::E820_RAM && e.addr <= p && p + 0x1000 <= e.addr + e.size)
+            && busy.iter().all(|&(s, e)| e <= p || s >= p + 0x1000 || s == e)
+    };
+    let mut pages = (0x8000..0x9_F000).step_by(0x1000).filter(|&p| free(p));
+    Some((pages.next()?, pages.next()?))
+}
+
 /// Boot self-test used by scripts/test-boot-*.sh and CI.
 fn self_test() {
     arch::breakpoint();
@@ -303,6 +324,19 @@ fn self_test() {
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
+    let (mp, report) = smp::self_test();
+    kprintln!("Self-test: jobs on every processor {} ({})", if mp { "ok" } else { "FAILED" }, report);
+
+    let hd = hid::self_test();
+    kprintln!(
+        "Self-test: HID report descriptors {}",
+        match hd {
+            Ok(()) => "ok",
+            Err(e) => e,
+        }
+    );
+    let hd = hd.is_ok();
+
     arch::exit_qemu(
         bp && fr
             && pg
@@ -325,6 +359,8 @@ fn self_test() {
             && tm
             && ly
             && ca
+            && hd
+            && mp
             && rg,
     );
 }
@@ -556,6 +592,7 @@ fn click_test() -> (bool, alloc::string::String) {
     let threads = sched::thread_count();
     let free = mem::frame::free_frames();
     let heap = mem::heap::stats().mapped;
+    let unmapped = process::UNMAPPED_PAGES.load(Ordering::Relaxed);
     let Some(screen) = display::start() else {
         return (false, alloc::string::String::from("display service refused"));
     };
@@ -607,6 +644,9 @@ fn click_test() -> (bool, alloc::string::String) {
     // and its button has left the Bar.
     let closed = wait_until(100, || px(721, 470) == px(5, 470) && px(184, bar_y) == 0xE4E8E5);
     ok &= closed;
+    // The display service gave the window's pixels back (step 123).
+    let freed = wait_until(50, || process::UNMAPPED_PAGES.load(Ordering::Relaxed) > unmapped);
+    ok &= freed;
     ok &= input::take(&mut stale) == 0;
     // With the window gone, keys go to the console again.
     ok &= [0x2D, 0xAD].iter().all(|&c| inject_scancode(c));
@@ -642,12 +682,13 @@ fn click_test() -> (bool, alloc::string::String) {
     (
         ok,
         alloc::format!(
-            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, its close box {} it, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
+            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, its close box {} it{}, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
             if turned { "turned" } else { "did NOT turn" },
             if typed { "showed" } else { "did NOT show" },
             if listed { "listed" } else { "did NOT list" },
             if minimized { "minimized" } else { "did NOT minimize" },
             if closed { "closed" } else { "did NOT close" },
+            if freed { " and its memory was given back" } else { " but its memory was NOT given back" },
             result,
             if back { "reach" } else { "do NOT reach" },
             if again { "closed and came back" } else { "did NOT close and come back" },
