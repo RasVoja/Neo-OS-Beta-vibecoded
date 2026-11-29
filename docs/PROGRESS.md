@@ -1950,3 +1950,34 @@ USB Bluetooth adapters are found and named (`USB`, boot log). The plan for HCI, 
   behind and in front, slid into the Bar and out, 7 desk keys, …)`.
 - Docs fixed on the way: FEATURES.sr.md still said the file system was
   read-only.
+
+## Steps 131 to 133: the first Threadripper report
+
+The owner booted the ISO of steps 121 to 130 on the Threadripper PRO
+3945WX with the Arc B580 (29 November 2026). Mouse, keyboard (also the
+Serbian layout), unplugging and plugging USB, USB (11 devices) and PCI
+(98 devices), Dijana, the tiles, minimize and close, the Neo menu all
+worked. Fixed from the report:
+
+- `WRITE test.txt …` said "read only": Neo DOS starts on `BOOT:`, the
+  boot image. A plain file name written while the current volume is
+  read only now goes to `DH0:` and says so; a write to `BOOT:` tells how
+  to write to the disk.
+- `BOOT.LOG` was unknown (the command is `BOOTLOG`); it is an alias now.
+- `VER` and `MEM` did not exist: `VER` is `VERSION`; `MEM` is new.
+- `HELP` lines were longer than the terminal's 80 columns and broke in
+  the middle of words; it wraps on whole words now.
+
+New:
+
+- Step 131: "Did you mean" for unknown commands (the same letters without
+  dots and dashes, or one or two letters off). Inspired by: git (2008),
+  zsh (1990).
+- Step 132: `MEM` / `AVAIL`: RAM available, in use and in all. Inspired
+  by: AVAIL in AmigaDOS (Amiga, 1985), MEM in MS-DOS (PC, 1986).
+- Step 133: `TASKS` / `STATUS` / `PS`: every thread with its number,
+  name, state and whether it runs a program (kernel `sched::listing`,
+  `hardware` call kind 3). Inspired by: STATUS in AmigaDOS (Amiga, 1985),
+  ps (Unix, 1973).
+- Test: a boot in `scripts/test-boot-x86_64.sh` types `write t1.txt hi`,
+  `ver`, `mem`, `tasks`, `bootlg`, `boot.log usb`.

@@ -52,13 +52,30 @@ računarima.</p>
 <code>ALIAS</code>, <code>PROMPT</code>, <code>HISTORY</code> i
 <code>!!</code>, <code>SAVECFG</code> u <code>s/user-startup</code>,
 <code>RUN</code>, <code>CD</code>, <code>INFO</code>, <code>DATE</code>,
-<code>TIME</code>, <code>BOOTLOG</code>, <code>USB</code>,
-<code>PCI</code>, <code>VERSION</code>, <code>HELP</code>,
+<code>TIME</code>, <code>BOOTLOG</code> (i <code>BOOT.LOG</code>),
+<code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
+(ili <code>AVAIL</code>), <code>TASKS</code> (ili <code>STATUS</code>),
+<code>VERSION</code> (ili <code>VER</code>), <code>HELP</code>,
 <code>ENDCLI</code>, i skrivene naredbe iz <a
 href="EASTER-EGGS.sr.html">Skrivene škrinje</a> (<code>BOING</code>,
 <code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
 <code>ULLA</code>, <code>KNIGHT</code>). Izvorni kod:
 <code>user/neodos/src/main.rs</code>.</p>
+<p>Od koraka 131 do 133 (29. novembar 2026, posle prvog izveštaja sa
+Threadripper računara): pogrešno otkucana komanda dobija <em>Did you
+mean</em> (<code>BOOTLG</code> nalazi <code>BOOTLOG</code>,
+<code>BOOT.LOG</code> ga pokreće). <em>Inspirisano: „did you mean“ u
+git-u (2008) i ispravka slova u zsh-u (1990).</em> <code>MEM</code> ili
+<code>AVAIL</code> pokazuje memoriju: slobodnu, zauzetu i ukupnu.
+<em>Inspirisano: AVAIL u AmigaDOS-u (Amiga, 1985) i MEM u MS-DOS-u (PC,
+1986).</em> <code>TASKS</code>, <code>STATUS</code> ili <code>PS</code>
+pokazuje šta radi: broj, ime, stanje, program ili jezgro.
+<em>Inspirisano: STATUS u AmigaDOS-u (Amiga, 1985) i ps (Unix,
+1973).</em> Neo DOS kreće na <code>BOOT:</code>, slici za pokretanje
+koja je samo za čitanje; običan <code>WRITE test.txt tekst</code> tu
+sada ide na <code>DH0:</code> i to kaže, a upis na <code>BOOT:</code>
+objašnjava kako se piše na disk. <code>HELP</code> se prelama po celim
+rečima na 80 kolona.</p>
 <h2 id="plan-iz-amigados-a">Plan: iz AmigaDOS-a</h2>
 <p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
 proveriti, red to i kaže.</p>

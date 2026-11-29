@@ -86,6 +86,15 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 | Neo+H, then Neo+Tab | the window slides into its button on the Bar, then out again | say if it jumps instead |
 | Neo+W | the front window closes (a program is asked first) | |
 
+## 4d. What to try since steps 131 to 133 (29 November 2026)
+
+| Try | Expect |
+| --- | --- |
+| `WRITE test.txt hello`, then `TYPE DH0:test.txt` | "(BOOT: is read only, so this goes to DH0:test.txt)", then `hello` |
+| `VER`, `MEM`, `TASKS` | the version; RAM available, in use and in all (MiB); a line per task |
+| `BOOT.LOG USB`, `BOOTLG` | the USB lines of the boot log; "Did you mean BOOTLOG?" |
+| `HELP` | no word cut at the window's right edge |
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

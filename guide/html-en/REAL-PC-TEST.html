@@ -292,6 +292,37 @@ black</td>
 </tr>
 </tbody>
 </table>
+<h2 id="4d-what-to-try-since-steps-131-to-133-29-november-2026">4d. What
+to try since steps 131 to 133 (29 November 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>WRITE test.txt hello</code>, then
+<code>TYPE DH0:test.txt</code></td>
+<td>"(BOOT: is read only, so this goes to DH0:test.txt)", then
+<code>hello</code></td>
+</tr>
+<tr class="even">
+<td><code>VER</code>, <code>MEM</code>, <code>TASKS</code></td>
+<td>the version; RAM available, in use and in all (MiB); a line per
+task</td>
+</tr>
+<tr class="odd">
+<td><code>BOOT.LOG USB</code>, <code>BOOTLG</code></td>
+<td>the USB lines of the boot log; "Did you mean BOOTLOG?"</td>
+</tr>
+<tr class="even">
+<td><code>HELP</code></td>
+<td>no word cut at the window's right edge</td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>
