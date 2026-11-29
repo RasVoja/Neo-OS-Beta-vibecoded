@@ -7,8 +7,11 @@
 use core::fmt::Write;
 use neo_rt::{ConsoleClient, Error};
 
+neo_rt::version!("hello-console 0.2 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     let mut out = ConsoleClient(0);
     if writeln!(out, "Hello through the console service!").is_err() {
         return 101;

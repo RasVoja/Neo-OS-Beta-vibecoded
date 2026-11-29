@@ -387,7 +387,7 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
@@ -400,9 +400,9 @@ expect "^Kernel: Fortress "
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
 expect "^  terminal 0.3 (29.11.2026)"
-expect "^  crash (no version string)"
-expect "^RAM  *[0-9]* *[0-9]* *[0-9]*"
-expect "^[0-9]* tasks"
+expect "^  crash 0.2 (29.11.2026)"
+expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
+expect "^[0-9]* tasks: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
@@ -412,12 +412,12 @@ input='setenv save boja plava\rgetenv boja\rdelete dh0:envarc/boja\rdelete dh0:e
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "ENVARC: exit status $status, expected 33"
-expect "boja = plava (kept in ENVARC:)"
+expect "Saved boja=plava to ENVARC:"
 expect "^plava"
 expect "ENVARC: keeps your saved settings and is protected."
 expect "(envarc/boja in ENVARC: left alone: it is protected)"
 expect "^boja = plava"
-input='getenv boja\renv\runsetenv save boja\rgetenv boja\rset kraj dobar\rsetenv save\runsetenv save kraj\rendcli\r'
+input='getenv boja\renv\runsetenv save boja\rgetenv boja\rsetenv kraj dobar\rsetenv save\runsetenv save kraj\rset env a b\rver neo dos\rver Terminal:\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "ENV: from ENVARC: exit status $status, expected 33"
@@ -425,7 +425,13 @@ expect "ENV: has 1 setting from ENVARC:"
 expect "^plava"
 expect "boja is gone from ENV: and ENVARC:"
 expect "boja: not set in ENV:"
-expect "kraj = dobar (kept in ENVARC:)"
+expect "Saved kraj=dobar to ENVARC:"
+expect "^1 setting of ENV: saved to ENVARC:."
+expect "^kraj = dobar in ENV: until restart"
+expect "Did you mean: SETENV a b?"
+expect "^Neo DOS 0.6 on Fortress"
+expect "^neodos 0.6 (29.11.2026)"
+expect "^terminal 0.3 (29.11.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
@@ -737,12 +743,13 @@ expect "Dijana gave 0 tips and said good night."
 # BOOTLOG shows the kernel's messages first (as a word search and as
 # pages), as a tester would read them on a real PC's screen.
 exitdev=""
-input="bootlog fortress\rbootlog\rbootlog 99\rusb\rpci\rendcli\r"
+input="bootlog fortress\rbootlog\rbootlog 1\rbootlog 99\rusb\rpci\rendcli\r"
 boot "neo.shell"
 input=""
 exitdev="-device isa-debug-exit,iobase=0xf4,iosize=0x04"
 [ "$status" -eq 0 ] || fail "power off: exit status $status, expected 0 (QEMU switched off)"
 expect "^2 lines with \"fortress\"."
+expect "^[0-9]* lines. BOOTLOG <n> shows page n of 20"
 expect "^Lines 1-20 of [0-9]*. BOOTLOG 2 for more."
 expect "^The log has [0-9]* lines ([0-9]* pages)."
 # USB and PCI: what the machine has, for reports from real PCs.

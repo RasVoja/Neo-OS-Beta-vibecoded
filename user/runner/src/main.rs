@@ -10,8 +10,11 @@ use neo_rt::{println, Error, NO_HANDLE, STOPPED_CODE};
 
 const DIR: u64 = 0;
 
+neo_rt::version!("runner 0.2 (29.11.2026)");
+
 #[no_mangle]
 fn neo_main() -> i64 {
+    neo_rt::keep_version!();
     // List the image.
     let mut files = 0;
     let mut name = [0u8; 64];

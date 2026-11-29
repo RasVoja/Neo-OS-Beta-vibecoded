@@ -1723,8 +1723,14 @@ fn has_word(line: &[u8], word: &[u8]) -> bool {
 /// BOOTLOG: a page of the kernel's log (`n`, from 1), or the lines with a
 /// word. Reads the log in pieces; lines longer than the buffer are cut.
 fn bootlog(arg: &str) {
-    let page = if arg.is_empty() { Some(1) } else { arg.parse::<usize>().ok().filter(|&p| p > 0) };
-    let (from, to) = page.map_or((0, 0), |p| ((p - 1) * PAGE + 1, p * PAGE));
+    // No word: the whole log (the terminal scrolls); a number: one page.
+    let all = arg.is_empty() || arg.eq_ignore_ascii_case("all");
+    let page = if all { Some(0) } else { arg.parse::<usize>().ok().filter(|&p| p > 0) };
+    let (from, to) = match page {
+        Some(0) => (1, usize::MAX),
+        Some(p) => ((p - 1) * PAGE + 1, p * PAGE),
+        None => (0, 0),
+    };
     let mut chunk = [0u8; 512];
     let mut line = [0u8; 160];
     let (mut len, mut lines, mut found, mut offset) = (0, 0, 0, 0u64);
@@ -1764,6 +1770,7 @@ fn bootlog(arg: &str) {
         show(&line[..len], lines, &mut found);
     }
     match page {
+        Some(0) => println!("{} lines. BOOTLOG <n> shows page n of 20, BOOTLOG <word> the lines with it.", lines),
         Some(p) if found > 0 => {
             print!("Lines {}-{} of {}.", from, from + found - 1, lines);
             if to < lines {
@@ -1791,7 +1798,7 @@ fn hardware(which: u64, name: &str) {
             }
             if n > shown {
                 println!("... and more ({} bytes not shown); BOOTLOG {} has them too.", n - shown, name);
-            } else {
+            } else if which != neo_rt::HW_TASKS {
                 println!("{} {} device{}.", lines, name, if lines == 1 { "" } else { "s" });
             }
         }
@@ -1939,7 +1946,16 @@ fn avail() {
     let used = st.ram_frames.saturating_sub(st.free_frames);
     let pct = if st.ram_frames == 0 { 0 } else { used * 100 / st.ram_frames };
     println!("Type      Available    In use     Total  (MiB)");
-    println!("RAM       {:>9} {:>9} {:>9}", mib(st.free_frames), mib(used), mib(st.ram_frames));
+    let gb10 = st.ram_frames * 4096 * 10 / (1024 * 1024 * 1024);
+    println!(
+        "RAM       {:>9} {:>9} {:>9}  ({}.{} GB total, {}% in use)",
+        mib(st.free_frames),
+        mib(used),
+        mib(st.ram_frames),
+        gb10 / 10,
+        gb10 % 10,
+        pct
+    );
     println!("{}% in use, {} pages of 4 KiB free of {}; {} tasks.", pct, st.free_frames, st.ram_frames, st.threads);
 }
 
@@ -2641,7 +2657,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
             _ => println!("IF [NOT] EXISTS <file> <command>, or IF [NOT] <a> = <b> <command>"),
         }
     } else if is("set") {
-        set_var(arg);
+        let (first, rest) = arg.split_once(' ').unwrap_or((arg, ""));
+        if first.eq_ignore_ascii_case("env") && !rest.trim().is_empty() {
+            println!("Did you mean: SETENV {}? (SET ENV sets a variable named ENV.)", rest.trim());
+        } else {
+            set_var(arg);
+        }
     } else if is("setenv") {
         setenv(arg);
     } else if is("getenv") {
@@ -2900,7 +2921,11 @@ fn setenv(arg: &str) {
     if var_value(name.as_bytes()).is_none() {
         return;
     }
-    if save {
+    if !save {
+        println!("{} = {} in ENV: until restart (SETENV SAVE {} {} keeps it)", name, text, name, text);
+        return;
+    }
+    {
         let disk = VOLUMES[VOLUMES.len() - 1].1;
         if !writable(disk) {
             println!("SETENV: there is no disk to write to, so it stays in ENV: only.");
@@ -2913,7 +2938,7 @@ fn setenv(arg: &str) {
         all[..path.len()].copy_from_slice(path.as_bytes());
         all[path.len()..path.len() + text.len()].copy_from_slice(text.as_bytes());
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
-            Ok(_) => println!("{} = {} (kept in ENVARC:)", name, text),
+            Ok(_) => println!("Saved {}={} to ENVARC:", name, text),
             Err(e) => Shell::say_write_error("ENVARC:", e),
         }
     }
@@ -2938,6 +2963,8 @@ fn save_all_env() {
     }
     if saved == 0 {
         println!("ENV: is empty, so there is nothing to keep. SETENV <name> <text> sets one.");
+    } else {
+        println!("{} {} of ENV: saved to ENVARC:.", saved, plural(saved, "setting", "settings"));
     }
 }
 
@@ -3021,6 +3048,40 @@ fn load_envarc(load: bool) -> usize {
     count
 }
 
+/// Lower-case letters and digits only: "Neo DOS", "neo-dos" and "NEODOS"
+/// are the same name to VER.
+fn squeeze<'a>(text: &str, out: &'a mut [u8; 40]) -> &'a [u8] {
+    let mut n = 0;
+    for c in text.bytes().filter(|c| c.is_ascii_alphanumeric()) {
+        if n == out.len() {
+            break;
+        }
+        out[n] = c.to_ascii_lowercase();
+        n += 1;
+    }
+    &out[..n]
+}
+
+/// The program in BOOT:bin/ whose squeezed name is `key`, if any.
+fn program_named(key: &[u8]) -> Option<([u8; 96], usize)> {
+    if key.is_empty() || key == b"all" {
+        return None;
+    }
+    let boot = VOLUMES[0].1;
+    let (mut name, mut index) = ([0u8; 100], 0);
+    while let Ok(n) = neo_rt::list(boot, index, &mut name) {
+        index += 1;
+        let Some(prog) = name[..n.min(name.len())].strip_prefix(b"bin/") else { continue };
+        let mut sq = [0u8; 40];
+        if squeeze(core::str::from_utf8(prog).unwrap_or(""), &mut sq) == key && prog.len() <= 96 {
+            let mut out = [0u8; 96];
+            out[..prog.len()].copy_from_slice(prog);
+            return Some((out, prog.len()));
+        }
+    }
+    None
+}
+
 /// The `$VER:` string inside a file on a volume, as AmigaOS's VERSION
 /// finds it (step 137): the text after "$VER: " up to a 0 or a line end.
 fn find_ver(vol: Handle, path: &str, out: &mut [u8; 80]) -> Option<usize> {
@@ -3070,7 +3131,31 @@ fn find_ver(vol: Handle, path: &str, out: &mut [u8; 80]) -> Option<usize> {
 /// (from BOOT:bin/ or a path). VER ALL: both, for every program on BOOT:.
 /// Inspired by VERSION in AmigaOS (Amiga, 1985), which reads `$VER:`.
 fn ver(arg: &str) {
+    // "VER ALL:" and "VER display:" as well: a trailing colon is not a volume.
     let arg = arg.trim();
+    let arg = arg.strip_suffix(':').filter(|a| !a.contains(':') && !a.contains('/')).unwrap_or(arg).trim();
+    let mut squeezed = [0u8; 40];
+    let key = squeeze(arg, &mut squeezed);
+    if key == b"neodos" || key == b"dos" || key == b"shell" {
+        println!("Neo DOS 0.6 on Fortress");
+        let mut v = [0u8; 80];
+        if let Some(k) = find_ver(VOLUMES[0].1, "bin/neodos", &mut v) {
+            println!("{}", core::str::from_utf8(&v[..k]).unwrap_or("?"));
+        }
+        return;
+    }
+    if let Some(prog) = program_named(key) {
+        let mut v = [0u8; 80];
+        let mut p = [0u8; 100];
+        p[..4].copy_from_slice(b"bin/");
+        p[4..4 + prog.1].copy_from_slice(&prog.0[..prog.1]);
+        let path = core::str::from_utf8(&p[..4 + prog.1]).unwrap_or("");
+        match find_ver(VOLUMES[0].1, path, &mut v) {
+            Some(k) => println!("{}", core::str::from_utf8(&v[..k]).unwrap_or("?")),
+            None => println!("{}: no version string", &path[4..]),
+        }
+        return;
+    }
     if arg.is_empty() || arg.eq_ignore_ascii_case("all") {
         let mut buf = [0u8; 512];
         match neo_rt::hardware(KEYBOARD, neo_rt::HW_VERSION, &mut buf) {

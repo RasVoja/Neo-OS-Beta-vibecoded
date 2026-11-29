@@ -14,6 +14,8 @@ Since steps 134 to 136 (29 November 2026): **`ENV:` and `ENVARC:`**. `ENV:` is t
 
 Since step 137 (29 November 2026): **`VER` tells the system's version**, for testers and for everyone: `VER` shows `Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)` (the release, the date and commit it was built from, the processor), `Kernel: Fortress 0.0.1` and Neo DOS; `VER display` shows one program's own version (`display 0.6 (29.11.2026)`), read from the `$VER:` string inside its file, as on the Amiga; `VER ALL` lists every program on `BOOT:`. A bug report with the `VER` lines says exactly which build it was. *Inspired by: `VERSION` and the `$VER:` string in AmigaOS (Amiga, 1985 and 1990).*
 
+Since the second Threadripper report (29 November 2026): `VER Neo DOS`, `VER neodos` and `VER Terminal:` all work (names are matched without spaces, dashes or case, and a trailing colon is not a volume, so `VER ALL:` is `VER ALL`); every program on `BOOT:` has a `$VER:` string now. `SETENV` always answers (`boja = plava in ENV: until restart`, `Saved boja=plava to ENVARC:`, `2 settings of ENV: saved to ENVARC:.`), and `SET ENV boja plava` asks *Did you mean: SETENV boja plava?*. `BOOTLOG` alone shows the whole log (the terminal scrolls), `BOOTLOG 2` one page of 20. `TASKS` starts with `7 tasks: 4 programs, 3 in the kernel` and no longer counts its header line as a device; the Meter calls them *Tasks* too. `MEM` adds the total in GB and the share in use: `RAM 65348 32 65380 (63.8 GB total, 0% in use)`.
+
 ## Planned: from AmigaDOS
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
