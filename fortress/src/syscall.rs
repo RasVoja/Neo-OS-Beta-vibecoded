@@ -36,12 +36,13 @@
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
 //! | 41  | remove    | disk directory handle, name ptr, length | 0              |
 //! | 42  | volume_status | directory handle            | free bytes << 1, bit 0: writable |
-//! | 43  | shut_down | key focus handle                | 0                      |
+//! | 43  | shut_down | key focus handle, 0 off / 1 restart | 0                  |
 //! | 46  | file_time | directory handle, name ptr, length | seconds since 1970 (0: no dates) |
 //!
 //! `shut_down` asks the console's program (Neo DOS) to end, as if ENDCLI
 //! were typed: it puts an end-of-input byte (0x04) in the console input,
-//! whoever has the key focus. When Neo DOS ends, the system shuts down.
+//! whoever has the key focus. When Neo DOS ends, the system shuts down, or
+//! restarts when the second argument was 1 (the Neo menu's Restart).
 //!
 //! `stats` fills: timer ticks, of them idle, the timer rate (ticks a
 //! second), usable RAM frames, free frames, threads. Anyone may ask.
@@ -225,6 +226,9 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         46 => file_time(a0, a1, a2),
         43 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
             Some(Kind::KeyFocus) => {
+                if a1 == 1 {
+                    crate::input::RESTART.store(true, core::sync::atomic::Ordering::Relaxed);
+                }
                 crate::input::push_console(0x04);
                 Ok(0)
             }

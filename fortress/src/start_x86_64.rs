@@ -68,6 +68,9 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         ),
         Err(e) => kprintln!("ACPI: {}; using PC defaults.", e),
     }
+    if let Some((port, value)) = acpi::reset_register() {
+        kprintln!("ACPI reset register: port {:#x}, value {:#x}.", port, value);
+    }
 
     init_disk();
 
@@ -670,9 +673,10 @@ fn click_test() -> (bool, alloc::string::String) {
     // the Neo menu brings it back.
     ok &= mouse_to(90 + 444, 100 + 14, 1) && mouse_to(90 + 444, 100 + 14, 0);
     let hidden = wait_until(100, || px(500, 140) != 0xFFFFFF && px(81, bar_y) == 0xE4E8E5);
+    // The menu has four items (26 pixels each, 8 of border) since step 138.
     ok &= mouse_to(30, bar_y, 1) && mouse_to(30, bar_y, 0);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 86 + 16, 1);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 86 + 16, 0);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 112 + 16, 1);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 112 + 16, 0);
     let again = hidden && wait_until(100, || px(500, 140) == 0xFFFFFF);
     ok &= again;
     display::stop(screen, false);

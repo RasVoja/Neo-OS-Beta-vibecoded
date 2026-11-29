@@ -861,7 +861,8 @@ fn layout_box_at() -> Rect {
 fn neo_box_at() -> Rect {
     (0, desk_h() - 40, 70, 40)
 }
-const MENU_ITEMS: [(&str, &str); 3] = [("O sistemu", "About"), ("Pomoć", "Help"), ("Laku noć", "Shut down")];
+const MENU_ITEMS: [(&str, &str); 4] =
+    [("O sistemu", "About"), ("Pomoć", "Help"), ("Ponovo pokreni", "Restart"), ("Laku noć", "Shut down")];
 const ITEM_H: i32 = 26;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 220, ITEM_H * MENU_ITEMS.len() as i32 + 8)
@@ -885,7 +886,8 @@ fn menu(s: &Screen) {
     s.frame(x, y, w, h, LINE);
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
         let iy = y + 4 + i as i32 * ITEM_H;
-        if i == MENU_ITEMS.len() - 1 {
+        if i == MENU_ITEMS.len() - 2 {
+            // Restart and Shut down, apart from the rest.
             s.rect(x + 6, iy - 1, w - 12, 1, LINE);
         }
         let after = s.text(x + 14, iy + 5, sr, 1, INK);
@@ -1919,6 +1921,12 @@ fn neo_main() -> i64 {
                                 Some(1) => {
                                     dog.say("Pomoć: kucaj HELP u Neo DOS-u.", "Help: type HELP in Neo DOS.");
                                     add(union(dog_at(), bubble_at()));
+                                }
+                                Some(2) => {
+                                    // As Shut down, and then the PC starts again (step 138).
+                                    dog.say("Vidimo se odmah!", "See you in a moment!");
+                                    add(union(dog_at(), bubble_at()));
+                                    let _ = neo_rt::restart(FOCUS);
                                 }
                                 Some(_) => {
                                     // Neo DOS ends; the kernel then stops us with a good night.

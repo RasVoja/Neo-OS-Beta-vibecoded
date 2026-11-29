@@ -729,7 +729,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -94}$click{mouse_move -60 94}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -120}$click{mouse_move -60 120}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -738,6 +738,27 @@ extra=""
 expect "^Bye."
 expect "Neo DOS ended (code 0)"
 expect "Dijana gave 0 tips and said good night."
+grep -q "^Restarting." "$log" && fail "Shut down restarted the PC"
+# Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
+# PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -68}$click" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 0 ] || fail "Restart: exit status $status, expected 0 (a reset)"
+expect "Neo DOS ended (code 0)"
+expect "^Restarting."
+# Ctrl+Amiga+Amiga: Ctrl with both Neo keys on a USB keyboard restarts at once.
+extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey ctrl-meta_l-meta_r}" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 0 ] || fail "Ctrl+Neo+Neo: exit status $status, expected 0 (a reset)"
+expect "Soft reset (keyboard)."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
