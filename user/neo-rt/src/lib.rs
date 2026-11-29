@@ -329,6 +329,8 @@ pub fn stats() -> Result<Stats, Error> {
 pub const HW_PCI: u64 = 1;
 /// The processors: how many run, and the jobs each has done (step 124).
 pub const HW_CPU: u64 = 2;
+/// The tasks (threads): number, name, state, program or kernel (step 133).
+pub const HW_TASKS: u64 = 3;
 
 /// Waits until the interrupt line behind `irq` fires; returns how many
 /// times it fired since the last wait. Fails when the kernel takes the

@@ -149,7 +149,7 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.6. Type HELP for the commands."
-expect "DIR .vol:., TYPE <file>, RUN <program>"
+expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
 expect "  BOOT:  *11 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
@@ -383,6 +383,20 @@ expect "^  bin1.txt"
 expect "Restored DH0:bin1.txt"
 expect "Bin emptied: [0-9]* files* deleted for good."
 expect "bin1.txt: not in the Bin"
+# The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
+# from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
+# mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
+expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
+expect "^hi"
+expect "^Neo DOS 0.6 on Fortress"
+expect "^RAM  *[0-9]* *[0-9]* *[0-9]*"
+expect "^[0-9]* tasks"
+expect "  neodos  *running  *program"
+expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
 input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'

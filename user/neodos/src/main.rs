@@ -54,7 +54,9 @@
 //! - `USB`, `PCI`      what the machine has right now, one device a line
 //! - `CPU`            the processors: how many run, and the jobs each did
 //!                     (for reports from real PCs)
-//! - `VERSION`, `HELP`, `ENDCLI`
+//! - `MEM` (or `AVAIL`) the memory; `TASKS` (or `STATUS`, `PS`) the threads
+//! - `VERSION` (or `VER`), `HELP`, `ENDCLI`; a mistyped command gets a
+//!   "Did you mean" (`BOOT.LOG` finds `BOOTLOG`)
 //! - `KOAN` (or `FORTUNE`) a line for the day: a short quote from science
 //!   fiction and fantasy, or a wink at the old home computers
 //! - `HAIKU` a short poem from the system, in Serbian or English
@@ -461,7 +463,20 @@ impl Shell {
 
     fn run(&self, name: &str) {
         let Some(f) = self.find_program(name) else {
-            println!("{}: unknown command or program", name);
+            match did_you_mean(name) {
+                Some(c) => {
+                    let mut up = [0u8; 24];
+                    let up = &mut up[..c.len()];
+                    up.copy_from_slice(c.as_bytes());
+                    up.make_ascii_uppercase();
+                    println!(
+                        "{}: unknown command or program. Did you mean {}?",
+                        name,
+                        core::str::from_utf8(up).unwrap_or(c)
+                    );
+                }
+                None => println!("{}: unknown command or program", name),
+            }
             neo_rt::dijana_tip(neo_rt::TIP_UNKNOWN_COMMAND);
             return;
         };
@@ -487,7 +502,12 @@ impl Shell {
     /// Why a write failed, in words.
     fn say_write_error(what: &str, e: Error) {
         match e {
-            Error::Denied => println!("{}: that volume is read only (or bin/ is kept)", what),
+            Error::Denied => {
+                println!("{}: that volume is read only (or bin/ is kept)", what);
+                if what.len() >= 5 && what[..5].eq_ignore_ascii_case("boot:") {
+                    println!("  BOOT: is the boot image. Write to the disk: WRITE DH0:name.txt text");
+                }
+            }
             Error::NotFound => println!("{}: no such file", what),
             Error::BadPointer => println!("{}: bad file name", what),
             Error::Other(neo_rt::ERR_FULL) => println!("{}: no room on the disk, or too large", what),
@@ -502,10 +522,19 @@ impl Shell {
 
     /// Writes the parts, one after the other, as file `name`.
     fn put_parts(&self, name: &str, parts: &[&[u8]]) -> bool {
-        let Some((v, path)) = self.resolve(name) else {
+        let Some((mut v, path)) = self.resolve(name) else {
             println!("{}: no such volume", name);
             return false;
         };
+        // A plain name while the current volume is read only (BOOT:, where
+        // Neo DOS starts) goes to DH0: when that can be written: the
+        // real-PC report of 29 November 2026 found WRITE test.txt refused.
+        if !name.contains(':') && !writable(VOLUMES[v].1) {
+            if let Some(d) = VOLUMES.iter().position(|(_, h)| *h != VOLUMES[v].1 && writable(*h)) {
+                println!("({}: is read only, so this goes to {}:{})", VOLUMES[v].0, VOLUMES[d].0, path);
+                v = d;
+            }
+        }
         let total: usize = parts.iter().map(|p| p.len()).sum();
         if path.len() + total > PUT_BUF_LEN {
             println!("{}: too large for Neo DOS ({} bytes at most)", name, PUT_BUF_LEN - path.len());
@@ -1541,6 +1570,69 @@ impl Shell {
     }
 }
 
+/// Whether a volume is there and can be written.
+fn writable(h: Handle) -> bool {
+    present(h) && neo_rt::volume_status(h).is_ok_and(|(w, _)| w)
+}
+
+/// The commands, for "did you mean" (step 131).
+const COMMANDS: [&str; 78] = [
+    "alias", "avail", "bin", "bootlog", "calc", "cat", "cd", "cmp", "copy", "cpu", "crc", "date", "delete", "dir",
+    "dmesg", "du", "echo", "edit", "emptybin", "endcli", "execute", "exit", "find", "for", "fortune", "grep", "haiku",
+    "head", "help", "hexdump", "history", "if", "info", "koan", "ls", "lscpu", "lspci", "lsusb", "mem", "more", "move",
+    "newest", "number", "pci", "prompt", "rename", "repeat", "replace", "restore", "run", "savecfg", "search", "set",
+    "sort", "source", "status", "tac", "tail", "tasks", "time", "touch", "tree", "type", "uniq", "usb", "ver",
+    "version", "wait", "wc", "write", "del", "rm", "ren", "mv", "nl", "hex", "cpus", "ps",
+];
+
+/// How many letters must change to turn `a` into `b` (Levenshtein), up to 3.
+fn distance(a: &[u8], b: &[u8]) -> usize {
+    if a.len() > 24 || b.len() > 24 {
+        return 9;
+    }
+    let mut row = [0usize; 25];
+    for (j, r) in row.iter_mut().enumerate().take(b.len() + 1) {
+        *r = j;
+    }
+    for i in 1..=a.len() {
+        let mut diag = row[0];
+        row[0] = i;
+        for j in 1..=b.len() {
+            let up = row[j];
+            let cost = (!a[i - 1].eq_ignore_ascii_case(&b[j - 1])) as usize;
+            row[j] = (row[j] + 1).min(row[j - 1] + 1).min(diag + cost);
+            diag = up;
+        }
+    }
+    row[b.len()]
+}
+
+/// The command meant by a mistyped one, if one is close: the same letters
+/// without dots, dashes and spaces (`BOOT.LOG`), or one or two letters off.
+/// Inspired by: "did you mean" in git (2008) and zsh's correction (1990).
+fn did_you_mean(cmd: &str) -> Option<&'static str> {
+    let mut plain = [0u8; 24];
+    let mut n = 0;
+    for &c in cmd.as_bytes().iter().filter(|c| c.is_ascii_alphanumeric()) {
+        if n == plain.len() {
+            return None;
+        }
+        plain[n] = c.to_ascii_lowercase();
+        n += 1;
+    }
+    let plain = &plain[..n];
+    if let Some(c) = COMMANDS.iter().find(|c| c.as_bytes() == plain) {
+        return Some(c);
+    }
+    let reach = if n <= 4 { 1 } else { 2 };
+    COMMANDS
+        .iter()
+        .map(|c| (distance(plain, c.as_bytes()), *c))
+        .filter(|&(d, _)| d <= reach)
+        .min_by_key(|&(d, _)| d)
+        .map(|(_, c)| c)
+}
+
 /// "VOL:path" in `buf`.
 fn vol_path<'a>(buf: &'a mut [u8; 100], vol: &str, path: &str) -> &'a str {
     let mut at = 0;
@@ -1754,25 +1846,66 @@ fn easter_egg(lines: &[&str]) {
 }
 
 fn help() {
-    println!("DIR [vol:], TYPE <file>, RUN <program>, CD <vol:>, INFO, ECHO <text> [> or >> <file>], MORE <file>,");
-    println!("  WRITE <file> <text>, COPY <from> <to> (or <pattern> <place>), RENAME <from> <to>,");
-    println!("  DELETE <file or pattern>, TOUCH <file>, EDIT <file> (a line editor), HISTORY.");
-    println!("  DIR and DELETE take a pattern with * and ?.");
-    println!(
-        "  MOVE <pattern> <place> (or <from> <to>) moves files; TREE [vol:] [pattern] groups the files by folder."
-    );
-    println!("Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n],");
-    println!("  SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.");
-    println!("Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>,");
-    println!("  IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>,");
-    println!("  ALIAS <name> <text>, CALC <sum>.");
-    println!("Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.");
-    println!("Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).");
-    println!("System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU,");
-    println!("  KOAN (a line for the day), HAIKU, VERSION, HELP, ENDCLI.");
-    println!("Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.");
-    println!("Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).");
-    println!("Volumes: BOOT: (the boot image) and DH0: (the disk, if there is one).");
+    // Each part is wrapped at the terminal's 80 columns on whole words
+    // (the Threadripper report showed words cut at the window's edge).
+    const PARTS: [&str; 11] = [
+        "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
+        "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
+        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
+        "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
+        "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM (or AVAIL) the memory, TASKS (or STATUS) what runs, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
+        "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
+        "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
+        "Volumes: BOOT: (the boot image, read only) and DH0: (the disk, if there is one).",
+        "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
+    ];
+    for part in PARTS {
+        wrap(part, 78);
+    }
+}
+
+/// Prints `text` in lines of at most `width` characters, broken between
+/// words; the lines after the first are indented by two spaces.
+fn wrap(text: &str, width: usize) {
+    let mut line = [0u8; 128];
+    let (mut n, mut words) = (0, 0);
+    for word in text.split(' ').filter(|w| !w.is_empty()) {
+        if words > 0 && n + 1 + word.len() > width {
+            println!("{}", core::str::from_utf8(&line[..n]).unwrap_or(""));
+            line[..2].copy_from_slice(b"  ");
+            (n, words) = (2, 0);
+        }
+        if words > 0 {
+            line[n] = b' ';
+            n += 1;
+        }
+        let w = word.as_bytes();
+        let take = w.len().min(line.len() - 1 - n);
+        line[n..n + take].copy_from_slice(&w[..take]);
+        n += take;
+        words += 1;
+    }
+    if words > 0 {
+        println!("{}", core::str::from_utf8(&line[..n]).unwrap_or(""));
+    }
+}
+
+/// MEM or AVAIL: the memory, in MiB and pages, and what uses it (step
+/// 132). Inspired by: AVAIL in AmigaDOS (Amiga, 1985) and MEM in MS-DOS
+/// (PC, 1986).
+fn avail() {
+    let Ok(st) = neo_rt::stats() else {
+        println!("MEM: cannot ask the kernel");
+        return;
+    };
+    let mib = |frames: u64| frames * 4096 / (1024 * 1024);
+    let used = st.ram_frames.saturating_sub(st.free_frames);
+    let pct = if st.ram_frames == 0 { 0 } else { used * 100 / st.ram_frames };
+    println!("Type      Available    In use     Total  (MiB)");
+    println!("RAM       {:>9} {:>9} {:>9}", mib(st.free_frames), mib(used), mib(st.ram_frames));
+    println!("{}% in use, {} pages of 4 KiB free of {}; {} tasks.", pct, st.free_frames, st.ram_frames, st.threads);
 }
 
 /// Year, month, day, hour, minute, second of a time since 1 January 1970.
@@ -2540,7 +2673,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         shell.info();
     } else if is("echo") {
         shell.echo(arg);
-    } else if is("bootlog") || is("dmesg") {
+    } else if is("bootlog") || is("dmesg") || is("boot.log") {
         bootlog(arg);
     } else if is("usb") || is("lsusb") {
         hardware(neo_rt::HW_USB, "USB");
@@ -2576,7 +2709,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         easter_egg(h);
     } else if is("koan") || is("fortune") {
         koan();
-    } else if is("version") {
+    } else if is("mem") || is("avail") {
+        avail();
+    } else if is("tasks") || is("status") || is("ps") {
+        hardware(neo_rt::HW_TASKS, "TASKS");
+    } else if is("version") || is("ver") {
         println!("Neo DOS 0.6 on Fortress (Neo Boing Platinum OS Lite)");
     } else if is("help") {
         help();

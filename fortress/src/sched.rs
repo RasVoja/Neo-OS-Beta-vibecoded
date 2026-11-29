@@ -310,3 +310,30 @@ pub fn thread_count() -> usize {
 pub fn current_name() -> &'static str {
     SCHED.lock().as_ref().map_or("?", |s| s.threads[s.current].name)
 }
+
+/// One line per thread, for `TASKS` in Neo DOS (step 133): its number,
+/// name, what it is doing and whether it runs a program in user mode.
+/// Inspired by: STATUS in AmigaDOS (Amiga, 1985) and ps (Unix, 1973).
+pub fn listing() -> alloc::string::String {
+    let guard = SCHED.lock();
+    let Some(s) = guard.as_ref() else { return alloc::string::String::new() };
+    let mut out = alloc::format!("{} tasks\n", s.threads.len());
+    for (i, t) in s.threads.iter().enumerate() {
+        let state = match t.state {
+            _ if i == s.current => "running",
+            State::Ready => "ready",
+            State::Running => "running",
+            State::Sleeping(_) => "sleeping",
+            State::Blocked => "waiting",
+            State::Dead => "ended",
+        };
+        out.push_str(&alloc::format!(
+            "{:4}  {:<14} {:<9} {}\n",
+            t.id,
+            t.name,
+            state,
+            if t.process.is_some() { "program" } else { "kernel" }
+        ));
+    }
+    out
+}

@@ -86,6 +86,15 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 | Neo+H, pa Neo+Tab | prozor sklizne u svoje dugme na Traci, pa isklizne nazad | reci ako skoči umesto da klizi |
 | Neo+W | prednji prozor se zatvori (program se prvo pita) | |
 
+## 4d. Šta da probaš od koraka 131 do 133 (29. novembar 2026)
+
+| Probaj | Očekuj |
+| --- | --- |
+| `WRITE test.txt zdravo`, pa `TYPE DH0:test.txt` | „(BOOT: is read only, so this goes to DH0:test.txt)“, pa `zdravo` |
+| `VER`, `MEM`, `TASKS` | verzija; RAM slobodan, zauzet i ukupno (MiB); red za svaki zadatak |
+| `BOOT.LOG USB`, `BOOTLG` | USB redovi iz dnevnika pokretanja; „Did you mean BOOTLOG?“ |
+| `HELP` | nijedna reč presečena na desnoj ivici prozora |
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

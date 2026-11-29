@@ -80,6 +80,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
   - [x] Real-PC groundwork: every PCI bus and high BARs, USB hubs, ACPI tables (CPUs, interrupt routing, power off)
   - [x] Ready for testers: USB devices plugged in and pulled out while running (on the PC's ports and behind hubs), the boot messages and the USB and PCI devices on screen (`BOOTLOG`, `USB`, `PCI` in Neo DOS), a test guide and a report template ([REAL-PC-TEST.md](REAL-PC-TEST.md))
   - [x] Steps 121 to 125 (28 November 2026): mice and tablets in their own report protocol (report descriptors: report IDs, 16-bit movement, wheel, absolute positions), USB endpoints reset after a stall; Ctrl, Alt, Shift and the Neo key reach the window in focus with every key (Ctrl+C, Ctrl+X and the rest), the number pad, Page Up and Down, F1 to F4; the close box frees a window's memory, a second click closes a window whose program does not answer; every processor started (ACPI MADT, INIT and SIPI, a job queue per processor with work stealing, `CPU` in Neo DOS); the framebuffer write-combining (PAT) and copied in whole rows
+  - [x] Steps 131 to 133 (29 November 2026), after the first Threadripper report: "Did you mean" for mistyped commands (BOOT.LOG runs BOOTLOG), MEM/AVAIL, TASKS/STATUS, VER; a plain WRITE on read-only BOOT: goes to DH0:; HELP wrapped at 80 columns
   - [x] Steps 126 to 130 (29 November 2026): a block of its own for every processor (its number, its TSS and its `syscall` stack, reached with `swapgs`), the base for threads on every processor; a picture of its own for every window (dragging only moves it, the program draws nothing); a window can become a screen of its own and be pulled down by its title bar, as on the Amiga (screen box, depth box, Neo+F, Neo+M, Neo+N); windows slide into the Bar when minimized and back out; the desk by keys (Neo+Tab, Neo+H, Neo+W)
   - [ ] First boot on real PCs
 - **Genode on seL4 (decision 0001) [next]:**
@@ -96,7 +97,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
 
 ## Overall progress against the specification
 
-The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. The coding done so far is about 6 840 engineering hours, roughly 42.8 person-months or 0.80% of that estimate (after step 130, 29 November 2026). This counts the kernel seed and the first desk (with Dijana). Part of it may be replaced when the system moves to Genode on seL4, so it is an upper bound.
+The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. The coding done so far is about 7 000 engineering hours, roughly 43.8 person-months or 0.82% of that estimate (after step 133, 29 November 2026). This counts the kernel seed and the first desk (with Dijana). Part of it may be replaced when the system moves to Genode on seL4, so it is an upper bound.
 
 ## Concept hardware (separate)
 

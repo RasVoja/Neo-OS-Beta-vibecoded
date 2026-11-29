@@ -53,13 +53,29 @@ computers.</p>
 <code>ALIAS</code>, <code>PROMPT</code>, <code>HISTORY</code> and
 <code>!!</code>, <code>SAVECFG</code> into <code>s/user-startup</code>,
 <code>RUN</code>, <code>CD</code>, <code>INFO</code>, <code>DATE</code>,
-<code>TIME</code>, <code>BOOTLOG</code>, <code>USB</code>,
-<code>PCI</code>, <code>VERSION</code>, <code>HELP</code>,
+<code>TIME</code>, <code>BOOTLOG</code> (also <code>BOOT.LOG</code>),
+<code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
+(or <code>AVAIL</code>), <code>TASKS</code> (or <code>STATUS</code>),
+<code>VERSION</code> (or <code>VER</code>), <code>HELP</code>,
 <code>ENDCLI</code>, and the hidden ones in the <a
 href="EASTER-EGGS.html">Hidden Treasure</a> (<code>BOING</code>,
 <code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
 <code>ULLA</code>, <code>KNIGHT</code>). Source:
 <code>user/neodos/src/main.rs</code>.</p>
+<p>Since steps 131 to 133 (29 November 2026, after the first report from
+the Threadripper PC): a mistyped command gets a <em>Did you mean</em>
+(<code>BOOTLG</code> finds <code>BOOTLOG</code>, <code>BOOT.LOG</code>
+runs it). <em>Inspired by: "did you mean" in git (2008) and zsh's
+spelling correction (1990).</em> <code>MEM</code> or <code>AVAIL</code>
+shows the memory free, in use and in all. <em>Inspired by: AVAIL in
+AmigaDOS (Amiga, 1985) and MEM in MS-DOS (PC, 1986).</em>
+<code>TASKS</code>, <code>STATUS</code> or <code>PS</code> lists what
+runs: number, name, state, program or kernel. <em>Inspired by: STATUS in
+AmigaDOS (Amiga, 1985) and ps (Unix, 1973).</em> Neo DOS starts on
+<code>BOOT:</code>, the read-only boot image; a plain
+<code>WRITE test.txt text</code> there now goes to <code>DH0:</code> and
+says so, and a write to <code>BOOT:</code> explains how to write to the
+disk. <code>HELP</code> wraps on whole words at 80 columns.</p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>
