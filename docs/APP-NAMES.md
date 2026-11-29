@@ -28,7 +28,7 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Canvas, Stage | drawing, slides | LibreOffice Draw, Impress |
 | Reader | PDF, EPUB, MOBI, comics; PDF notes, merge and split; bookshelf | Poppler, Foliate, qpdf |
 | Album | photo viewer and organiser | gThumb, with a Neo Kit interface |
-| Gramophone | music: clean library with genre bins, visualisations and skins | GStreamer, HippoPlayer, projectM (see [MUSIC.md](MUSIC.md)) |
+| Gramophone | music: clean library with genre bins, visualisations and skins | GStreamer, HippoPlayer, projectM; Disc mode (the Neo CD player) with libcdio (see [MUSIC.md](MUSIC.md), M7) |
 | Cinema | video | mpv |
 | Wave | audio editor | Audacity engine |
 | Calendar | notes, calendar | Evolution Data Server, CalDAV |

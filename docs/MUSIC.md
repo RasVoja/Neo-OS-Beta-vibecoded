@@ -1,10 +1,10 @@
-# Music and everyday apps: HippoPlayer, qBittorrent, Hydrogen, trackers
+# Music and everyday apps: HippoPlayer, qBittorrent, Hydrogen, trackers, the Neo CD player
 
-**English** · [Srpski](MUSIC.sr.md) · Plan, 27 November 2026
+**English** · [Srpski](MUSIC.sr.md) · Plan, 27 November 2026, updated 29 November 2026
 
 Decisions of the project owner, with what each one needs first. Licences are as found on 27 November 2026 and must be read again in the project's own files before any code is merged. NBPOS is GPLv3-or-later; a program under another licence ships as a **separate program** (see the rule in [AMIGA.md](AMIGA.md)).
 
-**Scope: all six items are [lite].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
+**Scope: all seven items are [lite].** None of them needs Neo hardware; they run on generic x86_64 and ARM PCs, first through Flatpak in the Linux box, later natively where it pays off. qBittorrent is also how Gramophone and the tracker fetch large free music collections, such as Creative Commons albums and module archives, with Lock limiting it to the download folder.
 
 | # | Item | Licence (to re-check) | Plan | Needs first |
 | --- | --- | --- | --- | --- |
@@ -14,8 +14,61 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 | M4 | **Beatmaker with a language model** | to be chosen | A local model (no cloud) writes drum patterns from a text prompt and hands them to Hydrogen as a song file or MIDI. Always a preview first, always undoable. On Lite it runs on the CPU with a small model | M3, local-model runtime (also needed by Ask Neo) |
 | M5 | **Tracker** (OpenMPT with features of Schism Tracker and MilkyTracker) | OpenMPT BSD-3-Clause; Schism and MilkyTracker GPL (to check) | **Decided 27 November 2026: a Neo tracker**, built on libopenmpt, that adds Schism's and MilkyTracker's keyboard workflow and features. OpenMPT itself is Windows-only; running it in the Windows box stays an optional fallback | Audio server, MIDI ports |
 | M6 | **Mutual exchange** between tracker, Hydrogen and the beatmaker | n/a | Live MIDI between programs through named Exec-N ports (`midi.*`, plus USB MIDI devices). Stems as WAV files: each program exports to one shared Stems folder, others see new files at once (a Cabinet trigger) and can import them | M3 and M5, message ports (done) |
+| M7 | **Disc mode, the Neo CD player** (a mode of Gramophone, not a new program) | libcdio GPL-3.0-or-later, GStreamer LGPL (to check) | Audio CD, files, internet radio and podcasts with the look of the 3DO and CDTV/CD32 players: spinning disc, cover art found by itself, Concert mode, rip to library; see below | Audio server, USB mass storage, Neo Kit |
 
 **Since 28 November 2026** the beatmaker (M4) and the tracker (M5) are not separate programs: they live in Gramophone's **Production** mode, by the rule *grow a program before adding one* ([MORE-IN-EACH.md](MORE-IN-EACH.md), E4).
+
+## M7: Disc mode, the Neo CD player (added 29 November 2026)
+
+**Decision of the project owner, 29 November 2026:** a CD player with the look of the 3DO and the Amiga CDTV and CD32 players, and the functions those machines never had. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Disc** mode, beside Library and Production. Put a CD in and Gramophone opens on it. **[lite]**: it needs an ordinary USB or SATA optical drive, or no drive at all (disc images and files play the same way); nothing needs Neo hardware.
+
+**Why.** The 3DO, CDTV and CD32 players were a pleasure to look at, full-screen and made for the sofa, but they could only play the disc in the drive. The CD players on the Amiga desktop systems went the other way: a small utility window with play, stop and a track number, no cover, often no track names. Disc mode keeps the looks and adds everything a music player can do today.
+
+### Look
+
+- **A spinning disc** in the middle: the cover art printed on it, it speeds up at play, slows down and stops at pause, the light reflection turns with it; it can be dragged to scrub through the track. Reduced motion (accessibility) shows a still disc.
+- **Cover art and track names found by themselves:** from the disc's MusicBrainz Disc ID (TOC) with the Cover Art Archive for the picture; GnuDB as a fallback (freedb itself closed in 2020); CD-Text from the disc first when it has one. Found once, kept offline in the library; with no network the disc still plays with *Track 1, 2, 3*.
+- **Concert mode:** full screen, made for the TV and the sofa: big cover, title, time, a projectM visualisation behind it or the light-show style of the old consoles; controls by keyboard, remote (the Linux CEC and IR keys) or game controller (A play/pause, shoulders previous/next track, as on the CD32 pad), shared with Arcade's controller setup. A screen saver never starts while Concert mode plays.
+- **Lyrics overlay, optional and off by default:** synced lyrics line by line from a local `.lrc` file next to the album or from the open LRCLIB service; shown only, never shipped with NBPOS.
+- Four skins to start with: *Platinum* (the default, with Dijana tapping her foot on the Bar), *CDTV* (black and silver), *CD32* (the blue and the pad buttons), *3DO* (deep space and light trails); original drawings in the spirit of those players, not copies.
+
+### What it plays
+
+- **Audio CD** (CD-DA) with CD-Text, **CD+G** karaoke graphics, **Video CD** handed to Cinema; mixed-mode CDs (a game with music tracks) show the music tracks and offer the data part to Arcade.
+- **Files:** FLAC, MP3, Ogg Vorbis, Opus, AAC, WAV, AIFF, ALAC, and module music through HippoPlayer (M1); disc images (`.cue`/`.bin`, `.iso`, `.chd`) mounted by right-click, as in [MORPHOS.md](MORPHOS.md), play like a real disc.
+- **Gapless playback** (no gap between live album tracks) and **ReplayGain** (all songs equally loud), through GStreamer.
+- **Internet radio:** stations from the open radio-browser.info directory, saved as favourites, recorded to a file only where the station allows it.
+- **Podcasts:** subscribe by feed address, episodes download in the offline queue shared with the News widget, the player remembers where you stopped. No account, no recommendations, no push.
+
+### Physical CD
+
+- **Auto-mount:** the disc shows on the desk as an icon with the album's name (*Audio CD: album name*) and in Cabinet; Neo DOS sees it as `CD0:`, with tracks as files (`CD0:Track01.wav`).
+- **Eject** on screen, on the keyboard's eject key, by dragging the icon to the Bin (as on the classic Mac, where it never deletes anything) and `EJECT` in Neo DOS.
+- **Rip to library:** one button, secure reading with libcdio-paranoia, a check against AccurateRip, FLAC (or Opus for the phone) with tags and the cover from MusicBrainz; the result is shown in plain words (*13 tracks, all accurate*).
+
+### Inspired by
+
+- Inspired by: 3DO CD Player (The 3DO Company, 1993; detail to be checked), Amiga CDTV Player (Commodore, 1991), Amiga CD32 audio CD player (Commodore, 1993).
+- Inspired by: Virtual Light Machine on the Atari Jaguar CD (Jeff Minter, 1995) for the light show in Concert mode; Exact Audio Copy (Windows, 1998) and AccurateRip (2002) for secure ripping; CD-Text (Sony and Philips, 1996); the Eject by dragging to the Trash (classic Mac OS, 1984).
+
+### Libraries and licences (to re-check)
+
+libcdio and libcdio-paranoia (GPL-3.0-or-later and GPL), GStreamer (LGPL-2.1), projectM (LGPL-2.1), MusicBrainz data (core data CC0) and the Cover Art Archive (each image under its own terms), GnuDB, LRCLIB (lyrics are shown, never stored in the system), radio-browser.info.
+
+### Coding steps 310 to 315 (about 6 person-months)
+
+| Step | What |
+| --- | --- |
+| 310 | Audio CD: optical drive driver (ATAPI over SATA and USB mass storage), auto-mount, the disc icon, `CD0:`, Eject (screen, key, Bin, `EJECT`) |
+| 311 | Disc ID, CD-Text, MusicBrainz, Cover Art Archive and GnuDB lookup, kept offline |
+| 312 | Disc mode look: the spinning disc, the track list, the four skins, controller and remote keys |
+| 313 | Concert mode: full screen, projectM and the light show, lyrics overlay (optional) |
+| 314 | Gapless and ReplayGain, every file format, disc images, CD+G, Video CD to Cinema |
+| 315 | Rip to library (paranoia, AccurateRip, FLAC/Opus, tags), internet radio, podcasts |
+
+Needs first: the audio driver and audio server (step 1 of the order below), the USB mass-storage driver, Neo Kit; the network for the lookups (it plays without one).
+
+**Demo and video (planned):** an HTML demo page *Neo CD player* (SR `neo-cd-plejer.html`, EN `neo-cd-player.html`) with the spinning disc, Concert mode and the four skins, and a short video, made at the next render milestone, not now.
 
 ## Order
 
@@ -23,11 +76,13 @@ Decisions of the project owner, with what each one needs first. Licences are as 
 2. M1 HippoPlayer in Gramophone, the first audible result.
 3. Network, Linux box, then M2 qBittorrent.
 4. M3 Hydrogen, M5 tracker, M6 exchange, then M4 the beatmaker.
+5. M7 Disc mode (steps 310 to 315); its file and radio parts can start right after step 2.
 
 ## Open questions
 
 - Which Neo audio API do the Linux box programs see (PipeWire-compatible, as the specification says)?
 - Build HippoPlayer's core natively on Neo, or keep it in the Linux box for good?
+- Concert mode on the TV: HDMI-CEC remote keys through the graphics driver or a USB CEC adapter?
 - Which model, and how large, for M4 on an ordinary processor (from a Raspberry Pi 5 to a Ryzen 5 3600)?
 
 ## Concept hardware (separate)

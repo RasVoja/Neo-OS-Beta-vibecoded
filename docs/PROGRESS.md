@@ -1812,6 +1812,18 @@ where the boot stopped, so:
    (SNK, 1990), GEOS (Berkeley Softworks, 1986), ZX Spectrum 128
    (Sinclair Research, 1985/1986), ZX Spectrum Next (2017 to 2020). About
    5 person-months. See [THEMES.md](THEMES.md).
+26. Disc mode, the Neo CD player (planned 29 November 2026), steps 310
+   to 315, a mode of Gramophone, no new programs: 310 optical drive
+   (ATAPI over SATA and USB), auto-mount, the disc icon, `CD0:` and
+   Eject; 311 Disc ID, CD-Text, MusicBrainz, Cover Art Archive and
+   GnuDB lookup kept offline; 312 the spinning disc, track list, skins
+   *Platinum*, *CDTV*, *CD32*, *3DO*, controller and remote keys; 313
+   Concert mode with projectM and the light show, optional lyrics; 314
+   gapless, ReplayGain, every file format, disc images, CD+G; 315 rip
+   to library (paranoia, AccurateRip), internet radio, podcasts.
+   Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
+   CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
+   [MUSIC.md](MUSIC.md), M7.
 
 ## Reset keys and console print lock
 

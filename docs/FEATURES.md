@@ -225,6 +225,14 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995), io_uring (Linux, 2019).
 - Coding steps 298 to 303, about 14 person-months.
 
+**Disc mode, the Neo CD player** (added 29 November 2026; details in [MUSIC.md](MUSIC.md), M7)
+- **A mode of Gramophone, not a new program [lite]:** put a CD in and Gramophone opens on a **spinning disc** with the cover printed on it; cover art and track names found by themselves (MusicBrainz Disc ID, Cover Art Archive, GnuDB, CD-Text first), then kept offline.
+- **Concert mode [lite]:** full screen for the TV and the sofa, projectM or a light show behind the cover, keyboard, remote or game controller (as on the CD32 pad); an optional **lyrics overlay** (local `.lrc` or LRCLIB), off by default; skins *Platinum*, *CDTV*, *CD32*, *3DO*.
+- **Plays what those consoles never could [lite]:** FLAC, MP3, Ogg, Opus, AAC, WAV, ALAC and modules, disc images, CD+G, **gapless** and ReplayGain, **internet radio** (radio-browser.info) and **podcasts** in the offline queue of the News widget.
+- **Physical CD [lite]:** auto-mount with the album's name on the icon, `CD0:` in Neo DOS, **Eject** on screen, by key, by dragging to the Bin or `EJECT`; **Rip to library** with paranoia reading and an AccurateRip check.
+- Inspired by: 3DO CD Player (The 3DO Company, 1993; detail to be checked), Amiga CDTV Player (Commodore, 1991), Amiga CD32 audio CD player (Commodore, 1993), Virtual Light Machine (Atari Jaguar CD, Jeff Minter, 1995), Exact Audio Copy (1998) and AccurateRip (2002).
+- Coding steps 310 to 315, about 6 person-months. No new programs.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.

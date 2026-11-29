@@ -225,6 +225,14 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - Inspirisano sa: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995), io_uring (Linux, 2019).
 - Koraci kodiranja 298 do 303, oko 14 čovek-meseci.
 
+**Disk režim, Neo CD plejer** (dodato 29. novembra 2026; detalji u [MUSIC.sr.md](MUSIC.sr.md), M7)
+- **Režim Gramofona, ne nov program [lite]:** ubaciš CD i Gramofon se otvori na **disku koji se vrti** sa odštampanim omotom; omot i imena pesama nađu se sami (MusicBrainz Disc ID, Cover Art Archive, GnuDB, prvo CD-Text), pa se čuvaju offline.
+- **Koncertni režim [lite]:** ceo ekran za televizor i fotelju, projectM ili svetlosna predstava iza omota, tastatura, daljinski ili džojped (kao na CD32 padu); **tekst pesme** preko slike po izboru (lokalni `.lrc` ili LRCLIB), isključen po podrazumevanom; skinovi *Platinum*, *CDTV*, *CD32*, *3DO*.
+- **Svira ono što te konzole nikad nisu mogle [lite]:** FLAC, MP3, Ogg, Opus, AAC, WAV, ALAC i module, slike diska, CD+G, **bez pauza** (gapless) i ReplayGain, **internet radio** (radio-browser.info) i **podkaste** u offline redu vidžeta Vesti.
+- **Fizički CD [lite]:** samo se montira sa imenom albuma na ikoni, `CD0:` u Neo DOS-u, **Izbaci** na ekranu, tasterom, prevlačenjem u Kantu ili `EJECT`; **Snimi u biblioteku** sa paranoia čitanjem i proverom preko AccurateRip-a.
+- Inspirisano: 3DO CD Player (The 3DO Company, 1993; detalj proveriti), Amiga CDTV Player (Commodore, 1991), audio CD plejer na Amigi CD32 (Commodore, 1993), Virtual Light Machine (Atari Jaguar CD, Jeff Minter, 1995), Exact Audio Copy (1998) i AccurateRip (2002).
+- Koraci kodiranja 310 do 315, oko 6 čovek-meseci. Bez novih programa.
+
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
 - **`p9fs`:** interni mrežni prenos fajlova govori 9P2000 (9P2000.L za Linux kutiju): deljeni folderi između NBPOS računara, Linux kutije i virtuelnih mašina, a Zadruga radi kao komanda `cpu` iz Plana 9.

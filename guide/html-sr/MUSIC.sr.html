@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Muzika i svakodnevni programi: HippoPlayer, qBittorrent,
-Hydrogen, trekeri</title>
+Hydrogen, trekeri, Neo CD plejer</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -28,17 +28,18 @@ Hydrogen, trekeri</title>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
 <h1
-id="muzika-i-svakodnevni-programi-hippoplayer-qbittorrent-hydrogen-trekeri">Muzika
-i svakodnevni programi: HippoPlayer, qBittorrent, Hydrogen, trekeri</h1>
+id="muzika-i-svakodnevni-programi-hippoplayer-qbittorrent-hydrogen-trekeri-neo-cd-plejer">Muzika
+i svakodnevni programi: HippoPlayer, qBittorrent, Hydrogen, trekeri, Neo
+CD plejer</h1>
 <p><a href="../html-en/MUSIC.html">English</a> · <strong>Srpski</strong> · Plan, 27.
-novembar 2026.</p>
+novembar 2026, dopunjeno 29. novembra 2026.</p>
 <p>Odluke vlasnika projekta, uz ono što svaka traži da bi mogla da
 počne. Licence su kako su nađene 27. novembra 2026. i pre ubacivanja
 bilo kog koda moraju ponovo da se pročitaju u fajlovima samog projekta.
 NBPOS je GPLv3 ili novija; program pod drugom licencom ide kao
 <strong>poseban program</strong> (pravilo je u <a
 href="AMIGA.sr.html">AMIGA.sr.md</a>).</p>
-<p><strong>Obim: svih šest stavki je [lite].</strong> Nijedna ne traži
+<p><strong>Obim: svih sedam stavki je [lite].</strong> Nijedna ne traži
 Neo hardver; rade na običnim x86_64 i ARM računarima, prvo preko
 Flatpaka u Linux boxu, kasnije izvorno gde se isplati. qBittorrent je i
 način na koji Gramofon i treker preuzimaju velike slobodne muzičke
@@ -113,18 +114,178 @@ svaki program izvozi u jedan zajednički folder Stemovi, ostali odmah
 vide novi fajl (okidač u Ormaru) i mogu da ga uvezu</td>
 <td>M3 i M5, portovi za poruke (gotovo)</td>
 </tr>
+<tr class="odd">
+<td>M7</td>
+<td><strong>Disk režim, Neo CD plejer</strong> (režim Gramofona, ne nov
+program)</td>
+<td>libcdio GPL-3.0 ili novija, GStreamer LGPL (proveriti)</td>
+<td>Audio CD, fajlovi, internet radio i podkasti sa izgledom plejera na
+3DO-u i CDTV/CD32: disk koji se vrti, omot koji se sam nađe, Koncertni
+režim, snimanje u biblioteku; vidi ispod</td>
+<td>Zvučni server, USB mass storage, Neo Kit</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Od 28. novembra 2026</strong> bitmejker (M4) i treker (M5)
 nisu zasebni programi: nalaze se u režimu <strong>Produkcija</strong> u
 Gramofonu, po pravilu <em>prvo proširi program, pa dodaj novi</em> (<a
 href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>, E4).</p>
+<h2 id="m7-disk-režim-neo-cd-plejer-dodato-29-novembra-2026">M7: Disk
+režim, Neo CD plejer (dodato 29. novembra 2026)</h2>
+<p><strong>Odluka vlasnika projekta, 29. novembar 2026:</strong> CD
+plejer koji izgleda kao plejeri na 3DO-u i na Amigi CDTV i CD32, a ume
+sve ono što te mašine nikad nisu umele. Po pravilu <em>prvo proširi
+program, pa dodaj novi</em> to <strong>nije nov program</strong>: to je
+režim <strong>Disk</strong> u Gramofonu, pored Biblioteke i Produkcije.
+Ubaciš CD i Gramofon se otvori na njemu. <strong>[lite]</strong>: treba
+mu običan USB ili SATA optički uređaj, ili nikakav (slike diska i
+fajlovi sviraju isto); ništa ne traži Neo hardver.</p>
+<p><strong>Zašto.</strong> Plejeri na 3DO-u, CDTV-u i CD32 su bili lepi
+za gledanje, preko celog ekrana i za fotelju, ali su umeli samo da
+sviraju disk iz uređaja. CD plejeri na Amiga desktop sistemima su otišli
+na drugu stranu: mali pomoćni prozor sa play, stop i brojem pesme, bez
+omota, često i bez imena pesama. Disk režim čuva izgled i dodaje sve što
+muzički plejer danas ume.</p>
+<h3 id="izgled">Izgled</h3>
+<ul>
+<li><strong>Disk koji se vrti</strong> u sredini: na njemu je odštampan
+omot, ubrza na play, uspori i stane na pauzi, odsjaj svetla se okreće sa
+njim; može da se povuče rukom da se premota pesma. Smanjeno kretanje
+(pristupačnost) pokazuje disk koji miruje.</li>
+<li><strong>Omot i imena pesama nalaze se sami:</strong> preko
+MusicBrainz Disc ID-a diska (TOC) i Cover Art Archive-a za sliku; GnuDB
+kao rezerva (sam freedb je ugašen 2020); prvo CD-Text sa diska kad ga
+ima. Nađeno jednom, čuva se offline u biblioteci; bez mreže disk i dalje
+svira sa <em>Pesma 1, 2, 3</em>.</li>
+<li><strong>Koncertni režim:</strong> ceo ekran, za televizor i fotelju:
+veliki omot, naslov, vreme, iza toga projectM vizualizacija ili
+svetlosna predstava u stilu starih konzola; upravljanje tastaturom,
+daljinskim (Linux CEC i IR tasteri) ili džojpedom (A play/pauza, ramena
+prethodna/sledeća pesma, kao na CD32 padu), sa istim podešavanjem
+kontrolera kao u Arkadi. Čuvar ekrana se nikad ne pali dok svira
+Koncertni režim.</li>
+<li><strong>Tekst pesme preko slike, po izboru i isključen po
+podrazumevanom:</strong> sinhronizovani stihovi red po red iz lokalnog
+<code>.lrc</code> fajla pored albuma ili sa otvorenog servisa LRCLIB;
+samo se prikazuju, nikad ne idu uz NBPOS.</li>
+<li>Četiri skina za početak: <em>Platinum</em> (podrazumevani, sa
+Dijanom koja tapka nogom na Traci), <em>CDTV</em> (crno i srebrno),
+<em>CD32</em> (plava i dugmad sa pada), <em>3DO</em> (duboki svemir i
+svetlosni tragovi); originalni crteži u duhu tih plejera, ne
+kopije.</li>
+</ul>
+<h3 id="šta-svira">Šta svira</h3>
+<ul>
+<li><strong>Audio CD</strong> (CD-DA) sa CD-Textom,
+<strong>CD+G</strong> karaoke grafiku, <strong>Video CD</strong> predaje
+Bioskopu; mešoviti CD-ovi (igra sa muzičkim numerama) pokazuju muzičke
+numere, a deo sa podacima nude Arkadi.</li>
+<li><strong>Fajlove:</strong> FLAC, MP3, Ogg Vorbis, Opus, AAC, WAV,
+AIFF, ALAC, i muziku u modulima preko HippoPlayer-a (M1); slike diska
+(<code>.cue</code>/<code>.bin</code>, <code>.iso</code>,
+<code>.chd</code>) montirane desnim klikom, kao u <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>, sviraju kao pravi disk.</li>
+<li><strong>Sviranje bez pauza</strong> (gapless, bez rupe između pesama
+na živom albumu) i <strong>ReplayGain</strong> (sve pesme jednako
+glasne), preko GStreamer-a.</li>
+<li><strong>Internet radio:</strong> stanice iz otvorenog imenika
+radio-browser.info, čuvaju se kao omiljene, snimaju u fajl samo gde
+stanica to dozvoljava.</li>
+<li><strong>Podkasti:</strong> pretplata adresom feeda, epizode se
+preuzimaju u offline red zajednički sa vidžetom Vesti, plejer pamti gde
+si stao. Bez naloga, bez preporuka, bez push poruka.</li>
+</ul>
+<h3 id="fizički-cd">Fizički CD</h3>
+<ul>
+<li><strong>Samo se montira:</strong> disk se pojavi na stolu kao ikona
+sa imenom albuma (<em>Audio CD: ime albuma</em>) i u Ormaru; Neo DOS ga
+vidi kao <code>CD0:</code>, sa pesmama kao fajlovima
+(<code>CD0:Track01.wav</code>).</li>
+<li><strong>Izbaci</strong> na ekranu, tasterom za izbacivanje na
+tastaturi, prevlačenjem ikone u Kantu (kao na klasičnom Macu, gde to
+nikad ništa ne briše) i <code>EJECT</code> u Neo DOS-u.</li>
+<li><strong>Snimi u biblioteku:</strong> jedno dugme, sigurno čitanje sa
+libcdio-paranoia, provera preko AccurateRip-a, FLAC (ili Opus za
+telefon) sa oznakama i omotom sa MusicBrainz-a; rezultat se kaže običnim
+rečima (<em>13 pesama, sve tačne</em>).</li>
+</ul>
+<h3 id="inspirisano">Inspirisano</h3>
+<ul>
+<li>Inspirisano: 3DO CD Player (The 3DO Company, 1993; detalj
+proveriti), Amiga CDTV Player (Commodore, 1991), audio CD plejer na
+Amigi CD32 (Commodore, 1993).</li>
+<li>Inspirisano: Virtual Light Machine na Atari Jaguar CD-u (Jeff
+Minter, 1995) za svetlosnu predstavu u Koncertnom režimu; Exact Audio
+Copy (Windows, 1998) i AccurateRip (2002) za sigurno snimanje; CD-Text
+(Sony i Philips, 1996); izbacivanje prevlačenjem u Kantu (klasični Mac
+OS, 1984).</li>
+</ul>
+<h3 id="biblioteke-i-licence-proveriti-ponovo">Biblioteke i licence
+(proveriti ponovo)</h3>
+<p>libcdio i libcdio-paranoia (GPL-3.0 ili novija i GPL), GStreamer
+(LGPL-2.1), projectM (LGPL-2.1), MusicBrainz podaci (osnovni podaci CC0)
+i Cover Art Archive (svaka slika pod svojim uslovima), GnuDB, LRCLIB
+(stihovi se prikazuju, nikad se ne čuvaju u sistemu),
+radio-browser.info.</p>
+<h3 id="koraci-kodiranja-310-do-315-oko-6-čovek-meseci">Koraci kodiranja
+310 do 315 (oko 6 čovek-meseci)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>310</td>
+<td>Audio CD: drajver optičkog uređaja (ATAPI preko SATA i USB mass
+storage), samo montiranje, ikona diska, <code>CD0:</code>, Izbaci
+(ekran, taster, Kanta, <code>EJECT</code>)</td>
+</tr>
+<tr class="even">
+<td>311</td>
+<td>Disc ID, CD-Text, traženje na MusicBrainz-u, Cover Art Archive-u i
+GnuDB-u, čuva se offline</td>
+</tr>
+<tr class="odd">
+<td>312</td>
+<td>Izgled Disk režima: disk koji se vrti, spisak pesama, četiri skina,
+tasteri džojpeda i daljinskog</td>
+</tr>
+<tr class="even">
+<td>313</td>
+<td>Koncertni režim: ceo ekran, projectM i svetlosna predstava, tekst
+pesme (po izboru)</td>
+</tr>
+<tr class="odd">
+<td>314</td>
+<td>Gapless i ReplayGain, svi formati fajlova, slike diska, CD+G, Video
+CD u Bioskop</td>
+</tr>
+<tr class="even">
+<td>315</td>
+<td>Snimi u biblioteku (paranoia, AccurateRip, FLAC/Opus, oznake),
+internet radio, podkasti</td>
+</tr>
+</tbody>
+</table>
+<p>Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod),
+USB mass-storage drajver, Neo Kit; mreža za traženje podataka (svira i
+bez nje).</p>
+<p><strong>Demo i video (planirano):</strong> HTML demo stranica <em>Neo
+CD plejer</em> (SR <code>neo-cd-plejer.html</code>, EN
+<code>neo-cd-player.html</code>) sa diskom koji se vrti, Koncertnim
+režimom i četiri skina, i kratak video, prave se na sledećoj prekretnici
+za renderovanje, ne sada.</p>
 <h2 id="redosled">Redosled</h2>
 <ol type="1">
 <li>Zvučni drajver i zvučni server (sve ispod traži zvuk).</li>
 <li>M1 HippoPlayer u Gramofonu, prvi čujan rezultat.</li>
 <li>Mreža, Linux box, zatim M2 qBittorrent.</li>
 <li>M3 Hydrogen, M5 treker, M6 razmena, pa M4 beatmaker.</li>
+<li>M7 Disk režim (koraci 310 do 315); deo za fajlove i radio može da
+počne odmah posle koraka 2.</li>
 </ol>
 <h2 id="otvorena-pitanja">Otvorena pitanja</h2>
 <ul>
@@ -132,6 +293,8 @@ href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>, E4).</p>
 PipeWire-om, kako piše u specifikaciji)?</li>
 <li>Graditi jezgro HippoPlayer-a nativno na Neo-u ili ga trajno držati u
 Linux boxu?</li>
+<li>Koncertni režim na televizoru: tasteri daljinskog preko HDMI-CEC
+kroz grafički drajver ili USB CEC adapter?</li>
 <li>Koji model i koliko velik za M4 na običnom procesoru (od Raspberry
 Pi 5 do Ryzen 5 3600)?</li>
 </ul>
