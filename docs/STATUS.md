@@ -8,6 +8,8 @@ This page tracks what is done and what is planned, area by area. It also sets th
 
 ## Tags
 
+**ARM / aarch64: UNTESTED, UNFIXED.** The project has no Raspberry Pi 5 or other ARM machine, so aarch64 runs only in QEMU; an intermittent boot failure is known and not fixed. ARM testers, please report as an Issue: [fortress/src/arch/aarch64/README.md](../fortress/src/arch/aarch64/README.md).
+
 Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** works and is tested in CI · **[next]** being built now · **[lite]** planned for Neo Boing Platinum OS Lite on generic x86_64 and ARM, can enter the plan now · **[concept]** needs Neo hardware that does not exist (concept hardware). Anything that does not need Neo hardware is [lite].
 
 ## Milestones

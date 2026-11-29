@@ -8,6 +8,8 @@ Ova strana prati šta je urađeno, a šta planirano, oblast po oblast. Takođe o
 
 ## Oznake
 
+**ARM / aarch64: NETESTIRANO, NEISPRAVLJENO.** Projekat nema Raspberry Pi 5 niti drugu ARM mašinu, pa aarch64 radi samo u QEMU-u; poznat je povremeni pad pri pokretanju i nije ispravljen. ARM testeri, molim prijavite kao Issue: [fortress/src/arch/aarch64/README.sr.md](../fortress/src/arch/aarch64/README.sr.md).
+
 Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[gotovo]** radi i proverava se u CI-ju · **[u izradi]** gradi se sada · **[lite]** planirano za Neo Boing Platinum OS Lite na običnom x86_64 i ARM-u, može odmah u plan · **[koncept]** traži Neo hardver koji ne postoji (konceptni hardver). Sve što ne traži Neo hardver je [lite]. (U engleskoj verziji: [done], [next], [lite], [concept].)
 
 ## Prekretnice

@@ -1,5 +1,10 @@
 //! AArch64 support (QEMU `virt` first): entry, exception vectors, the PL011
 //! serial port, halting and leaving QEMU through semihosting.
+//!
+//! UNTESTED, UNFIXED on real ARM hardware: the project has no Raspberry Pi 5
+//! or other ARM machine, so this runs only in QEMU. A known intermittent boot
+//! failure ("unknown instruction" from EL1, then data aborts) is not fixed.
+//! ARM testers: see README.md here and please report as an Issue.
 
 use core::arch::{asm, global_asm};
 use core::sync::atomic::{AtomicUsize, Ordering};
