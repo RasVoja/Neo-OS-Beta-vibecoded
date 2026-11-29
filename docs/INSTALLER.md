@@ -17,7 +17,7 @@ A graphical installer, started from the live desk (*Install on this computer*) o
 4. **The plan:** one plain sentence per step (*Shrink "Data" from 900 GB to 700 GB. Make "Neo" 200 GB. Add a boot entry "Neo Boing Platinum OS"*), and the button **Do it**. Nothing is written before this.
 5. **Done:** progress with time left, then *Restart*. The installer keeps an **undo record**: the boot entry and the Neo partition can be removed later from the live stick, and Windows is untouched.
 
-**Rules, always:** never write to the Windows system partition or its EFI System Partition (a separate small Neo partition for the boot files when possible); show the plan before writing; ask for the disk's name before erasing anything; keep a log the user can read. On the reference PC (ASUS WRX80, NVMe, Windows 11 beside) this is the path to test first.
+**Rules, always:** never write to the Windows system partition or its EFI System Partition (a separate small Neo partition for the boot files when possible); show the plan before writing; ask for the disk's name before erasing anything; keep a log the user can read. On the reference PC (ASUS WRX80, NVMe, Windows 11 beside) this is the path to test first. The user never chooses a file system: NBPOS needs only one free partition, or shrinks the last one and goes at the end of the disk, and its own partition gets no drive letter in Windows ([FILESYSTEM.md](FILESYSTEM.md)).
 
 **Inspired by (platform, year):** Enhancer PartitionWizard (AmigaOS 4, 2010s) and the MorphOS installer (2002 on) for the simple guided style (details to be checked); HDToolBox (AmigaOS, 1990) for showing a disk as named partitions; GParted (2004) for the editor; the Ubuntu Ubiquity installer (2006) and macOS Boot Camp Assistant (2006) for *beside the other system* with a slider.
 
@@ -75,5 +75,36 @@ After step 278 ([ADVANCED.md](ADVANCED.md)):
 | 280 | Differential updates: block deltas of the system image, resume after a lost connection, a test that updates an old image to a new one in QEMU |
 
 About **4 person-months**: Renewal window and the upstream feed 2, differential updates 2.
+
+## Neo for Retro PC: older processors and graphics (added 29 November 2026)
+
+Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about 2012 on). **Neo for Retro PC** goes further back, with an honest line where it has to stop. Everything is **[lite]**.
+
+**Minimum:** an **x86_64** processor (SSE2 is part of every x86_64 chip), or an **ARMv8-A** (AArch64) board; graphics with **OpenGL 2.1**, or none (software drawing); 2 GB of memory for the desk, 4 GB for the Linux box.
+
+| Profile | Processors | What NBPOS does |
+|---|---|---|
+| **Early x86_64** | AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and Pentium D with EM64T (2004 on) | The baseline build (x86-64 level 1), effects off, the desk at 1024 x 768 or 1920 x 1080, Linux box programs one or two at a time |
+| **Core 2 class** | Intel Core 2 (2006 on, SSE4.1 from 2007), AMD Phenom | A build tuned for SSSE3 and SSE4.1 where the chip has them, effects light |
+| **Older ARM** | Raspberry Pi 3 and 4 (Cortex-A53, A72), Allwinner H5 and H6 boards, Rockchip RK3399 boards | The AArch64 build with the board's device tree, effects off on the Pi 3. **Untested:** the ARM build has a known, unfixed kernel panic and no ARM tester yet ([REAL-PC-TEST.md](REAL-PC-TEST.md)) |
+
+AutoTune ([ADVANCED.md](ADVANCED.md), X18) picks the right build at install by reading the processor (`cpuid` on x86, the ID registers on ARM); the user never has to choose.
+
+**Where it has to stop:** the **Cyrix 6x86MX and MII**, the **Pentium III** and the 32-bit **Pentium 4** are 32-bit processors without x86_64 (and without SSE2, except the Pentium 4). The NBPOS kernel is 64-bit only, so they **cannot run it**. For them there is an idea, not a promise: a separate small *Neo Retro i686* edition with Neo DOS and a simple desk, only if volunteers take it up. Until then such a PC can use Neo DOS through `SSH:` or Talk from another NBPOS computer.
+
+**Graphics on old cards:** Neo RTG's compatibility path, OpenGL 2.1 (and 1.2) for Intel GMA (X3100 class and later), ATI Radeon X1000 and NVIDIA GeForce 6 and 7 through Mesa, software drawing as the last fallback ([GRAPHICS.md](GRAPHICS.md)).
+
+**Inspired by (platform, year):** Amithlon (Haage & Partner, 2002), AmigaOS running on ordinary x86 PCs over a small Linux for the hardware; the AmigaOS habit of one system running on every Amiga from the A500 to the A4000 with accelerator cards (Commodore, 1985 to 1994).
+
+### Coding steps for Neo for Retro PC
+
+After step 336 ([GRAPHICS.md](GRAPHICS.md)):
+
+| Step | Work |
+| --- | --- |
+| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64") |
+| 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md) |
+
+About **4 person-months**: builds and detection 2, old graphics and boards 2. The *Neo Retro i686* edition is not in the estimate.
 
 See also [BUILD-ISO.md](BUILD-ISO.md), [SECURE-BOOT.md](SECURE-BOOT.md), [TEST-MACHINES.md](TEST-MACHINES.md), [FEATURES.md](FEATURES.md).
