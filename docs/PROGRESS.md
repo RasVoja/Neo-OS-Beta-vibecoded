@@ -1824,6 +1824,23 @@ where the boot stopped, so:
    Inspired by: 3DO CD Player (1993), Amiga CDTV Player (1991), Amiga
    CD32 (1993), Virtual Light Machine (Atari Jaguar CD, 1995). See
    [MUSIC.md](MUSIC.md), M7.
+27. Nine more looks: Windows, Linux and Atari TOS (planned 29 November
+   2026), steps 316 to 324, one theme file each, no new programs: 316
+   Grey Office (Windows NT 4.0 and 2000: grey bevels, blue title bars,
+   one-column menu, access letters); 317 Glass (Vista and 7 visual
+   elements: optional blur, rounded corners, live previews on the Bar);
+   318 Retro Window (3.1, 95, ME; lower priority); 319 Clear Grey (MATE:
+   Clearlooks controls, two panels, three menus); 320 Soft Dock (Zorin
+   OS and Ubuntu: dock, layout chooser); 321 Frost (Deepin: blurred
+   panels, full-screen launcher, two dock modes); 322 GEM Look (Atari
+   TOS and GEM); 323 MiNT Look (FreeMiNT, N.AES, AES 4.1 iconify); 324
+   Press Desk (Calamus DTP) with the theme picker, help, demo and video.
+   Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000 (2000),
+   Windows Vista (2007), Windows 7 (2009), Windows 3.1 (1992), Windows
+   95 (1995), GNOME 2 (2002), MATE (2011), Zorin OS (2009), Ubuntu Dock
+   (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
+   and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
+   (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
 
 ## Reset keys and console print lock
 

@@ -208,6 +208,18 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Spectrum Look [lite]:** crni ekran, 15 Spectrum boja, atributske ćelije 8 x 8, okvir ekrana kao ram, BRIGHT za naglasak, meni 128 sa duginim prugama, Next režim sa 256 boja i 80 kolona; sudar atributa kao skriveno uskršnje jaje `CLASH`. Inspirisano: ZX Spectrum 128 (Sinclair Research, 1985 u Španiji, 1986 u Britaniji), ZX Spectrum Next (SpecNext, Kickstarter 2017, isporuka 2020).
 - Koraci kodiranja 304 do 309, oko 5 čovek-meseci. Bez novih programa: svaki izgled je jedan fajl teme.
 
+**Još devet izgleda: Windows, Linux i Atari TOS** (dodato 29. novembra 2026; detalji i zasluge u [THEMES.sr.md](THEMES.sr.md) i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
+- **Siva kancelarija [lite]:** sive 3D ivice, plave naslovne trake, kompaktni prozori, klasičan meni u jednoj koloni, bez sjaja, za one koji dolaze sa NT-a i 2000-ke. Inspirisano: Windows NT 4.0 (Microsoft, 1996), Windows 2000 (Microsoft, 2000).
+- **Staklo [lite]:** izborne naslovne trake od mat stakla, zaobljeni uglovi, dubina, živi pregledi prozora na Traci; samo vizuelni elementi, ne ceo Aero sistem. Inspirisano: Windows Vista Aero (Microsoft, 2007), Windows 7 (Microsoft, 2009).
+- **Retro prozor [lite, niži prioritet]:** 16 VGA boja, ravno sivo, grupe programa, varijanta 95/ME. Inspirisano: Windows 3.1 (Microsoft, 1992), Windows 95 (Microsoft, 1995), Windows ME (Microsoft, 2000).
+- **Čisto sivo [lite]:** kompaktno sivo sa zelenkasto-sivim izborom, dva panela, tri menija, Linux programi se najbolje uklapaju. Inspirisano: GNOME 2 (2002), Clearlooks (2005), MATE Desktop (od 2011).
+- **Meki dok [lite]:** moderno i blago, zaobljeni uglovi, dok pri dnu, birač rasporeda Trake. Inspirisano: Zorin OS (Zorin Group, od 2009), Ubuntu sa Ubuntu Dock-om (Canonical, 2017).
+- **Inje [lite]:** animirano i stakleno, zamućeni paneli, pokretač preko celog ekrana, dva režima doka. Inspirisano: Deepin Desktop Environment (Deepin, izgled iz 2015; treba proveriti).
+- **GEM Look [lite]:** sivi ili zeleni sto, crno-beli GEM prozori, ravne ivice, meniji koji se spuste na dodir. Inspirisano: Atari TOS 1.x i 2.x sa GEM-om (Atari Corp. i Digital Research, 1985 do 1993).
+- **MiNT Look [lite]:** moderniji TOS sa 3D objektima, ikonama u boji i iconify-jem. Inspirisano: FreeMiNT sa N.AES i XaAES (od 1998; treba proveriti), AES 4.1 (Atari Falcon, 1992 do 1993).
+- **Štamparski sto [lite]:** čista bela strana na sivoj podlozi, lenjiri, precizni paneli alata za DTP rad. Inspirisano: Calamus (Ditek i DMC, Atari ST, 1987).
+- Windows izgledi imaju Neo imena, jer su Windows, Luna i Aero Microsoft-ova imena. Koraci kodiranja 316 do 324, oko 6 čovek-meseci. Bez novih programa: svaki izgled je jedan fajl teme.
+
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
@@ -269,7 +281,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Stilovi: Retro, Šok budućnosti i tema Kristal | Prvo Retro; Šok budućnosti i Kristal koliko radna površina dozvoli. Domaćin Kristala je Zmija ([RESIDENTS.sr.md](RESIDENTS.sr.md)) |
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
 | Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) | Lite, softverski mikser |
-| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
+| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum, Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok, Inje, GEM, MiNT, Štamparski sto | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
 | Pro alati: Hronos, Obnova, Brava, Čuvar, Traži, Riznica | Lite (odeljak 3 gore) |
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |

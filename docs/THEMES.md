@@ -1,4 +1,4 @@
-# Themes: one theme file, many looks: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Gold Cabinet, GEOS and Spectrum
+# Themes: one theme file, many looks: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Gold Cabinet, GEOS, Spectrum, and Windows, Linux and Atari looks
 
 **English** · [Srpski](THEMES.sr.md) · Plan, 29 November 2026.
 
@@ -20,6 +20,15 @@ Every look of NBPOS is **one theme file** (JSON) that sets colours, fonts, gadge
 | **Gold Cabinet** (new) | Black and gold arcade cabinet, pixel-perfect icons, bigger elements for a gamepad | Neo Geo MVS and AES (SNK, 1990) | This page |
 | **GEOS Look** (new, "retro lite") | Small windows, black and white or four colours, fill patterns, the lightest look | GEOS (Berkeley Softworks, Commodore 64, 1986) | This page |
 | **Spectrum Look** (new) | Black screen, 15 Spectrum colours, 8 x 8 attribute cells, the border as a frame, BRIGHT for emphasis, a Next mode | ZX Spectrum 128 (Sinclair Research, 1985/1986); ZX Spectrum Next (2017 to 2020) | This page |
+| **Grey Office** (new, after Windows NT 4.0 and 2000) | Grey 3D bevels, a compact window, a blue title bar, a classic one-column Start-style menu; no gloss | Windows NT 4.0 (Microsoft, 1996); Windows 2000 (Microsoft, 2000) | This page |
+| **Glass** (new, after Windows Vista and 7) | Frosted glass title bars (optional), rounded corners, depth and soft shadows, window previews on the Bar | Windows Vista Aero (Microsoft, 2007); Windows 7 (Microsoft, 2009) | This page |
+| **Retro Window** (new, lower priority) | Flat grey, 16 VGA colours, program groups; a 95/ME variant | Windows 3.1 (Microsoft, 1992); Windows 95 (Microsoft, 1995); Windows ME (Microsoft, 2000) | This page |
+| **Clear Grey** (new, after MATE) | Compact grey with a soft green-grey selection, a panel at the top and one at the bottom | GNOME 2 (2002) with Clearlooks (2005); MATE Desktop (from 2011) | This page |
+| **Soft Dock** (new, after Zorin OS and Ubuntu) | Modern and gentle: rounded corners, a dock at the bottom, a layout chooser | Zorin OS (Zorin Group, from 2009); Ubuntu with GNOME and Ubuntu Dock (Canonical, 2017) | This page |
+| **Frost** (new, after Deepin) | Blurred glass panels, a full-screen launcher, a dock with two modes, smooth animations | Deepin Desktop Environment (Deepin, DDE from about 2011, the 2015 look; to be checked) | This page |
+| **GEM Look** (new, Atari TOS) | Grey or green desk, black and white GEM windows, square edges, menus that drop when the pointer touches them | Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research, 1985 to 1993) | This page |
+| **MiNT Look** (new) | A more modern TOS: 3D objects, colour icons, slightly rounded, iconify | FreeMiNT with N.AES and XaAES (1998 on; to be checked); AES 4.1 (Atari Falcon, 1992 to 1993) | This page |
+| **Press Desk** (new, DTP) | A clean white page on a grey pasteboard, rulers, precise tool panels, no decoration | Calamus (Ditek and DMC, Atari ST, 1987) | This page |
 
 Sound themes (Neo basic, Crystal, Wood, Chip) are separate and can be mixed with any look ([FEATURES.md](FEATURES.md)).
 
@@ -159,11 +168,127 @@ An advanced Spectrum desk: black screen, the 15 Spectrum colours, 8 x 8 attribut
 
 The same rules as for the ICE Look: programs work the same, accessibility settings (scale, contrast, reduced motion and transparency, screen reader) win over any theme, every palette passes the contrast check in the theme file, and Linux box programs get matching GTK and Qt colours from the same file. All six can be mixed with any sound theme.
 
+## Nine more looks: Windows, Linux and Atari TOS (added 29 November 2026)
+
+**Why** (Vojin, 29 November 2026): "a theme for hard-core Windows users: WinNT/2000, Windows Vista or some Windows 7 elements; Win 3.x to ME are less pretty, but consider them. The default look is nice for Linux users, but think about MATE, Zorin and Deepin themes and GUI elements." Atari TOS and FreeMiNT looks and a Calamus-style DTP look come with them. Each look is **one theme file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), K7); programs do not change. All artwork, icons, fonts and sounds are drawn for Neo in the spirit of the original; no original artwork, fonts, sounds or logos are copied. Everything here is **[lite]**.
+
+**Names:** the Windows looks get Neo's own names (*Grey Office*, *Glass*, *Retro Window*), because Windows, Luna and Aero are Microsoft's names and would suggest Microsoft software; the same for *Clear Grey*, *Soft Dock*, *Frost* and *Press Desk*. The credits say where each comes from. **A correction:** Luna was the look of Windows XP (2001); Windows NT 4.0 and 2000 used the classic grey look, so *Grey Office* follows that, flat and without gloss.
+
+### Grey Office (after Windows NT 4.0 and 2000)
+
+For people who come from NT and 2000 and want a sober, fast, compact desk.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| N1 | **Grey 3D bevels** | Two-pixel raised and sunken edges, a silver-grey face, square corners, no gloss, no shadows | Windows NT 4.0 (Microsoft, 1996) |
+| N2 | **The blue title bar** | A navy title bar (NT 4.0) or a navy-to-light-blue gradient (2000); inactive windows grey; caption buttons minimise, maximise and close on the right | Windows NT 4.0 (1996) and Windows 2000 (2000), Microsoft |
+| N3 | **Compact windows** | Tight spacing, small 16-pixel icons in lists, a status bar at the bottom of Cabinet Pro, details view with columns by default | Windows 2000 Explorer (Microsoft, 2000) |
+| N4 | **A classic one-column menu** | The Neo menu as one column with a vertical banner on the left and cascading submenus; Neo key opens it, arrow keys move | Start menu of Windows NT 4.0 and 2000 (Microsoft, 1996 and 2000) |
+| N5 | **Keyboard everywhere** | Underlined access letters in every menu and button (Alt shows them), Tab order in every Neo Kit dialog; Caretaker opens with Ctrl+Shift+Esc in this theme | Windows NT and 2000 keyboard use, Task Manager (Microsoft, 1996) |
+
+### Glass (after Windows Vista and 7)
+
+Only the visual elements, not the whole Aero stack: no separate window manager, no Flip 3D.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| V1 | **Frosted glass, optional** | Title bars and the Bar blur and tint what is behind them; off by default on a Raspberry Pi 5 and with *Reduced transparency* (then a solid tint) | Windows Vista Aero Glass (Microsoft, 2007) |
+| V2 | **Rounded corners and depth** | Rounded top corners, a soft shadow around the active window, a stronger one when a window is moved | Windows Vista and 7 (Microsoft, 2007 and 2009) |
+| V3 | **Glowing caption buttons** | Minimise, maximise and close glow softly under the pointer; close turns red | Windows 7 (Microsoft, 2009) |
+| V4 | **Previews on the Bar** | Holding the pointer over a program on the Bar shows small live previews of its windows; one click goes there | Windows 7 taskbar thumbnails and Aero Peek (Microsoft, 2009) |
+
+### Retro Window (after Windows 3.1, 95 and ME; lower priority)
+
+For "retro Windows" fans. The 95 desk shape is already in the SymbOS Look, so this look shares its frames and adds the 3.1 side.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| H1 | **Sixteen colours** | The 16 VGA colours, flat grey faces, thin black frames, a teal desk | Windows 3.1 (Microsoft, 1992) |
+| H2 | **Program groups** | A Tiles view of program groups as small windows with icons, like a Program Manager; the Bar can be hidden | Program Manager (Windows 3.x, Microsoft, 1990 to 1992) |
+| H3 | **The 95 and ME variant** | The same theme with a Start button and the taskbar, shared with the SymbOS Look frames | Windows 95 (Microsoft, 1995), Windows ME (Microsoft, 2000) |
+
+### Clear Grey (after MATE and GNOME 2)
+
+Familiar to Linux desktop users: compact, calm, grey with a green-grey touch.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| E1 | **Clearlooks-style controls** | Light grey faces, soft gradients on buttons, a green-grey or blue-grey selection, compact spacing | Clearlooks (GTK theme, default in GNOME 2.12, 2005) |
+| E2 | **Two panels** | The Bar can be split: menus, places and the clock at the top, the window list and workspaces at the bottom | GNOME 2 (2002) and MATE (from 2011) panels |
+| E3 | **Three menus** | The Neo menu split into *Programs*, *Places* and *System*, as in the classic Linux desk | GNOME 2 Applications, Places, System menus (2002); MATE (2011) |
+| E4 | **Matching Linux programs** | The GTK and Qt themes made from the theme file (K7) look almost the same, so Linux box programs fit in best here | MATE Desktop (from 2011) |
+
+### Soft Dock (after Zorin OS and Ubuntu)
+
+Modern, gentle, pleasant: what many new Linux users already know.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| U1 | **Soft and rounded** | Rounded corners (8 to 12 px), soft pastel accents, a light and a dark variant with one switch | Zorin OS (Zorin Group, from 2009) |
+| U2 | **A dock at the bottom** | The Bar as a centred dock at the bottom, or on the left as in Ubuntu; running programs marked with dots | Ubuntu Dock (Canonical, 2017); Zorin OS taskbar |
+| U3 | **A layout chooser** | In Settings, one click picks the Bar's layout: classic bar, dock at the bottom, dock on the left, or two panels (E2); only the shape changes | Zorin Appearance layouts (Zorin OS, about 2017 on; to be checked) |
+| U4 | **Friendly first look** | Large clear icons, a calm wallpaper, generous spacing for touch | Zorin OS and Ubuntu (2009 and 2017 on) |
+
+### Frost (after Deepin)
+
+An animated, glassy, modern desk.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| D1 | **Blurred glass panels** | The Bar, menus and side panels blur what is behind them, with a light or dark tint | Deepin Desktop Environment (Deepin, 2015 look; to be checked) |
+| D2 | **Full-screen launcher** | The Neo menu can open full screen as a grid of programs by group, with search at the top | Deepin launcher (DDE, 2015 on) |
+| D3 | **A dock with two modes** | *Fashion*: a centred dock with large icons; *Efficient*: a full-width bar; switched from the Bar's menu | Deepin dock fashion and efficient modes (DDE, 2015 on; to be checked) |
+| D4 | **A side control panel** | Quick settings slide in from the right edge; the full Settings stay one click away | Deepin Control Center (DDE, 2015 on) |
+| D5 | **Smooth animations** | Windows and panels open and close with short animations; all off with *Reduced motion* and in the light path (O5) | Deepin (DDE) |
+
+### GEM Look (after Atari TOS)
+
+The Atari ST desk: simple, black and white, square.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| A1 | **Grey or green desk** | A grey patterned desk (as on the monochrome high resolution) or a green desk (as in colour), drive and trash icons on it | Atari TOS 1.0 desktop (Atari Corp., 1985) |
+| A2 | **Black and white GEM windows** | 1-pixel black frames, a patterned title bar, the closer top left, the fuller top right, the sizer bottom right, scroll arrows and sliders | GEM AES windows (Digital Research, 1985) on TOS |
+| A3 | **Menus that drop by themselves** | A menu opens when the pointer touches its title, no click needed (an option, off by default) | GEM drop-down menus (Digital Research, 1985) |
+| A4 | **Neo GEM font** | An 8 x 16 bitmap system font drawn for Neo in the spirit of the TOS font, with Serbian Latin and Cyrillic | Atari TOS system font (1985) |
+| A5 | **TOS 2 touches** | The newer desk options: icons placed freely on the desk, a darker grey 3D look for buttons | TOS 2.06 (Atari Corp., 1991) |
+
+### MiNT Look (after FreeMiNT and N.AES)
+
+A slightly more modern TOS, for those who know the multitasking Atari desk.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| F1 | **3D objects and colour icons** | Raised 3D buttons and colour icons, as AES 4 brought them; slightly rounded corners (2 to 3 px) | AES 4.1 (Atari, TOS 4 on the Falcon, 1992 to 1993) |
+| F2 | **Iconify** | An extra title-bar gadget shrinks a window to a small icon on the desk; a click brings it back | AES 4.1 iconify (1993); MultiTOS (Atari, 1993) |
+| F3 | **Window themes of the modern AES** | Calm grey frames, a choice of title-bar styles, a window list from the menu bar | N.AES (Woller Systeme, mid 1990s; to be checked); XaAES (open source, to be checked); FreeMiNT (from MiNT by Eric Smith, 1990; FreeMiNT 1998 on, to be checked) |
+
+### Press Desk (after Calamus, for DTP)
+
+For people who lay out pages: a clean, minimal, precise workspace.
+
+| # | Part of the theme | What it does | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| P1 | **White page on grey pasteboard** | Documents are white pages on a light grey pasteboard; no wallpaper, no colourful frames | Calamus (Ditek and DMC, Atari ST, 1987) |
+| P2 | **Precise tool panels** | Tool panels docked at the sides with number fields in mm, pt and cicero, small exact icons | Calamus and Calamus SL (Atari ST, 1987 and 1990s; to be checked) |
+| P3 | **Rulers and guides** | Rulers, guides and a baseline grid in Pero's page view and in PhotoCraft, drawn in thin, calm lines | Calamus (1987); Atari ST as a DTP machine (late 1980s) |
+| P4 | **Colour stays true** | The theme itself is neutral grey and white, so it never tints what you see in a picture or on a page | DTP practice (1980s on) |
+
+### Ideas for the default look (proposed, not decided)
+
+The default **Neo Silver** stays as it is; Linux users like it. From these looks, three elements could also be offered in Neo Silver, each as an option in Settings: the **layout chooser** (U3), the **two panels** (E2) and the **dock modes** (D3). Vojin decides.
+
+### What these nine looks do not change
+
+The same rules as for the other themes: programs work the same, accessibility settings (scale, contrast, reduced motion and transparency, screen reader) win over any theme, every palette passes the contrast check in the theme file, and Linux box programs get matching GTK and Qt colours from the same file.
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.
 
 **Planned for the six more looks:** the same demo gains six tabs (Ambient, Workbench with AROS, AmigaOS 4, Gold Cabinet with gamepad keys, GEOS, Spectrum with the 128 menu, BRIGHT and the `CLASH` egg), and a video shows them one after another; both are made with step 309, at a milestone.
+
+**Planned for the nine more looks:** nine more tabs in the same demo (Grey Office, Glass, Retro Window, Clear Grey, Soft Dock with the layout chooser, Frost, GEM Look with drop-on-touch menus, MiNT Look, Press Desk) and a video; both made with step 324, at a milestone.
 
 Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): the demo page is drawn in the ICE Look, and has a switch between ICE 4, ICE 8 and ICE High Colour. Made when step 267 is coded.
 
@@ -179,9 +304,20 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 307 | GEOS Look: 1-bit and 4-colour palettes, fill patterns, the page view in Cabinet Pro, small font, the light drawing path (no compositor effects) with a memory test on a Raspberry Pi 5 with 2 GB |
 | 308 | Spectrum Look: an attribute-cell renderer in neo-gfx (ink, paper, BRIGHT, FLASH per 8 x 8 cell), the 15-colour palette, border and loading stripes, the 128 menu, the Neo Spectrum font, Next mode, the `CLASH` easter egg |
 | 309 | The theme picker in Settings with a live preview of every look, help pages, the demo (the six looks added to the themes demo) and the video at the next milestone |
+| 316 | Grey Office: grey 3D bevels, the NT 4.0 and 2000 title bars, compact spacing, the one-column Neo menu with a banner and cascades, access letters and Tab order in every Neo Kit dialog |
+| 317 | Glass: blur and tint behind title bars and the Bar in the compositor (off with *Reduced transparency* and by default on a Pi 5), rounded corners, shadows, glowing caption buttons, live window previews on the Bar |
+| 318 | Retro Window (lower priority): the 16 VGA colours, the program-group view in Tiles, the 95 and ME variant over the SymbOS Look frames |
+| 319 | Clear Grey: Clearlooks-style controls, the Bar split into two panels, the three menus, the GTK and Qt themes checked against MATE programs |
+| 320 | Soft Dock: rounded soft palette with light and dark, the dock at the bottom or on the left, the layout chooser in Settings (U3) |
+| 321 | Frost: blurred panels, the full-screen launcher, the two dock modes, the side control panel, animations with *Reduced motion* checks |
+| 322 | GEM Look: grey and green desks, GEM windows and gadgets, menus that drop on touch, the Neo GEM font, TOS 2 touches |
+| 323 | MiNT Look: 3D objects and colour icons, the iconify gadget, title-bar styles and the window list |
+| 324 | Press Desk: the pasteboard, docked tool panels with mm, pt and cicero, rulers and guides in Pero and PhotoCraft; then all nine looks in the theme picker, help pages, nine tabs in the themes demo and the video at the next milestone |
 
 About **2.5 person-months**: ICE Look 0.5 and SymbOS Look 0.5 on top of the theme file (the fonts are the largest part), and 1.5 for step 269.
 
 The six more looks, steps 304 to 309: about **5 person-months** (Ambient and AmigaOS 4 1.5, because of the compositor effects and icons; Workbench 0.5; Gold Cabinet 1, mostly gamepad navigation; GEOS 0.5; Spectrum 1; picker, help and demo 0.5). They need steps 222 to 224 (Neo Kit and the theme file). No new programs.
+
+The nine more looks, steps 316 to 324: about **6 person-months** (Grey Office 0.5; Glass 1, because of blur and live previews; Retro Window 0.5; Clear Grey 0.5; Soft Dock 0.75 with the layout chooser; Frost 1, because of blur and animations; GEM Look 0.5; MiNT Look 0.5; Press Desk with picker, help and demo 0.75). They need steps 222 to 224 (Neo Kit and the theme file) and the compositor effects of step 304. No new programs.
 
 See also [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [NEO-BASIC.md](NEO-BASIC.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).
