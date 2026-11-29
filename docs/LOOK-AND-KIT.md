@@ -64,4 +64,22 @@ Six new themes use the same theme file (K7), the same Neo Kit classes (K1) and t
 
 What Neo Kit gains for them: gradient and translucency drawing in the compositor (K12, K14), gamepad focus navigation (K15), a light path with no effects (K16) and an attribute-cell renderer (K17). **Steps 304 to 309**, about **5 person-months** ([THEMES.md](THEMES.md)).
 
+## Nine more looks: Windows, Linux and Atari TOS (added 29 November 2026)
+
+Nine more themes over the same theme file (K7), Neo Kit classes (K1) and Neo icons (K5); full details and credits in [THEMES.md](THEMES.md). Every one is **[lite]**. The Windows looks have Neo's own names, because Windows, Luna and Aero are Microsoft's names.
+
+| # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| K18 | **Grey Office** | Grey 3D bevels, blue title bars, compact windows, a one-column menu with cascades, access letters everywhere | Windows NT 4.0 (Microsoft, 1996); Windows 2000 (Microsoft, 2000) |
+| K19 | **Glass** | Optional frosted glass, rounded corners, depth, glowing caption buttons, live window previews on the Bar (visual elements only, not the Aero stack) | Windows Vista Aero (Microsoft, 2007); Windows 7 (Microsoft, 2009) |
+| K20 | **Retro Window** (lower priority) | 16 VGA colours, flat grey, program groups in Tiles, a 95/ME variant | Windows 3.1 (Microsoft, 1992); Windows 95 (1995); Windows ME (2000) |
+| K21 | **Clear Grey** | Clearlooks-style controls, two panels, *Programs*, *Places* and *System* menus | GNOME 2 (2002), Clearlooks (2005), MATE Desktop (from 2011) |
+| K22 | **Soft Dock** | Rounded soft palette, a dock at the bottom or left, a layout chooser for the Bar | Zorin OS (Zorin Group, from 2009); Ubuntu Dock (Canonical, 2017) |
+| K23 | **Frost** | Blurred glass panels, a full-screen launcher, two dock modes, a side control panel, smooth animations | Deepin Desktop Environment (Deepin, 2015 look; to be checked) |
+| K24 | **GEM Look** | Grey or green desk, black and white GEM windows and gadgets, menus that drop on touch, the Neo GEM font | Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research, 1985 to 1993) |
+| K25 | **MiNT Look** | 3D objects, colour icons, slightly rounded, iconify gadget | FreeMiNT, N.AES and XaAES (1998 on; to be checked); AES 4.1 (Atari Falcon, 1992 to 1993) |
+| K26 | **Press Desk** | White page on a grey pasteboard, docked precise tool panels with mm, pt and cicero, rulers and guides | Calamus (Ditek and DMC, Atari ST, 1987) |
+
+What Neo Kit gains for them: blur behind panels and live window previews in the compositor (K19, K23), a Bar that can be split, docked or moved (K21, K22, K23), access letters and Tab order in every dialog (K18), an iconify gadget (K25) and precise number fields with print units (K26). **Steps 316 to 324**, about **6 person-months** ([THEMES.md](THEMES.md)).
+
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).

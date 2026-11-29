@@ -159,6 +159,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Još šest izgleda:** MorphOS **Ambient**, klasičan Amiga **Workbench** (sa AROS varijantom), **AmigaOS 4** sa Reaction gedžetima, crno-zlatni **Zlatni ormarić** po Neo Geo-u, lak **GEOS** izgled za male računare, i napredan **Spectrum** izgled sa 15 boja, atributskim ćelijama, menijem 128 i Spectrum Next režimom. Svaki je jedan fajl teme, svaki sa zaslugama ([docs/THEMES.sr.md](docs/THEMES.sr.md), koraci 304 do 309).
 
+**Još devet izgleda za Windows, Linux i Atari korisnike:** **Siva kancelarija** po Windows NT 4.0 i 2000, **Staklo** sa elementima Viste i 7, **Retro prozor** nižeg prioriteta za ljubitelje 3.1 do ME, **Čisto sivo** po MATE-u, **Meki dok** po Zorin OS-u i Ubuntu-u, **Inje** po Deepin-u, Atari **GEM Look** i **MiNT Look**, i **Štamparski sto** za DTP po Calamus-u. Svaki je jedan fajl teme, svaki sa zaslugama ([docs/THEMES.sr.md](docs/THEMES.sr.md), koraci 316 do 324).
+
 **Tvoj deo računara, bolje čuvan:** sistem je potpisan sloj samo za čitanje, pa su zaista tvoji samo dokumenti i podešavanja. Svaki program sada čuva podešavanja u svom `ENV:` folderu sa deset verzija unazad, Čuvar ih prvo bekapuje, a ažuriranje ih nikad ne dira (po AmigaOS `ENV:`/`ENVARC:` i NixOS generacijama). Novo u planu je i: `>NIL:`, `PIPE:`, `TCP:` i `SPEAK` u Neo DOS-u, Obnova sa jednim dugmetom *Ažuriraj* po MorphOS Grunch-u, AutoTune za tvoj procesor, čuvari ekrana iz Skrivene škrinje, vidžet vesti sa redom za čitanje bez interneta, pravila ICE Look-a u tamnoj i kontrastnoj temi i borbena vožnja Potjera ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), koraci 274 do 285).
 
 ## Planovi i liste mogućnosti
