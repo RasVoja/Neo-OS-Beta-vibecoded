@@ -175,6 +175,17 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Caretaker Cleaning tab, "Neo Metlar"** (after WitchCleaner on MorphOS and BleachBit, 2008); **DreamCatcher tables** with links and no SQL (after MUIbase, Amiga, 1990s); **Lock a folder** by right-click, encrypted with fscrypt (after GiCryptoFileX on AROS One and Windows EFS, 2000).
 - Coding steps 251 to 257, about 16 person-months.
 
+**Neo BASIC grows; the ICE Look theme** (added 29 November 2026; details and credits in [NEO-BASIC.md](NEO-BASIC.md) and [THEMES.md](THEMES.md))
+- **From SuperBASIC (Sinclair QL, 1984) [lite]:** `DEFine PROCedure` and `FuNction` with `LOCal`, named `REPeat` loops with `EXIT` and `NEXT`, `FOR` over ranges, `SELect ON`, slicing with `TO`, keywords you may shorten shown in capitals, `WHEN ERRor`.
+- **From Toolkit II (QJump, 1986 on) [lite]:** `OPEN_NEW`, `FOPEN` and the file facts, direct access, wildcard `WCOPY`, `WDEL`, `WREN`, `PRINT_USING` and `FDEC$`, `EX`, `JOBS`, `RJOB`, `ED`, `ALTKEY`, `ERR_xx`, `EXTRAS`; matrices after the QL Math Package.
+- **From NextBASIC (ZX Spectrum Next, 2017 on) and BASIC 65 (MEGA65, 2020, from Commodore BASIC 7.0, 1985) [lite]:** `DEFPROC`, `DO`/`LOOP`, `TRAP`, `HELP` after an error, the split editor with 40/64/85 columns, `RENUM` that fixes references, `SPRITE` with `SPRITE EDIT` in PhotoCraft, `PLAY` through Gramophone, dot commands for Neo DOS, a **freeze key** in Neo BASIC and Arcade (after the MEGA65 Freezer and Multiface, 1986).
+- **ICE Look [lite]:** an optional theme after QL ICE (Eidersoft, 1985) and the QJump Pointer Environment: paper, ink, strip and border colours, ICE 4 and ICE 8 palettes, square windows with Move, Resize, Sleep and Esc gadgets, the Neo QL font. **SymbOS Look [lite]:** grey raised windows, Start button and taskbar, compact icons, after SymbOS (Prodatron, Amstrad CPC, 2006). From SymbOS also: **tiles as tasks of their own** that talk to the desk by messages, and windows described as data.
+- Coding steps 258 to 269, about 20 person-months. No new programs.
+
+**Ideas from OS-9** (added 29 November 2026; details in [ADVANCED.md](ADVANCED.md))
+- **[lite]:** every driver and library is a module checked by header, check sum and signature before it loads (after OS-9 module CRC, Microware, 1979), which the Installer's driver check also reads; one shared copy with link counts in a Caretaker *Modules* tab and Neo DOS `MDIR`; named shared data between tiles (after OS-9 data modules); tasks in groups System, Yours and Background, `PROCS`; priority aging so background jobs never starve.
+- Coding steps 270 to 273, about 6 person-months.
+
 **Plan 9 ideas** (added 28 November 2026, homage to Plan 9 from Bell Labs and to Ed Wood's film *Plan 9 from Outer Space*)
 - **"Everything is a file"** is the base of the Neo mount system: every resource a program uses has a name in its own namespace.
 - **`p9fs`:** the internal network file transport speaks 9P2000 (9P2000.L for the Linux box): shared folders between NBPOS computers, the Linux box and virtual machines, and the Co-op work like Plan 9's `cpu` command.
@@ -265,7 +276,7 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 
 ## Plan pages
 
-[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md)
+[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md)
 
 ## Concept hardware (separate, not needed)
 

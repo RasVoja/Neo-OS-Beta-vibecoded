@@ -1734,6 +1734,19 @@ where the boot stopped, so:
    Neo in Arcade, PhotoCraft pixel art mode and RAW import, Gramophone
    Production, Caretaker Cleaning tab, DreamCatcher tables, Lock a
    folder. See [MORE-IN-EACH.md](MORE-IN-EACH.md).
+19. Neo BASIC from SuperBASIC, Toolkit II, NextBASIC and BASIC 65,
+   the ICE Look and SymbOS Look themes (planned 29 November 2026),
+   steps 258 to 269: procedures and named loops, `WHEN ERRor`, files and channels,
+   formatting, programs as tasks, matrices, sprites and sound through
+   PhotoCraft and Gramophone, the editor, the freeze key in Neo BASIC
+   and Arcade, the ICE Look and SymbOS Look themes, demo and video,
+   tiles as tasks with messages after SymbOS. See
+   [NEO-BASIC.md](NEO-BASIC.md) and [THEMES.md](THEMES.md).
+20. Ideas from OS-9 (planned 29 November 2026), steps 270 to 273:
+   modules checked by header and signature before use (also for the
+   driver check), shared modules with link counts and `MDIR`, named
+   data modules between tiles, task groups and priority aging. See
+   [ADVANCED.md](ADVANCED.md).
 
 ## Reset keys and console print lock
 

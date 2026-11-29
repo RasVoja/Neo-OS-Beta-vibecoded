@@ -292,7 +292,132 @@ href="PLAN9.html">PLAN9.md</a>.</p>
 <p><strong>Unique feature 21</strong> (<a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): a start of the system
 you can read, edit and take back.</p>
+<h2 id="from-os-9-added-29-november-2026">From OS-9 (added 29 November
+2026)</h2>
+<p><strong>OS-9</strong> from Microware (with Motorola, for the 6809,
+1979; OS-9/68000 from 1983) is a small real-time, multitasking system
+with Unix-like commands. It ran on the Tandy Color Computer (OS-9 Level
+II, 1986), in factories and in Philips CD-i players (1991), and lives on
+in the open NitrOS-9. Its best ideas are about <strong>modules</strong>
+and <strong>processes</strong>, and they fit NBPOS without a new
+program. Credits are given as fairly as we can; where a detail still
+needs checking, the line says so.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Where in NBPOS</th>
+<th>What it gains</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X12</td>
+<td><strong>Modules checked before use: the driver check</strong></td>
+<td>Every driver, library and program part is a module with a header
+(name, type, version, size) and a check sum, and in Neo also a
+signature. Nothing is loaded until the check passes; a damaged or
+changed module is refused with a message in words. The hardware check in
+the Installer (<a href="INSTALLER.html">INSTALLER.md</a>) uses the headers
+to say which driver fits which device before anything is installed</td>
+<td>OS-9 memory modules with a header and CRC, checked by the kernel
+before use (Microware, 1979)</td>
+<td>Linux signed kernel modules (2012), Windows driver signing</td>
+</tr>
+<tr class="even">
+<td>X13</td>
+<td><strong>One copy, many users: shared modules</strong></td>
+<td>A module that several programs use (a Datatype, a Neo Kit class, a
+Neo BASIC extension pack) is in memory once; each program <em>links</em>
+to it, and it is freed when the last one <em>unlinks</em>. Caretaker
+gets a <strong>Modules</strong> tab: name, version, how many programs
+use it, memory. Neo DOS gets <code>MDIR</code></td>
+<td>OS-9 re-entrant shared modules with link counts, <code>link</code>,
+<code>unlink</code>, <code>mdir</code> (Microware, 1979)</td>
+<td>Shared libraries (<code>.so</code>, <code>.dll</code>); AmigaOS
+libraries with open counts (1985)</td>
+</tr>
+<tr class="odd">
+<td>X14</td>
+<td><strong>Named shared data between tiles and programs</strong></td>
+<td>Besides messages (SymbOS idea S1 in <a
+href="THEMES.html">THEMES.md</a>), two tasks can share a <strong>named
+data module</strong>: <code>WEATHER.DATA</code> is written by the
+Weather tile and read by the Clock tile and the Bar, without copying.
+Lock decides who may read or write it; small notices still go as
+messages, big data in the named module</td>
+<td>OS-9 data modules found by name (Microware, 1979, details to be
+checked)</td>
+<td>POSIX named shared memory (<code>shm_open</code>, 1993), BeOS areas
+(1995)</td>
+</tr>
+<tr class="even">
+<td>X15</td>
+<td><strong>Tasks in groups</strong></td>
+<td>Caretaker and Neo DOS <code>TASKS</code> show tasks in three groups,
+<strong>System</strong>, <strong>Yours</strong> and
+<strong>Background</strong>, with owner, group and priority from each
+task's description; you see at once what is yours to stop and what
+belongs to the system. Neo DOS <code>PROCS</code> is another name for
+<code>TASKS</code>, for OS-9 and Unix habits</td>
+<td>OS-9 process descriptors with owner (group.user) and priority, and
+the <code>procs</code> command (Microware, 1979)</td>
+<td>Unix process groups and <code>ps</code> (1970s), Windows Task
+Manager groups (Windows 10, 2015)</td>
+</tr>
+<tr class="odd">
+<td>X16</td>
+<td><strong>Fair turns for waiting tasks</strong></td>
+<td>A task that waits long for its turn slowly gains priority until it
+runs, so a background job never starves; sound in Gramophone Production
+keeps a real-time priority that nothing else may take</td>
+<td>OS-9 priority aging in the scheduler (Microware, details to be
+checked)</td>
+<td>Linux CFS (2007) fairness; Haiku real-time sound threads</td>
+</tr>
+</tbody>
+</table>
+<h3 id="coding-steps-for-the-os-9-ideas">Coding steps for the OS-9
+ideas</h3>
+<p>After step 269 (<a href="THEMES.html">THEMES.md</a>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>270</td>
+<td>Module header, check sum and signature for drivers, libraries and
+program parts; the refusal message; the Installer's hardware check reads
+the headers (X12)</td>
+</tr>
+<tr class="even">
+<td>271</td>
+<td>Shared modules with link counts, Caretaker <em>Modules</em> tab, Neo
+DOS <code>MDIR</code> (X13)</td>
+</tr>
+<tr class="odd">
+<td>272</td>
+<td>Named data modules between tasks with Lock rules; the Weather, Clock
+and Bar example (X14)</td>
+</tr>
+<tr class="even">
+<td>273</td>
+<td>Task groups System, Yours, Background in Caretaker and
+<code>TASKS</code>/<code>PROCS</code>; priority aging and the sound
+exception (X15, X16)</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>6 person-months</strong>: module check and signatures
+2, shared modules 1.5, named data 1, groups and aging 1.5.</p>
 <p>See also <a href="AMIGA.html">AMIGA.md</a>, <a
+href="THEMES.html">THEMES.md</a>, <a href="TASKS.html">TASKS.md</a>, <a
 href="PLAN9.html">PLAN9.md</a>, <a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>,
 <a href="MORPHOS.html">MORPHOS.md</a>, <a
 href="INSTALLER.html">INSTALLER.md</a>, <a

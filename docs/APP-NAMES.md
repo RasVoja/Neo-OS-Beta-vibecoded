@@ -34,7 +34,7 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Calendar | notes, calendar | Evolution Data Server, CalDAV |
 | Keyring | passwords | KeePassXC format |
 | Arcade | games, retro | RetroArch, libretro, MAME, DOSBox, ScummVM, FS-UAE |
-| Neo BASIC | first programs | SmallBASIC core |
+| Neo BASIC | first programs | SmallBASIC core, grown with SuperBASIC, Toolkit II, NextBASIC and BASIC 65 ideas ([NEO-BASIC.md](NEO-BASIC.md)) |
 | Keeper | backups | Btrfs snapshots, restic |
 | FilmCraft | video editing | Kdenlive (later a Neo Kit interface) |
 | PhotoCraft | image editing and drawing | GIMP and Inkscape (later a Neo Kit interface) |
