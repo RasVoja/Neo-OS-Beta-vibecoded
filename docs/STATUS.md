@@ -80,12 +80,13 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
   - [x] Real-PC groundwork: every PCI bus and high BARs, USB hubs, ACPI tables (CPUs, interrupt routing, power off)
   - [x] Ready for testers: USB devices plugged in and pulled out while running (on the PC's ports and behind hubs), the boot messages and the USB and PCI devices on screen (`BOOTLOG`, `USB`, `PCI` in Neo DOS), a test guide and a report template ([REAL-PC-TEST.md](REAL-PC-TEST.md))
   - [x] Steps 121 to 125 (28 November 2026): mice and tablets in their own report protocol (report descriptors: report IDs, 16-bit movement, wheel, absolute positions), USB endpoints reset after a stall; Ctrl, Alt, Shift and the Neo key reach the window in focus with every key (Ctrl+C, Ctrl+X and the rest), the number pad, Page Up and Down, F1 to F4; the close box frees a window's memory, a second click closes a window whose program does not answer; every processor started (ACPI MADT, INIT and SIPI, a job queue per processor with work stealing, `CPU` in Neo DOS); the framebuffer write-combining (PAT) and copied in whole rows
+  - [x] Steps 126 to 130 (29 November 2026): a block of its own for every processor (its number, its TSS and its `syscall` stack, reached with `swapgs`), the base for threads on every processor; a picture of its own for every window (dragging only moves it, the program draws nothing); a window can become a screen of its own and be pulled down by its title bar, as on the Amiga (screen box, depth box, Neo+F, Neo+M, Neo+N); windows slide into the Bar when minimized and back out; the desk by keys (Neo+Tab, Neo+H, Neo+W)
   - [ ] First boot on real PCs
 - **Genode on seL4 (decision 0001) [next]:**
   - [x] An unchanged Neo program runs as a Genode component
   - [x] Ports and messages between Neo programs (the neo_ports server)
   - [ ] Wake-up by signal, shared memory, handles in messages; then Neo DOS
-- **Desktop [next]:** [done] Dijana, the logo and first resident, lives on the Bar (greets, sniffs, sleeps, answers a click, gives a tip after an error, says good night at shutdown); [done] the compositor's first piece (the desk is drawn in memory and copied to the screen, no flicker); [done] the Meter tile (processor, memory, threads) under the Clock and the Calculator tile; the Neo menu on the Bar (About, Help, Shut down); [done] close boxes on windows, minimizing, and the window list on the Bar; next the rest of the compositor, Shelf and Bar, drag and drop, Neo menu and command palette, then the Neo Silver look.
+- **Desktop [next]:** [done] Dijana, the logo and first resident, lives on the Bar (greets, sniffs, sleeps, answers a click, gives a tip after an error, says good night at shutdown); [done] the compositor's first piece (the desk is drawn in memory and copied to the screen, no flicker); [done] the Meter tile (processor, memory, threads) under the Clock and the Calculator tile; the Neo menu on the Bar (About, Help, Shut down); [done] close boxes on windows, minimizing, and the window list on the Bar; [done] a picture per window, screens of their own pulled down by the title bar (Amiga A10), the slide into the Bar, the desk by keys (Neo+Tab, H, W, F, M, N); next Shelf and Bar, drag and drop, Neo menu and command palette, then the Neo Silver look.
 - **Files [lite]:** Cabinet Pro (dual pane, Magellan rules), Crunch (compression formats), Btrfs and EROFS.
 - **Everyday apps [lite]:** browser, office, mail, Album (gThumb), Gramophone with HippoPlayer, qBittorrent, through mature open projects in the Linux box first.
 - **Games [lite]:** SuperTuxKart, 0 A.D., Luanti, Frozen Bubble, Battle for Wesnoth through Flatpak; Arcade with MAME, DOSBox, ScummVM, RetroArch; then Neo's own games ([GAMES.md](GAMES.md)).
@@ -95,7 +96,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
 
 ## Overall progress against the specification
 
-The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. The coding done so far is about 6 500 engineering hours, roughly 40.6 person-months or 0.76% of that estimate (after step 125, 28 November 2026). This counts the kernel seed and the first desk (with Dijana). Part of it may be replaced when the system moves to Genode on seL4, so it is an upper bound.
+The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. The coding done so far is about 6 840 engineering hours, roughly 42.8 person-months or 0.80% of that estimate (after step 130, 29 November 2026). This counts the kernel seed and the first desk (with Dijana). Part of it may be replaced when the system moves to Genode on seL4, so it is an upper bound.
 
 ## Concept hardware (separate)
 

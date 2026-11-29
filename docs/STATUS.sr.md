@@ -80,12 +80,13 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
   - [x] Priprema za pravi PC: svi PCI busovi i visoki BAR-ovi, USB hubovi, ACPI tabele (procesori, rutiranje prekida, gašenje)
   - [x] Spremno za probe: USB uređaji se utiču i izvlače u radu (portovi na računaru i iza razdelnika), poruke pri pokretanju i USB i PCI uređaji na ekranu (`BOOTLOG`, `USB`, `PCI` u Neo DOS-u), vodič za probu i šablon za izveštaj ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md))
   - [x] Koraci 121 do 125 (28. novembar 2026): miševi i tableti u sopstvenom report protokolu (report deskriptori: ID izveštaja, 16-bitno pomeranje, točkić, apsolutne pozicije), USB krajnje tačke se resetuju posle zastoja; Ctrl, Alt, Shift i Neo taster stižu prozoru u fokusu uz svaki taster (Ctrl+C, Ctrl+X i ostali), numerička tastatura, Page Up i Down, F1 do F4; dugme za zatvaranje oslobađa memoriju prozora, drugi klik zatvara prozor programa koji ne odgovara; pokrenuta su sva jezgra procesora (ACPI MADT, INIT i SIPI, red poslova po jezgru sa krađom poslova, `CPU` u Neo DOS-u); framebuffer je write-combining (PAT) i kopira se po celim redovima
+  - [x] Koraci 126 do 130 (29. novembar 2026): sopstveni blok za svaki procesor (njegov broj, TSS i `syscall` stek, preko `swapgs`), osnova za niti na svim procesorima; sopstvena slika za svaki prozor (prevlačenje je samo pomera, program ništa ne crta); prozor može postati sopstveni ekran i povući se nadole za naslovnu traku, kao na Amigi (kutijica ekrana, kutijica dubine, Neo+F, Neo+M, Neo+N); prozori skliznu u Traku kad se umanje i iskliznu nazad; Sto tastaturom (Neo+Tab, Neo+H, Neo+W)
   - [ ] Prvo podizanje na pravim PC računarima
 - **Genode na seL4 (odluka 0001) [u izradi]:**
   - [x] Neizmenjen Neo program radi kao Genode komponenta
   - [x] Portovi i poruke između Neo programa (server neo_ports)
   - [ ] Buđenje signalom, deljena memorija, ručke u porukama; zatim Neo DOS
-- **Radna površina [u izradi]:** [gotovo] Dijana, logo i prva stanarka, živi na Traci (pozdravlja, njuška, spava, odgovara na klik, daje savet posle greške, kaže laku noć pri gašenju); [gotovo] prvi deo kompozitora (radna površina se crta u memoriji pa kopira na ekran, bez treperenja); [gotovo] pločica Merač (procesor, memorija, niti) ispod Sata i pločica Kalkulator; Neo meni na Traci (O sistemu, Pomoć, Laku noć); [gotovo] dugme za zatvaranje prozora, umanjivanje i spisak prozora na Traci; sledi ostatak kompozitora, Polica i Traka, prevlačenje, Neo meni i paleta komandi, pa izgled Neo Srebro.
+- **Radna površina [u izradi]:** [gotovo] Dijana, logo i prva stanarka, živi na Traci (pozdravlja, njuška, spava, odgovara na klik, daje savet posle greške, kaže laku noć pri gašenju); [gotovo] prvi deo kompozitora (radna površina se crta u memoriji pa kopira na ekran, bez treperenja); [gotovo] pločica Merač (procesor, memorija, niti) ispod Sata i pločica Kalkulator; Neo meni na Traci (O sistemu, Pomoć, Laku noć); [gotovo] dugme za zatvaranje prozora, umanjivanje i spisak prozora na Traci; [gotovo] slika po prozoru, sopstveni ekrani koji se povlače za naslovnu traku (Amiga A10), klizanje u Traku, Sto tastaturom (Neo+Tab, H, W, F, M, N); sledi Polica i Traka, prevlačenje, Neo meni i paleta komandi, pa izgled Neo Srebro.
 - **Fajlovi [lite]:** Ormar Pro (dva panela, pravila Magelan), Zgusni (formati kompresije), Btrfs i EROFS.
 - **Svakodnevne aplikacije [lite]:** pregledač, kancelarija, pošta, Album (gThumb), Gramofon sa HippoPlayer-om, qBittorrent, prvo preko zrelih otvorenih projekata u Linux kutiji.
 - **Igre [lite]:** SuperTuxKart, 0 A.D., Luanti, Frozen Bubble, Battle for Wesnoth preko Flatpaka; Arkada sa MAME-om, DOSBox-om, ScummVM-om, RetroArch-om; zatim naše Neo igre ([GAMES.sr.md](GAMES.sr.md)).
@@ -95,7 +96,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
 
 ## Ukupan napredak prema specifikaciji
 
-Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sada urađeno kodiranje iznosi oko 6 500 inženjerskih sati, otprilike 40,6 čovek-meseci ili 0,76% te procene (posle koraka 125, 28. novembar 2026). To je seme jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je ovo gornja granica.
+Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sada urađeno kodiranje iznosi oko 6 840 inženjerskih sati, otprilike 42,8 čovek-meseci ili 0,80% te procene (posle koraka 130, 29. novembar 2026). To je seme jezgra i prva radna površina (sa Dijanom). Deo toga može biti zamenjen prelaskom na Genode na seL4, pa je ovo gornja granica.
 
 ## Konceptni hardver (odvojeno)
 

@@ -80,6 +80,48 @@ impl Canvas {
         }
     }
 
+    /// Copies a picture of `sw` x `sh` pixels (rows `stride` pixels apart)
+    /// with its top left corner at `(x, y)`, inside the clip, a row at a
+    /// time. The compositor uses it for a window's own picture (step 127).
+    ///
+    /// # Safety
+    /// `src` must point to at least `stride * sh` readable pixels.
+    pub unsafe fn blit(&self, x: i32, y: i32, src: *const u32, sw: i32, sh: i32, stride: i32) {
+        let (x0, y0, x1, y1) = self.clip.get();
+        let (xa, xb) = (x.max(x0), (x + sw).min(x1));
+        if xb <= xa {
+            return;
+        }
+        for yy in y.max(y0)..(y + sh).min(y1) {
+            let from = src.add(((yy - y) * stride + (xa - x)) as usize);
+            let to = self.px.add((yy * self.w + xa) as usize);
+            core::ptr::copy_nonoverlapping(from, to, (xb - xa) as usize);
+        }
+    }
+
+    /// Draws a picture of `sw` x `sh` pixels (rows `stride` apart) scaled to
+    /// `dw` x `dh` at `(x, y)`, nearest pixel, inside the clip: a program's
+    /// own screen made larger (step 128), or a window sliding into the Bar
+    /// made smaller (step 129).
+    ///
+    /// # Safety
+    /// `src` must point to at least `stride * sh` readable pixels.
+    #[allow(clippy::too_many_arguments)]
+    pub unsafe fn blit_scaled(&self, (x, y, dw, dh): Rect, src: *const u32, sw: i32, sh: i32, stride: i32) {
+        if dw <= 0 || dh <= 0 || sw <= 0 || sh <= 0 {
+            return;
+        }
+        let (x0, y0, x1, y1) = self.clip.get();
+        for yy in y.max(y0)..(y + dh).min(y1) {
+            let sy = ((yy - y) as i64 * sh as i64 / dh as i64) as i32;
+            let row = src.add((sy * stride) as usize);
+            for xx in x.max(x0)..(x + dw).min(x1) {
+                let sx = ((xx - x) as i64 * sw as i64 / dw as i64) as i32;
+                self.px.add((yy * self.w + xx) as usize).write(row.add(sx as usize).read());
+            }
+        }
+    }
+
     /// A one-pixel outline.
     pub fn frame(&self, x: i32, y: i32, w: i32, h: i32, c: u32) {
         self.rect(x, y, w, 1, c);

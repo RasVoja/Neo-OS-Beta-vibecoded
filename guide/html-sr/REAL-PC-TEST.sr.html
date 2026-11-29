@@ -241,6 +241,57 @@ samoprovere (<code>neo.test</code>) ili 0 pri običnom startu</td>
 <code>Timer running at 100 Hz</code>, krivac su ostala jezgra: u GRUB
 meniju pritisni <code>e</code>, dodaj <code> neo.onecpu</code> na kraj
 reda <code>multiboot2</code> i pritisni F10; javi nam.</p>
+<h2 id="4c-šta-da-probaš-od-koraka-126-do-130-29-novembar-2026">4c. Šta
+da probaš od koraka 126 do 130 (29. novembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Probaj</th>
+<th>Očekuj</th>
+<th>Ako ne radi, pošalji</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CPU</code></td>
+<td>poslednji red: <strong>24 of 24 with a block, TSS and syscall stack
+of their own</strong> (svaki procesor ima svoj blok, TSS i syscall
+stek)</td>
+<td>ispis <code>CPU</code> i <code>BOOTLOG SMP</code></td>
+</tr>
+<tr class="even">
+<td>Brzo vuci prozor programa (<code>RUN hello-window</code>)</td>
+<td>prati strelicu; program ga ne crta ponovo</td>
+<td>reci ako kasni ili ostavlja tragove</td>
+</tr>
+<tr class="odd">
+<td>Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci)
+ili pritisni Neo+F</td>
+<td>prozor ispuni ekran, pikseli veći i oštri, na crnom</td>
+<td>fotografiju</td>
+</tr>
+<tr class="even">
+<td>Povuci naslovnu traku ekrana nadole i pusti</td>
+<td>Sto se vidi iznad njega, ekran ostaje gde si ga pustio</td>
+<td>fotografiju</td>
+</tr>
+<tr class="odd">
+<td>Neo+M, Neo+M; kutijica dubine na desnom kraju</td>
+<td>ekran ode iza Stola i vrati se</td>
+<td>koji taster nije radio</td>
+</tr>
+<tr class="even">
+<td>Neo+H, pa Neo+Tab</td>
+<td>prozor sklizne u svoje dugme na Traci, pa isklizne nazad</td>
+<td>reci ako skoči umesto da klizi</td>
+</tr>
+<tr class="odd">
+<td>Neo+W</td>
+<td>prednji prozor se zatvori (program se prvo pita)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

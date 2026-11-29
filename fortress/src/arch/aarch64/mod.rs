@@ -245,6 +245,12 @@ pub fn init_timer() -> u64 {
 /// Makes the next thread's address space current. Its kernel stack needs
 /// no setting: a thread in a program left EL1 from its own kernel stack, so
 /// SP_EL1 already points there, and switch_context keeps it per thread.
+/// The number of the processor running this: AArch64 runs on one so far.
+#[allow(dead_code)]
+pub fn cpu() -> usize {
+    0
+}
+
 pub fn prepare_thread(root: Option<u64>, _kstack_top: u64) {
     paging::activate_root(root.unwrap_or_else(|| paging::kernel_space().root()));
 }

@@ -46,6 +46,8 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 - Contributor guide, twelve starter tasks, GPLv3-or-later.
 - Dijana's Bin: DELETE keeps a copy in the Bin (BIN, RESTORE, EMPTYBIN); NVMe disks: a Neo disk or a blank disk is written as DH0:, other disks are never written (memory disk instead); USB 3 hubs.
 - Bluetooth adapters found and named (driver comes next, see [BLUETOOTH.md](BLUETOOTH.md)).
+- Every processor has a block of its own (its number, TSS and syscall stack), step 126.
+- Windows and screens (steps 127 to 130): every window keeps a picture of its own, so dragging only moves it; the screen box (or Neo+F) makes a window a screen of its own, scaled up sharp on black, whose title bar is pulled down to show the desk above it, and the depth box (or Neo+M) sends it behind the desk; minimized windows slide into their Bar button and back out. *Inspired by: AmigaOS screens, the depth gadget and Amiga+M/N (Amiga, 1985); the minimize animation of Windows 95 (PC, 1995).*
 
 ## 1b. Keyboard shortcuts and reset [done]
 
@@ -56,6 +58,17 @@ USB keyboards only for now (the PS/2 driver is a user program and does not see t
 | Ctrl + Alt + Del | Soft reset (primary) | DOS, Windows |
 | Ctrl + Neo + Esc (Neo = the key with the logo, Win on a PC) | Soft reset | Amiga's Ctrl+Amiga+Amiga (one logo key is enough) |
 | Left Shift + Right Shift + Esc | Hard reset: the chipset restarts the whole machine, devices included | RISC OS style |
+
+Desk keys (steps 128 and 130), on every keyboard: they belong to the desk and never reach the window in focus.
+
+| Keys | What happens | Origin |
+| --- | --- | --- |
+| Neo + Tab | The next window, minimized ones too (they slide out of the Bar) | *Inspired by:* Windows Alt+Tab (PC, 1990) |
+| Neo + H | Minimize the front window: it slides into its Bar button | *Inspired by:* Hide in classic Mac OS (Mac, 1988) |
+| Neo + W | Close the front window (its program is asked first) | *Inspired by:* Cmd+W (Mac, 1984) |
+| Neo + F | The front window becomes a screen of its own, and back | *Inspired by:* AmigaOS custom screens (Amiga, 1985) |
+| Neo + M | The screen to the front, or behind the desk | *Inspired by:* Amiga+M (Amiga, 1985) |
+| Neo + N | The desk to the front | *Inspired by:* Amiga+N (Amiga, 1985) |
 
 Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 

@@ -161,6 +161,16 @@ EMPTYBIN); NVMe disks: a Neo disk or a blank disk is written as DH0:,
 other disks are never written (memory disk instead); USB 3 hubs.</li>
 <li>Bluetooth adapters found and named (driver comes next, see <a
 href="BLUETOOTH.html">BLUETOOTH.md</a>).</li>
+<li>Every processor has a block of its own (its number, TSS and syscall
+stack), step 126.</li>
+<li>Windows and screens (steps 127 to 130): every window keeps a picture
+of its own, so dragging only moves it; the screen box (or Neo+F) makes a
+window a screen of its own, scaled up sharp on black, whose title bar is
+pulled down to show the desk above it, and the depth box (or Neo+M)
+sends it behind the desk; minimized windows slide into their Bar button
+and back out. <em>Inspired by: AmigaOS screens, the depth gadget and
+Amiga+M/N (Amiga, 1985); the minimize animation of Windows 95 (PC,
+1995).</em></li>
 </ul>
 <h2 id="1b-keyboard-shortcuts-and-reset-done">1b. Keyboard shortcuts and
 reset [done]</h2>
@@ -191,6 +201,49 @@ every habit does:</p>
 <td>Hard reset: the chipset restarts the whole machine, devices
 included</td>
 <td>RISC OS style</td>
+</tr>
+</tbody>
+</table>
+<p>Desk keys (steps 128 and 130), on every keyboard: they belong to the
+desk and never reach the window in focus.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Keys</th>
+<th>What happens</th>
+<th>Origin</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo + Tab</td>
+<td>The next window, minimized ones too (they slide out of the Bar)</td>
+<td><em>Inspired by:</em> Windows Alt+Tab (PC, 1990)</td>
+</tr>
+<tr class="even">
+<td>Neo + H</td>
+<td>Minimize the front window: it slides into its Bar button</td>
+<td><em>Inspired by:</em> Hide in classic Mac OS (Mac, 1988)</td>
+</tr>
+<tr class="odd">
+<td>Neo + W</td>
+<td>Close the front window (its program is asked first)</td>
+<td><em>Inspired by:</em> Cmd+W (Mac, 1984)</td>
+</tr>
+<tr class="even">
+<td>Neo + F</td>
+<td>The front window becomes a screen of its own, and back</td>
+<td><em>Inspired by:</em> AmigaOS custom screens (Amiga, 1985)</td>
+</tr>
+<tr class="odd">
+<td>Neo + M</td>
+<td>The screen to the front, or behind the desk</td>
+<td><em>Inspired by:</em> Amiga+M (Amiga, 1985)</td>
+</tr>
+<tr class="even">
+<td>Neo + N</td>
+<td>The desk to the front</td>
+<td><em>Inspired by:</em> Amiga+N (Amiga, 1985)</td>
 </tr>
 </tbody>
 </table>

@@ -241,6 +241,57 @@ the boot self-test (<code>neo.test</code>) or 0 on a normal start</td>
 cause: press <code>e</code> in the GRUB menu, add
 <code> neo.onecpu</code> to the end of the <code>multiboot2</code> line
 and press F10; report it.</p>
+<h2 id="4c-what-to-try-since-steps-126-to-130-29-november-2026">4c. What
+to try since steps 126 to 130 (29 November 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Try</th>
+<th>Expect</th>
+<th>If not, send</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CPU</code></td>
+<td>the last line: <strong>24 of 24 with a block, TSS and syscall stack
+of their own</strong></td>
+<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+</tr>
+<tr class="even">
+<td>Drag a program window (<code>RUN hello-window</code>) quickly</td>
+<td>it follows the arrow; the program does not draw it again</td>
+<td>say if it lags or leaves traces</td>
+</tr>
+<tr class="odd">
+<td>Click the screen box (the third box from the right on the title
+bar), or press Neo+F</td>
+<td>the window fills the screen, its pixels larger and sharp, on
+black</td>
+<td>a photo</td>
+</tr>
+<tr class="even">
+<td>Pull the screen's title bar down, let go</td>
+<td>the Desk shows above it, the screen stays where you let go</td>
+<td>a photo</td>
+</tr>
+<tr class="odd">
+<td>Neo+M, Neo+M; the depth box at the right end</td>
+<td>the screen goes behind the Desk and comes back</td>
+<td>which key did nothing</td>
+</tr>
+<tr class="even">
+<td>Neo+H, then Neo+Tab</td>
+<td>the window slides into its button on the Bar, then out again</td>
+<td>say if it jumps instead</td>
+</tr>
+<tr class="odd">
+<td>Neo+W</td>
+<td>the front window closes (a program is asked first)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

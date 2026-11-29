@@ -202,8 +202,10 @@ pub fn start(apic_id: u32, cpu: usize, stack_top: u64, entry: extern "C" fn(u64)
 
 /// Called by the processor that just started, from `entry`: makes it a
 /// full member (GDT, TSS, IDT, the kernel's page tables, its APIC).
-pub fn ap_init() {
-    gdt::init_ap();
+pub fn ap_init(cpu: usize) {
+    let tss = gdt::init_ap();
+    super::percpu::init(cpu, tss);
+    super::syscall::init();
     idt::load();
     paging::activate_root(paging::kernel_space().root());
     unsafe {

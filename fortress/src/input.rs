@@ -96,6 +96,9 @@ pub fn push(b: u8) {
 /// and NEO bits): a window in focus gets them as the event's second word.
 pub fn push_key(b: u8, modifiers: u64) {
     KEYS_TYPED.fetch_add(1, Ordering::Relaxed);
+    if desk_key(b, modifiers) {
+        return;
+    }
     if let Some(port) = FOCUS.lock().as_ref() {
         // A slow window loses keys rather than stopping the keyboard.
         port.try_send(crate::ipc::Message::new(EVENT_KEY, [b as u64, modifiers, 0]));
@@ -103,6 +106,33 @@ pub fn push_key(b: u8, modifiers: u64) {
     }
     push_console(b);
 }
+
+/// The tag of a desk key combination sent to the display service
+/// (`DESK_KEY` in neo-rt); a0 is the key.
+pub const DESK_KEY: u64 = 11;
+
+/// The neo-keys bit for the Neo key (the one with the logo).
+const NEO: u64 = 8;
+
+/// Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M and Neo+N belong to the desk (step
+/// 130): while the display service runs they go to it, never to the
+/// window in focus or the console. True if it took the key.
+fn desk_key(b: u8, modifiers: u64) -> bool {
+    if modifiers & NEO == 0 || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n') {
+        return false;
+    }
+    match LAYOUT_SINK.lock().as_ref() {
+        Some(port) => {
+            port.try_send(crate::ipc::Message::new(DESK_KEY, [b as u64, 0, 0]));
+            DESK_KEYS.fetch_add(1, Ordering::Relaxed);
+            true
+        }
+        None => false,
+    }
+}
+
+/// Desk key combinations passed to the display service, for tests.
+pub static DESK_KEYS: AtomicU64 = AtomicU64::new(0);
 
 /// Bytes typed on any keyboard (not the serial line), for `USB` and tests.
 pub static KEYS_TYPED: AtomicU64 = AtomicU64::new(0);
