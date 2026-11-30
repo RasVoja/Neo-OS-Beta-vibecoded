@@ -48,7 +48,7 @@ MorphOS was one of several attempts around 2000 to carry the Amiga forward. Thre
 
 **What worked well.** Where AmigaOS trusted every program to give back what it took, p.OS **tracked resources**: memory, open files, locks, windows and ports belonged to a task and were freed when the task ended or crashed. Its API was object-based and versioned, and compatibility with old programs was planned from day one instead of added later.
 
-**What NBPOS takes.** **P1, Tidy-up after a program:** the Fortress already frees memory and files when a program ends; NBPOS goes further and also takes back what lives in the desk and the services: Bar icons, tiles, Clips entries, Exec-N message ports, `ASSIGN`s a program made, temporary `ENV:` values, timers and Plumber rules. Caretaker shows a line "Cleaned up after Quill: 3 ports, 1 Bar icon, 12 MB" and Neo DOS `TASKS` shows what each running program holds. Inspired by: p.OS resource tracking (proDAD, Amiga, 1996; detail to be checked). Also seen in: Unix process cleanup (1970s), the BeOS application server (1995).
+**What NBPOS takes.** **P1, Tidy-up after a program:** the Fortress already frees memory and files when a program ends; NBPOS goes further and also takes back what lives in the desk and the services: Bar icons, tiles, Clips entries, Exec-N message ports, `ASSIGN`s a program made, temporary `ENV:` values, timers and Plumber rules. Caretaker shows a line "Cleaned up after Quill: 3 ports, 1 Bar icon, 12 MB" and Neo DOS `PROCS` shows what each running program holds. Inspired by: p.OS resource tracking (proDAD, Amiga, 1996; detail to be checked). Also seen in: Unix process cleanup (1970s), the BeOS application server (1995).
 
 ### Amithlon (Harald Frank and Bernd "Bernie" Meyer, 2001 to 2002)
 
@@ -72,7 +72,7 @@ After the Atari part ([ATARI.md](ATARI.md), steps 345 to 350):
 
 | Step | Work |
 | --- | --- |
-| 351 | P1, Tidy-up after a program: ownership of Bar icons, tiles, Clips entries, ports, assigns, `ENV:` temporaries, timers and Plumber rules; cleanup on exit and on crash; the Caretaker line and `TASKS` details; a crash test |
+| 351 | P1, Tidy-up after a program: ownership of Bar icons, tiles, Clips entries, ports, assigns, `ENV:` temporaries, timers and Plumber rules; cleanup on exit and on crash; the Caretaker line and the `PROCS` details; a crash test |
 | 352 | P2, classic session from the boot menu: saved Arcade boxes listed in the boot menu, a minimal start, full-screen emulator with JIT, bsdsocket bridge, shared folder, sound, return to the boot menu |
 | 353 | P3, Neo Anywhere runtime: WebAssembly with WASI (Wasmtime), ahead-of-time translation on install with a cache, Lock rules per program, a test on x86_64 and on ARM |
 | 354 | P3, Neo Anywhere packing: tiles, Kids' room games and compiled Neo BASIC programs as `.wasm` packages, one file for both processors, the browser demo |

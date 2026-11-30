@@ -48,7 +48,7 @@ MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga ponese dalje. T
 
 **Šta je radilo dobro.** Dok je AmigaOS verovao svakom programu da vrati ono što je uzeo, p.OS je **pratio resurse**: memorija, otvoreni fajlovi, zaključavanja, prozori i portovi pripadali su zadatku i oslobađali se kad se zadatak završi ili sruši. API je bio zasnovan na objektima i verzionisan, a saglasnost sa starim programima planirana od prvog dana, a ne dodata kasnije.
 
-**Šta NBPOS uzima.** **P1, Pospremanje posle programa:** Tvrđava već oslobađa memoriju i fajlove kad se program završi; NBPOS ide dalje i vraća i ono što živi na površini i u servisima: ikone na Traci, pločice, unose u Isečcima, Exec-N portove za poruke, `ASSIGN`-ove koje je program napravio, privremene `ENV:` vrednosti, tajmere i pravila Plumber-a. Domar prikaže red „Pospremljeno posle Pera: 3 porta, 1 ikona na Traci, 12 MB", a Neo DOS `TASKS` pokazuje šta svaki program drži. Inspirisano: praćenje resursa u p.OS-u (proDAD, Amiga, 1996; detalj treba proveriti). Viđeno i u: čišćenje procesa u Unix-u (1970-te), BeOS aplikacioni server (1995).
+**Šta NBPOS uzima.** **P1, Pospremanje posle programa:** Tvrđava već oslobađa memoriju i fajlove kad se program završi; NBPOS ide dalje i vraća i ono što živi na površini i u servisima: ikone na Traci, pločice, unose u Isečcima, Exec-N portove za poruke, `ASSIGN`-ove koje je program napravio, privremene `ENV:` vrednosti, tajmere i pravila Plumber-a. Domar prikaže red „Pospremljeno posle Pera: 3 porta, 1 ikona na Traci, 12 MB", a Neo DOS `PROCS` pokazuje šta svaki program drži. Inspirisano: praćenje resursa u p.OS-u (proDAD, Amiga, 1996; detalj treba proveriti). Viđeno i u: čišćenje procesa u Unix-u (1970-te), BeOS aplikacioni server (1995).
 
 ### Amithlon (Harald Frank i Bernd „Bernie" Meyer, 2001 do 2002)
 
@@ -72,7 +72,7 @@ Posle Atari dela ([ATARI.sr.md](ATARI.sr.md), koraci 345 do 350):
 
 | Korak | Posao |
 | --- | --- |
-| 351 | P1, Pospremanje posle programa: vlasništvo nad ikonama na Traci, pločicama, unosima u Isečcima, portovima, assign-ovima, privremenim `ENV:` vrednostima, tajmerima i pravilima Plumber-a; pospremanje na izlazu i pri padu; red u Domaru i detalji u `TASKS`; test pada |
+| 351 | P1, Pospremanje posle programa: vlasništvo nad ikonama na Traci, pločicama, unosima u Isečcima, portovima, assign-ovima, privremenim `ENV:` vrednostima, tajmerima i pravilima Plumber-a; pospremanje na izlazu i pri padu; red u Domaru i detalji u `PROCS`; test pada |
 | 352 | P2, klasična sesija iz menija za pokretanje: sačuvane Arkadne kutije u meniju za pokretanje, minimalno pokretanje, emulator preko celog ekrana sa JIT-om, bsdsocket most, deljeni folder, zvuk, povratak u meni za pokretanje |
 | 353 | P3, Neo Anywhere okruženje: WebAssembly sa WASI-jem (Wasmtime), prevođenje unapred pri instalaciji sa kešom, pravila Brave po programu, test na x86_64 i na ARM-u |
 | 354 | P3, Neo Anywhere pakovanje: pločice, igre iz Dečje sobe i prevedeni Neo BASIC programi kao `.wasm` paketi, jedan fajl za oba procesora, demo u pregledaču |
