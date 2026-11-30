@@ -80,11 +80,11 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 | --- | --- | --- |
 | `CPU` | the last line: **24 of 24 with a block, TSS and syscall stack of their own** | the output of `CPU` and `BOOTLOG SMP` |
 | Drag a program window (`RUN hello-window`) quickly | it follows the arrow; the program does not draw it again | say if it lags or leaves traces |
-| Click the screen box (the third box from the right on the title bar), or press Neo+F | the window fills the screen, its pixels larger and sharp, on black | a photo |
+| Click the screen box (the third box from the right on the title bar), or press Win+F | the window fills the screen, its pixels larger and sharp, on black | a photo |
 | Pull the screen's title bar down, let go | the Desk shows above it, the screen stays where you let go | a photo |
-| Neo+M, Neo+M; the depth box at the right end | the screen goes behind the Desk and comes back | which key did nothing |
-| Neo+H, then Neo+Tab | the window slides into its button on the Bar, then out again | say if it jumps instead |
-| Neo+W | the front window closes (a program is asked first) | |
+| Win+M, Win+M; the depth box at the right end | the screen goes behind the Desk and comes back | which key did nothing |
+| Win+H, then Win+Tab | the window slides into its button on the Bar, then out again | say if it jumps instead |
+| Win+W | the front window closes (a program is asked first) | |
 
 ## 4d. What to try since steps 131 to 133 (29 November 2026)
 
@@ -112,7 +112,7 @@ Tick each one and send a photo where it says so.
 1. `VER ALL`: the first line names the build (date, commit); every program has its version, `runner 0.2` whole (it was `runne`).
 2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` all answer.
 3. Neo menu › Restart: the screen shows `Restart: chipset warm reset...` and the PC starts again. If it switches off instead, photograph the last lines first.
-4. Ctrl+Alt+Del restarts; Ctrl+Neo+Esc restarts; Ctrl + left Neo + right Neo restarts (Ctrl+Amiga+Amiga). Write down which keyboard (USB or PS/2).
+4. Ctrl+Alt+Del restarts; Ctrl+Win+Esc restarts; Ctrl + left Win + right Win restarts (Ctrl+Amiga+Amiga). Write down which keyboard (USB or PS/2).
 5. Neo menu › Shut down switches the PC off.
 6. `AVAIL` gives one line (what is free); `MEM` gives the table with GB and %.
 7. `PROCS` (and `TASKS`) start with "N processes: ..." and list them; the Meter tile says *Procesi · Processes*.
@@ -139,7 +139,7 @@ Next build (not in this one yet): window close animation, a close box on widgets
 6. Close Neo DOS with X: it goes to the Bar. Neo menu › Neo DOS brings it back, in front.
 7. Neo menu › Help: click a line (for example MEM): Neo DOS comes to the front and runs it; Dijana sniffs about and answers.
 8. Ctrl+Alt+Del with the Del on the keypad restarts; the keypad types digits in Neo DOS (USB keyboard).
-9. Ctrl+Neo+Esc: if nothing happens, try Neo+Tab and Neo+H; if those do nothing either, the keyboard locks the Windows key (gaming mode).
+9. Ctrl+Win+Esc: if nothing happens, try Win+Tab and Win+H; if those do nothing either, the keyboard locks the Windows key (gaming mode).
 
 Next build: a faster Restart, window resize, ICE Look and the look switch.
 

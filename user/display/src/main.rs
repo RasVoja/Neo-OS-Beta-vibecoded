@@ -1232,10 +1232,10 @@ fn dog_at() -> Rect {
 /// Her speech bubble, above and left of her, with its tail; also in front.
 /// What the Neo menu's Help says, one after the other.
 const HELP_TIPS: [(&str, &str); 5] = [
-    ("Neo+Tab: sledeći prozor. Neo+W: zatvori.", "Neo+Tab: next window. Neo+W: close."),
-    ("Neo+H umanji prozor, Neo+F ceo ekran.", "Neo+H minimizes, Neo+F a whole screen."),
+    ("Win+Tab: sledeći prozor. Win+W: zatvori.", "Win+Tab: next window. Win+W: close."),
+    ("Win+H umanji prozor, Win+F ceo ekran.", "Win+H minimizes, Win+F a whole screen."),
     ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
-    ("Ctrl+Neo+Neo restartuje, kao na Amigi.", "Ctrl+Neo+Neo restarts, as on the Amiga."),
+    ("Ctrl+Win+Win restartuje, kao na Amigi.", "Ctrl+Win+Win restarts, as on the Amiga."),
     ("VER ALL kaže build za prijavu greške.", "VER ALL names the build for a report."),
 ];
 static HELP_SAID: AtomicU64 = AtomicU64::new(0);
