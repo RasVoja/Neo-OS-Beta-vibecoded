@@ -426,6 +426,9 @@ pub const EVENT_QUIT: u64 = 17;
 /// An event for a window: a key typed while it has the focus; `a0` is the
 /// byte.
 pub const EVENT_KEY: u64 = 18;
+/// The wheel turned over the window: `a0` is the steps as an i64
+/// (positive: scroll up).
+pub const EVENT_WHEEL: u64 = 20;
 
 /// Sends what the keyboards type to `port` (a window's event port), or back
 /// to the console with `None`. Needs the key focus handle the display
@@ -483,6 +486,10 @@ pub fn dijana_tip(kind: u64) {
 /// The tag of the pointer messages the display service gets: `a0` is x,
 /// `a1` is y plus the buttons times 65536.
 pub const POINTER_MOVED: u64 = 3;
+/// The mouse wheel turned: `a0` is the steps as an i64 (positive: away
+/// from the user, scroll up). The display service passes it on to the
+/// window under the pointer as `EVENT_WHEEL`.
+pub const POINTER_WHEEL: u64 = 13;
 
 /// Adds one byte straight to what the console reads, even while a window
 /// has the keyboard focus (a terminal passing on what is typed in it).

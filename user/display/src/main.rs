@@ -2081,6 +2081,17 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::POINTER_WHEEL => {
+                    // To the window under the pointer, if its program listens.
+                    let port = pointer
+                        .and_then(|p| desk.hit(p))
+                        .and_then(|i| desk.windows[i])
+                        .and_then(|w| w.content)
+                        .and_then(|c| c.events);
+                    if let Some(port) = port {
+                        let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, m.a0, 0);
+                    }
+                }
                 neo_rt::POINTER_MOVED => {
                     let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
                     pointer = Some(p);

@@ -230,7 +230,7 @@ extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
 extra="-device qemu-xhci -device usb-kbd -device usb-mouse -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}{mouse_move 0 0 -2}{mouse_move 0 0 1}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -244,6 +244,8 @@ expect "^Typed on USB!"
 expect "Neo DOS ended (code 0), 0 input interrupts."
 expect "Pointer: [1-9][0-9]* moves, at (4[0-9][0-9], 3[0-9][0-9])."
 expect "USB: [1-9][0-9]* keys, [1-9][0-9]* mouse reports, [1-9][0-9]* interrupts."
+# The wheel (the fifth report): up two steps, down one, passed on to the desk.
+expect "^Wheel: [-0-9]* steps in all"
 
 # 7b and 7c. QEMU's xHCI above uses MSI-X; here a controller with only
 # MSI, then one with no message interrupts at all (the USB thread polls):
@@ -404,7 +406,7 @@ expect "^Kernel: Fortress "
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.3 (29.11.2026)"
+expect "^  terminal 0.4 (30.11.2026)"
 expect "^  crash 0.2 (29.11.2026)"
 # The third report (30 November 2026): runner's whole $VER string, AVAIL
 # only what is free, PROCS the processes.
@@ -445,7 +447,7 @@ expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
 expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
-expect "^terminal 0.3 (29.11.2026)"
+expect "^terminal 0.4 (30.11.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.

@@ -349,6 +349,10 @@ fn run_shell() {
                 x,
                 y
             );
+            let wheel = pointer::WHEEL.load(core::sync::atomic::Ordering::Relaxed);
+            if wheel != 0 {
+                kprintln!("Wheel: {} steps in all (positive: up).", wheel);
+            }
             #[cfg(target_arch = "x86_64")]
             if usb::PLUGGED.load(core::sync::atomic::Ordering::Relaxed) > 0 {
                 kprintln!(
