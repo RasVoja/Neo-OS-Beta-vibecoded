@@ -114,7 +114,7 @@ expect "Self-test: mouse and pointer ok (3 packets through IRQ 12, pointer at (4
 expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
-expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click went to Cyrillic, a second switched back, 0 frames leaked)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
@@ -191,7 +191,7 @@ expect "BOOT:> haiku"
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;'\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -203,6 +203,9 @@ expect "^Typed on PS/2!"
 # Alt+Shift switched to Serbian Latin: the keys right of L and P typed č, š, đ.
 expect "BOOT:> echo čšđ"
 expect "^čšđ"
+# The second Alt+Shift: Serbian Cyrillic (Q W E ; ' type љ њ е ч ћ), the
+# third back to US.
+expect "^љњечћ"
 # Arrows, Home, End and Delete on the PS/2 keyboard.
 expect "^Strelice na PS/2!"
 expect "^ACB"

@@ -434,15 +434,24 @@ pub fn focus_keys(focus: Handle, port: Option<Handle>) -> Result<(), Error> {
     check(unsafe { syscall(25, focus, port.unwrap_or(NO_HANDLE), 0, 0) }).map(|_| ())
 }
 
-/// The keyboard layout (0 US, 1 Serbian Latin), shared by the keyboard
-/// drivers and the Bar. `op` is 0 or 1 to set it, `LAYOUT_SWITCH` to switch,
+/// The keyboard layout (0 US, 1 Serbian Latin, 2 Serbian Cyrillic), shared
+/// by the keyboard drivers and the Bar. `op` is 0 or 1 to set it,
+/// `LAYOUT_CYRILLIC` to set 2, `LAYOUT_SWITCH` to go to the next one,
 /// `LAYOUT_ASK` to only read it; returns the layout after. Needs a typing or
-/// a key focus handle.
+/// a key focus handle. `layout_set(n)` is the op that sets layout `n`.
 pub fn keyboard_layout(h: Handle, op: u64) -> Result<u64, Error> {
     check(unsafe { syscall(26, h, op, 0, 0) })
 }
 pub const LAYOUT_SWITCH: u64 = 2;
 pub const LAYOUT_ASK: u64 = 3;
+pub const LAYOUT_CYRILLIC: u64 = 4;
+pub fn layout_set(n: u64) -> u64 {
+    if n == 2 {
+        LAYOUT_CYRILLIC
+    } else {
+        n & 1
+    }
+}
 /// The display service hears about a new layout with this tag; a0 is it.
 pub const LAYOUT_CHANGED: u64 = 9;
 

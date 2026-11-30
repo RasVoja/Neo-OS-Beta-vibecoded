@@ -3,10 +3,13 @@
 //! set 1 (PS/2 with translation) and Linux key codes (virtio-input) agree
 //! for these keys, so one table serves both.
 //!
-//! Two layouts: US English and Serbian Latin (QWERTZ, with č, ć, ž, š and
-//! đ on the keys right of the letters). Left Alt + Shift switches between
-//! them, as on other systems. In Serbian Latin only the letters move; the
-//! digits and symbols stay where the US layout has them for now.
+//! Three layouts: US English, Serbian Latin (QWERTZ, with č, ć, ž, š and
+//! đ on the keys right of the letters) and Serbian Cyrillic (the standard
+//! Serbian layout: љ њ е р т з у и о п ш ђ, а с д ф г х ј к л ч ћ ж,
+//! ѕ џ ц в б н м), "equality of the scripts" (the owner, 30.11.2026).
+//! Left Alt + Shift goes US › Latin › Cyrillic › US, as on other systems.
+//! Only the letters move; the digits and symbols stay where the US layout
+//! has them for now.
 
 #![no_std]
 
@@ -82,25 +85,67 @@ const SERBIAN: [(u16, char, char); 7] = [
     (43, 'ž', 'Ž'), // \
 ];
 
+/// Serbian Cyrillic: every letter key, as (key, plain, shifted).
+const CYRILLIC: [(u16, char, char); 31] = [
+    (16, 'љ', 'Љ'),
+    (17, 'њ', 'Њ'),
+    (18, 'е', 'Е'),
+    (19, 'р', 'Р'),
+    (20, 'т', 'Т'),
+    (21, 'з', 'З'),
+    (22, 'у', 'У'),
+    (23, 'и', 'И'),
+    (24, 'о', 'О'),
+    (25, 'п', 'П'),
+    (26, 'ш', 'Ш'),
+    (27, 'ђ', 'Ђ'),
+    (30, 'а', 'А'),
+    (31, 'с', 'С'),
+    (32, 'д', 'Д'),
+    (33, 'ф', 'Ф'),
+    (34, 'г', 'Г'),
+    (35, 'х', 'Х'),
+    (36, 'ј', 'Ј'),
+    (37, 'к', 'К'),
+    (38, 'л', 'Л'),
+    (39, 'ч', 'Ч'),
+    (40, 'ћ', 'Ћ'),
+    (43, 'ж', 'Ж'),
+    (44, 'ѕ', 'Ѕ'),
+    (45, 'џ', 'Џ'),
+    (46, 'ц', 'Ц'),
+    (47, 'в', 'В'),
+    (48, 'б', 'Б'),
+    (49, 'н', 'Н'),
+    (50, 'м', 'М'),
+];
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Layout {
     #[default]
     Us,
     SerbianLatin,
+    SerbianCyrillic,
 }
 
 impl Layout {
-    /// The number the kernel keeps for it: 0 US, 1 Serbian Latin.
+    /// The number the kernel keeps for it: 0 US, 1 Serbian Latin, 2
+    /// Serbian Cyrillic.
     pub fn number(self) -> u64 {
         self as u64
     }
 
     pub fn from_number(n: u64) -> Layout {
-        if n & 1 == 1 {
-            Layout::SerbianLatin
-        } else {
-            Layout::Us
+        match n {
+            1 => Layout::SerbianLatin,
+            2 => Layout::SerbianCyrillic,
+            _ => Layout::Us,
         }
+    }
+
+    /// Both Serbian layouts are QWERTZ (Z and Y swapped).
+    fn qwertz(self) -> bool {
+        self != Layout::Us
     }
 }
 
@@ -182,9 +227,9 @@ impl Keys {
             k if self.ctrls != 0 => {
                 // Ctrl + a letter, [, backslash, ] or space: control characters.
                 let plain = *PLAIN.get(k as usize)?;
-                let plain = if self.layout == Layout::SerbianLatin && k == 21 {
+                let plain = if self.layout.qwertz() && k == 21 {
                     b'z'
-                } else if self.layout == Layout::SerbianLatin && k == 44 {
+                } else if self.layout.qwertz() && k == 44 {
                     b'y'
                 } else {
                     plain
@@ -199,11 +244,14 @@ impl Keys {
                 };
             }
             k if (k as usize) < PLAIN.len() => {
-                if self.layout == Layout::SerbianLatin {
-                    if let Some(&(_, plain, shifted)) = SERBIAN.iter().find(|&&(key, _, _)| key == k) {
-                        let upper = self.shift ^ self.caps;
-                        return Some(if upper { shifted } else { plain });
-                    }
+                let table: &[(u16, char, char)] = match self.layout {
+                    Layout::Us => &[],
+                    Layout::SerbianLatin => &SERBIAN,
+                    Layout::SerbianCyrillic => &CYRILLIC,
+                };
+                if let Some(&(_, plain, shifted)) = table.iter().find(|&&(key, _, _)| key == k) {
+                    let upper = self.shift ^ self.caps;
+                    return Some(if upper { shifted } else { plain });
                 }
                 let plain = PLAIN[k as usize];
                 let upper = self.shift ^ (self.caps && plain.is_ascii_lowercase());
@@ -254,7 +302,8 @@ impl Keys {
     fn switch(&mut self) {
         self.layout = match self.layout {
             Layout::Us => Layout::SerbianLatin,
-            Layout::SerbianLatin => Layout::Us,
+            Layout::SerbianLatin => Layout::SerbianCyrillic,
+            Layout::SerbianCyrillic => Layout::Us,
         };
     }
 }
