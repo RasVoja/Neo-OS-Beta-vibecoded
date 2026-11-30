@@ -143,6 +143,12 @@ Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvar
 
 Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač izgleda.
 
+## 4h. Sledeći build: ćirilica i točkić (30. novembar 2026)
+
+1. Levi Alt + Shift dva puta: Traka pokazuje СР; Q W E kucaju љ њ е; još jednom: US.
+2. Klik na kućicu rasporeda na Traci ide US › SR › СР › US.
+3. U Neo DOS-u otkucaj `bootlog`, pa okreni točkić nagore iznad prozora: vraćaju se stariji redovi, desno se vidi traka; pritisni taster: vraća se živ ekran.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

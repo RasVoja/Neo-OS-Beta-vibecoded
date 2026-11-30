@@ -143,6 +143,12 @@ Next build (not in this one yet): window close animation, a close box on widgets
 
 Next build: a faster Restart, window resize, ICE Look and the look switch.
 
+## 4h. Next build: Cyrillic and the wheel (30 November 2026)
+
+1. Left Alt + Shift twice: the Bar shows СР; Q W E type љ њ е; once more: US.
+2. A click on the Bar's layout box goes US › SR › СР › US.
+3. In Neo DOS type `bootlog`, then turn the wheel up over the window: older lines come back, a bar shows on the right; type a key: the live screen returns.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

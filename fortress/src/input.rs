@@ -53,7 +53,8 @@ pub fn set_focus(port: Option<alloc::sync::Arc<crate::ipc::Port>>) {
     *FOCUS.lock() = port;
 }
 
-/// The keyboard layout in use: 0 is US, 1 is Serbian Latin. It lives here,
+/// The keyboard layout in use: 0 is US, 1 is Serbian Latin, 2 Serbian
+/// Cyrillic. It lives here,
 /// not in a driver, so both keyboard drivers and the Bar (which shows it
 /// and switches it on a click) agree on it.
 static LAYOUT: AtomicU64 = AtomicU64::new(0);
@@ -67,9 +68,9 @@ pub fn layout() -> u64 {
     LAYOUT.load(Ordering::Relaxed)
 }
 
-/// Sets the layout (0 or 1) and tells the display service if it changed.
+/// Sets the layout (0, 1 or 2) and tells the display service if it changed.
 pub fn set_layout(layout: u64) {
-    let layout = layout & 1;
+    let layout = layout % 3;
     if LAYOUT.swap(layout, Ordering::Relaxed) != layout {
         if let Some(port) = LAYOUT_SINK.lock().as_ref() {
             port.try_send(crate::ipc::Message::new(LAYOUT_CHANGED, [layout, 0, 0]));

@@ -558,7 +558,8 @@ fn focus_keys(handle: u64, target: u64) -> Result<u64, u64> {
 
 /// The keyboard layout: a keyboard driver (typing capability) sets it when
 /// Alt+Shift switches it, the display service (key focus) when the Bar's
-/// switch is clicked. 0 or 1 sets it, 2 switches it, 3 only asks.
+/// switch is clicked. 0 or 1 sets it, 2 goes to the next one (US, Latin,
+/// Cyrillic), 3 only asks, 4 sets Serbian Cyrillic.
 fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Typing | Kind::KeyFocus) => {}
@@ -567,7 +568,8 @@ fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
     }
     match op {
         0 | 1 => crate::input::set_layout(op),
-        2 => crate::input::set_layout(crate::input::layout() ^ 1),
+        2 => crate::input::set_layout(crate::input::layout() + 1),
+        4 => crate::input::set_layout(2),
         3 => {}
         _ => return Err(ERR_DENIED),
     }

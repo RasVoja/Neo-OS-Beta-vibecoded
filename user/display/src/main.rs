@@ -1039,10 +1039,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
     s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, INK);
     let (x, y, w, bh) = layout_box_at();
-    let serbian = LAYOUT.load(Ordering::Relaxed) == 1;
+    let layout = LAYOUT.load(Ordering::Relaxed);
+    let serbian = layout != 0;
     s.rect(x, y, w, bh, if serbian { ACCENT } else { PAGE });
     s.frame(x, y, w, bh, LINE);
-    s.text(x + 10, y + 4, if serbian { "SR" } else { "US" }, 1, if serbian { PAGE } else { INK });
+    // US, SR (Latin), СР (Cyrillic): both scripts alike.
+    let name = ["US", "SR", "СР"][layout.min(2) as usize];
+    s.text(x + 10, y + 4, name, 1, if serbian { PAGE } else { INK });
 }
 
 /// The close box: a square with an X at the right end of a title bar, and
@@ -2078,6 +2081,17 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::POINTER_WHEEL => {
+                    // To the window under the pointer, if its program listens.
+                    let port = pointer
+                        .and_then(|p| desk.hit(p))
+                        .and_then(|i| desk.windows[i])
+                        .and_then(|w| w.content)
+                        .and_then(|c| c.events);
+                    if let Some(port) = port {
+                        let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, m.a0, 0);
+                    }
+                }
                 neo_rt::POINTER_MOVED => {
                     let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
                     pointer = Some(p);
@@ -2198,7 +2212,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::LAYOUT_CHANGED => {
-                    LAYOUT.store(m.a0 & 1, Ordering::Relaxed);
+                    LAYOUT.store(m.a0 % 3, Ordering::Relaxed);
                     add(layout_box_at());
                 }
                 neo_rt::WINDOW_EVENTS => {
