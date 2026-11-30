@@ -239,10 +239,14 @@ for Retro PC: stariji procesori i grafika (dodato 29. novembra
 računarima (otprilike od 2012). <strong>Neo for Retro PC</strong> ide
 dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je
 <strong>[lite]</strong>.</p>
-<p><strong>Minimum:</strong> <strong>x86_64</strong> procesor (SSE2 je
-deo svakog x86_64 čipa) ili <strong>ARMv8-A</strong> (AArch64) ploča;
+<p><strong>Minimum (apsolutni, odlučeno 29. novembra 2026):</strong>
+<strong>AMD Athlon 64 X2 ili Intel Core 2</strong> (2005–2006, dva
+jezgra), ili <strong>ARMv8-A</strong> (AArch64) ploča od Pi 3 naviše;
 grafika sa <strong>OpenGL 2.1</strong>, ili bez nje (softversko
-crtanje); 2 GB memorije za Sto, 4 GB za Linux kutiju.</p>
+crtanje); 4 GB memorije (sa 2 GB se samo pokreće Sto sa štapića). Cela
+tabela Minimum / Optimalno / Maksimum, tri generacije klasa i najbrže
+skladište svake generacije su u <a
+href="REQUIREMENTS.sr.html">REQUIREMENTS.sr.md</a>.</p>
 <table>
 <thead>
 <tr class="header">
@@ -253,18 +257,25 @@ crtanje); 2 GB memorije za Sto, 4 GB za Linux kutiju.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Rani x86_64</strong></td>
-<td>AMD Athlon 64 i Opteron (od 2003), Intel Pentium 4 i Pentium D sa
-EM64T (od 2004)</td>
-<td>Osnovni build (x86-64 nivo 1), efekti isključeni, Sto na 1024 x 768
-ili 1920 x 1080, programi Linux kutije jedan ili dva odjednom</td>
+<td><strong>Rani x86_64 (možda se pokrene, nije podržano)</strong></td>
+<td>Jednojezgarni AMD Athlon 64 i Opteron (od 2003), Intel Pentium 4 i
+Pentium D sa EM64T (od 2004)</td>
+<td>Osnovni build (x86-64 nivo 1) možda krene, efekti isključeni; ispod
+minimuma, ne testira se, greške nađene samo tu ne popravljaju se
+prve</td>
 </tr>
 <tr class="even">
+<td><strong>Minimum: dvojezgarni x86_64</strong></td>
+<td>AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006)</td>
+<td>Osnovni build, efekti isključeni, Sto na 1024 x 768 ili 1920 x 1080,
+programi Linux kutije jedan ili dva odjednom</td>
+</tr>
+<tr class="odd">
 <td><strong>Klasa Core 2</strong></td>
 <td>Intel Core 2 (od 2006, SSE4.1 od 2007), AMD Phenom</td>
 <td>Build podešen za SSSE3 i SSE4.1 gde ih čip ima, laki efekti</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Stariji ARM</strong></td>
 <td>Raspberry Pi 3 i 4 (Cortex-A53, A72), ploče sa Allwinner H5 i H6,
 ploče sa Rockchip RK3399</td>
