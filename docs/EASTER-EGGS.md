@@ -177,6 +177,14 @@ After step 282 ([ADVANCED.md](ADVANCED.md)): **step 283**, the Blanker service i
 
 With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS turns on **attribute clash** for fun: the pointer and any window you move take the ink and paper colours of the 8 x 8 cells they cross, exactly the colour bleeding every Spectrum player remembers. Any key or `CLASH OFF` ends it; it is never on by default, never with *reduce motion*, and in any other theme `CLASH` only answers *"Only on a Spectrum, friend."* **Inspired by:** attribute clash on the ZX Spectrum (Sinclair Research, 1982 on). Part of step 308.
 
+## Retrofuture eggs (added 30 November 2026)
+
+- `RETROGRADE` in Neo DOS: the DeLorean drives backwards across the window, then *Retrograde to the Future. · Napred u prošlost.*
+- `ADA` in Neo DOS: a small Difference Engine turns and prints a line about Ada Lovelace's first program (1843).
+- `HACKTHEPLANET` in Neo DOS: a red glitch for a second, then *…responsibly. Read the Library instead.* (a nod to *Hackers*, 1995).
+- Brass Works: Shift-click the gear in About and every gear on screen turns once, with one bell. Anarcho: type `ZINE` in About and it becomes a printable one-page zine.
+- Planned with step 389; details in [RETROFUTURE.md](RETROFUTURE.md).
+
 ## Rules for every joke
 
 1. It never hides the real message: an error first says what happened and what to do.

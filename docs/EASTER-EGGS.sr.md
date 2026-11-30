@@ -177,6 +177,14 @@ Posle koraka 282 ([ADVANCED.sr.md](ADVANCED.sr.md)): **korak 283**, servis Blank
 
 Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo DOS-u uključuje **sudar atributa** iz zabave: pokazivač i svaki prozor koji pomeraš preuzimaju boje mastila i papira ćelija 8 x 8 preko kojih prelaze, baš ono razlivanje boja koje pamti svaki igrač Spectrum-a. Bilo koji taster ili `CLASH OFF` ga gasi; nikad nije uključen sam od sebe, nikad uz *smanjeno kretanje*, a u svakoj drugoj temi `CLASH` samo odgovori *„Samo na Spectrum-u, druže.”* **Inspirisano:** attribute clash na ZX Spectrum-u (Sinclair Research, od 1982). Deo koraka 308.
 
+## Šale Retrofuture (dodato 30. novembra 2026)
+
+- `RETROGRADE` u Neo DOS-u: DeLorean prođe kroz prozor unazad, pa *Napred u prošlost. · Retrograde to the Future.*
+- `ADA` u Neo DOS-u: mala Mašina razlike se okrene i ispiše red o prvom programu Ade Lavlejs (1843).
+- `HACKTHEPLANET` u Neo DOS-u: crveni „glitch” na sekund, pa *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* (omaž filmu *Hakeri*, 1995).
+- Mesingana radionica: Shift-klik na zupčanik u O sistemu i svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. Anarho: ukucaj `ZINE` u O sistemu i postane zin na jednoj strani za štampu.
+- U planu sa korakom 389; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
+
 ## Pravila za svaku šalu
 
 1. Nikad ne krije pravu poruku: greška prvo kaže šta se desilo i šta da se uradi.

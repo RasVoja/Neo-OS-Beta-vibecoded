@@ -70,6 +70,10 @@ Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod), USB mass
 
 **Demo i video (planirano):** HTML demo stranica *Neo CD plejer* (SR `neo-cd-plejer.html`, EN `neo-cd-player.html`) sa diskom koji se vrti, Koncertnim režimom i četiri skina, i kratak video, prave se na sledećoj prekretnici za renderovanje, ne sada.
 
+## M9: skinovi i jedna vizuelizacija po temi (dodato 30. novembra 2026)
+
+Svaka tema sada može da da skin Gramofonu (i Satu, Kalkulatoru, Meraču, Neo DOS-u i traci alata Ormara) i **jednu svoju vizuelizaciju** za prikaz plejera i Koncertni režim, pored projectM preseta: Parne orgulje (Mesingana radionica), Piratski signal (Anarho), Platinasta loptica (Neo Srebro), Copper trake (Workbench), Pruge okvira (Spectrum) i druge. Gramofon dobija i **Stanicu**, lokalni strim za kućnu, školsku ili klupsku mrežu. Koraci 384 i 388; vidi [RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljci 4.5 i 5.
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server (sve ispod traži zvuk).

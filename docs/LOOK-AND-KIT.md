@@ -107,4 +107,14 @@ Rule set by Vojin, 29 November 2026. It holds for every theme of the system, eve
 7. **If a brand owner asks, the look is changed or removed**, without argument.
 8. **A check in the tools.** The theme and skin tools warn when a file uses a name from a list of protected names, and the theme picker shows the credit next to each look (step 381).
 
+## Retrofuture looks and program skins (added 30 November 2026)
+
+| # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| K30 | **Brass Works** | Plate frames with rivets, valve, lens and cog gadgets, a gauge style for every progress bar and meter | Steampunk (K. W. Jeter, 1987); Babbage's Difference Engine (1822) |
+| K31 | **Anarcho** | Stencil titles, diagonal title stripes, a signal-line progress style, the *Reduced flashing* check for every effect | Anarcho-syndicalist red and black (1930s); punk zines (1970s); cyberpunk (1984) |
+| K32 | **Program skins and one visualisation** (for every theme) | A `skins/` part of the theme file for Gramophone, Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar; one visualisation per theme. A skin changes only the look, never the controls, keys or access names | Winamp skins and AVS (Nullsoft, 1997 and 2000); Sonique (1998); MilkDrop (2001) |
+
+**Steps 382 to 384** ([RETROFUTURE.md](RETROFUTURE.md)).
+
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).

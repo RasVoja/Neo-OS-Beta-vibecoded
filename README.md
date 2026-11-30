@@ -3,6 +3,8 @@
 # Neo Boing Platinum OS
 
 > **Ease of look, ease of feel, ease of work, and real fun.**
+>
+> *Retrograde to the Future.* · *Upgraded Nostalgia.*
 
 **English** · [Srpski](README.sr.md)
 
@@ -98,6 +100,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Sometimes they come back: your files, from the Bin.* (a Stephen King nod)
 - *The Martians are coming? Fine, we have a backup.*
 - *Don't panic. It's only an operating system.* (Douglas Adams)
+- *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
 
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
@@ -162,6 +165,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 **Nine more looks for Windows, Linux and Atari users:** **Grey Office** after Windows NT 4.0 and 2000, **Glass** with Vista and 7 elements, a lower-priority **Retro Window** for 3.1 to ME fans, **Clear Grey** after MATE, **Soft Dock** after Zorin OS and Ubuntu, **Frost** after Deepin, the Atari **GEM Look** and **MiNT Look**, and **Press Desk** for DTP after Calamus. Each is one theme file, every one credited ([docs/THEMES.md](docs/THEMES.md), steps 316 to 324).
 
 **Console looks and Arcade skins, with respect:** **Lilac Pad** after the Super Nintendo, **Turbo Black** after the Sega Master System and Mega Drive (8-bit and 16-bit modes) and **Night Cat** after the Atari Jaguar join **Gold Cabinet** (Neo Geo). The Arcade Hall gets its own skins, chosen apart from the system theme, also **Silver Remote** (CDTV) and **Blue Disc** (CD32), and the whole system learns to know console games. Only palette, layout and feel are taken, with Neo names and no logos, fonts or sounds; there is no PlayStation look ([docs/THEMES.md](docs/THEMES.md), [docs/GAMES.md](docs/GAMES.md), steps 376 to 381).
+
+**Retrofuture: Brass Works and Anarcho (optional looks):** a steampunk look in brass, copper and wood with pressure-gauge progress bars and a brass DeLorean, and a red and black cyberpunk look with stencil titles and zine backdrops. Both put sharing between people up front: **Pass it on** (LocalSend, three-word codes after Magic Wormhole, Syncthing folders, metadata removed first), **the Library** in Reader (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikisource EN and SR; links and catalogues only), **Strongroom** (an encrypted folder), **Beehive** (exchange over Bluetooth and Wi-Fi Direct with no internet) and **Station** (a local community stream). Every theme can now give skins to the system programs and one visualisation of its own to Gramophone. No Tor, no dark web, no Anarchist Cookbook. Slogans: *Retrograde to the Future* · *Upgraded Nostalgia*. See [docs/RETROFUTURE.md](docs/RETROFUTURE.md).
 
 **Graphics, older PCs and disks:** **Neo RTG**, one graphics layer over every card after Amiga RTG (CyberGraphX, Picasso96), reads what the card and monitor can do, keeps 800 x 600, 1024 x 768 and 1920 x 1080 as fallbacks, picks the highest refresh, and lets the Efficient, Pro and HDR profiles grey out what the card cannot do. *Scales to GPU abilities, gives always best brighter sharpest display.* **Neo for Retro PC** brings the system to early x86_64, Core 2 and older ARM boards. The **native Neo file system** has no swap, little fragmentation, a journal and a dynamic disk cache, keeps the system part protected and your part first; NBPOS reads and writes FAT32, exFAT, ext3/4, NTFS and Amiga OFS/FFS and SFS, and a new file system is one module ([docs/GRAPHICS.md](docs/GRAPHICS.md), [docs/FILESYSTEM.md](docs/FILESYSTEM.md), steps 333 to 344).
 

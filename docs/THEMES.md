@@ -333,6 +333,15 @@ A dark, heavy desk with the rough charm of early 3D.
 
 The same rules as for the other themes: programs work the same, accessibility settings (scale, contrast, reduced motion and transparency, screen reader) win over any theme, every palette passes the contrast check in the theme file, and Linux box programs get matching GTK and Qt colours from the same file. No console logo, font, startup sound or jingle is used; every picture and sound is drawn or recorded for Neo.
 
+## Retrofuture: Brass Works and Anarcho (added 30 November 2026)
+
+Two optional looks over the same theme file (K7), both **[lite]** and never the default; details, credits and limits in [RETROFUTURE.md](RETROFUTURE.md). Small preview: [retrofuture-looks.svg](img/retrofuture-looks.svg).
+
+- **Brass Works** (B1 to B8, steampunk): brass, copper, walnut and green glass, valve and cog gadgets, a pressure-gauge progress bar, a gear busy pointer, gauge Meter and pocket-watch Clock, a brass DeLorean, steam and spring effects. Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations (1860s on), Babbage's Difference Engine (1822).
+- **Anarcho** (X1 to X8, red and black cyberpunk): black and signal red, stencil titles, a signal-line progress bar, short glitch and scanlines (with *Reduced flashing*), zine backdrops. Inspired by: the red and black flag of anarcho-syndicalism (Spain, 1930s), punk zines (1970s on), cyberpunk (*Neuromancer*, William Gibson, 1984).
+- Both put **Pass it on**, **the Library**, **Strongroom**, **Beehive** and **Station** up front; those work in every look too.
+- **New for every theme:** a theme file may carry skins for the system programs (Gramophone first, then Clock, Calculator, Meter, Neo DOS, Cabinet's toolbar) and **one visualisation of its own** for Gramophone ([RETROFUTURE.md](RETROFUTURE.md), section 5; [LOOK-AND-KIT.md](LOOK-AND-KIT.md), K32).
+
 ## The pointer (added 29 November 2026)
 
 The pointer is part of every theme file, so a look brings its own pointer, but some rules hold in every theme:
@@ -360,6 +369,8 @@ Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0, Commodore, 
 **Planned for the nine more looks:** nine more tabs in the same demo (Grey Office, Glass, Retro Window, Clear Grey, Soft Dock with the layout chooser, Frost, GEM Look with drop-on-touch menus, MiNT Look, Press Desk) and a video; both made with step 324, at a milestone.
 
 **Planned for the three console looks:** three more tabs in the same demo (Lilac Pad with the tilted floor, Turbo Black with the 8-bit and 16-bit switch, Night Cat with the keypad overlay) and a Hall page with the skin switcher; one video for both. Made with step 381, at a milestone. Now only the small preview [console-looks.svg](img/console-looks.svg).
+
+**Planned for Retrofuture:** two more tabs in the same demo (Brass Works with the pressure gauge and the steam puff, Anarcho with the glitch and the zine backdrop, both with Gramophone's skin and visualisation) and a video; both made with step 389, at a milestone.
 
 Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): the demo page is drawn in the ICE Look, and has a switch between ICE 4, ICE 8 and ICE High Colour. Made when step 267 is coded.
 
@@ -390,6 +401,7 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 379 | Arcade Hall skins: the skin file (apart from the theme file), the skin picker in Arcade, *Follow the shelf*, seven skins: Platinum, Gold Cabinet, Silver Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat ([GAMES.md](GAMES.md)) |
 | 380 | Consoles in the whole system: console games known by their content (datatypes and the offline libretro database), the engine per console, controller profiles per console, the BIOS and firmware check, *Play in Arcade* from Cabinet, the *Consoles* shelf |
 | 381 | The three looks in the theme picker, the brand check in the theme and skin tools, help pages, the demo tabs and the video at the next milestone |
+| 382 to 389 | Brass Works (382), Anarcho (383), skins for system programs and one visualisation per theme (384), then Pass it on, the Library, Strongroom, Beehive and Station, Zine mode, eggs, picker, help and demo (385 to 389); details in [RETROFUTURE.md](RETROFUTURE.md) |
 
 About **2.5 person-months**: ICE Look 0.5 and SymbOS Look 0.5 on top of the theme file (the fonts are the largest part), and 1.5 for step 269.
 
@@ -398,5 +410,7 @@ The six more looks, steps 304 to 309: about **5 person-months** (Ambient and Ami
 The nine more looks, steps 316 to 324: about **6 person-months** (Grey Office 0.5; Glass 1, because of blur and live previews; Retro Window 0.5; Clear Grey 0.5; Soft Dock 0.75 with the layout chooser; Frost 1, because of blur and animations; GEM Look 0.5; MiNT Look 0.5; Press Desk with picker, help and demo 0.75). They need steps 222 to 224 (Neo Kit and the theme file) and the compositor effects of step 304. No new programs.
 
 The three console looks, Hall skins and console support, steps 376 to 381: about **6 person-months** (Lilac Pad 0.5; Turbo Black 0.75, two modes; Night Cat 0.75 with the keypad overlay; Hall skins 1.5; consoles in the whole system 2; picker, brand check, help and demo 0.5). They need steps 222 to 224 (Neo Kit and the theme file), the gamepad navigation of step 306 and the Arcade Hall, steps 292 to 297. No new programs.
+
+Retrofuture, steps 382 to 389: about **12 person-months** (the two looks 1.75, skins and visualisations 1.5, the rest is sharing, the Library, Strongroom, Beehive and Station; see [RETROFUTURE.md](RETROFUTURE.md)). No new programs.
 
 See also [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [NEO-BASIC.md](NEO-BASIC.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).

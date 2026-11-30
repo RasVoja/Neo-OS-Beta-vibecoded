@@ -1888,6 +1888,25 @@ where the boot stopped, so:
    CD32 (Commodore, 1993), EmulationStation (2012), datatypes (AmigaOS
    3.0, 1992). About 6 person-months. See [THEMES.md](THEMES.md) and
    [GAMES.md](GAMES.md).
+32. Retrofuture: Brass Works and Anarcho, sharing and the Library
+   (planned 30 November 2026), steps 382 to 389, no new programs: 382
+   Brass Works (steampunk: brass plates, valve gadgets, pressure-gauge
+   progress bar, gear pointer, brass DeLorean, steam effects); 383
+   Anarcho (red and black cyberpunk: stencil titles, glitch with
+   *Reduced flashing*, zine backdrops); 384 skins for system programs
+   and one visualisation per theme in Gramophone; 385 Pass it on
+   (LocalSend, three-word codes after Magic Wormhole, Syncthing,
+   metadata removal); 386 the Library in Reader (OPDS catalogues of
+   open libraries EN and SR, links only); 387 Strongroom and the
+   privacy panel; 388 Beehive (Bluetooth, Wi-Fi Direct) and Station
+   (local stream); 389 Zine mode in Quill, slogans *Retrograde to the
+   Future* and *Upgraded Nostalgia*, eggs, picker, help, demo and video
+   at a milestone. Limits: no Anarchist Cookbook, no Tor or dark web
+   feature, both looks optional. Inspired by: steampunk (K. W. Jeter,
+   1987), cyberpunk (*Neuromancer*, 1984), LocalSend (2022), Magic
+   Wormhole (2016), Syncthing (2013), Briar (2018), PirateBox (2011),
+   OPDS (2010), Winamp skins (1997). About 12 person-months. See
+   [RETROFUTURE.md](RETROFUTURE.md).
 
 ## Reset keys and console print lock
 

@@ -70,6 +70,10 @@ Needs first: the audio driver and audio server (step 1 of the order below), the 
 
 **Demo and video (planned):** an HTML demo page *Neo CD player* (SR `neo-cd-plejer.html`, EN `neo-cd-player.html`) with the spinning disc, Concert mode and the four skins, and a short video, made at the next render milestone, not now.
 
+## M9: skins and one visualisation per theme (added 30 November 2026)
+
+Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 384 and 388; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
+
 ## Order
 
 1. Audio driver and audio server (everything below needs sound).
