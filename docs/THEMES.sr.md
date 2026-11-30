@@ -333,6 +333,14 @@ Taman, težak sto sa grubim šarmom ranog 3D-a.
 
 Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnosti (veličina, kontrast, smanjeno kretanje i providnost, čitač ekrana) su jača od svake teme, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla. Ne koristi se nijedan logotip, font, zvuk pokretanja ni džingl konzole; svaka slika i zvuk su nacrtani ili snimljeni za Neo.
 
+## Kombinat 89: istočnoevropski izgled svemirskog doba (dodato 30. novembra 2026)
+
+Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [KOMBINAT.sr.md](KOMBINAT.sr.md). Mali pregled: [kombinat-89-sr.svg](img/kombinat-89-sr.svg).
+
+- **Kombinat 89** (K1 do K11): plakatno crvena, krem papir, kosmički teget i bež kućišta; prozori kao plastična kućišta sa gedžetima lampicama i dugmadima kao membranskim tasterima; pozadine bojicama u stilu dečjeg svemirskog plakata sa redovima kao *Ka zvezdama!*; Neo DOS u KC režimu (plavi ekran, odzivnik `%`, 40 kolona); traka napretka *petogodišnjeg plana* (*Plan prebačen!*); Sputnjik na Satu uz bip-bip; čuvari ekrana Planetarijum i Laserski šou; Gramofon kao kasetofon; **Drug Robi**, limeni robot koji kaže *„Da, druže!”*; Dijana kosmonautkinja; kartica *Vrhunac 1989* u About.
+- **Ton:** retro izgled o inženjerstvu, optici i optimizmu svemirskog doba; ne hvali i ne osuđuje nijednu državu. Bez grbova, zastava, srpa i čekića, partijskih parola ili vođa; Robotron i Carl Zeiss samo u zaslugama.
+- Inspirisano: VEB Kombinat Robotron (DDR, 1969 do 1990), Z80 klon U880 (DDR, oko 1980), KC 85 sa CAOS-om (DDR, 1984 do 1988), megabitni čip U61000 (DDR, 1988), Sputnjik 1 (SSSR, 1957), projektori planetarijuma Carl Zeiss Jena (od 1923), istočnoevropski plakati svemirskog doba (1957 do 1980-ih).
+
 ## Pokazivač (dodato 29. novembra 2026)
 
 Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka pravila važe u svakoj temi:
@@ -360,6 +368,8 @@ Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Comm
 **Planirano za još devet izgleda:** još devet kartica u istom demou (Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok sa biračem rasporeda, Inje, GEM Look sa menijima na dodir, MiNT Look, Štamparski sto) i video; oba se prave uz korak 324, na prekretnici.
 
 **Planirano za tri konzolna izgleda:** još tri kartice u istom demou (Lila kontroler sa nagnutim podom, Turbo crna sa prekidačem 8 i 16 bita, Noćna mačka sa maskom tastature) i strana Sale sa biračem skinova; jedan video za oba. Pravi se uz korak 381, na prekretnici. Sada samo mali pregled [konzolni-izgledi.svg](img/konzolni-izgledi.svg).
+
+**Planirano za Kombinat 89:** još jedna kartica u istom demou (sto bojicama, traka plana, Neo DOS u KC režimu, Robi i bip Sputnjika) i kratak video, EN i SR posebno; pravi se uz korak 418, na prekretnici. Sada samo mali pregled [kombinat-89-sr.svg](img/kombinat-89-sr.svg).
 
 Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)): strana demoa je nacrtana u ICE Look-u i ima prekidač između ICE 4, ICE 8 i ICE visokih boja. Pravi se kad se kodira korak 267.
 
@@ -390,6 +400,7 @@ Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr
 | 379 | Skinovi Arkadne sale: fajl skina (odvojen od fajla teme), birač skina u Arkadi, *Prati policu*, sedam skinova: Platina, Zlatni ormarić, Srebrni daljinski (CDTV), Plavi disk (CD32), Lila kontroler, Turbo crna, Noćna mačka ([GAMES.sr.md](GAMES.sr.md)) |
 | 380 | Konzole u celom sistemu: konzolne igre se prepoznaju po sadržaju (datatipovi i libretro baza bez interneta), motor po konzoli, profili kontrolera po konzoli, provera BIOS-a i firmvera, *Igraj u Arkadi* iz Ormara, polica *Konzole* |
 | 381 | Tri izgleda u biraču tema, provera brendova u alatima za teme i skinove, strane pomoći, kartice u demou i video na sledećoj prekretnici |
+| 412 do 418 | Kombinat 89: izgled (412), Neo DOS KC režim (413), traka petogodišnjeg plana i Sputnjik (414), Planetarijum, Laserski šou i sočivo (415), skin kasetofona (416), Drug Robi, Dijana kosmonautkinja i jaja (417), birač, provera tona, pomoć i demo (418); detalji u [KOMBINAT.sr.md](KOMBINAT.sr.md) |
 
 Oko **2,5 čovek-meseca**: ICE Look 0,5 i SymbOS Look 0,5 povrh fajla teme (fontovi su najveći deo), i 1,5 za korak 269.
 
@@ -400,3 +411,5 @@ Još devet izgleda, koraci 316 do 324: oko **6 čovek-meseci** (Siva kancelarija
 Tri konzolna izgleda, skinovi Sale i podrška za konzole, koraci 376 do 381: oko **6 čovek-meseci** (Lila kontroler 0,5; Turbo crna 0,75, dva režima; Noćna mačka 0,75 sa maskom tastature; skinovi Sale 1,5; konzole u celom sistemu 2; birač, provera brendova, pomoć i demo 0,5). Treba im koraci 222 do 224 (Neo Kit i fajl teme), navigacija gejmpedom iz koraka 306 i Arkadna sala, koraci 292 do 297. Bez novih programa.
 
 Vidi i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).
+
+Kombinat 89, koraci 412 do 418: oko **3 čovek-meseca**, nizak prioritet ([KOMBINAT.sr.md](KOMBINAT.sr.md), odeljak 6). Treba im koraci 222 do 224. Bez novih programa.
