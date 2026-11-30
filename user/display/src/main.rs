@@ -1,4 +1,4 @@
-//! The display service: the first pixels of Neo OS Lite.
+//! The display service: the first pixels of Neo Boing Platinum OS Lite.
 //!
 //! Handle 0 is the framebuffer (memory the service maps into its own
 //! address space), handle 1 is the service's own port (a message with tag

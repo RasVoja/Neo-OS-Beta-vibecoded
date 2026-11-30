@@ -1,6 +1,6 @@
 # Neo Zen and Neo Anywhere
 
-*Added 30 November 2026. Plan page; nothing here is coded yet. Steps 390 to 395 ([lite]). Facts we could not confirm are marked **to be checked**.*
+*Added 30 November 2026. Plan page; nothing here is coded yet. Steps 390 to 396 ([lite]). Facts we could not confirm are marked **to be checked**.*
 
 [Srpski](NEO-ZEN.sr.md)
 
@@ -125,8 +125,9 @@ A small, fair note for the brochure and the classics page. We want the jokes to 
 | 393 | **Anywhere badge** in Treasury and About, test that a badged program runs on x86_64, ARM (QEMU) and in the browser | 0.3 person-months |
 | 394 | **Carry your Neo:** guest session from a USB stick with `ENV:`, DreamCatcher and Anywhere programs, nothing left on the host | 1 person-month |
 | 395 | **Brochure and classics page:** the slogans of section 5, the comparison table, the moniker *the calm OS* | 0.2 person-months |
+| 396 | **Comparison chart in promo:** the chart from [COMPARISON.md](COMPARISON.md) (`docs/img/comparison-en.svg`, PNG for print) in the brochure, the classics page and the last slide of the Neo Zen video, always with the line *estimate, not a test*; redrawn when a score changes | 0.1 person-months |
 
-About 2.7 person-months in all, not yet added to the 5,350 person-month estimate. All [lite]; no new programs.
+About 2.8 person-months in all, not yet added to the 5,350 person-month estimate. All [lite]; no new programs.
 
 ## 7. Inspired by
 
