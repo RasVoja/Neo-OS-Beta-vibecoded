@@ -2229,3 +2229,26 @@ frames (about a tenth of a second), two outlines a step apart, in the
 accent colour, whether it is closed with its X, by its program or with
 Neo+W. A close box for widgets comes with the widgets themselves.
 Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).
+
+## Step 149 (early): the ICE Look, changed on the fly
+
+The owner asked (29 and 30 November 2026) for the ICE Look as the next
+test build, and for looks to change while working ("Facelifting on the
+fly").
+
+- The display service's colours are a small palette record now, read at
+  every drawing (`pal()`): *Neo Silver* (as before) and the *ICE Look*
+  with the QL's MODE 4 colours: black paper on the desk, white paper in
+  windows, black ink, green strip (title bars, the Bar, lit keys), red
+  border, 2 pixels wide, square windows.
+- `SETENV look ice` switches the whole desk at once, windows and
+  programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
+  back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
+  loaded at every start). **Neo+L** switches between the two at once.
+- Not yet: the look chooser at start (step 148), the QL gadgets Move,
+  Resize, Sleep and Esc, ICE 8, the Neo QL font.
+- Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
+  Environment (Sinclair QL, 1986), SuperBASIC `PAPER`, `INK`, `STRIP`,
+  `BORDER` (1984).
+- Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
+  `nbpos-ice-look-preview.png` in the project files.
