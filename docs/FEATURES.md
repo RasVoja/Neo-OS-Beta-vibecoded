@@ -306,6 +306,15 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Realistic order:** for 1.0 the choice at first start, the quick switch for newly opened windows and a bilingual Neo DOS; the **live switch of every open window** (above) is the target for 1.5, at the latest 2.0. The **Serbian Cyrillic keyboard layout** and checked Cyrillic fonts are planned and are not a blocker for 1.0.
 - Coding steps 372 to 374, about 5 person-months.
 
+**Ideas from modern rivals** (added 29 November 2026; research, sources and credits in [MODERN-OS.md](MODERN-OS.md))
+- **Window to my Neo [lite]:** your own desk in any browser (pairing code, home network first, never a company cloud); **Neo in a tab**, a live demo desk for the README. Inspired by: Friend OS (Friend Software Labs, 2014/2017), FlowOS (web desktop, 2020s), noVNC (2010).
+- **Home Server [lite]:** a mode of Settings and Cabinet: mirrored disks, `NAS:` shares, Jellyfin, house backups (DeLorean), **Buddy Backup** to a friend's NBPOS, no online account ever. Inspired by: HexOS (Eshtek, 2024), TrueNAS SCALE (2022), CrashPlan (Code42, 2007).
+- **Guests [lite]:** free systems (Haiku, AROS, FreeDOS, Plan 9, Redox, ReactOS, a BSD) one click away in the Linux box, `GUEST:` over 9P, `GUEST` in Neo DOS. Inspired by: AnyVM (anyvm-org, 2020s), GNOME Boxes (2011).
+- **Guardian, swap without restart, Neo Recipe [lite]:** crashed drivers come back by themselves; Neo services update without a restart; your whole setup as one readable recipe file. Inspired by: MINIX 3 (2005), Redox OS (2015), Theseus OS (OSDI 2020), NixOS (2003/2006).
+- **Trust colours and the permission card [lite]:** a title-bar colour no program can paint over says where a program comes from; before the first run Lock shows its rights in four plain lines. Inspired by: Qubes OS (2012), Fuchsia (Google, 2016 onward), Android runtime permissions (2015).
+- **Live captions, Switch Access, head pointer [lite]:** all on the device, no cloud. Inspired by: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
+- Coding steps 355 to 360, about 11.5 person-months. New modes, no new programs.
+
 **Inspiration lists**
 - AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
@@ -400,7 +409,7 @@ The official leitmotiv, since 29 November 2026:
 
 ## Plan pages
 
-[NEO-ZEN.md](NEO-ZEN.md) · [COMPARISON.md](COMPARISON.md) · [NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md)
+[NEO-ZEN.md](NEO-ZEN.md) · [COMPARISON.md](COMPARISON.md) · [NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md) · [MODERN-OS.md](MODERN-OS.md)
 
 ## Concept hardware (separate, not needed)
 
