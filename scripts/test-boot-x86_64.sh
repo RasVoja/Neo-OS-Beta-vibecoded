@@ -119,7 +119,7 @@ expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixe
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
 expect "Self-test: display service ok (800x600 drawn from user mode at 0x[0-9a-f]*, 8 of 8 pixels right, Dijana [0-9]* pixels and moving (1 tip after an error), clock redrawn [2-9][0-9]* times, 0 frames leaked)"
-expect "Self-test: keyboard service ok (28 keys typed .Hi 42.n.*z.n. through IRQ 1, driver ended with 10, 0 frames leaked)"
+expect "Self-test: keyboard service ok (34 keys typed .Hi 42.n.*z.*.n. through IRQ 1, driver ended with 12, 0 frames leaked)"
 
 # The same self-test on a writable copy of the disk: files are written,
 # rewritten and deleted, and the host's tar still reads the image.
