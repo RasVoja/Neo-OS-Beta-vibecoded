@@ -122,6 +122,10 @@ Tick each one and send a photo where it says so.
 11. Up and Down bring back earlier commands; a mistyped command gets "Did you mean".
 12. Windows: minimize and back from the Bar, close with X, drag by the title; Neo DOS over the Welcome window draws cleanly at the edge (photo).
 13. The clock on the Bar and the Clock tile tick.
+14. `AVAIL` lists RAM, `DH0:` (if there is a disk) and `BOOT:` read only; the Meter shows RAM in GB.
+15. `VER` says `Kernel: Fortress 0.1.0`.
+16. Neo menu › About shows the system, the build (date, commit) and the kernel version; Help shows the help page and a tip from Dijana (a new tip each time).
+17. On the USB stick, `guide/index.html` opens the guide on another computer.
 
 Next build (not in this one yet): window close animation, a close box on widgets, ICE Look and the look switch.
 

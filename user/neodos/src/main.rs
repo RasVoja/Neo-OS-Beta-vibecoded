@@ -2024,7 +2024,21 @@ fn avail() {
     };
     let mib = st.free_frames * 4096 / (1024 * 1024);
     let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
-    println!("RAM available: {} MiB ({}.{} GB). MEM shows all of it.", mib, gb10 / 10, gb10 % 10);
+    println!("RAM   available: {} MiB ({}.{} GB). MEM shows all of it.", mib, gb10 / 10, gb10 % 10);
+    // Every volume too (the owner's report, 30.11.2026), as AmigaDOS's
+    // INFO lists the disks.
+    for (name, h) in VOLUMES {
+        if !present(h) {
+            continue;
+        }
+        match neo_rt::volume_status(h) {
+            Ok((true, free)) => {
+                let (mb, gb10) = (free / (1024 * 1024), (free * 10 + (1 << 29)) / (1 << 30));
+                println!("{:<5} available: {} MiB ({}.{} GB) free to write.", Volume(name), mb, gb10 / 10, gb10 % 10)
+            }
+            _ => println!("{:<5} read only.", Volume(name)),
+        }
+    }
 }
 
 fn mem() {

@@ -470,6 +470,9 @@ fn stats(buf: u64) -> Result<u64, u64> {
 fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Console) => {}
+        // The version is no secret: the display service shows it in About
+        // (the owner's report, 30.11.2026).
+        Some(Kind::KeyFocus) if which == 4 => {}
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }

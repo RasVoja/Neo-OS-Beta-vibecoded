@@ -2229,3 +2229,24 @@ frames (about a tenth of a second), two outlines a step apart, in the
 accent colour, whether it is closed with its X, by its program or with
 Neo+W. A close box for widgets comes with the widgets themselves.
 Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).
+
+## Fixes from the fourth report (30 November 2026)
+
+- `AVAIL` lists every volume after the RAM line: `DH0:` with its free
+  space in MiB and GB, `BOOT:` as read only (as AmigaDOS's INFO lists the
+  disks).
+- The Meter tile shows RAM in GB from 4 GB up ("0.1 / 63.8 GB").
+- The kernel is version 0.1 now ("Kernel: Fortress 0.1.0"), as the
+  release (0.1-dev).
+- About turns the Welcome window into an About page: the system's name,
+  the release, the test build (date, commit, processor) and the kernel,
+  as the kernel tells them (the same lines as `VER`; the display service
+  may ask for the version only). It is the first, early piece of a
+  future **Sysinfo and Benchmark** tool (processor, memory, disks, the
+  graphics card, a short speed test), planned next. Help turns the same
+  window into a help page (the main Neo DOS commands, the keys,
+  Restart, where the guide is) and Dijana gives the next of five tips at
+  every Help.
+- The ISO carries the user guide as HTML (`guide/index.html`, English and
+  Serbian), to open from the stick on any computer; video and built-in
+  HTML guides come later.

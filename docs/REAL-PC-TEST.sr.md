@@ -122,6 +122,10 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 11. Strelice gore i dole vraćaju ranije komande; pogrešno otkucana komanda dobija „Did you mean“.
 12. Prozori: umanji i vrati sa Trake, zatvori sa X, vuci za naslov; Neo DOS preko prozora Dobrodošlice se čisto crta na ivici (slika).
 13. Sat na Traci i pločica Sat otkucavaju.
+14. `AVAIL` nabraja RAM, `DH0:` (ako ima diska) i `BOOT:` samo za čitanje; Merač pokazuje RAM u GB.
+15. `VER` kaže `Kernel: Fortress 0.1.0`.
+16. Neo meni › O sistemu pokazuje sistem, build (datum, commit) i verziju jezgra; Pomoć pokazuje stranu pomoći i Dijanin savet (svaki put novi).
+17. Na USB stiku `guide/index.html` otvara vodič na drugom računaru.
 
 Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvaranje na vidžetima, ICE Look i prekidač izgleda.
 

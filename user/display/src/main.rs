@@ -855,7 +855,26 @@ fn meter(s: &Screen) {
     let cpu = CPU.load(Ordering::Relaxed);
     gauge(s, MY + 28, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
     let (used, all) = (RAM_USED.load(Ordering::Relaxed), RAM_ALL.load(Ordering::Relaxed));
-    gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
+    if all >= 4096 {
+        // 4 GB and more in GB with a tenth (the owner's report, 30.11.2026):
+        // "0.1 / 63.8 GB".
+        let (mut e, mut f) = ([0u8; 20], [0u8; 20]);
+        let tenths = |mib: u64| (mib * 10 + 512) / 1024;
+        let (u, t) = (tenths(used), tenths(all));
+        let parts = [
+            number(u / 10, &mut b),
+            ".",
+            number(u % 10, &mut e),
+            " / ",
+            number(t / 10, &mut c),
+            ".",
+            number(t % 10, &mut f),
+            " GB",
+        ];
+        gauge(s, MY + 62, "RAM", &parts, used, all);
+    } else {
+        gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
+    }
     let mut d = [0u8; 20];
     s.rect(mx_at() + 1, MY + 96, MW - 2, 18, TILE);
     s.text(mx_at() + 10, MY + 96, "Procesi · Processes", 1, MUTED);
@@ -1064,8 +1083,57 @@ fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
 }
 
 /// The first window, its top left corner at `(x, y)`.
+/// The Welcome window shows the help page (the Neo menu's Help) instead.
+static HELP_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Welcome window shows the About page (the Neo menu's About).
+static ABOUT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+const HELP_LINES: [&str; 9] = [
+    "Neo DOS: HELP, DIR, TYPE, COPY, EDIT, RUN",
+    "Sistem: VER ALL, MEM, AVAIL, PROCS, CPU, BOOTLOG",
+    "Podešavanja: SETENV [SAVE] ime tekst, ENV",
+    "Tasteri: Neo+Tab, Neo+H, Neo+W, Neo+F",
+    "Restart: Neo meni, ili Ctrl+Neo+Neo",
+    "Vodič: guide/index.html na USB-u",
+    "HTML guide: guide/ on the USB stick;",
+    "video and HTML guides inside come later.",
+    "Help again: the next tip from Dijana.",
+];
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
+    if ABOUT_PAGE.load(Ordering::Relaxed) {
+        // About (the owner's report, 30.11.2026): the system, its build and
+        // the kernel, as the kernel tells them (the same lines as VER).
+        frame(s, (x, y), (w, wh), "O sistemu · About");
+        s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+        s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+        s.text(x + 96, y + 50, "Neo Boing", 2, ACCENT);
+        s.text(x + 96, y + 78, "Platinum OS Lite", 2, ACCENT);
+        let mut buf = [0u8; 256];
+        let n = neo_rt::hardware(FOCUS, neo_rt::HW_VERSION, &mut buf).unwrap_or(0).min(buf.len());
+        let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+        let mut row = y + 124;
+        for line in text.lines() {
+            // "Neo Boing Platinum OS Lite 0.1-dev (test build D, C, A)": the
+            // name is above, so from the version on.
+            let line = line.strip_prefix("Neo Boing Platinum OS Lite ").unwrap_or(line);
+            for part in line.split(" (") {
+                s.text(x + 24, row, part.trim_end_matches(')'), 1, INK);
+                row += 20;
+            }
+        }
+        s.text(x + 24, row + 6, "Neo DOS 0.7 · Dijana · GPLv3", 1, MUTED);
+        s.text(x + 24, row + 26, "VER ALL in Neo DOS: every program", 1, MUTED);
+        return;
+    }
+    if HELP_PAGE.load(Ordering::Relaxed) {
+        frame(s, (x, y), (w, wh), "Pomoć · Help");
+        s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+        for (k, line) in HELP_LINES.iter().enumerate() {
+            s.text(x + 20, y + 48 + 22 * k as i32, line, 1, if k < 6 { INK } else { MUTED });
+        }
+        return;
+    }
     frame(s, (x, y), (w, wh), "Dobrodošli · Welcome");
     s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
     // The logo: Dijana, then the name.
@@ -1077,7 +1145,7 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     s.text(x + 24, y + 164, "režimu, a ne jezgro.", 1, INK);
     s.text(x + 24, y + 194, "Hello! This is Neo's first window, drawn", 1, MUTED);
     s.text(x + 24, y + 214, "by a program in user mode, not the kernel.", 1, MUTED);
-    s.rect(x + 24, y + 244, 120, 2, AMBER);
+    s.rect(x + 24, y + 236, 120, 2, AMBER);
 }
 
 fn tx_at() -> i32 {
@@ -1129,6 +1197,16 @@ fn dog_at() -> Rect {
     (dog_x_at(), dog_y_at(), dijana::W * DOG_SCALE, dijana::H * DOG_SCALE)
 }
 /// Her speech bubble, above and left of her, with its tail; also in front.
+/// What the Neo menu's Help says, one after the other.
+const HELP_TIPS: [(&str, &str); 5] = [
+    ("Neo+Tab: sledeći prozor. Neo+W: zatvori.", "Neo+Tab: next window. Neo+W: close."),
+    ("Neo+H umanji prozor, Neo+F ceo ekran.", "Neo+H minimizes, Neo+F a whole screen."),
+    ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
+    ("Ctrl+Neo+Neo restartuje, kao na Amigi.", "Ctrl+Neo+Neo restarts, as on the Amiga."),
+    ("VER ALL kaže build za prijavu greške.", "VER ALL names the build for a report."),
+];
+static HELP_SAID: AtomicU64 = AtomicU64::new(0);
+
 fn bubble_at() -> Rect {
     (dog_x_at() - 200, dog_y_at() - 62, 316, 62)
 }
@@ -1753,6 +1831,8 @@ impl Desk {
                 let i = self.raise(i);
                 if let Some(w) = self.windows[i].as_mut() {
                     w.hidden = false;
+                    // Its page may have changed (About or Help).
+                    w.stale = true;
                 }
                 i
             }
@@ -1943,14 +2023,25 @@ fn neo_main() -> i64 {
                             match menu_item(p) {
                                 Some(0) => {
                                     // The Welcome window comes back, in front.
+                                    HELP_PAGE.store(false, Ordering::Relaxed);
+                                    ABOUT_PAGE.store(true, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
-                                    dog.say("Neo Boing Platinum OS Lite", "Fortress · Neo DOS 0.7 · GPLv3");
+                                    dog.say("Neo Boing Platinum OS Lite", "0.1-dev · Fortress 0.1 · VER ALL: build");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(1) => {
-                                    dog.say("Pomoć: kucaj HELP u Neo DOS-u.", "Help: type HELP in Neo DOS.");
+                                    // The same window shows the help page (the owner's
+                                    // report, 30.11.2026), and Dijana a different tip
+                                    // at every Help.
+                                    HELP_PAGE.store(true, Ordering::Relaxed);
+                                    ABOUT_PAGE.store(false, Ordering::Relaxed);
+                                    if let Some(r) = desk.welcome() {
+                                        add(r);
+                                    }
+                                    let n = HELP_SAID.fetch_add(1, Ordering::Relaxed) as usize % HELP_TIPS.len();
+                                    dog.say(HELP_TIPS[n].0, HELP_TIPS[n].1);
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(2) => {
