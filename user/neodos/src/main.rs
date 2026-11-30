@@ -2037,7 +2037,8 @@ fn avail(which: &str) {
     if all || is_ram {
         let mib = st.free_frames * 4096 / (1024 * 1024);
         let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
-        println!("RAM   available: {} MiB ({}.{} GB). MEM shows all of it.", mib, gb10 / 10, gb10 % 10);
+        // GB first (the owner's report, 30.11.2026).
+        println!("RAM   available: {}.{} GB ({} MiB). MEM shows all of it.", gb10 / 10, gb10 % 10, mib);
     }
     if is_ram {
         return;
@@ -2048,14 +2049,28 @@ fn avail(which: &str) {
         if !present(h) || (!all && !name.trim_end_matches(':').eq_ignore_ascii_case(which)) {
             continue;
         }
+        // DH0: in memory on a PC with no Neo disk yet: say so, it is not
+        // the SSD (the owner's report, 30.11.2026).
+        let where_ = if h != 0 && neo_rt::volume_in_memory(h) {
+            " (in memory: no Neo disk on this PC yet, gone at restart)"
+        } else {
+            ""
+        };
         match neo_rt::volume_status(h) {
             Ok((true, free)) if free < 1 << 30 => {
                 // Under 1 GB "(0.0 GB)" says nothing: MiB only.
-                println!("{:<5} available: {} MiB free to write.", Volume(name), free / (1024 * 1024))
+                println!("{:<5} available: {} MiB free to write{}.", Volume(name), free / (1024 * 1024), where_)
             }
             Ok((true, free)) => {
                 let (mb, gb10) = (free / (1024 * 1024), (free * 10 + (1 << 29)) / (1 << 30));
-                println!("{:<5} available: {} MiB ({}.{} GB) free to write.", Volume(name), mb, gb10 / 10, gb10 % 10)
+                println!(
+                    "{:<5} available: {}.{} GB ({} MiB) free to write{}.",
+                    Volume(name),
+                    gb10 / 10,
+                    gb10 % 10,
+                    mb,
+                    where_
+                )
             }
             _ => println!("{:<5} read only.", Volume(name)),
         }
@@ -3080,7 +3095,10 @@ fn setenv(arg: &str) {
         all[..path.len()].copy_from_slice(path.as_bytes());
         all[path.len()..path.len() + text.len()].copy_from_slice(text.as_bytes());
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
-            Ok(_) => println!("Saved {}={} to ENVARC:", name, text),
+            Ok(_) => {
+                println!("Saved {}={} to ENVARC:", name, text);
+                in_memory_note();
+            }
             Err(e) => Shell::say_write_error("ENVARC:", e),
         }
     }
@@ -3107,6 +3125,17 @@ fn save_all_env() {
         println!("ENV: is empty, so there is nothing to keep. SETENV <name> <text> sets one.");
     } else {
         println!("{} {} of ENV: saved to ENVARC:.", saved, plural(saved, "setting", "settings"));
+    }
+}
+
+/// ENVARC: is on DH0:, and on a PC with no Neo disk yet DH0: is in memory:
+/// a saved setting lasts until restart only (the owner's report,
+/// 30.11.2026: GETENV after a restart said "not set"). Said once per run.
+fn in_memory_note() {
+    static SAID: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+    if neo_rt::volume_in_memory(2) && !SAID.swap(true, core::sync::atomic::Ordering::Relaxed) {
+        println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
+        println!("  Kept across restarts when RAD: or writing to the USB stick comes (roadmap).");
     }
 }
 

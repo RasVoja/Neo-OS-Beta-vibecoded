@@ -172,6 +172,17 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 2. A click on the Bar's layout box goes US › SR › СР › US.
 3. In Neo DOS type `bootlog`, then turn the wheel up over the window: older lines come back, a bar shows on the right; type a key: the live screen returns.
 
+## 4i. Next build: fixes from the sixth report (30 November 2026)
+
+1. Left Alt + Shift: SR; once more: US. Cyrillic (СР) is hidden until full Cyrillic support; a click on the Bar box goes US › SR › US.
+2. `AVAIL`: RAM shows GB first, then MiB.
+3. `AVAIL DH0:` says "(in memory: no Neo disk on this PC yet, gone at restart)". DH0: is not your SSD yet: there is no SSD/USB write driver; it is a 16 MiB disk in RAM.
+4. `SETENV SAVE test hello` adds a note that ENVARC: lasts until restart on this PC. After Restart, `GETENV test` saying "not set" is expected for now; RAD: (survives soft reset) or writing to the USB stick fixes it later.
+5. X on Neo DOS still sends it to the taskbar; the Neo menu brings it back. X will close it (and free the memory) once click-to-front comes.
+
+6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `BOOTLOG smp`: every processor should say it started.
+7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

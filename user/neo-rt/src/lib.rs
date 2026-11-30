@@ -245,6 +245,12 @@ pub fn volume_status(dir: Handle) -> Result<(bool, u64), Error> {
     check(unsafe { syscall(42, dir, 0, 0, 0) }).map(|r| (r & 1 == 1, r >> 1))
 }
 
+/// Whether a volume lives only in memory and is gone at restart (BOOT:,
+/// and DH0: on a PC with no Neo disk yet).
+pub fn volume_in_memory(dir: Handle) -> bool {
+    matches!(check(unsafe { syscall(42, dir, 1, 0, 0) }), Ok(1))
+}
+
 /// The screen's width, height and bytes per line, asked through the
 /// handle of its memory.
 pub fn screen_mode(fb: Handle) -> Result<(u64, u64, u64), Error> {

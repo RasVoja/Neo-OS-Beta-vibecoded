@@ -226,7 +226,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         29 => stats(a0),
         40 => put(a0, a1, a2, a3),
         41 => remove(a0, a1, a2),
-        42 => volume_status(a0),
+        42 => volume_status(a0, a1),
         44 => screen_mode(a0, a1),
         45 => Ok(crate::clock::unix_seconds()),
         46 => file_time(a0, a1, a2),
@@ -346,8 +346,13 @@ fn remove(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
 
 /// What a volume allows: bit 0 set when it can be written, the rest is the
 /// free space in bytes (0 when read only).
-fn volume_status(handle: u64) -> Result<u64, u64> {
+fn volume_status(handle: u64, op: u64) -> Result<u64, u64> {
     match dir(handle)? {
+        // op 1 asks whether the volume is in memory (gone at restart): the
+        // disk is, on a PC with no Neo disk yet (the owner's report,
+        // 30.11.2026: AVAIL DH0: showed 15 MiB, not the SSD).
+        Volume::Boot if op == 1 => Ok(1),
+        Volume::Disk if op == 1 => Ok(crate::virtio_blk::ram_disk() as u64),
         Volume::Boot => Ok(0),
         Volume::Disk => {
             if crate::virtio_blk::writable() {
@@ -558,8 +563,8 @@ fn focus_keys(handle: u64, target: u64) -> Result<u64, u64> {
 
 /// The keyboard layout: a keyboard driver (typing capability) sets it when
 /// Alt+Shift switches it, the display service (key focus) when the Bar's
-/// switch is clicked. 0 or 1 sets it, 2 goes to the next one (US, Latin,
-/// Cyrillic), 3 only asks, 4 sets Serbian Cyrillic.
+/// switch is clicked. 0 or 1 sets it, 2 goes to the next one (US, Latin;
+/// Cyrillic is hidden for now), 3 only asks, 4 sets Serbian Cyrillic.
 fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Typing | Kind::KeyFocus) => {}
@@ -568,7 +573,7 @@ fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
     }
     match op {
         0 | 1 => crate::input::set_layout(op),
-        2 => crate::input::set_layout(crate::input::layout() + 1),
+        2 => crate::input::set_layout((crate::input::layout() + 1) % crate::input::LAYOUTS_SHOWN),
         4 => crate::input::set_layout(2),
         3 => {}
         _ => return Err(ERR_DENIED),
