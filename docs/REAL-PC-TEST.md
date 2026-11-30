@@ -105,6 +105,26 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 | `UNSETENV SAVE boja` | "boja is gone from ENV: and ENVARC:" |
 | `VER`, `VER ALL` (step 137) | the release with the test build's date and commit; every program's version. **Put the `VER` lines in every report.** |
 
+## 4f. Test list for the build after the third report (30 November 2026)
+
+Tick each one and send a photo where it says so.
+
+1. `VER ALL`: the first line names the build (date, commit); every program has its version, `runner 0.2` whole (it was `runne`).
+2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` all answer.
+3. Neo menu › Restart: the screen shows `Restart: chipset warm reset...` and the PC starts again. If it switches off instead, photograph the last lines first.
+4. Ctrl+Alt+Del restarts; Ctrl+Neo+Esc restarts; Ctrl + left Neo + right Neo restarts (Ctrl+Amiga+Amiga). Write down which keyboard (USB or PS/2).
+5. Neo menu › Shut down switches the PC off.
+6. `AVAIL` gives one line (what is free); `MEM` gives the table with GB and %.
+7. `PROCS` (and `TASKS`) start with "N processes: ..." and list them; the Meter tile says *Procesi · Processes*.
+8. `SETENV SAVE test hello`, then Restart, then `GETENV test` says `hello`.
+9. `BOOTLOG` shows every line; `BOOTLOG 2` one page; `BOOTLOG usb` the USB lines.
+10. `CPU` shows 24 of 24 on the Threadripper.
+11. Up and Down bring back earlier commands; a mistyped command gets "Did you mean".
+12. Windows: minimize and back from the Bar, close with X, drag by the title; Neo DOS over the Welcome window draws cleanly at the edge (photo).
+13. The clock on the Bar and the Clock tile tick.
+
+Next build (not in this one yet): window close animation, a close box on widgets, ICE Look and the look switch.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
