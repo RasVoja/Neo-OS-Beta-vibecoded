@@ -46,11 +46,26 @@ Lite je deo koji se gradi i testira sada. Preuzima sve iz ranije pune i Pro verz
 
 Programi koji već postoje za Linux (igre, Kdenlive, GIMP, gThumb, qBittorrent, Hydrogen i drugi) rade u **Linux kutiji** preko Flatpaka, pod Neo imenima i sa Neo pravilima privatnosti, dok ne nastanu izvorne verzije. Vidi [docs/FEATURES.sr.md](docs/FEATURES.sr.md), [docs/GAMES.sr.md](docs/GAMES.sr.md), [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) i [docs/MUSIC.sr.md](docs/MUSIC.sr.md).
 
+### Sistemski zahtevi: Minimum, Optimalno, Maksimum (procena)
+
+*Leti na svakoj klasi.* Cela tabela, tri generacije klasa, ARM, zvuk i automatsko prepoznavanje nivoa su u [docs/REQUIREMENTS.sr.md](docs/REQUIREMENTS.sr.md).
+
+| | **Minimum** | **Optimalno** | **Maksimum** |
+| --- | --- | --- | --- |
+| Procesor | Athlon 64 X2 ili Core 2 (2005–2006), samo 64-bitni | AMD Zen 2 ili Intel Core 10. gen. | Threadripper klasa ili vrhunski Intel Core 10. gen. (referenca: Threadripper PRO 3945WX) |
+| Memorija | 4 GB | 16 GB | 64 GB (referenca), 128 GB+ za težak video |
+| Najbrže skladište klase | SATA II SSD, Ultra320 SCSI; IDE/PATA radi | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10. gen.) | NVMe PCIe 4.0, više diskova |
+| Grafika | OpenGL 2.1 | Vulkan, ili bar OpenGL 3.3 | Najnoviji Vulkan koji drajver nudi (referenca: Intel Arc B580) |
+| Zvuk | Nivo Sound Blaster 16 | Nivo AWE32 (wavetable, SoundFont) | Nivo AWE64 / EAX / 5.1, malo kašnjenje |
+| ARM (neprovereno) | Raspberry Pi 3/4 | Raspberry Pi 5 | Najjači ARM sa otvorenim drajverima |
+
+Imena Sound Blaster kartica su mera onoga što čujete, preko zvučnog sloja Sonic Weapon na bilo kom savremenom čipu; stare ISA kartice se samo emuliraju u Arkadi. NBPOS pri svakom paljenju pronalazi svoj nivo i sam se podešava (pregazi se u Podešavanja › Ovaj računar › Nivo, ili komandom `LEVEL` u Neo DOS-u).
+
 ### Šta očekivati na današnjem hardveru (procena)
 
 Ciljevi za planiranu radnu površinu Lite 1.0, još ne merenja; cela tabela i napomene su u [docs/FEATURES.sr.md](docs/FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
 
-| | **Raspberry Pi 5**, 8 GB (minimum) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
+| | **Raspberry Pi 5**, 8 GB (optimalni ARM) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
 | --- | --- | --- | --- |
 | Od paljenja do stola | oko 10–15 s sa SSD-a | oko 5–8 s | oko 5–8 s |
 | Glatka radna površina na 60 Hz | 1080p, svi efekti | 1440p, svi efekti | 4K, svi efekti |
@@ -89,6 +104,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Samo otvori kutiju s alatom i radi.*
 - *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
 - *Majstor za sve.* (jedan sistem za poštu, školu, video, muziku, igre i retro)
+- *Leti na svakoj klasi.* (od Athlona 64 X2 do Threadrippera, [docs/REQUIREMENTS.sr.md](docs/REQUIREMENTS.sr.md))
 
 - *OS od ljudi, za ljude.* (uz platinastu lopticu)
 - *Nismo iz svemira, ali naš OS jeste.* (omaž Planu 9)

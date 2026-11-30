@@ -78,6 +78,10 @@ Needs first: the audio driver and audio server (step 1 of the order below), the 
 4. M3 Hydrogen, M5 tracker, M6 exchange, then M4 the beatmaker.
 5. M7 Disc mode (steps 310 to 315); its file and radio parts can start right after step 2.
 
+## Sound by level: SB16, AWE32, AWE64 / EAX / 5.1
+
+The sound requirements use the Sound Blaster names as a measure of what you hear: **Minimum** = SB16 level (16-bit stereo, 44.1 kHz, software MIDI), **Optimal** = AWE32 level (EMU8000-style wavetable, 32 voices, SoundFonts, reverb and chorus; the AWE32 had no EAX), **Maximum** = AWE64 / EAX / 5.1 level (64+ voices, EAX-style rooms through OpenAL Soft, 5.1/7.1, low latency). All of it goes through Sonic Weapon on any modern chip; ISA cards are only emulated in the Arcade (DOSBox, 86Box). What each card really had, and the open question about the "ASUNCIO" card, are in [REQUIREMENTS.md](REQUIREMENTS.md#3-sound-what-the-sound-blaster-names-mean-here).
+
 ## Open questions
 
 - Which Neo audio API do the Linux box programs see (PipeWire-compatible, as the specification says)?
