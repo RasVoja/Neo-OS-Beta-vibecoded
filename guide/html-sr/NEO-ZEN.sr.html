@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Zen i Neo Anywhere</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="neo-zen-i-neo-anywhere">Neo Zen i Neo Anywhere</h1>
+<p><em>Dodato 30. novembra 2026. Strana plana; ništa ovde još nije
+kodirano. Koraci 390 do 395 ([lite]). Činjenice koje nismo mogli da
+potvrdimo označene su sa <strong>treba proveriti</strong>.</em></p>
+<p><a href="../html-en/NEO-ZEN.html">English</a></p>
+<p>Amiga korisnici odavno pričaju o „Zenu Amige": mirnom osećaju sistema
+koji je mali, brz, otvoren korisniku i pun sitnih detalja za koje se
+vidi da je nekome bilo stalo. Vlasnik je tražio isti duh kao imenovani
+princip NBPOS-a, <strong>Neo Zen</strong>, sa parolom, planom promo
+videa i pregledom onoga što Amiga korisnici i danas hvale. Ova strana
+nosi i <strong>Neo Anywhere</strong> i jednu vedru, proverenu reč o
+vremenima kad je jednom starom imenu obećano mnogo, a urađeno malo.</p>
+<p>Izvori čitani za ovu stranu (otvarani 29. i 30. novembra 2026):
+strane „Zen of Amiga" na <a
+href="https://anticusa.wordpress.com/zen-of-amiga/">anticusa.wordpress.com/zen-of-amiga</a>
+i <a href="https://foss.rs/index.php?threads/zen-of-amiga.2370/">tema
+„Zen of Amiga" na foss.rs</a>, <a
+href="https://sites.google.com/site/amigadocuments/">Amiga
+documents</a>, <a href="https://www.amigazen.com/">amigazen.com</a>, <a
+href="https://amigang.com/amiga-anywhere/">AmigaNG: Amiga Anywhere</a> i
+<a href="https://amigang.com/software2/">softver</a>, <a
+href="https://anticusa.wordpress.com/amiga-resources-2012/">Amiga
+resources 2012</a>, <a href="https://www.epsilonsworld.com/">Epsilon's
+World</a> i OSnews, <a
+href="https://www.osnews.com/story/132660/little-things-that-made-amiga-great/">Little
+things that made Amiga great</a>. Nekoliko ovih strana nije moglo da se
+pročita do kraja sa mašine za gradnju; sažetak svake <strong>treba
+proveriti</strong> na samoj strani pre nego što se citira u
+marketingu.</p>
+<h2 id="1-šta-amiga-korisnici-vole-i-hvale">1. Šta Amiga korisnici vole
+i hvale</h2>
+<p>Skupljeno sa gornjih strana i iz Amiga User Interface Style Guide
+(Commodore, 1991). Ovo su stvari koje se stalno ponavljaju, ne citat
+jedne osobe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta korisnici hvale</th>
+<th>Zašto je važno</th>
+<th>Gde NBPOS to već ima ili će imati</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Pravi multitasking u vrlo malo memorije</strong>
+(preemptivni, u 512 KB, 1985)</td>
+<td>mašina se nikad nije osećala „zauzeto"; radio si dok je ona
+radila</td>
+<td>kernel Tvrđava sa poslovima po procesoru (koraci 121 do 130); cilj
+radne površine 400 do 600 MB (<a
+href="FEATURES.sr.html">FEATURES.sr.md</a> odeljak 4)</td>
+</tr>
+<tr class="even">
+<td><strong>Workbench i Shell su ravnopravni</strong></td>
+<td>miš za većinu, tastatura za one koji hoće, oboje potpuno
+podržani</td>
+<td>Neo DOS pored radne površine, LoadWB/LoadDesk (<a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Čitljiv start</strong> (<code>S:Startup-Sequence</code>,
+<code>User-Startup</code>)</td>
+<td>mogao si da vidiš, promeniš i popraviš kako ti računar startuje</td>
+<td>Uređivač starta sa cenom svakog reda (jedinstvena mogućnost 21)</td>
+</tr>
+<tr class="even">
+<td><strong>Assign-ovi i logička imena</strong> (<code>FONTS:</code>,
+<code>LIBS:</code>, <code>WORK:</code>)</td>
+<td>mesto ima ime, ne slovo diska</td>
+<td><code>ENV:</code>, <code>GOST:</code>, <code>DEVS:</code> rukovaoci
+(<a href="FILESYSTEM.sr.html">FILESYSTEM.sr.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>RAM disk koji raste i smanjuje se</strong></td>
+<td>brz prostor za usputni rad bez podešavanja</td>
+<td><code>RAM:</code> u Neo DOS-u</td>
+</tr>
+<tr class="even">
+<td><strong>Datatipovi</strong></td>
+<td>svaki program otvara svaki format slike, zvuka i teksta čim se
+instalira jedan datatip</td>
+<td>mreža kao datatip, Pametno spuštanje pretvara usput (jedinstvene
+mogućnosti 12 i 15)</td>
+</tr>
+<tr class="odd">
+<td><strong>ARexx portovi</strong></td>
+<td>programi razgovaraju malim skriptama</td>
+<td>Neo BASIC i plan porta za skripte (<a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>)</td>
+</tr>
+<tr class="even">
+<td><strong>Commodities i prečice</strong> (Exchange, FKey)</td>
+<td>mali pomoćnici koje pališ i gasiš</td>
+<td>rezidenti sa Dijanom (<a
+href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Ekrani koji se povlače nadole</strong></td>
+<td>dva programa preko celog ekrana odjednom, rukom</td>
+<td>Amiga povlačenje ekrana (korak 128, jedinstvena mogućnost 2)</td>
+</tr>
+<tr class="even">
+<td><strong>Mali, oštri programi</strong> (DOpus, MUI, YAM, IBrowse,
+OctaMED, ProTracker, PPaint, DeluxePaint)</td>
+<td>jedan posao, dobro urađen, često od jedne osobe</td>
+<td>Ormar Pro, Pero, Pismo, Sonic Weapon, Arkadna sala (<a
+href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Oznake verzije</strong> (<code>VERSION</code>,
+<code>$VER:</code>)</td>
+<td>svaki fajl kaže šta je</td>
+<td><code>VER</code> u Neo DOS-u, svaki program ima <code>$VER:</code>
+(korak 137)</td>
+</tr>
+<tr class="even">
+<td><strong>Prijateljska zajednica i osećaj „našeg"
+računara</strong></td>
+<td>ljudi pomažu jedni drugima, pišu vodiče, čuvaju stare mašine</td>
+<td>otvoren repo, početni zadaci, strane <em>Ako dolaziš sa…</em> (<a
+href="HELP.sr.html">HELP.sr.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Radi svuda</strong> (UAE, Amiga Forever, Amiga Anywhere,
+AmigaNG sistemi na PPC i x86)</td>
+<td>Amiga živi dalje u emulatorima i novim sistemima</td>
+<td>Arkadna sala sa FS-UAE, Neo Anywhere (odeljak 4)</td>
+</tr>
+</tbody>
+</table>
+<p>Šta korisnici današnjih sistema nalik Amigi (AmigaOS 4, MorphOS,
+AROS, kako ih navodi AmigaNG) najviše hvale, sa strana softvera i
+resursa: <strong>trenutan start</strong> sistema i programa,
+<strong>jedan dosledan alat za prozore</strong> (MUI ili Zune) u svim
+programima, <strong>lagani pregledači i pošta</strong> pravljeni za
+platformu (Odyssey, IBrowse, YAM, SimpleMail), <strong>muzički trekeri i
+alati demo scene</strong> i <strong>portovi slobodnih igara</strong>
+(tačne spiskove programa <strong>treba proveriti</strong> na svakoj
+strani). Žalbe su takođe iskrene: malo modernih pregledača, malo novog
+hardvera i mali broj programera. NBPOS uči iz oba: mir vredi kopirati,
+izolaciju ne, zato Linux kutija (<a
+href="FEATURES.sr.html">FEATURES.sr.md</a>) donosi današnje pregledače i
+kancelarijske programe od prvog dana.</p>
+<h2 id="2-princip-neo-zen">2. Princip Neo Zen</h2>
+<p>Deset kratkih redova. Namenjeni su savetima na početnom ekranu,
+prozoru O sistemu, dobrodošlici pri prvom startu i svakom programeru
+koji dodaje mogućnost.</p>
+<ol type="1">
+<li><strong>Start za par sekundi.</strong> Ako se radna površina pali
+duže nego što se sipa kafa, to je greška.</li>
+<li><strong>Malo je mogućnost.</strong> Svaki megabajt mora da zasluži
+mesto; osnovni sistem kaže koliko je velik.</li>
+<li><strong>Korisnik odlučuje.</strong> Ništa se ne pokreće, ne ažurira
+i ne šalje bez pitanja, i sve može da se vrati.</li>
+<li><strong>Svoj računar možeš da pročitaš.</strong> Start, podešavanja
+i dnevnici su običan tekst na običnim mestima.</li>
+<li><strong>Miš i tastatura su ravnopravni.</strong> Svaka radnja ima
+meni, taster i Neo DOS komandu.</li>
+<li><strong>Jedan program po poslu, više u njemu.</strong> Dodaj režime
+i kartice, ne još jednu aplikaciju.</li>
+<li><strong>Svaki fajl se otvara svuda.</strong> Formati su posao
+sistema (datatipovi), ne svakog programa.</li>
+<li><strong>Detalji su ljubaznost.</strong> Zvuk, savet, zapamćen
+položaj prozora: mala pažnja, svaki dan.</li>
+<li><strong>Tiho po osnovi.</strong> Bez nametanja, bez dosađivanja, bez
+reklama; Dijana govori kad je pitaš.</li>
+<li><strong>Zabava je dozvoljena.</strong> Uskršnja jaja, retro izgledi
+i igre su deo sistema i mogu da se isključe.</li>
+</ol>
+<p>Stoji pored zvaničnog lajtmotiva (<em>Lako za oko, lako za ruku, lako
+za rad, i prava zabava</em>, <a href="FEATURES.sr.html">FEATURES.sr.md</a>
+odeljak 6): lajtmotiv kaže šta osećaš, Neo Zen kaže kako to gradimo.</p>
+<p>Inspirisano: „Zen of Amiga" kako su ga zapisali Amiga korisnici
+(gornje blog strane, godine <strong>treba proveriti</strong>), Amiga
+User Interface Style Guide (Commodore, 1991), „The Zen of Python" (Tim
+Peters, PEP 20, 2004) i „The Zen of Palm" (Palm, 2003).</p>
+<h3 id="parola-i-nadimak">Parola i nadimak</h3>
+<p>Glavna parola: <strong>Neo Zen: manje čekanja, više
+stvaranja.</strong></p>
+<p>Druge za video i brošuru:</p>
+<ul>
+<li><em>Mali sistem, veliki mir.</em></li>
+<li><em>Lagan u bajtovima, bogat u navikama.</em></li>
+<li><em>Ceo OS ti stane u glavu.</em></li>
+<li><em>Nije presvlaka. Nego promišljanje.</em> (vidi odeljak 5)</li>
+<li><em>Najavljujemo ono što isporučimo.</em> (vidi odeljak 5)</li>
+</ul>
+<p><strong>Nadimak:</strong> „<strong>mirni OS</strong>" (<em>the calm
+OS</em> na engleskom), kao u „Neo Boing Platinum OS, mirni OS". Kratko,
+kaže ideju Zena bez reči Amiga i, koliko pretraga pokazuje, nije ime
+tuđeg proizvoda (<strong>treba proveriti</strong> pre štampe).</p>
+<h2 id="3-neo-zen-promo-video-scenario-nije-renderovan">3. Neo Zen promo
+video (scenario, nije renderovan)</h2>
+<p>Oko 75 sekundi, SR i EN verzija, 1920×1080, Dijana kao vodič.
+Renderuje se tek na prekretnici (pravilo za video); ovo je plan.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Vreme</th>
+<th>Slika</th>
+<th>Reči (SR)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–6 s</td>
+<td>Taman ekran, jedan blag zvuk, platinasta loptica se otkotrlja</td>
+<td>„Sećaš se kad je računar bio spreman pre tebe?"</td>
+</tr>
+<tr class="even">
+<td>6–15 s</td>
+<td>Pravi start Lite ISO-a u QEMU-u, štoperica u uglu</td>
+<td>„Neo Boing Platinum OS se pali za par sekundi."</td>
+</tr>
+<tr class="odd">
+<td>15–25 s</td>
+<td>Neo DOS i radna površina jedno pored drugog; isto kopiranje mišem,
+pa sa <code>COPY</code></td>
+<td>„Miš i tastatura su ravnopravni."</td>
+</tr>
+<tr class="even">
+<td>25–35 s</td>
+<td>Otvara se Uređivač starta, svaki red sa cenom u milisekundama</td>
+<td>„Svoj računar možeš da pročitaš."</td>
+</tr>
+<tr class="odd">
+<td>35–45 s</td>
+<td>Ekran povučen nadole kao na Amigi, dva programa odjednom</td>
+<td>„Stare navike, današnji hardver."</td>
+</tr>
+<tr class="even">
+<td>45–55 s</td>
+<td>Pametno spuštanje: slika spuštena na Pero pretvara se u pravi
+format</td>
+<td>„Svaki fajl se otvara svuda."</td>
+</tr>
+<tr class="odd">
+<td>55–65 s</td>
+<td>Deset redova Neo Zena prolazi sitnim slovima, Dijana klima
+glavom</td>
+<td>„Mali sistem, veliki mir."</td>
+</tr>
+<tr class="even">
+<td>65–75 s</td>
+<td>Logo, ime, <em>mirni OS</em>, adresa repoa, napomena „konceptni
+hardver nije potreban"</td>
+<td>„Neo Zen: manje čekanja, više stvaranja."</td>
+</tr>
+</tbody>
+</table>
+<p>Pravila za video: deo o OS-u pokazuje samo ono što radi danas ili je
+jasno označeno <em>planirano</em>; bez Neo 500/2000/4000 hardvera u ovom
+videu; bez slike Boing lopte (ime je samo reč u čast, vidi <a
+href="MASCOT.sr.html">MASCOT.sr.md</a>); muzika iz Neo teme.</p>
+<h2 id="4-neo-anywhere">4. Neo Anywhere</h2>
+<p>Ideja Amiga Anywhere (Amiga Inc. sa intent sistemom Tao Group-a, oko
+2001; godine <strong>treba proveriti</strong>) bila je da jedan mali
+fajl programa radi na mnogo vrsta procesora. AmigaNG ima stranu o tome
+(<a
+href="https://amigang.com/amiga-anywhere/">amigang.com/amiga-anywhere</a>).
+NBPOS već planira dva dela ovoga, pa ova strana samo ih vezuje pod
+jednim imenom i dodaje ono što fali:</p>
+<ul>
+<li><strong>Neo Anywhere programi</strong> (WebAssembly sa WASI, jedan
+fajl za x86_64 i ARM, jednom preveden pri instalaciji): opisano u <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>, koraci 353 i 354.</li>
+<li><strong>Prozor u moj Neo</strong> i <strong>Neo u kartici</strong>
+(tvoja radna površina u pregledaču, živa demo radna površina u
+WebAssembly-ju): opisano u <a
+href="MODERN-OS.sr.html">MODERN-OS.sr.md</a>, korak 355.</li>
+</ul>
+<p>Novo ovde (koraci 393 i 394):</p>
+<ul>
+<li><strong>Jedno ime, jedna značka.</strong> Program koji radi na oba
+procesora i u pregledaču dobija značku <em>Anywhere</em> u Riznici i u
+svom prozoru O programu, pa korisnik zna da će igra ili školska vežba
+raditi i na Raspberry Pi 5 i na demo strani.</li>
+<li><strong>Ponesi svoj Neo.</strong> USB ključ napravljen instalerom
+čuva tvoja <code>ENV:</code> podešavanja, beleške iz Hvatača snova i
+Anywhere programe; utaknut u drugi NBPOS računar (Intel ili ARM), otvara
+istu radnu površinu kao sesiju gosta i ne ostavlja ništa za sobom.
+Inspirisano: Amiga Anywhere (2001), Puppy Linux fajlovi za čuvanje
+(2005), Tails trajna memorija (2009).</li>
+<li><strong>Nikad tuđi oblak.</strong> Anywhere znači <em>na tvojim
+mašinama</em>: bez naloga, bez našeg servera, radi i kad se izvuče
+mrežni kabl (isto pravilo kao u MODERN-OS.sr.md).</li>
+</ul>
+<h2 id="5-sa-osmehom-commodore-usa-i-commodore-os">5. Sa osmehom:
+Commodore USA i Commodore OS</h2>
+<p>Mala, poštena napomena za brošuru i stranu o klasicima. Hoćemo da
+šale budu ljubazne, istinite i o obećanjima, ne o ljudima.</p>
+<p><strong>Šta smo mogli da potvrdimo (izvori sa weba, 29. i 30.
+novembra 2026):</strong></p>
+<ul>
+<li><strong>Commodore USA</strong> je bila mala firma na Floridi,
+osnovana 2010, osnivač Barry Altman, koja je licencirala ime Commodore i
+prodavala obične PC računare u kućištima u retro stilu (PC u obliku
+tastature Commodore 64 i drugi). Izvor: <a
+href="https://en.wikipedia.org/wiki/Commodore_USA">Wikipedia: Commodore
+USA</a>, <a
+href="https://c64-wiki.com/wiki/Commodore_USA">C64-Wiki</a>.</li>
+<li>U <strong>martu 2012</strong> najavila je <strong>Amiga
+Mini</strong>, mali PC sa do Core i7, 16 GB i Blu-ray uređajem, koji
+pokreće <strong>Commodore OS Vision</strong>, <strong>Linux distribuciju
+zasnovanu na Linux Mint-u</strong> sa retro izgledom, ne AmigaOS. Štampa
+ga je tada zvala „bezličnim" i „na Linuxu". Izvori: <a
+href="https://www.theregister.com/2012/03/22/commodore_usa_outs_amiga_mini_desktop_pc/">The
+Register, 22. mart 2012</a>, <a
+href="https://hardware.slashdot.org/story/12/03/22/1241200/amiga-returns-with-lackluster-linux-powered-mini-pc">Slashdot</a>,
+<a href="https://wikipedia.com/wiki/Commodore_OS">Wikipedia: Commodore
+OS</a>, <a
+href="https://lunduke.substack.com/p/remembering-the-linux-based-commodore">Lunduke:
+Remembering the Linux-based Commodore OS</a>.</li>
+<li>Barry Altman je preminuo krajem 2012, a firma je ubrzo stala
+(amiga-news.de, januar 2013). Da li je ijedan Amiga Mini stigao do
+kupaca u većem broju <strong>treba proveriti</strong>; <a
+href="https://anticusa.wordpress.com/amiga-mini-is-dead-already-as-well-as-cos-is-non-compatibile-to-many-standard-x64-machines/">anticusa
+blog</a> je pisao da je Amiga Mini „već mrtav" i da Commodore OS ne radi
+na mnogim običnim x64 mašinama (stav bloga, nismo testirali).</li>
+</ul>
+<p><strong>Pravilo tona:</strong> bez šala na račun Barry-ja Altmana ili
+bilo koga lično; on je preminuo, a mnogo ljudi je tada jednostavno
+volelo staro ime. Šala je o razlici između plakata i proizvoda, a to je
+lekcija koju čuvamo i za sebe.</p>
+<p><strong>Parole koje prolaze pravilo (SR):</strong></p>
+<ul>
+<li><em>Nije presvlaka. Nego promišljanje.</em> Svaki prozor u NBPOS-u
+crta Neo Kit; Linux kutija je gost, ne sloj farbe.</li>
+<li><em>Najavljujemo ono što isporučimo.</em> Svaka mogućnost u
+dokumentaciji nosi [done], [lite] ili „koncept"; ISO je tu da se proba
+danas.</li>
+<li><em>Nasleđe je u navikama, ne u logou.</em></li>
+<li><em>Amiga osećaj koji stvarno možeš da skineš.</em></li>
+<li><em>Bez nostalgije debele koliko nalepnica.</em></li>
+</ul>
+<p><strong>Naša lekcija</strong> (rečeno otvoreno u brošuri): NBPOS je
+na 0,84% procene, radi u QEMU-u i na jednom pravom Threadripper-u, a ARM
+grana nije testirana na pravim pločama. Pošto se šalimo sa preteranim
+obećanjima, ne smemo ih davati: strana poređenja (<a
+href="COMPARISON.sr.html">COMPARISON.sr.md</a>) jasno kaže šta je samo
+plan.</p>
+<h2 id="6-koraci-plana">6. Koraci plana</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>390</td>
+<td><strong>Neo Zen u sistemu:</strong> deset redova kao saveti koji se
+smenjuju na početnom ekranu i u Dijaninom <em>Da li si znao?</em>,
+strana <em>Neo Zen</em> u Pomoći, red u O sistemu; SR i EN</td>
+<td>0,3 čovek-meseca</td>
+</tr>
+<tr class="even">
+<td>391</td>
+<td><strong>Zen provere za programere:</strong>
+<code>scripts/zen-check</code> javlja veličinu osnovne slike, vreme od
+starta do radne površine u QEMU-u i memoriju na radnoj površini, i obara
+CI kad promena to poveća preko zadate granice</td>
+<td>0,5 čovek-meseci</td>
+</tr>
+<tr class="odd">
+<td>392</td>
+<td><strong>Neo Zen video i demo strana:</strong> scenario iz odeljka 3
+renderovan na sledećoj prekretnici, plus mala HTML strana „Neo Zen" sa
+deset redova i živom štopericom starta (SR i EN)</td>
+<td>0,4 čovek-meseca</td>
+</tr>
+<tr class="even">
+<td>393</td>
+<td><strong>Značka Anywhere</strong> u Riznici i O programu, test da
+program sa značkom radi na x86_64, ARM-u (QEMU) i u pregledaču</td>
+<td>0,3 čovek-meseca</td>
+</tr>
+<tr class="odd">
+<td>394</td>
+<td><strong>Ponesi svoj Neo:</strong> sesija gosta sa USB ključa sa
+<code>ENV:</code>, Hvatačem snova i Anywhere programima, ništa ne ostaje
+na domaćinu</td>
+<td>1 čovek-mesec</td>
+</tr>
+<tr class="even">
+<td>395</td>
+<td><strong>Brošura i strana o klasicima:</strong> parole iz odeljka 5,
+tabela poređenja, nadimak <em>mirni OS</em></td>
+<td>0,2 čovek-meseca</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko 2,7 čovek-meseci, još nije dodato u procenu od 5 350
+čovek-meseci. Sve [lite]; bez novih programa.</p>
+<h2 id="7-inspirisano">7. Inspirisano</h2>
+<ul>
+<li>Zen of Amiga, kako su ga zapisali Amiga korisnici (anticusa blog,
+foss.rs; godine treba proveriti)</li>
+<li>Amiga User Interface Style Guide (Commodore, 1991)</li>
+<li>The Zen of Python (Tim Peters, 2004)</li>
+<li>The Zen of Palm (Palm, 2003)</li>
+<li>Amiga Anywhere (Amiga Inc. i Tao Group, 2001)</li>
+<li>Puppy Linux fajlovi za čuvanje (2005), Tails trajna memorija
+(2009)</li>
+</ul>
+</body>
+</html>

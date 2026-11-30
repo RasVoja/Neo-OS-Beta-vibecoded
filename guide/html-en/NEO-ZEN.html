@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Zen and Neo Anywhere</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="neo-zen-and-neo-anywhere">Neo Zen and Neo Anywhere</h1>
+<p><em>Added 30 November 2026. Plan page; nothing here is coded yet.
+Steps 390 to 395 ([lite]). Facts we could not confirm are marked
+<strong>to be checked</strong>.</em></p>
+<p><a href="../html-sr/NEO-ZEN.sr.html">Srpski</a></p>
+<p>Amiga users have long talked about a "Zen of Amiga": the calm feeling
+of a system that is small, quick, open to the user and full of little
+details that someone clearly cared about. The owner asked for the same
+spirit as a named NBPOS principle, <strong>Neo Zen</strong>, with a
+slogan, a promo video plan, and a look at what Amiga users praise today.
+This page also carries <strong>Neo Anywhere</strong> and a
+light-hearted, fact-checked word about the days when an old name was
+promised a lot and delivered little.</p>
+<p>Sources read for this page (opened 29 to 30 November 2026): the "Zen
+of Amiga" pages at <a
+href="https://anticusa.wordpress.com/zen-of-amiga/">anticusa.wordpress.com/zen-of-amiga</a>
+and the <a
+href="https://foss.rs/index.php?threads/zen-of-amiga.2370/">foss.rs "Zen
+of Amiga" thread</a>, <a
+href="https://sites.google.com/site/amigadocuments/">Amiga
+documents</a>, <a href="https://www.amigazen.com/">amigazen.com</a>, <a
+href="https://amigang.com/amiga-anywhere/">AmigaNG: Amiga Anywhere</a>
+and <a href="https://amigang.com/software2/">software</a>, <a
+href="https://anticusa.wordpress.com/amiga-resources-2012/">Amiga
+resources 2012</a>, <a href="https://www.epsilonsworld.com/">Epsilon's
+World</a>, and OSnews, <a
+href="https://www.osnews.com/story/132660/little-things-that-made-amiga-great/">Little
+things that made Amiga great</a>. Several of these pages could not be
+read in full from the build machine; the summary of each one is
+<strong>to be checked</strong> against the page itself before it is
+quoted in marketing.</p>
+<h2 id="1-what-amiga-users-love-and-praise">1. What Amiga users love and
+praise</h2>
+<p>Gathered from the pages above and from the Amiga User Interface Style
+Guide (Commodore, 1991). These are the things that come up again and
+again, not a quote from one person.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What users praise</th>
+<th>Why it matters</th>
+<th>Where NBPOS already has it, or will</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Real multitasking in very little memory</strong>
+(pre-emptive, in 512 KB, 1985)</td>
+<td>the machine never felt "busy"; you kept working while it worked</td>
+<td>Fortress kernel with jobs per CPU (steps 121 to 130); target desk in
+400 to 600 MB (<a href="FEATURES.html">FEATURES.md</a> section 4)</td>
+</tr>
+<tr class="even">
+<td><strong>Workbench and Shell are equals</strong></td>
+<td>the mouse for most, the keyboard for those who want it, both fully
+supported</td>
+<td>Neo DOS next to the desk, LoadWB/LoadDesk (<a
+href="NEO-DOS.html">NEO-DOS.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Readable start-up</strong> (<code>S:Startup-Sequence</code>,
+<code>User-Startup</code>)</td>
+<td>you could see, change and repair how your computer starts</td>
+<td>Startup Editor with the cost of every line (unique feature 21)</td>
+</tr>
+<tr class="even">
+<td><strong>Assigns and logical names</strong> (<code>FONTS:</code>,
+<code>LIBS:</code>, <code>WORK:</code>)</td>
+<td>a place has a name, not a drive letter</td>
+<td><code>ENV:</code>, <code>GUEST:</code>, <code>DEVS:</code> handlers
+(<a href="FILESYSTEM.html">FILESYSTEM.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>RAM disk that grows and shrinks</strong></td>
+<td>fast scratch space without settings</td>
+<td><code>RAM:</code> in Neo DOS</td>
+</tr>
+<tr class="even">
+<td><strong>Datatypes</strong></td>
+<td>every program can open every picture, sound and text format once one
+datatype is installed</td>
+<td>the network as a datatype, Smart Drop converts on the fly (unique
+features 12 and 15)</td>
+</tr>
+<tr class="odd">
+<td><strong>ARexx ports</strong></td>
+<td>programs talk to each other with small scripts</td>
+<td>Neo BASIC and the scripting port plan (<a
+href="NEO-BASIC.html">NEO-BASIC.md</a>)</td>
+</tr>
+<tr class="even">
+<td><strong>Commodities and hotkeys</strong> (Exchange, FKey)</td>
+<td>small helpers you can switch on and off</td>
+<td>residents with Dijana (<a href="RESIDENTS.html">RESIDENTS.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Screens you pull down</strong></td>
+<td>two full-screen programs at once, by hand</td>
+<td>Amiga screen drag (step 128, unique feature 2)</td>
+</tr>
+<tr class="even">
+<td><strong>Small, sharp programs</strong> (DOpus, MUI, YAM, IBrowse,
+OctaMED, ProTracker, PPaint, DeluxePaint)</td>
+<td>one job, done well, often by one person</td>
+<td>Cabinet Pro, Quill, Letter, Sonic Weapon, Arcade Hall (<a
+href="APP-NAMES.html">APP-NAMES.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Version strings</strong> (<code>VERSION</code>,
+<code>$VER:</code>)</td>
+<td>every file says what it is</td>
+<td><code>VER</code> in Neo DOS, every program has <code>$VER:</code>
+(step 137)</td>
+</tr>
+<tr class="even">
+<td><strong>A friendly community and the sense of "our"
+computer</strong></td>
+<td>people help each other, write guides, keep old machines alive</td>
+<td>open repo, starter tasks, <em>If you are coming from…</em> pages (<a
+href="HELP.html">HELP.md</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Running anywhere</strong> (UAE, Amiga Forever, Amiga
+Anywhere, AmigaNG systems on PPC and x86)</td>
+<td>the Amiga lives on in emulators and new systems</td>
+<td>Arcade Hall with FS-UAE, Neo Anywhere (section 4)</td>
+</tr>
+</tbody>
+</table>
+<p>What users of today's Amiga-like systems (AmigaOS 4, MorphOS, AROS,
+as listed on AmigaNG) praise most, from the software and resources
+pages: <strong>instant start</strong> of the system and of programs,
+<strong>one consistent toolkit</strong> (MUI or Zune) across programs,
+<strong>light browsers and mail clients</strong> made for the platform
+(Odyssey, IBrowse, YAM, SimpleMail), <strong>music trackers and
+demoscene tools</strong>, and <strong>ports of free games</strong>
+(exact program lists <strong>to be checked</strong> on each page). The
+complaints are honest too: few modern browsers, little new hardware, and
+a small number of developers. NBPOS learns from both: the calm is worth
+copying, the isolation is not, which is why the Linux box (<a
+href="FEATURES.html">FEATURES.md</a>) brings today's browsers and office
+programs from the first day.</p>
+<h2 id="2-the-neo-zen-principle">2. The Neo Zen principle</h2>
+<p>Ten short lines. They are meant for the splash screen tips, the About
+window, the welcome on first start, and for every developer who adds a
+feature.</p>
+<ol type="1">
+<li><strong>Start in seconds.</strong> If the desk takes longer than a
+cup of coffee to pour, it is a bug.</li>
+<li><strong>Small is a feature.</strong> Every megabyte has to earn its
+place; the base system says how big it is.</li>
+<li><strong>The user is in charge.</strong> Nothing starts, updates or
+uploads without asking, and everything can be undone.</li>
+<li><strong>You can read your own computer.</strong> Start-up, settings
+and logs are plain text in plain places.</li>
+<li><strong>Mouse and keyboard are equals.</strong> Every action has a
+menu, a key and a Neo DOS command.</li>
+<li><strong>One program per job, more inside it.</strong> Grow modes and
+tabs, do not add yet another app.</li>
+<li><strong>Every file opens everywhere.</strong> Formats are the
+system's job (datatypes), not each program's.</li>
+<li><strong>Details are kindness.</strong> A sound, a tip, a remembered
+window position: small care, every day.</li>
+<li><strong>Quiet by default.</strong> No push, no nagging, no ads;
+Dijana speaks when asked.</li>
+<li><strong>Fun is allowed.</strong> Easter eggs, retro looks and games
+are part of the system, and can be switched off.</li>
+</ol>
+<p>It sits beside the official leitmotiv (<em>Ease of look, ease of
+feel, ease of work, and real fun</em>, <a
+href="FEATURES.html">FEATURES.md</a> section 6): the leitmotiv says what
+you feel, Neo Zen says how we build it.</p>
+<p>Inspired by: the "Zen of Amiga" as written down by Amiga users (blog
+pages above, years <strong>to be checked</strong>), the Amiga User
+Interface Style Guide (Commodore, 1991), "The Zen of Python" (Tim
+Peters, PEP 20, 2004), and "The Zen of Palm" (Palm, 2003).</p>
+<h3 id="slogan-and-moniker">Slogan and moniker</h3>
+<p>Main slogan: <strong>Neo Zen: less waiting, more making.</strong></p>
+<p>Others for videos and the brochure:</p>
+<ul>
+<li><em>Small system, big calm.</em></li>
+<li><em>Light in bytes, rich in habits.</em></li>
+<li><em>The whole OS fits in your head.</em></li>
+<li><em>Not a reskin. A rethink.</em> (see section 5)</li>
+<li><em>We announce what we ship.</em> (see section 5)</li>
+</ul>
+<p><strong>Moniker:</strong> "<strong>the calm OS</strong>" (<em>mirni
+OS</em> in Serbian), used as in "Neo Boing Platinum OS, the calm OS".
+Short, says the Zen idea without the word Amiga, and is not, as far as a
+web search shows, a product name of anyone else (<strong>to be
+checked</strong> before printing).</p>
+<h2 id="3-neo-zen-promo-video-script-not-rendered">3. Neo Zen promo
+video (script, not rendered)</h2>
+<p>About 75 seconds, SR and EN versions, 1920×1080, Dijana as the guide.
+Rendered only at a milestone (video rule); this is the plan.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Picture</th>
+<th>Words (EN)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–6 s</td>
+<td>A dark screen, one soft chime, the platinum ball rolls in</td>
+<td>"Remember when your computer was ready before you were?"</td>
+</tr>
+<tr class="even">
+<td>6–15 s</td>
+<td>The real boot of the Lite ISO in QEMU, timer in the corner</td>
+<td>"Neo Boing Platinum OS starts in seconds."</td>
+</tr>
+<tr class="odd">
+<td>15–25 s</td>
+<td>Neo DOS and the desk side by side; the same copy done with the
+mouse, then with <code>COPY</code></td>
+<td>"Mouse and keyboard are equals."</td>
+</tr>
+<tr class="even">
+<td>25–35 s</td>
+<td>Startup Editor opens, every line with its cost in milliseconds</td>
+<td>"You can read your own computer."</td>
+</tr>
+<tr class="odd">
+<td>35–45 s</td>
+<td>A screen pulled down Amiga style, two programs at once</td>
+<td>"Old habits, today's hardware."</td>
+</tr>
+<tr class="even">
+<td>45–55 s</td>
+<td>Smart Drop: a picture dropped on Quill turns into the right
+format</td>
+<td>"Every file opens everywhere."</td>
+</tr>
+<tr class="odd">
+<td>55–65 s</td>
+<td>The ten Neo Zen lines scroll by in small type, Dijana nods</td>
+<td>"Small system, big calm."</td>
+</tr>
+<tr class="even">
+<td>65–75 s</td>
+<td>Logo, name, <em>the calm OS</em>, the repo address, "concept
+hardware not needed" note</td>
+<td>"Neo Zen: less waiting, more making."</td>
+</tr>
+</tbody>
+</table>
+<p>Rules for the video: the OS part shows only what runs today or is
+clearly labelled <em>planned</em>; no Neo 500/2000/4000 hardware in this
+video; no Boing Ball image (the name is a word nod only, see <a
+href="MASCOT.html">MASCOT.md</a>); music from the Neo theme.</p>
+<h2 id="4-neo-anywhere">4. Neo Anywhere</h2>
+<p>The Amiga Anywhere idea (Amiga Inc. with Tao Group's intent, about
+2001; years <strong>to be checked</strong>) was that one small program
+file runs on many kinds of processor. AmigaNG keeps a page about it (<a
+href="https://amigang.com/amiga-anywhere/">amigang.com/amiga-anywhere</a>).
+NBPOS already plans two parts of this, so this page only ties them
+together under one name and adds what is missing:</p>
+<ul>
+<li><strong>Neo Anywhere programs</strong> (WebAssembly with WASI, one
+file for x86_64 and ARM, translated once at install): described in <a
+href="MORPHOS.html">MORPHOS.md</a>, steps 353 and 354.</li>
+<li><strong>Window to my Neo</strong> and <strong>Neo in a tab</strong>
+(your own desk in a browser, a live demo desk in WebAssembly): described
+in <a href="MODERN-OS.html">MODERN-OS.md</a>, step 355.</li>
+</ul>
+<p>New here (steps 393 and 394):</p>
+<ul>
+<li><strong>One name, one badge.</strong> A program that can run on both
+processors and in a browser gets the <em>Anywhere</em> badge in Treasury
+and in its About window, so users know a game or a school exercise will
+also work on the Raspberry Pi 5 and in the demo page.</li>
+<li><strong>Carry your Neo.</strong> A USB stick made with the installer
+keeps your <code>ENV:</code> settings, DreamCatcher notes and Anywhere
+programs; plugged into another NBPOS computer (Intel or ARM), the same
+desk opens as a guest session and leaves nothing behind. Inspired by:
+Amiga Anywhere (2001), Puppy Linux save files (2005), Tails persistent
+storage (2009).</li>
+<li><strong>Never someone else's cloud.</strong> Anywhere means <em>on
+your machines</em>: no account, no server of ours, it works with the
+network cable pulled (same rule as MODERN-OS.md).</li>
+</ul>
+<h2 id="5-with-a-smile-commodore-usa-and-commodore-os">5. With a smile:
+Commodore USA and Commodore OS</h2>
+<p>A small, fair note for the brochure and the classics page. We want
+the jokes to be kind, true and about promises, not about people.</p>
+<p><strong>What we could confirm (web sources, 29 to 30 November
+2026):</strong></p>
+<ul>
+<li><strong>Commodore USA</strong> was a small company in Florida,
+founded in 2010 by Barry Altman, that licensed the Commodore name and
+sold ordinary PCs in retro-styled cases (a Commodore 64-shaped keyboard
+PC and others). Source: <a
+href="https://en.wikipedia.org/wiki/Commodore_USA">Wikipedia: Commodore
+USA</a>, <a
+href="https://c64-wiki.com/wiki/Commodore_USA">C64-Wiki</a>.</li>
+<li>In <strong>March 2012</strong> it announced the <strong>Amiga
+Mini</strong>, a small PC with up to a Core i7, 16 GB and a Blu-ray
+drive, running <strong>Commodore OS Vision</strong>, a <strong>Linux
+distribution based on Linux Mint</strong> with a retro look, not
+AmigaOS. Press at the time called it "lackluster" and "Linux-powered".
+Sources: <a
+href="https://www.theregister.com/2012/03/22/commodore_usa_outs_amiga_mini_desktop_pc/">The
+Register, 22 March 2012</a>, <a
+href="https://hardware.slashdot.org/story/12/03/22/1241200/amiga-returns-with-lackluster-linux-powered-mini-pc">Slashdot</a>,
+<a href="https://wikipedia.com/wiki/Commodore_OS">Wikipedia: Commodore
+OS</a>, <a
+href="https://lunduke.substack.com/p/remembering-the-linux-based-commodore">Lunduke:
+Remembering the Linux-based Commodore OS</a>.</li>
+<li>Barry Altman died at the end of 2012 and the company stopped soon
+after (amiga-news.de, January 2013). Whether any Amiga Mini reached
+buyers in numbers is <strong>to be checked</strong>; the <a
+href="https://anticusa.wordpress.com/amiga-mini-is-dead-already-as-well-as-cos-is-non-compatibile-to-many-standard-x64-machines/">anticusa
+blog</a> wrote that the Amiga Mini was "dead already" and that Commodore
+OS did not run on many standard x64 machines (the blog's view, not
+tested by us).</li>
+</ul>
+<p><strong>Tone rule:</strong> no jokes about Barry Altman or anyone
+personally; he has died, and many people at the time simply loved the
+old name. The joke is about the gap between the poster and the product,
+which is a lesson we keep for ourselves too.</p>
+<p><strong>Slogans that pass the rule (EN):</strong></p>
+<ul>
+<li><em>Not a reskin. A rethink.</em> Every window in NBPOS is drawn by
+Neo Kit; the Linux box is a guest, not a coat of paint.</li>
+<li><em>We announce what we ship.</em> Every feature in the docs carries
+[done], [lite] or "concept"; the ISO is there to try today.</li>
+<li><em>The heritage is in the habits, not in the logo.</em></li>
+<li><em>An Amiga feeling you can actually download.</em></li>
+<li><em>No sticker-deep nostalgia.</em></li>
+</ul>
+<p><strong>Our own lesson</strong> (said openly in the brochure): NBPOS
+is 0.84% of its estimate, runs in QEMU and on one real Threadripper, and
+its ARM branch is untested on real boards. Because we joke about
+over-promising, we must not do it: the comparison page (<a
+href="COMPARISON.html">COMPARISON.md</a>) says plainly what is only a
+plan.</p>
+<h2 id="6-roadmap-steps">6. Roadmap steps</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>390</td>
+<td><strong>Neo Zen in the system:</strong> the ten lines as rotating
+tips on the splash screen and in Dijana's <em>Did you know?</em>, a
+<em>Neo Zen</em> page in Help, the line under About; SR and EN</td>
+<td>0.3 person-months</td>
+</tr>
+<tr class="even">
+<td>391</td>
+<td><strong>Zen checks for developers:</strong>
+<code>scripts/zen-check</code> reports base image size, start-to-desk
+time in QEMU and memory at the desk, and fails CI when a change grows
+them by more than a set limit</td>
+<td>0.5 person-months</td>
+</tr>
+<tr class="odd">
+<td>392</td>
+<td><strong>Neo Zen video and demo page:</strong> the script in section
+3 rendered at the next milestone, plus a small HTML page "Neo Zen" with
+the ten lines and the live boot timer (SR and EN)</td>
+<td>0.4 person-months</td>
+</tr>
+<tr class="even">
+<td>393</td>
+<td><strong>Anywhere badge</strong> in Treasury and About, test that a
+badged program runs on x86_64, ARM (QEMU) and in the browser</td>
+<td>0.3 person-months</td>
+</tr>
+<tr class="odd">
+<td>394</td>
+<td><strong>Carry your Neo:</strong> guest session from a USB stick with
+<code>ENV:</code>, DreamCatcher and Anywhere programs, nothing left on
+the host</td>
+<td>1 person-month</td>
+</tr>
+<tr class="even">
+<td>395</td>
+<td><strong>Brochure and classics page:</strong> the slogans of section
+5, the comparison table, the moniker <em>the calm OS</em></td>
+<td>0.2 person-months</td>
+</tr>
+</tbody>
+</table>
+<p>About 2.7 person-months in all, not yet added to the 5,350
+person-month estimate. All [lite]; no new programs.</p>
+<h2 id="7-inspired-by">7. Inspired by</h2>
+<ul>
+<li>Zen of Amiga, as written by Amiga users (anticusa blog, foss.rs;
+years to be checked)</li>
+<li>Amiga User Interface Style Guide (Commodore, 1991)</li>
+<li>The Zen of Python (Tim Peters, 2004)</li>
+<li>The Zen of Palm (Palm, 2003)</li>
+<li>Amiga Anywhere (Amiga Inc. and Tao Group, 2001)</li>
+<li>Puppy Linux save files (2005), Tails persistent storage (2009)</li>
+</ul>
+</body>
+</html>
