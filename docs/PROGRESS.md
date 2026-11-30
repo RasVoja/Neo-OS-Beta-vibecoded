@@ -2343,3 +2343,25 @@ edges and corners, and that a double click on the title bar maximize.
 - Finished 2 December 2026: the size counts the pointer's last place when the
   button goes up (a quick move and release can come in one report), the
   display's control port holds 256 reports so no press or release is lost.
+## Step 149 (early): the ICE Look, changed on the fly
+
+The owner asked (29 and 30 November 2026) for the ICE Look as the next
+test build, and for looks to change while working ("Facelifting on the
+fly").
+
+- The display service's colours are a small palette record now, read at
+  every drawing (`pal()`): *Neo Silver* (as before) and the *ICE Look*
+  with the QL's MODE 4 colours: black paper on the desk, white paper in
+  windows, black ink, green strip (title bars, the Bar, lit keys), red
+  border, 2 pixels wide, square windows.
+- `SETENV look ice` switches the whole desk at once, windows and
+  programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
+  back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
+  loaded at every start). **Neo+L** switches between the two at once.
+- Not yet: the look chooser at start (step 148), the QL gadgets Move,
+  Resize, Sleep and Esc, ICE 8, the Neo QL font.
+- Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
+  Environment (Sinclair QL, 1986), SuperBASIC `PAPER`, `INK`, `STRIP`,
+  `BORDER` (1984).
+- Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
+  `nbpos-ice-look-preview.png` in the project files.
