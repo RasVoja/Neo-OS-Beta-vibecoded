@@ -1888,6 +1888,23 @@ where the boot stopped, so:
    CD32 (Commodore, 1993), EmulationStation (2012), datatypes (AmigaOS
    3.0, 1992). About 6 person-months. See [THEMES.md](THEMES.md) and
    [GAMES.md](GAMES.md).
+30. Strategy shelf, games that need your own files and the LTDFM
+   soundtrack pack (planned 30 November 2026), steps 382 to 387, no new
+   programs (Arcade grows): 382 free strategy games through Flatpak
+   (Freeciv, OpenTTD with OpenGFX/OpenSFX/OpenMSX, UFO: Alien Invasion,
+   FreeOrion, Widelands, Warzone 2100, Hedgewars) with licence check;
+   383 OpenXcom as "Defenders" (GPL-3.0 engine only, OXCE later, built
+   and kept fresh through Renewal); 384 the *Bring your game files* page
+   (find in Steam/GOG folders, folder or CD/ISO, name and checksum list,
+   copy into `DOCS:Games/`, re-check after updates; also for OpenApoc,
+   Pyskool, ROMs and BIOS files); 385 OpenRA with its own freeware
+   content assistant; 386 the strategy shelf in the Arcade Hall with
+   help pages and DeLorean saves; 387 LTDFM soundtrack pack as a
+   separate optional package, only after a written agreement with the
+   publisher. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
+   on), OpenRA (2010 on), OpenTTD free base sets (year to be checked),
+   licensed soundtracks in Wipeout (Psygnosis, 1995). About 5
+   person-months. See [GAMES.md](GAMES.md).
 
 ## Reset keys and console print lock
 

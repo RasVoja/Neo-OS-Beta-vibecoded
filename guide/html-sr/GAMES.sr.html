@@ -575,6 +575,245 @@ za vožnju sa gorivom i dodacima. Sva imena i crteži su Neo. Oko
 <strong>14 čovek-meseci</strong> (igra, računa se odvojeno od koraka
 sistema); dolazi u <strong>koraku 4</strong> redosleda ispod, posle
 Bloka 70.</p>
+<h2
+id="bolja-strategija-openxcom-i-slobodne-strateške-igre-dodato-30-novembra-2026">Bolja
+strategija: OpenXcom i slobodne strateške igre (dodato 30. novembra
+2026)</h2>
+<p>Vlasnik je pitao da li slobodne igre koje Neo daje mogu da dobiju
+dublju strategiju i da li <strong>OpenXcom</strong> može da dođe sa data
+fajlovima. Kratak odgovor: <strong>OpenXcom je slobodan (GPL-3.0) i Neo
+može da ga isporuči, ali data fajlovi originalnog X-COM-a nisu slobodni
+i Neo ne sme da ih isporuči; korisnik ih donosi iz svoje kopije (Steam
+ili GOG), a Neo pored njega isporučuje potpuno slobodne strateške
+igre.</strong></p>
+<h3 id="openxcom-šta-je-i-šta-traži">OpenXcom: šta je i šta traži</h3>
+<table>
+<tbody>
+<tr class="odd">
+<td>Šta</td>
+<td>Nova implementacija motora otvorenog koda za <em>UFO: Enemy
+Unknown</em> / <em>X-COM: UFO Defense</em> (MicroProse, 1994) i
+<em>X-COM: Terror from the Deep</em> (MicroProse, 1995): globus, gradnja
+baza, istraživanje i taktičke bitke na poteze</td>
+</tr>
+<tr class="even">
+<td>Licenca</td>
+<td><strong>GPL-3.0</strong> (kod); OpenXcom Extended (OXCE), fork koji
+koristi većina velikih modova, takođe GPL-3.0</td>
+</tr>
+<tr class="odd">
+<td>Data fajlovi</td>
+<td><strong>Potrebni i nisu slobodni.</strong> OpenXcom kaže da traži
+„čistu kopiju” originalne igre (<a
+href="https://openxcom.org/?p=916">openxcom.org</a>). Grafika, zvuci,
+muzika i mape pripadaju vlasniku prava (danas Take-Two / 2K; treba
+proveriti). Igra se još prodaje (Steam, GOG), nije abandonware, i Neo
+<strong>ne sme</strong> da stavi fajlove u ISO, u Riznicu ili na
+mirror</td>
+</tr>
+<tr class="even">
+<td>Demo</td>
+<td>Igrivi demo <em>UFO: Enemy Unknown</em> postojao je 1994. (<a
+href="https://www.ufopaedia.org/index.php/Demos_(EU)">UFOpaedia,
+Demos</a>); da li OpenXcom radi sa demo podacima i da li demo sme da se
+deli <strong>treba proveriti</strong>. Do tada: nema dema u paketu</td>
+</tr>
+<tr class="odd">
+<td>Veličina i zahtevi</td>
+<td>Mali: motor nekoliko MB, originalni podaci oko 30 MB (UFO) i 60 MB
+(TFTD); 2D, radi na Raspberry Pi 5 i na svakom Zen 2 ili Intel 10.
+generacije PC-ju; veliki OXCE modovi (The X-Com Files, Final Mod Pack)
+traže više memorije, ali i dalje malo. <strong>[lite]
+kandidat</strong></td>
+</tr>
+<tr class="even">
+<td>Veliki modovi</td>
+<td>Većina velikih modova (The X-Com Files, Final Mod Pack, X-Piratez) i
+dalje <strong>traži originalne podatke</strong> ispod svoje grafike;
+licence se razlikuju od moda do moda, pa se svaki proverava pre nego što
+ga Riznica ponudi (treba proveriti)</td>
+</tr>
+<tr class="odd">
+<td>Srodno</td>
+<td><strong>OpenApoc</strong> (GPL-3.0) radi isto za <em>X-COM:
+Apocalypse</em> (1997) i takođe traži podatke sa originalnog CD-a</td>
+</tr>
+</tbody>
+</table>
+<p><strong>U Neu:</strong> OpenXcom dolazi kao gotova igra u Arkadi pod
+jednostavnim imenom <strong>„Branioci”</strong> (zasnovano na OpenXcom),
+samo motor, sa stranom <em>Donesi fajlove svoje igre</em> ispod. Na
+polici čeka sa sivom koricom i ikonom ključa dok podaci ne stignu.</p>
+<h3 id="arkada-ova-igra-traži-tvoje-fajlove">Arkada: „ova igra traži
+tvoje fajlove”</h3>
+<p>Arkada i Grunch/Obnova tretiraju svaku igru kojoj trebaju korisnikovi
+podaci na isti način, bilo da je OpenXcom, OpenApoc, Pyskool, MAME ROM
+ili BIOS konzole:</p>
+<ol type="1">
+<li><strong>Neo isporučuje samo slobodni motor.</strong> Motor se gradi,
+potpisuje i drži svežim kroz Obnovu kao svaki emulator (<a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>). Zaštićene fajlove Neo nikad
+ne isporučuje, ne preslikava i ne preuzima.</li>
+<li><strong>Jasna strana u Arkadi:</strong> <em>„Ovoj igri trebaju
+fajlovi iz tvoje kopije X-COM: UFO Defense (Steam, GOG ili originalni
+CD). Neo ne može da ti ih da.”</em> Sa tri dugmeta: <strong>Nađi ih na
+ovom računaru</strong> (gleda u uobičajene Steam i GOG foldere, i u
+Linux kutiji), <strong>Izaberi folder ili CD/ISO</strong>, <strong>Gde
+mogu da je kupim?</strong> (otvara stranu prodavnice u Pregledaču, bez
+partnerskih linkova).</li>
+<li><strong>Provera, pa kopija.</strong> Arkada proverava fajlove prema
+spisku imena i kontrolnih suma (kao što MAME proverava komplete
+ROM-ova), kopira ih u folder igre u <code>DOCS:Games/</code> (nikad u
+sistem) i jasno kaže šta nedostaje.</li>
+<li><strong>Ažuriranja ne kvare.</strong> Posle ažuriranja motora kroz
+Obnovu Arkada ponovo proverava fajlove; prethodna verzija motora ostaje
+za povratak jednim klikom.</li>
+<li><strong>Rezerva zna.</strong> DeLorean čuva tvoje sačuvane partije
+i, samo ako štikliraš, kopirane fajlove igre (<a
+href="BACKUP.sr.html">BACKUP.sr.md</a>).</li>
+</ol>
+<p>Inspirisano: podešavanje foldera sa podacima u OpenXcom-u (od 2010),
+provera kompleta ROM-ova u MAME-u (MAME, od 1997), OpenRA pomoćnik
+„instaliraj sadržaj sa originalnog diska ili besplatnog preuzimanja” (od
+2010) i Debianov <code>game-data-packager</code> (2010-te, godinu treba
+proveriti).</p>
+<h3 id="potpuno-slobodne-strateške-igre-bez-spoljnih-podataka">Potpuno
+slobodne strateške igre (bez spoljnih podataka)</h3>
+<p>Dolaze kao gotove igre preko Flatpaka, kao u tabeli gore. Sve licence
+<strong>treba ponovo proveriti</strong> pre izdanja.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Prikazano kao</th>
+<th>Zasnovano na</th>
+<th>Žanr</th>
+<th>Licenca (proveriti)</th>
+<th>Veličina i Lite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Invazija</strong></td>
+<td>UFO: Alien Invasion</td>
+<td>U stilu X-COM-a: globus, baze, istraživanje, bitke odreda na poteze
+u 3D</td>
+<td>GPL-2.0+ kod; podaci uglavnom GPL i CC BY-SA, u Debian main</td>
+<td>~1,5 GB, 3D; <strong>[lite]</strong> na Zen 2 i Intel 10. gen.,
+sporo na Pi 5. <strong>Potpuno slobodan odgovor na X-COM</strong>;
+poslednje izdanje 2.5 (2016), proveriti koliko je živ</td>
+</tr>
+<tr class="even">
+<td><strong>Galaksije</strong></td>
+<td>FreeOrion</td>
+<td>Svemirsko carstvo na poteze (4X)</td>
+<td>GPL-2.0 kod, CC BY-SA 3.0 sadržaj</td>
+<td>~300 MB; <strong>[lite]</strong>, i na Pi 5</td>
+</tr>
+<tr class="odd">
+<td><strong>Civilizacija</strong></td>
+<td>Freeciv</td>
+<td>Gradnja carstva na poteze</td>
+<td>GPL-2.0+</td>
+<td>Mala, 2D; <strong>[lite]</strong>, dobra prva strategija, i na Pi 5;
+igra preko veba i mreže</td>
+</tr>
+<tr class="even">
+<td><strong>Pruge</strong></td>
+<td>OpenTTD sa OpenGFX, OpenSFX, OpenMSX</td>
+<td>Prevoz i ekonomija</td>
+<td>GPL-2.0 (motor i slobodni kompleti grafike, zvuka i muzike)</td>
+<td>Mala, 2D; <strong>[lite]</strong>, radi svuda. <strong>Uzoran
+primer</strong>: počeo je uz originalne podatke <em>Transport Tycoon
+Deluxe</em>, a sada dolazi sa svojim slobodnim kompletima</td>
+</tr>
+<tr class="odd">
+<td><strong>Naseljenici</strong></td>
+<td>Widelands</td>
+<td>Ekonomija i gradnja</td>
+<td>GPL-2.0+</td>
+<td>~400 MB, 2D; <strong>[lite]</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Carstva</strong></td>
+<td>0 A.D.</td>
+<td>Istorijska strategija u realnom vremenu</td>
+<td>GPL-2.0+ kod, CC BY-SA crteži</td>
+<td>Već u tabeli gore</td>
+</tr>
+<tr class="odd">
+<td><strong>Wesnoth</strong></td>
+<td>Battle for Wesnoth</td>
+<td>Fantastična strategija na poteze</td>
+<td>GPL-2.0+</td>
+<td>Već u tabeli gore</td>
+</tr>
+<tr class="even">
+<td><strong>Warzone</strong></td>
+<td>Warzone 2100</td>
+<td>Strategija u realnom vremenu, bliska budućnost</td>
+<td>GPL-2.0+ (oslobodili Pumpkin Studios / Eidos 2004)</td>
+<td>~500 MB, 3D; <strong>[lite]</strong> na Zen 2 i Intel 10. gen.</td>
+</tr>
+<tr class="odd">
+<td><strong>Tenkovi i crvi</strong></td>
+<td>Hedgewars</td>
+<td>Artiljerija na poteze, smešna</td>
+<td>GPL-2.0 kod, mešoviti slobodni crteži</td>
+<td>Mala; <strong>[lite]</strong>, porodična igra</td>
+</tr>
+<tr class="even">
+<td><strong>Komanda</strong></td>
+<td>OpenRA</td>
+<td>Klasična strategija u realnom vremenu</td>
+<td>GPL-3.0 motor</td>
+<td>Traži originalne podatke <em>Command &amp; Conquer</em> / <em>Red
+Alert</em>, koje je EA objavio kao <strong>freeware</strong>
+(2007/2008); OpenRA-in pomoćnik ih sam preuzima, pa Arkada samo upućuje
+na njega. Da li Neo sme da ih preslika <strong>treba proveriti</strong>;
+do tada ne</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preporuka za policu strategija, redom:</strong> prvo Freeciv
+i OpenTTD (najmanji, rade na Pi 5), pa UFO: Alien Invasion kao slobodni
+X-COM, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa <em>Donesi
+fajlove svoje igre</em> za one koji imaju X-COM.</p>
+<h3 id="neo-koncept-igre-sa-ltdfm-muzikom-opcioni-odvojeni-paket">Neo
+koncept igre sa LTDFM muzikom (opcioni, odvojeni paket)</h3>
+<p>Vlasnikov izdavač <strong>LTDFM</strong> (LTDFM Music Global) može da
+dozvoli korišćenje svoje muzike i omota u Neo igrama. Ovo je
+<strong>plan, ne obećanje</strong>, i zavisi od pisanog dogovora.</p>
+<ul>
+<li><strong>Odvojen paket, ne u slobodnom ISO-u.</strong> Muzika i
+crteži pod licencom izdavača <strong>nisu slobodni (nisu GPL ni
+CC)</strong>, pa dolaze kao poseban opcioni paket, npr. <em>Neo
+Soundtrack paket: LTDFM</em>, koji korisnik namerno instalira. GPL igre
+i ISO ostaju potpuno slobodni; igre se igraju i bez paketa, sa slobodnom
+muzikom.</li>
+<li><strong>Šta dogovor mora da kaže (proveriti sa izdavačem):</strong>
+koje numere i slike; smeju li da se <strong>besplatno dele</strong> uz
+igre; na kojim mestima (dodatak uz ISO, preuzimanje iz Riznice, videi,
+demoi); tekst zahvalnice; koliko dugo; smeju li u videe i demoe; kako
+stoje prava izvođača i kolektivne organizacije (npr. SOKOJ u Srbiji;
+proveriti).</li>
+<li><strong>Gde se uklapa:</strong> prvo naše Neo igre:
+<strong>Kristal</strong> (zvuk i čestice već prate muziku),
+<strong>Fliper Kosmos</strong> (jedan sto po albumu),
+<strong>Potjera</strong> (radio u kolima), <strong>Šumski Bane</strong>,
+početak i attract mode Arkadne sale, plus <em>Gramofon</em> plejliste za
+igre. Crteži (omoti, posteri) mogu da postanu sto flipera, pozadine
+Kristala ili ekran za učitavanje, uvek sa imenom autora.</li>
+<li><strong>Zahvalnica u igri.</strong> Svaka numera pokazuje
+<em>izvođač, naslov, LTDFM</em> na strani muzike u igri i na odjavnoj
+špici.</li>
+</ul>
+<p>Inspirisano: muzika za igre licencirana od izdavača, npr.
+<em>Wipeout</em> (Psygnosis, PlayStation, 1995) i <em>Tony Hawk's Pro
+Skater</em> (Neversoft, 1999); pravilo slobodnih igara da neslobodan
+sadržaj ide u odvojen paket (Debian main i non-free, 1990-te).</p>
+<p>Koraci kodiranja 382 do 387, oko 5 čovek-meseci (<a
+href="../../docs/PROGRESS.md">PROGRESS.md</a>). Demo strana i video su planirani za
+milestone (bez renderovanja sada).</p>
 <h2 id="redosled">Redosled</h2>
 <ol type="1">
 <li>Gotove igre i Arkada preko Flatpaka, čim Linux kutija proradi (traže
@@ -583,6 +822,9 @@ Linux kutiju, zvuk i policu sa igrama).</li>
 <li>Velemajstor, Kristal, Fliper Kosmos, Šumski Bane.</li>
 <li>Blok 70, Uskoci, Ponoćni poker, pa Potjera.</li>
 <li>Warblade Neo samo uz licencu.</li>
+<li>Polica strategija: Freeciv i OpenTTD, pa UFO: Alien Invasion,
+FreeOrion i Widelands, pa OpenXcom („Branioci”) sa <em>Donesi fajlove
+svoje igre</em>; LTDFM paket muzike tek posle pisanog dogovora.</li>
 </ol>
 <p>Igre koriste ista pravila pomoći kao ostali programi (<a
 href="HELP.sr.html">HELP.sr.md</a>): jednostavno ime, red „zasnovano na” i

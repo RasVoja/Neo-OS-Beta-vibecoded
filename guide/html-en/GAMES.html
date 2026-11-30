@@ -583,6 +583,251 @@ for driving with fuel and pickups. All names and art are Neo's own.
 About <strong>14 person-months</strong> (a game, counted apart from the
 system steps); it comes in <strong>step 4</strong> of the order below,
 after Block 70.</p>
+<h2
+id="better-strategy-openxcom-and-free-strategy-games-added-30-november-2026">Better
+strategy: OpenXcom and free strategy games (added 30 November 2026)</h2>
+<p>The owner asked whether the free games Neo gives out can get a deeper
+strategy game, and whether <strong>OpenXcom</strong> can come with its
+data files. Short answer: <strong>OpenXcom itself is free (GPL-3.0) and
+Neo can ship it, but the data files of the original X-COM are not free
+and Neo cannot ship them; the user brings them from their own copy
+(Steam or GOG), and Neo ships fully free strategy games next to
+it.</strong></p>
+<h3 id="openxcom-what-it-is-and-what-it-needs">OpenXcom: what it is and
+what it needs</h3>
+<table>
+<tbody>
+<tr class="odd">
+<td>What</td>
+<td>An open-source re-implementation of the engine of <em>UFO: Enemy
+Unknown</em> / <em>X-COM: UFO Defense</em> (MicroProse, 1994) and
+<em>X-COM: Terror from the Deep</em> (MicroProse, 1995): geoscape, base
+building, research and turn-based tactical battles</td>
+</tr>
+<tr class="even">
+<td>Licence</td>
+<td><strong>GPL-3.0</strong> (code); OpenXcom Extended (OXCE), the fork
+most big mods use, is also GPL-3.0</td>
+</tr>
+<tr class="odd">
+<td>Data files</td>
+<td><strong>Needed and not free.</strong> OpenXcom says it needs a
+"vanilla copy" of the original game (<a
+href="https://openxcom.org/?p=916">openxcom.org</a>). The graphics,
+sounds, music and maps belong to the rights holder (today Take-Two / 2K;
+to be checked). The game is still sold (Steam, GOG), so it is not
+abandonware and Neo may <strong>not</strong> put the files in the ISO,
+in Treasury or on a mirror</td>
+</tr>
+<tr class="even">
+<td>Demo</td>
+<td>A playable demo of <em>UFO: Enemy Unknown</em> existed in 1994 (<a
+href="https://www.ufopaedia.org/index.php/Demos_(EU)">UFOpaedia,
+Demos</a>); whether OpenXcom runs on demo data and whether the demo may
+be redistributed is <strong>to be checked</strong>. Until then: no demo
+in the package</td>
+</tr>
+<tr class="odd">
+<td>Size and needs</td>
+<td>Small: the engine is a few MB, the original data about 30 MB (UFO)
+and 60 MB (TFTD); 2D, runs on a Raspberry Pi 5 and on any Zen 2 or Intel
+10th generation PC; big OXCE mods (The X-Com Files, Final Mod Pack) need
+more memory but still little. <strong>[lite] candidate</strong></td>
+</tr>
+<tr class="even">
+<td>Big mods</td>
+<td>Most big mods (The X-Com Files, Final Mod Pack, X-Piratez) still
+<strong>need the original data</strong> under their own art; their
+licences differ mod by mod, so each one is checked before Treasury
+offers it (to be checked)</td>
+</tr>
+<tr class="odd">
+<td>Related</td>
+<td><strong>OpenApoc</strong> (GPL-3.0) does the same for <em>X-COM:
+Apocalypse</em> (1997) and also needs the original CD data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In Neo:</strong> OpenXcom ships as a ready-made game in
+Arcade under the simple name <strong>"Defenders"</strong> (based on
+OpenXcom), engine only, with the <em>Bring your game files</em> page
+below. It waits on the shelf with a grey cover and a key icon until the
+data is there.</p>
+<h3 id="arcade-this-game-needs-your-own-files">Arcade: "this game needs
+your own files"</h3>
+<p>Arcade and Grunch/Renewal treat every game that needs the user's own
+data the same way, whether it is OpenXcom, OpenApoc, Pyskool, a MAME ROM
+or a console BIOS:</p>
+<ol type="1">
+<li><strong>Neo ships only the free engine.</strong> The engine is
+built, signed and kept fresh through Renewal like every emulator (<a
+href="INSTALLER.html">INSTALLER.md</a>). Protected files are never
+shipped, mirrored or downloaded by Neo.</li>
+<li><strong>A clear page in Arcade:</strong> <em>"This game needs files
+from your own copy of X-COM: UFO Defense (Steam, GOG or the original
+CD). Neo cannot give them to you."</em> With three buttons: <strong>Find
+them on this computer</strong> (looks in the usual Steam and GOG
+folders, also in the Linux box), <strong>Choose a folder or a
+CD/ISO</strong>, <strong>Where can I buy it?</strong> (opens the shop
+page in the Browser, no affiliate links).</li>
+<li><strong>Check, then copy.</strong> Arcade checks the files against a
+list of names and checksums (the way MAME checks ROM sets), copies them
+into the game's own folder in <code>DOCS:Games/</code> (never into the
+system), and tells you plainly what is missing.</li>
+<li><strong>Updates do not break it.</strong> After a Renewal update of
+the engine, Arcade checks the files again; the previous engine version
+stays installed for one-click rollback.</li>
+<li><strong>Backup knows.</strong> DeLorean saves your saved games and,
+only if you tick it, the copied game files (<a
+href="BACKUP.html">BACKUP.md</a>).</li>
+</ol>
+<p>Inspired by: the OpenXcom data-folder setup (2010 on), the MAME ROM
+set audit (MAME, 1997 on), OpenRA's "install content from the original
+disc or freeware download" assistant (2010 on), and Debian's
+<code>game-data-packager</code> (2010s, year to be checked).</p>
+<h3 id="fully-free-strategy-games-no-outside-data-needed">Fully free
+strategy games (no outside data needed)</h3>
+<p>These ship as ready-made games through Flatpak like the table above.
+All licences are <strong>to be re-checked</strong> before release.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Shown as</th>
+<th>Based on</th>
+<th>Genre</th>
+<th>Licence (to re-check)</th>
+<th>Size and Lite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Alien Invasion</strong></td>
+<td>UFO: Alien Invasion</td>
+<td>X-COM-style: geoscape, bases, research, turn-based squad battles in
+3D</td>
+<td>GPL-2.0+ code; data mostly GPL and CC BY-SA, packaged in Debian
+main</td>
+<td>~1.5 GB, 3D; <strong>[lite]</strong> on Zen 2 and Intel 10th gen,
+slow on a Pi 5. The <strong>fully free X-COM answer</strong>; last
+release 2.5 (2016), so check how alive it is</td>
+</tr>
+<tr class="even">
+<td><strong>Galaxies</strong></td>
+<td>FreeOrion</td>
+<td>Turn-based space empire (4X)</td>
+<td>GPL-2.0 code, CC BY-SA 3.0 content</td>
+<td>~300 MB; <strong>[lite]</strong>, also on a Pi 5</td>
+</tr>
+<tr class="odd">
+<td><strong>Civilisation</strong></td>
+<td>Freeciv</td>
+<td>Turn-based empire building</td>
+<td>GPL-2.0+</td>
+<td>Small, 2D; <strong>[lite]</strong>, good first strategy, also on a
+Pi 5; web and network play</td>
+</tr>
+<tr class="even">
+<td><strong>Railways</strong></td>
+<td>OpenTTD with OpenGFX, OpenSFX, OpenMSX</td>
+<td>Transport and economy</td>
+<td>GPL-2.0 (engine and the free graphics, sound and music sets)</td>
+<td>Small, 2D; <strong>[lite]</strong>, runs everywhere. The
+<strong>model case</strong>: it began needing the original <em>Transport
+Tycoon Deluxe</em> data and now ships with free sets of its own</td>
+</tr>
+<tr class="odd">
+<td><strong>Settlers</strong></td>
+<td>Widelands</td>
+<td>Economy and building</td>
+<td>GPL-2.0+</td>
+<td>~400 MB, 2D; <strong>[lite]</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Empires</strong></td>
+<td>0 A.D.</td>
+<td>Historical real-time strategy</td>
+<td>GPL-2.0+ code, CC BY-SA art</td>
+<td>Already in the table above</td>
+</tr>
+<tr class="odd">
+<td><strong>Wesnoth</strong></td>
+<td>Battle for Wesnoth</td>
+<td>Turn-based fantasy strategy</td>
+<td>GPL-2.0+</td>
+<td>Already in the table above</td>
+</tr>
+<tr class="even">
+<td><strong>Warzone</strong></td>
+<td>Warzone 2100</td>
+<td>Real-time strategy, near future</td>
+<td>GPL-2.0+ (released by Pumpkin Studios / Eidos in 2004)</td>
+<td>~500 MB, 3D; <strong>[lite]</strong> on Zen 2 and Intel 10th
+gen</td>
+</tr>
+<tr class="odd">
+<td><strong>Tanks and worms</strong></td>
+<td>Hedgewars</td>
+<td>Turn-based artillery, funny</td>
+<td>GPL-2.0 code, mixed free art</td>
+<td>Small; <strong>[lite]</strong>, family game</td>
+</tr>
+<tr class="even">
+<td><strong>Command</strong></td>
+<td>OpenRA</td>
+<td>Classic real-time strategy</td>
+<td>GPL-3.0 engine</td>
+<td>Needs the original <em>Command &amp; Conquer</em> / <em>Red
+Alert</em> data, which EA released as <strong>freeware</strong>
+(2007/2008); OpenRA's own assistant downloads it, so Arcade only points
+to that assistant. Whether Neo may mirror those files is <strong>to be
+checked</strong>; until then it does not</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation for the strategy shelf, in order:</strong>
+Freeciv and OpenTTD first (smallest, run on a Pi 5), then UFO: Alien
+Invasion as the free X-COM, FreeOrion and Widelands, then OpenXcom
+("Defenders") with <em>Bring your game files</em> for those who own
+X-COM.</p>
+<h3
+id="neo-concept-games-with-ltdfm-music-optional-separate-package">Neo
+concept games with LTDFM music (optional, separate package)</h3>
+<p>The owner's publisher <strong>LTDFM</strong> (LTDFM Music Global) may
+allow its music and cover art to be used in Neo games. This is a
+<strong>plan, not a promise</strong>, and it depends on a written
+agreement.</p>
+<ul>
+<li><strong>Separate package, not in the free ISO.</strong> Music and
+art under the publisher's licence are <strong>not free (not GPL or
+CC)</strong>, so they come as their own optional package, e.g. <em>Neo
+Soundtrack Pack: LTDFM</em>, which the user installs on purpose. The GPL
+games and the ISO stay fully free; the games still play with free music
+without the pack.</li>
+<li><strong>What the agreement must say (to be checked with the
+publisher):</strong> which tracks and pictures; may they be
+<strong>redistributed for free</strong> with the games; on which
+platforms (ISO extra, Treasury download, videos, demos); attribution
+text; how long; may they be streamed in videos and demos; what happens
+with artists' rights and collecting societies (e.g. SOKOJ in Serbia; to
+be checked).</li>
+<li><strong>Where it fits:</strong> Neo's own games first:
+<strong>Crystal</strong> (sound and particles already follow the music),
+<strong>Cosmos Pinball</strong> (one table per album),
+<strong>Potjera</strong> (the radio in the car), <strong>Forest
+Bane</strong>, the Arcade Hall start and attract mode, plus
+<em>Gramophone</em> playlists for the games. The art (covers, posters)
+can become a Pinball table, a Crystal background set or a loading
+screen, always with the artist's name.</li>
+<li><strong>Credits in the game.</strong> Every track shows <em>artist,
+title, LTDFM</em> in the game's music page and the end credits.</li>
+</ul>
+<p>Inspired by: game soundtracks licensed from labels, e.g.
+<em>Wipeout</em> (Psygnosis, PlayStation, 1995) and <em>Tony Hawk's Pro
+Skater</em> (Neversoft, 1999); the free-game rule of keeping non-free
+content in a separate package (Debian main and non-free, 1990s).</p>
+<p>Coding steps 382 to 387, about 5 person-months (<a
+href="../../docs/PROGRESS.md">PROGRESS.md</a>). A demo page and a video are planned
+for a milestone (no render now).</p>
 <h2 id="order">Order</h2>
 <ol type="1">
 <li>Ready-made games and Arcade through Flatpak, as soon as the Linux
@@ -591,6 +836,10 @@ box runs (needs the Linux box, sound and the games shelf).</li>
 <li>Grandmaster, Crystal, Cosmos Pinball, Forest Bane.</li>
 <li>Block 70, Uskoks, Midnight Poker, then Potjera (Pursuit).</li>
 <li>Warblade Neo only with a licence.</li>
+<li>Strategy shelf: Freeciv and OpenTTD, then UFO: Alien Invasion,
+FreeOrion and Widelands, then OpenXcom ("Defenders") with <em>Bring your
+game files</em>; the LTDFM soundtrack pack only after a written
+agreement.</li>
 </ol>
 <p>Games use the same help rules as other programs (<a
 href="HELP.html">HELP.md</a>): the simple name, the "based on" line, and a
