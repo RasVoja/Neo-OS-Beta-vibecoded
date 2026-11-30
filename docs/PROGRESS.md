@@ -2273,3 +2273,23 @@ volume, BOOTLOG usb and the GUI Restart work. Fixed after it:
   Idea for later: a "Zen index" after the benchmark (78 lines of BOOTLOG,
   the owner's joke on 42).
 - Test list: [REAL-PC-TEST.md](REAL-PC-TEST.md) (4g) and its Serbian copy.
+
+## Serbian Cyrillic keyboard and the mouse wheel (30 November 2026)
+
+The owner's priorities after the fifth report ("equality of the scripts").
+
+- Serbian Cyrillic layout in neo-keys (љ њ е р т з у и о п ш ђ, а с д ф г
+  х ј к л ч ћ ж, ѕ џ ц в б н м); Left Alt + Shift and the Bar's box go US ›
+  SR (Latin) › СР (Cyrillic) › US. The font gains all Serbian Cyrillic
+  letters. Layout op 4 sets Cyrillic. Full Cyrillic support (menus, a
+  Cyrillic UI language) comes later.
+- The mouse wheel: the kernel passes wheel steps (USB report protocol,
+  virtio REL_WHEEL) to the display service (`POINTER_WHEEL`, 13), which
+  hands them to the window under the pointer (`EVENT_WHEEL`, 20). Neo DOS's
+  terminal keeps 300 lines and scrolls back three lines a step, with a bar
+  on the right; new text or a key brings the live screen back.
+- Inspired by: the Serbian Cyrillic layout (Yugoslav standard JUS, 1980s),
+  the scroll wheel (Microsoft IntelliMouse, 1996).
+- Window resize (step 139) stays on its branch: growing and the double
+  click work, the drag back to its own size does not pass the test yet.
+
