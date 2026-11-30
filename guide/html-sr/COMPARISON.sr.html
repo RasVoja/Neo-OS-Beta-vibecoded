@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Windows 11, moderni Linux i NBPOS: pošteno poređenje</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="windows-11-moderni-linux-i-nbpos-pošteno-poređenje">Windows 11,
+moderni Linux i NBPOS: pošteno poređenje</h1>
+<p><em>Dodato 30. novembra 2026. <strong>Procena, ne test.</strong>
+Brojke za Windows 11 i Linux su tipične vrednosti iz njihovih
+objavljenih zahteva i uobičajenog iskustva (treba proveriti na trenutnim
+stranama proizvođača); kolona NBPOS kaže šta postoji danas, a šta je
+samo plan.</em></p>
+<p><a href="../html-en/COMPARISON.html">English</a></p>
+<p>Vlasnik je pitao kako cela Neo ideja danas stoji prema
+<strong>Windows 11</strong> (24H2/25H2) i <strong>modernom Linux
+desktopu</strong> (Ubuntu 24.04 LTS ili Fedora Workstation 41 i novija,
+GNOME). Ovo su kategorije u kojima NBPOS želi da se takmiči. Dve NBPOS
+kolone nas drže poštenim: <strong>Lite danas</strong> (kod u ovom repou,
+oko 0,84% procene za 1.0, testiran u QEMU-u i na jednom pravom PC-ju) i
+<strong>Lite 1.0 cilj</strong> (plan u <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>, još nije stvaran).</p>
+<p>Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za <em>Lite
+1.0 cilj</em> je ono čemu težimo, pa je u <em>kurzivu</em>.</p>
+<h2 id="zbirna-tabela">Zbirna tabela</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kategorija</th>
+<th>Windows 11</th>
+<th>Moderni Linux (Ubuntu / Fedora)</th>
+<th>NBPOS Lite danas</th>
+<th>NBPOS Lite 1.0 cilj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Veličina i brzina instalacije</td>
+<td>●●○○○</td>
+<td>●●●○○</td>
+<td>●●●●● (sićušan, ali malo unutra)</td>
+<td><em>●●●●○</em></td>
+</tr>
+<tr class="even">
+<td>2. Intel/AMD i ARM</td>
+<td>●●●●○</td>
+<td>●●●●●</td>
+<td>●●○○○ (ARM nije testiran)</td>
+<td><em>●●●●○</em></td>
+</tr>
+<tr class="odd">
+<td>3. Lakoća korišćenja</td>
+<td>●●●○○</td>
+<td>●●●○○</td>
+<td>●○○○○ (samo prva radna površina)</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="even">
+<td>4. Kvalitet alata</td>
+<td>●●●●●</td>
+<td>●●●●○</td>
+<td>●○○○○</td>
+<td><em>●●●●○</em> (sa Linux kutijom)</td>
+</tr>
+<tr class="odd">
+<td>5. Odziv i korisnički doživljaj</td>
+<td>●●●○○</td>
+<td>●●●●○</td>
+<td>●●●●○ (mali, brz, ali malo toga radi)</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="even">
+<td>6. Lako održavanje i instalacija</td>
+<td>●●●○○</td>
+<td>●●●●○</td>
+<td>●●●○○</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="odd">
+<td>7. Edukativna i radna vrednost</td>
+<td>●●○○○</td>
+<td>●●●●○</td>
+<td>●●●○○ (čitljiv kod)</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="even">
+<td>8. Jedinstvene mogućnosti</td>
+<td>●●○○○</td>
+<td>●●●○○</td>
+<td>●●○○○</td>
+<td><em>●●●●●</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>U jednoj rečenici:</strong> Windows 11 danas pobeđuje
+programima i podrškom za hardver, Linux otvorenošću i ARM-om, a NBPOS je
+mali, brz i čitljiv početak čije prave prednosti (mir, čitljivost, Amiga
+navike, jedan program po poslu) su još uglavnom na papiru.</p>
+<h2 id="1-veličina-i-brzina-instalacije-procena">1. Veličina i brzina
+instalacije (procena)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Windows 11</th>
+<th>Moderni Linux</th>
+<th>NBPOS Lite danas</th>
+<th>NBPOS Lite 1.0 cilj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Preuzimanje</td>
+<td>ISO oko 5,5 do 7 GB</td>
+<td>ISO oko 2,5 do 6 GB</td>
+<td><strong>ISO oko 17 MB</strong> (gradnja od 29. novembra 2026)</td>
+<td>oko 1,5 do 2,5 GB sa osnovom Linux kutije</td>
+</tr>
+<tr class="even">
+<td>Na disku posle instalacije</td>
+<td>oko 25 do 40 GB; najmanji disk 64 GB</td>
+<td>oko 8 do 15 GB; preporučeno 25 GB</td>
+<td>radi sa ISO-a; par MB na disku</td>
+<td>osnova oko 2 do 3 GB; programi Linux kutije posebno (Flatpak)</td>
+</tr>
+<tr class="odd">
+<td>Vreme instalacije na SSD</td>
+<td>oko 15 do 30 min plus ažuriranja i restarti</td>
+<td>oko 8 do 20 min</td>
+<td>još nema (živi ISO; instaler je plan, <a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>)</td>
+<td>ispod 10 min, jedan plan običnim rečenicama pre bilo kakvog
+upisa</td>
+</tr>
+<tr class="even">
+<td>Od starta do radne površine</td>
+<td>oko 15 do 30 s</td>
+<td>oko 10 do 25 s</td>
+<td>par sekundi u QEMU-u (prva radna površina)</td>
+<td>ispod 5 s na NVMe (cilj), procena 5 do 8 s na referentnom Zen 2</td>
+</tr>
+<tr class="odd">
+<td>Potreban nalog</td>
+<td>Microsoft nalog u Home podešavanju (postoje zaobilaznice)</td>
+<td>ne</td>
+<td>ne</td>
+<td>ne, nikad</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-kompatibilnost-intelamd-grana-i-arm-grana">2. Kompatibilnost:
+Intel/AMD grana i ARM grana</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Windows 11</th>
+<th>Moderni Linux</th>
+<th>NBPOS Lite danas</th>
+<th>NBPOS Lite 1.0 cilj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>x86_64</td>
+<td>vrlo široko, ali strog spisak procesora (zvanično Intel 8. gen, AMD
+Zen+ i noviji) i TPM 2.0</td>
+<td>vrlo široko, i stari PC-ji</td>
+<td>QEMU, jedan pravi Threadripper PRO 3945WX sa Arc B580 (više ispravki
+iz njegovih izveštaja)</td>
+<td>referenca Zen 2 i Intel 10. gen, stariji PC-ji sa isključenim
+efektima (Neo Revive)</td>
+</tr>
+<tr class="even">
+<td>ARM</td>
+<td>Snapdragon laptopovi, emulacija x64 (Prism); bez Raspberry
+Pi-ja</td>
+<td>odlično: Raspberry Pi, serveri, mnogo ploča</td>
+<td><strong>samo QEMU <code>virt</code>; nije testirano na pravim
+pločama; otvoren je povremeni pad kernela</strong></td>
+<td>Raspberry Pi 5 kao najmanja mašina</td>
+</tr>
+<tr class="odd">
+<td>Drajveri</td>
+<td>drajveri proizvođača za skoro sve</td>
+<td>u kernelu za većinu hardvera; neki Wi-Fi i štampači teži</td>
+<td>sopstveni mali drajveri (USB, NVMe, virtio, framebuffer)</td>
+<td>Linux kao domen drajvera za ostalo (specifikacija, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-lakoća-korišćenja">3. Lakoća korišćenja</h2>
+<ul>
+<li><strong>Windows 11:</strong> poznat većini ljudi; ali podešavanja su
+podeljena između Podešavanja i Kontrolne table, a sistem gura naloge,
+oblak i predloge.</li>
+<li><strong>Linux (GNOME):</strong> čist i miran; neki poslovi se i
+dalje završavaju u terminalu, a svaka distribucija je malo
+drugačija.</li>
+<li><strong>NBPOS danas:</strong> prva radna površina, Neo DOS i
+nekoliko malih programa; niko ga još ne treba koristiti za svakodnevni
+rad.</li>
+<li><strong>NBPOS cilj:</strong> Lak i Pro režim, jedan program po
+poslu, pomoć koja zna odakle dolaziš, Dijana koja nikad ne prekida, isti
+tasteri svuda.</li>
+</ul>
+<h2 id="4-kvalitet-i-upotrebljivost-alata">4. Kvalitet i upotrebljivost
+alata</h2>
+<ul>
+<li><strong>Windows 11:</strong> najširi izbor programa i igara; Office,
+Adobe i većina komercijalnog softvera.</li>
+<li><strong>Linux:</strong> odlični slobodni alati (LibreOffice, GIMP,
+Kdenlive, Blender, Firefox), Steam sa Proton-om za mnoge igre; neki
+komercijalni alati fale.</li>
+<li><strong>NBPOS danas:</strong> Neo DOS komande, Merač, Kalkulator,
+prvi alati za prozore; korisno za testiranje, ne za rad.</li>
+<li><strong>NBPOS cilj:</strong> izvorni Neo programi za svakodnevne
+poslove (Ormar, Pero, Pismo, Album, Sonic Weapon) i <strong>isti
+slobodni Linux programi</strong> u Linux kutiji, sa Neo imenima koja
+kažu na čemu su zasnovani (jedinstvena mogućnost 11).</li>
+</ul>
+<h2 id="5-odziv-i-korisnički-doživljaj">5. Odziv i korisnički
+doživljaj</h2>
+<ul>
+<li><strong>Windows 11:</strong> brz na novom hardveru; ažuriranja u
+pozadini, indeksiranje i telemetrija mogu da ga učine zauzetim; Start
+meni pokazuje predloge.</li>
+<li><strong>Linux:</strong> obično lagan i brz; GNOME animacije glatke
+na modernoj grafici.</li>
+<li><strong>NBPOS danas:</strong> vrlo mali i brz jer radi vrlo malo;
+prozor se pomera sa 60 slika u sekundi u QEMU-u.</li>
+<li><strong>NBPOS cilj:</strong> pokazivač unutar jedne slike, programi
+za manje od 0,3 s na referentnom PC-ju, ništa u pozadini bez tvog da (<a
+href="FEATURES.sr.html">FEATURES.sr.md</a> odeljak 4).</li>
+</ul>
+<h2 id="6-lakoća-održavanja-i-instaliranja-programa">6. Lakoća
+održavanja i instaliranja programa</h2>
+<ul>
+<li><strong>Windows 11:</strong> Windows Update je automatski ali
+nametnut, sa restartima; programi iz Prodavnice, sa sajtova i iz
+winget-a, svaki se ažurira na svoj način.</li>
+<li><strong>Linux:</strong> jedan menadžer paketa ažurira sve; Flatpak
+za desktop programe; retki kvarovi pri velikim nadogradnjama.</li>
+<li><strong>NBPOS danas:</strong> živi ISO; još nema šta da se
+održava.</li>
+<li><strong>NBPOS cilj:</strong> Grunch Obnova ažurira sistem kao celinu
+sa putem nazad, DeLorean pokazuje prošlost pre nego što je vratiš,
+podešavanja kao verzije u <code>ENV:</code>, instaler koji može da
+poništi ono što je dodao.</li>
+</ul>
+<h2 id="7-edukativna-i-radna-vrednost">7. Edukativna i radna
+vrednost</h2>
+<ul>
+<li><strong>Windows 11:</strong> dobar za učenje alata koje koristi
+većina kancelarija; sam sistem je zatvoren.</li>
+<li><strong>Linux:</strong> odličan za učenje kako računari rade; sve je
+otvoreno, ali toga ima mnogo.</li>
+<li><strong>NBPOS danas:</strong> mali Rust kernel i programi koje možeš
+da pročitaš za jedno popodne, dokumentovani na dva jezika; dobar za
+učenje kako OS startuje.</li>
+<li><strong>NBPOS cilj:</strong> sistem kao udžbenik: čitljiv start, Neo
+DOS i Neo BASIC, Školska klupa i Dečja soba, strane <em>Ako dolaziš
+sa…</em>, svaka jedinstvena ideja kreditovana tamo odakle je došla.</li>
+</ul>
+<h2 id="8-jedinstvene-mogućnosti-akcenat">8. Jedinstvene mogućnosti
+(akcenat)</h2>
+<p>Šta NBPOS planira, a ni Windows 11 ni uobičajeni Linux desktop nemaju
+odmah (ceo spisak sa „najbliže drugde" u <a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>):</p>
+<ul>
+<li>Amiga povlačenje ekrana na današnjim PC-jima ([done, prvi deo])</li>
+<li>Tri navike za restart odjednom: DOS, Amiga i RISC OS ([done])</li>
+<li>Uređivač starta sa cenom svakog reda</li>
+<li>Otvoreni prevod desnim klikom, bez mreže (klasa LibreTranslate, ne
+usluga u oblaku)</li>
+<li>Pametno spuštanje koje pokaže šta će uraditi pre nego što
+pustiš</li>
+<li>DeLorean: vidi prošlost pre nego što se vratiš u nju</li>
+<li>Podešavanja kao verzije u <code>ENV:</code></li>
+<li>Vidžeti kao ekran iza programa</li>
+<li>Neo Zen: veličina, vreme starta i memorija provereni pri svakoj
+promeni (korak 391)</li>
+</ul>
+<h2 id="gde-nbpos-nije-dokazan">Gde NBPOS nije dokazan</h2>
+<p>Rečeno jasno, da se gornja tabela ne čita kao obećanje:</p>
+<ul>
+<li>Urađeno je <strong>0,84% procene za 1.0</strong> (oko 7 160 sati od
+5 350 čovek-meseci).</li>
+<li>Testiran samo u QEMU-u i na <strong>jednom pravom PC-ju</strong>
+(Threadripper PRO 3945WX, Arc B580).</li>
+<li><strong>ARM nije testiran</strong> na pravom hardveru i ima otvoren
+povremeni pad kernela.</li>
+<li>Još nema instalera, Linux kutije, pregledača ni kancelarijskih
+programa.</li>
+<li>Sve brojke za Lite 1.0 su inženjerske procene prema sličnim
+sistemima (Haiku, lagani Linux desktopi, Raspberry Pi OS), ne
+merenja.</li>
+</ul>
+<p>Izvori za brojke za Windows i Linux (treba ponovo proveriti pre
+štampe): Microsoft, <em>Windows 11 specifications and system
+requirements</em>; Ubuntu, <em>Ubuntu Desktop system requirements</em>;
+Fedora, <em>Fedora Workstation hardware overview</em>.</p>
+<p>Vidi i: <a href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a>, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a> odeljak 4, <a
+href="STATUS.sr.html">STATUS.sr.md</a>.</p>
+</body>
+</html>

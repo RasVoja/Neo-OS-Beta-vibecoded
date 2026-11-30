@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Windows 11, a modern Linux desktop and NBPOS: an honest
+comparison</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="windows-11-a-modern-linux-desktop-and-nbpos-an-honest-comparison">Windows
+11, a modern Linux desktop and NBPOS: an honest comparison</h1>
+<p><em>Added 30 November 2026. <strong>An estimate, not a test.</strong>
+Windows 11 and Linux figures are typical values from their own published
+requirements and common experience (to be checked against each vendor's
+current pages); the NBPOS column says what exists today and what is only
+a plan.</em></p>
+<p><a href="../html-sr/COMPARISON.sr.html">Srpski</a></p>
+<p>The owner asked how the whole Neo idea stands today against
+<strong>Windows 11</strong> (24H2/25H2) and a <strong>modern Linux
+desktop</strong> (Ubuntu 24.04 LTS or Fedora Workstation 41 and later,
+GNOME). These are the categories NBPOS wants to compete in. Two NBPOS
+columns keep us honest: <strong>Lite today</strong> (the code in this
+repo, about 0.84% of the 1.0 estimate, tested in QEMU and on one real
+PC) and <strong>Lite 1.0 target</strong> (the plan in <a
+href="FEATURES.html">FEATURES.md</a>, not yet real).</p>
+<p>Scores: ●●●●● best of the three · ●○○○○ weakest. A score for <em>Lite
+1.0 target</em> is what we aim for, so it is in <em>italics</em>.</p>
+<h2 id="summary-table">Summary table</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Windows 11</th>
+<th>Modern Linux (Ubuntu / Fedora)</th>
+<th>NBPOS Lite today</th>
+<th>NBPOS Lite 1.0 target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Size and install speed</td>
+<td>●●○○○</td>
+<td>●●●○○</td>
+<td>●●●●● (tiny, but little inside)</td>
+<td><em>●●●●○</em></td>
+</tr>
+<tr class="even">
+<td>2. Intel/AMD and ARM</td>
+<td>●●●●○</td>
+<td>●●●●●</td>
+<td>●●○○○ (ARM untested)</td>
+<td><em>●●●●○</em></td>
+</tr>
+<tr class="odd">
+<td>3. Ease of use</td>
+<td>●●●○○</td>
+<td>●●●○○</td>
+<td>●○○○○ (first desk only)</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="even">
+<td>4. Quality of the tools</td>
+<td>●●●●●</td>
+<td>●●●●○</td>
+<td>●○○○○</td>
+<td><em>●●●●○</em> (with the Linux box)</td>
+</tr>
+<tr class="odd">
+<td>5. Responsiveness and UX</td>
+<td>●●●○○</td>
+<td>●●●●○</td>
+<td>●●●●○ (small, fast, but little to do)</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="even">
+<td>6. Easy to maintain and install</td>
+<td>●●●○○</td>
+<td>●●●●○</td>
+<td>●●●○○</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="odd">
+<td>7. Learning and workflow value</td>
+<td>●●○○○</td>
+<td>●●●●○</td>
+<td>●●●○○ (readable code)</td>
+<td><em>●●●●●</em></td>
+</tr>
+<tr class="even">
+<td>8. Unique features</td>
+<td>●●○○○</td>
+<td>●●●○○</td>
+<td>●●○○○</td>
+<td><em>●●●●●</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>In one sentence:</strong> Windows 11 wins on programs and
+hardware support today, Linux wins on openness and ARM, and NBPOS is a
+small, fast, readable start whose real advantages (calm, readable,
+Amiga-style habits, one program per job) are still mostly on paper.</p>
+<h2 id="1-size-and-install-speed-estimate">1. Size and install speed
+(estimate)</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Windows 11</th>
+<th>Modern Linux</th>
+<th>NBPOS Lite today</th>
+<th>NBPOS Lite 1.0 target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Download</td>
+<td>ISO about 5.5 to 7 GB</td>
+<td>ISO about 2.5 to 6 GB</td>
+<td><strong>ISO about 17 MB</strong> (29 November 2026 build)</td>
+<td>about 1.5 to 2.5 GB with the Linux box base</td>
+</tr>
+<tr class="even">
+<td>On disk after install</td>
+<td>about 25 to 40 GB; minimum disk 64 GB</td>
+<td>about 8 to 15 GB; recommended 25 GB</td>
+<td>runs from the ISO; a few MB on disk</td>
+<td>base about 2 to 3 GB; Linux box programs extra (Flatpak)</td>
+</tr>
+<tr class="odd">
+<td>Install time on an SSD</td>
+<td>about 15 to 30 min plus updates and restarts</td>
+<td>about 8 to 20 min</td>
+<td>none yet (live ISO; installer is a plan, <a
+href="INSTALLER.html">INSTALLER.md</a>)</td>
+<td>under 10 min, one plan shown in plain sentences before any
+write</td>
+</tr>
+<tr class="even">
+<td>Start to desk</td>
+<td>about 15 to 30 s</td>
+<td>about 10 to 25 s</td>
+<td>a few seconds in QEMU (first desk)</td>
+<td>under 5 s on NVMe (goal), 5 to 8 s estimated on the Zen 2
+reference</td>
+</tr>
+<tr class="odd">
+<td>Account needed</td>
+<td>Microsoft account in Home setup (workarounds exist)</td>
+<td>no</td>
+<td>no</td>
+<td>no, never</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-compatibility-intelamd-branch-and-arm-branch">2.
+Compatibility: Intel/AMD branch and ARM branch</h2>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Windows 11</th>
+<th>Modern Linux</th>
+<th>NBPOS Lite today</th>
+<th>NBPOS Lite 1.0 target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>x86_64</td>
+<td>very wide, but strict CPU list (Intel 8th gen, AMD Zen+ and later
+officially) and TPM 2.0</td>
+<td>very wide, old PCs too</td>
+<td>QEMU, one real Threadripper PRO 3945WX with Arc B580 (several fixes
+from its reports)</td>
+<td>Zen 2 and Intel 10th gen reference, older PCs with effects off (Neo
+Revive)</td>
+</tr>
+<tr class="even">
+<td>ARM</td>
+<td>Snapdragon laptops, x64 emulation (Prism); no Raspberry Pi</td>
+<td>excellent: Raspberry Pi, servers, many boards</td>
+<td><strong>QEMU <code>virt</code> only; untested on real boards; an
+intermittent kernel panic is open</strong></td>
+<td>Raspberry Pi 5 as the minimum machine</td>
+</tr>
+<tr class="odd">
+<td>Drivers</td>
+<td>vendor drivers for nearly everything</td>
+<td>in the kernel for most hardware; some Wi-Fi and printers harder</td>
+<td>own small drivers (USB, NVMe, virtio, framebuffer)</td>
+<td>Linux as a driver domain for the rest (spec, <a
+href="FEATURES.html">FEATURES.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-ease-of-use">3. Ease of use</h2>
+<ul>
+<li><strong>Windows 11:</strong> familiar to most people; but settings
+are split between Settings and Control Panel, and the system pushes
+accounts, cloud and suggestions.</li>
+<li><strong>Linux (GNOME):</strong> clean and calm; some tasks still end
+in a terminal, and every distribution is a little different.</li>
+<li><strong>NBPOS today:</strong> a first desk, Neo DOS and a few small
+programs; nobody should use it for daily work yet.</li>
+<li><strong>NBPOS target:</strong> Easy and Pro modes, one program per
+job, help that knows where you came from, Dijana who never interrupts,
+the same keys everywhere.</li>
+</ul>
+<h2 id="4-quality-and-usefulness-of-the-tools">4. Quality and usefulness
+of the tools</h2>
+<ul>
+<li><strong>Windows 11:</strong> the widest choice of programs and
+games; Office, Adobe and most commercial software.</li>
+<li><strong>Linux:</strong> excellent free tools (LibreOffice, GIMP,
+Kdenlive, Blender, Firefox), Steam with Proton for many games; some
+commercial tools missing.</li>
+<li><strong>NBPOS today:</strong> Neo DOS commands, Meter, Calculator,
+first window tools; useful for testing, not for work.</li>
+<li><strong>NBPOS target:</strong> native Neo programs for everyday jobs
+(Cabinet, Quill, Letter, Album, Sonic Weapon) and <strong>the same free
+Linux programs</strong> in the Linux box, with Neo names that say what
+they are based on (unique feature 11).</li>
+</ul>
+<h2 id="5-responsiveness-and-user-experience">5. Responsiveness and user
+experience</h2>
+<ul>
+<li><strong>Windows 11:</strong> fast on new hardware; background
+updates, indexing and telemetry can make it feel busy; the Start menu
+shows suggestions.</li>
+<li><strong>Linux:</strong> usually light and quick; GNOME animations
+smooth on modern graphics.</li>
+<li><strong>NBPOS today:</strong> very small and quick because it does
+very little; window moves at 60 frames a second in QEMU.</li>
+<li><strong>NBPOS target:</strong> pointer within one frame, programs in
+under 0.3 s on the reference PC, nothing in the background without your
+yes (<a href="FEATURES.html">FEATURES.md</a> section 4).</li>
+</ul>
+<h2 id="6-ease-of-maintenance-and-installing-programs">6. Ease of
+maintenance and installing programs</h2>
+<ul>
+<li><strong>Windows 11:</strong> Windows Update is automatic but forced,
+with restarts; programs from the Store, from websites and from winget,
+each updated its own way.</li>
+<li><strong>Linux:</strong> one package manager updates everything;
+Flatpak for desktop programs; rare breakage on major upgrades.</li>
+<li><strong>NBPOS today:</strong> a live ISO; nothing to maintain
+yet.</li>
+<li><strong>NBPOS target:</strong> Grunch Renewal updates the system as
+a whole with a way back, DeLorean shows the past before you restore it,
+settings as versions in <code>ENV:</code>, an installer that can undo
+what it added.</li>
+</ul>
+<h2 id="7-learning-and-workflow-value">7. Learning and workflow
+value</h2>
+<ul>
+<li><strong>Windows 11:</strong> good for learning the tools most
+offices use; the system itself is closed.</li>
+<li><strong>Linux:</strong> excellent for learning how computers work;
+everything is open, but there is a lot of it.</li>
+<li><strong>NBPOS today:</strong> a small Rust kernel and programs you
+can read in an afternoon, documented in two languages; good for learning
+how an OS starts.</li>
+<li><strong>NBPOS target:</strong> the system as a textbook: readable
+start-up, Neo DOS and Neo BASIC, School desk and Kids' room, <em>If you
+are coming from…</em> pages, every unique idea credited to where it came
+from.</li>
+</ul>
+<h2 id="8-unique-features-the-accent">8. Unique features (the
+accent)</h2>
+<p>What NBPOS plans that neither Windows 11 nor a usual Linux desktop
+does out of the box (full list with "closest elsewhere" in <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>):</p>
+<ul>
+<li>Amiga screen drag on today's PCs ([done, first part])</li>
+<li>Three reset habits at once: DOS, Amiga and RISC OS ([done])</li>
+<li>Startup Editor with the cost of every line</li>
+<li>Open Translation by right-click, offline (LibreTranslate class, not
+a cloud service)</li>
+<li>Smart Drop that shows what it will do before you let go</li>
+<li>DeLorean: see the past before you go back to it</li>
+<li>Settings as versions in <code>ENV:</code></li>
+<li>Widgets as a screen behind the programs</li>
+<li>Neo Zen: size, start time and memory checked on every change (step
+391)</li>
+</ul>
+<h2 id="where-nbpos-is-not-proven">Where NBPOS is not proven</h2>
+<p>Said plainly, so the table above is not read as a promise:</p>
+<ul>
+<li><strong>0.84% of the 1.0 estimate</strong> is done (about 7,160
+hours of 5,350 person-months).</li>
+<li>Tested only in QEMU and on <strong>one real PC</strong>
+(Threadripper PRO 3945WX, Arc B580).</li>
+<li><strong>ARM is untested</strong> on real hardware and has an open
+intermittent kernel panic.</li>
+<li>No installer, no Linux box, no browser and no office programs
+yet.</li>
+<li>All Lite 1.0 figures are engineering estimates from comparable
+systems (Haiku, light Linux desktops, Raspberry Pi OS), not
+measurements.</li>
+</ul>
+<p>Sources for Windows and Linux figures (to be checked again before
+printing): Microsoft, <em>Windows 11 specifications and system
+requirements</em>; Ubuntu, <em>Ubuntu Desktop system requirements</em>;
+Fedora, <em>Fedora Workstation hardware overview</em>.</p>
+<p>See also: <a href="NEO-ZEN.html">NEO-ZEN.md</a>, <a
+href="FEATURES.html">FEATURES.md</a> section 4, <a
+href="STATUS.html">STATUS.md</a>.</p>
+</body>
+</html>
