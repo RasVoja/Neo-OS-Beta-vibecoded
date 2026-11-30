@@ -1,6 +1,6 @@
 # Neo Zen i Neo Anywhere
 
-*Dodato 30. novembra 2026. Strana plana; ništa ovde još nije kodirano. Koraci 390 do 395 ([lite]). Činjenice koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
+*Dodato 30. novembra 2026. Strana plana; ništa ovde još nije kodirano. Koraci 390 do 396 ([lite]). Činjenice koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
 
 [English](NEO-ZEN.md)
 
@@ -125,8 +125,9 @@ Mala, poštena napomena za brošuru i stranu o klasicima. Hoćemo da šale budu 
 | 393 | **Značka Anywhere** u Riznici i O programu, test da program sa značkom radi na x86_64, ARM-u (QEMU) i u pregledaču | 0,3 čovek-meseca |
 | 394 | **Ponesi svoj Neo:** sesija gosta sa USB ključa sa `ENV:`, Hvatačem snova i Anywhere programima, ništa ne ostaje na domaćinu | 1 čovek-mesec |
 | 395 | **Brošura i strana o klasicima:** parole iz odeljka 5, tabela poređenja, nadimak *mirni OS* | 0,2 čovek-meseca |
+| 396 | **Grafikon poređenja u promo materijalu:** grafikon iz [COMPARISON.sr.md](COMPARISON.sr.md) (`docs/img/comparison-sr.svg`, PNG za štampu) u brošuri, na strani o klasicima i na poslednjem slajdu Neo Zen videa, uvek sa redom *procena, ne test*; ponovo se crta kad se ocena promeni | 0,1 čovek-meseca |
 
-Ukupno oko 2,7 čovek-meseci, još nije dodato u procenu od 5 350 čovek-meseci. Sve [lite]; bez novih programa.
+Ukupno oko 2,8 čovek-meseci, još nije dodato u procenu od 5 350 čovek-meseci. Sve [lite]; bez novih programa.
 
 ## 7. Inspirisano
 

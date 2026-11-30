@@ -10,6 +10,9 @@ Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *
 
 ## Zbirna tabela
 
+![Grafikon: Windows 11, moderni Linux, NBPOS Lite danas i cilj Lite 1.0 u osam kategorija, ocene 1 do 5 (procena)](img/comparison-sr.svg)
+
+
 | Kategorija | Windows 11 | Moderni Linux (Ubuntu / Fedora) | NBPOS Lite danas | NBPOS Lite 1.0 cilj |
 | --- | --- | --- | --- | --- |
 | 1. Veličina i brzina instalacije | ●●○○○ | ●●●○○ | ●●●●● (sićušan, ali malo unutra) | *●●●●○* |

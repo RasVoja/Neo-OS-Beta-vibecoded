@@ -10,6 +10,9 @@ Scores: ●●●●● best of the three · ●○○○○ weakest. A score fo
 
 ## Summary table
 
+![Bar chart: Windows 11, modern Linux, NBPOS Lite today and the Lite 1.0 target in eight categories, scores 1 to 5 (estimate)](img/comparison-en.svg)
+
+
 | Category | Windows 11 | Modern Linux (Ubuntu / Fedora) | NBPOS Lite today | NBPOS Lite 1.0 target |
 | --- | --- | --- | --- | --- |
 | 1. Size and install speed | ●●○○○ | ●●●○○ | ●●●●● (tiny, but little inside) | *●●●●○* |
