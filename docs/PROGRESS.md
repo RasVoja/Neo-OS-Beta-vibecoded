@@ -2220,3 +2220,12 @@ project). Fixed:
 - Neo DOS 0.7.
 - A numbered test list for the next build is in
   [REAL-PC-TEST.md](REAL-PC-TEST.md) (4f) and its Serbian copy.
+
+## The close animation
+
+The owner asked (30 November 2026) for a small animation when a window
+closes. A closed window's outline now shrinks to its middle in six
+frames (about a tenth of a second), two outlines a step apart, in the
+accent colour, whether it is closed with its X, by its program or with
+Neo+W. A close box for widgets comes with the widgets themselves.
+Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).

@@ -469,6 +469,13 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
             sl.draw(s, w);
         }
     }
+    if let Some((r, f)) = desk.vanish {
+        // Two outlines, the second a step further in.
+        for k in [f, f + 1] {
+            let (x, y, w, h) = vanish_at(r, k);
+            s.frame(x, y, w, h, ACCENT);
+        }
+    }
     bar(s, now, windows);
     dog.draw(s);
     menu(s);
@@ -546,6 +553,16 @@ struct Slide {
     into: bool,
 }
 const SLIDE_FRAMES: i32 = 8;
+
+/// A closed window's outline shrinking to its middle (the owner's report,
+/// 30.11.2026): frames done of `VANISH_FRAMES`, about 20 ms each, and
+/// where the window was. Inspired by: the zoom rectangles of the Finder
+/// (Macintosh, 1984).
+const VANISH_FRAMES: i32 = 6;
+fn vanish_at((x, y, w, h): Rect, frame: i32) -> Rect {
+    let (dw, dh) = (w * frame / (VANISH_FRAMES + 1), h * frame / (VANISH_FRAMES + 1));
+    (x + dw / 2, y + dh / 2, (w - dw).max(2), (h - dh).max(2))
+}
 
 impl Slide {
     /// Where the picture is now.
@@ -1311,6 +1328,8 @@ struct Desk {
     screen: Option<ProgramScreen>,
     /// A window sliding to or from the Bar (step 129).
     slide: Option<Slide>,
+    /// A closed window's shrinking outline: where it was, and the frame.
+    vanish: Option<(Rect, i32)>,
     /// The Welcome window's picture, kept while it is closed.
     welcome_pic: *mut u32,
 }
@@ -1429,6 +1448,13 @@ impl Desk {
     }
 
     /// The next frame of a slide; returns the area to draw (step 129).
+    /// The next frame of a closed window's outline, until it is gone.
+    fn tick_vanish(&mut self) -> Option<Rect> {
+        let (r, f) = self.vanish?;
+        self.vanish = (f + 1 < VANISH_FRAMES).then_some((r, f + 1));
+        Some(r)
+    }
+
     fn tick_slide(&mut self) -> Option<Rect> {
         let mut sl = self.slide?;
         let before = sl.at();
@@ -1692,6 +1718,10 @@ impl Desk {
     /// its own).
     fn remove(&mut self, i: usize) -> Rect {
         let mut area = self.windows[i].map_or((0, 0, 0, 0), |w| w.area());
+        if let Some(w) = self.windows[i].filter(|w| !w.hidden) {
+            let (ww, wh) = w.size();
+            self.vanish = Some(((w.at.0, w.at.1, ww, wh), 0));
+        }
         if let Some(w) = self.windows[i] {
             // A program's window picture goes back to the system; the
             // Welcome window's is kept for next time.
@@ -1853,6 +1883,7 @@ fn neo_main() -> i64 {
         freed: 0,
         screen: None,
         slide: None,
+        vanish: None,
         welcome_pic,
     };
     let mut dog = Dijana::new();
@@ -2014,6 +2045,9 @@ fn neo_main() -> i64 {
         }
         // Each turn of the loop is about 20 ms (it sleeps two ticks).
         if let Some(r) = dog.tick(20) {
+            add(r);
+        }
+        if let Some(r) = desk.tick_vanish() {
             add(r);
         }
         if let Some(r) = desk.tick_slide() {
