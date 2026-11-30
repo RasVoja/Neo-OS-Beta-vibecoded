@@ -82,4 +82,29 @@ Nine more themes over the same theme file (K7), Neo Kit classes (K1) and Neo ico
 
 What Neo Kit gains for them: blur behind panels and live window previews in the compositor (K19, K23), a Bar that can be split, docked or moved (K21, K22, K23), access letters and Tab order in every dialog (K18), an iconify gadget (K25) and precise number fields with print units (K26). **Steps 316 to 324**, about **6 person-months** ([THEMES.md](THEMES.md)).
 
+## Three console looks (added 29 November 2026)
+
+Three more themes over the same theme file (K7); details and credits in [THEMES.md](THEMES.md). Every one is **[lite]** and follows *Respecting console brands* below.
+
+| # | Theme | What it brings to Neo Kit | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| K27 | **Lilac Pad** | Lilac and light grey, round four-colour buttons that always carry text, L and R switch tabs, an optional tilted floor backdrop | Super Famicom and Super Nintendo (Nintendo, 1990 and 1991) |
+| K28 | **Turbo Black** | Black with sharp corners, two modes in one file: 8-bit (red accent, grid) and 16-bit (blue accent, chrome title bars), three and six button pad maps | Sega Master System (Sega, 1985/1986); Mega Drive / Genesis (Sega, 1988/1989) |
+| K29 | **Night Cat** | Black and red-orange with a purple variant, heavy bevels and soft shading, a keypad overlay with the shortcuts of the program in front | Atari Jaguar (Atari Corp., 1993) |
+
+What Neo Kit gains for them: tab switching by shoulder keys in every program (K27), theme modes inside one theme file (K28) and the keypad overlay panel that every program can fill (K29). **Steps 376 to 378 and 381** ([THEMES.md](THEMES.md)); the Arcade Hall skins are steps 379 and 380 ([GAMES.md](GAMES.md)).
+
+## Respecting console brands (added 29 November 2026)
+
+Rule set by Vojin, 29 November 2026. It holds for every theme of the system, every Arcade Hall skin, the Disc mode skins of Gramophone, and the demos and videos that show them.
+
+1. **We take only the palette, the layout and the feel.** Never the artwork itself.
+2. **Every look and skin has a Neo name** (Gold Cabinet, Lilac Pad, Turbo Black, Night Cat, Silver Remote, Blue Disc). The name of a console or its maker appears only in the "Inspired by" credit, as a plain fact of where the idea came from.
+3. **No logos, wordmarks, mascots or game characters; no original fonts, start sounds, jingles, boot animations or box art.** Every picture, font and sound is drawn or recorded for Neo.
+4. **No protected names in the product.** Theme and skin files, menus and Settings show only the Neo name; the credit is in the info panel.
+5. **No ROMs, BIOS or firmware are shipped.** Only what the owners allow to be shared freely (the free ROMs on mamedev.org, the Spectrum ROMs that Amstrad allows) comes with Neo.
+6. **Living, protective brands are left out.** No PlayStation look or skin is made (Vojin, 29 November 2026): the brand is alive and its owner protects it closely. The same holds for consoles on sale today, unless the owner allows it.
+7. **If a brand owner asks, the look is changed or removed**, without argument.
+8. **A check in the tools.** The theme and skin tools warn when a file uses a name from a list of protected names, and the theme picker shows the credit next to each look (step 381).
+
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).

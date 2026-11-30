@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Modern rivals: what NBPOS takes from today's systems</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="modern-rivals-what-nbpos-takes-from-todays-systems">Modern
+rivals: what NBPOS takes from today's systems</h1>
+<p><strong>English</strong> · <a href="../html-sr/MODERN-OS.sr.html">Srpski</a> ·
+Research and plan, 29 November 2026</p>
+<p>Most of NBPOS learns from the classics (AmigaOS, classic Mac, BeOS,
+RISC OS, Plan 9). This page looks the other way: at systems and projects
+that are new or still moving in 2026, and asks one question of each:
+<em>what does it do that would make the ideal OS better, and what should
+we not copy?</em> The owner asked about FlowOS, HexOS, AnyVM and
+"Anywhere OS"; we added the research systems that matter most for an "OS
+with a human face" (Redox, Theseus, Fuchsia, Qubes OS, NixOS, MINIX
+3).</p>
+<p>Everything taken from here is <strong>[lite]</strong>: software only,
+on ordinary x86_64 and ARM computers, no Neo hardware needed. Coding
+steps <strong>355 to 360</strong> at the end. Every idea carries its
+<em>Inspired by</em> credit.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>What it is (2026)</th>
+<th>The one idea worth taking</th>
+<th>NBPOS step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FlowOS</strong></td>
+<td>A desktop that runs inside a web browser</td>
+<td>Your desk reachable from any browser</td>
+<td>355</td>
+</tr>
+<tr class="even">
+<td><strong>Friend OS</strong> and the "Anywhere OS" idea</td>
+<td>A browser "meta OS"; an OS you reach from anywhere</td>
+<td>The same, but on <em>your</em> computer, never someone's cloud</td>
+<td>355</td>
+</tr>
+<tr class="odd">
+<td><strong>HexOS</strong></td>
+<td>A friendly face on TrueNAS for home servers</td>
+<td>Home server in a few clicks, backup to a friend</td>
+<td>356</td>
+</tr>
+<tr class="even">
+<td><strong>AnyVM</strong></td>
+<td>One command boots BSD, Haiku, Plan 9, Redox, RISC OS in QEMU</td>
+<td>Other systems as guests, one click</td>
+<td>357</td>
+</tr>
+<tr class="odd">
+<td><strong>Redox OS</strong>, <strong>MINIX 3</strong></td>
+<td>Rust microkernel OS; self-healing microkernel OS</td>
+<td>Drivers that crash and come back without you noticing</td>
+<td>358</td>
+</tr>
+<tr class="even">
+<td><strong>Theseus OS</strong></td>
+<td>Research OS that swaps its parts while running</td>
+<td>Update a system service without restarting</td>
+<td>358</td>
+</tr>
+<tr class="odd">
+<td><strong>NixOS</strong></td>
+<td>The whole system described in one file</td>
+<td>Your whole setup as one recipe you can take to a new PC</td>
+<td>358</td>
+</tr>
+<tr class="even">
+<td><strong>Qubes OS</strong></td>
+<td>Security by isolation, window borders coloured by trust</td>
+<td>Window colour tells you how far to trust a program</td>
+<td>359</td>
+</tr>
+<tr class="odd">
+<td><strong>Fuchsia</strong></td>
+<td>Google's capability-based OS</td>
+<td>A plain-language permission card before the first run</td>
+<td>359</td>
+</tr>
+<tr class="even">
+<td><strong>Android, macOS, Google research</strong></td>
+<td>Live Caption, Switch Access, head pointer</td>
+<td>Captions, switches and head mouse, all on the device</td>
+<td>360</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-systems">The systems</h2>
+<h3 id="flowos-web-desktop-2020s">FlowOS (web desktop, 2020s)</h3>
+<p><strong>What it is:</strong> "the customizable webOS", an open-source
+desktop with windows, apps and a file system that runs inside a browser
+tab, built on WinBox (windows), BrowserFS (files) and the Ultraviolet
+web proxy. MIT licence, GitHub organisation Flow-Works, several
+maintainers over the years and a separate FlowOS Legacy line. It is a
+hobby project, not a full OS: there is no kernel under it, the browser
+is the kernel.</p>
+<p><strong>What is good:</strong> zero install. Anyone with a browser
+sees a desktop at once, on a school PC, a Chromebook or a phone.</p>
+<p><strong>What NBPOS takes:</strong> two things. (1) <strong>Neo in a
+tab</strong>: our HTML demos already show NBPOS in a browser; they grow
+into one <em>live</em> demo desk (WebAssembly build of Neo Kit drawing,
+real Neo DOS commands on a pretend disk) linked from the README, so a
+curious person tries NBPOS before downloading the ISO. (2)
+<strong>Window to my Neo</strong> (below, Friend OS).</p>
+<p><strong>What we do not take:</strong> the web proxy for getting
+around school filters. NBPOS is for schools, not against them.</p>
+<p><em>Inspired by: FlowOS (web desktop, 2020s).</em></p>
+<h3
+id="friend-os-friend-software-labs-2014-open-source-2017-and-the-anywhere-os">Friend
+OS (Friend Software Labs, 2014; open source 2017) and the "Anywhere
+OS"</h3>
+<p><strong>What it is:</strong> Friend OS is a "meta operating system":
+a server core (Friend Core, in C) and an HTML5 desktop (Friend
+Workspace) you open from any browser. Its last listed release is 1.2.8
+(December 2021), so it is quiet now. "Anywhere OS" is not one product;
+Forrester (2022) used the phrase for an OS that is <em>cloud-hosted,
+reachable from another OS and instantly available anywhere</em>, with
+Windows 365 Cloud PC and ChromeOS Flex as examples.</p>
+<p><strong>What is good:</strong> your desk follows you. You are at a
+friend's house, at school or on a phone, and your own desk, files and
+programs are one link away.</p>
+<p><strong>What NBPOS takes:</strong> <strong>Window to my Neo</strong>
+(SR: <em>Prozor u moj Neo</em>). Settings › Sharing › <em>Reach this
+computer from a browser</em>. Your own NBPOS computer serves its desk to
+a browser (noVNC-style, over WebSocket and TLS), first on the home
+network only, later through your own relay or a WireGuard link, never
+through a Neo company server. Each device must be paired once with a
+code shown on the Neo screen; Lock shows who is connected; a ribbon on
+the real screen says "seen from: phone of Ana" while it lasts. Kids'
+room off by default.</p>
+<p><strong>What we do not take:</strong> the cloud. An "Anywhere OS"
+that lives in someone else's data centre is a rented computer; Neo stays
+yours, offline-first, and works with the network cable pulled. Friend OS
+also mixed in a blockchain token; nothing like that in Neo.</p>
+<p><em>Inspired by: Friend OS (Friend Software Labs, 2014/2017), FlowOS
+(web desktop, 2020s), Windows 365 Cloud PC (Microsoft, 2021), VNC
+(Olivetti and Oracle Research Lab, 1998), noVNC (2010).</em></p>
+<h3 id="hexos-eshtek-announced-2024">HexOS (Eshtek, announced 2024)</h3>
+<p><strong>What it is:</strong> a paid, friendly management layer on top
+of TrueNAS SCALE for home servers, the first "Powered by TrueNAS"
+partner (July 2024). Guided set-up of disks, one-click apps (Plex,
+Jellyfin), and in the November 2026 update a file explorer, folder
+encryption, CPU and memory charts, virtual machines from a URL and
+<strong>Buddy Backup</strong>: an encrypted copy of your data on a
+friend's HexOS box. Price US<span
+class="math inline">199<em>l</em><em>i</em><em>f</em><em>e</em><em>t</em><em>i</em><em>m</em><em>e</em><em>i</em><em>n</em><em>e</em><em>a</em><em>r</em><em>l</em><em>y</em><em>a</em><em>c</em><em>c</em><em>e</em><em>s</em><em>s</em>, <em>U</em><em>S</em></span>299
+after. Reviews in mid 2026 called it slow to deliver; the November 2026
+update caught up.</p>
+<p><strong>What is good:</strong> a NAS for people who are not NAS
+people. You say <em>what</em> you want (photos safe, films on the TV),
+not <em>how</em> (RAID levels, datasets, ACLs).</p>
+<p><strong>What NBPOS takes:</strong> <strong>Home Server</strong> (SR:
+<em>Kućni server</em>), a mode of Settings and Cabinet, not a new
+program (the grow-a-program rule). Pick the disks, pick "keep two
+copies" or "keep it fast", tick <em>Photos</em>, <em>Films</em>,
+<em>Backups for this house</em>; NBPOS makes a mirrored pool (btrfs
+RAID1 or ZFS mirror where the licence and kernel allow), shared folders
+(<code>NAS:</code> on every other Neo in the house, through
+<code>p9fs</code> and SMB for Windows and Mac), Jellyfin for the TV, and
+DeLorean backups of the other PCs. <strong>Buddy Backup</strong> is
+DeLorean's new target: an encrypted copy (restic-style, the key never
+leaves you) to a friend's NBPOS over Syncthing or the Window link, both
+sides choosing how much space to lend.</p>
+<p><strong>What we do not take:</strong> an online account to reach your
+own files at home. HexOS's local access still went through its online
+identity in 2026; in NBPOS the home server works with the internet off,
+forever, and is free.</p>
+<p><em>Inspired by: HexOS (Eshtek, 2024), TrueNAS SCALE (iXsystems,
+2022), CrashPlan peer-to-peer backup to friends (Code42, 2007),
+Syncthing (2013), restic (2015).</em></p>
+<h3 id="anyvm-anyvm-org-2020s">AnyVM (anyvm-org, 2020s)</h3>
+<p><strong>What it is:</strong> "Run any VM anywhere": one Python file
+that downloads a ready cloud image and boots it in QEMU on Linux, macOS
+or Windows. FreeBSD, OpenBSD, NetBSD, illumos, Haiku, the Hurd, Plan 9,
+ReactOS, RISC OS, Redox and many Linux systems. It gives a web VNC on
+<code>localhost:6080</code>, shares a folder into the guest (rsync,
+sshfs, NFS, 9p and others) and runs a command inside the guest after
+<code>--</code>. MIT licence.</p>
+<p><strong>What is good:</strong> a museum of operating systems, each
+one line away. Perfect for an OS that loves its ancestors.</p>
+<p><strong>What NBPOS takes:</strong> <strong>Guests</strong> (SR:
+<em>Gosti</em>), a mode of the Linux box (the place where NBPOS already
+runs Linux programs), not a new program. A shelf of free systems with
+their logos: Haiku, AROS, FreeDOS, Plan 9 (9front), Redox, RISC OS
+Direct where its licence allows, ReactOS, a BSD. One click downloads a
+checked image (signed list in Treasury, checksums shown), starts it
+under KVM in a Neo window, and binds <code>GUEST:</code> in Cabinet to
+its shared folder over 9P, which <code>p9fs</code> already speaks. Neo
+DOS gets <code>GUEST HAIKU</code>, <code>GUEST LIST</code> and
+<code>GUEST REDOX RUN "uname -a"</code>. The Classics page (Amiga, Mac,
+BeOS, RISC OS fans) links straight to it; the Kids' room shows it as a
+"computer museum".</p>
+<p><strong>What we do not take:</strong> proprietary images (old Mac OS
+ROMs, Kickstart, Windows). Neo offers only what is free to give; users
+who own a licence can add their own image by drag and drop.</p>
+<p><em>Inspired by: AnyVM (anyvm-org, 2020s), QEMU (Fabrice Bellard,
+2003), GNOME Boxes (2011), UTM gallery (macOS and iOS, 2019).</em></p>
+<h3 id="redox-os-2015-and-minix-3-2005-drivers-that-come-back">Redox OS
+(2015) and MINIX 3 (2005): drivers that come back</h3>
+<p><strong>What it is:</strong> Redox is a Unix-like microkernel OS
+written in Rust, MIT licence, moving fast in 2026: it compiled Rust and
+Cargo on itself (January), got Vulkan and Node.js (February), better
+real-hardware support (April), a GTK3 back end and fractional scaling
+for its Orbital desktop (June), an io_uring-like API and NUMA (August).
+Its drivers run as ordinary user programs and every resource has a
+URL-like <em>scheme</em> (<code>file:</code>, <code>tcp:</code>,
+<code>disk:</code>), very close to Amiga device names. MINIX 3 (Andrew
+Tanenbaum's group, 2005) added the <em>reincarnation server</em>: when a
+driver crashes, it is restarted and the system carries on.</p>
+<p><strong>What is good:</strong> a broken driver is a hiccup, not a
+crash.</p>
+<p><strong>What NBPOS takes:</strong> Fortress already runs drivers
+outside the kernel (Rust services on seL4, Genode later). Step 358 adds
+the <strong>Guardian</strong> (SR: <em>Čuvar</em>): it watches every
+driver and service, restarts a crashed one within a second, replays the
+open requests it can, and says so in plain words in the Bar ("The sound
+driver stumbled and is back"). Three crashes in a minute and it stops,
+keeps the old version and offers to send a report. Redox's schemes
+confirm the Neo DOS device names we already have (<code>NET:</code>,
+<code>ENV:</code>, <code>CD0:</code>); no change needed, only the
+credit.</p>
+<p><em>Inspired by: MINIX 3 reincarnation server (Vrije Universiteit
+Amsterdam, 2005), Redox OS (2015), Erlang/OTP supervisors (Ericsson,
+1998).</em></p>
+<h3 id="theseus-os-rice-and-yale-2020">Theseus OS (Rice and Yale,
+2020)</h3>
+<p><strong>What it is:</strong> a research OS in Rust (OSDI 2020) made
+of many tiny cells that can be replaced while the system runs ("live
+evolution"), keeping almost no state that crosses cell borders, so a
+part can be swapped or recovered without a reboot.</p>
+<p><strong>What NBPOS takes:</strong> <strong>Swap without
+restart</strong> inside Renewal, for Neo's own services: a new version
+of the network service, Datatypes or the Bar is loaded beside the old
+one, the open ports move over, and the old one leaves. A full restart is
+needed only for the Fortress kernel itself. Renewal's <em>What is
+new</em> says which updates were swapped live.</p>
+<p><em>Inspired by: Theseus OS (Kevin Boos and Lin Zhong, Rice
+University and Yale, OSDI 2020), Erlang hot code loading (Ericsson,
+1990s), Linux livepatch (2015).</em></p>
+<h3 id="nixos-eelco-dolstra-nix-2003-nixos-2006">NixOS (Eelco Dolstra,
+Nix 2003, NixOS 2006)</h3>
+<p><strong>What it is:</strong> the whole system, packages and settings,
+written as one file; build it again anywhere and you get the same
+system. Every change is a new <em>generation</em> you can boot back into
+(we already credit this for <code>ENV:</code> versions).</p>
+<p><strong>What NBPOS takes:</strong> <strong>Neo Recipe</strong> (SR:
+<em>Recept</em>), without the programming language. Settings › <em>Take
+my Neo with me</em> writes one readable text file: installed programs
+from Treasury, theme, Bar, <code>ENVARC:</code> settings, Home Server
+shares, Guests. On a new PC the installer (or <code>RECIPE APPLY</code>
+in Neo DOS) reads it, shows the plan in sentences like the installer
+already does, and builds the same Neo. Documents travel with DeLorean,
+not in the recipe.</p>
+<p><em>Inspired by: NixOS (Eelco Dolstra, 2003/2006), Fedora Kickstart
+(Red Hat, 1999), Apple Migration Assistant (2003).</em></p>
+<h3 id="qubes-os-invisible-things-lab-2012">Qubes OS (Invisible Things
+Lab, 2012)</h3>
+<p><strong>What it is:</strong> "a reasonably secure operating system":
+every task runs in its own lightweight virtual machine, and every window
+border has the colour of the domain it comes from (red for untrusted,
+green for banking, and so on), so a fake window cannot pretend to be a
+trusted one.</p>
+<p><strong>What NBPOS takes:</strong> a new UI model not seen in any
+retro OS: <strong>Trust colours</strong> (SR: <em>Boje poverenja</em>).
+A thin strip in the title bar, chosen by the system and impossible for a
+program to paint over: none for Neo's own programs, blue for Treasury
+programs, amber for programs from the Linux box or Flatpak, red for a
+downloaded program Neo does not know, violet for a Guest system or the
+Window to my Neo. The password and Lock dialogs are drawn only by the
+system and always carry the Neo mark, so a program cannot fake them. In
+themes like Workbench Look the colour is a small corner flag, so the
+look stays true.</p>
+<p><em>Inspired by: Qubes OS (Joanna Rutkowska, Invisible Things Lab,
+2012), Windows UAC secure desktop (Microsoft, 2007).</em></p>
+<h3 id="fuchsia-google-public-since-2016">Fuchsia (Google, public since
+2016)</h3>
+<p><strong>What it is:</strong> Google's capability-based OS on the
+Zircon microkernel, shipped on Nest Hub devices. Every component gets
+only the capabilities its manifest asks for and its parent routes to it;
+there is no global file system it can wander. Releases continue in 2026
+(F30 in April, F31 in July).</p>
+<p><strong>What NBPOS takes:</strong> Fortress has the same base (seL4
+capabilities, Genode routing), so the new part is the face of it: the
+<strong>permission card</strong>. Before a program's first run Lock
+turns its manifest into four plain lines with icons, for example
+<em>"Sees: your Pictures folder. Talks to: the internet. Hears: the
+microphone, only when you press. Never: your Mail."</em> Each line can
+be switched off; the program then gets an empty answer, not a crash. The
+card can be shown again from the program's Info window.</p>
+<p><em>Inspired by: Fuchsia component manifests and capability routing
+(Google, 2016 onward), Android runtime permissions (Google, 2015),
+Flatpak portals (2016).</em></p>
+<h3 id="accessibility-from-todays-phones-and-research">Accessibility
+from today's phones and research</h3>
+<p>Accessibility is already a firm promise (steps 150 to 159: high
+contrast, keyboard-only, Orca, scaling, calm mode). Modern systems add
+three things a desktop OS rarely has built in, all possible offline:</p>
+<ul>
+<li><strong>Live captions everywhere</strong>: any sound the computer
+plays (a video, a call in Meeting, Dijana) gets captions on screen, made
+on the device with whisper.cpp (MIT) or Vosk (Apache 2.0); Serbian and
+English first.</li>
+<li><strong>Switch Access</strong>: one or two buttons (a big USB
+switch, a key, a gamepad button) scan through the screen row by row, for
+people who cannot use a mouse or keyboard.</li>
+<li><strong>Head pointer</strong>: the webcam follows the head and moves
+the pointer; a smile, raised eyebrows or a held stop clicks; uses
+MediaPipe face landmarks (Apache 2.0), the picture never leaves the
+computer.</li>
+</ul>
+<p><em>Inspired by: Android Live Caption (Google, 2019), Android Switch
+Access (Google, 2014), macOS Head Pointer (Apple, 2019), Project
+Gameface (Google, 2023).</em></p>
+<h2 id="what-we-deliberately-do-not-copy">What we deliberately do not
+copy</h2>
+<ul>
+<li><strong>The cloud as the computer</strong> (Anywhere OS, Windows
+365): NBPOS must work fully offline; remote access is to <em>your</em>
+machine.</li>
+<li><strong>An online account for local things</strong> (HexOS local
+log-in): never, for anything on your own network.</li>
+<li><strong>Tokens, crypto, adverts</strong> (Friend OS token): no.</li>
+<li><strong>Hidden complexity behind a pretty face</strong>: when NBPOS
+hides details (Home Server, Recipe), the plan is always shown in
+sentences first, and the details are one <em>More</em> click away.</li>
+</ul>
+<h2 id="coding-steps-355-to-360">Coding steps 355 to 360</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Builds on</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>355</td>
+<td><strong>Window to my Neo</strong>: desk served to a browser
+(WebSocket + TLS, pairing code, home network first, Lock list, "seen
+from" ribbon); <strong>Neo in a tab</strong> live demo desk
+(WebAssembly) in the README</td>
+<td>Neo Kit drawing, Lock, Talk pairing</td>
+<td>2 person-months</td>
+</tr>
+<tr class="even">
+<td>356</td>
+<td><strong>Home Server</strong> mode in Settings and Cabinet: mirrored
+pool, shares as <code>NAS:</code>, Jellyfin, house backups;
+<strong>Buddy Backup</strong> as a DeLorean target</td>
+<td>DeLorean, <code>p9fs</code>, SMB, Syncthing</td>
+<td>2 person-months</td>
+</tr>
+<tr class="odd">
+<td>357</td>
+<td><strong>Guests</strong> in the Linux box: signed image shelf, KVM
+window, <code>GUEST:</code> over 9P, <code>GUEST</code> in Neo DOS, link
+from the Classics page and the Kids' museum</td>
+<td>Linux box, <code>p9fs</code>, Treasury</td>
+<td>1.5 person-months</td>
+</tr>
+<tr class="even">
+<td>358</td>
+<td><strong>Guardian</strong> (restart crashed drivers and services,
+plain words in the Bar), <strong>swap without restart</strong> for Neo
+services in Renewal, <strong>Neo Recipe</strong>
+(<code>RECIPE SAVE</code>/<code>RECIPE APPLY</code>)</td>
+<td>Fortress services, Renewal, installer plan</td>
+<td>2.5 person-months</td>
+</tr>
+<tr class="odd">
+<td>359</td>
+<td><strong>Trust colours</strong> in every title bar and theme,
+system-only password and Lock dialogs, <strong>permission card</strong>
+before the first run</td>
+<td>Lock, Fortress capabilities, themes</td>
+<td>1.5 person-months</td>
+</tr>
+<tr class="even">
+<td>360</td>
+<td><strong>Live captions</strong>, <strong>Switch Access</strong>,
+<strong>head pointer</strong>; help chapter; demo HTML page <em>Modern
+ideas</em> and video planned (rendered at the next milestone, per the
+render rule)</td>
+<td>Accessibility steps 150 to 159</td>
+<td>2 person-months</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>11.5 person-months</strong> in all. This is a planning
+addition; the specification's 5 350 person-month total is not changed
+until the next estimate review.</p>
+<p><strong>Demo and video (planned, not yet rendered):</strong> one HTML
+page <em>Modern ideas</em> (SR <em>Moderne ideje</em>) showing Trust
+colours on windows, the permission card, the Guests shelf and the Home
+Server set-up; one short video in Serbian and English once steps 355 to
+360 have code.</p>
+<h2 id="sources-read-29-november-2026">Sources (read 29 November
+2026)</h2>
+<ul>
+<li>FlowOS: <a
+href="https://github.com/Flow-Works/FlowOS">github.com/Flow-Works/FlowOS</a></li>
+<li>Friend OS: <a
+href="https://en.wikipedia.org/wiki/Friend_(operating_system)">Wikipedia</a></li>
+<li>"Anywhere OS": <a
+href="https://www.forrester.com/blogs/the-anywhere-operating-system/">Forrester,
+The Anywhere Operating System (2022)</a></li>
+<li>HexOS: <a
+href="https://truenas.com/blog/powered-by-truenas-hexos">TrueNAS,
+Powered by TrueNAS with HexOS (2024)</a>, <a
+href="https://nascompares.com/news/is-hexos-in-trouble-mid-2026-update/">NASCompares,
+mid-2026 update</a>, <a
+href="https://nascompares.com/2026/11/16/hexos-gets-big-nas-software-updates-is-it-worth-299-yet/">NASCompares,
+November 2026 update</a></li>
+<li>AnyVM: <a
+href="https://github.com/anyvm-org/anyvm">github.com/anyvm-org/anyvm</a></li>
+<li>Redox OS: Phoronix monthly reports 2026 (<a
+href="https://phoronix.com/news/redox-os-january-2026">January</a>, <a
+href="https://phoronix.com/news/redox-os-february">February</a>, <a
+href="https://phoronix.com/news/redox-os-april-2026">April</a>, <a
+href="https://www.phoronix.com/news/Redox-OS-June-2026">June</a>, <a
+href="https://phoronix.com/news/Redox-OS-August-2026">August</a>)</li>
+<li>Theseus OS: <a
+href="https://usenix.org/conference/osdi20/presentation/boos">OSDI 2020
+paper</a>, <a href="https://www.theseus-os.com/Theseus/book/">Theseus
+book</a></li>
+<li>Fuchsia: <a
+href="https://fuchsia.dev/whats-new/release-notes/f30">release notes
+F30</a>, <a
+href="https://fuchsia.dev/whats-new/release-notes/f31">F31</a>, <a
+href="https://fuchsia.dev/fuchsia-src/get-started/learn/intro/components">components</a></li>
+<li>Qubes OS, NixOS, MINIX 3 and the accessibility features: from their
+public documentation; years as commonly cited, to be checked again
+before the 1.0 credits page.</li>
+</ul>
+</body>
+</html>

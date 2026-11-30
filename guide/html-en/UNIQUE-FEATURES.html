@@ -28,7 +28,7 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1 id="what-only-nbpos-does">What only NBPOS does</h1>
 <p><strong>English</strong> · <a href="../html-sr/UNIQUE-FEATURES.sr.html">Srpski</a>
-· Updated 28 November 2026</p>
+· Updated 29 November 2026</p>
 <p>A separate list of the things Neo Boing Platinum OS (NBPOS) does
 differently from every current system we know of: Windows, macOS, the
 Linux desktops (GNOME, KDE), ChromeOS, Haiku and today's Amiga-like
@@ -395,6 +395,54 @@ switching guides exist as web pages, not inside the system</td>
 </tr>
 <tr class="even">
 <td>26</td>
+<td><strong>Trust colours no program can fake</strong></td>
+<td>A thin colour in every title bar, drawn by the system only, says
+where the program comes from (none for Neo, blue Treasury, amber Linux
+box or Flatpak, red unknown download, violet Guest or remote); password
+and Lock dialogs only the system can draw (<a
+href="MODERN-OS.html">MODERN-OS.md</a>)</td>
+<td>Qubes OS colours windows by security domain, but needs everything in
+virtual machines; ordinary desktops show nothing. Inspired by: Qubes OS
+(2012)</td>
+<td>[lite], step 359</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td><strong>A permission card in plain words before the first
+run</strong></td>
+<td>The program's capability manifest becomes four lines ("Sees:
+Pictures. Talks to: the internet. Never: your Mail"), each one can be
+switched off, and the program gets an empty answer, not a crash</td>
+<td>Android and iOS ask one permission at a time; Fuchsia routes
+capabilities but shows the user nothing. Inspired by: Fuchsia (Google,
+2016 onward), Android runtime permissions (2015)</td>
+<td>[lite], step 359</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td><strong>A home server with no account, and backup to a
+friend</strong></td>
+<td>Settings › Home Server: say what you want kept, NBPOS makes the
+mirrored disks, <code>NAS:</code>, Jellyfin and house backups; Buddy
+Backup sends an encrypted copy to a friend's NBPOS; works with the
+internet off</td>
+<td>HexOS (paid, local access through its online identity), Synology
+DSM. Inspired by: HexOS (Eshtek, 2024), CrashPlan (Code42, 2007)</td>
+<td>[lite], step 356</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td><strong>Other operating systems as one-click guests</strong></td>
+<td>A shelf of free systems (Haiku, AROS, FreeDOS, Plan 9, Redox,
+ReactOS, a BSD) started in a Neo window, their folder as
+<code>GUEST:</code> in Cabinet, <code>GUEST</code> commands in Neo
+DOS</td>
+<td>GNOME Boxes, UTM gallery, AnyVM on the command line. Inspired by:
+AnyVM (anyvm-org, 2020s)</td>
+<td>[lite], step 357</td>
+</tr>
+<tr class="even">
+<td>30</td>
 <td><strong>Facelifting on the fly</strong></td>
 <td>Change the whole look from the Bar while you work: the desk saves
 every open window, logs out and back in by itself in a few seconds and
@@ -415,7 +463,7 @@ dark; no desk turns into another era and keeps every function</td>
 <td>[lite]</td>
 </tr>
 <tr class="odd">
-<td>27</td>
+<td>31</td>
 <td><strong><code>AVAIL</code> with today's CHIP and FAST</strong></td>
 <td><code>AVAIL</code> in Neo DOS shows graphics card memory (VRAM, the
 CHIP of today), system RAM (the FAST) and disk side by side, with an
@@ -584,6 +632,16 @@ devices all open through the same names</td>
 <td>idea</td>
 </tr>
 <tr class="odd">
+<td>1993</td>
+<td><strong>Keypad overlays</strong>, the Atari Jaguar controller (Atari
+Corp.)</td>
+<td>A small key panel always shows what the keys do in the program in
+front</td>
+<td>The keypad overlay of the Night Cat look; every program can bring
+its own (<a href="THEMES.html">THEMES.md</a>, J3)</td>
+<td>[lite], step 378</td>
+</tr>
+<tr class="even">
 <td>1995</td>
 <td><strong>Retargetable graphics (RTG)</strong>, CyberGraphX (1995) and
 Picasso96 (1996) on AmigaOS</td>
@@ -593,7 +651,7 @@ the card can do</td>
 cannot do (<a href="GRAPHICS.html">GRAPHICS.md</a>)</td>
 <td>[lite]</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>1997</td>
 <td><strong>Spring-loaded folders</strong>, Mac OS 8</td>
 <td>Drag a file onto a folder, wait, and it opens so you can go
@@ -601,7 +659,7 @@ deeper</td>
 <td>Cabinet and the desk</td>
 <td>[lite]</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>1997</td>
 <td><strong>Extended attributes</strong>, BeOS file system (BFS), today
 in Haiku</td>
@@ -611,7 +669,7 @@ searchable, with no separate database</td>
 Cabinet (<a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>)</td>
 <td>[lite]</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>2007</td>
 <td><strong>Quick look with the space bar</strong>, Mac OS X 10.5</td>
 <td>See any file without opening a program</td>

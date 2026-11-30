@@ -220,6 +220,14 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Štamparski sto [lite]:** čista bela strana na sivoj podlozi, lenjiri, precizni paneli alata za DTP rad. Inspirisano: Calamus (Ditek i DMC, Atari ST, 1987).
 - Windows izgledi imaju Neo imena, jer su Windows, Luna i Aero Microsoft-ova imena. Koraci kodiranja 316 do 324, oko 6 čovek-meseci. Bez novih programa: svaki izgled je jedan fajl teme.
 
+**Tri konzolna izgleda, skinovi Arkadne sale i konzole u celom sistemu** (dodato 29. novembra 2026; detalji i zasluge u [THEMES.sr.md](THEMES.sr.md), [GAMES.sr.md](GAMES.sr.md) i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
+- **Lila kontroler [lite]:** meka lila i svetlosiva, okrugla dugmad u četiri boje kontrolera (uvek sa tekstom), L i R menjaju kartice, izborna pozadina nagnutog poda. Inspirisano: Super Famicom i Super Nintendo (Nintendo, 1990. i 1991), Mode 7 (1990).
+- **Turbo crna [lite]:** crno sa oštrim uglovima, jedna tema sa režimom 8 bita (crveni akcenat, mreža) i režimom 16 bita (plavi akcenat, hromirane naslovne trake), kontroleri sa tri i šest dugmadi. Inspirisano: Sega Master System (Sega, 1985/1986), Mega Drive / Genesis (Sega, 1988/1989).
+- **Noćna mačka [lite]:** crno i crveno-narandžasto sa ljubičastom varijantom, teške ivice, maska tastature koja pokazuje prečice programa u prvom planu. Inspirisano: Atari Jaguar i njegove maske za tastaturu (Atari Corp., 1993), Virtual Light Machine (Jeff Minter, 1995).
+- **Skinovi Arkadne sale [lite]:** izgled Sale se bira odvojeno od teme sistema: Platina, Zlatni ormarić (Neo Geo), Srebrni daljinski (CDTV), Plavi disk (CD32), Lila kontroler, Turbo crna, Noćna mačka; po želji prati policu koju otvoriš. Inspirisano: sistemske teme EmulationStation-a (2012), Neo Geo MVS (SNK, 1990), Amiga CDTV (1991) i CD32 (1993).
+- **Konzole u celom sistemu [lite]:** konzolne igre se prepoznaju po sadržaju, *Igraj u Arkadi* iz Ormara, pravi slobodan motor za svaku konzolu, provera korisnikovog BIOS-a, kontroleri u rasporedu konzole. Inspirisano: datatipovi (AmigaOS 3.0, 1992), libretro baza (od 2010).
+- **Poštovanje konzolnih brendova:** samo paleta, raspored i osećaj; Neo imena; bez logotipa, fontova, zvukova i zaštićenih imena; bez PlayStation izgleda. Koraci kodiranja 376 do 381, oko 6 čovek-meseci. Bez novih programa.
+
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
@@ -298,6 +306,15 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Realan redosled:** za 1.0 izbor pri prvom paljenju, brza promena za novootvorene prozore i dvojezični Neo DOS; **promena uživo u svakom otvorenom prozoru** (gore) je cilj za 1.5, najkasnije 2.0. **Srpski ćirilični raspored tastature** i provereni ćirilični fontovi su u planu i nisu bloker za 1.0.
 - Koraci kodiranja 372 do 374, oko 5 čovek-meseci.
 
+**Ideje od moderne konkurencije** (dodato 29. novembra 2026; istraživanje, izvori i krediti u [MODERN-OS.sr.md](MODERN-OS.sr.md))
+- **Prozor u moj Neo [lite]:** tvoj sopstveni sto u bilo kom pregledaču (kod za uparivanje, prvo kućna mreža, nikad oblak neke firme); **Neo u kartici**, živi demo sto za README. Inspirisano: Friend OS (Friend Software Labs, 2014/2017), FlowOS (veb desktop, 2020-te), noVNC (2010).
+- **Kućni server [lite]:** režim Podešavanja i Ormara: preslikani diskovi, deljenja `NAS:`, Jellyfin, kopije cele kuće (DeLorean), **Kopija kod druga** na NBPOS prijatelja, nikad onlajn nalog. Inspirisano: HexOS (Eshtek, 2024), TrueNAS SCALE (2022), CrashPlan (Code42, 2007).
+- **Gosti [lite]:** slobodni sistemi (Haiku, AROS, FreeDOS, Plan 9, Redox, ReactOS, jedan BSD) na jedan klik u Linux kutiji, `GOST:` preko 9P-a, `GUEST` u Neo DOS-u. Inspirisano: AnyVM (anyvm-org, 2020-te), GNOME Boxes (2011).
+- **Čuvar sistema, zamena bez restarta, Neo recept [lite]:** pali drajveri se sami vraćaju; Neo servisi se ažuriraju bez restarta; cela tvoja postavka kao jedan čitljiv fajl recepta. Inspirisano: MINIX 3 (2005), Redox OS (2015), Theseus OS (OSDI 2020), NixOS (2003/2006).
+- **Boje poverenja i kartica dozvola [lite]:** boja u naslovnoj liniji koju nijedan program ne može da prefarba kaže odakle program dolazi; pre prvog pokretanja Brava pokaže njegova prava u četiri obična reda. Inspirisano: Qubes OS (2012), Fuchsia (Google, od 2016), Android dozvole u radu (2015).
+- **Živi titlovi, pristup prekidačem, pokazivač glavom [lite]:** sve na uređaju, bez oblaka. Inspirisano: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
+- Koraci kodiranja 355 do 360, oko 11,5 čovek-meseci. Novi režimi, bez novih programa.
+
 **Liste uzora**
 - AmigaOS, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
 
@@ -317,7 +334,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Stilovi: Retro, Šok budućnosti i tema Kristal | Prvo Retro; Šok budućnosti i Kristal koliko radna površina dozvoli. Domaćin Kristala je Zmija ([RESIDENTS.sr.md](RESIDENTS.sr.md)) |
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
 | Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) | Lite, softverski mikser |
-| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum, Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok, Inje, GEM, MiNT, Štamparski sto | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
+| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum, Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok, Inje, GEM, MiNT, Štamparski sto, Lila kontroler, Turbo crna, Noćna mačka | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
 | Pro alati: Hronos, Obnova, Brava, DeLorean (Čuvar), Traži, Riznica | Lite (odeljak 3 gore) |
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |
@@ -391,7 +408,7 @@ Zvanični lajtmotiv, od 29. novembra 2026:
 
 ## Strane plana
 
-[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [BACKUP.sr.md](BACKUP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md) · [NEO-BASIC.sr.md](NEO-BASIC.sr.md) · [THEMES.sr.md](THEMES.sr.md) · [GRAPHICS.sr.md](GRAPHICS.sr.md) · [FILESYSTEM.sr.md](FILESYSTEM.sr.md)
+[NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [BACKUP.sr.md](BACKUP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md) · [NEO-BASIC.sr.md](NEO-BASIC.sr.md) · [THEMES.sr.md](THEMES.sr.md) · [GRAPHICS.sr.md](GRAPHICS.sr.md) · [FILESYSTEM.sr.md](FILESYSTEM.sr.md) · [MODERN-OS.sr.md](MODERN-OS.sr.md)
 
 ## Konceptni hardver (odvojeno, nije potreban)
 

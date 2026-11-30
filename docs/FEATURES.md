@@ -220,6 +220,14 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Press Desk [lite]:** a clean white page on a grey pasteboard, rulers, precise tool panels for DTP work. Inspired by: Calamus (Ditek and DMC, Atari ST, 1987).
 - The Windows looks have Neo's own names, because Windows, Luna and Aero are Microsoft's names. Coding steps 316 to 324, about 6 person-months. No new programs: each look is one theme file.
 
+**Three console looks, Arcade Hall skins and consoles in the whole system** (added 29 November 2026; details and credits in [THEMES.md](THEMES.md), [GAMES.md](GAMES.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
+- **Lilac Pad [lite]:** soft lilac and light grey, round buttons in the four pad colours (always with text), L and R switch tabs, an optional tilted floor backdrop. Inspired by: Super Famicom and Super Nintendo (Nintendo, 1990 and 1991), Mode 7 (1990).
+- **Turbo Black [lite]:** black with sharp corners, one theme with an 8-bit mode (red accent, grid) and a 16-bit mode (blue accent, chrome title bars), three and six button pads. Inspired by: Sega Master System (Sega, 1985/1986), Mega Drive / Genesis (Sega, 1988/1989).
+- **Night Cat [lite]:** black and red-orange with a purple variant, heavy bevels, a keypad overlay that shows the shortcuts of the program in front. Inspired by: Atari Jaguar and its keypad overlays (Atari Corp., 1993), Virtual Light Machine (Jeff Minter, 1995).
+- **Arcade Hall skins [lite]:** the Hall's look is chosen apart from the system's theme: Platinum, Gold Cabinet (Neo Geo), Silver Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat; optionally it follows the shelf you open. Inspired by: EmulationStation system themes (2012), Neo Geo MVS (SNK, 1990), Amiga CDTV (1991) and CD32 (1993).
+- **Consoles in the whole system [lite]:** console games known by their content, *Play in Arcade* from Cabinet, the right free engine per console, the user's own BIOS checked, pads in the console's own layout. Inspired by: datatypes (AmigaOS 3.0, 1992), the libretro database (2010 on).
+- **Respecting console brands:** only palette, layout and feel; Neo names; no logos, fonts, sounds or protected names; no PlayStation look. Coding steps 376 to 381, about 6 person-months. No new programs.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
@@ -298,6 +306,15 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Realistic order:** for 1.0 the choice at first start, the quick switch for newly opened windows and a bilingual Neo DOS; the **live switch of every open window** (above) is the target for 1.5, at the latest 2.0. The **Serbian Cyrillic keyboard layout** and checked Cyrillic fonts are planned and are not a blocker for 1.0.
 - Coding steps 372 to 374, about 5 person-months.
 
+**Ideas from modern rivals** (added 29 November 2026; research, sources and credits in [MODERN-OS.md](MODERN-OS.md))
+- **Window to my Neo [lite]:** your own desk in any browser (pairing code, home network first, never a company cloud); **Neo in a tab**, a live demo desk for the README. Inspired by: Friend OS (Friend Software Labs, 2014/2017), FlowOS (web desktop, 2020s), noVNC (2010).
+- **Home Server [lite]:** a mode of Settings and Cabinet: mirrored disks, `NAS:` shares, Jellyfin, house backups (DeLorean), **Buddy Backup** to a friend's NBPOS, no online account ever. Inspired by: HexOS (Eshtek, 2024), TrueNAS SCALE (2022), CrashPlan (Code42, 2007).
+- **Guests [lite]:** free systems (Haiku, AROS, FreeDOS, Plan 9, Redox, ReactOS, a BSD) one click away in the Linux box, `GUEST:` over 9P, `GUEST` in Neo DOS. Inspired by: AnyVM (anyvm-org, 2020s), GNOME Boxes (2011).
+- **Guardian, swap without restart, Neo Recipe [lite]:** crashed drivers come back by themselves; Neo services update without a restart; your whole setup as one readable recipe file. Inspired by: MINIX 3 (2005), Redox OS (2015), Theseus OS (OSDI 2020), NixOS (2003/2006).
+- **Trust colours and the permission card [lite]:** a title-bar colour no program can paint over says where a program comes from; before the first run Lock shows its rights in four plain lines. Inspired by: Qubes OS (2012), Fuchsia (Google, 2016 onward), Android runtime permissions (2015).
+- **Live captions, Switch Access, head pointer [lite]:** all on the device, no cloud. Inspired by: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
+- Coding steps 355 to 360, about 11.5 person-months. New modes, no new programs.
+
 **Inspiration lists**
 - AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
@@ -317,7 +334,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Styles: Retro, Future Shock and the Crystal theme | Retro first; Future Shock and Crystal as the desktop allows. Crystal's host is the Snake ([RESIDENTS.md](RESIDENTS.md)) |
 | Easy/Pro switch, Kids' room, large profile, accessibility | Lite, with the kids' version ([KIDS.md](KIDS.md)) |
 | Sound themes (Neo basic, Crystal, Wood, Chip) | Lite, software mixer |
-| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk | Lite, one theme file each ([THEMES.md](THEMES.md)) |
+| Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk, Lilac Pad, Turbo Black, Night Cat | Lite, one theme file each ([THEMES.md](THEMES.md)) |
 | Pro tools: Chronos, Renewal, Lock, DeLorean (Keeper), Find, Treasury | Lite (section 3 above) |
 | Graphics, AI and physics that the Pro text gave to dedicated chips | The computer's own graphics card (Mesa, Vulkan) or software rendering, local models on the processor, software physics, emulators |
 | Help and user guide | In the system, HTML and PDF ([HELP.md](HELP.md)) |
@@ -391,7 +408,7 @@ The official leitmotiv, since 29 November 2026:
 
 ## Plan pages
 
-[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md)
+[NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md) · [MODERN-OS.md](MODERN-OS.md)
 
 ## Concept hardware (separate, not needed)
 
