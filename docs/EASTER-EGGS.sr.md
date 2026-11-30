@@ -179,7 +179,7 @@ Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo
 
 ## Drug Robi i petogodišnji plan (dodato 30. novembra 2026)
 
-U izgledu **Kombinat 89** ([KOMBINAT.sr.md](KOMBINAT.sr.md)): `ROBI` pošalje Druga Robija, limenog robota nacrtanog kao dečji crtež, preko stola uz *„Da, druže! Plan ispunjen.”*; `PLAN` pokaže pravi napredak NBPOS roadmapa kao plakatnu traku; `MEGABIT` je omaž prvom istočnonemačkom čipu od 1 megabita (1988); `SPUTNIK` pošalje Sputnjik preko stola uz bip-bip. Dečji nalozi dobijaju samo Robija i Sputnjik. Bez grbova, zastava, partijskih parola ili vođa. **Inspirisano:** VEB Kombinat Robotron (DDR, 1969 do 1990), Sputnjik 1 (SSSR, 1957), čip U61000 (DDR, 1988). Deo koraka 417.
+U izgledu **Osternostalgie** ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md)): `ROBI` pošalje Druga Robija, limenog robota nacrtanog kao dečji crtež, preko stola uz *„Da, druže! Plan ispunjen.”*; `PLAN` pokaže pravi napredak NBPOS roadmapa kao plakatnu traku; `MEGABIT` je omaž prvom istočnonemačkom čipu od 1 megabita (1988); `SPUTNIK` pošalje Sputnjik preko stola uz bip bip bip. Dečji nalozi dobijaju samo Robija i Sputnjik. Bez grbova, zastava, partijskih parola ili vođa. **Inspirisano:** VEB Kombinat Robotron (DDR, 1969 do 1990), Sputnjik 1 (SSSR, 1957), čip U61000 (DDR, 1988). Deo koraka 417.
 
 ## Pravila za svaku šalu
 

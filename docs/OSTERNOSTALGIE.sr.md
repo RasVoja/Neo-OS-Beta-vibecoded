@@ -1,10 +1,10 @@
-# Kombinat 89: istočnoevropski izgled svemirskog doba
+# Osternostalgie: istočnoevropski izgled svemirskog doba
 
-*Planirano 30. novembra 2026. Sve na ovoj strani je **[lite]**: radi na običnim x86_64 i ARM računarima, ne treba mu Neo hardver, a izgled je **neobavezan**. Podrazumevani izgled ostaje Neo srebrni. Prioritet: **nizak** (odluka vlasnika, 30. novembar 2026). English: [KOMBINAT.md](KOMBINAT.md).*
+*Planirano 30. novembra 2026. Sve na ovoj strani je **[lite]**: radi na običnim x86_64 i ARM računarima, ne treba mu Neo hardver, a izgled je **neobavezan**. Podrazumevani izgled ostaje Neo srebrni. Prioritet: **nizak** (odluka vlasnika, 30. novembar 2026). English: [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).*
 
 **Zašto** (Vojin, 30. novembar 2026): tema po računarima istočne Evrope, pre svega Z80 klonovima iz DDR-a (Istočne Nemačke, države) i kombinata elektronike **Robotron**, sa izgledom plakata svemirskog doba na kojima je dete nacrtalo maskotu, **Sputnjikom**, naprednim Z80 računarima, optikom **Carl Zeiss** i laserima, i godinom **1989** kao vrhuncem računara tog doba. Uz nju ide drug robot koji odgovara *„Da, druže!”*.
 
-**Mali pregled:** [kombinat-89-sr.svg](img/kombinat-89-sr.svg) (srpski) i [kombinat-89.svg](img/kombinat-89.svg) (engleski). Demo strana i video dolaze kasnije, na prekretnici (pravilo rendera).
+**Mali pregled:** [osternostalgie-sr.svg](img/osternostalgie-sr.svg) (srpski) i [osternostalgie.svg](img/osternostalgie.svg) (engleski). Demo strana i video dolaze kasnije, na prekretnici (pravilo rendera).
 
 ## 0. Ton: retro izgled, ne politička poruka
 
@@ -24,7 +24,7 @@ Provera teme iz konzolnih izgleda ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), *Po
 
 | | English | Srpski |
 | --- | --- | --- |
-| **Ime izgleda** | **Kombinat 89** | **Kombinat 89** |
+| **Ime izgleda** | **Osternostalgie** (German *Ostalgie*, "nostalgia for the East") | **Osternostalgie** (nem. *Ostalgie*, „nostalgija za Istokom”) |
 | **Glavna parola** | **To the stars!** | **Ka zvezdama!** |
 | **Red na uvodnom ekranu** | *Every byte a step to the stars.* | *Svaki bajt korak ka zvezdama.* |
 
@@ -46,7 +46,7 @@ Još redova za pozadine, uvodni ekran i promo materijal (samo svemir, nauka i mi
 | K3 | **Pozadine bojicama:** naši crteži u stilu dečjeg plakata: raketa iznad krovova fabrike, Sputnjik iznad zgrade, kosmonaut maše, planete u nizu. Jedna parola po pozadini, iz odeljka 1. Kasnija ideja: konkurs crteža za decu (uz pisanu saglasnost roditelja, CC BY-SA). |
 | K4 | **Neo DOS u KC režimu:** beli ili zeleni tekst na plavom, meni komandi na startu, odzivnik `%` kao izbor, režim od 40 kolona i početni red *„U880 compatible. Ready.”* Samo izgled: komande ostaju Neo DOS. |
 | K5 | **Traka napretka petogodišnjeg plana:** svaka traka napretka piše *„Plan: 87% ispunjen”*, a pored nje se diže raketa. Ako posao završi brže od procene, traka kaže *„Plan prebačen!”*. Ista traka može da pokaže napredak roadmapa u About. |
-| K6 | **Sputnjik:** pločica Sata ima mali Sputnjik na orbiti; zvuk obaveštenja je kratko *bip-bip* (naš sintetisani ton, ne snimak iz 1957); čuvar ekrana Sputnjik iznad Zemlje. |
+| K6 | **Sputnjik:** pločica Sata ima mali Sputnjik na orbiti; zvuk obaveštenja je *bip bip bip* (naš sintetisani ton, ne snimak iz 1957); čuvar ekrana Sputnjik iznad Zemlje. |
 | K7 | **Optika i laseri:** čuvar ekrana *Planetarijum* (kupola zvezda projektovana kao kod velikih optičkih projektora planetarijuma), Lupa sa skinom preciznog sočiva sa končanicom i skalom, i čuvar ekrana *Laserski šou*. Oba čuvara se gase uz *Smanjeno treperenje*. |
 | K8 | **Gramofon kao kasetofon:** skin kasetofona sa VU metrima i brojačem, i jedna sopstvena vizualizacija, *Laser* (linije i figure kao u laserskom šou). Koristi skinove teme i pravilo jedne vizualizacije po temi iz plana Retrofutura (K32 u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), kad stigne). |
 | K9 | **Drug Robi** (*Comrade Robi*): kockasti limeni robot, nacrtan kako bi ga dete nacrtalo, Dijanin pomoćnik u ovom izgledu. Kad potvrdiš dijalog, kaže *„Da, druže!”*; kad posao završi ranije, salutira francuskim ključem. Jedan prekidač ga gasi, kao svako jaje. |
@@ -55,7 +55,7 @@ Još redova za pozadine, uvodni ekran i promo materijal (samo svemir, nauka i mi
 
 Fontovi: samo slobodni fontovi (OFL), uski plakatni sans za naslove i kockasti font 8 x 8 za KC režim (naš, napravljen sa `scripts/make-font.py`; licence za proveru).
 
-Zvuci: svi naši (bip-bip, klik releja, motor kasetofona); podrazumevano ugašeni osim tona obaveštenja.
+Zvuci: svi naši (*bip bip bip*, klik releja, motor kasetofona); podrazumevano ugašeni osim tona obaveštenja.
 
 ## 3. Uskršnja jaja (u osnovnom sistemu, jedan prekidač gasi sva)
 
@@ -64,14 +64,14 @@ Zvuci: svi naši (bip-bip, klik releja, motor kasetofona); podrazumevano ugašen
 | `ROBI` u Neo DOS-u | Drug Robi prođe preko stola i kaže *„Da, druže! Plan ispunjen.”* |
 | `PLAN` u Neo DOS-u | Pokaže petogodišnji plan: pravi napredak NBPOS roadmapa kao plakatnu traku (*„Plan: 0,87% ispunjen. Prebačen? Još ne.”*) |
 | `MEGABIT` u Neo DOS-u | Omaž čipu od 1 megabita iz K10. |
-| `SPUTNIK` u Neo DOS-u | Sputnjik jednom preleti preko stola uz bip-bip. |
+| `SPUTNIK` u Neo DOS-u | Sputnjik jednom preleti preko stola uz *bip bip bip*. |
 | Čekanje u dugom redu | Kad kopiranje čeka drugo kopiranje, pokazivač pokaže mali red robota. Samo u ovom izgledu. |
 
 Dečji nalozi dobijaju samo Robija i Sputnjik. Važe pravila za svaku šalu iz [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md).
 
-## 4. Komšija od kuće (neobavezna ideja)
+## 4. Nije u ovom izgledu: Jugonostalgija
 
-**Galaksija** (Jugoslavija, 1983), Z80 računar „uradi sam” objavljen u časopisu *Računari u vašoj kući*, mogla bi da dobije malu pozadinu i jaje `GALAKSIJA`. Jugoslavija nije bila u Istočnom bloku, pa ostaje komšija u ovom izgledu, a ne njegov deo. Čeka vlasnikovo da.
+Jugoslavija **nije** bila u Varšavskom paktu ni u Istočnom bloku: bila je osnivač Pokreta nesvrstanih, uzimala zapadne kredite i imala svoju mešovitu ekonomiju sa radničkim samoupravljanjem. Zato Galaksija (1983), Jugo, Tito i samoupravljačke parole **ne** idu u Osternostalgie. Dobijaju sopstvenu temu, **Jugonostalgija** (*Yugonostalgia*), planiranu kasnije kao nizak prioritet, od srede 2. decembra 2026 (odluka vlasnika, 30. novembar 2026), sa sopstvenim pravilima tona.
 
 ## 5. Inspirisano
 
@@ -82,7 +82,6 @@ Dečji nalozi dobijaju samo Robija i Sputnjik. Važe pravila za svaku šalu iz [
 - **Sputnjik 1** (SSSR, 1957) i njegov radio bip.
 - Projektori planetarijuma **Carl Zeiss Jena** (Jena, od 1923) i optika i laseri DDR-a.
 - Plakati svemirskog doba i dečji crteži svemira istočne Evrope (1957 do 1980-ih).
-- Galaksija (Voja Antonić, Jugoslavija, 1983), neobavezno, odeljak 4.
 
 Datumi i proizvođači su iz opštih izvora i označeni *za proveru* pre pisanja strana pomoći.
 
@@ -90,9 +89,9 @@ Datumi i proizvođači su iz opštih izvora i označeni *za proveru* pre pisanja
 
 | Korak | Posao |
 | --- | --- |
-| 412 | Izgled Kombinat 89: paleta sa *Papir* i *Noćno nebo*, prozori kao kućišta, gedžeti lampice, dugmad kao membranski tasteri, plakatni font, pozadine bojicama sa parolama (K1 do K3) |
+| 412 | Izgled Osternostalgie: paleta sa *Papir* i *Noćno nebo*, prozori kao kućišta, gedžeti lampice, dugmad kao membranski tasteri, plakatni font, pozadine bojicama sa parolama (K1 do K3) |
 | 413 | Neo DOS KC režim: boje, meni na startu, izbor odzivnika `%`, 40 kolona, font 8 x 8 (K4) |
-| 414 | Traka petogodišnjeg plana u Neo Kitu, *Plan prebačen!*, Sputnjik na pločici Sata, ton bip-bip, čuvar ekrana Sputnjik (K5, K6) |
+| 414 | Traka petogodišnjeg plana u Neo Kitu, *Plan prebačen!*, Sputnjik na pločici Sata, ton bip bip bip, čuvar ekrana Sputnjik (K5, K6) |
 | 415 | Čuvari ekrana Planetarijum i Laserski šou, skin sočiva za Lupu (K7) |
 | 416 | Skin kasetofona za Gramofon i vizualizacija *Laser* (K8; treba skinove tema iz koraka 384) |
 | 417 | Drug Robi, Dijana kosmonautkinja, kartica *Vrhunac 1989*, jaja `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` (K9 do K11, odeljak 3) |
@@ -102,5 +101,5 @@ Oko **3 čovek-meseca** (izgled 0,75, KC režim 0,5, traka plana i Sputnjik 0,5,
 
 ## 7. Demo i video (planirano, pravi se na prekretnici)
 
-- **Demo:** još jedna kartica u demou tema ([neo-themes.html](html/en/demo/neo-themes.html)): sto Kombinat 89 sa pozadinom bojicama, traka plana koja radi, Neo DOS u KC režimu, Robi koji kaže *„Da, druže!”* i bip Sputnjika. Engleska strana sa engleskim slikama, srpska strana sa srpskim slikama.
+- **Demo:** još jedna kartica u demou tema ([neo-themes.html](html/en/demo/neo-themes.html)): sto Osternostalgie sa pozadinom bojicama, traka plana koja radi, Neo DOS u KC režimu, Robi koji kaže *„Da, druže!”* i bip bip bip Sputnjika. Engleska strana sa engleskim slikama, srpska strana sa srpskim slikama.
 - **Video** (oko 45 s, EN i SR posebno): sto se budi uz klik releja, pozadina sa raketom, kopiranje uz *Plan prebačen!*, `MEGABIT`, čuvar ekrana Planetarijum, Robi i Dijana kosmonautkinja mašu, završna kartica *„Ka zvezdama!”*. Pravi se uz korak 418, na prekretnici, ne pre.
