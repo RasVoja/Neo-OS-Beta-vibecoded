@@ -149,7 +149,7 @@ input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
-expect "Neo DOS 0.6. Type HELP for the commands."
+expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
 expect "  BOOT:  *11 files"
 expect "  DH0:  *11 files"
@@ -387,13 +387,13 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
 expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
-expect "^Neo DOS 0.6 on Fortress"
+expect "^Neo DOS 0.7 on Fortress"
 # VER (step 137): the release, build and kernel; $VER strings in programs.
 expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
 expect "^Kernel: Fortress "
@@ -401,8 +401,13 @@ expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
 expect "^  terminal 0.3 (29.11.2026)"
 expect "^  crash 0.2 (29.11.2026)"
+# The third report (30 November 2026): runner's whole $VER string, AVAIL
+# only what is free, PROCS the processes.
+expect "^  runner 0.2 (29.11.2026)"
+grep -q "^  runne$" "$log" && fail "VER ALL cut a name"
+expect "^RAM available: [0-9]* MiB ([0-9]*\.[0-9] GB). MEM shows all of it."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
-expect "^[0-9]* tasks: [0-9]* programs, [0-9]* in the kernel"
+expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
@@ -429,8 +434,8 @@ expect "Saved kraj=dobar to ENVARC:"
 expect "^1 setting of ENV: saved to ENVARC:."
 expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
-expect "^Neo DOS 0.6 on Fortress"
-expect "^neodos 0.6 (29.11.2026)"
+expect "^Neo DOS 0.7 on Fortress"
+expect "^neodos 0.7 (30.11.2026)"
 expect "^terminal 0.3 (29.11.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a

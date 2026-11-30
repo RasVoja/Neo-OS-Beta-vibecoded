@@ -841,7 +841,7 @@ fn meter(s: &Screen) {
     gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
     let mut d = [0u8; 20];
     s.rect(mx_at() + 1, MY + 96, MW - 2, 18, TILE);
-    s.text(mx_at() + 10, MY + 96, "Zadaci · Tasks", 1, MUTED);
+    s.text(mx_at() + 10, MY + 96, "Procesi · Processes", 1, MUTED);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, MY + 96, n, 1, INK);
@@ -1915,7 +1915,7 @@ fn neo_main() -> i64 {
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
-                                    dog.say("Neo Boing Platinum OS Lite", "Fortress · Neo DOS 0.6 · GPLv3");
+                                    dog.say("Neo Boing Platinum OS Lite", "Fortress · Neo DOS 0.7 · GPLv3");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(1) => {

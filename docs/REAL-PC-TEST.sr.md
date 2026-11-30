@@ -105,6 +105,26 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 | `UNSETENV SAVE boja` | „boja is gone from ENV: and ENVARC:“ |
 | `VER`, `VER ALL` (korak 137) | izdanje sa datumom i commit-om test builda; verzija svakog programa. **Stavi redove iz `VER` u svaki izveštaj.** |
 
+## 4f. Spisak testova za build posle trećeg izveštaja (30. novembar 2026)
+
+Štikliraj svaki i pošalji sliku gde piše.
+
+1. `VER ALL`: prvi red daje build (datum, commit); svaki program ima verziju, `runner 0.2` ceo (bilo je `runne`).
+2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` odgovaraju.
+3. Neo meni › Restart: ekran pokaže `Restart: chipset warm reset...` i računar se ponovo pokrene. Ako se umesto toga ugasi, prvo slikaj poslednje redove.
+4. Ctrl+Alt+Del restartuje; Ctrl+Neo+Esc restartuje; Ctrl + levi Neo + desni Neo restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili PS/2).
+5. Neo meni › Laku noć gasi računar.
+6. `AVAIL` daje jedan red (šta je slobodno); `MEM` tabelu sa GB i %.
+7. `PROCS` (i `TASKS`) počinju sa „N processes: ...“ i nabrajaju ih; pločica Merač piše *Procesi · Processes*.
+8. `SETENV SAVE test hello`, pa Restart, pa `GETENV test` kaže `hello`.
+9. `BOOTLOG` pokazuje sve redove; `BOOTLOG 2` jednu stranu; `BOOTLOG usb` USB redove.
+10. `CPU` pokazuje 24 od 24 na Threadripper-u.
+11. Strelice gore i dole vraćaju ranije komande; pogrešno otkucana komanda dobija „Did you mean“.
+12. Prozori: umanji i vrati sa Trake, zatvori sa X, vuci za naslov; Neo DOS preko prozora Dobrodošlice se čisto crta na ivici (slika).
+13. Sat na Traci i pločica Sat otkucavaju.
+
+Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvaranje na vidžetima, ICE Look i prekidač izgleda.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

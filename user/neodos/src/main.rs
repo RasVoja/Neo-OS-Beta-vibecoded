@@ -62,7 +62,7 @@
 //! - `USB`, `PCI`      what the machine has right now, one device a line
 //! - `CPU`            the processors: how many run, and the jobs each did
 //!                     (for reports from real PCs)
-//! - `MEM` (or `AVAIL`) the memory; `TASKS` (or `STATUS`, `PS`) the threads
+//! - `MEM` the memory (`AVAIL` only what is free); `PROCS` (or `TASKS`, `STATUS`, `PS`) the processes
 //! - `VERSION` (or `VER`), `HELP`, `ENDCLI`; a mistyped command gets a
 //!   "Did you mean" (`BOOT.LOG` finds `BOOTLOG`)
 //! - `KOAN` (or `FORTUNE`) a line for the day: a short quote from science
@@ -1608,14 +1608,92 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 83] = [
-    "alias", "avail", "bin", "bootlog", "calc", "cat", "cd", "cmp", "copy", "cpu", "crc", "date", "delete", "dir",
-    "dmesg", "du", "echo", "edit", "emptybin", "endcli", "execute", "exit", "find", "for", "fortune", "grep", "haiku",
-    "head", "help", "hexdump", "history", "if", "info", "koan", "ls", "lscpu", "lspci", "lsusb", "mem", "more", "move",
-    "newest", "number", "pci", "prompt", "rename", "repeat", "replace", "restore", "run", "savecfg", "search", "set",
-    "sort", "source", "status", "tac", "tail", "tasks", "time", "touch", "tree", "type", "uniq", "usb", "ver",
-    "version", "wait", "wc", "write", "del", "rm", "ren", "mv", "nl", "hex", "cpus", "ps", "setenv", "getenv",
-    "unsetenv", "env", "envarc",
+const COMMANDS: [&str; 85] = [
+    "alias",
+    "avail",
+    "bin",
+    "bootlog",
+    "calc",
+    "cat",
+    "cd",
+    "cmp",
+    "copy",
+    "cpu",
+    "crc",
+    "date",
+    "delete",
+    "dir",
+    "dmesg",
+    "du",
+    "echo",
+    "edit",
+    "emptybin",
+    "endcli",
+    "execute",
+    "exit",
+    "find",
+    "for",
+    "fortune",
+    "grep",
+    "haiku",
+    "head",
+    "help",
+    "hexdump",
+    "history",
+    "if",
+    "info",
+    "koan",
+    "ls",
+    "lscpu",
+    "lspci",
+    "lsusb",
+    "mem",
+    "more",
+    "move",
+    "newest",
+    "number",
+    "pci",
+    "prompt",
+    "rename",
+    "repeat",
+    "replace",
+    "restore",
+    "run",
+    "savecfg",
+    "search",
+    "set",
+    "sort",
+    "source",
+    "status",
+    "tac",
+    "tail",
+    "tasks",
+    "procs",
+    "processes",
+    "time",
+    "touch",
+    "tree",
+    "type",
+    "uniq",
+    "usb",
+    "ver",
+    "version",
+    "wait",
+    "wc",
+    "write",
+    "del",
+    "rm",
+    "ren",
+    "mv",
+    "nl",
+    "hex",
+    "cpus",
+    "ps",
+    "setenv",
+    "getenv",
+    "unsetenv",
+    "env",
+    "envarc",
 ];
 
 /// How many letters must change to turn `a` into `b` (Levenshtein), up to 3.
@@ -1896,7 +1974,7 @@ fn help() {
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM (or AVAIL) the memory, TASKS (or STATUS) what runs, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM the memory (AVAIL just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
@@ -1937,7 +2015,19 @@ fn wrap(text: &str, width: usize) {
 /// MEM or AVAIL: the memory, in MiB and pages, and what uses it (step
 /// 132). Inspired by: AVAIL in AmigaDOS (Amiga, 1985) and MEM in MS-DOS
 /// (PC, 1986).
+/// AVAIL: only what is free, in one line, as AmigaDOS's AVAIL is short
+/// (the owner's report, 30.11.2026); MEM has the whole table.
 fn avail() {
+    let Ok(st) = neo_rt::stats() else {
+        println!("AVAIL: cannot ask the kernel");
+        return;
+    };
+    let mib = st.free_frames * 4096 / (1024 * 1024);
+    let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
+    println!("RAM available: {} MiB ({}.{} GB). MEM shows all of it.", mib, gb10 / 10, gb10 % 10);
+}
+
+fn mem() {
     let Ok(st) = neo_rt::stats() else {
         println!("MEM: cannot ask the kernel");
         return;
@@ -1956,7 +2046,7 @@ fn avail() {
         gb10 % 10,
         pct
     );
-    println!("{}% in use, {} pages of 4 KiB free of {}; {} tasks.", pct, st.free_frames, st.ram_frames, st.threads);
+    println!("{}% in use, {} pages of 4 KiB free of {}; {} processes.", pct, st.free_frames, st.ram_frames, st.threads);
 }
 
 /// Year, month, day, hour, minute, second of a time since 1 January 1970.
@@ -2775,9 +2865,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         easter_egg(h);
     } else if is("koan") || is("fortune") {
         koan();
-    } else if is("mem") || is("avail") {
+    } else if is("mem") {
+        mem();
+    } else if is("avail") {
         avail();
-    } else if is("tasks") || is("status") || is("ps") {
+    } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
         ver(arg);
@@ -2794,12 +2886,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     None
 }
 
-neo_rt::version!("neodos 0.6 (29.11.2026)");
+neo_rt::version!("neodos 0.7 (30.11.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {
     neo_rt::keep_version!();
-    println!("Neo DOS 0.6. Type HELP for the commands.");
+    println!("Neo DOS 0.7. Type HELP for the commands.");
     let mut shell = Shell { current: 0 };
     let mut line = [0u8; LINE_MAX];
     let mut hist = History { lines: [[0; LINE_MAX]; HISTORY], lens: [0; HISTORY], count: 0, next: 0 };
@@ -3109,7 +3201,14 @@ fn find_ver(vol: Handle, path: &str, out: &mut [u8; 80]) -> Option<usize> {
         while i + LEN <= got {
             if buf[i] == b'$' && &buf[i + 1..i + LEN] == TAIL {
                 let text = &buf[i + LEN..got];
-                let n = text.iter().position(|&c| c == 0 || c == b'\n').unwrap_or(text.len()).min(out.len());
+                // A string cut by the end of this piece is read whole from
+                // the next one (they overlap), unless the file ends here.
+                let end = text.iter().position(|&c| c == 0 || c == b'\n');
+                if end.is_none() && got == buf.len() {
+                    i += 1;
+                    continue;
+                }
+                let n = end.unwrap_or(text.len()).min(out.len());
                 if n > 0 && text[0].is_ascii_alphanumeric() {
                     out[..n].copy_from_slice(&text[..n]);
                     found = Some(n);
@@ -3137,7 +3236,7 @@ fn ver(arg: &str) {
     let mut squeezed = [0u8; 40];
     let key = squeeze(arg, &mut squeezed);
     if key == b"neodos" || key == b"dos" || key == b"shell" {
-        println!("Neo DOS 0.6 on Fortress");
+        println!("Neo DOS 0.7 on Fortress");
         let mut v = [0u8; 80];
         if let Some(k) = find_ver(VOLUMES[0].1, "bin/neodos", &mut v) {
             println!("{}", core::str::from_utf8(&v[..k]).unwrap_or("?"));
@@ -3166,7 +3265,7 @@ fn ver(arg: &str) {
             }
             Err(e) => println!("VER: cannot ask the kernel ({:?})", e),
         }
-        println!("Neo DOS 0.6 on Fortress");
+        println!("Neo DOS 0.7 on Fortress");
         if arg.is_empty() {
             return;
         }

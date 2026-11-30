@@ -2197,3 +2197,26 @@ already `VER`, so the new steps are 138 to 147.)
   menu (Macintosh, 1984).
 - Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
   stops with 0 on the reset), and sends Ctrl+Neo+Neo to a USB keyboard.
+
+## Fixes from the third Threadripper report
+
+The owner tested build 86ec405 on 30 November 2026 (photos in the
+project). Fixed:
+
+- Neo menu › Restart switched the PC off. A restart now tries the
+  chipset's warm reset first (port 0xCF9: 0x02, then 0x06), then the ACPI
+  reset register if it is another port or value, then the keyboard
+  controller, then a triple fault; it never writes 0x0E (the full reset
+  that cuts the power, after which some boards stay off) unless it is the
+  hard reset (Shift+Shift+Esc). Each try is written on the screen first,
+  so a photo shows how far it got.
+- `AVAIL` printed the same table as `MEM`: it now gives one line, what is
+  free (as AmigaDOS's AVAIL is short); `MEM` keeps the table.
+- `VER ALL` showed `runne`: a `$VER:` string cut by the end of a piece of
+  the file is now read whole from the next piece.
+- Names: the threads are *processes* (`PROCS`, also `TASKS`, `STATUS`,
+  `PS`, first line "N processes: ..."), the Meter tile says *Procesi ·
+  Processes*; *tasks* (Zadaci) stay for the owner's own workflow.
+- Neo DOS 0.7.
+- A numbered test list for the next build is in
+  [REAL-PC-TEST.md](REAL-PC-TEST.md) (4f) and its Serbian copy.
