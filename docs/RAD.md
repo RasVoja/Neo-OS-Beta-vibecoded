@@ -16,6 +16,7 @@
 
 - Size: a share of memory, adjustable. A suggestion is one eighth of RAM by default (4 GB on a 32 GB PC, 1 GB on an 8 GB Raspberry Pi 5); only the files it holds use memory.
 - Dynamic (the owner, 30.11.2026): both `RAM:` and `RAD:` grow and shrink with their files and are taken from free RAM; the limit is a setting in ENV: (`SETENV SAVE rad-max 1/8`). Meter and `MEM` show it as used, as older Windows showed its cache, but it speeds work up. For level 3 only the used part plus a small margin is reserved.
+- Roles (the owner, 30.11.2026): `RAM:` is the user's scratch disk (lost at restart); `RAD:` is protected for the system, documents and ENVARC:. A user may copy a file to `RAD:` for a while and take it back.
 - Lock labels apply. Without a hardware key store, files labelled Private are not kept in `RAD:` unless it is encrypted with a passphrase.
 - Boot from it, as on the Amiga, for quick tests of images.
 

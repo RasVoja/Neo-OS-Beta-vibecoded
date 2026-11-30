@@ -230,7 +230,7 @@ extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
 extra="-device qemu-xhci -device usb-kbd -device usb-mouse -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}{mouse_move 0 0 -2}{mouse_move 0 0 1}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}{sleep 0.3}{mouse_move 0 0 -1}{sleep 0.3}{mouse_move 0 0 -1}{sleep 0.3}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -244,8 +244,8 @@ expect "^Typed on USB!"
 expect "Neo DOS ended (code 0), 0 input interrupts."
 expect "Pointer: [1-9][0-9]* moves, at (4[0-9][0-9], 3[0-9][0-9])."
 expect "USB: [1-9][0-9]* keys, [1-9][0-9]* mouse reports, [1-9][0-9]* interrupts."
-# The wheel (the fifth report): up two steps, down one, passed on to the desk.
-expect "^Wheel: [-0-9]* steps in all"
+# The wheel (the fifth report): two steps, passed on to the desk.
+expect "^Wheel: -*[1-9][0-9]* steps in all"
 
 # 7b and 7c. QEMU's xHCI above uses MSI-X; here a controller with only
 # MSI, then one with no message interrupts at all (the USB thread polls):
