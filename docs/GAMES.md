@@ -71,6 +71,54 @@ Arcade gets a face worth sitting in front of: the **Hall**, a view inside Arcade
 
 Coding steps 292 to 297, about 8 person-months ([PROGRESS.md](PROGRESS.md)). A demo page and a video are planned for when the Hall runs (render at a milestone).
 
+### Console skins for the Arcade Hall (added 29 November 2026)
+
+**Why** (Vojin, 29 November 2026): "give that kind of respect and support for consoles in the main OS too, and a separate skin that changes the look of the Arcade, including the Neo Geo but also the CDTV and CD32."
+
+A **skin** changes only how the Hall looks: colours, the shape of the cover tiles, the title font, the small sounds and the short start. It is chosen **apart from the theme of the system**: a Neo Silver desk can open a Hall in Gold Cabinet. Everything here is **[lite]**.
+
+| Skin | What the Hall looks like | Inspired by (platform, year) |
+| --- | --- | --- |
+| **Platinum** (default) | Silver and white, the platinum Boing ball and Dijana | Neo's own |
+| **Gold Cabinet** | Black and gold, cover tiles like the slots of a multi-slot cabinet, a big bold title font, same as the theme (G1 to G5, [THEMES.md](THEMES.md)) | Neo Geo MVS game select and Neo Geo AES (SNK, 1990) |
+| **Silver Remote** | Black and silver, big calm tiles readable from the sofa, every action on the keys of a remote control (arrows, OK, back) | Amiga CDTV (Commodore, 1991) |
+| **Blue Disc** | Deep blue, a disc that spins up when a game starts, hints in the four colours of the pad's face buttons | Amiga CD32 (Commodore, 1993) |
+| **Lilac Pad** | Lilac and light grey, round tiles, L and R move between shelves | Super Famicom and Super Nintendo (Nintendo, 1990 and 1991) |
+| **Turbo Black** | Black with a red (8-bit) or blue (16-bit) accent, sharp tiles that slide in quickly | Sega Master System (1985/1986) and Mega Drive / Genesis (Sega, 1988/1989) |
+| **Night Cat** | Black and red-orange, heavy bevels, the keypad overlay shows shelves 1 to 9 and search on 0 | Atari Jaguar (Atari Corp., 1993) |
+
+- **Where it is changed:** in Arcade, *Hall › Skin*, or `ARCADE SKIN "Blue Disc"` in Neo DOS. The theme of the system stays where it is, in *Settings › Look*.
+- **Follow the shelf** (optional, off by default): the skin changes by itself with the shelf you open: the Neo Geo shelf in Gold Cabinet, the CD32 shelf in Blue Disc, the CDTV shelf in Silver Remote, and so on. *Reduced motion* turns the change into a plain fade.
+- **A skin is a file**, like a theme: it can be shared, and a user's own skin is checked by the same contrast and brand check as a theme ([LOOK-AND-KIT.md](LOOK-AND-KIT.md), *Respecting console brands*).
+- **The same start in every skin:** the platinum Boing ball rolls in and Dijana pulls the curtain, coloured to fit the skin. No console logo, boot sound or start jingle is ever used.
+- **Matches the Neo CD player:** the CDTV and CD32 skins share their palettes with the Disc mode skins of Gramophone ([MUSIC.md](MUSIC.md), M7), so a disc and a game look like one family.
+
+Inspired by (platform, year): the system themes of EmulationStation (2012); the Neo Geo MVS game select (SNK, 1990); the Amiga CDTV (1991) and CD32 (1993) start screens (Commodore). The names, pictures and sounds of every skin are Neo's own.
+
+### Consoles in the whole system (added 29 November 2026)
+
+Console games are known by the whole system, not only inside Arcade. Everything here is **[lite]**, on ordinary x86_64 and ARM computers.
+
+- **Known by their content.** Datatypes ([NETWORK-DATA.md](NETWORK-DATA.md)) know console files by what is inside them, not by the name: Super Nintendo cartridges (`.sfc`, `.smc`), Mega Drive and Master System cartridges (`.md`, `.gen`, `.sms`), Neo Geo sets (checked against MAME's own list), Jaguar cartridges (`.j64`, `.jag`), CD32 and CDTV disc images (`.iso`, `.cue`, `.chd`). The open libretro database names the game by its checksum, without the internet.
+- **From Cabinet straight into the game.** A double click on a console game opens it in Arcade in the right engine; the right-click menu has *Play in Arcade* and *Add to shelf*. Cabinet shows a cover instead of a plain file icon when the user has one.
+- **The engine per console** (licences to re-check; only engines with a free licence are shipped, the others are optional downloads from Treasury with the licence shown, as for FinalBurn Neo in [MORE-IN-EACH.md](MORE-IN-EACH.md), E2):
+
+| Console | Engine shipped | Optional engine | Note |
+| --- | --- | --- | --- |
+| Neo Geo MVS, AES and CD | MAME (GPL-2.0+) | FinalBurn Neo (non-commercial licence) | The user brings the BIOS and the game sets |
+| Super Nintendo / Super Famicom | bsnes (GPL-3.0) | Snes9x (non-commercial licence) | bsnes is the more exact one |
+| Sega Master System | Gearsystem (GPL-3.0) | Genesis Plus GX (non-commercial licence) | |
+| Sega Mega Drive / Genesis | BlastEm (GPL-3.0) | Genesis Plus GX (non-commercial licence) | Mega-CD only with the optional engine |
+| Atari Jaguar | Virtual Jaguar (GPL-3.0) | | Not every game runs; the Hall says so plainly |
+| Amiga CDTV and CD32 | FS-UAE (GPL-2.0+, [AMIGA.md](AMIGA.md)) | | Needs the user's own Kickstart and extended ROM (for example from Amiga Forever); AROS ROM as a free stand-in for some titles (to be checked) |
+
+- **BIOS and firmware.** Neo ships none. Arcade checks the files the user brings by their checksum, says in plain words which one is missing and where it goes, and never downloads one from an unofficial source.
+- **Controllers in the console's own layout.** Profiles for the Super Nintendo layout, Sega three-button and six-button pads, the Jaguar keypad, the CD32 pad and the CDTV remote are picked by themselves for USB and Bluetooth pads (and original pads through adapters). The map is shown as a drawing of the pad and can be changed in *Settings › Game controllers*.
+- **A Consoles shelf** in the Hall, with a shelf per console; the Kids' room sees only the shelves the parent allows ([KIDS.md](KIDS.md)).
+- **Where to change what:** the system's look in *Settings › Look*; the Hall's look in *Arcade › Hall › Skin*; pads in *Settings › Game controllers*; engines and BIOS folders in *Arcade › Consoles*.
+
+Inspired by (platform, year): datatypes (AmigaOS 3.0, Commodore, 1992); RetroArch playlists and the libretro database (2010 on); EmulationStation (2012). Coding steps 379 and 380, with the looks in steps 376 to 378 and 381 ([THEMES.md](THEMES.md)). No PlayStation skin or support is planned (Vojin, 29 November 2026). A Hall page with the skin switcher and a video are planned for the milestone when the Hall runs.
+
 ### The ZX Spectrum heritage
 
 Arcade (MAME and the retro boxes) is partly a homage to the home computers of the 1980s, and the **ZX Spectrum** most of all: in Yugoslavia and across Europe it was the first computer of a whole generation, often a home-made clone, with games loaded from cassette. *Skool Daze* (1984) and its sequel *Back to Skool* (1985) by David Reidy and Keith Warrington are the classic example: a school that lives by its timetable, with teachers who have names and habits.
