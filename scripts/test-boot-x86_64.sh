@@ -387,7 +387,7 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\rprocs\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
@@ -397,6 +397,8 @@ expect "^Neo DOS 0.7 on Fortress"
 # VER (step 137): the release, build and kernel; $VER strings in programs.
 expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
 expect "^Kernel: Fortress "
+# The fifth report (30.11.2026): the processor and the memory in VER and About.
+expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
 expect "^  terminal 0.3 (29.11.2026)"
@@ -407,7 +409,10 @@ expect "^  runner 0.2 (29.11.2026)"
 grep -q "^  runne$" "$log" && fail "VER ALL cut a name"
 expect "^RAM   available: [0-9]* MiB ([0-9]*\.[0-9] GB). MEM shows all of it."
 expect "^BOOT: read only."
+expect "^RAM: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
+# AVAIL BOOT: only that volume (one RAM line in the whole run, from AVAIL).
+[ "$(grep -c "^RAM   available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
 expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
