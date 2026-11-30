@@ -24,6 +24,29 @@ The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes late
 
 The full estimate, with programs, games, emulators and local models, is in [FEATURES.md, section 4](FEATURES.md#4-performance-on-todays-hardware-estimate). Your report turns these estimates into measurements.
 
+## Test build names
+
+A test build's file name is short; the same facts, spelled out, are in About and in `VER`.
+
+`NBPOS-0.1-dev_NDOS-0.7_F-0.1.0_S-138_8762116_2026-11-30.iso` means:
+
+| Part | Means |
+| --- | --- |
+| NBPOS-0.1-dev | Neo Boing Platinum OS, release 0.1-dev |
+| NDOS-0.7 | Neo DOS 0.7 |
+| F-0.1.0 | Fortress (the kernel) 0.1.0 |
+| S-138 | the last roadmap step done: 138 |
+| 8762116 | the build: the commit on `main` it was made from |
+| 2026-11-30 | the build date |
+
+Test builds so far:
+
+| Build | Date | What is new |
+| --- | --- | --- |
+| 136a3f5 | 2026-11-30 | About and Help pages, AVAIL per volume, Restart fixes |
+| bd0c3c4 | 2026-11-30 | fifth report fixes: About shows CPU and RAM, MEM in GB first, Neo DOS in the Neo menu, Help runs commands |
+| 8762116 | 2026-11-30 | Serbian Cyrillic keyboard, mouse wheel in Neo DOS |
+
 ## 1. Write the image
 
 Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.

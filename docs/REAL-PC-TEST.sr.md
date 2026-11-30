@@ -24,6 +24,29 @@ Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Naj
 
 Cela procena, sa programima, igrama, emulatorima i lokalnim modelima, je u [FEATURES.sr.md, odeljak 4](FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena). Tvoj izveštaj pretvara ove procene u merenja.
 
+## Imena test buildova
+
+Ime fajla test builda je kratko; iste podatke, ispisane cele, pokazuju O sistemu (About) i `VER`.
+
+`NBPOS-0.1-dev_NDOS-0.7_F-0.1.0_S-138_8762116_2026-11-30.iso` znači:
+
+| Deo | Značenje |
+| --- | --- |
+| NBPOS-0.1-dev | Neo Boing Platinum OS, izdanje 0.1-dev |
+| NDOS-0.7 | Neo DOS 0.7 |
+| F-0.1.0 | Fortress (jezgro) 0.1.0 |
+| S-138 | poslednji završen korak plana: 138 |
+| 8762116 | build: commit na `main` od kog je napravljen |
+| 2026-11-30 | datum builda |
+
+Dosadašnji test buildovi:
+
+| Build | Datum | Šta je novo |
+| --- | --- | --- |
+| 136a3f5 | 2026-11-30 | strane O sistemu i Pomoć, AVAIL po disku, ispravke restarta |
+| bd0c3c4 | 2026-11-30 | ispravke iz petog izveštaja: About pokazuje CPU i RAM, MEM prvo u GB, Neo DOS u Neo meniju, Pomoć pokreće komande |
+| 8762116 | 2026-11-30 | srpska ćirilica na tastaturi, točkić miša u Neo DOS-u |
+
 ## 1. Upiši sliku
 
 Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
