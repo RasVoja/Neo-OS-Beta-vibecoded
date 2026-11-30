@@ -191,7 +191,7 @@ expect "BOOT:> haiku"
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;'\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
