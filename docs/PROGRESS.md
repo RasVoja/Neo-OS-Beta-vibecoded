@@ -1841,15 +1841,15 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
-28. DeLorean, help, the pointer and two languages (planned 29 November
-   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
-   the Help program grows): 361 the `.delorean` file (tar and zstd,
+28. Time Traveller (named DeLorean until 29 November 2026), help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into Time Traveller,
+   the Help program grows): 361 the `.timetrip` file (tar and zstd,
    manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
    password); 362 making a backup (only what changed, verify, USB,
-   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `TIMETRAVEL` in Neo DOS); 363
    restore with the date, a preview of the past, two confirmations, a
    return ticket, single files, settings upgraded by their `ENV:`
-   versions, the Installer question; 364 DeLorean Rescue (partition
+   versions, the Installer question; 364 Time Traveller Rescue (partition
    image and GPT, only for emergencies); 365 the drawn car, its
    animation, slogans, help, demo and video; 366 help and search for the
    whole OS; 367 the interactive first-start tutorial; 368 *If you are

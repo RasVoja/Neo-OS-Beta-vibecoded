@@ -14,7 +14,7 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 - **Pratilac toka rada.** Tabla može imati korake („Istraživanje › Nacrt › Pregled › Slanje”). DreamCatcher pokazuje na kom ste koraku, šta je još otvoreno i nudi Blok (šablon) za sledeći korak. Bez napadnih rokova: Dijana pomene otvoren korak najviše jednom dnevno, i to samo ako ste je zamolili.
 - **Brzo hvatanje.** Kombinacija tastera odasvud (Neo + D) otvara mali prozor: otkucajte ili izgovorite ideju, ona pada na tablu „Prijemno” i čeka da je rasporedite.
 - **Zajedno na lokalnoj mreži.** Dva ili više NBPOS računara u istoj kući ili učionici mogu da otvore jednu tablu i menjaju je u isto vreme, svako sa svojim obojenim pokazivačem, bez naloga i bez servera na internetu (vidi [TOGETHER.sr.md](TOGETHER.sr.md)).
-- **Običan format fajla.** Tabla je folder sa jednim tekstualnim fajlom (čvorovi i veze) i njenim slikama, pa je DeLorean, Hronos i `p9fs` tretiraju kao svaki drugi folder; izvoz u OPML, Markdown, FreeMind `.mm`, PNG, SVG i PDF.
+- **Običan format fajla.** Tabla je folder sa jednim tekstualnim fajlom (čvorovi i veze) i njenim slikama, pa je Vremeplov, Hronos i `p9fs` tretiraju kao svaki drugi folder; izvoz u OPML, Markdown, FreeMind `.mm`, PNG, SVG i PDF.
 
 ## Radi sa
 

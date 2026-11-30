@@ -145,6 +145,27 @@ efekata na 1024 x 768 ili 1920 x 1080, 24 bita, a Vulkan programi se ne
 nude. Procesorska strana je u <a
 href="INSTALLER.sr.html">INSTALLER.sr.md</a>, odeljak <em>Neo for Retro
 PC</em>.</p>
+<p><strong>Najstarije kartice, otvoreno</strong> (odgovor od 29.
+novembra 2026): NBPOS <strong>nema posebnu podršku za 3dfx Voodoo
+kartice</strong> (1996 do 2000), <strong>AGP</strong> ni običnu
+<strong>PCI</strong> grafiku, i nije planirana. Ono što svaka kartica
+dobija je <strong>okvir iz pokretanja</strong>: na BIOS računaru GRUB
+postavlja VESA (VBE) režim iz BIOS-a same kartice, na UEFI računaru
+uzima GOP režim. ISO traži 1920 x 1080; gde kartica ili monitor to ne
+nude, rezerve su <strong>1024 x 768</strong> i <strong>800 x
+600</strong> (kako GRUB bira najbliži VBE režim na pravim starim
+karticama je za proveru). Na okviru Sto crta procesor, bez efekata.
+Pravi profil Neo RTG-a, sa ubrzanjem, uključuje se <strong>samo tamo gde
+postoji drajver</strong>: Mesa drajver u Linux domenu drajvera (OpenGL
+2.1 na GeForce 6 i 7, Radeon X1000, GMA X3100 i novijim; Vulkan na
+novijim karticama) ili laki sopstveni drajver ekrana (G3). AGP GeForce 6
+ili 7 ili Radeon X1000 u ranoj Athlon 64 ili Pentium 4 ploči služi se
+kao i njena PCI Express sestra, kroz isti Mesa drajver (za testiranje
+kad tester ima takvu). 3dfx-ov Glide živi samo kao retro režim u Arkadi,
+kroz Glide omotač na Vulkanu ili OpenGL-u, nikad kao drajver za Voodoo
+karticu. Procesorska strana i cela tabela minimum / preporučeno / cilj
+su u <a href="INSTALLER.sr.html">INSTALLER.sr.md</a>, odeljak
+<em>Najstariji x86-64 računar</em>.</p>
 <h2 id="demo-i-video">Demo i video</h2>
 <p>Planirano: <code>docs/html/sr/demo/neo-rtg.html</code> (EN:
 <code>neo-rtg.html</code>) koji pokazuje zapis mogućnosti tri kartice i

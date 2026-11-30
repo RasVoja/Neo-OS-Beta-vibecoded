@@ -80,12 +80,12 @@ About **4 person-months**: Renewal window and the upstream feed 2, differential 
 
 Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about 2012 on). **Neo for Retro PC** goes further back, with an honest line where it has to stop. Everything is **[lite]**.
 
-**Minimum:** an **x86_64** processor (SSE2 is part of every x86_64 chip), or an **ARMv8-A** (AArch64) board; any graphics card that gives a boot framebuffer, with **OpenGL 2.1** for acceleration, or none (software drawing); 2 GB of memory for the desk, 4 GB for the Linux box.
+**Minimum:** an **x86_64** processor (SSE2 is part of every x86_64 chip), or an **ARMv8-A** (AArch64) board; graphics with **OpenGL 2.1**, or none (software drawing); 2 GB of memory for the desk, 4 GB for the Linux box.
 
 | Profile | Processors | What NBPOS does |
 |---|---|---|
-| **Early x86_64** | AMD Athlon 64 and Opteron (2003 on), Intel Xeon with EM64T (2004 on), Pentium 4 and Pentium D with EM64T (2005 on) | The baseline build (x86-64 level 1), effects off, the desk at 1024 x 768 or 1920 x 1080, Linux box programs one or two at a time |
-| **Core 2 class** | Intel Core 2 (2006 on, SSE4.1 from the 45 nm chips, late 2007), AMD Phenom (2007) | A build tuned for SSSE3 and SSE4.1 where the chip has them, effects light |
+| **Early x86_64** | AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and Pentium D with EM64T (2004 on) | The baseline build (x86-64 level 1), effects off, the desk at 1024 x 768 or 1920 x 1080, Linux box programs one or two at a time |
+| **Core 2 class** | Intel Core 2 (2006 on, SSE4.1 from 2007), AMD Phenom | A build tuned for SSSE3 and SSE4.1 where the chip has them, effects light |
 | **Older ARM** | Raspberry Pi 3 and 4 (Cortex-A53, A72), Allwinner H5 and H6 boards, Rockchip RK3399 boards | The AArch64 build with the board's device tree, effects off on the Pi 3. **Untested:** the ARM build has a known, unfixed kernel panic and no ARM tester yet ([REAL-PC-TEST.md](REAL-PC-TEST.md)) |
 
 AutoTune ([ADVANCED.md](ADVANCED.md), X18) picks the right build at install by reading the processor (`cpuid` on x86, the ID registers on ARM); the user never has to choose.
@@ -100,9 +100,9 @@ AutoTune ([ADVANCED.md](ADVANCED.md), X18) picks the right build at install by r
 
 **Question (29 November 2026):** which is the first 64-bit PC NBPOS can support, when the P6 processors (Pentium Pro, II and III), the 3dfx Voodoo cards and AGP, and today even plain PCI, are all out of reach?
 
-**Answer:** the first x86-64 processors. The NBPOS kernel is 64-bit only and is built for the plain `x86_64-unknown-none` target, which uses no SSE or AVX in the kernel itself ([BUILD-ISO.md](BUILD-ISO.md)), so any chip with x86-64 (level 1) can start it. SSE2 is part of every x86-64 chip, so the baseline programs can rely on it.
+**Answer (Vojin's decision, 29 November 2026): the supported minimum is a two-core x86-64 processor, AMD Athlon 64 X2 (2005) or Intel Core 2 (2006).** The first single-core x86-64 chips (2003 to 2005) may start NBPOS, but they are not supported: nobody tests on them and bugs found only there are not fixed first. The NBPOS kernel is 64-bit only and is built for the plain `x86_64-unknown-none` target, which uses no SSE or AVX in the kernel itself ([BUILD-ISO.md](BUILD-ISO.md)), so technically any chip with x86-64 (level 1) can start it. SSE2 is part of every x86-64 chip, so the baseline programs can rely on it.
 
-| | **Minimum: it starts** | **Practical minimum** | **Recommended** | **Target (what we tune for)** |
+| | **May start, not supported** | **Minimum (supported)** | **Recommended** | **Target (what we tune for)** |
 | --- | --- | --- | --- | --- |
 | Processor | AMD Opteron (April 2003) and Athlon 64 (September 2003); Intel Xeon *Nocona* with EM64T (2004); Pentium 4 6xx and 5x1 and Pentium D with EM64T (2005) | Two cores: AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006) | About 2012 or newer, x86-64 level 2 (SSE4.2, POPCNT), four cores | AMD Zen 2 (Ryzen 3000, 2019) or Intel 10th generation Core (2020); the test machine is a Threadripper PRO 3945WX |
 | Memory | 2 GB (the desk only) | 4 GB (desk and the Linux box) | 8 GB | 16 GB or more |
@@ -112,9 +112,9 @@ AutoTune ([ADVANCED.md](ADVANCED.md), X18) picks the right build at install by r
 | Graphics | only the boot framebuffer (VESA BIOS or UEFI GOP), 800 x 600 or 1024 x 768, no acceleration | PCI Express card with a Mesa OpenGL 2.1 driver: NVIDIA GeForce 6 and 7, ATI Radeon X1000, Intel GMA X3100 and later | Vulkan through Mesa (Intel HD 4000 class and later, AMD GCN, NVIDIA through NVK) | Vulkan 1.4, 1920 x 1080 or native; the test card is an Intel Arc B580 |
 | Desk | effects off, one or two programs | light effects | full effects | everything, several monitors |
 
-**Honest notes on today's code** (the minimum column is what the design allows; these are the gaps in the kernel as of step 136):
+**Honest notes on today's code** (the first two columns are what the design allows; these are the gaps in the kernel as of step 136):
 
-- Disk install needs **NVMe** today. The **AHCI** (SATA) driver is planned ([HANDOFF.md](HANDOFF.md), item 5); until then an old PC runs NBPOS from the USB stick. Some Intel boards of the Core 2 era with the plain ICH7 chip have no AHCI mode at all, only IDE (to be checked per board); they will need IDE mode support or a USB stick.
+- Disk install needs **NVMe** today. The **AHCI** (SATA) driver is planned ([HANDOFF.md](HANDOFF.md), item 5); until then an old PC runs NBPOS from the USB stick. Some Intel boards of the Core 2 era (the supported minimum) with the plain ICH7 chip have no AHCI mode at all, only IDE (to be checked per board); they will need IDE mode support or a USB stick.
 - USB is **xHCI (USB 3) only** today. On older boards (UHCI, OHCI and EHCI, before about 2010) a USB keyboard works only if the firmware emulates a PS/2 keyboard, which most BIOS setups do (*USB legacy support*). EHCI and UHCI drivers are a later step.
 - Firmware that starts the processors in **x2APIC** mode is not supported yet; that concerns big new machines, not old ones.
 - Watch out for **32-bit look-alikes** of the same years: the Pentium M, Core Solo and Core Duo (*Yonah*, 2006) and the first netbook Atoms (N270, N280) have no x86-64 and cannot start NBPOS. The early Celeron D and Sempron chips differ by model; AutoTune reads `cpuid` and says so in one line.
@@ -130,7 +130,7 @@ After step 336 ([GRAPHICS.md](GRAPHICS.md)):
 | Step | Work |
 | --- | --- |
 | 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64"), also for the 32-bit look-alikes (Pentium M, Core Duo, Atom N270) |
-| 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md); the minimum, recommended and target table above kept up to date with every real-PC report. Real use of a 2003 to 2008 PC also needs the AHCI driver and USB 2 (EHCI) and USB 1 (UHCI, OHCI) keyboards, which come with the everyday drivers ([HANDOFF.md](HANDOFF.md), item 5) |
+| 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md); the minimum, recommended and target table above kept up to date with every real-PC report. Real use of a 2005 to 2008 PC also needs the AHCI driver and USB 2 (EHCI) and USB 1 (UHCI, OHCI) keyboards, which come with the everyday drivers ([HANDOFF.md](HANDOFF.md), item 5) |
 
 About **4 person-months**: builds and detection 2, old graphics and boards 2. The *Neo Retro i686* edition is not in the estimate.
 

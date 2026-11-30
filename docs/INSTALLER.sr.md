@@ -80,12 +80,12 @@ Oko **4 čovek-meseca**: prozor Obnove i tok izvornih izdanja 2, diferencijalna 
 
 Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[lite]**.
 
-**Minimum:** **x86_64** procesor (SSE2 je deo svakog x86_64 čipa) ili **ARMv8-A** (AArch64) ploča; bilo koja grafička kartica koja daje okvir pri pokretanju, sa **OpenGL 2.1** za ubrzanje, ili bez nje (softversko crtanje); 2 GB memorije za Sto, 4 GB za Linux kutiju.
+**Minimum:** **x86_64** procesor (SSE2 je deo svakog x86_64 čipa) ili **ARMv8-A** (AArch64) ploča; grafika sa **OpenGL 2.1**, ili bez nje (softversko crtanje); 2 GB memorije za Sto, 4 GB za Linux kutiju.
 
 | Profil | Procesori | Šta NBPOS radi |
 |---|---|---|
-| **Rani x86_64** | AMD Athlon 64 i Opteron (od 2003), Intel Xeon sa EM64T (od 2004), Pentium 4 i Pentium D sa EM64T (od 2005) | Osnovni build (x86-64 nivo 1), efekti isključeni, Sto na 1024 x 768 ili 1920 x 1080, programi Linux kutije jedan ili dva odjednom |
-| **Klasa Core 2** | Intel Core 2 (od 2006, SSE4.1 od čipova na 45 nm, kraj 2007), AMD Phenom (2007) | Build podešen za SSSE3 i SSE4.1 gde ih čip ima, laki efekti |
+| **Rani x86_64** | AMD Athlon 64 i Opteron (od 2003), Intel Pentium 4 i Pentium D sa EM64T (od 2004) | Osnovni build (x86-64 nivo 1), efekti isključeni, Sto na 1024 x 768 ili 1920 x 1080, programi Linux kutije jedan ili dva odjednom |
+| **Klasa Core 2** | Intel Core 2 (od 2006, SSE4.1 od 2007), AMD Phenom | Build podešen za SSSE3 i SSE4.1 gde ih čip ima, laki efekti |
 | **Stariji ARM** | Raspberry Pi 3 i 4 (Cortex-A53, A72), ploče sa Allwinner H5 i H6, ploče sa Rockchip RK3399 | AArch64 build sa device tree-jem ploče, efekti isključeni na Pi 3. **Netestirano:** ARM build ima poznat, nepopravljen kernel panic i još nema ARM testera ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md)) |
 
 AutoTune ([ADVANCED.sr.md](ADVANCED.sr.md), X18) pri instalaciji bira pravi build čitajući procesor (`cpuid` na x86, ID registri na ARM-u); korisnik nikad ne mora da bira.
@@ -100,9 +100,9 @@ AutoTune ([ADVANCED.sr.md](ADVANCED.sr.md), X18) pri instalaciji bira pravi buil
 
 **Pitanje (29. novembar 2026):** koji je prvi 64-bitni računar koji NBPOS može da podrži, kad P6 procesori (Pentium Pro, II i III), 3dfx Voodoo kartice i AGP, a danas čak i običan PCI, više nisu opcija?
 
-**Odgovor:** prvi x86-64 procesori. NBPOS kernel je samo 64-bitni i gradi se za običan cilj `x86_64-unknown-none`, koji u samom kernelu ne koristi SSE ni AVX ([BUILD-ISO.sr.md](BUILD-ISO.sr.md)), pa ga može pokrenuti svaki čip sa x86-64 (nivo 1). SSE2 je deo svakog x86-64 čipa, pa osnovni programi mogu da računaju na njega.
+**Odgovor (Vojinova odluka, 29. novembar 2026): podržani minimum je dvojezgarni x86-64 procesor, AMD Athlon 64 X2 (2005) ili Intel Core 2 (2006).** Prvi jednojezgarni x86-64 čipovi (2003 do 2005) mogu da pokrenu NBPOS, ali nisu podržani: niko ne testira na njima i greške koje se javljaju samo tamo ne popravljaju se prve. NBPOS kernel je samo 64-bitni i gradi se za običan cilj `x86_64-unknown-none`, koji u samom kernelu ne koristi SSE ni AVX ([BUILD-ISO.sr.md](BUILD-ISO.sr.md)), pa ga tehnički može pokrenuti svaki čip sa x86-64 (nivo 1). SSE2 je deo svakog x86-64 čipa, pa osnovni programi mogu da računaju na njega.
 
-| | **Minimum: pokreće se** | **Praktičan minimum** | **Preporučeno** | **Cilj (za šta podešavamo)** |
+| | **Može da se pokrene, nije podržano** | **Minimum (podržano)** | **Preporučeno** | **Cilj (za šta podešavamo)** |
 | --- | --- | --- | --- | --- |
 | Procesor | AMD Opteron (april 2003) i Athlon 64 (septembar 2003); Intel Xeon *Nocona* sa EM64T (2004); Pentium 4 6xx i 5x1 i Pentium D sa EM64T (2005) | Dva jezgra: AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006) | Otprilike 2012 ili noviji, x86-64 nivo 2 (SSE4.2, POPCNT), četiri jezgra | AMD Zen 2 (Ryzen 3000, 2019) ili Intel Core 10. generacije (2020); test mašina je Threadripper PRO 3945WX |
 | Memorija | 2 GB (samo Sto) | 4 GB (Sto i Linux kutija) | 8 GB | 16 GB ili više |
@@ -112,9 +112,9 @@ AutoTune ([ADVANCED.sr.md](ADVANCED.sr.md), X18) pri instalaciji bira pravi buil
 | Grafika | samo okvir iz pokretanja (VESA BIOS ili UEFI GOP), 800 x 600 ili 1024 x 768, bez ubrzanja | PCI Express kartica sa Mesa OpenGL 2.1 drajverom: NVIDIA GeForce 6 i 7, ATI Radeon X1000, Intel GMA X3100 i novije | Vulkan kroz Mesa (Intel HD 4000 i noviji, AMD GCN, NVIDIA kroz NVK) | Vulkan 1.4, 1920 x 1080 ili prirodna rezolucija; test kartica je Intel Arc B580 |
 | Sto | efekti isključeni, jedan ili dva programa | laki efekti | puni efekti | sve, više monitora |
 
-**Pošteno o današnjem kodu** (kolona minimum je ono što dizajn dozvoljava; ovo su rupe u kernelu na koraku 136):
+**Pošteno o današnjem kodu** (prve dve kolone su ono što dizajn dozvoljava; ovo su rupe u kernelu na koraku 136):
 
-- Instalacija na disk danas traži **NVMe**. Drajver za **AHCI** (SATA) je u planu ([HANDOFF.sr.md](HANDOFF.sr.md), stavka 5); do tada stari računar pokreće NBPOS sa USB ključa. Neke Intel ploče iz doba Core 2 sa običnim ICH7 čipom uopšte nemaju AHCI režim, samo IDE (za proveru po ploči); njima će trebati podrška za IDE ili USB ključ.
+- Instalacija na disk danas traži **NVMe**. Drajver za **AHCI** (SATA) je u planu ([HANDOFF.sr.md](HANDOFF.sr.md), stavka 5); do tada stari računar pokreće NBPOS sa USB ključa. Neke Intel ploče iz doba Core 2 (podržani minimum) sa običnim ICH7 čipom uopšte nemaju AHCI režim, samo IDE (za proveru po ploči); njima će trebati podrška za IDE ili USB ključ.
 - USB je danas **samo xHCI (USB 3)**. Na starijim pločama (UHCI, OHCI i EHCI, otprilike pre 2010) USB tastatura radi samo ako firmver glumi PS/2 tastaturu, što većina BIOS-a radi (*USB legacy support*). Drajveri za EHCI i UHCI su kasniji korak.
 - Firmver koji pokreće procesore u **x2APIC** režimu još nije podržan; to se tiče velikih novih mašina, ne starih.
 - Pazite na **32-bitne dvojnike** iz istih godina: Pentium M, Core Solo i Core Duo (*Yonah*, 2006) i prvi Atomi za netbukove (N270, N280) nemaju x86-64 i ne mogu da pokrenu NBPOS. Rani Celeron D i Sempron čipovi se razlikuju po modelu; AutoTune čita `cpuid` i kaže to u jednoj rečenici.
@@ -130,7 +130,7 @@ Posle koraka 336 ([GRAPHICS.sr.md](GRAPHICS.sr.md)):
 | Korak | Posao |
 | --- | --- |
 | 337 | Profili procesora: osnovni build x86-64 nivo 1, build podešen za Core 2 i AArch64 build za starije ploče; prepoznavanje kroz `cpuid` i ID registre u AutoTune-u; poštena poruka na 32-bitnom procesoru („ovaj računar je 32-bitni; NBPOS traži x86_64“), i za 32-bitne dvojnike (Pentium M, Core Duo, Atom N270) |
-| 338 | Stara grafika i stare ploče: put OpenGL 2.1 testiran u QEMU-u i na GeForce 6/7 ili Radeon X1000 kartici kad je tester ima; BIOS pokretanje zadržano; device tree za Pi 3/4, H5, H6 i RK3399 označen kao netestiran; lista proverenih računara u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md); tabela minimum, preporučeno i cilj gore ažurirana posle svakog izveštaja sa pravog računara. Prava upotreba računara iz 2003. do 2008. traži i AHCI drajver i USB 2 (EHCI) i USB 1 (UHCI, OHCI) tastature, koji dolaze sa drajverima za svakodnevnu upotrebu ([HANDOFF.sr.md](HANDOFF.sr.md), stavka 5) |
+| 338 | Stara grafika i stare ploče: put OpenGL 2.1 testiran u QEMU-u i na GeForce 6/7 ili Radeon X1000 kartici kad je tester ima; BIOS pokretanje zadržano; device tree za Pi 3/4, H5, H6 i RK3399 označen kao netestiran; lista proverenih računara u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md); tabela minimum, preporučeno i cilj gore ažurirana posle svakog izveštaja sa pravog računara. Prava upotreba računara iz 2005. do 2008. traži i AHCI drajver i USB 2 (EHCI) i USB 1 (UHCI, OHCI) tastature, koji dolaze sa drajverima za svakodnevnu upotrebu ([HANDOFF.sr.md](HANDOFF.sr.md), stavka 5) |
 
 Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. Izdanje *Neo Retro i686* nije u proceni.
 
