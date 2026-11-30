@@ -134,6 +134,10 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
 /// Desk key combinations passed to the display service, for tests.
 pub static DESK_KEYS: AtomicU64 = AtomicU64::new(0);
 
+/// Set by the Neo menu's Restart (`shut_down` with 1, step 138): when Neo
+/// DOS ends, the machine restarts instead of switching off.
+pub static RESTART: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
 /// Bytes typed on any keyboard (not the serial line), for `USB` and tests.
 pub static KEYS_TYPED: AtomicU64 = AtomicU64::new(0);
 

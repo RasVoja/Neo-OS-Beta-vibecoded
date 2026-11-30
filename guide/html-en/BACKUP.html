@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DeLorean: easy backup, a trip through time</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="delorean-easy-backup-a-trip-through-time">DeLorean: easy backup,
+a trip through time</h1>
+<p><strong>English</strong> · <a href="../html-sr/BACKUP.sr.html">Srpski</a> · Plan,
+29 November 2026. Everything on this page is <strong>[lite]</strong>:
+software only, on ordinary x86_64 and ARM computers.</p>
+<p><img src="../../docs/assets/delorean.svg"
+alt="DeLorean, a drawn silver car with a gull-wing door, between the arrows PAST and FUTURE" /></p>
+<blockquote>
+<p><strong>Easy keeping of your data. A trip through time.</strong>
+<em>Back to the past, easy. Back to the future.</em></p>
+</blockquote>
+<p><strong>DeLorean</strong> is the backup and restore program of Neo
+Boing Platinum OS. It takes the place of the earlier name
+<strong>Keeper</strong> (<a href="APP-NAMES.html">APP-NAMES.md</a>); it is
+the same program, grown, not a second one (<a
+href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>). Its icon is a drawn car
+that travels through time: while a backup is written it drives
+<strong>forward</strong>, into the future; while a restore runs it
+drives <strong>back</strong>, into the past, with two glowing trails
+behind it.</p>
+<p>The name is a tribute to the time machine car in <em>Back to the
+Future</em> (1985) and the DeLorean DMC-12 (1981). Both names are
+trademarks of their owners, so the name must be checked before release
+1.0; if it cannot be used, the program keeps its drawing and is called
+<strong>Time Car</strong> (<em>Vremeplov</em> in Serbian).</p>
+<h2 id="why-it-can-be-this-simple">Why it can be this simple</h2>
+<p>The system itself is a <strong>signed read-only layer</strong> (<a
+href="ADVANCED.html">ADVANCED.md</a>, X17). Renewal or a fresh install
+gives it back at any time, so a backup never has to copy the whole
+system. What is really yours is small:</p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Where</th>
+<th>In a DeLorean file</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Settings of every program, with their versions</td>
+<td><code>ENV:</code> and <code>ENVARC:</code></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td>Your documents</td>
+<td><code>DOCS:</code> (the <code>HOME:</code> documents folders)</td>
+<td>always</td>
+</tr>
+<tr class="odd">
+<td>What lies on the Desk, and how it is laid out</td>
+<td>the Desk folder and its layout file</td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td>Work in progress, unsaved drafts</td>
+<td><code>TEMP:</code></td>
+<td>only if you tick it (off by default)</td>
+</tr>
+<tr class="odd">
+<td>Programs from Treasury and the Linux box</td>
+<td>names and versions only</td>
+<td>as a <strong>list</strong>: the restore installs them again</td>
+</tr>
+<tr class="even">
+<td>The system</td>
+<td>the signed layer</td>
+<td>never</td>
+</tr>
+</tbody>
+</table>
+<p>A typical DeLorean file is therefore megabytes to a few gigabytes,
+not a disk image.</p>
+<h2 id="the-delorean-file">The DeLorean file</h2>
+<ul>
+<li><strong>One file</strong>, <code>Name-2026-11-29.delorean</code>: a
+tar archive packed with <strong>zstd</strong> (spec 7d), so it can be
+opened with ordinary tools on any system, even without NBPOS.</li>
+<li><strong>A manifest first</strong>, read in a moment without
+unpacking: date and time, computer name, NBPOS version, how many files
+and how big, the list of programs whose settings are inside, and a
+<strong>small picture of the Desk</strong> at the moment of the
+backup.</li>
+<li><strong>Checksums</strong> for every file (BLAKE3) and optional
+<strong>PAR2 recovery data</strong> (spec 7d), so a scratched disc or a
+tired USB stick can still be read.</li>
+<li><strong>Split into parts</strong> of under 4 GB when the target is
+<strong>FAT32</strong>; on exFAT, NTFS, ext4 and the Neo file system it
+stays one file.</li>
+<li><strong>Optional password</strong> (age encryption), asked twice,
+with a warning that a forgotten password cannot be recovered. Lock keeps
+it in Keyring only if you ask.</li>
+</ul>
+<h2 id="making-a-backup">Making a backup</h2>
+<ol type="1">
+<li>Open <strong>DeLorean</strong> (Neo menu › <em>DeLorean</em>, or
+right-click a USB stick › <em>Back up here</em>).</li>
+<li>Choose the target: a <strong>USB stick or disk</strong>, a
+<strong>CD, DVD or Blu-ray</strong> (the burn and the split across discs
+are done by DeLorean), a <strong>network disk</strong>
+(<code>SMB:</code>, <code>SSH:</code>, <code>NAS:</code> from <a
+href="NETWORK-DATA.html">NETWORK-DATA.md</a>) or a folder.</li>
+<li>Press <strong>Travel to the future</strong>. The car drives right
+while the file is written; then DeLorean <strong>reads the file
+back</strong> and checks every checksum before it says
+<em>Done</em>.</li>
+</ol>
+<p>Further options, all one tick away:</p>
+<ul>
+<li><strong>Only what changed:</strong> after the first full backup the
+next ones keep only files changed since then, found through the file
+system's change journal (the Amiga archive bit idea). A chain of such
+files restores to any of its dates.</li>
+<li><strong>On a schedule:</strong> daily, weekly or when a chosen USB
+stick is plugged in. Dijana reminds you <strong>once a week</strong> at
+most, quietly in the Bar, if there has been no backup for a long time;
+she never interrupts (<a href="RESIDENTS.html">RESIDENTS.md</a>).</li>
+<li><strong>Skip list:</strong> folders you never want in the file (game
+caches, downloads).</li>
+<li><strong>Neo DOS:</strong> <code>DELOREAN BACKUP TO USB0:</code>,
+<code>DELOREAN LIST file</code>, <code>DELOREAN RESTORE file</code>,
+<code>DELOREAN VERIFY file</code> (<a
+href="NEO-DOS.html">NEO-DOS.md</a>).</li>
+</ul>
+<h2 id="restoring-a-trip-to-the-past-with-a-preview">Restoring: a trip
+to the past, with a preview</h2>
+<ol type="1">
+<li><strong>Double-click</strong> a <code>.delorean</code> file, drag it
+onto DeLorean, or answer <em>Yes</em> when the Installer asks <em>Do you
+have a DeLorean file?</em> after a fresh install (<a
+href="INSTALLER.html">INSTALLER.md</a>).</li>
+<li>DeLorean shows <strong>the date</strong> in big letters (<em>Trip
+to: 12 November 2026, 18:40</em>) and a <strong>preview of how things
+should look</strong>: the Desk picture from the backup next to today's
+Desk, and a plain list: <em>42 documents will come back, 7 will be
+replaced by older versions, settings of 12 programs will return, 3
+programs will be installed again; nothing else is touched.</em></li>
+<li><strong>First confirmation:</strong> <em>Travel to the
+past</em>.</li>
+<li><strong>Second confirmation</strong>, which names the date: <em>Yes,
+take me back to 12 November 2026</em>. Nothing is changed before the
+second click.</li>
+<li>Before the first file is written, DeLorean makes a <strong>return
+ticket</strong>: a small backup of what is about to be replaced. If the
+past does not look right, <strong>Back to the future</strong> undoes the
+restore with one click.</li>
+</ol>
+<p>You can also restore <strong>one file, one folder or one program's
+settings</strong> from any date: open the file, browse it like a Cabinet
+window, drag out what you need.</p>
+<p><strong>Upgrade with a DeLorean file:</strong> the settings carry
+their program versions (the <code>ENV:</code> versions of step 278), so
+on a newer NBPOS each program converts its old settings itself, and the
+ones it cannot convert are kept aside and listed, never dropped
+quietly.</p>
+<h2 id="delorean-rescue-only-for-emergencies">DeLorean Rescue: only for
+emergencies</h2>
+<p>When the system <strong>cannot start</strong>, the normal backup
+cannot run. For that case there is a separate, clearly marked tool,
+<strong>DeLorean Rescue</strong>, on the boot menu (hold Esc, <a
+href="ADVANCED.html">ADVANCED.md</a>) and on the NBPOS USB stick:</p>
+<ul>
+<li>it saves a <strong>whole partition as an image</strong> (only used
+blocks, packed with zstd) and the <strong>partition table</strong> (GPT)
+to another disk, and writes them back;</li>
+<li>it can also copy out just the <code>DOCS:</code>,
+<code>ENVARC:</code> and Desk folders from a system that does not start,
+into a normal DeLorean file;</li>
+<li>it is shown in a <strong>red frame</strong>, every screen names the
+disk by make, size and name, and writing back asks twice, as the
+Installer does;</li>
+<li>it is not part of the everyday program, so nobody overwrites a disk
+by mistake.</li>
+</ul>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform, year</th>
+<th>What DeLorean takes from it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amiga Backup Version 3 (Aminet <code>disk/bakup</code>)</td>
+<td>AmigaOS 3.2, m68k, 2020s (year to be checked)</td>
+<td>Full and incremental backups by the archive bit, restoring a single
+file or folder at a chosen version, backup to a NAS, the
+<em>RescueRestorer</em> emergency helper</td>
+</tr>
+<tr class="even">
+<td>BackUp by Onyxsoft</td>
+<td>AmigaOS 2.04 and up, 1990s (year to be checked)</td>
+<td>Copy only what changed, skip lists, auto-quit after the job, a shell
+interface</td>
+</tr>
+<tr class="odd">
+<td>AMI-Back and Diavolo Backup</td>
+<td>Amiga, 1990s (years to be checked)</td>
+<td>Full, selective and image modes, archive-bit filtering, scheduled
+backups, network targets</td>
+</tr>
+<tr class="even">
+<td>DiskPart</td>
+<td>AmigaOS, 2020s (to be checked)</td>
+<td>Saving the partition table (on the Amiga, the RDB) on its own, in
+DeLorean Rescue</td>
+</tr>
+<tr class="odd">
+<td>Amiga Guardian (Copperbyte)</td>
+<td>Amiga, 2020s (to be checked)</td>
+<td>Restore points as something a beginner understands</td>
+</tr>
+<tr class="even">
+<td>Video Backup System (Hugo Lyppens)</td>
+<td>Amiga, 1990s (to be checked)</td>
+<td>Error correction (Reed-Solomon) on unreliable media; in DeLorean,
+PAR2 on optical discs</td>
+</tr>
+<tr class="odd">
+<td>X-Copy</td>
+<td>Amiga, late 1980s (to be checked)</td>
+<td>Verify after writing, always</td>
+</tr>
+<tr class="even">
+<td>Time Machine</td>
+<td>macOS 10.5 Leopard, 2007</td>
+<td>A backup you browse by date, and the idea that a backup should be
+fun to look at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-only-nbpos-does">What only NBPOS does</h2>
+<p>Restoring with a <strong>preview of the past</strong> (the Desk
+picture from the backup next to today's, and a plain list of what will
+change), <strong>two confirmations, the second naming the date</strong>,
+and an automatic <strong>return ticket</strong>, in a file that any
+system can open. See <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>, item 24.</p>
+<h2 id="coding-steps-361-to-365-about-10-person-months">Coding steps 361
+to 365 (about 10 person-months)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>361</td>
+<td>The <code>.delorean</code> format: tar and zstd, manifest with the
+Desk picture, BLAKE3 checksums, PAR2, parts under 4 GB for FAT32,
+optional age password; a library and tests that open the file with plain
+<code>tar</code> and <code>zstd</code> on Linux</td>
+</tr>
+<tr class="even">
+<td>362</td>
+<td>Making a backup: what goes in, <em>Only what changed</em> by the
+change journal, verify after writing, targets USB, optical (burn and
+split), <code>SMB:</code>/<code>SSH:</code>/<code>NAS:</code>; schedule;
+Dijana's weekly reminder; <code>DELOREAN</code> in Neo DOS</td>
+</tr>
+<tr class="odd">
+<td>363</td>
+<td>Restore: open the file, the date and the preview (Desk side by side,
+list of changes), two confirmations, return ticket, single-file and
+per-program restore, upgrade of old settings by their <code>ENV:</code>
+versions, the Installer question</td>
+</tr>
+<tr class="even">
+<td>364</td>
+<td>DeLorean Rescue: partition image and GPT backup and restore from the
+boot menu and the USB stick, rescue of
+<code>DOCS:</code>/<code>ENVARC:</code>/Desk from a system that does not
+start; red frame and double confirmation</td>
+</tr>
+<tr class="odd">
+<td>365</td>
+<td>The drawn car as the icon, its drive forward and back as an
+animation, the slogans, help pages SR and EN, an HTML demo and a video
+(rendered at the next milestone)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

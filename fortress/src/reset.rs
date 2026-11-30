@@ -3,8 +3,13 @@
 //! - Ctrl+Alt+Del: soft reset (DOS and Windows),
 //! - Ctrl + Neo + Esc (the key with the Neo/Windows logo, either side): soft
 //!   reset (the Amiga's Ctrl+Amiga+Amiga; many keyboards have one logo key),
+//! - Ctrl + left Neo + right Neo: soft reset, the Amiga's own
+//!   Ctrl+Amiga+Amiga (step 138), on keyboards with both logo keys,
 //! - left Shift + right Shift + Esc: hard reset (RISC OS style): the chipset
 //!   restarts the whole machine, devices included.
+//!
+//! Every reset first tries the ACPI reset register from the FADT (what the
+//! firmware itself uses), then the keyboard controller and the chipset.
 
 use core::sync::atomic::{AtomicU32, Ordering};
 
@@ -41,7 +46,11 @@ pub fn wanted(held: u32, code: u16) -> Option<bool> {
     let alt = held & 12 != 0;
     let neo = held & 192 != 0;
     let both_shift = held & 16 != 0 && held & 32 != 0;
+    let both_neo = held & 192 == 192;
     if ctrl && alt && code == DELETE {
+        Some(false)
+    } else if ctrl && both_neo && (code == L_NEO || code == R_NEO) {
+        // Ctrl+Amiga+Amiga (Amiga, 1985): the second Neo key completes it.
         Some(false)
     } else if ctrl && neo && code == ESC {
         Some(false)

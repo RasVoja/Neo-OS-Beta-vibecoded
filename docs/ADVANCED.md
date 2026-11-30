@@ -79,12 +79,12 @@ The question behind this section: *if the system is stable, protected and cannot
 **Three layers, and only two are yours:**
 
 1. **The system** (`SYS:`) is one signed, read-only image. Renewal replaces it whole (A/B), so nothing a program does can damage it, and it never needs a backup: a fresh copy is always one download away.
-2. **Your documents** (`HOME:`) are kept by Keeper and Chronos, as today.
+2. **Your documents** (`HOME:`) are kept by DeLorean and Chronos, as today.
 3. **Your settings** are `ENV:`. Every program, and the system's own Settings, writes its settings **only** there, never into `SYS:`. Caches and thumbnails go to `T:` and are never backed up, because they can always be made again.
 
 | # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
 | --- | --- | --- | --- | --- |
-| X17 | **ENV: with versions and a backup** | `ENV:` is the live copy in memory, `ENVARC:` the kept copy on disk, the Amiga way: *Use* changes `ENV:` only (gone at restart), *Save* writes both. New in NBPOS: every program gets **its own isolated folder** (`ENV:Quill/`, `ENV:Letter/`), and Lock lets a program see only its own; every *Save* keeps a **version**, the **last 10** per program, so Settings › *History* shows *Quill, yesterday 18:40, font changed* and takes it back with one click; Neo DOS `ENV HISTORY Quill` and `ENV RESTORE Quill 3` do the same. **Renewal never touches `ENVARC:`**, so a new system starts with all your settings; a setting the new version no longer understands is kept aside, not deleted. **Keeper backs up `ENVARC:` first**, small and often, and an optional **Syncthing** folder carries it to your other NBPOS computers (per program, your choice, encrypted, no cloud account). *Export my settings* makes one file you can carry on a stick | AmigaOS `ENV:` and `ENVARC:` with *Use* and *Save* (AmigaOS 2.0, 1990; `ENV:` already in AmigaOS 1.3, detail to be checked); NixOS generations you can boot back to (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue with OSTree (2018), macOS Time Machine for preferences, Windows roaming profiles |
+| X17 | **ENV: with versions and a backup** | `ENV:` is the live copy in memory, `ENVARC:` the kept copy on disk, the Amiga way: *Use* changes `ENV:` only (gone at restart), *Save* writes both. New in NBPOS: every program gets **its own isolated folder** (`ENV:Quill/`, `ENV:Letter/`), and Lock lets a program see only its own; every *Save* keeps a **version**, the **last 10** per program, so Settings › *History* shows *Quill, yesterday 18:40, font changed* and takes it back with one click; Neo DOS `ENV HISTORY Quill` and `ENV RESTORE Quill 3` do the same. **Renewal never touches `ENVARC:`**, so a new system starts with all your settings; a setting the new version no longer understands is kept aside, not deleted. **DeLorean backs up `ENVARC:` first**, small and often, and an optional **Syncthing** folder carries it to your other NBPOS computers (per program, your choice, encrypted, no cloud account). *Export my settings* makes one file you can carry on a stick | AmigaOS `ENV:` and `ENVARC:` with *Use* and *Save* (AmigaOS 2.0, 1990; `ENV:` already in AmigaOS 1.3, detail to be checked); NixOS generations you can boot back to (Eelco Dolstra, Nix 2003, NixOS 2006) | Fedora Silverblue with OSTree (2018), macOS Time Machine for preferences, Windows roaming profiles |
 
 **In the ISO since steps 134 to 136 (29 November 2026):** the first piece, in Neo DOS: `SETENV` (Use) and `SETENV SAVE` (Save), `GETENV`, `UNSETENV`, `ENV`, `ENVARC`; `ENVARC:` is `DH0:envarc/`, loaded into `ENV:` at every start, and protected from `DELETE`, `RENAME` and `MOVE` unless you add `FORCE` ([NEO-DOS.md](NEO-DOS.md)).
 
@@ -111,7 +111,7 @@ After step 276 ([NEO-DOS.md](NEO-DOS.md)):
 | Step | Work |
 | --- | --- |
 | 277 | `ENV:` and `ENVARC:` with *Use* and *Save*, one isolated folder per program under Lock, Linux box `~/.config` mapped into `ENV:LinuxBox/` |
-| 278 | Ten versions per program, Settings › *History* and `ENV HISTORY`/`ENV RESTORE`, Keeper backs up `ENVARC:` first, optional Syncthing per program, *Export my settings*; Renewal leaves `ENVARC:` alone |
+| 278 | Ten versions per program, Settings › *History* and `ENV HISTORY`/`ENV RESTORE`, DeLorean backs up `ENVARC:` first, optional Syncthing per program, *Export my settings*; Renewal leaves `ENVARC:` alone |
 
 Steps 279 and 280 are the Renewal window ([INSTALLER.md](INSTALLER.md)), then:
 

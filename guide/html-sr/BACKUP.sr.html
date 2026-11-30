@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>DeLorean: lako čuvanje podataka, put kroz vreme</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="delorean-lako-čuvanje-podataka-put-kroz-vreme">DeLorean: lako
+čuvanje podataka, put kroz vreme</h1>
+<p><a href="../html-en/BACKUP.html">English</a> · <strong>Srpski</strong> · Plan, 29.
+novembar 2026. Sve na ovoj strani je <strong>[lite]</strong>: samo
+softver, na običnim x86_64 i ARM računarima.</p>
+<p><img src="../../docs/assets/delorean.sr.svg"
+alt="DeLorean, nacrtan srebrni automobil sa vratima nalik krilu galeba, između strelica PROŠLOST i BUDUĆNOST" /></p>
+<blockquote>
+<p><strong>Lako čuvanje podataka. Put kroz vreme.</strong> <em>Nazad u
+prošlost, lako. Nazad u budućnost.</em></p>
+</blockquote>
+<p><strong>DeLorean</strong> je program za rezervne kopije i vraćanje u
+Neo Boing Platinum OS-u. Zauzima mesto ranijeg imena
+<strong>Čuvar</strong> (<a href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>);
+to je isti program, porastao, a ne drugi (<a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>). Ikona mu je nacrtan
+automobil koji putuje kroz vreme: dok se kopija upisuje vozi
+<strong>napred</strong>, u budućnost; dok traje vraćanje vozi
+<strong>nazad</strong>, u prošlost, sa dva užarena traga iza sebe.</p>
+<p>Ime je omaž automobilu vremeplovu iz filma <em>Povratak u
+budućnost</em> (<em>Back to the Future</em>, 1985) i automobilu DeLorean
+DMC-12 (1981). Oba imena su zaštićeni znaci svojih vlasnika, pa ime mora
+da se proveri pre izdanja 1.0; ako ne može da se koristi, program
+zadržava crtež i zove se <strong>Vremeplov</strong> (<em>Time Car</em>
+na engleskom).</p>
+<h2 id="zašto-može-ovako-jednostavno">Zašto može ovako jednostavno</h2>
+<p>Sam sistem je <strong>potpisan sloj samo za čitanje</strong> (<a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>, X17). Obnova ili nova
+instalacija ga vraćaju u svakom trenutku, pa rezervna kopija nikad ne
+mora da kopira ceo sistem. Ono što je zaista tvoje je malo:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Gde</th>
+<th>U DeLorean fajlu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Podešavanja svakog programa, sa verzijama</td>
+<td><code>ENV:</code> i <code>ENVARC:</code></td>
+<td>uvek</td>
+</tr>
+<tr class="even">
+<td>Tvoji dokumenti</td>
+<td><code>DOCS:</code> (folderi dokumenata u <code>HOME:</code>)</td>
+<td>uvek</td>
+</tr>
+<tr class="odd">
+<td>Šta leži na Stolu i kako je raspoređeno</td>
+<td>folder Stola i njegov fajl rasporeda</td>
+<td>uvek</td>
+</tr>
+<tr class="even">
+<td>Posao u toku, nesačuvani nacrti</td>
+<td><code>TEMP:</code></td>
+<td>samo ako štikliraš (podrazumevano isključeno)</td>
+</tr>
+<tr class="odd">
+<td>Programi iz Riznice i Linux kutije</td>
+<td>samo imena i verzije</td>
+<td>kao <strong>spisak</strong>: vraćanje ih ponovo instalira</td>
+</tr>
+<tr class="even">
+<td>Sistem</td>
+<td>potpisani sloj</td>
+<td>nikad</td>
+</tr>
+</tbody>
+</table>
+<p>Tipičan DeLorean fajl je zato od nekoliko megabajta do nekoliko
+gigabajta, a ne slika diska.</p>
+<h2 id="delorean-fajl">DeLorean fajl</h2>
+<ul>
+<li><strong>Jedan fajl</strong>, <code>Ime-2026-11-29.delorean</code>:
+tar arhiva spakovana sa <strong>zstd</strong> (specifikacija 7d), pa se
+otvara običnim alatima na bilo kom sistemu, i bez NBPOS-a.</li>
+<li><strong>Prvo manifest</strong>, koji se pročita u trenu bez
+raspakivanja: datum i vreme, ime računara, verzija NBPOS-a, koliko
+fajlova i koliko su veliki, spisak programa čija su podešavanja unutra i
+<strong>mala slika Stola</strong> u trenutku kopiranja.</li>
+<li><strong>Kontrolni zbirovi</strong> za svaki fajl (BLAKE3) i izborni
+<strong>PAR2 podaci za oporavak</strong> (specifikacija 7d), pa se i
+izgreban disk ili umoran USB ključ još mogu pročitati.</li>
+<li><strong>Deli se na delove</strong> manje od 4 GB kad je odredište
+<strong>FAT32</strong>; na exFAT, NTFS, ext4 i Neo fajl sistemu ostaje
+jedan fajl.</li>
+<li><strong>Izborna lozinka</strong> (age šifrovanje), traži se dva
+puta, uz upozorenje da zaboravljena lozinka ne može da se povrati. Brava
+je čuva u Ključaru samo ako tražiš.</li>
+</ul>
+<h2 id="pravljenje-rezervne-kopije">Pravljenje rezervne kopije</h2>
+<ol type="1">
+<li>Otvori <strong>DeLorean</strong> (Neo meni › <em>DeLorean</em>, ili
+desni klik na USB ključ › <em>Napravi kopiju ovde</em>).</li>
+<li>Izaberi odredište: <strong>USB ključ ili disk</strong>, <strong>CD,
+DVD ili Blu-ray</strong> (narezivanje i deljenje na više diskova radi
+DeLorean), <strong>mrežni disk</strong> (<code>SMB:</code>,
+<code>SSH:</code>, <code>NAS:</code> iz <a
+href="NETWORK-DATA.sr.html">NETWORK-DATA.sr.md</a>) ili folder.</li>
+<li>Pritisni <strong>Putuj u budućnost</strong>. Auto vozi udesno dok se
+fajl upisuje; zatim DeLorean <strong>pročita fajl nazad</strong> i
+proveri svaki kontrolni zbir pre nego što kaže <em>Gotovo</em>.</li>
+</ol>
+<p>Dodatne opcije, svaka na jedno štikliranje:</p>
+<ul>
+<li><strong>Samo ono što se promenilo:</strong> posle prve pune kopije
+sledeće čuvaju samo fajlove promenjene od tada, pronađene kroz dnevnik
+promena fajl sistema (ideja Amiginog arhivskog bita). Lanac takvih
+fajlova vraća na bilo koji od svojih datuma.</li>
+<li><strong>Po rasporedu:</strong> svaki dan, svake nedelje ili kad se
+utakne izabrani USB ključ. Dijana podseća <strong>najviše jednom
+nedeljno</strong>, tiho u Traci, ako dugo nije bilo kopije; nikad ne
+prekida (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>).</li>
+<li><strong>Spisak za preskakanje:</strong> folderi koje nikad ne želiš
+u fajlu (keš igara, preuzimanja).</li>
+<li><strong>Neo DOS:</strong> <code>DELOREAN BACKUP TO USB0:</code>,
+<code>DELOREAN LIST fajl</code>, <code>DELOREAN RESTORE fajl</code>,
+<code>DELOREAN VERIFY fajl</code> (<a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>).</li>
+</ul>
+<h2 id="vraćanje-put-u-prošlost-sa-pregledom">Vraćanje: put u prošlost,
+sa pregledom</h2>
+<ol type="1">
+<li><strong>Dvoklik</strong> na <code>.delorean</code> fajl, prevuci ga
+na DeLorean, ili odgovori <em>Da</em> kad Instaler posle nove
+instalacije pita <em>Imaš li DeLorean fajl?</em> (<a
+href="INSTALLER.sr.html">INSTALLER.sr.md</a>).</li>
+<li>DeLorean pokaže <strong>datum</strong> krupnim slovima
+(<em>Putovanje u: 12. novembar 2026, 18:40</em>) i <strong>pregled kako
+bi stanje trebalo da izgleda</strong>: sliku Stola iz kopije pored
+današnjeg Stola i običan spisak: <em>vratiće se 42 dokumenta, 7 će
+zameniti starije verzije, vratiće se podešavanja 12 programa, 3 programa
+će se ponovo instalirati; ništa drugo se ne dira.</em></li>
+<li><strong>Prva potvrda:</strong> <em>Putuj u prošlost</em>.</li>
+<li><strong>Druga potvrda</strong>, koja imenuje datum: <em>Da, vrati me
+na 12. novembar 2026</em>. Ništa se ne menja pre drugog klika.</li>
+<li>Pre nego što se upiše prvi fajl, DeLorean napravi <strong>povratnu
+kartu</strong>: malu kopiju onoga što će biti zamenjeno. Ako prošlost ne
+izgleda kako treba, <strong>Nazad u budućnost</strong> jednim klikom
+poništava vraćanje.</li>
+</ol>
+<p>Možeš da vratiš i <strong>jedan fajl, jedan folder ili podešavanja
+jednog programa</strong> sa bilo kog datuma: otvori fajl, pregledaj ga
+kao prozor Ormara, izvuci ono što ti treba.</p>
+<p><strong>Nadogradnja uz DeLorean fajl:</strong> podešavanja nose
+verzije svojih programa (<code>ENV:</code> verzije iz koraka 278), pa na
+novijem NBPOS-u svaki program sam prevodi svoja stara podešavanja, a ona
+koja ne može da prevede čuva sa strane i navodi ih, nikad ih tiho ne
+baca.</p>
+<h2 id="delorean-spas-samo-za-hitne-slučajeve">DeLorean Spas: samo za
+hitne slučajeve</h2>
+<p>Kad sistem <strong>ne može da se pokrene</strong>, obična kopija ne
+može da radi. Za taj slučaj postoji poseban, jasno označen alat,
+<strong>DeLorean Spas</strong> (<em>DeLorean Rescue</em>), u meniju za
+pokretanje (drži Esc, <a href="ADVANCED.sr.html">ADVANCED.sr.md</a>) i na
+NBPOS USB ključu:</p>
+<ul>
+<li>čuva <strong>celu particiju kao sliku</strong> (samo zauzete
+blokove, spakovane sa zstd) i <strong>tabelu particija</strong> (GPT) na
+drugi disk, i vraća ih nazad;</li>
+<li>može i da iz sistema koji ne kreće izvuče samo foldere
+<code>DOCS:</code>, <code>ENVARC:</code> i Sto, u običan DeLorean
+fajl;</li>
+<li>prikazuje se u <strong>crvenom okviru</strong>, svaki ekran imenuje
+disk po proizvođaču, veličini i imenu, a upis nazad traži dve potvrde,
+kao Instaler;</li>
+<li>nije deo svakodnevnog programa, pa niko greškom ne prepiše
+disk.</li>
+</ul>
+<h2 id="inspirisano-sa">Inspirisano sa</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Platforma, godina</th>
+<th>Šta DeLorean uzima</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Amiga Backup Version 3 (Aminet <code>disk/bakup</code>)</td>
+<td>AmigaOS 3.2, m68k, 2020-e (godina za proveru)</td>
+<td>Pune i inkrementalne kopije po arhivskom bitu, vraćanje jednog fajla
+ili foldera u izabranoj verziji, kopija na NAS, pomoćnik za hitne
+slučajeve <em>RescueRestorer</em></td>
+</tr>
+<tr class="even">
+<td>BackUp (Onyxsoft)</td>
+<td>AmigaOS 2.04 i noviji, 1990-e (godina za proveru)</td>
+<td>Kopira samo promenjeno, spiskovi za preskakanje, samostalni izlaz
+posle posla, rad iz školjke</td>
+</tr>
+<tr class="odd">
+<td>AMI-Back i Diavolo Backup</td>
+<td>Amiga, 1990-e (godine za proveru)</td>
+<td>Pun, izborni i režim slike, filtriranje po arhivskom bitu, kopije po
+rasporedu, mrežna odredišta</td>
+</tr>
+<tr class="even">
+<td>DiskPart</td>
+<td>AmigaOS, 2020-e (za proveru)</td>
+<td>Posebno čuvanje tabele particija (na Amigi RDB), u DeLorean
+Spasu</td>
+</tr>
+<tr class="odd">
+<td>Amiga Guardian (Copperbyte)</td>
+<td>Amiga, 2020-e (za proveru)</td>
+<td>Tačke vraćanja kao nešto što početnik razume</td>
+</tr>
+<tr class="even">
+<td>Video Backup System (Hugo Lyppens)</td>
+<td>Amiga, 1990-e (za proveru)</td>
+<td>Ispravljanje grešaka (Reed-Solomon) na nepouzdanim medijima; u
+DeLoreanu PAR2 na optičkim diskovima</td>
+</tr>
+<tr class="odd">
+<td>X-Copy</td>
+<td>Amiga, kraj 1980-ih (za proveru)</td>
+<td>Provera posle upisa, uvek</td>
+</tr>
+<tr class="even">
+<td>Time Machine</td>
+<td>macOS 10.5 Leopard, 2007</td>
+<td>Kopija koja se pregleda po datumu i ideja da kopiju treba da bude
+zabavno gledati</td>
+</tr>
+</tbody>
+</table>
+<h2 id="šta-samo-nbpos-radi">Šta samo NBPOS radi</h2>
+<p>Vraćanje sa <strong>pregledom prošlosti</strong> (slika Stola iz
+kopije pored današnje i običan spisak onoga što će se promeniti),
+<strong>dve potvrde, od kojih druga imenuje datum</strong>, i automatska
+<strong>povratna karta</strong>, u fajlu koji svaki sistem može da
+otvori. Vidi <a href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>,
+stavka 24.</p>
+<h2 id="koraci-kodiranja-361-do-365-oko-10-čovek-meseci">Koraci
+kodiranja 361 do 365 (oko 10 čovek-meseci)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>361</td>
+<td>Format <code>.delorean</code>: tar i zstd, manifest sa slikom Stola,
+BLAKE3 kontrolni zbirovi, PAR2, delovi manji od 4 GB za FAT32, izborna
+age lozinka; biblioteka i testovi koji fajl otvaraju običnim
+<code>tar</code> i <code>zstd</code> na Linuksu</td>
+</tr>
+<tr class="even">
+<td>362</td>
+<td>Pravljenje kopije: šta ulazi, <em>Samo ono što se promenilo</em> po
+dnevniku promena, provera posle upisa, odredišta USB, optika
+(narezivanje i deljenje),
+<code>SMB:</code>/<code>SSH:</code>/<code>NAS:</code>; raspored; Dijanin
+nedeljni podsetnik; <code>DELOREAN</code> u Neo DOS-u</td>
+</tr>
+<tr class="odd">
+<td>363</td>
+<td>Vraćanje: otvaranje fajla, datum i pregled (Sto uporedo, spisak
+promena), dve potvrde, povratna karta, vraćanje jednog fajla i po
+programu, prevođenje starih podešavanja po <code>ENV:</code> verzijama,
+pitanje u Instaleru</td>
+</tr>
+<tr class="even">
+<td>364</td>
+<td>DeLorean Spas: slika particije i kopija GPT-a i njihovo vraćanje iz
+menija za pokretanje i sa USB ključa, spasavanje
+<code>DOCS:</code>/<code>ENVARC:</code>/Stola iz sistema koji ne kreće;
+crveni okvir i dvostruka potvrda</td>
+</tr>
+<tr class="odd">
+<td>365</td>
+<td>Nacrtan auto kao ikona, njegova vožnja napred i nazad kao animacija,
+slogani, strane pomoći SR i EN, HTML demo i video (renderuje se na
+sledećoj prekretnici)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
