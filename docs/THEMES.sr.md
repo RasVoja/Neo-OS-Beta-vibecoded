@@ -1,4 +1,4 @@
-# Teme: jedan fajl teme, mnogo izgleda: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Zlatni ormarić, GEOS, Spectrum te Windows, Linux i Atari izgledi
+# Teme: jedan fajl teme, mnogo izgleda: ICE, SymbOS, Ambient, Workbench, AmigaOS 4, Zlatni ormarić, GEOS, Spectrum te Windows, Linux i Atari izgledi i tri konzolna izgleda
 
 [English](THEMES.md) · **Srpski** · Plan, 29. novembar 2026.
 
@@ -29,6 +29,9 @@ Svaki izgled NBPOS-a je **jedan fajl teme** (JSON) koji odjednom postavlja boje,
 | **GEM Look** (novo, Atari TOS) | Sivi ili zeleni sto, crno-beli GEM prozori, ravne ivice, meniji koji se spuste kad ih pokazivač dotakne | Atari TOS 1.x i 2.x sa GEM-om (Atari Corp. i Digital Research, 1985 do 1993) | Ova strana |
 | **MiNT Look** (novo) | Moderniji TOS: 3D objekti, ikone u boji, blago zaobljeno, iconify | FreeMiNT sa N.AES i XaAES (od 1998; treba proveriti); AES 4.1 (Atari Falcon, 1992 do 1993) | Ova strana |
 | **Štamparski sto** (novo, DTP) | Čista bela strana na sivoj podlozi, lenjiri, precizni paneli alata, bez ukrasa | Calamus (Ditek i DMC, Atari ST, 1987) | Ova strana |
+| **Lila kontroler** (novo, konzolni izgled) | Meka lila i svetlosiva, okrugla dugmad u četiri boje kontrolera (crvena, žuta, plava, zelena), ramena tastera menjaju kartice | Super Famicom i Super Nintendo (Nintendo, 1990. i 1991) | Ova strana |
+| **Turbo crna** (novo, konzolni izgled, dva režima) | Crno sa oštrim uglovima; režim *8 bita* sa crvenim akcentom i finom mrežom, režim *16 bita* sa plavim akcentom i hromiranim naslovnim trakama | Sega Master System (Sega, Mark III 1985, Master System 1986); Sega Mega Drive / Genesis (Sega, 1988. i 1989) | Ova strana |
+| **Noćna mačka** (novo, konzolni izgled) | Crno sa crveno-narandžastim akcentima i ljubičastom varijantom, teške ivice, grub rani „64-bitni” osećaj, maska tastature za prečice | Atari Jaguar (Atari Corp., 1993) | Ova strana |
 
 Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) su odvojene i mogu da se kombinuju sa bilo kojim izgledom ([FEATURES.sr.md](FEATURES.sr.md)).
 
@@ -282,6 +285,54 @@ Podrazumevano **Neo Srebro** ostaje kakvo jeste; Linux korisnicima se dopada. Iz
 
 Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnosti (veličina, kontrast, smanjeno kretanje i providnost, čitač ekrana) su jača od svake teme, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla.
 
+## Tri konzolna izgleda: Lila kontroler, Turbo crna i Noćna mačka (dodato 29. novembra 2026)
+
+**Zašto** (Vojin, 29. novembar 2026): „Ima li smisla da radimo NeoGeo, Atari Jaguar, SEGA Master System-Genesis, SNES teme. Playstation dirao ne bih jer je živ, kao i veoma zaštitnička kompanija.” Neo Geo već ima svoj izgled, **Zlatni ormarić** (G1 do G5 gore, korak 306). Ovde slede još tri. Svaki je **jedan fajl teme** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K7); programi se ne menjaju. Sve ovde je **[lite]**.
+
+Sva tri prate pravilo **Poštovanje konzolnih brendova** ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)): uzimamo samo paletu, raspored i osećaj, svakom izgledu dajemo Neo ime i ne koristimo logotipe, fontove, zvuke ni zaštićena imena proizvođača konzola. Imena konzola stoje samo u zaslugama „Inspirisano”. **PlayStation izgled se ne pravi** (Vojin, 29. novembar 2026): brend je živ, a vlasnik ga strogo štiti.
+
+Iste konzole dobijaju i **skin za Arkadnu salu**, koji se bira odvojeno od teme sistema, a ceo sistem uči da prepoznaje konzolne igre ([GAMES.sr.md](GAMES.sr.md), *Konzolni skinovi za Arkadnu salu* i *Konzole u celom sistemu*).
+
+**Mali pregled** tri izgleda i skinova Sale: [konzolni-izgledi.svg](img/konzolni-izgledi.svg). Kartice u demou i video dolaze kasnije, na prekretnici.
+
+### Lila kontroler (po Super Nintendu)
+
+Mek, prijateljski sto u bojama 16-bitne Nintendo konzole i njenog kontrolera.
+
+| # | Deo teme | Šta radi | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- |
+| L1 | **Lila i svetlosiva** | Svetlosivi prozori, meke lila naslovne trake i izbor, tamnosiv tekst; tamna varijanta sa dubokom ljubičastom | Konzola Super Nintendo i njen američki kontroler (Nintendo, 1991); Super Famicom (Nintendo, 1990) |
+| L2 | **Četiri okrugla dugmeta u boji** | Dugmad u dijalozima su okrugla: potvrda zelena, otkaži crvena, ostali izbori žuta i plava. Svako uvek ima svoj tekst, pa boja nikad nije jedini znak, a paleta za daltoniste menja nijanse | Četiri dugmeta na kontroleru Super Famicoma i evropskog SNES-a (Nintendo, 1990. i 1992) |
+| L3 | **Ramena tastera menjaju kartice** | L i R na gejmpedu (Ctrl+PageUp i Ctrl+PageDown na tastaturi) prelaze između kartica, strana i ekrana u svakom Neo Kit programu | Ramena tastera SNES kontrolera (Nintendo, 1990) |
+| L4 | **Nagnut pod kao pozadina** (izborno) | Pozadina može da leži kao pod u perspektivi i da se polako okreće. Isključeno uz *Smanjeno kretanje* i podrazumevano isključeno na Raspberry Pi 5 | Grafika Mode 7 (Super Famicom, 1990) |
+| L5 | **Meki 16-bitni zvuci** | Kratki zvuci u stilu 16-bitnog semplera, snimljeni za Neo; utišava ih nivo Mira | Zvuk 16-bitnih konzola (rane 1990-e) |
+
+### Turbo crna (po Sega Master System-u i Mega Drive / Genesis-u; jedna tema, dva režima)
+
+Jedan fajl teme sa dva režima, bira se u Podešavanja › Izgled.
+
+| # | Deo teme | Šta radi | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- |
+| T1 | **Režim 8 bita** | Crna osnova, crvena akcentna linija ispod naslova, fina mreža na pozadini, mala živa paleta, četvrtaste piksel ikone | Sega Master System (Sega, Mark III 1985, Master System 1986) |
+| T2 | **Režim 16 bita** | Crno sa plavim akcentom, prelaz nalik hromu na naslovnim trakama, širok podebljan font naslova nacrtan za Neo | Sega Mega Drive (Sega, 1988) i Genesis (1989) |
+| T3 | **Oštri uglovi i brzina** | Nigde zaobljenih uglova; prozori se otvaraju brzim klizanjem (običnim pretapanjem uz *Smanjeno kretanje*) | Meniji Sega 16-bitnih igara (oko 1990) |
+| T4 | **Tri i šest dugmadi** | Mapa gejmpeda u temi poznaje kontrolere sa tri i sa šest dugmadi: A za izbor, B za nazad, C za meni (X, Y i Z za kartice i pretragu) | Mega Drive kontroleri (Sega, 1988; kontroler sa šest dugmadi 1993) |
+
+### Noćna mačka (po Atari Jaguar-u)
+
+Taman, težak sto sa grubim šarmom ranog 3D-a.
+
+| # | Deo teme | Šta radi | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- |
+| J1 | **Crno i crveno-narandžasto** | Duboka crna, crveno-narandžasti akcenti, beli tekst; ljubičasto-narandžasta varijanta | Konzola Atari Jaguar i njeno pakovanje (Atari Corp., 1993; boje za proveru) |
+| J2 | **Teške ivice i meko senčenje** | Debele ivice, krupni rubovi, velike meke senke i glatki prelazi boja na velikim površinama, koje crta kompozitor | Jaguar 3D grafika sa Gouraud senčenjem (Atari Corp., 1993) |
+| J3 | **Maska tastature** | Mali panel od 12 tastera (0 do 9, * i #) pokazuje prečice programa u prvom planu, kao papirne maske koje su se umetale u tastaturu Jaguar kontrolera. Svaki program može da donese svoju masku; radi sa brojevima na tastaturi i na kontroleru | Jaguar kontroler sa maskama za tastaturu (Atari Corp., 1993) |
+| J4 | **Svetlosni šou svira uz muziku** | Kad Gramofon pušta muziku u ovoj temi, njegov režim Koncert podrazumevano koristi stil svetlosnog šoua ([MUSIC.sr.md](MUSIC.sr.md), M7) | Virtual Light Machine (Jeff Minter, Atari Jaguar CD, 1995) |
+
+### Šta ova tri izgleda ne menjaju
+
+Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnosti (veličina, kontrast, smanjeno kretanje i providnost, čitač ekrana) su jača od svake teme, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla. Ne koristi se nijedan logotip, font, zvuk pokretanja ni džingl konzole; svaka slika i zvuk su nacrtani ili snimljeni za Neo.
+
 ## Pokazivač (dodato 29. novembra 2026)
 
 Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka pravila važe u svakoj temi:
@@ -308,6 +359,8 @@ Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Comm
 
 **Planirano za još devet izgleda:** još devet kartica u istom demou (Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok sa biračem rasporeda, Inje, GEM Look sa menijima na dodir, MiNT Look, Štamparski sto) i video; oba se prave uz korak 324, na prekretnici.
 
+**Planirano za tri konzolna izgleda:** još tri kartice u istom demou (Lila kontroler sa nagnutim podom, Turbo crna sa prekidačem 8 i 16 bita, Noćna mačka sa maskom tastature) i strana Sale sa biračem skinova; jedan video za oba. Pravi se uz korak 381, na prekretnici. Sada samo mali pregled [konzolni-izgledi.svg](img/konzolni-izgledi.svg).
+
 Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)): strana demoa je nacrtana u ICE Look-u i ima prekidač između ICE 4, ICE 8 i ICE visokih boja. Pravi se kad se kodira korak 267.
 
 ## Koraci kodiranja i procena
@@ -331,11 +384,19 @@ Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr
 | 322 | GEM Look: sivi i zeleni sto, GEM prozori i dugmad, meniji koji se spuste na dodir, font Neo GEM, dodiri TOS-a 2 |
 | 323 | MiNT Look: 3D objekti i ikone u boji, dugme iconify, stilovi naslovne trake i lista prozora |
 | 324 | Štamparski sto: podloga, usidreni paneli alata sa mm, pt i cicerom, lenjiri i vođice u Peru i PhotoCraft-u; zatim svih devet izgleda u biraču tema, strane pomoći, devet kartica u demou tema i video na sledećoj prekretnici |
+| 376 | Lila kontroler: lila paleta sa tamnom varijantom i varijantom za daltoniste, okrugla dugmad u četiri boje sa natpisima, menjanje kartica sa L i R u Neo Kit-u, izborna pozadina nagnutog poda sa proverom *Smanjenog kretanja*, zvuci |
+| 377 | Turbo crna: dva režima u jednom fajlu teme (8 i 16 bita), pozadina sa mrežom i hromirane naslovne trake, Neo širok font naslova, mape kontrolera sa tri i šest dugmadi |
+| 378 | Noćna mačka: paleta sa ljubičastom varijantom, teške ivice i prelazi u kompozitoru, panel maske tastature (maska svakog programa je mali fajl u njegovom paketu), svetlosni šou kao podrazumevani u režimu Koncert |
+| 379 | Skinovi Arkadne sale: fajl skina (odvojen od fajla teme), birač skina u Arkadi, *Prati policu*, sedam skinova: Platina, Zlatni ormarić, Srebrni daljinski (CDTV), Plavi disk (CD32), Lila kontroler, Turbo crna, Noćna mačka ([GAMES.sr.md](GAMES.sr.md)) |
+| 380 | Konzole u celom sistemu: konzolne igre se prepoznaju po sadržaju (datatipovi i libretro baza bez interneta), motor po konzoli, profili kontrolera po konzoli, provera BIOS-a i firmvera, *Igraj u Arkadi* iz Ormara, polica *Konzole* |
+| 381 | Tri izgleda u biraču tema, provera brendova u alatima za teme i skinove, strane pomoći, kartice u demou i video na sledećoj prekretnici |
 
 Oko **2,5 čovek-meseca**: ICE Look 0,5 i SymbOS Look 0,5 povrh fajla teme (fontovi su najveći deo), i 1,5 za korak 269.
 
 Još šest izgleda, koraci 304 do 309: oko **5 čovek-meseci** (Ambient i AmigaOS 4 1,5, zbog efekata kompozitora i ikona; Workbench 0,5; Zlatni ormarić 1, najviše navigacija gejmpedom; GEOS 0,5; Spectrum 1; birač, pomoć i demo 0,5). Treba im koraci 222 do 224 (Neo Kit i fajl teme). Bez novih programa.
 
 Još devet izgleda, koraci 316 do 324: oko **6 čovek-meseci** (Siva kancelarija 0,5; Staklo 1, zbog zamućenja i živih pregleda; Retro prozor 0,5; Čisto sivo 0,5; Meki dok 0,75 sa biračem rasporeda; Inje 1, zbog zamućenja i animacija; GEM Look 0,5; MiNT Look 0,5; Štamparski sto sa biračem, pomoći i demoom 0,75). Treba im koraci 222 do 224 (Neo Kit i fajl teme) i efekti kompozitora iz koraka 304. Bez novih programa.
+
+Tri konzolna izgleda, skinovi Sale i podrška za konzole, koraci 376 do 381: oko **6 čovek-meseci** (Lila kontroler 0,5; Turbo crna 0,75, dva režima; Noćna mačka 0,75 sa maskom tastature; skinovi Sale 1,5; konzole u celom sistemu 2; birač, provera brendova, pomoć i demo 0,5). Treba im koraci 222 do 224 (Neo Kit i fajl teme), navigacija gejmpedom iz koraka 306 i Arkadna sala, koraci 292 do 297. Bez novih programa.
 
 Vidi i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).
