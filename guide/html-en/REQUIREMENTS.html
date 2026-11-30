@@ -110,7 +110,7 @@ kHz, MIDI through the software synthesiser with a small SoundFont</td>
 with SoundFonts, 32 voices or more, reverb and chorus</td>
 <td><strong>AWE64 / EAX / 5.1 level and above:</strong> 64 MIDI voices
 or more, EAX-style rooms and 3D sound (OpenAL Soft), 5.1/7.1, low
-latency (see "ASUNCIO" below, <em>to be checked</em>)</td>
+latency (ASIO-class high-end card, see below)</td>
 </tr>
 <tr class="even">
 <td><strong>Screen</strong></td>
@@ -331,14 +331,17 @@ low-latency path through PipeWire / JACK</td>
 </tr>
 </tbody>
 </table>
-<p><strong>"ASUNCIO" (to be checked).</strong> The name of the maximum
-card is not clear yet. It may mean <strong>ASIO</strong> (Steinberg's
-low-latency audio standard, supported by Audigy and later cards for
-music work) or an <strong>ASUS Xonar</strong> card (PCI/PCIe, 5.1/7.1,
-2008 on). Until the user confirms, NBPOS lists "a current 5.1/7.1 card
-with low latency" for Maximum and gives the ASIO-style low latency
-through PipeWire and JACK. Nothing is promised for a card named
-"ASUNCIO".</p>
+<p><strong>ASIO, the standard of high-end sound cards (confirmed 30
+November 2026).</strong> At the Maximum level the card is a high-end
+card with <strong>ASIO</strong> support: Steinberg's <em>Audio Stream
+Input/Output</em> standard (1997) for very low latency, used by studio
+and high-end cards (Creative Audigy and later, ASUS Xonar, RME,
+Focusrite and others). ASIO itself is a Windows driver standard; NBPOS
+gives the same ASIO-class low latency (a few milliseconds) through
+<strong>PipeWire and JACK</strong>, and Windows music programs in the
+Linux box reach it through WineASIO (<em>to be checked</em>). The cards
+that work are the ones with Linux drivers (USB Audio Class cards almost
+always).</p>
 <p><strong>Real old cards.</strong> Native drivers for ISA Sound Blaster
 cards (SB16, AWE32, AWE64) are <strong>not planned</strong> for the
 system itself: they only fit very old boards. In the Arcade, DOSBox and

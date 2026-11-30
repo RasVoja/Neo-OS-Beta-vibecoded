@@ -56,7 +56,7 @@ Programs that already exist for Linux (games, Kdenlive, GIMP, gThumb, qBittorren
 | Memory | 4 GB | 16 GB | 64 GB (reference), 128 GB+ for heavy video |
 | Fastest storage of the class | SATA II SSD, Ultra320 SCSI; IDE/PATA works | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10th gen) | NVMe PCIe 4.0, several drives |
 | Graphics | OpenGL 2.1 | Vulkan, or at least OpenGL 3.3 | Newest Vulkan the driver offers (reference: Intel Arc B580) |
-| Sound | Sound Blaster 16 level | AWE32 level (wavetable, SoundFont) | AWE64 / EAX / 5.1 level, low latency |
+| Sound | Sound Blaster 16 level | AWE32 level (wavetable, SoundFont) | AWE64 / EAX / 5.1 level, ASIO-class low latency |
 | ARM (untested) | Raspberry Pi 3/4 | Raspberry Pi 5 | Strongest ARM with open drivers |
 
 The Sound Blaster names are a measure of what you hear, through the Sonic Weapon sound layer on any modern chip; old ISA cards are only emulated in the Arcade. NBPOS finds its level at every start and tunes itself (Settings › This computer › Level, or `LEVEL` in Neo DOS, to override).

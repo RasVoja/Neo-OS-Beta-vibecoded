@@ -56,7 +56,7 @@ Programi koji već postoje za Linux (igre, Kdenlive, GIMP, gThumb, qBittorrent, 
 | Memorija | 4 GB | 16 GB | 64 GB (referenca), 128 GB+ za težak video |
 | Najbrže skladište klase | SATA II SSD, Ultra320 SCSI; IDE/PATA radi | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10. gen.) | NVMe PCIe 4.0, više diskova |
 | Grafika | OpenGL 2.1 | Vulkan, ili bar OpenGL 3.3 | Najnoviji Vulkan koji drajver nudi (referenca: Intel Arc B580) |
-| Zvuk | Nivo Sound Blaster 16 | Nivo AWE32 (wavetable, SoundFont) | Nivo AWE64 / EAX / 5.1, malo kašnjenje |
+| Zvuk | Nivo Sound Blaster 16 | Nivo AWE32 (wavetable, SoundFont) | Nivo AWE64 / EAX / 5.1, malo kašnjenje klase ASIO |
 | ARM (neprovereno) | Raspberry Pi 3/4 | Raspberry Pi 5 | Najjači ARM sa otvorenim drajverima |
 
 Imena Sound Blaster kartica su mera onoga što čujete, preko zvučnog sloja Sonic Weapon na bilo kom savremenom čipu; stare ISA kartice se samo emuliraju u Arkadi. NBPOS pri svakom paljenju pronalazi svoj nivo i sam se podešava (pregazi se u Podešavanja › Ovaj računar › Nivo, ili komandom `LEVEL` u Neo DOS-u).

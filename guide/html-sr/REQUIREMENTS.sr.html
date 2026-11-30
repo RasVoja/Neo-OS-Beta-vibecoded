@@ -110,7 +110,7 @@ kHz, MIDI preko softverskog sintisajzera sa malim SoundFontom</td>
 sa SoundFontovima, 32 glasa ili više, reverb i chorus</td>
 <td><strong>Nivo AWE64 / EAX / 5.1 i više:</strong> 64 MIDI glasa ili
 više, sobe u stilu EAX-a i 3D zvuk (OpenAL Soft), 5.1/7.1, malo
-kašnjenje (vidi „ASUNCIO” niže, <em>treba proveriti</em>)</td>
+kašnjenje (vrhunska kartica klase ASIO, vidi niže)</td>
 </tr>
 <tr class="even">
 <td><strong>Ekran</strong></td>
@@ -333,14 +333,17 @@ HDA, put sa malim kašnjenjem preko PipeWire / JACK</td>
 </tr>
 </tbody>
 </table>
-<p><strong>„ASUNCIO” (treba proveriti).</strong> Ime kartice za Maksimum
-još nije jasno. Možda znači <strong>ASIO</strong> (Steinbergov standard
-za zvuk sa malim kašnjenjem, koji podržavaju Audigy i kasnije kartice za
-muzički rad) ili karticu <strong>ASUS Xonar</strong> (PCI/PCIe, 5.1/7.1,
-od 2008). Dok korisnik ne potvrdi, NBPOS za Maksimum navodi „savremenu
-5.1/7.1 karticu sa malim kašnjenjem” i daje malo kašnjenje u stilu
-ASIO-a preko PipeWire i JACK. Ništa se ne obećava za karticu pod imenom
-„ASUNCIO”.</p>
+<p><strong>ASIO, standard vrhunskih zvučnih kartica (potvrđeno 30.
+novembra 2026).</strong> Na nivou Maksimum kartica je vrhunska kartica
+sa podrškom za <strong>ASIO</strong>: Steinbergov standard <em>Audio
+Stream Input/Output</em> (1997) za vrlo malo kašnjenje, koji koriste
+studijske i vrhunske kartice (Creative Audigy i novije, ASUS Xonar, RME,
+Focusrite i druge). Sam ASIO je standard za Windows drajvere; NBPOS daje
+isto malo kašnjenje klase ASIO (nekoliko milisekundi) preko
+<strong>PipeWire i JACK</strong>, a Windows muzički programi u Linux
+kutiji dolaze do njega preko WineASIO (<em>treba proveriti</em>). Rade
+kartice koje imaju Linux drajvere (kartice USB Audio Class skoro
+uvek).</p>
 <p><strong>Prave stare kartice.</strong> Izvorni drajveri za ISA Sound
 Blaster kartice (SB16, AWE32, AWE64) <strong>nisu u planu</strong> za
 sam sistem: odgovaraju samo veoma starim pločama. U Arkadi DOSBox i
