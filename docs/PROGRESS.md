@@ -1901,6 +1901,20 @@ where the boot stopped, so:
    (2015), Theseus OS (2020), NixOS (2003/2006), Qubes OS (2012),
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
+31. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+   388, optional and never the default: 382 Roots look (red, gold, green
+   stripes, vinyl black, sand, palm wood, record-crate icons, three
+   backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
+   Roots variant and the empty DJ Nick slot; 385 Neo DOS eggs `ONELOVE`,
+   `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
+   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
+   the base ISO, only with LTDFM Music Global's written permission,
+   credits in About and Sound, off switch, `LEGALIZE` hook empty until
+   the owner decides); 388 demo tab and video at a milestone. Inspired
+   by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
+   system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
+   Dark* (Mac, 1989). About 7 person-months. See
+   [RASTA-THEME.md](RASTA-THEME.md).
 
 ## Reset keys and console print lock
 

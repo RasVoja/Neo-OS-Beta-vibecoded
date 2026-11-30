@@ -169,6 +169,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **DeLorean, lako čuvanje podataka, put kroz vreme:** rezervne kopije i vraćanje nacrtani kao auto vremeplov. Jedan fajl koji svaki sistem može da otvori čuva tvoja podešavanja, dokumente i Sto, nikad sistem; vraćanje pokaže datum i pregled prošlosti, pita dva puta i čuva povratnu kartu. Raste i pomoć: jedna pretraga za ceo OS, tutorijal pri prvom paljenju i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike; pokazivač koji se uvek vidi, u tri veličine; brza promena jezika pored sata. Plan: koraci 361 do 374 ([docs/BACKUP.sr.md](docs/BACKUP.sr.md), [docs/HELP.sr.md](docs/HELP.sr.md)).
 
+**Korenje, Rasta i Reggae izgled (opciono):** crvena, zlatna i zelena pruga na vinil crnoj, gramofon u Gramofonu, Dijana sa naočarima, čuvar ekrana *Dub talasi* i Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK` i `IRIE`. Nikad podrazumevano. Pesme Root Label / LTDFM Music Global mogu kasnije da dođu kao poseban Root Sounds paket van GPL-a, samo uz pismenu dozvolu izdavača ([docs/RASTA-THEME.sr.md](docs/RASTA-THEME.sr.md), koraci 382 do 388).
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |

@@ -351,6 +351,10 @@ Accessibility settings win over any theme: if the user chose a large or inverted
 
 Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0, Commodore, 1985; a hardware sprite 16 pixels wide in three colours plus transparent; the name "PointerX" given in the request is to be checked), Mac OS X cursor size (Universal Access, Mac OS X 10.4, 2005) and shake to locate (OS X 10.11 El Capitan, 2015). Coding steps 370 and 371, about 2 person-months ([FEATURES.md](FEATURES.md)).
 
+## Roots look, Rasta and Reggae (added 30 November 2026)
+
+An optional look in red, gold and green stripes on vinyl black, sand and palm wood, with record-crate icons, three backdrops *Roots and vinyl*, a turntable skin for Gramophone and Dijana in sunglasses and a knitted cap. Never the default. Music from the owner's label LTDFM Music Global comes only as a separate, non-GPL **Root Sounds** pack with written permission. Full plan, easter eggs and risks: [RASTA-THEME.md](RASTA-THEME.md). Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), Jamaican sound system culture (1950s on). Coding steps 382 to 388, about 7 person-months.
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.
