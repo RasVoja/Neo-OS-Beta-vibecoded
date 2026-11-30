@@ -82,7 +82,7 @@
 //! program passes is checked against its own address space first.
 
 use crate::process::{self, Cap, FileData, Kind, Volume, RIGHT_RECV, RIGHT_SEND};
-use crate::{bootfs, diskfs, ipc, sched};
+use crate::{bootfs, diskfs, ipc, memvol, sched};
 
 pub const ERR_BASE: u64 = u64::MAX - 0xFF;
 pub const ERR_UNKNOWN_CALL: u64 = ERR_BASE;
@@ -252,6 +252,7 @@ const MAX_READ: u64 = 64 * 1024;
 /// The volume behind the calling program's directory `handle`.
 fn dir(handle: u64) -> Result<Volume, u64> {
     match sched::with_current_process(|p| (p.kind(handle), p.volume(handle))) {
+        Some((_, Some(Volume::Absent))) => Err(ERR_BAD_HANDLE),
         Some((_, Some(v))) => Ok(v),
         Some((Some(_), None)) => Err(ERR_DENIED),
         _ => Err(ERR_BAD_HANDLE),
@@ -297,6 +298,11 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
             let data = diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?;
             Cap::File { name: intern(base_name(name)), data: FileData::Owned(data.into()) }
         }
+        Volume::Ram | Volume::Rad => {
+            let data = memvol::read_file(mem_index(volume), name).map_err(|_| ERR_NOT_FOUND)?;
+            Cap::File { name: intern(base_name(name)), data: FileData::Owned(data) }
+        }
+        Volume::Absent => return Err(ERR_BAD_HANDLE),
     };
     sched::with_current_process(|p| p.grant(cap)).ok_or(ERR_BAD_HANDLE)
 }
@@ -329,8 +335,11 @@ fn put(handle: u64, buf: u64, len: u64, name_len: u64) -> Result<u64, u64> {
     let (name, data) = all.split_at(name_len as usize);
     let name = core::str::from_utf8(name).map_err(|_| ERR_BAD_POINTER)?;
     match volume {
-        Volume::Boot => Err(ERR_DENIED),
+        Volume::Boot | Volume::Absent => Err(ERR_DENIED),
         Volume::Disk => diskfs::write_file(name, data).map(|_| data.len() as u64).map_err(disk_error),
+        Volume::Ram | Volume::Rad => {
+            memvol::write_file(mem_index(volume), name, data).map(|_| data.len() as u64).map_err(disk_error)
+        }
     }
 }
 
@@ -339,21 +348,36 @@ fn remove(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
     let volume = dir(handle)?;
     let name = user_bytes(ptr, len).and_then(|b| core::str::from_utf8(b).ok()).ok_or(ERR_BAD_POINTER)?;
     match volume {
-        Volume::Boot => Err(ERR_DENIED),
+        Volume::Boot | Volume::Absent => Err(ERR_DENIED),
         Volume::Disk => diskfs::delete_file(name).map(|_| 0).map_err(disk_error),
+        Volume::Ram | Volume::Rad => memvol::delete_file(mem_index(volume), name).map(|_| 0).map_err(disk_error),
+    }
+}
+
+/// RAM: or RAD: as memvol's index.
+fn mem_index(v: Volume) -> usize {
+    if v == Volume::Ram {
+        memvol::RAM
+    } else {
+        memvol::RAD
     }
 }
 
 /// What a volume allows: bit 0 set when it can be written, the rest is the
 /// free space in bytes (0 when read only).
 fn volume_status(handle: u64, op: u64) -> Result<u64, u64> {
-    match dir(handle)? {
+    let v = dir(handle)?;
+    match v {
         // op 1 asks whether the volume is in memory (gone at restart): the
         // disk is, on a PC with no Neo disk yet (the owner's report,
         // 30.11.2026: AVAIL DH0: showed 15 MiB, not the SSD).
         Volume::Boot if op == 1 => Ok(1),
         Volume::Disk if op == 1 => Ok(crate::virtio_blk::ram_disk() as u64),
-        Volume::Boot => Ok(0),
+        Volume::Ram | Volume::Rad if op == 1 => Ok(1),
+        // op 2: how much the volume holds now (RAM: and RAD: grow with it).
+        Volume::Ram | Volume::Rad if op == 2 => Ok(memvol::used(mem_index(v))),
+        Volume::Ram | Volume::Rad => Ok(memvol::free_bytes(mem_index(v)) << 1 | 1),
+        Volume::Boot | Volume::Absent => Ok(0),
         Volume::Disk => {
             if crate::virtio_blk::writable() {
                 Ok(diskfs::free_bytes().unwrap_or(0) << 1 | 1)
@@ -419,6 +443,11 @@ fn list(handle: u64, index: u64, buf: u64, len: u64) -> Result<u64, u64> {
             let f = files.get(index as usize).ok_or(ERR_NOT_FOUND)?;
             Ok(copy(f.name.as_bytes()))
         }
+        Volume::Ram | Volume::Rad => {
+            let name = memvol::name_at(mem_index(volume), index as usize).ok_or(ERR_NOT_FOUND)?;
+            Ok(copy(name.as_bytes()))
+        }
+        Volume::Absent => Err(ERR_BAD_HANDLE),
     }
 }
 
@@ -438,6 +467,8 @@ fn file_time(handle: u64, name: u64, len: u64) -> Result<u64, u64> {
             let files = diskfs::list().map_err(|_| ERR_NOT_FOUND)?;
             files.iter().find(|f| f.name == name).map(|f| f.mtime).ok_or(ERR_NOT_FOUND)
         }
+        Volume::Ram | Volume::Rad => memvol::mtime(mem_index(volume), name).ok_or(ERR_NOT_FOUND),
+        Volume::Absent => Err(ERR_BAD_HANDLE),
     }
 }
 

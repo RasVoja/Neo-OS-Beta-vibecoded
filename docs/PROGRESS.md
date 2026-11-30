@@ -2293,3 +2293,10 @@ The owner's priorities after the fifth report ("equality of the scripts").
 - Window resize (step 139) stays on its branch: growing and the double
   click work, the drag back to its own size does not pass the test yet.
 
+
+## BENCH and RAM:/RAD: level 1 (30 November 2026)
+
+- `BENCH` in Neo DOS: ten mixed memory tests (copies of 4 KiB, 64 KiB, 1 MiB and 16 MiB; copies that are not aligned; small copies of random size 1-256 bytes; fill; read; an overlapping copy backwards), each a quarter of a second, in MB/s, and one "Neo memory score" (average MB/s / 10). Inspired by: SysInfo (Amiga, 1990s), AIDA64 cache and memory benchmark (PC, 2010), mbw (Linux, 2006).
+- `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
+- AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
+- Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.

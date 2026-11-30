@@ -21,6 +21,7 @@ mod fbcon;
 #[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;
+mod memvol;
 #[cfg(target_arch = "x86_64")]
 mod nvme;
 #[cfg(target_arch = "x86_64")]
@@ -316,9 +317,11 @@ fn run_shell() {
     };
     use process::{Cap, Volume};
     let mut caps = alloc::vec![Cap::Dir(Volume::Boot), Cap::Console];
-    if virtio_blk::sectors().is_some() {
-        caps.push(Cap::Dir(Volume::Disk));
-    }
+    // DH0: is handle 2 (or a placeholder that answers as no volume), RAM:
+    // and RAD: are 3 and 4, so Neo DOS finds them at fixed places.
+    caps.push(Cap::Dir(if virtio_blk::sectors().is_some() { Volume::Disk } else { Volume::Absent }));
+    caps.push(Cap::Dir(Volume::Ram));
+    caps.push(Cap::Dir(Volume::Rad));
     // The display service draws the desk and keeps running beside Neo DOS;
     // the kernel holds its control port and stops it when Neo DOS ends.
     let screen = display::start();

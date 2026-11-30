@@ -111,6 +111,12 @@ pub enum Volume {
     Boot,
     /// `DH0:`, the first disk.
     Disk,
+    /// `RAM:`, the scratch disk in memory (memvol).
+    Ram,
+    /// `RAD:`, the kept disk in memory (memvol).
+    Rad,
+    /// Holds a volume's place when it is not there (DH0: with no disk).
+    Absent,
 }
 
 /// The bytes of an open file: in the boot image, or read from the disk.
