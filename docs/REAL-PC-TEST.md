@@ -180,7 +180,7 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 4. `SETENV SAVE test hello` adds a note that ENVARC: lasts until restart on this PC. After Restart, `GETENV test` saying "not set" is expected for now; RAD: (survives soft reset) or writing to the USB stick fixes it later.
 5. X on Neo DOS still sends it to the taskbar; the Neo menu brings it back. X will close it (and free the memory) once click-to-front comes.
 
-6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `BOOTLOG smp`: every processor should say it started.
+6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `SMP` (new, or `BOOTLOG smp`): the start-up line "SMP: N processors listed, N running" and then the CPU list.
 7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
 
 ## 5. Tell us

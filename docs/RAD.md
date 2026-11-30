@@ -6,7 +6,7 @@
 
 | Level | What | Needs | State |
 | --- | --- | --- | --- |
-| 1 | `RAM:` and `RAD:` as memory-backed volumes in Neo DOS and Cabinet; every block has a checksum, a damaged volume is not mounted and a message explains why | the memory-backed block service, the file system service | to do |
+| 1 | `RAM:` and `RAD:` as memory-backed volumes in Neo DOS and Cabinet; every block has a checksum, a damaged volume is not mounted and a message explains why | the memory-backed block service, the file system service | **done** (30.11.2026: in the kernel's memory, a CRC-32 per file, each up to 64 MiB for now; `AVAIL RAM:`/`RAD:`, `MEM`) |
 | 2 | "Save RAD: at shutdown": the contents are written to disk (compressed) and come back at next start | a writable storage driver (NVMe or AHCI), which does not exist yet | blocked |
 | 3 | **Survives a restart that Neo starts itself** (restart after an update, "Restart" in the menu): Fortress keeps a reserved region, jumps back to its entry point without the firmware resetting memory, finds the region by a header and checks it | a reserved region from the memory map, a restart path that re-initialises devices (xHCI and others), a test in QEMU | to do |
 

@@ -251,6 +251,11 @@ pub fn volume_in_memory(dir: Handle) -> bool {
     matches!(check(unsafe { syscall(42, dir, 1, 0, 0) }), Ok(1))
 }
 
+/// How many bytes RAM: or RAD: holds now (they grow with their files).
+pub fn volume_used(dir: Handle) -> Result<u64, Error> {
+    check(unsafe { syscall(42, dir, 2, 0, 0) })
+}
+
 /// The screen's width, height and bytes per line, asked through the
 /// handle of its memory.
 pub fn screen_mode(fb: Handle) -> Result<(u64, u64, u64), Error> {

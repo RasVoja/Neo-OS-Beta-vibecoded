@@ -115,6 +115,7 @@ expect "Self-test: clicks and keys in a window ok (click turned the disc, typing
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: RAM: and RAD: in memory ok (wrote and read 11 bytes, a damaged file refused, room back; RAM: may grow to [0-9]* MiB, RAD: to [0-9]* MiB)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
@@ -391,7 +392,7 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rprocs\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rbench\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
@@ -411,12 +412,23 @@ expect "^  crash 0.2 (29.11.2026)"
 # only what is free, PROCS the processes.
 expect "^  runner 0.2 (29.11.2026)"
 grep -q "^  runne$" "$log" && fail "VER ALL cut a name"
-expect "^RAM   available: [0-9]*\.[0-9] GB ([0-9]* MiB). MEM shows all of it."
+expect "^Memory available: [0-9]*\.[0-9] GB ([0-9]* MiB). MEM shows all of it."
 expect "^BOOT: read only."
-expect "^RAM: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
+expect "^Memory: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
 # AVAIL BOOT: only that volume (one RAM line in the whole run, from AVAIL).
-[ "$(grep -c "^RAM   available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
+[ "$(grep -c "^Memory available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
+# RAM: and RAD: in memory (docs/RAD.md, level 1).
+expect "^Wrote 6 bytes to ram:a.txt"
+expect "^Copied 6 bytes to rad:b.txt"
+expect "^1 file on RAD:"
+expect "^RAD:  available: [0-9]* MiB free to write (in memory, grows as needed)."
+expect "^RAM: holds [0-9]* KiB, RAD: [0-9]* KiB"
+# BENCH: ten mixed memory tests and one score (the owner's ask, 30.11.2026).
+expect "^BENCH: memory, MB/s"
+expect "^  Small copies 1-256 B, random *[1-9][0-9]*$"
+expect "^  Copy 16 MiB backwards (overlap) *[1-9][0-9]*$"
+expect "^Neo memory score: [1-9][0-9]* (average MB/s / 10)."
 expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"

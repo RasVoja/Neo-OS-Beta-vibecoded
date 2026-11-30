@@ -180,7 +180,7 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 4. `SETENV SAVE test hello` dodaje napomenu da ENVARC: na ovom računaru traje do restarta. Posle Restarta `GETENV test` sa "not set" je zasad očekivano; RAD: (preživljava soft reset) ili upis na USB stick to rešava kasnije.
 5. X na Neo DOS-u ga i dalje spušta u taskbar; Neo meni ga vraća. X će ga zatvoriti (i osloboditi memoriju) kad stigne click-to-front.
 
-6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `BOOTLOG smp`: svaki procesor treba da javi da je krenuo.
+6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `SMP` (novo, ili `BOOTLOG smp`): red sa starta "SMP: N processors listed, N running" pa CPU spisak.
 7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
 
 ## 5. Javi nam
