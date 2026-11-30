@@ -2,18 +2,18 @@
 
 [English](ROADMAP-1.0.md) · **Srpski** · Plan, 29. novembar 2026.
 
-Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene inspiracije OS-a u roadmapu.”* Od 18. novembra 2026. na mnogo strana isplanirano je više od 230 koraka kodiranja (138 do 381), svaki iz jedne inspiracije. Ova strana ih stavlja u **jedan redosled rada** za Neo Boing Platinum OS Lite 1.0, sa procenom u čovek-mesecima (č-m) i stanjem za svaku grupu. Spiskovi koraka na drugim stranama ostaju kakvi jesu; ova strana samo kaže **šta ide prvo**.
+Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene inspiracije OS-a u roadmapu.”* Od 18. novembra 2026. na mnogo strana isplanirano je više od 230 koraka kodiranja (138 do 387), svaki iz jedne inspiracije. Ova strana ih stavlja u **jedan redosled rada** za Neo Boing Platinum OS Lite 1.0, sa procenom u čovek-mesecima (č-m) i stanjem za svaku grupu. Spiskovi koraka na drugim stranama ostaju kakvi jesu; ova strana samo kaže **šta ide prvo**.
 
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 ## Gde smo
 
 ```
-Urađeni koraci kodiranja:  137 od 381 planiranih   [####################--------------------------------]  36 %
+Urađeni koraci kodiranja:  138 od 387 planiranih   [##################----------------------------------]  36 %
 Urađen posao:              oko 45,1 č-m od procene od 5 350 č-m za 1.0   [#---------]  0,84 %
 ```
 
-Korak 138 (Restart) se upravo kodira; koraci 139 do 147 slede u istoj seriji. Po želji vlasnika **ICE Look ide napred**: koraci 148 i 149 (jednostavan izbor izgleda, pa ICE Look kao prvi izgled u njemu) dolaze odmah posle te serije, mnogo pre uređivača tema.
+Korak 138 (Restart) je gotov (PR #121); koraci 139 do 147 slede u istoj seriji. Po želji vlasnika **ICE Look ide napred**: koraci 148 i 149 (jednostavan izbor izgleda, pa ICE Look kao prvi izgled u njemu) dolaze odmah posle te serije, mnogo pre uređivača tema.
 
 ## Redosled rada
 
@@ -21,15 +21,15 @@ Pravilo za redosled: **prvo ono što smeta testiranju na vlasnikovom računaru**
 
 | # | Grupa | Koraci | Oko | Stanje |
 | --- | --- | --- | --- | --- |
-| 1 | Testiranje na Threadripper-u i Arc B580, i rani ICE Look | 138 do 149, 298 do 303, 331, 333 do 336, 339 do 344 | 81,5 č-m | 138 se kodira, ostalo planirano |
-| 2 | ISO prekretnica: sto, Dijana, osnovni programi, tutorijal pri prvom paljenju | 150 do 159, 168 do 173, 194 do 197, 206 do 209, 222 do 232, 366 do 369, 372 do 374 | 64 č-m | sto, Dijana na Traci i njena Kanta su gotovi (koraci 1 do 137); ostalo planirano |
+| 1 | Testiranje na Threadripper-u i Arc B580, i rani ICE Look | 138 do 149, 382, 386, 298 do 303, 331, 333 do 336, 339 do 344 | 83,3 č-m | 138 gotov, ostalo planirano |
+| 2 | ISO prekretnica: sto, Dijana, osnovni programi, tutorijal pri prvom paljenju | 150 do 159, 168 do 173, 194 do 197, 206 do 209, 222 do 232, 366 do 369, 372 do 374, 387 | 64,7 č-m | sto, Dijana na Traci i njena Kanta su gotovi (koraci 1 do 137); ostalo planirano |
 | 3 | Čuvanje podataka: bekap, podešavanja, Obnova, pomoć uvek sveža | 277 do 280, 361 do 365 | 20 č-m | `ENV:` i `ENVARC:` u Neo DOS-u gotovi (koraci 134 do 136); ostalo planirano |
-| 4 | Teme i skinovi (sada mali preview; demoi i videi na prekretnicama) | 267, 285, 304 do 309, 312, 316 do 324, 328, 370 do 371, 376 do 381 | 16,5 č-m | planirano |
+| 4 | Teme i skinovi (sada mali preview; demoi i videi na prekretnicama) | 267, 285, 304 do 309, 312, 316 do 324, 328, 370 do 371, 376 do 381, 383 do 385 | 23 č-m | planirano |
 | 5 | Napredne ideje i moderne inspiracije | ostali [lite] koraci, spisak ispod | 372 č-m | planirano |
 | 6 | Nije za 1.0 ili je konceptni hardver, odvojeno | nema | ne broji se | samo ideje |
-| | **Grupe 1 do 5** | | **oko 554 č-m** | |
+| | **Grupe 1 do 5** | | **oko 563 č-m** | |
 
-Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č-m za 1.0 sadrži i osnovni sistem (prelazak na Genode na seL4, drajvere, Linux kutiju, prevode, testove). Koraci 355 do 381 još nisu dodati u 5 350 č-m.
+Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č-m za 1.0 sadrži i osnovni sistem (prelazak na Genode na seL4, drajvere, Linux kutiju, prevode, testove). Koraci 355 do 387 još nisu dodati u 5 350 č-m.
 
 ### Grupa 1: šta smeta testiranju na vlasnikovom računaru
 
@@ -37,7 +37,7 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 
 | Koraci | Šta | Inspirisano (platforma, godina) | Oko | Stanje |
 | --- | --- | --- | --- | --- |
-| 138 | **Restart** u Neo meniju i **Ctrl+Neo+Neo** (Ctrl+Amiga+Amiga) | Amiga reset Ctrl+Amiga+Amiga (Commodore, 1985) | 0,5 č-m | kodira se |
+| 138 | **Restart** u Neo meniju i **Ctrl+Neo+Neo** (Ctrl+Amiga+Amiga) | Amiga reset Ctrl+Amiga+Amiga (Commodore, 1985) | 0,5 č-m | gotovo (PR #121) |
 | 139 | **Promena veličine** povlačenjem ivice prozora, dupli klik na naslov za uvećanje | Mac OS kutija za uvećanje (Apple, 1987); ivice u Windows-u 95 (1995) | 0,5 č-m | planirano |
 | 140 | **`GRAB:`**, snimač ekrana, čuva u `TEMP:` i na FAT32 ili NTFS stikove | Amiga programi za snimanje ekrana (1980-te, treba proveriti) | 0,5 č-m | planirano |
 | 141 | **`TEMP:` se sam čisti** pri startu i kad ponestane mesta | AmigaOS `T:` u `RAM:` (1985) | 0,3 č-m | planirano |
@@ -49,6 +49,8 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 | 147 | Vidžet oblik programa (prvi deo koraka 325, grupa 5) | BeOS Replicants (1998) | 0,5 č-m | planirano |
 | **148** | **Izbor izgleda** (jednostavan, potpuno izborni, privremeni): pri startu, pre stola, mali spisak *Neo Srebro* ili *ICE Look*; izbor se čuva u `ENVARC:look`; novi izbor važi posle restarta (korak 138) ili *Ponovo pokreni sto*, kao što Linux ekran za prijavu bira radno okruženje za sledeću sesiju | Linux menadžeri prijave (GDM, LightDM meni sesije, 2000-te); Amiga Early Startup Control (Kickstart 2.0, 1990) | 0,5 č-m | planirano |
 | **149** | **ICE Look, rano izdanje**, prvi izgled koji izbor nudi: boje papira, mastila, trake i okvira (Q1), palete ICE 4 i ICE 8 (Q2), četvrtasti prozori sa okvirom u boji (Q4), gedžeti Pomeri, Veličina, Uspavaj i Esc u QL stilu (Q5) i stavka **RESET** (Q12, ispod). Fiksne boje stola postaju mali zapis palete, prvi komad jedinstvenog fajla teme iz koraka 224 | QL ICE (Eidersoft, 1985); QJump Pointer Environment (1986); Sinclair QL dugme za reset (1984) | 1 č-m | planirano |
+| **382** | **Facelifting u letu**: promeniš izgled sa Trake; sto sačuva svaki otvoren prozor, sam se odjavi i ponovo prijavi za nekoliko sekundi i vrati te tamo gde si stao, u novom izgledu. Radi za svaku kodiranu temu. Korak 148 ostaje izbor pri startu | Vraćanje sesije u GNOME-u i KDE-u (2000-te); Mac OS X Lion Resume (Apple, 2011); meni sesije na Linux ekranu za prijavu (2000-te) | 1,5 č-m | planirano |
+| **386** | **`AVAIL` na Amiga način**: kao AmigaDOS `AVAIL` sa kolonama CHIP i FAST, pokazuje **VRAM** (memorija grafičke kartice, današnji CHIP), **RAM** (sistemska memorija, FAST) i **DISK**, sa izbornim redom za šalu (`AVAIL FUN`: *„CHIP-a ima napretek, Guru i dalje spava”*); `MEM` zadržava GB i procente | AmigaDOS `AVAIL` (Commodore, 1985) | 0,3 č-m | planirano |
 | bez broja | Popravke iz svakog novog Threadripper izveštaja (uvek prve, u sledećoj rundi) i niti na svakom procesoru | AmigaOS Exec (1985) | 1 č-m | planirano |
 | 331 | Jezgro Sonic Weapon-a: sam nalazi najbolji režim, profili Svakodnevni i Studio | AHI (1996), PipeWire (2017) | 3,5 č-m | planirano |
 | 333 do 336 | **Neo RTG**: jedan zapis mogućnosti, lak nativni drajver za ekran (prvo Intel Xe, za Arc B580), rezervni režimi 800 x 600, 1024 x 768, 1920 x 1080, najveće osvežavanje | CyberGraphX (Amiga, 1995), Picasso96 (Amiga, 1996) | 20 č-m | planirano |
@@ -68,6 +70,7 @@ ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i nekoliko osnovnih
 | 206 do 209 | Zadaci, Domar i temperatura pored sata | AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar (1987) | 4 č-m | planirano |
 | 229 do 232 | Instalater sa planom rečima i poništavanjem, ponuda drajvera i firmvera | Haiku Installer (2000-te), fwupd (2015) | 10 č-m | planirano |
 | 168 do 173 | Prvi svakodnevni programi preko Flatpak-a, sa pravilima Brave | Flatpak (2015) | 8 č-m | planirano |
+| **387** | **Merač** sa istim trakama VRAM, RAM i DISK, i animiranom **munjom** koja raste sa opterećenjem procesora i grafičke kartice (mirna slika kad je uključeno *Smanjeno kretanje*) | MUI animirane slike i merači (Amiga, 1990-te, treba proveriti); merač memorije u Workbench-u (Amiga, 1985) | 0,7 č-m | planirano |
 | 194 do 197 | Pero u tri režima, izvoz u HTML, PDF, EPUB | Dreamweaver (1997), YAM uređivač (Amiga, 1995) | 8 č-m | planirano |
 
 ### Grupa 3: čuvanje podataka, i pomoć uvek sveža
@@ -91,6 +94,9 @@ Sada mali preview; HTML demoi i videi samo na prekretnicama.
 | 316 do 324 | Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk | Windows NT 4.0 (1996), Vista (2007), MATE (2011), Zorin OS (2009), Deepin (2015), Atari GEM (1985), Calamus (1987) | 6 č-m | planirano (145 je preview) |
 | 312, 328 | Skinovi CD plejera (Platinum, CDTV, CD32, 3DO) i muzičkog vidžeta | 3DO (1993), CDTV (1991), Winamp (1997) | 2 č-m | planirano |
 | 370 do 371 | Pokazivač po temi, 1x, 2x, 3x, uređivač | Amiga uređivač pokazivača (1985) | 2 č-m | planirano (143 je prvi deo) |
+| **383** | **Centrala tema**: detaljna podešavanja i prilagođavanje svakog izgleda, sa malim, jednostavnim **uređivačem tema** (boje, gedžeti) koji ima **uređivač ikona** i **uređivač piksela**; za detaljan rad zamenjuje izbor iz koraka 148 | Amiga IconEdit (Workbench, 1985); Kaleidoscope (Mac OS, 1990-te); Appearance Manager (Mac OS 8, 1997) | 3 č-m | planirano |
+| **384** | **Vremeplov OS-a i konzola**: jedan klik pretvara ceo sto u izgled klasičnog sistema ili ere konzola (QL, Amiga, Atari, Mac, Neo Geo i ostali), **sve funkcije ostaju**; to je samo izgled, preko koraka 382, a bekap (korak 361) čuva izabrani izgled sa tvojim podešavanjima | Neo-ova ideja; Kaleidoscope (Mac OS, 1990-te) | 1 č-m | planirano |
+| **385** | **Teme daju skinove sistemskim programima**: tema može da nosi skinove za Gramofon (prvo muzički plejer), režim diska, Merač i Digitron, i **jednu svoju muzičku vizuelizaciju** u svom stilu (QL trake papira i mastila, Amiga copper trake, zlatne varnice Neo Geo-a) | Winamp skinovi (1997); Winamp AVS (2000); MilkDrop (2001); projectM (2003) | 2,5 č-m | planirano |
 | 376 do 381 | Konzolni izgledi, skinovi Arkadne sale, podrška za konzole | vidi [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) K27 do K29 | vidi tu stranu | planirano |
 
 ### Grupa 5: napredne ideje i moderne inspiracije
@@ -166,7 +172,12 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | QL dugme za reset | Sinclair QL | 1984 | **149** | 1 |
 | ICE | Sinclair QL | 1985 | **149**, 267, 285 | 1, 4 |
 | Pointer Environment | Sinclair QL | 1986 | **149**, 267 | 1, 4 |
-| Meni sesije na ekranu za prijavu | Linux (GDM, LightDM) | 2000-te | **148** | 1 |
+| Meni sesije na ekranu za prijavu | Linux (GDM, LightDM) | 2000-te | **148**, **382** | 1 |
+| Vraćanje sesije, Resume | GNOME, KDE, Mac OS X | 2000-te, 2011 | **382** | 1 |
+| AmigaDOS `AVAIL` (CHIP i FAST) | Amiga | 1985 | **386** | 1 |
+| MUI animirane slike, merač u Workbench-u | Amiga | 1985, 1990-te | **387** | 2 |
+| IconEdit, Kaleidoscope, Appearance Manager | Amiga, Mac OS | 1985, 1990-te, 1997 | **383**, **384** | 4 |
+| Winamp skinovi i AVS, MilkDrop, projectM | Windows, Linux | 1997 do 2003 | **385** | 4 |
 | Toolkit II | Sinclair QL | 1986 | 258 do 266 | 5 |
 | ZX Spectrum 128, Spectrum Next, NextBASIC | Sinclair, Spectrum Next | 1986, 2017 | 258 do 266, 308 | 4, 5 |
 | BASIC 65 | MEGA65 | 2020 | 258 do 266 | 5 |
