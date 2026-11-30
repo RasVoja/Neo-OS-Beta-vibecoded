@@ -68,6 +68,10 @@ pub fn layout() -> u64 {
     LAYOUT.load(Ordering::Relaxed)
 }
 
+/// Serbian Cyrillic is hidden from Alt+Shift and the Bar's click until the
+/// OS supports Cyrillic fully; call 26 op 4 still sets it.
+pub const LAYOUTS_SHOWN: u64 = 2;
+
 /// Sets the layout (0, 1 or 2) and tells the display service if it changed.
 pub fn set_layout(layout: u64) {
     let layout = layout % 3;

@@ -172,6 +172,17 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 2. Klik na kućicu rasporeda na Traci ide US › SR › СР › US.
 3. U Neo DOS-u otkucaj `bootlog`, pa okreni točkić nagore iznad prozora: vraćaju se stariji redovi, desno se vidi traka; pritisni taster: vraća se živ ekran.
 
+## 4i. Sledeći build: fixevi iz šestog izveštaja (30. novembar 2026)
+
+1. Levi Alt + Shift: SR; još jednom: US. Ćirilica (СР) je sakrivena do pune podrške za ćirilicu; klik na kućicu na Traci ide US › SR › US.
+2. `AVAIL`: RAM prvo u GB, pa u MiB.
+3. `AVAIL DH0:` piše "(in memory: no Neo disk on this PC yet, gone at restart)". DH0: još nije tvoj SSD: nema drajvera za upis na SSD/USB; to je disk od 16 MiB u RAM-u.
+4. `SETENV SAVE test hello` dodaje napomenu da ENVARC: na ovom računaru traje do restarta. Posle Restarta `GETENV test` sa "not set" je zasad očekivano; RAD: (preživljava soft reset) ili upis na USB stick to rešava kasnije.
+5. X na Neo DOS-u ga i dalje spušta u taskbar; Neo meni ga vraća. X će ga zatvoriti (i osloboditi memoriju) kad stigne click-to-front.
+
+6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `BOOTLOG smp`: svaki procesor treba da javi da je krenuo.
+7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:
