@@ -212,6 +212,12 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                 }
                 Ok(0)
             }
+            // The display service (key focus) may type into the console
+            // only: a click on a line of the Help page runs it in Neo DOS.
+            Some(Kind::KeyFocus) if a2 == 1 => {
+                crate::input::push_console(a1 as u8);
+                Ok(0)
+            }
             Some(_) => Err(ERR_DENIED),
             None => Err(ERR_BAD_HANDLE),
         },

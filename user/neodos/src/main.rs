@@ -1974,7 +1974,7 @@ fn help() {
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM the memory (AVAIL just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM the memory (AVAIL [RAM:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
@@ -2017,21 +2017,42 @@ fn wrap(text: &str, width: usize) {
 /// (PC, 1986).
 /// AVAIL: only what is free, in one line, as AmigaDOS's AVAIL is short
 /// (the owner's report, 30.11.2026); MEM has the whole table.
-fn avail() {
+/// AVAIL [RAM: | <volume>]: what is free; with a name only that one (the
+/// owner's report, 30.11.2026: AVAIL DH0: listed everything).
+fn avail(which: &str) {
     let Ok(st) = neo_rt::stats() else {
         println!("AVAIL: cannot ask the kernel");
         return;
     };
-    let mib = st.free_frames * 4096 / (1024 * 1024);
-    let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
-    println!("RAM   available: {} MiB ({}.{} GB). MEM shows all of it.", mib, gb10 / 10, gb10 % 10);
+    let which = which.trim().trim_end_matches(':');
+    let all = which.is_empty();
+    let is_ram = which.eq_ignore_ascii_case("ram");
+    if !all
+        && !is_ram
+        && !VOLUMES.iter().any(|(n, h)| present(*h) && n.trim_end_matches(':').eq_ignore_ascii_case(which))
+    {
+        println!("AVAIL: no volume {}: (RAM:, BOOT: or DH0:)", which);
+        return;
+    }
+    if all || is_ram {
+        let mib = st.free_frames * 4096 / (1024 * 1024);
+        let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
+        println!("RAM   available: {} MiB ({}.{} GB). MEM shows all of it.", mib, gb10 / 10, gb10 % 10);
+    }
+    if is_ram {
+        return;
+    }
     // Every volume too (the owner's report, 30.11.2026), as AmigaDOS's
     // INFO lists the disks.
     for (name, h) in VOLUMES {
-        if !present(h) {
+        if !present(h) || (!all && !name.trim_end_matches(':').eq_ignore_ascii_case(which)) {
             continue;
         }
         match neo_rt::volume_status(h) {
+            Ok((true, free)) if free < 1 << 30 => {
+                // Under 1 GB "(0.0 GB)" says nothing: MiB only.
+                println!("{:<5} available: {} MiB free to write.", Volume(name), free / (1024 * 1024))
+            }
             Ok((true, free)) => {
                 let (mb, gb10) = (free / (1024 * 1024), (free * 10 + (1 << 29)) / (1 << 30));
                 println!("{:<5} available: {} MiB ({}.{} GB) free to write.", Volume(name), mb, gb10 / 10, gb10 % 10)
@@ -2049,6 +2070,21 @@ fn mem() {
     let mib = |frames: u64| frames * 4096 / (1024 * 1024);
     let used = st.ram_frames.saturating_sub(st.free_frames);
     let pct = if st.ram_frames == 0 { 0 } else { used * 100 / st.ram_frames };
+    // GB and the percentage first, the details after (the owner's report,
+    // 30.11.2026).
+    let gb = |frames: u64| (frames * 4096 * 10 + (1 << 29)) / (1 << 30);
+    let (u, t, f) = (gb(used), gb(st.ram_frames), gb(st.free_frames));
+    println!(
+        "RAM: {}.{} GB of {}.{} GB in use ({}%), {}.{} GB free.",
+        u / 10,
+        u % 10,
+        t / 10,
+        t % 10,
+        pct,
+        f / 10,
+        f % 10
+    );
+    println!("Details:");
     println!("Type      Available    In use     Total  (MiB)");
     let gb10 = st.ram_frames * 4096 * 10 / (1024 * 1024 * 1024);
     println!(
@@ -2882,7 +2918,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("mem") {
         mem();
     } else if is("avail") {
-        avail();
+        avail(arg);
     } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {

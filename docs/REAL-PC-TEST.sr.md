@@ -80,11 +80,11 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 | --- | --- | --- |
 | `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` i `BOOTLOG SMP` |
 | Brzo vuci prozor programa (`RUN hello-window`) | prati strelicu; program ga ne crta ponovo | reci ako kasni ili ostavlja tragove |
-| Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Neo+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
+| Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Win+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
 | Povuci naslovnu traku ekrana nadole i pusti | Sto se vidi iznad njega, ekran ostaje gde si ga pustio | fotografiju |
-| Neo+M, Neo+M; kutijica dubine na desnom kraju | ekran ode iza Stola i vrati se | koji taster nije radio |
-| Neo+H, pa Neo+Tab | prozor sklizne u svoje dugme na Traci, pa isklizne nazad | reci ako skoči umesto da klizi |
-| Neo+W | prednji prozor se zatvori (program se prvo pita) | |
+| Win+M, Win+M; kutijica dubine na desnom kraju | ekran ode iza Stola i vrati se | koji taster nije radio |
+| Win+H, pa Win+Tab | prozor sklizne u svoje dugme na Traci, pa isklizne nazad | reci ako skoči umesto da klizi |
+| Win+W | prednji prozor se zatvori (program se prvo pita) | |
 
 ## 4d. Šta da probaš od koraka 131 do 133 (29. novembar 2026)
 
@@ -112,7 +112,7 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 1. `VER ALL`: prvi red daje build (datum, commit); svaki program ima verziju, `runner 0.2` ceo (bilo je `runne`).
 2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` odgovaraju.
 3. Neo meni › Restart: ekran pokaže `Restart: chipset warm reset...` i računar se ponovo pokrene. Ako se umesto toga ugasi, prvo slikaj poslednje redove.
-4. Ctrl+Alt+Del restartuje; Ctrl+Neo+Esc restartuje; Ctrl + levi Neo + desni Neo restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili PS/2).
+4. Ctrl+Alt+Del restartuje; Ctrl+Win+Esc restartuje; Ctrl + levi Win + desni Win restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili PS/2).
 5. Neo meni › Laku noć gasi računar.
 6. `AVAIL` daje jedan red (šta je slobodno); `MEM` tabelu sa GB i %.
 7. `PROCS` (i `TASKS`) počinju sa „N processes: ...“ i nabrajaju ih; pločica Merač piše *Procesi · Processes*.
@@ -128,6 +128,20 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 17. Na USB stiku `guide/index.html` otvara vodič na drugom računaru.
 
 Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvaranje na vidžetima, ICE Look i prekidač izgleda.
+
+## 4g. Spisak testova za build posle petog izveštaja (30. novembar 2026)
+
+1. Neo meni › O sistemu: ime procesora, jezgra, niti i RAM u GB (na Threadripperu 12 jezgara, 24 niti, 63.x GB); `VER` pokazuje iste dve linije.
+2. `MEM` počinje sa „RAM: x GB of y GB in use (z%), w GB free.“, a tabela sledi pod „Details“.
+3. `AVAIL DH0:`, `AVAIL BOOT:`, `AVAIL RAM:` pokazuju samo taj; ispod 1 GB samo u MiB.
+4. Merač pokazuje broj procesa (natpis *Procesi · Proc.*).
+5. Kalkulator je desno, ispod Merača.
+6. Zatvori Neo DOS sa X: ide na Traku. Neo meni › Neo DOS ga vraća, napred.
+7. Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi napred i izvrši ga; Dijana njuška i odgovori.
+8. Ctrl+Alt+Del sa Del na numeričkoj tastaturi restartuje; numerička tastatura kuca cifre u Neo DOS-u (USB tastatura).
+9. Ctrl+Win+Esc: ako se ništa ne desi, probaj Win+Tab i Win+H; ako ni oni ne rade, tastatura zaključava Windows taster (gaming režim).
+
+Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač izgleda.
 
 ## 5. Javi nam
 
