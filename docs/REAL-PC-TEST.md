@@ -129,6 +129,20 @@ Tick each one and send a photo where it says so.
 
 Next build (not in this one yet): window close animation, a close box on widgets, ICE Look and the look switch.
 
+## 4g. Test list for the build after the fifth report (30 November 2026)
+
+1. Neo menu › About: the processor's name, cores, threads and the RAM in GB (12 cores, 24 threads, 63.x GB on the Threadripper); `VER` shows the same two lines.
+2. `MEM` starts with "RAM: x GB of y GB in use (z%), w GB free.", the table follows under "Details".
+3. `AVAIL DH0:`, `AVAIL BOOT:`, `AVAIL RAM:` show only that one; under 1 GB in MiB only.
+4. The Meter shows the number of processes (label *Procesi · Proc.*).
+5. The Calculator is on the right, under the Meter.
+6. Close Neo DOS with X: it goes to the Bar. Neo menu › Neo DOS brings it back, in front.
+7. Neo menu › Help: click a line (for example MEM): Neo DOS comes to the front and runs it; Dijana sniffs about and answers.
+8. Ctrl+Alt+Del with the Del on the keypad restarts; the keypad types digits in Neo DOS (USB keyboard).
+9. Ctrl+Neo+Esc: if nothing happens, try Neo+Tab and Neo+H; if those do nothing either, the keyboard locks the Windows key (gaming mode).
+
+Next build: a faster Restart, window resize, ICE Look and the look switch.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

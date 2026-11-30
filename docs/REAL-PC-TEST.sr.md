@@ -129,6 +129,20 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 
 Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvaranje na vidžetima, ICE Look i prekidač izgleda.
 
+## 4g. Spisak testova za build posle petog izveštaja (30. novembar 2026)
+
+1. Neo meni › O sistemu: ime procesora, jezgra, niti i RAM u GB (na Threadripperu 12 jezgara, 24 niti, 63.x GB); `VER` pokazuje iste dve linije.
+2. `MEM` počinje sa „RAM: x GB of y GB in use (z%), w GB free.“, a tabela sledi pod „Details“.
+3. `AVAIL DH0:`, `AVAIL BOOT:`, `AVAIL RAM:` pokazuju samo taj; ispod 1 GB samo u MiB.
+4. Merač pokazuje broj procesa (natpis *Procesi · Proc.*).
+5. Kalkulator je desno, ispod Merača.
+6. Zatvori Neo DOS sa X: ide na Traku. Neo meni › Neo DOS ga vraća, napred.
+7. Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi napred i izvrši ga; Dijana njuška i odgovori.
+8. Ctrl+Alt+Del sa Del na numeričkoj tastaturi restartuje; numerička tastatura kuca cifre u Neo DOS-u (USB tastatura).
+9. Ctrl+Neo+Esc: ako se ništa ne desi, probaj Neo+Tab i Neo+H; ako ni oni ne rade, tastatura zaključava Windows taster (gaming režim).
+
+Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač izgleda.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

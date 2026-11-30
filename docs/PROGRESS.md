@@ -2250,3 +2250,26 @@ Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).
 - The ISO carries the user guide as HTML (`guide/index.html`, English and
   Serbian), to open from the stick on any computer; video and built-in
   HTML guides come later.
+
+## Fixes from the fifth report (30 November 2026)
+
+The owner's test of ISO 136a3f5 on the Threadripper: VER ALL, AVAIL per
+volume, BOOTLOG usb and the GUI Restart work. Fixed after it:
+
+- About and `VER`: the processor (CPUID brand), cores and threads (CPUID
+  leaf 0xB or 0x8000001E for threads per core) and the RAM in GB, a first
+  step towards a Sysinfo and Benchmark tool.
+- `MEM` leads with GB and the percentage; the table follows as details.
+  `AVAIL <volume>` shows only that volume; under 1 GB in MiB only.
+- The Meter's "Procesi · Proc." label leaves room for the number.
+- Neo menu › Neo DOS (first item) brings Neo DOS back; its X puts it on the
+  Bar, since Neo DOS cannot start again yet.
+- Help: each line is a command; a click runs it in Neo DOS (the display
+  service may type into the console, call 18 with a2 = 1 for key focus),
+  and Dijana wakes and sniffs for 3 s.
+- The Calculator sits under the Meter on desks 682 pixels high and more.
+- USB keypad keys (HID 0x54 to 0x63); Ctrl+Alt+keypad Del resets.
+- Kept for the next build: a faster Restart, window resize (step 139).
+  Idea for later: a "Zen index" after the benchmark (78 lines of BOOTLOG,
+  the owner's joke on 42).
+- Test list: [REAL-PC-TEST.md](REAL-PC-TEST.md) (4g) and its Serbian copy.
