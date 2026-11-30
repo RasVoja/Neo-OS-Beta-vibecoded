@@ -1612,7 +1612,7 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 86] = [
+const COMMANDS: [&str; 87] = [
     "alias",
     "avail",
     "bench",
@@ -1667,6 +1667,7 @@ const COMMANDS: [&str; 86] = [
     "savecfg",
     "search",
     "set",
+    "smp",
     "sort",
     "source",
     "status",
@@ -3042,6 +3043,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         shell.echo(arg);
     } else if is("bootlog") || is("dmesg") || is("boot.log") {
         bootlog(arg);
+    } else if is("smp") {
+        // SMP alone, as the test list asks (the owner's report, 30.11.2026:
+        // "BOOTLOG smp" was typed as a command): the start-up line and CPU.
+        bootlog("smp");
+        run_command(shell, hist, "cpu", depth + 1);
     } else if is("usb") || is("lsusb") {
         hardware(neo_rt::HW_USB, "USB");
     } else if is("pci") || is("lspci") {
