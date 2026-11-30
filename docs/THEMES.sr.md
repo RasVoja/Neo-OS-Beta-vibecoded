@@ -51,6 +51,7 @@ Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) su odvojene i mogu da se kombinu
 | Q9 | **Pokazivač** | Obična strelica, krst za Pomeri i ugao za Veličinu, i mali znak „čekaj”, sve u bojama mastila i papira | Oblici pokazivača u Pointer Environment-u (QJump, detalje treba proveriti) |
 | Q10 | **Zvuci** | Kratak, dubok pisak za greške i tih klik za gedžete, napravljeni softverskim mikserom; mogu da se kombinuju sa bilo kojom zvučnom temom | SuperBASIC `BEEP` (1984) |
 | Q11 | **Tasteri kao na QL-u** (izborno) | Ctrl+C prebacuje tastaturu na sledeći prozor, kao na QL-u; Alt+Enter vraća poslednji red u Neo DOS-u i Neo BASIC-u | QL Ctrl+C između poslova (QDOS, 1984); Toolkit II Alt+Enter (QJump, od 1986) |
+| Q12 | **RESET** (rano, korak 149) | Stavka RESET u ICE traci stola: isto pitanje Restart, Ugasi, Otkaži kao u koraku 138, nacrtano kao QL prozor sa informacijom; tasteri Ctrl+Neo+Neo, Ctrl+Alt+Del, Ctrl+Neo+Esc kao u svakom izgledu; izborni početni ekran *F1 Sto · F2 Neo DOS* posle restarta, podrazumevano isključen. ICE Look dolazi rano kroz izbor izgleda iz koraka 148 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)) | Sinclair QL dugme za reset i pitanje F1/F2 pri paljenju (1984) |
 
 **Šta ICE Look ne menja.** Programi rade isto; menja se samo crtež. Podešavanja pristupačnosti (razmera, kontrast, smanjeno kretanje, čitač ekrana) imaju prednost nad temom. Programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla, bez QL okvira.
 

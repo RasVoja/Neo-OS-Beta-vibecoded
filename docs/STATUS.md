@@ -16,6 +16,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
 
 | Milestone | Meaning | State |
 | --- | --- | --- |
+| **Prioritised road to 1.0** (added 30 November 2026) | Every step from 138 to 387 in one order: testing on the Threadripper and Arc B580 first, then the ISO milestone, backup and help, looks, advanced ideas; the ICE Look early through a look chooser (148, 149), Facelifting on the fly (382), Theme Central (383), `AVAIL` with VRAM (386); table *Inspirations → steps*; see [ROADMAP-1.0.md](ROADMAP-1.0.md) | [lite]: about 563 person-months in groups 1 to 5 |
 | **M0: kernel seed** | A small kernel that boots, runs isolated Rust programs and passes an automatic boot test | [done] |
 | **M1: open for contributions** | The code moves here. Two architectures, programs loaded from disk, keyboard, screen, a minimal shell and a first window, with a contributor guide and starter tasks | [done], 22 of 22 targets (18 November 2026) |
 | **M2: Neo Boing Platinum OS Lite alpha** | Boots from USB on a real PC (Neo Revive), network, Neo Kit windows, file manager, first everyday apps, the Linux box with Flatpak (first games, Album, FilmCraft, PhotoCraft, qBittorrent) | [next]: real-PC boot work has started |

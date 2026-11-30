@@ -1632,6 +1632,8 @@ where the boot stopped, so:
 
 ## Next steps (planned, in order)
 
+The order of all planned steps, 138 to 387, with estimates, is in [ROADMAP-1.0.md](ROADMAP-1.0.md) (30 November 2026): after steps 139 to 147 come 148 (look chooser at start, kept in `ENVARC:look`) and 149 (ICE Look early edition with its RESET item), then 382 (Facelifting on the fly) and 386 (`AVAIL` with VRAM, RAM and DISK).
+
 1. Secure Boot: a signed shim and GRUB, Fortress signed with a key the
    tester enrols (MOK), so the stick boots with Secure Boot on.
 2. First boots on real PCs from the USB stick (guide:
