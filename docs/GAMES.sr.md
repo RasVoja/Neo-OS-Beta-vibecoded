@@ -71,6 +71,54 @@ Arkada dobija lice pred kojim vredi sesti: **Salu**, prikaz unutar Arkade, ne no
 
 Koraci kodiranja 292 do 297, oko 8 čovek-meseci ([PROGRESS.md](PROGRESS.md)). Demo stranica i video su planirani za kad Sala proradi (render na prekretnici).
 
+### Konzolni skinovi za Arkadnu salu (dodato 29. novembra 2026)
+
+**Zašto** (Vojin, 29. novembar 2026): „Da, daj i tu vrstu poštovanja i podrške za konzole i u glavnom OS-u i poseban skin uticaj na izgled Arkade (uključuje i NeoGeo ali i CDTV-CD32).”
+
+**Skin** menja samo kako Sala izgleda: boje, oblik pločica sa omotima, font naslova, male zvuke i kratak početak. Bira se **odvojeno od teme sistema**: sto u Neo Srebru može da otvori Salu u Zlatnom ormariću. Sve ovde je **[lite]**.
+
+| Skin | Kako Sala izgleda | Inspirisano (platforma, godina) |
+| --- | --- | --- |
+| **Platina** (podrazumevani) | Srebrno i belo, platinasta Boing loptica i Dijana | Neo-ov sopstveni |
+| **Zlatni ormarić** | Crno i zlatno, pločice sa omotima kao slotovi ormarića sa više igara, krupan podebljan font naslova, isto kao tema (G1 do G5, [THEMES.sr.md](THEMES.sr.md)) | Izbor igre na Neo Geo MVS-u i Neo Geo AES (SNK, 1990) |
+| **Srebrni daljinski** | Crno i srebrno, krupne mirne pločice čitljive sa kauča, svaka radnja na tasterima daljinskog (strelice, OK, nazad) | Amiga CDTV (Commodore, 1991) |
+| **Plavi disk** | Duboka plava, disk koji se zavrti kad igra krene, saveti u četiri boje dugmadi sa kontrolera | Amiga CD32 (Commodore, 1993) |
+| **Lila kontroler** | Lila i svetlosiva, okrugle pločice, L i R prelaze između polica | Super Famicom i Super Nintendo (Nintendo, 1990. i 1991) |
+| **Turbo crna** | Crno sa crvenim (8 bita) ili plavim (16 bita) akcentom, oštre pločice koje brzo uklizavaju | Sega Master System (1985/1986) i Mega Drive / Genesis (Sega, 1988/1989) |
+| **Noćna mačka** | Crno i crveno-narandžasto, teške ivice, maska tastature pokazuje police 1 do 9 i pretragu na 0 | Atari Jaguar (Atari Corp., 1993) |
+
+- **Gde se menja:** u Arkadi, *Sala › Skin*, ili `ARCADE SKIN "Plavi disk"` u Neo DOS-u. Tema sistema ostaje gde je i bila, u *Podešavanja › Izgled*.
+- **Prati policu** (izborno, podrazumevano isključeno): skin se sam menja sa policom koju otvoriš: polica Neo Geo u Zlatnom ormariću, polica CD32 u Plavom disku, polica CDTV u Srebrnom daljinskom i tako dalje. *Smanjeno kretanje* pretvara promenu u obično pretapanje.
+- **Skin je fajl**, kao tema: može da se deli, a korisnikov sopstveni skin prolazi istu proveru kontrasta i brendova kao tema ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), *Poštovanje konzolnih brendova*).
+- **Isti početak u svakom skinu:** platinasta Boing loptica se dokotrlja, a Dijana povuče zavesu, u bojama skina. Nikad se ne koristi logotip, zvuk pokretanja ni džingl neke konzole.
+- **Slaže se sa Neo CD plejerom:** skinovi CDTV i CD32 dele palete sa skinovima režima Disk u Gramofonu ([MUSIC.sr.md](MUSIC.sr.md), M7), pa disk i igra izgledaju kao jedna porodica.
+
+Inspirisano (platforma, godina): sistemske teme EmulationStation-a (2012); izbor igre na Neo Geo MVS-u (SNK, 1990); početni ekrani Amige CDTV (1991) i CD32 (1993) (Commodore). Imena, slike i zvuci svakog skina su Neo-ovi.
+
+### Konzole u celom sistemu (dodato 29. novembra 2026)
+
+Konzolne igre poznaje ceo sistem, ne samo Arkada. Sve ovde je **[lite]**, na običnim x86_64 i ARM računarima.
+
+- **Prepoznaju se po sadržaju.** Datatipovi ([NETWORK-DATA.sr.md](NETWORK-DATA.sr.md)) prepoznaju konzolne fajlove po onome što je u njima, ne po imenu: kertridže za Super Nintendo (`.sfc`, `.smc`), Mega Drive i Master System (`.md`, `.gen`, `.sms`), Neo Geo setove (provereno prema MAME-ovoj listi), Jaguar kertridže (`.j64`, `.jag`), slike diskova za CD32 i CDTV (`.iso`, `.cue`, `.chd`). Otvorena libretro baza daje ime igre po kontrolnom zbiru, bez interneta.
+- **Iz Ormara pravo u igru.** Dvostruki klik na konzolnu igru otvara je u Arkadi u pravom motoru; meni desnog klika ima *Igraj u Arkadi* i *Dodaj na policu*. Ormar pokazuje omot umesto obične ikone fajla kad ga korisnik ima.
+- **Motor po konzoli** (licence za ponovnu proveru; isporučuju se samo motori sa slobodnom licencom, ostali su izborno preuzimanje iz Riznice sa prikazanom licencom, kao za FinalBurn Neo u [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md), E2):
+
+| Konzola | Isporučen motor | Izborni motor | Napomena |
+| --- | --- | --- | --- |
+| Neo Geo MVS, AES i CD | MAME (GPL-2.0+) | FinalBurn Neo (nekomercijalna licenca) | Korisnik donosi BIOS i setove igara |
+| Super Nintendo / Super Famicom | bsnes (GPL-3.0) | Snes9x (nekomercijalna licenca) | bsnes je tačniji |
+| Sega Master System | Gearsystem (GPL-3.0) | Genesis Plus GX (nekomercijalna licenca) | |
+| Sega Mega Drive / Genesis | BlastEm (GPL-3.0) | Genesis Plus GX (nekomercijalna licenca) | Mega-CD samo sa izbornim motorom |
+| Atari Jaguar | Virtual Jaguar (GPL-3.0) | | Ne radi svaka igra; Sala to jasno kaže |
+| Amiga CDTV i CD32 | FS-UAE (GPL-2.0+, [AMIGA.sr.md](AMIGA.sr.md)) | | Traži korisnikov Kickstart i prošireni ROM (na primer iz Amiga Forever); AROS ROM kao slobodna zamena za neke naslove (za proveru) |
+
+- **BIOS i firmver.** Neo ne isporučuje nijedan. Arkada proverava fajlove koje korisnik donese po kontrolnom zbiru, običnim rečima kaže koji nedostaje i gde ide, i nikad ga ne preuzima sa nezvaničnog izvora.
+- **Kontroleri u rasporedu konzole.** Profili za raspored Super Nintenda, Sega kontrolere sa tri i šest dugmadi, Jaguar tastaturu, CD32 kontroler i CDTV daljinski biraju se sami za USB i Bluetooth kontrolere (i originalne kontrolere preko adaptera). Mapa se pokazuje kao crtež kontrolera i menja se u *Podešavanja › Kontroleri za igre*.
+- **Polica Konzole** u Sali, sa policom za svaku konzolu; Dečja soba vidi samo police koje roditelj dozvoli ([KIDS.sr.md](KIDS.sr.md)).
+- **Gde se šta menja:** izgled sistema u *Podešavanja › Izgled*; izgled Sale u *Arkada › Sala › Skin*; kontroleri u *Podešavanja › Kontroleri za igre*; motori i folderi za BIOS u *Arkada › Konzole*.
+
+Inspirisano (platforma, godina): datatipovi (AmigaOS 3.0, Commodore, 1992); RetroArch plejliste i libretro baza (od 2010); EmulationStation (2012). Koraci kodiranja 379 i 380, sa izgledima u koracima 376 do 378 i 381 ([THEMES.sr.md](THEMES.sr.md)). PlayStation skin ni podrška nisu planirani (Vojin, 29. novembar 2026). Strana Sale sa biračem skinova i video su planirani za prekretnicu kad Sala proradi.
+
 ### Nasleđe ZX Spectruma
 
 Arkada (MAME i retro kutije) je delom omaž kućnim računarima osamdesetih, a najviše **ZX Spectrumu**: u Jugoslaviji i širom Evrope bio je prvi računar cele jedne generacije, često domaći klon, sa igrama koje su se učitavale sa kasete. *Skool Daze* (1984) i nastavak *Back to Skool* (1985), autora Dejvida Rejdija i Kita Voringtona, klasičan su primer: škola koja živi po rasporedu časova, sa nastavnicima koji imaju imena i navike.

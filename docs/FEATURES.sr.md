@@ -220,6 +220,14 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Štamparski sto [lite]:** čista bela strana na sivoj podlozi, lenjiri, precizni paneli alata za DTP rad. Inspirisano: Calamus (Ditek i DMC, Atari ST, 1987).
 - Windows izgledi imaju Neo imena, jer su Windows, Luna i Aero Microsoft-ova imena. Koraci kodiranja 316 do 324, oko 6 čovek-meseci. Bez novih programa: svaki izgled je jedan fajl teme.
 
+**Tri konzolna izgleda, skinovi Arkadne sale i konzole u celom sistemu** (dodato 29. novembra 2026; detalji i zasluge u [THEMES.sr.md](THEMES.sr.md), [GAMES.sr.md](GAMES.sr.md) i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
+- **Lila kontroler [lite]:** meka lila i svetlosiva, okrugla dugmad u četiri boje kontrolera (uvek sa tekstom), L i R menjaju kartice, izborna pozadina nagnutog poda. Inspirisano: Super Famicom i Super Nintendo (Nintendo, 1990. i 1991), Mode 7 (1990).
+- **Turbo crna [lite]:** crno sa oštrim uglovima, jedna tema sa režimom 8 bita (crveni akcenat, mreža) i režimom 16 bita (plavi akcenat, hromirane naslovne trake), kontroleri sa tri i šest dugmadi. Inspirisano: Sega Master System (Sega, 1985/1986), Mega Drive / Genesis (Sega, 1988/1989).
+- **Noćna mačka [lite]:** crno i crveno-narandžasto sa ljubičastom varijantom, teške ivice, maska tastature koja pokazuje prečice programa u prvom planu. Inspirisano: Atari Jaguar i njegove maske za tastaturu (Atari Corp., 1993), Virtual Light Machine (Jeff Minter, 1995).
+- **Skinovi Arkadne sale [lite]:** izgled Sale se bira odvojeno od teme sistema: Platina, Zlatni ormarić (Neo Geo), Srebrni daljinski (CDTV), Plavi disk (CD32), Lila kontroler, Turbo crna, Noćna mačka; po želji prati policu koju otvoriš. Inspirisano: sistemske teme EmulationStation-a (2012), Neo Geo MVS (SNK, 1990), Amiga CDTV (1991) i CD32 (1993).
+- **Konzole u celom sistemu [lite]:** konzolne igre se prepoznaju po sadržaju, *Igraj u Arkadi* iz Ormara, pravi slobodan motor za svaku konzolu, provera korisnikovog BIOS-a, kontroleri u rasporedu konzole. Inspirisano: datatipovi (AmigaOS 3.0, 1992), libretro baza (od 2010).
+- **Poštovanje konzolnih brendova:** samo paleta, raspored i osećaj; Neo imena; bez logotipa, fontova, zvukova i zaštićenih imena; bez PlayStation izgleda. Koraci kodiranja 376 do 381, oko 6 čovek-meseci. Bez novih programa.
+
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
@@ -324,7 +332,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Stilovi: Retro, Šok budućnosti i tema Kristal | Prvo Retro; Šok budućnosti i Kristal koliko radna površina dozvoli. Domaćin Kristala je Zmija ([RESIDENTS.sr.md](RESIDENTS.sr.md)) |
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
 | Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) | Lite, softverski mikser |
-| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum, Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok, Inje, GEM, MiNT, Štamparski sto | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
+| Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum, Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok, Inje, GEM, MiNT, Štamparski sto, Lila kontroler, Turbo crna, Noćna mačka | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
 | Pro alati: Hronos, Obnova, Brava, DeLorean (Čuvar), Traži, Riznica | Lite (odeljak 3 gore) |
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |
