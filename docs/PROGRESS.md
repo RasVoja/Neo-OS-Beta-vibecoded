@@ -1841,7 +1841,34 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
-28. Widget mode, the music widget, media keys and Sonic Weapon (planned
+28. DeLorean, help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
+   the Help program grows): 361 the `.delorean` file (tar and zstd,
+   manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
+   password); 362 making a backup (only what changed, verify, USB,
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   restore with the date, a preview of the past, two confirmations, a
+   return ticket, single files, settings upgraded by their `ENV:`
+   versions, the Installer question; 364 DeLorean Rescue (partition
+   image and GPT, only for emergencies); 365 the drawn car, its
+   animation, slogans, help, demo and video; 366 help and search for the
+   whole OS; 367 the interactive first-start tutorial; 368 *If you are
+   coming from…* pages (Windows, macOS, Linux, AmigaOS/MorphOS/AROS,
+   QL/Spectrum/Commodore, consoles, rare computers); 369 promo videos
+   inside help, help packs through Renewal, review at every release;
+   370 the pointer (white with a black edge, inverse for accessibility,
+   1x/2x/3x from vectors); 371 pointers per theme, shake to find, the
+   pointer editor; 372 quick language switch by the clock, EN or SR
+   Latin at first start, Cyrillic as a choice; 373 bilingual Neo DOS;
+   374 Serbian Cyrillic keyboard layout and font check (not a blocker
+   for 1.0; the live switch of every open window is the 1.5 target).
+   Inspired by: Amiga Backup Version 3, AMI-Back, Diavolo Backup and
+   BackUp by Onyxsoft (Amiga, 1990s to 2020s), Time Machine (macOS
+   10.5, 2007), AmigaGuide (1992), Apple Guide (System 7.5, 1994), the
+   Amiga pointer editor (Workbench 1.0, 1985). About 29 person-months.
+   See [BACKUP.md](BACKUP.md), [HELP.md](HELP.md),
+   [THEMES.md](THEMES.md), [FEATURES.md](FEATURES.md).
+29. Widget mode, the music widget, media keys and Sonic Weapon (planned
    29 November 2026), steps 325 to 332, no new programs: 325 widget mode
    in the desk and Neo Kit (minimise to a widget, small and large face,
    manifest and tool types); 326 widget faces for the first programs and
@@ -2131,3 +2158,27 @@ The owner tested the ISO of step 137 on the Threadripper (29 November
 - `MEM` shows the total in GB and the percent in use.
 - Test: `scripts/test-boot-x86_64.sh` types `ver all:`, `ver neo dos`,
   `ver Terminal:`, `set env a b`, `bootlog`, `bootlog 1`.
+
+## Step 138: Restart, and Ctrl+Amiga+Amiga
+
+The owner asked (29 November 2026) for a Restart button on the desk and
+for the Amiga's own reset keys. (Planned as 137 in the thread; 137 was
+already `VER`, so the new steps are 138 to 147.)
+
+- The Neo menu on the Bar has *Ponovo pokreni · Restart* above *Laku noć
+  · Shut down*: Dijana says "See you in a moment!", Neo DOS ends as with
+  `ENDCLI`, and then the PC starts again instead of switching off
+  (`shut_down` call 43 with 1, `neo_rt::restart`).
+- Ctrl + left Neo + right Neo (the keys with the logo, as Ctrl+Amiga+Amiga
+  on the Amiga) restarts at once, on a USB keyboard and now also on a
+  virtio keyboard; Ctrl+Alt+Del, Ctrl+Neo+Esc and Shift+Shift+Esc stay.
+- Every restart first writes the FADT's ACPI reset register (when it is
+  an I/O port, as on most PCs and the Threadripper's WRX80 board); the
+  boot log says "ACPI reset register: port 0xcf9, value 0x6". Then the
+  keyboard controller and the chipset, then a triple fault.
+- ARM: the restart switches off for now (PSCI reset comes with the ARM
+  tester, see the ARM note).
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Restart in the Special
+  menu (Macintosh, 1984).
+- Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
+  stops with 0 on the reset), and sends Ctrl+Neo+Neo to a USB keyboard.

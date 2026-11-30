@@ -53,6 +53,54 @@ Svaka strana pomoći piše se jednom, u Markdown-u, na engleskom i srpskom (`hel
 
 „Na čemu je ovaj program zasnovan”, sa istim podacima kao „O programu” ([APP-NAMES.sr.md](APP-NAMES.sr.md)), pa „Kako početi”. Igre počinju sa „Kako se igra” ([GAMES.sr.md](GAMES.sr.md)).
 
+## Pomoć i pretraga za ceo sistem (dodato 29. novembra 2026)
+
+Vlasnikov cilj: pomoć i pretraga koje su **interaktivnije, privlačnije i intuitivnije**, lake za početnike, i rade na nivou **celog OS-a**, ne samo unutar dokumentacije.
+
+- **Jedno polje za pretragu svega.** Neo+Razmak (paleta komandi) i polje za pretragu programa Pomoć traže u jednom lokalnom indeksu (Nađi): strane pomoći, **stavke menija otvorenog programa**, **strane Podešavanja**, programe, Neo DOS komande, tvoje fajlove i strane „Ako prelazite sa…”. Rezultati su grupisani po vrsti: *Uradi* (podešavanje ili komanda menija, otvara se na licu mesta), *Nauči* (strana pomoći), *Pogledaj* (kratak video), *Otvori* (fajl ili program).
+- **Pitaj svojim rečima, i rečima svog starog sistema.** Kad ukucaš *Control Panel*, *Start meni*, *Finder*, *Workbench*, *Prefs* ili *LOAD ""*, nađe se Neo stvar koja radi isti posao, uz red koji to kaže (*U NBPOS-u je to Podešavanja*). Radi bez mreže; razume greške u kucanju i reči latinicom, ćirilicom ili na engleskom.
+- **„Pokaži mi” iz svakog rezultata.** Na rezultat koji je mesto na ekranu može da se pokaže: okvir pulsira oko pravog dugmeta, korak po korak, a korisnik sam klikne. Nikad ne klikće umesto korisnika.
+- **Probaj bez straha.** Koraci tutorijala koji nešto menjaju rade u malom folderu za vežbu, pa početnik dok uči ne može da pokvari prave dokumente.
+- Inspirisano sa: AmigaGuide hipertekst pomoć (Commodore, AmigaOS, 1992; godina prvog izdanja za proveru), Apple Guide sa oznakama koje zaokruže pravo dugme (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), pretraga u meniju Help koja nalazi stavke menija (Mac OS X 10.5 Leopard, 2007), BeOS User's Guide u pregledaču (Be Inc., kraj 1990-ih; za proveru).
+
+## Tutorijal pri prvom paljenju
+
+- Pokreće se sam pri **prvom paljenju**, posle pitanja Neo Starter Packa ([ADVANCED.sr.md](ADVANCED.sr.md), X11). Svaki ekran može da se preskoči, a ceo obilazak da se prekine i nastavi.
+- Uvek ponovo dostupan iz **Pomoć › Prvi koraci** i iz **Podešavanja › Pomoć i tutorijal**.
+- Kratke, interaktivne lekcije sa slikama pravog interfejsa: pomeri i zatvori prozor, Traka i Neo meni, nađi fajl, sačuvaj dokument, promeni jezik, napravi prvu DeLorean kopiju ([BACKUP.sr.md](BACKUP.sr.md)), upoznaj Dijanu.
+- Posle prve lekcije postavi jedno pitanje, *Sa čega prelaziš?*, i doda odgovarajuću stranu odozdo u obilazak.
+
+## Ako prelazite sa…
+
+Strane koje olakšavaju prelaz: pokazuju **šta je isto, šta je drugačije i gde su stvari sada**, sa tabelom tastera i kratkim videom za svaku. Pisane su na srpskom i engleskom i deo su pomoći u sistemu, HTML vodiča i PDF-a.
+
+| Prelazite sa | Šta strana pokazuje |
+| --- | --- |
+| **Windows** | Start meni → Neo meni i Neo+Razmak; traka zadataka → Traka; Explorer → Ormar; Control Panel → Podešavanja; Ctrl+Alt+Del → Domar; slova diskova → imenovani diskovi (`DH0:`, `USB0:`); File History → DeLorean |
+| **macOS i klasični Mac OS** | Traka menija gore ostaje; Finder → Ormar; Spotlight → Neo+Razmak; Time Machine → DeLorean; tema Prvi Sto za ljubitelje System 7 ([CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)) |
+| **Linux** | Linux kutija za tvoje programe (Flatpak); školjka → Neo DOS ili Linux školjka; gde je otišao `~/.config` (`ENV:`); paketi → Riznica |
+| **AmigaOS, MorphOS, AROS** | Workbench → Sto; CLI i Shell → Neo DOS sa istim komandama; assign-ovi, `ENV:`/`ENVARC:`, ekrani i povlačenje ekrana; izgledi Workbench i Ambient ([AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [THEMES.sr.md](THEMES.sr.md)) |
+| **Sinclair QL, ZX Spectrum, Commodore 64 i 128** | Neo BASIC iz SuperBASIC-a i NextBASIC-a, navike `LOAD`/`SAVE`, izgledi ICE, Spectrum i GEOS, emulatori u Arkadi ([NEO-BASIC.sr.md](NEO-BASIC.sr.md), [THEMES.sr.md](THEMES.sr.md)) |
+| **Konzole** (Neo Geo, CD32, 3DO i druge) | Arkadna sala sa džojpedom na prvom mestu, režim za fotelju, CD plejer u Gramofonu ([GAMES.sr.md](GAMES.sr.md), [MUSIC.sr.md](MUSIC.sr.md)) |
+| **Retki 8- do 32-bitni računari** (Atari ST i 8-bitni Atari, Acorn i RISC OS, MSX, Amstrad CPC, BeOS i drugi) | Po jedna strana za svaku porodicu, pisana kako zajednica traži: koji izgled, koji emulator, koje navike se prenose ([RISC-OS.sr.md](RISC-OS.sr.md), [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md)) |
+
+**Videi dolaze iz promo sekcije.** Svaka strana pokazuje odgovarajući kratak video iz [VIDEOS.sr.md](VIDEOS.sr.md) (na primer *Šta sistem duguje klasicima*, *Iz MorphOS-a*, *Neo DOS 0.4*); novi videi o mogućnostima se povezuju kako nastaju. U sistemu se puštaju bez mreže, iz paketa pomoći.
+
+## Pomoć koja raste sa sistemom
+
+- Pomoć, tutorijal i strane *Ako prelazite sa…* su **deo OS-a**, a ne posebno preuzimanje: dolaze u slici sistema i ažuriraju se sa svakim ažuriranjem preko Obnove kao **paket pomoći**, pa nikad ne opisuju stariji sistem.
+- **Redovno se pregledaju**: na svakom izdanju, i kad god neka mogućnost promeni način rada, odgovarajuća strana pomoći, njene slike i, na prekretnicama, njen video se ažuriraju na oba jezika.
+- Korisnik sa svake strane pomoći može da kaže *Ova strana nije pomogla*; beleška ostaje na računaru dok korisnik ne odluči da je pošalje.
+
+## Koraci kodiranja 366 do 369 (oko 12 čovek-meseci)
+
+| Korak | Šta |
+| --- | --- |
+| 366 | Pretraga pomoći na nivou sistema: jedan indeks Nađi za strane pomoći, stavke menija, strane Podešavanja, programe, Neo DOS komande i fajlove; rezultati po vrsti (*Uradi*, *Nauči*, *Pogledaj*, *Otvori*); reči iz drugih sistema vode do Neo imena |
+| 367 | Interaktivni tutorijal pri prvom paljenju sa „Pokaži mi”, folderom za vežbu, prekidom i nastavkom; iz Pomoći i Podešavanja |
+| 368 | Strane *Ako prelazite sa…* za Windows, macOS, Linux, AmigaOS/MorphOS/AROS, QL/Spectrum/Commodore, konzole i retke računare, SR i EN, sa tabelama tastera |
+| 369 | Videi iz promo sekcije u pomoći (bez mreže), paketi pomoći kroz Obnovu, spisak za pregled na svakom izdanju, *Ova strana nije pomogla* |
+
 ## Slike iz pravog sistema
 
 Proba paljenja pokreće sistem u QEMU-u, otvara svaki program u glavnim stanjima i snima sliku ekrana sa imenom sa spiska (`help/shots.list`). Program Pomoć prikazuje te fajlove, a HTML i PDF gradnja uključuju iste fajlove. Kad se interfejs promeni, slike se promene sa sledećom gradnjom. Danas repozitorijum već ima ovakve snimke ekrana u `docs/img/`.
@@ -73,3 +121,4 @@ Repozitorijum već ima beta priručnik (HTML) i demoe u `docs/html/`, i šest PD
 2. Proba sa snimcima ekrana i skripta za oznake.
 3. Program Pomoć, F1, kodovi grešaka sa vezama (posle radne površine i Neo Kita).
 4. „Pokaži mi” i obilazak pri prvom paljenju.
+5. Pretraga pomoći na nivou sistema, interaktivni tutorijal i strane *Ako prelazite sa…* (koraci 366 do 369).

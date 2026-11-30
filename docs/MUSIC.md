@@ -100,6 +100,8 @@ This is step 1 of the order below, the audio driver and audio server everything 
 
 **Demo and video (planned):** shown in the *Widget mode* demo (Settings › Sound and the mode line), video at the next render milestone.
 
+**Theme skins and visualisations (added 29 November 2026):** every theme may skin Gramophone and bring one visualisation of its own style (Boing for Platinum, Paula scope for Workbench, Border stripes for Spectrum and so on); shown in Gramophone, Concert mode and the music widget. Full list in [WIDGETS.md](WIDGETS.md), W4.
+
 ## Order
 
 1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).

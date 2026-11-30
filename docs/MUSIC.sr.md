@@ -100,6 +100,8 @@ Ovo je korak 1 redosleda ispod, zvučni drajver i zvučni server koji treba svem
 
 **Demo i video (planirano):** prikazano u demou *Vidžet režim* (Podešavanja › Zvuk i red sa režimom), video na sledećem render miljokazu.
 
+**Skinovi i vizuelizacije iz tema (dodato 29. novembra 2026):** svaka tema može da da skin Gramofonu i da donese jednu vizuelizaciju u svom stilu (Boing za Platinum, Paula osciloskop za Workbench, Pruge na ivici za Spectrum i tako dalje); vidi se u Gramofonu, Koncertnom režimu i muzičkom vidžetu. Ceo spisak u [WIDGETS.sr.md](WIDGETS.sr.md), W4.
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).

@@ -57,6 +57,38 @@ Motto: **Music everywhere, always.**
 
 - Inspired by: the Apple Pro Keyboard (Apple, 2000; volume and eject keys), the Microsoft Natural Keyboard Pro and the USB HID Consumer Page (late 1990s; to be checked), the Amiga keyboard (Commodore, 1985; one key for one job, such as the Help key), the Sinclair and car-radio style of one big knob for volume.
 
+## W4: themes skin the system programs, and every theme brings a visualisation
+
+**Decision of the project owner, 29 November 2026:** a theme does not only change windows and the Bar. A theme file may also carry **skins for the system programs**, the music player first, and **one music visualisation of its own style**, different for every theme.
+
+- **Skins in the theme file [lite]:** a theme may give Gramophone (window and widget), Clock, Calendar, Calculator, Meter and Cinema's small player a skin of their own: colours, a backdrop, button shapes, the font, the disc or cassette drawing. A program with no skin in the theme simply follows the theme's normal look, so a theme never breaks a program. One switch in Settings › Look: *Use the theme's program skins* (on by default) and, per program, *keep my own skin*.
+- **One visualisation per theme [lite]:** every theme brings one music visualisation drawn in its style; it shows in Gramophone, in Concert mode and behind the large music widget. projectM stays for everything else. Visualisations are small scripts in the theme (Neo Kit drawing calls, the same as tiles), light enough for a Raspberry Pi 5; reduced motion shows a still frame.
+- **Skins and visualisations are made by anyone:** they live in the theme folder, so a theme author or a user can add or change them without touching the program; Renewal brings new ones like any theme.
+
+| Theme | Music player skin | Its visualisation |
+| --- | --- | --- |
+| Platinum (default) | grey platinum, the spinning disc, Dijana tapping her foot | **Boing**: the platinum ball bouncing to the beat |
+| Workbench / AROS | grey and blue bevels, Neo Topaz, a MOD-style pattern view | **Paula scope**: four channel oscilloscopes, as in the trackers |
+| Ambient | grey metal with gradients | **Liquid metal**: soft waves of light |
+| AmigaOS 4 | translucent window, dock-style buttons | **Glow bars**: a spectrum with reflections |
+| Gold Cabinet | black and gold arcade panel | **Neon cabinet**: arcade marquee lights in time |
+| GEOS | 1-bit patterns, small window | **Pattern dance**: fill patterns that change with the music |
+| Spectrum | black, attribute cells, rainbow stripes | **Border stripes**: the loading border, coloured by the sound |
+| ICE (QL) | paper and ink colours | **Ink meters**: two VU meters in QL style |
+| SymbOS | small CPC-style player | **Pixel bars**: chunky 16-colour bars |
+| Grey Office (Windows NT/2000) | grey media player with bevels | **Classic bars**: a plain spectrum analyser |
+| Glass (Vista and 7) | glass player with a blurred edge | **Aurora**: soft colour bands behind the glass |
+| Retro Window (3.1, 95, ME) | a small grey player | **Oscilloscope**: one green line |
+| Clear Grey (MATE) | Clearlooks controls | **Waveform**: the song's waveform scrolling |
+| Soft Dock (Zorin, Ubuntu) | rounded card | **Pulse**: rings that grow with the bass |
+| Frost (Deepin) | frosted panel | **Snowfall**: flakes that move with the music |
+| GEM Look / MiNT Look (Atari) | GEM window, ST style | **MIDI lights**: a row of note lights, after the ST's MIDI ports |
+| Press Desk (Calamus) | page-style layout | **Type**: the song title set in moving letters |
+
+Coding: this is part of step 328 (the music widget's looks per theme) and of each theme's own step; no new step. About 1 person-month more for the visualisations.
+
+Inspired by: Winamp skins and AVS visualisations (Nullsoft, 1997 and 1999), WindowBlinds (Stardock, 1998) for program skins in a theme, the Boing Ball demo (Amiga, 1984), the oscilloscopes of ProTracker (Amiga, 1990).
+
 ## Coding steps
 
 | Step | What |
@@ -68,7 +100,7 @@ Motto: **Music everywhere, always.**
 | 329 | Multimedia keys: HID Consumer Page in the USB keyboard driver, Bluetooth AVRCP, routing to the last player, the on-screen sign, Neo DOS `PLAY`, `NEXT`, `VOLUME` and friends |
 | 330 | The software media keys widget and Neo key shortcuts; basic offline voice commands (push-to-talk, English and Serbian) |
 
-Steps 331 and 332 (the sound system, Sonic Weapon) are in [MUSIC.md](MUSIC.md), M8. About **9 person-months** for steps 325 to 330.
+Steps 331 and 332 (the sound system, Sonic Weapon) are in [MUSIC.md](MUSIC.md), M8. About **10 person-months** for steps 325 to 330 (with the theme visualisations, W4).
 
 **Needs first:** the desk's window manager and Neo Kit gadget classes (steps 222 to 232), the audio server (M8, step 331), USB HID (done for keyboards and mice, steps 121 and 122), the Bluetooth stack ([BLUETOOTH.md](BLUETOOTH.md)).
 

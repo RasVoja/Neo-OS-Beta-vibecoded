@@ -188,6 +188,142 @@ keys), the Microsoft Natural Keyboard Pro and the USB HID Consumer Page
 key for one job, such as the Help key), the Sinclair and car-radio style
 of one big knob for volume.</li>
 </ul>
+<h2
+id="w4-themes-skin-the-system-programs-and-every-theme-brings-a-visualisation">W4:
+themes skin the system programs, and every theme brings a
+visualisation</h2>
+<p><strong>Decision of the project owner, 29 November 2026:</strong> a
+theme does not only change windows and the Bar. A theme file may also
+carry <strong>skins for the system programs</strong>, the music player
+first, and <strong>one music visualisation of its own style</strong>,
+different for every theme.</p>
+<ul>
+<li><strong>Skins in the theme file [lite]:</strong> a theme may give
+Gramophone (window and widget), Clock, Calendar, Calculator, Meter and
+Cinema's small player a skin of their own: colours, a backdrop, button
+shapes, the font, the disc or cassette drawing. A program with no skin
+in the theme simply follows the theme's normal look, so a theme never
+breaks a program. One switch in Settings › Look: <em>Use the theme's
+program skins</em> (on by default) and, per program, <em>keep my own
+skin</em>.</li>
+<li><strong>One visualisation per theme [lite]:</strong> every theme
+brings one music visualisation drawn in its style; it shows in
+Gramophone, in Concert mode and behind the large music widget. projectM
+stays for everything else. Visualisations are small scripts in the theme
+(Neo Kit drawing calls, the same as tiles), light enough for a Raspberry
+Pi 5; reduced motion shows a still frame.</li>
+<li><strong>Skins and visualisations are made by anyone:</strong> they
+live in the theme folder, so a theme author or a user can add or change
+them without touching the program; Renewal brings new ones like any
+theme.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Theme</th>
+<th>Music player skin</th>
+<th>Its visualisation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Platinum (default)</td>
+<td>grey platinum, the spinning disc, Dijana tapping her foot</td>
+<td><strong>Boing</strong>: the platinum ball bouncing to the beat</td>
+</tr>
+<tr class="even">
+<td>Workbench / AROS</td>
+<td>grey and blue bevels, Neo Topaz, a MOD-style pattern view</td>
+<td><strong>Paula scope</strong>: four channel oscilloscopes, as in the
+trackers</td>
+</tr>
+<tr class="odd">
+<td>Ambient</td>
+<td>grey metal with gradients</td>
+<td><strong>Liquid metal</strong>: soft waves of light</td>
+</tr>
+<tr class="even">
+<td>AmigaOS 4</td>
+<td>translucent window, dock-style buttons</td>
+<td><strong>Glow bars</strong>: a spectrum with reflections</td>
+</tr>
+<tr class="odd">
+<td>Gold Cabinet</td>
+<td>black and gold arcade panel</td>
+<td><strong>Neon cabinet</strong>: arcade marquee lights in time</td>
+</tr>
+<tr class="even">
+<td>GEOS</td>
+<td>1-bit patterns, small window</td>
+<td><strong>Pattern dance</strong>: fill patterns that change with the
+music</td>
+</tr>
+<tr class="odd">
+<td>Spectrum</td>
+<td>black, attribute cells, rainbow stripes</td>
+<td><strong>Border stripes</strong>: the loading border, coloured by the
+sound</td>
+</tr>
+<tr class="even">
+<td>ICE (QL)</td>
+<td>paper and ink colours</td>
+<td><strong>Ink meters</strong>: two VU meters in QL style</td>
+</tr>
+<tr class="odd">
+<td>SymbOS</td>
+<td>small CPC-style player</td>
+<td><strong>Pixel bars</strong>: chunky 16-colour bars</td>
+</tr>
+<tr class="even">
+<td>Grey Office (Windows NT/2000)</td>
+<td>grey media player with bevels</td>
+<td><strong>Classic bars</strong>: a plain spectrum analyser</td>
+</tr>
+<tr class="odd">
+<td>Glass (Vista and 7)</td>
+<td>glass player with a blurred edge</td>
+<td><strong>Aurora</strong>: soft colour bands behind the glass</td>
+</tr>
+<tr class="even">
+<td>Retro Window (3.1, 95, ME)</td>
+<td>a small grey player</td>
+<td><strong>Oscilloscope</strong>: one green line</td>
+</tr>
+<tr class="odd">
+<td>Clear Grey (MATE)</td>
+<td>Clearlooks controls</td>
+<td><strong>Waveform</strong>: the song's waveform scrolling</td>
+</tr>
+<tr class="even">
+<td>Soft Dock (Zorin, Ubuntu)</td>
+<td>rounded card</td>
+<td><strong>Pulse</strong>: rings that grow with the bass</td>
+</tr>
+<tr class="odd">
+<td>Frost (Deepin)</td>
+<td>frosted panel</td>
+<td><strong>Snowfall</strong>: flakes that move with the music</td>
+</tr>
+<tr class="even">
+<td>GEM Look / MiNT Look (Atari)</td>
+<td>GEM window, ST style</td>
+<td><strong>MIDI lights</strong>: a row of note lights, after the ST's
+MIDI ports</td>
+</tr>
+<tr class="odd">
+<td>Press Desk (Calamus)</td>
+<td>page-style layout</td>
+<td><strong>Type</strong>: the song title set in moving letters</td>
+</tr>
+</tbody>
+</table>
+<p>Coding: this is part of step 328 (the music widget's looks per theme)
+and of each theme's own step; no new step. About 1 person-month more for
+the visualisations.</p>
+<p>Inspired by: Winamp skins and AVS visualisations (Nullsoft, 1997 and
+1999), WindowBlinds (Stardock, 1998) for program skins in a theme, the
+Boing Ball demo (Amiga, 1984), the oscilloscopes of ProTracker (Amiga,
+1990).</p>
 <h2 id="coding-steps">Coding steps</h2>
 <table>
 <thead>
@@ -235,8 +371,9 @@ voice commands (push-to-talk, English and Serbian)</td>
 </tbody>
 </table>
 <p>Steps 331 and 332 (the sound system, Sonic Weapon) are in <a
-href="MUSIC.html">MUSIC.md</a>, M8. About <strong>9 person-months</strong>
-for steps 325 to 330.</p>
+href="MUSIC.html">MUSIC.md</a>, M8. About <strong>10
+person-months</strong> for steps 325 to 330 (with the theme
+visualisations, W4).</p>
 <p><strong>Needs first:</strong> the desk's window manager and Neo Kit
 gadget classes (steps 222 to 232), the audio server (M8, step 331), USB
 HID (done for keyboards and mice, steps 121 and 122), the Bluetooth

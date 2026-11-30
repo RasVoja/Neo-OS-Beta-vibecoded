@@ -57,6 +57,38 @@ Moto: **Muzika svuda i uvek.**
 
 - Inspirisano: Apple Pro Keyboard (Apple, 2000; tasteri za jačinu i izbacivanje), Microsoft Natural Keyboard Pro i USB HID Consumer Page (kraj 1990-ih; proveriti), Amiga tastatura (Commodore, 1985; jedan taster za jedan posao, kao taster Help), stil jednog velikog dugmeta za jačinu kao na Sinclairu i auto-radiju.
 
+## W4: teme daju skinove sistemskim programima, i svaka tema donosi vizuelizaciju
+
+**Odluka vlasnika projekta, 29. novembar 2026:** tema ne menja samo prozore i Traku. Fajl teme može da nosi i **skinove za sistemske programe**, pre svega za muzički plejer, i **jednu muzičku vizuelizaciju u svom stilu**, drugačiju za svaku temu.
+
+- **Skinovi u fajlu teme [lite]:** tema može da da sopstveni skin Gramofonu (prozor i vidžet), Satu, Kalendaru, Kalkulatoru, Meraču i malom plejeru Bioskopa: boje, pozadinu, oblik dugmića, font, crtež diska ili kasete. Program bez skina u temi prosto prati uobičajen izgled teme, pa tema nikad ne pokvari program. Jedan prekidač u Podešavanja › Izgled: *Koristi skinove programa iz teme* (podrazumevano uključeno) i, po programu, *zadrži moj skin*.
+- **Jedna vizuelizacija po temi [lite]:** svaka tema donosi jednu muzičku vizuelizaciju nacrtanu u svom stilu; vidi se u Gramofonu, u Koncertnom režimu i iza velikog muzičkog vidžeta. projectM ostaje za sve ostalo. Vizuelizacije su male skripte u temi (pozivi za crtanje iz Neo Kita, isti kao kod pločica), dovoljno lake za Raspberry Pi 5; smanjeno kretanje pokazuje mirnu sliku.
+- **Skinove i vizuelizacije može da pravi svako:** nalaze se u folderu teme, pa autor teme ili korisnik može da ih doda ili promeni bez diranja programa; Obnova donosi nove kao i svaku temu.
+
+| Tema | Skin muzičkog plejera | Njena vizuelizacija |
+| --- | --- | --- |
+| Platinum (podrazumevana) | sivi platinum, disk koji se vrti, Dijana lupka nogom | **Boing**: platinasta loptica skače u ritmu |
+| Workbench / AROS | sivo-plave ivice, Neo Topaz, prikaz obrazaca kao u MOD trekeru | **Paula osciloskop**: četiri osciloskopa po kanalu, kao u trekerima |
+| Ambient | sivi metal sa prelivima | **Tečni metal**: meki talasi svetla |
+| AmigaOS 4 | providan prozor, dugmići kao na doku | **Svetleći stubići**: spektar sa odsjajem |
+| Zlatni ormar | crno-zlatni arkadni panel | **Neonski ormar**: svetla arkadne table u ritmu |
+| GEOS | jednobitni obrasci, mali prozor | **Ples obrazaca**: obrasci popune koji se menjaju sa muzikom |
+| Spectrum | crno, ćelije atributa, dugine pruge | **Pruge na ivici**: ivica kao pri učitavanju, obojena zvukom |
+| ICE (QL) | boje papira i mastila | **Merači mastila**: dva VU merača u QL stilu |
+| SymbOS | mali plejer u stilu CPC-a | **Pikselni stubići**: krupni stubići u 16 boja |
+| Siva kancelarija (Windows NT/2000) | sivi medijski plejer sa ivicama | **Klasični stubići**: običan analizator spektra |
+| Staklo (Vista i 7) | stakleni plejer sa zamućenom ivicom | **Aurora**: meke trake boje iza stakla |
+| Retro prozor (3.1, 95, ME) | mali sivi plejer | **Osciloskop**: jedna zelena linija |
+| Čisto sivo (MATE) | Clearlooks kontrole | **Talasni oblik**: talas pesme koji klizi |
+| Meki dok (Zorin, Ubuntu) | zaobljena kartica | **Puls**: krugovi koji rastu sa basom |
+| Inje (Deepin) | zamrznut panel | **Sneg**: pahulje koje se kreću sa muzikom |
+| GEM / MiNT izgled (Atari) | GEM prozor, ST stil | **MIDI svetla**: red svetala za note, po MIDI portovima na ST-u |
+| Štamparski sto (Calamus) | raspored kao stranica | **Slova**: ime pesme složeno slovima koja se kreću |
+
+Kodiranje: ovo je deo koraka 328 (izgledi muzičkog vidžeta po temi) i koraka svake teme; nema novog koraka. Oko 1 čovek-mesec više za vizuelizacije.
+
+Inspirisano: Winamp skinovi i AVS vizuelizacije (Nullsoft, 1997. i 1999), WindowBlinds (Stardock, 1998) za skinove programa u temi, Boing Ball demo (Amiga, 1984), osciloskopi u ProTrackeru (Amiga, 1990).
+
 ## Koraci kodiranja
 
 | Korak | Šta |
@@ -68,7 +100,7 @@ Moto: **Muzika svuda i uvek.**
 | 329 | Multimedijalni tasteri: HID Consumer Page u drajveru za USB tastaturu, Bluetooth AVRCP, slanje poslednjem plejeru, znak na ekranu, Neo DOS `PLAY`, `NEXT`, `VOLUME` i ostale |
 | 330 | Vidžet sa softverskim medijskim tasterima i prečice sa Neo tasterom; osnovne glasovne komande bez mreže („pritisni i govori”, srpski i engleski) |
 
-Koraci 331 i 332 (zvučni sistem, Sonic Weapon) su u [MUSIC.sr.md](MUSIC.sr.md), M8. Oko **9 čovek-meseci** za korake 325 do 330.
+Koraci 331 i 332 (zvučni sistem, Sonic Weapon) su u [MUSIC.sr.md](MUSIC.sr.md), M8. Oko **10 čovek-meseci** za korake 325 do 330 (sa vizuelizacijama iz tema, W4).
 
 **Prvo treba:** menadžer prozora na stolu i klase gedžeta u Neo Kitu (koraci 222 do 232), zvučni server (M8, korak 331), USB HID (urađeno za tastature i miševe, koraci 121 i 122), Bluetooth stek ([BLUETOOTH.sr.md](BLUETOOTH.sr.md)).
 
