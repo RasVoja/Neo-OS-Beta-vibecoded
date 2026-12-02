@@ -1902,9 +1902,9 @@ where the boot stopped, so:
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
 31. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
-   388, optional and never the default; **priority for the next ISO
-   build** (owner, 30 November 2026: steps 382 to 386 first, the Root
-   Sounds pack stays out of the ISO): 382 Roots look (red, gold, green
+   388, optional and never the default; **priority MID** (owner, 2 December
+   2026: steps 382 to 386 go into the ISO after TOP and HIGH items, the
+   Root Sounds pack stays out of the ISO): 382 Roots look (red, gold, green
    stripes, vinyl black, sand, palm wood, record-crate icons, three
    backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
    Roots variant and the empty DJ Nick slot; 385 Neo DOS eggs `ONELOVE`,

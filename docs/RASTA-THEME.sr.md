@@ -2,7 +2,7 @@
 
 *Dodato 30. novembra 2026. Samo plan, još nije kodirano. Koraci kodiranja 382 do 388. [lite]: ne treba Neo hardver.*
 
-**Prioritet (vlasnik, 30. novembar 2026): prvo na redu za sledeći ISO build.** U taj ISO ulaze delovi osnovnog sistema: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
+**Prioritet (vlasnik, 2. decembar 2026): MID.** Dolazi posle TOP i HIGH stavki (prvo ispravke ISO-a). Delovi osnovnog sistema ulaze u ISO kad dođu na red: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
 
 Vlasnik, koji i sam snima rege kao **Ras Voja**, tražio je rastafarijansku temu i easter egg-ove, uz muziku koju bi kasnije mogao da koristi u OS-u u dogovoru sa svojim izdavačem, **Root Label / LTDFM Music Global** ([ltdfmmusic.rs](https://www.ltdfmmusic.rs/)). Ova strana opisuje:
 
@@ -98,12 +98,15 @@ Inspirisano: `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry
 | **Tekstovi** pominju kanabis. | Nema tekstova u osnovnom sistemu; dečji nalozi kriju paket. |
 | **Podrazumevani izgled.** Jaka tema kao podrazumevana može da odbije ljude. | Korenje nikad nije podrazumevano. |
 
-## Čeka vlasnika
+## Odluke (vlasnik, 2. decembar 2026)
 
-1. Zatražiti pismenu dozvolu od LTDFM Music Global, i koje pesme i džingl smeju u Root Sounds.
-2. Odlučiti da li `LEGALIZE` uopšte postoji, i ako da, samo u paketu Root Sounds (naš predlog) ili nigde.
-3. Zatražiti od DJ Nick-a dozvolu i fajl za Dijanu by DJ Nick.
-4. Izabrati koje tri pesme idu u prvu listu Root Sounds.
+Vlasnik je odobrio sve tri integracije:
+
+1. **LTDFM muzika u Root Sounds: da.** Pre isporuke paketa, pismena dozvola izdavača se čuva kao `packages/root-sounds/PERMISSION.md` (ko je potpisao, koje pesme, šta je dozvoljeno). Do tada paket nema pesme.
+2. **`LEGALIZE`: da, samo u paketu Root Sounds**, nikad u osnovnom sistemu, skriven na dečjim nalozima.
+3. **Dijana by DJ Nick: da.** Ulazi u mesto `dijana-djnick` kad stignu originalni fajl i pismeno OK od DJ Nick-a.
+
+Još otvoreno: koje pesme i koji džingl idu u prvu listu Root Sounds.
 
 ## Koraci kodiranja i procena
 

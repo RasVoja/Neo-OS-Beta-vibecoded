@@ -2,7 +2,7 @@
 
 *Added 30 November 2026. Plan only, not coded yet. Coding steps 382 to 388. [lite]: needs no Neo hardware.*
 
-**Priority (owner, 30 November 2026): first in line for the next ISO build.** The base-system parts go into that ISO: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
+**Priority (owner, 2 December 2026): MID.** It comes after the TOP and HIGH items (ISO bug fixes first). The base-system parts go into the ISO when their turn comes: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
 
 The owner, who also records reggae as **Ras Voja**, asked for a Rastafarian theme and easter eggs, with music he could later use in the OS by agreement with his label, **Root Label / LTDFM Music Global** ([ltdfmmusic.rs](https://www.ltdfmmusic.rs/)). This page describes:
 
@@ -98,12 +98,15 @@ Inspired by: `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch
 | **Lyrics** mention cannabis. | No lyrics shown in the base system; children's accounts hide the pack. |
 | **Default look.** A strong theme as default could put people off. | Roots is never the default. |
 
-## Waiting for the owner
+## Decisions (owner, 2 December 2026)
 
-1. Ask LTDFM Music Global for written permission, and which songs and jingle may go into Root Sounds.
-2. Decide whether `LEGALIZE` exists at all, and if so only in the Root Sounds pack (our proposal) or not at all.
-3. Ask DJ Nick for permission and the file for the DJ Nick Dijana.
-4. Pick which three songs go into the first Root Sounds list.
+The owner approved all three integrations:
+
+1. **LTDFM music in Root Sounds: yes.** Before the pack ships, the label's written permission is stored as `packages/root-sounds/PERMISSION.md` (who signed, which songs, what is allowed). Until then the pack has no songs.
+2. **`LEGALIZE`: yes, only in the Root Sounds pack**, never in the base system, hidden on children's accounts.
+3. **Dijana by DJ Nick: yes.** She goes into the `dijana-djnick` slot when the original file and DJ Nick's written OK arrive.
+
+Still open: which songs and which jingle go into the first Root Sounds list.
 
 ## Coding steps and estimate
 
