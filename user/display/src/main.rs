@@ -365,6 +365,14 @@ struct Window {
     pic: *mut u32,
     /// The picture must be made again (the program drew something new).
     stale: bool,
+    /// The inside's size when the window was resized by its edges or
+    /// maximized (step 139); None: the program's own size. The program's
+    /// pixels show from the top left, cut or with white around them, and
+    /// it is told the new size (`EVENT_RESIZE`) to draw again if it can.
+    view: Option<(i32, i32)>,
+    /// Where it was and how large before a double click on the title bar
+    /// maximized it; a second double click puts it back.
+    restore: Option<((i32, i32), Option<(i32, i32)>)>,
 }
 
 /// Window pictures made (step 127), and how often windows moved; the
@@ -372,6 +380,16 @@ struct Window {
 /// window never made its picture again.
 static PICTURES: AtomicU64 = AtomicU64::new(0);
 static MOVES: AtomicU64 = AtomicU64::new(0);
+/// Windows resized or maximized (step 139).
+static RESIZES: AtomicU64 = AtomicU64::new(0);
+/// How close to the right or bottom edge a press resizes (step 139).
+const EDGE: i32 = 6;
+/// The smallest inside a window is resized to.
+const MIN_W: i32 = 120;
+const MIN_H: i32 = 40;
+/// Two presses on a title bar this many turns apart (20 ms each) are a
+/// double click.
+const DOUBLE_CLICK_TURNS: u32 = 25;
 
 /// Memory for a `w` x `h` picture, or null.
 fn picture_memory(w: i32, h: i32) -> *mut u32 {
@@ -387,7 +405,10 @@ impl Window {
     fn size(&self) -> (i32, i32) {
         match self.content {
             None => (WIN_W, WIN_H),
-            Some(c) => (c.w + 2, c.h + TITLE_H + 2),
+            Some(c) => {
+                let (w, h) = self.view.unwrap_or((c.w, c.h));
+                (w + 2, h + TITLE_H + 2)
+            }
         }
     }
 
@@ -433,8 +454,16 @@ impl Window {
         // Only rows and columns inside the clip are copied.
         let (cx0, cy0, cx1, cy1) = s.clip();
         let (ox, oy) = (x + 1, y + TITLE_H + 1);
-        for row in (cy0 - oy).max(0)..(cy1 - oy).min(c.h) {
-            for col in (cx0 - ox).max(0)..(cx1 - ox).min(c.w) {
+        let (vw, vh) = self.view.unwrap_or((c.w, c.h));
+        // Larger than the program drew (step 139): white around its pixels.
+        if vw > c.w {
+            s.rect(ox + c.w, oy, vw - c.w, vh, PAGE);
+        }
+        if vh > c.h {
+            s.rect(ox, oy + c.h, c.w.min(vw), vh - c.h, PAGE);
+        }
+        for row in (cy0 - oy).max(0)..(cy1 - oy).min(c.h.min(vh)) {
+            for col in (cx0 - ox).max(0)..(cx1 - ox).min(c.w.min(vw)) {
                 // Inside the shared block, whose size was checked.
                 let px = unsafe { c.pixels.add((row * c.w + col) as usize).read_volatile() };
                 s.put(ox + col, oy + row, px & 0xFF_FFFF);
@@ -1467,6 +1496,14 @@ struct Desk {
     vanish: Option<(Rect, i32)>,
     /// The Welcome window's picture, kept while it is closed.
     welcome_pic: *mut u32,
+    /// The window being resized by an edge or corner (step 139): which,
+    /// the edges (1 right, 2 bottom), the pointer and the size it started at.
+    sizing: Option<(usize, u8, (i32, i32), (i32, i32))>,
+    /// The last press on a title bar: the window's number and the turn of
+    /// the loop, for a double click (step 139).
+    last_title: Option<(u32, u32)>,
+    /// Turns of the main loop (about 20 ms each).
+    turns: u32,
 }
 
 impl Desk {
@@ -1791,8 +1828,24 @@ impl Desk {
                     }
                     return dirty.map(|d| union(d, bar_area_at()));
                 }
+                let (ww, wh) = w.size();
+                let edges = (px >= x + ww - EDGE) as u8 | ((py >= y + wh - EDGE) as u8) << 1;
+                if pressed & 1 != 0 && edges != 0 && py >= y + TITLE_H && w.content.is_some() {
+                    // An edge or the corner: resize (step 139).
+                    let inner = (ww - 2, wh - TITLE_H - 2);
+                    self.sizing = Some((i, edges, (px, py), inner));
+                    return dirty;
+                }
                 if py < y + TITLE_H {
                     if pressed & 1 != 0 {
+                        let double = self
+                            .last_title
+                            .is_some_and(|(seq, t)| seq == w.seq && self.turns.wrapping_sub(t) <= DOUBLE_CLICK_TURNS);
+                        if double && w.content.is_some() {
+                            self.last_title = None;
+                            return Some(union(dirty.unwrap_or(w.area()), self.zoom(i)));
+                        }
+                        self.last_title = Some((w.seq, self.turns));
                         self.grab = Some((i, w.at, (px - x, py - y)));
                     }
                 } else if let Some(Content { events: Some(port), w: cw, h: ch, .. }) = w.content {
@@ -1807,6 +1860,43 @@ impl Desk {
         if buttons & 1 == 0 {
             self.grab = None;
         }
+        if let Some((i, edges, (sx, sy), (iw, ih))) = self.sizing {
+            let Some(w) = self.windows[i].as_mut() else { return dirty };
+            let old = w.area();
+            if buttons & 1 == 0 {
+                // Let go: the last position counts too (a fast hand's move
+                // and release can come in one report), then a new picture.
+                let (mut nw, mut nh) = w.view.unwrap_or((iw, ih));
+                if edges & 1 != 0 {
+                    nw = (iw + px - sx).clamp(MIN_W, desk_w() - w.at.0 - 8);
+                }
+                if edges & 2 != 0 {
+                    nh = (ih + py - sy).clamp(MIN_H, desk_h() - 41 - w.at.1 - TITLE_H - 10);
+                }
+                w.view = Some((nw, nh));
+                self.sizing = None;
+                return Some(union(old, self.sized(i)));
+            }
+            let (mut nw, mut nh) = w.view.unwrap_or((iw, ih));
+            if edges & 1 != 0 {
+                nw = (iw + px - sx).clamp(MIN_W, desk_w() - w.at.0 - 8);
+            }
+            if edges & 2 != 0 {
+                nh = (ih + py - sy).clamp(MIN_H, desk_h() - 41 - w.at.1 - TITLE_H - 10);
+            }
+            if w.view != Some((nw, nh)) {
+                // While it changes size the window is drawn directly; its
+                // picture is made again when the button goes up.
+                if !w.pic.is_null() {
+                    let _ = neo_rt::unmap(w.pic as *const u8);
+                    w.pic = core::ptr::null_mut();
+                }
+                w.view = Some((nw, nh));
+                w.restore = None;
+                return Some(union(old, w.area()));
+            }
+            return dirty;
+        }
         if let Some(d) = dirty {
             // The front window changed: so did the lit button.
             dirty = Some(union(d, bar_area_at()));
@@ -1818,6 +1908,46 @@ impl Desk {
             self.grab = Some((i, to, (gx, gy)));
         }
         dirty
+    }
+
+    /// A double click on the title bar (step 139): window `i` fills the
+    /// desk above the Bar, or goes back to where and how large it was.
+    fn zoom(&mut self, i: usize) -> Rect {
+        let Some(w) = self.windows[i].as_mut() else { return bar_area_at() };
+        let old = w.area();
+        match w.restore.take() {
+            Some((at, view)) => {
+                w.at = at;
+                w.view = view;
+            }
+            None => {
+                w.restore = Some((w.at, w.view));
+                w.at = (0, 0);
+                w.view = Some((desk_w() - 8, desk_h() - 41 - TITLE_H - 10));
+            }
+        }
+        self.grab = None;
+        union(old, self.sized(i))
+    }
+
+    /// Window `i` has its new size: a new picture, and its program is
+    /// told the size of its inside. Returns its area.
+    fn sized(&mut self, i: usize) -> Rect {
+        let Some(w) = self.windows[i].as_mut() else { return bar_area_at() };
+        if !w.pic.is_null() {
+            let _ = neo_rt::unmap(w.pic as *const u8);
+        }
+        let (ww, wh) = w.size();
+        w.pic = picture_memory(ww, wh);
+        w.stale = true;
+        RESIZES.fetch_add(1, Ordering::Relaxed);
+        if let Some(Content { events: Some(port), .. }) = w.content {
+            let _ =
+                neo_rt::try_send(port, neo_rt::EVENT_RESIZE, ((ww - 2) as u64) << 16 | (wh - TITLE_H - 2) as u64, 0);
+        }
+        // Where it was is drawn again by the caller; this is where it is.
+        let area = w.area();
+        union(area, bar_area_at())
     }
 
     /// Sends typed keys to `port`, or to the console with `None`.
@@ -1930,6 +2060,8 @@ impl Desk {
                     content: None,
                     pic: self.welcome_pic,
                     stale: true,
+                    view: None,
+                    restore: None,
                 });
                 slot
             }
@@ -1979,7 +2111,8 @@ impl Desk {
         self.seq += 1;
         let content = Some(Content { pixels: pixels as *const u32, w, h, owner, events, asked: false });
         let pic = picture_memory(ow, oh);
-        let win = Window { at, title, seq: self.seq, hidden: false, content, pic, stale: true };
+        let win =
+            Window { at, title, seq: self.seq, hidden: false, content, pic, stale: true, view: None, restore: None };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
         self.set_focus(events);
@@ -2033,8 +2166,17 @@ fn neo_main() -> i64 {
     let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
     let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, copied: 0 };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
-    let welcome =
-        Window { at: (90, 100), title: [0; 8], seq: 0, hidden: false, content: None, pic: welcome_pic, stale: true };
+    let welcome = Window {
+        at: (90, 100),
+        title: [0; 8],
+        seq: 0,
+        hidden: false,
+        content: None,
+        pic: welcome_pic,
+        stale: true,
+        view: None,
+        restore: None,
+    };
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
         grab: None,
@@ -2048,6 +2190,9 @@ fn neo_main() -> i64 {
         slide: None,
         vanish: None,
         welcome_pic,
+        sizing: None,
+        last_title: None,
+        turns: 0,
     };
     let mut dog = Dijana::new();
     let mut calc = Calc::new();
@@ -2265,6 +2410,7 @@ fn neo_main() -> i64 {
         if let Some(r) = desk.tick_vanish() {
             add(r);
         }
+        desk.turns = desk.turns.wrapping_add(1);
         if let Some(r) = desk.tick_slide() {
             add(r);
         }

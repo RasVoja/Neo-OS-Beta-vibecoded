@@ -1901,7 +1901,27 @@ where the boot stopped, so:
    (2015), Theseus OS (2020), NixOS (2003/2006), Qubes OS (2012),
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
-31. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+31. Widget mode, the music widget, media keys and Sonic Weapon (planned
+   29 November 2026), steps 325 to 332, no new programs: 325 widget mode
+   in the desk and Neo Kit (minimise to a widget, small and large face,
+   manifest and tool types); 326 widget faces for the first programs and
+   generic faces for Linux box programs (MPRIS, tray); 327 Gramophone's
+   music widget; 328 its looks per theme, skins *Pocket*, *Deck*,
+   *Classic*, the one-line player by the clock; 329 multimedia keys (HID
+   Consumer Page, Bluetooth AVRCP, routing to the last player, Neo DOS
+   `PLAY`, `NEXT`, `VOLUME`); 330 software media keys widget, Neo key
+   shortcuts, offline voice commands; 331 Sonic Weapon core (HDA, AC'97,
+   USB Audio, HDMI → ALSA → PipeWire, Neo audio API, best mode found by
+   itself, Everyday and Studio profiles); 332 pro cards, Sound Blaster
+   16 and old chips, Bluetooth audio, Settings › Sound, `AUDIO:`.
+   Inspired by: BeOS Replicants (1998), Android widgets (2009), Amiga
+   Workbench tool types (1985), Winamp (1997), AmigaAMP (1997), Marshall
+   London phone (2016), Apple Pro Keyboard (2000), Amiga AHI (1996), ALSA
+   (1998), PipeWire (2017). About 16 person-months. See
+   [WIDGETS.md](WIDGETS.md) and [MUSIC.md](MUSIC.md), M8.
+   **ISO milestone (30 November 2026):** steps 325 to 332 are the next
+   test ISO, right after the QL fix ISO.
+34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
    388, optional and never the default; **priority MID** (owner, 2 December
    2026: steps 382 to 386 go into the ISO after TOP and HIGH items, the
    Root Sounds pack stays out of the ISO): 382 Roots look (red, gold, green
@@ -2332,3 +2352,30 @@ The owner's priorities after the fifth report ("equality of the scripts").
 - `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
 - AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
 - Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.
+## Step 139: resize by the edges, double click to maximize
+
+The owner asked (29 November 2026) that windows change size by their
+edges and corners, and that a double click on the title bar maximize.
+
+- A press on a program window's right edge, bottom edge or lower right
+  corner (6 pixels) and a drag change its size, down to 120 x 40 inside
+  and up to the desk above the Bar. While it changes, the window is drawn
+  directly; when the button goes up it gets a new picture (step 127) of
+  its new size.
+- A double click on the title bar (two presses within half a second)
+  makes the window fill the desk above the Bar; a second double click
+  puts it back where it was, as large as it was.
+- The program keeps drawing at its own size for now: its pixels show from
+  the top left, cut when the window is smaller and with white around them
+  when it is larger. It is told the new inside (`EVENT_RESIZE`, tag 19,
+  width << 16 | height), so a program that can draw at any size can do it
+  (Neo Kit's windows will).
+- The Welcome window keeps its size.
+- Inspired by: the size gadget (Amiga, 1985), the zoom box (Macintosh,
+  1987), the double click on the title bar (Windows 95, 1995).
+- Test: the kernel's window test (`click_test`) drags hello-window's
+  corner larger, maximizes and restores it with double clicks and drags
+  it back to its own size.
+- Finished 2 December 2026: the size counts the pointer's last place when the
+  button goes up (a quick move and release can come in one report), the
+  display's control port holds 256 reports so no press or release is lost.

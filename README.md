@@ -47,11 +47,26 @@ Lite is the part that is built and tested now. It takes in everything from the e
 
 Programs that already exist for Linux (games, Kdenlive, GIMP, gThumb, qBittorrent, Hydrogen and more) run in the **Linux box** through Flatpak, under Neo names and with Neo's privacy rules, until native versions exist. See [docs/FEATURES.md](docs/FEATURES.md), [docs/GAMES.md](docs/GAMES.md), [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) and [docs/MUSIC.md](docs/MUSIC.md).
 
+### System requirements: Minimum, Optimal, Maximum (estimate)
+
+*Flies on every class.* The full table, the three generations of classes, ARM, sound and automatic level detection are in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
+
+| | **Minimum** | **Optimal** | **Maximum** |
+| --- | --- | --- | --- |
+| Processor | Athlon 64 X2 or Core 2 (2005–2006), 64-bit only | AMD Zen 2 or Intel Core 10th gen | Threadripper class or high-end Intel Core 10th gen (reference: Threadripper PRO 3945WX) |
+| Memory | 4 GB | 16 GB | 64 GB (reference), 128 GB+ for heavy video |
+| Fastest storage of the class | SATA II SSD, Ultra320 SCSI; IDE/PATA works | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10th gen) | NVMe PCIe 4.0, several drives |
+| Graphics | OpenGL 2.1 | Vulkan, or at least OpenGL 3.3 | Newest Vulkan the driver offers (reference: Intel Arc B580) |
+| Sound | Sound Blaster 16 level | AWE32 level (wavetable, SoundFont) | AWE64 / EAX / 5.1 level, ASIO-class low latency |
+| ARM (untested) | Raspberry Pi 3/4 | Raspberry Pi 5 | Strongest ARM with open drivers |
+
+The Sound Blaster names are a measure of what you hear, through the Sonic Weapon sound layer on any modern chip; old ISA cards are only emulated in the Arcade. NBPOS finds its level at every start and tunes itself (Settings › This computer › Level, or `LEVEL` in Neo DOS, to override).
+
 ### What to expect on today's hardware (estimate)
 
 Targets for the planned Lite 1.0 desktop, not measurements yet; the full table and notes are in [docs/FEATURES.md](docs/FEATURES.md#4-performance-on-todays-hardware-estimate).
 
-| | **Raspberry Pi 5**, 8 GB (minimum) | **Intel Core 10th gen** (e.g. i5-10400), 16 GB | **AMD Zen 2** (e.g. Ryzen 5 3600 with a graphics card), 16 GB (reference) |
+| | **Raspberry Pi 5**, 8 GB (optimal ARM) | **Intel Core 10th gen** (e.g. i5-10400), 16 GB | **AMD Zen 2** (e.g. Ryzen 5 3600 with a graphics card), 16 GB (reference) |
 | --- | --- | --- | --- |
 | Start to desk | about 10–15 s from an SSD | about 5–8 s | about 5–8 s |
 | Smooth desk at 60 Hz | 1080p, all effects | 1440p, all effects | 4K, all effects |
@@ -90,6 +105,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Just open the toolbox and work.*
 - *The best files are yours to view, use and make.*
 - *Jack of all trades.* (one system for mail, school, video, music, games and retro)
+- *Flies on every class.* (from an Athlon 64 X2 to a Threadripper, [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md))
 
 - *An OS by people, for people.* (with the platinum ball)
 - *We are not from outer space, but our system is.* (a Plan 9 nod)
@@ -184,7 +200,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album (gThumb); FilmCraft for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
-| [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange |
+| [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |
+| [docs/WIDGETS.md](docs/WIDGETS.md) | Widget mode for every program, the music widget, media keys and voice commands |
 | [docs/APP-NAMES.md](docs/APP-NAMES.md) | Simple app names and what each program is based on |
 | [docs/KIDS.md](docs/KIDS.md) | Neo Boing Platinum OS Lite for children |
 | [docs/RAD.md](docs/RAD.md) | RAD: in the base version |

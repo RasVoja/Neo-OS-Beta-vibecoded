@@ -27,6 +27,14 @@ On the Amiga, a graphics card from any maker worked with every program because o
 
 Older cards are served by the same layer, through a **compatibility path**: OpenGL 2.1 (and 1.2 for the simplest programs) on Mesa's older drivers, for Intel GMA (X3100 class and later), ATI Radeon X1000 and NVIDIA GeForce 6 and 7, and software drawing (llvmpipe) as the last fallback. On such cards the desk runs with the effects off at 1024 x 768 or 1920 x 1080, 24 bits, and Vulkan programs are not offered. The processor side is in [INSTALLER.md](INSTALLER.md), section *Neo for Retro PC*.
 
+## Graphics by level (Minimum, Optimal, Maximum)
+
+- **Minimum:** OpenGL 2.1 (the compatibility path above), effects off; with no driver, the boot framebuffer.
+- **Optimal:** Vulkan 1.1 or newer, or at least OpenGL 3.3; all desk effects at 1920×1080, 60 Hz.
+- **Maximum:** the newest Vulkan the driver offers (Vulkan 1.4 today, *to be checked* per card); reference card Intel Arc B580, 12 GB.
+
+The level is found at every start and the desk tunes itself to it; details and the override are in [REQUIREMENTS.md](REQUIREMENTS.md).
+
 ## Demo and video
 
 Planned: `docs/html/en/demo/neo-rtg.html` (SR: `neo-rtg.html`) showing the capability record of three cards and how the Screen settings change with each profile; a 0:40 video recorded from it, marked "plan, not yet coded". Rendered at the next milestone, not now.
