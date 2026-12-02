@@ -168,6 +168,20 @@ Vulkan or OpenGL, never as a driver for a Voodoo card. The processor
 side and the full minimum / recommended / target table are in <a
 href="INSTALLER.html">INSTALLER.md</a>, section <em>The oldest x86-64
 PC</em>.</p>
+<h2 id="graphics-by-level-minimum-optimal-maximum">Graphics by level
+(Minimum, Optimal, Maximum)</h2>
+<ul>
+<li><strong>Minimum:</strong> OpenGL 2.1 (the compatibility path above),
+effects off; with no driver, the boot framebuffer.</li>
+<li><strong>Optimal:</strong> Vulkan 1.1 or newer, or at least OpenGL
+3.3; all desk effects at 1920×1080, 60 Hz.</li>
+<li><strong>Maximum:</strong> the newest Vulkan the driver offers
+(Vulkan 1.4 today, <em>to be checked</em> per card); reference card
+Intel Arc B580, 12 GB.</li>
+</ul>
+<p>The level is found at every start and the desk tunes itself to it;
+details and the override are in <a
+href="REQUIREMENTS.html">REQUIREMENTS.md</a>.</p>
 <h2 id="demo-and-video">Demo and video</h2>
 <p>Planned: <code>docs/html/en/demo/neo-rtg.html</code> (SR:
 <code>neo-rtg.html</code>) showing the capability record of three cards

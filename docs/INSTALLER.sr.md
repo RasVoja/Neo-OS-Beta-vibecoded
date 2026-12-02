@@ -80,11 +80,12 @@ Oko **4 čovek-meseca**: prozor Obnove i tok izvornih izdanja 2, diferencijalna 
 
 Neo Revive već pokreće NBPOS sa štapića na starim 64-bitnim računarima (otprilike od 2012). **Neo for Retro PC** ide dalje unazad, uz poštenu granicu tamo gde mora da stane. Sve je **[lite]**.
 
-**Minimum:** **x86_64** procesor (SSE2 je deo svakog x86_64 čipa) ili **ARMv8-A** (AArch64) ploča; grafika sa **OpenGL 2.1**, ili bez nje (softversko crtanje); 2 GB memorije za Sto, 4 GB za Linux kutiju.
+**Minimum (apsolutni, odlučeno 29. novembra 2026):** **AMD Athlon 64 X2 ili Intel Core 2** (2005–2006, dva jezgra), ili **ARMv8-A** (AArch64) ploča od Pi 3 naviše; grafika sa **OpenGL 2.1**, ili bez nje (softversko crtanje); 4 GB memorije (sa 2 GB se samo pokreće Sto sa štapića). Cela tabela Minimum / Optimalno / Maksimum, tri generacije klasa i najbrže skladište svake generacije su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md).
 
 | Profil | Procesori | Šta NBPOS radi |
 |---|---|---|
-| **Rani x86_64** | AMD Athlon 64 i Opteron (od 2003), Intel Pentium 4 i Pentium D sa EM64T (od 2004) | Osnovni build (x86-64 nivo 1), efekti isključeni, Sto na 1024 x 768 ili 1920 x 1080, programi Linux kutije jedan ili dva odjednom |
+| **Rani x86_64 (možda se pokrene, nije podržano)** | Jednojezgarni AMD Athlon 64 i Opteron (od 2003), Intel Pentium 4 i Pentium D sa EM64T (od 2004) | Osnovni build (x86-64 nivo 1) možda krene, efekti isključeni; ispod minimuma, ne testira se, greške nađene samo tu ne popravljaju se prve |
+| **Minimum: dvojezgarni x86_64** | AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006) | Osnovni build, efekti isključeni, Sto na 1024 x 768 ili 1920 x 1080, programi Linux kutije jedan ili dva odjednom |
 | **Klasa Core 2** | Intel Core 2 (od 2006, SSE4.1 od 2007), AMD Phenom | Build podešen za SSSE3 i SSE4.1 gde ih čip ima, laki efekti |
 | **Stariji ARM** | Raspberry Pi 3 i 4 (Cortex-A53, A72), ploče sa Allwinner H5 i H6, ploče sa Rockchip RK3399 | AArch64 build sa device tree-jem ploče, efekti isključeni na Pi 3. **Netestirano:** ARM build ima poznat, nepopravljen kernel panic i još nema ARM testera ([REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md)) |
 

@@ -29,6 +29,14 @@ Starije kartice služi isti sloj, kroz **put kompatibilnosti**: OpenGL 2.1 (i 1.
 
 **Najstarije kartice, otvoreno** (odgovor od 29. novembra 2026): NBPOS **nema posebnu podršku za 3dfx Voodoo kartice** (1996 do 2000), **AGP** ni običnu **PCI** grafiku, i nije planirana. Ono što svaka kartica dobija je **okvir iz pokretanja**: na BIOS računaru GRUB postavlja VESA (VBE) režim iz BIOS-a same kartice, na UEFI računaru uzima GOP režim. ISO traži 1920 x 1080; gde kartica ili monitor to ne nude, rezerve su **1024 x 768** i **800 x 600** (kako GRUB bira najbliži VBE režim na pravim starim karticama je za proveru). Na okviru Sto crta procesor, bez efekata. Pravi profil Neo RTG-a, sa ubrzanjem, uključuje se **samo tamo gde postoji drajver**: Mesa drajver u Linux domenu drajvera (OpenGL 2.1 na GeForce 6 i 7, Radeon X1000, GMA X3100 i novijim; Vulkan na novijim karticama) ili laki sopstveni drajver ekrana (G3). AGP GeForce 6 ili 7 ili Radeon X1000 u ranoj Athlon 64 ili Pentium 4 ploči služi se kao i njena PCI Express sestra, kroz isti Mesa drajver (za testiranje kad tester ima takvu). 3dfx-ov Glide živi samo kao retro režim u Arkadi, kroz Glide omotač na Vulkanu ili OpenGL-u, nikad kao drajver za Voodoo karticu. Procesorska strana i cela tabela minimum / preporučeno / cilj su u [INSTALLER.sr.md](INSTALLER.sr.md), odeljak *Najstariji x86-64 računar*.
 
+## Grafika po nivou (Minimum, Optimalno, Maksimum)
+
+- **Minimum:** OpenGL 2.1 (put kompatibilnosti iznad), efekti isključeni; bez drajvera, framebuffer pri paljenju.
+- **Optimalno:** Vulkan 1.1 ili noviji, ili bar OpenGL 3.3; svi efekti stola na 1920×1080, 60 Hz.
+- **Maksimum:** najnoviji Vulkan koji drajver nudi (danas Vulkan 1.4, *treba proveriti* za svaku karticu); referentna kartica Intel Arc B580, 12 GB.
+
+Nivo se pronalazi pri svakom paljenju i sto se sam podešava prema njemu; detalji i ručni izbor su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md).
+
 ## Demo i video
 
 Planirano: `docs/html/sr/demo/neo-rtg.html` (EN: `neo-rtg.html`) koji pokazuje zapis mogućnosti tri kartice i kako se podešavanja ekrana menjaju sa svakim profilom; video od 0:40 snimljen iz njega, označen „plan, još nije kodirano“. Renderuje se na sledećoj prekretnici, ne sada.

@@ -80,11 +80,12 @@ About **4 person-months**: Renewal window and the upstream feed 2, differential 
 
 Neo Revive already starts NBPOS from a stick on old 64-bit PCs (about 2012 on). **Neo for Retro PC** goes further back, with an honest line where it has to stop. Everything is **[lite]**.
 
-**Minimum:** an **x86_64** processor (SSE2 is part of every x86_64 chip), or an **ARMv8-A** (AArch64) board; graphics with **OpenGL 2.1**, or none (software drawing); 2 GB of memory for the desk, 4 GB for the Linux box.
+**Minimum (absolute, decided 29 November 2026):** an **AMD Athlon 64 X2 or Intel Core 2** (2005–2006, two cores), or an **ARMv8-A** (AArch64) board from the Pi 3 on; graphics with **OpenGL 2.1**, or none (software drawing); 4 GB of memory (2 GB only starts the desk from the stick). The full Minimum / Optimal / Maximum table, the three generations of classes and the fastest storage of each generation are in [REQUIREMENTS.md](REQUIREMENTS.md).
 
 | Profile | Processors | What NBPOS does |
 |---|---|---|
-| **Early x86_64** | AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and Pentium D with EM64T (2004 on) | The baseline build (x86-64 level 1), effects off, the desk at 1024 x 768 or 1920 x 1080, Linux box programs one or two at a time |
+| **Early x86_64 (may start, not supported)** | Single-core AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and Pentium D with EM64T (2004 on) | The baseline build (x86-64 level 1) may start, effects off; below the minimum, not tested, bugs found only there are not fixed first |
+| **Minimum: dual-core x86_64** | AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006) | The baseline build, effects off, the desk at 1024 x 768 or 1920 x 1080, Linux box programs one or two at a time |
 | **Core 2 class** | Intel Core 2 (2006 on, SSE4.1 from 2007), AMD Phenom | A build tuned for SSSE3 and SSE4.1 where the chip has them, effects light |
 | **Older ARM** | Raspberry Pi 3 and 4 (Cortex-A53, A72), Allwinner H5 and H6 boards, Rockchip RK3399 boards | The AArch64 build with the board's device tree, effects off on the Pi 3. **Untested:** the ARM build has a known, unfixed kernel panic and no ARM tester yet ([REAL-PC-TEST.md](REAL-PC-TEST.md)) |
 

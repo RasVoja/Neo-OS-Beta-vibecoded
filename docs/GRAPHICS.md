@@ -29,6 +29,14 @@ Older cards are served by the same layer, through a **compatibility path**: Open
 
 **The oldest cards, plainly** (answer of 29 November 2026): NBPOS has **no special support for 3dfx Voodoo cards** (1996 to 2000), **AGP** or plain **PCI** graphics, and none is planned. What every card gets is the **boot framebuffer**: on a BIOS PC GRUB sets a VESA (VBE) mode from the card's own BIOS, on a UEFI PC it takes the GOP mode. The ISO asks for 1920 x 1080; where the card or monitor does not offer it, the fallbacks are **1024 x 768** and **800 x 600** (how GRUB picks the nearest VBE mode on real old cards is to be checked). On the framebuffer the desk is drawn by the processor, with the effects off. Neo RTG's own profile, with acceleration, is switched on **only where a driver exists**: a Mesa driver in the Linux driver domain (OpenGL 2.1 on GeForce 6 and 7, Radeon X1000, GMA X3100 and later; Vulkan on newer cards) or the light native display driver (G3). An AGP GeForce 6 or 7 or Radeon X1000 in an early Athlon 64 or Pentium 4 board is served like its PCI Express sister, through the same Mesa driver (to be tested when a tester has one). 3dfx's Glide lives on only as a retro mode in Arcade, through a Glide wrapper on Vulkan or OpenGL, never as a driver for a Voodoo card. The processor side and the full minimum / recommended / target table are in [INSTALLER.md](INSTALLER.md), section *The oldest x86-64 PC*.
 
+## Graphics by level (Minimum, Optimal, Maximum)
+
+- **Minimum:** OpenGL 2.1 (the compatibility path above), effects off; with no driver, the boot framebuffer.
+- **Optimal:** Vulkan 1.1 or newer, or at least OpenGL 3.3; all desk effects at 1920×1080, 60 Hz.
+- **Maximum:** the newest Vulkan the driver offers (Vulkan 1.4 today, *to be checked* per card); reference card Intel Arc B580, 12 GB.
+
+The level is found at every start and the desk tunes itself to it; details and the override are in [REQUIREMENTS.md](REQUIREMENTS.md).
+
 ## Demo and video
 
 Planned: `docs/html/en/demo/neo-rtg.html` (SR: `neo-rtg.html`) showing the capability record of three cards and how the Screen settings change with each profile; a 0:40 video recorded from it, marked "plan, not yet coded". Rendered at the next milestone, not now.
