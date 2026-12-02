@@ -282,6 +282,21 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Emulators kept fresh [lite]:** upstream MAME and the other emulators are built with the Neo patches, tested, signed and offered through Renewal; ROM sets checked after an update, the previous version kept for rollback. Inspired by: Grunch (MorphOS, around 2012).
 - Coding steps 292 to 297, about 8 person-months. No new programs.
 
+**Atari: power for the people** (added 29 November 2026; details in [ATARI.md](ATARI.md))
+- **The looks are already planned:** GEM Look, MiNT Look and Press Desk (above, steps 322 to 324).
+- **GEM conveniences [lite]:** a live iconified window, *Run with parameters* for every command line program (the TTP way), a function key per program, a file mask per Cabinet Pro window. Inspired by: `.TTP` programs (TOS, 1985), *Install application* (TOS desktop), MultiTOS iconify (1993).
+- **Open drag and drop and program talk [lite]:** a public protocol in which receiver and sender agree on the best data type, plus desk messages such as *open this* and *this file changed*. Inspired by: GEM drag and drop protocol (Atari, 1993), AV protocol (Gemini desktop, early 1990s; to be checked).
+- **Arcade Atari box [lite]:** Hatari with the free EmuTOS by default (no copyrighted ROM needed), ST/STE/TT/Falcon, FreeMiNT + XaAES on ARAnyM, Atari consoles through RetroArch and MAME. Inspired by: Hatari (2001 to today), EmuTOS (2001 to today).
+- **Page mode in Quill and the Print room [lite]:** frames, linked text, master pages, masks, a separations preview, PDF/X-4 and rasterising for cheap printers. Quill grows, no new program. Inspired by: Calamus (DMC, Atari ST, 1987; invers Software, 1997 to 2017).
+- **MIDI from the first minute [lite]:** plug in a USB MIDI keyboard and it plays, with a General MIDI fallback synth and MIDI clock between programs. Inspired by: the built-in MIDI ports of the Atari ST (1985), Cubase (Steinberg, ST, 1989), Notator (C-Lab, ST, 1988).
+- Coding steps 345 to 350, about 17 person-months. No new programs.
+
+**Other Amiga roads: p.OS, Amithlon, Amiga Anywhere** (added 29 November 2026; details in [MORPHOS.md](MORPHOS.md))
+- **Tidy-up after a program [lite]:** when a program ends or crashes, NBPOS also takes back its Bar icons, tiles, ports, assigns and timers, and Caretaker says what was cleaned. Inspired by: p.OS resource tracking (proDAD, Amiga, 1996; to be checked).
+- **A classic session from the boot menu [lite]:** pick a saved Arcade box (an Amiga 1200, an Atari Falcon) in the boot menu and NBPOS starts straight into it in full screen, like a machine of its own. Inspired by: Amithlon (Harald Frank and Bernie Meyer, x86 PC, 2001).
+- **Neo Anywhere programs [lite]:** small programs as WebAssembly, one file for x86_64 and ARM, translated once into native code on install, each in its own sandbox. Inspired by: Tao Group VP and intent (1998), Amiga Anywhere (Amiga Inc., 2001; to be checked).
+- Coding steps 351 to 354, about 12 person-months.
+
 **Graphics, older PCs and file systems** (added 29 November 2026; details in [GRAPHICS.md](GRAPHICS.md), [FILESYSTEM.md](FILESYSTEM.md), [INSTALLER.md](INSTALLER.md))
 - **Neo RTG [lite]:** one graphics layer over every card: a capability record per card and monitor (Vulkan features, EDID, GOP modes), one API (Vulkan 1.4, OpenGL through Zink, Direct3D through DXVK in the Linux box), a light native display driver starting with the Intel Xe display of the Arc B580. Fallback resolutions 800 x 600, 1024 x 768 and 1920 x 1080; native resolution at the highest shared refresh (Productivity); the Efficient, Pro and HDR profiles grey out what the card or monitor cannot do, with the reason; colour depth 8/16/24/30 bits like Amiga bitplanes. *Scales to GPU abilities, gives always best brighter sharpest display.* Inspired by: CyberGraphX (AmigaOS, 1995), Picasso96 (AmigaOS, 1996), the ECS Productivity mode (Amiga, 1990) and the AGA chipset with DblPAL (Amiga, 1992), BeOS graphics add-ons (BeOS, 1995 on).
 - **Neo for Retro PC [lite]:** processor profiles for early x86_64 (Athlon 64, Opteron, Pentium 4 with EM64T), Core 2 and older ARM boards (Raspberry Pi 3 and 4, Allwinner H5 and H6, Rockchip RK3399, untested); minimum x86_64 or ARMv8-A, graphics OpenGL 2.1 or software drawing; an OpenGL 2.1 path for Intel GMA, Radeon X1000 and GeForce 6/7. Cyrix 6x86MX/MII, Pentium III and 32-bit Pentium 4 cannot run the 64-bit kernel; a *Neo Retro i686* edition is only an idea. Inspired by: Amithlon (AmigaOS on x86 PCs, 2002).
@@ -328,7 +343,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - Coding steps 355 to 360, about 11.5 person-months. New modes, no new programs.
 
 **Inspiration lists**
-- AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
+- AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 
