@@ -55,7 +55,7 @@ Inspired by: the turntable in the Winamp skin culture (Windows, 1997 on), the iP
 - **Dijana Roots** is our own variant of Dijana the basset: round sunglasses, a knitted red, gold and green cap, and a small pair of headphones around her neck. The basset with sunglasses is the character of Ras Voja and Dijana from the owner's own records, so it fits; it is redrawn by us in the same style as [MASCOT.md](MASCOT.md).
 - She nods to the beat when Gramophone plays (not with *Reduced motion*).
 - **No celebrity names.** The variant is not named after any real artist.
-- **Dijana by DJ Nick (placeholder):** the owner has a more detailed Dijana drawn by **DJ Nick**. It is **not included**. It can replace or join Dijana Roots only with DJ Nick's written permission and the original file (SVG or large PNG). Slot in the theme: `mascot.alt = "dijana-djnick"` stays empty until then.
+- **Running Snake by DJ Nick (guest resident):** DJ Nick's permission is for his **snake** character (the Running Snake from "Ide zmija", already the second resident candidate in [RESIDENTS.md](RESIDENTS.md)), not for Dijana. In the Roots look the snake can dance beside the turntable while Gramophone plays. It is **not included** until the original file (SVG or large PNG) and DJ Nick's written OK arrive. Slot in the theme: `resident.guest = "running-snake-djnick"` stays empty until then. Dijana Roots is drawn by us.
 
 ## R4: Easter eggs (steps 385 and 386)
 
@@ -104,7 +104,7 @@ The owner approved all three integrations:
 
 1. **LTDFM music in Root Sounds: yes.** Before the pack ships, the label's written permission is stored as `packages/root-sounds/PERMISSION.md` (who signed, which songs, what is allowed). Until then the pack has no songs.
 2. **`LEGALIZE`: yes, only in the Root Sounds pack**, never in the base system, hidden on children's accounts.
-3. **Dijana by DJ Nick: yes.** She goes into the `dijana-djnick` slot when the original file and DJ Nick's written OK arrive.
+3. **Running Snake by DJ Nick: yes** (corrected 2 December 2026: the permission is for the snake, not for Dijana). It goes into the `running-snake-djnick` slot when the original file and DJ Nick's written OK arrive.
 
 Still open: which songs and which jingle go into the first Root Sounds list.
 
@@ -114,7 +114,7 @@ Still open: which songs and which jingle go into the first Root Sounds list.
 | --- | --- |
 | 382 | Roots look: theme file with the six colours and contrast check, stripe decorations, icon set, three backdrops, sounds |
 | 383 | Turntable skin for Gramophone and its widget (spin, tonearm, label text, Reduced motion) |
-| 384 | Dijana Roots variant (SVG and pixel), nodding animation, the empty DJ Nick slot |
+| 384 | Dijana Roots variant (SVG and pixel), nodding animation, the empty slot for DJ Nick's Running Snake |
 | 385 | Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` with tests in the boot script |
 | 386 | "Dub waves" screen saver and the Roots start sound |
 | 387 | Root Sounds pack format: separate package, licence screen, credits in About and Sound, on and off switch, `LEGALIZE` hook (empty until decided) |

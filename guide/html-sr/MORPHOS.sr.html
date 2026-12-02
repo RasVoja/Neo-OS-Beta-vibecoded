@@ -211,7 +211,147 @@ rezervna kopija i vraćanje uz potvrdu sa imenom diska</td>
 putanje 0,5, meniji na dugmićima 1, Isečci 1, emulacija u prozoru 1,
 čarobnjak za Amigu 2,5, disk kao fajl 1,5. Svaki korak sa testom
 pokretanja ili testom snimka ekrana.</p>
-<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+<h2
+id="drugi-amiga-putevi-pos-amithlon-i-amiga-anywhere-dodato-29-novembra-2026">Drugi
+Amiga putevi: p.OS, Amithlon i Amiga Anywhere (dodato 29. novembra
+2026)</h2>
+<p>MorphOS je bio jedan od nekoliko pokušaja oko 2000. da se Amiga
+ponese dalje. Tri druga nisu uspela kao proizvodi, ali su ostavila dobre
+ideje. NBPOS od svakog uzima po jednu konkretnu stvar. Sve tri su
+<strong>[lite]</strong>.</p>
+<h3 id="pos-prodad-1996-do-1998">p.OS (proDAD, 1996 do 1998)</h3>
+<p><strong>Istorija.</strong> p.OS je bio nov operativni sistem za Amigu
+nemačke firme proDAD, prikazan 1996. i 1997. Prvo je radio na 68k
+Amigama i pisan je da bude prenosiv (planirani su PowerPC i drugi
+procesori; ovo i tačne datume treba proveriti). Imao je nov API zasnovan
+na objektima, sopstvenu radnu površinu i sloj saglasnosti za AmigaOS
+programe. Razvoj je stao kada je Gateway kupio Amigu i izabrao drugi put
+(detalj treba proveriti). PowerPC Amige tog vremena koristile su PowerUP
+(phase5, 1997) i WarpOS (Haage &amp; Partner, 1998) uz AmigaOS, ne
+p.OS.</p>
+<p><strong>Šta je radilo dobro.</strong> Dok je AmigaOS verovao svakom
+programu da vrati ono što je uzeo, p.OS je <strong>pratio
+resurse</strong>: memorija, otvoreni fajlovi, zaključavanja, prozori i
+portovi pripadali su zadatku i oslobađali se kad se zadatak završi ili
+sruši. API je bio zasnovan na objektima i verzionisan, a saglasnost sa
+starim programima planirana od prvog dana, a ne dodata kasnije.</p>
+<p><strong>Šta NBPOS uzima.</strong> <strong>P1, Pospremanje posle
+programa:</strong> Tvrđava već oslobađa memoriju i fajlove kad se
+program završi; NBPOS ide dalje i vraća i ono što živi na površini i u
+servisima: ikone na Traci, pločice, unose u Isečcima, Exec-N portove za
+poruke, <code>ASSIGN</code>-ove koje je program napravio, privremene
+<code>ENV:</code> vrednosti, tajmere i pravila Plumber-a. Domar prikaže
+red „Pospremljeno posle Pera: 3 porta, 1 ikona na Traci, 12 MB", a Neo
+DOS <code>PROCS</code> pokazuje šta svaki program drži. Inspirisano:
+praćenje resursa u p.OS-u (proDAD, Amiga, 1996; detalj treba proveriti).
+Viđeno i u: čišćenje procesa u Unix-u (1970-te), BeOS aplikacioni server
+(1995).</p>
+<h3
+id="amithlon-harald-frank-i-bernd-bernie-meyer-2001-do-2002">Amithlon
+(Harald Frank i Bernd „Bernie" Meyer, 2001 do 2002)</h3>
+<p><strong>Istorija.</strong> Amithlon je pokretao AmigaOS 3.9 na
+običnom x86 PC-u, bez drugog sistema koji se prvo učitava. Najavljen je
+kao „AmigaOS x86" na AmiWest-u u julu 2001. (Harald Frank iz VMC-a i
+Bernie Meyer, autor UAE JIT-a) i prodavan uz AmigaOS 3.9 firme Haage
+&amp; Partner (detalje prodaje treba proveriti). Ispod je bilo malo,
+izmenjeno Linux jezgro pokrenuto sa CD-a, samo kao sloj za hardver, sa
+brzim 68k JIT-om koji je pokretao AmigaOS, i Linux drajverima vidljivim
+AmigaOS-u za diskove, mrežu i zvuk (detalje dizajna treba proveriti u
+Amithlon FAQ-u). Prodaja je prestala 2002. zbog sporova oko licenci (to
+prenose korisnici, pročitani izvori to ne potvrđuju). Kasniji projekat
+otvorenog jezgra nastavio ga je neko vreme (2006).</p>
+<p><strong>Šta je radilo dobro.</strong> Na jeftinom Pentiumu AmigaOS je
+delovao brže nego na bilo kojoj pravoj Amigi. CD za pokretanje, bez
+instalacije, drajveri samog PC-a, a Amiga programi radili su kao da su
+izvorni.</p>
+<p><strong>Šta NBPOS uzima.</strong> Prvo potvrda: NBPOS već koristi
+Linux samo kao domen drajvera ispod Tvrđave, ista opklada kao Amithlon.
+<strong>P2, klasična sesija iz menija za pokretanje:</strong> u meniju
+za pokretanje NBPOS-a (drži Esc) korisnik može da izabere sačuvanu
+Arkadnu kutiju, na primer <em>Amiga 1200 sa Workbench 3.2</em> ili
+<em>Atari Falcon sa FreeMiNT-om</em> (<a
+href="ATARI.sr.html">ATARI.sr.md</a>, T8). NBPOS se pokrene sa najmanjim
+skupom servisa i ide pravo u taj emulator preko celog ekrana, sa
+uključenim JIT-om, mrežom preko bsdsocket mosta, deljenim folderom kao
+<code>DH1:</code> i zvukom; deluje kao zaseban računar. Izlazak iz
+sesije vraća u meni za pokretanje. Korisno i za retro PC klubove i
+štandove na sajmovima. Inspirisano: Amithlon (Harald Frank i Bernie
+Meyer, x86 PC, 2001). Viđeno i u: AmiKit i Icaros Desktop (AROS na x86,
+2000-te i 2010-te), Batocera (2010-te).</p>
+<h3 id="amiga-anywhere-i-tao-intent-tao-group-1998-do-oko-2005">Amiga
+Anywhere i Tao intent (Tao Group, 1998 do oko 2005)</h3>
+<p><strong>Istorija.</strong> Tao Group (UK, osnovan 1992; ideje
+programera igara Chrisa Hinsleyja, suosnivač Francis Charig) napravio je
+<strong>VP</strong>, virtuelni procesor: programi su pisani za VP (VP2
+od 1998, koji izražava C, C++ i Javu), čuvani kao VP kod i prevođeni u
+kod pravog procesora pri učitavanju. Elate je bio ugrađeni sistem oko
+njega, kasnije nazvan <strong>intent</strong>, oko 500 KB za grafički
+interfejs, multimediju, fontove i Javu. Amiga Inc. ga je licencirao kao
+<strong>Amiga Digital Environment (AmigaDE)</strong> 2000; male igre i
+programi prodavani su kao <strong>Amiga Anywhere</strong> za Windows,
+Linux i ručne uređaje poput Sharp Zaurusa (godine i platforme treba
+proveriti). Isti Doom binarni fajl radio je na više procesora bez
+ponovnog prevođenja.</p>
+<p><strong>Šta je radilo dobro.</strong> Jedan fajl programa za svaki
+procesor, sićušni programi, brzina skoro kao izvorni kod jer se
+prevođenje radi jednom pri učitavanju, a ne interpretira.</p>
+<p><strong>Šta NBPOS uzima.</strong> <strong>P3, Neo Anywhere
+programi:</strong> mali Neo programi (pločice, igre iz Dečje sobe,
+prevedeni Neo BASIC programi, čuvari ekrana, školske vežbe) mogu da se
+spakuju kao <strong>WebAssembly</strong> sa WASI-jem umesto izvornog
+binarnog fajla. Jedan fajl radi na x86_64 i ARM-u; pri instalaciji NBPOS
+ga jednom prevede u izvorni kod (unapred, sa Wasmtime-om i Cranelift-om)
+i čuva rezultat u kešu, pa se pokreće izvornom brzinom. Svaki radi u
+pesku koji vidi samo foldere i portove koje Brava dozvoli. Isti fajl
+može da radi u pregledaču kao demo. Veliki programi ostaju izvorni.
+Inspirisano: Tao Group VP i intent (1998), Amiga Anywhere (Amiga Inc.,
+2001; godinu treba proveriti). Viđeno i u: Java (1995), .NET (2002),
+WebAssembly (2017).</p>
+<h3 id="koraci">Koraci</h3>
+<p>Posle Atari dela (<a href="ATARI.sr.html">ATARI.sr.md</a>, koraci 345
+do 350):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>351</td>
+<td>P1, Pospremanje posle programa: vlasništvo nad ikonama na Traci,
+pločicama, unosima u Isečcima, portovima, assign-ovima, privremenim
+<code>ENV:</code> vrednostima, tajmerima i pravilima Plumber-a;
+pospremanje na izlazu i pri padu; red u Domaru i detalji u
+<code>PROCS</code>; test pada</td>
+</tr>
+<tr class="even">
+<td>352</td>
+<td>P2, klasična sesija iz menija za pokretanje: sačuvane Arkadne kutije
+u meniju za pokretanje, minimalno pokretanje, emulator preko celog
+ekrana sa JIT-om, bsdsocket most, deljeni folder, zvuk, povratak u meni
+za pokretanje</td>
+</tr>
+<tr class="odd">
+<td>353</td>
+<td>P3, Neo Anywhere okruženje: WebAssembly sa WASI-jem (Wasmtime),
+prevođenje unapred pri instalaciji sa kešom, pravila Brave po programu,
+test na x86_64 i na ARM-u</td>
+</tr>
+<tr class="even">
+<td>354</td>
+<td>P3, Neo Anywhere pakovanje: pločice, igre iz Dečje sobe i prevedeni
+Neo BASIC programi kao <code>.wasm</code> paketi, jedan fajl za oba
+procesora, demo u pregledaču</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>12 čovek-meseci</strong>: Pospremanje 4, klasična sesija
+3, Neo Anywhere okruženje 3, pakovanje 2. Sa Atari delom: koraci 345 do
+354, oko 29 čovek-meseci.</p>
+<p>Vidi i <a href="ATARI.sr.html">ATARI.sr.md</a>, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
 href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
 href="GAMES.sr.html">GAMES.sr.md</a>, <a
 href="NETWORK-DATA.sr.html">NETWORK-DATA.sr.md</a>.</p>

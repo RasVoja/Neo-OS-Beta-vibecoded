@@ -30,7 +30,7 @@ programa na Genode-u i seL4 počinje odmah. Ova fascikla je ta proba.
 2. `tool/create_builddir x86_64`, pa u `build/x86_64/etc/build.conf`
    postavite `KERNEL ?= sel4`, `BOARD ?= pc`, zakomentarišite `-no-kvm`
    ako ga vaš QEMU ne prihvata, i dodajte
-   `REPOSITORIES += /putanja/do/NeoOS/genode/repos/neo`.
+   `REPOSITORIES += /putanja/do/Neo-OS-Beta-vibecoded/genode/repos/neo`.
 3. `GENODE_DIR=/putanja/do/genode scripts/test-genode-x86_64.sh`
 
 Očekivani izlaz sadrži:

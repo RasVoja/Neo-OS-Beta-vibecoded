@@ -1,4 +1,4 @@
-//! The display service: the first pixels of Neo OS Lite.
+//! The display service: the first pixels of Neo Boing Platinum OS Lite.
 //!
 //! Handle 0 is the framebuffer (memory the service maps into its own
 //! address space), handle 1 is the service's own port (a message with tag
@@ -469,6 +469,13 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
             sl.draw(s, w);
         }
     }
+    if let Some((r, f)) = desk.vanish {
+        // Two outlines, the second a step further in.
+        for k in [f, f + 1] {
+            let (x, y, w, h) = vanish_at(r, k);
+            s.frame(x, y, w, h, ACCENT);
+        }
+    }
     bar(s, now, windows);
     dog.draw(s);
     menu(s);
@@ -547,6 +554,16 @@ struct Slide {
 }
 const SLIDE_FRAMES: i32 = 8;
 
+/// A closed window's outline shrinking to its middle (the owner's report,
+/// 30.11.2026): frames done of `VANISH_FRAMES`, about 20 ms each, and
+/// where the window was. Inspired by: the zoom rectangles of the Finder
+/// (Macintosh, 1984).
+const VANISH_FRAMES: i32 = 6;
+fn vanish_at((x, y, w, h): Rect, frame: i32) -> Rect {
+    let (dw, dh) = (w * frame / (VANISH_FRAMES + 1), h * frame / (VANISH_FRAMES + 1));
+    (x + dw / 2, y + dh / 2, (w - dw).max(2), (h - dh).max(2))
+}
+
 impl Slide {
     /// Where the picture is now.
     fn at(&self) -> Rect {
@@ -593,18 +610,32 @@ fn draw(s: &Screen) {
     s.text(mx_at() + 10, MY + 6, "Merač · Meter", 1, INK);
 }
 
-/// The Calculator tile (Kalkulator), bottom left: whole numbers, the four
+/// The Calculator tile (Kalkulator), on the right under the Meter (bottom
+/// left when the desk is too low for that): whole numbers, the four
 /// operations, C to clear. Clicked like a pocket calculator; a division by
 /// zero is answered by Dijana instead of a crash.
-const CX: i32 = 8;
-fn cy_at() -> i32 {
-    desk_h() - 218
+fn calc_right() -> bool {
+    desk_h() - 218 >= MY + MH + 16
 }
-// Narrow enough that the Neo DOS window (from x = 150) leaves it whole.
+fn cx_at() -> i32 {
+    if calc_right() {
+        tx_at() + TW - CW
+    } else {
+        8
+    }
+}
+fn cy_at() -> i32 {
+    if calc_right() {
+        MY + MH + 16
+    } else {
+        desk_h() - 218
+    }
+}
+// As wide as fits under the Meter (and, bottom left, beside Neo DOS from x = 150).
 const CW: i32 = 140;
 const CH: i32 = 172;
 fn calc_at() -> Rect {
-    (CX, cy_at(), CW, CH)
+    (cx_at(), cy_at(), CW, CH)
 }
 /// The keys, row after row.
 const KEYS: [[u8; 4]; 4] = [*b"789/", *b"456*", *b"123-", *b"C0=+"];
@@ -612,7 +643,9 @@ const KEY_W: i32 = 28;
 const KEY_H: i32 = 24;
 const KEY_GAP: i32 = 4;
 /// Where the keys start.
-const KEYS_X: i32 = CX + 8;
+fn keys_x_at() -> i32 {
+    cx_at() + 8
+}
 fn keys_y_at() -> i32 {
     cy_at() + 56
 }
@@ -646,7 +679,7 @@ impl Calc {
 
     /// The key at a point on the screen, if any.
     fn key_at((px, py): (i32, i32)) -> Option<u8> {
-        let (dx, dy) = (px - KEYS_X, py - keys_y_at());
+        let (dx, dy) = (px - keys_x_at(), py - keys_y_at());
         if dx < 0 || dy < 0 {
             return None;
         }
@@ -720,12 +753,12 @@ impl Calc {
     }
 
     fn draw(&self, s: &Screen) {
-        s.rect(CX + 5, cy_at() + 6, CW, CH, mix(WALL_BOTTOM, 0, 1, 2));
-        s.rect(CX, cy_at(), CW, CH, TILE);
-        s.frame(CX, cy_at(), CW, CH, LINE);
-        s.text(CX + 10, cy_at() + 6, "Kalkulator", 1, INK);
+        s.rect(cx_at() + 5, cy_at() + 6, CW, CH, mix(WALL_BOTTOM, 0, 1, 2));
+        s.rect(cx_at(), cy_at(), CW, CH, TILE);
+        s.frame(cx_at(), cy_at(), CW, CH, LINE);
+        s.text(cx_at() + 10, cy_at() + 6, "Kalkulator", 1, INK);
         // The display, numbers on the right.
-        let (dx, dy, dw, dh) = (CX + 9, cy_at() + 26, CW - 18, 22);
+        let (dx, dy, dw, dh) = (cx_at() + 9, cy_at() + 26, CW - 18, 22);
         s.rect(dx, dy, dw, dh, PAGE);
         s.frame(dx, dy, dw, dh, LINE);
         let mut buf = [0u8; 20];
@@ -743,7 +776,7 @@ impl Calc {
         s.text(dx + dw - 6 - width, dy + 3, text, 1, if self.error.is_some() { AMBER } else { INK });
         for (row, keys) in KEYS.iter().enumerate() {
             for (col, &k) in keys.iter().enumerate() {
-                let x = KEYS_X + col as i32 * (KEY_W + KEY_GAP);
+                let x = keys_x_at() + col as i32 * (KEY_W + KEY_GAP);
                 let y = keys_y_at() + row as i32 * (KEY_H + KEY_GAP);
                 let operator = !k.is_ascii_digit();
                 s.rect(
@@ -838,10 +871,29 @@ fn meter(s: &Screen) {
     let cpu = CPU.load(Ordering::Relaxed);
     gauge(s, MY + 28, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
     let (used, all) = (RAM_USED.load(Ordering::Relaxed), RAM_ALL.load(Ordering::Relaxed));
-    gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
+    if all >= 4096 {
+        // 4 GB and more in GB with a tenth (the owner's report, 30.11.2026):
+        // "0.1 / 63.8 GB".
+        let (mut e, mut f) = ([0u8; 20], [0u8; 20]);
+        let tenths = |mib: u64| (mib * 10 + 512) / 1024;
+        let (u, t) = (tenths(used), tenths(all));
+        let parts = [
+            number(u / 10, &mut b),
+            ".",
+            number(u % 10, &mut e),
+            " / ",
+            number(t / 10, &mut c),
+            ".",
+            number(t % 10, &mut f),
+            " GB",
+        ];
+        gauge(s, MY + 62, "RAM", &parts, used, all);
+    } else {
+        gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
+    }
     let mut d = [0u8; 20];
     s.rect(mx_at() + 1, MY + 96, MW - 2, 18, TILE);
-    s.text(mx_at() + 10, MY + 96, "Zadaci · Tasks", 1, MUTED);
+    s.text(mx_at() + 10, MY + 96, "Procesi · Proc.", 1, MUTED);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, MY + 96, n, 1, INK);
@@ -861,8 +913,15 @@ fn layout_box_at() -> Rect {
 fn neo_box_at() -> Rect {
     (0, desk_h() - 40, 70, 40)
 }
-const MENU_ITEMS: [(&str, &str); 4] =
-    [("O sistemu", "About"), ("Pomoć", "Help"), ("Ponovo pokreni", "Restart"), ("Laku noć", "Shut down")];
+/// Neo DOS first (the owner's report, 30.11.2026: a closed Neo DOS window
+/// could not be called back).
+const MENU_ITEMS: [(&str, &str); 5] = [
+    ("Neo DOS", "Neo DOS"),
+    ("O sistemu", "About"),
+    ("Pomoć", "Help"),
+    ("Ponovo pokreni", "Restart"),
+    ("Laku noć", "Shut down"),
+];
 const ITEM_H: i32 = 26;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 220, ITEM_H * MENU_ITEMS.len() as i32 + 8)
@@ -980,10 +1039,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
     s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, INK);
     let (x, y, w, bh) = layout_box_at();
-    let serbian = LAYOUT.load(Ordering::Relaxed) == 1;
+    let layout = LAYOUT.load(Ordering::Relaxed);
+    let serbian = layout != 0;
     s.rect(x, y, w, bh, if serbian { ACCENT } else { PAGE });
     s.frame(x, y, w, bh, LINE);
-    s.text(x + 10, y + 4, if serbian { "SR" } else { "US" }, 1, if serbian { PAGE } else { INK });
+    // US, SR (Latin), СР (Cyrillic): both scripts alike.
+    let name = ["US", "SR", "СР"][layout.min(2) as usize];
+    s.text(x + 10, y + 4, name, 1, if serbian { PAGE } else { INK });
 }
 
 /// The close box: a square with an X at the right end of a title bar, and
@@ -1047,8 +1109,67 @@ fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
 }
 
 /// The first window, its top left corner at `(x, y)`.
+/// The Welcome window shows the help page (the Neo menu's Help) instead.
+static HELP_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Welcome window shows the About page (the Neo menu's About).
+static ABOUT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Help page (the owner's report, 30.11.2026: "make it useful"): a
+/// click on a line runs its command in Neo DOS, in front.
+const HELP_CMDS: [(&str, &str); 7] = [
+    ("VER ALL  Verzije · Versions", "ver all"),
+    ("MEM      Memorija · Memory", "mem"),
+    ("AVAIL    Slobodno · Free space", "avail"),
+    ("PROCS    Procesi · Processes", "procs"),
+    ("CPU      Procesori · Processors", "cpu"),
+    ("BOOTLOG  Dnevnik · Boot log", "bootlog"),
+    ("HELP     Sve komande · All commands", "help"),
+];
+const HELP_ROW: i32 = 22;
+fn help_top(y: i32) -> i32 {
+    y + 44
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
+    if ABOUT_PAGE.load(Ordering::Relaxed) {
+        // About (the owner's report, 30.11.2026): the system, its build and
+        // the kernel, as the kernel tells them (the same lines as VER).
+        frame(s, (x, y), (w, wh), "O sistemu · About");
+        s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+        s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
+        s.text(x + 96, y + 50, "Neo Boing", 2, ACCENT);
+        s.text(x + 96, y + 78, "Platinum OS Lite", 2, ACCENT);
+        let mut buf = [0u8; 256];
+        let n = neo_rt::hardware(FOCUS, neo_rt::HW_VERSION, &mut buf).unwrap_or(0).min(buf.len());
+        let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+        let mut row = y + 124;
+        for line in text.lines() {
+            // "Neo Boing Platinum OS Lite 0.1-dev (test build D, C, A)": the
+            // name is above, so from the version on.
+            let line = line.strip_prefix("Neo Boing Platinum OS Lite ").unwrap_or(line);
+            for part in line.split(" (") {
+                s.text(x + 24, row, part.trim_end_matches(')'), 1, INK);
+                row += 20;
+            }
+        }
+        s.text(x + 24, row + 6, "Neo DOS · Dijana · GPLv3 · VER ALL", 1, MUTED);
+        return;
+    }
+    if HELP_PAGE.load(Ordering::Relaxed) {
+        frame(s, (x, y), (w, wh), "Pomoć · Help");
+        s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+        for (k, (line, _)) in HELP_CMDS.iter().enumerate() {
+            let ry = help_top(y) + HELP_ROW * k as i32;
+            // A small button in front of each line: it is clicked.
+            s.rect(x + 16, ry + 3, 8, 8, ACCENT);
+            s.text(x + 32, ry, line, 1, INK);
+        }
+        let below = help_top(y) + HELP_ROW * HELP_CMDS.len() as i32 + 4;
+        s.text(x + 16, below, "Klik na red: Neo DOS ga izvrši.", 1, MUTED);
+        s.text(x + 16, below + 18, "Click a line: Neo DOS runs it.", 1, MUTED);
+        s.text(x + 16, below + 36, "Vodič · Guide: guide/index.html (USB)", 1, MUTED);
+        return;
+    }
     frame(s, (x, y), (w, wh), "Dobrodošli · Welcome");
     s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
     // The logo: Dijana, then the name.
@@ -1060,7 +1181,7 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     s.text(x + 24, y + 164, "režimu, a ne jezgro.", 1, INK);
     s.text(x + 24, y + 194, "Hello! This is Neo's first window, drawn", 1, MUTED);
     s.text(x + 24, y + 214, "by a program in user mode, not the kernel.", 1, MUTED);
-    s.rect(x + 24, y + 244, 120, 2, AMBER);
+    s.rect(x + 24, y + 236, 120, 2, AMBER);
 }
 
 fn tx_at() -> i32 {
@@ -1112,6 +1233,16 @@ fn dog_at() -> Rect {
     (dog_x_at(), dog_y_at(), dijana::W * DOG_SCALE, dijana::H * DOG_SCALE)
 }
 /// Her speech bubble, above and left of her, with its tail; also in front.
+/// What the Neo menu's Help says, one after the other.
+const HELP_TIPS: [(&str, &str); 5] = [
+    ("Win+Tab: sledeći prozor. Win+W: zatvori.", "Win+Tab: next window. Win+W: close."),
+    ("Win+H umanji prozor, Win+F ceo ekran.", "Win+H minimizes, Win+F a whole screen."),
+    ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
+    ("Ctrl+Win+Win restartuje, kao na Amigi.", "Ctrl+Win+Win restarts, as on the Amiga."),
+    ("VER ALL kaže build za prijavu greške.", "VER ALL names the build for a report."),
+];
+static HELP_SAID: AtomicU64 = AtomicU64::new(0);
+
 fn bubble_at() -> Rect {
     (dog_x_at() - 200, dog_y_at() - 62, 316, 62)
 }
@@ -1144,11 +1275,14 @@ struct Dijana {
     /// Two lines (Serbian, English) and how long they stay.
     says: Option<(&'static str, &'static str)>,
     say_ms: i32,
+    /// Woken by Help or the Neo menu: she sniffs about this long.
+    awake_ms: i32,
 }
 
 impl Dijana {
     fn new() -> Dijana {
-        let mut d = Dijana { mood: Mood::Idle, frame: 0, step: 1, left_ms: 0, still_ms: 0, says: None, say_ms: 0 };
+        let mut d =
+            Dijana { mood: Mood::Idle, frame: 0, step: 1, left_ms: 0, still_ms: 0, says: None, say_ms: 0, awake_ms: 0 };
         d.set(Mood::Idle);
         // She speaks up by herself at start-up.
         d.say("Zdravo! Ja sam Dijana.", "Hello! I'm Dijana. Welcome.");
@@ -1175,10 +1309,27 @@ impl Dijana {
         self.say_ms = SAY_MS;
     }
 
+    /// She wakes up and sniffs about (Help and the Neo menu: the owner saw
+    /// her stand still, 30.11.2026).
+    fn wake(&mut self) {
+        self.still_ms = 0;
+        self.awake_ms = 3000;
+        if self.mood != Mood::Sniff {
+            self.set(Mood::Sniff);
+        }
+    }
+
     /// Time passes; returns the area to draw again, if anything changed.
     fn tick(&mut self, ms: i32) -> Option<Rect> {
         let mut dirty = None;
         self.still_ms = self.still_ms.saturating_add(ms);
+        if self.awake_ms > 0 {
+            self.awake_ms -= ms;
+            if self.awake_ms <= 0 && self.mood == Mood::Sniff {
+                self.set(Mood::Idle);
+                dirty = Some(dog_at());
+            }
+        }
         if self.mood != Mood::Sleep && self.still_ms >= SLEEP_AFTER_MS {
             self.set(Mood::Sleep);
             dirty = Some(dog_at());
@@ -1221,6 +1372,7 @@ impl Dijana {
         let mut dirty = None;
         let mood = match (self.mood, near) {
             (_, true) => Mood::Sniff,
+            (Mood::Sniff, false) if self.awake_ms > 0 => Mood::Sniff,
             (Mood::Sniff | Mood::Sleep, false) => Mood::Idle,
             (m, false) => m,
         };
@@ -1311,6 +1463,8 @@ struct Desk {
     screen: Option<ProgramScreen>,
     /// A window sliding to or from the Bar (step 129).
     slide: Option<Slide>,
+    /// A closed window's shrinking outline: where it was, and the frame.
+    vanish: Option<(Rect, i32)>,
     /// The Welcome window's picture, kept while it is closed.
     welcome_pic: *mut u32,
 }
@@ -1324,6 +1478,23 @@ impl Desk {
                 !w.hidden && !self.is_screen(&w) && (x..x + ww).contains(&px) && (y..y + wh).contains(&py)
             })
         })
+    }
+
+    /// Neo DOS's window (the terminal's), if it is on the desk.
+    fn neodos(&self) -> Option<usize> {
+        self.windows.iter().position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Neo DOS")))
+    }
+
+    /// The Help page's line under the point, if the Help page is in front
+    /// there.
+    fn help_line(&self, (px, py): (i32, i32)) -> Option<usize> {
+        if !HELP_PAGE.load(Ordering::Relaxed) {
+            return None;
+        }
+        let w = self.windows[self.hit((px, py))?].filter(|w| w.content.is_none())?;
+        let (x, y) = w.at;
+        let k = (py - help_top(y) + 4).div_euclid(HELP_ROW);
+        ((x + 12..x + WIN_W - 12).contains(&px) && (0..HELP_CMDS.len() as i32).contains(&k)).then_some(k as usize)
     }
 
     /// Whether window `w` is a screen just now.
@@ -1429,6 +1600,13 @@ impl Desk {
     }
 
     /// The next frame of a slide; returns the area to draw (step 129).
+    /// The next frame of a closed window's outline, until it is gone.
+    fn tick_vanish(&mut self) -> Option<Rect> {
+        let (r, f) = self.vanish?;
+        self.vanish = (f + 1 < VANISH_FRAMES).then_some((r, f + 1));
+        Some(r)
+    }
+
     fn tick_slide(&mut self) -> Option<Rect> {
         let mut sl = self.slide?;
         let before = sl.at();
@@ -1476,6 +1654,9 @@ impl Desk {
             b'w' => {
                 let f = front?;
                 let w = self.windows[f]?;
+                if Some(f) == self.neodos() {
+                    return Some(self.minimize(f));
+                }
                 match w.content {
                     None => Some(union(self.remove(f), bar_area_at())),
                     Some(Content { events: Some(port), asked: false, .. }) => {
@@ -1582,6 +1763,12 @@ impl Desk {
                     return self.make_screen(i);
                 }
                 if pressed & 1 != 0 && on_dot(w.at, close_dot(w.size().0), (px, py)) {
+                    // Neo DOS is the system's shell and cannot start again
+                    // yet: its X puts it on the Bar, and the Neo menu brings
+                    // it back (the owner's report, 30.11.2026).
+                    if Some(i) == self.neodos() {
+                        return Some(self.minimize(i));
+                    }
                     match w.content {
                         // The Welcome window is ours: it just goes (the
                         // Neo menu's About brings it back).
@@ -1692,6 +1879,10 @@ impl Desk {
     /// its own).
     fn remove(&mut self, i: usize) -> Rect {
         let mut area = self.windows[i].map_or((0, 0, 0, 0), |w| w.area());
+        if let Some(w) = self.windows[i].filter(|w| !w.hidden) {
+            let (ww, wh) = w.size();
+            self.vanish = Some(((w.at.0, w.at.1, ww, wh), 0));
+        }
         if let Some(w) = self.windows[i] {
             // A program's window picture goes back to the system; the
             // Welcome window's is kept for next time.
@@ -1723,6 +1914,8 @@ impl Desk {
                 let i = self.raise(i);
                 if let Some(w) = self.windows[i].as_mut() {
                     w.hidden = false;
+                    // Its page may have changed (About or Help).
+                    w.stale = true;
                 }
                 i
             }
@@ -1853,6 +2046,7 @@ fn neo_main() -> i64 {
         freed: 0,
         screen: None,
         slide: None,
+        vanish: None,
         welcome_pic,
     };
     let mut dog = Dijana::new();
@@ -1887,6 +2081,17 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::POINTER_WHEEL => {
+                    // To the window under the pointer, if its program listens.
+                    let port = pointer
+                        .and_then(|p| desk.hit(p))
+                        .and_then(|i| desk.windows[i])
+                        .and_then(|w| w.content)
+                        .and_then(|c| c.events);
+                    if let Some(port) = port {
+                        let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, m.a0, 0);
+                    }
+                }
                 neo_rt::POINTER_MOVED => {
                     let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
                     pointer = Some(p);
@@ -1911,18 +2116,43 @@ fn neo_main() -> i64 {
                         if open {
                             match menu_item(p) {
                                 Some(0) => {
-                                    // The Welcome window comes back, in front.
-                                    if let Some(r) = desk.welcome() {
-                                        add(r);
+                                    // Neo DOS's window back from the Bar, in front.
+                                    match desk.neodos() {
+                                        Some(i) => {
+                                            if let Some(r) = desk.bring_back(i) {
+                                                add(r);
+                                            }
+                                        }
+                                        None => dog.say("Neo DOS je završio rad.", "Neo DOS has ended."),
                                     }
-                                    dog.say("Neo Boing Platinum OS Lite", "Fortress · Neo DOS 0.6 · GPLv3");
+                                    dog.wake();
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(1) => {
-                                    dog.say("Pomoć: kucaj HELP u Neo DOS-u.", "Help: type HELP in Neo DOS.");
+                                    // The Welcome window comes back, in front.
+                                    HELP_PAGE.store(false, Ordering::Relaxed);
+                                    ABOUT_PAGE.store(true, Ordering::Relaxed);
+                                    if let Some(r) = desk.welcome() {
+                                        add(r);
+                                    }
+                                    dog.say("Neo Boing Platinum OS Lite", "0.1-dev · Fortress 0.1 · VER ALL: build");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(2) => {
+                                    // The same window shows the help page (the owner's
+                                    // report, 30.11.2026), and Dijana a different tip
+                                    // at every Help.
+                                    HELP_PAGE.store(true, Ordering::Relaxed);
+                                    ABOUT_PAGE.store(false, Ordering::Relaxed);
+                                    if let Some(r) = desk.welcome() {
+                                        add(r);
+                                    }
+                                    let n = HELP_SAID.fetch_add(1, Ordering::Relaxed) as usize % HELP_TIPS.len();
+                                    dog.say(HELP_TIPS[n].0, HELP_TIPS[n].1);
+                                    dog.wake();
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(3) => {
                                     // As Shut down, and then the PC starts again (step 138).
                                     dog.say("Vidimo se odmah!", "See you in a moment!");
                                     add(union(dog_at(), bubble_at()));
@@ -1939,10 +2169,26 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // A click on a line of the Help page runs it in Neo DOS.
+                    let help = desk.help_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if let Some(r) = desk.pointer(p, buttons) {
                         add(r);
+                    }
+                    if let Some(k) = help {
+                        if let Some(i) = desk.neodos() {
+                            if let Some(r) = desk.bring_back(i) {
+                                add(r);
+                            }
+                        }
+                        let cmd = HELP_CMDS[k].1;
+                        for b in cmd.bytes().chain(core::iter::once(b'\r')) {
+                            let _ = neo_rt::type_to_console(FOCUS, b);
+                        }
+                        dog.say("Neo DOS radi to za tebe.", "Neo DOS runs it for you.");
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
                     }
                     if let Some(k) = key {
                         add(calc_at());
@@ -1966,7 +2212,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::LAYOUT_CHANGED => {
-                    LAYOUT.store(m.a0 & 1, Ordering::Relaxed);
+                    LAYOUT.store(m.a0 % 3, Ordering::Relaxed);
                     add(layout_box_at());
                 }
                 neo_rt::WINDOW_EVENTS => {
@@ -2014,6 +2260,9 @@ fn neo_main() -> i64 {
         }
         // Each turn of the loop is about 20 ms (it sleeps two ticks).
         if let Some(r) = dog.tick(20) {
+            add(r);
+        }
+        if let Some(r) = desk.tick_vanish() {
             add(r);
         }
         if let Some(r) = desk.tick_slide() {

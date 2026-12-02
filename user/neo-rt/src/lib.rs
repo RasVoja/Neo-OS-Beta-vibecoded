@@ -245,6 +245,17 @@ pub fn volume_status(dir: Handle) -> Result<(bool, u64), Error> {
     check(unsafe { syscall(42, dir, 0, 0, 0) }).map(|r| (r & 1 == 1, r >> 1))
 }
 
+/// Whether a volume lives only in memory and is gone at restart (BOOT:,
+/// and DH0: on a PC with no Neo disk yet).
+pub fn volume_in_memory(dir: Handle) -> bool {
+    matches!(check(unsafe { syscall(42, dir, 1, 0, 0) }), Ok(1))
+}
+
+/// How many bytes RAM: or RAD: holds now (they grow with their files).
+pub fn volume_used(dir: Handle) -> Result<u64, Error> {
+    check(unsafe { syscall(42, dir, 2, 0, 0) })
+}
+
 /// The screen's width, height and bytes per line, asked through the
 /// handle of its memory.
 pub fn screen_mode(fb: Handle) -> Result<(u64, u64, u64), Error> {
@@ -426,6 +437,9 @@ pub const EVENT_QUIT: u64 = 17;
 /// An event for a window: a key typed while it has the focus; `a0` is the
 /// byte.
 pub const EVENT_KEY: u64 = 18;
+/// The wheel turned over the window: `a0` is the steps as an i64
+/// (positive: scroll up).
+pub const EVENT_WHEEL: u64 = 20;
 
 /// Sends what the keyboards type to `port` (a window's event port), or back
 /// to the console with `None`. Needs the key focus handle the display
@@ -434,15 +448,24 @@ pub fn focus_keys(focus: Handle, port: Option<Handle>) -> Result<(), Error> {
     check(unsafe { syscall(25, focus, port.unwrap_or(NO_HANDLE), 0, 0) }).map(|_| ())
 }
 
-/// The keyboard layout (0 US, 1 Serbian Latin), shared by the keyboard
-/// drivers and the Bar. `op` is 0 or 1 to set it, `LAYOUT_SWITCH` to switch,
+/// The keyboard layout (0 US, 1 Serbian Latin, 2 Serbian Cyrillic), shared
+/// by the keyboard drivers and the Bar. `op` is 0 or 1 to set it,
+/// `LAYOUT_CYRILLIC` to set 2, `LAYOUT_SWITCH` to go to the next one,
 /// `LAYOUT_ASK` to only read it; returns the layout after. Needs a typing or
-/// a key focus handle.
+/// a key focus handle. `layout_set(n)` is the op that sets layout `n`.
 pub fn keyboard_layout(h: Handle, op: u64) -> Result<u64, Error> {
     check(unsafe { syscall(26, h, op, 0, 0) })
 }
 pub const LAYOUT_SWITCH: u64 = 2;
 pub const LAYOUT_ASK: u64 = 3;
+pub const LAYOUT_CYRILLIC: u64 = 4;
+pub fn layout_set(n: u64) -> u64 {
+    if n == 2 {
+        LAYOUT_CYRILLIC
+    } else {
+        n & 1
+    }
+}
 /// The display service hears about a new layout with this tag; a0 is it.
 pub const LAYOUT_CHANGED: u64 = 9;
 
@@ -474,6 +497,10 @@ pub fn dijana_tip(kind: u64) {
 /// The tag of the pointer messages the display service gets: `a0` is x,
 /// `a1` is y plus the buttons times 65536.
 pub const POINTER_MOVED: u64 = 3;
+/// The mouse wheel turned: `a0` is the steps as an i64 (positive: away
+/// from the user, scroll up). The display service passes it on to the
+/// window under the pointer as `EVENT_WHEEL`.
+pub const POINTER_WHEEL: u64 = 13;
 
 /// Adds one byte straight to what the console reads, even while a window
 /// has the keyboard focus (a terminal passing on what is typed in it).

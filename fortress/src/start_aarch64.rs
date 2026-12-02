@@ -190,7 +190,12 @@ fn self_test() {
     let (ly, report) = display::layout_test();
     kprintln!("Self-test: layout switch on the Bar {} ({})", if ly { "ok" } else { "FAILED" }, report);
 
-    arch::exit_qemu(bp && fr && pg && hp && sc && sl && ip && fp && el && bf && dk && cr && dp && wn && tm && ly && rg);
+    let (mv, report) = crate::memvol::self_test();
+    kprintln!("Self-test: RAM: and RAD: in memory {} ({})", if mv { "ok" } else { "FAILED" }, report);
+
+    arch::exit_qemu(
+        bp && fr && pg && hp && sc && sl && ip && fp && el && bf && dk && cr && dp && wn && tm && ly && rg && mv,
+    );
 }
 
 fn paging_test() -> bool {

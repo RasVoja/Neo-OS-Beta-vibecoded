@@ -115,6 +115,7 @@ expect "Self-test: clicks and keys in a window ok (click turned the disc, typing
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: RAM: and RAD: in memory ok (wrote and read 11 bytes, a damaged file refused, room back; RAM: may grow to [0-9]* MiB, RAD: to [0-9]* MiB)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
@@ -149,7 +150,7 @@ input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
-expect "Neo DOS 0.6. Type HELP for the commands."
+expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
 expect "  BOOT:  *11 files"
 expect "  DH0:  *11 files"
@@ -191,7 +192,7 @@ expect "BOOT:> haiku"
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -203,6 +204,8 @@ expect "^Typed on PS/2!"
 # Alt+Shift switched to Serbian Latin: the keys right of L and P typed č, š, đ.
 expect "BOOT:> echo čšđ"
 expect "^čšđ"
+# The second Alt+Shift: back to US (Cyrillic is hidden for now).
+expect "^qwe;'"
 # Arrows, Home, End and Delete on the PS/2 keyboard.
 expect "^Strelice na PS/2!"
 expect "^ACB"
@@ -227,7 +230,7 @@ extra=""
 
 # 7. Neo DOS on the USB keyboard and mouse.
 extra="-device qemu-xhci -device usb-kbd -device usb-mouse -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 3 'abc{sendkey ctrl-x}echo Typed on USB!\r{mouse_move 30 20}{mouse_move 10 5}{sleep 0.3}{mouse_move 0 0 -1}{sleep 0.3}{mouse_move 0 0 -1}{sleep 0.3}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -241,6 +244,8 @@ expect "^Typed on USB!"
 expect "Neo DOS ended (code 0), 0 input interrupts."
 expect "Pointer: [1-9][0-9]* moves, at (4[0-9][0-9], 3[0-9][0-9])."
 expect "USB: [1-9][0-9]* keys, [1-9][0-9]* mouse reports, [1-9][0-9]* interrupts."
+# The wheel (the fifth report): two steps, passed on to the desk.
+expect "^Wheel: -*[1-9][0-9]* steps in all"
 
 # 7b and 7c. QEMU's xHCI above uses MSI-X; here a controller with only
 # MSI, then one with no message interrupts at all (the USB thread polls):
@@ -387,22 +392,44 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\rtasks\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rbench\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
 expect "(BOOT: is read only, so this goes to DH0:t1.txt)"
 expect "^hi"
-expect "^Neo DOS 0.6 on Fortress"
+expect "^Neo DOS 0.7 on Fortress"
 # VER (step 137): the release, build and kernel; $VER strings in programs.
 expect "^Neo Boing Platinum OS Lite 0.1-dev (test build [0-9-]*, [0-9a-f]*, x86_64)"
 expect "^Kernel: Fortress "
+# The fifth report (30.11.2026): the processor and the memory in VER and About.
+expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.3 (29.11.2026)"
+expect "^  terminal 0.4 (30.11.2026)"
 expect "^  crash 0.2 (29.11.2026)"
+# The third report (30 November 2026): runner's whole $VER string, AVAIL
+# only what is free, PROCS the processes.
+expect "^  runner 0.2 (29.11.2026)"
+grep -q "^  runne$" "$log" && fail "VER ALL cut a name"
+expect "^Memory available: [0-9]*\.[0-9] GB ([0-9]* MiB). MEM shows all of it."
+expect "^BOOT: read only."
+expect "^Memory: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
-expect "^[0-9]* tasks: [0-9]* programs, [0-9]* in the kernel"
+# AVAIL BOOT: only that volume (one RAM line in the whole run, from AVAIL).
+[ "$(grep -c "^Memory available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
+# RAM: and RAD: in memory (docs/RAD.md, level 1).
+expect "^Wrote 6 bytes to ram:a.txt"
+expect "^Copied 6 bytes to rad:b.txt"
+expect "^1 file on RAD:"
+expect "^RAD:  available: [0-9]* MiB free to write (in memory, grows as needed)."
+expect "^RAM: holds [0-9]* KiB, RAD: [0-9]* KiB"
+# BENCH: ten mixed memory tests and one score (the owner's ask, 30.11.2026).
+expect "^BENCH: memory, MB/s"
+expect "^  Small copies 1-256 B, random *[1-9][0-9]*$"
+expect "^  Copy 16 MiB backwards (overlap) *[1-9][0-9]*$"
+expect "^Neo memory score: [1-9][0-9]* (average MB/s / 10)."
+expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
@@ -429,9 +456,9 @@ expect "Saved kraj=dobar to ENVARC:"
 expect "^1 setting of ENV: saved to ENVARC:."
 expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
-expect "^Neo DOS 0.6 on Fortress"
-expect "^neodos 0.6 (29.11.2026)"
-expect "^terminal 0.3 (29.11.2026)"
+expect "^Neo DOS 0.7 on Fortress"
+expect "^neodos 0.7 (30.11.2026)"
+expect "^terminal 0.4 (30.11.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.

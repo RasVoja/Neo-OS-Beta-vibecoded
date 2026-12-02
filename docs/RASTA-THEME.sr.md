@@ -55,7 +55,7 @@ Inspirisano: gramofoni u kulturi Winamp skinova (Windows, od 1997), Cover Flow n
 - **Dijana Korenje** je naša varijanta Dijane, baseta: okrugle naočare za sunce, pletena crveno-zlatno-zelena kapa i male slušalice oko vrata. Baset sa naočarima je lik Ras Voje i Dijane sa vlasnikovih izdanja, pa se uklapa; mi ga crtamo iznova u istom stilu kao [MASCOT.sr.md](MASCOT.sr.md).
 - Klima glavom u ritmu kad Gramofon svira (ne uz *Smanjeno kretanje*).
 - **Bez imena slavnih.** Varijanta nije nazvana po nekom stvarnom izvođaču.
-- **Dijana by DJ Nick (mesto čuva se):** vlasnik ima detaljnije nacrtanu Dijanu, dizajn **DJ Nick**. **Nije ugrađena.** Može da zameni ili dopuni Dijanu Korenje samo uz pismenu dozvolu DJ Nick-a i originalni fajl (SVG ili veliki PNG). Mesto u temi: `mascot.alt = "dijana-djnick"` ostaje prazno do tada.
+- **Zmija u trku, DJ Nick (gost stanar):** dozvola DJ Nick-a je za njegov lik **zmije** (Running Snake iz pesme „Ide zmija", već drugi kandidat za stanara u [RESIDENTS.sr.md](RESIDENTS.sr.md)), a ne za Dijanu. U izgledu Korenje zmija može da pleše pored gramofona dok Gramofon svira. **Nije ugrađena** dok ne stignu originalni fajl (SVG ili veliki PNG) i pismeno OK od DJ Nick-a. Mesto u temi: `resident.guest = "running-snake-djnick"` ostaje prazno do tada. Dijanu Korenje crtamo mi.
 
 ## R4: Easter egg-ovi (koraci 385 i 386)
 
@@ -104,7 +104,7 @@ Vlasnik je odobrio sve tri integracije:
 
 1. **LTDFM muzika u Root Sounds: da.** Pre isporuke paketa, pismena dozvola izdavača se čuva kao `packages/root-sounds/PERMISSION.md` (ko je potpisao, koje pesme, šta je dozvoljeno). Do tada paket nema pesme.
 2. **`LEGALIZE`: da, samo u paketu Root Sounds**, nikad u osnovnom sistemu, skriven na dečjim nalozima.
-3. **Dijana by DJ Nick: da.** Ulazi u mesto `dijana-djnick` kad stignu originalni fajl i pismeno OK od DJ Nick-a.
+3. **Zmija u trku, DJ Nick: da** (ispravljeno 2. decembra 2026: dozvola je za zmiju, ne za Dijanu). Ulazi u mesto `running-snake-djnick` kad stignu originalni fajl i pismeno OK od DJ Nick-a.
 
 Još otvoreno: koje pesme i koji džingl idu u prvu listu Root Sounds.
 
@@ -114,7 +114,7 @@ Još otvoreno: koje pesme i koji džingl idu u prvu listu Root Sounds.
 | --- | --- |
 | 382 | Izgled Korenje: fajl teme sa šest boja i proverom kontrasta, pruge, set ikona, tri pozadine, zvuci |
 | 383 | Izgled gramofona za Gramofon i njegov vidžet (vrtenje, ručica, tekst etikete, Smanjeno kretanje) |
-| 384 | Varijanta Dijana Korenje (SVG i piksel), animacija klimanja, prazno mesto za DJ Nick |
+| 384 | Varijanta Dijana Korenje (SVG i piksel), animacija klimanja, prazno mesto za Zmiju u trku DJ Nick-a |
 | 385 | Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` sa testovima u boot skripti |
 | 386 | Čuvar ekrana "Dub talasi" i zvuk starta za Korenje |
 | 387 | Format paketa Root Sounds: poseban paket, ekran licence, krediti u O NBPOS-u i Zvuku, prekidač, mesto za `LEGALIZE` (prazno dok se ne odluči) |
