@@ -88,6 +88,73 @@ prozora</td>
 je u <a
 href="FEATURES.sr.html#4-performanse-na-današnjem-hardveru-procena">FEATURES.sr.md,
 odeljak 4</a>. Tvoj izveštaj pretvara ove procene u merenja.</p>
+<h2 id="imena-test-buildova">Imena test buildova</h2>
+<p>Ime fajla test builda je kratko; iste podatke, ispisane cele,
+pokazuju O sistemu (About) i <code>VER</code>.</p>
+<p><code>NBPOS-0.1-dev_NDOS-0.7_F-0.1.0_S-138_8762116_2026-11-30.iso</code>
+znači:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Značenje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NBPOS-0.1-dev</td>
+<td>Neo Boing Platinum OS, izdanje 0.1-dev</td>
+</tr>
+<tr class="even">
+<td>NDOS-0.7</td>
+<td>Neo DOS 0.7</td>
+</tr>
+<tr class="odd">
+<td>F-0.1.0</td>
+<td>Fortress (jezgro) 0.1.0</td>
+</tr>
+<tr class="even">
+<td>S-138</td>
+<td>poslednji završen korak plana: 138</td>
+</tr>
+<tr class="odd">
+<td>8762116</td>
+<td>build: commit na <code>main</code> od kog je napravljen</td>
+</tr>
+<tr class="even">
+<td>2026-11-30</td>
+<td>datum builda</td>
+</tr>
+</tbody>
+</table>
+<p>Dosadašnji test buildovi:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Build</th>
+<th>Datum</th>
+<th>Šta je novo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>136a3f5</td>
+<td>2026-11-30</td>
+<td>strane O sistemu i Pomoć, AVAIL po disku, ispravke restarta</td>
+</tr>
+<tr class="even">
+<td>bd0c3c4</td>
+<td>2026-11-30</td>
+<td>ispravke iz petog izveštaja: About pokazuje CPU i RAM, MEM prvo u
+GB, Neo DOS u Neo meniju, Pomoć pokreće komande</td>
+</tr>
+<tr class="odd">
+<td>8762116</td>
+<td>2026-11-30</td>
+<td>srpska ćirilica na tastaturi, točkić miša u Neo DOS-u</td>
+</tr>
+</tbody>
+</table>
 <h2 id="1-upiši-sliku">1. Upiši sliku</h2>
 <p>Preuzmi <code>neo-boing-platinum-os-lite-x86_64.iso</code> (ili ga
 napravi: <code>./scripts/make-usb-image.sh</code>) i upiši ga na ključ
@@ -266,7 +333,7 @@ stek)</td>
 </tr>
 <tr class="odd">
 <td>Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci)
-ili pritisni Neo+F</td>
+ili pritisni Win+F</td>
 <td>prozor ispuni ekran, pikseli veći i oštri, na crnom</td>
 <td>fotografiju</td>
 </tr>
@@ -276,17 +343,17 @@ ili pritisni Neo+F</td>
 <td>fotografiju</td>
 </tr>
 <tr class="odd">
-<td>Neo+M, Neo+M; kutijica dubine na desnom kraju</td>
+<td>Win+M, Win+M; kutijica dubine na desnom kraju</td>
 <td>ekran ode iza Stola i vrati se</td>
 <td>koji taster nije radio</td>
 </tr>
 <tr class="even">
-<td>Neo+H, pa Neo+Tab</td>
+<td>Win+H, pa Win+Tab</td>
 <td>prozor sklizne u svoje dugme na Traci, pa isklizne nazad</td>
 <td>reci ako skoči umesto da klizi</td>
 </tr>
 <tr class="odd">
-<td>Neo+W</td>
+<td>Win+W</td>
 <td>prednji prozor se zatvori (program se prvo pita)</td>
 <td></td>
 </tr>
@@ -372,8 +439,8 @@ program ima verziju, <code>runner 0.2</code> ceo (bilo je
 <li>Neo meni › Restart: ekran pokaže
 <code>Restart: chipset warm reset...</code> i računar se ponovo pokrene.
 Ako se umesto toga ugasi, prvo slikaj poslednje redove.</li>
-<li>Ctrl+Alt+Del restartuje; Ctrl+Neo+Esc restartuje; Ctrl + levi Neo +
-desni Neo restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili
+<li>Ctrl+Alt+Del restartuje; Ctrl+Win+Esc restartuje; Ctrl + levi Win +
+desni Win restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili
 PS/2).</li>
 <li>Neo meni › Laku noć gasi računar.</li>
 <li><code>AVAIL</code> daje jedan red (šta je slobodno);
@@ -402,6 +469,65 @@ računaru.</li>
 </ol>
 <p>Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme
 za zatvaranje na vidžetima, ICE Look i prekidač izgleda.</p>
+<h2
+id="4g-spisak-testova-za-build-posle-petog-izveštaja-30-novembar-2026">4g.
+Spisak testova za build posle petog izveštaja (30. novembar 2026)</h2>
+<ol type="1">
+<li>Neo meni › O sistemu: ime procesora, jezgra, niti i RAM u GB (na
+Threadripperu 12 jezgara, 24 niti, 63.x GB); <code>VER</code> pokazuje
+iste dve linije.</li>
+<li><code>MEM</code> počinje sa „RAM: x GB of y GB in use (z%), w GB
+free.“, a tabela sledi pod „Details“.</li>
+<li><code>AVAIL DH0:</code>, <code>AVAIL BOOT:</code>,
+<code>AVAIL RAM:</code> pokazuju samo taj; ispod 1 GB samo u MiB.</li>
+<li>Merač pokazuje broj procesa (natpis <em>Procesi · Proc.</em>).</li>
+<li>Kalkulator je desno, ispod Merača.</li>
+<li>Zatvori Neo DOS sa X: ide na Traku. Neo meni › Neo DOS ga vraća,
+napred.</li>
+<li>Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi
+napred i izvrši ga; Dijana njuška i odgovori.</li>
+<li>Ctrl+Alt+Del sa Del na numeričkoj tastaturi restartuje; numerička
+tastatura kuca cifre u Neo DOS-u (USB tastatura).</li>
+<li>Ctrl+Win+Esc: ako se ništa ne desi, probaj Win+Tab i Win+H; ako ni
+oni ne rade, tastatura zaključava Windows taster (gaming režim).</li>
+</ol>
+<p>Sledeći build: brži restart, menjanje veličine prozora, ICE Look i
+prekidač izgleda.</p>
+<h2 id="4h-sledeći-build-ćirilica-i-točkić-30-novembar-2026">4h. Sledeći
+build: ćirilica i točkić (30. novembar 2026)</h2>
+<ol type="1">
+<li>Levi Alt + Shift dva puta: Traka pokazuje СР; Q W E kucaju љ њ е;
+još jednom: US.</li>
+<li>Klik na kućicu rasporeda na Traci ide US › SR › СР › US.</li>
+<li>U Neo DOS-u otkucaj <code>bootlog</code>, pa okreni točkić nagore
+iznad prozora: vraćaju se stariji redovi, desno se vidi traka; pritisni
+taster: vraća se živ ekran.</li>
+</ol>
+<h2
+id="4i-sledeći-build-fixevi-iz-šestog-izveštaja-30-novembar-2026">4i.
+Sledeći build: fixevi iz šestog izveštaja (30. novembar 2026)</h2>
+<ol type="1">
+<li><p>Levi Alt + Shift: SR; još jednom: US. Ćirilica (СР) je sakrivena
+do pune podrške za ćirilicu; klik na kućicu na Traci ide US › SR ›
+US.</p></li>
+<li><p><code>AVAIL</code>: RAM prvo u GB, pa u MiB.</p></li>
+<li><p><code>AVAIL DH0:</code> piše "(in memory: no Neo disk on this PC
+yet, gone at restart)". DH0: još nije tvoj SSD: nema drajvera za upis na
+SSD/USB; to je disk od 16 MiB u RAM-u.</p></li>
+<li><p><code>SETENV SAVE test hello</code> dodaje napomenu da ENVARC: na
+ovom računaru traje do restarta. Posle Restarta <code>GETENV test</code>
+sa "not set" je zasad očekivano; RAD: (preživljava soft reset) ili upis
+na USB stick to rešava kasnije.</p></li>
+<li><p>X na Neo DOS-u ga i dalje spušta u taskbar; Neo meni ga vraća. X
+će ga zatvoriti (i osloboditi memoriju) kad stigne
+click-to-front.</p></li>
+<li><p><code>CPU</code>: broj procesora mora da odgovara nitima tvog
+CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan
+manje. Takođe <code>SMP</code> (novo, ili <code>BOOTLOG smp</code>): red
+sa starta "SMP: N processors listed, N running" pa CPU spisak.</p></li>
+<li><p><code>USB</code>: spisak USB uređaja (tastatura, miš, hubovi,
+stick); uporedi sa onim što je uključeno.</p></li>
+</ol>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

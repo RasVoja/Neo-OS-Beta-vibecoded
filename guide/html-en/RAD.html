@@ -50,7 +50,9 @@ x86_64 PC or ARM board.</p>
 Neo DOS and Cabinet; every block has a checksum, a damaged volume is not
 mounted and a message explains why</td>
 <td>the memory-backed block service, the file system service</td>
-<td>to do</td>
+<td><strong>done</strong> (30.11.2026: in the kernel's memory, a CRC-32
+per file, each up to 64 MiB for now;
+<code>AVAIL RAM:</code>/<code>RAD:</code>, <code>MEM</code>)</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -81,6 +83,16 @@ Everything else falls back to level 2, or to an honest message.</p>
 <li>Size: a share of memory, adjustable. A suggestion is one eighth of
 RAM by default (4 GB on a 32 GB PC, 1 GB on an 8 GB Raspberry Pi 5);
 only the files it holds use memory.</li>
+<li>Dynamic (the owner, 30.11.2026): both <code>RAM:</code> and
+<code>RAD:</code> grow and shrink with their files and are taken from
+free RAM; the limit is a setting in ENV:
+(<code>SETENV SAVE rad-max 1/8</code>). Meter and <code>MEM</code> show
+it as used, as older Windows showed its cache, but it speeds work up.
+For level 3 only the used part plus a small margin is reserved.</li>
+<li>Roles (the owner, 30.11.2026): <code>RAM:</code> is the user's
+scratch disk (lost at restart); <code>RAD:</code> is protected for the
+system, documents and ENVARC:. A user may copy a file to
+<code>RAD:</code> for a while and take it back.</li>
 <li>Lock labels apply. Without a hardware key store, files labelled
 Private are not kept in <code>RAD:</code> unless it is encrypted with a
 passphrase.</li>
