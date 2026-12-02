@@ -72,13 +72,22 @@ pub fn absolute(x: Option<u64>, y: Option<u64>, buttons: u64, range: u64) {
     });
 }
 
-/// Wheel steps so far (positive: away from the user). The desk does not
-/// scroll yet; the count shows in the boot log and `USB`.
+/// Wheel steps so far (positive: away from the user).
 pub static WHEEL: core::sync::atomic::AtomicI64 = core::sync::atomic::AtomicI64::new(0);
+/// The tag of a wheel message to the display service (`POINTER_WHEEL` in
+/// neo-rt); a0 is the steps.
+pub const WHEELED: u64 = 13;
 
-/// The wheel turned by `steps`.
+/// The wheel turned by `steps`: the display service passes it on to the
+/// window under the pointer (Neo DOS scrolls back).
 pub fn wheel(steps: i64) {
+    if steps == 0 {
+        return;
+    }
     WHEEL.fetch_add(steps, Ordering::Relaxed);
+    if let Some(port) = &STATE.lock().sink {
+        port.try_send(Message::new(WHEELED, [steps as u64, 0, 0]));
+    }
 }
 
 /// Where the pointer is and its buttons.

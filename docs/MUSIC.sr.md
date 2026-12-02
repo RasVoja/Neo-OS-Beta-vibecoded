@@ -80,7 +80,7 @@ Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod), USB mass
 
 ## Zvuk po nivou: SB16, AWE32, AWE64 / EAX / 5.1
 
-Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga što čujete: **Minimum** = nivo SB16 (16-bitni stereo, 44,1 kHz, softverski MIDI), **Optimalno** = nivo AWE32 (wavetable u stilu EMU8000, 32 glasa, SoundFontovi, reverb i chorus; AWE32 nije imao EAX), **Maksimum** = nivo AWE64 / EAX / 5.1 (64+ glasova, sobe u stilu EAX-a preko OpenAL Soft, 5.1/7.1, malo kašnjenje). Sve ide kroz Sonic Weapon na bilo kom savremenom čipu; ISA kartice se samo emuliraju u Arkadi (DOSBox, 86Box). Šta je svaka kartica zaista imala, i ASIO standard za vrhunske kartice na Maksimumu, su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md#3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica).
+Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga što čujete: **Minimum** = nivo SB16 (16-bitni stereo, 44,1 kHz, softverski MIDI), **Optimalno** = nivo AWE32 (wavetable u stilu EMU8000, 32 glasa, SoundFontovi, reverb i chorus; AWE32 nije imao EAX), **Maksimum** = nivo AWE64 / EAX / 5.1 (64+ glasova, sobe u stilu EAX-a preko OpenAL Soft, 5.1/7.1, malo kašnjenje). Sve ide kroz Sonic Weapon na bilo kom savremenom čipu; ISA kartice se samo emuliraju u Arkadi (DOSBox, 86Box). Šta je svaka kartica zaista imala, i **izvorni ASIO** (ASIO 2 interfejs ugrađen u Sonic Weapon, koraci 420–422), su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md#3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica).
 
 ## Otvorena pitanja
 

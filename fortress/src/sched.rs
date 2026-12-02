@@ -319,7 +319,7 @@ pub fn listing() -> alloc::string::String {
     let Some(s) = guard.as_ref() else { return alloc::string::String::new() };
     let programs = s.threads.iter().filter(|t| t.process.is_some()).count();
     let mut out = alloc::format!(
-        "{} tasks: {} programs, {} in the kernel\n",
+        "{} processes: {} programs, {} in the kernel\n",
         s.threads.len(),
         programs,
         s.threads.len() - programs

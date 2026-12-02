@@ -22,6 +22,8 @@ const R_SHIFT: u16 = 54;
 const L_NEO: u16 = 125;
 const R_NEO: u16 = 126;
 const DELETE: u16 = 111;
+/// Del on the numeric keypad (with Num Lock off), as PCs always took it.
+const KP_DELETE: u16 = 83;
 const ESC: u16 = 1;
 
 static HELD: AtomicU32 = AtomicU32::new(0);
@@ -47,7 +49,7 @@ pub fn wanted(held: u32, code: u16) -> Option<bool> {
     let neo = held & 192 != 0;
     let both_shift = held & 16 != 0 && held & 32 != 0;
     let both_neo = held & 192 == 192;
-    if ctrl && alt && code == DELETE {
+    if ctrl && alt && (code == DELETE || code == KP_DELETE) {
         Some(false)
     } else if ctrl && both_neo && (code == L_NEO || code == R_NEO) {
         // Ctrl+Amiga+Amiga (Amiga, 1985): the second Neo key completes it.

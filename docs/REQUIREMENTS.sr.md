@@ -64,9 +64,30 @@ NBPOS koristi imena Sound Blaster kartica kao laku **meru onoga što čujete**, 
 | **Optimalno: AWE32** | Sound Blaster AWE32 (Creative, 1994, ISA) | SB16 kompatibilnost plus **EMU8000** wavetable sintisajzer: **32 glasa**, **SoundFont** banke učitane u memoriju kartice (512 KB na ploči, više uz SIMM module na dugim modelima), hardverski reverb i chorus | **Nema EAX** (EAX je došao 1998. sa PCI karticom Sound Blaster Live!), nema 3D pozicioni zvuk, nema izlaz 5.1, samo ISA | FluidSynth sa SoundFont 2 bankama, 32 glasa ili više, uključeni reverb i chorus |
 | **Maksimum: AWE64, EAX, 5.1** | Sound Blaster AWE64 (1996/97, ISA) za MIDI; Sound Blaster Live! (1998, PCI) za EAX; Live! 5.1 (2000) i Audigy (2001) za 5.1 | AWE64: **64 glasa** (32 u hardveru, 32 u softveru), SoundFont 2. Live!/Audigy: **EAX** efekti prostora, izlaz 5.1, kasnije ASIO drajveri za muzičke programe | Sam AWE64 **nema EAX ni 5.1**: to su posebne, kasnije kartice. Nijedna kartica nije „AWE64 + EAX + 5.1” | 64–256 glasova u FluidSynthu, sobe u stilu EAX-a i 3D zvuk preko **OpenAL Soft** (EFX), 5.1 i 7.1 preko HDMI-ja, USB-a ili HDA, put sa malim kašnjenjem preko PipeWire / JACK |
 
-**ASIO, standard vrhunskih zvučnih kartica (potvrđeno 30. novembra 2026).** Na nivou Maksimum kartica je vrhunska kartica sa podrškom za **ASIO**: Steinbergov standard *Audio Stream Input/Output* (1997) za vrlo malo kašnjenje, koji koriste studijske i vrhunske kartice (Creative Audigy i novije, ASUS Xonar, RME, Focusrite i druge). Sam ASIO je standard za Windows drajvere; NBPOS daje isto malo kašnjenje klase ASIO (nekoliko milisekundi) preko **PipeWire i JACK**, a Windows muzički programi u Linux kutiji dolaze do njega preko WineASIO (*treba proveriti*). Rade kartice koje imaju Linux drajvere (kartice USB Audio Class skoro uvek).
+**ASIO, standard vrhunskih zvučnih kartica (potvrđeno 30. novembra 2026).** Na nivou Maksimum kartica je vrhunska kartica sa podrškom za **ASIO**: Steinbergov standard *Audio Stream Input/Output* (1997) za vrlo malo kašnjenje, koji koriste studijske i vrhunske kartice (Creative Audigy i novije, ASUS Xonar, RME, Focusrite i druge). NBPOS podržava ASIO **izvorno** (niže), a i svim ostalim programima daje malo kašnjenje klase ASIO (nekoliko milisekundi) preko **PipeWire i JACK**. Rade kartice koje imaju Linux drajvere (kartice USB Audio Class skoro uvek).
 
 **Prave stare kartice.** Izvorni drajveri za ISA Sound Blaster kartice (SB16, AWE32, AWE64) **nisu u planu** za sam sistem: odgovaraju samo veoma starim pločama. U Arkadi DOSBox i 86Box/PCem **emuliraju** SB16 i AWE32 za stare igre i demoe ([GAMES.sr.md](GAMES.sr.md)). PCI Live!/Audigy kartice možda će kasnije raditi preko drajvera Linux kutije (`snd-emu10k1`, *treba proveriti*).
+
+### Izvorni ASIO [lite] (dodato 2. decembra 2026)
+
+NBPOS **izvorno govori ASIO**: ASIO 2 interfejs za drajvere je deo sistema, ne samo most iz Windowsa. Muzički program napravljen za NBPOS otvara ASIO uređaj direktno, isto kao na Windowsu, i dobija bafere same kartice bez miksera između.
+
+- **Zašto je moguće:** u oktobru 2025. Steinberg je objavio ASIO SDK pod dvostrukom licencom, sopstvenom ili **GPLv3**, pa GPLv3 sistem kao što je NBPOS može da nosi ASIO u sopstvenom kodu ([LibreArts](https://librearts.org/2025/11/steinberg-relicenses-vst3-and-asio/), [heise](https://heise.de/-10963451); tačna verzija SDK-a i uslovi *treba proveriti* pre kodiranja). VST 3 je u isto vreme prešao na MIT licencu (VST 3.8), pa muzički programi mogu izvorno da učitavaju i VST 3 dodatke.
+- **Kako radi:** servis *Neo ASIO* u Sonic Weaponu. Sa karticom razgovara preko puta sa malim kašnjenjem (prvo ALSA direktno u Linux kutiji, kasnije sopstveni drajveri Tvrđave) i nudi svaku karticu kao ASIO uređaj sa njenim pravim ulazima, izlazima, frekvencijama (44,1 do 192 kHz gde ih kartica ima) i veličinama bafera (32 do 2048 uzoraka). Jedan program može da uzme karticu u **isključivom režimu** za najmanje kašnjenje; sve ostalo i dalje svira preko PipeWire kada to nije slučaj.
+- **Podešavanja › Zvuk › ASIO:** kartica, veličina bafera, frekvencija, kašnjenje u oba smera u milisekundama (izmereno, ne pogođeno), direktno praćenje gde ga kartica ima i *Daj ovu karticu samo jednom programu*.
+- **Windows programi** u Linux kutiji koriste isti uređaj preko **WineASIO**, pa Reaper, programi klase Cubase i drugi vide jedan ASIO uređaj bilo da su izvorni ili ne (*treba proveriti* za svaki program).
+- **Koje kartice:** svaka kartica sa Linux drajverom: USB Audio Class 2 interfejsi (Focusrite, MOTU, Behringer, većina class-compliant), RME HDSPe i Babyface (Linux drajveri, *treba proveriti*), ASUS Xonar (`snd-oxygen` / `snd-virtuoso`), Creative Audigy i X-Fi (`snd-emu10k1`, `snd-ctxfi`). Na običnom HDA čipu na ploči ASIO takođe radi, sa većim baferima.
+- **Na svakom nivou:** ASIO postoji od Minimuma naviše; profil Maksimum sam bira najmanji stabilan bafer (proba manje i vraća se korak nazad posle prvog prekida zvuka).
+
+**Inspirisano:** Steinberg ASIO (Cubase VST, Windows i Mac OS, 1997), standard malog kašnjenja studijskih kartica; JACK (Linux, 2002); AHI, jedan zvučni interfejs za svaku Amiga karticu (AmigaOS, 1996).
+
+| Korak | Posao |
+| --- | --- |
+| 420 | Servis Neo ASIO: ASIO 2 interfejs iz GPLv3 SDK-a preko puta Sonic Weapona sa malim kašnjenjem; isključivi režim; jedan test program koji snima i pušta |
+| 421 | Podešavanja › Zvuk › ASIO: kartica, bafer, frekvencija, izmereno kašnjenje u oba smera, direktno praćenje; profil Maksimum nalazi najmanji stabilan bafer |
+| 422 | WineASIO most za Windows muzičke programe u Linux kutiji; izvorno učitavanje VST 3 dodataka za NBPOS muzičke programe |
+
+Oko **5 čovek-meseci**: servis 2,5, podešavanja i traženje bafera 1, WineASIO i VST 3 1,5.
 
 ## 4. Grafika: šta crta svaki nivo
 

@@ -908,6 +908,17 @@ fn hid_to_key(u: u8) -> Option<u16> {
         0x50 => 105,
         0x51 => 108,
         0x52 => 103,
+        // The numeric keypad (Num Lock is neo-keys' business).
+        0x54 => 98,
+        0x55 => 55,
+        0x56 => 74,
+        0x57 => 78,
+        0x58 => 96,
+        0x59..=0x5B => (u - 0x59) as u16 + 79,
+        0x5C..=0x5E => (u - 0x5C) as u16 + 75,
+        0x5F..=0x61 => (u - 0x5F) as u16 + 71,
+        0x62 => 82,
+        0x63 => 83,
         0x64 => 86,
         _ => return None,
     })

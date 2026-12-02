@@ -21,6 +21,7 @@ mod fbcon;
 #[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;
+mod memvol;
 #[cfg(target_arch = "x86_64")]
 mod nvme;
 #[cfg(target_arch = "x86_64")]
@@ -77,7 +78,83 @@ pub fn version_text() -> alloc::string::String {
         COMMIT,
         arch::NAME,
         VERSION
-    )
+    ) + &machine_text()
+}
+
+/// The processor and the memory, in one or two lines (About and VER; the
+/// owner's report, 30.11.2026: "a minimal hardware About").
+pub fn machine_text() -> alloc::string::String {
+    let threads = smp::online();
+    let cores = (threads / arch_smt()).max(1);
+    let gb10 = (mem::frame::usable_frames() as u64 * 4096 * 10 + (1 << 29)) / (1 << 30);
+    let mut s = alloc::string::String::new();
+    let brand = cpu_brand();
+    if !brand.is_empty() {
+        s.push_str(&alloc::format!("Processor: {}\n", brand));
+    }
+    s.push_str(&alloc::format!(
+        "Machine: {} core{}, {} thread{}, {}.{} GB RAM\n",
+        cores,
+        if cores == 1 { "" } else { "s" },
+        threads,
+        if threads == 1 { "" } else { "s" },
+        gb10 / 10,
+        gb10 % 10
+    ));
+    s
+}
+
+/// Threads per core (2 with SMT/Hyper-Threading), from CPUID.
+#[cfg(target_arch = "x86_64")]
+fn arch_smt() -> usize {
+    use core::arch::x86_64::__cpuid;
+    let max = __cpuid(0).eax;
+    if max >= 0xB {
+        let l = core::arch::x86_64::__cpuid_count(0xB, 0);
+        // Level type 1 = SMT; EBX = logical processors at that level.
+        if (l.ecx >> 8) & 0xFF == 1 && l.ebx & 0xFFFF != 0 {
+            return (l.ebx & 0xFFFF) as usize;
+        }
+    }
+    if __cpuid(0x8000_0000).eax >= 0x8000_001E {
+        return ((__cpuid(0x8000_001E).ebx >> 8 & 0xFF) + 1) as usize;
+    }
+    1
+}
+#[cfg(not(target_arch = "x86_64"))]
+fn arch_smt() -> usize {
+    1
+}
+
+/// The processor's own name (CPUID brand string), trimmed.
+#[cfg(target_arch = "x86_64")]
+fn cpu_brand() -> alloc::string::String {
+    use core::arch::x86_64::__cpuid;
+    if __cpuid(0x8000_0000).eax < 0x8000_0004 {
+        return alloc::string::String::new();
+    }
+    let mut bytes = [0u8; 48];
+    for (i, leaf) in (0x8000_0002u32..=0x8000_0004).enumerate() {
+        let r = __cpuid(leaf);
+        for (j, v) in [r.eax, r.ebx, r.ecx, r.edx].iter().enumerate() {
+            bytes[i * 16 + j * 4..i * 16 + j * 4 + 4].copy_from_slice(&v.to_le_bytes());
+        }
+    }
+    let end = bytes.iter().position(|&b| b == 0).unwrap_or(48);
+    let text = core::str::from_utf8(&bytes[..end]).unwrap_or("");
+    // Some brands pad with spaces; squeeze them.
+    let mut out = alloc::string::String::new();
+    for w in text.split_whitespace() {
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(w);
+    }
+    out
+}
+#[cfg(not(target_arch = "x86_64"))]
+fn cpu_brand() -> alloc::string::String {
+    alloc::string::String::new()
 }
 
 extern "C" {
@@ -240,9 +317,11 @@ fn run_shell() {
     };
     use process::{Cap, Volume};
     let mut caps = alloc::vec![Cap::Dir(Volume::Boot), Cap::Console];
-    if virtio_blk::sectors().is_some() {
-        caps.push(Cap::Dir(Volume::Disk));
-    }
+    // DH0: is handle 2 (or a placeholder that answers as no volume), RAM:
+    // and RAD: are 3 and 4, so Neo DOS finds them at fixed places.
+    caps.push(Cap::Dir(if virtio_blk::sectors().is_some() { Volume::Disk } else { Volume::Absent }));
+    caps.push(Cap::Dir(Volume::Ram));
+    caps.push(Cap::Dir(Volume::Rad));
     // The display service draws the desk and keeps running beside Neo DOS;
     // the kernel holds its control port and stops it when Neo DOS ends.
     let screen = display::start();
@@ -273,6 +352,10 @@ fn run_shell() {
                 x,
                 y
             );
+            let wheel = pointer::WHEEL.load(core::sync::atomic::Ordering::Relaxed);
+            if wheel != 0 {
+                kprintln!("Wheel: {} steps in all (positive: up).", wheel);
+            }
             #[cfg(target_arch = "x86_64")]
             if usb::PLUGGED.load(core::sync::atomic::Ordering::Relaxed) > 0 {
                 kprintln!(

@@ -336,12 +336,11 @@ November 2026).</strong> At the Maximum level the card is a high-end
 card with <strong>ASIO</strong> support: Steinberg's <em>Audio Stream
 Input/Output</em> standard (1997) for very low latency, used by studio
 and high-end cards (Creative Audigy and later, ASUS Xonar, RME,
-Focusrite and others). ASIO itself is a Windows driver standard; NBPOS
-gives the same ASIO-class low latency (a few milliseconds) through
-<strong>PipeWire and JACK</strong>, and Windows music programs in the
-Linux box reach it through WineASIO (<em>to be checked</em>). The cards
-that work are the ones with Linux drivers (USB Audio Class cards almost
-always).</p>
+Focusrite and others). NBPOS supports ASIO <strong>natively</strong>
+(below), and also gives ASIO-class low latency (a few milliseconds) to
+every other program through <strong>PipeWire and JACK</strong>. The
+cards that work are the ones with Linux drivers (USB Audio Class cards
+almost always).</p>
 <p><strong>Real old cards.</strong> Native drivers for ISA Sound Blaster
 cards (SB16, AWE32, AWE64) are <strong>not planned</strong> for the
 system itself: they only fit very old boards. In the Arcade, DOSBox and
@@ -349,6 +348,83 @@ system itself: they only fit very old boards. In the Arcade, DOSBox and
 demos (<a href="GAMES.html">GAMES.md</a>). PCI Live!/Audigy cards may work
 later through the Linux box drivers (<code>snd-emu10k1</code>, <em>to be
 checked</em>).</p>
+<h3 id="native-asio-lite-added-2-december-2026">Native ASIO [lite]
+(added 2 December 2026)</h3>
+<p>NBPOS speaks <strong>ASIO natively</strong>: the ASIO 2 driver
+interface is part of the system, not only a bridge from Windows. A music
+program built for NBPOS opens an ASIO device directly, the same way it
+would on Windows, and gets the card's own buffers with no mixer in
+between.</p>
+<ul>
+<li><strong>Why it is possible:</strong> in October 2025 Steinberg
+released the ASIO SDK under a dual licence, its own licence or
+<strong>GPLv3</strong>, so a GPLv3 system such as NBPOS can carry ASIO
+in its own code (<a
+href="https://librearts.org/2025/11/steinberg-relicenses-vst3-and-asio/">LibreArts</a>,
+<a href="https://heise.de/-10963451">heise</a>; exact SDK version and
+terms <em>to be checked</em> before coding). VST 3 moved to the MIT
+licence at the same time (VST 3.8), so music programs can load VST 3
+plug-ins natively too.</li>
+<li><strong>How it works:</strong> a <em>Neo ASIO</em> service in Sonic
+Weapon. It talks to the card through the low-latency path (ALSA direct
+in the Linux box first, the Fortress's own drivers later) and offers
+each card as an ASIO device with its real inputs, outputs, sample rates
+(44.1 to 192 kHz where the card has them) and buffer sizes (32 to 2048
+samples). One program can take the card in <strong>exclusive
+mode</strong> for the lowest latency; everything else keeps playing
+through PipeWire when it does not.</li>
+<li><strong>Settings › Sound › ASIO:</strong> the card, buffer size,
+sample rate, the round-trip latency in milliseconds (measured, not
+guessed), direct monitoring where the card has it, and <em>Give this
+card to one program only</em>.</li>
+<li><strong>Windows programs</strong> in the Linux box use the same
+device through <strong>WineASIO</strong>, so Reaper, Cubase-class
+programs and others see one ASIO device whether they are native or not
+(<em>to be checked</em> per program).</li>
+<li><strong>Which cards:</strong> every card with a Linux driver: USB
+Audio Class 2 interfaces (Focusrite, MOTU, Behringer, most
+class-compliant ones), RME HDSPe and Babyface (Linux drivers, <em>to be
+checked</em>), ASUS Xonar (<code>snd-oxygen</code> /
+<code>snd-virtuoso</code>), Creative Audigy and X-Fi
+(<code>snd-emu10k1</code>, <code>snd-ctxfi</code>). On a plain onboard
+HDA chip ASIO also works, with larger buffers.</li>
+<li><strong>On every level:</strong> ASIO is there from Minimum on; the
+Maximum profile picks the smallest stable buffer by itself (it tries
+smaller ones and steps back after the first dropout).</li>
+</ul>
+<p><strong>Inspired by:</strong> Steinberg ASIO (Cubase VST, Windows and
+Mac OS, 1997), the low-latency standard of studio cards; JACK (Linux,
+2002); AHI, one sound interface for every Amiga card (AmigaOS,
+1996).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>420</td>
+<td>Neo ASIO service: the ASIO 2 interface from the GPLv3 SDK over Sonic
+Weapon's low-latency path; exclusive mode; one test program that records
+and plays back</td>
+</tr>
+<tr class="even">
+<td>421</td>
+<td>Settings › Sound › ASIO: card, buffer, rate, measured round-trip
+latency, direct monitoring; the Maximum profile finds the smallest
+stable buffer</td>
+</tr>
+<tr class="odd">
+<td>422</td>
+<td>WineASIO bridge for Windows music programs in the Linux box; native
+VST 3 hosting for NBPOS music programs</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>5 person-months</strong>: the service 2.5, settings and
+buffer search 1, WineASIO and VST 3 1.5.</p>
 <h2 id="4-graphics-what-each-level-draws">4. Graphics: what each level
 draws</h2>
 <ul>

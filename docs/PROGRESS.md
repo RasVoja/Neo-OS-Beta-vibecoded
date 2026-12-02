@@ -1,6 +1,6 @@
 # Progress log
 
-Neo OS Lite is coded in small steps. Each step must build and pass its boot
+Neo Boing Platinum OS Lite is coded in small steps. Each step must build and pass its boot
 test before the next one starts. This file says where the work stopped, so the
 next session can pick it up without asking.
 
@@ -388,7 +388,7 @@ x86_64)" -append neo.shell`.
 - A directory handle now names its volume: the boot image (`BOOT:`) or the
   disk (`DH0:`). `open`, `read`, `list` and `spawn` work the same on both;
   a file read from the disk is held in memory while a handle refers to it.
-- The disk now has its own contents (README "Neo OS Lite disk DH0:" and the
+- The disk now has its own contents (README "Neo Boing Platinum OS Lite disk DH0:", old name at the time and the
   programs), built by `make-bootfs.sh ARCH disk`.
 - Neo DOS 0.2 gets the disk as handle 2 when there is one. New commands:
   `CD vol:` (or just `vol:`), `INFO` (volumes and sizes), and `DIR vol:`.
@@ -901,7 +901,7 @@ are covered; next is trying the image on real machines.
   8c that needs nothing more than the desk.
 - Her head is the logo at the left end of the Bar; the first window shows
   her beside the name "Neo Boing Platinum OS Lite". The name also replaces
-  "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
+  the old name "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
   the boot image and the disk.
 - The display self-test checks her colours in her place, that her frame
   changes, and the greeting bubble, on both architectures.
@@ -1902,6 +1902,22 @@ where the boot stopped, so:
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
 
+33. Osternostalgie, the East European space-age look (planned 30 November
+   2026, low priority), steps 412 to 418, no new programs: 412 the look
+   (poster red, cream, cosmic navy, plastic-case windows, lamp gadgets,
+   crayon space-poster backdrops); 413 Neo DOS KC mode; 414 the
+   five-year plan progress bar and Sputnik; 415 Planetarium and Laser
+   show screensavers and the lens; 416 the cassette-deck Gramophone
+   skin; 417 Comrade Robi (*"Yes, comrade!"*), Dijana the cosmonaut,
+   *Peak 1989* and the eggs; 418 picker, tone check, help, demo tab and
+   video at a milestone. Retro look, not a political message; Yugoslavia
+   (Galaksija, Yugo, self-management) is a separate later theme,
+   Yugonostalgia, not part of this one. Inspired
+   by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (GDR, about
+   1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
+   Carl Zeiss Jena planetarium projectors (from 1923). About 3
+   person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
@@ -2197,3 +2213,106 @@ already `VER`, so the new steps are 138 to 147.)
   menu (Macintosh, 1984).
 - Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
   stops with 0 on the reset), and sends Ctrl+Neo+Neo to a USB keyboard.
+
+## Fixes from the third Threadripper report
+
+The owner tested build 86ec405 on 30 November 2026 (photos in the
+project). Fixed:
+
+- Neo menu › Restart switched the PC off. A restart now tries the
+  chipset's warm reset first (port 0xCF9: 0x02, then 0x06), then the ACPI
+  reset register if it is another port or value, then the keyboard
+  controller, then a triple fault; it never writes 0x0E (the full reset
+  that cuts the power, after which some boards stay off) unless it is the
+  hard reset (Shift+Shift+Esc). Each try is written on the screen first,
+  so a photo shows how far it got.
+- `AVAIL` printed the same table as `MEM`: it now gives one line, what is
+  free (as AmigaDOS's AVAIL is short); `MEM` keeps the table.
+- `VER ALL` showed `runne`: a `$VER:` string cut by the end of a piece of
+  the file is now read whole from the next piece.
+- Names: the threads are *processes* (`PROCS`, also `TASKS`, `STATUS`,
+  `PS`, first line "N processes: ..."), the Meter tile says *Procesi ·
+  Processes*; *tasks* (Zadaci) stay for the owner's own workflow.
+- Neo DOS 0.7.
+- A numbered test list for the next build is in
+  [REAL-PC-TEST.md](REAL-PC-TEST.md) (4f) and its Serbian copy.
+
+## The close animation
+
+The owner asked (30 November 2026) for a small animation when a window
+closes. A closed window's outline now shrinks to its middle in six
+frames (about a tenth of a second), two outlines a step apart, in the
+accent colour, whether it is closed with its X, by its program or with
+Neo+W. A close box for widgets comes with the widgets themselves.
+Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).
+
+## Fixes from the fourth report (30 November 2026)
+
+- `AVAIL` lists every volume after the RAM line: `DH0:` with its free
+  space in MiB and GB, `BOOT:` as read only (as AmigaDOS's INFO lists the
+  disks).
+- The Meter tile shows RAM in GB from 4 GB up ("0.1 / 63.8 GB").
+- The kernel is version 0.1 now ("Kernel: Fortress 0.1.0"), as the
+  release (0.1-dev).
+- About turns the Welcome window into an About page: the system's name,
+  the release, the test build (date, commit, processor) and the kernel,
+  as the kernel tells them (the same lines as `VER`; the display service
+  may ask for the version only). It is the first, early piece of a
+  future **Sysinfo and Benchmark** tool (processor, memory, disks, the
+  graphics card, a short speed test), planned next. Help turns the same
+  window into a help page (the main Neo DOS commands, the keys,
+  Restart, where the guide is) and Dijana gives the next of five tips at
+  every Help.
+- The ISO carries the user guide as HTML (`guide/index.html`, English and
+  Serbian), to open from the stick on any computer; video and built-in
+  HTML guides come later.
+
+## Fixes from the fifth report (30 November 2026)
+
+The owner's test of ISO 136a3f5 on the Threadripper: VER ALL, AVAIL per
+volume, BOOTLOG usb and the GUI Restart work. Fixed after it:
+
+- About and `VER`: the processor (CPUID brand), cores and threads (CPUID
+  leaf 0xB or 0x8000001E for threads per core) and the RAM in GB, a first
+  step towards a Sysinfo and Benchmark tool.
+- `MEM` leads with GB and the percentage; the table follows as details.
+  `AVAIL <volume>` shows only that volume; under 1 GB in MiB only.
+- The Meter's "Procesi · Proc." label leaves room for the number.
+- Neo menu › Neo DOS (first item) brings Neo DOS back; its X puts it on the
+  Bar, since Neo DOS cannot start again yet.
+- Help: each line is a command; a click runs it in Neo DOS (the display
+  service may type into the console, call 18 with a2 = 1 for key focus),
+  and Dijana wakes and sniffs for 3 s.
+- The Calculator sits under the Meter on desks 682 pixels high and more.
+- USB keypad keys (HID 0x54 to 0x63); Ctrl+Alt+keypad Del resets.
+- Kept for the next build: a faster Restart, window resize (step 139).
+  Idea for later: a "Zen index" after the benchmark (78 lines of BOOTLOG,
+  the owner's joke on 42).
+- Test list: [REAL-PC-TEST.md](REAL-PC-TEST.md) (4g) and its Serbian copy.
+
+## Serbian Cyrillic keyboard and the mouse wheel (30 November 2026)
+
+The owner's priorities after the fifth report ("equality of the scripts").
+
+- Serbian Cyrillic layout in neo-keys (љ њ е р т з у и о п ш ђ, а с д ф г
+  х ј к л ч ћ ж, ѕ џ ц в б н м); Left Alt + Shift and the Bar's box go US ›
+  SR (Latin) › СР (Cyrillic) › US. The font gains all Serbian Cyrillic
+  letters. Layout op 4 sets Cyrillic. Full Cyrillic support (menus, a
+  Cyrillic UI language) comes later.
+- The mouse wheel: the kernel passes wheel steps (USB report protocol,
+  virtio REL_WHEEL) to the display service (`POINTER_WHEEL`, 13), which
+  hands them to the window under the pointer (`EVENT_WHEEL`, 20). Neo DOS's
+  terminal keeps 300 lines and scrolls back three lines a step, with a bar
+  on the right; new text or a key brings the live screen back.
+- Inspired by: the Serbian Cyrillic layout (Yugoslav standard JUS, 1980s),
+  the scroll wheel (Microsoft IntelliMouse, 1996).
+- Window resize (step 139) stays on its branch: growing and the double
+  click work, the drag back to its own size does not pass the test yet.
+
+
+## BENCH and RAM:/RAD: level 1 (30 November 2026)
+
+- `BENCH` in Neo DOS: ten mixed memory tests (copies of 4 KiB, 64 KiB, 1 MiB and 16 MiB; copies that are not aligned; small copies of random size 1-256 bytes; fill; read; an overlapping copy backwards), each a quarter of a second, in MB/s, and one "Neo memory score" (average MB/s / 10). Inspired by: SysInfo (Amiga, 1990s), AIDA64 cache and memory benchmark (PC, 2010), mbw (Linux, 2006).
+- `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
+- AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
+- Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.

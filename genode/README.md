@@ -29,7 +29,7 @@ that trial.
 2. `tool/create_builddir x86_64`, then in `build/x86_64/etc/build.conf`
    set `KERNEL ?= sel4`, `BOARD ?= pc`, comment out `-no-kvm` if your
    QEMU rejects it, and add
-   `REPOSITORIES += /path/to/NeoOS/genode/repos/neo`.
+   `REPOSITORIES += /path/to/Neo-OS-Beta-vibecoded/genode/repos/neo`.
 3. `GENODE_DIR=/path/to/genode scripts/test-genode-x86_64.sh`
 
 The expected output includes:
