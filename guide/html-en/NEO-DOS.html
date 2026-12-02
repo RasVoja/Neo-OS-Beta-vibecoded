@@ -58,8 +58,8 @@ computers.</p>
 <code>TIME</code>, <code>BOOTLOG</code> (also <code>BOOT.LOG</code>),
 <code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
 (or <code>AVAIL</code>), <code>TASKS</code> (or <code>STATUS</code>),
-<code>VERSION</code> (or <code>VER</code>), <code>HELP</code>,
-<code>ENDCLI</code>, and the hidden ones in the <a
+<code>VERSION</code> (or <code>VER</code>), <code>GURU</code>,
+<code>HELP</code>, <code>ENDCLI</code>, and the hidden ones in the <a
 href="EASTER-EGGS.html">Hidden Treasure</a> (<code>BOING</code>,
 <code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
 <code>ULLA</code>, <code>KNIGHT</code>). Source:
@@ -131,6 +131,25 @@ terminal scrolls), <code>BOOTLOG 2</code> one page of 20.
 its header line as a device; the Meter calls them <em>Tasks</em> too.
 <code>MEM</code> adds the total in GB and the share in use:
 <code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
+<p>Since 2 December 2026: <strong>the Grim Reaper and
+<code>GURU</code></strong>. When the system has to stop a program (it
+read memory it may not, divided by zero, jumped nowhere), Neo DOS
+carries on and shows a calm box: which program, why, where, and its
+<strong>Guru Meditation</strong> number, <code>#0000000E.0000004D</code>
+(the first half says what went wrong: the CPU exception on x86_64, the
+exception class on ARM; the second the low half of the address).
+<code>GURU</code> shows the last report again, with how many programs
+were stopped since start; <code>GURU AGAIN</code> runs that program
+again (the <em>Restart</em> of the AmigaOS 4 requester); just typing on
+is <em>Continue</em>; <code>GURU OFF</code> keeps the next ones to one
+line and <code>GURU ON</code> brings the box back (also as
+<code>REAPER</code>). No red, no blinking, nothing to click away. If the
+kernel itself stops, the screen ends with a framed <em>Software
+Failure</em> box and a number whose bit 31 is set, the Amiga's sign of a
+dead end. A window on the desk comes in steps 490 to 494 (<a
+href="AMIGA.html">AMIGA.md</a> A11). <em>Inspired by: Guru Meditation
+(AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+4.0, Hyperion Entertainment, 2006).</em></p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>

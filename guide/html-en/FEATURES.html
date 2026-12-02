@@ -122,7 +122,12 @@ console and a boot test in CI.</li>
 <li>CPU exceptions, own page tables, stack guard page, all physical
 memory managed, kernel heap, timer, preemptive scheduler.</li>
 <li>Programs in user mode, one address space each; a crash stops only
-that program.</li>
+that program, and the <strong>Grim Reaper</strong> box in Neo DOS says
+which, why and where, with its <strong>Guru Meditation</strong> number
+(<code>GURU</code>, <code>GURU AGAIN</code>, <code>GURU OFF</code>); a
+kernel stop shows a calm <em>Software Failure</em> box with the number.
+<em>Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper
+(AmigaOS 4.0, 2006).</em> See <a href="AMIGA.html">AMIGA.md</a> A11.</li>
 <li>Named message ports and capabilities; shared-memory rings for large
 messages.</li>
 <li>Rust runtime (<code>neo-rt</code>), ELF loader, programs loaded from
@@ -146,7 +151,8 @@ Calculator tiles, drawn through a back buffer (no flicker); Dijana on
 the Bar, with tips after errors and a good night at shutdown; the Neo
 menu (About, Help, Restart, Shut down; Ctrl + both Neo keys restarts as
 on the Amiga); windows close with their close box, minimize to the Bar
-and are listed on it.</li>
+and are listed on it, change size by their edges and corner, and a
+double click on the title bar maximizes them.</li>
 <li>Bootable hybrid ISO for BIOS and UEFI (GRUB, Multiboot2), tested in
 CI with SeaBIOS and OVMF.</li>
 <li>The desk on the screen the boot loader sets up (UEFI GOP or
@@ -1625,6 +1631,9 @@ Platinum OS</em> (small type, planned with the platinum piece, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
 in About and at the end of the videos. The motto <em>Every idea has its
 place</em> stays with DreamCatcher.</li>
+<li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
+(Unless you catch a Grim Reaper, and even then only that one program
+goes.)</em></li>
 <li><strong>Neo Zen</strong> (added 30 November 2026): ten lines on how
 we build it, slogan <em>Neo Zen: less waiting, more making</em>, moniker
 <em>the calm OS</em>; how NBPOS stands against Windows 11 and Linux

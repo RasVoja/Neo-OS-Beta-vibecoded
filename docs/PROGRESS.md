@@ -1937,6 +1937,26 @@ where the boot stopped, so:
    1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
    Carl Zeiss Jena planetarium projectors (from 1923). About 3
    person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+34. Guru Meditation and the Grim Reaper on the desk (planned 2 December
+   2026, HIGH priority, first part done in Neo DOS and the kernel),
+   steps 490 to 494, no new programs: 490 the Grim Reaper window: when a
+   program on the desk is stopped, its window turns into a calm
+   requester in the theme's colours (never red, never blinking, never
+   takes the keyboard) with the program, the reason and the Guru
+   number, and Continue, Restart, Details and Copy report; 491 Details:
+   registers and a stack trace (frame pointers, names from the ELF when
+   it has them) and *Save report* as a text file for bug reports; 492
+   services and drivers: Guardian (step 358) restarts a crashed service
+   and the Bar shows one quiet note instead of a window; 493 the kernel
+   Guru screen in the desk's font, with the Serbian line, the number
+   kept on RAD: and shown once at the next start ("Last time the
+   system stopped: Guru Meditation #8000000E..."), as the Amiga showed
+   the Guru after a reset; 494 Settings (Calm, the default; Classic, the
+   red frame for fans, off with reduced motion; Quiet, one line), help,
+   a demo page and a video at a milestone. Inspired by: Guru Meditation
+   (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+   4.0, Hyperion Entertainment, 2006). About 4 person-months. See
+   [AMIGA.md](AMIGA.md) A11.
 
 ## Reset keys and console print lock
 
@@ -2363,3 +2383,12 @@ edges and corners, and that a double click on the title bar maximize.
 - Finished 2 December 2026: the size counts the pointer's last place when the
   button goes up (a quick move and release can come in one report), the
   display's control port holds 256 reports so no press or release is lost.
+
+
+## Guru Meditation and the Grim Reaper (2 December 2026)
+
+- A program the system stops gets a **Guru Meditation** number: the first half is what went wrong (the CPU exception on x86_64, the exception class on AArch64), the second the low half of the address. The kernel log says `Grim Reaper: Guru Meditation #0000000E.0000004D; the system carries on.` and keeps the last report (kernel call 28, `HW_LAST_STOP` = 5).
+- Neo DOS shows the **Grim Reaper box** after `... was stopped by the system`: the program, the reason, where, the number, and what to do. `GURU` shows it again with the count since start, `GURU AGAIN` runs the program again, `GURU OFF` and `GURU ON` switch between one line and the box. Calm on purpose: no red, no blinking, nothing to click away.
+- A kernel stop ends with a framed *Software Failure* box and a number with bit 31 set (a dead end, as on the Amiga): the CPU exception and address, or the source line for a panic in the kernel's own code; the real reason stays first and *Don't panic* last.
+- Tests: the boot tests check the number on both machines, the box, `GURU`, `GURU OFF` and `GURU AGAIN`.
+- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 34). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
