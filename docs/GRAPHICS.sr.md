@@ -27,6 +27,14 @@ Na Amigi je grafička kartica bilo kog proizvođača radila sa svakim programom 
 
 Starije kartice služi isti sloj, kroz **put kompatibilnosti**: OpenGL 2.1 (i 1.2 za najjednostavnije programe) na starijim Mesa drajverima, za Intel GMA (klasa X3100 i novije), ATI Radeon X1000 i NVIDIA GeForce 6 i 7, i softversko crtanje (llvmpipe) kao poslednja rezerva. Na takvim karticama Sto radi bez efekata na 1024 x 768 ili 1920 x 1080, 24 bita, a Vulkan programi se ne nude. Procesorska strana je u [INSTALLER.sr.md](INSTALLER.sr.md), odeljak *Neo for Retro PC*.
 
+## Grafika po nivou (Minimum, Optimalno, Maksimum)
+
+- **Minimum:** OpenGL 2.1 (put kompatibilnosti iznad), efekti isključeni; bez drajvera, framebuffer pri paljenju.
+- **Optimalno:** Vulkan 1.1 ili noviji, ili bar OpenGL 3.3; svi efekti stola na 1920×1080, 60 Hz.
+- **Maksimum:** najnoviji Vulkan koji drajver nudi (danas Vulkan 1.4, *treba proveriti* za svaku karticu); referentna kartica Intel Arc B580, 12 GB.
+
+Nivo se pronalazi pri svakom paljenju i sto se sam podešava prema njemu; detalji i ručni izbor su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md).
+
 ## Demo i video
 
 Planirano: `docs/html/sr/demo/neo-rtg.html` (EN: `neo-rtg.html`) koji pokazuje zapis mogućnosti tri kartice i kako se podešavanja ekrana menjaju sa svakim profilom; video od 0:40 snimljen iz njega, označen „plan, još nije kodirano“. Renderuje se na sledećoj prekretnici, ne sada.

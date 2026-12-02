@@ -402,6 +402,19 @@ href="WIDGETS.sr.html">WIDGETS.sr.md</a>, W4.</p>
 <li>M7 Disk režim (koraci 310 do 315); deo za fajlove i radio može da
 počne odmah posle koraka 2.</li>
 </ol>
+<h2 id="zvuk-po-nivou-sb16-awe32-awe64--eax--51">Zvuk po nivou: SB16,
+AWE32, AWE64 / EAX / 5.1</h2>
+<p>Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga
+što čujete: <strong>Minimum</strong> = nivo SB16 (16-bitni stereo, 44,1
+kHz, softverski MIDI), <strong>Optimalno</strong> = nivo AWE32
+(wavetable u stilu EMU8000, 32 glasa, SoundFontovi, reverb i chorus;
+AWE32 nije imao EAX), <strong>Maksimum</strong> = nivo AWE64 / EAX / 5.1
+(64+ glasova, sobe u stilu EAX-a preko OpenAL Soft, 5.1/7.1, malo
+kašnjenje). Sve ide kroz Sonic Weapon na bilo kom savremenom čipu; ISA
+kartice se samo emuliraju u Arkadi (DOSBox, 86Box). Šta je svaka kartica
+zaista imala, i <strong>izvorni ASIO</strong> (ASIO 2 interfejs ugrađen
+u Sonic Weapon, koraci 420–422), su u <a
+href="REQUIREMENTS.sr.html#3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica">REQUIREMENTS.sr.md</a>.</p>
 <h2 id="otvorena-pitanja">Otvorena pitanja</h2>
 <ul>
 <li>Koji Neo zvučni API vide programi u Linux boxu (kompatibilan sa
