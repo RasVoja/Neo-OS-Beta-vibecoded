@@ -345,41 +345,47 @@ pub fn exit_qemu(success: bool) {
     unsafe { outb(0xf4, if success { 0x10 } else { 0x11 }) };
 }
 
-/// Restarts the PC. A soft reset pulses the CPU reset line through the
-/// keyboard controller (what Ctrl+Alt+Del did on a PC AT), then tries the
-/// chipset's reset port; a hard reset tries the chipset's full reset first,
-/// which also restarts the devices. If nothing works the CPU is made to fail
-/// three times in a row, which resets it.
+/// Restarts the PC. Each way is named on the screen first, so a photo
+/// shows how far it got on a PC that does not restart (the owner's
+/// Threadripper switched off on Restart, 30.11.2026).
+///
+/// A soft reset tries, in turn: the chipset's warm reset (port 0xCF9: 0x02
+/// then 0x06, the way most PCs and AMD chipsets restart), the FADT's ACPI
+/// reset register if it is another port or value, and the keyboard
+/// controller's reset line (what Ctrl+Alt+Del did on a PC AT). It never
+/// writes 0x0E to 0xCF9: that full reset cuts the power and some boards
+/// then stay off. A hard reset (Shift+Shift+Esc) does use it, after the
+/// warm reset. If nothing works the CPU is made to fail three times in a
+/// row (a triple fault), which resets it.
 pub fn reset(hard: bool) -> ! {
+    crate::kprintln!("Restart: chipset warm reset (0xCF9 = 0x06)...");
     unsafe {
         asm!("cli", options(nomem, nostack));
-        // The firmware's own way first (step 138): the FADT's reset
-        // register, when it is an I/O port.
-        if let Some((port, value)) = crate::acpi::reset_register() {
-            outb(port, value);
-            delay_us(50_000);
-        }
-        let kbc = || {
-            for _ in 0..100_000 {
-                if inb(0x64) & 2 == 0 {
-                    break;
-                }
-            }
-            outb(0x64, 0xFE);
-            delay_us(50_000);
-        };
         let chipset = |v: u8| {
+            outb(0xCF9, v & !0x04);
+            delay_us(1_000);
             outb(0xCF9, v);
-            delay_us(50_000);
+            delay_us(500_000);
         };
+        chipset(0x06);
+        if let Some((port, value)) = crate::acpi::reset_register().filter(|&r| r != (0xCF9, 0x06)) {
+            crate::kprintln!("Restart: ACPI reset register ({:#x} = {:#x})...", port, value);
+            outb(port, value);
+            delay_us(500_000);
+        }
+        crate::kprintln!("Restart: keyboard controller...");
+        for _ in 0..100_000 {
+            if inb(0x64) & 2 == 0 {
+                break;
+            }
+        }
+        outb(0x64, 0xFE);
+        delay_us(500_000);
         if hard {
-            chipset(0x0E);
-            kbc();
-        } else {
-            kbc();
-            chipset(0x06);
+            crate::kprintln!("Restart: chipset full reset (0xCF9 = 0x0E)...");
             chipset(0x0E);
         }
+        crate::kprintln!("Restart: triple fault.");
         let idt = [0u8; 10];
         asm!("lidt [{}]", "int3", in(reg) idt.as_ptr(), options(noreturn));
     }
