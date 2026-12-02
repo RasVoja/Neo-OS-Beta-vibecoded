@@ -27,6 +27,7 @@ Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sist
 | Piši, pošalji, pričaj: Pero u tri režima, Pismo (pošta) i Razgovor (čet bez naloga), plan sa demoom i videom 0:47 | [strana](docs/WRITE-SEND-TALK.sr.md) · [demo](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) · [video](docs/video/sr/NBPOS-pisi-posalji-pricaj-sr.mp4) | [page](docs/WRITE-SEND-TALK.md) · [demo](docs/html/en/demo/neo-write-send-talk.html) · [video](docs/video/en/NBPOS-write-send-talk-en.mp4) |
 | Zadaci, temperatura i Mapa: plan sa demoom i videom 0:40 | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) |
 | Iz MorphOS-a: sedam malih radosti, plan sa demoom i videom 0:36 | [strana](docs/MORPHOS.sr.md) · [demo](docs/html/sr/demo/neo-morphos.html) · [video](docs/video/sr/NBPOS-iz-morphos-a-sr.mp4) | [page](docs/MORPHOS.md) · [demo](docs/html/en/demo/neo-morphos.html) · [video](docs/video/en/NBPOS-from-morphos-en.mp4) |
+| Iz Atarija, p.OS-a, Amithlona i Amiga Anywhere-a: GEM pogodnosti, Atari kutija u Arkadi, režim Strana u Peru, MIDI od prvog minuta, pospremanje posle programa, klasična sesija iz menija za pokretanje, Neo Anywhere programi (plan, koraci 345 do 354) | [Atari strana](docs/ATARI.sr.md) · [MorphOS strana, nov deo](docs/MORPHOS.sr.md) | [Atari page](docs/ATARI.md) · [MorphOS page, new part](docs/MORPHOS.md) |
 | Instaler, drajveri i jedan kit: plan sa demoom i videom 0:45 | [instaler](docs/INSTALLER.sr.md) · [kit](docs/LOOK-AND-KIT.sr.md) · [demo](docs/html/sr/demo/neo-instaler.html) · [video](docs/video/sr/NBPOS-instaler-kit-sr.mp4) | [installer](docs/INSTALLER.md) · [kit](docs/LOOK-AND-KIT.md) · [demo](docs/html/en/demo/neo-installer.html) · [video](docs/video/en/NBPOS-installer-kit-en.mp4) |
 | Napredne funkcije: meni pri pokretanju, Uređivač pokretanja, Stack & Tile, jedna skripta za svaki program i još, plan sa demoom i videom 0:47 | [strana](docs/ADVANCED.sr.md) · [demo](docs/html/sr/demo/neo-napredno.html) · [video](docs/video/sr/NBPOS-napredno-sr.mp4) | [page](docs/ADVANCED.md) · [demo](docs/html/en/demo/neo-advanced.html) · [video](docs/video/en/NBPOS-advanced-en.mp4) |
 | Kako će pomoć raditi u sistemu (F1, slike pravog ekrana, bez mreže) | [docs/HELP.sr.md](docs/HELP.sr.md) | [docs/HELP.md](docs/HELP.md) |
@@ -46,11 +47,26 @@ Lite je deo koji se gradi i testira sada. Preuzima sve iz ranije pune i Pro verz
 
 Programi koji već postoje za Linux (igre, Kdenlive, GIMP, gThumb, qBittorrent, Hydrogen i drugi) rade u **Linux kutiji** preko Flatpaka, pod Neo imenima i sa Neo pravilima privatnosti, dok ne nastanu izvorne verzije. Vidi [docs/FEATURES.sr.md](docs/FEATURES.sr.md), [docs/GAMES.sr.md](docs/GAMES.sr.md), [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) i [docs/MUSIC.sr.md](docs/MUSIC.sr.md).
 
+### Sistemski zahtevi: Minimum, Optimalno, Maksimum (procena)
+
+*Leti na svakoj klasi.* Cela tabela, tri generacije klasa, ARM, zvuk i automatsko prepoznavanje nivoa su u [docs/REQUIREMENTS.sr.md](docs/REQUIREMENTS.sr.md).
+
+| | **Minimum** | **Optimalno** | **Maksimum** |
+| --- | --- | --- | --- |
+| Procesor | Athlon 64 X2 ili Core 2 (2005–2006), samo 64-bitni | AMD Zen 2 ili Intel Core 10. gen. | Threadripper klasa ili vrhunski Intel Core 10. gen. (referenca: Threadripper PRO 3945WX) |
+| Memorija | 4 GB | 16 GB | 64 GB (referenca), 128 GB+ za težak video |
+| Najbrže skladište klase | SATA II SSD, Ultra320 SCSI; IDE/PATA radi | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10. gen.) | NVMe PCIe 4.0, više diskova |
+| Grafika | OpenGL 2.1 | Vulkan, ili bar OpenGL 3.3 | Najnoviji Vulkan koji drajver nudi (referenca: Intel Arc B580) |
+| Zvuk | Nivo Sound Blaster 16 | Nivo AWE32 (wavetable, SoundFont) | Nivo AWE64 / EAX / 5.1, malo kašnjenje klase ASIO |
+| ARM (neprovereno) | Raspberry Pi 3/4 | Raspberry Pi 5 | Najjači ARM sa otvorenim drajverima |
+
+Imena Sound Blaster kartica su mera onoga što čujete, preko zvučnog sloja Sonic Weapon na bilo kom savremenom čipu; stare ISA kartice se samo emuliraju u Arkadi. NBPOS pri svakom paljenju pronalazi svoj nivo i sam se podešava (pregazi se u Podešavanja › Ovaj računar › Nivo, ili komandom `LEVEL` u Neo DOS-u).
+
 ### Šta očekivati na današnjem hardveru (procena)
 
 Ciljevi za planiranu radnu površinu Lite 1.0, još ne merenja; cela tabela i napomene su u [docs/FEATURES.sr.md](docs/FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
 
-| | **Raspberry Pi 5**, 8 GB (minimum) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
+| | **Raspberry Pi 5**, 8 GB (optimalni ARM) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
 | --- | --- | --- | --- |
 | Od paljenja do stola | oko 10–15 s sa SSD-a | oko 5–8 s | oko 5–8 s |
 | Glatka radna površina na 60 Hz | 1080p, svi efekti | 1440p, svi efekti | 4K, svi efekti |
@@ -89,6 +105,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Samo otvori kutiju s alatom i radi.*
 - *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
 - *Majstor za sve.* (jedan sistem za poštu, školu, video, muziku, igre i retro)
+- *Leti na svakoj klasi.* (od Athlona 64 X2 do Threadrippera, [docs/REQUIREMENTS.sr.md](docs/REQUIREMENTS.sr.md))
 
 - *OS od ljudi, za ljude.* (uz platinastu lopticu)
 - *Nismo iz svemira, ali naš OS jeste.* (omaž Planu 9)
@@ -147,6 +164,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Iz MorphOS-a**, sedam malih radosti: ISO montiran desnim klikom, traka putanje u Ormaru Pro, meniji na dugmićima prozora, istorija ostave na Traci, Amiga emulacija u prozoru, čarobnjak za Amigu u Arkadi u jednom koraku, i ceo disk kao jedan fajl za rezervne kopije ([docs/MORPHOS.sr.md](docs/MORPHOS.sr.md)).
 
+**Iz Atarija: snaga za narod.** Uz izglede GEM, MiNT i Štamparski sto: *Pokreni sa parametrima*, funkcijski taster po programu, živ ikonizovan prozor, otvoren drag and drop protokol, Atari kutija u Arkadi sa slobodnim EmuTOS-om, režim Strana u Peru u duhu Calamusa sa Štamparskom sobom, i MIDI od prvog minuta. Iz p.OS-a, Amithlona i Amiga Anywhere-a: pospremanje posle programa, klasična sesija pravo iz menija za pokretanje i mali Neo Anywhere programi u WebAssembly-ju ([docs/ATARI.sr.md](docs/ATARI.sr.md), [docs/MORPHOS.sr.md](docs/MORPHOS.sr.md)).
+
 **Jedan izgled, jedan kit:** svaki Neo program koristi iste kontrole, ikone, obaveštenja i jedan fajl teme, kao što su MUI i MagicWB radili za Amigu ([docs/LOOK-AND-KIT.sr.md](docs/LOOK-AND-KIT.sr.md)). **Sa štapića na disk:** grafički Instaler koji nacrta tvoje diskove, nikad ne dira Windows, ceo plan kaže običnim rečenicama i može da ga vrati, plus pregled hardvera koji nudi prave drajvere sa izvorom i licencom ([docs/INSTALLER.sr.md](docs/INSTALLER.sr.md)). Instalera još nema; ovo je plan.
 
 **Još dublje:** drži Esc pri pokretanju za meni sa *Pokreni kao poslednji put kad je radilo*; vidi i menjaj celo pokretanje sistema u Uređivaču pokretanja, sa sekundama koje svaki red košta; slepi prozore sa Stack & Tile; pusti da jedna skripta upravlja svakim otvorenim programom, kao ARexx; štampaj na bilo kom mrežnom štampaču bez drajvera; montiraj Raspberry Pi kao disk `PI:` ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md)). Plan, još nije kodirano; AxRT je za 2.0.
@@ -179,11 +198,12 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
 | [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), Album (gThumb); FilmCraft za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
-| [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom |
+| [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |
+| [docs/WIDGETS.sr.md](docs/WIDGETS.sr.md) | Vidžet režim za svaki program, muzički vidžet, medijski tasteri i glasovne komande |
 | [docs/APP-NAMES.sr.md](docs/APP-NAMES.sr.md) | Jednostavna imena programa i na čemu je koji zasnovan |
 | [docs/KIDS.sr.md](docs/KIDS.sr.md) | Neo Boing Platinum OS Lite za decu |
 | [docs/RAD.sr.md](docs/RAD.sr.md) | RAD: u osnovnoj verziji |
-| [docs/AMIGA.sr.md](docs/AMIGA.sr.md), [docs/CLASSIC-MAC.sr.md](docs/CLASSIC-MAC.sr.md), [docs/MORPHOS.sr.md](docs/MORPHOS.sr.md), [docs/BEOS-HAIKU.sr.md](docs/BEOS-HAIKU.sr.md), [docs/RISC-OS.sr.md](docs/RISC-OS.sr.md), [docs/SYSTEM7-REFERENCE.sr.md](docs/SYSTEM7-REFERENCE.sr.md) | Ideje i programi preuzeti iz drugih sistema |
+| [docs/AMIGA.sr.md](docs/AMIGA.sr.md), [docs/CLASSIC-MAC.sr.md](docs/CLASSIC-MAC.sr.md), [docs/MORPHOS.sr.md](docs/MORPHOS.sr.md), [docs/ATARI.sr.md](docs/ATARI.sr.md), [docs/BEOS-HAIKU.sr.md](docs/BEOS-HAIKU.sr.md), [docs/RISC-OS.sr.md](docs/RISC-OS.sr.md), [docs/SYSTEM7-REFERENCE.sr.md](docs/SYSTEM7-REFERENCE.sr.md) | Ideje i programi preuzeti iz drugih sistema |
 | [docs/RESIDENTS.sr.md](docs/RESIDENTS.sr.md), [docs/MASCOT.sr.md](docs/MASCOT.sr.md) | Stanari: Dijana, i Zmija kao drugi |
 | [docs/DREAMCATCHER.sr.md](docs/DREAMCATCHER.sr.md), [docs/TOGETHER.sr.md](docs/TOGETHER.sr.md), [docs/EVERYDAY-APPS.sr.md](docs/EVERYDAY-APPS.sr.md), [docs/PLAN9.sr.md](docs/PLAN9.sr.md) | Novo 28. novembra 2026: **DreamCatcher** („Svaka ideja ima svoje mesto”: mapa uma, beleške, zadaci), **Kanal** (YouTube bez reklama, FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), Školska klupa, Vreme, Kolekcija, VideoCraft; **Pametno spuštanje**; odeljci o pristupačnosti i generaciji Z u [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.sr.md); omaž **Planu 9** (Neo Razvodnik, `p9fs`, imenski prostori); **Školsko zvono**, omaž ZX Spectrumu |
 | [docs/MODERN-OS.sr.md](docs/MODERN-OS.sr.md) | Novo 29. novembra 2026: istražena **moderna konkurencija** (FlowOS, HexOS, AnyVM, Friend OS i „Anywhere OS”, Redox, Theseus, Fuchsia, Qubes OS, NixOS) i šta NBPOS uzima: **Prozor u moj Neo** (tvoj sto u pregledaču), **Kućni server** sa Kopijom kod druga, **Gosti** (drugi slobodni sistemi jednim klikom), **Čuvar sistema**, **Neo recept**, **Boje poverenja**, **kartica dozvola**, živi titlovi i pokazivač glavom; koraci 355 do 360 |

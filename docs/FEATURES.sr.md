@@ -38,7 +38,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 - Servisi u korisničkom režimu: konzola, tastatura (PS/2, virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom u koji se može pisati.
 - Rasporedi tastature US i srpska latinica (č, ć, ž, š, đ), prebacivanje sa Alt+Shift.
 - Neo DOS 0.6 sa volumenima BOOT: i DH0:, uređivanje reda i istorija, BOOTLOG, USB i PCI; WRITE, COPY, RENAME i DELETE na DH0: kad se sme pisati, ECHO > i >>, skripte (EXECUTE i `s/startup-sequence`), DATE i TIME, i mali alati za tekst: SEARCH, FIND, HEAD, TAIL, WC, SORT, UNIQ, TAC, NUMBER, CMP, HEXDUMP, uz CALC, REPEAT, WAIT, ALIAS, DU, NEWEST i CRC; džokere u DIR, COPY i DELETE, TOUCH, REPLACE, promenljive (`SET`, `$ime`), `IF`, `FOR` i uređivač redova `EDIT`.
-- Prvi prozor koji se vuče mišem, pločice Sat, Merač i Kalkulator, crtane preko zadnjeg bafera (bez treperenja); Dijana na Traci, sa savetima posle greške i laku noć pri gašenju; Neo meni (O sistemu, Pomoć, Ponovo pokreni, Laku noć; Ctrl + oba Neo tastera restartuje kao na Amigi); prozori se zatvaraju dugmetom za zatvaranje, umanjuju se na Traku i navedeni su na njoj.
+- Prvi prozor koji se vuče mišem, pločice Sat, Merač i Kalkulator, crtane preko zadnjeg bafera (bez treperenja); Dijana na Traci, sa savetima posle greške i laku noć pri gašenju; Neo meni (O sistemu, Pomoć, Ponovo pokreni, Laku noć; Ctrl + oba Neo tastera restartuje kao na Amigi); prozori se zatvaraju dugmetom za zatvaranje, umanjuju se na Traku i navedeni su na njoj, menjaju veličinu vučenjem ivica i ugla, a dupli klik na naslovnu traku ih uvećava.
 - Pokretački hibridni ISO za BIOS i UEFI (GRUB, Multiboot2), proba u CI-ju sa SeaBIOS i OVMF.
 - Radna površina na ekranu koji podesi pokretač (UEFI GOP ili VBE).
 - USB tastatura i miš (xHCI, habovi, HID boot izveštaji, utikanje u radu na portovima i iza habova); sve PCI magistrale i visoki BAR-ovi; ACPI tabele (procesori, rutiranje prekida, gašenje).
@@ -261,6 +261,13 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - Inspirisano: 3DO CD Player (The 3DO Company, 1993; detalj proveriti), Amiga CDTV Player (Commodore, 1991), audio CD plejer na Amigi CD32 (Commodore, 1993), Virtual Light Machine (Atari Jaguar CD, Jeff Minter, 1995), Exact Audio Copy (1998) i AccurateRip (2002).
 - Koraci kodiranja 310 do 315, oko 6 čovek-meseci. Bez novih programa.
 
+**Vidžet režim, muzički vidžet, medijski tasteri i Sonic Weapon** (dodato 29. novembra 2026; detalji u [WIDGETS.sr.md](WIDGETS.sr.md) i [MUSIC.sr.md](MUSIC.sr.md), M8)
+- **Svaki program ima vidžet oblik [lite]:** ne samo ikonifikacija; umanjiš izvorni ili podržani program i on postaje mali živi vidžet na stolu na koji možeš da klikneš (malo i veliko lice, opisano u manifestu programa i u tool types njegove ikonice); program i njegova pločica su jedna stvar. Inspirisano: BeOS Replicants (Be Inc., 1998), Android vidžeti (Google, 2009), Amiga Workbench tool types (Commodore, 1985).
+- **Muzički plejer kao vidžet [lite]:** Gramofon umanjen je mali plejer kao muzički vidžet na početnom ekranu telefona: omot, naslov, play/pauza, sledeća i prethodna, premotavanje, nasumično i ponavljanje; izgled za svaku temu i skinovi *Džepni*, *Dek*, *Klasik*; jedan vidžet i za svaki MPRIS plejer u Linux kutiji. Inspirisano: Winamp (Nullsoft, 1997), AmigaAMP (Amiga, 1997; proveriti), muzički plejer telefona Marshall London (Marshall, 2016; proveriti).
+- **Multimedijalni tasteri [lite]:** USB HID Consumer Page (jače/tiše, bez zvuka, play/pauza, sledeća, prethodna, nasumično, ponavljanje, izbacivanje) i Bluetooth AVRCP, šalju se plejeru koji je poslednji svirao; softverska verzija kao mini vidžet pored sata ili u Neo meniju; `PLAY`, `NEXT`, `VOLUME` u Neo DOS-u; osnovne **glasovne komande bez mreže** (Pusti, Pauza, Sledeća, Jače, Tiše) tasterom „pritisni i govori”. Moto: *Muzika svuda i uvek.* Inspirisano: Apple Pro Keyboard (Apple, 2000), Amiga tastatura (Commodore, 1985).
+- **Sonic Weapon, zvučni sistem [lite]:** od Sound Blastera 16 do profesionalnih kartica ASIO klase: HDA, AC'97, USB Audio → ALSA → PipeWire; sam nađe karticu i njen najbolji režim (dubina bita, frekvencija, kanali, uključen izlaz), profili *Svakodnevni* i *Studio* biraju se sami, jedna strana Podešavanja › Zvuk, `AUDIO` i `AUDIO:` u Neo DOS-u. Moto: *„Low end sound chip required, best sound given always.”* Inspirisano: Amiga AHI (Martin Blom, 1996), ALSA (Linux, 1998), PipeWire (Linux, 2017).
+- Koraci kodiranja 325 do 332, oko 16 čovek-meseci. Bez novih programa.
+
 **Ideje iz Plana 9** (dodato 28. novembra 2026, omaž sistemu Plan 9 from Bell Labs i filmu Eda Vuda *Plan 9 from Outer Space*)
 - **„Sve je fajl”** je osnova Neo sistema montiranja: svaki resurs koji program koristi ima ime u njegovom imenskom prostoru.
 - **`p9fs`:** interni mrežni prenos fajlova govori 9P2000 (9P2000.L za Linux kutiju): deljeni folderi između NBPOS računara, Linux kutije i virtuelnih mašina, a Zadruga radi kao komanda `cpu` iz Plana 9.
@@ -277,6 +284,21 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Sala [lite]:** prikaz unutar Arkade sa velikim pločicama korica kao kertridži u slotu, kratak nemi isečak kad staneš na igru, police po žanru, platformi, broju igrača i deceniji, brza pretraga dok kucaš, režim za kauč za televizor, prvo džojped; podaci o igrama iz MAME-ovog spiska i libretro baze, bez interneta; attract mode kao čuvar ekrana. Inspirisano: Neo Geo MVS i AES (SNK, 1990), 3DO (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012), Attract-Mode (2013).
 - **Uvek sveži emulatori [lite]:** MAME i ostali emulatori uzvodno se grade sa Neo zakrpama, testiraju, potpisuju i nude kroz Obnovu; kompleti ROM-ova se proveravaju posle ažuriranja, prethodna verzija ostaje za povratak. Inspirisano: Grunch (MorphOS, oko 2012).
 - Koraci kodiranja 292 do 297, oko 8 čovek-meseci. Bez novih programa.
+
+**Atari: snaga za narod** (dodato 29. novembra 2026; detalji u [ATARI.sr.md](ATARI.sr.md))
+- **Izgledi su već planirani:** GEM Look, MiNT Look i Štamparski sto (iznad, koraci 322 do 324).
+- **GEM pogodnosti [lite]:** živ ikonizovan prozor, *Pokreni sa parametrima* za svaki program komandne linije (TTP način), funkcijski taster po programu, maska fajlova po prozoru Ormara Pro. Inspirisano: `.TTP` programi (TOS, 1985), *Install application* (TOS površina), ikonizacija u MultiTOS-u (1993).
+- **Otvoreni drag and drop i razgovor programa [lite]:** javan protokol u kome se primalac i pošiljalac dogovore o najboljoj vrsti podataka, uz poruke površine kao *otvori ovo* i *ovaj fajl se promenio*. Inspirisano: GEM drag and drop protokol (Atari, 1993), AV protokol (Gemini površina, rane 1990-te; treba proveriti).
+- **Atari kutija u Arkadi [lite]:** Hatari sa slobodnim EmuTOS-om podrazumevano (zaštićeni ROM nije potreban), ST/STE/TT/Falcon, FreeMiNT + XaAES na ARAnyM-u, Atari konzole kroz RetroArch i MAME. Inspirisano: Hatari (2001 do danas), EmuTOS (2001 do danas).
+- **Režim Strana u Peru i Štamparska soba [lite]:** okviri, povezan tekst, matrične strane, maske, pregled separacija, PDF/X-4 i rasterizovanje za jeftine štampače. Pero raste, nema novog programa. Inspirisano: Calamus (DMC, Atari ST, 1987; invers Software, 1997 do 2017).
+- **MIDI od prvog minuta [lite]:** uključi USB MIDI klavijaturu i svira, sa General MIDI sintisajzerom kao rezervom i MIDI clock-om između programa. Inspirisano: ugrađeni MIDI priključci Atari ST-a (1985), Cubase (Steinberg, ST, 1989), Notator (C-Lab, ST, 1988).
+- Koraci kodiranja 345 do 350, oko 17 čovek-meseci. Nema novih programa.
+
+**Drugi Amiga putevi: p.OS, Amithlon, Amiga Anywhere** (dodato 29. novembra 2026; detalji u [MORPHOS.sr.md](MORPHOS.sr.md))
+- **Pospremanje posle programa [lite]:** kad se program završi ili sruši, NBPOS vraća i njegove ikone na Traci, pločice, portove, assign-ove i tajmere, a Domar kaže šta je pospremljeno. Inspirisano: praćenje resursa u p.OS-u (proDAD, Amiga, 1996; treba proveriti).
+- **Klasična sesija iz menija za pokretanje [lite]:** izaberi sačuvanu Arkadnu kutiju (Amiga 1200, Atari Falcon) u meniju za pokretanje i NBPOS se pokrene pravo u nju preko celog ekrana, kao zaseban računar. Inspirisano: Amithlon (Harald Frank i Bernie Meyer, x86 PC, 2001).
+- **Neo Anywhere programi [lite]:** mali programi kao WebAssembly, jedan fajl za x86_64 i ARM, jednom prevedeni u izvorni kod pri instalaciji, svaki u svom pesku. Inspirisano: Tao Group VP i intent (1998), Amiga Anywhere (Amiga Inc., 2001; treba proveriti).
+- Koraci kodiranja 351 do 354, oko 12 čovek-meseci.
 
 **Grafika, stariji računari i fajl sistemi** (dodato 29. novembra 2026; detalji u [GRAPHICS.sr.md](GRAPHICS.sr.md), [FILESYSTEM.sr.md](FILESYSTEM.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md))
 - **Neo RTG [lite]:** jedan grafički sloj iznad svake kartice: zapis mogućnosti za svaku karticu i monitor (Vulkan osobine, EDID, GOP režimi), jedan API (Vulkan 1.4, OpenGL kroz Zink, Direct3D kroz DXVK u Linux kutiji), lak nativni drajver za prikaz koji počinje od Intel Xe izlaza na Arc B580. Rezervne rezolucije 800 x 600, 1024 x 768 i 1920 x 1080; nativna rezolucija na najvišem zajedničkom osvežavanju (Productivity); profili Efficient, Pro i HDR zasive ono što kartica ili monitor ne mogu, sa razlogom; dubina boje 8/16/24/30 bita kao Amigini bitplanovi. *Prilagođava se mogućnostima kartice i uvek daje najbolju, najsvetliju i najoštriju sliku.* Inspirisano: CyberGraphX (AmigaOS, 1995), Picasso96 (AmigaOS, 1996), ECS Productivity režim (Amiga, 1990) i AGA čipset sa DblPAL-om (Amiga, 1992), BeOS grafički dodaci (BeOS, od 1995).
@@ -324,7 +346,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - Koraci kodiranja 355 do 360, oko 11,5 čovek-meseci. Novi režimi, bez novih programa.
 
 **Liste uzora**
-- AmigaOS, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
+- AmigaOS, Atari TOS i FreeMiNT, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)
 

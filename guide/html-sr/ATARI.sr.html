@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Atari: snaga za narod</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="atari-snaga-za-narod">Atari: snaga za narod</h1>
+<p><a href="../html-en/ATARI.html">English</a> · <strong>Srpski</strong> · Plan, 29.
+novembar 2026.</p>
+<p>Do sada NBPOS od Atarija nije uzeo skoro ništa. To nije pošteno prema
+firmi koja je pokrenula kućne video igre, a onda 1985. prodavala računar
+sa procesorom 68000, mišem, GEM radnom površinom i ugrađenim MIDI-jem za
+deo cene Mac-a ili Amige. Ova strana navodi šta vredi uzeti od Atari ST,
+STE, TT030 i Falcon030 računara, od TOS-a i GEM-a, od FreeMiNT-a i
+XaAES-a, i od Calamusa. Sve ovde je <strong>[lite]</strong>: samo
+softver, na običnim x86_64 i ARM računarima, Neo hardver nije
+potreban.</p>
+<p>Zasluge navodimo što poštenije možemo. Gde detalj još treba
+proveriti, red to i kaže; ispravke su dobrodošle kao issue. NBPOS
+pozajmljuje ideje i ponašanje, ne kod i crteže: GEM i MiNT Look su
+nacrtani iznova, a uz NBPOS ne ide nijedan Atari ROM.</p>
+<h2 id="kratka-istorija">Kratka istorija</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Godina</th>
+<th>Računar ili softver</th>
+<th>Zašto je važno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1985</td>
+<td><strong>Atari 520ST</strong> (Atari Corp., Jack Tramiel) sa TOS-om i
+<strong>GEM-om</strong> (Digital Research)</td>
+<td>Procesor 68000, 512 KB, miš i radna površina sa prozorima za oko 800
+USD sa crno-belim monitorom (cene treba proveriti). Slogan je bio
+<strong>„Power Without the Price"</strong> (snaga bez cene). MIDI
+priključci su bili ugrađeni</td>
+</tr>
+<tr class="even">
+<td>1986</td>
+<td><strong>1040ST</strong></td>
+<td>Među prvim računarima sa 1 MB memorije za manje od 1 000 USD (detalj
+treba proveriti)</td>
+</tr>
+<tr class="odd">
+<td>1987</td>
+<td><strong>Calamus</strong> (DMC GmbH)</td>
+<td>Stono izdavaštvo (DTP) na ST-u; sam računar je rasterizovao strane
+za jeftini Atari SLM804 laserski štampač (detalj treba proveriti)</td>
+</tr>
+<tr class="even">
+<td>1989</td>
+<td><strong>STE</strong>; <strong>Cubase</strong> (Steinberg) na
+ST-u</td>
+<td>DMA zvuk, blitter, veća paleta; ST postaje standard u muzičkim
+studijima, uz Notator (C-Lab, 1988, kasnije Logic)</td>
+</tr>
+<tr class="odd">
+<td>1990</td>
+<td><strong>TT030</strong>; <strong>MiNT</strong> („MiNT is Not TOS",
+Eric Smith, prvo izdanje maj 1990)</td>
+<td>Radna stanica sa 68030; MiNT donosi Unix višezadačnost u TOS</td>
+</tr>
+<tr class="even">
+<td>1992</td>
+<td><strong>Falcon030</strong></td>
+<td>68030 sa Motorola <strong>DSP56001</strong> za zvuk u realnom
+vremenu i prilagodljive video modove (Videl)</td>
+</tr>
+<tr class="odd">
+<td>1993</td>
+<td><strong>MultiTOS</strong></td>
+<td>Atari usvaja MiNT („MiNT is Now TOS") sa višezadačnim AES-om</td>
+</tr>
+<tr class="even">
+<td>1995 → danas</td>
+<td><strong>XaAES</strong> (Craig Graham, 1995; kasnije Johan Klockars,
+Henk Robbers, Odd Skancke, Frank Naumann, Alan Hourihane, Helmut
+Karlowski)</td>
+<td>AES saglasan sa GEM-om, danas modul FreeMiNT jezgra, sa
+skinovima</td>
+</tr>
+<tr class="odd">
+<td>1990-te → danas</td>
+<td><strong>FreeMiNT</strong> (dobrovoljci, GitHub, verzija 1.19 u
+trenutku pisanja)</td>
+<td>MiNT otvorenog koda za ST, TT, Falcon, FireBee, ARAnyM, pa i za
+Amigu</td>
+</tr>
+<tr class="even">
+<td>2001 → danas</td>
+<td><strong>EmuTOS</strong> (GPL)</td>
+<td>Slobodan klon TOS-a. Pokreće se na Atari mašinama, u Hatariju i
+ARAnyM-u, pa čak i kao zamena za Kickstart na Amiga hardveru</td>
+</tr>
+<tr class="odd">
+<td>1997 → 2018</td>
+<td><strong>Calamus SL</strong> (invers Software)</td>
+<td>Razvijan dve decenije; poslednje verzije SL, SLC i LE 2015,
+poslednje izdanje april 2017; invers je zatvoren u martu 2018</td>
+</tr>
+</tbody>
+</table>
+<h2 id="šta-je-radilo-dobro">Šta je radilo dobro</h2>
+<ul>
+<li><strong>Cena.</strong> ST je stavio miš, radnu površinu i oštar
+crno-beli monitor pred ljude koji nisu mogli da plate Mac. Škole,
+studenti, male štamparije i muzičari dobili su pravi alat.</li>
+<li><strong>Ugrađen MIDI.</strong> Dve DIN utičnice na svakom računaru
+učinile su ST studijskim računarom svog vremena. Ništa da se kupi, ništa
+da se instalira: uključiš klavijaturu i svira.</li>
+<li><strong>Jednostavan, predvidiv GEM.</strong> Jedna traka menija na
+vrhu, meniji koji se <strong>spuštaju čim ih pokazivač dodirne</strong>,
+prozori sa dugmetom za zatvaranje, dugmetom za punu veličinu, redom sa
+informacijama ispod naslova i uglom za promenu veličine, dodaci (desk
+accessories) uvek jedan meni daleko.</li>
+<li><strong>Sistem u ROM-u.</strong> TOS je bio spreman za par sekundi i
+loš disk nije mogao da ga pokvari.</li>
+<li><strong>Folder <code>AUTO</code></strong> je pri pokretanju redom
+pokretao male programe, bez fajla sa podešavanjima.</li>
+<li><strong>Vrste programa po nastavku</strong>: <code>.PRG</code> (GEM
+program), <code>.TOS</code> (tekst, bez miša), <strong><code>.TTP</code>
+(„TOS Takes Parameters")</strong>, koji je pre pokretanja tražio
+parametre u malom dijalogu. Alat komandne linije mogao je da se koristi
+sa radne površine.</li>
+<li><strong>Install application</strong>: poveži program sa vrstom fajla
+i sa <strong>funkcijskim tasterom</strong> (potvrđeno u EmuDesk uputstvu
+EmuTOS-a).</li>
+<li><strong>Disk <code>U:</code> u FreeMiNT-u</strong>: jedan zajednički
+koren u kome se sistem prikazuje kao folderi: <code>U:\dev</code>,
+<code>U:\pipe</code>, <code>U:\proc</code>, <code>U:\kern</code>, uz
+fajl-sisteme koji se učitavaju (<code>ext2.xfs</code>,
+<code>nfs.xfs</code>) i drajvere uređaja (<code>.xdd</code>).</li>
+<li><strong>Ikonizacija.</strong> Prozori u MultiTOS-u, N.AES-u i
+XaAES-u dobili su dodatni gadžet koji prozor smanji u mali prozor-ikonu
+na površini koji i dalje radi.</li>
+<li><strong>Protokoli razgovora programa.</strong> GEM drag and drop
+protokol (Atari, 1993, preko MiNT cevi) i <strong>AV protokol</strong>
+(iz Gemini radne površine, rane 1990-te; autora i godinu treba
+proveriti) omogućili su radnoj površini i programima da jedni drugima
+kažu „otvori ovaj fajl", „ovaj fajl se promenio", „evo komadić
+teksta".</li>
+<li><strong>Calamus: sve je u okviru.</strong> Tekst, slike, linije i
+raster površine su okviri koji se povezuju, maskiraju i pomeraju bez
+ikakvog uništavanja; sopstveni vektorski format fontova sa dobrim
+kerningom, modularan program, RIP sa više rastera po strani ili po
+okviru, stohastički raster, separacije boja.</li>
+<li><strong>DSP u Falconu</strong> je običan kućni računar pretvorio u
+snimač na hard disk sa efektima u realnom vremenu.</li>
+</ul>
+<h2 id="šta-nbpos-uzima-konkretno">Šta NBPOS uzima (konkretno)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Mogućnost u NBPOS-u</th>
+<th>Šta radi</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td><strong>GEM Look i MiNT Look</strong> (već planirano)</td>
+<td>Atari izgledi su već u <a href="THEMES.sr.html">THEMES.sr.md</a>: GEM
+Look (siva ili zelena površina, GEM prozori, Neo GEM font, dodiri TOS-a
+2) i MiNT Look (3D objekti, ikone u boji, okviri modernog AES-a), koraci
+322 i 323; Štamparski sto (korak 324) daje korisnicima Calamusa njihov
+radni prostor. Ova strana dodaje samo <strong>red sa
+informacijama</strong> ispod naslova (T6), koji prikazuju oba
+izgleda</td>
+<td>Atari TOS sa GEM-om (1985), AES 4.1 (Falcon, 1992), XaAES</td>
+<td>Vidi <a href="THEMES.sr.html">THEMES.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td><strong>Meniji koji se otvaraju na dodir</strong> (već
+planirano)</td>
+<td>Deo GEM Look-a (THEMES A3, korak 322), opcija podrazumevano
+isključena</td>
+<td>GEM padajući meniji (Digital Research, 1985)</td>
+<td>Vidi <a href="THEMES.sr.html">THEMES.sr.md</a></td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td><strong>Gadžet za ikonizaciju</strong> (već planirano)</td>
+<td>Deo MiNT Look-a (THEMES F2, korak 323). Ova strana traži još jedno:
+ikonizovan prozor ostaje <strong>živ</strong> (sat i dalje kuca,
+preuzimanje i dalje pokazuje traku)</td>
+<td>Ikonizacija u AES-u 4.1 i MultiTOS-u (Atari, 1993)</td>
+<td>Window Maker mini-prozori</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td><strong>Pokreni sa parametrima (TTP način)</strong></td>
+<td>Svaki program komandne linije u <code>C:</code> može da se pokrene
+dvoklikom sa površine: mali dijalog traži parametre (sa istorijom i
+redom pomoći iz šablona programa), a izlaz se otvori u Neo DOS prozoru.
+Početnici tako koriste <code>CONVERT</code>, <code>MIRROR</code> ili
+<code>PING</code> bez kucanja</td>
+<td><code>.TTP</code> programi na TOS-u (1985)</td>
+<td>Amiga <em>Tool Types</em> na ikonama i dijalog <em>Execute
+Command</em> (1985), RISC OS <code>*</code> komande</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td><strong>Pokretanje funkcijskim tasterom</strong></td>
+<td>U Ormaru Pro › <em>Instaliraj program</em>, svakom programu ili
+dokumentu dodeli funkcijski taster (F1 do F12 uz držanje Neo tastera, da
+tasteri i dalje rade u programima)</td>
+<td>EmuDesk / TOS površina <em>Install application</em> (TOS 2.0, 1990;
+detalj treba proveriti)</td>
+<td>Windows prečice na linkovima (1995)</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td><strong>Maska fajlova po prozoru</strong></td>
+<td>Ormar Pro › Prikaz › <em>Prikaži samo…</em>: maska po prozoru kao
+<code>*.PDF</code> ili <code>Slika#?</code>, vidi se u redu sa
+informacijama, pamti se uz folder</td>
+<td>TOS površina <em>Set file mask</em> (detalj treba proveriti)</td>
+<td>AmigaDOS šabloni <code>#?</code> (1985), Directory Opus filteri</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td><strong>Otvoreni drag and drop i razgovor programa</strong></td>
+<td>Zapisan, javan Neo Kit protokol za prevlačenje u kome primalac
+navede šta može da primi (tekst, sliku, fajl, link), a pošiljalac ponudi
+najbolje, uz kratke poruke površine: <em>otvori ovo</em>, <em>ovaj fajl
+se promenio, učitaj ponovo</em>, <em>prikaži ovaj folder</em>. Programi
+drugih autora i Linux kutija dobijaju ista pravila preko Exec-N portova
+za poruke. Dokumentovano za programere na dva jezika</td>
+<td>GEM drag and drop protokol (Atari, 1993); AV protokol (Gemini
+površina, Atari, rane 1990-te; treba proveriti)</td>
+<td>XDND (X11, 1998), macOS Pasteboard, Wayland data devices</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td><strong>Atari kutija u Arkadi</strong></td>
+<td>Jedno vođeno podešavanje u Arkadi: <strong>Hatari</strong> (GPL) sa
+slobodnim <strong>EmuTOS-om</strong> kao podrazumevanim ROM-om, pa radi
+odmah, bez ijednog zaštićenog fajla; korisnikov sopstveni TOS ROM je
+opcija. Modeli ST, STE, TT i Falcon; folder računara kao GEMDOS hard
+disk (<code>C:</code>); gotova postavka <strong>FreeMiNT +
+XaAES</strong> na <strong>ARAnyM</strong>-u za moderan Atari desktop;
+Atari 2600, 7800, 8-bitni i Jaguar kroz postojeća RetroArch i MAME
+jezgra. Čuva se kao jedna Arkadna kutija sa omotom</td>
+<td>Hatari (Thomas Huth i drugi, 2001 do danas), EmuTOS (2001 do danas),
+ARAnyM (2000-te), priloženi Hatari za MiNT (2012)</td>
+<td>Amiga čarobnjak (strana MorphOS, M2), STeem</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td><strong>Režim Strana u Peru (DTP)</strong></td>
+<td>Pero dobija četvrti režim, <em>Strana</em>: sve na strani je okvir
+(tekst, slika, linija, površina boje); tekstualni okviri se povezuju pa
+tekst teče iz jednog u drugi; matrične strane; vodilje i lenjiri u mm,
+pt ili ciceru; nedestruktivne maske na slikama; tekst obilazi okvire.
+Nema novog programa, Pero raste (pravilo iz <a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>). Scribus (GPL) se
+procenjuje kao motor za PDF/X izlaz; uređivanje okvira je Neo Kit</td>
+<td>Calamus (DMC, Atari ST, 1987; Calamus SL, invers Software, 1997 do
+2017)</td>
+<td>Adobe PageMaker (1985), QuarkXPress (1987), Scribus (2003), Affinity
+Publisher</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td><strong>Štamparska soba</strong></td>
+<td>Pre štampe: pregled separacija boja (C, M, Y, K, spot boje) i
+rastera, PDF/X-4 izvoz sa ICC profilima, a za jeftine štampače računar
+sam rasterizuje (Ghostscript i Gutenprint), pa običan laser ili inkjet
+štampa kao bolji. Zajedničko za Pero, PhotoCraft i Album</td>
+<td>Calamus RIP i Atari SLM804 laserski štampač koji je pokretao sam ST
+(1987; detalj treba proveriti)</td>
+<td>CUPS sa Gutenprint-om (2000-te), Ghostscript (1988)</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td><strong>MIDI od prvog minuta</strong></td>
+<td>Uključi USB MIDI klavijaturu u NBPOS Lite i odmah svira: režim
+Produkcija u Gramofonu i treker je vide, ugrađeni General MIDI
+sintisajzer (FluidSynth sa slobodnim sound fontom) odgovara ako nijedan
+drugi program nije otvoren, MIDI clock sinhronizacija između programa,
+pločica <em>MIDI</em> koja pokazuje šta stiže. Deo već planiranih Exec-N
+<code>midi.*</code> portova (<a href="MUSIC.sr.html">MUSIC.sr.md</a>
+M6)</td>
+<td>Ugrađeni MIDI priključci Atari ST-a (1985); Cubase (Steinberg, Atari
+ST, 1989); Notator (C-Lab, Atari ST, 1988)</td>
+<td>Windows GS Wavetable sintisajzer (1990-te), macOS Audio MIDI
+Setup</td>
+</tr>
+<tr class="even">
+<td>T12</td>
+<td><strong><code>U:</code> u Neo DOS-u</strong> (pogled za učenje,
+kasnije)</td>
+<td><code>CD U:</code> prikazuje sistem kao foldere:
+<code>U:Tasks</code> (programi koji rade), <code>U:Devs</code>
+(pronađeni uređaji), <code>U:Pipes</code>, <code>U:Kernel</code>
+(verzija, jezgra, memorija), samo za čitanje i bezbedno, živa lekcija za
+školu. Gradi se na radu na Plan 9 prostoru imena (<a
+href="PLAN9.sr.html">PLAN9.sr.md</a>); nema svoj korak dok prostor imena
+ne bude gotov</td>
+<td>FreeMiNT disk <code>U:</code> (1990-te)</td>
+<td>Plan 9 <code>/proc</code> (1992), Linux <code>/proc</code> i
+<code>/sys</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="snaga-za-narod">Snaga za narod</h2>
+<p>Atarijevo obećanje iz 1985. bilo je <em>Power Without the Price</em>.
+NBPOS daje isto obećanje današnjim rečima, i ono je već u planu:</p>
+<ul>
+<li><strong>Nije potreban nov računar.</strong> NBPOS Lite cilja
+Raspberry Pi 5 i AMD Zen 2 ili Intel 10. generacije, računare koje mnogi
+već imaju ili mogu da kupe polovne (<a
+href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>).</li>
+<li><strong>Ništa se ne plaća, ništa nije zaključano.</strong> GPLv3,
+bez naloga, bez reklama, bez plaćenog nivoa za dobre delove.</li>
+<li><strong>Pravi alati za pravi rad</strong> odmah u kutiji: pisanje i
+prelom strana (Pero), slike (PhotoCraft), video (FilmCraft), muzika sa
+MIDI-jem od prvog minuta (T11), štamparska soba koja jeftin štampač čini
+dobrim (T10).</li>
+<li><strong>Za škole i klubove.</strong> Dečja soba, Školska klupa i
+Zadruga (<a href="KIDS.sr.html">KIDS.sr.md</a>, <a
+href="TOGETHER.sr.html">TOGETHER.sr.md</a>).</li>
+<li><strong>Laki izgledi za male računare.</strong> GEM Look i GEOS Look
+crtaju bez efekata kompozitora.</li>
+</ul>
+<p>Slogan projekta ostaje <em>„Lakoća izgleda, lakoća osećaja, lakoća
+rada i prava zabava"</em>; <strong>„Snaga za narod" (Power for the
+people)</strong> koristi se kao rečenica za Atari strane i promo
+klasika, uz zaslugu Atarijevom <em>Power Without the Price</em> (Atari
+Corp., 1985).</p>
+<h2 id="priloženi-fajlovi">Priloženi fajlovi</h2>
+<p>Tri fajla su podeljena sa projektom 29. novembra 2026; to su
+reference, nisu deo NBPOS-a:</p>
+<ul>
+<li><strong>EmuTOS 1.2.1 za Amigu</strong> (GPL): dokaz da čist,
+slobodan TOS može da radi na drugom hardveru sa istom površinom. Zbog
+njega T8 može da radi bez ijednog zaštićenog ROM-a.</li>
+<li><strong>Hatari 0.50 za TOS i MiNT</strong> (GPL, 2012, dokaz
+koncepta kome treba 68020 i oko 24 MB): Hatarijev dijalog podešavanja
+(F12, ovde F10) je uzor za podešavanja Atari kutije u Arkadi.</li>
+<li><strong>Calamus LE 2015</strong> (invers Software): licenca za
+jednog korisnika, pa ga NBPOS ne može isporučiti. Ko ga ima, može da ga
+pokrene u Atari kutiji u Arkadi (T8); njegov model okvira je uzor za
+T9.</li>
+</ul>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Planirano: demo strana <code>docs/html/sr/demo/neo-atari.html</code>
+(EN: <code>docs/html/en/demo/neo-atari.html</code>) sa TTP dijalogom,
+živim ikonizovanim prozorom, maskom fajlova i Atari kutijom u Arkadi,
+pored GEM i MiNT kartica u demou tema, označena „plan, još nije
+kodirano", i kratak video snimljen sa nje. Oba se prave na sledećoj
+prekretnici, kako kaže pravilo za renderovanje, ne uz ovu stranu.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<p>Deo istog bloka o p.OS-u, Amithlonu i Amiga Anywhere-u je u <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>. Koraci 345 do 350 su Atari
+deo:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>345</td>
+<td>GEM pogodnosti u Ormaru Pro i Neo DOS-u: Pokreni sa parametrima, TTP
+dijalog za svaki <code>C:</code> program iz njegovog šablona, sa
+istorijom i redom pomoći (T4); pokretanje funkcijskim tasterom (T5);
+maska fajlova po prozoru sa redom informacija ispod naslova (T6); živ
+ikonizovan prozor (T3)</td>
+</tr>
+<tr class="even">
+<td>346</td>
+<td>Otvoreni drag and drop i razgovor programa (T7): protokol u Neo
+Kit-u i na Exec-N portovima, strana za programere na dva jezika, test
+program</td>
+</tr>
+<tr class="odd">
+<td>347</td>
+<td>Atari kutija u Arkadi (T8): Hatari sa EmuTOS-om podrazumevano,
+modeli ST/STE/TT/Falcon, GEMDOS folder, FreeMiNT + XaAES na ARAnyM-u,
+Atari konzole kroz RetroArch i MAME</td>
+</tr>
+<tr class="even">
+<td>348</td>
+<td>Režim Strana u Peru (T9): okviri, povezan tekst, matrične strane,
+vodilje, nedestruktivne maske, tekst oko okvira; koristi radni prostor
+Štamparski sto (korak 324)</td>
+</tr>
+<tr class="odd">
+<td>349</td>
+<td>Štamparska soba (T10): pregled separacija i rastera, PDF/X-4 sa
+ICC-om, rasterizovanje za jeftine štampače kroz Ghostscript i
+Gutenprint, zajedničko za Pero, PhotoCraft i Album</td>
+</tr>
+<tr class="even">
+<td>350</td>
+<td>MIDI od prvog minuta (T11): USB MIDI uključivanje u radu, FluidSynth
+General MIDI kao rezerva, MIDI clock između programa, MIDI pločica</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>17 čovek-meseci</strong>: GEM pogodnosti 2, drag and drop
+protokol 2, Atari kutija 2,5, režim Strana 5,5, Štamparska soba 2,5,
+MIDI 2,5. Svaki korak uz test pokretanja ili test snimka ekrana. T1 do
+T3 računaju se uz izglede (koraci 322 do 324). T12 (<code>U:</code>)
+čeka rad na Plan 9 prostoru imena i još nema svoj korak.</p>
+<p>Vidi i <a href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="THEMES.sr.html">THEMES.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a>, <a
+href="MUSIC.sr.html">MUSIC.sr.md</a>, <a
+href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>.</p>
+</body>
+</html>
