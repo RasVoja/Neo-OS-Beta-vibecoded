@@ -327,6 +327,9 @@ fn self_test() {
     let (ly, report) = display::layout_test();
     kprintln!("Self-test: layout switch on the Bar {} ({})", if ly { "ok" } else { "FAILED" }, report);
 
+    let (mv, report) = crate::memvol::self_test();
+    kprintln!("Self-test: RAM: and RAD: in memory {} ({})", if mv { "ok" } else { "FAILED" }, report);
+
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
@@ -366,6 +369,7 @@ fn self_test() {
             && ck
             && tm
             && ly
+            && mv
             && ca
             && hd
             && mp
@@ -524,7 +528,11 @@ fn calculator_test() -> (bool, alloc::string::String) {
         return (false, alloc::string::String::from("refused"));
     };
     sched::sleep(20);
-    // The keys as the display service lays them out (bottom left).
+    // Where the display service puts the tile: on the right under the
+    // Meter, or bottom left on a desk lower than 682 pixels.
+    let (dw, dh) = display::desk();
+    let (cx, cy) = if dh >= 682 { (dw - 180, 464) } else { (8, dh - 218) };
+    // The keys as the display service lays them out.
     const KEYS: [&[u8; 4]; 4] = [b"789/", b"456*", b"123-", b"C0=+"];
     let press = |k: u8| {
         let Some((row, col)) =
@@ -532,8 +540,7 @@ fn calculator_test() -> (bool, alloc::string::String) {
         else {
             return false;
         };
-        let by = display::desk().1 as i64 - display::HEIGHT as i64;
-        let (x, y) = (16 + col as i64 * 32 + 14, 438 + by + row as i64 * 28 + 12);
+        let (x, y) = (cx as i64 + 8 + col as i64 * 32 + 14, cy as i64 + 56 + row as i64 * 28 + 12);
         let ok = mouse_to(x, y, 1) && mouse_to(x, y, 0);
         sched::sleep(5);
         ok
@@ -541,9 +548,8 @@ fn calculator_test() -> (bool, alloc::string::String) {
     // The calculator's display.
     let shown = || {
         let mut hash = 0u64;
-        let by = display::desk().1 - display::HEIGHT;
-        for y in 408 + by..430 + by {
-            for x in 17..139u64 {
+        for y in cy + 26..cy + 48 {
+            for x in cx + 9..cx + 131 {
                 let c = display::pixel(display::view(fb), x, y);
                 hash = hash.wrapping_mul(31).wrapping_add(c as u64);
             }

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Makes user/neo-gfx/src/font.rs: an 8x16 bitmap font for the display
 service, drawn from DejaVu Sans Mono (Bitstream Vera licence, free to use
-and redistribute). Covers ASCII 32-126 and the Serbian Latin letters.
+and redistribute). Covers ASCII 32-126 and the Serbian Latin and Cyrillic letters.
 
     scripts/make-font.py /path/to/DejaVuSansMono.ttf > user/neo-gfx/src/font.rs
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-CHARS = "".join(chr(c) for c in range(32, 127)) + "čćžšđČĆŽŠĐ·"
+# ASCII, Serbian Latin and Serbian Cyrillic (both scripts alike).
+CYRILLIC = "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШЅабвгдђежзијклљмнњопрстћуфхцчџшѕ"
+CHARS = "".join(chr(c) for c in range(32, 127)) + "čćžšđČĆŽŠĐ·" + CYRILLIC
 font = ImageFont.truetype(sys.argv[1], 13)
 rows = []
 for ch in CHARS:

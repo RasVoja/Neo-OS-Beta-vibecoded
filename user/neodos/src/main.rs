@@ -62,7 +62,7 @@
 //! - `USB`, `PCI`      what the machine has right now, one device a line
 //! - `CPU`            the processors: how many run, and the jobs each did
 //!                     (for reports from real PCs)
-//! - `MEM` (or `AVAIL`) the memory; `TASKS` (or `STATUS`, `PS`) the threads
+//! - `MEM` the memory (`AVAIL` only what is free); `PROCS` (or `TASKS`, `STATUS`, `PS`) the processes
 //! - `VERSION` (or `VER`), `HELP`, `ENDCLI`; a mistyped command gets a
 //!   "Did you mean" (`BOOT.LOG` finds `BOOTLOG`)
 //! - `KOAN` (or `FORTUNE`) a line for the day: a short quote from science
@@ -85,7 +85,11 @@ const KEYBOARD: Handle = 1;
 const LINE_MAX: usize = 120;
 
 /// The volumes Neo DOS knows: name and directory handle.
-const VOLUMES: [(&str, Handle); 2] = [("BOOT", 0), ("DH0", 2)];
+/// RAM: (the scratch disk) and RAD: (kept for the system and documents)
+/// live in memory and grow with their files (docs/RAD.md, level 1).
+const VOLUMES: [(&str, Handle); 4] = [("BOOT", 0), ("DH0", 2), ("RAM", 3), ("RAD", 4)];
+/// DH0:'s place in VOLUMES (the Bin and ENVARC: live there).
+const DH0: usize = 1;
 
 /// Typed bytes not used yet: one read can bring more than one line.
 struct Keyboard {
@@ -1389,7 +1393,7 @@ impl Shell {
 
     /// The disk (DH0:) when it can be written, for the Bin commands.
     fn bin_volume(&self) -> Option<usize> {
-        let v = VOLUMES.len() - 1;
+        let v = DH0;
         let ok = present(VOLUMES[v].1) && neo_rt::volume_status(VOLUMES[v].1).map(|r| r.0).unwrap_or(false);
         if !ok {
             println!("There is no disk to write to, so there is no Bin.");
@@ -1608,14 +1612,94 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 83] = [
-    "alias", "avail", "bin", "bootlog", "calc", "cat", "cd", "cmp", "copy", "cpu", "crc", "date", "delete", "dir",
-    "dmesg", "du", "echo", "edit", "emptybin", "endcli", "execute", "exit", "find", "for", "fortune", "grep", "haiku",
-    "head", "help", "hexdump", "history", "if", "info", "koan", "ls", "lscpu", "lspci", "lsusb", "mem", "more", "move",
-    "newest", "number", "pci", "prompt", "rename", "repeat", "replace", "restore", "run", "savecfg", "search", "set",
-    "sort", "source", "status", "tac", "tail", "tasks", "time", "touch", "tree", "type", "uniq", "usb", "ver",
-    "version", "wait", "wc", "write", "del", "rm", "ren", "mv", "nl", "hex", "cpus", "ps", "setenv", "getenv",
-    "unsetenv", "env", "envarc",
+const COMMANDS: [&str; 87] = [
+    "alias",
+    "avail",
+    "bench",
+    "bin",
+    "bootlog",
+    "calc",
+    "cat",
+    "cd",
+    "cmp",
+    "copy",
+    "cpu",
+    "crc",
+    "date",
+    "delete",
+    "dir",
+    "dmesg",
+    "du",
+    "echo",
+    "edit",
+    "emptybin",
+    "endcli",
+    "execute",
+    "exit",
+    "find",
+    "for",
+    "fortune",
+    "grep",
+    "haiku",
+    "head",
+    "help",
+    "hexdump",
+    "history",
+    "if",
+    "info",
+    "koan",
+    "ls",
+    "lscpu",
+    "lspci",
+    "lsusb",
+    "mem",
+    "more",
+    "move",
+    "newest",
+    "number",
+    "pci",
+    "prompt",
+    "rename",
+    "repeat",
+    "replace",
+    "restore",
+    "run",
+    "savecfg",
+    "search",
+    "set",
+    "smp",
+    "sort",
+    "source",
+    "status",
+    "tac",
+    "tail",
+    "tasks",
+    "procs",
+    "processes",
+    "time",
+    "touch",
+    "tree",
+    "type",
+    "uniq",
+    "usb",
+    "ver",
+    "version",
+    "wait",
+    "wc",
+    "write",
+    "del",
+    "rm",
+    "ren",
+    "mv",
+    "nl",
+    "hex",
+    "cpus",
+    "ps",
+    "setenv",
+    "getenv",
+    "unsetenv",
+    "env",
+    "envarc",
 ];
 
 /// How many letters must change to turn `a` into `b` (Levenshtein), up to 3.
@@ -1896,11 +1980,11 @@ fn help() {
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM (or AVAIL) the memory, TASKS (or STATUS) what runs, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
-        "Volumes: BOOT: (the boot image, read only) and DH0: (the disk, if there is one).",
+        "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files.",
         "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
     ];
     for part in PARTS {
@@ -1937,7 +2021,204 @@ fn wrap(text: &str, width: usize) {
 /// MEM or AVAIL: the memory, in MiB and pages, and what uses it (step
 /// 132). Inspired by: AVAIL in AmigaDOS (Amiga, 1985) and MEM in MS-DOS
 /// (PC, 1986).
-fn avail() {
+/// AVAIL: only what is free, in one line, as AmigaDOS's AVAIL is short
+/// (the owner's report, 30.11.2026); MEM has the whole table.
+/// AVAIL [RAM: | <volume>]: what is free; with a name only that one (the
+/// owner's report, 30.11.2026: AVAIL DH0: listed everything).
+fn avail(which: &str) {
+    let Ok(st) = neo_rt::stats() else {
+        println!("AVAIL: cannot ask the kernel");
+        return;
+    };
+    let which = which.trim().trim_end_matches(':');
+    let all = which.is_empty();
+    let is_ram = which.eq_ignore_ascii_case("ram");
+    if !all
+        && !is_ram
+        && !VOLUMES.iter().any(|(n, h)| present(*h) && n.trim_end_matches(':').eq_ignore_ascii_case(which))
+    {
+        println!("AVAIL: no volume {}: (RAM:, RAD:, BOOT: or DH0:)", which);
+        return;
+    }
+    if all || is_ram {
+        let mib = st.free_frames * 4096 / (1024 * 1024);
+        let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
+        // GB first (the owner's report, 30.11.2026).
+        println!("Memory available: {}.{} GB ({} MiB). MEM shows all of it.", gb10 / 10, gb10 % 10, mib);
+    }
+    // Every volume too (the owner's report, 30.11.2026), as AmigaDOS's
+    // INFO lists the disks.
+    for (name, h) in VOLUMES {
+        if !present(h) || (!all && !name.trim_end_matches(':').eq_ignore_ascii_case(which)) {
+            continue;
+        }
+        // DH0: in memory on a PC with no Neo disk yet: say so, it is not
+        // the SSD (the owner's report, 30.11.2026).
+        let mem_vol = name == "RAM" || name == "RAD";
+        let where_ = if mem_vol {
+            // RAM: and RAD: grow with their files, taken from free memory.
+            " (in memory, grows as needed)"
+        } else if h != 0 && neo_rt::volume_in_memory(h) {
+            " (in memory: no Neo disk on this PC yet, gone at restart)"
+        } else {
+            ""
+        };
+        match neo_rt::volume_status(h) {
+            Ok((true, free)) if free < 1 << 30 => {
+                // Under 1 GB "(0.0 GB)" says nothing: MiB only.
+                println!("{:<5} available: {} MiB free to write{}.", Volume(name), free / (1024 * 1024), where_)
+            }
+            Ok((true, free)) => {
+                let (mb, gb10) = (free / (1024 * 1024), (free * 10 + (1 << 29)) / (1 << 30));
+                println!(
+                    "{:<5} available: {}.{} GB ({} MiB) free to write{}.",
+                    Volume(name),
+                    gb10 / 10,
+                    gb10 % 10,
+                    mb,
+                    where_
+                )
+            }
+            _ => println!("{:<5} read only.", Volume(name)),
+        }
+        if mem_vol {
+            let used = neo_rt::volume_used(h).unwrap_or(0);
+            let role = if name == "RAM" { "your scratch disk" } else { "kept for the system and documents" };
+            println!("      holds {} KiB now; {}.", used.div_ceil(1024), role);
+        }
+    }
+}
+
+/// The time in timer ticks (100 a second).
+fn ticks() -> (u64, u64) {
+    neo_rt::stats().map(|s| (s.ticks, s.hz.max(1))).unwrap_or((0, 100))
+}
+
+/// One BENCH test: runs `round` (which moves the bytes it returns) for
+/// a quarter of a second and gives MB/s (1 MB = 1 000 000 bytes).
+fn bench_run(mut round: impl FnMut() -> u64) -> u64 {
+    // Start on a tick's edge, so the 10 ms steps do not skew short runs.
+    let (t0, hz) = ticks();
+    let mut start = t0;
+    while start == t0 {
+        start = ticks().0;
+    }
+    let want = (hz / 4).max(2);
+    let mut bytes = 0u64;
+    let mut now = start;
+    while now - start < want {
+        bytes += round();
+        now = ticks().0;
+    }
+    let micros = (now - start) * 1_000_000 / hz;
+    bytes / micros.max(1)
+}
+
+/// BENCH: mixed memory tests (the owner's ask, 30.11.2026: "dosta memcopy
+/// testova mixed"): copies of every size from the processor's nearest
+/// cache to main memory, aligned and not, a fill, a read and many small
+/// copies of random size, as programs really do. RAM: and RAD: are
+/// memory, so their speed follows these numbers. Inspired by: SysInfo
+/// (Amiga, 1990s), AIDA64 cache and memory benchmark (PC, 2010), mbw
+/// (Linux, 2006).
+fn bench() {
+    const PAGES: u64 = 4096; // 16 MiB, the largest share
+    const BIG: usize = (PAGES * 4096) as usize;
+    let mut maps: [Option<*mut u8>; 2] = [None, None];
+    for m in maps.iter_mut() {
+        if let Ok(h) = neo_rt::share(PAGES) {
+            *m = neo_rt::map_device(h).ok();
+            let _ = neo_rt::close(h);
+        }
+    }
+    let (Some(a), Some(b)) = (maps[0], maps[1]) else {
+        println!("BENCH: not enough free memory (it needs 32 MiB)");
+        for p in maps.into_iter().flatten() {
+            let _ = neo_rt::unmap(p);
+        }
+        return;
+    };
+    let src = unsafe { core::slice::from_raw_parts_mut(a, BIG) };
+    let dst = unsafe { core::slice::from_raw_parts_mut(b, BIG) };
+    for (i, x) in src.iter_mut().enumerate() {
+        *x = (i * 7 + i / 4096) as u8;
+    }
+    println!("BENCH: memory, MB/s (a quarter of a second each; more is better)");
+    let mut results = [0u64; 10];
+    let copy = |dst: &mut [u8], src: &[u8], size: usize, d: usize, s: usize| -> u64 {
+        // As many copies as make 1 MiB, then the time is looked at.
+        let times = (1 << 20) / size + 1;
+        for _ in 0..times {
+            dst[d..d + size].copy_from_slice(&src[s..s + size]);
+            core::hint::black_box(&dst[d]);
+        }
+        (times * size) as u64
+    };
+    let names = [
+        "Copy 4 KiB     (cache L1)",
+        "Copy 64 KiB    (cache L2)",
+        "Copy 1 MiB     (cache L3)",
+        "Copy 16 MiB    (RAM)",
+        "Copy 1 MiB not aligned (+1/+3)",
+        "Copy 16 MiB not aligned (+1/+3)",
+        "Small copies 1-256 B, random",
+        "Fill 16 MiB    (write)",
+        "Read 16 MiB    (sum)",
+        "Copy 16 MiB backwards (overlap)",
+    ];
+    let mut seed: u32 = 0x4E454F21;
+    for (i, name) in names.iter().enumerate() {
+        let r = match i {
+            0 => bench_run(|| copy(dst, src, 4096, 0, 0)),
+            1 => bench_run(|| copy(dst, src, 65536, 0, 0)),
+            2 => bench_run(|| copy(dst, src, 1 << 20, 0, 0)),
+            3 => bench_run(|| copy(dst, src, BIG, 0, 0)),
+            4 => bench_run(|| copy(dst, src, (1 << 20) - 8, 3, 1)),
+            5 => bench_run(|| copy(dst, src, BIG - 8, 3, 1)),
+            6 => bench_run(|| {
+                let mut n = 0u64;
+                for _ in 0..4096 {
+                    seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                    let size = 1 + (seed >> 24) as usize; // 1..=256
+                    let s = (seed as usize >> 4) & ((1 << 20) - 1);
+                    let d = (seed as usize >> 2) & ((1 << 20) - 1);
+                    dst[d..d + size].copy_from_slice(&src[s..s + size]);
+                    n += size as u64;
+                }
+                core::hint::black_box(&dst[0]);
+                n
+            }),
+            7 => bench_run(|| {
+                dst.fill(0x5A);
+                core::hint::black_box(&dst[BIG - 1]);
+                BIG as u64
+            }),
+            8 => bench_run(|| {
+                let mut sum = 0u64;
+                for c in src.chunks_exact(8) {
+                    sum = sum.wrapping_add(u64::from_le_bytes([c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]]));
+                }
+                core::hint::black_box(sum);
+                BIG as u64
+            }),
+            _ => bench_run(|| {
+                // memmove with overlap, as an editor moving text does.
+                dst.copy_within(0..BIG - 4096, 4096);
+                core::hint::black_box(&dst[4096]);
+                (BIG - 4096) as u64
+            }),
+        };
+        results[i] = r;
+        println!("  {:<32} {:>7}", name, r);
+    }
+    // One number to compare PCs: the average, as MB/s / 10.
+    let score = results.iter().sum::<u64>() / results.len() as u64 / 10;
+    println!("Neo memory score: {} (average MB/s / 10).", score);
+    let _ = neo_rt::unmap(a);
+    let _ = neo_rt::unmap(b);
+}
+
+fn mem() {
     let Ok(st) = neo_rt::stats() else {
         println!("MEM: cannot ask the kernel");
         return;
@@ -1945,6 +2226,21 @@ fn avail() {
     let mib = |frames: u64| frames * 4096 / (1024 * 1024);
     let used = st.ram_frames.saturating_sub(st.free_frames);
     let pct = if st.ram_frames == 0 { 0 } else { used * 100 / st.ram_frames };
+    // GB and the percentage first, the details after (the owner's report,
+    // 30.11.2026).
+    let gb = |frames: u64| (frames * 4096 * 10 + (1 << 29)) / (1 << 30);
+    let (u, t, f) = (gb(used), gb(st.ram_frames), gb(st.free_frames));
+    println!(
+        "Memory: {}.{} GB of {}.{} GB in use ({}%), {}.{} GB free.",
+        u / 10,
+        u % 10,
+        t / 10,
+        t % 10,
+        pct,
+        f / 10,
+        f % 10
+    );
+    println!("Details:");
     println!("Type      Available    In use     Total  (MiB)");
     let gb10 = st.ram_frames * 4096 * 10 / (1024 * 1024 * 1024);
     println!(
@@ -1956,7 +2252,13 @@ fn avail() {
         gb10 % 10,
         pct
     );
-    println!("{}% in use, {} pages of 4 KiB free of {}; {} tasks.", pct, st.free_frames, st.ram_frames, st.threads);
+    println!("{}% in use, {} pages of 4 KiB free of {}; {} processes.", pct, st.free_frames, st.ram_frames, st.threads);
+    let (ram, rad) = (neo_rt::volume_used(3).unwrap_or(0), neo_rt::volume_used(4).unwrap_or(0));
+    println!(
+        "RAM: holds {} KiB, RAD: {} KiB (both grow and shrink with their files).",
+        ram.div_ceil(1024),
+        rad.div_ceil(1024)
+    );
 }
 
 /// Year, month, day, hour, minute, second of a time since 1 January 1970.
@@ -2741,6 +3043,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         shell.echo(arg);
     } else if is("bootlog") || is("dmesg") || is("boot.log") {
         bootlog(arg);
+    } else if is("smp") {
+        // SMP alone, as the test list asks (the owner's report, 30.11.2026:
+        // "BOOTLOG smp" was typed as a command): the start-up line and CPU.
+        bootlog("smp");
+        run_command(shell, hist, "cpu", depth + 1);
     } else if is("usb") || is("lsusb") {
         hardware(neo_rt::HW_USB, "USB");
     } else if is("pci") || is("lspci") {
@@ -2775,9 +3082,13 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         easter_egg(h);
     } else if is("koan") || is("fortune") {
         koan();
-    } else if is("mem") || is("avail") {
-        avail();
-    } else if is("tasks") || is("status") || is("ps") {
+    } else if is("mem") {
+        mem();
+    } else if is("avail") {
+        avail(arg);
+    } else if is("bench") {
+        bench();
+    } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
         ver(arg);
@@ -2794,12 +3105,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     None
 }
 
-neo_rt::version!("neodos 0.6 (29.11.2026)");
+neo_rt::version!("neodos 0.7 (30.11.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {
     neo_rt::keep_version!();
-    println!("Neo DOS 0.6. Type HELP for the commands.");
+    println!("Neo DOS 0.7. Type HELP for the commands.");
     let mut shell = Shell { current: 0 };
     let mut line = [0u8; LINE_MAX];
     let mut hist = History { lines: [[0; LINE_MAX]; HISTORY], lens: [0; HISTORY], count: 0, next: 0 };
@@ -2926,7 +3237,7 @@ fn setenv(arg: &str) {
         return;
     }
     {
-        let disk = VOLUMES[VOLUMES.len() - 1].1;
+        let disk = VOLUMES[DH0].1;
         if !writable(disk) {
             println!("SETENV: there is no disk to write to, so it stays in ENV: only.");
             return;
@@ -2938,7 +3249,10 @@ fn setenv(arg: &str) {
         all[..path.len()].copy_from_slice(path.as_bytes());
         all[path.len()..path.len() + text.len()].copy_from_slice(text.as_bytes());
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
-            Ok(_) => println!("Saved {}={} to ENVARC:", name, text),
+            Ok(_) => {
+                println!("Saved {}={} to ENVARC:", name, text);
+                in_memory_note();
+            }
             Err(e) => Shell::say_write_error("ENVARC:", e),
         }
     }
@@ -2968,6 +3282,17 @@ fn save_all_env() {
     }
 }
 
+/// ENVARC: is on DH0:, and on a PC with no Neo disk yet DH0: is in memory:
+/// a saved setting lasts until restart only (the owner's report,
+/// 30.11.2026: GETENV after a restart said "not set"). Said once per run.
+fn in_memory_note() {
+    static SAID: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+    if neo_rt::volume_in_memory(2) && !SAID.swap(true, core::sync::atomic::Ordering::Relaxed) {
+        println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
+        println!("  Kept across restarts when RAD: or writing to the USB stick comes (roadmap).");
+    }
+}
+
 /// GETENV <name>: the setting's text.
 fn getenv(arg: &str) {
     let name = arg.trim();
@@ -2988,7 +3313,7 @@ fn unsetenv(arg: &str) {
     set_var(name);
     if save {
         let mut b = [0u8; 40];
-        match neo_rt::remove(VOLUMES[VOLUMES.len() - 1].1, env_path(&mut b, name)) {
+        match neo_rt::remove(VOLUMES[DH0].1, env_path(&mut b, name)) {
             Ok(()) => println!("{} is gone from ENV: and ENVARC:", name),
             Err(Error::NotFound) => println!("{} is gone from ENV: (it was not in ENVARC:)", name),
             Err(e) => Shell::say_write_error("ENVARC:", e),
@@ -2999,7 +3324,7 @@ fn unsetenv(arg: &str) {
 /// Goes through ENVARC: on the disk; `load` puts each setting into ENV:,
 /// otherwise they are listed. Returns how many there are.
 fn load_envarc(load: bool) -> usize {
-    let disk = VOLUMES[VOLUMES.len() - 1].1;
+    let disk = VOLUMES[DH0].1;
     if !present(disk) {
         if !load {
             println!("There is no disk, so there is no ENVARC:.");
@@ -3109,7 +3434,14 @@ fn find_ver(vol: Handle, path: &str, out: &mut [u8; 80]) -> Option<usize> {
         while i + LEN <= got {
             if buf[i] == b'$' && &buf[i + 1..i + LEN] == TAIL {
                 let text = &buf[i + LEN..got];
-                let n = text.iter().position(|&c| c == 0 || c == b'\n').unwrap_or(text.len()).min(out.len());
+                // A string cut by the end of this piece is read whole from
+                // the next one (they overlap), unless the file ends here.
+                let end = text.iter().position(|&c| c == 0 || c == b'\n');
+                if end.is_none() && got == buf.len() {
+                    i += 1;
+                    continue;
+                }
+                let n = end.unwrap_or(text.len()).min(out.len());
                 if n > 0 && text[0].is_ascii_alphanumeric() {
                     out[..n].copy_from_slice(&text[..n]);
                     found = Some(n);
@@ -3137,7 +3469,7 @@ fn ver(arg: &str) {
     let mut squeezed = [0u8; 40];
     let key = squeeze(arg, &mut squeezed);
     if key == b"neodos" || key == b"dos" || key == b"shell" {
-        println!("Neo DOS 0.6 on Fortress");
+        println!("Neo DOS 0.7 on Fortress");
         let mut v = [0u8; 80];
         if let Some(k) = find_ver(VOLUMES[0].1, "bin/neodos", &mut v) {
             println!("{}", core::str::from_utf8(&v[..k]).unwrap_or("?"));
@@ -3166,7 +3498,7 @@ fn ver(arg: &str) {
             }
             Err(e) => println!("VER: cannot ask the kernel ({:?})", e),
         }
-        println!("Neo DOS 0.6 on Fortress");
+        println!("Neo DOS 0.7 on Fortress");
         if arg.is_empty() {
             return;
         }

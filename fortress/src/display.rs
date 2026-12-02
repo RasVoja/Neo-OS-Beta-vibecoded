@@ -431,7 +431,8 @@ pub fn self_test() -> (bool, String) {
 
 /// The Bar shows the keyboard layout and switches it on a click. A driver
 /// switching the layout (as Alt+Shift does) turns the Bar's box to a teal
-/// "SR"; a click on the box switches it back to a white "US".
+/// "SR"; a click on the box brings a white "US" back (Serbian Cyrillic is
+/// hidden until full support).
 pub fn layout_test() -> (bool, String) {
     let Some(fb) = find() else {
         return (true, String::from("skipped: no screen"));
@@ -458,7 +459,7 @@ pub fn layout_test() -> (bool, String) {
     let shown_sr = wait(teal);
     ok &= shown_sr;
 
-    // Click the box, at (714, 580): move there, press, let go.
+    // Click the box, at (714, 580): move there, press, let go; US is back.
     let (x, y, _) = crate::pointer::position();
     crate::pointer::moved(714 + dw as i64 - WIDTH as i64 - x, 580 + dh as i64 - HEIGHT as i64 - y, 0);
     crate::pointer::moved(0, 0, 1);

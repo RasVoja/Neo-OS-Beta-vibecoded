@@ -18,6 +18,16 @@ rm -rf "$stage"
 mkdir -p "$stage/boot/grub"
 cp target/x86_64-unknown-none/release/fortress "$stage/boot/fortress"
 cp "$bootfs" "$stage/boot/bootfs.tar"
+# The user guide as HTML (English and Serbian), to open on any computer
+# from the stick; the Neo menu's Help points to it (guide/index.html).
+mkdir -p "$stage/guide"
+cp -r guide/html-en guide/html-sr "$stage/guide/"
+cat > "$stage/guide/index.html" <<'HTML'
+<!doctype html><meta charset="utf-8"><title>NBPOS guide</title>
+<h1>Neo Boing Platinum OS Lite</h1>
+<p><a href="html-en/index.html">User guide (English)</a></p>
+<p><a href="html-sr/index.html">Vodič (srpski)</a></p>
+HTML
 cat > "$stage/boot/grub/grub.cfg" <<CFG
 # Output goes to the screen and to the first serial port.
 serial --unit=0 --speed=115200

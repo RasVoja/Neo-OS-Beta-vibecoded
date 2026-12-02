@@ -7,6 +7,11 @@
 //! keys typed while its window has the focus on to the console, where
 //! Neo DOS reads them.
 //!
+//! Lines that scroll off the top are kept (the last `HISTORY`); the mouse
+//! wheel over the window scrolls back through them, three lines a step,
+//! and new text or a key brings the live screen back (the owner's report,
+//! 30.11.2026: "scroll mouse support").
+//!
 //! It ends when the display service stops, and returns how many bytes it
 //! showed.
 
@@ -28,10 +33,23 @@ const CH: i32 = 16;
 const PAGE: u32 = 0xFFFFFF;
 const INK: u32 = 0x1B2125;
 const CURSOR: u32 = 0xC86F00;
+/// Lines kept above the screen for the wheel.
+const HISTORY: usize = 300;
+/// Lines one wheel step scrolls.
+const WHEEL_LINES: usize = 3;
+/// A thin bar on the right while scrolled back, showing where.
+const SCROLL_BAR: u32 = 0x0D6F78;
 
 struct Term {
     win: Window,
     cells: [[char; COLS]; ROWS],
+    /// Lines that scrolled off the top, a ring (in memory of its own), how
+    /// many it holds and where the oldest is.
+    history: Option<&'static mut [[char; COLS]; HISTORY]>,
+    kept: usize,
+    oldest: usize,
+    /// How many lines the view is scrolled back (0: the live screen).
+    back: usize,
     /// A UTF-8 character still arriving: its bytes so far.
     pending: ([u8; 4], usize),
     col: usize,
@@ -40,12 +58,25 @@ struct Term {
 }
 
 impl Term {
+    /// The character shown at a cell: from the history while scrolled back.
+    fn shown_at(&self, col: usize, row: usize) -> char {
+        if self.back == 0 {
+            return self.cells[row][col];
+        }
+        // The history, then the screen, as one list of lines.
+        let v = self.kept + row - self.back;
+        match &self.history {
+            Some(h) if v < self.kept => h[(self.oldest + v) % HISTORY][col],
+            _ => self.cells[v - self.kept][col],
+        }
+    }
+
     fn draw_cell(&self, col: usize, row: usize) {
         let (x, y) = (col as i32 * CW, row as i32 * CH);
         let c = &self.win.canvas;
         c.rect(x, y, CW, CH, PAGE);
-        let ch = self.cells[row][col];
-        if ch != ' ' {
+        let ch = self.shown_at(col, row);
+        if ch != ' ' && ch != '\0' {
             c.text(x, y, ch.encode_utf8(&mut [0; 4]), 1, INK);
         }
     }
@@ -67,6 +98,41 @@ impl Term {
                 self.draw_cell(col, row);
             }
         }
+        if self.back > 0 {
+            // Where the view is in the whole: a bar on the right edge.
+            let all = (self.kept + ROWS) as i32;
+            let h = ROWS as i32 * CH;
+            let top = (self.kept - self.back) as i32 * h / all;
+            self.win.canvas.rect(COLS as i32 * CW - 3, top, 3, (ROWS as i32 * h / all).max(4), SCROLL_BAR);
+        }
+    }
+
+    /// The wheel: `steps` up (positive) or down. Returns whether the view moved.
+    fn wheel(&mut self, steps: i64) -> bool {
+        let before = self.back;
+        let lines = steps.unsigned_abs() as usize * WHEEL_LINES;
+        self.back = if steps > 0 { (self.back + lines).min(self.kept) } else { self.back.saturating_sub(lines) };
+        self.back != before
+    }
+
+    /// Back to the live screen (new text, a key).
+    fn live(&mut self) {
+        if self.back != 0 {
+            self.back = 0;
+            self.redraw();
+        }
+    }
+
+    /// Keeps the top line before it scrolls away.
+    fn keep(&mut self, line: [char; COLS]) {
+        let Some(h) = self.history.as_mut() else { return };
+        if self.kept < HISTORY {
+            h[(self.oldest + self.kept) % HISTORY] = line;
+            self.kept += 1;
+        } else {
+            h[self.oldest] = line;
+            self.oldest = (self.oldest + 1) % HISTORY;
+        }
     }
 
     fn newline(&mut self) {
@@ -75,7 +141,8 @@ impl Term {
             self.row += 1;
             return;
         }
-        // Scroll up one line.
+        // Scroll up one line; the top one is kept for the wheel.
+        self.keep(self.cells[0]);
         self.cells.copy_within(1.., 0);
         self.cells[ROWS - 1] = [' '; COLS];
         self.redraw();
@@ -119,7 +186,26 @@ impl Term {
 
 fn run() -> Result<i64, Error> {
     let win = Window::open("Neo DOS", COLS as i32 * CW, ROWS as i32 * CH)?;
-    let mut t = Term { win, cells: [[' '; COLS]; ROWS], pending: ([0; 4], 0), col: 0, row: 0, shown: 0 };
+    // The history's memory: shared pages of its own (no heap here).
+    let pages = (HISTORY * COLS * 4).div_ceil(4096) as u64;
+    let history = neo_rt::share(pages).ok().and_then(|h| {
+        let at = neo_rt::map_device(h).ok();
+        let _ = neo_rt::close(h);
+        // Fresh pages are zero: a NUL is drawn as nothing, like a space.
+        at.map(|p| unsafe { &mut *(p as *mut [[char; COLS]; HISTORY]) })
+    });
+    let mut t = Term {
+        win,
+        cells: [[' '; COLS]; ROWS],
+        history,
+        kept: 0,
+        oldest: 0,
+        back: 0,
+        pending: ([0; 4], 0),
+        col: 0,
+        row: 0,
+        shown: 0,
+    };
     t.redraw();
     t.draw_cursor(true);
     t.win.drawn()?;
@@ -131,6 +217,7 @@ fn run() -> Result<i64, Error> {
                 continue;
             }
             if !changed {
+                t.live();
                 t.draw_cursor(false);
                 changed = true;
             }
@@ -149,7 +236,21 @@ fn run() -> Result<i64, Error> {
                     return Ok(t.shown);
                 }
                 Event::Key(k) => {
+                    if t.back != 0 {
+                        t.live();
+                        t.draw_cursor(true);
+                        t.win.drawn()?;
+                    }
                     let _ = neo_rt::type_to_console(TYPING, k);
+                }
+                Event::Wheel(steps) => {
+                    if t.wheel(steps) {
+                        t.redraw();
+                        if t.back == 0 {
+                            t.draw_cursor(true);
+                        }
+                        t.win.drawn()?;
+                    }
                 }
                 Event::Click { .. } => {}
             }
@@ -162,7 +263,7 @@ fn run() -> Result<i64, Error> {
     }
 }
 
-neo_rt::version!("terminal 0.3 (29.11.2026)");
+neo_rt::version!("terminal 0.4 (30.11.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

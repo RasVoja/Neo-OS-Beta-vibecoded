@@ -13,7 +13,7 @@
 | **Main slogan** | **Retrograde to the Future.** | **Napred u prošlost.** |
 | **For promotional material** | **Upgraded Nostalgia.** | **Nadograđena nostalgija.** |
 | **Name of the sub-line** | **Retrofuture** (the word *Retrofutura* in both languages on posters) | **Retrofutura** |
-| **Together with the leitmotiv** | *Zen of the Future Retro: ease of look, ease of feel, ease of work, and real fun.* | *Zen futur-retra: lako za oko, lako za ruku, lako za rad, i prava zabava.* |
+| **Together with the leitmotiv and [Neo Zen](NEO-ZEN.md)** | *Zen of the Future Retro: ease of look, ease of feel, ease of work, and real fun.* | *Zen futur-retra: lako za oko, lako za ruku, lako za rad, i prava zabava.* |
 
 Second-line slogans, chosen from the owner's list (30 November 2026), for videos, the brochure, T-shirts and the splash screen:
 
