@@ -51,13 +51,16 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 
 ## 1b. Keyboard shortcuts and reset [done]
 
-USB keyboards only for now (the PS/2 driver is a user program and does not see these keys yet). All three reset combinations work, so every habit does:
+USB and PS/2 keyboards (PS/2 since 2 December 2026). **The soft reset to remember is Shift + Alt + Alt**: hold either Shift and press both Alt keys (left Alt and right Alt / AltGr), in any order. It is the Amiga's Ctrl+Amiga+Amiga moved to keys every PC keyboard has, so it also works where the Win key is locked (gaming keyboards) or missing. The hard reset is **left Shift + right Shift + Esc**. The other habits keep working too:
 
 | Keys | What happens | Origin |
 | --- | --- | --- |
-| Ctrl + Alt + Del | Soft reset (primary) | DOS, Windows |
-| Ctrl + Neo + Esc (Neo = the key with the logo, Win on a PC) | Soft reset | Amiga's Ctrl+Amiga+Amiga (one logo key is enough) |
-| Left Shift + Right Shift + Esc | Hard reset: the chipset restarts the whole machine, devices included | RISC OS style |
+| **Shift + Alt + Alt** (either Shift, both Alt keys) | **Soft reset (primary)** | Amiga's Ctrl+Amiga+Amiga (Amiga, 1985), on any PC keyboard |
+| Ctrl + Alt + Del | Soft reset | DOS, Windows |
+| Ctrl + Win + Esc, Ctrl + left Win + right Win | Soft reset | Amiga's Ctrl+Amiga+Amiga with the logo key(s) |
+| **Left Shift + right Shift + Esc** | **Hard reset**: the chipset restarts the whole machine, devices included | RISC OS style |
+
+No numeric keypad is needed anywhere: the digits above the letters type the same digits, and Del next to Home and End works for Ctrl+Alt+Del.
 
 Desk keys (steps 128 and 130), on every keyboard: they belong to the desk and never reach the window in focus.
 

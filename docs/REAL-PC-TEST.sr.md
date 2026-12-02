@@ -135,7 +135,7 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 1. `VER ALL`: prvi red daje build (datum, commit); svaki program ima verziju, `runner 0.2` ceo (bilo je `runne`).
 2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` odgovaraju.
 3. Neo meni › Restart: ekran pokaže `Restart: chipset warm reset...` i računar se ponovo pokrene. Ako se umesto toga ugasi, prvo slikaj poslednje redove.
-4. Ctrl+Alt+Del restartuje; Ctrl+Win+Esc restartuje; Ctrl + levi Win + desni Win restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili PS/2).
+4. **Shift + Alt + Alt** (bilo koji Shift, oba Alt tastera) restartuje; Ctrl+Alt+Del restartuje. Zapiši koja tastatura (USB ili PS/2). Ctrl+Win+Esc samo ako Win taster nije zaključan.
 5. Neo meni › Laku noć gasi računar.
 6. `AVAIL` daje jedan red (šta je slobodno); `MEM` tabelu sa GB i %.
 7. `PROCS` (i `TASKS`) počinju sa „N processes: ...“ i nabrajaju ih; pločica Merač piše *Procesi · Processes*.
@@ -161,8 +161,8 @@ Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvar
 5. Kalkulator je desno, ispod Merača.
 6. Zatvori Neo DOS sa X: ide na Traku. Neo meni › Neo DOS ga vraća, napred.
 7. Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi napred i izvrši ga; Dijana njuška i odgovori.
-8. Ctrl+Alt+Del sa Del na numeričkoj tastaturi restartuje; numerička tastatura kuca cifre u Neo DOS-u (USB tastatura).
-9. Ctrl+Win+Esc: ako se ništa ne desi, probaj Win+Tab i Win+H; ako ni oni ne rade, tastatura zaključava Windows taster (gaming režim).
+8. Ctrl+Alt+Del sa Del pored Home i End restartuje; cifre iznad slova kucaju cifre u Neo DOS-u i Kalkulatoru. (Numerička tastatura nije potrebna; preskoči je ako je nemaš.)
+9. Shift + Alt + Alt restartuje (meki reset koji se koristi; ne treba mu Win taster).
 
 Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač izgleda.
 
@@ -182,6 +182,23 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 
 6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `SMP` (novo, ili `BOOTLOG smp`): red sa starta "SMP: N processors listed, N running" pa CPU spisak.
 7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
+
+## 4j. Tasteri za reset i bez numeričke tastature (2. decembar 2026)
+
+Meki reset je sada svuda **Shift + Alt + Alt**; tvrdi reset ostaje **levi Shift + desni Shift + Esc**. Nijedan test ne traži numeričku tastaturu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Drži levi Shift, pritisni levi Alt i desni Alt (AltGr) | računar se restartuje (meki reset) |
+| 2 | Isto sa desnim Shiftom, i jednom prvo oba Alt, Shift poslednji | restartuje se svaki put |
+| 3 | Levi Shift + desni Shift + Esc | računar se restartuje preko čipseta (tvrdi reset) |
+| 4 | Ctrl+Alt+Del (Del pored Home i End) | restartuje se |
+| 5 | Neo meni › Pomoć | red "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del" |
+| 6 | `HELP` u Neo DOS-u, `BOOTLOG restart` | deo "Restart: Shift+Alt+Alt ..."; red "Restart keys: ..." |
+| 7 | Cifre iznad slova u Neo DOS-u (`CALC 12*3`) i na pločici Kalkulator | cifre kucaju i računaju kao sa numeričke |
+| 8 | Ako imaš PS/2 tastaturu: ponovo 1 i 3 | rade i tamo (novo u ovom buildu) |
+
+Isto kao lista: 1) levi Shift + levi Alt + desni Alt restartuje; 2) i sa desnim Shiftom, i kad je Shift pritisnut poslednji; 3) levi Shift + desni Shift + Esc je tvrdi reset; 4) Ctrl+Alt+Del restartuje; 5) strana Pomoć navodi Shift+Alt+Alt; 6) Neo DOS `HELP` i `BOOTLOG restart` navode tastere za reset; 7) cifre u gornjem redu rade sve što i numerička; 8) na PS/2 rade i 1 i 3.
 
 ## 5. Javi nam
 

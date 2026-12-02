@@ -786,6 +786,24 @@ wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Ctrl+Neo+Neo: exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
+# Shift + left Alt + right Alt (the owner's soft reset, 2 December 2026):
+# on a USB keyboard and on the PS/2 one (through the keyboard service).
+extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift_r-alt-alt_r}" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 0 ] || fail "Shift+Alt+Alt (USB): exit status $status, expected 0 (a reset)"
+expect "Soft reset (keyboard)."
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift-alt-alt_r}" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 0 ] || fail "Shift+Alt+Alt (PS/2): exit status $status, expected 0 (a reset)"
+expect "Soft reset (keyboard)."
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

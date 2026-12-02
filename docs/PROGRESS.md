@@ -2316,3 +2316,26 @@ The owner's priorities after the fifth report ("equality of the scripts").
 - `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
 - AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
 - Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.
+
+## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
+
+The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either
+Shift, both Alt keys, any order), said clearly in the docs and in the OS;
+the hard reset stays left Shift + right Shift + Esc; no tester task needs a
+numeric keypad (the owner's keyboard has none).
+
+- `fortress/src/reset.rs`: Shift + left Alt + right Alt is a soft reset,
+  completed by whichever of the three keys goes down last. The older
+  combinations (Ctrl+Alt+Del, Ctrl+Win+Esc, Ctrl+Win+Win) stay.
+- Bug fixed on the way: the reset keys did nothing on a PS/2 keyboard
+  (only USB and virtio called `reset::key`). The PS/2 keyboard service now
+  passes every key to the kernel (call 18, a2 = 2, `neo_rt::key_event`);
+  keyboard 0.4.
+- Said in the OS: the Help page ("Restart: Shift+Alt+Alt (Amiga) ·
+  Ctrl+Alt+Del"), Dijana's tip, Neo DOS `HELP` (with the note that the
+  top-row digits do what a keypad does) and a boot log line "Restart keys".
+- Boot test: Shift+Alt+Alt restarts on USB and on PS/2.
+- Docs: FEATURES 1b, UNIQUE-FEATURES 10, HELP (coming from the Amiga),
+  REAL-PC-TEST 4f/4g without the keypad and the new 4j, SR and EN.
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Ctrl+Alt+Del (IBM PC, 1981),
+  Shift+Shift+Esc hard reset (RISC OS style).

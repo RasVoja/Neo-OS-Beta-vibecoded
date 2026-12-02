@@ -135,7 +135,7 @@ Tick each one and send a photo where it says so.
 1. `VER ALL`: the first line names the build (date, commit); every program has its version, `runner 0.2` whole (it was `runne`).
 2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` all answer.
 3. Neo menu › Restart: the screen shows `Restart: chipset warm reset...` and the PC starts again. If it switches off instead, photograph the last lines first.
-4. Ctrl+Alt+Del restarts; Ctrl+Win+Esc restarts; Ctrl + left Win + right Win restarts (Ctrl+Amiga+Amiga). Write down which keyboard (USB or PS/2).
+4. **Shift + Alt + Alt** (either Shift, both Alt keys) restarts; Ctrl+Alt+Del restarts. Write down which keyboard (USB or PS/2). Ctrl+Win+Esc only if your Win key is not locked.
 5. Neo menu › Shut down switches the PC off.
 6. `AVAIL` gives one line (what is free); `MEM` gives the table with GB and %.
 7. `PROCS` (and `TASKS`) start with "N processes: ..." and list them; the Meter tile says *Procesi · Processes*.
@@ -161,8 +161,8 @@ Next build (not in this one yet): window close animation, a close box on widgets
 5. The Calculator is on the right, under the Meter.
 6. Close Neo DOS with X: it goes to the Bar. Neo menu › Neo DOS brings it back, in front.
 7. Neo menu › Help: click a line (for example MEM): Neo DOS comes to the front and runs it; Dijana sniffs about and answers.
-8. Ctrl+Alt+Del with the Del on the keypad restarts; the keypad types digits in Neo DOS (USB keyboard).
-9. Ctrl+Win+Esc: if nothing happens, try Win+Tab and Win+H; if those do nothing either, the keyboard locks the Windows key (gaming mode).
+8. Ctrl+Alt+Del with the Del next to Home and End restarts; the digits above the letters type digits in Neo DOS and the Calculator. (No numeric keypad needed; skip the keypad if your keyboard has none.)
+9. Shift + Alt + Alt restarts (the soft reset to use; it needs no Win key).
 
 Next build: a faster Restart, window resize, ICE Look and the look switch.
 
@@ -182,6 +182,23 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 
 6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `SMP` (new, or `BOOTLOG smp`): the start-up line "SMP: N processors listed, N running" and then the CPU list.
 7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
+
+## 4j. Reset keys and no keypad (2 December 2026)
+
+The soft reset is now **Shift + Alt + Alt** everywhere; the hard reset stays **left Shift + right Shift + Esc**. No test needs a numeric keypad.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Hold left Shift, press left Alt and right Alt (AltGr) | the PC restarts (soft reset) |
+| 2 | The same with the right Shift, and once with both Alt keys first, Shift last | it restarts each time |
+| 3 | Left Shift + right Shift + Esc | the PC restarts through the chipset (hard reset) |
+| 4 | Ctrl+Alt+Del (the Del next to Home and End) | it restarts |
+| 5 | Neo menu › Help | the line "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del" |
+| 6 | `HELP` in Neo DOS, `BOOTLOG restart` | the "Restart: Shift+Alt+Alt ..." part; the line "Restart keys: ..." |
+| 7 | Digits above the letters in Neo DOS (`CALC 12*3`) and on the Calculator tile | digits type and count as on a keypad |
+| 8 | If you have a PS/2 keyboard: 1 and 3 again | they work there too (new in this build) |
+
+The same as a list: 1) left Shift + left Alt + right Alt restarts; 2) also with the right Shift, and with Shift pressed last; 3) left Shift + right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the Help page names Shift+Alt+Alt; 6) Neo DOS `HELP` and `BOOTLOG restart` name the reset keys; 7) the top-row digits do everything a keypad does; 8) on PS/2, 1 and 3 work too.
 
 ## 5. Tell us
 

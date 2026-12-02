@@ -100,6 +100,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
   - [x] Korak 137 (29. novembar 2026): VER pokazuje izdanje, datum i commit test builda, procesor i jezgro; VER <program> i VER ALL čitaju niz `$VER:` svakog programa, kao u AmigaOS-u
   - [x] Koraci 126 do 130 (29. novembar 2026): sopstveni blok za svaki procesor (njegov broj, TSS i `syscall` stek, preko `swapgs`), osnova za niti na svim procesorima; sopstvena slika za svaki prozor (prevlačenje je samo pomera, program ništa ne crta); prozor može postati sopstveni ekran i povući se nadole za naslovnu traku, kao na Amigi (kutijica ekrana, kutijica dubine, Neo+F, Neo+M, Neo+N); prozori skliznu u Traku kad se umanje i iskliznu nazad; Sto tastaturom (Neo+Tab, Neo+H, Neo+W)
   - [x] Korak 138 (29. novembar 2026): Restart u Neo meniju, Ctrl + oba Neo tastera restartuje kao Ctrl+Amiga+Amiga, prvo ACPI registar za reset
+  - [x] Fix (2. decembar 2026): **Shift + Alt + Alt** je glavni meki reset (bilo koji Shift, oba Alt tastera, bilo kojim redom), tvrdi reset ostaje levi Shift + desni Shift + Esc; tasteri za reset sada rade i na PS/2 tastaturama; nijedan test ne traži numeričku tastaturu
   - [ ] Prvo podizanje na pravim PC računarima
 - **Genode na seL4 (odluka 0001) [u izradi]:**
   - [x] Neizmenjen Neo program radi kao Genode komponenta
