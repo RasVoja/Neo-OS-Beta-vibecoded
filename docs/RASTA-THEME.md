@@ -2,6 +2,8 @@
 
 *Added 30 November 2026. Plan only, not coded yet. Coding steps 382 to 388. [lite]: needs no Neo hardware.*
 
+**Priority (owner, 30 November 2026): first in line for the next ISO build.** The base-system parts go into that ISO: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
+
 The owner, who also records reggae as **Ras Voja**, asked for a Rastafarian theme and easter eggs, with music he could later use in the OS by agreement with his label, **Root Label / LTDFM Music Global** ([ltdfmmusic.rs](https://www.ltdfmmusic.rs/)). This page describes:
 
 1. the **Roots look** (palette, icons, backdrops, the vinyl turntable in Gramophone, a Dijana variant), which is ours and can ship in the normal system as an **optional** look;

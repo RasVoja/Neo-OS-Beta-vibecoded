@@ -2,6 +2,8 @@
 
 *Dodato 30. novembra 2026. Samo plan, još nije kodirano. Koraci kodiranja 382 do 388. [lite]: ne treba Neo hardver.*
 
+**Prioritet (vlasnik, 30. novembar 2026): prvo na redu za sledeći ISO build.** U taj ISO ulaze delovi osnovnog sistema: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
+
 Vlasnik, koji i sam snima rege kao **Ras Voja**, tražio je rastafarijansku temu i easter egg-ove, uz muziku koju bi kasnije mogao da koristi u OS-u u dogovoru sa svojim izdavačem, **Root Label / LTDFM Music Global** ([ltdfmmusic.rs](https://www.ltdfmmusic.rs/)). Ova strana opisuje:
 
 1. **izgled Korenje** (paleta, ikone, pozadine, vinil gramofon u Gramofonu, varijanta Dijane), koji je naš i može da ide u običan sistem kao **opcioni** izgled;
