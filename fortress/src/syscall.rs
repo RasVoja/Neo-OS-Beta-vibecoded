@@ -211,6 +211,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                     // A raw key going down or up (the PS/2 keyboard service,
                     // 2 December 2026): the reset keys are the kernel's, as
                     // they are for USB keyboards.
+                    #[cfg(target_arch = "x86_64")]
                     crate::reset::key(a1 as u16, a1 >> 16 & 1 != 0);
                 } else {
                     crate::input::push_key(a1 as u8, a1 >> 8 & 0xF);
