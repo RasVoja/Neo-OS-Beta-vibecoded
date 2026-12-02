@@ -2385,3 +2385,12 @@ fly").
   `BORDER` (1984).
 - Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
   `nbpos-ice-look-preview.png` in the project files.
+
+## Steps 382 and 385 (first part): the Roots look and its eggs (2 December 2026)
+
+The owner gave the Rasta/Reggae look priority for the next test build (spec: RASTA-THEME.md, PR #126).
+
+- A third look on the same palette record as the ICE Look: sand windows, palm-wood lines, a vinyl-black to wood desk, a gold Bar; red, gold and green only as three thin stripes under each title bar and on top of the Bar, never as a flag. `SETENV look roots` (or `rasta`, `reggae`); **Win+L** goes Neo Silver → ICE → Roots → Neo Silver. Never the default.
+- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
+- Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
+- Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).

@@ -187,6 +187,8 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 
 9. ICE Look (korak 149): u Neo DOS-u otkucaj `SETENV look ice`: cela radna površina dobija QL boje (crna površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi dalje; **Win+L** prebacuje tamo-amo; `SETENV SAVE look ice` ga čuva za sledeći start (do restarta na računaru bez Neo diska).
 
+10. Roots izgled (koraci 382, 385): `SETENV look roots`: prozori boje peska, zlatna Traka, tanke crvene, zlatne i zelene pruge; Win+L ide kroz Neo Silver, ICE i Roots; probaj `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

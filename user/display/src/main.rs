@@ -122,13 +122,45 @@ const ICE: Palette = Palette {
     bar: 0x00B000,
     border: 2,
 };
-/// 0 Neo Silver, 1 ICE Look.
+/// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
+/// lines, vinyl-black desk, gold Bar; red, gold and green only as three
+/// thin stripes (`stripes`), never as a flag. Optional, never the default.
+/// Inspired by: the red, gold and green of Rastafarian culture (Jamaica,
+/// from the 1930s), Jamaican sound system culture (1950s on).
+const ROOTS: Palette = Palette {
+    wall_top: 0x3A2616,
+    wall_bottom: 0x141414,
+    window: 0xF4E9D2,
+    page: 0xFFFBF2,
+    ink: 0x141414,
+    muted: 0x5A4632,
+    line: 0x7A4E2D,
+    accent: 0x1E8C3A,
+    amber: 0xC8102E,
+    tile: 0xF4E9D2,
+    bar: 0xF2B705,
+    border: 2,
+};
+/// The Roots stripes, top to bottom.
+const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
+/// 0 Neo Silver, 1 ICE Look, 2 Roots.
 static LOOK: AtomicU64 = AtomicU64::new(0);
+/// How many looks Win+L goes through.
+const LOOKS: u64 = 3;
 fn pal() -> &'static Palette {
-    if LOOK.load(Ordering::Relaxed) == 1 {
-        &ICE
-    } else {
-        &SILVER
+    match LOOK.load(Ordering::Relaxed) {
+        1 => &ICE,
+        2 => &ROOTS,
+        _ => &SILVER,
+    }
+}
+
+/// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
+fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
+    if LOOK.load(Ordering::Relaxed) == 2 {
+        for (k, c) in ROOTS_STRIPES.iter().enumerate() {
+            s.rect(x, y + k as i32, w, 1, *c);
+        }
     }
 }
 
@@ -1090,6 +1122,7 @@ fn task_name(w: &Window) -> &str {
 fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     s.rect(0, desk_h() - 40, desk_w(), 40, pal().bar);
     s.rect(0, desk_h() - 41, desk_w(), 1, pal().line);
+    stripes(s, 0, desk_h() - 40, desk_w());
     // Dijana's head is the logo, then the name: together the Neo menu's
     // button, lit while the menu is open.
     if MENU_OPEN.load(Ordering::Relaxed) {
@@ -1152,6 +1185,7 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
     }
     s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
+    stripes(s, x + 2, y + TITLE_H - 3, w - 4);
     let (cx, cy) = close_dot(w);
     s.rect(x + cx - 6, y + cy - 6, 13, 13, pal().page);
     s.frame(x + cx - 6, y + cy - 6, 13, 13, pal().line);
@@ -1689,7 +1723,7 @@ impl Desk {
 
     /// The next frame of a slide; returns the area to draw (step 129).
     /// Draws everything in `look` from now on (0 Neo Silver, 1 ICE Look,
-    /// step 149); true if it changed.
+    /// step 149, 2 Roots, step 382); true if it changed.
     fn set_look(&mut self, look: u64) -> bool {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
@@ -2417,13 +2451,13 @@ fn neo_main() -> i64 {
                 neo_rt::LOOK => {
                     // A new look (SETENV look ice): every window and tile
                     // is drawn again in it, while everything keeps running.
-                    if desk.set_look((m.a0 == 1) as u64) {
+                    if desk.set_look(if m.a0 < LOOKS { m.a0 } else { 0 }) {
                         add(full_at());
                     }
                 }
                 neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'l') => {
-                    // Neo+L: the other look, at once.
-                    let other = LOOK.load(Ordering::Relaxed) ^ 1;
+                    // Neo+L: the next look, at once.
+                    let other = (LOOK.load(Ordering::Relaxed) + 1) % LOOKS;
                     if desk.set_look(other) {
                         add(full_at());
                     }

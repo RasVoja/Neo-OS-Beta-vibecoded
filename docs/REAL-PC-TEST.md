@@ -187,6 +187,8 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 
 9. ICE Look (step 149): in Neo DOS type `SETENV look ice`: the whole desk turns into QL colours (black desk, green title bars and Bar, red borders) while everything keeps running; **Win+L** switches back and forth; `SETENV SAVE look ice` keeps it for the next start (until restart on a PC without a Neo disk).
 
+10. Roots look (steps 382, 385): `SETENV look roots`: sand windows, gold Bar, thin red, gold and green stripes; Win+L goes through Neo Silver, ICE and Roots; try `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
