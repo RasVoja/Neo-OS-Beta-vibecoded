@@ -228,6 +228,11 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Consoles in the whole system [lite]:** console games known by their content, *Play in Arcade* from Cabinet, the right free engine per console, the user's own BIOS checked, pads in the console's own layout. Inspired by: datatypes (AmigaOS 3.0, 1992), the libretro database (2010 on).
 - **Respecting console brands:** only palette, layout and feel; Neo names; no logos, fonts, sounds or protected names; no PlayStation look. Coding steps 376 to 381, about 6 person-months. No new programs.
 
+**Osternostalgie, the East European space-age look** (added 30 November 2026, low priority; details, tone and credits in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md))
+- **Osternostalgie [lite]:** poster red, cream and cosmic navy, windows as beige plastic cases with lamp gadgets, crayon space-poster backdrops (*To the stars!*), Neo DOS in KC mode, the *five-year plan* progress bar, Sputnik on the Clock, Planetarium and Laser show screensavers, Gramophone as a cassette deck. Inspired by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (Z80 clone, GDR, about 1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957), Carl Zeiss Jena planetarium projectors (from 1923).
+- **Comrade Robi and Peak 1989 [lite]:** a tin robot who answers *"Yes, comrade!"*, Dijana the cosmonaut, the eggs `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK`. Inspired by: East European children's space drawings (1957 to the 1980s), the U61000 megabit chip (GDR, 1988).
+- **Tone:** retro look, not a political message; no emblems, flags, party slogans or leaders. Coding steps 412 to 418, about 3 person-months. No new programs.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.

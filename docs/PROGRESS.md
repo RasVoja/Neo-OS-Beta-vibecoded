@@ -1922,6 +1922,22 @@ where the boot stopped, so:
    **ISO milestone (30 November 2026):** steps 325 to 332 are the next
    test ISO, right after the QL fix ISO.
 
+33. Osternostalgie, the East European space-age look (planned 30 November
+   2026, low priority), steps 412 to 418, no new programs: 412 the look
+   (poster red, cream, cosmic navy, plastic-case windows, lamp gadgets,
+   crayon space-poster backdrops); 413 Neo DOS KC mode; 414 the
+   five-year plan progress bar and Sputnik; 415 Planetarium and Laser
+   show screensavers and the lens; 416 the cassette-deck Gramophone
+   skin; 417 Comrade Robi (*"Yes, comrade!"*), Dijana the cosmonaut,
+   *Peak 1989* and the eggs; 418 picker, tone check, help, demo tab and
+   video at a milestone. Retro look, not a political message; Yugoslavia
+   (Galaksija, Yugo, self-management) is a separate later theme,
+   Yugonostalgia, not part of this one. Inspired
+   by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (GDR, about
+   1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
+   Carl Zeiss Jena planetarium projectors (from 1923). About 3
+   person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
