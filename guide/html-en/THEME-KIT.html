@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The theme kit: skins, visualisations and the whole system in
+every theme</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="the-theme-kit-skins-visualisations-and-the-whole-system-in-every-theme">The
+theme kit: skins, visualisations and the whole system in every
+theme</h1>
+<p><em>Planned 2 December 2026. Everything here is
+<strong>[lite]</strong>. Srpski: <a
+href="../html-sr/THEME-KIT.sr.html">THEME-KIT.sr.md</a>.</em></p>
+<p><strong>Why</strong> (Vojin, 2 December 2026): "Skins are a great
+idea. Apply them to all themes, and all the given ideas for adapting the
+OS to a theme (visualisations and so on)." So the program skins and the
+one visualisation from <a href="RETROFUTURE.html">RETROFUTURE.md</a>
+(section 5, step 384) become part of <strong>every</strong> theme,
+together with every other way a theme can dress the system.</p>
+<h2 id="1-what-one-theme-file-can-carry-the-kit">1. What one theme file
+can carry (the kit)</h2>
+<p>A theme is still <strong>one file</strong> over the same Neo Kit (<a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, K7 and K32). Every part
+below is optional; a missing part falls back to Neo Silver's, so a small
+theme stays small.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Part</th>
+<th>What it changes</th>
+<th>Never changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td><strong>Windows and gadgets</strong></td>
+<td>Frames, title bars, gadgets, menus (as today)</td>
+<td>Keys, menu order, access names</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td><strong>Program skins</strong></td>
+<td>Gramophone, Clock, Calculator, Meter, Neo DOS window, Cabinet
+toolbar, DeLorean, Arcade Hall (as its own skin)</td>
+<td>Controls and their places</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td><strong>One visualisation</strong></td>
+<td>Gramophone's player view and Concert mode, next to the projectM
+presets</td>
+<td>Nothing else</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td><strong>Progress and busy</strong></td>
+<td>The progress bar style and the busy pointer</td>
+<td>The percentage text, always shown</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td><strong>Pointer set</strong></td>
+<td>The theme's pointers (step 371)</td>
+<td>Size 1x/2x/3x, inverse for access</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td><strong>Sounds</strong></td>
+<td>Start, notification, error, Bin; off or quiet by default where
+loud</td>
+<td>System volume and <em>Mute</em></td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td><strong>Effects</strong></td>
+<td>Window open and close, screen drag, Bar slide</td>
+<td>Everything is off with <em>Reduced motion</em> and <em>Reduced
+flashing</em></td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td><strong>Backdrops</strong></td>
+<td>A small set of the theme's own pictures, drawn by Neo</td>
+<td>Your own picture always wins</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td><strong>Screen saver</strong></td>
+<td>One of the Hidden Treasure savers in the theme's colours, or the
+theme's own</td>
+<td>The lock screen</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td><strong>Dijana's costume</strong></td>
+<td>Her clothes and colours on the Bar and in her bubble</td>
+<td>Her words and when she speaks</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td><strong>Boot line</strong></td>
+<td>The line under the name on the splash and in the text boot log
+(section 3)</td>
+<td>Boot time: it is drawn while services start, never waited for</td>
+</tr>
+<tr class="even">
+<td>T12</td>
+<td><strong>Neo DOS colours and font</strong></td>
+<td>Prompt, colours, cursor</td>
+<td>Commands and output</td>
+</tr>
+</tbody>
+</table>
+<p>The theme picker shows every part with a tick box, so you can take,
+for example, only the Gramophone skin of Brass Works over Neo Silver
+(<em>mix and match</em>, as on Workbench Prefs).</p>
+<p>Inspired by: Winamp skins (Nullsoft, 1997), Kaleidoscope for classic
+Mac OS (Greg Landweber, mid-1990s), the Appearance Manager themes of Mac
+OS 8 (1997), Amiga Workbench Prefs (1985), KDE Global Themes (2015).</p>
+<h2 id="2-every-theme-its-skin-and-its-visualisation">2. Every theme,
+its skin and its visualisation</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Theme</th>
+<th>Gramophone skin</th>
+<th>Its visualisation</th>
+<th>Progress bar</th>
+<th>Dijana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Neo Silver</strong> (default)</td>
+<td>The platinum player</td>
+<td><strong>Platinum Ball</strong>: the ball bounces in time</td>
+<td>Platinum bar with a shine</td>
+<td>As always</td>
+</tr>
+<tr class="even">
+<td><strong>First Desk</strong></td>
+<td>A 1984 desk radio, striped title</td>
+<td><strong>Pinstripes</strong>: stripes grow with the volume</td>
+<td>Striped bar</td>
+<td>With a bow tie</td>
+</tr>
+<tr class="odd">
+<td><strong>Crystal</strong></td>
+<td>A glass player</td>
+<td><strong>Prism</strong>: light splits into colours on the beat</td>
+<td>Glass tube</td>
+<td>In a light glass cape</td>
+</tr>
+<tr class="even">
+<td><strong>High contrast</strong></td>
+<td>Large, plain, black and white or white and black</td>
+<td><strong>Bars</strong>: thick bars, no motion blur</td>
+<td>Thick bar with text</td>
+<td>Plain outline</td>
+</tr>
+<tr class="odd">
+<td><strong>ICE Look</strong></td>
+<td>Four-colour QL panel</td>
+<td><strong>Microdrive</strong>: a tape loop in four colours</td>
+<td>Four-colour blocks</td>
+<td>In a QL jumper</td>
+</tr>
+<tr class="even">
+<td><strong>SymbOS Look</strong></td>
+<td>Compact 8-bit panel</td>
+<td><strong>Raster Lines</strong>: CPC-style colour lines</td>
+<td>Block bar</td>
+<td>Pixel-sized</td>
+</tr>
+<tr class="odd">
+<td><strong>Ambient Look</strong></td>
+<td>Brushed grey metal</td>
+<td><strong>Liquid Metal</strong>: soft chrome waves</td>
+<td>Metal bar</td>
+<td>In a grey hoodie</td>
+</tr>
+<tr class="even">
+<td><strong>Workbench Look</strong></td>
+<td>Amiga four-colour panel</td>
+<td><strong>Copper Bars</strong>: colour bars with the music</td>
+<td>Blue and orange bar</td>
+<td>With a Boing ball</td>
+</tr>
+<tr class="odd">
+<td><strong>AmigaOS 4 Look</strong></td>
+<td>Reaction panel</td>
+<td><strong>Boing 3D</strong>: a shaded ball on a grid floor</td>
+<td>Rounded bar</td>
+<td>Modern Amiga style</td>
+</tr>
+<tr class="even">
+<td><strong>Gold Cabinet</strong></td>
+<td>Arcade jukebox</td>
+<td><strong>Attract Mode</strong>: coin sparks and score digits</td>
+<td>Gold bar with a coin</td>
+<td>Arcade jacket</td>
+</tr>
+<tr class="odd">
+<td><strong>GEOS Look</strong></td>
+<td>1-bit panel</td>
+<td><strong>Dither</strong>: black and white dither patterns</td>
+<td>Patterned bar</td>
+<td>1-bit drawing</td>
+</tr>
+<tr class="even">
+<td><strong>Spectrum Look</strong></td>
+<td>Rubber-key panel</td>
+<td><strong>Border Stripes</strong>: loading stripes in time</td>
+<td>Rainbow bar</td>
+<td>With rainbow stripe</td>
+</tr>
+<tr class="odd">
+<td><strong>Grey Office</strong></td>
+<td>Grey 3D panel</td>
+<td><strong>Equaliser</strong>: classic green bars</td>
+<td>Blocks in a sunken box</td>
+<td>In office clothes</td>
+</tr>
+<tr class="even">
+<td><strong>Glass</strong></td>
+<td>Translucent round panel</td>
+<td><strong>Aurora</strong>: soft colour waves</td>
+<td>Glowing green bar</td>
+<td>In a soft glow</td>
+</tr>
+<tr class="odd">
+<td><strong>Retro Window</strong></td>
+<td>16-colour panel</td>
+<td><strong>Starfield</strong>: flying stars, faster when loud</td>
+<td>Blue blocks</td>
+<td>16 colours</td>
+</tr>
+<tr class="even">
+<td><strong>Clear Grey</strong></td>
+<td>Clearlooks panel</td>
+<td><strong>Spectrum Analyser</strong>: plain bars</td>
+<td>Blue bar</td>
+<td>Calm</td>
+</tr>
+<tr class="odd">
+<td><strong>Soft Dock</strong></td>
+<td>Rounded soft panel</td>
+<td><strong>Bubbles</strong>: rising soft circles</td>
+<td>Rounded bar</td>
+<td>With headphones</td>
+</tr>
+<tr class="even">
+<td><strong>Frost</strong></td>
+<td>Blurred panel</td>
+<td><strong>Snowfall</strong>: flakes swirl with the bass</td>
+<td>Light bar</td>
+<td>In a scarf</td>
+</tr>
+<tr class="odd">
+<td><strong>GEM Look</strong></td>
+<td>GEM dialog panel</td>
+<td><strong>Fuji Lines</strong>: lines spread like rays</td>
+<td>Grey bar</td>
+<td>In green and grey</td>
+</tr>
+<tr class="even">
+<td><strong>MiNT Look</strong></td>
+<td>3D object panel</td>
+<td><strong>Plasma</strong>: an old-school plasma field</td>
+<td>3D bar</td>
+<td>With a cap</td>
+</tr>
+<tr class="odd">
+<td><strong>Press Desk</strong></td>
+<td>A printer's type case</td>
+<td><strong>Type Rain</strong>: letters fall in time</td>
+<td>Ruler with mm</td>
+<td>With ink on her nose</td>
+</tr>
+<tr class="even">
+<td><strong>Lilac Pad</strong></td>
+<td>Round four-colour buttons</td>
+<td><strong>Mode 7 Floor</strong>: a tilted floor that pulses</td>
+<td>Four-colour bar</td>
+<td>With a pad</td>
+</tr>
+<tr class="odd">
+<td><strong>Turbo Black</strong></td>
+<td>Black chrome panel</td>
+<td><strong>Speed Lines</strong>: blue lines rush past</td>
+<td>Red or blue bar</td>
+<td>In sneakers</td>
+</tr>
+<tr class="even">
+<td><strong>Night Cat</strong></td>
+<td>Keypad panel</td>
+<td><strong>Light Show</strong>: Jaguar-style light synthesiser</td>
+<td>Red-orange bar</td>
+<td>With cat ears</td>
+</tr>
+<tr class="odd">
+<td><strong>Brass Works</strong></td>
+<td>Brass phonograph with a horn</td>
+<td><strong>Steam Organ</strong>: pipes and pressure gauges</td>
+<td>Pressure gauge</td>
+<td>Brass goggles</td>
+</tr>
+<tr class="even">
+<td><strong>Anarcho</strong></td>
+<td>Black boombox, red VU meters</td>
+<td><strong>Pirate Signal</strong>: red oscilloscope with cuts</td>
+<td>Red signal line</td>
+<td>Black hoodie, red scarf</td>
+</tr>
+<tr class="odd">
+<td><strong>Osternostalgie</strong></td>
+<td>Beige plastic tape deck</td>
+<td><strong>Sputnik Orbit</strong>: a satellite beeps around the
+beat</td>
+<td>Plan bar</td>
+<td>Cosmonaut</td>
+</tr>
+</tbody>
+</table>
+<p>A new theme gets its row before it is accepted; the theme check in
+the tools warns when a part is missing and shows what falls back.
+Inspired by: MilkDrop (Ryan Geiss, 2001), projectM (2003), Atari Jaguar
+Virtual Light Machine (Jeff Minter, 1994), the Amiga copper (1985),
+demoscene effects (1980s on).</p>
+<h2 id="3-slogans-while-the-system-starts-the-boot-line">3. Slogans
+while the system starts (the boot line)</h2>
+<p>Proposed by the owner (2 December 2026): the slogans are shown while
+the system boots.</p>
+<ul>
+<li>Under the name <em>Neo Boing Platinum OS</em> on the splash, one
+short line in small type: by default the leitmotiv, then on later starts
+one of <em>Retrograde to the Future</em>, <em>Upgraded Nostalgia</em>,
+<em>Rewind. Evolve. Fast-Forward.</em>, the Neo Zen lines (<a
+href="NEO-ZEN.html">NEO-ZEN.md</a>) or the theme's own line (T11). In
+Serbian when the system is in Serbian.</li>
+<li>In the text boot log (<code>BOOTLOG</code>) the same line appears
+once, after the <code>Release</code> line.</li>
+<li><strong>It costs no boot time.</strong> The line is drawn by the
+splash while the services start; nothing waits for it, and it is skipped
+on a very slow machine. Settings → Start → <em>Show a line at
+start</em>, on by default; <em>Same line every time</em> for those who
+want calm.</li>
+<li>Goes with the boot speed work (target under 5 seconds on NVMe, <a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>).</li>
+<li>Inspired by: the AmigaOS Kickstart and Workbench version lines
+(1985), Windows 95 start-up screen (1995), Mac OS 8 "Welcome to Mac OS"
+with extension icons (1997), fortune cookies in UNIX (1979).</li>
+</ul>
+<h2 id="4-coding-steps-and-estimate">4. Coding steps and estimate</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>425</td>
+<td>The theme kit parts T1 to T12 in the theme file, fallbacks to Neo
+Silver, the theme check in the tools, <em>mix and match</em> in the
+theme picker</td>
+</tr>
+<tr class="even">
+<td>426</td>
+<td>Skins and the one visualisation for every theme in the table above
+(built on step 384's skin format and shared renderers: bars, particles,
+lines, shader fields)</td>
+</tr>
+<tr class="odd">
+<td>427</td>
+<td>The boot line on the splash and in <code>BOOTLOG</code>, the list in
+both languages, the setting; with the boot speed work</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>5.5 person-months</strong>: kit format and picker 1,
+skins and visualisations for 24 more themes 4 (shared renderers keep
+each one small), boot line 0.5. Needs steps 222 to 224 (Neo Kit and the
+theme file) and 384. No new programs.</p>
+<p>See also: <a href="THEMES.html">THEMES.md</a>, <a
+href="RETROFUTURE.html">RETROFUTURE.md</a>, <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, <a
+href="MUSIC.html">MUSIC.md</a>, <a
+href="EASTER-EGGS.html">EASTER-EGGS.md</a>.</p>
+</body>
+</html>

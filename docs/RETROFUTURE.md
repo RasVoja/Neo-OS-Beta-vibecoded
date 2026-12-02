@@ -154,7 +154,7 @@ From now on a theme file may carry **skins for the system programs**: Gramophone
 | Glass | Translucent round panel | **Aurora**: soft colour waves |
 | Lilac Pad | Round four-colour buttons | **Mode 7 Floor**: a tilted floor that pulses |
 
-The other themes get theirs as they are coded; a theme without its own visualisation uses the default. Inspired by: Winamp skins and AVS (Nullsoft, 1997 and 2000), Sonique (1998), MilkDrop (2001) and projectM (2003), the Amiga copper (1985).
+**Since 2 December 2026 this applies to every theme:** the full table of skins and visualisations for all themes, and the whole theme kit (pointer, sounds, effects, backdrops, screen saver, Dijana's costume, the boot line), is in [THEME-KIT.md](THEME-KIT.md). Inspired by: Winamp skins and AVS (Nullsoft, 1997 and 2000), Sonique (1998), MilkDrop (2001) and projectM (2003), the Amiga copper (1985).
 
 ## 6. Easter eggs, animations and effects
 
@@ -166,6 +166,22 @@ The other themes get theirs as they are coded; a theme without its own visualisa
 | Brass Works, About | Hold Shift and click the gear: all gears on screen turn once, with one bell. |
 | Anarcho, About | Type `ZINE` in the About window: the About text becomes a one-page zine you can print. |
 | Splash screens | *Upgraded Nostalgia* under the name in the two looks; the other looks keep the leitmotiv. |
+
+### Classic anarchist eggs (added 2 December 2026)
+
+The owner asked (2 December 2026) for eggs from classic anarchism, in the spirit of Bakunin and Makhno, next to the cyberpunk ones. Each is a Neo DOS command, works in every look, says one short line from a public-domain author and then a small Neo joke. No calls to violence, no weapons, nothing pushed: you only see them when you type them.
+
+| Command | What happens |
+| --- | --- |
+| `BAKUNIN` | Dijana grows a huge grey beard for a moment and says: *"I am truly free only when all human beings, men and women, are equally free."* (Mikhail Bakunin, 1871). Then: *So Pass it on is on.* |
+| `MAKHNO` | A horse cart rolls along the Bar under a black flag, carrying Gramophone playing an accordion tune; the caption says *Free Territory, Huliaipole, 1918: every program runs itself.* (Nestor Makhno) |
+| `KROPOTKIN` | The Meter tile shows tasks handing work to each other: *"Mutual aid is as much a law of nature as mutual struggle."* (Peter Kropotkin, *Mutual Aid*, 1902). Then a loaf of bread appears on the Desk: *The Conquest of Bread (1892): bread for all, and files for all.* |
+| `PROUDHON` | *"Property is theft!"* (Pierre-Joseph Proudhon, *What is Property?*, 1840). Neo answers: *…but your files are yours. Neo never takes them.* |
+| `MALATESTA` | Errico Malatesta, who worked as an electrician, "checks the wiring": a short fake network test ends with *All good. Order without masters.* |
+| `GOLDMAN` | Gramophone plays a short waltz and Dijana dances: *"If I can't dance, it's not my revolution."* (a later paraphrase of Emma Goldman, *Living My Life*, 1931, marked as such) |
+| `ANARCHY` | *"Anarchy is order."* (after Proudhon, 1840s) and the windows tidy themselves into a neat grid, then step back. |
+
+Quotes are short and from authors whose works are in the public domain; each one says where it comes from. Inspired by: the classic anarchist writers named above (1840 to 1931), and by the Hidden Treasure friends in Neo DOS ([EASTER-EGGS.md](EASTER-EGGS.md)).
 
 Every animation follows *Reduced motion* and *Reduced flashing*, and every joke follows the rules in [EASTER-EGGS.md](EASTER-EGGS.md).
 

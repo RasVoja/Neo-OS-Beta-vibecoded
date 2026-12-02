@@ -183,7 +183,12 @@ Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo
 - `ADA` u Neo DOS-u: mala Mašina razlike se okrene i ispiše red o prvom programu Ade Lavlejs (1843).
 - `HACKTHEPLANET` u Neo DOS-u: crveni „glitch” na sekund, pa *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* (omaž filmu *Hakeri*, 1995).
 - Mesingana radionica: Shift-klik na zupčanik u O sistemu i svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. Anarho: ukucaj `ZINE` u O sistemu i postane zin na jednoj strani za štampu.
+- Klasične anarhističke šale (dodato 2. decembra 2026): `BAKUNIN` (velika brada i red o slobodi, 1871), `MAKHNO` (kola sa konjem i Gramofonom pod crnom zastavom, Slobodna teritorija 1918), `KROPOTKIN` (uzajamna pomoć u Meraču, i hleba za sve), `PROUDHON` (*Svojina je krađa!* … *ali tvoji fajlovi su tvoji*), `MALATESTA` (električar proverava instalaciju), `GOLDMAN` (valcer), `ANARCHY` (*Anarhija je red*, prozori se sami slože). Kratki citati koji su javno dobro, sa izvorom, bez nasilja.
 - U planu sa korakom 389; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
+
+## Drug Robi i petogodišnji plan (dodato 30. novembra 2026)
+
+U izgledu **Osternostalgie** ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md)): `ROBI` pošalje Druga Robija, limenog robota nacrtanog kao dečji crtež, preko stola uz *„Da, druže! Plan ispunjen.”*; `PLAN` pokaže pravi napredak NBPOS roadmapa kao plakatnu traku; `MEGABIT` je omaž prvom istočnonemačkom čipu od 1 megabita (1988); `SPUTNIK` pošalje Sputnjik preko stola uz bip bip bip. Dečji nalozi dobijaju samo Robija i Sputnjik. Bez grbova, zastava, partijskih parola ili vođa. **Inspirisano:** VEB Kombinat Robotron (DDR, 1969 do 1990), Sputnjik 1 (SSSR, 1957), čip U61000 (DDR, 1988). Deo koraka 417.
 
 ## Pravila za svaku šalu
 

@@ -154,7 +154,7 @@ Od sada fajl teme može da nosi **skinove za sistemske programe**: prvo Gramofon
 | Staklo | Providni okrugli panel | **Aurora**: meki talasi boja |
 | Lila kontroler | Okrugla četvorobojna dugmad | **Pod u stilu Mode 7**: nagnut pod koji pulsira |
 
-Ostale teme dobijaju svoje kako se budu kodirale; tema bez svoje vizuelizacije koristi podrazumevanu. Inspirisano: Winamp skinovi i AVS (Nullsoft, 1997. i 2000), Sonique (1998), MilkDrop (2001) i projectM (2003), Amigin copper (1985).
+**Od 2. decembra 2026 ovo važi za svaku temu:** cela tabela skinova i vizuelizacija za sve teme, i ceo komplet teme (pokazivač, zvuci, efekti, pozadine, čuvar ekrana, Dijanin kostim, red pri paljenju), je u [THEME-KIT.sr.md](THEME-KIT.sr.md). Inspirisano: Winamp skinovi i AVS (Nullsoft, 1997. i 2000), Sonique (1998), MilkDrop (2001) i projectM (2003), Amigin copper (1985).
 
 ## 6. Šale (easter eggs), animacije i efekti
 
@@ -166,6 +166,22 @@ Ostale teme dobijaju svoje kako se budu kodirale; tema bez svoje vizuelizacije k
 | Mesingana radionica, O sistemu | Drži Shift i klikni na zupčanik: svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. |
 | Anarho, O sistemu | Ukucaj `ZINE` u prozoru O sistemu: tekst postane zin na jednoj strani koji možeš da odštampaš. |
 | Ekrani pri paljenju | *Nadograđena nostalgija* ispod imena u ova dva izgleda; ostali izgledi zadržavaju lajtmotiv. |
+
+### Klasične anarhističke šale (dodato 2. decembra 2026)
+
+Vlasnik je tražio (2. decembar 2026) šale iz klasičnog anarhizma, u duhu Bakunjina i Mahna, pored sajberpank šala. Svaka je komanda u Neo DOS-u, radi u svakom izgledu, kaže jedan kratak red autora čija su dela javno dobro, pa malu Neo šalu. Bez poziva na nasilje, bez oružja, ništa se ne gura: vidiš ih samo kad ih ukucaš.
+
+| Komanda | Šta se desi |
+| --- | --- |
+| `BAKUNIN` | Dijani na trenutak naraste velika seda brada i kaže: *„Istinski sam slobodan tek kad su sva ljudska bića, muškarci i žene, jednako slobodna.”* (Mihail Bakunjin, 1871). Pa: *Zato je Dodaj dalje uključeno.* |
+| `MAKHNO` | Kola sa konjem prođu Trakom pod crnom zastavom i voze Gramofon koji svira melodiju na harmonici; natpis kaže *Slobodna teritorija, Guljajpolje, 1918: svaki program radi sam za sebe.* (Nestor Mahno) |
+| `KROPOTKIN` | Pločica Merač pokazuje zadatke koji jedni drugima predaju posao: *„Uzajamna pomoć je isto toliko zakon prirode koliko i uzajamna borba.”* (Petar Kropotkin, *Uzajamna pomoć*, 1902). Pa se na Stolu pojavi vekna hleba: *Osvajanje hleba (1892): hleba za sve, i fajlova za sve.* |
+| `PROUDHON` | *„Svojina je krađa!”* (Pjer-Žozef Prudon, *Šta je svojina?*, 1840). Neo odgovori: *…ali tvoji fajlovi su tvoji. Neo ih nikad ne uzima.* |
+| `MALATESTA` | Eriko Malatesta, koji je radio kao električar, „proveri instalaciju”: kratak lažni test mreže završi se sa *Sve je u redu. Red bez gospodara.* |
+| `GOLDMAN` | Gramofon pusti kratak valcer i Dijana zaigra: *„Ako ne mogu da igram, to nije moja revolucija.”* (kasnija parafraza Eme Goldman, *Living My Life*, 1931, tako i označena) |
+| `ANARCHY` | *„Anarhija je red.”* (po Prudonu, 1840-e) i prozori se sami slože u urednu mrežu, pa se vrate. |
+
+Citati su kratki i od autora čija su dela javno dobro; uz svaki piše odakle je. Inspirisano: klasični anarhistički pisci navedeni gore (1840. do 1931), i prijatelji iz Skrivene škrinje u Neo DOS-u ([EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)).
 
 Svaka animacija poštuje *Manje pokreta* i *Manje treptanja*, a svaka šala pravila iz [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md).
 

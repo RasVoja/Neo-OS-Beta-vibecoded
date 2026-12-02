@@ -183,7 +183,12 @@ With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS t
 - `ADA` in Neo DOS: a small Difference Engine turns and prints a line about Ada Lovelace's first program (1843).
 - `HACKTHEPLANET` in Neo DOS: a red glitch for a second, then *…responsibly. Read the Library instead.* (a nod to *Hackers*, 1995).
 - Brass Works: Shift-click the gear in About and every gear on screen turns once, with one bell. Anarcho: type `ZINE` in About and it becomes a printable one-page zine.
+- Classic anarchist eggs (added 2 December 2026): `BAKUNIN` (a big beard and a line on freedom, 1871), `MAKHNO` (a horse cart with Gramophone under a black flag, Free Territory 1918), `KROPOTKIN` (mutual aid in the Meter, and bread for all), `PROUDHON` (*Property is theft!* … *but your files are yours*), `MALATESTA` (the electrician checks the wiring), `GOLDMAN` (a waltz), `ANARCHY` (*Anarchy is order*, windows tidy themselves). Short public-domain quotes with their source, no violence.
 - Planned with step 389; details in [RETROFUTURE.md](RETROFUTURE.md).
+
+## Comrade Robi and the five-year plan (added 30 November 2026)
+
+In the **Osternostalgie** look ([OSTERNOSTALGIE.md](OSTERNOSTALGIE.md)): `ROBI` sends Comrade Robi, a tin robot drawn like a child's drawing, across the desk with *"Yes, comrade! Plan fulfilled."*; `PLAN` shows the real NBPOS roadmap progress as a poster bar; `MEGABIT` is a tribute to the first East German 1-megabit chip (1988); `SPUTNIK` sends Sputnik over the desk with its beep beep beep. Children's accounts get only Robi and Sputnik. No emblems, flags, slogans of parties or leaders. **Inspired by:** VEB Kombinat Robotron (GDR, 1969 to 1990), Sputnik 1 (USSR, 1957), the U61000 chip (GDR, 1988). Part of step 417.
 
 ## Rules for every joke
 

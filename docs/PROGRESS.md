@@ -1920,6 +1920,34 @@ where the boot stopped, so:
    Wormhole (2016), Syncthing (2013), Briar (2018), PirateBox (2011),
    OPDS (2010), Winamp skins (1997). About 12 person-months. See
    [RETROFUTURE.md](RETROFUTURE.md).
+34. The theme kit for every theme (planned 2 December 2026), steps 425
+   to 427, no new programs: 425 the kit parts T1 to T12 in the theme
+   file (skins, one visualisation, progress, pointers, sounds, effects,
+   backdrops, screen saver, Dijana's costume, boot line, Neo DOS
+   colours), fallbacks to Neo Silver, mix and match in the picker; 426
+   skins and a visualisation for all 27 themes; 427 the slogan line on
+   the splash and in `BOOTLOG`, at no boot cost (with the boot speed
+   work). Also classic anarchist eggs in Neo DOS (`BAKUNIN`, `MAKHNO`,
+   `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`), made
+   with step 389. Inspired by: Winamp skins (1997), Mac OS 8 Appearance
+   themes (1997), Workbench Prefs (1985), MilkDrop (2001), Jaguar VLM
+   (1994). About 5.5 person-months. See [THEME-KIT.md](THEME-KIT.md).
+
+33. Osternostalgie, the East European space-age look (planned 30 November
+   2026, low priority), steps 412 to 418, no new programs: 412 the look
+   (poster red, cream, cosmic navy, plastic-case windows, lamp gadgets,
+   crayon space-poster backdrops); 413 Neo DOS KC mode; 414 the
+   five-year plan progress bar and Sputnik; 415 Planetarium and Laser
+   show screensavers and the lens; 416 the cassette-deck Gramophone
+   skin; 417 Comrade Robi (*"Yes, comrade!"*), Dijana the cosmonaut,
+   *Peak 1989* and the eggs; 418 picker, tone check, help, demo tab and
+   video at a milestone. Retro look, not a political message; Yugoslavia
+   (Galaksija, Yugo, self-management) is a separate later theme,
+   Yugonostalgia, not part of this one. Inspired
+   by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (GDR, about
+   1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
+   Carl Zeiss Jena planetarium projectors (from 1923). About 3
+   person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
 
 ## Reset keys and console print lock
 

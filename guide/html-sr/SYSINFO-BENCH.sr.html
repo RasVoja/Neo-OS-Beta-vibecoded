@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo SysInfo: BENCH odrasta</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="neo-sysinfo-bench-odrasta">Neo SysInfo: BENCH odrasta</h1>
+<p><a href="../html-en/SYSINFO-BENCH.html">English</a> · <strong>Srpski</strong> ·
+Plan, 30. novembar 2026 · <strong>NIZAK prioritet</strong> (posle ISO
+testa i QL/ICE Look-a)</p>
+<p><em>Stranica plana; kodiran je samo prvi deo. Koraci 419 do 424
+([lite]).</em></p>
+<p>Danas <code>BENCH</code> u Neo DOS-u pušta deset mešanih memorijskih
+testova i daje jedan "Neo memory score" (PR #138). Vlasnik želi da
+postane ono što je SysInfo bio na Amigi: brojevi koji se
+<strong>porede</strong>, reči koje <strong>nasmeju</strong> i
+<strong>lep prozor</strong>.</p>
+<p>Inspirisano: SysInfo, Nic Wilson (Amiga, 1990-e; Dhrystones, MIPS,
+trake prema A600/A1200/A3000/A4000), AIBB (Amiga, 1990-e), sysbench
+(Linux, 2004), Geekbench browser (2007).</p>
+<h2 id="šta-će-raditi">Šta će raditi</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Šta</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Referentne mašine</td>
+<td>Svaki rezultat se poredi sa nekoliko stalnih referenci: QEMU (CI
+mašina), Raspberry Pi 5, AMD Zen 2 PC (vlasnikov Threadripper 3945WX),
+Intel laptop 10. generacije</td>
+<td>"2,4x od Pi 5" kaže više od "4123 MB/s"</td>
+</tr>
+<tr class="even">
+<td>Opisno i numerički</td>
+<td>Svaki test: broj, relativna brzina (referenca = 1,0) i reč ("puž",
+"žustar", "raketa"); na kraju jedna <strong>srednja ocena</strong>
+(geometrijska sredina relativnih brzina)</td>
+<td>Čitljivo detetu, tačno profesionalcu</td>
+</tr>
+<tr class="odd">
+<td>Šaljivi opisi</td>
+<td>Red po opsegu rezultata, kao u SysInfu, na SR i EN; srpski/jugo
+dodir (npr. "brže od Fiće nizbrdo", "kao Galaksija na steroidima")</td>
+<td>Zabava je deo lajtmotiva</td>
+</tr>
+<tr class="even">
+<td>Lep prozor</td>
+<td>Prozor <em>Neo SysInfo</em>: procesor, memorija, volumeni i
+horizontalni grafikoni prema referencama (ovaj PC istaknut), u trenutnom
+izgledu (ICE, Workbench, …)</td>
+<td>Izgled Amiga SysInfa koji vlasnik pamti</td>
+</tr>
+<tr class="odd">
+<td>Anonimna razmena</td>
+<td><code>BENCH SAVE</code> piše mali tekst fajl (bez imena, serijskih
+brojeva, IP-a): model procesora, jezgra/niti, RAM, build OS-a,
+rezultati. Ljudi ga slobodno šalju; javna lista u repou raste od
+njih</td>
+<td>Uporedivi podaci bez gubitka privatnosti</td>
+</tr>
+<tr class="even">
+<td>Standardni deo</td>
+<td>Kasnije: stalni podskup na način sysbench-a (CPU prosti brojevi,
+memorija, niti, fajl I/O), da se brojevi slažu sa onim što Linux
+korisnici znaju</td>
+<td>Kredibilitet i van našeg sveta</td>
+</tr>
+</tbody>
+</table>
+<h2 id="koraci-i-procena">Koraci i procena</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>419</td>
+<td>CPU testovi pored memorije: celobrojna petlja na način Dhrystone-a,
+test pokretnog zareza, višejezgarno merenje na svim procesorima (SMP
+poslovi)</td>
+<td>0,4 čovek-meseca</td>
+</tr>
+<tr class="even">
+<td>420</td>
+<td>Tabela referenci u OS-u (QEMU, Pi 5, Zen 2, Intel 10. gen),
+relativna brzina po testu, srednja ocena (geometrijska sredina), opsezi
+sa šaljivim SR/EN redovima</td>
+<td>0,3 čovek-meseca</td>
+</tr>
+<tr class="odd">
+<td>421</td>
+<td><code>BENCH SAVE</code>: anoniman fajl rezultata na RAM:/DH0:;
+opisan format; folder <code>bench-results/</code> u javnom repou sa
+uputstvom</td>
+<td>0,2 čovek-meseca</td>
+</tr>
+<tr class="even">
+<td>422</td>
+<td>Prozor <em>Neo SysInfo</em>: podaci o sistemu i grafikoni prema
+referencama, prati trenutni izgled</td>
+<td>0,6 čovek-meseci</td>
+</tr>
+<tr class="odd">
+<td>423</td>
+<td>Standardni deo na način sysbench-a (CPU prosti brojevi, memorija,
+niti, fajl I/O na RAM:/RAD:)</td>
+<td>0,5 čovek-meseci</td>
+</tr>
+<tr class="even">
+<td>424</td>
+<td>Dokumentacija SR+EN, stranica u Pomoći, demo HTML stranica; video
+tek na milestone-u</td>
+<td>0,2 čovek-meseca</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko <strong>2,2 čovek-meseca</strong>. Sledeći slobodan korak
+posle ovoga: 425.</p>
+</body>
+</html>

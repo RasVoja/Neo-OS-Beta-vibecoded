@@ -115,6 +115,6 @@ Rule set by Vojin, 29 November 2026. It holds for every theme of the system, eve
 | K31 | **Anarcho** | Stencil titles, diagonal title stripes, a signal-line progress style, the *Reduced flashing* check for every effect | Anarcho-syndicalist red and black (1930s); punk zines (1970s); cyberpunk (1984) |
 | K32 | **Program skins and one visualisation** (for every theme) | A `skins/` part of the theme file for Gramophone, Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar; one visualisation per theme. A skin changes only the look, never the controls, keys or access names | Winamp skins and AVS (Nullsoft, 1997 and 2000); Sonique (1998); MilkDrop (2001) |
 
-**Steps 382 to 384** ([RETROFUTURE.md](RETROFUTURE.md)).
+**Steps 382 to 384** ([RETROFUTURE.md](RETROFUTURE.md)). K32 grows into the full theme kit T1 to T12 for every theme, steps 425 to 427 ([THEME-KIT.md](THEME-KIT.md)).
 
 See also [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [NETWORK-DATA.md](NETWORK-DATA.md), [INSTALLER.md](INSTALLER.md).
