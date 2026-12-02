@@ -209,9 +209,9 @@ Posle koraka 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR
 
 Rečima: jedanaest koraka, od 425 do 435, oko 7,7 čovek-meseci. Mašina, profili, provera klase i podskup koji crta procesor (425 do 428) mogu da se grade već sada na današnjem framebufferu; GPU efekti (429 do 434) čekaju Neo RTG; strane pomoći, demo i video dolaze poslednji, renderuju se samo na milestone-u.
 
-## 10. Otvoreno pitanje
+## 10. Koje klase prve (odlučeno)
 
-Koje klase karata idu prve. Predlog: **klasa 3** (test mašina sa Arc B580, gde se vidi ceo raspon) zajedno sa **klasom 0** (ono na čemu danas radi svaki ISO), pa klasa 1 (većina laptopova), pa klasa 2.
+**Vlasnik je odlučio 2. decembra 2026:** prve idu **klasa 3** (test mašina sa Arc B580, gde se vidi ceo raspon) i **klasa 0** (ono na čemu danas radi svaki ISO), zatim klasa 1 (većina laptopova), pa klasa 2.
 
 ## Povezane strane
 

@@ -209,9 +209,9 @@ After step 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR #
 
 In words: eleven steps, 425 to 435, about 7.7 person-months. The engine, the profiles, the class detection and the processor-drawn subset (425 to 428) can be built now on today's framebuffer; the GPU effects (429 to 434) wait for Neo RTG; help pages, the demo and the video come last, rendered only at a milestone.
 
-## 10. Open question
+## 10. Which classes first (decided)
 
-Which GPU classes go first. Proposal: **class 3** (the Arc B580 test machine, where the full range can be seen) together with **class 0** (what every ISO runs today), then class 1 (most laptops), then class 2.
+**Decided by the owner on 2 December 2026:** **class 3** (the Arc B580 test machine, where the full range can be seen) together with **class 0** (what every ISO runs today) go first, then class 1 (most laptops), then class 2.
 
 ## Related pages
 
