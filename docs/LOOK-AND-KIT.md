@@ -107,7 +107,7 @@ What Neo Kit gains for them: tab switching by shoulder keys in every program (K2
 | PB5 | **Progress where you look** | The program's button on the Bar fills too, so a long copy is seen from another window; Neo DOS draws a text bar `[#####.....] 50%` in the theme's colours; Dijana can walk along a long bar (off with *Calm*) | Windows 7 taskbar progress (Microsoft, 2009); Unity launcher (Canonical, 2010) |
 | PB6 | **Accessibility and fun** | High contrast always wins over the theme (solid fill, 3 px border); the screen reader says every 10 percent; the *Life of Brian* line under long bars ([EASTER-EGGS.md](EASTER-EGGS.md)) works with every style | WCAG 2.0 (2008) |
 
-**Coding steps:** **425** the themed ProgressBar in Neo Kit (theme keys, the styles above, unknown time, reduced motion, screen reader, the setting in `ENV:`), after steps 223 and 224; **426** progress on the Bar button and in Neo DOS, and the *Hello* window takes its bar colour from the theme (with the boot self-test changed to read the colour from the theme, not a fixed value). About **1 person-month**. Demo and video: a progress bar tab in the themes demo, made at the next milestone (render rule).
+**Coding steps:** **436** the themed ProgressBar in Neo Kit (theme keys, the styles above, unknown time, reduced motion, screen reader, the setting in `ENV:`), after steps 223 and 224; **437** progress on the Bar button and in Neo DOS, and the *Hello* window takes its bar colour from the theme (with the boot self-test changed to read the colour from the theme, not a fixed value). About **1 person-month**. Demo and video: a progress bar tab in the themes demo, made at the next milestone (render rule).
 
 ## Respecting console brands (added 29 November 2026)
 

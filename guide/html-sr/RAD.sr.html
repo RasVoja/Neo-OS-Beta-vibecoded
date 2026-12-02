@@ -50,7 +50,9 @@ ARM ploči.</p>
 DOS-u i Ormaru; svaki blok ima kontrolni zbir, oštećen volumen se ne
 montira i poruka objašnjava zašto</td>
 <td>servis za blokove u memoriji, servis fajl sistema</td>
-<td>za uraditi</td>
+<td><strong>urađeno</strong> (30.11.2026: u memoriji kernela, CRC-32 po
+fajlu, zasad do 64 MiB svaki; <code>AVAIL RAM:</code>/<code>RAD:</code>,
+<code>MEM</code>)</td>
 </tr>
 <tr class="even">
 <td>2</td>
@@ -80,6 +82,16 @@ ostalo važi nivo 2, ili iskrena poruka.</p>
 <li>Veličina: deo memorije, podesiv. Predlog je jedna osmina RAM-a
 podrazumevano (4 GB na PC-ju sa 32 GB, 1 GB na Raspberry Pi 5 sa 8 GB);
 memoriju troše samo fajlovi koje drži.</li>
+<li>Dinamički (vlasnik, 30.11.2026): i <code>RAM:</code> i
+<code>RAD:</code> rastu i smanjuju se sa fajlovima i uzimaju se iz
+slobodnog RAM-a; granica je podešavanje u ENV:
+(<code>SETENV SAVE rad-max 1/8</code>). Merač i <code>MEM</code> to
+pokazuju kao zauzeto, kao stariji Windows keš, ali ubrzava rad. Za nivo
+3 rezerviše se samo zauzeti deo i mala rezerva.</li>
+<li>Uloge (vlasnik, 30.11.2026): <code>RAM:</code> je korisnikov radni
+disk (nestaje na restartu); <code>RAD:</code> je zaštićen za sistem,
+dokumente i ENVARC:. Korisnik može privremeno da kopira fajl u
+<code>RAD:</code> i da ga vrati.</li>
 <li>Oznake Brave važe. Bez hardverskog skladišta ključeva, fajlovi sa
 oznakom Lično ne drže u <code>RAD:</code> osim ako je šifrovan
 lozinkom.</li>

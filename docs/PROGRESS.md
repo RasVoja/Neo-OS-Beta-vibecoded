@@ -1902,10 +1902,25 @@ where the boot stopped, so:
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
 
-31. The progress bar follows the theme (planned 2 December 2026), steps
-   425 and 426, no new programs: 425 the themed Neo Kit ProgressBar
+33. Osternostalgie, the East European space-age look (planned 30 November
+   2026, low priority), steps 412 to 418, no new programs: 412 the look
+   (poster red, cream, cosmic navy, plastic-case windows, lamp gadgets,
+   crayon space-poster backdrops); 413 Neo DOS KC mode; 414 the
+   five-year plan progress bar and Sputnik; 415 Planetarium and Laser
+   show screensavers and the lens; 416 the cassette-deck Gramophone
+   skin; 417 Comrade Robi (*"Yes, comrade!"*), Dijana the cosmonaut,
+   *Peak 1989* and the eggs; 418 picker, tone check, help, demo tab and
+   video at a milestone. Retro look, not a political message; Yugoslavia
+   (Galaksija, Yugo, self-management) is a separate later theme,
+   Yugonostalgia, not part of this one. Inspired
+   by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (GDR, about
+   1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
+   Carl Zeiss Jena planetarium projectors (from 1923). About 3
+   person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+34. The progress bar follows the theme (planned 2 December 2026), steps
+   436 and 437, no new programs: 436 the themed Neo Kit ProgressBar
    (theme keys, a style per look, unknown time, reduced motion, screen
-   reader, your own bar in `ENV:`); 426 progress on the Bar button and
+   reader, your own bar in `ENV:`); 437 progress on the Bar button and
    in Neo DOS, the *Hello* window's bar colour from the theme. Today the
    only bar is the fixed amber one in *Hello*. Inspired by: MUI (Amiga,
    1993), Mac OS 8 Platinum (1997), Windows NT 4.0/2000 (1996/2000),

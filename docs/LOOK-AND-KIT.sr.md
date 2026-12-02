@@ -107,7 +107,7 @@ Još tri teme nad istim fajlom teme (K7); detalji i zasluge u [THEMES.sr.md](THE
 | PB5 | **Napredak tamo gde gledate** | Dugme programa na Traci se takođe puni, pa se dugo kopiranje vidi iz drugog prozora; Neo DOS crta tekstualnu traku `[#####.....] 50%` u bojama teme; Dijana može da šeta po dugoj traci (isključeno uz *Mir*) | Napredak na traci zadataka u Windows 7 (Microsoft, 2009); Unity launcher (Canonical, 2010) |
 | PB6 | **Pristupačnost i zabava** | Visok kontrast uvek pobeđuje temu (puno punjenje, okvir 3 px); čitač ekrana kaže svakih 10 posto; red iz *Brajanovog života* ispod dugih traka ([EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)) radi sa svakim stilom | WCAG 2.0 (2008) |
 
-**Koraci kodiranja:** **425** traka napretka sa temama u Neo Kit-u (ključevi teme, stilovi iznad, nepoznato vreme, manje pokreta, čitač ekrana, podešavanje u `ENV:`), posle koraka 223 i 224; **426** napredak na dugmetu na Traci i u Neo DOS-u, a prozor *Zdravo* uzima boju trake iz teme (samoprovera pri pokretanju čita boju iz teme, a ne stalnu vrednost). Oko **1 čovek-mesec**. Demo i video: kartica „traka napretka” u demou tema, pravi se na sledećoj prekretnici (pravilo renderovanja).
+**Koraci kodiranja:** **436** traka napretka sa temama u Neo Kit-u (ključevi teme, stilovi iznad, nepoznato vreme, manje pokreta, čitač ekrana, podešavanje u `ENV:`), posle koraka 223 i 224; **437** napredak na dugmetu na Traci i u Neo DOS-u, a prozor *Zdravo* uzima boju trake iz teme (samoprovera pri pokretanju čita boju iz teme, a ne stalnu vrednost). Oko **1 čovek-mesec**. Demo i video: kartica „traka napretka” u demou tema, pravi se na sledećoj prekretnici (pravilo renderovanja).
 
 ## Poštovanje konzolnih brendova (dodato 29. novembra 2026)
 

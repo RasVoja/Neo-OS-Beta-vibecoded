@@ -228,6 +228,11 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Consoles in the whole system [lite]:** console games known by their content, *Play in Arcade* from Cabinet, the right free engine per console, the user's own BIOS checked, pads in the console's own layout. Inspired by: datatypes (AmigaOS 3.0, 1992), the libretro database (2010 on).
 - **Respecting console brands:** only palette, layout and feel; Neo names; no logos, fonts, sounds or protected names; no PlayStation look. Coding steps 376 to 381, about 6 person-months. No new programs.
 
+**Osternostalgie, the East European space-age look** (added 30 November 2026, low priority; details, tone and credits in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md))
+- **Osternostalgie [lite]:** poster red, cream and cosmic navy, windows as beige plastic cases with lamp gadgets, crayon space-poster backdrops (*To the stars!*), Neo DOS in KC mode, the *five-year plan* progress bar, Sputnik on the Clock, Planetarium and Laser show screensavers, Gramophone as a cassette deck. Inspired by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (Z80 clone, GDR, about 1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957), Carl Zeiss Jena planetarium projectors (from 1923).
+- **Comrade Robi and Peak 1989 [lite]:** a tin robot who answers *"Yes, comrade!"*, Dijana the cosmonaut, the eggs `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK`. Inspired by: East European children's space drawings (1957 to the 1980s), the U61000 megabit chip (GDR, 1988).
+- **Tone:** retro look, not a political message; no emblems, flags, party slogans or leaders. Coding steps 412 to 418, about 3 person-months. No new programs.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
@@ -269,6 +274,21 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **The Hall [lite]:** a view inside Arcade with big cover tiles like cartridges in a slot, a short silent clip when you stop on a game, shelves by genre, platform, players and decade, quick search as you type, a couch mode for the TV, gamepad first; game data from MAME's list and the libretro database, offline; attract mode as a screen saver. Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO (The 3DO Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012), Attract-Mode (2013).
 - **Emulators kept fresh [lite]:** upstream MAME and the other emulators are built with the Neo patches, tested, signed and offered through Renewal; ROM sets checked after an update, the previous version kept for rollback. Inspired by: Grunch (MorphOS, around 2012).
 - Coding steps 292 to 297, about 8 person-months. No new programs.
+
+**Atari: power for the people** (added 29 November 2026; details in [ATARI.md](ATARI.md))
+- **The looks are already planned:** GEM Look, MiNT Look and Press Desk (above, steps 322 to 324).
+- **GEM conveniences [lite]:** a live iconified window, *Run with parameters* for every command line program (the TTP way), a function key per program, a file mask per Cabinet Pro window. Inspired by: `.TTP` programs (TOS, 1985), *Install application* (TOS desktop), MultiTOS iconify (1993).
+- **Open drag and drop and program talk [lite]:** a public protocol in which receiver and sender agree on the best data type, plus desk messages such as *open this* and *this file changed*. Inspired by: GEM drag and drop protocol (Atari, 1993), AV protocol (Gemini desktop, early 1990s; to be checked).
+- **Arcade Atari box [lite]:** Hatari with the free EmuTOS by default (no copyrighted ROM needed), ST/STE/TT/Falcon, FreeMiNT + XaAES on ARAnyM, Atari consoles through RetroArch and MAME. Inspired by: Hatari (2001 to today), EmuTOS (2001 to today).
+- **Page mode in Quill and the Print room [lite]:** frames, linked text, master pages, masks, a separations preview, PDF/X-4 and rasterising for cheap printers. Quill grows, no new program. Inspired by: Calamus (DMC, Atari ST, 1987; invers Software, 1997 to 2017).
+- **MIDI from the first minute [lite]:** plug in a USB MIDI keyboard and it plays, with a General MIDI fallback synth and MIDI clock between programs. Inspired by: the built-in MIDI ports of the Atari ST (1985), Cubase (Steinberg, ST, 1989), Notator (C-Lab, ST, 1988).
+- Coding steps 345 to 350, about 17 person-months. No new programs.
+
+**Other Amiga roads: p.OS, Amithlon, Amiga Anywhere** (added 29 November 2026; details in [MORPHOS.md](MORPHOS.md))
+- **Tidy-up after a program [lite]:** when a program ends or crashes, NBPOS also takes back its Bar icons, tiles, ports, assigns and timers, and Caretaker says what was cleaned. Inspired by: p.OS resource tracking (proDAD, Amiga, 1996; to be checked).
+- **A classic session from the boot menu [lite]:** pick a saved Arcade box (an Amiga 1200, an Atari Falcon) in the boot menu and NBPOS starts straight into it in full screen, like a machine of its own. Inspired by: Amithlon (Harald Frank and Bernie Meyer, x86 PC, 2001).
+- **Neo Anywhere programs [lite]:** small programs as WebAssembly, one file for x86_64 and ARM, translated once into native code on install, each in its own sandbox. Inspired by: Tao Group VP and intent (1998), Amiga Anywhere (Amiga Inc., 2001; to be checked).
+- Coding steps 351 to 354, about 12 person-months.
 
 **Graphics, older PCs and file systems** (added 29 November 2026; details in [GRAPHICS.md](GRAPHICS.md), [FILESYSTEM.md](FILESYSTEM.md), [INSTALLER.md](INSTALLER.md))
 - **Neo RTG [lite]:** one graphics layer over every card: a capability record per card and monitor (Vulkan features, EDID, GOP modes), one API (Vulkan 1.4, OpenGL through Zink, Direct3D through DXVK in the Linux box), a light native display driver starting with the Intel Xe display of the Arc B580. Fallback resolutions 800 x 600, 1024 x 768 and 1920 x 1080; native resolution at the highest shared refresh (Productivity); the Efficient, Pro and HDR profiles grey out what the card or monitor cannot do, with the reason; colour depth 8/16/24/30 bits like Amiga bitplanes. *Scales to GPU abilities, gives always best brighter sharpest display.* Inspired by: CyberGraphX (AmigaOS, 1995), Picasso96 (AmigaOS, 1996), the ECS Productivity mode (Amiga, 1990) and the AGA chipset with DblPAL (Amiga, 1992), BeOS graphics add-ons (BeOS, 1995 on).
@@ -318,10 +338,10 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 **The progress bar follows the theme** (added 2 December 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB6)
 - **Themed progress bar [lite]:** the Neo Kit ProgressBar takes track, fill, border, shape and style from the theme file, with a style for every look (segmented blocks in Grey Office, a moving shine in Glass, loading stripes in Spectrum...). Today only the *Hello* window has a bar, a fixed amber one. Inspired by: MUI preferences (Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
 - **Your own bar [lite]:** "as the theme" or any style, colour, thickness and text, kept in `ENV:`; a still bar with words under *Reduced motion*; progress on the program's Bar button and in Neo DOS. Inspired by: Windows 7 taskbar progress (Microsoft, 2009), Unity launcher (Canonical, 2010).
-- Coding steps 425 and 426, about 1 person-month.
+- Coding steps 436 and 437, about 1 person-month.
 
 **Inspiration lists**
-- AmigaOS, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
+- AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 
