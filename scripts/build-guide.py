@@ -16,7 +16,7 @@ GUIDE = os.path.join(ROOT, "guide")
 SKIP = {"PROGRESS"}  # the developer log stays in docs/ only
 
 # Pages shown first on the index, in this order; the rest follow alphabetically.
-FIRST = ["HELP", "BACKUP", "FEATURES", "UNIQUE-FEATURES", "NETWORK-DATA", "MULTI-MONITOR", "STATUS", "BUILD-ISO", "REAL-PC-TEST", "GAMES", "CREATIVE-APPS", "MUSIC",
+FIRST = ["HELP", "BACKUP", "FEATURES", "UNIQUE-FEATURES", "NETWORK-DATA", "MULTI-MONITOR", "STATUS", "BUILD-ISO", "REAL-PC-TEST", "GAMES", "CREATIVE-APPS", "MUSIC", "WIDGETS",
          "KIDS", "APP-NAMES", "DREAMCATCHER", "TOGETHER", "EVERYDAY-APPS", "WRITE-SEND-TALK", "TASKS", "MAP", "MORPHOS", "LOOK-AND-KIT", "INSTALLER", "ADVANCED", "NEO-DOS", "MORE-IN-EACH", "NEO-BASIC", "THEMES", "THEME-KIT", "RETROFUTURE", "GRAPHICS", "FILESYSTEM", "PLAN9", "RAD", "MASCOT", "RESIDENTS", "ATARI", "EASTER-EGGS"]
 TEXT = {
     "en": dict(title="Neo Boing Platinum OS: user guide", other="Srpski", pdf="NBPOS-guide-en.pdf",

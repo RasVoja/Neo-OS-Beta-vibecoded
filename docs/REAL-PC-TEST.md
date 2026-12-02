@@ -183,6 +183,8 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `SMP` (new, or `BOOTLOG smp`): the start-up line "SMP: N processors listed, N running" and then the CPU list.
 7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
 
+8. Window size: drag a window's lower right corner (or its right or bottom edge) to make it larger or smaller; double click its title bar: it fills the desk; double click again: it comes back.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

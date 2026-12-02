@@ -146,7 +146,8 @@ Calculator tiles, drawn through a back buffer (no flicker); Dijana on
 the Bar, with tips after errors and a good night at shutdown; the Neo
 menu (About, Help, Restart, Shut down; Ctrl + both Neo keys restarts as
 on the Amiga); windows close with their close box, minimize to the Bar
-and are listed on it.</li>
+and are listed on it, change size by their edges and corner, and a
+double click on the title bar maximizes them.</li>
 <li>Bootable hybrid ISO for BIOS and UEFI (GRUB, Multiboot2), tested in
 CI with SeaBIOS and OVMF.</li>
 <li>The desk on the screen the boot loader sets up (UEFI GOP or
@@ -1043,6 +1044,46 @@ checked), Amiga CDTV Player (Commodore, 1991), Amiga CD32 audio CD
 player (Commodore, 1993), Virtual Light Machine (Atari Jaguar CD, Jeff
 Minter, 1995), Exact Audio Copy (1998) and AccurateRip (2002).</li>
 <li>Coding steps 310 to 315, about 6 person-months. No new
+programs.</li>
+</ul>
+<p><strong>Widget mode, the music widget, media keys and Sonic
+Weapon</strong> (added 29 November 2026; details in <a
+href="WIDGETS.html">WIDGETS.md</a> and <a href="MUSIC.html">MUSIC.md</a>,
+M8)</p>
+<ul>
+<li><strong>Every program has a widget form [lite]:</strong> not only
+iconify; minimise a native or supported program and it becomes a small
+live, clickable widget on the desk (small and large face, declared in
+the program's manifest and its icon's tool types); a program and its
+tile are one thing. Inspired by: BeOS Replicants (Be Inc., 1998),
+Android widgets (Google, 2009), Amiga Workbench tool types (Commodore,
+1985).</li>
+<li><strong>The music player as a widget [lite]:</strong> Gramophone
+minimised is a small player like a phone's home-screen music widget:
+cover, title, play/pause, next and previous, seek, shuffle and repeat;
+looks for every theme and skins <em>Pocket</em>, <em>Deck</em>,
+<em>Classic</em>; one widget for every MPRIS player in the Linux box
+too. Inspired by: Winamp (Nullsoft, 1997), AmigaAMP (Amiga, 1997; to be
+checked), the Marshall London phone's music player (Marshall, 2016; to
+be checked).</li>
+<li><strong>Multimedia keys [lite]:</strong> the USB HID Consumer Page
+(Volume Up/Down, Mute, Play/Pause, Next, Previous, Shuffle, Repeat,
+Eject) and Bluetooth AVRCP, sent to the player that played last; a
+software version as a mini widget next to the clock or in the Neo menu;
+<code>PLAY</code>, <code>NEXT</code>, <code>VOLUME</code> in Neo DOS;
+basic <strong>offline voice commands</strong> (Play, Pause, Next, Volume
+up/down) by push-to-talk. Motto: <em>Music everywhere, always.</em>
+Inspired by: the Apple Pro Keyboard (Apple, 2000), the Amiga keyboard
+(Commodore, 1985).</li>
+<li><strong>Sonic Weapon, the sound system [lite]:</strong> from a Sound
+Blaster 16 to ASIO-class pro cards: HDA, AC'97, USB Audio → ALSA →
+PipeWire; finds the card and its best mode by itself (bit depth, rate,
+channels, the output plugged in), <em>Everyday</em> and <em>Studio</em>
+profiles chosen for you, one Settings › Sound page, <code>AUDIO</code>
+and <code>AUDIO:</code> in Neo DOS. Motto: <em>"Low end sound chip
+required, best sound given always."</em> Inspired by: Amiga AHI (Martin
+Blom, 1996), ALSA (Linux, 1998), PipeWire (Linux, 2017).</li>
+<li>Coding steps 325 to 332, about 16 person-months. No new
 programs.</li>
 </ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
