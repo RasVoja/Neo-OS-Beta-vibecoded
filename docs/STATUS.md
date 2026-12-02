@@ -100,6 +100,7 @@ Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** w
   - [x] Step 137 (29 November 2026): VER shows the release, the test build's date and commit, the processor and the kernel; VER <program> and VER ALL read each program's AmigaOS-style `$VER:` string
   - [x] Steps 126 to 130 (29 November 2026): a block of its own for every processor (its number, its TSS and its `syscall` stack, reached with `swapgs`), the base for threads on every processor; a picture of its own for every window (dragging only moves it, the program draws nothing); a window can become a screen of its own and be pulled down by its title bar, as on the Amiga (screen box, depth box, Neo+F, Neo+M, Neo+N); windows slide into the Bar when minimized and back out; the desk by keys (Neo+Tab, Neo+H, Neo+W)
   - [x] Step 138 (29 November 2026): Restart in the Neo menu, Ctrl + both Neo keys restarts as Ctrl+Amiga+Amiga, the ACPI reset register first
+  - [x] Step 139 (29 November 2026): windows resized by their right and bottom edges and the corner; a double click on the title bar maximizes and restores
   - [ ] First boot on real PCs
 - **Genode on seL4 (decision 0001) [next]:**
   - [x] An unchanged Neo program runs as a Genode component
