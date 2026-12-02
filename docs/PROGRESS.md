@@ -1902,6 +1902,16 @@ where the boot stopped, so:
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
 
+31. The progress bar follows the theme (planned 2 December 2026), steps
+   425 and 426, no new programs: 425 the themed Neo Kit ProgressBar
+   (theme keys, a style per look, unknown time, reduced motion, screen
+   reader, your own bar in `ENV:`); 426 progress on the Bar button and
+   in Neo DOS, the *Hello* window's bar colour from the theme. Today the
+   only bar is the fixed amber one in *Hello*. Inspired by: MUI (Amiga,
+   1993), Mac OS 8 Platinum (1997), Windows NT 4.0/2000 (1996/2000),
+   Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
+   person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB6.
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
