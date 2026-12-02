@@ -238,10 +238,14 @@ for Retro PC: older processors and graphics (added 29 November
 2012 on). <strong>Neo for Retro PC</strong> goes further back, with an
 honest line where it has to stop. Everything is
 <strong>[lite]</strong>.</p>
-<p><strong>Minimum:</strong> an <strong>x86_64</strong> processor (SSE2
-is part of every x86_64 chip), or an <strong>ARMv8-A</strong> (AArch64)
-board; graphics with <strong>OpenGL 2.1</strong>, or none (software
-drawing); 2 GB of memory for the desk, 4 GB for the Linux box.</p>
+<p><strong>Minimum (absolute, decided 29 November 2026):</strong> an
+<strong>AMD Athlon 64 X2 or Intel Core 2</strong> (2005–2006, two
+cores), or an <strong>ARMv8-A</strong> (AArch64) board from the Pi 3 on;
+graphics with <strong>OpenGL 2.1</strong>, or none (software drawing); 4
+GB of memory (2 GB only starts the desk from the stick). The full
+Minimum / Optimal / Maximum table, the three generations of classes and
+the fastest storage of each generation are in <a
+href="REQUIREMENTS.html">REQUIREMENTS.md</a>.</p>
 <table>
 <thead>
 <tr class="header">
@@ -252,19 +256,25 @@ drawing); 2 GB of memory for the desk, 4 GB for the Linux box.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Early x86_64</strong></td>
-<td>AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and Pentium D
-with EM64T (2004 on)</td>
-<td>The baseline build (x86-64 level 1), effects off, the desk at 1024 x
-768 or 1920 x 1080, Linux box programs one or two at a time</td>
+<td><strong>Early x86_64 (may start, not supported)</strong></td>
+<td>Single-core AMD Athlon 64 and Opteron (2003 on), Intel Pentium 4 and
+Pentium D with EM64T (2004 on)</td>
+<td>The baseline build (x86-64 level 1) may start, effects off; below
+the minimum, not tested, bugs found only there are not fixed first</td>
 </tr>
 <tr class="even">
+<td><strong>Minimum: dual-core x86_64</strong></td>
+<td>AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006)</td>
+<td>The baseline build, effects off, the desk at 1024 x 768 or 1920 x
+1080, Linux box programs one or two at a time</td>
+</tr>
+<tr class="odd">
 <td><strong>Core 2 class</strong></td>
 <td>Intel Core 2 (2006 on, SSE4.1 from 2007), AMD Phenom</td>
 <td>A build tuned for SSSE3 and SSE4.1 where the chip has them, effects
 light</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Older ARM</strong></td>
 <td>Raspberry Pi 3 and 4 (Cortex-A53, A72), Allwinner H5 and H6 boards,
 Rockchip RK3399 boards</td>
