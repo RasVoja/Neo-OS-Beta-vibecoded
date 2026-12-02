@@ -659,7 +659,6 @@ fn click_test() -> (bool, alloc::string::String) {
     let outside = px(rx + 10, ry + 10);
     ok &= mouse_to(rx, ry, 1) && mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx + 20, ry + 30, 0);
     let mut resized = wait_until(100, || px(rx + 10, ry + 10) == 0xFFFFFF);
-    crate::kprintln!("DBG a {} {:x}", resized, px(rx + 10, ry + 10));
     // A double click: two clicks with a moment between them, as a hand
     // makes them (the display service sees each press).
     let double = |x, y| {
@@ -669,11 +668,11 @@ fn click_test() -> (bool, alloc::string::String) {
     };
     ok &= double(670, 354);
     resized &= wait_until(100, || px(5, 470) == 0xFFFFFF);
-    crate::kprintln!("DBG b {} {:x}", resized, px(5, 470));
     ok &= double(100, 14);
     resized &= wait_until(100, || px(5, 470) == wall && px(rx + 10, ry + 10) == 0xFFFFFF);
-    crate::kprintln!("DBG c {} {:x} {:x} wall {:x}", resized, px(5, 470), px(rx + 10, ry + 10), wall);
     ok &= mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx, ry, 1) && mouse_to(rx, ry, 0);
+    // The arrow is drawn there now: move it off the place looked at.
+    ok &= mouse_to(300, 200, 0);
     resized &= outside != 0xFFFFFF && wait_until(100, || px(rx + 10, ry + 10) == outside && px(dx, dy) == 0xC86F00);
     ok &= resized;
     // A click on its close box (the X) asks it to close; it ends

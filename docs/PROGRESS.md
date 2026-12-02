@@ -2340,3 +2340,6 @@ edges and corners, and that a double click on the title bar maximize.
 - Test: the kernel's window test (`click_test`) drags hello-window's
   corner larger, maximizes and restores it with double clicks and drags
   it back to its own size.
+- Finished 2 December 2026: the size counts the pointer's last place when the
+  button goes up (a quick move and release can come in one report), the
+  display's control port holds 256 reports so no press or release is lost.

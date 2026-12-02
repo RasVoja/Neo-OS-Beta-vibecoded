@@ -183,6 +183,8 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `SMP` (novo, ili `BOOTLOG smp`): red sa starta "SMP: N processors listed, N running" pa CPU spisak.
 7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
 
+8. Veličina prozora: povuci donji desni ugao prozora (ili desnu ili donju ivicu) da bude veći ili manji; dupli klik na naslovnu traku: prozor popuni radnu površinu; još jedan dupli klik: vraća se.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

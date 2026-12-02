@@ -1756,9 +1756,6 @@ impl Desk {
     /// or tells its program about a click inside.
     fn pointer(&mut self, (px, py): (i32, i32), buttons: u64) -> Option<Rect> {
         let pressed = buttons & !self.buttons & 3;
-        if buttons != self.buttons {
-            neo_rt::println!("DBG ptr {} {} b {} was {} turns {}", px, py, buttons, self.buttons, self.turns);
-        }
         self.buttons = buttons;
         let (lx, ly, lw, lh) = layout_box_at();
         if pressed & 1 != 0 && (lx..lx + lw).contains(&px) && (ly..ly + lh).contains(&py) {
@@ -1833,9 +1830,6 @@ impl Desk {
                 }
                 let (ww, wh) = w.size();
                 let edges = (px >= x + ww - EDGE) as u8 | ((py >= y + wh - EDGE) as u8) << 1;
-                if pressed != 0 {
-                    neo_rt::println!("DBG edges {} at {:?} size {:?} p {} {}", edges, w.at, (ww, wh), px, py);
-                }
                 if pressed & 1 != 0 && edges != 0 && py >= y + TITLE_H && w.content.is_some() {
                     // An edge or the corner: resize (step 139).
                     let inner = (ww - 2, wh - TITLE_H - 2);
@@ -1844,12 +1838,6 @@ impl Desk {
                 }
                 if py < y + TITLE_H {
                     if pressed & 1 != 0 {
-                        neo_rt::println!(
-                            "DBG title press seq {} turns {} last {:?}",
-                            w.seq,
-                            self.turns,
-                            self.last_title
-                        );
                         let double = self
                             .last_title
                             .is_some_and(|(seq, t)| seq == w.seq && self.turns.wrapping_sub(t) <= DOUBLE_CLICK_TURNS);
@@ -1871,13 +1859,24 @@ impl Desk {
         }
         if buttons & 1 == 0 {
             self.grab = None;
-            if let Some((i, ..)) = self.sizing.take() {
-                return Some(self.sized(i));
-            }
         }
         if let Some((i, edges, (sx, sy), (iw, ih))) = self.sizing {
             let Some(w) = self.windows[i].as_mut() else { return dirty };
             let old = w.area();
+            if buttons & 1 == 0 {
+                // Let go: the last position counts too (a fast hand's move
+                // and release can come in one report), then a new picture.
+                let (mut nw, mut nh) = w.view.unwrap_or((iw, ih));
+                if edges & 1 != 0 {
+                    nw = (iw + px - sx).clamp(MIN_W, desk_w() - w.at.0 - 8);
+                }
+                if edges & 2 != 0 {
+                    nh = (ih + py - sy).clamp(MIN_H, desk_h() - 41 - w.at.1 - TITLE_H - 10);
+                }
+                w.view = Some((nw, nh));
+                self.sizing = None;
+                return Some(union(old, self.sized(i)));
+            }
             let (mut nw, mut nh) = w.view.unwrap_or((iw, ih));
             if edges & 1 != 0 {
                 nw = (iw + px - sx).clamp(MIN_W, desk_w() - w.at.0 - 8);
