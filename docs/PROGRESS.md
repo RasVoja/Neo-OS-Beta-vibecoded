@@ -1901,6 +1901,26 @@ where the boot stopped, so:
    (2015), Theseus OS (2020), NixOS (2003/2006), Qubes OS (2012),
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
+31. Widget mode, the music widget, media keys and Sonic Weapon (planned
+   29 November 2026), steps 325 to 332, no new programs: 325 widget mode
+   in the desk and Neo Kit (minimise to a widget, small and large face,
+   manifest and tool types); 326 widget faces for the first programs and
+   generic faces for Linux box programs (MPRIS, tray); 327 Gramophone's
+   music widget; 328 its looks per theme, skins *Pocket*, *Deck*,
+   *Classic*, the one-line player by the clock; 329 multimedia keys (HID
+   Consumer Page, Bluetooth AVRCP, routing to the last player, Neo DOS
+   `PLAY`, `NEXT`, `VOLUME`); 330 software media keys widget, Neo key
+   shortcuts, offline voice commands; 331 Sonic Weapon core (HDA, AC'97,
+   USB Audio, HDMI → ALSA → PipeWire, Neo audio API, best mode found by
+   itself, Everyday and Studio profiles); 332 pro cards, Sound Blaster
+   16 and old chips, Bluetooth audio, Settings › Sound, `AUDIO:`.
+   Inspired by: BeOS Replicants (1998), Android widgets (2009), Amiga
+   Workbench tool types (1985), Winamp (1997), AmigaAMP (1997), Marshall
+   London phone (2016), Apple Pro Keyboard (2000), Amiga AHI (1996), ALSA
+   (1998), PipeWire (2017). About 16 person-months. See
+   [WIDGETS.md](WIDGETS.md) and [MUSIC.md](MUSIC.md), M8.
+   **ISO milestone (30 November 2026):** steps 325 to 332 are the next
+   test ISO, right after the QL fix ISO.
 
 33. Osternostalgie, the East European space-age look (planned 30 November
    2026, low priority), steps 412 to 418, no new programs: 412 the look
