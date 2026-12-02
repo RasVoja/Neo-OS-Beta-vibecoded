@@ -2462,6 +2462,10 @@ fn set_var(arg: &str) {
         if let Some(i) = found {
             table[i].name_len = 0;
         }
+        if name.eq_ignore_ascii_case("look") {
+            neo_rt::set_look(0);
+            println!("Look: Neo Silver");
+        }
         return;
     }
     let Some(i) = found.or_else(|| table.iter().position(|v| v.name_len == 0)) else {
@@ -2472,6 +2476,12 @@ fn set_var(arg: &str) {
     table[i].name_len = name.len() as u8;
     table[i].text[..text.len()].copy_from_slice(text.as_bytes());
     table[i].text_len = text.len() as u8;
+    // The look of the desk (step 149): SETENV look ice, or silver.
+    if name.eq_ignore_ascii_case("look") {
+        let ice = ["ice", "ql", "icelook"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        neo_rt::set_look(ice as u64);
+        println!("Look: {} (Neo+L switches it at once)", if ice { "ICE Look" } else { "Neo Silver" });
+    }
 }
 
 /// Replaces each `$name` in `text` by its variable (nothing if unset) and

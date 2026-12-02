@@ -185,6 +185,8 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 
 8. Window size: drag a window's lower right corner (or its right or bottom edge) to make it larger or smaller; double click its title bar: it fills the desk; double click again: it comes back.
 
+9. ICE Look (step 149): in Neo DOS type `SETENV look ice`: the whole desk turns into QL colours (black desk, green title bars and Bar, red borders) while everything keeps running; **Win+L** switches back and forth; `SETENV SAVE look ice` keeps it for the next start (until restart on a PC without a Neo disk).
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
