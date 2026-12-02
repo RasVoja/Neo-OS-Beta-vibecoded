@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Atari: power for the people</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="atari-power-for-the-people">Atari: power for the people</h1>
+<p><strong>English</strong> · <a href="../html-sr/ATARI.sr.html">Srpski</a> · Plan,
+29 November 2026.</p>
+<p>Until now NBPOS took almost nothing from Atari. That is unfair to the
+company that started home video games and then, in 1985, sold a 68000
+computer with a mouse, a GEM desktop and built-in MIDI for a fraction of
+the price of a Mac or an Amiga. This page lists what is worth taking
+from the Atari ST, STE, TT030 and Falcon030, from TOS and GEM, from
+FreeMiNT and XaAES, and from Calamus. Everything here is
+<strong>[lite]</strong>: software only, on ordinary x86_64 and ARM
+computers, no Neo hardware needed.</p>
+<p>Credits are given as fairly as we can. Where a detail still needs
+checking, the line says so; corrections are welcome as issues. NBPOS
+borrows ideas and behaviour, not code or artwork: the GEM and MiNT Looks
+are drawn again from scratch, and no Atari ROM ships with NBPOS.</p>
+<h2 id="a-short-history">A short history</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Machine or software</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1985</td>
+<td><strong>Atari 520ST</strong> (Atari Corp., Jack Tramiel) with TOS
+and <strong>GEM</strong> (Digital Research)</td>
+<td>A 68000, 512 KB, a mouse and a windowed desktop for about USD 800
+with a monochrome monitor (prices to be checked). The slogan was
+<strong>"Power Without the Price"</strong>. MIDI ports were built
+in</td>
+</tr>
+<tr class="even">
+<td>1986</td>
+<td><strong>1040ST</strong></td>
+<td>Among the first computers with 1 MB of memory for under USD 1 000
+(detail to be checked)</td>
+</tr>
+<tr class="odd">
+<td>1987</td>
+<td><strong>Calamus</strong> (DMC GmbH)</td>
+<td>Desktop publishing on the ST; the computer itself rasterised pages
+for the cheap Atari SLM804 laser printer (detail to be checked)</td>
+</tr>
+<tr class="even">
+<td>1989</td>
+<td><strong>STE</strong>; <strong>Cubase</strong> (Steinberg) on the
+ST</td>
+<td>DMA sound, blitter, a bigger palette; the ST becomes the standard in
+music studios, with Notator (C-Lab, 1988, later Logic)</td>
+</tr>
+<tr class="odd">
+<td>1990</td>
+<td><strong>TT030</strong>; <strong>MiNT</strong> ("MiNT is Not TOS",
+Eric Smith, first release May 1990)</td>
+<td>A 68030 workstation; MiNT brings Unix-style multitasking to TOS</td>
+</tr>
+<tr class="even">
+<td>1992</td>
+<td><strong>Falcon030</strong></td>
+<td>A 68030 with a Motorola <strong>DSP56001</strong> for real-time
+audio and flexible video modes (Videl)</td>
+</tr>
+<tr class="odd">
+<td>1993</td>
+<td><strong>MultiTOS</strong></td>
+<td>Atari adopts MiNT ("MiNT is Now TOS") with a multitasking AES</td>
+</tr>
+<tr class="even">
+<td>1995 → today</td>
+<td><strong>XaAES</strong> (Craig Graham, 1995; later Johan Klockars,
+Henk Robbers, Odd Skancke, Frank Naumann, Alan Hourihane, Helmut
+Karlowski)</td>
+<td>A GEM-compatible AES, now a FreeMiNT kernel module, with skins</td>
+</tr>
+<tr class="odd">
+<td>1990s → today</td>
+<td><strong>FreeMiNT</strong> (volunteers, GitHub, version 1.19 at the
+time of writing)</td>
+<td>Open source MiNT for ST, TT, Falcon, FireBee, ARAnyM and even the
+Amiga</td>
+</tr>
+<tr class="even">
+<td>2001 → today</td>
+<td><strong>EmuTOS</strong> (GPL)</td>
+<td>A free TOS clone. It boots on Atari machines, in Hatari and ARAnyM,
+and even as a Kickstart replacement on Amiga hardware</td>
+</tr>
+<tr class="odd">
+<td>1997 → 2018</td>
+<td><strong>Calamus SL</strong> (invers Software)</td>
+<td>Developed for two decades; final versions SL, SLC and LE 2015, last
+release April 2017; invers closed in March 2018</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-worked-well">What worked well</h2>
+<ul>
+<li><strong>The price.</strong> The ST put a mouse, a desktop and a
+crisp monochrome monitor in front of people who could not afford a Mac.
+Schools, students, small print shops and musicians got a real tool.</li>
+<li><strong>Built-in MIDI.</strong> Two DIN sockets on every machine
+made the ST the studio computer of its time. Nothing to buy, nothing to
+install: plug in a keyboard and it played.</li>
+<li><strong>Simple, predictable GEM.</strong> One menu bar at the top,
+menus that <strong>drop down when the pointer touches them</strong>,
+windows with a close box, a full box, an info line under the title and a
+sizer in the corner, desk accessories always one menu away.</li>
+<li><strong>System in ROM.</strong> TOS was ready in seconds and could
+not be broken by a bad disk.</li>
+<li><strong>The <code>AUTO</code> folder</strong> ran small programs at
+start, in order, with no settings file to edit.</li>
+<li><strong>Program kinds by extension</strong>: <code>.PRG</code> (a
+GEM program), <code>.TOS</code> (text, no mouse),
+<strong><code>.TTP</code> ("TOS Takes Parameters")</strong>, which asked
+for its parameters in a small dialog before it started. A command line
+tool could be used from the desk.</li>
+<li><strong>Install application</strong>: link a program to a file type
+and to a <strong>function key</strong> (detail confirmed in the EmuDesk
+guide of EmuTOS).</li>
+<li><strong>FreeMiNT's <code>U:</code> drive</strong>: one unified root
+in which the system shows itself as folders: <code>U:\dev</code>,
+<code>U:\pipe</code>, <code>U:\proc</code>, <code>U:\kern</code>, and
+loadable file systems (<code>ext2.xfs</code>, <code>nfs.xfs</code>) and
+device drivers (<code>.xdd</code>).</li>
+<li><strong>Iconify.</strong> MultiTOS, N.AES and XaAES windows got an
+extra gadget that shrinks a window to a small, still working icon window
+on the desk.</li>
+<li><strong>Program talk protocols.</strong> The GEM drag and drop
+protocol (Atari, 1993, through MiNT pipes) and the <strong>AV
+protocol</strong> (from the Gemini desktop, early 1990s; author and year
+to be checked) let the desktop and programs tell each other "open this
+file", "this file has changed", "here is a drop of text".</li>
+<li><strong>Calamus: everything in a frame.</strong> Text, pictures,
+lines and raster areas are frames that can be linked, masked and moved
+without destroying anything; its own vector font format with good
+kerning, a modular program, a RIP with several screens per page or per
+frame, stochastic screening, colour separations.</li>
+<li><strong>Falcon's DSP</strong> turned an ordinary home computer into
+a hard disk recorder with effects in real time.</li>
+</ul>
+<h2 id="what-nbpos-takes-concrete">What NBPOS takes (concrete)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature in NBPOS</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td><strong>GEM Look and MiNT Look</strong> (already planned)</td>
+<td>The Atari looks are already in <a href="THEMES.html">THEMES.md</a>:
+GEM Look (grey or green desk, GEM windows, Neo GEM font, TOS 2 touches)
+and MiNT Look (3D objects, colour icons, modern AES frames), steps 322
+and 323; Press Desk (step 324) gives Calamus users their workspace. This
+page adds only the <strong>info line</strong> under the title (T6),
+which both looks show</td>
+<td>Atari TOS with GEM (1985), AES 4.1 (Falcon, 1992), XaAES</td>
+<td>See <a href="THEMES.html">THEMES.md</a></td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td><strong>Menus that open on touch</strong> (already planned)</td>
+<td>Part of the GEM Look (THEMES A3, step 322), an option off by
+default</td>
+<td>GEM drop-down menus (Digital Research, 1985)</td>
+<td>See <a href="THEMES.html">THEMES.md</a></td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td><strong>Iconify gadget</strong> (already planned)</td>
+<td>Part of the MiNT Look (THEMES F2, step 323). This page asks one
+thing more: the iconified window stays <strong>live</strong> (a clock
+keeps ticking, a download keeps its bar)</td>
+<td>AES 4.1 and MultiTOS iconify (Atari, 1993)</td>
+<td>Window Maker miniwindows</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td><strong>Run with parameters (the TTP way)</strong></td>
+<td>Every command line program in <code>C:</code> can be double-clicked
+on the desk: a small dialog asks for its parameters (with a history and
+a help line taken from the program's template), then the output opens in
+a Neo DOS window. Lets beginners use <code>CONVERT</code>,
+<code>MIRROR</code> or <code>PING</code> without typing</td>
+<td><code>.TTP</code> programs on TOS (1985)</td>
+<td>Amiga icon <em>Tool Types</em> and the <em>Execute Command</em>
+dialog (1985), RISC OS <code>*</code> commands</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td><strong>Function key launch</strong></td>
+<td>In Cabinet Pro › <em>Install program</em>, give any program or
+document a function key (F1 to F12 with Neo held, so the keys still work
+in programs)</td>
+<td>EmuDesk / TOS desktop <em>Install application</em> (TOS 2.0, 1990;
+detail to be checked)</td>
+<td>Windows shortcut keys on links (1995)</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td><strong>Window file mask</strong></td>
+<td>Cabinet Pro › View › <em>Show only…</em>: a mask per window such as
+<code>*.PDF</code> or <code>Pic#?</code>, shown in the info line, kept
+with the folder</td>
+<td>TOS desktop <em>Set file mask</em> (detail to be checked)</td>
+<td>AmigaDOS patterns <code>#?</code> (1985), Directory Opus
+filters</td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td><strong>Open drag and drop, and program talk</strong></td>
+<td>A written, public Neo Kit protocol for drag and drop in which the
+receiver lists what it can take (text, picture, file, link) and the
+sender offers the best one, plus short desk messages: <em>open
+this</em>, <em>this file changed, reload</em>, <em>show this
+folder</em>. Third-party programs and the Linux box get the same rules
+through the Exec-N message ports. Documented for developers in two
+languages</td>
+<td>GEM drag and drop protocol (Atari, 1993); AV protocol (Gemini
+desktop, Atari, early 1990s; to be checked)</td>
+<td>XDND (X11, 1998), macOS Pasteboard, Wayland data devices</td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td><strong>Arcade Atari box</strong></td>
+<td>One guided setup in Arcade: <strong>Hatari</strong> (GPL) with the
+free <strong>EmuTOS</strong> as the default ROM, so it works at once
+with no copyrighted file; the user's own TOS ROM optional. Models ST,
+STE, TT and Falcon; a host folder as a GEMDOS hard disk
+(<code>C:</code>); a ready <strong>FreeMiNT + XaAES</strong> set-up with
+<strong>ARAnyM</strong> for a modern Atari desktop; Atari 2600, 7800,
+8-bit and Jaguar through the existing RetroArch and MAME cores. Saved as
+one Arcade box with a cover</td>
+<td>Hatari (Thomas Huth and others, 2001 to today), EmuTOS (2001 to
+today), ARAnyM (2000s), the uploaded Hatari for MiNT build (2012)</td>
+<td>Amiga wizard (MorphOS page, M2), STeem</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td><strong>Page mode in Quill (DTP)</strong></td>
+<td>Quill (SR: <em>Pero</em>) gets a fourth mode, <em>Page</em>:
+everything on the page is a frame (text, picture, line, colour area);
+text frames link so text flows from one to the next; master pages;
+guides and rulers in mm, pt or cicero; non-destructive masks on
+pictures; text runs around frames. No new program, Quill grows (<a
+href="MORE-IN-EACH.html">MORE-IN-EACH.md</a> rule). Scribus (GPL) is
+evaluated as the engine for the PDF/X output; the frame editing is Neo
+Kit</td>
+<td>Calamus (DMC, Atari ST, 1987; Calamus SL, invers Software, 1997 to
+2017)</td>
+<td>Adobe PageMaker (1985), QuarkXPress (1987), Scribus (2003), Affinity
+Publisher</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td><strong>Print room</strong></td>
+<td>Before printing: a preview of the colour separations (C, M, Y, K,
+spot colours) and of the screen, PDF/X-4 export with ICC profiles, and
+for cheap printers the computer does the rasterising (Ghostscript and
+Gutenprint), so a simple laser or inkjet prints like a better one.
+Shared by Quill, PhotoCraft and Album</td>
+<td>Calamus RIP and the Atari SLM804 laser printer driven by the ST
+(1987; detail to be checked)</td>
+<td>CUPS with Gutenprint (2000s), Ghostscript (1988)</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td><strong>MIDI from the first minute</strong></td>
+<td>Plug a USB MIDI keyboard into NBPOS Lite and it plays at once:
+Gramophone's Production mode and the tracker see it, a built-in General
+MIDI synth (FluidSynth with a free sound font) answers if no other
+program is open, MIDI clock sync between programs, a <em>MIDI</em> tile
+that shows what comes in. Part of the Exec-N <code>midi.*</code> ports
+already planned (<a href="MUSIC.html">MUSIC.md</a> M6)</td>
+<td>Atari ST built-in MIDI ports (1985); Cubase (Steinberg, Atari ST,
+1989); Notator (C-Lab, Atari ST, 1988)</td>
+<td>Windows GS Wavetable synth (1990s), macOS Audio MIDI Setup</td>
+</tr>
+<tr class="even">
+<td>T12</td>
+<td><strong><code>U:</code> in Neo DOS</strong> (a teaching view,
+later)</td>
+<td><code>CD U:</code> shows the system as folders: <code>U:Tasks</code>
+(running programs), <code>U:Devs</code> (devices that were found),
+<code>U:Pipes</code>, <code>U:Kernel</code> (version, cores, memory),
+read-only and safe, a living lesson for school. Built on the Plan 9
+namespace work (<a href="PLAN9.html">PLAN9.md</a>); no new step until the
+namespace is done</td>
+<td>FreeMiNT <code>U:</code> drive (1990s)</td>
+<td>Plan 9 <code>/proc</code> (1992), Linux <code>/proc</code> and
+<code>/sys</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="power-for-the-people">Power for the people</h2>
+<p>Atari's 1985 promise was <em>Power Without the Price</em>. NBPOS
+makes the same promise in today's terms, and it is already in the
+plan:</p>
+<ul>
+<li><strong>No new computer needed.</strong> NBPOS Lite targets a
+Raspberry Pi 5 and AMD Zen 2 or Intel 10th generation PCs, machines many
+people already have or can buy second hand (<a
+href="TEST-MACHINES.html">TEST-MACHINES.md</a>).</li>
+<li><strong>Nothing to pay, nothing locked.</strong> GPLv3, no accounts,
+no adverts, no paid tier for the good parts.</li>
+<li><strong>Real tools for real work</strong> in the box: writing and
+pages (Quill), pictures (PhotoCraft), video (FilmCraft), music with MIDI
+from the first minute (T11), a print room that makes a cheap printer
+good (T10).</li>
+<li><strong>For schools and clubs.</strong> The Kids' room, the School
+bench and the Co-op (<a href="KIDS.html">KIDS.md</a>, <a
+href="TOGETHER.html">TOGETHER.md</a>).</li>
+<li><strong>Light looks for small machines.</strong> The GEM Look and
+the GEOS Look draw without compositor effects.</li>
+</ul>
+<p>The project slogan stays <em>"Ease of look, ease of feel, ease of
+work, and real fun"</em>; <strong>"Power for the people"</strong> is
+used as a line for the Atari pages and the classics promo, credited to
+Atari's <em>Power Without the Price</em> (Atari Corp., 1985).</p>
+<h2 id="the-uploaded-files">The uploaded files</h2>
+<p>Three files were shared with the project on 29 November 2026; they
+are references, not part of NBPOS:</p>
+<ul>
+<li><strong>EmuTOS 1.2.1 for Amiga</strong> (GPL): proves that a clean,
+free TOS can run on other hardware with the same desktop. It is the
+reason T8 can work without any copyrighted ROM.</li>
+<li><strong>Hatari 0.50 for TOS and MiNT</strong> (GPL, 2012, a proof of
+concept that needs a 68020 and about 24 MB): Hatari's configuration
+dialog (F12, here F10) is a model for the Arcade box settings.</li>
+<li><strong>Calamus LE 2015</strong> (invers Software): single-user
+licence, so NBPOS cannot ship it. Users who own it can run it in the
+Arcade Atari box (T8); its frame model is the model for T9.</li>
+</ul>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>Planned: a demo page <code>docs/html/en/demo/neo-atari.html</code>
+(SR: <code>docs/html/sr/demo/neo-atari.html</code>) with the TTP dialog,
+the live iconified window, the file mask and the Arcade Atari box, next
+to the GEM and MiNT tabs of the themes demo, marked "plan, not yet
+coded", and a short video recorded from it. Both are made at the next
+milestone, as the render rule says, not with this page.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<p>See <a href="MORPHOS.html">MORPHOS.md</a> for the p.OS, Amithlon and
+Amiga Anywhere part of the same block. Steps 345 to 350 are the Atari
+part:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>345</td>
+<td>GEM conveniences in Cabinet Pro and Neo DOS: Run with parameters,
+the TTP dialog for every <code>C:</code> program from its template, with
+history and help line (T4); the function key launch (T5); the window
+file mask with the info line under the title (T6); the live iconified
+window (T3)</td>
+</tr>
+<tr class="even">
+<td>346</td>
+<td>Open drag and drop and program talk (T7): the protocol in Neo Kit
+and on Exec-N ports, the developer page in two languages, a test
+program</td>
+</tr>
+<tr class="odd">
+<td>347</td>
+<td>Arcade Atari box (T8): Hatari with EmuTOS by default,
+ST/STE/TT/Falcon models, GEMDOS folder, FreeMiNT + XaAES on ARAnyM,
+Atari consoles through RetroArch and MAME</td>
+</tr>
+<tr class="even">
+<td>348</td>
+<td>Page mode in Quill (T9): frames, linked text, master pages, guides,
+non-destructive masks, text around frames; uses the Press Desk workspace
+(step 324)</td>
+</tr>
+<tr class="odd">
+<td>349</td>
+<td>Print room (T10): separations and screen preview, PDF/X-4 with ICC,
+rasterising for cheap printers through Ghostscript and Gutenprint,
+shared by Quill, PhotoCraft and Album</td>
+</tr>
+<tr class="even">
+<td>350</td>
+<td>MIDI from the first minute (T11): USB MIDI hot plug, FluidSynth
+General MIDI fallback, MIDI clock between programs, the MIDI tile</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>17 person-months</strong>: GEM conveniences 2, drag and
+drop protocol 2, Arcade Atari box 2.5, Page mode 5.5, Print room 2.5,
+MIDI 2.5. Each step with a boot test or a screenshot test. T1 to T3 are
+counted with the looks (steps 322 to 324). T12 (<code>U:</code>) waits
+for the Plan 9 namespace work and has no step of its own yet.</p>
+<p>See also <a href="FEATURES.html">FEATURES.md</a>, <a
+href="THEMES.html">THEMES.md</a>, <a href="GAMES.html">GAMES.md</a>, <a
+href="MUSIC.html">MUSIC.md</a>, <a href="AMIGA.html">AMIGA.md</a>, <a
+href="MORPHOS.html">MORPHOS.md</a>.</p>
+</body>
+</html>
