@@ -177,6 +177,8 @@ impl Device {
                 EV_ABS if ev.code == 1 => (self.abs.1, self.touched) = (Some(ev.value as u64), true),
                 EV_REL if ev.code == 0 => (self.rel.0, self.touched) = (self.rel.0 + ev.value as i32 as i64, true),
                 EV_REL if ev.code == 1 => (self.rel.1, self.touched) = (self.rel.1 + ev.value as i32 as i64, true),
+                // REL_WHEEL: the wheel, positive away from the user.
+                EV_REL if ev.code == 8 => crate::pointer::wheel(ev.value as i32 as i64),
                 EV_SYN if self.touched => {
                     if self.abs != (None, None) {
                         crate::pointer::absolute(self.abs.0, self.abs.1, self.buttons, ABS_RANGE);

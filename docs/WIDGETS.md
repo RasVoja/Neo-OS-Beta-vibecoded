@@ -100,6 +100,8 @@ Inspired by: Winamp skins and AVS visualisations (Nullsoft, 1997 and 1999), Wind
 | 329 | Multimedia keys: HID Consumer Page in the USB keyboard driver, Bluetooth AVRCP, routing to the last player, the on-screen sign, Neo DOS `PLAY`, `NEXT`, `VOLUME` and friends |
 | 330 | The software media keys widget and Neo key shortcuts; basic offline voice commands (push-to-talk, English and Serbian) |
 
+**ISO milestone (set by the project owner, 30 November 2026):** steps 325 to 332 together are the next test ISO, right after the current QL fix ISO. It is announced when it is ready to test.
+
 Steps 331 and 332 (the sound system, Sonic Weapon) are in [MUSIC.md](MUSIC.md), M8. About **10 person-months** for steps 325 to 330 (with the theme visualisations, W4).
 
 **Needs first:** the desk's window manager and Neo Kit gadget classes (steps 222 to 232), the audio server (M8, step 331), USB HID (done for keyboards and mice, steps 121 and 122), the Bluetooth stack ([BLUETOOTH.md](BLUETOOTH.md)).

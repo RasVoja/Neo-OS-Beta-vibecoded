@@ -223,6 +223,8 @@ pub enum Event {
     Key(u8),
     /// The display service is stopping.
     Quit,
+    /// The mouse wheel over the window: steps, positive away from the user.
+    Wheel(i64),
 }
 
 /// A window of this program's own, opened through the display service.
@@ -270,6 +272,7 @@ impl Window {
                     Event::Key(m.a0 as u8)
                 }
                 neo_rt::EVENT_QUIT => Event::Quit,
+                neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
                 _ => continue,
             }));
         }

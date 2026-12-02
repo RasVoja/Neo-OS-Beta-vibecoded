@@ -100,6 +100,8 @@ Inspirisano: Winamp skinovi i AVS vizuelizacije (Nullsoft, 1997. i 1999), Window
 | 329 | Multimedijalni tasteri: HID Consumer Page u drajveru za USB tastaturu, Bluetooth AVRCP, slanje poslednjem plejeru, znak na ekranu, Neo DOS `PLAY`, `NEXT`, `VOLUME` i ostale |
 | 330 | Vidžet sa softverskim medijskim tasterima i prečice sa Neo tasterom; osnovne glasovne komande bez mreže („pritisni i govori”, srpski i engleski) |
 
+**ISO miljokaz (odluka vlasnika projekta, 30. novembar 2026):** koraci 325 do 332 zajedno čine sledeći ISO za testiranje, odmah posle trenutnog ISO-a sa QL ispravkom. Javlja se kad bude spreman za test.
+
 Koraci 331 i 332 (zvučni sistem, Sonic Weapon) su u [MUSIC.sr.md](MUSIC.sr.md), M8. Oko **10 čovek-meseci** za korake 325 do 330 (sa vizuelizacijama iz tema, W4).
 
 **Prvo treba:** menadžer prozora na stolu i klase gedžeta u Neo Kitu (koraci 222 do 232), zvučni server (M8, korak 331), USB HID (urađeno za tastature i miševe, koraci 121 i 122), Bluetooth stek ([BLUETOOTH.sr.md](BLUETOOTH.sr.md)).
