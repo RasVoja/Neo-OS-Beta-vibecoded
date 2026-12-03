@@ -142,6 +142,7 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 | 600 do 608 | Animacije za svaku temu: sloj animacija, pa Jugonostalgija (auto koji se gura, glasanje radničkog saveta, Galaksija palete), ćirilična tema (prase koje rumeni na ražnju, Kolo), Roots (Gramofon na 33 i 45), Mesingana radionica (zupčanici, para), Retrofutura (linije skeniranja, stranice zina), Neo srebrni (Platinasta lopta), ICE Look (QL palete, Microdrive), po jedan komplet za svaku ostalu temu | Galaksija (1983), Boing Ball (Amiga, 1984), Sinclair QL (1984), steampunk (1987), Technics SL-1200 (1972) | 5,1 č-m | planirano |
 | 609 do 610 | Kompleti zvukova za svaku temu i animacije koje prate muziku | AHI (Amiga, 1996), PipeWire (2017) | 2,5 č-m | **može da počne: prvi deo audio drajvera (korak 146) je urađen**, sada nije u planu |
 | 611 | Pomoć SR i EN, demo kartica, video na prekretnici | | 0,3 č-m | planirano |
+| 612 | **Animirane pozadine za izglede** (eye candy, vlasnikova želja od 3. decembra 2026): pozadina koja se polako pomera za svaki izgled (svetlo koje plovi u Neo Srebru, QL skeniranje u ICE-u, palma i brazde ploče u Roots-u, kolo u ćiriličnom izgledu), po GPU klasi (mirno na klasi 0 i na bateriji, profil Mirno se malo pomera), stavka menija i pull-down stavka; dolazi **poslednja, posle ostalih koraka**, po vlasnikovom pravilu | pozadine Amiga Workbench-a (1985), Windows DreamScene (2007), KDE animirane pozadine (2008) | 1,5 č-m | planirano, na kraju |
 
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
 
