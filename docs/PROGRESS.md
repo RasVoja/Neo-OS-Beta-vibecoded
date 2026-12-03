@@ -1987,6 +1987,23 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    4.0, Hyperion Entertainment, 2006). About 4 person-months. See
    [AMIGA.md](AMIGA.md) A11.
 
+36. Neo BASIC in the Hollywood style, visual coding and mind map to
+   program (planned 30 November 2026), steps 510 to 518, modes of Neo
+   BASIC and DreamCatcher, no new programs: 510 objects with numbers or
+   names, layers that redraw themselves, transitions, buttons, double
+   buffer, SVG, video in layers; 511 events (`ON CLICK`, `EVERY`,
+   `WAIT EVENTS`); 512 tables, functions as values, modules; 513 one
+   file and many computers (`MAKE APP`, Neo BASIC Player, sandbox);
+   514 forms from a file with Neo Kit, format packs; 515 blocks and flow
+   views with live values; 516 stage view, event sheet, paths; 517
+   DreamCatcher map to program and back; 518 demo, video at the next
+   milestone and the shooter acceptance test. Inspired by: Hollywood
+   (Airsoft Softwair, Amiga, 2002), Hollywood Designer (Amiga, 2004),
+   RapaGUI, Lua (1993), AMOS and AMAL (Amiga, 1990), AmigaVision
+   (Amiga, 1990), CanDo (Amiga, 1989), Klik & Play (1994), Scratch
+   (2007), Blockly (2012), DRAKON (1986), FreeMind (2000), Statecharts
+   (1987). About 16 person-months. See [NEO-BASIC.md](NEO-BASIC.md),
+   sections 9 to 11, and [DREAMCATCHER.md](DREAMCATCHER.md).
 
 ## Reset keys and console print lock
 

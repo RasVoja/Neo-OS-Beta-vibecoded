@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Neo BASIC: the best of SuperBASIC and its Toolkits, NextBASIC
-and BASIC 65</title>
+  <title>Neo BASIC: the best of SuperBASIC and its Toolkits, NextBASIC,
+BASIC 65 and Hollywood</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -28,11 +28,12 @@ and BASIC 65</title>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1
-id="neo-basic-the-best-of-superbasic-and-its-toolkits-nextbasic-and-basic-65">Neo
-BASIC: the best of SuperBASIC and its Toolkits, NextBASIC and BASIC
-65</h1>
+id="neo-basic-the-best-of-superbasic-and-its-toolkits-nextbasic-basic-65-and-hollywood">Neo
+BASIC: the best of SuperBASIC and its Toolkits, NextBASIC, BASIC 65 and
+Hollywood</h1>
 <p><strong>English</strong> · <a href="../html-sr/NEO-BASIC.sr.html">Srpski</a> ·
-Plan, 29 November 2026.</p>
+Plan, 29 November 2026; Hollywood ideas, visual coding and mind map to
+program added 30 November 2026 (sections 9 to 11).</p>
 <p>Neo BASIC is NBPOS's first language: it starts in a window, a child
 can type <code>PRINT "Hello"</code> and press Enter, and a grown-up can
 write a real program in the same window. Its core is SmallBASIC (<a
@@ -846,6 +847,382 @@ manual, others to be checked); esxDOS dot commands (2010s)</td>
 </tr>
 </tbody>
 </table>
+<h2 id="9-ideas-from-hollywood-a-modern-multimedia-neo-basic">9. Ideas
+from Hollywood: a modern, multimedia Neo BASIC</h2>
+<p>Added 30 November 2026. <strong>Hollywood</strong> is the multimedia
+programming language for the Amiga family by Andreas Falkenhahn (Airsoft
+Softwair): version 1.0 in November 2002 on the 68000 Amiga, MorphOS a
+month later, a Lua-based virtual machine from version 2.0 (January
+2006), and today one source compiles to AmigaOS 3 and 4, AROS, MorphOS,
+Windows, macOS, Linux (also ARM) and Android. Its stated aim is "to make
+software creation as easy as possible". We take its
+<strong>philosophy</strong>, not its code (Hollywood is proprietary): a
+few strong ideas that make Neo BASIC a language a child starts with and
+a grown-up ships a real program in.</p>
+<p>Sources: Hollywood's own pages (hollywood-mal.com:
+<em>Introduction</em>, <em>Features</em>, Designer <em>History</em>) and
+Wikipedia's <em>Hollywood (programming language)</em>, read 30 November
+2026. Command names marked "to be checked" come from memory of the
+Hollywood manual and must be checked against it.</p>
+<p><strong>What Hollywood teaches, in one line each:</strong></p>
+<ol type="1">
+<li><em>Everything you show is an object you can name</em>: a picture, a
+sound, a layer, a button.</li>
+<li><em>The screen redraws itself</em>: you move an object, the system
+repaints what was behind it.</li>
+<li><em>A program waits for events</em> instead of spinning in a loop,
+so it uses almost no processor.</li>
+<li><em>Ship one file</em>: pictures, sounds and fonts go inside the
+program.</li>
+<li><em>One source, many computers</em>, and <em>a program can never
+crash the system</em>.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H1</td>
+<td><strong>Objects with a number or a name:
+<code>LOAD PICTURE 1, "ras.png"</code>,
+<code>p = LOAD PICTURE("ras.png")</code></strong></td>
+<td>Pictures, sounds, music, fonts, videos, layers and buttons are
+objects. Give a number (old style) or let Neo BASIC give one back.
+<code>FREE PICTURE 1</code> frees it; at the end of a program everything
+is freed by itself</td>
+<td>Hollywood object IDs for brushes, sounds and layers, with an
+automatic ID when none is given (Amiga, 2002 on; names to be
+checked)</td>
+<td>AMOS banks (Amiga, 1990)</td>
+</tr>
+<tr class="even">
+<td>H2</td>
+<td><strong>Layers that redraw themselves:
+<code>LAYERS ON</code></strong></td>
+<td>Every <code>SHOW</code>, <code>TEXT</code> or <code>SPRITE</code>
+becomes a layer; <code>MOVE LAYER 3 TO 200, 80</code>,
+<code>HIDE LAYER 3</code>, <code>LAYER 3 ON TOP</code>. No manual
+erasing of the background</td>
+<td>Hollywood's layer-based graphics engine (Amiga, 2002 on)</td>
+<td>Flash display list (1996)</td>
+</tr>
+<tr class="odd">
+<td>H3</td>
+<td><strong>Transitions in one word:
+<code>SHOW 2 WITH "crossfade"</code></strong></td>
+<td>Pictures, layers and text appear and leave with an effect:
+crossfade, wipe, zoom, pixelate, roll; speed in seconds. The same
+effects as the Neo desk's and the slide show in Album</td>
+<td>Hollywood's 150+ transition effects for graphics and text (Amiga,
+2002 on)</td>
+<td>Scala (Amiga, 1988)</td>
+</tr>
+<tr class="even">
+<td>H4</td>
+<td><strong>Events instead of busy loops: <code>ON CLICK</code>,
+<code>ON KEY</code>, <code>EVERY</code>, <code>AFTER</code>,
+<code>WAIT EVENTS</code></strong></td>
+<td><code>ON CLICK button 1 DO shoot</code>,
+<code>ON KEY "space" DO reload</code>,
+<code>EVERY 20 MS DO move_goats</code>,
+<code>AFTER 3 S DO mango_falls</code>; the program ends its setup with
+<code>WAIT EVENTS</code> and sleeps until something happens. Old
+<code>DO ... LOOP</code> games still run</td>
+<td>Hollywood's event-based model with event handlers and intervals,
+"guarantees moderate CPU usage" (Amiga, 2002 on; handler names to be
+checked)</td>
+<td>Visual Basic events (1991); JavaScript <code>setInterval</code>
+(1995)</td>
+</tr>
+<tr class="odd">
+<td>H5</td>
+<td><strong>Buttons from any area:
+<code>BUTTON 1 AT x, y, w, h</code></strong></td>
+<td>A rectangle or a layer becomes clickable with hover and press;
+perfect for games and kiosks without learning a GUI toolkit</td>
+<td>Hollywood buttons from screen areas (Amiga; name to be checked)</td>
+<td>HyperCard buttons (Mac, 1987)</td>
+</tr>
+<tr class="even">
+<td>H6</td>
+<td><strong>Tables and functions as values</strong></td>
+<td><code>goat = {x: 10, y: 40, speed: 2}</code>,
+<code>goats[3].x</code>, <code>FOR EACH g IN goats</code>; a function
+can be passed to <code>ON CLICK</code> or kept in a table;
+<code>MODULE</code> and <code>USE</code> share code between programs.
+<code>DIM</code> stays for old listings</td>
+<td>Lua tables and first-class functions (PUC-Rio, Brazil, 1993), which
+Hollywood 2.0 built on (2006)</td>
+<td>Python dicts (1991)</td>
+</tr>
+<tr class="odd">
+<td>H7</td>
+<td><strong>Everything in one file:
+<code>USE "ras.png" AS PICTURE 1</code></strong></td>
+<td>Lines at the top name the pictures, sounds and fonts the program
+needs; <code>MAKE APP</code> packs them into one Neo app bundle that is
+copied with one drag (<a
+href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>, RISC OS
+<code>!Run</code>)</td>
+<td>Hollywood preprocessor commands that embed data files and fonts into
+one executable (Amiga, 2002 on; <code>@BRUSH</code>,
+<code>@DISPLAY</code> to be checked)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>H8</td>
+<td><strong>One source, every NBPOS computer, and outside</strong></td>
+<td><code>MAKE APP</code> builds for NBPOS on x86_64 and ARM;
+<code>MAKE APP FOR "linux"</code>, <code>"windows"</code>,
+<code>"web"</code> (WebAssembly) for friends who do not have NBPOS yet.
+A small free <strong>Neo BASIC Player</strong> runs <code>.nbas</code>
+applets anywhere</td>
+<td>Hollywood's cross-compiling from one script to more than ten
+systems, and <code>.hwa</code> applets for the Hollywood Player (Amiga,
+2002 on; Player for Android and iOS later)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>H9</td>
+<td><strong>A program can never crash the system</strong></td>
+<td>Every Neo BASIC program runs in its own sandbox with the Lock rules
+of the permission card; a wrong line stops the program with a message in
+plain words, never the desk</td>
+<td>Hollywood's sandboxed scripts: "programs can never crash" (Amiga,
+2002 on)</td>
+<td>Neo permission card (<a href="MODERN-OS.html">MODERN-OS.md</a>)</td>
+</tr>
+<tr class="even">
+<td>H10</td>
+<td><strong>Windows and forms from a small file:
+<code>WINDOW FROM "form.xml"</code></strong></td>
+<td>A form with buttons, lists and fields is described in a short XML or
+Neo Kit file and drawn with real Neo Kit controls, so a Neo BASIC tool
+looks like any other Neo program and follows the theme</td>
+<td>RapaGUI, Hollywood's plugin for native GUIs described in XML
+(Windows, macOS, Linux, AmigaOS; year to be checked)</td>
+<td>MUI (Amiga, 1993); Glade (Linux, 1998)</td>
+</tr>
+<tr class="odd">
+<td>H11</td>
+<td><strong>Smooth pictures: <code>DOUBLE BUFFER</code>,
+<code>FLIP</code>, vector shapes and SVG</strong></td>
+<td>Drawing goes to a hidden picture and appears at once, with the
+graphics card's help; <code>LOAD PICTURE</code> reads SVG and keeps it
+sharp at any size; vector fonts</td>
+<td>Hollywood hardware double-buffered displays and SVG, Bézier and
+vector fonts (5.0, 2012)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>H12</td>
+<td><strong>Video and animation as objects:
+<code>PLAY VIDEO 1 IN LAYER 2</code>,
+<code>RECORD "game.mp4"</code></strong></td>
+<td>A video or an animation plays inside a layer like a picture; a
+program can record what it draws to a video file (FilmCraft opens
+it)</td>
+<td>Hollywood animation, video playback and export to video (5.0,
+2012)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>H13</td>
+<td><strong>Packs that teach Neo BASIC new formats</strong></td>
+<td>An extension pack (<a href="#5-programs-as-tasks">B39</a>) can also
+bring a picture, sound or video format, but in Neo most formats are
+already there through Datatypes, so the language does not need its own
+decoders</td>
+<td>Hollywood plugin system that adds file formats, display and sound
+drivers, with a public SDK (Amiga, 2002 on)</td>
+<td>Amiga Datatypes (1992)</td>
+</tr>
+<tr class="even">
+<td>H14</td>
+<td><strong>Run, stop and build from the window</strong></td>
+<td>One key runs the program, one stops it, one makes the app; errors
+jump to the line (B18)</td>
+<td>Hollywood IDE on Windows (4.5, 2010)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>An example in the new style</strong> (a shooter like the
+owner's <em>Irie Garden</em>, an adult game that stays out of the Kids'
+room):</p>
+<pre><code>USE &quot;garden.png&quot; AS PICTURE 1
+USE &quot;goat.png&quot;   AS PICTURE 2
+LAYERS ON
+SHOW 1 WITH &quot;crossfade&quot;
+goats = {}
+EVERY 20 MS DO move_goats
+ON CLICK DO shoot
+ON KEY &quot;space&quot; DO reload
+WAIT EVENTS
+
+DEFine PROCedure shoot
+  IF stones &gt; 0 THEN stones = stones - 1 : hit_test MOUSE.X, MOUSE.Y
+END DEFine</code></pre>
+<h2 id="10-visual-coding-blocks-a-flow-and-a-stage">10. Visual coding:
+blocks, a flow and a stage</h2>
+<p>Yes, Neo BASIC can be coded visually. The rule is <strong>one
+program, several faces</strong>: blocks, the flow and the stage are
+other views of the same Neo BASIC text, never a separate language.
+Switch with one key (Neo + V); what you build in blocks you can read as
+text, and the other way round. It is not a new program: these are modes
+of the Neo BASIC window.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>In Neo BASIC</th>
+<th>What it does</th>
+<th>Inspired by (platform, year)</th>
+<th>Also seen in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td><strong>Blocks view</strong></td>
+<td>Commands are coloured blocks that snap together
+(<code>ON CLICK</code>, <code>REPeat</code>, <code>IF</code>); a block
+cannot be put where it does not fit, so there are no syntax errors.
+Words in the child's language, Serbian Latin and Cyrillic too</td>
+<td>Scratch (MIT Media Lab, 2007); Blockly (Google, 2012)</td>
+<td>MakeCode (Microsoft, 2016)</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td><strong>Flow view</strong></td>
+<td>The program as a flowchart: icons for <em>show</em>, <em>wait</em>,
+<em>ask</em>, <em>choose</em>, joined by arrows, read from top to
+bottom. Good for presentations, lessons and kiosks</td>
+<td>AmigaVision, flowchart authoring (Commodore, Amiga, 1990); DRAKON
+visual language (Buran space programme, USSR, 1986)</td>
+<td>Hollywood Designer (2004)</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td><strong>Stage view</strong></td>
+<td>Drag pictures, text and buttons onto a stage, set a transition for
+each, add pages; Neo BASIC writes the code, and you can add your own
+lines that the stage keeps</td>
+<td>Hollywood Designer: slide-based WYSIWYG presentations that make
+Hollywood scripts, with your own code inside (Amiga, April 2004); CanDo
+(Inovatronics, Amiga, 1989)</td>
+<td>HyperCard (Mac, 1987)</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td><strong>Event sheet</strong></td>
+<td>A table of <em>When this happens → do that</em> rows ("When a goat
+touches a plant → plant loses 1, play sound 3"); good for games without
+a single loop</td>
+<td>Klik &amp; Play event editor (Europress and Clickteam, 1994)</td>
+<td>Construct (Scirra, 2007)</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td><strong>Paths for moving things: <code>PATH 1 DRAW</code>,
+<code>SPRITE 2 FOLLOW PATH 1</code></strong></td>
+<td>Draw a path with the mouse on the stage; a sprite or layer follows
+it, with speed and loops, without code for each step</td>
+<td>AMAL, the animation language of AMOS (Europress, Amiga, 1990)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td><strong>Live values on the picture</strong></td>
+<td>While the program runs, each block or flow icon shows how many times
+it ran and the values it is using; the freeze key (B54) stops on a
+block</td>
+<td>Scratch's live run (2007); MEGA65 Freezer idea (B54)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-from-a-dreamcatcher-mind-map-to-a-program-and-back">11. From
+a DreamCatcher mind map to a program, and back</h2>
+<p>Yes, and easily, because a DreamCatcher board is already a plain text
+file of nodes and links (<a href="DREAMCATCHER.html">DREAMCATCHER.md</a>).
+<strong>Make a program from this map</strong> in DreamCatcher's menu
+(and <code>FROM MAP "Ideas/Game"</code> in Neo BASIC) turns the board
+into a Neo BASIC skeleton by simple, visible rules:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>On the map</th>
+<th>In Neo BASIC</th>
+<th>Inspired by (platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td>The central node</td>
+<td>The program's name and its first <code>REMark</code> with the node's
+note</td>
+<td>FreeMind outlines (2000); outlining in ThinkTank (Living Videotext,
+1984)</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>A child node</td>
+<td>A procedure <code>DEFine PROCedure name ... END DEFine</code>, with
+the node's note as comments and <code>TODO</code> inside; children of
+children become calls in that procedure, in their order on the map</td>
+<td>Leo, outlines as programs (Edward K. Ream, about 1996, to be
+checked); literate programming (Donald Knuth, 1984)</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>Node kinds: <em>When</em>, <em>Ask</em>, <em>Show</em>,
+<em>Repeat</em>, <em>Choose</em> (a small icon on the node)</td>
+<td><code>ON ...</code> event, <code>INPUT</code>, <code>SHOW</code>,
+<code>REPeat</code>, <code>SELect ON</code>; a picture or sound attached
+to a node becomes a <code>USE</code> line (H7)</td>
+<td>DRAKON icons that become code (USSR, 1986)</td>
+</tr>
+<tr class="even">
+<td>M4</td>
+<td>A workflow board with steps ("Start › Play › Game over")</td>
+<td>A small state machine: <code>STATE start</code>,
+<code>STATE play</code>, <code>GO STATE over</code>, each a
+procedure</td>
+<td>Statecharts (David Harel, 1987)</td>
+</tr>
+<tr class="odd">
+<td>M5</td>
+<td>Links between nodes ("needs", "next")</td>
+<td>"needs" becomes the order of <code>USE</code> and
+<code>MODULE</code> lines, "next" the order of calls</td>
+<td>DreamCatcher's own link words</td>
+</tr>
+<tr class="even">
+<td>M6</td>
+<td><strong>Back to the map</strong></td>
+<td>Neo BASIC shows any program as a map: procedures as nodes, calls as
+links, events as <em>When</em> nodes. Changes on either side are matched
+by small markers in comments, and lines you wrote by hand are never
+overwritten</td>
+<td>Code maps in IDEs (Visual Studio, 2010s); Neo's own round trip</td>
+</tr>
+</tbody>
+</table>
+<p>In the <strong>Kids' room</strong> the same rule works with picture
+nodes and the blocks view (V1): a child draws a map of a story ("cat ›
+jumps › finds fish") and gets blocks that play it.</p>
+<p>Nothing here needs Neo hardware: all of sections 9 to 11 is
+<strong>[lite]</strong>.</p>
 <h2 id="what-other-programs-gain-not-new-programs">What other programs
 gain (not new programs)</h2>
 <table>
@@ -992,6 +1369,57 @@ themes (<a href="THEMES.html">THEMES.md</a>)</td>
 data, one drawing interface, the desk's memory budget (<a
 href="THEMES.html">THEMES.md</a>, S1 to S4)</td>
 </tr>
+<tr class="odd">
+<td>510</td>
+<td>Hollywood ideas, part 1: objects with numbers or names, layers that
+redraw, transitions, buttons from areas, double buffer, vector shapes
+and SVG, video and recording in layers (H1 to H3, H5, H11, H12)</td>
+</tr>
+<tr class="even">
+<td>511</td>
+<td>Events: <code>ON CLICK</code>, <code>ON KEY</code>,
+<code>EVERY</code>, <code>AFTER</code>, <code>WAIT EVENTS</code>, with a
+test that an idle program uses under 1 % of a core (H4)</td>
+</tr>
+<tr class="odd">
+<td>512</td>
+<td>Tables, functions as values, <code>FOR EACH</code>,
+<code>MODULE</code>/<code>USE</code> (H6)</td>
+</tr>
+<tr class="even">
+<td>513</td>
+<td>One file and many computers: <code>USE ... AS</code>,
+<code>MAKE APP</code> (NBPOS x86_64 and ARM, then Linux, Windows,
+WebAssembly), the Neo BASIC Player and <code>.nbas</code> applets, the
+sandbox with the permission card, run/stop/build keys (H7 to H9,
+H14)</td>
+</tr>
+<tr class="odd">
+<td>514</td>
+<td>Forms from a file with Neo Kit controls; format packs through
+Datatypes (H10, H13)</td>
+</tr>
+<tr class="even">
+<td>515</td>
+<td>Visual coding, part 1: the blocks view and the flow view over the
+same text, live values (V1, V2, V6)</td>
+</tr>
+<tr class="odd">
+<td>516</td>
+<td>Visual coding, part 2: the stage view, the event sheet, paths (V3 to
+V5)</td>
+</tr>
+<tr class="even">
+<td>517</td>
+<td>DreamCatcher map to Neo BASIC and back, with markers and the Kids'
+room picture mode (M1 to M6)</td>
+</tr>
+<tr class="odd">
+<td>518</td>
+<td>Demo <em>Neo BASIC: Hollywood style</em> (the shooter example,
+blocks and a map) and its video at the next milestone, SR and EN; the
+shooter as an acceptance test: under 300 lines in Neo BASIC</td>
+</tr>
 </tbody>
 </table>
 <p>About <strong>20 person-months</strong>: language 4, errors 1.5,
@@ -999,6 +1427,13 @@ files 2.5, text and numbers 1, tasks and packs 2, matrices 0.5, pictures
 and sound 2.5, editor 2, freeze key and the rest 1, ICE Look and SymbOS
 Look 1 (the theme file and gadgets come from step 224), demo and video
 0.5, SymbOS ideas 1.5.</p>
+<p>Steps 510 to 518 (Hollywood ideas, visual coding, DreamCatcher map;
+numbered from 510 because 382 to 411 are already planned on other
+pages): about <strong>16 person-months</strong> more: objects, layers,
+transitions and media 3, events 1.5, tables and modules 1.5, one file
+and many computers 3, forms and packs 1, blocks, flow and live values 3,
+stage, event sheet and paths 1.5, map and back 1, demo and acceptance
+test 0.5.</p>
 <p>See also <a href="THEMES.html">THEMES.md</a>, <a
 href="NEO-DOS.html">NEO-DOS.md</a>, <a
 href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>, <a

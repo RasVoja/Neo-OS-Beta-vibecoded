@@ -27,6 +27,10 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 | Neo Škola | Gotove table za školske projekte i za učenje jezika |
 | Dečja soba | Jednostavan režim sa velikim čvorovima, slikama i nalepnicama, bez kolona zadataka ([KIDS.sr.md](KIDS.sr.md)) |
 
+## Od mape do programa (dodato 30. novembra 2026)
+
+**Napravi program od ove mape** pretvara tablu u kostur Neo BASIC programa: središnji čvor je program, čvorovi deca postaju procedure sa beleškama kao komentarima, čvorovi označeni sa *Kad*, *Pitaj*, *Prikaži*, *Ponavljaj* ili *Biraj* postaju događaji i komande, slike i zvuci na čvorovima postaju redovi `USE`, a tabla toka rada postaje mala mašina stanja. Radi i obrnuto: Neo BASIC pokazuje svaki program kao mapu, a redovi napisani rukom se nikad ne prepisuju. U Dečjoj sobi mapa od slika postaje blokovi. Pravila i zasluge (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.sr.md](NEO-BASIC.sr.md), odeljak 11 (M1 do M6); korak kodiranja 517.
+
 ## Zasnovano na
 
 Mašina za mape uma prati programe otvorenog koda: **Minder** (GPL-3.0) i **VYM** (GPL-2.0) za mapu, **Heimer** (GPL-3.0) za jednostavan stil i FreeMind format za razmenu. Uređivanje uživo preko mreže koristi CRDT biblioteku (**Yjs** ili **Automerge**, obe MIT). Neo interfejs je nov, pisan Neo Kit-om. Licence se ponovo proveravaju pre preuzimanja koda ([APP-NAMES.sr.md](APP-NAMES.sr.md)).
