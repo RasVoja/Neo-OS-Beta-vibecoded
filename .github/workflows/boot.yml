@@ -23,7 +23,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: (sudo apt-get update || echo "apt-get update failed for a third-party source, using the Ubuntu lists") && sudo apt-get install -y qemu-system-arm
       - run: rustup show
-      - run: ./scripts/test-boot-aarch64.sh
+      # AMD64 first (owner's rule, 3 December 2026): AArch64 must build,
+      # but its boot test does not block a merge; a failure shows as a
+      # warning on the run. See CONTRIBUTING.md, "AMD64 first".
+      - name: Build for AArch64 (must pass)
+        run: cargo build --release --target aarch64-unknown-none && ./scripts/make-bootfs.sh aarch64 >/dev/null
+      - name: Boot test on AArch64 (does not block)
+        continue-on-error: true
+        run: ./scripts/test-boot-aarch64.sh
   pc-image:
     runs-on: ubuntu-24.04
     steps:

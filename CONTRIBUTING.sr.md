@@ -20,6 +20,18 @@ Hvala što želiš da pomogneš. Ovo uputstvo objašnjava kako se sistem gradi i
 
 Svaka skripta gradi jezgro i korisničke programe. Zatim podiže QEMU sa različitim komandnim linijama jezgra: samoproveru, namerne padove i Neo DOS sesije otkucane preko QEMU-ovog monitora. Proverava svaki red koji očekuje i završava se sa `BOOT TEST PASSED`. CI (`.github/workflows/boot.yml`) pokreće obe skripte na svaki push i pull request, a proverava i formatiranje.
 
+### Prvo AMD64, ARM kasnije
+
+Pravilo vlasnika od 3. decembra 2026: prvo se usavršava x86_64 (AMD64), a puno testiranje ARM-a dolazi na kraju.
+
+| Šta | Pravilo |
+| --- | --- |
+| Građenje za AArch64 | Mora da prođe u CI-ju, kao i do sada |
+| Test podizanja na AArch64 | Radi u CI-ju, ali pad ne blokira merge (vidi se kao upozorenje) |
+| Nove funkcije | Prvo za x86_64; na AArch64 jednostavna verzija "još nije tu" iza `cfg` |
+
+AArch64 kod se i dalje gradi i podiže na svaki push, pa se odstupanja vide rano; samo ne blokira merge dok niko ne može da testira ARM hardver.
+
 Da sam isprobaš sistem:
 
 ```sh
