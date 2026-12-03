@@ -260,6 +260,10 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **All our languages up front [lite]:** Serbian (Latin and Cyrillic), Croatian, Bosnian, Montenegrin, Slovenian, Macedonian, with Albanian and Hungarian, and a keyboard for each (with steps 372 to 374).
 - **Tone:** warm memory, not a political message; no flags, red star, portraits or 1990s wars. Coding steps 580 to 586, about 3 person-months. No new programs.
 
+**Sound and motion for every theme** (added 3 December 2026, the very end of the roadmap; details in [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md))
+- **Theme animations [lite]:** the pushed car, the workers' council vote and Galaksija palettes (Yugonostalgia), the piglet that turns golden on the spit and the Kolo (Cyrillic look), the Gramophone at 33 and 45 (Roots), cogs and steam (Brass Works), scanlines and zine pages (Retrofuture), the bouncing Platinum Ball (Neo Silver), QL palettes and the Microdrive (ICE Look), one set for every other theme. Calm by default, off with *Reduced motion*; Neo menu › Look › *Sound and motion*. Inspired by: Galaksija (1983), Boing Ball (Amiga, 1984), Sinclair QL (1984).
+- **Theme sounds [lite]:** one sound set per theme, our own recordings. Needs the audio driver (step 146), not planned for now. Steps 600 to 611, about 7.6 person-months.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.

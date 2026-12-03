@@ -132,6 +132,16 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 | no number yet | Classic Mac look and software | System 7 (Apple, 1991), Lisa (1983) | 13 pm | planned |
 | 577 to 581 | Offline day and Paper look, time-zoom calendar, Energy page in Meter, Warp3D and MiniGL in the Amiga layer, Neo Everywhere ARM profile (untested until an ARM tester reports) ([ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md)) | Mudita Pure (2021), BALMUDA Phone (2021), Puma Phone (2010), Warp3D (Haage & Partner, 1998), OLPC XO (2007), Kiwix (2007), Endless OS (2016) | 10 pm | planned |
 
+### Last of all: sound and motion for every theme
+
+On the owner's wish (3 December 2026) these steps come **after everything else on this page**. Details in [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md).
+
+| Steps | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 600 to 608 | Animations for every theme: the animation layer, then Yugonostalgia (pushed car, workers' council vote, Galaksija palettes), the Cyrillic look (piglet that turns golden on the spit, Kolo), Roots (Gramophone at 33 and 45), Brass Works (cogs, steam), Retrofuture (scanlines, zine pages), Neo Silver (Platinum Ball), ICE Look (QL palettes, Microdrive), one set for every other theme | Galaksija (1983), Boing Ball (Amiga, 1984), Sinclair QL (1984), steampunk (1987), Technics SL-1200 (1972) | 5.1 pm | planned |
+| 609 to 610 | Sound sets for every theme, and animations that follow the music | AHI (Amiga, 1996), PipeWire (2017) | 2.5 pm | **blocked: needs the audio driver, step 146**, not in the plan for now |
+| 611 | Help SR and EN, demo tab, video at a milestone | | 0.3 pm | planned |
+
 ### Group 6: kept apart, not in the 1.0 count
 
 - **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
