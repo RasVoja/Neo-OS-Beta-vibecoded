@@ -98,6 +98,7 @@ expect "Hello from Rust in user mode!"
 expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
+expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
 expect "Boot image at 0x[0-9a-f]*: 11 files"
 expect "bin/hello-rust ("
 expect "Self-test: boot image ok (11 files"
@@ -138,12 +139,15 @@ boot "neo.test=pagefault"
 expect "CPU EXCEPTION 14: page fault"
 expect "page fault at 0x0000004000000000: read on a missing page, kernel mode"
 expect "FORTRESS PANIC: unhandled CPU exception 14"
+expect "Software Failure. The system has to stop."
+expect "Guru Meditation #8000000E\."
 expect "Don.t panic: something went wrong with the universe."
 
 boot "neo.test=stackoverflow"
 [ "$status" -eq 35 ] || fail "exit status $status, expected 35"
 expect "CPU EXCEPTION 8: double fault"
 expect "kernel stack overflow"
+expect "Guru Meditation #80000008\."
 
 # Neo DOS: a short session typed on the serial console, on both volumes.
 input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot:\recho Zdravo, Neo!\rcho Strelice rade\033[He\recho Brisanje Xradi\033[D\033[D\033[D\033[D\010\033[F!\recho DeleteX\033[D\033[3~ radi\r\033[A\033[A\rhistory\recho Nazad na nacrt\033[A\033[A\033[B\033[B\rendcli\r'
@@ -188,6 +192,22 @@ expect "^Boing! The platinum ball bounces."
 expect "BOOT:> koan"
 expect "^Ni! Ni! Ni!"
 expect "BOOT:> haiku"
+
+# The Grim Reaper box and GURU (docs/AMIGA.md A11), in a session of its own.
+input='guru\rcrash\rguru\rguru off\rcrash\rguru again\rguru on\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Grim Reaper: exit status $status, expected 33"
+expect "^No program has been stopped since start. Nothing to meditate on."
+expect "  .-- Grim Reaper ---"
+expect "  | crash was stopped: general protection fault\|  | crash was stopped: page fault"
+expect "Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}"
+expect "  | Neo DOS and your other programs are fine."
+expect "  | Programs stopped since start: [0-9]"
+expect "^A stopped program now gets one line."
+expect "^Running crash again."
+expect "^A stopped program gets the Grim Reaper box again."
+[ "$(grep -c '  .-- Grim Reaper' "$log")" -eq 2 ] || fail "Grim Reaper: expected the box twice (crash, GURU), GURU OFF must keep it to one line"
 
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.

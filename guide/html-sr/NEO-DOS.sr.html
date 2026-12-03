@@ -57,8 +57,8 @@ računarima.</p>
 <code>TIME</code>, <code>BOOTLOG</code> (i <code>BOOT.LOG</code>),
 <code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
 (ili <code>AVAIL</code>), <code>TASKS</code> (ili <code>STATUS</code>),
-<code>VERSION</code> (ili <code>VER</code>), <code>HELP</code>,
-<code>ENDCLI</code>, i skrivene naredbe iz <a
+<code>VERSION</code> (ili <code>VER</code>), <code>GURU</code>,
+<code>HELP</code>, <code>ENDCLI</code>, i skrivene naredbe iz <a
 href="EASTER-EGGS.sr.html">Skrivene škrinje</a> (<code>BOING</code>,
 <code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
 <code>ULLA</code>, <code>KNIGHT</code>). Izvorni kod:
@@ -129,6 +129,25 @@ se pomera), <code>BOOTLOG 2</code> jednu stranu od 20 redova.
 naslov kao uređaj; i Merač ih zove <em>Zadaci</em>. <code>MEM</code>
 dodaje ukupno u GB i udeo u upotrebi:
 <code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
+<p>Od 2. decembra 2026: <strong>Grim Reaper i
+<code>GURU</code></strong>. Kad sistem mora da zaustavi program (čitao
+je memoriju koju ne sme, delio nulom, skočio u prazno), Neo DOS
+nastavlja i pokazuje miran okvir: koji program, zašto, gde i njegov
+<strong>Guru Meditation</strong> broj, <code>#0000000E.0000004D</code>
+(prva polovina kaže šta je pošlo naopako: izuzetak procesora na x86_64,
+klasu izuzetka na ARM-u; druga nižu polovinu adrese). <code>GURU</code>
+ponovo pokazuje poslednji izveštaj, uz broj programa zaustavljenih od
+pokretanja; <code>GURU AGAIN</code> ponovo pokreće taj program
+(<em>Restart</em> iz AmigaOS 4 prozora); prosto nastaviš da kucaš, to je
+<em>Continue</em>; <code>GURU OFF</code> sledeće svodi na jedan red, a
+<code>GURU ON</code> vraća okvir (može i <code>REAPER</code>). Bez
+crvene, bez treptanja, ništa ne treba sklanjati klikom. Ako samo jezgro
+stane, ekran se završava uokvirenim <em>Software Failure</em> okvirom i
+brojem kome je postavljen bit 31, Amigin znak slepe ulice. Prozor na
+stolu dolazi u koracima 490 do 494 (<a
+href="AMIGA.sr.html">AMIGA.sr.md</a> A11). <em>Inspirisano: Guru
+Meditation (AmigaOS 1.x, Commodore, 1985), Grim Reaper prozor za pad
+(AmigaOS 4.0, Hyperion Entertainment, 2006).</em></p>
 <h2 id="plan-iz-amigados-a">Plan: iz AmigaDOS-a</h2>
 <p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
 proveriti, red to i kaže.</p>

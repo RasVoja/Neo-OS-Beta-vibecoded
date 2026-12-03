@@ -122,7 +122,12 @@ console and a boot test in CI.</li>
 <li>CPU exceptions, own page tables, stack guard page, all physical
 memory managed, kernel heap, timer, preemptive scheduler.</li>
 <li>Programs in user mode, one address space each; a crash stops only
-that program.</li>
+that program, and the <strong>Grim Reaper</strong> box in Neo DOS says
+which, why and where, with its <strong>Guru Meditation</strong> number
+(<code>GURU</code>, <code>GURU AGAIN</code>, <code>GURU OFF</code>); a
+kernel stop shows a calm <em>Software Failure</em> box with the number.
+<em>Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper
+(AmigaOS 4.0, 2006).</em> See <a href="AMIGA.html">AMIGA.md</a> A11.</li>
 <li>Named message ports and capabilities; shared-memory rings for large
 messages.</li>
 <li>Rust runtime (<code>neo-rt</code>), ELF loader, programs loaded from
@@ -176,13 +181,9 @@ Amiga+M/N (Amiga, 1985); the minimize animation of Windows 95 (PC,
 </ul>
 <h2 id="1b-keyboard-shortcuts-and-reset-done">1b. Keyboard shortcuts and
 reset [done]</h2>
-<p>USB and PS/2 keyboards (PS/2 since 2 December 2026). <strong>The soft
-reset to remember is Shift + Alt + Alt</strong>: hold either Shift and
-press both Alt keys (left Alt and right Alt / AltGr), in any order. It
-is the Amiga's Ctrl+Amiga+Amiga moved to keys every PC keyboard has, so
-it also works where the Win key is locked (gaming keyboards) or missing.
-The hard reset is <strong>left Shift + right Shift + Esc</strong>. The
-other habits keep working too:</p>
+<p>USB keyboards only for now (the PS/2 driver is a user program and
+does not see these keys yet). All three reset combinations work, so
+every habit does:</p>
 <table>
 <thead>
 <tr class="header">
@@ -193,32 +194,23 @@ other habits keep working too:</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Shift + Alt + Alt</strong> (either Shift, both Alt
-keys)</td>
-<td><strong>Soft reset (primary)</strong></td>
-<td>Amiga's Ctrl+Amiga+Amiga (Amiga, 1985), on any PC keyboard</td>
-</tr>
-<tr class="even">
 <td>Ctrl + Alt + Del</td>
-<td>Soft reset</td>
+<td>Soft reset (primary)</td>
 <td>DOS, Windows</td>
 </tr>
-<tr class="odd">
-<td>Ctrl + Win + Esc, Ctrl + left Win + right Win</td>
-<td>Soft reset</td>
-<td>Amiga's Ctrl+Amiga+Amiga with the logo key(s)</td>
-</tr>
 <tr class="even">
-<td><strong>Left Shift + right Shift + Esc</strong></td>
-<td><strong>Hard reset</strong>: the chipset restarts the whole machine,
-devices included</td>
+<td>Ctrl + Neo + Esc (Neo = the key with the logo, Win on a PC)</td>
+<td>Soft reset</td>
+<td>Amiga's Ctrl+Amiga+Amiga (one logo key is enough)</td>
+</tr>
+<tr class="odd">
+<td>Left Shift + Right Shift + Esc</td>
+<td>Hard reset: the chipset restarts the whole machine, devices
+included</td>
 <td>RISC OS style</td>
 </tr>
 </tbody>
 </table>
-<p>No numeric keypad is needed anywhere: the digits above the letters
-type the same digits, and Del next to Home and End works for
-Ctrl+Alt+Del.</p>
 <p>Desk keys (steps 128 and 130), on every keyboard: they belong to the
 desk and never reach the window in focus.</p>
 <table>
@@ -1683,6 +1675,9 @@ Platinum OS</em> (small type, planned with the platinum piece, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
 in About and at the end of the videos. The motto <em>Every idea has its
 place</em> stays with DreamCatcher.</li>
+<li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
+(Unless you catch a Grim Reaper, and even then only that one program
+goes.)</em></li>
 <li><strong>Neo Zen</strong> (added 30 November 2026): ten lines on how
 we build it, slogan <em>Neo Zen: less waiting, more making</em>, moniker
 <em>the calm OS</em>; how NBPOS stands against Windows 11 and Linux

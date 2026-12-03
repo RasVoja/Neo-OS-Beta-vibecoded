@@ -1964,6 +1964,27 @@ where the boot stopped, so:
    system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
    Dark* (Mac, 1989). About 7 person-months. See
    [RASTA-THEME.md](RASTA-THEME.md).
+35. Guru Meditation and the Grim Reaper on the desk (planned 2 December
+   2026, HIGH priority, first part done in Neo DOS and the kernel),
+   steps 490 to 494, no new programs: 490 the Grim Reaper window: when a
+   program on the desk is stopped, its window turns into a calm
+   requester in the theme's colours (never red, never blinking, never
+   takes the keyboard) with the program, the reason and the Guru
+   number, and Continue, Restart, Details and Copy report; 491 Details:
+   registers and a stack trace (frame pointers, names from the ELF when
+   it has them) and *Save report* as a text file for bug reports; 492
+   services and drivers: Guardian (step 358) restarts a crashed service
+   and the Bar shows one quiet note instead of a window; 493 the kernel
+   Guru screen in the desk's font, with the Serbian line, the number
+   kept on RAD: and shown once at the next start ("Last time the
+   system stopped: Guru Meditation #8000000E..."), as the Amiga showed
+   the Guru after a reset; 494 Settings (Calm, the default; Classic, the
+   red frame for fans, off with reduced motion; Quiet, one line), help,
+   a demo page and a video at a milestone. Inspired by: Guru Meditation
+   (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+   4.0, Hyperion Entertainment, 2006). About 4 person-months. See
+   [AMIGA.md](AMIGA.md) A11.
+
 
 ## Reset keys and console print lock
 
@@ -2391,6 +2412,38 @@ edges and corners, and that a double click on the title bar maximize.
 - Finished 2 December 2026: the size counts the pointer's last place when the
   button goes up (a quick move and release can come in one report), the
   display's control port holds 256 reports so no press or release is lost.
+
+## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
+
+The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either
+Shift, both Alt keys, any order), said clearly in the docs and in the OS;
+the hard reset stays left Shift + right Shift + Esc; no tester task needs a
+numeric keypad (the owner's keyboard has none).
+
+- `fortress/src/reset.rs`: Shift + left Alt + right Alt is a soft reset,
+  completed by whichever of the three keys goes down last. The older
+  combinations (Ctrl+Alt+Del, Ctrl+Win+Esc, Ctrl+Win+Win) stay.
+- Bug fixed on the way: the reset keys did nothing on a PS/2 keyboard
+  (only USB and virtio called `reset::key`). The PS/2 keyboard service now
+  passes every key to the kernel (call 18, a2 = 2, `neo_rt::key_event`);
+  keyboard 0.4.
+- Said in the OS: the Help page ("Restart: Shift+Alt+Alt (Amiga) ·
+  Ctrl+Alt+Del"), Dijana's tip, Neo DOS `HELP` (with the note that the
+  top-row digits do what a keypad does) and a boot log line "Restart keys".
+- Boot test: Shift+Alt+Alt restarts on USB and on PS/2.
+- Docs: FEATURES 1b, UNIQUE-FEATURES 10, HELP (coming from the Amiga),
+  REAL-PC-TEST 4f/4g without the keypad and the new 4j, SR and EN.
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Ctrl+Alt+Del (IBM PC, 1981),
+  Shift+Shift+Esc hard reset (RISC OS style).
+
+## Guru Meditation and the Grim Reaper (2 December 2026)
+
+- A program the system stops gets a **Guru Meditation** number: the first half is what went wrong (the CPU exception on x86_64, the exception class on AArch64), the second the low half of the address. The kernel log says `Grim Reaper: Guru Meditation #0000000E.0000004D; the system carries on.` and keeps the last report (kernel call 28, `HW_LAST_STOP` = 5).
+- Neo DOS shows the **Grim Reaper box** after `... was stopped by the system`: the program, the reason, where, the number, and what to do. `GURU` shows it again with the count since start, `GURU AGAIN` runs the program again, `GURU OFF` and `GURU ON` switch between one line and the box. Calm on purpose: no red, no blinking, nothing to click away.
+- A kernel stop ends with a framed *Software Failure* box and a number with bit 31 set (a dead end, as on the Amiga): the CPU exception and address, or the source line for a panic in the kernel's own code; the real reason stays first and *Don't panic* last.
+- Tests: the boot tests check the number on both machines, the box, `GURU`, `GURU OFF` and `GURU AGAIN`.
+- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 35). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
+
 ## Step 149 (early): the ICE Look, changed on the fly
 
 The owner asked (29 and 30 November 2026) for the ICE Look as the next
@@ -2447,26 +2500,3 @@ The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: an
 - **The pointer shows a size arrow** (a diagonal double arrow) over a window's right or bottom edge and its corner, and while resizing.
 - **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
 - **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.
-
-## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
-
-The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either
-Shift, both Alt keys, any order), said clearly in the docs and in the OS;
-the hard reset stays left Shift + right Shift + Esc; no tester task needs a
-numeric keypad (the owner's keyboard has none).
-
-- `fortress/src/reset.rs`: Shift + left Alt + right Alt is a soft reset,
-  completed by whichever of the three keys goes down last. The older
-  combinations (Ctrl+Alt+Del, Ctrl+Win+Esc, Ctrl+Win+Win) stay.
-- Bug fixed on the way: the reset keys did nothing on a PS/2 keyboard
-  (only USB and virtio called `reset::key`). The PS/2 keyboard service now
-  passes every key to the kernel (call 18, a2 = 2, `neo_rt::key_event`);
-  keyboard 0.4.
-- Said in the OS: the Help page ("Restart: Shift+Alt+Alt (Amiga) ·
-  Ctrl+Alt+Del"), Dijana's tip, Neo DOS `HELP` (with the note that the
-  top-row digits do what a keypad does) and a boot log line "Restart keys".
-- Boot test: Shift+Alt+Alt restarts on USB and on PS/2.
-- Docs: FEATURES 1b, UNIQUE-FEATURES 10, HELP (coming from the Amiga),
-  REAL-PC-TEST 4f/4g without the keypad and the new 4j, SR and EN.
-- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Ctrl+Alt+Del (IBM PC, 1981),
-  Shift+Shift+Esc hard reset (RISC OS style).

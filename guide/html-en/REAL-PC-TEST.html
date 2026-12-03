@@ -448,9 +448,9 @@ every program has its version, <code>runner 0.2</code> whole (it was
 <li>Neo menu › Restart: the screen shows
 <code>Restart: chipset warm reset...</code> and the PC starts again. If
 it switches off instead, photograph the last lines first.</li>
-<li><strong>Shift + Alt + Alt</strong> (either Shift, both Alt keys)
-restarts; Ctrl+Alt+Del restarts. Write down which keyboard (USB or
-PS/2). Ctrl+Win+Esc only if your Win key is not locked.</li>
+<li>Ctrl+Alt+Del restarts; Ctrl+Win+Esc restarts; Ctrl + left Win +
+right Win restarts (Ctrl+Amiga+Amiga). Write down which keyboard (USB or
+PS/2).</li>
 <li>Neo menu › Shut down switches the PC off.</li>
 <li><code>AVAIL</code> gives one line (what is free); <code>MEM</code>
 gives the table with GB and %.</li>
@@ -497,11 +497,10 @@ Proc.</em>).</li>
 it back, in front.</li>
 <li>Neo menu › Help: click a line (for example MEM): Neo DOS comes to
 the front and runs it; Dijana sniffs about and answers.</li>
-<li>Ctrl+Alt+Del with the Del next to Home and End restarts; the digits
-above the letters type digits in Neo DOS and the Calculator. (No numeric
-keypad needed; skip the keypad if your keyboard has none.)</li>
-<li>Shift + Alt + Alt restarts (the soft reset to use; it needs no Win
-key).</li>
+<li>Ctrl+Alt+Del with the Del on the keypad restarts; the keypad types
+digits in Neo DOS (USB keyboard).</li>
+<li>Ctrl+Win+Esc: if nothing happens, try Win+Tab and Win+H; if those do
+nothing either, the keyboard locks the Windows key (gaming mode).</li>
 </ol>
 <p>Next build: a faster Restart, window resize, ICE Look and the look
 switch.</p>
@@ -539,88 +538,16 @@ line "SMP: N processors listed, N running" and then the CPU
 list.</p></li>
 <li><p><code>USB</code>: the list of USB devices (keyboard, mouse, hubs,
 the stick); compare with what is plugged in.</p></li>
-<li><p>Window size: over a window's right or bottom edge the pointer
-becomes a diagonal double arrow; drag the corner or an edge to make it
-larger or smaller; Neo DOS then shows more (or fewer) columns and rows.
-Double click the <strong>title bar</strong> (the strip with the name):
+<li><p>Window size: drag a window's lower right corner (or its right or
+bottom edge) to make it larger or smaller; double click its title bar:
 it fills the desk; double click again: it comes back.</p></li>
 <li><p>ICE Look (step 149): in Neo DOS type
 <code>SETENV look ice</code>: the whole desk turns into QL colours
 (black desk, green title bars and Bar, red borders) while everything
-keeps running; <strong>Win+L</strong> or the Neo menu item
-<strong>Izgled · Look</strong> switches back and forth;
+keeps running; <strong>Win+L</strong> switches back and forth;
 <code>SETENV SAVE look ice</code> keeps it for the next start (until
 restart on a PC without a Neo disk).</p></li>
-<li><p>Roots look (steps 382, 385): <code>SETENV look roots</code>: sand
-windows, gold Bar, thin red, gold and green stripes; Win+L goes through
-Neo Silver, ICE and Roots; try <code>ONELOVE</code>, <code>ROOTS</code>,
-<code>DUB</code>, <code>SKANK</code>, <code>IRIE</code>.</p></li>
 </ol>
-<h2 id="4j-reset-keys-and-no-keypad-2-december-2026">4j. Reset keys and
-no keypad (2 December 2026)</h2>
-<p>The soft reset is now <strong>Shift + Alt + Alt</strong> everywhere;
-the hard reset stays <strong>left Shift + right Shift + Esc</strong>. No
-test needs a numeric keypad.</p>
-<table>
-<thead>
-<tr class="header">
-<th>#</th>
-<th>Try</th>
-<th>Expect</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>Hold left Shift, press left Alt and right Alt (AltGr)</td>
-<td>the PC restarts (soft reset)</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>The same with the right Shift, and once with both Alt keys first,
-Shift last</td>
-<td>it restarts each time</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>Left Shift + right Shift + Esc</td>
-<td>the PC restarts through the chipset (hard reset)</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>Ctrl+Alt+Del (the Del next to Home and End)</td>
-<td>it restarts</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>Neo menu › Help</td>
-<td>the line "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del"</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td><code>HELP</code> in Neo DOS, <code>BOOTLOG restart</code></td>
-<td>the "Restart: Shift+Alt+Alt ..." part; the line "Restart keys:
-..."</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td>Digits above the letters in Neo DOS (<code>CALC 12*3</code>) and on
-the Calculator tile</td>
-<td>digits type and count as on a keypad</td>
-</tr>
-<tr class="even">
-<td>8</td>
-<td>If you have a PS/2 keyboard: 1 and 3 again</td>
-<td>they work there too (new in this build)</td>
-</tr>
-</tbody>
-</table>
-<p>The same as a list: 1) left Shift + left Alt + right Alt restarts; 2)
-also with the right Shift, and with Shift pressed last; 3) left Shift +
-right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the
-Help page names Shift+Alt+Alt; 6) Neo DOS <code>HELP</code> and
-<code>BOOTLOG restart</code> name the reset keys; 7) the top-row digits
-do everything a keypad does; 8) on PS/2, 1 and 3 work too.</p>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

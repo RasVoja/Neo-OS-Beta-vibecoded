@@ -446,9 +446,9 @@ program ima verziju, <code>runner 0.2</code> ceo (bilo je
 <li>Neo meni › Restart: ekran pokaže
 <code>Restart: chipset warm reset...</code> i računar se ponovo pokrene.
 Ako se umesto toga ugasi, prvo slikaj poslednje redove.</li>
-<li><strong>Shift + Alt + Alt</strong> (bilo koji Shift, oba Alt
-tastera) restartuje; Ctrl+Alt+Del restartuje. Zapiši koja tastatura (USB
-ili PS/2). Ctrl+Win+Esc samo ako Win taster nije zaključan.</li>
+<li>Ctrl+Alt+Del restartuje; Ctrl+Win+Esc restartuje; Ctrl + levi Win +
+desni Win restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili
+PS/2).</li>
 <li>Neo meni › Laku noć gasi računar.</li>
 <li><code>AVAIL</code> daje jedan red (šta je slobodno);
 <code>MEM</code> tabelu sa GB i %.</li>
@@ -493,11 +493,10 @@ free.“, a tabela sledi pod „Details“.</li>
 napred.</li>
 <li>Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi
 napred i izvrši ga; Dijana njuška i odgovori.</li>
-<li>Ctrl+Alt+Del sa Del pored Home i End restartuje; cifre iznad slova
-kucaju cifre u Neo DOS-u i Kalkulatoru. (Numerička tastatura nije
-potrebna; preskoči je ako je nemaš.)</li>
-<li>Shift + Alt + Alt restartuje (meki reset koji se koristi; ne treba
-mu Win taster).</li>
+<li>Ctrl+Alt+Del sa Del na numeričkoj tastaturi restartuje; numerička
+tastatura kuca cifre u Neo DOS-u (USB tastatura).</li>
+<li>Ctrl+Win+Esc: ako se ništa ne desi, probaj Win+Tab i Win+H; ako ni
+oni ne rade, tastatura zaključava Windows taster (gaming režim).</li>
 </ol>
 <p>Sledeći build: brži restart, menjanje veličine prozora, ICE Look i
 prekidač izgleda.</p>
@@ -535,87 +534,16 @@ manje. Takođe <code>SMP</code> (novo, ili <code>BOOTLOG smp</code>): red
 sa starta "SMP: N processors listed, N running" pa CPU spisak.</p></li>
 <li><p><code>USB</code>: spisak USB uređaja (tastatura, miš, hubovi,
 stick); uporedi sa onim što je uključeno.</p></li>
-<li><p>Veličina prozora: iznad desne ili donje ivice prozora pokazivač
-postaje kosa dvostruka strelica; povuci ugao ili ivicu da prozor bude
-veći ili manji; Neo DOS tada pokazuje više (ili manje) kolona i redova.
-Dupli klik na <strong>naslovnu traku</strong> (traka sa imenom): prozor
-popuni radnu površinu; još jedan dupli klik: vraća se.</p></li>
+<li><p>Veličina prozora: povuci donji desni ugao prozora (ili desnu ili
+donju ivicu) da bude veći ili manji; dupli klik na naslovnu traku:
+prozor popuni radnu površinu; još jedan dupli klik: vraća se.</p></li>
 <li><p>ICE Look (korak 149): u Neo DOS-u otkucaj
 <code>SETENV look ice</code>: cela radna površina dobija QL boje (crna
 površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi
-dalje; <strong>Win+L</strong> ili stavka <strong>Izgled · Look</strong>
-u Neo meniju prebacuje tamo-amo; <code>SETENV SAVE look ice</code> ga
-čuva za sledeći start (do restarta na računaru bez Neo diska).</p></li>
-<li><p>Roots izgled (koraci 382, 385): <code>SETENV look roots</code>:
-prozori boje peska, zlatna Traka, tanke crvene, zlatne i zelene pruge;
-Win+L ide kroz Neo Silver, ICE i Roots; probaj <code>ONELOVE</code>,
-<code>ROOTS</code>, <code>DUB</code>, <code>SKANK</code>,
-<code>IRIE</code>.</p></li>
+dalje; <strong>Win+L</strong> prebacuje tamo-amo;
+<code>SETENV SAVE look ice</code> ga čuva za sledeći start (do restarta
+na računaru bez Neo diska).</p></li>
 </ol>
-<h2
-id="4j-tasteri-za-reset-i-bez-numeričke-tastature-2-decembar-2026">4j.
-Tasteri za reset i bez numeričke tastature (2. decembar 2026)</h2>
-<p>Meki reset je sada svuda <strong>Shift + Alt + Alt</strong>; tvrdi
-reset ostaje <strong>levi Shift + desni Shift + Esc</strong>. Nijedan
-test ne traži numeričku tastaturu.</p>
-<table>
-<thead>
-<tr class="header">
-<th>#</th>
-<th>Probaj</th>
-<th>Očekuj</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td>Drži levi Shift, pritisni levi Alt i desni Alt (AltGr)</td>
-<td>računar se restartuje (meki reset)</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>Isto sa desnim Shiftom, i jednom prvo oba Alt, Shift poslednji</td>
-<td>restartuje se svaki put</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>Levi Shift + desni Shift + Esc</td>
-<td>računar se restartuje preko čipseta (tvrdi reset)</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td>Ctrl+Alt+Del (Del pored Home i End)</td>
-<td>restartuje se</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>Neo meni › Pomoć</td>
-<td>red "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del"</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td><code>HELP</code> u Neo DOS-u, <code>BOOTLOG restart</code></td>
-<td>deo "Restart: Shift+Alt+Alt ..."; red "Restart keys: ..."</td>
-</tr>
-<tr class="odd">
-<td>7</td>
-<td>Cifre iznad slova u Neo DOS-u (<code>CALC 12*3</code>) i na pločici
-Kalkulator</td>
-<td>cifre kucaju i računaju kao sa numeričke</td>
-</tr>
-<tr class="even">
-<td>8</td>
-<td>Ako imaš PS/2 tastaturu: ponovo 1 i 3</td>
-<td>rade i tamo (novo u ovom buildu)</td>
-</tr>
-</tbody>
-</table>
-<p>Isto kao lista: 1) levi Shift + levi Alt + desni Alt restartuje; 2) i
-sa desnim Shiftom, i kad je Shift pritisnut poslednji; 3) levi Shift +
-desni Shift + Esc je tvrdi reset; 4) Ctrl+Alt+Del restartuje; 5) strana
-Pomoć navodi Shift+Alt+Alt; 6) Neo DOS <code>HELP</code> i
-<code>BOOTLOG restart</code> navode tastere za reset; 7) cifre u gornjem
-redu rade sve što i numerička; 8) na PS/2 rade i 1 i 3.</p>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>
