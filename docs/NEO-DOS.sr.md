@@ -30,6 +30,8 @@ Od koraka 142 (3. decembar 2026): **`TOUR`** otvara Dijanin obilazak „Prvi kor
 Od koraka 146 (3. decembar 2026): **`SOUND`** (ili `AUDIO`) pokazuje zvučnu karticu (HD Audio kontroler), njene kodeke i put do izlaza koji je jezgro našlo (line out, zvučnik ili slušalice); `SOUND TEST` pušta Neo zvonce, A pa E. *Inspirisano: AHI (Amiga, 1996), aplay -l (ALSA, 1998).*
 
 Od RAD: nivoa 3 (3. decembar 2026): **`RAD:` preživljava `RESTART`** i svaki drugi restart koji Neo sam pokrene (ne gašenje). Na PC-ju bez Neo diska `SETENV SAVE` čuva podešavanje i u `RAD:envarc/`, pa se ono vraća posle restarta (`ENVARC: 1 setting came back from RAD: (kept over the restart)`); `RAD:s/startup-sequence`, ako postoji, pokreće se na startu posle onog sa DH0:. Vidi [RAD.sr.md](RAD.sr.md). *Inspirisano: RAD:, RAM disk koji se oporavlja (Amiga, AmigaOS 1.3, 1988).*
+
+Od koraka 373 (3. decembar 2026): **Neo DOS govori jezikom radnog stola.** Uz `SETENV lang sr` (ili klik na sat u Traci) `HELP` i svakodnevni odgovori su na srpskom: `nema.txt: nema takvog fajla`, `Upisano 6 bajtova u ram:a.txt`, `Doviđenja.`; uz `cyr` isto na ćirilici (`нема таквог фајла`), napravljeno od latinice reč po reč, dok naredbe, volumeni, fajlovi i tasteri ostaju kakvi jesu (`DIR`, `DH0:`, `Home`). `en` i `both` ostaju na engleskom (red u terminalu ima mesta za jedan jezik). Još nije na srpskom: ređe poruke i reči samih programa. *Inspirisano: Locale i njegovi katalozi (AmigaOS 2.1, 1992), `LANG` u Unix ljuskama (POSIX, 1988).*
 ## Plan: iz AmigaDOS-a
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.

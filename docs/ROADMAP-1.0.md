@@ -67,8 +67,8 @@ The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs
 | --- | --- | --- | --- | --- |
 | 222 to 228 | Neo Kit gadgets, one theme file, Neo icons, thumbnails, one notification server, iconify | MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000s) | 11 pm | planned |
 | 366 to 369 | Help for the whole system (Do it, Learn it, Watch it, Open it), the first-start tutorial, *If you are coming from…* | AmigaGuide (1992), Mac OS Balloon Help (1991) | 10 pm | planned |
-| 372 to 374 | Language next to the clock, English or Serbian Latin at first start, bilingual Neo DOS | Amiga Locale (1992) | 5 pm | 374 done (Cyrillic layout, UTF-8 in Neo DOS); 372 done (the desk in SR · EN, EN, SR or СР, a click on the time); 373 planned |
-| 590 to 597 | **The Cyrillic look *Ја волим Србију*** (the owner, 3 December 2026: right after Cyrillic, PR #162) | Serbian Cyrillic school primers and signs (to be checked in PR #162) | see PR #162 | queued, after 372 to 373 |
+| 372 to 374 | Language next to the clock, English or Serbian Latin at first start, bilingual Neo DOS | Amiga Locale (1992) | 5 pm | 374 done (Cyrillic layout, UTF-8 in Neo DOS); 372 done (the desk in SR · EN, EN, SR or СР, a click on the time); 373 done (Neo DOS in Serbian, Latin or Cyrillic) |
+| 590 to 597 | **The Cyrillic look *Ја волим Србију*** (the owner, 3 December 2026: right after Cyrillic, PR #162) | Serbian Cyrillic school primers and signs (to be checked in PR #162) | see PR #162 | queued, next (372 to 374 done) |
 | 150 to 159 | Accessibility: high contrast, keyboard only, Orca over AT-SPI2, 100 to 300 percent scale, reduced motion | WCAG 2.0 (2008), GNOME AT-SPI (2000s) | 8 pm (this page's estimate) | planned |
 | 206 to 209 | Tasks, Caretaker and the temperature by the clock | AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar (1987) | 4 pm | planned |
 | 229 to 232 | The Installer with a plan in words and undo, driver and firmware offers | Haiku Installer (2000s), fwupd (2015) | 10 pm | planned |
