@@ -221,7 +221,8 @@ Novo u ovom buildu: `GRAB`, `RECORD` i `TEMP:` koji se sam čisti ([SCREEN-RECOR
 | 6 | `TEMP` | fajlovi, koliko KiB zauzimaju i `RAM: has ... MiB free` |
 | 7 | `TEMP CLEAN`, pa `TEMP` | `TEMP: is empty now (N files deleted)`, pa 0 fajlova |
 | 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` je prazan posle restarta |
-| 9 | `TYPE T:nista` | `T:` je isto mesto kao `TEMP:` (obično „no such file") |
+| 9 | `TYPE T:nista`, pa `T:` sam, pa `ASSIGN` | `T:` je isto mesto kao `TEMP:`; sam pokazuje `RAM:t/`; ASSIGN pokazuje `TEMP:` i `T:` |
+| 9b | `TEMPHOURS`, `TEMPHOURS 2`, pa `RESTART` | sati; `Saved TEMPHOURS=2`; PC se ponovo pokreće |
 | 10 | Klikni malo dugme sa tri boje levo od `US` na Traci, tri puta | ICE, pa Roots, pa opet Neo Srebro; Dijana kaže svako ime |
 | 11 | Neo meni › Izgled, tri puta | ista tri izgleda; stavka kaže ime sledećeg |
 

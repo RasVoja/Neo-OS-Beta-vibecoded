@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CPU profili: FPU i MMU</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="cpu-profili-fpu-i-mmu">CPU profili: FPU i MMU</h1>
+<p><a href="../html-en/CPU-PROFILES.html">English</a> · <strong>Srpski</strong> ·
+Plan i prvi korak, 3. decembar 2026. (MID prioritet)</p>
+<p>Neo Boing Platinum OS Lite radi na običnim x86_64 PC računarima.
+Treba da koristi ono što noviji procesor ume (AVX2 vektorsku jedinicu
+Zen 2, PCID Intel 10. generacije), a da i dalje radi na minimumu, Athlon
+64 X2 ili Core 2. Ova stranica to deli na tri <strong>profila</strong>.
+Za svaku mogućnost piše da li je Lite koristi, kako se prepoznaje preko
+CPUID i šta se dešava kad je procesor nema. <strong>Mogućnost koje nema
+nikad ne obara sistem: Lite se vraća na stariji način.</strong></p>
+<h2 id="šta-je-urađeno-korak-495">Šta je urađeno (korak 495)</h2>
+<p>Pri svakom startu Fortress čita CPUID i upisuje tri reda u boot
+log:</p>
+<pre><code>CPU profile: Base AMD64 (x86-64-v1) on AuthenticAMD.
+CPU FPU: x87 yes, MMX yes, SSE2 yes, SSE3 yes, SSSE3 no, ... AVX2 no, FMA3 no, F16C no, ...
+CPU MMU: NX yes, global pages yes, PAT yes, 1 GB pages no, PCID no, ... ; 48-bit virtual, 40-bit physical addresses.</code></pre>
+<p><code>PROFILE</code> u Neo DOS-u (ili <code>CPUID</code>,
+<code>FEATURES</code>) pokazuje te redove, dodatke (SSE4a, CMPXCHG16B,
+LZCNT, MOVBE, XSAVE, 3DNow!, CLFLUSHOPT, FSGSBASE, RDRAND),
+virtuelizaciju (AMD-V, VT-x, SME, SEV i da li Neo radi u virtuelnoj
+mašini), i za svaki sledeći korak <em>ready</em> (spremno) ili <em>not
+here</em> (nema) sa rezervom. Ovaj korak samo čita i javlja; ništa se ne
+uključuje, pa nijedan procesor ovde ne može da padne. Kernel poziv 28 sa
+<code>which = 6</code> (<code>HW_PROFILE</code>) daje tekst. Tekst je za
+sada na engleskom; srpski stiže sa koracima za pun srpski jezik.</p>
+<p>Danas Fortress računa decimalne brojeve softverski (Rust cilj
+<code>x86_64-unknown-none</code>); FPU i vektorski registri još nisu
+uključeni. To je prvo što menja korak 496.</p>
+<h2 id="tri-profila">Tri profila</h2>
+<p>Profili prate x86-64 nivoe mikroarhitekture oko kojih su se 2020.
+dogovorili GCC, LLVM i glibc. Svaki profil traži sve iz onog ispod.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Profil</th>
+<th>Nivo</th>
+<th>Primeri procesora</th>
+<th>FPU i vektorska jedinica</th>
+<th>MMU i zaštita (kad postoje)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Bazni AMD64</strong> (minimum)</td>
+<td>x86-64-v1</td>
+<td>Athlon 64 X2, Core 2, svaki 64-bitni PC</td>
+<td>x87, MMX, SSE, SSE2</td>
+<td>NX, globalne stranice, PAT, stranice od 2 MB</td>
+</tr>
+<tr class="even">
+<td><strong>Srednji</strong></td>
+<td>x86-64-v2</td>
+<td>Phenom II, Bulldozer, Nehalem do Ivy Bridge</td>
+<td>+ SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CMPXCHG16B</td>
+<td>+ stranice od 1 GB (AMD od 2007), PCID (Intel od Westmere)</td>
+</tr>
+<tr class="odd">
+<td><strong>Zen 2 / Intel 10. gen.</strong> (optimalni)</td>
+<td>x86-64-v3</td>
+<td>Ryzen 3000, Threadripper 3000 / PRO 3000WX, Core i3/i5/i7/i9 10.
+gen.</td>
+<td>+ AVX, AVX2, FMA3, F16C, BMI1, BMI2, LZCNT, MOVBE, XSAVE</td>
+<td>+ SMEP, SMAP (UMIP na Zen 2 i Ice Lake); PCID i INVPCID samo na
+Intelu</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao običan tekst:</p>
+<ul>
+<li>Bazni AMD64 je minimum: x87, MMX, SSE i SSE2 za brojeve; NX,
+globalne stranice, PAT i stranice od 2 MB za memoriju. Sve u Lite-u mora
+da radi samo sa ovim.</li>
+<li>Srednji dodaje SSE3 do SSE4.2, POPCNT i CMPXCHG16B; često stranice
+od 1 GB, a na Intelu PCID.</li>
+<li>Zen 2 / Intel 10. gen. dodaje AVX, AVX2, FMA3, F16C, BMI i MOVBE, i
+SMEP i SMAP. PCID postoji samo na Intelu: Zen 2 ga nema.</li>
+<li>AVX-512 (Ice Lake, mobilna 10. generacija, i Zen 4) se beleži kao
+dodatak, nikad nije potreban.</li>
+</ul>
+<h2 id="svaka-mogućnost-cpuid-upotreba-u-lite-u-rezerva">Svaka
+mogućnost: CPUID, upotreba u Lite-u, rezerva</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Mogućnost</th>
+<th>CPUID bit</th>
+<th>Bazni</th>
+<th>Zen 2</th>
+<th>Intel 10.</th>
+<th>Upotreba u Lite-u</th>
+<th>Rezerva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SSE2 + FXSAVE</td>
+<td>1:EDX 26, 24</td>
+<td>da</td>
+<td>da</td>
+<td>da</td>
+<td>korak 496: hardverski decimalni račun za svaki program</td>
+<td>nije potrebna (ima je svaki AMD64)</td>
+</tr>
+<tr class="even">
+<td>NX (zabrana izvršavanja)</td>
+<td>8000_0001:EDX 20</td>
+<td>skoro svi</td>
+<td>da</td>
+<td>da</td>
+<td>korak 497: podaci i stekovi programa ne mogu da se izvrše kao
+kod</td>
+<td>stranice ostaju izvršne, kao danas</td>
+</tr>
+<tr class="odd">
+<td>Globalne stranice (PGE)</td>
+<td>1:EDX 13</td>
+<td>da</td>
+<td>da</td>
+<td>da</td>
+<td>korak 498: kernel stranice ostaju u TLB-u pri promeni procesa</td>
+<td>TLB se prazni i za kernel</td>
+</tr>
+<tr class="even">
+<td>PCID</td>
+<td>1:ECX 17</td>
+<td>ne</td>
+<td><strong>ne</strong></td>
+<td>da</td>
+<td>korak 499: svaki proces čuva svoje TLB unose</td>
+<td>ceo TLB se prazni pri promeni</td>
+</tr>
+<tr class="odd">
+<td>INVPCID</td>
+<td>7:EBX 10</td>
+<td>ne</td>
+<td><strong>ne</strong></td>
+<td>da</td>
+<td>korak 499: brisanje TLB unosa jednog procesa</td>
+<td>ponovno učitavanje CR3</td>
+</tr>
+<tr class="even">
+<td>SMEP, SMAP</td>
+<td>7:EBX 7, 20</td>
+<td>ne</td>
+<td>da</td>
+<td>da</td>
+<td>korak 500: kernel nikad slučajno ne izvršava niti dira memoriju
+programa</td>
+<td>samo bitovi stranica čuvaju kernel</td>
+</tr>
+<tr class="odd">
+<td>UMIP</td>
+<td>7:ECX 2</td>
+<td>ne</td>
+<td>da</td>
+<td>Ice Lake da, Comet Lake ne</td>
+<td>korak 500: programi ne mogu da pročitaju adrese GDT/IDT</td>
+<td>nema (samo malo očvršćavanje)</td>
+</tr>
+<tr class="even">
+<td>Stranice od 1 GB</td>
+<td>8000_0001:EDX 26</td>
+<td>ne (Athlon 64)</td>
+<td>da</td>
+<td>da</td>
+<td>korak 501: kernel mapa cele memorije u komadima od 1 GB</td>
+<td>stranice od 2 MB, kao danas</td>
+</tr>
+<tr class="odd">
+<td>XSAVE + AVX/AVX2</td>
+<td>1:ECX 26, 28; 7:EBX 5</td>
+<td>ne</td>
+<td>da</td>
+<td>da</td>
+<td>korak 502: čuvanje 256-bitnih registara po niti; vektorska
+biblioteka bira AVX2</td>
+<td>SSE2 putanje</td>
+</tr>
+<tr class="even">
+<td>FMA3</td>
+<td>1:ECX 12</td>
+<td>ne</td>
+<td>da</td>
+<td>da</td>
+<td>korak 502: jedno zaokruživanje za množenje-sabiranje u grafici i
+zvuku</td>
+<td>množenje pa sabiranje</td>
+</tr>
+<tr class="odd">
+<td>F16C</td>
+<td>1:ECX 29</td>
+<td>ne</td>
+<td>da</td>
+<td>da</td>
+<td>korak 502: slike i AI modeli u polovičnoj preciznosti</td>
+<td>softverska konverzija</td>
+</tr>
+<tr class="even">
+<td>AVX gather</td>
+<td>(AVX2)</td>
+<td>ne</td>
+<td>spor</td>
+<td>usporen Downfall ispravkom</td>
+<td>ne koristi se: obična čitanja su jednako brza</td>
+<td>obična čitanja</td>
+</tr>
+<tr class="odd">
+<td>3DNow!</td>
+<td>8000_0001:EDX 31</td>
+<td>samo Athlon 64</td>
+<td><strong>ne</strong></td>
+<td>ne</td>
+<td>nikad se ne koristi</td>
+<td>nije potrebna</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao običan tekst:</p>
+<ul>
+<li>Korak 496 uključuje SSE2 za sve (ima ga svaki AMD64), pa hardverski
+račun zamenjuje softverski.</li>
+<li>Korak 497 uključuje NX kad CPUID kaže da postoji; bez njega stranice
+ostaju izvršne, kao danas.</li>
+<li>Korak 498 drži kernel stranice u TLB-u preko globalnih
+stranica.</li>
+<li>Korak 499 koristi PCID i INVPCID na Intel 10. gen.; Zen 2 i stariji
+zadržavaju pražnjenje celog TLB-a.</li>
+<li>Korak 500 uključuje SMEP, SMAP i UMIP gde postoje.</li>
+<li>Korak 501 mapira memoriju stranicama od 1 GB gde postoje, inače 2
+MB, kao danas.</li>
+<li>Korak 502 čuva AVX registre preko XSAVE i pušta vektorsku biblioteku
+da bira AVX2 i FMA3; stariji procesori dobijaju SSE2 putanje.</li>
+<li>Gather i 3DNow! se ne koriste.</li>
+</ul>
+<h2 id="sledeći-koraci-496-do-503">Sledeći koraci (496 do 503)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Traži</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>495</td>
+<td>CPUID profili u boot logu, <code>PROFILE</code> u Neo DOS-u</td>
+<td>ništa</td>
+<td>urađeno</td>
+</tr>
+<tr class="even">
+<td>496</td>
+<td>SSE2 uključen: CR4.OSFXSR i OSXMMEXCPT, FXSAVE/FXRSTOR po niti
+(lenjo, samo niti koje su ga koristile), programi prevedeni sa SSE2</td>
+<td>raspoređivač</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="odd">
+<td>497</td>
+<td>NX uključen (EFER.NXE, i na svim ostalim procesorima): podaci,
+stekovi, hipovi i stranice uređaja programa dobijaju bit zabrane
+izvršavanja</td>
+<td>CPUID 8000_0001</td>
+<td>0,2 č-m</td>
+</tr>
+<tr class="even">
+<td>498</td>
+<td>Globalne kernel stranice (CR4.PGE, G bit na kernel unosima)</td>
+<td>CPUID 1</td>
+<td>0,1 č-m</td>
+</tr>
+<tr class="odd">
+<td>499</td>
+<td>PCID (CR4.PCIDE, ID po adresnom prostoru, promena CR3 bez
+pražnjenja), INVPCID gde postoji</td>
+<td>Intel; na AMD-u Zen 3 ili noviji</td>
+<td>0,4 č-m</td>
+</tr>
+<tr class="even">
+<td>500</td>
+<td>SMEP, SMAP (STAC/CLAC oko svakog kopiranja iz programa ili u
+program) i UMIP</td>
+<td>CPUID 7</td>
+<td>0,4 č-m</td>
+</tr>
+<tr class="odd">
+<td>501</td>
+<td>Stranice od 1 GB za kernel mapu memorije</td>
+<td>CPUID 8000_0001</td>
+<td>0,1 č-m</td>
+</tr>
+<tr class="even">
+<td>502</td>
+<td>XSAVE/XRSTOR sa XCR0 za AVX stanje; <code>neo-vec</code>, mala
+vektorska biblioteka za crtanje, mešanje zvuka i skaliranje, sa SSE2 i
+AVX2+FMA3 verzijom izabranom na startu</td>
+<td>496</td>
+<td>0,8 č-m</td>
+</tr>
+<tr class="odd">
+<td>503</td>
+<td>Profil u About i u Podešavanja › Ovaj računar, i u prepoznavanju
+nivoa iz <a href="REQUIREMENTS.sr.html">REQUIREMENTS</a> (koraci 400 do
+411); <code>SETENV SAVE cpu-profile base</code> nameće niži profil za
+testove</td>
+<td>495</td>
+<td>0,2 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Oko 2,5 č-m za korake 496 do 503. Svaki korak ima CI test u QEMU-u
+dvaput: sa podrazumevanim procesorom (Bazni) i sa <code>-cpu max</code>
+(sve mogućnosti), pa se testiraju i mogućnost i njena rezerva.</p>
+<h2 id="šta-možemo-da-očekujemo-brzina-i-korist">Šta možemo da
+očekujemo: brzina i korist</h2>
+<p>Ovo su procene iz poznatih merenja na drugim sistemima, ne naša
+merenja. <code>BENCH</code> će ih izmeriti kad se koraci uključe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Optimizacija</th>
+<th>Gde pomaže</th>
+<th>Očekivano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SSE2 umesto softverskog FP (svaki PC)</td>
+<td>grafika, zvuk, Kalkulator, skaliranje slika</td>
+<td>5 do 20 puta na samom računu, 2 do 4 puta na celim funkcijama</td>
+</tr>
+<tr class="even">
+<td>AVX2 + FMA3 (Zen 2 / Intel 10.)</td>
+<td>iste funkcije, preko SSE2</td>
+<td>još 1,3 do 2 puta</td>
+</tr>
+<tr class="odd">
+<td>Globalne stranice</td>
+<td>promena procesa, poruke između servisa</td>
+<td>5 do 15% na porukama</td>
+</tr>
+<tr class="even">
+<td>PCID (samo Intel)</td>
+<td>isto</td>
+<td>još 10 do 30% na porukama, par % ukupno</td>
+</tr>
+<tr class="odd">
+<td>Stranice od 1 GB</td>
+<td>kernel mapa memorije</td>
+<td>1 do 3%</td>
+</tr>
+<tr class="even">
+<td>NX, SMEP, SMAP, UMIP</td>
+<td>zaštita od napada i grešaka</td>
+<td>bez ubrzanja; SMAP košta 0 do 2%</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao običan tekst:</p>
+<ul>
+<li>Najveći dobitak je hardverski račun (SSE2), koji ima svaki AMD64 PC,
+i minimum.</li>
+<li>AVX2 i FMA3 daju još 1,3 do 2 puta samo na Zen 2 i Intel 10. gen.,
+uz SSE2 kao rezervu.</li>
+<li>MMU koraci ubrzavaju poruke i promene procesa u mikrokernelu za 5 do
+15%; PCID pomaže samo na Intelu.</li>
+<li>NX, SMEP i SMAP su bezbednost, ne brzina.</li>
+<li>Na celoj radnoj površini u svakodnevnom radu očekujte oko 5 do 15%;
+grafika i zvuk dobijaju mnogo više.</li>
+</ul>
+<h2 id="šta-je-provereno">Šta je provereno</h2>
+<p>Vlasnik je poslao četiri screenshot-a odgovora drugog AI-ja kao
+primere. Oni nisu izvor istine; svaka tvrdnja je proverena pre
+upotrebe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tvrdnja</th>
+<th>Ocena</th>
+<th>Izvor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zen 2 ima pravi 256-bitni FP i dve FMA jedinice</td>
+<td>potvrđeno</td>
+<td>AMD Zen 2 (Hot Chips 2019), Chips and Cheese</td>
+</tr>
+<tr class="even">
+<td>Zen 2 ima AVX2, FMA3, F16C, SMEP, SMAP, stranice od 1 GB</td>
+<td>potvrđeno</td>
+<td>CPUID zapis Ryzen 5 3600X (test podaci raw-cpuid)</td>
+</tr>
+<tr class="odd">
+<td>Zen 2 ima PCID</td>
+<td><strong>netačno</strong>: Zen 2 nema PCID ni INVPCID; AMD ih je
+dodao u Zen 3</td>
+<td>isti CPUID zapis</td>
+</tr>
+<tr class="even">
+<td>Zen 2 je ubrzao AVX2 gather</td>
+<td><strong>sumnjivo</strong>: gather je na Zen 2 i dalje mikrokodiran i
+spor</td>
+<td>uops.info, tabele Agnera Foga</td>
+</tr>
+<tr class="odd">
+<td>Gather na Intel 10. gen.</td>
+<td>usporen Downfall (GDS) mikrokod ispravkom, Intel 6. do 11. gen.</td>
+<td>Downfall, CVE-2022-40982</td>
+</tr>
+<tr class="even">
+<td>x87, 3DNow! i MMX dele registre; FEMMS; AMD je napustio 3DNow!</td>
+<td>potvrđeno (Zen nema 3DNow!)</td>
+<td>AMD priručnici, Wikipedia</td>
+</tr>
+<tr class="odd">
+<td>Athlon 64 X2 ima SSE3; bazni AMD64 traži samo SSE2</td>
+<td>potvrđeno</td>
+<td>AMD64 Architecture Programmer's Manual</td>
+</tr>
+<tr class="even">
+<td>Windows x64 prenosi decimalne brojeve u XMM; MSVC
+<code>long double</code> je 64-bitni</td>
+<td>potvrđeno, ali o Windows-u, ne o Lite-u</td>
+<td>Microsoft x64 calling convention</td>
+</tr>
+<tr class="odd">
+<td>MSVC pravi FMA samo uz dodatne opcije</td>
+<td>delimično: samo o Windows-u; u Rust-u se množenje-sabiranje piše kao
+<code>mul_add</code></td>
+<td>Rust i MSVC dokumentacija</td>
+</tr>
+<tr class="even">
+<td>NX bit u EFER; promena CR3, PGE, INVLPG</td>
+<td>potvrđeno</td>
+<td>AMD64 priručnik tom 2, Intel SDM tom 3</td>
+</tr>
+<tr class="odd">
+<td>TLB shootdown sa "LOCK + INVLPG"</td>
+<td><strong>netačno</strong>: IPI i INVLPG na svakom procesoru; LOCK tu
+nema ulogu</td>
+<td>Intel SDM tom 3</td>
+</tr>
+<tr class="even">
+<td>CLFLUSH je potreban za DMA bafere</td>
+<td><strong>netačno na PC-u</strong>: DMA je koherentan sa kešom za
+običnu memoriju; ograde su važne za write-combining memoriju</td>
+<td>Intel SDM, PCIe</td>
+</tr>
+<tr class="odd">
+<td>Hardverske Spectre ispravke uklanjaju usporenje</td>
+<td><strong>preterano</strong></td>
+<td>napomene proizvođača</td>
+</tr>
+<tr class="even">
+<td>Zen 2 L2 TLB ima 2048 unosa</td>
+<td>potvrđeno</td>
+<td>AMD Zen 2 vodič za optimizaciju</td>
+</tr>
+<tr class="odd">
+<td>SME/SEV na Zen 2</td>
+<td>SME (Memory Guard) se navodi za Ryzen PRO i Threadripper PRO; SEV
+samo na EPYC; na vlasnikovom PC-u još nije provereno
+(<code>PROFILE</code> će pokazati)</td>
+<td>AMD stranice proizvoda</td>
+</tr>
+<tr class="even">
+<td>QNX Hypervisor koristi AMD-V</td>
+<td><strong>nije potvrđeno</strong>: QNX dokumentacija kaže samo "x86-64
+on x86 hardware"</td>
+<td>QNX Hypervisor 8.0 dokumentacija</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao običan tekst: potvrđeni su Zen 2 vektorska jedinica, AVX2,
+FMA3, F16C, SMEP, SMAP, stranice od 1 GB, napomene o x87/MMX/3DNow!,
+SSE3 na Athlon 64 X2 i napomene o NX, CR3, PGE i INVLPG. Netačno je "Zen
+2 ima PCID". Sumnjivo ili netačno: brz gather na Zen 2, "LOCK + INVLPG",
+CLFLUSH za DMA i "bez Spectre usporenja". Nije potvrđeno: AMD-V u QNX
+Hypervisoru. Napomene o Windows kompajlerima su tačne, ali nisu važne za
+Lite. Zadržano je samo ono što običan PC može da koristi; QNX kontekst
+je izostavljen.</p>
+<h2 id="srpski-ugao">Srpski ugao</h2>
+<p><code>PROFILE</code> i boot redovi dobijaju srpski tekst sa koracima
+za pun srpski jezik. Galaksija (1983) je decimalne brojeve računala
+softverski, u svom ROM BASIC-u, baš kao Fortress danas; korak 496 je
+korak od Galaksijinog računa do FPU-a.</p>
+<h2 id="inspirisano">Inspirisano</h2>
+<ul>
+<li>x86-64 nivoi mikroarhitekture v1 do v4 (GCC, LLVM i glibc,
+2020).</li>
+<li><code>/proc/cpuinfo</code> i <code>lscpu</code> (Linux, 1990-te i
+2005); CPU-Z (Windows, 2001).</li>
+<li>CPU i FPU redovi u SysInfo (Amiga, 1990-te): Amiga je posebno
+pokazivala FPU 68881/68882 i MMU 68030/68040, kao i ova stranica.</li>
+<li>Više verzija funkcije (GCC 4.8, 2013) za izbor SSE2 ili AVX2 na
+startu.</li>
+<li>Upotreba PCID za Meltdown ispravke (Linux KPTI, 2018).</li>
+</ul>
+<h2 id="konceptni-hardver-odvojeno">Konceptni hardver (odvojeno)</h2>
+<blockquote>
+<p>Konceptni računari Neo 500/2000/4000 su ARM sa FPGA (konceptni
+hardver, nije potreban); njihov FPU i MMU su opisani u <a
+href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>. ARM profili
+(Pi 5 i drugi) dolaze kasnije i ostaju netestirani dok se ne javi ARM
+tester.</p>
+</blockquote>
+</body>
+</html>

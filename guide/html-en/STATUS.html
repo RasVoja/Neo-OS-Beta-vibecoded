@@ -372,6 +372,31 @@ href="AMIGA.html">AMIGA.md</a> A11</td>
 person-months</td>
 </tr>
 <tr class="odd">
+<td><strong>Faster boot and the boot screen</strong> (added 3 December
+2026, MID priority)</td>
+<td>GRUB waits 1 s instead of 3; the serial line no longer holds the
+boot up (the log in memory is its queue); the boot screen is drawn
+write-combining instead of uncached; on processors of the last twenty
+years the other cores start without the 10 ms INIT pause; a boot clock
+(<code>Boot time:</code> lines in <code>BOOTLOG</code>); the boot screen
+with the name, one slogan (EN or SR) and the colours of the look from
+<code>ENVARC:</code></td>
+<td>[lite]: steps 444 to 446 [done]; QEMU from start to the Neo DOS
+prompt 4.0 s → 2.0 s; step 447: Dijana and her words on the boot screen,
+different in each look</td>
+</tr>
+<tr class="even">
+<td><strong>CPU profiles: the FPU and the MMU</strong> (added 3 December
+2026, MID priority)</td>
+<td>Three profiles (Base AMD64, Middle, Zen 2 / Intel 10th gen class),
+each feature with its CPUID bit and a fallback; CPU lines in the boot
+log and <code>PROFILE</code> in Neo DOS [done, step 495]; next SSE2, NX,
+global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector
+library, profile in About (steps 496 to 503, about 2.5 pm); see <a
+href="CPU-PROFILES.html">CPU-PROFILES.md</a></td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
 <td><strong>Neo SysInfo: comparable BENCH</strong> (added 30 November
 2026, LOW priority)</td>
 <td>BENCH against reference machines (QEMU, Pi 5, Zen 2, Intel 10th
@@ -470,9 +495,10 @@ turntable in Gramophone, Dijana in sunglasses), Neo DOS eggs
 separate non-GPL Root Sounds pack with LTDFM Music Global songs only
 with written permission; see <a
 href="RASTA-THEME.html">RASTA-THEME.md</a></td>
-<td>[lite], plan: steps 382 to 388, about 7 person-months; reserved for
-the end of the distro roadmap (owner, 3 December 2026), all decisions
-accepted</td>
+<td>[lite], steps 382 to 388, about 7 person-months; <strong>382 to 384
+coded</strong> (3 December 2026: palette, three backdrops, Roots icons,
+Gramophone turntable tile, Dijana Roots, empty Running Snake slot) and
+the eggs of 385; 386 to 388 and all sounds still to come</td>
 </tr>
 <tr class="odd">
 <td><strong>The progress bar follows the theme</strong> (added 2

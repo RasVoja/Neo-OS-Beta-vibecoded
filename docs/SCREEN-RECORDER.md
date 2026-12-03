@@ -11,13 +11,14 @@ Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM
 - `TEMP:` (short: `T:`) is the place for things made for a moment: screen pictures, recordings, unpacked files, caches. It lives in memory, in `RAM:t/`, so **it is empty after every restart**, the way `T:` was on the Amiga.
 - While the computer runs, files in `TEMP:` older than **24 hours** are cleaned away by themselves: when Neo DOS starts, and before every `TEMP`, `GRAB` and `RECORD`. `SETENV SAVE TEMPHOURS 4` changes the hours (kept in `ENVARC:`).
 - `TEMP` tells how many files are in `TEMP:` and how much room they take, and how much `RAM:` has free; `TEMP CLEAN` empties `TEMP:` (and `DH0:t/`) at once. Cleaning never goes through the Bin: what is in `TEMP:` was never meant to be kept.
+- `TEMP:` or `T:` typed alone goes there and lists it, as on the Amiga; `ASSIGN` lists every volume and name (`TEMP:`, `T:`, `ENVARC:`); `TEMPHOURS` tells the hours and `TEMPHOURS 4` changes them (3 December 2026, after the first real-PC test).
 - Every command takes `TEMP:` and `T:` as a place: `DIR TEMP:`, `TYPE T:notes.txt`, `COPY TEMP:grab-001.qoi DH0:`.
 - *Inspired by: `T:` assigned to `RAM:T` in AmigaOS (Amiga, 1985), `/tmp` on tmpfs and systemd-tmpfiles' cleaning by age (Linux, 2010), Storage Sense (Windows 10, 2015).*
 
 ### GRAB and RECORD (steps 520 to 522)
 
 - `GRAB` takes one picture of the whole screen into `TEMP:grab-001.qoi`. `GRAB DH0` puts it on the disk instead (`DH0:t/`).
-- `RECORD 60` records the screen for 60 seconds, 5 pictures a second, **while you keep working**: the recorder is a thread of its own in the kernel, so the desk, the mouse and every program carry on. `RECORD 30 10` takes 10 pictures a second (1 to 10, up to 600 seconds, 1 800 pictures a take). `RECORD 60 5 DH0` records to the disk. `RECORD STOP` ends it sooner; `RECORD` alone tells how far it is (`Recording take 01: 42 pictures so far`) or what the last take holds.
+- `RECORD 60` records the screen for 60 seconds, 5 pictures a second, **while you keep working**: the recorder is a thread of its own in the kernel, so the desk, the mouse and every program carry on. `RECORD 30 10` takes 10 pictures a second (1 to 10, up to 600 seconds, 1 800 pictures a take). `RECORD 60 5 DH0` records to the disk. `RECORD STOP` ends it sooner; `RECORD` alone tells how far it is (`Recording take 01: 42 pictures so far`) or what the last take holds, and how fast this computer really took the pictures (`They took 19.8 s: 5.0 pictures a second`).
 - Pictures are **QOI** files (*Quite OK Image*): lossless, simple enough to write inside the kernel, and read by ffmpeg, GIMP, ImageMagick and most viewers. A take is `rec-01-0001.qoi`, `rec-01-0002.qoi` and so on. A full 1920 × 1080 desk is about 100 to 300 KB a picture, an 800 × 600 one about 30 KB.
 - On any computer with ffmpeg (5.1 or newer), `scripts/rec-to-video.sh` turns a take into an MP4 (H.264) that every phone, browser and video site plays: give it the folder with the pictures, or the Neo disk image straight from QEMU:
 

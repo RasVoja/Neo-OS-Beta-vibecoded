@@ -221,7 +221,8 @@ New in this build: `GRAB`, `RECORD` and a `TEMP:` that cleans itself ([SCREEN-RE
 | 6 | `TEMP` | the files, the KiB they take and `RAM: has ... MiB free` |
 | 7 | `TEMP CLEAN`, then `TEMP` | `TEMP: is empty now (N files deleted)`, then 0 files |
 | 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` is empty after the restart |
-| 9 | `TYPE T:nothing` | `T:` is the same place as `TEMP:` (a plain "no such file") |
+| 9 | `TYPE T:nothing`, then `T:` alone, then `ASSIGN` | `T:` is the same place as `TEMP:`; alone it lists `RAM:t/`; ASSIGN shows `TEMP:` and `T:` |
+| 9b | `TEMPHOURS`, `TEMPHOURS 2`, then `RESTART` | the hours; `Saved TEMPHOURS=2`; the PC starts again |
 | 10 | Click the small three-colour button left of `US` on the Bar, three times | ICE, then Roots, then Neo Silver again; Dijana names each |
 | 11 | Neo menu › Look (Izgled), three times | the same three looks; the item names the next one |
 

@@ -140,6 +140,14 @@ se pomera), <code>BOOTLOG 2</code> jednu stranu od 20 redova.
 naslov kao uređaj; i Merač ih zove <em>Zadaci</em>. <code>MEM</code>
 dodaje ukupno u GB i udeo u upotrebi:
 <code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
+<p>Od 3. decembra 2026 (korak 495):
+<strong><code>PROFILE</code></strong> (ili <code>CPUID</code>,
+<code>FEATURES</code>) pokazuje kom CPU profilu procesor odgovara (Bazni
+AMD64, Srednji ili Zen 2 / Intel 10. gen.), svaku FPU/vektorsku i MMU
+mogućnost, i rezervu za svaku koje nema; boot log ima ista tri CPU reda.
+Vidi <a href="CPU-PROFILES.sr.html">CPU-PROFILES.sr.md</a>.
+<em>Inspirisano: lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo
+(Amiga, 1990-te).</em></p>
 <p>Od 2. decembra 2026: <strong>Grim Reaper i
 <code>GURU</code></strong>. Kad sistem mora da zaustavi program (čitao
 je memoriju koju ne sme, delio nulom, skočio u prazno), Neo DOS

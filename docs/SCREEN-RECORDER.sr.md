@@ -11,13 +11,14 @@ Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računa
 - `TEMP:` (kraće: `T:`) je mesto za stvari napravljene na trenutak: slike ekrana, snimke, raspakovane fajlove, keš. Živi u memoriji, u `RAM:t/`, pa je **prazan posle svakog restarta**, kao `T:` na Amigi.
 - Dok računar radi, fajlovi u `TEMP:` stariji od **24 sata** sami se brišu: kad se Neo DOS pokrene i pre svakog `TEMP`, `GRAB` i `RECORD`. `SETENV SAVE TEMPHOURS 4` menja broj sati (čuva se u `ENVARC:`).
 - `TEMP` kaže koliko fajlova ima u `TEMP:` i koliko mesta zauzimaju, i koliko je `RAM:` slobodan; `TEMP CLEAN` odmah prazni `TEMP:` (i `DH0:t/`). Čišćenje nikad ne ide preko Kante: ono što je u `TEMP:` nikad nije ni trebalo da se čuva.
+- `TEMP:` ili `T:` otkucan sam ide tamo i pokazuje sadržaj, kao na Amigi; `ASSIGN` nabraja sve diskove i imena (`TEMP:`, `T:`, `ENVARC:`); `TEMPHOURS` kaže sate, a `TEMPHOURS 4` ih menja (3. decembar 2026, posle prvog testa na pravom PC-ju).
 - Svaka komanda prima `TEMP:` i `T:` kao mesto: `DIR TEMP:`, `TYPE T:beleske.txt`, `COPY TEMP:grab-001.qoi DH0:`.
 - *Inspirisano: `T:` dodeljen `RAM:T` u AmigaOS-u (Amiga, 1985), `/tmp` na tmpfs-u i čišćenje po starosti u systemd-tmpfiles (Linux, 2010), Storage Sense (Windows 10, 2015).*
 
 ### GRAB i RECORD (koraci 520 do 522)
 
 - `GRAB` pravi jednu sliku celog ekrana u `TEMP:grab-001.qoi`. `GRAB DH0` je stavlja na disk (`DH0:t/`).
-- `RECORD 60` snima ekran 60 sekundi, 5 slika u sekundi, **dok ti radiš dalje**: snimač je posebna nit u kernelu, pa Sto, miš i svi programi rade normalno. `RECORD 30 10` pravi 10 slika u sekundi (1 do 10, najviše 600 sekundi, 1 800 slika po snimku). `RECORD 60 5 DH0` snima na disk. `RECORD STOP` završava ranije; `RECORD` sam kaže dokle je stigao (`Recording take 01: 42 pictures so far`) ili šta ima poslednji snimak.
+- `RECORD 60` snima ekran 60 sekundi, 5 slika u sekundi, **dok ti radiš dalje**: snimač je posebna nit u kernelu, pa Sto, miš i svi programi rade normalno. `RECORD 30 10` pravi 10 slika u sekundi (1 do 10, najviše 600 sekundi, 1 800 slika po snimku). `RECORD 60 5 DH0` snima na disk. `RECORD STOP` završava ranije; `RECORD` sam kaže dokle je stigao (`Recording take 01: 42 pictures so far`) ili šta ima poslednji snimak, i kojom brzinom je ovaj računar stvarno pravio slike (`They took 19.8 s: 5.0 pictures a second`).
 - Slike su **QOI** fajlovi (*Quite OK Image*): bez gubitka kvaliteta, dovoljno jednostavni da se pišu u kernelu, a čitaju ih ffmpeg, GIMP, ImageMagick i većina pregledača. Snimak je `rec-01-0001.qoi`, `rec-01-0002.qoi` i tako dalje. Pun Sto 1920 × 1080 je oko 100 do 300 KB po slici, 800 × 600 oko 30 KB.
 - Na bilo kom računaru sa ffmpeg-om (5.1 ili novijim), `scripts/rec-to-video.sh` pretvara snimak u MP4 (H.264) koji pušta svaki telefon, pregledač i video sajt: daš mu folder sa slikama, ili Neo disk iz QEMU-a direktno:
 

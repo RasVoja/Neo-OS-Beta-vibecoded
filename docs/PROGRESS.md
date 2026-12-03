@@ -2646,3 +2646,21 @@ The owner's wish after steps 444 to 446: the mascot's picture and a message from
 - Screens narrower than 800 pixels show the head without her.
 - Preview: `neo-public/boot-screen/nbpos-boot-screen-*.png` in the project files.
 - Inspired by: the Workbench hand of the Kickstart screen (Amiga, 1985), Clippy turned around (Microsoft Office 97): she speaks once and keeps quiet.
+
+## Fixes from the S-151 test (3 December 2026)
+
+The owner's report on the Threadripper: GRAB and RECORD work, files land in
+`TEMP:` as `.qoi`; `TEMP:` and `T:` typed alone, `TEMPHOURS` and `RESTART`
+were unknown commands.
+
+- `TEMP:` or `T:` alone goes to `RAM:` and lists `RAM:t/` (as typing a
+  volume name does); `ASSIGN` lists the volumes and the names `TEMP:`, `T:`,
+  `ENVARC:`. Inspired by: ASSIGN in AmigaDOS (Amiga, 1985).
+- `TEMPHOURS` shows the hours, `TEMPHOURS <n>` keeps them in `ENVARC:`.
+- `RESTART` (or `REBOOT`) in Neo DOS restarts the PC, as the Neo menu does;
+  the kernel's call 43 takes the console handle too.
+- `RECORD` after a take says how long it took and the real rate (kernel
+  `grab::elapsed`, call 47 op 4), so a slow framebuffer shows.
+- Test: the TEMP: boot types `t:`, `assign`, `temphours`, `temphours 2`; a
+  boot types `restart` and the PC resets.
+

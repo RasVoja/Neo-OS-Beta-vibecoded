@@ -170,11 +170,13 @@ Microsoft account, "BitLocker recovery key").</li>
 the test, and back on afterwards.</li>
 <li>Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc
 while the PC starts).</li>
-<li>GRUB shows three entries. The first, <strong>Neo Boing Platinum OS
-Lite</strong>, starts the desk. The second, <strong>text only</strong>,
-does not start the desk: it keeps the boot log on the screen (white
-letters on black), which is what to photograph when the first entry
-gives a black screen. The third runs the boot self-test.</li>
+<li>GRUB shows three entries for <strong>one second</strong> (press ↓ to
+stop the count). The first, <strong>Neo Boing Platinum OS Lite</strong>,
+starts the desk. The second, <strong>text only</strong>, does not start
+the desk: it keeps the boot log on the screen (white letters on black),
+which is what to photograph when the first entry gives a black screen;
+since step 445 it has the name, a short line and the colours of the look
+above it. The third runs the boot self-test.</li>
 </ol>
 <h2 id="3-what-you-should-see">3. What you should see</h2>
 <ul>
@@ -687,17 +689,25 @@ after the restart</td>
 </tr>
 <tr class="odd">
 <td>9</td>
-<td><code>TYPE T:nothing</code></td>
-<td><code>T:</code> is the same place as <code>TEMP:</code> (a plain "no
-such file")</td>
+<td><code>TYPE T:nothing</code>, then <code>T:</code> alone, then
+<code>ASSIGN</code></td>
+<td><code>T:</code> is the same place as <code>TEMP:</code>; alone it
+lists <code>RAM:t/</code>; ASSIGN shows <code>TEMP:</code> and
+<code>T:</code></td>
 </tr>
 <tr class="even">
+<td>9b</td>
+<td><code>TEMPHOURS</code>, <code>TEMPHOURS 2</code>, then
+<code>RESTART</code></td>
+<td>the hours; <code>Saved TEMPHOURS=2</code>; the PC starts again</td>
+</tr>
+<tr class="odd">
 <td>10</td>
 <td>Click the small three-colour button left of <code>US</code> on the
 Bar, three times</td>
 <td>ICE, then Roots, then Neo Silver again; Dijana names each</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>11</td>
 <td>Neo menu › Look (Izgled), three times</td>
 <td>the same three looks; the item names the next one</td>
@@ -711,6 +721,154 @@ stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8)
 TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like
 TEMP:; 10) the look button on the Bar goes ICE, Roots, Silver; 11) Neo
 menu › Look does the same.</p>
+<h2
+id="4l-faster-boot-and-the-boot-screen-3-december-2026-steps-444-to-446">4l.
+Faster boot and the boot screen (3 December 2026, steps 444 to 446)</h2>
+<p>GRUB waits one second instead of three, and the kernel no longer
+waits for the serial line, the screen or each processor. The boot screen
+has the name, one slogan and the colours of the look.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Start from the stick, do nothing in GRUB</td>
+<td>after 1 second the first entry starts by itself</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Start again, press ↓ in GRUB</td>
+<td>the count stops; <em>text only</em> can be picked</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><em>text only</em></td>
+<td>at the top <em>Neo Boing Platinum OS</em> in large letters and one
+line under it, on the Neo Silver gradient; the log below</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Neo DOS: <code>BOOTLOG time</code></td>
+<td>two lines <em>Boot time: ...</em>: ms in the kernel and seconds
+since power-on; please send both numbers</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE look roots</code>, then restart
+(Shift+Alt+Alt)</td>
+<td>(only with a Neo disk, DH0: on NVMe kept) the boot screen in the
+Roots colours with the three thin stripes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>SETENV SAVE lang sr</code>, restart</td>
+<td>the line under the name in Serbian</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>BOOTLOG SMP</code></td>
+<td>all 24 processors running, as before</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>A stopwatch from the GRUB menu to the desk</td>
+<td>write the seconds down; the target is under 5 s</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><em>text only</em> again (step 447)</td>
+<td>Dijana at the left of the head with one line from her; in Roots her
+words are different</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) GRUB starts the first entry after 1 second; 2)
+↓ stops the count; 3) <em>text only</em> shows the name, a line and the
+log on the Neo Silver gradient; 4) <code>BOOTLOG time</code> shows the
+two <em>Boot time</em> lines, send the numbers; 5) with a Neo disk,
+<code>SETENV SAVE look roots</code> and a restart give the Roots boot
+screen; 6) <code>SETENV SAVE lang sr</code> gives the line in Serbian;
+7) <code>BOOTLOG SMP</code> still shows 24 processors; 8) time GRUB to
+desk with a stopwatch, target under 5 s; 9) <em>text only</em> shows
+Dijana with a line from her, other words in Roots.</p>
+<h2
+id="4m-roots-backdrops-gramophone-dijana-roots-3-december-2026-steps-382-to-384">4m.
+Roots: backdrops, Gramophone, Dijana Roots (3 December 2026, steps 382
+to 384)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV look roots</code> (or Win+L until Roots)</td>
+<td>the <em>Roots</em> backdrop: a palm against a setting sun, roots
+going down as waves; the Gramophone tile at the top left</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Neo menu › <em>Pozadina · Backdrop</em>, three times</td>
+<td><em>Vinyl</em>, <em>Sound system</em>, <em>Roots</em> again; Dijana
+names each; the item names the next one</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Click the record on the Gramophone</td>
+<td>the tonearm swings onto the record, the label turns; <em>Svira ·
+Plays</em>; Dijana nods on the beat</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Click 45, then 33</td>
+<td>the label turns faster, then slower</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Click the record again</td>
+<td>the tonearm lifts back; <em>Stoji · Stopped</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Look at Dijana and her head on the Bar</td>
+<td>a red, gold and green cap, round sunglasses, headphones</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Win+L to Neo Silver</td>
+<td>the Gramophone goes away with the look</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Neo menu › <em>Gramofon · Gramophone</em> in Neo Silver</td>
+<td>the Gramophone comes in Neo Silver colours and stays when the look
+changes; the item again puts it away</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Drag a window over the backdrop at 1920 x 1080</td>
+<td>as smooth as on the gradient (the backdrop is drawn once, then
+copied)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) <code>SETENV look roots</code> shows the Roots
+backdrop and the Gramophone; 2) Neo menu › Backdrop goes Vinyl, Sound
+system, Roots; 3) a click on the record starts it, Dijana nods; 4) 45
+and 33 change the speed; 5) a second click lifts the tonearm; 6) Dijana
+wears the cap, sunglasses and headphones; 7) Neo Silver hides the
+Gramophone; 8) Neo menu › Gramophone shows it in any look; 9) windows
+drag smoothly over the backdrop. There is no sound yet.</p>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

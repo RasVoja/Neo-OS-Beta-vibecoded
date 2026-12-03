@@ -378,6 +378,31 @@ href="AMIGA.sr.html">AMIGA.sr.md</a> A11</td>
 <td>[lite]: prvi deo urađen; koraci 490 do 494, oko 4 čovek-meseca</td>
 </tr>
 <tr class="odd">
+<td><strong>Brži boot i ekran pri paljenju</strong> (dodato 3. decembra
+2026, MID prioritet)</td>
+<td>GRUB čeka 1 s umesto 3; serijska linija više ne zadržava boot
+(dnevnik u memoriji joj je red čekanja); ekran pri paljenju se crta sa
+write-combining umesto nekeširano; na procesorima poslednjih dvadeset
+godina ostala jezgra kreću bez pauze od 10 ms posle INIT-a; sat boota
+(redovi <code>Boot time:</code> u <code>BOOTLOG</code>-u); ekran pri
+paljenju sa imenom, jednom parolom (EN ili SR) i bojama izgleda iz
+<code>ENVARC:</code></td>
+<td>[lite]: koraci 444 do 446 [urađeno]; QEMU od starta do Neo DOS
+prompta 4,0 s → 2,0 s; korak 447: Dijana i njena poruka na ekranu pri
+paljenju, drugačija u svakom izgledu</td>
+</tr>
+<tr class="even">
+<td><strong>CPU profili: FPU i MMU</strong> (dodato 3. decembra 2026,
+MID prioritet)</td>
+<td>Tri profila (Bazni AMD64, Srednji, Zen 2 / Intel 10. gen.), svaka
+mogućnost sa CPUID bitom i rezervom; CPU redovi u boot logu i
+<code>PROFILE</code> u Neo DOS-u [urađeno, korak 495]; zatim SSE2, NX,
+globalne stranice, PCID, SMEP/SMAP/UMIP, stranice od 1 GB, AVX2/FMA3
+vektorska biblioteka, profil u About (koraci 496 do 503, oko 2,5 č-m);
+vidi <a href="CPU-PROFILES.sr.html">CPU-PROFILES.sr.md</a></td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
 <td><strong>Neo SysInfo: uporediv BENCH</strong> (dodato 30. novembra
 2026, NIZAK prioritet)</td>
 <td>BENCH prema referentnim mašinama (QEMU, Pi 5, Zen 2, Intel 10. gen),
@@ -497,9 +522,10 @@ gramofon u Gramofonu, Dijana sa naočarima), Neo DOS egg-ovi
 poseban Root Sounds paket van GPL-a sa pesmama LTDFM Music Global samo
 uz pismenu dozvolu; vidi <a
 href="RASTA-THEME.sr.html">RASTA-THEME.sr.md</a></td>
-<td>[lite], plan: koraci 382 do 388, oko 7 čovek-meseci; rezervisano za
-kraj plana distroa (vlasnik, 3. decembar 2026), sve odluke
-prihvaćene</td>
+<td>[lite], koraci 382 do 388, oko 7 čovek-meseci; <strong>382 do 384
+kodirani</strong> (3. decembar 2026: paleta, tri pozadine, Roots ikone,
+pločica Gramofon sa gramofonom, Dijana Korenje, prazno mesto za Zmiju u
+trku) i egg-ovi iz 385; 386 do 388 i svi zvuci tek dolaze</td>
 </tr>
 </tbody>
 </table>
