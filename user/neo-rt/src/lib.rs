@@ -356,6 +356,10 @@ pub const HW_VERSION: u64 = 4;
 pub const HW_LAST_STOP: u64 = 5;
 /// The CPU profile: FPU/vector and MMU features and fallbacks (step 495).
 pub const HW_PROFILE: u64 = 6;
+/// Sound (step 146): the HD Audio controller, its codecs and the way out.
+pub const HW_SOUND: u64 = 7;
+/// Sound (step 146): plays Neo's chime and says what happened.
+pub const HW_CHIME: u64 = 8;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

@@ -24,6 +24,8 @@ Od 2. decembra 2026: **Grim Reaper i `GURU`**. Kad sistem mora da zaustavi progr
 
 
 Od koraka 142 (3. decembar 2026): **`TOUR`** otvara Dijanin obilazak „Prvi koraci” na radnom stolu; sam se otvara pri prvom paljenju. `TOUR DONE` (ili `OFF`) ga sklanja sa starta (`tour=done` u `ENVARC:`, kuca ga radni sto kad pritisneš Preskoči ili Gotovo), `TOUR AGAIN` (ili `ON`) ga vraća. *Inspirisano: Guided Tour diskovi (Macintosh, 1984).*
+
+Od koraka 146 (3. decembar 2026): **`SOUND`** (ili `AUDIO`) pokazuje zvučnu karticu (HD Audio kontroler), njene kodeke i put do izlaza koji je jezgro našlo (line out, zvučnik ili slušalice); `SOUND TEST` pušta Neo zvonce, A pa E. *Inspirisano: AHI (Amiga, 1996), aplay -l (ALSA, 1998).*
 ## Plan: iz AmigaDOS-a
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.

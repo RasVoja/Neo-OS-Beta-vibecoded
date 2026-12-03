@@ -274,6 +274,22 @@ The same as a list: 1) `SETENV look roots` shows the Roots backdrop and the Gram
 
 The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calculator; 2) it stays in Neo Silver and ICE; 3) Neo menu › Gramofon hides and shows it; 4) every tile moves by its title strip and stays on the desk; 5) a window over a tile takes the click.
 
+## 4o. First steps, the pointer, two grey looks and sound (3 December 2026, steps 142 to 146)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Boot the ISO | the Welcome window shows *Prvi koraci · First steps*, page 1 of 5 |
+| 2 | *Dalje · Next* on every page, *Pokaži mi · Show me* on pages 2, 3 and 4 | the Neo menu opens; Neo DOS types `VER`; the next look comes on |
+| 3 | *Gotovo · Done* | Neo DOS shows `TOUR DONE` and `Saved tour=done to ENVARC:` |
+| 4 | Neo menu › *Prvi koraci*, and Help › first line | the tour comes back |
+| 5 | Move the mouse over the ICE desk, white pages and Roots | the pointer is white with a black edge everywhere |
+| 6 | Win+L five times | Neo Silver, ICE, Roots, Grey Office (navy title bars, 3D edges), Clear Grey |
+| 7 | `SOUND` | the HD Audio controller, the codec (Realtek on the WRX80) and *Sound out: line out* or another pin |
+| 8 | Speakers or headphones in the back green jack, then `SOUND TEST` | two soft notes; tell us which jack plays, or if none |
+| 9 | `BOOTLOG sound` | the same two Sound lines |
+
+The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back; 5) the pointer is white with a black edge; 6) Win+L goes through five looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two notes, tell us which jack; 9) BOOTLOG sound has the lines.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

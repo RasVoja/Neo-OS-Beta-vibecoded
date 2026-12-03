@@ -1008,6 +1008,37 @@ extra=""
 [ "$status" -eq 0 ] || fail "Shift+Alt+Alt (PS/2): exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
 
+# Step 146: sound. An HD Audio controller with QEMU's output codec; the
+# kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
+# plays the chime into a WAV file: A (440 Hz), then E (660 Hz).
+wav=$(mktemp --suffix=.wav)
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound\rsound test\rsound bad\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "SOUND: exit status $status, expected 33"
+expect "^Sound: HD Audio controller 8086:2668, codec 1af4:"
+expect "^Sound out: line out (pin 0x[0-9a-f]*) <- 0x[0-9a-f]* (converter), 48 kHz, 16 bits, stereo."
+expect "^Played Neo's chime: A, then E (0.6 s, 48 kHz)."
+expect "^SOUND \[TEST\]"
+python3 - "$wav" <<'PY' || fail "SOUND TEST did not play the chime"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(len(d) // 4)]
+loud = [i for i, x in enumerate(left) if abs(x) > 1000]
+assert loud, "silence"
+rate = w.getframerate()
+seg = left[loud[0]:loud[0] + rate // 10]
+f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
+assert 400 < f < 480, ("the first note is not A", f)
+assert 0.4 * rate < loud[-1] - loud[0] < 0.9 * rate, ("the chime is not 0.6 s", loud[-1] - loud[0])
+PY
+rm -f "$wav"
+grep -q "^Sound: no HD Audio controller." "$log" && fail "SOUND: the controller was not found"
+# The other boots have no sound card, and say so.
+
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
 # pages), as a tester would read them on a real PC's screen.

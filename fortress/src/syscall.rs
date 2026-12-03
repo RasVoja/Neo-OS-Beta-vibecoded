@@ -575,6 +575,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         4 => crate::version_text(),
         5 => crate::process::last_stop_text(),
         6 => crate::cpufeat::listing(&crate::cpufeat::Features::read()),
+        7 => crate::hda::listing(),
+        8 => crate::hda::chime(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
@@ -585,6 +587,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         4 => crate::version_text(),
         5 => crate::process::last_stop_text(),
         6 => alloc::string::String::from("CPU profiles are for x86_64 PCs so far (docs/CPU-PROFILES.md).\n"),
+        7 | 8 => alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n"),
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);

@@ -262,7 +262,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 
 **Zvuk i pokret za svaku temu** (dodato 3. decembra 2026, sam kraj roadmapa; detalji u [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md))
 - **Animacije tema [lite]:** auto koji se gura, glasanje radničkog saveta i Galaksija palete (Jugonostalgija), prase koje rumeni na ražnju i Kolo (ćirilična tema), Gramofon na 33 i 45 (Roots), zupčanici i para (Mesingana radionica), linije skeniranja i stranice zina (Retrofutura), Platinasta lopta koja skakuće (Neo srebrni), QL palete i Microdrive (ICE Look), po jedan komplet za svaku ostalu temu. Mirno podrazumevano, gasi se sa *Manje pokreta*; Neo meni › Izgled › *Zvuk i pokret*. Inspirisano: Galaksija (1983), Boing Ball (Amiga, 1984), Sinclair QL (1984).
-- **Zvuci tema [lite]:** po jedan komplet zvukova za temu, naši snimci. Treba audio drajver (korak 146), sada nije u planu. Koraci 600 do 611, oko 7,6 čovek-meseci.
+- **Zvuci tema [lite]:** po jedan komplet zvukova za temu, naši snimci. Prvi deo audio drajvera je urađen (korak 146, HD Audio, `SOUND TEST`); sami kompleti sada nisu u planu. Koraci 600 do 611, oko 7,6 čovek-meseci.
 
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).

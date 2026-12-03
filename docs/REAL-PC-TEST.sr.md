@@ -274,6 +274,22 @@ Isto kao lista: 1) `SETENV look roots` pokazuje pozadinu Korenje i Gramofon; 2) 
 
 Isto kao lista: 1) u Roots izgledu na 1920 x 1080 Gramofon je ispod Kalkulatora; 2) ostaje u Neo Srebru i ICE; 3) Neo meni › Gramofon ga sklanja i vraća; 4) svaka pločica se pomera za naslov i ostaje na desktopu; 5) prozor preko pločice dobija klik.
 
+## 4o. Prvi koraci, pokazivač, dva siva izgleda i zvuk (3. decembar 2026, koraci 142 do 146)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni ISO | prozor Dobrodošli pokazuje *Prvi koraci · First steps*, stranu 1 od 5 |
+| 2 | *Dalje · Next* na svakoj strani, *Pokaži mi · Show me* na stranama 2, 3 i 4 | otvara se Neo meni; Neo DOS kuca `VER`; dolazi sledeći izgled |
+| 3 | *Gotovo · Done* | Neo DOS pokazuje `TOUR DONE` i `Saved tour=done to ENVARC:` |
+| 4 | Neo meni › *Prvi koraci*, i Pomoć › prvi red | obilazak se vraća |
+| 5 | Pomeraj miš preko ICE desktopa, belih strana i Roots-a | pokazivač je svuda beo sa crnom ivicom |
+| 6 | Win+L pet puta | Neo Srebro, ICE, Roots, Siva kancelarija (teget naslovne trake, 3D ivice), Čisto sivo |
+| 7 | `SOUND` | HD Audio kontroler, kodek (Realtek na WRX80) i *Sound out: line out* ili drugi pin |
+| 8 | Zvučnici ili slušalice u zadnji zeleni priključak, pa `SOUND TEST` | dva meka tona; javi koji priključak svira, ili da nijedan |
+| 9 | `BOOTLOG sound` | ista dva reda Sound |
+
+Isto kao lista: 1) obilazak se otvara na startu; 2) Dalje i Pokaži mi rade; 3) Gotovo ga čuva u ENVARC:; 4) Neo meni i Pomoć ga vraćaju; 5) pokazivač je beo sa crnom ivicom; 6) Win+L ide kroz pet izgleda; 7) SOUND kaže karticu, kodek i pin; 8) SOUND TEST pušta dva tona, javi koji priključak; 9) BOOTLOG sound ima redove.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:
