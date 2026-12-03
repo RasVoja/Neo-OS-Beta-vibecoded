@@ -29,7 +29,7 @@ The rule for the order: **first what stops testing on the owner's PC** (AMD Thre
 | 6 | Not for 1.0 or concept hardware, kept apart | none | not counted | ideas only |
 | | **Groups 1 to 5** | | **about 563 pm** | |
 
-Steps added after 30 November 2026 (for example Roots 382 to 388, Osternostalgie, Neo Zen 390 to 396, Grim Reaper 490 to 494, CPU profiles 495 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md), faster boot and the boot screen 444 to 447) fall into the groups by the same rule and are described in [PROGRESS.md](PROGRESS.md); they are not listed again here. Numbers 438 to 443 were 382 to 387 before and were changed so they do not clash with Roots.
+Steps added after 30 November 2026 (for example Roots 382 to 388, Osternostalgie, Neo Zen 390 to 396, Grim Reaper 490 to 494, CPU profiles 495 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md), First Aid recovery 504 to 507 in [RECOVERY.md](RECOVERY.md), faster boot and the boot screen 444 to 447) fall into the groups by the same rule and are described in [PROGRESS.md](PROGRESS.md); they are not listed again here. Numbers 438 to 443 were 382 to 387 before and were changed so they do not clash with Roots.
 
 These are estimates, not measured work. They are the planned steps only; the 5 350 pm estimate for 1.0 also holds the base system (the move to Genode on seL4, drivers, the Linux box, translations, tests). Steps 355 to 443 are not yet added to the 5 350 pm.
 

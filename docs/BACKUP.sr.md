@@ -76,6 +76,8 @@ Možeš da vratiš i **jedan fajl, jedan folder ili podešavanja jednog programa
 
 ## Vremeplov Spas: samo za hitne slučajeve
 
+> Od 3. decembra 2026 svakodnevni put nazad iz sistema koji ne startuje je **Prva pomoć** (koraci 504 do 507, [RECOVERY.sr.md](RECOVERY.sr.md)): slot od 256 MB sa Neo DOS-om koji prebacuje na drugi A/B sistem ili obnavlja `SYS:` sa ključa ili mreže, bez slike particije. Slika particije ispod ostaje napredni izbor, isključen po difoltu.
+
 Kad sistem **ne može da se pokrene**, obična kopija ne može da radi. Za taj slučaj postoji poseban, jasno označen alat, **Vremeplov Spas** (*Time Traveller Rescue* na engleskom), u meniju za pokretanje (drži Esc, [ADVANCED.sr.md](ADVANCED.sr.md)) i na NBPOS USB ključu:
 
 - čuva **celu particiju kao sliku** (samo zauzete blokove, spakovane sa zstd) i **tabelu particija** (GPT) na drugi disk, i vraća ih nazad;

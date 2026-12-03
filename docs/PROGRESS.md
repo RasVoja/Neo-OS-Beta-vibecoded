@@ -2646,3 +2646,16 @@ The owner's wish after steps 444 to 446: the mascot's picture and a message from
 - Screens narrower than 800 pixels show the head without her.
 - Preview: `neo-public/boot-screen/nbpos-boot-screen-*.png` in the project files.
 - Inspired by: the Workbench hand of the Kickstart screen (Amiga, 1985), Clippy turned around (Microsoft Office 97): she speaks once and keeps quiet.
+
+## Steps 504 to 507 planned: First Aid, recovery without a partition backup (3 December 2026)
+
+The owner asked whether the last-resort recovery mode needs a whole-partition backup. It does not: `SYS:` is signed, read-only and kept as A/B copies, so recovery only has to bring the system back, never to store it. Five options were compared (partition image, restore from the ISO, a minimal Neo DOS recovery, snapshots in `ENV:`/`TEMP:`, reinstall from packages); the owner approved the minimal one on 3 December 2026 and extended it the same day: First Aid, the `ENVARC:` snapshot and restore from the ISO install run as one automatic ladder, step by step until the system starts, and each step can also be picked by hand; long or space-hungry options (partition image, local ISO copy) only with an explanation and consent to the space. Details, sizes, times and risks: [RECOVERY.md](RECOVERY.md) ([RECOVERY.sr.md](RECOVERY.sr.md)).
+
+| Step | What |
+| --- | --- |
+| 504 | First Aid slot: signed, read-only, about 256 MB; made by the Installer; boot menu item; automatic restore ladder (ENVARC: snapshot, safe start, A/B, ISO, network) after 3 failed starts |
+| 505 | Neo DOS: `FIRSTAID`/`PRVAPOMOC`, `SYSCHECK`, `SYSSWAP`, `RENEW FROM USB0:/NET:`, `RESCUE DOCS TO`, `ENV RESET`, `FIRSTAID AUTO`/`FIRSTAID STEP n` |
+| 506 | First Aid window (green cross, Dijana), start menu icon, pull-down menu item, consent screens for the local ISO copy and the partition image, help SR and EN |
+| 507 | Tests in QEMU (broken `SYS:`, broken settings, three failed starts, each ladder step) and a REAL-PC-TEST list |
+
+About 4 person-months. The partition image of Time Traveller Rescue (step 364) stays as an advanced choice, off by default. Next free step number: 508.
