@@ -303,6 +303,20 @@ The same as a list: 1) LOOKMENU 3 gives ICE 8 and saves it; 2) the title strip h
 
 The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back; 5) the pointer is white with a black edge; 6) Win+L goes through six looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two notes, tell us which jack; 9) BOOTLOG sound has the lines.
 
+## 4q. RAD: over a restart (3 December 2026, RAD: level 3)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WRITE ram:a.txt zdravo`, `COPY ram:a.txt rad:b.txt` | `Copied 6 bytes to rad:b.txt` |
+| 2 | `RESTART` (or Neo menu › *Restart*) | on the screen, just before the PC restarts: `RAD: kept 1 file (6 bytes) for the restart.` |
+| 3 | After the restart, `DIR RAD:` and `TYPE rad:b.txt` | `b.txt` is there and says `zdravo` |
+| 4 | `BOOTLOG rad` | `RAD: came back after the restart: 1 file, 6 bytes.`, or a line saying why not (damaged, under the boot loader's data) |
+| 5 | `SETENV SAVE look roots`, `RESTART` | the boot screen comes in Roots; Neo DOS says `ENVARC: 1 setting came back from RAD:` |
+| 6 | `WRITE rad:s/startup-sequence echo Zdravo`, `RESTART` | at start `Running RAD:s/startup-sequence` and `Zdravo` |
+| 7 | Switch the PC off at the wall, on again, `DIR RAD:` | `RAD:` is empty (a power cycle does not keep it) |
+
+The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept the file; 3) after the restart the file is there; 4) BOOTLOG rad has the line, or says why not; 5) a saved look comes back after RESTART; 6) RAD:'s startup sequence runs; 7) after a power cycle RAD: is empty. Point 3 is the question: whether the WRX80 firmware keeps RAM on a warm reset. A photo of `BOOTLOG rad` either way, please.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

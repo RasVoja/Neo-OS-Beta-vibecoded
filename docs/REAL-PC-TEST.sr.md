@@ -303,6 +303,20 @@ Isto kao lista: 1) LOOKMENU 3 daje ICE 8 i čuva ga; 2) traka naslova ima QL ged
 
 Isto kao lista: 1) obilazak se otvara na startu; 2) Dalje i Pokaži mi rade; 3) Gotovo ga čuva u ENVARC:; 4) Neo meni i Pomoć ga vraćaju; 5) pokazivač je beo sa crnom ivicom; 6) Win+L ide kroz šest izgleda; 7) SOUND kaže karticu, kodek i pin; 8) SOUND TEST pušta dva tona, javi koji priključak; 9) BOOTLOG sound ima redove.
 
+## 4q. RAD: posle restarta (3. decembar 2026, RAD: nivo 3)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `WRITE ram:a.txt zdravo`, `COPY ram:a.txt rad:b.txt` | `Copied 6 bytes to rad:b.txt` |
+| 2 | `RESTART` (ili Neo meni › *Restartuj*) | na ekranu, tik pre restarta: `RAD: kept 1 file (6 bytes) for the restart.` |
+| 3 | Posle restarta, `DIR RAD:` i `TYPE rad:b.txt` | `b.txt` je tu i piše `zdravo` |
+| 4 | `BOOTLOG rad` | `RAD: came back after the restart: 1 file, 6 bytes.`, ili red koji kaže zašto ne (oštećeno, ispod podataka boot loadera) |
+| 5 | `SETENV SAVE look roots`, `RESTART` | boot ekran dolazi u Roots izgledu; Neo DOS kaže `ENVARC: 1 setting came back from RAD:` |
+| 6 | `WRITE rad:s/startup-sequence echo Zdravo`, `RESTART` | na startu `Running RAD:s/startup-sequence` i `Zdravo` |
+| 7 | Isključi PC iz struje, uključi ponovo, `DIR RAD:` | `RAD:` je prazan (gašenje ga ne čuva) |
+
+Isto kao lista: 1) kopiraj fajl u RAD:; 2) RESTART kaže da je sačuvao fajl; 3) posle restarta fajl je tu; 4) BOOTLOG rad ima red, ili kaže zašto ne; 5) sačuvan izgled se vraća posle RESTART; 6) startup sequence sa RAD: se pokreće; 7) posle gašenja RAD: je prazan. Tačka 3 je pitanje: da li firmver WRX80 čuva RAM pri toplom resetu. Fotografija `BOOTLOG rad` u svakom slučaju, molim.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

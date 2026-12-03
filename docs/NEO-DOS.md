@@ -28,6 +28,8 @@ Since step 142 (3 December 2026): **`TOUR`** opens Dijana's first-steps tour on 
 
 Since step 146 (3 December 2026): **`SOUND`** (or `AUDIO`) shows the sound card (an HD Audio controller), its codecs and the way out the kernel found (line out, speaker or headphones); `SOUND TEST` plays Neo's chime, A then E. *Inspired by: AHI (Amiga, 1996), aplay -l (ALSA, 1998).*
 
+Since RAD: level 3 (3 December 2026): **`RAD:` survives `RESTART`** and every other restart Neo starts itself (not switching off). On a PC with no Neo disk yet, `SETENV SAVE` keeps the setting in `RAD:envarc/` too, so it comes back after the restart (`ENVARC: 1 setting came back from RAD: (kept over the restart)`); `RAD:s/startup-sequence`, if there, runs at start after DH0:'s. See [RAD.md](RAD.md). *Inspired by: RAD:, the recoverable RAM disk (Amiga, AmigaOS 1.3, 1988).*
+
 ## Planned: from AmigaDOS
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.

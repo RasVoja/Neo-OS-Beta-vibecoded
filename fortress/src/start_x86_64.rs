@@ -45,6 +45,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         mapped >> 30,
         arch::paging::guard_page()
     );
+    // RAD: kept over the restart goes back now that the heap can grow.
+    if let Some(line) = crate::radkeep::restore() {
+        kprintln!("{}", line);
+    }
 
     // From here the log is also drawn on the screen (a black screen on a
     // real PC says nothing otherwise), under the boot screen's head in the
@@ -248,6 +252,8 @@ fn init_frames(info: &pvh::BootInfo) {
         }
     }
     fa.reserve(at, at + bytes);
+    // RAD: kept over a restart (level 3): its frames before anything else.
+    let kept = crate::radkeep::at_boot(info, &mut fa);
     let free = fa.free_frames();
     let managed = fa.managed_bytes();
     drop(fa);
@@ -258,6 +264,9 @@ fn init_frames(info: &pvh::BootInfo) {
         free,
         managed / (1024 * 1024)
     );
+    if let Some(line) = kept {
+        kprintln!("{}", line);
+    }
 }
 
 /// Two free 4 KiB pages below 1 MiB for the other processors' start code:
@@ -282,8 +291,11 @@ fn boot_style(cmdline: &str, disk: Option<()>) -> (u8, bool) {
     let word = |key: &str| cmdline.split(' ').find_map(|w| w.strip_prefix(key));
     let saved = |name: &str| -> Option<alloc::string::String> {
         disk?;
-        virtio_blk::sectors()?;
-        let bytes = diskfs::read_file(name).ok()?;
+        // A Neo disk first; with DH0: in memory, ENVARC: kept in RAD: over
+        // the restart (RAD.md level 3).
+        let bytes = virtio_blk::sectors()
+            .and_then(|_| diskfs::read_file(name).ok())
+            .or_else(|| crate::memvol::read_file(crate::memvol::RAD, name).ok().map(|d| d.to_vec()))?;
         Some(alloc::string::String::from_utf8_lossy(&bytes).into_owned())
     };
     let look = match word("neo.look=") {

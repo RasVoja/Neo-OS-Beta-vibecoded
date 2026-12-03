@@ -2653,7 +2653,7 @@ The owner's order; no new features until these are done.
 | 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
-| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
@@ -2923,3 +2923,43 @@ The first slice of Sonic Weapon: an Intel High Definition Audio controller
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p.
 - Hardware call kinds 8 and 9 (7 is `HW_VIDEO`, step 442).
 - About 200 hours.
+
+## RAD: level 3: RAD: survives a restart Neo starts itself (3 December 2026)
+
+Queue item 5 ([RAD.md](RAD.md), *Level 3 as built*).
+
+- Kernel `radkeep.rs` (x86_64): a window of up to 64 MiB at the same address
+  on every boot (top of the RAM below 1 GiB, minus 32 MiB for the boot
+  loader). At Neo's own restart (`arch::reset`, so the Neo menu, `RESTART`,
+  Ctrl+Alt+Del and Shift+Alt+Alt alike) the files of `RAD:` go there with
+  their names, times and CRC-32s, then a header (`NEORAD3`, version, files,
+  length, CRC-32), then `WBINVD`. Only the frames the files need are taken,
+  and only then; between restarts the window is free memory.
+- At boot, before the frame allocator hands out anything, a copy is set
+  aside (`FrameAllocator::claim`); once the page tables are up it goes back
+  into `RAD:` with each file's checksum checked, the mark is wiped and the
+  frames are given back (`release`).
+- The restart path never waits: `SpinLock::try_lock` (new) for `RAD:` and the
+  frame allocator; if busy, it says so and restarts anyway.
+- Log lines: `RAD: kept 2 files (9 bytes) for the restart.` and
+  `RAD: came back after the restart: 2 files, 9 bytes.`; honest lines for a
+  damaged copy, damaged files, a copy under the loader's data, files that did
+  not fit.
+- Test: a boot without `-no-reboot` writes two files to `RAD:`, restarts,
+  finds both, deletes one (it goes to RAD:'s own Bin), restarts again and finds the file and the Bin.
+- ENVARC: on RAD: (Neo DOS): when DH0: is in memory (no Neo disk, the ISO's
+  case), `SETENV SAVE` and `UNSETENV SAVE` also write and remove
+  `RAD:envarc/<name>`; at start they go back into `DH0:envarc/` before ENV:
+  is loaded, and the kernel's boot screen reads `envarc/look` from `RAD:`
+  when the disk has none. The owner's report of 30.11.2026 (GETENV after a
+  restart said "not set") is answered for restarts Neo starts.
+- Boot from RAD:: `RAD:s/startup-sequence` runs at start, after DH0:'s.
+- Tests: the same restart boot with a disk that is not a Neo disk (DH0: in
+  memory): a setting and the Roots look come back, the boot screen is Roots,
+  RAD:'s startup sequence runs.
+- Not yet: ARM (no restart there yet), Private files, booting a kernel image
+  from `RAD:`, a UEFI CI boot.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4q (does the WRX80 keep RAM on
+  a warm reset?).
+- Inspired by: RAD:, the recoverable RAM disk (Amiga, AmigaOS 1.3, 1988).
+- About 90 hours for level 3, 40 for ENVARC: on RAD: and boot from RAD:.
