@@ -3036,3 +3036,27 @@ Queue item 6, second part.
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4r point 7.
 - Inspired by: the Windows key and the Start menu (Windows 95, 1995).
 - About 20 hours.
+
+## Fixes from the S-151b test (3 December 2026)
+
+The owner's test of ISO `S-151b_66b7f33` (list 4k): GRAB, smooth desk while
+recording, TEMP, TEMP CLEAN and TEMPHOURS work. Fixed in one PR:
+
+| # | Found | Fix |
+| --- | --- | --- |
+| 5 | `RECORD 10 10` gave 10 pictures in 10 s, not about 100 | Pictures are read from the display service's back buffer in RAM (kernel `display::back`, noted when the service makes it), with the pointer's arrow laid on; reading video memory back took about a second a picture. The take now ends after the seconds asked for and skips pictures a slow PC is late for. |
+| 4 | No `They took ...` line after 20 s | It is shown when the take has ended; at one picture a second the 100 pictures of `RECORD 20` were still being taken. With fix 5 the take ends on time and the line shows. |
+| 2 | `grab-001.qoi` is 65 KB, list said 100 to 300 KB | 65 KB is right (flat colours pack well in QOI); the docs and list now say 50 to 150 KB. |
+| 9 | `TYPE T:nista` said `No such file` | Right answer (no such file); `T:` was already `RAM:t/`. Neo DOS now adds `(TEMP: and T: are both RAM:t/...)` and the list says what to expect. |
+
+Retest: REAL-PC-TEST section 4m. Tested in QEMU: `RECORD 5 10` gave 50
+pictures in 4.9 s, `RECORD STOP` stops, the grab came from the back buffer.
+
+### Popravke posle testa S-151b (SR)
+
+Vojinov test ISO-a `S-151b_66b7f33`: 5) `RECORD 10 10` sada daje oko 100
+slika jer se slike čitaju iz RAM-a, ne iz video memorije, a snimak traje
+koliko je traženo; 4) red `They took ...` se pojavljuje kad snimak završi,
+što sada biva na vreme; 2) 65 KB je ispravna veličina, dokumentacija kaže 50
+do 150 KB; 9) `T:` je već bio `RAM:t/`, sada Neo DOS to i kaže. Ponovni test:
+REAL-PC-TEST odeljak 4m.

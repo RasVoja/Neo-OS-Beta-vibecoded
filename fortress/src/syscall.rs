@@ -670,6 +670,7 @@ fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
 
 fn share(pages: u64) -> Result<u64, u64> {
     let sh = process::Shared::new(pages).ok_or(ERR_DENIED)?;
+    crate::display::note_shared(&sh);
     sched::with_current_process(|p| p.grant(Cap::Shared(sh))).ok_or(ERR_BAD_HANDLE)
 }
 

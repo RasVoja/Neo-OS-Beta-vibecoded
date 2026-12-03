@@ -19,7 +19,7 @@ Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računa
 
 - `GRAB` pravi jednu sliku celog ekrana u `TEMP:grab-001.qoi`. `GRAB DH0` je stavlja na disk (`DH0:t/`).
 - `RECORD 60` snima ekran 60 sekundi, 5 slika u sekundi, **dok ti radiš dalje**: snimač je posebna nit u kernelu, pa Sto, miš i svi programi rade normalno. `RECORD 30 10` pravi 10 slika u sekundi (1 do 10, najviše 600 sekundi, 1 800 slika po snimku). `RECORD 60 5 DH0` snima na disk. `RECORD STOP` završava ranije; `RECORD` sam kaže dokle je stigao (`Recording take 01: 42 pictures so far`) ili šta ima poslednji snimak, i kojom brzinom je ovaj računar stvarno pravio slike (`They took 19.8 s: 5.0 pictures a second`).
-- Slike su **QOI** fajlovi (*Quite OK Image*): bez gubitka kvaliteta, dovoljno jednostavni da se pišu u kernelu, a čitaju ih ffmpeg, GIMP, ImageMagick i većina pregledača. Snimak je `rec-01-0001.qoi`, `rec-01-0002.qoi` i tako dalje. Pun Sto 1920 × 1080 je oko 100 do 300 KB po slici, 800 × 600 oko 30 KB.
+- Slike su **QOI** fajlovi (*Quite OK Image*): bez gubitka kvaliteta, dovoljno jednostavni da se pišu u kernelu, a čitaju ih ffmpeg, GIMP, ImageMagick i većina pregledača. Snimak je `rec-01-0001.qoi`, `rec-01-0002.qoi` i tako dalje. Pun Sto 1920 × 1080 je oko 50 do 150 KB po slici (65 KB na test PC-ju: ravne boje se dobro pakuju), 800 × 600 oko 25 KB.
 - Na bilo kom računaru sa ffmpeg-om (5.1 ili novijim), `scripts/rec-to-video.sh` pretvara snimak u MP4 (H.264) koji pušta svaki telefon, pregledač i video sajt: daš mu folder sa slikama, ili Neo disk iz QEMU-a direktno:
 
   ```sh
@@ -27,6 +27,7 @@ Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računa
   scripts/rec-to-video.sh dh0.img 1 5 promo.mp4   # RECORD ... DH0 u QEMU-u
   ```
 
+- Slike se čitaju iz zadnjeg bafera servisa ekrana (Sto nacrtan u običnom RAM-u), sa strelicom miša preko, a ne iz video memorije: čitanje video memorije nazad traje oko sekunde po slici na pravoj kartici. Snimak traje onoliko sekundi koliko je traženo; računar sporiji od tražene brzine preskače slike umesto da snima duže (popravljeno posle testa S-151b, 3. decembar 2026).
 - Privatnost: samo Neo DOS na konzoli sme da slika ekran (programu treba ručka konzole, kao za `USB` i `PCI`). Kasnije Brava pita korisnika jednom po programu i pokazuje crvenu tačku na Traci dok god nešto snima.
 - Testirano u CI-ju (`scripts/test-boot-x86_64.sh`): samoprovera kernela pretvara sliku u QOI i nazad i proverava svaki piksel, pa proverava sliku pravog ekrana; jedno podizanje kuca `GRAB`, `RECORD` od dve sekunde (10 slika), `DIR TEMP:`, `TEMP`, `TEMP CLEAN` i `GRAB DH0`, a slika se čita nazad sa diska tar-om.
 - *Inspirisano: QOI format (Dominic Szablewski, 2021); Grabbit, hvatač ekrana (Amiga, 1987); snimanje ekrana sa Shift-Cmd-5 (macOS Mojave, 2018); Xbox Game Bar (Windows 10, 2015); snimanje igara u Steam-u (2024).*
