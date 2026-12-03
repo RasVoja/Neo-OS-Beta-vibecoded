@@ -383,6 +383,10 @@ Opcioni izgled sa crvenom, zlatnom i zelenom prugom na vinil crnoj, pesku i palm
 
 Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo meniju, pločica Gramofon sa gramofonom i Dijana Korenje; vidi *Šta je kodirano* u [RASTA-THEME.sr.md](RASTA-THEME.sr.md).
 
+## Ја волим Србију, ćirilični izgled (dodato 3. decembra 2026)
+
+Šaljiv narodski izgled u kome je sve na srpskoj ćirilici: Čika Bre u gunju i šajkači na Traci, prase koje se okreće na ražnju kao traka napretka (ili jagnje, ili gibanica i proja), Dijana u jeleku i opancima, tri pozadine (Šumadija, Ručak u dvorištu, Vašar) i šaljivi rečnik `РЕЧНИК`. Nikad podrazumevan; jedan klik vraća vaš jezik. Čeka korak 374 (srpski ćirilični font). Ceo plan: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md). Inspired by: Srbovanje i Vukajlija (samo ideje), Vukov *Srpski rječnik* (1818). Koraci kodiranja 590 do 597, oko 4 čovek-meseca.
+
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.
