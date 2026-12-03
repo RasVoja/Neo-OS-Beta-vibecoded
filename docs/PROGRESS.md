@@ -2377,7 +2377,9 @@ fly").
 - `SETENV look ice` switches the whole desk at once, windows and
   programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
   back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
-  loaded at every start). **Neo+L** switches between the two at once.
+  loaded at every start). **Neo+L** switches between the two at once,
+  and so does the Neo menu item *Izgled: ICE · Look* (it names the look
+  it switches to; added 3 December 2026 at the owner's wish).
 - Not yet: the look chooser at start (step 148), the QL gadgets Move,
   Resize, Sleep and Esc, ICE 8, the Neo QL font.
 - Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
