@@ -275,7 +275,7 @@ prevlačenje, Neo meni, komandna paleta, pa izgled Neo Srebro.</li>
 <ul>
 <li>Obnova (jedno potpisano A/B ažuriranje sa povratkom jednim klikom),
 Hronos (snimci, „vrati na juče”), Brava (privatnost po programu, dnevnik
-odlaznog saobraćaja), DeLorean (rezervne kopije i vraćanje, ranije ime
+odlaznog saobraćaja), Vremeplov (rezervne kopije i vraćanje, ranije ime
 Čuvar, <a href="BACKUP.sr.html">BACKUP.sr.md</a>), Traži (jedan lokalni
 indeks), Riznica (katalog programa otvorenog koda sa ponovljivom
 izgradnjom).</li>
@@ -399,7 +399,7 @@ build (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>).</li>
 Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Vidik (veb), Album,
 Gramofon, Bioskop, Rokovnik, Ključar, Arkada (emulatori i boxovi, sa
 emulatorom Classic Mac-a: <a
-href="SYSTEM7-REFERENCE.sr.html">SYSTEM7-REFERENCE.sr.md</a>), DeLorean,
+href="SYSTEM7-REFERENCE.sr.html">SYSTEM7-REFERENCE.sr.md</a>), Vremeplov,
 Listaj.</li>
 <li>Dodato u novembru 2026: HippoPlayer kao audio engine, qBittorrent,
 Hydrogen i beatmaker, razmena sa trekerom (<a
@@ -748,7 +748,7 @@ Inspirisano: AmigaOS <code>SAY</code> i handler <code>SPEAK:</code>
 sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su
 dokumenti i podešavanja; svaki program čuva podešavanja u svom
 izolovanom <code>ENV:</code> folderu, čuva se poslednjih 10 verzija za
-vraćanje jednim klikom, DeLorean prvo bekapuje <code>ENVARC:</code>,
+vraćanje jednim klikom, Vremeplov prvo bekapuje <code>ENVARC:</code>,
 Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga
 nikad ne dira. <strong>Prvi deo u ISO-u (koraci 134 do 136):</strong>
 <code>SETENV</code>, <code>SETENV SAVE</code>, <code>GETENV</code>,
@@ -1219,16 +1219,21 @@ Inspirisano: AmigaOS FileSystem hendleri (AmigaOS, 1985).</li>
 <li>Koraci kodiranja 333 do 344, oko 58 čovek-meseci (grafika 20, Retro
 PC 4, fajl sistemi 34).</li>
 </ul>
-<p><strong>DeLorean, rezervne kopije i vraćanje</strong> (dodato 29.
+<p><strong>Vremeplov, rezervne kopije i vraćanje</strong> (dodato 29.
 novembra 2026; detalji u <a href="BACKUP.sr.html">BACKUP.sr.md</a>)</p>
 <ul>
-<li><strong>DeLorean [lite]</strong> je program za rezervne kopije
-(ranije ime Čuvar), nacrtan kao auto vremeplov koji vozi napred dok
-pravi kopiju i nazad dok vraća. Čuva samo ono što je tvoje: podešavanja
+<li><strong>Vremeplov [lite]</strong> je program za rezervne kopije
+(ranije ime Čuvar), nacrtan kao naš retro-futuristički auto koji vozi
+napred dok pravi kopiju i pretvara se u viktorijansku vremensku mašinu
+(po romanu H. Dž. Velsa <em>Vremenska mašina</em>, 1895) koja putuje
+nazad dok vraća. U planu se do 29. novembra 2026. zvao DeLorean; to ime
+se ne koristi (zaštićen znak), a <em>Time Machine</em> je Appleov
+(2007), pa je naveden samo kao inspiracija. Oba nova imena treba
+proveriti pre 1.0. Čuva samo ono što je tvoje: podešavanja
 <code>ENV:</code>/<code>ENVARC:</code>, <code>DOCS:</code>, dokumente i
 raspored Stola, <code>TEMP:</code> ako štikliraš, i spisak instaliranih
 programa; nikad sistem, koji je potpisan sloj samo za čitanje.</li>
-<li><strong>Jedan fajl</strong> (<code>.delorean</code>, tar i zstd)
+<li><strong>Jedan fajl</strong> (<code>.timetrip</code>, tar i zstd)
 koji svaki sistem može da otvori, sa manifestom, datumom, malom slikom
 Stola, kontrolnim zbirovima i izbornim PAR2 i lozinkom; deli se ispod 4
 GB za FAT32 ključeve; na USB, CD/DVD/Blu-ray,
@@ -1241,9 +1246,9 @@ Stola iz kopije pored današnje i spisak promena), potvrdi <strong>dva
 puta</strong> (druga potvrda imenuje datum), a <strong>povratna
 karta</strong> jednim klikom poništava vraćanje. I pojedinačni fajlovi i
 podešavanja jednog programa; Instaler posle nove instalacije nudi
-DeLorean fajl, a stara podešavanja se pri nadogradnji prevode po svojim
+Vremeplov fajl, a stara podešavanja se pri nadogradnji prevode po svojim
 <code>ENV:</code> verzijama.</li>
-<li><strong>DeLorean Spas</strong>, odvojen i samo za hitne slučajeve:
+<li><strong>Vremeplov Spas</strong>, odvojen i samo za hitne slučajeve:
 slika particije i kopija GPT-a iz menija za pokretanje ili sa USB ključa
 kad sistem ne može da se pokrene, u crvenom okviru sa dvostrukom
 potvrdom.</li>
@@ -1253,7 +1258,7 @@ potvrdom.</li>
 (Amiga, 1990-e), Time Machine (macOS 10.5, 2007); tačne godine za
 proveru (<a href="BACKUP.sr.html">BACKUP.sr.md</a>).</li>
 <li>Koraci kodiranja 361 do 365, oko 10 čovek-meseci. Bez novih
-programa: Čuvar raste u DeLorean.</li>
+programa: Čuvar raste u Vremeplov.</li>
 </ul>
 <p><strong>Pomoć, tutorijal i „Ako prelazite sa…”</strong> (dodato 29.
 novembra 2026; detalji u <a href="HELP.sr.html">HELP.sr.md</a>)</p>
@@ -1331,7 +1336,7 @@ Inspirisano: Friend OS (Friend Software Labs, 2014/2017), FlowOS (veb
 desktop, 2020-te), noVNC (2010).</li>
 <li><strong>Kućni server [lite]:</strong> režim Podešavanja i Ormara:
 preslikani diskovi, deljenja <code>NAS:</code>, Jellyfin, kopije cele
-kuće (DeLorean), <strong>Kopija kod druga</strong> na NBPOS prijatelja,
+kuće (Vremeplov), <strong>Kopija kod druga</strong> na NBPOS prijatelja,
 nikad onlajn nalog. Inspirisano: HexOS (Eshtek, 2024), TrueNAS SCALE
 (2022), CrashPlan (Code42, 2007).</li>
 <li><strong>Gosti [lite]:</strong> slobodni sistemi (Haiku, AROS,
@@ -1431,7 +1436,7 @@ MiNT, Štamparski sto, Lila kontroler, Turbo crna, Noćna mačka</td>
 href="THEMES.sr.html">THEMES.sr.md</a>)</td>
 </tr>
 <tr class="even">
-<td>Pro alati: Hronos, Obnova, Brava, DeLorean (Čuvar), Traži,
+<td>Pro alati: Hronos, Obnova, Brava, Vremeplov (Čuvar), Traži,
 Riznica</td>
 <td>Lite (odeljak 3 gore)</td>
 </tr>
@@ -1614,7 +1619,7 @@ nikad ne dira</li>
 <li>Jedan video, tri posla: original bez gubitka, proksiji i AV1 objava
 u FilmCraft-u, <em>Konvertuj u…</em> desnim klikom na bilo koji
 video</li>
-<li>DeLorean: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto
+<li>Vremeplov: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto
 tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji
 svaki sistem može da otvori</li>
 <li>Pomoć koja zna odakle dolaziš: jedna pretraga za pomoć, menije,
@@ -1638,7 +1643,8 @@ zabava:</strong> igre, retro, Skrivena škrinja.</li>
 radi.</em> · <em>Najbolji fajlovi su tvoji: da ih gledaš, koristiš i
 praviš.</em> · <em>Majstor za sve.</em> · <em>Lako čuvanje
 podataka.</em> · <em>Put kroz vreme: nazad u prošlost, lako; nazad u
-budućnost.</em> (DeLorean, <a href="BACKUP.sr.html">BACKUP.sr.md</a>)</li>
+budućnost.</em> (Vremeplov, <a
+href="BACKUP.sr.html">BACKUP.sr.md</a>)</li>
 <li>Gde se pojavljuje: ispod naslova README-a i u brošuri; na
 <strong>ekranu pri paljenju</strong> ispod imena <em>Neo Boing Platinum
 OS</em> (sitnim slovima, u planu uz komad platine, <a

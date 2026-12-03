@@ -146,6 +146,28 @@ with the effects off at 1024 x 768 or 1920 x 1080, 24 bits, and Vulkan
 programs are not offered. The processor side is in <a
 href="INSTALLER.html">INSTALLER.md</a>, section <em>Neo for Retro
 PC</em>.</p>
+<p><strong>The oldest cards, plainly</strong> (answer of 29 November
+2026): NBPOS has <strong>no special support for 3dfx Voodoo
+cards</strong> (1996 to 2000), <strong>AGP</strong> or plain
+<strong>PCI</strong> graphics, and none is planned. What every card gets
+is the <strong>boot framebuffer</strong>: on a BIOS PC GRUB sets a VESA
+(VBE) mode from the card's own BIOS, on a UEFI PC it takes the GOP mode.
+The ISO asks for 1920 x 1080; where the card or monitor does not offer
+it, the fallbacks are <strong>1024 x 768</strong> and <strong>800 x
+600</strong> (how GRUB picks the nearest VBE mode on real old cards is
+to be checked). On the framebuffer the desk is drawn by the processor,
+with the effects off. Neo RTG's own profile, with acceleration, is
+switched on <strong>only where a driver exists</strong>: a Mesa driver
+in the Linux driver domain (OpenGL 2.1 on GeForce 6 and 7, Radeon X1000,
+GMA X3100 and later; Vulkan on newer cards) or the light native display
+driver (G3). An AGP GeForce 6 or 7 or Radeon X1000 in an early Athlon 64
+or Pentium 4 board is served like its PCI Express sister, through the
+same Mesa driver (to be tested when a tester has one). 3dfx's Glide
+lives on only as a retro mode in Arcade, through a Glide wrapper on
+Vulkan or OpenGL, never as a driver for a Voodoo card. The processor
+side and the full minimum / recommended / target table are in <a
+href="INSTALLER.html">INSTALLER.md</a>, section <em>The oldest x86-64
+PC</em>.</p>
 <h2 id="graphics-by-level-minimum-optimal-maximum">Graphics by level
 (Minimum, Optimal, Maximum)</h2>
 <ul>

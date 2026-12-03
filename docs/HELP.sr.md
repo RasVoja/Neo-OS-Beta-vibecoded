@@ -67,7 +67,7 @@ Vlasnikov cilj: pomoć i pretraga koje su **interaktivnije, privlačnije i intui
 
 - Pokreće se sam pri **prvom paljenju**, posle pitanja Neo Starter Packa ([ADVANCED.sr.md](ADVANCED.sr.md), X11). Svaki ekran može da se preskoči, a ceo obilazak da se prekine i nastavi.
 - Uvek ponovo dostupan iz **Pomoć › Prvi koraci** i iz **Podešavanja › Pomoć i tutorijal**.
-- Kratke, interaktivne lekcije sa slikama pravog interfejsa: pomeri i zatvori prozor, Traka i Neo meni, nađi fajl, sačuvaj dokument, promeni jezik, napravi prvu DeLorean kopiju ([BACKUP.sr.md](BACKUP.sr.md)), upoznaj Dijanu.
+- Kratke, interaktivne lekcije sa slikama pravog interfejsa: pomeri i zatvori prozor, Traka i Neo meni, nađi fajl, sačuvaj dokument, promeni jezik, napravi prvu Vremeplov kopiju ([BACKUP.sr.md](BACKUP.sr.md)), upoznaj Dijanu.
 - Posle prve lekcije postavi jedno pitanje, *Sa čega prelaziš?*, i doda odgovarajuću stranu odozdo u obilazak.
 
 ## Ako prelazite sa…
@@ -76,8 +76,8 @@ Strane koje olakšavaju prelaz: pokazuju **šta je isto, šta je drugačije i gd
 
 | Prelazite sa | Šta strana pokazuje |
 | --- | --- |
-| **Windows** | Start meni → Neo meni i Neo+Razmak; traka zadataka → Traka; Explorer → Ormar; Control Panel → Podešavanja; Ctrl+Alt+Del → Domar; slova diskova → imenovani diskovi (`DH0:`, `USB0:`); File History → DeLorean |
-| **macOS i klasični Mac OS** | Traka menija gore ostaje; Finder → Ormar; Spotlight → Neo+Razmak; Time Machine → DeLorean; tema Prvi Sto za ljubitelje System 7 ([CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)) |
+| **Windows** | Start meni → Neo meni i Neo+Razmak; traka zadataka → Traka; Explorer → Ormar; Control Panel → Podešavanja; Ctrl+Alt+Del → Domar; slova diskova → imenovani diskovi (`DH0:`, `USB0:`); File History → Vremeplov |
+| **macOS i klasični Mac OS** | Traka menija gore ostaje; Finder → Ormar; Spotlight → Neo+Razmak; Time Machine → Vremeplov; tema Prvi Sto za ljubitelje System 7 ([CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)) |
 | **Linux** | Linux kutija za tvoje programe (Flatpak); školjka → Neo DOS ili Linux školjka; gde je otišao `~/.config` (`ENV:`); paketi → Riznica |
 | **AmigaOS, MorphOS, AROS** | Workbench → Sto; CLI i Shell → Neo DOS sa istim komandama; assign-ovi, `ENV:`/`ENVARC:`, ekrani i povlačenje ekrana; izgledi Workbench i Ambient ([AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [THEMES.sr.md](THEMES.sr.md)) |
 | **Sinclair QL, ZX Spectrum, Commodore 64 i 128** | Neo BASIC iz SuperBASIC-a i NextBASIC-a, navike `LOAD`/`SAVE`, izgledi ICE, Spectrum i GEOS, emulatori u Arkadi ([NEO-BASIC.sr.md](NEO-BASIC.sr.md), [THEMES.sr.md](THEMES.sr.md)) |

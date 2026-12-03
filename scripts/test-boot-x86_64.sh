@@ -452,6 +452,14 @@ expect "^Neo memory score: [1-9][0-9]* (average MB/s / 10)."
 expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
+# The ICE Look (step 149): SETENV look ice draws the desk in the QL
+# colours while everything runs, UNSETENV look goes back to Neo Silver.
+input='setenv look ice\runsetenv look\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
+expect "Look: ICE Look"
+expect "Look: Neo Silver"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
 # the disk, DELETE will not take it without FORCE, and the next boot loads
 # it into ENV: by itself.
