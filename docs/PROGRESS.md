@@ -2652,9 +2652,10 @@ The owner's order; no new features until these are done.
 | 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
 | 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
-| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
@@ -2795,6 +2796,25 @@ were unknown commands.
 - Test: the TEMP: boot types `t:`, `assign`, `temphours`, `temphours 2`; a
   boot types `restart` and the PC resets.
 
+## Steps 148, 149 (rest) and 442: the look chooser, the QL gadgets and AVAIL the Amiga way (3 December 2026)
+
+The owner's order, item 4, coded as the next milestone (*"code until the next milestone"*, 3 December 2026), with step 442 from group 1.
+
+**Step 148, the look chooser.** Neo DOS `LOOKMENU` (also `LOOKS`, `IZGLED`) lists Neo Silver, ICE Look, ICE 8 and Roots; a number switches the desk at once and keeps the look in `ENVARC:look`, which the boot screen reads too. `A` asks at every start (`ENVARC:lookmenu on`), `N` never; Enter alone goes on. At start the chooser comes only when `lookmenu` is on, before the startup sequence, so a normal start does not wait (fully optional, as the roadmap says). The Neo menu has a new item *Look at start* (owner's rule: every new feature gets a menu item), which brings Neo DOS to the front and runs `LOOKMENU`. Since the looks now change on the fly (step 151), there is no need to restart. Inspired by: the session menu of Linux login screens (GDM, LightDM, 2000s), Early Startup Control (AmigaOS Kickstart 2.0, 1990).
+
+**Step 149, the rest of the early ICE Look.**
+- **ICE 8** (Q2): a fourth look with the Sinclair QL's MODE 8 colours: blue desk, cyan strips, magenta borders, yellow Bar, black ink on white paper. `SETENV look ice8` (also `ql8`, `mode8`), the chooser, Neo+L, the Bar's look button and the Neo menu (order: Neo Silver, ICE Look, ICE 8, Roots). The boot screen uses the ICE colours for it. Inspired by: Sinclair QL MODE 8 (1984).
+- **QL gadgets** (Q5): in both ICE looks the title strip carries flat square gadgets drawn the QL way: **Move** (four arrows, left; dragging the title moves), **Esc** (cross on a solid square), **Sleep** (zZ, to the Bar) and the screen box at the right, and a **Resize** corner mark at the bottom right. Same places and clicks as in every look. Inspired by: the QJump Pointer Environment's Move, Resize, Sleep and Esc (Sinclair QL, 1986).
+- **RESET** (Q12): in the ICE looks a small square in the strip colour sits on the Bar left of Dijana; a click opens a QL information window *RESET: Restart, Shut down, Cancel*. Ctrl+Neo+Neo stays as in every look. The optional *F1 Desk / F2 Neo DOS* start question is not done (off by default anyway). Inspired by: the reset button on the side of the Sinclair QL (1984).
+- Not done: the **Neo QL font** stays in step 267, with the stipples and sounds.
+
+**Step 442, `AVAIL` the Amiga way.** `AVAIL` now starts with one table: **VRAM** (the CHIP of today), **RAM** (the FAST) and **DISK** (`DH0:`), each with available, in use and maximum in MiB, then every volume as before. `AVAIL VRAM` (or `CHIP`, `FAST`, `DISK`) shows one row, `AVAIL FUN` adds a wink line (*Plenty of CHIP and FAST left, the Guru stays asleep.*). The kernel notes the first graphics card at boot (class 0x03) and its largest memory BAR, the part of the VRAM the processor can reach; kernel call 28 with `which = 7` (`HW_VIDEO`). Honest limit: on the Arc B580 without Resizable BAR this is 256 MiB, not the card's 12 GB; the whole card comes with its own driver (Neo RTG, steps 333 to 336). The screen in use is the boot loader's framebuffer. `MEM` keeps its GB and percent. Inspired by: AmigaDOS `AVAIL` (Commodore, 1985).
+
+- Tests (QEMU): `LOOKMENU` picks ICE Look and saves it, `A` turns the chooser on; the next boot shows the ICE boot screen, asks first and takes ICE 8; `SETENV look ice8`; a mouse click on RESET in the ICE Look, then Restart, restarts the PC; `AVAIL`, `AVAIL VRAM`, `AVAIL FUN` (QEMU's VGA shows 16 MiB). The Neo menu test clicks one row higher for About (the new item).
+- On the real PC: REAL-PC-TEST section 4o.
+- Next in the owner's order: item 5 (RAD: level 3), then Cyrillic 372-373 and *Ја волим Србију* 590-597.
+
+
 ## Step 142: the first-steps tour (3 December 2026)
 
 The owner's list of 29 November 2026 asked for an interactive tutorial at the
@@ -2821,7 +2841,7 @@ This is the first slice of step 366.
   1992).
 - Test: a boot clicks Next and Skip with the mouse only; Neo DOS then says
   `Saved tour=done to ENVARC:`, `ENVARC` lists it, `TOUR AGAIN` and `TOUR`
-  answer. The kernel's window test clicks About in the nine-item menu.
+  answer. The kernel's window test clicks About in the ten-item menu.
 - About 80 hours.
 
 ## Step 143: the pointer, white with a black edge (3 December 2026)

@@ -213,6 +213,47 @@ pub fn init() -> (usize, usize) {
     (n, buses)
 }
 
+/// The graphics card the PCI bus shows (step 442): its vendor:device id
+/// and its largest memory BAR, the part of its memory (VRAM) the
+/// processor can reach. Found once at boot, before the desk draws, as
+/// sizing a BAR switches its decoding off for a moment.
+static VIDEO: SpinLock<Option<(u32, u64)>> = SpinLock::new(None);
+
+/// Notes the first display controller (class 0x03) and its largest BAR.
+pub fn note_video() {
+    let Some(f) = find(|f| f.class >> 16 == 0x03) else { return };
+    let mut largest = 0;
+    let mut n = 0;
+    while n < 6 {
+        let wide = f.read(0x10 + 4 * n) & 0x7 == 0x4;
+        if let Some(bar) = f.mem_bar(n) {
+            largest = largest.max(bar.size);
+        }
+        n += if wide { 2 } else { 1 };
+    }
+    *VIDEO.lock() = Some((f.id, largest));
+}
+
+/// For AVAIL and MEM (kernel call 28, `which` 7): one line of words,
+/// `id=8086:e20b aperture=<bytes> screen=<bytes> mode=<w>x<h>`; with no
+/// graphics card on the bus only the screen.
+pub fn video_text() -> alloc::string::String {
+    let (w, h, pitch) = crate::display::mode();
+    let screen = h * pitch;
+    match *VIDEO.lock() {
+        Some((id, aperture)) => alloc::format!(
+            "id={:04x}:{:04x} aperture={} screen={} mode={}x{}\n",
+            id & 0xFFFF,
+            id >> 16,
+            aperture,
+            screen,
+            w,
+            h
+        ),
+        None => alloc::format!("aperture=0 screen={} mode={}x{}\n", screen, w, h),
+    }
+}
+
 /// The first function `wanted` accepts.
 pub fn find(wanted: impl Fn(&Function) -> bool) -> Option<Function> {
     FUNCTIONS.lock().iter().find(|f| wanted(f)).copied()
