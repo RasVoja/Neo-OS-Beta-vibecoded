@@ -44,7 +44,7 @@ The owner tests every ISO on the Threadripper with the Arc B580. Anything that m
 | 140 | **`GRAB:`**, the screen recorder, saving to `TEMP:` and to FAT32 or NTFS sticks | Amiga screen grabbers (1980s, to be checked) | 0.5 pm | done as steps 520 to 525 (`GRAB`, `RECORD`; FAT32 and NTFS sticks are step 526) |
 | 141 | **`TEMP:` cleaning by itself** at start and when space runs low | AmigaOS `T:` in `RAM:` (1985) | 0.3 pm | done as steps 523 to 525 (`TEMP:`, `TEMPHOURS`) |
 | 142 | First-start **tutorial** from the Help menu (first slice of step 366) | Mac OS Guided Tour (Apple, 1980s), AmigaGuide (1992) | 0.5 pm | done (3 December 2026): five pages, Help, Neo menu, `TOUR` |
-| 143 | **Pointer** white with a black edge (first slice of steps 370 and 371) | Amiga Workbench pointer editor (1985) | 0.3 pm | planned |
+| 143 | **Pointer** white with a black edge (first slice of steps 370 and 371) | Amiga Workbench pointer editor (1985) | 0.3 pm | done (3 December 2026) |
 | 144 | **Guru Meditation** screen: a crash says what happened, with a code and a calm way back | Amiga Guru Meditation (Commodore, 1985); RISC OS error boxes (Acorn, 1987) | 0.5 pm | first part done (2 December 2026); the desk window is steps 490 to 494 |
 | 145 | Grey Office (NT 4.0 and 2000) and Clear Grey (MATE) as a small preview (slice of steps 316 and 319, group 4) | Windows NT 4.0 (1996), MATE (2011) | 0.5 pm | planned |
 | 146 | **Sound**: HDA → ALSA → PipeWire, the first slice of Sonic Weapon | Amiga AHI (1996), ALSA (1998), PipeWire (2017) | 1.5 pm | planned |
