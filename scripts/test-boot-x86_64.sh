@@ -406,7 +406,7 @@ expect "^Kernel: Fortress "
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.4 (30.11.2026)"
+expect "^  terminal 0.5 (3.12.2026)"
 expect "^  crash 0.2 (29.11.2026)"
 # The third report (30 November 2026): runner's whole $VER string, AVAIL
 # only what is free, PROCS the processes.
@@ -434,11 +434,15 @@ expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # The ICE Look (step 149): SETENV look ice draws the desk in the QL
 # colours while everything runs, UNSETENV look goes back to Neo Silver.
-input='setenv look ice\runsetenv look\rendcli\r'
+input='setenv look ice\rsetenv look roots\ronelove\ririe\runsetenv look\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
 expect "Look: ICE Look"
+# Roots (step 382) and two of its eggs (step 385).
+expect "Look: Roots"
+expect "^One love. Neo is for everyone."
+expect "Irie! Everything is all right."
 expect "Look: Neo Silver"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
 # the disk, DELETE will not take it without FORCE, and the next boot loads
@@ -466,7 +470,7 @@ expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
 expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
-expect "^terminal 0.4 (30.11.2026)"
+expect "^terminal 0.5 (3.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.

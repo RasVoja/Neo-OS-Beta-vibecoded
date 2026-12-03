@@ -1963,6 +1963,46 @@ fn koan() {
     println!("{}", KOANS[i]);
 }
 
+/// Roots eggs (step 385, docs/RASTA-THEME.md): our own lines and folk
+/// sayings only, no lyrics. Inspired by: `fortune` (Unix, 1979), the dub
+/// echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
+const ONELOVE: &[&str] = &[
+    "      .-------.",
+    "    .'  .---.  '.",
+    "   /   / (o) \\   \\     33 1/3",
+    "   \\   \\  '  /   /",
+    "    '.  '---'  .'",
+    "      '-------'",
+    "One love. Neo is for everyone.",
+    "Jedna ljubav. Neo je za svakoga.",
+];
+const ROOTS: &[&str] = &[
+    "        \\|/ \\|/",
+    "       --(  *  )--",
+    "         \\ | /",
+    "   ~~~~~~~~|~~~~~~~~",
+    "     BOOT: | DH0:",
+    "      RAM: | RAD:",
+    "      /  / | \\  \\",
+    "A tree without roots does not stand. (folk saying)",
+    "Drvo bez korena ne stoji. (narodna)",
+];
+const DUB: &[&str] = &[
+    "Dub!",
+    "    dub ...",
+    "        dub . . .",
+    "            d u b   .   .   .",
+    "Echo on the line, as a sound system does it.",
+];
+const SKANK: &[&str] = &[
+    "  \\o/    o     \\o    o/   \\o/",
+    "   |    /|\\    |\\   /|     |",
+    "  / \\   / \\   / \\   / \\   / \\",
+    "  . chk . chk . chk . chk .   (the off-beat)",
+    "Dijana skanks on the off-beat. Dijana igra na kontra-dobu.",
+];
+const IRIE: &[&str] = &["  [ OK ]  Irie! Everything is all right.", "  [ OK ]  Irie! Sve je u redu."];
+
 fn easter_egg(lines: &[&str]) {
     for l in lines {
         println!("{}", l);
@@ -2479,8 +2519,17 @@ fn set_var(arg: &str) {
     // The look of the desk (step 149): SETENV look ice, or silver.
     if name.eq_ignore_ascii_case("look") {
         let ice = ["ice", "ql", "icelook"].iter().any(|w| text.eq_ignore_ascii_case(w));
-        neo_rt::set_look(ice as u64);
-        println!("Look: {} (Neo+L switches it at once)", if ice { "ICE Look" } else { "Neo Silver" });
+        let roots = ["roots", "rasta", "reggae"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        let look = if ice {
+            1
+        } else if roots {
+            2
+        } else {
+            0
+        };
+        neo_rt::set_look(look);
+        let name = ["Neo Silver", "ICE Look", "Roots"][look as usize];
+        println!("Look: {} (Neo+L switches it at once)", name);
     }
 }
 
@@ -3081,6 +3130,16 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         println!("{:04}-{:02}-{:02} {:02}:{:02}:{:02} UTC", y, mo, d, h, mi, s);
     } else if is("plan9") {
         easter_egg(PLAN9);
+    } else if is("onelove") {
+        easter_egg(ONELOVE);
+    } else if is("roots") {
+        easter_egg(ROOTS);
+    } else if is("dub") {
+        easter_egg(DUB);
+    } else if is("skank") {
+        easter_egg(SKANK);
+    } else if is("irie") {
+        easter_egg(IRIE);
     } else if is("ulla") {
         easter_egg(ULLA);
     } else if is("boing") {

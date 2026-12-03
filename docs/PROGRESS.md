@@ -2415,6 +2415,14 @@ fly").
 - Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
   `nbpos-ice-look-preview.png` in the project files.
 
+## Steps 382 and 385 (first part): the Roots look and its eggs (2 December 2026)
+
+The owner gave the Rasta/Reggae look priority for the next test build (spec: RASTA-THEME.md, PR #126).
+
+- A third look on the same palette record as the ICE Look: sand windows, palm-wood lines, a vinyl-black to wood desk, a gold Bar; red, gold and green only as three thin stripes under each title bar and on top of the Bar, never as a flag. `SETENV look roots` (or `rasta`, `reggae`); **Win+L** goes Neo Silver → ICE → Roots → Neo Silver. Never the default.
+- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
+- Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
+- Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
 ## Agreed queue after the ICE Look (2 December 2026)
 
 The owner's order; no new features until these are done.
@@ -2430,3 +2438,11 @@ The owner's order; no new features until these are done.
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
+
+## Fixes from the ICE Look test (3 December 2026)
+
+The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: and RAD: work; three things about window size did not.
+
+- **The pointer shows a size arrow** (a diagonal double arrow) over a window's right or bottom edge and its corner, and while resizing.
+- **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
+- **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.

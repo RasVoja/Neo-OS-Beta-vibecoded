@@ -44,7 +44,7 @@
 #![no_std]
 #![no_main]
 
-use core::sync::atomic::{AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use neo_gfx::dijana;
 use neo_rt::{Error, Handle};
 
@@ -122,13 +122,45 @@ const ICE: Palette = Palette {
     bar: 0x00B000,
     border: 2,
 };
-/// 0 Neo Silver, 1 ICE Look.
+/// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
+/// lines, vinyl-black desk, gold Bar; red, gold and green only as three
+/// thin stripes (`stripes`), never as a flag. Optional, never the default.
+/// Inspired by: the red, gold and green of Rastafarian culture (Jamaica,
+/// from the 1930s), Jamaican sound system culture (1950s on).
+const ROOTS: Palette = Palette {
+    wall_top: 0x3A2616,
+    wall_bottom: 0x141414,
+    window: 0xF4E9D2,
+    page: 0xFFFBF2,
+    ink: 0x141414,
+    muted: 0x5A4632,
+    line: 0x7A4E2D,
+    accent: 0x1E8C3A,
+    amber: 0xC8102E,
+    tile: 0xF4E9D2,
+    bar: 0xF2B705,
+    border: 2,
+};
+/// The Roots stripes, top to bottom.
+const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
+/// 0 Neo Silver, 1 ICE Look, 2 Roots.
 static LOOK: AtomicU64 = AtomicU64::new(0);
+/// How many looks Win+L goes through.
+const LOOKS: u64 = 3;
 fn pal() -> &'static Palette {
-    if LOOK.load(Ordering::Relaxed) == 1 {
-        &ICE
-    } else {
-        &SILVER
+    match LOOK.load(Ordering::Relaxed) {
+        1 => &ICE,
+        2 => &ROOTS,
+        _ => &SILVER,
+    }
+}
+
+/// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
+fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
+    if LOOK.load(Ordering::Relaxed) == 2 {
+        for (k, c) in ROOTS_STRIPES.iter().enumerate() {
+            s.rect(x, y + k as i32, w, 1, *c);
+        }
     }
 }
 
@@ -158,6 +190,31 @@ const ARROW: [&[u8; 12]; 19] = [
     b"       #o#  ",
     b"       ##   ",
 ];
+/// The pointer over a window's edge or corner (step 139): a diagonal
+/// double arrow, as the size gadget's own (the owner's report, 2.12.2026).
+const SIZE_ARROW: [&[u8; 12]; 19] = [
+    b"#####       ",
+    b"#oo#        ",
+    b"#oo#        ",
+    b"###o#       ",
+    b"#  #o#      ",
+    b"    #o#     ",
+    b"     #o#    ",
+    b"      #o#  #",
+    b"       #o###",
+    b"        #oo#",
+    b"        #oo#",
+    b"       #####",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+];
+/// The size arrow is shown instead of the arrow.
+static SIZE_POINTER: AtomicBool = AtomicBool::new(false);
 const ARROW_W: i32 = 12;
 const ARROW_H: i32 = 19;
 
@@ -177,6 +234,8 @@ struct Compositor {
     back: *const u32,
     /// Where the arrow is on the screen.
     arrow: Option<(i32, i32)>,
+    /// The size arrow is drawn now (SIZE_POINTER when last drawn).
+    size_shape: bool,
     /// Pixels copied to the screen, for the log and tests.
     copied: u64,
 }
@@ -218,7 +277,8 @@ impl Compositor {
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
-                        match ARROW[dy as usize][dx as usize] {
+                        let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
+                        match shape[dy as usize][dx as usize] {
                             b'#' => c = 0x000000,
                             b'o' => c = pal().page,
                             _ => {}
@@ -241,9 +301,11 @@ impl Compositor {
     /// Moves the arrow: the old place gets the desk back, the new one the
     /// arrow.
     fn move_arrow(&mut self, to: Option<(i32, i32)>) {
-        if to == self.arrow {
+        let size_shape = SIZE_POINTER.load(Ordering::Relaxed);
+        if to == self.arrow && size_shape == self.size_shape {
             return;
         }
+        self.size_shape = size_shape;
         let old = self.arrow;
         self.arrow = to;
         for (x, y) in [old, to].into_iter().flatten() {
@@ -385,8 +447,13 @@ const MAX_CONTENT: (i32, i32) = (640, 400);
 #[derive(Clone, Copy)]
 struct Content {
     pixels: *const u32,
+    /// What the program draws now (it may change, up to `cap`).
     w: i32,
     h: i32,
+    /// The shared block's own size: pixels per row and rows (a program
+    /// that follows its window's size, as Neo DOS, asks for a larger one).
+    stride: i32,
+    cap_h: i32,
     /// The program that owns it.
     owner: u64,
     /// Where its events go, if it asked for them.
@@ -435,9 +502,15 @@ const EDGE: i32 = 6;
 /// The smallest inside a window is resized to.
 const MIN_W: i32 = 120;
 const MIN_H: i32 = 40;
-/// Two presses on a title bar this many turns apart (20 ms each) are a
-/// double click.
-const DOUBLE_CLICK_TURNS: u32 = 25;
+/// Two presses on a title bar this many clock ticks apart (10 ms each)
+/// are a double click. The clock, not the turns of the loop: on a real PC
+/// a turn can be much shorter or longer (the owner's report, 2.12.2026).
+const DOUBLE_CLICK_TICKS: u32 = 50;
+
+/// The clock in ticks (100 a second).
+fn ticks() -> u32 {
+    neo_rt::stats().map(|s| s.ticks as u32).unwrap_or(0)
+}
 
 /// Memory for a `w` x `h` picture, or null.
 fn picture_memory(w: i32, h: i32) -> *mut u32 {
@@ -513,7 +586,7 @@ impl Window {
         for row in (cy0 - oy).max(0)..(cy1 - oy).min(c.h.min(vh)) {
             for col in (cx0 - ox).max(0)..(cx1 - ox).min(c.w.min(vw)) {
                 // Inside the shared block, whose size was checked.
-                let px = unsafe { c.pixels.add((row * c.w + col) as usize).read_volatile() };
+                let px = unsafe { c.pixels.add((row * c.stride + col) as usize).read_volatile() };
                 s.put(ox + col, oy + row, px & 0xFF_FFFF);
             }
         }
@@ -1102,6 +1175,7 @@ fn task_name(w: &Window) -> &str {
 fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     s.rect(0, desk_h() - 40, desk_w(), 40, pal().bar);
     s.rect(0, desk_h() - 41, desk_w(), 1, pal().line);
+    stripes(s, 0, desk_h() - 40, desk_w());
     // Dijana's head is the logo, then the name: together the Neo menu's
     // button, lit while the menu is open.
     if MENU_OPEN.load(Ordering::Relaxed) {
@@ -1164,6 +1238,7 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
     }
     s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
+    stripes(s, x + 2, y + TITLE_H - 3, w - 4);
     let (cx, cy) = close_dot(w);
     s.rect(x + cx - 6, y + cy - 6, 13, 13, pal().page);
     s.frame(x + cx - 6, y + cy - 6, 13, 13, pal().line);
@@ -1701,7 +1776,7 @@ impl Desk {
 
     /// The next frame of a slide; returns the area to draw (step 129).
     /// Draws everything in `look` from now on (0 Neo Silver, 1 ICE Look,
-    /// step 149); true if it changed.
+    /// step 149, 2 Roots, step 382); true if it changed.
     fn set_look(&mut self, look: u64) -> bool {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
@@ -1831,6 +1906,14 @@ impl Desk {
     /// or tells its program about a click inside.
     fn pointer(&mut self, (px, py): (i32, i32), buttons: u64) -> Option<Rect> {
         let pressed = buttons & !self.buttons & 3;
+        // Over a program window's right or bottom edge (or resizing): the
+        // size arrow (the owner's report, 2.12.2026).
+        let over_edge = self.sizing.is_some()
+            || self.hit((px, py)).and_then(|i| self.windows[i]).is_some_and(|w| {
+                let ((x, y), (ww, wh)) = (w.at, w.size());
+                w.content.is_some() && py >= y + TITLE_H && (px >= x + ww - EDGE || py >= y + wh - EDGE)
+            });
+        SIZE_POINTER.store(over_edge, Ordering::Relaxed);
         self.buttons = buttons;
         let (lx, ly, lw, lh) = layout_box_at();
         if pressed & 1 != 0 && (lx..lx + lw).contains(&px) && (ly..ly + lh).contains(&py) {
@@ -1913,14 +1996,15 @@ impl Desk {
                 }
                 if py < y + TITLE_H {
                     if pressed & 1 != 0 {
+                        let now = ticks();
                         let double = self
                             .last_title
-                            .is_some_and(|(seq, t)| seq == w.seq && self.turns.wrapping_sub(t) <= DOUBLE_CLICK_TURNS);
+                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
                         if double && w.content.is_some() {
                             self.last_title = None;
                             return Some(union(dirty.unwrap_or(w.area()), self.zoom(i)));
                         }
-                        self.last_title = Some((w.seq, self.turns));
+                        self.last_title = Some((w.seq, now));
                         self.grab = Some((i, w.at, (px - x, py - y)));
                     }
                 } else if let Some(Content { events: Some(port), w: cw, h: ch, .. }) = w.content {
@@ -2150,11 +2234,19 @@ impl Desk {
     fn open(&mut self, owner: u64, size: u64, handle: Option<neo_rt::Handle>) -> Option<Rect> {
         let handle = handle?;
         let (w, h) = ((size >> 16) as i32 & 0xFFFF, size as i32 & 0xFFFF);
+        // Bits 32 to 63: the block's own size, when it is larger than what
+        // is drawn at first (a window that follows its size, step 139).
+        let (bw, bh) = match ((size >> 48) as i32 & 0xFFFF, (size >> 32) as i32 & 0xFFFF) {
+            (0, _) | (_, 0) => (w, h),
+            (bw, bh) => (bw.max(w), bh.max(h)),
+        };
         let slot = self.windows.iter().position(|w| w.is_none());
         let bytes = neo_rt::file_size(handle).ok();
-        let fits = bytes.is_some_and(|b| b >= (w * h * 4) as u64);
+        let fits = bytes.is_some_and(|b| b >= (bw * bh * 4) as u64);
         let ok = slot.is_some()
             && fits
+            && bw <= MAX_DESK_W
+            && bh <= MAX_DESK_H
             && (1..=MAX_CONTENT.0).contains(&w)
             && (1..=MAX_CONTENT.1).contains(&h)
             && self.windows.iter().flatten().all(|win| win.content.is_none_or(|c| c.owner != owner));
@@ -2184,7 +2276,8 @@ impl Desk {
             None => None,
         };
         self.seq += 1;
-        let content = Some(Content { pixels: pixels as *const u32, w, h, owner, events, asked: false });
+        let content =
+            Some(Content { pixels: pixels as *const u32, w, h, stride: bw, cap_h: bh, owner, events, asked: false });
         let pic = picture_memory(ow, oh);
         let win =
             Window { at, title, seq: self.seq, hidden: false, content, pic, stale: true, view: None, restore: None };
@@ -2196,10 +2289,22 @@ impl Desk {
 
     /// The area of `owner`'s window, to show what it drew; its picture is
     /// made again before the next drawing.
-    fn drawn(&mut self, owner: u64) -> Option<Rect> {
+    /// `size` not 0: the program draws at a new size now (width << 16 |
+    /// height, within its block), after its window was resized.
+    fn drawn(&mut self, owner: u64, size: u64) -> Option<Rect> {
         let screen = self.screen;
         let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
+        let old = w.area();
+        if size != 0 {
+            if let Some(c) = w.content.as_mut() {
+                c.w = ((size >> 16) as i32 & 0xFFFF).clamp(1, c.stride);
+                c.h = (size as i32 & 0xFFFF).clamp(1, c.cap_h);
+            }
+        }
         w.stale = true;
+        if size != 0 {
+            return Some(union(old, w.area()));
+        }
         Some(match screen {
             Some(sc) if sc.seq == w.seq => (0, sc.y, desk_w(), desk_h() - sc.y),
             _ => w.area(),
@@ -2239,7 +2344,7 @@ fn neo_main() -> i64 {
     // The mode is desk_w() x desk_h() at 32 bits, the whole framebuffer is mapped, and
     // the back buffer is as large.
     let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
-    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, copied: 0 };
+    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, copied: 0 };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
         at: (90, 100),
@@ -2442,13 +2547,13 @@ fn neo_main() -> i64 {
                 neo_rt::LOOK => {
                     // A new look (SETENV look ice): every window and tile
                     // is drawn again in it, while everything keeps running.
-                    if desk.set_look((m.a0 == 1) as u64) {
+                    if desk.set_look(if m.a0 < LOOKS { m.a0 } else { 0 }) {
                         add(full_at());
                     }
                 }
                 neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'l') => {
-                    // Neo+L: the other look, at once.
-                    let other = LOOK.load(Ordering::Relaxed) ^ 1;
+                    // Neo+L: the next look, at once.
+                    let other = (LOOK.load(Ordering::Relaxed) + 1) % LOOKS;
                     if desk.set_look(other) {
                         add(full_at());
                     }
@@ -2481,7 +2586,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::WINDOW_DRAWN => {
-                    if let Some(r) = desk.drawn(m.sender) {
+                    if let Some(r) = desk.drawn(m.sender, m.a0) {
                         add(r);
                     }
                 }
