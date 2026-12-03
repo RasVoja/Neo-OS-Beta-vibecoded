@@ -2387,6 +2387,21 @@ fly").
 - Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
   `nbpos-ice-look-preview.png` in the project files.
 
+## Agreed queue after the ICE Look (2 December 2026)
+
+The owner's order; no new features until these are done.
+
+| Order | What | Steps | State |
+| --- | --- | --- | --- |
+| 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146 (other threads) | in progress |
+| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
+| 8 | Test list joined with the task list | at ISO 146 | queued |
+
 ## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
 
 The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either

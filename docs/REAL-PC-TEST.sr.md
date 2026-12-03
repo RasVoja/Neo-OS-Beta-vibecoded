@@ -92,7 +92,8 @@ Fotografiši svaku stranu `BOOTLOG`-a i ispis komandi `USB` i `PCI`, pa otkucaj 
 | U Neo DOS-u otkucaj `abc`, pa Ctrl+X | red se obriše (AmigaDOS); Ctrl+A i Ctrl+E idu na početak i kraj reda, Ctrl+C ga odbacuje uz `***Break` | koji taster nije uradio ništa |
 | Numerička tastatura, Page Up/Down, F1 do F4 | numerička kuca cifre (Num Lock se smatra uključenim); ostali još ništa ne rade, ali više ne kucaju zalutala slova | |
 | Otvori prozor programa (Neo meni, O sistemu; ili `RUN hello-window`), klikni njegov X | zatvori se; dva klika na X kod programa koji se zaglavio: zatvori se svejedno | fotografiju ako prozor ostane |
-| `CPU` | na Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 jezgara, po dve niti), svaki sa nekim poslovima iz samoprovere (`neo.test`) ili 0 pri običnom startu | ispis `CPU` i `BOOTLOG SMP` |
+| `CPU` | na Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 jezgara, po dve niti), svaki sa nekim poslovima iz samoprovere (`neo.test`) ili 0 pri običnom startu (već provereno u ranijim izveštajima, kao i `USB`) | ispis `CPU` |
+| `BOOTLOG SMP` (novi test) | jedan red: **SMP: 24 processors listed, 24 running (local APIC IDs …)**, bez „did not start" i bez „only the first is used" | fotografiju tog reda |
 | Brzo vuci prozor po ekranu | glatkije nego pre: ekran se sad piše u naletima (write-combining) | javi ako je gore, ili ako slika „cepa" |
 
 Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`, krivac su ostala jezgra: u GRUB meniju pritisni `e`, dodaj ` neo.onecpu` na kraj reda `multiboot2` i pritisni F10; javi nam.
@@ -101,7 +102,7 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 
 | Probaj | Očekuj | Ako ne radi, pošalji |
 | --- | --- | --- |
-| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` i `BOOTLOG SMP` |
+| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` |
 | Brzo vuci prozor programa (`RUN hello-window`) | prati strelicu; program ga ne crta ponovo | reci ako kasni ili ostavlja tragove |
 | Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Win+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
 | Povuci naslovnu traku ekrana nadole i pusti | Sto se vidi iznad njega, ekran ostaje gde si ga pustio | fotografiju |
