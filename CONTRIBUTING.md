@@ -20,6 +20,18 @@ Thank you for wanting to help. This guide covers building the system, testing it
 
 Each script builds the kernel and the user programs. It then boots QEMU with different kernel command lines: the self-test, deliberate crashes, and Neo DOS sessions typed through QEMU's monitor. It checks every line it expects and ends with `BOOT TEST PASSED`. CI (`.github/workflows/boot.yml`) runs both scripts on every push and pull request, and also checks formatting.
 
+### AMD64 first, ARM later
+
+The owner's rule since 3 December 2026: x86_64 (AMD64) is made right first, and full ARM testing comes at the end.
+
+| What | Rule |
+| --- | --- |
+| AArch64 build | Must pass in CI, as before |
+| AArch64 boot test | Runs in CI, but a failure does not block a merge (shown as a warning) |
+| New features | Coded for x86_64 first; on AArch64 a simple "not here yet" stub behind `cfg` |
+
+The AArch64 code is still built and booted on every push, so drift shows early; it is only not a merge blocker while nobody can test ARM hardware.
+
 To use the system yourself:
 
 ```sh
