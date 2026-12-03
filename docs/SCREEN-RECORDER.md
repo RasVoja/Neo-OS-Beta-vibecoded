@@ -19,7 +19,7 @@ Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM
 
 - `GRAB` takes one picture of the whole screen into `TEMP:grab-001.qoi`. `GRAB DH0` puts it on the disk instead (`DH0:t/`).
 - `RECORD 60` records the screen for 60 seconds, 5 pictures a second, **while you keep working**: the recorder is a thread of its own in the kernel, so the desk, the mouse and every program carry on. `RECORD 30 10` takes 10 pictures a second (1 to 10, up to 600 seconds, 1 800 pictures a take). `RECORD 60 5 DH0` records to the disk. `RECORD STOP` ends it sooner; `RECORD` alone tells how far it is (`Recording take 01: 42 pictures so far`) or what the last take holds, and how fast this computer really took the pictures (`They took 19.8 s: 5.0 pictures a second`).
-- Pictures are **QOI** files (*Quite OK Image*): lossless, simple enough to write inside the kernel, and read by ffmpeg, GIMP, ImageMagick and most viewers. A take is `rec-01-0001.qoi`, `rec-01-0002.qoi` and so on. A full 1920 × 1080 desk is about 100 to 300 KB a picture, an 800 × 600 one about 30 KB.
+- Pictures are **QOI** files (*Quite OK Image*): lossless, simple enough to write inside the kernel, and read by ffmpeg, GIMP, ImageMagick and most viewers. A take is `rec-01-0001.qoi`, `rec-01-0002.qoi` and so on. A full 1920 × 1080 desk is about 50 to 150 KB a picture (65 KB on the test PC: flat colours pack well), an 800 × 600 one about 25 KB.
 - On any computer with ffmpeg (5.1 or newer), `scripts/rec-to-video.sh` turns a take into an MP4 (H.264) that every phone, browser and video site plays: give it the folder with the pictures, or the Neo disk image straight from QEMU:
 
   ```sh
@@ -27,6 +27,7 @@ Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM
   scripts/rec-to-video.sh dh0.img 1 5 promo.mp4   # a RECORD ... DH0 in QEMU
   ```
 
+- Pictures are read from the display service's back buffer (the desk drawn in ordinary RAM), with the pointer's arrow laid on top, not from video memory: reading video memory back takes about a second per picture on a real card. A take lasts the seconds asked for; a computer slower than the rate asked skips pictures instead of running longer (fixed after the S-151b test, 3 December 2026).
 - Privacy: only Neo DOS on the console may take pictures of the screen (a program needs the console's handle, as for `USB` and `PCI`). Later, Lock asks the user once per program and shows a red dot on the Bar for as long as anything records.
 - Tested in CI (`scripts/test-boot-x86_64.sh`): the kernel's self-test turns a picture into QOI and back and checks every pixel, then checks a picture of the real screen; a boot types `GRAB`, a two-second `RECORD` (10 pictures), `DIR TEMP:`, `TEMP`, `TEMP CLEAN` and `GRAB DH0`, and the picture is read back from the disk with tar.
 - *Inspired by: the QOI format (Dominic Szablewski, 2021); Grabbit, the screen grabber (Amiga, 1987); Shift-Cmd-5 screen recording (macOS Mojave, 2018); the Xbox Game Bar (Windows 10, 2015); Steam's game recording (2024).*

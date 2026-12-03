@@ -51,6 +51,42 @@ pub fn desk() -> (u64, u64) {
     (w.clamp(WIDTH, MAX_DESK.0), h.clamp(HEIGHT, MAX_DESK.1))
 }
 
+/// The display service's back buffer (the desk drawn in ordinary RAM):
+/// the first shared block of the desk's size it makes. The screen
+/// recorder reads pictures from here, not from the framebuffer: reading
+/// video memory back is very slow on real cards (about a second for a
+/// 1920 x 1080 screen on the Threadripper test PC, 3 December 2026),
+/// while this is plain RAM.
+static BACK: crate::sync::SpinLock<Option<Arc<process::Shared>>> = crate::sync::SpinLock::new(None);
+
+/// Pages of the desk's back buffer.
+fn back_pages() -> u64 {
+    let (w, h) = desk();
+    (w * h * 4).div_ceil(mem::PAGE_SIZE)
+}
+
+/// Called for every shared block a program makes: the display service's
+/// first one of the desk's size is its back buffer.
+pub fn note_shared(sh: &Arc<process::Shared>) {
+    if sched::current_name() != NAME || sh.pages != back_pages() {
+        return;
+    }
+    let mut back = BACK.lock();
+    if back.is_none() {
+        *back = Some(sh.clone());
+    }
+}
+
+/// The desk's back buffer while the display service runs: its address
+/// (RAM is identity mapped for the kernel), width and height in pixels;
+/// a line is `width` pixels.
+pub fn back() -> Option<(u64, u64, u64)> {
+    let back = BACK.lock();
+    let sh = back.as_ref()?;
+    let (w, h) = desk();
+    Some((sh.phys, w, h))
+}
+
 /// Pages of the whole screen (what the service may map).
 pub fn pages() -> u64 {
     let (_, h, pitch) = mode();
@@ -308,6 +344,7 @@ pub fn start() -> Option<(u64, Arc<ipc::Port>)> {
     // turn of the service): a lost press or release breaks a click or a
     // drag (step 139).
     let control = ipc::Port::new(256);
+    *BACK.lock() = None;
     let id = process::spawn_elf("display", file, caps(fb, &control), false).ok()?;
     crate::pointer::set_sink(Some(control.clone()));
     crate::input::set_layout_sink(Some(control.clone()));
@@ -339,6 +376,8 @@ pub fn stop((id, control): (u64, Arc<ipc::Port>), good_night: bool) -> Stopped {
     ipc::withdraw(NAME);
     control.send(ipc::Message::new(QUIT, [if good_night { GOOD_NIGHT } else { 0 }, 0, 0]));
     let code = process::wait(id);
+    // Its back buffer goes back to the frame allocator.
+    *BACK.lock() = None;
     // A program that was stopped answers with a negative code.
     if code < 0 {
         return Stopped { redraws: code, tips: 0, pictures: 0, moves: 0 };
