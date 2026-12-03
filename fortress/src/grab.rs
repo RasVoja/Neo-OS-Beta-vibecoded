@@ -1,4 +1,4 @@
-//! Screen grab and the screen recorder (steps 436 to 438).
+//! Screen grab and the screen recorder (steps 520 to 522).
 //!
 //! `GRAB` in Neo DOS takes one picture of the whole screen; `RECORD` takes
 //! a picture a few times a second, in a kernel thread, while you work on

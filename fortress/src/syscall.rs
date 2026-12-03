@@ -517,7 +517,7 @@ fn stats(buf: u64) -> Result<u64, u64> {
 
 /// What the machine has right now, one device a line: the USB devices
 /// (0) or the PCI functions (1). Copies what fits; returns the full length.
-/// The screen grab and recorder (steps 436 to 438), for the console's
+/// The screen grab and recorder (steps 520 to 522), for the console's
 /// program only. `op` 0 takes one picture into `t/grab-NNN.qoi` (`plan` 1:
 /// on the disk, else `TEMP:`) and returns NNN; 1 starts a take with `plan` =
 /// fps | seconds << 8 | where << 24 and returns its number; 2 stops it and

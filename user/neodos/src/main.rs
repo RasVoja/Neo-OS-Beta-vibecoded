@@ -42,11 +42,11 @@
 //! - `TEMP:` (also `T:`) is `RAM:t/`, the place for things made for a
 //!   moment; it is gone at every restart, files in it older than
 //!   `TEMPHOURS` (24) hours are cleaned away, `TEMP` tells what is in it
-//!   and `TEMP CLEAN` empties it now (steps 439 to 441; inspired by `T:`
+//!   and `TEMP CLEAN` empties it now (steps 523 to 525; inspired by `T:`
 //!   in AmigaOS, Amiga, 1985, and systemd-tmpfiles, Linux, 2010).
 //! - `GRAB [DH0]` one picture of the screen into `TEMP:` (or `DH0:t/`);
 //!   `RECORD <seconds> [fps] [DH0]` records the screen while you work,
-//!   `RECORD STOP`, `RECORD` alone tells how far it is (steps 436 to 438).
+//!   `RECORD STOP`, `RECORD` alone tells how far it is (steps 520 to 522).
 //! - `ALIAS <name> <text>` a short name for a command (8 at most).
 //! - `TAC <file>` the lines of a file, last first.
 //! - `NUMBER <file>` the lines of a file with their numbers.
@@ -3758,7 +3758,7 @@ fn ver(arg: &str) {
     }
 }
 
-/// What `TEMP:` and `T:` stand for (steps 439 to 441).
+/// What `TEMP:` and `T:` stand for (steps 523 to 525).
 const TEMP_PLACE: &[u8] = b"RAM:t/";
 /// Where the volume `RAM:` is in VOLUMES.
 const RAM: usize = 2;
@@ -3907,7 +3907,7 @@ fn grab_error(e: Error, disk: bool) {
     }
 }
 
-/// GRAB [DH0]: one picture of the screen (step 436).
+/// GRAB [DH0]: one picture of the screen (step 520).
 fn grab(arg: &str) {
     sweep_temp(false);
     let (_, _, disk) = grab_words(arg);
@@ -3920,7 +3920,7 @@ fn grab(arg: &str) {
     }
 }
 
-/// RECORD <seconds> [fps] [DH0], RECORD STOP, RECORD (steps 437 and 438).
+/// RECORD <seconds> [fps] [DH0], RECORD STOP, RECORD (steps 521 and 522).
 fn record(arg: &str) {
     let status = || neo_rt::grab(KEYBOARD, neo_rt::GRAB_STATUS, 0).unwrap_or(0);
     if arg.eq_ignore_ascii_case("stop") {

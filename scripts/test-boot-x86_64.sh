@@ -465,7 +465,7 @@ expect "Look: Roots"
 expect "^One love. Neo is for everyone."
 expect "Irie! Everything is all right."
 expect "Look: Neo Silver"
-# TEMP: and the screen recorder (steps 436 to 441): GRAB into TEMP:, a
+# TEMP: and the screen recorder (steps 520 to 525): GRAB into TEMP:, a
 # two-second take while Neo DOS waits, T: and TEMP: as RAM:t/, TEMP CLEAN;
 # GRAB DH0 on the disk, read back with tar as a QOI picture of the screen.
 # A disk of its own, so the later boots find the disk as they left it.

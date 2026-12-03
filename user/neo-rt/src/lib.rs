@@ -355,7 +355,7 @@ pub const HW_VERSION: u64 = 4;
 /// when none was stopped. Inspired by: the Grim Reaper (AmigaOS 4.0, 2006).
 pub const HW_LAST_STOP: u64 = 5;
 
-/// The screen grab and recorder (call 47, steps 436 to 438); only the
+/// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
 /// 1: on the disk), `GRAB_RECORD` starts a take (`plan` = fps | seconds << 8
 /// | disk << 24), `GRAB_STOP` ends it, `GRAB_STATUS` tells: frames | take

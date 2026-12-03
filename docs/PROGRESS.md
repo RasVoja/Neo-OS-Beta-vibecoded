@@ -2502,20 +2502,20 @@ The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: an
 - **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.
 
 
-## Steps 436 to 441: screen recorder and TEMP:
+## Steps 520 to 525: screen recorder and TEMP:
 
 The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
 screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
 
-- Step 436: kernel `grab.rs`: a QOI encoder (and decoder for the self-test);
+- Step 520: kernel `grab.rs`: a QOI encoder (and decoder for the self-test);
   `GRAB [DH0]` takes one picture of the whole screen into `TEMP:grab-NNN.qoi`
   (or `DH0:t/`). System call 47 `grab`, console handle only.
-- Step 437: the recorder, a kernel thread: `RECORD <seconds> [fps] [DH0]`
+- Step 521: the recorder, a kernel thread: `RECORD <seconds> [fps] [DH0]`
   (1-10 a second, up to 600 s, 1 800 pictures), timed by the timer while the
   desk carries on; `RECORD STOP`, `RECORD` for the status.
-- Step 438: `scripts/rec-to-video.sh` turns a take (a folder, or a Neo disk
+- Step 522: `scripts/rec-to-video.sh` turns a take (a folder, or a Neo disk
   image read with tar) into an H.264 MP4 with ffmpeg.
-- Steps 439 to 441: `TEMP:` and `T:` are `RAM:t/` on every command line;
+- Steps 523 to 525: `TEMP:` and `T:` are `RAM:t/` on every command line;
   files older than `TEMPHOURS` (24) hours cleaned at start and before TEMP,
   GRAB and RECORD; `TEMP`, `TEMP CLEAN` (also `DH0:t/`), no Bin copy.
 - Fix: `println!` with an empty `{}` lost the rest of the line (the kernel
@@ -2524,6 +2524,6 @@ screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
 - Test: kernel self-test "screen grab (QOI)" (every pixel back, and the real
   screen); a boot types GRAB, a 2 s RECORD (10 pictures), DIR TEMP:, TEMP,
   TEMP CLEAN, GRAB DH0 and the picture is read back from the disk.
-- Planned: steps 442 to 447 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
+- Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
   desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
-  [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 436-441.
+  [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 520-525.
