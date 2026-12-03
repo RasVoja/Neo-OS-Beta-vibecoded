@@ -2484,7 +2484,7 @@ The owner's order; no new features until these are done.
 | Order | What | Steps | State |
 | --- | --- | --- | --- |
 | 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
-| 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding steps 150-151, PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
@@ -2504,7 +2504,15 @@ The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: an
 
 ## Steps 520 to 525: screen recorder and TEMP:
 
-In the coding count these are steps 150 (GRAB, RECORD) and 151 (TEMP:), so the ISO with them is `S-151`.
+In the coding count these are step 150 (GRAB, RECORD, TEMP:); step 151 is the look button on the Bar (below), so the ISO with both is `S-151`.
+
+## Step 151: the look from the Bar
+
+The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
+
+- A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
+- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
+- Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
 
 The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
 screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.

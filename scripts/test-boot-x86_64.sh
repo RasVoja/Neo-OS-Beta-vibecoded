@@ -835,6 +835,50 @@ expect "^Bye."
 expect "Neo DOS ended (code 0)"
 expect "Dijana gave 0 tips and said good night."
 grep -q "^Restarting." "$log" && fail "Shut down restarted the PC"
+# Step 151: the look button on the Bar (left of US) switches to the next
+# look with one click; GRAB DH0 then shows the ICE Look's black desk.
+saved_disk="$diskfile"
+saved_opt="$diskopt"
+lookdisk=$(mktemp)
+cp "$disk" "$lookdisk"
+diskfile="$lookdisk"
+diskopt="cache=writethrough"
+extra="-monitor unix:$sock,server,nowait"
+input='wait 7\rgrab dh0\rendcli\r'
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move 278 280}$click" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+input=""
+diskfile="$saved_disk"
+diskopt="$saved_opt"
+[ "$status" -eq 33 ] || fail "look button: exit status $status, expected 33"
+expect "^The screen is in DH0:t/grab-001.qoi"
+tar -xOf "$lookdisk" t/grab-001.qoi | python3 -c '
+import sys
+d = sys.stdin.buffer.read()
+w = int.from_bytes(d[4:8], "big")
+px, idx, (r, g, b), at = [], [0] * 64, (0, 0, 0), 14
+while len(px) < w * 20:
+    op = d[at]; at += 1; run = 1
+    if op == 0xFE:
+        r, g, b = d[at:at + 3]; at += 3
+    elif op >> 6 == 0:
+        r, g, b = idx[op]
+    elif op >> 6 == 1:
+        r, g, b = (r + (op >> 4 & 3) - 2) & 255, (g + (op >> 2 & 3) - 2) & 255, (b + (op & 3) - 2) & 255
+    elif op >> 6 == 2:
+        dg = (op & 63) - 32; n = d[at]; at += 1
+        r, g, b = (r + dg + (n >> 4) - 8) & 255, (g + dg) & 255, (b + dg + (n & 15) - 8) & 255
+    else:
+        run = (op & 63) + 1
+    idx[(r * 3 + g * 5 + b * 7 + 255 * 11) % 64] = (r, g, b)
+    px += [(r, g, b)] * run
+r, g, b = px[10 * w + 10]
+assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
+' || fail "a click on the look button did not switch to the ICE Look"
+rm -f "$lookdisk"
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
 extra="-monitor unix:$sock,server,nowait"

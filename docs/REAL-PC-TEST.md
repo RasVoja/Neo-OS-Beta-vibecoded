@@ -207,7 +207,7 @@ The soft reset is now **Shift + Alt + Alt** everywhere; the hard reset stays **l
 
 The same as a list: 1) left Shift + left Alt + right Alt restarts; 2) also with the right Shift, and with Shift pressed last; 3) left Shift + right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the Help page names Shift+Alt+Alt; 6) Neo DOS `HELP` and `BOOTLOG restart` name the reset keys; 7) the top-row digits do everything a keypad does; 8) on PS/2, 1 and 3 work too.
 
-## 4k. Screen recorder and TEMP: (3 December 2026)
+## 4k. Screen recorder, TEMP: and the look button (3 December 2026)
 
 New in this build: `GRAB`, `RECORD` and a `TEMP:` that cleans itself ([SCREEN-RECORDER.md](SCREEN-RECORDER.md)). On a real PC the pictures stay in memory for now (a USB stick comes in steps 526 and 527), so the test is whether it records and how fast.
 
@@ -222,8 +222,10 @@ New in this build: `GRAB`, `RECORD` and a `TEMP:` that cleans itself ([SCREEN-RE
 | 7 | `TEMP CLEAN`, then `TEMP` | `TEMP: is empty now (N files deleted)`, then 0 files |
 | 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` is empty after the restart |
 | 9 | `TYPE T:nothing` | `T:` is the same place as `TEMP:` (a plain "no such file") |
+| 10 | Click the small three-colour button left of `US` on the Bar, three times | ICE, then Roots, then Neo Silver again; Dijana names each |
+| 11 | Neo menu › Look (Izgled), three times | the same three looks; the item names the next one |
 
-The same as a list: 1) GRAB answers at once; 2) DIR TEMP: shows the picture; 3) the desk stays smooth during RECORD 20; 4) RECORD tells the count, about 100 for 20 s; 5) RECORD 10 10 gives about 100, RECORD STOP stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8) TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like TEMP:.
+The same as a list: 1) GRAB answers at once; 2) DIR TEMP: shows the picture; 3) the desk stays smooth during RECORD 20; 4) RECORD tells the count, about 100 for 20 s; 5) RECORD 10 10 gives about 100, RECORD STOP stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8) TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like TEMP:; 10) the look button on the Bar goes ICE, Roots, Silver; 11) Neo menu › Look does the same.
 
 ## 5. Tell us
 
