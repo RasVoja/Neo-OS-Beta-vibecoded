@@ -1841,15 +1841,15 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
-28. DeLorean, help, the pointer and two languages (planned 29 November
-   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
-   the Help program grows): 361 the `.delorean` file (tar and zstd,
+28. Time Traveller (named DeLorean until 29 November 2026), help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into Time Traveller,
+   the Help program grows): 361 the `.timetrip` file (tar and zstd,
    manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
    password); 362 making a backup (only what changed, verify, USB,
-   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `TIMETRAVEL` in Neo DOS); 363
    restore with the date, a preview of the past, two confirmations, a
    return ticket, single files, settings upgraded by their `ENV:`
-   versions, the Installer question; 364 DeLorean Rescue (partition
+   versions, the Installer question; 364 Time Traveller Rescue (partition
    image and GPT, only for emergencies); 365 the drawn car, its
    animation, slogans, help, demo and video; 366 help and search for the
    whole OS; 367 the interactive first-start tutorial; 368 *If you are
@@ -1901,6 +1901,42 @@ where the boot stopped, so:
    (2015), Theseus OS (2020), NixOS (2003/2006), Qubes OS (2012),
    Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
    (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
+31. Widget mode, the music widget, media keys and Sonic Weapon (planned
+   29 November 2026), steps 325 to 332, no new programs: 325 widget mode
+   in the desk and Neo Kit (minimise to a widget, small and large face,
+   manifest and tool types); 326 widget faces for the first programs and
+   generic faces for Linux box programs (MPRIS, tray); 327 Gramophone's
+   music widget; 328 its looks per theme, skins *Pocket*, *Deck*,
+   *Classic*, the one-line player by the clock; 329 multimedia keys (HID
+   Consumer Page, Bluetooth AVRCP, routing to the last player, Neo DOS
+   `PLAY`, `NEXT`, `VOLUME`); 330 software media keys widget, Neo key
+   shortcuts, offline voice commands; 331 Sonic Weapon core (HDA, AC'97,
+   USB Audio, HDMI → ALSA → PipeWire, Neo audio API, best mode found by
+   itself, Everyday and Studio profiles); 332 pro cards, Sound Blaster
+   16 and old chips, Bluetooth audio, Settings › Sound, `AUDIO:`.
+   Inspired by: BeOS Replicants (1998), Android widgets (2009), Amiga
+   Workbench tool types (1985), Winamp (1997), AmigaAMP (1997), Marshall
+   London phone (2016), Apple Pro Keyboard (2000), Amiga AHI (1996), ALSA
+   (1998), PipeWire (2017). About 16 person-months. See
+   [WIDGETS.md](WIDGETS.md) and [MUSIC.md](MUSIC.md), M8.
+   **ISO milestone (30 November 2026):** steps 325 to 332 are the next
+   test ISO, right after the QL fix ISO.
+
+33. Osternostalgie, the East European space-age look (planned 30 November
+   2026, low priority), steps 412 to 418, no new programs: 412 the look
+   (poster red, cream, cosmic navy, plastic-case windows, lamp gadgets,
+   crayon space-poster backdrops); 413 Neo DOS KC mode; 414 the
+   five-year plan progress bar and Sputnik; 415 Planetarium and Laser
+   show screensavers and the lens; 416 the cassette-deck Gramophone
+   skin; 417 Comrade Robi (*"Yes, comrade!"*), Dijana the cosmonaut,
+   *Peak 1989* and the eggs; 418 picker, tone check, help, demo tab and
+   video at a milestone. Retro look, not a political message; Yugoslavia
+   (Galaksija, Yugo, self-management) is a separate later theme,
+   Yugonostalgia, not part of this one. Inspired
+   by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (GDR, about
+   1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
+   Carl Zeiss Jena planetarium projectors (from 1923). About 3
+   person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
 
 ## Reset keys and console print lock
 
@@ -2300,3 +2336,67 @@ The owner's priorities after the fifth report ("equality of the scripts").
 - `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
 - AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
 - Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.
+## Step 139: resize by the edges, double click to maximize
+
+The owner asked (29 November 2026) that windows change size by their
+edges and corners, and that a double click on the title bar maximize.
+
+- A press on a program window's right edge, bottom edge or lower right
+  corner (6 pixels) and a drag change its size, down to 120 x 40 inside
+  and up to the desk above the Bar. While it changes, the window is drawn
+  directly; when the button goes up it gets a new picture (step 127) of
+  its new size.
+- A double click on the title bar (two presses within half a second)
+  makes the window fill the desk above the Bar; a second double click
+  puts it back where it was, as large as it was.
+- The program keeps drawing at its own size for now: its pixels show from
+  the top left, cut when the window is smaller and with white around them
+  when it is larger. It is told the new inside (`EVENT_RESIZE`, tag 19,
+  width << 16 | height), so a program that can draw at any size can do it
+  (Neo Kit's windows will).
+- The Welcome window keeps its size.
+- Inspired by: the size gadget (Amiga, 1985), the zoom box (Macintosh,
+  1987), the double click on the title bar (Windows 95, 1995).
+- Test: the kernel's window test (`click_test`) drags hello-window's
+  corner larger, maximizes and restores it with double clicks and drags
+  it back to its own size.
+- Finished 2 December 2026: the size counts the pointer's last place when the
+  button goes up (a quick move and release can come in one report), the
+  display's control port holds 256 reports so no press or release is lost.
+## Step 149 (early): the ICE Look, changed on the fly
+
+The owner asked (29 and 30 November 2026) for the ICE Look as the next
+test build, and for looks to change while working ("Facelifting on the
+fly").
+
+- The display service's colours are a small palette record now, read at
+  every drawing (`pal()`): *Neo Silver* (as before) and the *ICE Look*
+  with the QL's MODE 4 colours: black paper on the desk, white paper in
+  windows, black ink, green strip (title bars, the Bar, lit keys), red
+  border, 2 pixels wide, square windows.
+- `SETENV look ice` switches the whole desk at once, windows and
+  programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
+  back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
+  loaded at every start). **Neo+L** switches between the two at once.
+- Not yet: the look chooser at start (step 148), the QL gadgets Move,
+  Resize, Sleep and Esc, ICE 8, the Neo QL font.
+- Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
+  Environment (Sinclair QL, 1986), SuperBASIC `PAPER`, `INK`, `STRIP`,
+  `BORDER` (1984).
+- Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
+  `nbpos-ice-look-preview.png` in the project files.
+
+## Agreed queue after the ICE Look (2 December 2026)
+
+The owner's order; no new features until these are done.
+
+| Order | What | Steps | State |
+| --- | --- | --- | --- |
+| 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146 (other threads) | in progress |
+| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
+| 8 | Test list joined with the task list | at ISO 146 | queued |

@@ -92,7 +92,8 @@ Photograph every page of `BOOTLOG` and the output of `USB` and `PCI`, then type 
 | In Neo DOS type `abc`, then Ctrl+X | the line is cleared (AmigaDOS); Ctrl+A and Ctrl+E go to its start and end, Ctrl+C drops it with `***Break` | which key did nothing |
 | The number pad, Page Up/Down, F1 to F4 | the number pad types digits (Num Lock is taken as on); the others do nothing yet but no longer type stray letters | |
 | Open a program window (Neo menu, About; or `RUN hello-window`), click its X | it closes; click X twice on a program that hangs: it closes anyway | a photo if a window stays |
-| `CPU` | on the Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 cores, two threads each), each with some jobs from the boot self-test (`neo.test`) or 0 on a normal start | the output of `CPU` and `BOOTLOG SMP` |
+| `CPU` | on the Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 cores, two threads each), each with some jobs from the boot self-test (`neo.test`) or 0 on a normal start (already checked in earlier reports, like `USB`) | the output of `CPU` |
+| `BOOTLOG SMP` (new test) | one line: **SMP: 24 processors listed, 24 running (local APIC IDs …)**, with no "did not start" and no "only the first is used" | a photo of that line |
 | Drag a window around quickly | smoother than before: the screen is now written in bursts (write-combining) | say if it got worse, or if the picture tears |
 
 If the PC hangs or resets right after the line `Timer running at 100 Hz`, the other processors are the cause: press `e` in the GRUB menu, add ` neo.onecpu` to the end of the `multiboot2` line and press F10; report it.
@@ -101,7 +102,7 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 
 | Try | Expect | If not, send |
 | --- | --- | --- |
-| `CPU` | the last line: **24 of 24 with a block, TSS and syscall stack of their own** | the output of `CPU` and `BOOTLOG SMP` |
+| `CPU` | the last line: **24 of 24 with a block, TSS and syscall stack of their own** | the output of `CPU` |
 | Drag a program window (`RUN hello-window`) quickly | it follows the arrow; the program does not draw it again | say if it lags or leaves traces |
 | Click the screen box (the third box from the right on the title bar), or press Win+F | the window fills the screen, its pixels larger and sharp, on black | a photo |
 | Pull the screen's title bar down, let go | the Desk shows above it, the screen stays where you let go | a photo |
@@ -182,6 +183,10 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 
 6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `SMP` (new, or `BOOTLOG smp`): the start-up line "SMP: N processors listed, N running" and then the CPU list.
 7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
+
+8. Window size: drag a window's lower right corner (or its right or bottom edge) to make it larger or smaller; double click its title bar: it fills the desk; double click again: it comes back.
+
+9. ICE Look (step 149): in Neo DOS type `SETENV look ice`: the whole desk turns into QL colours (black desk, green title bars and Bar, red borders) while everything keeps running; **Win+L** switches back and forth; `SETENV SAVE look ice` keeps it for the next start (until restart on a PC without a Neo disk).
 
 ## 5. Tell us
 

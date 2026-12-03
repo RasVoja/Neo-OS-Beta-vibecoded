@@ -1,10 +1,10 @@
-# Muzika i svakodnevni programi: HippoPlayer, qBittorrent, Hydrogen, trekeri, Neo CD plejer
+# Muzika i svakodnevni programi: HippoPlayer, qBittorrent, Hydrogen, trekeri, Neo CD plejer, Sonic Weapon
 
 [English](MUSIC.md) · **Srpski** · Plan, 27. novembar 2026, dopunjeno 29. novembra 2026.
 
 Odluke vlasnika projekta, uz ono što svaka traži da bi mogla da počne. Licence su kako su nađene 27. novembra 2026. i pre ubacivanja bilo kog koda moraju ponovo da se pročitaju u fajlovima samog projekta. NBPOS je GPLv3 ili novija; program pod drugom licencom ide kao **poseban program** (pravilo je u [AMIGA.sr.md](AMIGA.sr.md)).
 
-**Obim: svih sedam stavki je [lite].** Nijedna ne traži Neo hardver; rade na običnim x86_64 i ARM računarima, prvo preko Flatpaka u Linux boxu, kasnije izvorno gde se isplati. qBittorrent je i način na koji Gramofon i treker preuzimaju velike slobodne muzičke zbirke, kao što su albumi pod Creative Commons licencom i arhive modula, a Brava ga ograničava na folder za preuzimanje.
+**Obim: svih osam stavki je [lite].** Nijedna ne traži Neo hardver; rade na običnim x86_64 i ARM računarima, prvo preko Flatpaka u Linux boxu, kasnije izvorno gde se isplati. qBittorrent je i način na koji Gramofon i treker preuzimaju velike slobodne muzičke zbirke, kao što su albumi pod Creative Commons licencom i arhive modula, a Brava ga ograničava na folder za preuzimanje.
 
 | # | Stavka | Licenca (proveriti ponovo) | Plan | Prvo treba |
 | --- | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Odluke vlasnika projekta, uz ono što svaka traži da bi mogla da počne. Licenc
 | M5 | **Treker** (OpenMPT sa mogućnostima Schism Trackera i MilkyTrackera) | OpenMPT BSD-3-Clause; Schism i MilkyTracker GPL (proveriti) | **Odlučeno 27. novembra 2026: Neo treker**, građen na libopenmpt, koji dodaje Schism-ov i MilkyTracker-ov rad sa tastature i mogućnosti. OpenMPT radi samo na Windowsu; pokretanje u Windows boxu ostaje opciona rezerva | Zvučni server, MIDI portovi |
 | M6 | **Uzajamna razmena** trekera, Hydrogena i beatmakera | n/a | Živi MIDI između programa preko imenovanih Exec-N portova (`midi.*`, plus USB MIDI uređaji). Stemovi kao WAV fajlovi: svaki program izvozi u jedan zajednički folder Stemovi, ostali odmah vide novi fajl (okidač u Ormaru) i mogu da ga uvezu | M3 i M5, portovi za poruke (gotovo) |
 | M7 | **Disk režim, Neo CD plejer** (režim Gramofona, ne nov program) | libcdio GPL-3.0 ili novija, GStreamer LGPL (proveriti) | Audio CD, fajlovi, internet radio i podkasti sa izgledom plejera na 3DO-u i CDTV/CD32: disk koji se vrti, omot koji se sam nađe, Koncertni režim, snimanje u biblioteku; vidi ispod | Zvučni server, USB mass storage, Neo Kit |
+| M8 | **Sonic Weapon, zvučni sistem**, i **muzički vidžet** sa medijskim tasterima ([WIDGETS.sr.md](WIDGETS.sr.md)) | ALSA LGPL/GPL, PipeWire MIT (proveriti) | Jedan put zvuka od Sound Blastera 16 do profesionalnih kartica: HDA/AC'97/USB → ALSA → PipeWire, najbolji režim se nađe sam; Gramofon umanjen je vidžet; medijski tasteri i glasovne komande; vidi ispod | Linux domen drajvera, USB, Neo Kit |
 
 **Od 28. novembra 2026** bitmejker (M4) i treker (M5) nisu zasebni programi: nalaze se u režimu **Produkcija** u Gramofonu, po pravilu *prvo proširi program, pa dodaj novi* ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md), E4).
 
@@ -70,13 +71,48 @@ Prvo treba: zvučni drajver i zvučni server (korak 1 redosleda ispod), USB mass
 
 **Demo i video (planirano):** HTML demo stranica *Neo CD plejer* (SR `neo-cd-plejer.html`, EN `neo-cd-player.html`) sa diskom koji se vrti, Koncertnim režimom i četiri skina, i kratak video, prave se na sledećoj prekretnici za renderovanje, ne sada.
 
+## M8: Sonic Weapon, zvučni sistem (dodato 29. novembra 2026)
+
+**Odluka vlasnika projekta, 29. novembar 2026.** Moto: **„Low end sound chip required, best sound given always.”** (Dovoljan je i najslabiji zvučni čip, a zvuk je uvek najbolji mogući.) Radi svaki zvučni čip, od Sound Blastera 16 do moderne profesionalne zvučne kartice, i NBPOS uvek daje najbolji zvuk koji taj čip ume, a da korisnik ne bira drajvere, frekvencije ni bafere. **[lite]**: radi na običnim računarima i na Raspberry Pi 5; bez Neo hardvera.
+
+**Kako je napravljen (lanac):** zvučni čip → drajver (Intel HDA, AC'97, USB Audio Class 1, 2 i 3, Sound Blaster 16 i kompatibilni, HDMI i DisplayPort zvuk sa grafičke kartice, Bluetooth A2DP i LE Audio, profesionalne kartice) → ALSA sloj u Linux domenu drajvera → **PipeWire** kao jedan zvučni server i za Neo programe i za programe iz Linux kutije (PulseAudio i JACK programi rade preko njega) → svaki program. Neo programi vide jedan mali zvučni API iznad toga, na način na koji je Amigin AHI svakom programu dao jedan put do svake zvučne kartice.
+
+- **Sam nađe karticu i izabere najbolji režim:** najveću dubinu bita i frekvenciju koju čip stvarno radi (bez nepotrebnog preračunavanja: CD od 44,1 kHz ostaje 44,1 kHz na kartici koja to može), pravi raspored kanala (stereo, 5.1, 7.1) i izlaz koji je uključen (prepoznavanje utikača na HDA: slušalice unutra, zvučnici isključeni).
+- **Dva profila, biraju se sami:** *Svakodnevni* (veći bafer, štedi struju, bez krčanja na sporom računaru) i *Studio* (mali bafer, malo kašnjenje, za Produkciju u Gramofonu, Hydrogen, treker i Decks); Studio se sam uključi kad muzički program otvori ulaz ili MIDI port, i vrati se posle.
+- **Profesionalne kartice:** višekanalni USB i PCIe zvučni interfejsi (oni kojima na Windowsu treba ASIO) rade kao uređaji po standardu klase preko ALSA i PipeWire profila za profesionalni zvuk, svi ulazi i izlazi po imenu, sa malim kašnjenjem; kartica kojoj treba poseban firmver ili sopstveni mikser to jasno kaže u Podešavanja › Zvuk.
+- **I stari i mali čipovi dobijaju najbolje:** mikser u pokretnom zarezu, dithering do stvarne dubine bita čipa, softverska jačina kad je čip nema, preračunavanje frekvencije sa dvostrukim nadsemplovanjem samo kad treba; Sound Blaster 16 u starom računaru svira u svom najboljem režimu, 16 bita 44,1 kHz stereo, Raspberry Pi 5 preko HDMI-ja ili USB DAC-a.
+- **Retro zvučni režimi kao endžini, ne kao drajveri:** „Paula režim” za MOD muziku (iz specifikacije) i čip endžini HippoPlayera (M1) rade softverski na svakoj kartici.
+- **Jedna jačina i jedan panel:** Podešavanja › Zvuk pokazuju karticu, režim u kom radi (*24 bita, 96 kHz, stereo, Svakodnevni*), jačinu svakog programa i probni ton; medijski tasteri i muzički vidžet ([WIDGETS.sr.md](WIDGETS.sr.md), W3) upravljaju istom jačinom.
+- **Neo DOS:** `AUDIO` nabraja kartice i aktivni režim; `AUDIO TEST`, `VOLUME`; rukovalac `AUDIO:` za skripte (`COPY pesma.wav AUDIO:`), na AHI način.
+
+### Inspirisano
+
+- Inspirisano: Amiga AHI, Audio Hardware Interface (Martin Blom, Amiga, 1996), ALSA (Linux, 1998), PipeWire (Wim Taymans, Linux, 2017), JACK (Linux, 2002) za studijski put sa malim kašnjenjem, Sound Blaster 16 (Creative Labs, 1992) kao najslabiji čip koji mora dobro da posluži.
+
+### Koraci kodiranja 331 i 332 (oko 7 čovek-meseci)
+
+| Korak | Šta |
+| --- | --- |
+| 331 | Jezgro Sonic Weapona: HDA, AC'97, USB Audio Class i HDMI zvuk preko Linux domena drajvera i ALSA; PipeWire kao zvučni server; Neo zvučni API; prepoznavanje kartice i njenog najboljeg režima; profili Svakodnevni i Studio; prepoznavanje utikača |
+| 332 | Profesionalne kartice (višekanalni USB/PCIe, profil za profesionalni zvuk, malo kašnjenje), Sound Blaster 16 i stari čipovi, Bluetooth A2DP i LE Audio, mikser u pokretnom zarezu sa ditheringom, Podešavanja › Zvuk, `AUDIO` i `AUDIO:` u Neo DOS-u, testovi na Threadripper računaru (HDA na ploči, HDMI sa Arc B580) |
+
+Ovo je korak 1 redosleda ispod, zvučni drajver i zvučni server koji treba svemu ostalom. Muzički vidžet i medijski tasteri (koraci 325 do 330) su u [WIDGETS.sr.md](WIDGETS.sr.md).
+
+**Demo i video (planirano):** prikazano u demou *Vidžet režim* (Podešavanja › Zvuk i red sa režimom), video na sledećem render miljokazu.
+
+**Skinovi i vizuelizacije iz tema (dodato 29. novembra 2026):** svaka tema može da da skin Gramofonu i da donese jednu vizuelizaciju u svom stilu (Boing za Platinum, Paula osciloskop za Workbench, Pruge na ivici za Spectrum i tako dalje); vidi se u Gramofonu, Koncertnom režimu i muzičkom vidžetu. Ceo spisak u [WIDGETS.sr.md](WIDGETS.sr.md), W4.
+
 ## Redosled
 
-1. Zvučni drajver i zvučni server (sve ispod traži zvuk).
+1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).
 2. M1 HippoPlayer u Gramofonu, prvi čujan rezultat.
 3. Mreža, Linux box, zatim M2 qBittorrent.
 4. M3 Hydrogen, M5 treker, M6 razmena, pa M4 beatmaker.
 5. M7 Disk režim (koraci 310 do 315); deo za fajlove i radio može da počne odmah posle koraka 2.
+
+## Zvuk po nivou: SB16, AWE32, AWE64 / EAX / 5.1
+
+Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga što čujete: **Minimum** = nivo SB16 (16-bitni stereo, 44,1 kHz, softverski MIDI), **Optimalno** = nivo AWE32 (wavetable u stilu EMU8000, 32 glasa, SoundFontovi, reverb i chorus; AWE32 nije imao EAX), **Maksimum** = nivo AWE64 / EAX / 5.1 (64+ glasova, sobe u stilu EAX-a preko OpenAL Soft, 5.1/7.1, malo kašnjenje). Sve ide kroz Sonic Weapon na bilo kom savremenom čipu; ISA kartice se samo emuliraju u Arkadi (DOSBox, 86Box). Šta je svaka kartica zaista imala, i **izvorni ASIO** (ASIO 2 interfejs ugrađen u Sonic Weapon, koraci 420–422), su u [REQUIREMENTS.sr.md](REQUIREMENTS.sr.md#3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica).
 
 ## Otvorena pitanja
 

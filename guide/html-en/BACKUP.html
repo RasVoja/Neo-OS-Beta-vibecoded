@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>DeLorean: easy backup, a trip through time</title>
+  <title>Time Traveller: easy backup, a trip through time</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,31 +26,86 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
-<h1 id="delorean-easy-backup-a-trip-through-time">DeLorean: easy backup,
-a trip through time</h1>
+<h1 id="time-traveller-easy-backup-a-trip-through-time">Time Traveller:
+easy backup, a trip through time</h1>
 <p><strong>English</strong> · <a href="../html-sr/BACKUP.sr.html">Srpski</a> · Plan,
 29 November 2026. Everything on this page is <strong>[lite]</strong>:
 software only, on ordinary x86_64 and ARM computers.</p>
-<p><img src="../../docs/assets/delorean.svg"
-alt="DeLorean, a drawn silver car with a gull-wing door, between the arrows PAST and FUTURE" /></p>
+<p><img src="../../docs/assets/time-traveller.svg"
+alt="Time Traveller: on the left a Victorian time machine with a brass wheel and crystal levers (PAST, restore), on the right a rounded silver retro-futuristic car (FUTURE, backup)" /></p>
 <blockquote>
 <p><strong>Easy keeping of your data. A trip through time.</strong>
 <em>Back to the past, easy. Back to the future.</em></p>
 </blockquote>
-<p><strong>DeLorean</strong> is the backup and restore program of Neo
-Boing Platinum OS. It takes the place of the earlier name
+<p><strong>Time Traveller</strong> is the backup and restore program of
+Neo Boing Platinum OS. It takes the place of the earlier name
 <strong>Keeper</strong> (<a href="APP-NAMES.html">APP-NAMES.md</a>); it is
 the same program, grown, not a second one (<a
-href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>). Its icon is a drawn car
-that travels through time: while a backup is written it drives
-<strong>forward</strong>, into the future; while a restore runs it
-drives <strong>back</strong>, into the past, with two glowing trails
-behind it.</p>
-<p>The name is a tribute to the time machine car in <em>Back to the
-Future</em> (1985) and the DeLorean DMC-12 (1981). Both names are
-trademarks of their owners, so the name must be checked before release
-1.0; if it cannot be used, the program keeps its drawing and is called
-<strong>Time Car</strong> (<em>Vremeplov</em> in Serbian).</p>
+href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>). Its icon is our own drawing
+of a vehicle that travels through time. While a backup is written it is
+a <strong>rounded silver retro-futuristic car</strong> (bubble canopy,
+small tail fins, two light trails) that drives <strong>forward</strong>,
+into the future. When a restore starts, the car <strong>turns into a
+Victorian time machine</strong> and travels <strong>back</strong>, into
+the past: a saddle seat, a big brass wheel turning behind it, a brass
+dial counting the days and levers of rock crystal, as the machine is
+described in H. G. Wells's novel <em>The Time Machine</em> (1895). Both
+are drawn by us: the car is not a copy of any real car model or film
+car, and the machine is drawn from the novel's description, not from the
+props of the films.</p>
+<h2 id="the-name">The name</h2>
+<p>The program was planned under the name <em>DeLorean</em> until 29
+November 2026. The DeLorean car company of the 1980s went bankrupt in
+1982, but a later company of the same name in Texas has held the name
+and the car's marks since the mid 1990s (year to be checked), and the
+name, the look of the car and the film car are protected by their
+owners, so <strong>NBPOS does not use the name DeLorean</strong> and
+does not draw that car.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Language</th>
+<th>Name</th>
+<th>Neo DOS command</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>English</td>
+<td><strong>Time Traveller</strong> (UK spelling, after the hero of
+Wells's novel)</td>
+<td><code>TIMETRAVEL</code></td>
+<td><code>.timetrip</code></td>
+</tr>
+<tr class="even">
+<td>Serbian</td>
+<td><strong>Vremeplov</strong></td>
+<td><code>TIMETRAVEL</code>, and <code>VREMEPLOV</code> as a Serbian
+alias</td>
+<td><code>.timetrip</code></td>
+</tr>
+</tbody>
+</table>
+<p>Why not the other candidates:</p>
+<ul>
+<li><strong>Time Machine</strong> was the working name in the request,
+but it is Apple's backup program (Mac OS X 10.5 Leopard, 2007) and
+Apple's trademark. It stays where it belongs: in the <em>Inspired
+by</em> table below.</li>
+<li><strong>Timeship</strong> is too close to
+<strong>Timeshift</strong>, the well-known Linux system restore tool
+(Tony George, 2013 or so, to be checked), and Linux users would mix them
+up.</li>
+<li><strong>Time Traveller</strong> is how Wells's narrator calls the
+inventor in a book that has been in the public domain for decades, and
+it says what the program does.</li>
+</ul>
+<p><strong>To be checked before release 1.0:</strong> a trademark search
+(EUIPO, USPTO, the Serbian IP office) for <em>Time Traveller</em> and
+<em>Vremeplov</em> in the software class (class 9). If either name is
+taken there, the drawings, the slogans and the command stay, and only
+the name changes.</p>
 <h2 id="why-it-can-be-this-simple">Why it can be this simple</h2>
 <p>The system itself is a <strong>signed read-only layer</strong> (<a
 href="ADVANCED.html">ADVANCED.md</a>, X17). Renewal or a fresh install
@@ -61,7 +116,7 @@ system. What is really yours is small:</p>
 <tr class="header">
 <th>What</th>
 <th>Where</th>
-<th>In a DeLorean file</th>
+<th>In a Time Traveller file</th>
 </tr>
 </thead>
 <tbody>
@@ -97,11 +152,11 @@ system. What is really yours is small:</p>
 </tr>
 </tbody>
 </table>
-<p>A typical DeLorean file is therefore megabytes to a few gigabytes,
-not a disk image.</p>
-<h2 id="the-delorean-file">The DeLorean file</h2>
+<p>A typical Time Traveller file is therefore megabytes to a few
+gigabytes, not a disk image.</p>
+<h2 id="the-time-traveller-file">The Time Traveller file</h2>
 <ul>
-<li><strong>One file</strong>, <code>Name-2026-11-29.delorean</code>: a
+<li><strong>One file</strong>, <code>Name-2026-11-29.timetrip</code>: a
 tar archive packed with <strong>zstd</strong> (spec 7d), so it can be
 opened with ordinary tools on any system, even without NBPOS.</li>
 <li><strong>A manifest first</strong>, read in a moment without
@@ -121,16 +176,17 @@ it in Keyring only if you ask.</li>
 </ul>
 <h2 id="making-a-backup">Making a backup</h2>
 <ol type="1">
-<li>Open <strong>DeLorean</strong> (Neo menu › <em>DeLorean</em>, or
-right-click a USB stick › <em>Back up here</em>).</li>
+<li>Open <strong>Time Traveller</strong> (Neo menu › <em>Time
+Traveller</em>, or right-click a USB stick › <em>Back up
+here</em>).</li>
 <li>Choose the target: a <strong>USB stick or disk</strong>, a
 <strong>CD, DVD or Blu-ray</strong> (the burn and the split across discs
-are done by DeLorean), a <strong>network disk</strong>
+are done by Time Traveller), a <strong>network disk</strong>
 (<code>SMB:</code>, <code>SSH:</code>, <code>NAS:</code> from <a
 href="NETWORK-DATA.html">NETWORK-DATA.md</a>) or a folder.</li>
-<li>Press <strong>Travel to the future</strong>. The car drives right
-while the file is written; then DeLorean <strong>reads the file
-back</strong> and checks every checksum before it says
+<li>Press <strong>Travel to the future</strong>. The silver car drives
+right while the file is written; then Time Traveller <strong>reads the
+file back</strong> and checks every checksum before it says
 <em>Done</em>.</li>
 </ol>
 <p>Further options, all one tick away:</p>
@@ -145,47 +201,48 @@ most, quietly in the Bar, if there has been no backup for a long time;
 she never interrupts (<a href="RESIDENTS.html">RESIDENTS.md</a>).</li>
 <li><strong>Skip list:</strong> folders you never want in the file (game
 caches, downloads).</li>
-<li><strong>Neo DOS:</strong> <code>DELOREAN BACKUP TO USB0:</code>,
-<code>DELOREAN LIST file</code>, <code>DELOREAN RESTORE file</code>,
-<code>DELOREAN VERIFY file</code> (<a
+<li><strong>Neo DOS:</strong> <code>TIMETRAVEL BACKUP TO USB0:</code>
+(in Serbian also <code>VREMEPLOV</code>),
+<code>TIMETRAVEL LIST file</code>, <code>TIMETRAVEL RESTORE file</code>,
+<code>TIMETRAVEL VERIFY file</code> (<a
 href="NEO-DOS.html">NEO-DOS.md</a>).</li>
 </ul>
 <h2 id="restoring-a-trip-to-the-past-with-a-preview">Restoring: a trip
 to the past, with a preview</h2>
 <ol type="1">
-<li><strong>Double-click</strong> a <code>.delorean</code> file, drag it
-onto DeLorean, or answer <em>Yes</em> when the Installer asks <em>Do you
-have a DeLorean file?</em> after a fresh install (<a
+<li><strong>Double-click</strong> a <code>.timetrip</code> file, drag it
+onto Time Traveller, or answer <em>Yes</em> when the Installer asks
+<em>Do you have a Time Traveller file?</em> after a fresh install (<a
 href="INSTALLER.html">INSTALLER.md</a>).</li>
-<li>DeLorean shows <strong>the date</strong> in big letters (<em>Trip
-to: 12 November 2026, 18:40</em>) and a <strong>preview of how things
-should look</strong>: the Desk picture from the backup next to today's
-Desk, and a plain list: <em>42 documents will come back, 7 will be
-replaced by older versions, settings of 12 programs will return, 3
+<li>Time Traveller shows <strong>the date</strong> in big letters
+(<em>Trip to: 12 November 2026, 18:40</em>) and a <strong>preview of how
+things should look</strong>: the Desk picture from the backup next to
+today's Desk, and a plain list: <em>42 documents will come back, 7 will
+be replaced by older versions, settings of 12 programs will return, 3
 programs will be installed again; nothing else is touched.</em></li>
 <li><strong>First confirmation:</strong> <em>Travel to the
 past</em>.</li>
 <li><strong>Second confirmation</strong>, which names the date: <em>Yes,
 take me back to 12 November 2026</em>. Nothing is changed before the
 second click.</li>
-<li>Before the first file is written, DeLorean makes a <strong>return
-ticket</strong>: a small backup of what is about to be replaced. If the
-past does not look right, <strong>Back to the future</strong> undoes the
-restore with one click.</li>
+<li>Before the first file is written, Time Traveller makes a
+<strong>return ticket</strong>: a small backup of what is about to be
+replaced. If the past does not look right, <strong>Back to the
+future</strong> undoes the restore with one click.</li>
 </ol>
 <p>You can also restore <strong>one file, one folder or one program's
 settings</strong> from any date: open the file, browse it like a Cabinet
 window, drag out what you need.</p>
-<p><strong>Upgrade with a DeLorean file:</strong> the settings carry
-their program versions (the <code>ENV:</code> versions of step 278), so
-on a newer NBPOS each program converts its old settings itself, and the
-ones it cannot convert are kept aside and listed, never dropped
+<p><strong>Upgrade with a Time Traveller file:</strong> the settings
+carry their program versions (the <code>ENV:</code> versions of step
+278), so on a newer NBPOS each program converts its old settings itself,
+and the ones it cannot convert are kept aside and listed, never dropped
 quietly.</p>
-<h2 id="delorean-rescue-only-for-emergencies">DeLorean Rescue: only for
-emergencies</h2>
+<h2 id="time-traveller-rescue-only-for-emergencies">Time Traveller
+Rescue: only for emergencies</h2>
 <p>When the system <strong>cannot start</strong>, the normal backup
 cannot run. For that case there is a separate, clearly marked tool,
-<strong>DeLorean Rescue</strong>, on the boot menu (hold Esc, <a
+<strong>Time Traveller Rescue</strong>, on the boot menu (hold Esc, <a
 href="ADVANCED.html">ADVANCED.md</a>) and on the NBPOS USB stick:</p>
 <ul>
 <li>it saves a <strong>whole partition as an image</strong> (only used
@@ -193,7 +250,7 @@ blocks, packed with zstd) and the <strong>partition table</strong> (GPT)
 to another disk, and writes them back;</li>
 <li>it can also copy out just the <code>DOCS:</code>,
 <code>ENVARC:</code> and Desk folders from a system that does not start,
-into a normal DeLorean file;</li>
+into a normal Time Traveller file;</li>
 <li>it is shown in a <strong>red frame</strong>, every screen names the
 disk by make, size and name, and writing back asks twice, as the
 Installer does;</li>
@@ -206,7 +263,7 @@ by mistake.</li>
 <tr class="header">
 <th>Source</th>
 <th>Platform, year</th>
-<th>What DeLorean takes from it</th>
+<th>What Time Traveller takes from it</th>
 </tr>
 </thead>
 <tbody>
@@ -233,7 +290,7 @@ backups, network targets</td>
 <td>DiskPart</td>
 <td>AmigaOS, 2020s (to be checked)</td>
 <td>Saving the partition table (on the Amiga, the RDB) on its own, in
-DeLorean Rescue</td>
+Time Traveller Rescue</td>
 </tr>
 <tr class="odd">
 <td>Amiga Guardian (Copperbyte)</td>
@@ -243,8 +300,8 @@ DeLorean Rescue</td>
 <tr class="even">
 <td>Video Backup System (Hugo Lyppens)</td>
 <td>Amiga, 1990s (to be checked)</td>
-<td>Error correction (Reed-Solomon) on unreliable media; in DeLorean,
-PAR2 on optical discs</td>
+<td>Error correction (Reed-Solomon) on unreliable media; in Time
+Traveller, PAR2 on optical discs</td>
 </tr>
 <tr class="odd">
 <td>X-Copy</td>
@@ -252,10 +309,17 @@ PAR2 on optical discs</td>
 <td>Verify after writing, always</td>
 </tr>
 <tr class="even">
-<td>Time Machine</td>
-<td>macOS 10.5 Leopard, 2007</td>
+<td>Time Machine (Apple)</td>
+<td>Mac OS X 10.5 Leopard, 2007</td>
 <td>A backup you browse by date, and the idea that a backup should be
-fun to look at</td>
+fun to look at; also the working name of this program for a moment, not
+used because it is Apple's</td>
+</tr>
+<tr class="odd">
+<td><em>The Time Machine</em>, novel by H. G. Wells</td>
+<td>book, 1895</td>
+<td>The Victorian time machine of the restore animation, drawn from the
+book's description (brass, rock crystal, a saddle)</td>
 </tr>
 </tbody>
 </table>
@@ -278,7 +342,7 @@ to 365 (about 10 person-months)</h2>
 <tbody>
 <tr class="odd">
 <td>361</td>
-<td>The <code>.delorean</code> format: tar and zstd, manifest with the
+<td>The <code>.timetrip</code> format: tar and zstd, manifest with the
 Desk picture, BLAKE3 checksums, PAR2, parts under 4 GB for FAT32,
 optional age password; a library and tests that open the file with plain
 <code>tar</code> and <code>zstd</code> on Linux</td>
@@ -288,7 +352,7 @@ optional age password; a library and tests that open the file with plain
 <td>Making a backup: what goes in, <em>Only what changed</em> by the
 change journal, verify after writing, targets USB, optical (burn and
 split), <code>SMB:</code>/<code>SSH:</code>/<code>NAS:</code>; schedule;
-Dijana's weekly reminder; <code>DELOREAN</code> in Neo DOS</td>
+Dijana's weekly reminder; <code>TIMETRAVEL</code> in Neo DOS</td>
 </tr>
 <tr class="odd">
 <td>363</td>
@@ -299,16 +363,17 @@ versions, the Installer question</td>
 </tr>
 <tr class="even">
 <td>364</td>
-<td>DeLorean Rescue: partition image and GPT backup and restore from the
-boot menu and the USB stick, rescue of
+<td>Time Traveller Rescue: partition image and GPT backup and restore
+from the boot menu and the USB stick, rescue of
 <code>DOCS:</code>/<code>ENVARC:</code>/Desk from a system that does not
 start; red frame and double confirmation</td>
 </tr>
 <tr class="odd">
 <td>365</td>
-<td>The drawn car as the icon, its drive forward and back as an
-animation, the slogans, help pages SR and EN, an HTML demo and a video
-(rendered at the next milestone)</td>
+<td>The drawn car and the Victorian machine as the icon, the car driving
+forward on backup and turning into the machine that travels back on
+restore, as an animation, the slogans, help pages SR and EN, an HTML
+demo and a video (rendered at the next milestone)</td>
 </tr>
 </tbody>
 </table>

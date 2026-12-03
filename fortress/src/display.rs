@@ -304,7 +304,10 @@ pub fn start() -> Option<(u64, Arc<ipc::Port>)> {
     // The desk takes the screen: no more kernel text on it.
     crate::fbcon::stop();
     let file = crate::bootfs::image()?.find("bin/display")?;
-    let control = ipc::Port::new(16);
+    // Room for a burst of pointer reports (a 1000 Hz mouse sends 20 in one
+    // turn of the service): a lost press or release breaks a click or a
+    // drag (step 139).
+    let control = ipc::Port::new(256);
     let id = process::spawn_elf("display", file, caps(fb, &control), false).ok()?;
     crate::pointer::set_sink(Some(control.clone()));
     crate::input::set_layout_sink(Some(control.clone()));
