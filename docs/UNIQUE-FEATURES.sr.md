@@ -116,6 +116,9 @@ Ono što mladi očekuju od računara, urađeno bez naloga, reklama i oblaka koji
 | Beleške i planiranje kao u Notion-u i Obsidian-u | **DreamCatcher**: mapa uma, povezane beleške, brze beleške, laka tabla zadataka | [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md), [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) |
 | Školski rad kao u Google Classroom-u | **Školska klupa**, na sopstvenoj mreži škole | [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) |
 | Deljenje sa telefonom i drugarima bez oblaka | **LocalSend** i **Syncthing** (već u veži sa telefonom iz specifikacije), KDE Connect | [FEATURES.sr.md](FEATURES.sr.md) |
+| Deljenje sa drugarima daleko i potpuno bez interneta | **Dodaj dalje** (šifre od tri reči, šifrovano s kraja na kraj, podaci sa slika se prvo uklone) i **Košnica** (Bluetooth i Wi-Fi Direct, mreža nije potrebna) | [RETROFUTURE.sr.md](RETROFUTURE.sr.md) |
+| Besplatne knjige i otvorene biblioteke na engleskom i srpskom | **Biblioteka** u Listaju (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikizvornik; samo veze, lista je tvoja) | [RETROFUTURE.sr.md](RETROFUTURE.sr.md) |
+| Plejer koji nosi izgled tvoje teme | Svaka tema može da da skin **Gramofonu** i jednu svoju vizuelizaciju (Parne orgulje, Piratski signal…) | [RETROFUTURE.sr.md](RETROFUTURE.sr.md) |
 | Muziku koja lepo izgleda | **Gramofon** sa vizualizacijama i skinovima | [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) |
 | Bez čekanja | Cilj: **ispod 5 sekundi** od pokretača do radnog stola na NVMe SSD-u (današnja procena za referentni PC je 5–8 s, [FEATURES.sr.md](FEATURES.sr.md) odeljak 4; meri se na pravim PC-jima) | [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) |
 

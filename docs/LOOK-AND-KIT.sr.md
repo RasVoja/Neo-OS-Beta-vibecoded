@@ -123,4 +123,14 @@ Pravilo koje je postavio Vojin, 29. novembra 2026. Važi za svaku temu sistema, 
 7. **Ako vlasnik brenda zatraži, izgled se menja ili uklanja**, bez rasprave.
 8. **Provera u alatima.** Alati za teme i skinove upozoravaju kad fajl koristi ime sa liste zaštićenih imena, a birač tema pokazuje zaslugu pored svakog izgleda (korak 381).
 
+## Izgledi Retrofuture i skinovi programa (dodato 30. novembra 2026)
+
+| # | Tema | Šta donosi Neo Kit-u | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- |
+| K30 | **Mesingana radionica** | Okviri-ploče sa zakivcima, dugmad ventil, sočivo i zupčanik, stil manometra za svaku traku napretka i merač | Steampunk (K. W. Jeter, 1987); Bebidževa Mašina razlike (1822) |
+| K31 | **Anarho** | Šablon-pismo u naslovima, dijagonalne trake u naslovu, stil signalne linije za napredak, provera *Manje treptanja* za svaki efekat | Crveno-crna anarhosindikalizma (1930-e); pank zinovi (1970-e); sajberpank (1984) |
+| K32 | **Skinovi programa i jedna vizuelizacija** (za svaku temu) | Deo `skins/` u fajlu teme za Gramofon, Sat, Kalkulator, Merač, Neo DOS i traku alata Ormara; jedna vizuelizacija po temi. Skin menja samo izgled, nikad komande, tastere ni imena za pristupačnost | Winamp skinovi i AVS (Nullsoft, 1997. i 2000); Sonique (1998); MilkDrop (2001) |
+
+**Koraci 382 do 384** ([RETROFUTURE.sr.md](RETROFUTURE.sr.md)). K32 raste u ceo komplet teme T1 do T12 za svaku temu, koraci 425 do 427 ([THEME-KIT.sr.md](THEME-KIT.sr.md)).
+
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).
