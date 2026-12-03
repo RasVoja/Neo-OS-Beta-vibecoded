@@ -261,6 +261,18 @@ The same as a list: 1) GRUB starts the first entry after 1 second; 2) ↓ stops 
 
 The same as a list: 1) `SETENV look roots` shows the Roots backdrop and the Gramophone; 2) Neo menu › Backdrop goes Vinyl, Sound system, Roots; 3) a click on the record starts it, Dijana nods; 4) 45 and 33 change the speed; 5) a second click lifts the tonearm; 6) Dijana wears the cap, sunglasses and headphones; 7) Neo Silver hides the Gramophone; 8) Neo menu › Gramophone shows it in any look; 9) windows drag smoothly over the backdrop. There is no sound yet.
 
+## 4n. After the Roots test: Gramophone everywhere, moving tiles (3 December 2026)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SETENV look roots` at 1920 x 1080 | the Gramophone in the right column, under the Calculator |
+| 2 | Win+L to Neo Silver, then ICE | the Gramophone stays, in that look's colours |
+| 3 | Neo menu › *Gramofon* | it goes away; again: it comes back |
+| 4 | Drag the Clock, Meter, Calculator or Gramophone by its title strip | the tile follows the mouse and stays on the desk, above the Bar |
+| 5 | Drag a tile under a window, then click its title where the window covers it | the window gets the click, the tile does not move |
+
+The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calculator; 2) it stays in Neo Silver and ICE; 3) Neo menu › Gramofon hides and shows it; 4) every tile moves by its title strip and stays on the desk; 5) a window over a tile takes the click.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
