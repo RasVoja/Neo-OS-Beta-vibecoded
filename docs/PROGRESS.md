@@ -1938,6 +1938,24 @@ where the boot stopped, so:
    Carl Zeiss Jena planetarium projectors (from 1923). About 3
    person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
 
+34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+   388, optional and never the default; **reserved for the end of the
+   distro roadmap** (owner, 3 December 2026: coded last, all decisions
+   accepted, remind the owner then; the Root Sounds pack stays out of
+   the ISO): 382 Roots look (red, gold, green
+   stripes, vinyl black, sand, palm wood, record-crate icons, three
+   backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
+   Roots variant and the empty slot for DJ Nick's Running Snake; 385 Neo DOS eggs `ONELOVE`,
+   `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
+   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
+   the base ISO, only with LTDFM Music Global's written permission,
+   credits in About and Sound, off switch, `LEGALIZE` egg inside the
+   pack only, as decided); 388 demo tab and video at a milestone. Inspired
+   by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
+   system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
+   Dark* (Mac, 1989). About 7 person-months. See
+   [RASTA-THEME.md](RASTA-THEME.md).
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).

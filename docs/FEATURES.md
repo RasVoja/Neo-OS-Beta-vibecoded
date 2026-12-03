@@ -345,6 +345,12 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 **Inspiration lists**
 - AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
+### Roots look and Root Sounds (added 30 November 2026)
+
+- **Roots look** (optional, never the default): red, gold and green stripes on vinyl black, sand and palm wood; record-crate icons; three backdrops *Roots and vinyl*; a turntable skin for Gramophone; Dijana in sunglasses and a knitted cap; Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; *Dub waves* screen saver. Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound system culture (Jamaica, 1950s on), `fortune` (Unix, 1979).
+- **Root Sounds** pack: songs and credits from Root Label / LTDFM Music Global, a separate non-GPL package outside the base ISO, only with the label's written permission; can be switched off or removed.
+- Coding steps 382 to 388, about 7 person-months ([RASTA-THEME.md](RASTA-THEME.md)).
+
 ## 3b. Moved from Pro to Lite (27 November 2026)
 
 Everything that does not wait for full hardware is now Lite. Where the Pro text needed dedicated hardware, Lite uses a software version.

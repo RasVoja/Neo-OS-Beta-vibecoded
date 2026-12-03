@@ -177,6 +177,10 @@ After step 282 ([ADVANCED.md](ADVANCED.md)): **step 283**, the Blanker service i
 
 With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS turns on **attribute clash** for fun: the pointer and any window you move take the ink and paper colours of the 8 x 8 cells they cross, exactly the colour bleeding every Spectrum player remembers. Any key or `CLASH OFF` ends it; it is never on by default, never with *reduce motion*, and in any other theme `CLASH` only answers *"Only on a Spectrum, friend."* **Inspired by:** attribute clash on the ZX Spectrum (Sinclair Research, 1982 on). Part of step 308.
 
+## Roots eggs: ONELOVE, ROOTS, DUB, SKANK, IRIE (added 30 November 2026)
+
+With any look, Neo DOS answers `ONELOVE` (a spinning ASCII record and *"One love. Neo is for everyone."*), `ROOTS` (an ASCII tree whose roots are the current folder tree), `DUB` (the next three lines echo), `SKANK` (Dijana dances on the off-beat) and `IRIE`. The *Dub waves* screen saver and a short skank start sound come with the Roots look. `LEGALIZE` is not in the base system; it may exist only in the optional Root Sounds pack if the owner decides so. Details and risks: [RASTA-THEME.md](RASTA-THEME.md). **Inspired by:** `fortune` (Unix, 1979), dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s). Steps 385 and 386.
+
 ## Comrade Robi and the five-year plan (added 30 November 2026)
 
 In the **Osternostalgie** look ([OSTERNOSTALGIE.md](OSTERNOSTALGIE.md)): `ROBI` sends Comrade Robi, a tin robot drawn like a child's drawing, across the desk with *"Yes, comrade! Plan fulfilled."*; `PLAN` shows the real NBPOS roadmap progress as a poster bar; `MEGABIT` is a tribute to the first East German 1-megabit chip (1988); `SPUTNIK` sends Sputnik over the desk with its beep beep beep. Children's accounts get only Robi and Sputnik. No emblems, flags, slogans of parties or leaders. **Inspired by:** VEB Kombinat Robotron (GDR, 1969 to 1990), Sputnik 1 (USSR, 1957), the U61000 chip (GDR, 1988). Part of step 417.
