@@ -183,7 +183,7 @@ Next build: a faster Restart, window resize, ICE Look and the look switch.
 6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `SMP` (new, or `BOOTLOG smp`): the start-up line "SMP: N processors listed, N running" and then the CPU list.
 7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
 
-8. Window size: drag a window's lower right corner (or its right or bottom edge) to make it larger or smaller; double click its title bar: it fills the desk; double click again: it comes back.
+8. Window size: over a window's right or bottom edge the pointer becomes a diagonal double arrow; drag the corner or an edge to make it larger or smaller; Neo DOS then shows more (or fewer) columns and rows. Double click the **title bar** (the strip with the name): it fills the desk; double click again: it comes back.
 
 9. ICE Look (step 149): in Neo DOS type `SETENV look ice`: the whole desk turns into QL colours (black desk, green title bars and Bar, red borders) while everything keeps running; **Win+L** switches back and forth; `SETENV SAVE look ice` keeps it for the next start (until restart on a PC without a Neo disk).
 

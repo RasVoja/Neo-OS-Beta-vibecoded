@@ -2408,3 +2408,11 @@ The owner's order; no new features until these are done.
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
+
+## Fixes from the ICE Look test (3 December 2026)
+
+The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: and RAD: work; three things about window size did not.
+
+- **The pointer shows a size arrow** (a diagonal double arrow) over a window's right or bottom edge and its corner, and while resizing.
+- **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
+- **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.

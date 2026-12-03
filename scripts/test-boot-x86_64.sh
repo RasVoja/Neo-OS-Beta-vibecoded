@@ -406,7 +406,7 @@ expect "^Kernel: Fortress "
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.4 (30.11.2026)"
+expect "^  terminal 0.5 (3.12.2026)"
 expect "^  crash 0.2 (29.11.2026)"
 # The third report (30 November 2026): runner's whole $VER string, AVAIL
 # only what is free, PROCS the processes.
@@ -470,7 +470,7 @@ expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
 expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
-expect "^terminal 0.4 (30.11.2026)"
+expect "^terminal 0.5 (3.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.

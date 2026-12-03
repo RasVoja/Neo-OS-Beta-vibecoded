@@ -26,8 +26,16 @@ const TYPING: Handle = 1;
 /// The kernel's tag for console text: `TEXT + n` carries n bytes.
 const TEXT: u64 = 0x40;
 
+/// The size it opens at.
 const COLS: usize = 80;
 const ROWS: usize = 25;
+/// The most it follows its window to (step 139: the owner's report,
+/// 2.12.2026, the Neo DOS window grew but its text did not): 1920 x 1056.
+const MAX_COLS: usize = 240;
+const MAX_ROWS: usize = 66;
+/// The fewest it shrinks to.
+const MIN_COLS: usize = 20;
+const MIN_ROWS: usize = 4;
 const CW: i32 = 8;
 const CH: i32 = 16;
 const PAGE: u32 = 0xFFFFFF;
@@ -42,10 +50,13 @@ const SCROLL_BAR: u32 = 0x0D6F78;
 
 struct Term {
     win: Window,
-    cells: [[char; COLS]; ROWS],
+    /// The screen's text (in memory of its own), `cols` x `rows` of it used.
+    cells: &'static mut [[char; MAX_COLS]; MAX_ROWS],
+    cols: usize,
+    rows: usize,
     /// Lines that scrolled off the top, a ring (in memory of its own), how
     /// many it holds and where the oldest is.
-    history: Option<&'static mut [[char; COLS]; HISTORY]>,
+    history: Option<&'static mut [[char; MAX_COLS]; HISTORY]>,
     kept: usize,
     oldest: usize,
     /// How many lines the view is scrolled back (0: the live screen).
@@ -82,7 +93,7 @@ impl Term {
     }
 
     fn draw_cursor(&self, on: bool) {
-        if self.col < COLS {
+        if self.col < self.cols {
             if on {
                 let (x, y) = (self.col as i32 * CW, self.row as i32 * CH);
                 self.win.canvas.rect(x, y + CH - 3, CW, 2, CURSOR);
@@ -93,18 +104,50 @@ impl Term {
     }
 
     fn redraw(&self) {
-        for row in 0..ROWS {
-            for col in 0..COLS {
+        for row in 0..self.rows {
+            for col in 0..self.cols {
                 self.draw_cell(col, row);
             }
         }
         if self.back > 0 {
             // Where the view is in the whole: a bar on the right edge.
-            let all = (self.kept + ROWS) as i32;
-            let h = ROWS as i32 * CH;
+            let all = (self.kept + self.rows) as i32;
+            let h = self.rows as i32 * CH;
             let top = (self.kept - self.back) as i32 * h / all;
-            self.win.canvas.rect(COLS as i32 * CW - 3, top, 3, (ROWS as i32 * h / all).max(4), SCROLL_BAR);
+            self.win.canvas.rect(self.cols as i32 * CW - 3, top, 3, (self.rows as i32 * h / all).max(4), SCROLL_BAR);
         }
+    }
+
+    /// The window's inside is `w` x `h` pixels now: as many columns and
+    /// rows as fit. Lines that no longer fit go up into the history, so
+    /// the line being typed stays in view. Returns whether it changed.
+    fn resize(&mut self, w: i32, h: i32) -> bool {
+        let cols = ((w / CW) as usize).clamp(MIN_COLS, MAX_COLS);
+        let rows = ((h / CH) as usize).clamp(MIN_ROWS, MAX_ROWS);
+        if (cols, rows) == (self.cols, self.rows) {
+            return false;
+        }
+        // Fewer rows: the top lines scroll away (into the history).
+        while self.row >= rows {
+            self.keep(self.cells[0]);
+            self.cells.copy_within(1.., 0);
+            self.cells[MAX_ROWS - 1] = [' '; MAX_COLS];
+            self.row -= 1;
+        }
+        // New room is blank; text beyond a narrower width is kept for
+        // when the window grows again.
+        for line in self.cells[rows..].iter_mut() {
+            *line = [' '; MAX_COLS];
+        }
+        (self.cols, self.rows) = (cols, rows);
+        self.col = self.col.min(cols);
+        self.back = 0;
+        true
+    }
+
+    /// Shows the text at the current size.
+    fn show(&self) -> Result<(), Error> {
+        self.win.drawn_at(self.cols as i32 * CW, self.rows as i32 * CH)
     }
 
     /// The wheel: `steps` up (positive) or down. Returns whether the view moved.
@@ -124,7 +167,7 @@ impl Term {
     }
 
     /// Keeps the top line before it scrolls away.
-    fn keep(&mut self, line: [char; COLS]) {
+    fn keep(&mut self, line: [char; MAX_COLS]) {
         let Some(h) = self.history.as_mut() else { return };
         if self.kept < HISTORY {
             h[(self.oldest + self.kept) % HISTORY] = line;
@@ -137,14 +180,14 @@ impl Term {
 
     fn newline(&mut self) {
         self.col = 0;
-        if self.row + 1 < ROWS {
+        if self.row + 1 < self.rows {
             self.row += 1;
             return;
         }
         // Scroll up one line; the top one is kept for the wheel.
         self.keep(self.cells[0]);
-        self.cells.copy_within(1.., 0);
-        self.cells[ROWS - 1] = [' '; COLS];
+        self.cells.copy_within(1..self.rows, 0);
+        self.cells[self.rows - 1] = [' '; MAX_COLS];
         self.redraw();
     }
 
@@ -175,7 +218,7 @@ impl Term {
     }
 
     fn put(&mut self, c: char) {
-        if self.col >= COLS {
+        if self.col >= self.cols {
             self.newline();
         }
         self.cells[self.row][self.col] = c;
@@ -185,18 +228,24 @@ impl Term {
 }
 
 fn run() -> Result<i64, Error> {
-    let win = Window::open("Neo DOS", COLS as i32 * CW, ROWS as i32 * CH)?;
-    // The history's memory: shared pages of its own (no heap here).
-    let pages = (HISTORY * COLS * 4).div_ceil(4096) as u64;
-    let history = neo_rt::share(pages).ok().and_then(|h| {
+    let win =
+        Window::open_sized("Neo DOS", COLS as i32 * CW, ROWS as i32 * CH, MAX_COLS as i32 * CW, MAX_ROWS as i32 * CH)?;
+    // Memory of its own for the history and the screen: shared pages (no
+    // heap here). Fresh pages are zero: a NUL is drawn as nothing, like a space.
+    let block = |bytes: usize| {
+        let h = neo_rt::share(bytes.div_ceil(4096) as u64).ok()?;
         let at = neo_rt::map_device(h).ok();
         let _ = neo_rt::close(h);
-        // Fresh pages are zero: a NUL is drawn as nothing, like a space.
-        at.map(|p| unsafe { &mut *(p as *mut [[char; COLS]; HISTORY]) })
-    });
+        at
+    };
+    let history = block(HISTORY * MAX_COLS * 4).map(|p| unsafe { &mut *(p as *mut [[char; MAX_COLS]; HISTORY]) });
+    let cells = block(MAX_ROWS * MAX_COLS * 4).ok_or(Error::Denied)?;
+    let cells = unsafe { &mut *(cells as *mut [[char; MAX_COLS]; MAX_ROWS]) };
     let mut t = Term {
         win,
-        cells: [[' '; COLS]; ROWS],
+        cells,
+        cols: COLS,
+        rows: ROWS,
         history,
         kept: 0,
         oldest: 0,
@@ -208,7 +257,7 @@ fn run() -> Result<i64, Error> {
     };
     t.redraw();
     t.draw_cursor(true);
-    t.win.drawn()?;
+    t.show()?;
     loop {
         let mut changed = false;
         while let Some(m) = neo_rt::try_recv(TEXT_PORT)? {
@@ -239,7 +288,7 @@ fn run() -> Result<i64, Error> {
                     if t.back != 0 {
                         t.live();
                         t.draw_cursor(true);
-                        t.win.drawn()?;
+                        t.show()?;
                     }
                     let _ = neo_rt::type_to_console(TYPING, k);
                 }
@@ -249,7 +298,18 @@ fn run() -> Result<i64, Error> {
                         if t.back == 0 {
                             t.draw_cursor(true);
                         }
-                        t.win.drawn()?;
+                        t.show()?;
+                    }
+                }
+                Event::Resize(w, h) => {
+                    if t.resize(w, h) {
+                        // The whole block is cleared: what was beyond the
+                        // old size must not show.
+                        let c = &t.win.canvas;
+                        c.rect(0, 0, c.w, c.h, PAGE);
+                        t.redraw();
+                        t.draw_cursor(true);
+                        t.show()?;
                     }
                 }
                 Event::Click { .. } => {}
@@ -257,13 +317,13 @@ fn run() -> Result<i64, Error> {
         }
         if changed {
             t.draw_cursor(true);
-            t.win.drawn()?;
+            t.show()?;
         }
         neo_rt::sleep(2);
     }
 }
 
-neo_rt::version!("terminal 0.4 (30.11.2026)");
+neo_rt::version!("terminal 0.5 (3.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

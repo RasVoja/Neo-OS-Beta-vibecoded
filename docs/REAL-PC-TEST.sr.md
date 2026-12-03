@@ -183,7 +183,7 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `SMP` (novo, ili `BOOTLOG smp`): red sa starta "SMP: N processors listed, N running" pa CPU spisak.
 7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
 
-8. Veličina prozora: povuci donji desni ugao prozora (ili desnu ili donju ivicu) da bude veći ili manji; dupli klik na naslovnu traku: prozor popuni radnu površinu; još jedan dupli klik: vraća se.
+8. Veličina prozora: iznad desne ili donje ivice prozora pokazivač postaje kosa dvostruka strelica; povuci ugao ili ivicu da prozor bude veći ili manji; Neo DOS tada pokazuje više (ili manje) kolona i redova. Dupli klik na **naslovnu traku** (traka sa imenom): prozor popuni radnu površinu; još jedan dupli klik: vraća se.
 
 9. ICE Look (korak 149): u Neo DOS-u otkucaj `SETENV look ice`: cela radna površina dobija QL boje (crna površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi dalje; **Win+L** prebacuje tamo-amo; `SETENV SAVE look ice` ga čuva za sledeći start (do restarta na računaru bez Neo diska).
 
