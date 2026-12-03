@@ -1949,12 +1949,13 @@ where the boot stopped, so:
    `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
    start sound; 387 Root Sounds pack format (separate, non-GPL, outside
    the base ISO, only with LTDFM Music Global's written permission,
-   credits in About and Sound, off switch, `LEGALIZE` hook empty until
-   the owner decides); 388 demo tab and video at a milestone. Inspired
+   credits in About and Sound, off switch, `LEGALIZE` egg inside the
+   pack only, as decided); 388 demo tab and video at a milestone. Inspired
    by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
    system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
    Dark* (Mac, 1989). About 7 person-months. See
    [RASTA-THEME.md](RASTA-THEME.md).
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
