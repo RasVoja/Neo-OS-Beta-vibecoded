@@ -185,6 +185,8 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 
 8. Veličina prozora: povuci donji desni ugao prozora (ili desnu ili donju ivicu) da bude veći ili manji; dupli klik na naslovnu traku: prozor popuni radnu površinu; još jedan dupli klik: vraća se.
 
+9. ICE Look (korak 149): u Neo DOS-u otkucaj `SETENV look ice`: cela radna površina dobija QL boje (crna površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi dalje; **Win+L** prebacuje tamo-amo; `SETENV SAVE look ice` ga čuva za sledeći start (do restarta na računaru bez Neo diska).
+
 ## 4j. Tasteri za reset i bez numeričke tastature (2. decembar 2026)
 
 Meki reset je sada svuda **Shift + Alt + Alt**; tvrdi reset ostaje **levi Shift + desni Shift + Esc**. Nijedan test ne traži numeričku tastaturu.

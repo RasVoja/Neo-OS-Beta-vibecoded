@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>DeLorean: lako čuvanje podataka, put kroz vreme</title>
+  <title>Vremeplov: lako čuvanje podataka, put kroz vreme</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,31 +26,86 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
-<h1 id="delorean-lako-čuvanje-podataka-put-kroz-vreme">DeLorean: lako
+<h1 id="vremeplov-lako-čuvanje-podataka-put-kroz-vreme">Vremeplov: lako
 čuvanje podataka, put kroz vreme</h1>
 <p><a href="../html-en/BACKUP.html">English</a> · <strong>Srpski</strong> · Plan, 29.
 novembar 2026. Sve na ovoj strani je <strong>[lite]</strong>: samo
 softver, na običnim x86_64 i ARM računarima.</p>
-<p><img src="../../docs/assets/delorean.sr.svg"
-alt="DeLorean, nacrtan srebrni automobil sa vratima nalik krilu galeba, između strelica PROŠLOST i BUDUĆNOST" /></p>
+<p><img src="../../docs/assets/time-traveller.sr.svg"
+alt="Vremeplov: levo viktorijanska vremenska mašina sa mesinganim točkom i kristalnim polugama (PROŠLOST, vraćanje), desno zaobljen srebrni retro-futuristički auto (BUDUĆNOST, kopija)" /></p>
 <blockquote>
 <p><strong>Lako čuvanje podataka. Put kroz vreme.</strong> <em>Nazad u
 prošlost, lako. Nazad u budućnost.</em></p>
 </blockquote>
-<p><strong>DeLorean</strong> je program za rezervne kopije i vraćanje u
+<p><strong>Vremeplov</strong> je program za rezervne kopije i vraćanje u
 Neo Boing Platinum OS-u. Zauzima mesto ranijeg imena
 <strong>Čuvar</strong> (<a href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>);
 to je isti program, porastao, a ne drugi (<a
-href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>). Ikona mu je nacrtan
-automobil koji putuje kroz vreme: dok se kopija upisuje vozi
-<strong>napred</strong>, u budućnost; dok traje vraćanje vozi
-<strong>nazad</strong>, u prošlost, sa dva užarena traga iza sebe.</p>
-<p>Ime je omaž automobilu vremeplovu iz filma <em>Povratak u
-budućnost</em> (<em>Back to the Future</em>, 1985) i automobilu DeLorean
-DMC-12 (1981). Oba imena su zaštićeni znaci svojih vlasnika, pa ime mora
-da se proveri pre izdanja 1.0; ako ne može da se koristi, program
-zadržava crtež i zove se <strong>Vremeplov</strong> (<em>Time Car</em>
-na engleskom).</p>
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>). Ikona mu je naš
+sopstveni crtež vozila koje putuje kroz vreme. Dok se kopija upisuje, to
+je <strong>zaobljen srebrni retro-futuristički auto</strong> (staklena
+kupola, mala repna peraja, dva svetla traga) koji vozi
+<strong>napred</strong>, u budućnost. Kad počne vraćanje, auto se
+<strong>pretvara u viktorijansku vremensku mašinu</strong> i putuje
+<strong>nazad</strong>, u prošlost: sedište kao sedlo, veliki mesingani
+točak koji se okreće iza njega, mesingani brojčanik koji broji dane i
+poluge od gorskog kristala, kako je mašina opisana u romanu H. Dž. Velsa
+<em>Vremenska mašina</em> (<em>The Time Machine</em>, 1895). Oba crteža
+su naša: auto nije kopija nijednog pravog modela ni filmskog automobila,
+a mašina je nacrtana po opisu iz romana, ne po rekvizitima iz
+filmova.</p>
+<h2 id="ime">Ime</h2>
+<p>Program je do 29. novembra 2026. planiran pod imenom
+<em>DeLorean</em>. Fabrika automobila DeLorean iz 1980-ih je
+bankrotirala 1982, ali kasnija istoimena firma u Teksasu od sredine
+1990-ih (godina za proveru) drži ime i znakove automobila, a i filmski
+automobil je zaštićen, pa <strong>NBPOS ne koristi ime DeLorean</strong>
+i ne crta taj automobil.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Jezik</th>
+<th>Ime</th>
+<th>Neo DOS komanda</th>
+<th>Fajl</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>srpski</td>
+<td><strong>Vremeplov</strong></td>
+<td><code>TIMETRAVEL</code>, i <code>VREMEPLOV</code> kao srpski
+alias</td>
+<td><code>.timetrip</code></td>
+</tr>
+<tr class="even">
+<td>engleski</td>
+<td><strong>Time Traveller</strong> (britanski pravopis, po junaku
+Velsovog romana)</td>
+<td><code>TIMETRAVEL</code></td>
+<td><code>.timetrip</code></td>
+</tr>
+</tbody>
+</table>
+<p>Zašto ne drugi predlozi:</p>
+<ul>
+<li><strong>Time Machine</strong> je bio radni naziv u zahtevu, ali to
+je Appleov program za rezervne kopije (Mac OS X 10.5 Leopard, 2007) i
+Appleov zaštićeni znak. Ostaje tamo gde mu je mesto: u tabeli
+<em>Inspirisano sa</em> dole.</li>
+<li><strong>Timeship</strong> je previše blizu imenu
+<strong>Timeshift</strong>, poznatog Linux alata za vraćanje sistema
+(Tony George, oko 2013, za proveru), pa bi ih korisnici Linuksa
+mešali.</li>
+<li><strong>Time Traveller</strong> je ime kojim Velsov pripovedač zove
+pronalazača u knjizi koja je već decenijama javno dobro, i kaže šta
+program radi.</li>
+</ul>
+<p><strong>Proveriti pre izdanja 1.0:</strong> pretragu zaštićenih
+znakova (EUIPO, USPTO, Zavod za intelektualnu svojinu Srbije) za
+<em>Time Traveller</em> i <em>Vremeplov</em> u klasi softvera (klasa 9).
+Ako je neko ime tamo zauzeto, crteži, slogani i komanda ostaju, menja se
+samo ime.</p>
 <h2 id="zašto-može-ovako-jednostavno">Zašto može ovako jednostavno</h2>
 <p>Sam sistem je <strong>potpisan sloj samo za čitanje</strong> (<a
 href="ADVANCED.sr.html">ADVANCED.sr.md</a>, X17). Obnova ili nova
@@ -61,7 +116,7 @@ mora da kopira ceo sistem. Ono što je zaista tvoje je malo:</p>
 <tr class="header">
 <th>Šta</th>
 <th>Gde</th>
-<th>U DeLorean fajlu</th>
+<th>U Vremeplov fajlu</th>
 </tr>
 </thead>
 <tbody>
@@ -97,11 +152,11 @@ mora da kopira ceo sistem. Ono što je zaista tvoje je malo:</p>
 </tr>
 </tbody>
 </table>
-<p>Tipičan DeLorean fajl je zato od nekoliko megabajta do nekoliko
+<p>Tipičan Vremeplov fajl je zato od nekoliko megabajta do nekoliko
 gigabajta, a ne slika diska.</p>
-<h2 id="delorean-fajl">DeLorean fajl</h2>
+<h2 id="vremeplov-fajl">Vremeplov fajl</h2>
 <ul>
-<li><strong>Jedan fajl</strong>, <code>Ime-2026-11-29.delorean</code>:
+<li><strong>Jedan fajl</strong>, <code>Ime-2026-11-29.timetrip</code>:
 tar arhiva spakovana sa <strong>zstd</strong> (specifikacija 7d), pa se
 otvara običnim alatima na bilo kom sistemu, i bez NBPOS-a.</li>
 <li><strong>Prvo manifest</strong>, koji se pročita u trenu bez
@@ -120,16 +175,17 @@ je čuva u Ključaru samo ako tražiš.</li>
 </ul>
 <h2 id="pravljenje-rezervne-kopije">Pravljenje rezervne kopije</h2>
 <ol type="1">
-<li>Otvori <strong>DeLorean</strong> (Neo meni › <em>DeLorean</em>, ili
-desni klik na USB ključ › <em>Napravi kopiju ovde</em>).</li>
+<li>Otvori <strong>Vremeplov</strong> (Neo meni › <em>Vremeplov</em>,
+ili desni klik na USB ključ › <em>Napravi kopiju ovde</em>).</li>
 <li>Izaberi odredište: <strong>USB ključ ili disk</strong>, <strong>CD,
 DVD ili Blu-ray</strong> (narezivanje i deljenje na više diskova radi
-DeLorean), <strong>mrežni disk</strong> (<code>SMB:</code>,
+Vremeplov), <strong>mrežni disk</strong> (<code>SMB:</code>,
 <code>SSH:</code>, <code>NAS:</code> iz <a
 href="NETWORK-DATA.sr.html">NETWORK-DATA.sr.md</a>) ili folder.</li>
-<li>Pritisni <strong>Putuj u budućnost</strong>. Auto vozi udesno dok se
-fajl upisuje; zatim DeLorean <strong>pročita fajl nazad</strong> i
-proveri svaki kontrolni zbir pre nego što kaže <em>Gotovo</em>.</li>
+<li>Pritisni <strong>Putuj u budućnost</strong>. Srebrni auto vozi
+udesno dok se fajl upisuje; zatim Vremeplov <strong>pročita fajl
+nazad</strong> i proveri svaki kontrolni zbir pre nego što kaže
+<em>Gotovo</em>.</li>
 </ol>
 <p>Dodatne opcije, svaka na jedno štikliranje:</p>
 <ul>
@@ -143,19 +199,20 @@ nedeljno</strong>, tiho u Traci, ako dugo nije bilo kopije; nikad ne
 prekida (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>).</li>
 <li><strong>Spisak za preskakanje:</strong> folderi koje nikad ne želiš
 u fajlu (keš igara, preuzimanja).</li>
-<li><strong>Neo DOS:</strong> <code>DELOREAN BACKUP TO USB0:</code>,
-<code>DELOREAN LIST fajl</code>, <code>DELOREAN RESTORE fajl</code>,
-<code>DELOREAN VERIFY fajl</code> (<a
+<li><strong>Neo DOS:</strong> <code>TIMETRAVEL BACKUP TO USB0:</code>
+(na srpskom i <code>VREMEPLOV</code>),
+<code>TIMETRAVEL LIST fajl</code>, <code>TIMETRAVEL RESTORE fajl</code>,
+<code>TIMETRAVEL VERIFY fajl</code> (<a
 href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>).</li>
 </ul>
 <h2 id="vraćanje-put-u-prošlost-sa-pregledom">Vraćanje: put u prošlost,
 sa pregledom</h2>
 <ol type="1">
-<li><strong>Dvoklik</strong> na <code>.delorean</code> fajl, prevuci ga
-na DeLorean, ili odgovori <em>Da</em> kad Instaler posle nove
-instalacije pita <em>Imaš li DeLorean fajl?</em> (<a
+<li><strong>Dvoklik</strong> na <code>.timetrip</code> fajl, prevuci ga
+na Vremeplov, ili odgovori <em>Da</em> kad Instaler posle nove
+instalacije pita <em>Imaš li Vremeplov fajl?</em> (<a
 href="INSTALLER.sr.html">INSTALLER.sr.md</a>).</li>
-<li>DeLorean pokaže <strong>datum</strong> krupnim slovima
+<li>Vremeplov pokaže <strong>datum</strong> krupnim slovima
 (<em>Putovanje u: 12. novembar 2026, 18:40</em>) i <strong>pregled kako
 bi stanje trebalo da izgleda</strong>: sliku Stola iz kopije pored
 današnjeg Stola i običan spisak: <em>vratiće se 42 dokumenta, 7 će
@@ -164,7 +221,7 @@ zameniti starije verzije, vratiće se podešavanja 12 programa, 3 programa
 <li><strong>Prva potvrda:</strong> <em>Putuj u prošlost</em>.</li>
 <li><strong>Druga potvrda</strong>, koja imenuje datum: <em>Da, vrati me
 na 12. novembar 2026</em>. Ništa se ne menja pre drugog klika.</li>
-<li>Pre nego što se upiše prvi fajl, DeLorean napravi <strong>povratnu
+<li>Pre nego što se upiše prvi fajl, Vremeplov napravi <strong>povratnu
 kartu</strong>: malu kopiju onoga što će biti zamenjeno. Ako prošlost ne
 izgleda kako treba, <strong>Nazad u budućnost</strong> jednim klikom
 poništava vraćanje.</li>
@@ -172,24 +229,24 @@ poništava vraćanje.</li>
 <p>Možeš da vratiš i <strong>jedan fajl, jedan folder ili podešavanja
 jednog programa</strong> sa bilo kog datuma: otvori fajl, pregledaj ga
 kao prozor Ormara, izvuci ono što ti treba.</p>
-<p><strong>Nadogradnja uz DeLorean fajl:</strong> podešavanja nose
+<p><strong>Nadogradnja uz Vremeplov fajl:</strong> podešavanja nose
 verzije svojih programa (<code>ENV:</code> verzije iz koraka 278), pa na
 novijem NBPOS-u svaki program sam prevodi svoja stara podešavanja, a ona
 koja ne može da prevede čuva sa strane i navodi ih, nikad ih tiho ne
 baca.</p>
-<h2 id="delorean-spas-samo-za-hitne-slučajeve">DeLorean Spas: samo za
+<h2 id="vremeplov-spas-samo-za-hitne-slučajeve">Vremeplov Spas: samo za
 hitne slučajeve</h2>
 <p>Kad sistem <strong>ne može da se pokrene</strong>, obična kopija ne
 može da radi. Za taj slučaj postoji poseban, jasno označen alat,
-<strong>DeLorean Spas</strong> (<em>DeLorean Rescue</em>), u meniju za
-pokretanje (drži Esc, <a href="ADVANCED.sr.html">ADVANCED.sr.md</a>) i na
-NBPOS USB ključu:</p>
+<strong>Vremeplov Spas</strong> (<em>Time Traveller Rescue</em> na
+engleskom), u meniju za pokretanje (drži Esc, <a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>) i na NBPOS USB ključu:</p>
 <ul>
 <li>čuva <strong>celu particiju kao sliku</strong> (samo zauzete
 blokove, spakovane sa zstd) i <strong>tabelu particija</strong> (GPT) na
 drugi disk, i vraća ih nazad;</li>
 <li>može i da iz sistema koji ne kreće izvuče samo foldere
-<code>DOCS:</code>, <code>ENVARC:</code> i Sto, u običan DeLorean
+<code>DOCS:</code>, <code>ENVARC:</code> i Sto, u običan Vremeplov
 fajl;</li>
 <li>prikazuje se u <strong>crvenom okviru</strong>, svaki ekran imenuje
 disk po proizvođaču, veličini i imenu, a upis nazad traži dve potvrde,
@@ -203,7 +260,7 @@ disk.</li>
 <tr class="header">
 <th>Izvor</th>
 <th>Platforma, godina</th>
-<th>Šta DeLorean uzima</th>
+<th>Šta Vremeplov uzima</th>
 </tr>
 </thead>
 <tbody>
@@ -229,7 +286,7 @@ rasporedu, mrežna odredišta</td>
 <tr class="even">
 <td>DiskPart</td>
 <td>AmigaOS, 2020-e (za proveru)</td>
-<td>Posebno čuvanje tabele particija (na Amigi RDB), u DeLorean
+<td>Posebno čuvanje tabele particija (na Amigi RDB), u Vremeplov
 Spasu</td>
 </tr>
 <tr class="odd">
@@ -241,7 +298,7 @@ Spasu</td>
 <td>Video Backup System (Hugo Lyppens)</td>
 <td>Amiga, 1990-e (za proveru)</td>
 <td>Ispravljanje grešaka (Reed-Solomon) na nepouzdanim medijima; u
-DeLoreanu PAR2 na optičkim diskovima</td>
+Vremeplovu PAR2 na optičkim diskovima</td>
 </tr>
 <tr class="odd">
 <td>X-Copy</td>
@@ -249,10 +306,17 @@ DeLoreanu PAR2 na optičkim diskovima</td>
 <td>Provera posle upisa, uvek</td>
 </tr>
 <tr class="even">
-<td>Time Machine</td>
-<td>macOS 10.5 Leopard, 2007</td>
+<td>Time Machine (Apple)</td>
+<td>Mac OS X 10.5 Leopard, 2007</td>
 <td>Kopija koja se pregleda po datumu i ideja da kopiju treba da bude
-zabavno gledati</td>
+zabavno gledati; nakratko i radni naziv ovog programa, nije korišćen jer
+je Appleov</td>
+</tr>
+<tr class="odd">
+<td><em>Vremenska mašina</em>, roman H. Dž. Velsa</td>
+<td>knjiga, 1895</td>
+<td>Viktorijanska vremenska mašina iz animacije vraćanja, nacrtana po
+opisu iz knjige (mesing, gorski kristal, sedlo)</td>
 </tr>
 </tbody>
 </table>
@@ -275,7 +339,7 @@ kodiranja 361 do 365 (oko 10 čovek-meseci)</h2>
 <tbody>
 <tr class="odd">
 <td>361</td>
-<td>Format <code>.delorean</code>: tar i zstd, manifest sa slikom Stola,
+<td>Format <code>.timetrip</code>: tar i zstd, manifest sa slikom Stola,
 BLAKE3 kontrolni zbirovi, PAR2, delovi manji od 4 GB za FAT32, izborna
 age lozinka; biblioteka i testovi koji fajl otvaraju običnim
 <code>tar</code> i <code>zstd</code> na Linuksu</td>
@@ -286,7 +350,7 @@ age lozinka; biblioteka i testovi koji fajl otvaraju običnim
 dnevniku promena, provera posle upisa, odredišta USB, optika
 (narezivanje i deljenje),
 <code>SMB:</code>/<code>SSH:</code>/<code>NAS:</code>; raspored; Dijanin
-nedeljni podsetnik; <code>DELOREAN</code> u Neo DOS-u</td>
+nedeljni podsetnik; <code>TIMETRAVEL</code> u Neo DOS-u</td>
 </tr>
 <tr class="odd">
 <td>363</td>
@@ -297,16 +361,17 @@ pitanje u Instaleru</td>
 </tr>
 <tr class="even">
 <td>364</td>
-<td>DeLorean Spas: slika particije i kopija GPT-a i njihovo vraćanje iz
+<td>Vremeplov Spas: slika particije i kopija GPT-a i njihovo vraćanje iz
 menija za pokretanje i sa USB ključa, spasavanje
 <code>DOCS:</code>/<code>ENVARC:</code>/Stola iz sistema koji ne kreće;
 crveni okvir i dvostruka potvrda</td>
 </tr>
 <tr class="odd">
 <td>365</td>
-<td>Nacrtan auto kao ikona, njegova vožnja napred i nazad kao animacija,
-slogani, strane pomoći SR i EN, HTML demo i video (renderuje se na
-sledećoj prekretnici)</td>
+<td>Nacrtan auto i viktorijanska mašina kao ikona, auto vozi napred pri
+kopiji i pretvara se u mašinu koja putuje nazad pri vraćanju, kao
+animacija, slogani, strane pomoći SR i EN, HTML demo i video (renderuje
+se na sledećoj prekretnici)</td>
 </tr>
 </tbody>
 </table>

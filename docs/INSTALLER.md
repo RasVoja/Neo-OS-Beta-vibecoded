@@ -97,14 +97,41 @@ AutoTune ([ADVANCED.md](ADVANCED.md), X18) picks the right build at install by r
 
 **Inspired by (platform, year):** Amithlon (Haage & Partner, 2002), AmigaOS running on ordinary x86 PCs over a small Linux for the hardware; the AmigaOS habit of one system running on every Amiga from the A500 to the A4000 with accelerator cards (Commodore, 1985 to 1994).
 
+### The oldest x86-64 PC: minimum, recommended, target
+
+**Question (29 November 2026):** which is the first 64-bit PC NBPOS can support, when the P6 processors (Pentium Pro, II and III), the 3dfx Voodoo cards and AGP, and today even plain PCI, are all out of reach?
+
+**Answer (Vojin's decision, 29 November 2026): the supported minimum is a two-core x86-64 processor, AMD Athlon 64 X2 (2005) or Intel Core 2 (2006).** The first single-core x86-64 chips (2003 to 2005) may start NBPOS, but they are not supported: nobody tests on them and bugs found only there are not fixed first. The NBPOS kernel is 64-bit only and is built for the plain `x86_64-unknown-none` target, which uses no SSE or AVX in the kernel itself ([BUILD-ISO.md](BUILD-ISO.md)), so technically any chip with x86-64 (level 1) can start it. SSE2 is part of every x86-64 chip, so the baseline programs can rely on it.
+
+| | **May start, not supported** | **Minimum (supported)** | **Recommended** | **Target (what we tune for)** |
+| --- | --- | --- | --- | --- |
+| Processor | AMD Opteron (April 2003) and Athlon 64 (September 2003); Intel Xeon *Nocona* with EM64T (2004); Pentium 4 6xx and 5x1 and Pentium D with EM64T (2005) | Two cores: AMD Athlon 64 X2 (2005), Intel Core 2 Duo (2006) | About 2012 or newer, x86-64 level 2 (SSE4.2, POPCNT), four cores | AMD Zen 2 (Ryzen 3000, 2019) or Intel 10th generation Core (2020); the test machine is a Threadripper PRO 3945WX |
+| Memory | 2 GB (the desk only) | 4 GB (desk and the Linux box) | 8 GB | 16 GB or more |
+| Firmware | BIOS or UEFI (the hybrid GRUB ISO boots on both) | BIOS or UEFI, ACPI with an APIC table (MADT) | UEFI with GOP | UEFI with GOP, Secure Boot optional ([SECURE-BOOT.md](SECURE-BOOT.md)) |
+| Storage | none needed: NBPOS runs from the USB stick in memory | SATA in **AHCI** mode, or NVMe | SATA SSD or NVMe | NVMe |
+| USB and keyboard | PS/2, or a USB keyboard through the firmware's legacy emulation | the same | USB 3 (xHCI) | USB 3 (xHCI) |
+| Graphics | only the boot framebuffer (VESA BIOS or UEFI GOP), 800 x 600 or 1024 x 768, no acceleration | PCI Express card with a Mesa OpenGL 2.1 driver: NVIDIA GeForce 6 and 7, ATI Radeon X1000, Intel GMA X3100 and later | Vulkan through Mesa (Intel HD 4000 class and later, AMD GCN, NVIDIA through NVK) | Vulkan 1.4, 1920 x 1080 or native; the test card is an Intel Arc B580 |
+| Desk | effects off, one or two programs | light effects | full effects | everything, several monitors |
+
+**Honest notes on today's code** (the first two columns are what the design allows; these are the gaps in the kernel as of step 136):
+
+- Disk install needs **NVMe** today. The **AHCI** (SATA) driver is planned ([HANDOFF.md](HANDOFF.md), item 5); until then an old PC runs NBPOS from the USB stick. Some Intel boards of the Core 2 era (the supported minimum) with the plain ICH7 chip have no AHCI mode at all, only IDE (to be checked per board); they will need IDE mode support or a USB stick.
+- USB is **xHCI (USB 3) only** today. On older boards (UHCI, OHCI and EHCI, before about 2010) a USB keyboard works only if the firmware emulates a PS/2 keyboard, which most BIOS setups do (*USB legacy support*). EHCI and UHCI drivers are a later step.
+- Firmware that starts the processors in **x2APIC** mode is not supported yet; that concerns big new machines, not old ones.
+- Watch out for **32-bit look-alikes** of the same years: the Pentium M, Core Solo and Core Duo (*Yonah*, 2006) and the first netbook Atoms (N270, N280) have no x86-64 and cannot start NBPOS. The early Celeron D and Sempron chips differ by model; AutoTune reads `cpuid` and says so in one line.
+
+**Not a target, and why:** P6 processors (Pentium Pro 1995, Pentium II, Pentium III), AMD K6, Cyrix 6x86 and MII, VIA C3, and the 32-bit Pentium 4 have no x86-64 mode. 3dfx Voodoo cards (1996 to 2000), AGP and plain PCI graphics get **no special support** in NBPOS: if such a card sits in a 64-bit PC and its BIOS offers VESA modes, the desk draws on its framebuffer like on any other card, without acceleration ([GRAPHICS.md](GRAPHICS.md)). Glide games are a separate matter: they run in Arcade through a Glide wrapper, not on a Voodoo card.
+
+**Inspired by:** the x86-64 microarchitecture levels (AMD, Intel, Red Hat and SUSE in the x86-64 psABI, 2020), which name exactly which instructions each build may use; Debian's habit of naming the oldest supported processor in its release notes.
+
 ### Coding steps for Neo for Retro PC
 
 After step 336 ([GRAPHICS.md](GRAPHICS.md)):
 
 | Step | Work |
 | --- | --- |
-| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64") |
-| 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md) |
+| 337 | Processor profiles: the x86-64 level 1 baseline build, the Core 2 tuned build and the AArch64 older-board build; detection by `cpuid` and ID registers in AutoTune; an honest message on a 32-bit processor ("this PC is 32-bit; NBPOS needs x86_64"), also for the 32-bit look-alikes (Pentium M, Core Duo, Atom N270) |
+| 338 | Old graphics and old boards: the OpenGL 2.1 path tested in QEMU and on a GeForce 6/7 or Radeon X1000 card when a tester has one; BIOS boot kept; device trees for Pi 3/4, H5, H6 and RK3399 marked untested; the checked-computers list in [REAL-PC-TEST.md](REAL-PC-TEST.md); the minimum, recommended and target table above kept up to date with every real-PC report. Real use of a 2005 to 2008 PC also needs the AHCI driver and USB 2 (EHCI) and USB 1 (UHCI, OHCI) keyboards, which come with the everyday drivers ([HANDOFF.md](HANDOFF.md), item 5) |
 
 About **4 person-months**: builds and detection 2, old graphics and boards 2. The *Neo Retro i686* edition is not in the estimate.
 

@@ -67,7 +67,7 @@ The owner's goal: help and search that are **more interactive, more attractive a
 
 - Runs by itself at the **first start**, after the Neo Starter Pack questions ([ADVANCED.md](ADVANCED.md), X11). Every screen can be skipped, and the whole tour can be stopped and resumed.
 - Always available again from **Help › First steps** and from **Settings › Help and tutorial**.
-- Short, interactive lessons with pictures of the real interface: move and close a window, the Bar and the Neo menu, find a file, save a document, change the language, make a first DeLorean backup ([BACKUP.md](BACKUP.md)), meet Dijana.
+- Short, interactive lessons with pictures of the real interface: move and close a window, the Bar and the Neo menu, find a file, save a document, change the language, make a first Time Traveller backup ([BACKUP.md](BACKUP.md)), meet Dijana.
 - After the first lesson it asks one question, *Where are you coming from?*, and adds the matching page below to the tour.
 
 ## If you are coming from…
@@ -76,8 +76,8 @@ Pages that make the move easier: they show **what is the same, what is different
 
 | Coming from | What the page shows |
 | --- | --- |
-| **Windows** | Start menu → Neo menu and Neo+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → DeLorean |
-| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Neo+Space; Time Machine → DeLorean; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
+| **Windows** | Start menu → Neo menu and Neo+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → Time Traveller |
+| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Neo+Space; Time Machine → Time Traveller; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
 | **Linux** | The Linux box for your programs (Flatpak); the shell → Neo DOS or the Linux shell; where `~/.config` went (`ENV:`); packages → Treasury |
 | **AmigaOS, MorphOS, AROS** | Workbench → the Desk; CLI and Shell → Neo DOS with the same commands; Ctrl+Amiga+Amiga → **Shift+Alt+Alt** (soft reset), hard reset left Shift + right Shift + Esc; assigns, `ENV:`/`ENVARC:`, screens and screen drag; the Workbench and Ambient looks ([AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [THEMES.md](THEMES.md)) |
 | **Sinclair QL, ZX Spectrum, Commodore 64 and 128** | Neo BASIC from SuperBASIC and NextBASIC, `LOAD`/`SAVE` habits, the ICE, Spectrum and GEOS looks, emulators in Arcade ([NEO-BASIC.md](NEO-BASIC.md), [THEMES.md](THEMES.md)) |
