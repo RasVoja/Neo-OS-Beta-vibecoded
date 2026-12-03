@@ -24,6 +24,29 @@ Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Naj
 
 Cela procena, sa programima, igrama, emulatorima i lokalnim modelima, je u [FEATURES.sr.md, odeljak 4](FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena). Tvoj izveštaj pretvara ove procene u merenja.
 
+## Imena test buildova
+
+Ime fajla test builda je kratko; iste podatke, ispisane cele, pokazuju O sistemu (About) i `VER`.
+
+`NBPOS-0.1-dev_NDOS-0.7_F-0.1.0_S-138_8762116_2026-11-30.iso` znači:
+
+| Deo | Značenje |
+| --- | --- |
+| NBPOS-0.1-dev | Neo Boing Platinum OS, izdanje 0.1-dev |
+| NDOS-0.7 | Neo DOS 0.7 |
+| F-0.1.0 | Fortress (jezgro) 0.1.0 |
+| S-138 | poslednji završen korak plana: 138 |
+| 8762116 | build: commit na `main` od kog je napravljen |
+| 2026-11-30 | datum builda |
+
+Dosadašnji test buildovi:
+
+| Build | Datum | Šta je novo |
+| --- | --- | --- |
+| 136a3f5 | 2026-11-30 | strane O sistemu i Pomoć, AVAIL po disku, ispravke restarta |
+| bd0c3c4 | 2026-11-30 | ispravke iz petog izveštaja: About pokazuje CPU i RAM, MEM prvo u GB, Neo DOS u Neo meniju, Pomoć pokreće komande |
+| 8762116 | 2026-11-30 | srpska ćirilica na tastaturi, točkić miša u Neo DOS-u |
+
 ## 1. Upiši sliku
 
 Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
@@ -33,7 +56,7 @@ Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make
 1. **Windows sa BitLocker-om:** ako menjaš Secure Boot, Windows posle može da traži ključ za oporavak. Prvo nađi ključ (tvoj Microsoft nalog, „BitLocker recovery key").
 2. Slika nije potpisana: **isključi Secure Boot** za probu, i uključi ga posle.
 3. Izaberi ključ u jednokratnom meniju za pokretanje (često F8, F11, F12 ili Esc dok se računar pali).
-4. GRUB pokazuje tri stavke. Prva, **Neo Boing Platinum OS Lite**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran. Treća pokreće samoproveru.
+4. GRUB pokazuje tri stavke **jednu sekundu** (pritisni ↓ da zaustaviš odbrojavanje). Prva, **Neo Boing Platinum OS Lite**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje izgleda. Treća pokreće samoproveru.
 
 ## 3. Šta treba da vidiš
 
@@ -69,7 +92,8 @@ Fotografiši svaku stranu `BOOTLOG`-a i ispis komandi `USB` i `PCI`, pa otkucaj 
 | U Neo DOS-u otkucaj `abc`, pa Ctrl+X | red se obriše (AmigaDOS); Ctrl+A i Ctrl+E idu na početak i kraj reda, Ctrl+C ga odbacuje uz `***Break` | koji taster nije uradio ništa |
 | Numerička tastatura, Page Up/Down, F1 do F4 | numerička kuca cifre (Num Lock se smatra uključenim); ostali još ništa ne rade, ali više ne kucaju zalutala slova | |
 | Otvori prozor programa (Neo meni, O sistemu; ili `RUN hello-window`), klikni njegov X | zatvori se; dva klika na X kod programa koji se zaglavio: zatvori se svejedno | fotografiju ako prozor ostane |
-| `CPU` | na Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 jezgara, po dve niti), svaki sa nekim poslovima iz samoprovere (`neo.test`) ili 0 pri običnom startu | ispis `CPU` i `BOOTLOG SMP` |
+| `CPU` | na Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 jezgara, po dve niti), svaki sa nekim poslovima iz samoprovere (`neo.test`) ili 0 pri običnom startu (već provereno u ranijim izveštajima, kao i `USB`) | ispis `CPU` |
+| `BOOTLOG SMP` (novi test) | jedan red: **SMP: 24 processors listed, 24 running (local APIC IDs …)**, bez „did not start" i bez „only the first is used" | fotografiju tog reda |
 | Brzo vuci prozor po ekranu | glatkije nego pre: ekran se sad piše u naletima (write-combining) | javi ako je gore, ili ako slika „cepa" |
 
 Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`, krivac su ostala jezgra: u GRUB meniju pritisni `e`, dodaj ` neo.onecpu` na kraj reda `multiboot2` i pritisni F10; javi nam.
@@ -78,13 +102,13 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 
 | Probaj | Očekuj | Ako ne radi, pošalji |
 | --- | --- | --- |
-| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` i `BOOTLOG SMP` |
+| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` |
 | Brzo vuci prozor programa (`RUN hello-window`) | prati strelicu; program ga ne crta ponovo | reci ako kasni ili ostavlja tragove |
-| Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Neo+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
+| Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Win+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
 | Povuci naslovnu traku ekrana nadole i pusti | Sto se vidi iznad njega, ekran ostaje gde si ga pustio | fotografiju |
-| Neo+M, Neo+M; kutijica dubine na desnom kraju | ekran ode iza Stola i vrati se | koji taster nije radio |
-| Neo+H, pa Neo+Tab | prozor sklizne u svoje dugme na Traci, pa isklizne nazad | reci ako skoči umesto da klizi |
-| Neo+W | prednji prozor se zatvori (program se prvo pita) | |
+| Win+M, Win+M; kutijica dubine na desnom kraju | ekran ode iza Stola i vrati se | koji taster nije radio |
+| Win+H, pa Win+Tab | prozor sklizne u svoje dugme na Traci, pa isklizne nazad | reci ako skoči umesto da klizi |
+| Win+W | prednji prozor se zatvori (program se prvo pita) | |
 
 ## 4d. Šta da probaš od koraka 131 do 133 (29. novembar 2026)
 
@@ -104,6 +128,151 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 | ponovno pokretanje, pa `GETENV boja` | pri pokretanju „ENV: has 1 setting from ENVARC:“, pa `plava` (na računaru čiji disk nije Neo disk, DH0: je u memoriji, pa nestaje posle gašenja) |
 | `UNSETENV SAVE boja` | „boja is gone from ENV: and ENVARC:“ |
 | `VER`, `VER ALL` (korak 137) | izdanje sa datumom i commit-om test builda; verzija svakog programa. **Stavi redove iz `VER` u svaki izveštaj.** |
+
+## 4f. Spisak testova za build posle trećeg izveštaja (30. novembar 2026)
+
+Štikliraj svaki i pošalji sliku gde piše.
+
+1. `VER ALL`: prvi red daje build (datum, commit); svaki program ima verziju, `runner 0.2` ceo (bilo je `runne`).
+2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` odgovaraju.
+3. Neo meni › Restart: ekran pokaže `Restart: chipset warm reset...` i računar se ponovo pokrene. Ako se umesto toga ugasi, prvo slikaj poslednje redove.
+4. **Shift + Alt + Alt** (bilo koji Shift, oba Alt tastera) restartuje; Ctrl+Alt+Del restartuje. Zapiši koja tastatura (USB ili PS/2). Ctrl+Win+Esc samo ako Win taster nije zaključan.
+5. Neo meni › Laku noć gasi računar.
+6. `AVAIL` daje jedan red (šta je slobodno); `MEM` tabelu sa GB i %.
+7. `PROCS` (i `TASKS`) počinju sa „N processes: ...“ i nabrajaju ih; pločica Merač piše *Procesi · Processes*.
+8. `SETENV SAVE test hello`, pa Restart, pa `GETENV test` kaže `hello`.
+9. `BOOTLOG` pokazuje sve redove; `BOOTLOG 2` jednu stranu; `BOOTLOG usb` USB redove.
+10. `CPU` pokazuje 24 od 24 na Threadripper-u.
+11. Strelice gore i dole vraćaju ranije komande; pogrešno otkucana komanda dobija „Did you mean“.
+12. Prozori: umanji i vrati sa Trake, zatvori sa X, vuci za naslov; Neo DOS preko prozora Dobrodošlice se čisto crta na ivici (slika).
+13. Sat na Traci i pločica Sat otkucavaju.
+14. `AVAIL` nabraja RAM, `DH0:` (ako ima diska) i `BOOT:` samo za čitanje; Merač pokazuje RAM u GB.
+15. `VER` kaže `Kernel: Fortress 0.1.0`.
+16. Neo meni › O sistemu pokazuje sistem, build (datum, commit) i verziju jezgra; Pomoć pokazuje stranu pomoći i Dijanin savet (svaki put novi).
+17. Na USB stiku `guide/index.html` otvara vodič na drugom računaru.
+
+Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvaranje na vidžetima, ICE Look i prekidač izgleda.
+
+## 4g. Spisak testova za build posle petog izveštaja (30. novembar 2026)
+
+1. Neo meni › O sistemu: ime procesora, jezgra, niti i RAM u GB (na Threadripperu 12 jezgara, 24 niti, 63.x GB); `VER` pokazuje iste dve linije.
+2. `MEM` počinje sa „RAM: x GB of y GB in use (z%), w GB free.“, a tabela sledi pod „Details“.
+3. `AVAIL DH0:`, `AVAIL BOOT:`, `AVAIL RAM:` pokazuju samo taj; ispod 1 GB samo u MiB.
+4. Merač pokazuje broj procesa (natpis *Procesi · Proc.*).
+5. Kalkulator je desno, ispod Merača.
+6. Zatvori Neo DOS sa X: ide na Traku. Neo meni › Neo DOS ga vraća, napred.
+7. Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi napred i izvrši ga; Dijana njuška i odgovori.
+8. Ctrl+Alt+Del sa Del pored Home i End restartuje; cifre iznad slova kucaju cifre u Neo DOS-u i Kalkulatoru. (Numerička tastatura nije potrebna; preskoči je ako je nemaš.)
+9. Shift + Alt + Alt restartuje (meki reset koji se koristi; ne treba mu Win taster).
+
+Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač izgleda.
+
+## 4h. Sledeći build: ćirilica i točkić (30. novembar 2026)
+
+1. Levi Alt + Shift dva puta: Traka pokazuje СР; Q W E kucaju љ њ е; još jednom: US.
+2. Klik na kućicu rasporeda na Traci ide US › SR › СР › US.
+3. U Neo DOS-u otkucaj `bootlog`, pa okreni točkić nagore iznad prozora: vraćaju se stariji redovi, desno se vidi traka; pritisni taster: vraća se živ ekran.
+
+## 4i. Sledeći build: fixevi iz šestog izveštaja (30. novembar 2026)
+
+1. Levi Alt + Shift: SR; još jednom: US. Ćirilica (СР) je sakrivena do pune podrške za ćirilicu; klik na kućicu na Traci ide US › SR › US.
+2. `AVAIL`: RAM prvo u GB, pa u MiB.
+3. `AVAIL DH0:` piše "(in memory: no Neo disk on this PC yet, gone at restart)". DH0: još nije tvoj SSD: nema drajvera za upis na SSD/USB; to je disk od 16 MiB u RAM-u.
+4. `SETENV SAVE test hello` dodaje napomenu da ENVARC: na ovom računaru traje do restarta. Posle Restarta `GETENV test` sa "not set" je zasad očekivano; RAD: (preživljava soft reset) ili upis na USB stick to rešava kasnije.
+5. X na Neo DOS-u ga i dalje spušta u taskbar; Neo meni ga vraća. X će ga zatvoriti (i osloboditi memoriju) kad stigne click-to-front.
+
+6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `SMP` (novo, ili `BOOTLOG smp`): red sa starta "SMP: N processors listed, N running" pa CPU spisak.
+7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
+
+8. Veličina prozora: iznad desne ili donje ivice prozora pokazivač postaje kosa dvostruka strelica; povuci ugao ili ivicu da prozor bude veći ili manji; Neo DOS tada pokazuje više (ili manje) kolona i redova. Dupli klik na **naslovnu traku** (traka sa imenom): prozor popuni radnu površinu; još jedan dupli klik: vraća se.
+
+9. ICE Look (korak 149): u Neo DOS-u otkucaj `SETENV look ice`: cela radna površina dobija QL boje (crna površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi dalje; **Win+L** ili stavka **Izgled · Look** u Neo meniju prebacuje tamo-amo; `SETENV SAVE look ice` ga čuva za sledeći start (do restarta na računaru bez Neo diska).
+
+10. Roots izgled (koraci 382, 385): `SETENV look roots`: prozori boje peska, zlatna Traka, tanke crvene, zlatne i zelene pruge; Win+L ide kroz Neo Silver, ICE i Roots; probaj `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`.
+
+## 4j. Tasteri za reset i bez numeričke tastature (2. decembar 2026)
+
+Meki reset je sada svuda **Shift + Alt + Alt**; tvrdi reset ostaje **levi Shift + desni Shift + Esc**. Nijedan test ne traži numeričku tastaturu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Drži levi Shift, pritisni levi Alt i desni Alt (AltGr) | računar se restartuje (meki reset) |
+| 2 | Isto sa desnim Shiftom, i jednom prvo oba Alt, Shift poslednji | restartuje se svaki put |
+| 3 | Levi Shift + desni Shift + Esc | računar se restartuje preko čipseta (tvrdi reset) |
+| 4 | Ctrl+Alt+Del (Del pored Home i End) | restartuje se |
+| 5 | Neo meni › Pomoć | red "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del" |
+| 6 | `HELP` u Neo DOS-u, `BOOTLOG restart` | deo "Restart: Shift+Alt+Alt ..."; red "Restart keys: ..." |
+| 7 | Cifre iznad slova u Neo DOS-u (`CALC 12*3`) i na pločici Kalkulator | cifre kucaju i računaju kao sa numeričke |
+| 8 | Ako imaš PS/2 tastaturu: ponovo 1 i 3 | rade i tamo (novo u ovom buildu) |
+
+Isto kao lista: 1) levi Shift + levi Alt + desni Alt restartuje; 2) i sa desnim Shiftom, i kad je Shift pritisnut poslednji; 3) levi Shift + desni Shift + Esc je tvrdi reset; 4) Ctrl+Alt+Del restartuje; 5) strana Pomoć navodi Shift+Alt+Alt; 6) Neo DOS `HELP` i `BOOTLOG restart` navode tastere za reset; 7) cifre u gornjem redu rade sve što i numerička; 8) na PS/2 rade i 1 i 3.
+
+## 4k. Snimač ekrana, TEMP: i dugme za izgled (3. decembar 2026)
+
+Novo u ovom buildu: `GRAB`, `RECORD` i `TEMP:` koji se sam čisti ([SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md)). Na pravom PC-ju slike za sada ostaju u memoriji (USB ključ stiže u koracima 526 i 527), pa se testira da li snima i kojom brzinom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `GRAB` | `The screen is in TEMP:grab-001.qoi`, odmah (ispod sekunde) |
+| 2 | `DIR TEMP:` | `t/grab-001.qoi`, oko 100 do 300 KB na 1920 x 1080 |
+| 3 | `RECORD 20`, pa pomeraj prozor, otvori Neo meni, kucaj u Neo DOS-u | sve ostaje glatko dok snima |
+| 4 | `RECORD` dok snima, pa ponovo posle 20 s | `Recording take 01: N pictures so far`, pa `Take 01 has N pictures` (oko 100; manje znači da je PC sporiji od 5 u sekundi na toj veličini, javi nam N) |
+| 5 | `RECORD 10 10` | oko 100 slika za 10 s; `RECORD STOP` u sredini ga zaustavlja |
+| 6 | `TEMP` | fajlovi, koliko KiB zauzimaju i `RAM: has ... MiB free` |
+| 7 | `TEMP CLEAN`, pa `TEMP` | `TEMP: is empty now (N files deleted)`, pa 0 fajlova |
+| 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` je prazan posle restarta |
+| 9 | `TYPE T:nista`, pa `T:` sam, pa `ASSIGN` | `T:` je isto mesto kao `TEMP:`; sam pokazuje `RAM:t/`; ASSIGN pokazuje `TEMP:` i `T:` |
+| 9b | `TEMPHOURS`, `TEMPHOURS 2`, pa `RESTART` | sati; `Saved TEMPHOURS=2`; PC se ponovo pokreće |
+| 10 | Klikni malo dugme sa tri boje levo od `US` na Traci, tri puta | ICE, pa Roots, pa opet Neo Srebro; Dijana kaže svako ime |
+| 11 | Neo meni › Izgled, tri puta | ista tri izgleda; stavka kaže ime sledećeg |
+
+Isto kao spisak: 1) GRAB odgovara odmah; 2) DIR TEMP: pokazuje sliku; 3) Sto ostaje gladak tokom RECORD 20; 4) RECORD kaže broj, oko 100 za 20 s; 5) RECORD 10 10 daje oko 100, RECORD STOP zaustavlja; 6) TEMP pokazuje fajlove i slobodan RAM; 7) TEMP CLEAN ga prazni; 8) TEMPHOURS menja starost, restart prazni TEMP:; 9) T: radi kao TEMP:; 10) dugme za izgled na Traci ide ICE, Roots, Srebro; 11) Neo meni › Izgled radi isto.
+
+## 4l. Brži boot i ekran pri paljenju (3. decembar 2026, koraci 444 do 446)
+
+GRUB čeka jednu sekundu umesto tri, a kernel više ne čeka serijsku liniju, ekran ni svaki procesor. Ekran pri paljenju ima ime, jednu parolu i boje izgleda.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni sa fleša, ne diraj ništa u GRUB-u | posle 1 sekunde prva stavka krene sama |
+| 2 | Pokreni ponovo, pritisni ↓ u GRUB-u | odbrojavanje stane; može da se izabere *text only* |
+| 3 | *text only* | gore *Neo Boing Platinum OS* krupnim slovima i jedan red ispod, na Neo Silver prelivu; dnevnik ispod |
+| 4 | Neo DOS: `BOOTLOG time` | dva reda *Boot time: ...*: ms u kernelu i sekunde od paljenja; pošalji oba broja |
+| 5 | `SETENV SAVE look roots`, pa restart (Shift+Alt+Alt) | (samo sa Neo diskom, DH0: na NVMe ostaje) ekran pri paljenju u bojama Korenja sa tri tanke pruge |
+| 6 | `SETENV SAVE lang sr`, restart | red ispod imena na srpskom |
+| 7 | `BOOTLOG SMP` | sva 24 procesora rade, kao i ranije |
+| 8 | Štoperica od GRUB menija do radne površine | zapiši sekunde; cilj je ispod 5 s |
+| 9 | Ponovo *text only* (korak 447) | Dijana levo u glavi ekrana sa jednim redom od nje; u Korenju su njene reči drugačije |
+
+Isto kao lista: 1) GRUB posle 1 sekunde pokrene prvu stavku; 2) ↓ zaustavlja odbrojavanje; 3) *text only* pokazuje ime, red i dnevnik na Neo Silver prelivu; 4) `BOOTLOG time` pokazuje dva reda *Boot time*, pošalji brojeve; 5) sa Neo diskom, `SETENV SAVE look roots` i restart daju ekran Korenja; 6) `SETENV SAVE lang sr` daje red na srpskom; 7) `BOOTLOG SMP` i dalje pokazuje 24 procesora; 8) izmeri štopericom od GRUB-a do radne površine, cilj ispod 5 s; 9) *text only* pokazuje Dijanu sa redom od nje, u Korenju druge reči.
+
+## 4m. Korenje: pozadine, Gramofon, Dijana Korenje (3. decembar 2026, koraci 382 do 384)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SETENV look roots` (ili Win+L do Roots) | pozadina *Korenje*: palma ispred sunca na zalasku, koren ide nadole kao talasi; pločica Gramofon gore levo |
+| 2 | Neo meni › *Pozadina · Backdrop*, tri puta | *Vinil*, *Sound system*, pa opet *Korenje*; Dijana kaže ime svake; stavka imenuje sledeću |
+| 3 | Klik na ploču na Gramofonu | ručica prelazi na ploču, etiketa se vrti; *Svira · Plays*; Dijana klima u ritmu |
+| 4 | Klik na 45, pa na 33 | etiketa se vrti brže, pa sporije |
+| 5 | Ponovo klik na ploču | ručica se diže nazad; *Stoji · Stopped* |
+| 6 | Pogledaj Dijanu i njenu glavu na Traci | crvena, zlatna i zelena kapa, okrugle naočare, slušalice |
+| 7 | Win+L do Neo Srebro | Gramofon odlazi sa izgledom |
+| 8 | Neo meni › *Gramofon · Gramophone* u Neo Srebru | Gramofon dolazi u bojama Neo Srebra i ostaje kad se izgled menja; ista stavka ga opet sklanja |
+| 9 | Prevuci prozor preko pozadine na 1920 x 1080 | glatko kao preko prelaza boja (pozadina se crta jednom, pa samo kopira) |
+
+Isto kao lista: 1) `SETENV look roots` pokazuje pozadinu Korenje i Gramofon; 2) Neo meni › Pozadina ide Vinil, Sound system, Korenje; 3) klik na ploču je pušta, Dijana klima; 4) 45 i 33 menjaju brzinu; 5) drugi klik diže ručicu; 6) Dijana nosi kapu, naočare i slušalice; 7) Neo Srebro sklanja Gramofon; 8) Neo meni › Gramofon ga pokazuje u svakom izgledu; 9) prozori se glatko vuku preko pozadine. Zvuka još nema.
+
+## 4n. Posle Roots testa: Gramofon svuda, pločice se pomeraju (3. decembar 2026)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SETENV look roots` na 1920 x 1080 | Gramofon u desnoj koloni, ispod Kalkulatora |
+| 2 | Win+L do Neo Srebra, pa ICE | Gramofon ostaje, u bojama tog izgleda |
+| 3 | Neo meni › *Gramofon* | nestaje; ponovo: vraća se |
+| 4 | Prevuci Sat, Merač, Kalkulator ili Gramofon za traku sa naslovom | pločica prati miš i ostaje na desktopu, iznad Trake |
+| 5 | Stavi pločicu ispod prozora, pa klikni na njen naslov gde ga prozor pokriva | klik dobija prozor, pločica se ne pomera |
+
+Isto kao lista: 1) u Roots izgledu na 1920 x 1080 Gramofon je ispod Kalkulatora; 2) ostaje u Neo Srebru i ICE; 3) Neo meni › Gramofon ga sklanja i vraća; 4) svaka pločica se pomera za naslov i ostaje na desktopu; 5) prozor preko pločice dobija klik.
 
 ## 5. Javi nam
 

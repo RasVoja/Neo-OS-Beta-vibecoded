@@ -9,6 +9,7 @@ use thread_tests::{fp_test, ipc_test, sched_test, sleep_test, wait_until};
 /// Called from the architecture entry code with paging on and a stack.
 #[no_mangle]
 pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
+    arch::mark_boot_start();
     arch::init_console();
     kprintln!("Neo Boing Platinum OS Lite: Fortress {} ({})", VERSION, arch::NAME);
     kprintln!("Release {}, test build {} ({})", crate::RELEASE, crate::BUILD_DATE, crate::COMMIT);
@@ -45,8 +46,13 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         arch::paging::guard_page()
     );
 
-    // From here the log is also drawn on the screen (a black screen on a real PC says nothing otherwise).
-    fbcon::init();
+    // From here the log is also drawn on the screen (a black screen on a
+    // real PC says nothing otherwise), under the boot screen's head in the
+    // colours of the look (steps 445 and 446); the look from the disk's
+    // ENVARC: follows once the disk is found.
+    let (look, serbian) = boot_style(info.cmdline(), None);
+    let now = clock::unix_seconds();
+    fbcon::init(look, bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
 
     init_bootfs(info.module());
 
@@ -73,6 +79,12 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     }
 
     init_disk();
+    let (look, serbian) = boot_style(info.cmdline(), Some(()));
+    let now = clock::unix_seconds();
+    let (line, hello) = (bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
+    fbcon::restyle(look, line, hello);
+    kprintln!("Boot screen: {}. {}", bootline::LOOK_NAMES[look as usize], bootline::ascii(line));
+    kprintln!("{}", bootline::ascii(hello));
 
     match xhci::init() {
         None => kprintln!("No USB controller."),
@@ -150,6 +162,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         kprintln!("Command line: {}", cmdline);
     }
     kprintln!("Clock: {}", clock::describe());
+    boot_time("the kernel is up");
     kprintln!("Fortress is up.");
 
     for word in cmdline.split(' ') {
@@ -250,6 +263,47 @@ fn low_pages(info: &pvh::BootInfo) -> Option<(u64, u64)> {
 }
 
 /// Boot self-test used by scripts/test-boot-*.sh and CI.
+/// The look and language of the boot screen: `neo.look=` and `neo.lang=`
+/// on the command line win; otherwise, once the disk is there (`disk`
+/// set), the `look` and `lang` the disk keeps in `ENVARC:` (`SETENV SAVE
+/// look roots`); otherwise Neo Silver in English.
+fn boot_style(cmdline: &str, disk: Option<()>) -> (u8, bool) {
+    let word = |key: &str| cmdline.split(' ').find_map(|w| w.strip_prefix(key));
+    let saved = |name: &str| -> Option<alloc::string::String> {
+        disk?;
+        virtio_blk::sectors()?;
+        let bytes = diskfs::read_file(name).ok()?;
+        Some(alloc::string::String::from_utf8_lossy(&bytes).into_owned())
+    };
+    let look = match word("neo.look=") {
+        Some(w) => bootline::look_from(w),
+        None => saved("envarc/look").map_or(0, |t| bootline::look_from(&t)),
+    };
+    let serbian = match word("neo.lang=") {
+        Some(w) => bootline::serbian_from(w),
+        None => saved("envarc/lang").is_some_and(|t| bootline::serbian_from(&t)),
+    };
+    (look, serbian)
+}
+
+/// One line of the boot clock (step 444): milliseconds since the kernel's
+/// first line, and how long the firmware and the boot loader took before
+/// it. BOOTLOG shows it, so a real PC's boot can be measured.
+pub fn boot_time(what: &str) {
+    if let Some(ms) = arch::boot_ms() {
+        let before = arch::before_kernel_ms().unwrap_or(0);
+        kprintln!(
+            "Boot time: {} after {} ms in the kernel ({}.{} s since power-on, firmware and boot loader {}.{} s).",
+            what,
+            ms,
+            (before + ms) / 1000,
+            (before + ms) % 1000 / 100,
+            before / 1000,
+            before % 1000 / 100
+        );
+    }
+}
+
 fn self_test() {
     arch::breakpoint();
     let bp = arch::BREAKPOINTS.load(Ordering::Relaxed) == 1;
@@ -270,6 +324,11 @@ fn self_test() {
         st.free / 1024,
         st.blocks
     );
+    // Step 495: the FPU/vector and MMU features and the profile they fit
+    // (here, as the lines need the heap).
+    for line in cpufeat::boot_lines(&cpufeat::Features::read()) {
+        kprintln!("{}", line);
+    }
 
     let (sc, report) = sched_test();
     kprintln!("Self-test: scheduler {} ({})", if sc { "ok" } else { "FAILED" }, report);
@@ -327,6 +386,12 @@ fn self_test() {
     let (ly, report) = display::layout_test();
     kprintln!("Self-test: layout switch on the Bar {} ({})", if ly { "ok" } else { "FAILED" }, report);
 
+    let (mv, report) = crate::memvol::self_test();
+    kprintln!("Self-test: RAM: and RAD: in memory {} ({})", if mv { "ok" } else { "FAILED" }, report);
+
+    let (gb, report) = crate::grab::self_test();
+    kprintln!("Self-test: screen grab (QOI) {} ({})", if gb { "ok" } else { "FAILED" }, report);
+
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
@@ -366,6 +431,8 @@ fn self_test() {
             && ck
             && tm
             && ly
+            && mv
+            && gb
             && ca
             && hd
             && mp
@@ -524,7 +591,11 @@ fn calculator_test() -> (bool, alloc::string::String) {
         return (false, alloc::string::String::from("refused"));
     };
     sched::sleep(20);
-    // The keys as the display service lays them out (bottom left).
+    // Where the display service puts the tile: on the right under the
+    // Meter, or bottom left on a desk lower than 682 pixels.
+    let (dw, dh) = display::desk();
+    let (cx, cy) = if dh >= 682 { (dw - 180, 464) } else { (8, dh - 218) };
+    // The keys as the display service lays them out.
     const KEYS: [&[u8; 4]; 4] = [b"789/", b"456*", b"123-", b"C0=+"];
     let press = |k: u8| {
         let Some((row, col)) =
@@ -532,8 +603,7 @@ fn calculator_test() -> (bool, alloc::string::String) {
         else {
             return false;
         };
-        let by = display::desk().1 as i64 - display::HEIGHT as i64;
-        let (x, y) = (16 + col as i64 * 32 + 14, 438 + by + row as i64 * 28 + 12);
+        let (x, y) = (cx as i64 + 8 + col as i64 * 32 + 14, cy as i64 + 56 + row as i64 * 28 + 12);
         let ok = mouse_to(x, y, 1) && mouse_to(x, y, 0);
         sched::sleep(5);
         ok
@@ -541,9 +611,8 @@ fn calculator_test() -> (bool, alloc::string::String) {
     // The calculator's display.
     let shown = || {
         let mut hash = 0u64;
-        let by = display::desk().1 - display::HEIGHT;
-        for y in 408 + by..430 + by {
-            for x in 17..139u64 {
+        for y in cy + 26..cy + 48 {
+            for x in cx + 9..cx + 131 {
                 let c = display::pixel(display::view(fb), x, y);
                 hash = hash.wrapping_mul(31).wrapping_add(c as u64);
             }
@@ -643,6 +712,32 @@ fn click_test() -> (bool, alloc::string::String) {
     ok &= mouse_to(230, bar_y, 1) && mouse_to(230, bar_y, 0);
     minimized &= wait_until(100, || px(dx, dy) == 0xC86F00 && px(190, bar_y - 8) == 0x0D6F78);
     ok &= minimized;
+    // Step 139: the lower right corner drags the window larger (white
+    // where the program drew nothing), a double click on the title bar
+    // fills the desk and a second one puts it back, and the corner drags
+    // it to its own size again.
+    let wall = px(5, 470);
+    let (rx, ry) = (570 + 201, 340 + 149);
+    // (The desk is 800 wide: the corner goes 20 to the right, 30 down.)
+    let outside = px(rx + 10, ry + 10);
+    ok &= mouse_to(rx, ry, 1) && mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx + 20, ry + 30, 0);
+    let mut resized = wait_until(100, || px(rx + 10, ry + 10) == 0xFFFFFF);
+    // A double click: two clicks with a moment between them, as a hand
+    // makes them (the display service sees each press).
+    let double = |x, y| {
+        let first = mouse_to(x, y, 1) && mouse_to(x, y, 0);
+        sched::sleep(4);
+        first && mouse_to(x, y, 1) && mouse_to(x, y, 0)
+    };
+    ok &= double(670, 354);
+    resized &= wait_until(100, || px(5, 470) == 0xFFFFFF);
+    ok &= double(100, 14);
+    resized &= wait_until(100, || px(5, 470) == wall && px(rx + 10, ry + 10) == 0xFFFFFF);
+    ok &= mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx, ry, 1) && mouse_to(rx, ry, 0);
+    // The arrow is drawn there now: move it off the place looked at.
+    ok &= mouse_to(300, 200, 0);
+    resized &= outside != 0xFFFFFF && wait_until(100, || px(rx + 10, ry + 10) == outside && px(dx, dy) == 0xC86F00);
+    ok &= resized;
     // A click on its close box (the X) asks it to close; it ends
     // as on Esc, with ten times its colour changes plus the typed line.
     ok &= mouse_to(570 + 186, 340 + 14, 1) && mouse_to(570 + 186, 340 + 14, 0);
@@ -673,10 +768,12 @@ fn click_test() -> (bool, alloc::string::String) {
     // the Neo menu brings it back.
     ok &= mouse_to(90 + 444, 100 + 14, 1) && mouse_to(90 + 444, 100 + 14, 0);
     let hidden = wait_until(100, || px(500, 140) != 0xFFFFFF && px(81, bar_y) == 0xE4E8E5);
-    // The menu has four items (26 pixels each, 8 of border) since step 138.
+    // The menu has eight items (26 pixels each, 8 of border) since the
+    // Backdrop and Gramophone items (steps 382 and 383); About is the
+    // second, 4 + 26 + 13 below its top.
     ok &= mouse_to(30, bar_y, 1) && mouse_to(30, bar_y, 0);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 112 + 16, 1);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 112 + 16, 0);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 216 + 43, 1);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 216 + 43, 0);
     let again = hidden && wait_until(100, || px(500, 140) == 0xFFFFFF);
     ok &= again;
     display::stop(screen, false);
@@ -691,11 +788,12 @@ fn click_test() -> (bool, alloc::string::String) {
     (
         ok,
         alloc::format!(
-            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, its close box {} it{}, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
+            "click {} the disc, typing {} in the window, the Bar {} it, it {} and came back, {}, its close box {} it{}, program ended with {}, keys {} the console after, Welcome {}, {} frames leaked",
             if turned { "turned" } else { "did NOT turn" },
             if typed { "showed" } else { "did NOT show" },
             if listed { "listed" } else { "did NOT list" },
             if minimized { "minimized" } else { "did NOT minimize" },
+            if resized { "resized and maximized" } else { "did NOT resize or maximize" },
             if closed { "closed" } else { "did NOT close" },
             if freed { " and its memory was given back" } else { " but its memory was NOT given back" },
             result,

@@ -14,7 +14,7 @@ The name is a working name; a trademark check comes before release (several prod
 - **Workflow companion.** A board can have steps ("Research › Draft › Review › Send"). DreamCatcher shows which step you are on, what is still open, and offers the Pad (template) that fits the next step. No deadlines nagging: Dijana mentions an open step at most once a day, and only if you asked her to.
 - **Catch quickly.** A key combination from anywhere (Neo + D) opens a small catch window: type or speak an idea, it lands on the "Inbox" board and waits to be sorted.
 - **Together on the local network.** Two or more NBPOS computers in the same home or classroom can open one board and edit it at the same time, each with their own colour pointer, without an account and without a server on the internet (see [TOGETHER.md](TOGETHER.md)).
-- **Plain file format.** A board is a folder with one text file (nodes and links) and its pictures, so DeLorean, Chronos and `p9fs` handle it like any other folder; export to OPML, Markdown, FreeMind `.mm`, PNG, SVG and PDF.
+- **Plain file format.** A board is a folder with one text file (nodes and links) and its pictures, so Time Traveller, Chronos and `p9fs` handle it like any other folder; export to OPML, Markdown, FreeMind `.mm`, PNG, SVG and PDF.
 
 ## Works with
 
@@ -26,6 +26,10 @@ The name is a working name; a trademark check comes before release (several prod
 | Find (Traži) | Searches boards, nodes and the documents they point to |
 | Neo School | Ready boards for school projects and for learning a language |
 | Kids' room | A simple mode with big nodes, pictures and stickers, no task columns ([KIDS.md](KIDS.md)) |
+
+## From a map to a program (added 30 November 2026)
+
+**Make a program from this map** turns a board into a Neo BASIC skeleton: the central node is the program, child nodes become procedures with their notes as comments, nodes marked *When*, *Ask*, *Show*, *Repeat* or *Choose* become events and commands, pictures and sounds on nodes become `USE` lines, and a workflow board becomes a small state machine. It also works the other way: Neo BASIC shows any program as a map, and hand-written lines are never overwritten. In the Kids' room a picture map becomes blocks. Rules and credits (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.md](NEO-BASIC.md), section 11 (M1 to M6); coding step 517.
 
 ## Based on
 

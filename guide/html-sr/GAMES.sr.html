@@ -811,9 +811,72 @@ Kristala ili ekran za učitavanje, uvek sa imenom autora.</li>
 <em>Wipeout</em> (Psygnosis, PlayStation, 1995) i <em>Tony Hawk's Pro
 Skater</em> (Neversoft, 1999); pravilo slobodnih igara da neslobodan
 sadržaj ide u odvojen paket (Debian main i non-free, 1990-te).</p>
-<p>Koraci kodiranja 382 do 387, oko 5 čovek-meseci (<a
+<p>Koraci kodiranja 560 do 565, oko 5 čovek-meseci (<a
 href="../../docs/PROGRESS.md">PROGRESS.md</a>). Demo strana i video su planirani za
 milestone (bez renderovanja sada).</p>
+<h3 id="verzija-11-igre-domaće-u-neou-dodato-3-decembra-2026">Verzija
+1.1: igre domaće u Neou (dodato 3. decembra 2026)</h3>
+<p><strong>Da li igre treba prilagođavati?</strong> Za 1.0 ne: svaka
+igra iz Open Games Pack-a već postoji na Flathubu za x86_64 (većina i za
+ARM) i radi bez promena u Linux kutiji. Neo dodaje samo svoj sloj oko
+njih: ime na polici sa redom „zasnovano na”, stranu pomoći „Kako se
+igra”, dozvole kroz Lock (svoj folder za sejvove, zvuk, mreža samo kad
+treba), mapiranje džojpeda i režim za kauč u Arkadnoj sali, i stranu
+<em>Donesi fajlove svoje igre</em> za OpenXcom i OpenRA. 2D igre
+(Freeciv, OpenTTD, Widelands, Wesnoth) odmah rade dobro; 3D igre (UFO:
+Alien Invasion, Warzone 2100, 0 A.D.) traže grafičku karticu u Linux
+kutiji, do tada softversko crtanje, sporo.</p>
+<p><strong>Verzija 1.1</strong> ih čini domaćim, bez Linux kutije,
+koraci 566 do 571, oko 24 čovek-meseca:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>566</td>
+<td>Neo pozadina za SDL2 i SDL3 na Neo Kitu (prozor, tasteri, miš,
+džojped, zvuk): većina otvorenih igara koristi SDL, pa se prevode bez
+promene svog koda</td>
+</tr>
+<tr class="even">
+<td>567</td>
+<td>OpenGL i Vulkan za domaće igre kroz Neo RTG (OpenGL preko Zinka);
+softversko crtanje kao rezerva</td>
+</tr>
+<tr class="odd">
+<td>568</td>
+<td>Prvi domaći 2D portovi: Freeciv, OpenTTD, Battle for Wesnoth,
+Widelands, Hedgewars, Frozen Bubble</td>
+</tr>
+<tr class="even">
+<td>569</td>
+<td>Domaći 3D portovi: UFO: Alien Invasion, Warzone 2100, SuperTuxKart,
+0 A.D., FreeOrion</td>
+</tr>
+<tr class="odd">
+<td>570</td>
+<td>OpenXcom i OpenRA domaći sa <em>Donesi fajlove svoje igre</em>; ARM
+verzije podešene za Raspberry Pi 5 (netestirano dok se ne javi neko ko
+testira na ARM-u)</td>
+</tr>
+<tr class="even">
+<td>571</td>
+<td>Neo dodir u svakoj igri: Neo Kit dijalozi za fajlove, taster za
+zamrzavanje, sejvovi u <code>DOCS:Games/</code> za DeLorean, srpski
+prevodi provereni i poslati uzvodno, „Kako se igra”, pločica u Arkadnoj
+sali</td>
+</tr>
+</tbody>
+</table>
+<p>Male Neo zakrpe nudimo uzvodno gde ih projekti prihvate, da bi
+portovi ostali laki za ažuriranje kroz Obnovu.</p>
+<p>Inspirisano: SDL portovi za AmigaOS 4 i MorphOS (2000-te), domaći
+portovi igara za Haiku kroz HaikuPorts (2010-te), domaći Linux portovi
+na Steamu (Valve, 2013).</p>
 <h2 id="redosled">Redosled</h2>
 <ol type="1">
 <li>Gotove igre i Arkada preko Flatpaka, čim Linux kutija proradi (traže
@@ -825,6 +888,8 @@ Linux kutiju, zvuk i policu sa igrama).</li>
 <li>Polica strategija: Freeciv i OpenTTD, pa UFO: Alien Invasion,
 FreeOrion i Widelands, pa OpenXcom („Branioci”) sa <em>Donesi fajlove
 svoje igre</em>; LTDFM paket muzike tek posle pisanog dogovora.</li>
+<li>Verzija 1.1: domaći Neo portovi Open Games Pack-a (koraci 566 do
+571).</li>
 </ol>
 <p>Igre koriste ista pravila pomoći kao ostali programi (<a
 href="HELP.sr.html">HELP.sr.md</a>): jednostavno ime, red „zasnovano na” i

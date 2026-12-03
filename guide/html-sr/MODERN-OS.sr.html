@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Moderna konkurencija: šta NBPOS uzima od današnjih
+sistema</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="moderna-konkurencija-šta-nbpos-uzima-od-današnjih-sistema">Moderna
+konkurencija: šta NBPOS uzima od današnjih sistema</h1>
+<p><a href="../html-en/MODERN-OS.html">English</a> · <strong>Srpski</strong> ·
+Istraživanje i plan, 29. novembar 2026.</p>
+<p>Najveći deo NBPOS-a uči od klasika (AmigaOS, klasični Mac, BeOS, RISC
+OS, Plan 9). Ova strana gleda na drugu stranu: na sisteme i projekte
+koji su novi ili se još razvijaju 2026, i svakom postavlja jedno
+pitanje: <em>šta radi što bi idealni OS učinilo boljim, a šta ne treba
+da kopiramo?</em> Vlasnik je pitao za FlowOS, HexOS, AnyVM i „Anywhere
+OS”; dodali smo istraživačke sisteme koji su najvažniji za „OS sa
+ljudskim licem” (Redox, Theseus, Fuchsia, Qubes OS, NixOS, MINIX 3).</p>
+<p>Sve što odavde uzimamo je <strong>[lite]</strong>: samo softver, na
+običnim x86_64 i ARM računarima, Neo hardver nije potreban. Koraci
+kodiranja <strong>355 do 360</strong> su na kraju. Svaka ideja nosi svoj
+<em>Inspirisano</em> (Inspired by) kredit.</p>
+<h2 id="na-prvi-pogled">Na prvi pogled</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Sistem</th>
+<th>Šta je (2026)</th>
+<th>Jedna ideja vredna preuzimanja</th>
+<th>NBPOS korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>FlowOS</strong></td>
+<td>Desktop koji radi u veb pregledaču</td>
+<td>Tvoj sto dostupan iz bilo kog pregledača</td>
+<td>355</td>
+</tr>
+<tr class="even">
+<td><strong>Friend OS</strong> i ideja „Anywhere OS”</td>
+<td>„Meta OS” u pregledaču; OS kom pristupaš odasvud</td>
+<td>Isto, ali na <em>tvom</em> računaru, nikad u tuđem oblaku</td>
+<td>355</td>
+</tr>
+<tr class="odd">
+<td><strong>HexOS</strong></td>
+<td>Prijatno lice za TrueNAS kućne servere</td>
+<td>Kućni server u par klikova, rezervna kopija kod prijatelja</td>
+<td>356</td>
+</tr>
+<tr class="even">
+<td><strong>AnyVM</strong></td>
+<td>Jedna komanda podiže BSD, Haiku, Plan 9, Redox, RISC OS u
+QEMU-u</td>
+<td>Drugi sistemi kao gosti, jednim klikom</td>
+<td>357</td>
+</tr>
+<tr class="odd">
+<td><strong>Redox OS</strong>, <strong>MINIX 3</strong></td>
+<td>Rust mikrokernel OS; mikrokernel OS koji sam sebe leči</td>
+<td>Drajveri koji padnu i vrate se a da ti ne primetiš</td>
+<td>358</td>
+</tr>
+<tr class="even">
+<td><strong>Theseus OS</strong></td>
+<td>Istraživački OS koji menja svoje delove dok radi</td>
+<td>Ažuriranje sistemskog servisa bez restarta</td>
+<td>358</td>
+</tr>
+<tr class="odd">
+<td><strong>NixOS</strong></td>
+<td>Ceo sistem opisan u jednom fajlu</td>
+<td>Cela tvoja postavka kao jedan recept koji nosiš na novi PC</td>
+<td>358</td>
+</tr>
+<tr class="even">
+<td><strong>Qubes OS</strong></td>
+<td>Bezbednost kroz izolaciju, okviri prozora obojeni po poverenju</td>
+<td>Boja prozora govori koliko programu veruješ</td>
+<td>359</td>
+</tr>
+<tr class="odd">
+<td><strong>Fuchsia</strong></td>
+<td>Guglov OS zasnovan na sposobnostima (capabilities)</td>
+<td>Kartica dozvola običnim rečima pre prvog pokretanja</td>
+<td>359</td>
+</tr>
+<tr class="even">
+<td><strong>Android, macOS, Guglova istraživanja</strong></td>
+<td>Živi titlovi, pristup prekidačem, pokazivač glavom</td>
+<td>Titlovi, prekidači i miš glavom, sve na samom uređaju</td>
+<td>360</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sistemi">Sistemi</h2>
+<h3 id="flowos-veb-desktop-2020-te">FlowOS (veb desktop, 2020-te)</h3>
+<p><strong>Šta je:</strong> „prilagodljivi webOS”, desktop otvorenog
+koda sa prozorima, programima i fajl sistemom koji radi u kartici
+pregledača, napravljen na WinBox-u (prozori), BrowserFS-u (fajlovi) i
+veb proksiju Ultraviolet. MIT licenca, GitHub organizacija Flow-Works,
+više održavalaca kroz godine i posebna linija FlowOS Legacy. To je hobi
+projekat, ne pravi OS: ispod nema kernela, pregledač je kernel.</p>
+<p><strong>Šta je dobro:</strong> nula instalacije. Svako sa pregledačem
+odmah vidi desktop, na školskom PC-ju, Chromebook-u ili telefonu.</p>
+<p><strong>Šta NBPOS uzima:</strong> dve stvari. (1) <strong>Neo u
+kartici</strong>: naši HTML demoi već prikazuju NBPOS u pregledaču;
+prerastaju u jedan <em>živi</em> demo sto (WebAssembly verzija Neo Kit
+crtanja, prave Neo DOS komande na izmišljenom disku) sa linkom iz
+README-a, da radoznala osoba proba NBPOS pre nego što preuzme ISO. (2)
+<strong>Prozor u moj Neo</strong> (ispod, Friend OS).</p>
+<p><strong>Šta ne uzimamo:</strong> veb proksi za zaobilaženje školskih
+filtera. NBPOS je za škole, ne protiv njih.</p>
+<p><em>Inspirisano: FlowOS (veb desktop, 2020-te).</em></p>
+<h3
+id="friend-os-friend-software-labs-2014-otvoren-kod-2017-i-anywhere-os">Friend
+OS (Friend Software Labs, 2014; otvoren kod 2017) i „Anywhere OS”</h3>
+<p><strong>Šta je:</strong> Friend OS je „meta operativni sistem”:
+serversko jezgro (Friend Core, u C-u) i HTML5 desktop (Friend Workspace)
+koji otvaraš iz bilo kog pregledača. Poslednje navedeno izdanje je 1.2.8
+(decembar 2021), pa je sada tih. „Anywhere OS” nije jedan proizvod;
+Forrester (2022) je tim izrazom nazvao OS koji je <em>u oblaku, dostupan
+iz drugog OS-a i odmah dostupan svuda</em>, sa primerima Windows 365
+Cloud PC i ChromeOS Flex.</p>
+<p><strong>Šta je dobro:</strong> tvoj sto ide za tobom. Kod prijatelja
+si, u školi ili na telefonu, a tvoj sto, fajlovi i programi su na jedan
+link.</p>
+<p><strong>Šta NBPOS uzima:</strong> <strong>Prozor u moj Neo</strong>
+(EN <em>Window to my Neo</em>). Podešavanja › Deljenje › <em>Pristupi
+ovom računaru iz pregledača</em>. Tvoj NBPOS računar sam šalje svoj sto
+pregledaču (u stilu noVNC-a, preko WebSocket-a i TLS-a), prvo samo u
+kućnoj mreži, kasnije preko tvog sopstvenog posrednika ili WireGuard
+veze, nikad preko servera neke Neo firme. Svaki uređaj se jednom upari
+kodom prikazanim na Neo ekranu; Brava pokazuje ko je povezan; traka na
+pravom ekranu kaže „gleda se sa: telefon od Ane” dok traje. U Dečjoj
+sobi podrazumevano isključeno.</p>
+<p><strong>Šta ne uzimamo:</strong> oblak. „Anywhere OS” koji živi u
+tuđem centru podataka je iznajmljen računar; Neo ostaje tvoj, prvo radi
+bez mreže i radi i kad se izvuče mrežni kabl. Friend OS je ubacio i
+blokčejn token; ništa slično u Neo-u.</p>
+<p><em>Inspirisano: Friend OS (Friend Software Labs, 2014/2017), FlowOS
+(veb desktop, 2020-te), Windows 365 Cloud PC (Microsoft, 2021), VNC
+(Olivetti and Oracle Research Lab, 1998), noVNC (2010).</em></p>
+<h3 id="hexos-eshtek-najavljen-2024">HexOS (Eshtek, najavljen 2024)</h3>
+<p><strong>Šta je:</strong> plaćeni, prijatni sloj za upravljanje na
+TrueNAS SCALE-u za kućne servere, prvi partner programa „Powered by
+TrueNAS” (jul 2024). Vođeno podešavanje diskova, programi jednim klikom
+(Plex, Jellyfin), a u ažuriranju iz novembra 2026 pregledač fajlova,
+šifrovanje foldera, grafikoni procesora i memorije, virtuelne mašine sa
+URL-a i <strong>Buddy Backup</strong>: šifrovana kopija tvojih podataka
+na HexOS kutiji prijatelja. Cena 199 dolara doživotno u ranom pristupu,
+posle 299. Recenzije sredinom 2026. su ga zvale sporim u isporuci;
+novembarsko ažuriranje je to sustiglo.</p>
+<p><strong>Šta je dobro:</strong> NAS za ljude koji nisu NAS ljudi.
+Kažeš <em>šta</em> hoćeš (fotografije na sigurnom, filmovi na
+televizoru), ne <em>kako</em> (RAID nivoi, skupovi podataka, ACL).</p>
+<p><strong>Šta NBPOS uzima:</strong> <strong>Kućni server</strong> (EN
+<em>Home Server</em>), režim Podešavanja i Ormara, ne nov program
+(pravilo „rasti program”). Izaberi diskove, izaberi „čuvaj dve kopije”
+ili „neka bude brzo”, štikliraj <em>Fotografije</em>, <em>Filmovi</em>,
+<em>Rezervne kopije za ovu kuću</em>; NBPOS pravi preslikani skup (btrfs
+RAID1 ili ZFS ogledalo gde licenca i kernel dozvoljavaju), deljene
+foldere (<code>NAS:</code> na svakom drugom Neo-u u kući, preko
+<code>p9fs</code>-a, i SMB za Windows i Mac), Jellyfin za televizor i
+Vremeplov rezervne kopije ostalih PC-jeva. <strong>Kopija kod
+druga</strong> (Buddy Backup) je novi cilj za Vremeplov (ranije Čuvar):
+šifrovana kopija (u stilu restic-a, ključ nikad ne napušta tebe) na
+NBPOS prijatelja preko Syncthing-a ili veze Prozora, a obe strane biraju
+koliko prostora pozajmljuju.</p>
+<p><strong>Šta ne uzimamo:</strong> onlajn nalog da bi kod kuće došao do
+svojih fajlova. HexOS-ov lokalni pristup je 2026. i dalje išao kroz
+njegov onlajn identitet; u NBPOS-u kućni server radi sa isključenim
+internetom, zauvek, i besplatan je.</p>
+<p><em>Inspirisano: HexOS (Eshtek, 2024), TrueNAS SCALE (iXsystems,
+2022), CrashPlan rezervne kopije kod prijatelja (Code42, 2007),
+Syncthing (2013), restic (2015).</em></p>
+<h3 id="anyvm-anyvm-org-2020-te">AnyVM (anyvm-org, 2020-te)</h3>
+<p><strong>Šta je:</strong> „Pokreni bilo koju VM bilo gde”: jedan
+Python fajl koji preuzme gotovu sliku sistema i podigne je u QEMU-u na
+Linux-u, macOS-u ili Windows-u. FreeBSD, OpenBSD, NetBSD, illumos,
+Haiku, Hurd, Plan 9, ReactOS, RISC OS, Redox i mnogi Linux sistemi. Daje
+veb VNC na <code>localhost:6080</code>, deli folder sa gostom (rsync,
+sshfs, NFS, 9p i drugi) i pokreće komandu u gostu posle <code>--</code>.
+MIT licenca.</p>
+<p><strong>Šta je dobro:</strong> muzej operativnih sistema, svaki na
+jedan red. Savršeno za OS koji voli svoje pretke.</p>
+<p><strong>Šta NBPOS uzima:</strong> <strong>Gosti</strong> (EN
+<em>Guests</em>), režim Linux kutije (mesta gde NBPOS već pokreće Linux
+programe), ne nov program. Polica slobodnih sistema sa njihovim
+logotipima: Haiku, AROS, FreeDOS, Plan 9 (9front), Redox, RISC OS Direct
+gde licenca dozvoljava, ReactOS, jedan BSD. Jedan klik preuzme proverenu
+sliku (potpisan spisak u Riznici, prikazane kontrolne sume), pokrene je
+pod KVM-om u Neo prozoru i u Ormaru veže <code>GOST:</code> za njen
+deljeni folder preko 9P-a, koji <code>p9fs</code> već govori. Neo DOS
+dobija <code>GUEST HAIKU</code>, <code>GUEST LIST</code> i
+<code>GUEST REDOX RUN "uname -a"</code>. Strana Klasici (za ljubitelje
+Amige, Maca, BeOS-a, RISC OS-a) vodi pravo do nje; Dečja soba je
+prikazuje kao „muzej računara”.</p>
+<p><strong>Šta ne uzimamo:</strong> vlasničke slike (stari Mac OS
+ROM-ovi, Kickstart, Windows). Neo nudi samo ono što je slobodno za
+davanje; korisnik koji ima licencu može da doda svoju sliku
+prevlačenjem.</p>
+<p><em>Inspirisano: AnyVM (anyvm-org, 2020-te), QEMU (Fabris Belar,
+2003), GNOME Boxes (2011), UTM galerija (macOS i iOS, 2019).</em></p>
+<h3 id="redox-os-2015-i-minix-3-2005-drajveri-koji-se-vraćaju">Redox OS
+(2015) i MINIX 3 (2005): drajveri koji se vraćaju</h3>
+<p><strong>Šta je:</strong> Redox je Unix-oliki mikrokernel OS pisan u
+Rust-u, MIT licenca, i 2026. brzo napreduje: sam na sebi je preveo Rust
+i Cargo (januar), dobio Vulkan i Node.js (februar), bolju podršku za
+pravi hardver (april), GTK3 pozadinu i razlomljeno skaliranje za svoj
+Orbital desktop (jun), API nalik io_uring-u i NUMA (avgust). Drajveri mu
+rade kao obični korisnički programi, a svaki resurs ima <em>šemu</em>
+nalik URL-u (<code>file:</code>, <code>tcp:</code>, <code>disk:</code>),
+vrlo blisku imenima uređaja na Amigi. MINIX 3 (grupa Endrjua Tanenbauma,
+2005) je dodao <em>server reinkarnacije</em>: kad drajver padne, ponovo
+se pokrene i sistem nastavlja.</p>
+<p><strong>Šta je dobro:</strong> pokvaren drajver je štucanje, ne
+pad.</p>
+<p><strong>Šta NBPOS uzima:</strong> Tvrđava već drži drajvere van
+kernela (Rust servisi na seL4, kasnije Genode). Korak 358 dodaje
+<strong>Čuvara sistema</strong> (EN <em>Guardian</em>): prati svaki
+drajver i servis, pokrene palog za manje od sekunde, ponovi otvorene
+zahteve koje može i kaže to običnim rečima u Traci („Drajver za zvuk se
+spotakao i vratio se”). Tri pada u minuti i staje, zadrži staru verziju
+i ponudi da pošalje izveštaj. Redox-ove šeme potvrđuju Neo DOS imena
+uređaja koja već imamo (<code>NET:</code>, <code>ENV:</code>,
+<code>CD0:</code>); promena nije potrebna, samo kredit.</p>
+<p>Napomena o imenu: program za rezervne kopije se sada zove Vremeplov
+(ranije Čuvar), pa ime <em>Čuvar sistema</em> ne zbunjuje; u meniju piše
+samo „Sistem se oporavio”.</p>
+<p><em>Inspirisano: MINIX 3 server reinkarnacije (Vrije Universiteit
+Amsterdam, 2005), Redox OS (2015), Erlang/OTP nadzornici (Ericsson,
+1998).</em></p>
+<h3 id="theseus-os-rajs-i-jejl-2020">Theseus OS (Rajs i Jejl, 2020)</h3>
+<p><strong>Šta je:</strong> istraživački OS u Rust-u (OSDI 2020)
+sastavljen od mnogo sitnih ćelija koje mogu da se zamene dok sistem radi
+(„živa evolucija”), sa skoro nimalo stanja koje prelazi granice ćelija,
+pa deo može da se zameni ili oporavi bez ponovnog pokretanja.</p>
+<p><strong>Šta NBPOS uzima:</strong> <strong>Zamena bez
+restarta</strong> u Obnovi, za Neo-ove sopstvene servise: nova verzija
+mrežnog servisa, Tipova podataka ili Trake učita se pored stare,
+otvoreni portovi pređu na nju, a stara ode. Pun restart treba samo za
+sam kernel Tvrđava. <em>Šta je novo</em> u Obnovi kaže koja ažuriranja
+su zamenjena uživo.</p>
+<p><em>Inspirisano: Theseus OS (Kevin Bus i Lin Džong, Rice University i
+Yale, OSDI 2020), Erlang učitavanje koda u radu (Ericsson, devedesete),
+Linux livepatch (2015).</em></p>
+<h3 id="nixos-elko-dolstra-nix-2003-nixos-2006">NixOS (Elko Dolstra, Nix
+2003, NixOS 2006)</h3>
+<p><strong>Šta je:</strong> ceo sistem, paketi i podešavanja, zapisan u
+jednom fajlu; izgradi ga ponovo bilo gde i dobiješ isti sistem. Svaka
+promena je nova <em>generacija</em> u koju možeš da se vratiš pri
+pokretanju (to već navodimo kao uzor za verzije
+<code>ENV:</code>-a).</p>
+<p><strong>Šta NBPOS uzima:</strong> <strong>Neo recept</strong> (EN
+<em>Neo Recipe</em>), bez programskog jezika. Podešavanja › <em>Ponesi
+svoj Neo</em> zapiše jedan čitljiv tekstualni fajl: programi instalirani
+iz Riznice, tema, Traka, podešavanja iz <code>ENVARC:</code>-a, deljenja
+Kućnog servera, Gosti. Na novom PC-ju instaler (ili
+<code>RECIPE APPLY</code> u Neo DOS-u) ga pročita, pokaže plan
+rečenicama kao što instaler već radi i napravi isti Neo. Dokumenti
+putuju sa Vremeplovom, ne u receptu.</p>
+<p><em>Inspirisano: NixOS (Elko Dolstra, 2003/2006), Fedora Kickstart
+(Red Hat, 1999), Apple Migration Assistant (2003).</em></p>
+<h3 id="qubes-os-invisible-things-lab-2012">Qubes OS (Invisible Things
+Lab, 2012)</h3>
+<p><strong>Šta je:</strong> „razumno bezbedan operativni sistem”: svaki
+posao radi u svojoj lakoj virtuelnoj mašini, a okvir svakog prozora ima
+boju domena iz kog dolazi (crveno za nepouzdano, zeleno za bankarstvo i
+tako dalje), pa lažni prozor ne može da se pretvara da je pouzdan.</p>
+<p><strong>Šta NBPOS uzima:</strong> nov UI model koji nismo videli ni u
+jednom retro OS-u: <strong>Boje poverenja</strong> (EN <em>Trust
+colours</em>). Tanka traka u naslovnoj liniji koju bira sistem i koju
+program ne može da prefarba: bez boje za Neo-ove programe, plava za
+programe iz Riznice, ćilibarna za programe iz Linux kutije ili
+Flatpak-a, crvena za preuzet program koji Neo ne poznaje, ljubičasta za
+Gosta ili Prozor u moj Neo. Dijaloge za lozinku i Bravu crta samo sistem
+i uvek nose Neo znak, pa program ne može da ih lažira. U temama kao
+Workbench Look boja je mala zastavica u uglu, da izgled ostane
+veran.</p>
+<p><em>Inspirisano: Qubes OS (Joana Rutkovska, Invisible Things Lab,
+2012), Windows UAC bezbedna radna površina (Microsoft, 2007).</em></p>
+<h3 id="fuchsia-google-javno-od-2016">Fuchsia (Google, javno od
+2016)</h3>
+<p><strong>Šta je:</strong> Guglov OS zasnovan na sposobnostima, na
+mikrokernelu Zircon, isporučen na uređajima Nest Hub. Svaka komponenta
+dobija samo sposobnosti koje njen manifest traži i koje joj roditelj
+prosledi; nema globalnog fajl sistema po kom bi lutala. Izdanja se
+nastavljaju i 2026 (F30 u aprilu, F31 u julu).</p>
+<p><strong>Šta NBPOS uzima:</strong> Tvrđava ima istu osnovu (seL4
+sposobnosti, Genode rutiranje), pa je nov deo njeno lice:
+<strong>kartica dozvola</strong>. Pre prvog pokretanja programa Brava
+pretvori njegov manifest u četiri obična reda sa ikonama, na primer
+<em>„Vidi: tvoj folder Slike. Razgovara sa: internetom. Čuje: mikrofon,
+samo kad pritisneš. Nikad: tvoju Poštu.”</em> Svaki red može da se
+isključi; program tada dobija prazan odgovor, ne pad. Kartica može
+ponovo da se vidi iz Info prozora programa.</p>
+<p><em>Inspirisano: Fuchsia manifesti komponenti i rutiranje sposobnosti
+(Google, od 2016), Android dozvole u radu (Google, 2015), Flatpak
+portali (2016).</em></p>
+<h3
+id="pristupačnost-iz-današnjih-telefona-i-istraživanja">Pristupačnost iz
+današnjih telefona i istraživanja</h3>
+<p>Pristupačnost je već čvrsto obećanje (koraci 150 do 159: visok
+kontrast, samo tastatura, Orca, skaliranje, miran režim). Moderni
+sistemi dodaju tri stvari koje desktop OS retko ima ugrađene, sve moguće
+bez mreže:</p>
+<ul>
+<li><strong>Živi titlovi svuda</strong>: svaki zvuk koji računar pušta
+(video, poziv u Sastanku, Dijana) dobija titlove na ekranu, napravljene
+na samom uređaju sa whisper.cpp (MIT) ili Vosk (Apache 2.0); prvo srpski
+i engleski.</li>
+<li><strong>Pristup prekidačem</strong> (Switch Access): jedno ili dva
+dugmeta (veliki USB prekidač, taster, dugme na gejmpedu) prelaze ekran
+red po red, za ljude koji ne mogu da koriste miš ili tastaturu.</li>
+<li><strong>Pokazivač glavom</strong>: veb kamera prati glavu i pomera
+pokazivač; osmeh, podignute obrve ili zadržavanje klikće; koristi
+MediaPipe tačke lica (Apache 2.0), slika nikad ne napušta računar.</li>
+</ul>
+<p><em>Inspirisano: Android Live Caption (Google, 2019), Android Switch
+Access (Google, 2014), macOS Head Pointer (Apple, 2019), Project
+Gameface (Google, 2023).</em></p>
+<h2 id="šta-namerno-ne-kopiramo">Šta namerno ne kopiramo</h2>
+<ul>
+<li><strong>Oblak kao računar</strong> (Anywhere OS, Windows 365): NBPOS
+mora potpuno da radi bez mreže; udaljeni pristup je do <em>tvog</em>
+računara.</li>
+<li><strong>Onlajn nalog za lokalne stvari</strong> (HexOS lokalna
+prijava): nikad, ni za šta u tvojoj mreži.</li>
+<li><strong>Tokeni, kripto, reklame</strong> (Friend OS token): ne.</li>
+<li><strong>Skrivena složenost iza lepog lica</strong>: kad NBPOS
+sakrije detalje (Kućni server, Recept), plan se uvek prvo pokaže
+rečenicama, a detalji su na jedan klik <em>Više</em>.</li>
+</ul>
+<h2 id="koraci-kodiranja-355-do-360">Koraci kodiranja 355 do 360</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Gradi na</th>
+<th>Procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>355</td>
+<td><strong>Prozor u moj Neo</strong>: sto poslat pregledaču (WebSocket
++ TLS, kod za uparivanje, prvo kućna mreža, spisak u Bravi, traka „gleda
+se sa”); <strong>Neo u kartici</strong>, živi demo sto (WebAssembly) u
+README-u</td>
+<td>Neo Kit crtanje, Brava, uparivanje iz Razgovora</td>
+<td>2 čovek-meseca</td>
+</tr>
+<tr class="even">
+<td>356</td>
+<td><strong>Kućni server</strong> u Podešavanjima i Ormaru: preslikani
+skup, deljenja kao <code>NAS:</code>, Jellyfin, kopije kuće;
+<strong>Kopija kod druga</strong> kao cilj Vremeplova</td>
+<td>Vremeplov, <code>p9fs</code>, SMB, Syncthing</td>
+<td>2 čovek-meseca</td>
+</tr>
+<tr class="odd">
+<td>357</td>
+<td><strong>Gosti</strong> u Linux kutiji: potpisana polica slika, KVM
+prozor, <code>GOST:</code> preko 9P-a, <code>GUEST</code> u Neo DOS-u,
+link sa strane Klasici i iz dečjeg muzeja</td>
+<td>Linux kutija, <code>p9fs</code>, Riznica</td>
+<td>1,5 čovek-mesec</td>
+</tr>
+<tr class="even">
+<td>358</td>
+<td><strong>Čuvar sistema</strong> (ponovo pokreće pale drajvere i
+servise, obične reči u Traci), <strong>zamena bez restarta</strong> za
+Neo servise u Obnovi, <strong>Neo recept</strong>
+(<code>RECIPE SAVE</code>/<code>RECIPE APPLY</code>)</td>
+<td>Servisi Tvrđave, Obnova, plan instalera</td>
+<td>2,5 čovek-meseca</td>
+</tr>
+<tr class="odd">
+<td>359</td>
+<td><strong>Boje poverenja</strong> u svakoj naslovnoj liniji i temi,
+dijalozi lozinke i Brave koje crta samo sistem, <strong>kartica
+dozvola</strong> pre prvog pokretanja</td>
+<td>Brava, sposobnosti Tvrđave, teme</td>
+<td>1,5 čovek-mesec</td>
+</tr>
+<tr class="even">
+<td>360</td>
+<td><strong>Živi titlovi</strong>, <strong>pristup prekidačem</strong>,
+<strong>pokazivač glavom</strong>; poglavlje pomoći; planirani demo HTML
+<em>Moderne ideje</em> i video (renderuju se na sledećoj prekretnici, po
+pravilu za render)</td>
+<td>Pristupačnost, koraci 150 do 159</td>
+<td>2 čovek-meseca</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko <strong>11,5 čovek-meseci</strong>. Ovo je dopuna plana;
+ukupna procena specifikacije od 5 350 čovek-meseci se ne menja do
+sledećeg pregleda procene.</p>
+<p><strong>Demo i video (planirano, još nije renderovano):</strong>
+jedna HTML strana <em>Moderne ideje</em> (EN <em>Modern ideas</em>) koja
+pokazuje Boje poverenja na prozorima, karticu dozvola, policu Gostiju i
+podešavanje Kućnog servera; jedan kratak video na srpskom i engleskom
+kad koraci 355 do 360 dobiju kod.</p>
+<h2 id="izvori-pročitano-29-novembra-2026">Izvori (pročitano 29.
+novembra 2026)</h2>
+<ul>
+<li>FlowOS: <a
+href="https://github.com/Flow-Works/FlowOS">github.com/Flow-Works/FlowOS</a></li>
+<li>Friend OS: <a
+href="https://en.wikipedia.org/wiki/Friend_(operating_system)">Wikipedia</a></li>
+<li>„Anywhere OS”: <a
+href="https://www.forrester.com/blogs/the-anywhere-operating-system/">Forrester,
+The Anywhere Operating System (2022)</a></li>
+<li>HexOS: <a
+href="https://truenas.com/blog/powered-by-truenas-hexos">TrueNAS,
+Powered by TrueNAS sa HexOS-om (2024)</a>, <a
+href="https://nascompares.com/news/is-hexos-in-trouble-mid-2026-update/">NASCompares,
+stanje sredinom 2026</a>, <a
+href="https://nascompares.com/2026/11/16/hexos-gets-big-nas-software-updates-is-it-worth-299-yet/">NASCompares,
+ažuriranje novembar 2026</a></li>
+<li>AnyVM: <a
+href="https://github.com/anyvm-org/anyvm">github.com/anyvm-org/anyvm</a></li>
+<li>Redox OS: Phoronix mesečni izveštaji 2026 (<a
+href="https://phoronix.com/news/redox-os-january-2026">januar</a>, <a
+href="https://phoronix.com/news/redox-os-february">februar</a>, <a
+href="https://phoronix.com/news/redox-os-april-2026">april</a>, <a
+href="https://www.phoronix.com/news/Redox-OS-June-2026">jun</a>, <a
+href="https://phoronix.com/news/Redox-OS-August-2026">avgust</a>)</li>
+<li>Theseus OS: <a
+href="https://usenix.org/conference/osdi20/presentation/boos">rad sa
+OSDI 2020</a>, <a
+href="https://www.theseus-os.com/Theseus/book/">Theseus knjiga</a></li>
+<li>Fuchsia: <a
+href="https://fuchsia.dev/whats-new/release-notes/f30">beleške izdanja
+F30</a>, <a
+href="https://fuchsia.dev/whats-new/release-notes/f31">F31</a>, <a
+href="https://fuchsia.dev/fuchsia-src/get-started/learn/intro/components">komponente</a></li>
+<li>Qubes OS, NixOS, MINIX 3 i funkcije pristupačnosti: iz njihove javne
+dokumentacije; godine kako se obično navode, za ponovnu proveru pre
+strane kredita za 1.0.</li>
+</ul>
+</body>
+</html>

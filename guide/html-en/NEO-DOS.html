@@ -58,8 +58,8 @@ computers.</p>
 <code>TIME</code>, <code>BOOTLOG</code> (also <code>BOOT.LOG</code>),
 <code>USB</code>, <code>PCI</code>, <code>CPU</code>, <code>MEM</code>
 (or <code>AVAIL</code>), <code>TASKS</code> (or <code>STATUS</code>),
-<code>VERSION</code> (or <code>VER</code>), <code>HELP</code>,
-<code>ENDCLI</code>, and the hidden ones in the <a
+<code>VERSION</code> (or <code>VER</code>), <code>GURU</code>,
+<code>HELP</code>, <code>ENDCLI</code>, and the hidden ones in the <a
 href="EASTER-EGGS.html">Hidden Treasure</a> (<code>BOING</code>,
 <code>KOAN</code>, <code>HAIKU</code>, <code>PLAN9</code>,
 <code>ULLA</code>, <code>KNIGHT</code>). Source:
@@ -97,7 +97,7 @@ saved settings and is protected"), a pattern such as
 <code>DELETE &lt;file&gt; FORCE</code> or
 <code>UNSETENV SAVE &lt;name&gt;</code> take a setting away. This is the
 first piece of X17 (<a href="ADVANCED.html">ADVANCED.md</a>); versions,
-per-program folders and DeLorean come later. <em>Inspired by:
+per-program folders and Time Traveller come later. <em>Inspired by:
 <code>ENV:</code> and <code>ENVARC:</code> with Use and Save in AmigaOS
 (Amiga, 1990).</em></p>
 <p>Since step 137 (29 November 2026): <strong><code>VER</code> tells the
@@ -105,7 +105,7 @@ system's version</strong>, for testers and for everyone:
 <code>VER</code> shows
 <code>Neo Boing Platinum OS Lite 0.1-dev (test build 2026-11-29, 4bd0ed0, x86_64)</code>
 (the release, the date and commit it was built from, the processor),
-<code>Kernel: Fortress 0.0.1</code> and Neo DOS;
+<code>Kernel: Fortress 0.1.0</code> and Neo DOS;
 <code>VER display</code> shows one program's own version
 (<code>display 0.6 (29.11.2026)</code>), read from the
 <code>$VER:</code> string inside its file, as on the Amiga;
@@ -113,6 +113,17 @@ system's version</strong>, for testers and for everyone:
 report with the <code>VER</code> lines says exactly which build it was.
 <em>Inspired by: <code>VERSION</code> and the <code>$VER:</code> string
 in AmigaOS (Amiga, 1985 and 1990).</em></p>
+<p>Since steps 520 to 525 (2 December 2026): <strong><code>TEMP:</code>
+and the screen recorder</strong>. <code>TEMP:</code> (or
+<code>T:</code>) is <code>RAM:t/</code>: empty after every restart,
+files older than <code>TEMPHOURS</code> (24) hours cleaned away by
+themselves, <code>TEMP</code> tells what is in it,
+<code>TEMP CLEAN</code> empties it. <code>GRAB [DH0]</code> takes a
+picture of the screen, <code>RECORD &lt;seconds&gt; [fps] [DH0]</code>
+records it while you work, <code>RECORD STOP</code> ends it. Details: <a
+href="SCREEN-RECORDER.html">SCREEN-RECORDER.md</a>. <em>Inspired by:
+<code>T:</code> in AmigaOS (Amiga, 1985) and Grabbit (Amiga,
+1987).</em></p>
 <p>Since the second Threadripper report (29 November 2026):
 <code>VER Neo DOS</code>, <code>VER neodos</code> and
 <code>VER Terminal:</code> all work (names are matched without spaces,
@@ -131,6 +142,33 @@ terminal scrolls), <code>BOOTLOG 2</code> one page of 20.
 its header line as a device; the Meter calls them <em>Tasks</em> too.
 <code>MEM</code> adds the total in GB and the share in use:
 <code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
+<p>Since 3 December 2026 (step 495):
+<strong><code>PROFILE</code></strong> (or <code>CPUID</code>,
+<code>FEATURES</code>) shows which CPU profile the processor fits (Base
+AMD64, Middle, or Zen 2 / Intel 10th gen class), every FPU/vector and
+MMU feature, and the fallback for each one it lacks; the boot log has
+the same three CPU lines. See <a
+href="CPU-PROFILES.html">CPU-PROFILES.md</a>. <em>Inspired by: lscpu
+(Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).</em></p>
+<p>Since 2 December 2026: <strong>the Grim Reaper and
+<code>GURU</code></strong>. When the system has to stop a program (it
+read memory it may not, divided by zero, jumped nowhere), Neo DOS
+carries on and shows a calm box: which program, why, where, and its
+<strong>Guru Meditation</strong> number, <code>#0000000E.0000004D</code>
+(the first half says what went wrong: the CPU exception on x86_64, the
+exception class on ARM; the second the low half of the address).
+<code>GURU</code> shows the last report again, with how many programs
+were stopped since start; <code>GURU AGAIN</code> runs that program
+again (the <em>Restart</em> of the AmigaOS 4 requester); just typing on
+is <em>Continue</em>; <code>GURU OFF</code> keeps the next ones to one
+line and <code>GURU ON</code> brings the box back (also as
+<code>REAPER</code>). No red, no blinking, nothing to click away. If the
+kernel itself stops, the screen ends with a framed <em>Software
+Failure</em> box and a number whose bit 31 is set, the Amiga's sign of a
+dead end. A window on the desk comes in steps 490 to 494 (<a
+href="AMIGA.html">AMIGA.md</a> A11). <em>Inspired by: Guru Meditation
+(AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+4.0, Hyperion Entertainment, 2006).</em></p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rasta / Reggae look and the Root Sounds pack</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="rasta--reggae-look-and-the-root-sounds-pack">Rasta / Reggae look
+and the Root Sounds pack</h1>
+<p><em>Added 30 November 2026. Steps 382 to 384 and part of 385 coded (2
+and 3 December 2026, see <em>What is coded</em>); 386 to 388 still a
+plan. Coding steps 382 to 388. [lite]: needs no Neo hardware.</em></p>
+<p><strong>Priority (owner, 3 December 2026): reserved steps at the end
+of the distro roadmap.</strong> All decisions on this page and the
+own-music proposal are accepted; the steps are coded last, and the owner
+is reminded when they come up. The base-system parts that then go into
+the ISO: the Roots look as an optional theme (382), the turntable skin
+(383), Dijana Roots (384), the eggs <code>ONELOVE</code>,
+<code>ROOTS</code>, <code>DUB</code>, <code>SKANK</code>,
+<code>IRIE</code> (385) and the <em>Dub waves</em> screen saver with its
+start sound (386). The Root Sounds pack (387) stays out of the ISO until
+the label's written permission arrives.</p>
+<p>The owner, who also records reggae as <strong>Ras Voja</strong>,
+asked for a Rastafarian theme and easter eggs, with music he could later
+use in the OS by agreement with his label, <strong>Root Label / LTDFM
+Music Global</strong> (<a
+href="https://www.ltdfmmusic.rs/">ltdfmmusic.rs</a>). This page
+describes:</p>
+<ol type="1">
+<li>the <strong>Roots look</strong> (palette, icons, backdrops, the
+vinyl turntable in Gramophone, a Dijana variant), which is ours and can
+ship in the normal system as an <strong>optional</strong> look;</li>
+<li>the <strong>easter eggs</strong> (Neo DOS commands, a screen saver,
+a start sound);</li>
+<li>the separate, optional <strong>Root Sounds</strong> pack with LTDFM
+music and credits, which ships <strong>only with the label's written
+permission</strong>, outside the GPL and outside the base ISO.</li>
+</ol>
+<p><img src="../../docs/img/rasta-preview.png"
+alt="Roots look preview: palette, vinyl and roots backdrop" /></p>
+<p><em>Preview drawn for Neo (our own shapes, no artwork from the album
+covers).</em></p>
+<h2 id="what-is-coded-2-and-3-december-2026">What is coded (2 and 3
+December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Coded</th>
+<th>Where to see it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>382</td>
+<td>Palette and stripes (2 Dec.); the three backdrops <em>Roots</em>,
+<em>Vinyl</em> and <em>Sound system</em>; Roots icons in the Neo menu
+(crate of records, mixing desk knob, palm, 7-inch single; the woven
+basket waits for the Bin)</td>
+<td><code>SETENV look roots</code> or Win+L; Neo menu › <strong>Pozadina
+· Backdrop</strong> goes to the next backdrop</td>
+</tr>
+<tr class="even">
+<td>383</td>
+<td>The <strong>Gramophone</strong> tile with a turntable: the record
+turns at 33 or 45 (the red, gold and green rings and the printed lines
+on the label show it), the tonearm moves across and lifts on pause</td>
+<td>on by default with Roots; in any look Neo menu › <strong>Gramofon ·
+Gramophone</strong>; click the record, click 33 or 45</td>
+</tr>
+<tr class="odd">
+<td>384</td>
+<td><strong>Dijana Roots</strong> (pixel overlay on all 12 frames, and
+<code>assets/dijana/svg/dijana-roots.svg</code>): knitted cap, round
+sunglasses, headphones; she nods on the beat while a record plays; the
+empty <code>running-snake-djnick</code> guest slot beside the
+turntable</td>
+<td>the Bar's head and Dijana on the Bar in Roots</td>
+</tr>
+<tr class="even">
+<td>385 (part)</td>
+<td><code>ONELOVE</code>, <code>ROOTS</code>, <code>DUB</code>,
+<code>SKANK</code>, <code>IRIE</code> (2 Dec.)</td>
+<td>Neo DOS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After the owner's test (3 December 2026):</strong> the
+Gramophone sits under the Calculator when the desk has room (top left on
+a small desk), comes the first time Roots does and then stays in every
+look until Neo menu › Gramophone puts it away; every tile (Clock, Meter,
+Calculator, Gramophone) moves by its title strip. A demo for DJ Nick
+(HTML and a short video, SR and EN) shows the look, facelift, backdrops,
+progress bar, boot, reset and the Snake's empty place.</p>
+<p>The same as a list: step 382 now has its three backdrops and the
+Roots icons in the Neo menu (Pozadina · Backdrop switches the backdrop);
+step 383 is the Gramophone tile, whose record turns at 33 or 45 with a
+tonearm that moves and lifts (on with Roots, or from Neo menu › Gramofon
+in any look); step 384 is Dijana Roots with cap, sunglasses and
+headphones, nodding on the beat, and the still empty slot for DJ Nick's
+Running Snake; the eggs of step 385 came on 2 December.</p>
+<p><strong>Not yet:</strong> sound. Lite has no audio driver yet, so the
+record turns without music and the skank, dub echo and start sounds are
+not played; they come with the HD audio driver and with the owner's own
+instrumentals (see <em>Own music by Ras Voja</em>). Also not yet:
+<em>Reduced motion</em> (comes with Settings), the backdrops in 4K and
+1366 x 768 as files (the backdrops are drawn for any desk size now),
+<em>Dub waves</em> (386), the Root Sounds pack (387), demo and video
+(388). The Running Snake slot stays empty until DJ Nick's original file
+and written OK arrive; even then the Snake comes as its own package with
+its own licence, never in the public GPL repository (<a
+href="RESIDENTS.html">RESIDENTS.md</a>).</p>
+<p><img src="../../docs/img/roots-desk.png"
+alt="Roots desk: the Roots, Vinyl and Sound system backdrops with the Gramophone (QEMU, 800 x 600)" /></p>
+<p><img src="../../assets/dijana/pixel/dijana-roots-sheet-x4.png"
+alt="Dijana Roots, pixel frames" /></p>
+<h2 id="rules-first">Rules first</h2>
+<ul>
+<li><strong>Optional, never the default.</strong> Neo Silver stays the
+default look. Roots is picked in Settings → Looks like any other theme,
+and one click goes back.</li>
+<li><strong>No political agitation in the base system.</strong> The base
+system has music, colours, vinyl and friendly words only. Anything about
+legalisation lives only in the separate Root Sounds pack, and only after
+the owner decides (see <em>Waiting for the owner</em>).</li>
+<li><strong>Our own drawings only.</strong> The album covers and art
+book are the reference for colour and mood, not material to copy. No
+characters that resemble film or cartoon characters, no lion or eagle
+copied from a cover, no flags taken from a picture.</li>
+<li><strong>Music is not GPL.</strong> NBPOS code is GPLv3. LTDFM songs
+keep their own copyright and come under a separate written licence from
+the label. They are never mixed into the GPL tree or the base ISO.</li>
+</ul>
+<h2 id="r1-palette-and-look-step-382">R1: Palette and look (step
+382)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Colour</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Roots red</td>
+<td><code>#C8102E</code></td>
+<td>Close button, warnings, the active tab line</td>
+</tr>
+<tr class="even">
+<td>Roots gold</td>
+<td><code>#F2B705</code></td>
+<td>Selection, focus ring, highlights</td>
+</tr>
+<tr class="odd">
+<td>Roots green</td>
+<td><code>#1E8C3A</code></td>
+<td>Title bar of the active window, OK buttons</td>
+</tr>
+<tr class="even">
+<td>Vinyl black</td>
+<td><code>#141414</code></td>
+<td>Bar, menus, the record</td>
+</tr>
+<tr class="odd">
+<td>Palm wood</td>
+<td><code>#7A4E2D</code></td>
+<td>Frames and the Gramophone cabinet</td>
+</tr>
+<tr class="even">
+<td>Sand</td>
+<td><code>#F4E9D2</code></td>
+<td>Window backgrounds, text areas</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Red, gold and green are used as <strong>three thin stripes</strong>
+(title bar edge, the Bar's top line), never as large flat flags. Text is
+always dark on Sand or light on Vinyl black; the theme file passes the
+same contrast check as every look (<a
+href="THEMES.html">THEMES.md</a>).</li>
+<li><strong>Icons:</strong> rounded, slightly hand-drawn line icons with
+a wood and vinyl feel (folder = crate of records, trash = woven basket,
+music = 7-inch single, settings = mixing desk knob).</li>
+<li><strong>Backdrops "Roots and vinyl":</strong> three of our own:
+<em>Roots</em> (tree roots drawn as sound waves going down into the
+ground), <em>Vinyl</em> (a large record with grooves and a red, gold and
+green label), <em>Sound system</em> (a wall of speaker boxes at dusk,
+silhouettes only). Each comes in 1920 x 1080 first, then 4K and 1366 x
+768.</li>
+<li><strong>Font:</strong> the normal Neo font; titles may use a rounded
+display font under the SIL Open Font Licence.</li>
+<li><strong>Sounds:</strong> a soft <em>skank</em> chord (off-beat
+guitar) for notifications and a short dub echo on the trash. Made by us;
+no samples from records.</li>
+</ul>
+<p>Inspired by: the red, gold and green of the Ethiopian flag as used in
+Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system
+culture (1950s on), record shop crates and 7-inch singles.</p>
+<h2 id="r2-vinyl-turntable-in-gramophone-step-383">R2: Vinyl turntable
+in Gramophone (step 383)</h2>
+<p>The Gramophone music widget (<a href="WIDGETS.html">WIDGETS.md</a>, <a
+href="MUSIC.html">MUSIC.md</a>) gets a <strong>turntable skin</strong>
+that is on by default with the Roots look and can be picked in any
+look:</p>
+<ul>
+<li>the record turns at 33 or 45 (follows the song speed only for the
+animation), the tonearm moves across while the song plays and lifts on
+pause;</li>
+<li>the record label shows title, artist and, for a song from the Root
+Sounds pack, the line <strong>"Root Label · LTDFM Music
+Global"</strong>;</li>
+<li><em>Reduced motion</em> stops the spin and shows a still record; on
+battery the spin is slowed.</li>
+</ul>
+<p>Inspired by: the turntable in the Winamp skin culture (Windows, 1997
+on), the iPod Classic's Cover Flow (Apple, 2007) for the idea that the
+cover is the control.</p>
+<h2 id="r3-dijana-in-roots-step-384">R3: Dijana in Roots (step 384)</h2>
+<ul>
+<li><strong>Dijana Roots</strong> is our own variant of Dijana the
+basset: round sunglasses, a knitted red, gold and green cap, and a small
+pair of headphones around her neck. The basset with sunglasses is the
+character of Ras Voja and Dijana from the owner's own records, so it
+fits; it is redrawn by us in the same style as <a
+href="MASCOT.html">MASCOT.md</a>.</li>
+<li>She nods to the beat when Gramophone plays (not with <em>Reduced
+motion</em>).</li>
+<li><strong>No celebrity names.</strong> The variant is not named after
+any real artist.</li>
+<li><strong>Running Snake by DJ Nick (guest resident):</strong> DJ
+Nick's permission is for his <strong>snake</strong> character (the
+Running Snake from "Ide zmija", already the second resident candidate in
+<a href="RESIDENTS.html">RESIDENTS.md</a>), not for Dijana. In the Roots
+look the snake can dance beside the turntable while Gramophone plays. It
+is <strong>not included</strong> until the original file (SVG or large
+PNG) and DJ Nick's written OK arrive. Slot in the theme:
+<code>resident.guest = "running-snake-djnick"</code> stays empty until
+then. Dijana Roots is drawn by us.</li>
+</ul>
+<h2 id="r4-easter-eggs-steps-385-and-386">R4: Easter eggs (steps 385 and
+386)</h2>
+<p>All follow the <em>Rules for every joke</em> in <a
+href="EASTER-EGGS.html">EASTER-EGGS.md</a>: one switch turns them off,
+never on battery or with <em>Reduced motion</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Neo DOS command</th>
+<th>What it does</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ONELOVE</code></td>
+<td>ASCII record that spins three times, then: <em>"One love. Neo is for
+everyone."</em></td>
+<td>base system</td>
+</tr>
+<tr class="even">
+<td><code>ROOTS</code></td>
+<td>ASCII tree whose roots are the folder tree of the current drawer,
+then: <em>"A tree without roots does not stand."</em> (folk saying)</td>
+<td>base system</td>
+</tr>
+<tr class="odd">
+<td><code>DUB</code></td>
+<td>The next three lines of output come with an echo (each repeated
+fainter, indented)</td>
+<td>base system</td>
+</tr>
+<tr class="even">
+<td><code>SKANK</code></td>
+<td>Dijana dances on the off-beat for five seconds in the corner of the
+desk</td>
+<td>base system</td>
+</tr>
+<tr class="odd">
+<td><code>IRIE</code></td>
+<td><em>"Irie! Everything is all right."</em> and a green tick; any key
+returns</td>
+<td>base system</td>
+</tr>
+<tr class="even">
+<td><code>LEGALIZE</code></td>
+<td>Shows the cover title of the <em>Legalizuj 2026</em> compilation in
+ASCII and a link to the label; no slogans</td>
+<td><strong>only</strong> in the Root Sounds pack, and only if the owner
+decides so</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Screen saver "Dub waves"</strong> (step 386): red, gold and
+green sound waves rolling slowly across black, with a vinyl record in
+the middle that turns once a minute. Our own drawing, light enough for a
+Raspberry Pi 5.</li>
+<li><strong>Start sound:</strong> with the Roots look, start is a short
+skank and bass note made by us (under two seconds). With the Root Sounds
+pack, the owner may pick a short licensed jingle from an LTDFM song
+instead.</li>
+<li>Quotes: we use our own lines and folk sayings. Song lyrics are
+copyright: a line from an LTDFM song appears only with the label's
+permission, credited to the writer.</li>
+</ul>
+<p>Inspired by: <code>fortune</code> (Unix, 1979), the dub echo of King
+Tubby and Lee "Scratch" Perry (Jamaica, 1970s), <em>After Dark</em>
+screen savers (Mac, 1989).</p>
+<h2 id="r5-root-sounds-pack-and-ltdfm-credits-step-387">R5: Root Sounds
+pack and LTDFM credits (step 387)</h2>
+<p><strong>Status: waiting for written permission from LTDFM Music
+Global. Nothing from the label is in the repository or the
+ISO.</strong></p>
+<ul>
+<li><strong>Separate package</strong> <code>nbpos-root-sounds</code>,
+installed from the Neo program list or Grunch, never in the base ISO. It
+can be removed at any time, and Settings → Sound has a switch <em>Use
+Root Sounds</em> that stops it without removing it.</li>
+<li><strong>Licence:</strong> each song comes with a
+<code>LICENCE-MUSIC.txt</code> that names the label, the writers and
+what is allowed (play inside NBPOS, no redistribution outside the pack).
+It is <strong>not GPL</strong> and the pack says so on its first
+screen.</li>
+<li><strong>Credits:</strong> About NBPOS → <em>Music</em> and Settings
+→ Sound list <strong>"Root Label · LTDFM Music Global"</strong> with a
+link to the label; every song shows title, artist, writer and label in
+Gramophone and on the turntable label.</li>
+<li><strong>Logo:</strong> the LTDFM logo is used only as the label's
+own credit mark, at the size and colours the label approves, never as an
+OS logo. Dijana stays the OS logo.</li>
+<li><strong>What may be in it:</strong> a few songs from the label's
+catalogue chosen by the owner and the label, a start jingle, and the
+<code>LEGALIZE</code> egg if the owner wants it there.</li>
+</ul>
+<h2 id="own-music-by-ras-voja-accepted-3-december-2026">Own music by Ras
+Voja (accepted 3 December 2026)</h2>
+<p>For beats where the owner is the only author and producer:
+instrumentals in the base ISO under CC BY-SA 4.0 or the owner's own
+permission (safe for children's accounts); system sounds cut from his
+sessions (start, skank notification, dub echo for the trash, shut-down);
+the <em>Dub waves</em> screen saver following an instrumental; quiet
+instrumental music for the Arcade menu and the first-start tutorial;
+vocal songs only in the Root Sounds pack (guests from Ghana and Serbia
+sign too); a "Ras Voja Dub Kit" of stems in Decks for remixing; music
+for NBPOS promo videos at the next render. Needed from the owner when
+the steps come up: the list of tracks he fully owns, instrumentals or
+stems (WAV) and the chosen licence. No extra steps until then; this is
+part of steps 382 to 388.</p>
+<h2 id="risks">Risks</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>What we do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Music copyright.</strong> Songs belong to writers,
+performers and the label; some have several owners (Ghana and
+Serbia).</td>
+<td>Written licence from the label covering all owners before anything
+ships; separate pack; credits on every song.</td>
+</tr>
+<tr class="even">
+<td><strong>Graphics copyright.</strong> The covers and art book may
+contain AI-generated images, photos, and logos of others. AI images may
+have unclear rights and are not copied.</td>
+<td>We draw our own look. Covers are only a reference for colours.</td>
+</tr>
+<tr class="odd">
+<td><strong>Characters like film or cartoon characters</strong> (for
+example a lemur and a coyote on a cover).</td>
+<td>Not used anywhere in NBPOS.</td>
+</tr>
+<tr class="even">
+<td><strong>Flags.</strong> National flags (Ghana, Serbia, Mexico) carry
+their own rules and meaning.</td>
+<td>Not used as decoration; red, gold, green only as colour
+stripes.</td>
+</tr>
+<tr class="odd">
+<td><strong>Legalisation content.</strong> It is a political and legal
+topic, different in each country; schools and children use NBPOS.</td>
+<td>Not in the base distribution. Only in the optional pack, off by
+default, and only after the owner decides. Children's accounts never see
+it.</td>
+</tr>
+<tr class="even">
+<td><strong>Lyrics</strong> mention cannabis.</td>
+<td>No lyrics shown in the base system; children's accounts hide the
+pack.</td>
+</tr>
+<tr class="odd">
+<td><strong>Default look.</strong> A strong theme as default could put
+people off.</td>
+<td>Roots is never the default.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="decisions-owner-2-december-2026">Decisions (owner, 2 December
+2026)</h2>
+<p>The owner approved all three integrations:</p>
+<ol type="1">
+<li><strong>LTDFM music in Root Sounds: yes.</strong> Before the pack
+ships, the label's written permission is stored as
+<code>packages/root-sounds/PERMISSION.md</code> (who signed, which
+songs, what is allowed). Until then the pack has no songs.</li>
+<li><strong><code>LEGALIZE</code>: yes, only in the Root Sounds
+pack</strong>, never in the base system, hidden on children's
+accounts.</li>
+<li><strong>Running Snake by DJ Nick: yes</strong> (corrected 2 December
+2026: the permission is for the snake, not for Dijana). It goes into the
+<code>running-snake-djnick</code> slot when the original file and DJ
+Nick's written OK arrive.</li>
+</ol>
+<p>Still open: which songs and which jingle go into the first Root
+Sounds list.</p>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>382</td>
+<td>Roots look: theme file with the six colours and contrast check,
+stripe decorations, icon set, three backdrops, sounds</td>
+</tr>
+<tr class="even">
+<td>383</td>
+<td>Turntable skin for Gramophone and its widget (spin, tonearm, label
+text, Reduced motion)</td>
+</tr>
+<tr class="odd">
+<td>384</td>
+<td>Dijana Roots variant (SVG and pixel), nodding animation, the empty
+slot for DJ Nick's Running Snake</td>
+</tr>
+<tr class="even">
+<td>385</td>
+<td>Neo DOS eggs <code>ONELOVE</code>, <code>ROOTS</code>,
+<code>DUB</code>, <code>SKANK</code>, <code>IRIE</code> with tests in
+the boot script</td>
+</tr>
+<tr class="odd">
+<td>386</td>
+<td>"Dub waves" screen saver and the Roots start sound</td>
+</tr>
+<tr class="even">
+<td>387</td>
+<td>Root Sounds pack format: separate package, licence screen, credits
+in About and Sound, on and off switch, <code>LEGALIZE</code> hook (empty
+until decided)</td>
+</tr>
+<tr class="odd">
+<td>388</td>
+<td>Demo page (Roots look tab in the themes demo) and a short video, at
+the next render milestone</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>7 person-months</strong> in all. Demo and video are
+planned, not made yet (render rule: only at milestones).</p>
+</body>
+</html>

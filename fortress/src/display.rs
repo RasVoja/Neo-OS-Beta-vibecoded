@@ -304,7 +304,10 @@ pub fn start() -> Option<(u64, Arc<ipc::Port>)> {
     // The desk takes the screen: no more kernel text on it.
     crate::fbcon::stop();
     let file = crate::bootfs::image()?.find("bin/display")?;
-    let control = ipc::Port::new(16);
+    // Room for a burst of pointer reports (a 1000 Hz mouse sends 20 in one
+    // turn of the service): a lost press or release breaks a click or a
+    // drag (step 139).
+    let control = ipc::Port::new(256);
     let id = process::spawn_elf("display", file, caps(fb, &control), false).ok()?;
     crate::pointer::set_sink(Some(control.clone()));
     crate::input::set_layout_sink(Some(control.clone()));
@@ -431,7 +434,8 @@ pub fn self_test() -> (bool, String) {
 
 /// The Bar shows the keyboard layout and switches it on a click. A driver
 /// switching the layout (as Alt+Shift does) turns the Bar's box to a teal
-/// "SR"; a click on the box switches it back to a white "US".
+/// "SR"; a click on the box brings a white "US" back (Serbian Cyrillic is
+/// hidden until full support).
 pub fn layout_test() -> (bool, String) {
     let Some(fb) = find() else {
         return (true, String::from("skipped: no screen"));
@@ -458,7 +462,7 @@ pub fn layout_test() -> (bool, String) {
     let shown_sr = wait(teal);
     ok &= shown_sr;
 
-    // Click the box, at (714, 580): move there, press, let go.
+    // Click the box, at (714, 580): move there, press, let go; US is back.
     let (x, y, _) = crate::pointer::position();
     crate::pointer::moved(714 + dw as i64 - WIDTH as i64 - x, 580 + dh as i64 - HEIGHT as i64 - y, 0);
     crate::pointer::moved(0, 0, 1);
@@ -704,6 +708,10 @@ pub fn terminal_test() -> (bool, String) {
     let (ox, oy) = (151, 150);
     let page = || crate::thread_tests::wait_until(200, || px(ox + 300, oy + 200) == 0xFFFFFF);
     let mut ok = page();
+    // The terminal opens its window and takes the keyboard first: until
+    // then a key would go straight to the console and prove nothing (a
+    // slow start of the terminal failed this test, 3.12.2026).
+    ok &= crate::thread_tests::wait_until(200, crate::input::has_focus);
     // What a program prints shows on the first line (ink pixels).
     let line = b"Neo DOS test\n";
     crate::console::tee(line);

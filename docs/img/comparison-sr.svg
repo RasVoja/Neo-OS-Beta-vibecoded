@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="772" viewBox="0 0 1200 772" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="772" fill="#f7f7f5"/>
+<text x="24" y="40" font-size="24" font-weight="700" fill="#1d1f23">Neo Boing Platinum OS prema Windows 11 i Linuxu: poštena procena</text>
+<rect x="24" y="62" width="18" height="14" fill="#2a78c8"/><text x="48" y="74" font-size="15" fill="#1d1f23">Windows 11</text>
+<rect x="157.0" y="62" width="18" height="14" fill="#e08a1e"/><text x="181.0" y="74" font-size="15" fill="#1d1f23">Moderni Linux</text>
+<rect x="314.9" y="62" width="18" height="14" fill="#8a8f98"/><text x="338.9" y="74" font-size="15" fill="#1d1f23">NBPOS Lite danas</text>
+<rect x="497.7" y="62" width="18" height="14" fill="#7a4fc0" stroke-dasharray="5 3" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2"/><text x="521.7" y="74" font-size="15" fill="#1d1f23">NBPOS Lite 1.0 cilj (plan)</text>
+<line x1="330" y1="108" x2="330" y2="722" stroke="#d8d8d4"/><text x="330" y="102" font-size="12" fill="#666" text-anchor="middle">0</text>
+<line x1="496" y1="108" x2="496" y2="722" stroke="#d8d8d4"/><text x="496" y="102" font-size="12" fill="#666" text-anchor="middle">1</text>
+<line x1="662" y1="108" x2="662" y2="722" stroke="#d8d8d4"/><text x="662" y="102" font-size="12" fill="#666" text-anchor="middle">2</text>
+<line x1="828" y1="108" x2="828" y2="722" stroke="#d8d8d4"/><text x="828" y="102" font-size="12" fill="#666" text-anchor="middle">3</text>
+<line x1="994" y1="108" x2="994" y2="722" stroke="#d8d8d4"/><text x="994" y="102" font-size="12" fill="#666" text-anchor="middle">4</text>
+<line x1="1160" y1="108" x2="1160" y2="722" stroke="#d8d8d4"/><text x="1160" y="102" font-size="12" fill="#666" text-anchor="middle">5</text>
+<text x="318" y="154" font-size="16" fill="#1d1f23" text-anchor="end">Veličina i brzina instalacije</text>
+<rect x="330" y="124" width="332" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="140" width="498" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="156" width="830" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="172" width="664" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="228" font-size="16" fill="#1d1f23" text-anchor="end">Intel/AMD i ARM</text>
+<rect x="330" y="198" width="664" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="214" width="830" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="230" width="332" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="246" width="664" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="302" font-size="16" fill="#1d1f23" text-anchor="end">Lakoća korišćenja</text>
+<rect x="330" y="272" width="498" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="288" width="498" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="304" width="166" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="320" width="830" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="376" font-size="16" fill="#1d1f23" text-anchor="end">Kvalitet alata</text>
+<rect x="330" y="346" width="830" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="362" width="664" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="378" width="166" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="394" width="664" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="450" font-size="16" fill="#1d1f23" text-anchor="end">Odziv i doživljaj</text>
+<rect x="330" y="420" width="498" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="436" width="664" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="452" width="664" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="468" width="830" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="524" font-size="16" fill="#1d1f23" text-anchor="end">Lako održavanje i instalacija</text>
+<rect x="330" y="494" width="498" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="510" width="664" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="526" width="498" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="542" width="830" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="598" font-size="16" fill="#1d1f23" text-anchor="end">Edukativna i radna vrednost</text>
+<rect x="330" y="568" width="332" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="584" width="664" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="600" width="498" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="616" width="830" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="318" y="672" font-size="16" fill="#1d1f23" text-anchor="end">Jedinstvene mogućnosti</text>
+<rect x="330" y="642" width="332" height="13" rx="2" fill="#2a78c8"/>
+<rect x="330" y="658" width="498" height="13" rx="2" fill="#e08a1e"/>
+<rect x="330" y="674" width="332" height="13" rx="2" fill="#8a8f98"/>
+<rect x="330" y="690" width="830" height="13" rx="2" fill="#7a4fc0" fill-opacity="0.35" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="24" y="752" font-size="13" fill="#555">Ocene 1–5, procena, ne test. NBPOS je na 0,84% procene za 1.0; ARM nije testiran na pravim pločama. Isprekidane trake su plan.</text></svg>

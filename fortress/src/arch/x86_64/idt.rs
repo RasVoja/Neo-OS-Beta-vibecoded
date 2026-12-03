@@ -161,7 +161,7 @@ extern "C" fn exception_dispatch(f: &mut Frame) {
     // From user mode: stop that program, not the system.
     if f.cs & 3 == 3 {
         let detail = if v == 14 { read_cr2() } else { f.error };
-        crate::process::stop(NAMES[v], f.rip, detail);
+        crate::process::stop(NAMES[v], v as u64, f.rip, detail);
     }
 
     crate::fbcon::resume();
@@ -203,5 +203,6 @@ extern "C" fn exception_dispatch(f: &mut Frame) {
     crate::kprintln!("  rbp {:#018x}  r8  {:#018x}  r9  {:#018x}", f.rbp, f.r8, f.r9);
     crate::kprintln!("  r10 {:#018x}  r11 {:#018x}  r12 {:#018x}", f.r10, f.r11, f.r12);
     crate::kprintln!("  r13 {:#018x}  r14 {:#018x}  r15 {:#018x}", f.r13, f.r14, f.r15);
+    crate::set_guru(v as u64, f.rip);
     panic!("unhandled CPU exception {} ({})", v, NAMES[v]);
 }

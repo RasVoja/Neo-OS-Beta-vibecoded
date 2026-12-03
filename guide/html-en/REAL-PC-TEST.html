@@ -89,6 +89,73 @@ windows</td>
 is in <a
 href="FEATURES.html#4-performance-on-todays-hardware-estimate">FEATURES.md,
 section 4</a>. Your report turns these estimates into measurements.</p>
+<h2 id="test-build-names">Test build names</h2>
+<p>A test build's file name is short; the same facts, spelled out, are
+in About and in <code>VER</code>.</p>
+<p><code>NBPOS-0.1-dev_NDOS-0.7_F-0.1.0_S-138_8762116_2026-11-30.iso</code>
+means:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NBPOS-0.1-dev</td>
+<td>Neo Boing Platinum OS, release 0.1-dev</td>
+</tr>
+<tr class="even">
+<td>NDOS-0.7</td>
+<td>Neo DOS 0.7</td>
+</tr>
+<tr class="odd">
+<td>F-0.1.0</td>
+<td>Fortress (the kernel) 0.1.0</td>
+</tr>
+<tr class="even">
+<td>S-138</td>
+<td>the last roadmap step done: 138</td>
+</tr>
+<tr class="odd">
+<td>8762116</td>
+<td>the build: the commit on <code>main</code> it was made from</td>
+</tr>
+<tr class="even">
+<td>2026-11-30</td>
+<td>the build date</td>
+</tr>
+</tbody>
+</table>
+<p>Test builds so far:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Build</th>
+<th>Date</th>
+<th>What is new</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>136a3f5</td>
+<td>2026-11-30</td>
+<td>About and Help pages, AVAIL per volume, Restart fixes</td>
+</tr>
+<tr class="even">
+<td>bd0c3c4</td>
+<td>2026-11-30</td>
+<td>fifth report fixes: About shows CPU and RAM, MEM in GB first, Neo
+DOS in the Neo menu, Help runs commands</td>
+</tr>
+<tr class="odd">
+<td>8762116</td>
+<td>2026-11-30</td>
+<td>Serbian Cyrillic keyboard, mouse wheel in Neo DOS</td>
+</tr>
+</tbody>
+</table>
 <h2 id="1-write-the-image">1. Write the image</h2>
 <p>Download <code>neo-boing-platinum-os-lite-x86_64.iso</code> (or build
 it: <code>./scripts/make-usb-image.sh</code>) and write it to the stick
@@ -103,11 +170,13 @@ Microsoft account, "BitLocker recovery key").</li>
 the test, and back on afterwards.</li>
 <li>Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc
 while the PC starts).</li>
-<li>GRUB shows three entries. The first, <strong>Neo Boing Platinum OS
-Lite</strong>, starts the desk. The second, <strong>text only</strong>,
-does not start the desk: it keeps the boot log on the screen (white
-letters on black), which is what to photograph when the first entry
-gives a black screen. The third runs the boot self-test.</li>
+<li>GRUB shows three entries for <strong>one second</strong> (press ↓ to
+stop the count). The first, <strong>Neo Boing Platinum OS Lite</strong>,
+starts the desk. The second, <strong>text only</strong>, does not start
+the desk: it keeps the boot log on the screen (white letters on black),
+which is what to photograph when the first entry gives a black screen;
+since step 445 it has the name, a short line and the colours of the look
+above it. The third runs the boot self-test.</li>
 </ol>
 <h2 id="3-what-you-should-see">3. What you should see</h2>
 <ul>
@@ -225,10 +294,18 @@ anyway</td>
 <td><code>CPU</code></td>
 <td>on the Threadripper PRO 3945WX: <strong>24 processors running of 24
 listed</strong> (12 cores, two threads each), each with some jobs from
-the boot self-test (<code>neo.test</code>) or 0 on a normal start</td>
-<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+the boot self-test (<code>neo.test</code>) or 0 on a normal start
+(already checked in earlier reports, like <code>USB</code>)</td>
+<td>the output of <code>CPU</code></td>
 </tr>
 <tr class="odd">
+<td><code>BOOTLOG SMP</code> (new test)</td>
+<td>one line: <strong>SMP: 24 processors listed, 24 running (local APIC
+IDs …)</strong>, with no "did not start" and no "only the first is
+used"</td>
+<td>a photo of that line</td>
+</tr>
+<tr class="even">
 <td>Drag a window around quickly</td>
 <td>smoother than before: the screen is now written in bursts
 (write-combining)</td>
@@ -256,7 +333,7 @@ to try since steps 126 to 130 (29 November 2026)</h2>
 <td><code>CPU</code></td>
 <td>the last line: <strong>24 of 24 with a block, TSS and syscall stack
 of their own</strong></td>
-<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+<td>the output of <code>CPU</code></td>
 </tr>
 <tr class="even">
 <td>Drag a program window (<code>RUN hello-window</code>) quickly</td>
@@ -265,7 +342,7 @@ of their own</strong></td>
 </tr>
 <tr class="odd">
 <td>Click the screen box (the third box from the right on the title
-bar), or press Neo+F</td>
+bar), or press Win+F</td>
 <td>the window fills the screen, its pixels larger and sharp, on
 black</td>
 <td>a photo</td>
@@ -276,17 +353,17 @@ black</td>
 <td>a photo</td>
 </tr>
 <tr class="odd">
-<td>Neo+M, Neo+M; the depth box at the right end</td>
+<td>Win+M, Win+M; the depth box at the right end</td>
 <td>the screen goes behind the Desk and comes back</td>
 <td>which key did nothing</td>
 </tr>
 <tr class="even">
-<td>Neo+H, then Neo+Tab</td>
+<td>Win+H, then Win+Tab</td>
 <td>the window slides into its button on the Bar, then out again</td>
 <td>say if it jumps instead</td>
 </tr>
 <tr class="odd">
-<td>Neo+W</td>
+<td>Win+W</td>
 <td>the front window closes (a program is asked first)</td>
 <td></td>
 </tr>
@@ -360,6 +437,484 @@ report.</strong></td>
 </tr>
 </tbody>
 </table>
+<h2
+id="4f-test-list-for-the-build-after-the-third-report-30-november-2026">4f.
+Test list for the build after the third report (30 November 2026)</h2>
+<p>Tick each one and send a photo where it says so.</p>
+<ol type="1">
+<li><code>VER ALL</code>: the first line names the build (date, commit);
+every program has its version, <code>runner 0.2</code> whole (it was
+<code>runne</code>).</li>
+<li><code>VER Neo DOS</code>, <code>VER neodos</code>,
+<code>VER kernel</code>, <code>VER ALL:</code> all answer.</li>
+<li>Neo menu › Restart: the screen shows
+<code>Restart: chipset warm reset...</code> and the PC starts again. If
+it switches off instead, photograph the last lines first.</li>
+<li><strong>Shift + Alt + Alt</strong> (either Shift, both Alt keys)
+restarts; Ctrl+Alt+Del restarts. Write down which keyboard (USB or
+PS/2). Ctrl+Win+Esc only if your Win key is not locked.</li>
+<li>Neo menu › Shut down switches the PC off.</li>
+<li><code>AVAIL</code> gives one line (what is free); <code>MEM</code>
+gives the table with GB and %.</li>
+<li><code>PROCS</code> (and <code>TASKS</code>) start with "N processes:
+..." and list them; the Meter tile says <em>Procesi ·
+Processes</em>.</li>
+<li><code>SETENV SAVE test hello</code>, then Restart, then
+<code>GETENV test</code> says <code>hello</code>.</li>
+<li><code>BOOTLOG</code> shows every line; <code>BOOTLOG 2</code> one
+page; <code>BOOTLOG usb</code> the USB lines.</li>
+<li><code>CPU</code> shows 24 of 24 on the Threadripper.</li>
+<li>Up and Down bring back earlier commands; a mistyped command gets
+"Did you mean".</li>
+<li>Windows: minimize and back from the Bar, close with X, drag by the
+title; Neo DOS over the Welcome window draws cleanly at the edge
+(photo).</li>
+<li>The clock on the Bar and the Clock tile tick.</li>
+<li><code>AVAIL</code> lists RAM, <code>DH0:</code> (if there is a disk)
+and <code>BOOT:</code> read only; the Meter shows RAM in GB.</li>
+<li><code>VER</code> says <code>Kernel: Fortress 0.1.0</code>.</li>
+<li>Neo menu › About shows the system, the build (date, commit) and the
+kernel version; Help shows the help page and a tip from Dijana (a new
+tip each time).</li>
+<li>On the USB stick, <code>guide/index.html</code> opens the guide on
+another computer.</li>
+</ol>
+<p>Next build (not in this one yet): window close animation, a close box
+on widgets, ICE Look and the look switch.</p>
+<h2
+id="4g-test-list-for-the-build-after-the-fifth-report-30-november-2026">4g.
+Test list for the build after the fifth report (30 November 2026)</h2>
+<ol type="1">
+<li>Neo menu › About: the processor's name, cores, threads and the RAM
+in GB (12 cores, 24 threads, 63.x GB on the Threadripper);
+<code>VER</code> shows the same two lines.</li>
+<li><code>MEM</code> starts with "RAM: x GB of y GB in use (z%), w GB
+free.", the table follows under "Details".</li>
+<li><code>AVAIL DH0:</code>, <code>AVAIL BOOT:</code>,
+<code>AVAIL RAM:</code> show only that one; under 1 GB in MiB only.</li>
+<li>The Meter shows the number of processes (label <em>Procesi ·
+Proc.</em>).</li>
+<li>The Calculator is on the right, under the Meter.</li>
+<li>Close Neo DOS with X: it goes to the Bar. Neo menu › Neo DOS brings
+it back, in front.</li>
+<li>Neo menu › Help: click a line (for example MEM): Neo DOS comes to
+the front and runs it; Dijana sniffs about and answers.</li>
+<li>Ctrl+Alt+Del with the Del next to Home and End restarts; the digits
+above the letters type digits in Neo DOS and the Calculator. (No numeric
+keypad needed; skip the keypad if your keyboard has none.)</li>
+<li>Shift + Alt + Alt restarts (the soft reset to use; it needs no Win
+key).</li>
+</ol>
+<p>Next build: a faster Restart, window resize, ICE Look and the look
+switch.</p>
+<h2 id="4h-next-build-cyrillic-and-the-wheel-30-november-2026">4h. Next
+build: Cyrillic and the wheel (30 November 2026)</h2>
+<ol type="1">
+<li>Left Alt + Shift twice: the Bar shows СР; Q W E type љ њ е; once
+more: US.</li>
+<li>A click on the Bar's layout box goes US › SR › СР › US.</li>
+<li>In Neo DOS type <code>bootlog</code>, then turn the wheel up over
+the window: older lines come back, a bar shows on the right; type a key:
+the live screen returns.</li>
+</ol>
+<h2 id="4i-next-build-fixes-from-the-sixth-report-30-november-2026">4i.
+Next build: fixes from the sixth report (30 November 2026)</h2>
+<ol type="1">
+<li><p>Left Alt + Shift: SR; once more: US. Cyrillic (СР) is hidden
+until full Cyrillic support; a click on the Bar box goes US › SR ›
+US.</p></li>
+<li><p><code>AVAIL</code>: RAM shows GB first, then MiB.</p></li>
+<li><p><code>AVAIL DH0:</code> says "(in memory: no Neo disk on this PC
+yet, gone at restart)". DH0: is not your SSD yet: there is no SSD/USB
+write driver; it is a 16 MiB disk in RAM.</p></li>
+<li><p><code>SETENV SAVE test hello</code> adds a note that ENVARC:
+lasts until restart on this PC. After Restart, <code>GETENV test</code>
+saying "not set" is expected for now; RAD: (survives soft reset) or
+writing to the USB stick fixes it later.</p></li>
+<li><p>X on Neo DOS still sends it to the taskbar; the Neo menu brings
+it back. X will close it (and free the memory) once click-to-front
+comes.</p></li>
+<li><p><code>CPU</code>: the processor count must match your CPU's
+threads (Threadripper 3945WX: 24). An older build once showed one fewer.
+Also <code>SMP</code> (new, or <code>BOOTLOG smp</code>): the start-up
+line "SMP: N processors listed, N running" and then the CPU
+list.</p></li>
+<li><p><code>USB</code>: the list of USB devices (keyboard, mouse, hubs,
+the stick); compare with what is plugged in.</p></li>
+<li><p>Window size: over a window's right or bottom edge the pointer
+becomes a diagonal double arrow; drag the corner or an edge to make it
+larger or smaller; Neo DOS then shows more (or fewer) columns and rows.
+Double click the <strong>title bar</strong> (the strip with the name):
+it fills the desk; double click again: it comes back.</p></li>
+<li><p>ICE Look (step 149): in Neo DOS type
+<code>SETENV look ice</code>: the whole desk turns into QL colours
+(black desk, green title bars and Bar, red borders) while everything
+keeps running; <strong>Win+L</strong> or the Neo menu item
+<strong>Izgled · Look</strong> switches back and forth;
+<code>SETENV SAVE look ice</code> keeps it for the next start (until
+restart on a PC without a Neo disk).</p></li>
+<li><p>Roots look (steps 382, 385): <code>SETENV look roots</code>: sand
+windows, gold Bar, thin red, gold and green stripes; Win+L goes through
+Neo Silver, ICE and Roots; try <code>ONELOVE</code>, <code>ROOTS</code>,
+<code>DUB</code>, <code>SKANK</code>, <code>IRIE</code>.</p></li>
+</ol>
+<h2 id="4j-reset-keys-and-no-keypad-2-december-2026">4j. Reset keys and
+no keypad (2 December 2026)</h2>
+<p>The soft reset is now <strong>Shift + Alt + Alt</strong> everywhere;
+the hard reset stays <strong>left Shift + right Shift + Esc</strong>. No
+test needs a numeric keypad.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Hold left Shift, press left Alt and right Alt (AltGr)</td>
+<td>the PC restarts (soft reset)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>The same with the right Shift, and once with both Alt keys first,
+Shift last</td>
+<td>it restarts each time</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Left Shift + right Shift + Esc</td>
+<td>the PC restarts through the chipset (hard reset)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ctrl+Alt+Del (the Del next to Home and End)</td>
+<td>it restarts</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Neo menu › Help</td>
+<td>the line "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del"</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>HELP</code> in Neo DOS, <code>BOOTLOG restart</code></td>
+<td>the "Restart: Shift+Alt+Alt ..." part; the line "Restart keys:
+..."</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Digits above the letters in Neo DOS (<code>CALC 12*3</code>) and on
+the Calculator tile</td>
+<td>digits type and count as on a keypad</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>If you have a PS/2 keyboard: 1 and 3 again</td>
+<td>they work there too (new in this build)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) left Shift + left Alt + right Alt restarts; 2)
+also with the right Shift, and with Shift pressed last; 3) left Shift +
+right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the
+Help page names Shift+Alt+Alt; 6) Neo DOS <code>HELP</code> and
+<code>BOOTLOG restart</code> name the reset keys; 7) the top-row digits
+do everything a keypad does; 8) on PS/2, 1 and 3 work too.</p>
+<h2 id="4k-screen-recorder-temp-and-the-look-button-3-december-2026">4k.
+Screen recorder, TEMP: and the look button (3 December 2026)</h2>
+<p>New in this build: <code>GRAB</code>, <code>RECORD</code> and a
+<code>TEMP:</code> that cleans itself (<a
+href="SCREEN-RECORDER.html">SCREEN-RECORDER.md</a>). On a real PC the
+pictures stay in memory for now (a USB stick comes in steps 526 and
+527), so the test is whether it records and how fast.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>GRAB</code></td>
+<td><code>The screen is in TEMP:grab-001.qoi</code>, at once (under a
+second)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR TEMP:</code></td>
+<td><code>t/grab-001.qoi</code>, about 100 to 300 KB at 1920 x 1080</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RECORD 20</code>, then drag a window, open the Neo menu, type
+in Neo DOS</td>
+<td>everything stays smooth while it records</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>RECORD</code> while it runs, then again after 20 s</td>
+<td><code>Recording take 01: N pictures so far</code>, then
+<code>Take 01 has N pictures</code> (about 100; fewer means the PC is
+slower than 5 a second at this size, tell us N)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RECORD 10 10</code></td>
+<td>about 100 pictures in 10 s; <code>RECORD STOP</code> in the middle
+stops it</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TEMP</code></td>
+<td>the files, the KiB they take and
+<code>RAM: has ... MiB free</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>TEMP CLEAN</code>, then <code>TEMP</code></td>
+<td><code>TEMP: is empty now (N files deleted)</code>, then 0 files</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>SETENV SAVE TEMPHOURS 1</code>, restart,
+<code>TEMP</code></td>
+<td><code>files older than 1 hours</code>; <code>TEMP:</code> is empty
+after the restart</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>TYPE T:nothing</code>, then <code>T:</code> alone, then
+<code>ASSIGN</code></td>
+<td><code>T:</code> is the same place as <code>TEMP:</code>; alone it
+lists <code>RAM:t/</code>; ASSIGN shows <code>TEMP:</code> and
+<code>T:</code></td>
+</tr>
+<tr class="even">
+<td>9b</td>
+<td><code>TEMPHOURS</code>, <code>TEMPHOURS 2</code>, then
+<code>RESTART</code></td>
+<td>the hours; <code>Saved TEMPHOURS=2</code>; the PC starts again</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Click the small three-colour button left of <code>US</code> on the
+Bar, three times</td>
+<td>ICE, then Roots, then Neo Silver again; Dijana names each</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Neo menu › Look (Izgled), three times</td>
+<td>the same three looks; the item names the next one</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) GRAB answers at once; 2) DIR TEMP: shows the
+picture; 3) the desk stays smooth during RECORD 20; 4) RECORD tells the
+count, about 100 for 20 s; 5) RECORD 10 10 gives about 100, RECORD STOP
+stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8)
+TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like
+TEMP:; 10) the look button on the Bar goes ICE, Roots, Silver; 11) Neo
+menu › Look does the same.</p>
+<h2
+id="4l-faster-boot-and-the-boot-screen-3-december-2026-steps-444-to-446">4l.
+Faster boot and the boot screen (3 December 2026, steps 444 to 446)</h2>
+<p>GRUB waits one second instead of three, and the kernel no longer
+waits for the serial line, the screen or each processor. The boot screen
+has the name, one slogan and the colours of the look.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Start from the stick, do nothing in GRUB</td>
+<td>after 1 second the first entry starts by itself</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Start again, press ↓ in GRUB</td>
+<td>the count stops; <em>text only</em> can be picked</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><em>text only</em></td>
+<td>at the top <em>Neo Boing Platinum OS</em> in large letters and one
+line under it, on the Neo Silver gradient; the log below</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Neo DOS: <code>BOOTLOG time</code></td>
+<td>two lines <em>Boot time: ...</em>: ms in the kernel and seconds
+since power-on; please send both numbers</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE look roots</code>, then restart
+(Shift+Alt+Alt)</td>
+<td>(only with a Neo disk, DH0: on NVMe kept) the boot screen in the
+Roots colours with the three thin stripes</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>SETENV SAVE lang sr</code>, restart</td>
+<td>the line under the name in Serbian</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>BOOTLOG SMP</code></td>
+<td>all 24 processors running, as before</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>A stopwatch from the GRUB menu to the desk</td>
+<td>write the seconds down; the target is under 5 s</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><em>text only</em> again (step 447)</td>
+<td>Dijana at the left of the head with one line from her; in Roots her
+words are different</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) GRUB starts the first entry after 1 second; 2)
+↓ stops the count; 3) <em>text only</em> shows the name, a line and the
+log on the Neo Silver gradient; 4) <code>BOOTLOG time</code> shows the
+two <em>Boot time</em> lines, send the numbers; 5) with a Neo disk,
+<code>SETENV SAVE look roots</code> and a restart give the Roots boot
+screen; 6) <code>SETENV SAVE lang sr</code> gives the line in Serbian;
+7) <code>BOOTLOG SMP</code> still shows 24 processors; 8) time GRUB to
+desk with a stopwatch, target under 5 s; 9) <em>text only</em> shows
+Dijana with a line from her, other words in Roots.</p>
+<h2
+id="4m-roots-backdrops-gramophone-dijana-roots-3-december-2026-steps-382-to-384">4m.
+Roots: backdrops, Gramophone, Dijana Roots (3 December 2026, steps 382
+to 384)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV look roots</code> (or Win+L until Roots)</td>
+<td>the <em>Roots</em> backdrop: a palm against a setting sun, roots
+going down as waves; the Gramophone tile at the top left</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Neo menu › <em>Pozadina · Backdrop</em>, three times</td>
+<td><em>Vinyl</em>, <em>Sound system</em>, <em>Roots</em> again; Dijana
+names each; the item names the next one</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Click the record on the Gramophone</td>
+<td>the tonearm swings onto the record, the label turns; <em>Svira ·
+Plays</em>; Dijana nods on the beat</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Click 45, then 33</td>
+<td>the label turns faster, then slower</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Click the record again</td>
+<td>the tonearm lifts back; <em>Stoji · Stopped</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Look at Dijana and her head on the Bar</td>
+<td>a red, gold and green cap, round sunglasses, headphones</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Win+L to Neo Silver</td>
+<td>the Gramophone goes away with the look</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Neo menu › <em>Gramofon · Gramophone</em> in Neo Silver</td>
+<td>the Gramophone comes in Neo Silver colours and stays when the look
+changes; the item again puts it away</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Drag a window over the backdrop at 1920 x 1080</td>
+<td>as smooth as on the gradient (the backdrop is drawn once, then
+copied)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) <code>SETENV look roots</code> shows the Roots
+backdrop and the Gramophone; 2) Neo menu › Backdrop goes Vinyl, Sound
+system, Roots; 3) a click on the record starts it, Dijana nods; 4) 45
+and 33 change the speed; 5) a second click lifts the tonearm; 6) Dijana
+wears the cap, sunglasses and headphones; 7) Neo Silver hides the
+Gramophone; 8) Neo menu › Gramophone shows it in any look; 9) windows
+drag smoothly over the backdrop. There is no sound yet.</p>
+<h2
+id="4n-after-the-roots-test-gramophone-everywhere-moving-tiles-3-december-2026">4n.
+After the Roots test: Gramophone everywhere, moving tiles (3 December
+2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV look roots</code> at 1920 x 1080</td>
+<td>the Gramophone in the right column, under the Calculator</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Win+L to Neo Silver, then ICE</td>
+<td>the Gramophone stays, in that look's colours</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Neo menu › <em>Gramofon</em></td>
+<td>it goes away; again: it comes back</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Drag the Clock, Meter, Calculator or Gramophone by its title
+strip</td>
+<td>the tile follows the mouse and stays on the desk, above the Bar</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Drag a tile under a window, then click its title where the window
+covers it</td>
+<td>the window gets the click, the tile does not move</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is
+under the Calculator; 2) it stays in Neo Silver and ICE; 3) Neo menu ›
+Gramofon hides and shows it; 4) every tile moves by its title strip and
+stays on the desk; 5) a window over a tile takes the click.</p>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

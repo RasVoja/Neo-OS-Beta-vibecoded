@@ -54,6 +54,7 @@ Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) su odvojene i mogu da se kombinu
 | Q9 | **Pokazivač** | Obična strelica, krst za Pomeri i ugao za Veličinu, i mali znak „čekaj”, sve u bojama mastila i papira | Oblici pokazivača u Pointer Environment-u (QJump, detalje treba proveriti) |
 | Q10 | **Zvuci** | Kratak, dubok pisak za greške i tih klik za gedžete, napravljeni softverskim mikserom; mogu da se kombinuju sa bilo kojom zvučnom temom | SuperBASIC `BEEP` (1984) |
 | Q11 | **Tasteri kao na QL-u** (izborno) | Ctrl+C prebacuje tastaturu na sledeći prozor, kao na QL-u; Alt+Enter vraća poslednji red u Neo DOS-u i Neo BASIC-u | QL Ctrl+C između poslova (QDOS, 1984); Toolkit II Alt+Enter (QJump, od 1986) |
+| Q12 | **RESET** (rano, korak 149) | Stavka RESET u ICE traci stola: isto pitanje Restart, Ugasi, Otkaži kao u koraku 138, nacrtano kao QL prozor sa informacijom; tasteri Ctrl+Neo+Neo, Ctrl+Alt+Del, Ctrl+Neo+Esc kao u svakom izgledu; izborni početni ekran *F1 Sto · F2 Neo DOS* posle restarta, podrazumevano isključen. ICE Look dolazi rano kroz izbor izgleda iz koraka 148 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)) | Sinclair QL dugme za reset i pitanje F1/F2 pri paljenju (1984) |
 
 **Šta ICE Look ne menja.** Programi rade isto; menja se samo crtež. Podešavanja pristupačnosti (razmera, kontrast, smanjeno kretanje, čitač ekrana) imaju prednost nad temom. Programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla, bez QL okvira.
 
@@ -333,6 +334,23 @@ Taman, težak sto sa grubim šarmom ranog 3D-a.
 
 Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnosti (veličina, kontrast, smanjeno kretanje i providnost, čitač ekrana) su jača od svake teme, svaka paleta prolazi proveru kontrasta u fajlu teme, a programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla. Ne koristi se nijedan logotip, font, zvuk pokretanja ni džingl konzole; svaka slika i zvuk su nacrtani ili snimljeni za Neo.
 
+## Retrofutura: Mesingana radionica i Anarho (dodato 30. novembra 2026)
+
+Dva opciona izgleda nad istim fajlom teme (K7), oba **[lite]** i nikad podrazumevana; detalji, zasluge i granice u [RETROFUTURE.sr.md](RETROFUTURE.sr.md). Mali pregled: [retrofutura-izgledi.svg](img/retrofutura-izgledi.svg).
+
+- **Mesingana radionica** (B1 do B8, steampunk): mesing, bakar, orah i zeleno staklo, dugmad-ventili i zupčanici, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, mesingani Vremeplov, efekti pare i opruge. Inspirisano: steampunk (K. W. Jeter, 1987), ilustracije Žila Verna (od 1860-ih), Bebidževa Mašina razlike (1822).
+- **Anarho** (X1 do X8, crveno-crni sajberpank): crna i signalno crvena, šablon-pismo, traka napretka kao signalna linija, kratak „glitch” i linije skeniranja (uz *Manje treptanja*), pozadine-zinovi. Inspirisano: crveno-crna zastava anarhosindikalizma (Španija, 1930-e), pank zinovi (od 1970-ih), sajberpank (*Neuromanser*, William Gibson, 1984).
+- Oba stavljaju u prvi plan **Dodaj dalje**, **Biblioteku**, **Trezor**, **Košnicu** i **Stanicu**; one rade i u svakom drugom izgledu.
+- **Novo za svaku temu:** fajl teme može da nosi skinove sistemskih programa (prvo Gramofon, zatim Sat, Kalkulator, Merač, Neo DOS, traka alata Ormara) i **jednu svoju vizuelizaciju** za Gramofon ([RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljak 5; [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K32). Od 2. decembra 2026 svaka tema ima svoj red: ceo komplet teme i tabela skinova i vizuelizacija za sve teme su u [THEME-KIT.sr.md](THEME-KIT.sr.md) (koraci 425 do 427).
+
+## Osternostalgie: istočnoevropski izgled svemirskog doba (dodato 30. novembra 2026)
+
+Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md). Mali pregled: [osternostalgie-sr.svg](img/osternostalgie-sr.svg).
+
+- **Osternostalgie** (K1 do K11): plakatno crvena, krem papir, kosmički teget i bež kućišta; prozori kao plastična kućišta sa gedžetima lampicama i dugmadima kao membranskim tasterima; pozadine bojicama u stilu dečjeg svemirskog plakata sa redovima kao *Ka zvezdama!*; Neo DOS u KC režimu (plavi ekran, odzivnik `%`, 40 kolona); traka napretka *petogodišnjeg plana* (*Plan prebačen!*); Sputnjik na Satu uz bip bip bip; čuvari ekrana Planetarijum i Laserski šou; Gramofon kao kasetofon; **Drug Robi**, limeni robot koji kaže *„Da, druže!”*; Dijana kosmonautkinja; kartica *Vrhunac 1989* u About.
+- **Ton:** retro izgled o inženjerstvu, optici i optimizmu svemirskog doba; ne hvali i ne osuđuje nijednu državu. Bez grbova, zastava, srpa i čekića, partijskih parola ili vođa; Robotron i Carl Zeiss samo u zaslugama. Jugoslavija nije bila u Istočnom bloku, pa Galaksija, Jugo i samoupravljanje idu u kasniju sopstvenu temu, *Jugonostalgija*.
+- Inspirisano: VEB Kombinat Robotron (DDR, 1969 do 1990), Z80 klon U880 (DDR, oko 1980), KC 85 sa CAOS-om (DDR, 1984 do 1988), megabitni čip U61000 (DDR, 1988), Sputnjik 1 (SSSR, 1957), projektori planetarijuma Carl Zeiss Jena (od 1923), istočnoevropski plakati svemirskog doba (1957 do 1980-ih).
+
 ## Pokazivač (dodato 29. novembra 2026)
 
 Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka pravila važe u svakoj temi:
@@ -351,6 +369,12 @@ Podešavanja pristupačnosti imaju prednost nad svakom temom: ako je korisnik iz
 
 Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Commodore, 1985; hardverski sprajt širok 16 piksela u tri boje plus providna; ime „PointerX” iz zahteva je za proveru), veličina kursora u Mac OS X (Universal Access, Mac OS X 10.4, 2005) i protresi da nađeš (OS X 10.11 El Capitan, 2015). Koraci kodiranja 370 i 371, oko 2 čovek-meseca ([FEATURES.sr.md](FEATURES.sr.md)).
 
+## Izgled Korenje, Rasta i Reggae (dodato 30. novembra 2026)
+
+Opcioni izgled sa crvenom, zlatnom i zelenom prugom na vinil crnoj, pesku i palminom drvetu, sa ikonama kao sanduk ploča, tri pozadine *Korenje i vinil*, izgledom gramofona za Gramofon i Dijanom sa naočarima i pletenom kapom. Nikad podrazumevan. Muzika sa vlasnikovog izdavača LTDFM Music Global dolazi samo kao poseban **Root Sounds** paket van GPL-a, uz pismenu dozvolu. Ceo plan, easter egg-ovi i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), jamajčanska sound system kultura (od 1950-ih). Koraci kodiranja 382 do 388, oko 7 čovek-meseci.
+
+Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo meniju, pločica Gramofon sa gramofonom i Dijana Korenje; vidi *Šta je kodirano* u [RASTA-THEME.sr.md](RASTA-THEME.sr.md).
+
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.
@@ -360,6 +384,10 @@ Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Comm
 **Planirano za još devet izgleda:** još devet kartica u istom demou (Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok sa biračem rasporeda, Inje, GEM Look sa menijima na dodir, MiNT Look, Štamparski sto) i video; oba se prave uz korak 324, na prekretnici.
 
 **Planirano za tri konzolna izgleda:** još tri kartice u istom demou (Lila kontroler sa nagnutim podom, Turbo crna sa prekidačem 8 i 16 bita, Noćna mačka sa maskom tastature) i strana Sale sa biračem skinova; jedan video za oba. Pravi se uz korak 381, na prekretnici. Sada samo mali pregled [konzolni-izgledi.svg](img/konzolni-izgledi.svg).
+
+**Planirano za Retrofuturu:** još dve kartice u istom demou (Mesingana radionica sa manometrom i oblačićem pare, Anarho sa „glitch”-om i pozadinom-zinom, obe sa skinom i vizuelizacijom Gramofona) i video; oba se prave sa korakom 389, na prekretnici.
+
+**Planirano za Osternostalgie:** još jedna kartica u istom demou (sto bojicama, traka plana, Neo DOS u KC režimu, Robi i bip bip bip Sputnjika) i kratak video, EN i SR posebno; pravi se uz korak 418, na prekretnici. Sada samo mali pregled [osternostalgie-sr.svg](img/osternostalgie-sr.svg).
 
 Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)): strana demoa je nacrtana u ICE Look-u i ima prekidač između ICE 4, ICE 8 i ICE visokih boja. Pravi se kad se kodira korak 267.
 
@@ -390,6 +418,8 @@ Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr
 | 379 | Skinovi Arkadne sale: fajl skina (odvojen od fajla teme), birač skina u Arkadi, *Prati policu*, sedam skinova: Platina, Zlatni ormarić, Srebrni daljinski (CDTV), Plavi disk (CD32), Lila kontroler, Turbo crna, Noćna mačka ([GAMES.sr.md](GAMES.sr.md)) |
 | 380 | Konzole u celom sistemu: konzolne igre se prepoznaju po sadržaju (datatipovi i libretro baza bez interneta), motor po konzoli, profili kontrolera po konzoli, provera BIOS-a i firmvera, *Igraj u Arkadi* iz Ormara, polica *Konzole* |
 | 381 | Tri izgleda u biraču tema, provera brendova u alatima za teme i skinove, strane pomoći, kartice u demou i video na sledećoj prekretnici |
+| 382 do 389 | Mesingana radionica (382), Anarho (383), skinovi sistemskih programa i jedna vizuelizacija po temi (384), zatim Dodaj dalje, Biblioteka, Trezor, Košnica i Stanica, režim zina, šale, birač, pomoć i demo (385 do 389); detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md) |
+| 412 do 418 | Osternostalgie: izgled (412), Neo DOS KC režim (413), traka petogodišnjeg plana i Sputnjik (414), Planetarijum, Laserski šou i sočivo (415), skin kasetofona (416), Drug Robi, Dijana kosmonautkinja i jaja (417), birač, provera tona, pomoć i demo (418); detalji u [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md) |
 
 Oko **2,5 čovek-meseca**: ICE Look 0,5 i SymbOS Look 0,5 povrh fajla teme (fontovi su najveći deo), i 1,5 za korak 269.
 
@@ -399,4 +429,8 @@ Još devet izgleda, koraci 316 do 324: oko **6 čovek-meseci** (Siva kancelarija
 
 Tri konzolna izgleda, skinovi Sale i podrška za konzole, koraci 376 do 381: oko **6 čovek-meseci** (Lila kontroler 0,5; Turbo crna 0,75, dva režima; Noćna mačka 0,75 sa maskom tastature; skinovi Sale 1,5; konzole u celom sistemu 2; birač, provera brendova, pomoć i demo 0,5). Treba im koraci 222 do 224 (Neo Kit i fajl teme), navigacija gejmpedom iz koraka 306 i Arkadna sala, koraci 292 do 297. Bez novih programa.
 
+Retrofutura, koraci 382 do 389: oko **12 čovek-meseci** (dva izgleda 1,75, skinovi i vizuelizacije 1,5, ostalo su deljenje, Biblioteka, Trezor, Košnica i Stanica; vidi [RETROFUTURE.sr.md](RETROFUTURE.sr.md)). Bez novih programa.
+
 Vidi i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).
+
+Osternostalgie, koraci 412 do 418: oko **3 čovek-meseca**, nizak prioritet ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md), odeljak 6). Treba im koraci 222 do 224. Bez novih programa.

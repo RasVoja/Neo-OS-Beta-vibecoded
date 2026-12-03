@@ -13,14 +13,19 @@ extern crate alloc;
 mod acpi;
 mod arch;
 mod bootfs;
+mod bootline;
 mod clock;
 mod console;
+#[cfg(target_arch = "x86_64")]
+mod cpufeat;
 mod diskfs;
 mod display;
 mod fbcon;
+mod grab;
 #[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;
+mod memvol;
 #[cfg(target_arch = "x86_64")]
 mod nvme;
 #[cfg(target_arch = "x86_64")]
@@ -77,7 +82,83 @@ pub fn version_text() -> alloc::string::String {
         COMMIT,
         arch::NAME,
         VERSION
-    )
+    ) + &machine_text()
+}
+
+/// The processor and the memory, in one or two lines (About and VER; the
+/// owner's report, 30.11.2026: "a minimal hardware About").
+pub fn machine_text() -> alloc::string::String {
+    let threads = smp::online();
+    let cores = (threads / arch_smt()).max(1);
+    let gb10 = (mem::frame::usable_frames() as u64 * 4096 * 10 + (1 << 29)) / (1 << 30);
+    let mut s = alloc::string::String::new();
+    let brand = cpu_brand();
+    if !brand.is_empty() {
+        s.push_str(&alloc::format!("Processor: {}\n", brand));
+    }
+    s.push_str(&alloc::format!(
+        "Machine: {} core{}, {} thread{}, {}.{} GB RAM\n",
+        cores,
+        if cores == 1 { "" } else { "s" },
+        threads,
+        if threads == 1 { "" } else { "s" },
+        gb10 / 10,
+        gb10 % 10
+    ));
+    s
+}
+
+/// Threads per core (2 with SMT/Hyper-Threading), from CPUID.
+#[cfg(target_arch = "x86_64")]
+fn arch_smt() -> usize {
+    use core::arch::x86_64::__cpuid;
+    let max = __cpuid(0).eax;
+    if max >= 0xB {
+        let l = core::arch::x86_64::__cpuid_count(0xB, 0);
+        // Level type 1 = SMT; EBX = logical processors at that level.
+        if (l.ecx >> 8) & 0xFF == 1 && l.ebx & 0xFFFF != 0 {
+            return (l.ebx & 0xFFFF) as usize;
+        }
+    }
+    if __cpuid(0x8000_0000).eax >= 0x8000_001E {
+        return ((__cpuid(0x8000_001E).ebx >> 8 & 0xFF) + 1) as usize;
+    }
+    1
+}
+#[cfg(not(target_arch = "x86_64"))]
+fn arch_smt() -> usize {
+    1
+}
+
+/// The processor's own name (CPUID brand string), trimmed.
+#[cfg(target_arch = "x86_64")]
+fn cpu_brand() -> alloc::string::String {
+    use core::arch::x86_64::__cpuid;
+    if __cpuid(0x8000_0000).eax < 0x8000_0004 {
+        return alloc::string::String::new();
+    }
+    let mut bytes = [0u8; 48];
+    for (i, leaf) in (0x8000_0002u32..=0x8000_0004).enumerate() {
+        let r = __cpuid(leaf);
+        for (j, v) in [r.eax, r.ebx, r.ecx, r.edx].iter().enumerate() {
+            bytes[i * 16 + j * 4..i * 16 + j * 4 + 4].copy_from_slice(&v.to_le_bytes());
+        }
+    }
+    let end = bytes.iter().position(|&b| b == 0).unwrap_or(48);
+    let text = core::str::from_utf8(&bytes[..end]).unwrap_or("");
+    // Some brands pad with spaces; squeeze them.
+    let mut out = alloc::string::String::new();
+    for w in text.split_whitespace() {
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(w);
+    }
+    out
+}
+#[cfg(not(target_arch = "x86_64"))]
+fn cpu_brand() -> alloc::string::String {
+    alloc::string::String::new()
 }
 
 extern "C" {
@@ -240,9 +321,11 @@ fn run_shell() {
     };
     use process::{Cap, Volume};
     let mut caps = alloc::vec![Cap::Dir(Volume::Boot), Cap::Console];
-    if virtio_blk::sectors().is_some() {
-        caps.push(Cap::Dir(Volume::Disk));
-    }
+    // DH0: is handle 2 (or a placeholder that answers as no volume), RAM:
+    // and RAD: are 3 and 4, so Neo DOS finds them at fixed places.
+    caps.push(Cap::Dir(if virtio_blk::sectors().is_some() { Volume::Disk } else { Volume::Absent }));
+    caps.push(Cap::Dir(Volume::Ram));
+    caps.push(Cap::Dir(Volume::Rad));
     // The display service draws the desk and keeps running beside Neo DOS;
     // the kernel holds its control port and stops it when Neo DOS ends.
     let screen = display::start();
@@ -256,10 +339,15 @@ fn run_shell() {
             kprintln!("Keyboard service refused: {}", e);
         }
     }
+    // The reset keys, in the boot log too (the owner's choice, 2 December
+    // 2026: Shift+Alt+Alt said in more than one place).
+    kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
     // Neo DOS may look ports up by name, so the programs it starts can
     // find the display service and open windows.
     match process::spawn_elf("neodos", file, caps, true) {
         Ok(id) => {
+            #[cfg(target_arch = "x86_64")]
+            start_x86_64::boot_time("the desk and Neo DOS start");
             let code = process::wait(id);
             kprintln!(
                 "Neo DOS ended (code {}), {} input interrupts.",
@@ -273,6 +361,10 @@ fn run_shell() {
                 x,
                 y
             );
+            let wheel = pointer::WHEEL.load(core::sync::atomic::Ordering::Relaxed);
+            if wheel != 0 {
+                kprintln!("Wheel: {} steps in all (positive: up).", wheel);
+            }
             #[cfg(target_arch = "x86_64")]
             if usb::PLUGGED.load(core::sync::atomic::Ordering::Relaxed) > 0 {
                 kprintln!(
@@ -327,16 +419,50 @@ fn run_shell() {
     }
 }
 
+/// The Guru Meditation number of a kernel stop, set by the CPU exception
+/// handlers just before they panic: (what went wrong, where). 0 = a panic
+/// in the kernel's own code; the number then carries the source line.
+static GURU: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Remembers what stopped the kernel (exception or class `code` at `pc`)
+/// for the Guru Meditation line of the panic screen.
+pub fn set_guru(code: u64, pc: u64) {
+    GURU.store(((code & 0x7fff_ffff) << 32) | (pc & 0xffff_ffff), core::sync::atomic::Ordering::Relaxed);
+}
+
+/// The Guru Meditation number of a kernel stop: bit 31 of the first half
+/// is set, as on the Amiga's dead-end alerts (the system cannot go on);
+/// the rest is the CPU exception (or 0 for a panic in the kernel's own
+/// code), the second half the low half of the address or the source line.
+fn kernel_guru(line: u32) -> (u32, u32) {
+    let g = GURU.load(core::sync::atomic::Ordering::Relaxed);
+    if g == 0 {
+        (0x8000_0000, line)
+    } else {
+        (0x8000_0000 | (g >> 32) as u32, g as u32)
+    }
+}
+
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     fbcon::resume();
     kprintln!("FORTRESS PANIC: {}", info.message());
+    let line = info.location().map_or(0, |l| l.line());
     if let Some(loc) = info.location() {
         kprintln!("  at {}:{}", loc.file(), loc.line());
     }
+    // The Guru Meditation box (docs/AMIGA.md A11): calm, no red, no
+    // blinking, after the real reason. ASCII only: the kernel's screen
+    // font has no other letters. Inspired by: Guru Meditation (AmigaOS
+    // 1.x, 1985) and the Grim Reaper (AmigaOS 4.0, 2006).
+    let (a, b) = kernel_guru(line);
+    kprintln!("  +------------------------------------------------------------+");
+    kprintln!("  |  Software Failure. The system has to stop.                 |");
+    kprintln!("  |  Guru Meditation #{:08X}.{:08X}                        |", a, b);
+    kprintln!("  |  Write the number down, then switch off or press reset.    |");
+    kprintln!("  +------------------------------------------------------------+");
     // A wink at Plan 9 from Outer Space and The Hitchhiker's Guide
-    // (docs/EASTER-EGGS.md); the lines above are the ones to read. ASCII
-    // only: the kernel's screen font has no other letters.
+    // (docs/EASTER-EGGS.md); the lines above are the ones to read.
     kprintln!("  Don't panic: something went wrong with the universe.");
     arch::exit_qemu(false);
     arch::halt()

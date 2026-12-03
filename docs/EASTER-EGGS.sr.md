@@ -16,7 +16,8 @@ Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi s
 | `KNIGHT` | „Ni! Ni! Ni! Bring us a shrubbery.“ | **u ISO-u danas** |
 | **5 klikova** na Dijanu u HTML demou | platinasta loptica (Boing loptica) upadne i skače | u demoima danas |
 | `SILLY` u Neo DOS-u, ili Neo taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
-| pad jezgra (kernel panic) | posle pravog razloga: „Don't panic: something went wrong with the universe.“ | u planu |
+| pad jezgra (kernel panic) | posle pravog razloga miran okvir *Software Failure* sa Guru Meditation brojem, pa: „Don't panic: something went wrong with the universe.“ | **u ISO-u danas** |
+| `GURU` u Neo DOS-u | Grim Reaper okvir za poslednji zaustavljeni program; ako ga nema: „Nothing to meditate on.“ („Nema o čemu da se meditira.“) | **u ISO-u danas** |
 
 Svaka stavka je opisana dole, sa poreklom.
 
@@ -51,7 +52,7 @@ Neo Boing Platinum OS je **inspirisan sistemom Plan 9 from Bell Labs**, namerno:
 | Gde | Šta | Stanje |
 | --- | --- | --- |
 | Neo DOS | `PLAN9` iscrta leteći tanjir u ASCII-ju i kaže „Greetings, my friend. We are all interested in the future.“ i „Nismo iz svemira, ali naš sistem jeste.“ | **u ISO-u danas** |
-| Pad jezgra (kernel panic) | posle tehničkih redova još jedan: „Don't panic: something went wrong with the universe.“ (Plan 9 sreće *Autostoperski vodič kroz galaksiju*). Pravi razlog je uvek prvi. Font samog jezgra ima samo ASCII slova, pa srpski red, „Ne paniči: nešto je pošlo naopako sa svemirom.“, dolazi sa ekranom greške na stolu | **u ISO-u danas** |
+| Pad jezgra (kernel panic) | posle tehničkih redova još jedan: „Don't panic: something went wrong with the universe.“ (Plan 9 sreće *Autostoperski vodič kroz galaksiju*). Pravi razlog je uvek prvi. Font samog jezgra ima samo ASCII slova, pa srpski red, „Ne paniči: nešto je pošlo naopako sa svemirom.“, dolazi sa ekranom greške na stolu. Od 2. decembra 2026 prvi dolazi uokviren okvir *Software Failure* sa **Guru Meditation** brojem (mirno: bez crvene, bez treptanja), vidi [AMIGA.sr.md](AMIGA.sr.md) A11. Inspirisano: Guru Meditation (AmigaOS 1.x, 1985) | **u ISO-u danas** |
 | Ekran greške (sto) | tanjir polako preleti preko vrha ekrana greške, Dijana ga gleda | u planu |
 
 ## Rat svetova
@@ -176,6 +177,23 @@ Posle koraka 282 ([ADVANCED.sr.md](ADVANCED.sr.md)): **korak 283**, servis Blank
 ## Sudar atributa (CLASH) (dodato 29. novembra 2026)
 
 Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo DOS-u uključuje **sudar atributa** iz zabave: pokazivač i svaki prozor koji pomeraš preuzimaju boje mastila i papira ćelija 8 x 8 preko kojih prelaze, baš ono razlivanje boja koje pamti svaki igrač Spectrum-a. Bilo koji taster ili `CLASH OFF` ga gasi; nikad nije uključen sam od sebe, nikad uz *smanjeno kretanje*, a u svakoj drugoj temi `CLASH` samo odgovori *„Samo na Spectrum-u, druže.”* **Inspirisano:** attribute clash na ZX Spectrum-u (Sinclair Research, od 1982). Deo koraka 308.
+
+## Šale Retrofuture (dodato 30. novembra 2026)
+
+- `RETROGRADE` u Neo DOS-u: auto Vremeplova prođe kroz prozor unazad, pa *Napred u prošlost. · Retrograde to the Future.*
+- `ADA` u Neo DOS-u: mala Mašina razlike se okrene i ispiše red o prvom programu Ade Lavlejs (1843).
+- `HACKTHEPLANET` u Neo DOS-u: crveni „glitch” na sekund, pa *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* (omaž filmu *Hakeri*, 1995).
+- Mesingana radionica: Shift-klik na zupčanik u O sistemu i svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. Anarho: ukucaj `ZINE` u O sistemu i postane zin na jednoj strani za štampu.
+- Klasične anarhističke šale (dodato 2. decembra 2026): `BAKUNIN` (velika brada i red o slobodi, 1871), `MAKHNO` (kola sa konjem i Gramofonom pod crnom zastavom, Slobodna teritorija 1918), `KROPOTKIN` (uzajamna pomoć u Meraču, i hleba za sve), `PROUDHON` (*Svojina je krađa!* … *ali tvoji fajlovi su tvoji*), `MALATESTA` (električar proverava instalaciju), `GOLDMAN` (valcer), `ANARCHY` (*Anarhija je red*, prozori se sami slože). Kratki citati koji su javno dobro, sa izvorom, bez nasilja.
+- U planu sa korakom 389; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
+
+## Korenje egg-ovi: ONELOVE, ROOTS, DUB, SKANK, IRIE (dodato 30. novembra 2026)
+
+U svakom izgledu Neo DOS odgovara na `ONELOVE` (ASCII ploča koja se vrti i *"One love. Neo je za svakoga."*), `ROOTS` (ASCII drvo čiji su koreni stablo tekuće fascikle), `DUB` (sledeća tri reda imaju eho), `SKANK` (Dijana pleše na slabom delu takta) i `IRIE`. Čuvar ekrana *Dub talasi* i kratak skank zvuk starta dolaze uz izgled Korenje. `LEGALIZE` nije u osnovnom sistemu; može da postoji samo u opcionom paketu Root Sounds ako vlasnik tako odluči. Detalji i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). **Inspirisano:** `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry-ja (Jamajka, 1970-e). Koraci 385 i 386.
+
+## Drug Robi i petogodišnji plan (dodato 30. novembra 2026)
+
+U izgledu **Osternostalgie** ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md)): `ROBI` pošalje Druga Robija, limenog robota nacrtanog kao dečji crtež, preko stola uz *„Da, druže! Plan ispunjen.”*; `PLAN` pokaže pravi napredak NBPOS roadmapa kao plakatnu traku; `MEGABIT` je omaž prvom istočnonemačkom čipu od 1 megabita (1988); `SPUTNIK` pošalje Sputnjik preko stola uz bip bip bip. Dečji nalozi dobijaju samo Robija i Sputnjik. Bez grbova, zastava, partijskih parola ili vođa. **Inspirisano:** VEB Kombinat Robotron (DDR, 1969 do 1990), Sputnjik 1 (SSSR, 1957), čip U61000 (DDR, 1988). Deo koraka 417.
 
 ## Pravila za svaku šalu
 

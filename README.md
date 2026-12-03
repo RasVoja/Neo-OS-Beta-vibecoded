@@ -3,6 +3,8 @@
 # Neo Boing Platinum OS
 
 > **Ease of look, ease of feel, ease of work, and real fun.**
+>
+> *Retrograde to the Future.* · *Upgraded Nostalgia.*
 
 **English** · [Srpski](README.sr.md)
 
@@ -27,6 +29,7 @@ Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one syst
 | Write, send, talk: Quill in three modes, Letter (mail) and Talk (chat with no account), plan with demo and 0:47 video | [page](docs/WRITE-SEND-TALK.md) · [demo](docs/html/en/demo/neo-write-send-talk.html) · [video](docs/video/en/NBPOS-write-send-talk-en.mp4) | [strana](docs/WRITE-SEND-TALK.sr.md) · [demo](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) · [video](docs/video/sr/NBPOS-pisi-posalji-pricaj-sr.mp4) |
 | Tasks, temperature and Map: plan with demo and 0:40 video | [tasks](docs/TASKS.md) · [map](docs/MAP.md) · [demo](docs/html/en/demo/neo-tasks-map.html) · [video](docs/video/en/NBPOS-tasks-map-en.mp4) | [zadaci](docs/TASKS.sr.md) · [mapa](docs/MAP.sr.md) · [demo](docs/html/sr/demo/neo-zadaci-mapa.html) · [video](docs/video/sr/NBPOS-zadaci-mapa-sr.mp4) |
 | From MorphOS: seven small joys, plan with demo and 0:36 video | [page](docs/MORPHOS.md) · [demo](docs/html/en/demo/neo-morphos.html) · [video](docs/video/en/NBPOS-from-morphos-en.mp4) | [strana](docs/MORPHOS.sr.md) · [demo](docs/html/sr/demo/neo-morphos.html) · [video](docs/video/sr/NBPOS-iz-morphos-a-sr.mp4) |
+| From Atari, p.OS, Amithlon and Amiga Anywhere: GEM conveniences, Arcade Atari box, Page mode in Quill, MIDI from the first minute, tidy-up after a program, a classic session from the boot menu, Neo Anywhere programs (plan, steps 345 to 354) | [Atari page](docs/ATARI.md) · [MorphOS page, new part](docs/MORPHOS.md) | [Atari strana](docs/ATARI.sr.md) · [MorphOS strana, nov deo](docs/MORPHOS.sr.md) |
 | Installer, drivers and one kit: plan with demo and 0:45 video | [installer](docs/INSTALLER.md) · [kit](docs/LOOK-AND-KIT.md) · [demo](docs/html/en/demo/neo-installer.html) · [video](docs/video/en/NBPOS-installer-kit-en.mp4) | [instaler](docs/INSTALLER.sr.md) · [kit](docs/LOOK-AND-KIT.sr.md) · [demo](docs/html/sr/demo/neo-instaler.html) · [video](docs/video/sr/NBPOS-instaler-kit-sr.mp4) |
 | Advanced features: boot menu, Startup Editor, Stack & Tile, one script for every program and more, plan with demo and 0:47 video | [page](docs/ADVANCED.md) · [demo](docs/html/en/demo/neo-advanced.html) · [video](docs/video/en/NBPOS-advanced-en.mp4) | [strana](docs/ADVANCED.sr.md) · [demo](docs/html/sr/demo/neo-napredno.html) · [video](docs/video/sr/NBPOS-napredno-sr.mp4) |
 | How help will work inside the system (F1, pictures of the real screen, offline) | [docs/HELP.md](docs/HELP.md) | [docs/HELP.sr.md](docs/HELP.sr.md) |
@@ -46,11 +49,26 @@ Lite is the part that is built and tested now. It takes in everything from the e
 
 Programs that already exist for Linux (games, Kdenlive, GIMP, gThumb, qBittorrent, Hydrogen and more) run in the **Linux box** through Flatpak, under Neo names and with Neo's privacy rules, until native versions exist. See [docs/FEATURES.md](docs/FEATURES.md), [docs/GAMES.md](docs/GAMES.md), [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) and [docs/MUSIC.md](docs/MUSIC.md).
 
+### System requirements: Minimum, Optimal, Maximum (estimate)
+
+*Flies on every class.* The full table, the three generations of classes, ARM, sound and automatic level detection are in [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
+
+| | **Minimum** | **Optimal** | **Maximum** |
+| --- | --- | --- | --- |
+| Processor | Athlon 64 X2 or Core 2 (2005–2006), 64-bit only | AMD Zen 2 or Intel Core 10th gen | Threadripper class or high-end Intel Core 10th gen (reference: Threadripper PRO 3945WX) |
+| Memory | 4 GB | 16 GB | 64 GB (reference), 128 GB+ for heavy video |
+| Fastest storage of the class | SATA II SSD, Ultra320 SCSI; IDE/PATA works | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10th gen) | NVMe PCIe 4.0, several drives |
+| Graphics | OpenGL 2.1 | Vulkan, or at least OpenGL 3.3 | Newest Vulkan the driver offers (reference: Intel Arc B580) |
+| Sound | Sound Blaster 16 level | AWE32 level (wavetable, SoundFont) | AWE64 / EAX / 5.1 level, ASIO-class low latency |
+| ARM (untested) | Raspberry Pi 3/4 | Raspberry Pi 5 | Strongest ARM with open drivers |
+
+The Sound Blaster names are a measure of what you hear, through the Sonic Weapon sound layer on any modern chip; old ISA cards are only emulated in the Arcade. NBPOS finds its level at every start and tunes itself (Settings › This computer › Level, or `LEVEL` in Neo DOS, to override).
+
 ### What to expect on today's hardware (estimate)
 
 Targets for the planned Lite 1.0 desktop, not measurements yet; the full table and notes are in [docs/FEATURES.md](docs/FEATURES.md#4-performance-on-todays-hardware-estimate).
 
-| | **Raspberry Pi 5**, 8 GB (minimum) | **Intel Core 10th gen** (e.g. i5-10400), 16 GB | **AMD Zen 2** (e.g. Ryzen 5 3600 with a graphics card), 16 GB (reference) |
+| | **Raspberry Pi 5**, 8 GB (optimal ARM) | **Intel Core 10th gen** (e.g. i5-10400), 16 GB | **AMD Zen 2** (e.g. Ryzen 5 3600 with a graphics card), 16 GB (reference) |
 | --- | --- | --- | --- |
 | Start to desk | about 10–15 s from an SSD | about 5–8 s | about 5–8 s |
 | Smooth desk at 60 Hz | 1080p, all effects | 1440p, all effects | 4K, all effects |
@@ -89,6 +107,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Just open the toolbox and work.*
 - *The best files are yours to view, use and make.*
 - *Jack of all trades.* (one system for mail, school, video, music, games and retro)
+- *Flies on every class.* (from an Athlon 64 X2 to a Threadripper, [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md))
 
 - *An OS by people, for people.* (with the platinum ball)
 - *We are not from outer space, but our system is.* (a Plan 9 nod)
@@ -98,6 +117,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Sometimes they come back: your files, from the Bin.* (a Stephen King nod)
 - *The Martians are coming? Fine, we have a backup.*
 - *Don't panic. It's only an operating system.* (Douglas Adams)
+- *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
 
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
@@ -128,7 +148,7 @@ The specification is a working draft. Every figure in it is an engineering estim
 | --- | --- |
 | Apps and games | File manager, browser, office, Arcade (MAME, DOSBox, ScummVM, RetroArch), programs from the Treasury catalogue, Linux programs in the Linux box |
 | Neo Kit and Lux | One windowing toolkit, themes, Datatypes, a scripting port in every app |
-| System services | Exec-N (message ports), Dispatcher, Chronos (snapshots), Renewal (A/B updates), Lock (privacy), DeLorean (backups), Find |
+| System services | Exec-N (message ports), Dispatcher, Chronos (snapshots), Renewal (A/B updates), Lock (privacy), Time Traveller (backups), Find |
 | Drivers | Native drivers in Rust; Linux driver code only inside isolated components |
 | Fortress | seL4-class microkernel that hands out memory, CPU time and capabilities |
 | Boot and Safe | Boot loader (GRUB or UEFI today), signed A/B system image, keys |
@@ -147,6 +167,8 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **From MorphOS**, seven small joys: mount an ISO by right-click, a breadcrumb bar in Cabinet Pro, menus on the window gadgets, a clipboard history on the Bar, Amiga emulation in a window, a one-step Amiga wizard in Arcade, and a whole disk as one file for backups ([docs/MORPHOS.md](docs/MORPHOS.md)).
 
+**From Atari: power for the people.** Next to the GEM, MiNT and Press Desk looks: *Run with parameters*, a function key per program, a live iconified window, an open drag and drop protocol, an Arcade Atari box with the free EmuTOS, a Calamus-style Page mode in Quill with a Print room, and MIDI from the first minute. From p.OS, Amithlon and Amiga Anywhere: tidy-up after a program, a classic session straight from the boot menu, and small Neo Anywhere programs in WebAssembly ([docs/ATARI.md](docs/ATARI.md), [docs/MORPHOS.md](docs/MORPHOS.md)).
+
 **One look, one kit:** every Neo program uses the same gadgets, icons, notifications and one theme file, as MUI and MagicWB did for the Amiga ([docs/LOOK-AND-KIT.md](docs/LOOK-AND-KIT.md)). **From the stick to the disk:** a graphical Installer that draws your disks, never touches Windows, tells you its whole plan in plain sentences and can undo it, plus a hardware check that offers the right drivers with their source and licence ([docs/INSTALLER.md](docs/INSTALLER.md)). There is no installer yet; this is the plan.
 
 **Deeper still:** hold Esc at the start for a boot menu with *Start as last time it worked*; see and edit the whole start of the system in the Startup Editor, with the seconds each line costs; glue windows together with Stack & Tile; let one script drive every open program, as ARexx did; print to any network printer with no driver; mount a Raspberry Pi as a disk named `PI:` ([docs/ADVANCED.md](docs/ADVANCED.md)). Plan, not yet coded; AxRT is for 2.0.
@@ -157,17 +179,25 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Neo BASIC grows, and a QL look:** the best of Sinclair QL SuperBASIC with Toolkit II, the ZX Spectrum Next's NextBASIC and the MEGA65's BASIC 65 go into Neo BASIC: named procedures and loops, `WHEN ERRor`, Toolkit II files and tasks, sprites, `PLAY`, a split editor and a freeze key. The optional **ICE Look** theme brings the QL's paper and ink colours and square windows, and the **SymbOS Look** a compact Windows 95 style desk after SymbOS on the Amstrad CPC; try both in the [themes demo](docs/html/en/demo/neo-themes.html) ([docs/NEO-BASIC.md](docs/NEO-BASIC.md), [docs/THEMES.md](docs/THEMES.md)). From **OS-9** (Microware, 1979): modules checked before they load, shared modules, named shared data and task groups ([docs/ADVANCED.md](docs/ADVANCED.md), steps 270 to 273).
 
+**Neo BASIC in the Hollywood style, and visual coding:** ideas from Hollywood, the Amiga multimedia language (Airsoft Softwair, 2002): pictures and sounds as named objects, layers that redraw themselves, transitions in one word, events instead of busy loops, one file to ship and a program that can never crash the system. The same program can also be built as blocks, a flowchart or a stage, and a DreamCatcher mind map becomes a Neo BASIC program and back ([docs/NEO-BASIC.md](docs/NEO-BASIC.md), sections 9 to 11; steps 510 to 518).
+
 **Six more looks:** a MorphOS **Ambient** look, the classic Amiga **Workbench** (with an AROS variant), **AmigaOS 4** with Reaction gadgets, the black and gold **Gold Cabinet** after the Neo Geo, a light **GEOS** look for small computers, and an advanced **Spectrum** look with 15 colours, attribute cells, the 128 menu and a Spectrum Next mode. Each is one theme file, every one credited ([docs/THEMES.md](docs/THEMES.md), steps 304 to 309).
 
 **Nine more looks for Windows, Linux and Atari users:** **Grey Office** after Windows NT 4.0 and 2000, **Glass** with Vista and 7 elements, a lower-priority **Retro Window** for 3.1 to ME fans, **Clear Grey** after MATE, **Soft Dock** after Zorin OS and Ubuntu, **Frost** after Deepin, the Atari **GEM Look** and **MiNT Look**, and **Press Desk** for DTP after Calamus. Each is one theme file, every one credited ([docs/THEMES.md](docs/THEMES.md), steps 316 to 324).
 
 **Console looks and Arcade skins, with respect:** **Lilac Pad** after the Super Nintendo, **Turbo Black** after the Sega Master System and Mega Drive (8-bit and 16-bit modes) and **Night Cat** after the Atari Jaguar join **Gold Cabinet** (Neo Geo). The Arcade Hall gets its own skins, chosen apart from the system theme, also **Silver Remote** (CDTV) and **Blue Disc** (CD32), and the whole system learns to know console games. Only palette, layout and feel are taken, with Neo names and no logos, fonts or sounds; there is no PlayStation look ([docs/THEMES.md](docs/THEMES.md), [docs/GAMES.md](docs/GAMES.md), steps 376 to 381).
 
+**Retrofuture: Brass Works and Anarcho (optional looks):** a steampunk look in brass, copper and wood with pressure-gauge progress bars and a brass Time Traveller, and a red and black cyberpunk look with stencil titles and zine backdrops. Both put sharing between people up front: **Pass it on** (LocalSend, three-word codes after Magic Wormhole, Syncthing folders, metadata removed first), **the Library** in Reader (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikisource EN and SR; links and catalogues only), **Strongroom** (an encrypted folder), **Beehive** (exchange over Bluetooth and Wi-Fi Direct with no internet) and **Station** (a local community stream). Every theme can now give skins to the system programs and one visualisation of its own to Gramophone. No Tor, no dark web, no Anarchist Cookbook. Slogans: *Retrograde to the Future* · *Upgraded Nostalgia*, also shown while the system starts. Every theme gets the whole **theme kit** (skins, a visualisation, pointer, sounds, Dijana's costume…), and Neo DOS gains classic anarchist eggs (`BAKUNIN`, `MAKHNO`, `KROPOTKIN`…). See [docs/RETROFUTURE.md](docs/RETROFUTURE.md) and [docs/THEME-KIT.md](docs/THEME-KIT.md).
+
+**Osternostalgie, to the stars!** An optional look after the computers of Eastern Europe (Robotron, the U880 Z80 clone, KC 85), Sputnik and Carl Zeiss planetarium optics: crayon space posters, Neo DOS in KC mode, a *five-year plan* progress bar and **Comrade Robi**, who answers *"Yes, comrade!"*. A retro look, not a political message ([docs/OSTERNOSTALGIE.md](docs/OSTERNOSTALGIE.md), steps 412 to 418, low priority).
+
 **Graphics, older PCs and disks:** **Neo RTG**, one graphics layer over every card after Amiga RTG (CyberGraphX, Picasso96), reads what the card and monitor can do, keeps 800 x 600, 1024 x 768 and 1920 x 1080 as fallbacks, picks the highest refresh, and lets the Efficient, Pro and HDR profiles grey out what the card cannot do. *Scales to GPU abilities, gives always best brighter sharpest display.* **Neo for Retro PC** brings the system to early x86_64, Core 2 and older ARM boards. The **native Neo file system** has no swap, little fragmentation, a journal and a dynamic disk cache, keeps the system part protected and your part first; NBPOS reads and writes FAT32, exFAT, ext3/4, NTFS and Amiga OFS/FFS and SFS, and a new file system is one module ([docs/GRAPHICS.md](docs/GRAPHICS.md), [docs/FILESYSTEM.md](docs/FILESYSTEM.md), steps 333 to 344).
 
-**Your part of the computer, kept better:** the system is a signed read-only layer, so what is really yours is your documents and your settings. Every program now keeps its settings in its own `ENV:` folder with ten versions back, DeLorean backs them up first and an update never touches them (after AmigaOS `ENV:`/`ENVARC:` and NixOS generations). Also new in the plan: `>NIL:`, `PIPE:`, `TCP:` and `SPEAK` in Neo DOS, Renewal with one *Update* button after MorphOS Grunch, AutoTune for your processor, screen savers from the Hidden Treasure, a news widget with an offline queue, ICE Look rules in the dark and high-contrast themes, and the Potjera combat racer ([docs/ADVANCED.md](docs/ADVANCED.md), [docs/NEO-DOS.md](docs/NEO-DOS.md), steps 274 to 285).
+**Your part of the computer, kept better:** the system is a signed read-only layer, so what is really yours is your documents and your settings. Every program now keeps its settings in its own `ENV:` folder with ten versions back, Time Traveller backs them up first and an update never touches them (after AmigaOS `ENV:`/`ENVARC:` and NixOS generations). Also new in the plan: `>NIL:`, `PIPE:`, `TCP:` and `SPEAK` in Neo DOS, Renewal with one *Update* button after MorphOS Grunch, AutoTune for your processor, screen savers from the Hidden Treasure, a news widget with an offline queue, ICE Look rules in the dark and high-contrast themes, and the Potjera combat racer ([docs/ADVANCED.md](docs/ADVANCED.md), [docs/NEO-DOS.md](docs/NEO-DOS.md), steps 274 to 285).
 
-**DeLorean, easy keeping of your data, a trip through time:** backup and restore drawn as a time-travelling car. One file that any system can open holds your settings, documents and Desk, never the system; restoring shows the date and a preview of the past, asks twice and keeps a return ticket. Help grows too: one search for the whole OS, a first-start tutorial and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics; a pointer you always see, in three sizes; a quick language switch by the clock. Plan: steps 361 to 374 ([docs/BACKUP.md](docs/BACKUP.md), [docs/HELP.md](docs/HELP.md)).
+**Time Traveller, easy keeping of your data, a trip through time:** backup and restore drawn as our own retro-futuristic car that drives into the future while it backs up and turns into a Victorian time machine (after H. G. Wells, 1895) when it restores. The name was DeLorean in the plan; it is not used because it is a protected mark. One file that any system can open holds your settings, documents and Desk, never the system; restoring shows the date and a preview of the past, asks twice and keeps a return ticket. Help grows too: one search for the whole OS, a first-start tutorial and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics; a pointer you always see, in three sizes; a quick language switch by the clock. Plan: steps 361 to 374 ([docs/BACKUP.md](docs/BACKUP.md), [docs/HELP.md](docs/HELP.md)).
+
+**Roots, a Rasta and Reggae look (optional):** red, gold and green stripes on vinyl black, a turntable in Gramophone, Dijana in sunglasses, the *Dub waves* screen saver and the Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK` and `IRIE`. Never the default. Songs from Root Label / LTDFM Music Global may come later as a separate, non-GPL Root Sounds pack, only with the label's written permission ([docs/RASTA-THEME.md](docs/RASTA-THEME.md), steps 382 to 388).
 
 ## Plans and feature lists
 
@@ -177,13 +207,15 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album (gThumb); FilmCraft for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
-| [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange |
+| [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |
+| [docs/WIDGETS.md](docs/WIDGETS.md) | Widget mode for every program, the music widget, media keys and voice commands |
 | [docs/APP-NAMES.md](docs/APP-NAMES.md) | Simple app names and what each program is based on |
 | [docs/KIDS.md](docs/KIDS.md) | Neo Boing Platinum OS Lite for children |
 | [docs/RAD.md](docs/RAD.md) | RAD: in the base version |
-| [docs/AMIGA.md](docs/AMIGA.md), [docs/CLASSIC-MAC.md](docs/CLASSIC-MAC.md), [docs/MORPHOS.md](docs/MORPHOS.md), [docs/BEOS-HAIKU.md](docs/BEOS-HAIKU.md), [docs/RISC-OS.md](docs/RISC-OS.md), [docs/SYSTEM7-REFERENCE.md](docs/SYSTEM7-REFERENCE.md) | Ideas and software taken from other systems |
+| [docs/AMIGA.md](docs/AMIGA.md), [docs/CLASSIC-MAC.md](docs/CLASSIC-MAC.md), [docs/MORPHOS.md](docs/MORPHOS.md), [docs/ATARI.md](docs/ATARI.md), [docs/BEOS-HAIKU.md](docs/BEOS-HAIKU.md), [docs/RISC-OS.md](docs/RISC-OS.md), [docs/SYSTEM7-REFERENCE.md](docs/SYSTEM7-REFERENCE.md) | Ideas and software taken from other systems |
 | [docs/RESIDENTS.md](docs/RESIDENTS.md), [docs/MASCOT.md](docs/MASCOT.md) | Residents: Dijana, and the Snake as a second one |
 | [docs/DREAMCATCHER.md](docs/DREAMCATCHER.md), [docs/TOGETHER.md](docs/TOGETHER.md), [docs/EVERYDAY-APPS.md](docs/EVERYDAY-APPS.md), [docs/PLAN9.md](docs/PLAN9.md) | New on 28 November 2026: **DreamCatcher** ("Every idea has its place": mind map, notes, tasks), **Channel** (YouTube without adverts, FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), SchoolDesk, Weather, Collection, VideoCraft; **Smart Drop**; accessibility and Gen Z sections in [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.md); homage to **Plan 9** (Neo Plumber, `p9fs`, namespaces); **School Bell**, a homage to the ZX Spectrum |
+| [docs/MODERN-OS.md](docs/MODERN-OS.md) | New on 29 November 2026: **modern rivals** researched (FlowOS, HexOS, AnyVM, Friend OS and the "Anywhere OS", Redox, Theseus, Fuchsia, Qubes OS, NixOS) and what NBPOS takes: **Window to my Neo** (your desk in a browser), **Home Server** with Buddy Backup, **Guests** (other free systems in one click), **Guardian**, **Neo Recipe**, **Trust colours**, the **permission card**, live captions and head pointer; steps 355 to 360 |
 | [docs/WRITE-SEND-TALK.md](docs/WRITE-SEND-TALK.md) | New on 28 November 2026: **write, send, talk**. Quill in three modes (plain text, Markdown, HTML) with export to HTML, PDF and EPUB; **Letter**, mail after YAM (Amiga) and Iris (MorphOS); **Talk**, chat and files on the local network with no account, after WookieChat; SchoolDesk on the school network |
 | [docs/TASKS.md](docs/TASKS.md), [docs/MAP.md](docs/MAP.md) | New on 28 November 2026: a running program is a **task** (Caretaker, Neo DOS `TASKS`), **temperature** next to the clock on the Bar (after the BeOS Deskbar and the RISC OS iconbar), and **Map** with offline OpenStreetMap maps where every address in every program is a place |
 | [docs/LOOK-AND-KIT.md](docs/LOOK-AND-KIT.md), [docs/INSTALLER.md](docs/INSTALLER.md) | New on 28 November 2026: Neo Kit gadget classes, icons, notifications and one theme file after MUI, MagicWB and Enhancer; the graphical Installer with partitions, and driver offers after a hardware check |

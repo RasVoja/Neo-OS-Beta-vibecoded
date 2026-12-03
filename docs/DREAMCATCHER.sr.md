@@ -14,7 +14,7 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 - **Pratilac toka rada.** Tabla može imati korake („Istraživanje › Nacrt › Pregled › Slanje”). DreamCatcher pokazuje na kom ste koraku, šta je još otvoreno i nudi Blok (šablon) za sledeći korak. Bez napadnih rokova: Dijana pomene otvoren korak najviše jednom dnevno, i to samo ako ste je zamolili.
 - **Brzo hvatanje.** Kombinacija tastera odasvud (Neo + D) otvara mali prozor: otkucajte ili izgovorite ideju, ona pada na tablu „Prijemno” i čeka da je rasporedite.
 - **Zajedno na lokalnoj mreži.** Dva ili više NBPOS računara u istoj kući ili učionici mogu da otvore jednu tablu i menjaju je u isto vreme, svako sa svojim obojenim pokazivačem, bez naloga i bez servera na internetu (vidi [TOGETHER.sr.md](TOGETHER.sr.md)).
-- **Običan format fajla.** Tabla je folder sa jednim tekstualnim fajlom (čvorovi i veze) i njenim slikama, pa je DeLorean, Hronos i `p9fs` tretiraju kao svaki drugi folder; izvoz u OPML, Markdown, FreeMind `.mm`, PNG, SVG i PDF.
+- **Običan format fajla.** Tabla je folder sa jednim tekstualnim fajlom (čvorovi i veze) i njenim slikama, pa je Vremeplov, Hronos i `p9fs` tretiraju kao svaki drugi folder; izvoz u OPML, Markdown, FreeMind `.mm`, PNG, SVG i PDF.
 
 ## Radi sa
 
@@ -26,6 +26,10 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 | Traži | Pretražuje table, čvorove i dokumente na koje pokazuju |
 | Neo Škola | Gotove table za školske projekte i za učenje jezika |
 | Dečja soba | Jednostavan režim sa velikim čvorovima, slikama i nalepnicama, bez kolona zadataka ([KIDS.sr.md](KIDS.sr.md)) |
+
+## Od mape do programa (dodato 30. novembra 2026)
+
+**Napravi program od ove mape** pretvara tablu u kostur Neo BASIC programa: središnji čvor je program, čvorovi deca postaju procedure sa beleškama kao komentarima, čvorovi označeni sa *Kad*, *Pitaj*, *Prikaži*, *Ponavljaj* ili *Biraj* postaju događaji i komande, slike i zvuci na čvorovima postaju redovi `USE`, a tabla toka rada postaje mala mašina stanja. Radi i obrnuto: Neo BASIC pokazuje svaki program kao mapu, a redovi napisani rukom se nikad ne prepisuju. U Dečjoj sobi mapa od slika postaje blokovi. Pravila i zasluge (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.sr.md](NEO-BASIC.sr.md), odeljak 11 (M1 do M6); korak kodiranja 517.
 
 ## Zasnovano na
 

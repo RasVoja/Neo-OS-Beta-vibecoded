@@ -28,7 +28,7 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1 id="what-only-nbpos-does">What only NBPOS does</h1>
 <p><strong>English</strong> · <a href="../html-sr/UNIQUE-FEATURES.sr.html">Srpski</a>
-· Updated 28 November 2026</p>
+· Updated 29 November 2026</p>
 <p>A separate list of the things Neo Boing Platinum OS (NBPOS) does
 differently from every current system we know of: Windows, macOS, the
 Linux desktops (GNOME, KDE), ChromeOS, Haiku and today's Amiga-like
@@ -192,6 +192,22 @@ Maps (2021)</td>
 links to Google Maps (online, account)</td>
 <td>[lite]</td>
 </tr>
+<tr class="odd">
+<td>33</td>
+<td><strong>A mind map becomes a program, and a program a
+map</strong></td>
+<td>In DreamCatcher, <em>Make a program from this map</em> turns a board
+into a Neo BASIC skeleton (procedures, events, pictures, a state machine
+for a workflow); Neo BASIC shows any program back as a map, and the same
+program can be read as text, blocks or a flow (<a
+href="NEO-BASIC.html">NEO-BASIC.md</a>, sections 10 and 11). Inspired by:
+FreeMind (2000), DRAKON (USSR, 1986), Scratch (MIT, 2007), Hollywood
+Designer (Amiga, 2004), AmigaVision (Amiga, 1990)</td>
+<td>mind-map programs export outlines but not code; DRAKON editors and
+block editors make code from their own diagrams, not from your notes,
+and not back</td>
+<td>[lite], step 517</td>
+</tr>
 </tbody>
 </table>
 <h2 id="character-and-manner">Character and manner</h2>
@@ -218,8 +234,10 @@ a tip after an error and says good night, but never pops up in your way
 <tr class="even">
 <td>10</td>
 <td><strong>Three reset habits at once</strong></td>
-<td>Ctrl+Alt+Del (DOS and Windows), Ctrl+Neo+Esc (Amiga) and both Shift
-keys + Esc for a hard reset (RISC OS) all work</td>
+<td>Shift+Alt+Alt (the Amiga's Ctrl+Amiga+Amiga on any PC keyboard, the
+primary soft reset), Ctrl+Alt+Del (DOS and Windows), Ctrl+Win+Esc and
+both Shift keys + Esc for a hard reset (RISC OS) all work, on USB and
+PS/2</td>
 <td>each system has its own one</td>
 <td>[done]</td>
 </tr>
@@ -330,8 +348,8 @@ has only Login Items</td>
 <td>The system is a signed read-only layer, so what is yours is your
 documents and your settings. Every program keeps its settings in its own
 isolated <code>ENV:</code> folder; every <em>Save</em> is a version, ten
-are kept, Settings › <em>History</em> takes one back with a click;
-DeLorean backs up <code>ENVARC:</code> first, Syncthing can carry it to
+are kept, Settings › <em>History</em> takes one back with a click; Time
+Traveller backs up <code>ENVARC:</code> first, Syncthing can carry it to
 your other computers, and an update never touches it (<a
 href="ADVANCED.html">ADVANCED.md</a>, X17). Inspired by: AmigaOS
 <code>ENV:</code> and <code>ENVARC:</code> (AmigaOS 2.0, 1990), NixOS
@@ -365,7 +383,7 @@ default</td>
 <tr class="even">
 <td>24</td>
 <td><strong>A restore that shows the past first</strong></td>
-<td>DeLorean saves only what is yours (settings with versions,
+<td>Time Traveller saves only what is yours (settings with versions,
 documents, the Desk) into one tar and zstd file any system can open.
 Restoring shows the date and a preview: the Desk picture from the backup
 beside today's and a plain list of what will change; two confirmations,
@@ -394,6 +412,107 @@ switching guides exist as web pages, not inside the system</td>
 <td>[lite]</td>
 </tr>
 <tr class="even">
+<td>26</td>
+<td><strong>Trust colours no program can fake</strong></td>
+<td>A thin colour in every title bar, drawn by the system only, says
+where the program comes from (none for Neo, blue Treasury, amber Linux
+box or Flatpak, red unknown download, violet Guest or remote); password
+and Lock dialogs only the system can draw (<a
+href="MODERN-OS.html">MODERN-OS.md</a>)</td>
+<td>Qubes OS colours windows by security domain, but needs everything in
+virtual machines; ordinary desktops show nothing. Inspired by: Qubes OS
+(2012)</td>
+<td>[lite], step 359</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td><strong>A permission card in plain words before the first
+run</strong></td>
+<td>The program's capability manifest becomes four lines ("Sees:
+Pictures. Talks to: the internet. Never: your Mail"), each one can be
+switched off, and the program gets an empty answer, not a crash</td>
+<td>Android and iOS ask one permission at a time; Fuchsia routes
+capabilities but shows the user nothing. Inspired by: Fuchsia (Google,
+2016 onward), Android runtime permissions (2015)</td>
+<td>[lite], step 359</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td><strong>A home server with no account, and backup to a
+friend</strong></td>
+<td>Settings › Home Server: say what you want kept, NBPOS makes the
+mirrored disks, <code>NAS:</code>, Jellyfin and house backups; Buddy
+Backup sends an encrypted copy to a friend's NBPOS; works with the
+internet off</td>
+<td>HexOS (paid, local access through its online identity), Synology
+DSM. Inspired by: HexOS (Eshtek, 2024), CrashPlan (Code42, 2007)</td>
+<td>[lite], step 356</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td><strong>Other operating systems as one-click guests</strong></td>
+<td>A shelf of free systems (Haiku, AROS, FreeDOS, Plan 9, Redox,
+ReactOS, a BSD) started in a Neo window, their folder as
+<code>GUEST:</code> in Cabinet, <code>GUEST</code> commands in Neo
+DOS</td>
+<td>GNOME Boxes, UTM gallery, AnyVM on the command line. Inspired by:
+AnyVM (anyvm-org, 2020s)</td>
+<td>[lite], step 357</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td><strong>Every program shrinks into a widget, and one sound path
+serves every chip</strong></td>
+<td>Minimise a program and it becomes a small live widget on the desk,
+declared by the program itself, so the music player is a phone-style
+home-screen player, the renderer shows its progress, the mail shows
+unread; media keys and offline voice commands always reach the player
+that played last; Sonic Weapon gives any chip, from a Sound Blaster 16
+to a pro interface, its best mode by itself (<a
+href="WIDGETS.html">WIDGETS.md</a>, <a href="MUSIC.html">MUSIC.md</a> M8).
+Inspired by: BeOS Replicants (Be Inc., 1998), Android widgets (Google,
+2009), Winamp (Nullsoft, 1997), Amiga AHI (Martin Blom, 1996), PipeWire
+(2017)</td>
+<td>Android and iOS widgets (phones, separate widget code), BeOS and
+Haiku replicants (few programs), KDE Plasma media controls (MPRIS only);
+no desktop turns minimise into a widget</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td><strong>Facelifting on the fly</strong></td>
+<td>Change the whole look from the Bar while you work: the desk saves
+every open window, logs out and back in by itself in a few seconds and
+puts you back where you stopped, in the new look, for every coded theme;
+one click can also take the whole desk to a classic system or console
+era (QL, Amiga, Atari, Mac, Neo Geo) with <strong>every function
+kept</strong>, and themes can skin the system programs, the music player
+first, each with one visualisation of its own; Theme Central with a
+small theme, icon and pixel editor for the details (<a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, steps 148, 149, 438 to 441).
+Inspired by: Linux login session menus (GDM, LightDM, 2000s), GNOME and
+KDE session restore (2000s), Mac OS X Lion Resume (2011), Kaleidoscope
+(Mac OS, 1990s), Amiga IconEdit (1985), Winamp skins and AVS (1997,
+2000), MilkDrop (2001)</td>
+<td>Linux changes the desktop only after a manual log out, and open
+programs are lost; Windows and macOS change only colours and light or
+dark; no desk turns into another era and keeps every function</td>
+<td>[lite]</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td><strong><code>AVAIL</code> with today's CHIP and FAST</strong></td>
+<td><code>AVAIL</code> in Neo DOS shows graphics card memory (VRAM, the
+CHIP of today), system RAM (the FAST) and disk side by side, with an
+optional wink line; Meter shows the same bars and a lightning bolt that
+grows with the load (<a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, steps
+442 and 443). Inspired by: AmigaDOS <code>AVAIL</code> (Commodore,
+1985), MUI animated gauges (Amiga, 1990s, to be checked)</td>
+<td><code>free</code> and Task Manager show RAM; VRAM is hidden in
+vendor tools</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
 <td>18</td>
 <td><strong>Talk: chat and files with no account</strong></td>
 <td>Computers on the same network find each other by themselves (mDNS),
@@ -445,6 +564,23 @@ href="CLASSIC-MAC.html">CLASSIC-MAC.md</a>)</td>
 </tr>
 <tr class="odd">
 <td>1985</td>
+<td><strong>Power without the price</strong>, Atari ST (Jack Tramiel,
+Atari Corp.)</td>
+<td>A real desktop computer for people who could not pay for a Mac</td>
+<td>NBPOS Lite runs on a Raspberry Pi 5 or a second-hand PC, GPLv3, no
+paid tier (<a href="ATARI.html">ATARI.md</a>)</td>
+<td>[lite]</td>
+</tr>
+<tr class="even">
+<td>1985</td>
+<td><strong>MIDI built in</strong>, Atari ST</td>
+<td>Plug in a keyboard and make music, nothing to buy</td>
+<td>MIDI from the first minute: USB MIDI hot plug and a General MIDI
+fallback synth (<a href="ATARI.html">ATARI.md</a>, T11)</td>
+<td>[lite], step 350</td>
+</tr>
+<tr class="odd">
+<td>1985</td>
 <td><strong>RAM disk that survives a warm restart</strong>, Amiga
 <code>RAM:</code> and later <code>RAD:</code></td>
 <td>Scratch work kept across a restart</td>
@@ -480,6 +616,16 @@ and from Quill</td>
 <td>[lite]</td>
 </tr>
 <tr class="odd">
+<td>1987</td>
+<td><strong>Everything on the page is a frame</strong>, Calamus (DMC,
+Atari ST)</td>
+<td>Desktop publishing that never destroys anything: link, mask and move
+frames freely</td>
+<td>Page mode in Quill and the Print room (<a
+href="ATARI.html">ATARI.md</a>, T9 and T10)</td>
+<td>[lite], steps 348 and 349</td>
+</tr>
+<tr class="even">
 <td>1988</td>
 <td><strong>The program is a folder that knows how to start</strong>,
 RISC OS <code>!Run</code> and <code>!Boot</code></td>
@@ -489,7 +635,7 @@ leftovers</td>
 and start script</td>
 <td>[lite]</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>1989</td>
 <td><strong>Drag to save</strong>, RISC OS</td>
 <td>Save by dragging the file icon from the program straight into any
@@ -498,13 +644,23 @@ folder</td>
 href="RISC-OS.html">RISC-OS.md</a>)</td>
 <td>[lite]</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>1989</td>
 <td><strong>Services menu</strong>, NeXTSTEP</td>
 <td>Any program offers its actions (translate, send to phone, make a
 PDF) to every other program</td>
 <td>Right-click menu fed by system services, Open Translation first</td>
 <td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>1990</td>
+<td><strong>Programs as a flowchart</strong>, AmigaVision (Commodore);
+later Hollywood Designer (Amiga, 2004) for slides</td>
+<td>People who never wrote code make presentations, lessons and kiosks
+by joining icons</td>
+<td>The flow and stage views of Neo BASIC, over the same text (<a
+href="NEO-BASIC.html">NEO-BASIC.md</a>, V2, V3)</td>
+<td>[lite], steps 515–516</td>
 </tr>
 <tr class="even">
 <td>1990</td>
@@ -588,10 +744,32 @@ Cabinet (<a href="BEOS-HAIKU.html">BEOS-HAIKU.md</a>)</td>
 <td>[lite]</td>
 </tr>
 <tr class="odd">
+<td>2002</td>
+<td><strong>One multimedia script, every computer, never a
+crash</strong>, Hollywood (Airsoft Softwair, Amiga)</td>
+<td>Pictures, sound and video as named objects, transitions in one word,
+events instead of busy loops, one file to ship, built for many
+systems</td>
+<td>Neo BASIC sections 9 (H1 to H14) (<a
+href="NEO-BASIC.html">NEO-BASIC.md</a>)</td>
+<td>[lite], steps 510–514</td>
+</tr>
+<tr class="even">
 <td>2007</td>
 <td><strong>Quick look with the space bar</strong>, Mac OS X 10.5</td>
 <td>See any file without opening a program</td>
 <td>In Cabinet, through datatypes</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>2013 and 2020</td>
+<td><strong>One program, the best code for each processor</strong>:
+function multi-versioning (GCC 4.8, 2013) and the x86-64 levels v1 to v4
+(GCC, LLVM and glibc, 2020)</td>
+<td>A Zen 2 or Intel 10th gen PC uses AVX2 and FMA3, an old Athlon 64 X2
+still runs, with no separate download</td>
+<td>CPU profiles, <code>PROFILE</code> in Neo DOS (<a
+href="CPU-PROFILES.html">CPU-PROFILES.md</a>)</td>
 <td>[lite]</td>
 </tr>
 </tbody>
@@ -702,11 +880,31 @@ in the specification's phone link), KDE Connect</td>
 <td><a href="FEATURES.html">FEATURES.md</a></td>
 </tr>
 <tr class="odd">
+<td>Sharing with friends far away and with no internet at all</td>
+<td><strong>Pass it on</strong> (three-word codes, end-to-end encrypted,
+photo data removed first) and <strong>Beehive</strong> (Bluetooth and
+Wi-Fi Direct, no network needed)</td>
+<td><a href="RETROFUTURE.html">RETROFUTURE.md</a></td>
+</tr>
+<tr class="even">
+<td>Free books and open libraries in English and Serbian</td>
+<td><strong>The Library</strong> in Reader (The Anarchist Library,
+Project Gutenberg, Standard Ebooks, Wikisource; links only, the list is
+yours)</td>
+<td><a href="RETROFUTURE.html">RETROFUTURE.md</a></td>
+</tr>
+<tr class="odd">
+<td>A player that wears the look of your theme</td>
+<td>Every theme can skin <strong>Gramophone</strong> and bring one
+visualisation of its own (Steam Organ, Pirate Signal…)</td>
+<td><a href="RETROFUTURE.html">RETROFUTURE.md</a></td>
+</tr>
+<tr class="even">
 <td>Music that looks good</td>
 <td><strong>Gramophone</strong> with visualisations and skins</td>
 <td><a href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>No waiting</td>
 <td>Target: <strong>under 5 seconds</strong> from the boot loader to the
 desk on an NVMe SSD (today's estimate for the reference PC is 5–8 s, <a

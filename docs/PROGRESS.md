@@ -1,6 +1,6 @@
 # Progress log
 
-Neo OS Lite is coded in small steps. Each step must build and pass its boot
+Neo Boing Platinum OS Lite is coded in small steps. Each step must build and pass its boot
 test before the next one starts. This file says where the work stopped, so the
 next session can pick it up without asking.
 
@@ -388,7 +388,7 @@ x86_64)" -append neo.shell`.
 - A directory handle now names its volume: the boot image (`BOOT:`) or the
   disk (`DH0:`). `open`, `read`, `list` and `spawn` work the same on both;
   a file read from the disk is held in memory while a handle refers to it.
-- The disk now has its own contents (README "Neo OS Lite disk DH0:" and the
+- The disk now has its own contents (README "Neo Boing Platinum OS Lite disk DH0:", old name at the time and the
   programs), built by `make-bootfs.sh ARCH disk`.
 - Neo DOS 0.2 gets the disk as handle 2 when there is one. New commands:
   `CD vol:` (or just `vol:`), `INFO` (volumes and sizes), and `DIR vol:`.
@@ -901,7 +901,7 @@ are covered; next is trying the image on real machines.
   8c that needs nothing more than the desk.
 - Her head is the logo at the left end of the Bar; the first window shows
   her beside the name "Neo Boing Platinum OS Lite". The name also replaces
-  "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
+  the old name "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
   the boot image and the disk.
 - The display self-test checks her colours in her place, that her frame
   changes, and the greeting bubble, on both architectures.
@@ -1632,6 +1632,8 @@ where the boot stopped, so:
 
 ## Next steps (planned, in order)
 
+The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.md](ROADMAP-1.0.md) (30 November 2026): after steps 139 to 147 come 148 (look chooser at start, kept in `ENVARC:look`) and 149 (ICE Look early edition with its RESET item), then 438 (Facelifting on the fly) and 442 (`AVAIL` with VRAM, RAM and DISK).
+
 1. Secure Boot: a signed shim and GRUB, Fortress signed with a key the
    tester enrols (MOK), so the stick boots with Secure Boot on.
 2. First boots on real PCs from the USB stick (guide:
@@ -1841,15 +1843,15 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
-28. DeLorean, help, the pointer and two languages (planned 29 November
-   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
-   the Help program grows): 361 the `.delorean` file (tar and zstd,
+28. Time Traveller (named DeLorean until 29 November 2026), help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into Time Traveller,
+   the Help program grows): 361 the `.timetrip` file (tar and zstd,
    manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
    password); 362 making a backup (only what changed, verify, USB,
-   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `TIMETRAVEL` in Neo DOS); 363
    restore with the date, a preview of the past, two confirmations, a
    return ticket, single files, settings upgraded by their `ENV:`
-   versions, the Installer question; 364 DeLorean Rescue (partition
+   versions, the Installer question; 364 Time Traveller Rescue (partition
    image and GPT, only for emergencies); 365 the drawn car, its
    animation, slogans, help, demo and video; 366 help and search for the
    whole OS; 367 the interactive first-start tutorial; 368 *If you are
@@ -1888,23 +1890,188 @@ where the boot stopped, so:
    CD32 (Commodore, 1993), EmulationStation (2012), datatypes (AmigaOS
    3.0, 1992). About 6 person-months. See [THEMES.md](THEMES.md) and
    [GAMES.md](GAMES.md).
-30. Strategy shelf, games that need your own files and the LTDFM
-   soundtrack pack (planned 30 November 2026), steps 382 to 387, no new
-   programs (Arcade grows): 382 free strategy games through Flatpak
+30. Ideas from modern rivals (planned 29 November 2026), steps 355 to
+   360, new modes, no new programs: 355 Window to my Neo (your desk in
+   a browser, pairing code, home network first) and the Neo in a tab
+   live demo desk; 356 Home Server mode and Buddy Backup; 357 Guests,
+   free systems in a Neo window with `GUEST:` over 9P; 358 Guardian
+   (crashed drivers restarted), swap without restart in Renewal, Neo
+   Recipe; 359 Trust colours in every title bar and the permission
+   card; 360 live captions, Switch Access, head pointer, help, demo
+   and video plan. Inspired by: FlowOS (2020s), Friend OS (2014/2017),
+   HexOS (Eshtek, 2024), AnyVM (2020s), MINIX 3 (2005), Redox OS
+   (2015), Theseus OS (2020), NixOS (2003/2006), Qubes OS (2012),
+   Fuchsia (2016 onward), Android Live Caption (2019), Project Gameface
+   (2023). About 11.5 person-months. See [MODERN-OS.md](MODERN-OS.md).
+31. Widget mode, the music widget, media keys and Sonic Weapon (planned
+   29 November 2026), steps 325 to 332, no new programs: 325 widget mode
+   in the desk and Neo Kit (minimise to a widget, small and large face,
+   manifest and tool types); 326 widget faces for the first programs and
+   generic faces for Linux box programs (MPRIS, tray); 327 Gramophone's
+   music widget; 328 its looks per theme, skins *Pocket*, *Deck*,
+   *Classic*, the one-line player by the clock; 329 multimedia keys (HID
+   Consumer Page, Bluetooth AVRCP, routing to the last player, Neo DOS
+   `PLAY`, `NEXT`, `VOLUME`); 330 software media keys widget, Neo key
+   shortcuts, offline voice commands; 331 Sonic Weapon core (HDA, AC'97,
+   USB Audio, HDMI → ALSA → PipeWire, Neo audio API, best mode found by
+   itself, Everyday and Studio profiles); 332 pro cards, Sound Blaster
+   16 and old chips, Bluetooth audio, Settings › Sound, `AUDIO:`.
+   Inspired by: BeOS Replicants (1998), Android widgets (2009), Amiga
+   Workbench tool types (1985), Winamp (1997), AmigaAMP (1997), Marshall
+   London phone (2016), Apple Pro Keyboard (2000), Amiga AHI (1996), ALSA
+   (1998), PipeWire (2017). About 16 person-months. See
+   [WIDGETS.md](WIDGETS.md) and [MUSIC.md](MUSIC.md), M8.
+   **ISO milestone (30 November 2026):** steps 325 to 332 are the next
+   test ISO, right after the QL fix ISO.
+32. Retrofuture: Brass Works and Anarcho, sharing and the Library
+   (planned 30 November 2026), steps 382 to 389, no new programs: 382
+   Brass Works (steampunk: brass plates, valve gadgets, pressure-gauge
+   progress bar, gear pointer, brass DeLorean, steam effects); 383
+   Anarcho (red and black cyberpunk: stencil titles, glitch with
+   *Reduced flashing*, zine backdrops); 384 skins for system programs
+   and one visualisation per theme in Gramophone; 385 Pass it on
+   (LocalSend, three-word codes after Magic Wormhole, Syncthing,
+   metadata removal); 386 the Library in Reader (OPDS catalogues of
+   open libraries EN and SR, links only); 387 Strongroom and the
+   privacy panel; 388 Beehive (Bluetooth, Wi-Fi Direct) and Station
+   (local stream); 389 Zine mode in Quill, slogans *Retrograde to the
+   Future* and *Upgraded Nostalgia*, eggs, picker, help, demo and video
+   at a milestone. Limits: no Anarchist Cookbook, no Tor or dark web
+   feature, both looks optional. Inspired by: steampunk (K. W. Jeter,
+   1987), cyberpunk (*Neuromancer*, 1984), LocalSend (2022), Magic
+   Wormhole (2016), Syncthing (2013), Briar (2018), PirateBox (2011),
+   OPDS (2010), Winamp skins (1997). About 12 person-months. See
+   [RETROFUTURE.md](RETROFUTURE.md).
+34. The theme kit for every theme (planned 2 December 2026), steps 425
+   to 427, no new programs: 425 the kit parts T1 to T12 in the theme
+   file (skins, one visualisation, progress, pointers, sounds, effects,
+   backdrops, screen saver, Dijana's costume, boot line, Neo DOS
+   colours), fallbacks to Neo Silver, mix and match in the picker; 426
+   skins and a visualisation for all 27 themes; 427 the slogan line on
+   the splash and in `BOOTLOG`, at no boot cost (with the boot speed
+   work). Also classic anarchist eggs in Neo DOS (`BAKUNIN`, `MAKHNO`,
+   `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`), made
+   with step 389. Inspired by: Winamp skins (1997), Mac OS 8 Appearance
+   themes (1997), Workbench Prefs (1985), MilkDrop (2001), Jaguar VLM
+   (1994). About 5.5 person-months. See [THEME-KIT.md](THEME-KIT.md).
+
+33. Osternostalgie, the East European space-age look (planned 30 November
+   2026, low priority), steps 412 to 418, no new programs: 412 the look
+   (poster red, cream, cosmic navy, plastic-case windows, lamp gadgets,
+   crayon space-poster backdrops); 413 Neo DOS KC mode; 414 the
+   five-year plan progress bar and Sputnik; 415 Planetarium and Laser
+   show screensavers and the lens; 416 the cassette-deck Gramophone
+   skin; 417 Comrade Robi (*"Yes, comrade!"*), Dijana the cosmonaut,
+   *Peak 1989* and the eggs; 418 picker, tone check, help, demo tab and
+   video at a milestone. Retro look, not a political message; Yugoslavia
+   (Galaksija, Yugo, self-management) is a separate later theme,
+   Yugonostalgia, not part of this one. Inspired
+   by: VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (GDR, about
+   1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
+   Carl Zeiss Jena planetarium projectors (from 1923). About 3
+   person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+34. The progress bar follows the theme (planned 2 December 2026), steps
+   436 and 437, no new programs: 436 the themed Neo Kit ProgressBar
+   (theme keys, a style per look, unknown time, reduced motion, screen
+   reader, your own bar in `ENV:`); 437 progress on the Bar button and
+   in Neo DOS, the *Hello* window's bar colour from the theme. Today the
+   only bar is the fixed amber one in *Hello*. Inspired by: MUI (Amiga,
+   1993), Mac OS 8 Platinum (1997), Windows NT 4.0/2000 (1996/2000),
+   Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
+   person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7.
+
+34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+   388, optional and never the default; **reserved for the end of the
+   distro roadmap** (owner, 3 December 2026: coded last, all decisions
+   accepted, remind the owner then; the Root Sounds pack stays out of
+   the ISO): 382 Roots look (red, gold, green
+   stripes, vinyl black, sand, palm wood, record-crate icons, three
+   backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
+   Roots variant and the empty slot for DJ Nick's Running Snake; 385 Neo DOS eggs `ONELOVE`,
+   `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
+   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
+   the base ISO, only with LTDFM Music Global's written permission,
+   credits in About and Sound, off switch, `LEGALIZE` egg inside the
+   pack only, as decided); 388 demo tab and video at a milestone. Inspired
+   by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
+   system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
+   Dark* (Mac, 1989). About 7 person-months. See
+   [RASTA-THEME.md](RASTA-THEME.md).
+35. Guru Meditation and the Grim Reaper on the desk (planned 2 December
+   2026, HIGH priority, first part done in Neo DOS and the kernel),
+   steps 490 to 494, no new programs: 490 the Grim Reaper window: when a
+   program on the desk is stopped, its window turns into a calm
+   requester in the theme's colours (never red, never blinking, never
+   takes the keyboard) with the program, the reason and the Guru
+   number, and Continue, Restart, Details and Copy report; 491 Details:
+   registers and a stack trace (frame pointers, names from the ELF when
+   it has them) and *Save report* as a text file for bug reports; 492
+   services and drivers: Guardian (step 358) restarts a crashed service
+   and the Bar shows one quiet note instead of a window; 493 the kernel
+   Guru screen in the desk's font, with the Serbian line, the number
+   kept on RAD: and shown once at the next start ("Last time the
+   system stopped: Guru Meditation #8000000E..."), as the Amiga showed
+   the Guru after a reset; 494 Settings (Calm, the default; Classic, the
+   red frame for fans, off with reduced motion; Quiet, one line), help,
+   a demo page and a video at a milestone. Inspired by: Guru Meditation
+   (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+   4.0, Hyperion Entertainment, 2006). About 4 person-months. See
+   [AMIGA.md](AMIGA.md) A11.
+
+36. Neo BASIC in the Hollywood style, visual coding and mind map to
+   program (planned 30 November 2026), steps 510 to 518, modes of Neo
+   BASIC and DreamCatcher, no new programs: 510 objects with numbers or
+   names, layers that redraw themselves, transitions, buttons, double
+   buffer, SVG, video in layers; 511 events (`ON CLICK`, `EVERY`,
+   `WAIT EVENTS`); 512 tables, functions as values, modules; 513 one
+   file and many computers (`MAKE APP`, Neo BASIC Player, sandbox);
+   514 forms from a file with Neo Kit, format packs; 515 blocks and flow
+   views with live values; 516 stage view, event sheet, paths; 517
+   DreamCatcher map to program and back; 518 demo, video at the next
+   milestone and the shooter acceptance test. Inspired by: Hollywood
+   (Airsoft Softwair, Amiga, 2002), Hollywood Designer (Amiga, 2004),
+   RapaGUI, Lua (1993), AMOS and AMAL (Amiga, 1990), AmigaVision
+   (Amiga, 1990), CanDo (Amiga, 1989), Klik & Play (1994), Scratch
+   (2007), Blockly (2012), DRAKON (1986), FreeMind (2000), Statecharts
+   (1987). About 16 person-months. See [NEO-BASIC.md](NEO-BASIC.md),
+   sections 9 to 11, and [DREAMCATCHER.md](DREAMCATCHER.md).
+37. Strategy shelf, games that need your own files and the LTDFM
+   soundtrack pack (planned 30 November 2026), steps 560 to 565, no new
+   programs (Arcade grows): 560 free strategy games through Flatpak
    (Freeciv, OpenTTD with OpenGFX/OpenSFX/OpenMSX, UFO: Alien Invasion,
    FreeOrion, Widelands, Warzone 2100, Hedgewars) with licence check;
-   383 OpenXcom as "Defenders" (GPL-3.0 engine only, OXCE later, built
-   and kept fresh through Renewal); 384 the *Bring your game files* page
+   561 OpenXcom as "Defenders" (GPL-3.0 engine only, OXCE later, built
+   and kept fresh through Renewal); 562 the *Bring your game files* page
    (find in Steam/GOG folders, folder or CD/ISO, name and checksum list,
    copy into `DOCS:Games/`, re-check after updates; also for OpenApoc,
-   Pyskool, ROMs and BIOS files); 385 OpenRA with its own freeware
-   content assistant; 386 the strategy shelf in the Arcade Hall with
-   help pages and DeLorean saves; 387 LTDFM soundtrack pack as a
+   Pyskool, ROMs and BIOS files); 563 OpenRA with its own freeware
+   content assistant; 564 the strategy shelf in the Arcade Hall with
+   help pages and DeLorean saves; 565 LTDFM soundtrack pack as a
    separate optional package, only after a written agreement with the
    publisher. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
    on), OpenRA (2010 on), OpenTTD free base sets (year to be checked),
    licensed soundtracks in Wipeout (Psygnosis, 1995). About 5
    person-months. See [GAMES.md](GAMES.md).
+38. Version 1.1: games made at home in Neo (planned 3 December 2026),
+   steps 566 to 571. In 1.0 the Open Games Pack runs unchanged in the
+   Linux box through Flatpak; in 1.1 the games are adapted to run
+   natively on Neo, without the Linux box: 566 a Neo back end for SDL2
+   and SDL3 on Neo Kit (window, keys, mouse, gamepad, sound), so most
+   games build with no change to their code; 567 OpenGL and Vulkan for
+   native games through Neo RTG (OpenGL through Zink), software drawing
+   as the fallback; 568 the first native 2D ports: Freeciv, OpenTTD,
+   Battle for Wesnoth, Widelands, Hedgewars, Frozen Bubble; 569 native
+   3D ports: UFO: Alien Invasion, Warzone 2100, SuperTuxKart, 0 A.D.,
+   FreeOrion; 570 OpenXcom and OpenRA native with the *Bring your game
+   files* page, ARM builds tuned for the Raspberry Pi 5 (untested until
+   an ARM tester reports); 571 Neo touches in every game: Neo Kit file
+   dialogs, the freeze key, saves in `DOCS:Games/` for DeLorean, Serbian
+   translations checked and sent upstream, a help page "How to play",
+   the Arcade Hall tile. Small Neo patches go upstream where the
+   projects accept them. Inspired by: the SDL ports to AmigaOS 4 and
+   MorphOS (2000s), Haiku's native game ports through HaikuPorts (2010s),
+   Steam's native Linux ports (Valve, 2013). About 24 person-months.
+   See [GAMES.md](GAMES.md) and [ROADMAP-1.0.md](ROADMAP-1.0.md).
 
 ## Reset keys and console print lock
 
@@ -2201,3 +2368,358 @@ already `VER`, so the new steps are 138 to 147.)
   menu (Macintosh, 1984).
 - Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
   stops with 0 on the reset), and sends Ctrl+Neo+Neo to a USB keyboard.
+
+## Fixes from the third Threadripper report
+
+The owner tested build 86ec405 on 30 November 2026 (photos in the
+project). Fixed:
+
+- Neo menu › Restart switched the PC off. A restart now tries the
+  chipset's warm reset first (port 0xCF9: 0x02, then 0x06), then the ACPI
+  reset register if it is another port or value, then the keyboard
+  controller, then a triple fault; it never writes 0x0E (the full reset
+  that cuts the power, after which some boards stay off) unless it is the
+  hard reset (Shift+Shift+Esc). Each try is written on the screen first,
+  so a photo shows how far it got.
+- `AVAIL` printed the same table as `MEM`: it now gives one line, what is
+  free (as AmigaDOS's AVAIL is short); `MEM` keeps the table.
+- `VER ALL` showed `runne`: a `$VER:` string cut by the end of a piece of
+  the file is now read whole from the next piece.
+- Names: the threads are *processes* (`PROCS`, also `TASKS`, `STATUS`,
+  `PS`, first line "N processes: ..."), the Meter tile says *Procesi ·
+  Processes*; *tasks* (Zadaci) stay for the owner's own workflow.
+- Neo DOS 0.7.
+- A numbered test list for the next build is in
+  [REAL-PC-TEST.md](REAL-PC-TEST.md) (4f) and its Serbian copy.
+
+## The close animation
+
+The owner asked (30 November 2026) for a small animation when a window
+closes. A closed window's outline now shrinks to its middle in six
+frames (about a tenth of a second), two outlines a step apart, in the
+accent colour, whether it is closed with its X, by its program or with
+Neo+W. A close box for widgets comes with the widgets themselves.
+Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).
+
+## Fixes from the fourth report (30 November 2026)
+
+- `AVAIL` lists every volume after the RAM line: `DH0:` with its free
+  space in MiB and GB, `BOOT:` as read only (as AmigaDOS's INFO lists the
+  disks).
+- The Meter tile shows RAM in GB from 4 GB up ("0.1 / 63.8 GB").
+- The kernel is version 0.1 now ("Kernel: Fortress 0.1.0"), as the
+  release (0.1-dev).
+- About turns the Welcome window into an About page: the system's name,
+  the release, the test build (date, commit, processor) and the kernel,
+  as the kernel tells them (the same lines as `VER`; the display service
+  may ask for the version only). It is the first, early piece of a
+  future **Sysinfo and Benchmark** tool (processor, memory, disks, the
+  graphics card, a short speed test), planned next. Help turns the same
+  window into a help page (the main Neo DOS commands, the keys,
+  Restart, where the guide is) and Dijana gives the next of five tips at
+  every Help.
+- The ISO carries the user guide as HTML (`guide/index.html`, English and
+  Serbian), to open from the stick on any computer; video and built-in
+  HTML guides come later.
+
+## Fixes from the fifth report (30 November 2026)
+
+The owner's test of ISO 136a3f5 on the Threadripper: VER ALL, AVAIL per
+volume, BOOTLOG usb and the GUI Restart work. Fixed after it:
+
+- About and `VER`: the processor (CPUID brand), cores and threads (CPUID
+  leaf 0xB or 0x8000001E for threads per core) and the RAM in GB, a first
+  step towards a Sysinfo and Benchmark tool.
+- `MEM` leads with GB and the percentage; the table follows as details.
+  `AVAIL <volume>` shows only that volume; under 1 GB in MiB only.
+- The Meter's "Procesi · Proc." label leaves room for the number.
+- Neo menu › Neo DOS (first item) brings Neo DOS back; its X puts it on the
+  Bar, since Neo DOS cannot start again yet.
+- Help: each line is a command; a click runs it in Neo DOS (the display
+  service may type into the console, call 18 with a2 = 1 for key focus),
+  and Dijana wakes and sniffs for 3 s.
+- The Calculator sits under the Meter on desks 682 pixels high and more.
+- USB keypad keys (HID 0x54 to 0x63); Ctrl+Alt+keypad Del resets.
+- Kept for the next build: a faster Restart, window resize (step 139).
+  Idea for later: a "Zen index" after the benchmark (78 lines of BOOTLOG,
+  the owner's joke on 42).
+- Test list: [REAL-PC-TEST.md](REAL-PC-TEST.md) (4g) and its Serbian copy.
+
+## Serbian Cyrillic keyboard and the mouse wheel (30 November 2026)
+
+The owner's priorities after the fifth report ("equality of the scripts").
+
+- Serbian Cyrillic layout in neo-keys (љ њ е р т з у и о п ш ђ, а с д ф г
+  х ј к л ч ћ ж, ѕ џ ц в б н м); Left Alt + Shift and the Bar's box go US ›
+  SR (Latin) › СР (Cyrillic) › US. The font gains all Serbian Cyrillic
+  letters. Layout op 4 sets Cyrillic. Full Cyrillic support (menus, a
+  Cyrillic UI language) comes later.
+- The mouse wheel: the kernel passes wheel steps (USB report protocol,
+  virtio REL_WHEEL) to the display service (`POINTER_WHEEL`, 13), which
+  hands them to the window under the pointer (`EVENT_WHEEL`, 20). Neo DOS's
+  terminal keeps 300 lines and scrolls back three lines a step, with a bar
+  on the right; new text or a key brings the live screen back.
+- Inspired by: the Serbian Cyrillic layout (Yugoslav standard JUS, 1980s),
+  the scroll wheel (Microsoft IntelliMouse, 1996).
+- Window resize (step 139) stays on its branch: growing and the double
+  click work, the drag back to its own size does not pass the test yet.
+
+
+## BENCH and RAM:/RAD: level 1 (30 November 2026)
+
+- `BENCH` in Neo DOS: ten mixed memory tests (copies of 4 KiB, 64 KiB, 1 MiB and 16 MiB; copies that are not aligned; small copies of random size 1-256 bytes; fill; read; an overlapping copy backwards), each a quarter of a second, in MB/s, and one "Neo memory score" (average MB/s / 10). Inspired by: SysInfo (Amiga, 1990s), AIDA64 cache and memory benchmark (PC, 2010), mbw (Linux, 2006).
+- `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
+- AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
+- Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.
+
+## Step 139: resize by the edges, double click to maximize
+
+The owner asked (29 November 2026) that windows change size by their
+edges and corners, and that a double click on the title bar maximize.
+
+- A press on a program window's right edge, bottom edge or lower right
+  corner (6 pixels) and a drag change its size, down to 120 x 40 inside
+  and up to the desk above the Bar. While it changes, the window is drawn
+  directly; when the button goes up it gets a new picture (step 127) of
+  its new size.
+- A double click on the title bar (two presses within half a second)
+  makes the window fill the desk above the Bar; a second double click
+  puts it back where it was, as large as it was.
+- The program keeps drawing at its own size for now: its pixels show from
+  the top left, cut when the window is smaller and with white around them
+  when it is larger. It is told the new inside (`EVENT_RESIZE`, tag 19,
+  width << 16 | height), so a program that can draw at any size can do it
+  (Neo Kit's windows will).
+- The Welcome window keeps its size.
+- Inspired by: the size gadget (Amiga, 1985), the zoom box (Macintosh,
+  1987), the double click on the title bar (Windows 95, 1995).
+- Test: the kernel's window test (`click_test`) drags hello-window's
+  corner larger, maximizes and restores it with double clicks and drags
+  it back to its own size.
+- Finished 2 December 2026: the size counts the pointer's last place when the
+  button goes up (a quick move and release can come in one report), the
+  display's control port holds 256 reports so no press or release is lost.
+
+## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
+
+The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either
+Shift, both Alt keys, any order), said clearly in the docs and in the OS;
+the hard reset stays left Shift + right Shift + Esc; no tester task needs a
+numeric keypad (the owner's keyboard has none).
+
+- `fortress/src/reset.rs`: Shift + left Alt + right Alt is a soft reset,
+  completed by whichever of the three keys goes down last. The older
+  combinations (Ctrl+Alt+Del, Ctrl+Win+Esc, Ctrl+Win+Win) stay.
+- Bug fixed on the way: the reset keys did nothing on a PS/2 keyboard
+  (only USB and virtio called `reset::key`). The PS/2 keyboard service now
+  passes every key to the kernel (call 18, a2 = 2, `neo_rt::key_event`);
+  keyboard 0.4.
+- Said in the OS: the Help page ("Restart: Shift+Alt+Alt (Amiga) ·
+  Ctrl+Alt+Del"), Dijana's tip, Neo DOS `HELP` (with the note that the
+  top-row digits do what a keypad does) and a boot log line "Restart keys".
+- Boot test: Shift+Alt+Alt restarts on USB and on PS/2.
+- Docs: FEATURES 1b, UNIQUE-FEATURES 10, HELP (coming from the Amiga),
+  REAL-PC-TEST 4f/4g without the keypad and the new 4j, SR and EN.
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Ctrl+Alt+Del (IBM PC, 1981),
+  Shift+Shift+Esc hard reset (RISC OS style).
+
+## Guru Meditation and the Grim Reaper (2 December 2026)
+
+- A program the system stops gets a **Guru Meditation** number: the first half is what went wrong (the CPU exception on x86_64, the exception class on AArch64), the second the low half of the address. The kernel log says `Grim Reaper: Guru Meditation #0000000E.0000004D; the system carries on.` and keeps the last report (kernel call 28, `HW_LAST_STOP` = 5).
+- Neo DOS shows the **Grim Reaper box** after `... was stopped by the system`: the program, the reason, where, the number, and what to do. `GURU` shows it again with the count since start, `GURU AGAIN` runs the program again, `GURU OFF` and `GURU ON` switch between one line and the box. Calm on purpose: no red, no blinking, nothing to click away.
+- A kernel stop ends with a framed *Software Failure* box and a number with bit 31 set (a dead end, as on the Amiga): the CPU exception and address, or the source line for a panic in the kernel's own code; the real reason stays first and *Don't panic* last.
+- Tests: the boot tests check the number on both machines, the box, `GURU`, `GURU OFF` and `GURU AGAIN`.
+- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 35). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
+
+## Step 149 (early): the ICE Look, changed on the fly
+
+The owner asked (29 and 30 November 2026) for the ICE Look as the next
+test build, and for looks to change while working ("Facelifting on the
+fly").
+
+- The display service's colours are a small palette record now, read at
+  every drawing (`pal()`): *Neo Silver* (as before) and the *ICE Look*
+  with the QL's MODE 4 colours: black paper on the desk, white paper in
+  windows, black ink, green strip (title bars, the Bar, lit keys), red
+  border, 2 pixels wide, square windows.
+- `SETENV look ice` switches the whole desk at once, windows and
+  programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
+  back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
+  loaded at every start). **Neo+L** switches between the two at once,
+  and so does the Neo menu item *Izgled: ICE · Look* (it names the look
+  it switches to; added 3 December 2026 at the owner's wish).
+- Not yet: the look chooser at start (step 148), the QL gadgets Move,
+  Resize, Sleep and Esc, ICE 8, the Neo QL font.
+- Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
+  Environment (Sinclair QL, 1986), SuperBASIC `PAPER`, `INK`, `STRIP`,
+  `BORDER` (1984).
+- Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
+  `nbpos-ice-look-preview.png` in the project files.
+
+## Steps 382 and 385 (first part): the Roots look and its eggs (2 December 2026)
+
+The owner gave the Rasta/Reggae look priority for the next test build (spec: RASTA-THEME.md, PR #126).
+
+- A third look on the same palette record as the ICE Look: sand windows, palm-wood lines, a vinyl-black to wood desk, a gold Bar; red, gold and green only as three thin stripes under each title bar and on top of the Bar, never as a flag. `SETENV look roots` (or `rasta`, `reggae`); **Win+L** goes Neo Silver → ICE → Roots → Neo Silver. Never the default.
+- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
+- Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
+- Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
+## Steps 382 to 384: Roots backdrops, the Gramophone and Dijana Roots (3 December 2026)
+
+The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the owner's go: "Preuzeo ISO, nastavi aktivne threadove".
+
+| Step | What | How to try |
+| --- | --- | --- |
+| 382 | Three backdrops drawn in code for any desk size: *Roots* (a palm against a setting sun, its roots going down as sound waves, three of them red, gold and green), *Vinyl* (a large record and a 7-inch single), *Sound system* (a wall of speaker boxes at dusk, silhouettes); the wallpaper is now one picture made when the look or backdrop changes and then only copied. Roots icons in the Neo menu: a crate of records (Neo DOS), a mixing desk knob (Look), a palm (Backdrop), a 7-inch single (Gramophone) | `SETENV look roots`, then Neo menu › *Pozadina · Backdrop* |
+| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: Lite has no audio driver | click the record; click 33 or 45 |
+| 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The `running-snake-djnick` guest slot beside the turntable stays empty until DJ Nick's file and written OK (the Snake then comes as its own package, not in this repository) | Win+L to Roots; play the record |
+
+- The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
+- Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), Root Sounds (387), demo and video (388).
+- Inspired by: Jamaican sound system culture (1950s on), record shop crates and 7-inch singles, the turntable in Winamp skins (Windows, 1997 on), the setting-sun posters of the 1970s and 1980s.
+
+## Fixes from the Roots test (3 December 2026)
+
+The owner's test of ISO `S-151-R384_de6da39`: backdrops, Gramophone, speeds, Dijana Roots and look cycling all work. Changes asked for:
+
+- **The Gramophone stays in every look**: it comes the first time the Roots look does and from then on only Neo menu › *Gramofon* shows or hides it (before, it left with Roots unless picked in the menu).
+- **The Gramophone sits under the Calculator** on a desk with room (1920 x 1080: the right column, under Clock, Meter and Calculator); top left on 800 x 600. The guest's place moves to its left.
+- **Tiles move by mouse**: Clock, Meter, Calculator and Gramophone are held by their title strip (where no window covers it) and kept on the desk, above the Bar. Not kept after a restart yet.
+- Rules saved for all looks: Dijana wears each look's style; every look gets several backdrops; facelift on the fly goes early into the promo video.
+- Other items of the same test (double click to maximize, X closing a program, `TEMPHOURS`, a `RESTART` command, `T:`) belong to the window and recorder work and are not in this change.
+
+## Agreed queue after the ICE Look (2 December 2026)
+
+The owner's order; no new features until these are done.
+
+| Order | What | Steps | State |
+| --- | --- | --- | --- |
+| 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
+| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
+| 8 | Test list joined with the task list | at ISO 146 | queued |
+| 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
+
+## Fixes from the ICE Look test (3 December 2026)
+
+The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: and RAD: work; three things about window size did not.
+
+- **The pointer shows a size arrow** (a diagonal double arrow) over a window's right or bottom edge and its corner, and while resizing.
+- **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
+- **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.
+
+## CPU profiles: the FPU and the MMU, step 495 (3 December 2026)
+
+The owner's ask (MID priority): use the advanced FPU and MMU of Zen 2 and Intel 10th gen in optimisation profiles, with the AMD64 base as the minimum.
+
+- `fortress/src/cpufeat.rs` reads CPUID (leaves 1, 7, 8000_0001, 8000_0008, 8000_001F) and picks a profile: Base AMD64 (x86-64-v1), Middle (x86-64-v2) or Zen 2 / Intel 10th gen class (x86-64-v3). The boot log gets three lines: `CPU profile:`, `CPU FPU:`, `CPU MMU:` (after the heap self-test, as they need the heap).
+- Neo DOS `PROFILE` (also `CPUID`, `FEATURES`), kernel call 28 with `which = 6` (`HW_PROFILE`): the lines, extras, virtualisation, and *ready* or *not here* with a fallback for each next step.
+- Nothing is switched on in this step; Fortress still does floating point in software. Next: steps 496 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md) (SSE2, NX, global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector library, profile in About), about 2.5 pm.
+- Checked against the owner's screenshots: Zen 2 has no PCID (Zen 3 added it); gather on Zen 2 is slow; the rest is listed on the page.
+- Inspired by: x86-64 levels (GCC, LLVM, glibc, 2020), lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).
+
+## Steps 520 to 525: screen recorder and TEMP:
+
+In the coding count these are step 150 (GRAB, RECORD, TEMP:); step 151 is the look button on the Bar (below), so the ISO with both is `S-151`.
+
+The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
+screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
+
+- Step 520: kernel `grab.rs`: a QOI encoder (and decoder for the self-test);
+  `GRAB [DH0]` takes one picture of the whole screen into `TEMP:grab-NNN.qoi`
+  (or `DH0:t/`). System call 47 `grab`, console handle only.
+- Step 521: the recorder, a kernel thread: `RECORD <seconds> [fps] [DH0]`
+  (1-10 a second, up to 600 s, 1 800 pictures), timed by the timer while the
+  desk carries on; `RECORD STOP`, `RECORD` for the status.
+- Step 522: `scripts/rec-to-video.sh` turns a take (a folder, or a Neo disk
+  image read with tar) into an H.264 MP4 with ffmpeg.
+- Steps 523 to 525: `TEMP:` and `T:` are `RAM:t/` on every command line;
+  files older than `TEMPHOURS` (24) hours cleaned at start and before TEMP,
+  GRAB and RECORD; `TEMP`, `TEMP CLEAN` (also `DH0:t/`), no Bin copy.
+- Fix: `println!` with an empty `{}` lost the rest of the line (the kernel
+  refuses an empty print and `write_fmt` stopped there); empty pieces are
+  skipped now.
+- Test: kernel self-test "screen grab (QOI)" (every pixel back, and the real
+  screen); a boot types GRAB, a 2 s RECORD (10 pictures), DIR TEMP:, TEMP,
+  TEMP CLEAN, GRAB DH0 and the picture is read back from the disk.
+- Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
+  desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
+  [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 520-525.
+
+## Step 151: the look from the Bar
+
+The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
+
+- A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
+- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
+- Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
+
+## Steps 444 to 446: faster boot and the boot screen (3 December 2026)
+
+The owner's go-ahead (MID priority): make the boot faster, and give the boot screen the colours of the active look and one slogan.
+
+**Step 444, boot speed.** QEMU cannot show most of what costs time on a real PC, so each change was measured where it can be and estimated where it cannot:
+
+| Change | Measured / estimated | Gain |
+| --- | --- | --- |
+| GRUB waits 1 s instead of 3 (any key stops the count) | measured in QEMU (BIOS ISO, 4 CPUs, USB keyboard and mouse): start to the Neo DOS prompt 4.0 s → 2.0 s | 2.0 s on every PC |
+| The serial line no longer holds the boot up: the log in memory is its queue, the port takes what its 16-byte FIFO holds, the rest goes on the next line, the timer, or `flush` before the machine stops, restarts or leaves QEMU | estimate: about 4 KB of boot log at 115200 baud, about 87 µs a byte | about 0.3 to 0.5 s on a PC with a serial port (the WRX80 has one) |
+| The boot screen is mapped write-combining (`map_device_wc`, PAT entry 1) instead of uncached; whole rows written 8 bytes at a time; ASCII glyphs found by index | estimate: a 1920 x 1080 screen is 2 million uncached writes, cleared 2 to 3 times during the boot | about 0.3 to 1 s on a real graphics card |
+| The other processors start without the 10 ms pause after INIT on Intel family 6+ and AMD family 10h+ (as Linux does); a processor that does not come gets the old, slow way | estimate: 23 processors x 10 ms on the Threadripper | about 0.23 s |
+| A boot clock: the time stamp counter, measured against the PIT with the APIC timer; two `Boot time:` lines in `BOOTLOG` (ms in the kernel, seconds since power-on and how long firmware and GRUB took) | measured: in QEMU the kernel takes 62 ms from its first line to being up and 65 ms to the start of the desk and Neo DOS | makes the real PC's boot measurable |
+
+Kernel time in QEMU stayed about the same (85 ms from the kernel's first line to the prompt, before and after): what was slow is slow only on real hardware. The real numbers come with the next ISO test (REAL-PC-TEST, section 4l). Not changed: USB setup (port resets and the 100 ms hub debounce follow the USB specification; moving them out of the boot path is a later step).
+
+**Step 445, the boot screen in the look's colours.** Above the boot log: *Neo Boing Platinum OS* in letters twice the size, a line under it, and the look's colours: Neo Silver (the desk's teal gradient, a silver rule), ICE Look (black paper, the green strip behind the name, a red rule), Roots (wood to vinyl black, gold name, the three thin red, gold and green stripes, never a flag). The look comes from `ENVARC:` on the disk (`SETENV SAVE look roots`), read by the kernel as soon as the disk is found, or from `neo.look=` on the command line; the head is drawn again then if it changed. The log keeps its place under the head, so a photo of a stopped boot still shows the last lines.
+
+**Step 446, the boot line.** One of the leitmotiv, *Retrograde to the Future*, *Upgraded Nostalgia*, *Rewind. Evolve. Fast-Forward.*, *Neo Zen: less waiting, more making*, *Timeless, yet ahead of time*, and in Roots also *One love. Neo is for everyone.*, picked by the clock (as HAIKU and KOAN do), in Serbian when `ENVARC:` has `lang sr` (or `neo.lang=sr`). It is also in `BOOTLOG` (`Boot screen: Roots. One love. ...`). This is the first part of step 427; the setting in Settings and each theme's own line (T11) come with Neo Kit.
+
+- Code: `fortress/src/bootline.rs` (lines, looks), `fortress/src/fbcon.rs` (the head, styles, WC), `console.rs` (serial queue), `arch/x86_64` (boot clock, `serial_room`, `map_device_wc`, fast INIT), `scripts/make-usb-image.sh` (GRUB 1 s).
+- ARM: nothing changed there (the boot screen and the serial queue are x86-64 only; the AArch64 console still sends byte by byte). Untested on ARM hardware, as before.
+- Preview: `neo-public/boot-screen/nbpos-boot-screen-silver.png`, `-ice.png`, `-roots.png` in the project files.
+- Inspired by: the AmigaOS Kickstart and Workbench version lines (1985), the Windows 95 start-up screen (1995), Mac OS 8 "Welcome to Mac OS" (1997), `fortune` (Unix, 1979), Linux's `init_udelay` quirk (2015) and parallel CPU bring-up (2023), systemd-analyze (2010).
+
+## Step 447: Dijana on the boot screen (3 December 2026)
+
+The owner's wish after steps 444 to 446: the mascot's picture and a message from her on the boot screen, different in each look.
+
+- Dijana (the logo, `assets/dijana/pixel`, the same pixel frames as on the desk) at the left of the boot screen's head, twice her size, with one short line from her beside her, in English or Serbian like the line under the name, picked by the clock. It is also in `BOOTLOG` (`Dijana: ...`).
+- Her words differ by look: Neo Silver (*Hi! I am setting up your desk, just a moment.*, *Sniffing out your disks, keys and mice...*), ICE Look (*Starting like it is 1984, only faster.*), Roots (*Bass first, then the desk.*, *No rush, the good things come on the off-beat.*). Our own lines only.
+- The Snake (the Crystal look's resident and the Roots guest, `running-snake-djnick`) is not used: it will bring its own picture and words to the boot screen once its files and DJ Nick's written OK arrive. Dijana Roots in her costume comes with step 384.
+- Screens narrower than 800 pixels show the head without her.
+- Preview: `neo-public/boot-screen/nbpos-boot-screen-*.png` in the project files.
+- Inspired by: the Workbench hand of the Kickstart screen (Amiga, 1985), Clippy turned around (Microsoft Office 97): she speaks once and keeps quiet.
+
+## Steps 504 to 507 planned: First Aid, recovery without a partition backup (3 December 2026)
+
+The owner asked whether the last-resort recovery mode needs a whole-partition backup. It does not: `SYS:` is signed, read-only and kept as A/B copies, so recovery only has to bring the system back, never to store it. Five options were compared (partition image, restore from the ISO, a minimal Neo DOS recovery, snapshots in `ENV:`/`TEMP:`, reinstall from packages); the owner approved the minimal one on 3 December 2026 and extended it the same day: First Aid, the `ENVARC:` snapshot and restore from the ISO install run as one automatic ladder, step by step until the system starts, and each step can also be picked by hand; long or space-hungry options (partition image, local ISO copy) only with an explanation and consent to the space. Details, sizes, times and risks: [RECOVERY.md](RECOVERY.md) ([RECOVERY.sr.md](RECOVERY.sr.md)).
+
+| Step | What |
+| --- | --- |
+| 504 | First Aid slot: signed, read-only, about 256 MB; made by the Installer; boot menu item; automatic restore ladder (ENVARC: snapshot, safe start, A/B, ISO, network) after 3 failed starts |
+| 505 | Neo DOS: `FIRSTAID`/`PRVAPOMOC`, `SYSCHECK`, `SYSSWAP`, `RENEW FROM USB0:/NET:`, `RESCUE DOCS TO`, `ENV RESET`, `FIRSTAID AUTO`/`FIRSTAID STEP n` |
+| 506 | First Aid window (green cross, Dijana), start menu icon, pull-down menu item, consent screens for the local ISO copy and the partition image, help SR and EN |
+| 507 | Tests in QEMU (broken `SYS:`, broken settings, three failed starts, each ladder step) and a REAL-PC-TEST list |
+
+About 4 person-months. The partition image of Time Traveller Rescue (step 364) stays as an advanced choice, off by default. Next free step number: 508.
+
+## Fixes from the S-151 test (3 December 2026)
+
+The owner's report on the Threadripper: GRAB and RECORD work, files land in
+`TEMP:` as `.qoi`; `TEMP:` and `T:` typed alone, `TEMPHOURS` and `RESTART`
+were unknown commands.
+
+- `TEMP:` or `T:` alone goes to `RAM:` and lists `RAM:t/` (as typing a
+  volume name does); `ASSIGN` lists the volumes and the names `TEMP:`, `T:`,
+  `ENVARC:`. Inspired by: ASSIGN in AmigaDOS (Amiga, 1985).
+- `TEMPHOURS` shows the hours, `TEMPHOURS <n>` keeps them in `ENVARC:`.
+- `RESTART` (or `REBOOT`) in Neo DOS restarts the PC, as the Neo menu does;
+  the kernel's call 43 takes the console handle too.
+- `RECORD` after a take says how long it took and the real rate (kernel
+  `grab::elapsed`, call 47 op 4), so a slow framebuffer shows.
+- Test: the TEMP: boot types `t:`, `assign`, `temphours`, `temphours 2`; a
+  boot types `restart` and the PC resets.

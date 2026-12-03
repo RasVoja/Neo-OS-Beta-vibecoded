@@ -28,7 +28,7 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
 <h1 id="šta-samo-nbpos-radi">Šta samo NBPOS radi</h1>
 <p><a href="../html-en/UNIQUE-FEATURES.html">English</a> · <strong>Srpski</strong> ·
-Ažurirano 28. novembra 2026.</p>
+Ažurirano 29. novembra 2026.</p>
 <p>Posebna lista stvari koje Neo Boing Platinum OS (NBPOS) radi
 drugačije od svih današnjih sistema koje znamo: Windows, macOS, Linux
 radne površine (GNOME, KDE), ChromeOS, Haiku i današnji sistemi nalik
@@ -187,6 +187,21 @@ Maps (2021)</td>
 programi); Android veze vode u Google Maps (uz internet, nalog)</td>
 <td>[lite]</td>
 </tr>
+<tr class="odd">
+<td>33</td>
+<td><strong>Mapa uma postaje program, a program mapa</strong></td>
+<td>U DreamCatcheru, <em>Napravi program od ove mape</em> pretvara tablu
+u kostur Neo BASIC programa (procedure, događaji, slike, mašina stanja
+za tok rada); Neo BASIC prikazuje svaki program nazad kao mapu, a isti
+program može da se čita kao tekst, blokovi ili tok (<a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, odeljci 10 i 11).
+Inspirisano sa: FreeMind (2000), DRAKON (SSSR, 1986), Scratch (MIT,
+2007), Hollywood Designer (Amiga, 2004), AmigaVision (Amiga, 1990)</td>
+<td>programi za mape uma izvoze sadržaj, ali ne kod; DRAKON editori i
+editori blokova prave kod od svojih dijagrama, ne od tvojih beleški, i
+ne vraćaju nazad</td>
+<td>[lite], korak 517</td>
+</tr>
 </tbody>
 </table>
 <h2 id="karakter-i-ponašanje">Karakter i ponašanje</h2>
@@ -214,8 +229,9 @@ sistema)</td>
 <tr class="even">
 <td>10</td>
 <td><strong>Tri navike za reset odjednom</strong></td>
-<td>Rade Ctrl+Alt+Del (DOS i Windows), Ctrl+Neo+Esc (Amiga) i oba Shift
-tastera + Esc za tvrdi reset (RISC OS)</td>
+<td>Rade Shift+Alt+Alt (Amigin Ctrl+Amiga+Amiga na svakoj PC tastaturi,
+glavni meki reset), Ctrl+Alt+Del (DOS i Windows), Ctrl+Win+Esc i oba
+Shift tastera + Esc za tvrdi reset (RISC OS), na USB i PS/2</td>
 <td>svaki sistem ima samo svoju</td>
 <td>[gotovo]</td>
 </tr>
@@ -327,7 +343,7 @@ macOS ima samo Login Items</td>
 <td>Sistem je potpisan sloj samo za čitanje, pa su tvoji samo dokumenti
 i podešavanja. Svaki program čuva podešavanja u svom izolovanom
 <code>ENV:</code> folderu; svako <em>Sačuvaj</em> je verzija, čuva se
-deset, Podešavanja › <em>Istorija</em> vraćaju jednu klikom; DeLorean
+deset, Podešavanja › <em>Istorija</em> vraćaju jednu klikom; Vremeplov
 prvo bekapuje <code>ENVARC:</code>, Syncthing može da ga nosi na tvoje
 ostale računare, a ažuriranje ga nikad ne dira (<a
 href="ADVANCED.sr.html">ADVANCED.sr.md</a>, X17). Inspirisano sa: AmigaOS
@@ -361,7 +377,7 @@ podrazumevanu</td>
 <tr class="even">
 <td>24</td>
 <td><strong>Vraćanje koje prvo pokaže prošlost</strong></td>
-<td>DeLorean čuva samo ono što je tvoje (podešavanja sa verzijama,
+<td>Vremeplov čuva samo ono što je tvoje (podešavanja sa verzijama,
 dokumente, Sto) u jedan tar i zstd fajl koji svaki sistem može da
 otvori. Vraćanje pokaže datum i pregled: sliku Stola iz kopije pored
 današnje i običan spisak onoga što će se promeniti; dve potvrde, druga
@@ -390,6 +406,107 @@ Windows-u; vodiči za prelazak postoje kao veb strane, ne u sistemu</td>
 <td>[lite]</td>
 </tr>
 <tr class="even">
+<td>26</td>
+<td><strong>Boje poverenja koje nijedan program ne može da
+lažira</strong></td>
+<td>Tanka boja u svakoj naslovnoj liniji, koju crta samo sistem, kaže
+odakle program dolazi (bez boje za Neo, plava Riznica, ćilibarna Linux
+kutija ili Flatpak, crvena nepoznato preuzimanje, ljubičasta Gost ili
+udaljeni pristup); dijaloge lozinke i Brave crta samo sistem (<a
+href="MODERN-OS.sr.html">MODERN-OS.sr.md</a>)</td>
+<td>Qubes OS boji prozore po bezbednosnom domenu, ali traži da sve radi
+u virtuelnim mašinama; obični desktopi ne pokazuju ništa. Inspirisano:
+Qubes OS (2012)</td>
+<td>[lite], korak 359</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td><strong>Kartica dozvola običnim rečima pre prvog
+pokretanja</strong></td>
+<td>Manifest sposobnosti programa postaje četiri reda („Vidi: Slike.
+Razgovara sa: internetom. Nikad: tvoju Poštu”), svaki može da se
+isključi, a program dobija prazan odgovor, ne pad</td>
+<td>Android i iOS pitaju za jednu po jednu dozvolu; Fuchsia rutira
+sposobnosti ali korisniku ništa ne pokazuje. Inspirisano: Fuchsia
+(Google, od 2016), Android dozvole u radu (2015)</td>
+<td>[lite], korak 359</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td><strong>Kućni server bez naloga i kopija kod druga</strong></td>
+<td>Podešavanja › Kućni server: kažeš šta želiš da se čuva, NBPOS
+napravi preslikane diskove, <code>NAS:</code>, Jellyfin i kopije cele
+kuće; Kopija kod druga šalje šifrovanu kopiju na NBPOS prijatelja; radi
+i bez interneta</td>
+<td>HexOS (plaćen, lokalni pristup preko onlajn identiteta), Synology
+DSM. Inspirisano: HexOS (Eshtek, 2024), CrashPlan (Code42, 2007)</td>
+<td>[lite], korak 356</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td><strong>Drugi operativni sistemi kao gosti na jedan
+klik</strong></td>
+<td>Polica slobodnih sistema (Haiku, AROS, FreeDOS, Plan 9, Redox,
+ReactOS, jedan BSD) koji se pokreću u Neo prozoru, njihov folder kao
+<code>GOST:</code> u Ormaru, komande <code>GUEST</code> u Neo DOS-u</td>
+<td>GNOME Boxes, UTM galerija, AnyVM iz komandne linije. Inspirisano:
+AnyVM (anyvm-org, 2020-te)</td>
+<td>[lite], korak 357</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td><strong>Svaki program se smanjuje u vidžet, a jedan put zvuka služi
+svaki čip</strong></td>
+<td>Umanjiš program i on postaje mali živi vidžet na stolu, koji opisuje
+sam program, pa je muzički plejer kao plejer na početnom ekranu
+telefona, renderovanje pokazuje napredak, pošta broj nepročitanih;
+medijski tasteri i glasovne komande bez mreže uvek stižu do plejera koji
+je poslednji svirao; Sonic Weapon svakom čipu, od Sound Blastera 16 do
+profesionalnog interfejsa, sam daje najbolji režim (<a
+href="WIDGETS.sr.html">WIDGETS.sr.md</a>, <a
+href="MUSIC.sr.html">MUSIC.sr.md</a> M8). Inspirisano: BeOS Replicants (Be
+Inc., 1998), Android vidžeti (Google, 2009), Winamp (Nullsoft, 1997),
+Amiga AHI (Martin Blom, 1996), PipeWire (2017)</td>
+<td>Android i iOS vidžeti (telefoni, poseban kod za vidžet), BeOS i
+Haiku replikanti (malo programa), KDE Plasma medijske kontrole (samo
+MPRIS); nijedan desktop ne pretvara umanjenje u vidžet</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>31</td>
+<td><strong>Facelifting u letu</strong></td>
+<td>Promeni ceo izgled sa Trake dok radiš: sto sačuva svaki otvoren
+prozor, sam se odjavi i ponovo prijavi za nekoliko sekundi i vrati te
+tamo gde si stao, u novom izgledu, za svaku kodiranu temu; jedan klik
+može da odvede ceo sto u eru klasičnog sistema ili konzole (QL, Amiga,
+Atari, Mac, Neo Geo) uz <strong>sve funkcije</strong>, a teme mogu da
+daju skinove sistemskim programima, prvo muzičkom plejeru, svaka sa
+jednom svojom vizuelizacijom; Centrala tema sa malim uređivačem tema,
+ikona i piksela za detalje (<a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>, koraci 148, 149, 438 do
+441). Inspirisano: meni sesije na Linux ekranu za prijavu (GDM, LightDM,
+2000-te), vraćanje sesije u GNOME-u i KDE-u (2000-te), Mac OS X Lion
+Resume (2011), Kaleidoscope (Mac OS, 1990-te), Amiga IconEdit (1985),
+Winamp skinovi i AVS (1997, 2000), MilkDrop (2001)</td>
+<td>Linux menja radno okruženje tek posle ručne odjave, a otvoreni
+programi se gube; Windows i macOS menjaju samo boje i svetlo ili tamno;
+nijedan sto ne prelazi u drugu eru uz sve funkcije</td>
+<td>[lite]</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td><strong><code>AVAIL</code> sa današnjim CHIP i FAST</strong></td>
+<td><code>AVAIL</code> u Neo DOS-u pokazuje memoriju grafičke kartice
+(VRAM, današnji CHIP), sistemski RAM (FAST) i disk jedno pored drugog,
+sa izbornim redom za šalu; Merač pokazuje iste trake i munju koja raste
+sa opterećenjem (<a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>,
+koraci 442 i 443). Inspirisano: AmigaDOS <code>AVAIL</code> (Commodore,
+1985), MUI animirani merači (Amiga, 1990-te, treba proveriti)</td>
+<td><code>free</code> i Task Manager pokazuju RAM; VRAM je skriven u
+alatima proizvođača</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
 <td>18</td>
 <td><strong>Razgovor: čet i fajlovi bez naloga</strong></td>
 <td>Računari na istoj mreži sami nalaze jedni druge (mDNS), dopisuju se
@@ -442,6 +559,23 @@ href="CLASSIC-MAC.sr.html">CLASSIC-MAC.sr.md</a>)</td>
 </tr>
 <tr class="odd">
 <td>1985</td>
+<td><strong>Snaga bez cene</strong>, Atari ST (Jack Tramiel, Atari
+Corp.)</td>
+<td>Pravi stoni računar za ljude koji nisu mogli da plate Mac</td>
+<td>NBPOS Lite radi na Raspberry Pi 5 ili polovnom PC-u, GPLv3, bez
+plaćenog nivoa (<a href="ATARI.sr.html">ATARI.sr.md</a>)</td>
+<td>[lite]</td>
+</tr>
+<tr class="even">
+<td>1985</td>
+<td><strong>Ugrađen MIDI</strong>, Atari ST</td>
+<td>Uključi klavijaturu i pravi muziku, ništa da se kupi</td>
+<td>MIDI od prvog minuta: USB MIDI u radu i General MIDI sintisajzer kao
+rezerva (<a href="ATARI.sr.html">ATARI.sr.md</a>, T11)</td>
+<td>[lite], korak 350</td>
+</tr>
+<tr class="odd">
+<td>1985</td>
 <td><strong>RAM disk koji preživi topli restart</strong>, Amiga
 <code>RAM:</code> i kasnije <code>RAD:</code></td>
 <td>Radni fajlovi sačuvani preko restarta</td>
@@ -479,6 +613,16 @@ i iz Pera</td>
 <td>[lite]</td>
 </tr>
 <tr class="odd">
+<td>1987</td>
+<td><strong>Sve na strani je okvir</strong>, Calamus (DMC, Atari
+ST)</td>
+<td>Stono izdavaštvo koje ništa ne uništava: okviri se slobodno
+povezuju, maskiraju i pomeraju</td>
+<td>Režim Strana u Peru i Štamparska soba (<a
+href="ATARI.sr.html">ATARI.sr.md</a>, T9 i T10)</td>
+<td>[lite], koraci 348 i 349</td>
+</tr>
+<tr class="even">
 <td>1988</td>
 <td><strong>Program je folder koji zna kako da se pokrene</strong>, RISC
 OS <code>!Run</code> i <code>!Boot</code></td>
@@ -488,7 +632,7 @@ ni ostataka</td>
 fajlova i skriptom za pokretanje</td>
 <td>[lite]</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>1989</td>
 <td><strong>Prevuci da sačuvaš</strong>, RISC OS</td>
 <td>Čuvaš tako što prevučeš ikonu fajla iz programa pravo u bilo koji
@@ -497,7 +641,7 @@ folder</td>
 href="RISC-OS.sr.html">RISC-OS.sr.md</a>)</td>
 <td>[lite]</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>1989</td>
 <td><strong>Meni usluga</strong>, NeXTSTEP</td>
 <td>Svaki program nudi svoje radnje (prevedi, pošalji na telefon,
@@ -505,6 +649,16 @@ napravi PDF) svakom drugom programu</td>
 <td>Meni na desni klik koji pune sistemske usluge, prvo Otvoreni
 prevod</td>
 <td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>1990</td>
+<td><strong>Programi kao dijagram toka</strong>, AmigaVision
+(Commodore); kasnije Hollywood Designer (Amiga, 2004) za slajdove</td>
+<td>Ljudi koji nikad nisu pisali kod prave prezentacije, časove i kioske
+spajanjem ikona</td>
+<td>Pogledi toka i pozornice u Neo BASIC-u, nad istim tekstom (<a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, V2, V3)</td>
+<td>[lite], koraci 515–516</td>
 </tr>
 <tr class="even">
 <td>1990</td>
@@ -588,10 +742,32 @@ Ormar (<a href="BEOS-HAIKU.sr.html">BEOS-HAIKU.sr.md</a>)</td>
 <td>[lite]</td>
 </tr>
 <tr class="odd">
+<td>2002</td>
+<td><strong>Jedan multimedijalni skript, svaki računar, nikad
+pad</strong>, Hollywood (Airsoft Softwair, Amiga)</td>
+<td>Slike, zvuk i video kao imenovani objekti, prelazi jednom reči,
+događaji umesto vrtenja u petlji, jedan fajl za isporuku, za mnogo
+sistema</td>
+<td>Neo BASIC odeljak 9 (H1 do H14) (<a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>)</td>
+<td>[lite], koraci 510–514</td>
+</tr>
+<tr class="even">
 <td>2007</td>
 <td><strong>Brz pregled razmaknicom</strong>, Mac OS X 10.5</td>
 <td>Vidiš bilo koji fajl bez otvaranja programa</td>
 <td>U Ormaru, kroz tipove podataka</td>
+<td>[lite]</td>
+</tr>
+<tr class="odd">
+<td>2013. i 2020.</td>
+<td><strong>Jedan program, najbolji kod za svaki procesor</strong>: više
+verzija funkcije (GCC 4.8, 2013) i x86-64 nivoi v1 do v4 (GCC, LLVM i
+glibc, 2020)</td>
+<td>Zen 2 ili Intel 10. gen. PC koristi AVX2 i FMA3, a stari Athlon 64
+X2 i dalje radi, bez posebnog preuzimanja</td>
+<td>CPU profili, <code>PROFILE</code> u Neo DOS-u (<a
+href="CPU-PROFILES.sr.html">CPU-PROFILES.sr.md</a>)</td>
 <td>[lite]</td>
 </tr>
 </tbody>
@@ -701,11 +877,31 @@ sa telefonom iz specifikacije), KDE Connect</td>
 <td><a href="FEATURES.sr.html">FEATURES.sr.md</a></td>
 </tr>
 <tr class="odd">
+<td>Deljenje sa drugarima daleko i potpuno bez interneta</td>
+<td><strong>Dodaj dalje</strong> (šifre od tri reči, šifrovano s kraja
+na kraj, podaci sa slika se prvo uklone) i <strong>Košnica</strong>
+(Bluetooth i Wi-Fi Direct, mreža nije potrebna)</td>
+<td><a href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>Besplatne knjige i otvorene biblioteke na engleskom i srpskom</td>
+<td><strong>Biblioteka</strong> u Listaju (The Anarchist Library,
+Project Gutenberg, Standard Ebooks, Wikizvornik; samo veze, lista je
+tvoja)</td>
+<td><a href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a></td>
+</tr>
+<tr class="odd">
+<td>Plejer koji nosi izgled tvoje teme</td>
+<td>Svaka tema može da da skin <strong>Gramofonu</strong> i jednu svoju
+vizuelizaciju (Parne orgulje, Piratski signal…)</td>
+<td><a href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a></td>
+</tr>
+<tr class="even">
 <td>Muziku koja lepo izgleda</td>
 <td><strong>Gramofon</strong> sa vizualizacijama i skinovima</td>
 <td><a href="EVERYDAY-APPS.sr.html">EVERYDAY-APPS.sr.md</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Bez čekanja</td>
 <td>Cilj: <strong>ispod 5 sekundi</strong> od pokretača do radnog stola
 na NVMe SSD-u (današnja procena za referentni PC je 5–8 s, <a

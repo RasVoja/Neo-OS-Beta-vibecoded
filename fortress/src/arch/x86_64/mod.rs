@@ -29,6 +29,42 @@ pub fn init_cpu() {
     pat_init();
 }
 
+/// The time stamp counter at the kernel's first line, and its ticks per
+/// millisecond (measured against the PIT with the APIC timer): the boot
+/// clock of step 444.
+static BOOT_TSC: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+static TSC_PER_MS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+pub fn rdtsc() -> u64 {
+    let (lo, hi): (u32, u32);
+    unsafe { asm!("rdtsc", out("eax") lo, out("edx") hi, options(nomem, nostack)) };
+    (hi as u64) << 32 | lo as u64
+}
+
+/// Called first thing in `kmain`: the kernel's time starts here.
+pub fn mark_boot_start() {
+    BOOT_TSC.store(rdtsc(), core::sync::atomic::Ordering::Relaxed);
+}
+
+fn set_tsc_per_ms(ticks: u64) {
+    TSC_PER_MS.store(ticks, core::sync::atomic::Ordering::Relaxed);
+}
+
+/// Milliseconds since the kernel's first line (after the timer is
+/// measured; None before that).
+pub fn boot_ms() -> Option<u64> {
+    let per = TSC_PER_MS.load(core::sync::atomic::Ordering::Relaxed);
+    (per > 0).then(|| (rdtsc() - BOOT_TSC.load(core::sync::atomic::Ordering::Relaxed)) / per)
+}
+
+/// Milliseconds from power-on (or reset) to the kernel's first line: the
+/// firmware and the boot loader. The counter starts at 0 at reset on
+/// every x86-64 PC; under a virtual machine it is the machine's run time.
+pub fn before_kernel_ms() -> Option<u64> {
+    let per = TSC_PER_MS.load(core::sync::atomic::Ordering::Relaxed);
+    (per > 0).then(|| BOOT_TSC.load(core::sync::atomic::Ordering::Relaxed) / per)
+}
+
 pub fn rdmsr(msr: u32) -> u64 {
     let (lo, hi): (u32, u32);
     unsafe { asm!("rdmsr", in("ecx") msr, out("eax") lo, out("edx") hi, options(nomem, nostack)) };
@@ -113,6 +149,8 @@ fn interrupt(vector: usize) {
     match vector {
         apic::TIMER_VECTOR => {
             apic::eoi();
+            // Serial lines that did not fit in the port's FIFO (step 444).
+            crate::console::pump(false);
             crate::sched::timer_tick();
         }
         apic::SERIAL_VECTOR => {
@@ -314,7 +352,30 @@ pub fn init_console() {
         outb(COM1 + 3, 0x03); // 8N1, DLAB off
         outb(COM1 + 2, 0xC7); // FIFO
         outb(COM1 + 4, 0x03); // DTR + RTS
+                              // A 16550A says so in the top bits of the interrupt register; an
+                              // older UART (or none) is fed one byte at a time.
+        let fifo = inb(COM1 + 2) & 0xC0 == 0xC0;
+        SERIAL_FIFO.store(if fifo { 16 } else { 1 }, core::sync::atomic::Ordering::Relaxed);
     }
+}
+
+/// Bytes the serial port's transmit FIFO takes when it is empty.
+static SERIAL_FIFO: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(1);
+
+/// How many bytes the serial port takes now without waiting: its whole
+/// FIFO when it is empty, otherwise none (step 444: the boot does not
+/// wait for a 115200 baud line that nobody may be reading).
+pub fn serial_room() -> usize {
+    if unsafe { inb(COM1 + 5) } & 0x20 != 0 {
+        SERIAL_FIFO.load(core::sync::atomic::Ordering::Relaxed)
+    } else {
+        0
+    }
+}
+
+/// One byte to the serial port; the caller made sure there is room.
+pub fn serial_put(b: u8) {
+    unsafe { outb(COM1, b) };
 }
 
 pub fn putc(b: u8) {
@@ -342,50 +403,60 @@ pub fn delay_us(us: u64) {
 }
 
 pub fn exit_qemu(success: bool) {
+    // The serial lines still waiting go out first (step 444).
+    crate::console::flush();
     unsafe { outb(0xf4, if success { 0x10 } else { 0x11 }) };
 }
 
-/// Restarts the PC. A soft reset pulses the CPU reset line through the
-/// keyboard controller (what Ctrl+Alt+Del did on a PC AT), then tries the
-/// chipset's reset port; a hard reset tries the chipset's full reset first,
-/// which also restarts the devices. If nothing works the CPU is made to fail
-/// three times in a row, which resets it.
+/// Restarts the PC. Each way is named on the screen first, so a photo
+/// shows how far it got on a PC that does not restart (the owner's
+/// Threadripper switched off on Restart, 30.11.2026).
+///
+/// A soft reset tries, in turn: the chipset's warm reset (port 0xCF9: 0x02
+/// then 0x06, the way most PCs and AMD chipsets restart), the FADT's ACPI
+/// reset register if it is another port or value, and the keyboard
+/// controller's reset line (what Ctrl+Alt+Del did on a PC AT). It never
+/// writes 0x0E to 0xCF9: that full reset cuts the power and some boards
+/// then stay off. A hard reset (Shift+Shift+Esc) does use it, after the
+/// warm reset. If nothing works the CPU is made to fail three times in a
+/// row (a triple fault), which resets it.
 pub fn reset(hard: bool) -> ! {
+    crate::kprintln!("Restart: chipset warm reset (0xCF9 = 0x06)...");
+    crate::console::flush();
     unsafe {
         asm!("cli", options(nomem, nostack));
-        // The firmware's own way first (step 138): the FADT's reset
-        // register, when it is an I/O port.
-        if let Some((port, value)) = crate::acpi::reset_register() {
-            outb(port, value);
-            delay_us(50_000);
-        }
-        let kbc = || {
-            for _ in 0..100_000 {
-                if inb(0x64) & 2 == 0 {
-                    break;
-                }
-            }
-            outb(0x64, 0xFE);
-            delay_us(50_000);
-        };
         let chipset = |v: u8| {
+            outb(0xCF9, v & !0x04);
+            delay_us(1_000);
             outb(0xCF9, v);
-            delay_us(50_000);
+            delay_us(500_000);
         };
+        chipset(0x06);
+        if let Some((port, value)) = crate::acpi::reset_register().filter(|&r| r != (0xCF9, 0x06)) {
+            crate::kprintln!("Restart: ACPI reset register ({:#x} = {:#x})...", port, value);
+            outb(port, value);
+            delay_us(500_000);
+        }
+        crate::kprintln!("Restart: keyboard controller...");
+        for _ in 0..100_000 {
+            if inb(0x64) & 2 == 0 {
+                break;
+            }
+        }
+        outb(0x64, 0xFE);
+        delay_us(500_000);
         if hard {
-            chipset(0x0E);
-            kbc();
-        } else {
-            kbc();
-            chipset(0x06);
+            crate::kprintln!("Restart: chipset full reset (0xCF9 = 0x0E)...");
             chipset(0x0E);
         }
+        crate::kprintln!("Restart: triple fault.");
         let idt = [0u8; 10];
         asm!("lidt [{}]", "int3", in(reg) idt.as_ptr(), options(noreturn));
     }
 }
 
 pub fn halt() -> ! {
+    crate::console::flush();
     loop {
         unsafe { asm!("cli; hlt", options(nomem, nostack)) };
     }

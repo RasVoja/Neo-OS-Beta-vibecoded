@@ -36,8 +36,9 @@
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
 //! | 41  | remove    | disk directory handle, name ptr, length | 0              |
 //! | 42  | volume_status | directory handle            | free bytes << 1, bit 0: writable |
-//! | 43  | shut_down | key focus handle, 0 off / 1 restart | 0                  |
+//! | 43  | shut_down | key focus (or console) handle, 0 off / 1 restart | 0     |
 //! | 46  | file_time | directory handle, name ptr, length | seconds since 1970 (0: no dates) |
+//! | 47  | grab      | console handle, 0 picture / 1 record / 2 stop / 3 status, plan | see `grab` |
 //!
 //! `shut_down` asks the console's program (Neo DOS) to end, as if ENDCLI
 //! were typed: it puts an end-of-input byte (0x04) in the console input,
@@ -82,7 +83,7 @@
 //! program passes is checked against its own address space first.
 
 use crate::process::{self, Cap, FileData, Kind, Volume, RIGHT_RECV, RIGHT_SEND};
-use crate::{bootfs, diskfs, ipc, sched};
+use crate::{bootfs, diskfs, ipc, memvol, sched};
 
 pub const ERR_BASE: u64 = u64::MAX - 0xFF;
 pub const ERR_UNKNOWN_CALL: u64 = ERR_BASE;
@@ -207,9 +208,21 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                 // keys), not to the window in focus.
                 if a2 == 1 {
                     crate::input::push_console(a1 as u8);
+                } else if a2 == 2 {
+                    // A raw key going down or up (the PS/2 keyboard service,
+                    // 2 December 2026): the reset keys are the kernel's, as
+                    // they are for USB keyboards.
+                    #[cfg(target_arch = "x86_64")]
+                    crate::reset::key(a1 as u16, a1 >> 16 & 1 != 0);
                 } else {
                     crate::input::push_key(a1 as u8, a1 >> 8 & 0xF);
                 }
+                Ok(0)
+            }
+            // The display service (key focus) may type into the console
+            // only: a click on a line of the Help page runs it in Neo DOS.
+            Some(Kind::KeyFocus) if a2 == 1 => {
+                crate::input::push_console(a1 as u8);
                 Ok(0)
             }
             Some(_) => Err(ERR_DENIED),
@@ -220,16 +233,23 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         29 => stats(a0),
         40 => put(a0, a1, a2, a3),
         41 => remove(a0, a1, a2),
-        42 => volume_status(a0),
+        42 => volume_status(a0, a1),
         44 => screen_mode(a0, a1),
         45 => Ok(crate::clock::unix_seconds()),
         46 => file_time(a0, a1, a2),
+        47 => grab(a0, a1, a2),
         43 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
             Some(Kind::KeyFocus) => {
                 if a1 == 1 {
                     crate::input::RESTART.store(true, core::sync::atomic::Ordering::Relaxed);
                 }
                 crate::input::push_console(0x04);
+                Ok(0)
+            }
+            // Neo DOS's RESTART (the owner's report, 3.12.2026): the
+            // console's program marks the restart and then ends itself.
+            Some(Kind::Console) => {
+                crate::input::RESTART.store(a1 == 1, core::sync::atomic::Ordering::Relaxed);
                 Ok(0)
             }
             Some(_) => Err(ERR_DENIED),
@@ -246,6 +266,7 @@ const MAX_READ: u64 = 64 * 1024;
 /// The volume behind the calling program's directory `handle`.
 fn dir(handle: u64) -> Result<Volume, u64> {
     match sched::with_current_process(|p| (p.kind(handle), p.volume(handle))) {
+        Some((_, Some(Volume::Absent))) => Err(ERR_BAD_HANDLE),
         Some((_, Some(v))) => Ok(v),
         Some((Some(_), None)) => Err(ERR_DENIED),
         _ => Err(ERR_BAD_HANDLE),
@@ -291,6 +312,11 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
             let data = diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?;
             Cap::File { name: intern(base_name(name)), data: FileData::Owned(data.into()) }
         }
+        Volume::Ram | Volume::Rad => {
+            let data = memvol::read_file(mem_index(volume), name).map_err(|_| ERR_NOT_FOUND)?;
+            Cap::File { name: intern(base_name(name)), data: FileData::Owned(data) }
+        }
+        Volume::Absent => return Err(ERR_BAD_HANDLE),
     };
     sched::with_current_process(|p| p.grant(cap)).ok_or(ERR_BAD_HANDLE)
 }
@@ -323,8 +349,11 @@ fn put(handle: u64, buf: u64, len: u64, name_len: u64) -> Result<u64, u64> {
     let (name, data) = all.split_at(name_len as usize);
     let name = core::str::from_utf8(name).map_err(|_| ERR_BAD_POINTER)?;
     match volume {
-        Volume::Boot => Err(ERR_DENIED),
+        Volume::Boot | Volume::Absent => Err(ERR_DENIED),
         Volume::Disk => diskfs::write_file(name, data).map(|_| data.len() as u64).map_err(disk_error),
+        Volume::Ram | Volume::Rad => {
+            memvol::write_file(mem_index(volume), name, data).map(|_| data.len() as u64).map_err(disk_error)
+        }
     }
 }
 
@@ -333,16 +362,36 @@ fn remove(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
     let volume = dir(handle)?;
     let name = user_bytes(ptr, len).and_then(|b| core::str::from_utf8(b).ok()).ok_or(ERR_BAD_POINTER)?;
     match volume {
-        Volume::Boot => Err(ERR_DENIED),
+        Volume::Boot | Volume::Absent => Err(ERR_DENIED),
         Volume::Disk => diskfs::delete_file(name).map(|_| 0).map_err(disk_error),
+        Volume::Ram | Volume::Rad => memvol::delete_file(mem_index(volume), name).map(|_| 0).map_err(disk_error),
+    }
+}
+
+/// RAM: or RAD: as memvol's index.
+fn mem_index(v: Volume) -> usize {
+    if v == Volume::Ram {
+        memvol::RAM
+    } else {
+        memvol::RAD
     }
 }
 
 /// What a volume allows: bit 0 set when it can be written, the rest is the
 /// free space in bytes (0 when read only).
-fn volume_status(handle: u64) -> Result<u64, u64> {
-    match dir(handle)? {
-        Volume::Boot => Ok(0),
+fn volume_status(handle: u64, op: u64) -> Result<u64, u64> {
+    let v = dir(handle)?;
+    match v {
+        // op 1 asks whether the volume is in memory (gone at restart): the
+        // disk is, on a PC with no Neo disk yet (the owner's report,
+        // 30.11.2026: AVAIL DH0: showed 15 MiB, not the SSD).
+        Volume::Boot if op == 1 => Ok(1),
+        Volume::Disk if op == 1 => Ok(crate::virtio_blk::ram_disk() as u64),
+        Volume::Ram | Volume::Rad if op == 1 => Ok(1),
+        // op 2: how much the volume holds now (RAM: and RAD: grow with it).
+        Volume::Ram | Volume::Rad if op == 2 => Ok(memvol::used(mem_index(v))),
+        Volume::Ram | Volume::Rad => Ok(memvol::free_bytes(mem_index(v)) << 1 | 1),
+        Volume::Boot | Volume::Absent => Ok(0),
         Volume::Disk => {
             if crate::virtio_blk::writable() {
                 Ok(diskfs::free_bytes().unwrap_or(0) << 1 | 1)
@@ -408,6 +457,11 @@ fn list(handle: u64, index: u64, buf: u64, len: u64) -> Result<u64, u64> {
             let f = files.get(index as usize).ok_or(ERR_NOT_FOUND)?;
             Ok(copy(f.name.as_bytes()))
         }
+        Volume::Ram | Volume::Rad => {
+            let name = memvol::name_at(mem_index(volume), index as usize).ok_or(ERR_NOT_FOUND)?;
+            Ok(copy(name.as_bytes()))
+        }
+        Volume::Absent => Err(ERR_BAD_HANDLE),
     }
 }
 
@@ -427,6 +481,8 @@ fn file_time(handle: u64, name: u64, len: u64) -> Result<u64, u64> {
             let files = diskfs::list().map_err(|_| ERR_NOT_FOUND)?;
             files.iter().find(|f| f.name == name).map(|f| f.mtime).ok_or(ERR_NOT_FOUND)
         }
+        Volume::Ram | Volume::Rad => memvol::mtime(mem_index(volume), name).ok_or(ERR_NOT_FOUND),
+        Volume::Absent => Err(ERR_BAD_HANDLE),
     }
 }
 
@@ -467,9 +523,42 @@ fn stats(buf: u64) -> Result<u64, u64> {
 
 /// What the machine has right now, one device a line: the USB devices
 /// (0) or the PCI functions (1). Copies what fits; returns the full length.
+/// The screen grab and recorder (steps 520 to 522), for the console's
+/// program only. `op` 0 takes one picture into `t/grab-NNN.qoi` (`plan` 1:
+/// on the disk, else `TEMP:`) and returns NNN; 1 starts a take with `plan` =
+/// fps | seconds << 8 | where << 24 and returns its number; 2 stops it and
+/// returns its frames; 3 returns `grab::status()`.
+fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
+    match sched::with_current_process(|p| p.kind(handle)).flatten() {
+        Some(Kind::Console) => {}
+        Some(_) => return Err(ERR_DENIED),
+        None => return Err(ERR_BAD_HANDLE),
+    }
+    let to = |w: u64| if w & 1 == 1 { crate::grab::TO_DISK } else { crate::grab::TO_TEMP };
+    if to(if op == 0 { plan } else { plan >> 24 }) == crate::grab::TO_DISK && !crate::virtio_blk::writable() {
+        return Err(ERR_DENIED);
+    }
+    let err = |e: &str| match e {
+        "no screen" => ERR_NOT_FOUND,
+        "busy" => ERR_DENIED,
+        e => disk_error(e),
+    };
+    match op {
+        0 => crate::grab::grab(to(plan)).map_err(err),
+        1 => crate::grab::start(plan & 0xFF, plan >> 8 & 0xFFFF, to(plan >> 24)).map_err(err),
+        2 => Ok(crate::grab::stop()),
+        3 => Ok(crate::grab::status()),
+        4 => Ok(crate::grab::elapsed()),
+        _ => Err(ERR_BAD_POINTER),
+    }
+}
+
 fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Console) => {}
+        // The version is no secret: the display service shows it in About
+        // (the owner's report, 30.11.2026).
+        Some(Kind::KeyFocus) if which == 4 => {}
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
@@ -484,6 +573,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         2 => crate::smp::listing(),
         3 => crate::sched::listing(),
         4 => crate::version_text(),
+        5 => crate::process::last_stop_text(),
+        6 => crate::cpufeat::listing(&crate::cpufeat::Features::read()),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
@@ -492,6 +583,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         2 => crate::smp::listing(),
         3 => crate::sched::listing(),
         4 => crate::version_text(),
+        5 => crate::process::last_stop_text(),
+        6 => alloc::string::String::from("CPU profiles are for x86_64 PCs so far (docs/CPU-PROFILES.md).\n"),
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);
@@ -549,7 +642,8 @@ fn focus_keys(handle: u64, target: u64) -> Result<u64, u64> {
 
 /// The keyboard layout: a keyboard driver (typing capability) sets it when
 /// Alt+Shift switches it, the display service (key focus) when the Bar's
-/// switch is clicked. 0 or 1 sets it, 2 switches it, 3 only asks.
+/// switch is clicked. 0 or 1 sets it, 2 goes to the next one (US, Latin;
+/// Cyrillic is hidden for now), 3 only asks, 4 sets Serbian Cyrillic.
 fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Typing | Kind::KeyFocus) => {}
@@ -558,7 +652,8 @@ fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
     }
     match op {
         0 | 1 => crate::input::set_layout(op),
-        2 => crate::input::set_layout(crate::input::layout() ^ 1),
+        2 => crate::input::set_layout((crate::input::layout() + 1) % crate::input::LAYOUTS_SHOWN),
+        4 => crate::input::set_layout(2),
         3 => {}
         _ => return Err(ERR_DENIED),
     }

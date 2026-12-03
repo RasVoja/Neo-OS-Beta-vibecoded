@@ -66,6 +66,7 @@ expect "Hello from Rust in user mode!"
 expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: data abort"
+expect "Grim Reaper: Guru Meditation #00000024\.[0-9A-F]\{8\}; the system carries on."
 expect "Boot image at 0x[0-9a-f]*: 8 files"
 expect "Self-test: boot image ok (8 files"
 expect "runner: README says: Neo Boing Platinum OS Lite boot image"
@@ -77,6 +78,7 @@ expect "Screen: ramfb 800x600 at 0x4[0-9a-f]*"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: RAM: and RAD: in memory ok (wrote and read 11 bytes, a damaged file refused, room back; RAM: may grow to [0-9]* MiB, RAD: to [0-9]* MiB)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: display service ok (800x600 drawn from user mode at 0x4[0-9a-f]*, 8 of 8 pixels right, Dijana [0-9]* pixels and moving (1 tip after an error), clock redrawn [2-9][0-9]* times, 0 frames leaked)"
 
@@ -121,7 +123,7 @@ input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot
 boot "neo.shell" "-kernel $image -initrd $bootfs $withdisk -device ramfb"
 input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
-expect "Neo DOS 0.6. Type HELP for the commands."
+expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
 expect "  BOOT:  *8 files"
 expect "  DH0:  *8 files"
@@ -457,7 +459,7 @@ expect "^$today [0-9][0-9]:[0-9][0-9]:[0-9][0-9] UTC"
 tar -tvf "$rwdisk" notes/hello.txt | grep -q "$today" || fail "a written file does not carry today's date"
 # Neo DOS typed on a virtio keyboard: QEMU's monitor presses the keys, the
 # virtio-input driver turns them into characters.
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on virtio!\rcho Strelice na virtio{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}{mouse_button 1}{mouse_button 0}bootlog fortress\rpci\rendcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on virtio!\rcho Strelice na virtio{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe\r{mouse_move 30 20}{mouse_move 10 5}{mouse_button 1}{mouse_button 0}bootlog fortress\rpci\rendcli\r' &
 keys=$!
 boot "neo.shell" "-kernel $image -initrd $bootfs -device virtio-keyboard-device -device virtio-mouse-device -device ramfb -monitor unix:$sock,server,nowait"
 wait $keys || true
@@ -470,6 +472,7 @@ expect "^Typed on virtio!"
 # Alt+Shift switched to Serbian Latin: the keys right of L and P typed č, š, đ.
 expect "BOOT:> echo čšđ"
 expect "^čšđ"
+expect "^qwe"
 # Arrows, Home, End and Delete on the virtio keyboard.
 expect "^Strelice na virtio!"
 expect "^ACB"

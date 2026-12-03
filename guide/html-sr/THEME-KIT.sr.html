@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Komplet teme: skinovi, vizuelizacije i ceo sistem u svakoj
+temi</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="komplet-teme-skinovi-vizuelizacije-i-ceo-sistem-u-svakoj-temi">Komplet
+teme: skinovi, vizuelizacije i ceo sistem u svakoj temi</h1>
+<p><em>U planu od 2. decembra 2026. Sve ovde je <strong>[lite]</strong>.
+English: <a href="../html-en/THEME-KIT.html">THEME-KIT.md</a>.</em></p>
+<p><strong>Zašto</strong> (Vojin, 2. decembar 2026): „Skinovi su odlična
+ideja. Primeni na sve teme, kao i sve date ideje za prilagođavanje OS-a
+temi (vizuelizacije i sl.)” Zato skinovi programa i jedna vizuelizacija
+iz <a href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a> (odeljak 5, korak
+384) postaju deo <strong>svake</strong> teme, zajedno sa svim ostalim
+načinima na koje tema može da obuče sistem.</p>
+<h2 id="1-šta-jedan-fajl-teme-može-da-nosi-komplet">1. Šta jedan fajl
+teme može da nosi (komplet)</h2>
+<p>Tema je i dalje <strong>jedan fajl</strong> nad istim Neo Kit-om (<a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>, K7 i K32). Svaki deo
+ispod je opcion; deo koji nedostaje uzima se iz Neo Srebra, pa mala tema
+ostaje mala.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Deo</th>
+<th>Šta menja</th>
+<th>Šta nikad ne menja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td><strong>Prozori i dugmad</strong></td>
+<td>Okvire, naslovne trake, dugmad, menije (kao i danas)</td>
+<td>Tastere, redosled menija, imena za pristupačnost</td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td><strong>Skinovi programa</strong></td>
+<td>Gramofon, Sat, Kalkulator, Merač, prozor Neo DOS-a, traka alata
+Ormara, Vremeplov, Arkadna sala (kao njen skin)</td>
+<td>Komande i njihova mesta</td>
+</tr>
+<tr class="odd">
+<td>T3</td>
+<td><strong>Jedna vizuelizacija</strong></td>
+<td>Prikaz plejera u Gramofonu i Koncertni režim, pored projectM
+preseta</td>
+<td>Ništa drugo</td>
+</tr>
+<tr class="even">
+<td>T4</td>
+<td><strong>Napredak i „radim”</strong></td>
+<td>Izgled trake napretka i pokazivača „radim”</td>
+<td>Tekst sa procentom, uvek prikazan</td>
+</tr>
+<tr class="odd">
+<td>T5</td>
+<td><strong>Komplet pokazivača</strong></td>
+<td>Pokazivače teme (korak 371)</td>
+<td>Veličinu 1x/2x/3x, inverzni za pristupačnost</td>
+</tr>
+<tr class="even">
+<td>T6</td>
+<td><strong>Zvuci</strong></td>
+<td>Paljenje, obaveštenje, greška, Kanta; isključeni ili tihi po difoltu
+kad su glasni</td>
+<td>Jačinu sistema i <em>Utišaj</em></td>
+</tr>
+<tr class="odd">
+<td>T7</td>
+<td><strong>Efekti</strong></td>
+<td>Otvaranje i zatvaranje prozora, povlačenje ekrana, klizanje
+Trake</td>
+<td>Sve se gasi sa <em>Manje pokreta</em> i <em>Manje
+treptanja</em></td>
+</tr>
+<tr class="even">
+<td>T8</td>
+<td><strong>Pozadine</strong></td>
+<td>Mali komplet slika teme, koje crta Neo</td>
+<td>Tvoja slika uvek ima prednost</td>
+</tr>
+<tr class="odd">
+<td>T9</td>
+<td><strong>Čuvar ekrana</strong></td>
+<td>Jedan od čuvara iz Skrivene škrinje u bojama teme, ili njen
+sopstveni</td>
+<td>Ekran za zaključavanje</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td><strong>Dijanin kostim</strong></td>
+<td>Njena odeća i boje na Traci i u oblačiću</td>
+<td>Njene reči i kad govori</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td><strong>Red pri paljenju</strong></td>
+<td>Red ispod imena na ekranu pri paljenju i u tekstualnom dnevniku
+pokretanja (odeljak 3)</td>
+<td>Vreme pokretanja: crta se dok se servisi pale, nikad se ne čeka</td>
+</tr>
+<tr class="even">
+<td>T12</td>
+<td><strong>Boje i font Neo DOS-a</strong></td>
+<td>Prompt, boje, kursor</td>
+<td>Komande i ispis</td>
+</tr>
+</tbody>
+</table>
+<p>Birač tema pokazuje svaki deo sa kvačicom, pa možeš da uzmeš, na
+primer, samo skin Gramofona iz Mesingane radionice preko Neo Srebra
+(<em>kombinuj po želji</em>, kao u Workbench Prefs).</p>
+<p>Inspirisano: Winamp skinovi (Nullsoft, 1997), Kaleidoscope za
+klasični Mac OS (Greg Landweber, sredina 1990-ih), teme Appearance
+Manager-a u Mac OS 8 (1997), Amiga Workbench Prefs (1985), KDE Global
+Themes (2015).</p>
+<h2 id="2-svaka-tema-njen-skin-i-njena-vizuelizacija">2. Svaka tema,
+njen skin i njena vizuelizacija</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Skin Gramofona</th>
+<th>Njena vizuelizacija</th>
+<th>Traka napretka</th>
+<th>Dijana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Neo Srebro</strong> (podrazumevana)</td>
+<td>Platinasti plejer</td>
+<td><strong>Platinasta loptica</strong>: loptica odskakuje u ritmu</td>
+<td>Platinasta traka sa odsjajem</td>
+<td>Kao uvek</td>
+</tr>
+<tr class="even">
+<td><strong>Prvi Sto</strong></td>
+<td>Stoni radio iz 1984, naslov sa prugama</td>
+<td><strong>Pruge</strong>: pruge rastu sa jačinom</td>
+<td>Traka sa prugama</td>
+<td>Sa leptir-mašnom</td>
+</tr>
+<tr class="odd">
+<td><strong>Kristal</strong></td>
+<td>Stakleni plejer</td>
+<td><strong>Prizma</strong>: svetlo se u ritmu deli na boje</td>
+<td>Staklena cev</td>
+<td>U laganom staklenom ogrtaču</td>
+</tr>
+<tr class="even">
+<td><strong>Visok kontrast</strong></td>
+<td>Krupan, jednostavan, crno-beli ili belo-crni</td>
+<td><strong>Stubići</strong>: debeli stubići, bez zamućenja pokreta</td>
+<td>Debela traka sa tekstom</td>
+<td>Jednostavna kontura</td>
+</tr>
+<tr class="odd">
+<td><strong>ICE Look</strong></td>
+<td>Četvorobojni QL panel</td>
+<td><strong>Microdrive</strong>: petlja trake u četiri boje</td>
+<td>Četvorobojni blokovi</td>
+<td>U QL džemperu</td>
+</tr>
+<tr class="even">
+<td><strong>SymbOS Look</strong></td>
+<td>Kompaktan 8-bitni panel</td>
+<td><strong>Rasterske linije</strong>: linije boja u stilu CPC-a</td>
+<td>Traka od blokova</td>
+<td>Veličine piksela</td>
+</tr>
+<tr class="odd">
+<td><strong>Ambient Look</strong></td>
+<td>Brušeni sivi metal</td>
+<td><strong>Tečni metal</strong>: meki hromirani talasi</td>
+<td>Metalna traka</td>
+<td>U sivoj duksi</td>
+</tr>
+<tr class="even">
+<td><strong>Workbench Look</strong></td>
+<td>Četvorobojni Amiga panel</td>
+<td><strong>Copper trake</strong>: trake boja uz muziku</td>
+<td>Plavo-narandžasta traka</td>
+<td>Sa Boing loptom</td>
+</tr>
+<tr class="odd">
+<td><strong>AmigaOS 4 Look</strong></td>
+<td>Reaction panel</td>
+<td><strong>Boing 3D</strong>: osenčena lopta na podu sa mrežom</td>
+<td>Zaobljena traka</td>
+<td>U modernom Amiga stilu</td>
+</tr>
+<tr class="even">
+<td><strong>Zlatni ormarić</strong></td>
+<td>Arkadni džuboks</td>
+<td><strong>Attract mod</strong>: varnice od žetona i cifre
+rezultata</td>
+<td>Zlatna traka sa žetonom</td>
+<td>U arkadnoj jakni</td>
+</tr>
+<tr class="odd">
+<td><strong>GEOS Look</strong></td>
+<td>1-bitni panel</td>
+<td><strong>Dither</strong>: crno-beli šabloni</td>
+<td>Traka sa šarom</td>
+<td>1-bitni crtež</td>
+</tr>
+<tr class="even">
+<td><strong>Spectrum Look</strong></td>
+<td>Panel sa gumenim tasterima</td>
+<td><strong>Pruge okvira</strong>: pruge učitavanja u ritmu</td>
+<td>Duga-traka</td>
+<td>Sa prugom u bojama duge</td>
+</tr>
+<tr class="odd">
+<td><strong>Siva kancelarija</strong></td>
+<td>Sivi 3D panel</td>
+<td><strong>Ekvilajzer</strong>: klasični zeleni stubići</td>
+<td>Blokovi u udubljenoj kutiji</td>
+<td>U kancelarijskoj odeći</td>
+</tr>
+<tr class="even">
+<td><strong>Staklo</strong></td>
+<td>Providni okrugli panel</td>
+<td><strong>Aurora</strong>: meki talasi boja</td>
+<td>Zelena traka koja svetli</td>
+<td>U mekom sjaju</td>
+</tr>
+<tr class="odd">
+<td><strong>Retro prozor</strong></td>
+<td>Panel od 16 boja</td>
+<td><strong>Zvezdano polje</strong>: zvezde lete, brže kad je
+glasnije</td>
+<td>Plavi blokovi</td>
+<td>U 16 boja</td>
+</tr>
+<tr class="even">
+<td><strong>Čisto sivo</strong></td>
+<td>Clearlooks panel</td>
+<td><strong>Analizator spektra</strong>: jednostavni stubići</td>
+<td>Plava traka</td>
+<td>Mirna</td>
+</tr>
+<tr class="odd">
+<td><strong>Meki dok</strong></td>
+<td>Zaobljen mek panel</td>
+<td><strong>Mehurići</strong>: meki krugovi koji se dižu</td>
+<td>Zaobljena traka</td>
+<td>Sa slušalicama</td>
+</tr>
+<tr class="even">
+<td><strong>Inje</strong></td>
+<td>Zamućen panel</td>
+<td><strong>Sneg</strong>: pahulje se vrte uz bas</td>
+<td>Svetla traka</td>
+<td>Sa šalom</td>
+</tr>
+<tr class="odd">
+<td><strong>GEM Look</strong></td>
+<td>Panel GEM dijaloga</td>
+<td><strong>Fuji linije</strong>: linije se šire kao zraci</td>
+<td>Siva traka</td>
+<td>U zelenom i sivom</td>
+</tr>
+<tr class="even">
+<td><strong>MiNT Look</strong></td>
+<td>Panel sa 3D objektima</td>
+<td><strong>Plazma</strong>: plazma polje kao u starim demoima</td>
+<td>3D traka</td>
+<td>Sa kačketom</td>
+</tr>
+<tr class="odd">
+<td><strong>Štamparski sto</strong></td>
+<td>Slagačka kasa sa slovima</td>
+<td><strong>Kiša slova</strong>: slova padaju u ritmu</td>
+<td>Lenjir sa mm</td>
+<td>Sa mastilom na nosu</td>
+</tr>
+<tr class="even">
+<td><strong>Lila kontroler</strong></td>
+<td>Okrugla četvorobojna dugmad</td>
+<td><strong>Pod u stilu Mode 7</strong>: nagnut pod koji pulsira</td>
+<td>Četvorobojna traka</td>
+<td>Sa kontrolerom</td>
+</tr>
+<tr class="odd">
+<td><strong>Turbo crna</strong></td>
+<td>Crni hromirani panel</td>
+<td><strong>Linije brzine</strong>: plave linije jure</td>
+<td>Crvena ili plava traka</td>
+<td>U patikama</td>
+</tr>
+<tr class="even">
+<td><strong>Noćna mačka</strong></td>
+<td>Panel sa tastaturom</td>
+<td><strong>Svetlosni šou</strong>: svetlosni sintisajzer u stilu
+Jaguara</td>
+<td>Crveno-narandžasta traka</td>
+<td>Sa mačjim ušima</td>
+</tr>
+<tr class="odd">
+<td><strong>Mesingana radionica</strong></td>
+<td>Mesingani fonograf sa trubom</td>
+<td><strong>Parne orgulje</strong>: cevi i manometri</td>
+<td>Manometar</td>
+<td>Mesingane naočare</td>
+</tr>
+<tr class="even">
+<td><strong>Anarho</strong></td>
+<td>Crni kasetofon, crveni VU metri</td>
+<td><strong>Piratski signal</strong>: crveni osciloskop sa rezovima</td>
+<td>Crvena signalna linija</td>
+<td>Crna duksa, crveni šal</td>
+</tr>
+<tr class="odd">
+<td><strong>Osternostalgie</strong></td>
+<td>Bež plastični kasetofon</td>
+<td><strong>Orbita Sputnjika</strong>: satelit pišti u krugu oko
+ritma</td>
+<td>Traka plana</td>
+<td>Kosmonaut</td>
+</tr>
+</tbody>
+</table>
+<p>Nova tema dobija svoj red pre nego što je prihvaćena; provera tema u
+alatima upozori kad neki deo nedostaje i pokaže šta se uzima iz Neo
+Srebra. Inspirisano: MilkDrop (Ryan Geiss, 2001), projectM (2003), Atari
+Jaguar Virtual Light Machine (Jeff Minter, 1994), Amigin copper (1985),
+efekti demo scene (od 1980-ih).</p>
+<h2 id="3-slogani-dok-se-sistem-diže-red-pri-paljenju">3. Slogani dok se
+sistem diže (red pri paljenju)</h2>
+<p>Predlog vlasnika (2. decembar 2026): slogani se ispisuju dok se
+sistem diže.</p>
+<ul>
+<li>Ispod imena <em>Neo Boing Platinum OS</em> na ekranu pri paljenju,
+jedan kratak red sitnim slovima: po difoltu lajtmotiv, a pri sledećim
+paljenjima jedan od <em>Napred u prošlost</em>, <em>Nadograđena
+nostalgija</em>, <em>Premotaj. Razvij. Ubrzaj.</em>, redova Neo Zena (<a
+href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a>) ili red same teme (T11). Na
+engleskom kad je sistem na engleskom.</li>
+<li>U tekstualnom dnevniku pokretanja (<code>BOOTLOG</code>) isti red se
+pojavi jednom, posle reda <code>Release</code>.</li>
+<li><strong>Ne košta vreme pokretanja.</strong> Red crta ekran pri
+paljenju dok se servisi pale; ništa ga ne čeka, a na veoma sporom
+računaru se preskoči. Podešavanja → Paljenje → <em>Pokaži red pri
+paljenju</em>, uključeno po difoltu; <em>Isti red svaki put</em> za one
+koji žele mir.</li>
+<li>Ide uz posao na brzini pokretanja (cilj ispod 5 sekundi na NVMe-u,
+<a href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>).</li>
+<li>Inspirisano: redovi sa verzijom Kickstart-a i Workbench-a na
+AmigaOS-u (1985), ekran pri pokretanju Windows-a 95 (1995), „Welcome to
+Mac OS” sa ikonama proširenja u Mac OS 8 (1997), <code>fortune</code> na
+UNIX-u (1979).</li>
+</ul>
+<h2 id="4-koraci-kodiranja-i-procena">4. Koraci kodiranja i procena</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>425</td>
+<td>Delovi kompleta T1 do T12 u fajlu teme, rezerve iz Neo Srebra,
+provera tema u alatima, <em>kombinuj po želji</em> u biraču tema</td>
+</tr>
+<tr class="even">
+<td>426</td>
+<td>Skinovi i jedna vizuelizacija za svaku temu iz tabele gore (na
+formatu skina iz koraka 384 i zajedničkim crtačima: stubići, čestice,
+linije, polja šejdera)</td>
+</tr>
+<tr class="odd">
+<td>427</td>
+<td>Red pri paljenju na ekranu i u <code>BOOTLOG</code>-u, lista na oba
+jezika, podešavanje; uz posao na brzini pokretanja. <strong>Prvi deo
+urađen kao koraci 445 i 446 (3. decembar 2026):</strong> red na ekranu
+pri paljenju i u <code>BOOTLOG</code>-u, oba jezika, bira ga sat;
+podešavanje u Podešavanjima i sopstveni red teme (T11) dolaze sa Neo
+Kitom</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>5,5 čovek-meseci</strong>: format kompleta i birač 1,
+skinovi i vizuelizacije za još 24 teme 4 (zajednički crtači drže svaki
+mali), red pri paljenju 0,5. Potrebni su koraci 222 do 224 (Neo Kit i
+fajl teme) i 384. Bez novih programa.</p>
+<p>Vidi i: <a href="THEMES.sr.html">THEMES.sr.md</a>, <a
+href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a>, <a
+href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>, <a
+href="MUSIC.sr.html">MUSIC.sr.md</a>, <a
+href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>.</p>
+</body>
+</html>

@@ -94,6 +94,22 @@ Još tri teme nad istim fajlom teme (K7); detalji i zasluge u [THEMES.sr.md](THE
 
 Šta Neo Kit dobija za njih: menjanje kartica ramenim tasterima u svakom programu (K27), režime teme unutar jednog fajla teme (K28) i panel maske tastature koji svaki program može da popuni (K29). **Koraci 376 do 378 i 381** ([THEMES.sr.md](THEMES.sr.md)); skinovi Arkadne sale su koraci 379 i 380 ([GAMES.sr.md](GAMES.sr.md)).
 
+## Traka napretka prati temu (dodato 2. decembra 2026)
+
+**Danas, u kodu:** jedina traka napretka u NBPOS Lite je ona u prozoru *Zdravo* (`user/hello-window`): stalna narandžasta traka (`#C86F00`) koja se puni u deset koraka. Ona **još ne prati** temu, a samoprovera pri pokretanju proverava baš tu boju. **Traka napretka** u Neo Kit-u (K1) planirana je za korak 223, a fajl teme (K7) za korak 224; ovaj odeljak kaže kako traka uzima izgled iz teme i kako je sami menjate.
+
+| # | Šta | Kako radi | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- |
+| PB1 | **Traku crta tema** | Ključevi u fajlu teme: `progress.track`, `progress.fill`, `progress.border`, `progress.radius`, `progress.height`, `progress.style`. Svaki program koji koristi Neo Kit traku napretka menja se sa izgledom odjednom, a programi iz Linux kutije preko generisanih GTK i Qt boja | MUI podešavanja (Amiga, 1993); GTK i Qt teme |
+| PB2 | **Stil za svaki izgled** | Neo Silver: glatko punjenje sa blagim prugama; Siva kancelarija: plavi blokovi; Staklo: zelena traka sa odsjajem koji putuje; Retro prozor: ravni blokovi; Workbench: ravna plava; ICE: tačkasti raster; GEOS: šara za popunu; Spectrum: pruge učitavanja u okviru; Zlatni ormarić: zlatni delovi; Čisto sivo, Meki dok i Inje: zaobljeno glatko punjenje | Mac OS 8 Platinum (Apple, 1997); Windows NT 4.0 i 2000 (Microsoft, 1996. i 2000); Windows Vista i 7 (Microsoft, 2007. i 2009); učitavanje sa kasete na ZX Spectrumu (Sinclair Research, 1982) |
+| PB3 | **Vaša traka** | Podešavanja, *Izgled*, *Traka napretka*: „kao tema” (podrazumevano) ili bilo koji stil iz bilo kog izgleda, vaša boja, debljina i šta piše u njoj (procenat, preostalo vreme, oboje, ništa). Čuva se u `ENV:` sa ostalim podešavanjima, pa preživi promenu teme i ažuriranje | Podesivi pokazivači u MUI (Amiga, 1993); šeme boja u KDE Plasma (2014) |
+| PB4 | **Kad se vreme ne zna** | Pruga koja putuje („berberski stub”) ili blok koji šeta levo-desno; uz *Manje pokreta* stoji mirno i piše „Radim...” rečima | Berberski stub u Mac OS-u (Apple, 1980-te/1997); Windows marquee traka (Microsoft, 2000-te) |
+| PB5 | **Napredak tamo gde gledate** | Dugme programa na Traci se takođe puni, pa se dugo kopiranje vidi iz drugog prozora; Neo DOS crta tekstualnu traku `[#####.....] 50%` u bojama teme; Dijana može da šeta po dugoj traci (isključeno uz *Mir*) | Napredak na traci zadataka u Windows 7 (Microsoft, 2009); Unity launcher (Canonical, 2010) |
+| PB6 | **Pristupačnost i zabava** | Visok kontrast uvek pobeđuje temu (puno punjenje, okvir 3 px); čitač ekrana kaže svakih 10 posto; red iz *Brajanovog života* ispod dugih traka ([EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)) radi sa svakim stilom | WCAG 2.0 (2008) |
+| PB7 | **Traka prati i stanara** | Tema daje traci boje i oblik; stanar na dužnosti dodaje svoj detalj: uz Dijanu ona šeta po traci i sedne na kraju kad je gotovo, uz Zmiju (Kristal) punjenje klizi kao Zmija i njiše se u ritmu Gramofona. Paket stanara može da donese svoj detalj trake (sprajt na punjenju, animaciju za kraj), crtan samo iz sistemskih događaja. Isključeno uz *Mir* i *Manje pokreta* | Stanari ([RESIDENTS.sr.md](RESIDENTS.sr.md)); trake sa temama iznad |
+
+**Koraci kodiranja:** **436** traka napretka sa temama u Neo Kit-u (ključevi teme, stilovi iznad, nepoznato vreme, manje pokreta, čitač ekrana, podešavanje u `ENV:`), posle koraka 223 i 224; **437** napredak na dugmetu na Traci i u Neo DOS-u, a prozor *Zdravo* uzima boju trake iz teme (samoprovera pri pokretanju čita boju iz teme, a ne stalnu vrednost). Oko **1 čovek-mesec**. Demo i video: kartica „traka napretka” u demou tema, pravi se na sledećoj prekretnici (pravilo renderovanja).
+
 ## Poštovanje konzolnih brendova (dodato 29. novembra 2026)
 
 Pravilo koje je postavio Vojin, 29. novembra 2026. Važi za svaku temu sistema, svaki skin Arkadne sale, skinove režima Disk u Gramofonu, i za demoe i videe koji ih pokazuju.
@@ -106,5 +122,15 @@ Pravilo koje je postavio Vojin, 29. novembra 2026. Važi za svaku temu sistema, 
 6. **Živi, zaštitnički brendovi se ne diraju.** PlayStation izgled ni skin se ne prave (Vojin, 29. novembar 2026): brend je živ, a vlasnik ga strogo štiti. Isto važi za konzole koje se danas prodaju, osim ako vlasnik dozvoli.
 7. **Ako vlasnik brenda zatraži, izgled se menja ili uklanja**, bez rasprave.
 8. **Provera u alatima.** Alati za teme i skinove upozoravaju kad fajl koristi ime sa liste zaštićenih imena, a birač tema pokazuje zaslugu pored svakog izgleda (korak 381).
+
+## Izgledi Retrofuture i skinovi programa (dodato 30. novembra 2026)
+
+| # | Tema | Šta donosi Neo Kit-u | Inspirisano (platforma, godina) |
+| --- | --- | --- | --- |
+| K30 | **Mesingana radionica** | Okviri-ploče sa zakivcima, dugmad ventil, sočivo i zupčanik, stil manometra za svaku traku napretka i merač | Steampunk (K. W. Jeter, 1987); Bebidževa Mašina razlike (1822) |
+| K31 | **Anarho** | Šablon-pismo u naslovima, dijagonalne trake u naslovu, stil signalne linije za napredak, provera *Manje treptanja* za svaki efekat | Crveno-crna anarhosindikalizma (1930-e); pank zinovi (1970-e); sajberpank (1984) |
+| K32 | **Skinovi programa i jedna vizuelizacija** (za svaku temu) | Deo `skins/` u fajlu teme za Gramofon, Sat, Kalkulator, Merač, Neo DOS i traku alata Ormara; jedna vizuelizacija po temi. Skin menja samo izgled, nikad komande, tastere ni imena za pristupačnost | Winamp skinovi i AVS (Nullsoft, 1997. i 2000); Sonique (1998); MilkDrop (2001) |
+
+**Koraci 382 do 384** ([RETROFUTURE.sr.md](RETROFUTURE.sr.md)). K32 raste u ceo komplet teme T1 do T12 za svaku temu, koraci 425 do 427 ([THEME-KIT.sr.md](THEME-KIT.sr.md)).
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).

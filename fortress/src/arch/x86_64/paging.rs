@@ -300,6 +300,27 @@ pub fn map_device(addr: u64, size: u64) -> Result<u64, &'static str> {
     Ok(virt + (addr - first))
 }
 
+/// Maps a framebuffer for the kernel, write-combining (PWT alone selects
+/// PAT entry 1, which `pat_init` makes WC), always in the device window:
+/// the identity map would take the firmware's MTRR type, uncached on most
+/// PCs. Writes are gathered into bursts instead of one trip per pixel
+/// (step 444: the boot log on the screen of a real PC).
+pub fn map_device_wc(addr: u64, size: u64) -> Result<u64, &'static str> {
+    let end = addr.checked_add(size).ok_or("device range wraps")?;
+    let space = unsafe { (*core::ptr::addr_of_mut!(KERNEL_SPACE)).as_mut().ok_or("paging not set up")? };
+    let first = addr & !(PAGE_SIZE - 1);
+    let len = (end - first).next_multiple_of(PAGE_SIZE);
+    let virt = unsafe { DEVICE_NEXT };
+    if virt + len > DEVICE_WINDOW + DEVICE_WINDOW_SIZE {
+        return Err("device window full");
+    }
+    unsafe { DEVICE_NEXT = virt + len };
+    for off in (0..len).step_by(PAGE_SIZE as usize) {
+        space.map_4k(virt + off, first + off, WRITABLE | WRITE_THROUGH | DEVICE);
+    }
+    Ok(virt + (addr - first))
+}
+
 /// Builds and switches to the kernel's page tables. Returns the mapped size.
 pub fn init(ram_end: u64, kernel_end: u64) -> u64 {
     let limit = ram_end.max(4 << 30).next_multiple_of(SIZE_2M);

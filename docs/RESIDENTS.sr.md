@@ -22,6 +22,10 @@ Paket animacija, zvukova i pravila napravljen alatom iz Neo SDK. Samo prima doga
 | 6 | **Pravila test builda** | Zatvoreno testiranje sa imenovanim testerima, označeno TEST, sa datumom isteka. Fajlovi Zmije žive u **odvojenom paketu sa sopstvenim fajlom licence** i **ne** idu u javni GPL repozitorijum |
 | 7 | **Licence držati odvojeno** | GPL pokriva Neo-ov kod. Ne daje pravo na Zmiju, a licenca Zmije ne daje pravo nad kodom |
 
+## Mesto u Roots izgledu (3. decembar 2026)
+
+Korak 384 je napravio prazno mesto za Zmiju: `resident.guest = "running-snake-djnick"`, pored gramofona na pločici Gramofon, gde će plesati dok ploča svira u Roots izgledu. Dozvola DJ Nicka (vlasnik, 2. decembar 2026) važi za Zmiju, ne za Dijanu, koju crtamo mi. Mesto ostaje prazno dok ne stignu originalni fajl (SVG ili veliki PNG) i pismeni OK DJ Nicka; fajlovi Zmije tada dolaze kao poseban paket sa svojom licencom (tačka 6 gore) i samo popunjavaju ovo mesto.
+
 ## Redosled
 
 Prvo okvir za stanare sa Dijanom; zatim Zmija kao drugi paket, u privatnom test buildu; komercijalni uslovi se određuju tek posle testa.

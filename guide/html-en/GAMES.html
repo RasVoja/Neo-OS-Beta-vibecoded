@@ -825,9 +825,73 @@ title, LTDFM</em> in the game's music page and the end credits.</li>
 <em>Wipeout</em> (Psygnosis, PlayStation, 1995) and <em>Tony Hawk's Pro
 Skater</em> (Neversoft, 1999); the free-game rule of keeping non-free
 content in a separate package (Debian main and non-free, 1990s).</p>
-<p>Coding steps 382 to 387, about 5 person-months (<a
+<p>Coding steps 560 to 565, about 5 person-months (<a
 href="../../docs/PROGRESS.md">PROGRESS.md</a>). A demo page and a video are planned
 for a milestone (no render now).</p>
+<h3
+id="version-11-the-games-made-at-home-in-neo-added-3-december-2026">Version
+1.1: the games made at home in Neo (added 3 December 2026)</h3>
+<p><strong>Do the games need adapting?</strong> For 1.0, no: every game
+in the Open Games Pack already exists on Flathub for x86_64 (most also
+for ARM) and runs unchanged in the Linux box. Neo only adds its own
+layer around them: the name on the shelf with the "based on" line, a
+"How to play" help page, permissions through Lock (own save folder,
+sound, network only when needed), gamepad mapping and the couch mode in
+the Arcade Hall, and the <em>Bring your game files</em> page for
+OpenXcom and OpenRA. 2D games (Freeciv, OpenTTD, Widelands, Wesnoth) run
+well at once; 3D games (UFO: Alien Invasion, Warzone 2100, 0 A.D.) need
+the graphics card in the Linux box, until then software drawing,
+slow.</p>
+<p><strong>Version 1.1</strong> makes them native, without the Linux
+box, steps 566 to 571, about 24 person-months:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>566</td>
+<td>A Neo back end for SDL2 and SDL3 on Neo Kit (window, keys, mouse,
+gamepad, sound): most open games use SDL, so they build with no change
+to their code</td>
+</tr>
+<tr class="even">
+<td>567</td>
+<td>OpenGL and Vulkan for native games through Neo RTG (OpenGL through
+Zink); software drawing as the fallback</td>
+</tr>
+<tr class="odd">
+<td>568</td>
+<td>First native 2D ports: Freeciv, OpenTTD, Battle for Wesnoth,
+Widelands, Hedgewars, Frozen Bubble</td>
+</tr>
+<tr class="even">
+<td>569</td>
+<td>Native 3D ports: UFO: Alien Invasion, Warzone 2100, SuperTuxKart, 0
+A.D., FreeOrion</td>
+</tr>
+<tr class="odd">
+<td>570</td>
+<td>OpenXcom and OpenRA native with <em>Bring your game files</em>; ARM
+builds tuned for the Raspberry Pi 5 (untested until an ARM tester
+reports)</td>
+</tr>
+<tr class="even">
+<td>571</td>
+<td>Neo touches in every game: Neo Kit file dialogs, the freeze key,
+saves in <code>DOCS:Games/</code> for DeLorean, Serbian translations
+checked and sent upstream, "How to play", the Arcade Hall tile</td>
+</tr>
+</tbody>
+</table>
+<p>Small Neo patches are offered upstream where the projects accept
+them, so the ports stay easy to update through Renewal.</p>
+<p>Inspired by: the SDL ports to AmigaOS 4 and MorphOS (2000s), Haiku's
+native game ports through HaikuPorts (2010s), Steam's native Linux ports
+(Valve, 2013).</p>
 <h2 id="order">Order</h2>
 <ol type="1">
 <li>Ready-made games and Arcade through Flatpak, as soon as the Linux
@@ -840,6 +904,8 @@ box runs (needs the Linux box, sound and the games shelf).</li>
 FreeOrion and Widelands, then OpenXcom ("Defenders") with <em>Bring your
 game files</em>; the LTDFM soundtrack pack only after a written
 agreement.</li>
+<li>Version 1.1: native Neo ports of the Open Games Pack (steps 566 to
+571).</li>
 </ol>
 <p>Games use the same help rules as other programs (<a
 href="HELP.html">HELP.md</a>): the simple name, the "based on" line, and a

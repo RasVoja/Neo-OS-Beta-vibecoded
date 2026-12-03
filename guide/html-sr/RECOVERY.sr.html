@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Prva pomoć: recovery mod bez backupa particije</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="prva-pomoć-recovery-mod-bez-backupa-particije">Prva pomoć:
+recovery mod bez backupa particije</h1>
+<p><a href="../html-en/RECOVERY.html">English</a> · <strong>Srpski</strong> ·
+Analiza, 3. decembar 2026. Sve na ovoj strani je
+<strong>[lite]</strong>. Vlasnik je odobrio korake 504 do 507 3.
+decembra 2026; kod još nije pisan.</p>
+<p><strong>Pitanje:</strong> da li za krajnji recovery mod postoji
+bolje, lakše i manje rešenje od backupa cele particije, i da li backup
+particije treba da ostane kao izbor korisnika?</p>
+<p><strong>Kratak odgovor:</strong> da. Pošto je sistem
+(<code>SYS:</code>) potpisan sloj samo za čitanje sa A/B kopijama (<a
+href="ADVANCED.sr.html">ADVANCED.md</a>, X17 i Renewal), recovery ne mora
+da čuva sistem uopšte. Dovoljan je mali <strong>slot za Prvu pomoć sa
+Neo DOS-om</strong> (oko 256 MB) koji vraća sistem iz druge A/B kopije,
+sa USB sticka ili sa mreže, a podatke korisnika ne dira. Backup
+particije ostaje, ali samo kao napredni izbor u Vremeplov Spas (korak
+364, <a href="BACKUP.sr.html">BACKUP.sr.md</a>), isključen po difoltu.</p>
+<h2 id="poređenje-opcija">Poređenje opcija</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Opcija</th>
+<th>Mesto na disku</th>
+<th>Vreme (referentni PC, NVMe)</th>
+<th>Rizik</th>
+<th>Šta ostaje sačuvano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td><strong>Backup particije</strong> (slika zauzetih blokova, zstd,
+plus GPT)</td>
+<td>oko 55-70% zauzetog prostora; 80 GB zauzeto daje oko 45-55 GB</td>
+<td>snimanje i vraćanje 5-30 min, zavisi od cilja (USB stick oko 100
+MB/s, USB SSD 400+ MB/s)</td>
+<td><strong>visok</strong>: vraćanje briše sve što je novije od slike,
+vraća i stare greške; treba disk iste ili veće veličine</td>
+<td>sve, ali samo stanje od dana snimanja</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td><strong>Obnova sistema iz ISO slike</strong> (NBPOS USB stick)</td>
+<td>0 na disku; stick 32 GB (ISO danas 19 MB, za 1.0 procena 2-4
+GB)</td>
+<td>2-5 min</td>
+<td>nizak: piše samo potpisani <code>SYS:</code>, potpis se
+proverava</td>
+<td><code>ENVARC:</code>, <code>DOCS:</code>, Sto; programi se vraćaju
+sa liste</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td><strong>Minimalni recovery sa Neo DOS-om</strong> (poseban slot,
+Prva pomoć)</td>
+<td>oko 256 MB rezervisano (danas Fortress i Neo DOS staju u oko 20 MB;
+ostatak za NVMe, USB, mrežu i Wi-Fi firmware)</td>
+<td>start 3-5 s; prebacivanje na drugu A/B kopiju ispod 1 min; provera
+<code>SYS:</code> oko 30 s</td>
+<td>vrlo nizak: slot je potpisan i samo za čitanje, ništa ne piše bez
+dve potvrde</td>
+<td>sve korisničko; može i da izvuče
+<code>DOCS:</code>/<code>ENVARC:</code> u <code>.timetrip</code>
+fajl</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td><strong>Snapshot fajlova u <code>ENV:</code> ili
+<code>TEMP:</code></strong></td>
+<td>KB do nekoliko MB (10 verzija po programu u
+<code>ENVARC:</code>)</td>
+<td>sekunde</td>
+<td>ne popravlja sistem koji ne startuje; <strong><code>TEMP:</code> je
+u RAM-u i prazni se pri restartu</strong>, pa tu snapshot ne preživi
+pad</td>
+<td>samo podešavanja; to već radi korak 278</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td><strong>Reinstalacija iz paketa</strong> (Renewal i Treasury preko
+mreže)</td>
+<td>0 trajno; keš preuzimanja 1-4 GB</td>
+<td>10-40 min, zavisi od mreže</td>
+<td>srednji: treba mreža i drajver mrežne kartice u recovery-ju; zavisi
+od servera</td>
+<td><code>ENVARC:</code>, <code>DOCS:</code>, Sto; programi se ponovo
+preuzimaju</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Preporuka (dopunjena 3. decembra 2026): C, B i D
+zajedno</strong>, kao jedna automatska lestvica pokušaja (vidi ispod),
+sa C kao recovery modom, sa izvorima sistema ovim redom: druga A/B
+kopija na disku, pa USB stick (B), pa mreža (E). D ostaje kao postojeći
+sloj za podešavanja, ne kao recovery. A ostaje kao <strong>izbor
+korisnika uz objašnjenje i pristanak na zauzeće prostora</strong> u
+Vremeplov Spas, isključen po difoltu, u crvenom okviru, za one koji žele
+kompletnu sliku pre rizičnog zahvata (npr. ručno particionisanje).</p>
+<p>Isto kao tekst: backup particije (A) zauzima oko 45-55 GB za 80 GB
+zauzetog prostora, traje 5-30 minuta i ima najveći rizik jer vraća staro
+stanje i briše novije fajlove, ali čuva sve od dana snimanja. Obnova iz
+ISO slike (B) ne zauzima disk, traje 2-5 minuta, rizik je nizak, a
+čuvaju se podešavanja, dokumenti i Sto. Minimalni recovery sa Neo DOS-om
+(C) zauzima oko 256 MB, startuje za 3-5 sekundi, rizik je vrlo nizak i
+čuva sve korisničko. Snapshot u <code>ENV:</code> ili <code>TEMP:</code>
+(D) je mali i brz, ali ne popravlja sistem koji ne startuje, a
+<code>TEMP:</code> se briše pri restartu. Reinstalacija iz paketa (E) ne
+zauzima disk trajno, traje 10-40 minuta i zavisi od mreže. Preporučujemo
+C, a A zadržavamo kao napredni izbor.</p>
+<h2 id="zašto-c-a-ne-backup-particije">Zašto C, a ne backup
+particije</h2>
+<ol type="1">
+<li><strong>Sistem nikad ne treba backup.</strong> <code>SYS:</code> je
+potpisan, samo za čitanje, i ima A/B kopiju. Kvar sistema se popravlja
+zamenom kopije, ne vraćanjem stare slike.</li>
+<li><strong>Podaci su mali i već čuvani.</strong> <code>ENVARC:</code>
+ima 10 verzija po programu (korak 278), a Vremeplov čuva
+<code>DOCS:</code>, <code>ENVARC:</code> i Sto u <code>.timetrip</code>
+fajlu (koraci 361-363).</li>
+<li><strong>Slika particije stari.</strong> Svaki dan posle snimanja je
+izgubljen pri vraćanju, a vraćaju se i stare greške.</li>
+<li><strong>256 MB umesto desetina GB</strong>, i bez posebnog diska
+iste veličine.</li>
+</ol>
+<h2
+id="automatska-obnova-korak-po-korak-dopuna-vlasnika-3-decembar-2026">Automatska
+obnova, korak po korak (dopuna vlasnika, 3. decembar 2026)</h2>
+<p>Vlasnik želi što više mogućnosti, a obnovu brzu i automatsku, iz više
+izvora. Zato Prva pomoć, <code>ENV</code> snapshot i obnova iz ISO
+instalacije rade kao <strong>jedan proces</strong>: pokušava se korak po
+korak, od najbržeg i najmanjeg, dok sistem ne krene. Posle svakog
+pokušaja sistem se startuje i proverava; ako uspe, lestvica staje i
+Dijana kaže koji je korak pomogao.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Pokušaj</th>
+<th>Izvor</th>
+<th>Vreme</th>
+<th>Dodatno mesto</th>
+<th>Šta se menja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Podešavanja kao poslednji put kad je radilo</strong></td>
+<td><code>ENVARC:</code> snapshot iz poslednjeg uspešnog starta (10
+verzija po programu, korak 278)</td>
+<td>sekunde</td>
+<td>0 (već postoji)</td>
+<td>samo podešavanja; sadašnja idu u stranu, ne brišu se</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Bezbedan start</strong></td>
+<td>isti sistem, bez start stavki, podrazumevani izgled (X2)</td>
+<td>5-10 s</td>
+<td>0</td>
+<td>ništa; samo se ne pokreću dodaci</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Prethodni sistem (A/B)</strong></td>
+<td>druga kopija <code>SYS:</code> na disku</td>
+<td>ispod 1 min</td>
+<td>0 (već postoji)</td>
+<td>aktivna kopija sistema</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Obnova iz ISO instalacije</strong></td>
+<td>NBPOS USB ključ, ili lokalna kopija ISO-a ako ju je korisnik
+uključio</td>
+<td>2-5 min</td>
+<td>0 sa ključem; 2-4 GB za lokalnu kopiju (po izboru)</td>
+<td>samo <code>SYS:</code>, potpis se proverava</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Obnova sa mreže</strong></td>
+<td>Renewal i Treasury</td>
+<td>10-40 min</td>
+<td>keš 1-4 GB, privremeno</td>
+<td><code>SYS:</code> i programi sa liste</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Stani i pitaj</strong></td>
+<td>Prva pomoć sa Neo DOS-om</td>
+<td>odmah</td>
+<td>0</td>
+<td>ništa: nudi <em>Spasi moje fajlove</em> i opcije ispod</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao tekst: prvo se vraćaju podešavanja iz poslednjeg uspešnog
+starta (sekunde, bez dodatnog mesta), pa bezbedan start (5-10 sekundi),
+pa prethodni sistem iz A/B kopije (ispod minuta), pa obnova iz ISO
+instalacije sa ključa ili iz lokalne kopije ako je korisnik uključi (2-5
+minuta), pa obnova sa mreže (10-40 minuta). Ako ništa ne uspe, Prva
+pomoć staje i pita korisnika. Lestvica nikad ne dira <code>DOCS:</code>
+ni Sto.</p>
+<ul>
+<li><strong>Kad kreće sama:</strong> posle tri neuspela starta zaredom.
+Korisnik može da je isključi ili da skrati lestvicu (Podešavanja › Ovaj
+računar › Prva pomoć).</li>
+<li><strong>Svaki korak i ručno:</strong> u meniju Prve pomoći svaki
+pokušaj je i posebna stavka, pa korisnik bira koji hoće, bez lestvice
+(<code>FIRSTAID AUTO</code>, <code>FIRSTAID STEP 3</code>).</li>
+<li><strong>Dnevnik:</strong> svaki pokušaj se upisuje u
+<code>BOOTLOG</code> i u kratak izveštaj koji Dijana pokaže posle
+starta.</li>
+</ul>
+<h3
+id="opcije-koje-traju-dugo-ili-zauzimaju-mnogo-mesta-samo-uz-pristanak">Opcije
+koje traju dugo ili zauzimaju mnogo mesta: samo uz pristanak</h3>
+<p>Ove opcije nisu deo automatske lestvice. Korisnik ih uključuje sam,
+posle kratkog objašnjenja koje kaže <strong>koliko mesta zauzimaju i
+koliko traju</strong>, i potvrđuje pristanak na zauzeće prostora:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Opcija</th>
+<th>Zauzeće</th>
+<th>Vreme</th>
+<th>Zašto bi je neko uključio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Lokalna kopija ISO instalacije</strong></td>
+<td>2-4 GB (procena za 1.0)</td>
+<td>2-5 min za obnovu</td>
+<td>korak 4 radi i bez USB ključa i mreže</td>
+</tr>
+<tr class="even">
+<td><strong>Slika particije</strong> (Vremeplov Spas, korak 364)</td>
+<td>55-70% zauzetog prostora (80 GB zauzeto, oko 45-55 GB)</td>
+<td>5-30 min</td>
+<td>potpuna slika pre rizičnog zahvata, npr. ručnog particionisanja</td>
+</tr>
+<tr class="odd">
+<td><strong>Više <code>ENVARC:</code> snapshota</strong> (više od 10 po
+programu)</td>
+<td>nekoliko MB do stotinak MB</td>
+<td>sekunde</td>
+<td>duža istorija podešavanja</td>
+</tr>
+</tbody>
+</table>
+<p>Ekran pristanka primer: <em>„Slika particije će zauzeti oko 48 GB na
+disku USB1 (Samsung T7, 1 TB). Snimanje traje oko 12 minuta. Vraćanje
+briše sve što je novije od slike. Pristajem / Ne sada."</em></p>
+<h2 id="kako-prva-pomoć-radi">Kako Prva pomoć radi</h2>
+<ul>
+<li><strong>Ulaz:</strong> drži <strong>Esc</strong> na Neo splash
+ekranu, stavka <strong>Prva pomoć</strong> u boot meniju (X2);
+automatski posle tri neuspela starta zaredom (ideja Android A/B i
+ChromeOS).</li>
+<li><strong>Ekran:</strong> Neo DOS sa jednostavnim menijem od pet
+stavki, i ikona <strong>zelenog krsta</strong> (ISO 7010 znak za prvu
+pomoć). <strong>Crveni krst se ne koristi</strong>, jer je zaštićen
+Ženevskim konvencijama.</li>
+<li><strong>Stavke i Neo DOS komande (<code>PRVAPOMOC</code> je srpski
+alias za <code>FIRSTAID</code>):</strong>
+<ol type="1">
+<li><em>Startuj prethodni sistem</em>: <code>SYSSWAP</code> (A/B).</li>
+<li><em>Proveri sistem</em>: <code>SYSCHECK</code> (potpis i heš
+<code>SYS:</code>).</li>
+<li><em>Obnovi sistem</em>: <code>RENEW FROM USB0:</code> ili
+<code>RENEW FROM NET:</code> (B ili E).</li>
+<li><em>Spasi moje fajlove</em>: <code>RESCUE DOCS TO USB0:</code>
+(pravi <code>.timetrip</code> iz <code>DOCS:</code>,
+<code>ENVARC:</code> i Stola).</li>
+<li><em>Vrati podešavanja na fabrička</em> za jedan program ili sve:
+<code>ENV RESET</code> (stara podešavanja idu u stranu, ne brišu
+se).</li>
+</ol></li>
+<li><strong>Napredno (crveni okvir):</strong> Vremeplov Spas, slika
+particije i GPT (opcija A), dve potvrde kao u Instaleru.</li>
+<li><strong>Novo pravilo za funkcije:</strong> Prva pomoć dobija ikonu u
+start meniju i stavku u pull-down meniju (<em>Sistem › Prva
+pomoć...</em>), koja objašnjava kako se ulazi pri startu i nudi
+<em>Restartuj u Prvu pomoć</em>.</li>
+</ul>
+<h2 id="srpski-aspekt">Srpski aspekt</h2>
+<ul>
+<li><strong>Ime:</strong> <em>Prva pomoć</em> (EN <em>First Aid</em>).
+Pomoćni ekran: „Hitna 194 je za ljude, Prva pomoć je za računar." (194
+je broj Hitne pomoći u Srbiji.)</li>
+<li>Dijana kao dežurna sestra na ekranu Prve pomoći, sa zelenim krstom
+(crtamo je mi).</li>
+<li>Poruka posle uspešne obnove: „Preživeli smo i gore." (radna verzija,
+za potvrdu vlasnika).</li>
+</ul>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Platforma, godina</th>
+<th>Šta uzimamo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>macOS Recovery (Recovery HD) i Internet Recovery</td>
+<td>Mac OS X 10.7 Lion, 2011</td>
+<td>mali recovery deo na disku i obnova sistema sa mreže</td>
+</tr>
+<tr class="even">
+<td>Windows Recovery Environment (WinRE)</td>
+<td>Windows Vista, 2007</td>
+<td>automatski ulaz posle neuspelih startova</td>
+</tr>
+<tr class="odd">
+<td>Android A/B (seamless) ažuriranja</td>
+<td>Android 7.0, 2016</td>
+<td>povratak na drugu kopiju sistema</td>
+</tr>
+<tr class="even">
+<td>ChromeOS recovery stick i Powerwash</td>
+<td>ChromeOS, oko 2011 (za proveru)</td>
+<td>obnova sa sticka, podaci odvojeni od sistema</td>
+</tr>
+<tr class="odd">
+<td>Haiku boot opcije i ranija stanja paketa</td>
+<td>Haiku R1/beta1, 2018 (za proveru)</td>
+<td>start iz ranijeg stanja sistema iz boot menija</td>
+</tr>
+<tr class="even">
+<td>AmigaOS Kickstart u ROM-u i Early Startup Control</td>
+<td>Amiga, 1985 i 1990</td>
+<td>sistem koji se ne može pokvariti, meni pri startu</td>
+</tr>
+<tr class="odd">
+<td>Fedora Silverblue (OSTree)</td>
+<td>Fedora 2018</td>
+<td>rollback cele kopije sistema</td>
+</tr>
+</tbody>
+</table>
+<h2 id="koraci-504-do-507-odobreno-3-decembra-2026">Koraci 504 do 507
+(odobreno 3. decembra 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>504</td>
+<td>Slot Prve pomoći: potpisan, samo za čitanje, oko 256 MB; Instaler ga
+pravi; stavka u boot meniju; automatska lestvica obnove (ENVARC:
+snapshot, bezbedan start, A/B, ISO, mreža) posle 3 neuspela starta</td>
+</tr>
+<tr class="even">
+<td>505</td>
+<td>Neo DOS: <code>FIRSTAID</code>/<code>PRVAPOMOC</code>,
+<code>SYSCHECK</code>, <code>SYSSWAP</code>,
+<code>RENEW FROM USB0:/NET:</code>, <code>RESCUE DOCS TO</code>,
+<code>ENV RESET</code>,
+<code>FIRSTAID AUTO</code>/<code>FIRSTAID STEP n</code></td>
+</tr>
+<tr class="odd">
+<td>506</td>
+<td>Prozor Prve pomoći (zeleni krst, Dijana), ikona u start meniju,
+stavka u pull-down meniju, ekrani pristanka za lokalnu kopiju ISO-a i
+sliku particije, help SR i EN</td>
+</tr>
+<tr class="even">
+<td>507</td>
+<td>Testovi u QEMU (pokvaren <code>SYS:</code>, pokvarena podešavanja,
+tri neuspela starta, svaki korak lestvice) i lista za REAL-PC-TEST</td>
+</tr>
+</tbody>
+</table>
+<p>Procena: oko <strong>4 čoveko-meseca</strong>. Vremeplov Spas (korak
+364, <a href="BACKUP.sr.html">BACKUP.sr.md</a>) ostaje kakav jeste, sa
+slikom particije kao naprednim izborom.</p>
+</body>
+</html>

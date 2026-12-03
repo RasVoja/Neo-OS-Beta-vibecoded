@@ -255,6 +255,7 @@ pub fn reset_register() -> Option<(u16, u8)> {
 
 /// Switches the machine off (sleep state S5). Returns only if it did not.
 pub fn power_off() {
+    crate::console::flush();
     let Some(a) = get().filter(|a| a.can_power_off()) else { return };
     let (typ_a, typ_b) = a.s5.unwrap_or((0, 0));
     unsafe {

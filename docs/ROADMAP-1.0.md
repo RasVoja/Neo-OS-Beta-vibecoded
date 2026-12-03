@@ -1,0 +1,237 @@
+# The road to 1.0: every step in order of priority
+
+**English** · [Srpski](ROADMAP-1.0.sr.md) · Plan, 29 November 2026.
+
+The owner asked (29 November 2026): *"Prioritise and apply all the listed OS inspirations in the roadmap."* Since 18 November 2026 more than 230 coding steps (138 to 443) were planned on many pages, each from one inspiration. This page puts all of them into **one order of work** for Neo Boing Platinum OS Lite 1.0, with an estimate in person-months (pm) and a state for every group. The step lists on the other pages stay as they are; this page only says **what comes first**.
+
+Everything in groups 1 to 5 is **[lite]**: software for ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept apart.
+
+## Where we are
+
+```
+Coding steps done:  138 of 443 planned   [##################----------------------------------]  36 %
+Work done:          about 45.1 pm of the 5 350 pm estimate for 1.0   [#---------]  0.84 %
+```
+
+Step 138 (Restart) is done (PR #121); steps 139 to 147 follow in the same coding batch. On the owner's wish the **ICE Look moves forward**: steps 148 and 149 (a simple look chooser, then the ICE Look as its first look) come right after that batch, long before the theme editor.
+
+## The order of work
+
+The rule for the order: **first what stops testing on the owner's PC** (AMD Threadripper PRO 3945WX, ASUS WRX80, 64 GB, Intel Arc B580, 1920 x 1080), **then what the first ISO with a desk, Dijana and basic programs needs**, then keeping your data and help, then looks, then the advanced and modern ideas. A step from a later group can be done earlier when it is small and something in an earlier group needs it.
+
+| # | Group | Steps | About | State |
+| --- | --- | --- | --- | --- |
+| 1 | Testing on the Threadripper and Arc B580, and the early ICE Look | 138 to 149, 438, 442, 298 to 303, 331, 333 to 336, 339 to 344 | 83.3 pm | 138 done, the rest planned |
+| 2 | The ISO milestone: desk, Dijana, basic programs, first-start tutorial | 150 to 159, 168 to 173, 194 to 197, 206 to 209, 222 to 232, 366 to 369, 372 to 374, 443 | 64.7 pm | the desk, Dijana on the Bar and her Bin are done (steps 1 to 137); the rest planned |
+| 3 | Keeping your data: backup, settings, Renewal, help kept fresh | 277 to 280, 361 to 365 | 20 pm | `ENV:` and `ENVARC:` in Neo DOS done (steps 134 to 136); the rest planned |
+| 4 | Themes and skins (a small preview now; demos and videos at milestones) | 267, 285, 304 to 309, 312, 316 to 324, 328, 370 to 371, 376 to 381, 439 to 441 | 23 pm | planned |
+| 5 | Advanced ideas and modern inspirations | the other [lite] steps, listed below | 372 pm | planned |
+| 6 | Not for 1.0 or concept hardware, kept apart | none | not counted | ideas only |
+| | **Groups 1 to 5** | | **about 563 pm** | |
+
+Steps added after 30 November 2026 (for example Roots 382 to 388, Osternostalgie, Neo Zen 390 to 396, Grim Reaper 490 to 494, CPU profiles 495 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md), First Aid recovery 504 to 507 in [RECOVERY.md](RECOVERY.md), faster boot and the boot screen 444 to 447) fall into the groups by the same rule and are described in [PROGRESS.md](PROGRESS.md); they are not listed again here. Numbers 438 to 443 were 382 to 387 before and were changed so they do not clash with Roots.
+
+These are estimates, not measured work. They are the planned steps only; the 5 350 pm estimate for 1.0 also holds the base system (the move to Genode on seL4, drivers, the Linux box, translations, tests). Steps 355 to 443 are not yet added to the 5 350 pm.
+
+### Group 1: what stops testing on the owner's PC
+
+The owner tests every ISO on the Threadripper with the Arc B580. Anything that makes a test session hard (no restart without the power button, windows that cannot be resized, no way to save what the screen shows, no sound, the wrong screen size, a disk that cannot be written) comes first.
+
+| Steps | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 138 | **Restart** in the Neo menu and **Ctrl+Neo+Neo** (Ctrl+Amiga+Amiga) | Amiga Ctrl+Amiga+Amiga reset (Commodore, 1985) | 0.5 pm | done (PR #121) |
+| 139 | **Resize** by the window edge, double click on the title to maximise | Mac OS zoom box (Apple, 1987); Windows 95 edges (1995) | 0.5 pm | planned |
+| 140 | **`GRAB:`**, the screen recorder, saving to `TEMP:` and to FAT32 or NTFS sticks | Amiga screen grabbers (1980s, to be checked) | 0.5 pm | planned |
+| 141 | **`TEMP:` cleaning by itself** at start and when space runs low | AmigaOS `T:` in `RAM:` (1985) | 0.3 pm | planned |
+| 142 | First-start **tutorial** from the Help menu (first slice of step 366) | Mac OS Guided Tour (Apple, 1980s), AmigaGuide (1992) | 0.5 pm | planned |
+| 143 | **Pointer** white with a black edge (first slice of steps 370 and 371) | Amiga Workbench pointer editor (1985) | 0.3 pm | planned |
+| 144 | **Guru Meditation** screen: a crash says what happened, with a code and a calm way back | Amiga Guru Meditation (Commodore, 1985); RISC OS error boxes (Acorn, 1987) | 0.5 pm | first part done (2 December 2026); the desk window is steps 490 to 494 |
+| 145 | Grey Office (NT 4.0 and 2000) and Clear Grey (MATE) as a small preview (slice of steps 316 and 319, group 4) | Windows NT 4.0 (1996), MATE (2011) | 0.5 pm | planned |
+| 146 | **Sound**: HDA → ALSA → PipeWire, the first slice of Sonic Weapon | Amiga AHI (1996), ALSA (1998), PipeWire (2017) | 1.5 pm | planned |
+| 147 | Widget face of a program (first slice of step 325, group 5) | BeOS Replicants (1998) | 0.5 pm | planned |
+| **148** | **Look chooser** (simple, fully optional, for now): at start, before the desk, a small list *Neo Silver* or *ICE Look*; the choice is kept in `ENVARC:look`; a new choice takes effect after a restart (step 138) or *Restart the desk*, the way a Linux login screen lets you pick the desktop for the next session | Linux display managers (GDM, LightDM session menu, 2000s); Amiga Early Startup Control (Kickstart 2.0, 1990) | 0.5 pm | planned |
+| **149** | **ICE Look, early edition**, the first look the chooser offers: paper, ink, strip and border colours (Q1), the ICE 4 and ICE 8 palettes (Q2), square windows with a coloured border (Q4), the Move, Resize, Sleep and Esc gadgets drawn QL-style (Q5), and the **RESET** item (Q12, below). The desk's fixed colours become a small palette record, the first piece of the one theme file of step 224 | QL ICE (Eidersoft, 1985); QJump Pointer Environment (1986); Sinclair QL reset button (1984) | 1 pm | early edition done: palette, ICE colours, SETENV look ice, Neo+L, Neo menu item (3 December 2026); gadgets, ICE 8 and RESET not yet |
+| **438** | **Facelifting on the fly**: change the look from the Bar; the desk saves every open window, logs out and back in by itself in a few seconds and puts you back where you stopped, in the new look. Works for every coded theme. Step 148 stays the start-time chooser | GNOME and KDE session restore (2000s); Mac OS X Lion Resume (Apple, 2011); Linux login session menu (2000s) | 1.5 pm | planned |
+| **442** | **`AVAIL` the Amiga way**: like AmigaDOS `AVAIL` with its CHIP and FAST columns, it shows **VRAM** (graphics card memory, the CHIP of today), **RAM** (system memory, the FAST) and **DISK**, with an optional wink line (`AVAIL FUN`: *"Plenty of CHIP left, Guru stays asleep"*); `MEM` keeps its GB and percent | AmigaDOS `AVAIL` (Commodore, 1985) | 0.3 pm | planned |
+| no number | Fixes from every new Threadripper report (always first, in the next coding round) and threads on every processor | AmigaOS Exec (1985) | 1 pm | planned |
+| 331 | Sonic Weapon core: the best mode found by itself, Everyday and Studio profiles | AHI (1996), PipeWire (2017) | 3.5 pm | planned |
+| 333 to 336 | **Neo RTG**: one capability record, a light native display driver (Intel Xe first, for the Arc B580), fallbacks 800 x 600, 1024 x 768, 1920 x 1080, highest refresh | CyberGraphX (Amiga, 1995), Picasso96 (Amiga, 1996) | 20 pm | planned |
+| 339 to 344 | **Native file system** and handlers: FAT32, exFAT, NTFS and ext4 read and write, the read-only system volume | Amiga FFS (1988), PFS3 (1990s), SFS (1998), ZFS (2005), btrfs (2009) | 34 pm | planned |
+| 298 to 303 | NVMe with a queue per core, DMA through the IOMMU, Resizable BAR to the Arc | Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019) | 14 pm | planned |
+
+### Group 2: the ISO milestone
+
+The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs, and it greets a new user with a tutorial. The desk with windows, screens, the Bar, Dijana's tips and her Bin are done (steps 1 to 137).
+
+| Steps | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 222 to 228 | Neo Kit gadgets, one theme file, Neo icons, thumbnails, one notification server, iconify | MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000s) | 11 pm | planned |
+| 366 to 369 | Help for the whole system (Do it, Learn it, Watch it, Open it), the first-start tutorial, *If you are coming from…* | AmigaGuide (1992), Mac OS Balloon Help (1991) | 10 pm | planned |
+| 372 to 374 | Language next to the clock, English or Serbian Latin at first start, bilingual Neo DOS | Amiga Locale (1992) | 5 pm | planned |
+| 150 to 159 | Accessibility: high contrast, keyboard only, Orca over AT-SPI2, 100 to 300 percent scale, reduced motion | WCAG 2.0 (2008), GNOME AT-SPI (2000s) | 8 pm (this page's estimate) | planned |
+| 206 to 209 | Tasks, Caretaker and the temperature by the clock | AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar (1987) | 4 pm | planned |
+| 229 to 232 | The Installer with a plan in words and undo, driver and firmware offers | Haiku Installer (2000s), fwupd (2015) | 10 pm | planned |
+| 168 to 173 | First everyday programs through Flatpak, with Lock rules | Flatpak (2015) | 8 pm | planned |
+| **443** | **Meter** with the same VRAM, RAM and DISK bars, and an animated **lightning bolt** that grows with the load of the processors and the graphics card (a calm still picture with *Reduced motion*) | MUI animated images and gauges (Amiga, 1990s, to be checked); Workbench memory gauge (Amiga, 1985) | 0.7 pm | planned |
+| 194 to 197 | Quill in three modes, export to HTML, PDF, EPUB | Dreamweaver (1997), YAM editor (Amiga, 1995) | 8 pm | planned |
+
+### Group 3: keeping your data, and help kept fresh
+
+| Steps | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 361 to 365 | **Backup** (DeLorean; the name is under review): one file, restore with a picture of the past, a rescue partition | Apple Time Machine (2007), Amiga backup tools (to be checked) | 12 pm | planned |
+| 277 to 278 | Per-program `ENV:` and `ENVARC:` with ten versions and backup | AmigaOS `ENV:`/`ENVARC:` (1990) | 3 pm | Neo DOS part done (134 to 136) |
+| 279 to 280 | Renewal with one button and differential updates | Grunch (MorphOS, around 2012) | 5 pm | planned |
+| always | Help, the tutorial and *If you are coming from…* updated with every change (owner's rule, 29 November 2026) | | in every step | rule |
+
+### Group 4: themes and skins
+
+A small preview now; HTML demos and videos only at milestones.
+
+| Steps | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 267, 285 | The rest of the **ICE Look** (stipples Q3, loose items Q6, the ICE desk Q7, the Neo QL font Q8, pointer Q9, sounds Q10, keys Q11; the early edition is step 149), SymbOS Look, ICE rules in the dark and high-contrast themes | QL ICE (Eidersoft, 1985), QJump Pointer Environment (1986), SymbOS (2006) | 1.5 pm | planned |
+| 375 | Not used: the ICE Look restart planned here first was moved into step 149 | | | moved |
+| 304 to 309 | Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum | MorphOS, AmigaOS 3.1 (1994), AmigaOS 4.1 (2008), Neo Geo (1990), GEOS (1986), ZX Spectrum 128 (1986) | 5 pm | planned |
+| 316 to 324 | Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT, Press Desk | Windows NT 4.0 (1996), Vista (2007), MATE (2011), Zorin OS (2009), Deepin (2015), Atari GEM (1985), Calamus (1987) | 6 pm | planned (145 is the preview) |
+| 312, 328 | CD player skins (Platinum, CDTV, CD32, 3DO) and music widget skins | 3DO (1993), CDTV (1991), Winamp (1997) | 2 pm | planned |
+| 370 to 371 | Pointer per theme, 1x, 2x, 3x, editor | Amiga pointer editor (1985) | 2 pm | planned (143 is the first slice) |
+| **439** | **Theme Central**: detailed settings and customising of every look, with a small, simple **theme editor** (colours, gadgets) that has an **icon editor** and a **pixel editor**; it takes the place of the step 148 chooser for detailed work | Amiga IconEdit (Workbench, 1985); Kaleidoscope (Mac OS, 1990s); Appearance Manager (Mac OS 8, 1997) | 3 pm | planned |
+| **440** | **OS and console time machine**: one click turns the whole desk into the look of a classic system or console era (QL, Amiga, Atari, Mac, Neo Geo and the rest), **every function stays**; it is only a look, through step 438, and the backup (step 361) keeps your chosen look with your settings | Neo's own; Kaleidoscope (Mac OS, 1990s) | 1 pm | planned |
+| **441** | **Themes skin the system programs**: a theme can carry skins for Gramophone (the music player first), Disc mode, Meter and Calculator, and **one music visualisation of its own** in its style (QL paper and ink bars, Amiga copper bars, Neo Geo gold sparks) | Winamp skins (1997); Winamp AVS (2000); MilkDrop (2001); projectM (2003) | 2.5 pm | planned |
+| 376 to 381 | Console looks, Arcade Hall skins, console support | see [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K27 to K29 | see that page | planned |
+
+### Group 5: advanced ideas and modern inspirations
+
+In order inside the group: what other parts need comes first (Plan 9 `p9fs` before Guests, Neo Kit before Smart Drop).
+
+| Steps | What | Inspired by (platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 355 to 360 | Window to my Neo, Home Server, Guests, Guardian (crashed drivers restarted), Neo Recipe, Trust colours, permission card, live captions | Friend OS (2014), FlowOS (2020s), HexOS (2024), AnyVM, MINIX 3 (2005), Redox (2015), Theseus (2020), NixOS (2003), Qubes OS (2012), Fuchsia (2016) | 11.5 pm | planned |
+| 160 to 167 | `p9fs`, namespaces, Neo Plumber | Plan 9 (Bell Labs, 1992) | 6 pm | planned |
+| 190 to 193 | Smart Drop, the Shelf | NeXTSTEP Shelf (1989), RISC OS drag and drop (1987) | 4 pm (this page's estimate) | planned |
+| 345 to 354 | Atari ideas, p.OS tidy-up, Amithlon classic session, Neo Anywhere | Atari TOS (1985), FreeMiNT (1998), p.OS (1990s), Amithlon (2002), Amiga Anywhere (2000s) | 29 pm | planned |
+| 337 to 338 | Neo for Retro PC (early x86_64, Core 2, older ARM) | | 4 pm | planned |
+| 233 to 244 | Boot menu, Startup Editor, Stack & Tile, scripting bridge, network printing, union folders | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 pm | planned |
+| 245 to 250 | Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` | AmigaDOS (1985), MorphOS (2000s) | 5 pm | planned |
+| 251 to 257 | Two web engines, FinalBurn Neo, pixel art mode, Gramophone Production, Lock a folder | FinalBurn Neo (2019), Deluxe Paint (1985) | 16 pm | planned |
+| 258 to 266, 268 to 269 | Neo BASIC | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 pm | planned |
+| 270 to 273 | Modules checked before use, task groups | OS-9 (Microware, 1979) | 6 pm | planned |
+| 274 to 276, 281 to 284 | `NIL:`, `PIPE:`, `TCP:`, `SPEAK`, AutoTune, screen savers, news widget | AmigaDOS handlers (1985), AmRSS (Amiga), Amiga `SPEAK:` (1985) | 10 pm | planned |
+| 286 to 291 | Video: FFV1, proxies, AV1 on the Arc, *Convert to…* | Cinelerra (2002), DaVinci Resolve (2010s), MovieShop (Amiga, 1995) | 9 pm | planned |
+| 292 to 297 | Arcade Hall | Neo Geo (1990), 3DO (1993), CD32 (1993), EmulationStation (2012), Attract-Mode (2013) | 8 pm | planned |
+| 310 to 311, 313 to 315 | Disc mode in Gramophone | 3DO CD Player (1993), CDTV (1991), VLM (Jaguar CD, 1995) | 5 pm | planned |
+| 325 to 327, 329 to 330, 332 | Widget mode, media keys, voice commands, pro sound cards | BeOS Replicants (1998), Android widgets (2009), Apple Pro Keyboard (2000) | 11 pm | planned |
+| 174 to 189 | DreamCatcher, Together programs, SchoolDesk, Weather, Collection, Spectrum box | Mind maps, OBS (2012), Jitsi (2003), Mixxx (2001), FreeTube (2018) | 34 pm | planned |
+| 198 to 205 | Letter, Talk, live files, SchoolDesk class view | YAM (Amiga, 1995), Iris (MorphOS, 2008), WookieChat (Amiga), LocalSend (2022), Veyon | 16 pm | planned |
+| 210 to 214 | Map | Organic Maps (2021), OpenStreetMap (2004) | 10 pm | planned |
+| 215 to 221 | Mount an ISO by right-click, breadcrumb bar, Clips, emulation in a window | MorphOS (2000s) | 9 pm | planned |
+| no number yet | Several monitors and video walls | | 18 pm | planned |
+| no number yet | AmigaOS feature set (AROS layer, Zune, Wanderer, Directory Opus 5, FS-UAE) | AmigaOS (1985 to 1994), AROS (1995) | 106 pm | planned |
+| no number yet | Classic Mac look and software | System 7 (Apple, 1991), Lisa (1983) | 13 pm | planned |
+
+### Group 6: kept apart, not in the 1.0 count
+
+- **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
+- **Claude integration**: distant future, not guaranteed.
+- **AxRT** for AROS programs, **Lite on phones**: 2.0.
+- **Live language switching of every open window**: 1.5, 2.0 at the latest.
+- **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
+- **Neo Retro i686** (32-bit PCs): only an idea.
+- **ARM (Raspberry Pi 5)**: the ARM branch has an untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until an ARM tester reports.
+
+## Inspirations → steps
+
+Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
+
+| Source | Platform | Year | Steps | Group |
+| --- | --- | --- | --- | --- |
+| AmigaOS Exec, tasks and messages | Amiga | 1985 | threads on every processor, 206, 268 to 269 | 1, 2, 5 |
+| Ctrl+Amiga+Amiga reset | Amiga | 1985 | 138 | 1 |
+| Guru Meditation | Amiga | 1985 | 144 | 1 |
+| `T:` in `RAM:` | Amiga | 1985 | 141 | 1 |
+| `ENV:` and `ENVARC:` | AmigaOS 2.0 | 1990 | 134 to 136 (done), 148, 277 to 278 | 1, 3 |
+| `$VER:` and `VERSION` | AmigaOS | 1985, 1990 | 137 (done) | done |
+| AmigaDOS handlers `NIL:`, `PIPE:`, `SPEAK:` | Amiga | 1985 | 274 to 276 | 5 |
+| AmigaDOS `ASSIGN`, `#?`, templates | Amiga | 1985 | 245 to 250 | 5 |
+| Screen drag, slide into the Bar | Amiga | 1985 | 128 to 129 (done) | done |
+| Early Startup Control | Amiga Kickstart 2.0 | 1990 | **148** | 1 |
+| AmigaGuide | Amiga | 1992 | 142, 366 to 369 | 1, 2 |
+| Locale | AmigaOS 2.1 | 1992 | 372 to 374 | 2 |
+| AHI | Amiga | 1996 | 146, 331 to 332 | 1, 5 |
+| CyberGraphX, Picasso96 (RTG) | Amiga | 1995, 1996 | 333 to 336 | 1 |
+| FFS, SFS, PFS3 | Amiga | 1988, 1998, 1990s | 339 to 344 | 1 |
+| MUI, MagicWB | Amiga | 1993 | 222 to 228 | 2 |
+| Workbench 3.1, AROS | Amiga, open source | 1994, 1995 | 305 | 4 |
+| AmigaOS 4.1, Reaction | Amiga | 2008 | 304 | 4 |
+| ARexx | Amiga | 1987 | 233 to 244 | 5 |
+| YAM, WookieChat | Amiga | 1995, 2000s | 198 to 202 | 5 |
+| MovieShop, VLab Motion | Amiga | 1995 | 286 to 291 | 5 |
+| CDTV, CD32 | Amiga | 1991, 1993 | 292 to 297, 310 to 315 | 4, 5 |
+| AmigaOS feature set (Zune, Wanderer, DOpus 5, FS-UAE) | Amiga | 1985 to 1994 | no number yet | 5 |
+| Ambient, Grunch, Iris, ISO mount, Clips | MorphOS | 2000s, about 2012 | 215 to 221, 279 to 280, 304 | 3, 4, 5 |
+| p.OS, Amithlon, Amiga Anywhere | Amiga | 1990s, 2002, 2000s | 351 to 354 | 5 |
+| SuperBASIC, QDOS keys | Sinclair QL | 1984 | 258 to 266 | 5 |
+| QL reset button | Sinclair QL | 1984 | **149** | 1 |
+| ICE | Sinclair QL | 1985 | **149**, 267, 285 | 1, 4 |
+| Pointer Environment | Sinclair QL | 1986 | **149**, 267 | 1, 4 |
+| Login screen session menu | Linux (GDM, LightDM) | 2000s | **148**, **438** | 1 |
+| Session restore, Resume | GNOME, KDE, Mac OS X | 2000s, 2011 | **438** | 1 |
+| AmigaDOS `AVAIL` (CHIP and FAST) | Amiga | 1985 | **442** | 1 |
+| MUI animated images, Workbench gauge | Amiga | 1985, 1990s | **443** | 2 |
+| IconEdit, Kaleidoscope, Appearance Manager | Amiga, Mac OS | 1985, 1990s, 1997 | **439**, **440** | 4 |
+| Winamp skins and AVS, MilkDrop, projectM | Windows, Linux | 1997 to 2003 | **441** | 4 |
+| Toolkit II | Sinclair QL | 1986 | 258 to 266 | 5 |
+| ZX Spectrum 128, Spectrum Next, NextBASIC | Sinclair, Spectrum Next | 1986, 2017 | 258 to 266, 308 | 4, 5 |
+| BASIC 65 | MEGA65 | 2020 | 258 to 266 | 5 |
+| SymbOS | Amstrad CPC | 2006 | 267, 269 | 4, 5 |
+| GEOS | Commodore 64 | 1986 | 307 | 4 |
+| OS-9 | Microware | 1979 | 270 to 273 | 5 |
+| Atari TOS and GEM, FreeMiNT, N.AES, Calamus | Atari ST | 1985, 1998, 1987 | 322 to 324, 345 to 350 | 4, 5 |
+| Lisa Office System, System 7, Platinum | Apple | 1983, 1991, 1997 | 139, Neo Silver, First Desk | 1, 4 |
+| Time Machine | Apple | 2007 | 361 to 365 | 3 |
+| Pro Keyboard media keys | Apple | 2000 | 329 to 330 | 5 |
+| BeOS Replicants, Deskbar | BeOS | 1998, 1996 | 147, 206 to 209, 325 to 327 | 1, 2, 5 |
+| Haiku Stack & Tile | Haiku | 2010 | 233 to 244 | 5 |
+| RISC OS iconbar, errors, drag and drop | Acorn | 1987 | 144, 190 to 193, 206 to 209 | 1, 2, 5 |
+| NeXTSTEP Shelf | NeXT | 1989 | 190 to 193 | 5 |
+| Plan 9 | Bell Labs | 1992 | 160 to 167, 298 to 303 | 1, 5 |
+| io_uring | Linux | 2019 | 298 to 303 | 1 |
+| ALSA, PipeWire | Linux | 1998, 2017 | 146, 331 | 1 |
+| GNOME 2, MATE, Zorin OS, Ubuntu Dock, Deepin | Linux | 2002 to 2017 | 145, 319 to 321 | 1, 4 |
+| Windows NT 4.0, 2000, 3.1, 95, ME, Vista, 7 | Microsoft | 1992 to 2009 | 145, 316 to 318 | 1, 4 |
+| Neo Geo MVS and AES | SNK | 1990 | 292 to 297, 306 | 4, 5 |
+| 3DO | The 3DO Company | 1993 | 292 to 297, 310 to 315 | 4, 5 |
+| EmulationStation, Attract-Mode | Linux | 2012, 2013 | 292 to 297 | 5 |
+| Winamp, AmigaAMP | Windows, Amiga | 1997 | 327 to 328 | 4, 5 |
+| Android widgets, Live Caption | Google | 2009, 2019 | 325, 360 | 5 |
+| Friend OS, FlowOS | web | 2014, 2020s | 355 | 5 |
+| HexOS | Eshtek | 2024 | 356 | 5 |
+| AnyVM | | 2020s | 357 | 5 |
+| MINIX 3, Redox, Theseus | | 2005, 2015, 2020 | 358 | 5 |
+| NixOS | | 2003 | 358 | 5 |
+| Qubes OS | | 2012 | 359 | 5 |
+| Fuchsia | Google | 2016 | 359 | 5 |
+| Dreamweaver, MetalWeb, RocketCake | | 1997, 2000s | 194 to 197 | 2 |
+| LocalSend, Veyon | | 2022, 2010s | 201 to 205 | 5 |
+| Organic Maps, OpenStreetMap | | 2021, 2004 | 210 to 214 | 5 |
+| Cinelerra, DaVinci Resolve | Linux, Blackmagic | 2002, 2010s | 286 to 291 | 5 |
+| WCAG 2.0, AT-SPI2 and Orca | W3C, GNOME | 2008 | 150 to 159 | 2 |
+| Flatpak | Linux | 2015 | 168 to 173 | 2 |
+| fwupd | Linux | 2015 | 229 to 232 | 2 |
+
+## New: the ICE Look comes early, with a look chooser and its own Restart (steps 148 and 149)
+
+The owner asked (29 November 2026): *"Where is my QL theme, and is there a restart in it?"* and then *"Move the ICE Look much closer, to what I can reach in the next steps, before the theme editor and the central theme manager, as a fully optional, temporary GUI chooser. On Linux you can change the GUI after logging in again."*
+
+**Where the QL theme is.** It is the **ICE Look** ([THEMES.md](THEMES.md), parts Q1 to Q11). It was planned for step 267, after Neo Kit and the theme file. Until today it had **no restart of its own**: the Restart of step 138 works in every look, but nothing drew it the QL way.
+
+**What changes, in simple words.**
+
+1. **Step 148, the look chooser.** When NBPOS starts, before the desk, a small window can show two looks: *Neo Silver* (the usual one) and *ICE Look*. You pick one with the arrow keys or the mouse; if you do nothing, the last choice starts after 3 seconds. The choice is written to `ENVARC:look`, so it is remembered. You can also change it from Neo DOS: `SETENV look ice SAVE`. Like a Linux login screen, where you choose the desktop for the next session, **the new look takes effect after a restart** (step 138) or *Restart the desk*; nothing changes while you work. It is fully optional (off with `SETENV lookchooser off SAVE`) and temporary: the theme editor and the central theme manager (steps 224 and 309) take its place later.
+2. **Step 149, the ICE Look early edition.** The desk's colours, today fixed in the program, become a small palette record with two entries, Neo Silver and ICE Look. ICE Look brings paper, ink, strip and border colours, the ICE 4 and ICE 8 palettes, square windows with a coloured border, and the Move, Resize, Sleep and Esc gadgets drawn QL-style. The rest of the ICE Look (stipples, the ICE desk, the Neo QL font, sounds) stays in step 267.
+3. **Restart in the ICE Look (part Q12).** A **RESET** item in the ICE desk-tray, a small square in the strip colour, after the reset button on the side of the Sinclair QL (1984). Clicking it asks the same question as Restart in the Neo menu (step 138), drawn as a QL information window: *Restart*, *Shut down*, *Cancel*. The keys are the same in every look: **Ctrl+Neo+Neo** (Ctrl+Amiga+Amiga), **Ctrl+Alt+Del** and **Ctrl+Neo+Esc**. As an optional homage, after a restart in the ICE Look the start screen can ask *F1 Desk · F2 Neo DOS*, after the QL's F1 and F2 question at power on (1984); off by default, 3 seconds at most.
+
+No new program: the chooser is part of the start, the look is part of the desk. About 1.5 pm for both steps. A small preview picture comes with step 149; an HTML demo and a video only at a milestone.
+
+Inspired by: Linux display manager session menus (GDM and LightDM, 2000s); Amiga Early Startup Control (Kickstart 2.0, 1990); Sinclair QL reset button and F1/F2 start question (Sinclair Research, 1984); QL ICE (Eidersoft, 1985); QJump Pointer Environment information windows (1986).

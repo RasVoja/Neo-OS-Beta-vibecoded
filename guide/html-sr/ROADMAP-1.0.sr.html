@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Put do 1.0: svi koraci po redu važnosti</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="put-do-10-svi-koraci-po-redu-važnosti">Put do 1.0: svi koraci po
+redu važnosti</h1>
+<p><a href="../../docs/ROADMAP-1.0.md">English</a> · <strong>Srpski</strong> ·
+Plan, 29. novembar 2026.</p>
+<p>Vlasnik je tražio (29. novembra 2026): <em>„Prioritizuj i primeni sve
+navedene inspiracije OS-a u roadmapu.”</em> Od 18. novembra 2026. na
+mnogo strana isplanirano je više od 230 koraka kodiranja (138 do 443),
+svaki iz jedne inspiracije. Ova strana ih stavlja u <strong>jedan
+redosled rada</strong> za Neo Boing Platinum OS Lite 1.0, sa procenom u
+čovek-mesecima (č-m) i stanjem za svaku grupu. Spiskovi koraka na drugim
+stranama ostaju kakvi jesu; ova strana samo kaže <strong>šta ide
+prvo</strong>.</p>
+<p>Sve u grupama 1 do 5 je <strong>[lite]</strong>: softver za obične
+x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.</p>
+<h2 id="gde-smo">Gde smo</h2>
+<pre><code>Urađeni koraci kodiranja:  138 od 443 planiranih   [##################----------------------------------]  36 %
+Urađen posao:              oko 45,1 č-m od procene od 5 350 č-m za 1.0   [#---------]  0,84 %</code></pre>
+<p>Korak 138 (Restart) je gotov (PR #121); koraci 139 do 147 slede u
+istoj seriji. Po želji vlasnika <strong>ICE Look ide napred</strong>:
+koraci 148 i 149 (jednostavan izbor izgleda, pa ICE Look kao prvi izgled
+u njemu) dolaze odmah posle te serije, mnogo pre uređivača tema.</p>
+<h2 id="redosled-rada">Redosled rada</h2>
+<p>Pravilo za redosled: <strong>prvo ono što smeta testiranju na
+vlasnikovom računaru</strong> (AMD Threadripper PRO 3945WX, ASUS WRX80,
+64 GB, Intel Arc B580, 1920 x 1080), <strong>zatim ono što traži prvi
+ISO sa stolom, Dijanom i osnovnim programima</strong>, zatim čuvanje
+podataka i pomoć, zatim izgledi, pa napredne i moderne ideje. Korak iz
+kasnije grupe može ranije kad je mali i kad ga nešto iz ranije grupe
+traži.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Grupa</th>
+<th>Koraci</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Testiranje na Threadripper-u i Arc B580, i rani ICE Look</td>
+<td>138 do 149, 438, 442, 298 do 303, 331, 333 do 336, 339 do 344</td>
+<td>83,3 č-m</td>
+<td>138 gotov, ostalo planirano</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>ISO prekretnica: sto, Dijana, osnovni programi, tutorijal pri prvom
+paljenju</td>
+<td>150 do 159, 168 do 173, 194 do 197, 206 do 209, 222 do 232, 366 do
+369, 372 do 374, 443</td>
+<td>64,7 č-m</td>
+<td>sto, Dijana na Traci i njena Kanta su gotovi (koraci 1 do 137);
+ostalo planirano</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Čuvanje podataka: bekap, podešavanja, Obnova, pomoć uvek sveža</td>
+<td>277 do 280, 361 do 365</td>
+<td>20 č-m</td>
+<td><code>ENV:</code> i <code>ENVARC:</code> u Neo DOS-u gotovi (koraci
+134 do 136); ostalo planirano</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Teme i skinovi (sada mali preview; demoi i videi na
+prekretnicama)</td>
+<td>267, 285, 304 do 309, 312, 316 do 324, 328, 370 do 371, 376 do 381,
+439 do 441</td>
+<td>23 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Napredne ideje i moderne inspiracije</td>
+<td>ostali [lite] koraci, spisak ispod</td>
+<td>372 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Nije za 1.0 ili je konceptni hardver, odvojeno</td>
+<td>nema</td>
+<td>ne broji se</td>
+<td>samo ideje</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Grupe 1 do 5</strong></td>
+<td></td>
+<td><strong>oko 563 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Koraci dodati posle 30. novembra 2026 (na primer Roots 382 do 388,
+Osternostalgie, Neo Zen 390 do 396, Grim Reaper 490 do 494, CPU profili
+495 do 503 u <a href="CPU-PROFILES.sr.html">CPU-PROFILES.sr.md</a>, Prva
+pomoć 504 do 507 u <a href="RECOVERY.sr.html">RECOVERY.sr.md</a>, brži
+boot i ekran pri paljenju 444 do 447) svrstani su u grupe po istom
+pravilu i opisani u <a href="../../docs/PROGRESS.md">PROGRESS.md</a>; ovde nisu
+ponovo nabrojani. Brojevi 438 do 443 su ranije bili 382 do 387 i
+promenjeni su da se ne sudaraju sa Roots-om.</p>
+<p>Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena
+od 5 350 č-m za 1.0 sadrži i osnovni sistem (prelazak na Genode na seL4,
+drajvere, Linux kutiju, prevode, testove). Koraci 355 do 443 još nisu
+dodati u 5 350 č-m.</p>
+<h3 id="grupa-1-šta-smeta-testiranju-na-vlasnikovom-računaru">Grupa 1:
+šta smeta testiranju na vlasnikovom računaru</h3>
+<p>Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što
+otežava testiranje (nema restarta bez dugmeta za struju, prozori ne mogu
+da se razvuku, ne može da se sačuva ono što je na ekranu, nema zvuka,
+pogrešna veličina ekrana, disk na koji ne može da se piše) ide prvo.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Koraci</th>
+<th>Šta</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>138</td>
+<td><strong>Restart</strong> u Neo meniju i
+<strong>Ctrl+Neo+Neo</strong> (Ctrl+Amiga+Amiga)</td>
+<td>Amiga reset Ctrl+Amiga+Amiga (Commodore, 1985)</td>
+<td>0,5 č-m</td>
+<td>gotovo (PR #121)</td>
+</tr>
+<tr class="even">
+<td>139</td>
+<td><strong>Promena veličine</strong> povlačenjem ivice prozora, dupli
+klik na naslov za uvećanje</td>
+<td>Mac OS kutija za uvećanje (Apple, 1987); ivice u Windows-u 95
+(1995)</td>
+<td>0,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>140</td>
+<td><strong><code>GRAB:</code></strong>, snimač ekrana, čuva u
+<code>TEMP:</code> i na FAT32 ili NTFS stikove</td>
+<td>Amiga programi za snimanje ekrana (1980-te, treba proveriti)</td>
+<td>0,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>141</td>
+<td><strong><code>TEMP:</code> se sam čisti</strong> pri startu i kad
+ponestane mesta</td>
+<td>AmigaOS <code>T:</code> u <code>RAM:</code> (1985)</td>
+<td>0,3 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>142</td>
+<td><strong>Tutorijal</strong> pri prvom paljenju iz menija Pomoć (prvi
+deo koraka 366)</td>
+<td>Mac OS Guided Tour (Apple, 1980-te), AmigaGuide (1992)</td>
+<td>0,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>143</td>
+<td><strong>Pokazivač</strong> beli sa crnom ivicom (prvi deo koraka 370
+i 371)</td>
+<td>Amiga Workbench uređivač pokazivača (1985)</td>
+<td>0,3 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>144</td>
+<td>Ekran <strong>Guru Meditation</strong>: pad kaže šta se desilo, sa
+kodom i mirnim putem nazad</td>
+<td>Amiga Guru Meditation (Commodore, 1985); RISC OS prozori sa greškom
+(Acorn, 1987)</td>
+<td>0,5 č-m</td>
+<td>prvi deo gotov (2. decembar 2026), prozor na stolu su koraci 490 do
+494</td>
+</tr>
+<tr class="even">
+<td>145</td>
+<td>Grey Office (NT 4.0 i 2000) i Clear Grey (MATE) kao mali preview
+(deo koraka 316 i 319, grupa 4)</td>
+<td>Windows NT 4.0 (1996), MATE (2011)</td>
+<td>0,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>146</td>
+<td><strong>Zvuk</strong>: HDA → ALSA → PipeWire, prvi deo Sonic
+Weapon-a</td>
+<td>Amiga AHI (1996), ALSA (1998), PipeWire (2017)</td>
+<td>1,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>147</td>
+<td>Vidžet oblik programa (prvi deo koraka 325, grupa 5)</td>
+<td>BeOS Replicants (1998)</td>
+<td>0,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td><strong>148</strong></td>
+<td><strong>Izbor izgleda</strong> (jednostavan, potpuno izborni,
+privremeni): pri startu, pre stola, mali spisak <em>Neo Srebro</em> ili
+<em>ICE Look</em>; izbor se čuva u <code>ENVARC:look</code>; novi izbor
+važi posle restarta (korak 138) ili <em>Ponovo pokreni sto</em>, kao što
+Linux ekran za prijavu bira radno okruženje za sledeću sesiju</td>
+<td>Linux menadžeri prijave (GDM, LightDM meni sesije, 2000-te); Amiga
+Early Startup Control (Kickstart 2.0, 1990)</td>
+<td>0,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td><strong>149</strong></td>
+<td><strong>ICE Look, rano izdanje</strong>, prvi izgled koji izbor
+nudi: boje papira, mastila, trake i okvira (Q1), palete ICE 4 i ICE 8
+(Q2), četvrtasti prozori sa okvirom u boji (Q4), gedžeti Pomeri,
+Veličina, Uspavaj i Esc u QL stilu (Q5) i stavka <strong>RESET</strong>
+(Q12, ispod). Fiksne boje stola postaju mali zapis palete, prvi komad
+jedinstvenog fajla teme iz koraka 224</td>
+<td>QL ICE (Eidersoft, 1985); QJump Pointer Environment (1986); Sinclair
+QL dugme za reset (1984)</td>
+<td>1 č-m</td>
+<td>rano izdanje gotovo: paleta, ICE boje, SETENV look ice, Neo+L,
+stavka u Neo meniju (3. decembar 2026); gedžeti, ICE 8 i RESET još
+nisu</td>
+</tr>
+<tr class="odd">
+<td><strong>438</strong></td>
+<td><strong>Facelifting u letu</strong>: promeniš izgled sa Trake; sto
+sačuva svaki otvoren prozor, sam se odjavi i ponovo prijavi za nekoliko
+sekundi i vrati te tamo gde si stao, u novom izgledu. Radi za svaku
+kodiranu temu. Korak 148 ostaje izbor pri startu</td>
+<td>Vraćanje sesije u GNOME-u i KDE-u (2000-te); Mac OS X Lion Resume
+(Apple, 2011); meni sesije na Linux ekranu za prijavu (2000-te)</td>
+<td>1,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td><strong>442</strong></td>
+<td><strong><code>AVAIL</code> na Amiga način</strong>: kao AmigaDOS
+<code>AVAIL</code> sa kolonama CHIP i FAST, pokazuje
+<strong>VRAM</strong> (memorija grafičke kartice, današnji CHIP),
+<strong>RAM</strong> (sistemska memorija, FAST) i <strong>DISK</strong>,
+sa izbornim redom za šalu (<code>AVAIL FUN</code>: <em>„CHIP-a ima
+napretek, Guru i dalje spava”</em>); <code>MEM</code> zadržava GB i
+procente</td>
+<td>AmigaDOS <code>AVAIL</code> (Commodore, 1985)</td>
+<td>0,3 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>bez broja</td>
+<td>Popravke iz svakog novog Threadripper izveštaja (uvek prve, u
+sledećoj rundi) i niti na svakom procesoru</td>
+<td>AmigaOS Exec (1985)</td>
+<td>1 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>331</td>
+<td>Jezgro Sonic Weapon-a: sam nalazi najbolji režim, profili
+Svakodnevni i Studio</td>
+<td>AHI (1996), PipeWire (2017)</td>
+<td>3,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>333 do 336</td>
+<td><strong>Neo RTG</strong>: jedan zapis mogućnosti, lak nativni
+drajver za ekran (prvo Intel Xe, za Arc B580), rezervni režimi 800 x
+600, 1024 x 768, 1920 x 1080, najveće osvežavanje</td>
+<td>CyberGraphX (Amiga, 1995), Picasso96 (Amiga, 1996)</td>
+<td>20 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>339 do 344</td>
+<td><strong>Sopstveni fajl sistem</strong> i handleri: FAT32, exFAT,
+NTFS i ext4 za čitanje i pisanje, sistemski volumen samo za čitanje</td>
+<td>Amiga FFS (1988), PFS3 (1990-te), SFS (1998), ZFS (2005), btrfs
+(2009)</td>
+<td>34 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>298 do 303</td>
+<td>NVMe sa redom po jezgru, DMA kroz IOMMU, Resizable BAR do Arc-a</td>
+<td>Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019)</td>
+<td>14 č-m</td>
+<td>planirano</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grupa-2-iso-prekretnica">Grupa 2: ISO prekretnica</h3>
+<p>ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i
+nekoliko osnovnih programa, i novog korisnika dočekuje tutorijalom. Sto
+sa prozorima, ekranima, Trakom, Dijaninim savetima i njenom Kantom je
+gotov (koraci 1 do 137).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Koraci</th>
+<th>Šta</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>222 do 228</td>
+<td>Neo Kit gedžeti, jedan fajl teme, Neo ikone, sličice, jedan server
+obaveštenja, spuštanje u ikonu</td>
+<td>MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000-te)</td>
+<td>11 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>366 do 369</td>
+<td>Pomoć za ceo sistem (Uradi, Nauči, Pogledaj, Otvori), tutorijal pri
+prvom paljenju, <em>Ako dolaziš sa…</em></td>
+<td>AmigaGuide (1992), Mac OS Balloon Help (1991)</td>
+<td>10 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>372 do 374</td>
+<td>Jezik pored sata, engleski ili srpska latinica pri prvom paljenju,
+dvojezični Neo DOS</td>
+<td>Amiga Locale (1992)</td>
+<td>5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>150 do 159</td>
+<td>Pristupačnost: visok kontrast, samo tastatura, Orca preko AT-SPI2,
+razmera 100 do 300 posto, smanjeno kretanje</td>
+<td>WCAG 2.0 (2008), GNOME AT-SPI (2000-te)</td>
+<td>8 č-m (procena ove strane)</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>206 do 209</td>
+<td>Zadaci, Domar i temperatura pored sata</td>
+<td>AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar
+(1987)</td>
+<td>4 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>229 do 232</td>
+<td>Instalater sa planom rečima i poništavanjem, ponuda drajvera i
+firmvera</td>
+<td>Haiku Installer (2000-te), fwupd (2015)</td>
+<td>10 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>168 do 173</td>
+<td>Prvi svakodnevni programi preko Flatpak-a, sa pravilima Brave</td>
+<td>Flatpak (2015)</td>
+<td>8 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td><strong>443</strong></td>
+<td><strong>Merač</strong> sa istim trakama VRAM, RAM i DISK, i
+animiranom <strong>munjom</strong> koja raste sa opterećenjem procesora
+i grafičke kartice (mirna slika kad je uključeno <em>Smanjeno
+kretanje</em>)</td>
+<td>MUI animirane slike i merači (Amiga, 1990-te, treba proveriti);
+merač memorije u Workbench-u (Amiga, 1985)</td>
+<td>0,7 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>194 do 197</td>
+<td>Pero u tri režima, izvoz u HTML, PDF, EPUB</td>
+<td>Dreamweaver (1997), YAM uređivač (Amiga, 1995)</td>
+<td>8 č-m</td>
+<td>planirano</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grupa-3-čuvanje-podataka-i-pomoć-uvek-sveža">Grupa 3: čuvanje
+podataka, i pomoć uvek sveža</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Koraci</th>
+<th>Šta</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>361 do 365</td>
+<td><strong>Bekap</strong> (DeLorean; ime se preispituje): jedan fajl,
+vraćanje sa slikom prošlosti, particija za spas</td>
+<td>Apple Time Machine (2007), Amiga programi za bekap (treba
+proveriti)</td>
+<td>12 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>277 do 278</td>
+<td><code>ENV:</code> i <code>ENVARC:</code> po programu sa deset
+verzija i bekapom</td>
+<td>AmigaOS <code>ENV:</code>/<code>ENVARC:</code> (1990)</td>
+<td>3 č-m</td>
+<td>deo u Neo DOS-u gotov (134 do 136)</td>
+</tr>
+<tr class="odd">
+<td>279 do 280</td>
+<td>Obnova sa jednim dugmetom i diferencijalna ažuriranja</td>
+<td>Grunch (MorphOS, oko 2012)</td>
+<td>5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>uvek</td>
+<td>Pomoć, tutorijal i <em>Ako dolaziš sa…</em> ažuriraju se sa svakom
+promenom (pravilo vlasnika, 29. novembar 2026)</td>
+<td></td>
+<td>u svakom koraku</td>
+<td>pravilo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grupa-4-teme-i-skinovi">Grupa 4: teme i skinovi</h3>
+<p>Sada mali preview; HTML demoi i videi samo na prekretnicama.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Koraci</th>
+<th>Šta</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>267, 285</td>
+<td>Ostatak <strong>ICE Look-a</strong> (šare Q3, slobodne stavke Q6,
+ICE sto Q7, font Neo QL Q8, pokazivač Q9, zvuci Q10, tasteri Q11; rano
+izdanje je korak 149), SymbOS Look, pravila ICE-a u tamnoj i kontrastnoj
+temi</td>
+<td>QL ICE (Eidersoft, 1985), QJump Pointer Environment (1986), SymbOS
+(2006)</td>
+<td>1,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>375</td>
+<td>Ne koristi se: restart za ICE Look prvo planiran ovde prebačen je u
+korak 149</td>
+<td></td>
+<td></td>
+<td>prebačeno</td>
+</tr>
+<tr class="odd">
+<td>304 do 309</td>
+<td>Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS,
+Spectrum</td>
+<td>MorphOS, AmigaOS 3.1 (1994), AmigaOS 4.1 (2008), Neo Geo (1990),
+GEOS (1986), ZX Spectrum 128 (1986)</td>
+<td>5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>316 do 324</td>
+<td>Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM,
+MiNT, Press Desk</td>
+<td>Windows NT 4.0 (1996), Vista (2007), MATE (2011), Zorin OS (2009),
+Deepin (2015), Atari GEM (1985), Calamus (1987)</td>
+<td>6 č-m</td>
+<td>planirano (145 je preview)</td>
+</tr>
+<tr class="odd">
+<td>312, 328</td>
+<td>Skinovi CD plejera (Platinum, CDTV, CD32, 3DO) i muzičkog
+vidžeta</td>
+<td>3DO (1993), CDTV (1991), Winamp (1997)</td>
+<td>2 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>370 do 371</td>
+<td>Pokazivač po temi, 1x, 2x, 3x, uređivač</td>
+<td>Amiga uređivač pokazivača (1985)</td>
+<td>2 č-m</td>
+<td>planirano (143 je prvi deo)</td>
+</tr>
+<tr class="odd">
+<td><strong>439</strong></td>
+<td><strong>Centrala tema</strong>: detaljna podešavanja i
+prilagođavanje svakog izgleda, sa malim, jednostavnim <strong>uređivačem
+tema</strong> (boje, gedžeti) koji ima <strong>uređivač ikona</strong> i
+<strong>uređivač piksela</strong>; za detaljan rad zamenjuje izbor iz
+koraka 148</td>
+<td>Amiga IconEdit (Workbench, 1985); Kaleidoscope (Mac OS, 1990-te);
+Appearance Manager (Mac OS 8, 1997)</td>
+<td>3 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td><strong>440</strong></td>
+<td><strong>Vremeplov OS-a i konzola</strong>: jedan klik pretvara ceo
+sto u izgled klasičnog sistema ili ere konzola (QL, Amiga, Atari, Mac,
+Neo Geo i ostali), <strong>sve funkcije ostaju</strong>; to je samo
+izgled, preko koraka 438, a bekap (korak 361) čuva izabrani izgled sa
+tvojim podešavanjima</td>
+<td>Neo-ova ideja; Kaleidoscope (Mac OS, 1990-te)</td>
+<td>1 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td><strong>441</strong></td>
+<td><strong>Teme daju skinove sistemskim programima</strong>: tema može
+da nosi skinove za Gramofon (prvo muzički plejer), režim diska, Merač i
+Digitron, i <strong>jednu svoju muzičku vizuelizaciju</strong> u svom
+stilu (QL trake papira i mastila, Amiga copper trake, zlatne varnice Neo
+Geo-a)</td>
+<td>Winamp skinovi (1997); Winamp AVS (2000); MilkDrop (2001); projectM
+(2003)</td>
+<td>2,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>376 do 381</td>
+<td>Konzolni izgledi, skinovi Arkadne sale, podrška za konzole</td>
+<td>vidi <a href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a> K27 do
+K29</td>
+<td>vidi tu stranu</td>
+<td>planirano</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grupa-5-napredne-ideje-i-moderne-inspiracije">Grupa 5: napredne
+ideje i moderne inspiracije</h3>
+<p>Redosled unutar grupe: prvo ono što drugi delovi traže (Plan 9
+<code>p9fs</code> pre Gostiju, Neo Kit pre Pametnog spuštanja).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Koraci</th>
+<th>Šta</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>355 do 360</td>
+<td>Prozor u moj Neo, Kućni server, Gosti, Čuvar sistema (pali drajveri
+se ponovo pokreću), Neo recept, Boje poverenja, kartica dozvola, titlovi
+uživo</td>
+<td>Friend OS (2014), FlowOS (2020-te), HexOS (2024), AnyVM, MINIX 3
+(2005), Redox (2015), Theseus (2020), NixOS (2003), Qubes OS (2012),
+Fuchsia (2016)</td>
+<td>11,5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>160 do 167</td>
+<td><code>p9fs</code>, imenski prostori, Neo Vodoinstalater</td>
+<td>Plan 9 (Bell Labs, 1992)</td>
+<td>6 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>190 do 193</td>
+<td>Pametno spuštanje, Polica</td>
+<td>NeXTSTEP Shelf (1989), RISC OS prevlačenje (1987)</td>
+<td>4 č-m (procena ove strane)</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>345 do 354</td>
+<td>Atari ideje, p.OS sređivanje, Amithlon klasična sesija, Neo
+svuda</td>
+<td>Atari TOS (1985), FreeMiNT (1998), p.OS (1990-te), Amithlon (2002),
+Amiga Anywhere (2000-te)</td>
+<td>29 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>337 do 338</td>
+<td>Neo za retro PC (rani x86_64, Core 2, stariji ARM)</td>
+<td></td>
+<td>4 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>233 do 244</td>
+<td>Meni pri startu, Startup Editor, Stack &amp; Tile, most za skripte,
+mrežna štampa, spojene fascikle</td>
+<td>Haiku Stack &amp; Tile (2010), ARexx (1987), Plan 9 union mounts
+(1992)</td>
+<td>22 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>245 do 250</td>
+<td>Neo DOS: <code>#?</code>, <code>ASSIGN</code>, <code>ASK</code>,
+<code>MOUNT SSH:</code>, <code>PING</code></td>
+<td>AmigaDOS (1985), MorphOS (2000-te)</td>
+<td>5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>251 do 257</td>
+<td>Dva veb motora, FinalBurn Neo, režim piksel arta, Gramofon
+Produkcija, Zaključaj fasciklu</td>
+<td>FinalBurn Neo (2019), Deluxe Paint (1985)</td>
+<td>16 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>258 do 266, 268 do 269</td>
+<td>Neo BASIC</td>
+<td>SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65
+(2020), SymbOS (2006)</td>
+<td>19 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>270 do 273</td>
+<td>Moduli provereni pre upotrebe, grupe zadataka</td>
+<td>OS-9 (Microware, 1979)</td>
+<td>6 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>274 do 276, 281 do 284</td>
+<td><code>NIL:</code>, <code>PIPE:</code>, <code>TCP:</code>,
+<code>SPEAK</code>, AutoTune, čuvari ekrana, vidžet vesti</td>
+<td>AmigaDOS handleri (1985), AmRSS (Amiga), Amiga <code>SPEAK:</code>
+(1985)</td>
+<td>10 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>286 do 291</td>
+<td>Video: FFV1, proksi, AV1 na Arc-u, <em>Pretvori u…</em></td>
+<td>Cinelerra (2002), DaVinci Resolve (2010-te), MovieShop (Amiga,
+1995)</td>
+<td>9 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>292 do 297</td>
+<td>Arkadna sala</td>
+<td>Neo Geo (1990), 3DO (1993), CD32 (1993), EmulationStation (2012),
+Attract-Mode (2013)</td>
+<td>8 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>310 do 311, 313 do 315</td>
+<td>Režim diska u Gramofonu</td>
+<td>3DO CD Player (1993), CDTV (1991), VLM (Jaguar CD, 1995)</td>
+<td>5 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>325 do 327, 329 do 330, 332</td>
+<td>Režim vidžeta, multimedijalni tasteri, glasovne komande, pro zvučne
+kartice</td>
+<td>BeOS Replicants (1998), Android vidžeti (2009), Apple Pro Keyboard
+(2000)</td>
+<td>11 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>174 do 189</td>
+<td>Hvatač snova, programi Zajedno, Školska klupa, Vreme, Kolekcija,
+Spectrum kutija</td>
+<td>mape uma, OBS (2012), Jitsi (2003), Mixxx (2001), FreeTube
+(2018)</td>
+<td>34 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>198 do 205</td>
+<td>Pismo, Razgovor, živi fajlovi, prikaz razreda u Školskoj klupi</td>
+<td>YAM (Amiga, 1995), Iris (MorphOS, 2008), WookieChat (Amiga),
+LocalSend (2022), Veyon</td>
+<td>16 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>210 do 214</td>
+<td>Mapa</td>
+<td>Organic Maps (2021), OpenStreetMap (2004)</td>
+<td>10 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>215 do 221</td>
+<td>Montiranje ISO-a desnim klikom, traka putanje, Isečci, emulacija u
+prozoru</td>
+<td>MorphOS (2000-te)</td>
+<td>9 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>još bez broja</td>
+<td>Više monitora i video zidovi</td>
+<td></td>
+<td>18 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>još bez broja</td>
+<td>AmigaOS skup funkcija (AROS sloj, Zune, Wanderer, Directory Opus 5,
+FS-UAE)</td>
+<td>AmigaOS (1985 do 1994), AROS (1995)</td>
+<td>106 č-m</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>još bez broja</td>
+<td>Klasični Mac izgled i softver</td>
+<td>System 7 (Apple, 1991), Lisa (1983)</td>
+<td>13 č-m</td>
+<td>planirano</td>
+</tr>
+</tbody>
+</table>
+<h3 id="grupa-6-odvojeno-ne-ulazi-u-račun-za-10">Grupa 6: odvojeno, ne
+ulazi u račun za 1.0</h3>
+<ul>
+<li><strong>Konceptni hardver</strong>: Neo 500, 2000 i 4000, NeoPocket,
+FPGA čipovi. Vizija za budućnost, nikad prepreka za OS (<a
+href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>).</li>
+<li><strong>Integracija sa Claude-om</strong>: daleka budućnost, nije
+zagarantovano.</li>
+<li><strong>AxRT</strong> za AROS programe, <strong>Lite na
+telefonima</strong>: 2.0.</li>
+<li><strong>Promena jezika uživo u svakom otvorenom prozoru</strong>:
+1.5, najkasnije 2.0.</li>
+<li><strong>Igre domaće u Neou</strong>: 1.1, koraci 566 do 571, oko 24
+č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi
+bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu
+(<a href="GAMES.sr.html">GAMES.sr.md</a>).</li>
+<li><strong>Neo Retro i686</strong> (32-bitni PC): samo ideja.</li>
+<li><strong>ARM (Raspberry Pi 5)</strong>: ARM grana ima netestiran,
+nepopravljen kernel panic; ARM greške ostaju „netestirano,
+nepopravljeno” dok se ne javi neko ko testira na ARM-u.</li>
+</ul>
+<h2 id="inspiracije--koraci">Inspiracije → koraci</h2>
+<p>Svaka inspiracija koja je u planu, sa koracima koji je koriste.
+Godine i autori označeni sa „treba proveriti” na tematskim stranama
+ostaju takvi i ovde.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Platforma</th>
+<th>Godina</th>
+<th>Koraci</th>
+<th>Grupa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AmigaOS Exec, zadaci i poruke</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>niti na svakom procesoru, 206, 268 do 269</td>
+<td>1, 2, 5</td>
+</tr>
+<tr class="even">
+<td>Reset Ctrl+Amiga+Amiga</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>138</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Guru Meditation</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>144</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><code>T:</code> u <code>RAM:</code></td>
+<td>Amiga</td>
+<td>1985</td>
+<td>141</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><code>ENV:</code> i <code>ENVARC:</code></td>
+<td>AmigaOS 2.0</td>
+<td>1990</td>
+<td>134 do 136 (gotovo), 148, 277 do 278</td>
+<td>1, 3</td>
+</tr>
+<tr class="even">
+<td><code>$VER:</code> i <code>VERSION</code></td>
+<td>AmigaOS</td>
+<td>1985, 1990</td>
+<td>137 (gotovo)</td>
+<td>gotovo</td>
+</tr>
+<tr class="odd">
+<td>AmigaDOS handleri <code>NIL:</code>, <code>PIPE:</code>,
+<code>SPEAK:</code></td>
+<td>Amiga</td>
+<td>1985</td>
+<td>274 do 276</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>AmigaDOS <code>ASSIGN</code>, <code>#?</code>, šabloni</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>245 do 250</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Povlačenje ekrana, klizanje u Traku</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>128 do 129 (gotovo)</td>
+<td>gotovo</td>
+</tr>
+<tr class="even">
+<td>Early Startup Control</td>
+<td>Amiga Kickstart 2.0</td>
+<td>1990</td>
+<td><strong>148</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>AmigaGuide</td>
+<td>Amiga</td>
+<td>1992</td>
+<td>142, 366 do 369</td>
+<td>1, 2</td>
+</tr>
+<tr class="even">
+<td>Locale</td>
+<td>AmigaOS 2.1</td>
+<td>1992</td>
+<td>372 do 374</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>AHI</td>
+<td>Amiga</td>
+<td>1996</td>
+<td>146, 331 do 332</td>
+<td>1, 5</td>
+</tr>
+<tr class="even">
+<td>CyberGraphX, Picasso96 (RTG)</td>
+<td>Amiga</td>
+<td>1995, 1996</td>
+<td>333 do 336</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>FFS, SFS, PFS3</td>
+<td>Amiga</td>
+<td>1988, 1998, 1990-te</td>
+<td>339 do 344</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>MUI, MagicWB</td>
+<td>Amiga</td>
+<td>1993</td>
+<td>222 do 228</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Workbench 3.1, AROS</td>
+<td>Amiga, otvoreni kod</td>
+<td>1994, 1995</td>
+<td>305</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>AmigaOS 4.1, Reaction</td>
+<td>Amiga</td>
+<td>2008</td>
+<td>304</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>ARexx</td>
+<td>Amiga</td>
+<td>1987</td>
+<td>233 do 244</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>YAM, WookieChat</td>
+<td>Amiga</td>
+<td>1995, 2000-te</td>
+<td>198 do 202</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>MovieShop, VLab Motion</td>
+<td>Amiga</td>
+<td>1995</td>
+<td>286 do 291</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>CDTV, CD32</td>
+<td>Amiga</td>
+<td>1991, 1993</td>
+<td>292 do 297, 310 do 315</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>AmigaOS skup funkcija (Zune, Wanderer, DOpus 5, FS-UAE)</td>
+<td>Amiga</td>
+<td>1985 do 1994</td>
+<td>još bez broja</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Ambient, Grunch, Iris, montiranje ISO-a, Isečci</td>
+<td>MorphOS</td>
+<td>2000-te, oko 2012</td>
+<td>215 do 221, 279 do 280, 304</td>
+<td>3, 4, 5</td>
+</tr>
+<tr class="odd">
+<td>p.OS, Amithlon, Amiga Anywhere</td>
+<td>Amiga</td>
+<td>1990-te, 2002, 2000-te</td>
+<td>351 do 354</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>SuperBASIC, QDOS tasteri</td>
+<td>Sinclair QL</td>
+<td>1984</td>
+<td>258 do 266</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>QL dugme za reset</td>
+<td>Sinclair QL</td>
+<td>1984</td>
+<td><strong>149</strong></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>ICE</td>
+<td>Sinclair QL</td>
+<td>1985</td>
+<td><strong>149</strong>, 267, 285</td>
+<td>1, 4</td>
+</tr>
+<tr class="odd">
+<td>Pointer Environment</td>
+<td>Sinclair QL</td>
+<td>1986</td>
+<td><strong>149</strong>, 267</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Meni sesije na ekranu za prijavu</td>
+<td>Linux (GDM, LightDM)</td>
+<td>2000-te</td>
+<td><strong>148</strong>, <strong>438</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Vraćanje sesije, Resume</td>
+<td>GNOME, KDE, Mac OS X</td>
+<td>2000-te, 2011</td>
+<td><strong>438</strong></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>AmigaDOS <code>AVAIL</code> (CHIP i FAST)</td>
+<td>Amiga</td>
+<td>1985</td>
+<td><strong>442</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>MUI animirane slike, merač u Workbench-u</td>
+<td>Amiga</td>
+<td>1985, 1990-te</td>
+<td><strong>443</strong></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>IconEdit, Kaleidoscope, Appearance Manager</td>
+<td>Amiga, Mac OS</td>
+<td>1985, 1990-te, 1997</td>
+<td><strong>439</strong>, <strong>440</strong></td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Winamp skinovi i AVS, MilkDrop, projectM</td>
+<td>Windows, Linux</td>
+<td>1997 do 2003</td>
+<td><strong>441</strong></td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Toolkit II</td>
+<td>Sinclair QL</td>
+<td>1986</td>
+<td>258 do 266</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>ZX Spectrum 128, Spectrum Next, NextBASIC</td>
+<td>Sinclair, Spectrum Next</td>
+<td>1986, 2017</td>
+<td>258 do 266, 308</td>
+<td>4, 5</td>
+</tr>
+<tr class="even">
+<td>BASIC 65</td>
+<td>MEGA65</td>
+<td>2020</td>
+<td>258 do 266</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>SymbOS</td>
+<td>Amstrad CPC</td>
+<td>2006</td>
+<td>267, 269</td>
+<td>4, 5</td>
+</tr>
+<tr class="even">
+<td>GEOS</td>
+<td>Commodore 64</td>
+<td>1986</td>
+<td>307</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>OS-9</td>
+<td>Microware</td>
+<td>1979</td>
+<td>270 do 273</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Atari TOS i GEM, FreeMiNT, N.AES, Calamus</td>
+<td>Atari ST</td>
+<td>1985, 1998, 1987</td>
+<td>322 do 324, 345 do 350</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>Lisa Office System, System 7, Platinum</td>
+<td>Apple</td>
+<td>1983, 1991, 1997</td>
+<td>139, Neo Srebro, Prvi sto</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Time Machine</td>
+<td>Apple</td>
+<td>2007</td>
+<td>361 do 365</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Pro Keyboard multimedijalni tasteri</td>
+<td>Apple</td>
+<td>2000</td>
+<td>329 do 330</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>BeOS Replicants, Deskbar</td>
+<td>BeOS</td>
+<td>1998, 1996</td>
+<td>147, 206 do 209, 325 do 327</td>
+<td>1, 2, 5</td>
+</tr>
+<tr class="odd">
+<td>Haiku Stack &amp; Tile</td>
+<td>Haiku</td>
+<td>2010</td>
+<td>233 do 244</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>RISC OS iconbar, greške, prevlačenje</td>
+<td>Acorn</td>
+<td>1987</td>
+<td>144, 190 do 193, 206 do 209</td>
+<td>1, 2, 5</td>
+</tr>
+<tr class="odd">
+<td>NeXTSTEP Shelf</td>
+<td>NeXT</td>
+<td>1989</td>
+<td>190 do 193</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Plan 9</td>
+<td>Bell Labs</td>
+<td>1992</td>
+<td>160 do 167, 298 do 303</td>
+<td>1, 5</td>
+</tr>
+<tr class="odd">
+<td>io_uring</td>
+<td>Linux</td>
+<td>2019</td>
+<td>298 do 303</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>ALSA, PipeWire</td>
+<td>Linux</td>
+<td>1998, 2017</td>
+<td>146, 331</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>GNOME 2, MATE, Zorin OS, Ubuntu Dock, Deepin</td>
+<td>Linux</td>
+<td>2002 do 2017</td>
+<td>145, 319 do 321</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Windows NT 4.0, 2000, 3.1, 95, ME, Vista, 7</td>
+<td>Microsoft</td>
+<td>1992 do 2009</td>
+<td>145, 316 do 318</td>
+<td>1, 4</td>
+</tr>
+<tr class="odd">
+<td>Neo Geo MVS i AES</td>
+<td>SNK</td>
+<td>1990</td>
+<td>292 do 297, 306</td>
+<td>4, 5</td>
+</tr>
+<tr class="even">
+<td>3DO</td>
+<td>The 3DO Company</td>
+<td>1993</td>
+<td>292 do 297, 310 do 315</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>EmulationStation, Attract-Mode</td>
+<td>Linux</td>
+<td>2012, 2013</td>
+<td>292 do 297</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Winamp, AmigaAMP</td>
+<td>Windows, Amiga</td>
+<td>1997</td>
+<td>327 do 328</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>Android vidžeti, Live Caption</td>
+<td>Google</td>
+<td>2009, 2019</td>
+<td>325, 360</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Friend OS, FlowOS</td>
+<td>veb</td>
+<td>2014, 2020-te</td>
+<td>355</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>HexOS</td>
+<td>Eshtek</td>
+<td>2024</td>
+<td>356</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>AnyVM</td>
+<td></td>
+<td>2020-te</td>
+<td>357</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>MINIX 3, Redox, Theseus</td>
+<td></td>
+<td>2005, 2015, 2020</td>
+<td>358</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>NixOS</td>
+<td></td>
+<td>2003</td>
+<td>358</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Qubes OS</td>
+<td></td>
+<td>2012</td>
+<td>359</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Fuchsia</td>
+<td>Google</td>
+<td>2016</td>
+<td>359</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Dreamweaver, MetalWeb, RocketCake</td>
+<td></td>
+<td>1997, 2000-te</td>
+<td>194 do 197</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>LocalSend, Veyon</td>
+<td></td>
+<td>2022, 2010-te</td>
+<td>201 do 205</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Organic Maps, OpenStreetMap</td>
+<td></td>
+<td>2021, 2004</td>
+<td>210 do 214</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Cinelerra, DaVinci Resolve</td>
+<td>Linux, Blackmagic</td>
+<td>2002, 2010-te</td>
+<td>286 do 291</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>WCAG 2.0, AT-SPI2 i Orca</td>
+<td>W3C, GNOME</td>
+<td>2008</td>
+<td>150 do 159</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Flatpak</td>
+<td>Linux</td>
+<td>2015</td>
+<td>168 do 173</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>fwupd</td>
+<td>Linux</td>
+<td>2015</td>
+<td>229 do 232</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="novo-ice-look-ide-rano-sa-izborom-izgleda-i-svojim-restartom-koraci-148-i-149">Novo:
+ICE Look ide rano, sa izborom izgleda i svojim Restartom (koraci 148 i
+149)</h2>
+<p>Vlasnik je pitao (29. novembra 2026): <em>„Gde je moja QL tema i
+restart u njemu?”</em> a zatim tražio: <em>„Prebaci ICE Look znatno
+bliže onome što mogu da stignem u skorašnjim koracima, pre theme editora
+i centralnog, kao potpuno opcioni GUI selektor privremeni. Linux beše
+posle relogovanja može da promeni GUI.”</em></p>
+<p><strong>Gde je QL tema.</strong> To je <strong>ICE Look</strong> (<a
+href="THEMES.sr.html">THEMES.sr.md</a>, delovi Q1 do Q11). Bila je
+planirana za korak 267, posle Neo Kit-a i fajla teme. Do danas
+<strong>nije imala svoj restart</strong>: Restart iz koraka 138 radi u
+svakom izgledu, ali ga ništa nije crtalo na QL način.</p>
+<p><strong>Šta se menja, jednostavno rečeno.</strong></p>
+<ol type="1">
+<li><strong>Korak 148, izbor izgleda.</strong> Kad se NBPOS pali, pre
+stola, mali prozor može da ponudi dva izgleda: <em>Neo Srebro</em>
+(uobičajeni) i <em>ICE Look</em>. Biraš strelicama ili mišem; ako ništa
+ne uradiš, posle 3 sekunde kreće poslednji izbor. Izbor se upisuje u
+<code>ENVARC:look</code>, pa se pamti. Može i iz Neo DOS-a:
+<code>SETENV look ice SAVE</code>. Kao na Linux ekranu za prijavu, gde
+biraš radno okruženje za sledeću sesiju, <strong>novi izgled važi posle
+restarta</strong> (korak 138) ili <em>Ponovo pokreni sto</em>; dok
+radiš, ništa se ne menja. Potpuno je izborno (isključuje se sa
+<code>SETENV lookchooser off SAVE</code>) i privremeno: kasnije njegovo
+mesto zauzimaju uređivač tema i centralni menadžer tema (koraci 224 i
+309).</li>
+<li><strong>Korak 149, rano izdanje ICE Look-a.</strong> Boje stola,
+danas fiksne u programu, postaju mali zapis palete sa dva unosa, Neo
+Srebro i ICE Look. ICE Look donosi boje papira, mastila, trake i okvira,
+palete ICE 4 i ICE 8, četvrtaste prozore sa okvirom u boji i gedžete
+Pomeri, Veličina, Uspavaj i Esc nacrtane u QL stilu. Ostatak ICE Look-a
+(šare, ICE sto, font Neo QL, zvuci) ostaje u koraku 267.</li>
+<li><strong>Restart u ICE Look-u (deo Q12).</strong> Stavka
+<strong>RESET</strong> u ICE traci stola, mali kvadrat u boji trake, po
+dugmetu za reset sa strane Sinclair QL-a (1984). Klik postavlja isto
+pitanje kao Restart u Neo meniju (korak 138), nacrtano kao QL prozor sa
+informacijom: <em>Restart</em>, <em>Ugasi</em>, <em>Otkaži</em>. Tasteri
+su isti u svakom izgledu: <strong>Ctrl+Neo+Neo</strong>
+(Ctrl+Amiga+Amiga), <strong>Ctrl+Alt+Del</strong> i
+<strong>Ctrl+Neo+Esc</strong>. Kao izborni omaž, posle restarta u ICE
+Look-u početni ekran može da pita <em>F1 Sto · F2 Neo DOS</em>, po
+QL-ovom pitanju F1 i F2 pri paljenju (1984); podrazumevano isključeno,
+najviše 3 sekunde.</li>
+</ol>
+<p>Bez novog programa: izbor je deo starta, izgled je deo stola. Oko 1,5
+č-m za oba koraka. Mala slika za preview dolazi sa korakom 149; HTML
+demo i video tek na prekretnici.</p>
+<p>Inspirisano: meni sesije u Linux menadžerima prijave (GDM i LightDM,
+2000-te); Amiga Early Startup Control (Kickstart 2.0, 1990); Sinclair QL
+dugme za reset i pitanje F1/F2 pri paljenju (Sinclair Research, 1984);
+QL ICE (Eidersoft, 1985); prozori sa informacijom u QJump Pointer
+Environment-u (1986).</p>
+</body>
+</html>
