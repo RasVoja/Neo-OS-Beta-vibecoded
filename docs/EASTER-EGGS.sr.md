@@ -195,6 +195,10 @@ U svakom izgledu Neo DOS odgovara na `ONELOVE` (ASCII ploča koja se vrti i *"On
 
 U izgledu **Osternostalgie** ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md)): `ROBI` pošalje Druga Robija, limenog robota nacrtanog kao dečji crtež, preko stola uz *„Da, druže! Plan ispunjen.”*; `PLAN` pokaže pravi napredak NBPOS roadmapa kao plakatnu traku; `MEGABIT` je omaž prvom istočnonemačkom čipu od 1 megabita (1988); `SPUTNIK` pošalje Sputnjik preko stola uz bip bip bip. Dečji nalozi dobijaju samo Robija i Sputnjik. Bez grbova, zastava, partijskih parola ili vođa. **Inspirisano:** VEB Kombinat Robotron (DDR, 1969 do 1990), Sputnjik 1 (SSSR, 1957), čip U61000 (DDR, 1988). Deo koraka 417.
 
+## Auto koji se gura, štafeta i radnički savet (dodato 3. decembra 2026)
+
+U izgledu **Jugonostalgija** ([YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md)): `GALAKSIJA` na deset sekundi pretvori ekran u Galaksiju; `GURAJ` pošalje mali auto preko stola, koji se ugasi, pa ga neko gurne i upali; `STAFETA` provede štafetu oko otvorenih prozora; `PLAVIVOZ` pošalje plavi voz dnom stola; `SAMOUPRAVA` pusti radnički savet sićušnih figura da glasa o tvojoj sledećoj komandi (uvek usvojeno); gašenje posle ponoći kaže *„Kraj programa. Laku noć.”* Bez zastava, petokrake, portreta i ratova 1990-ih. **Inspirisano:** Galaksija (Voja Antonić, 1983), Štafeta mladosti (1945 do 1987), Plavi voz (od 1959), TV kontrolne slike JRT. Deo koraka 585.
+
 ## Pravila za svaku šalu
 
 1. Nikad ne krije pravu poruku: greška prvo kaže šta se desilo i šta da se uradi.

@@ -71,7 +71,7 @@ Children's accounts get only Robi and Sputnik. Rules for every joke in [EASTER-E
 
 ## 4. Not in this look: Yugonostalgia
 
-Yugoslavia was **not** in the Warsaw Pact or the Eastern Bloc: it was a founder of the Non-Aligned Movement, took Western loans and had its own mixed economy with workers' self-management. So the Galaksija (1983), the Yugo, Tito and the self-management slogans do **not** go into Osternostalgie. They get a theme of their own, **Yugonostalgia** (*Yugonostalgija*), planned later as low priority, from Wednesday 2 December 2026 (owner's decision, 30 November 2026), with its own tone rules.
+Yugoslavia was **not** in the Warsaw Pact or the Eastern Bloc: it was a founder of the Non-Aligned Movement, took Western loans and had its own mixed economy with workers' self-management. So the Galaksija (1983), the Yugo, Tito and the self-management slogans do **not** go into Osternostalgie. They get a theme of their own, **[Yugonostalgia](YUGONOSTALGIA.md)** (*Jugonostalgija*), planned as low priority, from Wednesday 2 December 2026 (owner's decision, 30 November 2026), with its own tone rules.
 
 ## 5. Inspired by
 

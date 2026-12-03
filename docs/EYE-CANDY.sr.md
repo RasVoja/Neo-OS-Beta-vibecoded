@@ -178,7 +178,7 @@ Inspirisano (prekidač): KWin Alt+Shift+F12 za pauziranje kompozitovanja (KDE 4.
 
 | Ideja | Šta dodaje |
 | --- | --- |
-| **Galaksija CRT (E33)** | Izgled jugoslovenskog računara „uradi sam” iz 1983. (Voja Antonić, objavljen u *Računari u vašoj kući*), naš šejder, bez originalnih materijala. Uklapa se u izgled Jugonostalgija (na čekanju, LOW) |
+| **Galaksija CRT (E33)** | Izgled jugoslovenskog računara „uradi sam” iz 1983. (Voja Antonić, objavljen u *Računari u vašoj kući*), naš šejder, bez originalnih materijala. Uklapa se u izgled [Jugonostalgija](YUGONOSTALGIA.sr.md) (J3, korak 581, nizak prioritet) |
 | **Šare pirotskog ćilima** u MUI pozadinama (E18) | Geometrijski motivi pirotskog ćilima (tradicionalno tkanje, jugoistok Srbije) kao izborne šare za pozadine prozora i grupa, nacrtane za Neo |
 | **TIM-011 zelena** | Zelena jednobojna varijanta CRT efekta, po školskom računaru TIM-011 (Institut Mihajlo Pupin, 1987, *detalje treba proveriti*) |
 | **Ćirilica se testira ravnopravno** | Zamućenje, kontrast (E16) i svaka animacija proveravaju se sa ćiriličnim i latiničnim tekstom jedan pored drugog: *jednakost pisama* |

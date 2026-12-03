@@ -195,6 +195,10 @@ With any look, Neo DOS answers `ONELOVE` (a spinning ASCII record and *"One love
 
 In the **Osternostalgie** look ([OSTERNOSTALGIE.md](OSTERNOSTALGIE.md)): `ROBI` sends Comrade Robi, a tin robot drawn like a child's drawing, across the desk with *"Yes, comrade! Plan fulfilled."*; `PLAN` shows the real NBPOS roadmap progress as a poster bar; `MEGABIT` is a tribute to the first East German 1-megabit chip (1988); `SPUTNIK` sends Sputnik over the desk with its beep beep beep. Children's accounts get only Robi and Sputnik. No emblems, flags, slogans of parties or leaders. **Inspired by:** VEB Kombinat Robotron (GDR, 1969 to 1990), Sputnik 1 (USSR, 1957), the U61000 chip (GDR, 1988). Part of step 417.
 
+## The pushed car, the relay baton and the workers' council (added 3 December 2026)
+
+In the **Yugonostalgia** look ([YUGONOSTALGIA.md](YUGONOSTALGIA.md)): `GALAKSIJA` turns the screen into a Galaksija for ten seconds; `GURAJ` (push) sends a small car across the desk that stalls and is pushed to start; `STAFETA` runs the relay baton around the open windows; `PLAVIVOZ` sends a blue train along the bottom of the desk; `SAMOUPRAVA` lets a workers' council of tiny figures vote on your next command (always approved); a shutdown after midnight says *"End of programme. Good night."* No flags, red star, portraits or 1990s wars. **Inspired by:** Galaksija (Voja Antonić, 1983), the Relay of Youth (1945 to 1987), the Blue Train (from 1959), JRT test cards. Part of step 585.
+
 ## Rules for every joke
 
 1. It never hides the real message: an error first says what happened and what to do.

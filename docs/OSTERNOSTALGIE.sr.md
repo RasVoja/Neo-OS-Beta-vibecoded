@@ -71,7 +71,7 @@ Dečji nalozi dobijaju samo Robija i Sputnjik. Važe pravila za svaku šalu iz [
 
 ## 4. Nije u ovom izgledu: Jugonostalgija
 
-Jugoslavija **nije** bila u Varšavskom paktu ni u Istočnom bloku: bila je osnivač Pokreta nesvrstanih, uzimala zapadne kredite i imala svoju mešovitu ekonomiju sa radničkim samoupravljanjem. Zato Galaksija (1983), Jugo, Tito i samoupravljačke parole **ne** idu u Osternostalgie. Dobijaju sopstvenu temu, **Jugonostalgija** (*Yugonostalgia*), planiranu kasnije kao nizak prioritet, od srede 2. decembra 2026 (odluka vlasnika, 30. novembar 2026), sa sopstvenim pravilima tona.
+Jugoslavija **nije** bila u Varšavskom paktu ni u Istočnom bloku: bila je osnivač Pokreta nesvrstanih, uzimala zapadne kredite i imala svoju mešovitu ekonomiju sa radničkim samoupravljanjem. Zato Galaksija (1983), Jugo, Tito i samoupravljačke parole **ne** idu u Osternostalgie. Dobijaju sopstvenu temu, **[Jugonostalgija](YUGONOSTALGIA.sr.md)** (*Yugonostalgia*), planiranu kao nizak prioritet, od srede 2. decembra 2026 (odluka vlasnika, 30. novembar 2026), sa sopstvenim pravilima tona.
 
 ## 5. Inspirisano
 

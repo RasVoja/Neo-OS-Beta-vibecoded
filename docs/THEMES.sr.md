@@ -351,6 +351,14 @@ Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalj
 - **Ton:** retro izgled o inženjerstvu, optici i optimizmu svemirskog doba; ne hvali i ne osuđuje nijednu državu. Bez grbova, zastava, srpa i čekića, partijskih parola ili vođa; Robotron i Carl Zeiss samo u zaslugama. Jugoslavija nije bila u Istočnom bloku, pa Galaksija, Jugo i samoupravljanje idu u kasniju sopstvenu temu, *Jugonostalgija*.
 - Inspirisano: VEB Kombinat Robotron (DDR, 1969 do 1990), Z80 klon U880 (DDR, oko 1980), KC 85 sa CAOS-om (DDR, 1984 do 1988), megabitni čip U61000 (DDR, 1988), Sputnjik 1 (SSSR, 1957), projektori planetarijuma Carl Zeiss Jena (od 1923), istočnoevropski plakati svemirskog doba (1957 do 1980-ih).
 
+## Jugonostalgija: jugoslovenski računari i svakodnevica (dodato 3. decembra 2026)
+
+Jedan neobavezan izgled, **[lite]**, nikad podrazumevan, nizak prioritet; detalji, pravila tona i zasluge u [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md). Mali pregled: [jugonostalgija.svg](img/jugonostalgija.svg). Odvojeno od Osternostalgie, jer je Jugoslavija bila nesvrstana, a ne u Istočnom bloku.
+
+- **Jugonostalgija** (J1 do J11): narandžasta malog auta, senf, maslinasta, krem i furnir oraha; prozori kao radio i TV aparati 1980-ih sa klavirskim prekidačima; Neo DOS u režimu Galaksija (`READY`, uz palete Orao, Pecom i TIM-011); pokazivač zauzetosti *gurni da upali*; samoupravna traka napretka (*Radnički savet: usvojeno*); štafeta pri kopiranju; TV kontrolna slika i *Kraj programa. Laku noć.*; skin Gramofona sa etiketom ploče iz 1980-ih; **nesvrstani prozor** koji se smešta u sredinu; Dijana na Jadranu; svi jezici bivše Jugoslavije napred, latinica i ćirilica.
+- **Ton:** topla uspomena, ne politička poruka; bez zastava, grbova i petokrake, bez portreta, bez ratova 1990-ih, ista toplina za svaku republiku; imena brendova samo u zaslugama.
+- Inspirisano: Galaksija (Voja Antonić, 1983), Lola 8 i TIM-011 (Institut Mihajlo Pupin, 1980-ih), Pecom (Ei Niš, 1985), Orao (PEL Varaždin, 1984), Iskra Delta Partner (1983), mali auti Zastave (1955 i 1980), Štafeta mladosti (1945 do 1987), Pokret nesvrstanih (Beograd, 1961), TV kontrolne slike JRT.
+
 ## Pokazivač (dodato 29. novembra 2026)
 
 Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka pravila važe u svakoj temi:
@@ -389,6 +397,8 @@ Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine, Roots ikone u Neo m
 
 **Planirano za Osternostalgie:** još jedna kartica u istom demou (sto bojicama, traka plana, Neo DOS u KC režimu, Robi i bip bip bip Sputnjika) i kratak video, EN i SR posebno; pravi se uz korak 418, na prekretnici. Sada samo mali pregled [osternostalgie-sr.svg](img/osternostalgie-sr.svg).
 
+**Planirano za Jugonostalgiju:** još jedna kartica u istom demou (sto od furnira, režim Galaksija, auto koji se gura, traka radničkog saveta, nesvrstani prozor) i kratak video, EN i SR posebno; pravi se uz korak 586, na prekretnici. Sada samo mali pregled [jugonostalgija.svg](img/jugonostalgija.svg).
+
 Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)): strana demoa je nacrtana u ICE Look-u i ima prekidač između ICE 4, ICE 8 i ICE visokih boja. Pravi se kad se kodira korak 267.
 
 ## Koraci kodiranja i procena
@@ -420,6 +430,7 @@ Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr
 | 381 | Tri izgleda u biraču tema, provera brendova u alatima za teme i skinove, strane pomoći, kartice u demou i video na sledećoj prekretnici |
 | 382 do 389 | Mesingana radionica (382), Anarho (383), skinovi sistemskih programa i jedna vizuelizacija po temi (384), zatim Dodaj dalje, Biblioteka, Trezor, Košnica i Stanica, režim zina, šale, birač, pomoć i demo (385 do 389); detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md) |
 | 412 do 418 | Osternostalgie: izgled (412), Neo DOS KC režim (413), traka petogodišnjeg plana i Sputnjik (414), Planetarijum, Laserski šou i sočivo (415), skin kasetofona (416), Drug Robi, Dijana kosmonautkinja i jaja (417), birač, provera tona, pomoć i demo (418); detalji u [OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md) |
+| 580 do 586 | Jugonostalgija: izgled (580), Neo DOS režim Galaksija (581), pokazivač gurni da upali, samoupravna traka i štafeta (582), kontrolna slika i skin etikete ploče (583), nesvrstano smeštanje u sredinu i Dijana na Jadranu (584), jaja (585), birač, jezici, provera tona, pomoć i demo (586); detalji u [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md) |
 
 Oko **2,5 čovek-meseca**: ICE Look 0,5 i SymbOS Look 0,5 povrh fajla teme (fontovi su najveći deo), i 1,5 za korak 269.
 
@@ -434,3 +445,5 @@ Retrofutura, koraci 382 do 389: oko **12 čovek-meseci** (dva izgleda 1,75, skin
 Vidi i [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md).
 
 Osternostalgie, koraci 412 do 418: oko **3 čovek-meseca**, nizak prioritet ([OSTERNOSTALGIE.sr.md](OSTERNOSTALGIE.sr.md), odeljak 6). Treba im koraci 222 do 224. Bez novih programa.
+
+Jugonostalgija, koraci 580 do 586: oko **3 čovek-meseca**, nizak prioritet ([YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md), odeljak 5). Treba im koraci 222 do 224; J11 se oslanja na korake 372 do 374. Bez novih programa.

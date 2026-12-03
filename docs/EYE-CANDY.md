@@ -178,7 +178,7 @@ Inspired by (the switch): KWin Alt+Shift+F12 to suspend compositing (KDE 4.0, 20
 
 | Idea | What it adds |
 | --- | --- |
-| **Galaksija CRT (E33)** | The look of the Yugoslav do-it-yourself computer of 1983 (Voja Antonić, published in *Računari u vašoj kući*), our own shader, no original assets. Fits the Yugonostalgija look (queued, LOW) |
+| **Galaksija CRT (E33)** | The look of the Yugoslav do-it-yourself computer of 1983 (Voja Antonić, published in *Računari u vašoj kući*), our own shader, no original assets. Fits the [Yugonostalgia](YUGONOSTALGIA.md) look (J3, step 581, LOW) |
 | **Pirot kilim patterns** in MUI backgrounds (E18) | Geometric motifs of the Pirot kilim (traditional weaving, south-east Serbia) as optional patterns for window and group backgrounds, drawn for Neo |
 | **TIM-011 green** | A green monochrome variant of the CRT effect, after the TIM-011 school computer (Mihajlo Pupin Institute, 1987, *details to be checked*) |
 | **Cyrillic is tested equally** | Blur, contrast (E16) and every animation are checked with Cyrillic and Latin text side by side: *equality of scripts* |

@@ -2073,6 +2073,22 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    Steam's native Linux ports (Valve, 2013). About 24 person-months.
    See [GAMES.md](GAMES.md) and [ROADMAP-1.0.md](ROADMAP-1.0.md).
 
+39. Yugonostalgia, Yugoslav computers and everyday life (planned 3
+   December 2026, low priority), steps 580 to 586, no new programs: 580
+   the look (orange, mustard, olive, walnut veneer, piano-key gadgets);
+   581 Neo DOS Galaksija mode with Orao, Pecom and TIM-011 palettes; 582
+   push-to-start pointer, self-management progress bar, relay baton;
+   583 TV test card, end of programme, record-label Gramophone skin;
+   584 the non-aligned centre snap (Neo+C), Dijana on the Adriatic; 585
+   eggs GALAKSIJA, GURAJ, STAFETA, PLAVIVOZ, SAMOUPRAVA; 586 picker,
+   all languages of the former Yugoslavia up front (with 372 to 374),
+   tone check, help, demo tab and video at a milestone. Apart from
+   Osternostalgie: Yugoslavia was non-aligned. Inspired by: Galaksija
+   (1983), Lola 8 and TIM-011 (Mihajlo Pupin Institute), Pecom (Ei Niš,
+   1985), Orao (1984), Iskra Delta Partner (1983), the Relay of Youth,
+   the Non-Aligned Movement (1961). About 3 person-months. See
+   [YUGONOSTALGIA.md](YUGONOSTALGIA.md).
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
