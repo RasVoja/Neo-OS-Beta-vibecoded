@@ -22,6 +22,8 @@ Od 3. decembra 2026 (korak 495): **`PROFILE`** (ili `CPUID`, `FEATURES`) pokazuj
 
 Od 2. decembra 2026: **Grim Reaper i `GURU`**. Kad sistem mora da zaustavi program (čitao je memoriju koju ne sme, delio nulom, skočio u prazno), Neo DOS nastavlja i pokazuje miran okvir: koji program, zašto, gde i njegov **Guru Meditation** broj, `#0000000E.0000004D` (prva polovina kaže šta je pošlo naopako: izuzetak procesora na x86_64, klasu izuzetka na ARM-u; druga nižu polovinu adrese). `GURU` ponovo pokazuje poslednji izveštaj, uz broj programa zaustavljenih od pokretanja; `GURU AGAIN` ponovo pokreće taj program (*Restart* iz AmigaOS 4 prozora); prosto nastaviš da kucaš, to je *Continue*; `GURU OFF` sledeće svodi na jedan red, a `GURU ON` vraća okvir (može i `REAPER`). Bez crvene, bez treptanja, ništa ne treba sklanjati klikom. Ako samo jezgro stane, ekran se završava uokvirenim *Software Failure* okvirom i brojem kome je postavljen bit 31, Amigin znak slepe ulice. Prozor na stolu dolazi u koracima 490 do 494 ([AMIGA.sr.md](AMIGA.sr.md) A11). *Inspirisano: Guru Meditation (AmigaOS 1.x, Commodore, 1985), Grim Reaper prozor za pad (AmigaOS 4.0, Hyperion Entertainment, 2006).*
 
+
+Od koraka 142 (3. decembar 2026): **`TOUR`** otvara Dijanin obilazak „Prvi koraci” na radnom stolu; sam se otvara pri prvom paljenju. `TOUR DONE` (ili `OFF`) ga sklanja sa starta (`tour=done` u `ENVARC:`, kuca ga radni sto kad pritisneš Preskoči ili Gotovo), `TOUR AGAIN` (ili `ON`) ga vraća. *Inspirisano: Guided Tour diskovi (Macintosh, 1984).*
 ## Plan: iz AmigaDOS-a
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.

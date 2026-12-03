@@ -1633,7 +1633,8 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 98] = [
+const COMMANDS: [&str; 99] = [
+    "tour",
     "grab",
     "record",
     "temp",
@@ -2144,7 +2145,7 @@ fn guru(shell: &mut Shell, arg: &str) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 17] = [
+    const PARTS: [&str; 18] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
@@ -2153,7 +2154,8 @@ fn help() {
         "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
-"Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
+"First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
+        "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
         "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
@@ -3312,6 +3314,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         bench();
     } else if is("temp") {
         temp(arg);
+    } else if is("tour") {
+        tour(arg);
     } else if is("grab") {
         grab(arg);
     } else if is("record") {
@@ -3383,6 +3387,11 @@ fn neo_main() -> i64 {
             println!("Running {}:{}", VOLUMES[1].0, USER_STARTUP);
             shell.execute("dh0:s/user-startup", &hist, 0);
         }
+    }
+    // The first start (step 142): no `tour` setting in ENVARC: yet, so
+    // Dijana's first-steps tour opens on the desk.
+    if var_value(b"tour").is_none() && neo_rt::start_tour() {
+        println!("First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it.");
     }
     loop {
         show_prompt(&shell);
@@ -3569,6 +3578,29 @@ fn unsetenv(arg: &str) {
             Err(Error::NotFound) => println!("{} is gone from ENV: (it was not in ENVARC:)", name),
             Err(e) => Shell::say_write_error("ENVARC:", e),
         }
+    }
+}
+
+/// TOUR: the first-steps tour on the desk (step 142); TOUR DONE (or OFF)
+/// keeps it from coming at the start, TOUR AGAIN (or ON) brings it back
+/// at the next start. The desk types TOUR DONE when the tour ends.
+/// Inspired by: the Guided Tour disks (Macintosh, 1984).
+fn tour(arg: &str) {
+    let arg = arg.trim();
+    if arg.eq_ignore_ascii_case("done") || arg.eq_ignore_ascii_case("off") {
+        setenv("save tour done");
+        println!("The tour will not open at the start. TOUR, Help or Neo menu > First steps show it.");
+    } else if arg.eq_ignore_ascii_case("again") || arg.eq_ignore_ascii_case("on") {
+        unsetenv("save tour");
+        println!("The tour opens again at the next start.");
+    } else if arg.is_empty() {
+        if neo_rt::start_tour() {
+            println!("The first-steps tour is on the desk.");
+        } else {
+            println!("TOUR needs the desk, and the desk is not running.");
+        }
+    } else {
+        println!("TOUR [DONE|AGAIN]  (the first-steps tour on the desk)");
     }
 }
 
