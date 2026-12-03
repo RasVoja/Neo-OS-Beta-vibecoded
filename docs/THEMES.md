@@ -375,6 +375,10 @@ An optional look in red, gold and green stripes on vinyl black, sand and palm wo
 
 Coded 3 December 2026 (steps 382 to 384): the three backdrops, Roots icons in the Neo menu, the Gramophone tile with its turntable and Dijana Roots; see *What is coded* in [RASTA-THEME.md](RASTA-THEME.md).
 
+## Ја волим Србију, the Cyrillic look (added 3 December 2026)
+
+A joking folk look in which everything is in Serbian Cyrillic: Čika Bre in a gunj and šajkača on the Bar, a piglet turning on the spit as the progress bar (or lamb, or gibanica and proja), Dijana in jelek and opanci, three backdrops (Šumadija, Lunch in the yard, Village fair) and the joke dictionary `РЕЧНИК`. Never the default; one click goes back to your language. Waits for step 374 (Serbian Cyrillic font). Full plan: [SRBIJA-THEME.md](SRBIJA-THEME.md). Inspired by: Srbovanje and Vukajlija (ideas only), Vuk's *Srpski rječnik* (1818). Coding steps 590 to 597, about 4 person-months.
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.

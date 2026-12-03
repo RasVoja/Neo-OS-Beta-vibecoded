@@ -1,6 +1,6 @@
 # „Ја волим Србију”: ćirilični izgled
 
-*Predlog, 3. decembar 2026. Prioritet LOW. [lite]: ne treba Neo hardver. Brojevi koraka 590 do 597 su **rezervisani**; u roadmap u [PROGRESS.md](PROGRESS.md) ulaze tek kad se završe niti koje su sada otvorene (pravilo vlasnika, 2. decembar 2026). Engleska stranica: [SRBIJA-THEME.md](SRBIJA-THEME.md).*
+*Predlog od 3. decembra 2026, **vlasnik ga je prihvatio istog dana** (sa osam reči iz rečnika). Prioritet LOW. [lite]: ne treba Neo hardver. Koraci 590 do 597 su stavka 39 roadmapa u [PROGRESS.md](PROGRESS.md); izgled ostaje predlog dok se ne kodira korak 374 (srpski ćirilični font). Engleska stranica: [SRBIJA-THEME.md](SRBIJA-THEME.md).*
 
 Topao, šaljiv narodski izgled u kome je **sve na srpskoj ćirilici**: naslovi prozora, meniji, poruke, odgovori Neo DOS-a, pomoć i definicije u rečniku. Atmosfera je nedeljni ručak u Šumadiji: seljak u gunju (geži) i šajkači, prase koje se okreće na ražnju i reč **„Бре”** tamo gde drugi sistemi kažu *OK*.
 
@@ -56,7 +56,7 @@ Neo DOS komanda `РЕЧНИК` (i `RECNIK` i `DICTIONARY`) i mali prozor iz pull
 - Nove odrednice za osnovni sistem stižu preko javnog repozitorijuma uz pregled, po istim pravilima tona. Ništa se ne kopira iz drugih rečnika.
 - `БРЕ` sam odgovara jednim od nekoliko kratkih redova (*„Ајде, бре!”*, *„Е, бре…”*).
 
-Prvi nacrti (vlasnik potvrđuje tekst pre izlaska):
+Prve reči (vlasnik prihvatio, 3. decembar 2026):
 
 | Reč | Definicija |
 | --- | --- |
@@ -69,9 +69,9 @@ Prvi nacrti (vlasnik potvrđuje tekst pre izlaska):
 | **комшибут** | Покретање толико гласно да комшија зна да сте будни. |
 | **прасебајт** | Меморија коју заузимају слике печења. |
 
-Isto kao lista: rečnik ima komandu `РЕЧНИК` (sa `RECNIK` i `DICTIONARY`), prozor iz pull-down menija, reč dana od Dijane, vaše odrednice u `ENVARC:recnik` i pregledane dodatke preko repozitorijuma. Osam nacrta iznad (polakorizacija, šajkačenje, kafeinstalacija, slava-režim, ražnjoteka, podbrekivanje, komšibut, prasebajt) su naši i čekaju vlasnikov OK.
+Isto kao lista: rečnik ima komandu `РЕЧНИК` (sa `RECNIK` i `DICTIONARY`), prozor iz pull-down menija, reč dana od Dijane, vaše odrednice u `ENVARC:recnik` i pregledane dodatke preko repozitorijuma. Osam nacrta iznad (polakorizacija, šajkačenje, kafeinstalacija, slava-režim, ražnjoteka, podbrekivanje, komšibut, prasebajt) su naši i vlasnik ih je prihvatio.
 
-## Koraci 590 do 597 (rezervisani)
+## Koraci 590 do 597 (stavka 39 roadmapa)
 
 | Korak | Šta |
 | --- | --- |

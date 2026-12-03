@@ -1,6 +1,6 @@
 # "Ја волим Србију" (I love Serbia): a Cyrillic look
 
-*Proposal, 3 December 2026. Priority LOW. [lite]: needs no Neo hardware. Step numbers 590 to 597 are **reserved**; they go into the roadmap in [PROGRESS.md](PROGRESS.md) only after the threads that are open now are finished (owner's rule, 2 December 2026). Serbian page: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md).*
+*Proposal of 3 December 2026, **accepted by the owner the same day** (with the eight dictionary words). Priority LOW. [lite]: needs no Neo hardware. Steps 590 to 597 are item 39 of the roadmap in [PROGRESS.md](PROGRESS.md); the look stays a proposal until step 374 (the Serbian Cyrillic font) is coded. Serbian page: [SRBIJA-THEME.sr.md](SRBIJA-THEME.sr.md).*
 
 A warm, joking folk look in which **everything is in Serbian Cyrillic**: window titles, menus, messages, Neo DOS answers, help and the dictionary definitions. The mood is a Sunday lunch in Šumadija: a peasant in a *gunj* (the woollen *geža* jacket) and a *šajkača* cap, a piglet turning on the spit, and the word **„Бре”** where other systems would say *OK*.
 
@@ -56,7 +56,7 @@ A Neo DOS command `РЕЧНИК` (also `RECNIK` and `DICTIONARY`) and a small wi
 - New entries for the base system come through the public repository with a review, under the same tone rules. Nothing is copied from other dictionaries.
 - `БРЕ` alone answers with one of a few short lines (*„Ајде, бре!”*, *„Е, бре…”*).
 
-First drafts (the owner confirms the text before it ships):
+First words (accepted by the owner, 3 December 2026):
 
 | Word | Definition |
 | --- | --- |
@@ -69,9 +69,9 @@ First drafts (the owner confirms the text before it ships):
 | **комшибут** | A start-up so loud that the neighbour knows you are awake. |
 | **прасебајт** | Memory taken up by pictures of roast. |
 
-The same as a list: the dictionary has the command `РЕЧНИК` (with `RECNIK` and `DICTIONARY`), a window from the pull-down menu, a word of the day from Dijana, your own entries in `ENVARC:recnik`, and reviewed additions through the repository. The eight drafts above (polakorizacija, šajkačenje, kafeinstalacija, slava-režim, ražnjoteka, podbrekivanje, komšibut, prasebajt) are ours and wait for the owner's OK.
+The same as a list: the dictionary has the command `РЕЧНИК` (with `RECNIK` and `DICTIONARY`), a window from the pull-down menu, a word of the day from Dijana, your own entries in `ENVARC:recnik`, and reviewed additions through the repository. The eight drafts above (polakorizacija, šajkačenje, kafeinstalacija, slava-režim, ražnjoteka, podbrekivanje, komšibut, prasebajt) are ours and accepted by the owner.
 
-## Steps 590 to 597 (reserved)
+## Steps 590 to 597 (roadmap item 39)
 
 | Step | What |
 | --- | --- |

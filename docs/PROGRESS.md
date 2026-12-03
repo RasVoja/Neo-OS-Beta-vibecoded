@@ -2072,6 +2072,26 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    MorphOS (2000s), Haiku's native game ports through HaikuPorts (2010s),
    Steam's native Linux ports (Valve, 2013). About 24 person-months.
    See [GAMES.md](GAMES.md) and [ROADMAP-1.0.md](ROADMAP-1.0.md).
+39. The Cyrillic look *Ја волим Србију* (I love Serbia) (planned 3 December
+   2026, accepted by the owner the same day, LOW), steps 590 to 597, no new
+   programs: 590 the `sr-Cyrl` catalogue for the whole UI by
+   transliteration with an exception list, the look switches the language
+   and back; 591 palette, woven-border frames, folk icons, pointers; 592
+   three backdrops (Šumadija, Lunch in the yard, Village fair) and the
+   *Feast* choice (piglet, lamb, or gibanica and proja); 593 Dijana in
+   jelek, scarf and opanci, and Čika Bre as a guest on the Bar; 594 the
+   spit progress bar and busy pointer, boot lines, Neo DOS prompt `Бре>`
+   and Cyrillic aliases; 595 frula, knock and truba sounds, the *Kolo*
+   screen saver, program skins; 596 the joke dictionary `РЕЧНИК` and `БРЕ`
+   (eight original words, accepted); 597 chooser, Neo menu and pull-down
+   items, help SR and EN, tone check, demo and video plan. **Stays a
+   proposal until step 374** (Serbian Cyrillic layout and a font with the
+   Serbian `locl` letter forms) is coded; it also needs 372, 373 and the
+   theme kit 425 to 427. Inspired by: Srbovanje (2010s) and Vukajlija
+   (2007), ideas only, nothing copied; Urban Dictionary (1999); Vuk
+   Karadžić's *Srpski rječnik* (1818); Microsoft Plus! themes (1995).
+   About 4 person-months. See [SRBIJA-THEME.md](SRBIJA-THEME.md).
+   Next free step number: 598.
 
 ## Reset keys and console print lock
 
