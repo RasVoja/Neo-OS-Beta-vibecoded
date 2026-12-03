@@ -44,9 +44,11 @@
 #![no_std]
 #![no_main]
 
-use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU64, Ordering};
 use neo_gfx::dijana;
 use neo_rt::{Error, Handle};
+
+mod roots;
 
 const FRAMEBUFFER: Handle = 0;
 const CONTROL: Handle = 1;
@@ -741,10 +743,40 @@ fn task_button(windows: &[Option<Window>], i: usize) -> Rect {
     (TASK_X + k * TASK_STEP, task_y_at(), TASK_W, TASK_H)
 }
 
+/// The wallpaper's picture, desk_w() x desk_h() pixels, made again when
+/// the look or the Roots backdrop changes (`paint_wall`) and then only
+/// copied: the Roots backdrops are drawn pixel by pixel (step 382).
+static WALL: AtomicPtr<u32> = AtomicPtr::new(core::ptr::null_mut());
+
+/// The wallpaper of the look now on the desk: a vertical gradient, or in
+/// the Roots look the backdrop chosen (Roots, Vinyl, Sound system).
+fn wallpaper(s: &Screen) {
+    if roots::on() {
+        roots::backdrop(s);
+    } else {
+        for y in 0..desk_h() {
+            s.rect(0, y, desk_w(), 1, mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
+        }
+    }
+}
+
+/// Makes the wallpaper's picture again.
+fn paint_wall() {
+    let wall = WALL.load(Ordering::Relaxed);
+    if !wall.is_null() {
+        // WALL holds desk_w() x desk_h() pixels (made at start-up).
+        let c = unsafe { Screen::new(wall, desk_w(), desk_h()) };
+        wallpaper(&c);
+    }
+}
+
 fn draw(s: &Screen) {
-    // Wallpaper: a vertical gradient.
-    for y in 0..desk_h() {
-        s.rect(0, y, desk_w(), 1, mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
+    let wall = WALL.load(Ordering::Relaxed);
+    if wall.is_null() {
+        wallpaper(s);
+    } else {
+        // WALL holds desk_w() x desk_h() pixels.
+        unsafe { s.blit(0, 0, wall, desk_w(), desk_h(), desk_w()) };
     }
 
     // The Clock tile's frame; the face is drawn by `clock`.
@@ -758,6 +790,9 @@ fn draw(s: &Screen) {
     s.rect(mx_at(), MY, MW, MH, pal().tile);
     s.frame(mx_at(), MY, MW, MH, pal().line);
     s.text(mx_at() + 10, MY + 6, "Merač · Meter", 1, pal().ink);
+
+    // The Gramophone tile (step 383), when it is shown.
+    roots::draw(s);
 }
 
 /// The Calculator tile (Kalkulator), on the right under the Meter (bottom
@@ -1105,18 +1140,26 @@ fn neo_box_at() -> Rect {
 /// The look item goes to the next look (Neo Silver, ICE, Roots), as Neo+L
 /// does (the owner's wish, 3.12.2026: the theme as a menu choice); its
 /// words name the look it switches to.
-const MENU_ITEMS: [(&str, &str); 6] = [
+/// The Roots backdrop and the Gramophone have items of their own (steps
+/// 382 and 383; every new feature gets a menu item, the owner's rule of
+/// 3.12.2026).
+const MENU_ITEMS: [(&str, &str); 8] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
     ("Izgled", "Look"),
+    ("Pozadina", "Backdrop"),
+    ("Gramofon", "Gramophone"),
     ("Ponovo pokreni", "Restart"),
     ("Laku noć", "Shut down"),
 ];
 const ITEM_H: i32 = 26;
 const LOOK_ITEM: usize = 3;
+const BACKDROP_ITEM: usize = 4;
+const GRAMOPHONE_ITEM: usize = 5;
+const RESTART_ITEM: usize = 6;
 fn menu_at() -> Rect {
-    (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 220, ITEM_H * MENU_ITEMS.len() as i32 + 8)
+    (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
 static MENU_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
@@ -1141,11 +1184,26 @@ fn menu(s: &Screen) {
             // Restart and Shut down, apart from the rest.
             s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
         }
-        let after = s.text(x + 14, iy + 5, sr, 1, pal().ink);
+        if roots::on() {
+            // Roots icons (step 382): a crate of records, a mixing desk
+            // knob, a palm, a 7-inch single.
+            match i {
+                0 => roots::crate_icon(s, x + 6, iy + 6),
+                LOOK_ITEM => roots::knob(s, x + 6, iy + 6),
+                BACKDROP_ITEM => roots::palm(s, x + 6, iy + 6),
+                GRAMOPHONE_ITEM => roots::single(s, x + 6, iy + 6),
+                _ => {}
+            }
+        }
+        let after = s.text(x + 22, iy + 5, sr, 1, pal().ink);
         let after = if i == LOOK_ITEM {
             // The look it switches to: "Izgled: ICE · Look".
             let after = s.text(after, iy + 5, ": ", 1, pal().ink);
             s.text(after, iy + 5, LOOK_NAMES[next_look() as usize].0, 1, pal().ink)
+        } else if i == BACKDROP_ITEM && roots::on() {
+            // The backdrop it switches to: "Pozadina: Vinil · Backdrop".
+            let after = s.text(after, iy + 5, ": ", 1, pal().ink);
+            s.text(after, iy + 5, roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0, 1, pal().ink)
         } else {
             after
         };
@@ -1219,6 +1277,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
     s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
+    roots::head_over(s, (4, desk_h() - 31));
     s.text(36, desk_h() - 28, "Neo", 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
@@ -1442,7 +1501,8 @@ fn dog_y_at() -> i32 {
     desk_h() - 50
 }
 fn dog_at() -> Rect {
-    (dog_x_at(), dog_y_at(), dijana::W * DOG_SCALE, dijana::H * DOG_SCALE)
+    // One row more for her nod (step 384).
+    (dog_x_at(), dog_y_at(), dijana::W * DOG_SCALE, dijana::H * DOG_SCALE + 1)
 }
 /// Her speech bubble, above and left of her, with its tail; also in front.
 /// What the Neo menu's Help says, one after the other.
@@ -1514,6 +1574,15 @@ impl Dijana {
         self.frame = Self::range(mood).0;
         self.step = 1;
         self.left_ms = dijana::DURATION_MS[self.frame] as i32;
+    }
+
+    /// One pixel down on the beat while a record plays, unless she sleeps.
+    fn nod(&self) -> i32 {
+        if self.mood == Mood::Sleep {
+            0
+        } else {
+            roots::nod()
+        }
     }
 
     fn say(&mut self, sr: &'static str, en: &'static str) {
@@ -1635,7 +1704,10 @@ impl Dijana {
 
     fn draw(&self, s: &Screen) {
         let f = &dijana::FRAMES[self.frame];
-        s.sprite(dog_x_at(), dog_y_at(), f, dijana::W, &dijana::PALETTE, DOG_SCALE);
+        // She nods to the beat while the Gramophone plays (step 384).
+        let y = dog_y_at() + self.nod();
+        s.sprite(dog_x_at(), y, f, dijana::W, &dijana::PALETTE, DOG_SCALE);
+        roots::dijana_over(s, (dog_x_at(), y), self.frame);
         if let Some((sr, en)) = self.says {
             let (bx, by, bw, bh) = bubble_at();
             let body = bh - 12;
@@ -1826,6 +1898,14 @@ impl Desk {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
         }
+        // The Gramophone comes with the Roots look and goes with it,
+        // unless it was picked in the Neo menu (step 383).
+        let shown = look == 2 || roots::PICKED.load(Ordering::Relaxed);
+        roots::SHOWN.store(shown, Ordering::Relaxed);
+        if !shown {
+            roots::PLAYING.store(false, Ordering::Relaxed);
+        }
+        paint_wall();
         for w in self.windows.iter_mut().flatten() {
             w.stale = true;
         }
@@ -2395,6 +2475,10 @@ fn neo_main() -> i64 {
     // The mode is desk_w() x desk_h() at 32 bits, the whole framebuffer is mapped, and
     // the back buffer is as large.
     let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
+    // The wallpaper's picture, as large (without it the wallpaper is drawn
+    // every time).
+    WALL.store(picture_memory(desk_w(), desk_h()), Ordering::Relaxed);
+    paint_wall();
     let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, copied: 0 };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
@@ -2537,7 +2621,37 @@ fn neo_main() -> i64 {
                                     say_look(&mut dog);
                                     add(union(dog_at(), bubble_at()));
                                 }
-                                Some(4) => {
+                                Some(BACKDROP_ITEM) => {
+                                    // The next Roots backdrop (step 382).
+                                    if roots::on() {
+                                        roots::BACKDROP.store(roots::next_backdrop(), Ordering::Relaxed);
+                                        paint_wall();
+                                        add(full_at());
+                                        let (sr, en) =
+                                            roots::BACKDROP_NAMES[roots::BACKDROP.load(Ordering::Relaxed) as usize];
+                                        dog.say(sr, en);
+                                    } else {
+                                        dog.say("Pozadine su u Roots izgledu.", "Backdrops come with the Roots look.");
+                                    }
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(GRAMOPHONE_ITEM) => {
+                                    // The Gramophone tile on or off, in any look (step 383).
+                                    let shown = !roots::SHOWN.load(Ordering::Relaxed);
+                                    roots::SHOWN.store(shown, Ordering::Relaxed);
+                                    roots::PICKED.store(shown, Ordering::Relaxed);
+                                    if !shown {
+                                        roots::PLAYING.store(false, Ordering::Relaxed);
+                                    }
+                                    add(roots::area());
+                                    if shown {
+                                        dog.say("Gramofon: klikni na ploču.", "Gramophone: click the record.");
+                                    } else {
+                                        dog.say("Gramofon je sklonjen.", "The Gramophone is put away.");
+                                    }
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(RESTART_ITEM) => {
                                     // As Shut down, and then the PC starts again (step 138).
                                     dog.say("Vidimo se odmah!", "See you in a moment!");
                                     add(union(dog_at(), bubble_at()));
@@ -2558,6 +2672,8 @@ fn neo_main() -> i64 {
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
+                    // A click on the Gramophone, where no window covers it.
+                    let record = roots::press_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if let Some(r) = desk.pointer(p, buttons) {
                         add(r);
                     }
@@ -2590,6 +2706,23 @@ fn neo_main() -> i64 {
                             }
                             CalcSaid::TooLarge => {}
                         }
+                    }
+                    match record {
+                        Some(roots::Press::Record) => {
+                            add(roots::area());
+                            if roots::toggle() {
+                                dog.say("Ploča se vrti; zvuk uz audio drajver.", "It spins; sound comes with audio.");
+                                dog.wake();
+                            } else {
+                                dog.say("Ručica se diže. Pauza.", "The tonearm lifts. Pause.");
+                            }
+                            add(union(dog_at(), bubble_at()));
+                        }
+                        Some(roots::Press::Speed(fast)) => {
+                            roots::FAST.store(fast, Ordering::Relaxed);
+                            add(roots::area());
+                        }
+                        None => {}
                     }
                     if let Some(r) = dog.pointer(p, clicked).filter(|_| closing.is_none()) {
                         add(r);
@@ -2665,6 +2798,14 @@ fn neo_main() -> i64 {
         // Each turn of the loop is about 20 ms (it sleeps two ticks).
         if let Some(r) = dog.tick(20) {
             add(r);
+        }
+        // The Gramophone turns, and Dijana nods on the beat.
+        let nod = dog.nod();
+        if roots::tick(20) {
+            add(roots::area());
+        }
+        if dog.nod() != nod {
+            add(dog_at());
         }
         if let Some(r) = desk.tick_vanish() {
             add(r);

@@ -10,6 +10,7 @@
 #![no_std]
 
 pub mod dijana;
+pub mod dijana_roots;
 pub mod font;
 
 use core::cell::Cell;

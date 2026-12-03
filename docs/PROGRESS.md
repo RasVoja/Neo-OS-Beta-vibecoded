@@ -2527,6 +2527,20 @@ The owner gave the Rasta/Reggae look priority for the next test build (spec: RAS
 - Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
 - Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
 - Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
+## Steps 382 to 384: Roots backdrops, the Gramophone and Dijana Roots (3 December 2026)
+
+The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the owner's go: "Preuzeo ISO, nastavi aktivne threadove".
+
+| Step | What | How to try |
+| --- | --- | --- |
+| 382 | Three backdrops drawn in code for any desk size: *Roots* (a palm against a setting sun, its roots going down as sound waves, three of them red, gold and green), *Vinyl* (a large record and a 7-inch single), *Sound system* (a wall of speaker boxes at dusk, silhouettes); the wallpaper is now one picture made when the look or backdrop changes and then only copied. Roots icons in the Neo menu: a crate of records (Neo DOS), a mixing desk knob (Look), a palm (Backdrop), a 7-inch single (Gramophone) | `SETENV look roots`, then Neo menu › *Pozadina · Backdrop* |
+| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: Lite has no audio driver | click the record; click 33 or 45 |
+| 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The `running-snake-djnick` guest slot beside the turntable stays empty until DJ Nick's file and written OK (the Snake then comes as its own package, not in this repository) | Win+L to Roots; play the record |
+
+- The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
+- Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), Root Sounds (387), demo and video (388).
+- Inspired by: Jamaican sound system culture (1950s on), record shop crates and 7-inch singles, the turntable in Winamp skins (Windows, 1997 on), the setting-sun posters of the 1970s and 1980s.
+
 ## Agreed queue after the ICE Look (2 December 2026)
 
 The owner's order; no new features until these are done.
@@ -2535,7 +2549,7 @@ The owner's order; no new features until these are done.
 | --- | --- | --- | --- |
 | 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
 | 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
-| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
+| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |

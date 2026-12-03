@@ -22,6 +22,10 @@ A package of animations, sounds and rules made with a tool from the Neo SDK. It 
 | 6 | **Test build rules** | Closed testing with named testers, marked TEST, with an end date. The Snake's files live in a **separate package with its own licence file** and are **not** committed to the public GPL repository |
 | 7 | **Keep licences apart** | The GPL covers Neo's code. It gives no right to the Snake, and the Snake's licence gives no right over the code |
 
+## The slot in the Roots look (3 December 2026)
+
+Step 384 made an empty place for the Snake: `resident.guest = "running-snake-djnick"`, beside the Gramophone turntable, where it will dance while a record plays in the Roots look. DJ Nick's permission (owner, 2 December 2026) is for the Snake, not for Dijana, who is drawn by us. The slot stays empty until the original file (SVG or a large PNG) and DJ Nick's written OK arrive; the Snake's files then come as their own package with their own licence (point 6 above) and only fill this slot.
+
 ## Order
 
 Resident framework with Dijana first; then the Snake as the second package, in a private test build; the commercial terms are decided only after the test.

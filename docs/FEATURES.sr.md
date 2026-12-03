@@ -49,7 +49,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 - Svaki procesor ima sopstveni blok (svoj broj, TSS i syscall stek), korak 126.
 - Prozori i ekrani (koraci 127 do 130): svaki prozor čuva sopstvenu sliku, pa ga prevlačenje samo pomera; kutijica ekrana (ili Neo+F) pravi od prozora sopstveni ekran, uvećan oštro na crnom, čija se naslovna traka povlači nadole da se iznad vidi Sto, a kutijica dubine (ili Neo+M) ga šalje iza Stola; umanjeni prozori skliznu u svoje dugme na Traci i iskliznu nazad. *Inspirisano: ekrani AmigaOS-a, kutijica dubine i Amiga+M/N (Amiga, 1985); animacija umanjivanja u Windows 95 (PC, 1995).*
 - Snimač ekrana i `TEMP:` (koraci 520 do 525, 2. decembar 2026): `GRAB` pravi sliku ekrana, `RECORD 60` ga snima dok radiš (nit u kernelu, do 10 slika u sekundi, QOI fajlovi), `scripts/rec-to-video.sh` pravi MP4; `TEMP:` (`T:`) je `RAM:t/`, prazan posle svakog restarta, fajlovi stariji od 24 sata se sami brišu, `TEMP CLEAN` ga odmah prazni. Sledeći su USB ključevi sa FAT32/exFAT, tasteri na Stolu i video kodiranje ([SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md)). *Inspirisano: `T:` u AmigaOS-u (Amiga, 1985), Grabbit (Amiga, 1987), Shift-Cmd-5 (macOS, 2018), QOI format (2021).*
-- Izgled sa Trake (korak 151, 3. decembar 2026): malo dugme levo od `US` pokazuje boje sledećeg izgleda i jednim klikom prelazi na njega; Neo meni › Izgled i Neo+L idu kroz sva tri izgleda (Neo Srebro, ICE, Roots), a Dijana kaže ime novog. *Inspirisano: šeme boja iz Windows 95 Plus! paketa (PC, 1995) i prekidač svetlo/tamno u macOS Control Center-u (2020).*
+- Izgled sa Trake (korak 151, 3. decembar 2026): malo dugme levo od `US` pokazuje boje sledećeg izgleda i jednim klikom prelazi na njega; Neo meni › Izgled i Neo+L idu kroz sva tri izgleda (Neo Srebro, ICE, Roots), a Dijana kaže ime novog. Od koraka 382 i 383 Neo meni ima i *Pozadina* (Roots pozadine) i *Gramofon* (pločica sa gramofonom). *Inspirisano: šeme boja iz Windows 95 Plus! paketa (PC, 1995) i prekidač svetlo/tamno u macOS Control Center-u (2020).*
 
 ## 1b. Tastaturne prečice i reset [gotovo]
 
@@ -375,6 +375,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 
 - **Izgled Korenje** (opcioni, nikad podrazumevan): crvena, zlatna i zelena pruga na vinil crnoj, pesku i palminom drvetu; ikone kao sanduk ploča; tri pozadine *Korenje i vinil*; izgled gramofona za Gramofon; Dijana sa naočarima i pletenom kapom; Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; čuvar ekrana *Dub talasi*. Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), sound system kultura (Jamajka, od 1950-ih), `fortune` (Unix, 1979).
 - Paket **Root Sounds**: pesme i krediti Root Label / LTDFM Music Global, poseban paket van GPL-a i van osnovnog ISO-a, samo uz pismenu dozvolu izdavača; može da se isključi ili ukloni.
+- Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine *Korenje*, *Vinil* i *Sound system* (Neo meni › Pozadina), Roots ikone u Neo meniju, pločica **Gramofon** sa pločom koja se vrti i ručicom (Neo meni › Gramofon, u svakom izgledu), Dijana Korenje koja klima u ritmu i prazno mesto za Zmiju u trku DJ Nicka. Još bez zvuka (nema audio drajvera).
 - Koraci kodiranja 382 do 388, oko 7 čovek-meseci ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)).
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)

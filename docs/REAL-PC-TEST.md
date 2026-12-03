@@ -244,6 +244,22 @@ GRUB waits one second instead of three, and the kernel no longer waits for the s
 
 The same as a list: 1) GRUB starts the first entry after 1 second; 2) ↓ stops the count; 3) *text only* shows the name, a line and the log on the Neo Silver gradient; 4) `BOOTLOG time` shows the two *Boot time* lines, send the numbers; 5) with a Neo disk, `SETENV SAVE look roots` and a restart give the Roots boot screen; 6) `SETENV SAVE lang sr` gives the line in Serbian; 7) `BOOTLOG SMP` still shows 24 processors; 8) time GRUB to desk with a stopwatch, target under 5 s.
 
+## 4m. Roots: backdrops, Gramophone, Dijana Roots (3 December 2026, steps 382 to 384)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SETENV look roots` (or Win+L until Roots) | the *Roots* backdrop: a palm against a setting sun, roots going down as waves; the Gramophone tile at the top left |
+| 2 | Neo menu › *Pozadina · Backdrop*, three times | *Vinyl*, *Sound system*, *Roots* again; Dijana names each; the item names the next one |
+| 3 | Click the record on the Gramophone | the tonearm swings onto the record, the label turns; *Svira · Plays*; Dijana nods on the beat |
+| 4 | Click 45, then 33 | the label turns faster, then slower |
+| 5 | Click the record again | the tonearm lifts back; *Stoji · Stopped* |
+| 6 | Look at Dijana and her head on the Bar | a red, gold and green cap, round sunglasses, headphones |
+| 7 | Win+L to Neo Silver | the Gramophone goes away with the look |
+| 8 | Neo menu › *Gramofon · Gramophone* in Neo Silver | the Gramophone comes in Neo Silver colours and stays when the look changes; the item again puts it away |
+| 9 | Drag a window over the backdrop at 1920 x 1080 | as smooth as on the gradient (the backdrop is drawn once, then copied) |
+
+The same as a list: 1) `SETENV look roots` shows the Roots backdrop and the Gramophone; 2) Neo menu › Backdrop goes Vinyl, Sound system, Roots; 3) a click on the record starts it, Dijana nods; 4) 45 and 33 change the speed; 5) a second click lifts the tonearm; 6) Dijana wears the cap, sunglasses and headphones; 7) Neo Silver hides the Gramophone; 8) Neo menu › Gramophone shows it in any look; 9) windows drag smoothly over the backdrop. There is no sound yet.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

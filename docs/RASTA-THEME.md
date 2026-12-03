@@ -1,6 +1,6 @@
 # Rasta / Reggae look and the Root Sounds pack
 
-*Added 30 November 2026. Plan only, not coded yet. Coding steps 382 to 388. [lite]: needs no Neo hardware.*
+*Added 30 November 2026. Steps 382 to 384 and part of 385 coded (2 and 3 December 2026, see *What is coded*); 386 to 388 still a plan. Coding steps 382 to 388. [lite]: needs no Neo hardware.*
 
 **Priority (owner, 3 December 2026): reserved steps at the end of the distro roadmap.** All decisions on this page and the own-music proposal are accepted; the steps are coded last, and the owner is reminded when they come up. The base-system parts that then go into the ISO: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
 
@@ -13,6 +13,23 @@ The owner, who also records reggae as **Ras Voja**, asked for a Rastafarian them
 ![Roots look preview: palette, vinyl and roots backdrop](img/rasta-preview.png)
 
 *Preview drawn for Neo (our own shapes, no artwork from the album covers).*
+
+## What is coded (2 and 3 December 2026)
+
+| Step | Coded | Where to see it |
+| --- | --- | --- |
+| 382 | Palette and stripes (2 Dec.); the three backdrops *Roots*, *Vinyl* and *Sound system*; Roots icons in the Neo menu (crate of records, mixing desk knob, palm, 7-inch single; the woven basket waits for the Bin) | `SETENV look roots` or Win+L; Neo menu › **Pozadina · Backdrop** goes to the next backdrop |
+| 383 | The **Gramophone** tile with a turntable: the record turns at 33 or 45 (the red, gold and green rings and the printed lines on the label show it), the tonearm moves across and lifts on pause | on by default with Roots; in any look Neo menu › **Gramofon · Gramophone**; click the record, click 33 or 45 |
+| 384 | **Dijana Roots** (pixel overlay on all 12 frames, and `assets/dijana/svg/dijana-roots.svg`): knitted cap, round sunglasses, headphones; she nods on the beat while a record plays; the empty `running-snake-djnick` guest slot beside the turntable | the Bar's head and Dijana on the Bar in Roots |
+| 385 (part) | `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (2 Dec.) | Neo DOS |
+
+The same as a list: step 382 now has its three backdrops and the Roots icons in the Neo menu (Pozadina · Backdrop switches the backdrop); step 383 is the Gramophone tile, whose record turns at 33 or 45 with a tonearm that moves and lifts (on with Roots, or from Neo menu › Gramofon in any look); step 384 is Dijana Roots with cap, sunglasses and headphones, nodding on the beat, and the still empty slot for DJ Nick's Running Snake; the eggs of step 385 came on 2 December.
+
+**Not yet:** sound. Lite has no audio driver yet, so the record turns without music and the skank, dub echo and start sounds are not played; they come with the HD audio driver and with the owner's own instrumentals (see *Own music by Ras Voja*). Also not yet: *Reduced motion* (comes with Settings), the backdrops in 4K and 1366 x 768 as files (the backdrops are drawn for any desk size now), *Dub waves* (386), the Root Sounds pack (387), demo and video (388). The Running Snake slot stays empty until DJ Nick's original file and written OK arrive; even then the Snake comes as its own package with its own licence, never in the public GPL repository ([RESIDENTS.md](RESIDENTS.md)).
+
+![Roots desk: the Roots, Vinyl and Sound system backdrops with the Gramophone (QEMU, 800 x 600)](img/roots-desk.png)
+
+![Dijana Roots, pixel frames](../assets/dijana/pixel/dijana-roots-sheet-x4.png)
 
 ## Rules first
 
