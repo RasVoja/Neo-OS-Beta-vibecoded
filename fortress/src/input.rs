@@ -53,6 +53,12 @@ pub fn set_focus(port: Option<alloc::sync::Arc<crate::ipc::Port>>) {
     *FOCUS.lock() = port;
 }
 
+/// Whether a window has the keyboard now (the terminal test waits for its
+/// window before it types there).
+pub fn has_focus() -> bool {
+    FOCUS.lock().is_some()
+}
+
 /// The keyboard layout in use: 0 is US, 1 is Serbian Latin, 2 Serbian
 /// Cyrillic. It lives here,
 /// not in a driver, so both keyboard drivers and the Bar (which shows it

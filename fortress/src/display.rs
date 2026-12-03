@@ -708,6 +708,10 @@ pub fn terminal_test() -> (bool, String) {
     let (ox, oy) = (151, 150);
     let page = || crate::thread_tests::wait_until(200, || px(ox + 300, oy + 200) == 0xFFFFFF);
     let mut ok = page();
+    // The terminal opens its window and takes the keyboard first: until
+    // then a key would go straight to the console and prove nothing (a
+    // slow start of the terminal failed this test, 3.12.2026).
+    ok &= crate::thread_tests::wait_until(200, crate::input::has_focus);
     // What a program prints shows on the first line (ink pixels).
     let line = b"Neo DOS test\n";
     crate::console::tee(line);
