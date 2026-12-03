@@ -616,6 +616,83 @@ desni Shift + Esc je tvrdi reset; 4) Ctrl+Alt+Del restartuje; 5) strana
 Pomoć navodi Shift+Alt+Alt; 6) Neo DOS <code>HELP</code> i
 <code>BOOTLOG restart</code> navode tastere za reset; 7) cifre u gornjem
 redu rade sve što i numerička; 8) na PS/2 rade i 1 i 3.</p>
+<h2 id="4k-snimač-ekrana-i-temp-3-decembar-2026">4k. Snimač ekrana i
+TEMP: (3. decembar 2026)</h2>
+<p>Novo u ovom buildu: <code>GRAB</code>, <code>RECORD</code> i
+<code>TEMP:</code> koji se sam čisti (<a
+href="SCREEN-RECORDER.sr.html">SCREEN-RECORDER.sr.md</a>). Na pravom PC-ju
+slike za sada ostaju u memoriji (USB ključ stiže u koracima 526 i 527),
+pa se testira da li snima i kojom brzinom.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>GRAB</code></td>
+<td><code>The screen is in TEMP:grab-001.qoi</code>, odmah (ispod
+sekunde)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR TEMP:</code></td>
+<td><code>t/grab-001.qoi</code>, oko 100 do 300 KB na 1920 x 1080</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RECORD 20</code>, pa pomeraj prozor, otvori Neo meni, kucaj u
+Neo DOS-u</td>
+<td>sve ostaje glatko dok snima</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>RECORD</code> dok snima, pa ponovo posle 20 s</td>
+<td><code>Recording take 01: N pictures so far</code>, pa
+<code>Take 01 has N pictures</code> (oko 100; manje znači da je PC
+sporiji od 5 u sekundi na toj veličini, javi nam N)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RECORD 10 10</code></td>
+<td>oko 100 slika za 10 s; <code>RECORD STOP</code> u sredini ga
+zaustavlja</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TEMP</code></td>
+<td>fajlovi, koliko KiB zauzimaju i
+<code>RAM: has ... MiB free</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>TEMP CLEAN</code>, pa <code>TEMP</code></td>
+<td><code>TEMP: is empty now (N files deleted)</code>, pa 0 fajlova</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>SETENV SAVE TEMPHOURS 1</code>, restart,
+<code>TEMP</code></td>
+<td><code>files older than 1 hours</code>; <code>TEMP:</code> je prazan
+posle restarta</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>TYPE T:nista</code></td>
+<td><code>T:</code> je isto mesto kao <code>TEMP:</code> (obično „no
+such file")</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) GRAB odgovara odmah; 2) DIR TEMP: pokazuje sliku;
+3) Sto ostaje gladak tokom RECORD 20; 4) RECORD kaže broj, oko 100 za 20
+s; 5) RECORD 10 10 daje oko 100, RECORD STOP zaustavlja; 6) TEMP
+pokazuje fajlove i slobodan RAM; 7) TEMP CLEAN ga prazni; 8) TEMPHOURS
+menja starost, restart prazni TEMP:; 9) T: radi kao TEMP:.</p>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

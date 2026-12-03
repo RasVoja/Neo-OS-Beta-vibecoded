@@ -98,11 +98,11 @@ drive with a FAT/NTFS partition, so I can hand you the file for testing
 and promo; gamers and testers like easy screen recording too", and "a
 general TEMP: that cleans itself".</p>
 <p>Everything on this page is <strong>[lite]</strong>: software only, on
-ordinary x86_64 and ARM computers. Steps 436 to 441 <strong>work in the
-ISO now</strong>; steps 442 to 447 are planned.</p>
+ordinary x86_64 and ARM computers. Steps 520 to 525 <strong>work in the
+ISO now</strong>; steps 526 to 531 are planned.</p>
 <h2 id="what-works-today-done">What works today [done]</h2>
-<h3 id="temp-cleans-itself-steps-439-to-441">TEMP: cleans itself (steps
-439 to 441)</h3>
+<h3 id="temp-cleans-itself-steps-523-to-525">TEMP: cleans itself (steps
+523 to 525)</h3>
 <ul>
 <li><code>TEMP:</code> (short: <code>T:</code>) is the place for things
 made for a moment: screen pictures, recordings, unpacked files, caches.
@@ -126,8 +126,8 @@ AmigaOS (Amiga, 1985), <code>/tmp</code> on tmpfs and systemd-tmpfiles'
 cleaning by age (Linux, 2010), Storage Sense (Windows 10,
 2015).</em></li>
 </ul>
-<h3 id="grab-and-record-steps-436-to-438">GRAB and RECORD (steps 436 to
-438)</h3>
+<h3 id="grab-and-record-steps-520-to-522">GRAB and RECORD (steps 520 to
+522)</h3>
 <ul>
 <li><p><code>GRAB</code> takes one picture of the whole screen into
 <code>TEMP:grab-001.qoi</code>. <code>GRAB DH0</code> puts it on the
@@ -180,7 +180,7 @@ take's number.</li>
 <code>scripts/rec-to-video.sh</code> on the disk image gives the MP4 for
 the report or for promo.</li>
 <li>On a real PC, the pictures stay in <code>TEMP:</code> until the
-computer can write a USB stick (steps 442 and 443 below). Until then,
+computer can write a USB stick (steps 526 and 527 below). Until then,
 the boot log and <code>VER</code> lines are the report, and a phone
 video of the screen helps.</li>
 </ol>
@@ -195,7 +195,7 @@ video of the screen helps.</li>
 </thead>
 <tbody>
 <tr class="odd">
-<td>442</td>
+<td>526</td>
 <td><strong>USB sticks and disks:</strong> USB mass storage (Bulk-Only,
 then UAS) on the xHCI driver; a stick appears as <code>USB0:</code> when
 plugged in, Amiga style, and goes away safely with
@@ -203,7 +203,7 @@ plugged in, Amiga style, and goes away safely with
 <td>2 person-months</td>
 </tr>
 <tr class="even">
-<td>443</td>
+<td>527</td>
 <td><strong>FAT32 and exFAT, read and write</strong>, so
 <code>COPY TEMP:rec-01-* USB0:</code> puts a recording on a stick that
 Windows, macOS, Linux, phones and TVs read; then
@@ -213,7 +213,7 @@ lands</td>
 <td>2.5 person-months</td>
 </tr>
 <tr class="odd">
-<td>444</td>
+<td>528</td>
 <td><strong>Record from the desk:</strong> <em>Record screen</em> in the
 Neo menu, <strong>Neo + Shift + R</strong> starts and stops, <strong>Neo
 + Shift + G</strong> grabs one picture; a red dot and the running time
@@ -222,7 +222,7 @@ screen; Dijana says where the file went</td>
 <td>1.5 person-months</td>
 </tr>
 <tr class="even">
-<td>445</td>
+<td>529</td>
 <td><strong>Video in the system:</strong> MP4 with H.264 or AV1 written
 in Neo itself, on the graphics card's encoder where there is one (Intel
 Arc AV1 and H.264, AMD VCN, NVIDIA NVENC, Raspberry Pi 5 in software),
@@ -231,7 +231,7 @@ always works</td>
 <td>4 person-months</td>
 </tr>
 <tr class="odd">
-<td>446</td>
+<td>530</td>
 <td><strong>For testers:</strong> clicks and keys shown on the
 recording, sound from the computer and the microphone, and <em>Test
 report</em>: one folder with the recording, <code>BOOTLOG</code>,
@@ -240,7 +240,7 @@ send</td>
 <td>2 person-months</td>
 </tr>
 <tr class="even">
-<td>447</td>
+<td>531</td>
 <td><strong>For gamers and streamers:</strong> <em>Save the last 30
 seconds</em> (a replay kept in memory, Neo + Shift + S), recording a
 game at full frame rate on the graphics card's encoder; streaming and
@@ -250,8 +250,8 @@ same keys</td>
 </tr>
 </tbody>
 </table>
-<p>Steps 442 to 447: about <strong>14 person-months</strong>. Steps 436
-to 441 took about 220 hours.</p>
+<p>Steps 526 to 531: about <strong>14 person-months</strong>. Steps 520
+to 525 took about 220 hours.</p>
 <h2 id="where-it-fits">Where it fits</h2>
 <ul>
 <li>One program per job (<a href="APP-NAMES.html">APP-NAMES.md</a>): the

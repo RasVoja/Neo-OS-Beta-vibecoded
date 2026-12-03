@@ -207,6 +207,24 @@ Meki reset je sada svuda **Shift + Alt + Alt**; tvrdi reset ostaje **levi Shift 
 
 Isto kao lista: 1) levi Shift + levi Alt + desni Alt restartuje; 2) i sa desnim Shiftom, i kad je Shift pritisnut poslednji; 3) levi Shift + desni Shift + Esc je tvrdi reset; 4) Ctrl+Alt+Del restartuje; 5) strana Pomoć navodi Shift+Alt+Alt; 6) Neo DOS `HELP` i `BOOTLOG restart` navode tastere za reset; 7) cifre u gornjem redu rade sve što i numerička; 8) na PS/2 rade i 1 i 3.
 
+## 4k. Snimač ekrana i TEMP: (3. decembar 2026)
+
+Novo u ovom buildu: `GRAB`, `RECORD` i `TEMP:` koji se sam čisti ([SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md)). Na pravom PC-ju slike za sada ostaju u memoriji (USB ključ stiže u koracima 526 i 527), pa se testira da li snima i kojom brzinom.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `GRAB` | `The screen is in TEMP:grab-001.qoi`, odmah (ispod sekunde) |
+| 2 | `DIR TEMP:` | `t/grab-001.qoi`, oko 100 do 300 KB na 1920 x 1080 |
+| 3 | `RECORD 20`, pa pomeraj prozor, otvori Neo meni, kucaj u Neo DOS-u | sve ostaje glatko dok snima |
+| 4 | `RECORD` dok snima, pa ponovo posle 20 s | `Recording take 01: N pictures so far`, pa `Take 01 has N pictures` (oko 100; manje znači da je PC sporiji od 5 u sekundi na toj veličini, javi nam N) |
+| 5 | `RECORD 10 10` | oko 100 slika za 10 s; `RECORD STOP` u sredini ga zaustavlja |
+| 6 | `TEMP` | fajlovi, koliko KiB zauzimaju i `RAM: has ... MiB free` |
+| 7 | `TEMP CLEAN`, pa `TEMP` | `TEMP: is empty now (N files deleted)`, pa 0 fajlova |
+| 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` je prazan posle restarta |
+| 9 | `TYPE T:nista` | `T:` je isto mesto kao `TEMP:` (obično „no such file") |
+
+Isto kao spisak: 1) GRAB odgovara odmah; 2) DIR TEMP: pokazuje sliku; 3) Sto ostaje gladak tokom RECORD 20; 4) RECORD kaže broj, oko 100 za 20 s; 5) RECORD 10 10 daje oko 100, RECORD STOP zaustavlja; 6) TEMP pokazuje fajlove i slobodan RAM; 7) TEMP CLEAN ga prazni; 8) TEMPHOURS menja starost, restart prazni TEMP:; 9) T: radi kao TEMP:.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

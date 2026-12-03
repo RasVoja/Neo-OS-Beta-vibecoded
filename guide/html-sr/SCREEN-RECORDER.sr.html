@@ -98,11 +98,11 @@ FAT/NTFS čitljivu particiju, da kasnije mogu da učitam fajl za test i
 promo; verujem da gejmeri, testeri i drugi vole lak screen record", i
 „generalni TEMP: koji se autočisti".</p>
 <p>Sve na ovoj strani je <strong>[lite]</strong>: samo softver, na
-običnim x86_64 i ARM računarima. Koraci 436 do 441 <strong>rade u ISO-u
-već sada</strong>; koraci 442 do 447 su planirani.</p>
+običnim x86_64 i ARM računarima. Koraci 520 do 525 <strong>rade u ISO-u
+već sada</strong>; koraci 526 do 531 su planirani.</p>
 <h2 id="šta-radi-danas-done">Šta radi danas [done]</h2>
-<h3 id="temp-se-sam-čisti-koraci-439-do-441">TEMP: se sam čisti (koraci
-439 do 441)</h3>
+<h3 id="temp-se-sam-čisti-koraci-523-do-525">TEMP: se sam čisti (koraci
+523 do 525)</h3>
 <ul>
 <li><code>TEMP:</code> (kraće: <code>T:</code>) je mesto za stvari
 napravljene na trenutak: slike ekrana, snimke, raspakovane fajlove, keš.
@@ -126,8 +126,8 @@ AmigaOS-u (Amiga, 1985), <code>/tmp</code> na tmpfs-u i čišćenje po
 starosti u systemd-tmpfiles (Linux, 2010), Storage Sense (Windows 10,
 2015).</em></li>
 </ul>
-<h3 id="grab-i-record-koraci-436-do-438">GRAB i RECORD (koraci 436 do
-438)</h3>
+<h3 id="grab-i-record-koraci-520-do-522">GRAB i RECORD (koraci 520 do
+522)</h3>
 <ul>
 <li><p><code>GRAB</code> pravi jednu sliku celog ekrana u
 <code>TEMP:grab-001.qoi</code>. <code>GRAB DH0</code> je stavlja na disk
@@ -177,7 +177,7 @@ snimka.</li>
 <code>scripts/rec-to-video.sh</code> na slici diska daje MP4 za izveštaj
 ili promo.</li>
 <li>Na pravom PC-ju slike ostaju u <code>TEMP:</code> dok računar ne
-nauči da piše na USB ključ (koraci 442 i 443 ispod). Do tada su izveštaj
+nauči da piše na USB ključ (koraci 526 i 527 ispod). Do tada su izveštaj
 linije boot loga i <code>VER</code>, a pomaže i snimak ekrana
 telefonom.</li>
 </ol>
@@ -192,7 +192,7 @@ telefonom.</li>
 </thead>
 <tbody>
 <tr class="odd">
-<td>442</td>
+<td>526</td>
 <td><strong>USB ključevi i diskovi:</strong> USB mass storage
 (Bulk-Only, pa UAS) na xHCI drajveru; ključ se pojavi kao
 <code>USB0:</code> kad se uključi, na Amiga način, i bezbedno se skida
@@ -200,7 +200,7 @@ sa <code>DISMOUNT USB0:</code> ili sa Trake</td>
 <td>2 čovek-meseca</td>
 </tr>
 <tr class="even">
-<td>443</td>
+<td>527</td>
 <td><strong>FAT32 i exFAT, čitanje i pisanje</strong>, da
 <code>COPY TEMP:rec-01-* USB0:</code> stavi snimak na ključ koji čitaju
 Windows, macOS, Linux, telefoni i televizori; zatim
@@ -210,7 +210,7 @@ kutija</td>
 <td>2,5 čovek-meseca</td>
 </tr>
 <tr class="odd">
-<td>444</td>
+<td>528</td>
 <td><strong>Snimanje sa Stola:</strong> <em>Snimi ekran</em> u Neo
 meniju, <strong>Neo + Shift + R</strong> pokreće i zaustavlja,
 <strong>Neo + Shift + G</strong> hvata jednu sliku; crvena tačka i vreme
@@ -219,7 +219,7 @@ Dijana kaže gde je fajl otišao</td>
 <td>1,5 čovek-mesec</td>
 </tr>
 <tr class="even">
-<td>445</td>
+<td>529</td>
 <td><strong>Video u sistemu:</strong> MP4 sa H.264 ili AV1 koji piše sam
 Neo, na koderu grafičke karte gde ga ima (Intel Arc AV1 i H.264, AMD
 VCN, NVIDIA NVENC, Raspberry Pi 5 u softveru), FFV1 bez gubitka za
@@ -227,7 +227,7 @@ FilmCraft; QOI slike ostaju rezerva koja uvek radi</td>
 <td>4 čovek-meseca</td>
 </tr>
 <tr class="odd">
-<td>446</td>
+<td>530</td>
 <td><strong>Za testere:</strong> klikovi i tasteri prikazani na snimku,
 zvuk iz računara i sa mikrofona, i <em>Test izveštaj</em>: jedan folder
 sa snimkom, <code>BOOTLOG</code>, <code>VER</code> i spiskovima
@@ -235,7 +235,7 @@ hardvera, spreman za kopiranje na ključ ili slanje</td>
 <td>2 čovek-meseca</td>
 </tr>
 <tr class="even">
-<td>447</td>
+<td>531</td>
 <td><strong>Za gejmere i strimere:</strong> <em>Sačuvaj poslednjih 30
 sekundi</em> (snimak koji se drži u memoriji, Neo + Shift + S), snimanje
 igre punom brzinom na koderu grafičke karte; strimovanje i scene ostaju
@@ -244,8 +244,8 @@ u <strong>Emisiji</strong> (OBS Studio), koja dobija iste tastere</td>
 </tr>
 </tbody>
 </table>
-<p>Koraci 442 do 447: oko <strong>14 čovek-meseci</strong>. Koraci 436
-do 441 su uzeli oko 220 sati.</p>
+<p>Koraci 526 do 531: oko <strong>14 čovek-meseci</strong>. Koraci 520
+do 525 su uzeli oko 220 sati.</p>
 <h2 id="gde-se-uklapa">Gde se uklapa</h2>
 <ul>
 <li>Jedan program za jedan posao (<a
