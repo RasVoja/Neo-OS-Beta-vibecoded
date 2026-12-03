@@ -292,10 +292,18 @@ anyway</td>
 <td><code>CPU</code></td>
 <td>on the Threadripper PRO 3945WX: <strong>24 processors running of 24
 listed</strong> (12 cores, two threads each), each with some jobs from
-the boot self-test (<code>neo.test</code>) or 0 on a normal start</td>
-<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+the boot self-test (<code>neo.test</code>) or 0 on a normal start
+(already checked in earlier reports, like <code>USB</code>)</td>
+<td>the output of <code>CPU</code></td>
 </tr>
 <tr class="odd">
+<td><code>BOOTLOG SMP</code> (new test)</td>
+<td>one line: <strong>SMP: 24 processors listed, 24 running (local APIC
+IDs …)</strong>, with no "did not start" and no "only the first is
+used"</td>
+<td>a photo of that line</td>
+</tr>
+<tr class="even">
 <td>Drag a window around quickly</td>
 <td>smoother than before: the screen is now written in bursts
 (write-combining)</td>
@@ -323,7 +331,7 @@ to try since steps 126 to 130 (29 November 2026)</h2>
 <td><code>CPU</code></td>
 <td>the last line: <strong>24 of 24 with a block, TSS and syscall stack
 of their own</strong></td>
-<td>the output of <code>CPU</code> and <code>BOOTLOG SMP</code></td>
+<td>the output of <code>CPU</code></td>
 </tr>
 <tr class="even">
 <td>Drag a program window (<code>RUN hello-window</code>) quickly</td>

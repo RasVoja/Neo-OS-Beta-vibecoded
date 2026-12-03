@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Eye candy: effects by GPU class, with Neo Zen kept</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="eye-candy-effects-by-gpu-class-with-neo-zen-kept">Eye candy:
+effects by GPU class, with Neo Zen kept</h1>
+<p><em>Added 2 December 2026. Plan page; nothing here is coded yet.
+Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could
+not confirm are marked <strong>to be checked</strong>.</em></p>
+<p><strong>English</strong> · <a href="../html-sr/EYE-CANDY.sr.html">Srpski</a></p>
+<p>The owner asked for a measured set of visual effects ("eye candy")
+for NBPOS, inspired by <strong>KDE Plasma</strong> (the KWin effects),
+<strong>MUI</strong> (the Magic User Interface of the Amiga and MorphOS)
+and modern animations, with two goals that pull in different
+directions:</p>
+<ol type="1">
+<li>keep <strong>Neo Zen</strong>, <em>the calm OS</em> (<a
+href="NEO-ZEN.html">NEO-ZEN.md</a>), and</li>
+<li>use what the graphics card can really do.</li>
+</ol>
+<p>The answer on this page: <strong>profiles</strong> (Off, Calm, Full)
+that every computer understands, <strong>GPU classes</strong> that
+decide what is possible, and a <strong>Custom</strong> list where the
+user adds any extra effect their class supports. Everything here is
+<strong>[lite]</strong>: ordinary x86_64 and ARM computers, no Neo
+hardware.</p>
+<h2 id="in-short">In short</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How many profiles?</td>
+<td>Three: <strong>Off</strong>, <strong>Calm</strong> (the default
+everywhere), <strong>Full</strong>, plus <strong>Custom</strong> for
+extra effects</td>
+</tr>
+<tr class="even">
+<td>Who decides what is possible?</td>
+<td>The <strong>GPU class</strong> (0 to 3), read by Neo RTG at start
+(<a href="GRAPHICS.html">GRAPHICS.md</a>, step 333)</td>
+</tr>
+<tr class="odd">
+<td>How does Calm use a strong card?</td>
+<td><strong>Quality is free, motion is chosen.</strong> On a strong card
+Calm gets full-quality glass, soft shadows and high refresh, but no
+extra motion</td>
+</tr>
+<tr class="even">
+<td>Can the user add one more effect?</td>
+<td>Yes, in <strong>Custom</strong>: any effect marked for their class,
+with a cost shown on an <strong>effect budget</strong> bar</td>
+</tr>
+<tr class="odd">
+<td>What if the card is busy (a game)?</td>
+<td>Full-screen programs bypass the effects; a watchdog steps down and
+says so in one line</td>
+</tr>
+<tr class="even">
+<td>Accessibility?</td>
+<td><em>Reduced motion</em> overrides every profile; zoom and the
+pointer finder are always available</td>
+</tr>
+<tr class="odd">
+<td>Where is it set?</td>
+<td>Settings › Screen › Effects; Neo DOS <code>EFFECTS</code>;
+<code>ENVARC:Effects</code>; <strong>Win+Shift+F12</strong> switches all
+effects off and on at once</td>
+</tr>
+</tbody>
+</table>
+<p>In words: three profiles, Off, Calm and Full, with Calm as the
+default on every computer. The graphics card's class (0 to 3) decides
+what can be switched on. On a strong card Calm looks richer (sharper
+glass, softer shadows, higher refresh) but does not move more. Any extra
+effect the card supports can be added one by one in Custom, where a
+budget bar shows the cost. Games and full-screen programs skip the
+effects, and if the card is overloaded the system lowers the effects and
+says so. Reduced motion wins over every profile. Settings › Screen ›
+Effects, the Neo DOS command <code>EFFECTS</code>, and Win+Shift+F12 to
+switch everything off at once.</p>
+<h2 id="1-neo-zen-rules-for-effects">1. Neo Zen rules for effects</h2>
+<p>Seven rules every effect must follow. They turn line 1 (<em>Start in
+seconds</em>), line 8 (<em>Details are kindness</em>) and line 9
+(<em>Quiet by default</em>) of Neo Zen into numbers.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Rule</th>
+<th>In practice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z1</td>
+<td><strong>Never wait for an effect</strong></td>
+<td>Input works from the first frame of every animation. Calm animations
+last at most <strong>200 ms</strong>, Full at most <strong>350
+ms</strong> (overview and desk cube at most 500 ms)</td>
+</tr>
+<tr class="even">
+<td>Z2</td>
+<td><strong>Motion only where you acted</strong></td>
+<td>Only the window you touched moves. No looping motion in the
+background, unless the user picked a moving wallpaper</td>
+</tr>
+<tr class="odd">
+<td>Z3</td>
+<td><strong>Quality is free, motion is chosen</strong></td>
+<td>Sharper blur, softer shadows and a higher refresh rate never count
+as "more effects". Extra movement does</td>
+</tr>
+<tr class="even">
+<td>Z4</td>
+<td><strong>Reduced motion wins</strong></td>
+<td>With <em>reduced motion</em> on, every movement becomes a quick
+cross-fade (or nothing), in every profile</td>
+</tr>
+<tr class="odd">
+<td>Z5</td>
+<td><strong>Nothing changes silently</strong></td>
+<td>When the watchdog lowers effects, one line says what and why, with
+<em>Undo</em></td>
+</tr>
+<tr class="even">
+<td>Z6</td>
+<td><strong>Off really means off</strong></td>
+<td>Off bypasses the compositor where it can (direct scan-out): lowest
+delay and lowest power</td>
+</tr>
+<tr class="odd">
+<td>Z7</td>
+<td><strong>Every effect has a name, a cost and a credit</strong></td>
+<td>Shown in Custom, in <code>EFFECTS LIST</code>, and in the
+<em>Inspired by</em> line of this page</td>
+</tr>
+</tbody>
+</table>
+<p>In words: an effect never makes you wait; only what you touched
+moves; better picture quality is not counted as more effects; reduced
+motion overrides everything; any automatic change is announced; Off is a
+true off; and every effect is named with its cost and its origin.</p>
+<h2 id="2-gpu-classes">2. GPU classes</h2>
+<p>Neo RTG reads one capability record of the card at start (G1 in <a
+href="GRAPHICS.html">GRAPHICS.md</a>) and runs a one-second drawing test.
+The class comes from what the card <strong>can do</strong>, not from its
+name; the names below are only friendly labels. They match the levels
+Minimum / Optimal / Maximum in <a
+href="REQUIREMENTS.html">REQUIREMENTS.md</a> (open plan, PR #125).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Friendly name</th>
+<th>What decides it</th>
+<th>Typical cards (examples, <em>to be checked</em> per card)</th>
+<th>Requirements level</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>0</strong></td>
+<td>No driver</td>
+<td>Only the boot framebuffer (UEFI GOP / VBE); the processor draws.
+<strong>Today's ISO is here.</strong></td>
+<td>any card before its driver exists; very old cards</td>
+<td>Minimum</td>
+</tr>
+<tr class="even">
+<td><strong>1</strong></td>
+<td>Integrated</td>
+<td>OpenGL 3.3 or Vulkan 1.0–1.2, shared memory</td>
+<td>Intel HD / UHD 620 / Iris Xe, AMD Vega iGPU, Raspberry Pi 5 (Vulkan
+1.2 via Mesa v3dv, <em>untested</em>); old dedicated cards with OpenGL
+2.1–3.3 only (GeForce 6–9, Radeon X1000–HD 5000) also land here</td>
+<td>Minimum / Optimal</td>
+</tr>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td>Older dedicated</td>
+<td>Vulkan 1.1–1.2, own video memory 2–8 GB</td>
+<td>GeForce GTX 600–1000, Radeon HD 7000 / RX 400–500; strong modern
+iGPUs (Radeon 780M, Intel Arc iGPU of Core Ultra)</td>
+<td>Optimal</td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td>Modern dedicated</td>
+<td>Vulkan 1.3 or newer, 8 GB or more</td>
+<td><strong>Intel Arc B580 (the test machine)</strong>, Arc A-series,
+GeForce RTX 20 and newer, Radeon RX 6000 and newer</td>
+<td>Maximum</td>
+</tr>
+</tbody>
+</table>
+<p>In words: class 0 is no graphics driver at all, where the processor
+draws everything, and that is where today's ISO is. Class 1 is
+integrated graphics (Intel HD/UHD/Iris Xe, AMD Vega, Raspberry Pi 5,
+untested) and very old dedicated cards. Class 2 is older dedicated cards
+(GTX 600 to 1000, RX 400 to 500) and strong new integrated chips. Class
+3 is a modern dedicated card with Vulkan 1.3 or newer, such as the Arc
+B580 in the test machine. The class is measured, not guessed from the
+name.</p>
+<p><strong>Per screen and per power source.</strong> With two cards,
+each screen gets the class of the card that drives it. On battery, or
+with the <strong>Efficient</strong> display profile (G5 in <a
+href="GRAPHICS.html">GRAPHICS.md</a>), Full is capped to Calm until power
+returns.</p>
+<h2 id="3-profiles-by-class">3. Profiles by class</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Profile</th>
+<th>Class 0</th>
+<th>Class 1</th>
+<th>Class 2</th>
+<th>Class 3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Off</strong></td>
+<td>Flat, no animation</td>
+<td>Same, compositor bypass</td>
+<td>Same</td>
+<td>Same</td>
+</tr>
+<tr class="even">
+<td><strong>Calm</strong> (default)</td>
+<td>CPU subset: close shrink, slide into the Bar, snap preview, slide
+between desks, 1 px flat shadow</td>
+<td>+ fades, soft shadows, translucent Bar, overview, live previews on
+the Bar, 60 Hz</td>
+<td>+ light blur behind menus and the Bar, smooth live resize</td>
+<td>+ <strong>full-quality</strong> blur and shadows, the screen's full
+refresh (120 Hz and more), 4K and several screens</td>
+</tr>
+<tr class="odd">
+<td><strong>Full</strong></td>
+<td>Not offered (Calm is the top)</td>
+<td>"Full light": + Magic Lamp, glide, translucency while moving, desk
+grid; no blur</td>
+<td>+ full blur, Alt+Tab flip, all window variants</td>
+<td>Everything in the Full column of section 4, at full refresh</td>
+</tr>
+<tr class="even">
+<td><strong>Custom</strong> extras</td>
+<td>Copper title bars, Boing idle, click ripple</td>
+<td>+ Galaksija CRT, dim inactive</td>
+<td>+ wobbly windows, desk cube, burn and fall apart, moving
+wallpaper</td>
+<td>All, at 4K and 120 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>In words: Off is the same flat, still desk on every card. Calm is the
+default: on class 0 it keeps only the few movements the processor draws
+cheaply (close shrink, slide into the Bar, snap preview, slide between
+desks); on class 1 it adds fades, soft shadows, a translucent Bar and
+the overview; on class 2 light blur and smooth resize; on class 3 the
+same calm motion with top-quality glass and full refresh. Full is not
+offered on class 0, is a light version on class 1, and complete on
+classes 2 and 3. Custom lets you add extras such as Galaksija CRT,
+wobbly windows or the desk cube when your class supports them.</p>
+<p><strong>First start on class 3.</strong> The welcome shows one quiet
+line, once: <em>"Your graphics card can do the Full profile. Try
+it?"</em> with <strong>Try</strong> and <strong>No thanks</strong>. Calm
+stays the default; nothing changes unless the user says so.</p>
+<h2 id="4-the-effects">4. The effects</h2>
+<p>Legend for the profile columns: <strong>C</strong> = in Calm,
+<strong>F</strong> = in Full, <strong>+</strong> = Custom only (add it
+yourself), <strong>A</strong> = accessibility, always available. <em>Min
+class</em> = the lowest class where the effect can be switched on.
+<em>Cost</em> at 1920 x 1080, 60 Hz, estimate: <strong>low</strong>
+under 0.5 ms per frame on class 1, <strong>medium</strong> 0.5–2 ms,
+<strong>high</strong> over 2 ms (on class 3 most costs are about five
+times lower).</p>
+<h3 id="4a-windows-and-motion">4a. Windows and motion</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Effect</th>
+<th>What it does</th>
+<th>Profile</th>
+<th>Min class</th>
+<th>Cost</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E1</td>
+<td><strong>Fade</strong></td>
+<td>Windows and menus fade in and out (120 ms)</td>
+<td>C</td>
+<td>1 (0 in Custom)</td>
+<td>low</td>
+<td>KWin Fade (KDE 4.0, 2008); Mac OS X (2001)</td>
+</tr>
+<tr class="even">
+<td>E2</td>
+<td><strong>Close shrink</strong></td>
+<td>A closed window shrinks away (already coded, PR #129)</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>zoom rectangles of the Finder (Macintosh, 1984)</td>
+</tr>
+<tr class="odd">
+<td>E3</td>
+<td><strong>Slide into the Bar</strong></td>
+<td>Minimise slides into its Bar button and back (already coded, steps
+127–130)</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>Windows 95 minimise animation (PC, 1995)</td>
+</tr>
+<tr class="even">
+<td>E4</td>
+<td><strong>Magic Lamp</strong></td>
+<td>Minimise pours the window into the Bar like a genie</td>
+<td>F</td>
+<td>1</td>
+<td>medium</td>
+<td>Genie effect (Mac OS X 10.0, 2001); KWin Magic Lamp (KDE 4.x, <em>to
+be checked</em>)</td>
+</tr>
+<tr class="odd">
+<td>E5</td>
+<td><strong>Glide, Squash, Scale</strong></td>
+<td>Three styles of opening and closing; Full picks one, Custom
+chooses</td>
+<td>F</td>
+<td>1</td>
+<td>low</td>
+<td>KWin Glide, Squash and Scale (KDE 4 / Plasma 5, <em>years to be
+checked</em>)</td>
+</tr>
+<tr class="even">
+<td>E6</td>
+<td><strong>Wobbly windows</strong></td>
+<td>A dragged window bends like jelly and settles</td>
+<td>+</td>
+<td>2</td>
+<td>medium</td>
+<td>Compiz (Linux, 2006); KWin Wobbly Windows (KDE 4.0, 2008)</td>
+</tr>
+<tr class="odd">
+<td>E7</td>
+<td><strong>Solid drag</strong></td>
+<td>Windows move with their contents at the screen's refresh rate; on
+slow class 0, an outline while dragging</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>"Show window contents while dragging" (Windows 95 Plus!, 1995);
+Amiga Workbench outline drag (1985)</td>
+</tr>
+<tr class="even">
+<td>E8</td>
+<td><strong>Translucent while moving</strong></td>
+<td>A window you drag becomes half see-through, so you see what is under
+it</td>
+<td>F</td>
+<td>1</td>
+<td>low</td>
+<td>KWin Translucency (KDE 4.0, 2008)</td>
+</tr>
+<tr class="odd">
+<td>E9</td>
+<td><strong>Dim inactive</strong></td>
+<td>Windows you are not working in are slightly dimmed</td>
+<td>+</td>
+<td>1</td>
+<td>low</td>
+<td>KWin Dim Inactive (KDE 4.x, <em>to be checked</em>)</td>
+</tr>
+<tr class="even">
+<td>E10</td>
+<td><strong>Snap preview</strong></td>
+<td>Drag to an edge, a soft frame shows where the window will land</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>Aero Snap (Windows 7, 2009); KWin quick tiling (KDE 4.4, 2010,
+<em>to be checked</em>)</td>
+</tr>
+<tr class="odd">
+<td>E11</td>
+<td><strong>Live resize</strong></td>
+<td>Contents follow the edge while resizing, no rubber frame (outline on
+class 0–1)</td>
+<td>C</td>
+<td>2</td>
+<td>medium</td>
+<td>BeOS live window resizing (Be Inc., BeOS R3, 1998, <em>to be
+checked</em>)</td>
+</tr>
+<tr class="even">
+<td>E12</td>
+<td><strong>Burn / fall apart</strong></td>
+<td>A closed window burns or breaks into pieces (fun, also an easter
+egg)</td>
+<td>+</td>
+<td>2</td>
+<td>medium</td>
+<td>Beryl and Compiz Fusion fire (Linux, 2007); KWin Fall Apart (KDE
+4.x)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4b-light-and-glass">4b. Light and glass</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Effect</th>
+<th>What it does</th>
+<th>Profile</th>
+<th>Min class</th>
+<th>Cost</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E13</td>
+<td><strong>Soft shadows</strong></td>
+<td>Soft shadows under windows and menus (a flat 1 px line on class
+0)</td>
+<td>C</td>
+<td>1</td>
+<td>low</td>
+<td>Aqua (Mac OS X, 2001); AmigaOS 4.1 compositing (2008, <em>to be
+checked</em>)</td>
+</tr>
+<tr class="even">
+<td>E14</td>
+<td><strong>Rounded corners</strong></td>
+<td>Follows the look: Neo Silver rounds, ICE Look stays square</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>Aqua (Mac OS X, 2001); Neo Kit K11 (<a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</td>
+</tr>
+<tr class="odd">
+<td>E15</td>
+<td><strong>Blur behind</strong></td>
+<td>Frosted glass behind menus, the Bar and panels; light on class 2,
+full on class 3</td>
+<td>C (2+) / F</td>
+<td>1 light, 2 full</td>
+<td>medium–high</td>
+<td>Aero Glass (Windows Vista, 2007); KWin Blur (KDE SC 4.4, 2010,
+<em>to be checked</em>); Deepin (2015, Frost look)</td>
+</tr>
+<tr class="even">
+<td>E16</td>
+<td><strong>Background contrast</strong></td>
+<td>Keeps text readable on glass, also with Cyrillic and thin fonts</td>
+<td>with E15</td>
+<td>1</td>
+<td>low</td>
+<td>KWin Background Contrast (Plasma 5, <em>to be checked</em>)</td>
+</tr>
+<tr class="odd">
+<td>E17</td>
+<td><strong>Translucent Bar and menus</strong></td>
+<td>Light see-through without blur</td>
+<td>C</td>
+<td>1</td>
+<td>low</td>
+<td>AmigaOS 4.1 transparent windows (2008, <em>to be checked</em>); Aero
+(2007)</td>
+</tr>
+<tr class="even">
+<td>E18</td>
+<td><strong>MUI backgrounds</strong></td>
+<td>Gradients, patterns or a picture per window or per group of buttons,
+chosen by the look or by the user</td>
+<td>C (follows the look)</td>
+<td>0</td>
+<td>low</td>
+<td>MUI (Stefan Stuntz, Amiga, 1993); MUI 4 alpha images and gradients
+(MorphOS 2.0, 2008, <em>to be checked</em>)</td>
+</tr>
+<tr class="odd">
+<td>E19</td>
+<td><strong>Button press and glow</strong></td>
+<td>Buttons press in visibly; the default button glows softly in
+Full</td>
+<td>C press / F glow</td>
+<td>0</td>
+<td>low</td>
+<td>MUI image buttons (Amiga, 1993); the pulsing default button of Aqua
+(Mac OS X, 2001)</td>
+</tr>
+<tr class="even">
+<td>E20</td>
+<td><strong>Smooth scrolling</strong></td>
+<td>Lists and pages glide with the mouse wheel and touchpad, and stop
+when you stop</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>iPhone OS kinetic scrolling (2007); KDE smooth scrolling (Plasma 5,
+<em>to be checked</em>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4c-overview-and-desks">4c. Overview and desks</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Effect</th>
+<th>What it does</th>
+<th>Profile</th>
+<th>Min class</th>
+<th>Cost</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E21</td>
+<td><strong>Overview</strong> (Win+Tab)</td>
+<td>All windows side by side, type to search; a still grid on class
+0</td>
+<td>C</td>
+<td>1 (0 still)</td>
+<td>medium</td>
+<td>Exposé (Mac OS X 10.3, 2003); KWin Present Windows (KDE 4.0, 2008);
+Plasma Overview (5.23, 2021)</td>
+</tr>
+<tr class="even">
+<td>E22</td>
+<td><strong>Desk grid</strong></td>
+<td>All desks at once, drag windows between them</td>
+<td>F</td>
+<td>1</td>
+<td>medium</td>
+<td>KWin Desktop Grid (KDE 4.0, 2008)</td>
+</tr>
+<tr class="odd">
+<td>E23</td>
+<td><strong>Slide between desks</strong></td>
+<td>The desk slides sideways; ties in with the Amiga screen drag (step
+128)</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>KWin Slide (KDE 4.x); AmigaOS screens you pull down (Amiga,
+1985)</td>
+</tr>
+<tr class="even">
+<td>E24</td>
+<td><strong>Desk cube</strong></td>
+<td>Desks on the sides of a cube you turn</td>
+<td>+</td>
+<td>2</td>
+<td>high</td>
+<td>Compiz cube (Linux, 2006); KWin Desktop Cube (KDE 4.2, 2009; Plasma
+6 add-on, <em>to be checked</em>)</td>
+</tr>
+<tr class="odd">
+<td>E25</td>
+<td><strong>Alt+Tab with pictures</strong></td>
+<td>Live thumbnails in Calm; Flip or Cover in Full / Custom</td>
+<td>C thumbnails, F flip</td>
+<td>1 thumbs, 2 flip</td>
+<td>medium</td>
+<td>Flip 3D (Windows Vista, 2007); KWin Cover Switch (KDE 4.x)</td>
+</tr>
+<tr class="even">
+<td>E26</td>
+<td><strong>Live previews on the Bar</strong></td>
+<td>Hover a Bar button, see the window</td>
+<td>C</td>
+<td>1</td>
+<td>medium</td>
+<td>Aero Peek (Windows 7, 2009); Plasma task tooltips</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4d-pointer-and-accessibility">4d. Pointer and accessibility</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Effect</th>
+<th>What it does</th>
+<th>Profile</th>
+<th>Min class</th>
+<th>Cost</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E27</td>
+<td><strong>Shake to find</strong></td>
+<td>Shake the mouse, the pointer grows for a moment</td>
+<td>C</td>
+<td>0</td>
+<td>low</td>
+<td>OS X 10.11 (2015); KWin Shake Cursor (Plasma 6.1, 2024, <em>to be
+checked</em>)</td>
+</tr>
+<tr class="even">
+<td>E28</td>
+<td><strong>Click ripple, track mouse</strong></td>
+<td>Rings on each click, a mark on the pointer; for teachers, videos and
+presentations</td>
+<td>+</td>
+<td>0</td>
+<td>low</td>
+<td>KWin Mouse Click and Track Mouse (KDE 4.x)</td>
+</tr>
+<tr class="odd">
+<td>E29</td>
+<td><strong>Zoom</strong></td>
+<td>Magnify the screen around the pointer</td>
+<td>A</td>
+<td>0</td>
+<td>low–medium</td>
+<td>Zoom in Universal Access (Mac OS X 10.2, 2002, <em>to be
+checked</em>); KWin Zoom (KDE 4.0, 2008)</td>
+</tr>
+<tr class="even">
+<td>E30</td>
+<td><strong>Night light</strong></td>
+<td>Warmer colours in the evening, on a schedule; off until the user
+turns it on</td>
+<td>A (opt-in)</td>
+<td>0</td>
+<td>low</td>
+<td>f.lux (2009); KDE Night Color (Plasma 5.11, 2017)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4e-screen-retro-and-fun">4e. Screen, retro and fun</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Effect</th>
+<th>What it does</th>
+<th>Profile</th>
+<th>Min class</th>
+<th>Cost</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E31</td>
+<td><strong>Moving wallpaper</strong></td>
+<td>A slowly moving or live picture, paused when a window is full-screen
+or on battery</td>
+<td>+</td>
+<td>2</td>
+<td>medium</td>
+<td>DreamScene (Windows Vista Ultimate, 2007); Plasma wallpaper
+plugins</td>
+</tr>
+<tr class="even">
+<td>E32</td>
+<td><strong>High refresh and VRR</strong></td>
+<td>120 Hz and more, variable refresh where both card and monitor allow
+(quality, not extra motion)</td>
+<td>C on class 3</td>
+<td>2</td>
+<td>none</td>
+<td>Amiga Productivity mode (Commodore, 1990) via G4 in <a
+href="GRAPHICS.html">GRAPHICS.md</a></td>
+</tr>
+<tr class="odd">
+<td>E33</td>
+<td><strong>Galaksija CRT</strong></td>
+<td>Scan lines, phosphor glow and a slight curve, for a Neo DOS window
+or the whole screen</td>
+<td>+</td>
+<td>1</td>
+<td>medium</td>
+<td><strong>Galaksija</strong> (Voja Antonić, Yugoslavia, 1983); CRT
+shaders of emulators (2010s, <em>to be checked</em>)</td>
+</tr>
+<tr class="even">
+<td>E34</td>
+<td><strong>Copper title bars</strong></td>
+<td>Thin colour bands across title bars, like Amiga copper lists</td>
+<td>+ (or by the look)</td>
+<td>0</td>
+<td>low</td>
+<td>the Copper co-processor (Commodore Amiga, 1985)</td>
+</tr>
+<tr class="odd">
+<td>E35</td>
+<td><strong>Boing idle</strong></td>
+<td>A small checked ball (our own drawing) bounces in a corner with a
+shadow after a quiet minute; stops on the first touch</td>
+<td>+</td>
+<td>0</td>
+<td>low</td>
+<td>the Boing Ball demo (Amiga, CES 1984), the name of the system</td>
+</tr>
+<tr class="even">
+<td>E36</td>
+<td><strong>Dijana reacts</strong></td>
+<td>Dijana blinks or flicks an ear when you close the last window; never
+speaks unasked</td>
+<td>+</td>
+<td>0</td>
+<td>low</td>
+<td>Clippit's opposite: residents with rules (<a
+href="RESIDENTS.html">RESIDENTS.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>In words, the groups above: <strong>windows and motion</strong> (E1
+to E12: fade, close shrink, slide into the Bar, Magic Lamp, glide,
+wobbly windows, solid drag, translucency while moving, dim inactive,
+snap preview, live resize, burn), <strong>light and glass</strong> (E13
+to E20: shadows, rounded corners, blur, background contrast, translucent
+Bar, MUI backgrounds, button press, smooth scrolling), <strong>overview
+and desks</strong> (E21 to E26: overview with Win+Tab, desk grid, slide
+between desks, cube, Alt+Tab pictures, Bar previews), <strong>pointer
+and accessibility</strong> (E27 to E30: shake to find, click rings,
+zoom, night light) and <strong>screen, retro and fun</strong> (E31 to
+E36: moving wallpaper, high refresh, Galaksija CRT, copper title bars,
+Boing idle, Dijana reacts). Calm takes the quiet, useful ones; Full adds
+the showy ones; the playful ones (wobbly, cube, burn, CRT) are Custom
+only.</p>
+<h2 id="5-custom-one-more-effect-with-a-budget">5. Custom: one more
+effect, with a budget</h2>
+<p>Settings › Screen › Effects › <strong>Custom</strong> lists every
+effect. The ones above the user's class are greyed out with one sentence
+(<em>"Desk cube: needs a class 2 card; this one is class 1."</em>). Each
+switch shows its cost, and an <strong>effect budget</strong> bar adds
+them up, in the spirit of <code>AVAIL</code> and the Amiga CHIP/FAST
+memory count (step 386):</p>
+<pre><code>Effects: Calm + 2 extra          class 2, 1920 x 1080, 60 Hz
+Budget  [##########----------]  48 of 100
+  + Wobbly windows   medium   12
+  + Galaksija CRT    medium   10</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Budget</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Under 80</td>
+<td>Fine</td>
+</tr>
+<tr class="even">
+<td>80 to 100</td>
+<td>Yellow bar: <em>"Close to the limit; games may lose
+frames."</em></td>
+</tr>
+<tr class="odd">
+<td>Over 100</td>
+<td>Not allowed: switch something off first</td>
+</tr>
+</tbody>
+</table>
+<p>In words: Custom shows every effect, greys out the ones your card
+cannot do and says why, and adds up the cost on a budget bar. Under 80
+is fine, 80 to 100 gives a yellow warning, and over 100 is refused until
+something else is switched off.</p>
+<h2 id="6-the-watchdog-games-and-power">6. The watchdog, games and
+power</h2>
+<ul>
+<li><strong>Full-screen programs and games</strong> bypass the
+compositor (direct scan-out), so effects cost nothing while you play.
+Inspired by: KWin unredirect full-screen windows (KDE 4.x, <em>to be
+checked</em>), Windows full-screen optimisations (Windows 10, 2017,
+<em>to be checked</em>).</li>
+<li><strong>Frame watchdog:</strong> if the desk misses its frame time
+for 2 seconds, the most expensive Custom effect is paused first, then
+Full falls back to Calm. One line tells the user: <em>"Effects lighter
+for now: the graphics card is busy."</em> with <strong>Undo</strong>.
+Rule Z5.</li>
+<li><strong>Battery and Efficient profile:</strong> Full is capped to
+Calm, moving wallpaper pauses, refresh is capped (G5 in <a
+href="GRAPHICS.html">GRAPHICS.md</a>).</li>
+<li><strong>Hardware changes:</strong> a new card re-runs the class
+check and says what changed (same rule as level detection, <a
+href="REQUIREMENTS.html">REQUIREMENTS.md</a> section 5).</li>
+</ul>
+<h2 id="7-where-it-is-set">7. Where it is set</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Place</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Settings › Screen › Effects</td>
+<td>Profile (Off / Calm / Full / Custom), the Custom list with the
+budget bar, <em>reduced motion</em>, animation speed (0.5x to 2x)</td>
+</tr>
+<tr class="even">
+<td>Neo DOS</td>
+<td><code>EFFECTS</code> (profile, class, budget),
+<code>EFFECTS CALM</code>, <code>EFFECTS ADD WOBBLY</code>,
+<code>EFFECTS REMOVE CUBE</code>, <code>EFFECTS LIST</code></td>
+</tr>
+<tr class="odd">
+<td><code>ENVARC:Effects</code></td>
+<td>Plain text, versions kept like every setting (<a
+href="ADVANCED.html">ADVANCED.md</a>, X17)</td>
+</tr>
+<tr class="even">
+<td>Keys</td>
+<td><strong>Win+Shift+F12</strong>: all effects off and back on at once;
+<strong>Win+Tab</strong>: overview;
+<strong>Ctrl+Win+Left/Right</strong>: slide between desks</td>
+</tr>
+<tr class="odd">
+<td>Shift at boot</td>
+<td>Starts with effects Off for one session (with the level override, <a
+href="REQUIREMENTS.html">REQUIREMENTS.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by (the switch): KWin Alt+Shift+F12 to suspend compositing
+(KDE 4.0, 2008).</p>
+<h2 id="8-serbian-and-yugoslav-angle">8. Serbian and Yugoslav angle</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Galaksija CRT (E33)</strong></td>
+<td>The look of the Yugoslav do-it-yourself computer of 1983 (Voja
+Antonić, published in <em>Računari u vašoj kući</em>), our own shader,
+no original assets. Fits the Yugonostalgija look (queued, LOW)</td>
+</tr>
+<tr class="even">
+<td><strong>Pirot kilim patterns</strong> in MUI backgrounds (E18)</td>
+<td>Geometric motifs of the Pirot kilim (traditional weaving, south-east
+Serbia) as optional patterns for window and group backgrounds, drawn for
+Neo</td>
+</tr>
+<tr class="odd">
+<td><strong>TIM-011 green</strong></td>
+<td>A green monochrome variant of the CRT effect, after the TIM-011
+school computer (Mihajlo Pupin Institute, 1987, <em>details to be
+checked</em>)</td>
+</tr>
+<tr class="even">
+<td><strong>Cyrillic is tested equally</strong></td>
+<td>Blur, contrast (E16) and every animation are checked with Cyrillic
+and Latin text side by side: <em>equality of scripts</em></td>
+</tr>
+<tr class="odd">
+<td><strong>Serbian names in Settings</strong></td>
+<td>Isključeno · Mirno · Puno · Po meri; <code>EFFECTS</code> messages
+bilingual like the rest of Neo DOS</td>
+</tr>
+</tbody>
+</table>
+<p>In words: a Galaksija CRT effect after the Yugoslav home-built
+computer of 1983, optional Pirot kilim patterns as backgrounds, a green
+TIM-011 variant, every effect checked with Cyrillic as well as Latin,
+and Serbian names for the profiles (Isključeno, Mirno, Puno, Po
+meri).</p>
+<h2 id="9-coding-steps-and-estimate">9. Coding steps and estimate</h2>
+<p>After step 424 (412–418 Osternostalgie, PR #133; 419–424
+SysInfo/BENCH, PR #139). Estimates in person-months (č-m), <strong>not
+yet in the 5 350 total</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+<th>č-m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>425</td>
+<td>Effect engine in the compositor: timelines, easing curves, the
+200/350 ms limits, <em>reduced motion</em>, cost per effect</td>
+<td>1.5</td>
+</tr>
+<tr class="even">
+<td>426</td>
+<td>Profiles Off / Calm / Full / Custom; <code>ENVARC:Effects</code>;
+<code>EFFECTS</code> in Neo DOS; Settings › Screen › Effects;
+Win+Shift+F12</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<td>427</td>
+<td>GPU class 0–3 from the card board (step 333) and level detection
+(steps 404, 407); per-screen class; battery cap</td>
+<td>0.3</td>
+</tr>
+<tr class="even">
+<td>428</td>
+<td>Class 0 CPU subset (E2, E3, E7, E10, E14, E18–E20, E23, E27), runs
+on today's framebuffer</td>
+<td>0.4</td>
+</tr>
+<tr class="odd">
+<td>429</td>
+<td>Windows group: E1, E4, E5, E6, E8, E9, E11, E12</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>430</td>
+<td>Light and glass: E13, E15 (dual Kawase blur), E16, E17; Cyrillic
+readability check</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>431</td>
+<td>Overview and desks: E21, E22, E24, E25, E26</td>
+<td>1.2</td>
+</tr>
+<tr class="even">
+<td>432</td>
+<td>Pointer and accessibility: E28, E29, E30</td>
+<td>0.3</td>
+</tr>
+<tr class="odd">
+<td>433</td>
+<td>Retro and fun: E31, E33 (with TIM-011 variant), E34, E35, E36; Pirot
+kilim patterns</td>
+<td>0.6</td>
+</tr>
+<tr class="even">
+<td>434</td>
+<td>Watchdog, full-screen bypass, budget bar, the "try Full" line on
+class 3</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<td>435</td>
+<td>Help pages SR+EN, <em>If you are coming from KDE / Windows /
+macOS</em> entries, HTML demo <code>neo-effects.html</code> (SR
+<code>neo-efekti.html</code>) and a video, rendered at the next
+milestone, not now</td>
+<td>0.4</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>≈ 7.7</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Demos later (owner, 3 December 2026):</strong> the HTML demos
+(<code>neo-effects.html</code>, SR <code>neo-efekti.html</code>) and the
+video are made later, at a milestone, not with this plan. The steps are
+in the agreed queue in <a href="../../docs/PROGRESS.md">PROGRESS.md</a> as item
+9.</p>
+<p><strong>Order:</strong> 425–428 can start before any GPU driver,
+because the class 0 subset runs on today's framebuffer (the close shrink
+and slide into the Bar are already there). Steps 429–434 wait for Neo
+RTG on the GPU (steps 333 and on). The whole group is MID priority:
+after the ISO fixes, the Cyrillic keyboard, the mouse wheel, window
+resize and ICE Look.</p>
+<p>In words: eleven steps, 425 to 435, about 7.7 person-months. The
+engine, the profiles, the class detection and the processor-drawn subset
+(425 to 428) can be built now on today's framebuffer; the GPU effects
+(429 to 434) wait for Neo RTG; help pages, the demo and the video come
+last, rendered only at a milestone.</p>
+<h2 id="10-which-classes-first-decided">10. Which classes first
+(decided)</h2>
+<p><strong>Decided by the owner on 2 December 2026:</strong>
+<strong>class 3</strong> (the Arc B580 test machine, where the full
+range can be seen) together with <strong>class 0</strong> (what every
+ISO runs today) go first, then class 1 (most laptops), then class 2.</p>
+<h2 id="related-pages">Related pages</h2>
+<p><a href="NEO-ZEN.html">NEO-ZEN.md</a> · <a
+href="GRAPHICS.html">GRAPHICS.md</a> · <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> · <a
+href="THEMES.html">THEMES.md</a> · <a href="MORPHOS.html">MORPHOS.md</a> ·
+<a href="AMIGA.html">AMIGA.md</a> · <a
+href="FEATURES.html">FEATURES.md</a></p>
+</body>
+</html>

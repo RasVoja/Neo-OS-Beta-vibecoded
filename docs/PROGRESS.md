@@ -1937,7 +1937,34 @@ where the boot stopped, so:
    1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
    Carl Zeiss Jena planetarium projectors (from 1923). About 3
    person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
-34. Guru Meditation and the Grim Reaper on the desk (planned 2 December
+34. The progress bar follows the theme (planned 2 December 2026), steps
+   436 and 437, no new programs: 436 the themed Neo Kit ProgressBar
+   (theme keys, a style per look, unknown time, reduced motion, screen
+   reader, your own bar in `ENV:`); 437 progress on the Bar button and
+   in Neo DOS, the *Hello* window's bar colour from the theme. Today the
+   only bar is the fixed amber one in *Hello*. Inspired by: MUI (Amiga,
+   1993), Mac OS 8 Platinum (1997), Windows NT 4.0/2000 (1996/2000),
+   Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
+   person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7.
+
+34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+   388, optional and never the default; **reserved for the end of the
+   distro roadmap** (owner, 3 December 2026: coded last, all decisions
+   accepted, remind the owner then; the Root Sounds pack stays out of
+   the ISO): 382 Roots look (red, gold, green
+   stripes, vinyl black, sand, palm wood, record-crate icons, three
+   backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
+   Roots variant and the empty slot for DJ Nick's Running Snake; 385 Neo DOS eggs `ONELOVE`,
+   `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
+   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
+   the base ISO, only with LTDFM Music Global's written permission,
+   credits in About and Sound, off switch, `LEGALIZE` egg inside the
+   pack only, as decided); 388 demo tab and video at a milestone. Inspired
+   by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
+   system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
+   Dark* (Mac, 1989). About 7 person-months. See
+   [RASTA-THEME.md](RASTA-THEME.md).
+35. Guru Meditation and the Grim Reaper on the desk (planned 2 December
    2026, HIGH priority, first part done in Neo DOS and the kernel),
    steps 490 to 494, no new programs: 490 the Grim Reaper window: when a
    program on the desk is stopped, its window turns into a calm
@@ -1957,6 +1984,7 @@ where the boot stopped, so:
    (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
    4.0, Hyperion Entertainment, 2006). About 4 person-months. See
    [AMIGA.md](AMIGA.md) A11.
+
 
 ## Reset keys and console print lock
 
@@ -2391,7 +2419,7 @@ edges and corners, and that a double click on the title bar maximize.
 - Neo DOS shows the **Grim Reaper box** after `... was stopped by the system`: the program, the reason, where, the number, and what to do. `GURU` shows it again with the count since start, `GURU AGAIN` runs the program again, `GURU OFF` and `GURU ON` switch between one line and the box. Calm on purpose: no red, no blinking, nothing to click away.
 - A kernel stop ends with a framed *Software Failure* box and a number with bit 31 set (a dead end, as on the Amiga): the CPU exception and address, or the source line for a panic in the kernel's own code; the real reason stays first and *Don't panic* last.
 - Tests: the boot tests check the number on both machines, the box, `GURU`, `GURU OFF` and `GURU AGAIN`.
-- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 34). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
+- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 35). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
 
 ## Step 149 (early): the ICE Look, changed on the fly
 
@@ -2430,3 +2458,4 @@ The owner's order; no new features until these are done.
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
+| 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
