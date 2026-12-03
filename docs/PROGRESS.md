@@ -2670,6 +2670,22 @@ The owner asked whether the last-resort recovery mode needs a whole-partition ba
 
 About 4 person-months. The partition image of Time Traveller Rescue (step 364) stays as an advanced choice, off by default. Next free step number: 508.
 
+## Steps 508 to 514 planned: Intelligent Crunch, crunch.library after Amiga XPK (3 December 2026)
+
+The owner asked for system compression where it pays plus a Crunch for the user, and named Amiga XPK as the ideal OS model. The system compresses what it writes itself (system image, Vremeplov backups, neopak installs, program data); the user crunches own files only by extension where it pays; copies to USB and network leave uncompressed unless the user chooses otherwise. Measured on 3 December 2026 on Linux x86-64 programs: LZMA2 with the x86 BCJ filter is 26% smaller than ZIP maximum, zstd -19 16%. UPX stays out of the system (no shared memory, breaks signing, antivirus alarms). Details: [CRUNCH.md](CRUNCH.md) ([CRUNCH.sr.md](CRUNCH.sr.md)).
+
+| Step | What |
+| --- | --- |
+| 508 | `crunch.library` + ZSTD/LZ4F/LZMX sublibraries, mode 0-100, Neo FS layer (like XFH): transparent per-block compression, 64 KB trial, "incompressible" flag |
+| 509 | Data classes: system (LZMA2+BCJ or zstd), Vremeplov (zstd --long + dedup), neopak (xz+BCJ), program data (zstd 1-3) |
+| 510 | User Crunch / Uncrunch: right click, Bar icon, File > Crunch pull-down item, savings in the Info window, extension list in `ENV:crunch` |
+| 511 | Going out uncompressed (USB, network, mail), option "Send crunched (.zst / .7z)" |
+| 512 | EXE/ELF policy: BCJ in the FS layer; `SHRK` (Shrinkler) or UPX only by hand for moving one program, off by default |
+| 513 | Neo DOS `CRUNCH` (METHOD=ZSTD MODE=80), `UNCRUNCH` (XFD style: Imploder, PowerPacker, XPK, Shrinkler, ZIP, 7Z, ZST), `CRUNCH INFO`, Dijana monthly report; optional Imploder colour flash (off); docs, tests, demo plan |
+| 514 | Optional, user only: JPG through JPEG XL lossless (~20% smaller, bit-exact back), WAV to FLAC |
+
+About 10 person-months. Inspired by: XPK (Amiga, early 1990s), Turbo Imploder and PowerPacker (Amiga, late 1980s), V.42bis (1989), Stacker (MS-DOS, 1990), DoubleSpace (MS-DOS 6.0, 1993), CompactOS (Windows 10, 2015), zstd in Btrfs (Linux, 2017), Shrinkler (Amiga, 2014). Serbian angle: "Sabij" in the Serbian UI, `CRUNCH /GALAKSIJA` easter egg. Next free step number: 515.
+
 ## Fixes from the S-151 test (3 December 2026)
 
 The owner's report on the Threadripper: GRAB and RECORD work, files land in
