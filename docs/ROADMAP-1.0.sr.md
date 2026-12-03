@@ -100,6 +100,7 @@ Sada mali preview; HTML demoi i videi samo na prekretnicama.
 | **440** | **Vremeplov OS-a i konzola**: jedan klik pretvara ceo sto u izgled klasičnog sistema ili ere konzola (QL, Amiga, Atari, Mac, Neo Geo i ostali), **sve funkcije ostaju**; to je samo izgled, preko koraka 438, a bekap (korak 361) čuva izabrani izgled sa tvojim podešavanjima | Neo-ova ideja; Kaleidoscope (Mac OS, 1990-te) | 1 č-m | planirano |
 | **441** | **Teme daju skinove sistemskim programima**: tema može da nosi skinove za Gramofon (prvo muzički plejer), režim diska, Merač i Digitron, i **jednu svoju muzičku vizuelizaciju** u svom stilu (QL trake papira i mastila, Amiga copper trake, zlatne varnice Neo Geo-a) | Winamp skinovi (1997); Winamp AVS (2000); MilkDrop (2001); projectM (2003) | 2,5 č-m | planirano |
 | 376 do 381 | Konzolni izgledi, skinovi Arkadne sale, podrška za konzole | vidi [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) K27 do K29 | vidi tu stranu | planirano |
+| 572 do 576 | Kristal izgled DJ Nicka (uz pismenu dozvolu), izgled po programu u Centrali tema, Tačkasti izgled sa svetlećom trakom na Traci, jaje `VOODOO`, slogan dana ([ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md)) | Crystal tema DJ Nicka (AmigaOS 4, 2013), MUI (Amiga, 1993), Nothing Phone (1) (2022), 3dfx Voodoo (1996), reklame Commodore i Atari (1980-te) | 4 č-m | planirano |
 
 ### Grupa 5: napredne ideje i moderne inspiracije
 
@@ -129,6 +130,7 @@ Redosled unutar grupe: prvo ono što drugi delovi traže (Plan 9 `p9fs` pre Gost
 | još bez broja | Više monitora i video zidovi | | 18 č-m | planirano |
 | još bez broja | AmigaOS skup funkcija (AROS sloj, Zune, Wanderer, Directory Opus 5, FS-UAE) | AmigaOS (1985 do 1994), AROS (1995) | 106 č-m | planirano |
 | još bez broja | Klasični Mac izgled i softver | System 7 (Apple, 1991), Lisa (1983) | 13 č-m | planirano |
+| 577 do 581 | Dan bez mreže i Papir izgled, kalendar sa zumom vremena, strana Energija u Meteru, Warp3D i MiniGL u Amiga sloju, ARM profil Neo Svuda (netestiran dok se ne javi ARM tester) ([ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md)) | Mudita Pure (2021), BALMUDA Phone (2021), Puma Phone (2010), Warp3D (Haage & Partner, 1998), OLPC XO (2007), Kiwix (2007), Endless OS (2016) | 10 č-m | planirano |
 
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
 
