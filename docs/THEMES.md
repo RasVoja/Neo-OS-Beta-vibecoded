@@ -54,6 +54,7 @@ Sound themes (Neo basic, Crystal, Wood, Chip) are separate and can be mixed with
 | Q9 | **Pointer** | A plain arrow, a cross for Move and a corner for Resize, and a small "wait" sign, all in ink and paper colours | Pointer Environment pointer shapes (QJump, details to be checked) |
 | Q10 | **Sounds** | A short, low beep for errors and a soft click for gadgets, made with the software mixer; can be combined with any sound theme | SuperBASIC `BEEP` (1984) |
 | Q11 | **Keys that feel like a QL** (optional) | Ctrl+C moves the keyboard to the next window, as on the QL; Alt+Enter brings back the last line in Neo DOS and Neo BASIC | QL Ctrl+C between jobs (QDOS, 1984); Toolkit II Alt+Enter (QJump, 1986 on) |
+| Q12 | **RESET** (early, step 149) | A RESET item in the ICE desk-tray: the same Restart, Shut down, Cancel question as step 138, drawn as a QL information window; keys Ctrl+Neo+Neo, Ctrl+Alt+Del, Ctrl+Neo+Esc as in every look; optional *F1 Desk · F2 Neo DOS* start screen after a restart, off by default. The ICE Look comes early through the look chooser of step 148 ([ROADMAP-1.0.md](ROADMAP-1.0.md)) | Sinclair QL reset button and F1/F2 start question (1984) |
 
 **What the ICE Look does not change.** Programs work the same; only the drawing changes. Accessibility settings (scale, contrast, reduced motion, screen reader) win over the theme. Linux box programs get matching GTK and Qt colours from the same file, without the QL frame.
 

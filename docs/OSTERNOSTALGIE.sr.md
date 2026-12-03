@@ -93,7 +93,7 @@ Datumi i proizvođači su iz opštih izvora i označeni *za proveru* pre pisanja
 | 413 | Neo DOS KC režim: boje, meni na startu, izbor odzivnika `%`, 40 kolona, font 8 x 8 (K4) |
 | 414 | Traka petogodišnjeg plana u Neo Kitu, *Plan prebačen!*, Sputnjik na pločici Sata, ton bip bip bip, čuvar ekrana Sputnjik (K5, K6) |
 | 415 | Čuvari ekrana Planetarijum i Laserski šou, skin sočiva za Lupu (K7) |
-| 416 | Skin kasetofona za Gramofon i vizualizacija *Laser* (K8; treba skinove tema iz koraka 384) |
+| 416 | Skin kasetofona za Gramofon i vizualizacija *Laser* (K8; treba skinove tema iz koraka 441) |
 | 417 | Drug Robi, Dijana kosmonautkinja, kartica *Vrhunac 1989*, jaja `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` (K9 do K11, odeljak 3) |
 | 418 | Izgled u biraču tema, provera tona i brendova, strane pomoći SR i EN, kartica u demou i video na sledećoj prekretnici |
 
