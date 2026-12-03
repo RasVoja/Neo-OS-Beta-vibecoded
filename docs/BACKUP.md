@@ -76,6 +76,8 @@ You can also restore **one file, one folder or one program's settings** from any
 
 ## Time Traveller Rescue: only for emergencies
 
+> Since 3 December 2026 the everyday way back from a system that will not start is **First Aid** (steps 504 to 507, [RECOVERY.md](RECOVERY.md)): a 256 MB slot with Neo DOS that swaps to the other A/B system or restores `SYS:` from the stick or the network, without any partition image. The partition image below stays as an advanced choice, off by default.
+
 When the system **cannot start**, the normal backup cannot run. For that case there is a separate, clearly marked tool, **Time Traveller Rescue**, on the boot menu (hold Esc, [ADVANCED.md](ADVANCED.md)) and on the NBPOS USB stick:
 
 - it saves a **whole partition as an image** (only used blocks, packed with zstd) and the **partition table** (GPT) to another disk, and writes them back;
