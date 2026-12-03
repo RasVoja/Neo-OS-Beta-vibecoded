@@ -2658,7 +2658,11 @@ The owner's order; no new features until these are done.
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
+| 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | queued |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
+| 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | queued, after the items above |
+| 11 | Menu bar at the top, Amiga and Mac style | 614 | queued, after 613 |
+| last | Animated backdrops for the looks (eye candy) | 612 | at the end of the roadmap, by the owner's rule |
 
 ## Fixes from the ICE Look test (3 December 2026)
 
