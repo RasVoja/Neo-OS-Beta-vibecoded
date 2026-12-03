@@ -14,7 +14,7 @@ The name is a working name; a trademark check comes before release (several prod
 - **Workflow companion.** A board can have steps ("Research › Draft › Review › Send"). DreamCatcher shows which step you are on, what is still open, and offers the Pad (template) that fits the next step. No deadlines nagging: Dijana mentions an open step at most once a day, and only if you asked her to.
 - **Catch quickly.** A key combination from anywhere (Neo + D) opens a small catch window: type or speak an idea, it lands on the "Inbox" board and waits to be sorted.
 - **Together on the local network.** Two or more NBPOS computers in the same home or classroom can open one board and edit it at the same time, each with their own colour pointer, without an account and without a server on the internet (see [TOGETHER.md](TOGETHER.md)).
-- **Plain file format.** A board is a folder with one text file (nodes and links) and its pictures, so DeLorean, Chronos and `p9fs` handle it like any other folder; export to OPML, Markdown, FreeMind `.mm`, PNG, SVG and PDF.
+- **Plain file format.** A board is a folder with one text file (nodes and links) and its pictures, so Time Traveller, Chronos and `p9fs` handle it like any other folder; export to OPML, Markdown, FreeMind `.mm`, PNG, SVG and PDF.
 
 ## Works with
 

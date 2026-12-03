@@ -2,7 +2,7 @@
 
 *Dodato 30. novembra 2026. Samo plan, još nije kodirano. Koraci kodiranja 382 do 388. [lite]: ne treba Neo hardver.*
 
-**Prioritet (vlasnik, 2. decembar 2026): MID.** Dolazi posle TOP i HIGH stavki (prvo ispravke ISO-a). Delovi osnovnog sistema ulaze u ISO kad dođu na red: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
+**Prioritet (vlasnik, 3. decembar 2026): rezervisani koraci na kraju plana distroa.** Sve odluke sa ove strane i predlog za sopstvenu muziku su prihvaćeni; koraci se kodiraju poslednji, a vlasnik se tada podseća. Delovi osnovnog sistema koji tada ulaze u ISO: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
 
 Vlasnik, koji i sam snima rege kao **Ras Voja**, tražio je rastafarijansku temu i easter egg-ove, uz muziku koju bi kasnije mogao da koristi u OS-u u dogovoru sa svojim izdavačem, **Root Label / LTDFM Music Global** ([ltdfmmusic.rs](https://www.ltdfmmusic.rs/)). Ova strana opisuje:
 
@@ -85,6 +85,10 @@ Inspirisano: `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry
 - **Krediti:** O NBPOS-u → *Muzika* i Podešavanja → Zvuk navode **"Root Label · LTDFM Music Global"** sa linkom ka izdavaču; svaka pesma pokazuje naslov, izvođača, autora i izdavača u Gramofonu i na etiketi ploče.
 - **Logo:** LTDFM logo se koristi samo kao oznaka izdavača u kreditima, u veličini i bojama koje izdavač odobri, nikad kao logo OS-a. Dijana ostaje logo OS-a.
 - **Šta može da bude u njemu:** nekoliko pesama iz kataloga izdavača koje izaberu vlasnik i izdavač, džingl za start, i egg `LEGALIZE` ako ga vlasnik tu želi.
+
+## Sopstvena muzika Ras Voje (prihvaćeno 3. decembra 2026)
+
+Za bitove kojima je vlasnik jedini autor i producent: instrumentali u osnovnom ISO-u pod CC BY-SA 4.0 ili vlasnikovom dozvolom (sigurni za dečje naloge); sistemski zvuci isečeni iz njegovih sesija (start, skank obaveštenje, dub eho za kantu, gašenje); čuvar ekrana *Dub talasi* koji prati instrumental; tiha instrumentalna muzika za meni Arkade i tutorijal pri prvom paljenju; pesme sa vokalom samo u paketu Root Sounds (potpisuju i gosti iz Gane i Srbije); „Ras Voja Dub Kit" stemova u programu Decks za remiks; muzika za NBPOS promo videe na sledećem renderu. Kad koraci dođu na red, od vlasnika treba: spisak pesama koje su potpuno njegove, instrumentali ili stemovi (WAV) i izabrana licenca. Bez dodatnih koraka do tada; ovo je deo koraka 382 do 388.
 
 ## Rizici
 

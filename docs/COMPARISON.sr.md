@@ -70,7 +70,7 @@ Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *
 - **Windows 11:** Windows Update je automatski ali nametnut, sa restartima; programi iz Prodavnice, sa sajtova i iz winget-a, svaki se ažurira na svoj način.
 - **Linux:** jedan menadžer paketa ažurira sve; Flatpak za desktop programe; retki kvarovi pri velikim nadogradnjama.
 - **NBPOS danas:** živi ISO; još nema šta da se održava.
-- **NBPOS cilj:** Grunch Obnova ažurira sistem kao celinu sa putem nazad, DeLorean pokazuje prošlost pre nego što je vratiš, podešavanja kao verzije u `ENV:`, instaler koji može da poništi ono što je dodao.
+- **NBPOS cilj:** Grunch Obnova ažurira sistem kao celinu sa putem nazad, Vremeplov pokazuje prošlost pre nego što je vratiš, podešavanja kao verzije u `ENV:`, instaler koji može da poništi ono što je dodao.
 
 ## 7. Edukativna i radna vrednost
 
@@ -88,7 +88,7 @@ Ocene: ●●●●● najbolji od tri · ●○○○○ najslabiji. Ocena za *
 - Uređivač starta sa cenom svakog reda
 - Otvoreni prevod desnim klikom, bez mreže (klasa LibreTranslate, ne usluga u oblaku)
 - Pametno spuštanje koje pokaže šta će uraditi pre nego što pustiš
-- DeLorean: vidi prošlost pre nego što se vratiš u nju
+- Vremeplov: vidi prošlost pre nego što se vratiš u nju
 - Podešavanja kao verzije u `ENV:`
 - Vidžeti kao ekran iza programa
 - Neo Zen: veličina, vreme starta i memorija provereni pri svakoj promeni (korak 391)

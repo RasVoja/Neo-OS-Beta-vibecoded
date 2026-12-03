@@ -2,7 +2,7 @@
 
 *Added 30 November 2026. Plan only, not coded yet. Coding steps 382 to 388. [lite]: needs no Neo hardware.*
 
-**Priority (owner, 2 December 2026): MID.** It comes after the TOP and HIGH items (ISO bug fixes first). The base-system parts go into the ISO when their turn comes: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
+**Priority (owner, 3 December 2026): reserved steps at the end of the distro roadmap.** All decisions on this page and the own-music proposal are accepted; the steps are coded last, and the owner is reminded when they come up. The base-system parts that then go into the ISO: the Roots look as an optional theme (382), the turntable skin (383), Dijana Roots (384), the eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) and the *Dub waves* screen saver with its start sound (386). The Root Sounds pack (387) stays out of the ISO until the label's written permission arrives.
 
 The owner, who also records reggae as **Ras Voja**, asked for a Rastafarian theme and easter eggs, with music he could later use in the OS by agreement with his label, **Root Label / LTDFM Music Global** ([ltdfmmusic.rs](https://www.ltdfmmusic.rs/)). This page describes:
 
@@ -85,6 +85,10 @@ Inspired by: `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch
 - **Credits:** About NBPOS → *Music* and Settings → Sound list **"Root Label · LTDFM Music Global"** with a link to the label; every song shows title, artist, writer and label in Gramophone and on the turntable label.
 - **Logo:** the LTDFM logo is used only as the label's own credit mark, at the size and colours the label approves, never as an OS logo. Dijana stays the OS logo.
 - **What may be in it:** a few songs from the label's catalogue chosen by the owner and the label, a start jingle, and the `LEGALIZE` egg if the owner wants it there.
+
+## Own music by Ras Voja (accepted 3 December 2026)
+
+For beats where the owner is the only author and producer: instrumentals in the base ISO under CC BY-SA 4.0 or the owner's own permission (safe for children's accounts); system sounds cut from his sessions (start, skank notification, dub echo for the trash, shut-down); the *Dub waves* screen saver following an instrumental; quiet instrumental music for the Arcade menu and the first-start tutorial; vocal songs only in the Root Sounds pack (guests from Ghana and Serbia sign too); a "Ras Voja Dub Kit" of stems in Decks for remixing; music for NBPOS promo videos at the next render. Needed from the owner when the steps come up: the list of tracks he fully owns, instrumentals or stems (WAV) and the chosen licence. No extra steps until then; this is part of steps 382 to 388.
 
 ## Risks
 

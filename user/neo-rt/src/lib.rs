@@ -480,6 +480,17 @@ pub const DIJANA_TIP: u64 = 10;
 /// display service: `a0` is the key (Tab, h, w, f, m or n, as typed with
 /// the Neo key held). It never reaches the window in focus.
 pub const DESK_KEY: u64 = 11;
+/// The tag of a new look for the display service (step 149): a0 is 0 for
+/// Neo Silver, 1 for the ICE Look.
+pub const LOOK: u64 = 12;
+
+/// Tells the display service which look to draw, if it runs; never waits.
+pub fn set_look(look: u64) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, LOOK, look, 0);
+        let _ = close(display);
+    }
+}
 pub const TIP_UNKNOWN_COMMAND: u64 = 1;
 pub const TIP_NO_FILE: u64 = 2;
 pub const TIP_PROGRAM_STOPPED: u64 = 3;
