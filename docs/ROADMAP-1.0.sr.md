@@ -132,6 +132,16 @@ Redosled unutar grupe: prvo ono što drugi delovi traže (Plan 9 `p9fs` pre Gost
 | još bez broja | Klasični Mac izgled i softver | System 7 (Apple, 1991), Lisa (1983) | 13 č-m | planirano |
 | 577 do 581 | Dan bez mreže i Papir izgled, kalendar sa zumom vremena, strana Energija u Meteru, Warp3D i MiniGL u Amiga sloju, ARM profil Neo Svuda (netestiran dok se ne javi ARM tester) ([ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md)) | Mudita Pure (2021), BALMUDA Phone (2021), Puma Phone (2010), Warp3D (Haage & Partner, 1998), OLPC XO (2007), Kiwix (2007), Endless OS (2016) | 10 č-m | planirano |
 
+### Na samom kraju: zvuk i pokret za svaku temu
+
+Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog na ovoj strani**. Detalji u [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md).
+
+| Koraci | Šta | Inspirisano (platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 600 do 608 | Animacije za svaku temu: sloj animacija, pa Jugonostalgija (auto koji se gura, glasanje radničkog saveta, Galaksija palete), ćirilična tema (prase koje rumeni na ražnju, Kolo), Roots (Gramofon na 33 i 45), Mesingana radionica (zupčanici, para), Retrofutura (linije skeniranja, stranice zina), Neo srebrni (Platinasta lopta), ICE Look (QL palete, Microdrive), po jedan komplet za svaku ostalu temu | Galaksija (1983), Boing Ball (Amiga, 1984), Sinclair QL (1984), steampunk (1987), Technics SL-1200 (1972) | 5,1 č-m | planirano |
+| 609 do 610 | Kompleti zvukova za svaku temu i animacije koje prate muziku | AHI (Amiga, 1996), PipeWire (2017) | 2,5 č-m | **blokirano: treba audio drajver, korak 146**, sada nije u planu |
+| 611 | Pomoć SR i EN, demo kartica, video na prekretnici | | 0,3 č-m | planirano |
+
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
 
 - **Konceptni hardver**: Neo 500, 2000 i 4000, NeoPocket, FPGA čipovi. Vizija za budućnost, nikad prepreka za OS ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).

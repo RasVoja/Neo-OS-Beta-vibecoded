@@ -2089,6 +2089,25 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    the Non-Aligned Movement (1961). About 3 person-months. See
    [YUGONOSTALGIA.md](YUGONOSTALGIA.md).
 
+40. Sound and motion for every theme, **the very end of the roadmap**
+   (planned 3 December 2026 on the owner's wish), steps 600 to 611, no
+   new programs: 600 the animation layer of the theme kit (effect
+   profiles, *Reduced motion*, GPU class 0 fallback, Neo menu › Look ›
+   *Sound and motion* with its icon); 601 Yugonostalgia: the pushed car,
+   the workers' council vote, Galaksija palettes; 602 the Cyrillic look:
+   the piglet that turns golden on the spit, the Kolo; 603 Roots: the
+   Gramophone at 33 and 45; 604 Brass Works (steampunk): cogs, steam,
+   gauge; 605 Retrofuture: scanlines, safe glitch, zine pages; 606 Neo
+   Silver: the bouncing Platinum Ball; 607 ICE Look: palette flash,
+   stipples, Microdrive loop; 608 one animation set for every other
+   theme; 609 sound sets for every theme; 610 animations that follow the
+   music; 611 help, demo tab and video at a milestone. **Dependency:**
+   sounds (609, 610) need the audio driver, step 146 (Intel HDA → ALSA
+   → PipeWire); Lite has none today and it is not planned for now, so
+   they stay blocked; the animations do not wait for it. About 7.6
+   person-months. See [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md)
+   (SR: [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md)).
+
 ## Reset keys and console print lock
 
 - Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
