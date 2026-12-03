@@ -980,11 +980,11 @@ extra=""
 [ "$status" -eq 0 ] || fail "Restart: exit status $status, expected 0 (a reset)"
 expect "Neo DOS ended (code 0)"
 expect "^Restarting."
-# Step 149 (Q12): in the ICE Look the RESET square on the Bar (left of the
-# look button) asks Restart, Shut down or Cancel; Restart restarts the PC.
+# Step 149 (Q12): in the ICE Look the RESET square on the Bar (left of
+# Dijana) asks Restart, Shut down or Cancel; Restart restarts the PC.
 extra="-monitor unix:$sock,server,nowait"
 input='setenv look ice\r'
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 246 280}$click{mouse_move -348 -241}$click" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 178 280}$click{mouse_move -280 -241}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true

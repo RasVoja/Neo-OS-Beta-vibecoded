@@ -281,7 +281,7 @@ Isto kao lista: 1) u Roots izgledu na 1920 x 1080 Gramofon je ispod Kalkulatora;
 | 1 | Neo DOS: `LOOKMENU`, pa `3` i Enter | radna površina postaje ICE 8 (plava površina, cijan trake naslova, žuta Traka); `Saved look=ice8 to ENVARC:` |
 | 2 | Pogledaj traku naslova prozora u ICE 8 | četiri strelice levo, desno Esc sa krstićem na crvenom, zZ Sleep i dugme ekrana; oznaka ugla dole desno |
 | 3 | Klik na Sleep, pa na dugme prozora na Traci | prozor ode na Traku i vrati se |
-| 4 | Klik na mali RESET kvadrat na Traci (levo od dugmeta za izgled), pa *Cancel* | QL prozor *RESET* sa Restart, Shut down, Cancel; Cancel ga zatvara |
+| 4 | Klik na mali RESET kvadrat na Traci (levo od Dijane), pa *Cancel* | QL prozor *RESET* sa Restart, Shut down, Cancel; Cancel ga zatvara |
 | 5 | `LOOKMENU`, `A` i Enter, pa Neo meni › Ponovo pokreni | ekran podizanja u ICE bojama; Neo DOS prvo pita *Look for this start*; `2` daje ICE Look |
 | 6 | `LOOKMENU`, `N`; Neo meni › *Izgled pri startu* | na sledećem startu nema pitanja; stavka menija otvara izbor u Neo DOS-u |
 | 7 | `AVAIL`, pa `AVAIL FUN` | tabela sa VRAM, RAM i DISK (MiB), pa volumeni; red sa šalom. Pošalji sliku: red VRAM pokazuje koliko Arc B580 otvara procesoru (256 MiB bez Resizable BAR, više sa njim) |

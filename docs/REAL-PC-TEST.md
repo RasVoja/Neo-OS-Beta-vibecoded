@@ -281,7 +281,7 @@ The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calcu
 | 1 | Neo DOS: `LOOKMENU`, then `3` and Enter | the desk turns ICE 8 (blue desk, cyan title strips, yellow Bar); `Saved look=ice8 to ENVARC:` |
 | 2 | Look at a window's title strip in ICE 8 | four arrows at the left, at the right a red-cross Esc, a zZ Sleep and the screen box; a corner mark bottom right |
 | 3 | Click Sleep, then the window's button on the Bar | the window goes to the Bar and comes back |
-| 4 | Click the small RESET square on the Bar (left of the look button), then *Cancel* | a QL window *RESET* with Restart, Shut down, Cancel; Cancel closes it |
+| 4 | Click the small RESET square on the Bar (left of Dijana), then *Cancel* | a QL window *RESET* with Restart, Shut down, Cancel; Cancel closes it |
 | 5 | `LOOKMENU`, `A` and Enter, then Neo menu › Restart | the boot screen is in ICE colours; Neo DOS asks *Look for this start* first; `2` gives the ICE Look |
 | 6 | `LOOKMENU`, `N`; Neo menu › *Look at start* | no question at the next start; the menu item opens the chooser in Neo DOS |
 | 7 | `AVAIL`, then `AVAIL FUN` | a table with VRAM, RAM and DISK (MiB), then the volumes; a wink line. Send a photo: the VRAM row shows what the Arc B580 opens to the processor (256 MiB without Resizable BAR, more with it) |

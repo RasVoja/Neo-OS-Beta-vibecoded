@@ -1180,11 +1180,11 @@ fn look_box_at() -> Rect {
 }
 
 /// The RESET square on the Bar in the ICE looks (step 149, Q12), left of
-/// the look button: a click asks Restart, Shut down or Cancel in a QL
+/// Dijana (she lives left of the look button): a click asks Restart, Shut down or Cancel in a QL
 /// information window. The keys stay as in every look: Ctrl+Neo+Neo.
 /// Inspired by: the reset button on the side of the Sinclair QL (1984).
 fn reset_box_at() -> Rect {
-    (desk_w() - 168, desk_h() - 32, 28, 24)
+    (desk_w() - 236, desk_h() - 32, 28, 24)
 }
 /// The RESET question is open.
 static RESET_ASK: AtomicBool = AtomicBool::new(false);
