@@ -853,28 +853,30 @@ fn keyboard_test() -> (bool, alloc::string::String) {
 
     // Shift+H, I, space, 4, 2, Enter (scan code set 1; 0x80 = release).
     // Then Alt+Shift switches to Serbian Latin: the key right of L gives č
-    // (two bytes of UTF-8) and Y's place gives z. Alt+Shift switches back.
+    // (two bytes of UTF-8) and Y's place gives z. Alt+Shift again is
+    // Serbian Cyrillic (step 374): Q gives љ; a third brings US back.
     let codes = [
         0x2A, 0x23, 0xA3, 0xAA, 0x17, 0x97, 0x39, 0xB9, 0x05, 0x85, 0x03, 0x83, 0x1C, 0x9C, // Hi 42
-        0x38, 0x2A, 0xAA, 0xB8, 0x27, 0xA7, 0x15, 0x95, 0x38, 0x2A, 0xAA, 0xB8, 0x1C, 0x9C, // čz
+        0x38, 0x2A, 0xAA, 0xB8, 0x27, 0xA7, 0x15, 0x95, 0x38, 0x2A, 0xAA, 0xB8, 0x10, 0x90, // čzљ
+        0x38, 0x2A, 0xAA, 0xB8, 0x1C, 0x9C,
     ];
     let mut ok = codes.iter().all(|&c| inject_scancode(c));
     let mut got = [0u8; 16];
     let mut n = 0;
     for _ in 0..100 {
         n += input::take(&mut got[n..]);
-        if n >= 10 {
+        if n >= 12 {
             break;
         }
         sched::sleep(1);
     }
     let typed = &got[..n];
-    ok &= typed == "Hi 42\nčz\n".as_bytes();
+    ok &= typed == "Hi 42\nčzљ\n".as_bytes();
 
     // Unplug it: the driver's wait fails and it ends with its count.
     irq::revoke(1);
     let count = process::wait(id);
-    ok &= count == 10;
+    ok &= count == 12;
 
     ok &= wait_until(100, || sched::thread_count() == threads);
     let heap_frames = (mem::heap::stats().mapped - heap) as u64 / mem::PAGE_SIZE;

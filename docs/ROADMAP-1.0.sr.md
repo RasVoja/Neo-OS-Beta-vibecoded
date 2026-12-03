@@ -67,7 +67,7 @@ ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i nekoliko osnovnih
 | --- | --- | --- | --- | --- |
 | 222 do 228 | Neo Kit gedžeti, jedan fajl teme, Neo ikone, sličice, jedan server obaveštenja, spuštanje u ikonu | MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000-te) | 11 č-m | planirano |
 | 366 do 369 | Pomoć za ceo sistem (Uradi, Nauči, Pogledaj, Otvori), tutorijal pri prvom paljenju, *Ako dolaziš sa…* | AmigaGuide (1992), Mac OS Balloon Help (1991) | 10 č-m | planirano |
-| 372 do 374 | Jezik pored sata, engleski ili srpska latinica pri prvom paljenju, dvojezični Neo DOS | Amiga Locale (1992) | 5 č-m | planirano |
+| 372 do 374 | Jezik pored sata, engleski ili srpska latinica pri prvom paljenju, dvojezični Neo DOS | Amiga Locale (1992) | 5 č-m | 374 urađen (ćirilični raspored, UTF-8 u Neo DOS-u); 372, 373 planirano |
 | 590 do 597 | **Ćirilični izgled *Ја волим Србију*** (vlasnik, 3. decembar 2026: odmah posle ćirilice, PR #162) | srpski ćirilični bukvari i natpisi (proveriti u PR #162) | vidi PR #162 | na redu, posle 372 do 373 |
 | 150 do 159 | Pristupačnost: visok kontrast, samo tastatura, Orca preko AT-SPI2, razmera 100 do 300 posto, smanjeno kretanje | WCAG 2.0 (2008), GNOME AT-SPI (2000-te) | 8 č-m (procena ove strane) | planirano |
 | 206 do 209 | Zadaci, Domar i temperatura pored sata | AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar (1987) | 4 č-m | planirano |

@@ -468,11 +468,14 @@ impl Shell {
         let mut buf = [0u8; 256];
         let mut offset = 0;
         while let Ok(n @ 1..) = neo_rt::read(f, &mut buf, offset) {
-            for &c in &buf[..n] {
-                let c = if c == b'\n' || (0x20..0x7F).contains(&c) { c } else { b'.' };
-                print!("{}", c as char);
+            // A letter cut at the end of the block is read again with the
+            // next one (Cyrillic and č take two bytes, step 374).
+            let cut = utf8_cut(&buf[..n]);
+            print_text(&buf[..n - cut], true);
+            offset += (n - cut).max(1) as u64;
+            if n - cut == 0 {
+                print!(".");
             }
-            offset += n as u64;
         }
         close_after(f, ());
     }
@@ -1030,10 +1033,7 @@ impl Shell {
             }
         }
         for &e in &index[..count] {
-            for &c in &line(e)[..line(e).len().min(200)] {
-                print!("{}", if (0x20..0x7F).contains(&c) { c as char } else { '.' });
-            }
-            println!("");
+            show_line(line(e));
         }
     }
 
@@ -1236,11 +1236,7 @@ impl Shell {
         let skip = if tail { total.saturating_sub(count) } else { 0 };
         let show = if tail { total - skip } else { count };
         for line in data.split(|&b| b == b'\n').skip(skip).take(show) {
-            let line = &line[..line.len().min(200)];
-            for &c in line {
-                print!("{}", if (0x20..0x7F).contains(&c) { c as char } else { '.' });
-            }
-            println!("");
+            show_line(line);
         }
     }
 
@@ -3239,12 +3235,67 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
     expand_and_run(shell, hist, text, depth)
 }
 
-/// Prints a line of a text file; unprintable bytes show as dots.
+/// Prints a line of a text file (its first 200 bytes); unprintable bytes
+/// show as dots, letters in UTF-8 (č, Cyrillic) as themselves.
 fn show_line(line: &[u8]) {
-    for &c in &line[..line.len().min(200)] {
-        print!("{}", if (0x20..0x7F).contains(&c) { c as char } else { '.' });
+    let mut end = line.len().min(200);
+    while end < line.len() && end > 0 && line[end] & 0xC0 == 0x80 {
+        end -= 1;
     }
+    print_text(&line[..end], false);
     println!("");
+}
+
+/// Prints text: UTF-8 letters as they are (Latin with č, Cyrillic: step
+/// 374), control characters and bytes that are not UTF-8 as dots; with
+/// `newlines`, a line feed starts a new line.
+fn print_text(mut bytes: &[u8], newlines: bool) {
+    let show = |text: &str| {
+        let mut run = 0;
+        for (i, c) in text.char_indices() {
+            if (c == '\n' && newlines) || (c >= ' ' && c != '\u{7f}' && !('\u{80}'..'\u{a0}').contains(&c)) {
+                continue;
+            }
+            print!("{}.", &text[run..i]);
+            run = i + c.len_utf8();
+        }
+        print!("{}", &text[run..]);
+    };
+    while !bytes.is_empty() {
+        match core::str::from_utf8(bytes) {
+            Ok(text) => {
+                show(text);
+                break;
+            }
+            Err(e) => {
+                let good = e.valid_up_to();
+                show(core::str::from_utf8(&bytes[..good]).unwrap_or(""));
+                print!(".");
+                bytes = &bytes[good + e.error_len().unwrap_or(bytes.len() - good).max(1)..];
+            }
+        }
+    }
+}
+
+/// How many bytes at the end of `bytes` start a UTF-8 letter that is not
+/// complete (0 to 3).
+fn utf8_cut(bytes: &[u8]) -> usize {
+    for back in 1..=3.min(bytes.len()) {
+        let b = bytes[bytes.len() - back];
+        if b & 0xC0 != 0x80 {
+            let need = if b >= 0xF0 {
+                4
+            } else if b >= 0xE0 {
+                3
+            } else if b >= 0xC0 {
+                2
+            } else {
+                1
+            };
+            return if need > back { back } else { 0 };
+        }
+    }
+    0
 }
 
 /// Runs one command line. Returns the exit code when the line ends Neo DOS.
