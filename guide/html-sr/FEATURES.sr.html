@@ -186,9 +186,13 @@ Amiga+M/N (Amiga, 1985); animacija umanjivanja u Windows 95 (PC,
 </ul>
 <h2 id="1b-tastaturne-prečice-i-reset-gotovo">1b. Tastaturne prečice i
 reset [gotovo]</h2>
-<p>Za sada samo USB tastature (PS/2 drajver je korisnički program i još
-ne vidi ove tastere). Rade sve tri kombinacije za reset, da svaka navika
-prođe:</p>
+<p>USB i PS/2 tastature (PS/2 od 2. decembra 2026). <strong>Meki reset
+koji treba zapamtiti je Shift + Alt + Alt</strong>: drži bilo koji Shift
+i pritisni oba Alt tastera (levi Alt i desni Alt / AltGr), bilo kojim
+redom. To je Amigin Ctrl+Amiga+Amiga prebačen na tastere koje ima svaka
+PC tastatura, pa radi i kad je Win taster zaključan (gaming tastature)
+ili ga nema. Tvrdi reset je <strong>levi Shift + desni Shift +
+Esc</strong>. I ostale navike i dalje rade:</p>
 <table>
 <thead>
 <tr class="header">
@@ -199,22 +203,31 @@ prođe:</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Ctrl + Alt + Del</td>
-<td>Meki reset (glavni)</td>
-<td>DOS, Windows</td>
+<td><strong>Shift + Alt + Alt</strong> (bilo koji Shift, oba Alt
+tastera)</td>
+<td><strong>Meki reset (glavni)</strong></td>
+<td>Amigin Ctrl+Amiga+Amiga (Amiga, 1985), na svakoj PC tastaturi</td>
 </tr>
 <tr class="even">
-<td>Ctrl + Neo + Esc (Neo = taster sa logom, Win na PC-ju)</td>
+<td>Ctrl + Alt + Del</td>
 <td>Meki reset</td>
-<td>Amigin Ctrl+Amiga+Amiga (dovoljan je jedan taster sa logom)</td>
+<td>DOS, Windows</td>
 </tr>
 <tr class="odd">
-<td>Levi Shift + desni Shift + Esc</td>
-<td>Tvrdi reset: čipset restartuje ceo računar, i uređaje</td>
+<td>Ctrl + Win + Esc, Ctrl + levi Win + desni Win</td>
+<td>Meki reset</td>
+<td>Amigin Ctrl+Amiga+Amiga sa Win tasterom</td>
+</tr>
+<tr class="even">
+<td><strong>Levi Shift + desni Shift + Esc</strong></td>
+<td><strong>Tvrdi reset</strong>: čipset restartuje ceo računar, i
+uređaje</td>
 <td>RISC OS stil</td>
 </tr>
 </tbody>
 </table>
+<p>Numerička tastatura nigde nije potrebna: cifre iznad slova kucaju
+iste cifre, a Del pored Home i End radi za Ctrl+Alt+Del.</p>
 <p>Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju
 Stolu i nikad ne stižu prozoru u fokusu.</p>
 <table>
@@ -707,6 +720,35 @@ kompaktne ikone, po SymbOS-u (Prodatron, Amstrad CPC, 2006). Iz SymbOS-a
 i: <strong>pločice kao zasebni zadaci</strong> koji sa stolom
 razgovaraju porukama, i prozori opisani kao podaci.</li>
 <li>Koraci kodiranja 258 do 269, oko 20 čovek-meseci. Bez novih
+programa.</li>
+</ul>
+<p><strong>Neo BASIC u Hollywood stilu, vizuelno kodiranje, mapa uma
+postaje program</strong> (dodato 30. novembra 2026; detalji i zasluge u
+<a href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, odeljci 9 do 11, i <a
+href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a>)</p>
+<ul>
+<li><strong>Iz Hollywooda (Airsoft Softwair, Amiga, 2002; Lua VM 2006)
+[lite]:</strong> slike, zvuci, video i dugmad kao objekti sa brojem ili
+imenom, slojevi koji se sami iscrtavaju, prelazi jednom reči
+(<code>SHOW 2 WITH "crossfade"</code>), događaji umesto vrtenja u petlji
+(<code>ON CLICK</code>, <code>EVERY 20 MS</code>,
+<code>WAIT EVENTS</code>), tabele i funkcije kao vrednosti (po Lui,
+1993), jedan fajl sa svim slikama unutra, <code>MAKE APP</code> za NBPOS
+na x86_64 i ARM-u i za druge sisteme, Neo BASIC Player, sandboks pa
+program nikad ne ruši sistem, formulari sa Neo Kit kontrolama (po
+RapaGUI-ju), dvostruki bafer, SVG i video u slojevima.</li>
+<li><strong>Vizuelno kodiranje [lite]:</strong> isti program kao tekst,
+blokovi (po Scratchu, 2007, i Blocklyju, 2012), tok (po AmigaVisionu,
+Amiga, 1990, i DRAKON-u, 1986), pozornica (po Hollywood Designeru,
+Amiga, 2004, i CanDo-u, Amiga, 1989), list događaja (po Klik &amp;
+Play-u, 1994) i putanje (po AMAL-u u AMOS-u, Amiga, 1990), sa živim
+vrednostima dok radi.</li>
+<li><strong>Od DreamCatcher mape do programa i nazad [lite]:</strong>
+čvorovi postaju procedure, čvorovi
+<em>Kad</em>/<em>Pitaj</em>/<em>Prikaži</em> postaju događaji i komande,
+tok rada postaje mašina stanja; svaki program može da se prikaže kao
+mapa; u Dečjoj sobi mapa od slika postaje blokovi.</li>
+<li>Koraci kodiranja 510 do 518, oko 16 čovek-meseci. Bez novih
 programa.</li>
 </ul>
 <p><strong>Ideje iz OS-9</strong> (dodato 29. novembra 2026; detalji u
