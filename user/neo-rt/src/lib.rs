@@ -351,6 +351,20 @@ pub const HW_TASKS: u64 = 3;
 /// The system's release, build and kernel version, for VER (step 137).
 pub const HW_VERSION: u64 = 4;
 
+/// The screen grab and recorder (call 47, steps 436 to 438); only the
+/// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
+/// 1: on the disk), `GRAB_RECORD` starts a take (`plan` = fps | seconds << 8
+/// | disk << 24), `GRAB_STOP` ends it, `GRAB_STATUS` tells: frames | take
+/// << 32 | fps << 40 | why it ended << 48 (1 volume full, 2 no screen) |
+/// running << 63.
+pub fn grab(console: Handle, op: u64, plan: u64) -> Result<u64, Error> {
+    check(unsafe { syscall(47, console, op, plan, 0) })
+}
+pub const GRAB_PICTURE: u64 = 0;
+pub const GRAB_RECORD: u64 = 1;
+pub const GRAB_STOP: u64 = 2;
+pub const GRAB_STATUS: u64 = 3;
+
 /// Gives a program an AmigaOS-style version string, `$VER: name 0.6
 /// (29.11.2026)`, that `VER <program>` in Neo DOS finds inside the file.
 /// Call `neo_rt::keep_version!()` once in `neo_main` so the linker keeps it.
@@ -556,6 +570,9 @@ pub struct ConsoleClient(pub Handle);
 
 impl fmt::Write for ConsoleClient {
     fn write_str(&mut self, s: &str) -> fmt::Result {
+        if s.is_empty() {
+            return Ok(());
+        }
         console_write(self.0, s).map_err(|_| fmt::Error)
     }
 }
@@ -564,6 +581,11 @@ pub struct Console;
 
 impl fmt::Write for Console {
     fn write_str(&mut self, s: &str) -> fmt::Result {
+        // The kernel refuses an empty text, and one refused piece ends the
+        // whole line: "{}." with an empty argument lost its full stop.
+        if s.is_empty() {
+            return Ok(());
+        }
         print(s).map(|_| ()).map_err(|_| fmt::Error)
     }
 }

@@ -2400,3 +2400,30 @@ The owner's order; no new features until these are done.
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
+
+
+## Steps 436 to 441: screen recorder and TEMP:
+
+The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
+screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
+
+- Step 436: kernel `grab.rs`: a QOI encoder (and decoder for the self-test);
+  `GRAB [DH0]` takes one picture of the whole screen into `TEMP:grab-NNN.qoi`
+  (or `DH0:t/`). System call 47 `grab`, console handle only.
+- Step 437: the recorder, a kernel thread: `RECORD <seconds> [fps] [DH0]`
+  (1-10 a second, up to 600 s, 1 800 pictures), timed by the timer while the
+  desk carries on; `RECORD STOP`, `RECORD` for the status.
+- Step 438: `scripts/rec-to-video.sh` turns a take (a folder, or a Neo disk
+  image read with tar) into an H.264 MP4 with ffmpeg.
+- Steps 439 to 441: `TEMP:` and `T:` are `RAM:t/` on every command line;
+  files older than `TEMPHOURS` (24) hours cleaned at start and before TEMP,
+  GRAB and RECORD; `TEMP`, `TEMP CLEAN` (also `DH0:t/`), no Bin copy.
+- Fix: `println!` with an empty `{}` lost the rest of the line (the kernel
+  refuses an empty print and `write_fmt` stopped there); empty pieces are
+  skipped now.
+- Test: kernel self-test "screen grab (QOI)" (every pixel back, and the real
+  screen); a boot types GRAB, a 2 s RECORD (10 pictures), DIR TEMP:, TEMP,
+  TEMP CLEAN, GRAB DH0 and the picture is read back from the disk.
+- Planned: steps 442 to 447 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
+  desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
+  [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 436-441.
