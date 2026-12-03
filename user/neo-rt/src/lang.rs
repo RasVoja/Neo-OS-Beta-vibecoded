@@ -165,4 +165,3 @@ fn upper(c: char) -> char {
     };
     char::from_u32(cap).unwrap_or(c)
 }
-

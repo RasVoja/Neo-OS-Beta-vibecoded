@@ -515,7 +515,10 @@ impl Shell {
                     println!(
                         "{}: {} {}?",
                         name,
-                        tr("nepoznata naredba ili program. Da li ste mislili", "unknown command or program. Did you mean"),
+                        tr(
+                            "nepoznata naredba ili program. Da li ste mislili",
+                            "unknown command or program. Did you mean"
+                        ),
                         core::str::from_utf8(up).unwrap_or(c)
                     );
                 }
@@ -744,7 +747,13 @@ impl Shell {
         match arg.split_once(' ') {
             Some((name, text)) => {
                 if self.put(name, text.trim().as_bytes()) {
-                    println!("{} {} {} {}", tr("Upisano", "Wrote"), text.trim().len(), tr("bajtova u", "bytes to"), name);
+                    println!(
+                        "{} {} {} {}",
+                        tr("Upisano", "Wrote"),
+                        text.trim().len(),
+                        tr("bajtova u", "bytes to"),
+                        name
+                    );
                 }
             }
             None => println!("WRITE <file> <text>"),
@@ -2836,7 +2845,10 @@ fn set_var(arg: &str) {
         }
         if name.eq_ignore_ascii_case("lang") {
             neo_rt::set_language(0);
-            println!("{}", tr("Jezik: srpski i engleski, jedan pored drugog", "Language: Serbian and English side by side"));
+            println!(
+                "{}",
+                tr("Jezik: srpski i engleski, jedan pored drugog", "Language: Serbian and English side by side")
+            );
         }
         return;
     }
