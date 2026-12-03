@@ -100,6 +100,7 @@ A small preview now; HTML demos and videos only at milestones.
 | **440** | **OS and console time machine**: one click turns the whole desk into the look of a classic system or console era (QL, Amiga, Atari, Mac, Neo Geo and the rest), **every function stays**; it is only a look, through step 438, and the backup (step 361) keeps your chosen look with your settings | Neo's own; Kaleidoscope (Mac OS, 1990s) | 1 pm | planned |
 | **441** | **Themes skin the system programs**: a theme can carry skins for Gramophone (the music player first), Disc mode, Meter and Calculator, and **one music visualisation of its own** in its style (QL paper and ink bars, Amiga copper bars, Neo Geo gold sparks) | Winamp skins (1997); Winamp AVS (2000); MilkDrop (2001); projectM (2003) | 2.5 pm | planned |
 | 376 to 381 | Console looks, Arcade Hall skins, console support | see [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K27 to K29 | see that page | planned |
+| 572 to 576 | Crystal look by DJ Nick (with written permission), per-program look in Theme Central, Dot look with a light strip on the Bar, `VOODOO` egg, slogan of the day ([ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md)) | Crystal theme by DJ Nick (AmigaOS 4, 2013), MUI (Amiga, 1993), Nothing Phone (1) (2022), 3dfx Voodoo (1996), Commodore and Atari ads (1980s) | 4 pm | planned |
 
 ### Group 5: advanced ideas and modern inspirations
 
@@ -129,6 +130,7 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 | no number yet | Several monitors and video walls | | 18 pm | planned |
 | no number yet | AmigaOS feature set (AROS layer, Zune, Wanderer, Directory Opus 5, FS-UAE) | AmigaOS (1985 to 1994), AROS (1995) | 106 pm | planned |
 | no number yet | Classic Mac look and software | System 7 (Apple, 1991), Lisa (1983) | 13 pm | planned |
+| 577 to 581 | Offline day and Paper look, time-zoom calendar, Energy page in Meter, Warp3D and MiniGL in the Amiga layer, Neo Everywhere ARM profile (untested until an ARM tester reports) ([ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md)) | Mudita Pure (2021), BALMUDA Phone (2021), Puma Phone (2010), Warp3D (Haage & Partner, 1998), OLPC XO (2007), Kiwix (2007), Endless OS (2016) | 10 pm | planned |
 
 ### Group 6: kept apart, not in the 1.0 count
 
