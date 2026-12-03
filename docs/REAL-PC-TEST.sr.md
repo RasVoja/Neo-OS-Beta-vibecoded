@@ -56,7 +56,7 @@ Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make
 1. **Windows sa BitLocker-om:** ako menjaš Secure Boot, Windows posle može da traži ključ za oporavak. Prvo nađi ključ (tvoj Microsoft nalog, „BitLocker recovery key").
 2. Slika nije potpisana: **isključi Secure Boot** za probu, i uključi ga posle.
 3. Izaberi ključ u jednokratnom meniju za pokretanje (često F8, F11, F12 ili Esc dok se računar pali).
-4. GRUB pokazuje tri stavke. Prva, **Neo Boing Platinum OS Lite**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran. Treća pokreće samoproveru.
+4. GRUB pokazuje tri stavke **jednu sekundu** (pritisni ↓ da zaustaviš odbrojavanje). Prva, **Neo Boing Platinum OS Lite**, pokreće radnu površinu. Druga, **text only**, ne pokreće radnu površinu nego ostavlja dnevnik podizanja na ekranu (beli znaci na crnom), pa je to ono što treba slikati kad prva stavka daje crn ekran; od koraka 445 iznad njega su ime, kratak red i boje izgleda. Treća pokreće samoproveru.
 
 ## 3. Šta treba da vidiš
 
@@ -226,6 +226,23 @@ Novo u ovom buildu: `GRAB`, `RECORD` i `TEMP:` koji se sam čisti ([SCREEN-RECOR
 | 11 | Neo meni › Izgled, tri puta | ista tri izgleda; stavka kaže ime sledećeg |
 
 Isto kao spisak: 1) GRAB odgovara odmah; 2) DIR TEMP: pokazuje sliku; 3) Sto ostaje gladak tokom RECORD 20; 4) RECORD kaže broj, oko 100 za 20 s; 5) RECORD 10 10 daje oko 100, RECORD STOP zaustavlja; 6) TEMP pokazuje fajlove i slobodan RAM; 7) TEMP CLEAN ga prazni; 8) TEMPHOURS menja starost, restart prazni TEMP:; 9) T: radi kao TEMP:; 10) dugme za izgled na Traci ide ICE, Roots, Srebro; 11) Neo meni › Izgled radi isto.
+
+## 4l. Brži boot i ekran pri paljenju (3. decembar 2026, koraci 444 do 446)
+
+GRUB čeka jednu sekundu umesto tri, a kernel više ne čeka serijsku liniju, ekran ni svaki procesor. Ekran pri paljenju ima ime, jednu parolu i boje izgleda.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni sa fleša, ne diraj ništa u GRUB-u | posle 1 sekunde prva stavka krene sama |
+| 2 | Pokreni ponovo, pritisni ↓ u GRUB-u | odbrojavanje stane; može da se izabere *text only* |
+| 3 | *text only* | gore *Neo Boing Platinum OS* krupnim slovima i jedan red ispod, na Neo Silver prelivu; dnevnik ispod |
+| 4 | Neo DOS: `BOOTLOG time` | dva reda *Boot time: ...*: ms u kernelu i sekunde od paljenja; pošalji oba broja |
+| 5 | `SETENV SAVE look roots`, pa restart (Shift+Alt+Alt) | (samo sa Neo diskom, DH0: na NVMe ostaje) ekran pri paljenju u bojama Korenja sa tri tanke pruge |
+| 6 | `SETENV SAVE lang sr`, restart | red ispod imena na srpskom |
+| 7 | `BOOTLOG SMP` | sva 24 procesora rade, kao i ranije |
+| 8 | Štoperica od GRUB menija do radne površine | zapiši sekunde; cilj je ispod 5 s |
+
+Isto kao lista: 1) GRUB posle 1 sekunde pokrene prvu stavku; 2) ↓ zaustavlja odbrojavanje; 3) *text only* pokazuje ime, red i dnevnik na Neo Silver prelivu; 4) `BOOTLOG time` pokazuje dva reda *Boot time*, pošalji brojeve; 5) sa Neo diskom, `SETENV SAVE look roots` i restart daju ekran Korenja; 6) `SETENV SAVE lang sr` daje red na srpskom; 7) `BOOTLOG SMP` i dalje pokazuje 24 procesora; 8) izmeri štopericom od GRUB-a do radne površine, cilj ispod 5 s.
 
 ## 5. Javi nam
 

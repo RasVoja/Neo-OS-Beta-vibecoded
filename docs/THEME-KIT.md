@@ -77,7 +77,7 @@ Proposed by the owner (2 December 2026): the slogans are shown while the system 
 | --- | --- |
 | 425 | The theme kit parts T1 to T12 in the theme file, fallbacks to Neo Silver, the theme check in the tools, *mix and match* in the theme picker |
 | 426 | Skins and the one visualisation for every theme in the table above (built on step 384's skin format and shared renderers: bars, particles, lines, shader fields) |
-| 427 | The boot line on the splash and in `BOOTLOG`, the list in both languages, the setting; with the boot speed work |
+| 427 | The boot line on the splash and in `BOOTLOG`, the list in both languages, the setting; with the boot speed work. **First part done as steps 445 and 446 (3 December 2026):** the line on the boot screen and in `BOOTLOG`, both languages, picked by the clock; the setting in Settings and the theme file's own line (T11) come with Neo Kit |
 
 About **5.5 person-months**: kit format and picker 1, skins and visualisations for 24 more themes 4 (shared renderers keep each one small), boot line 0.5. Needs steps 222 to 224 (Neo Kit and the theme file) and 384. No new programs.
 
