@@ -36,7 +36,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 - Imenovani portovi za poruke i sposobnosti (capabilities); prstenovi u deljenoj memoriji za velike poruke.
 - Rust biblioteka za programe (`neo-rt`), ELF učitavač, programi se učitavaju sa slike diska.
 - Servisi u korisničkom režimu: konzola, tastatura (PS/2, virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom u koji se može pisati.
-- Rasporedi tastature US i srpska latinica (č, ć, ž, š, đ), prebacivanje sa Alt+Shift.
+- Rasporedi tastature US, srpska latinica (č, ć, ž, š, đ) i srpska ćirilica (korak 374), prebacivanje sa Alt+Shift ili klikom na polje US / SR / СР na Traci.
 - Neo DOS 0.6 sa volumenima BOOT: i DH0:, uređivanje reda i istorija, BOOTLOG, USB i PCI; WRITE, COPY, RENAME i DELETE na DH0: kad se sme pisati, ECHO > i >>, skripte (EXECUTE i `s/startup-sequence`), DATE i TIME, i mali alati za tekst: SEARCH, FIND, HEAD, TAIL, WC, SORT, UNIQ, TAC, NUMBER, CMP, HEXDUMP, uz CALC, REPEAT, WAIT, ALIAS, DU, NEWEST i CRC; džokere u DIR, COPY i DELETE, TOUCH, REPLACE, promenljive (`SET`, `$ime`), `IF`, `FOR` i uređivač redova `EDIT`.
 - Prvi prozor koji se vuče mišem, pločice Sat, Merač i Kalkulator, crtane preko zadnjeg bafera (bez treperenja); Dijana na Traci, sa savetima posle greške i laku noć pri gašenju; Neo meni (O sistemu, Pomoć, Ponovo pokreni, Laku noć; Ctrl + oba Neo tastera restartuje kao na Amigi); prozori se zatvaraju dugmetom za zatvaranje, umanjuju se na Traku i navedeni su na njoj, menjaju veličinu vučenjem ivica i ugla, a dupli klik na naslovnu traku ih uvećava.
 - Pokretački hibridni ISO za BIOS i UEFI (GRUB, Multiboot2), proba u CI-ju sa SeaBIOS i OVMF.
@@ -75,7 +75,7 @@ Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad n
 | Neo + M | Ekran napred ili iza Stola | *Inspirisano:* Amiga+M (Amiga, 1985) |
 | Neo + N | Sto napred | *Inspirisano:* Amiga+N (Amiga, 1985) |
 
-Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
+Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska ćirilica).
 
 ## 2. U izradi [u izradi]
 

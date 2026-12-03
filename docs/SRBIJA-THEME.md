@@ -10,7 +10,7 @@ The humour is self-ironic and friendly, about everyday life, computers and ourse
 
 | Needed | Step | State (3 Dec. 2026) |
 | --- | --- | --- |
-| Serbian Cyrillic keyboard layout and font check | 374 | queued, not coded |
+| Serbian Cyrillic keyboard layout and font check | 374 | **done** (3 Dec. 2026): layout in Alt+Shift and on the Bar, Neo DOS shows UTF-8 text; the bitmap font has all 30 letters (upright only); the OFL font with `locl SRB` comes with the theme kit |
 | Quick language switch by the clock, Cyrillic as a choice | 372 | queued |
 | Bilingual Neo DOS | 373 | queued |
 | Theme kit T1 to T12 (every look's parts) | 425 to 427 | queued |

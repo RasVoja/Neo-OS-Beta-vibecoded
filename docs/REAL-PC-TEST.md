@@ -317,6 +317,17 @@ The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Don
 
 The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept the file; 3) after the restart the file is there; 4) BOOTLOG rad has the line, or says why not; 5) a saved look comes back after RESTART; 6) RAD:'s startup sequence runs; 7) after a power cycle RAD: is empty. Point 3 is the question: whether the WRX80 firmware keeps RAM on a warm reset. A photo of `BOOTLOG rad` either way, please.
 
+## 4r. Serbian Cyrillic (3 December 2026, step 374)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Left Alt + Shift three times, watching the Bar's box | US, SR, СР, US |
+| 2 | On СР type `ECHO ` (switch back to US for the command) and then `Здраво` | the letters show as typed, both on the screen and after Enter |
+| 3 | `WRITE ram:a.txt Ја волим Србију`, then `TYPE ram:a.txt` | the Cyrillic line, not dots |
+| 4 | Click the Bar's box three times | US, SR, СР, US |
+
+The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

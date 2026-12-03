@@ -10,7 +10,7 @@ Humor je samoironičan i prijateljski, o svakodnevici, računarima i nama samima
 
 | Potrebno | Korak | Stanje (3. dec. 2026) |
 | --- | --- | --- |
-| Srpski ćirilični raspored tastature i provera fonta | 374 | na čekanju, nije kodirano |
+| Srpski ćirilični raspored tastature i provera fonta | 374 | **urađeno** (3. dec. 2026): raspored u Alt+Shift i na Traci, Neo DOS prikazuje UTF-8 tekst; bitmap font ima svih 30 slova (samo uspravno); OFL font sa `locl SRB` dolazi uz komplet teme |
 | Brza promena jezika kod sata, ćirilica kao izbor | 372 | na čekanju |
 | Dvojezični Neo DOS | 373 | na čekanju |
 | Komplet teme T1 do T12 (delovi svakog izgleda) | 425 do 427 | na čekanju |

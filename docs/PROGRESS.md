@@ -2654,7 +2654,7 @@ The owner's order; no new features until these are done.
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
-| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | 374 **done** (3 December 2026); 372 and 373 queued |
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
@@ -2963,3 +2963,29 @@ Queue item 5 ([RAD.md](RAD.md), *Level 3 as built*).
   a warm reset?).
 - Inspired by: RAD:, the recoverable RAM disk (Amiga, AmigaOS 1.3, 1988).
 - About 90 hours for level 3, 40 for ENVARC: on RAD: and boot from RAD:.
+
+## Step 374: Serbian Cyrillic on the keyboard, in the font and in Neo DOS (3 December 2026)
+
+Queue item 6, first part ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
+
+- The Serbian Cyrillic layout (љ њ е р т з у и о п ш ђ, а с д ф г х ј к л ч ћ
+  ж, ѕ џ ц в б н м) is no longer hidden: Alt+Shift goes US > SR > СР > US,
+  and a click on the Bar's box does the same (`CYRILLIC_SHOWN`,
+  `LAYOUTS_SHOWN = 3`).
+- Neo DOS showed every byte above 127 as a dot in `TYPE`, `HEAD`, `TAIL`
+  and `SORT`; it now shows UTF-8 letters as they are (Cyrillic and
+  č alike) and only control characters and broken bytes as dots. `TYPE`
+  reads a letter cut at the end of a block again with the next block.
+  `HEXDUMP` keeps its byte column.
+- Font check: the Neo bitmap font has all 30 Serbian Cyrillic letters (and
+  ѕ), upright; a screenshot of `Ја волим Србију` in the terminal looks right.
+  Italic Serbian forms (б, г, д, п, т) need the OFL font with `locl SRB`,
+  which comes with the theme kit (425-427) and *Ја волим Србију* (590-597).
+- Tests: the Bar self-test clicks through Cyrillic and back; a boot types
+  `ECHO Здраво, Србијо!`, writes `ram:ћирилица.txt` and reads it with `TYPE`
+  and `HEAD`.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4r.
+- Next: 372 (language next to the clock, Cyrillic as a choice at first
+  start), 373 (Neo DOS in two languages).
+- Inspired by: the Serbian Cyrillic layout (Windows, 1990s; Linux xkb rs).
+- About 50 hours.

@@ -317,6 +317,17 @@ Isto kao lista: 1) obilazak se otvara na startu; 2) Dalje i Pokaži mi rade; 3) 
 
 Isto kao lista: 1) kopiraj fajl u RAD:; 2) RESTART kaže da je sačuvao fajl; 3) posle restarta fajl je tu; 4) BOOTLOG rad ima red, ili kaže zašto ne; 5) sačuvan izgled se vraća posle RESTART; 6) startup sequence sa RAD: se pokreće; 7) posle gašenja RAD: je prazan. Tačka 3 je pitanje: da li firmver WRX80 čuva RAM pri toplom resetu. Fotografija `BOOTLOG rad` u svakom slučaju, molim.
 
+## 4r. Srpska ćirilica (3. decembar 2026, korak 374)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Levi Alt + Shift tri puta, gledaj polje na Traci | US, SR, СР, US |
+| 2 | Na СР otkucaj `ECHO ` (komandu na US) pa `Здраво` | slova se vide kako kucaš, i na ekranu i posle Enter |
+| 3 | `WRITE ram:a.txt Ја волим Србију`, pa `TYPE ram:a.txt` | ćirilični red, ne tačke |
+| 4 | Klikni polje na Traci tri puta | US, SR, СР, US |
+
+Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje ćirilice prikazuje slova; 3) TYPE prikazuje ćirilični tekst; 4) polje na Traci ide kroz sva tri.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

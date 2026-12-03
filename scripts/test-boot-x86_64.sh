@@ -119,14 +119,14 @@ expect "Self-test: mouse and pointer ok (3 packets through IRQ 12, pointer at (4
 expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, resized and maximized, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
-expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click went on to Cyrillic, another switched back, 0 frames leaked)"
 expect "Self-test: screen grab (QOI) ok ([0-9]* bytes for 97x13, back the same: true; the [0-9]*x[0-9]* screen in [0-9]* KiB)"
 expect "Self-test: RAM: and RAD: in memory ok (wrote and read 11 bytes, a damaged file refused, room back; RAM: may grow to [0-9]* MiB, RAD: to [0-9]* MiB)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
 expect "Self-test: display service ok (800x600 drawn from user mode at 0x[0-9a-f]*, 8 of 8 pixels right, Dijana [0-9]* pixels and moving (1 tip after an error), clock redrawn [2-9][0-9]* times, 0 frames leaked)"
-expect "Self-test: keyboard service ok (28 keys typed .Hi 42.n.*z.n. through IRQ 1, driver ended with 10, 0 frames leaked)"
+expect "Self-test: keyboard service ok (34 keys typed .Hi 42.n.*z.*n. through IRQ 1, driver ended with 12, 0 frames leaked)"
 
 # The same self-test on a writable copy of the disk: files are written,
 # rewritten and deleted, and the host's tar still reads the image.
@@ -217,7 +217,7 @@ expect "^A stopped program gets the Grim Reaper box again."
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -229,8 +229,8 @@ expect "^Typed on PS/2!"
 # Alt+Shift switched to Serbian Latin: the keys right of L and P typed č, š, đ.
 expect "BOOT:> echo čšđ"
 expect "^čšđ"
-# The second Alt+Shift: back to US (Cyrillic is hidden for now).
-expect "^qwe;'"
+# The second Alt+Shift: Serbian Cyrillic (step 374); a third brings US back.
+expect "^љњечћ"
 # Arrows, Home, End and Delete on the PS/2 keyboard.
 expect "^Strelice na PS/2!"
 expect "^ACB"
@@ -1022,6 +1022,15 @@ input=""
 [ "$status" -eq 0 ] || fail "RESTART: exit status $status, expected 0 (a reset)"
 expect "^Neo DOS ends; the PC starts again."
 expect "^Restarting."
+# Step 374: Cyrillic (and č) typed, written and shown as letters, not dots.
+input='echo Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш\rwrite ram:ћирилица.txt Ја волим Србију\rtype ram:ћирилица.txt\recho\rhead ram:ћирилица.txt\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Cyrillic: exit status $status, expected 33"
+expect "^Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш"
+expect "^Wrote 28 bytes to ram:ћирилица.txt"
+expect "^Ја волим СрбијуBOOT:> echo"
+[ "$(grep -c '^Ја волим Србију' "$log")" -ge 2 ] || fail "Cyrillic: HEAD did not show the line"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds
