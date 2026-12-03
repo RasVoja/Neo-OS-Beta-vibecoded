@@ -180,6 +180,8 @@ The same rules as for the ICE Look: programs work the same, accessibility settin
 
 ### Grey Office (after Windows NT 4.0 and 2000)
 
+**In the ISO since step 145 (3 December 2026), a small preview:** colours, raised 3D edges and the navy title bar (N1, N2); `SETENV look office`, Win+L or the look button. Picture: [look-grey-office.png](img/look-grey-office.png).
+
 For people who come from NT and 2000 and want a sober, fast, compact desk.
 
 | # | Part of the theme | What it does | Inspired by (platform, year) |
@@ -212,6 +214,8 @@ For "retro Windows" fans. The 95 desk shape is already in the SymbOS Look, so th
 | H3 | **The 95 and ME variant** | The same theme with a Start button and the taskbar, shared with the SymbOS Look frames | Windows 95 (Microsoft, 1995), Windows ME (Microsoft, 2000) |
 
 ### Clear Grey (after MATE and GNOME 2)
+
+**In the ISO since step 145 (3 December 2026), a small preview:** colours and the green-grey selection (E1); `SETENV look mate`, Win+L or the look button. Picture: [look-clear-grey.png](img/look-clear-grey.png).
 
 Familiar to Linux desktop users: compact, calm, grey with a green-grey touch.
 

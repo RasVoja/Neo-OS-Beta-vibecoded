@@ -2858,3 +2858,34 @@ The first slice of steps 370 and 371 (pointer per look, sizes, editor).
 - Next for the pointer: 2x and 3x sizes for large screens and a pointer per
   look (steps 370 and 371).
 - About 20 hours.
+
+## Step 145: Grey Office and Clear Grey, a small preview (3 December 2026)
+
+A slice of steps 316 and 319 (group 4), so the owner can see both looks on
+the Threadripper now; their demos and videos come at a milestone.
+
+- **Grey Office** (after Windows NT 4.0 and 2000, docs/THEMES.md N1 and N2):
+  a silver-grey face with raised two-pixel 3D edges, square corners, a navy
+  title bar with white words, the teal desk, navy selection. No gloss.
+- **Clear Grey** (after MATE and GNOME 2 with Clearlooks, E1): light grey
+  faces, a green-grey selection, a calm green desk.
+- They join the round of looks: Neo+L (Win+L), the look button on the Bar and
+  Neo menu › Look go Neo Silver › ICE › ICE 8 › Roots › Grey Office › Clear
+  Grey; the look chooser (`LOOKMENU`, step 148) offers them as 5 and 6. The
+  boot screen shows them in Neo Silver's colours for now.
+  `SETENV look office` (or `grey`, `nt`, `sivakancelarija`) and `SETENV look mate`
+  (or `clear`, `cistosivo`); `SETENV SAVE` keeps it. The tour's looks page
+  names all six.
+- The palette record gained the title bar's colour and words and a bevel
+  switch (the first pieces of the theme file of step 224); the other looks
+  draw as before.
+- Serbian angle: the Serbian names *Siva kancelarija* and *Čisto sivo* (as in
+  THEMES.sr.md); offices and schools in Serbia ran NT 4.0 and 2000 for years.
+- Pictures: [Grey Office](img/look-grey-office.png), [Clear Grey](img/look-clear-grey.png).
+- Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000 (Microsoft,
+  2000), Clearlooks (GNOME 2.12, 2005), MATE Desktop (from 2011).
+- Not yet: the one-column menu with cascades (N4), access letters (N5), the
+  two panels and three menus (E2, E3), GTK and Qt themes (E4): steps 316
+  and 319.
+- Test: the look boot types `SETENV look office` and `SETENV look mate`.
+- About 60 hours.

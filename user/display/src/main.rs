@@ -90,6 +90,12 @@ struct Palette {
     bar: u32,
     /// Window border width (ICE: a coloured border, no rounded corners).
     border: i32,
+    /// The title bar and its words (Grey Office: navy with white words;
+    /// the other looks: the window colour and ink).
+    title: u32,
+    title_ink: u32,
+    /// Raised 3D edges inside the border (Grey Office).
+    bevel: bool,
 }
 const SILVER: Palette = Palette {
     wall_top: 0x5A8086,
@@ -104,6 +110,9 @@ const SILVER: Palette = Palette {
     tile: 0xF4F6F3,
     bar: 0xE4E8E5,
     border: 1,
+    title: 0xECECEA,
+    title_ink: 0x1B2125,
+    bevel: false,
 };
 /// ICE Look, ICE 4 palette: black, red, green and white, as the Sinclair
 /// QL's MODE 4. Paper is black on the desk and white in windows, ink is
@@ -123,6 +132,9 @@ const ICE: Palette = Palette {
     tile: 0xFFFFFF,
     bar: 0x00B000,
     border: 2,
+    title: 0x00B000,
+    title_ink: 0x000000,
+    bevel: false,
 };
 /// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
 /// lines, vinyl-black desk, gold Bar; red, gold and green only as three
@@ -142,6 +154,51 @@ const ROOTS: Palette = Palette {
     tile: 0xF4E9D2,
     bar: 0xF2B705,
     border: 2,
+    title: 0xF4E9D2,
+    title_ink: 0x141414,
+    bevel: false,
+};
+/// Grey Office (step 145, a small preview of step 316, docs/THEMES.md
+/// N1 and N2): a silver-grey face with raised 3D edges, square corners,
+/// a navy title bar with white words, the teal desk. No gloss.
+/// Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000
+/// (Microsoft, 2000).
+const GREY_OFFICE: Palette = Palette {
+    wall_top: 0x008080,
+    wall_bottom: 0x006A6A,
+    window: 0xC0C0C0,
+    page: 0xFFFFFF,
+    ink: 0x000000,
+    muted: 0x404040,
+    line: 0x404040,
+    accent: 0x000080,
+    amber: 0x000000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x000080,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+};
+/// Clear Grey (step 145, a small preview of step 319, docs/THEMES.md E1):
+/// light grey faces, a green-grey selection, a calm green desk, compact.
+/// Inspired by: Clearlooks (GNOME 2.12, 2005), MATE Desktop (from 2011).
+const CLEAR_GREY: Palette = Palette {
+    wall_top: 0x5E7A5A,
+    wall_bottom: 0x2E3D2C,
+    window: 0xEDECEB,
+    page: 0xFFFFFF,
+    ink: 0x2E3436,
+    muted: 0x555753,
+    line: 0x9D9C9B,
+    accent: 0x6A8F5C,
+    amber: 0xA35A2A,
+    tile: 0xF2F1F0,
+    bar: 0xDCDAD5,
+    border: 1,
+    title: 0xD6D4D0,
+    title_ink: 0x2E3436,
+    bevel: false,
 };
 /// ICE 8 (step 149, Q2): the Sinclair QL's MODE 8 colours, black, blue,
 /// red, magenta, green, cyan, yellow and white: a blue desk, cyan strips,
@@ -160,18 +217,24 @@ const ICE8: Palette = Palette {
     tile: 0xFFFFFF,
     bar: 0xE0E000,
     border: 2,
+    title: 0x00C8C8,
+    title_ink: 0x000000,
+    bevel: false,
 };
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
-/// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8.
+/// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
+/// 5 Clear Grey.
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 4;
+const LOOKS: u64 = 6;
 fn pal() -> &'static Palette {
     match LOOK.load(Ordering::Relaxed) {
         1 => &ICE,
         2 => &ROOTS,
         3 => &ICE8,
+        4 => &GREY_OFFICE,
+        5 => &CLEAR_GREY,
         _ => &SILVER,
     }
 }
@@ -703,10 +766,11 @@ fn screen_layout(y: i32, w: &Window) -> (Rect, i32, i32) {
 }
 
 fn draw_screen(s: &Screen, y: i32, w: &Window) {
-    s.rect(0, y, desk_w(), TITLE_H, pal().window);
+    s.rect(0, y, desk_w(), TITLE_H, pal().title);
     s.rect(0, y + TITLE_H - 1, desk_w(), 1, pal().line);
-    s.text(10, y + 6, task_name(w), 1, pal().ink);
-    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, pal().muted);
+    s.text(10, y + 6, task_name(w), 1, pal().title_ink);
+    let hint = if pal().title != pal().window { pal().title_ink } else { pal().muted };
+    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, hint);
     screen_box(s, (desk_w() - 40, y + 14));
     depth_box(s, (desk_w() - 16, y + 14));
     s.rect(0, y + TITLE_H, desk_w(), desk_h() - y - TITLE_H, 0x000000);
@@ -1152,24 +1216,35 @@ fn meter(s: &Screen) {
 
 /// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
 /// and the look button on the Bar go through them.
-const LOOK_NAMES: [(&str, &str); LOOKS as usize] =
-    [("Neo Srebro", "Neo Silver"), ("ICE", "ICE Look"), ("Roots", "Roots"), ("ICE 8", "ICE 8")];
+const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
+    ("Neo Srebro", "Neo Silver"),
+    ("ICE", "ICE Look"),
+    ("Roots", "Roots"),
+    ("ICE 8", "ICE 8"),
+    ("Siva kancelarija", "Grey Office"),
+    ("Čisto sivo", "Clear Grey"),
+];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
     match look {
         1 => [0x000000, 0xD00000, 0x00A000],
         2 => ROOTS_STRIPES,
         3 => [0x0000B0, 0xC800C8, 0x00C8C8],
+        4 => [0x008080, 0xC0C0C0, 0x000080],
+        5 => [0x5E7A5A, 0xEDECEB, 0x6A8F5C],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
 /// The look after the one shown now: Neo Silver, ICE Look, ICE 8, Roots,
-/// and round again (the two ICE looks side by side).
+/// Grey Office, Clear Grey (step 145), and round again (the two ICE looks
+/// side by side).
 fn next_look() -> u64 {
     match LOOK.load(Ordering::Relaxed) {
         0 => 1,
         1 => 3,
         3 => 2,
+        2 => 4,
+        4 => 5,
         _ => 0,
     }
 }
@@ -1240,6 +1315,8 @@ fn say_look(dog: &mut Dijana) {
         1 => dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL."),
         2 => dog.say("Roots: crvena, zlatna, zelena.", "Roots: red, gold and green."),
         3 => dog.say("ICE 8: osam boja QL-a.", "ICE 8: the QL's eight colours."),
+        4 => dog.say("Siva kancelarija, kao NT 4.0.", "Grey Office, as NT 4.0 and 2000."),
+        5 => dog.say("Čisto sivo, kao MATE.", "Clear Grey, as MATE."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -1475,6 +1552,12 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     for k in 0..pal().border {
         s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
     }
+    bevel(s, (x + pal().border, y + pal().border), (w - 2 * pal().border, wh - 2 * pal().border));
+    if pal().title != pal().window {
+        // Grey Office: the navy title bar, inside the edges.
+        let b = pal().border + if pal().bevel { 2 } else { 0 };
+        s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title);
+    }
     s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
     stripes(s, x + 2, y + TITLE_H - 3, w - 4);
     if ice() {
@@ -1492,7 +1575,23 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
-    s.text(x + 10, y + 6, title, 1, pal().ink);
+    s.text(x + 10, y + 6, title, 1, pal().title_ink);
+}
+
+/// Grey Office's raised 3D edge (step 145): white on the top and left,
+/// grey on the bottom and right, two pixels, as NT 4.0's windows.
+fn bevel(s: &Screen, (x, y): (i32, i32), (w, h): (i32, i32)) {
+    if !pal().bevel {
+        return;
+    }
+    s.rect(x, y, w, 1, 0xFFFFFF);
+    s.rect(x, y, 1, h, 0xFFFFFF);
+    s.rect(x + 1, y + 1, w - 2, 1, 0xDFDFDF);
+    s.rect(x + 1, y + 1, 1, h - 2, 0xDFDFDF);
+    s.rect(x, y + h - 1, w, 1, 0x404040);
+    s.rect(x + w - 1, y, 1, h, 0x404040);
+    s.rect(x + 1, y + h - 2, w - 2, 1, 0x808080);
+    s.rect(x + w - 2, y + 1, 1, h - 2, 0x808080);
 }
 
 /// The window gadgets drawn QL-style in the ICE looks (step 149, Q5):
@@ -1649,15 +1748,15 @@ const TOUR: [TourPage; TOUR_PAGES as usize] = [
     (
         ("Izgled", "Looks"),
         [
-            "Tri izgleda: Neo Srebro, ICE (QL) i Roots.",
-            "Menja ih dugme sa tri boje na Traci, Win+L",
-            "ili Neo meni > Izgled; sve radi i dalje.",
+            "Šest izgleda: Neo Srebro, ICE, ICE 8, Roots,",
+            "Siva kancelarija i Čisto sivo. Dugme sa tri",
+            "boje na Traci, Win+L ili Neo meni > Izgled.",
             "SETENV SAVE look ice ga pamti.",
         ],
         [
-            "Three looks: Neo Silver, ICE (QL) and Roots.",
-            "The three-colour button on the Bar, Win+L or",
-            "Neo menu > Look; everything keeps running.",
+            "Six looks: Neo Silver, ICE, ICE 8, Roots,",
+            "Grey Office and Clear Grey. The three-colour",
+            "button on the Bar, Win+L or Neo menu > Look.",
             "SETENV SAVE look ice keeps it.",
         ],
     ),

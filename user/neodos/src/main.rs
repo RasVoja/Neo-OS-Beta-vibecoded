@@ -2775,11 +2775,19 @@ fn set_var(arg: &str) {
 
 /// The looks the chooser offers, in its order (step 148): the number the
 /// desk knows each by, its name, and the word `SETENV look` takes.
-const LOOK_CHOICES: [(u64, &str, &str); 4] =
-    [(0, "Neo Silver", "silver"), (1, "ICE Look", "ice"), (3, "ICE 8", "ice8"), (2, "Roots", "roots")];
+/// Grey Office and Clear Grey are step 145, a small preview each.
+const LOOK_CHOICES: [(u64, &str, &str); 6] = [
+    (0, "Neo Silver", "silver"),
+    (1, "ICE Look", "ice"),
+    (3, "ICE 8", "ice8"),
+    (2, "Roots", "roots"),
+    (4, "Grey Office", "office"),
+    (5, "Clear Grey", "mate"),
+];
 
 /// The desk's number for a look's word: 1 ICE Look (ICE 4), 3 ICE 8 (the
-/// QL's MODE 8 colours, step 149), 2 Roots, otherwise 0 Neo Silver.
+/// QL's MODE 8 colours, step 149), 2 Roots, 4 Grey Office, 5 Clear Grey
+/// (step 145), otherwise 0 Neo Silver.
 fn look_number(text: &str) -> u64 {
     let t = text.trim();
     if ["ice8", "ql8", "mode8", "ice 8"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
@@ -2788,6 +2796,12 @@ fn look_number(text: &str) -> u64 {
         1
     } else if ["roots", "rasta", "reggae"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
         2
+    } else if ["office", "greyoffice", "grey", "nt", "sivakancelarija"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        // Step 145: Grey Office, after Windows NT 4.0 and 2000.
+        4
+    } else if ["mate", "cleargrey", "clear", "cistosivo"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        // Step 145: Clear Grey, after MATE.
+        5
     } else {
         0
     }
@@ -2814,7 +2828,10 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
         println!("  {}  {}{}", k + 1, name, if *n == now { "   <- now" } else { "" });
     }
     println!("Asked at every start: {}.", if every { "yes" } else { "no" });
-    println!("1-4 picks a look (kept in ENVARC:look), A ask at every start, N never ask; Enter goes on.");
+    println!(
+        "1-{} picks a look (kept in ENVARC:look), A ask at every start, N never ask; Enter goes on.",
+        LOOK_CHOICES.len()
+    );
     print!("Look> ");
     let mut line = [0u8; LINE_MAX];
     let Some(text) = read_line(keys, &mut line, hist) else { return };
@@ -2825,7 +2842,7 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
             println!("Look: {} stays.", look_name(now));
             return;
         }
-        [d @ b'1'..=b'4'] => LOOK_CHOICES[(d - b'1') as usize].2,
+        [d @ b'1'..=b'6'] => LOOK_CHOICES[(d - b'1') as usize].2,
         [b'a' | b'A'] => {
             setenv("save lookmenu on");
             println!("The chooser comes at every start now (N, or UNSETENV SAVE lookmenu, turns it off).");

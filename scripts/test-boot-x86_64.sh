@@ -471,7 +471,7 @@ expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # The ICE Look (step 149): SETENV look ice draws the desk in the QL
 # colours while everything runs, UNSETENV look goes back to Neo Silver.
-input='setenv look ice\rsetenv look ice8\rsetenv look roots\ronelove\ririe\runsetenv look\rendcli\r'
+input='setenv look ice\rsetenv look ice8\rsetenv look roots\ronelove\ririe\rsetenv look office\rsetenv look mate\runsetenv look\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
@@ -479,6 +479,9 @@ expect "Look: ICE Look"
 expect "Look: ICE 8"
 # Roots (step 382) and two of its eggs (step 385).
 expect "Look: Roots"
+# Step 145: Grey Office and Clear Grey, a small preview each.
+expect "Look: Grey Office"
+expect "Look: Clear Grey"
 expect "^One love. Neo is for everyone."
 expect "Irie! Everything is all right."
 expect "Look: Neo Silver"
