@@ -11,7 +11,7 @@ A theme is still **one file** over the same Neo Kit ([LOOK-AND-KIT.md](LOOK-AND-
 | # | Part | What it changes | Never changes |
 | --- | --- | --- | --- |
 | T1 | **Windows and gadgets** | Frames, title bars, gadgets, menus (as today) | Keys, menu order, access names |
-| T2 | **Program skins** | Gramophone, Clock, Calculator, Meter, Neo DOS window, Cabinet toolbar, DeLorean, Arcade Hall (as its own skin) | Controls and their places |
+| T2 | **Program skins** | Gramophone, Clock, Calculator, Meter, Neo DOS window, Cabinet toolbar, Time Traveller, Arcade Hall (as its own skin) | Controls and their places |
 | T3 | **One visualisation** | Gramophone's player view and Concert mode, next to the projectM presets | Nothing else |
 | T4 | **Progress and busy** | The progress bar style and the busy pointer | The percentage text, always shown |
 | T5 | **Pointer set** | The theme's pointers (step 371) | Size 1x/2x/3x, inverse for access |

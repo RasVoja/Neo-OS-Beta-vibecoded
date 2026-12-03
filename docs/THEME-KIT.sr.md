@@ -11,7 +11,7 @@ Tema je i dalje **jedan fajl** nad istim Neo Kit-om ([LOOK-AND-KIT.sr.md](LOOK-A
 | # | Deo | Šta menja | Šta nikad ne menja |
 | --- | --- | --- | --- |
 | T1 | **Prozori i dugmad** | Okvire, naslovne trake, dugmad, menije (kao i danas) | Tastere, redosled menija, imena za pristupačnost |
-| T2 | **Skinovi programa** | Gramofon, Sat, Kalkulator, Merač, prozor Neo DOS-a, traka alata Ormara, DeLorean, Arkadna sala (kao njen skin) | Komande i njihova mesta |
+| T2 | **Skinovi programa** | Gramofon, Sat, Kalkulator, Merač, prozor Neo DOS-a, traka alata Ormara, Vremeplov, Arkadna sala (kao njen skin) | Komande i njihova mesta |
 | T3 | **Jedna vizuelizacija** | Prikaz plejera u Gramofonu i Koncertni režim, pored projectM preseta | Ništa drugo |
 | T4 | **Napredak i „radim”** | Izgled trake napretka i pokazivača „radim” | Tekst sa procentom, uvek prikazan |
 | T5 | **Komplet pokazivača** | Pokazivače teme (korak 371) | Veličinu 1x/2x/3x, inverzni za pristupačnost |

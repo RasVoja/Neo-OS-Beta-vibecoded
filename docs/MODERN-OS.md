@@ -50,7 +50,7 @@ Everything taken from here is **[lite]**: software only, on ordinary x86_64 and 
 
 **What is good:** a NAS for people who are not NAS people. You say *what* you want (photos safe, films on the TV), not *how* (RAID levels, datasets, ACLs).
 
-**What NBPOS takes:** **Home Server** (SR: *Kućni server*), a mode of Settings and Cabinet, not a new program (the grow-a-program rule). Pick the disks, pick "keep two copies" or "keep it fast", tick *Photos*, *Films*, *Backups for this house*; NBPOS makes a mirrored pool (btrfs RAID1 or ZFS mirror where the licence and kernel allow), shared folders (`NAS:` on every other Neo in the house, through `p9fs` and SMB for Windows and Mac), Jellyfin for the TV, and DeLorean backups of the other PCs. **Buddy Backup** is DeLorean's new target: an encrypted copy (restic-style, the key never leaves you) to a friend's NBPOS over Syncthing or the Window link, both sides choosing how much space to lend.
+**What NBPOS takes:** **Home Server** (SR: *Kućni server*), a mode of Settings and Cabinet, not a new program (the grow-a-program rule). Pick the disks, pick "keep two copies" or "keep it fast", tick *Photos*, *Films*, *Backups for this house*; NBPOS makes a mirrored pool (btrfs RAID1 or ZFS mirror where the licence and kernel allow), shared folders (`NAS:` on every other Neo in the house, through `p9fs` and SMB for Windows and Mac), Jellyfin for the TV, and Time Traveller backups of the other PCs. **Buddy Backup** is Time Traveller's new target: an encrypted copy (restic-style, the key never leaves you) to a friend's NBPOS over Syncthing or the Window link, both sides choosing how much space to lend.
 
 **What we do not take:** an online account to reach your own files at home. HexOS's local access still went through its online identity in 2026; in NBPOS the home server works with the internet off, forever, and is free.
 
@@ -86,7 +86,7 @@ Everything taken from here is **[lite]**: software only, on ordinary x86_64 and 
 ### NixOS (Eelco Dolstra, Nix 2003, NixOS 2006)
 **What it is:** the whole system, packages and settings, written as one file; build it again anywhere and you get the same system. Every change is a new *generation* you can boot back into (we already credit this for `ENV:` versions).
 
-**What NBPOS takes:** **Neo Recipe** (SR: *Recept*), without the programming language. Settings › *Take my Neo with me* writes one readable text file: installed programs from Treasury, theme, Bar, `ENVARC:` settings, Home Server shares, Guests. On a new PC the installer (or `RECIPE APPLY` in Neo DOS) reads it, shows the plan in sentences like the installer already does, and builds the same Neo. Documents travel with DeLorean, not in the recipe.
+**What NBPOS takes:** **Neo Recipe** (SR: *Recept*), without the programming language. Settings › *Take my Neo with me* writes one readable text file: installed programs from Treasury, theme, Bar, `ENVARC:` settings, Home Server shares, Guests. On a new PC the installer (or `RECIPE APPLY` in Neo DOS) reads it, shows the plan in sentences like the installer already does, and builds the same Neo. Documents travel with Time Traveller, not in the recipe.
 
 *Inspired by: NixOS (Eelco Dolstra, 2003/2006), Fedora Kickstart (Red Hat, 1999), Apple Migration Assistant (2003).*
 
@@ -124,7 +124,7 @@ Accessibility is already a firm promise (steps 150 to 159: high contrast, keyboa
 | Step | What | Builds on | Estimate |
 | --- | --- | --- | --- |
 | 355 | **Window to my Neo**: desk served to a browser (WebSocket + TLS, pairing code, home network first, Lock list, "seen from" ribbon); **Neo in a tab** live demo desk (WebAssembly) in the README | Neo Kit drawing, Lock, Talk pairing | 2 person-months |
-| 356 | **Home Server** mode in Settings and Cabinet: mirrored pool, shares as `NAS:`, Jellyfin, house backups; **Buddy Backup** as a DeLorean target | DeLorean, `p9fs`, SMB, Syncthing | 2 person-months |
+| 356 | **Home Server** mode in Settings and Cabinet: mirrored pool, shares as `NAS:`, Jellyfin, house backups; **Buddy Backup** as a Time Traveller target | Time Traveller, `p9fs`, SMB, Syncthing | 2 person-months |
 | 357 | **Guests** in the Linux box: signed image shelf, KVM window, `GUEST:` over 9P, `GUEST` in Neo DOS, link from the Classics page and the Kids' museum | Linux box, `p9fs`, Treasury | 1.5 person-months |
 | 358 | **Guardian** (restart crashed drivers and services, plain words in the Bar), **swap without restart** for Neo services in Renewal, **Neo Recipe** (`RECIPE SAVE`/`RECIPE APPLY`) | Fortress services, Renewal, installer plan | 2.5 person-months |
 | 359 | **Trust colours** in every title bar and theme, system-only password and Lock dialogs, **permission card** before the first run | Lock, Fortress capabilities, themes | 1.5 person-months |

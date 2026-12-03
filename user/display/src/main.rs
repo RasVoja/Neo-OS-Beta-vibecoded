@@ -44,7 +44,7 @@
 #![no_std]
 #![no_main]
 
-use core::sync::atomic::{AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use neo_gfx::dijana;
 use neo_rt::{Error, Handle};
 
@@ -71,18 +71,98 @@ fn desk_h() -> i32 {
     DESK_H.load(Ordering::Relaxed)
 }
 
-// The Neo palette (0xRRGGBB).
-const WALL_TOP: u32 = 0x5A8086;
-const WALL_BOTTOM: u32 = 0x1C3236;
-const WINDOW: u32 = 0xECECEA;
-const PAGE: u32 = 0xFFFFFF;
-const INK: u32 = 0x1B2125;
-const MUTED: u32 = 0x56616A;
-const LINE: u32 = 0x9AA19C;
-const ACCENT: u32 = 0x0D6F78;
-const AMBER: u32 = 0xC86F00;
-const TILE: u32 = 0xF4F6F3;
-const BAR: u32 = 0xE4E8E5;
+// The looks (0xRRGGBB): Neo Silver, and the ICE Look (step 149). The
+// colours are read through `pal()`, so a look changes while the desk runs
+// ("Facelifting on the fly"): every window is drawn again in the new one.
+struct Palette {
+    wall_top: u32,
+    wall_bottom: u32,
+    window: u32,
+    page: u32,
+    ink: u32,
+    muted: u32,
+    line: u32,
+    accent: u32,
+    amber: u32,
+    tile: u32,
+    bar: u32,
+    /// Window border width (ICE: a coloured border, no rounded corners).
+    border: i32,
+}
+const SILVER: Palette = Palette {
+    wall_top: 0x5A8086,
+    wall_bottom: 0x1C3236,
+    window: 0xECECEA,
+    page: 0xFFFFFF,
+    ink: 0x1B2125,
+    muted: 0x56616A,
+    line: 0x9AA19C,
+    accent: 0x0D6F78,
+    amber: 0xC86F00,
+    tile: 0xF4F6F3,
+    bar: 0xE4E8E5,
+    border: 1,
+};
+/// ICE Look, ICE 4 palette: black, red, green and white, as the Sinclair
+/// QL's MODE 4. Paper is black on the desk and white in windows, ink is
+/// black, the strip (title bar and Bar) green, the border red.
+/// Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
+/// Environment (Sinclair QL, 1986).
+const ICE: Palette = Palette {
+    wall_top: 0x000000,
+    wall_bottom: 0x000000,
+    window: 0x00B000,
+    page: 0xFFFFFF,
+    ink: 0x000000,
+    muted: 0x303030,
+    line: 0xD00000,
+    accent: 0xD00000,
+    amber: 0xD00000,
+    tile: 0xFFFFFF,
+    bar: 0x00B000,
+    border: 2,
+};
+/// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
+/// lines, vinyl-black desk, gold Bar; red, gold and green only as three
+/// thin stripes (`stripes`), never as a flag. Optional, never the default.
+/// Inspired by: the red, gold and green of Rastafarian culture (Jamaica,
+/// from the 1930s), Jamaican sound system culture (1950s on).
+const ROOTS: Palette = Palette {
+    wall_top: 0x3A2616,
+    wall_bottom: 0x141414,
+    window: 0xF4E9D2,
+    page: 0xFFFBF2,
+    ink: 0x141414,
+    muted: 0x5A4632,
+    line: 0x7A4E2D,
+    accent: 0x1E8C3A,
+    amber: 0xC8102E,
+    tile: 0xF4E9D2,
+    bar: 0xF2B705,
+    border: 2,
+};
+/// The Roots stripes, top to bottom.
+const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
+/// 0 Neo Silver, 1 ICE Look, 2 Roots.
+static LOOK: AtomicU64 = AtomicU64::new(0);
+/// How many looks Win+L goes through.
+const LOOKS: u64 = 3;
+fn pal() -> &'static Palette {
+    match LOOK.load(Ordering::Relaxed) {
+        1 => &ICE,
+        2 => &ROOTS,
+        _ => &SILVER,
+    }
+}
+
+/// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
+fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
+    if LOOK.load(Ordering::Relaxed) == 2 {
+        for (k, c) in ROOTS_STRIPES.iter().enumerate() {
+            s.rect(x, y + k as i32, w, 1, *c);
+        }
+    }
+}
 
 /// The desk: a canvas over the back buffer, in ordinary memory. Everything
 /// is drawn there first and only finished areas are copied to the screen.
@@ -110,6 +190,31 @@ const ARROW: [&[u8; 12]; 19] = [
     b"       #o#  ",
     b"       ##   ",
 ];
+/// The pointer over a window's edge or corner (step 139): a diagonal
+/// double arrow, as the size gadget's own (the owner's report, 2.12.2026).
+const SIZE_ARROW: [&[u8; 12]; 19] = [
+    b"#####       ",
+    b"#oo#        ",
+    b"#oo#        ",
+    b"###o#       ",
+    b"#  #o#      ",
+    b"    #o#     ",
+    b"     #o#    ",
+    b"      #o#  #",
+    b"       #o###",
+    b"        #oo#",
+    b"        #oo#",
+    b"       #####",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+    b"            ",
+];
+/// The size arrow is shown instead of the arrow.
+static SIZE_POINTER: AtomicBool = AtomicBool::new(false);
 const ARROW_W: i32 = 12;
 const ARROW_H: i32 = 19;
 
@@ -129,6 +234,8 @@ struct Compositor {
     back: *const u32,
     /// Where the arrow is on the screen.
     arrow: Option<(i32, i32)>,
+    /// The size arrow is drawn now (SIZE_POINTER when last drawn).
+    size_shape: bool,
     /// Pixels copied to the screen, for the log and tests.
     copied: u64,
 }
@@ -170,9 +277,10 @@ impl Compositor {
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
                     if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
-                        match ARROW[dy as usize][dx as usize] {
+                        let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
+                        match shape[dy as usize][dx as usize] {
                             b'#' => c = 0x000000,
-                            b'o' => c = PAGE,
+                            b'o' => c = pal().page,
                             _ => {}
                         }
                     }
@@ -193,9 +301,11 @@ impl Compositor {
     /// Moves the arrow: the old place gets the desk back, the new one the
     /// arrow.
     fn move_arrow(&mut self, to: Option<(i32, i32)>) {
-        if to == self.arrow {
+        let size_shape = SIZE_POINTER.load(Ordering::Relaxed);
+        if to == self.arrow && size_shape == self.size_shape {
             return;
         }
+        self.size_shape = size_shape;
         let old = self.arrow;
         self.arrow = to;
         for (x, y) in [old, to].into_iter().flatten() {
@@ -337,8 +447,13 @@ const MAX_CONTENT: (i32, i32) = (640, 400);
 #[derive(Clone, Copy)]
 struct Content {
     pixels: *const u32,
+    /// What the program draws now (it may change, up to `cap`).
     w: i32,
     h: i32,
+    /// The shared block's own size: pixels per row and rows (a program
+    /// that follows its window's size, as Neo DOS, asks for a larger one).
+    stride: i32,
+    cap_h: i32,
     /// The program that owns it.
     owner: u64,
     /// Where its events go, if it asked for them.
@@ -387,9 +502,15 @@ const EDGE: i32 = 6;
 /// The smallest inside a window is resized to.
 const MIN_W: i32 = 120;
 const MIN_H: i32 = 40;
-/// Two presses on a title bar this many turns apart (20 ms each) are a
-/// double click.
-const DOUBLE_CLICK_TURNS: u32 = 25;
+/// Two presses on a title bar this many clock ticks apart (10 ms each)
+/// are a double click. The clock, not the turns of the loop: on a real PC
+/// a turn can be much shorter or longer (the owner's report, 2.12.2026).
+const DOUBLE_CLICK_TICKS: u32 = 50;
+
+/// The clock in ticks (100 a second).
+fn ticks() -> u32 {
+    neo_rt::stats().map(|s| s.ticks as u32).unwrap_or(0)
+}
 
 /// Memory for a `w` x `h` picture, or null.
 fn picture_memory(w: i32, h: i32) -> *mut u32 {
@@ -436,7 +557,7 @@ impl Window {
     fn draw(&self, s: &Screen) {
         let (x, y) = self.at;
         let (w, h) = self.size();
-        s.rect(x + 6, y + 8, w, h, mix(WALL_BOTTOM, 0, 1, 2));
+        s.rect(x + 6, y + 8, w, h, mix(pal().wall_bottom, 0, 1, 2));
         if self.pic.is_null() || self.stale {
             return self.paint(s, self.at);
         }
@@ -457,15 +578,15 @@ impl Window {
         let (vw, vh) = self.view.unwrap_or((c.w, c.h));
         // Larger than the program drew (step 139): white around its pixels.
         if vw > c.w {
-            s.rect(ox + c.w, oy, vw - c.w, vh, PAGE);
+            s.rect(ox + c.w, oy, vw - c.w, vh, pal().page);
         }
         if vh > c.h {
-            s.rect(ox, oy + c.h, c.w.min(vw), vh - c.h, PAGE);
+            s.rect(ox, oy + c.h, c.w.min(vw), vh - c.h, pal().page);
         }
         for row in (cy0 - oy).max(0)..(cy1 - oy).min(c.h.min(vh)) {
             for col in (cx0 - ox).max(0)..(cx1 - ox).min(c.w.min(vw)) {
                 // Inside the shared block, whose size was checked.
-                let px = unsafe { c.pixels.add((row * c.w + col) as usize).read_volatile() };
+                let px = unsafe { c.pixels.add((row * c.stride + col) as usize).read_volatile() };
                 s.put(ox + col, oy + row, px & 0xFF_FFFF);
             }
         }
@@ -502,7 +623,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
         // Two outlines, the second a step further in.
         for k in [f, f + 1] {
             let (x, y, w, h) = vanish_at(r, k);
-            s.frame(x, y, w, h, ACCENT);
+            s.frame(x, y, w, h, pal().accent);
         }
     }
     bar(s, now, windows);
@@ -549,10 +670,10 @@ fn screen_layout(y: i32, w: &Window) -> (Rect, i32, i32) {
 }
 
 fn draw_screen(s: &Screen, y: i32, w: &Window) {
-    s.rect(0, y, desk_w(), TITLE_H, WINDOW);
-    s.rect(0, y + TITLE_H - 1, desk_w(), 1, LINE);
-    s.text(10, y + 6, task_name(w), 1, INK);
-    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, MUTED);
+    s.rect(0, y, desk_w(), TITLE_H, pal().window);
+    s.rect(0, y + TITLE_H - 1, desk_w(), 1, pal().line);
+    s.text(10, y + 6, task_name(w), 1, pal().ink);
+    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, pal().muted);
     screen_box(s, (desk_w() - 40, y + 14));
     depth_box(s, (desk_w() - 16, y + 14));
     s.rect(0, y + TITLE_H, desk_w(), desk_h() - y - TITLE_H, 0x000000);
@@ -606,7 +727,7 @@ impl Slide {
         let (ww, wh) = w.size();
         if w.pic.is_null() {
             let (x, y, dw, dh) = self.at();
-            return s.frame(x, y, dw, dh, ACCENT);
+            return s.frame(x, y, dw, dh, pal().accent);
         }
         // The picture holds ww x wh pixels.
         unsafe { s.blit_scaled(self.at(), w.pic, ww, wh, ww) };
@@ -623,20 +744,20 @@ fn task_button(windows: &[Option<Window>], i: usize) -> Rect {
 fn draw(s: &Screen) {
     // Wallpaper: a vertical gradient.
     for y in 0..desk_h() {
-        s.rect(0, y, desk_w(), 1, mix(WALL_TOP, WALL_BOTTOM, y, desk_h()));
+        s.rect(0, y, desk_w(), 1, mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
     }
 
     // The Clock tile's frame; the face is drawn by `clock`.
-    s.rect(tx_at() + 5, TY + 6, TW, TH, mix(WALL_BOTTOM, 0, 1, 2));
-    s.rect(tx_at(), TY, TW, TH, TILE);
-    s.frame(tx_at(), TY, TW, TH, LINE);
-    s.text(tx_at() + 10, TY + 6, "Sat · Clock", 1, INK);
+    s.rect(tx_at() + 5, TY + 6, TW, TH, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(tx_at(), TY, TW, TH, pal().tile);
+    s.frame(tx_at(), TY, TW, TH, pal().line);
+    s.text(tx_at() + 10, TY + 6, "Sat · Clock", 1, pal().ink);
 
     // The Meter tile's frame; the readings are drawn by `meter`.
-    s.rect(mx_at() + 5, MY + 6, MW, MH, mix(WALL_BOTTOM, 0, 1, 2));
-    s.rect(mx_at(), MY, MW, MH, TILE);
-    s.frame(mx_at(), MY, MW, MH, LINE);
-    s.text(mx_at() + 10, MY + 6, "Merač · Meter", 1, INK);
+    s.rect(mx_at() + 5, MY + 6, MW, MH, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(mx_at(), MY, MW, MH, pal().tile);
+    s.frame(mx_at(), MY, MW, MH, pal().line);
+    s.text(mx_at() + 10, MY + 6, "Merač · Meter", 1, pal().ink);
 }
 
 /// The Calculator tile (Kalkulator), on the right under the Meter (bottom
@@ -782,14 +903,14 @@ impl Calc {
     }
 
     fn draw(&self, s: &Screen) {
-        s.rect(cx_at() + 5, cy_at() + 6, CW, CH, mix(WALL_BOTTOM, 0, 1, 2));
-        s.rect(cx_at(), cy_at(), CW, CH, TILE);
-        s.frame(cx_at(), cy_at(), CW, CH, LINE);
-        s.text(cx_at() + 10, cy_at() + 6, "Kalkulator", 1, INK);
+        s.rect(cx_at() + 5, cy_at() + 6, CW, CH, mix(pal().wall_bottom, 0, 1, 2));
+        s.rect(cx_at(), cy_at(), CW, CH, pal().tile);
+        s.frame(cx_at(), cy_at(), CW, CH, pal().line);
+        s.text(cx_at() + 10, cy_at() + 6, "Kalkulator", 1, pal().ink);
         // The display, numbers on the right.
         let (dx, dy, dw, dh) = (cx_at() + 9, cy_at() + 26, CW - 18, 22);
-        s.rect(dx, dy, dw, dh, PAGE);
-        s.frame(dx, dy, dw, dh, LINE);
+        s.rect(dx, dy, dw, dh, pal().page);
+        s.frame(dx, dy, dw, dh, pal().line);
         let mut buf = [0u8; 20];
         let text = match self.error {
             Some(e) => e,
@@ -802,7 +923,7 @@ impl Calc {
             None => number(self.shown as u64, &mut buf),
         };
         let width = 8 * text.chars().count() as i32;
-        s.text(dx + dw - 6 - width, dy + 3, text, 1, if self.error.is_some() { AMBER } else { INK });
+        s.text(dx + dw - 6 - width, dy + 3, text, 1, if self.error.is_some() { pal().amber } else { pal().ink });
         for (row, keys) in KEYS.iter().enumerate() {
             for (col, &k) in keys.iter().enumerate() {
                 let x = keys_x_at() + col as i32 * (KEY_W + KEY_GAP);
@@ -814,16 +935,16 @@ impl Calc {
                     KEY_W,
                     KEY_H,
                     if k == b'=' {
-                        ACCENT
+                        pal().accent
                     } else if operator {
-                        WINDOW
+                        pal().window
                     } else {
-                        PAGE
+                        pal().page
                     },
                 );
-                s.frame(x, y, KEY_W, KEY_H, LINE);
+                s.frame(x, y, KEY_W, KEY_H, pal().line);
                 let label = [k];
-                let c = if k == b'=' { PAGE } else { INK };
+                let c = if k == b'=' { pal().page } else { pal().ink };
                 s.text(x + 10, y + 4, core::str::from_utf8(&label).unwrap_or("?"), 1, c);
             }
         }
@@ -882,17 +1003,17 @@ fn number(n: u64, buf: &mut [u8; 20]) -> &str {
 
 /// A reading: label, value text, and a bar filled `part` of `whole`.
 fn gauge(s: &Screen, y: i32, label: &str, value: &[&str], part: u64, whole: u64) {
-    s.rect(mx_at() + 1, y, MW - 2, 34, TILE);
-    s.text(mx_at() + 10, y, label, 1, MUTED);
+    s.rect(mx_at() + 1, y, MW - 2, 34, pal().tile);
+    s.text(mx_at() + 10, y, label, 1, pal().muted);
     let mut x = mx_at() + 54;
     for v in value {
-        x = s.text(x, y, v, 1, INK);
+        x = s.text(x, y, v, 1, pal().ink);
     }
     let (bx, by, bw, bh) = (mx_at() + 10, y + 19, MW - 20, 8);
-    s.rect(bx, by, bw, bh, PAGE);
-    s.frame(bx, by, bw, bh, LINE);
+    s.rect(bx, by, bw, bh, pal().page);
+    s.frame(bx, by, bw, bh, pal().line);
     let fill = if whole == 0 { 0 } else { ((bw - 2) as u64 * part.min(whole) / whole) as i32 };
-    s.rect(bx + 1, by + 1, fill, bh - 2, if part * 10 > whole * 8 { AMBER } else { ACCENT });
+    s.rect(bx + 1, by + 1, fill, bh - 2, if part * 10 > whole * 8 { pal().amber } else { pal().accent });
 }
 
 fn meter(s: &Screen) {
@@ -921,11 +1042,11 @@ fn meter(s: &Screen) {
         gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
     }
     let mut d = [0u8; 20];
-    s.rect(mx_at() + 1, MY + 96, MW - 2, 18, TILE);
-    s.text(mx_at() + 10, MY + 96, "Procesi · Proc.", 1, MUTED);
+    s.rect(mx_at() + 1, MY + 96, MW - 2, 18, pal().tile);
+    s.text(mx_at() + 10, MY + 96, "Procesi · Proc.", 1, pal().muted);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
-    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, MY + 96, n, 1, INK);
+    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, MY + 96, n, 1, pal().ink);
 }
 
 /// The keyboard layout shown on the Bar (0 US, 1 SR), as the kernel last
@@ -944,14 +1065,19 @@ fn neo_box_at() -> Rect {
 }
 /// Neo DOS first (the owner's report, 30.11.2026: a closed Neo DOS window
 /// could not be called back).
-const MENU_ITEMS: [(&str, &str); 5] = [
+/// The look item switches between Neo Silver and the ICE Look, as Neo+L
+/// does (the owner's wish, 3.12.2026: the theme as a menu choice); its
+/// words name the look it switches to.
+const MENU_ITEMS: [(&str, &str); 6] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
+    ("Izgled", "Look"),
     ("Ponovo pokreni", "Restart"),
     ("Laku noć", "Shut down"),
 ];
 const ITEM_H: i32 = 26;
+const LOOK_ITEM: usize = 3;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 220, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -969,18 +1095,25 @@ fn menu(s: &Screen) {
         return;
     }
     let (x, y, w, h) = menu_at();
-    s.rect(x + 4, y + 5, w, h, mix(WALL_BOTTOM, 0, 1, 2));
-    s.rect(x, y, w, h, PAGE);
-    s.frame(x, y, w, h, LINE);
+    s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
         let iy = y + 4 + i as i32 * ITEM_H;
         if i == MENU_ITEMS.len() - 2 {
             // Restart and Shut down, apart from the rest.
-            s.rect(x + 6, iy - 1, w - 12, 1, LINE);
+            s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
         }
-        let after = s.text(x + 14, iy + 5, sr, 1, INK);
-        let after = s.text(after, iy + 5, " · ", 1, MUTED);
-        s.text(after, iy + 5, en, 1, MUTED);
+        let after = s.text(x + 14, iy + 5, sr, 1, pal().ink);
+        let after = if i == LOOK_ITEM {
+            // The look it switches to: "Izgled: ICE · Look".
+            let to = if LOOK.load(Ordering::Relaxed) == 1 { ": Srebro" } else { ": ICE" };
+            s.text(after, iy + 5, to, 1, pal().ink)
+        } else {
+            after
+        };
+        let after = s.text(after, iy + 5, " · ", 1, pal().muted);
+        s.text(after, iy + 5, en, 1, pal().muted);
     }
 }
 
@@ -1040,41 +1173,42 @@ fn task_name(w: &Window) -> &str {
 /// The Bar, along the bottom, with the window list, the layout switch and
 /// the time on it.
 fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
-    s.rect(0, desk_h() - 40, desk_w(), 40, BAR);
-    s.rect(0, desk_h() - 41, desk_w(), 1, LINE);
+    s.rect(0, desk_h() - 40, desk_w(), 40, pal().bar);
+    s.rect(0, desk_h() - 41, desk_w(), 1, pal().line);
+    stripes(s, 0, desk_h() - 40, desk_w());
     // Dijana's head is the logo, then the name: together the Neo menu's
     // button, lit while the menu is open.
     if MENU_OPEN.load(Ordering::Relaxed) {
-        s.rect(1, desk_h() - 38, 66, 36, WINDOW);
+        s.rect(1, desk_h() - 38, 66, 36, pal().window);
     }
     s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
-    s.text(36, desk_h() - 28, "Neo", 1, INK);
-    s.rect(70, desk_h() - 32, 1, 24, LINE);
+    s.text(36, desk_h() - 28, "Neo", 1, pal().ink);
+    s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
     let front = front(windows);
     for (k, &i) in order[..n].iter().enumerate() {
         let Some(w) = windows[i] else { continue };
         let x = TASK_X + k as i32 * TASK_STEP;
         let (fill, ink) = match (Some(i) == front, w.hidden) {
-            (true, _) => (ACCENT, PAGE),
-            (_, true) => (WINDOW, MUTED),
-            _ => (PAGE, INK),
+            (true, _) => (pal().accent, pal().page),
+            (_, true) => (pal().window, pal().muted),
+            _ => (pal().page, pal().ink),
         };
         s.rect(x, task_y_at(), TASK_W, TASK_H, fill);
-        s.frame(x, task_y_at(), TASK_W, TASK_H, LINE);
+        s.frame(x, task_y_at(), TASK_W, TASK_H, pal().line);
         s.text(x + 8, task_y_at() + 4, task_name(&w), 1, ink);
     }
     let hm = [two(h), two(m)];
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
-    s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, INK);
+    s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
-    s.rect(x, y, w, bh, if serbian { ACCENT } else { PAGE });
-    s.frame(x, y, w, bh, LINE);
+    s.rect(x, y, w, bh, if serbian { pal().accent } else { pal().page });
+    s.frame(x, y, w, bh, pal().line);
     // US, SR (Latin), СР (Cyrillic): both scripts alike.
     let name = ["US", "SR", "СР"][layout.min(2) as usize];
-    s.text(x + 10, y + 4, name, 1, if serbian { PAGE } else { INK });
+    s.text(x + 10, y + 4, name, 1, if serbian { pal().page } else { pal().ink });
 }
 
 /// The close box: a square with an X at the right end of a title bar, and
@@ -1098,20 +1232,24 @@ fn on_dot((x, y): (i32, i32), dot: (i32, i32), (px, py): (i32, i32)) -> bool {
 /// A window's frame and title bar (the shadow is drawn under it by
 /// `Window::draw`).
 fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
-    s.rect(x, y, w, wh, WINDOW);
-    s.frame(x, y, w, wh, LINE);
-    s.rect(x + 1, y + TITLE_H, w - 2, 1, LINE);
+    s.rect(x, y, w, wh, pal().window);
+    // ICE: a coloured border of its own width, square corners.
+    for k in 0..pal().border {
+        s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
+    }
+    s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
+    stripes(s, x + 2, y + TITLE_H - 3, w - 4);
     let (cx, cy) = close_dot(w);
-    s.rect(x + cx - 6, y + cy - 6, 13, 13, PAGE);
-    s.frame(x + cx - 6, y + cy - 6, 13, 13, LINE);
-    s.line(x + cx - 3, y + cy - 3, x + cx + 3, y + cy + 3, 2, AMBER);
-    s.line(x + cx - 3, y + cy + 3, x + cx + 3, y + cy - 3, 2, AMBER);
+    s.rect(x + cx - 6, y + cy - 6, 13, 13, pal().page);
+    s.frame(x + cx - 6, y + cy - 6, 13, 13, pal().line);
+    s.line(x + cx - 3, y + cy - 3, x + cx + 3, y + cy + 3, 2, pal().amber);
+    s.line(x + cx - 3, y + cy + 3, x + cx + 3, y + cy - 3, 2, pal().amber);
     let (mx, my) = min_dot(w);
-    s.rect(x + mx - 6, y + my - 6, 13, 13, PAGE);
-    s.frame(x + mx - 6, y + my - 6, 13, 13, LINE);
-    s.rect(x + mx - 4, y + my + 2, 9, 3, LINE);
+    s.rect(x + mx - 6, y + my - 6, 13, 13, pal().page);
+    s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
+    s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
-    s.text(x + 10, y + 6, title, 1, INK);
+    s.text(x + 10, y + 6, title, 1, pal().ink);
 }
 
 /// The screen box (step 128), left of the minimize box: a square with a
@@ -1122,19 +1260,19 @@ fn zoom_dot(w: i32) -> (i32, i32) {
     (w - 64, 14)
 }
 fn screen_box(s: &Screen, (cx, cy): (i32, i32)) {
-    s.rect(cx - 6, cy - 6, 13, 13, PAGE);
-    s.frame(cx - 6, cy - 6, 13, 13, LINE);
-    s.frame(cx - 4, cy - 4, 6, 5, LINE);
+    s.rect(cx - 6, cy - 6, 13, 13, pal().page);
+    s.frame(cx - 6, cy - 6, 13, 13, pal().line);
+    s.frame(cx - 4, cy - 4, 6, 5, pal().line);
 }
 
 /// The depth box at the right end of a screen's title bar: two
 /// overlapping squares, as on the Amiga. A click sends the screen behind
 /// the desk (Neo+M brings it back, so does its button on the Bar).
 fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
-    s.rect(cx - 6, cy - 6, 13, 13, PAGE);
-    s.frame(cx - 6, cy - 6, 13, 13, LINE);
-    s.frame(cx - 4, cy - 4, 6, 6, LINE);
-    s.rect(cx - 1, cy - 1, 6, 6, LINE);
+    s.rect(cx - 6, cy - 6, 13, 13, pal().page);
+    s.frame(cx - 6, cy - 6, 13, 13, pal().line);
+    s.frame(cx - 4, cy - 4, 6, 6, pal().line);
+    s.rect(cx - 1, cy - 1, 6, 6, pal().line);
 }
 
 /// The first window, its top left corner at `(x, y)`.
@@ -1164,10 +1302,10 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
         // About (the owner's report, 30.11.2026): the system, its build and
         // the kernel, as the kernel tells them (the same lines as VER).
         frame(s, (x, y), (w, wh), "O sistemu · About");
-        s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+        s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
         s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
-        s.text(x + 96, y + 50, "Neo Boing", 2, ACCENT);
-        s.text(x + 96, y + 78, "Platinum OS Lite", 2, ACCENT);
+        s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
+        s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
         let mut buf = [0u8; 256];
         let n = neo_rt::hardware(FOCUS, neo_rt::HW_VERSION, &mut buf).unwrap_or(0).min(buf.len());
         let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
@@ -1177,40 +1315,42 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
             // name is above, so from the version on.
             let line = line.strip_prefix("Neo Boing Platinum OS Lite ").unwrap_or(line);
             for part in line.split(" (") {
-                s.text(x + 24, row, part.trim_end_matches(')'), 1, INK);
+                s.text(x + 24, row, part.trim_end_matches(')'), 1, pal().ink);
                 row += 20;
             }
         }
-        s.text(x + 24, row + 6, "Neo DOS · Dijana · GPLv3 · VER ALL", 1, MUTED);
+        s.text(x + 24, row + 6, "Neo DOS · Dijana · GPLv3 · VER ALL", 1, pal().muted);
         return;
     }
     if HELP_PAGE.load(Ordering::Relaxed) {
         frame(s, (x, y), (w, wh), "Pomoć · Help");
-        s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+        s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
         for (k, (line, _)) in HELP_CMDS.iter().enumerate() {
             let ry = help_top(y) + HELP_ROW * k as i32;
             // A small button in front of each line: it is clicked.
-            s.rect(x + 16, ry + 3, 8, 8, ACCENT);
-            s.text(x + 32, ry, line, 1, INK);
+            s.rect(x + 16, ry + 3, 8, 8, pal().accent);
+            s.text(x + 32, ry, line, 1, pal().ink);
         }
         let below = help_top(y) + HELP_ROW * HELP_CMDS.len() as i32 + 4;
-        s.text(x + 16, below, "Klik na red: Neo DOS ga izvrši.", 1, MUTED);
-        s.text(x + 16, below + 18, "Click a line: Neo DOS runs it.", 1, MUTED);
-        s.text(x + 16, below + 36, "Vodič · Guide: guide/index.html (USB)", 1, MUTED);
+        s.text(x + 16, below, "Klik na red: izvrši · Click a line: run it", 1, pal().muted);
+        // The owner's soft reset (2 December 2026), said in more than one
+        // place: here, in Dijana's tips, in Neo DOS's HELP and the boot log.
+        s.text(x + 16, below + 18, "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del", 1, pal().ink);
+        s.text(x + 16, below + 36, "Vodič · Guide: guide/index.html (USB)", 1, pal().muted);
         return;
     }
     frame(s, (x, y), (w, wh), "Dobrodošli · Welcome");
-    s.rect(x + 8, y + 36, w - 16, wh - 44, PAGE);
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
     // The logo: Dijana, then the name.
     s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
-    s.text(x + 96, y + 50, "Neo Boing", 2, ACCENT);
-    s.text(x + 96, y + 78, "Platinum OS Lite", 2, ACCENT);
-    s.text(x + 24, y + 124, "Zdravo! Ovo je prvi prozor Neo-a.", 1, INK);
-    s.text(x + 24, y + 144, "Nacrtao ga je program u korisničkom", 1, INK);
-    s.text(x + 24, y + 164, "režimu, a ne jezgro.", 1, INK);
-    s.text(x + 24, y + 194, "Hello! This is Neo's first window, drawn", 1, MUTED);
-    s.text(x + 24, y + 214, "by a program in user mode, not the kernel.", 1, MUTED);
-    s.rect(x + 24, y + 236, 120, 2, AMBER);
+    s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
+    s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
+    s.text(x + 24, y + 124, "Zdravo! Ovo je prvi prozor Neo-a.", 1, pal().ink);
+    s.text(x + 24, y + 144, "Nacrtao ga je program u korisničkom", 1, pal().ink);
+    s.text(x + 24, y + 164, "režimu, a ne jezgro.", 1, pal().ink);
+    s.text(x + 24, y + 194, "Hello! This is Neo's first window, drawn", 1, pal().muted);
+    s.text(x + 24, y + 214, "by a program in user mode, not the kernel.", 1, pal().muted);
+    s.rect(x + 24, y + 236, 120, 2, pal().amber);
 }
 
 fn tx_at() -> i32 {
@@ -1223,8 +1363,8 @@ const TH: i32 = 214;
 /// The clock face and the digits under it.
 fn clock(s: &Screen, (h, m, sec): (i32, i32, i32)) {
     let (cx, cy, r) = (tx_at() + TW / 2, TY + 98, 62);
-    s.disc(cx, cy, r, PAGE);
-    s.ring(cx, cy, r, INK);
+    s.disc(cx, cy, r, pal().page);
+    s.ring(cx, cy, r, pal().ink);
     for i in 0..12 {
         let len = if i % 3 == 0 { 10 } else { 5 };
         let deg = i * 30;
@@ -1235,17 +1375,17 @@ fn clock(s: &Screen, (h, m, sec): (i32, i32, i32)) {
             cx + (r - 3 - len) * ox / 1000,
             cy - (r - 3 - len) * oy / 1000,
             2,
-            INK,
+            pal().ink,
         );
     }
-    hand(s, cx, cy, (h % 12) * 30 + m / 2, 34, 4, INK);
-    hand(s, cx, cy, m * 6, 50, 3, INK);
-    hand(s, cx, cy, sec * 6, 54, 1, AMBER);
-    s.disc(cx, cy, 3, AMBER);
+    hand(s, cx, cy, (h % 12) * 30 + m / 2, 34, 4, pal().ink);
+    hand(s, cx, cy, m * 6, 50, 3, pal().ink);
+    hand(s, cx, cy, sec * 6, 54, 1, pal().amber);
+    s.disc(cx, cy, 3, pal().amber);
     let hms = [two(h), two(m), two(sec)];
     let digits = [hms[0][0], hms[0][1], b':', hms[1][0], hms[1][1], b':', hms[2][0], hms[2][1]];
-    s.rect(cx - 34, TY + TH - 26, 68, 18, TILE);
-    s.text(cx - 32, TY + TH - 24, core::str::from_utf8(&digits).unwrap_or(""), 1, INK);
+    s.rect(cx - 34, TY + TH - 26, 68, 18, pal().tile);
+    s.text(cx - 32, TY + TH - 24, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
 }
 
 /// Dijana lives on the Bar, left of the layout switch, with her head above
@@ -1267,7 +1407,7 @@ const HELP_TIPS: [(&str, &str); 5] = [
     ("Win+Tab: sledeći prozor. Win+W: zatvori.", "Win+Tab: next window. Win+W: close."),
     ("Win+H umanji prozor, Win+F ceo ekran.", "Win+H minimizes, Win+F a whole screen."),
     ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
-    ("Ctrl+Win+Win restartuje, kao na Amigi.", "Ctrl+Win+Win restarts, as on the Amiga."),
+    ("Shift+Alt+Alt restartuje, kao na Amigi.", "Shift+Alt+Alt restarts, as on the Amiga."),
     ("VER ALL kaže build za prijavu greške.", "VER ALL names the build for a report."),
 ];
 static HELP_SAID: AtomicU64 = AtomicU64::new(0);
@@ -1456,16 +1596,16 @@ impl Dijana {
         if let Some((sr, en)) = self.says {
             let (bx, by, bw, bh) = bubble_at();
             let body = bh - 12;
-            s.rect(bx, by, bw, body, PAGE);
-            s.frame(bx, by, bw, body, INK);
+            s.rect(bx, by, bw, body, pal().page);
+            s.frame(bx, by, bw, body, pal().ink);
             // The tail points down to her head.
             for d in 0..10 {
-                s.rect(bx + bw - 60 + d, by + body - 1 + d, 12 - d, 1, PAGE);
-                s.put(bx + bw - 60 + d, by + body - 1 + d, INK);
-                s.put(bx + bw - 48, by + body - 1 + d, INK);
+                s.rect(bx + bw - 60 + d, by + body - 1 + d, 12 - d, 1, pal().page);
+                s.put(bx + bw - 60 + d, by + body - 1 + d, pal().ink);
+                s.put(bx + bw - 48, by + body - 1 + d, pal().ink);
             }
-            s.text(bx + 10, by + 6, sr, 1, INK);
-            s.text(bx + 10, by + 26, en, 1, MUTED);
+            s.text(bx + 10, by + 6, sr, 1, pal().ink);
+            s.text(bx + 10, by + 26, en, 1, pal().muted);
         }
     }
 }
@@ -1637,6 +1777,18 @@ impl Desk {
     }
 
     /// The next frame of a slide; returns the area to draw (step 129).
+    /// Draws everything in `look` from now on (0 Neo Silver, 1 ICE Look,
+    /// step 149, 2 Roots, step 382); true if it changed.
+    fn set_look(&mut self, look: u64) -> bool {
+        if LOOK.swap(look, Ordering::Relaxed) == look {
+            return false;
+        }
+        for w in self.windows.iter_mut().flatten() {
+            w.stale = true;
+        }
+        true
+    }
+
     /// The next frame of a closed window's outline, until it is gone.
     fn tick_vanish(&mut self) -> Option<Rect> {
         let (r, f) = self.vanish?;
@@ -1756,6 +1908,14 @@ impl Desk {
     /// or tells its program about a click inside.
     fn pointer(&mut self, (px, py): (i32, i32), buttons: u64) -> Option<Rect> {
         let pressed = buttons & !self.buttons & 3;
+        // Over a program window's right or bottom edge (or resizing): the
+        // size arrow (the owner's report, 2.12.2026).
+        let over_edge = self.sizing.is_some()
+            || self.hit((px, py)).and_then(|i| self.windows[i]).is_some_and(|w| {
+                let ((x, y), (ww, wh)) = (w.at, w.size());
+                w.content.is_some() && py >= y + TITLE_H && (px >= x + ww - EDGE || py >= y + wh - EDGE)
+            });
+        SIZE_POINTER.store(over_edge, Ordering::Relaxed);
         self.buttons = buttons;
         let (lx, ly, lw, lh) = layout_box_at();
         if pressed & 1 != 0 && (lx..lx + lw).contains(&px) && (ly..ly + lh).contains(&py) {
@@ -1838,14 +1998,15 @@ impl Desk {
                 }
                 if py < y + TITLE_H {
                     if pressed & 1 != 0 {
+                        let now = ticks();
                         let double = self
                             .last_title
-                            .is_some_and(|(seq, t)| seq == w.seq && self.turns.wrapping_sub(t) <= DOUBLE_CLICK_TURNS);
+                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
                         if double && w.content.is_some() {
                             self.last_title = None;
                             return Some(union(dirty.unwrap_or(w.area()), self.zoom(i)));
                         }
-                        self.last_title = Some((w.seq, self.turns));
+                        self.last_title = Some((w.seq, now));
                         self.grab = Some((i, w.at, (px - x, py - y)));
                     }
                 } else if let Some(Content { events: Some(port), w: cw, h: ch, .. }) = w.content {
@@ -2075,11 +2236,19 @@ impl Desk {
     fn open(&mut self, owner: u64, size: u64, handle: Option<neo_rt::Handle>) -> Option<Rect> {
         let handle = handle?;
         let (w, h) = ((size >> 16) as i32 & 0xFFFF, size as i32 & 0xFFFF);
+        // Bits 32 to 63: the block's own size, when it is larger than what
+        // is drawn at first (a window that follows its size, step 139).
+        let (bw, bh) = match ((size >> 48) as i32 & 0xFFFF, (size >> 32) as i32 & 0xFFFF) {
+            (0, _) | (_, 0) => (w, h),
+            (bw, bh) => (bw.max(w), bh.max(h)),
+        };
         let slot = self.windows.iter().position(|w| w.is_none());
         let bytes = neo_rt::file_size(handle).ok();
-        let fits = bytes.is_some_and(|b| b >= (w * h * 4) as u64);
+        let fits = bytes.is_some_and(|b| b >= (bw * bh * 4) as u64);
         let ok = slot.is_some()
             && fits
+            && bw <= MAX_DESK_W
+            && bh <= MAX_DESK_H
             && (1..=MAX_CONTENT.0).contains(&w)
             && (1..=MAX_CONTENT.1).contains(&h)
             && self.windows.iter().flatten().all(|win| win.content.is_none_or(|c| c.owner != owner));
@@ -2109,7 +2278,8 @@ impl Desk {
             None => None,
         };
         self.seq += 1;
-        let content = Some(Content { pixels: pixels as *const u32, w, h, owner, events, asked: false });
+        let content =
+            Some(Content { pixels: pixels as *const u32, w, h, stride: bw, cap_h: bh, owner, events, asked: false });
         let pic = picture_memory(ow, oh);
         let win =
             Window { at, title, seq: self.seq, hidden: false, content, pic, stale: true, view: None, restore: None };
@@ -2121,10 +2291,22 @@ impl Desk {
 
     /// The area of `owner`'s window, to show what it drew; its picture is
     /// made again before the next drawing.
-    fn drawn(&mut self, owner: u64) -> Option<Rect> {
+    /// `size` not 0: the program draws at a new size now (width << 16 |
+    /// height, within its block), after its window was resized.
+    fn drawn(&mut self, owner: u64, size: u64) -> Option<Rect> {
         let screen = self.screen;
         let w = self.windows.iter_mut().flatten().find(|w| w.content.is_some_and(|c| c.owner == owner))?;
+        let old = w.area();
+        if size != 0 {
+            if let Some(c) = w.content.as_mut() {
+                c.w = ((size >> 16) as i32 & 0xFFFF).clamp(1, c.stride);
+                c.h = (size as i32 & 0xFFFF).clamp(1, c.cap_h);
+            }
+        }
         w.stale = true;
+        if size != 0 {
+            return Some(union(old, w.area()));
+        }
         Some(match screen {
             Some(sc) if sc.seq == w.seq => (0, sc.y, desk_w(), desk_h() - sc.y),
             _ => w.area(),
@@ -2164,7 +2346,7 @@ fn neo_main() -> i64 {
     // The mode is desk_w() x desk_h() at 32 bits, the whole framebuffer is mapped, and
     // the back buffer is as large.
     let screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
-    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, copied: 0 };
+    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, copied: 0 };
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
         at: (90, 100),
@@ -2297,7 +2479,20 @@ fn neo_main() -> i64 {
                                     dog.wake();
                                     add(union(dog_at(), bubble_at()));
                                 }
-                                Some(3) => {
+                                Some(LOOK_ITEM) => {
+                                    // The other look, at once, as Neo+L.
+                                    let other = LOOK.load(Ordering::Relaxed) ^ 1;
+                                    if desk.set_look(other) {
+                                        add(full_at());
+                                    }
+                                    if other == 1 {
+                                        dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL.");
+                                    } else {
+                                        dog.say("Opet Neo Srebro.", "Neo Silver again.");
+                                    }
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(4) => {
                                     // As Shut down, and then the PC starts again (step 138).
                                     dog.say("Vidimo se odmah!", "See you in a moment!");
                                     add(union(dog_at(), bubble_at()));
@@ -2351,6 +2546,20 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::LOOK => {
+                    // A new look (SETENV look ice): every window and tile
+                    // is drawn again in it, while everything keeps running.
+                    if desk.set_look(if m.a0 < LOOKS { m.a0 } else { 0 }) {
+                        add(full_at());
+                    }
+                }
+                neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'l') => {
+                    // Neo+L: the next look, at once.
+                    let other = (LOOK.load(Ordering::Relaxed) + 1) % LOOKS;
+                    if desk.set_look(other) {
+                        add(full_at());
+                    }
+                }
                 neo_rt::DESK_KEY => {
                     if let Some(r) = desk.key(m.a0 as u8) {
                         add(r);
@@ -2379,7 +2588,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::WINDOW_DRAWN => {
-                    if let Some(r) = desk.drawn(m.sender) {
+                    if let Some(r) = desk.drawn(m.sender, m.a0) {
                         add(r);
                     }
                 }

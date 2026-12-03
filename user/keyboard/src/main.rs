@@ -134,7 +134,7 @@ impl Mouse {
     }
 }
 
-neo_rt::version!("keyboard 0.3 (29.11.2026)");
+neo_rt::version!("keyboard 0.4 (2.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {
@@ -174,6 +174,9 @@ fn neo_main() -> i64 {
                 false => Some((code & 0x7F) as u16),
             };
             let Some(key) = key else { continue };
+            // The reset keys are the kernel's (they did nothing on a PS/2
+            // keyboard before 2 December 2026).
+            let _ = neo_rt::key_event(TYPING, key, code & 0x80 == 0);
             // One key can type more than one byte (č is two, an arrow three).
             // The layout is the kernel's (the Bar can switch it); tell it
             // when Alt+Shift switched it here.

@@ -42,7 +42,7 @@ Gde se pojavljuju: ispod naslova README-a (jedan red, posle lajtmotiva), na ekra
 
 ## 2. Mesingana radionica (steampunk izgled)
 
-Engleski naziv: **Brass Works**. Mesing, bakar, tamno drvo i zeleno staklo, u stilu viktorijanske radionice. Ide uz **DeLorean**, vremeplov sistema ([BACKUP.sr.md](BACKUP.sr.md)).
+Engleski naziv: **Brass Works**. Mesing, bakar, tamno drvo i zeleno staklo, u stilu viktorijanske radionice. Ide uz **Vremeplov**, program za rezervne kopije koji putuje kroz vreme ([BACKUP.sr.md](BACKUP.sr.md)).
 
 | # | Šta |
 | --- | --- |
@@ -52,7 +52,7 @@ Engleski naziv: **Brass Works**. Mesing, bakar, tamno drvo i zeleno staklo, u st
 | B4 | Pločica Merač kao manometri (pritisak procesora, kotao memorije, temperatura diska); pločica sata kao džepni sat. |
 | B5 | Neo DOS u mesingu i pergamentu sa fontom pisaće mašine; `PROMPT` dobija mali zupčanik. |
 | B6 | Efekti: oblačić pare kad se prozor zatvori, opruga kad se ekran povuče ([povlačenje ekrana kao na Amigi](AMIGA.sr.md)), sekundara koja kuca. Sve se gasi sa *Manje pokreta*. Zvuci (tiho šištanje, čegrtaljka, zvonce) su podrazumevano isključeni. |
-| B7 | DeLorean u Mesinganoj radionici je mesingani vremeplov sa brojčanicima za datum; animacija putovanja vrti brojčanike. |
+| B7 | Vremeplov u Mesinganoj radionici je mesingani vremeplov sa brojčanicima za datum; animacija putovanja vrti brojčanike. |
 | B8 | Dijana u mesinganim naočarima i prsluku (kostim u njenom kompletu slika, [MASCOT.sr.md](MASCOT.sr.md)). |
 
 Fontovi: samo slobodni (OFL), na primer serif u stilu IM Fell ili Old Standard za naslove i monospace pisaće mašine za Neo DOS (licence treba proveriti).
@@ -112,7 +112,7 @@ Engleski: **The Library**. Polica u programu **Listaj** sa katalozima otvorenih 
 
 ### 4.3 Trezor (lokalni šifrovani sef)
 
-Engleski: **Strongroom**. Folder u **Ormaru** koji je na disku šifrovan i otvara se lozinkom-frazom (ispod age ili gocryptfs, bira se u koraku); zatvara se pri spavanju, pri zaključavanju ekrana i posle zadatog vremena. DeLorean ga čuva i dalje šifrovanog. Taster *Zaključaj i zatamni* (Neo + Esc dvaput) zaključava ekran i zatvara sve Trezore odjednom.
+Engleski: **Strongroom**. Folder u **Ormaru** koji je na disku šifrovan i otvara se lozinkom-frazom (ispod age ili gocryptfs, bira se u koraku); zatvara se pri spavanju, pri zaključavanju ekrana i posle zadatog vremena. Vremeplov ga čuva i dalje šifrovanog. Taster *Zaključaj i zatamni* (Neo + Esc dvaput) zaključava ekran i zatvara sve Trezore odjednom.
 
 Inspirisano: VeraCrypt (2013, posle TrueCrypt-a, 2004), Cryptomator (2016), šifrovana slika diska na macOS-u (Mac OS X 10.3, 2003).
 
@@ -160,7 +160,7 @@ Od sada fajl teme može da nosi **skinove za sistemske programe**: prvo Gramofon
 
 | Gde | Šta |
 | --- | --- |
-| Neo DOS, `RETROGRADE` | DeLorean prođe kroz prozor unazad i na ekranu ostane red *Napred u prošlost. · Retrograde to the Future.* |
+| Neo DOS, `RETROGRADE` | Auto Vremeplova prođe kroz prozor unazad i na ekranu ostane red *Napred u prošlost. · Retrograde to the Future.* |
 | Neo DOS, `ADA` | Mala Mašina razlike okrene točkove i ispiše red o prvom programu Ade Lavlejs (1843). |
 | Neo DOS, `HACKTHEPLANET` | Prozor na sekund zatreperi crveno, pa kaže: *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* |
 | Mesingana radionica, O sistemu | Drži Shift i klikni na zupčanik: svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. |

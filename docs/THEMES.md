@@ -337,7 +337,7 @@ The same rules as for the other themes: programs work the same, accessibility se
 
 Two optional looks over the same theme file (K7), both **[lite]** and never the default; details, credits and limits in [RETROFUTURE.md](RETROFUTURE.md). Small preview: [retrofuture-looks.svg](img/retrofuture-looks.svg).
 
-- **Brass Works** (B1 to B8, steampunk): brass, copper, walnut and green glass, valve and cog gadgets, a pressure-gauge progress bar, a gear busy pointer, gauge Meter and pocket-watch Clock, a brass DeLorean, steam and spring effects. Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations (1860s on), Babbage's Difference Engine (1822).
+- **Brass Works** (B1 to B8, steampunk): brass, copper, walnut and green glass, valve and cog gadgets, a pressure-gauge progress bar, a gear busy pointer, gauge Meter and pocket-watch Clock, a brass Time Traveller, steam and spring effects. Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations (1860s on), Babbage's Difference Engine (1822).
 - **Anarcho** (X1 to X8, red and black cyberpunk): black and signal red, stencil titles, a signal-line progress bar, short glitch and scanlines (with *Reduced flashing*), zine backdrops. Inspired by: the red and black flag of anarcho-syndicalism (Spain, 1930s), punk zines (1970s on), cyberpunk (*Neuromancer*, William Gibson, 1984).
 - Both put **Pass it on**, **the Library**, **Strongroom**, **Beehive** and **Station** up front; those work in every look too.
 - **New for every theme:** a theme file may carry skins for the system programs (Gramophone first, then Clock, Calculator, Meter, Neo DOS, Cabinet's toolbar) and **one visualisation of its own** for Gramophone ([RETROFUTURE.md](RETROFUTURE.md), section 5; [LOOK-AND-KIT.md](LOOK-AND-KIT.md), K32). Since 2 December 2026 every theme has its row: the whole theme kit and a table of skins and visualisations for all themes are in [THEME-KIT.md](THEME-KIT.md) (steps 425 to 427).
@@ -367,6 +367,10 @@ The pointer is part of every theme file, so a look brings its own pointer, but s
 Accessibility settings win over any theme: if the user chose a large or inverted pointer, a theme cannot make it smaller or remove its edge.
 
 Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0, Commodore, 1985; a hardware sprite 16 pixels wide in three colours plus transparent; the name "PointerX" given in the request is to be checked), Mac OS X cursor size (Universal Access, Mac OS X 10.4, 2005) and shake to locate (OS X 10.11 El Capitan, 2015). Coding steps 370 and 371, about 2 person-months ([FEATURES.md](FEATURES.md)).
+
+## Roots look, Rasta and Reggae (added 30 November 2026)
+
+An optional look in red, gold and green stripes on vinyl black, sand and palm wood, with record-crate icons, three backdrops *Roots and vinyl*, a turntable skin for Gramophone and Dijana in sunglasses and a knitted cap. Never the default. Music from the owner's label LTDFM Music Global comes only as a separate, non-GPL **Root Sounds** pack with written permission. Full plan, easter eggs and risks: [RASTA-THEME.md](RASTA-THEME.md). Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), Jamaican sound system culture (1950s on). Coding steps 382 to 388, about 7 person-months.
 
 ## Demo and video
 

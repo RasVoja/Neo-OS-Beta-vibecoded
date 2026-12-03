@@ -376,6 +376,11 @@ static mut SORT_INDEX: [(u16, u16); SORT_LINES] = [(0, 0); SORT_LINES];
 struct Shell {
     /// Index into VOLUMES of the current volume.
     current: usize,
+    /// The last program the system stopped, for GURU AGAIN.
+    stopped: [u8; 32],
+    stopped_len: usize,
+    /// GURU OFF: a stopped program gets one line, not the Grim Reaper box.
+    reaper_quiet: bool,
 }
 
 /// A volume is there when it can be listed (DH0: needs a disk).
@@ -473,7 +478,7 @@ impl Shell {
         neo_rt::open(VOLUMES[v].1, full).ok()
     }
 
-    fn run(&self, name: &str) {
+    fn run(&mut self, name: &str) {
         let Some(f) = self.find_program(name) else {
             match did_you_mean(name) {
                 Some(c) => {
@@ -496,6 +501,12 @@ impl Shell {
             Ok(id) => match neo_rt::wait(id) {
                 Ok(STOPPED_CODE) => {
                     println!("{} was stopped by the system; Neo DOS carries on", name);
+                    let n = name.len().min(self.stopped.len());
+                    self.stopped[..n].copy_from_slice(&name.as_bytes()[..n]);
+                    self.stopped_len = n;
+                    if !self.reaper_quiet {
+                        grim_reaper(false);
+                    }
                     neo_rt::dijana_tip(neo_rt::TIP_PROGRAM_STOPPED);
                 }
                 Ok(0) => {}
@@ -1612,7 +1623,7 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 87] = [
+const COMMANDS: [&str; 88] = [
     "alias",
     "avail",
     "bench",
@@ -1640,6 +1651,7 @@ const COMMANDS: [&str; 87] = [
     "for",
     "fortune",
     "grep",
+    "guru",
     "haiku",
     "head",
     "help",
@@ -1963,16 +1975,156 @@ fn koan() {
     println!("{}", KOANS[i]);
 }
 
+/// Roots eggs (step 385, docs/RASTA-THEME.md): our own lines and folk
+/// sayings only, no lyrics. Inspired by: `fortune` (Unix, 1979), the dub
+/// echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
+const ONELOVE: &[&str] = &[
+    "      .-------.",
+    "    .'  .---.  '.",
+    "   /   / (o) \\   \\     33 1/3",
+    "   \\   \\  '  /   /",
+    "    '.  '---'  .'",
+    "      '-------'",
+    "One love. Neo is for everyone.",
+    "Jedna ljubav. Neo je za svakoga.",
+];
+const ROOTS: &[&str] = &[
+    "        \\|/ \\|/",
+    "       --(  *  )--",
+    "         \\ | /",
+    "   ~~~~~~~~|~~~~~~~~",
+    "     BOOT: | DH0:",
+    "      RAM: | RAD:",
+    "      /  / | \\  \\",
+    "A tree without roots does not stand. (folk saying)",
+    "Drvo bez korena ne stoji. (narodna)",
+];
+const DUB: &[&str] = &[
+    "Dub!",
+    "    dub ...",
+    "        dub . . .",
+    "            d u b   .   .   .",
+    "Echo on the line, as a sound system does it.",
+];
+const SKANK: &[&str] = &[
+    "  \\o/    o     \\o    o/   \\o/",
+    "   |    /|\\    |\\   /|     |",
+    "  / \\   / \\   / \\   / \\   / \\",
+    "  . chk . chk . chk . chk .   (the off-beat)",
+    "Dijana skanks on the off-beat. Dijana igra na kontra-dobu.",
+];
+const IRIE: &[&str] = &["  [ OK ]  Irie! Everything is all right.", "  [ OK ]  Irie! Sve je u redu."];
+
 fn easter_egg(lines: &[&str]) {
     for l in lines {
         println!("{}", l);
     }
 }
 
+/// A line of text built on the stack (Neo DOS has no heap).
+struct LineBuf {
+    b: [u8; 96],
+    n: usize,
+}
+
+impl core::fmt::Write for LineBuf {
+    fn write_str(&mut self, s: &str) -> core::fmt::Result {
+        for &c in s.as_bytes() {
+            if self.n < self.b.len() {
+                self.b[self.n] = c;
+                self.n += 1;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Width of the text inside the Grim Reaper box (80 columns in all).
+const REAPER_WIDTH: usize = 66;
+/// The top and bottom edges of the box.
+const REAPER_DASHES: &str = "--------------------------------------------------------------------------------";
+
+/// One line of the Grim Reaper box, cut or padded to the box.
+fn reaper_line(args: core::fmt::Arguments) {
+    let mut l = LineBuf { b: [0; 96], n: 0 };
+    let _ = core::fmt::write(&mut l, args);
+    let text = core::str::from_utf8(&l.b[..l.n.min(REAPER_WIDTH)]).unwrap_or("?");
+    println!("  | {:<w$} |", text, w = REAPER_WIDTH);
+}
+
+/// The value of `field` in the kernel's report (`field value` lines).
+fn report_field<'a>(report: &'a str, field: &str) -> &'a str {
+    report.lines().find_map(|l| l.strip_prefix(field).and_then(|v| v.strip_prefix(' '))).unwrap_or("?")
+}
+
+/// The Grim Reaper box for the last program the system stopped: what,
+/// why, where, its Guru Meditation number and what you can do. Calm: no
+/// red, no blinking, nothing to click away; the prompt comes right after.
+/// Returns false when no program was stopped. `again` is set for GURU,
+/// which shows an older report. Inspired by: Guru Meditation (AmigaOS
+/// 1.x, 1985) and the Grim Reaper crash requester (AmigaOS 4.0, 2006).
+fn grim_reaper(again: bool) -> bool {
+    let mut buf = [0u8; 512];
+    let n = match neo_rt::hardware(KEYBOARD, neo_rt::HW_LAST_STOP, &mut buf) {
+        Ok(n) => n.min(buf.len()),
+        Err(e) => {
+            println!("GURU: cannot ask the kernel ({:?})", e);
+            return true;
+        }
+    };
+    if n == 0 {
+        return false;
+    }
+    let report = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let f = |name| report_field(report, name);
+    println!("  .-- Grim Reaper {}.", &REAPER_DASHES[..REAPER_WIDTH - 14]);
+    reaper_line(format_args!("{} was stopped: {}", f("name"), f("reason")));
+    reaper_line(format_args!("at {} ({})   Guru Meditation #{}", f("at"), f("detail"), f("guru")));
+    if again {
+        reaper_line(format_args!("Programs stopped since start: {}", f("stopped")));
+    } else {
+        reaper_line(format_args!("Neo DOS and your other programs are fine."));
+    }
+    reaper_line(format_args!("Continue: just type on.  GURU AGAIN: run it again."));
+    reaper_line(format_args!("GURU: this report again.  GURU OFF: one line from now on."));
+    println!("  '{}'", &REAPER_DASHES[..REAPER_WIDTH + 2]);
+    true
+}
+
+/// GURU [AGAIN|OFF|ON]: the Grim Reaper report on the last stopped
+/// program, run it again, or keep the next ones to one line.
+fn guru(shell: &mut Shell, arg: &str) {
+    let is = |w: &str| arg.eq_ignore_ascii_case(w);
+    if arg.is_empty() {
+        if !grim_reaper(true) {
+            println!("No program has been stopped since start. Nothing to meditate on.");
+        }
+    } else if is("again") || is("restart") {
+        if shell.stopped_len == 0 {
+            println!("GURU AGAIN: no program was stopped in this Neo DOS.");
+            return;
+        }
+        let mut name = [0u8; 32];
+        let n = shell.stopped_len;
+        name[..n].copy_from_slice(&shell.stopped[..n]);
+        let name = core::str::from_utf8(&name[..n]).unwrap_or("?");
+        println!("Running {} again.", name);
+        shell.run(name);
+    } else if is("off") {
+        shell.reaper_quiet = true;
+        println!("A stopped program now gets one line. GURU shows the full report.");
+    } else if is("on") {
+        shell.reaper_quiet = false;
+        println!("A stopped program gets the Grim Reaper box again.");
+    } else {
+        println!("GURU [AGAIN | OFF | ON]");
+    }
+}
+
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 13] = [
+    const PARTS: [&str; 15] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
@@ -1981,9 +2133,11 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
         "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
+        "Restart: Shift+Alt+Alt (soft reset, the Amiga way: either Shift, both Alt keys, any order) or Ctrl+Alt+Del. Hard reset (the whole PC, devices too): left Shift + right Shift + Esc. No numeric keypad needed: the digits above the letters do the same.",
         "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files.",
         "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
     ];
@@ -2462,6 +2616,10 @@ fn set_var(arg: &str) {
         if let Some(i) = found {
             table[i].name_len = 0;
         }
+        if name.eq_ignore_ascii_case("look") {
+            neo_rt::set_look(0);
+            println!("Look: Neo Silver");
+        }
         return;
     }
     let Some(i) = found.or_else(|| table.iter().position(|v| v.name_len == 0)) else {
@@ -2472,6 +2630,21 @@ fn set_var(arg: &str) {
     table[i].name_len = name.len() as u8;
     table[i].text[..text.len()].copy_from_slice(text.as_bytes());
     table[i].text_len = text.len() as u8;
+    // The look of the desk (step 149): SETENV look ice, or silver.
+    if name.eq_ignore_ascii_case("look") {
+        let ice = ["ice", "ql", "icelook"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        let roots = ["roots", "rasta", "reggae"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        let look = if ice {
+            1
+        } else if roots {
+            2
+        } else {
+            0
+        };
+        neo_rt::set_look(look);
+        let name = ["Neo Silver", "ICE Look", "Roots"][look as usize];
+        println!("Look: {} (Neo+L switches it at once)", name);
+    }
 }
 
 /// Replaces each `$name` in `text` by its variable (nothing if unset) and
@@ -3071,6 +3244,16 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         println!("{:04}-{:02}-{:02} {:02}:{:02}:{:02} UTC", y, mo, d, h, mi, s);
     } else if is("plan9") {
         easter_egg(PLAN9);
+    } else if is("onelove") {
+        easter_egg(ONELOVE);
+    } else if is("roots") {
+        easter_egg(ROOTS);
+    } else if is("dub") {
+        easter_egg(DUB);
+    } else if is("skank") {
+        easter_egg(SKANK);
+    } else if is("irie") {
+        easter_egg(IRIE);
     } else if is("ulla") {
         easter_egg(ULLA);
     } else if is("boing") {
@@ -3092,6 +3275,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
         ver(arg);
+    } else if is("guru") || is("reaper") {
+        guru(shell, arg);
     } else if is("help") {
         help();
     } else if is("endcli") || is("exit") {
@@ -3111,7 +3296,7 @@ neo_rt::version!("neodos 0.7 (30.11.2026)");
 fn neo_main() -> i64 {
     neo_rt::keep_version!();
     println!("Neo DOS 0.7. Type HELP for the commands.");
-    let mut shell = Shell { current: 0 };
+    let mut shell = Shell { current: 0, stopped: [0; 32], stopped_len: 0, reaper_quiet: false };
     let mut line = [0u8; LINE_MAX];
     let mut hist = History { lines: [[0; LINE_MAX]; HISTORY], lens: [0; HISTORY], count: 0, next: 0 };
     let mut keys = Keyboard { buf: [0; 16], at: 0, end: 0 };

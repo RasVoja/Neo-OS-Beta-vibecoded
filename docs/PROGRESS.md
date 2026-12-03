@@ -1841,15 +1841,15 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
-28. DeLorean, help, the pointer and two languages (planned 29 November
-   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
-   the Help program grows): 361 the `.delorean` file (tar and zstd,
+28. Time Traveller (named DeLorean until 29 November 2026), help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into Time Traveller,
+   the Help program grows): 361 the `.timetrip` file (tar and zstd,
    manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
    password); 362 making a backup (only what changed, verify, USB,
-   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `TIMETRAVEL` in Neo DOS); 363
    restore with the date, a preview of the past, two confirmations, a
    return ticket, single files, settings upgraded by their `ENV:`
-   versions, the Installer question; 364 DeLorean Rescue (partition
+   versions, the Installer question; 364 Time Traveller Rescue (partition
    image and GPT, only for emergencies); 365 the drawn car, its
    animation, slogans, help, demo and video; 366 help and search for the
    whole OS; 367 the interactive first-start tutorial; 368 *If you are
@@ -1968,6 +1968,71 @@ where the boot stopped, so:
    1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
    Carl Zeiss Jena planetarium projectors (from 1923). About 3
    person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+34. The progress bar follows the theme (planned 2 December 2026), steps
+   436 and 437, no new programs: 436 the themed Neo Kit ProgressBar
+   (theme keys, a style per look, unknown time, reduced motion, screen
+   reader, your own bar in `ENV:`); 437 progress on the Bar button and
+   in Neo DOS, the *Hello* window's bar colour from the theme. Today the
+   only bar is the fixed amber one in *Hello*. Inspired by: MUI (Amiga,
+   1993), Mac OS 8 Platinum (1997), Windows NT 4.0/2000 (1996/2000),
+   Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
+   person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7.
+
+34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
+   388, optional and never the default; **reserved for the end of the
+   distro roadmap** (owner, 3 December 2026: coded last, all decisions
+   accepted, remind the owner then; the Root Sounds pack stays out of
+   the ISO): 382 Roots look (red, gold, green
+   stripes, vinyl black, sand, palm wood, record-crate icons, three
+   backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
+   Roots variant and the empty slot for DJ Nick's Running Snake; 385 Neo DOS eggs `ONELOVE`,
+   `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
+   start sound; 387 Root Sounds pack format (separate, non-GPL, outside
+   the base ISO, only with LTDFM Music Global's written permission,
+   credits in About and Sound, off switch, `LEGALIZE` egg inside the
+   pack only, as decided); 388 demo tab and video at a milestone. Inspired
+   by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound
+   system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
+   Dark* (Mac, 1989). About 7 person-months. See
+   [RASTA-THEME.md](RASTA-THEME.md).
+35. Guru Meditation and the Grim Reaper on the desk (planned 2 December
+   2026, HIGH priority, first part done in Neo DOS and the kernel),
+   steps 490 to 494, no new programs: 490 the Grim Reaper window: when a
+   program on the desk is stopped, its window turns into a calm
+   requester in the theme's colours (never red, never blinking, never
+   takes the keyboard) with the program, the reason and the Guru
+   number, and Continue, Restart, Details and Copy report; 491 Details:
+   registers and a stack trace (frame pointers, names from the ELF when
+   it has them) and *Save report* as a text file for bug reports; 492
+   services and drivers: Guardian (step 358) restarts a crashed service
+   and the Bar shows one quiet note instead of a window; 493 the kernel
+   Guru screen in the desk's font, with the Serbian line, the number
+   kept on RAD: and shown once at the next start ("Last time the
+   system stopped: Guru Meditation #8000000E..."), as the Amiga showed
+   the Guru after a reset; 494 Settings (Calm, the default; Classic, the
+   red frame for fans, off with reduced motion; Quiet, one line), help,
+   a demo page and a video at a milestone. Inspired by: Guru Meditation
+   (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+   4.0, Hyperion Entertainment, 2006). About 4 person-months. See
+   [AMIGA.md](AMIGA.md) A11.
+
+36. Neo BASIC in the Hollywood style, visual coding and mind map to
+   program (planned 30 November 2026), steps 510 to 518, modes of Neo
+   BASIC and DreamCatcher, no new programs: 510 objects with numbers or
+   names, layers that redraw themselves, transitions, buttons, double
+   buffer, SVG, video in layers; 511 events (`ON CLICK`, `EVERY`,
+   `WAIT EVENTS`); 512 tables, functions as values, modules; 513 one
+   file and many computers (`MAKE APP`, Neo BASIC Player, sandbox);
+   514 forms from a file with Neo Kit, format packs; 515 blocks and flow
+   views with live values; 516 stage view, event sheet, paths; 517
+   DreamCatcher map to program and back; 518 demo, video at the next
+   milestone and the shooter acceptance test. Inspired by: Hollywood
+   (Airsoft Softwair, Amiga, 2002), Hollywood Designer (Amiga, 2004),
+   RapaGUI, Lua (1993), AMOS and AMAL (Amiga, 1990), AmigaVision
+   (Amiga, 1990), CanDo (Amiga, 1989), Klik & Play (1994), Scratch
+   (2007), Blockly (2012), DRAKON (1986), FreeMind (2000), Statecharts
+   (1987). About 16 person-months. See [NEO-BASIC.md](NEO-BASIC.md),
+   sections 9 to 11, and [DREAMCATCHER.md](DREAMCATCHER.md).
 
 ## Reset keys and console print lock
 
@@ -2367,6 +2432,7 @@ The owner's priorities after the fifth report ("equality of the scripts").
 - `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
 - AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
 - Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.
+
 ## Step 139: resize by the edges, double click to maximize
 
 The owner asked (29 November 2026) that windows change size by their
@@ -2394,3 +2460,91 @@ edges and corners, and that a double click on the title bar maximize.
 - Finished 2 December 2026: the size counts the pointer's last place when the
   button goes up (a quick move and release can come in one report), the
   display's control port holds 256 reports so no press or release is lost.
+
+## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
+
+The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either
+Shift, both Alt keys, any order), said clearly in the docs and in the OS;
+the hard reset stays left Shift + right Shift + Esc; no tester task needs a
+numeric keypad (the owner's keyboard has none).
+
+- `fortress/src/reset.rs`: Shift + left Alt + right Alt is a soft reset,
+  completed by whichever of the three keys goes down last. The older
+  combinations (Ctrl+Alt+Del, Ctrl+Win+Esc, Ctrl+Win+Win) stay.
+- Bug fixed on the way: the reset keys did nothing on a PS/2 keyboard
+  (only USB and virtio called `reset::key`). The PS/2 keyboard service now
+  passes every key to the kernel (call 18, a2 = 2, `neo_rt::key_event`);
+  keyboard 0.4.
+- Said in the OS: the Help page ("Restart: Shift+Alt+Alt (Amiga) ·
+  Ctrl+Alt+Del"), Dijana's tip, Neo DOS `HELP` (with the note that the
+  top-row digits do what a keypad does) and a boot log line "Restart keys".
+- Boot test: Shift+Alt+Alt restarts on USB and on PS/2.
+- Docs: FEATURES 1b, UNIQUE-FEATURES 10, HELP (coming from the Amiga),
+  REAL-PC-TEST 4f/4g without the keypad and the new 4j, SR and EN.
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Ctrl+Alt+Del (IBM PC, 1981),
+  Shift+Shift+Esc hard reset (RISC OS style).
+
+## Guru Meditation and the Grim Reaper (2 December 2026)
+
+- A program the system stops gets a **Guru Meditation** number: the first half is what went wrong (the CPU exception on x86_64, the exception class on AArch64), the second the low half of the address. The kernel log says `Grim Reaper: Guru Meditation #0000000E.0000004D; the system carries on.` and keeps the last report (kernel call 28, `HW_LAST_STOP` = 5).
+- Neo DOS shows the **Grim Reaper box** after `... was stopped by the system`: the program, the reason, where, the number, and what to do. `GURU` shows it again with the count since start, `GURU AGAIN` runs the program again, `GURU OFF` and `GURU ON` switch between one line and the box. Calm on purpose: no red, no blinking, nothing to click away.
+- A kernel stop ends with a framed *Software Failure* box and a number with bit 31 set (a dead end, as on the Amiga): the CPU exception and address, or the source line for a panic in the kernel's own code; the real reason stays first and *Don't panic* last.
+- Tests: the boot tests check the number on both machines, the box, `GURU`, `GURU OFF` and `GURU AGAIN`.
+- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 35). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
+
+## Step 149 (early): the ICE Look, changed on the fly
+
+The owner asked (29 and 30 November 2026) for the ICE Look as the next
+test build, and for looks to change while working ("Facelifting on the
+fly").
+
+- The display service's colours are a small palette record now, read at
+  every drawing (`pal()`): *Neo Silver* (as before) and the *ICE Look*
+  with the QL's MODE 4 colours: black paper on the desk, white paper in
+  windows, black ink, green strip (title bars, the Bar, lit keys), red
+  border, 2 pixels wide, square windows.
+- `SETENV look ice` switches the whole desk at once, windows and
+  programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
+  back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
+  loaded at every start). **Neo+L** switches between the two at once,
+  and so does the Neo menu item *Izgled: ICE · Look* (it names the look
+  it switches to; added 3 December 2026 at the owner's wish).
+- Not yet: the look chooser at start (step 148), the QL gadgets Move,
+  Resize, Sleep and Esc, ICE 8, the Neo QL font.
+- Inspired by: QL ICE (Eidersoft, Sinclair QL, 1985), QJump Pointer
+  Environment (Sinclair QL, 1986), SuperBASIC `PAPER`, `INK`, `STRIP`,
+  `BORDER` (1984).
+- Test: a boot types `setenv look ice` and `unsetenv look`. Preview:
+  `nbpos-ice-look-preview.png` in the project files.
+
+## Steps 382 and 385 (first part): the Roots look and its eggs (2 December 2026)
+
+The owner gave the Rasta/Reggae look priority for the next test build (spec: RASTA-THEME.md, PR #126).
+
+- A third look on the same palette record as the ICE Look: sand windows, palm-wood lines, a vinyl-black to wood desk, a gold Bar; red, gold and green only as three thin stripes under each title bar and on top of the Bar, never as a flag. `SETENV look roots` (or `rasta`, `reggae`); **Win+L** goes Neo Silver → ICE → Roots → Neo Silver. Never the default.
+- Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
+- Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
+- Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
+## Agreed queue after the ICE Look (2 December 2026)
+
+The owner's order; no new features until these are done.
+
+| Order | What | Steps | State |
+| --- | --- | --- | --- |
+| 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146 (other threads) | in progress |
+| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
+| 8 | Test list joined with the task list | at ISO 146 | queued |
+| 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
+
+## Fixes from the ICE Look test (3 December 2026)
+
+The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: and RAD: work; three things about window size did not.
+
+- **The pointer shows a size arrow** (a diagonal double arrow) over a window's right or bottom edge and its corner, and while resizing.
+- **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
+- **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.

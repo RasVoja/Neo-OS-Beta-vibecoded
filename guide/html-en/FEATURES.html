@@ -122,7 +122,12 @@ console and a boot test in CI.</li>
 <li>CPU exceptions, own page tables, stack guard page, all physical
 memory managed, kernel heap, timer, preemptive scheduler.</li>
 <li>Programs in user mode, one address space each; a crash stops only
-that program.</li>
+that program, and the <strong>Grim Reaper</strong> box in Neo DOS says
+which, why and where, with its <strong>Guru Meditation</strong> number
+(<code>GURU</code>, <code>GURU AGAIN</code>, <code>GURU OFF</code>); a
+kernel stop shows a calm <em>Software Failure</em> box with the number.
+<em>Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper
+(AmigaOS 4.0, 2006).</em> See <a href="AMIGA.html">AMIGA.md</a> A11.</li>
 <li>Named message ports and capabilities; shared-memory rings for large
 messages.</li>
 <li>Rust runtime (<code>neo-rt</code>), ELF loader, programs loaded from
@@ -176,9 +181,13 @@ Amiga+M/N (Amiga, 1985); the minimize animation of Windows 95 (PC,
 </ul>
 <h2 id="1b-keyboard-shortcuts-and-reset-done">1b. Keyboard shortcuts and
 reset [done]</h2>
-<p>USB keyboards only for now (the PS/2 driver is a user program and
-does not see these keys yet). All three reset combinations work, so
-every habit does:</p>
+<p>USB and PS/2 keyboards (PS/2 since 2 December 2026). <strong>The soft
+reset to remember is Shift + Alt + Alt</strong>: hold either Shift and
+press both Alt keys (left Alt and right Alt / AltGr), in any order. It
+is the Amiga's Ctrl+Amiga+Amiga moved to keys every PC keyboard has, so
+it also works where the Win key is locked (gaming keyboards) or missing.
+The hard reset is <strong>left Shift + right Shift + Esc</strong>. The
+other habits keep working too:</p>
 <table>
 <thead>
 <tr class="header">
@@ -189,23 +198,32 @@ every habit does:</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Ctrl + Alt + Del</td>
-<td>Soft reset (primary)</td>
-<td>DOS, Windows</td>
+<td><strong>Shift + Alt + Alt</strong> (either Shift, both Alt
+keys)</td>
+<td><strong>Soft reset (primary)</strong></td>
+<td>Amiga's Ctrl+Amiga+Amiga (Amiga, 1985), on any PC keyboard</td>
 </tr>
 <tr class="even">
-<td>Ctrl + Neo + Esc (Neo = the key with the logo, Win on a PC)</td>
+<td>Ctrl + Alt + Del</td>
 <td>Soft reset</td>
-<td>Amiga's Ctrl+Amiga+Amiga (one logo key is enough)</td>
+<td>DOS, Windows</td>
 </tr>
 <tr class="odd">
-<td>Left Shift + Right Shift + Esc</td>
-<td>Hard reset: the chipset restarts the whole machine, devices
-included</td>
+<td>Ctrl + Win + Esc, Ctrl + left Win + right Win</td>
+<td>Soft reset</td>
+<td>Amiga's Ctrl+Amiga+Amiga with the logo key(s)</td>
+</tr>
+<tr class="even">
+<td><strong>Left Shift + right Shift + Esc</strong></td>
+<td><strong>Hard reset</strong>: the chipset restarts the whole machine,
+devices included</td>
 <td>RISC OS style</td>
 </tr>
 </tbody>
 </table>
+<p>No numeric keypad is needed anywhere: the digits above the letters
+type the same digits, and Del next to Home and End works for
+Ctrl+Alt+Del.</p>
 <p>Desk keys (steps 128 and 130), on every keyboard: they belong to the
 desk and never reach the window in focus.</p>
 <table>
@@ -266,9 +284,9 @@ menu, command palette, then the Neo Silver look.</li>
 <ul>
 <li>Renewal (one signed A/B update with one-click return), Chronos
 (snapshots, "back to yesterday"), Lock (per-app privacy, outgoing
-traffic log), DeLorean (backups and restore, the earlier name Keeper, <a
-href="BACKUP.html">BACKUP.md</a>), Find (one local index), Treasury
-(open-source app catalogue with reproducible builds).</li>
+traffic log), Time Traveller (backups and restore, the earlier name
+Keeper, <a href="BACKUP.html">BACKUP.md</a>), Find (one local index),
+Treasury (open-source app catalogue with reproducible builds).</li>
 <li>Linux box (applications domain) for Flatpak and POSIX programs;
 Bridge (FEX/Box64, Wine, Proton) on ARM; Android room (1.1).</li>
 <li>Native networking, audio and storage drivers for common hardware;
@@ -389,7 +407,7 @@ test build (<a href="RESIDENTS.html">RESIDENTS.md</a>).</li>
 temperature), Map, Shell, Neo BASIC, Quill, Abacus, Letter (mail),
 Browser, Album, Gramophone, Cinema, Calendar and contacts, Keyring,
 Arcade (emulators and boxes, with a Classic Mac emulator: <a
-href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>), DeLorean,
+href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>), Time Traveller,
 Readers.</li>
 <li>Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen
 and a beatmaker, tracker exchange (<a href="MUSIC.html">MUSIC.md</a>);
@@ -694,6 +712,35 @@ messages, and windows described as data.</li>
 <li>Coding steps 258 to 269, about 20 person-months. No new
 programs.</li>
 </ul>
+<p><strong>Neo BASIC in the Hollywood style, visual coding, a mind map
+becomes a program</strong> (added 30 November 2026; details and credits
+in <a href="NEO-BASIC.html">NEO-BASIC.md</a>, sections 9 to 11, and <a
+href="DREAMCATCHER.html">DREAMCATCHER.md</a>)</p>
+<ul>
+<li><strong>From Hollywood (Airsoft Softwair, Amiga, 2002; Lua VM 2006)
+[lite]:</strong> pictures, sounds, videos and buttons as objects with a
+number or a name, layers that redraw themselves, transitions in one word
+(<code>SHOW 2 WITH "crossfade"</code>), events instead of busy loops
+(<code>ON CLICK</code>, <code>EVERY 20 MS</code>,
+<code>WAIT EVENTS</code>), tables and functions as values (after Lua,
+1993), one file with all pictures inside, <code>MAKE APP</code> for
+NBPOS on x86_64 and ARM and for other systems, a Neo BASIC Player, a
+sandbox so a program never crashes the system, forms with Neo Kit
+controls (after RapaGUI), double buffer, SVG and video in layers.</li>
+<li><strong>Visual coding [lite]:</strong> the same program as text,
+blocks (after Scratch, 2007, and Blockly, 2012), a flow (after
+AmigaVision, Amiga, 1990, and DRAKON, 1986), a stage (after Hollywood
+Designer, Amiga, 2004, and CanDo, Amiga, 1989), an event sheet (after
+Klik &amp; Play, 1994) and paths (after AMAL in AMOS, Amiga, 1990), with
+live values while it runs.</li>
+<li><strong>From a DreamCatcher map to a program and back
+[lite]:</strong> nodes become procedures,
+<em>When</em>/<em>Ask</em>/<em>Show</em> nodes become events and
+commands, a workflow becomes a state machine; any program can be shown
+as a map; in the Kids' room a picture map becomes blocks.</li>
+<li>Coding steps 510 to 518, about 16 person-months. No new
+programs.</li>
+</ul>
 <p><strong>Ideas from OS-9</strong> (added 29 November 2026; details in
 <a href="ADVANCED.html">ADVANCED.md</a>)</p>
 <ul>
@@ -731,8 +778,8 @@ AmigaOS <code>SAY</code> and the <code>SPEAK:</code> handler (Commodore,
 the system is a signed read-only layer, so what is yours is documents
 and settings; every program keeps its settings in its own isolated
 <code>ENV:</code> folder, the last 10 versions are kept for one-click
-rollback, DeLorean backs up <code>ENVARC:</code> first, Syncthing can
-carry it to your other computers, and an update never touches it.
+rollback, Time Traveller backs up <code>ENVARC:</code> first, Syncthing
+can carry it to your other computers, and an update never touches it.
 <strong>First piece in the ISO (steps 134 to 136):</strong>
 <code>SETENV</code>, <code>SETENV SAVE</code>, <code>GETENV</code>,
 <code>ENV</code>, <code>ENVARC</code> in Neo DOS, <code>ENVARC:</code>
@@ -897,9 +944,9 @@ href="RETROFUTURE.html">RETROFUTURE.md</a>)</p>
 <li><strong>Brass Works [lite]:</strong> steampunk look in brass,
 copper, walnut and green glass; valve and cog gadgets, a pressure-gauge
 progress bar, gear pointer, gauge Meter, pocket-watch Clock, a brass
-DeLorean, steam and spring effects (off with <em>Reduced motion</em>).
-Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations
-(1860s), Babbage's Difference Engine (1822).</li>
+Time Traveller, steam and spring effects (off with <em>Reduced
+motion</em>). Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne
+illustrations (1860s), Babbage's Difference Engine (1822).</li>
 <li><strong>Anarcho [lite]:</strong> red and black cyberpunk look with
 stencil titles, a signal-line progress bar, short glitch and scanline
 effects (with <em>Reduced flashing</em>) and zine backdrops. Inspired
@@ -1247,17 +1294,22 @@ handlers (AmigaOS, 1985).</li>
 <li>Coding steps 333 to 344, about 58 person-months (graphics 20, Retro
 PC 4, file systems 34).</li>
 </ul>
-<p><strong>DeLorean, backup and restore</strong> (added 29 November
-2026; details in <a href="BACKUP.html">BACKUP.md</a>)</p>
+<p><strong>Time Traveller, backup and restore</strong> (added 29
+November 2026; details in <a href="BACKUP.html">BACKUP.md</a>)</p>
 <ul>
-<li><strong>DeLorean [lite]</strong> is the backup program (the earlier
-name Keeper), drawn as a time-travelling car that drives forward while
-it backs up and back while it restores. It saves only what is yours:
+<li><strong>Time Traveller [lite]</strong> is the backup program (the
+earlier name Keeper), drawn as our own retro-futuristic car that drives
+forward while it backs up and turns into a Victorian time machine (after
+H. G. Wells, <em>The Time Machine</em>, 1895) that travels back while it
+restores. Named DeLorean in the plan until 29 November 2026; that name
+is not used (protected mark), and <em>Time Machine</em> is Apple's
+(2007), so it is only credited as an inspiration. Both new names are to
+be checked before 1.0. It saves only what is yours:
 <code>ENV:</code>/<code>ENVARC:</code> settings, <code>DOCS:</code>, the
 documents and layout of the Desk, <code>TEMP:</code> if you tick it, and
 the list of installed programs; never the system, which is a signed
 read-only layer.</li>
-<li><strong>One file</strong> (<code>.delorean</code>, tar and zstd)
+<li><strong>One file</strong> (<code>.timetrip</code>, tar and zstd)
 that any system can open, with a manifest, the date, a small picture of
 the Desk, checksums and optional PAR2 and password; split under 4 GB for
 FAT32 sticks; to USB, CD/DVD/Blu-ray,
@@ -1269,19 +1321,20 @@ and a <strong>preview</strong> of how things should look (the Desk
 picture from the backup beside today's, and a list of what changes),
 confirm <strong>twice</strong> (the second names the date), and a
 <strong>return ticket</strong> undoes it in one click. Single files and
-one program's settings too; the Installer offers a DeLorean file after a
-fresh install, and old settings are converted by their <code>ENV:</code>
-versions on upgrade.</li>
-<li><strong>DeLorean Rescue</strong>, apart and only for emergencies: a
-partition image and GPT backup from the boot menu or the USB stick when
-the system cannot start, in a red frame with a double confirmation.</li>
+one program's settings too; the Installer offers a Time Traveller file
+after a fresh install, and old settings are converted by their
+<code>ENV:</code> versions on upgrade.</li>
+<li><strong>Time Traveller Rescue</strong>, apart and only for
+emergencies: a partition image and GPT backup from the boot menu or the
+USB stick when the system cannot start, in a red frame with a double
+confirmation.</li>
 <li>Inspired by: Amiga Backup Version 3 (AmigaOS 3.2, 2020s), BackUp by
 Onyxsoft (AmigaOS 2.04, 1990s), AMI-Back and Diavolo Backup (Amiga,
 1990s), DiskPart and Amiga Guardian (Amiga, 2020s), Video Backup System
 (Amiga, 1990s), Time Machine (macOS 10.5, 2007); exact years to be
 checked (<a href="BACKUP.html">BACKUP.md</a>).</li>
 <li>Coding steps 361 to 365, about 10 person-months. No new programs:
-Keeper grows into DeLorean.</li>
+Keeper grows into Time Traveller.</li>
 </ul>
 <p><strong>Help, tutorial and "If you are coming from…"</strong> (added
 29 November 2026; details in <a href="HELP.html">HELP.md</a>)</p>
@@ -1359,8 +1412,8 @@ browser (pairing code, home network first, never a company cloud);
 by: Friend OS (Friend Software Labs, 2014/2017), FlowOS (web desktop,
 2020s), noVNC (2010).</li>
 <li><strong>Home Server [lite]:</strong> a mode of Settings and Cabinet:
-mirrored disks, <code>NAS:</code> shares, Jellyfin, house backups
-(DeLorean), <strong>Buddy Backup</strong> to a friend's NBPOS, no online
+mirrored disks, <code>NAS:</code> shares, Jellyfin, house backups (Time
+Traveller), <strong>Buddy Backup</strong> to a friend's NBPOS, no online
 account ever. Inspired by: HexOS (Eshtek, 2024), TrueNAS SCALE (2022),
 CrashPlan (Code42, 2007).</li>
 <li><strong>Guests [lite]:</strong> free systems (Haiku, AROS, FreeDOS,
@@ -1384,11 +1437,49 @@ Gameface (Google, 2023).</li>
 <li>Coding steps 355 to 360, about 11.5 person-months. New modes, no new
 programs.</li>
 </ul>
+<p><strong>The progress bar follows the theme</strong> (added 2 December
+2026; details and credits in <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, PB1 to PB7)</p>
+<ul>
+<li><strong>Themed progress bar [lite]:</strong> the Neo Kit ProgressBar
+takes track, fill, border, shape and style from the theme file, with a
+style for every look (segmented blocks in Grey Office, a moving shine in
+Glass, loading stripes in Spectrum...). Today only the <em>Hello</em>
+window has a bar, a fixed amber one. Inspired by: MUI preferences
+(Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000
+(Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).</li>
+<li><strong>Your own bar [lite]:</strong> "as the theme" or any style,
+colour, thickness and text, kept in <code>ENV:</code>; a still bar with
+words under <em>Reduced motion</em>; progress on the program's Bar
+button and in Neo DOS; the resident (Dijana, the Snake) adds its own
+touch to the bar. Inspired by: Windows 7 taskbar progress (Microsoft,
+2009), Unity launcher (Canonical, 2010).</li>
+<li>Coding steps 436 and 437, about 1 person-month.</li>
+</ul>
 <p><strong>Inspiration lists</strong></p>
 <ul>
 <li>AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC
 OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix
 habits: see the plan pages below.</li>
+</ul>
+<h3 id="roots-look-and-root-sounds-added-30-november-2026">Roots look
+and Root Sounds (added 30 November 2026)</h3>
+<ul>
+<li><strong>Roots look</strong> (optional, never the default): red, gold
+and green stripes on vinyl black, sand and palm wood; record-crate
+icons; three backdrops <em>Roots and vinyl</em>; a turntable skin for
+Gramophone; Dijana in sunglasses and a knitted cap; Neo DOS eggs
+<code>ONELOVE</code>, <code>ROOTS</code>, <code>DUB</code>,
+<code>SKANK</code>, <code>IRIE</code>; <em>Dub waves</em> screen saver.
+Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s),
+sound system culture (Jamaica, 1950s on), <code>fortune</code> (Unix,
+1979).</li>
+<li><strong>Root Sounds</strong> pack: songs and credits from Root Label
+/ LTDFM Music Global, a separate non-GPL package outside the base ISO,
+only with the label's written permission; can be switched off or
+removed.</li>
+<li>Coding steps 382 to 388, about 7 person-months (<a
+href="RASTA-THEME.html">RASTA-THEME.md</a>).</li>
 </ul>
 <h2 id="3b-moved-from-pro-to-lite-27-november-2026">3b. Moved from Pro
 to Lite (27 November 2026)</h2>
@@ -1460,7 +1551,7 @@ Press Desk, Lilac Pad, Turbo Black, Night Cat, Brass Works, Anarcho</td>
 <td>Lite, one theme file each (<a href="THEMES.html">THEMES.md</a>)</td>
 </tr>
 <tr class="even">
-<td>Pro tools: Chronos, Renewal, Lock, DeLorean (Keeper), Find,
+<td>Pro tools: Chronos, Renewal, Lock, Time Traveller (Keeper), Find,
 Treasury</td>
 <td>Lite (section 3 above)</td>
 </tr>
@@ -1645,9 +1736,9 @@ and the Startup Editor with the cost of every line</li>
 update</li>
 <li>One video, three jobs: lossless master, proxies and AV1 delivery in
 FilmCraft, <em>Convert to…</em> by right-click on any video</li>
-<li>DeLorean: a restore that shows the past before you go there (the
-Desk then and now, a list of changes), two confirmations and a return
-ticket, in a file any system can open</li>
+<li>Time Traveller: a restore that shows the past before you go there
+(the Desk then and now, a list of changes), two confirmations and a
+return ticket, in a file any system can open</li>
 <li>Help that knows where you came from: one search for help, menus,
 Settings and files, and <em>If you are coming from…</em> pages for
 Windows, Mac, Linux, Amiga and the 8-bit classics</li>
@@ -1671,8 +1762,8 @@ fun:</strong> games, retro, Hidden Treasure.</li>
 <li>Slogans that go with it: <em>Just open the toolbox and work.</em> ·
 <em>The best files are yours to view, use and make.</em> · <em>Jack of
 all trades.</em> · <em>Easy keeping of your data.</em> · <em>A trip
-through time: back to the past, easy; back to the future.</em>
-(DeLorean, <a href="BACKUP.html">BACKUP.md</a>)</li>
+through time: back to the past, easy; back to the future.</em> (Time
+Traveller, <a href="BACKUP.html">BACKUP.md</a>)</li>
 <li><strong>The Retrofuture sub-line</strong> (30 November 2026): main
 slogan <em>Retrograde to the Future.</em>, for promotional material
 <em>Upgraded Nostalgia.</em>, together with the leitmotiv <em>Zen of the
@@ -1686,6 +1777,9 @@ Platinum OS</em> (small type, planned with the platinum piece, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
 in About and at the end of the videos. The motto <em>Every idea has its
 place</em> stays with DreamCatcher.</li>
+<li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
+(Unless you catch a Grim Reaper, and even then only that one program
+goes.)</em></li>
 <li><strong>Neo Zen</strong> (added 30 November 2026): ten lines on how
 we build it, slogan <em>Neo Zen: less waiting, more making</em>, moniker
 <em>the calm OS</em>; how NBPOS stands against Windows 11 and Linux
@@ -1693,9 +1787,19 @@ today, honestly: <a href="NEO-ZEN.html">NEO-ZEN.md</a>, <a
 href="COMPARISON.html">COMPARISON.md</a>. Inspired by: Zen of Amiga (Amiga
 users), Amiga User Interface Style Guide (Commodore, 1991), The Zen of
 Python (2004).</li>
+<li><strong>Eye candy by GPU class</strong> (added 2 December 2026,
+MID): profiles Off, Calm (default) and Full plus Custom, GPU classes 0
+to 3 (no driver, integrated, older dedicated, modern dedicated), 36
+effects each with cost and credit, an effect budget bar, a watchdog that
+steps down and says so, Win+Shift+F12 to switch all off; <em>quality is
+free, motion is chosen</em>: <a href="EYE-CANDY.html">EYE-CANDY.md</a>.
+Inspired by: KDE Plasma KWin effects (KDE 4.0, 2008 onward), MUI (Stefan
+Stuntz, Amiga, 1993), Compiz (Linux, 2006), Exposé (Mac OS X 10.3,
+2003), Aero (Windows Vista, 2007), Galaksija (Yugoslavia, 1983).</li>
 </ul>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NEO-ZEN.html">NEO-ZEN.md</a> · <a
+href="EYE-CANDY.html">EYE-CANDY.md</a> · <a
 href="COMPARISON.html">COMPARISON.md</a> · <a
 href="NETWORK-DATA.html">NETWORK-DATA.md</a> · <a
 href="AMIGA.html">AMIGA.md</a> · <a

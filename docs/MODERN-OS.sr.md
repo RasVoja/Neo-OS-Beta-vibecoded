@@ -50,7 +50,7 @@ Sve što odavde uzimamo je **[lite]**: samo softver, na običnim x86_64 i ARM ra
 
 **Šta je dobro:** NAS za ljude koji nisu NAS ljudi. Kažeš *šta* hoćeš (fotografije na sigurnom, filmovi na televizoru), ne *kako* (RAID nivoi, skupovi podataka, ACL).
 
-**Šta NBPOS uzima:** **Kućni server** (EN *Home Server*), režim Podešavanja i Ormara, ne nov program (pravilo „rasti program”). Izaberi diskove, izaberi „čuvaj dve kopije” ili „neka bude brzo”, štikliraj *Fotografije*, *Filmovi*, *Rezervne kopije za ovu kuću*; NBPOS pravi preslikani skup (btrfs RAID1 ili ZFS ogledalo gde licenca i kernel dozvoljavaju), deljene foldere (`NAS:` na svakom drugom Neo-u u kući, preko `p9fs`-a, i SMB za Windows i Mac), Jellyfin za televizor i DeLorean rezervne kopije ostalih PC-jeva. **Kopija kod druga** (Buddy Backup) je novi cilj za DeLorean (ranije Čuvar): šifrovana kopija (u stilu restic-a, ključ nikad ne napušta tebe) na NBPOS prijatelja preko Syncthing-a ili veze Prozora, a obe strane biraju koliko prostora pozajmljuju.
+**Šta NBPOS uzima:** **Kućni server** (EN *Home Server*), režim Podešavanja i Ormara, ne nov program (pravilo „rasti program”). Izaberi diskove, izaberi „čuvaj dve kopije” ili „neka bude brzo”, štikliraj *Fotografije*, *Filmovi*, *Rezervne kopije za ovu kuću*; NBPOS pravi preslikani skup (btrfs RAID1 ili ZFS ogledalo gde licenca i kernel dozvoljavaju), deljene foldere (`NAS:` na svakom drugom Neo-u u kući, preko `p9fs`-a, i SMB za Windows i Mac), Jellyfin za televizor i Vremeplov rezervne kopije ostalih PC-jeva. **Kopija kod druga** (Buddy Backup) je novi cilj za Vremeplov (ranije Čuvar): šifrovana kopija (u stilu restic-a, ključ nikad ne napušta tebe) na NBPOS prijatelja preko Syncthing-a ili veze Prozora, a obe strane biraju koliko prostora pozajmljuju.
 
 **Šta ne uzimamo:** onlajn nalog da bi kod kuće došao do svojih fajlova. HexOS-ov lokalni pristup je 2026. i dalje išao kroz njegov onlajn identitet; u NBPOS-u kućni server radi sa isključenim internetom, zauvek, i besplatan je.
 
@@ -74,7 +74,7 @@ Sve što odavde uzimamo je **[lite]**: samo softver, na običnim x86_64 i ARM ra
 
 **Šta NBPOS uzima:** Tvrđava već drži drajvere van kernela (Rust servisi na seL4, kasnije Genode). Korak 358 dodaje **Čuvara sistema** (EN *Guardian*): prati svaki drajver i servis, pokrene palog za manje od sekunde, ponovi otvorene zahteve koje može i kaže to običnim rečima u Traci („Drajver za zvuk se spotakao i vratio se”). Tri pada u minuti i staje, zadrži staru verziju i ponudi da pošalje izveštaj. Redox-ove šeme potvrđuju Neo DOS imena uređaja koja već imamo (`NET:`, `ENV:`, `CD0:`); promena nije potrebna, samo kredit.
 
-Napomena o imenu: program za rezervne kopije se sada zove DeLorean (ranije Čuvar), pa ime *Čuvar sistema* ne zbunjuje; u meniju piše samo „Sistem se oporavio”.
+Napomena o imenu: program za rezervne kopije se sada zove Vremeplov (ranije Čuvar), pa ime *Čuvar sistema* ne zbunjuje; u meniju piše samo „Sistem se oporavio”.
 
 *Inspirisano: MINIX 3 server reinkarnacije (Vrije Universiteit Amsterdam, 2005), Redox OS (2015), Erlang/OTP nadzornici (Ericsson, 1998).*
 
@@ -88,7 +88,7 @@ Napomena o imenu: program za rezervne kopije se sada zove DeLorean (ranije Čuva
 ### NixOS (Elko Dolstra, Nix 2003, NixOS 2006)
 **Šta je:** ceo sistem, paketi i podešavanja, zapisan u jednom fajlu; izgradi ga ponovo bilo gde i dobiješ isti sistem. Svaka promena je nova *generacija* u koju možeš da se vratiš pri pokretanju (to već navodimo kao uzor za verzije `ENV:`-a).
 
-**Šta NBPOS uzima:** **Neo recept** (EN *Neo Recipe*), bez programskog jezika. Podešavanja › *Ponesi svoj Neo* zapiše jedan čitljiv tekstualni fajl: programi instalirani iz Riznice, tema, Traka, podešavanja iz `ENVARC:`-a, deljenja Kućnog servera, Gosti. Na novom PC-ju instaler (ili `RECIPE APPLY` u Neo DOS-u) ga pročita, pokaže plan rečenicama kao što instaler već radi i napravi isti Neo. Dokumenti putuju sa DeLorean-om, ne u receptu.
+**Šta NBPOS uzima:** **Neo recept** (EN *Neo Recipe*), bez programskog jezika. Podešavanja › *Ponesi svoj Neo* zapiše jedan čitljiv tekstualni fajl: programi instalirani iz Riznice, tema, Traka, podešavanja iz `ENVARC:`-a, deljenja Kućnog servera, Gosti. Na novom PC-ju instaler (ili `RECIPE APPLY` u Neo DOS-u) ga pročita, pokaže plan rečenicama kao što instaler već radi i napravi isti Neo. Dokumenti putuju sa Vremeplovom, ne u receptu.
 
 *Inspirisano: NixOS (Elko Dolstra, 2003/2006), Fedora Kickstart (Red Hat, 1999), Apple Migration Assistant (2003).*
 
@@ -126,7 +126,7 @@ Pristupačnost je već čvrsto obećanje (koraci 150 do 159: visok kontrast, sam
 | Korak | Šta | Gradi na | Procena |
 | --- | --- | --- | --- |
 | 355 | **Prozor u moj Neo**: sto poslat pregledaču (WebSocket + TLS, kod za uparivanje, prvo kućna mreža, spisak u Bravi, traka „gleda se sa”); **Neo u kartici**, živi demo sto (WebAssembly) u README-u | Neo Kit crtanje, Brava, uparivanje iz Razgovora | 2 čovek-meseca |
-| 356 | **Kućni server** u Podešavanjima i Ormaru: preslikani skup, deljenja kao `NAS:`, Jellyfin, kopije kuće; **Kopija kod druga** kao cilj DeLorean-a | DeLorean, `p9fs`, SMB, Syncthing | 2 čovek-meseca |
+| 356 | **Kućni server** u Podešavanjima i Ormaru: preslikani skup, deljenja kao `NAS:`, Jellyfin, kopije kuće; **Kopija kod druga** kao cilj Vremeplova | Vremeplov, `p9fs`, SMB, Syncthing | 2 čovek-meseca |
 | 357 | **Gosti** u Linux kutiji: potpisana polica slika, KVM prozor, `GOST:` preko 9P-a, `GUEST` u Neo DOS-u, link sa strane Klasici i iz dečjeg muzeja | Linux kutija, `p9fs`, Riznica | 1,5 čovek-mesec |
 | 358 | **Čuvar sistema** (ponovo pokreće pale drajvere i servise, obične reči u Traci), **zamena bez restarta** za Neo servise u Obnovi, **Neo recept** (`RECIPE SAVE`/`RECIPE APPLY`) | Servisi Tvrđave, Obnova, plan instalera | 2,5 čovek-meseca |
 | 359 | **Boje poverenja** u svakoj naslovnoj liniji i temi, dijalozi lozinke i Brave koje crta samo sistem, **kartica dozvola** pre prvog pokretanja | Brava, sposobnosti Tvrđave, teme | 1,5 čovek-mesec |

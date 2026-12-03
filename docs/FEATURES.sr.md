@@ -32,7 +32,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 
 - Jezgro Fortress se podiže na x86_64 i AArch64 (QEMU), sa serijskom konzolom i probom paljenja u CI-ju.
 - Izuzeci procesora, sopstvene tabele stranica, zaštitna stranica steka, upravljanje celom fizičkom memorijom, hip jezgra, tajmer, raspoređivač sa prekidanjem.
-- Programi u korisničkom režimu, svaki u svom adresnom prostoru; pad zaustavlja samo taj program.
+- Programi u korisničkom režimu, svaki u svom adresnom prostoru; pad zaustavlja samo taj program, a okvir **Grim Reaper** u Neo DOS-u kaže koji, zašto i gde, sa njegovim **Guru Meditation** brojem (`GURU`, `GURU AGAIN`, `GURU OFF`); kad jezgro mora da stane, pokazuje miran okvir *Software Failure* sa brojem. *Inspirisano: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).* Vidi [AMIGA.sr.md](AMIGA.sr.md) A11.
 - Imenovani portovi za poruke i sposobnosti (capabilities); prstenovi u deljenoj memoriji za velike poruke.
 - Rust biblioteka za programe (`neo-rt`), ELF učitavač, programi se učitavaju sa slike diska.
 - Servisi u korisničkom režimu: konzola, tastatura (PS/2, virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom u koji se može pisati.
@@ -51,13 +51,16 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 
 ## 1b. Tastaturne prečice i reset [gotovo]
 
-Za sada samo USB tastature (PS/2 drajver je korisnički program i još ne vidi ove tastere). Rade sve tri kombinacije za reset, da svaka navika prođe:
+USB i PS/2 tastature (PS/2 od 2. decembra 2026). **Meki reset koji treba zapamtiti je Shift + Alt + Alt**: drži bilo koji Shift i pritisni oba Alt tastera (levi Alt i desni Alt / AltGr), bilo kojim redom. To je Amigin Ctrl+Amiga+Amiga prebačen na tastere koje ima svaka PC tastatura, pa radi i kad je Win taster zaključan (gaming tastature) ili ga nema. Tvrdi reset je **levi Shift + desni Shift + Esc**. I ostale navike i dalje rade:
 
 | Tasteri | Šta se desi | Poreklo |
 | --- | --- | --- |
-| Ctrl + Alt + Del | Meki reset (glavni) | DOS, Windows |
-| Ctrl + Neo + Esc (Neo = taster sa logom, Win na PC-ju) | Meki reset | Amigin Ctrl+Amiga+Amiga (dovoljan je jedan taster sa logom) |
-| Levi Shift + desni Shift + Esc | Tvrdi reset: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+| **Shift + Alt + Alt** (bilo koji Shift, oba Alt tastera) | **Meki reset (glavni)** | Amigin Ctrl+Amiga+Amiga (Amiga, 1985), na svakoj PC tastaturi |
+| Ctrl + Alt + Del | Meki reset | DOS, Windows |
+| Ctrl + Win + Esc, Ctrl + levi Win + desni Win | Meki reset | Amigin Ctrl+Amiga+Amiga sa Win tasterom |
+| **Levi Shift + desni Shift + Esc** | **Tvrdi reset**: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+
+Numerička tastatura nigde nije potrebna: cifre iznad slova kucaju iste cifre, a Del pored Home i End radi za Ctrl+Alt+Del.
 
 Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad ne stižu prozoru u fokusu.
 
@@ -81,7 +84,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 ## 3. Planirano za Lite [lite]
 
 **Sistem**
-- Obnova (jedno potpisano A/B ažuriranje sa povratkom jednim klikom), Hronos (snimci, „vrati na juče”), Brava (privatnost po programu, dnevnik odlaznog saobraćaja), DeLorean (rezervne kopije i vraćanje, ranije ime Čuvar, [BACKUP.sr.md](BACKUP.sr.md)), Traži (jedan lokalni indeks), Riznica (katalog programa otvorenog koda sa ponovljivom izgradnjom).
+- Obnova (jedno potpisano A/B ažuriranje sa povratkom jednim klikom), Hronos (snimci, „vrati na juče”), Brava (privatnost po programu, dnevnik odlaznog saobraćaja), Vremeplov (rezervne kopije i vraćanje, ranije ime Čuvar, [BACKUP.sr.md](BACKUP.sr.md)), Traži (jedan lokalni indeks), Riznica (katalog programa otvorenog koda sa ponovljivom izgradnjom).
 - Linux box (domen Aplikacije) za Flatpak i POSIX programe; Most (FEX/Box64, Wine, Proton) na ARM-u; Android soba (1.1).
 - Nativni mrežni, zvučni i drajveri za skladište za uobičajen hardver; Linux kod drajvera samo u izolovanim komponentama.
 - Neo Oživi: sistem sa USB ključa na starim 64-bitnim UEFI računarima i pločama klase Raspberry Pi 4/5, uz spisak proverenih računara.
@@ -107,7 +110,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - Dijana kao stanar i vodič koji ne smeta ([MASCOT.sr.md](MASCOT.sr.md)); Zmija kao drugi stanar za test build ([RESIDENTS.sr.md](RESIDENTS.sr.md)).
 
 **Aplikacije (prvo P0)**
-- Ormar (fajlovi, dva panela), Domar (zadaci i temperatura), Mapa, Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Vidik (veb), Album, Gramofon, Bioskop, Rokovnik, Ključar, Arkada (emulatori i boxovi, sa emulatorom Classic Mac-a: [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md)), DeLorean, Listaj.
+- Ormar (fajlovi, dva panela), Domar (zadaci i temperatura), Mapa, Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Vidik (veb), Album, Gramofon, Bioskop, Rokovnik, Ključar, Arkada (emulatori i boxovi, sa emulatorom Classic Mac-a: [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md)), Vremeplov, Listaj.
 - Dodato u novembru 2026: HippoPlayer kao audio engine, qBittorrent, Hydrogen i beatmaker, razmena sa trekerom ([MUSIC.sr.md](MUSIC.sr.md)); FilmCraft (video editor, zasnovan na Kdenlive-u), PhotoCraft (editor slika, zasnovan na GIMP-u i Inkscape-u) i Album (pregledač slika, zasnovan na gThumb-u) ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)).
 - Gotove slobodne igre preko Flatpaka u Linux boxu: SuperTuxKart, 0 A.D., Luanti (Minetest), Frozen Bubble, Battle for Wesnoth; Arkada sa MAME-om, DOSBox-om, ScummVM-om, RetroArch-om i Spectrum kutijom (Fuse); **Školsko zvono**, Neo školska avantura i omaž Spectrum igri *Skool Daze*, sa pitanjima iz Neo Škole ([GAMES.sr.md](GAMES.sr.md)).
 - Svaki program pokazuje jednostavno ime i kaže na čemu je zasnovan, na splash ekranu, u „O programu”, u pomoći i u dokumentaciji ([APP-NAMES.sr.md](APP-NAMES.sr.md)).
@@ -182,6 +185,12 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **ICE Look [lite]:** izborna tema po QL ICE-u (Eidersoft, 1985) i QJump Pointer Environment-u: boje papira, mastila, trake i okvira, palete ICE 4 i ICE 8, četvrtasti prozori sa gedžetima Pomeri, Veličina, Uspavaj i Esc, font Neo QL. **SymbOS Look [lite]:** sivi ispupčeni prozori, dugme Start i traka zadataka, kompaktne ikone, po SymbOS-u (Prodatron, Amstrad CPC, 2006). Iz SymbOS-a i: **pločice kao zasebni zadaci** koji sa stolom razgovaraju porukama, i prozori opisani kao podaci.
 - Koraci kodiranja 258 do 269, oko 20 čovek-meseci. Bez novih programa.
 
+**Neo BASIC u Hollywood stilu, vizuelno kodiranje, mapa uma postaje program** (dodato 30. novembra 2026; detalji i zasluge u [NEO-BASIC.sr.md](NEO-BASIC.sr.md), odeljci 9 do 11, i [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md))
+- **Iz Hollywooda (Airsoft Softwair, Amiga, 2002; Lua VM 2006) [lite]:** slike, zvuci, video i dugmad kao objekti sa brojem ili imenom, slojevi koji se sami iscrtavaju, prelazi jednom reči (`SHOW 2 WITH "crossfade"`), događaji umesto vrtenja u petlji (`ON CLICK`, `EVERY 20 MS`, `WAIT EVENTS`), tabele i funkcije kao vrednosti (po Lui, 1993), jedan fajl sa svim slikama unutra, `MAKE APP` za NBPOS na x86_64 i ARM-u i za druge sisteme, Neo BASIC Player, sandboks pa program nikad ne ruši sistem, formulari sa Neo Kit kontrolama (po RapaGUI-ju), dvostruki bafer, SVG i video u slojevima.
+- **Vizuelno kodiranje [lite]:** isti program kao tekst, blokovi (po Scratchu, 2007, i Blocklyju, 2012), tok (po AmigaVisionu, Amiga, 1990, i DRAKON-u, 1986), pozornica (po Hollywood Designeru, Amiga, 2004, i CanDo-u, Amiga, 1989), list događaja (po Klik & Play-u, 1994) i putanje (po AMAL-u u AMOS-u, Amiga, 1990), sa živim vrednostima dok radi.
+- **Od DreamCatcher mape do programa i nazad [lite]:** čvorovi postaju procedure, čvorovi *Kad*/*Pitaj*/*Prikaži* postaju događaji i komande, tok rada postaje mašina stanja; svaki program može da se prikaže kao mapa; u Dečjoj sobi mapa od slika postaje blokovi.
+- Koraci kodiranja 510 do 518, oko 16 čovek-meseci. Bez novih programa.
+
 **Ideje iz OS-9** (dodato 29. novembra 2026; detalji u [ADVANCED.sr.md](ADVANCED.sr.md))
 - **[lite]:** svaki drajver i biblioteka je modul koji se proverava po zaglavlju, kontrolnom zbiru i potpisu pre učitavanja (po CRC-u modula u OS-9, Microware, 1979), što čita i provera drajvera u Instaleru; jedna deljena kopija sa brojačem veza u kartici *Moduli* u Domaru i Neo DOS `MDIR`; imenovani deljeni podaci između pločica (po modulima podataka u OS-9); zadaci u grupama Sistem, Tvoji i U pozadini, `PROCS`; starenje prioriteta da posao u pozadini nikad ne gladuje.
 - Koraci kodiranja 270 do 273, oko 6 čovek-meseci.
@@ -189,7 +198,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 **Handleri, podešavanja, ažuriranja, brzina i zabava** (dodato 29. novembra 2026; detalji i zasluge u [NEO-DOS.sr.md](NEO-DOS.sr.md), [ADVANCED.sr.md](ADVANCED.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md), [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), [GAMES.sr.md](GAMES.sr.md))
 - **Imenovani U/I handleri u Neo DOS-u [lite]:** `>NIL:` baca izlaz, `PIPE:` spaja dva zadatka, `TCP:host:port` i `UDP:host:port` pretvaraju mrežnu vezu u fajl, uz Bravu koja prvo pita. Inspirisano: AmigaDOS `NIL:` (1985) i `PIPE:` (AmigaOS 1.3, 1988), handler `TCP:` iz AmiTCP-a (Amiga, 1990-e), Plan 9 `/net` (Bell Labs, 1992).
 - **SPEAK i Pročitaj naglas [lite]:** `SPEAK "tekst"` i `>SPEAK:` u Neo DOS-u, *Pročitaj naglas* na desni klik na bilo koji tekst u Peru, Pismu, Listaj i Pregledaču; samo lokalni glasovi (Piper, espeak-ng). Inspirisano: AmigaOS `SAY` i handler `SPEAK:` (Commodore, 1985).
-- **Tvoja podešavanja su ENV:, čuvana i vraćana [lite]:** sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su dokumenti i podešavanja; svaki program čuva podešavanja u svom izolovanom `ENV:` folderu, čuva se poslednjih 10 verzija za vraćanje jednim klikom, DeLorean prvo bekapuje `ENVARC:`, Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga nikad ne dira. **Prvi deo u ISO-u (koraci 134 do 136):** `SETENV`, `SETENV SAVE`, `GETENV`, `ENV`, `ENVARC` u Neo DOS-u, `ENVARC:` se učitava pri pokretanju i zaštićen je od brisanja. Inspirisano: AmigaOS `ENV:` i `ENVARC:` (AmigaOS 2.0, 1990), NixOS generacije (2006).
+- **Tvoja podešavanja su ENV:, čuvana i vraćana [lite]:** sistem je potpisan sloj samo za čitanje, pa je tvoje ono što su dokumenti i podešavanja; svaki program čuva podešavanja u svom izolovanom `ENV:` folderu, čuva se poslednjih 10 verzija za vraćanje jednim klikom, Vremeplov prvo bekapuje `ENVARC:`, Syncthing može da ga nosi na tvoje ostale računare, a ažuriranje ga nikad ne dira. **Prvi deo u ISO-u (koraci 134 do 136):** `SETENV`, `SETENV SAVE`, `GETENV`, `ENV`, `ENVARC` u Neo DOS-u, `ENVARC:` se učitava pri pokretanju i zaštićen je od brisanja. Inspirisano: AmigaOS `ENV:` i `ENVARC:` (AmigaOS 2.0, 1990), NixOS generacije (2006).
 - **Obnova na Grunch način [lite]:** *Šta je novo* jednostavnim rečima i jedno dugme *Ažuriraj*; izdanja izvornih projekata i Neo zakrpe građeni i potpisani zajedno; diferencijalno preuzimanje samo promenjenih blokova. Inspirisano: Grunch (MorphOS, oko 2012), OSTree statičke delte (2012).
 - **AutoTune [lite]:** prava verzija za ovaj procesor pri instalaciji (x86-64-v2/v3/v4, ARMv8.2), prepoznavanje mogućnosti procesora u radu (AVX2, AVX-512), izborna PGO ponovna gradnja posle oko 24 sata upotrebe, čuvana pored originala, i GPU računanje za sličice i medije. Inspirisano: Apple Rosetta 2, prevod unapred (2020), Android ART, prevođenje po profilu (2016).
 - **Čuvari ekrana iz Skrivene škrinje [lite]:** Boing, leteći tanjiri iz Plana 9, Vitez, tronožac Ulla i Pesnik haikua kao čuvari ekrana i slike u mirovanju; desni klik na sto › *Čuvar ekrana*, ili `BLANKER BOING` u Neo DOS-u. Inspirisano: Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark (Berkeley Systems, 1989).
@@ -229,7 +238,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Poštovanje konzolnih brendova:** samo paleta, raspored i osećaj; Neo imena; bez logotipa, fontova, zvukova i zaštićenih imena; bez PlayStation izgleda. Koraci kodiranja 376 do 381, oko 6 čovek-meseci. Bez novih programa.
 
 **Retrofutura: Mesingana radionica i Anarho, deljenje i Biblioteka** (dodato 30. novembra 2026; detalji i zasluge u [RETROFUTURE.sr.md](RETROFUTURE.sr.md))
-- **Mesingana radionica [lite]:** steampunk izgled u mesingu, bakru, orahu i zelenom staklu; dugmad-ventili i zupčanici, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima, Sat kao džepni sat, mesingani DeLorean, efekti pare i opruge (gase se sa *Manje pokreta*). Inspirisano: steampunk (K. W. Jeter, 1987), ilustracije Žila Verna (1860-e), Bebidževa Mašina razlike (1822).
+- **Mesingana radionica [lite]:** steampunk izgled u mesingu, bakru, orahu i zelenom staklu; dugmad-ventili i zupčanici, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima, Sat kao džepni sat, mesingani Vremeplov, efekti pare i opruge (gase se sa *Manje pokreta*). Inspirisano: steampunk (K. W. Jeter, 1987), ilustracije Žila Verna (1860-e), Bebidževa Mašina razlike (1822).
 - **Anarho [lite]:** crveno-crni sajberpank izgled sa šablon-pismom, trakom napretka kao signalnom linijom, kratkim „glitch” efektima i linijama skeniranja (uz *Manje treptanja*) i pozadinama-zinovima. Inspirisano: crveno-crna zastava anarhosindikalizma (1930-e), pank zinovi (1970-e), sajberpank (*Neuromanser*, 1984).
 - **Dodaj dalje [lite]:** režim Ormara i Razgovora: kartice na lokalnoj mreži, šifre od tri reči za direktan šifrovan prenos, Syncthing folderi, peer-to-peer među prijateljima, metapodaci se prvo uklone. Inspirisano: LocalSend (2022), Magic Wormhole (2016), Syncthing (2013), AirDrop (2011).
 - **Biblioteka [lite]:** polica u Listaju sa OPDS katalozima otvorenih biblioteka na engleskom i srpskom (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikizvornik, Internet Archive, Projekat Rastko); samo veze, van mreže samo kad licenca dozvoljava. Inspirisano: OPDS (2010), Calibre (2006).
@@ -314,13 +323,13 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Svaki disk koji imaš [lite]:** čitanje i pisanje FAT32, exFAT, ext3/4, NTFS; čitanje btrfs, ISO 9660 i UDF; Amiga OFS/FFS i SFS čitanje i pisanje, PFS3 čitanje. Novi fajl sistem je jedan modul (hendler), bez ponovnog prevođenja kernela. Instaler traži jednu slobodnu particiju ili pametnu promenu veličine na kraju diska; Neo particija u Windowsu ne dobija slovo, a Linux je ne montira. Inspirisano: AmigaOS FileSystem hendleri (AmigaOS, 1985).
 - Koraci kodiranja 333 do 344, oko 58 čovek-meseci (grafika 20, Retro PC 4, fajl sistemi 34).
 
-**DeLorean, rezervne kopije i vraćanje** (dodato 29. novembra 2026; detalji u [BACKUP.sr.md](BACKUP.sr.md))
-- **DeLorean [lite]** je program za rezervne kopije (ranije ime Čuvar), nacrtan kao auto vremeplov koji vozi napred dok pravi kopiju i nazad dok vraća. Čuva samo ono što je tvoje: podešavanja `ENV:`/`ENVARC:`, `DOCS:`, dokumente i raspored Stola, `TEMP:` ako štikliraš, i spisak instaliranih programa; nikad sistem, koji je potpisan sloj samo za čitanje.
-- **Jedan fajl** (`.delorean`, tar i zstd) koji svaki sistem može da otvori, sa manifestom, datumom, malom slikom Stola, kontrolnim zbirovima i izbornim PAR2 i lozinkom; deli se ispod 4 GB za FAT32 ključeve; na USB, CD/DVD/Blu-ray, `SMB:`/`SSH:`/`NAS:` ili folder; *Samo ono što se promenilo* posle prve pune kopije; provera posle upisa.
-- **Vraćanje bez velike pompe:** otvori fajl, vidi datum i **pregled** kako bi stanje trebalo da izgleda (slika Stola iz kopije pored današnje i spisak promena), potvrdi **dva puta** (druga potvrda imenuje datum), a **povratna karta** jednim klikom poništava vraćanje. I pojedinačni fajlovi i podešavanja jednog programa; Instaler posle nove instalacije nudi DeLorean fajl, a stara podešavanja se pri nadogradnji prevode po svojim `ENV:` verzijama.
-- **DeLorean Spas**, odvojen i samo za hitne slučajeve: slika particije i kopija GPT-a iz menija za pokretanje ili sa USB ključa kad sistem ne može da se pokrene, u crvenom okviru sa dvostrukom potvrdom.
+**Vremeplov, rezervne kopije i vraćanje** (dodato 29. novembra 2026; detalji u [BACKUP.sr.md](BACKUP.sr.md))
+- **Vremeplov [lite]** je program za rezervne kopije (ranije ime Čuvar), nacrtan kao naš retro-futuristički auto koji vozi napred dok pravi kopiju i pretvara se u viktorijansku vremensku mašinu (po romanu H. Dž. Velsa *Vremenska mašina*, 1895) koja putuje nazad dok vraća. U planu se do 29. novembra 2026. zvao DeLorean; to ime se ne koristi (zaštićen znak), a *Time Machine* je Appleov (2007), pa je naveden samo kao inspiracija. Oba nova imena treba proveriti pre 1.0. Čuva samo ono što je tvoje: podešavanja `ENV:`/`ENVARC:`, `DOCS:`, dokumente i raspored Stola, `TEMP:` ako štikliraš, i spisak instaliranih programa; nikad sistem, koji je potpisan sloj samo za čitanje.
+- **Jedan fajl** (`.timetrip`, tar i zstd) koji svaki sistem može da otvori, sa manifestom, datumom, malom slikom Stola, kontrolnim zbirovima i izbornim PAR2 i lozinkom; deli se ispod 4 GB za FAT32 ključeve; na USB, CD/DVD/Blu-ray, `SMB:`/`SSH:`/`NAS:` ili folder; *Samo ono što se promenilo* posle prve pune kopije; provera posle upisa.
+- **Vraćanje bez velike pompe:** otvori fajl, vidi datum i **pregled** kako bi stanje trebalo da izgleda (slika Stola iz kopije pored današnje i spisak promena), potvrdi **dva puta** (druga potvrda imenuje datum), a **povratna karta** jednim klikom poništava vraćanje. I pojedinačni fajlovi i podešavanja jednog programa; Instaler posle nove instalacije nudi Vremeplov fajl, a stara podešavanja se pri nadogradnji prevode po svojim `ENV:` verzijama.
+- **Vremeplov Spas**, odvojen i samo za hitne slučajeve: slika particije i kopija GPT-a iz menija za pokretanje ili sa USB ključa kad sistem ne može da se pokrene, u crvenom okviru sa dvostrukom potvrdom.
 - Inspirisano sa: Amiga Backup Version 3 (AmigaOS 3.2, 2020-e), BackUp (Onyxsoft, AmigaOS 2.04, 1990-e), AMI-Back i Diavolo Backup (Amiga, 1990-e), DiskPart i Amiga Guardian (Amiga, 2020-e), Video Backup System (Amiga, 1990-e), Time Machine (macOS 10.5, 2007); tačne godine za proveru ([BACKUP.sr.md](BACKUP.sr.md)).
-- Koraci kodiranja 361 do 365, oko 10 čovek-meseci. Bez novih programa: Čuvar raste u DeLorean.
+- Koraci kodiranja 361 do 365, oko 10 čovek-meseci. Bez novih programa: Čuvar raste u Vremeplov.
 
 **Pomoć, tutorijal i „Ako prelazite sa…”** (dodato 29. novembra 2026; detalji u [HELP.sr.md](HELP.sr.md))
 - **Pomoć i pretraga na nivou celog OS-a [lite]:** jedno polje nalazi strane pomoći, stavke menija, strane Podešavanja, programe, Neo DOS komande i fajlove, grupisano kao *Uradi*, *Nauči*, *Pogledaj*, *Otvori*; reči iz drugih sistema (*Control Panel*, *Finder*, *Workbench*) vode do Neo imena; „Pokaži mi” pokazuje pravo dugme.
@@ -345,15 +354,26 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 
 **Ideje od moderne konkurencije** (dodato 29. novembra 2026; istraživanje, izvori i krediti u [MODERN-OS.sr.md](MODERN-OS.sr.md))
 - **Prozor u moj Neo [lite]:** tvoj sopstveni sto u bilo kom pregledaču (kod za uparivanje, prvo kućna mreža, nikad oblak neke firme); **Neo u kartici**, živi demo sto za README. Inspirisano: Friend OS (Friend Software Labs, 2014/2017), FlowOS (veb desktop, 2020-te), noVNC (2010).
-- **Kućni server [lite]:** režim Podešavanja i Ormara: preslikani diskovi, deljenja `NAS:`, Jellyfin, kopije cele kuće (DeLorean), **Kopija kod druga** na NBPOS prijatelja, nikad onlajn nalog. Inspirisano: HexOS (Eshtek, 2024), TrueNAS SCALE (2022), CrashPlan (Code42, 2007).
+- **Kućni server [lite]:** režim Podešavanja i Ormara: preslikani diskovi, deljenja `NAS:`, Jellyfin, kopije cele kuće (Vremeplov), **Kopija kod druga** na NBPOS prijatelja, nikad onlajn nalog. Inspirisano: HexOS (Eshtek, 2024), TrueNAS SCALE (2022), CrashPlan (Code42, 2007).
 - **Gosti [lite]:** slobodni sistemi (Haiku, AROS, FreeDOS, Plan 9, Redox, ReactOS, jedan BSD) na jedan klik u Linux kutiji, `GOST:` preko 9P-a, `GUEST` u Neo DOS-u. Inspirisano: AnyVM (anyvm-org, 2020-te), GNOME Boxes (2011).
 - **Čuvar sistema, zamena bez restarta, Neo recept [lite]:** pali drajveri se sami vraćaju; Neo servisi se ažuriraju bez restarta; cela tvoja postavka kao jedan čitljiv fajl recepta. Inspirisano: MINIX 3 (2005), Redox OS (2015), Theseus OS (OSDI 2020), NixOS (2003/2006).
 - **Boje poverenja i kartica dozvola [lite]:** boja u naslovnoj liniji koju nijedan program ne može da prefarba kaže odakle program dolazi; pre prvog pokretanja Brava pokaže njegova prava u četiri obična reda. Inspirisano: Qubes OS (2012), Fuchsia (Google, od 2016), Android dozvole u radu (2015).
 - **Živi titlovi, pristup prekidačem, pokazivač glavom [lite]:** sve na uređaju, bez oblaka. Inspirisano: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
 - Koraci kodiranja 355 do 360, oko 11,5 čovek-meseci. Novi režimi, bez novih programa.
 
+**Traka napretka prati temu** (dodato 2. decembra 2026; detalji i krediti u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), PB1 do PB7)
+- **Traka napretka sa temama [lite]:** Neo Kit traka napretka uzima podlogu, punjenje, okvir, oblik i stil iz fajla teme, sa stilom za svaki izgled (blokovi u Sivoj kancelariji, odsjaj koji putuje u Staklu, pruge učitavanja u Spectrumu...). Danas traku ima samo prozor *Zdravo*, stalnu narandžastu. Inspirisano sa: MUI podešavanja (Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
+- **Vaša traka [lite]:** „kao tema” ili bilo koji stil, boja, debljina i tekst, čuva se u `ENV:`; mirna traka sa rečima uz *Manje pokreta*; napredak na dugmetu programa na Traci i u Neo DOS-u; stanar (Dijana, Zmija) dodaje traci svoj detalj. Inspirisano sa: napredak na traci zadataka u Windows 7 (Microsoft, 2009), Unity launcher (Canonical, 2010).
+- Koraci kodiranja 436 i 437, oko 1 čovek-mesec.
+
 **Liste uzora**
 - AmigaOS, Atari TOS i FreeMiNT, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
+
+### Izgled Korenje i Root Sounds (dodato 30. novembra 2026)
+
+- **Izgled Korenje** (opcioni, nikad podrazumevan): crvena, zlatna i zelena pruga na vinil crnoj, pesku i palminom drvetu; ikone kao sanduk ploča; tri pozadine *Korenje i vinil*; izgled gramofona za Gramofon; Dijana sa naočarima i pletenom kapom; Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; čuvar ekrana *Dub talasi*. Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), sound system kultura (Jamajka, od 1950-ih), `fortune` (Unix, 1979).
+- Paket **Root Sounds**: pesme i krediti Root Label / LTDFM Music Global, poseban paket van GPL-a i van osnovnog ISO-a, samo uz pismenu dozvolu izdavača; može da se isključi ili ukloni.
+- Koraci kodiranja 382 do 388, oko 7 čovek-meseci ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)).
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)
 
@@ -372,7 +392,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
 | Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) | Lite, softverski mikser |
 | Izgledi: Neo Srebro, Prvi Sto, Kristal, Visok kontrast, ICE, SymbOS, Ambient, Workbench (AROS), AmigaOS 4, Zlatni ormarić, GEOS, Spectrum, Siva kancelarija, Staklo, Retro prozor, Čisto sivo, Meki dok, Inje, GEM, MiNT, Štamparski sto, Lila kontroler, Turbo crna, Noćna mačka, Mesingana radionica, Anarho | Lite, svaki je jedan fajl teme ([THEMES.sr.md](THEMES.sr.md)) |
-| Pro alati: Hronos, Obnova, Brava, DeLorean (Čuvar), Traži, Riznica | Lite (odeljak 3 gore) |
+| Pro alati: Hronos, Obnova, Brava, Vremeplov (Čuvar), Traži, Riznica | Lite (odeljak 3 gore) |
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |
 
@@ -430,7 +450,7 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 21. Pokretanje sistema koje možeš da pročitaš, izmeniš i vratiš: meni pri pokretanju i Uređivač pokretanja sa cenom svakog reda
 22. Tvoja podešavanja kao verzije: podešavanja svakog programa u njegovom `ENV:` folderu, deset verzija unazad, ažuriranje ih nikad ne dira
 23. Jedan video, tri posla: original bez gubitka, proksiji i AV1 objava u FilmCraft-u, *Konvertuj u…* desnim klikom na bilo koji video
-24. DeLorean: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji svaki sistem može da otvori
+24. Vremeplov: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji svaki sistem može da otvori
 25. Pomoć koja zna odakle dolaziš: jedna pretraga za pomoć, menije, Podešavanja i fajlove, i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike
 26. Deljenje među ljudima bez oblaka i bez naloga, blizu ili daleko, čak i bez interneta (Dodaj dalje i Košnica), uz uklanjanje podataka sa slika pre nego što išta ode
 
@@ -441,14 +461,16 @@ Zvanični lajtmotiv, od 29. novembra 2026:
 > **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
 
 - **Lako za oko:** mirni, čitljivi ekrani (Neo Silver, Prvi sto, ICE Look). **Lako za ruku:** isti tasteri i meniji svuda, Dijana koja nikad ne prekida. **Lako za rad:** jedan program za jedan posao, više u njemu. **Prava zabava:** igre, retro, Skrivena škrinja.
-- Slogani koji idu uz njega: *Samo otvori kutiju s alatom i radi.* · *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.* · *Majstor za sve.* · *Lako čuvanje podataka.* · *Put kroz vreme: nazad u prošlost, lako; nazad u budućnost.* (DeLorean, [BACKUP.sr.md](BACKUP.sr.md))
+- Slogani koji idu uz njega: *Samo otvori kutiju s alatom i radi.* · *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.* · *Majstor za sve.* · *Lako čuvanje podataka.* · *Put kroz vreme: nazad u prošlost, lako; nazad u budućnost.* (Vremeplov, [BACKUP.sr.md](BACKUP.sr.md))
 - **Podcelina Retrofutura** (30. novembar 2026): glavni slogan *Napred u prošlost.*, za propagandni materijal *Nadograđena nostalgija.*, zajedno sa lajtmotivom *Zen futur-retra*; drugi red *Premotaj. Razvij. Ubrzaj.* · *Bezvremeno, a ipak ispred vremena.* · *Stari šmek, nova snaga.* Ime sistema ostaje Neo Boing Platinum OS ([RETROFUTURE.sr.md](RETROFUTURE.sr.md)).
 - Gde se pojavljuje: ispod naslova README-a i u brošuri; na **ekranu pri paljenju** ispod imena *Neo Boing Platinum OS* (sitnim slovima, u planu uz komad platine, [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)); na dobrodošlici pri prvom pokretanju, u O sistemu i na kraju videa. Moto *Svaka ideja ima svoje mesto* ostaje uz DreamCatcher.
+- Uz Grim Reaper (dodato 2. decembra 2026): *Brz. Bezbedan. Radi. (Osim ako te ne uhvati Grim Reaper, a i tada ode samo taj jedan program.)* Na engleskom: *Fast. Safe. Works. (Unless you catch a Grim Reaper.)*
 - **Neo Zen** (dodato 30. novembra 2026): deset redova o tome kako gradimo, parola *Neo Zen: manje čekanja, više stvaranja*, nadimak *mirni OS*; kako NBPOS danas pošteno stoji prema Windows 11 i Linuxu: [NEO-ZEN.sr.md](NEO-ZEN.sr.md), [COMPARISON.sr.md](COMPARISON.sr.md). Inspirisano: Zen of Amiga (Amiga korisnici), Amiga User Interface Style Guide (Commodore, 1991), The Zen of Python (2004).
+- **Ukrasi za oko po klasi karte** (dodato 2. decembra 2026, MID): profili Isključeno, Mirno (podrazumevano) i Puno, plus Po meri, klase karata 0 do 3 (bez drajvera, integrisana, starija namenska, moderna namenska), 36 efekata svaki sa cenom i zaslugama, traka budžeta efekata, čuvar koji spušta nivo i kaže to, Win+Shift+F12 gasi sve; *kvalitet je besplatan, pokret se bira*: [EYE-CANDY.sr.md](EYE-CANDY.sr.md). Inspirisano: KDE Plasma KWin efekti (KDE 4.0, 2008. i dalje), MUI (Stefan Stuntz, Amiga, 1993), Compiz (Linux, 2006), Exposé (Mac OS X 10.3, 2003), Aero (Windows Vista, 2007), Galaksija (Jugoslavija, 1983).
 
 ## Strane plana
 
-[NEO-ZEN.sr.md](NEO-ZEN.sr.md) · [COMPARISON.sr.md](COMPARISON.sr.md) · [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [BACKUP.sr.md](BACKUP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md) · [NEO-BASIC.sr.md](NEO-BASIC.sr.md) · [THEMES.sr.md](THEMES.sr.md) · [GRAPHICS.sr.md](GRAPHICS.sr.md) · [FILESYSTEM.sr.md](FILESYSTEM.sr.md) · [MODERN-OS.sr.md](MODERN-OS.sr.md) · [RETROFUTURE.sr.md](RETROFUTURE.sr.md) · [THEME-KIT.sr.md](THEME-KIT.sr.md)
+[NEO-ZEN.sr.md](NEO-ZEN.sr.md) · [EYE-CANDY.sr.md](EYE-CANDY.sr.md) · [COMPARISON.sr.md](COMPARISON.sr.md) · [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [BACKUP.sr.md](BACKUP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md) · [NEO-BASIC.sr.md](NEO-BASIC.sr.md) · [THEMES.sr.md](THEMES.sr.md) · [GRAPHICS.sr.md](GRAPHICS.sr.md) · [FILESYSTEM.sr.md](FILESYSTEM.sr.md) · [MODERN-OS.sr.md](MODERN-OS.sr.md) · [RETROFUTURE.sr.md](RETROFUTURE.sr.md) · [THEME-KIT.sr.md](THEME-KIT.sr.md)
 
 ## Konceptni hardver (odvojeno, nije potreban)
 

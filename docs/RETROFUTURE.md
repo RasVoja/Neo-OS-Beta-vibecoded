@@ -42,7 +42,7 @@ Where they appear: under the README title (one line, after the leitmotiv), on th
 
 ## 2. Brass Works (steampunk look)
 
-Serbian name: **Mesingana radionica**. Brass, copper, dark wood and green glass, in the Victorian workshop style. It goes with **DeLorean**, the system's time machine ([BACKUP.md](BACKUP.md)).
+Serbian name: **Mesingana radionica**. Brass, copper, dark wood and green glass, in the Victorian workshop style. It goes with **Time Traveller**, the system's time machine ([BACKUP.md](BACKUP.md)).
 
 | # | What |
 | --- | --- |
@@ -52,7 +52,7 @@ Serbian name: **Mesingana radionica**. Brass, copper, dark wood and green glass,
 | B4 | The Meter tile as gauges (CPU pressure, memory boiler, disk temperature); the clock tile as a pocket watch. |
 | B5 | Neo DOS in brass and parchment with a typewriter font; `PROMPT` gets a small gear. |
 | B6 | Effects: a puff of steam when a window closes, a spring when the screen is dragged ([Amiga screen drag](AMIGA.md)), a ticking second hand on the clock. All off with *Reduced motion*. Sounds (soft hiss, ratchet, bell) are off by default. |
-| B7 | DeLorean in Brass Works is a brass time machine with dials for the date; the travel animation shows the dials spinning. |
+| B7 | Time Traveller in Brass Works is a brass time machine with dials for the date; the travel animation shows the dials spinning. |
 | B8 | Dijana in brass goggles and a waistcoat (a costume in her asset set, [MASCOT.md](MASCOT.md)). |
 
 Fonts: free fonts only (OFL), for example an IM Fell or Old Standard style serif for titles and a mono typewriter face for Neo DOS (licences to be checked).
@@ -112,7 +112,7 @@ Serbian: **Biblioteka**. A shelf in **Reader** with catalogues of open libraries
 
 ### 4.3 Strongroom (a local encrypted safe)
 
-Serbian: **Trezor**. A folder in **Cabinet** that is encrypted on the disk and opens with a passphrase (age or gocryptfs underneath, to choose in the step); it closes on sleep, on screen lock and after a set time. DeLorean backs it up still encrypted. A *Lock and blank* key (Neo + Esc twice) locks the screen and closes every Strongroom at once.
+Serbian: **Trezor**. A folder in **Cabinet** that is encrypted on the disk and opens with a passphrase (age or gocryptfs underneath, to choose in the step); it closes on sleep, on screen lock and after a set time. Time Traveller backs it up still encrypted. A *Lock and blank* key (Neo + Esc twice) locks the screen and closes every Strongroom at once.
 
 Inspired by: VeraCrypt (2013, after TrueCrypt, 2004), Cryptomator (2016), the macOS encrypted disk image (Mac OS X 10.3, 2003).
 
@@ -160,7 +160,7 @@ From now on a theme file may carry **skins for the system programs**: Gramophone
 
 | Where | What |
 | --- | --- |
-| Neo DOS, `RETROGRADE` | The DeLorean drives across the window backwards and the line *Retrograde to the Future. · Napred u prošlost.* stays on screen. |
+| Neo DOS, `RETROGRADE` | Time Traveller's car drives across the window backwards and the line *Retrograde to the Future. · Napred u prošlost.* stays on screen. |
 | Neo DOS, `ADA` | A small Difference Engine turns its wheels and prints a line about Ada Lovelace's first program (1843). |
 | Neo DOS, `HACKTHEPLANET` | The window glitches red for a second, then says: *…responsibly. Read the Library instead.* |
 | Brass Works, About | Hold Shift and click the gear: all gears on screen turn once, with one bell. |

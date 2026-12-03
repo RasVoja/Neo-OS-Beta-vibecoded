@@ -16,7 +16,8 @@ The system has a sense of humour, but it never gets in the way. Every joke here 
 | `KNIGHT` | "Ni! Ni! Ni! Bring us a shrubbery." | **in the ISO today** |
 | click Dijana **5 times** in an HTML demo | the platinum ball (Boing ball) drops in and bounces | in the demos today |
 | `SILLY` in Neo DOS, or the Neo key and S, I, L, L, Y | Silly mode: Dijana's silly walk, the Holy Hand Grenade Bin, Bender-style answers, Vogon poetry for a timeout | planned |
-| a kernel panic | after the real reason: "Don't panic: something went wrong with the universe." | planned |
+| a kernel panic | after the real reason, the calm *Software Failure* box with the Guru Meditation number, then: "Don't panic: something went wrong with the universe." | **in the ISO today** |
+| `GURU` in Neo DOS | the Grim Reaper box on the last stopped program; with none: "Nothing to meditate on." | **in the ISO today** |
 
 Every item is described below, with where it comes from.
 
@@ -51,7 +52,7 @@ Neo Boing Platinum OS is **inspired by Plan 9 from Bell Labs**, on purpose: ever
 | Where | What | State |
 | --- | --- | --- |
 | Neo DOS | `PLAN9` draws a flying saucer in ASCII and says "Greetings, my friend. We are all interested in the future." | **in the ISO today** |
-| Kernel panic | after the technical lines, one more: "Don't panic: something went wrong with the universe." (Plan 9 meets *The Hitchhiker's Guide to the Galaxy*). The real reason always comes first. The kernel's own font is ASCII only, so the Serbian line, "Ne paniči: nešto je pošlo naopako sa svemirom.", comes with the desk's error screen | **in the ISO today** |
+| Kernel panic | after the technical lines, one more: "Don't panic: something went wrong with the universe." (Plan 9 meets *The Hitchhiker's Guide to the Galaxy*). The real reason always comes first. The kernel's own font is ASCII only, so the Serbian line, "Ne paniči: nešto je pošlo naopako sa svemirom.", comes with the desk's error screen. Since 2 December 2026 a framed *Software Failure* box with the **Guru Meditation** number comes first (calm: no red, no blinking), see [AMIGA.md](AMIGA.md) A11. Inspired by: Guru Meditation (AmigaOS 1.x, 1985) | **in the ISO today** |
 | Panic screen (desk) | the saucer flies slowly across the top of the error screen, Dijana watches it | planned |
 
 ## The War of the Worlds
@@ -179,12 +180,16 @@ With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS t
 
 ## Retrofuture eggs (added 30 November 2026)
 
-- `RETROGRADE` in Neo DOS: the DeLorean drives backwards across the window, then *Retrograde to the Future. · Napred u prošlost.*
+- `RETROGRADE` in Neo DOS: Time Traveller's car drives backwards across the window, then *Retrograde to the Future. · Napred u prošlost.*
 - `ADA` in Neo DOS: a small Difference Engine turns and prints a line about Ada Lovelace's first program (1843).
 - `HACKTHEPLANET` in Neo DOS: a red glitch for a second, then *…responsibly. Read the Library instead.* (a nod to *Hackers*, 1995).
 - Brass Works: Shift-click the gear in About and every gear on screen turns once, with one bell. Anarcho: type `ZINE` in About and it becomes a printable one-page zine.
 - Classic anarchist eggs (added 2 December 2026): `BAKUNIN` (a big beard and a line on freedom, 1871), `MAKHNO` (a horse cart with Gramophone under a black flag, Free Territory 1918), `KROPOTKIN` (mutual aid in the Meter, and bread for all), `PROUDHON` (*Property is theft!* … *but your files are yours*), `MALATESTA` (the electrician checks the wiring), `GOLDMAN` (a waltz), `ANARCHY` (*Anarchy is order*, windows tidy themselves). Short public-domain quotes with their source, no violence.
 - Planned with step 389; details in [RETROFUTURE.md](RETROFUTURE.md).
+
+## Roots eggs: ONELOVE, ROOTS, DUB, SKANK, IRIE (added 30 November 2026)
+
+With any look, Neo DOS answers `ONELOVE` (a spinning ASCII record and *"One love. Neo is for everyone."*), `ROOTS` (an ASCII tree whose roots are the current folder tree), `DUB` (the next three lines echo), `SKANK` (Dijana dances on the off-beat) and `IRIE`. The *Dub waves* screen saver and a short skank start sound come with the Roots look. `LEGALIZE` is not in the base system; it may exist only in the optional Root Sounds pack if the owner decides so. Details and risks: [RASTA-THEME.md](RASTA-THEME.md). **Inspired by:** `fortune` (Unix, 1979), dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s). Steps 385 and 386.
 
 ## Comrade Robi and the five-year plan (added 30 November 2026)
 

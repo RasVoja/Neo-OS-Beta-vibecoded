@@ -337,7 +337,7 @@ Ista pravila kao za ostale teme: programi rade isto, podešavanja pristupačnost
 
 Dva opciona izgleda nad istim fajlom teme (K7), oba **[lite]** i nikad podrazumevana; detalji, zasluge i granice u [RETROFUTURE.sr.md](RETROFUTURE.sr.md). Mali pregled: [retrofutura-izgledi.svg](img/retrofutura-izgledi.svg).
 
-- **Mesingana radionica** (B1 do B8, steampunk): mesing, bakar, orah i zeleno staklo, dugmad-ventili i zupčanici, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, mesingani DeLorean, efekti pare i opruge. Inspirisano: steampunk (K. W. Jeter, 1987), ilustracije Žila Verna (od 1860-ih), Bebidževa Mašina razlike (1822).
+- **Mesingana radionica** (B1 do B8, steampunk): mesing, bakar, orah i zeleno staklo, dugmad-ventili i zupčanici, traka napretka kao manometar, pokazivač-zupčanik, Merač sa manometrima i Sat kao džepni sat, mesingani Vremeplov, efekti pare i opruge. Inspirisano: steampunk (K. W. Jeter, 1987), ilustracije Žila Verna (od 1860-ih), Bebidževa Mašina razlike (1822).
 - **Anarho** (X1 do X8, crveno-crni sajberpank): crna i signalno crvena, šablon-pismo, traka napretka kao signalna linija, kratak „glitch” i linije skeniranja (uz *Manje treptanja*), pozadine-zinovi. Inspirisano: crveno-crna zastava anarhosindikalizma (Španija, 1930-e), pank zinovi (od 1970-ih), sajberpank (*Neuromanser*, William Gibson, 1984).
 - Oba stavljaju u prvi plan **Dodaj dalje**, **Biblioteku**, **Trezor**, **Košnicu** i **Stanicu**; one rade i u svakom drugom izgledu.
 - **Novo za svaku temu:** fajl teme može da nosi skinove sistemskih programa (prvo Gramofon, zatim Sat, Kalkulator, Merač, Neo DOS, traka alata Ormara) i **jednu svoju vizuelizaciju** za Gramofon ([RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljak 5; [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), K32). Od 2. decembra 2026 svaka tema ima svoj red: ceo komplet teme i tabela skinova i vizuelizacija za sve teme su u [THEME-KIT.sr.md](THEME-KIT.sr.md) (koraci 425 do 427).
@@ -367,6 +367,10 @@ Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka 
 Podešavanja pristupačnosti imaju prednost nad svakom temom: ako je korisnik izabrao veliki ili obrnuti pokazivač, tema ne može da ga smanji ni da mu skine ivicu.
 
 Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Commodore, 1985; hardverski sprajt širok 16 piksela u tri boje plus providna; ime „PointerX” iz zahteva je za proveru), veličina kursora u Mac OS X (Universal Access, Mac OS X 10.4, 2005) i protresi da nađeš (OS X 10.11 El Capitan, 2015). Koraci kodiranja 370 i 371, oko 2 čovek-meseca ([FEATURES.sr.md](FEATURES.sr.md)).
+
+## Izgled Korenje, Rasta i Reggae (dodato 30. novembra 2026)
+
+Opcioni izgled sa crvenom, zlatnom i zelenom prugom na vinil crnoj, pesku i palminom drvetu, sa ikonama kao sanduk ploča, tri pozadine *Korenje i vinil*, izgledom gramofona za Gramofon i Dijanom sa naočarima i pletenom kapom. Nikad podrazumevan. Muzika sa vlasnikovog izdavača LTDFM Music Global dolazi samo kao poseban **Root Sounds** paket van GPL-a, uz pismenu dozvolu. Ceo plan, easter egg-ovi i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), jamajčanska sound system kultura (od 1950-ih). Koraci kodiranja 382 do 388, oko 7 čovek-meseci.
 
 ## Demo i video
 

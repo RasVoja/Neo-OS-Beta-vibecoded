@@ -98,6 +98,7 @@ expect "Hello from Rust in user mode!"
 expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
+expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
 expect "Boot image at 0x[0-9a-f]*: 11 files"
 expect "bin/hello-rust ("
 expect "Self-test: boot image ok (11 files"
@@ -138,12 +139,15 @@ boot "neo.test=pagefault"
 expect "CPU EXCEPTION 14: page fault"
 expect "page fault at 0x0000004000000000: read on a missing page, kernel mode"
 expect "FORTRESS PANIC: unhandled CPU exception 14"
+expect "Software Failure. The system has to stop."
+expect "Guru Meditation #8000000E\."
 expect "Don.t panic: something went wrong with the universe."
 
 boot "neo.test=stackoverflow"
 [ "$status" -eq 35 ] || fail "exit status $status, expected 35"
 expect "CPU EXCEPTION 8: double fault"
 expect "kernel stack overflow"
+expect "Guru Meditation #80000008\."
 
 # Neo DOS: a short session typed on the serial console, on both volumes.
 input='help\rinfo\rdir\rtype README\rtype DH0:README\rcd dh0:\rcrash\rnope\rboot:\recho Zdravo, Neo!\rcho Strelice rade\033[He\recho Brisanje Xradi\033[D\033[D\033[D\033[D\010\033[F!\recho DeleteX\033[D\033[3~ radi\r\033[A\033[A\rhistory\recho Nazad na nacrt\033[A\033[A\033[B\033[B\rendcli\r'
@@ -188,6 +192,22 @@ expect "^Boing! The platinum ball bounces."
 expect "BOOT:> koan"
 expect "^Ni! Ni! Ni!"
 expect "BOOT:> haiku"
+
+# The Grim Reaper box and GURU (docs/AMIGA.md A11), in a session of its own.
+input='guru\rcrash\rguru\rguru off\rcrash\rguru again\rguru on\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Grim Reaper: exit status $status, expected 33"
+expect "^No program has been stopped since start. Nothing to meditate on."
+expect "  .-- Grim Reaper ---"
+expect "  | crash was stopped: general protection fault\|  | crash was stopped: page fault"
+expect "Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}"
+expect "  | Neo DOS and your other programs are fine."
+expect "  | Programs stopped since start: [0-9]"
+expect "^A stopped program now gets one line."
+expect "^Running crash again."
+expect "^A stopped program gets the Grim Reaper box again."
+[ "$(grep -c '  .-- Grim Reaper' "$log")" -eq 2 ] || fail "Grim Reaper: expected the box twice (crash, GURU), GURU OFF must keep it to one line"
 
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
@@ -406,7 +426,7 @@ expect "^Kernel: Fortress "
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.4 (30.11.2026)"
+expect "^  terminal 0.5 (3.12.2026)"
 expect "^  crash 0.2 (29.11.2026)"
 # The third report (30 November 2026): runner's whole $VER string, AVAIL
 # only what is free, PROCS the processes.
@@ -432,6 +452,18 @@ expect "^Neo memory score: [1-9][0-9]* (average MB/s / 10)."
 expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
+# The ICE Look (step 149): SETENV look ice draws the desk in the QL
+# colours while everything runs, UNSETENV look goes back to Neo Silver.
+input='setenv look ice\rsetenv look roots\ronelove\ririe\runsetenv look\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
+expect "Look: ICE Look"
+# Roots (step 382) and two of its eggs (step 385).
+expect "Look: Roots"
+expect "^One love. Neo is for everyone."
+expect "Irie! Everything is all right."
+expect "Look: Neo Silver"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
 # the disk, DELETE will not take it without FORCE, and the next boot loads
 # it into ENV: by itself.
@@ -458,7 +490,7 @@ expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
 expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
-expect "^terminal 0.4 (30.11.2026)"
+expect "^terminal 0.5 (3.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
@@ -756,7 +788,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -120}$click{mouse_move -60 120}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -146}$click{mouse_move -60 146}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -785,6 +817,24 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Ctrl+Neo+Neo: exit status $status, expected 0 (a reset)"
+expect "Soft reset (keyboard)."
+# Shift + left Alt + right Alt (the owner's soft reset, 2 December 2026):
+# on a USB keyboard and on the PS/2 one (through the keyboard service).
+extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift_r-alt-alt_r}" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 0 ] || fail "Shift+Alt+Alt (USB): exit status $status, expected 0 (a reset)"
+expect "Soft reset (keyboard)."
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift-alt-alt_r}" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 0 ] || fail "Shift+Alt+Alt (PS/2): exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
 
 # 9. Switching off through ACPI when Neo DOS ends.
