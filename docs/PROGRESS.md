@@ -2654,7 +2654,7 @@ The owner's order; no new features until these are done.
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
-| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | 374 **done** (3 December 2026); 372 and 373 queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | 374 and 372 **done** (3 December 2026); 373 queued |
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
@@ -2989,3 +2989,31 @@ Queue item 6, first part ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
   start), 373 (Neo DOS in two languages).
 - Inspired by: the Serbian Cyrillic layout (Windows, 1990s; Linux xkb rs).
 - About 50 hours.
+
+## Step 372: the desk's language, next to the clock (3 December 2026)
+
+Queue item 6, second part.
+
+- Four choices: Serbian and English side by side (as before, the default),
+  English, Serbian in Latin, Serbian in Cyrillic. A click on the Bar's time
+  goes to the next one, as does the new Neo menu item *Jezik · Language*
+  (it names the one it goes to; the menu has 11 items, Language after Look
+  at start). Dijana says the new one.
+- Every word on the desk is a pair (Serbian, English); the Cyrillic is made
+  from the Serbian Latin by transliteration (lj, nj, dž are one letter),
+  leaving commands and names in capitals, words with q, w, x or y, numbers,
+  keys and files as they are (`user/display/src/lang.rs`). Window titles,
+  the Neo menu, the tour, Help, the tiles, the Bar's Welcome button and
+  Dijana's bubble follow it; in one language the tour shows only its lines
+  and Dijana one line.
+- Kept: the desk types `SETENV SAVE lang en|sr|cyr|both` into Neo DOS,
+  which keeps it in ENVARC: and sends it to the desk at every start
+  (message `LANGUAGE`, tag 15). `SETENV lang ...` switches at once. The
+  boot screen takes Serbian lines for `sr` and `cyr`.
+- Not yet: Neo DOS's own messages in Serbian (step 373), the boot screen's
+  lines in Cyrillic, the Welcome page's body text.
+- Test: `SETENV lang sr`, then a click on the time: Cyrillic, saved.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4r, points 5 and 6.
+- Inspired by: Locale (AmigaOS 2.1, 1992), the language bar next to the
+  clock (Windows 2000), Serbian's two scripts on equal terms.
+- About 90 hours.

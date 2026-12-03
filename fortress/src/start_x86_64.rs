@@ -796,8 +796,8 @@ fn click_test() -> (bool, alloc::string::String) {
     // (step 148) and First steps (step 142); About is the second, 4 + 26 +
     // 13 below its top.
     ok &= mouse_to(30, bar_y, 1) && mouse_to(30, bar_y, 0);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 268 + 43, 1);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 268 + 43, 0);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 294 + 43, 1);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 294 + 43, 0);
     let again = hidden && wait_until(100, || px(500, 140) == 0xFFFFFF);
     ok &= again;
     display::stop(screen, false);
@@ -859,24 +859,27 @@ fn keyboard_test() -> (bool, alloc::string::String) {
         0x2A, 0x23, 0xA3, 0xAA, 0x17, 0x97, 0x39, 0xB9, 0x05, 0x85, 0x03, 0x83, 0x1C, 0x9C, // Hi 42
         0x38, 0x2A, 0xAA, 0xB8, 0x27, 0xA7, 0x15, 0x95, 0x38, 0x2A, 0xAA, 0xB8, 0x10, 0x90, // čzљ
         0x38, 0x2A, 0xAA, 0xB8, 0x1C, 0x9C,
+        // The Win key tapped alone types 0x1E with Neo held (the desk opens
+        // the Neo menu; with no desk here it reaches the console).
+        0xE0, 0x5B, 0xE0, 0xDB,
     ];
     let mut ok = codes.iter().all(|&c| inject_scancode(c));
     let mut got = [0u8; 16];
     let mut n = 0;
     for _ in 0..100 {
         n += input::take(&mut got[n..]);
-        if n >= 12 {
+        if n >= 13 {
             break;
         }
         sched::sleep(1);
     }
     let typed = &got[..n];
-    ok &= typed == "Hi 42\nčzљ\n".as_bytes();
+    ok &= typed == "Hi 42\nčzљ\n\x1e".as_bytes();
 
     // Unplug it: the driver's wait fails and it ends with its count.
     irq::revoke(1);
     let count = process::wait(id);
-    ok &= count == 12;
+    ok &= count == 13;
 
     ok &= wait_until(100, || sched::thread_count() == threads);
     let heap_frames = (mem::heap::stats().mapped - heap) as u64 / mem::PAGE_SIZE;

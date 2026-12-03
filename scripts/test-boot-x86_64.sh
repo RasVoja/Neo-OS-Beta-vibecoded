@@ -126,7 +126,7 @@ expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixe
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
 expect "Self-test: display service ok (800x600 drawn from user mode at 0x[0-9a-f]*, 8 of 8 pixels right, Dijana [0-9]* pixels and moving (1 tip after an error), clock redrawn [2-9][0-9]* times, 0 frames leaked)"
-expect "Self-test: keyboard service ok (34 keys typed .Hi 42.n.*z.*n. through IRQ 1, driver ended with 12, 0 frames leaked)"
+expect "Self-test: keyboard service ok (38 keys typed .Hi 42.n.*z.*n.*. through IRQ 1, driver ended with 13, 0 frames leaked)"
 
 # The same self-test on a writable copy of the disk: files are written,
 # rewritten and deleted, and the host's tar still reads the image.
@@ -895,7 +895,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -250}$click{mouse_move -60 250}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -276}$click{mouse_move -60 276}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1031,6 +1031,23 @@ expect "^Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш"
 expect "^Wrote 28 bytes to ram:ћирилица.txt"
 expect "^Ја волим СрбијуBOOT:> echo"
 [ "$(grep -c '^Ја волим Србију' "$log")" -ge 2 ] || fail "Cyrillic: HEAD did not show the line"
+# Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
+# time goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+input='setenv lang sr\r'
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 370 280}$click{sleep 1}getenv lang\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "Language: exit status $status, expected 33"
+expect "^Language: Serbian, Latin script (a click on the Bar's time switches it)"
+expect "^Language: Serbian, Cyrillic script (a click on the Bar's time switches it)"
+expect "^Saved lang=cyr to ENVARC:"
+expect "^cyr"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds

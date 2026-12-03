@@ -2779,6 +2779,10 @@ fn set_var(arg: &str) {
             neo_rt::set_look(0);
             println!("Look: Neo Silver");
         }
+        if name.eq_ignore_ascii_case("lang") {
+            neo_rt::set_language(0);
+            println!("Language: Serbian and English side by side");
+        }
         return;
     }
     let Some(i) = found.or_else(|| table.iter().position(|v| v.name_len == 0)) else {
@@ -2794,6 +2798,31 @@ fn set_var(arg: &str) {
         let look = look_number(text);
         neo_rt::set_look(look);
         println!("Look: {} (Neo+L switches it at once)", look_name(look));
+    }
+    // The desk's language (step 372): SETENV lang en, sr, cyr or both.
+    if name.eq_ignore_ascii_case("lang") {
+        let lang = lang_number(text);
+        neo_rt::set_language(lang);
+        println!("Language: {} (a click on the Bar's time switches it)", LANG_NAMES[lang as usize]);
+    }
+}
+
+/// The desk's languages (step 372), in the order a click on the time goes.
+const LANG_NAMES: [&str; 4] =
+    ["Serbian and English side by side", "English", "Serbian, Latin script", "Serbian, Cyrillic script"];
+
+/// `lang` as a number: en 1, sr 2, cyr 3, anything else (both) 0.
+fn lang_number(text: &str) -> u64 {
+    let t = text.trim();
+    let is = |words: &[&str]| words.iter().any(|w| t.eq_ignore_ascii_case(w));
+    if is(&["en", "english", "engleski", "eng"]) {
+        1
+    } else if is(&["sr", "srpski", "latin", "latinica", "sr-latn", "srl"]) {
+        2
+    } else if is(&["cyr", "cyrillic", "cirilica", "ćirilica", "ћирилица", "ср", "sr-cyrl", "src"]) {
+        3
+    } else {
+        0
     }
 }
 

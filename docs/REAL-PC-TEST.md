@@ -325,8 +325,10 @@ The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept the file; 3)
 | 2 | On СР type `ECHO ` (switch back to US for the command) and then `Здраво` | the letters show as typed, both on the screen and after Enter |
 | 3 | `WRITE ram:a.txt Ја волим Србију`, then `TYPE ram:a.txt` | the Cyrillic line, not dots |
 | 4 | Click the Bar's box three times | US, SR, СР, US |
+| 5 | Click the time on the Bar four times | the desk's words go English, Serbian (Latin), Serbian (Cyrillic), then both again; Dijana says each one |
+| 6 | Leave it on Cyrillic, Neo menu › Restart | after the restart the desk is in Cyrillic again (`Language: Serbian, Cyrillic script` in Neo DOS) |
 
-The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three.
+The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three; 5) a click on the time changes the desk's language; 6) the language stays after a restart.
 
 ## 5. Tell us
 

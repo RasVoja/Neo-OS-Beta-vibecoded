@@ -32,7 +32,10 @@ pub fn look_from(text: &str) -> u8 {
 
 /// Serbian when a `lang` setting starts with `sr` (sr, srb, srpski).
 pub fn serbian_from(text: &str) -> bool {
-    text.trim().get(..2).is_some_and(|p| p.eq_ignore_ascii_case("sr"))
+    // sr, and since step 372 cyr or ср for Serbian in Cyrillic (the boot
+    // screen's lines stay in Latin for now).
+    let t = text.trim();
+    t.get(..2).is_some_and(|p| p.eq_ignore_ascii_case("sr")) || t.eq_ignore_ascii_case("cyr") || t.starts_with("ср")
 }
 
 /// The lines, English and Serbian: the leitmotiv, the Retrofuture lines
