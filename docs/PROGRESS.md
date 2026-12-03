@@ -2635,3 +2635,14 @@ Kernel time in QEMU stayed about the same (85 ms from the kernel's first line to
 - ARM: nothing changed there (the boot screen and the serial queue are x86-64 only; the AArch64 console still sends byte by byte). Untested on ARM hardware, as before.
 - Preview: `neo-public/boot-screen/nbpos-boot-screen-silver.png`, `-ice.png`, `-roots.png` in the project files.
 - Inspired by: the AmigaOS Kickstart and Workbench version lines (1985), the Windows 95 start-up screen (1995), Mac OS 8 "Welcome to Mac OS" (1997), `fortune` (Unix, 1979), Linux's `init_udelay` quirk (2015) and parallel CPU bring-up (2023), systemd-analyze (2010).
+
+## Step 447: Dijana on the boot screen (3 December 2026)
+
+The owner's wish after steps 444 to 446: the mascot's picture and a message from her on the boot screen, different in each look.
+
+- Dijana (the logo, `assets/dijana/pixel`, the same pixel frames as on the desk) at the left of the boot screen's head, twice her size, with one short line from her beside her, in English or Serbian like the line under the name, picked by the clock. It is also in `BOOTLOG` (`Dijana: ...`).
+- Her words differ by look: Neo Silver (*Hi! I am setting up your desk, just a moment.*, *Sniffing out your disks, keys and mice...*), ICE Look (*Starting like it is 1984, only faster.*), Roots (*Bass first, then the desk.*, *No rush, the good things come on the off-beat.*). Our own lines only.
+- The Snake (the Crystal look's resident and the Roots guest, `running-snake-djnick`) is not used: it will bring its own picture and words to the boot screen once its files and DJ Nick's written OK arrive. Dijana Roots in her costume comes with step 384.
+- Screens narrower than 800 pixels show the head without her.
+- Preview: `neo-public/boot-screen/nbpos-boot-screen-*.png` in the project files.
+- Inspired by: the Workbench hand of the Kickstart screen (Amiga, 1985), Clippy turned around (Microsoft Office 97): she speaks once and keeps quiet.

@@ -51,7 +51,8 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     // colours of the look (steps 445 and 446); the look from the disk's
     // ENVARC: follows once the disk is found.
     let (look, serbian) = boot_style(info.cmdline(), None);
-    fbcon::init(look, bootline::pick(clock::unix_seconds(), look, serbian));
+    let now = clock::unix_seconds();
+    fbcon::init(look, bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
 
     init_bootfs(info.module());
 
@@ -79,9 +80,11 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
 
     init_disk();
     let (look, serbian) = boot_style(info.cmdline(), Some(()));
-    let line = bootline::pick(clock::unix_seconds(), look, serbian);
-    fbcon::restyle(look, line);
+    let now = clock::unix_seconds();
+    let (line, hello) = (bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
+    fbcon::restyle(look, line, hello);
     kprintln!("Boot screen: {}. {}", bootline::LOOK_NAMES[look as usize], bootline::ascii(line));
+    kprintln!("{}", bootline::ascii(hello));
 
     match xhci::init() {
         None => kprintln!("No USB controller."),

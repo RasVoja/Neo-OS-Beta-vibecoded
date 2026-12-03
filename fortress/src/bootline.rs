@@ -65,6 +65,53 @@ pub fn pick(seconds: u64, look: u8, serbian: bool) -> &'static str {
     }
 }
 
+/// Dijana's words on the boot screen (step 447), English and Serbian:
+/// short, calm, never a warning, and different in each look. A guest
+/// resident brings a picture and words of its own (the Snake of the
+/// Crystal look and of Roots, `running-snake-djnick`, once its files and
+/// DJ Nick's written OK arrive); none of those lines are used here.
+/// Inspired by: Clippy turned around (Microsoft Office 97): she speaks
+/// once and keeps quiet.
+const HELLO_SILVER: [(&str, &str); 5] = [
+    ("Dijana: Hi! I am setting up your desk, just a moment.", "Dijana: Zdravo! Spremam ti sto, samo trenutak."),
+    ("Dijana: Sniffing out your disks, keys and mice...", "Dijana: Njuškam diskove, tastere i miševe..."),
+    (
+        "Dijana: The coffee is not poured yet and we are almost there.",
+        "Dijana: Kafa još nije sipana, a skoro smo gotovi.",
+    ),
+    ("Dijana: Good to see you again!", "Dijana: Drago mi je što smo opet zajedno!"),
+    ("Dijana: Tail up, ears up, the desk is coming.", "Dijana: Rep gore, uši gore, sto stiže."),
+];
+const HELLO_ICE: [(&str, &str); 3] = [
+    ("Dijana: Starting like it is 1984, only faster.", "Dijana: Palim se kao 1984, samo brže."),
+    ("Dijana: Black paper, green strip, the ink is ready.", "Dijana: Crni papir, zelena traka, mastilo je spremno."),
+    ("Dijana: Microdrives? No need, this is quicker.", "Dijana: Mikrodrajvovi? Nema potrebe, ovo je brže."),
+];
+const HELLO_ROOTS: [(&str, &str); 3] = [
+    (
+        "Dijana: Easy now, the desk warms up like an old valve amp.",
+        "Dijana: Polako, sto se greje kao staro lampaško pojačalo.",
+    ),
+    ("Dijana: Bass first, then the desk.", "Dijana: Prvo bas, pa sto."),
+    ("Dijana: No rush, the good things come on the off-beat.", "Dijana: Bez žurbe, dobre stvari stižu na kontru."),
+];
+
+/// Dijana's words for this start in this look, picked by the clock (a
+/// different turn than the line under the name).
+pub fn hello(seconds: u64, look: u8, serbian: bool) -> &'static str {
+    let list: &[(&str, &str)] = match look {
+        1 => &HELLO_ICE,
+        2 => &HELLO_ROOTS,
+        _ => &HELLO_SILVER,
+    };
+    let (en, sr) = list[(seconds / 7 % list.len() as u64) as usize];
+    if serbian {
+        sr
+    } else {
+        en
+    }
+}
+
 /// The same line in letters the serial log and the kernel's text screen
 /// show (ASCII): č, ć, š, ž, đ written as c, c, s, z, dj.
 pub fn ascii(line: &str) -> alloc::string::String {

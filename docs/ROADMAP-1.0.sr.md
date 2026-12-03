@@ -29,7 +29,7 @@ Pravilo za redosled: **prvo ono što smeta testiranju na vlasnikovom računaru**
 | 6 | Nije za 1.0 ili je konceptni hardver, odvojeno | nema | ne broji se | samo ideje |
 | | **Grupe 1 do 5** | | **oko 563 č-m** | |
 
-Koraci dodati posle 30. novembra 2026 (na primer Roots 382 do 388, Osternostalgie, Neo Zen 390 do 396, Grim Reaper 490 do 494, CPU profili 495 do 503 u [CPU-PROFILES.sr.md](CPU-PROFILES.sr.md), brži boot i ekran pri paljenju 444 do 446) svrstani su u grupe po istom pravilu i opisani u [PROGRESS.md](PROGRESS.md); ovde nisu ponovo nabrojani. Brojevi 438 do 443 su ranije bili 382 do 387 i promenjeni su da se ne sudaraju sa Roots-om.
+Koraci dodati posle 30. novembra 2026 (na primer Roots 382 do 388, Osternostalgie, Neo Zen 390 do 396, Grim Reaper 490 do 494, CPU profili 495 do 503 u [CPU-PROFILES.sr.md](CPU-PROFILES.sr.md), brži boot i ekran pri paljenju 444 do 447) svrstani su u grupe po istom pravilu i opisani u [PROGRESS.md](PROGRESS.md); ovde nisu ponovo nabrojani. Brojevi 438 do 443 su ranije bili 382 do 387 i promenjeni su da se ne sudaraju sa Roots-om.
 
 Ovo su procene, ne izmeren rad. To su samo planirani koraci; procena od 5 350 č-m za 1.0 sadrži i osnovni sistem (prelazak na Genode na seL4, drajvere, Linux kutiju, prevode, testove). Koraci 355 do 443 još nisu dodati u 5 350 č-m.
 
