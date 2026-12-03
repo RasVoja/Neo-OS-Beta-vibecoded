@@ -1841,15 +1841,15 @@ where the boot stopped, so:
    (Canonical, 2017), Deepin DDE (2015), Atari TOS with GEM (Atari Corp.
    and Digital Research, 1985), FreeMiNT and N.AES (1998 on), Calamus
    (Atari ST, 1987). About 6 person-months. See [THEMES.md](THEMES.md).
-28. DeLorean, help, the pointer and two languages (planned 29 November
-   2026), steps 361 to 374, no new programs (Keeper grows into DeLorean,
-   the Help program grows): 361 the `.delorean` file (tar and zstd,
+28. Time Traveller (named DeLorean until 29 November 2026), help, the pointer and two languages (planned 29 November
+   2026), steps 361 to 374, no new programs (Keeper grows into Time Traveller,
+   the Help program grows): 361 the `.timetrip` file (tar and zstd,
    manifest with the Desk picture, BLAKE3, PAR2, FAT32 parts, optional
    password); 362 making a backup (only what changed, verify, USB,
-   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `DELOREAN` in Neo DOS); 363
+   optical, `SMB:`/`SSH:`/`NAS:`, schedule, `TIMETRAVEL` in Neo DOS); 363
    restore with the date, a preview of the past, two confirmations, a
    return ticket, single files, settings upgraded by their `ENV:`
-   versions, the Installer question; 364 DeLorean Rescue (partition
+   versions, the Installer question; 364 Time Traveller Rescue (partition
    image and GPT, only for emergencies); 365 the drawn car, its
    animation, slogans, help, demo and video; 366 help and search for the
    whole OS; 367 the interactive first-start tutorial; 368 *If you are
@@ -2394,3 +2394,17 @@ The owner gave the Rasta/Reggae look priority for the next test build (spec: RAS
 - Neo DOS eggs: `ONELOVE` (a record and "One love. Neo is for everyone."), `ROOTS` (a tree whose roots are the volumes, and a folk saying), `DUB` (echo), `SKANK` (the off-beat), `IRIE`. Our own lines and folk sayings only; no lyrics, nothing about legalisation (that stays in the optional Root Sounds pack, step 387).
 - Not yet: the turntable skin (383), Dijana Roots (384), the Dub waves screen saver and start sound (386), the backdrops and icons.
 - Inspired by: the red, gold and green of Rastafarian culture (Jamaica, from the 1930s), Jamaican sound system culture (1950s on), `fortune` (Unix, 1979), the dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s).
+## Agreed queue after the ICE Look (2 December 2026)
+
+The owner's order; no new features until these are done.
+
+| Order | What | Steps | State |
+| --- | --- | --- | --- |
+| 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146 (other threads) | in progress |
+| 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
+| 8 | Test list joined with the task list | at ISO 146 | queued |
