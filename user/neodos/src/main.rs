@@ -1633,7 +1633,8 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 101] = [
+const COMMANDS: [&str; 102] = [
+    "sound",
     "tour",
     "grab",
     "record",
@@ -1903,6 +1904,31 @@ fn bootlog(arg: &str) {
 }
 
 /// USB or PCI: the kernel's list of what is there right now.
+/// SOUND: the sound card (an HD Audio controller), its codecs and the way
+/// out the kernel found (step 146); SOUND TEST plays Neo's chime.
+/// Inspired by: AHI's prefs (Amiga, 1996), aplay -l (ALSA, Linux, 1998).
+fn sound(arg: &str) {
+    let arg = arg.trim();
+    let which = if ["test", "chime", "play", "beep"].iter().any(|w| arg.eq_ignore_ascii_case(w)) {
+        neo_rt::HW_CHIME
+    } else if arg.is_empty() {
+        neo_rt::HW_SOUND
+    } else {
+        println!("SOUND [TEST]  (the sound card; TEST plays Neo's chime)");
+        return;
+    };
+    let mut buf = [0u8; 1024];
+    match neo_rt::hardware(KEYBOARD, which, &mut buf) {
+        Ok(n) => {
+            let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?");
+            for l in text.lines() {
+                println!("{}", l);
+            }
+        }
+        Err(e) => println!("SOUND: cannot ask the kernel ({:?})", e),
+    }
+}
+
 fn hardware(which: u64, name: &str) {
     let mut buf = [0u8; 12288];
     match neo_rt::hardware(KEYBOARD, which, &mut buf) {
@@ -2159,7 +2185,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime), MEM the memory, BENCH memory speed (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -3515,6 +3541,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         temp(arg);
     } else if is("tour") {
         tour(arg);
+    } else if is("sound") || is("audio") {
+        sound(arg);
     } else if is("grab") {
         grab(arg);
     } else if is("record") {

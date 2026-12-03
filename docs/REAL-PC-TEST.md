@@ -287,6 +287,21 @@ The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calcu
 | 7 | `AVAIL`, then `AVAIL FUN` | a table with VRAM, RAM and DISK (MiB), then the volumes; a wink line. Send a photo: the VRAM row shows what the Arc B580 opens to the processor (256 MiB without Resizable BAR, more with it) |
 
 The same as a list: 1) LOOKMENU 3 gives ICE 8 and saves it; 2) the title strip has the QL gadgets; 3) Sleep sends a window to the Bar; 4) RESET asks Restart, Shut down, Cancel; 5) with A the next start asks the look first, on an ICE boot screen; 6) N turns it off and the Neo menu item brings the chooser; 7) AVAIL shows VRAM, RAM and DISK, AVAIL FUN a wink: send the photo of the VRAM row.
+## 4p. First steps, the pointer, two grey looks and sound (3 December 2026, steps 142 to 146)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Boot the ISO | the Welcome window shows *Prvi koraci · First steps*, page 1 of 5 |
+| 2 | *Dalje · Next* on every page, *Pokaži mi · Show me* on pages 2, 3 and 4 | the Neo menu opens; Neo DOS types `VER`; the next look comes on |
+| 3 | *Gotovo · Done* | Neo DOS shows `TOUR DONE` and `Saved tour=done to ENVARC:` |
+| 4 | Neo menu › *Prvi koraci*, and Help › first line | the tour comes back |
+| 5 | Move the mouse over the ICE desk, white pages and Roots | the pointer is white with a black edge everywhere |
+| 6 | Win+L six times | Neo Silver, ICE, ICE 8, Roots, Grey Office (navy title bars, 3D edges), Clear Grey |
+| 7 | `SOUND` | the HD Audio controller, the codec (Realtek on the WRX80) and *Sound out: line out* or another pin |
+| 8 | Speakers or headphones in the back green jack, then `SOUND TEST` | two soft notes; tell us which jack plays, or if none |
+| 9 | `BOOTLOG sound` | the same two Sound lines |
+
+The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back; 5) the pointer is white with a black edge; 6) Win+L goes through six looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two notes, tell us which jack; 9) BOOTLOG sound has the lines.
 
 ## 5. Tell us
 

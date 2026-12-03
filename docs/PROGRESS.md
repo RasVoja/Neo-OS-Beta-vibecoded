@@ -2889,3 +2889,37 @@ the Threadripper now; their demos and videos come at a milestone.
   and 319.
 - Test: the look boot types `SETENV look office` and `SETENV look mate`.
 - About 60 hours.
+
+## Step 146: sound, the first slice (3 December 2026)
+
+The first slice of Sonic Weapon: an Intel High Definition Audio controller
+(PCI class 04/03), the sound of most PCs, the Threadripper's WRX80 board too.
+
+- Kernel `hda.rs` (x86_64): resets the controller, starts the command and
+  response rings (CORB and RIRB, polled), asks every codec for its audio
+  function group and widgets, and finds the way out by itself: an output pin
+  that is connected (line out first, then speaker, then headphones), and the
+  converter (DAC) behind it through mixers and selectors. It powers the path,
+  picks its connections, opens its amplifiers at 0 dB, turns the pin's output
+  and external amplifier (EAPD) on, and sets 48 kHz, 16 bits, stereo.
+- One output stream plays a one-second buffer through two buffer
+  descriptors and is stopped after the sound's time.
+- Boot log: `Sound: HD Audio controller 8086:2668, codec 1af4:0012.` and
+  `Sound out: line out (pin 0x3) <- 0x2 (converter), 48 kHz, 16 bits,
+  stereo.` (QEMU's numbers; a PC shows its own).
+- Neo DOS: `SOUND` (or `AUDIO`) shows the controller, the codecs and the way
+  out; `SOUND TEST` plays Neo's chime, A (440 Hz) then E (660 Hz), 0.3 s
+  each, a soft triangle wave that fades in and out. Hardware call kinds 8
+  (`HW_SOUND`) and 9 (`HW_CHIME`), console only.
+- ARM: no sound yet (the Raspberry Pi 5 has no HD Audio; it comes with the
+  ARM tester).
+- Not yet: interrupts, more streams at once, volume, recording, a sound
+  service in user mode, ALSA in the Linux box, PipeWire, the theme sounds
+  (steps 609 and 610 can start now), the Gramophone's sound, USB sound.
+- Inspired by: AHI (Amiga, 1996), ALSA (Linux, 1998), the Intel High
+  Definition Audio specification (2004).
+- Test: a boot with QEMU's `intel-hda` and `hda-output` writes the sound to a
+  WAV file; the test finds a tone of about 440 Hz lasting about 0.6 s.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p.
+- Hardware call kinds 8 and 9 (7 is `HW_VIDEO`, step 442).
+- About 200 hours.

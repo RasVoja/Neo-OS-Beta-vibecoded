@@ -81,6 +81,15 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     }
 
     init_disk();
+    // Sound (step 146): an HD Audio controller, its codecs and the way out.
+    match hda::init() {
+        Some(text) => {
+            for line in text.lines() {
+                kprintln!("{}", line);
+            }
+        }
+        None => kprintln!("Sound: no HD Audio controller."),
+    }
     let (look, serbian) = boot_style(info.cmdline(), Some(()));
     let now = clock::unix_seconds();
     let (line, hello) = (bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));

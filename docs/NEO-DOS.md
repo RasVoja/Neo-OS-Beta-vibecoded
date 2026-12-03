@@ -26,6 +26,8 @@ Since 2 December 2026: **the Grim Reaper and `GURU`**. When the system has to st
 
 Since step 142 (3 December 2026): **`TOUR`** opens Dijana's first-steps tour on the desk; it opens by itself at the first start. `TOUR DONE` (or `OFF`) keeps it away at the start (`tour=done` in `ENVARC:`, typed by the desk when you press Skip or Done), `TOUR AGAIN` (or `ON`) brings it back. *Inspired by: the Guided Tour disks (Macintosh, 1984).*
 
+Since step 146 (3 December 2026): **`SOUND`** (or `AUDIO`) shows the sound card (an HD Audio controller), its codecs and the way out the kernel found (line out, speaker or headphones); `SOUND TEST` plays Neo's chime, A then E. *Inspired by: AHI (Amiga, 1996), aplay -l (ALSA, 1998).*
+
 ## Planned: from AmigaDOS
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.

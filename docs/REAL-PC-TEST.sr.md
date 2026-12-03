@@ -287,6 +287,21 @@ Isto kao lista: 1) u Roots izgledu na 1920 x 1080 Gramofon je ispod Kalkulatora;
 | 7 | `AVAIL`, pa `AVAIL FUN` | tabela sa VRAM, RAM i DISK (MiB), pa volumeni; red sa šalom. Pošalji sliku: red VRAM pokazuje koliko Arc B580 otvara procesoru (256 MiB bez Resizable BAR, više sa njim) |
 
 Isto kao lista: 1) LOOKMENU 3 daje ICE 8 i čuva ga; 2) traka naslova ima QL gedžete; 3) Sleep šalje prozor na Traku; 4) RESET pita Restart, Shut down, Cancel; 5) sa A sledeći start prvo pita za izgled, na ICE ekranu podizanja; 6) N to gasi, a stavka Neo menija vraća izbor; 7) AVAIL pokazuje VRAM, RAM i DISK, AVAIL FUN šalu: pošalji sliku reda VRAM.
+## 4p. Prvi koraci, pokazivač, dva siva izgleda i zvuk (3. decembar 2026, koraci 142 do 146)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni ISO | prozor Dobrodošli pokazuje *Prvi koraci · First steps*, stranu 1 od 5 |
+| 2 | *Dalje · Next* na svakoj strani, *Pokaži mi · Show me* na stranama 2, 3 i 4 | otvara se Neo meni; Neo DOS kuca `VER`; dolazi sledeći izgled |
+| 3 | *Gotovo · Done* | Neo DOS pokazuje `TOUR DONE` i `Saved tour=done to ENVARC:` |
+| 4 | Neo meni › *Prvi koraci*, i Pomoć › prvi red | obilazak se vraća |
+| 5 | Pomeraj miš preko ICE desktopa, belih strana i Roots-a | pokazivač je svuda beo sa crnom ivicom |
+| 6 | Win+L šest puta | Neo Srebro, ICE, ICE 8, Roots, Siva kancelarija (teget naslovne trake, 3D ivice), Čisto sivo |
+| 7 | `SOUND` | HD Audio kontroler, kodek (Realtek na WRX80) i *Sound out: line out* ili drugi pin |
+| 8 | Zvučnici ili slušalice u zadnji zeleni priključak, pa `SOUND TEST` | dva meka tona; javi koji priključak svira, ili da nijedan |
+| 9 | `BOOTLOG sound` | ista dva reda Sound |
+
+Isto kao lista: 1) obilazak se otvara na startu; 2) Dalje i Pokaži mi rade; 3) Gotovo ga čuva u ENVARC:; 4) Neo meni i Pomoć ga vraćaju; 5) pokazivač je beo sa crnom ivicom; 6) Win+L ide kroz šest izgleda; 7) SOUND kaže karticu, kodek i pin; 8) SOUND TEST pušta dva tona, javi koji priključak; 9) BOOTLOG sound ima redove.
 
 ## 5. Javi nam
 
