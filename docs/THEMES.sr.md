@@ -180,6 +180,8 @@ Ista pravila kao za ICE Look: programi rade isto, podešavanja pristupačnosti (
 
 ### Siva kancelarija (po Windows NT 4.0 i 2000)
 
+**U ISO-u od koraka 145 (3. decembar 2026), mali pregled:** boje, izdignute 3D ivice i teget naslovna traka (N1, N2); `SETENV look office`, Win+L ili dugme izgleda. Slika: [look-grey-office.png](img/look-grey-office.png).
+
 Za one koji dolaze sa NT-a i 2000-ke i žele trezven, brz, kompaktan sto.
 
 | # | Deo teme | Šta radi | Inspirisano sa (platforma, godina) |
@@ -212,6 +214,8 @@ Za ljubitelje „retro Windows-a”. Oblik stola iz 95-ice već postoji u SymbOS
 | H3 | **Varijanta 95 i ME** | Ista tema sa Start dugmetom i trakom zadataka, deli okvire sa SymbOS Look-om | Windows 95 (Microsoft, 1995), Windows ME (Microsoft, 2000) |
 
 ### Čisto sivo (po MATE-u i GNOME 2)
+
+**U ISO-u od koraka 145 (3. decembar 2026), mali pregled:** boje i zeleno-siva oznaka izbora (E1); `SETENV look mate`, Win+L ili dugme izgleda. Slika: [look-clear-grey.png](img/look-clear-grey.png).
 
 Poznato korisnicima Linux desktopa: kompaktno, mirno, sivo sa zelenkasto-sivim dodirom.
 

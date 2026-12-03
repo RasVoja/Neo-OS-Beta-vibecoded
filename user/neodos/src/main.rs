@@ -2658,15 +2658,24 @@ fn set_var(arg: &str) {
     if name.eq_ignore_ascii_case("look") {
         let ice = ["ice", "ql", "icelook"].iter().any(|w| text.eq_ignore_ascii_case(w));
         let roots = ["roots", "rasta", "reggae"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        // Step 145: Grey Office (after NT 4.0 and 2000) and Clear Grey
+        // (after MATE), a small preview each.
+        let grey =
+            ["greyoffice", "grey", "office", "nt", "sivakancelarija"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        let clear = ["cleargrey", "clear", "mate", "cistosivo"].iter().any(|w| text.eq_ignore_ascii_case(w));
         let look = if ice {
             1
         } else if roots {
             2
+        } else if grey {
+            3
+        } else if clear {
+            4
         } else {
             0
         };
         neo_rt::set_look(look);
-        let name = ["Neo Silver", "ICE Look", "Roots"][look as usize];
+        let name = ["Neo Silver", "ICE Look", "Roots", "Grey Office", "Clear Grey"][look as usize];
         println!("Look: {} (Neo+L switches it at once)", name);
     }
 }
