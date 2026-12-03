@@ -160,7 +160,7 @@ extern "C" fn exception(frame: &mut Frame, kind: u64) {
             return;
         }
         let detail = if ec == 0x20 || ec == 0x24 { far } else { esr };
-        crate::process::stop(exception_class_name(ec), frame.elr, detail);
+        crate::process::stop(exception_class_name(ec), ec, frame.elr, detail);
     }
     if kind == 4 && ec == 0x3C {
         BREAKPOINTS.fetch_add(1, Ordering::Relaxed);
@@ -203,6 +203,7 @@ extern "C" fn exception(frame: &mut Frame, kind: u64) {
             crate::kprintln!();
         }
     }
+    crate::set_guru(ec, frame.elr);
     panic!("unhandled CPU exception: {}", exception_class_name(ec));
 }
 

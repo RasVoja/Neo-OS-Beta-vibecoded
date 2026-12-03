@@ -1964,6 +1964,27 @@ where the boot stopped, so:
    system culture (Jamaica, 1950s on), `fortune` (Unix, 1979), *After
    Dark* (Mac, 1989). About 7 person-months. See
    [RASTA-THEME.md](RASTA-THEME.md).
+35. Guru Meditation and the Grim Reaper on the desk (planned 2 December
+   2026, HIGH priority, first part done in Neo DOS and the kernel),
+   steps 490 to 494, no new programs: 490 the Grim Reaper window: when a
+   program on the desk is stopped, its window turns into a calm
+   requester in the theme's colours (never red, never blinking, never
+   takes the keyboard) with the program, the reason and the Guru
+   number, and Continue, Restart, Details and Copy report; 491 Details:
+   registers and a stack trace (frame pointers, names from the ELF when
+   it has them) and *Save report* as a text file for bug reports; 492
+   services and drivers: Guardian (step 358) restarts a crashed service
+   and the Bar shows one quiet note instead of a window; 493 the kernel
+   Guru screen in the desk's font, with the Serbian line, the number
+   kept on RAD: and shown once at the next start ("Last time the
+   system stopped: Guru Meditation #8000000E..."), as the Amiga showed
+   the Guru after a reset; 494 Settings (Calm, the default; Classic, the
+   red frame for fans, off with reduced motion; Quiet, one line), help,
+   a demo page and a video at a milestone. Inspired by: Guru Meditation
+   (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS
+   4.0, Hyperion Entertainment, 2006). About 4 person-months. See
+   [AMIGA.md](AMIGA.md) A11.
+
 
 ## Reset keys and console print lock
 
@@ -2363,6 +2384,7 @@ The owner's priorities after the fifth report ("equality of the scripts").
 - `RAM:` (your scratch disk) and `RAD:` (kept for the system and documents) as volumes in memory (docs/RAD.md, level 1). They grow and shrink with their files: RAM: up to a quarter of free memory, RAD: up to an eighth of all memory, each at most 64 MiB in this level. Every file has a CRC-32; a damaged file is not handed out. `AVAIL RAM:`, `AVAIL RAD:`, `MEM` show them; `DIR`, `TYPE`, `COPY`, `WRITE`, `DELETE` work on them. Kernel call 42 op 2 tells how much a volume holds. Inspired by: RAM: and RAD: (Amiga, 1985 and 1987).
 - AVAIL and MEM say "Memory" for the memory itself, so it is not mixed up with the RAM: volume.
 - Next for RAD:: level 3 (keeps its files across a restart Neo starts itself), then ENVARC: on RAD: and booting from RAD:.
+
 ## Step 139: resize by the edges, double click to maximize
 
 The owner asked (29 November 2026) that windows change size by their
@@ -2390,6 +2412,15 @@ edges and corners, and that a double click on the title bar maximize.
 - Finished 2 December 2026: the size counts the pointer's last place when the
   button goes up (a quick move and release can come in one report), the
   display's control port holds 256 reports so no press or release is lost.
+
+## Guru Meditation and the Grim Reaper (2 December 2026)
+
+- A program the system stops gets a **Guru Meditation** number: the first half is what went wrong (the CPU exception on x86_64, the exception class on AArch64), the second the low half of the address. The kernel log says `Grim Reaper: Guru Meditation #0000000E.0000004D; the system carries on.` and keeps the last report (kernel call 28, `HW_LAST_STOP` = 5).
+- Neo DOS shows the **Grim Reaper box** after `... was stopped by the system`: the program, the reason, where, the number, and what to do. `GURU` shows it again with the count since start, `GURU AGAIN` runs the program again, `GURU OFF` and `GURU ON` switch between one line and the box. Calm on purpose: no red, no blinking, nothing to click away.
+- A kernel stop ends with a framed *Software Failure* box and a number with bit 31 set (a dead end, as on the Amiga): the CPU exception and address, or the source line for a panic in the kernel's own code; the real reason stays first and *Don't panic* last.
+- Tests: the boot tests check the number on both machines, the box, `GURU`, `GURU OFF` and `GURU AGAIN`.
+- Next: the Grim Reaper window on the desk, steps 490 to 494 (roadmap item 35). Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).
+
 ## Step 149 (early): the ICE Look, changed on the fly
 
 The owner asked (29 and 30 November 2026) for the ICE Look as the next

@@ -122,7 +122,12 @@ console and a boot test in CI.</li>
 <li>CPU exceptions, own page tables, stack guard page, all physical
 memory managed, kernel heap, timer, preemptive scheduler.</li>
 <li>Programs in user mode, one address space each; a crash stops only
-that program.</li>
+that program, and the <strong>Grim Reaper</strong> box in Neo DOS says
+which, why and where, with its <strong>Guru Meditation</strong> number
+(<code>GURU</code>, <code>GURU AGAIN</code>, <code>GURU OFF</code>); a
+kernel stop shows a calm <em>Software Failure</em> box with the number.
+<em>Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper
+(AmigaOS 4.0, 2006).</em> See <a href="AMIGA.html">AMIGA.md</a> A11.</li>
 <li>Named message ports and capabilities; shared-memory rings for large
 messages.</li>
 <li>Rust runtime (<code>neo-rt</code>), ELF loader, programs loaded from
@@ -1340,11 +1345,49 @@ Gameface (Google, 2023).</li>
 <li>Coding steps 355 to 360, about 11.5 person-months. New modes, no new
 programs.</li>
 </ul>
+<p><strong>The progress bar follows the theme</strong> (added 2 December
+2026; details and credits in <a
+href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, PB1 to PB7)</p>
+<ul>
+<li><strong>Themed progress bar [lite]:</strong> the Neo Kit ProgressBar
+takes track, fill, border, shape and style from the theme file, with a
+style for every look (segmented blocks in Grey Office, a moving shine in
+Glass, loading stripes in Spectrum...). Today only the <em>Hello</em>
+window has a bar, a fixed amber one. Inspired by: MUI preferences
+(Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000
+(Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).</li>
+<li><strong>Your own bar [lite]:</strong> "as the theme" or any style,
+colour, thickness and text, kept in <code>ENV:</code>; a still bar with
+words under <em>Reduced motion</em>; progress on the program's Bar
+button and in Neo DOS; the resident (Dijana, the Snake) adds its own
+touch to the bar. Inspired by: Windows 7 taskbar progress (Microsoft,
+2009), Unity launcher (Canonical, 2010).</li>
+<li>Coding steps 436 and 437, about 1 person-month.</li>
+</ul>
 <p><strong>Inspiration lists</strong></p>
 <ul>
 <li>AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC
 OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix
 habits: see the plan pages below.</li>
+</ul>
+<h3 id="roots-look-and-root-sounds-added-30-november-2026">Roots look
+and Root Sounds (added 30 November 2026)</h3>
+<ul>
+<li><strong>Roots look</strong> (optional, never the default): red, gold
+and green stripes on vinyl black, sand and palm wood; record-crate
+icons; three backdrops <em>Roots and vinyl</em>; a turntable skin for
+Gramophone; Dijana in sunglasses and a knitted cap; Neo DOS eggs
+<code>ONELOVE</code>, <code>ROOTS</code>, <code>DUB</code>,
+<code>SKANK</code>, <code>IRIE</code>; <em>Dub waves</em> screen saver.
+Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s),
+sound system culture (Jamaica, 1950s on), <code>fortune</code> (Unix,
+1979).</li>
+<li><strong>Root Sounds</strong> pack: songs and credits from Root Label
+/ LTDFM Music Global, a separate non-GPL package outside the base ISO,
+only with the label's written permission; can be switched off or
+removed.</li>
+<li>Coding steps 382 to 388, about 7 person-months (<a
+href="RASTA-THEME.html">RASTA-THEME.md</a>).</li>
 </ul>
 <h2 id="3b-moved-from-pro-to-lite-27-november-2026">3b. Moved from Pro
 to Lite (27 November 2026)</h2>
@@ -1632,6 +1675,9 @@ Platinum OS</em> (small type, planned with the platinum piece, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
 in About and at the end of the videos. The motto <em>Every idea has its
 place</em> stays with DreamCatcher.</li>
+<li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
+(Unless you catch a Grim Reaper, and even then only that one program
+goes.)</em></li>
 <li><strong>Neo Zen</strong> (added 30 November 2026): ten lines on how
 we build it, slogan <em>Neo Zen: less waiting, more making</em>, moniker
 <em>the calm OS</em>; how NBPOS stands against Windows 11 and Linux
@@ -1639,9 +1685,19 @@ today, honestly: <a href="NEO-ZEN.html">NEO-ZEN.md</a>, <a
 href="COMPARISON.html">COMPARISON.md</a>. Inspired by: Zen of Amiga (Amiga
 users), Amiga User Interface Style Guide (Commodore, 1991), The Zen of
 Python (2004).</li>
+<li><strong>Eye candy by GPU class</strong> (added 2 December 2026,
+MID): profiles Off, Calm (default) and Full plus Custom, GPU classes 0
+to 3 (no driver, integrated, older dedicated, modern dedicated), 36
+effects each with cost and credit, an effect budget bar, a watchdog that
+steps down and says so, Win+Shift+F12 to switch all off; <em>quality is
+free, motion is chosen</em>: <a href="EYE-CANDY.html">EYE-CANDY.md</a>.
+Inspired by: KDE Plasma KWin effects (KDE 4.0, 2008 onward), MUI (Stefan
+Stuntz, Amiga, 1993), Compiz (Linux, 2006), Exposé (Mac OS X 10.3,
+2003), Aero (Windows Vista, 2007), Galaksija (Yugoslavia, 1983).</li>
 </ul>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NEO-ZEN.html">NEO-ZEN.md</a> · <a
+href="EYE-CANDY.html">EYE-CANDY.md</a> · <a
 href="COMPARISON.html">COMPARISON.md</a> · <a
 href="NETWORK-DATA.html">NETWORK-DATA.md</a> · <a
 href="AMIGA.html">AMIGA.md</a> · <a

@@ -293,10 +293,17 @@ svejedno</td>
 <td><code>CPU</code></td>
 <td>na Threadripper PRO 3945WX: <strong>24 processors running of 24
 listed</strong> (12 jezgara, po dve niti), svaki sa nekim poslovima iz
-samoprovere (<code>neo.test</code>) ili 0 pri običnom startu</td>
-<td>ispis <code>CPU</code> i <code>BOOTLOG SMP</code></td>
+samoprovere (<code>neo.test</code>) ili 0 pri običnom startu (već
+provereno u ranijim izveštajima, kao i <code>USB</code>)</td>
+<td>ispis <code>CPU</code></td>
 </tr>
 <tr class="odd">
+<td><code>BOOTLOG SMP</code> (novi test)</td>
+<td>jedan red: <strong>SMP: 24 processors listed, 24 running (local APIC
+IDs …)</strong>, bez „did not start" i bez „only the first is used"</td>
+<td>fotografiju tog reda</td>
+</tr>
+<tr class="even">
 <td>Brzo vuci prozor po ekranu</td>
 <td>glatkije nego pre: ekran se sad piše u naletima
 (write-combining)</td>
@@ -324,7 +331,7 @@ da probaš od koraka 126 do 130 (29. novembar 2026)</h2>
 <td>poslednji red: <strong>24 of 24 with a block, TSS and syscall stack
 of their own</strong> (svaki procesor ima svoj blok, TSS i syscall
 stek)</td>
-<td>ispis <code>CPU</code> i <code>BOOTLOG SMP</code></td>
+<td>ispis <code>CPU</code></td>
 </tr>
 <tr class="even">
 <td>Brzo vuci prozor programa (<code>RUN hello-window</code>)</td>
@@ -530,6 +537,12 @@ stick); uporedi sa onim što je uključeno.</p></li>
 <li><p>Veličina prozora: povuci donji desni ugao prozora (ili desnu ili
 donju ivicu) da bude veći ili manji; dupli klik na naslovnu traku:
 prozor popuni radnu površinu; još jedan dupli klik: vraća se.</p></li>
+<li><p>ICE Look (korak 149): u Neo DOS-u otkucaj
+<code>SETENV look ice</code>: cela radna površina dobija QL boje (crna
+površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi
+dalje; <strong>Win+L</strong> prebacuje tamo-amo;
+<code>SETENV SAVE look ice</code> ga čuva za sledeći start (do restarta
+na računaru bez Neo diska).</p></li>
 </ol>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na

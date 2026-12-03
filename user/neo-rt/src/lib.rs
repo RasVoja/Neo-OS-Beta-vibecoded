@@ -350,6 +350,10 @@ pub const HW_CPU: u64 = 2;
 pub const HW_TASKS: u64 = 3;
 /// The system's release, build and kernel version, for VER (step 137).
 pub const HW_VERSION: u64 = 4;
+/// The Grim Reaper report on the last program the system stopped, one
+/// `field value` a line: name, reason, at, detail, guru, stopped. Empty
+/// when none was stopped. Inspired by: the Grim Reaper (AmigaOS 4.0, 2006).
+pub const HW_LAST_STOP: u64 = 5;
 
 /// Gives a program an AmigaOS-style version string, `$VER: name 0.6
 /// (29.11.2026)`, that `VER <program>` in Neo DOS finds inside the file.

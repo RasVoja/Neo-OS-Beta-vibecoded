@@ -16,7 +16,8 @@ Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi s
 | `KNIGHT` | „Ni! Ni! Ni! Bring us a shrubbery.“ | **u ISO-u danas** |
 | **5 klikova** na Dijanu u HTML demou | platinasta loptica (Boing loptica) upadne i skače | u demoima danas |
 | `SILLY` u Neo DOS-u, ili Neo taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
-| pad jezgra (kernel panic) | posle pravog razloga: „Don't panic: something went wrong with the universe.“ | u planu |
+| pad jezgra (kernel panic) | posle pravog razloga miran okvir *Software Failure* sa Guru Meditation brojem, pa: „Don't panic: something went wrong with the universe.“ | **u ISO-u danas** |
+| `GURU` u Neo DOS-u | Grim Reaper okvir za poslednji zaustavljeni program; ako ga nema: „Nothing to meditate on.“ („Nema o čemu da se meditira.“) | **u ISO-u danas** |
 
 Svaka stavka je opisana dole, sa poreklom.
 
@@ -51,7 +52,7 @@ Neo Boing Platinum OS je **inspirisan sistemom Plan 9 from Bell Labs**, namerno:
 | Gde | Šta | Stanje |
 | --- | --- | --- |
 | Neo DOS | `PLAN9` iscrta leteći tanjir u ASCII-ju i kaže „Greetings, my friend. We are all interested in the future.“ i „Nismo iz svemira, ali naš sistem jeste.“ | **u ISO-u danas** |
-| Pad jezgra (kernel panic) | posle tehničkih redova još jedan: „Don't panic: something went wrong with the universe.“ (Plan 9 sreće *Autostoperski vodič kroz galaksiju*). Pravi razlog je uvek prvi. Font samog jezgra ima samo ASCII slova, pa srpski red, „Ne paniči: nešto je pošlo naopako sa svemirom.“, dolazi sa ekranom greške na stolu | **u ISO-u danas** |
+| Pad jezgra (kernel panic) | posle tehničkih redova još jedan: „Don't panic: something went wrong with the universe.“ (Plan 9 sreće *Autostoperski vodič kroz galaksiju*). Pravi razlog je uvek prvi. Font samog jezgra ima samo ASCII slova, pa srpski red, „Ne paniči: nešto je pošlo naopako sa svemirom.“, dolazi sa ekranom greške na stolu. Od 2. decembra 2026 prvi dolazi uokviren okvir *Software Failure* sa **Guru Meditation** brojem (mirno: bez crvene, bez treptanja), vidi [AMIGA.sr.md](AMIGA.sr.md) A11. Inspirisano: Guru Meditation (AmigaOS 1.x, 1985) | **u ISO-u danas** |
 | Ekran greške (sto) | tanjir polako preleti preko vrha ekrana greške, Dijana ga gleda | u planu |
 
 ## Rat svetova

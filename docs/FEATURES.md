@@ -32,7 +32,7 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 
 - Fortress kernel boots on x86_64 and AArch64 (QEMU), with a serial console and a boot test in CI.
 - CPU exceptions, own page tables, stack guard page, all physical memory managed, kernel heap, timer, preemptive scheduler.
-- Programs in user mode, one address space each; a crash stops only that program.
+- Programs in user mode, one address space each; a crash stops only that program, and the **Grim Reaper** box in Neo DOS says which, why and where, with its **Guru Meditation** number (`GURU`, `GURU AGAIN`, `GURU OFF`); a kernel stop shows a calm *Software Failure* box with the number. *Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).* See [AMIGA.md](AMIGA.md) A11.
 - Named message ports and capabilities; shared-memory rings for large messages.
 - Rust runtime (`neo-rt`), ELF loader, programs loaded from a disk image.
 - User-mode services: console, keyboard (PS/2, virtio-input), framebuffer display, virtio block device with a file system that can be written.
@@ -443,6 +443,7 @@ The official leitmotiv, since 29 November 2026:
 - **Ease of look:** calm, readable screens (Neo Silver, First Desk, ICE Look). **Ease of feel:** the same keys and menus everywhere, Dijana who never interrupts. **Ease of work:** one program per job, more inside it. **Real fun:** games, retro, Hidden Treasure.
 - Slogans that go with it: *Just open the toolbox and work.* · *The best files are yours to view, use and make.* · *Jack of all trades.* · *Easy keeping of your data.* · *A trip through time: back to the past, easy; back to the future.* (Time Traveller, [BACKUP.md](BACKUP.md))
 - Where it appears: under the title of the README and in the brochure; on the **splash screen** under the name *Neo Boing Platinum OS* (small type, planned with the platinum piece, [EASTER-EGGS.md](EASTER-EGGS.md)); on the first-start welcome, in About and at the end of the videos. The motto *Every idea has its place* stays with DreamCatcher.
+- With the Grim Reaper (added 2 December 2026): *Fast. Safe. Works. (Unless you catch a Grim Reaper, and even then only that one program goes.)*
 - **Neo Zen** (added 30 November 2026): ten lines on how we build it, slogan *Neo Zen: less waiting, more making*, moniker *the calm OS*; how NBPOS stands against Windows 11 and Linux today, honestly: [NEO-ZEN.md](NEO-ZEN.md), [COMPARISON.md](COMPARISON.md). Inspired by: Zen of Amiga (Amiga users), Amiga User Interface Style Guide (Commodore, 1991), The Zen of Python (2004).
 - **Eye candy by GPU class** (added 2 December 2026, MID): profiles Off, Calm (default) and Full plus Custom, GPU classes 0 to 3 (no driver, integrated, older dedicated, modern dedicated), 36 effects each with cost and credit, an effect budget bar, a watchdog that steps down and says so, Win+Shift+F12 to switch all off; *quality is free, motion is chosen*: [EYE-CANDY.md](EYE-CANDY.md). Inspired by: KDE Plasma KWin effects (KDE 4.0, 2008 onward), MUI (Stefan Stuntz, Amiga, 1993), Compiz (Linux, 2006), Exposé (Mac OS X 10.3, 2003), Aero (Windows Vista, 2007), Galaksija (Yugoslavia, 1983).
 
