@@ -446,7 +446,8 @@ expect "^BOOT: read only."
 expect "^Memory: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
 # AVAIL BOOT: only that volume (one RAM line in the whole run, from AVAIL).
-[ "$(grep -c "^Memory available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
+# AVAIL and AVAIL FUN list RAM; AVAIL BOOT: and AVAIL VRAM do not.
+[ "$(grep -c "^Memory available:" "$log")" -eq 2 ] || fail "AVAIL BOOT: or AVAIL VRAM listed RAM too"
 # Step 442: AVAIL the Amiga way, VRAM (CHIP), RAM (FAST) and DISK; QEMU's
 # VGA shows 16 MiB on the PCI bus.
 expect "^Type    Available     In use    Maximum  (MiB)"
