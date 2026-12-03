@@ -351,6 +351,14 @@ One optional look, **[lite]**, never the default, low priority; details, tone ru
 - **Tone:** a retro look about engineering, optics and space-age optimism; it neither praises nor condemns any state. No emblems, flags, hammer and sickle, party slogans or leaders; Robotron and Carl Zeiss only in the credits. Yugoslavia was not in the Eastern Bloc, so the Galaksija, the Yugo and self-management go to a later theme of their own, *Yugonostalgia*.
 - Inspired by: VEB Kombinat Robotron (GDR, 1969 to 1990), the U880 Z80 clone (GDR, about 1980), KC 85 with CAOS (GDR, 1984 to 1988), the U61000 megabit chip (GDR, 1988), Sputnik 1 (USSR, 1957), Carl Zeiss Jena planetarium projectors (from 1923), East European space-age posters (1957 to the 1980s).
 
+## Yugonostalgia: Yugoslav computers and everyday life (added 3 December 2026)
+
+One optional look, **[lite]**, never the default, low priority; details, tone rules and credits in [YUGONOSTALGIA.md](YUGONOSTALGIA.md). Small preview: [yugonostalgia.svg](img/yugonostalgia.svg). Apart from Osternostalgie, because Yugoslavia was non-aligned and not in the Eastern Bloc.
+
+- **Yugonostalgia** (J1 to J11): small-car orange, mustard, olive, cream and walnut veneer; windows like 1980s radio and TV sets with piano-key gadgets; Neo DOS in a Galaksija mode (`READY`, with Orao, Pecom and TIM-011 palettes); a *push to start* busy pointer; the self-management progress bar (*Workers' council: approved*); the relay baton when copying; a TV test card and *End of programme. Good night.*; a 1980s record-label Gramophone skin; the **non-aligned window** that snaps to the middle; Dijana on the Adriatic; every language of the former Yugoslavia up front, Latin and Cyrillic.
+- **Tone:** warm memory, not a political message; no flags, coats of arms or the red star, no portraits, no 1990s wars, equal warmth for every republic; brand names only in the credits.
+- Inspired by: Galaksija (Voja Antonić, 1983), Lola 8 and TIM-011 (Mihajlo Pupin Institute, 1980s), Pecom (Ei Niš, 1985), Orao (PEL Varaždin, 1984), Iskra Delta Partner (1983), the Zastava small cars (1955 and 1980), the Relay of Youth (1945 to 1987), the Non-Aligned Movement (Belgrade, 1961), JRT test cards.
+
 ## The pointer (added 29 November 2026)
 
 The pointer is part of every theme file, so a look brings its own pointer, but some rules hold in every theme:
@@ -389,6 +397,8 @@ Coded 3 December 2026 (steps 382 to 384): the three backdrops, Roots icons in th
 
 **Planned for Osternostalgie:** one more tab in the same demo (the crayon desk, the plan bar, Neo DOS in KC mode, Robi and the Sputnik beep beep beep) and a short video, EN and SR apart; made with step 418, at a milestone. Now only the small preview [osternostalgie.svg](img/osternostalgie.svg).
 
+**Planned for Yugonostalgia:** one more tab in the same demo (the veneer desk, Galaksija mode, the pushed car, the workers' council bar, the non-aligned window) and a short video, EN and SR apart; made with step 586, at a milestone. Now only the small preview [yugonostalgia.svg](img/yugonostalgia.svg).
+
 Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): the demo page is drawn in the ICE Look, and has a switch between ICE 4, ICE 8 and ICE High Colour. Made when step 267 is coded.
 
 ## Coding steps and estimate
@@ -420,6 +430,7 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 381 | The three looks in the theme picker, the brand check in the theme and skin tools, help pages, the demo tabs and the video at the next milestone |
 | 382 to 389 | Brass Works (382), Anarcho (383), skins for system programs and one visualisation per theme (384), then Pass it on, the Library, Strongroom, Beehive and Station, Zine mode, eggs, picker, help and demo (385 to 389); details in [RETROFUTURE.md](RETROFUTURE.md) |
 | 412 to 418 | Osternostalgie: the look (412), Neo DOS KC mode (413), the five-year plan bar and Sputnik (414), Planetarium, Laser show and the lens (415), the cassette-deck skin (416), Comrade Robi, Dijana the cosmonaut and the eggs (417), picker, tone check, help and demo (418); details in [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md) |
+| 580 to 586 | Yugonostalgia: the look (580), Neo DOS Galaksija mode (581), push-to-start pointer, self-management bar and relay baton (582), test card and record-label skin (583), the non-aligned centre snap and Dijana on the Adriatic (584), eggs (585), picker, languages, tone check, help and demo (586); details in [YUGONOSTALGIA.md](YUGONOSTALGIA.md) |
 
 About **2.5 person-months**: ICE Look 0.5 and SymbOS Look 0.5 on top of the theme file (the fonts are the largest part), and 1.5 for step 269.
 
@@ -434,3 +445,5 @@ Retrofuture, steps 382 to 389: about **12 person-months** (the two looks 1.75, s
 See also [LOOK-AND-KIT.md](LOOK-AND-KIT.md), [NEO-BASIC.md](NEO-BASIC.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md).
 
 Osternostalgie, steps 412 to 418: about **3 person-months**, low priority ([OSTERNOSTALGIE.md](OSTERNOSTALGIE.md), section 6). They need steps 222 to 224. No new programs.
+
+Yugonostalgia, steps 580 to 586: about **3 person-months**, low priority ([YUGONOSTALGIA.md](YUGONOSTALGIA.md), section 5). They need steps 222 to 224; J11 rests on steps 372 to 374. No new programs.

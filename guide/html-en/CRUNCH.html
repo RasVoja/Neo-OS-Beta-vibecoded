@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Intelligent Crunch: system and user compression</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="intelligent-crunch-system-and-user-compression">Intelligent
+Crunch: system and user compression</h1>
+<p><strong>English</strong> · <a href="../html-sr/CRUNCH.sr.html">Srpski</a> · Plan,
+3 December 2026. Everything on this page is <strong>[lite]</strong>. The
+owner approved steps 508 to 514 on 3 December 2026; no code yet.</p>
+<p>Inspired by: V.42bis (ITU-T, modems, 1989); Stacker (Stac
+Electronics, MS-DOS, 1990) and DoubleSpace (Microsoft, MS-DOS 6.0,
+1993); zstd in Btrfs (Linux 4.14, 2017); CompactOS and
+<code>compact /exe:lzx</code> (Windows 10, 2015); the 7-Zip BCJ2 filter
+(Igor Pavlov, 2001+); JPEG XL lossless JPEG transcoding (2021); Turbo
+Imploder and PowerPacker (Amiga, late 1980s, decrunch with flashing
+colours); XPK libraries (Amiga, early 1990s, system-wide modular
+compressors); Shrinkler (Amiga demoscene, 2014). Existing Neo rule
+(2026-11-04): <strong>no crunching of individual EXE files</strong> in
+the system, because it breaks shared memory and signing.</p>
+<p>Serbian angle: the Serbian UI calls the mode "Sabij" (EN "Crunch");
+Dijana reports "I saved you 3.2 GB this month"; a nod to the Galaksija
+and its cassette deck, where every byte mattered; easter egg
+<code>CRUNCH /GALAKSIJA</code> shows how many cassettes your disk would
+need.</p>
+<h2 id="how-it-works-short">How it works (short)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What</th>
+<th>Algorithm</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>System (read-only image)</td>
+<td>kernel, programs, libraries</td>
+<td>EROFS/SquashFS, LZMA2 + x86/ARM BCJ filter, or zstd</td>
+<td>OS, always</td>
+</tr>
+<tr class="even">
+<td>Backups (Time Machine "Vremeplov")</td>
+<td>copies, versions</td>
+<td>zstd -19 --long + deduplication</td>
+<td>OS, always</td>
+</tr>
+<tr class="odd">
+<td>Installs (neopak)</td>
+<td>program packages</td>
+<td>xz + BCJ, signed after compression</td>
+<td>OS, always</td>
+</tr>
+<tr class="even">
+<td>Program data</td>
+<td>ENV:, logs, cache, databases</td>
+<td>zstd level 1-3 (LZ4 for hot data)</td>
+<td>OS, when it pays off (trial compression)</td>
+</tr>
+<tr class="odd">
+<td>User files</td>
+<td>documents, WAV, BMP, CSV...</td>
+<td>zstd, chosen level</td>
+<td><strong>user</strong> ("Crunch"), only where it makes sense</td>
+</tr>
+<tr class="even">
+<td>Going out</td>
+<td>USB, network, mail</td>
+<td>uncompressed</td>
+<td>user may choose "send crunched"</td>
+</tr>
+</tbody>
+</table>
+<p>The OS compresses everything it writes itself (system, backups,
+installs, program data). Before compressing it takes a 64 KB sample: if
+the gain is under 5%, the file is marked incompressible and left alone.
+The user gets "Crunch" for their own files, but only for extensions
+where it makes sense. Everything that leaves the machine (USB, network)
+goes out uncompressed unless the user chooses otherwise.</p>
+<h2 id="architecture-crunchlibrary-homage-to-amiga-xpk">Architecture:
+crunch.library (homage to Amiga XPK)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Amiga model</th>
+<th>Neo solution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Master library</td>
+<td>xpkmaster.library</td>
+<td><code>crunch.library</code> (Rust service, one API for every
+program)</td>
+</tr>
+<tr class="even">
+<td>Four-letter sublibraries</td>
+<td>xpkNUKE, xpkSQSH, xpkIMPL...</td>
+<td><code>ZSTD</code>, <code>LZ4F</code>, <code>LZMX</code> (LZMA2+BCJ
+x86/ARM), <code>FLAC</code>, <code>JXLT</code> (JPEG XL lossless),
+<code>BROT</code> (Brotli for web), <code>SHRK</code> (Shrinkler,
+transfer only)</td>
+</tr>
+<tr class="odd">
+<td>Choice by file type</td>
+<td>(manual)</td>
+<td><code>ENV:crunch/types</code>: text and logs → ZSTD, EXE/ELF → LZMX,
+WAV → FLAC, JPG → JXLT (manual only), hot data → LZ4F, already
+compressed → none</td>
+</tr>
+<tr class="even">
+<td>Mode 0-100</td>
+<td>XPK "mode" (speed vs ratio)</td>
+<td>same 0-100 number, mapped to the algorithm level</td>
+</tr>
+<tr class="odd">
+<td>Old format detection</td>
+<td>XFD (xfdmaster.library)</td>
+<td><code>uncrunch</code> reads Imploder, PowerPacker, XPK, Shrinkler,
+ZIP, GZ, 7Z, ZST (decompress only)</td>
+</tr>
+<tr class="even">
+<td>Transparent on disk</td>
+<td>XFH handler</td>
+<td>the Neo FS layer uses the same library (step 508)</td>
+</tr>
+<tr class="odd">
+<td>Settings</td>
+<td>XPK prefs</td>
+<td><code>ENV:crunch</code> + a Settings panel and File &gt; Crunch</td>
+</tr>
+<tr class="even">
+<td>Security</td>
+<td>(did not exist)</td>
+<td>signed sublibraries, memory-safe decoders (Rust), isolated
+service</td>
+</tr>
+</tbody>
+</table>
+<p>Programs do not need to know compression themselves: they call
+<code>crunch.library</code> and get every method, as on the Amiga, where
+every XPK-aware program instantly gained each new packer. A new method
+is just a new signed sublibrary. The same code serves the file system
+for transparent compression, Vremeplov for backups and the user for
+manual "Crunch". For old Amiga files <code>uncrunch</code> works like
+XFD, so a disk full of Imploder programs opens directly.</p>
+<h2 id="extensions">Extensions</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Crunched (makes sense)</th>
+<th>Not crunched (already compressed)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TXT, LOG, CSV, JSON, XML, SVG, HTML, MD</td>
+<td>JPG, PNG, GIF, WEBP, AVIF, HEIC</td>
+</tr>
+<tr class="even">
+<td>BMP, uncompressed TIFF, PSD, RAW (some)</td>
+<td>MP3, AAC, OGG, OPUS, FLAC</td>
+</tr>
+<tr class="odd">
+<td>WAV, AIFF</td>
+<td>MP4, MKV, MOV, WEBM</td>
+</tr>
+<tr class="even">
+<td>EXE, DLL, ELF, SO (file-system layer only, not UPX)</td>
+<td>ZIP, 7Z, RAR, GZ, XZ, ZST</td>
+</tr>
+<tr class="odd">
+<td>ISO, IMG, VHD, databases (SQLite)</td>
+<td>DOCX, XLSX, PPTX, ODT, EPUB, JAR, APK (ZIP inside)</td>
+</tr>
+</tbody>
+</table>
+<p>The left column compresses well (text, raw images and sound,
+executables and disk images). The right column is already compressed,
+including Office and ODF documents that are ZIP inside; "Crunch" is not
+offered for them.</p>
+<h2 id="steps-508-to-514-approved-3-december-2026">Steps 508 to 514
+(approved 3 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>508</td>
+<td><code>crunch.library</code> + ZSTD/LZ4F/LZMX sublibraries, mode
+0-100, and a Neo FS layer (like XFH): transparent per-block compression,
+trial compression and an "incompressible" flag</td>
+<td>~2.5 pm</td>
+</tr>
+<tr class="even">
+<td>509</td>
+<td>Data classes: system (LZMA2+BCJ or zstd), Vremeplov (zstd --long +
+dedup), neopak (xz+BCJ), program data (zstd 1-3)</td>
+<td>~1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>510</td>
+<td>User "Crunch / Uncrunch": right click, icon on the Bar, pull-down
+menu item (File &gt; Crunch), Info window shows savings, extension list
+in ENV:</td>
+<td>~1.5 pm</td>
+</tr>
+<tr class="even">
+<td>511</td>
+<td>Uncompressed going out: copying to USB, network and mail
+decompresses; option "Send crunched (.zst / .7z)"</td>
+<td>~1 pm</td>
+</tr>
+<tr class="odd">
+<td>512</td>
+<td>EXE/ELF policy: BCJ filter in the file-system layer for system and
+neopak; for moving a single program, manual <code>SHRK</code>
+(Shrinkler) or UPX, off by default, with a warning</td>
+<td>~1 pm</td>
+</tr>
+<tr class="even">
+<td>513</td>
+<td>Neo DOS: <code>CRUNCH</code> (METHOD=ZSTD MODE=80),
+<code>UNCRUNCH</code> (XFD-style), <code>CRUNCH INFO</code>; Dijana
+monthly report; docs SR+EN, tests, demo HTML and video plan</td>
+<td>~1 pm</td>
+</tr>
+<tr class="odd">
+<td>513a</td>
+<td>Retro "Imploder" touch (optional): while Crunch runs, the screen
+border flashes colours like an Amiga decrunch; off by default</td>
+<td>within 513</td>
+</tr>
+<tr class="even">
+<td>514</td>
+<td>Smart for already-compressed (optional, user only): JPG through JPEG
+XL lossless (~20% smaller, bit-exact restore), WAV to FLAC; export
+restores the original</td>
+<td>~1.5 pm</td>
+</tr>
+</tbody>
+</table>
+<p>About 10 person-months in total (estimate). Every step follows the
+new-feature rule: icon or Start menu entry plus a pull-down menu item,
+docs SR+EN, "Inspired by", demo plan.</p>
+<h2
+id="answer-is-there-anything-better-than-zip-maximum-for-exe-files">Answer:
+is there anything better than ZIP maximum for EXE files?</h2>
+<p>Measured in the cloud container on 2026-12-03 on five Linux x86-64
+programs (git, python3.12, zstd, xz, bash; 14.7 MB total), single
+thread. Decompression speeds include process startup, so they are lower
+than real ones.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Compressor</th>
+<th>Size vs original</th>
+<th>vs ZIP max</th>
+<th>Decompression</th>
+<th>In a file system?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ZIP -9 (Deflate)</td>
+<td>41.2%</td>
+<td>baseline</td>
+<td>~130 MB/s</td>
+<td>no (NTFS LZNT1 is similar)</td>
+</tr>
+<tr class="even">
+<td>LZ4 -9</td>
+<td>48.2%</td>
+<td>+17% larger</td>
+<td>~880 MB/s</td>
+<td>yes (EROFS, ZFS)</td>
+</tr>
+<tr class="odd">
+<td>zstd -19 --long</td>
+<td>34.7%</td>
+<td><strong>-16%</strong></td>
+<td>~400 MB/s (really 1+ GB/s)</td>
+<td><strong>yes</strong> (Btrfs, ZFS, EROFS, SquashFS)</td>
+</tr>
+<tr class="even">
+<td>xz -9e (LZMA2)</td>
+<td>32.4%</td>
+<td>-21%</td>
+<td>~58 MB/s</td>
+<td>yes, read-only only (SquashFS, EROFS)</td>
+</tr>
+<tr class="odd">
+<td>xz + x86 BCJ filter</td>
+<td>30.3%</td>
+<td><strong>-26%</strong></td>
+<td>~59 MB/s</td>
+<td><strong>yes, read-only</strong> (SquashFS xz+BCJ, EROFS)</td>
+</tr>
+<tr class="even">
+<td>7-Zip -mx9</td>
+<td>32.3%</td>
+<td>-22%</td>
+<td>~49 MB/s</td>
+<td>no (archive)</td>
+</tr>
+<tr class="odd">
+<td>UPX --best --lzma (python3.12 only)</td>
+<td>25.6%</td>
+<td>-27% (vs ZIP of the same file; xz+BCJ on the same file 24.9%)</td>
+<td>fast, but on every launch</td>
+<td>no, rewrites the EXE itself</td>
+</tr>
+<tr class="even">
+<td>kkrunchy / Crinkler (demoscene)</td>
+<td>best for 4-64 KB</td>
+<td>not measured</td>
+<td>slow packing</td>
+<td>no, Windows only, antivirus false alarms</td>
+</tr>
+<tr class="odd">
+<td>PAQ8 / ZPAQ / cmix</td>
+<td>~-40-50%</td>
+<td>not measured</td>
+<td>~1 MB/s or slower</td>
+<td>no, too slow</td>
+</tr>
+</tbody>
+</table>
+<p>Yes, there is one. For executables the real gain comes from
+<strong>LZMA2 with a BCJ filter</strong> (7-Zip, xz <code>--x86</code>,
+<code>--arm64</code>): the filter turns relative jump addresses into
+absolute ones so they repeat, and here it was 26% smaller than ZIP
+maximum. It works in a file system, but only for a read-only layer
+(SquashFS, EROFS), which is exactly our system layer. For files that
+change, the best choice is <strong>zstd</strong> (16% better than ZIP
+and 3-8 times faster to decompress), since Btrfs and ZFS already use it.
+<strong>UPX</strong> gives similar savings (on the same file xz+BCJ was
+even slightly better), but I do not recommend it for the system: the EXE
+is unpacked into RAM on every launch, shared memory between processes is
+lost, signing breaks and antivirus tools often flag it. So it stays only
+as a manual "for transfer" option (step 512). PAQ/cmix compress the
+most, but are far too slow for anything except archives.</p>
+</body>
+</html>

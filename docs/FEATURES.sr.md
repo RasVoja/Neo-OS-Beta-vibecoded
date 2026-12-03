@@ -254,6 +254,12 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Drug Robi i Vrhunac 1989 [lite]:** limeni robot koji odgovara *„Da, druže!”*, Dijana kosmonautkinja, jaja `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK`. Inspirisano: dečji crteži svemira istočne Evrope (1957 do 1980-ih), megabitni čip U61000 (DDR, 1988).
 - **Ton:** retro izgled, ne politička poruka; bez grbova, zastava, partijskih parola ili vođa. Koraci kodiranja 412 do 418, oko 3 čovek-meseca. Bez novih programa.
 
+**Jugonostalgija, jugoslovenski računari i svakodnevica** (dodato 3. decembra 2026, nizak prioritet; detalji, ton i zasluge u [YUGONOSTALGIA.sr.md](YUGONOSTALGIA.sr.md))
+- **Jugonostalgija [lite]:** narandžasta, senf, maslinasta i furnir oraha, prozori kao radio i TV aparati 1980-ih, Neo DOS u režimu Galaksija, pokazivač *gurni da upali*, samoupravna traka napretka, štafeta pri kopiranju, TV kontrolna slika i *Kraj programa*, skin Gramofona sa etiketom ploče. Inspirisano: Galaksija (Voja Antonić, 1983), Lola 8 i TIM-011 (Institut Mihajlo Pupin, 1980-ih), Pecom (Ei Niš, 1985), Orao (1984), Iskra Delta Partner (1983), TV kontrolne slike JRT.
+- **Nesvrstani prozor [lite]:** pravo smeštanje u sredinu (Neo+C) uz red *Nesvrstan, i ponosan na to.* Inspirisano: Pokret nesvrstanih (Beograd, 1961).
+- **Svi naši jezici napred [lite]:** srpski (latinica i ćirilica), hrvatski, bosanski, crnogorski, slovenački, makedonski, uz albanski i mađarski, i tastatura za svaki (uz korake 372 do 374).
+- **Ton:** topla uspomena, ne politička poruka; bez zastava, petokrake, portreta i ratova 1990-ih. Koraci kodiranja 580 do 586, oko 3 čovek-meseca. Bez novih programa.
+
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
 - **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.

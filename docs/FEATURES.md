@@ -254,6 +254,12 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Comrade Robi and Peak 1989 [lite]:** a tin robot who answers *"Yes, comrade!"*, Dijana the cosmonaut, the eggs `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK`. Inspired by: East European children's space drawings (1957 to the 1980s), the U61000 megabit chip (GDR, 1988).
 - **Tone:** retro look, not a political message; no emblems, flags, party slogans or leaders. Coding steps 412 to 418, about 3 person-months. No new programs.
 
+**Yugonostalgia, Yugoslav computers and everyday life** (added 3 December 2026, low priority; details, tone and credits in [YUGONOSTALGIA.md](YUGONOSTALGIA.md))
+- **Yugonostalgia [lite]:** orange, mustard, olive and walnut veneer, windows like 1980s radio and TV sets, Neo DOS in Galaksija mode, a *push to start* busy pointer, the self-management progress bar, the relay baton when copying, a TV test card and *End of programme*, a record-label Gramophone skin. Inspired by: Galaksija (Voja Antonić, 1983), Lola 8 and TIM-011 (Mihajlo Pupin Institute, 1980s), Pecom (Ei Niš, 1985), Orao (1984), Iskra Delta Partner (1983), JRT test cards.
+- **The non-aligned window [lite]:** a real centre snap (Neo+C) with the line *Non-aligned, and proud of it.* Inspired by: the Non-Aligned Movement (Belgrade, 1961).
+- **All our languages up front [lite]:** Serbian (Latin and Cyrillic), Croatian, Bosnian, Montenegrin, Slovenian, Macedonian, with Albanian and Hungarian, and a keyboard for each (with steps 372 to 374).
+- **Tone:** warm memory, not a political message; no flags, red star, portraits or 1990s wars. Coding steps 580 to 586, about 3 person-months. No new programs.
+
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.

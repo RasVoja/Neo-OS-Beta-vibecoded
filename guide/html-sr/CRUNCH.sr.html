@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Intelligent Crunch: sistemska i korisnička kompresija</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="intelligent-crunch-sistemska-i-korisnička-kompresija">Intelligent
+Crunch: sistemska i korisnička kompresija</h1>
+<p><a href="../html-en/CRUNCH.html">English</a> · <strong>Srpski</strong> · Plan, 3.
+decembar 2026. Sve na ovoj strani je <strong>[lite]</strong>. Vlasnik je
+odobrio korake 508 do 514 3. decembra 2026; kod još nije pisan.</p>
+<p>Inspired by: V.42bis (ITU-T, modemi, 1989); Stacker (Stac
+Electronics, MS-DOS, 1990) i DoubleSpace (Microsoft, MS-DOS 6.0, 1993);
+zstd u Btrfs-u (Linux 4.14, 2017); CompactOS i
+<code>compact /exe:lzx</code> (Windows 10, 2015); 7-Zip BCJ2 filter
+(Igor Pavlov, 2001+); JPEG XL lossless JPEG transcoding (2021); Turbo
+Imploder i PowerPacker (Amiga, kraj 80-ih, dekranč sa trepćućim bojama);
+XPK biblioteke (Amiga, rane 90-e, sistemski modularni kompresori);
+Shrinkler (Amiga demoscena, 2014). Postojeće Neo pravilo (2026-11-04):
+<strong>bez crunchovanja pojedinačnih EXE fajlova</strong> u sistemu,
+jer to kvari deljenu memoriju i potpis.</p>
+<p>Srpski aspekt: ime režima "Sabij" u srpskom UI (EN "Crunch"); Dijana
+pokazuje "Uštedela sam ti 3,2 GB ovog meseca"; podsećanje na Galaksiju i
+kasetofon, gde je svaki bajt bio bitan; uskršnje jaje
+<code>CRUNCH /GALAKSIJA</code> pokaže koliko bi kaseta trebalo za tvoj
+disk.</p>
+<h2 id="kako-radi-kratko">Kako radi (kratko)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Sloj</th>
+<th>Šta</th>
+<th>Algoritam</th>
+<th>Ko odlučuje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sistem (read-only slika)</td>
+<td>kernel, programi, biblioteke</td>
+<td>EROFS/SquashFS, LZMA2 + x86/ARM BCJ filter, ili zstd</td>
+<td>OS, uvek</td>
+</tr>
+<tr class="even">
+<td>Rezerve (Vremeplov)</td>
+<td>kopije, verzije</td>
+<td>zstd -19 --long + deduplikacija</td>
+<td>OS, uvek</td>
+</tr>
+<tr class="odd">
+<td>Instalacije (neopak)</td>
+<td>paketi programa</td>
+<td>xz + BCJ, potpisano posle kompresije</td>
+<td>OS, uvek</td>
+</tr>
+<tr class="even">
+<td>Podaci programa</td>
+<td>ENV:, logovi, keš, baze</td>
+<td>zstd nivo 1-3 (LZ4 za vruće)</td>
+<td>OS, po potrebi (probna kompresija)</td>
+</tr>
+<tr class="odd">
+<td>Korisnički fajlovi</td>
+<td>dokumenti, WAV, BMP, CSV...</td>
+<td>zstd, nivo po izboru</td>
+<td><strong>korisnik</strong> ("Crunchuj"), samo gde ima smisla</td>
+</tr>
+<tr class="even">
+<td>Izlaz napolje</td>
+<td>USB, mreža, mejl</td>
+<td>raspakovano</td>
+<td>korisnik može izabrati "pošalji crunchovano"</td>
+</tr>
+</tbody>
+</table>
+<p>OS kompresuje sve što sam piše (sistem, rezerve, instalacije, podatke
+programa). Pre kompresije uzme probu od 64 KB: ako dobitak bude ispod
+5%, fajl se označi kao nekompresibilan i više se ne dira. Korisnik
+dobija "Crunchuj" za svoje fajlove, ali samo po ekstenzijama gde to ima
+smisla. Sve što ide napolje (USB, mreža) ide raspakovano, osim kad
+korisnik izabere drugačije.</p>
+<h2 id="arhitektura-crunchlibrary-omaž-amiga-xpk">Arhitektura:
+crunch.library (omaž Amiga XPK)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Amiga uzor</th>
+<th>Neo rešenje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Glavna biblioteka</td>
+<td>xpkmaster.library</td>
+<td><code>crunch.library</code> (Rust servis, isti API za sve
+programe)</td>
+</tr>
+<tr class="even">
+<td>Podbiblioteke sa 4 slova</td>
+<td>xpkNUKE, xpkSQSH, xpkIMPL...</td>
+<td><code>ZSTD</code>, <code>LZ4F</code>, <code>LZMX</code> (LZMA2+BCJ
+x86/ARM), <code>FLAC</code>, <code>JXLT</code> (JPEG XL lossless),
+<code>BROT</code> (Brotli za web), <code>SHRK</code> (Shrinkler, samo za
+prenos)</td>
+</tr>
+<tr class="odd">
+<td>Izbor po tipu fajla</td>
+<td>(ručno)</td>
+<td><code>ENV:crunch/tipovi</code>: tekst i logovi → ZSTD, EXE/ELF →
+LZMX, WAV → FLAC, JPG → JXLT (samo ručno), vruće → LZ4F, već
+kompresovano → ništa</td>
+</tr>
+<tr class="even">
+<td>Režim 0-100</td>
+<td>XPK "mode" (brzina prema sabijanju)</td>
+<td>isti broj 0-100, preslikan na nivo algoritma</td>
+</tr>
+<tr class="odd">
+<td>Prepoznavanje starih formata</td>
+<td>XFD (xfdmaster.library)</td>
+<td><code>uncrunch</code> čita Imploder, PowerPacker, XPK, Shrinkler,
+ZIP, GZ, 7Z, ZST (samo raspakivanje)</td>
+</tr>
+<tr class="even">
+<td>Transparentno na disku</td>
+<td>XFH handler</td>
+<td>Neo FS sloj koristi istu biblioteku (korak 508)</td>
+</tr>
+<tr class="odd">
+<td>Podešavanja</td>
+<td>XPK prefs</td>
+<td><code>ENV:crunch</code> + panel u Podešavanjima i Fajl &gt;
+Crunchuj</td>
+</tr>
+<tr class="even">
+<td>Bezbednost</td>
+<td>(nije postojala)</td>
+<td>podbiblioteke potpisane, dekoderi memorijski sigurni (Rust),
+izolovan servis</td>
+</tr>
+</tbody>
+</table>
+<p>Programi ne moraju sami da znaju kompresiju: pozovu
+<code>crunch.library</code> i dobiju sve metode, kao na Amigi, gde je
+svaki program koji podržava XPK odmah dobijao i svaki novi kompresor.
+Nova metoda je samo nova potpisana podbiblioteka. Isti kod koristi fajl
+sistem za transparentnu kompresiju, Vremeplov za rezerve i korisnik za
+ručno "Crunchuj". Za stare Amiga fajlove <code>uncrunch</code> radi kao
+XFD, pa se disketa sa Imploder programima otvara direktno.</p>
+<h2 id="ekstenzije">Ekstenzije</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Crunchuje se (ima smisla)</th>
+<th>Ne crunchuje se (već kompresovano)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TXT, LOG, CSV, JSON, XML, SVG, HTML, MD</td>
+<td>JPG, PNG, GIF, WEBP, AVIF, HEIC</td>
+</tr>
+<tr class="even">
+<td>BMP, TIFF (nekompresovan), PSD, RAW (deo)</td>
+<td>MP3, AAC, OGG, OPUS, FLAC</td>
+</tr>
+<tr class="odd">
+<td>WAV, AIFF</td>
+<td>MP4, MKV, MOV, WEBM</td>
+</tr>
+<tr class="even">
+<td>EXE, DLL, ELF, SO (samo u FS sloju, ne UPX)</td>
+<td>ZIP, 7Z, RAR, GZ, XZ, ZST</td>
+</tr>
+<tr class="odd">
+<td>ISO, IMG, VHD, baze (SQLite)</td>
+<td>DOCX, XLSX, PPTX, ODT, EPUB, JAR, APK (ZIP iznutra)</td>
+</tr>
+</tbody>
+</table>
+<p>Levo su tipovi koji se dobro sabijaju (tekst, sirove slike i zvuk,
+izvršni fajlovi i slike diskova). Desno su tipovi koji su već
+kompresovani, uključujući Office i ODF dokumente koji su ZIP iznutra; za
+njih "Crunchuj" nije ponuđen.</p>
+<h2 id="koraci-508-do-514-odobreno-3-decembra-2026">Koraci 508 do 514
+(odobreno 3. decembra 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>508</td>
+<td><code>crunch.library</code> + podbiblioteke ZSTD/LZ4F/LZMX, režim
+0-100, i sloj u Neo FS (kao XFH): transparentna kompresija po bloku,
+probna kompresija i oznaka "nekompresibilno"</td>
+<td>~2,5 č-m</td>
+</tr>
+<tr class="even">
+<td>509</td>
+<td>Klase podataka: sistem (LZMA2+BCJ ili zstd), Vremeplov (zstd --long
++ dedup), neopak (xz+BCJ), podaci programa (zstd 1-3)</td>
+<td>~1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>510</td>
+<td>Korisnički "Crunchuj / Odcrunchuj": desni klik, ikona u traci,
+stavka u pull-down meniju (Fajl &gt; Crunchuj), Info prozor pokazuje
+uštedu, lista ekstenzija u ENV:</td>
+<td>~1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>511</td>
+<td>Izlaz napolje raspakovano: kopiranje na USB, mrežu i mejl raspakuje;
+opcija "Pošalji crunchovano (.zst / .7z)"</td>
+<td>~1 č-m</td>
+</tr>
+<tr class="odd">
+<td>512</td>
+<td>EXE/ELF politika: BCJ filter u FS sloju za sistem i neopak; za
+prenos jednog programa ručno <code>SHRK</code> (Shrinkler) ili UPX,
+isključeno, uz upozorenje</td>
+<td>~1 č-m</td>
+</tr>
+<tr class="even">
+<td>513</td>
+<td>Neo DOS: <code>CRUNCH</code> (METHOD=ZSTD MODE=80),
+<code>UNCRUNCH</code> (XFD-style), <code>CRUNCH INFO</code>; Dijana
+mesečni izveštaj; docs SR+EN, testovi, plan demo HTML i videa</td>
+<td>~1 č-m</td>
+</tr>
+<tr class="odd">
+<td>513a</td>
+<td>Retro "Imploder" dodir (opciono): dok Crunch radi, ivica ekrana
+treperi bojama kao Amiga dekranč; isključeno podrazumevano</td>
+<td>u 513</td>
+</tr>
+<tr class="even">
+<td>514</td>
+<td>Pametno za već kompresovano (opciono, samo korisnik): JPG kroz JPEG
+XL lossless (~20% manje, bit-tačan povratak), WAV u FLAC; izvoz vraća
+original</td>
+<td>~1,5 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko 10 čovek-meseci (procena). Svaki korak poštuje pravilo
+nove funkcije: ikona ili start meni plus stavka u pull-down meniju, docs
+SR+EN, "Inspired by", plan demoa.</p>
+<h2 id="odgovor-postoji-li-za-exe-nešto-bolje-od-zip-maksimuma">Odgovor:
+postoji li za EXE nešto bolje od ZIP maksimuma?</h2>
+<p>Izmereno u cloud kontejneru 2026-12-03 na pet Linux x86-64 programa
+(git, python3.12, zstd, xz, bash; ukupno 14,7 MB), jedna nit. Brzine
+raspakivanja uključuju pokretanje programa pa su niže od stvarnih.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Kompresor</th>
+<th>Veličina od originala</th>
+<th>Prema ZIP max</th>
+<th>Raspakivanje</th>
+<th>U fajl sistem?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ZIP -9 (Deflate)</td>
+<td>41,2%</td>
+<td>osnova</td>
+<td>~130 MB/s</td>
+<td>ne (NTFS LZNT1 je sličan)</td>
+</tr>
+<tr class="even">
+<td>LZ4 -9</td>
+<td>48,2%</td>
+<td>+17% veće</td>
+<td>~880 MB/s</td>
+<td>da (EROFS, ZFS)</td>
+</tr>
+<tr class="odd">
+<td>zstd -19 --long</td>
+<td>34,7%</td>
+<td><strong>-16%</strong></td>
+<td>~400 MB/s (realno 1+ GB/s)</td>
+<td><strong>da</strong> (Btrfs, ZFS, EROFS, SquashFS)</td>
+</tr>
+<tr class="even">
+<td>xz -9e (LZMA2)</td>
+<td>32,4%</td>
+<td>-21%</td>
+<td>~58 MB/s</td>
+<td>da, samo read-only (SquashFS, EROFS)</td>
+</tr>
+<tr class="odd">
+<td>xz + x86 BCJ filter</td>
+<td>30,3%</td>
+<td><strong>-26%</strong></td>
+<td>~59 MB/s</td>
+<td><strong>da, read-only</strong> (SquashFS xz+BCJ, EROFS)</td>
+</tr>
+<tr class="even">
+<td>7-Zip -mx9</td>
+<td>32,3%</td>
+<td>-22%</td>
+<td>~49 MB/s</td>
+<td>ne (arhiva)</td>
+</tr>
+<tr class="odd">
+<td>UPX --best --lzma (samo python3.12)</td>
+<td>25,6%</td>
+<td>-27% (prema ZIP istog fajla; xz+BCJ na istom fajlu 24,9%)</td>
+<td>brzo, ali pri svakom pokretanju</td>
+<td>ne, menja sam EXE</td>
+</tr>
+<tr class="even">
+<td>kkrunchy / Crinkler (demoscena)</td>
+<td>najbolje za 4-64 KB</td>
+<td>nemereno</td>
+<td>sporo pakovanje</td>
+<td>ne, samo Windows, antivirus lažne uzbune</td>
+</tr>
+<tr class="odd">
+<td>PAQ8 / ZPAQ / cmix</td>
+<td>~-40-50%</td>
+<td>nemereno</td>
+<td>~1 MB/s ili sporije</td>
+<td>ne, prespor</td>
+</tr>
+</tbody>
+</table>
+<p>Da, postoji. Za izvršne fajlove stvarni dobitak daje <strong>LZMA2 sa
+BCJ filterom</strong> (7-Zip, xz <code>--x86</code>,
+<code>--arm64</code>): filter pretvara relativne adrese skokova u
+apsolutne pa se ponavljaju, i ovde je bio 26% manji od ZIP maksimuma. To
+ide u fajl sistem, ali samo za read-only sloj (SquashFS, EROFS), što je
+tačno naš sistemski sloj. Za fajlove koji se menjaju najbolji izbor je
+<strong>zstd</strong> (16% bolje od ZIP-a, a raspakuje 3-8 puta brže),
+jer ga Btrfs i ZFS već koriste. <strong>UPX</strong> daje sličnu uštedu
+(na istom fajlu xz+BCJ je čak bio malo bolji), ali ga ne preporučujem za
+sistem: EXE se raspakuje u RAM pri svakom pokretanju, gubi se deljena
+memorija između procesa, kvari potpis i antivirusi ga često prijavljuju.
+Zato ostaje samo kao ručna opcija "za prenos" (korak 512). PAQ/cmix
+sabijaju najviše, ali su prespori za bilo šta osim arhiva.</p>
+</body>
+</html>
