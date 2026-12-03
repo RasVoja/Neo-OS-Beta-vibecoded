@@ -20,7 +20,8 @@ pub const LOOK_NAMES: [&str; 3] = ["Neo Silver", "ICE Look", "Roots"];
 /// The look a `look` setting names (the same words Neo DOS takes).
 pub fn look_from(text: &str) -> u8 {
     let t = text.trim();
-    if ["ice", "ql", "icelook"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+    // ICE 8 (step 149) starts on the ICE boot screen too.
+    if ["ice", "ql", "icelook", "ice4", "mode4", "ice8", "ql8", "mode8"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
         1
     } else if ["roots", "rasta", "reggae"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
         2

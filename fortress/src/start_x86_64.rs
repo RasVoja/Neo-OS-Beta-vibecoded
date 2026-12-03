@@ -61,6 +61,8 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     for line in pci::known_platform() {
         kprintln!("{}", line);
     }
+    // The graphics card's memory for AVAIL (step 442), before the desk draws.
+    pci::note_video();
 
     match acpi::init(info.rsdp()) {
         Ok(a) => kprintln!(
