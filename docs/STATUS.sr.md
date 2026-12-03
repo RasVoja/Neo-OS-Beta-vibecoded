@@ -16,6 +16,7 @@ Svaka stavka ispod i u [FEATURES.sr.md](FEATURES.sr.md) nosi jednu oznaku: **[go
 
 | Prekretnica | Značenje | Stanje |
 | --- | --- | --- |
+| **Prioritizovan put do 1.0** (dodato 30. novembra 2026) | Svi koraci od 138 do 443 u jednom redu: prvo testiranje na Threadripper-u i Arc B580, zatim ISO prekretnica, bekap i pomoć, izgledi, napredne ideje; ICE Look rano kroz izbor izgleda (148, 149), Facelifting u letu (438), Centrala tema (439), `AVAIL` sa VRAM-om (442); tabela *Inspiracije → koraci*; vidi [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) | [lite]: oko 563 čovek-meseca u grupama 1 do 5 |
 | **M0: seme jezgra** | Malo jezgro koje se podiže, pokreće izolovane programe u Rustu i prolazi automatski test podizanja | [gotovo] |
 | **M1: otvoreno za doprinose** | Kod se seli ovde. Dve arhitekture, programi sa diska, tastatura, ekran, osnovna komandna linija i prvi prozor, uz uputstvo za saradnike i početne zadatke | [gotovo], 22 od 22 cilja (18. novembar 2026.) |
 | **M2: Neo Boing Platinum OS Lite alfa** | Podiže se sa USB-a na pravom PC-ju (Neo Revive), mreža, prozori Neo Kit-a, menadžer fajlova, prve svakodnevne aplikacije, Linux kutija sa Flatpakom (prve igre, Album, FilmCraft, PhotoCraft, qBittorrent) | [u izradi]: rad na podizanju na pravom PC-ju je počeo |

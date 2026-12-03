@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The road to 1.0: every step in order of priority</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="the-road-to-10-every-step-in-order-of-priority">The road to 1.0:
+every step in order of priority</h1>
+<p><strong>English</strong> · <a href="../../docs/ROADMAP-1.0.sr.md">Srpski</a> ·
+Plan, 29 November 2026.</p>
+<p>The owner asked (29 November 2026): <em>"Prioritise and apply all the
+listed OS inspirations in the roadmap."</em> Since 18 November 2026 more
+than 230 coding steps (138 to 443) were planned on many pages, each from
+one inspiration. This page puts all of them into <strong>one order of
+work</strong> for Neo Boing Platinum OS Lite 1.0, with an estimate in
+person-months (pm) and a state for every group. The step lists on the
+other pages stay as they are; this page only says <strong>what comes
+first</strong>.</p>
+<p>Everything in groups 1 to 5 is <strong>[lite]</strong>: software for
+ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept
+apart.</p>
+<h2 id="where-we-are">Where we are</h2>
+<pre><code>Coding steps done:  138 of 443 planned   [##################----------------------------------]  36 %
+Work done:          about 45.1 pm of the 5 350 pm estimate for 1.0   [#---------]  0.84 %</code></pre>
+<p>Step 138 (Restart) is done (PR #121); steps 139 to 147 follow in the
+same coding batch. On the owner's wish the <strong>ICE Look moves
+forward</strong>: steps 148 and 149 (a simple look chooser, then the ICE
+Look as its first look) come right after that batch, long before the
+theme editor.</p>
+<h2 id="the-order-of-work">The order of work</h2>
+<p>The rule for the order: <strong>first what stops testing on the
+owner's PC</strong> (AMD Threadripper PRO 3945WX, ASUS WRX80, 64 GB,
+Intel Arc B580, 1920 x 1080), <strong>then what the first ISO with a
+desk, Dijana and basic programs needs</strong>, then keeping your data
+and help, then looks, then the advanced and modern ideas. A step from a
+later group can be done earlier when it is small and something in an
+earlier group needs it.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Group</th>
+<th>Steps</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Testing on the Threadripper and Arc B580, and the early ICE
+Look</td>
+<td>138 to 149, 438, 442, 298 to 303, 331, 333 to 336, 339 to 344</td>
+<td>83.3 pm</td>
+<td>138 done, the rest planned</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>The ISO milestone: desk, Dijana, basic programs, first-start
+tutorial</td>
+<td>150 to 159, 168 to 173, 194 to 197, 206 to 209, 222 to 232, 366 to
+369, 372 to 374, 443</td>
+<td>64.7 pm</td>
+<td>the desk, Dijana on the Bar and her Bin are done (steps 1 to 137);
+the rest planned</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Keeping your data: backup, settings, Renewal, help kept fresh</td>
+<td>277 to 280, 361 to 365</td>
+<td>20 pm</td>
+<td><code>ENV:</code> and <code>ENVARC:</code> in Neo DOS done (steps
+134 to 136); the rest planned</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Themes and skins (a small preview now; demos and videos at
+milestones)</td>
+<td>267, 285, 304 to 309, 312, 316 to 324, 328, 370 to 371, 376 to 381,
+439 to 441</td>
+<td>23 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Advanced ideas and modern inspirations</td>
+<td>the other [lite] steps, listed below</td>
+<td>372 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Not for 1.0 or concept hardware, kept apart</td>
+<td>none</td>
+<td>not counted</td>
+<td>ideas only</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Groups 1 to 5</strong></td>
+<td></td>
+<td><strong>about 563 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Steps added after 30 November 2026 (for example Roots 382 to 388,
+Osternostalgie, Neo Zen 390 to 396, Grim Reaper 490 to 494) fall into
+the groups by the same rule and are described in <a
+href="../../docs/PROGRESS.md">PROGRESS.md</a>; they are not listed again here.
+Numbers 438 to 443 were 382 to 387 before and were changed so they do
+not clash with Roots.</p>
+<p>These are estimates, not measured work. They are the planned steps
+only; the 5 350 pm estimate for 1.0 also holds the base system (the move
+to Genode on seL4, drivers, the Linux box, translations, tests). Steps
+355 to 443 are not yet added to the 5 350 pm.</p>
+<h3 id="group-1-what-stops-testing-on-the-owners-pc">Group 1: what stops
+testing on the owner's PC</h3>
+<p>The owner tests every ISO on the Threadripper with the Arc B580.
+Anything that makes a test session hard (no restart without the power
+button, windows that cannot be resized, no way to save what the screen
+shows, no sound, the wrong screen size, a disk that cannot be written)
+comes first.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Steps</th>
+<th>What</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>138</td>
+<td><strong>Restart</strong> in the Neo menu and
+<strong>Ctrl+Neo+Neo</strong> (Ctrl+Amiga+Amiga)</td>
+<td>Amiga Ctrl+Amiga+Amiga reset (Commodore, 1985)</td>
+<td>0.5 pm</td>
+<td>done (PR #121)</td>
+</tr>
+<tr class="even">
+<td>139</td>
+<td><strong>Resize</strong> by the window edge, double click on the
+title to maximise</td>
+<td>Mac OS zoom box (Apple, 1987); Windows 95 edges (1995)</td>
+<td>0.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>140</td>
+<td><strong><code>GRAB:</code></strong>, the screen recorder, saving to
+<code>TEMP:</code> and to FAT32 or NTFS sticks</td>
+<td>Amiga screen grabbers (1980s, to be checked)</td>
+<td>0.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>141</td>
+<td><strong><code>TEMP:</code> cleaning by itself</strong> at start and
+when space runs low</td>
+<td>AmigaOS <code>T:</code> in <code>RAM:</code> (1985)</td>
+<td>0.3 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>142</td>
+<td>First-start <strong>tutorial</strong> from the Help menu (first
+slice of step 366)</td>
+<td>Mac OS Guided Tour (Apple, 1980s), AmigaGuide (1992)</td>
+<td>0.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>143</td>
+<td><strong>Pointer</strong> white with a black edge (first slice of
+steps 370 and 371)</td>
+<td>Amiga Workbench pointer editor (1985)</td>
+<td>0.3 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>144</td>
+<td><strong>Guru Meditation</strong> screen: a crash says what happened,
+with a code and a calm way back</td>
+<td>Amiga Guru Meditation (Commodore, 1985); RISC OS error boxes (Acorn,
+1987)</td>
+<td>0.5 pm</td>
+<td>first part done (2 December 2026); the desk window is steps 490 to
+494</td>
+</tr>
+<tr class="even">
+<td>145</td>
+<td>Grey Office (NT 4.0 and 2000) and Clear Grey (MATE) as a small
+preview (slice of steps 316 and 319, group 4)</td>
+<td>Windows NT 4.0 (1996), MATE (2011)</td>
+<td>0.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>146</td>
+<td><strong>Sound</strong>: HDA → ALSA → PipeWire, the first slice of
+Sonic Weapon</td>
+<td>Amiga AHI (1996), ALSA (1998), PipeWire (2017)</td>
+<td>1.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>147</td>
+<td>Widget face of a program (first slice of step 325, group 5)</td>
+<td>BeOS Replicants (1998)</td>
+<td>0.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td><strong>148</strong></td>
+<td><strong>Look chooser</strong> (simple, fully optional, for now): at
+start, before the desk, a small list <em>Neo Silver</em> or <em>ICE
+Look</em>; the choice is kept in <code>ENVARC:look</code>; a new choice
+takes effect after a restart (step 138) or <em>Restart the desk</em>,
+the way a Linux login screen lets you pick the desktop for the next
+session</td>
+<td>Linux display managers (GDM, LightDM session menu, 2000s); Amiga
+Early Startup Control (Kickstart 2.0, 1990)</td>
+<td>0.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td><strong>149</strong></td>
+<td><strong>ICE Look, early edition</strong>, the first look the chooser
+offers: paper, ink, strip and border colours (Q1), the ICE 4 and ICE 8
+palettes (Q2), square windows with a coloured border (Q4), the Move,
+Resize, Sleep and Esc gadgets drawn QL-style (Q5), and the
+<strong>RESET</strong> item (Q12, below). The desk's fixed colours
+become a small palette record, the first piece of the one theme file of
+step 224</td>
+<td>QL ICE (Eidersoft, 1985); QJump Pointer Environment (1986); Sinclair
+QL reset button (1984)</td>
+<td>1 pm</td>
+<td>early edition done: palette, ICE colours, SETENV look ice, Neo+L,
+Neo menu item (3 December 2026); gadgets, ICE 8 and RESET not yet</td>
+</tr>
+<tr class="odd">
+<td><strong>438</strong></td>
+<td><strong>Facelifting on the fly</strong>: change the look from the
+Bar; the desk saves every open window, logs out and back in by itself in
+a few seconds and puts you back where you stopped, in the new look.
+Works for every coded theme. Step 148 stays the start-time chooser</td>
+<td>GNOME and KDE session restore (2000s); Mac OS X Lion Resume (Apple,
+2011); Linux login session menu (2000s)</td>
+<td>1.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td><strong>442</strong></td>
+<td><strong><code>AVAIL</code> the Amiga way</strong>: like AmigaDOS
+<code>AVAIL</code> with its CHIP and FAST columns, it shows
+<strong>VRAM</strong> (graphics card memory, the CHIP of today),
+<strong>RAM</strong> (system memory, the FAST) and
+<strong>DISK</strong>, with an optional wink line
+(<code>AVAIL FUN</code>: <em>"Plenty of CHIP left, Guru stays
+asleep"</em>); <code>MEM</code> keeps its GB and percent</td>
+<td>AmigaDOS <code>AVAIL</code> (Commodore, 1985)</td>
+<td>0.3 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>no number</td>
+<td>Fixes from every new Threadripper report (always first, in the next
+coding round) and threads on every processor</td>
+<td>AmigaOS Exec (1985)</td>
+<td>1 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>331</td>
+<td>Sonic Weapon core: the best mode found by itself, Everyday and
+Studio profiles</td>
+<td>AHI (1996), PipeWire (2017)</td>
+<td>3.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>333 to 336</td>
+<td><strong>Neo RTG</strong>: one capability record, a light native
+display driver (Intel Xe first, for the Arc B580), fallbacks 800 x 600,
+1024 x 768, 1920 x 1080, highest refresh</td>
+<td>CyberGraphX (Amiga, 1995), Picasso96 (Amiga, 1996)</td>
+<td>20 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>339 to 344</td>
+<td><strong>Native file system</strong> and handlers: FAT32, exFAT, NTFS
+and ext4 read and write, the read-only system volume</td>
+<td>Amiga FFS (1988), PFS3 (1990s), SFS (1998), ZFS (2005), btrfs
+(2009)</td>
+<td>34 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>298 to 303</td>
+<td>NVMe with a queue per core, DMA through the IOMMU, Resizable BAR to
+the Arc</td>
+<td>Plan 9 (1992), BeOS (1995), io_uring (Linux, 2019)</td>
+<td>14 pm</td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<h3 id="group-2-the-iso-milestone">Group 2: the ISO milestone</h3>
+<p>The milestone ISO has a desk (GUI), Dijana living on it, and some
+basic programs, and it greets a new user with a tutorial. The desk with
+windows, screens, the Bar, Dijana's tips and her Bin are done (steps 1
+to 137).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Steps</th>
+<th>What</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>222 to 228</td>
+<td>Neo Kit gadgets, one theme file, Neo icons, thumbnails, one
+notification server, iconify</td>
+<td>MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000s)</td>
+<td>11 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>366 to 369</td>
+<td>Help for the whole system (Do it, Learn it, Watch it, Open it), the
+first-start tutorial, <em>If you are coming from…</em></td>
+<td>AmigaGuide (1992), Mac OS Balloon Help (1991)</td>
+<td>10 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>372 to 374</td>
+<td>Language next to the clock, English or Serbian Latin at first start,
+bilingual Neo DOS</td>
+<td>Amiga Locale (1992)</td>
+<td>5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>150 to 159</td>
+<td>Accessibility: high contrast, keyboard only, Orca over AT-SPI2, 100
+to 300 percent scale, reduced motion</td>
+<td>WCAG 2.0 (2008), GNOME AT-SPI (2000s)</td>
+<td>8 pm (this page's estimate)</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>206 to 209</td>
+<td>Tasks, Caretaker and the temperature by the clock</td>
+<td>AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar
+(1987)</td>
+<td>4 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>229 to 232</td>
+<td>The Installer with a plan in words and undo, driver and firmware
+offers</td>
+<td>Haiku Installer (2000s), fwupd (2015)</td>
+<td>10 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>168 to 173</td>
+<td>First everyday programs through Flatpak, with Lock rules</td>
+<td>Flatpak (2015)</td>
+<td>8 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td><strong>443</strong></td>
+<td><strong>Meter</strong> with the same VRAM, RAM and DISK bars, and an
+animated <strong>lightning bolt</strong> that grows with the load of the
+processors and the graphics card (a calm still picture with <em>Reduced
+motion</em>)</td>
+<td>MUI animated images and gauges (Amiga, 1990s, to be checked);
+Workbench memory gauge (Amiga, 1985)</td>
+<td>0.7 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>194 to 197</td>
+<td>Quill in three modes, export to HTML, PDF, EPUB</td>
+<td>Dreamweaver (1997), YAM editor (Amiga, 1995)</td>
+<td>8 pm</td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<h3 id="group-3-keeping-your-data-and-help-kept-fresh">Group 3: keeping
+your data, and help kept fresh</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Steps</th>
+<th>What</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>361 to 365</td>
+<td><strong>Backup</strong> (DeLorean; the name is under review): one
+file, restore with a picture of the past, a rescue partition</td>
+<td>Apple Time Machine (2007), Amiga backup tools (to be checked)</td>
+<td>12 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>277 to 278</td>
+<td>Per-program <code>ENV:</code> and <code>ENVARC:</code> with ten
+versions and backup</td>
+<td>AmigaOS <code>ENV:</code>/<code>ENVARC:</code> (1990)</td>
+<td>3 pm</td>
+<td>Neo DOS part done (134 to 136)</td>
+</tr>
+<tr class="odd">
+<td>279 to 280</td>
+<td>Renewal with one button and differential updates</td>
+<td>Grunch (MorphOS, around 2012)</td>
+<td>5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>always</td>
+<td>Help, the tutorial and <em>If you are coming from…</em> updated with
+every change (owner's rule, 29 November 2026)</td>
+<td></td>
+<td>in every step</td>
+<td>rule</td>
+</tr>
+</tbody>
+</table>
+<h3 id="group-4-themes-and-skins">Group 4: themes and skins</h3>
+<p>A small preview now; HTML demos and videos only at milestones.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Steps</th>
+<th>What</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>267, 285</td>
+<td>The rest of the <strong>ICE Look</strong> (stipples Q3, loose items
+Q6, the ICE desk Q7, the Neo QL font Q8, pointer Q9, sounds Q10, keys
+Q11; the early edition is step 149), SymbOS Look, ICE rules in the dark
+and high-contrast themes</td>
+<td>QL ICE (Eidersoft, 1985), QJump Pointer Environment (1986), SymbOS
+(2006)</td>
+<td>1.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>375</td>
+<td>Not used: the ICE Look restart planned here first was moved into
+step 149</td>
+<td></td>
+<td></td>
+<td>moved</td>
+</tr>
+<tr class="odd">
+<td>304 to 309</td>
+<td>Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS,
+Spectrum</td>
+<td>MorphOS, AmigaOS 3.1 (1994), AmigaOS 4.1 (2008), Neo Geo (1990),
+GEOS (1986), ZX Spectrum 128 (1986)</td>
+<td>5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>316 to 324</td>
+<td>Grey Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM,
+MiNT, Press Desk</td>
+<td>Windows NT 4.0 (1996), Vista (2007), MATE (2011), Zorin OS (2009),
+Deepin (2015), Atari GEM (1985), Calamus (1987)</td>
+<td>6 pm</td>
+<td>planned (145 is the preview)</td>
+</tr>
+<tr class="odd">
+<td>312, 328</td>
+<td>CD player skins (Platinum, CDTV, CD32, 3DO) and music widget
+skins</td>
+<td>3DO (1993), CDTV (1991), Winamp (1997)</td>
+<td>2 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>370 to 371</td>
+<td>Pointer per theme, 1x, 2x, 3x, editor</td>
+<td>Amiga pointer editor (1985)</td>
+<td>2 pm</td>
+<td>planned (143 is the first slice)</td>
+</tr>
+<tr class="odd">
+<td><strong>439</strong></td>
+<td><strong>Theme Central</strong>: detailed settings and customising of
+every look, with a small, simple <strong>theme editor</strong> (colours,
+gadgets) that has an <strong>icon editor</strong> and a <strong>pixel
+editor</strong>; it takes the place of the step 148 chooser for detailed
+work</td>
+<td>Amiga IconEdit (Workbench, 1985); Kaleidoscope (Mac OS, 1990s);
+Appearance Manager (Mac OS 8, 1997)</td>
+<td>3 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td><strong>440</strong></td>
+<td><strong>OS and console time machine</strong>: one click turns the
+whole desk into the look of a classic system or console era (QL, Amiga,
+Atari, Mac, Neo Geo and the rest), <strong>every function
+stays</strong>; it is only a look, through step 438, and the backup
+(step 361) keeps your chosen look with your settings</td>
+<td>Neo's own; Kaleidoscope (Mac OS, 1990s)</td>
+<td>1 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td><strong>441</strong></td>
+<td><strong>Themes skin the system programs</strong>: a theme can carry
+skins for Gramophone (the music player first), Disc mode, Meter and
+Calculator, and <strong>one music visualisation of its own</strong> in
+its style (QL paper and ink bars, Amiga copper bars, Neo Geo gold
+sparks)</td>
+<td>Winamp skins (1997); Winamp AVS (2000); MilkDrop (2001); projectM
+(2003)</td>
+<td>2.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>376 to 381</td>
+<td>Console looks, Arcade Hall skins, console support</td>
+<td>see <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> K27 to K29</td>
+<td>see that page</td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<h3 id="group-5-advanced-ideas-and-modern-inspirations">Group 5:
+advanced ideas and modern inspirations</h3>
+<p>In order inside the group: what other parts need comes first (Plan 9
+<code>p9fs</code> before Guests, Neo Kit before Smart Drop).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Steps</th>
+<th>What</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>355 to 360</td>
+<td>Window to my Neo, Home Server, Guests, Guardian (crashed drivers
+restarted), Neo Recipe, Trust colours, permission card, live
+captions</td>
+<td>Friend OS (2014), FlowOS (2020s), HexOS (2024), AnyVM, MINIX 3
+(2005), Redox (2015), Theseus (2020), NixOS (2003), Qubes OS (2012),
+Fuchsia (2016)</td>
+<td>11.5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>160 to 167</td>
+<td><code>p9fs</code>, namespaces, Neo Plumber</td>
+<td>Plan 9 (Bell Labs, 1992)</td>
+<td>6 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>190 to 193</td>
+<td>Smart Drop, the Shelf</td>
+<td>NeXTSTEP Shelf (1989), RISC OS drag and drop (1987)</td>
+<td>4 pm (this page's estimate)</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>345 to 354</td>
+<td>Atari ideas, p.OS tidy-up, Amithlon classic session, Neo
+Anywhere</td>
+<td>Atari TOS (1985), FreeMiNT (1998), p.OS (1990s), Amithlon (2002),
+Amiga Anywhere (2000s)</td>
+<td>29 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>337 to 338</td>
+<td>Neo for Retro PC (early x86_64, Core 2, older ARM)</td>
+<td></td>
+<td>4 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>233 to 244</td>
+<td>Boot menu, Startup Editor, Stack &amp; Tile, scripting bridge,
+network printing, union folders</td>
+<td>Haiku Stack &amp; Tile (2010), ARexx (1987), Plan 9 union mounts
+(1992)</td>
+<td>22 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>245 to 250</td>
+<td>Neo DOS: <code>#?</code>, <code>ASSIGN</code>, <code>ASK</code>,
+<code>MOUNT SSH:</code>, <code>PING</code></td>
+<td>AmigaDOS (1985), MorphOS (2000s)</td>
+<td>5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>251 to 257</td>
+<td>Two web engines, FinalBurn Neo, pixel art mode, Gramophone
+Production, Lock a folder</td>
+<td>FinalBurn Neo (2019), Deluxe Paint (1985)</td>
+<td>16 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>258 to 266, 268 to 269</td>
+<td>Neo BASIC</td>
+<td>SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65
+(2020), SymbOS (2006)</td>
+<td>19 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>270 to 273</td>
+<td>Modules checked before use, task groups</td>
+<td>OS-9 (Microware, 1979)</td>
+<td>6 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>274 to 276, 281 to 284</td>
+<td><code>NIL:</code>, <code>PIPE:</code>, <code>TCP:</code>,
+<code>SPEAK</code>, AutoTune, screen savers, news widget</td>
+<td>AmigaDOS handlers (1985), AmRSS (Amiga), Amiga <code>SPEAK:</code>
+(1985)</td>
+<td>10 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>286 to 291</td>
+<td>Video: FFV1, proxies, AV1 on the Arc, <em>Convert to…</em></td>
+<td>Cinelerra (2002), DaVinci Resolve (2010s), MovieShop (Amiga,
+1995)</td>
+<td>9 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>292 to 297</td>
+<td>Arcade Hall</td>
+<td>Neo Geo (1990), 3DO (1993), CD32 (1993), EmulationStation (2012),
+Attract-Mode (2013)</td>
+<td>8 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>310 to 311, 313 to 315</td>
+<td>Disc mode in Gramophone</td>
+<td>3DO CD Player (1993), CDTV (1991), VLM (Jaguar CD, 1995)</td>
+<td>5 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>325 to 327, 329 to 330, 332</td>
+<td>Widget mode, media keys, voice commands, pro sound cards</td>
+<td>BeOS Replicants (1998), Android widgets (2009), Apple Pro Keyboard
+(2000)</td>
+<td>11 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>174 to 189</td>
+<td>DreamCatcher, Together programs, SchoolDesk, Weather, Collection,
+Spectrum box</td>
+<td>Mind maps, OBS (2012), Jitsi (2003), Mixxx (2001), FreeTube
+(2018)</td>
+<td>34 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>198 to 205</td>
+<td>Letter, Talk, live files, SchoolDesk class view</td>
+<td>YAM (Amiga, 1995), Iris (MorphOS, 2008), WookieChat (Amiga),
+LocalSend (2022), Veyon</td>
+<td>16 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>210 to 214</td>
+<td>Map</td>
+<td>Organic Maps (2021), OpenStreetMap (2004)</td>
+<td>10 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>215 to 221</td>
+<td>Mount an ISO by right-click, breadcrumb bar, Clips, emulation in a
+window</td>
+<td>MorphOS (2000s)</td>
+<td>9 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>no number yet</td>
+<td>Several monitors and video walls</td>
+<td></td>
+<td>18 pm</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>no number yet</td>
+<td>AmigaOS feature set (AROS layer, Zune, Wanderer, Directory Opus 5,
+FS-UAE)</td>
+<td>AmigaOS (1985 to 1994), AROS (1995)</td>
+<td>106 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>no number yet</td>
+<td>Classic Mac look and software</td>
+<td>System 7 (Apple, 1991), Lisa (1983)</td>
+<td>13 pm</td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<h3 id="group-6-kept-apart-not-in-the-10-count">Group 6: kept apart, not
+in the 1.0 count</h3>
+<ul>
+<li><strong>Concept hardware</strong>: Neo 500, 2000 and 4000,
+NeoPocket, the FPGA chips. A future vision, never a blocker for the OS
+(<a href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>).</li>
+<li><strong>Claude integration</strong>: distant future, not
+guaranteed.</li>
+<li><strong>AxRT</strong> for AROS programs, <strong>Lite on
+phones</strong>: 2.0.</li>
+<li><strong>Live language switching of every open window</strong>: 1.5,
+2.0 at the latest.</li>
+<li><strong>Neo Retro i686</strong> (32-bit PCs): only an idea.</li>
+<li><strong>ARM (Raspberry Pi 5)</strong>: the ARM branch has an
+untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until
+an ARM tester reports.</li>
+</ul>
+<h2 id="inspirations--steps">Inspirations → steps</h2>
+<p>Every inspiration that is in the plan, with the steps that use it.
+Years and authors marked "to be checked" on the topic pages stay so
+here.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform</th>
+<th>Year</th>
+<th>Steps</th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AmigaOS Exec, tasks and messages</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>threads on every processor, 206, 268 to 269</td>
+<td>1, 2, 5</td>
+</tr>
+<tr class="even">
+<td>Ctrl+Amiga+Amiga reset</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>138</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Guru Meditation</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>144</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><code>T:</code> in <code>RAM:</code></td>
+<td>Amiga</td>
+<td>1985</td>
+<td>141</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><code>ENV:</code> and <code>ENVARC:</code></td>
+<td>AmigaOS 2.0</td>
+<td>1990</td>
+<td>134 to 136 (done), 148, 277 to 278</td>
+<td>1, 3</td>
+</tr>
+<tr class="even">
+<td><code>$VER:</code> and <code>VERSION</code></td>
+<td>AmigaOS</td>
+<td>1985, 1990</td>
+<td>137 (done)</td>
+<td>done</td>
+</tr>
+<tr class="odd">
+<td>AmigaDOS handlers <code>NIL:</code>, <code>PIPE:</code>,
+<code>SPEAK:</code></td>
+<td>Amiga</td>
+<td>1985</td>
+<td>274 to 276</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>AmigaDOS <code>ASSIGN</code>, <code>#?</code>, templates</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>245 to 250</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Screen drag, slide into the Bar</td>
+<td>Amiga</td>
+<td>1985</td>
+<td>128 to 129 (done)</td>
+<td>done</td>
+</tr>
+<tr class="even">
+<td>Early Startup Control</td>
+<td>Amiga Kickstart 2.0</td>
+<td>1990</td>
+<td><strong>148</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>AmigaGuide</td>
+<td>Amiga</td>
+<td>1992</td>
+<td>142, 366 to 369</td>
+<td>1, 2</td>
+</tr>
+<tr class="even">
+<td>Locale</td>
+<td>AmigaOS 2.1</td>
+<td>1992</td>
+<td>372 to 374</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>AHI</td>
+<td>Amiga</td>
+<td>1996</td>
+<td>146, 331 to 332</td>
+<td>1, 5</td>
+</tr>
+<tr class="even">
+<td>CyberGraphX, Picasso96 (RTG)</td>
+<td>Amiga</td>
+<td>1995, 1996</td>
+<td>333 to 336</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>FFS, SFS, PFS3</td>
+<td>Amiga</td>
+<td>1988, 1998, 1990s</td>
+<td>339 to 344</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>MUI, MagicWB</td>
+<td>Amiga</td>
+<td>1993</td>
+<td>222 to 228</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Workbench 3.1, AROS</td>
+<td>Amiga, open source</td>
+<td>1994, 1995</td>
+<td>305</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>AmigaOS 4.1, Reaction</td>
+<td>Amiga</td>
+<td>2008</td>
+<td>304</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>ARexx</td>
+<td>Amiga</td>
+<td>1987</td>
+<td>233 to 244</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>YAM, WookieChat</td>
+<td>Amiga</td>
+<td>1995, 2000s</td>
+<td>198 to 202</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>MovieShop, VLab Motion</td>
+<td>Amiga</td>
+<td>1995</td>
+<td>286 to 291</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>CDTV, CD32</td>
+<td>Amiga</td>
+<td>1991, 1993</td>
+<td>292 to 297, 310 to 315</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>AmigaOS feature set (Zune, Wanderer, DOpus 5, FS-UAE)</td>
+<td>Amiga</td>
+<td>1985 to 1994</td>
+<td>no number yet</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Ambient, Grunch, Iris, ISO mount, Clips</td>
+<td>MorphOS</td>
+<td>2000s, about 2012</td>
+<td>215 to 221, 279 to 280, 304</td>
+<td>3, 4, 5</td>
+</tr>
+<tr class="odd">
+<td>p.OS, Amithlon, Amiga Anywhere</td>
+<td>Amiga</td>
+<td>1990s, 2002, 2000s</td>
+<td>351 to 354</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>SuperBASIC, QDOS keys</td>
+<td>Sinclair QL</td>
+<td>1984</td>
+<td>258 to 266</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>QL reset button</td>
+<td>Sinclair QL</td>
+<td>1984</td>
+<td><strong>149</strong></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>ICE</td>
+<td>Sinclair QL</td>
+<td>1985</td>
+<td><strong>149</strong>, 267, 285</td>
+<td>1, 4</td>
+</tr>
+<tr class="odd">
+<td>Pointer Environment</td>
+<td>Sinclair QL</td>
+<td>1986</td>
+<td><strong>149</strong>, 267</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Login screen session menu</td>
+<td>Linux (GDM, LightDM)</td>
+<td>2000s</td>
+<td><strong>148</strong>, <strong>438</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Session restore, Resume</td>
+<td>GNOME, KDE, Mac OS X</td>
+<td>2000s, 2011</td>
+<td><strong>438</strong></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>AmigaDOS <code>AVAIL</code> (CHIP and FAST)</td>
+<td>Amiga</td>
+<td>1985</td>
+<td><strong>442</strong></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>MUI animated images, Workbench gauge</td>
+<td>Amiga</td>
+<td>1985, 1990s</td>
+<td><strong>443</strong></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>IconEdit, Kaleidoscope, Appearance Manager</td>
+<td>Amiga, Mac OS</td>
+<td>1985, 1990s, 1997</td>
+<td><strong>439</strong>, <strong>440</strong></td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Winamp skins and AVS, MilkDrop, projectM</td>
+<td>Windows, Linux</td>
+<td>1997 to 2003</td>
+<td><strong>441</strong></td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Toolkit II</td>
+<td>Sinclair QL</td>
+<td>1986</td>
+<td>258 to 266</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>ZX Spectrum 128, Spectrum Next, NextBASIC</td>
+<td>Sinclair, Spectrum Next</td>
+<td>1986, 2017</td>
+<td>258 to 266, 308</td>
+<td>4, 5</td>
+</tr>
+<tr class="even">
+<td>BASIC 65</td>
+<td>MEGA65</td>
+<td>2020</td>
+<td>258 to 266</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>SymbOS</td>
+<td>Amstrad CPC</td>
+<td>2006</td>
+<td>267, 269</td>
+<td>4, 5</td>
+</tr>
+<tr class="even">
+<td>GEOS</td>
+<td>Commodore 64</td>
+<td>1986</td>
+<td>307</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>OS-9</td>
+<td>Microware</td>
+<td>1979</td>
+<td>270 to 273</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Atari TOS and GEM, FreeMiNT, N.AES, Calamus</td>
+<td>Atari ST</td>
+<td>1985, 1998, 1987</td>
+<td>322 to 324, 345 to 350</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>Lisa Office System, System 7, Platinum</td>
+<td>Apple</td>
+<td>1983, 1991, 1997</td>
+<td>139, Neo Silver, First Desk</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Time Machine</td>
+<td>Apple</td>
+<td>2007</td>
+<td>361 to 365</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Pro Keyboard media keys</td>
+<td>Apple</td>
+<td>2000</td>
+<td>329 to 330</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>BeOS Replicants, Deskbar</td>
+<td>BeOS</td>
+<td>1998, 1996</td>
+<td>147, 206 to 209, 325 to 327</td>
+<td>1, 2, 5</td>
+</tr>
+<tr class="odd">
+<td>Haiku Stack &amp; Tile</td>
+<td>Haiku</td>
+<td>2010</td>
+<td>233 to 244</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>RISC OS iconbar, errors, drag and drop</td>
+<td>Acorn</td>
+<td>1987</td>
+<td>144, 190 to 193, 206 to 209</td>
+<td>1, 2, 5</td>
+</tr>
+<tr class="odd">
+<td>NeXTSTEP Shelf</td>
+<td>NeXT</td>
+<td>1989</td>
+<td>190 to 193</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Plan 9</td>
+<td>Bell Labs</td>
+<td>1992</td>
+<td>160 to 167, 298 to 303</td>
+<td>1, 5</td>
+</tr>
+<tr class="odd">
+<td>io_uring</td>
+<td>Linux</td>
+<td>2019</td>
+<td>298 to 303</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>ALSA, PipeWire</td>
+<td>Linux</td>
+<td>1998, 2017</td>
+<td>146, 331</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>GNOME 2, MATE, Zorin OS, Ubuntu Dock, Deepin</td>
+<td>Linux</td>
+<td>2002 to 2017</td>
+<td>145, 319 to 321</td>
+<td>1, 4</td>
+</tr>
+<tr class="even">
+<td>Windows NT 4.0, 2000, 3.1, 95, ME, Vista, 7</td>
+<td>Microsoft</td>
+<td>1992 to 2009</td>
+<td>145, 316 to 318</td>
+<td>1, 4</td>
+</tr>
+<tr class="odd">
+<td>Neo Geo MVS and AES</td>
+<td>SNK</td>
+<td>1990</td>
+<td>292 to 297, 306</td>
+<td>4, 5</td>
+</tr>
+<tr class="even">
+<td>3DO</td>
+<td>The 3DO Company</td>
+<td>1993</td>
+<td>292 to 297, 310 to 315</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>EmulationStation, Attract-Mode</td>
+<td>Linux</td>
+<td>2012, 2013</td>
+<td>292 to 297</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Winamp, AmigaAMP</td>
+<td>Windows, Amiga</td>
+<td>1997</td>
+<td>327 to 328</td>
+<td>4, 5</td>
+</tr>
+<tr class="odd">
+<td>Android widgets, Live Caption</td>
+<td>Google</td>
+<td>2009, 2019</td>
+<td>325, 360</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Friend OS, FlowOS</td>
+<td>web</td>
+<td>2014, 2020s</td>
+<td>355</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>HexOS</td>
+<td>Eshtek</td>
+<td>2024</td>
+<td>356</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>AnyVM</td>
+<td></td>
+<td>2020s</td>
+<td>357</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>MINIX 3, Redox, Theseus</td>
+<td></td>
+<td>2005, 2015, 2020</td>
+<td>358</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>NixOS</td>
+<td></td>
+<td>2003</td>
+<td>358</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Qubes OS</td>
+<td></td>
+<td>2012</td>
+<td>359</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Fuchsia</td>
+<td>Google</td>
+<td>2016</td>
+<td>359</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Dreamweaver, MetalWeb, RocketCake</td>
+<td></td>
+<td>1997, 2000s</td>
+<td>194 to 197</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>LocalSend, Veyon</td>
+<td></td>
+<td>2022, 2010s</td>
+<td>201 to 205</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Organic Maps, OpenStreetMap</td>
+<td></td>
+<td>2021, 2004</td>
+<td>210 to 214</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Cinelerra, DaVinci Resolve</td>
+<td>Linux, Blackmagic</td>
+<td>2002, 2010s</td>
+<td>286 to 291</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>WCAG 2.0, AT-SPI2 and Orca</td>
+<td>W3C, GNOME</td>
+<td>2008</td>
+<td>150 to 159</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Flatpak</td>
+<td>Linux</td>
+<td>2015</td>
+<td>168 to 173</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>fwupd</td>
+<td>Linux</td>
+<td>2015</td>
+<td>229 to 232</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="new-the-ice-look-comes-early-with-a-look-chooser-and-its-own-restart-steps-148-and-149">New:
+the ICE Look comes early, with a look chooser and its own Restart (steps
+148 and 149)</h2>
+<p>The owner asked (29 November 2026): <em>"Where is my QL theme, and is
+there a restart in it?"</em> and then <em>"Move the ICE Look much
+closer, to what I can reach in the next steps, before the theme editor
+and the central theme manager, as a fully optional, temporary GUI
+chooser. On Linux you can change the GUI after logging in
+again."</em></p>
+<p><strong>Where the QL theme is.</strong> It is the <strong>ICE
+Look</strong> (<a href="THEMES.html">THEMES.md</a>, parts Q1 to Q11). It
+was planned for step 267, after Neo Kit and the theme file. Until today
+it had <strong>no restart of its own</strong>: the Restart of step 138
+works in every look, but nothing drew it the QL way.</p>
+<p><strong>What changes, in simple words.</strong></p>
+<ol type="1">
+<li><strong>Step 148, the look chooser.</strong> When NBPOS starts,
+before the desk, a small window can show two looks: <em>Neo Silver</em>
+(the usual one) and <em>ICE Look</em>. You pick one with the arrow keys
+or the mouse; if you do nothing, the last choice starts after 3 seconds.
+The choice is written to <code>ENVARC:look</code>, so it is remembered.
+You can also change it from Neo DOS: <code>SETENV look ice SAVE</code>.
+Like a Linux login screen, where you choose the desktop for the next
+session, <strong>the new look takes effect after a restart</strong>
+(step 138) or <em>Restart the desk</em>; nothing changes while you work.
+It is fully optional (off with <code>SETENV lookchooser off SAVE</code>)
+and temporary: the theme editor and the central theme manager (steps 224
+and 309) take its place later.</li>
+<li><strong>Step 149, the ICE Look early edition.</strong> The desk's
+colours, today fixed in the program, become a small palette record with
+two entries, Neo Silver and ICE Look. ICE Look brings paper, ink, strip
+and border colours, the ICE 4 and ICE 8 palettes, square windows with a
+coloured border, and the Move, Resize, Sleep and Esc gadgets drawn
+QL-style. The rest of the ICE Look (stipples, the ICE desk, the Neo QL
+font, sounds) stays in step 267.</li>
+<li><strong>Restart in the ICE Look (part Q12).</strong> A
+<strong>RESET</strong> item in the ICE desk-tray, a small square in the
+strip colour, after the reset button on the side of the Sinclair QL
+(1984). Clicking it asks the same question as Restart in the Neo menu
+(step 138), drawn as a QL information window: <em>Restart</em>, <em>Shut
+down</em>, <em>Cancel</em>. The keys are the same in every look:
+<strong>Ctrl+Neo+Neo</strong> (Ctrl+Amiga+Amiga),
+<strong>Ctrl+Alt+Del</strong> and <strong>Ctrl+Neo+Esc</strong>. As an
+optional homage, after a restart in the ICE Look the start screen can
+ask <em>F1 Desk · F2 Neo DOS</em>, after the QL's F1 and F2 question at
+power on (1984); off by default, 3 seconds at most.</li>
+</ol>
+<p>No new program: the chooser is part of the start, the look is part of
+the desk. About 1.5 pm for both steps. A small preview picture comes
+with step 149; an HTML demo and a video only at a milestone.</p>
+<p>Inspired by: Linux display manager session menus (GDM and LightDM,
+2000s); Amiga Early Startup Control (Kickstart 2.0, 1990); Sinclair QL
+reset button and F1/F2 start question (Sinclair Research, 1984); QL ICE
+(Eidersoft, 1985); QJump Pointer Environment information windows
+(1986).</p>
+</body>
+</html>
