@@ -1937,6 +1937,15 @@ where the boot stopped, so:
    1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957),
    Carl Zeiss Jena planetarium projectors (from 1923). About 3
    person-months. See [OSTERNOSTALGIE.md](OSTERNOSTALGIE.md).
+34. The progress bar follows the theme (planned 2 December 2026), steps
+   436 and 437, no new programs: 436 the themed Neo Kit ProgressBar
+   (theme keys, a style per look, unknown time, reduced motion, screen
+   reader, your own bar in `ENV:`); 437 progress on the Bar button and
+   in Neo DOS, the *Hello* window's bar colour from the theme. Today the
+   only bar is the fixed amber one in *Hello*. Inspired by: MUI (Amiga,
+   1993), Mac OS 8 Platinum (1997), Windows NT 4.0/2000 (1996/2000),
+   Windows Vista/7 (2007/2009), Unity launcher (2010). About 1
+   person-month. See [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7.
 
 34. Roots look and Root Sounds (planned 30 November 2026), steps 382 to
    388, optional and never the default; **reserved for the end of the

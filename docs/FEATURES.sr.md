@@ -342,6 +342,11 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Živi titlovi, pristup prekidačem, pokazivač glavom [lite]:** sve na uređaju, bez oblaka. Inspirisano: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
 - Koraci kodiranja 355 do 360, oko 11,5 čovek-meseci. Novi režimi, bez novih programa.
 
+**Traka napretka prati temu** (dodato 2. decembra 2026; detalji i krediti u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), PB1 do PB7)
+- **Traka napretka sa temama [lite]:** Neo Kit traka napretka uzima podlogu, punjenje, okvir, oblik i stil iz fajla teme, sa stilom za svaki izgled (blokovi u Sivoj kancelariji, odsjaj koji putuje u Staklu, pruge učitavanja u Spectrumu...). Danas traku ima samo prozor *Zdravo*, stalnu narandžastu. Inspirisano sa: MUI podešavanja (Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
+- **Vaša traka [lite]:** „kao tema” ili bilo koji stil, boja, debljina i tekst, čuva se u `ENV:`; mirna traka sa rečima uz *Manje pokreta*; napredak na dugmetu programa na Traci i u Neo DOS-u; stanar (Dijana, Zmija) dodaje traci svoj detalj. Inspirisano sa: napredak na traci zadataka u Windows 7 (Microsoft, 2009), Unity launcher (Canonical, 2010).
+- Koraci kodiranja 436 i 437, oko 1 čovek-mesec.
+
 **Liste uzora**
 - AmigaOS, Atari TOS i FreeMiNT, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
 

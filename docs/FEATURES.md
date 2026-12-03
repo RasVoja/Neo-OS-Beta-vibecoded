@@ -342,6 +342,11 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Live captions, Switch Access, head pointer [lite]:** all on the device, no cloud. Inspired by: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
 - Coding steps 355 to 360, about 11.5 person-months. New modes, no new programs.
 
+**The progress bar follows the theme** (added 2 December 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7)
+- **Themed progress bar [lite]:** the Neo Kit ProgressBar takes track, fill, border, shape and style from the theme file, with a style for every look (segmented blocks in Grey Office, a moving shine in Glass, loading stripes in Spectrum...). Today only the *Hello* window has a bar, a fixed amber one. Inspired by: MUI preferences (Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
+- **Your own bar [lite]:** "as the theme" or any style, colour, thickness and text, kept in `ENV:`; a still bar with words under *Reduced motion*; progress on the program's Bar button and in Neo DOS; the resident (Dijana, the Snake) adds its own touch to the bar. Inspired by: Windows 7 taskbar progress (Microsoft, 2009), Unity launcher (Canonical, 2010).
+- Coding steps 436 and 437, about 1 person-month.
+
 **Inspiration lists**
 - AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
 
