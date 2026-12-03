@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Neo BASIC: najbolje iz SuperBASIC-a i njegovih Toolkit-ova,
-NextBASIC-a i BASIC-a 65</title>
+NextBASIC-a, BASIC-a 65 i Hollywooda</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -28,11 +28,12 @@ NextBASIC-a i BASIC-a 65</title>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
 <h1
-id="neo-basic-najbolje-iz-superbasic-a-i-njegovih-toolkit-ova-nextbasic-a-i-basic-a-65">Neo
-BASIC: najbolje iz SuperBASIC-a i njegovih Toolkit-ova, NextBASIC-a i
-BASIC-a 65</h1>
+id="neo-basic-najbolje-iz-superbasic-a-i-njegovih-toolkit-ova-nextbasic-a-basic-a-65-i-hollywooda">Neo
+BASIC: najbolje iz SuperBASIC-a i njegovih Toolkit-ova, NextBASIC-a,
+BASIC-a 65 i Hollywooda</h1>
 <p><a href="../html-en/NEO-BASIC.html">English</a> · <strong>Srpski</strong> · Plan,
-29. novembar 2026.</p>
+29. novembar 2026; ideje iz Hollywooda, vizuelno kodiranje i mapa uma u
+program dodati 30. novembra 2026. (odeljci 9 do 11).</p>
 <p>Neo BASIC je prvi jezik NBPOS-a: pokreće se u prozoru, dete može da
 otkuca <code>PRINT "Zdravo"</code> i pritisne Enter, a odrastao može u
 istom prozoru da napiše pravi program. Jezgro mu je SmallBASIC (<a
@@ -853,6 +854,380 @@ priručniku, ostale treba proveriti); esxDOS naredbe sa tačkom
 </tr>
 </tbody>
 </table>
+<h2 id="9-ideje-iz-hollywooda-savremen-multimedijalni-neo-basic">9.
+Ideje iz Hollywooda: savremen, multimedijalni Neo BASIC</h2>
+<p>Dodato 30. novembra 2026. <strong>Hollywood</strong> je
+multimedijalni programski jezik za Amiga porodicu koji pravi Andreas
+Falkenhahn (Airsoft Softwair): verzija 1.0 u novembru 2002. na Amigi sa
+68000, MorphOS mesec dana kasnije, virtuelna mašina zasnovana na Lui od
+verzije 2.0 (januar 2006), a danas se jedan izvorni kod prevodi za
+AmigaOS 3 i 4, AROS, MorphOS, Windows, macOS, Linux (i ARM) i Android.
+Njegov cilj, rečima autora, jeste „da pravljenje softvera bude što
+lakše”. Uzimamo njegovu <strong>filozofiju</strong>, ne kod (Hollywood
+je vlasnički): nekoliko jakih ideja zbog kojih je Neo BASIC jezik u kome
+dete počinje, a odrasli objavljuje pravi program.</p>
+<p>Izvori: Hollywoodove stranice (hollywood-mal.com:
+<em>Introduction</em>, <em>Features</em>, <em>History</em> za Designer)
+i Wikipedia <em>Hollywood (programming language)</em>, pročitano 30.
+novembra 2026. Imena komandi označena sa „za proveru” su iz sećanja na
+Hollywood priručnik i treba ih proveriti u njemu.</p>
+<p><strong>Šta Hollywood uči, u po jednom redu:</strong></p>
+<ol type="1">
+<li><em>Sve što prikazuješ je objekat kome daš ime</em>: slika, zvuk,
+sloj, dugme.</li>
+<li><em>Ekran se sam ponovo iscrtava</em>: pomeriš objekat, sistem
+obnovi ono što je bilo iza.</li>
+<li><em>Program čeka događaje</em> umesto da se vrti u petlji, pa gotovo
+ne troši procesor.</li>
+<li><em>Isporuči jedan fajl</em>: slike, zvuci i fontovi idu u sam
+program.</li>
+<li><em>Jedan izvor, mnogo računara</em>, i <em>program nikad ne može da
+sruši sistem</em>.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H1</td>
+<td><strong>Objekti sa brojem ili imenom:
+<code>LOAD PICTURE 1, "ras.png"</code>,
+<code>p = LOAD PICTURE("ras.png")</code></strong></td>
+<td>Slike, zvuci, muzika, fontovi, video, slojevi i dugmad su objekti.
+Daš broj (stari način) ili ti ga Neo BASIC vrati.
+<code>FREE PICTURE 1</code> ga oslobađa; na kraju programa sve se
+oslobodi samo</td>
+<td>Hollywood ID-jevi objekata za četke (brushes), zvuke i slojeve, sa
+automatskim ID-jem kad ga ne daš (Amiga, od 2002; imena za proveru)</td>
+<td>AMOS banke (Amiga, 1990)</td>
+</tr>
+<tr class="even">
+<td>H2</td>
+<td><strong>Slojevi koji se sami iscrtavaju:
+<code>LAYERS ON</code></strong></td>
+<td>Svaki <code>SHOW</code>, <code>TEXT</code> ili <code>SPRITE</code>
+postaje sloj; <code>MOVE LAYER 3 TO 200, 80</code>,
+<code>HIDE LAYER 3</code>, <code>LAYER 3 ON TOP</code>. Nema ručnog
+brisanja pozadine</td>
+<td>Hollywoodov grafički motor zasnovan na slojevima (Amiga, od
+2002)</td>
+<td>Flash display list (1996)</td>
+</tr>
+<tr class="odd">
+<td>H3</td>
+<td><strong>Prelazi jednom reči:
+<code>SHOW 2 WITH "crossfade"</code></strong></td>
+<td>Slike, slojevi i tekst ulaze i izlaze sa efektom: pretapanje,
+brisanje, zum, pikselizacija, rolanje; brzina u sekundama. Isti efekti
+kao na Neo stolu i u projekciji slika u Albumu</td>
+<td>Hollywoodovih 150+ efekata prelaza za grafiku i tekst (Amiga, od
+2002)</td>
+<td>Scala (Amiga, 1988)</td>
+</tr>
+<tr class="even">
+<td>H4</td>
+<td><strong>Događaji umesto vrtenja u petlji: <code>ON CLICK</code>,
+<code>ON KEY</code>, <code>EVERY</code>, <code>AFTER</code>,
+<code>WAIT EVENTS</code></strong></td>
+<td><code>ON CLICK button 1 DO shoot</code>,
+<code>ON KEY "space" DO reload</code>,
+<code>EVERY 20 MS DO move_goats</code>,
+<code>AFTER 3 S DO mango_falls</code>; program završi pripremu sa
+<code>WAIT EVENTS</code> i spava dok se nešto ne desi. Stare igre sa
+<code>DO ... LOOP</code> i dalje rade</td>
+<td>Hollywoodov model zasnovan na događajima, sa rukovaocima događaja i
+intervalima, koji „garantuje umerenu upotrebu procesora” (Amiga, od
+2002; imena rukovalaca za proveru)</td>
+<td>Visual Basic događaji (1991); JavaScript <code>setInterval</code>
+(1995)</td>
+</tr>
+<tr class="odd">
+<td>H5</td>
+<td><strong>Dugme od bilo kog dela ekrana:
+<code>BUTTON 1 AT x, y, w, h</code></strong></td>
+<td>Pravougaonik ili sloj postaje klikabilan, sa prelaskom mišem i
+pritiskom; savršeno za igre i kioske bez učenja GUI alata</td>
+<td>Hollywood dugmad od delova ekrana (Amiga; ime za proveru)</td>
+<td>HyperCard dugmad (Mac, 1987)</td>
+</tr>
+<tr class="even">
+<td>H6</td>
+<td><strong>Tabele i funkcije kao vrednosti</strong></td>
+<td><code>koza = {x: 10, y: 40, brzina: 2}</code>,
+<code>koze[3].x</code>, <code>FOR EACH k IN koze</code>; funkcija može
+da se preda komandi <code>ON CLICK</code> ili čuva u tabeli;
+<code>MODULE</code> i <code>USE</code> dele kod među programima.
+<code>DIM</code> ostaje za stare listinge</td>
+<td>Lua tabele i funkcije kao vrednosti (PUC-Rio, Brazil, 1993), na
+kojima je građen Hollywood 2.0 (2006)</td>
+<td>Python rečnici (1991)</td>
+</tr>
+<tr class="odd">
+<td>H7</td>
+<td><strong>Sve u jednom fajlu:
+<code>USE "ras.png" AS PICTURE 1</code></strong></td>
+<td>Redovi na vrhu navode slike, zvuke i fontove koji trebaju programu;
+<code>MAKE APP</code> ih pakuje u jedan Neo paket programa koji se
+kopira jednim prevlačenjem (<a
+href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>, RISC OS
+<code>!Run</code>)</td>
+<td>Hollywood komande pretprocesora koje ugrađuju fajlove i fontove u
+jedan izvršni fajl (Amiga, od 2002; <code>@BRUSH</code>,
+<code>@DISPLAY</code> za proveru)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>H8</td>
+<td><strong>Jedan izvor, svaki NBPOS računar, i van njega</strong></td>
+<td><code>MAKE APP</code> pravi program za NBPOS na x86_64 i ARM-u;
+<code>MAKE APP FOR "linux"</code>, <code>"windows"</code>,
+<code>"web"</code> (WebAssembly) za prijatelje koji još nemaju NBPOS.
+Mali besplatni <strong>Neo BASIC Player</strong> pokreće
+<code>.nbas</code> aplete bilo gde</td>
+<td>Hollywoodovo unakrsno prevođenje jednog skripta za više od deset
+sistema i <code>.hwa</code> apleti za Hollywood Player (Amiga, od 2002;
+Player za Android i iOS kasnije)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>H9</td>
+<td><strong>Program nikad ne može da sruši sistem</strong></td>
+<td>Svaki Neo BASIC program radi u svom sandboksu sa pravilima Brave iz
+kartice dozvola; pogrešan red zaustavi program porukom običnim rečima,
+nikad sto</td>
+<td>Hollywoodovi skriptovi u sandboksu: „programi nikad ne mogu da se
+sruše” (Amiga, od 2002)</td>
+<td>Neo kartica dozvola (<a
+href="MODERN-OS.sr.html">MODERN-OS.sr.md</a>)</td>
+</tr>
+<tr class="even">
+<td>H10</td>
+<td><strong>Prozori i formulari iz malog fajla:
+<code>WINDOW FROM "form.xml"</code></strong></td>
+<td>Formular sa dugmadima, listama i poljima opisan je u kratkom XML ili
+Neo Kit fajlu i iscrtan pravim Neo Kit kontrolama, pa Neo BASIC alat
+izgleda kao svaki drugi Neo program i prati temu</td>
+<td>RapaGUI, Hollywoodov dodatak za izvorne GUI-je opisane u XML-u
+(Windows, macOS, Linux, AmigaOS; godina za proveru)</td>
+<td>MUI (Amiga, 1993); Glade (Linux, 1998)</td>
+</tr>
+<tr class="odd">
+<td>H11</td>
+<td><strong>Glatka slika: <code>DOUBLE BUFFER</code>, <code>FLIP</code>,
+vektorski oblici i SVG</strong></td>
+<td>Crta se u skrivenu sliku koja se pojavi odjednom, uz pomoć grafičke
+kartice; <code>LOAD PICTURE</code> čita SVG i drži ga oštrim u svakoj
+veličini; vektorski fontovi</td>
+<td>Hollywood hardverski dvostruko baferovani ekrani i SVG, Bézier i
+vektorski fontovi (5.0, 2012)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>H12</td>
+<td><strong>Video i animacija kao objekti:
+<code>PLAY VIDEO 1 IN LAYER 2</code>,
+<code>RECORD "igra.mp4"</code></strong></td>
+<td>Video ili animacija pušta se u sloju kao slika; program može da
+snimi ono što crta u video fajl (otvara ga FilmCraft)</td>
+<td>Hollywood animacija, puštanje videa i izvoz u video (5.0, 2012)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>H13</td>
+<td><strong>Paketi koji uče Neo BASIC nove formate</strong></td>
+<td>Paket proširenja (<a href="#5-programi-kao-zadaci">B39</a>) može da
+donese i format slike, zvuka ili videa, ali u Neu je većina formata već
+tu kroz tipove podataka (Datatypes), pa jeziku ne trebaju sopstveni
+dekoderi</td>
+<td>Hollywoodov sistem dodataka koji dodaje formate fajlova, drajvere
+ekrana i zvuka, sa javnim SDK-om (Amiga, od 2002)</td>
+<td>Amiga Datatypes (1992)</td>
+</tr>
+<tr class="even">
+<td>H14</td>
+<td><strong>Pokreni, zaustavi i napravi iz prozora</strong></td>
+<td>Jedan taster pokreće program, jedan ga zaustavlja, jedan pravi
+aplikaciju; greške skaču na red (B18)</td>
+<td>Hollywood IDE na Windowsu (4.5, 2010)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Primer u novom stilu</strong> (pucačina kao vlasnikova
+<em>Irie Garden</em>, igra za odrasle koja ostaje van Dečje sobe):</p>
+<pre><code>USE &quot;basta.png&quot; AS PICTURE 1
+USE &quot;koza.png&quot;  AS PICTURE 2
+LAYERS ON
+SHOW 1 WITH &quot;crossfade&quot;
+koze = {}
+EVERY 20 MS DO pomeri_koze
+ON CLICK DO pucaj
+ON KEY &quot;space&quot; DO napuni
+WAIT EVENTS
+
+DEFine PROCedure pucaj
+  IF kamenja &gt; 0 THEN kamenja = kamenja - 1 : pogodak MOUSE.X, MOUSE.Y
+END DEFine</code></pre>
+<h2 id="10-vizuelno-kodiranje-blokovi-tok-i-pozornica">10. Vizuelno
+kodiranje: blokovi, tok i pozornica</h2>
+<p>Da, Neo BASIC može da se kodira vizuelno. Pravilo je <strong>jedan
+program, više lica</strong>: blokovi, tok i pozornica su drugi pogledi
+na isti Neo BASIC tekst, nikad poseban jezik. Menja se jednim tasterom
+(Neo + V); ono što sklopiš od blokova možeš da pročitaš kao tekst, i
+obrnuto. Nije nov program: to su režimi prozora Neo BASIC-a.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>U Neo BASIC-u</th>
+<th>Šta radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+<th>Viđeno i u</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td><strong>Pogled blokova</strong></td>
+<td>Komande su obojeni blokovi koji se spajaju (<code>ON CLICK</code>,
+<code>REPeat</code>, <code>IF</code>); blok ne može da stane gde ne
+pripada, pa nema grešaka u sintaksi. Reči na jeziku deteta, i srpskom
+latinicom i ćirilicom</td>
+<td>Scratch (MIT Media Lab, 2007); Blockly (Google, 2012)</td>
+<td>MakeCode (Microsoft, 2016)</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td><strong>Pogled toka</strong></td>
+<td>Program kao dijagram toka: ikone za <em>prikaži</em>,
+<em>čekaj</em>, <em>pitaj</em>, <em>biraj</em>, spojene strelicama, čita
+se odozgo nadole. Dobro za prezentacije, časove i kioske</td>
+<td>AmigaVision, autorski alat sa dijagramom toka (Commodore, Amiga,
+1990); vizuelni jezik DRAKON (svemirski program Buran, SSSR, 1986)</td>
+<td>Hollywood Designer (2004)</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td><strong>Pogled pozornice</strong></td>
+<td>Prevuci slike, tekst i dugmad na pozornicu, svakom daj prelaz, dodaj
+strane; Neo BASIC piše kod, a ti možeš da dodaš svoje redove koje
+pozornica čuva</td>
+<td>Hollywood Designer: WYSIWYG prezentacije po slajdovima koje prave
+Hollywood skriptove, sa tvojim kodom unutra (Amiga, april 2004); CanDo
+(Inovatronics, Amiga, 1989)</td>
+<td>HyperCard (Mac, 1987)</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td><strong>List događaja</strong></td>
+<td>Tabela redova <em>Kad se ovo desi → uradi ono</em> („Kad koza
+dodirne biljku → biljka gubi 1, pusti zvuk 3”); dobro za igre bez ijedne
+petlje</td>
+<td>Klik &amp; Play editor događaja (Europress i Clickteam, 1994)</td>
+<td>Construct (Scirra, 2007)</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td><strong>Putanje za ono što se kreće: <code>PATH 1 DRAW</code>,
+<code>SPRITE 2 FOLLOW PATH 1</code></strong></td>
+<td>Nacrtaj putanju mišem na pozornici; sprajt ili sloj je prati, sa
+brzinom i ponavljanjem, bez koda za svaki korak</td>
+<td>AMAL, jezik animacije u AMOS-u (Europress, Amiga, 1990)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td><strong>Žive vrednosti na slici</strong></td>
+<td>Dok program radi, svaki blok ili ikona toka pokazuje koliko puta se
+izvršila i koje vrednosti koristi; taster za zamrzavanje (B54) staje na
+bloku</td>
+<td>Scratchovo živo izvršavanje (2007); ideja MEGA65 Freezera (B54)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-od-dreamcatcher-mape-uma-do-programa-i-nazad">11. Od
+DreamCatcher mape uma do programa, i nazad</h2>
+<p>Da, i lako, jer je DreamCatcher tabla već običan tekstualni fajl
+čvorova i veza (<a href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a>).
+<strong>Napravi program od ove mape</strong> u meniju DreamCatchera (i
+<code>FROM MAP "Ideje/Igra"</code> u Neo BASIC-u) pretvara tablu u
+kostur Neo BASIC programa po jednostavnim, vidljivim pravilima:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Na mapi</th>
+<th>U Neo BASIC-u</th>
+<th>Inspirisano sa (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M1</td>
+<td>Središnji čvor</td>
+<td>Ime programa i njegov prvi <code>REMark</code> sa beleškom
+čvora</td>
+<td>FreeMind (2000); ThinkTank, pisanje u obliku sadržaja (Living
+Videotext, 1984)</td>
+</tr>
+<tr class="even">
+<td>M2</td>
+<td>Čvor dete</td>
+<td>Procedura <code>DEFine PROCedure ime ... END DEFine</code>, sa
+beleškom čvora kao komentarom i <code>TODO</code> unutra; deca dece
+postaju pozivi u toj proceduri, redom kao na mapi</td>
+<td>Leo, sadržaji kao programi (Edward K. Ream, oko 1996, za proveru);
+pismeno programiranje (Donald Knuth, 1984)</td>
+</tr>
+<tr class="odd">
+<td>M3</td>
+<td>Vrste čvorova: <em>Kad</em>, <em>Pitaj</em>, <em>Prikaži</em>,
+<em>Ponavljaj</em>, <em>Biraj</em> (mala ikona na čvoru)</td>
+<td>Događaj <code>ON ...</code>, <code>INPUT</code>, <code>SHOW</code>,
+<code>REPeat</code>, <code>SELect ON</code>; slika ili zvuk zakačen za
+čvor postaje red <code>USE</code> (H7)</td>
+<td>DRAKON ikone koje postaju kod (SSSR, 1986)</td>
+</tr>
+<tr class="even">
+<td>M4</td>
+<td>Tabla toka rada sa koracima („Početak › Igra › Kraj igre”)</td>
+<td>Mala mašina stanja: <code>STATE start</code>,
+<code>STATE play</code>, <code>GO STATE over</code>, svako stanje jedna
+procedura</td>
+<td>Statecharts (David Harel, 1987)</td>
+</tr>
+<tr class="odd">
+<td>M5</td>
+<td>Veze između čvorova („treba”, „sledeće”)</td>
+<td>„treba” postaje redosled redova <code>USE</code> i
+<code>MODULE</code>, „sledeće” redosled poziva</td>
+<td>DreamCatcherove sopstvene reči za veze</td>
+</tr>
+<tr class="even">
+<td>M6</td>
+<td><strong>Nazad u mapu</strong></td>
+<td>Neo BASIC pokazuje svaki program kao mapu: procedure kao čvorove,
+pozive kao veze, događaje kao čvorove <em>Kad</em>. Izmene na bilo kojoj
+strani uparuju se malim oznakama u komentarima, a redovi koje si napisao
+rukom nikad se ne prepisuju</td>
+<td>Mape koda u razvojnim okruženjima (Visual Studio, 2010-te); Neov
+sopstveni povratak</td>
+</tr>
+</tbody>
+</table>
+<p>U <strong>Dečjoj sobi</strong> isto pravilo radi sa čvorovima-slikama
+i pogledom blokova (V1): dete nacrta mapu priče („mačka › skače › nađe
+ribu”) i dobije blokove koji je odigraju.</p>
+<p>Ništa ovde ne traži Neo hardver: sve u odeljcima 9 do 11 je
+<strong>[lite]</strong>.</p>
 <h2 id="šta-dobijaju-drugi-programi-ne-novi-programi">Šta dobijaju drugi
 programi (ne novi programi)</h2>
 <table>
@@ -998,6 +1373,57 @@ href="THEMES.sr.html">THEMES.sr.md</a>)</td>
 podaci, jedan interfejs za crtanje, budžet memorije stola (<a
 href="THEMES.sr.html">THEMES.sr.md</a>, S1 do S4)</td>
 </tr>
+<tr class="odd">
+<td>510</td>
+<td>Hollywood ideje, prvi deo: objekti sa brojem ili imenom, slojevi
+koji se sami iscrtavaju, prelazi, dugmad od delova ekrana, dvostruki
+bafer, vektorski oblici i SVG, video i snimanje u slojevima (H1 do H3,
+H5, H11, H12)</td>
+</tr>
+<tr class="even">
+<td>511</td>
+<td>Događaji: <code>ON CLICK</code>, <code>ON KEY</code>,
+<code>EVERY</code>, <code>AFTER</code>, <code>WAIT EVENTS</code>, sa
+testom da program koji čeka troši manje od 1 % jednog jezgra (H4)</td>
+</tr>
+<tr class="odd">
+<td>512</td>
+<td>Tabele, funkcije kao vrednosti, <code>FOR EACH</code>,
+<code>MODULE</code>/<code>USE</code> (H6)</td>
+</tr>
+<tr class="even">
+<td>513</td>
+<td>Jedan fajl i mnogo računara: <code>USE ... AS</code>,
+<code>MAKE APP</code> (NBPOS x86_64 i ARM, zatim Linux, Windows,
+WebAssembly), Neo BASIC Player i <code>.nbas</code> apleti, sandboks sa
+karticom dozvola, tasteri pokreni/zaustavi/napravi (H7 do H9, H14)</td>
+</tr>
+<tr class="odd">
+<td>514</td>
+<td>Formulari iz fajla sa Neo Kit kontrolama; paketi formata kroz tipove
+podataka (H10, H13)</td>
+</tr>
+<tr class="even">
+<td>515</td>
+<td>Vizuelno kodiranje, prvi deo: pogled blokova i pogled toka nad istim
+tekstom, žive vrednosti (V1, V2, V6)</td>
+</tr>
+<tr class="odd">
+<td>516</td>
+<td>Vizuelno kodiranje, drugi deo: pogled pozornice, list događaja,
+putanje (V3 do V5)</td>
+</tr>
+<tr class="even">
+<td>517</td>
+<td>DreamCatcher mapa u Neo BASIC i nazad, sa oznakama i režimom slika
+za Dečju sobu (M1 do M6)</td>
+</tr>
+<tr class="odd">
+<td>518</td>
+<td>Demo <em>Neo BASIC u Hollywood stilu</em> (primer pucačine, blokovi
+i mapa) i njegov video na sledećoj prekretnici, SR i EN; pucačina kao
+test prihvatanja: manje od 300 redova u Neo BASIC-u</td>
+</tr>
 </tbody>
 </table>
 <p>Oko <strong>20 čovek-meseci</strong>: jezik 4, greške 1,5, fajlovi
@@ -1005,6 +1431,13 @@ href="THEMES.sr.html">THEMES.sr.md</a>, S1 do S4)</td>
 2,5, uređivač 2, taster za zamrzavanje i ostalo 1, ICE Look i SymbOS
 Look 1 (fajl teme i gedžeti dolaze iz koraka 224), demo i video 0,5,
 ideje iz SymbOS-a 1,5.</p>
+<p>Koraci 510 do 518 (ideje iz Hollywooda, vizuelno kodiranje,
+DreamCatcher mapa; brojevi kreću od 510 jer su 382 do 411 već planirani
+na drugim stranama): još oko <strong>16 čovek-meseci</strong>: objekti,
+slojevi, prelazi i mediji 3, događaji 1,5, tabele i moduli 1,5, jedan
+fajl i mnogo računara 3, formulari i paketi 1, blokovi, tok i žive
+vrednosti 3, pozornica, list događaja i putanje 1,5, mapa i nazad 1,
+demo i test prihvatanja 0,5.</p>
 <p>Vidi i <a href="THEMES.sr.html">THEMES.sr.md</a>, <a
 href="NEO-DOS.sr.html">NEO-DOS.sr.md</a>, <a
 href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>, <a
