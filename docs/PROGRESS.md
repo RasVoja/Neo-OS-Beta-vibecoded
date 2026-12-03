@@ -2551,18 +2551,19 @@ The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: an
 - **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
 - **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.
 
+## CPU profiles: the FPU and the MMU, step 495 (3 December 2026)
+
+The owner's ask (MID priority): use the advanced FPU and MMU of Zen 2 and Intel 10th gen in optimisation profiles, with the AMD64 base as the minimum.
+
+- `fortress/src/cpufeat.rs` reads CPUID (leaves 1, 7, 8000_0001, 8000_0008, 8000_001F) and picks a profile: Base AMD64 (x86-64-v1), Middle (x86-64-v2) or Zen 2 / Intel 10th gen class (x86-64-v3). The boot log gets three lines: `CPU profile:`, `CPU FPU:`, `CPU MMU:` (after the heap self-test, as they need the heap).
+- Neo DOS `PROFILE` (also `CPUID`, `FEATURES`), kernel call 28 with `which = 6` (`HW_PROFILE`): the lines, extras, virtualisation, and *ready* or *not here* with a fallback for each next step.
+- Nothing is switched on in this step; Fortress still does floating point in software. Next: steps 496 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md) (SSE2, NX, global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector library, profile in About), about 2.5 pm.
+- Checked against the owner's screenshots: Zen 2 has no PCID (Zen 3 added it); gather on Zen 2 is slow; the rest is listed on the page.
+- Inspired by: x86-64 levels (GCC, LLVM, glibc, 2020), lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).
 
 ## Steps 520 to 525: screen recorder and TEMP:
 
 In the coding count these are step 150 (GRAB, RECORD, TEMP:); step 151 is the look button on the Bar (below), so the ISO with both is `S-151`.
-
-## Step 151: the look from the Bar
-
-The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
-
-- A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
-- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
-- Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
 
 The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
 screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
@@ -2587,3 +2588,12 @@ screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
 - Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
   desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
   [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 520-525.
+
+## Step 151: the look from the Bar
+
+The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
+
+- A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
+- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
+- Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
+

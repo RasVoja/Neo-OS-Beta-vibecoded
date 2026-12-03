@@ -15,6 +15,8 @@ mod arch;
 mod bootfs;
 mod clock;
 mod console;
+#[cfg(target_arch = "x86_64")]
+mod cpufeat;
 mod diskfs;
 mod display;
 mod fbcon;

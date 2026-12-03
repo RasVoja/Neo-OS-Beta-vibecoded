@@ -1633,7 +1633,7 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 91] = [
+const COMMANDS: [&str; 94] = [
     "grab",
     "record",
     "temp",
@@ -1725,6 +1725,9 @@ const COMMANDS: [&str; 91] = [
     "unsetenv",
     "env",
     "envarc",
+    "profile",
+    "cpuid",
+    "features",
 ];
 
 /// How many letters must change to turn `a` into `b` (Levenshtein), up to 3.
@@ -2147,7 +2150,7 @@ fn help() {
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -3254,6 +3257,18 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
                 }
             }
             Err(e) => println!("CPU: cannot ask the kernel ({:?})", e),
+        }
+    } else if is("profile") || is("cpuid") || is("features") {
+        // Step 495: which optimisation profile the processor fits, every
+        // FPU/vector and MMU feature, and the fallback for each missing one.
+        let mut buf = [0u8; 8192];
+        match neo_rt::hardware(KEYBOARD, neo_rt::HW_PROFILE, &mut buf) {
+            Ok(n) => {
+                for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+                    println!("{}", l);
+                }
+            }
+            Err(e) => println!("PROFILE: cannot ask the kernel ({:?})", e),
         }
     } else if is("history") {
         for back in (1..=hist.count).rev() {

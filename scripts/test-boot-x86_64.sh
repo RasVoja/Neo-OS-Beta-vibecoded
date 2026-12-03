@@ -77,6 +77,10 @@ expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
 expect "ACPI [0-9.+]*: 4 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
 expect "Exception handlers installed."
+# Step 495: the CPU profile (QEMU's default processor is Base AMD64 or Middle).
+expect "^CPU profile: \\(Base AMD64 (x86-64-v1)\\|Middle (x86-64-v2)\\|Zen 2 / Intel 10th gen class (x86-64-v3)\\) on "
+expect "^CPU FPU: x87 yes, MMX yes, SSE2 yes, "
+expect "^CPU MMU: NX [a-z]*, global pages yes, PAT yes, .*-bit virtual, [0-9]*-bit physical addresses."
 expect "Usable RAM: 5[01][0-9] MiB"
 expect "Fortress is up."
 expect "Self-test: breakpoint caught"
@@ -413,7 +417,7 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rbench\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rbench\rprofile\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
@@ -426,6 +430,10 @@ expect "^Kernel: Fortress "
 # The fifth report (30.11.2026): the processor and the memory in VER and About.
 expect "^Machine: [0-9]* cores*, [0-9]* threads*, [0-9]*\.[0-9] GB RAM"
 expect "^display 0.6 (29.11.2026)"
+# PROFILE (step 495): every feature and a fallback for each missing one.
+expect "^Fortress uses today: integer code and software floating point"
+expect "^  SSE2 registers saved per thread (FXSAVE): ready"
+expect "^  PCID: \\(ready\\|not here, fallback: a full TLB flush\\)"
 expect "^Programs on BOOT:"
 expect "^  terminal 0.5 (3.12.2026)"
 expect "^  crash 0.2 (29.11.2026)"
