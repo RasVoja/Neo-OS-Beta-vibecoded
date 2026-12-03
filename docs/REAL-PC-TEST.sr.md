@@ -92,7 +92,8 @@ Fotografiši svaku stranu `BOOTLOG`-a i ispis komandi `USB` i `PCI`, pa otkucaj 
 | U Neo DOS-u otkucaj `abc`, pa Ctrl+X | red se obriše (AmigaDOS); Ctrl+A i Ctrl+E idu na početak i kraj reda, Ctrl+C ga odbacuje uz `***Break` | koji taster nije uradio ništa |
 | Numerička tastatura, Page Up/Down, F1 do F4 | numerička kuca cifre (Num Lock se smatra uključenim); ostali još ništa ne rade, ali više ne kucaju zalutala slova | |
 | Otvori prozor programa (Neo meni, O sistemu; ili `RUN hello-window`), klikni njegov X | zatvori se; dva klika na X kod programa koji se zaglavio: zatvori se svejedno | fotografiju ako prozor ostane |
-| `CPU` | na Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 jezgara, po dve niti), svaki sa nekim poslovima iz samoprovere (`neo.test`) ili 0 pri običnom startu | ispis `CPU` i `BOOTLOG SMP` |
+| `CPU` | na Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 jezgara, po dve niti), svaki sa nekim poslovima iz samoprovere (`neo.test`) ili 0 pri običnom startu (već provereno u ranijim izveštajima, kao i `USB`) | ispis `CPU` |
+| `BOOTLOG SMP` (novi test) | jedan red: **SMP: 24 processors listed, 24 running (local APIC IDs …)**, bez „did not start" i bez „only the first is used" | fotografiju tog reda |
 | Brzo vuci prozor po ekranu | glatkije nego pre: ekran se sad piše u naletima (write-combining) | javi ako je gore, ili ako slika „cepa" |
 
 Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`, krivac su ostala jezgra: u GRUB meniju pritisni `e`, dodaj ` neo.onecpu` na kraj reda `multiboot2` i pritisni F10; javi nam.
@@ -101,7 +102,7 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 
 | Probaj | Očekuj | Ako ne radi, pošalji |
 | --- | --- | --- |
-| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` i `BOOTLOG SMP` |
+| `CPU` | poslednji red: **24 of 24 with a block, TSS and syscall stack of their own** (svaki procesor ima svoj blok, TSS i syscall stek) | ispis `CPU` |
 | Brzo vuci prozor programa (`RUN hello-window`) | prati strelicu; program ga ne crta ponovo | reci ako kasni ili ostavlja tragove |
 | Klikni kutijicu ekrana (treća kutijica zdesna na naslovnoj traci) ili pritisni Win+F | prozor ispuni ekran, pikseli veći i oštri, na crnom | fotografiju |
 | Povuci naslovnu traku ekrana nadole i pusti | Sto se vidi iznad njega, ekran ostaje gde si ga pustio | fotografiju |
@@ -135,7 +136,7 @@ Ako se računar zaledi ili restartuje odmah posle reda `Timer running at 100 Hz`
 1. `VER ALL`: prvi red daje build (datum, commit); svaki program ima verziju, `runner 0.2` ceo (bilo je `runne`).
 2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` odgovaraju.
 3. Neo meni › Restart: ekran pokaže `Restart: chipset warm reset...` i računar se ponovo pokrene. Ako se umesto toga ugasi, prvo slikaj poslednje redove.
-4. Ctrl+Alt+Del restartuje; Ctrl+Win+Esc restartuje; Ctrl + levi Win + desni Win restartuje (Ctrl+Amiga+Amiga). Zapiši koja tastatura (USB ili PS/2).
+4. **Shift + Alt + Alt** (bilo koji Shift, oba Alt tastera) restartuje; Ctrl+Alt+Del restartuje. Zapiši koja tastatura (USB ili PS/2). Ctrl+Win+Esc samo ako Win taster nije zaključan.
 5. Neo meni › Laku noć gasi računar.
 6. `AVAIL` daje jedan red (šta je slobodno); `MEM` tabelu sa GB i %.
 7. `PROCS` (i `TASKS`) počinju sa „N processes: ...“ i nabrajaju ih; pločica Merač piše *Procesi · Processes*.
@@ -161,8 +162,8 @@ Sledeći build (još nije u ovom): animacija zatvaranja prozora, dugme za zatvar
 5. Kalkulator je desno, ispod Merača.
 6. Zatvori Neo DOS sa X: ide na Traku. Neo meni › Neo DOS ga vraća, napred.
 7. Neo meni › Pomoć: klikni na red (na primer MEM): Neo DOS dolazi napred i izvrši ga; Dijana njuška i odgovori.
-8. Ctrl+Alt+Del sa Del na numeričkoj tastaturi restartuje; numerička tastatura kuca cifre u Neo DOS-u (USB tastatura).
-9. Ctrl+Win+Esc: ako se ništa ne desi, probaj Win+Tab i Win+H; ako ni oni ne rade, tastatura zaključava Windows taster (gaming režim).
+8. Ctrl+Alt+Del sa Del pored Home i End restartuje; cifre iznad slova kucaju cifre u Neo DOS-u i Kalkulatoru. (Numerička tastatura nije potrebna; preskoči je ako je nemaš.)
+9. Shift + Alt + Alt restartuje (meki reset koji se koristi; ne treba mu Win taster).
 
 Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač izgleda.
 
@@ -183,9 +184,28 @@ Sledeći build: brži restart, menjanje veličine prozora, ICE Look i prekidač 
 6. `CPU`: broj procesora mora da odgovara nitima tvog CPU-a (Threadripper 3945WX: 24). Jedan stariji build je pokazao jedan manje. Takođe `SMP` (novo, ili `BOOTLOG smp`): red sa starta "SMP: N processors listed, N running" pa CPU spisak.
 7. `USB`: spisak USB uređaja (tastatura, miš, hubovi, stick); uporedi sa onim što je uključeno.
 
-8. Veličina prozora: povuci donji desni ugao prozora (ili desnu ili donju ivicu) da bude veći ili manji; dupli klik na naslovnu traku: prozor popuni radnu površinu; još jedan dupli klik: vraća se.
+8. Veličina prozora: iznad desne ili donje ivice prozora pokazivač postaje kosa dvostruka strelica; povuci ugao ili ivicu da prozor bude veći ili manji; Neo DOS tada pokazuje više (ili manje) kolona i redova. Dupli klik na **naslovnu traku** (traka sa imenom): prozor popuni radnu površinu; još jedan dupli klik: vraća se.
 
-9. ICE Look (korak 149): u Neo DOS-u otkucaj `SETENV look ice`: cela radna površina dobija QL boje (crna površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi dalje; **Win+L** prebacuje tamo-amo; `SETENV SAVE look ice` ga čuva za sledeći start (do restarta na računaru bez Neo diska).
+9. ICE Look (korak 149): u Neo DOS-u otkucaj `SETENV look ice`: cela radna površina dobija QL boje (crna površina, zelene naslovne trake i Traka, crvene ivice) dok sve radi dalje; **Win+L** ili stavka **Izgled · Look** u Neo meniju prebacuje tamo-amo; `SETENV SAVE look ice` ga čuva za sledeći start (do restarta na računaru bez Neo diska).
+
+10. Roots izgled (koraci 382, 385): `SETENV look roots`: prozori boje peska, zlatna Traka, tanke crvene, zlatne i zelene pruge; Win+L ide kroz Neo Silver, ICE i Roots; probaj `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`.
+
+## 4j. Tasteri za reset i bez numeričke tastature (2. decembar 2026)
+
+Meki reset je sada svuda **Shift + Alt + Alt**; tvrdi reset ostaje **levi Shift + desni Shift + Esc**. Nijedan test ne traži numeričku tastaturu.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Drži levi Shift, pritisni levi Alt i desni Alt (AltGr) | računar se restartuje (meki reset) |
+| 2 | Isto sa desnim Shiftom, i jednom prvo oba Alt, Shift poslednji | restartuje se svaki put |
+| 3 | Levi Shift + desni Shift + Esc | računar se restartuje preko čipseta (tvrdi reset) |
+| 4 | Ctrl+Alt+Del (Del pored Home i End) | restartuje se |
+| 5 | Neo meni › Pomoć | red "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del" |
+| 6 | `HELP` u Neo DOS-u, `BOOTLOG restart` | deo "Restart: Shift+Alt+Alt ..."; red "Restart keys: ..." |
+| 7 | Cifre iznad slova u Neo DOS-u (`CALC 12*3`) i na pločici Kalkulator | cifre kucaju i računaju kao sa numeričke |
+| 8 | Ako imaš PS/2 tastaturu: ponovo 1 i 3 | rade i tamo (novo u ovom buildu) |
+
+Isto kao lista: 1) levi Shift + levi Alt + desni Alt restartuje; 2) i sa desnim Shiftom, i kad je Shift pritisnut poslednji; 3) levi Shift + desni Shift + Esc je tvrdi reset; 4) Ctrl+Alt+Del restartuje; 5) strana Pomoć navodi Shift+Alt+Alt; 6) Neo DOS `HELP` i `BOOTLOG restart` navode tastere za reset; 7) cifre u gornjem redu rade sve što i numerička; 8) na PS/2 rade i 1 i 3.
 
 ## 5. Javi nam
 

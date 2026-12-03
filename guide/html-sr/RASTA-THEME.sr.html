@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rasta / Reggae izgled i paket Root Sounds</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="rasta--reggae-izgled-i-paket-root-sounds">Rasta / Reggae izgled
+i paket Root Sounds</h1>
+<p><em>Dodato 30. novembra 2026. Samo plan, još nije kodirano. Koraci
+kodiranja 382 do 388. [lite]: ne treba Neo hardver.</em></p>
+<p><strong>Prioritet (vlasnik, 3. decembar 2026): rezervisani koraci na
+kraju plana distroa.</strong> Sve odluke sa ove strane i predlog za
+sopstvenu muziku su prihvaćeni; koraci se kodiraju poslednji, a vlasnik
+se tada podseća. Delovi osnovnog sistema koji tada ulaze u ISO: izgled
+Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje
+(384), egg-ovi <code>ONELOVE</code>, <code>ROOTS</code>,
+<code>DUB</code>, <code>SKANK</code>, <code>IRIE</code> (385) i čuvar
+ekrana <em>Dub talasi</em> sa zvukom starta (386). Paket Root Sounds
+(387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.</p>
+<p>Vlasnik, koji i sam snima rege kao <strong>Ras Voja</strong>, tražio
+je rastafarijansku temu i easter egg-ove, uz muziku koju bi kasnije
+mogao da koristi u OS-u u dogovoru sa svojim izdavačem, <strong>Root
+Label / LTDFM Music Global</strong> (<a
+href="https://www.ltdfmmusic.rs/">ltdfmmusic.rs</a>). Ova strana
+opisuje:</p>
+<ol type="1">
+<li><strong>izgled Korenje</strong> (paleta, ikone, pozadine, vinil
+gramofon u Gramofonu, varijanta Dijane), koji je naš i može da ide u
+običan sistem kao <strong>opcioni</strong> izgled;</li>
+<li><strong>easter egg-ove</strong> (komande u Neo DOS-u, čuvar ekrana,
+zvuk starta);</li>
+<li>poseban, opcioni paket <strong>Root Sounds</strong> sa LTDFM muzikom
+i kreditima, koji se isporučuje <strong>samo uz pismenu dozvolu
+izdavača</strong>, van GPL-a i van osnovnog ISO-a.</li>
+</ol>
+<p><img src="../../docs/img/rasta-preview.png"
+alt="Pregled izgleda Korenje: paleta, vinil i pozadina korenja" /></p>
+<p><em>Pregled nacrtan za Neo (naši oblici, bez crteža sa omota
+albuma).</em></p>
+<h2 id="prvo-pravila">Prvo pravila</h2>
+<ul>
+<li><strong>Opciono, nikad podrazumevano.</strong> Neo Srebro ostaje
+podrazumevani izgled. Korenje se bira u Podešavanja → Izgledi kao svaka
+druga tema, i jedan klik vraća nazad.</li>
+<li><strong>Bez političke agitacije u osnovnom sistemu.</strong> Osnovni
+sistem ima samo muziku, boje, vinil i prijateljske reči. Sve o
+legalizaciji živi samo u posebnom paketu Root Sounds, i to tek kad
+vlasnik odluči (vidi <em>Čeka vlasnika</em>).</li>
+<li><strong>Samo naši crteži.</strong> Omoti albuma i art book su uzor
+za boje i atmosferu, ne materijal za kopiranje. Nema likova nalik
+filmskim ili crtanim likovima, nema lava ili orla prepisanog sa omota,
+nema zastava uzetih sa slike.</li>
+<li><strong>Muzika nije pod GPL-om.</strong> Kod NBPOS-a je GPLv3. LTDFM
+pesme zadržavaju svoja autorska prava i dolaze pod posebnom pismenom
+dozvolom izdavača. Nikad se ne mešaju u GPL stablo ni u osnovni
+ISO.</li>
+</ul>
+<h2 id="r1-paleta-i-izgled-korak-382">R1: Paleta i izgled (korak
+382)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Ključ</th>
+<th>Boja</th>
+<th>Upotreba</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Crvena korena</td>
+<td><code>#C8102E</code></td>
+<td>Dugme za zatvaranje, upozorenja, linija aktivne kartice</td>
+</tr>
+<tr class="even">
+<td>Zlatna korena</td>
+<td><code>#F2B705</code></td>
+<td>Izbor, prsten fokusa, isticanje</td>
+</tr>
+<tr class="odd">
+<td>Zelena korena</td>
+<td><code>#1E8C3A</code></td>
+<td>Naslovna traka aktivnog prozora, dugmad U redu</td>
+</tr>
+<tr class="even">
+<td>Vinil crna</td>
+<td><code>#141414</code></td>
+<td>Traka, meniji, ploča</td>
+</tr>
+<tr class="odd">
+<td>Palmino drvo</td>
+<td><code>#7A4E2D</code></td>
+<td>Okviri i ormarić Gramofona</td>
+</tr>
+<tr class="even">
+<td>Pesak</td>
+<td><code>#F4E9D2</code></td>
+<td>Pozadine prozora, polja za tekst</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Crvena, zlatna i zelena se koriste kao <strong>tri tanke
+pruge</strong> (ivica naslovne trake, gornja linija Trake), nikad kao
+velike ravne zastave. Tekst je uvek taman na Pesku ili svetao na Vinil
+crnoj; fajl teme prolazi istu proveru kontrasta kao svaki izgled (<a
+href="THEMES.sr.html">THEMES.sr.md</a>).</li>
+<li><strong>Ikone:</strong> zaobljene, malo kao rukom crtane, sa
+osećajem drveta i vinila (fascikla = sanduk ploča, kanta = pletena
+korpa, muzika = singl ploča od 7 inča, podešavanja = dugme
+mikseta).</li>
+<li><strong>Pozadine "Korenje i vinil":</strong> tri naše:
+<em>Korenje</em> (koreni drveta nacrtani kao zvučni talasi koji idu u
+zemlju), <em>Vinil</em> (velika ploča sa brazdama i
+crveno-zlatno-zelenom etiketom), <em>Sound system</em> (zid zvučnih
+kutija u sumrak, samo siluete). Prvo u 1920 x 1080, pa 4K i 1366 x
+768.</li>
+<li><strong>Font:</strong> običan Neo font; naslovi mogu da koriste
+zaobljen font pod SIL Open Font licencom.</li>
+<li><strong>Zvuci:</strong> blagi <em>skank</em> akord (gitara na slabom
+delu takta) za obaveštenja i kratak dub eho na kanti. Pravimo ih sami;
+bez semplova sa ploča.</li>
+</ul>
+<p>Inspirisano: crvena, zlatna i zelena iz etiopske zastave kako ih
+koristi rastafarijanska kultura (Jamajka, od 1930-ih), jamajčanska sound
+system kultura (od 1950-ih), sanduci u prodavnicama ploča i singlovi od
+7 inča.</p>
+<h2 id="r2-vinil-gramofon-u-gramofonu-korak-383">R2: Vinil gramofon u
+Gramofonu (korak 383)</h2>
+<p>Vidžet za muziku Gramofon (<a href="WIDGETS.sr.html">WIDGETS.sr.md</a>,
+<a href="MUSIC.sr.html">MUSIC.sr.md</a>) dobija <strong>izgled
+gramofona</strong> koji je uključen uz izgled Korenje, a može da se
+izabere u svakom izgledu:</p>
+<ul>
+<li>ploča se vrti na 33 ili 45 (brzina je samo za animaciju), ručica
+prelazi preko ploče dok pesma svira i podiže se na pauzi;</li>
+<li>etiketa ploče pokazuje naslov, izvođača i, za pesmu iz paketa Root
+Sounds, red <strong>"Root Label · LTDFM Music Global"</strong>;</li>
+<li><em>Smanjeno kretanje</em> zaustavlja vrtenje i pokazuje mirnu
+ploču; na bateriji se vrtenje usporava.</li>
+</ul>
+<p>Inspirisano: gramofoni u kulturi Winamp skinova (Windows, od 1997),
+Cover Flow na iPod Classic-u (Apple, 2007) za ideju da je omot ujedno
+kontrola.</p>
+<h2 id="r3-dijana-u-korenju-korak-384">R3: Dijana u Korenju (korak
+384)</h2>
+<ul>
+<li><strong>Dijana Korenje</strong> je naša varijanta Dijane, baseta:
+okrugle naočare za sunce, pletena crveno-zlatno-zelena kapa i male
+slušalice oko vrata. Baset sa naočarima je lik Ras Voje i Dijane sa
+vlasnikovih izdanja, pa se uklapa; mi ga crtamo iznova u istom stilu kao
+<a href="MASCOT.sr.html">MASCOT.sr.md</a>.</li>
+<li>Klima glavom u ritmu kad Gramofon svira (ne uz <em>Smanjeno
+kretanje</em>).</li>
+<li><strong>Bez imena slavnih.</strong> Varijanta nije nazvana po nekom
+stvarnom izvođaču.</li>
+<li><strong>Zmija u trku, DJ Nick (gost stanar):</strong> dozvola DJ
+Nick-a je za njegov lik <strong>zmije</strong> (Running Snake iz pesme
+„Ide zmija", već drugi kandidat za stanara u <a
+href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>), a ne za Dijanu. U izgledu
+Korenje zmija može da pleše pored gramofona dok Gramofon svira.
+<strong>Nije ugrađena</strong> dok ne stignu originalni fajl (SVG ili
+veliki PNG) i pismeno OK od DJ Nick-a. Mesto u temi:
+<code>resident.guest = "running-snake-djnick"</code> ostaje prazno do
+tada. Dijanu Korenje crtamo mi.</li>
+</ul>
+<h2 id="r4-easter-egg-ovi-koraci-385-i-386">R4: Easter egg-ovi (koraci
+385 i 386)</h2>
+<p>Svi poštuju <em>Pravila za svaku šalu</em> iz <a
+href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>: jedan prekidač ih gasi,
+nikad na bateriji ni uz <em>Smanjeno kretanje</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Neo DOS komanda</th>
+<th>Šta radi</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ONELOVE</code></td>
+<td>ASCII ploča koja se zavrti tri puta, pa: <em>"One love. Neo je za
+svakoga."</em></td>
+<td>osnovni sistem</td>
+</tr>
+<tr class="even">
+<td><code>ROOTS</code></td>
+<td>ASCII drvo čiji su koreni stablo fascikli tekuće fioke, pa:
+<em>"Drvo bez korena ne stoji."</em> (narodna izreka)</td>
+<td>osnovni sistem</td>
+</tr>
+<tr class="odd">
+<td><code>DUB</code></td>
+<td>Sledeća tri reda izlaza dolaze sa ehom (svaki ponovljen bleđe,
+uvučen)</td>
+<td>osnovni sistem</td>
+</tr>
+<tr class="even">
+<td><code>SKANK</code></td>
+<td>Dijana pleše na slabom delu takta pet sekundi u uglu stola</td>
+<td>osnovni sistem</td>
+</tr>
+<tr class="odd">
+<td><code>IRIE</code></td>
+<td><em>"Irie! Sve je u redu."</em> i zelena kvačica; bilo koji taster
+vraća</td>
+<td>osnovni sistem</td>
+</tr>
+<tr class="even">
+<td><code>LEGALIZE</code></td>
+<td>Pokazuje naslov kompilacije <em>Legalizuj 2026</em> u ASCII i link
+ka izdavaču; bez parola</td>
+<td><strong>samo</strong> u paketu Root Sounds, i samo ako vlasnik tako
+odluči</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Čuvar ekrana "Dub talasi"</strong> (korak 386): crveni,
+zlatni i zeleni zvučni talasi koji se lagano kotrljaju preko crne, sa
+vinil pločom u sredini koja se okrene jednom u minuti. Naš crtež,
+dovoljno lak za Raspberry Pi 5.</li>
+<li><strong>Zvuk starta:</strong> uz izgled Korenje start je kratak
+skank i bas ton koji pravimo sami (kraći od dve sekunde). Uz paket Root
+Sounds vlasnik može da izabere kratak licencirani džingl iz LTDFM
+pesme.</li>
+<li>Citati: koristimo svoje rečenice i narodne izreke. Tekstovi pesama
+su autorsko delo: stih iz LTDFM pesme pojavljuje se samo uz dozvolu
+izdavača, uz ime autora.</li>
+</ul>
+<p>Inspirisano: <code>fortune</code> (Unix, 1979), dub eho King Tubby-ja
+i Lee "Scratch" Perry-ja (Jamajka, 1970-e), čuvari ekrana <em>After
+Dark</em> (Mac, 1989).</p>
+<h2 id="r5-paket-root-sounds-i-ltdfm-krediti-korak-387">R5: Paket Root
+Sounds i LTDFM krediti (korak 387)</h2>
+<p><strong>Stanje: čeka pismenu dozvolu LTDFM Music Global. Ništa od
+izdavača nije u repozitorijumu ni u ISO-u.</strong></p>
+<ul>
+<li><strong>Poseban paket</strong> <code>nbpos-root-sounds</code>,
+instalira se iz Neo liste programa ili Grunch-a, nikad u osnovnom ISO-u.
+Može da se ukloni u svakom trenutku, a Podešavanja → Zvuk imaju prekidač
+<em>Koristi Root Sounds</em> koji ga gasi bez uklanjanja.</li>
+<li><strong>Licenca:</strong> svaka pesma dolazi sa
+<code>LICENCE-MUSIC.txt</code> gde piše izdavač, autori i šta je
+dozvoljeno (puštanje u NBPOS-u, bez deljenja van paketa). <strong>Nije
+GPL</strong> i paket to kaže na prvom ekranu.</li>
+<li><strong>Krediti:</strong> O NBPOS-u → <em>Muzika</em> i Podešavanja
+→ Zvuk navode <strong>"Root Label · LTDFM Music Global"</strong> sa
+linkom ka izdavaču; svaka pesma pokazuje naslov, izvođača, autora i
+izdavača u Gramofonu i na etiketi ploče.</li>
+<li><strong>Logo:</strong> LTDFM logo se koristi samo kao oznaka
+izdavača u kreditima, u veličini i bojama koje izdavač odobri, nikad kao
+logo OS-a. Dijana ostaje logo OS-a.</li>
+<li><strong>Šta može da bude u njemu:</strong> nekoliko pesama iz
+kataloga izdavača koje izaberu vlasnik i izdavač, džingl za start, i egg
+<code>LEGALIZE</code> ako ga vlasnik tu želi.</li>
+</ul>
+<h2 id="sopstvena-muzika-ras-voje-prihvaćeno-3-decembra-2026">Sopstvena
+muzika Ras Voje (prihvaćeno 3. decembra 2026)</h2>
+<p>Za bitove kojima je vlasnik jedini autor i producent: instrumentali u
+osnovnom ISO-u pod CC BY-SA 4.0 ili vlasnikovom dozvolom (sigurni za
+dečje naloge); sistemski zvuci isečeni iz njegovih sesija (start, skank
+obaveštenje, dub eho za kantu, gašenje); čuvar ekrana <em>Dub
+talasi</em> koji prati instrumental; tiha instrumentalna muzika za meni
+Arkade i tutorijal pri prvom paljenju; pesme sa vokalom samo u paketu
+Root Sounds (potpisuju i gosti iz Gane i Srbije); „Ras Voja Dub Kit"
+stemova u programu Decks za remiks; muzika za NBPOS promo videe na
+sledećem renderu. Kad koraci dođu na red, od vlasnika treba: spisak
+pesama koje su potpuno njegove, instrumentali ili stemovi (WAV) i
+izabrana licenca. Bez dodatnih koraka do tada; ovo je deo koraka 382 do
+388.</p>
+<h2 id="rizici">Rizici</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Rizik</th>
+<th>Šta radimo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Autorska prava na muziku.</strong> Pesme pripadaju autorima,
+izvođačima i izdavaču; neke imaju više vlasnika (Gana i Srbija).</td>
+<td>Pismena dozvola izdavača koja pokriva sve vlasnike pre isporuke;
+poseban paket; krediti uz svaku pesmu.</td>
+</tr>
+<tr class="even">
+<td><strong>Autorska prava na grafiku.</strong> Omoti i art book mogu da
+sadrže AI generisane slike, fotografije i tuđe logoe. Prava na AI slike
+mogu biti nejasna i ne kopiramo ih.</td>
+<td>Crtamo svoj izgled. Omoti su samo uzor za boje.</td>
+</tr>
+<tr class="odd">
+<td><strong>Likovi nalik filmskim ili crtanim likovima</strong> (na
+primer lemur i kojot sa omota).</td>
+<td>Ne koriste se nigde u NBPOS-u.</td>
+</tr>
+<tr class="even">
+<td><strong>Zastave.</strong> Državne zastave (Gana, Srbija, Meksiko)
+imaju svoja pravila i značenje.</td>
+<td>Ne koriste se kao ukras; crvena, zlatna, zelena samo kao pruge
+boje.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sadržaj o legalizaciji.</strong> Političko i pravno pitanje,
+različito u svakoj zemlji; NBPOS koriste škole i deca.</td>
+<td>Nije u osnovnoj distribuciji. Samo u opcionom paketu, isključen
+podrazumevano, i tek kad vlasnik odluči. Dečji nalozi ga nikad ne
+vide.</td>
+</tr>
+<tr class="even">
+<td><strong>Tekstovi</strong> pominju kanabis.</td>
+<td>Nema tekstova u osnovnom sistemu; dečji nalozi kriju paket.</td>
+</tr>
+<tr class="odd">
+<td><strong>Podrazumevani izgled.</strong> Jaka tema kao podrazumevana
+može da odbije ljude.</td>
+<td>Korenje nikad nije podrazumevano.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="odluke-vlasnik-2-decembar-2026">Odluke (vlasnik, 2. decembar
+2026)</h2>
+<p>Vlasnik je odobrio sve tri integracije:</p>
+<ol type="1">
+<li><strong>LTDFM muzika u Root Sounds: da.</strong> Pre isporuke
+paketa, pismena dozvola izdavača se čuva kao
+<code>packages/root-sounds/PERMISSION.md</code> (ko je potpisao, koje
+pesme, šta je dozvoljeno). Do tada paket nema pesme.</li>
+<li><strong><code>LEGALIZE</code>: da, samo u paketu Root
+Sounds</strong>, nikad u osnovnom sistemu, skriven na dečjim
+nalozima.</li>
+<li><strong>Zmija u trku, DJ Nick: da</strong> (ispravljeno 2. decembra
+2026: dozvola je za zmiju, ne za Dijanu). Ulazi u mesto
+<code>running-snake-djnick</code> kad stignu originalni fajl i pismeno
+OK od DJ Nick-a.</li>
+</ol>
+<p>Još otvoreno: koje pesme i koji džingl idu u prvu listu Root
+Sounds.</p>
+<h2 id="koraci-kodiranja-i-procena">Koraci kodiranja i procena</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>382</td>
+<td>Izgled Korenje: fajl teme sa šest boja i proverom kontrasta, pruge,
+set ikona, tri pozadine, zvuci</td>
+</tr>
+<tr class="even">
+<td>383</td>
+<td>Izgled gramofona za Gramofon i njegov vidžet (vrtenje, ručica, tekst
+etikete, Smanjeno kretanje)</td>
+</tr>
+<tr class="odd">
+<td>384</td>
+<td>Varijanta Dijana Korenje (SVG i piksel), animacija klimanja, prazno
+mesto za Zmiju u trku DJ Nick-a</td>
+</tr>
+<tr class="even">
+<td>385</td>
+<td>Neo DOS egg-ovi <code>ONELOVE</code>, <code>ROOTS</code>,
+<code>DUB</code>, <code>SKANK</code>, <code>IRIE</code> sa testovima u
+boot skripti</td>
+</tr>
+<tr class="odd">
+<td>386</td>
+<td>Čuvar ekrana "Dub talasi" i zvuk starta za Korenje</td>
+</tr>
+<tr class="even">
+<td>387</td>
+<td>Format paketa Root Sounds: poseban paket, ekran licence, krediti u O
+NBPOS-u i Zvuku, prekidač, mesto za <code>LEGALIZE</code> (prazno dok se
+ne odluči)</td>
+</tr>
+<tr class="odd">
+<td>388</td>
+<td>Demo strana (kartica Korenje u demou tema) i kratak video, na
+sledećoj prekretnici za render</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko <strong>7 čovek-meseci</strong>. Demo i video su
+planirani, još nisu napravljeni (pravilo rendera: samo na
+prekretnicama).</p>
+</body>
+</html>

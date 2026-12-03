@@ -350,6 +350,10 @@ pub const HW_CPU: u64 = 2;
 pub const HW_TASKS: u64 = 3;
 /// The system's release, build and kernel version, for VER (step 137).
 pub const HW_VERSION: u64 = 4;
+/// The Grim Reaper report on the last program the system stopped, one
+/// `field value` a line: name, reason, at, detail, guru, stopped. Empty
+/// when none was stopped. Inspired by: the Grim Reaper (AmigaOS 4.0, 2006).
+pub const HW_LAST_STOP: u64 = 5;
 
 /// The screen grab and recorder (call 47, steps 436 to 438); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -546,6 +550,13 @@ pub fn type_byte(typing: Handle, b: u8) -> Result<(), Error> {
 /// ALT | NEO`); the window in focus gets them with the byte.
 pub fn type_key(typing: Handle, b: u8, modifiers: u64) -> Result<(), Error> {
     check(unsafe { syscall(18, typing, b as u64 | (modifiers & 0xF) << 8, 0, 0) }).map(|_| ())
+}
+
+/// Tells the kernel a key went down or up (key codes as in neo-keys), so
+/// the reset keys (Shift+Alt+Alt, Ctrl+Alt+Del, Shift+Shift+Esc) work on
+/// a PS/2 keyboard as they do on USB.
+pub fn key_event(typing: Handle, code: u16, down: bool) -> Result<(), Error> {
+    check(unsafe { syscall(18, typing, code as u64 | (down as u64) << 16, 2, 0) }).map(|_| ())
 }
 
 /// The console service's protocol: tag `CONSOLE_TEXT | len << 8` carries up

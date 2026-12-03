@@ -16,7 +16,8 @@ The system has a sense of humour, but it never gets in the way. Every joke here 
 | `KNIGHT` | "Ni! Ni! Ni! Bring us a shrubbery." | **in the ISO today** |
 | click Dijana **5 times** in an HTML demo | the platinum ball (Boing ball) drops in and bounces | in the demos today |
 | `SILLY` in Neo DOS, or the Neo key and S, I, L, L, Y | Silly mode: Dijana's silly walk, the Holy Hand Grenade Bin, Bender-style answers, Vogon poetry for a timeout | planned |
-| a kernel panic | after the real reason: "Don't panic: something went wrong with the universe." | planned |
+| a kernel panic | after the real reason, the calm *Software Failure* box with the Guru Meditation number, then: "Don't panic: something went wrong with the universe." | **in the ISO today** |
+| `GURU` in Neo DOS | the Grim Reaper box on the last stopped program; with none: "Nothing to meditate on." | **in the ISO today** |
 
 Every item is described below, with where it comes from.
 
@@ -51,7 +52,7 @@ Neo Boing Platinum OS is **inspired by Plan 9 from Bell Labs**, on purpose: ever
 | Where | What | State |
 | --- | --- | --- |
 | Neo DOS | `PLAN9` draws a flying saucer in ASCII and says "Greetings, my friend. We are all interested in the future." | **in the ISO today** |
-| Kernel panic | after the technical lines, one more: "Don't panic: something went wrong with the universe." (Plan 9 meets *The Hitchhiker's Guide to the Galaxy*). The real reason always comes first. The kernel's own font is ASCII only, so the Serbian line, "Ne paniči: nešto je pošlo naopako sa svemirom.", comes with the desk's error screen | **in the ISO today** |
+| Kernel panic | after the technical lines, one more: "Don't panic: something went wrong with the universe." (Plan 9 meets *The Hitchhiker's Guide to the Galaxy*). The real reason always comes first. The kernel's own font is ASCII only, so the Serbian line, "Ne paniči: nešto je pošlo naopako sa svemirom.", comes with the desk's error screen. Since 2 December 2026 a framed *Software Failure* box with the **Guru Meditation** number comes first (calm: no red, no blinking), see [AMIGA.md](AMIGA.md) A11. Inspired by: Guru Meditation (AmigaOS 1.x, 1985) | **in the ISO today** |
 | Panic screen (desk) | the saucer flies slowly across the top of the error screen, Dijana watches it | planned |
 
 ## The War of the Worlds
@@ -176,6 +177,10 @@ After step 282 ([ADVANCED.md](ADVANCED.md)): **step 283**, the Blanker service i
 ## Attribute clash (CLASH) (added 29 November 2026)
 
 With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS turns on **attribute clash** for fun: the pointer and any window you move take the ink and paper colours of the 8 x 8 cells they cross, exactly the colour bleeding every Spectrum player remembers. Any key or `CLASH OFF` ends it; it is never on by default, never with *reduce motion*, and in any other theme `CLASH` only answers *"Only on a Spectrum, friend."* **Inspired by:** attribute clash on the ZX Spectrum (Sinclair Research, 1982 on). Part of step 308.
+
+## Roots eggs: ONELOVE, ROOTS, DUB, SKANK, IRIE (added 30 November 2026)
+
+With any look, Neo DOS answers `ONELOVE` (a spinning ASCII record and *"One love. Neo is for everyone."*), `ROOTS` (an ASCII tree whose roots are the current folder tree), `DUB` (the next three lines echo), `SKANK` (Dijana dances on the off-beat) and `IRIE`. The *Dub waves* screen saver and a short skank start sound come with the Roots look. `LEGALIZE` is not in the base system; it may exist only in the optional Root Sounds pack if the owner decides so. Details and risks: [RASTA-THEME.md](RASTA-THEME.md). **Inspired by:** `fortune` (Unix, 1979), dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s). Steps 385 and 386.
 
 ## Comrade Robi and the five-year plan (added 30 November 2026)
 

@@ -336,6 +336,9 @@ fn run_shell() {
             kprintln!("Keyboard service refused: {}", e);
         }
     }
+    // The reset keys, in the boot log too (the owner's choice, 2 December
+    // 2026: Shift+Alt+Alt said in more than one place).
+    kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
     // Neo DOS may look ports up by name, so the programs it starts can
     // find the display service and open windows.
     match process::spawn_elf("neodos", file, caps, true) {
@@ -411,16 +414,50 @@ fn run_shell() {
     }
 }
 
+/// The Guru Meditation number of a kernel stop, set by the CPU exception
+/// handlers just before they panic: (what went wrong, where). 0 = a panic
+/// in the kernel's own code; the number then carries the source line.
+static GURU: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Remembers what stopped the kernel (exception or class `code` at `pc`)
+/// for the Guru Meditation line of the panic screen.
+pub fn set_guru(code: u64, pc: u64) {
+    GURU.store(((code & 0x7fff_ffff) << 32) | (pc & 0xffff_ffff), core::sync::atomic::Ordering::Relaxed);
+}
+
+/// The Guru Meditation number of a kernel stop: bit 31 of the first half
+/// is set, as on the Amiga's dead-end alerts (the system cannot go on);
+/// the rest is the CPU exception (or 0 for a panic in the kernel's own
+/// code), the second half the low half of the address or the source line.
+fn kernel_guru(line: u32) -> (u32, u32) {
+    let g = GURU.load(core::sync::atomic::Ordering::Relaxed);
+    if g == 0 {
+        (0x8000_0000, line)
+    } else {
+        (0x8000_0000 | (g >> 32) as u32, g as u32)
+    }
+}
+
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     fbcon::resume();
     kprintln!("FORTRESS PANIC: {}", info.message());
+    let line = info.location().map_or(0, |l| l.line());
     if let Some(loc) = info.location() {
         kprintln!("  at {}:{}", loc.file(), loc.line());
     }
+    // The Guru Meditation box (docs/AMIGA.md A11): calm, no red, no
+    // blinking, after the real reason. ASCII only: the kernel's screen
+    // font has no other letters. Inspired by: Guru Meditation (AmigaOS
+    // 1.x, 1985) and the Grim Reaper (AmigaOS 4.0, 2006).
+    let (a, b) = kernel_guru(line);
+    kprintln!("  +------------------------------------------------------------+");
+    kprintln!("  |  Software Failure. The system has to stop.                 |");
+    kprintln!("  |  Guru Meditation #{:08X}.{:08X}                        |", a, b);
+    kprintln!("  |  Write the number down, then switch off or press reset.    |");
+    kprintln!("  +------------------------------------------------------------+");
     // A wink at Plan 9 from Outer Space and The Hitchhiker's Guide
-    // (docs/EASTER-EGGS.md); the lines above are the ones to read. ASCII
-    // only: the kernel's screen font has no other letters.
+    // (docs/EASTER-EGGS.md); the lines above are the ones to read.
     kprintln!("  Don't panic: something went wrong with the universe.");
     arch::exit_qemu(false);
     arch::halt()

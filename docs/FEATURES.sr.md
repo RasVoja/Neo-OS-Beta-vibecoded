@@ -32,7 +32,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 
 - Jezgro Fortress se podiže na x86_64 i AArch64 (QEMU), sa serijskom konzolom i probom paljenja u CI-ju.
 - Izuzeci procesora, sopstvene tabele stranica, zaštitna stranica steka, upravljanje celom fizičkom memorijom, hip jezgra, tajmer, raspoređivač sa prekidanjem.
-- Programi u korisničkom režimu, svaki u svom adresnom prostoru; pad zaustavlja samo taj program.
+- Programi u korisničkom režimu, svaki u svom adresnom prostoru; pad zaustavlja samo taj program, a okvir **Grim Reaper** u Neo DOS-u kaže koji, zašto i gde, sa njegovim **Guru Meditation** brojem (`GURU`, `GURU AGAIN`, `GURU OFF`); kad jezgro mora da stane, pokazuje miran okvir *Software Failure* sa brojem. *Inspirisano: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).* Vidi [AMIGA.sr.md](AMIGA.sr.md) A11.
 - Imenovani portovi za poruke i sposobnosti (capabilities); prstenovi u deljenoj memoriji za velike poruke.
 - Rust biblioteka za programe (`neo-rt`), ELF učitavač, programi se učitavaju sa slike diska.
 - Servisi u korisničkom režimu: konzola, tastatura (PS/2, virtio-input), ekran (framebuffer), virtio blok uređaj sa fajl sistemom u koji se može pisati.
@@ -52,13 +52,16 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 
 ## 1b. Tastaturne prečice i reset [gotovo]
 
-Za sada samo USB tastature (PS/2 drajver je korisnički program i još ne vidi ove tastere). Rade sve tri kombinacije za reset, da svaka navika prođe:
+USB i PS/2 tastature (PS/2 od 2. decembra 2026). **Meki reset koji treba zapamtiti je Shift + Alt + Alt**: drži bilo koji Shift i pritisni oba Alt tastera (levi Alt i desni Alt / AltGr), bilo kojim redom. To je Amigin Ctrl+Amiga+Amiga prebačen na tastere koje ima svaka PC tastatura, pa radi i kad je Win taster zaključan (gaming tastature) ili ga nema. Tvrdi reset je **levi Shift + desni Shift + Esc**. I ostale navike i dalje rade:
 
 | Tasteri | Šta se desi | Poreklo |
 | --- | --- | --- |
-| Ctrl + Alt + Del | Meki reset (glavni) | DOS, Windows |
-| Ctrl + Neo + Esc (Neo = taster sa logom, Win na PC-ju) | Meki reset | Amigin Ctrl+Amiga+Amiga (dovoljan je jedan taster sa logom) |
-| Levi Shift + desni Shift + Esc | Tvrdi reset: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+| **Shift + Alt + Alt** (bilo koji Shift, oba Alt tastera) | **Meki reset (glavni)** | Amigin Ctrl+Amiga+Amiga (Amiga, 1985), na svakoj PC tastaturi |
+| Ctrl + Alt + Del | Meki reset | DOS, Windows |
+| Ctrl + Win + Esc, Ctrl + levi Win + desni Win | Meki reset | Amigin Ctrl+Amiga+Amiga sa Win tasterom |
+| **Levi Shift + desni Shift + Esc** | **Tvrdi reset**: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+
+Numerička tastatura nigde nije potrebna: cifre iznad slova kucaju iste cifre, a Del pored Home i End radi za Ctrl+Alt+Del.
 
 Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad ne stižu prozoru u fokusu.
 
@@ -343,8 +346,19 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica).
 - **Živi titlovi, pristup prekidačem, pokazivač glavom [lite]:** sve na uređaju, bez oblaka. Inspirisano: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
 - Koraci kodiranja 355 do 360, oko 11,5 čovek-meseci. Novi režimi, bez novih programa.
 
+**Traka napretka prati temu** (dodato 2. decembra 2026; detalji i krediti u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), PB1 do PB7)
+- **Traka napretka sa temama [lite]:** Neo Kit traka napretka uzima podlogu, punjenje, okvir, oblik i stil iz fajla teme, sa stilom za svaki izgled (blokovi u Sivoj kancelariji, odsjaj koji putuje u Staklu, pruge učitavanja u Spectrumu...). Danas traku ima samo prozor *Zdravo*, stalnu narandžastu. Inspirisano sa: MUI podešavanja (Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
+- **Vaša traka [lite]:** „kao tema” ili bilo koji stil, boja, debljina i tekst, čuva se u `ENV:`; mirna traka sa rečima uz *Manje pokreta*; napredak na dugmetu programa na Traci i u Neo DOS-u; stanar (Dijana, Zmija) dodaje traci svoj detalj. Inspirisano sa: napredak na traci zadataka u Windows 7 (Microsoft, 2009), Unity launcher (Canonical, 2010).
+- Koraci kodiranja 436 i 437, oko 1 čovek-mesec.
+
 **Liste uzora**
 - AmigaOS, Atari TOS i FreeMiNT, klasični Mac, BeOS i Haiku, RISC OS, Plan 9 from Bell Labs, ZX Spectrum, te navike modernog macOS-a i Unix sveta: vidi strane plana ispod.
+
+### Izgled Korenje i Root Sounds (dodato 30. novembra 2026)
+
+- **Izgled Korenje** (opcioni, nikad podrazumevan): crvena, zlatna i zelena pruga na vinil crnoj, pesku i palminom drvetu; ikone kao sanduk ploča; tri pozadine *Korenje i vinil*; izgled gramofona za Gramofon; Dijana sa naočarima i pletenom kapom; Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; čuvar ekrana *Dub talasi*. Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), sound system kultura (Jamajka, od 1950-ih), `fortune` (Unix, 1979).
+- Paket **Root Sounds**: pesme i krediti Root Label / LTDFM Music Global, poseban paket van GPL-a i van osnovnog ISO-a, samo uz pismenu dozvolu izdavača; može da se isključi ili ukloni.
+- Koraci kodiranja 382 do 388, oko 7 čovek-meseci ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)).
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)
 
@@ -433,11 +447,13 @@ Zvanični lajtmotiv, od 29. novembra 2026:
 - **Lako za oko:** mirni, čitljivi ekrani (Neo Silver, Prvi sto, ICE Look). **Lako za ruku:** isti tasteri i meniji svuda, Dijana koja nikad ne prekida. **Lako za rad:** jedan program za jedan posao, više u njemu. **Prava zabava:** igre, retro, Skrivena škrinja.
 - Slogani koji idu uz njega: *Samo otvori kutiju s alatom i radi.* · *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.* · *Majstor za sve.* · *Lako čuvanje podataka.* · *Put kroz vreme: nazad u prošlost, lako; nazad u budućnost.* (Vremeplov, [BACKUP.sr.md](BACKUP.sr.md))
 - Gde se pojavljuje: ispod naslova README-a i u brošuri; na **ekranu pri paljenju** ispod imena *Neo Boing Platinum OS* (sitnim slovima, u planu uz komad platine, [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)); na dobrodošlici pri prvom pokretanju, u O sistemu i na kraju videa. Moto *Svaka ideja ima svoje mesto* ostaje uz DreamCatcher.
+- Uz Grim Reaper (dodato 2. decembra 2026): *Brz. Bezbedan. Radi. (Osim ako te ne uhvati Grim Reaper, a i tada ode samo taj jedan program.)* Na engleskom: *Fast. Safe. Works. (Unless you catch a Grim Reaper.)*
 - **Neo Zen** (dodato 30. novembra 2026): deset redova o tome kako gradimo, parola *Neo Zen: manje čekanja, više stvaranja*, nadimak *mirni OS*; kako NBPOS danas pošteno stoji prema Windows 11 i Linuxu: [NEO-ZEN.sr.md](NEO-ZEN.sr.md), [COMPARISON.sr.md](COMPARISON.sr.md). Inspirisano: Zen of Amiga (Amiga korisnici), Amiga User Interface Style Guide (Commodore, 1991), The Zen of Python (2004).
+- **Ukrasi za oko po klasi karte** (dodato 2. decembra 2026, MID): profili Isključeno, Mirno (podrazumevano) i Puno, plus Po meri, klase karata 0 do 3 (bez drajvera, integrisana, starija namenska, moderna namenska), 36 efekata svaki sa cenom i zaslugama, traka budžeta efekata, čuvar koji spušta nivo i kaže to, Win+Shift+F12 gasi sve; *kvalitet je besplatan, pokret se bira*: [EYE-CANDY.sr.md](EYE-CANDY.sr.md). Inspirisano: KDE Plasma KWin efekti (KDE 4.0, 2008. i dalje), MUI (Stefan Stuntz, Amiga, 1993), Compiz (Linux, 2006), Exposé (Mac OS X 10.3, 2003), Aero (Windows Vista, 2007), Galaksija (Jugoslavija, 1983).
 
 ## Strane plana
 
-[NEO-ZEN.sr.md](NEO-ZEN.sr.md) · [COMPARISON.sr.md](COMPARISON.sr.md) · [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [BACKUP.sr.md](BACKUP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md) · [NEO-BASIC.sr.md](NEO-BASIC.sr.md) · [THEMES.sr.md](THEMES.sr.md) · [GRAPHICS.sr.md](GRAPHICS.sr.md) · [FILESYSTEM.sr.md](FILESYSTEM.sr.md) · [MODERN-OS.sr.md](MODERN-OS.sr.md) · [SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md)
+[NEO-ZEN.sr.md](NEO-ZEN.sr.md) · [EYE-CANDY.sr.md](EYE-CANDY.sr.md) · [COMPARISON.sr.md](COMPARISON.sr.md) · [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [MUSIC.sr.md](MUSIC.sr.md) · [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md) · [APP-NAMES.sr.md](APP-NAMES.sr.md) · [KIDS.sr.md](KIDS.sr.md) · [RAD.sr.md](RAD.sr.md) · [GAMES.sr.md](GAMES.sr.md) · [HELP.sr.md](HELP.sr.md) · [BACKUP.sr.md](BACKUP.sr.md) · [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md) · [RESIDENTS.sr.md](RESIDENTS.sr.md) · [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md) · [BUILD-ISO.sr.md](BUILD-ISO.sr.md) · [HANDOFF.sr.md](HANDOFF.sr.md) · [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [PLAN9.sr.md](PLAN9.sr.md) · [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) · [TOGETHER.sr.md](TOGETHER.sr.md) · [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md) · [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) · [TASKS.sr.md](TASKS.sr.md) · [MAP.sr.md](MAP.sr.md) · [MORPHOS.sr.md](MORPHOS.sr.md) · [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) · [INSTALLER.sr.md](INSTALLER.sr.md) · [ADVANCED.sr.md](ADVANCED.sr.md) · [NEO-DOS.sr.md](NEO-DOS.sr.md) · [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md) · [NEO-BASIC.sr.md](NEO-BASIC.sr.md) · [THEMES.sr.md](THEMES.sr.md) · [GRAPHICS.sr.md](GRAPHICS.sr.md) · [FILESYSTEM.sr.md](FILESYSTEM.sr.md) · [MODERN-OS.sr.md](MODERN-OS.sr.md) · [SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md)
 
 ## Konceptni hardver (odvojeno, nije potreban)
 

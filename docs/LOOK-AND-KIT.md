@@ -94,6 +94,22 @@ Three more themes over the same theme file (K7); details and credits in [THEMES.
 
 What Neo Kit gains for them: tab switching by shoulder keys in every program (K27), theme modes inside one theme file (K28) and the keypad overlay panel that every program can fill (K29). **Steps 376 to 378 and 381** ([THEMES.md](THEMES.md)); the Arcade Hall skins are steps 379 and 380 ([GAMES.md](GAMES.md)).
 
+## The progress bar follows the theme (added 2 December 2026)
+
+**Today, in the code:** the only progress bar in NBPOS Lite is the one in the *Hello* window (`user/hello-window`): a fixed amber bar (`#C86F00`) that fills in ten steps. It does **not** follow the theme yet, and the boot self-test checks that exact colour. The Neo Kit **ProgressBar** (K1) is planned for step 223 and the theme file (K7) for step 224; this section says how the bar takes its look from the theme and how you change it yourself.
+
+| # | What | How it works | Inspired by (platform, year) |
+| --- | --- | --- | --- |
+| PB1 | **The bar is drawn by the theme** | Keys in the theme file: `progress.track`, `progress.fill`, `progress.border`, `progress.radius`, `progress.height`, `progress.style`. Every program that uses the Neo Kit ProgressBar changes with the look at once, Linux box programs too through the generated GTK and Qt colours | MUI preferences (Amiga, 1993); GTK and Qt themes |
+| PB2 | **A style for every look** | Neo Silver: smooth fill with soft stripes; Grey Office: blue segmented blocks; Glass: a green fill with a moving shine; Retro Window: flat blocks; Workbench: flat blue fill; ICE: stipple; GEOS: fill pattern; Spectrum: loading stripes in the border; Gold Cabinet: gold segments; Clear Grey, Soft Dock and Frost: rounded smooth fill | Mac OS 8 Platinum (Apple, 1997); Windows NT 4.0 and 2000 (Microsoft, 1996 and 2000); Windows Vista and 7 (Microsoft, 2007 and 2009); ZX Spectrum tape loading (Sinclair Research, 1982) |
+| PB3 | **Your own bar** | Settings, *Look*, *Progress bar*: "as the theme" (default) or any style from any look, your own colour, thickness, and what is written in it (percent, time left, both, nothing). Kept in `ENV:` with the other settings, so it survives a theme change and an update | Customisable gauges in MUI (Amiga, 1993); KDE Plasma colour schemes (2014) |
+| PB4 | **When the time is not known** | A moving stripe ("barber pole") or a block that walks back and forth; with *Reduced motion* on it stays still and says "Working..." in words | Mac OS barber pole (Apple, 1980s/1997); Windows marquee bar (Microsoft, 2000s) |
+| PB5 | **Progress where you look** | The program's button on the Bar fills too, so a long copy is seen from another window; Neo DOS draws a text bar `[#####.....] 50%` in the theme's colours; Dijana can walk along a long bar (off with *Calm*) | Windows 7 taskbar progress (Microsoft, 2009); Unity launcher (Canonical, 2010) |
+| PB6 | **Accessibility and fun** | High contrast always wins over the theme (solid fill, 3 px border); the screen reader says every 10 percent; the *Life of Brian* line under long bars ([EASTER-EGGS.md](EASTER-EGGS.md)) works with every style | WCAG 2.0 (2008) |
+| PB7 | **The bar follows the resident too** | The theme gives the bar its colours and shape; the resident on duty adds its own touch: with Dijana she walks along the bar and sits at the end when it is done, with the Snake (Crystal) the fill slides like the Snake and moves to the beat of Gramophone. A resident package can bring its own bar detail (a sprite on the fill, a done animation), drawn only from system events. Off with *Calm* and *Reduced motion* | Residents ([RESIDENTS.md](RESIDENTS.md)); themed progress bars above |
+
+**Coding steps:** **436** the themed ProgressBar in Neo Kit (theme keys, the styles above, unknown time, reduced motion, screen reader, the setting in `ENV:`), after steps 223 and 224; **437** progress on the Bar button and in Neo DOS, and the *Hello* window takes its bar colour from the theme (with the boot self-test changed to read the colour from the theme, not a fixed value). About **1 person-month**. Demo and video: a progress bar tab in the themes demo, made at the next milestone (render rule).
+
 ## Respecting console brands (added 29 November 2026)
 
 Rule set by Vojin, 29 November 2026. It holds for every theme of the system, every Arcade Hall skin, the Disc mode skins of Gramophone, and the demos and videos that show them.

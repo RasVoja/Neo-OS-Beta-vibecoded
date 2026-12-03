@@ -32,7 +32,7 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 
 - Fortress kernel boots on x86_64 and AArch64 (QEMU), with a serial console and a boot test in CI.
 - CPU exceptions, own page tables, stack guard page, all physical memory managed, kernel heap, timer, preemptive scheduler.
-- Programs in user mode, one address space each; a crash stops only that program.
+- Programs in user mode, one address space each; a crash stops only that program, and the **Grim Reaper** box in Neo DOS says which, why and where, with its **Guru Meditation** number (`GURU`, `GURU AGAIN`, `GURU OFF`); a kernel stop shows a calm *Software Failure* box with the number. *Inspired by: Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006).* See [AMIGA.md](AMIGA.md) A11.
 - Named message ports and capabilities; shared-memory rings for large messages.
 - Rust runtime (`neo-rt`), ELF loader, programs loaded from a disk image.
 - User-mode services: console, keyboard (PS/2, virtio-input), framebuffer display, virtio block device with a file system that can be written.
@@ -52,13 +52,16 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 
 ## 1b. Keyboard shortcuts and reset [done]
 
-USB keyboards only for now (the PS/2 driver is a user program and does not see these keys yet). All three reset combinations work, so every habit does:
+USB and PS/2 keyboards (PS/2 since 2 December 2026). **The soft reset to remember is Shift + Alt + Alt**: hold either Shift and press both Alt keys (left Alt and right Alt / AltGr), in any order. It is the Amiga's Ctrl+Amiga+Amiga moved to keys every PC keyboard has, so it also works where the Win key is locked (gaming keyboards) or missing. The hard reset is **left Shift + right Shift + Esc**. The other habits keep working too:
 
 | Keys | What happens | Origin |
 | --- | --- | --- |
-| Ctrl + Alt + Del | Soft reset (primary) | DOS, Windows |
-| Ctrl + Neo + Esc (Neo = the key with the logo, Win on a PC) | Soft reset | Amiga's Ctrl+Amiga+Amiga (one logo key is enough) |
-| Left Shift + Right Shift + Esc | Hard reset: the chipset restarts the whole machine, devices included | RISC OS style |
+| **Shift + Alt + Alt** (either Shift, both Alt keys) | **Soft reset (primary)** | Amiga's Ctrl+Amiga+Amiga (Amiga, 1985), on any PC keyboard |
+| Ctrl + Alt + Del | Soft reset | DOS, Windows |
+| Ctrl + Win + Esc, Ctrl + left Win + right Win | Soft reset | Amiga's Ctrl+Amiga+Amiga with the logo key(s) |
+| **Left Shift + right Shift + Esc** | **Hard reset**: the chipset restarts the whole machine, devices included | RISC OS style |
+
+No numeric keypad is needed anywhere: the digits above the letters type the same digits, and Del next to Home and End works for Ctrl+Alt+Del.
 
 Desk keys (steps 128 and 130), on every keyboard: they belong to the desk and never reach the window in focus.
 
@@ -343,8 +346,19 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 - **Live captions, Switch Access, head pointer [lite]:** all on the device, no cloud. Inspired by: Android Live Caption (2019), Android Switch Access (2014), macOS Head Pointer (2019), Project Gameface (Google, 2023).
 - Coding steps 355 to 360, about 11.5 person-months. New modes, no new programs.
 
+**The progress bar follows the theme** (added 2 December 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7)
+- **Themed progress bar [lite]:** the Neo Kit ProgressBar takes track, fill, border, shape and style from the theme file, with a style for every look (segmented blocks in Grey Office, a moving shine in Glass, loading stripes in Spectrum...). Today only the *Hello* window has a bar, a fixed amber one. Inspired by: MUI preferences (Amiga, 1993), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
+- **Your own bar [lite]:** "as the theme" or any style, colour, thickness and text, kept in `ENV:`; a still bar with words under *Reduced motion*; progress on the program's Bar button and in Neo DOS; the resident (Dijana, the Snake) adds its own touch to the bar. Inspired by: Windows 7 taskbar progress (Microsoft, 2009), Unity launcher (Canonical, 2010).
+- Coding steps 436 and 437, about 1 person-month.
+
 **Inspiration lists**
 - AmigaOS, Atari TOS and FreeMiNT, classic Mac, BeOS and Haiku, RISC OS, Plan 9 from Bell Labs, the ZX Spectrum, and modern macOS and Unix habits: see the plan pages below.
+
+### Roots look and Root Sounds (added 30 November 2026)
+
+- **Roots look** (optional, never the default): red, gold and green stripes on vinyl black, sand and palm wood; record-crate icons; three backdrops *Roots and vinyl*; a turntable skin for Gramophone; Dijana in sunglasses and a knitted cap; Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; *Dub waves* screen saver. Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound system culture (Jamaica, 1950s on), `fortune` (Unix, 1979).
+- **Root Sounds** pack: songs and credits from Root Label / LTDFM Music Global, a separate non-GPL package outside the base ISO, only with the label's written permission; can be switched off or removed.
+- Coding steps 382 to 388, about 7 person-months ([RASTA-THEME.md](RASTA-THEME.md)).
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 
@@ -433,11 +447,13 @@ The official leitmotiv, since 29 November 2026:
 - **Ease of look:** calm, readable screens (Neo Silver, First Desk, ICE Look). **Ease of feel:** the same keys and menus everywhere, Dijana who never interrupts. **Ease of work:** one program per job, more inside it. **Real fun:** games, retro, Hidden Treasure.
 - Slogans that go with it: *Just open the toolbox and work.* · *The best files are yours to view, use and make.* · *Jack of all trades.* · *Easy keeping of your data.* · *A trip through time: back to the past, easy; back to the future.* (Time Traveller, [BACKUP.md](BACKUP.md))
 - Where it appears: under the title of the README and in the brochure; on the **splash screen** under the name *Neo Boing Platinum OS* (small type, planned with the platinum piece, [EASTER-EGGS.md](EASTER-EGGS.md)); on the first-start welcome, in About and at the end of the videos. The motto *Every idea has its place* stays with DreamCatcher.
+- With the Grim Reaper (added 2 December 2026): *Fast. Safe. Works. (Unless you catch a Grim Reaper, and even then only that one program goes.)*
 - **Neo Zen** (added 30 November 2026): ten lines on how we build it, slogan *Neo Zen: less waiting, more making*, moniker *the calm OS*; how NBPOS stands against Windows 11 and Linux today, honestly: [NEO-ZEN.md](NEO-ZEN.md), [COMPARISON.md](COMPARISON.md). Inspired by: Zen of Amiga (Amiga users), Amiga User Interface Style Guide (Commodore, 1991), The Zen of Python (2004).
+- **Eye candy by GPU class** (added 2 December 2026, MID): profiles Off, Calm (default) and Full plus Custom, GPU classes 0 to 3 (no driver, integrated, older dedicated, modern dedicated), 36 effects each with cost and credit, an effect budget bar, a watchdog that steps down and says so, Win+Shift+F12 to switch all off; *quality is free, motion is chosen*: [EYE-CANDY.md](EYE-CANDY.md). Inspired by: KDE Plasma KWin effects (KDE 4.0, 2008 onward), MUI (Stefan Stuntz, Amiga, 1993), Compiz (Linux, 2006), Exposé (Mac OS X 10.3, 2003), Aero (Windows Vista, 2007), Galaksija (Yugoslavia, 1983).
 
 ## Plan pages
 
-[NEO-ZEN.md](NEO-ZEN.md) · [COMPARISON.md](COMPARISON.md) · [NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md) · [MODERN-OS.md](MODERN-OS.md) · [SCREEN-RECORDER.md](SCREEN-RECORDER.md)
+[NEO-ZEN.md](NEO-ZEN.md) · [EYE-CANDY.md](EYE-CANDY.md) · [COMPARISON.md](COMPARISON.md) · [NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md) · [MODERN-OS.md](MODERN-OS.md) · [SCREEN-RECORDER.md](SCREEN-RECORDER.md)
 
 ## Concept hardware (separate, not needed)
 
