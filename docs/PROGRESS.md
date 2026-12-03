@@ -2550,3 +2550,13 @@ The owner's report on ISO `S-149_db2f1e9`: the ICE Look, SMP (24 of 24), RAM: an
 - **The pointer shows a size arrow** (a diagonal double arrow) over a window's right or bottom edge and its corner, and while resizing.
 - **Neo DOS follows its window's size:** the terminal (0.5) keeps a block for up to 240 x 66 characters and, when its window is resized or maximized, shows as many columns and rows as fit; lines that no longer fit go up into the history (the wheel brings them back). Programs can do the same with `Window::open_sized` and `drawn_at` in neo-gfx; the display service reads the block's own row length.
 - **A double click on the title bar** is measured on the clock (half a second), not in turns of the display's loop, which on a real PC can be much shorter or longer. A double click inside a window goes to its program, as before.
+
+## CPU profiles: the FPU and the MMU, step 495 (3 December 2026)
+
+The owner's ask (MID priority): use the advanced FPU and MMU of Zen 2 and Intel 10th gen in optimisation profiles, with the AMD64 base as the minimum.
+
+- `fortress/src/cpufeat.rs` reads CPUID (leaves 1, 7, 8000_0001, 8000_0008, 8000_001F) and picks a profile: Base AMD64 (x86-64-v1), Middle (x86-64-v2) or Zen 2 / Intel 10th gen class (x86-64-v3). The boot log gets three lines: `CPU profile:`, `CPU FPU:`, `CPU MMU:` (after the heap self-test, as they need the heap).
+- Neo DOS `PROFILE` (also `CPUID`, `FEATURES`), kernel call 28 with `which = 6` (`HW_PROFILE`): the lines, extras, virtualisation, and *ready* or *not here* with a fallback for each next step.
+- Nothing is switched on in this step; Fortress still does floating point in software. Next: steps 496 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md) (SSE2, NX, global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector library, profile in About), about 2.5 pm.
+- Checked against the owner's screenshots: Zen 2 has no PCID (Zen 3 added it); gather on Zen 2 is slow; the rest is listed on the page.
+- Inspired by: x86-64 levels (GCC, LLVM, glibc, 2020), lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).

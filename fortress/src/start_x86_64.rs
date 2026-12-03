@@ -270,6 +270,11 @@ fn self_test() {
         st.free / 1024,
         st.blocks
     );
+    // Step 495: the FPU/vector and MMU features and the profile they fit
+    // (here, as the lines need the heap).
+    for line in cpufeat::boot_lines(&cpufeat::Features::read()) {
+        kprintln!("{}", line);
+    }
 
     let (sc, report) = sched_test();
     kprintln!("Self-test: scheduler {} ({})", if sc { "ok" } else { "FAILED" }, report);

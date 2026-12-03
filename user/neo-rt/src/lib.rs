@@ -354,6 +354,8 @@ pub const HW_VERSION: u64 = 4;
 /// `field value` a line: name, reason, at, detail, guru, stopped. Empty
 /// when none was stopped. Inspired by: the Grim Reaper (AmigaOS 4.0, 2006).
 pub const HW_LAST_STOP: u64 = 5;
+/// The CPU profile: FPU/vector and MMU features and fallbacks (step 495).
+pub const HW_PROFILE: u64 = 6;
 
 /// Gives a program an AmigaOS-style version string, `$VER: name 0.6
 /// (29.11.2026)`, that `VER <program>` in Neo DOS finds inside the file.
