@@ -27,6 +27,10 @@ The name is a working name; a trademark check comes before release (several prod
 | Neo School | Ready boards for school projects and for learning a language |
 | Kids' room | A simple mode with big nodes, pictures and stickers, no task columns ([KIDS.md](KIDS.md)) |
 
+## From a map to a program (added 30 November 2026)
+
+**Make a program from this map** turns a board into a Neo BASIC skeleton: the central node is the program, child nodes become procedures with their notes as comments, nodes marked *When*, *Ask*, *Show*, *Repeat* or *Choose* become events and commands, pictures and sounds on nodes become `USE` lines, and a workflow board becomes a small state machine. It also works the other way: Neo BASIC shows any program as a map, and hand-written lines are never overwritten. In the Kids' room a picture map becomes blocks. Rules and credits (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.md](NEO-BASIC.md), section 11 (M1 to M6); coding step 517.
+
 ## Based on
 
 The mind-map engine follows open-source programs: **Minder** (GPL-3.0) and **VYM** (GPL-2.0) for the map, **Heimer** (GPL-3.0) for its simple style, and the FreeMind format for exchange. Live editing on the network uses a CRDT library (**Yjs** or **Automerge**, both MIT). The Neo interface is new, written with Neo Kit. Licences are checked again before code is taken ([APP-NAMES.md](APP-NAMES.md)).
