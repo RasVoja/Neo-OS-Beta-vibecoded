@@ -142,6 +142,14 @@ terminal scrolls), <code>BOOTLOG 2</code> one page of 20.
 its header line as a device; the Meter calls them <em>Tasks</em> too.
 <code>MEM</code> adds the total in GB and the share in use:
 <code>RAM 65348 32 65380 (63.8 GB total, 0% in use)</code>.</p>
+<p>Since 3 December 2026 (step 495):
+<strong><code>PROFILE</code></strong> (or <code>CPUID</code>,
+<code>FEATURES</code>) shows which CPU profile the processor fits (Base
+AMD64, Middle, or Zen 2 / Intel 10th gen class), every FPU/vector and
+MMU feature, and the fallback for each one it lacks; the boot log has
+the same three CPU lines. See <a
+href="CPU-PROFILES.html">CPU-PROFILES.md</a>. <em>Inspired by: lscpu
+(Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).</em></p>
 <p>Since 2 December 2026: <strong>the Grim Reaper and
 <code>GURU</code></strong>. When the system has to stop a program (it
 read memory it may not, divided by zero, jumped nowhere), Neo DOS

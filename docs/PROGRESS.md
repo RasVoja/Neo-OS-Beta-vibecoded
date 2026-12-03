@@ -2669,3 +2669,20 @@ The owner asked whether the last-resort recovery mode needs a whole-partition ba
 | 507 | Tests in QEMU (broken `SYS:`, broken settings, three failed starts, each ladder step) and a REAL-PC-TEST list |
 
 About 4 person-months. The partition image of Time Traveller Rescue (step 364) stays as an advanced choice, off by default. Next free step number: 508.
+
+## Fixes from the S-151 test (3 December 2026)
+
+The owner's report on the Threadripper: GRAB and RECORD work, files land in
+`TEMP:` as `.qoi`; `TEMP:` and `T:` typed alone, `TEMPHOURS` and `RESTART`
+were unknown commands.
+
+- `TEMP:` or `T:` alone goes to `RAM:` and lists `RAM:t/` (as typing a
+  volume name does); `ASSIGN` lists the volumes and the names `TEMP:`, `T:`,
+  `ENVARC:`. Inspired by: ASSIGN in AmigaDOS (Amiga, 1985).
+- `TEMPHOURS` shows the hours, `TEMPHOURS <n>` keeps them in `ENVARC:`.
+- `RESTART` (or `REBOOT`) in Neo DOS restarts the PC, as the Neo menu does;
+  the kernel's call 43 takes the console handle too.
+- `RECORD` after a take says how long it took and the real rate (kernel
+  `grab::elapsed`, call 47 op 4), so a slow framebuffer shows.
+- Test: the TEMP: boot types `t:`, `assign`, `temphours`, `temphours 2`; a
+  boot types `restart` and the PC resets.

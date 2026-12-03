@@ -28,8 +28,10 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
 <h1 id="rasta--reggae-izgled-i-paket-root-sounds">Rasta / Reggae izgled
 i paket Root Sounds</h1>
-<p><em>Dodato 30. novembra 2026. Samo plan, još nije kodirano. Koraci
-kodiranja 382 do 388. [lite]: ne treba Neo hardver.</em></p>
+<p><em>Dodato 30. novembra 2026. Koraci 382 do 384 i deo 385 kodirani
+(2. i 3. decembar 2026, vidi <em>Šta je kodirano</em>); 386 do 388 još
+plan. Koraci kodiranja 382 do 388. [lite]: ne treba Neo
+hardver.</em></p>
 <p><strong>Prioritet (vlasnik, 3. decembar 2026): rezervisani koraci na
 kraju plana distroa.</strong> Sve odluke sa ove strane i predlog za
 sopstvenu muziku su prihvaćeni; koraci se kodiraju poslednji, a vlasnik
@@ -59,6 +61,71 @@ izdavača</strong>, van GPL-a i van osnovnog ISO-a.</li>
 alt="Pregled izgleda Korenje: paleta, vinil i pozadina korenja" /></p>
 <p><em>Pregled nacrtan za Neo (naši oblici, bez crteža sa omota
 albuma).</em></p>
+<h2 id="šta-je-kodirano-2-i-3-decembar-2026">Šta je kodirano (2. i 3.
+decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Kodirano</th>
+<th>Gde se vidi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>382</td>
+<td>Paleta i pruge (2. dec.); tri pozadine <em>Korenje</em>,
+<em>Vinil</em> i <em>Sound system</em>; Roots ikone u Neo meniju (sanduk
+ploča, dugme miksete, palma, singlica od 7 inča; pletena korpa čeka
+Kantu)</td>
+<td><code>SETENV look roots</code> ili Win+L; Neo meni ›
+<strong>Pozadina · Backdrop</strong> prelazi na sledeću pozadinu</td>
+</tr>
+<tr class="even">
+<td>383</td>
+<td>Pločica <strong>Gramofon</strong> sa gramofonom: ploča se vrti na 33
+ili 45 (crveni, zlatni i zeleni krug i odštampane linije na etiketi to
+pokazuju), ručica prelazi preko ploče i diže se na pauzi</td>
+<td>uključen sam uz Roots; u svakom izgledu Neo meni › <strong>Gramofon
+· Gramophone</strong>; klik na ploču, klik na 33 ili 45</td>
+</tr>
+<tr class="odd">
+<td>384</td>
+<td><strong>Dijana Korenje</strong> (piksel sloj na svih 12 sličica i
+<code>assets/dijana/svg/dijana-roots.svg</code>): pletena kapa, okrugle
+naočare, slušalice; klima glavom u ritmu dok ploča svira; prazno mesto
+za gosta <code>running-snake-djnick</code> pored gramofona</td>
+<td>glava na Traci i Dijana na Traci u Roots izgledu</td>
+</tr>
+<tr class="even">
+<td>385 (deo)</td>
+<td><code>ONELOVE</code>, <code>ROOTS</code>, <code>DUB</code>,
+<code>SKANK</code>, <code>IRIE</code> (2. dec.)</td>
+<td>Neo DOS</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: korak 382 sada ima tri pozadine i Roots ikone u Neo
+meniju (Pozadina · Backdrop menja pozadinu); korak 383 je pločica
+Gramofon, čija se ploča vrti na 33 ili 45, sa ručicom koja prelazi i
+diže se (uključen uz Roots, ili iz Neo meni › Gramofon u svakom
+izgledu); korak 384 je Dijana Korenje sa kapom, naočarima i slušalicama,
+koja klima u ritmu, i još prazno mesto za Zmiju u trku DJ Nicka; egg-ovi
+koraka 385 stigli su 2. decembra.</p>
+<p><strong>Još nije:</strong> zvuk. Lite još nema audio drajver, pa se
+ploča vrti bez muzike, a skank, dub eho i zvuk starta se ne puštaju;
+dolaze sa HD audio drajverom i sa vlasnikovim instrumentalima (vidi
+<em>Sopstvena muzika Ras Voje</em>). Takođe još nije: <em>Manje
+pokreta</em> (dolazi sa Podešavanjima), pozadine kao fajlovi u 4K i 1366
+x 768 (sada se crtaju za svaku veličinu desktopa), <em>Dub talasi</em>
+(386), paket Root Sounds (387), demo i video (388). Mesto za Zmiju u
+trku ostaje prazno dok ne stignu originalni fajl i pismeni OK DJ Nicka;
+i tada Zmija dolazi kao poseban paket sa svojom licencom, nikad u javnom
+GPL repou (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>).</p>
+<p><img src="../../docs/img/roots-desk.png"
+alt="Roots desktop: pozadine Korenje, Vinil i Sound system sa Gramofonom (QEMU, 800 x 600)" /></p>
+<p><img src="../../assets/dijana/pixel/dijana-roots-sheet-x4.png"
+alt="Dijana Korenje, piksel sličice" /></p>
 <h2 id="prvo-pravila">Prvo pravila</h2>
 <ul>
 <li><strong>Opciono, nikad podrazumevano.</strong> Neo Srebro ostaje

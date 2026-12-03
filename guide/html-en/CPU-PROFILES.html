@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CPU profiles: the FPU and the MMU</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="cpu-profiles-the-fpu-and-the-mmu">CPU profiles: the FPU and the
+MMU</h1>
+<p><strong>English</strong> · <a href="../html-sr/CPU-PROFILES.sr.html">Srpski</a> ·
+Plan and first step, 3 December 2026 (MID priority)</p>
+<p>Neo Boing Platinum OS Lite runs on ordinary x86_64 PCs. It should use
+what a newer processor can do (the AVX2 vector unit of a Zen 2, the PCID
+of an Intel 10th generation) and still run on the minimum, an Athlon 64
+X2 or Core 2. This page splits that into three
+<strong>profiles</strong>. Each feature says whether Lite uses it, how
+it is detected with CPUID, and what happens when the processor does not
+have it. <strong>A missing feature is never a crash: Lite falls back to
+the older way.</strong></p>
+<h2 id="what-is-done-step-495">What is done (step 495)</h2>
+<p>At every start Fortress reads CPUID and writes three lines to the
+boot log:</p>
+<pre><code>CPU profile: Base AMD64 (x86-64-v1) on AuthenticAMD.
+CPU FPU: x87 yes, MMX yes, SSE2 yes, SSE3 yes, SSSE3 no, ... AVX2 no, FMA3 no, F16C no, ...
+CPU MMU: NX yes, global pages yes, PAT yes, 1 GB pages no, PCID no, ... ; 48-bit virtual, 40-bit physical addresses.</code></pre>
+<p><code>PROFILE</code> in Neo DOS (also <code>CPUID</code> or
+<code>FEATURES</code>) shows these lines, the extras (SSE4a, CMPXCHG16B,
+LZCNT, MOVBE, XSAVE, 3DNow!, CLFLUSHOPT, FSGSBASE, RDRAND),
+virtualisation (AMD-V, VT-x, SME, SEV, and whether Neo itself runs in a
+virtual machine), and for each of the next steps either <em>ready</em>
+or <em>not here</em> with its fallback. This step only reads and
+reports; nothing is switched on, so no processor can fail here. Kernel
+call 28 with <code>which = 6</code> (<code>HW_PROFILE</code>) gives the
+text.</p>
+<p>Today Fortress does its floating point in software (the Rust
+<code>x86_64-unknown-none</code> target); the FPU and vector registers
+are not yet switched on. That is the first thing step 496 changes.</p>
+<h2 id="the-three-profiles">The three profiles</h2>
+<p>The profiles follow the x86-64 micro-architecture levels that GCC,
+LLVM and glibc agreed on in 2020. Each profile needs everything of the
+one below.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Profile</th>
+<th>Level</th>
+<th>Example processors</th>
+<th>FPU and vector unit</th>
+<th>MMU and protection (when present)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Base AMD64</strong> (minimum)</td>
+<td>x86-64-v1</td>
+<td>Athlon 64 X2, Core 2, any 64-bit PC</td>
+<td>x87, MMX, SSE, SSE2</td>
+<td>NX, global pages, PAT, 2 MB pages</td>
+</tr>
+<tr class="even">
+<td><strong>Middle</strong></td>
+<td>x86-64-v2</td>
+<td>Phenom II, Bulldozer, Nehalem to Ivy Bridge</td>
+<td>+ SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CMPXCHG16B</td>
+<td>+ 1 GB pages (AMD since 2007), PCID (Intel since Westmere)</td>
+</tr>
+<tr class="odd">
+<td><strong>Zen 2 / Intel 10th gen class</strong> (optimal)</td>
+<td>x86-64-v3</td>
+<td>Ryzen 3000, Threadripper 3000 / PRO 3000WX, Core i3/i5/i7/i9 10th
+gen</td>
+<td>+ AVX, AVX2, FMA3, F16C, BMI1, BMI2, LZCNT, MOVBE, XSAVE</td>
+<td>+ SMEP, SMAP (UMIP on Zen 2 and Ice Lake); PCID and INVPCID only on
+Intel</td>
+</tr>
+</tbody>
+</table>
+<p>The same as plain text:</p>
+<ul>
+<li>Base AMD64 is the minimum: x87, MMX, SSE and SSE2 for numbers; NX,
+global pages, PAT and 2 MB pages for memory. Everything in Lite must
+work with only this.</li>
+<li>Middle adds SSE3 to SSE4.2, POPCNT and CMPXCHG16B; often 1 GB pages,
+and PCID on Intel.</li>
+<li>Zen 2 / Intel 10th gen class adds AVX, AVX2, FMA3, F16C, BMI and
+MOVBE, and SMEP, SMAP and UMIP. PCID is there only on the Intel side:
+Zen 2 has none.</li>
+<li>AVX-512 (Ice Lake, the mobile 10th generation, and Zen 4) is noted
+as an extra on top, never needed.</li>
+</ul>
+<h2 id="each-feature-cpuid-use-in-lite-fallback">Each feature: CPUID,
+use in Lite, fallback</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>CPUID bit</th>
+<th>Base</th>
+<th>Zen 2</th>
+<th>Intel 10th</th>
+<th>Use in Lite</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SSE2 + FXSAVE</td>
+<td>1:EDX 26, 24</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 496: hardware floating point for every program</td>
+<td>none needed (every AMD64 has it)</td>
+</tr>
+<tr class="even">
+<td>NX (no-execute)</td>
+<td>8000_0001:EDX 20</td>
+<td>almost all</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 497: data and stacks of programs cannot run as code</td>
+<td>pages stay executable, as today</td>
+</tr>
+<tr class="odd">
+<td>Global pages (PGE)</td>
+<td>1:EDX 13</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 498: kernel pages stay in the TLB across a switch</td>
+<td>the TLB is flushed for the kernel too</td>
+</tr>
+<tr class="even">
+<td>PCID</td>
+<td>1:ECX 17</td>
+<td>no</td>
+<td><strong>no</strong></td>
+<td>yes</td>
+<td>step 499: each process keeps its own TLB entries</td>
+<td>a full TLB flush on each switch</td>
+</tr>
+<tr class="odd">
+<td>INVPCID</td>
+<td>7:EBX 10</td>
+<td>no</td>
+<td><strong>no</strong></td>
+<td>yes</td>
+<td>step 499: drop one process's TLB entries</td>
+<td>reload CR3</td>
+</tr>
+<tr class="even">
+<td>SMEP, SMAP</td>
+<td>7:EBX 7, 20</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 500: the kernel never runs or touches program memory by
+mistake</td>
+<td>page bits alone protect the kernel</td>
+</tr>
+<tr class="odd">
+<td>UMIP</td>
+<td>7:ECX 2</td>
+<td>no</td>
+<td>yes</td>
+<td>Ice Lake yes, Comet Lake no</td>
+<td>step 500: programs cannot read the GDT/IDT addresses</td>
+<td>none (only a small hardening)</td>
+</tr>
+<tr class="even">
+<td>1 GB pages</td>
+<td>8000_0001:EDX 26</td>
+<td>no (Athlon 64)</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 501: the kernel's map of all memory in 1 GB pieces</td>
+<td>2 MB pages, as today</td>
+</tr>
+<tr class="odd">
+<td>XSAVE + AVX/AVX2</td>
+<td>1:ECX 26, 28; 7:EBX 5</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 502: save the 256-bit registers per thread; vector library
+picks AVX2</td>
+<td>SSE2 code paths</td>
+</tr>
+<tr class="even">
+<td>FMA3</td>
+<td>1:ECX 12</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 502: one rounding for multiply-add in graphics and sound</td>
+<td>a multiply and an add</td>
+</tr>
+<tr class="odd">
+<td>F16C</td>
+<td>1:ECX 29</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>step 502: half-precision pictures and AI models</td>
+<td>conversion in software</td>
+</tr>
+<tr class="even">
+<td>AVX gather</td>
+<td>(AVX2)</td>
+<td>no</td>
+<td>slow</td>
+<td>slowed by Downfall fix</td>
+<td>not used: plain loads are as fast</td>
+<td>plain loads</td>
+</tr>
+<tr class="odd">
+<td>3DNow!</td>
+<td>8000_0001:EDX 31</td>
+<td>Athlon 64 only</td>
+<td><strong>no</strong></td>
+<td>no</td>
+<td>never used</td>
+<td>not needed</td>
+</tr>
+</tbody>
+</table>
+<p>The same as plain text:</p>
+<ul>
+<li>Step 496 turns on SSE2 for everyone (every AMD64 has it), so
+hardware floating point replaces the software one.</li>
+<li>Step 497 turns on NX when CPUID says so; without it pages stay
+executable, as today.</li>
+<li>Step 498 keeps kernel pages in the TLB with global pages.</li>
+<li>Step 499 uses PCID and INVPCID on Intel 10th gen; Zen 2 and older
+keep the full TLB flush.</li>
+<li>Step 500 turns on SMEP, SMAP and UMIP where present.</li>
+<li>Step 501 maps memory with 1 GB pages where present, otherwise 2 MB,
+as today.</li>
+<li>Step 502 saves AVX registers with XSAVE and lets the vector library
+pick AVX2 and FMA3; older processors get SSE2 paths.</li>
+<li>Gather and 3DNow! are not used.</li>
+</ul>
+<h2 id="the-next-steps-496-to-503">The next steps (496 to 503)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Needs</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>495</td>
+<td>CPUID profiles in the boot log, <code>PROFILE</code> in Neo DOS</td>
+<td>nothing</td>
+<td>done</td>
+</tr>
+<tr class="even">
+<td>496</td>
+<td>SSE2 on: CR4.OSFXSR and OSXMMEXCPT, FXSAVE/FXRSTOR per thread (lazy,
+only threads that used it), programs built with SSE2</td>
+<td>the scheduler</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="odd">
+<td>497</td>
+<td>NX on (EFER.NXE, also on every other processor): program data,
+stacks, heaps and device pages get the no-execute bit</td>
+<td>CPUID 8000_0001</td>
+<td>0.2 pm</td>
+</tr>
+<tr class="even">
+<td>498</td>
+<td>Global kernel pages (CR4.PGE, G bit on kernel entries)</td>
+<td>CPUID 1</td>
+<td>0.1 pm</td>
+</tr>
+<tr class="odd">
+<td>499</td>
+<td>PCID (CR4.PCIDE, an ID per address space, a CR3 switch without a
+flush), INVPCID where present</td>
+<td>Intel; Zen 3 or newer on AMD</td>
+<td>0.4 pm</td>
+</tr>
+<tr class="even">
+<td>500</td>
+<td>SMEP, SMAP (STAC/CLAC around every copy from or to a program) and
+UMIP</td>
+<td>CPUID 7</td>
+<td>0.4 pm</td>
+</tr>
+<tr class="odd">
+<td>501</td>
+<td>1 GB pages for the kernel's identity map</td>
+<td>CPUID 8000_0001</td>
+<td>0.1 pm</td>
+</tr>
+<tr class="even">
+<td>502</td>
+<td>XSAVE/XRSTOR with XCR0 for AVX state; <code>neo-vec</code>, a small
+vector library for blitting, mixing and scaling, with SSE2 and AVX2+FMA3
+versions chosen at start</td>
+<td>496</td>
+<td>0.8 pm</td>
+</tr>
+<tr class="odd">
+<td>503</td>
+<td>The profile in About and Settings › This computer, and in the level
+detection of <a href="REQUIREMENTS.html">REQUIREMENTS</a> (steps 400 to
+411); <code>SETENV SAVE cpu-profile base</code> forces a lower profile
+for tests</td>
+<td>495</td>
+<td>0.2 pm</td>
+</tr>
+</tbody>
+</table>
+<p>About 2.5 pm for steps 496 to 503. Each step has a CI test in QEMU
+twice: with the default processor (Base) and with <code>-cpu max</code>
+(all features), so both the feature and its fallback are tested.</p>
+<h2 id="what-we-can-expect-speed-and-use">What we can expect: speed and
+use</h2>
+<p>These are estimates from known measurements on other systems, not our
+own measurements. <code>BENCH</code> will measure them when the steps
+are switched on.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Optimisation</th>
+<th>Where it helps</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SSE2 instead of software floating point (every PC)</td>
+<td>graphics, sound, Calculator, picture scaling</td>
+<td>5 to 20 times on the floating point itself, 2 to 4 times on whole
+functions</td>
+</tr>
+<tr class="even">
+<td>AVX2 + FMA3 (Zen 2 / Intel 10th)</td>
+<td>the same functions, over SSE2</td>
+<td>another 1.3 to 2 times</td>
+</tr>
+<tr class="odd">
+<td>Global pages</td>
+<td>process switches, messages between services</td>
+<td>5 to 15% on messages</td>
+</tr>
+<tr class="even">
+<td>PCID (Intel only)</td>
+<td>the same</td>
+<td>another 10 to 30% on messages, a few % overall</td>
+</tr>
+<tr class="odd">
+<td>1 GB pages</td>
+<td>the kernel's memory map</td>
+<td>1 to 3%</td>
+</tr>
+<tr class="even">
+<td>NX, SMEP, SMAP, UMIP</td>
+<td>protection from attacks and mistakes</td>
+<td>no speed; SMAP costs 0 to 2%</td>
+</tr>
+</tbody>
+</table>
+<p>The same as plain text:</p>
+<ul>
+<li>The biggest gain is hardware floating point (SSE2), which every
+AMD64 PC has, the minimum too.</li>
+<li>AVX2 and FMA3 give another 1.3 to 2 times only on Zen 2 and Intel
+10th gen, with SSE2 as the fallback.</li>
+<li>The MMU steps make the microkernel's messages and switches 5 to 15%
+faster; PCID helps only on Intel.</li>
+<li>NX, SMEP and SMAP are about safety, not speed.</li>
+<li>On the whole desk in everyday use, expect about 5 to 15%; graphics
+and sound paths gain far more.</li>
+</ul>
+<h2 id="what-was-checked">What was checked</h2>
+<p>The owner sent four screenshots of another AI's answers as examples.
+They are not a source of truth; each claim was checked before use.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Verdict</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zen 2 has native 256-bit floating point and two FMA pipes</td>
+<td>confirmed</td>
+<td>AMD Zen 2 (Hot Chips 2019), Chips and Cheese</td>
+</tr>
+<tr class="even">
+<td>Zen 2 has AVX2, FMA3, F16C, SMEP, SMAP, 1 GB pages</td>
+<td>confirmed</td>
+<td>CPUID dump of a Ryzen 5 3600X (raw-cpuid test data)</td>
+</tr>
+<tr class="odd">
+<td>Zen 2 has PCID</td>
+<td><strong>wrong</strong>: no PCID and no INVPCID on Zen 2; AMD added
+them in Zen 3</td>
+<td>the same CPUID dump</td>
+</tr>
+<tr class="even">
+<td>Zen 2 made AVX2 gather fast</td>
+<td><strong>doubtful</strong>: gather stays microcoded and slow on Zen
+2</td>
+<td>uops.info, Agner Fog's tables</td>
+</tr>
+<tr class="odd">
+<td>Gather on Intel 10th gen</td>
+<td>slowed by the Downfall (GDS) microcode fix, Intel 6th to 11th
+gen</td>
+<td>Downfall, CVE-2022-40982</td>
+</tr>
+<tr class="even">
+<td>x87, 3DNow! and MMX share registers; FEMMS; AMD dropped 3DNow!</td>
+<td>confirmed (Zen has no 3DNow!)</td>
+<td>AMD manuals, Wikipedia</td>
+</tr>
+<tr class="odd">
+<td>Athlon 64 X2 has SSE3; base AMD64 needs only SSE2</td>
+<td>confirmed</td>
+<td>AMD64 Architecture Programmer's Manual</td>
+</tr>
+<tr class="even">
+<td>Windows x64 passes floats in XMM; MSVC <code>long double</code> is
+64-bit</td>
+<td>confirmed, but about Windows, not Lite</td>
+<td>Microsoft x64 calling convention</td>
+</tr>
+<tr class="odd">
+<td>MSVC emits FMA only with extra flags</td>
+<td>partly: about Windows only; in Rust a multiply-add must be written
+as <code>mul_add</code></td>
+<td>Rust and MSVC docs</td>
+</tr>
+<tr class="even">
+<td>NX bit in EFER; CR3 switch, PGE, INVLPG</td>
+<td>confirmed</td>
+<td>AMD64 manual vol. 2, Intel SDM vol. 3</td>
+</tr>
+<tr class="odd">
+<td>TLB shootdown with "LOCK + INVLPG"</td>
+<td><strong>inaccurate</strong>: an IPI and INVLPG on each processor;
+LOCK plays no part</td>
+<td>Intel SDM vol. 3</td>
+</tr>
+<tr class="even">
+<td>CLFLUSH needed for DMA buffers</td>
+<td><strong>inaccurate on PCs</strong>: DMA is cache-coherent for normal
+memory; fences matter for write-combining memory</td>
+<td>Intel SDM, PCIe</td>
+</tr>
+<tr class="odd">
+<td>Hardware Spectre fixes remove the slowdown</td>
+<td><strong>overstated</strong></td>
+<td>vendor notes</td>
+</tr>
+<tr class="even">
+<td>Zen 2 L2 TLB has 2048 entries</td>
+<td>confirmed</td>
+<td>AMD Zen 2 optimisation guide</td>
+</tr>
+<tr class="odd">
+<td>SME/SEV on Zen 2</td>
+<td>SME (Memory Guard) listed for Ryzen PRO and Threadripper PRO; SEV
+only on EPYC; not yet checked on the owner's PC (<code>PROFILE</code>
+will show it)</td>
+<td>AMD product pages</td>
+</tr>
+<tr class="even">
+<td>QNX Hypervisor uses AMD-V</td>
+<td><strong>not confirmed</strong>: QNX docs say only "x86-64 on x86
+hardware"</td>
+<td>QNX Hypervisor 8.0 docs</td>
+</tr>
+</tbody>
+</table>
+<p>The same as plain text: confirmed are the Zen 2 vector unit, AVX2,
+FMA3, F16C, SMEP, SMAP, 1 GB pages, the x87/MMX/3DNow! notes, SSE3 on
+Athlon 64 X2 and the NX, CR3, PGE and INVLPG notes. Wrong is "Zen 2 has
+PCID". Doubtful or inaccurate: fast gather on Zen 2, "LOCK + INVLPG",
+CLFLUSH for DMA, and "no Spectre slowdown". Not confirmed: AMD-V in the
+QNX Hypervisor. The Windows compiler notes are true but do not matter
+for Lite. Only the parts an ordinary PC can use are kept; the QNX
+context is left out.</p>
+<h2 id="serbian-angle">Serbian angle</h2>
+<p><code>PROFILE</code> and the boot lines will get Serbian text with
+the full Serbian language step. The Galaksija (1983) did its floating
+point in software, in its ROM BASIC, just as Fortress does today; step
+496 is the step from Galaksija-style arithmetic to the FPU.</p>
+<h2 id="inspired-by">Inspired by</h2>
+<ul>
+<li>x86-64 micro-architecture levels v1 to v4 (GCC, LLVM and glibc,
+2020).</li>
+<li><code>/proc/cpuinfo</code> and <code>lscpu</code> (Linux, 1990s and
+2005); CPU-Z (Windows, 2001).</li>
+<li>SysInfo's CPU and FPU lines (Amiga, 1990s): the Amiga showed
+68881/68882 FPU and 68030/68040 MMU separately, as this page does.</li>
+<li>Function multi-versioning (GCC 4.8, 2013) for picking SSE2 or AVX2
+at start.</li>
+<li>PCID use for Meltdown fixes (Linux KPTI, 2018).</li>
+</ul>
+<h2 id="concept-hardware-separate">Concept hardware (separate)</h2>
+<blockquote>
+<p>The concept computers Neo 500/2000/4000 are ARM with an FPGA (concept
+hardware, not needed); their FPU and MMU are described in <a
+href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>. ARM profiles (Pi 5
+and others) come later and stay untested until an ARM tester
+reports.</p>
+</blockquote>
+</body>
+</html>

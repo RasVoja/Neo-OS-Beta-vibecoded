@@ -118,6 +118,11 @@ how much room they take, and how much <code>RAM:</code> has free;
 <code>TEMP CLEAN</code> empties <code>TEMP:</code> (and
 <code>DH0:t/</code>) at once. Cleaning never goes through the Bin: what
 is in <code>TEMP:</code> was never meant to be kept.</li>
+<li><code>TEMP:</code> or <code>T:</code> typed alone goes there and
+lists it, as on the Amiga; <code>ASSIGN</code> lists every volume and
+name (<code>TEMP:</code>, <code>T:</code>, <code>ENVARC:</code>);
+<code>TEMPHOURS</code> tells the hours and <code>TEMPHOURS 4</code>
+changes them (3 December 2026, after the first real-PC test).</li>
 <li>Every command takes <code>TEMP:</code> and <code>T:</code> as a
 place: <code>DIR TEMP:</code>, <code>TYPE T:notes.txt</code>,
 <code>COPY TEMP:grab-001.qoi DH0:</code>.</li>
@@ -140,7 +145,9 @@ program carry on. <code>RECORD 30 10</code> takes 10 pictures a second
 <code>RECORD 60 5 DH0</code> records to the disk.
 <code>RECORD STOP</code> ends it sooner; <code>RECORD</code> alone tells
 how far it is (<code>Recording take 01: 42 pictures so far</code>) or
-what the last take holds.</p></li>
+what the last take holds, and how fast this computer really took the
+pictures
+(<code>They took 19.8 s: 5.0 pictures a second</code>).</p></li>
 <li><p>Pictures are <strong>QOI</strong> files (<em>Quite OK
 Image</em>): lossless, simple enough to write inside the kernel, and
 read by ffmpeg, GIMP, ImageMagick and most viewers. A take is

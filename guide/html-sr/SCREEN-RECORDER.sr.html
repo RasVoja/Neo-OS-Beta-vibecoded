@@ -118,6 +118,11 @@ koliko mesta zauzimaju, i koliko je <code>RAM:</code> slobodan;
 <code>TEMP CLEAN</code> odmah prazni <code>TEMP:</code> (i
 <code>DH0:t/</code>). Čišćenje nikad ne ide preko Kante: ono što je u
 <code>TEMP:</code> nikad nije ni trebalo da se čuva.</li>
+<li><code>TEMP:</code> ili <code>T:</code> otkucan sam ide tamo i
+pokazuje sadržaj, kao na Amigi; <code>ASSIGN</code> nabraja sve diskove
+i imena (<code>TEMP:</code>, <code>T:</code>, <code>ENVARC:</code>);
+<code>TEMPHOURS</code> kaže sate, a <code>TEMPHOURS 4</code> ih menja
+(3. decembar 2026, posle prvog testa na pravom PC-ju).</li>
 <li>Svaka komanda prima <code>TEMP:</code> i <code>T:</code> kao mesto:
 <code>DIR TEMP:</code>, <code>TYPE T:beleske.txt</code>,
 <code>COPY TEMP:grab-001.qoi DH0:</code>.</li>
@@ -139,7 +144,8 @@ Sto, miš i svi programi rade normalno. <code>RECORD 30 10</code> pravi
 snimku). <code>RECORD 60 5 DH0</code> snima na disk.
 <code>RECORD STOP</code> završava ranije; <code>RECORD</code> sam kaže
 dokle je stigao (<code>Recording take 01: 42 pictures so far</code>) ili
-šta ima poslednji snimak.</p></li>
+šta ima poslednji snimak, i kojom brzinom je ovaj računar stvarno pravio
+slike (<code>They took 19.8 s: 5.0 pictures a second</code>).</p></li>
 <li><p>Slike su <strong>QOI</strong> fajlovi (<em>Quite OK Image</em>):
 bez gubitka kvaliteta, dovoljno jednostavni da se pišu u kernelu, a
 čitaju ih ffmpeg, GIMP, ImageMagick i većina pregledača. Snimak je

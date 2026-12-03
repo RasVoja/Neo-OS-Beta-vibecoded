@@ -370,6 +370,8 @@ pub const GRAB_PICTURE: u64 = 0;
 pub const GRAB_RECORD: u64 = 1;
 pub const GRAB_STOP: u64 = 2;
 pub const GRAB_STATUS: u64 = 3;
+/// Milliseconds from the take's first picture to its last.
+pub const GRAB_ELAPSED: u64 = 4;
 
 /// Gives a program an AmigaOS-style version string, `$VER: name 0.6
 /// (29.11.2026)`, that `VER <program>` in Neo DOS finds inside the file.

@@ -36,7 +36,7 @@
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
 //! | 41  | remove    | disk directory handle, name ptr, length | 0              |
 //! | 42  | volume_status | directory handle            | free bytes << 1, bit 0: writable |
-//! | 43  | shut_down | key focus handle, 0 off / 1 restart | 0                  |
+//! | 43  | shut_down | key focus (or console) handle, 0 off / 1 restart | 0     |
 //! | 46  | file_time | directory handle, name ptr, length | seconds since 1970 (0: no dates) |
 //! | 47  | grab      | console handle, 0 picture / 1 record / 2 stop / 3 status, plan | see `grab` |
 //!
@@ -244,6 +244,12 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                     crate::input::RESTART.store(true, core::sync::atomic::Ordering::Relaxed);
                 }
                 crate::input::push_console(0x04);
+                Ok(0)
+            }
+            // Neo DOS's RESTART (the owner's report, 3.12.2026): the
+            // console's program marks the restart and then ends itself.
+            Some(Kind::Console) => {
+                crate::input::RESTART.store(a1 == 1, core::sync::atomic::Ordering::Relaxed);
                 Ok(0)
             }
             Some(_) => Err(ERR_DENIED),
@@ -542,6 +548,7 @@ fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
         1 => crate::grab::start(plan & 0xFF, plan >> 8 & 0xFFFF, to(plan >> 24)).map_err(err),
         2 => Ok(crate::grab::stop()),
         3 => Ok(crate::grab::status()),
+        4 => Ok(crate::grab::elapsed()),
         _ => Err(ERR_BAD_POINTER),
     }
 }

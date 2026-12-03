@@ -1633,10 +1633,14 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 94] = [
+const COMMANDS: [&str; 98] = [
     "grab",
     "record",
     "temp",
+    "assign",
+    "temphours",
+    "restart",
+    "reboot",
     "alias",
     "avail",
     "bench",
@@ -2146,11 +2150,11 @@ fn help() {
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
-        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/).",
+        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -3325,6 +3329,23 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         return Some(0);
     } else if cmd.ends_with(':') {
         shell.cd(cmd);
+    } else if arg.is_empty() && cmd.ends_with('/') && cmd.contains(':') {
+        // `TEMP:` or `T:` alone (now `RAM:t/`), as on the Amiga: go there
+        // and show what is in it (the owner's report, 3.12.2026).
+        let (vol, _) = cmd.split_once(':').unwrap_or((cmd, ""));
+        shell.cd(vol);
+        shell.dir(cmd);
+    } else if is("assign") {
+        assign();
+    } else if is("temphours") {
+        temphours(arg);
+    } else if is("restart") || is("reboot") {
+        // As the Neo menu's Restart: Neo DOS ends and the PC starts again.
+        if neo_rt::restart(KEYBOARD).is_ok() {
+            println!("Neo DOS ends; the PC starts again.");
+            return Some(0);
+        }
+        println!("Restart is not allowed here; use the Neo menu.");
     } else {
         shell.run(cmd);
     }
@@ -3957,6 +3978,20 @@ fn record(arg: &str) {
                 _ => "",
             };
             println!("Take {:02} has {} pictures, t/rec-{:02}-*.qoi{}.", take, frames, take, why);
+            // How fast this computer really took them (the owner asked,
+            // 3.12.2026): the time from the first picture to the last.
+            let ms = neo_rt::grab(KEYBOARD, neo_rt::GRAB_ELAPSED, 0).unwrap_or(0);
+            if frames > 1 && ms > 0 {
+                let rate10 = (frames - 1) * 10_000 / ms;
+                println!(
+                    "They took {}.{} s: {}.{} pictures a second (asked for {}).",
+                    ms / 1000,
+                    ms % 1000 / 100,
+                    rate10 / 10,
+                    rate10 % 10,
+                    fps
+                );
+            }
         }
         println!("RECORD <seconds> [pictures a second, 1-10, 5] [DH0] records the screen; RECORD STOP.");
         return;
@@ -3974,5 +4009,49 @@ fn record(arg: &str) {
             );
         }
         Err(e) => grab_error(e, disk),
+    }
+}
+
+/// ASSIGN: the names that stand for a place (steps 523 to 525; the
+/// owner's report of 3.12.2026 looked for `T:` there). Inspired by: ASSIGN
+/// in AmigaDOS (Amiga, 1985).
+fn assign() {
+    println!("Volumes:");
+    for (name, dir) in VOLUMES {
+        if present(dir) {
+            println!("  {}", Volume(name));
+        }
+    }
+    println!("Assigns:");
+    println!(
+        "  TEMP:    RAM:t/   (also T:; empty after every restart, files older than {} hours cleaned)",
+        temp_hours()
+    );
+    println!("  T:       RAM:t/");
+    if present(VOLUMES[DH0].1) {
+        println!("  ENVARC:  DH0:envarc/   (your kept settings, protected)");
+    }
+}
+
+/// TEMPHOURS [n]: how old a file in TEMP: may get before it is cleaned
+/// away; with a number, keeps it in ENVARC: (as SETENV SAVE TEMPHOURS n).
+fn temphours(arg: &str) {
+    if arg.is_empty() {
+        println!("TEMP: keeps files {} hours. TEMPHOURS <n> changes it (kept in ENVARC:).", temp_hours());
+        return;
+    }
+    match arg.trim().parse::<u64>() {
+        Ok(1..=8760) => {
+            let mut line = [0u8; 40];
+            let text = b"SAVE TEMPHOURS ";
+            line[..text.len()].copy_from_slice(text);
+            let mut n = text.len();
+            for &d in arg.trim().as_bytes() {
+                line[n] = d;
+                n += 1;
+            }
+            setenv(core::str::from_utf8(&line[..n]).unwrap_or(""));
+        }
+        _ => println!("TEMPHOURS takes hours from 1 to 8760 (a year)."),
     }
 }

@@ -36,6 +36,9 @@ static TAKE: AtomicU64 = AtomicU64::new(0);
 static GRABS: AtomicU64 = AtomicU64::new(0);
 /// fps | seconds << 8 | where << 24 for the running take.
 static PLAN: AtomicU64 = AtomicU64::new(0);
+/// Timer ticks when the take started and when its last picture was taken.
+static STARTED: AtomicU64 = AtomicU64::new(0);
+static LAST: AtomicU64 = AtomicU64::new(0);
 /// Why the last take ended: 0 done or stopped, 1 the volume was full, 2 no screen.
 static ENDED: AtomicU64 = AtomicU64::new(0);
 
@@ -232,6 +235,13 @@ pub fn status() -> u64 {
         | (RUNNING.load(Ordering::Relaxed) as u64) << 63
 }
 
+/// Milliseconds from the take's start to its last picture, so RECORD can
+/// say how many pictures a second the computer really took.
+pub fn elapsed() -> u64 {
+    let (a, b) = (STARTED.load(Ordering::Relaxed), LAST.load(Ordering::Relaxed));
+    b.saturating_sub(a) * 1000 / crate::arch::HZ as u64
+}
+
 /// The recorder thread: a picture every 1/fps second, by the timer.
 fn recorder() {
     let plan = PLAN.load(Ordering::Relaxed);
@@ -240,6 +250,8 @@ fn recorder() {
     let frames = (fps * seconds).min(MAX_FRAMES);
     let hz = crate::arch::HZ as u64;
     let start = sched::TICKS.load(Ordering::Relaxed);
+    STARTED.store(start, Ordering::Relaxed);
+    LAST.store(start, Ordering::Relaxed);
     for frame in 1..=frames {
         if STOP.load(Ordering::Relaxed) {
             break;
@@ -254,6 +266,7 @@ fn recorder() {
             break;
         }
         FRAMES.store(frame, Ordering::Relaxed);
+        LAST.store(sched::TICKS.load(Ordering::Relaxed), Ordering::Relaxed);
         // The next picture is due at start + frame/fps seconds; a slow one
         // is not caught up, the take is simply a little shorter in frames.
         let due = start + frame * hz / fps;

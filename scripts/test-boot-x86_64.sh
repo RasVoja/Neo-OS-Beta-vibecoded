@@ -483,7 +483,7 @@ grabdisk=$(mktemp)
 cp "$disk" "$grabdisk"
 diskfile="$grabdisk"
 diskopt="cache=writethrough"
-input='grab\rrecord 2 5\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rendcli\r'
+input='grab\rrecord 2 5\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
 boot "neo.shell"
 input=""
 diskfile="$saved_disk"
@@ -499,6 +499,12 @@ expect "^TEMP: is empty now ([1-9][0-9]* files deleted)."
 expect "^TEMP: (RAM:t/): 0 files, 0 KiB"
 expect "^Cleaned: at every restart, and files older than 24 hours"
 expect "^The screen is in DH0:t/grab-002.qoi"
+# The owner's report of 3.12.2026: T: alone, ASSIGN, TEMPHOURS, the real rate.
+expect "^They took [0-9]*\.[0-9] s: [0-9]*\.[0-9] pictures a second (asked for 5)."
+expect "^0 files on RAM:"
+expect "^  TEMP:    RAM:t/"
+expect "^TEMP: keeps files 24 hours."
+expect "TEMPHOURS=2"
 frames=$(sed -n 's/^Take 01 has \([0-9]*\) pictures.*/\1/p' "$log")
 [ "$frames" -ge 5 ] && [ "$frames" -le 10 ] || fail "a 2 s take at 5 a second has $frames pictures"
 tar -xOf "$grabdisk" t/grab-002.qoi | python3 -c '
@@ -926,6 +932,13 @@ r, g, b = px[2 * w + w // 2]
 assert not (b > r and b > 0x40), ("the desk is not the Roots backdrop", r, g, b)
 ' || fail "the Roots look has no Gramophone or no Roots backdrop"
 rm -f "$lookdisk"
+# RESTART typed in Neo DOS (the owner's report, 3.12.2026): as the Neo menu.
+input='restart\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 0 ] || fail "RESTART: exit status $status, expected 0 (a reset)"
+expect "^Neo DOS ends; the PC starts again."
+expect "^Restarting."
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
 extra="-monitor unix:$sock,server,nowait"
