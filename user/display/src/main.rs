@@ -90,6 +90,12 @@ struct Palette {
     bar: u32,
     /// Window border width (ICE: a coloured border, no rounded corners).
     border: i32,
+    /// The title bar and its words (Grey Office: navy with white words;
+    /// the other looks: the window colour and ink).
+    title: u32,
+    title_ink: u32,
+    /// Raised 3D edges inside the border (Grey Office).
+    bevel: bool,
 }
 const SILVER: Palette = Palette {
     wall_top: 0x5A8086,
@@ -104,6 +110,9 @@ const SILVER: Palette = Palette {
     tile: 0xF4F6F3,
     bar: 0xE4E8E5,
     border: 1,
+    title: 0xECECEA,
+    title_ink: 0x1B2125,
+    bevel: false,
 };
 /// ICE Look, ICE 4 palette: black, red, green and white, as the Sinclair
 /// QL's MODE 4. Paper is black on the desk and white in windows, ink is
@@ -123,6 +132,9 @@ const ICE: Palette = Palette {
     tile: 0xFFFFFF,
     bar: 0x00B000,
     border: 2,
+    title: 0x00B000,
+    title_ink: 0x000000,
+    bevel: false,
 };
 /// Roots look (step 382, docs/RASTA-THEME.md): sand windows, palm-wood
 /// lines, vinyl-black desk, gold Bar; red, gold and green only as three
@@ -142,19 +154,94 @@ const ROOTS: Palette = Palette {
     tile: 0xF4E9D2,
     bar: 0xF2B705,
     border: 2,
+    title: 0xF4E9D2,
+    title_ink: 0x141414,
+    bevel: false,
+};
+/// Grey Office (step 145, a small preview of step 316, docs/THEMES.md
+/// N1 and N2): a silver-grey face with raised 3D edges, square corners,
+/// a navy title bar with white words, the teal desk. No gloss.
+/// Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000
+/// (Microsoft, 2000).
+const GREY_OFFICE: Palette = Palette {
+    wall_top: 0x008080,
+    wall_bottom: 0x006A6A,
+    window: 0xC0C0C0,
+    page: 0xFFFFFF,
+    ink: 0x000000,
+    muted: 0x404040,
+    line: 0x404040,
+    accent: 0x000080,
+    amber: 0x000000,
+    tile: 0xC0C0C0,
+    bar: 0xC0C0C0,
+    border: 1,
+    title: 0x000080,
+    title_ink: 0xFFFFFF,
+    bevel: true,
+};
+/// Clear Grey (step 145, a small preview of step 319, docs/THEMES.md E1):
+/// light grey faces, a green-grey selection, a calm green desk, compact.
+/// Inspired by: Clearlooks (GNOME 2.12, 2005), MATE Desktop (from 2011).
+const CLEAR_GREY: Palette = Palette {
+    wall_top: 0x5E7A5A,
+    wall_bottom: 0x2E3D2C,
+    window: 0xEDECEB,
+    page: 0xFFFFFF,
+    ink: 0x2E3436,
+    muted: 0x555753,
+    line: 0x9D9C9B,
+    accent: 0x6A8F5C,
+    amber: 0xA35A2A,
+    tile: 0xF2F1F0,
+    bar: 0xDCDAD5,
+    border: 1,
+    title: 0xD6D4D0,
+    title_ink: 0x2E3436,
+    bevel: false,
+};
+/// ICE 8 (step 149, Q2): the Sinclair QL's MODE 8 colours, black, blue,
+/// red, magenta, green, cyan, yellow and white: a blue desk, cyan strips,
+/// magenta borders, a yellow Bar, ink still black on white paper.
+/// Inspired by: Sinclair QL MODE 8 (256 x 256, eight colours, 1984).
+const ICE8: Palette = Palette {
+    wall_top: 0x0000B0,
+    wall_bottom: 0x000040,
+    window: 0x00C8C8,
+    page: 0xFFFFFF,
+    ink: 0x000000,
+    muted: 0x303030,
+    line: 0xC800C8,
+    accent: 0xD00000,
+    amber: 0xD00000,
+    tile: 0xFFFFFF,
+    bar: 0xE0E000,
+    border: 2,
+    title: 0x00C8C8,
+    title_ink: 0x000000,
+    bevel: false,
 };
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
-/// 0 Neo Silver, 1 ICE Look, 2 Roots.
+/// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
+/// 5 Clear Grey.
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 3;
+const LOOKS: u64 = 6;
 fn pal() -> &'static Palette {
     match LOOK.load(Ordering::Relaxed) {
         1 => &ICE,
         2 => &ROOTS,
+        3 => &ICE8,
+        4 => &GREY_OFFICE,
+        5 => &CLEAR_GREY,
         _ => &SILVER,
     }
+}
+/// One of the two ICE looks (ICE 4 or ICE 8): QL gadgets and the RESET
+/// square on the Bar (step 149, Q5 and Q12).
+fn ice() -> bool {
+    matches!(LOOK.load(Ordering::Relaxed), 1 | 3)
 }
 
 /// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
@@ -170,7 +257,13 @@ fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
 /// is drawn there first and only finished areas are copied to the screen.
 type Screen = neo_gfx::Canvas;
 
-/// The arrow: `#` ink, `o` white, blank shows what is under it.
+/// The pointer's colours (step 143, the first slice of steps 370 and
+/// 371): white with a black edge in every look, so it shows on the ICE
+/// Look's black desk, on white pages and on the Roots sand alike.
+/// Inspired by: the Amiga Workbench pointer and its editor (1985).
+const POINTER_BODY: u32 = 0xFFFFFF;
+const POINTER_EDGE: u32 = 0x000000;
+/// The arrow: `#` the black edge, `o` white, blank shows what is under it.
 const ARROW: [&[u8; 12]; 19] = [
     b"#           ",
     b"##          ",
@@ -281,8 +374,8 @@ impl Compositor {
                     if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
                         let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
                         match shape[dy as usize][dx as usize] {
-                            b'#' => c = 0x000000,
-                            b'o' => c = pal().page,
+                            b'#' => c = POINTER_EDGE,
+                            b'o' => c = POINTER_BODY,
                             _ => {}
                         }
                     }
@@ -631,6 +724,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     bar(s, now, windows);
     dog.draw(s);
     menu(s);
+    reset_ask(s);
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
             let (x0, y0, x1, y1) = s.clip();
@@ -672,10 +766,11 @@ fn screen_layout(y: i32, w: &Window) -> (Rect, i32, i32) {
 }
 
 fn draw_screen(s: &Screen, y: i32, w: &Window) {
-    s.rect(0, y, desk_w(), TITLE_H, pal().window);
+    s.rect(0, y, desk_w(), TITLE_H, pal().title);
     s.rect(0, y + TITLE_H - 1, desk_w(), 1, pal().line);
-    s.text(10, y + 6, task_name(w), 1, pal().ink);
-    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, pal().muted);
+    s.text(10, y + 6, task_name(w), 1, pal().title_ink);
+    let hint = if pal().title != pal().window { pal().title_ink } else { pal().muted };
+    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, hint);
     screen_box(s, (desk_w() - 40, y + 14));
     depth_box(s, (desk_w() - 16, y + 14));
     s.rect(0, y + TITLE_H, desk_w(), desk_h() - y - TITLE_H, 0x000000);
@@ -1121,19 +1216,37 @@ fn meter(s: &Screen) {
 
 /// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
 /// and the look button on the Bar go through them.
-const LOOK_NAMES: [(&str, &str); LOOKS as usize] =
-    [("Neo Srebro", "Neo Silver"), ("ICE", "ICE Look"), ("Roots", "Roots")];
+const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
+    ("Neo Srebro", "Neo Silver"),
+    ("ICE", "ICE Look"),
+    ("Roots", "Roots"),
+    ("ICE 8", "ICE 8"),
+    ("Siva kancelarija", "Grey Office"),
+    ("Čisto sivo", "Clear Grey"),
+];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
     match look {
         1 => [0x000000, 0xD00000, 0x00A000],
         2 => ROOTS_STRIPES,
+        3 => [0x0000B0, 0xC800C8, 0x00C8C8],
+        4 => [0x008080, 0xC0C0C0, 0x000080],
+        5 => [0x5E7A5A, 0xEDECEB, 0x6A8F5C],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
-/// The look after the one shown now.
+/// The look after the one shown now: Neo Silver, ICE Look, ICE 8, Roots,
+/// Grey Office, Clear Grey (step 145), and round again (the two ICE looks
+/// side by side).
 fn next_look() -> u64 {
-    (LOOK.load(Ordering::Relaxed) + 1) % LOOKS
+    match LOOK.load(Ordering::Relaxed) {
+        0 => 1,
+        1 => 3,
+        3 => 2,
+        2 => 4,
+        4 => 5,
+        _ => 0,
+    }
 }
 /// Set when the look button on the Bar was clicked, so Dijana names the
 /// new look (the desk itself does not hold her).
@@ -1147,11 +1260,63 @@ fn look_box_at() -> Rect {
     (desk_w() - 136, desk_h() - 32, 28, 24)
 }
 
+/// The RESET square on the Bar in the ICE looks (step 149, Q12), left of
+/// Dijana (she lives left of the look button): a click asks Restart, Shut down or Cancel in a QL
+/// information window. The keys stay as in every look: Ctrl+Neo+Neo.
+/// Inspired by: the reset button on the side of the Sinclair QL (1984).
+fn reset_box_at() -> Rect {
+    (desk_w() - 236, desk_h() - 32, 28, 24)
+}
+/// The RESET question is open.
+static RESET_ASK: AtomicBool = AtomicBool::new(false);
+/// The QL information window with the RESET question.
+fn reset_ask_at() -> Rect {
+    ((desk_w() - 320) / 2, (desk_h() - 130) / 2, 320, 130)
+}
+/// The question's three buttons: Restart, Shut down, Cancel.
+const RESET_BUTTONS: [(&str, &str); 3] = [("Ponovo", "Restart"), ("Laku noć", "Shut down"), ("Odustani", "Cancel")];
+fn reset_button_at(k: usize) -> Rect {
+    let (x, y, _, h) = reset_ask_at();
+    (x + 12 + 102 * k as i32, y + h - 40, 92, 28)
+}
+/// The button of the RESET question at a point, if any.
+fn reset_button(p: (i32, i32)) -> Option<usize> {
+    (0..3).find(|&k| {
+        let (x, y, w, h) = reset_button_at(k);
+        (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1)
+    })
+}
+fn reset_ask(s: &Screen) {
+    if !RESET_ASK.load(Ordering::Relaxed) {
+        return;
+    }
+    let (x, y, w, h) = reset_ask_at();
+    // A QL window: paper, a two-pixel border, the strip with the title.
+    s.rect(x, y, w, h, pal().page);
+    for k in 0..2 {
+        s.frame(x + k, y + k, w - 2 * k, h - 2 * k, pal().line);
+    }
+    s.rect(x + 2, y + 2, w - 4, 22, pal().window);
+    s.text(x + 10, y + 5, "RESET", 1, pal().ink);
+    s.text(x + 14, y + 34, "Ponovo pokrenuti ili ugasiti?", 1, pal().ink);
+    s.text(x + 14, y + 54, "Restart or shut down the PC?", 1, pal().muted);
+    for (k, (sr, en)) in RESET_BUTTONS.iter().enumerate() {
+        let (bx, by, bw, bh) = reset_button_at(k);
+        s.rect(bx, by, bw, bh, if k == 2 { pal().page } else { pal().window });
+        s.frame(bx, by, bw, bh, pal().ink);
+        let _ = sr;
+        s.text(bx + 8, by + 6, en, 1, pal().ink);
+    }
+}
+
 /// Dijana names the look now on the desk.
 fn say_look(dog: &mut Dijana) {
     match LOOK.load(Ordering::Relaxed) {
         1 => dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL."),
         2 => dog.say("Roots: crvena, zlatna, zelena.", "Roots: red, gold and green."),
+        3 => dog.say("ICE 8: osam boja QL-a.", "ICE 8: the QL's eight colours."),
+        4 => dog.say("Siva kancelarija, kao NT 4.0.", "Grey Office, as NT 4.0 and 2000."),
+        5 => dog.say("Čisto sivo, kao MATE.", "Clear Grey, as MATE."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -1178,21 +1343,27 @@ fn neo_box_at() -> Rect {
 /// The Roots backdrop and the Gramophone have items of their own (steps
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
-const MENU_ITEMS: [(&str, &str); 8] = [
+/// First steps starts the tour again (step 142).
+const MENU_ITEMS: [(&str, &str); 10] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
+    ("Prvi koraci", "First steps"),
     ("Izgled", "Look"),
+    ("Izgled pri startu", "Look at start"),
     ("Pozadina", "Backdrop"),
     ("Gramofon", "Gramophone"),
     ("Ponovo pokreni", "Restart"),
     ("Laku noć", "Shut down"),
 ];
 const ITEM_H: i32 = 26;
-const LOOK_ITEM: usize = 3;
-const BACKDROP_ITEM: usize = 4;
-const GRAMOPHONE_ITEM: usize = 5;
-const RESTART_ITEM: usize = 6;
+const TOUR_ITEM: usize = 3;
+const LOOK_ITEM: usize = 4;
+/// The look chooser of step 148: LOOKMENU typed into Neo DOS, in front.
+const LOOK_START_ITEM: usize = 5;
+const BACKDROP_ITEM: usize = 6;
+const GRAMOPHONE_ITEM: usize = 7;
+const RESTART_ITEM: usize = 8;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -1338,6 +1509,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     for (k, c) in look_swatch(next_look()).iter().enumerate() {
         s.rect(x + 4 + 7 * k as i32, y + 5, 6, bh - 10, *c);
     }
+    if ice() {
+        // RESET (step 149, Q12): a small square in the strip colour.
+        let (x, y, w, bh) = reset_box_at();
+        s.rect(x, y, w, bh, pal().window);
+        s.frame(x, y, w, bh, pal().ink);
+        s.rect(x + 9, y + 7, 10, 10, pal().line);
+    }
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -1374,8 +1552,19 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     for k in 0..pal().border {
         s.frame(x + k, y + k, w - 2 * k, wh - 2 * k, pal().line);
     }
+    bevel(s, (x + pal().border, y + pal().border), (w - 2 * pal().border, wh - 2 * pal().border));
+    if pal().title != pal().window {
+        // Grey Office: the navy title bar, inside the edges.
+        let b = pal().border + if pal().bevel { 2 } else { 0 };
+        s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title);
+    }
     s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
     stripes(s, x + 2, y + TITLE_H - 3, w - 4);
+    if ice() {
+        ql_gadgets(s, (x, y), (w, wh));
+        s.text(x + 30, y + 6, title, 1, pal().ink);
+        return;
+    }
     let (cx, cy) = close_dot(w);
     s.rect(x + cx - 6, y + cy - 6, 13, 13, pal().page);
     s.frame(x + cx - 6, y + cy - 6, 13, 13, pal().line);
@@ -1386,7 +1575,72 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
-    s.text(x + 10, y + 6, title, 1, pal().ink);
+    s.text(x + 10, y + 6, title, 1, pal().title_ink);
+}
+
+/// Grey Office's raised 3D edge (step 145): white on the top and left,
+/// grey on the bottom and right, two pixels, as NT 4.0's windows.
+fn bevel(s: &Screen, (x, y): (i32, i32), (w, h): (i32, i32)) {
+    if !pal().bevel {
+        return;
+    }
+    s.rect(x, y, w, 1, 0xFFFFFF);
+    s.rect(x, y, 1, h, 0xFFFFFF);
+    s.rect(x + 1, y + 1, w - 2, 1, 0xDFDFDF);
+    s.rect(x + 1, y + 1, 1, h - 2, 0xDFDFDF);
+    s.rect(x, y + h - 1, w, 1, 0x404040);
+    s.rect(x + w - 1, y, 1, h, 0x404040);
+    s.rect(x + 1, y + h - 2, w - 2, 1, 0x808080);
+    s.rect(x + w - 2, y + 1, 1, h - 2, 0x808080);
+}
+
+/// The window gadgets drawn QL-style in the ICE looks (step 149, Q5):
+/// square, flat, in the paper and border colours. **Move** (four arrows)
+/// at the left of the strip, where dragging the title moves the window;
+/// at the right **Esc** (a cross on a solid square: close), **Sleep** (zZ:
+/// to the Bar, Neo's iconify) and the screen box; **Resize** is the corner
+/// mark at the bottom right, where the corner is dragged. The same places
+/// and clicks as in every look, only drawn the QL way.
+/// Inspired by: the Move, Resize, Sleep and Esc items of the QJump Pointer
+/// Environment (Sinclair QL, 1986).
+fn ql_gadgets(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    let (ink, paper, border) = (pal().ink, pal().page, pal().line);
+    // Move: a cross of four arrows.
+    let (gx, gy) = (x + 14, y + 14);
+    s.rect(gx - 6, gy - 6, 13, 13, paper);
+    s.frame(gx - 6, gy - 6, 13, 13, ink);
+    s.rect(gx - 4, gy, 9, 1, ink);
+    s.rect(gx, gy - 4, 1, 9, ink);
+    for (dx, dy) in [(-3, 0), (3, 0), (0, -3), (0, 3)] {
+        // A small head at each end, across the arrow.
+        if dx != 0 {
+            s.rect(gx + dx, gy - 1, 1, 3, ink);
+        } else {
+            s.rect(gx - 1, gy + dy, 3, 1, ink);
+        }
+    }
+    // Esc: a paper cross on a solid border-coloured square.
+    let (cx, cy) = close_dot(w);
+    s.rect(x + cx - 6, y + cy - 6, 13, 13, border);
+    s.frame(x + cx - 6, y + cy - 6, 13, 13, ink);
+    s.line(x + cx - 3, y + cy - 3, x + cx + 3, y + cy + 3, 2, paper);
+    s.line(x + cx - 3, y + cy + 3, x + cx + 3, y + cy - 3, 2, paper);
+    // Sleep: a small z and a bigger Z.
+    let (mx, my) = (x + min_dot(w).0, y + min_dot(w).1);
+    s.rect(mx - 6, my - 6, 13, 13, paper);
+    s.frame(mx - 6, my - 6, 13, 13, ink);
+    s.rect(mx - 4, my - 1, 4, 1, ink);
+    s.line(mx - 1, my - 1, mx - 4, my + 2, 1, ink);
+    s.rect(mx - 4, my + 2, 4, 1, ink);
+    s.rect(mx, my - 4, 5, 1, ink);
+    s.line(mx + 4, my - 4, mx, my + 4, 1, ink);
+    s.rect(mx, my + 4, 5, 1, ink);
+    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
+    // Resize: the corner mark, three steps.
+    let (rx, ry) = (x + w - 4 - pal().border, y + wh - 4 - pal().border);
+    for k in 0..3 {
+        s.line(rx - 4 - 3 * k, ry, rx, ry - 4 - 3 * k, 1, border);
+    }
 }
 
 /// The screen box (step 128), left of the minimize box: a square with a
@@ -1419,7 +1673,9 @@ static HELP_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBoo
 static ABOUT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// The Help page (the owner's report, 30.11.2026: "make it useful"): a
 /// click on a line runs its command in Neo DOS, in front.
-const HELP_CMDS: [(&str, &str); 7] = [
+/// The first line starts the first-steps tour (step 142) on the desk.
+const HELP_CMDS: [(&str, &str); 8] = [
+    ("TOUR     Prvi koraci · First steps", "tour"),
     ("VER ALL  Verzije · Versions", "ver all"),
     ("MEM      Memorija · Memory", "mem"),
     ("AVAIL    Slobodno · Free space", "avail"),
@@ -1428,13 +1684,176 @@ const HELP_CMDS: [(&str, &str); 7] = [
     ("BOOTLOG  Dnevnik · Boot log", "bootlog"),
     ("HELP     Sve komande · All commands", "help"),
 ];
-const HELP_ROW: i32 = 22;
+const HELP_ROW: i32 = 20;
 fn help_top(y: i32) -> i32 {
     y + 44
 }
 
+/// The first-steps tour (step 142, the first slice of step 366): the
+/// Welcome window shows page 1 to `TOUR_PAGES` of it, 0 when it is not on.
+/// Neo DOS starts it at the first start (no `tour` setting in ENVARC:);
+/// Help › the first line, the Neo menu's First steps and `TOUR` bring it
+/// back. Inspired by: the Guided Tour disks (Macintosh, 1984) and
+/// AmigaGuide (Amiga, 1992).
+static TOUR_PAGE: AtomicU64 = AtomicU64::new(0);
+const TOUR_PAGES: u64 = 5;
+/// Each page: its title, four Serbian lines, four English lines.
+type TourPage = ((&'static str, &'static str), [&'static str; 4], [&'static str; 4]);
+const TOUR: [TourPage; TOUR_PAGES as usize] = [
+    (
+        ("Radni sto", "The desk"),
+        [
+            "Prozor pomeraš za naslovnu traku, a veličinu",
+            "mu menjaš za ivicu ili donji desni ugao.",
+            "Dupli klik na naslov ga raširi i vrati.",
+            "Traka dole: dugme Neo, prozori, izgled, jezik.",
+        ],
+        [
+            "Drag a window by its title bar; its edge or",
+            "lower right corner changes its size.",
+            "Double click the title: full size and back.",
+            "The Bar below: Neo, the windows, look, layout.",
+        ],
+    ),
+    (
+        ("Neo meni", "The Neo menu"),
+        [
+            "Dugme Neo dole levo otvara meni: Neo DOS,",
+            "O sistemu, Pomoć, Izgled, Ponovo pokreni",
+            "i Laku noć. Restart i tasterima:",
+            "Shift+Alt+Alt (kao Amiga) ili Ctrl+Alt+Del.",
+        ],
+        [
+            "The Neo button, bottom left, opens the menu:",
+            "Neo DOS, About, Help, Look, Restart and",
+            "Shut down. Restart by keys too:",
+            "Shift+Alt+Alt (the Amiga way) or Ctrl+Alt+Del.",
+        ],
+    ),
+    (
+        ("Neo DOS", "Neo DOS"),
+        [
+            "Neo DOS je komandna linija, kao na Amigi.",
+            "HELP daje komande, VER verziju, MEM memoriju.",
+            "Pogrešna reč? Neo DOS pita: Did you mean.",
+            "Strelice gore i dole vraćaju stare redove.",
+        ],
+        [
+            "Neo DOS is the command line, as on the Amiga.",
+            "HELP lists the commands, VER the version.",
+            "A typo? Neo DOS asks: Did you mean.",
+            "Up and Down bring back earlier lines.",
+        ],
+    ),
+    (
+        ("Izgled", "Looks"),
+        [
+            "Šest izgleda: Neo Srebro, ICE, ICE 8, Roots,",
+            "Siva kancelarija i Čisto sivo. Dugme sa tri",
+            "boje na Traci, Win+L ili Neo meni > Izgled.",
+            "SETENV SAVE look ice ga pamti.",
+        ],
+        [
+            "Six looks: Neo Silver, ICE, ICE 8, Roots,",
+            "Grey Office and Clear Grey. The three-colour",
+            "button on the Bar, Win+L or Neo menu > Look.",
+            "SETENV SAVE look ice keeps it.",
+        ],
+    ),
+    (
+        ("Dijana i pomoć", "Dijana and Help"),
+        [
+            "Dijana daje savet kad nešto zapne.",
+            "Pomoć je u Neo meniju. Ovaj obilazak je",
+            "tamo pod Prvi koraci, a u Neo DOS-u: TOUR.",
+            "Vodič je na USB-u: guide/index.html.",
+        ],
+        [
+            "Dijana gives a tip when something goes wrong.",
+            "Help is in the Neo menu. This tour is there",
+            "as First steps, and in Neo DOS: TOUR.",
+            "The guide is on the USB stick: guide/index.html.",
+        ],
+    ),
+];
+/// The tour's buttons, relative to the window's top left corner.
+#[derive(Clone, Copy, PartialEq)]
+enum TourButton {
+    ShowMe,
+    Skip,
+    Next,
+}
+fn tour_button_at(b: TourButton) -> Rect {
+    match b {
+        TourButton::ShowMe => (16, WIN_H - 72, 176, 26),
+        TourButton::Skip => (16, WIN_H - 42, 140, 26),
+        TourButton::Next => (WIN_W - 16 - 140, WIN_H - 42, 140, 26),
+    }
+}
+fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str, lit: bool) {
+    let (bx, by, bw, bh) = tour_button_at(b);
+    let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+    s.rect(x + bx, y + by, bw, bh, fill);
+    s.frame(x + bx, y + by, bw, bh, pal().line);
+    let after = s.text(x + bx + 8, y + by + 5, sr, 1, ink);
+    let after = s.text(after, y + by + 5, " · ", 1, ink);
+    s.text(after, y + by + 5, en, 1, ink);
+}
+/// Puts the tour's first page in the Welcome window, in front.
+fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
+    HELP_PAGE.store(false, Ordering::Relaxed);
+    ABOUT_PAGE.store(false, Ordering::Relaxed);
+    TOUR_PAGE.store(1, Ordering::Relaxed);
+    dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
+    dog.wake();
+    desk.welcome()
+}
+/// Ends the tour (Skip, Done, or Show me on the last page, which leaves
+/// the Help page open) and has Neo DOS keep it in ENVARC:, so it does not
+/// come at the next start: `TOUR DONE` is typed on a fresh line (Ctrl+X
+/// first clears what may be half typed).
+fn end_tour(help: bool) {
+    TOUR_PAGE.store(0, Ordering::Relaxed);
+    HELP_PAGE.store(help, Ordering::Relaxed);
+    ABOUT_PAGE.store(false, Ordering::Relaxed);
+    for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
+    }
+}
+/// The tour's page `page` (1 to `TOUR_PAGES`) in the Welcome window.
+fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
+    let ((sr, en), lines_sr, lines_en) = TOUR[(page - 1) as usize];
+    frame(s, (x, y), (WIN_W, WIN_H), "Prvi koraci · First steps");
+    s.rect(x + 8, y + 36, WIN_W - 16, WIN_H - 44, pal().page);
+    // Five dots right of the page's name: the page now is lit.
+    for k in 0..TOUR_PAGES {
+        let c = if k + 1 == page { pal().accent } else { pal().line };
+        s.rect(x + WIN_W - 66 + 10 * k as i32, y + 47, 6, 6, c);
+    }
+    let after = s.text(x + 16, y + 42, sr, 1, pal().accent);
+    let after = s.text(after, y + 42, " · ", 1, pal().muted);
+    s.text(after, y + 42, en, 1, pal().accent);
+    for (k, line) in lines_sr.iter().enumerate() {
+        s.text(x + 16, y + 62 + 16 * k as i32, line, 1, pal().ink);
+    }
+    for (k, line) in lines_en.iter().enumerate() {
+        s.text(x + 16, y + 130 + 16 * k as i32, line, 1, pal().muted);
+    }
+    tour_button(s, (x, y), TourButton::ShowMe, "Pokaži mi", "Show me", false);
+    tour_button(s, (x, y), TourButton::Skip, "Preskoči", "Skip", false);
+    if page == TOUR_PAGES {
+        tour_button(s, (x, y), TourButton::Next, "Gotovo", "Done", true);
+    } else {
+        tour_button(s, (x, y), TourButton::Next, "Dalje", "Next", true);
+    }
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
+    let page = TOUR_PAGE.load(Ordering::Relaxed);
+    if (1..=TOUR_PAGES).contains(&page) {
+        return tour(s, (x, y), page);
+    }
     if ABOUT_PAGE.load(Ordering::Relaxed) {
         // About (the owner's report, 30.11.2026): the system, its build and
         // the kernel, as the kernel tells them (the same lines as VER).
@@ -1814,6 +2233,19 @@ impl Desk {
     /// Neo DOS's window (the terminal's), if it is on the desk.
     fn neodos(&self) -> Option<usize> {
         self.windows.iter().position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Neo DOS")))
+    }
+
+    /// The tour's button under the point, if the tour is in front there.
+    fn tour_button(&self, (px, py): (i32, i32)) -> Option<TourButton> {
+        if TOUR_PAGE.load(Ordering::Relaxed) == 0 {
+            return None;
+        }
+        let w = self.windows[self.hit((px, py))?].filter(|w| w.content.is_none())?;
+        let (x, y) = w.at;
+        [TourButton::ShowMe, TourButton::Skip, TourButton::Next].into_iter().find(|&b| {
+            let (bx, by, bw, bh) = tour_button_at(b);
+            (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
+        })
     }
 
     /// The Help page's line under the point, if the Help page is in front
@@ -2604,6 +3036,34 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     let clicked = buttons & !desk.buttons & 1 != 0;
+                    // The RESET question (step 149, Q12) takes the click
+                    // first while it is open; the RESET square opens it.
+                    if clicked && RESET_ASK.load(Ordering::Relaxed) {
+                        match reset_button(p) {
+                            Some(0) => {
+                                dog.say("Vidimo se odmah!", "See you in a moment!");
+                                add(union(dog_at(), bubble_at()));
+                                let _ = neo_rt::restart(FOCUS);
+                            }
+                            Some(1) => {
+                                let _ = neo_rt::shut_down(FOCUS);
+                            }
+                            _ => {}
+                        }
+                        RESET_ASK.store(false, Ordering::Relaxed);
+                        add(reset_ask_at());
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    if clicked && ice() && !MENU_OPEN.load(Ordering::Relaxed) {
+                        let (x, y, w, h) = reset_box_at();
+                        if (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1) {
+                            RESET_ASK.store(true, Ordering::Relaxed);
+                            add(reset_ask_at());
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
                     // The Neo menu takes the click first.
                     let open = MENU_OPEN.load(Ordering::Relaxed);
                     let on_button = {
@@ -2632,6 +3092,7 @@ fn neo_main() -> i64 {
                                     // The Welcome window comes back, in front.
                                     HELP_PAGE.store(false, Ordering::Relaxed);
                                     ABOUT_PAGE.store(true, Ordering::Relaxed);
+                                    TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
@@ -2644,12 +3105,20 @@ fn neo_main() -> i64 {
                                     // at every Help.
                                     HELP_PAGE.store(true, Ordering::Relaxed);
                                     ABOUT_PAGE.store(false, Ordering::Relaxed);
+                                    TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
                                     let n = HELP_SAID.fetch_add(1, Ordering::Relaxed) as usize % HELP_TIPS.len();
                                     dog.say(HELP_TIPS[n].0, HELP_TIPS[n].1);
                                     dog.wake();
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(TOUR_ITEM) => {
+                                    // The first-steps tour from its first page.
+                                    if let Some(r) = start_tour(&mut desk, &mut dog) {
+                                        add(r);
+                                    }
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(LOOK_ITEM) => {
@@ -2659,6 +3128,19 @@ fn neo_main() -> i64 {
                                         add(full_at());
                                     }
                                     say_look(&mut dog);
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(LOOK_START_ITEM) => {
+                                    // The look chooser (step 148) in Neo DOS, in front.
+                                    if let Some(i) = desk.neodos() {
+                                        if let Some(r) = desk.bring_back(i) {
+                                            add(r);
+                                        }
+                                    }
+                                    for b in b"lookmenu\r" {
+                                        let _ = neo_rt::type_to_console(FOCUS, *b);
+                                    }
+                                    dog.say("Izaberi izgled u Neo DOS-u.", "Pick a look in Neo DOS.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(BACKDROP_ITEM) => {
@@ -2708,6 +3190,70 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // A click on a button of the tour (step 142).
+                    if let Some(b) = desk.tour_button(p).filter(|_| clicked) {
+                        let page = TOUR_PAGE.load(Ordering::Relaxed);
+                        match b {
+                            TourButton::Next if page < TOUR_PAGES => {
+                                TOUR_PAGE.store(page + 1, Ordering::Relaxed);
+                                if let Some(r) = desk.welcome() {
+                                    add(r);
+                                }
+                            }
+                            TourButton::Next | TourButton::Skip => {
+                                end_tour(false);
+                                if let Some(r) = desk.welcome() {
+                                    add(r);
+                                }
+                                dog.say("Prvi koraci su u Neo meniju.", "First steps are in the Neo menu.");
+                                dog.wake();
+                            }
+                            TourButton::ShowMe => match page {
+                                1 => {
+                                    dog.say("Probaj: povuci ovaj prozor.", "Try it: drag this window.");
+                                    dog.wake();
+                                }
+                                2 => {
+                                    MENU_OPEN.store(true, Ordering::Relaxed);
+                                    add(union(menu_at(), neo_box_at()));
+                                    dog.say("Ovo je Neo meni.", "This is the Neo menu.");
+                                }
+                                3 => {
+                                    match desk.neodos() {
+                                        Some(i) => {
+                                            if let Some(r) = desk.bring_back(i) {
+                                                add(r);
+                                            }
+                                            for b in b"ver\r" {
+                                                let _ = neo_rt::type_to_console(FOCUS, *b);
+                                            }
+                                            dog.say("Neo DOS kuca VER za tebe.", "Neo DOS types VER for you.");
+                                        }
+                                        None => dog.say("Neo DOS je završio rad.", "Neo DOS has ended."),
+                                    }
+                                    dog.wake();
+                                }
+                                4 => {
+                                    if desk.set_look(next_look()) {
+                                        add(full_at());
+                                    }
+                                    say_look(&mut dog);
+                                }
+                                _ => {
+                                    // The last page: the Help page itself.
+                                    end_tour(true);
+                                    if let Some(r) = desk.welcome() {
+                                        add(r);
+                                    }
+                                    dog.say("Klik na red ga izvrši.", "Click a line to run it.");
+                                    dog.wake();
+                                }
+                            },
+                        }
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // A click on a line of the Help page runs it in Neo DOS.
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
@@ -2738,7 +3284,13 @@ fn neo_main() -> i64 {
                         say_look(&mut dog);
                         add(union(dog_at(), bubble_at()));
                     }
-                    if let Some(k) = help {
+                    if help == Some(0) {
+                        // TOUR: the first-steps tour, here on the desk.
+                        if let Some(r) = start_tour(&mut desk, &mut dog) {
+                            add(r);
+                        }
+                        add(union(dog_at(), bubble_at()));
+                    } else if let Some(k) = help {
                         if let Some(i) = desk.neodos() {
                             if let Some(r) = desk.bring_back(i) {
                                 add(r);
@@ -2784,6 +3336,13 @@ fn neo_main() -> i64 {
                     if let Some(r) = dog.pointer(p, clicked).filter(|_| closing.is_none()) {
                         add(r);
                     }
+                }
+                neo_rt::TOUR => {
+                    // Neo DOS starts the tour (the first start, or TOUR).
+                    if let Some(r) = start_tour(&mut desk, &mut dog) {
+                        add(r);
+                    }
+                    add(union(dog_at(), bubble_at()));
                 }
                 neo_rt::LOOK => {
                     // A new look (SETENV look ice): every window and tile

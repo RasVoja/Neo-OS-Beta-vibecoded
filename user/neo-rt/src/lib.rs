@@ -356,6 +356,14 @@ pub const HW_VERSION: u64 = 4;
 pub const HW_LAST_STOP: u64 = 5;
 /// The CPU profile: FPU/vector and MMU features and fallbacks (step 495).
 pub const HW_PROFILE: u64 = 6;
+/// The graphics card's memory as the PCI bus shows it, and the screen's
+/// share of it (step 442): `id=vvvv:dddd aperture=<bytes> screen=<bytes>
+/// mode=<w>x<h>`.
+pub const HW_VIDEO: u64 = 7;
+/// Sound (step 146): the HD Audio controller, its codecs and the way out.
+pub const HW_SOUND: u64 = 8;
+/// Sound (step 146): plays Neo's chime and says what happened.
+pub const HW_CHIME: u64 = 9;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -511,6 +519,23 @@ pub fn set_look(look: u64) {
     if let Ok(display) = find_port("display") {
         let _ = try_send(display, LOOK, look, 0);
         let _ = close(display);
+    }
+}
+
+/// The tag that starts the first-steps tour (step 142) on the desk: the
+/// Welcome window comes to the front with its first page.
+pub const TOUR: u64 = 14;
+
+/// Starts the first-steps tour on the desk, if the display service runs;
+/// never waits. Returns whether the desk got it.
+pub fn start_tour() -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, TOUR, 0, 0).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
     }
 }
 pub const TIP_UNKNOWN_COMMAND: u64 = 1;

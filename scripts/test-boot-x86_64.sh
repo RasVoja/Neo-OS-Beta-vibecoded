@@ -119,14 +119,14 @@ expect "Self-test: mouse and pointer ok (3 packets through IRQ 12, pointer at (4
 expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, resized and maximized, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
-expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click went on to Cyrillic, another switched back, 0 frames leaked)"
 expect "Self-test: screen grab (QOI) ok ([0-9]* bytes for 97x13, back the same: true; the [0-9]*x[0-9]* screen in [0-9]* KiB)"
 expect "Self-test: RAM: and RAD: in memory ok (wrote and read 11 bytes, a damaged file refused, room back; RAM: may grow to [0-9]* MiB, RAD: to [0-9]* MiB)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
 expect "Self-test: Calculator tile ok (7\*6= shows 42, C clears, 1/0= gave 1 tip, 0 frames leaked)"
 expect "Self-test: display service ok (800x600 drawn from user mode at 0x[0-9a-f]*, 8 of 8 pixels right, Dijana [0-9]* pixels and moving (1 tip after an error), clock redrawn [2-9][0-9]* times, 0 frames leaked)"
-expect "Self-test: keyboard service ok (28 keys typed .Hi 42.n.*z.n. through IRQ 1, driver ended with 10, 0 frames leaked)"
+expect "Self-test: keyboard service ok (34 keys typed .Hi 42.n.*z.*n. through IRQ 1, driver ended with 12, 0 frames leaked)"
 
 # The same self-test on a writable copy of the disk: files are written,
 # rewritten and deleted, and the host's tar still reads the image.
@@ -217,7 +217,7 @@ expect "^A stopped program gets the Grim Reaper box again."
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -229,8 +229,8 @@ expect "^Typed on PS/2!"
 # Alt+Shift switched to Serbian Latin: the keys right of L and P typed č, š, đ.
 expect "BOOT:> echo čšđ"
 expect "^čšđ"
-# The second Alt+Shift: back to US (Cyrillic is hidden for now).
-expect "^qwe;'"
+# The second Alt+Shift: Serbian Cyrillic (step 374); a third brings US back.
+expect "^љњечћ"
 # Arrows, Home, End and Delete on the PS/2 keyboard.
 expect "^Strelice na PS/2!"
 expect "^ACB"
@@ -372,6 +372,29 @@ expect "^DH0: is a 16 MiB memory disk"
 expect "(disk, read and write, [0-9]* KiB free)"
 expect "Wrote 2 bytes to dh0:x"
 [ "$(tr -d '\0' < "$rwdisk" | wc -c)" -eq 0 ] || fail "something was written to a disk that is not a Neo disk"
+# ENVARC: on RAD: and boot from RAD: (queue item 5, RAD.md): with DH0: in
+# memory, saved settings are kept in RAD: too and come back after a restart
+# Neo starts, the boot screen takes its look from them, and RAD:'s own
+# startup sequence runs.
+set +e
+(sleep 1; printf 'setenv save kraj dobar\rsetenv save look roots\rwrite rad:s/startup-sequence echo Zdravo sa RAD:\rrestart\r'
+    sleep 10; printf 'getenv kraj\rendcli\r') |
+    timeout 60 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio $exitdev \
+        -drive file="$rwdisk",format=raw,if=none,id=d0,readonly=on $diskdev \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+echo "--- boot: ENVARC: on RAD: over a restart (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "ENVARC: on RAD:: exit status $status, expected 33"
+expect "so ENVARC: is kept in RAD: too:"
+expect "^RAD: kept 3 files (29 bytes) for the restart."
+expect "^RAD: came back after the restart: 3 files, 29 bytes."
+expect "^Boot screen: Roots."
+expect "^ENVARC: 2 settings came back from RAD: (kept over the restart)"
+expect "^Running RAD:s/startup-sequence"
+expect "^Zdravo sa RAD:"
+expect "^dobar"
 # A blank NVMe disk (128 MiB of zeros, nothing of anyone's on it) is taken
 # for DH0: and written.
 truncate -s 128M "$rwdisk"
@@ -417,7 +440,7 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rbench\rprofile\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\ravail vram\ravail fun\rbench\rprofile\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
@@ -446,7 +469,15 @@ expect "^BOOT: read only."
 expect "^Memory: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
 # AVAIL BOOT: only that volume (one RAM line in the whole run, from AVAIL).
-[ "$(grep -c "^Memory available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
+# AVAIL and AVAIL FUN list RAM; AVAIL BOOT: and AVAIL VRAM do not.
+[ "$(grep -c "^Memory available:" "$log")" -eq 2 ] || fail "AVAIL BOOT: or AVAIL VRAM listed RAM too"
+# Step 442: AVAIL the Amiga way, VRAM (CHIP), RAM (FAST) and DISK; QEMU's
+# VGA shows 16 MiB on the PCI bus.
+expect "^Type    Available     In use    Maximum  (MiB)"
+expect "^VRAM  *[0-9]*  *[0-9]*  *16  CHIP: graphics card, [0-9]*x[0-9]* screen"
+expect "^RAM  *[0-9]*  *[0-9]*  *[0-9]*  FAST: system memory"
+expect "^DISK  *[0-9]*  *[0-9]*  *[0-9]*  DH0:"
+expect "^Plenty of CHIP and FAST left, the Guru stays asleep."
 # RAM: and RAD: in memory (docs/RAD.md, level 1).
 expect "^Wrote 6 bytes to ram:a.txt"
 expect "^Copied 6 bytes to rad:b.txt"
@@ -463,13 +494,17 @@ expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # The ICE Look (step 149): SETENV look ice draws the desk in the QL
 # colours while everything runs, UNSETENV look goes back to Neo Silver.
-input='setenv look ice\rsetenv look roots\ronelove\ririe\runsetenv look\rendcli\r'
+input='setenv look ice\rsetenv look ice8\rsetenv look roots\ronelove\ririe\rsetenv look office\rsetenv look mate\runsetenv look\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
 expect "Look: ICE Look"
+expect "Look: ICE 8"
 # Roots (step 382) and two of its eggs (step 385).
 expect "Look: Roots"
+# Step 145: Grey Office and Clear Grey, a small preview each.
+expect "Look: Grey Office"
+expect "Look: Clear Grey"
 expect "^One love. Neo is for everyone."
 expect "Irie! Everything is all right."
 expect "Look: Neo Silver"
@@ -543,6 +578,27 @@ expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
 expect "^terminal 0.5 (3.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
+# Step 148: the look chooser. LOOKMENU picks a look (2 = ICE Look) and
+# keeps it in ENVARC:look; A asks at every start. The next start asks
+# before anything else (3 = ICE 8); then both are taken away again.
+input='lookmenu\r2\rlooks\ra\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "LOOKMENU: exit status $status, expected 33"
+expect "^Look chooser (Izbor izgleda)"
+expect "^  3  ICE 8"
+expect "^Saved look=ice to ENVARC:"
+expect "^  2  ICE Look   <- now"
+expect "^Saved lookmenu=on to ENVARC:"
+input='3\runsetenv save lookmenu\runsetenv save look\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "look chooser at start: exit status $status, expected 33"
+expect "^Boot screen: ICE Look."
+expect "^Look for this start (Izbor izgleda)"
+expect "^Saved look=ice8 to ENVARC:"
+expect "lookmenu is gone from ENV: and ENVARC:"
+expect "look is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
 input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'
@@ -839,7 +895,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -198}$click{mouse_move -60 198}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -250}$click{mouse_move -60 250}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -849,6 +905,25 @@ expect "^Bye."
 expect "Neo DOS ended (code 0)"
 expect "Dijana gave 0 tips and said good night."
 grep -q "^Restarting." "$log" && fail "Shut down restarted the PC"
+# Step 142: the first start opens the first-steps tour in the Welcome
+# window; Next goes to page 2, Skip ends it and the desk types TOUR DONE,
+# which keeps it in ENVARC:; then TOUR AGAIN takes that back.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move 60 40}$click{mouse_move -290 0}$click{sleep 1}envarc\rtour again\rtour\rtour bad\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "tour: exit status $status, expected 33"
+expect "^First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it."
+expect "^Saved tour=done to ENVARC:"
+expect "^The tour will not open at the start. TOUR, Help or Neo menu > First steps show it."
+expect "^tour = done"
+expect "^tour is gone from ENV: and ENVARC:"
+expect "^The first-steps tour is on the desk."
+expect "^TOUR \[DONE|AGAIN\]"
 # Step 151: the look button on the Bar (left of US) switches to the next
 # look with one click; GRAB DH0 then shows the ICE Look's black desk.
 saved_disk="$diskfile"
@@ -895,13 +970,19 @@ assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
 rm -f "$lookdisk"
 # Steps 382 to 384: in the Roots look the Gramophone tile is on the desk
 # (palm-wood plinth at the top left) over the Roots backdrop (no Neo
-# Silver blue-grey at the top of the desk).
+# Silver blue-grey at the top of the desk). Step 143: the pointer is white
+# with a black edge in every look, also on the Roots sand.
 lookdisk=$(mktemp)
 cp "$disk" "$lookdisk"
 diskfile="$lookdisk"
 diskopt="cache=writethrough"
-input='setenv look roots\rwait 2\rgrab dh0\rendcli\r'
+extra="-monitor unix:$sock,server,nowait"
+input='setenv look roots\rwait 5\rgrab dh0\rendcli\r'
+python3 scripts/sendkeys.py "$sock" 3 "{mouse_move 1 1}" &
+keys=$!
 boot "neo.shell"
+wait $keys || true
+extra=""
 input=""
 diskfile="$saved_disk"
 diskopt="$saved_opt"
@@ -912,7 +993,7 @@ import sys
 d = sys.stdin.buffer.read()
 w = int.from_bytes(d[4:8], "big")
 px, idx, (r, g, b), at = [], [0] * 64, (0, 0, 0), 14
-while len(px) < w * 60:
+while len(px) < w * 310:
     op = d[at]; at += 1; run = 1
     if op == 0xFE:
         r, g, b = d[at:at + 3]; at += 3
@@ -930,7 +1011,9 @@ while len(px) < w * 60:
 assert px[40 * w + 18] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[40 * w + 18])
 r, g, b = px[2 * w + w // 2]
 assert not (b > r and b > 0x40), ("the desk is not the Roots backdrop", r, g, b)
-' || fail "the Roots look has no Gramophone or no Roots backdrop"
+assert px[301 * w + 401] == (0, 0, 0), ("the pointer has no black edge", px[301 * w + 401])
+assert px[305 * w + 402] == (255, 255, 255), ("the pointer is not white", px[305 * w + 402])
+' || fail "the Roots look has no Gramophone, no Roots backdrop or no white pointer"
 rm -f "$lookdisk"
 # RESTART typed in Neo DOS (the owner's report, 3.12.2026): as the Neo menu.
 input='restart\r'
@@ -939,6 +1022,38 @@ input=""
 [ "$status" -eq 0 ] || fail "RESTART: exit status $status, expected 0 (a reset)"
 expect "^Neo DOS ends; the PC starts again."
 expect "^Restarting."
+# Step 374: Cyrillic (and č) typed, written and shown as letters, not dots.
+input='echo Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш\rwrite ram:ћирилица.txt Ја волим Србију\rtype ram:ћирилица.txt\recho\rhead ram:ћирилица.txt\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Cyrillic: exit status $status, expected 33"
+expect "^Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш"
+expect "^Wrote 28 bytes to ram:ћирилица.txt"
+expect "^Ја волим СрбијуBOOT:> echo"
+[ "$(grep -c '^Ја волим Србију' "$log")" -ge 2 ] || fail "Cyrillic: HEAD did not show the line"
+# RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
+# Without -no-reboot QEMU starts again with its RAM as it was; the second
+# boot finds the files; one deleted (into RAD:'s Bin), the third boot finds
+# the file and the Bin.
+set +e
+(sleep 1; printf 'write ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rwrite ram:c.txt jos\rcopy ram:c.txt rad:dva.txt\rrestart\r'
+    sleep 9; printf 'dir rad:\rtype rad:b.txt\rtype rad:dva.txt\rdelete rad:dva.txt\rrestart\r'
+    sleep 9; printf 'dir rad:\rendcli\r') |
+    timeout 60 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio $exitdev \
+        -drive file="$disk",format=raw,if=none,id=d0,readonly=on $diskdev \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+echo "--- boot: RAD: over two restarts (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "RAD: level 3: exit status $status, expected 33"
+expect "^RAD: kept 2 files (9 bytes) for the restart."
+expect "^RAD: came back after the restart: 2 files, 9 bytes."
+expect "^zdravo"
+# DELETE puts the file in RAD:'s own Bin, which is kept too.
+expect "^  trash/dva.txt  *3 bytes"
+[ "$(grep -c '^RAD: kept 2 files (9 bytes) for the restart.' "$log")" -eq 2 ] || fail "RAD: level 3: not kept at both restarts"
+[ "$(grep -c '^RAD: came back' "$log")" -eq 2 ] || fail "RAD: level 3: the files did not come back twice"
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
 extra="-monitor unix:$sock,server,nowait"
@@ -948,6 +1063,19 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Restart: exit status $status, expected 0 (a reset)"
+expect "Neo DOS ended (code 0)"
+expect "^Restarting."
+# Step 149 (Q12): in the ICE Look the RESET square on the Bar (left of
+# Dijana) asks Restart, Shut down or Cancel; Restart restarts the PC.
+extra="-monitor unix:$sock,server,nowait"
+input='setenv look ice\r'
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 178 280}$click{mouse_move -280 -241}$click" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+input=""
+[ "$status" -eq 0 ] || fail "RESET: exit status $status, expected 0 (a reset)"
 expect "Neo DOS ended (code 0)"
 expect "^Restarting."
 # Ctrl+Amiga+Amiga: Ctrl with both Neo keys on a USB keyboard restarts at once.
@@ -977,6 +1105,37 @@ wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Shift+Alt+Alt (PS/2): exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
+
+# Step 146: sound. An HD Audio controller with QEMU's output codec; the
+# kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
+# plays the chime into a WAV file: A (440 Hz), then E (660 Hz).
+wav=$(mktemp --suffix=.wav)
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound\rsound test\rsound bad\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "SOUND: exit status $status, expected 33"
+expect "^Sound: HD Audio controller 8086:2668, codec 1af4:"
+expect "^Sound out: line out (pin 0x[0-9a-f]*) <- 0x[0-9a-f]* (converter), 48 kHz, 16 bits, stereo."
+expect "^Played Neo's chime: A, then E (0.6 s, 48 kHz)."
+expect "^SOUND \[TEST\]"
+python3 - "$wav" <<'PY' || fail "SOUND TEST did not play the chime"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(len(d) // 4)]
+loud = [i for i, x in enumerate(left) if abs(x) > 1000]
+assert loud, "silence"
+rate = w.getframerate()
+seg = left[loud[0]:loud[0] + rate // 10]
+f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
+assert 400 < f < 480, ("the first note is not A", f)
+assert 0.4 * rate < loud[-1] - loud[0] < 0.9 * rate, ("the chime is not 0.6 s", loud[-1] - loud[0])
+PY
+rm -f "$wav"
+grep -q "^Sound: no HD Audio controller." "$log" && fail "SOUND: the controller was not found"
+# The other boots have no sound card, and say so.
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

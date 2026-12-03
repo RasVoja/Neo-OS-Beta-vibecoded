@@ -2652,12 +2652,17 @@ The owner's order; no new features until these are done.
 | 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
 | 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | 382-384 **done**, 385 eggs done; 386 *Dub waves* and the sounds wait for audio |
-| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
-| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
-| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | queued |
+| 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
+| 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
+| 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | 374 **done** (3 December 2026); 372 and 373 queued |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
+| 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | queued |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
+| 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | queued, after the items above |
+| 11 | Menu bar at the top, Amiga and Mac style | 614 | queued, after 613 |
+| last | Animated backdrops for the looks (eye candy) | 612 | at the end of the roadmap, by the owner's rule |
 
 ## Fixes from the ICE Look test (3 December 2026)
 
@@ -2794,6 +2799,200 @@ were unknown commands.
   `grab::elapsed`, call 47 op 4), so a slow framebuffer shows.
 - Test: the TEMP: boot types `t:`, `assign`, `temphours`, `temphours 2`; a
   boot types `restart` and the PC resets.
+
+## Steps 148, 149 (rest) and 442: the look chooser, the QL gadgets and AVAIL the Amiga way (3 December 2026)
+
+The owner's order, item 4, coded as the next milestone (*"code until the next milestone"*, 3 December 2026), with step 442 from group 1.
+
+**Step 148, the look chooser.** Neo DOS `LOOKMENU` (also `LOOKS`, `IZGLED`) lists Neo Silver, ICE Look, ICE 8 and Roots; a number switches the desk at once and keeps the look in `ENVARC:look`, which the boot screen reads too. `A` asks at every start (`ENVARC:lookmenu on`), `N` never; Enter alone goes on. At start the chooser comes only when `lookmenu` is on, before the startup sequence, so a normal start does not wait (fully optional, as the roadmap says). The Neo menu has a new item *Look at start* (owner's rule: every new feature gets a menu item), which brings Neo DOS to the front and runs `LOOKMENU`. Since the looks now change on the fly (step 151), there is no need to restart. Inspired by: the session menu of Linux login screens (GDM, LightDM, 2000s), Early Startup Control (AmigaOS Kickstart 2.0, 1990).
+
+**Step 149, the rest of the early ICE Look.**
+- **ICE 8** (Q2): a fourth look with the Sinclair QL's MODE 8 colours: blue desk, cyan strips, magenta borders, yellow Bar, black ink on white paper. `SETENV look ice8` (also `ql8`, `mode8`), the chooser, Neo+L, the Bar's look button and the Neo menu (order: Neo Silver, ICE Look, ICE 8, Roots). The boot screen uses the ICE colours for it. Inspired by: Sinclair QL MODE 8 (1984).
+- **QL gadgets** (Q5): in both ICE looks the title strip carries flat square gadgets drawn the QL way: **Move** (four arrows, left; dragging the title moves), **Esc** (cross on a solid square), **Sleep** (zZ, to the Bar) and the screen box at the right, and a **Resize** corner mark at the bottom right. Same places and clicks as in every look. Inspired by: the QJump Pointer Environment's Move, Resize, Sleep and Esc (Sinclair QL, 1986).
+- **RESET** (Q12): in the ICE looks a small square in the strip colour sits on the Bar left of Dijana; a click opens a QL information window *RESET: Restart, Shut down, Cancel*. Ctrl+Neo+Neo stays as in every look. The optional *F1 Desk / F2 Neo DOS* start question is not done (off by default anyway). Inspired by: the reset button on the side of the Sinclair QL (1984).
+- Not done: the **Neo QL font** stays in step 267, with the stipples and sounds.
+
+**Step 442, `AVAIL` the Amiga way.** `AVAIL` now starts with one table: **VRAM** (the CHIP of today), **RAM** (the FAST) and **DISK** (`DH0:`), each with available, in use and maximum in MiB, then every volume as before. `AVAIL VRAM` (or `CHIP`, `FAST`, `DISK`) shows one row, `AVAIL FUN` adds a wink line (*Plenty of CHIP and FAST left, the Guru stays asleep.*). The kernel notes the first graphics card at boot (class 0x03) and its largest memory BAR, the part of the VRAM the processor can reach; kernel call 28 with `which = 7` (`HW_VIDEO`). Honest limit: on the Arc B580 without Resizable BAR this is 256 MiB, not the card's 12 GB; the whole card comes with its own driver (Neo RTG, steps 333 to 336). The screen in use is the boot loader's framebuffer. `MEM` keeps its GB and percent. Inspired by: AmigaDOS `AVAIL` (Commodore, 1985).
+
+- Tests (QEMU): `LOOKMENU` picks ICE Look and saves it, `A` turns the chooser on; the next boot shows the ICE boot screen, asks first and takes ICE 8; `SETENV look ice8`; a mouse click on RESET in the ICE Look, then Restart, restarts the PC; `AVAIL`, `AVAIL VRAM`, `AVAIL FUN` (QEMU's VGA shows 16 MiB). The Neo menu test clicks one row higher for About (the new item).
+- On the real PC: REAL-PC-TEST section 4o.
+- Next in the owner's order: item 5 (RAD: level 3), then Cyrillic 372-373 and *Ја волим Србију* 590-597.
+
+
+## Step 142: the first-steps tour (3 December 2026)
+
+The owner's list of 29 November 2026 asked for an interactive tutorial at the
+first start, from the Help menu too, through the desk, Neo DOS and the looks.
+This is the first slice of step 366.
+
+- At the first start (no `tour` setting in `ENVARC:`) Neo DOS asks the desk
+  for the tour: the Welcome window comes to the front with page 1 of 5 (the
+  desk, the Neo menu, Neo DOS, the looks, Dijana and Help), Serbian above,
+  English below, five dots for the page.
+- Each page has **Pokaži mi · Show me** (Dijana points at the window, the Neo
+  menu opens, Neo DOS types `VER`, the next look comes on, the Help page
+  opens), **Preskoči · Skip** and **Dalje · Next** (**Gotovo · Done** on the
+  last page). It never clicks for you.
+- Skip or Done has Neo DOS type `TOUR DONE` (on a fresh line): `tour=done` is
+  kept in `ENVARC:`, so the tour does not open at the next start. On a PC
+  where DH0: is in memory it comes again after a restart, as every setting.
+- Again any time: **Help** (first line, *TOUR Prvi koraci · First steps*),
+  **Neo menu › Prvi koraci · First steps** (a new menu item, the owner's rule
+  of 3 December 2026), and `TOUR` in Neo DOS; `TOUR AGAIN` brings it back at
+  the next start. Settings comes later (no Settings program yet).
+- Kernel: none. Display service: tag 14 `TOUR` (`neo_rt::start_tour`).
+- Inspired by: the Guided Tour disks (Macintosh, 1984), AmigaGuide (Amiga,
+  1992).
+- Test: a boot clicks Next and Skip with the mouse only; Neo DOS then says
+  `Saved tour=done to ENVARC:`, `ENVARC` lists it, `TOUR AGAIN` and `TOUR`
+  answer. The kernel's window test clicks About in the ten-item menu.
+- About 80 hours.
+
+## Step 143: the pointer, white with a black edge (3 December 2026)
+
+The first slice of steps 370 and 371 (pointer per look, sizes, editor).
+
+- The arrow and the size arrow are white with a black edge in every look.
+  Before, the inside took the look's page colour (the Roots look's sand), so
+  it looked different in each look; on the ICE Look's black desk the white
+  inside carries it, on white pages the black edge.
+- Inspired by: the Amiga Workbench pointer and its editor (Amiga, 1985).
+- Test: the Roots boot moves the mouse one pixel and `GRAB DH0`; the picture
+  has a black edge and a white inside where the pointer is.
+- Next for the pointer: 2x and 3x sizes for large screens and a pointer per
+  look (steps 370 and 371).
+- About 20 hours.
+
+## Step 145: Grey Office and Clear Grey, a small preview (3 December 2026)
+
+A slice of steps 316 and 319 (group 4), so the owner can see both looks on
+the Threadripper now; their demos and videos come at a milestone.
+
+- **Grey Office** (after Windows NT 4.0 and 2000, docs/THEMES.md N1 and N2):
+  a silver-grey face with raised two-pixel 3D edges, square corners, a navy
+  title bar with white words, the teal desk, navy selection. No gloss.
+- **Clear Grey** (after MATE and GNOME 2 with Clearlooks, E1): light grey
+  faces, a green-grey selection, a calm green desk.
+- They join the round of looks: Neo+L (Win+L), the look button on the Bar and
+  Neo menu › Look go Neo Silver › ICE › ICE 8 › Roots › Grey Office › Clear
+  Grey; the look chooser (`LOOKMENU`, step 148) offers them as 5 and 6. The
+  boot screen shows them in Neo Silver's colours for now.
+  `SETENV look office` (or `grey`, `nt`, `sivakancelarija`) and `SETENV look mate`
+  (or `clear`, `cistosivo`); `SETENV SAVE` keeps it. The tour's looks page
+  names all six.
+- The palette record gained the title bar's colour and words and a bevel
+  switch (the first pieces of the theme file of step 224); the other looks
+  draw as before.
+- Serbian angle: the Serbian names *Siva kancelarija* and *Čisto sivo* (as in
+  THEMES.sr.md); offices and schools in Serbia ran NT 4.0 and 2000 for years.
+- Pictures: [Grey Office](img/look-grey-office.png), [Clear Grey](img/look-clear-grey.png).
+- Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows 2000 (Microsoft,
+  2000), Clearlooks (GNOME 2.12, 2005), MATE Desktop (from 2011).
+- Not yet: the one-column menu with cascades (N4), access letters (N5), the
+  two panels and three menus (E2, E3), GTK and Qt themes (E4): steps 316
+  and 319.
+- Test: the look boot types `SETENV look office` and `SETENV look mate`.
+- About 60 hours.
+
+## Step 146: sound, the first slice (3 December 2026)
+
+The first slice of Sonic Weapon: an Intel High Definition Audio controller
+(PCI class 04/03), the sound of most PCs, the Threadripper's WRX80 board too.
+
+- Kernel `hda.rs` (x86_64): resets the controller, starts the command and
+  response rings (CORB and RIRB, polled), asks every codec for its audio
+  function group and widgets, and finds the way out by itself: an output pin
+  that is connected (line out first, then speaker, then headphones), and the
+  converter (DAC) behind it through mixers and selectors. It powers the path,
+  picks its connections, opens its amplifiers at 0 dB, turns the pin's output
+  and external amplifier (EAPD) on, and sets 48 kHz, 16 bits, stereo.
+- One output stream plays a one-second buffer through two buffer
+  descriptors and is stopped after the sound's time.
+- Boot log: `Sound: HD Audio controller 8086:2668, codec 1af4:0012.` and
+  `Sound out: line out (pin 0x3) <- 0x2 (converter), 48 kHz, 16 bits,
+  stereo.` (QEMU's numbers; a PC shows its own).
+- Neo DOS: `SOUND` (or `AUDIO`) shows the controller, the codecs and the way
+  out; `SOUND TEST` plays Neo's chime, A (440 Hz) then E (660 Hz), 0.3 s
+  each, a soft triangle wave that fades in and out. Hardware call kinds 8
+  (`HW_SOUND`) and 9 (`HW_CHIME`), console only.
+- ARM: no sound yet (the Raspberry Pi 5 has no HD Audio; it comes with the
+  ARM tester).
+- Not yet: interrupts, more streams at once, volume, recording, a sound
+  service in user mode, ALSA in the Linux box, PipeWire, the theme sounds
+  (steps 609 and 610 can start now), the Gramophone's sound, USB sound.
+- Inspired by: AHI (Amiga, 1996), ALSA (Linux, 1998), the Intel High
+  Definition Audio specification (2004).
+- Test: a boot with QEMU's `intel-hda` and `hda-output` writes the sound to a
+  WAV file; the test finds a tone of about 440 Hz lasting about 0.6 s.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p.
+- Hardware call kinds 8 and 9 (7 is `HW_VIDEO`, step 442).
+- About 200 hours.
+
+## RAD: level 3: RAD: survives a restart Neo starts itself (3 December 2026)
+
+Queue item 5 ([RAD.md](RAD.md), *Level 3 as built*).
+
+- Kernel `radkeep.rs` (x86_64): a window of up to 64 MiB at the same address
+  on every boot (top of the RAM below 1 GiB, minus 32 MiB for the boot
+  loader). At Neo's own restart (`arch::reset`, so the Neo menu, `RESTART`,
+  Ctrl+Alt+Del and Shift+Alt+Alt alike) the files of `RAD:` go there with
+  their names, times and CRC-32s, then a header (`NEORAD3`, version, files,
+  length, CRC-32), then `WBINVD`. Only the frames the files need are taken,
+  and only then; between restarts the window is free memory.
+- At boot, before the frame allocator hands out anything, a copy is set
+  aside (`FrameAllocator::claim`); once the page tables are up it goes back
+  into `RAD:` with each file's checksum checked, the mark is wiped and the
+  frames are given back (`release`).
+- The restart path never waits: `SpinLock::try_lock` (new) for `RAD:` and the
+  frame allocator; if busy, it says so and restarts anyway.
+- Log lines: `RAD: kept 2 files (9 bytes) for the restart.` and
+  `RAD: came back after the restart: 2 files, 9 bytes.`; honest lines for a
+  damaged copy, damaged files, a copy under the loader's data, files that did
+  not fit.
+- Test: a boot without `-no-reboot` writes two files to `RAD:`, restarts,
+  finds both, deletes one (it goes to RAD:'s own Bin), restarts again and finds the file and the Bin.
+- ENVARC: on RAD: (Neo DOS): when DH0: is in memory (no Neo disk, the ISO's
+  case), `SETENV SAVE` and `UNSETENV SAVE` also write and remove
+  `RAD:envarc/<name>`; at start they go back into `DH0:envarc/` before ENV:
+  is loaded, and the kernel's boot screen reads `envarc/look` from `RAD:`
+  when the disk has none. The owner's report of 30.11.2026 (GETENV after a
+  restart said "not set") is answered for restarts Neo starts.
+- Boot from RAD:: `RAD:s/startup-sequence` runs at start, after DH0:'s.
+- Tests: the same restart boot with a disk that is not a Neo disk (DH0: in
+  memory): a setting and the Roots look come back, the boot screen is Roots,
+  RAD:'s startup sequence runs.
+- Not yet: ARM (no restart there yet), Private files, booting a kernel image
+  from `RAD:`, a UEFI CI boot.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4q (does the WRX80 keep RAM on
+  a warm reset?).
+- Inspired by: RAD:, the recoverable RAM disk (Amiga, AmigaOS 1.3, 1988).
+- About 90 hours for level 3, 40 for ENVARC: on RAD: and boot from RAD:.
+
+## Step 374: Serbian Cyrillic on the keyboard, in the font and in Neo DOS (3 December 2026)
+
+Queue item 6, first part ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
+
+- The Serbian Cyrillic layout (љ њ е р т з у и о п ш ђ, а с д ф г х ј к л ч ћ
+  ж, ѕ џ ц в б н м) is no longer hidden: Alt+Shift goes US > SR > СР > US,
+  and a click on the Bar's box does the same (`CYRILLIC_SHOWN`,
+  `LAYOUTS_SHOWN = 3`).
+- Neo DOS showed every byte above 127 as a dot in `TYPE`, `HEAD`, `TAIL`
+  and `SORT`; it now shows UTF-8 letters as they are (Cyrillic and
+  č alike) and only control characters and broken bytes as dots. `TYPE`
+  reads a letter cut at the end of a block again with the next block.
+  `HEXDUMP` keeps its byte column.
+- Font check: the Neo bitmap font has all 30 Serbian Cyrillic letters (and
+  ѕ), upright; a screenshot of `Ја волим Србију` in the terminal looks right.
+  Italic Serbian forms (б, г, д, п, т) need the OFL font with `locl SRB`,
+  which comes with the theme kit (425-427) and *Ја волим Србију* (590-597).
+- Tests: the Bar self-test clicks through Cyrillic and back; a boot types
+  `ECHO Здраво, Србијо!`, writes `ram:ћирилица.txt` and reads it with `TYPE`
+  and `HEAD`.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4r.
+- Next: 372 (language next to the clock, Cyrillic as a choice at first
+  start), 373 (Neo DOS in two languages).
+- Inspired by: the Serbian Cyrillic layout (Windows, 1990s; Linux xkb rs).
+- About 50 hours.
 
 ## Fixes from the S-151b test (3 December 2026)
 

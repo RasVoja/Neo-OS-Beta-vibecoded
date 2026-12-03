@@ -45,6 +45,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         mapped >> 30,
         arch::paging::guard_page()
     );
+    // RAD: kept over the restart goes back now that the heap can grow.
+    if let Some(line) = crate::radkeep::restore() {
+        kprintln!("{}", line);
+    }
 
     // From here the log is also drawn on the screen (a black screen on a
     // real PC says nothing otherwise), under the boot screen's head in the
@@ -61,6 +65,8 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     for line in pci::known_platform() {
         kprintln!("{}", line);
     }
+    // The graphics card's memory for AVAIL (step 442), before the desk draws.
+    pci::note_video();
 
     match acpi::init(info.rsdp()) {
         Ok(a) => kprintln!(
@@ -79,6 +85,15 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     }
 
     init_disk();
+    // Sound (step 146): an HD Audio controller, its codecs and the way out.
+    match hda::init() {
+        Some(text) => {
+            for line in text.lines() {
+                kprintln!("{}", line);
+            }
+        }
+        None => kprintln!("Sound: no HD Audio controller."),
+    }
     let (look, serbian) = boot_style(info.cmdline(), Some(()));
     let now = clock::unix_seconds();
     let (line, hello) = (bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
@@ -237,6 +252,8 @@ fn init_frames(info: &pvh::BootInfo) {
         }
     }
     fa.reserve(at, at + bytes);
+    // RAD: kept over a restart (level 3): its frames before anything else.
+    let kept = crate::radkeep::at_boot(info, &mut fa);
     let free = fa.free_frames();
     let managed = fa.managed_bytes();
     drop(fa);
@@ -247,6 +264,9 @@ fn init_frames(info: &pvh::BootInfo) {
         free,
         managed / (1024 * 1024)
     );
+    if let Some(line) = kept {
+        kprintln!("{}", line);
+    }
 }
 
 /// Two free 4 KiB pages below 1 MiB for the other processors' start code:
@@ -271,8 +291,11 @@ fn boot_style(cmdline: &str, disk: Option<()>) -> (u8, bool) {
     let word = |key: &str| cmdline.split(' ').find_map(|w| w.strip_prefix(key));
     let saved = |name: &str| -> Option<alloc::string::String> {
         disk?;
-        virtio_blk::sectors()?;
-        let bytes = diskfs::read_file(name).ok()?;
+        // A Neo disk first; with DH0: in memory, ENVARC: kept in RAD: over
+        // the restart (RAD.md level 3).
+        let bytes = virtio_blk::sectors()
+            .and_then(|_| diskfs::read_file(name).ok())
+            .or_else(|| crate::memvol::read_file(crate::memvol::RAD, name).ok().map(|d| d.to_vec()))?;
         Some(alloc::string::String::from_utf8_lossy(&bytes).into_owned())
     };
     let look = match word("neo.look=") {
@@ -768,12 +791,13 @@ fn click_test() -> (bool, alloc::string::String) {
     // the Neo menu brings it back.
     ok &= mouse_to(90 + 444, 100 + 14, 1) && mouse_to(90 + 444, 100 + 14, 0);
     let hidden = wait_until(100, || px(500, 140) != 0xFFFFFF && px(81, bar_y) == 0xE4E8E5);
-    // The menu has eight items (26 pixels each, 8 of border) since the
-    // Backdrop and Gramophone items (steps 382 and 383); About is the
-    // second, 4 + 26 + 13 below its top.
+    // The menu has ten items (26 pixels each, 8 of border) since the
+    // Backdrop and Gramophone items (steps 382 and 383), Look at start
+    // (step 148) and First steps (step 142); About is the second, 4 + 26 +
+    // 13 below its top.
     ok &= mouse_to(30, bar_y, 1) && mouse_to(30, bar_y, 0);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 216 + 43, 1);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 216 + 43, 0);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 268 + 43, 1);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 268 + 43, 0);
     let again = hidden && wait_until(100, || px(500, 140) == 0xFFFFFF);
     ok &= again;
     display::stop(screen, false);
@@ -829,28 +853,30 @@ fn keyboard_test() -> (bool, alloc::string::String) {
 
     // Shift+H, I, space, 4, 2, Enter (scan code set 1; 0x80 = release).
     // Then Alt+Shift switches to Serbian Latin: the key right of L gives č
-    // (two bytes of UTF-8) and Y's place gives z. Alt+Shift switches back.
+    // (two bytes of UTF-8) and Y's place gives z. Alt+Shift again is
+    // Serbian Cyrillic (step 374): Q gives љ; a third brings US back.
     let codes = [
         0x2A, 0x23, 0xA3, 0xAA, 0x17, 0x97, 0x39, 0xB9, 0x05, 0x85, 0x03, 0x83, 0x1C, 0x9C, // Hi 42
-        0x38, 0x2A, 0xAA, 0xB8, 0x27, 0xA7, 0x15, 0x95, 0x38, 0x2A, 0xAA, 0xB8, 0x1C, 0x9C, // čz
+        0x38, 0x2A, 0xAA, 0xB8, 0x27, 0xA7, 0x15, 0x95, 0x38, 0x2A, 0xAA, 0xB8, 0x10, 0x90, // čzљ
+        0x38, 0x2A, 0xAA, 0xB8, 0x1C, 0x9C,
     ];
     let mut ok = codes.iter().all(|&c| inject_scancode(c));
     let mut got = [0u8; 16];
     let mut n = 0;
     for _ in 0..100 {
         n += input::take(&mut got[n..]);
-        if n >= 10 {
+        if n >= 12 {
             break;
         }
         sched::sleep(1);
     }
     let typed = &got[..n];
-    ok &= typed == "Hi 42\nčz\n".as_bytes();
+    ok &= typed == "Hi 42\nčzљ\n".as_bytes();
 
     // Unplug it: the driver's wait fails and it ends with its count.
     irq::revoke(1);
     let count = process::wait(id);
-    ok &= count == 10;
+    ok &= count == 12;
 
     ok &= wait_until(100, || sched::thread_count() == threads);
     let heap_frames = (mem::heap::stats().mapped - heap) as u64 / mem::PAGE_SIZE;

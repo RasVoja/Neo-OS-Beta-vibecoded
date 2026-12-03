@@ -120,9 +120,10 @@ const CYRILLIC: [(u16, char, char); 31] = [
     (50, 'м', 'М'),
 ];
 
-/// Serbian Cyrillic is hidden from Alt+Shift and the Bar until the OS
-/// supports Cyrillic fully (user's ask, 30.11.2026).
-pub const CYRILLIC_SHOWN: bool = false;
+/// Serbian Cyrillic is in the Alt+Shift round and on the Bar (step 374,
+/// 3.12.2026); it was hidden until the font, the terminal and Neo DOS
+/// handled it (user's ask, 30.11.2026).
+pub const CYRILLIC_SHOWN: bool = true;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum Layout {
@@ -303,8 +304,8 @@ impl Keys {
         }
     }
 
-    /// Alt+Shift goes US -> Serbian Latin -> US while Cyrillic is hidden
-    /// (CYRILLIC_SHOWN); the Cyrillic table stays for full support later.
+    /// Alt+Shift goes US -> Serbian Latin -> Serbian Cyrillic -> US
+    /// (CYRILLIC_SHOWN; without it Cyrillic is left out of the round).
     fn switch(&mut self) {
         self.layout = match self.layout {
             Layout::Us => Layout::SerbianLatin,

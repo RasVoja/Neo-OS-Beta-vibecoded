@@ -1,0 +1,586 @@
+//! Sound, the first slice (step 146): an Intel High Definition Audio
+//! controller (PCI class 04/03), the sound most PCs have, the Threadripper's
+//! WRX80 board too.
+//!
+//! Like the NVMe disk it is a bootstrap driver in the kernel, and it works
+//! in the simplest way: verbs go to the codecs through the command ring
+//! (CORB) and answers come back through the response ring (RIRB), both by
+//! polling; one output stream plays a buffer from memory in a loop and is
+//! stopped after the sound's time. It finds the way out in each codec by
+//! itself: an output pin (line out, speaker or headphones, in that order)
+//! and the converter (DAC) behind it, through mixers and selectors.
+//!
+//! Later (Sonic Weapon, docs/MUSIC.md): interrupts, many streams, the mixer
+//! in a user-mode service, ALSA in the Linux box, then PipeWire.
+//! Inspired by: AHI (Amiga, 1996), ALSA (Linux, 1998), the Intel HD Audio
+//! specification (2004).
+
+use crate::mem::{frame, PAGE_SIZE};
+use crate::pci;
+use crate::sync::SpinLock;
+use alloc::string::String;
+use core::fmt::Write;
+use core::ptr::{read_volatile, write_volatile};
+use core::sync::atomic::{fence, Ordering};
+
+// Controller registers (HD Audio specification 1.0a, section 3.3).
+const GCAP: usize = 0x00;
+const GCTL: usize = 0x08;
+const STATESTS: usize = 0x0E;
+const CORBLBASE: usize = 0x40;
+const CORBUBASE: usize = 0x44;
+const CORBWP: usize = 0x48;
+const CORBRP: usize = 0x4A;
+const CORBCTL: usize = 0x4C;
+const CORBSIZE: usize = 0x4E;
+const RIRBLBASE: usize = 0x50;
+const RIRBUBASE: usize = 0x54;
+const RIRBWP: usize = 0x58;
+const RINTCNT: usize = 0x5A;
+const RIRBCTL: usize = 0x5C;
+const RIRBSIZE: usize = 0x5E;
+/// The stream descriptors start here, input streams first.
+const SD_BASE: usize = 0x80;
+const SD_SIZE: usize = 0x20;
+// A stream descriptor's registers.
+const SD_CTL: usize = 0x00;
+const SD_STS: usize = 0x03;
+const SD_CBL: usize = 0x08;
+const SD_LVI: usize = 0x0C;
+const SD_FMT: usize = 0x12;
+const SD_BDPL: usize = 0x18;
+const SD_BDPU: usize = 0x1C;
+
+// Verbs (section 7.3).
+const GET_PARAMETER: u32 = 0xF00;
+const GET_CONNECTION_LIST: u32 = 0xF02;
+const SET_CONNECTION_SELECT: u32 = 0x701;
+const SET_POWER_STATE: u32 = 0x705;
+const SET_STREAM_CHANNEL: u32 = 0x706;
+const SET_PIN_CONTROL: u32 = 0x707;
+const SET_EAPD: u32 = 0x70C;
+const GET_CONFIG_DEFAULT: u32 = 0xF1C;
+/// The 4-bit verbs, with a 16-bit payload.
+const SET_FORMAT: u32 = 0x2;
+const SET_AMP: u32 = 0x3;
+// Parameters.
+const P_VENDOR: u32 = 0x00;
+const P_NODES: u32 = 0x04;
+const P_GROUP_TYPE: u32 = 0x05;
+const P_WIDGET_CAPS: u32 = 0x09;
+const P_PIN_CAPS: u32 = 0x0C;
+const P_CONNECTIONS: u32 = 0x0E;
+const P_OUT_AMP: u32 = 0x12;
+
+// Widget types (bits 20 to 23 of the widget capabilities).
+const W_OUTPUT: u32 = 0;
+const W_MIXER: u32 = 2;
+const W_SELECTOR: u32 = 3;
+const W_PIN: u32 = 4;
+
+/// 48 kHz, 16 bits, two channels: the stream format and converter format.
+const FORMAT_48K_16_STEREO: u16 = 0x0011;
+const RATE: usize = 48_000;
+/// The sound buffer: one second of 48 kHz stereo 16-bit (4 bytes a frame),
+/// in whole pages.
+const BUFFER_PAGES: usize = (RATE * 4).div_ceil(PAGE_SIZE as usize);
+/// The stream number the output stream and the converter share.
+const STREAM: u32 = 1;
+
+/// The way out found in one codec: the converter and the nodes from it to
+/// the pin, pin first.
+#[derive(Clone, Copy)]
+struct Path {
+    codec: u32,
+    nodes: [u8; 6],
+    /// Which connection each node takes to the next one (the pin's to the
+    /// node behind it, and so on).
+    select: [u8; 6],
+    len: usize,
+    /// The pin's kind: 0 line out, 1 speaker, 2 headphones.
+    kind: u32,
+}
+
+pub struct Hda {
+    regs: usize,
+    corb: u64,
+    rirb: u64,
+    corb_entries: usize,
+    rirb_entries: usize,
+    rirb_read: usize,
+    /// The first output stream descriptor.
+    out_sd: usize,
+    /// The buffer descriptor list and the sound buffer.
+    bdl: u64,
+    buffer: u64,
+    pci_id: u32,
+    codecs: [u32; 4],
+    codec_count: usize,
+    path: Option<Path>,
+}
+
+fn reg8(regs: usize, off: usize) -> u8 {
+    unsafe { read_volatile((regs + off) as *const u8) }
+}
+fn reg16(regs: usize, off: usize) -> u16 {
+    unsafe { read_volatile((regs + off) as *const u16) }
+}
+fn reg32(regs: usize, off: usize) -> u32 {
+    unsafe { read_volatile((regs + off) as *const u32) }
+}
+fn set8(regs: usize, off: usize, v: u8) {
+    unsafe { write_volatile((regs + off) as *mut u8, v) }
+}
+fn set16(regs: usize, off: usize, v: u16) {
+    unsafe { write_volatile((regs + off) as *mut u16, v) }
+}
+fn set32(regs: usize, off: usize, v: u32) {
+    unsafe { write_volatile((regs + off) as *mut u32, v) }
+}
+
+/// Waits until `done` holds, about `us` microseconds at most (counted in
+/// register reads, so it works before the timer runs).
+fn wait(us: u64, mut done: impl FnMut() -> bool) -> bool {
+    for _ in 0..us.max(1) {
+        if done() {
+            return true;
+        }
+        core::hint::spin_loop();
+    }
+    done()
+}
+
+fn zeroed_pages(n: usize) -> Result<u64, &'static str> {
+    let p = if n == 1 { frame::alloc() } else { frame::alloc_contiguous(n) }.ok_or("no memory for sound")?;
+    unsafe { (p as *mut u8).write_bytes(0, n * PAGE_SIZE as usize) };
+    Ok(p)
+}
+
+impl Hda {
+    fn init(f: pci::Function) -> Result<Hda, &'static str> {
+        // Memory and bus mastering, and the PCI Express "no snoop" off is
+        // the default; the controller's DMA sees the CPU's caches on PCs.
+        f.enable(0x6);
+        let bar = f.mem_bar(0).ok_or("no register block")?;
+        let regs = pci::map(bar)?;
+        // Out of reset and into it again, so every codec starts fresh.
+        set32(regs, GCTL, reg32(regs, GCTL) & !1);
+        if !wait(100_000, || reg32(regs, GCTL) & 1 == 0) {
+            return Err("the controller did not enter reset");
+        }
+        set32(regs, GCTL, reg32(regs, GCTL) | 1);
+        if !wait(100_000, || reg32(regs, GCTL) & 1 == 1) {
+            return Err("the controller did not leave reset");
+        }
+        // Codecs say they are there within 521 us after the reset.
+        wait(2_000, || false);
+        let present = reg16(regs, STATESTS) & 0x7FFF;
+        let gcap = reg16(regs, GCAP);
+        let inputs = (gcap >> 8 & 0xF) as usize;
+        let outputs = (gcap >> 12 & 0xF) as usize;
+        if outputs == 0 {
+            return Err("no output stream");
+        }
+        let mut hda = Hda {
+            regs,
+            corb: zeroed_pages(1)?,
+            rirb: zeroed_pages(1)?,
+            corb_entries: 0,
+            rirb_entries: 0,
+            rirb_read: 0,
+            out_sd: SD_BASE + inputs * SD_SIZE,
+            bdl: zeroed_pages(1)?,
+            buffer: zeroed_pages(BUFFER_PAGES)?,
+            pci_id: f.id,
+            codecs: [0; 4],
+            codec_count: 0,
+            path: None,
+        };
+        hda.start_rings()?;
+        for cad in 0..15u32 {
+            if present & (1 << cad) == 0 || hda.codec_count == hda.codecs.len() {
+                continue;
+            }
+            let Some(vendor) = hda.verb(cad, 0, GET_PARAMETER, P_VENDOR) else { continue };
+            hda.codecs[hda.codec_count] = vendor;
+            hda.codec_count += 1;
+            if let Some(p) = hda.find_path(cad) {
+                if hda.path.is_none_or(|q| p.kind < q.kind) {
+                    hda.path = Some(p);
+                }
+            }
+        }
+        if hda.codec_count == 0 {
+            return Err("no codec answered");
+        }
+        if let Some(p) = hda.path {
+            hda.open_path(p);
+        }
+        Ok(hda)
+    }
+
+    /// The command and response rings, 256 entries each where the
+    /// controller has them (otherwise 16 or 2).
+    fn start_rings(&mut self) -> Result<(), &'static str> {
+        let r = self.regs;
+        set8(r, CORBCTL, 0);
+        set8(r, RIRBCTL, 0);
+        wait(10_000, || reg8(r, CORBCTL) & 2 == 0 && reg8(r, RIRBCTL) & 2 == 0);
+        let pick = |caps: u8| -> (u8, usize) {
+            if caps & 0x40 != 0 {
+                (2, 256)
+            } else if caps & 0x20 != 0 {
+                (1, 16)
+            } else {
+                (0, 2)
+            }
+        };
+        let (corb_code, corb_n) = pick(reg8(r, CORBSIZE));
+        let (rirb_code, rirb_n) = pick(reg8(r, RIRBSIZE));
+        set8(r, CORBSIZE, reg8(r, CORBSIZE) & !3 | corb_code);
+        set8(r, RIRBSIZE, reg8(r, RIRBSIZE) & !3 | rirb_code);
+        self.corb_entries = corb_n;
+        self.rirb_entries = rirb_n;
+        set32(r, CORBLBASE, self.corb as u32);
+        set32(r, CORBUBASE, (self.corb >> 32) as u32);
+        set32(r, RIRBLBASE, self.rirb as u32);
+        set32(r, RIRBUBASE, (self.rirb >> 32) as u32);
+        // The read pointer is reset by setting bit 15 and clearing it.
+        set16(r, CORBRP, 1 << 15);
+        wait(10_000, || reg16(r, CORBRP) & 1 << 15 != 0);
+        set16(r, CORBRP, 0);
+        wait(10_000, || reg16(r, CORBRP) & 1 << 15 == 0);
+        set16(r, CORBWP, 0);
+        set16(r, RIRBWP, 1 << 15);
+        set16(r, RINTCNT, 0xFF);
+        self.rirb_read = 0;
+        set8(r, CORBCTL, 2);
+        set8(r, RIRBCTL, 2);
+        if !wait(10_000, || reg8(r, CORBCTL) & 2 != 0) {
+            return Err("the command ring did not start");
+        }
+        Ok(())
+    }
+
+    /// Sends one verb to node `nid` of codec `cad` and waits for its answer.
+    /// `verb` is a 12-bit verb with an 8-bit payload, or a 4-bit one with a
+    /// 16-bit payload.
+    fn verb(&mut self, cad: u32, nid: u32, verb: u32, payload: u32) -> Option<u32> {
+        let word = if verb <= 0xF {
+            cad << 28 | nid << 20 | verb << 16 | payload & 0xFFFF
+        } else {
+            cad << 28 | nid << 20 | verb << 8 | payload & 0xFF
+        };
+        let r = self.regs;
+        let wp = (reg16(r, CORBWP) as usize & 0xFF) + 1;
+        let wp = wp % self.corb_entries.max(1);
+        unsafe { write_volatile((self.corb as *mut u32).add(wp), word) };
+        fence(Ordering::SeqCst);
+        set16(r, CORBWP, wp as u16);
+        // The answer is in when the response ring's write pointer moves.
+        let want = (self.rirb_read + 1) % self.rirb_entries.max(1);
+        if !wait(200_000, || reg16(r, RIRBWP) as usize & 0xFF == want) {
+            return None;
+        }
+        self.rirb_read = want;
+        fence(Ordering::SeqCst);
+        // Each response is 8 bytes: the answer, then which codec sent it.
+        Some(unsafe { read_volatile((self.rirb as *const u32).add(2 * self.rirb_read)) })
+    }
+
+    fn param(&mut self, cad: u32, nid: u32, p: u32) -> u32 {
+        self.verb(cad, nid, GET_PARAMETER, p).unwrap_or(0)
+    }
+
+    /// The nodes that node `nid` takes its sound from, in order.
+    fn connections(&mut self, cad: u32, nid: u32, out: &mut [u8; 16]) -> usize {
+        let len = self.param(cad, nid, P_CONNECTIONS);
+        let long = len & 0x80 != 0;
+        let n = (len & 0x7F) as usize;
+        let per = if long { 2 } else { 4 };
+        let mut got = 0;
+        let mut i = 0;
+        while i < n && got < out.len() {
+            let word = self.verb(cad, nid, GET_CONNECTION_LIST, i as u32).unwrap_or(0);
+            for k in 0..per {
+                if i + k >= n || got >= out.len() {
+                    break;
+                }
+                let e = if long { word >> (16 * k) & 0xFFFF } else { word >> (8 * k) & 0xFF };
+                // A range (bit 15 or 7) is rare on output paths: taken as one.
+                out[got] = (e & 0x7F) as u8;
+                got += 1;
+            }
+            i += per;
+        }
+        got
+    }
+
+    fn widget_type(&mut self, cad: u32, nid: u32) -> u32 {
+        self.param(cad, nid, P_WIDGET_CAPS) >> 20 & 0xF
+    }
+
+    /// Finds the best output pin of codec `cad` and the converter behind it.
+    fn find_path(&mut self, cad: u32) -> Option<Path> {
+        let nodes = self.param(cad, 0, P_NODES);
+        let (first, count) = (nodes >> 16 & 0xFF, nodes & 0xFF);
+        let mut best: Option<Path> = None;
+        for g in first..first + count {
+            if self.param(cad, g, P_GROUP_TYPE) & 0xFF != 1 {
+                continue; // not the audio function group
+            }
+            let _ = self.verb(cad, g, SET_POWER_STATE, 0);
+            let widgets = self.param(cad, g, P_NODES);
+            let (wfirst, wcount) = (widgets >> 16 & 0xFF, widgets & 0xFF);
+            for nid in wfirst..wfirst + wcount {
+                if self.widget_type(cad, nid) != W_PIN {
+                    continue;
+                }
+                if self.param(cad, nid, P_PIN_CAPS) & 0x10 == 0 {
+                    continue; // cannot send sound out
+                }
+                let config = self.verb(cad, nid, GET_CONFIG_DEFAULT, 0).unwrap_or(0);
+                let kind = config >> 20 & 0xF;
+                // Connectivity 1: nothing is connected to this pin.
+                if config >> 30 == 1 || kind > 2 {
+                    continue;
+                }
+                if best.is_some_and(|b| b.kind <= kind) {
+                    continue;
+                }
+                let mut path = Path { codec: cad, nodes: [0; 6], select: [0; 6], len: 1, kind };
+                path.nodes[0] = nid as u8;
+                if self.walk(&mut path) {
+                    best = Some(path);
+                }
+            }
+        }
+        best
+    }
+
+    /// Follows connections from the path's last node to a converter.
+    fn walk(&mut self, path: &mut Path) -> bool {
+        let last = path.nodes[path.len - 1] as u32;
+        if path.len > 1 && self.widget_type(path.codec, last) == W_OUTPUT {
+            return true;
+        }
+        if path.len == path.nodes.len() {
+            return false;
+        }
+        let mut list = [0u8; 16];
+        let n = self.connections(path.codec, last, &mut list);
+        for (k, &next) in list[..n].iter().enumerate() {
+            let t = self.widget_type(path.codec, next as u32);
+            if !matches!(t, W_OUTPUT | W_MIXER | W_SELECTOR) || path.nodes[..path.len].contains(&next) {
+                continue;
+            }
+            path.select[path.len - 1] = k as u8;
+            path.nodes[path.len] = next;
+            path.len += 1;
+            if self.walk(path) {
+                return true;
+            }
+            path.len -= 1;
+        }
+        false
+    }
+
+    /// Powers the path, picks its connections, opens its amplifiers at
+    /// their 0 dB step, turns the pin's output (and its external amplifier)
+    /// on, and sets the converter to the stream's format.
+    fn open_path(&mut self, p: Path) {
+        let cad = p.codec;
+        for i in 0..p.len {
+            let nid = p.nodes[i] as u32;
+            let _ = self.verb(cad, nid, SET_POWER_STATE, 0);
+            if i + 1 < p.len {
+                let _ = self.verb(cad, nid, SET_CONNECTION_SELECT, p.select[i] as u32);
+            }
+            // Output amplifier, both sides, at its 0 dB step, not muted.
+            let caps = self.param(cad, nid, P_OUT_AMP);
+            let gain = caps & 0x7F;
+            let _ = self.verb(cad, nid, SET_AMP, 0xB000 | gain);
+            // Input amplifier of the input the path takes (mixers, pins).
+            if i + 1 < p.len {
+                let _ = self.verb(cad, nid, SET_AMP, 0x7000 | (p.select[i] as u32) << 8 | gain);
+            }
+        }
+        let pin = p.nodes[0] as u32;
+        let headphones = if p.kind == 2 { 0x80 } else { 0 };
+        let _ = self.verb(cad, pin, SET_PIN_CONTROL, 0x40 | headphones);
+        if self.param(cad, pin, P_PIN_CAPS) & 1 << 16 != 0 {
+            let _ = self.verb(cad, pin, SET_EAPD, 0x02);
+        }
+        let dac = p.nodes[p.len - 1] as u32;
+        let _ = self.verb(cad, dac, SET_FORMAT, FORMAT_48K_16_STEREO as u32);
+        let _ = self.verb(cad, dac, SET_STREAM_CHANNEL, STREAM << 4);
+    }
+
+    /// Plays `ms` milliseconds of what is in the buffer (it loops), then
+    /// stops. Needs the timer (it sleeps), so only from a program's call.
+    fn play(&mut self, ms: u64) -> Result<(), &'static str> {
+        if self.path.is_none() {
+            return Err("no way out to a speaker");
+        }
+        let r = self.regs;
+        let sd = self.out_sd;
+        let bytes = (BUFFER_PAGES * PAGE_SIZE as usize) as u32;
+        // Stream reset, then out of it.
+        set8(r, sd + SD_CTL, 0);
+        wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
+        set8(r, sd + SD_CTL, 1);
+        wait(10_000, || reg8(r, sd + SD_CTL) & 1 == 1);
+        set8(r, sd + SD_CTL, 0);
+        wait(10_000, || reg8(r, sd + SD_CTL) & 1 == 0);
+        // Two buffer descriptors, each half of the buffer.
+        let half = bytes / 2;
+        unsafe {
+            let bdl = self.bdl as *mut u32;
+            for k in 0..2u32 {
+                let at = self.buffer + (k * half) as u64;
+                bdl.add(4 * k as usize).write_volatile(at as u32);
+                bdl.add(4 * k as usize + 1).write_volatile((at >> 32) as u32);
+                bdl.add(4 * k as usize + 2).write_volatile(half);
+                bdl.add(4 * k as usize + 3).write_volatile(0);
+            }
+        }
+        fence(Ordering::SeqCst);
+        set32(r, sd + SD_BDPL, self.bdl as u32);
+        set32(r, sd + SD_BDPU, (self.bdl >> 32) as u32);
+        set32(r, sd + SD_CBL, bytes);
+        set16(r, sd + SD_LVI, 1);
+        set16(r, sd + SD_FMT, FORMAT_48K_16_STEREO);
+        set8(r, sd + SD_STS, 0x1C);
+        // The stream number in bits 20 to 23 of the control register.
+        set8(r, sd + SD_CTL + 2, (STREAM << 4) as u8);
+        set8(r, sd + SD_CTL, 2);
+        crate::sched::sleep(ms.div_ceil(10));
+        set8(r, sd + SD_CTL, 0);
+        wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
+        Ok(())
+    }
+
+    /// Fills the buffer with Neo's chime: two soft notes, a fifth apart
+    /// (A 440 Hz, then E 660 Hz), a triangle wave that fades in and out so
+    /// it does not click; silence after.
+    fn chime(&mut self) {
+        let frames = BUFFER_PAGES * PAGE_SIZE as usize / 4;
+        let out = unsafe { core::slice::from_raw_parts_mut(self.buffer as *mut i16, frames * 2) };
+        let note = RATE * 3 / 10; // 0.3 s each
+        for (i, pair) in out.chunks_exact_mut(2).enumerate() {
+            let (freq, at) = if i < note {
+                (440, i)
+            } else if i < 2 * note {
+                (660, i - note)
+            } else {
+                (0, 0)
+            };
+            let v = if freq == 0 {
+                0
+            } else {
+                // Triangle: phase 0..RATE over one period.
+                let phase = (at * freq) % RATE;
+                let tri =
+                    if phase < RATE / 2 { phase as i64 * 4 - RATE as i64 } else { 3 * RATE as i64 - phase as i64 * 4 };
+                // Fade in and out over 20 ms.
+                let edge = RATE / 50;
+                let env = at.min(note - at).min(edge) as i64;
+                (tri * 8000 / RATE as i64) * env / edge as i64
+            };
+            pair[0] = v as i16;
+            pair[1] = v as i16;
+        }
+        fence(Ordering::SeqCst);
+    }
+
+    fn describe(&self, out: &mut String) {
+        let _ = write!(out, "Sound: HD Audio controller {:04x}:{:04x}", self.pci_id & 0xFFFF, self.pci_id >> 16);
+        for &v in &self.codecs[..self.codec_count] {
+            let _ = write!(out, ", codec {:04x}:{:04x}", v >> 16, v & 0xFFFF);
+        }
+        let _ = writeln!(out, ".");
+        match self.path {
+            Some(p) => {
+                let kind = ["line out", "speaker", "headphones"][p.kind as usize];
+                let _ = write!(out, "Sound out: {} (pin {:#x})", kind, p.nodes[0]);
+                for &n in &p.nodes[1..p.len] {
+                    let _ = write!(out, " <- {:#x}", n);
+                }
+                let _ = writeln!(out, " (converter), 48 kHz, 16 bits, stereo.");
+            }
+            None => {
+                let _ = writeln!(out, "Sound out: no output pin with a converter found.");
+            }
+        }
+    }
+}
+
+static SOUND: SpinLock<Option<Hda>> = SpinLock::new(None);
+/// Set while a sound plays: the controller is out of `SOUND` then, since
+/// playing sleeps and a spin lock must not be held across a sleep.
+static PLAYING: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// Why there is no sound, when a controller was found but did not work.
+static TROUBLE: SpinLock<Option<&'static str>> = SpinLock::new(None);
+
+/// Looks for an HD Audio controller and sets up the first one that
+/// answers. Returns None without one, otherwise the boot log's line.
+pub fn init() -> Option<String> {
+    let funcs = pci::find_all(|f| f.class >> 8 == 0x0403);
+    if funcs.is_empty() {
+        return None;
+    }
+    let mut error = "no usable HD Audio controller";
+    for f in funcs {
+        match Hda::init(f) {
+            Ok(h) => {
+                let mut text = String::new();
+                h.describe(&mut text);
+                *SOUND.lock() = Some(h);
+                return Some(text);
+            }
+            Err(e) => error = e,
+        }
+    }
+    *TROUBLE.lock() = Some(error);
+    Some(alloc::format!("Sound: HD Audio controller found but not usable: {}.\n", error))
+}
+
+/// What `SOUND` in Neo DOS shows.
+pub fn listing() -> String {
+    let mut text = String::new();
+    match SOUND.lock().as_ref() {
+        Some(h) => h.describe(&mut text),
+        None if PLAYING.load(Ordering::Relaxed) => {
+            let _ = writeln!(text, "Sound: playing just now.");
+        }
+        None => match *TROUBLE.lock() {
+            Some(e) => {
+                let _ = writeln!(text, "Sound: the HD Audio controller is not usable: {}.", e);
+            }
+            None => {
+                let _ = writeln!(text, "Sound: no HD Audio controller found (USB sound comes later).");
+            }
+        },
+    }
+    text
+}
+
+/// Plays Neo's chime (`SOUND TEST`); returns what happened, as text.
+pub fn chime() -> String {
+    if PLAYING.swap(true, Ordering::Acquire) {
+        return String::from("Sound: busy playing.\n");
+    }
+    let taken = SOUND.lock().take();
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    h.chime();
+    let said = match h.play(700) {
+        Ok(()) => String::from("Played Neo's chime: A, then E (0.6 s, 48 kHz).\n"),
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    PLAYING.store(false, Ordering::Release);
+    said
+}

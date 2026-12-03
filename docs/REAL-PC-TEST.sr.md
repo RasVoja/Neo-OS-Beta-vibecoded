@@ -287,6 +287,60 @@ Isto kao lista: 1) `SETENV look roots` pokazuje pozadinu Korenje i Gramofon; 2) 
 
 Isto kao lista: 1) u Roots izgledu na 1920 x 1080 Gramofon je ispod Kalkulatora; 2) ostaje u Neo Srebru i ICE; 3) Neo meni › Gramofon ga sklanja i vraća; 4) svaka pločica se pomera za naslov i ostaje na desktopu; 5) prozor preko pločice dobija klik.
 
+## 4o. Izbor izgleda, ICE 8, QL gedžeti, RESET i AVAIL (3. decembar 2026, koraci 148, 149 i 442)
+
+| # | Uradi | Očekuj |
+| --- | --- | --- |
+| 1 | Neo DOS: `LOOKMENU`, pa `3` i Enter | radna površina postaje ICE 8 (plava površina, cijan trake naslova, žuta Traka); `Saved look=ice8 to ENVARC:` |
+| 2 | Pogledaj traku naslova prozora u ICE 8 | četiri strelice levo, desno Esc sa krstićem na crvenom, zZ Sleep i dugme ekrana; oznaka ugla dole desno |
+| 3 | Klik na Sleep, pa na dugme prozora na Traci | prozor ode na Traku i vrati se |
+| 4 | Klik na mali RESET kvadrat na Traci (levo od Dijane), pa *Cancel* | QL prozor *RESET* sa Restart, Shut down, Cancel; Cancel ga zatvara |
+| 5 | `LOOKMENU`, `A` i Enter, pa Neo meni › Ponovo pokreni | ekran podizanja u ICE bojama; Neo DOS prvo pita *Look for this start*; `2` daje ICE Look |
+| 6 | `LOOKMENU`, `N`; Neo meni › *Izgled pri startu* | na sledećem startu nema pitanja; stavka menija otvara izbor u Neo DOS-u |
+| 7 | `AVAIL`, pa `AVAIL FUN` | tabela sa VRAM, RAM i DISK (MiB), pa volumeni; red sa šalom. Pošalji sliku: red VRAM pokazuje koliko Arc B580 otvara procesoru (256 MiB bez Resizable BAR, više sa njim) |
+
+Isto kao lista: 1) LOOKMENU 3 daje ICE 8 i čuva ga; 2) traka naslova ima QL gedžete; 3) Sleep šalje prozor na Traku; 4) RESET pita Restart, Shut down, Cancel; 5) sa A sledeći start prvo pita za izgled, na ICE ekranu podizanja; 6) N to gasi, a stavka Neo menija vraća izbor; 7) AVAIL pokazuje VRAM, RAM i DISK, AVAIL FUN šalu: pošalji sliku reda VRAM.
+## 4p. Prvi koraci, pokazivač, dva siva izgleda i zvuk (3. decembar 2026, koraci 142 do 146)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni ISO | prozor Dobrodošli pokazuje *Prvi koraci · First steps*, stranu 1 od 5 |
+| 2 | *Dalje · Next* na svakoj strani, *Pokaži mi · Show me* na stranama 2, 3 i 4 | otvara se Neo meni; Neo DOS kuca `VER`; dolazi sledeći izgled |
+| 3 | *Gotovo · Done* | Neo DOS pokazuje `TOUR DONE` i `Saved tour=done to ENVARC:` |
+| 4 | Neo meni › *Prvi koraci*, i Pomoć › prvi red | obilazak se vraća |
+| 5 | Pomeraj miš preko ICE desktopa, belih strana i Roots-a | pokazivač je svuda beo sa crnom ivicom |
+| 6 | Win+L šest puta | Neo Srebro, ICE, ICE 8, Roots, Siva kancelarija (teget naslovne trake, 3D ivice), Čisto sivo |
+| 7 | `SOUND` | HD Audio kontroler, kodek (Realtek na WRX80) i *Sound out: line out* ili drugi pin |
+| 8 | Zvučnici ili slušalice u zadnji zeleni priključak, pa `SOUND TEST` | dva meka tona; javi koji priključak svira, ili da nijedan |
+| 9 | `BOOTLOG sound` | ista dva reda Sound |
+
+Isto kao lista: 1) obilazak se otvara na startu; 2) Dalje i Pokaži mi rade; 3) Gotovo ga čuva u ENVARC:; 4) Neo meni i Pomoć ga vraćaju; 5) pokazivač je beo sa crnom ivicom; 6) Win+L ide kroz šest izgleda; 7) SOUND kaže karticu, kodek i pin; 8) SOUND TEST pušta dva tona, javi koji priključak; 9) BOOTLOG sound ima redove.
+
+## 4q. RAD: posle restarta (3. decembar 2026, RAD: nivo 3)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `WRITE ram:a.txt zdravo`, `COPY ram:a.txt rad:b.txt` | `Copied 6 bytes to rad:b.txt` |
+| 2 | `RESTART` (ili Neo meni › *Restartuj*) | na ekranu, tik pre restarta: `RAD: kept 1 file (6 bytes) for the restart.` |
+| 3 | Posle restarta, `DIR RAD:` i `TYPE rad:b.txt` | `b.txt` je tu i piše `zdravo` |
+| 4 | `BOOTLOG rad` | `RAD: came back after the restart: 1 file, 6 bytes.`, ili red koji kaže zašto ne (oštećeno, ispod podataka boot loadera) |
+| 5 | `SETENV SAVE look roots`, `RESTART` | boot ekran dolazi u Roots izgledu; Neo DOS kaže `ENVARC: 1 setting came back from RAD:` |
+| 6 | `WRITE rad:s/startup-sequence echo Zdravo`, `RESTART` | na startu `Running RAD:s/startup-sequence` i `Zdravo` |
+| 7 | Isključi PC iz struje, uključi ponovo, `DIR RAD:` | `RAD:` je prazan (gašenje ga ne čuva) |
+
+Isto kao lista: 1) kopiraj fajl u RAD:; 2) RESTART kaže da je sačuvao fajl; 3) posle restarta fajl je tu; 4) BOOTLOG rad ima red, ili kaže zašto ne; 5) sačuvan izgled se vraća posle RESTART; 6) startup sequence sa RAD: se pokreće; 7) posle gašenja RAD: je prazan. Tačka 3 je pitanje: da li firmver WRX80 čuva RAM pri toplom resetu. Fotografija `BOOTLOG rad` u svakom slučaju, molim.
+
+## 4r. Srpska ćirilica (3. decembar 2026, korak 374)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Levi Alt + Shift tri puta, gledaj polje na Traci | US, SR, СР, US |
+| 2 | Na СР otkucaj `ECHO ` (komandu na US) pa `Здраво` | slova se vide kako kucaš, i na ekranu i posle Enter |
+| 3 | `WRITE ram:a.txt Ја волим Србију`, pa `TYPE ram:a.txt` | ćirilični red, ne tačke |
+| 4 | Klikni polje na Traci tri puta | US, SR, СР, US |
+
+Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje ćirilice prikazuje slova; 3) TYPE prikazuje ćirilični tekst; 4) polje na Traci ide kroz sva tri.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

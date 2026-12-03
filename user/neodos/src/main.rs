@@ -98,6 +98,8 @@ const LINE_MAX: usize = 120;
 const VOLUMES: [(&str, Handle); 4] = [("BOOT", 0), ("DH0", 2), ("RAM", 3), ("RAD", 4)];
 /// DH0:'s place in VOLUMES (the Bin and ENVARC: live there).
 const DH0: usize = 1;
+/// RAD:'s place in VOLUMES (kept over a restart Neo starts, RAD.md level 3).
+const RAD: usize = 3;
 
 /// Typed bytes not used yet: one read can bring more than one line.
 struct Keyboard {
@@ -472,11 +474,14 @@ impl Shell {
         let mut buf = [0u8; 256];
         let mut offset = 0;
         while let Ok(n @ 1..) = neo_rt::read(f, &mut buf, offset) {
-            for &c in &buf[..n] {
-                let c = if c == b'\n' || (0x20..0x7F).contains(&c) { c } else { b'.' };
-                print!("{}", c as char);
+            // A letter cut at the end of the block is read again with the
+            // next one (Cyrillic and č take two bytes, step 374).
+            let cut = utf8_cut(&buf[..n]);
+            print_text(&buf[..n - cut], true);
+            offset += (n - cut).max(1) as u64;
+            if n - cut == 0 {
+                print!(".");
             }
-            offset += n as u64;
         }
         close_after(f, ());
     }
@@ -1034,10 +1039,7 @@ impl Shell {
             }
         }
         for &e in &index[..count] {
-            for &c in &line(e)[..line(e).len().min(200)] {
-                print!("{}", if (0x20..0x7F).contains(&c) { c as char } else { '.' });
-            }
-            println!("");
+            show_line(line(e));
         }
     }
 
@@ -1240,11 +1242,7 @@ impl Shell {
         let skip = if tail { total.saturating_sub(count) } else { 0 };
         let show = if tail { total - skip } else { count };
         for line in data.split(|&b| b == b'\n').skip(skip).take(show) {
-            let line = &line[..line.len().min(200)];
-            for &c in line {
-                print!("{}", if (0x20..0x7F).contains(&c) { c as char } else { '.' });
-            }
-            println!("");
+            show_line(line);
         }
     }
 
@@ -1645,7 +1643,9 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 98] = [
+const COMMANDS: [&str; 102] = [
+    "sound",
+    "tour",
     "grab",
     "record",
     "temp",
@@ -1744,6 +1744,8 @@ const COMMANDS: [&str; 98] = [
     "profile",
     "cpuid",
     "features",
+    "lookmenu",
+    "looks",
 ];
 
 /// How many letters must change to turn `a` into `b` (Levenshtein), up to 3.
@@ -1912,6 +1914,31 @@ fn bootlog(arg: &str) {
 }
 
 /// USB or PCI: the kernel's list of what is there right now.
+/// SOUND: the sound card (an HD Audio controller), its codecs and the way
+/// out the kernel found (step 146); SOUND TEST plays Neo's chime.
+/// Inspired by: AHI's prefs (Amiga, 1996), aplay -l (ALSA, Linux, 1998).
+fn sound(arg: &str) {
+    let arg = arg.trim();
+    let which = if ["test", "chime", "play", "beep"].iter().any(|w| arg.eq_ignore_ascii_case(w)) {
+        neo_rt::HW_CHIME
+    } else if arg.is_empty() {
+        neo_rt::HW_SOUND
+    } else {
+        println!("SOUND [TEST]  (the sound card; TEST plays Neo's chime)");
+        return;
+    };
+    let mut buf = [0u8; 1024];
+    match neo_rt::hardware(KEYBOARD, which, &mut buf) {
+        Ok(n) => {
+            let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?");
+            for l in text.lines() {
+                println!("{}", l);
+            }
+        }
+        Err(e) => println!("SOUND: cannot ask the kernel ({:?})", e),
+    }
+}
+
 fn hardware(which: u64, name: &str) {
     let mut buf = [0u8; 12288];
     match neo_rt::hardware(KEYBOARD, which, &mut buf) {
@@ -2156,17 +2183,19 @@ fn guru(shell: &mut Shell, arg: &str) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 17] = [
+    const PARTS: [&str; 19] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
+        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
-"Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+"First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
+        "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime), MEM the memory, BENCH memory speed (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2219,7 +2248,15 @@ fn avail(which: &str) {
         return;
     };
     let which = which.trim().trim_end_matches(':');
+    let fun = which.eq_ignore_ascii_case("fun");
+    let which = if fun { "" } else { which };
     let all = which.is_empty();
+    if all || ["vram", "chip", "fast", "disk"].iter().any(|w| which.eq_ignore_ascii_case(w)) {
+        avail_table(&st, which, fun);
+        if !all {
+            return;
+        }
+    }
     let is_ram = which.eq_ignore_ascii_case("ram");
     if !all
         && !is_ram
@@ -2273,6 +2310,106 @@ fn avail(which: &str) {
             let used = neo_rt::volume_used(h).unwrap_or(0);
             let role = if name == "RAM" { "your scratch disk" } else { "kept for the system and documents" };
             println!("      holds {} KiB now; {}.", used.div_ceil(1024), role);
+        }
+    }
+}
+
+/// A number of bytes as MiB, right-aligned in 10 places.
+struct Mib(u64);
+impl core::fmt::Display for Mib {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        let mut b = [0u8; 20];
+        let mut n = self.0 / (1024 * 1024);
+        let mut i = b.len();
+        loop {
+            i -= 1;
+            b[i] = b'0' + (n % 10) as u8;
+            n /= 10;
+            if n == 0 {
+                break;
+            }
+        }
+        f.pad(core::str::from_utf8(&b[i..]).unwrap_or("?"))
+    }
+}
+
+/// A word's number in the kernel's `key=value` line (HW_VIDEO).
+fn word_value(text: &str, key: &str) -> Option<u64> {
+    text.split_whitespace().find_map(|w| w.strip_prefix(key)?.strip_prefix('=')?.parse().ok())
+}
+
+/// AVAIL the Amiga way (step 442): one table with VRAM (the graphics
+/// card's memory, today's CHIP), RAM (system memory, the FAST) and DISK
+/// (DH0:), each available, in use and maximum, in MiB. `AVAIL VRAM` (or
+/// CHIP, FAST, DISK) shows one row; `AVAIL FUN` adds a wink line. VRAM is
+/// what the PCI bus shows of the card (its largest BAR): with no native
+/// driver yet (Neo RTG, steps 333 to 336) the whole card is not known,
+/// and the screen in use is the boot loader's framebuffer.
+/// Inspired by: AmigaDOS AVAIL with its CHIP and FAST columns (Commodore,
+/// 1985).
+fn avail_table(st: &neo_rt::Stats, which: &str, fun: bool) {
+    let mut buf = [0u8; 160];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_VIDEO, &mut buf).unwrap_or(0).min(buf.len());
+    let video = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let aperture = word_value(video, "aperture").unwrap_or(0);
+    let screen = word_value(video, "screen").unwrap_or(0);
+    let mode = video.split_whitespace().find_map(|w| w.strip_prefix("mode=")).unwrap_or("?");
+    let ram_total = st.ram_frames * 4096;
+    let ram_free = st.free_frames * 4096;
+    let disk = VOLUMES[DH0].1;
+    let (disk_free, disk_used) = match (present(disk), neo_rt::volume_status(disk)) {
+        (true, Ok((_, free))) => (free, neo_rt::volume_used(disk).unwrap_or(0)),
+        _ => (0, 0),
+    };
+    let row = |w: &str| which.is_empty() || which.eq_ignore_ascii_case(w);
+    println!("Type   {:>10} {:>10} {:>10}  (MiB)", "Available", "In use", "Maximum");
+    if row("vram") || row("chip") {
+        if aperture > 0 {
+            println!(
+                "VRAM   {:>10} {:>10} {:>10}  CHIP: graphics card, {} screen",
+                Mib(aperture.saturating_sub(screen)),
+                Mib(screen),
+                Mib(aperture),
+                mode
+            );
+        } else {
+            println!(
+                "VRAM   {:>10} {:>10} {:>10}  CHIP: no graphics card on the bus, {} screen",
+                "-",
+                Mib(screen),
+                "-",
+                mode
+            );
+        }
+    }
+    if row("fast") {
+        println!(
+            "RAM    {:>10} {:>10} {:>10}  FAST: system memory",
+            Mib(ram_free),
+            Mib(ram_total - ram_free),
+            Mib(ram_total)
+        );
+    }
+    if row("disk") {
+        if present(disk) {
+            println!("DISK   {:>10} {:>10} {:>10}  DH0:", Mib(disk_free), Mib(disk_used), Mib(disk_free + disk_used));
+        } else {
+            println!("DISK   {:>10} {:>10} {:>10}  no DH0: on this PC", "-", "-", "-");
+        }
+    }
+    if aperture > 0 && (row("vram") || row("chip")) {
+        println!("VRAM is what the PCI bus shows of the card; all of it comes with its own driver (Neo RTG).");
+    }
+    if fun {
+        // A wink, after the Guru (the owner's idea, 30.11.2026).
+        let low_ram = ram_free * 10 < ram_total;
+        let low_chip = aperture > 0 && (aperture - screen.min(aperture)) * 10 < aperture;
+        if low_ram {
+            println!("FAST is running short. The Guru is stirring: close something.");
+        } else if low_chip {
+            println!("CHIP is nearly full. Smaller screen, happier Guru.");
+        } else {
+            println!("Plenty of CHIP and FAST left, the Guru stays asleep.");
         }
     }
 }
@@ -2664,21 +2801,109 @@ fn set_var(arg: &str) {
     table[i].name_len = name.len() as u8;
     table[i].text[..text.len()].copy_from_slice(text.as_bytes());
     table[i].text_len = text.len() as u8;
-    // The look of the desk (step 149): SETENV look ice, or silver.
+    // The look of the desk (step 149): SETENV look ice, ice8, roots or silver.
     if name.eq_ignore_ascii_case("look") {
-        let ice = ["ice", "ql", "icelook"].iter().any(|w| text.eq_ignore_ascii_case(w));
-        let roots = ["roots", "rasta", "reggae"].iter().any(|w| text.eq_ignore_ascii_case(w));
-        let look = if ice {
-            1
-        } else if roots {
-            2
-        } else {
-            0
-        };
+        let look = look_number(text);
         neo_rt::set_look(look);
-        let name = ["Neo Silver", "ICE Look", "Roots"][look as usize];
-        println!("Look: {} (Neo+L switches it at once)", name);
+        println!("Look: {} (Neo+L switches it at once)", look_name(look));
     }
+}
+
+/// The looks the chooser offers, in its order (step 148): the number the
+/// desk knows each by, its name, and the word `SETENV look` takes.
+/// Grey Office and Clear Grey are step 145, a small preview each.
+const LOOK_CHOICES: [(u64, &str, &str); 6] = [
+    (0, "Neo Silver", "silver"),
+    (1, "ICE Look", "ice"),
+    (3, "ICE 8", "ice8"),
+    (2, "Roots", "roots"),
+    (4, "Grey Office", "office"),
+    (5, "Clear Grey", "mate"),
+];
+
+/// The desk's number for a look's word: 1 ICE Look (ICE 4), 3 ICE 8 (the
+/// QL's MODE 8 colours, step 149), 2 Roots, 4 Grey Office, 5 Clear Grey
+/// (step 145), otherwise 0 Neo Silver.
+fn look_number(text: &str) -> u64 {
+    let t = text.trim();
+    if ["ice8", "ql8", "mode8", "ice 8"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        3
+    } else if ["ice", "ql", "icelook", "ice4", "mode4"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        1
+    } else if ["roots", "rasta", "reggae"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        2
+    } else if ["office", "greyoffice", "grey", "nt", "sivakancelarija"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        // Step 145: Grey Office, after Windows NT 4.0 and 2000.
+        4
+    } else if ["mate", "cleargrey", "clear", "cistosivo"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        // Step 145: Clear Grey, after MATE.
+        5
+    } else {
+        0
+    }
+}
+
+fn look_name(look: u64) -> &'static str {
+    LOOK_CHOICES.iter().find(|c| c.0 == look).map_or("Neo Silver", |c| c.1)
+}
+
+/// The look chooser (step 148): LOOKMENU (also LOOKS, IZGLED) lists the
+/// looks; a number picks one, the desk shows it at once and ENVARC:look
+/// keeps it for the next start (the boot screen reads it too). A asks at
+/// every start (`ENVARC:lookmenu on`), N never again; Enter alone goes on.
+/// At start it comes only when `lookmenu` is on, before the startup
+/// sequence, so a normal start does not wait for it. Fully optional, as
+/// the owner asked.
+/// Inspired by: the session menu of Linux login screens (GDM, LightDM,
+/// 2000s) and Early Startup Control (AmigaOS Kickstart 2.0, 1990).
+fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
+    let now = var_value(b"look").and_then(|t| core::str::from_utf8(t).ok()).map_or(0, look_number);
+    let every = var_value(b"lookmenu").is_some_and(|t| t.eq_ignore_ascii_case(b"on"));
+    println!("{} (Izbor izgleda)", if at_start { "Look for this start" } else { "Look chooser" });
+    for (k, (n, name, _)) in LOOK_CHOICES.iter().enumerate() {
+        println!("  {}  {}{}", k + 1, name, if *n == now { "   <- now" } else { "" });
+    }
+    println!("Asked at every start: {}.", if every { "yes" } else { "no" });
+    println!(
+        "1-{} picks a look (kept in ENVARC:look), A ask at every start, N never ask; Enter goes on.",
+        LOOK_CHOICES.len()
+    );
+    print!("Look> ");
+    let mut line = [0u8; LINE_MAX];
+    let Some(text) = read_line(keys, &mut line, hist) else { return };
+    let text = text.trim();
+    let mut word = [0u8; 32];
+    let pick = match text.as_bytes() {
+        [] => {
+            println!("Look: {} stays.", look_name(now));
+            return;
+        }
+        [d @ b'1'..=b'6'] => LOOK_CHOICES[(d - b'1') as usize].2,
+        [b'a' | b'A'] => {
+            setenv("save lookmenu on");
+            println!("The chooser comes at every start now (N, or UNSETENV SAVE lookmenu, turns it off).");
+            return;
+        }
+        [b'n' | b'N'] => {
+            setenv("save lookmenu off");
+            println!("No chooser at start. LOOKMENU, or the Neo menu's Look at start, brings it back.");
+            return;
+        }
+        _ if look_number(text) != 0 || text.eq_ignore_ascii_case("silver") => {
+            LOOK_CHOICES.iter().find(|c| c.0 == look_number(text)).map_or("silver", |c| c.2)
+        }
+        _ => {
+            println!("LOOKMENU: 1 to 4, A, N or Enter. Look: {} stays.", look_name(now));
+            return;
+        }
+    };
+    let parts = [b"save look ".as_slice(), pick.as_bytes()];
+    let mut n = 0;
+    for p in parts {
+        word[n..n + p.len()].copy_from_slice(p);
+        n += p.len();
+    }
+    setenv(core::str::from_utf8(&word[..n]).unwrap_or("save look silver"));
 }
 
 /// Replaces each `$name` in `text` by its variable (nothing if unset) and
@@ -3022,12 +3247,67 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
     expand_and_run(shell, hist, text, depth)
 }
 
-/// Prints a line of a text file; unprintable bytes show as dots.
+/// Prints a line of a text file (its first 200 bytes); unprintable bytes
+/// show as dots, letters in UTF-8 (č, Cyrillic) as themselves.
 fn show_line(line: &[u8]) {
-    for &c in &line[..line.len().min(200)] {
-        print!("{}", if (0x20..0x7F).contains(&c) { c as char } else { '.' });
+    let mut end = line.len().min(200);
+    while end < line.len() && end > 0 && line[end] & 0xC0 == 0x80 {
+        end -= 1;
     }
+    print_text(&line[..end], false);
     println!("");
+}
+
+/// Prints text: UTF-8 letters as they are (Latin with č, Cyrillic: step
+/// 374), control characters and bytes that are not UTF-8 as dots; with
+/// `newlines`, a line feed starts a new line.
+fn print_text(mut bytes: &[u8], newlines: bool) {
+    let show = |text: &str| {
+        let mut run = 0;
+        for (i, c) in text.char_indices() {
+            if (c == '\n' && newlines) || (c >= ' ' && c != '\u{7f}' && !('\u{80}'..'\u{a0}').contains(&c)) {
+                continue;
+            }
+            print!("{}.", &text[run..i]);
+            run = i + c.len_utf8();
+        }
+        print!("{}", &text[run..]);
+    };
+    while !bytes.is_empty() {
+        match core::str::from_utf8(bytes) {
+            Ok(text) => {
+                show(text);
+                break;
+            }
+            Err(e) => {
+                let good = e.valid_up_to();
+                show(core::str::from_utf8(&bytes[..good]).unwrap_or(""));
+                print!(".");
+                bytes = &bytes[good + e.error_len().unwrap_or(bytes.len() - good).max(1)..];
+            }
+        }
+    }
+}
+
+/// How many bytes at the end of `bytes` start a UTF-8 letter that is not
+/// complete (0 to 3).
+fn utf8_cut(bytes: &[u8]) -> usize {
+    for back in 1..=3.min(bytes.len()) {
+        let b = bytes[bytes.len() - back];
+        if b & 0xC0 != 0x80 {
+            let need = if b >= 0xF0 {
+                4
+            } else if b >= 0xE0 {
+                3
+            } else if b >= 0xC0 {
+                2
+            } else {
+                1
+            };
+            return if need > back { back } else { 0 };
+        }
+    }
+    0
 }
 
 /// Runs one command line. Returns the exit code when the line ends Neo DOS.
@@ -3324,6 +3604,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         bench();
     } else if is("temp") {
         temp(arg);
+    } else if is("tour") {
+        tour(arg);
+    } else if is("sound") || is("audio") {
+        sound(arg);
     } else if is("grab") {
         grab(arg);
     } else if is("record") {
@@ -3381,9 +3665,21 @@ fn neo_main() -> i64 {
         println!("TEMP: {} old {} cleaned away", cleaned, plural(cleaned, "file", "files"));
     }
     if present(VOLUMES[1].1) {
+        let back = envarc_from_rad();
+        if back > 0 {
+            println!(
+                "ENVARC: {} {} came back from RAD: (kept over the restart)",
+                back,
+                plural(back, "setting", "settings")
+            );
+        }
         let n = load_envarc(true);
         if n > 0 {
             println!("ENV: has {} {} from ENVARC:", n, plural(n, "setting", "settings"));
+        }
+        // The look chooser at start (step 148), only when asked for.
+        if var_value(b"lookmenu").is_some_and(|t| t.eq_ignore_ascii_case(b"on")) {
+            look_menu(&mut keys, &mut hist, true);
         }
         if let Ok(f) = neo_rt::open(VOLUMES[1].1, STARTUP) {
             let _ = neo_rt::close(f);
@@ -3396,6 +3692,18 @@ fn neo_main() -> i64 {
             shell.execute("dh0:s/user-startup", &hist, 0);
         }
     }
+    // Boot from RAD: (queue item 5, RAD.md), as an Amiga booted from a
+    // recoverable RAD: after a reset: its own startup sequence runs last.
+    if let Ok(f) = neo_rt::open(VOLUMES[RAD].1, STARTUP) {
+        let _ = neo_rt::close(f);
+        println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
+        shell.execute("rad:s/startup-sequence", &hist, 0);
+    }
+    // The first start (step 142): no `tour` setting in ENVARC: yet, so
+    // Dijana's first-steps tour opens on the desk.
+    if var_value(b"tour").is_none() && neo_rt::start_tour() {
+        println!("First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it.");
+    }
     loop {
         show_prompt(&shell);
         let Some(text) = read_line(&mut keys, &mut line, &mut hist) else { return 1 };
@@ -3407,6 +3715,11 @@ fn neo_main() -> i64 {
             let n = text[4..].trim().len();
             name[..n].copy_from_slice(text[4..].trim().as_bytes());
             more(&shell, &mut keys, core::str::from_utf8(&name[..n]).unwrap_or(""));
+            continue;
+        }
+        // The look chooser reads a key of its own too (step 148).
+        if ["lookmenu", "looks", "izgled"].iter().any(|w| text.eq_ignore_ascii_case(w)) {
+            look_menu(&mut keys, &mut hist, false);
             continue;
         }
         if text.len() >= 4 && text[..4].eq_ignore_ascii_case("edit") && (text.len() == 4 || text.as_bytes()[4] == b' ')
@@ -3514,6 +3827,10 @@ fn setenv(arg: &str) {
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
             Ok(_) => {
                 println!("Saved {}={} to ENVARC:", name, text);
+                // DH0: in memory: a copy in RAD: lasts over a restart.
+                if envarc_on_rad() {
+                    let _ = neo_rt::put(VOLUMES[RAD].1, &all[..path.len() + text.len()], path.len());
+                }
                 in_memory_note();
             }
             Err(e) => Shell::say_write_error("ENVARC:", e),
@@ -3551,9 +3868,57 @@ fn save_all_env() {
 fn in_memory_note() {
     static SAID: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
     if neo_rt::volume_in_memory(2) && !SAID.swap(true, core::sync::atomic::Ordering::Relaxed) {
-        println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
-        println!("  Kept across restarts when RAD: or writing to the USB stick comes (roadmap).");
+        if envarc_on_rad() {
+            println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: is kept in RAD: too:");
+            println!("  it lasts over a restart Neo starts, not over switching off.");
+        } else {
+            println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
+        }
     }
+}
+
+/// ENVARC: on RAD: (queue item 5, RAD.md): when DH0: is in memory, each
+/// saved setting is kept in RAD:envarc/ too, as RAD: lasts over a restart
+/// Neo starts (level 3).
+fn envarc_on_rad() -> bool {
+    neo_rt::volume_in_memory(VOLUMES[DH0].1) && present(VOLUMES[DH0].1) && present(VOLUMES[RAD].1)
+}
+
+/// At start: the settings RAD: kept over the restart go back into
+/// DH0:envarc/, before ENVARC: is loaded into ENV:. Returns how many.
+fn envarc_from_rad() -> usize {
+    if !envarc_on_rad() {
+        return 0;
+    }
+    let (rad, disk) = (VOLUMES[RAD].1, VOLUMES[DH0].1);
+    let (mut name, mut index, mut count) = ([0u8; 100], 0, 0);
+    while let Ok(n) = neo_rt::list(rad, index, &mut name) {
+        index += 1;
+        let file = &name[..n.min(name.len())];
+        let Ok(path) = core::str::from_utf8(file) else { continue };
+        if !is_envarc(path) || !env_name_ok(&path[ENVARC.len()..]) {
+            continue;
+        }
+        let mut all = [0u8; 40 + VAR_TEXT];
+        if path.len() > 40 {
+            continue;
+        }
+        all[..path.len()].copy_from_slice(file);
+        let mut got = 0;
+        if let Ok(f) = neo_rt::open(rad, path) {
+            while path.len() + got < all.len() {
+                match neo_rt::read(f, &mut all[path.len() + got..], got as u64) {
+                    Ok(0) | Err(_) => break,
+                    Ok(k) => got += k,
+                }
+            }
+            let _ = neo_rt::close(f);
+        }
+        if got > 0 && neo_rt::put(disk, &all[..path.len() + got], path.len()).is_ok() {
+            count += 1;
+        }
+    }
+    count
 }
 
 /// GETENV <name>: the setting's text.
@@ -3576,11 +3941,37 @@ fn unsetenv(arg: &str) {
     set_var(name);
     if save {
         let mut b = [0u8; 40];
+        if envarc_on_rad() {
+            let _ = neo_rt::remove(VOLUMES[RAD].1, env_path(&mut b, name));
+        }
         match neo_rt::remove(VOLUMES[DH0].1, env_path(&mut b, name)) {
             Ok(()) => println!("{} is gone from ENV: and ENVARC:", name),
             Err(Error::NotFound) => println!("{} is gone from ENV: (it was not in ENVARC:)", name),
             Err(e) => Shell::say_write_error("ENVARC:", e),
         }
+    }
+}
+
+/// TOUR: the first-steps tour on the desk (step 142); TOUR DONE (or OFF)
+/// keeps it from coming at the start, TOUR AGAIN (or ON) brings it back
+/// at the next start. The desk types TOUR DONE when the tour ends.
+/// Inspired by: the Guided Tour disks (Macintosh, 1984).
+fn tour(arg: &str) {
+    let arg = arg.trim();
+    if arg.eq_ignore_ascii_case("done") || arg.eq_ignore_ascii_case("off") {
+        setenv("save tour done");
+        println!("The tour will not open at the start. TOUR, Help or Neo menu > First steps show it.");
+    } else if arg.eq_ignore_ascii_case("again") || arg.eq_ignore_ascii_case("on") {
+        unsetenv("save tour");
+        println!("The tour opens again at the next start.");
+    } else if arg.is_empty() {
+        if neo_rt::start_tour() {
+            println!("The first-steps tour is on the desk.");
+        } else {
+            println!("TOUR needs the desk, and the desk is not running.");
+        }
+    } else {
+        println!("TOUR [DONE|AGAIN]  (the first-steps tour on the desk)");
     }
 }
 

@@ -23,6 +23,8 @@ mod display;
 mod fbcon;
 mod grab;
 #[cfg(target_arch = "x86_64")]
+mod hda;
+#[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;
 mod memvol;
@@ -42,6 +44,8 @@ mod program_tests;
 mod programs;
 #[cfg(target_arch = "x86_64")]
 mod pvh;
+#[cfg(target_arch = "x86_64")]
+mod radkeep;
 #[cfg(target_arch = "x86_64")]
 mod reset;
 mod ring_tests;

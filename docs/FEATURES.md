@@ -36,7 +36,7 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 - Named message ports and capabilities; shared-memory rings for large messages.
 - Rust runtime (`neo-rt`), ELF loader, programs loaded from a disk image.
 - User-mode services: console, keyboard (PS/2, virtio-input), framebuffer display, virtio block device with a file system that can be written.
-- Keyboard layouts US and Serbian Latin (č, ć, ž, š, đ), switched with Alt+Shift.
+- Keyboard layouts US, Serbian Latin (č, ć, ž, š, đ) and Serbian Cyrillic (step 374), switched with Alt+Shift or a click on the Bar's US / SR / СР box.
 - Neo DOS 0.6 with BOOT: and DH0: volumes, line editing and history, BOOTLOG, USB and PCI; WRITE, COPY, RENAME and DELETE on a writable DH0:, ECHO > and >>, scripts (EXECUTE and `s/startup-sequence`), DATE and TIME, and small tools for text files: SEARCH, FIND, HEAD, TAIL, WC, SORT, UNIQ, TAC, NUMBER, CMP, HEXDUMP, plus CALC, REPEAT, WAIT, ALIAS, DU, NEWEST and CRC; wildcards in DIR, COPY and DELETE, TOUCH, REPLACE, variables (`SET`, `$name`), `IF`, `FOR`, and the line editor `EDIT`.
 - First window, dragged with the mouse, the Clock, Meter and Calculator tiles, drawn through a back buffer (no flicker); Dijana on the Bar, with tips after errors and a good night at shutdown; the Neo menu (About, Help, Restart, Shut down; Ctrl + both Neo keys restarts as on the Amiga); windows close with their close box, minimize to the Bar and are listed on it, change size by their edges and corner, and a double click on the title bar maximizes them.
 - Bootable hybrid ISO for BIOS and UEFI (GRUB, Multiboot2), tested in CI with SeaBIOS and OVMF.
@@ -75,7 +75,7 @@ Desk keys (steps 128 and 130), on every keyboard: they belong to the desk and ne
 | Neo + M | The screen to the front, or behind the desk | *Inspired by:* Amiga+M (Amiga, 1985) |
 | Neo + N | The desk to the front | *Inspired by:* Amiga+N (Amiga, 1985) |
 
-Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
+Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serbian Cyrillic).
 
 ## 2. Being built [next]
 
@@ -262,7 +262,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 
 **Sound and motion for every theme** (added 3 December 2026, the very end of the roadmap; details in [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md))
 - **Theme animations [lite]:** the pushed car, the workers' council vote and Galaksija palettes (Yugonostalgia), the piglet that turns golden on the spit and the Kolo (Cyrillic look), the Gramophone at 33 and 45 (Roots), cogs and steam (Brass Works), scanlines and zine pages (Retrofuture), the bouncing Platinum Ball (Neo Silver), QL palettes and the Microdrive (ICE Look), one set for every other theme. Calm by default, off with *Reduced motion*; Neo menu › Look › *Sound and motion*. Inspired by: Galaksija (1983), Boing Ball (Amiga, 1984), Sinclair QL (1984).
-- **Theme sounds [lite]:** one sound set per theme, our own recordings. Needs the audio driver (step 146), not planned for now. Steps 600 to 611, about 7.6 person-months.
+- **Theme sounds [lite]:** one sound set per theme, our own recordings. The audio driver's first slice is in (step 146, HD Audio, `SOUND TEST`); the sets themselves are not planned for now. Steps 600 to 611, about 7.6 person-months.
 
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
 - **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).

@@ -70,6 +70,8 @@ Vlasnikov cilj: pomoć i pretraga koje su **interaktivnije, privlačnije i intui
 - Kratke, interaktivne lekcije sa slikama pravog interfejsa: pomeri i zatvori prozor, Traka i Neo meni, nađi fajl, sačuvaj dokument, promeni jezik, napravi prvu Vremeplov kopiju ([BACKUP.sr.md](BACKUP.sr.md)), upoznaj Dijanu.
 - Posle prve lekcije postavi jedno pitanje, *Sa čega prelaziš?*, i doda odgovarajuću stranu odozdo u obilazak.
 
+**U ISO-u danas (korak 142, 3. decembar 2026):** prvi deo. Pri prvom paljenju prozor Dobrodošli pokazuje obilazak od pet strana (radni sto, Neo meni, Neo DOS, izgledi, Dijana i pomoć) sa *Pokaži mi*, *Preskoči* i *Dalje*; Preskoči ili Gotovo čuva `tour=done` u `ENVARC:`. Ponovo iz Pomoći (prvi red), Neo meni › Prvi koraci i `TOUR` u Neo DOS-u; `TOUR AGAIN` ga vraća pri sledećem paljenju. Folder za vežbu, lekcije sa fajlovima i pitanje *Sa čega prelaziš?* dolaze sa korakom 367.
+
 ## Ako prelazite sa…
 
 Strane koje olakšavaju prelaz: pokazuju **šta je isto, šta je drugačije i gde su stvari sada**, sa tabelom tastera i kratkim videom za svaku. Pisane su na srpskom i engleskom i deo su pomoći u sistemu, HTML vodiča i PDF-a.

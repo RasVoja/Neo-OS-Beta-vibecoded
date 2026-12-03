@@ -287,6 +287,60 @@ The same as a list: 1) `SETENV look roots` shows the Roots backdrop and the Gram
 
 The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calculator; 2) it stays in Neo Silver and ICE; 3) Neo menu › Gramofon hides and shows it; 4) every tile moves by its title strip and stays on the desk; 5) a window over a tile takes the click.
 
+## 4o. Look chooser, ICE 8, QL gadgets, RESET and AVAIL (3 December 2026, steps 148, 149 and 442)
+
+| # | Do | Expect |
+| --- | --- | --- |
+| 1 | Neo DOS: `LOOKMENU`, then `3` and Enter | the desk turns ICE 8 (blue desk, cyan title strips, yellow Bar); `Saved look=ice8 to ENVARC:` |
+| 2 | Look at a window's title strip in ICE 8 | four arrows at the left, at the right a red-cross Esc, a zZ Sleep and the screen box; a corner mark bottom right |
+| 3 | Click Sleep, then the window's button on the Bar | the window goes to the Bar and comes back |
+| 4 | Click the small RESET square on the Bar (left of Dijana), then *Cancel* | a QL window *RESET* with Restart, Shut down, Cancel; Cancel closes it |
+| 5 | `LOOKMENU`, `A` and Enter, then Neo menu › Restart | the boot screen is in ICE colours; Neo DOS asks *Look for this start* first; `2` gives the ICE Look |
+| 6 | `LOOKMENU`, `N`; Neo menu › *Look at start* | no question at the next start; the menu item opens the chooser in Neo DOS |
+| 7 | `AVAIL`, then `AVAIL FUN` | a table with VRAM, RAM and DISK (MiB), then the volumes; a wink line. Send a photo: the VRAM row shows what the Arc B580 opens to the processor (256 MiB without Resizable BAR, more with it) |
+
+The same as a list: 1) LOOKMENU 3 gives ICE 8 and saves it; 2) the title strip has the QL gadgets; 3) Sleep sends a window to the Bar; 4) RESET asks Restart, Shut down, Cancel; 5) with A the next start asks the look first, on an ICE boot screen; 6) N turns it off and the Neo menu item brings the chooser; 7) AVAIL shows VRAM, RAM and DISK, AVAIL FUN a wink: send the photo of the VRAM row.
+## 4p. First steps, the pointer, two grey looks and sound (3 December 2026, steps 142 to 146)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Boot the ISO | the Welcome window shows *Prvi koraci · First steps*, page 1 of 5 |
+| 2 | *Dalje · Next* on every page, *Pokaži mi · Show me* on pages 2, 3 and 4 | the Neo menu opens; Neo DOS types `VER`; the next look comes on |
+| 3 | *Gotovo · Done* | Neo DOS shows `TOUR DONE` and `Saved tour=done to ENVARC:` |
+| 4 | Neo menu › *Prvi koraci*, and Help › first line | the tour comes back |
+| 5 | Move the mouse over the ICE desk, white pages and Roots | the pointer is white with a black edge everywhere |
+| 6 | Win+L six times | Neo Silver, ICE, ICE 8, Roots, Grey Office (navy title bars, 3D edges), Clear Grey |
+| 7 | `SOUND` | the HD Audio controller, the codec (Realtek on the WRX80) and *Sound out: line out* or another pin |
+| 8 | Speakers or headphones in the back green jack, then `SOUND TEST` | two soft notes; tell us which jack plays, or if none |
+| 9 | `BOOTLOG sound` | the same two Sound lines |
+
+The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back; 5) the pointer is white with a black edge; 6) Win+L goes through six looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two notes, tell us which jack; 9) BOOTLOG sound has the lines.
+
+## 4q. RAD: over a restart (3 December 2026, RAD: level 3)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WRITE ram:a.txt zdravo`, `COPY ram:a.txt rad:b.txt` | `Copied 6 bytes to rad:b.txt` |
+| 2 | `RESTART` (or Neo menu › *Restart*) | on the screen, just before the PC restarts: `RAD: kept 1 file (6 bytes) for the restart.` |
+| 3 | After the restart, `DIR RAD:` and `TYPE rad:b.txt` | `b.txt` is there and says `zdravo` |
+| 4 | `BOOTLOG rad` | `RAD: came back after the restart: 1 file, 6 bytes.`, or a line saying why not (damaged, under the boot loader's data) |
+| 5 | `SETENV SAVE look roots`, `RESTART` | the boot screen comes in Roots; Neo DOS says `ENVARC: 1 setting came back from RAD:` |
+| 6 | `WRITE rad:s/startup-sequence echo Zdravo`, `RESTART` | at start `Running RAD:s/startup-sequence` and `Zdravo` |
+| 7 | Switch the PC off at the wall, on again, `DIR RAD:` | `RAD:` is empty (a power cycle does not keep it) |
+
+The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept the file; 3) after the restart the file is there; 4) BOOTLOG rad has the line, or says why not; 5) a saved look comes back after RESTART; 6) RAD:'s startup sequence runs; 7) after a power cycle RAD: is empty. Point 3 is the question: whether the WRX80 firmware keeps RAM on a warm reset. A photo of `BOOTLOG rad` either way, please.
+
+## 4r. Serbian Cyrillic (3 December 2026, step 374)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Left Alt + Shift three times, watching the Bar's box | US, SR, СР, US |
+| 2 | On СР type `ECHO ` (switch back to US for the command) and then `Здраво` | the letters show as typed, both on the screen and after Enter |
+| 3 | `WRITE ram:a.txt Ја волим Србију`, then `TYPE ram:a.txt` | the Cyrillic line, not dots |
+| 4 | Click the Bar's box three times | US, SR, СР, US |
+
+The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

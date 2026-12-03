@@ -421,6 +421,8 @@ pub fn exit_qemu(success: bool) {
 /// warm reset. If nothing works the CPU is made to fail three times in a
 /// row (a triple fault), which resets it.
 pub fn reset(hard: bool) -> ! {
+    // RAD: survives a restart Neo starts itself (docs/RAD.md, level 3).
+    crate::radkeep::keep();
     crate::kprintln!("Restart: chipset warm reset (0xCF9 = 0x06)...");
     crate::console::flush();
     unsafe {
