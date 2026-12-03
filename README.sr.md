@@ -47,11 +47,26 @@ Lite je deo koji se gradi i testira sada. Preuzima sve iz ranije pune i Pro verz
 
 Programi koji već postoje za Linux (igre, Kdenlive, GIMP, gThumb, qBittorrent, Hydrogen i drugi) rade u **Linux kutiji** preko Flatpaka, pod Neo imenima i sa Neo pravilima privatnosti, dok ne nastanu izvorne verzije. Vidi [docs/FEATURES.sr.md](docs/FEATURES.sr.md), [docs/GAMES.sr.md](docs/GAMES.sr.md), [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) i [docs/MUSIC.sr.md](docs/MUSIC.sr.md).
 
+### Sistemski zahtevi: Minimum, Optimalno, Maksimum (procena)
+
+*Leti na svakoj klasi.* Cela tabela, tri generacije klasa, ARM, zvuk i automatsko prepoznavanje nivoa su u [docs/REQUIREMENTS.sr.md](docs/REQUIREMENTS.sr.md).
+
+| | **Minimum** | **Optimalno** | **Maksimum** |
+| --- | --- | --- | --- |
+| Procesor | Athlon 64 X2 ili Core 2 (2005–2006), samo 64-bitni | AMD Zen 2 ili Intel Core 10. gen. | Threadripper klasa ili vrhunski Intel Core 10. gen. (referenca: Threadripper PRO 3945WX) |
+| Memorija | 4 GB | 16 GB | 64 GB (referenca), 128 GB+ za težak video |
+| Najbrže skladište klase | SATA II SSD, Ultra320 SCSI; IDE/PATA radi | NVMe PCIe 4.0 (Zen 2), PCIe 3.0 (Intel 10. gen.) | NVMe PCIe 4.0, više diskova |
+| Grafika | OpenGL 2.1 | Vulkan, ili bar OpenGL 3.3 | Najnoviji Vulkan koji drajver nudi (referenca: Intel Arc B580) |
+| Zvuk | Nivo Sound Blaster 16 | Nivo AWE32 (wavetable, SoundFont) | Nivo AWE64 / EAX / 5.1, malo kašnjenje klase ASIO |
+| ARM (neprovereno) | Raspberry Pi 3/4 | Raspberry Pi 5 | Najjači ARM sa otvorenim drajverima |
+
+Imena Sound Blaster kartica su mera onoga što čujete, preko zvučnog sloja Sonic Weapon na bilo kom savremenom čipu; stare ISA kartice se samo emuliraju u Arkadi. NBPOS pri svakom paljenju pronalazi svoj nivo i sam se podešava (pregazi se u Podešavanja › Ovaj računar › Nivo, ili komandom `LEVEL` u Neo DOS-u).
+
 ### Šta očekivati na današnjem hardveru (procena)
 
 Ciljevi za planiranu radnu površinu Lite 1.0, još ne merenja; cela tabela i napomene su u [docs/FEATURES.sr.md](docs/FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
 
-| | **Raspberry Pi 5**, 8 GB (minimum) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
+| | **Raspberry Pi 5**, 8 GB (optimalni ARM) | **Intel Core 10. gen.** (npr. i5-10400), 16 GB | **AMD Zen 2** (npr. Ryzen 5 3600 sa grafičkom karticom), 16 GB (referenca) |
 | --- | --- | --- | --- |
 | Od paljenja do stola | oko 10–15 s sa SSD-a | oko 5–8 s | oko 5–8 s |
 | Glatka radna površina na 60 Hz | 1080p, svi efekti | 1440p, svi efekti | 4K, svi efekti |
@@ -90,6 +105,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Samo otvori kutiju s alatom i radi.*
 - *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
 - *Majstor za sve.* (jedan sistem za poštu, školu, video, muziku, igre i retro)
+- *Leti na svakoj klasi.* (od Athlona 64 X2 do Threadrippera, [docs/REQUIREMENTS.sr.md](docs/REQUIREMENTS.sr.md))
 
 - *OS od ljudi, za ljude.* (uz platinastu lopticu)
 - *Nismo iz svemira, ali naš OS jeste.* (omaž Planu 9)
@@ -129,7 +145,7 @@ Specifikacija je radni nacrt. Sve brojke u njoj su inženjerske procene, a ne me
 | --- | --- |
 | Aplikacije i igre | Menadžer fajlova, pregledač, kancelarija, Arkada (MAME, DOSBox, ScummVM, RetroArch), programi iz kataloga Riznica, Linux programi u Linux kutiji |
 | Neo Kit i Lux | Jedan alat za prozore, teme, Datatipovi, port za skripte u svakoj aplikaciji |
-| Sistemski servisi | Exec-N (portovi za poruke), Dispečer, Hronos (snimci stanja), Obnova (A/B ažuriranja), Brava (privatnost), DeLorean (rezervne kopije), Nađi |
+| Sistemski servisi | Exec-N (portovi za poruke), Dispečer, Hronos (snimci stanja), Obnova (A/B ažuriranja), Brava (privatnost), Vremeplov (rezervne kopije), Nađi |
 | Drajveri | Izvorni drajveri u Rustu; kod Linux drajvera samo u izolovanim komponentama |
 | Tvrđava | Mikrojezgro klase seL4 koje deli memoriju, procesorsko vreme i ovlašćenja |
 | Pokretanje i Sef | Pokretač (danas GRUB ili UEFI), potpisana A/B slika sistema, ključevi |
@@ -170,9 +186,9 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Grafika, stariji računari i diskovi:** **Neo RTG**, jedan grafički sloj iznad svake kartice po uzoru na Amiga RTG (CyberGraphX, Picasso96), čita šta kartica i monitor umeju, čuva 800 x 600, 1024 x 768 i 1920 x 1080 kao rezerve, bira najviše osvežavanje, a profili Efficient, Pro i HDR zasive ono što kartica ne može. *Prilagođava se mogućnostima kartice i uvek daje najbolju, najsvetliju i najoštriju sliku.* **Neo for Retro PC** donosi sistem na rane x86_64, Core 2 i starije ARM ploče. **Nativni Neo fajl sistem** nema swap, ima malo fragmentacije, žurnal i dinamički keš diska, čuva sistemski deo zaštićenim a tvoj deo na prvom mestu; NBPOS čita i piše FAT32, exFAT, ext3/4, NTFS i Amiga OFS/FFS i SFS, a novi fajl sistem je jedan modul ([docs/GRAPHICS.sr.md](docs/GRAPHICS.sr.md), [docs/FILESYSTEM.sr.md](docs/FILESYSTEM.sr.md), koraci 333 do 344).
 
-**Tvoj deo računara, bolje čuvan:** sistem je potpisan sloj samo za čitanje, pa su zaista tvoji samo dokumenti i podešavanja. Svaki program sada čuva podešavanja u svom `ENV:` folderu sa deset verzija unazad, DeLorean ih prvo bekapuje, a ažuriranje ih nikad ne dira (po AmigaOS `ENV:`/`ENVARC:` i NixOS generacijama). Novo u planu je i: `>NIL:`, `PIPE:`, `TCP:` i `SPEAK` u Neo DOS-u, Obnova sa jednim dugmetom *Ažuriraj* po MorphOS Grunch-u, AutoTune za tvoj procesor, čuvari ekrana iz Skrivene škrinje, vidžet vesti sa redom za čitanje bez interneta, pravila ICE Look-a u tamnoj i kontrastnoj temi i borbena vožnja Potjera ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), koraci 274 do 285).
+**Tvoj deo računara, bolje čuvan:** sistem je potpisan sloj samo za čitanje, pa su zaista tvoji samo dokumenti i podešavanja. Svaki program sada čuva podešavanja u svom `ENV:` folderu sa deset verzija unazad, Vremeplov ih prvo bekapuje, a ažuriranje ih nikad ne dira (po AmigaOS `ENV:`/`ENVARC:` i NixOS generacijama). Novo u planu je i: `>NIL:`, `PIPE:`, `TCP:` i `SPEAK` u Neo DOS-u, Obnova sa jednim dugmetom *Ažuriraj* po MorphOS Grunch-u, AutoTune za tvoj procesor, čuvari ekrana iz Skrivene škrinje, vidžet vesti sa redom za čitanje bez interneta, pravila ICE Look-a u tamnoj i kontrastnoj temi i borbena vožnja Potjera ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), [docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md), koraci 274 do 285).
 
-**DeLorean, lako čuvanje podataka, put kroz vreme:** rezervne kopije i vraćanje nacrtani kao auto vremeplov. Jedan fajl koji svaki sistem može da otvori čuva tvoja podešavanja, dokumente i Sto, nikad sistem; vraćanje pokaže datum i pregled prošlosti, pita dva puta i čuva povratnu kartu. Raste i pomoć: jedna pretraga za ceo OS, tutorijal pri prvom paljenju i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike; pokazivač koji se uvek vidi, u tri veličine; brza promena jezika pored sata. Plan: koraci 361 do 374 ([docs/BACKUP.sr.md](docs/BACKUP.sr.md), [docs/HELP.sr.md](docs/HELP.sr.md)).
+**Vremeplov, lako čuvanje podataka, put kroz vreme:** rezervne kopije i vraćanje nacrtani kao naš retro-futuristički auto koji vozi u budućnost dok pravi kopiju i pretvara se u viktorijansku vremensku mašinu (po H. Dž. Velsu, 1895) kad vraća. U planu se zvao DeLorean; to ime se ne koristi jer je zaštićen znak. Jedan fajl koji svaki sistem može da otvori čuva tvoja podešavanja, dokumente i Sto, nikad sistem; vraćanje pokaže datum i pregled prošlosti, pita dva puta i čuva povratnu kartu. Raste i pomoć: jedna pretraga za ceo OS, tutorijal pri prvom paljenju i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike; pokazivač koji se uvek vidi, u tri veličine; brza promena jezika pored sata. Plan: koraci 361 do 374 ([docs/BACKUP.sr.md](docs/BACKUP.sr.md), [docs/HELP.sr.md](docs/HELP.sr.md)).
 
 ## Planovi i liste mogućnosti
 
@@ -182,7 +198,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
 | [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), Album (gThumb); FilmCraft za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
-| [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom |
+| [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |
+| [docs/WIDGETS.sr.md](docs/WIDGETS.sr.md) | Vidžet režim za svaki program, muzički vidžet, medijski tasteri i glasovne komande |
 | [docs/APP-NAMES.sr.md](docs/APP-NAMES.sr.md) | Jednostavna imena programa i na čemu je koji zasnovan |
 | [docs/KIDS.sr.md](docs/KIDS.sr.md) | Neo Boing Platinum OS Lite za decu |
 | [docs/RAD.sr.md](docs/RAD.sr.md) | RAD: u osnovnoj verziji |

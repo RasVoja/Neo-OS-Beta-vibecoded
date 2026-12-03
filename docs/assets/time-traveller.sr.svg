@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" width="480" height="200" role="img" aria-labelledby="t d">
+  <title id="t">Vremeplov: rezervne kopije i vraćanje u Neo Boing Platinum OS-u</title>
+  <desc id="d">Naš sopstveni crtež. Desno: zaobljen srebrni retro-futuristički auto sa staklenom kupolom i repnim perajima, vozi u budućnost dok se pravi kopija. Levo: viktorijanski vremeplov sa sedištem kao sedlo, velikim mesinganim točkom, mesinganim brojčanikom i kristalnim polugama, po romanu H. Dž. Velsa iz 1895; auto se pretvara u njega kad vraćanje putuje unazad. Nije kopija nijednog filmskog automobila ni filmskog rekvizita.</desc>
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f8"/><stop offset="0.55" stop-color="#b9c0c8"/><stop offset="1" stop-color="#7d8792"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d27a"/><stop offset="0.5" stop-color="#c9952f"/><stop offset="1" stop-color="#8a5f17"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfe3ff" stop-opacity="0.9"/><stop offset="1" stop-color="#3b6a9a" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9d8f0"/>
+    </linearGradient>
+    <linearGradient id="trailR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fd3ff" stop-opacity="0"/><stop offset="1" stop-color="#7fd3ff" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="170" x2="480" y2="170" stroke="#7d8792" stroke-width="2" stroke-dasharray="14 10"/>
+  <!-- Victorian time machine (left, the past) -->
+  <g>
+    <circle cx="92" cy="96" r="50" fill="none" stroke="url(#brass)" stroke-width="7"/>
+    <g stroke="#a8792a" stroke-width="2">
+      <line x1="92" y1="48" x2="92" y2="144"/><line x1="44" y1="96" x2="140" y2="96"/>
+      <line x1="58" y1="62" x2="126" y2="130"/><line x1="126" y1="62" x2="58" y2="130"/>
+    </g>
+    <circle cx="92" cy="96" r="9" fill="url(#brass)"/>
+    <rect x="58" y="140" width="96" height="8" rx="3" fill="#6b4a1c"/>
+    <circle cx="66" cy="160" r="10" fill="none" stroke="url(#brass)" stroke-width="4"/>
+    <circle cx="146" cy="160" r="10" fill="none" stroke="url(#brass)" stroke-width="4"/>
+    <path d="M104 122 q22 -14 44 0 l-4 10 h-36 z" fill="#7a1f2b" stroke="#4a1018" stroke-width="2"/>
+    <line x1="126" y1="132" x2="126" y2="142" stroke="#8a5f17" stroke-width="4"/>
+    <circle cx="164" cy="112" r="13" fill="#fbf3dc" stroke="url(#brass)" stroke-width="4"/>
+    <line x1="164" y1="112" x2="170" y2="104" stroke="#3a2a10" stroke-width="2"/>
+    <line x1="158" y1="140" x2="168" y2="122" stroke="#8a5f17" stroke-width="3"/>
+    <rect x="164" y="112" width="6" height="16" rx="2" fill="url(#crystal)" stroke="#6fa9c9" transform="rotate(30 167 120)"/>
+    <line x1="150" y1="140" x2="152" y2="126" stroke="#8a5f17" stroke-width="3"/>
+    <rect x="148" y="116" width="6" height="14" rx="2" fill="url(#crystal)" stroke="#6fa9c9"/>
+  </g>
+  <!-- arrow between them -->
+  <path d="M232 100 h-30 l8 -8 m-8 8 l8 8" fill="none" stroke="#c9952f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M246 100 h30 l-8 -8 m8 8 l-8 8" fill="none" stroke="#7fd3ff" stroke-width="3" stroke-linecap="round"/>
+  <!-- retro-futuristic car (right, the future) -->
+  <g>
+    <rect x="262" y="128" width="60" height="4" rx="2" fill="url(#trailR)"/>
+    <rect x="272" y="138" width="50" height="4" rx="2" fill="url(#trailR)"/>
+    <path d="M300 150 q0 -26 30 -30 q24 -30 64 -26 q34 4 50 26 q22 4 24 22 q0 8 -8 8 h-152 q-8 0 -8 0 z" fill="url(#steel)" stroke="#5c6672" stroke-width="2"/>
+    <path d="M300 150 l-6 -30 l20 18 z" fill="url(#steel)" stroke="#5c6672" stroke-width="2"/>
+    <path d="M342 118 q22 -26 52 -22 q22 4 34 22 z" fill="url(#glass)" stroke="#5c6672" stroke-width="2"/>
+    <line x1="312" y1="140" x2="458" y2="140" stroke="#7fd3ff" stroke-width="2"/>
+    <circle cx="460" cy="148" r="4" fill="#fff6c8" stroke="#c9b25a"/>
+    <circle cx="342" cy="160" r="13" fill="#2b2f35"/><circle cx="342" cy="160" r="5" fill="#b9c0c8"/>
+    <circle cx="430" cy="160" r="13" fill="#2b2f35"/><circle cx="430" cy="160" r="5" fill="#b9c0c8"/>
+  </g>
+  <text x="92" y="22" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#8a5f17">PROŠLOST · vraćanje</text>
+  <text x="380" y="22" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#3b6a9a">BUDUĆNOST · kopija</text>
+  <text x="240" y="192" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5c6672">Vremeplov</text>
+</svg>

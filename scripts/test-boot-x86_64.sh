@@ -111,7 +111,7 @@ expect "6 x 7 = 42 (a longer line, sent in pieces of 16 bytes)"
 expect "Self-test: console service ok (client exit 0"
 expect "Screen: VGA (Bochs display) 800x600 at 0xfd000000"
 expect "Self-test: mouse and pointer ok (3 packets through IRQ 12, pointer at (440, 330) with button 1, arrow drawn, window dragged, 0 frames leaked)"
-expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
+expect "Self-test: clicks and keys in a window ok (click turned the disc, typing showed in the window, the Bar listed it, it minimized and came back, resized and maximized, its close box closed it and its memory was given back, program ended with 12, keys reach the console after, Welcome closed and came back, 0 frames leaked)"
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
@@ -432,6 +432,14 @@ expect "^Neo memory score: [1-9][0-9]* (average MB/s / 10)."
 expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
+# The ICE Look (step 149): SETENV look ice draws the desk in the QL
+# colours while everything runs, UNSETENV look goes back to Neo Silver.
+input='setenv look ice\runsetenv look\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
+expect "Look: ICE Look"
+expect "Look: Neo Silver"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
 # the disk, DELETE will not take it without FORCE, and the next boot loads
 # it into ENV: by itself.

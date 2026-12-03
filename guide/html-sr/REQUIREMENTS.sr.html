@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sistemski zahtevi: Minimum, Optimalno, Maksimum</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="sistemski-zahtevi-minimum-optimalno-maksimum">Sistemski zahtevi:
+Minimum, Optimalno, Maksimum</h1>
+<p><a href="../html-en/REQUIREMENTS.html">English</a> · <strong>Srpski</strong> ·
+Plan, 29. novembar 2026.</p>
+<blockquote>
+<p><strong>Leti na svakoj klasi.</strong></p>
+</blockquote>
+<p>Neo Boing Platinum OS (NBPOS) Lite radi na običnim
+<strong>x86_64</strong> računarima i <strong>ARM (AArch64)</strong>
+pločama. Ne treba mu nikakav Neo hardver. Ova strana postavlja tri
+nivoa, <strong>Minimum</strong>, <strong>Optimalno</strong> i
+<strong>Maksimum</strong>, kaže šta svaki nivo daje i objašnjava kako
+sistem sam pronalazi svoj nivo i sam se podešava prema njemu.</p>
+<p><strong>Stanje:</strong> ovo su ciljevi za Lite 1.0, ne merenja.
+Današnji ISO crta sto na framebufferu boot loadera (UEFI GOP ili VBE),
+još nema drajver za grafičku karticu ni za zvuk (<a
+href="STATUS.sr.html">STATUS.sr.md</a>). Stavke označene <em>(treba
+proveriti)</em> još nisu potvrđene.</p>
+<h2 id="1-tri-nivoa-na-x86_64">1. Tri nivoa na x86_64</h2>
+<p>Svi brojevi niže su <strong>procene</strong> za Lite 1.0, ne
+merenja.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Minimum</strong></th>
+<th><strong>Optimalno</strong></th>
+<th><strong>Maksimum</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Procesor</strong></td>
+<td><strong>AMD Athlon 64 X2</strong> (2005) ili <strong>Intel Core
+2</strong> (2006), dva jezgra, x86-64 sa SSE2/SSE3. Ovo je
+<strong>apsolutni minimum</strong>.</td>
+<td><strong>AMD Zen 2</strong> (Ryzen 3000, npr. Ryzen 5 3600) ili
+<strong>Intel Core 10. generacije</strong> (npr. i5-10400)</td>
+<td><strong>AMD Threadripper klasa</strong> (referenca: Threadripper PRO
+3945WX, 12 jezgara / 24 niti) ili <strong>vrhunski Intel Core 10.
+generacije</strong> (Core i9-10900K, 10 jezgara, ili Core i9-10980XE iz
+linije Core X 10000, 18 jezgara)</td>
+</tr>
+<tr class="even">
+<td><strong>Memorija (procena)</strong></td>
+<td><strong>4 GB</strong> (DDR2): sto, Neo programi i jedan ili dva
+programa iz Linux kutije; sa 2 GB se samo pokreće sto sa stika</td>
+<td><strong>16 GB</strong> (DDR4): sve odjednom, Kdenlive 1080p–4K sa
+proxy fajlovima; 8 GB radi uz manje programa iz Linux kutije</td>
+<td><strong>64 GB</strong> (referenca, DDR4-3200); <strong>128 GB ili
+više</strong> za 4K/8K video, više Gostiju (virtuelnih mašina) i velike
+gradnje</td>
+</tr>
+<tr class="odd">
+<td><strong>Najbrže skladište klase</strong></td>
+<td><strong>SATA II SSD</strong> (oko 250 MB/s) na AHCI, ili Ultra320
+SCSI / SAS 3 Gb/s na radnim stanicama; IDE/PATA UDMA/133 hard disk radi,
+sporo</td>
+<td><strong>NVMe PCIe 4.0 SSD</strong> (oko 5–7 GB/s) na Zen 2
+X570/B550; na Intel pločama 10. gen. <strong>NVMe PCIe 3.0</strong> (oko
+3,5 GB/s), jer te ploče nemaju PCIe 4.0</td>
+<td><strong>NVMe PCIe 4.0</strong> na WRX80/TRX40 (referenca), više
+diskova u nizu (oko 20 GB/s i više); PCIe 5.0 diskovi na novijim pločama
+tu rade kao PCIe 4.0</td>
+</tr>
+<tr class="even">
+<td><strong>Grafika</strong></td>
+<td><strong>OpenGL 2.1</strong> preko Mese, na PCIe karticama kao što su
+GeForce 6/7, Radeon X1000 ili Intel GMA X3100 (bez drajvera: framebuffer
+pri paljenju, VBE ili GOP; sto radi, efekti isključeni)</td>
+<td><strong>Vulkan 1.1 ili noviji</strong>, ili bar <strong>OpenGL
+3.3</strong> gde Vulkana nema</td>
+<td><strong>Najnoviji Vulkan koji drajver nudi</strong> (danas Vulkan
+1.4, <em>treba proveriti</em> za svaku karticu); referenca:
+<strong>Intel Arc B580</strong>, 12 GB</td>
+</tr>
+<tr class="odd">
+<td><strong>Zvuk</strong></td>
+<td><strong>Nivo Sound Blaster 16:</strong> 16-bitni stereo PCM, 44,1
+kHz, MIDI preko softverskog sintisajzera sa malim SoundFontom</td>
+<td><strong>Nivo Sound Blaster AWE32 i noviji:</strong> wavetable MIDI
+sa SoundFontovima, 32 glasa ili više, reverb i chorus</td>
+<td><strong>Nivo AWE64 / EAX / 5.1 i više:</strong> 64 MIDI glasa ili
+više, sobe u stilu EAX-a i 3D zvuk (OpenAL Soft), 5.1/7.1, malo
+kašnjenje (vrhunska kartica klase ASIO, vidi niže)</td>
+</tr>
+<tr class="even">
+<td><strong>Ekran</strong></td>
+<td>1024×768 ili 1920×1080, efekti isključeni</td>
+<td>1920×1080</td>
+<td>4K, ili više ekrana</td>
+</tr>
+<tr class="odd">
+<td><strong>Paljenje</strong></td>
+<td>BIOS ili UEFI</td>
+<td>UEFI (radi i BIOS)</td>
+<td>UEFI, Secure Boot po izboru (<a
+href="SECURE-BOOT.sr.html">SECURE-BOOT.sr.md</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Možda se pokrene, nije podržano:</strong> jednojezgarni
+64-bitni procesori, AMD Athlon 64 i Opteron (2003), Intel Pentium 4 i
+Pentium D sa EM64T (2004–2005). Jezgro može da krene na njima (x86-64
+nivo 1), ali su ispod minimuma: niko ih ne testira i greške nađene samo
+na njima ne popravljaju se prve. <strong>Ne mogu nikako:</strong>
+32-bitni procesori (P6: Pentium Pro/II/III, Pentium M, Core Duo/Solo,
+32-bitni Pentium 4, K6, Cyrix, Atom N270/N280), jer je jezgro samo
+64-bitno (<a href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <em>Neo for
+Retro PC</em>).</p>
+<p><strong>Referenca za Maksimum</strong> je test računar samog
+projekta: AMD Ryzen Threadripper PRO 3945WX (Zen 2, 12 jezgara / 24
+niti), ploča ASUS WRX80 Creator R2.0, 64 GB DDR4-3200, Intel Arc B580
+(Battlemage, 12 GB), 1920×1080 kao željeni ekran (<a
+href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>). Zen 2 računar je i
+referenca za Optimalno.</p>
+<p><strong>Granice današnjeg jezgra na starim računarima:</strong> za
+instalaciju na disk za sada treba NVMe (AHCI za SATA je planiran,
+IDE/PATA i SCSI/SAS su koraci 410–411 niže); USB je samo xHCI, pa starim
+pločama treba PS/2 tastatura ili USB legacy režim firmvera; firmver koji
+kreće u x2APIC režimu još nije podržan. 3dfx Voodoo, AGP i stare PCI
+kartice nemaju posebnu podršku: samo framebuffer, gde BIOS kartice nudi
+VESA režime.</p>
+<h3 id="tri-generacije-tri-skupa-klasa">Tri generacije, tri skupa
+klasa</h3>
+<p>„Leti na svakoj klasi” znači da je sistem podešen za <strong>najbolje
+iz svake generacije</strong>, ne samo za najnoviji računar. Optimizacije
+i samopodešavajući profili (odeljak 5) prave se za tri generacije klasa.
+Svaka generacija ima početnu i visoku klasu; profil prati generaciju, a
+klasa unutar nje dodaje jezgra, memoriju i keš.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Generacija</th>
+<th>Procesori (početna → visoka klasa)</th>
+<th>Memorija (procena)</th>
+<th>Najbrže skladište te generacije</th>
+<th>Grafika</th>
+<th>Profil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Stara (2005–2011)</strong></td>
+<td>Athlon 64 X2, Core 2 Duo → Phenom II X6, Core 2 Quad, prvi Core i7
+(Nehalem)</td>
+<td>4 GB → 8–16 GB (DDR2/DDR3)</td>
+<td>IDE/PATA UDMA/133 (133 MB/s) → SATA II (300 MB/s), prvi SATA SSD-ovi
+(od 2008, oko 250 MB/s); Ultra320 SCSI (320 MB/s) ili SAS 3 Gb/s na
+radnim stanicama</td>
+<td>OpenGL 2.1 – 3.3</td>
+<td><strong>Minimum</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Srednja (2012–2018)</strong></td>
+<td>Core i3/i5 2.–8. gen., FX, Ryzen 1000/2000 → Core i7/i9, Xeon E5,
+Threadripper 1000/2000</td>
+<td>8 GB → 32 GB (DDR3/DDR4)</td>
+<td>SATA III SSD (oko 550 MB/s) → NVMe PCIe 3.0 (od oko 2015, oko 3,5
+GB/s); SAS 12 Gb/s na serverima</td>
+<td>OpenGL 4.x, Vulkan 1.0–1.1</td>
+<td><strong>Optimalno</strong>, sa lakšim efektima i kešom
+(<em>preporučeni</em> korak)</td>
+</tr>
+<tr class="odd">
+<td><strong>Nova (od 2019)</strong></td>
+<td>Ryzen 3000+ (Zen 2), Core 10. gen. → Threadripper / Threadripper
+PRO, Core i9 / Core X</td>
+<td>16 GB → 64–128 GB i više (DDR4/DDR5)</td>
+<td>NVMe PCIe 3.0 (Intel 10. gen.) / PCIe 4.0 (Zen 2, oko 7 GB/s) → PCIe
+5.0 (od 2022, oko 14 GB/s), više diskova</td>
+<td>Vulkan 1.2–1.4</td>
+<td><strong>Optimalno</strong> (početna) i <strong>Maksimum</strong>
+(visoka)</td>
+</tr>
+</tbody>
+</table>
+<p>Drajveri za skladište po generaciji: NVMe radi danas; AHCI (SATA) je
+planiran; IDE/PATA (legacy režim) i SCSI/SAS (klasa LSI/Adaptec,
+<em>treba proveriti</em>) su novi koraci 410 i 411. Do tada se stari
+diskovi čitaju preko drajvera Linux kutije, ili sistem radi sa USB stika
+u memoriji.</p>
+<h2 id="2-tri-nivoa-na-arm-u-neprovereno-nepopravljeno">2. Tri nivoa na
+ARM-u (neprovereno, nepopravljeno)</h2>
+<p><strong>Stanje ARM-a:</strong> nijedan programer još nema Raspberry
+Pi 5 ni drugu ARM ploču. Svaki ARM red niže je plan, <strong>neproveren
+i nepopravljen</strong>; poznata greška jezgra na ARM grani („unknown
+instruction” iz EL1) još je otvorena (<a
+href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>). ARM testeri su vrlo
+dobrodošli.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Minimum</strong></th>
+<th><strong>Optimalno</strong></th>
+<th><strong>Maksimum</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ploča / procesor</strong></td>
+<td><strong>Raspberry Pi 3</strong> (Cortex-A53, ARMv8.0) ili
+<strong>Raspberry Pi 4</strong> (Cortex-A72)</td>
+<td><strong>Raspberry Pi 5</strong> (Cortex-A76), 8 GB, i slične ploče
+(klasa RK3588)</td>
+<td>Najjače ARM mašine sa otvorenim drajverima: Ampere Altra / AmpereOne
+radne stanice, Snapdragon X laptopovi gde postoje Linux drajveri
+(<em>treba proveriti</em>)</td>
+</tr>
+<tr class="even">
+<td><strong>Memorija (procena)</strong></td>
+<td>1 GB (Pi 3: samo sto i Neo programi), 4 GB (Pi 4)</td>
+<td>8 GB (16 GB za video)</td>
+<td>32 GB ili više</td>
+</tr>
+<tr class="odd">
+<td><strong>Najbrže skladište klase</strong></td>
+<td>microSD, oko 20–40 MB/s (Pi 3, USB 2.0 diskovi); SSD preko USB 3.0,
+oko 350 MB/s (Pi 4)</td>
+<td>NVMe preko PCIe 2.0 x1 na Pi 5 (oko 450 MB/s; PCIe 3.0 x1 oko 900
+MB/s, nezvanično, <em>treba proveriti</em>); NVMe PCIe 3.0 na RK3588
+pločama</td>
+<td>NVMe PCIe 4.0 na Ampere radnim stanicama</td>
+</tr>
+<tr class="even">
+<td><strong>Grafika</strong></td>
+<td>OpenGL 2.1 preko Mesa <code>vc4</code> (Pi 3) ili <code>v3d</code>
+(Pi 4) (<em>treba proveriti</em>)</td>
+<td>Vulkan 1.2 ili noviji preko Mesa <code>v3dv</code> (Pi 5) (<em>treba
+proveriti</em>)</td>
+<td>Najnoviji Vulkan PCIe ili ugrađene grafike sa otvorenim
+drajverima</td>
+</tr>
+<tr class="odd">
+<td><strong>Zvuk</strong></td>
+<td>Nivo SB16: HDMI ili 3,5 mm priključak, stereo PCM, softverski
+MIDI</td>
+<td>Nivo AWE32: wavetable MIDI sa SoundFontovima</td>
+<td>Nivo AWE64 / EAX / 5.1, višekanalni zvuk preko USB-a ili
+HDMI-ja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tri ARM generacije:</strong> <strong>stara</strong> klasa Pi
+3 (2016, Cortex-A53) → Minimum; <strong>srednja</strong> klasa Pi 4 /
+RK3399 (2018–2019, Cortex-A72) → Minimum sa lakim efektima;
+<strong>nova</strong> klasa Pi 5 / RK3588 (2022–2023, Cortex-A76) →
+Optimalno; ARM serverske klase (Neoverse N1 i noviji) → Maksimum. ARM
+verzija za osnovu uzima ARMv8.0, pa je i Pi 3 može pokrenuti; brži kod
+za ARMv8.2 i novije bira AutoTune (<a
+href="FEATURES.sr.html">FEATURES.sr.md</a>).</p>
+<h2 id="3-zvuk-šta-ovde-znače-imena-sound-blaster-kartica">3. Zvuk: šta
+ovde znače imena Sound Blaster kartica</h2>
+<p>NBPOS koristi imena Sound Blaster kartica kao laku <strong>meru onoga
+što čujete</strong>, kao što su to nekad radile PC igre. To ne znači da
+je potrebna kartica iz devedesetih, a današnji računari nemaju ISA slot.
+Sav zvuk ide kroz zvučni sistem <strong>Sonic Weapon</strong> (<a
+href="MUSIC.sr.html">MUSIC.sr.md</a>), koji daje iste mogućnosti na bilo
+kom savremenom zvučnom čipu (Intel HDA, USB zvuk, HDMI).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Nivo</th>
+<th>Originalna kartica</th>
+<th>Šta je donela</th>
+<th>Šta <strong>nije</strong> imala</th>
+<th>Kako to daje NBPOS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Minimum: SB16</strong></td>
+<td>Sound Blaster 16 (Creative, 1992, ISA)</td>
+<td>16-bitno stereo snimanje i puštanje do 44,1 kHz, FM sinteza (OPL3),
+MPU-401 MIDI priključak</td>
+<td>Nema wavetable sintezu na samoj kartici</td>
+<td>Stereo PCM na bilo kom čipu; MIDI preko FluidSyntha sa malim
+SoundFontom; OPL3 preko FM emulatora za stare igre</td>
+</tr>
+<tr class="even">
+<td><strong>Optimalno: AWE32</strong></td>
+<td>Sound Blaster AWE32 (Creative, 1994, ISA)</td>
+<td>SB16 kompatibilnost plus <strong>EMU8000</strong> wavetable
+sintisajzer: <strong>32 glasa</strong>, <strong>SoundFont</strong> banke
+učitane u memoriju kartice (512 KB na ploči, više uz SIMM module na
+dugim modelima), hardverski reverb i chorus</td>
+<td><strong>Nema EAX</strong> (EAX je došao 1998. sa PCI karticom Sound
+Blaster Live!), nema 3D pozicioni zvuk, nema izlaz 5.1, samo ISA</td>
+<td>FluidSynth sa SoundFont 2 bankama, 32 glasa ili više, uključeni
+reverb i chorus</td>
+</tr>
+<tr class="odd">
+<td><strong>Maksimum: AWE64, EAX, 5.1</strong></td>
+<td>Sound Blaster AWE64 (1996/97, ISA) za MIDI; Sound Blaster Live!
+(1998, PCI) za EAX; Live! 5.1 (2000) i Audigy (2001) za 5.1</td>
+<td>AWE64: <strong>64 glasa</strong> (32 u hardveru, 32 u softveru),
+SoundFont 2. Live!/Audigy: <strong>EAX</strong> efekti prostora, izlaz
+5.1, kasnije ASIO drajveri za muzičke programe</td>
+<td>Sam AWE64 <strong>nema EAX ni 5.1</strong>: to su posebne, kasnije
+kartice. Nijedna kartica nije „AWE64 + EAX + 5.1”</td>
+<td>64–256 glasova u FluidSynthu, sobe u stilu EAX-a i 3D zvuk preko
+<strong>OpenAL Soft</strong> (EFX), 5.1 i 7.1 preko HDMI-ja, USB-a ili
+HDA, put sa malim kašnjenjem preko PipeWire / JACK</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ASIO, standard vrhunskih zvučnih kartica (potvrđeno 30.
+novembra 2026).</strong> Na nivou Maksimum kartica je vrhunska kartica
+sa podrškom za <strong>ASIO</strong>: Steinbergov standard <em>Audio
+Stream Input/Output</em> (1997) za vrlo malo kašnjenje, koji koriste
+studijske i vrhunske kartice (Creative Audigy i novije, ASUS Xonar, RME,
+Focusrite i druge). NBPOS podržava ASIO <strong>izvorno</strong> (niže),
+a i svim ostalim programima daje malo kašnjenje klase ASIO (nekoliko
+milisekundi) preko <strong>PipeWire i JACK</strong>. Rade kartice koje
+imaju Linux drajvere (kartice USB Audio Class skoro uvek).</p>
+<p><strong>Prave stare kartice.</strong> Izvorni drajveri za ISA Sound
+Blaster kartice (SB16, AWE32, AWE64) <strong>nisu u planu</strong> za
+sam sistem: odgovaraju samo veoma starim pločama. U Arkadi DOSBox i
+86Box/PCem <strong>emuliraju</strong> SB16 i AWE32 za stare igre i demoe
+(<a href="GAMES.sr.html">GAMES.sr.md</a>). PCI Live!/Audigy kartice možda
+će kasnije raditi preko drajvera Linux kutije (<code>snd-emu10k1</code>,
+<em>treba proveriti</em>).</p>
+<h3 id="izvorni-asio-lite-dodato-2-decembra-2026">Izvorni ASIO [lite]
+(dodato 2. decembra 2026)</h3>
+<p>NBPOS <strong>izvorno govori ASIO</strong>: ASIO 2 interfejs za
+drajvere je deo sistema, ne samo most iz Windowsa. Muzički program
+napravljen za NBPOS otvara ASIO uređaj direktno, isto kao na Windowsu, i
+dobija bafere same kartice bez miksera između.</p>
+<ul>
+<li><strong>Zašto je moguće:</strong> u oktobru 2025. Steinberg je
+objavio ASIO SDK pod dvostrukom licencom, sopstvenom ili
+<strong>GPLv3</strong>, pa GPLv3 sistem kao što je NBPOS može da nosi
+ASIO u sopstvenom kodu (<a
+href="https://librearts.org/2025/11/steinberg-relicenses-vst3-and-asio/">LibreArts</a>,
+<a href="https://heise.de/-10963451">heise</a>; tačna verzija SDK-a i
+uslovi <em>treba proveriti</em> pre kodiranja). VST 3 je u isto vreme
+prešao na MIT licencu (VST 3.8), pa muzički programi mogu izvorno da
+učitavaju i VST 3 dodatke.</li>
+<li><strong>Kako radi:</strong> servis <em>Neo ASIO</em> u Sonic
+Weaponu. Sa karticom razgovara preko puta sa malim kašnjenjem (prvo ALSA
+direktno u Linux kutiji, kasnije sopstveni drajveri Tvrđave) i nudi
+svaku karticu kao ASIO uređaj sa njenim pravim ulazima, izlazima,
+frekvencijama (44,1 do 192 kHz gde ih kartica ima) i veličinama bafera
+(32 do 2048 uzoraka). Jedan program može da uzme karticu u
+<strong>isključivom režimu</strong> za najmanje kašnjenje; sve ostalo i
+dalje svira preko PipeWire kada to nije slučaj.</li>
+<li><strong>Podešavanja › Zvuk › ASIO:</strong> kartica, veličina
+bafera, frekvencija, kašnjenje u oba smera u milisekundama (izmereno, ne
+pogođeno), direktno praćenje gde ga kartica ima i <em>Daj ovu karticu
+samo jednom programu</em>.</li>
+<li><strong>Windows programi</strong> u Linux kutiji koriste isti uređaj
+preko <strong>WineASIO</strong>, pa Reaper, programi klase Cubase i
+drugi vide jedan ASIO uređaj bilo da su izvorni ili ne (<em>treba
+proveriti</em> za svaki program).</li>
+<li><strong>Koje kartice:</strong> svaka kartica sa Linux drajverom: USB
+Audio Class 2 interfejsi (Focusrite, MOTU, Behringer, većina
+class-compliant), RME HDSPe i Babyface (Linux drajveri, <em>treba
+proveriti</em>), ASUS Xonar (<code>snd-oxygen</code> /
+<code>snd-virtuoso</code>), Creative Audigy i X-Fi
+(<code>snd-emu10k1</code>, <code>snd-ctxfi</code>). Na običnom HDA čipu
+na ploči ASIO takođe radi, sa većim baferima.</li>
+<li><strong>Na svakom nivou:</strong> ASIO postoji od Minimuma naviše;
+profil Maksimum sam bira najmanji stabilan bafer (proba manje i vraća se
+korak nazad posle prvog prekida zvuka).</li>
+</ul>
+<p><strong>Inspirisano:</strong> Steinberg ASIO (Cubase VST, Windows i
+Mac OS, 1997), standard malog kašnjenja studijskih kartica; JACK (Linux,
+2002); AHI, jedan zvučni interfejs za svaku Amiga karticu (AmigaOS,
+1996).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>420</td>
+<td>Servis Neo ASIO: ASIO 2 interfejs iz GPLv3 SDK-a preko puta Sonic
+Weapona sa malim kašnjenjem; isključivi režim; jedan test program koji
+snima i pušta</td>
+</tr>
+<tr class="even">
+<td>421</td>
+<td>Podešavanja › Zvuk › ASIO: kartica, bafer, frekvencija, izmereno
+kašnjenje u oba smera, direktno praćenje; profil Maksimum nalazi
+najmanji stabilan bafer</td>
+</tr>
+<tr class="odd">
+<td>422</td>
+<td>WineASIO most za Windows muzičke programe u Linux kutiji; izvorno
+učitavanje VST 3 dodataka za NBPOS muzičke programe</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>5 čovek-meseci</strong>: servis 2,5, podešavanja i
+traženje bafera 1, WineASIO i VST 3 1,5.</p>
+<h2 id="4-grafika-šta-crta-svaki-nivo">4. Grafika: šta crta svaki
+nivo</h2>
+<ul>
+<li><strong>Minimum, OpenGL 2.1:</strong> crtaju se sto, prozori i
+Dijana; senke, zamućenje i animacije prozora su isključeni; programi iz
+Linux kutije crtaju softverski (Mesa llvmpipe) kada je kartica prestara.
+Bez ikakvog drajvera sto i dalje radi na UEFI/VBE framebufferu, kao
+danas.</li>
+<li><strong>Optimalno, Vulkan (ili OpenGL 3.3):</strong> svi efekti
+stola na 1920×1080 i 60 Hz; OpenGL programi rade preko Zinka na Vulkanu;
+D3D igre preko DXVK u Linux kutiji.</li>
+<li><strong>Maksimum, najnoviji Vulkan:</strong> 4K ili više ekrana sa
+svim efektima, hardversko kodiranje videa, ray tracing gde ga kartica
+ima, računanje na grafičkoj za pregled i medije.</li>
+</ul>
+<p><strong>Efekti po nivou i ko ih crta.</strong> Na Minimumu sve crta
+procesor; od Optimalnog naviše, Neo RTG (<a
+href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>) predaje crtanje grafičkoj
+kartici. Sve su procene.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Efekat</th>
+<th>Minimum (crta procesor)</th>
+<th>Optimalno (Neo RTG na grafičkoj)</th>
+<th>Maksimum (Neo RTG, najnoviji Vulkan)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pomeranje prozora i povlačenje ekrana (Amiga stil)</td>
+<td>Okvir dok se vuče, pun prozor po puštanju</td>
+<td>Puni prozori na 60 Hz</td>
+<td>Puni prozori na punoj frekvenciji ekrana (120 Hz i više)</td>
+</tr>
+<tr class="even">
+<td>Senke, zaobljeni uglovi, providnost</td>
+<td>Isključeno (ravne ivice)</td>
+<td>Uključeno</td>
+<td>Uključeno, mekše senke</td>
+</tr>
+<tr class="odd">
+<td>Zamućenje iza menija i Trake</td>
+<td>Isključeno</td>
+<td>Uključeno, lako</td>
+<td>Uključeno, puno</td>
+</tr>
+<tr class="even">
+<td>Klizanje u Traku, animacije otvaranja i zatvaranja</td>
+<td>Isključeno, ili kratko i jednostavno kad procesor ima mesta</td>
+<td>Uključeno</td>
+<td>Uključeno, glatkije krive</td>
+</tr>
+<tr class="odd">
+<td>Dijanina animacija</td>
+<td>Pikselart, malo sličica</td>
+<td>Vektorski crtež, sve sličice</td>
+<td>Vektorski crtež, sve sličice, u 4K</td>
+</tr>
+<tr class="even">
+<td>Pozadina</td>
+<td>Mirna slika</td>
+<td>Mirna ili sporo pokretna</td>
+<td>Pokretne i žive pozadine</td>
+</tr>
+<tr class="odd">
+<td>Sličice i pregledi</td>
+<td>Pravi ih procesor u pozadini, male</td>
+<td>Pravi ih grafička, brzo</td>
+<td>Pravi ih grafička, i pregledi videa</td>
+</tr>
+<tr class="even">
+<td>Puštanje videa</td>
+<td>Do 720p–1080p preko procesora (zavisi od kodeka)</td>
+<td>Hardversko dekodiranje gde ga kartica ima (H.264, HEVC, VP9)</td>
+<td>Hardversko dekodiranje i kodiranje, i AV1 (Arc B580)</td>
+</tr>
+<tr class="odd">
+<td>Više ekrana</td>
+<td>Jedan ekran</td>
+<td>Dva ekrana</td>
+<td>Više ekrana i video zid</td>
+</tr>
+</tbody>
+</table>
+<p>Nivo <strong>Mira</strong> i <em>smanjeno kretanje</em> isključuju
+animacije na svakom nivou. Po delu znači da jak procesor sa starom
+karticom dobija grafički profil Minimum, ali profil jezgara i keša
+Maksimum.</p>
+<p>Sam plan grafike (Vulkan 1.4 kao osnova, OpenGL preko Zinka, Glide
+kao retro režim, Neo RTG) je na posebnoj strani, <a
+href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>.</p>
+<h2 id="5-prepoznavanje-nivoa-i-samopodešavajući-profili-lite">5.
+Prepoznavanje nivoa i samopodešavajući profili [lite]</h2>
+<p>Pri svakom paljenju NBPOS <strong>sam pronalazi svoj nivo</strong> i
+bira odgovarajući profil. Korisnik nikad ne mora da zna reči „SSE2” ili
+„Vulkan”.</p>
+<p><strong>Šta se proverava (za manje od sekunde, pre
+stola):</strong></p>
+<ul>
+<li><strong>Procesor:</strong> CPUID na x86_64 (x86-64-v1, v2, v3 ili
+v4; AVX2, AVX-512), ID registri na ARM-u (ARMv8.0, v8.2 i noviji), broj
+jezgara i niti.</li>
+<li><strong>Memorija:</strong> ukupna i slobodna.</li>
+<li><strong>Grafika:</strong> veličina framebuffera, pa (kada drajver
+postoji) verzija Vulkana i verzija OpenGL-a.</li>
+<li><strong>Zvuk:</strong> pronađeni zvučni čipovi, broj izlaznih kanala
+i da li postoji put sa malim kašnjenjem.</li>
+<li><strong>Disk:</strong> hard disk, SSD ili NVMe, i njegova brzina iz
+kratkog testa čitanja.</li>
+</ul>
+<p><strong>Tri profila</strong> (po jedan za svaku generaciju, odeljak
+1). Svaki deo može biti na drugom nivou; profil se postavlja <strong>za
+svaki deo posebno</strong>, a sto pokazuje ukupni nivo kao najniži od
+važnih.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Podešavanje</th>
+<th>Profil Minimum</th>
+<th>Profil Optimalno</th>
+<th>Profil Maksimum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ekran</td>
+<td>1024×768 ili 1920×1080</td>
+<td>1920×1080 (podrazumevano na test računaru)</td>
+<td>Prava veličina ekrana, do 4K i više ekrana</td>
+</tr>
+<tr class="even">
+<td>Efekti stola</td>
+<td>Isključeni (bez senki, zamućenja i animacija); visok nivo Mira</td>
+<td>Svi efekti na 60 Hz</td>
+<td>Svi efekti, visoka frekvencija osvežavanja</td>
+</tr>
+<tr class="odd">
+<td>Zvuk</td>
+<td>Stereo, 44,1 kHz, 16 MIDI glasova, mali SoundFont</td>
+<td>Stereo ili 5.1, 48 kHz, 32–64 glasa, reverb i chorus</td>
+<td>5.1/7.1, 48–96 kHz, 64–256 glasova, sobe u stilu EAX-a, malo
+kašnjenje</td>
+</tr>
+<tr class="even">
+<td>Keš</td>
+<td>Mali (samo sličice i strane pomoći)</td>
+<td>Srednji (sličice, pregledi, keš za pokretanje Linux kutije)</td>
+<td>Veliki (i proxy fajlovi za video i unapred prevedeni programi)</td>
+</tr>
+<tr class="odd">
+<td>Korišćena jezgra</td>
+<td>Sva jezgra, pozadinski poslovi samo kad sistem miruje</td>
+<td>Sva jezgra, pozadinski poslovi niskog prioriteta</td>
+<td>Sva jezgra i niti; teški poslovi (Kdenlive, prevođenje) raspoređeni
+na sve</td>
+</tr>
+<tr class="even">
+<td>Linux kutija</td>
+<td>Pokreće se samo na zahtev, mali programi</td>
+<td>Pokreće se u pozadini posle stola</td>
+<td>Pokreće se rano; više kutija odjednom</td>
+</tr>
+<tr class="odd">
+<td>AutoTune</td>
+<td>Osnovna verzija</td>
+<td>Verzije x86-64-v3 / ARMv8.2</td>
+<td>Verzije x86-64-v3/v4, PGO ponovna gradnja posle dana korišćenja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kada se hardver promeni</strong> (nova grafička kartica, više
+memorije, USB zvučna kartica) nivo se ponovo proverava i mala poruka
+kaže šta se promenilo: <em>„Pronađena nova grafička kartica. Efekti
+stola su sada uključeni (Optimalno).”</em> Ništa se ne menja tiho usred
+rada.</p>
+<p><strong>Korisnik uvek može da pregazi izbor:</strong></p>
+<ul>
+<li><strong>Podešavanja › Ovaj računar › Nivo:</strong> pokazuje nivo
+pronađen za svaki deo (procesor, memorija, grafika, zvuk, disk) sa
+zelenom, žutom ili crvenom oznakom, i izbor <em>Automatski</em>
+(podrazumevano), <em>Minimum</em>, <em>Optimalno</em> ili
+<em>Maksimum</em>, za ceo sistem ili za jedan deo.</li>
+<li><strong>Pri paljenju:</strong> držanje <strong>Shift</strong> u boot
+meniju nudi <em>Pokreni sa profilom Minimum</em> (bezbedno paljenje
+posle lošeg drajvera ili podešavanja).</li>
+<li><strong>U Neo DOS-u:</strong> <code>LEVEL</code> pokazuje pronađene
+nivoe; <code>LEVEL SET MINIMUM</code>, <code>LEVEL SET OPTIMAL</code>,
+<code>LEVEL SET MAXIMUM</code> ili <code>LEVEL SET AUTO</code> ga menja;
+<code>LEVEL SET SOUND MAXIMUM</code> menja jedan deo. Izbor se čuva u
+<code>ENVARC:Level</code> i pri paljenju čita u <code>ENV:Level</code>
+(<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>).</li>
+<li><strong>Za jedan program:</strong> prozor <em>Informacije</em>
+programa može tražiti viši ili niži profil samo za taj program (na
+primer igra na Maksimumu na Optimalnom računaru).</li>
+</ul>
+<p><strong>Inspirisano:</strong> Windows Experience Index (Windows
+Vista, 2007), koji je ocenjivao svaki deo računara posebno; <em>Adjust
+for best performance</em> u Performance Options (Windows 2000/XP,
+2000–2001); automatska grafička podešavanja u PC igrama i NVIDIA GeForce
+Experience „Optimise” (Windows, 2013); Android Go edition, profil za
+malo memorije koji bira sam uređaj (Android 8.1, 2018); i imena Sound
+Blaster kartica kao mera zvuka iz ekrana za podešavanje DOS igara (DOS,
+devedesete).</p>
+<h2 id="6-koraci-kodiranja-i-procena">6. Koraci kodiranja i procena</h2>
+<p>Ovi koraci dolaze posle ostalih planiranih koraka; brojevi 400 do 411
+su sačuvani za ovaj posao.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>400</td>
+<td>Servis za prepoznavanje: CPUID / ARM ID registri, jezgra, memorija,
+framebuffer; rezultat u <code>ENV:Level</code></td>
+</tr>
+<tr class="even">
+<td>401</td>
+<td>Neo DOS komanda <code>LEVEL</code> (prikaz, <code>SET</code>, po
+delu) i <code>ENVARC:Level</code></td>
+</tr>
+<tr class="odd">
+<td>402</td>
+<td>Strana Podešavanja › Ovaj računar › Nivo sa oznakama po delu i
+izborima za pregazivanje</td>
+</tr>
+<tr class="even">
+<td>403</td>
+<td>Boot meni: Shift → <em>Pokreni sa profilom Minimum</em></td>
+</tr>
+<tr class="odd">
+<td>404</td>
+<td>Profil stola: veličina ekrana, efekti uključeni/isključeni, nivo
+Mira, prema nivou</td>
+</tr>
+<tr class="even">
+<td>405</td>
+<td>Profil zvuka u Sonic Weaponu: frekvencija, kanali, MIDI glasovi,
+veličina SoundFonta, reverb, sobe u stilu EAX-a (OpenAL Soft)</td>
+</tr>
+<tr class="odd">
+<td>406</td>
+<td>Profil keša i jezgara: veličine keša, prioritet pozadinskih poslova,
+pravilo pokretanja Linux kutije</td>
+</tr>
+<tr class="even">
+<td>407</td>
+<td>Prepoznavanje grafike kad drajveri postoje: verzija Vulkana /
+OpenGL-a, Zink, rezerva llvmpipe</td>
+</tr>
+<tr class="odd">
+<td>408</td>
+<td>Provera promene hardvera pri paljenju i poruka u jednom redu</td>
+</tr>
+<tr class="even">
+<td>409</td>
+<td>ARM nivoi (Pi 3/4, Pi 5, najjači ARM), neprovereno dok ARM tester ne
+javi</td>
+</tr>
+<tr class="odd">
+<td>410</td>
+<td>IDE/PATA drajver za disk (legacy režim) za računare stare
+generacije, pored planiranog AHCI drajvera</td>
+</tr>
+<tr class="even">
+<td>411</td>
+<td>SCSI/SAS drajver (klasa LSI / Adaptec, <em>treba proveriti</em>) za
+radne stanice stare i srednje generacije</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>8 čovek-meseci</strong>: prepoznavanje 1,
+<code>LEVEL</code> i Podešavanja 1, sto i paljenje 0,5, profil zvuka 1,
+keš, jezgra i Linux kutija 0,5, prepoznavanje grafike 0,5, ARM 0,5,
+IDE/PATA drajver 1,5, SCSI/SAS drajver 1,5. Svaki korak sa testom
+paljenja ili testom snimka ekrana. Demo i video: planirani za neku
+kasniju prekretnicu, po pravilu za renderovanje (samo na
+prekretnicama).</p>
+<h2 id="konceptni-hardver-odvojeno">Konceptni hardver (odvojeno)</h2>
+<p>Neo 500, 2000 i 4000 i NeoPocket (konceptni hardver) nisu deo ovih
+nivoa. Njihove planirane specifikacije su samo u <a
+href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>.</p>
+<p>Vidi i <a href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <a
+href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>, <a
+href="MUSIC.sr.html">MUSIC.sr.md</a>, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="TEST-MACHINES.sr.html">TEST-MACHINES.sr.md</a>.</p>
+</body>
+</html>

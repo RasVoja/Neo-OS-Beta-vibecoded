@@ -70,7 +70,7 @@ Scores: ●●●●● best of the three · ●○○○○ weakest. A score fo
 - **Windows 11:** Windows Update is automatic but forced, with restarts; programs from the Store, from websites and from winget, each updated its own way.
 - **Linux:** one package manager updates everything; Flatpak for desktop programs; rare breakage on major upgrades.
 - **NBPOS today:** a live ISO; nothing to maintain yet.
-- **NBPOS target:** Grunch Renewal updates the system as a whole with a way back, DeLorean shows the past before you restore it, settings as versions in `ENV:`, an installer that can undo what it added.
+- **NBPOS target:** Grunch Renewal updates the system as a whole with a way back, Time Traveller shows the past before you restore it, settings as versions in `ENV:`, an installer that can undo what it added.
 
 ## 7. Learning and workflow value
 
@@ -88,7 +88,7 @@ What NBPOS plans that neither Windows 11 nor a usual Linux desktop does out of t
 - Startup Editor with the cost of every line
 - Open Translation by right-click, offline (LibreTranslate class, not a cloud service)
 - Smart Drop that shows what it will do before you let go
-- DeLorean: see the past before you go back to it
+- Time Traveller: see the past before you go back to it
 - Settings as versions in `ENV:`
 - Widgets as a screen behind the programs
 - Neo Zen: size, start time and memory checked on every change (step 391)

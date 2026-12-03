@@ -146,7 +146,8 @@ Calculator tiles, drawn through a back buffer (no flicker); Dijana on
 the Bar, with tips after errors and a good night at shutdown; the Neo
 menu (About, Help, Restart, Shut down; Ctrl + both Neo keys restarts as
 on the Amiga); windows close with their close box, minimize to the Bar
-and are listed on it.</li>
+and are listed on it, change size by their edges and corner, and a
+double click on the title bar maximizes them.</li>
 <li>Bootable hybrid ISO for BIOS and UEFI (GRUB, Multiboot2), tested in
 CI with SeaBIOS and OVMF.</li>
 <li>The desk on the screen the boot loader sets up (UEFI GOP or
@@ -265,9 +266,9 @@ menu, command palette, then the Neo Silver look.</li>
 <ul>
 <li>Renewal (one signed A/B update with one-click return), Chronos
 (snapshots, "back to yesterday"), Lock (per-app privacy, outgoing
-traffic log), DeLorean (backups and restore, the earlier name Keeper, <a
-href="BACKUP.html">BACKUP.md</a>), Find (one local index), Treasury
-(open-source app catalogue with reproducible builds).</li>
+traffic log), Time Traveller (backups and restore, the earlier name
+Keeper, <a href="BACKUP.html">BACKUP.md</a>), Find (one local index),
+Treasury (open-source app catalogue with reproducible builds).</li>
 <li>Linux box (applications domain) for Flatpak and POSIX programs;
 Bridge (FEX/Box64, Wine, Proton) on ARM; Android room (1.1).</li>
 <li>Native networking, audio and storage drivers for common hardware;
@@ -388,7 +389,7 @@ test build (<a href="RESIDENTS.html">RESIDENTS.md</a>).</li>
 temperature), Map, Shell, Neo BASIC, Quill, Abacus, Letter (mail),
 Browser, Album, Gramophone, Cinema, Calendar and contacts, Keyring,
 Arcade (emulators and boxes, with a Classic Mac emulator: <a
-href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>), DeLorean,
+href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>), Time Traveller,
 Readers.</li>
 <li>Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen
 and a beatmaker, tracker exchange (<a href="MUSIC.html">MUSIC.md</a>);
@@ -730,8 +731,8 @@ AmigaOS <code>SAY</code> and the <code>SPEAK:</code> handler (Commodore,
 the system is a signed read-only layer, so what is yours is documents
 and settings; every program keeps its settings in its own isolated
 <code>ENV:</code> folder, the last 10 versions are kept for one-click
-rollback, DeLorean backs up <code>ENVARC:</code> first, Syncthing can
-carry it to your other computers, and an update never touches it.
+rollback, Time Traveller backs up <code>ENVARC:</code> first, Syncthing
+can carry it to your other computers, and an update never touches it.
 <strong>First piece in the ISO (steps 134 to 136):</strong>
 <code>SETENV</code>, <code>SETENV SAVE</code>, <code>GETENV</code>,
 <code>ENV</code>, <code>ENVARC</code> in Neo DOS, <code>ENVARC:</code>
@@ -995,6 +996,46 @@ Minter, 1995), Exact Audio Copy (1998) and AccurateRip (2002).</li>
 <li>Coding steps 310 to 315, about 6 person-months. No new
 programs.</li>
 </ul>
+<p><strong>Widget mode, the music widget, media keys and Sonic
+Weapon</strong> (added 29 November 2026; details in <a
+href="WIDGETS.html">WIDGETS.md</a> and <a href="MUSIC.html">MUSIC.md</a>,
+M8)</p>
+<ul>
+<li><strong>Every program has a widget form [lite]:</strong> not only
+iconify; minimise a native or supported program and it becomes a small
+live, clickable widget on the desk (small and large face, declared in
+the program's manifest and its icon's tool types); a program and its
+tile are one thing. Inspired by: BeOS Replicants (Be Inc., 1998),
+Android widgets (Google, 2009), Amiga Workbench tool types (Commodore,
+1985).</li>
+<li><strong>The music player as a widget [lite]:</strong> Gramophone
+minimised is a small player like a phone's home-screen music widget:
+cover, title, play/pause, next and previous, seek, shuffle and repeat;
+looks for every theme and skins <em>Pocket</em>, <em>Deck</em>,
+<em>Classic</em>; one widget for every MPRIS player in the Linux box
+too. Inspired by: Winamp (Nullsoft, 1997), AmigaAMP (Amiga, 1997; to be
+checked), the Marshall London phone's music player (Marshall, 2016; to
+be checked).</li>
+<li><strong>Multimedia keys [lite]:</strong> the USB HID Consumer Page
+(Volume Up/Down, Mute, Play/Pause, Next, Previous, Shuffle, Repeat,
+Eject) and Bluetooth AVRCP, sent to the player that played last; a
+software version as a mini widget next to the clock or in the Neo menu;
+<code>PLAY</code>, <code>NEXT</code>, <code>VOLUME</code> in Neo DOS;
+basic <strong>offline voice commands</strong> (Play, Pause, Next, Volume
+up/down) by push-to-talk. Motto: <em>Music everywhere, always.</em>
+Inspired by: the Apple Pro Keyboard (Apple, 2000), the Amiga keyboard
+(Commodore, 1985).</li>
+<li><strong>Sonic Weapon, the sound system [lite]:</strong> from a Sound
+Blaster 16 to ASIO-class pro cards: HDA, AC'97, USB Audio → ALSA →
+PipeWire; finds the card and its best mode by itself (bit depth, rate,
+channels, the output plugged in), <em>Everyday</em> and <em>Studio</em>
+profiles chosen for you, one Settings › Sound page, <code>AUDIO</code>
+and <code>AUDIO:</code> in Neo DOS. Motto: <em>"Low end sound chip
+required, best sound given always."</em> Inspired by: Amiga AHI (Martin
+Blom, 1996), ALSA (Linux, 1998), PipeWire (Linux, 2017).</li>
+<li>Coding steps 325 to 332, about 16 person-months. No new
+programs.</li>
+</ul>
 <p><strong>Plan 9 ideas</strong> (added 28 November 2026, homage to Plan
 9 from Bell Labs and to Ed Wood's film <em>Plan 9 from Outer
 Space</em>)</p>
@@ -1156,17 +1197,22 @@ handlers (AmigaOS, 1985).</li>
 <li>Coding steps 333 to 344, about 58 person-months (graphics 20, Retro
 PC 4, file systems 34).</li>
 </ul>
-<p><strong>DeLorean, backup and restore</strong> (added 29 November
-2026; details in <a href="BACKUP.html">BACKUP.md</a>)</p>
+<p><strong>Time Traveller, backup and restore</strong> (added 29
+November 2026; details in <a href="BACKUP.html">BACKUP.md</a>)</p>
 <ul>
-<li><strong>DeLorean [lite]</strong> is the backup program (the earlier
-name Keeper), drawn as a time-travelling car that drives forward while
-it backs up and back while it restores. It saves only what is yours:
+<li><strong>Time Traveller [lite]</strong> is the backup program (the
+earlier name Keeper), drawn as our own retro-futuristic car that drives
+forward while it backs up and turns into a Victorian time machine (after
+H. G. Wells, <em>The Time Machine</em>, 1895) that travels back while it
+restores. Named DeLorean in the plan until 29 November 2026; that name
+is not used (protected mark), and <em>Time Machine</em> is Apple's
+(2007), so it is only credited as an inspiration. Both new names are to
+be checked before 1.0. It saves only what is yours:
 <code>ENV:</code>/<code>ENVARC:</code> settings, <code>DOCS:</code>, the
 documents and layout of the Desk, <code>TEMP:</code> if you tick it, and
 the list of installed programs; never the system, which is a signed
 read-only layer.</li>
-<li><strong>One file</strong> (<code>.delorean</code>, tar and zstd)
+<li><strong>One file</strong> (<code>.timetrip</code>, tar and zstd)
 that any system can open, with a manifest, the date, a small picture of
 the Desk, checksums and optional PAR2 and password; split under 4 GB for
 FAT32 sticks; to USB, CD/DVD/Blu-ray,
@@ -1178,19 +1224,20 @@ and a <strong>preview</strong> of how things should look (the Desk
 picture from the backup beside today's, and a list of what changes),
 confirm <strong>twice</strong> (the second names the date), and a
 <strong>return ticket</strong> undoes it in one click. Single files and
-one program's settings too; the Installer offers a DeLorean file after a
-fresh install, and old settings are converted by their <code>ENV:</code>
-versions on upgrade.</li>
-<li><strong>DeLorean Rescue</strong>, apart and only for emergencies: a
-partition image and GPT backup from the boot menu or the USB stick when
-the system cannot start, in a red frame with a double confirmation.</li>
+one program's settings too; the Installer offers a Time Traveller file
+after a fresh install, and old settings are converted by their
+<code>ENV:</code> versions on upgrade.</li>
+<li><strong>Time Traveller Rescue</strong>, apart and only for
+emergencies: a partition image and GPT backup from the boot menu or the
+USB stick when the system cannot start, in a red frame with a double
+confirmation.</li>
 <li>Inspired by: Amiga Backup Version 3 (AmigaOS 3.2, 2020s), BackUp by
 Onyxsoft (AmigaOS 2.04, 1990s), AMI-Back and Diavolo Backup (Amiga,
 1990s), DiskPart and Amiga Guardian (Amiga, 2020s), Video Backup System
 (Amiga, 1990s), Time Machine (macOS 10.5, 2007); exact years to be
 checked (<a href="BACKUP.html">BACKUP.md</a>).</li>
 <li>Coding steps 361 to 365, about 10 person-months. No new programs:
-Keeper grows into DeLorean.</li>
+Keeper grows into Time Traveller.</li>
 </ul>
 <p><strong>Help, tutorial and "If you are coming from…"</strong> (added
 29 November 2026; details in <a href="HELP.html">HELP.md</a>)</p>
@@ -1268,8 +1315,8 @@ browser (pairing code, home network first, never a company cloud);
 by: Friend OS (Friend Software Labs, 2014/2017), FlowOS (web desktop,
 2020s), noVNC (2010).</li>
 <li><strong>Home Server [lite]:</strong> a mode of Settings and Cabinet:
-mirrored disks, <code>NAS:</code> shares, Jellyfin, house backups
-(DeLorean), <strong>Buddy Backup</strong> to a friend's NBPOS, no online
+mirrored disks, <code>NAS:</code> shares, Jellyfin, house backups (Time
+Traveller), <strong>Buddy Backup</strong> to a friend's NBPOS, no online
 account ever. Inspired by: HexOS (Eshtek, 2024), TrueNAS SCALE (2022),
 CrashPlan (Code42, 2007).</li>
 <li><strong>Guests [lite]:</strong> free systems (Haiku, AROS, FreeDOS,
@@ -1369,7 +1416,7 @@ Press Desk, Lilac Pad, Turbo Black, Night Cat</td>
 <td>Lite, one theme file each (<a href="THEMES.html">THEMES.md</a>)</td>
 </tr>
 <tr class="even">
-<td>Pro tools: Chronos, Renewal, Lock, DeLorean (Keeper), Find,
+<td>Pro tools: Chronos, Renewal, Lock, Time Traveller (Keeper), Find,
 Treasury</td>
 <td>Lite (section 3 above)</td>
 </tr>
@@ -1554,9 +1601,9 @@ and the Startup Editor with the cost of every line</li>
 update</li>
 <li>One video, three jobs: lossless master, proxies and AV1 delivery in
 FilmCraft, <em>Convert to…</em> by right-click on any video</li>
-<li>DeLorean: a restore that shows the past before you go there (the
-Desk then and now, a list of changes), two confirmations and a return
-ticket, in a file any system can open</li>
+<li>Time Traveller: a restore that shows the past before you go there
+(the Desk then and now, a list of changes), two confirmations and a
+return ticket, in a file any system can open</li>
 <li>Help that knows where you came from: one search for help, menus,
 Settings and files, and <em>If you are coming from…</em> pages for
 Windows, Mac, Linux, Amiga and the 8-bit classics</li>
@@ -1577,8 +1624,8 @@ fun:</strong> games, retro, Hidden Treasure.</li>
 <li>Slogans that go with it: <em>Just open the toolbox and work.</em> ·
 <em>The best files are yours to view, use and make.</em> · <em>Jack of
 all trades.</em> · <em>Easy keeping of your data.</em> · <em>A trip
-through time: back to the past, easy; back to the future.</em>
-(DeLorean, <a href="BACKUP.html">BACKUP.md</a>)</li>
+through time: back to the past, easy; back to the future.</em> (Time
+Traveller, <a href="BACKUP.html">BACKUP.md</a>)</li>
 <li>Where it appears: under the title of the README and in the brochure;
 on the <strong>splash screen</strong> under the name <em>Neo Boing
 Platinum OS</em> (small type, planned with the platinum piece, <a
