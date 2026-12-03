@@ -214,19 +214,32 @@ New in this build: `GRAB`, `RECORD` and a `TEMP:` that cleans itself ([SCREEN-RE
 | # | Try | Expect |
 | --- | --- | --- |
 | 1 | `GRAB` | `The screen is in TEMP:grab-001.qoi`, at once (under a second) |
-| 2 | `DIR TEMP:` | `t/grab-001.qoi`, about 100 to 300 KB at 1920 x 1080 |
+| 2 | `DIR TEMP:` | `t/grab-001.qoi`, about 50 to 150 KB at 1920 x 1080 (65 KB is right) |
 | 3 | `RECORD 20`, then drag a window, open the Neo menu, type in Neo DOS | everything stays smooth while it records |
 | 4 | `RECORD` while it runs, then again after 20 s | `Recording take 01: N pictures so far`, then `Take 01 has N pictures` (about 100; fewer means the PC is slower than 5 a second at this size, tell us N) |
 | 5 | `RECORD 10 10` | about 100 pictures in 10 s; `RECORD STOP` in the middle stops it |
 | 6 | `TEMP` | the files, the KiB they take and `RAM: has ... MiB free` |
 | 7 | `TEMP CLEAN`, then `TEMP` | `TEMP: is empty now (N files deleted)`, then 0 files |
 | 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` is empty after the restart |
-| 9 | `TYPE T:nothing`, then `T:` alone, then `ASSIGN` | `T:` is the same place as `TEMP:`; alone it lists `RAM:t/`; ASSIGN shows `TEMP:` and `T:` |
+| 9 | `TYPE T:nothing`, then `T:` alone, then `ASSIGN` | `RAM:t/nothing: no such file` and the line `(TEMP: and T: are both RAM:t/...)`: the file does not exist, the point is that `T:` became `RAM:t/`; alone it lists `RAM:t/`; ASSIGN shows `TEMP:` and `T:` |
 | 9b | `TEMPHOURS`, `TEMPHOURS 2`, then `RESTART` | the hours; `Saved TEMPHOURS=2`; the PC starts again |
 | 10 | Click the small three-colour button left of `US` on the Bar, three times | ICE, then Roots, then Neo Silver again; Dijana names each |
 | 11 | Neo menu › Look (Izgled), three times | the same three looks; the item names the next one |
 
 The same as a list: 1) GRAB answers at once; 2) DIR TEMP: shows the picture; 3) the desk stays smooth during RECORD 20; 4) RECORD tells the count, about 100 for 20 s; 5) RECORD 10 10 gives about 100, RECORD STOP stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8) TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like TEMP:; 10) the look button on the Bar goes ICE, Roots, Silver; 11) Neo menu › Look does the same.
+
+## 4m. Recorder fixes after the S-151b test (3 December 2026)
+
+What changed: pictures come from the desk in RAM, not from video memory, so a picture takes milliseconds instead of about a second; a take lasts the seconds asked for.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RECORD 10 10`, wait 12 s, then `RECORD` | `Take NN has` about 100 pictures and `They took 9.9 s: 10.0 pictures a second (asked for 10)` |
+| 2 | `RECORD 20`, then `RECORD` at once, then again after 20 s | first `Recording take NN: N pictures so far`, then `Take NN has` about 100 and the `They took ...` line |
+| 3 | `GRAB`, `DIR TEMP:` | about 50 to 150 KB; the pointer's arrow is in the picture |
+| 4 | `TYPE T:nothing` | `RAM:t/nothing: no such file` and `(TEMP: and T: are both RAM:t/; TEMP lists what is there)` |
+
+The same as a list: 1) RECORD 10 10 gives about 100 pictures in 10 s; 2) RECORD tells the count while it runs and the real rate after; 3) GRAB is 50 to 150 KB with the arrow; 4) T: is RAM:t/, and Neo DOS says so.
 
 ## 4l. Faster boot and the boot screen (3 December 2026, steps 444 to 446)
 

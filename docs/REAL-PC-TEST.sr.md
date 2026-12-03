@@ -214,19 +214,32 @@ Novo u ovom buildu: `GRAB`, `RECORD` i `TEMP:` koji se sam čisti ([SCREEN-RECOR
 | # | Probaj | Očekuj |
 | --- | --- | --- |
 | 1 | `GRAB` | `The screen is in TEMP:grab-001.qoi`, odmah (ispod sekunde) |
-| 2 | `DIR TEMP:` | `t/grab-001.qoi`, oko 100 do 300 KB na 1920 x 1080 |
+| 2 | `DIR TEMP:` | `t/grab-001.qoi`, oko 50 do 150 KB na 1920 x 1080 (65 KB je ispravno) |
 | 3 | `RECORD 20`, pa pomeraj prozor, otvori Neo meni, kucaj u Neo DOS-u | sve ostaje glatko dok snima |
 | 4 | `RECORD` dok snima, pa ponovo posle 20 s | `Recording take 01: N pictures so far`, pa `Take 01 has N pictures` (oko 100; manje znači da je PC sporiji od 5 u sekundi na toj veličini, javi nam N) |
 | 5 | `RECORD 10 10` | oko 100 slika za 10 s; `RECORD STOP` u sredini ga zaustavlja |
 | 6 | `TEMP` | fajlovi, koliko KiB zauzimaju i `RAM: has ... MiB free` |
 | 7 | `TEMP CLEAN`, pa `TEMP` | `TEMP: is empty now (N files deleted)`, pa 0 fajlova |
 | 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` je prazan posle restarta |
-| 9 | `TYPE T:nista`, pa `T:` sam, pa `ASSIGN` | `T:` je isto mesto kao `TEMP:`; sam pokazuje `RAM:t/`; ASSIGN pokazuje `TEMP:` i `T:` |
+| 9 | `TYPE T:nista`, pa `T:` sam, pa `ASSIGN` | `RAM:t/nista: no such file` i red `(TEMP: and T: are both RAM:t/...)`: fajl ne postoji, poenta je da je `T:` postao `RAM:t/`; sam pokazuje `RAM:t/`; ASSIGN pokazuje `TEMP:` i `T:` |
 | 9b | `TEMPHOURS`, `TEMPHOURS 2`, pa `RESTART` | sati; `Saved TEMPHOURS=2`; PC se ponovo pokreće |
 | 10 | Klikni malo dugme sa tri boje levo od `US` na Traci, tri puta | ICE, pa Roots, pa opet Neo Srebro; Dijana kaže svako ime |
 | 11 | Neo meni › Izgled, tri puta | ista tri izgleda; stavka kaže ime sledećeg |
 
 Isto kao spisak: 1) GRAB odgovara odmah; 2) DIR TEMP: pokazuje sliku; 3) Sto ostaje gladak tokom RECORD 20; 4) RECORD kaže broj, oko 100 za 20 s; 5) RECORD 10 10 daje oko 100, RECORD STOP zaustavlja; 6) TEMP pokazuje fajlove i slobodan RAM; 7) TEMP CLEAN ga prazni; 8) TEMPHOURS menja starost, restart prazni TEMP:; 9) T: radi kao TEMP:; 10) dugme za izgled na Traci ide ICE, Roots, Srebro; 11) Neo meni › Izgled radi isto.
+
+## 4m. Popravke snimača posle testa S-151b (3. decembar 2026)
+
+Šta je promenjeno: slike se uzimaju sa Stola u RAM-u, ne iz video memorije, pa slika traje milisekunde umesto oko sekunde; snimak traje onoliko sekundi koliko je traženo.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RECORD 10 10`, sačekaj 12 s, pa `RECORD` | `Take NN has` oko 100 slika i `They took 9.9 s: 10.0 pictures a second (asked for 10)` |
+| 2 | `RECORD 20`, pa odmah `RECORD`, pa opet posle 20 s | prvo `Recording take NN: N pictures so far`, pa `Take NN has` oko 100 i red `They took ...` |
+| 3 | `GRAB`, `DIR TEMP:` | oko 50 do 150 KB; strelica miša je na slici |
+| 4 | `TYPE T:nista` | `RAM:t/nista: no such file` i `(TEMP: and T: are both RAM:t/; TEMP lists what is there)` |
+
+Isto kao lista: 1) RECORD 10 10 daje oko 100 slika za 10 s; 2) RECORD kaže broj dok snima i stvarnu brzinu posle; 3) GRAB je 50 do 150 KB sa strelicom; 4) T: je RAM:t/, i Neo DOS to kaže.
 
 ## 4l. Brži boot i ekran pri paljenju (3. decembar 2026, koraci 444 do 446)
 

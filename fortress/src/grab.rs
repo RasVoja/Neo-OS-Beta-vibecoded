@@ -149,13 +149,63 @@ pub fn unqoi(data: &[u8]) -> Option<(u32, u32, Vec<u32>)> {
     (px.len() == n).then_some((w, h, px))
 }
 
-/// One picture of the whole screen (all of it, not only the desk), as QOI.
-fn picture() -> Option<Vec<u8>> {
+/// Where pictures are read from: an address, width, height and bytes
+/// from one line to the next.
+struct Source {
+    at: u64,
+    w: u64,
+    h: u64,
+    pitch: u64,
+    /// The display service's back buffer (true), or the framebuffer.
+    back: bool,
+}
+
+/// The display service's back buffer when it runs (plain RAM: fast), or
+/// else the whole framebuffer. Reading video memory back is slow on real
+/// cards: on the test PC (3 December 2026) one 1920 x 1080 picture took
+/// about a second, so `RECORD 10 10` gave 10 pictures instead of 100.
+fn source() -> Option<Source> {
+    if let Some((at, w, h)) = display::back() {
+        return Some(Source { at, w, h, pitch: w * 4, back: true });
+    }
     let fb = display::view(display::find()?);
     let (w, h, pitch) = display::mode();
-    Some(qoi(w as u32, h as u32, |x, y| {
-        // Inside the screen's memory, which `view` mapped whole.
-        unsafe { ((fb + y as u64 * pitch + 4 * x as u64) as *const u32).read_volatile() }
+    Some(Source { at: fb, w, h, pitch, back: false })
+}
+
+impl Source {
+    fn pixel(&self, x: u32, y: u32) -> u32 {
+        // Inside the buffer, which is mapped whole.
+        unsafe { ((self.at + y as u64 * self.pitch + 4 * x as u64) as *const u32).read_volatile() & 0xFF_FFFF }
+    }
+}
+
+/// The arrow laid on pictures from the back buffer (the display service
+/// draws its arrow only on the screen): 0 outside, 1 its black edge, 2
+/// its white inside. The tip is at (0, 0).
+fn arrow(dx: i64, dy: i64) -> u8 {
+    if !(0..17).contains(&dy) || dx < 0 {
+        return 0;
+    }
+    let edge = dy * 2 / 3;
+    if dx > edge {
+        0
+    } else if dx == 0 || dx == edge || dy == 16 {
+        1
+    } else {
+        2
+    }
+}
+
+/// One picture of the screen as QOI: the desk with the pointer's arrow
+/// (from the back buffer), or the whole framebuffer.
+fn picture() -> Option<Vec<u8>> {
+    let src = source()?;
+    let (px, py, _) = if src.back { crate::pointer::position() } else { (-100, -100, 0) };
+    Some(qoi(src.w as u32, src.h as u32, |x, y| match arrow(x as i64 - px, y as i64 - py) {
+        1 => 0x000000,
+        2 => 0xFFFFFF,
+        _ => src.pixel(x, y),
     }))
 }
 
@@ -242,38 +292,47 @@ pub fn elapsed() -> u64 {
     b.saturating_sub(a) * 1000 / crate::arch::HZ as u64
 }
 
-/// The recorder thread: a picture every 1/fps second, by the timer.
+/// The recorder thread: a picture every 1/fps second, by the timer, for
+/// `seconds` of time. A computer slower than `fps` skips the pictures it
+/// is late for, so the take still lasts as long as asked (it used to take
+/// fps x seconds pictures however long that took).
 fn recorder() {
     let plan = PLAN.load(Ordering::Relaxed);
     let (fps, seconds, to) = (plan & 0xFF, plan >> 8 & 0xFFFF, plan >> 24 & 1);
     let take = (TAKE.load(Ordering::Relaxed) - 1) % 99 + 1;
-    let frames = (fps * seconds).min(MAX_FRAMES);
     let hz = crate::arch::HZ as u64;
     let start = sched::TICKS.load(Ordering::Relaxed);
+    let end = start + seconds * hz;
     STARTED.store(start, Ordering::Relaxed);
     LAST.store(start, Ordering::Relaxed);
-    for frame in 1..=frames {
-        if STOP.load(Ordering::Relaxed) {
-            break;
-        }
+    let mut frame = 0;
+    // The picture due now: the n-th is due at start + n/fps seconds.
+    let mut slot = 0;
+    while frame < MAX_FRAMES && !STOP.load(Ordering::Relaxed) {
         let Some(data) = picture() else {
             ENDED.store(2, Ordering::Relaxed);
             break;
         };
+        frame += 1;
         let name = frame_name(take, frame);
         if store(to, core::str::from_utf8(&name).unwrap_or("t/rec.qoi"), &data).is_err() {
             ENDED.store(1, Ordering::Relaxed);
             break;
         }
         FRAMES.store(frame, Ordering::Relaxed);
-        LAST.store(sched::TICKS.load(Ordering::Relaxed), Ordering::Relaxed);
-        // The next picture is due at start + frame/fps seconds; a slow one
-        // is not caught up, the take is simply a little shorter in frames.
-        let due = start + frame * hz / fps;
         let now = sched::TICKS.load(Ordering::Relaxed);
-        if due > now {
-            sched::sleep(due - now);
+        LAST.store(now, Ordering::Relaxed);
+        // The next slot that is still ahead; slots a slow picture used up
+        // are skipped.
+        slot += 1;
+        while start + slot * hz / fps <= now && slot < fps * seconds {
+            slot += 1;
         }
+        let due = start + slot * hz / fps;
+        if slot >= fps * seconds || due >= end {
+            break;
+        }
+        sched::sleep(due - now);
     }
     RUNNING.store(false, Ordering::Release);
 }
@@ -295,24 +354,25 @@ pub fn self_test() -> (bool, alloc::string::String) {
         *bw == w && *bh == h && (0..h).all(|y| (0..w).all(|x| px[(y * w + x) as usize] == pattern(x, y)))
     });
     let mut screen = alloc::string::String::from("no screen");
-    if let (Some(fb), Some(pic)) = (display::find(), picture()) {
-        let fb = display::view(fb);
-        let (sw, sh, pitch) = display::mode();
-        let same = unqoi(&pic).is_some_and(|(bw, bh, px)| {
+    if let (Some(src), Some(pic)) = (source(), picture()) {
+        let (sw, sh) = (src.w, src.h);
+        let (px, py, _) = if src.back { crate::pointer::position() } else { (-100, -100, 0) };
+        let same = unqoi(&pic).is_some_and(|(bw, bh, px_)| {
             bw as u64 == sw
                 && bh as u64 == sh
-                && (0..sh).step_by(7).all(|y| {
-                    (0..sw).step_by(5).all(|x| {
-                        let p = unsafe { ((fb + y * pitch + 4 * x) as *const u32).read_volatile() } & 0xFF_FFFF;
-                        px[(y * sw + x) as usize] == p
+                && (0..sh as u32).step_by(7).all(|y| {
+                    (0..sw as u32).step_by(5).all(|x| {
+                        arrow(x as i64 - px, y as i64 - py) != 0
+                            || px_[(y as u64 * sw + x as u64) as usize] == src.pixel(x, y)
                     })
                 })
         });
         ok &= same;
         screen = alloc::format!(
-            "the {}x{} screen in {} KiB{}",
+            "the {}x{} {} in {} KiB{}",
             sw,
             sh,
+            if src.back { "desk (back buffer)" } else { "screen" },
             pic.len() / 1024,
             if same { "" } else { ", NOT the same" }
         );
