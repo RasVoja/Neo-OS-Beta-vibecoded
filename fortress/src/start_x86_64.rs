@@ -159,7 +159,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         kprintln!("Command line: {}", cmdline);
     }
     kprintln!("Clock: {}", clock::describe());
-    boot_time("Fortress is up");
+    boot_time("the kernel is up");
     kprintln!("Fortress is up.");
 
     for word in cmdline.split(' ') {
