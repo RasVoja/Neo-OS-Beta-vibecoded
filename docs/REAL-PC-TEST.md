@@ -24,6 +24,29 @@ The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes late
 
 The full estimate, with programs, games, emulators and local models, is in [FEATURES.md, section 4](FEATURES.md#4-performance-on-todays-hardware-estimate). Your report turns these estimates into measurements.
 
+## Test build names
+
+A test build's file name is short; the same facts, spelled out, are in About and in `VER`.
+
+`NBPOS-0.1-dev_NDOS-0.7_F-0.1.0_S-138_8762116_2026-11-30.iso` means:
+
+| Part | Means |
+| --- | --- |
+| NBPOS-0.1-dev | Neo Boing Platinum OS, release 0.1-dev |
+| NDOS-0.7 | Neo DOS 0.7 |
+| F-0.1.0 | Fortress (the kernel) 0.1.0 |
+| S-138 | the last roadmap step done: 138 |
+| 8762116 | the build: the commit on `main` it was made from |
+| 2026-11-30 | the build date |
+
+Test builds so far:
+
+| Build | Date | What is new |
+| --- | --- | --- |
+| 136a3f5 | 2026-11-30 | About and Help pages, AVAIL per volume, Restart fixes |
+| bd0c3c4 | 2026-11-30 | fifth report fixes: About shows CPU and RAM, MEM in GB first, Neo DOS in the Neo menu, Help runs commands |
+| 8762116 | 2026-11-30 | Serbian Cyrillic keyboard, mouse wheel in Neo DOS |
+
 ## 1. Write the image
 
 Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
@@ -69,7 +92,8 @@ Photograph every page of `BOOTLOG` and the output of `USB` and `PCI`, then type 
 | In Neo DOS type `abc`, then Ctrl+X | the line is cleared (AmigaDOS); Ctrl+A and Ctrl+E go to its start and end, Ctrl+C drops it with `***Break` | which key did nothing |
 | The number pad, Page Up/Down, F1 to F4 | the number pad types digits (Num Lock is taken as on); the others do nothing yet but no longer type stray letters | |
 | Open a program window (Neo menu, About; or `RUN hello-window`), click its X | it closes; click X twice on a program that hangs: it closes anyway | a photo if a window stays |
-| `CPU` | on the Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 cores, two threads each), each with some jobs from the boot self-test (`neo.test`) or 0 on a normal start | the output of `CPU` and `BOOTLOG SMP` |
+| `CPU` | on the Threadripper PRO 3945WX: **24 processors running of 24 listed** (12 cores, two threads each), each with some jobs from the boot self-test (`neo.test`) or 0 on a normal start (already checked in earlier reports, like `USB`) | the output of `CPU` |
+| `BOOTLOG SMP` (new test) | one line: **SMP: 24 processors listed, 24 running (local APIC IDs …)**, with no "did not start" and no "only the first is used" | a photo of that line |
 | Drag a window around quickly | smoother than before: the screen is now written in bursts (write-combining) | say if it got worse, or if the picture tears |
 
 If the PC hangs or resets right after the line `Timer running at 100 Hz`, the other processors are the cause: press `e` in the GRUB menu, add ` neo.onecpu` to the end of the `multiboot2` line and press F10; report it.
@@ -78,13 +102,13 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 
 | Try | Expect | If not, send |
 | --- | --- | --- |
-| `CPU` | the last line: **24 of 24 with a block, TSS and syscall stack of their own** | the output of `CPU` and `BOOTLOG SMP` |
+| `CPU` | the last line: **24 of 24 with a block, TSS and syscall stack of their own** | the output of `CPU` |
 | Drag a program window (`RUN hello-window`) quickly | it follows the arrow; the program does not draw it again | say if it lags or leaves traces |
-| Click the screen box (the third box from the right on the title bar), or press Neo+F | the window fills the screen, its pixels larger and sharp, on black | a photo |
+| Click the screen box (the third box from the right on the title bar), or press Win+F | the window fills the screen, its pixels larger and sharp, on black | a photo |
 | Pull the screen's title bar down, let go | the Desk shows above it, the screen stays where you let go | a photo |
-| Neo+M, Neo+M; the depth box at the right end | the screen goes behind the Desk and comes back | which key did nothing |
-| Neo+H, then Neo+Tab | the window slides into its button on the Bar, then out again | say if it jumps instead |
-| Neo+W | the front window closes (a program is asked first) | |
+| Win+M, Win+M; the depth box at the right end | the screen goes behind the Desk and comes back | which key did nothing |
+| Win+H, then Win+Tab | the window slides into its button on the Bar, then out again | say if it jumps instead |
+| Win+W | the front window closes (a program is asked first) | |
 
 ## 4d. What to try since steps 131 to 133 (29 November 2026)
 
@@ -104,6 +128,84 @@ If the PC hangs or resets right after the line `Timer running at 100 Hz`, the ot
 | restart, then `GETENV boja` | at start "ENV: has 1 setting from ENVARC:", then `plava` (on a PC whose disk is not a Neo disk, DH0: is in memory, so it is gone after power off) |
 | `UNSETENV SAVE boja` | "boja is gone from ENV: and ENVARC:" |
 | `VER`, `VER ALL` (step 137) | the release with the test build's date and commit; every program's version. **Put the `VER` lines in every report.** |
+
+## 4f. Test list for the build after the third report (30 November 2026)
+
+Tick each one and send a photo where it says so.
+
+1. `VER ALL`: the first line names the build (date, commit); every program has its version, `runner 0.2` whole (it was `runne`).
+2. `VER Neo DOS`, `VER neodos`, `VER kernel`, `VER ALL:` all answer.
+3. Neo menu › Restart: the screen shows `Restart: chipset warm reset...` and the PC starts again. If it switches off instead, photograph the last lines first.
+4. **Shift + Alt + Alt** (either Shift, both Alt keys) restarts; Ctrl+Alt+Del restarts. Write down which keyboard (USB or PS/2). Ctrl+Win+Esc only if your Win key is not locked.
+5. Neo menu › Shut down switches the PC off.
+6. `AVAIL` gives one line (what is free); `MEM` gives the table with GB and %.
+7. `PROCS` (and `TASKS`) start with "N processes: ..." and list them; the Meter tile says *Procesi · Processes*.
+8. `SETENV SAVE test hello`, then Restart, then `GETENV test` says `hello`.
+9. `BOOTLOG` shows every line; `BOOTLOG 2` one page; `BOOTLOG usb` the USB lines.
+10. `CPU` shows 24 of 24 on the Threadripper.
+11. Up and Down bring back earlier commands; a mistyped command gets "Did you mean".
+12. Windows: minimize and back from the Bar, close with X, drag by the title; Neo DOS over the Welcome window draws cleanly at the edge (photo).
+13. The clock on the Bar and the Clock tile tick.
+14. `AVAIL` lists RAM, `DH0:` (if there is a disk) and `BOOT:` read only; the Meter shows RAM in GB.
+15. `VER` says `Kernel: Fortress 0.1.0`.
+16. Neo menu › About shows the system, the build (date, commit) and the kernel version; Help shows the help page and a tip from Dijana (a new tip each time).
+17. On the USB stick, `guide/index.html` opens the guide on another computer.
+
+Next build (not in this one yet): window close animation, a close box on widgets, ICE Look and the look switch.
+
+## 4g. Test list for the build after the fifth report (30 November 2026)
+
+1. Neo menu › About: the processor's name, cores, threads and the RAM in GB (12 cores, 24 threads, 63.x GB on the Threadripper); `VER` shows the same two lines.
+2. `MEM` starts with "RAM: x GB of y GB in use (z%), w GB free.", the table follows under "Details".
+3. `AVAIL DH0:`, `AVAIL BOOT:`, `AVAIL RAM:` show only that one; under 1 GB in MiB only.
+4. The Meter shows the number of processes (label *Procesi · Proc.*).
+5. The Calculator is on the right, under the Meter.
+6. Close Neo DOS with X: it goes to the Bar. Neo menu › Neo DOS brings it back, in front.
+7. Neo menu › Help: click a line (for example MEM): Neo DOS comes to the front and runs it; Dijana sniffs about and answers.
+8. Ctrl+Alt+Del with the Del next to Home and End restarts; the digits above the letters type digits in Neo DOS and the Calculator. (No numeric keypad needed; skip the keypad if your keyboard has none.)
+9. Shift + Alt + Alt restarts (the soft reset to use; it needs no Win key).
+
+Next build: a faster Restart, window resize, ICE Look and the look switch.
+
+## 4h. Next build: Cyrillic and the wheel (30 November 2026)
+
+1. Left Alt + Shift twice: the Bar shows СР; Q W E type љ њ е; once more: US.
+2. A click on the Bar's layout box goes US › SR › СР › US.
+3. In Neo DOS type `bootlog`, then turn the wheel up over the window: older lines come back, a bar shows on the right; type a key: the live screen returns.
+
+## 4i. Next build: fixes from the sixth report (30 November 2026)
+
+1. Left Alt + Shift: SR; once more: US. Cyrillic (СР) is hidden until full Cyrillic support; a click on the Bar box goes US › SR › US.
+2. `AVAIL`: RAM shows GB first, then MiB.
+3. `AVAIL DH0:` says "(in memory: no Neo disk on this PC yet, gone at restart)". DH0: is not your SSD yet: there is no SSD/USB write driver; it is a 16 MiB disk in RAM.
+4. `SETENV SAVE test hello` adds a note that ENVARC: lasts until restart on this PC. After Restart, `GETENV test` saying "not set" is expected for now; RAD: (survives soft reset) or writing to the USB stick fixes it later.
+5. X on Neo DOS still sends it to the taskbar; the Neo menu brings it back. X will close it (and free the memory) once click-to-front comes.
+
+6. `CPU`: the processor count must match your CPU's threads (Threadripper 3945WX: 24). An older build once showed one fewer. Also `SMP` (new, or `BOOTLOG smp`): the start-up line "SMP: N processors listed, N running" and then the CPU list.
+7. `USB`: the list of USB devices (keyboard, mouse, hubs, the stick); compare with what is plugged in.
+
+8. Window size: over a window's right or bottom edge the pointer becomes a diagonal double arrow; drag the corner or an edge to make it larger or smaller; Neo DOS then shows more (or fewer) columns and rows. Double click the **title bar** (the strip with the name): it fills the desk; double click again: it comes back.
+
+9. ICE Look (step 149): in Neo DOS type `SETENV look ice`: the whole desk turns into QL colours (black desk, green title bars and Bar, red borders) while everything keeps running; **Win+L** or the Neo menu item **Izgled · Look** switches back and forth; `SETENV SAVE look ice` keeps it for the next start (until restart on a PC without a Neo disk).
+
+10. Roots look (steps 382, 385): `SETENV look roots`: sand windows, gold Bar, thin red, gold and green stripes; Win+L goes through Neo Silver, ICE and Roots; try `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`.
+
+## 4j. Reset keys and no keypad (2 December 2026)
+
+The soft reset is now **Shift + Alt + Alt** everywhere; the hard reset stays **left Shift + right Shift + Esc**. No test needs a numeric keypad.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Hold left Shift, press left Alt and right Alt (AltGr) | the PC restarts (soft reset) |
+| 2 | The same with the right Shift, and once with both Alt keys first, Shift last | it restarts each time |
+| 3 | Left Shift + right Shift + Esc | the PC restarts through the chipset (hard reset) |
+| 4 | Ctrl+Alt+Del (the Del next to Home and End) | it restarts |
+| 5 | Neo menu › Help | the line "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del" |
+| 6 | `HELP` in Neo DOS, `BOOTLOG restart` | the "Restart: Shift+Alt+Alt ..." part; the line "Restart keys: ..." |
+| 7 | Digits above the letters in Neo DOS (`CALC 12*3`) and on the Calculator tile | digits type and count as on a keypad |
+| 8 | If you have a PS/2 keyboard: 1 and 3 again | they work there too (new in this build) |
+
+The same as a list: 1) left Shift + left Alt + right Alt restarts; 2) also with the right Shift, and with Shift pressed last; 3) left Shift + right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the Help page names Shift+Alt+Alt; 6) Neo DOS `HELP` and `BOOTLOG restart` name the reset keys; 7) the top-row digits do everything a keypad does; 8) on PS/2, 1 and 3 work too.
 
 ## 5. Tell us
 

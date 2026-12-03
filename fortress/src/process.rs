@@ -111,6 +111,12 @@ pub enum Volume {
     Boot,
     /// `DH0:`, the first disk.
     Disk,
+    /// `RAM:`, the scratch disk in memory (memvol).
+    Ram,
+    /// `RAD:`, the kept disk in memory (memvol).
+    Rad,
+    /// Holds a volume's place when it is not there (DH0: with no disk).
+    Absent,
 }
 
 /// The bytes of an open file: in the boot image, or read from the disk.
@@ -514,10 +520,61 @@ pub fn exit(code: i64) -> ! {
     sched::exit()
 }
 
+/// The last program the kernel had to stop, for the Grim Reaper report in
+/// Neo DOS (`GURU`): name, reason, where, detail, the Guru Meditation
+/// number and how many programs were stopped since start.
+/// Inspired by: Guru Meditation (AmigaOS 1.x, 1985) and the Grim Reaper
+/// crash requester (AmigaOS 4.0, 2006).
+#[derive(Clone, Copy)]
+struct LastStop {
+    name: &'static str,
+    reason: &'static str,
+    pc: u64,
+    detail: u64,
+    code: u64,
+}
+
+static LAST_STOP: SpinLock<Option<LastStop>> = SpinLock::new(None);
+
+/// The Guru Meditation number of a program that was stopped: what went
+/// wrong (the CPU exception, or the exception class on ARM) and the low
+/// half of the address it happened at. Bit 31 of the first half stays
+/// clear: on the Amiga a set bit 31 meant a dead end, and a stopped
+/// program is not one, the system carries on.
+pub fn guru_number(code: u64, pc: u64) -> (u32, u32) {
+    ((code & 0x7fff_ffff) as u32, pc as u32)
+}
+
+/// The Grim Reaper report on the last stopped program, one field a line:
+/// `name`, `reason`, `at`, `detail`, `guru`, `stopped` (how many since
+/// start). Empty when no program was stopped.
+pub fn last_stop_text() -> alloc::string::String {
+    let Some(s) = *LAST_STOP.lock() else {
+        return alloc::string::String::new();
+    };
+    let (a, b) = guru_number(s.code, s.pc);
+    alloc::format!(
+        "name {}\nreason {}\nat {:#x}\ndetail {:#x}\nguru {:08X}.{:08X}\nstopped {}\n",
+        s.name,
+        s.reason,
+        s.pc,
+        s.detail,
+        a,
+        b,
+        STOPPED.load(Ordering::Relaxed)
+    )
+}
+
 /// A program did something it may not: report it and end that program only.
-/// `pc` is where it happened, `detail` the faulting address or error code.
-pub fn stop(reason: &str, pc: u64, detail: u64) -> ! {
-    crate::kprintln!("Program {} stopped: {} at {:#x} ({:#x})", sched::current_name(), reason, pc, detail);
+/// `code` says what happened (the CPU exception number on x86_64, the
+/// exception class on AArch64), `pc` is where it happened, `detail` the
+/// faulting address or error code.
+pub fn stop(reason: &'static str, code: u64, pc: u64, detail: u64) -> ! {
+    let name = sched::current_name();
+    crate::kprintln!("Program {} stopped: {} at {:#x} ({:#x})", name, reason, pc, detail);
+    let (a, b) = guru_number(code, pc);
+    crate::kprintln!("  Grim Reaper: Guru Meditation #{:08X}.{:08X}; the system carries on.", a, b);
+    *LAST_STOP.lock() = Some(LastStop { name, reason, pc, detail, code });
     STOPPED.fetch_add(1, Ordering::Relaxed);
     record_exit(STOPPED_CODE);
     sched::exit()

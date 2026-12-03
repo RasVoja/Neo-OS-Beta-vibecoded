@@ -462,6 +462,110 @@ panel maske tastature koji svaki program može da popuni (K29).
 <strong>Koraci 376 do 378 i 381</strong> (<a
 href="THEMES.sr.html">THEMES.sr.md</a>); skinovi Arkadne sale su koraci
 379 i 380 (<a href="GAMES.sr.html">GAMES.sr.md</a>).</p>
+<h2 id="traka-napretka-prati-temu-dodato-2-decembra-2026">Traka napretka
+prati temu (dodato 2. decembra 2026)</h2>
+<p><strong>Danas, u kodu:</strong> jedina traka napretka u NBPOS Lite je
+ona u prozoru <em>Zdravo</em> (<code>user/hello-window</code>): stalna
+narandžasta traka (<code>#C86F00</code>) koja se puni u deset koraka.
+Ona <strong>još ne prati</strong> temu, a samoprovera pri pokretanju
+proverava baš tu boju. <strong>Traka napretka</strong> u Neo Kit-u (K1)
+planirana je za korak 223, a fajl teme (K7) za korak 224; ovaj odeljak
+kaže kako traka uzima izgled iz teme i kako je sami menjate.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Šta</th>
+<th>Kako radi</th>
+<th>Inspirisano sa (platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PB1</td>
+<td><strong>Traku crta tema</strong></td>
+<td>Ključevi u fajlu teme: <code>progress.track</code>,
+<code>progress.fill</code>, <code>progress.border</code>,
+<code>progress.radius</code>, <code>progress.height</code>,
+<code>progress.style</code>. Svaki program koji koristi Neo Kit traku
+napretka menja se sa izgledom odjednom, a programi iz Linux kutije preko
+generisanih GTK i Qt boja</td>
+<td>MUI podešavanja (Amiga, 1993); GTK i Qt teme</td>
+</tr>
+<tr class="even">
+<td>PB2</td>
+<td><strong>Stil za svaki izgled</strong></td>
+<td>Neo Silver: glatko punjenje sa blagim prugama; Siva kancelarija:
+plavi blokovi; Staklo: zelena traka sa odsjajem koji putuje; Retro
+prozor: ravni blokovi; Workbench: ravna plava; ICE: tačkasti raster;
+GEOS: šara za popunu; Spectrum: pruge učitavanja u okviru; Zlatni
+ormarić: zlatni delovi; Čisto sivo, Meki dok i Inje: zaobljeno glatko
+punjenje</td>
+<td>Mac OS 8 Platinum (Apple, 1997); Windows NT 4.0 i 2000 (Microsoft,
+1996. i 2000); Windows Vista i 7 (Microsoft, 2007. i 2009); učitavanje
+sa kasete na ZX Spectrumu (Sinclair Research, 1982)</td>
+</tr>
+<tr class="odd">
+<td>PB3</td>
+<td><strong>Vaša traka</strong></td>
+<td>Podešavanja, <em>Izgled</em>, <em>Traka napretka</em>: „kao tema”
+(podrazumevano) ili bilo koji stil iz bilo kog izgleda, vaša boja,
+debljina i šta piše u njoj (procenat, preostalo vreme, oboje, ništa).
+Čuva se u <code>ENV:</code> sa ostalim podešavanjima, pa preživi promenu
+teme i ažuriranje</td>
+<td>Podesivi pokazivači u MUI (Amiga, 1993); šeme boja u KDE Plasma
+(2014)</td>
+</tr>
+<tr class="even">
+<td>PB4</td>
+<td><strong>Kad se vreme ne zna</strong></td>
+<td>Pruga koja putuje („berberski stub”) ili blok koji šeta levo-desno;
+uz <em>Manje pokreta</em> stoji mirno i piše „Radim...” rečima</td>
+<td>Berberski stub u Mac OS-u (Apple, 1980-te/1997); Windows marquee
+traka (Microsoft, 2000-te)</td>
+</tr>
+<tr class="odd">
+<td>PB5</td>
+<td><strong>Napredak tamo gde gledate</strong></td>
+<td>Dugme programa na Traci se takođe puni, pa se dugo kopiranje vidi iz
+drugog prozora; Neo DOS crta tekstualnu traku
+<code>[#####.....] 50%</code> u bojama teme; Dijana može da šeta po
+dugoj traci (isključeno uz <em>Mir</em>)</td>
+<td>Napredak na traci zadataka u Windows 7 (Microsoft, 2009); Unity
+launcher (Canonical, 2010)</td>
+</tr>
+<tr class="even">
+<td>PB6</td>
+<td><strong>Pristupačnost i zabava</strong></td>
+<td>Visok kontrast uvek pobeđuje temu (puno punjenje, okvir 3 px); čitač
+ekrana kaže svakih 10 posto; red iz <em>Brajanovog života</em> ispod
+dugih traka (<a href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>) radi sa
+svakim stilom</td>
+<td>WCAG 2.0 (2008)</td>
+</tr>
+<tr class="odd">
+<td>PB7</td>
+<td><strong>Traka prati i stanara</strong></td>
+<td>Tema daje traci boje i oblik; stanar na dužnosti dodaje svoj detalj:
+uz Dijanu ona šeta po traci i sedne na kraju kad je gotovo, uz Zmiju
+(Kristal) punjenje klizi kao Zmija i njiše se u ritmu Gramofona. Paket
+stanara može da donese svoj detalj trake (sprajt na punjenju, animaciju
+za kraj), crtan samo iz sistemskih događaja. Isključeno uz <em>Mir</em>
+i <em>Manje pokreta</em></td>
+<td>Stanari (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>); trake sa
+temama iznad</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Koraci kodiranja:</strong> <strong>436</strong> traka
+napretka sa temama u Neo Kit-u (ključevi teme, stilovi iznad, nepoznato
+vreme, manje pokreta, čitač ekrana, podešavanje u <code>ENV:</code>),
+posle koraka 223 i 224; <strong>437</strong> napredak na dugmetu na
+Traci i u Neo DOS-u, a prozor <em>Zdravo</em> uzima boju trake iz teme
+(samoprovera pri pokretanju čita boju iz teme, a ne stalnu vrednost).
+Oko <strong>1 čovek-mesec</strong>. Demo i video: kartica „traka
+napretka” u demou tema, pravi se na sledećoj prekretnici (pravilo
+renderovanja).</p>
 <h2
 id="poštovanje-konzolnih-brendova-dodato-29-novembra-2026">Poštovanje
 konzolnih brendova (dodato 29. novembra 2026)</h2>

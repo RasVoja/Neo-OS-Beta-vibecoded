@@ -223,6 +223,10 @@ pub enum Event {
     Key(u8),
     /// The display service is stopping.
     Quit,
+    /// The mouse wheel over the window: steps, positive away from the user.
+    Wheel(i64),
+    /// The window's inside got a new size (step 139): width, height.
+    Resize(i32, i32),
 }
 
 /// A window of this program's own, opened through the display service.
@@ -236,25 +240,40 @@ impl Window {
     /// Opens a `w` x `h` window titled `title` (up to 8 bytes are shown).
     /// The program must be allowed to look ports up.
     pub fn open(title: &str, w: i32, h: i32) -> Result<Window, Error> {
+        Window::open_sized(title, w, h, w, h)
+    }
+
+    /// Opens a window that shows `w` x `h` at first but can follow its
+    /// size up to `max_w` x `max_h` (step 139): the canvas is that large,
+    /// and after `Event::Resize` the program draws again and calls
+    /// `drawn_at` with the size it drew.
+    pub fn open_sized(title: &str, w: i32, h: i32, max_w: i32, max_h: i32) -> Result<Window, Error> {
         let display = neo_rt::find_port("display")?;
-        let pages = ((w * h * 4) as u64).div_ceil(4096);
+        let (max_w, max_h) = (max_w.max(w), max_h.max(h));
+        let pages = ((max_w * max_h * 4) as u64).div_ceil(4096);
         let shared = neo_rt::share(pages)?;
         let px = neo_rt::map_device(shared)? as *mut u32;
-        // The block holds w x h pixels and stays mapped for the program's life.
-        let canvas = unsafe { Canvas::new(px, w, h) };
+        // The block holds max_w x max_h pixels and stays mapped for the program's life.
+        let canvas = unsafe { Canvas::new(px, max_w, max_h) };
         let mut t = [0u8; 8];
         let n = title.len().min(8);
         t[..n].copy_from_slice(&title.as_bytes()[..n]);
         let events = neo_rt::new_port(16)?;
         neo_rt::send(display, neo_rt::WINDOW_TITLE, u64::from_le_bytes(t), 0)?;
         neo_rt::send_handle(display, neo_rt::WINDOW_EVENTS, 0, events)?;
-        neo_rt::send_handle(display, neo_rt::WINDOW_OPEN, (w as u64) << 16 | h as u64, shared)?;
+        let block = if (max_w, max_h) == (w, h) { 0 } else { (max_w as u64) << 48 | (max_h as u64) << 32 };
+        neo_rt::send_handle(display, neo_rt::WINDOW_OPEN, block | (w as u64) << 16 | h as u64, shared)?;
         Ok(Window { canvas, display, events })
     }
 
     /// Asks the display service to show what was drawn.
     pub fn drawn(&self) -> Result<(), Error> {
         neo_rt::send(self.display, neo_rt::WINDOW_DRAWN, 0, 0)
+    }
+
+    /// Shows what was drawn, now `w` x `h` (after `Event::Resize`).
+    pub fn drawn_at(&self, w: i32, h: i32) -> Result<(), Error> {
+        neo_rt::send(self.display, neo_rt::WINDOW_DRAWN, (w.max(1) as u64) << 16 | h.max(1) as u64, 0)
     }
 
     /// The next event, if one is waiting.
@@ -270,6 +289,8 @@ impl Window {
                     Event::Key(m.a0 as u8)
                 }
                 neo_rt::EVENT_QUIT => Event::Quit,
+                neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
+                neo_rt::EVENT_RESIZE => Event::Resize((m.a0 >> 16) as i32 & 0xFFFF, m.a0 as i32 & 0xFFFF),
                 _ => continue,
             }));
         }

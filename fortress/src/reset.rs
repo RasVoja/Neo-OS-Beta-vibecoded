@@ -1,5 +1,10 @@
 //! Reset keys, on a USB keyboard (all of them are kept, for every habit):
 //!
+//! - Shift + left Alt + right Alt: soft reset, the Amiga way for every PC
+//!   keyboard (the owner's choice, 2 December 2026). Either Shift works, and
+//!   the keys can go down in any order. The two Alt keys stand in for the
+//!   Amiga's two Amiga keys, so it works where the Win key is locked or
+//!   missing (gaming keyboards, laptops),
 //! - Ctrl+Alt+Del: soft reset (DOS and Windows),
 //! - Ctrl + Neo + Esc (the key with the Neo/Windows logo, either side): soft
 //!   reset (the Amiga's Ctrl+Amiga+Amiga; many keyboards have one logo key),
@@ -22,6 +27,8 @@ const R_SHIFT: u16 = 54;
 const L_NEO: u16 = 125;
 const R_NEO: u16 = 126;
 const DELETE: u16 = 111;
+/// Del on the numeric keypad (with Num Lock off), as PCs always took it.
+const KP_DELETE: u16 = 83;
 const ESC: u16 = 1;
 
 static HELD: AtomicU32 = AtomicU32::new(0);
@@ -47,7 +54,13 @@ pub fn wanted(held: u32, code: u16) -> Option<bool> {
     let neo = held & 192 != 0;
     let both_shift = held & 16 != 0 && held & 32 != 0;
     let both_neo = held & 192 == 192;
-    if ctrl && alt && code == DELETE {
+    let shift = held & 48 != 0;
+    let both_alt = held & 12 == 12;
+    if shift && both_alt && matches!(code, L_ALT | R_ALT | L_SHIFT | R_SHIFT) {
+        // Shift+Alt+Alt: whichever of the three keys goes down last
+        // completes it.
+        Some(false)
+    } else if ctrl && alt && (code == DELETE || code == KP_DELETE) {
         Some(false)
     } else if ctrl && both_neo && (code == L_NEO || code == R_NEO) {
         // Ctrl+Amiga+Amiga (Amiga, 1985): the second Neo key completes it.
@@ -79,5 +92,33 @@ pub fn key(code: u16, down: bool) {
     if let Some(hard) = wanted(HELD.load(Ordering::Relaxed), code) {
         crate::kprintln!("{} reset (keyboard).", if hard { "Hard" } else { "Soft" });
         crate::arch::reset(hard);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn held(codes: &[u16]) -> u32 {
+        codes.iter().fold(0, |h, &c| h | bit(c))
+    }
+
+    #[test]
+    fn shift_alt_alt_is_soft() {
+        for shift in [L_SHIFT, R_SHIFT] {
+            assert_eq!(wanted(held(&[shift, L_ALT, R_ALT]), R_ALT), Some(false));
+            assert_eq!(wanted(held(&[L_ALT, R_ALT, shift]), shift), Some(false));
+        }
+        // One Alt with Shift is the layout switch, not a reset.
+        assert_eq!(wanted(held(&[L_SHIFT, L_ALT]), L_ALT), None);
+        assert_eq!(wanted(held(&[R_SHIFT, R_ALT]), R_ALT), None);
+    }
+
+    #[test]
+    fn hard_and_others() {
+        assert_eq!(wanted(held(&[L_SHIFT, R_SHIFT]), ESC), Some(true));
+        assert_eq!(wanted(held(&[L_SHIFT]), ESC), None);
+        assert_eq!(wanted(held(&[L_CTRL, L_ALT]), DELETE), Some(false));
+        assert_eq!(wanted(held(&[L_CTRL, L_NEO, R_NEO]), R_NEO), Some(false));
     }
 }

@@ -245,6 +245,17 @@ pub fn volume_status(dir: Handle) -> Result<(bool, u64), Error> {
     check(unsafe { syscall(42, dir, 0, 0, 0) }).map(|r| (r & 1 == 1, r >> 1))
 }
 
+/// Whether a volume lives only in memory and is gone at restart (BOOT:,
+/// and DH0: on a PC with no Neo disk yet).
+pub fn volume_in_memory(dir: Handle) -> bool {
+    matches!(check(unsafe { syscall(42, dir, 1, 0, 0) }), Ok(1))
+}
+
+/// How many bytes RAM: or RAD: holds now (they grow with their files).
+pub fn volume_used(dir: Handle) -> Result<u64, Error> {
+    check(unsafe { syscall(42, dir, 2, 0, 0) })
+}
+
 /// The screen's width, height and bytes per line, asked through the
 /// handle of its memory.
 pub fn screen_mode(fb: Handle) -> Result<(u64, u64, u64), Error> {
@@ -339,6 +350,10 @@ pub const HW_CPU: u64 = 2;
 pub const HW_TASKS: u64 = 3;
 /// The system's release, build and kernel version, for VER (step 137).
 pub const HW_VERSION: u64 = 4;
+/// The Grim Reaper report on the last program the system stopped, one
+/// `field value` a line: name, reason, at, detail, guru, stopped. Empty
+/// when none was stopped. Inspired by: the Grim Reaper (AmigaOS 4.0, 2006).
+pub const HW_LAST_STOP: u64 = 5;
 
 /// Gives a program an AmigaOS-style version string, `$VER: name 0.6
 /// (29.11.2026)`, that `VER <program>` in Neo DOS finds inside the file.
@@ -426,6 +441,12 @@ pub const EVENT_QUIT: u64 = 17;
 /// An event for a window: a key typed while it has the focus; `a0` is the
 /// byte.
 pub const EVENT_KEY: u64 = 18;
+/// The wheel turned over the window: `a0` is the steps as an i64
+/// (positive: scroll up).
+pub const EVENT_WHEEL: u64 = 20;
+/// The window's inside got a new size (step 139): a0 is width << 16 |
+/// height. A program that can draw at any size draws again at it.
+pub const EVENT_RESIZE: u64 = 19;
 
 /// Sends what the keyboards type to `port` (a window's event port), or back
 /// to the console with `None`. Needs the key focus handle the display
@@ -434,15 +455,24 @@ pub fn focus_keys(focus: Handle, port: Option<Handle>) -> Result<(), Error> {
     check(unsafe { syscall(25, focus, port.unwrap_or(NO_HANDLE), 0, 0) }).map(|_| ())
 }
 
-/// The keyboard layout (0 US, 1 Serbian Latin), shared by the keyboard
-/// drivers and the Bar. `op` is 0 or 1 to set it, `LAYOUT_SWITCH` to switch,
+/// The keyboard layout (0 US, 1 Serbian Latin, 2 Serbian Cyrillic), shared
+/// by the keyboard drivers and the Bar. `op` is 0 or 1 to set it,
+/// `LAYOUT_CYRILLIC` to set 2, `LAYOUT_SWITCH` to go to the next one,
 /// `LAYOUT_ASK` to only read it; returns the layout after. Needs a typing or
-/// a key focus handle.
+/// a key focus handle. `layout_set(n)` is the op that sets layout `n`.
 pub fn keyboard_layout(h: Handle, op: u64) -> Result<u64, Error> {
     check(unsafe { syscall(26, h, op, 0, 0) })
 }
 pub const LAYOUT_SWITCH: u64 = 2;
 pub const LAYOUT_ASK: u64 = 3;
+pub const LAYOUT_CYRILLIC: u64 = 4;
+pub fn layout_set(n: u64) -> u64 {
+    if n == 2 {
+        LAYOUT_CYRILLIC
+    } else {
+        n & 1
+    }
+}
 /// The display service hears about a new layout with this tag; a0 is it.
 pub const LAYOUT_CHANGED: u64 = 9;
 
@@ -454,6 +484,17 @@ pub const DIJANA_TIP: u64 = 10;
 /// display service: `a0` is the key (Tab, h, w, f, m or n, as typed with
 /// the Neo key held). It never reaches the window in focus.
 pub const DESK_KEY: u64 = 11;
+/// The tag of a new look for the display service (step 149): a0 is 0 for
+/// Neo Silver, 1 for the ICE Look.
+pub const LOOK: u64 = 12;
+
+/// Tells the display service which look to draw, if it runs; never waits.
+pub fn set_look(look: u64) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, LOOK, look, 0);
+        let _ = close(display);
+    }
+}
 pub const TIP_UNKNOWN_COMMAND: u64 = 1;
 pub const TIP_NO_FILE: u64 = 2;
 pub const TIP_PROGRAM_STOPPED: u64 = 3;
@@ -474,6 +515,10 @@ pub fn dijana_tip(kind: u64) {
 /// The tag of the pointer messages the display service gets: `a0` is x,
 /// `a1` is y plus the buttons times 65536.
 pub const POINTER_MOVED: u64 = 3;
+/// The mouse wheel turned: `a0` is the steps as an i64 (positive: away
+/// from the user, scroll up). The display service passes it on to the
+/// window under the pointer as `EVENT_WHEEL`.
+pub const POINTER_WHEEL: u64 = 13;
 
 /// Adds one byte straight to what the console reads, even while a window
 /// has the keyboard focus (a terminal passing on what is typed in it).
@@ -491,6 +536,13 @@ pub fn type_byte(typing: Handle, b: u8) -> Result<(), Error> {
 /// ALT | NEO`); the window in focus gets them with the byte.
 pub fn type_key(typing: Handle, b: u8, modifiers: u64) -> Result<(), Error> {
     check(unsafe { syscall(18, typing, b as u64 | (modifiers & 0xF) << 8, 0, 0) }).map(|_| ())
+}
+
+/// Tells the kernel a key went down or up (key codes as in neo-keys), so
+/// the reset keys (Shift+Alt+Alt, Ctrl+Alt+Del, Shift+Shift+Esc) work on
+/// a PS/2 keyboard as they do on USB.
+pub fn key_event(typing: Handle, code: u16, down: bool) -> Result<(), Error> {
+    check(unsafe { syscall(18, typing, code as u64 | (down as u64) << 16, 2, 0) }).map(|_| ())
 }
 
 /// The console service's protocol: tag `CONSOLE_TEXT | len << 8` carries up

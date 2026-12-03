@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo SysInfo: BENCH grows up</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="neo-sysinfo-bench-grows-up">Neo SysInfo: BENCH grows up</h1>
+<p><strong>English</strong> · <a href="../html-sr/SYSINFO-BENCH.sr.html">Srpski</a> ·
+Plan, 30 November 2026 · <strong>LOW priority</strong> (after the ISO
+test and QL/ICE Look)</p>
+<p><em>Plan page; only the first part is coded. Steps 419 to 424
+([lite]).</em></p>
+<p>Today <code>BENCH</code> in Neo DOS runs ten mixed memory tests and
+gives one "Neo memory score" (PR #138). The owner wants it to become
+what SysInfo was on the Amiga: numbers you can <strong>compare</strong>,
+words that make you <strong>smile</strong>, and a <strong>nice
+window</strong>.</p>
+<p>Inspired by: SysInfo by Nic Wilson (Amiga, 1990s; Dhrystones, MIPS,
+bars against A600/A1200/A3000/A4000), AIBB (Amiga, 1990s), sysbench
+(Linux, 2004), Geekbench browser (2007).</p>
+<h2 id="what-it-will-do">What it will do</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reference machines</td>
+<td>Every result is set against a few fixed references: QEMU (the CI
+machine), Raspberry Pi 5, an AMD Zen 2 PC (the owner's Threadripper
+3945WX), an Intel 10th-gen laptop</td>
+<td>"2.4x a Pi 5" says more than "4123 MB/s"</td>
+</tr>
+<tr class="even">
+<td>Descriptive and numeric</td>
+<td>Each test: the number, the relative speed (reference = 1.0) and a
+word ("snail", "brisk", "rocket") ; at the end one <strong>average
+mark</strong> (geometric mean of the relative speeds)</td>
+<td>Readable by a child, exact for a pro</td>
+</tr>
+<tr class="odd">
+<td>Funny descriptions</td>
+<td>A line per result band, as SysInfo did, in SR and EN; a Serbian/Yugo
+touch (e.g. "brže od Fiće nizbrdo", "kao Galaksija na steroidima")</td>
+<td>Fun is part of the leitmotiv</td>
+</tr>
+<tr class="even">
+<td>Nice window</td>
+<td><em>Neo SysInfo</em> window: processor, memory, volumes, and
+horizontal bar charts against the references (this PC highlighted), in
+the current look (ICE, Workbench, …)</td>
+<td>The Amiga SysInfo look the owner remembers</td>
+</tr>
+<tr class="odd">
+<td>Anonymous sharing</td>
+<td><code>BENCH SAVE</code> writes a small text file (no names, no
+serials, no IP): processor model, cores/threads, RAM size, OS build,
+results. People can send it freely; a public list in the repo can grow
+from them</td>
+<td>Comparable data without privacy cost</td>
+</tr>
+<tr class="even">
+<td>Standard part</td>
+<td>Later: a fixed subset in the manner of sysbench (CPU primes, memory,
+threads, file I/O) so numbers line up with what Linux users know</td>
+<td>Credibility outside our own world</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coding-steps-and-estimate">Coding steps and estimate</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>419</td>
+<td>CPU tests beside memory: an integer loop in the manner of Dhrystone,
+a float test, a multi-core run on every processor (the SMP jobs)</td>
+<td>0.4 person-months</td>
+</tr>
+<tr class="even">
+<td>420</td>
+<td>Reference table in the OS (QEMU, Pi 5, Zen 2, Intel 10th gen),
+relative speed per test, average mark (geometric mean), result bands
+with funny SR/EN lines</td>
+<td>0.3 person-months</td>
+</tr>
+<tr class="odd">
+<td>421</td>
+<td><code>BENCH SAVE</code>: anonymous result file on RAM:/DH0:; format
+documented; a <code>bench-results/</code> folder in the public repo with
+a how-to</td>
+<td>0.2 person-months</td>
+</tr>
+<tr class="even">
+<td>422</td>
+<td><em>Neo SysInfo</em> window: system facts and bar charts against the
+references, follows the current look</td>
+<td>0.6 person-months</td>
+</tr>
+<tr class="odd">
+<td>423</td>
+<td>sysbench-style standard part (CPU primes, memory, threads, file I/O
+on RAM:/RAD:)</td>
+<td>0.5 person-months</td>
+</tr>
+<tr class="even">
+<td>424</td>
+<td>Docs SR+EN, Help page, demo HTML page; video only at a
+milestone</td>
+<td>0.2 person-months</td>
+</tr>
+</tbody>
+</table>
+<p>Total about <strong>2.2 person-months</strong>. Next free step after
+this: 425.</p>
+</body>
+</html>

@@ -53,7 +53,14 @@ pub fn set_focus(port: Option<alloc::sync::Arc<crate::ipc::Port>>) {
     *FOCUS.lock() = port;
 }
 
-/// The keyboard layout in use: 0 is US, 1 is Serbian Latin. It lives here,
+/// Whether a window has the keyboard now (the terminal test waits for its
+/// window before it types there).
+pub fn has_focus() -> bool {
+    FOCUS.lock().is_some()
+}
+
+/// The keyboard layout in use: 0 is US, 1 is Serbian Latin, 2 Serbian
+/// Cyrillic. It lives here,
 /// not in a driver, so both keyboard drivers and the Bar (which shows it
 /// and switches it on a click) agree on it.
 static LAYOUT: AtomicU64 = AtomicU64::new(0);
@@ -67,9 +74,13 @@ pub fn layout() -> u64 {
     LAYOUT.load(Ordering::Relaxed)
 }
 
-/// Sets the layout (0 or 1) and tells the display service if it changed.
+/// Serbian Cyrillic is hidden from Alt+Shift and the Bar's click until the
+/// OS supports Cyrillic fully; call 26 op 4 still sets it.
+pub const LAYOUTS_SHOWN: u64 = 2;
+
+/// Sets the layout (0, 1 or 2) and tells the display service if it changed.
 pub fn set_layout(layout: u64) {
-    let layout = layout & 1;
+    let layout = layout % 3;
     if LAYOUT.swap(layout, Ordering::Relaxed) != layout {
         if let Some(port) = LAYOUT_SINK.lock().as_ref() {
             port.try_send(crate::ipc::Message::new(LAYOUT_CHANGED, [layout, 0, 0]));
@@ -114,11 +125,11 @@ pub const DESK_KEY: u64 = 11;
 /// The neo-keys bit for the Neo key (the one with the logo).
 const NEO: u64 = 8;
 
-/// Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M and Neo+N belong to the desk (step
-/// 130): while the display service runs they go to it, never to the
+/// Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M, Neo+N and Neo+L (the look, step
+/// 149) belong to the desk (step 130): while the display service runs they go to it, never to the
 /// window in focus or the console. True if it took the key.
 fn desk_key(b: u8, modifiers: u64) -> bool {
-    if modifiers & NEO == 0 || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n') {
+    if modifiers & NEO == 0 || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l') {
         return false;
     }
     match LAYOUT_SINK.lock().as_ref() {
