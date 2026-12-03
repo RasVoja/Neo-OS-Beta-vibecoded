@@ -992,14 +992,19 @@ fn neo_box_at() -> Rect {
 }
 /// Neo DOS first (the owner's report, 30.11.2026: a closed Neo DOS window
 /// could not be called back).
-const MENU_ITEMS: [(&str, &str); 5] = [
+/// The look item switches between Neo Silver and the ICE Look, as Neo+L
+/// does (the owner's wish, 3.12.2026: the theme as a menu choice); its
+/// words name the look it switches to.
+const MENU_ITEMS: [(&str, &str); 6] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
+    ("Izgled", "Look"),
     ("Ponovo pokreni", "Restart"),
     ("Laku noć", "Shut down"),
 ];
 const ITEM_H: i32 = 26;
+const LOOK_ITEM: usize = 3;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 220, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -1027,6 +1032,13 @@ fn menu(s: &Screen) {
             s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
         }
         let after = s.text(x + 14, iy + 5, sr, 1, pal().ink);
+        let after = if i == LOOK_ITEM {
+            // The look it switches to: "Izgled: ICE · Look".
+            let to = if LOOK.load(Ordering::Relaxed) == 1 { ": Srebro" } else { ": ICE" };
+            s.text(after, iy + 5, to, 1, pal().ink)
+        } else {
+            after
+        };
         let after = s.text(after, iy + 5, " · ", 1, pal().muted);
         s.text(after, iy + 5, en, 1, pal().muted);
     }
@@ -2360,7 +2372,20 @@ fn neo_main() -> i64 {
                                     dog.wake();
                                     add(union(dog_at(), bubble_at()));
                                 }
-                                Some(3) => {
+                                Some(LOOK_ITEM) => {
+                                    // The other look, at once, as Neo+L.
+                                    let other = LOOK.load(Ordering::Relaxed) ^ 1;
+                                    if desk.set_look(other) {
+                                        add(full_at());
+                                    }
+                                    if other == 1 {
+                                        dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL.");
+                                    } else {
+                                        dog.say("Opet Neo Srebro.", "Neo Silver again.");
+                                    }
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(4) => {
                                     // As Shut down, and then the PC starts again (step 138).
                                     dog.say("Vidimo se odmah!", "See you in a moment!");
                                     add(union(dog_at(), bubble_at()));
