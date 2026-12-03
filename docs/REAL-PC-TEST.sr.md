@@ -345,6 +345,19 @@ Isto kao lista: 1) kopiraj fajl u RAD:; 2) RESTART kaže da je sačuvao fajl; 3)
 
 Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje ćirilice prikazuje slova; 3) TYPE prikazuje ćirilični tekst; 4) polje na Traci ide kroz sva tri; 5) klik na sat menja jezik radne površine; 6) jezik ostaje posle restarta; 7) sam Win taster otvara i zatvara Neo meni; 8) Neo DOS odgovara ćirilicom i srpskom latinicom.
 
+## 4s. Meni na desni klik (3. decembar 2026, korak 613)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Desni klik na prazan deo radne površine | mali meni kod pokazivača: Neo DOS, Izgled, Jezik, Pomoć, O sistemu |
+| 2 | Izaberi *Jezik · Language* | jezik radne površine ide na sledeći, kao klik na sat |
+| 3 | Desni klik na naslovnu traku Neo DOS-a, izaberi *Na Traku* | Neo DOS ode na svoje dugme na Traci |
+| 4 | Desni klik na dugme Neo DOS na Traci, izaberi *Napred* | vraća se |
+| 5 | Pritisni taster Menu (desno od desnog Win tastera), pa Shift+F10 | meni se otvara kod pokazivača; drugi pritisak ga zatvara |
+| 6 | Desni klik unutar prozora Neo DOS-a | ništa se ne otvara (unutrašnjost pripada programu) |
+
+Isto kao lista: 1) desni klik na radnu površinu otvara njen meni; 2) Jezik radi iz njega; 3) meni prozora ga šalje na Traku; 4) i vraća ga; 5) taster Menu i Shift+F10 ga otvaraju i zatvaraju; 6) unutar programa desni klik ostaje programu.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

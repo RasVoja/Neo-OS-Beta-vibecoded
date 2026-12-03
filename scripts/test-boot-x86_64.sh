@@ -1061,6 +1061,21 @@ expect "^Jezik: srpski, latinica (klik na sat u Traci ga menja)"
 expect "^Језик: српски, ћирилица (клик на сат у Траци га мења)"
 expect "^Сачувано lang=cyr у ENVARC:"
 expect "^cyr"
+# Step 613: the right-click menu. A right click on the Bar opens the desk's
+# menu; its Jezik item switches the language as the Neo menu's does. Then
+# Shift+F10 opens the same menu from the keyboard, where the pointer is.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+rclick='{sleep 0.2}{mouse_button 2}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 100 280}$rclick{mouse_move 20 -93}$click{sleep 1}{mouse_move -20 93}{sleep 0.3}{sendkey shift-f10}{sleep 0.8}{mouse_move 20 -93}$click{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "Right-click menu: exit status $status, expected 33"
+expect "^Language: English (a click on the Bar's time switches it)"
+expect "^Jezik: srpski, latinica (klik na sat u Traci ga menja)"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds

@@ -2660,7 +2660,7 @@ The owner's order; no new features until these are done.
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
-| 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | queued, after the items above |
+| 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | first part **done** (3 December 2026): desk, windows, Bar, Menu key, Shift+F10 |
 | 11 | Menu bar at the top, Amiga and Mac style | 614 | queued, after 613 |
 | last | Animated backdrops for the looks (eye candy) | 612 | at the end of the roadmap, by the owner's rule |
 
@@ -3084,3 +3084,29 @@ Queue item 6, last part; Cyrillic (372 to 374) is done.
 - Inspired by: Locale and its catalogs (AmigaOS 2.1, 1992), `LANG` in Unix
   shells (POSIX, 1988).
 - About 70 hours.
+
+## Step 613: the right-click menu, first part (3 December 2026)
+
+Queue item 10 (the owner: "enter them and code them, without fail").
+
+| Right click on | Menu |
+| --- | --- |
+| the desk, a tile or the Bar | Neo DOS, Look (the next one), Language (the next one), Help, About: the Neo menu's own items |
+| a window's title bar, the Welcome window, or a window's button on the Bar | To the front, To the Bar, Close (Close does what the X does: Neo DOS goes to the Bar, a program is asked to close) |
+| inside a program's window | the program's, as before (it adds its own entries later) |
+
+- The Menu key and Shift+F10 open the menu where the pointer is; a second
+  press closes it. `neo-keys` types `MENU_TAP` (0x1F) with Neo held, the
+  kernel hands it to the desk (USB usage 0x65 and PS/2 E0 5D are the Menu
+  key).
+- The menu stays on the desk and above the Bar; a click outside closes it.
+  Words follow the desk's language (SR · EN, EN, SR, СР).
+- Not yet: entries from Cabinet (Open, Info, Crunch, Mount, Convert to,
+  Translate), from programs, and from steps 215, 290 and 510; they hang on
+  this menu when those come.
+- Test: a right click on the Bar, then Jezik: English; Shift+F10, then
+  Jezik: Serbian (Latin), both kept by Neo DOS.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4s.
+- Inspired by: Workbench's right mouse button menus (Amiga, 1985), the
+  context menu (Windows 95, 1995), the Services menu (NeXTSTEP, 1989).
+- About 120 hours.
