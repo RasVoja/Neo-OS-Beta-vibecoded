@@ -274,7 +274,20 @@ The same as a list: 1) `SETENV look roots` shows the Roots backdrop and the Gram
 
 The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calculator; 2) it stays in Neo Silver and ICE; 3) Neo menu › Gramofon hides and shows it; 4) every tile moves by its title strip and stays on the desk; 5) a window over a tile takes the click.
 
-## 4o. First steps, the pointer, two grey looks and sound (3 December 2026, steps 142 to 146)
+## 4o. Look chooser, ICE 8, QL gadgets, RESET and AVAIL (3 December 2026, steps 148, 149 and 442)
+
+| # | Do | Expect |
+| --- | --- | --- |
+| 1 | Neo DOS: `LOOKMENU`, then `3` and Enter | the desk turns ICE 8 (blue desk, cyan title strips, yellow Bar); `Saved look=ice8 to ENVARC:` |
+| 2 | Look at a window's title strip in ICE 8 | four arrows at the left, at the right a red-cross Esc, a zZ Sleep and the screen box; a corner mark bottom right |
+| 3 | Click Sleep, then the window's button on the Bar | the window goes to the Bar and comes back |
+| 4 | Click the small RESET square on the Bar (left of Dijana), then *Cancel* | a QL window *RESET* with Restart, Shut down, Cancel; Cancel closes it |
+| 5 | `LOOKMENU`, `A` and Enter, then Neo menu › Restart | the boot screen is in ICE colours; Neo DOS asks *Look for this start* first; `2` gives the ICE Look |
+| 6 | `LOOKMENU`, `N`; Neo menu › *Look at start* | no question at the next start; the menu item opens the chooser in Neo DOS |
+| 7 | `AVAIL`, then `AVAIL FUN` | a table with VRAM, RAM and DISK (MiB), then the volumes; a wink line. Send a photo: the VRAM row shows what the Arc B580 opens to the processor (256 MiB without Resizable BAR, more with it) |
+
+The same as a list: 1) LOOKMENU 3 gives ICE 8 and saves it; 2) the title strip has the QL gadgets; 3) Sleep sends a window to the Bar; 4) RESET asks Restart, Shut down, Cancel; 5) with A the next start asks the look first, on an ICE boot screen; 6) N turns it off and the Neo menu item brings the chooser; 7) AVAIL shows VRAM, RAM and DISK, AVAIL FUN a wink: send the photo of the VRAM row.
+## 4p. First steps, the pointer, two grey looks and sound (3 December 2026, steps 142 to 146)
 
 | # | Try | Expect |
 | --- | --- | --- |
@@ -283,12 +296,12 @@ The same as a list: 1) in Roots at 1920 x 1080 the Gramophone is under the Calcu
 | 3 | *Gotovo · Done* | Neo DOS shows `TOUR DONE` and `Saved tour=done to ENVARC:` |
 | 4 | Neo menu › *Prvi koraci*, and Help › first line | the tour comes back |
 | 5 | Move the mouse over the ICE desk, white pages and Roots | the pointer is white with a black edge everywhere |
-| 6 | Win+L five times | Neo Silver, ICE, Roots, Grey Office (navy title bars, 3D edges), Clear Grey |
+| 6 | Win+L six times | Neo Silver, ICE, ICE 8, Roots, Grey Office (navy title bars, 3D edges), Clear Grey |
 | 7 | `SOUND` | the HD Audio controller, the codec (Realtek on the WRX80) and *Sound out: line out* or another pin |
 | 8 | Speakers or headphones in the back green jack, then `SOUND TEST` | two soft notes; tell us which jack plays, or if none |
 | 9 | `BOOTLOG sound` | the same two Sound lines |
 
-The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back; 5) the pointer is white with a black edge; 6) Win+L goes through five looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two notes, tell us which jack; 9) BOOTLOG sound has the lines.
+The same as a list: 1) the tour opens at start; 2) Next and Show me work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back; 5) the pointer is white with a black edge; 6) Win+L goes through six looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two notes, tell us which jack; 9) BOOTLOG sound has the lines.
 
 ## 5. Tell us
 
