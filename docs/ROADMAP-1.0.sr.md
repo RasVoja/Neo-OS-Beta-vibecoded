@@ -136,6 +136,7 @@ Redosled unutar grupe: prvo ono što drugi delovi traže (Plan 9 `p9fs` pre Gost
 - **Integracija sa Claude-om**: daleka budućnost, nije zagarantovano.
 - **AxRT** za AROS programe, **Lite na telefonima**: 2.0.
 - **Promena jezika uživo u svakom otvorenom prozoru**: 1.5, najkasnije 2.0.
+- **Igre domaće u Neou**: 1.1, koraci 566 do 571, oko 24 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu ([GAMES.sr.md](GAMES.sr.md)).
 - **Neo Retro i686** (32-bitni PC): samo ideja.
 - **ARM (Raspberry Pi 5)**: ARM grana ima netestiran, nepopravljen kernel panic; ARM greške ostaju „netestirano, nepopravljeno” dok se ne javi neko ko testira na ARM-u.
 

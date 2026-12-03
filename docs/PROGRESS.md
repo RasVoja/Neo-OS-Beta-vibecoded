@@ -2035,6 +2035,43 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    (2007), Blockly (2012), DRAKON (1986), FreeMind (2000), Statecharts
    (1987). About 16 person-months. See [NEO-BASIC.md](NEO-BASIC.md),
    sections 9 to 11, and [DREAMCATCHER.md](DREAMCATCHER.md).
+37. Strategy shelf, games that need your own files and the LTDFM
+   soundtrack pack (planned 30 November 2026), steps 560 to 565, no new
+   programs (Arcade grows): 560 free strategy games through Flatpak
+   (Freeciv, OpenTTD with OpenGFX/OpenSFX/OpenMSX, UFO: Alien Invasion,
+   FreeOrion, Widelands, Warzone 2100, Hedgewars) with licence check;
+   561 OpenXcom as "Defenders" (GPL-3.0 engine only, OXCE later, built
+   and kept fresh through Renewal); 562 the *Bring your game files* page
+   (find in Steam/GOG folders, folder or CD/ISO, name and checksum list,
+   copy into `DOCS:Games/`, re-check after updates; also for OpenApoc,
+   Pyskool, ROMs and BIOS files); 563 OpenRA with its own freeware
+   content assistant; 564 the strategy shelf in the Arcade Hall with
+   help pages and DeLorean saves; 565 LTDFM soundtrack pack as a
+   separate optional package, only after a written agreement with the
+   publisher. Inspired by: OpenXcom (2010 on), the MAME ROM audit (1997
+   on), OpenRA (2010 on), OpenTTD free base sets (year to be checked),
+   licensed soundtracks in Wipeout (Psygnosis, 1995). About 5
+   person-months. See [GAMES.md](GAMES.md).
+38. Version 1.1: games made at home in Neo (planned 3 December 2026),
+   steps 566 to 571. In 1.0 the Open Games Pack runs unchanged in the
+   Linux box through Flatpak; in 1.1 the games are adapted to run
+   natively on Neo, without the Linux box: 566 a Neo back end for SDL2
+   and SDL3 on Neo Kit (window, keys, mouse, gamepad, sound), so most
+   games build with no change to their code; 567 OpenGL and Vulkan for
+   native games through Neo RTG (OpenGL through Zink), software drawing
+   as the fallback; 568 the first native 2D ports: Freeciv, OpenTTD,
+   Battle for Wesnoth, Widelands, Hedgewars, Frozen Bubble; 569 native
+   3D ports: UFO: Alien Invasion, Warzone 2100, SuperTuxKart, 0 A.D.,
+   FreeOrion; 570 OpenXcom and OpenRA native with the *Bring your game
+   files* page, ARM builds tuned for the Raspberry Pi 5 (untested until
+   an ARM tester reports); 571 Neo touches in every game: Neo Kit file
+   dialogs, the freeze key, saves in `DOCS:Games/` for DeLorean, Serbian
+   translations checked and sent upstream, a help page "How to play",
+   the Arcade Hall tile. Small Neo patches go upstream where the
+   projects accept them. Inspired by: the SDL ports to AmigaOS 4 and
+   MorphOS (2000s), Haiku's native game ports through HaikuPorts (2010s),
+   Steam's native Linux ports (Valve, 2013). About 24 person-months.
+   See [GAMES.md](GAMES.md) and [ROADMAP-1.0.md](ROADMAP-1.0.md).
 
 ## Reset keys and console print lock
 

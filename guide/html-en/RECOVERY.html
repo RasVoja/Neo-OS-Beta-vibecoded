@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>First Aid: a recovery mode without a partition backup</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="first-aid-a-recovery-mode-without-a-partition-backup">First Aid:
+a recovery mode without a partition backup</h1>
+<p><strong>English</strong> · <a href="../html-sr/RECOVERY.sr.html">Srpski</a> ·
+Analysis, 3 December 2026. Everything on this page is
+<strong>[lite]</strong>. The owner approved steps 504 to 507 on 3
+December 2026; no code yet.</p>
+<p><strong>Question:</strong> for the last-resort recovery mode, is
+there a better, simpler and smaller solution than backing up the whole
+partition, and should the partition backup stay as a user choice?</p>
+<p><strong>Short answer:</strong> yes. Because the system
+(<code>SYS:</code>) is a signed read-only layer with A/B copies (<a
+href="ADVANCED.html">ADVANCED.md</a>, X17 and Renewal), recovery never has
+to keep the system at all. A small <strong>First Aid slot with Neo
+DOS</strong> (about 256 MB) is enough: it brings the system back from
+the other A/B copy, from a USB stick or from the network, and does not
+touch the user's data. The partition backup stays, but only as an
+advanced choice in Time Traveller Rescue (step 364, <a
+href="BACKUP.html">BACKUP.md</a>), off by default.</p>
+<h2 id="the-options-compared">The options compared</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Option</th>
+<th>Space on disk</th>
+<th>Time (reference PC, NVMe)</th>
+<th>Risk</th>
+<th>What is kept</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td><strong>Partition backup</strong> (image of used blocks, zstd, plus
+GPT)</td>
+<td>about 55-70% of used space; 80 GB used gives about 45-55 GB</td>
+<td>backup and restore 5-30 min, depending on target (USB stick about
+100 MB/s, USB SSD 400+ MB/s)</td>
+<td><strong>high</strong>: a restore erases everything newer than the
+image and brings old faults back; needs a disk of the same size or
+bigger</td>
+<td>everything, but only as it was on the day of the image</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td><strong>Restore the system from the ISO image</strong> (NBPOS USB
+stick)</td>
+<td>0 on disk; a 32 GB stick (ISO 19 MB today, estimated 2-4 GB at
+1.0)</td>
+<td>2-5 min</td>
+<td>low: writes only the signed <code>SYS:</code>, the signature is
+checked</td>
+<td><code>ENVARC:</code>, <code>DOCS:</code>, the Desk; programs come
+back from the list</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td><strong>Minimal recovery with Neo DOS</strong> (own slot, First
+Aid)</td>
+<td>about 256 MB reserved (Fortress and Neo DOS fit in about 20 MB
+today; the rest is for NVMe, USB, network and Wi-Fi firmware)</td>
+<td>start 3-5 s; switch to the other A/B copy under 1 min;
+<code>SYS:</code> check about 30 s</td>
+<td>very low: the slot is signed and read-only, nothing is written
+without two confirmations</td>
+<td>everything of the user's; can also copy
+<code>DOCS:</code>/<code>ENVARC:</code> out into a
+<code>.timetrip</code> file</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td><strong>File snapshots in <code>ENV:</code> or
+<code>TEMP:</code></strong></td>
+<td>KB to a few MB (10 versions per program in
+<code>ENVARC:</code>)</td>
+<td>seconds</td>
+<td>does not fix a system that will not start;
+<strong><code>TEMP:</code> lives in RAM and is emptied at
+restart</strong>, so a snapshot there does not survive a crash</td>
+<td>settings only; step 278 already does this</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td><strong>Reinstall from packages</strong> (Renewal and Treasury over
+the network)</td>
+<td>0 kept; 1-4 GB download cache</td>
+<td>10-40 min, depending on the network</td>
+<td>medium: needs a network and a network card driver inside recovery;
+depends on the servers</td>
+<td><code>ENVARC:</code>, <code>DOCS:</code>, the Desk; programs are
+downloaded again</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation (extended 3 December 2026): C, B and D
+together</strong>, as one automatic ladder of tries (see below), with C
+as the recovery mode, taking the system from these sources in order: the
+other A/B copy on disk, then the USB stick (B), then the network (E). D
+stays as the existing settings layer, not as recovery. A stays as a
+<strong>user choice, with an explanation and consent to the space it
+uses</strong> in Time Traveller Rescue, off by default, in a red frame,
+for people who want a full image before a risky job (for example
+partitioning by hand).</p>
+<p>The same as text: a partition backup (A) takes about 45-55 GB for 80
+GB of used space, takes 5-30 minutes and has the highest risk, because
+it brings back an old state and erases newer files, but it keeps
+everything as of the day it was made. Restoring from the ISO image (B)
+takes no disk space, takes 2-5 minutes, has low risk and keeps settings,
+documents and the Desk. Minimal recovery with Neo DOS (C) takes about
+256 MB, starts in 3-5 seconds, has very low risk and keeps everything of
+the user's. A snapshot in <code>ENV:</code> or <code>TEMP:</code> (D) is
+small and fast but does not fix a system that will not start, and
+<code>TEMP:</code> is emptied at restart. Reinstalling from packages (E)
+keeps nothing on disk, takes 10-40 minutes and depends on the network.
+We recommend C and keep A as an advanced choice.</p>
+<h2 id="why-c-and-not-a-partition-backup">Why C and not a partition
+backup</h2>
+<ol type="1">
+<li><strong>The system never needs a backup.</strong> <code>SYS:</code>
+is signed, read-only and has an A/B copy. A broken system is fixed by
+swapping the copy, not by restoring an old image.</li>
+<li><strong>The data is small and already kept.</strong>
+<code>ENVARC:</code> keeps 10 versions per program (step 278), and Time
+Traveller keeps <code>DOCS:</code>, <code>ENVARC:</code> and the Desk in
+a <code>.timetrip</code> file (steps 361-363).</li>
+<li><strong>A partition image goes stale.</strong> Every day after the
+image is lost on restore, and old faults come back with it.</li>
+<li><strong>256 MB instead of tens of GB</strong>, and no second disk of
+the same size.</li>
+</ol>
+<h2
+id="automatic-restore-step-by-step-owners-addition-3-december-2026">Automatic
+restore, step by step (owner's addition, 3 December 2026)</h2>
+<p>The owner wants as many choices as possible, and a restore that is
+fast and automatic, from several sources. So First Aid, the
+<code>ENV</code> snapshot and restore from the ISO install work as
+<strong>one process</strong>: it tries step by step, from the fastest
+and smallest, until the system starts. After each try the system starts
+and is checked; when it works, the ladder stops and Dijana says which
+step helped.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Try</th>
+<th>Source</th>
+<th>Time</th>
+<th>Extra space</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Settings as the last time it worked</strong></td>
+<td><code>ENVARC:</code> snapshot from the last good start (10 versions
+per program, step 278)</td>
+<td>seconds</td>
+<td>0 (already there)</td>
+<td>settings only; today's are set aside, not deleted</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Safe start</strong></td>
+<td>the same system, no start items, default look (X2)</td>
+<td>5-10 s</td>
+<td>0</td>
+<td>nothing; add-ons are just not started</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Previous system (A/B)</strong></td>
+<td>the other copy of <code>SYS:</code> on disk</td>
+<td>under 1 min</td>
+<td>0 (already there)</td>
+<td>the active system copy</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Restore from the ISO install</strong></td>
+<td>the NBPOS USB stick, or a local copy of the ISO if the user turned
+it on</td>
+<td>2-5 min</td>
+<td>0 with the stick; 2-4 GB for the local copy (by choice)</td>
+<td><code>SYS:</code> only, the signature is checked</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Restore from the network</strong></td>
+<td>Renewal and Treasury</td>
+<td>10-40 min</td>
+<td>1-4 GB cache, temporary</td>
+<td><code>SYS:</code> and programs from the list</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Stop and ask</strong></td>
+<td>First Aid with Neo DOS</td>
+<td>at once</td>
+<td>0</td>
+<td>nothing: offers <em>Save my files</em> and the options below</td>
+</tr>
+</tbody>
+</table>
+<p>The same as text: first the settings from the last good start come
+back (seconds, no extra space), then a safe start (5-10 seconds), then
+the previous system from the A/B copy (under a minute), then restore
+from the ISO install from the stick or from a local copy if the user
+turned it on (2-5 minutes), then restore from the network (10-40
+minutes). If nothing works, First Aid stops and asks the user. The
+ladder never touches <code>DOCS:</code> or the Desk.</p>
+<ul>
+<li><strong>When it starts by itself:</strong> after three failed starts
+in a row. The user can turn it off or shorten the ladder (Settings ›
+This computer › First Aid).</li>
+<li><strong>Every step by hand too:</strong> in the First Aid menu every
+try is also its own item, so the user picks the one they want, without
+the ladder (<code>FIRSTAID AUTO</code>,
+<code>FIRSTAID STEP 3</code>).</li>
+<li><strong>Log:</strong> every try is written to <code>BOOTLOG</code>
+and to a short report Dijana shows after the start.</li>
+</ul>
+<h3
+id="options-that-take-long-or-need-a-lot-of-space-only-with-consent">Options
+that take long or need a lot of space: only with consent</h3>
+<p>These options are not part of the automatic ladder. The user turns
+them on, after a short explanation that says <strong>how much space they
+take and how long they take</strong>, and confirms consent to the space
+used:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Space</th>
+<th>Time</th>
+<th>Why someone would turn it on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Local copy of the ISO install</strong></td>
+<td>2-4 GB (estimate for 1.0)</td>
+<td>2-5 min to restore</td>
+<td>step 4 works without a USB stick or a network</td>
+</tr>
+<tr class="even">
+<td><strong>Partition image</strong> (Time Traveller Rescue, step
+364)</td>
+<td>55-70% of used space (80 GB used, about 45-55 GB)</td>
+<td>5-30 min</td>
+<td>a full image before a risky job, for example partitioning by
+hand</td>
+</tr>
+<tr class="odd">
+<td><strong>More <code>ENVARC:</code> snapshots</strong> (over 10 per
+program)</td>
+<td>a few MB to about a hundred MB</td>
+<td>seconds</td>
+<td>a longer settings history</td>
+</tr>
+</tbody>
+</table>
+<p>Consent screen example: <em>"The partition image will take about 48
+GB on disk USB1 (Samsung T7, 1 TB). Saving takes about 12 minutes.
+Restoring erases everything newer than the image. I agree / Not
+now."</em></p>
+<h2 id="how-first-aid-works">How First Aid works</h2>
+<ul>
+<li><strong>Way in:</strong> hold <strong>Esc</strong> on the Neo
+splash, item <strong>First Aid</strong> in the boot menu (X2);
+automatically after three failed starts in a row (the Android A/B and
+ChromeOS idea).</li>
+<li><strong>Screen:</strong> Neo DOS with a plain menu of five items,
+and a <strong>green cross</strong> icon (the ISO 7010 first aid sign).
+<strong>The red cross is not used</strong>, as it is protected by the
+Geneva Conventions.</li>
+<li><strong>Items and Neo DOS commands (<code>PRVAPOMOC</code> is the
+Serbian alias of <code>FIRSTAID</code>):</strong>
+<ol type="1">
+<li><em>Start the previous system</em>: <code>SYSSWAP</code> (A/B).</li>
+<li><em>Check the system</em>: <code>SYSCHECK</code> (signature and hash
+of <code>SYS:</code>).</li>
+<li><em>Restore the system</em>: <code>RENEW FROM USB0:</code> or
+<code>RENEW FROM NET:</code> (B or E).</li>
+<li><em>Save my files</em>: <code>RESCUE DOCS TO USB0:</code> (makes a
+<code>.timetrip</code> from <code>DOCS:</code>, <code>ENVARC:</code> and
+the Desk).</li>
+<li><em>Reset settings</em> for one program or all:
+<code>ENV RESET</code> (old settings are set aside, not deleted).</li>
+</ol></li>
+<li><strong>Advanced (red frame):</strong> Time Traveller Rescue,
+partition image and GPT (option A), two confirmations as in the
+Installer.</li>
+<li><strong>New feature rule:</strong> First Aid gets an icon in the
+start menu and an item in the pull-down menu (<em>System › First
+Aid...</em>), which explains how to get in at start and offers
+<em>Restart into First Aid</em>.</li>
+</ul>
+<h2 id="serbian-angle">Serbian angle</h2>
+<ul>
+<li><strong>Name:</strong> <em>Prva pomoć</em> (EN <em>First Aid</em>).
+Help screen: "194 is for people, First Aid is for your computer." (194
+is the ambulance number in Serbia.)</li>
+<li>Dijana as the nurse on duty on the First Aid screen, with a green
+cross (drawn by us).</li>
+<li>Message after a successful restore: "Preživeli smo i gore" ("We have
+survived worse"), working text, for the owner to confirm.</li>
+</ul>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform, year</th>
+<th>What we take</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>macOS Recovery (Recovery HD) and Internet Recovery</td>
+<td>Mac OS X 10.7 Lion, 2011</td>
+<td>a small recovery part on disk and restoring the system from the
+network</td>
+</tr>
+<tr class="even">
+<td>Windows Recovery Environment (WinRE)</td>
+<td>Windows Vista, 2007</td>
+<td>automatic entry after failed starts</td>
+</tr>
+<tr class="odd">
+<td>Android A/B (seamless) updates</td>
+<td>Android 7.0, 2016</td>
+<td>falling back to the other copy of the system</td>
+</tr>
+<tr class="even">
+<td>ChromeOS recovery stick and Powerwash</td>
+<td>ChromeOS, around 2011 (to be checked)</td>
+<td>restore from a stick, data kept apart from the system</td>
+</tr>
+<tr class="odd">
+<td>Haiku boot options and earlier package states</td>
+<td>Haiku R1/beta1, 2018 (to be checked)</td>
+<td>starting an earlier state of the system from the boot menu</td>
+</tr>
+<tr class="even">
+<td>AmigaOS Kickstart in ROM and Early Startup Control</td>
+<td>Amiga, 1985 and 1990</td>
+<td>a system that cannot be damaged, a menu at start</td>
+</tr>
+<tr class="odd">
+<td>Fedora Silverblue (OSTree)</td>
+<td>Fedora, 2018</td>
+<td>rollback of a whole system copy</td>
+</tr>
+</tbody>
+</table>
+<h2 id="steps-504-to-507-approved-3-december-2026">Steps 504 to 507
+(approved 3 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>504</td>
+<td>First Aid slot: signed, read-only, about 256 MB; made by the
+Installer; boot menu item; automatic restore ladder (ENVARC: snapshot,
+safe start, A/B, ISO, network) after 3 failed starts</td>
+</tr>
+<tr class="even">
+<td>505</td>
+<td>Neo DOS: <code>FIRSTAID</code>/<code>PRVAPOMOC</code>,
+<code>SYSCHECK</code>, <code>SYSSWAP</code>,
+<code>RENEW FROM USB0:/NET:</code>, <code>RESCUE DOCS TO</code>,
+<code>ENV RESET</code>,
+<code>FIRSTAID AUTO</code>/<code>FIRSTAID STEP n</code></td>
+</tr>
+<tr class="odd">
+<td>506</td>
+<td>First Aid window (green cross, Dijana), start menu icon, pull-down
+menu item, consent screens for the local ISO copy and the partition
+image, help SR and EN</td>
+</tr>
+<tr class="even">
+<td>507</td>
+<td>Tests in QEMU (broken <code>SYS:</code>, broken settings, three
+failed starts, each ladder step) and a REAL-PC-TEST list</td>
+</tr>
+</tbody>
+</table>
+<p>Estimate: about <strong>4 person-months</strong>. Time Traveller
+Rescue (step 364, <a href="BACKUP.html">BACKUP.md</a>) stays as it is,
+with the partition image as an advanced choice.</p>
+</body>
+</html>

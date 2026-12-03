@@ -134,9 +134,10 @@ href="CLASSIC-MAC.html">CLASSIC-MAC.md</a></td>
 <tr class="odd">
 <td><strong>Games, creative and music apps in Lite</strong></td>
 <td>Ready-made games through Flatpak, Arcade (MAME, DOSBox, ScummVM,
-RetroArch), Neo's own games; FilmCraft (Kdenlive), PhotoCraft (GIMP and
-Inkscape), Album (gThumb); HippoPlayer, qBittorrent, Hydrogen, tracker;
-see <a href="GAMES.html">GAMES.md</a>, <a
+RetroArch), Neo's own games, a strategy shelf (Freeciv, OpenTTD, UFO:
+Alien Invasion, OpenXcom with your own data); FilmCraft (Kdenlive),
+PhotoCraft (GIMP and Inkscape), Album (gThumb); HippoPlayer,
+qBittorrent, Hydrogen, tracker; see <a href="GAMES.html">GAMES.md</a>, <a
 href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>, <a
 href="MUSIC.html">MUSIC.md</a></td>
 <td>[lite]: Flatpak programs with M2, Neo Kit versions after the
@@ -397,6 +398,22 @@ href="CPU-PROFILES.html">CPU-PROFILES.md</a></td>
 <td>[lite]</td>
 </tr>
 <tr class="odd">
+<td><strong>First Aid: recovery without a partition backup</strong>
+(added 3 December 2026, MID priority)</td>
+<td>A signed, read-only First Aid slot of about 256 MB with Neo DOS,
+from the boot menu (hold Esc) or by itself after three failed starts as
+one automatic ladder (settings from the last good start, safe start,
+previous system A/B, restore from the ISO, network) that stops when the
+system starts, every step also by hand: start the previous system (A/B),
+check <code>SYS:</code>, restore it from the USB stick or the network,
+save <code>DOCS:</code>/<code>ENVARC:</code>/Desk into a
+<code>.timetrip</code>, reset settings; green cross icon, start menu and
+pull-down item; the partition image and a local ISO copy stay advanced
+choices, only with an explanation and consent to the space; see <a
+href="RECOVERY.html">RECOVERY.md</a></td>
+<td>[lite]: steps 504 to 507, about 4 person-months</td>
+</tr>
+<tr class="even">
 <td><strong>Neo SysInfo: comparable BENCH</strong> (added 30 November
 2026, LOW priority)</td>
 <td>BENCH against reference machines (QEMU, Pi 5, Zen 2, Intel 10th
@@ -408,7 +425,7 @@ href="SYSINFO-BENCH.html">SYSINFO-BENCH.md</a></td>
 <td>[lite]: steps 419 to 424; about 2.2 person-months. Ten memory tests
 and a score already done (PR #138)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Disc mode, the Neo CD player</strong> (added 29 November
 2026)</td>
 <td>Gramophone's Disc mode with the look of the 3DO and Amiga CDTV/CD32
@@ -419,7 +436,7 @@ library; see <a href="MUSIC.html">MUSIC.md</a>, M7</td>
 <td>[lite]: steps 310 to 315; about 6 person-months. No new
 programs</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Widget mode, music widget, media keys, Sonic Weapon</strong>
 (added 29 November 2026)</td>
 <td>Every native and supported program minimises into a small live
@@ -433,7 +450,7 @@ href="MUSIC.html">MUSIC.md</a>, M8</td>
 the Bar and Neo+W for widgets work (steps 123, 130); no sound driver
 yet</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Video, the trade of our day</strong> (added 29 November
 2026)</td>
 <td>FilmCraft as the default video program: FFV1 master, ProRes or DNxHR
@@ -445,7 +462,7 @@ href="CREATIVE-APPS.html">CREATIVE-APPS.md</a></td>
 <td>[lite]: steps 286 to 291; about 9 person-months. No new
 programs</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Arcade Hall, the game launcher</strong> (added 29 November
 2026)</td>
 <td>Big cover tiles, a clip on focus, shelves by genre and platform,
@@ -455,7 +472,7 @@ href="GAMES.html">GAMES.md</a></td>
 <td>[lite]: steps 292 to 297; about 8 person-months. No new
 programs</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Graphics, older PCs and file systems</strong> (added 29
 November 2026)</td>
 <td>Neo RTG (one layer over every card, capability record, fallbacks 800
@@ -470,7 +487,7 @@ href="INSTALLER.html">INSTALLER.md</a></td>
 <td>[lite]: steps 333 to 344; about 58 person-months. Today: GOP
 framebuffer only, the ustar-based file system</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Time Traveller, help, the pointer and two languages</strong>
 (added 29 November 2026)</td>
 <td>Time Traveller backup and restore (one tar and zstd file with
@@ -485,7 +502,7 @@ href="BACKUP.html">BACKUP.md</a>, <a href="HELP.html">HELP.md</a>, <a
 href="THEMES.html">THEMES.md</a>, <a
 href="FEATURES.html">FEATURES.md</a>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Roots look and Root Sounds</strong> (added 30 November
 2026)</td>
 <td>Optional Rasta / Reggae look (red, gold, green stripes, vinyl,
@@ -500,7 +517,7 @@ coded</strong> (3 December 2026: palette, three backdrops, Roots icons,
 Gramophone turntable tile, Dijana Roots, empty Running Snake slot) and
 the eggs of 385; 386 to 388 and all sounds still to come</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>The progress bar follows the theme</strong> (added 2
 December 2026)</td>
 <td>Today the only progress bar is the fixed amber one in the
@@ -512,7 +529,7 @@ href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, PB1 to PB7</td>
 <td>[lite]: steps 436 and 437; about 1 person-month. No new
 programs</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Accessibility</strong> (added 28 November 2026)</td>
 <td>High-contrast theme, keyboard-only use, screen reader over AT-SPI2
 (Orca), scalable interface, reduced motion; see <a

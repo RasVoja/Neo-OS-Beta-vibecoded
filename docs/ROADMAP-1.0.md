@@ -136,6 +136,7 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 - **Claude integration**: distant future, not guaranteed.
 - **AxRT** for AROS programs, **Lite on phones**: 2.0.
 - **Live language switching of every open window**: 1.5, 2.0 at the latest.
+- **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Neo Retro i686** (32-bit PCs): only an idea.
 - **ARM (Raspberry Pi 5)**: the ARM branch has an untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until an ARM tester reports.
 
