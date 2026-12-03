@@ -61,6 +61,8 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     for line in pci::known_platform() {
         kprintln!("{}", line);
     }
+    // The graphics card's memory for AVAIL (step 442), before the desk draws.
+    pci::note_video();
 
     match acpi::init(info.rsdp()) {
         Ok(a) => kprintln!(
@@ -768,12 +770,13 @@ fn click_test() -> (bool, alloc::string::String) {
     // the Neo menu brings it back.
     ok &= mouse_to(90 + 444, 100 + 14, 1) && mouse_to(90 + 444, 100 + 14, 0);
     let hidden = wait_until(100, || px(500, 140) != 0xFFFFFF && px(81, bar_y) == 0xE4E8E5);
-    // The menu has nine items (26 pixels each, 8 of border) since the
-    // Backdrop and Gramophone items (steps 382 and 383) and First steps
-    // (step 142); About is the second, 4 + 26 + 13 below its top.
+    // The menu has ten items (26 pixels each, 8 of border) since the
+    // Backdrop and Gramophone items (steps 382 and 383), Look at start
+    // (step 148) and First steps (step 142); About is the second, 4 + 26 +
+    // 13 below its top.
     ok &= mouse_to(30, bar_y, 1) && mouse_to(30, bar_y, 0);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 242 + 43, 1);
-    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 242 + 43, 0);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 268 + 43, 1);
+    ok &= mouse_to(60, display::desk().1 as i64 - 41 - 4 - 268 + 43, 0);
     let again = hidden && wait_until(100, || px(500, 140) == 0xFFFFFF);
     ok &= again;
     display::stop(screen, false);
