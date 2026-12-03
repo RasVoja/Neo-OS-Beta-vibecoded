@@ -359,6 +359,10 @@ Podešavanja pristupačnosti imaju prednost nad svakom temom: ako je korisnik iz
 
 Inspirisano sa: Amigin uređivač pokazivača u Preferences (Workbench 1.0, Commodore, 1985; hardverski sprajt širok 16 piksela u tri boje plus providna; ime „PointerX” iz zahteva je za proveru), veličina kursora u Mac OS X (Universal Access, Mac OS X 10.4, 2005) i protresi da nađeš (OS X 10.11 El Capitan, 2015). Koraci kodiranja 370 i 371, oko 2 čovek-meseca ([FEATURES.sr.md](FEATURES.sr.md)).
 
+## Izgled Korenje, Rasta i Reggae (dodato 30. novembra 2026)
+
+Opcioni izgled sa crvenom, zlatnom i zelenom prugom na vinil crnoj, pesku i palminom drvetu, sa ikonama kao sanduk ploča, tri pozadine *Korenje i vinil*, izgledom gramofona za Gramofon i Dijanom sa naočarima i pletenom kapom. Nikad podrazumevan. Muzika sa vlasnikovog izdavača LTDFM Music Global dolazi samo kao poseban **Root Sounds** paket van GPL-a, uz pismenu dozvolu. Ceo plan, easter egg-ovi i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). Inspirisano: rastafarijanska crvena, zlatna i zelena (Jamajka, od 1930-ih), jamajčanska sound system kultura (od 1950-ih). Koraci kodiranja 382 do 388, oko 7 čovek-meseci.
+
 ## Demo i video
 
 **Demo sada:** [neo-teme.html](html/sr/demo/neo-teme.html) pokazuje oba izgleda jedan pored drugog: ICE sto sa prozorom Neo BASIC-a (prekidač ICE 4, ICE 8 i ICE visoke boje; Uspavaj i Esc rade) i SymbOS sto sa menijem Start, trakom zadataka i pločicom koja sa stolom razgovara porukama. Nacrtan je u pregledaču kao Neo-ov sopstveni crtež, ne QL ili SymbOS crtež. Video se pravi kad se kodira korak 267.
