@@ -102,6 +102,10 @@ This is step 1 of the order below, the audio driver and audio server everything 
 
 **Theme skins and visualisations (added 29 November 2026):** every theme may skin Gramophone and bring one visualisation of its own style (Boing for Platinum, Paula scope for Workbench, Border stripes for Spectrum and so on); shown in Gramophone, Concert mode and the music widget. Full list in [WIDGETS.md](WIDGETS.md), W4.
 
+## M9: skins and one visualisation per theme (added 30 November 2026)
+
+Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 384 and 388; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
+
 ## Order
 
 1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).

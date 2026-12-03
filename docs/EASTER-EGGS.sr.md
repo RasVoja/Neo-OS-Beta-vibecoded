@@ -178,6 +178,15 @@ Posle koraka 282 ([ADVANCED.sr.md](ADVANCED.sr.md)): **korak 283**, servis Blank
 
 Uz uključen **Spectrum Look** ([THEMES.sr.md](THEMES.sr.md), Z9), `CLASH` u Neo DOS-u uključuje **sudar atributa** iz zabave: pokazivač i svaki prozor koji pomeraš preuzimaju boje mastila i papira ćelija 8 x 8 preko kojih prelaze, baš ono razlivanje boja koje pamti svaki igrač Spectrum-a. Bilo koji taster ili `CLASH OFF` ga gasi; nikad nije uključen sam od sebe, nikad uz *smanjeno kretanje*, a u svakoj drugoj temi `CLASH` samo odgovori *„Samo na Spectrum-u, druže.”* **Inspirisano:** attribute clash na ZX Spectrum-u (Sinclair Research, od 1982). Deo koraka 308.
 
+## Šale Retrofuture (dodato 30. novembra 2026)
+
+- `RETROGRADE` u Neo DOS-u: auto Vremeplova prođe kroz prozor unazad, pa *Napred u prošlost. · Retrograde to the Future.*
+- `ADA` u Neo DOS-u: mala Mašina razlike se okrene i ispiše red o prvom programu Ade Lavlejs (1843).
+- `HACKTHEPLANET` u Neo DOS-u: crveni „glitch” na sekund, pa *…odgovorno. Bolje pročitaj nešto iz Biblioteke.* (omaž filmu *Hakeri*, 1995).
+- Mesingana radionica: Shift-klik na zupčanik u O sistemu i svi zupčanici na ekranu se okrenu jednom, uz jedno zvonce. Anarho: ukucaj `ZINE` u O sistemu i postane zin na jednoj strani za štampu.
+- Klasične anarhističke šale (dodato 2. decembra 2026): `BAKUNIN` (velika brada i red o slobodi, 1871), `MAKHNO` (kola sa konjem i Gramofonom pod crnom zastavom, Slobodna teritorija 1918), `KROPOTKIN` (uzajamna pomoć u Meraču, i hleba za sve), `PROUDHON` (*Svojina je krađa!* … *ali tvoji fajlovi su tvoji*), `MALATESTA` (električar proverava instalaciju), `GOLDMAN` (valcer), `ANARCHY` (*Anarhija je red*, prozori se sami slože). Kratki citati koji su javno dobro, sa izvorom, bez nasilja.
+- U planu sa korakom 389; detalji u [RETROFUTURE.sr.md](RETROFUTURE.sr.md).
+
 ## Korenje egg-ovi: ONELOVE, ROOTS, DUB, SKANK, IRIE (dodato 30. novembra 2026)
 
 U svakom izgledu Neo DOS odgovara na `ONELOVE` (ASCII ploča koja se vrti i *"One love. Neo je za svakoga."*), `ROOTS` (ASCII drvo čiji su koreni stablo tekuće fascikle), `DUB` (sledeća tri reda imaju eho), `SKANK` (Dijana pleše na slabom delu takta) i `IRIE`. Čuvar ekrana *Dub talasi* i kratak skank zvuk starta dolaze uz izgled Korenje. `LEGALIZE` nije u osnovnom sistemu; može da postoji samo u opcionom paketu Root Sounds ako vlasnik tako odluči. Detalji i rizici: [RASTA-THEME.sr.md](RASTA-THEME.sr.md). **Inspirisano:** `fortune` (Unix, 1979), dub eho King Tubby-ja i Lee "Scratch" Perry-ja (Jamajka, 1970-e). Koraci 385 i 386.
