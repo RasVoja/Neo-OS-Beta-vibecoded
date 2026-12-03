@@ -178,6 +178,15 @@ After step 282 ([ADVANCED.md](ADVANCED.md)): **step 283**, the Blanker service i
 
 With the **Spectrum Look** on ([THEMES.md](THEMES.md), Z9), `CLASH` in Neo DOS turns on **attribute clash** for fun: the pointer and any window you move take the ink and paper colours of the 8 x 8 cells they cross, exactly the colour bleeding every Spectrum player remembers. Any key or `CLASH OFF` ends it; it is never on by default, never with *reduce motion*, and in any other theme `CLASH` only answers *"Only on a Spectrum, friend."* **Inspired by:** attribute clash on the ZX Spectrum (Sinclair Research, 1982 on). Part of step 308.
 
+## Retrofuture eggs (added 30 November 2026)
+
+- `RETROGRADE` in Neo DOS: Time Traveller's car drives backwards across the window, then *Retrograde to the Future. · Napred u prošlost.*
+- `ADA` in Neo DOS: a small Difference Engine turns and prints a line about Ada Lovelace's first program (1843).
+- `HACKTHEPLANET` in Neo DOS: a red glitch for a second, then *…responsibly. Read the Library instead.* (a nod to *Hackers*, 1995).
+- Brass Works: Shift-click the gear in About and every gear on screen turns once, with one bell. Anarcho: type `ZINE` in About and it becomes a printable one-page zine.
+- Classic anarchist eggs (added 2 December 2026): `BAKUNIN` (a big beard and a line on freedom, 1871), `MAKHNO` (a horse cart with Gramophone under a black flag, Free Territory 1918), `KROPOTKIN` (mutual aid in the Meter, and bread for all), `PROUDHON` (*Property is theft!* … *but your files are yours*), `MALATESTA` (the electrician checks the wiring), `GOLDMAN` (a waltz), `ANARCHY` (*Anarchy is order*, windows tidy themselves). Short public-domain quotes with their source, no violence.
+- Planned with step 389; details in [RETROFUTURE.md](RETROFUTURE.md).
+
 ## Roots eggs: ONELOVE, ROOTS, DUB, SKANK, IRIE (added 30 November 2026)
 
 With any look, Neo DOS answers `ONELOVE` (a spinning ASCII record and *"One love. Neo is for everyone."*), `ROOTS` (an ASCII tree whose roots are the current folder tree), `DUB` (the next three lines echo), `SKANK` (Dijana dances on the off-beat) and `IRIE`. The *Dub waves* screen saver and a short skank start sound come with the Roots look. `LEGALIZE` is not in the base system; it may exist only in the optional Root Sounds pack if the owner decides so. Details and risks: [RASTA-THEME.md](RASTA-THEME.md). **Inspired by:** `fortune` (Unix, 1979), dub echo of King Tubby and Lee "Scratch" Perry (Jamaica, 1970s). Steps 385 and 386.

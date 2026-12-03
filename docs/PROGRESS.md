@@ -1921,6 +1921,37 @@ where the boot stopped, so:
    [WIDGETS.md](WIDGETS.md) and [MUSIC.md](MUSIC.md), M8.
    **ISO milestone (30 November 2026):** steps 325 to 332 are the next
    test ISO, right after the QL fix ISO.
+32. Retrofuture: Brass Works and Anarcho, sharing and the Library
+   (planned 30 November 2026), steps 382 to 389, no new programs: 382
+   Brass Works (steampunk: brass plates, valve gadgets, pressure-gauge
+   progress bar, gear pointer, brass DeLorean, steam effects); 383
+   Anarcho (red and black cyberpunk: stencil titles, glitch with
+   *Reduced flashing*, zine backdrops); 384 skins for system programs
+   and one visualisation per theme in Gramophone; 385 Pass it on
+   (LocalSend, three-word codes after Magic Wormhole, Syncthing,
+   metadata removal); 386 the Library in Reader (OPDS catalogues of
+   open libraries EN and SR, links only); 387 Strongroom and the
+   privacy panel; 388 Beehive (Bluetooth, Wi-Fi Direct) and Station
+   (local stream); 389 Zine mode in Quill, slogans *Retrograde to the
+   Future* and *Upgraded Nostalgia*, eggs, picker, help, demo and video
+   at a milestone. Limits: no Anarchist Cookbook, no Tor or dark web
+   feature, both looks optional. Inspired by: steampunk (K. W. Jeter,
+   1987), cyberpunk (*Neuromancer*, 1984), LocalSend (2022), Magic
+   Wormhole (2016), Syncthing (2013), Briar (2018), PirateBox (2011),
+   OPDS (2010), Winamp skins (1997). About 12 person-months. See
+   [RETROFUTURE.md](RETROFUTURE.md).
+34. The theme kit for every theme (planned 2 December 2026), steps 425
+   to 427, no new programs: 425 the kit parts T1 to T12 in the theme
+   file (skins, one visualisation, progress, pointers, sounds, effects,
+   backdrops, screen saver, Dijana's costume, boot line, Neo DOS
+   colours), fallbacks to Neo Silver, mix and match in the picker; 426
+   skins and a visualisation for all 27 themes; 427 the slogan line on
+   the splash and in `BOOTLOG`, at no boot cost (with the boot speed
+   work). Also classic anarchist eggs in Neo DOS (`BAKUNIN`, `MAKHNO`,
+   `KROPOTKIN`, `PROUDHON`, `MALATESTA`, `GOLDMAN`, `ANARCHY`), made
+   with step 389. Inspired by: Winamp skins (1997), Mac OS 8 Appearance
+   themes (1997), Workbench Prefs (1985), MilkDrop (2001), Jaguar VLM
+   (1994). About 5.5 person-months. See [THEME-KIT.md](THEME-KIT.md).
 
 33. Osternostalgie, the East European space-age look (planned 30 November
    2026, low priority), steps 412 to 418, no new programs: 412 the look

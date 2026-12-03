@@ -102,6 +102,10 @@ Ovo je korak 1 redosleda ispod, zvučni drajver i zvučni server koji treba svem
 
 **Skinovi i vizuelizacije iz tema (dodato 29. novembra 2026):** svaka tema može da da skin Gramofonu i da donese jednu vizuelizaciju u svom stilu (Boing za Platinum, Paula osciloskop za Workbench, Pruge na ivici za Spectrum i tako dalje); vidi se u Gramofonu, Koncertnom režimu i muzičkom vidžetu. Ceo spisak u [WIDGETS.sr.md](WIDGETS.sr.md), W4.
 
+## M9: skinovi i jedna vizuelizacija po temi (dodato 30. novembra 2026)
+
+Svaka tema sada može da da skin Gramofonu (i Satu, Kalkulatoru, Meraču, Neo DOS-u i traci alata Ormara) i **jednu svoju vizuelizaciju** za prikaz plejera i Koncertni režim, pored projectM preseta: Parne orgulje (Mesingana radionica), Piratski signal (Anarho), Platinasta loptica (Neo Srebro), Copper trake (Workbench), Pruge okvira (Spectrum) i druge. Gramofon dobija i **Stanicu**, lokalni strim za kućnu, školsku ili klupsku mrežu. Koraci 384 i 388; vidi [RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljci 4.5 i 5.
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).

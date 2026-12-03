@@ -3,6 +3,8 @@
 # Neo Boing Platinum OS
 
 > **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
+>
+> *Napred u prošlost.* · *Nadograđena nostalgija.*
 
 [English](README.md) · **Srpski**
 
@@ -115,6 +117,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Ponekad se vrate: tvoji fajlovi, iz Kante.* (omaž Stivenu Kingu)
 - *Marsovci dolaze? Neka, imamo rezervnu kopiju.*
 - *Bez panike. To je samo operativni sistem.* (Daglas Adams)
+- *Napred u prošlost.* · *Nadograđena nostalgija.* · *Premotaj. Razvij. Ubrzaj.* (podcelina Retrofutura, [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md))
 
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
@@ -183,6 +186,8 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 **Još devet izgleda za Windows, Linux i Atari korisnike:** **Siva kancelarija** po Windows NT 4.0 i 2000, **Staklo** sa elementima Viste i 7, **Retro prozor** nižeg prioriteta za ljubitelje 3.1 do ME, **Čisto sivo** po MATE-u, **Meki dok** po Zorin OS-u i Ubuntu-u, **Inje** po Deepin-u, Atari **GEM Look** i **MiNT Look**, i **Štamparski sto** za DTP po Calamus-u. Svaki je jedan fajl teme, svaki sa zaslugama ([docs/THEMES.sr.md](docs/THEMES.sr.md), koraci 316 do 324).
 
 **Konzolni izgledi i skinovi Arkade, sa poštovanjem:** **Lila kontroler** po Super Nintendu, **Turbo crna** po Sega Master System-u i Mega Drive-u (režimi 8 i 16 bita) i **Noćna mačka** po Atari Jaguar-u pridružuju se **Zlatnom ormariću** (Neo Geo). Arkadna sala dobija svoje skinove, koji se biraju odvojeno od teme sistema, i **Srebrni daljinski** (CDTV) i **Plavi disk** (CD32), a ceo sistem uči da prepoznaje konzolne igre. Uzimaju se samo paleta, raspored i osećaj, sa Neo imenima i bez logotipa, fontova i zvukova; PlayStation izgleda nema ([docs/THEMES.sr.md](docs/THEMES.sr.md), [docs/GAMES.sr.md](docs/GAMES.sr.md), koraci 376 do 381).
+
+**Retrofutura: Mesingana radionica i Anarho (opcioni izgledi):** steampunk izgled u mesingu, bakru i drvetu sa manometrima kao trakama napretka i mesinganim Vremeplovom, i crveno-crni sajberpank izgled sa šablon-pismom i pozadinama-zinovima. Oba stavljaju deljenje među ljudima u prvi plan: **Dodaj dalje** (LocalSend, šifre od tri reči po uzoru na Magic Wormhole, Syncthing folderi, metapodaci se prvo uklone), **Biblioteka** u Listaju (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikizvornik EN i SR; samo veze i katalozi), **Trezor** (šifrovani folder), **Košnica** (razmena preko Bluetooth-a i Wi-Fi Direct-a bez interneta) i **Stanica** (lokalni strim za zajednicu). Svaka tema od sada može da da skinove sistemskim programima i jednu svoju vizuelizaciju Gramofonu. Bez Tor-a, bez dark weba, bez Anarchist Cookbook-a. Slogani: *Napred u prošlost* · *Nadograđena nostalgija*, ispisuju se i dok se sistem diže. Svaka tema dobija ceo **komplet teme** (skinovi, vizuelizacija, pokazivač, zvuci, Dijanin kostim…), a Neo DOS klasične anarhističke šale (`BAKUNIN`, `MAKHNO`, `KROPOTKIN`…). Vidi [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md) i [docs/THEME-KIT.sr.md](docs/THEME-KIT.sr.md).
 
 **Osternostalgie, ka zvezdama!** Neobavezan izgled po računarima istočne Evrope (Robotron, Z80 klon U880, KC 85), Sputnjiku i optici planetarijuma Carl Zeiss: dečji svemirski plakati bojicama, Neo DOS u KC režimu, traka napretka *petogodišnjeg plana* i **Drug Robi**, koji odgovara *„Da, druže!”*. Retro izgled, ne politička poruka ([docs/OSTERNOSTALGIE.sr.md](docs/OSTERNOSTALGIE.sr.md), koraci 412 do 418, nizak prioritet).
 

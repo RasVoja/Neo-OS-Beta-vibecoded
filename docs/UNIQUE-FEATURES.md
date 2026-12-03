@@ -114,6 +114,9 @@ What young people expect from a computer, done without accounts, adverts or a cl
 | Notion and Obsidian style notes and planning | **DreamCatcher**: mind map, linked notes, quick notes, light task board | [DREAMCATCHER.md](DREAMCATCHER.md), [EVERYDAY-APPS.md](EVERYDAY-APPS.md) |
 | Google Classroom style school work | **SchoolDesk**, on the school's own network | [EVERYDAY-APPS.md](EVERYDAY-APPS.md) |
 | Sharing with the phone and friends without a cloud | **LocalSend** and **Syncthing** (already in the specification's phone link), KDE Connect | [FEATURES.md](FEATURES.md) |
+| Sharing with friends far away and with no internet at all | **Pass it on** (three-word codes, end-to-end encrypted, photo data removed first) and **Beehive** (Bluetooth and Wi-Fi Direct, no network needed) | [RETROFUTURE.md](RETROFUTURE.md) |
+| Free books and open libraries in English and Serbian | **The Library** in Reader (The Anarchist Library, Project Gutenberg, Standard Ebooks, Wikisource; links only, the list is yours) | [RETROFUTURE.md](RETROFUTURE.md) |
+| A player that wears the look of your theme | Every theme can skin **Gramophone** and bring one visualisation of its own (Steam Organ, Pirate Signal…) | [RETROFUTURE.md](RETROFUTURE.md) |
 | Music that looks good | **Gramophone** with visualisations and skins | [EVERYDAY-APPS.md](EVERYDAY-APPS.md) |
 | No waiting | Target: **under 5 seconds** from the boot loader to the desk on an NVMe SSD (today's estimate for the reference PC is 5–8 s, [FEATURES.md](FEATURES.md) section 4; to be measured on real PCs) | [REAL-PC-TEST.md](REAL-PC-TEST.md) |
 
