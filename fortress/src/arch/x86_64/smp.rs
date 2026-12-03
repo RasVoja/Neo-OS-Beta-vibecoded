@@ -179,11 +179,24 @@ pub fn start(apic_id: u32, cpu: usize, stack_top: u64, entry: extern "C" fn(u64)
         asm!("mov {}, cr4", out(reg) cr4, options(nomem, nostack, preserves_flags));
         CR4 = cr4;
     }
-    ARRIVED.store(false, Ordering::SeqCst);
-    // INIT (assert), 10 ms; then SIPI twice with the page number.
-    apic::send_ipi(apic_id, 0x0000_4500);
-    super::delay_us(10_000);
     let page = (code >> 12) as u32 & 0xFF;
+    // Step 444: processors of the last twenty years (Intel family 6 and
+    // later, AMD family 10h and later) need no 10 ms after INIT, so each
+    // gets a first try with a short pause (as Linux does); 23 processors
+    // at 10 ms each were a quarter of a second of the Threadripper's
+    // boot. A processor that does not come gets the full, slow way.
+    if modern_cpu() && init_sipi(apic_id, page, 10, 100) {
+        return true;
+    }
+    init_sipi(apic_id, page, 10_000, 1000)
+}
+
+/// INIT, `init_us` microseconds, then SIPI twice with the start page;
+/// true once the processor runs Rust code (waits up to `polls` x 100 us).
+fn init_sipi(apic_id: u32, page: u32, init_us: u64, polls: u32) -> bool {
+    ARRIVED.store(false, Ordering::SeqCst);
+    apic::send_ipi(apic_id, 0x0000_4500);
+    super::delay_us(init_us);
     for _ in 0..2 {
         apic::send_ipi(apic_id, 0x0000_4600 | page);
         super::delay_us(200);
@@ -191,13 +204,28 @@ pub fn start(apic_id: u32, cpu: usize, stack_top: u64, entry: extern "C" fn(u64)
             break;
         }
     }
-    for _ in 0..1000 {
+    for _ in 0..polls {
         if ARRIVED.load(Ordering::SeqCst) {
             return true;
         }
         super::delay_us(100);
     }
     false
+}
+
+/// Intel family 6 or later, or AMD (and Hygon) family 10h or later.
+fn modern_cpu() -> bool {
+    let vendor = core::arch::x86_64::__cpuid(0);
+    let leaf1 = core::arch::x86_64::__cpuid(1);
+    let family = (leaf1.eax >> 8) & 0xF;
+    let family = if family == 0xF { family + ((leaf1.eax >> 20) & 0xFF) } else { family };
+    match (vendor.ebx, vendor.edx, vendor.ecx) {
+        // "GenuineIntel"
+        (0x756E_6547, 0x4965_6E69, 0x6C65_746E) => family >= 6,
+        // "AuthenticAMD", "HygonGenuine"
+        (0x6874_7541, 0x6974_6E65, 0x444D_4163) | (0x6F67_7948, 0x6E65_476E, 0x656E_6975) => family >= 0x10,
+        _ => false,
+    }
 }
 
 /// Called by the processor that just started, from `entry`: makes it a

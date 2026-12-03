@@ -13,6 +13,7 @@ extern crate alloc;
 mod acpi;
 mod arch;
 mod bootfs;
+mod bootline;
 mod clock;
 mod console;
 #[cfg(target_arch = "x86_64")]
@@ -344,6 +345,8 @@ fn run_shell() {
     // find the display service and open windows.
     match process::spawn_elf("neodos", file, caps, true) {
         Ok(id) => {
+            #[cfg(target_arch = "x86_64")]
+            start_x86_64::boot_time("the desk and Neo DOS start");
             let code = process::wait(id);
             kprintln!(
                 "Neo DOS ended (code {}), {} input interrupts.",

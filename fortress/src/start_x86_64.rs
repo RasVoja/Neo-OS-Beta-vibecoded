@@ -9,6 +9,7 @@ use thread_tests::{fp_test, ipc_test, sched_test, sleep_test, wait_until};
 /// Called from the architecture entry code with paging on and a stack.
 #[no_mangle]
 pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
+    arch::mark_boot_start();
     arch::init_console();
     kprintln!("Neo Boing Platinum OS Lite: Fortress {} ({})", VERSION, arch::NAME);
     kprintln!("Release {}, test build {} ({})", crate::RELEASE, crate::BUILD_DATE, crate::COMMIT);
@@ -45,8 +46,12 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         arch::paging::guard_page()
     );
 
-    // From here the log is also drawn on the screen (a black screen on a real PC says nothing otherwise).
-    fbcon::init();
+    // From here the log is also drawn on the screen (a black screen on a
+    // real PC says nothing otherwise), under the boot screen's head in the
+    // colours of the look (steps 445 and 446); the look from the disk's
+    // ENVARC: follows once the disk is found.
+    let (look, serbian) = boot_style(info.cmdline(), None);
+    fbcon::init(look, bootline::pick(clock::unix_seconds(), look, serbian));
 
     init_bootfs(info.module());
 
@@ -73,6 +78,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     }
 
     init_disk();
+    let (look, serbian) = boot_style(info.cmdline(), Some(()));
+    let line = bootline::pick(clock::unix_seconds(), look, serbian);
+    fbcon::restyle(look, line);
+    kprintln!("Boot screen: {}. {}", bootline::LOOK_NAMES[look as usize], bootline::ascii(line));
 
     match xhci::init() {
         None => kprintln!("No USB controller."),
@@ -150,6 +159,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         kprintln!("Command line: {}", cmdline);
     }
     kprintln!("Clock: {}", clock::describe());
+    boot_time("Fortress is up");
     kprintln!("Fortress is up.");
 
     for word in cmdline.split(' ') {
@@ -250,6 +260,47 @@ fn low_pages(info: &pvh::BootInfo) -> Option<(u64, u64)> {
 }
 
 /// Boot self-test used by scripts/test-boot-*.sh and CI.
+/// The look and language of the boot screen: `neo.look=` and `neo.lang=`
+/// on the command line win; otherwise, once the disk is there (`disk`
+/// set), the `look` and `lang` the disk keeps in `ENVARC:` (`SETENV SAVE
+/// look roots`); otherwise Neo Silver in English.
+fn boot_style(cmdline: &str, disk: Option<()>) -> (u8, bool) {
+    let word = |key: &str| cmdline.split(' ').find_map(|w| w.strip_prefix(key));
+    let saved = |name: &str| -> Option<alloc::string::String> {
+        disk?;
+        virtio_blk::sectors()?;
+        let bytes = diskfs::read_file(name).ok()?;
+        Some(alloc::string::String::from_utf8_lossy(&bytes).into_owned())
+    };
+    let look = match word("neo.look=") {
+        Some(w) => bootline::look_from(w),
+        None => saved("envarc/look").map_or(0, |t| bootline::look_from(&t)),
+    };
+    let serbian = match word("neo.lang=") {
+        Some(w) => bootline::serbian_from(w),
+        None => saved("envarc/lang").is_some_and(|t| bootline::serbian_from(&t)),
+    };
+    (look, serbian)
+}
+
+/// One line of the boot clock (step 444): milliseconds since the kernel's
+/// first line, and how long the firmware and the boot loader took before
+/// it. BOOTLOG shows it, so a real PC's boot can be measured.
+pub fn boot_time(what: &str) {
+    if let Some(ms) = arch::boot_ms() {
+        let before = arch::before_kernel_ms().unwrap_or(0);
+        kprintln!(
+            "Boot time: {} after {} ms in the kernel ({}.{} s since power-on, firmware and boot loader {}.{} s).",
+            what,
+            ms,
+            (before + ms) / 1000,
+            (before + ms) % 1000 / 100,
+            before / 1000,
+            before % 1000 / 100
+        );
+    }
+}
+
 fn self_test() {
     arch::breakpoint();
     let bp = arch::BREAKPOINTS.load(Ordering::Relaxed) == 1;

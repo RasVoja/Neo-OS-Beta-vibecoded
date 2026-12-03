@@ -15,15 +15,18 @@ static mut LOG: [u8; LOG_SIZE] = [0; LOG_SIZE];
 static LOG_TOTAL: AtomicUsize = AtomicUsize::new(0);
 
 fn log(b: u8) {
-    let n = LOG_TOTAL.fetch_add(1, Ordering::Relaxed);
-    // Single core: one writer at a time, as for the output itself.
+    // One writer at a time (the PRINTING flag below): the byte goes in
+    // first, then the count says it is there, so the serial pump on
+    // another processor or in the timer never reads a byte not yet written.
+    let n = LOG_TOTAL.load(Ordering::Relaxed);
     unsafe { (*core::ptr::addr_of_mut!(LOG))[n % LOG_SIZE] = b };
+    LOG_TOTAL.store(n + 1, Ordering::Release);
 }
 
 /// Copies the log, from `offset` bytes after its oldest kept byte, into
 /// `out`; returns how many bytes were copied (0 at the end).
 pub fn read_log(offset: usize, out: &mut [u8]) -> usize {
-    let total = LOG_TOTAL.load(Ordering::Relaxed);
+    let total = LOG_TOTAL.load(Ordering::Acquire);
     let first = total.saturating_sub(LOG_SIZE);
     let n = (total - first).saturating_sub(offset).min(out.len());
     for (i, o) in out[..n].iter_mut().enumerate() {
@@ -35,15 +38,97 @@ pub fn read_log(offset: usize, out: &mut [u8]) -> usize {
 impl Write for Console {
     fn write_str(&mut self, s: &str) -> fmt::Result {
         for b in s.bytes() {
-            if b == b'\n' {
-                crate::arch::putc(b'\r');
+            #[cfg(not(target_arch = "x86_64"))]
+            {
+                if b == b'\n' {
+                    crate::arch::putc(b'\r');
+                }
+                crate::arch::putc(b);
             }
-            crate::arch::putc(b);
             log(b);
             crate::fbcon::put(b);
         }
+        #[cfg(target_arch = "x86_64")]
+        pump(false);
         Ok(())
     }
+}
+
+// The serial line on a PC (step 444). It used to take every byte in turn
+// and wait for the one before it to leave: at 115200 baud that is about
+// 87 microseconds a byte, most of a second for the boot log of a big PC,
+// on a line that nobody may be reading. Now the log in memory is the
+// queue: what the port takes at once goes out, the rest when the port
+// has room again (the next line printed, the timer, or `flush` before
+// the machine stops, restarts or leaves QEMU). Nothing is lost unless the
+// line falls more than the log's 64 KiB behind.
+#[cfg(target_arch = "x86_64")]
+static SERIAL_SENT: AtomicUsize = AtomicUsize::new(0);
+/// The '\r' before the '\n' at `SERIAL_SENT` already went out.
+#[cfg(target_arch = "x86_64")]
+static SERIAL_CR: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+#[cfg(target_arch = "x86_64")]
+static SERIAL_BUSY: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// Sends what the serial port takes of the log not yet sent. With `wait`
+/// it sends everything, waiting for the port (a port that never gets
+/// ready is given up on after a while).
+#[cfg(target_arch = "x86_64")]
+pub fn pump(wait: bool) {
+    let mut spins = 0u32;
+    while SERIAL_BUSY.swap(true, Ordering::Acquire) {
+        // Someone else is sending; without `wait` they will send ours too.
+        if !wait || spins > 2_000_000 {
+            if wait {
+                break;
+            }
+            return;
+        }
+        spins += 1;
+        core::hint::spin_loop();
+    }
+    let mut idle = 0u32;
+    loop {
+        let total = LOG_TOTAL.load(Ordering::Acquire);
+        let mut sent = SERIAL_SENT.load(Ordering::Relaxed).max(total.saturating_sub(LOG_SIZE));
+        if sent >= total {
+            break;
+        }
+        let room = crate::arch::serial_room();
+        if room == 0 {
+            if !wait || idle > 2_000_000 {
+                break;
+            }
+            idle += 1;
+            core::hint::spin_loop();
+            continue;
+        }
+        idle = 0;
+        let mut cr = SERIAL_CR.load(Ordering::Relaxed);
+        let mut n = 0;
+        while n < room && sent < total {
+            let b = unsafe { (*core::ptr::addr_of!(LOG))[sent % LOG_SIZE] };
+            if b == b'\n' && !cr {
+                crate::arch::serial_put(b'\r');
+                cr = true;
+            } else {
+                crate::arch::serial_put(b);
+                cr = false;
+                sent += 1;
+            }
+            n += 1;
+        }
+        SERIAL_CR.store(cr, Ordering::Relaxed);
+        SERIAL_SENT.store(sent, Ordering::Relaxed);
+    }
+    SERIAL_BUSY.store(false, Ordering::Release);
+}
+
+/// Everything printed so far goes out on the serial line before this
+/// returns: before the machine stops, restarts or leaves QEMU.
+pub fn flush() {
+    #[cfg(target_arch = "x86_64")]
+    pump(true);
 }
 
 /// Set while a thread prints a line, so two threads (the USB thread and the

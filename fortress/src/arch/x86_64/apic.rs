@@ -78,8 +78,11 @@ fn calibrate() -> u32 {
 
         write(REG_TIMER_DIV, 0x3);
         write(REG_TIMER_INIT, u32::MAX);
+        let tsc = super::rdtsc();
         while inb(0x61) & 0x20 == 0 {}
         let elapsed = u32::MAX - read(REG_TIMER_CUR);
+        // The same 10 ms measure the time stamp counter, for the boot clock.
+        super::set_tsc_per_ms((super::rdtsc() - tsc) / 10);
         write(REG_TIMER_INIT, 0);
         outb(0x61, gate);
         elapsed

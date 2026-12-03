@@ -35,7 +35,9 @@ terminal_input console serial
 terminal_output console serial
 # Video drivers, so GRUB can set the screen mode Fortress asks for.
 insmod all_video
-set timeout=3
+# One second to pick another entry (any key stops the count); it was 3
+# seconds, the longest part of the boot on a fast PC (step 444).
+set timeout=1
 set default=$default
 
 menuentry "Neo Boing Platinum OS Lite" {

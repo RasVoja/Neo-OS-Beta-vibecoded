@@ -56,7 +56,7 @@ Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-u
 1. **Windows with BitLocker:** if you change Secure Boot, Windows may later ask for its recovery key. Find the key first (your Microsoft account, "BitLocker recovery key").
 2. The image is not signed: switch **Secure Boot off** for the test, and back on afterwards.
 3. Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc while the PC starts).
-4. GRUB shows three entries. The first, **Neo Boing Platinum OS Lite**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen. The third runs the boot self-test.
+4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS Lite**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
 
 ## 3. What you should see
 
@@ -206,6 +206,23 @@ The soft reset is now **Shift + Alt + Alt** everywhere; the hard reset stays **l
 | 8 | If you have a PS/2 keyboard: 1 and 3 again | they work there too (new in this build) |
 
 The same as a list: 1) left Shift + left Alt + right Alt restarts; 2) also with the right Shift, and with Shift pressed last; 3) left Shift + right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the Help page names Shift+Alt+Alt; 6) Neo DOS `HELP` and `BOOTLOG restart` name the reset keys; 7) the top-row digits do everything a keypad does; 8) on PS/2, 1 and 3 work too.
+
+## 4k. Faster boot and the boot screen (3 December 2026, steps 444 to 446)
+
+GRUB waits one second instead of three, and the kernel no longer waits for the serial line, the screen or each processor. The boot screen has the name, one slogan and the colours of the look.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start from the stick, do nothing in GRUB | after 1 second the first entry starts by itself |
+| 2 | Start again, press ↓ in GRUB | the count stops; *text only* can be picked |
+| 3 | *text only* | at the top *Neo Boing Platinum OS* in large letters and one line under it, on the Neo Silver gradient; the log below |
+| 4 | Neo DOS: `BOOTLOG time` | two lines *Boot time: ...*: ms in the kernel and seconds since power-on; please send both numbers |
+| 5 | `SETENV SAVE look roots`, then restart (Shift+Alt+Alt) | (only with a Neo disk, DH0: on NVMe kept) the boot screen in the Roots colours with the three thin stripes |
+| 6 | `SETENV SAVE lang sr`, restart | the line under the name in Serbian |
+| 7 | `BOOTLOG SMP` | all 24 processors running, as before |
+| 8 | A stopwatch from the GRUB menu to the desk | write the seconds down; the target is under 5 s |
+
+The same as a list: 1) GRUB starts the first entry after 1 second; 2) ↓ stops the count; 3) *text only* shows the name, a line and the log on the Neo Silver gradient; 4) `BOOTLOG time` shows the two *Boot time* lines, send the numbers; 5) with a Neo disk, `SETENV SAVE look roots` and a restart give the Roots boot screen; 6) `SETENV SAVE lang sr` gives the line in Serbian; 7) `BOOTLOG SMP` still shows 24 processors; 8) time GRUB to desk with a stopwatch, target under 5 s.
 
 ## 5. Tell us
 

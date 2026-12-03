@@ -2560,3 +2560,28 @@ The owner's ask (MID priority): use the advanced FPU and MMU of Zen 2 and Intel 
 - Nothing is switched on in this step; Fortress still does floating point in software. Next: steps 496 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md) (SSE2, NX, global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector library, profile in About), about 2.5 pm.
 - Checked against the owner's screenshots: Zen 2 has no PCID (Zen 3 added it); gather on Zen 2 is slow; the rest is listed on the page.
 - Inspired by: x86-64 levels (GCC, LLVM, glibc, 2020), lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).
+
+## Steps 444 to 446: faster boot and the boot screen (3 December 2026)
+
+The owner's go-ahead (MID priority): make the boot faster, and give the boot screen the colours of the active look and one slogan.
+
+**Step 444, boot speed.** QEMU cannot show most of what costs time on a real PC, so each change was measured where it can be and estimated where it cannot:
+
+| Change | Measured / estimated | Gain |
+| --- | --- | --- |
+| GRUB waits 1 s instead of 3 (any key stops the count) | measured in QEMU (BIOS ISO, 4 CPUs, USB keyboard and mouse): start to the Neo DOS prompt 4.0 s → 2.0 s | 2.0 s on every PC |
+| The serial line no longer holds the boot up: the log in memory is its queue, the port takes what its 16-byte FIFO holds, the rest goes on the next line, the timer, or `flush` before the machine stops, restarts or leaves QEMU | estimate: about 4 KB of boot log at 115200 baud, about 87 µs a byte | about 0.3 to 0.5 s on a PC with a serial port (the WRX80 has one) |
+| The boot screen is mapped write-combining (`map_device_wc`, PAT entry 1) instead of uncached; whole rows written 8 bytes at a time; ASCII glyphs found by index | estimate: a 1920 x 1080 screen is 2 million uncached writes, cleared 2 to 3 times during the boot | about 0.3 to 1 s on a real graphics card |
+| The other processors start without the 10 ms pause after INIT on Intel family 6+ and AMD family 10h+ (as Linux does); a processor that does not come gets the old, slow way | estimate: 23 processors x 10 ms on the Threadripper | about 0.23 s |
+| A boot clock: the time stamp counter, measured against the PIT with the APIC timer; two `Boot time:` lines in `BOOTLOG` (ms in the kernel, seconds since power-on and how long firmware and GRUB took) | measured: in QEMU the kernel takes 62 ms from its first line to *Fortress is up* and 65 ms to the start of the desk and Neo DOS | makes the real PC's boot measurable |
+
+Kernel time in QEMU stayed about the same (85 ms from the kernel's first line to the prompt, before and after): what was slow is slow only on real hardware. The real numbers come with the next ISO test (REAL-PC-TEST, section 4k). Not changed: USB setup (port resets and the 100 ms hub debounce follow the USB specification; moving them out of the boot path is a later step).
+
+**Step 445, the boot screen in the look's colours.** Above the boot log: *Neo Boing Platinum OS* in letters twice the size, a line under it, and the look's colours: Neo Silver (the desk's teal gradient, a silver rule), ICE Look (black paper, the green strip behind the name, a red rule), Roots (wood to vinyl black, gold name, the three thin red, gold and green stripes, never a flag). The look comes from `ENVARC:` on the disk (`SETENV SAVE look roots`), read by the kernel as soon as the disk is found, or from `neo.look=` on the command line; the head is drawn again then if it changed. The log keeps its place under the head, so a photo of a stopped boot still shows the last lines.
+
+**Step 446, the boot line.** One of the leitmotiv, *Retrograde to the Future*, *Upgraded Nostalgia*, *Rewind. Evolve. Fast-Forward.*, *Neo Zen: less waiting, more making*, *Timeless, yet ahead of time*, and in Roots also *One love. Neo is for everyone.*, picked by the clock (as HAIKU and KOAN do), in Serbian when `ENVARC:` has `lang sr` (or `neo.lang=sr`). It is also in `BOOTLOG` (`Boot screen: Roots. One love. ...`). This is the first part of step 427; the setting in Settings and each theme's own line (T11) come with Neo Kit.
+
+- Code: `fortress/src/bootline.rs` (lines, looks), `fortress/src/fbcon.rs` (the head, styles, WC), `console.rs` (serial queue), `arch/x86_64` (boot clock, `serial_room`, `map_device_wc`, fast INIT), `scripts/make-usb-image.sh` (GRUB 1 s).
+- ARM: nothing changed there (the boot screen and the serial queue are x86-64 only; the AArch64 console still sends byte by byte). Untested on ARM hardware, as before.
+- Preview: `neo-public/boot-screen/nbpos-boot-screen-silver.png`, `-ice.png`, `-roots.png` in the project files.
+- Inspired by: the AmigaOS Kickstart and Workbench version lines (1985), the Windows 95 start-up screen (1995), Mac OS 8 "Welcome to Mac OS" (1997), `fortune` (Unix, 1979), Linux's `init_udelay` quirk (2015) and parallel CPU bring-up (2023), systemd-analyze (2010).
