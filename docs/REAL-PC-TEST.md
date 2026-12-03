@@ -241,8 +241,9 @@ GRUB waits one second instead of three, and the kernel no longer waits for the s
 | 6 | `SETENV SAVE lang sr`, restart | the line under the name in Serbian |
 | 7 | `BOOTLOG SMP` | all 24 processors running, as before |
 | 8 | A stopwatch from the GRUB menu to the desk | write the seconds down; the target is under 5 s |
+| 9 | *text only* again (step 447) | Dijana at the left of the head with one line from her; in Roots her words are different |
 
-The same as a list: 1) GRUB starts the first entry after 1 second; 2) ↓ stops the count; 3) *text only* shows the name, a line and the log on the Neo Silver gradient; 4) `BOOTLOG time` shows the two *Boot time* lines, send the numbers; 5) with a Neo disk, `SETENV SAVE look roots` and a restart give the Roots boot screen; 6) `SETENV SAVE lang sr` gives the line in Serbian; 7) `BOOTLOG SMP` still shows 24 processors; 8) time GRUB to desk with a stopwatch, target under 5 s.
+The same as a list: 1) GRUB starts the first entry after 1 second; 2) ↓ stops the count; 3) *text only* shows the name, a line and the log on the Neo Silver gradient; 4) `BOOTLOG time` shows the two *Boot time* lines, send the numbers; 5) with a Neo disk, `SETENV SAVE look roots` and a restart give the Roots boot screen; 6) `SETENV SAVE lang sr` gives the line in Serbian; 7) `BOOTLOG SMP` still shows 24 processors; 8) time GRUB to desk with a stopwatch, target under 5 s; 9) *text only* shows Dijana with a line from her, other words in Roots.
 
 ## 5. Tell us
 

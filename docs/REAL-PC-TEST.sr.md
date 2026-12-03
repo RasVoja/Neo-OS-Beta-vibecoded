@@ -241,8 +241,9 @@ GRUB čeka jednu sekundu umesto tri, a kernel više ne čeka serijsku liniju, ek
 | 6 | `SETENV SAVE lang sr`, restart | red ispod imena na srpskom |
 | 7 | `BOOTLOG SMP` | sva 24 procesora rade, kao i ranije |
 | 8 | Štoperica od GRUB menija do radne površine | zapiši sekunde; cilj je ispod 5 s |
+| 9 | Ponovo *text only* (korak 447) | Dijana levo u glavi ekrana sa jednim redom od nje; u Korenju su njene reči drugačije |
 
-Isto kao lista: 1) GRUB posle 1 sekunde pokrene prvu stavku; 2) ↓ zaustavlja odbrojavanje; 3) *text only* pokazuje ime, red i dnevnik na Neo Silver prelivu; 4) `BOOTLOG time` pokazuje dva reda *Boot time*, pošalji brojeve; 5) sa Neo diskom, `SETENV SAVE look roots` i restart daju ekran Korenja; 6) `SETENV SAVE lang sr` daje red na srpskom; 7) `BOOTLOG SMP` i dalje pokazuje 24 procesora; 8) izmeri štopericom od GRUB-a do radne površine, cilj ispod 5 s.
+Isto kao lista: 1) GRUB posle 1 sekunde pokrene prvu stavku; 2) ↓ zaustavlja odbrojavanje; 3) *text only* pokazuje ime, red i dnevnik na Neo Silver prelivu; 4) `BOOTLOG time` pokazuje dva reda *Boot time*, pošalji brojeve; 5) sa Neo diskom, `SETENV SAVE look roots` i restart daju ekran Korenja; 6) `SETENV SAVE lang sr` daje red na srpskom; 7) `BOOTLOG SMP` i dalje pokazuje 24 procesora; 8) izmeri štopericom od GRUB-a do radne površine, cilj ispod 5 s; 9) *text only* pokazuje Dijanu sa redom od nje, u Korenju druge reči.
 
 ## 5. Javi nam
 

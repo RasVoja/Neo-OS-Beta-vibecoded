@@ -20,10 +20,15 @@
 mod font;
 
 #[cfg(target_arch = "x86_64")]
+#[path = "../../user/neo-gfx/src/dijana.rs"]
+#[allow(dead_code)]
+mod dijana;
+
+#[cfg(target_arch = "x86_64")]
 mod real {
     use core::sync::atomic::{AtomicBool, Ordering};
 
-    use super::font;
+    use super::{dijana, font};
 
     const CELL_W: u64 = 8;
     const CELL_H: u64 = 16;
@@ -97,6 +102,8 @@ mod real {
         top: u64,
         look: u8,
         line: &'static str,
+        /// Dijana's words beside her picture.
+        hello: &'static str,
     }
 
     static mut SCREEN: Option<Screen> = None;
@@ -109,7 +116,7 @@ mod real {
     /// on a real PC the firmware's MTRRs leave it uncached, so each pixel
     /// was a trip of its own across the PCI Express link and a full
     /// 1920 x 1080 screen took a large part of a second (step 444).
-    pub fn init(look: u8, line: &'static str) {
+    pub fn init(look: u8, line: &'static str, hello: &'static str) {
         let Some(fb) = crate::pvh::boot_framebuffer() else { return };
         if fb.kind != 1 || fb.bpp != 32 || fb.width < 320 || fb.height < 200 || fb.pitch < fb.width * 4 {
             return;
@@ -132,6 +139,7 @@ mod real {
                 top,
                 look: look.min(2),
                 line,
+                hello,
             })
         };
         head();
@@ -148,14 +156,15 @@ mod real {
 
     /// The look or the line changed (read from `ENVARC:` once the disk is
     /// there): the head is drawn again and the log shown again under it.
-    pub fn restyle(look: u8, line: &'static str) {
+    pub fn restyle(look: u8, line: &'static str, hello: &'static str) {
         let Some(s) = screen() else { return };
-        if s.look == look.min(2) && s.line == line {
+        if s.look == look.min(2) && s.line == line && s.hello == hello {
             return;
         }
         let was = ON.swap(false, Ordering::Relaxed);
         s.look = look.min(2);
         s.line = line;
+        s.hello = hello;
         head();
         clear_in();
         replay(3000);
@@ -224,6 +233,12 @@ mod real {
         let len = s.line.chars().count() as u64;
         let x = s.width.saturating_sub(len * CELL_W) / 2;
         text(s, x, 68, s.line, 1, st.line);
+        // Dijana, the mascot and logo, at the left, twice her size, with
+        // her words beside her (step 447).
+        if s.width >= 800 {
+            sprite(s, 24, 4, 2);
+            text(s, 24 + 2 * dijana::W as u64 + 16, 86, s.hello, 1, st.line);
+        }
         let mut y = h;
         for rule in st.rules {
             if rule != 0 {
@@ -233,6 +248,29 @@ mod real {
         }
         fill_rows(s, y, s.top, st.paper);
         flush();
+    }
+
+    /// Dijana's first idle frame at (`x`, `y`), each pixel `scale` x
+    /// `scale`, in her own colours; the backdrop shows where she is not.
+    fn sprite(s: &Screen, x: u64, y: u64, scale: u64) {
+        let (w, h) = (dijana::W as u64, dijana::H as u64);
+        for py in 0..h {
+            for px in 0..w {
+                let i = dijana::FRAMES[0][(py * w + px) as usize] as usize;
+                if i == 0 {
+                    continue;
+                }
+                let color = dijana::PALETTE[i];
+                for sy in 0..scale {
+                    for sx in 0..scale {
+                        let (ax, ay) = (x + px * scale + sx, y + py * scale + sy);
+                        if ax < s.width && ay < s.height {
+                            put_pixel(s, ax, ay, color);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// `line` at (`x`, `y`) in `color`, each font pixel `scale` x `scale`;
@@ -376,10 +414,10 @@ pub use real::{init, put, restyle, resume, stop};
 
 #[cfg(not(target_arch = "x86_64"))]
 #[allow(dead_code)]
-pub fn init(_look: u8, _line: &'static str) {}
+pub fn init(_look: u8, _line: &'static str, _hello: &'static str) {}
 #[cfg(not(target_arch = "x86_64"))]
 #[allow(dead_code)]
-pub fn restyle(_look: u8, _line: &'static str) {}
+pub fn restyle(_look: u8, _line: &'static str, _hello: &'static str) {}
 #[cfg(not(target_arch = "x86_64"))]
 pub fn put(_b: u8) {}
 #[cfg(not(target_arch = "x86_64"))]
