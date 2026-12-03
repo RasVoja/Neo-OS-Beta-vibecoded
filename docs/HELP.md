@@ -70,6 +70,8 @@ The owner's goal: help and search that are **more interactive, more attractive a
 - Short, interactive lessons with pictures of the real interface: move and close a window, the Bar and the Neo menu, find a file, save a document, change the language, make a first Time Traveller backup ([BACKUP.md](BACKUP.md)), meet Dijana.
 - After the first lesson it asks one question, *Where are you coming from?*, and adds the matching page below to the tour.
 
+**In the ISO today (step 142, 3 December 2026):** the first slice. At the first start the Welcome window shows a five-page tour (the desk, the Neo menu, Neo DOS, the looks, Dijana and Help) with *Show me*, *Skip* and *Next*; Skip or Done keeps `tour=done` in `ENVARC:`. Again from Help (first line), Neo menu › First steps and `TOUR` in Neo DOS; `TOUR AGAIN` brings it back at the next start. The practice folder, lessons with files and the *Where are you coming from?* question come with step 367.
+
 ## If you are coming from…
 
 Pages that make the move easier: they show **what is the same, what is different and where things are now**, with a table of keys and a short video for each. They are written in English and Serbian and are part of help inside the system, the HTML guide and the PDF.

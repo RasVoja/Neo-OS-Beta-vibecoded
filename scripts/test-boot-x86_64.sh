@@ -869,7 +869,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -224}$click{mouse_move -60 224}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -250}$click{mouse_move -60 250}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -879,6 +879,25 @@ expect "^Bye."
 expect "Neo DOS ended (code 0)"
 expect "Dijana gave 0 tips and said good night."
 grep -q "^Restarting." "$log" && fail "Shut down restarted the PC"
+# Step 142: the first start opens the first-steps tour in the Welcome
+# window; Next goes to page 2, Skip ends it and the desk types TOUR DONE,
+# which keeps it in ENVARC:; then TOUR AGAIN takes that back.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move 60 40}$click{mouse_move -290 0}$click{sleep 1}envarc\rtour again\rtour\rtour bad\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "tour: exit status $status, expected 33"
+expect "^First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it."
+expect "^Saved tour=done to ENVARC:"
+expect "^The tour will not open at the start. TOUR, Help or Neo menu > First steps show it."
+expect "^tour = done"
+expect "^tour is gone from ENV: and ENVARC:"
+expect "^The first-steps tour is on the desk."
+expect "^TOUR \[DONE|AGAIN\]"
 # Step 151: the look button on the Bar (left of US) switches to the next
 # look with one click; GRAB DH0 then shows the ICE Look's black desk.
 saved_disk="$diskfile"

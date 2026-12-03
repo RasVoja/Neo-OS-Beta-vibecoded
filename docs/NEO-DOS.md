@@ -24,6 +24,8 @@ Since 3 December 2026 (step 495): **`PROFILE`** (or `CPUID`, `FEATURES`) shows w
 
 Since 2 December 2026: **the Grim Reaper and `GURU`**. When the system has to stop a program (it read memory it may not, divided by zero, jumped nowhere), Neo DOS carries on and shows a calm box: which program, why, where, and its **Guru Meditation** number, `#0000000E.0000004D` (the first half says what went wrong: the CPU exception on x86_64, the exception class on ARM; the second the low half of the address). `GURU` shows the last report again, with how many programs were stopped since start; `GURU AGAIN` runs that program again (the *Restart* of the AmigaOS 4 requester); just typing on is *Continue*; `GURU OFF` keeps the next ones to one line and `GURU ON` brings the box back (also as `REAPER`). No red, no blinking, nothing to click away. If the kernel itself stops, the screen ends with a framed *Software Failure* box and a number whose bit 31 is set, the Amiga's sign of a dead end. A window on the desk comes in steps 490 to 494 ([AMIGA.md](AMIGA.md) A11). *Inspired by: Guru Meditation (AmigaOS 1.x, Commodore, 1985), Grim Reaper crash requester (AmigaOS 4.0, Hyperion Entertainment, 2006).*
 
+Since step 142 (3 December 2026): **`TOUR`** opens Dijana's first-steps tour on the desk; it opens by itself at the first start. `TOUR DONE` (or `OFF`) keeps it away at the start (`tour=done` in `ENVARC:`, typed by the desk when you press Skip or Done), `TOUR AGAIN` (or `ON`) brings it back. *Inspired by: the Guided Tour disks (Macintosh, 1984).*
+
 ## Planned: from AmigaDOS
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.

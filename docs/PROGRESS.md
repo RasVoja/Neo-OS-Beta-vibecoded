@@ -2814,3 +2814,32 @@ The owner's order, item 4, coded as the next milestone (*"code until the next mi
 - On the real PC: REAL-PC-TEST section 4o.
 - Next in the owner's order: item 5 (RAD: level 3), then Cyrillic 372-373 and *Ја волим Србију* 590-597.
 
+
+## Step 142: the first-steps tour (3 December 2026)
+
+The owner's list of 29 November 2026 asked for an interactive tutorial at the
+first start, from the Help menu too, through the desk, Neo DOS and the looks.
+This is the first slice of step 366.
+
+- At the first start (no `tour` setting in `ENVARC:`) Neo DOS asks the desk
+  for the tour: the Welcome window comes to the front with page 1 of 5 (the
+  desk, the Neo menu, Neo DOS, the looks, Dijana and Help), Serbian above,
+  English below, five dots for the page.
+- Each page has **Pokaži mi · Show me** (Dijana points at the window, the Neo
+  menu opens, Neo DOS types `VER`, the next look comes on, the Help page
+  opens), **Preskoči · Skip** and **Dalje · Next** (**Gotovo · Done** on the
+  last page). It never clicks for you.
+- Skip or Done has Neo DOS type `TOUR DONE` (on a fresh line): `tour=done` is
+  kept in `ENVARC:`, so the tour does not open at the next start. On a PC
+  where DH0: is in memory it comes again after a restart, as every setting.
+- Again any time: **Help** (first line, *TOUR Prvi koraci · First steps*),
+  **Neo menu › Prvi koraci · First steps** (a new menu item, the owner's rule
+  of 3 December 2026), and `TOUR` in Neo DOS; `TOUR AGAIN` brings it back at
+  the next start. Settings comes later (no Settings program yet).
+- Kernel: none. Display service: tag 14 `TOUR` (`neo_rt::start_tour`).
+- Inspired by: the Guided Tour disks (Macintosh, 1984), AmigaGuide (Amiga,
+  1992).
+- Test: a boot clicks Next and Skip with the mouse only; Neo DOS then says
+  `Saved tour=done to ENVARC:`, `ENVARC` lists it, `TOUR AGAIN` and `TOUR`
+  answer. The kernel's window test clicks About in the ten-item menu.
+- About 80 hours.

@@ -517,6 +517,23 @@ pub fn set_look(look: u64) {
         let _ = close(display);
     }
 }
+
+/// The tag that starts the first-steps tour (step 142) on the desk: the
+/// Welcome window comes to the front with its first page.
+pub const TOUR: u64 = 14;
+
+/// Starts the first-steps tour on the desk, if the display service runs;
+/// never waits. Returns whether the desk got it.
+pub fn start_tour() -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, TOUR, 0, 0).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
 pub const TIP_UNKNOWN_COMMAND: u64 = 1;
 pub const TIP_NO_FILE: u64 = 2;
 pub const TIP_PROGRAM_STOPPED: u64 = 3;

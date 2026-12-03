@@ -40,10 +40,10 @@ Vlasnik svaki ISO testira na Threadripper-u sa Arc B580. Sve što otežava testi
 | Koraci | Šta | Inspirisano (platforma, godina) | Oko | Stanje |
 | --- | --- | --- | --- | --- |
 | 138 | **Restart** u Neo meniju i **Ctrl+Neo+Neo** (Ctrl+Amiga+Amiga) | Amiga reset Ctrl+Amiga+Amiga (Commodore, 1985) | 0,5 č-m | gotovo (PR #121) |
-| 139 | **Promena veličine** povlačenjem ivice prozora, dupli klik na naslov za uvećanje | Mac OS kutija za uvećanje (Apple, 1987); ivice u Windows-u 95 (1995) | 0,5 č-m | planirano |
-| 140 | **`GRAB:`**, snimač ekrana, čuva u `TEMP:` i na FAT32 ili NTFS stikove | Amiga programi za snimanje ekrana (1980-te, treba proveriti) | 0,5 č-m | planirano |
-| 141 | **`TEMP:` se sam čisti** pri startu i kad ponestane mesta | AmigaOS `T:` u `RAM:` (1985) | 0,3 č-m | planirano |
-| 142 | **Tutorijal** pri prvom paljenju iz menija Pomoć (prvi deo koraka 366) | Mac OS Guided Tour (Apple, 1980-te), AmigaGuide (1992) | 0,5 č-m | planirano |
+| 139 | **Promena veličine** povlačenjem ivice prozora, dupli klik na naslov za uvećanje | Mac OS kutija za uvećanje (Apple, 1987); ivice u Windows-u 95 (1995) | 0,5 č-m | urađeno (2. decembar 2026) |
+| 140 | **`GRAB:`**, snimač ekrana, čuva u `TEMP:` i na FAT32 ili NTFS stikove | Amiga programi za snimanje ekrana (1980-te, treba proveriti) | 0,5 č-m | urađeno kao koraci 520 do 525 (`GRAB`, `RECORD`; FAT32 i NTFS stikovi su korak 526) |
+| 141 | **`TEMP:` se sam čisti** pri startu i kad ponestane mesta | AmigaOS `T:` u `RAM:` (1985) | 0,3 č-m | urađeno kao koraci 523 do 525 (`TEMP:`, `TEMPHOURS`) |
+| 142 | **Tutorijal** pri prvom paljenju iz menija Pomoć (prvi deo koraka 366) | Mac OS Guided Tour (Apple, 1980-te), AmigaGuide (1992) | 0,5 č-m | urađeno (3. decembar 2026): pet strana, Pomoć, Neo meni, `TOUR` |
 | 143 | **Pokazivač** beli sa crnom ivicom (prvi deo koraka 370 i 371) | Amiga Workbench uređivač pokazivača (1985) | 0,3 č-m | planirano |
 | 144 | Ekran **Guru Meditation**: pad kaže šta se desilo, sa kodom i mirnim putem nazad | Amiga Guru Meditation (Commodore, 1985); RISC OS prozori sa greškom (Acorn, 1987) | 0,5 č-m | prvi deo gotov (2. decembar 2026), prozor na stolu su koraci 490 do 494 |
 | 145 | Grey Office (NT 4.0 i 2000) i Clear Grey (MATE) kao mali preview (deo koraka 316 i 319, grupa 4) | Windows NT 4.0 (1996), MATE (2011) | 0,5 č-m | planirano |

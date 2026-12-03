@@ -1260,10 +1260,12 @@ fn neo_box_at() -> Rect {
 /// The Roots backdrop and the Gramophone have items of their own (steps
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
-const MENU_ITEMS: [(&str, &str); 9] = [
+/// First steps starts the tour again (step 142).
+const MENU_ITEMS: [(&str, &str); 10] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
+    ("Prvi koraci", "First steps"),
     ("Izgled", "Look"),
     ("Izgled pri startu", "Look at start"),
     ("Pozadina", "Backdrop"),
@@ -1272,12 +1274,13 @@ const MENU_ITEMS: [(&str, &str); 9] = [
     ("Laku noć", "Shut down"),
 ];
 const ITEM_H: i32 = 26;
-const LOOK_ITEM: usize = 3;
+const TOUR_ITEM: usize = 3;
+const LOOK_ITEM: usize = 4;
 /// The look chooser of step 148: LOOKMENU typed into Neo DOS, in front.
-const LOOK_START_ITEM: usize = 4;
-const BACKDROP_ITEM: usize = 5;
-const GRAMOPHONE_ITEM: usize = 6;
-const RESTART_ITEM: usize = 7;
+const LOOK_START_ITEM: usize = 5;
+const BACKDROP_ITEM: usize = 6;
+const GRAMOPHONE_ITEM: usize = 7;
+const RESTART_ITEM: usize = 8;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -1565,7 +1568,9 @@ static HELP_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBoo
 static ABOUT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// The Help page (the owner's report, 30.11.2026: "make it useful"): a
 /// click on a line runs its command in Neo DOS, in front.
-const HELP_CMDS: [(&str, &str); 7] = [
+/// The first line starts the first-steps tour (step 142) on the desk.
+const HELP_CMDS: [(&str, &str); 8] = [
+    ("TOUR     Prvi koraci · First steps", "tour"),
     ("VER ALL  Verzije · Versions", "ver all"),
     ("MEM      Memorija · Memory", "mem"),
     ("AVAIL    Slobodno · Free space", "avail"),
@@ -1574,13 +1579,176 @@ const HELP_CMDS: [(&str, &str); 7] = [
     ("BOOTLOG  Dnevnik · Boot log", "bootlog"),
     ("HELP     Sve komande · All commands", "help"),
 ];
-const HELP_ROW: i32 = 22;
+const HELP_ROW: i32 = 20;
 fn help_top(y: i32) -> i32 {
     y + 44
 }
 
+/// The first-steps tour (step 142, the first slice of step 366): the
+/// Welcome window shows page 1 to `TOUR_PAGES` of it, 0 when it is not on.
+/// Neo DOS starts it at the first start (no `tour` setting in ENVARC:);
+/// Help › the first line, the Neo menu's First steps and `TOUR` bring it
+/// back. Inspired by: the Guided Tour disks (Macintosh, 1984) and
+/// AmigaGuide (Amiga, 1992).
+static TOUR_PAGE: AtomicU64 = AtomicU64::new(0);
+const TOUR_PAGES: u64 = 5;
+/// Each page: its title, four Serbian lines, four English lines.
+type TourPage = ((&'static str, &'static str), [&'static str; 4], [&'static str; 4]);
+const TOUR: [TourPage; TOUR_PAGES as usize] = [
+    (
+        ("Radni sto", "The desk"),
+        [
+            "Prozor pomeraš za naslovnu traku, a veličinu",
+            "mu menjaš za ivicu ili donji desni ugao.",
+            "Dupli klik na naslov ga raširi i vrati.",
+            "Traka dole: dugme Neo, prozori, izgled, jezik.",
+        ],
+        [
+            "Drag a window by its title bar; its edge or",
+            "lower right corner changes its size.",
+            "Double click the title: full size and back.",
+            "The Bar below: Neo, the windows, look, layout.",
+        ],
+    ),
+    (
+        ("Neo meni", "The Neo menu"),
+        [
+            "Dugme Neo dole levo otvara meni: Neo DOS,",
+            "O sistemu, Pomoć, Izgled, Ponovo pokreni",
+            "i Laku noć. Restart i tasterima:",
+            "Shift+Alt+Alt (kao Amiga) ili Ctrl+Alt+Del.",
+        ],
+        [
+            "The Neo button, bottom left, opens the menu:",
+            "Neo DOS, About, Help, Look, Restart and",
+            "Shut down. Restart by keys too:",
+            "Shift+Alt+Alt (the Amiga way) or Ctrl+Alt+Del.",
+        ],
+    ),
+    (
+        ("Neo DOS", "Neo DOS"),
+        [
+            "Neo DOS je komandna linija, kao na Amigi.",
+            "HELP daje komande, VER verziju, MEM memoriju.",
+            "Pogrešna reč? Neo DOS pita: Did you mean.",
+            "Strelice gore i dole vraćaju stare redove.",
+        ],
+        [
+            "Neo DOS is the command line, as on the Amiga.",
+            "HELP lists the commands, VER the version.",
+            "A typo? Neo DOS asks: Did you mean.",
+            "Up and Down bring back earlier lines.",
+        ],
+    ),
+    (
+        ("Izgled", "Looks"),
+        [
+            "Tri izgleda: Neo Srebro, ICE (QL) i Roots.",
+            "Menja ih dugme sa tri boje na Traci, Win+L",
+            "ili Neo meni > Izgled; sve radi i dalje.",
+            "SETENV SAVE look ice ga pamti.",
+        ],
+        [
+            "Three looks: Neo Silver, ICE (QL) and Roots.",
+            "The three-colour button on the Bar, Win+L or",
+            "Neo menu > Look; everything keeps running.",
+            "SETENV SAVE look ice keeps it.",
+        ],
+    ),
+    (
+        ("Dijana i pomoć", "Dijana and Help"),
+        [
+            "Dijana daje savet kad nešto zapne.",
+            "Pomoć je u Neo meniju. Ovaj obilazak je",
+            "tamo pod Prvi koraci, a u Neo DOS-u: TOUR.",
+            "Vodič je na USB-u: guide/index.html.",
+        ],
+        [
+            "Dijana gives a tip when something goes wrong.",
+            "Help is in the Neo menu. This tour is there",
+            "as First steps, and in Neo DOS: TOUR.",
+            "The guide is on the USB stick: guide/index.html.",
+        ],
+    ),
+];
+/// The tour's buttons, relative to the window's top left corner.
+#[derive(Clone, Copy, PartialEq)]
+enum TourButton {
+    ShowMe,
+    Skip,
+    Next,
+}
+fn tour_button_at(b: TourButton) -> Rect {
+    match b {
+        TourButton::ShowMe => (16, WIN_H - 72, 176, 26),
+        TourButton::Skip => (16, WIN_H - 42, 140, 26),
+        TourButton::Next => (WIN_W - 16 - 140, WIN_H - 42, 140, 26),
+    }
+}
+fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str, lit: bool) {
+    let (bx, by, bw, bh) = tour_button_at(b);
+    let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+    s.rect(x + bx, y + by, bw, bh, fill);
+    s.frame(x + bx, y + by, bw, bh, pal().line);
+    let after = s.text(x + bx + 8, y + by + 5, sr, 1, ink);
+    let after = s.text(after, y + by + 5, " · ", 1, ink);
+    s.text(after, y + by + 5, en, 1, ink);
+}
+/// Puts the tour's first page in the Welcome window, in front.
+fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
+    HELP_PAGE.store(false, Ordering::Relaxed);
+    ABOUT_PAGE.store(false, Ordering::Relaxed);
+    TOUR_PAGE.store(1, Ordering::Relaxed);
+    dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
+    dog.wake();
+    desk.welcome()
+}
+/// Ends the tour (Skip, Done, or Show me on the last page, which leaves
+/// the Help page open) and has Neo DOS keep it in ENVARC:, so it does not
+/// come at the next start: `TOUR DONE` is typed on a fresh line (Ctrl+X
+/// first clears what may be half typed).
+fn end_tour(help: bool) {
+    TOUR_PAGE.store(0, Ordering::Relaxed);
+    HELP_PAGE.store(help, Ordering::Relaxed);
+    ABOUT_PAGE.store(false, Ordering::Relaxed);
+    for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
+    }
+}
+/// The tour's page `page` (1 to `TOUR_PAGES`) in the Welcome window.
+fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
+    let ((sr, en), lines_sr, lines_en) = TOUR[(page - 1) as usize];
+    frame(s, (x, y), (WIN_W, WIN_H), "Prvi koraci · First steps");
+    s.rect(x + 8, y + 36, WIN_W - 16, WIN_H - 44, pal().page);
+    // Five dots right of the page's name: the page now is lit.
+    for k in 0..TOUR_PAGES {
+        let c = if k + 1 == page { pal().accent } else { pal().line };
+        s.rect(x + WIN_W - 66 + 10 * k as i32, y + 47, 6, 6, c);
+    }
+    let after = s.text(x + 16, y + 42, sr, 1, pal().accent);
+    let after = s.text(after, y + 42, " · ", 1, pal().muted);
+    s.text(after, y + 42, en, 1, pal().accent);
+    for (k, line) in lines_sr.iter().enumerate() {
+        s.text(x + 16, y + 62 + 16 * k as i32, line, 1, pal().ink);
+    }
+    for (k, line) in lines_en.iter().enumerate() {
+        s.text(x + 16, y + 130 + 16 * k as i32, line, 1, pal().muted);
+    }
+    tour_button(s, (x, y), TourButton::ShowMe, "Pokaži mi", "Show me", false);
+    tour_button(s, (x, y), TourButton::Skip, "Preskoči", "Skip", false);
+    if page == TOUR_PAGES {
+        tour_button(s, (x, y), TourButton::Next, "Gotovo", "Done", true);
+    } else {
+        tour_button(s, (x, y), TourButton::Next, "Dalje", "Next", true);
+    }
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
+    let page = TOUR_PAGE.load(Ordering::Relaxed);
+    if (1..=TOUR_PAGES).contains(&page) {
+        return tour(s, (x, y), page);
+    }
     if ABOUT_PAGE.load(Ordering::Relaxed) {
         // About (the owner's report, 30.11.2026): the system, its build and
         // the kernel, as the kernel tells them (the same lines as VER).
@@ -1960,6 +2128,19 @@ impl Desk {
     /// Neo DOS's window (the terminal's), if it is on the desk.
     fn neodos(&self) -> Option<usize> {
         self.windows.iter().position(|w| w.is_some_and(|w| w.content.is_some() && w.title.starts_with(b"Neo DOS")))
+    }
+
+    /// The tour's button under the point, if the tour is in front there.
+    fn tour_button(&self, (px, py): (i32, i32)) -> Option<TourButton> {
+        if TOUR_PAGE.load(Ordering::Relaxed) == 0 {
+            return None;
+        }
+        let w = self.windows[self.hit((px, py))?].filter(|w| w.content.is_none())?;
+        let (x, y) = w.at;
+        [TourButton::ShowMe, TourButton::Skip, TourButton::Next].into_iter().find(|&b| {
+            let (bx, by, bw, bh) = tour_button_at(b);
+            (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
+        })
     }
 
     /// The Help page's line under the point, if the Help page is in front
@@ -2806,6 +2987,7 @@ fn neo_main() -> i64 {
                                     // The Welcome window comes back, in front.
                                     HELP_PAGE.store(false, Ordering::Relaxed);
                                     ABOUT_PAGE.store(true, Ordering::Relaxed);
+                                    TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
@@ -2818,12 +3000,20 @@ fn neo_main() -> i64 {
                                     // at every Help.
                                     HELP_PAGE.store(true, Ordering::Relaxed);
                                     ABOUT_PAGE.store(false, Ordering::Relaxed);
+                                    TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
                                     let n = HELP_SAID.fetch_add(1, Ordering::Relaxed) as usize % HELP_TIPS.len();
                                     dog.say(HELP_TIPS[n].0, HELP_TIPS[n].1);
                                     dog.wake();
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(TOUR_ITEM) => {
+                                    // The first-steps tour from its first page.
+                                    if let Some(r) = start_tour(&mut desk, &mut dog) {
+                                        add(r);
+                                    }
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(LOOK_ITEM) => {
@@ -2895,6 +3085,70 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // A click on a button of the tour (step 142).
+                    if let Some(b) = desk.tour_button(p).filter(|_| clicked) {
+                        let page = TOUR_PAGE.load(Ordering::Relaxed);
+                        match b {
+                            TourButton::Next if page < TOUR_PAGES => {
+                                TOUR_PAGE.store(page + 1, Ordering::Relaxed);
+                                if let Some(r) = desk.welcome() {
+                                    add(r);
+                                }
+                            }
+                            TourButton::Next | TourButton::Skip => {
+                                end_tour(false);
+                                if let Some(r) = desk.welcome() {
+                                    add(r);
+                                }
+                                dog.say("Prvi koraci su u Neo meniju.", "First steps are in the Neo menu.");
+                                dog.wake();
+                            }
+                            TourButton::ShowMe => match page {
+                                1 => {
+                                    dog.say("Probaj: povuci ovaj prozor.", "Try it: drag this window.");
+                                    dog.wake();
+                                }
+                                2 => {
+                                    MENU_OPEN.store(true, Ordering::Relaxed);
+                                    add(union(menu_at(), neo_box_at()));
+                                    dog.say("Ovo je Neo meni.", "This is the Neo menu.");
+                                }
+                                3 => {
+                                    match desk.neodos() {
+                                        Some(i) => {
+                                            if let Some(r) = desk.bring_back(i) {
+                                                add(r);
+                                            }
+                                            for b in b"ver\r" {
+                                                let _ = neo_rt::type_to_console(FOCUS, *b);
+                                            }
+                                            dog.say("Neo DOS kuca VER za tebe.", "Neo DOS types VER for you.");
+                                        }
+                                        None => dog.say("Neo DOS je završio rad.", "Neo DOS has ended."),
+                                    }
+                                    dog.wake();
+                                }
+                                4 => {
+                                    if desk.set_look(next_look()) {
+                                        add(full_at());
+                                    }
+                                    say_look(&mut dog);
+                                }
+                                _ => {
+                                    // The last page: the Help page itself.
+                                    end_tour(true);
+                                    if let Some(r) = desk.welcome() {
+                                        add(r);
+                                    }
+                                    dog.say("Klik na red ga izvrši.", "Click a line to run it.");
+                                    dog.wake();
+                                }
+                            },
+                        }
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // A click on a line of the Help page runs it in Neo DOS.
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
@@ -2925,7 +3179,13 @@ fn neo_main() -> i64 {
                         say_look(&mut dog);
                         add(union(dog_at(), bubble_at()));
                     }
-                    if let Some(k) = help {
+                    if help == Some(0) {
+                        // TOUR: the first-steps tour, here on the desk.
+                        if let Some(r) = start_tour(&mut desk, &mut dog) {
+                            add(r);
+                        }
+                        add(union(dog_at(), bubble_at()));
+                    } else if let Some(k) = help {
                         if let Some(i) = desk.neodos() {
                             if let Some(r) = desk.bring_back(i) {
                                 add(r);
@@ -2971,6 +3231,13 @@ fn neo_main() -> i64 {
                     if let Some(r) = dog.pointer(p, clicked).filter(|_| closing.is_none()) {
                         add(r);
                     }
+                }
+                neo_rt::TOUR => {
+                    // Neo DOS starts the tour (the first start, or TOUR).
+                    if let Some(r) = start_tour(&mut desk, &mut dog) {
+                        add(r);
+                    }
+                    add(union(dog_at(), bubble_at()));
                 }
                 neo_rt::LOOK => {
                     // A new look (SETENV look ice): every window and tile
