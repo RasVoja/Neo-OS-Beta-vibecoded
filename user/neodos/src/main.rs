@@ -2124,7 +2124,7 @@ fn guru(shell: &mut Shell, arg: &str) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 14] = [
+    const PARTS: [&str; 15] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
@@ -2137,6 +2137,7 @@ fn help() {
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
+        "Restart: Shift+Alt+Alt (soft reset, the Amiga way: either Shift, both Alt keys, any order) or Ctrl+Alt+Del. Hard reset (the whole PC, devices too): left Shift + right Shift + Esc. No numeric keypad needed: the digits above the letters do the same.",
         "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files.",
         "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
     ];

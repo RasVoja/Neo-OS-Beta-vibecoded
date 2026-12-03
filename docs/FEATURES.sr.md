@@ -51,13 +51,16 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 
 ## 1b. Tastaturne prečice i reset [gotovo]
 
-Za sada samo USB tastature (PS/2 drajver je korisnički program i još ne vidi ove tastere). Rade sve tri kombinacije za reset, da svaka navika prođe:
+USB i PS/2 tastature (PS/2 od 2. decembra 2026). **Meki reset koji treba zapamtiti je Shift + Alt + Alt**: drži bilo koji Shift i pritisni oba Alt tastera (levi Alt i desni Alt / AltGr), bilo kojim redom. To je Amigin Ctrl+Amiga+Amiga prebačen na tastere koje ima svaka PC tastatura, pa radi i kad je Win taster zaključan (gaming tastature) ili ga nema. Tvrdi reset je **levi Shift + desni Shift + Esc**. I ostale navike i dalje rade:
 
 | Tasteri | Šta se desi | Poreklo |
 | --- | --- | --- |
-| Ctrl + Alt + Del | Meki reset (glavni) | DOS, Windows |
-| Ctrl + Neo + Esc (Neo = taster sa logom, Win na PC-ju) | Meki reset | Amigin Ctrl+Amiga+Amiga (dovoljan je jedan taster sa logom) |
-| Levi Shift + desni Shift + Esc | Tvrdi reset: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+| **Shift + Alt + Alt** (bilo koji Shift, oba Alt tastera) | **Meki reset (glavni)** | Amigin Ctrl+Amiga+Amiga (Amiga, 1985), na svakoj PC tastaturi |
+| Ctrl + Alt + Del | Meki reset | DOS, Windows |
+| Ctrl + Win + Esc, Ctrl + levi Win + desni Win | Meki reset | Amigin Ctrl+Amiga+Amiga sa Win tasterom |
+| **Levi Shift + desni Shift + Esc** | **Tvrdi reset**: čipset restartuje ceo računar, i uređaje | RISC OS stil |
+
+Numerička tastatura nigde nije potrebna: cifre iznad slova kucaju iste cifre, a Del pored Home i End radi za Ctrl+Alt+Del.
 
 Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad ne stižu prozoru u fokusu.
 

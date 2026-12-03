@@ -1332,8 +1332,10 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
             s.text(x + 32, ry, line, 1, pal().ink);
         }
         let below = help_top(y) + HELP_ROW * HELP_CMDS.len() as i32 + 4;
-        s.text(x + 16, below, "Klik na red: Neo DOS ga izvrši.", 1, pal().muted);
-        s.text(x + 16, below + 18, "Click a line: Neo DOS runs it.", 1, pal().muted);
+        s.text(x + 16, below, "Klik na red: izvrši · Click a line: run it", 1, pal().muted);
+        // The owner's soft reset (2 December 2026), said in more than one
+        // place: here, in Dijana's tips, in Neo DOS's HELP and the boot log.
+        s.text(x + 16, below + 18, "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del", 1, pal().ink);
         s.text(x + 16, below + 36, "Vodič · Guide: guide/index.html (USB)", 1, pal().muted);
         return;
     }
@@ -1405,7 +1407,7 @@ const HELP_TIPS: [(&str, &str); 5] = [
     ("Win+Tab: sledeći prozor. Win+W: zatvori.", "Win+Tab: next window. Win+W: close."),
     ("Win+H umanji prozor, Win+F ceo ekran.", "Win+H minimizes, Win+F a whole screen."),
     ("Kucaj HELP u Neo DOS-u za komande.", "Type HELP in Neo DOS for the commands."),
-    ("Ctrl+Win+Win restartuje, kao na Amigi.", "Ctrl+Win+Win restarts, as on the Amiga."),
+    ("Shift+Alt+Alt restartuje, kao na Amigi.", "Shift+Alt+Alt restarts, as on the Amiga."),
     ("VER ALL kaže build za prijavu greške.", "VER ALL names the build for a report."),
 ];
 static HELP_SAID: AtomicU64 = AtomicU64::new(0);

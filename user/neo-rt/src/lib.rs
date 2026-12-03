@@ -538,6 +538,13 @@ pub fn type_key(typing: Handle, b: u8, modifiers: u64) -> Result<(), Error> {
     check(unsafe { syscall(18, typing, b as u64 | (modifiers & 0xF) << 8, 0, 0) }).map(|_| ())
 }
 
+/// Tells the kernel a key went down or up (key codes as in neo-keys), so
+/// the reset keys (Shift+Alt+Alt, Ctrl+Alt+Del, Shift+Shift+Esc) work on
+/// a PS/2 keyboard as they do on USB.
+pub fn key_event(typing: Handle, code: u16, down: bool) -> Result<(), Error> {
+    check(unsafe { syscall(18, typing, code as u64 | (down as u64) << 16, 2, 0) }).map(|_| ())
+}
+
 /// The console service's protocol: tag `CONSOLE_TEXT | len << 8` carries up
 /// to 16 bytes of text packed little-endian in a0/a1; `CONSOLE_QUIT` stops it.
 pub const CONSOLE_TEXT: u64 = 1;

@@ -2413,6 +2413,29 @@ edges and corners, and that a double click on the title bar maximize.
   button goes up (a quick move and release can come in one report), the
   display's control port holds 256 reports so no press or release is lost.
 
+## Shift+Alt+Alt soft reset, no keypad in tests (2 December 2026)
+
+The owner's request: the Amiga soft reset as **Shift + Alt + Alt** (either
+Shift, both Alt keys, any order), said clearly in the docs and in the OS;
+the hard reset stays left Shift + right Shift + Esc; no tester task needs a
+numeric keypad (the owner's keyboard has none).
+
+- `fortress/src/reset.rs`: Shift + left Alt + right Alt is a soft reset,
+  completed by whichever of the three keys goes down last. The older
+  combinations (Ctrl+Alt+Del, Ctrl+Win+Esc, Ctrl+Win+Win) stay.
+- Bug fixed on the way: the reset keys did nothing on a PS/2 keyboard
+  (only USB and virtio called `reset::key`). The PS/2 keyboard service now
+  passes every key to the kernel (call 18, a2 = 2, `neo_rt::key_event`);
+  keyboard 0.4.
+- Said in the OS: the Help page ("Restart: Shift+Alt+Alt (Amiga) ·
+  Ctrl+Alt+Del"), Dijana's tip, Neo DOS `HELP` (with the note that the
+  top-row digits do what a keypad does) and a boot log line "Restart keys".
+- Boot test: Shift+Alt+Alt restarts on USB and on PS/2.
+- Docs: FEATURES 1b, UNIQUE-FEATURES 10, HELP (coming from the Amiga),
+  REAL-PC-TEST 4f/4g without the keypad and the new 4j, SR and EN.
+- Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Ctrl+Alt+Del (IBM PC, 1981),
+  Shift+Shift+Esc hard reset (RISC OS style).
+
 ## Guru Meditation and the Grim Reaper (2 December 2026)
 
 - A program the system stops gets a **Guru Meditation** number: the first half is what went wrong (the CPU exception on x86_64, the exception class on AArch64), the second the low half of the address. The kernel log says `Grim Reaper: Guru Meditation #0000000E.0000004D; the system carries on.` and keeps the last report (kernel call 28, `HW_LAST_STOP` = 5).

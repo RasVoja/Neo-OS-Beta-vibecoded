@@ -335,6 +335,9 @@ fn run_shell() {
             kprintln!("Keyboard service refused: {}", e);
         }
     }
+    // The reset keys, in the boot log too (the owner's choice, 2 December
+    // 2026: Shift+Alt+Alt said in more than one place).
+    kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
     // Neo DOS may look ports up by name, so the programs it starts can
     // find the display service and open windows.
     match process::spawn_elf("neodos", file, caps, true) {
