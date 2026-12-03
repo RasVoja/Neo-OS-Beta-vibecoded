@@ -98,6 +98,8 @@ const LINE_MAX: usize = 120;
 const VOLUMES: [(&str, Handle); 4] = [("BOOT", 0), ("DH0", 2), ("RAM", 3), ("RAD", 4)];
 /// DH0:'s place in VOLUMES (the Bin and ENVARC: live there).
 const DH0: usize = 1;
+/// RAD:'s place in VOLUMES (kept over a restart Neo starts, RAD.md level 3).
+const RAD: usize = 3;
 
 /// Typed bytes not used yet: one read can bring more than one line.
 struct Keyboard {
@@ -3600,6 +3602,14 @@ fn neo_main() -> i64 {
         println!("TEMP: {} old {} cleaned away", cleaned, plural(cleaned, "file", "files"));
     }
     if present(VOLUMES[1].1) {
+        let back = envarc_from_rad();
+        if back > 0 {
+            println!(
+                "ENVARC: {} {} came back from RAD: (kept over the restart)",
+                back,
+                plural(back, "setting", "settings")
+            );
+        }
         let n = load_envarc(true);
         if n > 0 {
             println!("ENV: has {} {} from ENVARC:", n, plural(n, "setting", "settings"));
@@ -3618,6 +3628,13 @@ fn neo_main() -> i64 {
             println!("Running {}:{}", VOLUMES[1].0, USER_STARTUP);
             shell.execute("dh0:s/user-startup", &hist, 0);
         }
+    }
+    // Boot from RAD: (queue item 5, RAD.md), as an Amiga booted from a
+    // recoverable RAD: after a reset: its own startup sequence runs last.
+    if let Ok(f) = neo_rt::open(VOLUMES[RAD].1, STARTUP) {
+        let _ = neo_rt::close(f);
+        println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
+        shell.execute("rad:s/startup-sequence", &hist, 0);
     }
     // The first start (step 142): no `tour` setting in ENVARC: yet, so
     // Dijana's first-steps tour opens on the desk.
@@ -3747,6 +3764,10 @@ fn setenv(arg: &str) {
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
             Ok(_) => {
                 println!("Saved {}={} to ENVARC:", name, text);
+                // DH0: in memory: a copy in RAD: lasts over a restart.
+                if envarc_on_rad() {
+                    let _ = neo_rt::put(VOLUMES[RAD].1, &all[..path.len() + text.len()], path.len());
+                }
                 in_memory_note();
             }
             Err(e) => Shell::say_write_error("ENVARC:", e),
@@ -3784,9 +3805,57 @@ fn save_all_env() {
 fn in_memory_note() {
     static SAID: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
     if neo_rt::volume_in_memory(2) && !SAID.swap(true, core::sync::atomic::Ordering::Relaxed) {
-        println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
-        println!("  Kept across restarts when RAD: or writing to the USB stick comes (roadmap).");
+        if envarc_on_rad() {
+            println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: is kept in RAD: too:");
+            println!("  it lasts over a restart Neo starts, not over switching off.");
+        } else {
+            println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
+        }
     }
+}
+
+/// ENVARC: on RAD: (queue item 5, RAD.md): when DH0: is in memory, each
+/// saved setting is kept in RAD:envarc/ too, as RAD: lasts over a restart
+/// Neo starts (level 3).
+fn envarc_on_rad() -> bool {
+    neo_rt::volume_in_memory(VOLUMES[DH0].1) && present(VOLUMES[DH0].1) && present(VOLUMES[RAD].1)
+}
+
+/// At start: the settings RAD: kept over the restart go back into
+/// DH0:envarc/, before ENVARC: is loaded into ENV:. Returns how many.
+fn envarc_from_rad() -> usize {
+    if !envarc_on_rad() {
+        return 0;
+    }
+    let (rad, disk) = (VOLUMES[RAD].1, VOLUMES[DH0].1);
+    let (mut name, mut index, mut count) = ([0u8; 100], 0, 0);
+    while let Ok(n) = neo_rt::list(rad, index, &mut name) {
+        index += 1;
+        let file = &name[..n.min(name.len())];
+        let Ok(path) = core::str::from_utf8(file) else { continue };
+        if !is_envarc(path) || !env_name_ok(&path[ENVARC.len()..]) {
+            continue;
+        }
+        let mut all = [0u8; 40 + VAR_TEXT];
+        if path.len() > 40 {
+            continue;
+        }
+        all[..path.len()].copy_from_slice(file);
+        let mut got = 0;
+        if let Ok(f) = neo_rt::open(rad, path) {
+            while path.len() + got < all.len() {
+                match neo_rt::read(f, &mut all[path.len() + got..], got as u64) {
+                    Ok(0) | Err(_) => break,
+                    Ok(k) => got += k,
+                }
+            }
+            let _ = neo_rt::close(f);
+        }
+        if got > 0 && neo_rt::put(disk, &all[..path.len() + got], path.len()).is_ok() {
+            count += 1;
+        }
+    }
+    count
 }
 
 /// GETENV <name>: the setting's text.
@@ -3809,6 +3878,9 @@ fn unsetenv(arg: &str) {
     set_var(name);
     if save {
         let mut b = [0u8; 40];
+        if envarc_on_rad() {
+            let _ = neo_rt::remove(VOLUMES[RAD].1, env_path(&mut b, name));
+        }
         match neo_rt::remove(VOLUMES[DH0].1, env_path(&mut b, name)) {
             Ok(()) => println!("{} is gone from ENV: and ENVARC:", name),
             Err(Error::NotFound) => println!("{} is gone from ENV: (it was not in ENVARC:)", name),

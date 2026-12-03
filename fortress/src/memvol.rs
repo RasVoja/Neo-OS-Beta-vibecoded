@@ -6,7 +6,7 @@
 //! a file whose bytes changed under it is not handed out, and the message
 //! says why. Level 1 keeps both in the kernel's heap, so together they are
 //! held to a part of it; keeping `RAD:` across a restart Neo starts itself
-//! is level 3.
+//! is level 3 (radkeep.rs).
 //!
 //! Inspired by: RAM: and the recoverable RAD: (Amiga, 1985 and 1987).
 
@@ -98,6 +98,25 @@ pub fn write_file(v: usize, name: &str, data: &[u8]) -> Result<(), &'static str>
         None => files.push(entry),
     }
     Ok(())
+}
+
+/// A file kept over a restart (radkeep, level 3), with its own time.
+pub fn put_kept(v: usize, name: &str, data: &[u8], mtime: u64) -> Result<(), &'static str> {
+    write_file(v, name, data)?;
+    if let Some(e) = VOLUMES[v].lock().iter_mut().find(|e| e.name == name) {
+        e.mtime = mtime;
+    }
+    Ok(())
+}
+
+/// Each file's name, bytes, checksum and time, without waiting for the
+/// lock (for the restart path). False if the volume was busy.
+pub fn try_each(v: usize, mut f: impl FnMut(&str, &[u8], u32, u64)) -> bool {
+    let Some(files) = VOLUMES[v].try_lock() else { return false };
+    for e in files.iter() {
+        f(&e.name, &e.data, e.crc, e.mtime);
+    }
+    true
 }
 
 pub fn delete_file(v: usize, name: &str) -> Result<(), &'static str> {

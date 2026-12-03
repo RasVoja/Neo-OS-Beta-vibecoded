@@ -372,6 +372,29 @@ expect "^DH0: is a 16 MiB memory disk"
 expect "(disk, read and write, [0-9]* KiB free)"
 expect "Wrote 2 bytes to dh0:x"
 [ "$(tr -d '\0' < "$rwdisk" | wc -c)" -eq 0 ] || fail "something was written to a disk that is not a Neo disk"
+# ENVARC: on RAD: and boot from RAD: (queue item 5, RAD.md): with DH0: in
+# memory, saved settings are kept in RAD: too and come back after a restart
+# Neo starts, the boot screen takes its look from them, and RAD:'s own
+# startup sequence runs.
+set +e
+(sleep 1; printf 'setenv save kraj dobar\rsetenv save look roots\rwrite rad:s/startup-sequence echo Zdravo sa RAD:\rrestart\r'
+    sleep 10; printf 'getenv kraj\rendcli\r') |
+    timeout 60 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio $exitdev \
+        -drive file="$rwdisk",format=raw,if=none,id=d0,readonly=on $diskdev \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+echo "--- boot: ENVARC: on RAD: over a restart (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "ENVARC: on RAD:: exit status $status, expected 33"
+expect "so ENVARC: is kept in RAD: too:"
+expect "^RAD: kept 3 files (29 bytes) for the restart."
+expect "^RAD: came back after the restart: 3 files, 29 bytes."
+expect "^Boot screen: Roots."
+expect "^ENVARC: 2 settings came back from RAD: (kept over the restart)"
+expect "^Running RAD:s/startup-sequence"
+expect "^Zdravo sa RAD:"
+expect "^dobar"
 # A blank NVMe disk (128 MiB of zeros, nothing of anyone's on it) is taken
 # for DH0: and written.
 truncate -s 128M "$rwdisk"
@@ -999,6 +1022,29 @@ input=""
 [ "$status" -eq 0 ] || fail "RESTART: exit status $status, expected 0 (a reset)"
 expect "^Neo DOS ends; the PC starts again."
 expect "^Restarting."
+# RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
+# Without -no-reboot QEMU starts again with its RAM as it was; the second
+# boot finds the files; one deleted (into RAD:'s Bin), the third boot finds
+# the file and the Bin.
+set +e
+(sleep 1; printf 'write ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rwrite ram:c.txt jos\rcopy ram:c.txt rad:dva.txt\rrestart\r'
+    sleep 9; printf 'dir rad:\rtype rad:b.txt\rtype rad:dva.txt\rdelete rad:dva.txt\rrestart\r'
+    sleep 9; printf 'dir rad:\rendcli\r') |
+    timeout 60 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio $exitdev \
+        -drive file="$disk",format=raw,if=none,id=d0,readonly=on $diskdev \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+echo "--- boot: RAD: over two restarts (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "RAD: level 3: exit status $status, expected 33"
+expect "^RAD: kept 2 files (9 bytes) for the restart."
+expect "^RAD: came back after the restart: 2 files, 9 bytes."
+expect "^zdravo"
+# DELETE puts the file in RAD:'s own Bin, which is kept too.
+expect "^  trash/dva.txt  *3 bytes"
+[ "$(grep -c '^RAD: kept 2 files (9 bytes) for the restart.' "$log")" -eq 2 ] || fail "RAD: level 3: not kept at both restarts"
+[ "$(grep -c '^RAD: came back' "$log")" -eq 2 ] || fail "RAD: level 3: the files did not come back twice"
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
 extra="-monitor unix:$sock,server,nowait"

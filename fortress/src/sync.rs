@@ -25,6 +25,17 @@ impl<T> SpinLock<T> {
         }
         Guard { lock: self, irq }
     }
+
+    /// The lock if it is free now, without waiting (for paths that must not
+    /// hang, such as a restart).
+    pub fn try_lock(&self) -> Option<Guard<'_, T>> {
+        let irq = crate::arch::irq_save();
+        if self.locked.compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed).is_ok() {
+            return Some(Guard { lock: self, irq });
+        }
+        crate::arch::irq_restore(irq);
+        None
+    }
 }
 
 pub struct Guard<'a, T> {

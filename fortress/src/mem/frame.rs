@@ -121,6 +121,29 @@ impl FrameAllocator {
         }
     }
 
+    /// Takes every frame of [start, end) if all of them are free RAM (for
+    /// RAD: kept across a restart, docs/RAD.md level 3); otherwise takes none.
+    pub fn claim(&mut self, start: u64, end: u64) -> bool {
+        let frames = self.frames_touching(start, end);
+        if frames.is_empty() || (frames.end as u64) * PAGE_SIZE < end {
+            return false;
+        }
+        if frames.clone().any(|f| self.is_used(f)) {
+            return false;
+        }
+        for f in frames {
+            self.set_used(f, true);
+        }
+        true
+    }
+
+    /// Gives back frames taken with `claim` or `reserve`.
+    pub fn release(&mut self, start: u64, end: u64) {
+        for f in self.frames_touching(start, end) {
+            self.set_used(f, false);
+        }
+    }
+
     /// Returns the physical address of a free frame, lowest first.
     pub fn alloc(&mut self) -> Option<u64> {
         let (hint, limit) = (self.hint, self.limit_words);
