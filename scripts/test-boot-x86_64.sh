@@ -417,7 +417,7 @@ expect "bin1.txt: not in the Bin"
 # The real-PC report of 29 November 2026 (steps 131 to 133): a plain WRITE
 # from BOOT: goes to DH0:, VER and MEM answer, TASKS lists the threads, a
 # mistyped command gets a "Did you mean", BOOT.LOG is BOOTLOG.
-input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\rbench\rprofile\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
+input='write t1.txt hi\rtype dh0:t1.txt\rver\rver display\rver all:\rmem\ravail\ravail boot:\ravail vram\ravail fun\rbench\rprofile\rwrite ram:a.txt zdravo\rcopy ram:a.txt rad:b.txt\rdir rad:\rprocs\rbootlg\rboot.log usb\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "real-PC report fixes: exit status $status, expected 33"
@@ -446,7 +446,15 @@ expect "^BOOT: read only."
 expect "^Memory: [0-9]*\.[0-9] GB of [0-9]*\.[0-9] GB in use ([0-9]*%), [0-9]*\.[0-9] GB free."
 expect "^RAM  *[0-9]* *[0-9]* *[0-9]*  ([0-9]*\.[0-9] GB total, [0-9]*% in use)"
 # AVAIL BOOT: only that volume (one RAM line in the whole run, from AVAIL).
-[ "$(grep -c "^Memory available:" "$log")" -eq 1 ] || fail "AVAIL BOOT: listed RAM too"
+# AVAIL and AVAIL FUN list RAM; AVAIL BOOT: and AVAIL VRAM do not.
+[ "$(grep -c "^Memory available:" "$log")" -eq 2 ] || fail "AVAIL BOOT: or AVAIL VRAM listed RAM too"
+# Step 442: AVAIL the Amiga way, VRAM (CHIP), RAM (FAST) and DISK; QEMU's
+# VGA shows 16 MiB on the PCI bus.
+expect "^Type    Available     In use    Maximum  (MiB)"
+expect "^VRAM  *[0-9]*  *[0-9]*  *16  CHIP: graphics card, [0-9]*x[0-9]* screen"
+expect "^RAM  *[0-9]*  *[0-9]*  *[0-9]*  FAST: system memory"
+expect "^DISK  *[0-9]*  *[0-9]*  *[0-9]*  DH0:"
+expect "^Plenty of CHIP and FAST left, the Guru stays asleep."
 # RAM: and RAD: in memory (docs/RAD.md, level 1).
 expect "^Wrote 6 bytes to ram:a.txt"
 expect "^Copied 6 bytes to rad:b.txt"
@@ -463,11 +471,12 @@ expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
 # The ICE Look (step 149): SETENV look ice draws the desk in the QL
 # colours while everything runs, UNSETENV look goes back to Neo Silver.
-input='setenv look ice\rsetenv look roots\ronelove\ririe\runsetenv look\rendcli\r'
+input='setenv look ice\rsetenv look ice8\rsetenv look roots\ronelove\ririe\runsetenv look\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "ICE Look: exit status $status, expected 33"
 expect "Look: ICE Look"
+expect "Look: ICE 8"
 # Roots (step 382) and two of its eggs (step 385).
 expect "Look: Roots"
 expect "^One love. Neo is for everyone."
@@ -543,6 +552,27 @@ expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
 expect "^terminal 0.5 (3.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
+# Step 148: the look chooser. LOOKMENU picks a look (2 = ICE Look) and
+# keeps it in ENVARC:look; A asks at every start. The next start asks
+# before anything else (3 = ICE 8); then both are taken away again.
+input='lookmenu\r2\rlooks\ra\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "LOOKMENU: exit status $status, expected 33"
+expect "^Look chooser (Izbor izgleda)"
+expect "^  3  ICE 8"
+expect "^Saved look=ice to ENVARC:"
+expect "^  2  ICE Look   <- now"
+expect "^Saved lookmenu=on to ENVARC:"
+input='3\runsetenv save lookmenu\runsetenv save look\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "look chooser at start: exit status $status, expected 33"
+expect "^Boot screen: ICE Look."
+expect "^Look for this start (Izbor izgleda)"
+expect "^Saved look=ice8 to ENVARC:"
+expect "lookmenu is gone from ENV: and ENVARC:"
+expect "look is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
 input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'
@@ -839,7 +869,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -224}$click{mouse_move -60 224}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -250}$click{mouse_move -60 250}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -967,6 +997,19 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Restart: exit status $status, expected 0 (a reset)"
+expect "Neo DOS ended (code 0)"
+expect "^Restarting."
+# Step 149 (Q12): in the ICE Look the RESET square on the Bar (left of
+# Dijana) asks Restart, Shut down or Cancel; Restart restarts the PC.
+extra="-monitor unix:$sock,server,nowait"
+input='setenv look ice\r'
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 178 280}$click{mouse_move -280 -241}$click" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+input=""
+[ "$status" -eq 0 ] || fail "RESET: exit status $status, expected 0 (a reset)"
 expect "Neo DOS ended (code 0)"
 expect "^Restarting."
 # Ctrl+Amiga+Amiga: Ctrl with both Neo keys on a USB keyboard restarts at once.
