@@ -460,6 +460,12 @@ impl Shell {
     fn type_file(&self, name: &str) {
         let Some(f) = self.open(name) else {
             println!("{}: no such file", name);
+            // TEMP: and T: were turned into RAM:t/ before the command ran;
+            // say so, so that T:name and TEMP:name read as the same place
+            // (the owner's test of S-151b, 3.12.2026).
+            if name.len() >= 6 && name[..6].eq_ignore_ascii_case("ram:t/") {
+                println!("  (TEMP: and T: are both RAM:t/; TEMP lists what is there)");
+            }
             neo_rt::dijana_tip(neo_rt::TIP_NO_FILE);
             return;
         };
@@ -1552,6 +1558,12 @@ impl Shell {
         }
         let Some(f) = self.open(name) else {
             println!("{}: no such file", name);
+            // TEMP: and T: were turned into RAM:t/ before the command ran;
+            // say so, so that T:name and TEMP:name read as the same place
+            // (the owner's test of S-151b, 3.12.2026).
+            if name.len() >= 6 && name[..6].eq_ignore_ascii_case("ram:t/") {
+                println!("  (TEMP: and T: are both RAM:t/; TEMP lists what is there)");
+            }
             neo_rt::dijana_tip(neo_rt::TIP_NO_FILE);
             return;
         };
