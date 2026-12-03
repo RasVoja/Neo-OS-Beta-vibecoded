@@ -2534,7 +2534,7 @@ The owner's order; no new features until these are done.
 | Order | What | Steps | State |
 | --- | --- | --- | --- |
 | 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
-| 2 | ISO 146: screen recorder and Guru Meditation | 146 (other threads) | in progress |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
@@ -2560,3 +2560,40 @@ The owner's ask (MID priority): use the advanced FPU and MMU of Zen 2 and Intel 
 - Nothing is switched on in this step; Fortress still does floating point in software. Next: steps 496 to 503 in [CPU-PROFILES.md](CPU-PROFILES.md) (SSE2, NX, global pages, PCID, SMEP/SMAP/UMIP, 1 GB pages, AVX2/FMA3 vector library, profile in About), about 2.5 pm.
 - Checked against the owner's screenshots: Zen 2 has no PCID (Zen 3 added it); gather on Zen 2 is slow; the rest is listed on the page.
 - Inspired by: x86-64 levels (GCC, LLVM, glibc, 2020), lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).
+
+## Steps 520 to 525: screen recorder and TEMP:
+
+In the coding count these are step 150 (GRAB, RECORD, TEMP:); step 151 is the look button on the Bar (below), so the ISO with both is `S-151`.
+
+The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
+screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
+
+- Step 520: kernel `grab.rs`: a QOI encoder (and decoder for the self-test);
+  `GRAB [DH0]` takes one picture of the whole screen into `TEMP:grab-NNN.qoi`
+  (or `DH0:t/`). System call 47 `grab`, console handle only.
+- Step 521: the recorder, a kernel thread: `RECORD <seconds> [fps] [DH0]`
+  (1-10 a second, up to 600 s, 1 800 pictures), timed by the timer while the
+  desk carries on; `RECORD STOP`, `RECORD` for the status.
+- Step 522: `scripts/rec-to-video.sh` turns a take (a folder, or a Neo disk
+  image read with tar) into an H.264 MP4 with ffmpeg.
+- Steps 523 to 525: `TEMP:` and `T:` are `RAM:t/` on every command line;
+  files older than `TEMPHOURS` (24) hours cleaned at start and before TEMP,
+  GRAB and RECORD; `TEMP`, `TEMP CLEAN` (also `DH0:t/`), no Bin copy.
+- Fix: `println!` with an empty `{}` lost the rest of the line (the kernel
+  refuses an empty print and `write_fmt` stopped there); empty pieces are
+  skipped now.
+- Test: kernel self-test "screen grab (QOI)" (every pixel back, and the real
+  screen); a boot types GRAB, a 2 s RECORD (10 pictures), DIR TEMP:, TEMP,
+  TEMP CLEAN, GRAB DH0 and the picture is read back from the disk.
+- Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
+  desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
+  [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 520-525.
+
+## Step 151: the look from the Bar
+
+The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
+
+- A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
+- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
+- Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
+

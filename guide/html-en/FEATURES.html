@@ -178,6 +178,25 @@ sends it behind the desk; minimized windows slide into their Bar button
 and back out. <em>Inspired by: AmigaOS screens, the depth gadget and
 Amiga+M/N (Amiga, 1985); the minimize animation of Windows 95 (PC,
 1995).</em></li>
+<li>Screen recorder and <code>TEMP:</code> (steps 520 to 525, 2 December
+2026): <code>GRAB</code> takes a picture of the screen,
+<code>RECORD 60</code> records it while you work (a kernel thread, up to
+10 pictures a second, QOI files), <code>scripts/rec-to-video.sh</code>
+makes an MP4; <code>TEMP:</code> (<code>T:</code>) is
+<code>RAM:t/</code>, empty after every restart, files older than 24
+hours cleaned away by themselves, <code>TEMP CLEAN</code> empties it
+now. USB sticks with FAT32/exFAT, keys on the desk and video encoding
+come next (<a href="SCREEN-RECORDER.html">SCREEN-RECORDER.md</a>).
+<em>Inspired by: <code>T:</code> in AmigaOS (Amiga, 1985), Grabbit
+(Amiga, 1987), Shift-Cmd-5 (macOS, 2018), the QOI format
+(2021).</em></li>
+<li>The look from the Bar (step 151, 3 December 2026): a small button
+left of <code>US</code> shows the colours of the next look and switches
+to it with one click; Neo menu › Look and Neo+L go through all three
+looks (Neo Silver, ICE, Roots), and Dijana names the new one.
+<em>Inspired by: the colour schemes of the Windows 95 Plus! pack (PC,
+1995) and the light/dark switch in the macOS Control Center
+(2020).</em></li>
 </ul>
 <h2 id="1b-keyboard-shortcuts-and-reset-done">1b. Keyboard shortcuts and
 reset [done]</h2>
@@ -1833,7 +1852,8 @@ href="NEO-BASIC.html">NEO-BASIC.md</a> · <a href="THEMES.html">THEMES.md</a>
 href="FILESYSTEM.html">FILESYSTEM.md</a> · <a
 href="MODERN-OS.html">MODERN-OS.md</a> · <a
 href="RETROFUTURE.html">RETROFUTURE.md</a> · <a
-href="THEME-KIT.html">THEME-KIT.md</a></p>
+href="THEME-KIT.html">THEME-KIT.md</a> · <a
+href="SCREEN-RECORDER.html">SCREEN-RECORDER.md</a></p>
 <h2 id="concept-hardware-separate-not-needed">Concept hardware
 (separate, not needed)</h2>
 <blockquote>
