@@ -91,6 +91,7 @@ Nisu nove, i u tome je poenta: svaka je olakšala život na sistemu koji su ljud
 | 1997 | **Prošireni atributi**, BeOS fajl sistem (BFS), danas u Haiku-u | Ocena, oznake, datum snimanja i autor stoje na samom fajlu i mogu da se pretražuju, bez posebne baze | Atributi na NBPOS diskovima, koriste ih Album, Gramofon, Traži i Ormar ([BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md)) | [lite] |
 | 2002 | **Jedan multimedijalni skript, svaki računar, nikad pad**, Hollywood (Airsoft Softwair, Amiga) | Slike, zvuk i video kao imenovani objekti, prelazi jednom reči, događaji umesto vrtenja u petlji, jedan fajl za isporuku, za mnogo sistema | Neo BASIC odeljak 9 (H1 do H14) ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)) | [lite], koraci 510–514 |
 | 2007 | **Brz pregled razmaknicom**, Mac OS X 10.5 | Vidiš bilo koji fajl bez otvaranja programa | U Ormaru, kroz tipove podataka | [lite] |
+| 2013. i 2020. | **Jedan program, najbolji kod za svaki procesor**: više verzija funkcije (GCC 4.8, 2013) i x86-64 nivoi v1 do v4 (GCC, LLVM i glibc, 2020) | Zen 2 ili Intel 10. gen. PC koristi AVX2 i FMA3, a stari Athlon 64 X2 i dalje radi, bez posebnog preuzimanja | CPU profili, `PROFILE` u Neo DOS-u ([CPU-PROFILES.sr.md](CPU-PROFILES.sr.md)) | [lite] |
 
 ## Pristupačnost (obećanje, ne tvrdnja o jedinstvenosti)
 

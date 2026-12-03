@@ -91,6 +91,7 @@ Not new, and that is the point: each of these made life easier on a system peopl
 | 1997 | **Extended attributes**, BeOS file system (BFS), today in Haiku | Rating, tags, date taken and author live on the file itself and are searchable, with no separate database | Attributes on NBPOS volumes, used by Album, Gramophone, Find and Cabinet ([BEOS-HAIKU.md](BEOS-HAIKU.md)) | [lite] |
 | 2002 | **One multimedia script, every computer, never a crash**, Hollywood (Airsoft Softwair, Amiga) | Pictures, sound and video as named objects, transitions in one word, events instead of busy loops, one file to ship, built for many systems | Neo BASIC sections 9 (H1 to H14) ([NEO-BASIC.md](NEO-BASIC.md)) | [lite], steps 510–514 |
 | 2007 | **Quick look with the space bar**, Mac OS X 10.5 | See any file without opening a program | In Cabinet, through datatypes | [lite] |
+| 2013 and 2020 | **One program, the best code for each processor**: function multi-versioning (GCC 4.8, 2013) and the x86-64 levels v1 to v4 (GCC, LLVM and glibc, 2020) | A Zen 2 or Intel 10th gen PC uses AVX2 and FMA3, an old Athlon 64 X2 still runs, with no separate download | CPU profiles, `PROFILE` in Neo DOS ([CPU-PROFILES.md](CPU-PROFILES.md)) | [lite] |
 
 ## Accessibility (a promise, not a unique claim)
 
