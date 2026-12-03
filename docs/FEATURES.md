@@ -376,7 +376,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin).
 
 - **Roots look** (optional, never the default): red, gold and green stripes on vinyl black, sand and palm wood; record-crate icons; three backdrops *Roots and vinyl*; a turntable skin for Gramophone; Dijana in sunglasses and a knitted cap; Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE`; *Dub waves* screen saver. Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), sound system culture (Jamaica, 1950s on), `fortune` (Unix, 1979).
 - **Root Sounds** pack: songs and credits from Root Label / LTDFM Music Global, a separate non-GPL package outside the base ISO, only with the label's written permission; can be switched off or removed.
-- Coded 3 December 2026 (steps 382 to 384): the three backdrops *Roots*, *Vinyl* and *Sound system* (Neo menu › Backdrop), Roots icons in the Neo menu, the **Gramophone** tile with a turning record and tonearm (Neo menu › Gramophone, in any look), Dijana Roots who nods on the beat, and the empty slot for DJ Nick's Running Snake. No sound yet (no audio driver).
+- Coded 3 December 2026 (steps 382 to 384): the three backdrops *Roots*, *Vinyl* and *Sound system* (Neo menu › Backdrop), Roots icons in the Neo menu, the **Gramophone** tile with a turning record and tonearm (Neo menu › Gramophone, in any look), Dijana Roots who nods on the beat, and the empty slot for DJ Nick's Running Snake. No sound yet (no audio driver). After the owner's test: the Gramophone stays in every look, and every desk tile moves by its title strip.
 - Coding steps 382 to 388, about 7 person-months ([RASTA-THEME.md](RASTA-THEME.md)).
 
 ## 3b. Moved from Pro to Lite (27 November 2026)

@@ -261,6 +261,18 @@ Isto kao lista: 1) GRUB posle 1 sekunde pokrene prvu stavku; 2) ↓ zaustavlja o
 
 Isto kao lista: 1) `SETENV look roots` pokazuje pozadinu Korenje i Gramofon; 2) Neo meni › Pozadina ide Vinil, Sound system, Korenje; 3) klik na ploču je pušta, Dijana klima; 4) 45 i 33 menjaju brzinu; 5) drugi klik diže ručicu; 6) Dijana nosi kapu, naočare i slušalice; 7) Neo Srebro sklanja Gramofon; 8) Neo meni › Gramofon ga pokazuje u svakom izgledu; 9) prozori se glatko vuku preko pozadine. Zvuka još nema.
 
+## 4n. Posle Roots testa: Gramofon svuda, pločice se pomeraju (3. decembar 2026)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SETENV look roots` na 1920 x 1080 | Gramofon u desnoj koloni, ispod Kalkulatora |
+| 2 | Win+L do Neo Srebra, pa ICE | Gramofon ostaje, u bojama tog izgleda |
+| 3 | Neo meni › *Gramofon* | nestaje; ponovo: vraća se |
+| 4 | Prevuci Sat, Merač, Kalkulator ili Gramofon za traku sa naslovom | pločica prati miš i ostaje na desktopu, iznad Trake |
+| 5 | Stavi pločicu ispod prozora, pa klikni na njen naslov gde ga prozor pokriva | klik dobija prozor, pločica se ne pomera |
+
+Isto kao lista: 1) u Roots izgledu na 1920 x 1080 Gramofon je ispod Kalkulatora; 2) ostaje u Neo Srebru i ICE; 3) Neo meni › Gramofon ga sklanja i vraća; 4) svaka pločica se pomera za naslov i ostaje na desktopu; 5) prozor preko pločice dobija klik.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

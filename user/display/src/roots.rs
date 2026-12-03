@@ -276,7 +276,8 @@ pub fn record(c: &Screen, (cx, cy): (i32, i32), r: i32, deg: i32) {
 pub static SHOWN: AtomicBool = AtomicBool::new(false);
 pub static PLAYING: AtomicBool = AtomicBool::new(false);
 pub static FAST: AtomicBool = AtomicBool::new(false);
-/// Picked in the Neo menu: it stays when the look changes.
+/// Set once it has been on the desk or picked in the Neo menu: from then
+/// on only the Neo menu shows or hides it.
 pub static PICKED: AtomicBool = AtomicBool::new(false);
 /// The label's turn in degrees and the tonearm's way across (0 at rest,
 /// 100 on the record).
@@ -287,14 +288,34 @@ static PLAYED_MS: AtomicI32 = AtomicI32::new(0);
 
 pub const GW: i32 = 192;
 pub const GH: i32 = 184;
+/// Under the Calculator when the desk has room there (the owner's test,
+/// 3.12.2026), else at the top left; then where the mouse moved it.
 pub fn at() -> Rect {
-    (8, 8, GW, GH)
+    // The Calculator's own place, not where the mouse moved it.
+    let (cx, cy, cw, ch) = super::calc_at();
+    let (cdx, cdy) = super::tile_off(2);
+    let (cx, cy) = (cx - cdx, cy - cdy);
+    let (ox, oy) = super::tile_off(3);
+    let under = cy + ch + 16;
+    let (x, y) = if under + GH <= super::desk_h() - 50 && cx > GW { (cx + cw - GW, under) } else { (8, 8) };
+    (x + ox, y + oy, GW, GH)
 }
 /// What to draw again when it changes: the tile, its shadow and the
 /// guest's place beside it.
 pub fn area() -> Rect {
     let (x, y, w, h) = at();
-    (x, y, w + 72, h + 8)
+    let gx = guest_x();
+    (x.min(gx), y, w + 76, h + 8)
+}
+/// The guest's place: left of the tile when there is room (the tile is
+/// at the right of a large desk), else right of it.
+fn guest_x() -> i32 {
+    let (x, _, w, _) = at();
+    if x > 80 {
+        x - 68
+    } else {
+        x + w + 4
+    }
 }
 fn centre() -> (i32, i32) {
     let (x, y, _, _) = at();
@@ -424,7 +445,7 @@ pub fn draw(s: &Screen) {
     s.text(x + 68, y + h - 22, words, 1, pal().ink);
     // The guest resident dances beside it while it plays, once it is here.
     if playing && on() {
-        guest(s, (x + w + 4, y + h - 52));
+        guest(s, (guest_x(), y + h - 52));
     }
 }
 

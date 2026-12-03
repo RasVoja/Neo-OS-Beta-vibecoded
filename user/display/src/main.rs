@@ -743,6 +743,45 @@ fn task_button(windows: &[Option<Window>], i: usize) -> Rect {
     (TASK_X + k * TASK_STEP, task_y_at(), TASK_W, TASK_H)
 }
 
+/// Where each tile was moved to by the mouse, from its own place (x, y):
+/// 0 Clock, 1 Meter, 2 Calculator, 3 Gramophone. A tile is moved by its
+/// title strip, as a window (the owner's test, 3.12.2026).
+static TILE_OFF: [core::sync::atomic::AtomicI32; 8] = [const { core::sync::atomic::AtomicI32::new(0) }; 8];
+fn tile_off(i: usize) -> (i32, i32) {
+    (TILE_OFF[2 * i].load(Ordering::Relaxed), TILE_OFF[2 * i + 1].load(Ordering::Relaxed))
+}
+/// A tile's place and size, if it is on the desk.
+fn tile_at(i: usize) -> Option<Rect> {
+    match i {
+        0 => Some((tx_at(), ty_at(), TW, TH)),
+        1 => Some(meter_at()),
+        2 => Some(calc_at()),
+        3 => roots::SHOWN.load(Ordering::Relaxed).then(roots::at),
+        _ => None,
+    }
+}
+/// A tile with its shadow, to draw again.
+fn tile_area(i: usize) -> Rect {
+    tile_at(i).map_or((0, 0, 0, 0), |(x, y, w, h)| (x, y, w + 6, h + 8))
+}
+/// The tile whose title strip is at a point, front first.
+fn tile_title_at((px, py): (i32, i32)) -> Option<usize> {
+    (0..4).rev().find(|&i| tile_at(i).is_some_and(|(x, y, w, _)| (x..x + w).contains(&px) && (y..y + 24).contains(&py)))
+}
+/// Moves tile `i` to `off` from its own place, kept on the desk; returns
+/// the area to draw again.
+fn move_tile(i: usize, off: (i32, i32)) -> Option<Rect> {
+    let before = tile_area(i);
+    let (x, y, w, h) = tile_at(i)?;
+    let (ox, oy) = tile_off(i);
+    let (bx, by) = (x - ox, y - oy);
+    let nx = (bx + off.0).clamp(0, desk_w() - w) - bx;
+    let ny = (by + off.1).clamp(0, desk_h() - 41 - h) - by;
+    TILE_OFF[2 * i].store(nx, Ordering::Relaxed);
+    TILE_OFF[2 * i + 1].store(ny, Ordering::Relaxed);
+    Some(union(before, tile_area(i)))
+}
+
 /// The wallpaper's picture, desk_w() x desk_h() pixels, made again when
 /// the look or the Roots backdrop changes (`paint_wall`) and then only
 /// copied: the Roots backdrops are drawn pixel by pixel (step 382).
@@ -780,16 +819,16 @@ fn draw(s: &Screen) {
     }
 
     // The Clock tile's frame; the face is drawn by `clock`.
-    s.rect(tx_at() + 5, TY + 6, TW, TH, mix(pal().wall_bottom, 0, 1, 2));
-    s.rect(tx_at(), TY, TW, TH, pal().tile);
-    s.frame(tx_at(), TY, TW, TH, pal().line);
-    s.text(tx_at() + 10, TY + 6, "Sat · Clock", 1, pal().ink);
+    s.rect(tx_at() + 5, ty_at() + 6, TW, TH, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(tx_at(), ty_at(), TW, TH, pal().tile);
+    s.frame(tx_at(), ty_at(), TW, TH, pal().line);
+    s.text(tx_at() + 10, ty_at() + 6, "Sat · Clock", 1, pal().ink);
 
     // The Meter tile's frame; the readings are drawn by `meter`.
-    s.rect(mx_at() + 5, MY + 6, MW, MH, mix(pal().wall_bottom, 0, 1, 2));
-    s.rect(mx_at(), MY, MW, MH, pal().tile);
-    s.frame(mx_at(), MY, MW, MH, pal().line);
-    s.text(mx_at() + 10, MY + 6, "Merač · Meter", 1, pal().ink);
+    s.rect(mx_at() + 5, my_at() + 6, MW, MH, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(mx_at(), my_at(), MW, MH, pal().tile);
+    s.frame(mx_at(), my_at(), MW, MH, pal().line);
+    s.text(mx_at() + 10, my_at() + 6, "Merač · Meter", 1, pal().ink);
 
     // The Gramophone tile (step 383), when it is shown.
     roots::draw(s);
@@ -800,21 +839,13 @@ fn draw(s: &Screen) {
 /// operations, C to clear. Clicked like a pocket calculator; a division by
 /// zero is answered by Dijana instead of a crash.
 fn calc_right() -> bool {
-    desk_h() - 218 >= MY + MH + 16
+    desk_h() - 218 >= MY0 + MH + 16
 }
 fn cx_at() -> i32 {
-    if calc_right() {
-        tx_at() + TW - CW
-    } else {
-        8
-    }
+    tile_off(2).0 + if calc_right() { desk_w() - 210 + TW - CW } else { 8 }
 }
 fn cy_at() -> i32 {
-    if calc_right() {
-        MY + MH + 16
-    } else {
-        desk_h() - 218
-    }
+    tile_off(2).1 + if calc_right() { MY0 + MH + 16 } else { desk_h() - 218 }
 }
 // As wide as fits under the Meter (and, bottom left, beside Neo DOS from x = 150).
 const CW: i32 = 140;
@@ -990,13 +1021,17 @@ impl Calc {
 /// the last second, how much memory is in use, how many threads run. Read
 /// from the kernel once a second, with the clock.
 fn mx_at() -> i32 {
-    tx_at()
+    desk_w() - 210 + tile_off(1).0
 }
-const MY: i32 = TY + TH + 16;
+/// The Meter's place before it is moved.
+const MY0: i32 = TY0 + TH + 16;
+fn my_at() -> i32 {
+    MY0 + tile_off(1).1
+}
 const MW: i32 = TW;
 const MH: i32 = 118;
 fn meter_at() -> Rect {
-    (mx_at(), MY, MW, MH)
+    (mx_at(), my_at(), MW, MH)
 }
 
 /// The last readings: processor busy (percent), memory used and usable
@@ -1054,7 +1089,7 @@ fn gauge(s: &Screen, y: i32, label: &str, value: &[&str], part: u64, whole: u64)
 fn meter(s: &Screen) {
     let (mut a, mut b, mut c) = ([0u8; 20], [0u8; 20], [0u8; 20]);
     let cpu = CPU.load(Ordering::Relaxed);
-    gauge(s, MY + 28, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
+    gauge(s, my_at() + 28, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
     let (used, all) = (RAM_USED.load(Ordering::Relaxed), RAM_ALL.load(Ordering::Relaxed));
     if all >= 4096 {
         // 4 GB and more in GB with a tenth (the owner's report, 30.11.2026):
@@ -1072,16 +1107,16 @@ fn meter(s: &Screen) {
             number(t % 10, &mut f),
             " GB",
         ];
-        gauge(s, MY + 62, "RAM", &parts, used, all);
+        gauge(s, my_at() + 62, "RAM", &parts, used, all);
     } else {
-        gauge(s, MY + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
+        gauge(s, my_at() + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
     }
     let mut d = [0u8; 20];
-    s.rect(mx_at() + 1, MY + 96, MW - 2, 18, pal().tile);
-    s.text(mx_at() + 10, MY + 96, "Procesi · Proc.", 1, pal().muted);
+    s.rect(mx_at() + 1, my_at() + 96, MW - 2, 18, pal().tile);
+    s.text(mx_at() + 10, my_at() + 96, "Procesi · Proc.", 1, pal().muted);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
-    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, MY + 96, n, 1, pal().ink);
+    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 96, n, 1, pal().ink);
 }
 
 /// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
@@ -1456,15 +1491,19 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
 }
 
 fn tx_at() -> i32 {
-    desk_w() - 210
+    desk_w() - 210 + tile_off(0).0
 }
-const TY: i32 = 100;
+/// The Clock's place before it is moved.
+const TY0: i32 = 100;
+fn ty_at() -> i32 {
+    TY0 + tile_off(0).1
+}
 const TW: i32 = 170;
 const TH: i32 = 214;
 
 /// The clock face and the digits under it.
 fn clock(s: &Screen, (h, m, sec): (i32, i32, i32)) {
-    let (cx, cy, r) = (tx_at() + TW / 2, TY + 98, 62);
+    let (cx, cy, r) = (tx_at() + TW / 2, ty_at() + 98, 62);
     s.disc(cx, cy, r, pal().page);
     s.ring(cx, cy, r, pal().ink);
     for i in 0..12 {
@@ -1486,8 +1525,8 @@ fn clock(s: &Screen, (h, m, sec): (i32, i32, i32)) {
     s.disc(cx, cy, 3, pal().amber);
     let hms = [two(h), two(m), two(sec)];
     let digits = [hms[0][0], hms[0][1], b':', hms[1][0], hms[1][1], b':', hms[2][0], hms[2][1]];
-    s.rect(cx - 34, TY + TH - 26, 68, 18, pal().tile);
-    s.text(cx - 32, TY + TH - 24, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
+    s.rect(cx - 34, ty_at() + TH - 26, 68, 18, pal().tile);
+    s.text(cx - 32, ty_at() + TH - 24, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
 }
 
 /// Dijana lives on the Bar, left of the layout switch, with her head above
@@ -1898,12 +1937,11 @@ impl Desk {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
         }
-        // The Gramophone comes with the Roots look and goes with it,
-        // unless it was picked in the Neo menu (step 383).
-        let shown = look == 2 || roots::PICKED.load(Ordering::Relaxed);
-        roots::SHOWN.store(shown, Ordering::Relaxed);
-        if !shown {
-            roots::PLAYING.store(false, Ordering::Relaxed);
+        // The Gramophone comes the first time the Roots look does, then
+        // stays in every look until it is put away in the Neo menu (the
+        // owner's test, 3.12.2026).
+        if look == 2 && !roots::PICKED.swap(true, Ordering::Relaxed) {
+            roots::SHOWN.store(true, Ordering::Relaxed);
         }
         paint_wall();
         for w in self.windows.iter_mut().flatten() {
@@ -2522,6 +2560,8 @@ fn neo_main() -> i64 {
     let mut tips: i64 = 0;
     // Time left before the desk goes, once Dijana has said good night.
     let mut closing: Option<i32> = None;
+    // A tile being moved: which, where the pointer took it, its offset then.
+    let mut tile_grab: Option<(usize, (i32, i32), (i32, i32))> = None;
     loop {
         // Orders, windows and pointer moves; what needs drawing is
         // gathered into one rectangle.
@@ -2639,7 +2679,7 @@ fn neo_main() -> i64 {
                                     // The Gramophone tile on or off, in any look (step 383).
                                     let shown = !roots::SHOWN.load(Ordering::Relaxed);
                                     roots::SHOWN.store(shown, Ordering::Relaxed);
-                                    roots::PICKED.store(shown, Ordering::Relaxed);
+                                    roots::PICKED.store(true, Ordering::Relaxed);
                                     if !shown {
                                         roots::PLAYING.store(false, Ordering::Relaxed);
                                     }
@@ -2672,6 +2712,23 @@ fn neo_main() -> i64 {
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
+                    // A tile held by its title strip moves with the pointer.
+                    if let Some((i, from, off)) = tile_grab {
+                        if buttons & 1 == 0 {
+                            tile_grab = None;
+                        } else if let Some(r) = move_tile(i, (off.0 + p.0 - from.0, off.1 + p.1 - from.1)) {
+                            add(r);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    if clicked && desk.hit(p).is_none() {
+                        if let Some(i) = tile_title_at(p) {
+                            tile_grab = Some((i, p, tile_off(i)));
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
                     // A click on the Gramophone, where no window covers it.
                     let record = roots::press_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if let Some(r) = desk.pointer(p, buttons) {
@@ -2844,7 +2901,7 @@ fn neo_main() -> i64 {
         if clock_due {
             // The tiles and the Bar's time, under windows that are over them.
             measure(&mut readings);
-            for r in [(tx_at(), TY, TW, TH), meter_at(), (desk_w() - 60, desk_h() - 32, 48, 20)] {
+            for r in [(tx_at(), ty_at(), TW, TH), meter_at(), (desk_w() - 60, desk_h() - 32, 48, 20)] {
                 repaint(&screen, r, &desk, now, &dog, &calc);
                 out.present(r);
             }

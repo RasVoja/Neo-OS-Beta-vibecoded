@@ -2541,6 +2541,16 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 - Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), Root Sounds (387), demo and video (388).
 - Inspired by: Jamaican sound system culture (1950s on), record shop crates and 7-inch singles, the turntable in Winamp skins (Windows, 1997 on), the setting-sun posters of the 1970s and 1980s.
 
+## Fixes from the Roots test (3 December 2026)
+
+The owner's test of ISO `S-151-R384_de6da39`: backdrops, Gramophone, speeds, Dijana Roots and look cycling all work. Changes asked for:
+
+- **The Gramophone stays in every look**: it comes the first time the Roots look does and from then on only Neo menu › *Gramofon* shows or hides it (before, it left with Roots unless picked in the menu).
+- **The Gramophone sits under the Calculator** on a desk with room (1920 x 1080: the right column, under Clock, Meter and Calculator); top left on 800 x 600. The guest's place moves to its left.
+- **Tiles move by mouse**: Clock, Meter, Calculator and Gramophone are held by their title strip (where no window covers it) and kept on the desk, above the Bar. Not kept after a restart yet.
+- Rules saved for all looks: Dijana wears each look's style; every look gets several backdrops; facelift on the fly goes early into the promo video.
+- Other items of the same test (double click to maximize, X closing a program, `TEMPHOURS`, a `RESTART` command, `T:`) belong to the window and recorder work and are not in this change.
+
 ## Agreed queue after the ICE Look (2 December 2026)
 
 The owner's order; no new features until these are done.
