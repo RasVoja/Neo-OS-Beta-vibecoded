@@ -944,13 +944,19 @@ assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
 rm -f "$lookdisk"
 # Steps 382 to 384: in the Roots look the Gramophone tile is on the desk
 # (palm-wood plinth at the top left) over the Roots backdrop (no Neo
-# Silver blue-grey at the top of the desk).
+# Silver blue-grey at the top of the desk). Step 143: the pointer is white
+# with a black edge in every look, also on the Roots sand.
 lookdisk=$(mktemp)
 cp "$disk" "$lookdisk"
 diskfile="$lookdisk"
 diskopt="cache=writethrough"
-input='setenv look roots\rwait 2\rgrab dh0\rendcli\r'
+extra="-monitor unix:$sock,server,nowait"
+input='setenv look roots\rwait 5\rgrab dh0\rendcli\r'
+python3 scripts/sendkeys.py "$sock" 3 "{mouse_move 1 1}" &
+keys=$!
 boot "neo.shell"
+wait $keys || true
+extra=""
 input=""
 diskfile="$saved_disk"
 diskopt="$saved_opt"
@@ -961,7 +967,7 @@ import sys
 d = sys.stdin.buffer.read()
 w = int.from_bytes(d[4:8], "big")
 px, idx, (r, g, b), at = [], [0] * 64, (0, 0, 0), 14
-while len(px) < w * 60:
+while len(px) < w * 310:
     op = d[at]; at += 1; run = 1
     if op == 0xFE:
         r, g, b = d[at:at + 3]; at += 3
@@ -979,7 +985,9 @@ while len(px) < w * 60:
 assert px[40 * w + 18] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[40 * w + 18])
 r, g, b = px[2 * w + w // 2]
 assert not (b > r and b > 0x40), ("the desk is not the Roots backdrop", r, g, b)
-' || fail "the Roots look has no Gramophone or no Roots backdrop"
+assert px[301 * w + 401] == (0, 0, 0), ("the pointer has no black edge", px[301 * w + 401])
+assert px[305 * w + 402] == (255, 255, 255), ("the pointer is not white", px[305 * w + 402])
+' || fail "the Roots look has no Gramophone, no Roots backdrop or no white pointer"
 rm -f "$lookdisk"
 # RESTART typed in Neo DOS (the owner's report, 3.12.2026): as the Neo menu.
 input='restart\r'

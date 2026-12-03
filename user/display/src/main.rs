@@ -194,7 +194,13 @@ fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
 /// is drawn there first and only finished areas are copied to the screen.
 type Screen = neo_gfx::Canvas;
 
-/// The arrow: `#` ink, `o` white, blank shows what is under it.
+/// The pointer's colours (step 143, the first slice of steps 370 and
+/// 371): white with a black edge in every look, so it shows on the ICE
+/// Look's black desk, on white pages and on the Roots sand alike.
+/// Inspired by: the Amiga Workbench pointer and its editor (1985).
+const POINTER_BODY: u32 = 0xFFFFFF;
+const POINTER_EDGE: u32 = 0x000000;
+/// The arrow: `#` the black edge, `o` white, blank shows what is under it.
 const ARROW: [&[u8; 12]; 19] = [
     b"#           ",
     b"##          ",
@@ -305,8 +311,8 @@ impl Compositor {
                     if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
                         let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
                         match shape[dy as usize][dx as usize] {
-                            b'#' => c = 0x000000,
-                            b'o' => c = pal().page,
+                            b'#' => c = POINTER_EDGE,
+                            b'o' => c = POINTER_BODY,
                             _ => {}
                         }
                     }

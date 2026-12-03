@@ -2843,3 +2843,18 @@ This is the first slice of step 366.
   `Saved tour=done to ENVARC:`, `ENVARC` lists it, `TOUR AGAIN` and `TOUR`
   answer. The kernel's window test clicks About in the ten-item menu.
 - About 80 hours.
+
+## Step 143: the pointer, white with a black edge (3 December 2026)
+
+The first slice of steps 370 and 371 (pointer per look, sizes, editor).
+
+- The arrow and the size arrow are white with a black edge in every look.
+  Before, the inside took the look's page colour (the Roots look's sand), so
+  it looked different in each look; on the ICE Look's black desk the white
+  inside carries it, on white pages the black edge.
+- Inspired by: the Amiga Workbench pointer and its editor (Amiga, 1985).
+- Test: the Roots boot moves the mouse one pixel and `GRAB DH0`; the picture
+  has a black edge and a white inside where the pointer is.
+- Next for the pointer: 2x and 3x sizes for large screens and a pointer per
+  look (steps 370 and 371).
+- About 20 hours.
