@@ -205,6 +205,8 @@ After step 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR #
 | 435 | Help pages SR+EN, *If you are coming from KDE / Windows / macOS* entries, HTML demo `neo-effects.html` (SR `neo-efekti.html`) and a video, rendered at the next milestone, not now | 0.4 |
 | | **Total** | **≈ 7.7** |
 
+**Demos later (owner, 3 December 2026):** the HTML demos (`neo-effects.html`, SR `neo-efekti.html`) and the video are made later, at a milestone, not with this plan. The steps are in the agreed queue in [PROGRESS.md](PROGRESS.md) as item 9.
+
 **Order:** 425–428 can start before any GPU driver, because the class 0 subset runs on today's framebuffer (the close shrink and slide into the Bar are already there). Steps 429–434 wait for Neo RTG on the GPU (steps 333 and on). The whole group is MID priority: after the ISO fixes, the Cyrillic keyboard, the mouse wheel, window resize and ICE Look.
 
 In words: eleven steps, 425 to 435, about 7.7 person-months. The engine, the profiles, the class detection and the processor-drawn subset (425 to 428) can be built now on today's framebuffer; the GPU effects (429 to 434) wait for Neo RTG; help pages, the demo and the video come last, rendered only at a milestone.

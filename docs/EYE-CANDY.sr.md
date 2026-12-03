@@ -205,6 +205,8 @@ Posle koraka 424 (412–418 Osternostalgie, PR #133; 419–424 SysInfo/BENCH, PR
 | 435 | Strane pomoći SR+EN, unosi u *Ako dolaziš sa KDE / Windowsa / macOS-a*, HTML demo `neo-efekti.html` (EN `neo-effects.html`) i video, renderuju se na sledećem milestone-u, ne sada | 0,4 |
 | | **Ukupno** | **≈ 7,7** |
 
+**Demoi kasnije (vlasnik, 3. decembar 2026):** HTML demoi (`neo-efekti.html`, EN `neo-effects.html`) i video rade se kasnije, na milestone-u, ne uz ovaj plan. Koraci su u dogovorenom redu u [PROGRESS.md](PROGRESS.md) kao stavka 9.
+
 **Redosled:** 425–428 mogu da počnu pre bilo kog GPU drajvera, jer podskup klase 0 radi na današnjem framebufferu (skupljanje pri zatvaranju i klizanje u Traku već postoje). Koraci 429–434 čekaju Neo RTG na grafičkoj karti (koraci 333 i dalje). Cela grupa je MID prioritet: posle ISO popravki, ćirilične tastature, točkića miša, promene veličine prozora i ICE Look-a.
 
 Rečima: jedanaest koraka, od 425 do 435, oko 7,7 čovek-meseci. Mašina, profili, provera klase i podskup koji crta procesor (425 do 428) mogu da se grade već sada na današnjem framebufferu; GPU efekti (429 do 434) čekaju Neo RTG; strane pomoći, demo i video dolaze poslednji, renderuju se samo na milestone-u.
