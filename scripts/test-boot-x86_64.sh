@@ -120,6 +120,7 @@ expect "Self-test: clicks and keys in a window ok (click turned the disc, typing
 expect "Self-test: terminal window ok (text shown in its window, a key typed there reached the console, it showed 13 bytes, 0 frames leaked)"
 expect "Self-test: shared-memory ring ok (1024 KiB through a 64 KiB ring, 0 bytes wrong, [0-9]* doorbells, writer waited [0-9]* times, 0 frames leaked)"
 expect "Self-test: layout switch on the Bar ok (Bar showed US, showed SR after the driver switched, a click switched back, 0 frames leaked)"
+expect "Self-test: screen grab (QOI) ok ([0-9]* bytes for 97x13, back the same: true; the [0-9]*x[0-9]* screen in [0-9]* KiB)"
 expect "Self-test: RAM: and RAD: in memory ok (wrote and read 11 bytes, a damaged file refused, room back; RAM: may grow to [0-9]* MiB, RAD: to [0-9]* MiB)"
 expect "Self-test: a program's window ok (hello-window ended with 0, 4 of 4 pixels of its window right, 0 frames leaked)"
 expect "Self-test: window pictures, screens and desk keys ok (dragged in"
@@ -472,6 +473,42 @@ expect "Look: Roots"
 expect "^One love. Neo is for everyone."
 expect "Irie! Everything is all right."
 expect "Look: Neo Silver"
+# TEMP: and the screen recorder (steps 520 to 525): GRAB into TEMP:, a
+# two-second take while Neo DOS waits, T: and TEMP: as RAM:t/, TEMP CLEAN;
+# GRAB DH0 on the disk, read back with tar as a QOI picture of the screen.
+# A disk of its own, so the later boots find the disk as they left it.
+saved_disk="$diskfile"
+saved_opt="$diskopt"
+grabdisk=$(mktemp)
+cp "$disk" "$grabdisk"
+diskfile="$grabdisk"
+diskopt="cache=writethrough"
+input='grab\rrecord 2 5\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rendcli\r'
+boot "neo.shell"
+input=""
+diskfile="$saved_disk"
+diskopt="$saved_opt"
+[ "$status" -eq 33 ] || fail "TEMP: and RECORD: exit status $status, expected 33"
+expect "^The screen is in TEMP:grab-001.qoi"
+expect "^Recording 2 s, 5 pictures a second, into TEMP:rec-01-NNNN.qoi"
+expect "^Take 01 has [0-9]* pictures, t/rec-01-\*.qoi\.$"
+expect "^  t/grab-001.qoi"
+expect "^  t/rec-01-0001.qoi"
+expect "^TEMP: (RAM:t/): [1-9][0-9]* files, [0-9]* KiB"
+expect "^TEMP: is empty now ([1-9][0-9]* files deleted)."
+expect "^TEMP: (RAM:t/): 0 files, 0 KiB"
+expect "^Cleaned: at every restart, and files older than 24 hours"
+expect "^The screen is in DH0:t/grab-002.qoi"
+frames=$(sed -n 's/^Take 01 has \([0-9]*\) pictures.*/\1/p' "$log")
+[ "$frames" -ge 5 ] && [ "$frames" -le 10 ] || fail "a 2 s take at 5 a second has $frames pictures"
+tar -xOf "$grabdisk" t/grab-002.qoi | python3 -c '
+import sys
+d = sys.stdin.buffer.read()
+assert d[:4] == b"qoif" and d[-8:] == bytes(7) + b"\x01", "not a QOI file"
+w, h = int.from_bytes(d[4:8], "big"), int.from_bytes(d[8:12], "big")
+assert w >= 640 and h >= 480, (w, h)
+' || fail "GRAB DH0 did not write a QOI picture of the screen"
+rm -f "$grabdisk"
 # ENV: and ENVARC: (steps 134 and 135): SETENV SAVE keeps a setting on
 # the disk, DELETE will not take it without FORCE, and the next boot loads
 # it into ENV: by itself.
@@ -806,6 +843,50 @@ expect "^Bye."
 expect "Neo DOS ended (code 0)"
 expect "Dijana gave 0 tips and said good night."
 grep -q "^Restarting." "$log" && fail "Shut down restarted the PC"
+# Step 151: the look button on the Bar (left of US) switches to the next
+# look with one click; GRAB DH0 then shows the ICE Look's black desk.
+saved_disk="$diskfile"
+saved_opt="$diskopt"
+lookdisk=$(mktemp)
+cp "$disk" "$lookdisk"
+diskfile="$lookdisk"
+diskopt="cache=writethrough"
+extra="-monitor unix:$sock,server,nowait"
+input='wait 7\rgrab dh0\rendcli\r'
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move 278 280}$click" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+input=""
+diskfile="$saved_disk"
+diskopt="$saved_opt"
+[ "$status" -eq 33 ] || fail "look button: exit status $status, expected 33"
+expect "^The screen is in DH0:t/grab-001.qoi"
+tar -xOf "$lookdisk" t/grab-001.qoi | python3 -c '
+import sys
+d = sys.stdin.buffer.read()
+w = int.from_bytes(d[4:8], "big")
+px, idx, (r, g, b), at = [], [0] * 64, (0, 0, 0), 14
+while len(px) < w * 20:
+    op = d[at]; at += 1; run = 1
+    if op == 0xFE:
+        r, g, b = d[at:at + 3]; at += 3
+    elif op >> 6 == 0:
+        r, g, b = idx[op]
+    elif op >> 6 == 1:
+        r, g, b = (r + (op >> 4 & 3) - 2) & 255, (g + (op >> 2 & 3) - 2) & 255, (b + (op & 3) - 2) & 255
+    elif op >> 6 == 2:
+        dg = (op & 63) - 32; n = d[at]; at += 1
+        r, g, b = (r + dg + (n >> 4) - 8) & 255, (g + dg) & 255, (b + dg + (n & 15) - 8) & 255
+    else:
+        run = (op & 63) + 1
+    idx[(r * 3 + g * 5 + b * 7 + 255 * 11) % 64] = (r, g, b)
+    px += [(r, g, b)] * run
+r, g, b = px[10 * w + 10]
+assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
+' || fail "a click on the look button did not switch to the ICE Look"
+rm -f "$lookdisk"
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
 extra="-monitor unix:$sock,server,nowait"

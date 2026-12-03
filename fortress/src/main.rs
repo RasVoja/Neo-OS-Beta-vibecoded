@@ -21,6 +21,7 @@ mod cpufeat;
 mod diskfs;
 mod display;
 mod fbcon;
+mod grab;
 #[cfg(target_arch = "x86_64")]
 mod hid;
 mod mem;

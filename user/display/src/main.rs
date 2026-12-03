@@ -1049,6 +1049,43 @@ fn meter(s: &Screen) {
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, MY + 96, n, 1, pal().ink);
 }
 
+/// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
+/// and the look button on the Bar go through them.
+const LOOK_NAMES: [(&str, &str); LOOKS as usize] =
+    [("Neo Srebro", "Neo Silver"), ("ICE", "ICE Look"), ("Roots", "Roots")];
+/// Three colours that stand for a look, on the Bar's look button.
+fn look_swatch(look: u64) -> [u32; 3] {
+    match look {
+        1 => [0x000000, 0xD00000, 0x00A000],
+        2 => ROOTS_STRIPES,
+        _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
+    }
+}
+/// The look after the one shown now.
+fn next_look() -> u64 {
+    (LOOK.load(Ordering::Relaxed) + 1) % LOOKS
+}
+/// Set when the look button on the Bar was clicked, so Dijana names the
+/// new look (the desk itself does not hold her).
+static LOOK_CLICKED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Bar's look button, left of the layout switch (step 151, the owner's
+/// wish of 3.12.2026: a theme icon on the Bar): it shows the colours of the
+/// next look, and a click switches to it, as Neo+L.
+/// Inspired by: the colour scheme switcher of the Windows 95 Plus! pack
+/// (PC, 1995) and the light/dark switch in the macOS Control Center (2020).
+fn look_box_at() -> Rect {
+    (desk_w() - 136, desk_h() - 32, 28, 24)
+}
+
+/// Dijana names the look now on the desk.
+fn say_look(dog: &mut Dijana) {
+    match LOOK.load(Ordering::Relaxed) {
+        1 => dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL."),
+        2 => dog.say("Roots: crvena, zlatna, zelena.", "Roots: red, gold and green."),
+        _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
+    }
+}
+
 /// The keyboard layout shown on the Bar (0 US, 1 SR), as the kernel last
 /// reported it.
 static LAYOUT: AtomicU64 = AtomicU64::new(0);
@@ -1065,7 +1102,7 @@ fn neo_box_at() -> Rect {
 }
 /// Neo DOS first (the owner's report, 30.11.2026: a closed Neo DOS window
 /// could not be called back).
-/// The look item switches between Neo Silver and the ICE Look, as Neo+L
+/// The look item goes to the next look (Neo Silver, ICE, Roots), as Neo+L
 /// does (the owner's wish, 3.12.2026: the theme as a menu choice); its
 /// words name the look it switches to.
 const MENU_ITEMS: [(&str, &str); 6] = [
@@ -1107,8 +1144,8 @@ fn menu(s: &Screen) {
         let after = s.text(x + 14, iy + 5, sr, 1, pal().ink);
         let after = if i == LOOK_ITEM {
             // The look it switches to: "Izgled: ICE · Look".
-            let to = if LOOK.load(Ordering::Relaxed) == 1 { ": Srebro" } else { ": ICE" };
-            s.text(after, iy + 5, to, 1, pal().ink)
+            let after = s.text(after, iy + 5, ": ", 1, pal().ink);
+            s.text(after, iy + 5, LOOK_NAMES[next_look() as usize].0, 1, pal().ink)
         } else {
             after
         };
@@ -1201,6 +1238,12 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     let hm = [two(h), two(m)];
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
     s.text(desk_w() - 56, desk_h() - 28, core::str::from_utf8(&digits).unwrap_or(""), 1, pal().ink);
+    let (x, y, w, bh) = look_box_at();
+    s.rect(x, y, w, bh, pal().page);
+    s.frame(x, y, w, bh, pal().line);
+    for (k, c) in look_swatch(next_look()).iter().enumerate() {
+        s.rect(x + 4 + 7 * k as i32, y + 5, 6, bh - 10, *c);
+    }
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -1917,6 +1960,12 @@ impl Desk {
             });
         SIZE_POINTER.store(over_edge, Ordering::Relaxed);
         self.buttons = buttons;
+        let (bx, by, bw, bh) = look_box_at();
+        if pressed & 1 != 0 && (bx..bx + bw).contains(&px) && (by..by + bh).contains(&py) {
+            // The look button: the next look, at once (step 151).
+            LOOK_CLICKED.store(true, Ordering::Relaxed);
+            return self.set_look(next_look()).then(full_at);
+        }
         let (lx, ly, lw, lh) = layout_box_at();
         if pressed & 1 != 0 && (lx..lx + lw).contains(&px) && (ly..ly + lh).contains(&py) {
             // The kernel switches it and tells us back (LAYOUT_CHANGED);
@@ -2480,16 +2529,12 @@ fn neo_main() -> i64 {
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(LOOK_ITEM) => {
-                                    // The other look, at once, as Neo+L.
-                                    let other = LOOK.load(Ordering::Relaxed) ^ 1;
-                                    if desk.set_look(other) {
+                                    // The next look, at once, as Neo+L (all three,
+                                    // Roots too).
+                                    if desk.set_look(next_look()) {
                                         add(full_at());
                                     }
-                                    if other == 1 {
-                                        dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL.");
-                                    } else {
-                                        dog.say("Opet Neo Srebro.", "Neo Silver again.");
-                                    }
+                                    say_look(&mut dog);
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(4) => {
@@ -2515,6 +2560,10 @@ fn neo_main() -> i64 {
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if let Some(r) = desk.pointer(p, buttons) {
                         add(r);
+                    }
+                    if LOOK_CLICKED.swap(false, Ordering::Relaxed) {
+                        say_look(&mut dog);
+                        add(union(dog_at(), bubble_at()));
                     }
                     if let Some(k) = help {
                         if let Some(i) = desk.neodos() {
@@ -2555,10 +2604,11 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'l') => {
                     // Neo+L: the next look, at once.
-                    let other = (LOOK.load(Ordering::Relaxed) + 1) % LOOKS;
-                    if desk.set_look(other) {
+                    if desk.set_look(next_look()) {
                         add(full_at());
                     }
+                    say_look(&mut dog);
+                    add(union(dog_at(), bubble_at()));
                 }
                 neo_rt::DESK_KEY => {
                     if let Some(r) = desk.key(m.a0 as u8) {

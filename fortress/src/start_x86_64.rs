@@ -386,6 +386,9 @@ fn self_test() {
     let (mv, report) = crate::memvol::self_test();
     kprintln!("Self-test: RAM: and RAD: in memory {} ({})", if mv { "ok" } else { "FAILED" }, report);
 
+    let (gb, report) = crate::grab::self_test();
+    kprintln!("Self-test: screen grab (QOI) {} ({})", if gb { "ok" } else { "FAILED" }, report);
+
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 
@@ -426,6 +429,7 @@ fn self_test() {
             && tm
             && ly
             && mv
+            && gb
             && ca
             && hd
             && mp

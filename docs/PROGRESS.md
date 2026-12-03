@@ -2534,7 +2534,7 @@ The owner's order; no new features until these are done.
 | Order | What | Steps | State |
 | --- | --- | --- | --- |
 | 1 | ISO "QL look": ICE Look, window resize, BENCH, RAM:/RAD: level 1 | 139, 149 | **done**, ISO `S-149_db2f1e9` |
-| 2 | ISO 146: screen recorder and Guru Meditation | 146 (other threads) | in progress |
+| 2 | ISO 146: screen recorder and Guru Meditation | 146; recorder = roadmap 520-525 (coding step 150), look button step 151 (PR #150), Guru Meditation PR #147 | **done**, ISO `S-151` |
 | 3 | Roots (Rasta) look for the next ISO: palette, turntable skin, Dijana Roots, Neo DOS eggs, Dub waves | 382-386 ([RASTA-THEME.md](RASTA-THEME.md), PR #126) | next |
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | queued |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | queued |
@@ -2561,6 +2561,42 @@ The owner's ask (MID priority): use the advanced FPU and MMU of Zen 2 and Intel 
 - Checked against the owner's screenshots: Zen 2 has no PCID (Zen 3 added it); gather on Zen 2 is slow; the rest is listed on the page.
 - Inspired by: x86-64 levels (GCC, LLVM, glibc, 2020), lscpu (Linux, 2005), CPU-Z (Windows, 2001), SysInfo (Amiga, 1990s).
 
+## Steps 520 to 525: screen recorder and TEMP:
+
+In the coding count these are step 150 (GRAB, RECORD, TEMP:); step 151 is the look button on the Bar (below), so the ISO with both is `S-151`.
+
+The owner asked (29 November 2026, HIGH priority on 2 December) for an easy
+screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
+
+- Step 520: kernel `grab.rs`: a QOI encoder (and decoder for the self-test);
+  `GRAB [DH0]` takes one picture of the whole screen into `TEMP:grab-NNN.qoi`
+  (or `DH0:t/`). System call 47 `grab`, console handle only.
+- Step 521: the recorder, a kernel thread: `RECORD <seconds> [fps] [DH0]`
+  (1-10 a second, up to 600 s, 1 800 pictures), timed by the timer while the
+  desk carries on; `RECORD STOP`, `RECORD` for the status.
+- Step 522: `scripts/rec-to-video.sh` turns a take (a folder, or a Neo disk
+  image read with tar) into an H.264 MP4 with ffmpeg.
+- Steps 523 to 525: `TEMP:` and `T:` are `RAM:t/` on every command line;
+  files older than `TEMPHOURS` (24) hours cleaned at start and before TEMP,
+  GRAB and RECORD; `TEMP`, `TEMP CLEAN` (also `DH0:t/`), no Bin copy.
+- Fix: `println!` with an empty `{}` lost the rest of the line (the kernel
+  refuses an empty print and `write_fmt` stopped there); empty pieces are
+  skipped now.
+- Test: kernel self-test "screen grab (QOI)" (every pixel back, and the real
+  screen); a boot types GRAB, a 2 s RECORD (10 pictures), DIR TEMP:, TEMP,
+  TEMP CLEAN, GRAB DH0 and the picture is read back from the disk.
+- Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
+  desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
+  [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 520-525.
+
+## Step 151: the look from the Bar
+
+The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
+
+- A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
+- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
+- Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
+
 ## Steps 444 to 446: faster boot and the boot screen (3 December 2026)
 
 The owner's go-ahead (MID priority): make the boot faster, and give the boot screen the colours of the active look and one slogan.
@@ -2575,7 +2611,7 @@ The owner's go-ahead (MID priority): make the boot faster, and give the boot scr
 | The other processors start without the 10 ms pause after INIT on Intel family 6+ and AMD family 10h+ (as Linux does); a processor that does not come gets the old, slow way | estimate: 23 processors x 10 ms on the Threadripper | about 0.23 s |
 | A boot clock: the time stamp counter, measured against the PIT with the APIC timer; two `Boot time:` lines in `BOOTLOG` (ms in the kernel, seconds since power-on and how long firmware and GRUB took) | measured: in QEMU the kernel takes 62 ms from its first line to being up and 65 ms to the start of the desk and Neo DOS | makes the real PC's boot measurable |
 
-Kernel time in QEMU stayed about the same (85 ms from the kernel's first line to the prompt, before and after): what was slow is slow only on real hardware. The real numbers come with the next ISO test (REAL-PC-TEST, section 4k). Not changed: USB setup (port resets and the 100 ms hub debounce follow the USB specification; moving them out of the boot path is a later step).
+Kernel time in QEMU stayed about the same (85 ms from the kernel's first line to the prompt, before and after): what was slow is slow only on real hardware. The real numbers come with the next ISO test (REAL-PC-TEST, section 4l). Not changed: USB setup (port resets and the 100 ms hub debounce follow the USB specification; moving them out of the boot path is a later step).
 
 **Step 445, the boot screen in the look's colours.** Above the boot log: *Neo Boing Platinum OS* in letters twice the size, a line under it, and the look's colours: Neo Silver (the desk's teal gradient, a silver rule), ICE Look (black paper, the green strip behind the name, a red rule), Roots (wood to vinyl black, gold name, the three thin red, gold and green stripes, never a flag). The look comes from `ENVARC:` on the disk (`SETENV SAVE look roots`), read by the kernel as soon as the disk is found, or from `neo.look=` on the command line; the head is drawn again then if it changed. The log keeps its place under the head, so a photo of a stopped boot still shows the last lines.
 

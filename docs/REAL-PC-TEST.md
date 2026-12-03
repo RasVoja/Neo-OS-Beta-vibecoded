@@ -207,7 +207,27 @@ The soft reset is now **Shift + Alt + Alt** everywhere; the hard reset stays **l
 
 The same as a list: 1) left Shift + left Alt + right Alt restarts; 2) also with the right Shift, and with Shift pressed last; 3) left Shift + right Shift + Esc is the hard reset; 4) Ctrl+Alt+Del restarts; 5) the Help page names Shift+Alt+Alt; 6) Neo DOS `HELP` and `BOOTLOG restart` name the reset keys; 7) the top-row digits do everything a keypad does; 8) on PS/2, 1 and 3 work too.
 
-## 4k. Faster boot and the boot screen (3 December 2026, steps 444 to 446)
+## 4k. Screen recorder, TEMP: and the look button (3 December 2026)
+
+New in this build: `GRAB`, `RECORD` and a `TEMP:` that cleans itself ([SCREEN-RECORDER.md](SCREEN-RECORDER.md)). On a real PC the pictures stay in memory for now (a USB stick comes in steps 526 and 527), so the test is whether it records and how fast.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GRAB` | `The screen is in TEMP:grab-001.qoi`, at once (under a second) |
+| 2 | `DIR TEMP:` | `t/grab-001.qoi`, about 100 to 300 KB at 1920 x 1080 |
+| 3 | `RECORD 20`, then drag a window, open the Neo menu, type in Neo DOS | everything stays smooth while it records |
+| 4 | `RECORD` while it runs, then again after 20 s | `Recording take 01: N pictures so far`, then `Take 01 has N pictures` (about 100; fewer means the PC is slower than 5 a second at this size, tell us N) |
+| 5 | `RECORD 10 10` | about 100 pictures in 10 s; `RECORD STOP` in the middle stops it |
+| 6 | `TEMP` | the files, the KiB they take and `RAM: has ... MiB free` |
+| 7 | `TEMP CLEAN`, then `TEMP` | `TEMP: is empty now (N files deleted)`, then 0 files |
+| 8 | `SETENV SAVE TEMPHOURS 1`, restart, `TEMP` | `files older than 1 hours`; `TEMP:` is empty after the restart |
+| 9 | `TYPE T:nothing` | `T:` is the same place as `TEMP:` (a plain "no such file") |
+| 10 | Click the small three-colour button left of `US` on the Bar, three times | ICE, then Roots, then Neo Silver again; Dijana names each |
+| 11 | Neo menu › Look (Izgled), three times | the same three looks; the item names the next one |
+
+The same as a list: 1) GRAB answers at once; 2) DIR TEMP: shows the picture; 3) the desk stays smooth during RECORD 20; 4) RECORD tells the count, about 100 for 20 s; 5) RECORD 10 10 gives about 100, RECORD STOP stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8) TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like TEMP:; 10) the look button on the Bar goes ICE, Roots, Silver; 11) Neo menu › Look does the same.
+
+## 4l. Faster boot and the boot screen (3 December 2026, steps 444 to 446)
 
 GRUB waits one second instead of three, and the kernel no longer waits for the serial line, the screen or each processor. The boot screen has the name, one slogan and the colours of the look.
 

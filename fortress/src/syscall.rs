@@ -38,6 +38,7 @@
 //! | 42  | volume_status | directory handle            | free bytes << 1, bit 0: writable |
 //! | 43  | shut_down | key focus handle, 0 off / 1 restart | 0                  |
 //! | 46  | file_time | directory handle, name ptr, length | seconds since 1970 (0: no dates) |
+//! | 47  | grab      | console handle, 0 picture / 1 record / 2 stop / 3 status, plan | see `grab` |
 //!
 //! `shut_down` asks the console's program (Neo DOS) to end, as if ENDCLI
 //! were typed: it puts an end-of-input byte (0x04) in the console input,
@@ -236,6 +237,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         44 => screen_mode(a0, a1),
         45 => Ok(crate::clock::unix_seconds()),
         46 => file_time(a0, a1, a2),
+        47 => grab(a0, a1, a2),
         43 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
             Some(Kind::KeyFocus) => {
                 if a1 == 1 {
@@ -515,6 +517,35 @@ fn stats(buf: u64) -> Result<u64, u64> {
 
 /// What the machine has right now, one device a line: the USB devices
 /// (0) or the PCI functions (1). Copies what fits; returns the full length.
+/// The screen grab and recorder (steps 520 to 522), for the console's
+/// program only. `op` 0 takes one picture into `t/grab-NNN.qoi` (`plan` 1:
+/// on the disk, else `TEMP:`) and returns NNN; 1 starts a take with `plan` =
+/// fps | seconds << 8 | where << 24 and returns its number; 2 stops it and
+/// returns its frames; 3 returns `grab::status()`.
+fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
+    match sched::with_current_process(|p| p.kind(handle)).flatten() {
+        Some(Kind::Console) => {}
+        Some(_) => return Err(ERR_DENIED),
+        None => return Err(ERR_BAD_HANDLE),
+    }
+    let to = |w: u64| if w & 1 == 1 { crate::grab::TO_DISK } else { crate::grab::TO_TEMP };
+    if to(if op == 0 { plan } else { plan >> 24 }) == crate::grab::TO_DISK && !crate::virtio_blk::writable() {
+        return Err(ERR_DENIED);
+    }
+    let err = |e: &str| match e {
+        "no screen" => ERR_NOT_FOUND,
+        "busy" => ERR_DENIED,
+        e => disk_error(e),
+    };
+    match op {
+        0 => crate::grab::grab(to(plan)).map_err(err),
+        1 => crate::grab::start(plan & 0xFF, plan >> 8 & 0xFFFF, to(plan >> 24)).map_err(err),
+        2 => Ok(crate::grab::stop()),
+        3 => Ok(crate::grab::status()),
+        _ => Err(ERR_BAD_POINTER),
+    }
+}
+
 fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     match sched::with_current_process(|p| p.kind(handle)).flatten() {
         Some(Kind::Console) => {}

@@ -39,6 +39,14 @@
 //!   protected from DELETE, RENAME and MOVE; `SETENV SAVE` alone keeps all
 //!   of ENV: (steps 134 to 136; inspired by
 //!   ENV: and ENVARC: in AmigaOS, Amiga, 1990).
+//! - `TEMP:` (also `T:`) is `RAM:t/`, the place for things made for a
+//!   moment; it is gone at every restart, files in it older than
+//!   `TEMPHOURS` (24) hours are cleaned away, `TEMP` tells what is in it
+//!   and `TEMP CLEAN` empties it now (steps 523 to 525; inspired by `T:`
+//!   in AmigaOS, Amiga, 1985, and systemd-tmpfiles, Linux, 2010).
+//! - `GRAB [DH0]` one picture of the screen into `TEMP:` (or `DH0:t/`);
+//!   `RECORD <seconds> [fps] [DH0]` records the screen while you work,
+//!   `RECORD STOP`, `RECORD` alone tells how far it is (steps 520 to 522).
 //! - `ALIAS <name> <text>` a short name for a command (8 at most).
 //! - `TAC <file>` the lines of a file, last first.
 //! - `NUMBER <file>` the lines of a file with their numbers.
@@ -423,7 +431,9 @@ impl Shell {
         while let Ok(n) = neo_rt::list(dir, index, &mut name) {
             index += 1;
             let shown = core::str::from_utf8(&name[..n.min(name.len())]).unwrap_or("?");
-            if !pattern.is_empty() && !wild_match(pattern.as_bytes(), shown.as_bytes()) {
+            // `DIR TEMP:` is `DIR RAM:t/`: a pattern that ends with `/` is a folder.
+            let in_folder = pattern.ends_with('/') && shown.starts_with(pattern);
+            if !pattern.is_empty() && !in_folder && !wild_match(pattern.as_bytes(), shown.as_bytes()) {
                 continue;
             }
             shown_count += 1;
@@ -1623,7 +1633,10 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 91] = [
+const COMMANDS: [&str; 94] = [
+    "grab",
+    "record",
+    "temp",
     "alias",
     "avail",
     "bench",
@@ -2127,12 +2140,14 @@ fn guru(shell: &mut Shell, arg: &str) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 15] = [
+    const PARTS: [&str; 17] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
+        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/).",
+        "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
         "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), MEM the memory, BENCH memory speed (AVAIL [RAM:|RAD:|BOOT:|DH0:] just what is free), PROCS (or TASKS, STATUS) the processes, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
@@ -2653,6 +2668,11 @@ fn set_var(arg: &str) {
 /// Replaces each `$name` in `text` by its variable (nothing if unset) and
 /// runs the line; a line that would grow past 250 letters is refused.
 fn expand_and_run(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i64> {
+    let mut assigned = [0u8; 256];
+    let text = match temp_assign(text, &mut assigned) {
+        Some(n) => core::str::from_utf8(&assigned[..n]).unwrap_or(text),
+        None => text,
+    };
     // FOR fills in its own $name for each word, so its line is left as typed.
     let is_for = text.trim_start().get(..4).is_some_and(|w| w.eq_ignore_ascii_case("for "));
     if !text.contains('$') || is_for {
@@ -3286,6 +3306,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         avail(arg);
     } else if is("bench") {
         bench();
+    } else if is("temp") {
+        temp(arg);
+    } else if is("grab") {
+        grab(arg);
+    } else if is("record") {
+        record(arg);
     } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
@@ -3317,6 +3343,10 @@ fn neo_main() -> i64 {
     let mut keys = Keyboard { buf: [0; 16], at: 0, end: 0 };
     // Like AmigaOS: ENV: starts as a copy of ENVARC:, then the disk may
     // hold a startup sequence.
+    let cleaned = sweep_temp(false);
+    if cleaned > 0 {
+        println!("TEMP: {} old {} cleaned away", cleaned, plural(cleaned, "file", "files"));
+    }
     if present(VOLUMES[1].1) {
         let n = load_envarc(true);
         if n > 0 {
@@ -3740,5 +3770,209 @@ fn ver(arg: &str) {
         Some(k) => println!("{}", core::str::from_utf8(&v[..k]).unwrap_or("?")),
         None if neo_rt::open(vol, path).map(|f| neo_rt::close(f)).is_ok() => println!("{}: no version string", arg),
         None => println!("{}: no such program or file", arg),
+    }
+}
+
+/// What `TEMP:` and `T:` stand for (steps 523 to 525).
+const TEMP_PLACE: &[u8] = b"RAM:t/";
+/// Where the volume `RAM:` is in VOLUMES.
+const RAM: usize = 2;
+
+/// Writes `text` with every `TEMP:` and `T:` at the start of a word turned
+/// into `RAM:t/`; returns the new length, or None when there was none (or
+/// the line would be too long).
+fn temp_assign(text: &str, out: &mut [u8; 256]) -> Option<usize> {
+    let b = text.as_bytes();
+    let (mut i, mut n, mut found) = (0, 0, false);
+    while i < b.len() {
+        let word_start = i == 0 || matches!(b[i - 1], b' ' | b'>' | b'=');
+        let skip = if !word_start {
+            0
+        } else if b.len() >= i + 5 && b[i..i + 5].eq_ignore_ascii_case(b"temp:") {
+            5
+        } else if b.len() >= i + 2 && b[i..i + 2].eq_ignore_ascii_case(b"t:") {
+            2
+        } else {
+            0
+        };
+        if skip > 0 {
+            if n + TEMP_PLACE.len() > out.len() {
+                return None;
+            }
+            out[n..n + TEMP_PLACE.len()].copy_from_slice(TEMP_PLACE);
+            n += TEMP_PLACE.len();
+            i += skip;
+            found = true;
+        } else {
+            if n == out.len() {
+                return None;
+            }
+            out[n] = b[i];
+            n += 1;
+            i += 1;
+        }
+    }
+    found.then_some(n)
+}
+
+/// How old (hours) a file in `TEMP:` may get: `TEMPHOURS` in ENV:, else 24.
+fn temp_hours() -> u64 {
+    var_value(b"TEMPHOURS").and_then(|v| core::str::from_utf8(v).ok()?.trim().parse().ok()).unwrap_or(24)
+}
+
+/// Deletes the files in `RAM:t/` and `DH0:t/`: all of them, or only those
+/// older than `temp_hours()`. No copy goes to the Bin. Returns how many.
+fn sweep_temp(all: bool) -> usize {
+    let now = neo_rt::clock();
+    let max_age = temp_hours() * 3600;
+    let mut gone = 0;
+    for v in [RAM, DH0] {
+        let dir = VOLUMES[v].1;
+        if !writable(dir) {
+            continue;
+        }
+        // Each delete changes the list, so look again from the start.
+        'again: for _ in 0..2000 {
+            let mut buf = [0u8; 100];
+            let mut index = 0;
+            while let Ok(n) = neo_rt::list(dir, index, &mut buf) {
+                index += 1;
+                let Ok(name) = core::str::from_utf8(&buf[..n.min(buf.len())]) else { continue };
+                if !name.starts_with("t/") {
+                    continue;
+                }
+                let old = match neo_rt::file_time(dir, name) {
+                    Ok(t) if t > 0 && now > t => now - t > max_age,
+                    _ => false,
+                };
+                if (all || old) && neo_rt::remove(dir, name).is_ok() {
+                    gone += 1;
+                    continue 'again;
+                }
+            }
+            break;
+        }
+    }
+    gone
+}
+
+/// TEMP: what is in TEMP: (and DH0:t/); TEMP CLEAN empties both now.
+fn temp(arg: &str) {
+    if arg.eq_ignore_ascii_case("clean") {
+        let n = sweep_temp(true);
+        println!("TEMP: is empty now ({} {} deleted).", n, plural(n, "file", "files"));
+        return;
+    }
+    if !arg.is_empty() {
+        println!("TEMP tells what is in TEMP:, TEMP CLEAN empties it now.");
+        return;
+    }
+    let old = sweep_temp(false);
+    for v in [RAM, DH0] {
+        let dir = VOLUMES[v].1;
+        if !present(dir) {
+            continue;
+        }
+        let (mut files, mut bytes, mut index) = (0usize, 0u64, 0);
+        let mut buf = [0u8; 100];
+        while let Ok(n) = neo_rt::list(dir, index, &mut buf) {
+            index += 1;
+            let Ok(name) = core::str::from_utf8(&buf[..n.min(buf.len())]) else { continue };
+            if name.starts_with("t/") {
+                files += 1;
+                bytes += neo_rt::open(dir, name).and_then(|f| close_after(f, neo_rt::file_size(f))).unwrap_or(0);
+            }
+        }
+        if v == RAM || files > 0 {
+            let place = if v == RAM { "TEMP: (RAM:t/)" } else { "DH0:t/" };
+            println!("{}: {} {}, {} KiB", place, files, plural(files, "file", "files"), bytes.div_ceil(1024));
+        }
+    }
+    if let Ok((true, free)) = neo_rt::volume_status(VOLUMES[RAM].1) {
+        println!("RAM: has {} MiB free.", free >> 20);
+    }
+    println!(
+        "Cleaned: at every restart, and files older than {} hours ({} just now). SETENV SAVE TEMPHOURS <n> changes it.",
+        temp_hours(),
+        old
+    );
+}
+
+/// The words of GRAB and RECORD: numbers in order, and DH0 for the disk.
+fn grab_words(arg: &str) -> ([u64; 2], usize, bool) {
+    let (mut nums, mut count, mut disk) = ([0u64; 2], 0, false);
+    for w in arg.split(' ').filter(|w| !w.is_empty()) {
+        if w.trim_end_matches(':').eq_ignore_ascii_case("dh0") {
+            disk = true;
+        } else if let (Ok(n), true) = (w.parse::<u64>(), count < 2) {
+            nums[count] = n;
+            count += 1;
+        }
+    }
+    (nums, count, disk)
+}
+
+fn grab_error(e: Error, disk: bool) {
+    match e {
+        Error::NotFound => println!("There is no screen to take a picture of."),
+        Error::Denied if disk => println!("DH0: cannot be written; leave out DH0 to use TEMP:."),
+        Error::Denied => println!("A recording is running already: RECORD STOP ends it."),
+        Error::BadHandle => println!("Only Neo DOS on the console may take pictures of the screen."),
+        _ => println!("No room for the picture: TEMP CLEAN, or a shorter RECORD."),
+    }
+}
+
+/// GRAB [DH0]: one picture of the screen (step 520).
+fn grab(arg: &str) {
+    sweep_temp(false);
+    let (_, _, disk) = grab_words(arg);
+    match neo_rt::grab(KEYBOARD, neo_rt::GRAB_PICTURE, disk as u64) {
+        Ok(n) => {
+            let place = if disk { "DH0:t/" } else { "TEMP:" };
+            println!("The screen is in {}grab-{:03}.qoi", place, n);
+        }
+        Err(e) => grab_error(e, disk),
+    }
+}
+
+/// RECORD <seconds> [fps] [DH0], RECORD STOP, RECORD (steps 521 and 522).
+fn record(arg: &str) {
+    let status = || neo_rt::grab(KEYBOARD, neo_rt::GRAB_STATUS, 0).unwrap_or(0);
+    if arg.eq_ignore_ascii_case("stop") {
+        let frames = neo_rt::grab(KEYBOARD, neo_rt::GRAB_STOP, 0).unwrap_or(0);
+        let take = status() >> 32 & 0xFF;
+        println!("Stopped after {} {} (take {:02}).", frames, plural(frames as usize, "picture", "pictures"), take);
+        return;
+    }
+    let (nums, count, disk) = grab_words(arg);
+    if count == 0 {
+        let s = status();
+        let (frames, take, fps, why) = (s & 0xFFFF_FFFF, s >> 32 & 0xFF, s >> 40 & 0xFF, s >> 48 & 0xFF);
+        if s >> 63 == 1 {
+            println!("Recording take {:02}: {} pictures so far, {} a second.", take, frames, fps);
+        } else if frames > 0 {
+            let why = match why {
+                1 => " (the volume was full)",
+                2 => " (the screen went away)",
+                _ => "",
+            };
+            println!("Take {:02} has {} pictures, t/rec-{:02}-*.qoi{}.", take, frames, take, why);
+        }
+        println!("RECORD <seconds> [pictures a second, 1-10, 5] [DH0] records the screen; RECORD STOP.");
+        return;
+    }
+    sweep_temp(false);
+    let seconds = nums[0].clamp(1, 600);
+    let fps = if count > 1 { nums[1].clamp(1, 10) } else { 5 };
+    let plan = fps | seconds << 8 | (disk as u64) << 24;
+    match neo_rt::grab(KEYBOARD, neo_rt::GRAB_RECORD, plan) {
+        Ok(take) => {
+            let place = if disk { "DH0:t/" } else { "TEMP:" };
+            println!(
+                "Recording {} s, {} pictures a second, into {}rec-{:02}-NNNN.qoi. RECORD STOP ends it sooner.",
+                seconds, fps, place, take
+            );
+        }
+        Err(e) => grab_error(e, disk),
     }
 }
