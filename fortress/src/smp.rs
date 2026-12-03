@@ -247,7 +247,10 @@ pub fn listing() -> alloc::string::String {
 /// processor more than one must have done some of them.
 pub fn self_test() -> (bool, alloc::string::String) {
     const N: usize = 256;
-    const EACH: u64 = 20_000;
+    // Enough work that a processor slow to wake (UEFI with GOP only, CI on
+    // 3 December 2026: 256 jobs on 3 of 4) still finds jobs of its own
+    // before the others have taken them all.
+    const EACH: u64 = 200_000;
     let total = AtomicU64::new(0);
     let done = AtomicU64::new(0);
     let by = [const { AtomicU64::new(0) }; MAX_CPUS];
