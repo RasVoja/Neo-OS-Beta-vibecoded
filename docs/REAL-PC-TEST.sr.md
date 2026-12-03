@@ -244,6 +244,22 @@ GRUB čeka jednu sekundu umesto tri, a kernel više ne čeka serijsku liniju, ek
 
 Isto kao lista: 1) GRUB posle 1 sekunde pokrene prvu stavku; 2) ↓ zaustavlja odbrojavanje; 3) *text only* pokazuje ime, red i dnevnik na Neo Silver prelivu; 4) `BOOTLOG time` pokazuje dva reda *Boot time*, pošalji brojeve; 5) sa Neo diskom, `SETENV SAVE look roots` i restart daju ekran Korenja; 6) `SETENV SAVE lang sr` daje red na srpskom; 7) `BOOTLOG SMP` i dalje pokazuje 24 procesora; 8) izmeri štopericom od GRUB-a do radne površine, cilj ispod 5 s.
 
+## 4m. Korenje: pozadine, Gramofon, Dijana Korenje (3. decembar 2026, koraci 382 do 384)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SETENV look roots` (ili Win+L do Roots) | pozadina *Korenje*: palma ispred sunca na zalasku, koren ide nadole kao talasi; pločica Gramofon gore levo |
+| 2 | Neo meni › *Pozadina · Backdrop*, tri puta | *Vinil*, *Sound system*, pa opet *Korenje*; Dijana kaže ime svake; stavka imenuje sledeću |
+| 3 | Klik na ploču na Gramofonu | ručica prelazi na ploču, etiketa se vrti; *Svira · Plays*; Dijana klima u ritmu |
+| 4 | Klik na 45, pa na 33 | etiketa se vrti brže, pa sporije |
+| 5 | Ponovo klik na ploču | ručica se diže nazad; *Stoji · Stopped* |
+| 6 | Pogledaj Dijanu i njenu glavu na Traci | crvena, zlatna i zelena kapa, okrugle naočare, slušalice |
+| 7 | Win+L do Neo Srebro | Gramofon odlazi sa izgledom |
+| 8 | Neo meni › *Gramofon · Gramophone* u Neo Srebru | Gramofon dolazi u bojama Neo Srebra i ostaje kad se izgled menja; ista stavka ga opet sklanja |
+| 9 | Prevuci prozor preko pozadine na 1920 x 1080 | glatko kao preko prelaza boja (pozadina se crta jednom, pa samo kopira) |
+
+Isto kao lista: 1) `SETENV look roots` pokazuje pozadinu Korenje i Gramofon; 2) Neo meni › Pozadina ide Vinil, Sound system, Korenje; 3) klik na ploču je pušta, Dijana klima; 4) 45 i 33 menjaju brzinu; 5) drugi klik diže ručicu; 6) Dijana nosi kapu, naočare i slušalice; 7) Neo Srebro sklanja Gramofon; 8) Neo meni › Gramofon ga pokazuje u svakom izgledu; 9) prozori se glatko vuku preko pozadine. Zvuka još nema.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

@@ -1,6 +1,6 @@
 # Rasta / Reggae izgled i paket Root Sounds
 
-*Dodato 30. novembra 2026. Samo plan, još nije kodirano. Koraci kodiranja 382 do 388. [lite]: ne treba Neo hardver.*
+*Dodato 30. novembra 2026. Koraci 382 do 384 i deo 385 kodirani (2. i 3. decembar 2026, vidi *Šta je kodirano*); 386 do 388 još plan. Koraci kodiranja 382 do 388. [lite]: ne treba Neo hardver.*
 
 **Prioritet (vlasnik, 3. decembar 2026): rezervisani koraci na kraju plana distroa.** Sve odluke sa ove strane i predlog za sopstvenu muziku su prihvaćeni; koraci se kodiraju poslednji, a vlasnik se tada podseća. Delovi osnovnog sistema koji tada ulaze u ISO: izgled Korenje kao opciona tema (382), izgled gramofona (383), Dijana Korenje (384), egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (385) i čuvar ekrana *Dub talasi* sa zvukom starta (386). Paket Root Sounds (387) ostaje van ISO-a dok ne stigne pismena dozvola izdavača.
 
@@ -13,6 +13,23 @@ Vlasnik, koji i sam snima rege kao **Ras Voja**, tražio je rastafarijansku temu
 ![Pregled izgleda Korenje: paleta, vinil i pozadina korenja](img/rasta-preview.png)
 
 *Pregled nacrtan za Neo (naši oblici, bez crteža sa omota albuma).*
+
+## Šta je kodirano (2. i 3. decembar 2026)
+
+| Korak | Kodirano | Gde se vidi |
+| --- | --- | --- |
+| 382 | Paleta i pruge (2. dec.); tri pozadine *Korenje*, *Vinil* i *Sound system*; Roots ikone u Neo meniju (sanduk ploča, dugme miksete, palma, singlica od 7 inča; pletena korpa čeka Kantu) | `SETENV look roots` ili Win+L; Neo meni › **Pozadina · Backdrop** prelazi na sledeću pozadinu |
+| 383 | Pločica **Gramofon** sa gramofonom: ploča se vrti na 33 ili 45 (crveni, zlatni i zeleni krug i odštampane linije na etiketi to pokazuju), ručica prelazi preko ploče i diže se na pauzi | uključen sam uz Roots; u svakom izgledu Neo meni › **Gramofon · Gramophone**; klik na ploču, klik na 33 ili 45 |
+| 384 | **Dijana Korenje** (piksel sloj na svih 12 sličica i `assets/dijana/svg/dijana-roots.svg`): pletena kapa, okrugle naočare, slušalice; klima glavom u ritmu dok ploča svira; prazno mesto za gosta `running-snake-djnick` pored gramofona | glava na Traci i Dijana na Traci u Roots izgledu |
+| 385 (deo) | `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (2. dec.) | Neo DOS |
+
+Isto kao lista: korak 382 sada ima tri pozadine i Roots ikone u Neo meniju (Pozadina · Backdrop menja pozadinu); korak 383 je pločica Gramofon, čija se ploča vrti na 33 ili 45, sa ručicom koja prelazi i diže se (uključen uz Roots, ili iz Neo meni › Gramofon u svakom izgledu); korak 384 je Dijana Korenje sa kapom, naočarima i slušalicama, koja klima u ritmu, i još prazno mesto za Zmiju u trku DJ Nicka; egg-ovi koraka 385 stigli su 2. decembra.
+
+**Još nije:** zvuk. Lite još nema audio drajver, pa se ploča vrti bez muzike, a skank, dub eho i zvuk starta se ne puštaju; dolaze sa HD audio drajverom i sa vlasnikovim instrumentalima (vidi *Sopstvena muzika Ras Voje*). Takođe još nije: *Manje pokreta* (dolazi sa Podešavanjima), pozadine kao fajlovi u 4K i 1366 x 768 (sada se crtaju za svaku veličinu desktopa), *Dub talasi* (386), paket Root Sounds (387), demo i video (388). Mesto za Zmiju u trku ostaje prazno dok ne stignu originalni fajl i pismeni OK DJ Nicka; i tada Zmija dolazi kao poseban paket sa svojom licencom, nikad u javnom GPL repou ([RESIDENTS.sr.md](RESIDENTS.sr.md)).
+
+![Roots desktop: pozadine Korenje, Vinil i Sound system sa Gramofonom (QEMU, 800 x 600)](img/roots-desk.png)
+
+![Dijana Korenje, piksel sličice](../assets/dijana/pixel/dijana-roots-sheet-x4.png)
 
 ## Prvo pravila
 

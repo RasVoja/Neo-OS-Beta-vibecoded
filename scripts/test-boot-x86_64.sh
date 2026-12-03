@@ -833,7 +833,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -146}$click{mouse_move -60 146}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -198}$click{mouse_move -60 198}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -886,6 +886,45 @@ while len(px) < w * 20:
 r, g, b = px[10 * w + 10]
 assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
 ' || fail "a click on the look button did not switch to the ICE Look"
+rm -f "$lookdisk"
+# Steps 382 to 384: in the Roots look the Gramophone tile is on the desk
+# (palm-wood plinth at the top left) over the Roots backdrop (no Neo
+# Silver blue-grey at the top of the desk).
+lookdisk=$(mktemp)
+cp "$disk" "$lookdisk"
+diskfile="$lookdisk"
+diskopt="cache=writethrough"
+input='setenv look roots\rwait 2\rgrab dh0\rendcli\r'
+boot "neo.shell"
+input=""
+diskfile="$saved_disk"
+diskopt="$saved_opt"
+[ "$status" -eq 33 ] || fail "Roots Gramophone: exit status $status, expected 33"
+expect "^The screen is in DH0:t/grab-001.qoi"
+tar -xOf "$lookdisk" t/grab-001.qoi | python3 -c '
+import sys
+d = sys.stdin.buffer.read()
+w = int.from_bytes(d[4:8], "big")
+px, idx, (r, g, b), at = [], [0] * 64, (0, 0, 0), 14
+while len(px) < w * 60:
+    op = d[at]; at += 1; run = 1
+    if op == 0xFE:
+        r, g, b = d[at:at + 3]; at += 3
+    elif op >> 6 == 0:
+        r, g, b = idx[op]
+    elif op >> 6 == 1:
+        r, g, b = (r + (op >> 4 & 3) - 2) & 255, (g + (op >> 2 & 3) - 2) & 255, (b + (op & 3) - 2) & 255
+    elif op >> 6 == 2:
+        dg = (op & 63) - 32; n = d[at]; at += 1
+        r, g, b = (r + dg + (n >> 4) - 8) & 255, (g + dg) & 255, (b + dg + (n & 15) - 8) & 255
+    else:
+        run = (op & 63) + 1
+    idx[(r * 3 + g * 5 + b * 7 + 255 * 11) % 64] = (r, g, b)
+    px += [(r, g, b)] * run
+assert px[40 * w + 18] == (0x7A, 0x4E, 0x2D), ("no Gramophone plinth", px[40 * w + 18])
+r, g, b = px[2 * w + w // 2]
+assert not (b > r and b > 0x40), ("the desk is not the Roots backdrop", r, g, b)
+' || fail "the Roots look has no Gramophone or no Roots backdrop"
 rm -f "$lookdisk"
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).

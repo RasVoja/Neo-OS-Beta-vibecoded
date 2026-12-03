@@ -373,6 +373,8 @@ Inspired by: the Amiga pointer editor in Preferences (Workbench 1.0, Commodore, 
 
 An optional look in red, gold and green stripes on vinyl black, sand and palm wood, with record-crate icons, three backdrops *Roots and vinyl*, a turntable skin for Gramophone and Dijana in sunglasses and a knitted cap. Never the default. Music from the owner's label LTDFM Music Global comes only as a separate, non-GPL **Root Sounds** pack with written permission. Full plan, easter eggs and risks: [RASTA-THEME.md](RASTA-THEME.md). Inspired by: Rastafarian red, gold and green (Jamaica, from the 1930s), Jamaican sound system culture (1950s on). Coding steps 382 to 388, about 7 person-months.
 
+Coded 3 December 2026 (steps 382 to 384): the three backdrops, Roots icons in the Neo menu, the Gramophone tile with its turntable and Dijana Roots; see *What is coded* in [RASTA-THEME.md](RASTA-THEME.md).
+
 ## Demo and video
 
 **Demo now:** [neo-themes.html](html/en/demo/neo-themes.html) shows both looks side by side: the ICE desk with a Neo BASIC window (switch ICE 4, ICE 8 and ICE High Colour; Sleep and Esc work) and the SymbOS desk with Start menu, taskbar and a tile that talks to the desk by messages. It is drawn in the browser as Neo's own artwork, not QL or SymbOS artwork. The video is made when step 267 is coded.
