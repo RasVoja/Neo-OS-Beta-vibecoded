@@ -575,6 +575,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         4 => crate::version_text(),
         5 => crate::process::last_stop_text(),
         6 => crate::cpufeat::listing(&crate::cpufeat::Features::read()),
+        7 => crate::pci::video_text(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
@@ -585,6 +586,10 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         4 => crate::version_text(),
         5 => crate::process::last_stop_text(),
         6 => alloc::string::String::from("CPU profiles are for x86_64 PCs so far (docs/CPU-PROFILES.md).\n"),
+        7 => {
+            let (w, h, pitch) = crate::display::mode();
+            alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
+        }
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);

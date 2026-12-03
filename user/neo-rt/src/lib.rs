@@ -356,6 +356,10 @@ pub const HW_VERSION: u64 = 4;
 pub const HW_LAST_STOP: u64 = 5;
 /// The CPU profile: FPU/vector and MMU features and fallbacks (step 495).
 pub const HW_PROFILE: u64 = 6;
+/// The graphics card's memory as the PCI bus shows it, and the screen's
+/// share of it (step 442): `id=vvvv:dddd aperture=<bytes> screen=<bytes>
+/// mode=<w>x<h>`.
+pub const HW_VIDEO: u64 = 7;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

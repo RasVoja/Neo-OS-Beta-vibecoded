@@ -143,18 +143,42 @@ const ROOTS: Palette = Palette {
     bar: 0xF2B705,
     border: 2,
 };
+/// ICE 8 (step 149, Q2): the Sinclair QL's MODE 8 colours, black, blue,
+/// red, magenta, green, cyan, yellow and white: a blue desk, cyan strips,
+/// magenta borders, a yellow Bar, ink still black on white paper.
+/// Inspired by: Sinclair QL MODE 8 (256 x 256, eight colours, 1984).
+const ICE8: Palette = Palette {
+    wall_top: 0x0000B0,
+    wall_bottom: 0x000040,
+    window: 0x00C8C8,
+    page: 0xFFFFFF,
+    ink: 0x000000,
+    muted: 0x303030,
+    line: 0xC800C8,
+    accent: 0xD00000,
+    amber: 0xD00000,
+    tile: 0xFFFFFF,
+    bar: 0xE0E000,
+    border: 2,
+};
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
-/// 0 Neo Silver, 1 ICE Look, 2 Roots.
+/// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8.
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 3;
+const LOOKS: u64 = 4;
 fn pal() -> &'static Palette {
     match LOOK.load(Ordering::Relaxed) {
         1 => &ICE,
         2 => &ROOTS,
+        3 => &ICE8,
         _ => &SILVER,
     }
+}
+/// One of the two ICE looks (ICE 4 or ICE 8): QL gadgets and the RESET
+/// square on the Bar (step 149, Q5 and Q12).
+fn ice() -> bool {
+    matches!(LOOK.load(Ordering::Relaxed), 1 | 3)
 }
 
 /// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
@@ -631,6 +655,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     bar(s, now, windows);
     dog.draw(s);
     menu(s);
+    reset_ask(s);
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
             let (x0, y0, x1, y1) = s.clip();
@@ -1122,18 +1147,25 @@ fn meter(s: &Screen) {
 /// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
 /// and the look button on the Bar go through them.
 const LOOK_NAMES: [(&str, &str); LOOKS as usize] =
-    [("Neo Srebro", "Neo Silver"), ("ICE", "ICE Look"), ("Roots", "Roots")];
+    [("Neo Srebro", "Neo Silver"), ("ICE", "ICE Look"), ("Roots", "Roots"), ("ICE 8", "ICE 8")];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
     match look {
         1 => [0x000000, 0xD00000, 0x00A000],
         2 => ROOTS_STRIPES,
+        3 => [0x0000B0, 0xC800C8, 0x00C8C8],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
-/// The look after the one shown now.
+/// The look after the one shown now: Neo Silver, ICE Look, ICE 8, Roots,
+/// and round again (the two ICE looks side by side).
 fn next_look() -> u64 {
-    (LOOK.load(Ordering::Relaxed) + 1) % LOOKS
+    match LOOK.load(Ordering::Relaxed) {
+        0 => 1,
+        1 => 3,
+        3 => 2,
+        _ => 0,
+    }
 }
 /// Set when the look button on the Bar was clicked, so Dijana names the
 /// new look (the desk itself does not hold her).
@@ -1147,11 +1179,61 @@ fn look_box_at() -> Rect {
     (desk_w() - 136, desk_h() - 32, 28, 24)
 }
 
+/// The RESET square on the Bar in the ICE looks (step 149, Q12), left of
+/// the look button: a click asks Restart, Shut down or Cancel in a QL
+/// information window. The keys stay as in every look: Ctrl+Neo+Neo.
+/// Inspired by: the reset button on the side of the Sinclair QL (1984).
+fn reset_box_at() -> Rect {
+    (desk_w() - 168, desk_h() - 32, 28, 24)
+}
+/// The RESET question is open.
+static RESET_ASK: AtomicBool = AtomicBool::new(false);
+/// The QL information window with the RESET question.
+fn reset_ask_at() -> Rect {
+    ((desk_w() - 320) / 2, (desk_h() - 130) / 2, 320, 130)
+}
+/// The question's three buttons: Restart, Shut down, Cancel.
+const RESET_BUTTONS: [(&str, &str); 3] = [("Ponovo", "Restart"), ("Laku noć", "Shut down"), ("Odustani", "Cancel")];
+fn reset_button_at(k: usize) -> Rect {
+    let (x, y, _, h) = reset_ask_at();
+    (x + 12 + 102 * k as i32, y + h - 40, 92, 28)
+}
+/// The button of the RESET question at a point, if any.
+fn reset_button(p: (i32, i32)) -> Option<usize> {
+    (0..3).find(|&k| {
+        let (x, y, w, h) = reset_button_at(k);
+        (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1)
+    })
+}
+fn reset_ask(s: &Screen) {
+    if !RESET_ASK.load(Ordering::Relaxed) {
+        return;
+    }
+    let (x, y, w, h) = reset_ask_at();
+    // A QL window: paper, a two-pixel border, the strip with the title.
+    s.rect(x, y, w, h, pal().page);
+    for k in 0..2 {
+        s.frame(x + k, y + k, w - 2 * k, h - 2 * k, pal().line);
+    }
+    s.rect(x + 2, y + 2, w - 4, 22, pal().window);
+    s.text(x + 10, y + 5, "RESET", 1, pal().ink);
+    s.text(x + 14, y + 34, "Ponovo pokrenuti ili ugasiti?", 1, pal().ink);
+    s.text(x + 14, y + 54, "Restart or shut down the PC?", 1, pal().muted);
+    for (k, (sr, en)) in RESET_BUTTONS.iter().enumerate() {
+        let (bx, by, bw, bh) = reset_button_at(k);
+        s.rect(bx, by, bw, bh, if k == 2 { pal().page } else { pal().window });
+        s.frame(bx, by, bw, bh, pal().ink);
+        let _ = sr;
+        s.text(bx + 8, by + 6, en, 1, pal().ink);
+    }
+}
+
 /// Dijana names the look now on the desk.
 fn say_look(dog: &mut Dijana) {
     match LOOK.load(Ordering::Relaxed) {
         1 => dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL."),
         2 => dog.say("Roots: crvena, zlatna, zelena.", "Roots: red, gold and green."),
+        3 => dog.say("ICE 8: osam boja QL-a.", "ICE 8: the QL's eight colours."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -1178,11 +1260,12 @@ fn neo_box_at() -> Rect {
 /// The Roots backdrop and the Gramophone have items of their own (steps
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
-const MENU_ITEMS: [(&str, &str); 8] = [
+const MENU_ITEMS: [(&str, &str); 9] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
     ("Izgled", "Look"),
+    ("Izgled pri startu", "Look at start"),
     ("Pozadina", "Backdrop"),
     ("Gramofon", "Gramophone"),
     ("Ponovo pokreni", "Restart"),
@@ -1190,9 +1273,11 @@ const MENU_ITEMS: [(&str, &str); 8] = [
 ];
 const ITEM_H: i32 = 26;
 const LOOK_ITEM: usize = 3;
-const BACKDROP_ITEM: usize = 4;
-const GRAMOPHONE_ITEM: usize = 5;
-const RESTART_ITEM: usize = 6;
+/// The look chooser of step 148: LOOKMENU typed into Neo DOS, in front.
+const LOOK_START_ITEM: usize = 4;
+const BACKDROP_ITEM: usize = 5;
+const GRAMOPHONE_ITEM: usize = 6;
+const RESTART_ITEM: usize = 7;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -1338,6 +1423,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     for (k, c) in look_swatch(next_look()).iter().enumerate() {
         s.rect(x + 4 + 7 * k as i32, y + 5, 6, bh - 10, *c);
     }
+    if ice() {
+        // RESET (step 149, Q12): a small square in the strip colour.
+        let (x, y, w, bh) = reset_box_at();
+        s.rect(x, y, w, bh, pal().window);
+        s.frame(x, y, w, bh, pal().ink);
+        s.rect(x + 9, y + 7, 10, 10, pal().line);
+    }
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -1376,6 +1468,11 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     }
     s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
     stripes(s, x + 2, y + TITLE_H - 3, w - 4);
+    if ice() {
+        ql_gadgets(s, (x, y), (w, wh));
+        s.text(x + 30, y + 6, title, 1, pal().ink);
+        return;
+    }
     let (cx, cy) = close_dot(w);
     s.rect(x + cx - 6, y + cy - 6, 13, 13, pal().page);
     s.frame(x + cx - 6, y + cy - 6, 13, 13, pal().line);
@@ -1387,6 +1484,55 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
     screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     s.text(x + 10, y + 6, title, 1, pal().ink);
+}
+
+/// The window gadgets drawn QL-style in the ICE looks (step 149, Q5):
+/// square, flat, in the paper and border colours. **Move** (four arrows)
+/// at the left of the strip, where dragging the title moves the window;
+/// at the right **Esc** (a cross on a solid square: close), **Sleep** (zZ:
+/// to the Bar, Neo's iconify) and the screen box; **Resize** is the corner
+/// mark at the bottom right, where the corner is dragged. The same places
+/// and clicks as in every look, only drawn the QL way.
+/// Inspired by: the Move, Resize, Sleep and Esc items of the QJump Pointer
+/// Environment (Sinclair QL, 1986).
+fn ql_gadgets(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    let (ink, paper, border) = (pal().ink, pal().page, pal().line);
+    // Move: a cross of four arrows.
+    let (gx, gy) = (x + 14, y + 14);
+    s.rect(gx - 6, gy - 6, 13, 13, paper);
+    s.frame(gx - 6, gy - 6, 13, 13, ink);
+    s.rect(gx - 4, gy, 9, 1, ink);
+    s.rect(gx, gy - 4, 1, 9, ink);
+    for (dx, dy) in [(-3, 0), (3, 0), (0, -3), (0, 3)] {
+        // A small head at each end, across the arrow.
+        if dx != 0 {
+            s.rect(gx + dx, gy - 1, 1, 3, ink);
+        } else {
+            s.rect(gx - 1, gy + dy, 3, 1, ink);
+        }
+    }
+    // Esc: a paper cross on a solid border-coloured square.
+    let (cx, cy) = close_dot(w);
+    s.rect(x + cx - 6, y + cy - 6, 13, 13, border);
+    s.frame(x + cx - 6, y + cy - 6, 13, 13, ink);
+    s.line(x + cx - 3, y + cy - 3, x + cx + 3, y + cy + 3, 2, paper);
+    s.line(x + cx - 3, y + cy + 3, x + cx + 3, y + cy - 3, 2, paper);
+    // Sleep: a small z and a bigger Z.
+    let (mx, my) = (x + min_dot(w).0, y + min_dot(w).1);
+    s.rect(mx - 6, my - 6, 13, 13, paper);
+    s.frame(mx - 6, my - 6, 13, 13, ink);
+    s.rect(mx - 4, my - 1, 4, 1, ink);
+    s.line(mx - 1, my - 1, mx - 4, my + 2, 1, ink);
+    s.rect(mx - 4, my + 2, 4, 1, ink);
+    s.rect(mx, my - 4, 5, 1, ink);
+    s.line(mx + 4, my - 4, mx, my + 4, 1, ink);
+    s.rect(mx, my + 4, 5, 1, ink);
+    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
+    // Resize: the corner mark, three steps.
+    let (rx, ry) = (x + w - 4 - pal().border, y + wh - 4 - pal().border);
+    for k in 0..3 {
+        s.line(rx - 4 - 3 * k, ry, rx, ry - 4 - 3 * k, 1, border);
+    }
 }
 
 /// The screen box (step 128), left of the minimize box: a square with a
@@ -2604,6 +2750,34 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     let clicked = buttons & !desk.buttons & 1 != 0;
+                    // The RESET question (step 149, Q12) takes the click
+                    // first while it is open; the RESET square opens it.
+                    if clicked && RESET_ASK.load(Ordering::Relaxed) {
+                        match reset_button(p) {
+                            Some(0) => {
+                                dog.say("Vidimo se odmah!", "See you in a moment!");
+                                add(union(dog_at(), bubble_at()));
+                                let _ = neo_rt::restart(FOCUS);
+                            }
+                            Some(1) => {
+                                let _ = neo_rt::shut_down(FOCUS);
+                            }
+                            _ => {}
+                        }
+                        RESET_ASK.store(false, Ordering::Relaxed);
+                        add(reset_ask_at());
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    if clicked && ice() && !MENU_OPEN.load(Ordering::Relaxed) {
+                        let (x, y, w, h) = reset_box_at();
+                        if (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1) {
+                            RESET_ASK.store(true, Ordering::Relaxed);
+                            add(reset_ask_at());
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
                     // The Neo menu takes the click first.
                     let open = MENU_OPEN.load(Ordering::Relaxed);
                     let on_button = {
@@ -2659,6 +2833,19 @@ fn neo_main() -> i64 {
                                         add(full_at());
                                     }
                                     say_look(&mut dog);
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(LOOK_START_ITEM) => {
+                                    // The look chooser (step 148) in Neo DOS, in front.
+                                    if let Some(i) = desk.neodos() {
+                                        if let Some(r) = desk.bring_back(i) {
+                                            add(r);
+                                        }
+                                    }
+                                    for b in b"lookmenu\r" {
+                                        let _ = neo_rt::type_to_console(FOCUS, *b);
+                                    }
+                                    dog.say("Izaberi izgled u Neo DOS-u.", "Pick a look in Neo DOS.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(BACKDROP_ITEM) => {
