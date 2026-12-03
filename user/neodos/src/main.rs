@@ -2137,7 +2137,7 @@ fn guru(shell: &mut Shell, arg: &str) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 15] = [
+    const PARTS: [&str; 17] = [
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
