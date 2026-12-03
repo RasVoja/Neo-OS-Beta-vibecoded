@@ -177,6 +177,17 @@ ga šalje iza Stola; umanjeni prozori skliznu u svoje dugme na Traci i
 iskliznu nazad. <em>Inspirisano: ekrani AmigaOS-a, kutijica dubine i
 Amiga+M/N (Amiga, 1985); animacija umanjivanja u Windows 95 (PC,
 1995).</em></li>
+<li>Snimač ekrana i <code>TEMP:</code> (koraci 436 do 441, 2. decembar
+2026): <code>GRAB</code> pravi sliku ekrana, <code>RECORD 60</code> ga
+snima dok radiš (nit u kernelu, do 10 slika u sekundi, QOI fajlovi),
+<code>scripts/rec-to-video.sh</code> pravi MP4; <code>TEMP:</code>
+(<code>T:</code>) je <code>RAM:t/</code>, prazan posle svakog restarta,
+fajlovi stariji od 24 sata se sami brišu, <code>TEMP CLEAN</code> ga
+odmah prazni. Sledeći su USB ključevi sa FAT32/exFAT, tasteri na Stolu i
+video kodiranje (<a
+href="SCREEN-RECORDER.sr.html">SCREEN-RECORDER.sr.md</a>).
+<em>Inspirisano: <code>T:</code> u AmigaOS-u (Amiga, 1985), Grabbit
+(Amiga, 1987), Shift-Cmd-5 (macOS, 2018), QOI format (2021).</em></li>
 </ul>
 <h2 id="1b-tastaturne-prečice-i-reset-gotovo">1b. Tastaturne prečice i
 reset [gotovo]</h2>
@@ -1692,7 +1703,8 @@ href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a> · <a
 href="THEMES.sr.html">THEMES.sr.md</a> · <a
 href="GRAPHICS.sr.html">GRAPHICS.sr.md</a> · <a
 href="FILESYSTEM.sr.html">FILESYSTEM.sr.md</a> · <a
-href="MODERN-OS.sr.html">MODERN-OS.sr.md</a></p>
+href="MODERN-OS.sr.html">MODERN-OS.sr.md</a> · <a
+href="SCREEN-RECORDER.sr.html">SCREEN-RECORDER.sr.md</a></p>
 <h2 id="konceptni-hardver-odvojeno-nije-potreban">Konceptni hardver
 (odvojeno, nije potreban)</h2>
 <blockquote>
