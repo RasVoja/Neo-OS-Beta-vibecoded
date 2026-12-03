@@ -2658,7 +2658,7 @@ The owner's order; no new features until these are done.
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
-| 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | queued |
+| 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
 | 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | queued, after the items above |
 | 11 | Menu bar at the top, Amiga and Mac style | 614 | queued, after 613 |
@@ -3021,3 +3021,18 @@ Queue item 6, second part.
 - Inspired by: Locale (AmigaOS 2.1, 1992), the language bar next to the
   clock (Windows 2000), Serbian's two scripts on equal terms.
 - About 90 hours.
+
+## The Win key alone opens the Neo menu (3 December 2026, queue item 8b)
+
+- The owner's wish after the S-152 test: the Win key pressed and let go
+  with nothing else opens the Neo menu, as the Start menu does on a PC; a
+  second tap closes it. Win with another key (Win+L, Win+Tab) works as
+  before.
+- `neo-keys`: the tap types `NEO_TAP` (0x1E) with Neo held, in every
+  keyboard driver (PS/2, USB, virtio); the kernel hands it to the desk as a
+  desk key; the display opens or closes the menu.
+- Test: the keyboard self-test taps Win after its other keys and finds
+  0x1E (no desk there, so it reaches the console).
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4r point 7.
+- Inspired by: the Windows key and the Start menu (Windows 95, 1995).
+- About 20 hours.

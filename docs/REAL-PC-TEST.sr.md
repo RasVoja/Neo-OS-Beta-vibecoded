@@ -327,8 +327,9 @@ Isto kao lista: 1) kopiraj fajl u RAD:; 2) RESTART kaže da je sačuvao fajl; 3)
 | 4 | Klikni polje na Traci tri puta | US, SR, СР, US |
 | 5 | Klikni na sat na Traci četiri puta | reči na radnoj površini idu engleski, srpski (latinica), srpski (ćirilica), pa opet oba; Dijana kaže svaki |
 | 6 | Ostavi ćirilicu, Neo meni › Ponovo pokreni | posle restarta radna površina je opet na ćirilici (`Language: Serbian, Cyrillic script` u Neo DOS-u) |
+| 7 | Pritisni i pusti sam Win taster, dva puta | Neo meni se otvori, pa zatvori; Win+L i dalje menja izgled |
 
-Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje ćirilice prikazuje slova; 3) TYPE prikazuje ćirilični tekst; 4) polje na Traci ide kroz sva tri; 5) klik na sat menja jezik radne površine; 6) jezik ostaje posle restarta.
+Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje ćirilice prikazuje slova; 3) TYPE prikazuje ćirilični tekst; 4) polje na Traci ide kroz sva tri; 5) klik na sat menja jezik radne površine; 6) jezik ostaje posle restarta; 7) sam Win taster otvara i zatvara Neo meni.
 
 ## 5. Javi nam
 
