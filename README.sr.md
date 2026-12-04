@@ -175,7 +175,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Neo DOS odrasta:** pun AmigaDOS `ASSIGN` (`ADD`, `DEFER`, `PATH`), šabloni `NAREDBA ?`, šabloni `#?`, `ASK` sa `IF WARN`, `CHARSETCONVERT` za stare srpske kodne strane, i iz MorphOS-a `MOUNT SSH:`, `MIRROR`, `AUTOMATE`, `NTP`, `PING` i `TRACE` ([docs/NEO-DOS.sr.md](docs/NEO-DOS.sr.md)). Sve skrivene naredbe su u **Skrivenoj škrinji** ([docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md)).
 
-**Više u svakom programu, ne više programa:** jedan Pregledač sa dva web motora, Arkada koja sama bira ScummVM ili FinalBurn Neo, režim pikselske umetnosti u PhotoCraft-u, dugme Produkcija u Gramofonu, kartica Metlar u Domaru, tabele u DreamCatcher-u i *Zaključaj ovaj folder* u Bravi ([docs/MORE-IN-EACH.sr.md](docs/MORE-IN-EACH.sr.md)).
+**Više u svakom programu, ne više programa:** jedan Pregledač sa dva web motora, Arkada koja sama bira ScummVM ili FinalBurn Neo, režim pikselske umetnosti u NeoPhoto-u, dugme Produkcija u Gramofonu, kartica Metlar u Domaru, tabele u DreamCatcher-u i *Zaključaj ovaj folder* u Bravi ([docs/MORE-IN-EACH.sr.md](docs/MORE-IN-EACH.sr.md)).
 
 **Neo BASIC raste, i izgled QL-a:** najbolje iz SuperBASIC-a sa Sinclair QL-a sa Toolkit II, NextBASIC-a sa ZX Spectrum Next-a i BASIC-a 65 sa MEGA65 ulazi u Neo BASIC: procedure i petlje sa imenom, `WHEN ERRor`, fajlovi i zadaci iz Toolkit II, sprajtovi, `PLAY`, podeljeni uređivač i taster za zamrzavanje. Izborna tema **ICE Look** donosi QL-ove boje papira i mastila i četvrtaste prozore, a **SymbOS Look** kompaktan sto u stilu Windows-a 95 po SymbOS-u sa Amstrad CPC-a; probaj oba u [demou tema](docs/html/sr/demo/neo-teme.html) ([docs/NEO-BASIC.sr.md](docs/NEO-BASIC.sr.md), [docs/THEMES.sr.md](docs/THEMES.sr.md)). Iz **OS-9** (Microware, 1979): moduli provereni pre učitavanja, deljeni moduli, imenovani deljeni podaci i grupe zadataka ([docs/ADVANCED.sr.md](docs/ADVANCED.sr.md), koraci 270 do 273).
 
@@ -208,7 +208,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
-| [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), Album (gThumb); FilmCraft za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
+| [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb); NeoFilm za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
 | [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |
 | [docs/WIDGETS.sr.md](docs/WIDGETS.sr.md) | Vidžet režim za svaki program, muzički vidžet, medijski tasteri i glasovne komande |
 | [docs/APP-NAMES.sr.md](docs/APP-NAMES.sr.md) | Jednostavna imena programa i na čemu je koji zasnovan |

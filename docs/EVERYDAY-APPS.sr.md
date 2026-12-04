@@ -16,7 +16,7 @@ Vlasnik je nabrojao programe koje ljudi vole i tražio njihove najbolje ideje u 
 | **Discogs i IMDb** | Katalog sopstvenih ploča i filmova, zasluge, detalji izdanja | **Kolekcija** (EN: Collection): lokalna SQLite baza vaše muzike, filmova, knjiga i igara, skenirana iz foldera ili ukucana; prvo bez interneta; dopuna podataka iz MusicBrainz-a (CC0) i, ako ih korisnik uključi, Discogs API-ja i TMDB-a | SQLite (javno dobro), MusicBrainz; Discogs i TMDB samo kao izborni izvori na mreži, po njihovim uslovima |
 | **PDFGear** | Besplatan PDF alat: čitanje, beleške, spajanje, deljenje, bez oblaka | **Listaj**, PDF alati: označavanje, beleške, crtanje, formulari, potpisi; spajanje, deljenje, preraspoređivanje, sažimanje; sve na računaru | Poppler (GPL-2.0+), **qpdf** (Apache-2.0), ideje iz **Xournal++** (GPL-2.0+) |
 | **Icecream Ebook Reader** | Polica sa knjigama, obeleživači, napredak čitanja | **Listaj**, knjige: polica za EPUB, MOBI, FB2, CBZ i PDF, obeleživači i beleške, napredak čitanja, dnevni cilj po želji (Dijana ga pomene najviše jednom dnevno, samo ako je zamoljena) | **Foliate** (GPL-3.0) |
-| **HandBrake** | Konverzija videa u grupama, sa gotovim presetima, čist interfejs | **VideoCraft**: konvertor pored FilmCraft-a: ubacite fajlove, izaberete preset („za telefon”, „za TV”, „malo za poštu”, „arhiva”), pokrenete grupu; koristi grafičku karticu kad može | **HandBrake** (GPL-2.0), FFmpeg |
+| **HandBrake** | Konverzija videa u grupama, sa gotovim presetima, čist interfejs | **VideoCraft**: konvertor pored NeoFilm-a: ubacite fajlove, izaberete preset („za telefon”, „za TV”, „malo za poštu”, „arhiva”), pokrenete grupu; koristi grafičku karticu kad može | **HandBrake** (GPL-2.0), FFmpeg |
 
 ## Procena i redosled
 

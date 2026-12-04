@@ -46,7 +46,7 @@ Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM
 | 526 | **USB sticks and disks:** USB mass storage (Bulk-Only, then UAS) on the xHCI driver; a stick appears as `USB0:` when plugged in, Amiga style, and goes away safely with `DISMOUNT USB0:` or from the Bar | 2 person-months |
 | 527 | **FAT32 and exFAT, read and write**, so `COPY TEMP:rec-01-* USB0:` puts a recording on a stick that Windows, macOS, Linux, phones and TVs read; then `RECORD 60 USB0:` records straight onto it. NTFS read and write comes through the Linux driver domain (ntfs3) when the Linux box lands | 2.5 person-months |
 | 528 | **Record from the desk:** *Record screen* in the Neo menu, **Neo + Shift + R** starts and stops, **Neo + Shift + G** grabs one picture; a red dot and the running time on the Bar; a window, an area or one monitor instead of the whole screen; Dijana says where the file went | 1.5 person-months |
-| 529 | **Video in the system:** MP4 with H.264 or AV1 written in Neo itself, on the graphics card's encoder where there is one (Intel Arc AV1 and H.264, AMD VCN, NVIDIA NVENC, Raspberry Pi 5 in software), lossless FFV1 for FilmCraft; the QOI pictures stay as the fallback that always works | 4 person-months |
+| 529 | **Video in the system:** MP4 with H.264 or AV1 written in Neo itself, on the graphics card's encoder where there is one (Intel Arc AV1 and H.264, AMD VCN, NVIDIA NVENC, Raspberry Pi 5 in software), lossless FFV1 for NeoFilm; the QOI pictures stay as the fallback that always works | 4 person-months |
 | 530 | **For testers:** clicks and keys shown on the recording, sound from the computer and the microphone, and *Test report*: one folder with the recording, `BOOTLOG`, `VER` and the hardware lists, ready to copy to a stick or send | 2 person-months |
 | 531 | **For gamers and streamers:** *Save the last 30 seconds* (a replay kept in memory, Neo + Shift + S), recording a game at full frame rate on the graphics card's encoder; streaming and scenes stay in **Broadcast** (OBS Studio), which gets the same keys | 2 person-months |
 
@@ -54,6 +54,6 @@ Steps 526 to 531: about **14 person-months**. Steps 520 to 525 took about 220 ho
 
 ## Where it fits
 
-- One program per job ([APP-NAMES.md](APP-NAMES.md)): the quick recorder is a system function (Neo DOS, the Neo menu and the keys), like `GRAB`; **Broadcast** (OBS Studio) stays the program for streaming and scenes, and **FilmCraft** for editing ([CREATIVE-APPS.md](CREATIVE-APPS.md)).
+- One program per job ([APP-NAMES.md](APP-NAMES.md)): the quick recorder is a system function (Neo DOS, the Neo menu and the keys), like `GRAB`; **Broadcast** (OBS Studio) stays the program for streaming and scenes, and **NeoFilm** for editing ([CREATIVE-APPS.md](CREATIVE-APPS.md)).
 - `TEMP:` is never backed up by DeLorean unless you tick it ([BACKUP.md](BACKUP.md)); settings stay in `ENV:` ([ADVANCED.md](ADVANCED.md)).
 - Neo DOS: [NEO-DOS.md](NEO-DOS.md). Real-PC testing: [REAL-PC-TEST.md](REAL-PC-TEST.md).

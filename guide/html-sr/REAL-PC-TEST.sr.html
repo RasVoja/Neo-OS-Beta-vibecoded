@@ -643,7 +643,8 @@ sekunde)</td>
 <tr class="even">
 <td>2</td>
 <td><code>DIR TEMP:</code></td>
-<td><code>t/grab-001.qoi</code>, oko 100 do 300 KB na 1920 x 1080</td>
+<td><code>t/grab-001.qoi</code>, oko 50 do 150 KB na 1920 x 1080 (65 KB
+je ispravno)</td>
 </tr>
 <tr class="odd">
 <td>3</td>
@@ -686,7 +687,9 @@ posle restarta</td>
 <td>9</td>
 <td><code>TYPE T:nista</code>, pa <code>T:</code> sam, pa
 <code>ASSIGN</code></td>
-<td><code>T:</code> je isto mesto kao <code>TEMP:</code>; sam pokazuje
+<td><code>RAM:t/nista: no such file</code> i red
+<code>(TEMP: and T: are both RAM:t/...)</code>: fajl ne postoji, poenta
+je da je <code>T:</code> postao <code>RAM:t/</code>; sam pokazuje
 <code>RAM:t/</code>; ASSIGN pokazuje <code>TEMP:</code> i
 <code>T:</code></td>
 </tr>
@@ -716,6 +719,49 @@ pokazuje fajlove i slobodan RAM; 7) TEMP CLEAN ga prazni; 8) TEMPHOURS
 menja starost, restart prazni TEMP:; 9) T: radi kao TEMP:; 10) dugme za
 izgled na Traci ide ICE, Roots, Srebro; 11) Neo meni › Izgled radi
 isto.</p>
+<h2 id="4m-popravke-snimača-posle-testa-s-151b-3-decembar-2026">4m.
+Popravke snimača posle testa S-151b (3. decembar 2026)</h2>
+<p>Šta je promenjeno: slike se uzimaju sa Stola u RAM-u, ne iz video
+memorije, pa slika traje milisekunde umesto oko sekunde; snimak traje
+onoliko sekundi koliko je traženo.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RECORD 10 10</code>, sačekaj 12 s, pa <code>RECORD</code></td>
+<td><code>Take NN has</code> oko 100 slika i
+<code>They took 9.9 s: 10.0 pictures a second (asked for 10)</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RECORD 20</code>, pa odmah <code>RECORD</code>, pa opet posle
+20 s</td>
+<td>prvo <code>Recording take NN: N pictures so far</code>, pa
+<code>Take NN has</code> oko 100 i red <code>They took ...</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>GRAB</code>, <code>DIR TEMP:</code></td>
+<td>oko 50 do 150 KB; strelica miša je na slici</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TYPE T:nista</code></td>
+<td><code>RAM:t/nista: no such file</code> i
+<code>(TEMP: and T: are both RAM:t/; TEMP lists what is there)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) RECORD 10 10 daje oko 100 slika za 10 s; 2) RECORD
+kaže broj dok snima i stvarnu brzinu posle; 3) GRAB je 50 do 150 KB sa
+strelicom; 4) T: je RAM:t/, i Neo DOS to kaže.</p>
 <h2
 id="4l-brži-boot-i-ekran-pri-paljenju-3-decembar-2026-koraci-444-do-446">4l.
 Brži boot i ekran pri paljenju (3. decembar 2026, koraci 444 do
@@ -910,6 +956,722 @@ pokriva</td>
 Kalkulatora; 2) ostaje u Neo Srebru i ICE; 3) Neo meni › Gramofon ga
 sklanja i vraća; 4) svaka pločica se pomera za naslov i ostaje na
 desktopu; 5) prozor preko pločice dobija klik.</p>
+<h2
+id="4o-izbor-izgleda-ice-8-ql-gedžeti-reset-i-avail-3-decembar-2026-koraci-148-149-i-442">4o.
+Izbor izgleda, ICE 8, QL gedžeti, RESET i AVAIL (3. decembar 2026,
+koraci 148, 149 i 442)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Uradi</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo DOS: <code>LOOKMENU</code>, pa <code>3</code> i Enter</td>
+<td>radna površina postaje ICE 8 (plava površina, cijan trake naslova,
+žuta Traka); <code>Saved look=ice8 to ENVARC:</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pogledaj traku naslova prozora u ICE 8</td>
+<td>četiri strelice levo, desno Esc sa krstićem na crvenom, zZ Sleep i
+dugme ekrana; oznaka ugla dole desno</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Klik na Sleep, pa na dugme prozora na Traci</td>
+<td>prozor ode na Traku i vrati se</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Klik na mali RESET kvadrat na Traci (levo od Dijane), pa
+<em>Cancel</em></td>
+<td>QL prozor <em>RESET</em> sa Restart, Shut down, Cancel; Cancel ga
+zatvara</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LOOKMENU</code>, <code>A</code> i Enter, pa Neo meni › Ponovo
+pokreni</td>
+<td>ekran podizanja u ICE bojama; Neo DOS prvo pita <em>Look for this
+start</em>; <code>2</code> daje ICE Look</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>LOOKMENU</code>, <code>N</code>; Neo meni › <em>Izgled pri
+startu</em></td>
+<td>na sledećem startu nema pitanja; stavka menija otvara izbor u Neo
+DOS-u</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>AVAIL</code>, pa <code>AVAIL FUN</code></td>
+<td>tabela sa VRAM, RAM i DISK (MiB), pa volumeni; red sa šalom. Pošalji
+sliku: red VRAM pokazuje koliko Arc B580 otvara procesoru (256 MiB bez
+Resizable BAR, više sa njim)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) LOOKMENU 3 daje ICE 8 i čuva ga; 2) traka naslova
+ima QL gedžete; 3) Sleep šalje prozor na Traku; 4) RESET pita Restart,
+Shut down, Cancel; 5) sa A sledeći start prvo pita za izgled, na ICE
+ekranu podizanja; 6) N to gasi, a stavka Neo menija vraća izbor; 7)
+AVAIL pokazuje VRAM, RAM i DISK, AVAIL FUN šalu: pošalji sliku reda
+VRAM.</p>
+<h2
+id="4p-prvi-koraci-pokazivač-dva-siva-izgleda-i-zvuk-3-decembar-2026-koraci-142-do-146">4p.
+Prvi koraci, pokazivač, dva siva izgleda i zvuk (3. decembar 2026,
+koraci 142 do 146)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pokreni ISO</td>
+<td>prozor Dobrodošli pokazuje <em>Prvi koraci · First steps</em>,
+stranu 1 od 5</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><em>Dalje · Next</em> na svakoj strani, <em>Pokaži mi · Show me</em>
+na stranama 2, 3 i 4</td>
+<td>otvara se Neo meni; Neo DOS kuca <code>VER</code>; dolazi sledeći
+izgled</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><em>Gotovo · Done</em></td>
+<td>Neo DOS pokazuje <code>TOUR DONE</code> i
+<code>Saved tour=done to ENVARC:</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Neo meni › <em>Prvi koraci</em>, i Pomoć › prvi red</td>
+<td>obilazak se vraća</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pomeraj miš preko ICE desktopa, belih strana i Roots-a</td>
+<td>pokazivač je svuda beo sa crnom ivicom</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Win+L šest puta</td>
+<td>Neo Srebro, ICE, ICE 8, Roots, Siva kancelarija (teget naslovne
+trake, 3D ivice), Čisto sivo</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>SOUND</code></td>
+<td>HD Audio kontroler, kodek (Realtek na WRX80) i <em>Sound out: line
+out</em> ili drugi pin</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Zvučnici ili slušalice u zadnji zeleni priključak, pa
+<code>SOUND TEST</code></td>
+<td>dva meka tona; javi koji priključak svira, ili da nijedan</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>BOOTLOG sound</code></td>
+<td>ista dva reda Sound</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) obilazak se otvara na startu; 2) Dalje i Pokaži mi
+rade; 3) Gotovo ga čuva u ENVARC:; 4) Neo meni i Pomoć ga vraćaju; 5)
+pokazivač je beo sa crnom ivicom; 6) Win+L ide kroz šest izgleda; 7)
+SOUND kaže karticu, kodek i pin; 8) SOUND TEST pušta dva tona, javi koji
+priključak; 9) BOOTLOG sound ima redove.</p>
+<h2 id="4q-rad-posle-restarta-3-decembar-2026-rad-nivo-3">4q. RAD: posle
+restarta (3. decembar 2026, RAD: nivo 3)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>WRITE ram:a.txt zdravo</code>,
+<code>COPY ram:a.txt rad:b.txt</code></td>
+<td><code>Copied 6 bytes to rad:b.txt</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RESTART</code> (ili Neo meni › <em>Restartuj</em>)</td>
+<td>na ekranu, tik pre restarta:
+<code>RAD: kept 1 file (6 bytes) for the restart.</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Posle restarta, <code>DIR RAD:</code> i
+<code>TYPE rad:b.txt</code></td>
+<td><code>b.txt</code> je tu i piše <code>zdravo</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BOOTLOG rad</code></td>
+<td><code>RAD: came back after the restart: 1 file, 6 bytes.</code>, ili
+red koji kaže zašto ne (oštećeno, ispod podataka boot loadera)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE look roots</code>, <code>RESTART</code></td>
+<td>boot ekran dolazi u Roots izgledu; Neo DOS kaže
+<code>ENVARC: 1 setting came back from RAD:</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>WRITE rad:s/startup-sequence echo Zdravo</code>,
+<code>RESTART</code></td>
+<td>na startu <code>Running RAD:s/startup-sequence</code> i
+<code>Zdravo</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Isključi PC iz struje, uključi ponovo, <code>DIR RAD:</code></td>
+<td><code>RAD:</code> je prazan (gašenje ga ne čuva)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) kopiraj fajl u RAD:; 2) RESTART kaže da je sačuvao
+fajl; 3) posle restarta fajl je tu; 4) BOOTLOG rad ima red, ili kaže
+zašto ne; 5) sačuvan izgled se vraća posle RESTART; 6) startup sequence
+sa RAD: se pokreće; 7) posle gašenja RAD: je prazan. Tačka 3 je pitanje:
+da li firmver WRX80 čuva RAM pri toplom resetu. Fotografija
+<code>BOOTLOG rad</code> u svakom slučaju, molim.</p>
+<h2 id="4r-srpska-ćirilica-3-decembar-2026-korak-374">4r. Srpska
+ćirilica (3. decembar 2026, korak 374)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Levi Alt + Shift tri puta, gledaj polje na Traci</td>
+<td>US, SR, СР, US</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Na СР otkucaj <code>ECHO </code> (komandu na US) pa
+<code>Здраво</code></td>
+<td>slova se vide kako kucaš, i na ekranu i posle Enter</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>WRITE ram:a.txt Ја волим Србију</code>, pa
+<code>TYPE ram:a.txt</code></td>
+<td>ćirilični red, ne tačke</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Klikni polje na Traci tri puta</td>
+<td>US, SR, СР, US</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Klikni na sat na Traci četiri puta</td>
+<td>reči na radnoj površini idu engleski, srpski (latinica), srpski
+(ćirilica), pa opet oba; Dijana kaže svaki</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Ostavi ćirilicu, Neo meni › Ponovo pokreni</td>
+<td>posle restarta radna površina je opet na ćirilici
+(<code>Језик: српски, ћирилица</code> u Neo DOS-u)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Pritisni i pusti sam Win taster, dva puta</td>
+<td>Neo meni se otvori, pa zatvori; Win+L i dalje menja izgled</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>I dalje na ćirilici, u Neo DOS-u: <code>HELP</code>, pa
+<code>TYPE nema.txt</code>, pa <code>SETENV lang sr</code> i opet
+<code>TYPE nema.txt</code> (korak 373)</td>
+<td>pomoć na ćirilici, naredbe latinicom;
+<code>nema.txt: нема таквог фајла</code>, pa
+<code>nema.txt: nema takvog fajla</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje
+ćirilice prikazuje slova; 3) TYPE prikazuje ćirilični tekst; 4) polje na
+Traci ide kroz sva tri; 5) klik na sat menja jezik radne površine; 6)
+jezik ostaje posle restarta; 7) sam Win taster otvara i zatvara Neo
+meni; 8) Neo DOS odgovara ćirilicom i srpskom latinicom.</p>
+<h2 id="4s-meni-na-desni-klik-3-decembar-2026-korak-613">4s. Meni na
+desni klik (3. decembar 2026, korak 613)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Desni klik na prazan deo radne površine</td>
+<td>mali meni kod pokazivača: Neo DOS, Izgled, Jezik, Pomoć, O
+sistemu</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Izaberi <em>Jezik · Language</em></td>
+<td>jezik radne površine ide na sledeći, kao klik na sat</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Desni klik na naslovnu traku Neo DOS-a, izaberi <em>Na
+Traku</em></td>
+<td>Neo DOS ode na svoje dugme na Traci</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Desni klik na dugme Neo DOS na Traci, izaberi <em>Napred</em></td>
+<td>vraća se</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pritisni taster Menu (desno od desnog Win tastera), pa
+Shift+F10</td>
+<td>meni se otvara kod pokazivača; drugi pritisak ga zatvara</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Desni klik unutar prozora Neo DOS-a</td>
+<td>ništa se ne otvara (unutrašnjost pripada programu)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) desni klik na radnu površinu otvara njen meni; 2)
+Jezik radi iz njega; 3) meni prozora ga šalje na Traku; 4) i vraća ga;
+5) taster Menu i Shift+F10 ga otvaraju i zatvaraju; 6) unutar programa
+desni klik ostaje programu.</p>
+<h2 id="4t-traka-menija-gore-3-decembar-2026-korak-614">4t. Traka menija
+gore (3. decembar 2026, korak 614)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pogledaj vrh ekrana</td>
+<td>traka sa Neo, Prozor, Izgled, Pomoć; desno ime prednjeg prozora</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Klikni <em>Izgled</em>, pa <em>Jezik</em></td>
+<td>meni se spusti; jezik ide na sledeći</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Drži desni taster na <em>Neo</em>, pređi desno do <em>Pomoć</em> i
+dole do <em>Prvi koraci</em>, pusti</td>
+<td>meniji prate pokazivač; otvara se obilazak</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Povuci prozor do vrha</td>
+<td>naslovna traka staje ispod trake menija</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><em>Izgled</em> › <em>Bez trake menija</em>, pa desni klik na radnu
+površinu › <em>Traka menija gore</em></td>
+<td>traka nestane, pa se vrati; oba se pamte posle restarta</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) traka menija je gore; 2) klik otvara meni i stavka
+radi; 3) držanje desnog tastera radi na Amiga način; 4) prozori ostaju
+ispod trake; 5) traka može da se isključi i uključi, i to se pamti.</p>
+<h2
+id="4u-izgled-ја-волим-србију-4-decembar-2026-koraci-590-do-596-prvi-deo">4u.
+Izgled <em>Ја волим Србију</em> (4. decembar 2026, koraci 590 do 596,
+prvi deo)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>LOOKMENU</code>, pa <code>7</code></td>
+<td>krem prozori sa naslovnim trakama boje oraha i crveno-belim tkanim
+rubom, zelena površina; svaka reč na ćirilici</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pogledaj Neo DOS</td>
+<td>odziv je <code>BOOT: Бре&gt;</code>; odgovori na ćirilici</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RECNIK</code>, pa <code>RECNIK komsibut</code></td>
+<td>šaljiva reč sa značenjem, pa <em>комшибут</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BRE</code></td>
+<td>kratak red kao <em>Ајде, бре!</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Otkucaj <code>ДИР</code> na СР rasporedu</td>
+<td>isti spisak kao <code>DIR</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Win+L</td>
+<td>opet Neo Srebro, radna površina na jeziku koji je imala</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) izgled sve prebacuje na ćirilicu; 2) Neo DOS ima
+odziv Бре&gt;; 3) RECNIK daje šaljive reči; 4) BRE odgovara; 5)
+ćirilične naredbe rade; 6) izlazak iz izgleda vraća jezik.</p>
+<h2
+id="4v-pozadine-gozba-i-čika-bre-4-decembar-2026-koraci-592-i-593">4v.
+Pozadine, <em>Gozba</em> i Čika Bre (4. decembar 2026, koraci 592 i
+593)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV look srbija</code></td>
+<td>Čika Bre na Traci levo od Dijane skida šajkaču tri sekunde; Dijana
+nosi crvenu maramu</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Neo meni, stavka pozadine, koja nosi ime sledeće (tri puta)</td>
+<td>Šumadija, Ručak u dvorištu, Vašar, pa opet Šumadija</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SETENV pozadina dvoriste</code>, pa
+<code>SETENV gozba jagnje</code></td>
+<td>dvorište sa stolom; jagnje na ražnju (prozore spusti na Traku da se
+vidi)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SETENV gozba gibanica</code></td>
+<td>gibanica i proja umesto mesa</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV cikabre ne</code>, pa
+<code>SETENV cikabre da</code></td>
+<td>Čika Bre ode, pa se vrati</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) Čika Bre pozdravlja, a Dijana ima maramu; 2)
+stavka Pozadina menja tri slike; 3) dvorište pokazuje izabranu gozbu; 4)
+gibanica za one koji ne jedu meso; 5) Čika Bre može da se odmori.</p>
+<h2
+id="4w-traka-sa-ražnjem-i-ekran-pri-pokretanju-4-decembar-2026-korak-594">4w.
+Traka sa ražnjem i ekran pri pokretanju (4. decembar 2026, korak
+594)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV SAVE look srbija</code>, pa <code>RESTART</code></td>
+<td>ekran pri pokretanju u boji oraha i zelenoj sa crveno-belim
+linijama; ispod imena jedno od „Полако, бре.”, „Само да проври кафа.”,
+„Стиже, стиже.”; Dijanine reči pored nje</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>BOOTLOG</code></td>
+<td><code>Boot screen: Ja volim Srbiju.</code> sa istim redom
+latinicom</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Pogledaj Merač (prozore spusti na Traku)</td>
+<td>trake CPU i RAM su ražanj sa žarom i malim prasetom</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SETENV SAVE look silver</code>, <code>RESTART</code></td>
+<td>uobičajeni Neo Silver ekran</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) izgled ima svoj ekran i redove pri pokretanju; 2)
+BOOTLOG ih pokazuje; 3) trake Merača su ražanj; 4) Silver vraća
+uobičajeni ekran.</p>
+<h2 id="4x-tvoje-reči-i-reč-dana-4-decembar-2026-korak-596">4x. Tvoje
+reči i reč dana (4. decembar 2026, korak 596)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RECNIK DODAJ zmajkafa = Kafa posle ponoći.</code></td>
+<td><code>Dodato u rečnik: zmajkafa</code> (u ovom izgledu na
+ćirilici)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RECNIK LISTA</code></td>
+<td>osam reči, pa <em>zmajkafa</em>, i <em>9 reči</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RECNIK DANA</code></td>
+<td>jedna reč sa značenjem; danas uvek ista</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SETENV SAVE look srbija</code>, <code>RESTART</code></td>
+<td>Neo DOS počinje sa <em>Реч дана: ...</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RECNIK zmajkafa</code></td>
+<td>tvoja reč, na ćirilici, i posle restarta</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) dodaješ reč; 2) lista je pokazuje; 3) reč dana
+ostaje ceo dan; 4) izgled pozdravlja sa njom; 5) tvoja reč ostaje posle
+restarta.</p>
+<h2 id="4y-rečnik-u-traci-menija-4-decembar-2026-korak-597">4y. Rečnik u
+traci menija (4. decembar 2026, korak 597)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Klikni <em>Pomoć</em> u traci menija gore</td>
+<td>tri stavke: Pomoć, Prvi koraci, Rečnik (u ovom izgledu na
+ćirilici)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Klikni <em>Rečnik</em></td>
+<td>Neo DOS dolazi napred sa <code>RECNIK DANA</code> i rečju dana;
+Dijana kaže da reč čeka u Neo DOS-u</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) meni Pomoć ima Rečnik; 2) on pokazuje reč dana u
+Neo DOS-u.</p>
+<h2 id="4z-frula-kucanje-truba-i-коло-4-decembar-2026-korak-595">4z.
+Frula, kucanje, truba i <em>Коло</em> (4. decembar 2026, korak 595)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SOUND FRULA</code>, <code>SOUND KUCANJE</code>,
+<code>SOUND TRUBA</code> (PC sa HD Audio, zvučnici uključeni)</td>
+<td>brza fraza frule, dva kucanja, kratak udarac trube</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SETENV SAVE look srbija</code>, <code>RESTART</code></td>
+<td>posle reči dana frula zasvira jednom</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SETENV kolo 30s</code>, pa ne diraj miš i tastaturu</td>
+<td>posle 30 s igrači u kolu pod noćnim nebom; kolo se okreće</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Pomeri miš</td>
+<td>radna površina se odmah vraća</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE zvuk off</code>,
+<code>SETENV SAVE kolo off</code></td>
+<td>nema frule na startu, nema Kola</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) tri nova zvuka; 2) frula na startu; 3) Kolo posle
+odmora koji izabereš; 4) miš ga prekida; 5) oba se mogu isključiti.</p>
+<h2
+id="4aa-bench-prema-drugim-mašinama-4-decembar-2026-koraci-419-do-421">4aa.
+BENCH prema drugim mašinama (4. decembar 2026, koraci 419 do 421)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BENCH</code></td>
+<td>deset memorijskih redova, pa tri reda procesora; svaki ima broj,
+brzinu kao <code>1.5x</code> (prema Pi 5) i reč</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pogledaj kraj</td>
+<td><em>Neo mark</em> prema QEMU, Pi 5, Zen 2 i Intel, i red
+<em>Verdict</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>BENCH SAVE</code></td>
+<td><code>Saved DH0:bench-result.txt (... bytes, anonymous)</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TYPE DH0:bench-result.txt</code></td>
+<td>procesor, jezgra, memorija i 13 rezultata; bez imena i serijskih
+brojeva</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) svaki test prema Pi 5 sa rečju; 2) jedna ocena za
+svaku mašinu; 3) BENCH SAVE piše fajl; 4) fajl je anoniman.
+<strong>Molim pošalji fajl</strong> (ili sliku): to postaje prvi
+izmereni red za tvoj računar.</p>
+<h2 id="4ab-prozor-neo-sysinfo-4-decembar-2026-korak-422">4ab. Prozor
+Neo SysInfo (4. decembar 2026, korak 422)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BENCH</code>, sačekaj presudu</td>
+<td>prozor <em>Neo SysInfo</em> se otvori sam, sa tvojim procesorom
+gore</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pogledaj trake</td>
+<td><em>Ovaj PC</em> u boji, pa QEMU, Pi 5, Zen 2, Intel, svaka sa
+brojem kao <code>3.1x</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Zatvori ga, pa Neo › Neo SysInfo u traci menija</td>
+<td>isti prozor se vraća bez novog BENCH-a</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Pomoć › Pomoć, klik na red BENCH (korak 424)</td>
+<td>BENCH radi u Neo DOS-u, pa se otvori prozor</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) prozor se otvara posle BENCH-a; 2) trake prema
+četiri mašine; 3) meni Neo ga vraća. <strong>Slika prozora</strong> na
+tvom računaru najviše pomaže.</p>
+<h2
+id="4ac-bench-standard-za-poređenje-sa-linuxom-4-decembar-2026-korak-423">4ac.
+BENCH STANDARD, za poređenje sa Linuxom (4. decembar 2026, korak
+423)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BENCH STANDARD</code></td>
+<td>šest ili sedam redova: cpu (1 nit i sve), pisanje i čitanje
+memorije, threads, fileio pisanje i čitanje, svaki sa brojem i Linux
+komandom</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ako na računaru ima i Linux: tamo <code>sysbench cpu run</code></td>
+<td>broj događaja u sekundi blizu Neo cpu reda (nekoliko procenata
+razlike)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) svi redovi sa brojevima; 2) cpu red blizu
+Linuxovog. <strong>Slika oba</strong> kaže da li se Neo brojevima može
+verovati.</p>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

@@ -648,7 +648,8 @@ second)</td>
 <tr class="even">
 <td>2</td>
 <td><code>DIR TEMP:</code></td>
-<td><code>t/grab-001.qoi</code>, about 100 to 300 KB at 1920 x 1080</td>
+<td><code>t/grab-001.qoi</code>, about 50 to 150 KB at 1920 x 1080 (65
+KB is right)</td>
 </tr>
 <tr class="odd">
 <td>3</td>
@@ -691,7 +692,9 @@ after the restart</td>
 <td>9</td>
 <td><code>TYPE T:nothing</code>, then <code>T:</code> alone, then
 <code>ASSIGN</code></td>
-<td><code>T:</code> is the same place as <code>TEMP:</code>; alone it
+<td><code>RAM:t/nothing: no such file</code> and the line
+<code>(TEMP: and T: are both RAM:t/...)</code>: the file does not exist,
+the point is that <code>T:</code> became <code>RAM:t/</code>; alone it
 lists <code>RAM:t/</code>; ASSIGN shows <code>TEMP:</code> and
 <code>T:</code></td>
 </tr>
@@ -721,6 +724,51 @@ stops it; 6) TEMP shows files and free RAM; 7) TEMP CLEAN empties it; 8)
 TEMPHOURS changes the age, a restart empties TEMP:; 9) T: works like
 TEMP:; 10) the look button on the Bar goes ICE, Roots, Silver; 11) Neo
 menu › Look does the same.</p>
+<h2 id="4m-recorder-fixes-after-the-s-151b-test-3-december-2026">4m.
+Recorder fixes after the S-151b test (3 December 2026)</h2>
+<p>What changed: pictures come from the desk in RAM, not from video
+memory, so a picture takes milliseconds instead of about a second; a
+take lasts the seconds asked for.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RECORD 10 10</code>, wait 12 s, then <code>RECORD</code></td>
+<td><code>Take NN has</code> about 100 pictures and
+<code>They took 9.9 s: 10.0 pictures a second (asked for 10)</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RECORD 20</code>, then <code>RECORD</code> at once, then again
+after 20 s</td>
+<td>first <code>Recording take NN: N pictures so far</code>, then
+<code>Take NN has</code> about 100 and the <code>They took ...</code>
+line</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>GRAB</code>, <code>DIR TEMP:</code></td>
+<td>about 50 to 150 KB; the pointer's arrow is in the picture</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TYPE T:nothing</code></td>
+<td><code>RAM:t/nothing: no such file</code> and
+<code>(TEMP: and T: are both RAM:t/; TEMP lists what is there)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) RECORD 10 10 gives about 100 pictures in 10 s;
+2) RECORD tells the count while it runs and the real rate after; 3) GRAB
+is 50 to 150 KB with the arrow; 4) T: is RAM:t/, and Neo DOS says
+so.</p>
 <h2
 id="4l-faster-boot-and-the-boot-screen-3-december-2026-steps-444-to-446">4l.
 Faster boot and the boot screen (3 December 2026, steps 444 to 446)</h2>
@@ -915,6 +963,728 @@ covers it</td>
 under the Calculator; 2) it stays in Neo Silver and ICE; 3) Neo menu ›
 Gramofon hides and shows it; 4) every tile moves by its title strip and
 stays on the desk; 5) a window over a tile takes the click.</p>
+<h2
+id="4o-look-chooser-ice-8-ql-gadgets-reset-and-avail-3-december-2026-steps-148-149-and-442">4o.
+Look chooser, ICE 8, QL gadgets, RESET and AVAIL (3 December 2026, steps
+148, 149 and 442)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Do</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo DOS: <code>LOOKMENU</code>, then <code>3</code> and Enter</td>
+<td>the desk turns ICE 8 (blue desk, cyan title strips, yellow Bar);
+<code>Saved look=ice8 to ENVARC:</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Look at a window's title strip in ICE 8</td>
+<td>four arrows at the left, at the right a red-cross Esc, a zZ Sleep
+and the screen box; a corner mark bottom right</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Click Sleep, then the window's button on the Bar</td>
+<td>the window goes to the Bar and comes back</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Click the small RESET square on the Bar (left of Dijana), then
+<em>Cancel</em></td>
+<td>a QL window <em>RESET</em> with Restart, Shut down, Cancel; Cancel
+closes it</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LOOKMENU</code>, <code>A</code> and Enter, then Neo menu ›
+Restart</td>
+<td>the boot screen is in ICE colours; Neo DOS asks <em>Look for this
+start</em> first; <code>2</code> gives the ICE Look</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>LOOKMENU</code>, <code>N</code>; Neo menu › <em>Look at
+start</em></td>
+<td>no question at the next start; the menu item opens the chooser in
+Neo DOS</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>AVAIL</code>, then <code>AVAIL FUN</code></td>
+<td>a table with VRAM, RAM and DISK (MiB), then the volumes; a wink
+line. Send a photo: the VRAM row shows what the Arc B580 opens to the
+processor (256 MiB without Resizable BAR, more with it)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) LOOKMENU 3 gives ICE 8 and saves it; 2) the
+title strip has the QL gadgets; 3) Sleep sends a window to the Bar; 4)
+RESET asks Restart, Shut down, Cancel; 5) with A the next start asks the
+look first, on an ICE boot screen; 6) N turns it off and the Neo menu
+item brings the chooser; 7) AVAIL shows VRAM, RAM and DISK, AVAIL FUN a
+wink: send the photo of the VRAM row.</p>
+<h2
+id="4p-first-steps-the-pointer-two-grey-looks-and-sound-3-december-2026-steps-142-to-146">4p.
+First steps, the pointer, two grey looks and sound (3 December 2026,
+steps 142 to 146)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Boot the ISO</td>
+<td>the Welcome window shows <em>Prvi koraci · First steps</em>, page 1
+of 5</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><em>Dalje · Next</em> on every page, <em>Pokaži mi · Show me</em> on
+pages 2, 3 and 4</td>
+<td>the Neo menu opens; Neo DOS types <code>VER</code>; the next look
+comes on</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><em>Gotovo · Done</em></td>
+<td>Neo DOS shows <code>TOUR DONE</code> and
+<code>Saved tour=done to ENVARC:</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Neo menu › <em>Prvi koraci</em>, and Help › first line</td>
+<td>the tour comes back</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Move the mouse over the ICE desk, white pages and Roots</td>
+<td>the pointer is white with a black edge everywhere</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Win+L six times</td>
+<td>Neo Silver, ICE, ICE 8, Roots, Grey Office (navy title bars, 3D
+edges), Clear Grey</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>SOUND</code></td>
+<td>the HD Audio controller, the codec (Realtek on the WRX80) and
+<em>Sound out: line out</em> or another pin</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Speakers or headphones in the back green jack, then
+<code>SOUND TEST</code></td>
+<td>two soft notes; tell us which jack plays, or if none</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>BOOTLOG sound</code></td>
+<td>the same two Sound lines</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the tour opens at start; 2) Next and Show me
+work; 3) Done keeps it in ENVARC:; 4) Neo menu and Help bring it back;
+5) the pointer is white with a black edge; 6) Win+L goes through six
+looks; 7) SOUND names the card, codec and pin; 8) SOUND TEST plays two
+notes, tell us which jack; 9) BOOTLOG sound has the lines.</p>
+<h2 id="4q-rad-over-a-restart-3-december-2026-rad-level-3">4q. RAD: over
+a restart (3 December 2026, RAD: level 3)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>WRITE ram:a.txt zdravo</code>,
+<code>COPY ram:a.txt rad:b.txt</code></td>
+<td><code>Copied 6 bytes to rad:b.txt</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RESTART</code> (or Neo menu › <em>Restart</em>)</td>
+<td>on the screen, just before the PC restarts:
+<code>RAD: kept 1 file (6 bytes) for the restart.</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>After the restart, <code>DIR RAD:</code> and
+<code>TYPE rad:b.txt</code></td>
+<td><code>b.txt</code> is there and says <code>zdravo</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BOOTLOG rad</code></td>
+<td><code>RAD: came back after the restart: 1 file, 6 bytes.</code>, or
+a line saying why not (damaged, under the boot loader's data)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE look roots</code>, <code>RESTART</code></td>
+<td>the boot screen comes in Roots; Neo DOS says
+<code>ENVARC: 1 setting came back from RAD:</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>WRITE rad:s/startup-sequence echo Zdravo</code>,
+<code>RESTART</code></td>
+<td>at start <code>Running RAD:s/startup-sequence</code> and
+<code>Zdravo</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Switch the PC off at the wall, on again, <code>DIR RAD:</code></td>
+<td><code>RAD:</code> is empty (a power cycle does not keep it)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept
+the file; 3) after the restart the file is there; 4) BOOTLOG rad has the
+line, or says why not; 5) a saved look comes back after RESTART; 6)
+RAD:'s startup sequence runs; 7) after a power cycle RAD: is empty.
+Point 3 is the question: whether the WRX80 firmware keeps RAM on a warm
+reset. A photo of <code>BOOTLOG rad</code> either way, please.</p>
+<h2 id="4r-serbian-cyrillic-3-december-2026-step-374">4r. Serbian
+Cyrillic (3 December 2026, step 374)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Left Alt + Shift three times, watching the Bar's box</td>
+<td>US, SR, СР, US</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>On СР type <code>ECHO </code> (switch back to US for the command)
+and then <code>Здраво</code></td>
+<td>the letters show as typed, both on the screen and after Enter</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>WRITE ram:a.txt Ја волим Србију</code>, then
+<code>TYPE ram:a.txt</code></td>
+<td>the Cyrillic line, not dots</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Click the Bar's box three times</td>
+<td>US, SR, СР, US</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Click the time on the Bar four times</td>
+<td>the desk's words go English, Serbian (Latin), Serbian (Cyrillic),
+then both again; Dijana says each one</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Leave it on Cyrillic, Neo menu › Restart</td>
+<td>after the restart the desk is in Cyrillic again
+(<code>Језик: српски, ћирилица</code> in Neo DOS)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Press and let go the Win key alone, twice</td>
+<td>the Neo menu opens, then closes; Win+L still switches the look</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Still on Cyrillic, in Neo DOS: <code>HELP</code>, then
+<code>TYPE nema.txt</code>, then <code>SETENV lang sr</code> and
+<code>TYPE nema.txt</code> again (step 373)</td>
+<td>Help in Cyrillic with the commands in Latin;
+<code>nema.txt: нема таквог фајла</code>, then
+<code>nema.txt: nema takvog fajla</code></td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) Alt+Shift goes through US, SR and СР; 2)
+Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's
+box goes through all three; 5) a click on the time changes the desk's
+language; 6) the language stays after a restart; 7) the Win key alone
+opens and closes the Neo menu; 8) Neo DOS answers in Cyrillic and in
+Serbian Latin.</p>
+<h2 id="4s-the-right-click-menu-3-december-2026-step-613">4s. The
+right-click menu (3 December 2026, step 613)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Right click on an empty part of the desk</td>
+<td>a small menu at the pointer: Neo DOS, Look, Language, Help,
+About</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pick <em>Jezik · Language</em></td>
+<td>the desk's language goes on to the next one, as a click on the
+time</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Right click on the Neo DOS title bar, pick <em>To the Bar</em></td>
+<td>Neo DOS goes to its button on the Bar</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Right click on Neo DOS's button on the Bar, pick <em>To the
+front</em></td>
+<td>it comes back</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Press the Menu key (right of the right Win key), then Shift+F10</td>
+<td>the menu opens where the pointer is; the second press closes it</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Right click inside Neo DOS's window</td>
+<td>nothing opens (the inside belongs to the program)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) a right click on the desk opens its menu; 2)
+Language works from it; 3) a window's menu sends it to the Bar; 4) and
+brings it back; 5) the Menu key and Shift+F10 open and close it; 6)
+inside a program it stays the program's.</p>
+<h2 id="4t-the-menu-bar-at-the-top-3-december-2026-step-614">4t. The
+menu bar at the top (3 December 2026, step 614)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Look at the top of the screen</td>
+<td>a bar with Neo, Prozor, Izgled, Pomoć; on the right the front
+window's name</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Click <em>Izgled</em>, then <em>Jezik</em></td>
+<td>the menu pulls down; the language goes on to the next one</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hold the right button on <em>Neo</em>, move right to <em>Pomoć</em>
+and down to <em>Prvi koraci</em>, let go</td>
+<td>the menus follow the pointer; the tour opens</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Drag a window up to the top</td>
+<td>its title bar stops under the menu bar</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><em>Izgled</em> › <em>Bez trake menija</em>, then a right click on
+the desk › <em>Traka menija gore</em></td>
+<td>the bar goes, then comes back; both kept after a restart</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the menu bar is at the top; 2) a click opens a
+menu and an item works; 3) the right button held works the Amiga way; 4)
+windows stay under the bar; 5) the bar can be turned off and on, and it
+is kept.</p>
+<h2
+id="4u-the-look-ја-волим-србију-4-december-2026-steps-590-to-596-first-part">4u.
+The look <em>Ја волим Србију</em> (4 December 2026, steps 590 to 596,
+first part)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>LOOKMENU</code>, then <code>7</code></td>
+<td>cream windows with walnut title bars and a red and white woven
+border, a green desk; every word on the desk in Cyrillic</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Look at Neo DOS</td>
+<td>the prompt is <code>BOOT: Бре&gt;</code>; answers in Cyrillic</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RECNIK</code>, then <code>RECNIK komsibut</code></td>
+<td>a joke word with its meaning, then <em>комшибут</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BRE</code></td>
+<td>a short line such as <em>Ајде, бре!</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Type <code>ДИР</code> on the СР layout</td>
+<td>the same list as <code>DIR</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Win+L</td>
+<td>Neo Silver again, the desk back in the language it had</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the look turns everything Cyrillic; 2) Neo DOS
+has the Бре&gt; prompt; 3) RECNIK gives the joke words; 4) BRE answers;
+5) Cyrillic command names work; 6) leaving the look brings the language
+back.</p>
+<h2
+id="4v-backdrops-the-feast-and-čika-bre-4-december-2026-steps-592-and-593">4v.
+Backdrops, the <em>Feast</em> and Čika Bre (4 December 2026, steps 592
+and 593)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV look srbija</code></td>
+<td>Čika Bre on the Bar left of Dijana raises his šajkača for three
+seconds; Dijana wears a red headscarf</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Neo menu, the backdrop item, which names the next one (three
+times)</td>
+<td>Šumadija, Lunch in the yard, Village fair, then Šumadija again</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SETENV pozadina dvoriste</code>, then
+<code>SETENV gozba jagnje</code></td>
+<td>the yard with the table; a lamb on the spit (put the windows on the
+Bar to see it)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SETENV gozba gibanica</code></td>
+<td>gibanica and proja instead of meat</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV cikabre ne</code>, then
+<code>SETENV cikabre da</code></td>
+<td>Čika Bre goes, then comes back</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) Čika Bre greets and Dijana has her scarf; 2)
+the Backdrop item goes through three pictures; 3) the yard shows the
+chosen feast; 4) gibanica for those who eat no meat; 5) Čika Bre can
+rest.</p>
+<h2
+id="4w-the-spit-bar-and-the-boot-screen-4-december-2026-step-594">4w.
+The spit bar and the boot screen (4 December 2026, step 594)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SETENV SAVE look srbija</code>, then <code>RESTART</code></td>
+<td>the boot screen in walnut and green with red and white lines; under
+the name one of „Полако, бре.”, „Само да проври кафа.”, „Стиже, стиже.”;
+Dijana's words beside her</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>BOOTLOG</code></td>
+<td><code>Boot screen: Ja volim Srbiju.</code> with the same line in
+Latin letters</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Look at the Meter (put the windows on the Bar)</td>
+<td>the CPU and RAM bars are a spit with embers and a small piglet</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SETENV SAVE look silver</code>, <code>RESTART</code></td>
+<td>the usual Neo Silver boot screen</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the look has its own boot screen and lines; 2)
+BOOTLOG shows them; 3) the Meter's bars are a spit; 4) Silver brings the
+usual screen back.</p>
+<h2
+id="4x-your-own-words-and-the-word-of-the-day-4-december-2026-step-596">4x.
+Your own words and the word of the day (4 December 2026, step 596)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RECNIK DODAJ zmajkafa = Kafa posle ponoći.</code></td>
+<td><code>Added to the dictionary: zmajkafa</code> (in Cyrillic in the
+look)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RECNIK LISTA</code></td>
+<td>the eight words, then <em>zmajkafa</em>, and <em>9 words</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RECNIK DANA</code></td>
+<td>one word with its meaning; the same again today</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SETENV SAVE look srbija</code>, <code>RESTART</code></td>
+<td>Neo DOS starts with <em>Реч дана: ...</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RECNIK zmajkafa</code></td>
+<td>your word, in Cyrillic, also after the restart</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) you add a word; 2) the list shows it; 3) the
+word of the day stays all day; 4) the look greets with it; 5) your word
+lasts over a restart.</p>
+<h2 id="4y-rečnik-in-the-menu-bar-4-december-2026-step-597">4y. Rečnik
+in the menu bar (4 December 2026, step 597)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Click <em>Pomoć · Help</em> in the menu bar at the top</td>
+<td>three items: Help, First steps, Rečnik (in Cyrillic in the
+look)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Click <em>Rečnik</em></td>
+<td>Neo DOS comes to the front with <code>RECNIK DANA</code> and the
+word of the day; Dijana says it waits in Neo DOS</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the Help pull-down has Rečnik; 2) it shows the
+word of the day in Neo DOS.</p>
+<h2 id="4z-frula-knock-truba-and-коло-4-december-2026-step-595">4z.
+Frula, knock, truba and <em>Коло</em> (4 December 2026, step 595)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SOUND FRULA</code>, <code>SOUND KUCANJE</code>,
+<code>SOUND TRUBA</code> (a PC with HD Audio, speakers on)</td>
+<td>a quick flute phrase, two knocks, a short trumpet stab</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SETENV SAVE look srbija</code>, <code>RESTART</code></td>
+<td>after the word of the day, the frula plays once</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SETENV kolo 30s</code>, then leave the mouse and keyboard</td>
+<td>after 30 s dancers in a ring under a night sky; the ring turns</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Move the mouse</td>
+<td>the desk comes back at once</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE zvuk off</code>,
+<code>SETENV SAVE kolo off</code></td>
+<td>no frula at start, no Kolo</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) three new sounds; 2) the frula at start; 3)
+Kolo after the rest you chose; 4) the mouse ends it; 5) both can be
+turned off.</p>
+<h2
+id="4aa-bench-against-other-machines-4-december-2026-steps-419-to-421">4aa.
+BENCH against other machines (4 December 2026, steps 419 to 421)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BENCH</code></td>
+<td>the ten memory lines, then three processor lines; each has a number,
+a speed such as <code>1.5x</code> (against a Pi 5) and a word</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Look at the end</td>
+<td><em>Neo mark</em> against QEMU, Pi 5, Zen 2 and Intel, and a
+<em>Verdict</em> line</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>BENCH SAVE</code></td>
+<td><code>Saved DH0:bench-result.txt (... bytes, anonymous)</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TYPE DH0:bench-result.txt</code></td>
+<td>the processor, cores, memory and the 13 results; no names or serial
+numbers</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) every test against a Pi 5 with a word; 2) one
+mark per reference machine; 3) BENCH SAVE writes the file; 4) the file
+is anonymous. <strong>Please send the file</strong> (or a photo): it
+becomes the first measured line for your PC.</p>
+<h2 id="4ab-the-neo-sysinfo-window-4-december-2026-step-422">4ab. The
+Neo SysInfo window (4 December 2026, step 422)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BENCH</code>, wait for the verdict</td>
+<td>the <em>Neo SysInfo</em> window opens by itself, with your processor
+at the top</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Look at the bars</td>
+<td><em>This PC</em> in colour, then QEMU, Pi 5, Zen 2, Intel, each with
+a number such as <code>3.1x</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Close it, then Neo › Neo SysInfo in the menu bar</td>
+<td>the same window comes back without a new BENCH</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Help › Help, click the BENCH line (step 424)</td>
+<td>BENCH runs in Neo DOS, then the window opens</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the window opens after BENCH; 2) bars against
+the four references; 3) the Neo menu brings it back. <strong>A photo of
+the window</strong> on your PC helps most.</p>
+<h2
+id="4ac-bench-standard-to-compare-with-linux-4-december-2026-step-423">4ac.
+BENCH STANDARD, to compare with Linux (4 December 2026, step 423)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BENCH STANDARD</code></td>
+<td>six or seven lines: cpu (1 thread and all), memory write and read,
+threads, fileio write and read, each with a number and a Linux
+command</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>If the PC also runs Linux: <code>sysbench cpu run</code> there</td>
+<td>a number of events a second close to Neo's cpu line (a few percent
+apart)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) all lines with numbers; 2) the cpu line near
+Linux's. <strong>A photo of both</strong> says whether Neo's numbers can
+be trusted.</p>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

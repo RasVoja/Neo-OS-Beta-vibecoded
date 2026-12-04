@@ -23,7 +23,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 | Jezgro i programi | Tvrđava na x86_64 i AArch64, korisnički programi, portovi, ovlašćenja | Genode na seL4 | Obnova, Hronos, Brava |
 | Pokretanje i drajveri | ISO za BIOS i UEFI, sto na GOP ekranu, USB tastatura i miš, PCI, ACPI | Prvo paljenje na pravim PC-jima | Mrežni servisi (prikaz veba, udaljeni folderi, SMB, WebDAV), drajveri samo za nađene uređaje, mreža, zvuk, diskovi, Raspberry Pi 5 (glavni ARM cilj) i Pi 4 |
 | Radna površina | Prvi prozor, pločice Sat, Merač i Kalkulator, Dijana, Neo DOS 0.6 | Kompozitor, Pločice, Polica i Traka | Neo Kit, Neo Srebro, Prvi Sto, promena jezika u radu, Otvoreni prevod |
-| Programi | | | Ormar Pro, Album (gThumb), FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), DreamCatcher, Kanal (FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), kancelarija, pošta, veb |
+| Programi | | | Ormar Pro, Album (gThumb), NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), DreamCatcher, Kanal (FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), kancelarija, pošta, veb |
 | Igre | | | Naše Neo igre (sa Školskim zvonom), Flatpak igre, Arkada (MAME, DOSBox, ScummVM, RetroArch, ZX Spectrum) |
 | Muzika | | | HippoPlayer, qBittorrent, Hydrogen, treker, beatmaker |
 | Pomoć | Beta priručnik, HTML i PDF vodič | | Program Pomoć, F1, slike pravog ekrana |
@@ -113,7 +113,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 
 **Aplikacije (prvo P0)**
 - Ormar (fajlovi, dva panela), Domar (zadaci i temperatura), Mapa, Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Vidik (veb), Album, Gramofon, Bioskop, Rokovnik, Ključar, Arkada (emulatori i boxovi, sa emulatorom Classic Mac-a: [SYSTEM7-REFERENCE.sr.md](SYSTEM7-REFERENCE.sr.md)), Vremeplov, Listaj.
-- Dodato u novembru 2026: HippoPlayer kao audio engine, qBittorrent, Hydrogen i beatmaker, razmena sa trekerom ([MUSIC.sr.md](MUSIC.sr.md)); FilmCraft (video editor, zasnovan na Kdenlive-u), PhotoCraft (editor slika, zasnovan na GIMP-u i Inkscape-u) i Album (pregledač slika, zasnovan na gThumb-u) ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)).
+- Dodato u novembru 2026: HippoPlayer kao audio engine, qBittorrent, Hydrogen i beatmaker, razmena sa trekerom ([MUSIC.sr.md](MUSIC.sr.md)); NeoFilm (video editor, zasnovan na Kdenlive-u), NeoPhoto (editor slika, zasnovan na GIMP-u i Inkscape-u) i Album (pregledač slika, zasnovan na gThumb-u) ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)).
 - Gotove slobodne igre preko Flatpaka u Linux boxu: SuperTuxKart, 0 A.D., Luanti (Minetest), Frozen Bubble, Battle for Wesnoth; Arkada sa MAME-om, DOSBox-om, ScummVM-om, RetroArch-om i Spectrum kutijom (Fuse); **Školsko zvono**, Neo školska avantura i omaž Spectrum igri *Skool Daze*, sa pitanjima iz Neo Škole ([GAMES.sr.md](GAMES.sr.md)).
 - Svaki program pokazuje jednostavno ime i kaže na čemu je zasnovan, na splash ekranu, u „O programu”, u pomoći i u dokumentaciji ([APP-NAMES.sr.md](APP-NAMES.sr.md)).
 - **Neo Boing Platinum OS Lite za decu:** isti Lite sa profilom Dečja soba kao podrazumevanim, manjim skupom programa i zaključanim funkcijama za odrasle ([KIDS.sr.md](KIDS.sr.md)).
@@ -176,14 +176,14 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 
 **Više u svakom programu, ne više programa** (pravilo od 28. novembra 2026; detalji i zasluge u [MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md))
 - **Pravilo:** prvo proširi program, pa tek onda dodaj novi. Jedan Pregledač sa **dva web motora** (WebKit, i Servo ili Gecko po kartici kad stranica ne radi; po uzoru na Odyssey na MorphOS-u i Edge IE režim, 2021); **Arkada** sama bira ScummVM ili **FinalBurn Neo** (po uzoru na MorphOS paket Chrysalis i RetroArch, 2010).
-- **PhotoCraft režim pikselske umetnosti** sa ograničenim paletama i RAW uvozom (po uzoru na Deluxe Paint, Amiga, 1985, GrafX2, 1996, i SilkRAW na MorphOS-u); **Gramofon Produkcija** sa sintisajzerom, step sekvencerom i trekerom (po uzoru na ProTrekkr i Amiga trekere od 1987); zasebni Treker i bitmejker ulaze u nju.
+- **NeoPhoto režim pikselske umetnosti** sa ograničenim paletama i RAW uvozom (po uzoru na Deluxe Paint, Amiga, 1985, GrafX2, 1996, i SilkRAW na MorphOS-u); **Gramofon Produkcija** sa sintisajzerom, step sekvencerom i trekerom (po uzoru na ProTrekkr i Amiga trekere od 1987); zasebni Treker i bitmejker ulaze u nju.
 - **Domar, kartica Čišćenje, „Neo Metlar”** (po uzoru na WitchCleaner na MorphOS-u i BleachBit, 2008); **DreamCatcher tabele** sa vezama i bez SQL-a (po uzoru na MUIbase, Amiga, 1990-te); **Zaključaj folder** desnim klikom, šifrovano preko fscrypt (po uzoru na GiCryptoFileX na AROS One i Windows EFS, 2000).
 - Koraci kodiranja 251 do 257, oko 16 čovek-meseci.
 
 **Neo BASIC raste; tema ICE Look** (dodato 29. novembra 2026; detalji i zasluge u [NEO-BASIC.sr.md](NEO-BASIC.sr.md) i [THEMES.sr.md](THEMES.sr.md))
 - **Iz SuperBASIC-a (Sinclair QL, 1984) [lite]:** `DEFine PROCedure` i `FuNction` sa `LOCal`, petlje `REPeat` sa imenom sa `EXIT` i `NEXT`, `FOR` preko opsega, `SELect ON`, sečenje sa `TO`, ključne reči koje smeš da skratiš prikazane velikim slovima, `WHEN ERRor`.
 - **Iz Toolkit II (QJump, od 1986) [lite]:** `OPEN_NEW`, `FOPEN` i podaci o fajlu, direktan pristup, `WCOPY`, `WDEL`, `WREN` po šablonu, `PRINT_USING` i `FDEC$`, `EX`, `JOBS`, `RJOB`, `ED`, `ALTKEY`, `ERR_xx`, `EXTRAS`; matrice po QL Math Package-u.
-- **Iz NextBASIC-a (ZX Spectrum Next, od 2017) i BASIC-a 65 (MEGA65, 2020, iz Commodore BASIC-a 7.0, 1985) [lite]:** `DEFPROC`, `DO`/`LOOP`, `TRAP`, `HELP` posle greške, podeljeni uređivač sa 40/64/85 kolona, `RENUM` koji ispravlja reference, `SPRITE` sa `SPRITE EDIT` u PhotoCraft-u, `PLAY` preko Gramofona, naredbe sa tačkom za Neo DOS, **taster za zamrzavanje** u Neo BASIC-u i Arkadi (po MEGA65 Freezer-u i Multiface-u, 1986).
+- **Iz NextBASIC-a (ZX Spectrum Next, od 2017) i BASIC-a 65 (MEGA65, 2020, iz Commodore BASIC-a 7.0, 1985) [lite]:** `DEFPROC`, `DO`/`LOOP`, `TRAP`, `HELP` posle greške, podeljeni uređivač sa 40/64/85 kolona, `RENUM` koji ispravlja reference, `SPRITE` sa `SPRITE EDIT` u NeoPhoto-u, `PLAY` preko Gramofona, naredbe sa tačkom za Neo DOS, **taster za zamrzavanje** u Neo BASIC-u i Arkadi (po MEGA65 Freezer-u i Multiface-u, 1986).
 - **ICE Look [lite]:** izborna tema po QL ICE-u (Eidersoft, 1985) i QJump Pointer Environment-u: boje papira, mastila, trake i okvira, palete ICE 4 i ICE 8, četvrtasti prozori sa gedžetima Pomeri, Veličina, Uspavaj i Esc, font Neo QL. **SymbOS Look [lite]:** sivi ispupčeni prozori, dugme Start i traka zadataka, kompaktne ikone, po SymbOS-u (Prodatron, Amstrad CPC, 2006). Iz SymbOS-a i: **pločice kao zasebni zadaci** koji sa stolom razgovaraju porukama, i prozori opisani kao podaci.
 - Koraci kodiranja 258 do 269, oko 20 čovek-meseci. Bez novih programa.
 
@@ -265,7 +265,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Zvuci tema [lite]:** po jedan komplet zvukova za temu, naši snimci. Prvi deo audio drajvera je urađen (korak 146, HD Audio, `SOUND TEST`); sami kompleti sada nisu u planu. Koraci 600 do 611, oko 7,6 čovek-meseci.
 
 **Video, delatnost današnjice** (dodato 29. novembra 2026; detalji u [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md))
-- **FilmCraft je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
+- **NeoFilm je podrazumevani video program [lite]**, sa profesionalnim putem u sebi, ne u novom programu. Jedan video, tri posla: **FFV1** (original bez gubitka za montažu i arhivu), **ProRes ili DNxHR proksiji** (glatko sečenje), **AV1** (objava na vebu i YouTube-u).
 - **Montaža preko proksija [lite]:** proksiji se prave u pozadini za 4K ili na sporim mašinama, sečeš na njima, a izvoz čita originale u punoj rezoluciji; prekidač *Proksi / Original* iznad pregleda.
 - **Kodeci odmah po instalaciji [lite]:** H.264, H.265/HEVC, AV1, VP9, FFV1 i DNxHR čitanje i pisanje, ProRes čitanje (i pisanje kao proksi), preko FFmpeg-a i MLT-a; provera licenci za H.264 i H.265 pre prvog izdanja.
 - **Hardversko kodiranje i dekodiranje [lite]:** Intel Arc B580 sa AV1 kodiranjem (VA-API i oneVPL, `xe` drajver), AMD preko VA-API-ja, NVIDIA NVENC (uz NVIDIA drajver), procesor kao rezerva (SVT-AV1, x264, x265); motor koji radi prikazan je u jednom redu.
@@ -404,7 +404,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | --- | --- |
 | Sve igre ([GAMES.sr.md](GAMES.sr.md)) | Softverske verzije; Warblade Neo čeka licencu |
 | Arkada | Emulatori: MAME, DOSBox, ScummVM, RetroArch, FS-UAE, Classic Mac; plus igre otvorenog koda preko Flatpaka |
-| Paket Radionica (video, foto, crtanje) | FilmCraft (Kdenlive), PhotoCraft (GIMP i Inkscape), Album (gThumb) |
+| Paket Radionica (video, foto, crtanje) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb) |
 | Studijske zvučne mogućnosti | HippoPlayer, qBittorrent, Hydrogen, treker, beatmaker ([MUSIC.sr.md](MUSIC.sr.md)) |
 | Neo škola, Neo Karte, Neo BASIC, kurs jezika, vesti, veza sa telefonom | Isti programi, na običnom hardveru (demoi već u `docs/html/sr/demo`) |
 | Claude pomoć | **Daleka budućnost, nije garantovano.** Nije u planu za Lite; demo samo pokazuje ideju |
@@ -432,7 +432,7 @@ Ovo su inženjerske procene za planiranu radnu površinu Lite 1.0, izvedene iz o
 | Otvorenih prozora pre nego što išta uspori | oko 15–20 | oko 40 | 50 i više |
 | Pokretanje izvornog Neo programa (Ormar, Pero, Abakus) | manje od 1 s | manje od 0,3 s | manje od 0,3 s |
 | Memorija za sto i nekoliko programa | oko 400–600 MB | oko 400–600 MB | oko 400–600 MB |
-| Programi iz Linux boxa (Flatpak) | kancelarija, pregledač sa desetak kartica, Album (gThumb), PhotoCraft (GIMP) bez problema; FilmCraft (Kdenlive) 1080p uz proxy fajlove; 3–4 teška programa istovremeno | svi; FilmCraft 4K uz proxy fajlove | svi; FilmCraft 4K, renderovanje na grafičkoj kartici |
+| Programi iz Linux boxa (Flatpak) | kancelarija, pregledač sa desetak kartica, Album (gThumb), NeoPhoto (GIMP) bez problema; NeoFilm (Kdenlive) 1080p uz proxy fajlove; 3–4 teška programa istovremeno | svi; NeoFilm 4K uz proxy fajlove | svi; NeoFilm 4K, renderovanje na grafičkoj kartici |
 | Igre | Frozen Bubble, Wesnoth i Neo 2D igre punom brzinom; SuperTuxKart i Luanti 720p–1080p na niskim podešavanjima, 30–60 fps; 0 A.D. male mape | SuperTuxKart i Luanti 1080p na srednjim; 0 A.D. srednje mape | 1080p–1440p na visokim |
 | Arkada (emulatori) | DOSBox, ScummVM, FS-UAE (Amiga 500 i 1200) punom brzinom; MAME za većinu igara iz 1980-ih i ranih 1990-ih; RetroArch do PlayStation 1 | MAME za skoro sve 2D igre; RetroArch do Nintendo 64 i Dreamcast | do PlayStation 2 i GameCube u većini igara |
 | Lokalni modeli („Pitaj Neo”, govor) | govor sa malim modelima; jezički model od 1–3 B, nekoliko tokena u sekundi | model od 3–4 B, oko 8–12 tokena u sekundi | model od 7–8 B, oko 6–10 tokena u sekundi na procesoru, brže na grafičkoj kartici |
@@ -470,7 +470,7 @@ Na posebnoj strani, [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md), uz svaku sta
 20. Instaler koji ceo plan pokaže običnim rečenicama i može da vrati ono što je dodao
 21. Pokretanje sistema koje možeš da pročitaš, izmeniš i vratiš: meni pri pokretanju i Uređivač pokretanja sa cenom svakog reda
 22. Tvoja podešavanja kao verzije: podešavanja svakog programa u njegovom `ENV:` folderu, deset verzija unazad, ažuriranje ih nikad ne dira
-23. Jedan video, tri posla: original bez gubitka, proksiji i AV1 objava u FilmCraft-u, *Konvertuj u…* desnim klikom na bilo koji video
+23. Jedan video, tri posla: original bez gubitka, proksiji i AV1 objava u NeoFilm-u, *Konvertuj u…* desnim klikom na bilo koji video
 24. Vremeplov: vraćanje koje pokaže prošlost pre nego što odeš tamo (Sto tada i sada, spisak promena), dve potvrde i povratna karta, u fajlu koji svaki sistem može da otvori
 25. Pomoć koja zna odakle dolaziš: jedna pretraga za pomoć, menije, Podešavanja i fajlove, i strane *Ako prelazite sa…* za Windows, Mac, Linux, Amigu i 8-bitne klasike
 26. Deljenje među ljudima bez oblaka i bez naloga, blizu ili daleko, čak i bez interneta (Dodaj dalje i Košnica), uz uklanjanje podataka sa slika pre nego što išta ode

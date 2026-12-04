@@ -46,7 +46,7 @@ Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računa
 | 526 | **USB ključevi i diskovi:** USB mass storage (Bulk-Only, pa UAS) na xHCI drajveru; ključ se pojavi kao `USB0:` kad se uključi, na Amiga način, i bezbedno se skida sa `DISMOUNT USB0:` ili sa Trake | 2 čovek-meseca |
 | 527 | **FAT32 i exFAT, čitanje i pisanje**, da `COPY TEMP:rec-01-* USB0:` stavi snimak na ključ koji čitaju Windows, macOS, Linux, telefoni i televizori; zatim `RECORD 60 USB0:` snima direktno na njega. NTFS čitanje i pisanje dolazi preko Linux domena za drajvere (ntfs3) kad stigne Linux kutija | 2,5 čovek-meseca |
 | 528 | **Snimanje sa Stola:** *Snimi ekran* u Neo meniju, **Neo + Shift + R** pokreće i zaustavlja, **Neo + Shift + G** hvata jednu sliku; crvena tačka i vreme na Traci; prozor, deo ekrana ili jedan monitor umesto celog ekrana; Dijana kaže gde je fajl otišao | 1,5 čovek-mesec |
-| 529 | **Video u sistemu:** MP4 sa H.264 ili AV1 koji piše sam Neo, na koderu grafičke karte gde ga ima (Intel Arc AV1 i H.264, AMD VCN, NVIDIA NVENC, Raspberry Pi 5 u softveru), FFV1 bez gubitka za FilmCraft; QOI slike ostaju rezerva koja uvek radi | 4 čovek-meseca |
+| 529 | **Video u sistemu:** MP4 sa H.264 ili AV1 koji piše sam Neo, na koderu grafičke karte gde ga ima (Intel Arc AV1 i H.264, AMD VCN, NVIDIA NVENC, Raspberry Pi 5 u softveru), FFV1 bez gubitka za NeoFilm; QOI slike ostaju rezerva koja uvek radi | 4 čovek-meseca |
 | 530 | **Za testere:** klikovi i tasteri prikazani na snimku, zvuk iz računara i sa mikrofona, i *Test izveštaj*: jedan folder sa snimkom, `BOOTLOG`, `VER` i spiskovima hardvera, spreman za kopiranje na ključ ili slanje | 2 čovek-meseca |
 | 531 | **Za gejmere i strimere:** *Sačuvaj poslednjih 30 sekundi* (snimak koji se drži u memoriji, Neo + Shift + S), snimanje igre punom brzinom na koderu grafičke karte; strimovanje i scene ostaju u **Emisiji** (OBS Studio), koja dobija iste tastere | 2 čovek-meseca |
 
@@ -54,6 +54,6 @@ Koraci 526 do 531: oko **14 čovek-meseci**. Koraci 520 do 525 su uzeli oko 220 
 
 ## Gde se uklapa
 
-- Jedan program za jedan posao ([APP-NAMES.sr.md](APP-NAMES.sr.md)): brzi snimač je funkcija sistema (Neo DOS, Neo meni i tasteri), kao `GRAB`; **Emisija** (OBS Studio) ostaje program za strimovanje i scene, a **FilmCraft** za montažu ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)).
+- Jedan program za jedan posao ([APP-NAMES.sr.md](APP-NAMES.sr.md)): brzi snimač je funkcija sistema (Neo DOS, Neo meni i tasteri), kao `GRAB`; **Emisija** (OBS Studio) ostaje program za strimovanje i scene, a **NeoFilm** za montažu ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)).
 - DeLorean nikad ne pravi kopiju `TEMP:` osim ako to štikliraš ([BACKUP.sr.md](BACKUP.sr.md)); podešavanja ostaju u `ENV:` ([ADVANCED.sr.md](ADVANCED.sr.md)).
 - Neo DOS: [NEO-DOS.sr.md](NEO-DOS.sr.md). Testiranje na pravom PC-ju: [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md).

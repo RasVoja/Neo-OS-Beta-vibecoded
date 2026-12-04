@@ -279,7 +279,7 @@ For people who lay out pages: a clean, minimal, precise workspace.
 | --- | --- | --- | --- |
 | P1 | **White page on grey pasteboard** | Documents are white pages on a light grey pasteboard; no wallpaper, no colourful frames | Calamus (Ditek and DMC, Atari ST, 1987) |
 | P2 | **Precise tool panels** | Tool panels docked at the sides with number fields in mm, pt and cicero, small exact icons | Calamus and Calamus SL (Atari ST, 1987 and 1990s; to be checked) |
-| P3 | **Rulers and guides** | Rulers, guides and a baseline grid in Pero's page view and in PhotoCraft, drawn in thin, calm lines | Calamus (1987); Atari ST as a DTP machine (late 1980s) |
+| P3 | **Rulers and guides** | Rulers, guides and a baseline grid in Pero's page view and in NeoPhoto, drawn in thin, calm lines | Calamus (1987); Atari ST as a DTP machine (late 1980s) |
 | P4 | **Colour stays true** | The theme itself is neutral grey and white, so it never tints what you see in a picture or on a page | DTP practice (1980s on) |
 
 ### Ideas for the default look (proposed, not decided)
@@ -429,7 +429,7 @@ Also planned together with the Neo BASIC demo ([NEO-BASIC.md](NEO-BASIC.md)): th
 | 321 | Frost: blurred panels, the full-screen launcher, the two dock modes, the side control panel, animations with *Reduced motion* checks |
 | 322 | GEM Look: grey and green desks, GEM windows and gadgets, menus that drop on touch, the Neo GEM font, TOS 2 touches |
 | 323 | MiNT Look: 3D objects and colour icons, the iconify gadget, title-bar styles and the window list |
-| 324 | Press Desk: the pasteboard, docked tool panels with mm, pt and cicero, rulers and guides in Pero and PhotoCraft; then all nine looks in the theme picker, help pages, nine tabs in the themes demo and the video at the next milestone |
+| 324 | Press Desk: the pasteboard, docked tool panels with mm, pt and cicero, rulers and guides in Pero and NeoPhoto; then all nine looks in the theme picker, help pages, nine tabs in the themes demo and the video at the next milestone |
 | 376 | Lilac Pad: the lilac palette with dark and colour-blind variants, round four-colour buttons with labels, L and R tab switching in Neo Kit, the optional tilted floor backdrop with the *Reduced motion* check, the sounds |
 | 377 | Turbo Black: two modes in one theme file (8-bit and 16-bit), the grid backdrop and chrome title bars, the Neo wide title font, the three and six button pad maps |
 | 378 | Night Cat: the palette with its purple variant, heavy bevels and gradients in the compositor, the keypad overlay panel (each program's overlay is a small file in its bundle), the light show as Concert mode default |

@@ -16,7 +16,7 @@
 
 ## Names
 
-Taken from the specification; the rows from FilmCraft down are the November 2026 additions.
+Taken from the specification; the rows from NeoFilm down are the November 2026 additions. NeoFilm and NeoPhoto were called FilmCraft and PhotoCraft until 4 December 2026 ([CREATIVE-APPS.md](CREATIVE-APPS.md), Names).
 
 | Neo name | Does | Based on |
 | --- | --- | --- |
@@ -36,8 +36,8 @@ Taken from the specification; the rows from FilmCraft down are the November 2026
 | Arcade | games, retro | RetroArch, libretro, MAME, DOSBox, ScummVM, FS-UAE |
 | Neo BASIC | first programs | SmallBASIC core, grown with SuperBASIC, Toolkit II, NextBASIC and BASIC 65 ideas ([NEO-BASIC.md](NEO-BASIC.md)) |
 | Time Traveller (was Keeper, then DeLorean in the plan) | backup and restore ([BACKUP.md](BACKUP.md)) | tar and zstd, PAR2, Btrfs snapshots; ideas from Amiga Backup 3 and Time Machine |
-| FilmCraft | video editing, the default video program: proxies, FFV1 master, AV1 delivery, hardware encoding (see [CREATIVE-APPS.md](CREATIVE-APPS.md)) | Kdenlive and MLT, FFmpeg (later a Neo Kit interface) |
-| PhotoCraft | image editing and drawing | GIMP and Inkscape (later a Neo Kit interface) |
+| NeoFilm | video editing, the default video program: proxies, FFV1 master, AV1 delivery, hardware encoding (see [CREATIVE-APPS.md](CREATIVE-APPS.md)) | Kdenlive and MLT, FFmpeg (later a Neo Kit interface) |
+| NeoPhoto | image editing and drawing | GIMP and Inkscape (later a Neo Kit interface) |
 | Tracker (now a mode of Gramophone) | module music, inside Gramophone's Production mode, not a separate program since 28 November 2026 ([MORE-IN-EACH.md](MORE-IN-EACH.md)) | libopenmpt, with ideas from Schism Tracker, MilkyTracker and ProTrekkr |
 | Drums | drum machine | Hydrogen |
 | Torrent | downloads | qBittorrent |
