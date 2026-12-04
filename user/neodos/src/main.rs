@@ -2217,7 +2217,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory speed (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2240,7 +2240,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -2498,14 +2498,183 @@ fn bench_run(mut round: impl FnMut() -> u64) -> u64 {
     bytes / micros.max(1)
 }
 
-/// BENCH: mixed memory tests (the owner's ask, 30.11.2026: "dosta memcopy
-/// testova mixed"): copies of every size from the processor's nearest
-/// cache to main memory, aligned and not, a fill, a read and many small
-/// copies of random size, as programs really do. RAM: and RAD: are
-/// memory, so their speed follows these numbers. Inspired by: SysInfo
-/// (Amiga, 1990s), AIDA64 cache and memory benchmark (PC, 2010), mbw
-/// (Linux, 2006).
-fn bench() {
+/// The tests BENCH runs: ten of memory (MB/s) and three of the processor
+/// (millions of operations a second), with a short key for BENCH SAVE.
+const BENCH_TESTS: [(&str, &str); 13] = [
+    ("copy4k", "Copy 4 KiB     (cache L1)"),
+    ("copy64k", "Copy 64 KiB    (cache L2)"),
+    ("copy1m", "Copy 1 MiB     (cache L3)"),
+    ("copy16m", "Copy 16 MiB    (RAM)"),
+    ("copy1m_odd", "Copy 1 MiB not aligned (+1/+3)"),
+    ("copy16m_odd", "Copy 16 MiB not aligned (+1/+3)"),
+    ("small", "Small copies 1-256 B, random"),
+    ("fill", "Fill 16 MiB    (write)"),
+    ("read", "Read 16 MiB    (sum)"),
+    ("back", "Copy 16 MiB backwards (overlap)"),
+    ("int", "Integer, one processor"),
+    ("float", "Float (software), one processor"),
+    ("all", "Integer, all processors"),
+];
+
+/// The reference machines (step 420): every result is set against them.
+/// QEMU is measured on the CI machine; the others are estimates from
+/// QEMU and published memcpy and Dhrystone ratios until testers send
+/// `BENCH SAVE` files (docs/SYSINFO-BENCH.md), then they are replaced by
+/// what real machines measured.
+const BENCH_REFS: [(&str, [u64; 13]); 4] = [
+    ("QEMU (CI)", [2390, 1560, 1480, 1340, 2820, 2750, 790, 2320, 2150, 1540, 1080, 6, 6400]),
+    ("Raspberry Pi 5", [7170, 4680, 4440, 4020, 8460, 8250, 2370, 6960, 6450, 4620, 2700, 15, 10800]),
+    ("AMD Zen 2 (TR 3945WX)", [19120, 12480, 11840, 10720, 22560, 22000, 6320, 18560, 17200, 12320, 8640, 48, 120960]),
+    ("Intel 10th gen laptop", [14340, 9360, 8880, 8040, 16920, 16500, 4740, 13920, 12900, 9240, 7560, 42, 37800]),
+];
+/// The reference each test and the mark are read against: Raspberry Pi 5.
+const BENCH_BASE: usize = 1;
+
+/// The last results, for BENCH SAVE.
+static mut BENCH_LAST: [u64; 13] = [0; 13];
+
+/// log2(x) in 1/65536 steps, for the geometric mean without a FPU.
+fn log2_q16(x: u64) -> i64 {
+    if x == 0 {
+        return 0;
+    }
+    let n = 63 - x.leading_zeros() as i64;
+    // The mantissa in [1, 2) as Q32, then one bit of the fraction per square.
+    let mut m: u128 = if n >= 32 { (x >> (n - 32)) as u128 } else { (x << (32 - n)) as u128 };
+    let mut frac = 0i64;
+    for bit in (0..16).rev() {
+        m = (m * m) >> 32;
+        if m >= 2 << 32 {
+            m >>= 1;
+            frac |= 1 << bit;
+        }
+    }
+    (n << 16) | frac
+}
+
+/// 2^(q / 65536) for q >= 0, as an integer times 1000.
+fn exp2_q16_milli(q: i64) -> u64 {
+    const ROOTS: [u64; 16] = [
+        6074001000, 5107605667, 4683695048, 4485121744, 4389014833, 4341736423, 4318288544, 4306612134, 4300785774,
+        4297875550, 4296421177, 4295694175, 4295330720, 4295149004, 4295058149, 4295012722,
+    ];
+    let q = q.max(0);
+    let mut v: u128 = 1000 << 32;
+    for (i, r) in ROOTS.iter().enumerate() {
+        if q & (1 << (15 - i)) != 0 {
+            v = (v * *r as u128) >> 32;
+        }
+    }
+    let int = (q >> 16).min(40) as u32;
+    ((v >> 32) as u64).saturating_mul(1 << int)
+}
+
+/// The geometric mean of `results` against reference `r`, times 1000.
+fn bench_mark(results: &[u64; 13], r: usize) -> u64 {
+    let refs = &BENCH_REFS[r].1;
+    let mut sum = 0i64;
+    let mut n = 0i64;
+    for (v, base) in results.iter().zip(refs) {
+        if *v == 0 || *base == 0 {
+            continue;
+        }
+        // log2(v / base) = log2(v * 2^20) - log2(base * 2^20), kept positive
+        // by adding 64 before the mean and taking it off after.
+        sum += log2_q16(*v << 20) - log2_q16(*base << 20) + (64 << 16);
+        n += 1;
+    }
+    if n == 0 {
+        return 0;
+    }
+    let mean = sum / n - (64 << 16);
+    if mean >= 0 {
+        exp2_q16_milli(mean)
+    } else {
+        // 2^-m = 1 / 2^m.
+        1_000_000 / exp2_q16_milli(-mean).max(1)
+    }
+}
+
+/// The word and the line for a speed (times 1000 against the Pi 5):
+/// SysInfo's way of making a number smile, with a Serbian touch.
+fn bench_band(milli: u64) -> (&'static str, &'static str, &'static str, &'static str) {
+    match milli {
+        0..=249 => ("puž", "snail", "Sporije od Fiće uzbrdo.", "Slower than a Fiat 600 uphill."),
+        250..=599 => ("kornjača", "tortoise", "Kao Galaksija posle ponoći.", "Like a Galaksija after midnight."),
+        600..=1499 => ("žustar", "brisk", "Taman kao Pi 5, ni brže ni sporije.", "About a Pi 5, no more, no less."),
+        1500..=3999 => ("brz", "quick", "Brže od Fiće nizbrdo.", "Faster than a Fiat 600 downhill."),
+        _ => ("raketa", "rocket", "Kao Galaksija na steroidima.", "Like a Galaksija on steroids."),
+    }
+}
+
+/// "1.3x" from a speed times 1000.
+fn times_text(milli: u64, buf: &mut [u8; 20]) -> &str {
+    let tenths = (milli + 50) / 100;
+    let mut i = buf.len();
+    let mut put = |b: u8| {
+        i -= 1;
+        buf[i] = b;
+    };
+    put(b'x');
+    put(b'0' + (tenths % 10) as u8);
+    put(b'.');
+    let mut whole = tenths / 10;
+    loop {
+        put(b'0' + (whole % 10) as u8);
+        whole /= 10;
+        if whole == 0 {
+            break;
+        }
+    }
+    core::str::from_utf8(&buf[i..]).unwrap_or("?")
+}
+
+/// Float work without a FPU (the user programs are built soft-float until
+/// the FPU profile, steps 496 to 503): a short polynomial and a divide.
+fn float_round() -> u64 {
+    let mut x = core::hint::black_box(1.000_1f64);
+    let mut acc = 0.0f64;
+    for _ in 0..64 {
+        acc += x * x * 0.5 - x / 3.0;
+        x += 0.000_01;
+    }
+    core::hint::black_box(acc);
+    // Five operations a turn, 64 turns.
+    320
+}
+
+/// Integer work: the kernel's Dhrystone-like round, here on one processor.
+fn int_round() -> u64 {
+    let mut a = [1u32, 3, 5, 7, 11, 13, 17, 19];
+    let mut x: u32 = 0x4E45_4F21;
+    for r in 0..1024u32 {
+        let i = (r & 7) as usize;
+        x = x.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        a[i] = a[i].wrapping_add(x >> 7) ^ a[(i + 3) & 7];
+        if a[i] & 1 == 0 {
+            x ^= a[i] << 3;
+        } else {
+            x = x.wrapping_sub(a[i] >> 2);
+        }
+        core::hint::black_box(&mut a);
+    }
+    core::hint::black_box(x);
+    1024 * 16
+}
+
+/// BENCH [SAVE]: mixed memory tests (the owner's ask, 30.11.2026: "dosta
+/// memcopy testova mixed"), then the processor (step 419): integer and
+/// float on one processor, integer on all of them. Each result is set
+/// against the reference machines with a word, and one mark is the
+/// geometric mean (step 420). SAVE writes an anonymous result file (step
+/// 421). Inspired by: SysInfo (Amiga, 1990s), AIDA64 (PC, 2010), mbw
+/// (Linux, 2006), sysbench (Linux, 2004).
+fn bench(arg: &str) {
+    let save = arg.trim().eq_ignore_ascii_case("save") || arg.trim().eq_ignore_ascii_case("sacuvaj");
+    if !arg.trim().is_empty() && !save {
+        println!("BENCH [SAVE]  (SAVE also writes an anonymous result file)");
+        return;
+    }
     const PAGES: u64 = 4096; // 16 MiB, the largest share
     const BIG: usize = (PAGES * 4096) as usize;
     let mut maps: [Option<*mut u8>; 2] = [None, None];
@@ -2527,8 +2696,9 @@ fn bench() {
     for (i, x) in src.iter_mut().enumerate() {
         *x = (i * 7 + i / 4096) as u8;
     }
-    println!("BENCH: memory, MB/s (a quarter of a second each; more is better)");
-    let mut results = [0u64; 10];
+    let base_name = BENCH_REFS[BENCH_BASE].0;
+    println!("BENCH: memory, MB/s (a quarter of a second each; more is better; against a {})", base_name);
+    let mut results = [0u64; 13];
     let copy = |dst: &mut [u8], src: &[u8], size: usize, d: usize, s: usize| -> u64 {
         // As many copies as make 1 MiB, then the time is looked at.
         let times = (1 << 20) / size + 1;
@@ -2538,20 +2708,12 @@ fn bench() {
         }
         (times * size) as u64
     };
-    let names = [
-        "Copy 4 KiB     (cache L1)",
-        "Copy 64 KiB    (cache L2)",
-        "Copy 1 MiB     (cache L3)",
-        "Copy 16 MiB    (RAM)",
-        "Copy 1 MiB not aligned (+1/+3)",
-        "Copy 16 MiB not aligned (+1/+3)",
-        "Small copies 1-256 B, random",
-        "Fill 16 MiB    (write)",
-        "Read 16 MiB    (sum)",
-        "Copy 16 MiB backwards (overlap)",
-    ];
     let mut seed: u32 = 0x4E454F21;
-    for (i, name) in names.iter().enumerate() {
+    let mut cores = 0u64;
+    for i in 0..BENCH_TESTS.len() {
+        if i == 10 {
+            println!("BENCH: processor, millions of operations a second");
+        }
         let r = match i {
             0 => bench_run(|| copy(dst, src, 4096, 0, 0)),
             1 => bench_run(|| copy(dst, src, 65536, 0, 0)),
@@ -2585,21 +2747,143 @@ fn bench() {
                 core::hint::black_box(sum);
                 BIG as u64
             }),
-            _ => bench_run(|| {
+            9 => bench_run(|| {
                 // memmove with overlap, as an editor moving text does.
                 dst.copy_within(0..BIG - 4096, 4096);
                 core::hint::black_box(&dst[4096]);
                 (BIG - 4096) as u64
             }),
+            10 => bench_run(int_round),
+            11 => bench_run(float_round),
+            _ => {
+                // The kernel runs the integer work on every processor.
+                let mut buf = [0u8; 128];
+                let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_BENCH_CORES, &mut buf).unwrap_or(0);
+                let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");
+                let field = |k: &str| {
+                    text.split_whitespace()
+                        .find_map(|w| w.strip_prefix(k))
+                        .and_then(|v| v.parse::<u64>().ok())
+                        .unwrap_or(0)
+                };
+                cores = field("cores=");
+                field("all=")
+            }
         };
         results[i] = r;
-        println!("  {:<32} {:>7}", name, r);
+        let rel = BENCH_REFS[BENCH_BASE].1[i];
+        let milli = if rel == 0 { 0 } else { r * 1000 / rel };
+        let mut t = [0u8; 20];
+        let (_, en, _, _) = bench_band(milli);
+        if i == 12 {
+            println!(
+                "  {:<32} {:>7}  {:>6}  {} ({} {})",
+                BENCH_TESTS[i].1,
+                r,
+                times_text(milli, &mut t),
+                en,
+                cores,
+                plural(cores as usize, "processor", "processors")
+            );
+        } else {
+            println!("  {:<32} {:>7}  {:>6}  {}", BENCH_TESTS[i].1, r, times_text(milli, &mut t), en);
+        }
     }
-    // One number to compare PCs: the average, as MB/s / 10.
-    let score = results.iter().sum::<u64>() / results.len() as u64 / 10;
+    // One number to compare PCs, as before: the average MB/s / 10.
+    let score = results[..10].iter().sum::<u64>() / 10 / 10;
     println!("Neo memory score: {} (average MB/s / 10).", score);
+    // The mark: the geometric mean against each reference (step 420).
+    println!("Neo mark (geometric mean of all 13 tests):");
+    for (r, (name, _)) in BENCH_REFS.iter().enumerate() {
+        let mut t = [0u8; 20];
+        println!("  {:<24} {:>7}", name, times_text(bench_mark(&results, r), &mut t));
+    }
+    let (sr, en, line_sr, line_en) = bench_band(bench_mark(&results, BENCH_BASE));
+    println!("{}: {}", tr("Ocena", "Verdict"), tr(line_sr, line_en));
+    let _ = (sr, en);
+    unsafe { *core::ptr::addr_of_mut!(BENCH_LAST) = results };
     let _ = neo_rt::unmap(a);
     let _ = neo_rt::unmap(b);
+    if save {
+        bench_save(&results, cores);
+    }
+}
+
+/// BENCH SAVE (step 421): a small text file anyone can send, with no
+/// names, serials or addresses: the processor's model, cores, memory,
+/// the OS build and the results. DH0: when it can be written, else RAM:.
+fn bench_save(results: &[u64; 13], cores: u64) {
+    let mut out = [0u8; 2048];
+    let mut n = 0;
+    let mut put = |s: &str| {
+        let b = s.as_bytes();
+        let k = b.len().min(out.len() - n);
+        out[n..n + k].copy_from_slice(&b[..k]);
+        n += k;
+    };
+    put("# Neo BENCH result, format 1 (docs/SYSINFO-BENCH.md).\n");
+    put("# Anonymous: no names, serial numbers or addresses. Send it freely.\n");
+    let mut ver = [0u8; 512];
+    let got = neo_rt::hardware(KEYBOARD, neo_rt::HW_VERSION, &mut ver).unwrap_or(0);
+    let ver = core::str::from_utf8(&ver[..got.min(512)]).unwrap_or("");
+    for l in ver.lines() {
+        if let Some(v) = l.strip_prefix("Neo Boing Platinum OS Lite ") {
+            put("os=");
+            put(v);
+            put("\n");
+        } else if let Some(v) = l.strip_prefix("Processor: ") {
+            put("cpu=");
+            put(v);
+            put("\n");
+        } else if let Some(v) = l.strip_prefix("Machine: ") {
+            put("machine=");
+            put(v);
+            put("\n");
+        }
+    }
+    let mut num = [0u8; 20];
+    put("processors=");
+    put(number_text(cores, &mut num));
+    put("\n");
+    for (i, (key, _)) in BENCH_TESTS.iter().enumerate() {
+        put(key);
+        put("=");
+        put(number_text(results[i], &mut num));
+        put("\n");
+    }
+    put("mark_pi5_milli=");
+    put(number_text(bench_mark(results, BENCH_BASE), &mut num));
+    put("\n");
+    let body = &out[..n];
+    let name = "bench-result.txt";
+    let (vol, label) = if writable(VOLUMES[DH0].1) { (DH0, "DH0:") } else { (2, "RAM:") };
+    let mut all = [0u8; 2048 + 32];
+    all[..name.len()].copy_from_slice(name.as_bytes());
+    all[name.len()..name.len() + body.len()].copy_from_slice(body);
+    match neo_rt::put(VOLUMES[vol].1, &all[..name.len() + body.len()], name.len()) {
+        Ok(_) => println!(
+            "Saved {}{} ({} bytes, anonymous): send it to the project, or add it to bench-results/ on GitHub.",
+            label,
+            name,
+            body.len()
+        ),
+        Err(e) => Shell::say_write_error(label, e),
+    }
+}
+
+/// A number as text without a heap.
+fn number_text(v: u64, buf: &mut [u8; 20]) -> &str {
+    let mut i = buf.len();
+    let mut v = v;
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (v % 10) as u8;
+        v /= 10;
+        if v == 0 {
+            break;
+        }
+    }
+    core::str::from_utf8(&buf[i..]).unwrap_or("?")
 }
 
 fn mem() {
@@ -4124,7 +4408,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("avail") {
         avail(arg);
     } else if is("bench") {
-        bench();
+        bench(arg);
     } else if is("temp") {
         temp(arg);
     } else if is("tour") {

@@ -2,7 +2,7 @@
 
 **English** · [Srpski](SYSINFO-BENCH.sr.md) · Plan, 30 November 2026 · **LOW priority** (after the ISO test and QL/ICE Look)
 
-*Plan page; only the first part is coded. Steps 419 to 424 ([lite]).*
+*Plan page; steps 419 to 421 are coded (4 December 2026), 422 to 424 to come ([lite]).*
 
 Today `BENCH` in Neo DOS runs ten mixed memory tests and gives one "Neo memory score" (PR #138). The owner wants it to become what SysInfo was on the Amiga: numbers you can **compare**, words that make you **smile**, and a **nice window**.
 
@@ -31,3 +31,13 @@ Inspired by: SysInfo by Nic Wilson (Amiga, 1990s; Dhrystones, MIPS, bars against
 | 424 | Docs SR+EN, Help page, demo HTML page; video only at a milestone | 0.2 person-months |
 
 Total about **2.2 person-months**. Next free step after this: 425.
+
+## Coded (4 December 2026): steps 419, 420 and 421
+
+| Step | Done now |
+| --- | --- |
+| 419 | `BENCH` runs three processor tests after the ten memory tests: an integer loop in the manner of Dhrystone and a float test on one processor, and the same integer work on every processor at once as kernel jobs (hardware call 13, `cores=N one=X all=Y`). Float is software until the FPU profile (steps 496 to 503), and the line says so |
+| 420 | Reference table in Neo DOS: QEMU (measured on the CI machine), Raspberry Pi 5, AMD Zen 2 (TR 3945WX), Intel 10th gen laptop (**estimates** until testers send results). Each line shows the number, the speed against a Pi 5 (1.0x) and a word (snail, tortoise, brisk, quick, rocket); at the end the **Neo mark**, the geometric mean of all 13 tests against each reference, and a verdict line in SR or EN (*Brže od Fiće nizbrdo*, *Kao Galaksija na steroidima*) |
+| 421 | `BENCH SAVE` writes `bench-result.txt` to DH0: (RAM: when DH0: is read-only): build, processor model, cores, threads, memory, the 13 results, the mark; no names, serials or addresses. The public repo gets `bench-results/` with a how-to in SR and EN and the first file (QEMU, 4 processors) |
+
+Next: 422 the *Neo SysInfo* window, 423 the sysbench-style part, 424 Help page and demo.

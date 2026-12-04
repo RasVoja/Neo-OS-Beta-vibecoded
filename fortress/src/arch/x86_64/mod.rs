@@ -57,6 +57,13 @@ pub fn boot_ms() -> Option<u64> {
     (per > 0).then(|| (rdtsc() - BOOT_TSC.load(core::sync::atomic::Ordering::Relaxed)) / per)
 }
 
+/// Microseconds since the kernel's first line, for BENCH's multi-core
+/// run (step 419); None before the timer is measured.
+pub fn boot_us() -> Option<u64> {
+    let per = TSC_PER_MS.load(core::sync::atomic::Ordering::Relaxed);
+    (per > 0).then(|| (rdtsc() - BOOT_TSC.load(core::sync::atomic::Ordering::Relaxed)) * 1000 / per)
+}
+
 /// Milliseconds from power-on (or reset) to the kernel's first line: the
 /// firmware and the boot loader. The counter starts at 0 at reset on
 /// every x86-64 PC; under a virtual machine it is the machine's run time.

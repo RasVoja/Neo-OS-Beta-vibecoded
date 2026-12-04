@@ -486,9 +486,15 @@ expect "^RAD:  available: [0-9]* MiB free to write (in memory, grows as needed).
 expect "^RAM: holds [0-9]* KiB, RAD: [0-9]* KiB"
 # BENCH: ten mixed memory tests and one score (the owner's ask, 30.11.2026).
 expect "^BENCH: memory, MB/s"
-expect "^  Small copies 1-256 B, random *[1-9][0-9]*$"
-expect "^  Copy 16 MiB backwards (overlap) *[1-9][0-9]*$"
+expect "^  Small copies 1-256 B, random *[1-9][0-9]*  *[0-9]*\.[0-9]x  [a-z]*$"
+expect "^  Copy 16 MiB backwards (overlap) *[1-9][0-9]*  *[0-9]*\.[0-9]x  [a-z]*$"
 expect "^Neo memory score: [1-9][0-9]* (average MB/s / 10)."
+# Steps 419 and 420: the processor tests, against the references, a mark.
+expect "^BENCH: processor, millions of operations a second"
+expect "^  Integer, one processor *[1-9][0-9]*  *[0-9]*\.[0-9]x"
+expect "^  Integer, all processors *[1-9][0-9]*  *[0-9]*\.[0-9]x  [a-z]* ([1-9][0-9]* processors\?)$"
+expect "^  Raspberry Pi 5 *[0-9]*\.[0-9]x$"
+expect "^Verdict: "
 expect "^[0-9]* processes: [0-9]* programs, [0-9]* in the kernel"
 expect "  neodos  *running  *program"
 expect "bootlg: unknown command or program. Did you mean BOOTLOG?"
@@ -1067,6 +1073,20 @@ expect "^Гозба: јагње"
 expect "^Позадина: Вашар"
 expect "^Чика Бре се одмара."
 expect "^Коло креће после 30 s."
+# Step 421: BENCH SAVE writes the anonymous result file (RAM: when DH0:
+# is read-only), with the processor, the tests and the mark.
+extra="-smp 2"
+input='bench save\rtype ram:bench-result.txt\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "BENCH SAVE: exit status $status, expected 33"
+expect "^Saved RAM:bench-result.txt ([0-9]* bytes, anonymous)"
+expect "^# Anonymous: no names, serial numbers or addresses."
+expect "^processors=2$"
+expect "^int=[1-9][0-9]*$"
+expect "^all=[1-9][0-9]*$"
+expect "^mark_pi5_milli=[1-9][0-9]*$"
 # Step 596: RECNIK DODAJ keeps the user's word on DH0:, RECNIK LISTA lists
 # it; after a restart in the look, the word of the day greets in Cyrillic
 # and the added word is found.

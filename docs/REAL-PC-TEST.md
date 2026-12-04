@@ -439,6 +439,17 @@ The same as a list: 1) the Help pull-down has Rečnik; 2) it shows the word of t
 
 The same as a list: 1) three new sounds; 2) the frula at start; 3) Kolo after the rest you chose; 4) the mouse ends it; 5) both can be turned off.
 
+## 4aa. BENCH against other machines (4 December 2026, steps 419 to 421)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BENCH` | the ten memory lines, then three processor lines; each has a number, a speed such as `1.5x` (against a Pi 5) and a word |
+| 2 | Look at the end | *Neo mark* against QEMU, Pi 5, Zen 2 and Intel, and a *Verdict* line |
+| 3 | `BENCH SAVE` | `Saved DH0:bench-result.txt (... bytes, anonymous)` |
+| 4 | `TYPE DH0:bench-result.txt` | the processor, cores, memory and the 13 results; no names or serial numbers |
+
+The same as a list: 1) every test against a Pi 5 with a word; 2) one mark per reference machine; 3) BENCH SAVE writes the file; 4) the file is anonymous. **Please send the file** (or a photo): it becomes the first measured line for your PC.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
