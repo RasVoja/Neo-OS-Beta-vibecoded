@@ -418,6 +418,15 @@ The same as a list: 1) the look has its own boot screen and lines; 2) BOOTLOG sh
 
 The same as a list: 1) you add a word; 2) the list shows it; 3) the word of the day stays all day; 4) the look greets with it; 5) your word lasts over a restart.
 
+## 4y. Rečnik in the menu bar (4 December 2026, step 597)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Click *Pomoć · Help* in the menu bar at the top | three items: Help, First steps, Rečnik (in Cyrillic in the look) |
+| 2 | Click *Rečnik* | Neo DOS comes to the front with `RECNIK DANA` and the word of the day; Dijana says it waits in Neo DOS |
+
+The same as a list: 1) the Help pull-down has Rečnik; 2) it shows the word of the day in Neo DOS.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

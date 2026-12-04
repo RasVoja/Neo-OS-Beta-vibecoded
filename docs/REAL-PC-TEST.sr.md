@@ -418,6 +418,15 @@ Isto kao lista: 1) izgled ima svoj ekran i redove pri pokretanju; 2) BOOTLOG ih 
 
 Isto kao lista: 1) dodaješ reč; 2) lista je pokazuje; 3) reč dana ostaje ceo dan; 4) izgled pozdravlja sa njom; 5) tvoja reč ostaje posle restarta.
 
+## 4y. Rečnik u traci menija (4. decembar 2026, korak 597)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Klikni *Pomoć* u traci menija gore | tri stavke: Pomoć, Prvi koraci, Rečnik (u ovom izgledu na ćirilici) |
+| 2 | Klikni *Rečnik* | Neo DOS dolazi napred sa `RECNIK DANA` i rečju dana; Dijana kaže da reč čeka u Neo DOS-u |
+
+Isto kao lista: 1) meni Pomoć ima Rečnik; 2) on pokazuje reč dana u Neo DOS-u.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

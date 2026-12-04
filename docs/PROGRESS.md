@@ -2655,7 +2655,7 @@ The owner's order; no new features until these are done.
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
-| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592, 593, 594 and 596 **done** |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592, 593, 594 and 596 **done**, 597 first part |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
@@ -3210,4 +3210,19 @@ Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), fourth part.
 - Still to come: the dictionary window on the desk and the Neo menu's Речник item (597).
 - Inspired by: Vuk's *Srpski rječnik* (1818), word-of-the-day calendars, Unix `fortune` (1979).
 - About 60 hours.
+
+## Step 597, first part: Rečnik in the menu bar (4 December 2026)
+
+Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), fifth part.
+
+| Part | Done now |
+| --- | --- |
+| Pull-down item | Help (Pomoć, Помоћ) in the menu bar has a third item, **Rečnik · Dictionary**: it brings Neo DOS to the front and types `RECNIK DANA`; Dijana says the word of the day waits there (the pull-down rule of 3 December 2026) |
+| Look chooser | `LOOKMENU` item 7 and Win+L already reach the look (step 590); View › Look goes through it too |
+| Help | Neo DOS `HELP` names `RECNIK DODAJ`, `RECNIK LISTA` and `RECNIK DANA` |
+
+- Test: a click on Help, then Rečnik; Neo DOS shows `Word of the day: ...`.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4y.
+- Still to come in 597: a dictionary window of its own on the desk, the Neo DOS lines still in English in the look (*Type HELP*, *in ENV: until restart*) said in Serbian, the tone check, the HTML demo and video plan at the next milestone.
+- About 30 hours.
 
