@@ -310,7 +310,7 @@ The same as a list: 1) LOOKMENU 3 gives ICE 8 and saves it; 2) the title strip h
 | 4 | Neo menu › *Prvi koraci*, and Help › first line | the tour comes back |
 | 5 | Move the mouse over the ICE desk, white pages and Roots | the pointer is white with a black edge everywhere |
 | 6 | Win+L six times | Neo Silver, ICE, ICE 8, Roots, Grey Office (navy title bars, 3D edges), Clear Grey |
-| 7 | `SOUND` | the HD Audio controller, the codec (Realtek on the WRX80) and *Sound out: line out* or another pin |
+| 7 | `SOUND` | the HD Audio controller, the codec (Realtek on the WRX80) and *Sound out: line out (rear green)* or another pin (see 4ad) |
 | 8 | Speakers or headphones in the back green jack, then `SOUND TEST` | two soft notes; tell us which jack plays, or if none |
 | 9 | `BOOTLOG sound` | the same two Sound lines |
 
@@ -469,6 +469,47 @@ The same as a list: 1) the window opens after BENCH; 2) bars against the four re
 | 2 | If the PC also runs Linux: `sysbench cpu run` there | a number of events a second close to Neo's cpu line (a few percent apart) |
 
 The same as a list: 1) all lines with numbers; 2) the cpu line near Linux's. **A photo of both** says whether Neo's numbers can be trusted.
+
+## 4ad. Fixes from the S-154 test (4 December 2026)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Boot the ISO and watch the GRUB menu | it counts one second and boots the first entry; the third entry now reads *boot self-test (for developers; restarts after)* |
+| 2 | `SOUND` | `Sound: HD Audio controller 1022:...` with a codec, for example `codec 10ec:1220 (Realtek ALC1220)`, then one `Sound out:` line per jack: *line out (rear green)*, *headphones (front)*; maybe one more line for the Arc's HDMI controller, *not used* |
+| 3 | Speakers in the rear green jack and headphones in the front, then `SOUND TEST` | two soft notes; tell us which of the two plays (or both, or none) |
+| 4 | `BOOTLOG sound` and `BOOTLOG SOUND` | the same lines both times (lower or upper case does not matter) |
+| 5 | `BOOTLOG rad` (right after the start) | one line that starts with `RAD:` |
+| 6 | `WRITE ram:a.txt zdravo`, `COPY ram:a.txt rad:b.txt`, `RESTART`, then `DIR RAD:` and `BOOTLOG rad` | either `b.txt` is back, or the line *RAD: nothing came back: ... this PC clears its memory on a restart*; a photo of it |
+| 7 | Ctrl+Alt+Del (the Del key above the arrows) | the PC restarts; if not, Shift+Alt+Alt, then `BOOTLOG keys` and a photo of the *Keys: Ctrl+Alt+key* lines |
+| 8 | Double click a window's button on the Bar | the window comes to the front and fills the desk; a second double click puts it back |
+
+The same as a list: 1) GRUB boots the first entry by itself; 2) SOUND finds the Realtek codec and lists the rear and front jacks; 3) SOUND TEST plays, tell us where; 4) BOOTLOG sound works in any case; 5) BOOTLOG rad always has a line; 6) after RESTART, RAD: comes back or the log says why; 7) Ctrl+Alt+Del restarts, or BOOTLOG keys shows what Del sends; 8) a double click on a Bar button works like one on the title bar.
+
+## 4ae. The language button and the date (4 December 2026, step 615)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the Bar left of Dijana | a small button **S·E** |
+| 2 | Click it four times | ENG, SRP, СРП, S·E: the desk's language changes with each click; Neo DOS saves it (`Saved lang=...`) |
+| 3 | Click the time at the right end of the Bar | Dijana says the day, the date and the time, in Serbian and English |
+| 4 | View › *Jezik · Language* at the top | the language changes too |
+
+The same as a list: 1) the language has its own button; 2) one click per language, kept by Neo DOS; 3) the clock shows the date; 4) the pull-down menu has the language as well.
+
+## 4af. Eye candy, first part (4 December 2026, steps 425 to 428)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EFFECTS` | *Effects: Calm*, *Card: 8086:e20b Intel Arc B580 (class 3 once its driver comes)*, *Class now: 0*, a budget bar |
+| 2 | Drag Neo DOS by its title bar to the left edge of the screen, let go | a frame shows the left half while you hold it; the window takes the left half. Then the right edge, then the top (the whole desk) |
+| 3 | Shake the mouse left and right quickly | rings close in on the pointer |
+| 4 | Minimize a window (its Bar button), then bring it back | it slides into the Bar and out, softly at the end |
+| 5 | `EFFECTS CUSTOM`, `EFFECTS ADD copper`, `EFFECTS ADD ripple`, `EFFECTS ADD boing` | title bars get thin colour bands; every click leaves rings; after a quiet minute a red and white ball bounces at the top right and stops when you move the mouse |
+| 6 | Win+E, then Win+E again | Dijana says *Off*: nothing moves, no snap frame; then the profile comes back |
+| 7 | Neo menu, first row *Efekti*, and View › *Efekti* | each click goes to the next profile: Off, Calm, Full, Custom |
+| 8 | `EFFECTS LIST` | the effects with their profile, class and cost |
+
+The same as a list: 1) EFFECTS names the card and class 0; 2) snap to the left, right and top works with a preview; 3) shaking finds the pointer; 4) minimizing slides softly; 5) the Custom extras work; 6) Win+E turns all effects off and back; 7) the menus switch the profile; 8) EFFECTS LIST explains them. A photo of `EFFECTS` and one of the copper title bars, please.
 
 ## 5. Tell us
 

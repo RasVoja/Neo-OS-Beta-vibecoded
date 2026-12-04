@@ -1658,7 +1658,8 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 102] = [
+const COMMANDS: [&str; 103] = [
+    "effects",
     "sound",
     "tour",
     "grab",
@@ -1877,7 +1878,7 @@ fn bootlog(arg: &str) {
         None => (0, 0),
     };
     let mut chunk = [0u8; 512];
-    let mut line = [0u8; 160];
+    let mut line = [0u8; 256];
     let (mut len, mut lines, mut found, mut offset) = (0, 0, 0, 0u64);
     let show = |text: &[u8], number: usize, found: &mut usize| {
         let wanted = match page {
@@ -2217,7 +2218,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2232,7 +2233,7 @@ fn help() {
         "Fajlovi: DIR [vol:] [uzorak], TYPE <fajl>, MORE <fajl>, CD <vol:>, INFO, WRITE <fajl> <tekst>, ECHO <tekst> [> ili >> <fajl>], COPY <odakle> <kuda> (ili <uzorak> <mesto>), MOVE, RENAME <staro> <novo>, DELETE <fajl ili uzorak>, TOUCH <fajl>, TREE [vol:], EDIT <fajl> (uređivač redova), HISTORY. Uzorci primaju * i ?.",
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
         "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
-        "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili klik na sat u Traci.",
+        "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika u Traci.",
         "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ.",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
         "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
@@ -2240,7 +2241,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -3331,6 +3332,12 @@ fn set_var(arg: &str) {
         neo_rt::set_look(look);
         println!("Look: {} (Neo+L switches it at once)", look_name(look));
     }
+    // The effects (step 426): SETENV effects calm, or custom with extras.
+    if name.eq_ignore_ascii_case("effects") {
+        let (profile, extras) = effects_parse(text);
+        neo_rt::set_effects(profile, extras);
+        effects_line(profile, extras);
+    }
     // The menu bar at the top (step 614): SETENV menubar off keeps the Bar
     // alone; anything else shows it.
     if name.eq_ignore_ascii_case("menubar") {
@@ -3417,7 +3424,7 @@ fn set_var(arg: &str) {
             "{}: {} {}",
             tr("Jezik", "Language"),
             tr(sr, en),
-            tr("(klik na sat u Traci ga menja)", "(a click on the Bar's time switches it)")
+            tr("(dugme jezika u Traci ga menja)", "(the language button on the Bar switches it)")
         );
     }
 }
@@ -4613,6 +4620,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         assign();
     } else if is("temphours") {
         temphours(arg);
+    } else if is("effects") || is("efekti") {
+        effects(arg);
     } else if is("restart") || is("reboot") {
         // As the Neo menu's Restart: Neo DOS ends and the PC starts again.
         if neo_rt::restart(KEYBOARD).is_ok() {
@@ -4624,6 +4633,241 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         shell.run(cmd);
     }
     None
+}
+
+/// The effects, the Custom extras and their costs (steps 425 to 428,
+/// docs/EYE-CANDY.md): the word EFFECTS takes, the bit the desk reads, the
+/// names, the effect number and the cost on the budget.
+const EXTRAS: [(&str, u64, &str, &str, &str, u32); 4] = [
+    ("ripple", 1, "talas na klik", "click ripple", "E28", 6),
+    ("copper", 2, "copper naslovne trake", "copper title bars", "E34", 4),
+    ("boing", 4, "Boing lopta u miru", "Boing idle", "E35", 5),
+    ("dijana", 8, "Dijana reaguje", "Dijana reacts", "E36", 2),
+];
+const PROFILES: [(&str, &str, &str); 4] = [
+    ("off", "Isključeno", "Off"),
+    ("calm", "Mirno", "Calm"),
+    ("full", "Puno", "Full"),
+    ("custom", "Po meri", "Custom"),
+];
+
+/// Reads `ENVARC:effects`: a profile word (off, calm, full, custom; or
+/// iskljuceno, mirno, puno, pomeri), extras and `reduced`. Returns the
+/// profile with *reduced motion* in bit 8, and the extras.
+fn effects_parse(text: &str) -> (u64, u64) {
+    let (mut profile, mut extras, mut reduced) = (1u64, 0u64, false);
+    for w in text.split(' ').filter(|w| !w.is_empty()) {
+        let w = w.trim();
+        if let Some(k) = PROFILES.iter().position(|p| p.0.eq_ignore_ascii_case(w)) {
+            profile = k as u64;
+        } else if ["iskljuceno", "isklj", "nista"].iter().any(|x| x.eq_ignore_ascii_case(w)) {
+            profile = 0;
+        } else if w.eq_ignore_ascii_case("mirno") {
+            profile = 1;
+        } else if w.eq_ignore_ascii_case("puno") {
+            profile = 2;
+        } else if w.eq_ignore_ascii_case("pomeri") || w.eq_ignore_ascii_case("po_meri") {
+            profile = 3;
+        } else if w.eq_ignore_ascii_case("reduced") || w.eq_ignore_ascii_case("smanjeno") {
+            reduced = true;
+        } else if let Some(e) = EXTRAS.iter().find(|e| e.0.eq_ignore_ascii_case(w)) {
+            extras |= e.1;
+        }
+    }
+    (profile | (reduced as u64) << 8, extras)
+}
+
+/// One line: the profile and the extras on.
+fn effects_line(profile: u64, extras: u64) {
+    let p = PROFILES[(profile & 3) as usize];
+    print!("{}: {}", tr("Efekti", "Effects"), tr(p.1, p.2));
+    if profile & 3 == 2 {
+        print!(
+            " {}",
+            tr(
+                "(klasa 0 crta Mirno dok ne stigne drajver kartice)",
+                "(class 0 draws Calm until a graphics driver comes)"
+            )
+        );
+    }
+    for e in EXTRAS.iter().filter(|e| extras & e.1 != 0) {
+        print!(" + {}", tr(e.2, e.3));
+    }
+    if extras != 0 && profile & 3 != 3 {
+        print!(" {}", tr("(dodaci rade samo u Po meri)", "(extras work in Custom only)"));
+    }
+    if profile >> 8 & 1 != 0 {
+        print!(", {}", tr("smanjeno kretanje", "reduced motion"));
+    }
+    println!();
+}
+
+/// The graphics card from the PCI bus, and the class it gets once its
+/// driver comes (step 427): a guess by vendor and device, measured later.
+fn effects_card() -> (u32, &'static str, u64) {
+    let mut buf = [0u8; 256];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_VIDEO, &mut buf).unwrap_or(0);
+    let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");
+    let id = text
+        .split(' ')
+        .find_map(|w| w.strip_prefix("id="))
+        .and_then(|v| {
+            let (a, b) = v.split_once(':')?;
+            Some(u32::from_str_radix(a, 16).ok()? << 16 | u32::from_str_radix(b.trim(), 16).ok()?)
+        })
+        .unwrap_or(0);
+    let (name, class) = match (id >> 16, id & 0xFFFF) {
+        (0, _) => ("no graphics card on the PCI bus", 0),
+        (0x8086, 0xE20B) => ("Intel Arc B580", 3),
+        (0x8086, 0xE20C) => ("Intel Arc B570", 3),
+        (0x8086, 0x56A0..=0x56A6) => ("Intel Arc A-series", 3),
+        (0x8086, _) => ("Intel graphics", 1),
+        (0x10DE, _) => ("NVIDIA GeForce", 2),
+        (0x1002, _) => ("AMD Radeon", 2),
+        (0x1234, 0x1111) => ("QEMU standard VGA", 0),
+        (0x1AF4, _) => ("virtio GPU", 0),
+        _ => ("graphics card", 1),
+    };
+    (id, name, class)
+}
+
+/// EFFECTS (steps 425 to 428): the profile, the class, the card and the
+/// budget; EFFECTS OFF|CALM|FULL|CUSTOM, ADD|REMOVE <extra>, REDUCED
+/// ON|OFF, LIST. Every change is kept in ENVARC:effects.
+/// Inspired by: KWin's effects settings (KDE 4.0, 2008), Alt+Shift+F12
+/// (KWin), AVAIL (Amiga) for the budget bar.
+fn effects(arg: &str) {
+    let now = var_value(b"effects").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("calm");
+    let (mut profile, mut extras) = effects_parse(now);
+    let (cmd, rest) = arg.split_once(' ').map_or((arg, ""), |(c, r)| (c, r.trim()));
+    let mut changed = true;
+    if cmd.is_empty() {
+        changed = false;
+        effects_line(profile, extras);
+        let (id, card, class) = effects_card();
+        if id != 0 {
+            println!(
+                "{} {:04x}:{:04x} {} ({} {} {})",
+                tr("Kartica:", "Card:"),
+                id >> 16,
+                id & 0xFFFF,
+                card,
+                tr("klasa", "class"),
+                class,
+                tr("kad stigne njen drajver", "once its driver comes")
+            );
+        }
+        println!(
+            "{}",
+            tr(
+                "Klasa sada: 0 (crta procesor, nema drajvera kartice): Mirno je vrh.",
+                "Class now: 0 (the processor draws, no graphics driver yet): Calm is the top."
+            )
+        );
+        let used: u32 = 20
+            + if profile & 3 == 3 { EXTRAS.iter().filter(|e| extras & e.1 != 0).map(|e| e.5).sum::<u32>() } else { 0 };
+        let used = if profile & 3 == 0 { 0 } else { used };
+        let bar = (used / 5) as usize;
+        let mut b = [b'-'; 20];
+        for c in b.iter_mut().take(bar.min(20)) {
+            *c = b'#';
+        }
+        println!("{} [{}] {} / 100", tr("Budžet", "Budget"), core::str::from_utf8(&b).unwrap_or(""), used);
+        println!(
+            "{}",
+            tr(
+                "EFFECTS OFF|CALM|FULL|CUSTOM, EFFECTS ADD|REMOVE ripple|copper|boing|dijana, EFFECTS REDUCED ON|OFF, EFFECTS LIST; Win+E sve isključi i vrati.",
+                "EFFECTS OFF|CALM|FULL|CUSTOM, EFFECTS ADD|REMOVE ripple|copper|boing|dijana, EFFECTS REDUCED ON|OFF, EFFECTS LIST; Win+E all off and back."
+            )
+        );
+    } else if cmd.eq_ignore_ascii_case("list") || cmd.eq_ignore_ascii_case("lista") {
+        changed = false;
+        let rows: [(&str, &str, &str, &str); 9] = [
+            ("E2", "zatvoreni prozor se skupi", "close shrink", "C, 0"),
+            ("E3", "klizanje u Traku, ublaženo", "slide into the Bar, eased", "C, 0"),
+            ("E10", "snap: prozor do ivice, okvir pokaže gde pada", "snap preview: drag to an edge", "C, 0"),
+            ("E27", "protresi miš, prstenovi nađu pokazivač", "shake the mouse, rings find the pointer", "C, 0"),
+            ("E28", "talas na klik (ripple)", "click ripple", "+, 0, 6"),
+            ("E34", "copper naslovne trake", "copper title bars", "+, 0, 4"),
+            ("E35", "Boing lopta posle minuta mira", "Boing idle after a quiet minute", "+, 0, 5"),
+            (
+                "E36",
+                "Dijana reaguje kad zatvoriš poslednji prozor",
+                "Dijana reacts to the last window closed",
+                "+, 0, 2",
+            ),
+            (
+                "E1+",
+                "fade, blur, senke, pregled...: čekaju drajver kartice",
+                "fade, blur, shadows, overview...: wait for a graphics driver",
+                "1-3",
+            ),
+        ];
+        for (n, sr, en, k) in rows {
+            println!("{:<4} {}  [{}]", n, tr(sr, en), k);
+        }
+        println!(
+            "{}",
+            tr(
+                "C = Mirno, + = samo Po meri, broj = klasa, poslednji broj = cena.",
+                "C = Calm, + = Custom only, number = class, last number = cost."
+            )
+        );
+    } else if let Some(k) = PROFILES.iter().position(|p| p.0.eq_ignore_ascii_case(cmd) || p.1.eq_ignore_ascii_case(cmd))
+    {
+        profile = profile & !0xFF | k as u64;
+    } else if ["mirno", "puno", "pomeri", "iskljuceno"].iter().any(|w| w.eq_ignore_ascii_case(cmd)) {
+        profile = profile & !0xFF | effects_parse(cmd).0 & 0xFF;
+    } else if cmd.eq_ignore_ascii_case("add") || cmd.eq_ignore_ascii_case("dodaj") {
+        match EXTRAS.iter().find(|e| e.0.eq_ignore_ascii_case(rest)) {
+            Some(e) => {
+                extras |= e.1;
+                profile = profile & !0xFF | 3;
+            }
+            None => {
+                println!("EFFECTS ADD ripple|copper|boing|dijana");
+                return;
+            }
+        }
+    } else if cmd.eq_ignore_ascii_case("remove") || cmd.eq_ignore_ascii_case("ukloni") {
+        match EXTRAS.iter().find(|e| e.0.eq_ignore_ascii_case(rest)) {
+            Some(e) => extras &= !e.1,
+            None => {
+                println!("EFFECTS REMOVE ripple|copper|boing|dijana");
+                return;
+            }
+        }
+    } else if cmd.eq_ignore_ascii_case("reduced") || cmd.eq_ignore_ascii_case("smanjeno") {
+        let on = !["off", "no", "ne", "0"].iter().any(|w| w.eq_ignore_ascii_case(rest));
+        profile = profile & !(1 << 8) | (on as u64) << 8;
+    } else {
+        println!("EFFECTS [OFF|CALM|FULL|CUSTOM|LIST|ADD x|REMOVE x|REDUCED ON|OFF]");
+        return;
+    }
+    if !changed {
+        return;
+    }
+    // Kept as words in ENVARC:effects: "custom ripple boing reduced".
+    let mut line = [0u8; 80];
+    let mut n = 0;
+    let mut push = |t: &str| {
+        if n > 0 && n < line.len() {
+            line[n] = b' ';
+            n += 1;
+        }
+        let k = t.len().min(line.len() - n);
+        line[n..n + k].copy_from_slice(&t.as_bytes()[..k]);
+        n += k;
+    };
+    push("save effects");
+    push(PROFILES[(profile & 3) as usize].0);
+    for e in EXTRAS.iter().filter(|e| extras & e.1 != 0) {
+        push(e.0);
+    }
+    if profile >> 8 & 1 != 0 {
+        push("reduced");
+    }
+    setenv(core::str::from_utf8(&line[..n]).unwrap_or("effects calm"));
 }
 
 neo_rt::version!("neodos 0.7 (30.11.2026)");

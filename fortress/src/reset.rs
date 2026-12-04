@@ -89,9 +89,16 @@ pub fn key(code: u16, down: bool) {
         return;
     }
     // The modifier just pressed counts as held already.
-    if let Some(hard) = wanted(HELD.load(Ordering::Relaxed), code) {
+    let held = HELD.load(Ordering::Relaxed);
+    if let Some(hard) = wanted(held, code) {
         crate::kprintln!("{} reset (keyboard).", if hard { "Hard" } else { "Soft" });
         crate::arch::reset(hard);
+    }
+    // Ctrl+Alt with another key: written to the boot log, so BOOTLOG
+    // CTRL+ALT shows what a keyboard's Del sends when Ctrl+Alt+Del does not
+    // restart (S-154 test, 4 December 2026).
+    if held & 3 != 0 && held & 12 != 0 && bit(code) == 0 {
+        crate::kprintln!("Keys: Ctrl+Alt+key {} (held {:#04x}); Del is 111, keypad Del 83.", code, held);
     }
 }
 
