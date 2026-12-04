@@ -3303,7 +3303,6 @@ Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
 - Queue item 7 (Neo SysInfo, a comparable BENCH, steps 419 to 424) is done. Next in the queue: item 8, the test list merged with the ISO.
 - About 40 hours.
 
-
 ## S-153 report on the Threadripper: sound and the tour line (4 December 2026)
 
 The owner's photos of ISO S-153 on the WRX80 (4 December 2026).
@@ -3315,6 +3314,7 @@ The owner's photos of ISO S-153 on the WRX80 (4 December 2026).
 
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p points 7 to 9 again (SOUND, SOUND TEST, BOOTLOG sound).
 - About 30 hours.
+
 ## Fixes from the S-154 test (4 December 2026)
 
 The owner's Threadripper test of ISO S-154 (photos in the project thread).
