@@ -29,9 +29,12 @@ cat > "$stage/guide/index.html" <<'HTML'
 <p><a href="html-sr/index.html">Vodič (srpski)</a></p>
 HTML
 cat > "$stage/boot/grub/grub.cfg" <<CFG
-# Output goes to the screen and to the first serial port.
+# Output goes to the screen and to the first serial port. Keys come from
+# the keyboard only: a serial port with nothing on it (the owner's WRX80,
+# S-154 test) can read noise as key presses, stop the count and pick
+# another entry, so GRUB no longer reads the serial line.
 serial --unit=0 --speed=115200
-terminal_input console serial
+terminal_input console
 terminal_output console serial
 # Video drivers, so GRUB can set the screen mode Fortress asks for.
 insmod all_video
@@ -52,7 +55,7 @@ menuentry "Neo Boing Platinum OS Lite: text only (no desk, shows the boot log)" 
     boot
 }
 
-menuentry "Neo Boing Platinum OS Lite: boot self-test" {
+menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts after)" {
     multiboot2 /boot/fortress neo.test
     module2 /boot/bootfs.tar bootfs
     boot

@@ -48,6 +48,7 @@ use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU64, Ordering};
 use neo_gfx::dijana;
 use neo_rt::{Error, Handle};
 
+mod effects;
 mod lang;
 mod roots;
 mod srbija;
@@ -768,6 +769,9 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     menu(s);
     ctx_menu(s);
     reset_ask(s);
+    // Eye candy over the desk (step 428): snap preview, ripple, finder
+    // rings, the Boing ball.
+    effects::overlay(s, (desk_w(), desk_h(), desk_top()), pal().accent, pal().ink);
     // Коло, the screen saver of Ја волим Србију (step 595), over all.
     srbija::kolo(s, desk_w(), desk_h());
     if let Some(sc) = desk.screen {
@@ -859,8 +863,12 @@ fn vanish_at((x, y, w, h): Rect, frame: i32) -> Rect {
 impl Slide {
     /// Where the picture is now.
     fn at(&self) -> Rect {
-        let t = if self.into { self.frame } else { SLIDE_FRAMES - self.frame };
-        let l = |a: i32, b: i32| a + (b - a) * t / SLIDE_FRAMES;
+        // Eased (step 425): quick at the start, soft at the end; the
+        // number of frames follows the effects profile.
+        let n = effects::frames(SLIDE_FRAMES);
+        let done = effects::ease(self.frame.min(n), n);
+        let t = if self.into { done } else { 1000 - done };
+        let l = |a: i32, b: i32| a + (b - a) * t / 1000;
         let (a, b) = (self.window, self.button);
         (l(a.0, b.0), l(a.1, b.1), l(a.2, b.2).max(1), l(a.3, b.3).max(1))
     }
@@ -1384,13 +1392,112 @@ fn layout_box_at() -> Rect {
     (desk_w() - 104, desk_h() - 32, 36, 24)
 }
 
-/// The Bar's time, right of the layout switch: a click switches the desk's
-/// language (step 372), as the language switch next to the clock does on
-/// other desks.
+/// The Bar's time, right of the layout switch: a click shows the date
+/// (Dijana says the day, date and time). Until step 615 it switched the
+/// language; the owner found the language hidden there (S-154 test, 4
+/// December 2026) and wanted it as its own button.
 fn time_box_at() -> Rect {
     (desk_w() - 62, desk_h() - 34, 56, 28)
 }
+/// The language button on the Bar (step 615), left of Dijana and of the
+/// ICE RESET square: one click, the next language of the desk. Also in the
+/// Neo menu and the View pull-down.
+/// Inspired by: the language bar of Windows XP (2001) and the input menu of
+/// Mac OS X (2001), as a button of its own, not under the clock.
+fn lang_box_at() -> Rect {
+    (desk_w() - 276, desk_h() - 32, 32, 24)
+}
 static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
+static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
+
+/// The language button's word: S·E (both), ENG, SRP, СРП.
+fn lang_short(l: u64) -> &'static str {
+    match l {
+        lang::EN => "ENG",
+        lang::SR => "SRP",
+        lang::CYR => "СРП",
+        _ => "S·E",
+    }
+}
+
+/// Day `days` after 1 January 1970: (year, month 1-12, day 1-31).
+/// Inspired by: Howard Hinnant's days-from-civil algorithm (2013).
+fn civil(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (yoe + era * 400 + (m <= 2) as i64, m, d)
+}
+
+/// The date and time in words, in Serbian and in English, as Dijana says
+/// them after a click on the Bar's time (step 615): "Petak, 4. decembar
+/// 2026, 17:45 (UTC)."
+fn date_words(secs: u64) -> (&'static str, &'static str) {
+    const DAYS_SR: [&str; 7] = ["Nedelja", "Ponedeljak", "Utorak", "Sreda", "Četvrtak", "Petak", "Subota"];
+    const DAYS_EN: [&str; 7] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const MONTHS_SR: [&str; 12] = [
+        "januar",
+        "februar",
+        "mart",
+        "april",
+        "maj",
+        "jun",
+        "jul",
+        "avgust",
+        "septembar",
+        "oktobar",
+        "novembar",
+        "decembar",
+    ];
+    const MONTHS_EN: [&str; 12] = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
+    struct Buf {
+        b: [u8; 80],
+        n: usize,
+    }
+    impl core::fmt::Write for Buf {
+        fn write_str(&mut self, t: &str) -> core::fmt::Result {
+            let k = t.len().min(self.b.len() - self.n);
+            self.b[self.n..self.n + k].copy_from_slice(&t.as_bytes()[..k]);
+            self.n += k;
+            Ok(())
+        }
+    }
+    static mut SR: Buf = Buf { b: [0; 80], n: 0 };
+    static mut EN: Buf = Buf { b: [0; 80], n: 0 };
+    let days = (secs / 86_400) as i64;
+    let (y, m, d) = civil(days);
+    let wd = (days + 4).rem_euclid(7) as usize;
+    let (h, mi) = (secs / 3600 % 24, secs / 60 % 60);
+    use core::fmt::Write;
+    // Only the display's one thread writes these, and only here.
+    unsafe {
+        let sr = &mut *core::ptr::addr_of_mut!(SR);
+        let en = &mut *core::ptr::addr_of_mut!(EN);
+        sr.n = 0;
+        en.n = 0;
+        let _ = write!(sr, "{}, {}. {} {}, {:02}:{:02} (UTC).", DAYS_SR[wd], d, MONTHS_SR[m as usize - 1], y, h, mi);
+        let _ = write!(en, "{}, {} {} {}, {:02}:{:02} (UTC).", DAYS_EN[wd], d, MONTHS_EN[m as usize - 1], y, h, mi);
+        (core::str::from_utf8(&sr.b[..sr.n]).unwrap_or("?"), core::str::from_utf8(&en.b[..en.n]).unwrap_or("?"))
+    }
+}
 
 /// The next language of the desk, from the time or the Neo menu: Dijana
 /// says it, Neo DOS keeps it in ENVARC:lang, everything is drawn again.
@@ -1430,7 +1537,7 @@ fn neo_box_at() -> Rect {
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
 /// First steps starts the tour again (step 142).
-const MENU_ITEMS: [(&str, &str); 11] = [
+const MENU_ITEMS: [(&str, &str); 12] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
@@ -1442,6 +1549,7 @@ const MENU_ITEMS: [(&str, &str); 11] = [
     ("Gramofon", "Gramophone"),
     ("Ponovo pokreni", "Restart"),
     ("Laku noć", "Shut down"),
+    ("Efekti", "Effects"),
 ];
 const ITEM_H: i32 = 26;
 const TOUR_ITEM: usize = 3;
@@ -1453,6 +1561,24 @@ const LANG_ITEM: usize = 6;
 const BACKDROP_ITEM: usize = 7;
 const GRAMOPHONE_ITEM: usize = 8;
 const RESTART_ITEM: usize = 9;
+/// Effects (step 426): the next profile. Shown in the menu's first row, so
+/// every other item keeps its place on the screen.
+const EFFECTS_ITEM: usize = 11;
+/// The row an item is drawn in, and the item in a row.
+fn menu_row(i: usize) -> usize {
+    if i == EFFECTS_ITEM {
+        0
+    } else {
+        i + 1
+    }
+}
+fn row_item(r: usize) -> usize {
+    if r == 0 {
+        EFFECTS_ITEM
+    } else {
+        r - 1
+    }
+}
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -1462,7 +1588,7 @@ static MENU_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBoo
 fn menu_item((px, py): (i32, i32)) -> Option<usize> {
     let (x, y, w, _) = menu_at();
     let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + w).contains(&px) && py >= y + 4 && (i as usize) < MENU_ITEMS.len()).then_some(i as usize)
+    ((x..x + w).contains(&px) && py >= y + 4 && (i as usize) < MENU_ITEMS.len()).then_some(row_item(i as usize))
 }
 
 fn menu(s: &Screen) {
@@ -1474,8 +1600,8 @@ fn menu(s: &Screen) {
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
-        let iy = y + 4 + i as i32 * ITEM_H;
-        if i == MENU_ITEMS.len() - 2 {
+        let iy = y + 4 + menu_row(i) as i32 * ITEM_H;
+        if menu_row(i) == MENU_ITEMS.len() - 2 {
             // Restart and Shut down, apart from the rest.
             s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
         }
@@ -1505,6 +1631,7 @@ fn menu_word(i: usize, sr: &str) -> lang::Txt {
         BACKDROP_ITEM if roots::on() => Some(roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0),
         BACKDROP_ITEM if srbija::on() => Some(srbija::BACKDROP_NAMES[srbija::next_backdrop() as usize].0),
         LANG_ITEM => Some(lang::short(lang::next())),
+        EFFECTS_ITEM => Some(effects::name(effects::next()).0),
         _ => None,
     };
     if let Some(to) = to {
@@ -1549,6 +1676,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(LOOK_ITEM),
             MAct::Neo(LOOK_START_ITEM),
             MAct::Neo(LANG_ITEM),
+            MAct::Neo(EFFECTS_ITEM),
             MAct::Neo(BACKDROP_ITEM),
             MAct::Neo(GRAMOPHONE_ITEM),
             MAct::BarOff,
@@ -1903,6 +2031,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         s.frame(x, y, w, bh, pal().ink);
         s.rect(x + 9, y + 7, 10, 10, pal().line);
     }
+    // The language button (step 615): the desk's language in three letters.
+    let (x, y, w, bh) = lang_box_at();
+    s.rect(x, y, w, bh, pal().page);
+    s.frame(x, y, w, bh, pal().line);
+    s.text(x + 4, y + 4, lang_short(lang::get()), 1, pal().ink);
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -1948,6 +2081,8 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         let b = pal().border + if pal().bevel { 2 } else { 0 };
         s.rect(x + b, y + b, w - 2 * b, TITLE_H - b, pal().title);
     }
+    // Copper title bars (E34, Custom).
+    effects::copper(s, (x + 1, y + 1, w - 2, TITLE_H - 1));
     s.rect(x + 1, y + TITLE_H, w - 2, 1, pal().line);
     stripes(s, x + 2, y + TITLE_H - 3, w - 4);
     if ice() {
@@ -2184,13 +2319,13 @@ const TOUR: [TourPage; TOUR_PAGES as usize] = [
             "Prozor pomeraš za naslovnu traku, a veličinu",
             "mu menjaš za ivicu ili donji desni ugao.",
             "Dupli klik na naslov ga raširi i vrati.",
-            "Traka: Neo, prozori, izgled; sat menja jezik.",
+            "Traka: Neo, prozori, jezik (S·E), izgled, sat.",
         ],
         [
             "Drag a window by its title bar; its edge or",
             "lower right corner changes its size.",
             "Double click the title: full size and back.",
-            "The Bar: Neo, windows, look; the time: language.",
+            "The Bar: Neo, windows, language (S·E), look, time.",
         ],
     ),
     (
@@ -2714,6 +2849,9 @@ struct Desk {
     /// The last press on a title bar: the window's number and the turn of
     /// the loop, for a double click (step 139).
     last_title: Option<(u32, u32)>,
+    /// The last press on a window's button on the Bar, the same way, so a
+    /// double click there works as one on the title bar.
+    last_bar: Option<(u32, u32)>,
     /// Turns of the main loop (about 20 ms each).
     turns: u32,
 }
@@ -2887,6 +3025,13 @@ impl Desk {
         true
     }
 
+    /// Every window's frame is drawn again (copper title bars on or off).
+    fn restyle(&mut self) {
+        for w in self.windows.iter_mut().flatten() {
+            w.stale = true;
+        }
+    }
+
     /// A new language for the desk (step 372): every window's frame is
     /// drawn again in it.
     fn set_lang(&mut self, l: u64) -> bool {
@@ -2903,7 +3048,8 @@ impl Desk {
     /// The next frame of a closed window's outline, until it is gone.
     fn tick_vanish(&mut self) -> Option<Rect> {
         let (r, f) = self.vanish?;
-        self.vanish = (f + 1 < VANISH_FRAMES).then_some((r, f + 1));
+        // Off and reduced motion: the window is just gone (step 425).
+        self.vanish = (effects::motion() && f + 1 < VANISH_FRAMES).then_some((r, f + 1));
         Some(r)
     }
 
@@ -2912,7 +3058,7 @@ impl Desk {
         let before = sl.at();
         sl.frame += 1;
         let mut area = union(before, sl.at());
-        if sl.frame >= SLIDE_FRAMES {
+        if sl.frame >= effects::frames(SLIDE_FRAMES) {
             self.slide = None;
             if !sl.into {
                 // Out of the Bar: the window itself is back.
@@ -3036,7 +3182,13 @@ impl Desk {
         }
         let (tx, ty, tw, th) = time_box_at();
         if pressed & 1 != 0 && (tx..tx + tw).contains(&px) && (ty..ty + th).contains(&py) {
-            // The time: the next language of the desk (step 372).
+            // The time: Dijana says the date (step 615).
+            CLOCK_CLICKED.store(true, Ordering::Relaxed);
+            return None;
+        }
+        let (gx, gy, gw, gh) = lang_box_at();
+        if pressed & 1 != 0 && (gx..gx + gw).contains(&px) && (gy..gy + gh).contains(&py) {
+            // The language button: the next language of the desk (step 615).
             LANG_CLICKED.store(true, Ordering::Relaxed);
             return None;
         }
@@ -3051,6 +3203,35 @@ impl Desk {
             // A window's button on the Bar: that window comes to the front
             // and gets the keys.
             if let Some(i) = task_at(&self.windows, (px, py)) {
+                // A double click on a window's button works as one on its
+                // title bar: the window is shown in front and fills the
+                // desk, or goes back to its size. Before, the first click
+                // hid it and the second brought it back (S-154 test).
+                let now = ticks();
+                let seq = self.windows[i].map(|w| w.seq);
+                let double = seq.is_some()
+                    && self.last_bar.is_some_and(|(s, t)| Some(s) == seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
+                if double {
+                    self.last_bar = None;
+                    if self.slide.is_some_and(|sl| Some(sl.seq) == seq) {
+                        self.slide = None;
+                    }
+                    let j = self.raise(i);
+                    let w = *self.windows[j].as_ref()?;
+                    if let Some(wj) = self.windows[j].as_mut() {
+                        wj.hidden = false;
+                    }
+                    self.set_focus(w.content.and_then(|c| c.events));
+                    if self.is_screen(&w) {
+                        return self.screen_to(Some(true));
+                    }
+                    let shown = union(w.area(), bar_area_at());
+                    if w.content.is_some() {
+                        return Some(union(shown, self.zoom(j)));
+                    }
+                    return Some(shown);
+                }
+                self.last_bar = seq.map(|s| (s, now));
                 let screen_behind = self.windows[i].is_some_and(|w| self.is_screen(&w))
                     && self.screen.is_some_and(|sc| sc.y >= desk_h());
                 if front(&self.windows) == Some(i) && !screen_behind {
@@ -3116,7 +3297,16 @@ impl Desk {
             }
         }
         if buttons & 1 == 0 {
-            self.grab = None;
+            // Let go at an edge: the window takes the half or the whole
+            // desk the preview showed (E10, step 428).
+            let side = effects::take_snap();
+            if let Some((i, _, _)) = self.grab.take() {
+                if side != 0 {
+                    if let Some(r) = self.snap(i, side) {
+                        return Some(union(union(dirty.unwrap_or(r), r), full_at()));
+                    }
+                }
+            }
         }
         if let Some((i, edges, (sx, sy), (iw, ih))) = self.sizing {
             let Some(w) = self.windows[i].as_mut() else { return dirty };
@@ -3166,6 +3356,28 @@ impl Desk {
             self.grab = Some((i, to, (gx, gy)));
         }
         dirty
+    }
+
+    /// Window `i` snapped to the left half (1), the right half (2) or the
+    /// whole desk (3), from where the preview showed it (step 428). A
+    /// double click on the title bar puts it back.
+    fn snap(&mut self, i: usize, side: u64) -> Option<Rect> {
+        if side == 3 {
+            if self.windows[i]?.restore.is_some() {
+                return None;
+            }
+            return Some(self.zoom(i));
+        }
+        let (x, y, w, h) = effects::snap_rect(side, (desk_w(), desk_h(), desk_top()))?;
+        let win = self.windows[i].as_mut()?;
+        win.content?;
+        let old = win.area();
+        if win.restore.is_none() {
+            win.restore = Some((win.at, win.view));
+        }
+        win.at = (x, y);
+        win.view = Some(((w - 8).max(MIN_W), (h - TITLE_H - 10).max(MIN_H)));
+        Some(union(old, self.sized(i)))
     }
 
     /// A double click on the title bar (step 139): window `i` fills the
@@ -3535,6 +3747,7 @@ fn neo_main() -> i64 {
         welcome_pic,
         sizing: None,
         last_title: None,
+        last_bar: None,
         turns: 0,
     };
     let mut dog = Dijana::new();
@@ -3597,6 +3810,16 @@ fn neo_main() -> i64 {
                         continue;
                     }
                     let clicked = buttons & !desk.buttons & 1 != 0;
+                    // Eye candy (steps 427, 428): the pointer finder, the
+                    // click ripple, the Boing ball stopping.
+                    if let Some(r) = effects::pointer(p, ticks(), clicked, (desk_w(), desk_top())) {
+                        add(r);
+                    }
+                    if desk.grab.is_some() {
+                        if let Some(r) = effects::snap_at(p, (desk_w(), desk_h(), desk_top())) {
+                            add(r);
+                        }
+                    }
                     // The RESET question (step 149, Q12) takes the click
                     // first while it is open; the RESET square opens it.
                     if clicked && RESET_ASK.load(Ordering::Relaxed) {
@@ -3846,6 +4069,21 @@ fn neo_main() -> i64 {
                                     next_language(&mut desk, &mut dog);
                                     add(full_at());
                                 }
+                                Some(EFFECTS_ITEM) => {
+                                    // The next effects profile (step 426);
+                                    // Neo DOS keeps it in ENVARC:effects.
+                                    let next = effects::next();
+                                    if effects::set(next | effects::reduced_bit(), effects::extras()) {
+                                        desk.restyle();
+                                    }
+                                    let (sr, en) = effects::name(next);
+                                    dog.say(sr, en);
+                                    dog.wake();
+                                    for b in b"\x18effects ".iter().chain(effects::word(next).as_bytes()).chain(b"\r") {
+                                        let _ = neo_rt::type_to_console(FOCUS, *b);
+                                    }
+                                    add(full_at());
+                                }
                                 Some(BACKDROP_ITEM) => {
                                     // The next Roots backdrop (step 382).
                                     if roots::on() {
@@ -3999,6 +4237,12 @@ fn neo_main() -> i64 {
                         next_language(&mut desk, &mut dog);
                         add(full_at());
                     }
+                    if CLOCK_CLICKED.swap(false, Ordering::Relaxed) {
+                        let (sr, en) = date_words(neo_rt::clock());
+                        dog.say(sr, en);
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
+                    }
                     if help == Some(0) {
                         // TOUR: the first-steps tour, here on the desk.
                         if let Some(r) = start_tour(&mut desk, &mut dog) {
@@ -4066,6 +4310,21 @@ fn neo_main() -> i64 {
                         paint_wall();
                         add(full_at());
                     }
+                }
+                neo_rt::EFFECTS => {
+                    // Neo DOS's ENVARC:effects, or EFFECTS (step 426).
+                    if effects::set(m.a0, m.a1) {
+                        desk.restyle();
+                    }
+                    add(full_at());
+                }
+                neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'e') => {
+                    // Win+E: every effect off, and back (step 426).
+                    let now = effects::toggle();
+                    desk.restyle();
+                    let (sr, en) = effects::name(now);
+                    dog.say(sr, en);
+                    add(full_at());
                 }
                 neo_rt::MENUBAR => {
                     // Neo DOS's ENVARC:menubar, or SETENV menubar (step 614).
@@ -4162,6 +4421,14 @@ fn neo_main() -> i64 {
                     if let Some(r) = desk.close(m.sender) {
                         add(r);
                     }
+                    // Dijana reacts (E36, Custom): the last window closed,
+                    // she looks up; she says nothing unasked.
+                    if effects::extra(effects::DIJANA)
+                        && desk.windows.iter().flatten().all(|w| w.hidden || w.content.is_none())
+                    {
+                        dog.wake();
+                        add(dog_at());
+                    }
                 }
                 neo_rt::WINDOW_TITLE => desk.title = Some((m.sender, m.a0.to_le_bytes())),
                 neo_rt::WINDOW_OPEN => {
@@ -4173,6 +4440,9 @@ fn neo_main() -> i64 {
                     // Typing shows in a window: the desk is in use.
                     if srbija::activity() {
                         add(full_at());
+                    }
+                    if let Some(r) = effects::touched(desk_w(), desk_top()) {
+                        add(r);
                     }
                     if let Some(r) = desk.drawn(m.sender, m.a0) {
                         add(r);
@@ -4219,6 +4489,9 @@ fn neo_main() -> i64 {
             add(dog_at());
         }
         if let Some(r) = desk.tick_vanish() {
+            add(r);
+        }
+        if let Some(r) = effects::tick(20, (desk_w(), desk_top())) {
             add(r);
         }
         desk.turns = desk.turns.wrapping_add(1);

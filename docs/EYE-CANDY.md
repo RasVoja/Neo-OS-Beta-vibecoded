@@ -1,6 +1,6 @@
 # Eye candy: effects by GPU class, with Neo Zen kept
 
-*Added 2 December 2026. Plan page; nothing here is coded yet. Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
+*Added 2 December 2026. **Steps 425 to 428 coded on 4 December 2026** (class 0: profiles, `EFFECTS`, Win+E, snap, pointer finder, ripple, copper, Boing idle, Dijana reacts; see PROGRESS.md). Steps 429 to 434 wait for a graphics driver. Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
 
 **English** · [Srpski](EYE-CANDY.sr.md)
 

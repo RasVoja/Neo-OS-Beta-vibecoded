@@ -310,7 +310,7 @@ Isto kao lista: 1) LOOKMENU 3 daje ICE 8 i čuva ga; 2) traka naslova ima QL ged
 | 4 | Neo meni › *Prvi koraci*, i Pomoć › prvi red | obilazak se vraća |
 | 5 | Pomeraj miš preko ICE desktopa, belih strana i Roots-a | pokazivač je svuda beo sa crnom ivicom |
 | 6 | Win+L šest puta | Neo Srebro, ICE, ICE 8, Roots, Siva kancelarija (teget naslovne trake, 3D ivice), Čisto sivo |
-| 7 | `SOUND` | HD Audio kontroler, kodek (Realtek na WRX80) i *Sound out: line out* ili drugi pin |
+| 7 | `SOUND` | HD Audio kontroler, kodek (Realtek na WRX80) i *Sound out: line out (rear green)* ili drugi pin (vidi 4ad) |
 | 8 | Zvučnici ili slušalice u zadnji zeleni priključak, pa `SOUND TEST` | dva meka tona; javi koji priključak svira, ili da nijedan |
 | 9 | `BOOTLOG sound` | ista dva reda Sound |
 
@@ -469,6 +469,47 @@ Isto kao lista: 1) prozor se otvara posle BENCH-a; 2) trake prema četiri mašin
 | 2 | Ako na računaru ima i Linux: tamo `sysbench cpu run` | broj događaja u sekundi blizu Neo cpu reda (nekoliko procenata razlike) |
 
 Isto kao lista: 1) svi redovi sa brojevima; 2) cpu red blizu Linuxovog. **Slika oba** kaže da li se Neo brojevima može verovati.
+
+## 4ad. Popravke iz testa S-154 (4. decembar 2026)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni ISO i gledaj GRUB meni | broji jednu sekundu i diže prvu stavku; treća stavka sada glasi *boot self-test (for developers; restarts after)* |
+| 2 | `SOUND` | `Sound: HD Audio controller 1022:...` sa kodekom, na primer `codec 10ec:1220 (Realtek ALC1220)`, pa po jedan red `Sound out:` za svaki priključak: *line out (rear green)*, *headphones (front)*; možda još jedan red za HDMI kontroler Arc kartice, *not used* |
+| 3 | Zvučnici u zadnji zeleni priključak i slušalice napred, pa `SOUND TEST` | dva meka tona; javi koji od ta dva svira (ili oba, ili nijedan) |
+| 4 | `BOOTLOG sound` i `BOOTLOG SOUND` | isti redovi oba puta (mala ili velika slova nisu bitna) |
+| 5 | `BOOTLOG rad` (odmah posle starta) | jedan red koji počinje sa `RAD:` |
+| 6 | `WRITE ram:a.txt zdravo`, `COPY ram:a.txt rad:b.txt`, `RESTART`, pa `DIR RAD:` i `BOOTLOG rad` | ili se `b.txt` vratio, ili red *RAD: nothing came back: ... this PC clears its memory on a restart*; slikaj ga |
+| 7 | Ctrl+Alt+Del (taster Del iznad strelica) | PC se restartuje; ako ne, Shift+Alt+Alt, pa `BOOTLOG keys` i slika redova *Keys: Ctrl+Alt+key* |
+| 8 | Dupli klik na dugme prozora na Traci | prozor dođe napred i raširi se preko radne površine; drugi dupli klik ga vraća |
+
+Isto kao lista: 1) GRUB sam diže prvu stavku; 2) SOUND nalazi Realtek kodek i navodi zadnji i prednji priključak; 3) SOUND TEST svira, javi gde; 4) BOOTLOG sound radi i malim i velikim slovima; 5) BOOTLOG rad uvek ima red; 6) posle RESTART-a RAD: se vraća ili dnevnik kaže zašto ne; 7) Ctrl+Alt+Del restartuje, ili BOOTLOG keys pokazuje šta Del šalje; 8) dupli klik na dugme na Traci radi kao na naslovnoj traci.
+
+## 4ae. Dugme za jezik i datum (4. decembar 2026, korak 615)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj Traku levo od Dijane | malo dugme **S·E** |
+| 2 | Klikni ga četiri puta | ENG, SRP, СРП, S·E: jezik radne površine se menja na svaki klik; Neo DOS ga čuva (`Sačuvano lang=...`) |
+| 3 | Klikni sat na desnom kraju Trake | Dijana kaže dan, datum i vreme, na srpskom i engleskom |
+| 4 | Gore Izgled › *Jezik · Language* | i odatle se jezik menja |
+
+Isto kao lista: 1) jezik ima svoje dugme; 2) jedan klik po jeziku, Neo DOS ga pamti; 3) sat pokazuje datum; 4) i pull-down meni ima jezik.
+
+## 4af. Ukrasi za oko, prvi deo (4. decembar 2026, koraci 425 do 428)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `EFFECTS` | *Effects: Calm*, *Card: 8086:e20b Intel Arc B580 (class 3 once its driver comes)*, *Class now: 0*, traka budžeta |
+| 2 | Povuci Neo DOS za naslovnu traku do leve ivice ekrana, pusti | dok držiš, okvir pokazuje levu polovinu; prozor zauzme levu polovinu. Pa desna ivica, pa vrh (cela radna površina) |
+| 3 | Brzo protresi miš levo-desno | prstenovi se skupljaju oko pokazivača |
+| 4 | Spusti prozor na Traku (njegovo dugme), pa ga vrati | klizi u Traku i nazad, mekano na kraju |
+| 5 | `EFFECTS CUSTOM`, `EFFECTS ADD copper`, `EFFECTS ADD ripple`, `EFFECTS ADD boing` | naslovne trake dobiju tanke trake boja; svaki klik ostavi krugove; posle minuta mira crveno-bela lopta skakuće gore desno i stane kad pomeriš miš |
+| 6 | Win+E, pa opet Win+E | Dijana kaže *Isključeno*: ništa se ne pomera, nema okvira za snap; pa se profil vrati |
+| 7 | Neo meni, prvi red *Efekti*, i Izgled › *Efekti* | svaki klik ide na sledeći profil: Isključeno, Mirno, Puno, Po meri |
+| 8 | `EFFECTS LIST` | efekti sa profilom, klasom i cenom |
+
+Isto kao lista: 1) EFFECTS navodi karticu i klasu 0; 2) snap levo, desno i gore radi sa okvirom; 3) protresanje nalazi pokazivač; 4) spuštanje na Traku klizi mekano; 5) dodaci Po meri rade; 6) Win+E gasi sve efekte i vraća ih; 7) meniji menjaju profil; 8) EFFECTS LIST ih objašnjava. Slika `EFFECTS` i jedna slika copper naslovnih traka, molim.
 
 ## 5. Javi nam
 

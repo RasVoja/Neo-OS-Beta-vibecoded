@@ -8,7 +8,8 @@
 //! and names in capitals (DOS, ICE, HELP), words with q, w, x or y,
 //! numbers, keys (Win+L) and files.
 //!
-//! The language is chosen by a click on the Bar's time, in the Neo menu,
+//! The language is chosen by the Bar's language button (step 615; it was
+//! the time until then), in the Neo menu, in View at the top,
 //! or with `SETENV SAVE lang en|sr|cyr|both` in Neo DOS, which keeps it.
 //! Inspired by: Locale (AmigaOS 2.1, 1992), the language switch next to the
 //! clock (Windows 2000), Serbian's two scripts on equal terms.
