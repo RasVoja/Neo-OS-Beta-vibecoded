@@ -406,6 +406,18 @@ Isto kao lista: 1) Čika Bre pozdravlja, a Dijana ima maramu; 2) stavka Pozadina
 
 Isto kao lista: 1) izgled ima svoj ekran i redove pri pokretanju; 2) BOOTLOG ih pokazuje; 3) trake Merača su ražanj; 4) Silver vraća uobičajeni ekran.
 
+## 4x. Tvoje reči i reč dana (4. decembar 2026, korak 596)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RECNIK DODAJ zmajkafa = Kafa posle ponoći.` | `Dodato u rečnik: zmajkafa` (u ovom izgledu na ćirilici) |
+| 2 | `RECNIK LISTA` | osam reči, pa *zmajkafa*, i *9 reči* |
+| 3 | `RECNIK DANA` | jedna reč sa značenjem; danas uvek ista |
+| 4 | `SETENV SAVE look srbija`, `RESTART` | Neo DOS počinje sa *Реч дана: ...* |
+| 5 | `RECNIK zmajkafa` | tvoja reč, na ćirilici, i posle restarta |
+
+Isto kao lista: 1) dodaješ reč; 2) lista je pokazuje; 3) reč dana ostaje ceo dan; 4) izgled pozdravlja sa njom; 5) tvoja reč ostaje posle restarta.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:
