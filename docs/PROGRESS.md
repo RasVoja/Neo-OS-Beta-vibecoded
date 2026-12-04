@@ -2656,7 +2656,7 @@ The owner's order; no new features until these are done.
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592 to 596 **done**, 597 first part |
-| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | 419, 420, 421 and 422 **done** (4 December 2026); 423-424 next |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | **done** (4 December 2026) |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
@@ -3274,4 +3274,32 @@ Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ab.
 - Inspired by: SysInfo by Nic Wilson (Amiga, 1990s), its bar chart against the Amiga models.
 - About 90 hours.
+
+## Step 423: BENCH STANDARD, the work of sysbench (4 December 2026)
+
+Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
+
+| Test | Done now |
+| --- | --- |
+| cpu | primes to 10000 per event, on one processor and on all (kernel, hardware call 14, `fortress/src/bench.rs`) |
+| memory | 1 KiB block, write and read, MiB/s |
+| threads | messages through a port, events a second (Neo's nearest to sysbench threads) |
+| fileio | 128 KiB on RAM:, sequential write and read |
+
+- Every line names the Linux command that measures the same, so a PC can be compared under Neo and under Linux.
+- Test: the BENCH SAVE boot (2 processors) also runs `BENCH STANDARD` and checks every line.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ac.
+- Inspired by: sysbench by Alexey Kopytov (Linux, 2004).
+- About 80 hours.
+
+## Step 424: Help line and demo; queue item 7 done (4 December 2026)
+
+| Part | Done now |
+| --- | --- |
+| Help window | a ninth line, BENCH (Speed, SysInfo), runs BENCH with a click |
+| Demo | `docs/html/en/demo/neo-sysinfo.html` and `docs/html/sr/demo/neo-sysinfo.html`, on the demos pages |
+| Docs | SYSINFO-BENCH SR/EN step by step, REAL-PC-TEST 4aa to 4ac |
+
+- Queue item 7 (Neo SysInfo, a comparable BENCH, steps 419 to 424) is done. Next in the queue: item 8, the test list merged with the ISO.
+- About 40 hours.
 

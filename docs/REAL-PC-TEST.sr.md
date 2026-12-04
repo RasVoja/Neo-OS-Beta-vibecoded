@@ -457,8 +457,18 @@ Isto kao lista: 1) svaki test prema Pi 5 sa rečju; 2) jedna ocena za svaku maš
 | 1 | `BENCH`, sačekaj presudu | prozor *Neo SysInfo* se otvori sam, sa tvojim procesorom gore |
 | 2 | Pogledaj trake | *Ovaj PC* u boji, pa QEMU, Pi 5, Zen 2, Intel, svaka sa brojem kao `3.1x` |
 | 3 | Zatvori ga, pa Neo › Neo SysInfo u traci menija | isti prozor se vraća bez novog BENCH-a |
+| 4 | Pomoć › Pomoć, klik na red BENCH (korak 424) | BENCH radi u Neo DOS-u, pa se otvori prozor |
 
 Isto kao lista: 1) prozor se otvara posle BENCH-a; 2) trake prema četiri mašine; 3) meni Neo ga vraća. **Slika prozora** na tvom računaru najviše pomaže.
+
+## 4ac. BENCH STANDARD, za poređenje sa Linuxom (4. decembar 2026, korak 423)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BENCH STANDARD` | šest ili sedam redova: cpu (1 nit i sve), pisanje i čitanje memorije, threads, fileio pisanje i čitanje, svaki sa brojem i Linux komandom |
+| 2 | Ako na računaru ima i Linux: tamo `sysbench cpu run` | broj događaja u sekundi blizu Neo cpu reda (nekoliko procenata razlike) |
+
+Isto kao lista: 1) svi redovi sa brojevima; 2) cpu red blizu Linuxovog. **Slika oba** kaže da li se Neo brojevima može verovati.
 
 ## 5. Javi nam
 

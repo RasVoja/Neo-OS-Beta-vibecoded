@@ -1076,7 +1076,7 @@ expect "^Коло креће после 30 s."
 # Step 421: BENCH SAVE writes the anonymous result file (RAM: when DH0:
 # is read-only), with the processor, the tests and the mark.
 extra="-smp 2"
-input='bench save\rtype ram:bench-result.txt\rendcli\r'
+input='bench save\rtype ram:bench-result.txt\rbench standard\rendcli\r'
 boot "neo.shell"
 input=""
 extra=""
@@ -1087,6 +1087,15 @@ expect "^processors=2$"
 expect "^int=[1-9][0-9]*$"
 expect "^all=[1-9][0-9]*$"
 expect "^mark_pi5_milli=[1-9][0-9]*$"
+# Step 423: BENCH STANDARD runs the work of sysbench (cpu on 1 and on 2
+# processors, memory, threads as port messages, fileio on RAM:).
+expect "^BENCH STANDARD: the work of sysbench 1.0"
+expect "^  cpu, primes to 10000, 1 thread  *events/s  *[0-9]*\.[0-9][0-9]  sysbench cpu run$"
+expect "^  cpu, primes to 10000, 2 threads  *events/s  *[0-9]*\.[0-9][0-9]  sysbench cpu --threads=2 run$"
+expect "^  memory, write, block 1K  *MiB/s  *[1-9][0-9]*\.[0-9][0-9]  sysbench memory run$"
+expect "^  threads (messages through a port)  *events/s  *[1-9][0-9]*\.[0-9][0-9]  sysbench threads run$"
+expect "^  fileio, seqwr, 128 KiB on RAM:  *MiB/s  *[1-9][0-9]*\.[0-9][0-9]  sysbench fileio"
+expect "^  fileio, seqrd, 128 KiB on RAM:  *MiB/s  *[1-9][0-9]*\.[0-9][0-9]  sysbench fileio"
 # Step 596: RECNIK DODAJ keeps the user's word on DH0:, RECNIK LISTA lists
 # it; after a restart in the look, the word of the day greets in Cyrillic
 # and the added word is found.

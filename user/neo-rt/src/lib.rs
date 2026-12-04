@@ -374,6 +374,9 @@ pub const HW_TRUBA: u64 = 12;
 /// BENCH on every processor (step 419): "cores=N one=X all=Y", millions
 /// of integer operations a second.
 pub const HW_BENCH_CORES: u64 = 13;
+/// BENCH STANDARD (step 423): sysbench's cpu test (primes to 10000) on one
+/// and on every processor, "cores=N one=X all=Y" in events a second x 100.
+pub const HW_BENCH_PRIMES: u64 = 14;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
