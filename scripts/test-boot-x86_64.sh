@@ -1066,6 +1066,23 @@ input=""
 expect "^Гозба: јагње"
 expect "^Позадина: Вашар"
 expect "^Чика Бре се одмара."
+# Step 596: RECNIK DODAJ keeps the user's word on DH0:, RECNIK LISTA lists
+# it; after a restart in the look, the word of the day greets in Cyrillic
+# and the added word is found.
+fresh_disk
+input='recnik dodaj zmajkafa = Kafa posle ponoci.\rrecnik lista\rsetenv save look srbija\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "RECNIK DODAJ: exit status $status, expected 33"
+expect "^Added to the dictionary: zmajkafa"
+expect "prasebajt, zmajkafa"
+expect "^9 words; RECNIK ADD word = meaning adds yours."
+input='recnik zmajkafa\rsetenv save look silver\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "RECNIK after restart: exit status $status, expected 33"
+expect "^Реч дана: "
+expect "^змајкафа: Кафа после поноци."
 # Step 594: the boot screen of Ја волим Србију, its own line and Dijana's
 # words (Cyrillic on the screen, Latin letters in the log).
 boot "neo.look=srbija neo.test"

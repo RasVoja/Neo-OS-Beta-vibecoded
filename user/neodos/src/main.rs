@@ -2203,7 +2203,7 @@ fn help() {
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
-        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary), BRE, and Cyrillic names such as ДИР and ПОМОЋ.",
+        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
@@ -2226,7 +2226,7 @@ fn help() {
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
         "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
         "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili klik na sat u Traci.",
-        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik), BRE i ćirilične naredbe kao ДИР i ПОМОЋ.",
+        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ.",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
         "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
         "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
@@ -3008,37 +3008,193 @@ const RECNIK: [(&str, &str, &str); 8] = [
     ("prasebajt", "Memorija koju zauzimaju slike pečenja.", "Memory taken up by pictures of roast."),
 ];
 
+/// The words the user added with `RECNIK DODAJ` (step 596): DH0:s/recnik,
+/// one `word=meaning` a line, kept over a restart like ENVARC:.
+const RECNIK_FILE: &str = "s/recnik";
+const RECNIK_FILE_MAX: usize = 4096;
+static mut RECNIK_BUF: [u8; RECNIK_FILE_MAX] = [0; RECNIK_FILE_MAX];
+
+/// The user's words file, read (empty when there is none).
+fn recnik_user() -> &'static str {
+    // Safe: only the one thread of Neo DOS uses the buffer.
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(RECNIK_BUF) };
+    let mut got = 0;
+    if let Ok(f) = neo_rt::open(VOLUMES[DH0].1, RECNIK_FILE) {
+        while got < buf.len() {
+            match neo_rt::read(f, &mut buf[got..], got as u64) {
+                Ok(0) | Err(_) => break,
+                Ok(k) => got += k,
+            }
+        }
+        let _ = neo_rt::close(f);
+    }
+    core::str::from_utf8(&buf[..got]).unwrap_or("")
+}
+
+/// The user's words as (word, meaning).
+fn recnik_user_words(text: &'static str) -> impl Iterator<Item = (&'static str, &'static str)> {
+    text.lines().filter_map(|l| l.split_once('=')).map(|(w, m)| (w.trim(), m.trim())).filter(|(w, _)| !w.is_empty())
+}
+
+/// Word `i` of the whole dictionary (ours first, then the user's), as
+/// (word, Serbian meaning, English meaning).
+fn recnik_entry(i: usize, user: &'static str) -> Option<(&'static str, &'static str, &'static str)> {
+    if i < RECNIK.len() {
+        return Some(RECNIK[i]);
+    }
+    recnik_user_words(user).nth(i - RECNIK.len()).map(|(w, m)| (w, m, m))
+}
+
+fn recnik_len(user: &'static str) -> usize {
+    RECNIK.len() + recnik_user_words(user).count()
+}
+
+/// The word typed is this word: in Latin, without the marks, or in
+/// Cyrillic (also in capitals).
+fn recnik_matches(w: &str, arg: &str) -> bool {
+    w.eq_ignore_ascii_case(arg) || cyr(w).as_str() == arg || plain_eq(w, arg) || {
+        let made = cyr(w);
+        made.as_str().chars().count() == arg.chars().count()
+            && made.as_str().chars().zip(arg.chars()).all(|(a, b)| a == b || lower_cyr(b) == a)
+    }
+}
+
+fn recnik_show(i: usize, user: &'static str, prefix: Option<(&str, &str)>) {
+    let Some((word, sr, en)) = recnik_entry(i, user) else { return };
+    if let Some((psr, pen)) = prefix {
+        print!("{}: ", tr(psr, pen));
+    }
+    match dos_lang() {
+        3 => println!("{}: {}", cyr(word), cyr(sr)),
+        2 => println!("{}: {}", word, sr),
+        _ => println!("{}: {}", word, en),
+    }
+}
+
+/// The word of the day (step 596): the same all day, another tomorrow.
+fn recnik_day() {
+    let user = recnik_user();
+    let day = neo_rt::clock() / 86_400;
+    recnik_show((day % recnik_len(user) as u64) as usize, user, Some(("Reč dana", "Word of the day")));
+}
+
 /// РЕЧНИК (RECNIK, DICTIONARY) [reč]: a word from the joke dictionary, at
-/// random or the one asked for (in Latin or Cyrillic).
+/// random or the one asked for (in Latin or Cyrillic). `RECNIK DANA` gives
+/// the word of the day, `RECNIK LISTA` all the words, `RECNIK DODAJ reč =
+/// značenje` adds one of your own (step 596).
 fn recnik(arg: &str) {
     let arg = arg.trim();
-    let pick = if arg.is_empty() {
-        Some((neo_rt::clock() % RECNIK.len() as u64) as usize)
-    } else {
-        RECNIK.iter().position(|(w, _, _)| {
-            w.eq_ignore_ascii_case(arg) || cyr(w).as_str() == arg || plain_eq(w, arg) || {
-                // Cyrillic capitals typed: compare letter by letter, lower case.
-                let made = cyr(w);
-                made.as_str().chars().count() == arg.chars().count()
-                    && made.as_str().chars().zip(arg.chars()).all(|(a, b)| a == b || lower_cyr(b) == a)
+    let (first, rest) = arg.split_once(' ').map_or((arg, ""), |(a, b)| (a, b.trim()));
+    let is = |w: &[&str]| w.iter().any(|x| first.eq_ignore_ascii_case(x) || recnik_matches(x, first));
+    if is(&["dodaj", "add"]) {
+        recnik_add(rest);
+        return;
+    }
+    if is(&["dana", "today"]) && rest.is_empty() {
+        recnik_day();
+        return;
+    }
+    let user = recnik_user();
+    if is(&["lista", "list"]) && rest.is_empty() {
+        let n = recnik_len(user);
+        for i in 0..n {
+            let Some((w, _, _)) = recnik_entry(i, user) else { break };
+            let sep = if i + 1 < n { ", " } else { "\n" };
+            if dos_lang() == 3 {
+                print!("{}{}", cyr(w), sep);
+            } else {
+                print!("{}{}", w, sep);
             }
-        })
+        }
+        println!(
+            "{} {}",
+            n,
+            tr("reči; RECNIK DODAJ reč = značenje dodaje tvoju.", "words; RECNIK ADD word = meaning adds yours.")
+        );
+        return;
+    }
+    let pick = if arg.is_empty() {
+        Some((neo_rt::clock() % recnik_len(user) as u64) as usize)
+    } else {
+        (0..recnik_len(user)).find(|&i| recnik_entry(i, user).is_some_and(|(w, _, _)| recnik_matches(w, arg)))
     };
     let Some(i) = pick else {
         println!(
             "{}",
             tr(
-                "Te reči nema u rečniku. RECNIK bez reči daje jednu nasumice.",
-                "That word is not in the dictionary. RECNIK alone gives one at random."
+                "Te reči nema u rečniku. RECNIK bez reči daje jednu nasumice, RECNIK DODAJ reč = značenje dodaje tvoju.",
+                "That word is not in the dictionary. RECNIK alone gives one at random, RECNIK ADD word = meaning adds yours."
             )
         );
         return;
     };
-    let (word, sr, en) = RECNIK[i];
-    match dos_lang() {
-        3 => println!("{}: {}", cyr(word), cyr(sr)),
-        2 => println!("{}: {}", word, sr),
-        _ => println!("{}: {}", word, en),
+    recnik_show(i, user, None);
+}
+
+/// RECNIK DODAJ reč = značenje: adds the user's own word to DH0:s/recnik.
+fn recnik_add(text: &str) {
+    let Some((word, meaning)) = text.split_once('=').map(|(w, m)| (w.trim(), m.trim())) else {
+        println!("{}", tr("RECNIK DODAJ reč = značenje", "RECNIK ADD word = meaning"));
+        return;
+    };
+    if word.is_empty() || meaning.is_empty() || word.len() > 40 || meaning.len() > 160 || word.contains(' ') {
+        println!(
+            "{}",
+            tr(
+                "Reč je jedna, do 40 slova, a značenje do 160 slova.",
+                "The word is one word of up to 40 letters, the meaning up to 160."
+            )
+        );
+        return;
+    }
+    let user = recnik_user();
+    if (0..recnik_len(user)).any(|i| recnik_entry(i, user).is_some_and(|(w, _, _)| recnik_matches(w, word))) {
+        println!("{}", tr("Ta reč je već u rečniku.", "That word is already in the dictionary."));
+        return;
+    }
+    let disk = VOLUMES[DH0].1;
+    if !writable(disk) {
+        println!(
+            "{}",
+            tr("Nema diska za upis, reč nije dodata.", "There is no disk to write to; the word was not added.")
+        );
+        return;
+    }
+    // The name, then the old words and the new line, as put() takes them.
+    let mut all = [0u8; RECNIK_FILE.len() + RECNIK_FILE_MAX];
+    let parts: [&[u8]; 6] = [
+        RECNIK_FILE.as_bytes(),
+        user.as_bytes(),
+        if user.is_empty() || user.ends_with('\n') { b"" } else { b"\n" },
+        word.as_bytes(),
+        b"=",
+        meaning.as_bytes(),
+    ];
+    let len: usize = parts.iter().map(|p| p.len()).sum::<usize>() + 1;
+    if len > all.len() {
+        println!("{}", tr("Rečnik je pun.", "The dictionary is full."));
+        return;
+    }
+    let mut n = 0;
+    for p in parts {
+        all[n..n + p.len()].copy_from_slice(p);
+        n += p.len();
+    }
+    all[n] = b'\n';
+    n += 1;
+    match neo_rt::put(disk, &all[..n], RECNIK_FILE.len()) {
+        Ok(_) => {
+            if dos_lang() == 3 {
+                println!("{}: {}", tr("Dodato u rečnik", ""), cyr(word));
+            } else {
+                println!("{}: {}", tr("Dodato u rečnik", "Added to the dictionary"), word);
+            }
+            if envarc_on_rad() {
+                let _ = neo_rt::put(VOLUMES[RAD].1, &all[..n], RECNIK_FILE.len());
+            }
+            in_memory_note();
+        }
+        Err(e) => Shell::say_write_error("RECNIK:", e),
     }
 }
 
@@ -4044,6 +4200,10 @@ fn neo_main() -> i64 {
         let _ = neo_rt::close(f);
         println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
         shell.execute("rad:s/startup-sequence", &hist, 0);
+    }
+    // Ја волим Србију greets with the word of the day (step 596).
+    if srbija() {
+        recnik_day();
     }
     // The first start (step 142): no `tour` setting in ENVARC: yet, so
     // Dijana's first-steps tour opens on the desk.

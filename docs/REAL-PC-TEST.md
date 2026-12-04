@@ -406,6 +406,18 @@ The same as a list: 1) Čika Bre greets and Dijana has her scarf; 2) the Backdro
 
 The same as a list: 1) the look has its own boot screen and lines; 2) BOOTLOG shows them; 3) the Meter's bars are a spit; 4) Silver brings the usual screen back.
 
+## 4x. Your own words and the word of the day (4 December 2026, step 596)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RECNIK DODAJ zmajkafa = Kafa posle ponoći.` | `Added to the dictionary: zmajkafa` (in Cyrillic in the look) |
+| 2 | `RECNIK LISTA` | the eight words, then *zmajkafa*, and *9 words* |
+| 3 | `RECNIK DANA` | one word with its meaning; the same again today |
+| 4 | `SETENV SAVE look srbija`, `RESTART` | Neo DOS starts with *Реч дана: ...* |
+| 5 | `RECNIK zmajkafa` | your word, in Cyrillic, also after the restart |
+
+The same as a list: 1) you add a word; 2) the list shows it; 3) the word of the day stays all day; 4) the look greets with it; 5) your word lasts over a restart.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

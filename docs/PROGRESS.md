@@ -2655,7 +2655,7 @@ The owner's order; no new features until these are done.
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
-| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592, 593 and 594 **done** |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592, 593, 594 and 596 **done** |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
@@ -3191,4 +3191,23 @@ Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), third part.
 - Not yet: the busy pointer as a small turning spit (with the pointer work of the theme kit), the spit in programs' own progress bars (Neo Kit ProgressBar, steps 436 and 437).
 - Inspired by: Sunday spit roasts in Šumadija; the Windows 95 start-up screen (1995) and AmigaOS version lines (1985) for the boot line.
 - About 90 hours.
+
+## Step 596: your own words in the dictionary and the word of the day (4 December 2026)
+
+Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), fourth part.
+
+| Command | What it does |
+| --- | --- |
+| `RECNIK DODAJ reč = značenje` (`RECNIK ADD`, `РЕЧНИК ДОДАЈ`) | Adds your own word to `DH0:s/recnik` (one `word=meaning` a line, up to 4 KB); a word already there is refused |
+| `RECNIK DANA` (`RECNIK TODAY`) | The word of the day: the same all day, another tomorrow, from ours and yours |
+| `RECNIK LISTA` (`RECNIK LIST`) | All the words, ours first, then yours, and how many |
+| `RECNIK reč` | Finds yours too, in Latin, without the marks or in Cyrillic |
+
+- In the look *Ја волим Србију*, Neo DOS greets with the word of the day at start (`Реч дана: ...`).
+- The file is kept over a restart; with DH0: in memory a copy goes to RAD:, like ENVARC:.
+- Test: two boots on a fresh disk: `RECNIK DODAJ zmajkafa = ...`, `RECNIK LISTA`, `SETENV SAVE look srbija`; after the restart the word of the day and `RECNIK zmajkafa` in Cyrillic.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4x.
+- Still to come: the dictionary window on the desk and the Neo menu's Речник item (597).
+- Inspired by: Vuk's *Srpski rječnik* (1818), word-of-the-day calendars, Unix `fortune` (1979).
+- About 60 hours.
 
