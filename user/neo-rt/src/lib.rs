@@ -574,6 +574,24 @@ pub fn set_menubar(on: bool) {
 /// Welcome window comes to the front with its first page.
 pub const TOUR: u64 = 14;
 
+/// BENCH's results for the *Neo SysInfo* window (step 422): a0 the
+/// processors, a1 four marks (times 1000, 16 bits each) against the
+/// references QEMU, Pi 5, Zen 2, Intel.
+pub const SYSINFO: u64 = 23;
+
+/// Shows *Neo SysInfo* on the desk with BENCH's marks; never waits.
+pub fn show_sysinfo(cores: u64, marks: [u64; 4]) -> bool {
+    let packed = marks.iter().enumerate().fold(0u64, |p, (i, m)| p | (*m).min(0xFFFF) << (16 * i));
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, SYSINFO, cores, packed).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
+
 /// Starts the first-steps tour on the desk, if the display service runs;
 /// never waits. Returns whether the desk got it.
 pub fn start_tour() -> bool {

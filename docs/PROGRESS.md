@@ -2656,7 +2656,7 @@ The owner's order; no new features until these are done.
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592 to 596 **done**, 597 first part |
-| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | 419, 420 and 421 **done** (4 December 2026); 422-424 next |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | 419, 420, 421 and 422 **done** (4 December 2026); 423-424 next |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
@@ -3258,4 +3258,20 @@ Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aa. On the owner's Threadripper this is the first measured Zen 2 line.
 - Inspired by: SysInfo by Nic Wilson (Amiga, 1990s), AIBB (Amiga), sysbench (Linux, 2004), Geekbench browser (2007).
 - About 140 hours.
+
+## Step 422: the Neo SysInfo window (4 December 2026)
+
+Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
+
+| Part | Done now |
+| --- | --- |
+| Window | A page of the Welcome window (follows the look): processor, machine line, bars for this PC and the four references in Pi 5 units |
+| Opens | By itself when `BENCH` ends (display message 23, `SYSINFO`: cores and four marks), or from Neo › Neo SysInfo in the menu bar |
+| No results yet | The menu item types `BENCH` into Neo DOS; the window follows when it ends |
+
+- Pull-down rule: the Neo menu got *Neo SysInfo* (after About), and BENCH stays a Neo DOS command.
+- Test: a boot clicks Neo › Neo SysInfo with the mouse and checks that BENCH ran to its verdict.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ab.
+- Inspired by: SysInfo by Nic Wilson (Amiga, 1990s), its bar chart against the Amiga models.
+- About 90 hours.
 

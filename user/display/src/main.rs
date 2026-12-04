@@ -1534,9 +1534,14 @@ enum MAct {
     BarOff,
     /// Речник (step 597): the word of the day in Neo DOS.
     Recnik,
+    /// *Neo SysInfo* (step 422): BENCH's bars, or BENCH run first.
+    SysInfo,
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
-    (("Neo", "Neo"), &[MAct::Neo(0), MAct::Neo(1), MAct::Neo(RESTART_ITEM), MAct::Neo(RESTART_ITEM + 1)]),
+    (
+        ("Neo", "Neo"),
+        &[MAct::Neo(0), MAct::Neo(1), MAct::SysInfo, MAct::Neo(RESTART_ITEM), MAct::Neo(RESTART_ITEM + 1)],
+    ),
     (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2)]),
     (
         ("Izgled", "View"),
@@ -1627,6 +1632,11 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Rečnik");
             (t, "Dictionary")
+        }
+        MAct::SysInfo => {
+            let mut t = lang::Txt::new();
+            t.push("Neo SysInfo");
+            (t, "Neo SysInfo")
         }
     }
 }
@@ -2046,11 +2056,98 @@ fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
     s.rect(cx - 1, cy - 1, 6, 6, pal().line);
 }
 
+/// *Neo SysInfo* (step 422): the machine as the kernel tells it, then
+/// BENCH's mark as bars beside the reference machines, all in Pi 5 units
+/// (this PC in the accent colour), as SysInfo set an Amiga beside an
+/// A600, A1200 and A4000. Follows the look's palette.
+fn sysinfo_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Neo SysInfo");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let mut buf = [0u8; 256];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_VERSION, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let mut row = y + 46;
+    for line in text.lines().filter(|l| l.starts_with("Processor: ") || l.starts_with("Machine: ")) {
+        let line = line.strip_prefix("Processor: ").or_else(|| line.strip_prefix("Machine: ")).unwrap_or(line);
+        let cut = line.char_indices().nth(52).map_or(line, |(i, _)| &line[..i]);
+        s.text(x + 20, row, cut, 1, pal().ink);
+        row += 18;
+    }
+    let packed = SYSINFO_MARKS.load(Ordering::Relaxed);
+    let mark = |i: usize| (packed >> (16 * i)) & 0xFFFF;
+    let this = mark(1);
+    if this == 0 {
+        s.text(
+            x + 20,
+            row + 10,
+            lang::pick("Otkucaj BENCH u Neo DOS-u.", "Type BENCH in Neo DOS.").as_str(),
+            1,
+            pal().muted,
+        );
+        return;
+    }
+    // Each machine in Pi 5 units: this PC is mark(1); reference r is
+    // this / mark(r).
+    let bars: [(lang::Txt, u64, bool); 5] = core::array::from_fn(|k| {
+        if k == 0 {
+            (lang::pick_one("Ovaj PC", "This PC"), this, true)
+        } else {
+            let mut t = lang::Txt::new();
+            t.push(SYSINFO_REFS[k - 1]);
+            (t, this * 1000 / mark(k - 1).max(1), false)
+        }
+    });
+    let most = bars.iter().map(|b| b.1).max().unwrap_or(1).max(1);
+    row += 8;
+    let (lx, bx, bw) = (x + 20, x + 150, w - 230);
+    for (name, v, me) in bars.iter() {
+        s.text(lx, row, name.as_str(), 1, if *me { pal().accent } else { pal().ink });
+        let len = ((bw as u64 * v / most) as i32).max(2);
+        s.rect(bx, row + 2, bw, 12, pal().tile);
+        s.rect(bx, row + 2, len, 12, if *me { pal().accent } else { pal().muted });
+        let mut t = [0u8; 20];
+        let tenths = (v + 50) / 100;
+        let mut i = t.len();
+        let mut put = |b: u8| {
+            i -= 1;
+            t[i] = b;
+        };
+        put(b'x');
+        put(b'0' + (tenths % 10) as u8);
+        put(b'.');
+        let mut whole = tenths / 10;
+        loop {
+            put(b'0' + (whole % 10) as u8);
+            whole /= 10;
+            if whole == 0 {
+                break;
+            }
+        }
+        s.text(bx + bw + 8, row, core::str::from_utf8(&t[i..]).unwrap_or("?"), 1, pal().ink);
+        row += 22;
+    }
+    let mut c = [0u8; 20];
+    let cores = number(SYSINFO_CORES.load(Ordering::Relaxed), &mut c);
+    let mut line = lang::Txt::new();
+    line.push(lang::pick_one("Pi 5 = 1.0x · procesora: ", "Pi 5 = 1.0x · processors: ").as_str());
+    line.push(cores);
+    line.push(" · BENCH SAVE");
+    s.text(lx, row + 4, line.as_str(), 1, pal().muted);
+}
+
 /// The first window, its top left corner at `(x, y)`.
 /// The Welcome window shows the help page (the Neo menu's Help) instead.
 static HELP_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// The Welcome window shows the About page (the Neo menu's About).
 static ABOUT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Welcome window shows *Neo SysInfo* (step 422): BENCH's marks
+/// against the reference machines as bars.
+static SYSINFO_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// BENCH's last processors and marks (see neo_rt::SYSINFO).
+static SYSINFO_CORES: AtomicU64 = AtomicU64::new(0);
+static SYSINFO_MARKS: AtomicU64 = AtomicU64::new(0);
+/// The references, in the order BENCH sends their marks.
+const SYSINFO_REFS: [&str; 4] = ["QEMU (CI)", "Raspberry Pi 5", "AMD Zen 2", "Intel 10. gen"];
 /// The Help page (the owner's report, 30.11.2026: "make it useful"): a
 /// click on a line runs its command in Neo DOS, in front.
 /// The first line starts the first-steps tour (step 142) on the desk.
@@ -2181,6 +2278,7 @@ fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str
 fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     HELP_PAGE.store(false, Ordering::Relaxed);
     ABOUT_PAGE.store(false, Ordering::Relaxed);
+    SYSINFO_PAGE.store(false, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
     dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
     dog.wake();
@@ -2194,6 +2292,7 @@ fn end_tour(help: bool) {
     TOUR_PAGE.store(0, Ordering::Relaxed);
     HELP_PAGE.store(help, Ordering::Relaxed);
     ABOUT_PAGE.store(false, Ordering::Relaxed);
+    SYSINFO_PAGE.store(false, Ordering::Relaxed);
     for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
@@ -2236,6 +2335,10 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let page = TOUR_PAGE.load(Ordering::Relaxed);
     if (1..=TOUR_PAGES).contains(&page) {
         return tour(s, (x, y), page);
+    }
+    if SYSINFO_PAGE.load(Ordering::Relaxed) {
+        sysinfo_page(s, (x, y), (w, wh));
+        return;
     }
     if ABOUT_PAGE.load(Ordering::Relaxed) {
         // About (the owner's report, 30.11.2026): the system, its build and
@@ -3594,6 +3697,30 @@ fn neo_main() -> i64 {
                                     }
                                 }
                                 Some(MAct::BarOff) => keep_menubar(false),
+                                Some(MAct::SysInfo) => {
+                                    // Neo SysInfo (step 422): the last BENCH, or
+                                    // BENCH in Neo DOS first (it then opens it).
+                                    if SYSINFO_MARKS.load(Ordering::Relaxed) == 0 {
+                                        if let Some(i) = desk.neodos() {
+                                            if let Some(r) = desk.bring_back(i) {
+                                                add(r);
+                                            }
+                                        }
+                                        for b in b"bench\r" {
+                                            let _ = neo_rt::type_to_console(FOCUS, *b);
+                                        }
+                                        dog.say("BENCH meri, par sekundi.", "BENCH is measuring, a few seconds.");
+                                    } else {
+                                        HELP_PAGE.store(false, Ordering::Relaxed);
+                                        ABOUT_PAGE.store(false, Ordering::Relaxed);
+                                        TOUR_PAGE.store(0, Ordering::Relaxed);
+                                        SYSINFO_PAGE.store(true, Ordering::Relaxed);
+                                        if let Some(r) = desk.welcome() {
+                                            add(r);
+                                        }
+                                    }
+                                    add(union(dog_at(), bubble_at()));
+                                }
                                 Some(MAct::Recnik) => {
                                     // The joke dictionary's word of the day
                                     // (step 597), in Neo DOS, in front.
@@ -3661,6 +3788,7 @@ fn neo_main() -> i64 {
                                     // The Welcome window comes back, in front.
                                     HELP_PAGE.store(false, Ordering::Relaxed);
                                     ABOUT_PAGE.store(true, Ordering::Relaxed);
+                                    SYSINFO_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
@@ -3674,6 +3802,7 @@ fn neo_main() -> i64 {
                                     // at every Help.
                                     HELP_PAGE.store(true, Ordering::Relaxed);
                                     ABOUT_PAGE.store(false, Ordering::Relaxed);
+                                    SYSINFO_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
@@ -3948,6 +4077,20 @@ fn neo_main() -> i64 {
                     if desk.set_lang(m.a0 % lang::LANGS) {
                         add(full_at());
                     }
+                }
+                neo_rt::SYSINFO => {
+                    // BENCH ended (step 422): its marks as bars, in front.
+                    SYSINFO_CORES.store(m.a0, Ordering::Relaxed);
+                    SYSINFO_MARKS.store(m.a1, Ordering::Relaxed);
+                    HELP_PAGE.store(false, Ordering::Relaxed);
+                    ABOUT_PAGE.store(false, Ordering::Relaxed);
+                    TOUR_PAGE.store(0, Ordering::Relaxed);
+                    SYSINFO_PAGE.store(true, Ordering::Relaxed);
+                    if let Some(r) = desk.welcome() {
+                        add(r);
+                    }
+                    dog.say("BENCH je gotov: Neo SysInfo.", "BENCH is done: Neo SysInfo.");
+                    add(union(dog_at(), bubble_at()));
                 }
                 neo_rt::TOUR => {
                     // Neo DOS starts the tour (the first start, or TOUR).

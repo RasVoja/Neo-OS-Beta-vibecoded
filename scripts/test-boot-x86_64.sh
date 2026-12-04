@@ -1168,6 +1168,18 @@ extra=""
 [ "$status" -eq 33 ] || fail "Help Recnik: exit status $status, expected 33"
 expect "^BOOT:> recnik dana"
 expect "^Word of the day: "
+# Step 422: Neo › Neo SysInfo with no BENCH marks yet types BENCH into Neo
+# DOS; when BENCH ends, the Neo SysInfo window opens with the bars.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -370 -296}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 14}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Neo SysInfo: exit status $status, expected 33"
+expect "^BOOT:> bench"
+expect "^Verdict: "
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds

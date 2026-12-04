@@ -450,6 +450,16 @@ Isto kao lista: 1) tri nova zvuka; 2) frula na startu; 3) Kolo posle odmora koji
 
 Isto kao lista: 1) svaki test prema Pi 5 sa rečju; 2) jedna ocena za svaku mašinu; 3) BENCH SAVE piše fajl; 4) fajl je anoniman. **Molim pošalji fajl** (ili sliku): to postaje prvi izmereni red za tvoj računar.
 
+## 4ab. Prozor Neo SysInfo (4. decembar 2026, korak 422)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BENCH`, sačekaj presudu | prozor *Neo SysInfo* se otvori sam, sa tvojim procesorom gore |
+| 2 | Pogledaj trake | *Ovaj PC* u boji, pa QEMU, Pi 5, Zen 2, Intel, svaka sa brojem kao `3.1x` |
+| 3 | Zatvori ga, pa Neo › Neo SysInfo u traci menija | isti prozor se vraća bez novog BENCH-a |
+
+Isto kao lista: 1) prozor se otvara posle BENCH-a; 2) trake prema četiri mašine; 3) meni Neo ga vraća. **Slika prozora** na tvom računaru najviše pomaže.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:
