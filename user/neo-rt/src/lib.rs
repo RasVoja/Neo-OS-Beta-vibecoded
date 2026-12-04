@@ -595,6 +595,23 @@ pub fn show_sysinfo(cores: u64, marks: [u64; 4]) -> bool {
     }
 }
 
+/// The tag for the effects (step 426): a0 the profile (0 Off, 1 Calm,
+/// 2 Full, 3 Custom) in the low 4 bits, reduced motion in bit 4, the
+/// animation speed in percent from bit 8 (0 means 100).
+pub const EFFECTS: u64 = 24;
+
+/// The desk key Win+Shift+F12 types (with NEO held): every effect off,
+/// and back on (step 426).
+pub const EFFECTS_TAP: u8 = 0x1D;
+
+/// Sends the effects to the desk; never waits.
+pub fn set_effects(profile: u64, reduced: bool, speed: u64) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, EFFECTS, profile & 0xF | (reduced as u64) << 4 | (speed & 0xFFF) << 8, 0);
+        let _ = close(display);
+    }
+}
+
 /// Starts the first-steps tour on the desk, if the display service runs;
 /// never waits. Returns whether the desk got it.
 pub fn start_tour() -> bool {

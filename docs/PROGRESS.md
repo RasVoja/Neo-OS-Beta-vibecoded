@@ -2659,7 +2659,7 @@ The owner's order; no new features until these are done.
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | **done** (4 December 2026) |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
-| 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
+| 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | 425 to 428 **done** (4 December 2026); 429-434 wait for the GPU driver; 435 at a milestone |
 | 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | first part **done** (3 December 2026): desk, windows, Bar, Menu key, Shift+F10 |
 | 11 | Menu bar at the top, Amiga and Mac style | 614 | first part **done** (3 December 2026) |
 | last | Animated backdrops for the looks (eye candy) | 612 | at the end of the roadmap, by the owner's rule |
@@ -3315,3 +3315,20 @@ The owner's photos of ISO S-153 on the WRX80 (4 December 2026).
 
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p points 7 to 9 again (SOUND, SOUND TEST, BOOTLOG sound).
 - About 30 hours.
+
+## Steps 425 to 428: eye candy on class 0 (4 December 2026)
+
+Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md) section 11).
+
+| Step | Done now |
+| --- | --- |
+| 425 | Effect engine: eased timelines, Calm 200 ms and Full 350 ms limits, speed, reduced motion; slide and close shrink moved onto it |
+| 426 | Profiles; `EFFECTS` in Neo DOS, `ENVARC:effects`, display message 24; Win+Shift+F12 (desk key 0x1D); View › Effects off/on |
+| 427 | Graphics class 0 with the card's PCI name |
+| 428 | Snap preview (E10) and shake to find (E27) beside E2, E3, E7 |
+
+- Pull-down rule: View › *Effects: off / on*; `EFFECTS` in Neo DOS HELP.
+- Test: a boot runs `EFFECTS`, `EFFECTS LIST`, `FULL`, `REDUCED ON`, `OFF` and checks every answer. Snap and shake were checked with QEMU screenshots (the pictures are in `neo-public/screens/`).
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ad.
+- Inspired by: KWin effects and Alt+Shift+F12 (KDE 4.0, 2008), Aero Snap (Windows 7, 2009), shake to find (OS X 10.11, 2015).
+- About 420 hours (425: 160, 426: 100, 427: 40, 428: 120).

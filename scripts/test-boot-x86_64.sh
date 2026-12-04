@@ -1073,6 +1073,21 @@ expect "^Гозба: јагње"
 expect "^Позадина: Вашар"
 expect "^Чика Бре се одмара."
 expect "^Коло креће после 30 s."
+# Steps 425 to 428: EFFECTS shows the profile and the graphics class,
+# lists the effects, keeps the choice in ENV: and tells the desk.
+input='effects\reffects list\reffects full\reffects reduced on\rgetenv effects\reffects off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "EFFECTS: exit status $status, expected 33"
+expect "^Effects: Calm$"
+expect "^Graphics class 0: no driver for the card yet, the processor draws"
+expect "^  E2   Close shrink  *C  0  low    on$"
+expect "^  E10  Snap preview  *C  0  low    on$"
+expect "^  E27  Shake to find  *C  0  low    on$"
+expect "^5 effects on now at class 0.$"
+expect "^Effects: Full (on class 0 Calm is the top until a driver comes)$"
+expect "^full reduced$"
+expect "^Effects: Off, reduced motion$"
 # Step 421: BENCH SAVE writes the anonymous result file (RAM: when DH0:
 # is read-only), with the processor, the tests and the mark.
 extra="-smp 2"

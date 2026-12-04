@@ -48,6 +48,7 @@ use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU64, Ordering};
 use neo_gfx::dijana;
 use neo_rt::{Error, Handle};
 
+mod fx;
 mod lang;
 mod roots;
 mod srbija;
@@ -371,6 +372,8 @@ struct Compositor {
     arrow: Option<(i32, i32)>,
     /// The size arrow is drawn now (SIZE_POINTER when last drawn).
     size_shape: bool,
+    /// The arrow's scale now (shake to find, step 428).
+    scale: i32,
     /// Pixels copied to the screen, for the log and tests.
     copied: u64,
 }
@@ -388,7 +391,8 @@ impl Compositor {
         if x1 <= x0 || y1 <= y0 {
             return;
         }
-        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H);
+        let k = self.scale.max(1);
+        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H * k);
         for yy in y0..y1 {
             let row = (yy * desk_w()) as usize;
             let out = (yy * self.pitch) as isize;
@@ -410,8 +414,8 @@ impl Compositor {
                 // Both buffers hold desk_w() x desk_h() pixels; the point is inside.
                 let mut c = unsafe { self.back.add(row + xx as usize).read() };
                 if let Some((ax, ay)) = self.arrow {
-                    let (dx, dy) = (xx - ax, yy - ay);
-                    if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
+                    let (dx, dy) = ((xx - ax) / k, (yy - ay) / k);
+                    if xx >= ax && yy >= ay && (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
                         let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
                         match shape[dy as usize][dx as usize] {
                             b'#' => c = POINTER_EDGE,
@@ -437,14 +441,16 @@ impl Compositor {
     /// arrow.
     fn move_arrow(&mut self, to: Option<(i32, i32)>) {
         let size_shape = SIZE_POINTER.load(Ordering::Relaxed);
-        if to == self.arrow && size_shape == self.size_shape {
+        let scale = fx::ARROW_SCALE.load(Ordering::Relaxed) as i32;
+        if to == self.arrow && size_shape == self.size_shape && scale == self.scale {
             return;
         }
         self.size_shape = size_shape;
-        let old = self.arrow;
+        let old = (self.arrow, self.scale.max(1));
+        self.scale = scale;
         self.arrow = to;
-        for (x, y) in [old, to].into_iter().flatten() {
-            self.present((x, y, ARROW_W, ARROW_H));
+        for ((x, y), k) in [(old.0, old.1), (to, scale.max(1))].into_iter().filter_map(|(p, k)| p.map(|p| (p, k))) {
+            self.present((x, y, ARROW_W * k, ARROW_H * k));
         }
     }
 }
@@ -754,7 +760,15 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
             sl.draw(s, w);
         }
     }
-    if let Some((r, f)) = desk.vanish {
+    // Snap preview (E10): a soft double frame where the window will land;
+    // with effects off the window still snaps, without the frame.
+    if desk.snap != 0 && fx::profile() != fx::OFF {
+        let (x, y, w, h) = snap_rect(desk.snap);
+        s.frame(x + 4, y + 4, w - 8, h - 8, pal().accent);
+        s.frame(x + 6, y + 6, w - 12, h - 12, pal().accent);
+    }
+    if let Some((r, tl)) = desk.vanish {
+        let f = tl.at() * (VANISH_FRAMES - 1) / 1000;
         // Two outlines, the second a step further in.
         for k in [f, f + 1] {
             let (x, y, w, h) = vanish_at(r, k);
@@ -839,18 +853,21 @@ struct Slide {
     /// The window's place and its button's.
     window: Rect,
     button: Rect,
-    /// Frames done, of `SLIDE_FRAMES`.
-    frame: i32,
+    /// Its clock (step 425): eased, and instant when effects are off.
+    tl: fx::Timeline,
     /// Into the Bar (minimizing), or out of it.
     into: bool,
 }
-const SLIDE_FRAMES: i32 = 8;
+/// The slide's length at normal speed (Calm keeps it under 200 ms).
+const SLIDE_MS: u32 = 160;
 
 /// A closed window's outline shrinking to its middle (the owner's report,
 /// 30.11.2026): frames done of `VANISH_FRAMES`, about 20 ms each, and
 /// where the window was. Inspired by: the zoom rectangles of the Finder
 /// (Macintosh, 1984).
 const VANISH_FRAMES: i32 = 6;
+/// The shrink's length at normal speed.
+const VANISH_MS: u32 = 120;
 fn vanish_at((x, y, w, h): Rect, frame: i32) -> Rect {
     let (dw, dh) = (w * frame / (VANISH_FRAMES + 1), h * frame / (VANISH_FRAMES + 1));
     (x + dw / 2, y + dh / 2, (w - dw).max(2), (h - dh).max(2))
@@ -859,8 +876,9 @@ fn vanish_at((x, y, w, h): Rect, frame: i32) -> Rect {
 impl Slide {
     /// Where the picture is now.
     fn at(&self) -> Rect {
-        let t = if self.into { self.frame } else { SLIDE_FRAMES - self.frame };
-        let l = |a: i32, b: i32| a + (b - a) * t / SLIDE_FRAMES;
+        let p = self.tl.at();
+        let t = if self.into { p } else { 1000 - p };
+        let l = |a: i32, b: i32| fx::mix(a, b, t);
         let (a, b) = (self.window, self.button);
         (l(a.0, b.0), l(a.1, b.1), l(a.2, b.2).max(1), l(a.3, b.3).max(1))
     }
@@ -873,6 +891,18 @@ impl Slide {
         }
         // The picture holds ww x wh pixels.
         unsafe { s.blit_scaled(self.at(), w.pic, ww, wh, ww) };
+    }
+}
+
+/// The place a window snaps to (E10, step 428): 1 left half, 2 right
+/// half, 3 the whole desk above the Bar.
+fn snap_rect(side: u8) -> Rect {
+    let top = desk_top();
+    let h = desk_h() - 41 - 10 - top;
+    match side {
+        1 => (0, top, desk_w() / 2, h),
+        2 => (desk_w() / 2, top, desk_w() - desk_w() / 2, h),
+        _ => (0, top, desk_w(), h),
     }
 }
 
@@ -1364,6 +1394,15 @@ fn reset_ask(s: &Screen) {
 }
 
 /// Dijana names the look now on the desk.
+/// Dijana says whether effects are on, and how to bring them back.
+fn say_effects(dog: &mut Dijana, on: bool) {
+    if on {
+        dog.say("Efekti opet rade.", "Effects are back.");
+    } else {
+        dog.say("Efekti isključeni. Win+Shift+F12 ih vraća.", "Effects off. Win+Shift+F12 brings them back.");
+    }
+}
+
 fn say_look(dog: &mut Dijana) {
     match LOOK.load(Ordering::Relaxed) {
         1 => dog.say("ICE Look, kao na QL-u.", "ICE Look, as on the QL."),
@@ -1536,6 +1575,8 @@ enum MAct {
     Recnik,
     /// *Neo SysInfo* (step 422): BENCH's bars, or BENCH run first.
     SysInfo,
+    /// Effects off, or back on (step 426), as Win+Shift+F12.
+    Effects,
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
     (
@@ -1551,6 +1592,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(LANG_ITEM),
             MAct::Neo(BACKDROP_ITEM),
             MAct::Neo(GRAMOPHONE_ITEM),
+            MAct::Effects,
             MAct::BarOff,
         ],
     ),
@@ -1637,6 +1679,16 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Neo SysInfo");
             (t, "Neo SysInfo")
+        }
+        MAct::Effects => {
+            let mut t = lang::Txt::new();
+            if fx::chosen() == fx::OFF {
+                t.push("Efekti: uključi");
+                (t, "Effects: on")
+            } else {
+                t.push("Efekti: isključi");
+                (t, "Effects: off")
+            }
         }
     }
 }
@@ -2688,6 +2740,11 @@ struct Desk {
     /// The window being dragged, where it is going, and where the pointer
     /// grabbed it.
     grab: Option<(usize, (i32, i32), (i32, i32))>,
+    /// Where the dragged window would snap if let go now (E10, step
+    /// 428): 1 the left half, 2 the right half, 3 the whole desk.
+    snap: u8,
+    /// Where the pointer pressed the title: a snap needs a real drag.
+    grab_from: (i32, i32),
     buttons: u64,
     /// A title and an event port waiting for their window, and who sent
     /// them.
@@ -2705,7 +2762,7 @@ struct Desk {
     /// A window sliding to or from the Bar (step 129).
     slide: Option<Slide>,
     /// A closed window's shrinking outline: where it was, and the frame.
-    vanish: Option<(Rect, i32)>,
+    vanish: Option<(Rect, fx::Timeline)>,
     /// The Welcome window's picture, kept while it is closed.
     welcome_pic: *mut u32,
     /// The window being resized by an edge or corner (step 139): which,
@@ -2902,17 +2959,17 @@ impl Desk {
 
     /// The next frame of a closed window's outline, until it is gone.
     fn tick_vanish(&mut self) -> Option<Rect> {
-        let (r, f) = self.vanish?;
-        self.vanish = (f + 1 < VANISH_FRAMES).then_some((r, f + 1));
+        let (r, mut tl) = self.vanish?;
+        self.vanish = (!tl.step(20)).then_some((r, tl));
         Some(r)
     }
 
     fn tick_slide(&mut self) -> Option<Rect> {
         let mut sl = self.slide?;
         let before = sl.at();
-        sl.frame += 1;
+        sl.tl.step(20);
         let mut area = union(before, sl.at());
-        if sl.frame >= SLIDE_FRAMES {
+        if sl.tl.done() {
             self.slide = None;
             if !sl.into {
                 // Out of the Bar: the window itself is back.
@@ -2994,7 +3051,13 @@ impl Desk {
             let (x, y) = w.at;
             let (ww, wh) = w.size();
             let button = task_button(&self.windows, i);
-            self.slide = Some(Slide { seq: w.seq, window: (x, y, ww, wh), button, frame: 0, into: false });
+            self.slide = Some(Slide {
+                seq: w.seq,
+                window: (x, y, ww, wh),
+                button,
+                tl: fx::Timeline::new(SLIDE_MS),
+                into: false,
+            });
             return Some(union(button, bar_area_at()));
         }
         if let Some(wi) = self.windows[i].as_mut() {
@@ -3105,6 +3168,7 @@ impl Desk {
                         }
                         self.last_title = Some((w.seq, now));
                         self.grab = Some((i, w.at, (px - x, py - y)));
+                        self.grab_from = (px, py);
                     }
                 } else if let Some(Content { events: Some(port), w: cw, h: ch, .. }) = w.content {
                     let (cx, cy) = (px - x - 1, py - y - TITLE_H - 1);
@@ -3116,6 +3180,16 @@ impl Desk {
             }
         }
         if buttons & 1 == 0 {
+            if let (Some((i, _, _)), side) = (self.grab, self.snap) {
+                if side != 0 {
+                    // Let go at an edge: the window takes that half, or
+                    // the whole desk at the top (Aero Snap, Windows 7).
+                    let preview = snap_rect(side);
+                    self.snap = 0;
+                    self.grab = None;
+                    return Some(union(union(dirty.unwrap_or(preview), preview), self.snap_to(i, side)));
+                }
+            }
             self.grab = None;
         }
         if let Some((i, edges, (sx, sy), (iw, ih))) = self.sizing {
@@ -3164,8 +3238,43 @@ impl Desk {
             // Keep the title bar on the desk, above the Bar.
             let to = ((px - gx).clamp(40 - ww, desk_w() - 40), (py - gy).clamp(desk_top(), desk_h() - 41 - TITLE_H));
             self.grab = Some((i, to, (gx, gy)));
+            // At an edge, a soft frame shows where it would land (E10).
+            let moved = (px - self.grab_from.0).abs() + (py - self.grab_from.1).abs() > 8;
+            let side = if moved { fx::snap_side(px, py, desk_w(), desk_top()) } else { 0 };
+            if side != self.snap {
+                let mut area = dirty.unwrap_or(snap_rect(side.max(self.snap)));
+                for s in [self.snap, side] {
+                    if s != 0 {
+                        area = union(area, snap_rect(s));
+                    }
+                }
+                self.snap = side;
+                dirty = Some(area);
+            }
+        } else {
+            self.snap = 0;
         }
         dirty
+    }
+
+    /// Window `i` takes the left or right half of the desk, or all of it
+    /// (E10, step 428); the place it had comes back with a double click.
+    /// A window without a program (Welcome) only moves to that side.
+    fn snap_to(&mut self, i: usize, side: u8) -> Rect {
+        let Some(w) = self.windows[i].as_mut() else { return bar_area_at() };
+        let old = w.area();
+        let (x, y, rw, rh) = snap_rect(side);
+        if w.content.is_none() {
+            let (ww, _) = w.size();
+            w.at = if side == 2 { (desk_w() - ww, y) } else { (x, y) };
+            return union(old, w.area());
+        }
+        if w.restore.is_none() {
+            w.restore = Some((w.at, w.view));
+        }
+        w.at = (x, y);
+        w.view = Some((rw - 2, rh - TITLE_H - 2));
+        union(old, self.sized(i))
     }
 
     /// A double click on the title bar (step 139): window `i` fills the
@@ -3312,7 +3421,8 @@ impl Desk {
         let (ww, wh) = w.size();
         // It slides into its button (step 129); one slide at a time.
         if self.slide.is_none() {
-            self.slide = Some(Slide { seq: w.seq, window: (x, y, ww, wh), button, frame: 0, into: true });
+            self.slide =
+                Some(Slide { seq: w.seq, window: (x, y, ww, wh), button, tl: fx::Timeline::new(SLIDE_MS), into: true });
         }
         if self.screen.is_some_and(|sc| sc.seq == w.seq) {
             self.screen = None;
@@ -3329,7 +3439,10 @@ impl Desk {
         let mut area = self.windows[i].map_or((0, 0, 0, 0), |w| w.area());
         if let Some(w) = self.windows[i].filter(|w| !w.hidden) {
             let (ww, wh) = w.size();
-            self.vanish = Some(((w.at.0, w.at.1, ww, wh), 0));
+            // Closing shrinks its outline away (E2), unless effects are
+            // off or motion is reduced: then it is simply gone.
+            let tl = fx::Timeline::new(VANISH_MS);
+            self.vanish = (!tl.done()).then_some(((w.at.0, w.at.1, ww, wh), tl));
         }
         if let Some(w) = self.windows[i] {
             // A program's window picture goes back to the system; the
@@ -3507,7 +3620,9 @@ fn neo_main() -> i64 {
     // every time).
     WALL.store(picture_memory(desk_w(), desk_h()), Ordering::Relaxed);
     paint_wall();
-    let mut out = Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, copied: 0 };
+    let mut out =
+        Compositor { front, pitch, back: back as *const u32, arrow: None, size_shape: false, scale: 1, copied: 0 };
+    let mut shake = fx::Shake::new();
     let welcome_pic = picture_memory(WIN_W, WIN_H);
     let welcome = Window {
         at: (90, 100),
@@ -3523,6 +3638,8 @@ fn neo_main() -> i64 {
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
         grab: None,
+        snap: 0,
+        grab_from: (0, 0),
         buttons: 0,
         title: None,
         events: None,
@@ -3698,6 +3815,10 @@ fn neo_main() -> i64 {
                                     }
                                 }
                                 Some(MAct::BarOff) => keep_menubar(false),
+                                Some(MAct::Effects) => {
+                                    say_effects(&mut dog, fx::toggle());
+                                    add(union(dog_at(), bubble_at()));
+                                }
                                 Some(MAct::SysInfo) => {
                                     // Neo SysInfo (step 422): the last BENCH, or
                                     // BENCH in Neo DOS first (it then opens it).
@@ -4115,6 +4236,16 @@ fn neo_main() -> i64 {
                     say_look(&mut dog);
                     add(union(dog_at(), bubble_at()));
                 }
+                neo_rt::DESK_KEY if m.a0 == neo_rt::EFFECTS_TAP as u64 => {
+                    // Win+Shift+F12 (step 426): every effect off at once,
+                    // and back again, as Alt+Shift+F12 in KDE.
+                    say_effects(&mut dog, fx::toggle());
+                    add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::EFFECTS => {
+                    // EFFECTS in Neo DOS, or SETENV effects (step 426).
+                    fx::set(m.a0);
+                }
                 neo_rt::DESK_KEY if m.a0 == 0x1E => {
                     // The Win key alone (the owner, 3.12.2026): the Neo menu
                     // opens, or closes if it is open.
@@ -4261,6 +4392,9 @@ fn neo_main() -> i64 {
             }
             shown = now;
             redraws += 1;
+        }
+        if let Some((px, _)) = pointer {
+            shake.feed(px, 20);
         }
         out.move_arrow(pointer);
         neo_rt::sleep(2);

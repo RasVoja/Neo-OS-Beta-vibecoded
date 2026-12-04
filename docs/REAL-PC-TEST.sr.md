@@ -470,6 +470,20 @@ Isto kao lista: 1) prozor se otvara posle BENCH-a; 2) trake prema četiri mašin
 
 Isto kao lista: 1) svi redovi sa brojevima; 2) cpu red blizu Linuxovog. **Slika oba** kaže da li se Neo brojevima može verovati.
 
+## 4ad. Efekti na klasi 0 (4. decembar 2026, koraci 425 do 428)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `EFFECTS` | `Effects: Calm`, `Graphics class 0` i tvoja kartica (`Intel 8086:e20b` za Arc B580) |
+| 2 | Prevuci naslov prozora na desnu ivicu ekrana, drži | dvostruki okvir na desnoj polovini; pusti, prozor zauzme tu polovinu |
+| 3 | Prevuci ga na gornju ivicu, pusti | ispuni radnu površinu; dupli klik na naslov ga vraća |
+| 4 | Brzo protresi miš levo-desno | pokazivač naraste na sekundu |
+| 5 | Win+Shift+F12, pa smanji prozor (Win+H) | Dijana: *Efekti isključeni*; prozor nestane odmah, bez klizanja |
+| 6 | Opet Win+Shift+F12, ili Izgled › *Efekti: uključi* | Dijana: *Efekti opet rade*; smanjivanje opet klizi |
+| 7 | `EFFECTS REDUCED ON`, zatvori prozor | nestane odmah, bez okvira koji se skuplja |
+
+Isto kao lista: 1) EFFECTS kaže klasu i karticu; 2) desna ivica hvata desnu polovinu; 3) vrh ispunjava radnu površinu; 4) protresanje uvećava pokazivač; 5) Win+Shift+F12 isključuje efekte; 6) i vraća ih; 7) manje pokreta čini zatvaranje trenutnim.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

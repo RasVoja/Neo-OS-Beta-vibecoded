@@ -1,6 +1,6 @@
 # Eye candy: effects by GPU class, with Neo Zen kept
 
-*Added 2 December 2026. Plan page; nothing here is coded yet. Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
+*Added 2 December 2026. Steps 425 to 428 coded on 4 December 2026 (section 11); the rest is plan. Steps 425 to 435 ([lite]). Priority: MID. Years and versions we could not confirm are marked **to be checked**.*
 
 **English** · [Srpski](EYE-CANDY.sr.md)
 
@@ -214,6 +214,17 @@ In words: eleven steps, 425 to 435, about 7.7 person-months. The engine, the pro
 ## 10. Which classes first (decided)
 
 **Decided by the owner on 2 December 2026:** **class 3** (the Arc B580 test machine, where the full range can be seen) together with **class 0** (what every ISO runs today) go first, then class 1 (most laptops), then class 2.
+
+## 11. Coded (4 December 2026): steps 425 to 428
+
+| Step | Done now |
+| --- | --- |
+| 425 | The effect engine in the desk (`user/display/src/fx.rs`): every animation runs on a clock with an ease-out curve, at most 200 ms in Calm and 350 ms in Full, scaled by the speed; Off and *reduced motion* make it instant. The slide into the Bar (E3) and the close shrink (E2) use it |
+| 426 | Profiles Off / Calm / Full / Custom. `EFFECTS`, `EFFECTS OFF`, `CALM`, `FULL`, `CUSTOM`, `REDUCED ON/OFF`, `SPEED 0.5` to `2`, `LIST` in Neo DOS (also `EFEKTI`); kept as `ENVARC:effects` (`SETENV SAVE effects calm reduced speed=1.5`). **Win+Shift+F12** switches every effect off and back on; View › *Effects: off / on* in the menu bar does the same, and Dijana says which |
+| 427 | The graphics class: **0** on every PC until Neo RTG has a driver for the card; `EFFECTS` names the card from PCI (vendor and id). Full asked on class 0 is kept, and Calm is drawn until a driver comes |
+| 428 | Class 0 subset: close shrink (E2), slide into the Bar (E3), solid drag (E7), and two new ones: **snap preview** (E10: drag a title to the left or right edge for that half, to the top for the whole desk; a soft double frame shows where it lands; it snaps even with effects off, without the frame) and **shake to find** (E27: shake the mouse left and right, the pointer grows three times for a second) |
+
+The same as a list: an engine with eased timing and the Zen limits; four profiles with `EFFECTS`, ENVARC:, Win+Shift+F12 and the View menu; class 0 named with the card; snap preview and shake to find on top of the three effects that were there. Still to come in the class 0 subset: rounded corners (E14), MUI backgrounds (E18), button press (E19), smooth scrolling (E20), slide between desks (E23). Steps 429 to 434 wait for the GPU driver (Neo RTG, steps 333 and on); the demo and the video come at a milestone (step 435).
 
 ## Related pages
 

@@ -130,9 +130,10 @@ const NEO: u64 = 8;
 /// window in focus or the console. True if it took the key.
 fn desk_key(b: u8, modifiers: u64) -> bool {
     // 0x1E: the Neo key tapped alone (neo-keys' NEO_TAP), the Neo menu;
-    // 0x1F: the Menu key or Shift+F10 (MENU_TAP), the right-click menu.
+    // 0x1F: the Menu key or Shift+F10 (MENU_TAP), the right-click menu;
+    // 0x1D: Win+Shift+F12 (EFFECTS_TAP), every effect off and on (step 426).
     if modifiers & NEO == 0
-        || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | 0x1E | 0x1F)
+        || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | 0x1D | 0x1E | 0x1F)
     {
         return false;
     }

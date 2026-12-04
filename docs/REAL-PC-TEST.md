@@ -470,6 +470,20 @@ The same as a list: 1) the window opens after BENCH; 2) bars against the four re
 
 The same as a list: 1) all lines with numbers; 2) the cpu line near Linux's. **A photo of both** says whether Neo's numbers can be trusted.
 
+## 4ad. Effects on class 0 (4 December 2026, steps 425 to 428)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `EFFECTS` | `Effects: Calm`, `Graphics class 0`, and your card (`Intel 8086:e20b` for the Arc B580) |
+| 2 | Drag a window's title to the right edge of the screen, hold | a double frame on the right half; let go, the window takes that half |
+| 3 | Drag it to the top edge, let go | it fills the desk; a double click on the title brings it back |
+| 4 | Shake the mouse quickly left and right | the pointer grows for a second |
+| 5 | Win+Shift+F12, then minimise a window (Win+H) | Dijana: *Effects off*; the window goes at once, without sliding |
+| 6 | Win+Shift+F12 again, or View › *Effects: on* | Dijana: *Effects are back*; minimise slides again |
+| 7 | `EFFECTS REDUCED ON`, close a window | it is gone at once, no shrinking outline |
+
+The same as a list: 1) EFFECTS names the class and the card; 2) the right edge snaps to the right half; 3) the top fills the desk; 4) shaking grows the pointer; 5) Win+Shift+F12 switches effects off; 6) and back on; 7) reduced motion makes closing instant.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

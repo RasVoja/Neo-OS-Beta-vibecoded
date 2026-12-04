@@ -39,6 +39,7 @@ const PAGE_DOWN: u16 = 109;
 const F1: u16 = 59;
 const F4: u16 = 62;
 const F10: u16 = 68;
+const F12: u16 = 88;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
 const MENU: u16 = 127;
 const KP_ENTER: u16 = 96;
@@ -57,6 +58,9 @@ pub const NEO_TAP: u8 = 0x1E;
 /// The byte the Menu key or Shift+F10 types, with NEO held: the kernel
 /// hands it to the desk, which opens the right-click menu (step 613).
 pub const MENU_TAP: u8 = 0x1F;
+/// The byte Win+Shift+F12 types, with NEO held: the kernel hands it to the
+/// desk, which switches every effect off and back on (step 426).
+pub const EFFECTS_TAP: u8 = 0x1D;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -261,6 +265,10 @@ impl Keys {
             MENU if down => {
                 self.neo_tap = true;
                 return Some(MENU_TAP as char);
+            }
+            F12 if down && self.shift && self.neos != 0 => {
+                self.neo_tap = true;
+                return Some(EFFECTS_TAP as char);
             }
             F10 if down && self.shift => {
                 self.neo_tap = true;

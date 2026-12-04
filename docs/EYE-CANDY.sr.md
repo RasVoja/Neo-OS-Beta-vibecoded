@@ -1,6 +1,6 @@
 # Ukrasi za oko: efekti po klasi grafičke karte, uz Neo Zen
 
-*Dodato 2. decembra 2026. Strana plana; ništa ovde još nije kodirano. Koraci 425 do 435 ([lite]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
+*Dodato 2. decembra 2026. Koraci 425 do 428 kodirani 4. decembra 2026 (odeljak 11); ostalo je plan. Koraci 425 do 435 ([lite]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
 
 [English](EYE-CANDY.md) · **Srpski**
 
@@ -214,6 +214,17 @@ Rečima: jedanaest koraka, od 425 do 435, oko 7,7 čovek-meseci. Mašina, profil
 ## 10. Koje klase prve (odlučeno)
 
 **Vlasnik je odlučio 2. decembra 2026:** prve idu **klasa 3** (test mašina sa Arc B580, gde se vidi ceo raspon) i **klasa 0** (ono na čemu danas radi svaki ISO), zatim klasa 1 (većina laptopova), pa klasa 2.
+
+## 11. Kodirano (4. decembar 2026): koraci 425 do 428
+
+| Korak | Urađeno sada |
+| --- | --- |
+| 425 | Motor efekata na radnoj površini (`user/display/src/fx.rs`): svaka animacija ide po satu sa krivom koja usporava na kraju, najviše 200 ms u Mirnom i 350 ms u Punom, uz izabranu brzinu; Isključeno i *manje pokreta* je čine trenutnom. Klizanje u Traku (E3) i skupljanje pri zatvaranju (E2) ga koriste |
+| 426 | Profili Isključeno / Mirno / Puno / Po meri. `EFFECTS`, `EFFECTS OFF`, `CALM`, `FULL`, `CUSTOM`, `REDUCED ON/OFF`, `SPEED 0.5` do `2`, `LIST` u Neo DOS-u (i `EFEKTI`); čuva se kao `ENVARC:effects` (`SETENV SAVE effects calm reduced speed=1.5`). **Win+Shift+F12** isključuje sve efekte i vraća ih; Izgled › *Efekti: isključi / uključi* u traci menija radi isto, a Dijana kaže šta je bilo |
+| 427 | Grafička klasa: **0** na svakom računaru dok Neo RTG nema drajver za karticu; `EFFECTS` imenuje karticu iz PCI (proizvođač i id). Puno izabrano na klasi 0 se pamti, a crta se Mirno dok ne dođe drajver |
+| 428 | Podskup klase 0: skupljanje pri zatvaranju (E2), klizanje u Traku (E3), pomeranje sa sadržajem (E7), i dva nova: **pregled hvatanja** (E10: prevuci naslov na levu ili desnu ivicu za tu polovinu, na vrh za celu radnu površinu; mek dvostruki okvir pokazuje gde će sleteti; hvata i kad su efekti isključeni, bez okvira) i **protresi da nađeš** (E27: protresi miš levo-desno, pokazivač naraste tri puta na sekundu) |
+
+Isto kao lista: motor sa ublaženim vremenom i Zen granicama; četiri profila sa `EFFECTS`, ENVARC:, Win+Shift+F12 i menijem Izgled; klasa 0 sa imenom kartice; pregled hvatanja i protresanje uz tri efekta koja su već postojala. U podskupu klase 0 još dolaze: zaobljeni uglovi (E14), MUI pozadine (E18), pritisak dugmeta (E19), glatko pomeranje (E20), klizanje između radnih površina (E23). Koraci 429 do 434 čekaju GPU drajver (Neo RTG, koraci 333 i dalje); demo i video dolaze na milestone-u (korak 435).
 
 ## Povezane strane
 

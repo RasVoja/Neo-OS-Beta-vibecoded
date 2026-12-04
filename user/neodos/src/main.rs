@@ -1658,7 +1658,8 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 102] = [
+const COMMANDS: [&str; 103] = [
+    "effects",
     "sound",
     "tour",
     "grab",
@@ -2217,7 +2218,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, EFFECTS the eye candy (OFF, CALM, FULL, LIST; Win+Shift+F12 all off), BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2240,7 +2241,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, EFFECTS efekti (OFF, CALM, FULL, LIST; Win+Shift+F12 sve isključi), BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -3308,6 +3309,11 @@ fn set_var(arg: &str) {
         if name.eq_ignore_ascii_case("menubar") {
             neo_rt::set_menubar(true);
         }
+        if name.eq_ignore_ascii_case("effects") {
+            let e = Effects::parse("calm");
+            e.send();
+            e.say();
+        }
         if name.eq_ignore_ascii_case("lang") {
             neo_rt::set_language(0);
             println!(
@@ -3347,6 +3353,13 @@ fn set_var(arg: &str) {
                 )
             }
         );
+    }
+    // The effects (step 426): SETENV effects calm, off, full or custom,
+    // with "reduced" and "speed=1.5" if wanted.
+    if name.eq_ignore_ascii_case("effects") {
+        let e = Effects::parse(text);
+        e.send();
+        e.say();
     }
     // Ја волим Србију (steps 592 and 593): the feast on the spit and Čika
     // Bre on the Bar.
@@ -4578,6 +4591,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         mem();
     } else if is("avail") {
         avail(arg);
+    } else if is("effects") || is("efekti") {
+        effects(arg);
     } else if is("bench") {
         bench(arg);
     } else if is("temp") {
@@ -4941,6 +4956,273 @@ fn unsetenv(arg: &str) {
             Err(e) => Shell::say_write_error("ENVARC:", e),
         }
     }
+}
+
+/// The effects (steps 425 to 428, docs/EYE-CANDY.md), as ENV: keeps
+/// them: a profile word, "reduced", "speed=1.5".
+#[derive(Clone, Copy)]
+struct Effects {
+    profile: u64,
+    reduced: bool,
+    /// Percent: 50 to 200.
+    speed: u64,
+}
+
+/// Profile names: Serbian, English, and the words EFFECTS takes.
+const EFFECT_PROFILES: [(&str, &str, &[&str]); 4] = [
+    ("Isključeno", "Off", &["off", "isklj", "iskljuceno", "isključeno", "0"]),
+    ("Mirno", "Calm", &["calm", "mirno", "on", "1"]),
+    ("Puno", "Full", &["full", "puno", "2"]),
+    ("Po meri", "Custom", &["custom", "pomeri", "po_meri", "3"]),
+];
+
+/// Every effect of EYE-CANDY.md section 4: number, name, where it is
+/// (C Calm, F Full, + Custom, A accessibility), the lowest graphics class,
+/// the cost, and whether Neo draws it today on class 0.
+const EFFECT_LIST: [(&str, &str, &str, u8, &str, bool); 36] = [
+    ("E1", "Fade", "C", 1, "low", false),
+    ("E2", "Close shrink", "C", 0, "low", true),
+    ("E3", "Slide into the Bar", "C", 0, "low", true),
+    ("E4", "Magic Lamp", "F", 1, "medium", false),
+    ("E5", "Glide, Squash, Scale", "F", 1, "low", false),
+    ("E6", "Wobbly windows", "+", 2, "medium", false),
+    ("E7", "Solid drag", "C", 0, "low", true),
+    ("E8", "Translucent while moving", "F", 1, "low", false),
+    ("E9", "Dim inactive", "+", 1, "low", false),
+    ("E10", "Snap preview", "C", 0, "low", true),
+    ("E11", "Live resize", "C", 2, "medium", false),
+    ("E12", "Burn / fall apart", "+", 2, "medium", false),
+    ("E13", "Soft shadows", "C", 1, "low", false),
+    ("E14", "Rounded corners", "C", 0, "low", false),
+    ("E15", "Blur behind", "C", 1, "high", false),
+    ("E16", "Background contrast", "C", 1, "low", false),
+    ("E17", "Translucent Bar and menus", "C", 1, "low", false),
+    ("E18", "MUI backgrounds", "C", 0, "low", false),
+    ("E19", "Button press and glow", "C", 0, "low", false),
+    ("E20", "Smooth scrolling", "C", 0, "low", false),
+    ("E21", "Overview (Win+Tab)", "C", 1, "medium", false),
+    ("E22", "Desk grid", "F", 1, "medium", false),
+    ("E23", "Slide between desks", "C", 0, "low", false),
+    ("E24", "Desk cube", "+", 2, "high", false),
+    ("E25", "Alt+Tab with pictures", "C", 1, "medium", false),
+    ("E26", "Live previews on the Bar", "C", 1, "medium", false),
+    ("E27", "Shake to find", "C", 0, "low", true),
+    ("E28", "Click ripple, track mouse", "+", 0, "low", false),
+    ("E29", "Zoom", "A", 0, "low", false),
+    ("E30", "Night light", "A", 0, "low", false),
+    ("E31", "Moving wallpaper", "+", 2, "medium", false),
+    ("E32", "High refresh and VRR", "C", 2, "none", false),
+    ("E33", "Galaksija CRT", "+", 1, "medium", false),
+    ("E34", "Copper title bars", "+", 0, "low", false),
+    ("E35", "Boing idle", "+", 0, "low", false),
+    ("E36", "Dijana reacts", "+", 0, "low", false),
+];
+
+/// The graphics class (step 427): 0 while the processor draws on the
+/// firmware's framebuffer, which is every PC until Neo RTG has a driver
+/// for its card; the card itself is named from PCI.
+fn effects_class() -> (u64, [u8; 64], usize) {
+    let mut buf = [0u8; 160];
+    let n = neo_rt::hardware(KEYBOARD, 7, &mut buf).unwrap_or(0);
+    let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");
+    let mut card = [0u8; 64];
+    let mut k = 0;
+    if let Some(id) = text.split_whitespace().find_map(|w| w.strip_prefix("id=")) {
+        let name = match id.split_once(':').map(|(v, _)| v) {
+            Some("8086") => "Intel ",
+            Some("1002") => "AMD ",
+            Some("10de") => "NVIDIA ",
+            Some("1234") => "QEMU std VGA ",
+            Some("1af4") => "virtio-gpu ",
+            _ => "",
+        };
+        for part in [name, id] {
+            let b = part.as_bytes();
+            let m = b.len().min(card.len() - k);
+            card[k..k + m].copy_from_slice(&b[..m]);
+            k += m;
+        }
+    }
+    (0, card, k)
+}
+
+impl Effects {
+    fn parse(text: &str) -> Effects {
+        let mut e = Effects { profile: 1, reduced: false, speed: 100 };
+        for w in text.split_whitespace() {
+            if let Some(p) = EFFECT_PROFILES.iter().position(|(_, _, ws)| ws.iter().any(|x| w.eq_ignore_ascii_case(x)))
+            {
+                e.profile = p as u64;
+            } else if ["reduced", "smanjeno", "manje"].iter().any(|x| w.eq_ignore_ascii_case(x)) {
+                e.reduced = true;
+            } else if let Some(v) = w.strip_prefix("speed=").or_else(|| w.strip_prefix("brzina=")) {
+                e.speed = speed_percent(v).unwrap_or(100);
+            }
+        }
+        e
+    }
+
+    fn now() -> Effects {
+        Effects::parse(var_value(b"effects").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("calm"))
+    }
+
+    fn send(&self) {
+        neo_rt::set_effects(self.profile, self.reduced, self.speed);
+    }
+
+    /// As ENV: keeps it: "calm", "calm reduced speed=1.5".
+    fn text(&self, out: &mut [u8; 48]) -> usize {
+        let mut n = 0;
+        let mut put = |s: &str| {
+            out[n..n + s.len()].copy_from_slice(s.as_bytes());
+            n += s.len();
+        };
+        put(EFFECT_PROFILES[self.profile as usize].2[0]);
+        if self.reduced {
+            put(" reduced");
+        }
+        if self.speed != 100 {
+            put(" speed=");
+            let mut t = [0u8; 20];
+            put(number_text(self.speed / 100, &mut t));
+            put(".");
+            let mut t = [0u8; 20];
+            let frac = self.speed % 100;
+            put(number_text(frac / 10, &mut t));
+            if frac % 10 != 0 {
+                let mut t = [0u8; 20];
+                put(number_text(frac % 10, &mut t));
+            }
+        }
+        n
+    }
+
+    fn say(&self) {
+        let (sr, en, _) = EFFECT_PROFILES[self.profile as usize];
+        println!(
+            "{}: {}{}{}",
+            tr("Efekti", "Effects"),
+            tr(sr, en),
+            if self.reduced { tr(", manje pokreta", ", reduced motion") } else { tr("", "") },
+            if self.profile == 2 && effects_class().0 == 0 {
+                tr(
+                    " (na klasi 0 Mirno je vrh dok ne dođe drajver)",
+                    " (on class 0 Calm is the top until a driver comes)",
+                )
+            } else {
+                tr("", "")
+            }
+        );
+    }
+}
+
+/// "0.5" to "2" (or 50 to 200) as percent.
+fn speed_percent(v: &str) -> Option<u64> {
+    let (whole, frac) = v.split_once('.').unwrap_or((v, ""));
+    let w: u64 = whole.parse().ok()?;
+    if frac.is_empty() && w >= 50 {
+        return Some(w.clamp(50, 200));
+    }
+    let f: u64 = match frac.len() {
+        0 => 0,
+        1 => frac.parse::<u64>().ok()? * 10,
+        _ => frac[..2].parse().ok()?,
+    };
+    Some((w * 100 + f).clamp(50, 200))
+}
+
+/// EFFECTS (steps 425 to 427): the profile, the graphics class and the
+/// list of effects; EFFECTS OFF, CALM, FULL, CUSTOM, REDUCED ON|OFF,
+/// SPEED 0.5..2, LIST. The choice is kept in ENVARC:effects.
+/// Inspired by: KWin desktop effects settings (KDE 4.0, 2008).
+fn effects(arg: &str) {
+    let arg = arg.trim();
+    let mut e = Effects::now();
+    let (word, rest) = arg.split_once(' ').map(|(a, b)| (a, b.trim())).unwrap_or((arg, ""));
+    let (class, card, k) = effects_class();
+    let card = core::str::from_utf8(&card[..k]).unwrap_or("");
+    if word.is_empty() {
+        e.say();
+        println!(
+            "{} {}: {}{}{}",
+            tr("Grafička klasa", "Graphics class"),
+            class,
+            tr("nema drajvera za karticu još, crta procesor", "no driver for the card yet, the processor draws"),
+            if card.is_empty() { "" } else { " · " },
+            card
+        );
+        let mut t = [0u8; 20];
+        println!(
+            "{}: {}  ·  {}: {}.{}x  ·  Win+Shift+F12 {}",
+            tr("Manje pokreta", "Reduced motion"),
+            if e.reduced { tr("da", "on") } else { tr("ne", "off") },
+            tr("brzina", "speed"),
+            number_text(e.speed / 100, &mut t),
+            (e.speed % 100) / 10,
+            tr("isključi i vrati sve", "switches all off and on")
+        );
+        println!("EFFECTS OFF | CALM | FULL | CUSTOM | REDUCED ON|OFF | SPEED 0.5-2 | LIST");
+        return;
+    }
+    if word.eq_ignore_ascii_case("list") || word.eq_ignore_ascii_case("lista") {
+        println!(
+            "{}",
+            tr(
+                "Efekti (C Mirno, F Puno, + po meri, A pristupačnost; klasa = najniža grafička klasa):",
+                "Effects (C Calm, F Full, + Custom, A accessibility; class = lowest graphics class):"
+            )
+        );
+        let mut now = 0;
+        for (id, name, at, min, cost, coded) in EFFECT_LIST.iter() {
+            let state = if *coded && (*min as u64) <= class && e.profile != 0 && !e.reduced {
+                now += 1;
+                tr("radi", "on")
+            } else if *coded {
+                tr("isključen", "off")
+            } else if (*min as u64) > class {
+                tr("treba jaču klasu", "needs a higher class")
+            } else {
+                tr("kasnije", "later")
+            };
+            println!("  {:<4} {:<26} {:<2} {}  {:<6} {}", id, name, at, min, cost, state);
+        }
+        println!("{} {} {}.", now, tr("efekta rade sada na klasi", "effects on now at class"), class);
+        return;
+    }
+    if word.eq_ignore_ascii_case("reduced") || word.eq_ignore_ascii_case("smanjeno") {
+        e.reduced = !["off", "ne", "no", "0"].iter().any(|w| rest.eq_ignore_ascii_case(w));
+    } else if word.eq_ignore_ascii_case("speed") || word.eq_ignore_ascii_case("brzina") {
+        match speed_percent(rest) {
+            Some(s) => e.speed = s,
+            None => {
+                println!("EFFECTS SPEED 0.5 | 1 | 1.5 | 2");
+                return;
+            }
+        }
+    } else if word.eq_ignore_ascii_case("add") || word.eq_ignore_ascii_case("remove") {
+        println!(
+            "{}",
+            tr(
+                "Dodatni efekti po meri dolaze sa korakom 433 (bakarne naslovne trake, Boing lopta, krugovi na klik na klasi 0).",
+                "Custom extras come with step 433 (copper title bars, Boing idle, click ripple on class 0)."
+            )
+        );
+        return;
+    } else if let Some(p) =
+        EFFECT_PROFILES.iter().position(|(_, _, ws)| ws.iter().any(|x| word.eq_ignore_ascii_case(x)))
+    {
+        e.profile = p as u64;
+    } else {
+        println!("EFFECTS OFF | CALM | FULL | CUSTOM | REDUCED ON|OFF | SPEED 0.5-2 | LIST");
+        return;
+    }
+    let mut buf = [0u8; 48];
+    let n = e.text(&mut buf);
+    let mut line = [0u8; 64];
+    let head = b"save effects ";
+    line[..head.len()].copy_from_slice(head);
+    line[head.len()..head.len() + n].copy_from_slice(&buf[..n]);
+    setenv(core::str::from_utf8(&line[..head.len() + n]).unwrap_or(""));
 }
 
 /// TOUR: the first-steps tour on the desk (step 142); TOUR DONE (or OFF)
