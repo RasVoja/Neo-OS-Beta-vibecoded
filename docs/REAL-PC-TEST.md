@@ -339,10 +339,11 @@ The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept the file; 3)
 | 3 | `WRITE ram:a.txt Ја волим Србију`, then `TYPE ram:a.txt` | the Cyrillic line, not dots |
 | 4 | Click the Bar's box three times | US, SR, СР, US |
 | 5 | Click the time on the Bar four times | the desk's words go English, Serbian (Latin), Serbian (Cyrillic), then both again; Dijana says each one |
-| 6 | Leave it on Cyrillic, Neo menu › Restart | after the restart the desk is in Cyrillic again (`Language: Serbian, Cyrillic script` in Neo DOS) |
+| 6 | Leave it on Cyrillic, Neo menu › Restart | after the restart the desk is in Cyrillic again (`Језик: српски, ћирилица` in Neo DOS) |
 | 7 | Press and let go the Win key alone, twice | the Neo menu opens, then closes; Win+L still switches the look |
+| 8 | Still on Cyrillic, in Neo DOS: `HELP`, then `TYPE nema.txt`, then `SETENV lang sr` and `TYPE nema.txt` again (step 373) | Help in Cyrillic with the commands in Latin; `nema.txt: нема таквог фајла`, then `nema.txt: nema takvog fajla` |
 
-The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three; 5) a click on the time changes the desk's language; 6) the language stays after a restart; 7) the Win key alone opens and closes the Neo menu.
+The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three; 5) a click on the time changes the desk's language; 6) the language stays after a restart; 7) the Win key alone opens and closes the Neo menu; 8) Neo DOS answers in Cyrillic and in Serbian Latin.
 
 ## 5. Tell us
 

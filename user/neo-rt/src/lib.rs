@@ -27,6 +27,8 @@
 
 #![no_std]
 
+pub mod lang;
+
 #[cfg(not(feature = "genode"))]
 use core::arch::{asm, global_asm};
 use core::fmt;

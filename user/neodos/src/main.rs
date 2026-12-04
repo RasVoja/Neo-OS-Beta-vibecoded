@@ -87,6 +87,7 @@
 #![no_std]
 #![no_main]
 
+use neo_rt::lang::{cyr, Txt};
 use neo_rt::{print, println, Error, Handle, STOPPED_CODE};
 
 const KEYBOARD: Handle = 1;
@@ -451,7 +452,11 @@ impl Shell {
                 Err(_) => println!("  {}", shown),
             }
         }
-        println!("{} {} on {}:", shown_count, plural(shown_count, "file", "files"), VOLUMES[v].0);
+        if dos_lang() >= 2 {
+            println!("{} {}: {}", tr("Fajlova na", ""), VOLUMES[v].0, shown_count);
+        } else {
+            println!("{} {} on {}:", shown_count, plural(shown_count, "file", "files"), VOLUMES[v].0);
+        }
     }
 
     fn open(&self, name: &str) -> Option<Handle> {
@@ -461,7 +466,7 @@ impl Shell {
 
     fn type_file(&self, name: &str) {
         let Some(f) = self.open(name) else {
-            println!("{}: no such file", name);
+            no_file(name);
             // TEMP: and T: were turned into RAM:t/ before the command ran;
             // say so, so that T:name and TEMP:name read as the same place
             // (the owner's test of S-151b, 3.12.2026).
@@ -508,12 +513,16 @@ impl Shell {
                     up.copy_from_slice(c.as_bytes());
                     up.make_ascii_uppercase();
                     println!(
-                        "{}: unknown command or program. Did you mean {}?",
+                        "{}: {} {}?",
                         name,
+                        tr(
+                            "nepoznata naredba ili program. Da li ste mislili",
+                            "unknown command or program. Did you mean"
+                        ),
                         core::str::from_utf8(up).unwrap_or(c)
                     );
                 }
-                None => println!("{}: unknown command or program", name),
+                None => println!("{}: {}", name, tr("nepoznata naredba ili program", "unknown command or program")),
             }
             neo_rt::dijana_tip(neo_rt::TIP_UNKNOWN_COMMAND);
             return;
@@ -552,7 +561,7 @@ impl Shell {
                     println!("  BOOT: is the boot image. Write to the disk: WRITE DH0:name.txt text");
                 }
             }
-            Error::NotFound => println!("{}: no such file", what),
+            Error::NotFound => no_file(what),
             Error::BadPointer => println!("{}: bad file name", what),
             Error::Other(neo_rt::ERR_FULL) => println!("{}: no room on the disk, or too large", what),
             e => println!("{}: cannot write ({:?})", what, e),
@@ -614,7 +623,7 @@ impl Shell {
         let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
         let out = unsafe { &mut *core::ptr::addr_of_mut!(REPL_BUF) };
         let Some(got) = self.read_all(name, data) else {
-            println!("{}: no such file", name);
+            no_file(name);
             return;
         };
         if got == COPY_LEN {
@@ -738,7 +747,13 @@ impl Shell {
         match arg.split_once(' ') {
             Some((name, text)) => {
                 if self.put(name, text.trim().as_bytes()) {
-                    println!("Wrote {} bytes to {}", text.trim().len(), name);
+                    println!(
+                        "{} {} {} {}",
+                        tr("Upisano", "Wrote"),
+                        text.trim().len(),
+                        tr("bajtova u", "bytes to"),
+                        name
+                    );
                 }
             }
             None => println!("WRITE <file> <text>"),
@@ -848,7 +863,7 @@ impl Shell {
     fn copy_quiet(&self, from: &str, to: &str, quiet: bool) -> bool {
         let Some(f) = self.open(from) else {
             if !quiet {
-                println!("{}: no such file", from);
+                no_file(from);
             }
             return false;
         };
@@ -872,7 +887,7 @@ impl Shell {
         }
         if self.put(to, &data[..n]) {
             if !quiet {
-                println!("Copied {} bytes to {}", n, to);
+                println!("{} {} {} {}", tr("Kopirano", "Copied"), n, tr("bajtova u", "bytes to"), to);
             }
             return true;
         }
@@ -900,7 +915,7 @@ impl Shell {
         // Safe: the one static buffer of this program.
         let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
         let Some(got) = self.read_all(name, data) else {
-            println!("{}: no such file", name);
+            no_file(name);
             return None;
         };
         let mut data = &data[..got];
@@ -979,7 +994,7 @@ impl Shell {
         let mut buf = [0u8; 512];
         let want = count.min(buf.len());
         let Some(f) = self.open(name) else {
-            println!("{}: no such file", name);
+            no_file(name);
             return;
         };
         let got = neo_rt::read(f, &mut buf[..want], 0).unwrap_or(0);
@@ -1010,7 +1025,7 @@ impl Shell {
         let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
         let index = unsafe { &mut *core::ptr::addr_of_mut!(SORT_INDEX) };
         let Some(got) = self.read_all(arg, data) else {
-            println!("{}: no such file", arg);
+            no_file(arg);
             return;
         };
         let mut data = &data[..got];
@@ -1054,11 +1069,11 @@ impl Shell {
         let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
         let (da, db) = data.split_at_mut(COPY_LEN / 2);
         let Some(na) = self.read_all(a, da) else {
-            println!("{}: no such file", a);
+            no_file(a);
             return;
         };
         let Some(nb) = self.read_all(b, db) else {
-            println!("{}: no such file", b);
+            no_file(b);
             return;
         };
         let (da, db) = (&da[..na], &db[..nb]);
@@ -1111,7 +1126,7 @@ impl Shell {
         // Safe: the one static buffer of this program.
         let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
         let Some(got) = self.read_all(arg, data) else {
-            println!("{}: no such file", arg);
+            no_file(arg);
             return;
         };
         let data = &data[..got];
@@ -1196,7 +1211,7 @@ impl Shell {
         // Safe: the one static buffer of this program.
         let data = unsafe { &mut *core::ptr::addr_of_mut!(COPY_BUF) };
         let Some(got) = self.read_all(arg, data) else {
-            println!("{}: no such file", arg);
+            no_file(arg);
             return;
         };
         let mut crc = 0xFFFF_FFFFu32;
@@ -1221,7 +1236,7 @@ impl Shell {
             return;
         }
         let Some(f) = self.open(name) else {
-            println!("{}: no such file", name);
+            no_file(name);
             return;
         };
         // Safe: the one static buffer of this program.
@@ -1328,7 +1343,7 @@ impl Shell {
             return;
         }
         let Some(f) = self.open(from) else {
-            println!("{}: no such file", from);
+            no_file(from);
             return;
         };
         close_after(f, ());
@@ -1555,7 +1570,7 @@ impl Shell {
             return;
         }
         let Some(f) = self.open(name) else {
-            println!("{}: no such file", name);
+            no_file(name);
             // TEMP: and T: were turned into RAM:t/ before the command ran;
             // say so, so that T:name and TEMP:name read as the same place
             // (the owner's test of S-151b, 3.12.2026).
@@ -2204,30 +2219,67 @@ fn help() {
         "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files.",
         "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
     ];
-    for part in PARTS {
-        wrap(part, 78);
+    // The same in Serbian (step 373), for SETENV lang sr or cyr; the
+    // Cyrillic is made from it word by word as it is wrapped.
+    const PARTS_SR: [&str; 19] = [
+        "Fajlovi: DIR [vol:] [uzorak], TYPE <fajl>, MORE <fajl>, CD <vol:>, INFO, WRITE <fajl> <tekst>, ECHO <tekst> [> ili >> <fajl>], COPY <odakle> <kuda> (ili <uzorak> <mesto>), MOVE, RENAME <staro> <novo>, DELETE <fajl ili uzorak>, TOUCH <fajl>, TREE [vol:], EDIT <fajl> (uređivač redova), HISTORY. Uzorci primaju * i ?.",
+        "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
+        "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
+        "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili klik na sat u Traci.",
+        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah.",
+        "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
+        "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
+        "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
+        "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
+        "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
+        "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce), MEM memorija, BENCH brzina memorije (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
+        "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
+        "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
+        "Ctrl+A i Ctrl+E: početak i kraj reda; Ctrl+X ga briše; Ctrl+C ga odbacuje (***Break).",
+        "Restart: Shift+Alt+Alt (meki reset, na Amiga način: bilo koji Shift, oba Alt tastera, bilo kojim redom) ili Ctrl+Alt+Del. Tvrdi reset (ceo PC, i uređaji): levi Shift + desni Shift + Esc. Numerička tastatura nije potrebna: cifre iznad slova rade isto.",
+        "Volumeni: BOOT: (slika za pokretanje, samo za čitanje), DH0: (disk, ako postoji), RAM: (tvoj radni disk u memoriji) i RAD: (u memoriji, za sistem i dokumente, preživi restart); RAM: i RAD: rastu sa svojim fajlovima.",
+        "Neo DOS počinje na BOOT:; obično ime fajla upisano tamo ide na DH0:.",
+    ];
+    let (parts, cyrillic) = match dos_lang() {
+        2 => (&PARTS_SR, false),
+        3 => (&PARTS_SR, true),
+        _ => (&PARTS, false),
+    };
+    for part in parts {
+        wrap(part, 78, cyrillic);
     }
 }
 
 /// Prints `text` in lines of at most `width` characters, broken between
-/// words; the lines after the first are indented by two spaces.
-fn wrap(text: &str, width: usize) {
-    let mut line = [0u8; 128];
-    let (mut n, mut words) = (0, 0);
+/// words; the lines after the first are indented by two spaces. With
+/// `cyrillic`, each Serbian word is written in Cyrillic (step 373).
+fn wrap(text: &str, width: usize, cyrillic: bool) {
+    let mut line = [0u8; 512];
+    let (mut n, mut chars, mut words) = (0, 0, 0);
     for word in text.split(' ').filter(|w| !w.is_empty()) {
-        if words > 0 && n + 1 + word.len() > width {
+        let made = if cyrillic { cyr(word) } else { Txt::new() };
+        let word = if cyrillic { made.as_str() } else { word };
+        let len = word.chars().count();
+        if words > 0 && chars + 1 + len > width {
             println!("{}", core::str::from_utf8(&line[..n]).unwrap_or(""));
             line[..2].copy_from_slice(b"  ");
-            (n, words) = (2, 0);
+            (n, chars, words) = (2, 2, 0);
         }
         if words > 0 {
             line[n] = b' ';
             n += 1;
+            chars += 1;
         }
         let w = word.as_bytes();
-        let take = w.len().min(line.len() - 1 - n);
+        let mut take = w.len().min(line.len() - 1 - n);
+        while take > 0 && !word.is_char_boundary(take) {
+            take -= 1;
+        }
         line[n..n + take].copy_from_slice(&w[..take]);
         n += take;
+        chars += len;
         words += 1;
     }
     if words > 0 {
@@ -2793,7 +2845,10 @@ fn set_var(arg: &str) {
         }
         if name.eq_ignore_ascii_case("lang") {
             neo_rt::set_language(0);
-            println!("Language: Serbian and English side by side");
+            println!(
+                "{}",
+                tr("Jezik: srpski i engleski, jedan pored drugog", "Language: Serbian and English side by side")
+            );
         }
         return;
     }
@@ -2815,13 +2870,52 @@ fn set_var(arg: &str) {
     if name.eq_ignore_ascii_case("lang") {
         let lang = lang_number(text);
         neo_rt::set_language(lang);
-        println!("Language: {} (a click on the Bar's time switches it)", LANG_NAMES[lang as usize]);
+        let (sr, en) = LANG_NAMES_SR_EN[lang as usize];
+        println!(
+            "{}: {} {}",
+            tr("Jezik", "Language"),
+            tr(sr, en),
+            tr("(klik na sat u Traci ga menja)", "(a click on the Bar's time switches it)")
+        );
     }
 }
 
 /// The desk's languages (step 372), in the order a click on the time goes.
-const LANG_NAMES: [&str; 4] =
-    ["Serbian and English side by side", "English", "Serbian, Latin script", "Serbian, Cyrillic script"];
+const LANG_NAMES_SR_EN: [(&str, &str); 4] = [
+    ("srpski i engleski, jedan pored drugog", "Serbian and English side by side"),
+    ("engleski", "English"),
+    ("srpski, latinica", "Serbian, Latin script"),
+    ("srpski, ćirilica", "Serbian, Cyrillic script"),
+];
+
+/// Neo DOS's language (step 373): ENV:lang, the one the desk shows.
+/// Serbian for sr and cyr; English for en and for both (a line in the
+/// terminal has room for one language).
+fn dos_lang() -> u64 {
+    var_value(b"lang").and_then(|t| core::str::from_utf8(t).ok()).map_or(0, lang_number)
+}
+
+/// A pair in Neo DOS's language: Serbian in Latin or Cyrillic, or English.
+fn tr(sr: &str, en: &str) -> Txt {
+    match dos_lang() {
+        2 => {
+            let mut t = Txt::new();
+            t.push(sr);
+            t
+        }
+        3 => cyr(sr),
+        _ => {
+            let mut t = Txt::new();
+            t.push(en);
+            t
+        }
+    }
+}
+
+/// "<name>: no such file", in Neo DOS's language.
+fn no_file(name: &str) {
+    println!("{}: {}", name, tr("nema takvog fajla", "no such file"));
+}
 
 /// `lang` as a number: en 1, sr 2, cyr 3, anything else (both) 0.
 fn lang_number(text: &str) -> u64 {
@@ -3650,7 +3744,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("help") {
         help();
     } else if is("endcli") || is("exit") {
-        println!("Bye.");
+        println!("{}", tr("Doviđenja.", "Bye."));
         return Some(0);
     } else if cmd.ends_with(':') {
         shell.cd(cmd);
@@ -3704,7 +3798,11 @@ fn neo_main() -> i64 {
         }
         let n = load_envarc(true);
         if n > 0 {
-            println!("ENV: has {} {} from ENVARC:", n, plural(n, "setting", "settings"));
+            if dos_lang() >= 2 {
+                println!("ENV: {} {}", tr("podešavanja iz ENVARC:", ""), n);
+            } else {
+                println!("ENV: has {} {} from ENVARC:", n, plural(n, "setting", "settings"));
+            }
         }
         // The look chooser at start (step 148), only when asked for.
         if var_value(b"lookmenu").is_some_and(|t| t.eq_ignore_ascii_case(b"on")) {
@@ -3855,7 +3953,7 @@ fn setenv(arg: &str) {
         all[path.len()..path.len() + text.len()].copy_from_slice(text.as_bytes());
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
             Ok(_) => {
-                println!("Saved {}={} to ENVARC:", name, text);
+                println!("{} {}={} {} ENVARC:", tr("Sačuvano", "Saved"), name, text, tr("u", "to"));
                 // DH0: in memory: a copy in RAD: lasts over a restart.
                 if envarc_on_rad() {
                     let _ = neo_rt::put(VOLUMES[RAD].1, &all[..path.len() + text.len()], path.len());

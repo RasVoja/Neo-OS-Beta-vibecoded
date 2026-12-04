@@ -1031,6 +1031,19 @@ expect "^Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш"
 expect "^Wrote 28 bytes to ram:ћирилица.txt"
 expect "^Ја волим СрбијуBOOT:> echo"
 [ "$(grep -c '^Ја волим Србију' "$log")" -ge 2 ] || fail "Cyrillic: HEAD did not show the line"
+# Step 373: Neo DOS speaks the desk's language: Serbian, then Cyrillic
+# (made from the Latin; commands, volumes and keys stay as they are).
+input='setenv lang sr\rtype nema.txt\rsetenv lang cyr\rtype nema.txt\rhelp\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Neo DOS in Serbian: exit status $status, expected 33"
+expect "^Jezik: srpski, latinica (klik na sat u Traci ga menja)"
+expect "^nema.txt: nema takvog fajla"
+expect "^Језик: српски, ћирилица (клик на сат у Траци га мења)"
+expect "^nema.txt: нема таквог фајла"
+expect "^Фајлови: DIR \\[вол:\\] \\[узорак\\], TYPE <фајл>"
+expect "^Стрелице, Home, End и Delete уређују ред"
+expect "^Довиђења."
 # Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
 # time goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
 fresh_disk
@@ -1044,9 +1057,9 @@ extra=""
 input=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Language: exit status $status, expected 33"
-expect "^Language: Serbian, Latin script (a click on the Bar's time switches it)"
-expect "^Language: Serbian, Cyrillic script (a click on the Bar's time switches it)"
-expect "^Saved lang=cyr to ENVARC:"
+expect "^Jezik: srpski, latinica (klik na sat u Traci ga menja)"
+expect "^Језик: српски, ћирилица (клик на сат у Траци га мења)"
+expect "^Сачувано lang=cyr у ENVARC:"
 expect "^cyr"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
