@@ -1220,6 +1220,10 @@ fn gauge(s: &Screen, y: i32, label: &str, value: &[&str], part: u64, whole: u64)
         x = s.text(x, y, v, 1, pal().ink);
     }
     let (bx, by, bw, bh) = (mx_at() + 10, y + 19, MW - 20, 8);
+    // Ја волим Србију turns the bar into the spit (step 594).
+    if srbija::spit_bar(s, (bx, by, bw, bh), part, whole) {
+        return;
+    }
     s.rect(bx, by, bw, bh, pal().page);
     s.frame(bx, by, bw, bh, pal().line);
     let fill = if whole == 0 { 0 } else { ((bw - 2) as u64 * part.min(whole) / whole) as i32 };

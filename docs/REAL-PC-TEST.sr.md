@@ -395,6 +395,17 @@ Isto kao lista: 1) izgled sve prebacuje na ćirilicu; 2) Neo DOS ima odziv Бр�
 
 Isto kao lista: 1) Čika Bre pozdravlja, a Dijana ima maramu; 2) stavka Pozadina menja tri slike; 3) dvorište pokazuje izabranu gozbu; 4) gibanica za one koji ne jedu meso; 5) Čika Bre može da se odmori.
 
+## 4w. Traka sa ražnjem i ekran pri pokretanju (4. decembar 2026, korak 594)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SETENV SAVE look srbija`, pa `RESTART` | ekran pri pokretanju u boji oraha i zelenoj sa crveno-belim linijama; ispod imena jedno od „Полако, бре.”, „Само да проври кафа.”, „Стиже, стиже.”; Dijanine reči pored nje |
+| 2 | `BOOTLOG` | `Boot screen: Ja volim Srbiju.` sa istim redom latinicom |
+| 3 | Pogledaj Merač (prozore spusti na Traku) | trake CPU i RAM su ražanj sa žarom i malim prasetom |
+| 4 | `SETENV SAVE look silver`, `RESTART` | uobičajeni Neo Silver ekran |
+
+Isto kao lista: 1) izgled ima svoj ekran i redove pri pokretanju; 2) BOOTLOG ih pokazuje; 3) trake Merača su ražanj; 4) Silver vraća uobičajeni ekran.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

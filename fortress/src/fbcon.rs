@@ -51,7 +51,7 @@ mod real {
         rules: [u32; 3],
     }
 
-    const STYLES: [Style; 3] = [
+    const STYLES: [Style; 4] = [
         // Neo Silver: the desk's teal gradient, a silver line.
         Style {
             top: 0x5A8086,
@@ -84,6 +84,18 @@ mod real {
             paper: 0x141414,
             strip: 0,
             rules: [0xC8102E, 0xF2B705, 0x1E8C3A],
+        },
+        // Ја волим Србију (step 594): walnut to the green of Šumadija,
+        // cream name, the red and white woven rules.
+        Style {
+            top: 0x5A3A22,
+            bottom: 0x2E4A1E,
+            title: 0xF4ECDC,
+            line: 0xF4ECDC,
+            text: 0xF4ECDC,
+            paper: 0x2A1C12,
+            strip: 0,
+            rules: [0xC8102E, 0xF4ECDC, 0xC8102E],
         },
     ];
 
@@ -137,7 +149,7 @@ mod real {
                 col: 0,
                 row: 0,
                 top,
-                look: look.min(2),
+                look: look.min(3),
                 line,
                 hello,
             })
@@ -158,11 +170,11 @@ mod real {
     /// there): the head is drawn again and the log shown again under it.
     pub fn restyle(look: u8, line: &'static str, hello: &'static str) {
         let Some(s) = screen() else { return };
-        if s.look == look.min(2) && s.line == line && s.hello == hello {
+        if s.look == look.min(3) && s.line == line && s.hello == hello {
             return;
         }
         let was = ON.swap(false, Ordering::Relaxed);
-        s.look = look.min(2);
+        s.look = look.min(3);
         s.line = line;
         s.hello = hello;
         head();

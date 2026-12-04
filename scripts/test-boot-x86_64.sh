@@ -1066,6 +1066,12 @@ input=""
 expect "^Гозба: јагње"
 expect "^Позадина: Вашар"
 expect "^Чика Бре се одмара."
+# Step 594: the boot screen of Ја волим Србију, its own line and Dijana's
+# words (Cyrillic on the screen, Latin letters in the log).
+boot "neo.look=srbija neo.test"
+[ "$status" -eq 33 ] || fail "Srbija boot screen: exit status $status, expected 33"
+expect '^Boot screen: Ja volim Srbiju. "\(Polako, bre\.\|Samo da provri kafa\.\|Stize, stize\.\)"'
+expect "^Dijana: \(Cika Bre\|Izuvaj se\|Jos malo, bre\)"
 # Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
 # time goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
 fresh_disk
