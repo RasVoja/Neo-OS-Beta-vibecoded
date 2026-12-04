@@ -1934,12 +1934,19 @@ fn bootlog(arg: &str) {
 /// Inspired by: AHI's prefs (Amiga, 1996), aplay -l (ALSA, Linux, 1998).
 fn sound(arg: &str) {
     let arg = arg.trim();
-    let which = if ["test", "chime", "play", "beep"].iter().any(|w| arg.eq_ignore_ascii_case(w)) {
+    let is = |words: &[&str]| words.iter().any(|w| arg.eq_ignore_ascii_case(w));
+    let which = if is(&["test", "chime", "play", "beep"]) {
         neo_rt::HW_CHIME
+    } else if is(&["frula", "flute"]) {
+        neo_rt::HW_FRULA
+    } else if is(&["kucanje", "knock", "kuc"]) {
+        neo_rt::HW_KNOCK
+    } else if is(&["truba", "trumpet"]) {
+        neo_rt::HW_TRUBA
     } else if arg.is_empty() {
         neo_rt::HW_SOUND
     } else {
-        println!("SOUND [TEST]  (the sound card; TEST plays Neo's chime)");
+        println!("SOUND [TEST | FRULA | KUCANJE | TRUBA]  (the sound card; TEST plays Neo's chime, the others the sounds of Ja volim Srbiju)");
         return;
     };
     let mut buf = [0u8; 1024];
@@ -2210,7 +2217,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime), MEM the memory, BENCH memory speed (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory speed (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2233,7 +2240,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce), MEM memorija, BENCH brzina memorije (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -2901,6 +2908,24 @@ fn set_var(arg: &str) {
         let (sr, en) =
             [("prase", "a piglet"), ("jagnje", "a lamb"), ("gibanica i proja", "gibanica and proja")][feast as usize];
         println!("{}: {}", tr("Gozba", "Feast"), tr(sr, en));
+    }
+    // Коло (step 595): after how long the desk rests, in minutes, or
+    // seconds with s (30s), or off.
+    if name.eq_ignore_ascii_case("kolo") {
+        let t = text.trim();
+        let ms = if ["off", "ne", "no", "0"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+            0
+        } else if let Some(sec) = t.strip_suffix('s').and_then(|n| n.parse::<u64>().ok()) {
+            sec.max(3) * 1000
+        } else {
+            t.parse::<u64>().unwrap_or(5).max(1) * 60_000
+        };
+        neo_rt::set_srbija_option(3, ms);
+        if ms == 0 {
+            println!("{}", tr("Kolo: isključeno.", "Kolo: off."));
+        } else {
+            println!("{} {} s.", tr("Kolo kreće posle", "Kolo starts after"), ms / 1000);
+        }
     }
     if name.eq_ignore_ascii_case("pozadina") {
         let t = text.trim();
@@ -4201,9 +4226,14 @@ fn neo_main() -> i64 {
         println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
         shell.execute("rad:s/startup-sequence", &hist, 0);
     }
-    // Ја волим Србију greets with the word of the day (step 596).
+    // Ја волим Србију greets with the word of the day (step 596) and the
+    // frula (step 595; SETENV SAVE zvuk off keeps it quiet).
     if srbija() {
         recnik_day();
+        if !var_value(b"zvuk").is_some_and(|t| t.eq_ignore_ascii_case(b"off") || t.eq_ignore_ascii_case(b"ne")) {
+            let mut buf = [0u8; 128];
+            let _ = neo_rt::hardware(KEYBOARD, neo_rt::HW_FRULA, &mut buf);
+        }
     }
     // The first start (step 142): no `tour` setting in ENVARC: yet, so
     // Dijana's first-steps tour opens on the desk.

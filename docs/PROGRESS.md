@@ -2655,7 +2655,7 @@ The owner's order; no new features until these are done.
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
-| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592, 593, 594 and 596 **done**, 597 first part |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592 to 596 **done**, 597 first part |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
@@ -3225,4 +3225,21 @@ Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), fifth part.
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4y.
 - Still to come in 597: a dictionary window of its own on the desk, the Neo DOS lines still in English in the look (*Type HELP*, *in ENV: until restart*) said in Serbian, the tone check, the HTML demo and video plan at the next milestone.
 - About 30 hours.
+
+## Step 595: the sounds and *Коло* (4 December 2026)
+
+Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), sixth part.
+
+| Part | Done now |
+| --- | --- |
+| Sounds (T6) | Our own, made from notes in the kernel (no recordings): `SOUND FRULA` a frula phrase D E F# A F# E D (0.95 s), `SOUND KUCANJE` two knocks on wood, `SOUND TRUBA` a brass stab G then D. HD Audio only, like `SOUND TEST`; ARM says sound comes later |
+| Frula at start | In the look Neo DOS plays the frula when it starts (after the word of the day); `SETENV SAVE zvuk off` keeps it quiet |
+| *Коло* (T9) | The look's screen saver: after 5 minutes without the pointer or typing, dancers in red and white hold hands in a ring under the night sky, their feet on the beat; one more joins every half minute (up to 20) and the ring grows. The pointer or a key brings the desk back. `SETENV kolo 10` (minutes), `30s`, `off` |
+
+- The chime now comes from the same note tables (`hda::Tune`), so new sounds are one table each.
+- Test: `SOUND FRULA`, `KUCANJE`, `TRUBA` into a WAV file (the frula starts on D, 1175 Hz); `SETENV kolo 30s` answers in Cyrillic.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4z.
+- Not yet: the knock for Dijana's notifications and the truba for errors on the desk (they need sound from the display service, a later step), program skins (T2).
+- Inspired by: the kolo dance of Serbia (UNESCO list, 2017), the frula, Guča trumpets; After Dark (Mac, 1989) for a screen saver that is a little show.
+- About 110 hours.
 

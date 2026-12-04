@@ -768,6 +768,8 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     menu(s);
     ctx_menu(s);
     reset_ask(s);
+    // Коло, the screen saver of Ја волим Србију (step 595), over all.
+    srbija::kolo(s, desk_w(), desk_h());
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
             let (x0, y0, x1, y1) = s.clip();
@@ -3477,6 +3479,9 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::POINTER_MOVED => {
+                    if srbija::activity() {
+                        add(full_at());
+                    }
                     let p = (m.a0 as i32, (m.a1 & 0xFFFF) as i32);
                     pointer = Some(p);
                     let buttons = m.a1 >> 16;
@@ -3924,6 +3929,7 @@ fn neo_main() -> i64 {
                     match m.a0 {
                         0 => srbija::FEAST.store(m.a1 % 3, Ordering::Relaxed),
                         2 => srbija::BACKDROP.store(m.a1 % srbija::BACKDROPS, Ordering::Relaxed),
+                        3 => srbija::KOLO_AFTER_MS.store(m.a1.min(i32::MAX as u64) as i32, Ordering::Relaxed),
                         _ => srbija::GUEST_SHOWN.store(m.a1 != 0, Ordering::Relaxed),
                     }
                     if srbija::on() {
@@ -4020,6 +4026,10 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::WINDOW_DRAWN => {
+                    // Typing shows in a window: the desk is in use.
+                    if srbija::activity() {
+                        add(full_at());
+                    }
                     if let Some(r) = desk.drawn(m.sender, m.a0) {
                         add(r);
                     }
@@ -4056,6 +4066,10 @@ fn neo_main() -> i64 {
         // Čika Bre raises his šajkača at the start (step 593).
         if srbija::tick(20) {
             add(srbija::guest_at(desk_w(), desk_h()));
+        }
+        // Коло after the desk rests (step 595).
+        if srbija::kolo_tick(20) {
+            add(full_at());
         }
         if dog.nod() != nod {
             add(dog_at());

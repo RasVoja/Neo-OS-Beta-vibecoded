@@ -427,6 +427,18 @@ Isto kao lista: 1) dodaješ reč; 2) lista je pokazuje; 3) reč dana ostaje ceo 
 
 Isto kao lista: 1) meni Pomoć ima Rečnik; 2) on pokazuje reč dana u Neo DOS-u.
 
+## 4z. Frula, kucanje, truba i *Коло* (4. decembar 2026, korak 595)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUND FRULA`, `SOUND KUCANJE`, `SOUND TRUBA` (PC sa HD Audio, zvučnici uključeni) | brza fraza frule, dva kucanja, kratak udarac trube |
+| 2 | `SETENV SAVE look srbija`, `RESTART` | posle reči dana frula zasvira jednom |
+| 3 | `SETENV kolo 30s`, pa ne diraj miš i tastaturu | posle 30 s igrači u kolu pod noćnim nebom; kolo se okreće |
+| 4 | Pomeri miš | radna površina se odmah vraća |
+| 5 | `SETENV SAVE zvuk off`, `SETENV SAVE kolo off` | nema frule na startu, nema Kola |
+
+Isto kao lista: 1) tri nova zvuka; 2) frula na startu; 3) Kolo posle odmora koji izabereš; 4) miš ga prekida; 5) oba se mogu isključiti.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

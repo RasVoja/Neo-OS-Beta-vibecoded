@@ -1059,13 +1059,14 @@ expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
 # while the look speaks Cyrillic.
-input='setenv look srbija\rsetenv gozba jagnje\rsetenv pozadina vasar\rsetenv cikabre ne\rendcli\r'
+input='setenv look srbija\rsetenv gozba jagnje\rsetenv pozadina vasar\rsetenv cikabre ne\rsetenv kolo 30s\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Srbija feast: exit status $status, expected 33"
 expect "^Гозба: јагње"
 expect "^Позадина: Вашар"
 expect "^Чика Бре се одмара."
+expect "^Коло креће после 30 s."
 # Step 596: RECNIK DODAJ keeps the user's word on DH0:, RECNIK LISTA lists
 # it; after a restart in the look, the word of the day greets in Cyrillic
 # and the added word is found.
@@ -1235,7 +1236,7 @@ extra=""
 expect "^Sound: HD Audio controller 8086:2668, codec 1af4:"
 expect "^Sound out: line out (pin 0x[0-9a-f]*) <- 0x[0-9a-f]* (converter), 48 kHz, 16 bits, stereo."
 expect "^Played Neo's chime: A, then E (0.6 s, 48 kHz)."
-expect "^SOUND \[TEST\]"
+expect "^SOUND \[TEST | FRULA | KUCANJE | TRUBA\]"
 python3 - "$wav" <<'PY' || fail "SOUND TEST did not play the chime"
 import struct, sys, wave
 w = wave.open(sys.argv[1])
@@ -1251,6 +1252,31 @@ assert 0.4 * rate < loud[-1] - loud[0] < 0.9 * rate, ("the chime is not 0.6 s", 
 PY
 rm -f "$wav"
 grep -q "^Sound: no HD Audio controller." "$log" && fail "SOUND: the controller was not found"
+# Step 595: the sounds of Ја волим Србију: the frula starts on D (1175
+# Hz), then the knock and the truba play.
+wav=$(mktemp --suffix=.wav)
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound frula\rsound kucanje\rsound truba\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "SOUND FRULA: exit status $status, expected 33"
+expect "^Played the frula: D, E, F#, A, F#, E, D (0.95 s)."
+expect "^Played a knock on wood, twice (0.25 s)."
+expect "^Played the truba: G, then D (0.38 s)."
+python3 - "$wav" <<'PY' || fail "SOUND FRULA did not play the frula"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(len(d) // 4)]
+loud = [i for i, x in enumerate(left) if abs(x) > 1000]
+assert loud, "silence"
+rate = w.getframerate()
+seg = left[loud[0]:loud[0] + rate // 20]
+f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
+assert 1100 < f < 1250, ("the frula does not start on D", f)
+PY
+rm -f "$wav"
 # The other boots have no sound card, and say so.
 
 # 9. Switching off through ACPI when Neo DOS ends.
