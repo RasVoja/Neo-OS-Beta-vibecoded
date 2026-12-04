@@ -724,6 +724,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     }
     bar(s, now, windows);
     dog.draw(s);
+    menu_bar(s, windows);
     menu(s);
     ctx_menu(s);
     reset_ask(s);
@@ -1460,6 +1461,185 @@ fn menu_word(i: usize, sr: &str) -> lang::Txt {
     word
 }
 
+// The menu bar at the top of the screen (step 614, the owner, 3.12.2026:
+// "Da li cemo imati amiga/mek meni gore?"). Neo, Window, View and Help
+// pull down from it; a click opens one, or, the Amiga way, hold the right
+// button on the bar, move to an item and let go. On the right the front
+// window's name. `SETENV SAVE menubar off` (or its own item) keeps the Bar
+// alone. Inspired by: the Workbench screen title bar menus (Amiga, 1985),
+// the Macintosh menu bar (1984), GEM (Atari ST, 1985).
+static MBAR_ON: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(true);
+/// The menu pulled down: its number + 1, or 0.
+static MBAR_OPEN: AtomicU64 = AtomicU64::new(0);
+const MBAR_H: i32 = 24;
+/// What a menu bar item does: a Neo menu item, a window's menu item for
+/// the front window, or the menu bar itself off.
+#[derive(Clone, Copy, PartialEq)]
+enum MAct {
+    Neo(usize),
+    Win(usize),
+    BarOff,
+}
+const MBAR: [((&str, &str), &[MAct]); 4] = [
+    (("Neo", "Neo"), &[MAct::Neo(0), MAct::Neo(1), MAct::Neo(RESTART_ITEM), MAct::Neo(RESTART_ITEM + 1)]),
+    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2)]),
+    (
+        ("Izgled", "View"),
+        &[
+            MAct::Neo(LOOK_ITEM),
+            MAct::Neo(LOOK_START_ITEM),
+            MAct::Neo(LANG_ITEM),
+            MAct::Neo(BACKDROP_ITEM),
+            MAct::Neo(GRAMOPHONE_ITEM),
+            MAct::BarOff,
+        ],
+    ),
+    (("Pomoć", "Help"), &[MAct::Neo(2), MAct::Neo(TOUR_ITEM)]),
+];
+const MBAR_MENU_W: i32 = 320;
+
+fn mbar_on() -> bool {
+    MBAR_ON.load(Ordering::Relaxed)
+}
+
+/// The top of the desk windows may use: under the menu bar when it shows.
+fn desk_top() -> i32 {
+    if mbar_on() {
+        MBAR_H
+    } else {
+        0
+    }
+}
+
+/// A title's place on the bar: x and width.
+fn mbar_title_x(t: usize) -> (i32, i32) {
+    let mut x = 8;
+    for (k, ((sr, en), _)) in MBAR.iter().enumerate() {
+        let w = lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 20;
+        if k == t {
+            return (x, w);
+        }
+        x += w;
+    }
+    (x, 0)
+}
+
+fn mbar_title_at((px, py): (i32, i32)) -> Option<usize> {
+    if !mbar_on() || py >= MBAR_H {
+        return None;
+    }
+    (0..MBAR.len()).find(|&t| {
+        let (x, w) = mbar_title_x(t);
+        (x..x + w).contains(&px)
+    })
+}
+
+/// The pulled-down menu's place (with its shadow).
+fn mbar_menu_at(t: usize) -> Rect {
+    let (x, _) = mbar_title_x(t);
+    (x, MBAR_H, MBAR_MENU_W + 4, ITEM_H * MBAR[t].1.len() as i32 + 8 + 5)
+}
+
+/// The bar and, if one is open, its menu: what to draw again.
+fn mbar_area() -> Rect {
+    let bar = (0, 0, desk_w(), MBAR_H + 1);
+    match MBAR_OPEN.load(Ordering::Relaxed) {
+        0 => bar,
+        t => union(bar, mbar_menu_at(t as usize - 1)),
+    }
+}
+
+fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
+    let (x, y, _, _) = mbar_menu_at(t);
+    let i = (py - y - 4).div_euclid(ITEM_H);
+    ((x..x + MBAR_MENU_W).contains(&px) && py >= y + 4).then(|| MBAR[t].1.get(i as usize).copied()).flatten()
+}
+
+fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
+    match a {
+        MAct::Neo(i) => (menu_word(i, MENU_ITEMS[i].0), MENU_ITEMS[i].1),
+        MAct::Win(k) => {
+            let mut t = lang::Txt::new();
+            t.push(WINDOW_CTX[k].0);
+            (t, WINDOW_CTX[k].1)
+        }
+        MAct::BarOff => {
+            let mut t = lang::Txt::new();
+            t.push("Bez trake menija");
+            (t, "Menu bar off")
+        }
+    }
+}
+
+fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
+    if !mbar_on() {
+        return;
+    }
+    let open = MBAR_OPEN.load(Ordering::Relaxed) as usize;
+    s.rect(0, 0, desk_w(), MBAR_H, pal().page);
+    s.rect(0, MBAR_H, desk_w(), 1, pal().line);
+    for (t, ((sr, en), _)) in MBAR.iter().enumerate() {
+        let (x, w) = mbar_title_x(t);
+        let lit = open == t + 1;
+        if lit {
+            s.rect(x, 0, w, MBAR_H, pal().accent);
+        }
+        let ink = if lit { pal().page } else { pal().ink };
+        s.text(x + 10, 4, lang::pick_one(sr, en).as_str(), 1, ink);
+    }
+    // The front window's name on the right, as the Amiga's screen title.
+    let front_w = front(windows).and_then(|i| windows[i]);
+    let name = match &front_w {
+        Some(w) if w.content.is_some() => task_name(w),
+        Some(_) => "Dobrodošli · Welcome",
+        None => "Neo Boing Platinum OS Lite",
+    };
+    let picked = lang::pick_joined(name);
+    let n = picked.as_str().chars().count() as i32;
+    s.text(desk_w() - 12 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    if open == 0 {
+        return;
+    }
+    let t = open - 1;
+    let (x, y, w, h) = mbar_menu_at(t);
+    let (w, h) = (w - 4, h - 5);
+    s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    for (k, a) in MBAR[t].1.iter().enumerate() {
+        let iy = y + 4 + k as i32 * ITEM_H;
+        if matches!(a, MAct::BarOff | MAct::Win(2)) || *a == MAct::Neo(RESTART_ITEM) {
+            s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
+        }
+        let (sr, en) = mbar_words(*a);
+        lang::draw(s, x + 12, iy + 5, (sr.as_str(), en), pal().ink, pal().muted);
+    }
+}
+
+/// The menu bar on or off (SETENV menubar, kept in ENVARC:).
+fn set_menubar(desk: &mut Desk, on: bool) -> bool {
+    if MBAR_ON.swap(on, Ordering::Relaxed) == on {
+        return false;
+    }
+    MBAR_OPEN.store(0, Ordering::Relaxed);
+    if on {
+        // Windows under the bar come down below it.
+        for w in desk.windows.iter_mut().flatten() {
+            w.at.1 = w.at.1.max(MBAR_H);
+        }
+    }
+    true
+}
+
+/// Has Neo DOS keep the menu bar on or off, and tells the desk.
+fn keep_menubar(on: bool) {
+    let word: &[u8] = if on { b"on" } else { b"off" };
+    let keys = [0x18].iter().chain(b"setenv save menubar ".iter());
+    for b in keys.chain(word).chain(b"\r") {
+        let _ = neo_rt::type_to_console(FOCUS, *b);
+    }
+}
+
 // The right-click menu, one for the whole system (step 613, the owner,
 // 3.12.2026). A right click on the desk or the Bar gives the desk's menu,
 // on a window's title bar or its button on the Bar that window's menu; the
@@ -1472,8 +1652,10 @@ static CTX_X: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new
 static CTX_Y: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(0);
 /// 0: the desk's menu; otherwise the window's `seq` + 1.
 static CTX_WINDOW: AtomicU64 = AtomicU64::new(0);
-/// The desk's menu: these Neo menu items, which do the same there.
-const DESK_CTX: [usize; 5] = [0, LOOK_ITEM, LANG_ITEM, 2, 1];
+/// The desk's menu: these Neo menu items, which do the same there, and
+/// the menu bar on or off (MBAR_ITEM, step 614).
+const DESK_CTX: [usize; 6] = [0, LOOK_ITEM, LANG_ITEM, 2, 1, MBAR_ITEM];
+const MBAR_ITEM: usize = 100;
 /// A window's menu.
 const WINDOW_CTX: [(&str, &str); 3] = [("Napred", "To the front"), ("Na Traku", "To the Bar"), ("Zatvori", "Close")];
 const CTX_W: i32 = 240;
@@ -1532,6 +1714,16 @@ fn ctx_menu(s: &Screen) {
             }
             lang::draw(s, x + 12, iy + 5, WINDOW_CTX[k], pal().ink, pal().muted);
         } else {
+            if DESK_CTX[k] == MBAR_ITEM {
+                s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
+                let words = if mbar_on() {
+                    ("Bez trake menija", "Menu bar off")
+                } else {
+                    ("Traka menija gore", "Menu bar at the top")
+                };
+                lang::draw(s, x + 12, iy + 5, words, pal().ink, pal().muted);
+                continue;
+            }
             let (sr, en) = MENU_ITEMS[DESK_CTX[k]];
             let word = menu_word(DESK_CTX[k], sr);
             lang::draw(s, x + 12, iy + 5, (word.as_str(), en), pal().ink, pal().muted);
@@ -2798,7 +2990,7 @@ impl Desk {
         if let Some((i, _, (gx, gy))) = self.grab {
             let (ww, _) = self.windows[i].map(|w| w.size()).unwrap_or((0, 0));
             // Keep the title bar on the desk, above the Bar.
-            let to = ((px - gx).clamp(40 - ww, desk_w() - 40), (py - gy).clamp(0, desk_h() - 41 - TITLE_H));
+            let to = ((px - gx).clamp(40 - ww, desk_w() - 40), (py - gy).clamp(desk_top(), desk_h() - 41 - TITLE_H));
             self.grab = Some((i, to, (gx, gy)));
         }
         dirty
@@ -2816,8 +3008,8 @@ impl Desk {
             }
             None => {
                 w.restore = Some((w.at, w.view));
-                w.at = (0, 0);
-                w.view = Some((desk_w() - 8, desk_h() - 41 - TITLE_H - 10));
+                w.at = (0, desk_top());
+                w.view = Some((desk_w() - 8, desk_h() - 41 - TITLE_H - 10 - desk_top()));
             }
         }
         self.grab = None;
@@ -2887,6 +3079,9 @@ impl Desk {
     /// menu, Some(Some(seq)) a window's; None inside a program's window,
     /// where the click is the program's.
     fn ctx_target(&self, (px, py): (i32, i32)) -> Option<Option<u32>> {
+        if mbar_on() && py < MBAR_H {
+            return None;
+        }
         if let Some(i) = task_at(&self.windows, (px, py)) {
             return Some(self.windows[i].map(|w| w.seq));
         }
@@ -3262,6 +3457,11 @@ fn neo_main() -> i64 {
                         CTX_OPEN.store(false, Ordering::Relaxed);
                         add(ctx_at());
                         match (ctx_item(p), ctx_window()) {
+                            (Some(k), None) if DESK_CTX[k] == MBAR_ITEM => {
+                                keep_menubar(!mbar_on());
+                                desk.buttons = buttons;
+                                continue;
+                            }
                             (Some(k), None) => chosen = Some(DESK_CTX[k]),
                             (Some(k), Some(seq)) => {
                                 if let Some(r) = desk.window_action(seq, k) {
@@ -3277,6 +3477,60 @@ fn neo_main() -> i64 {
                         }
                     }
                     let right = buttons & !desk.buttons & 2 != 0;
+                    // The menu bar at the top (step 614): a press on a title
+                    // pulls its menu down (again: up); a click on an item, or
+                    // the right button let go over one, does it.
+                    let pulled = MBAR_OPEN.load(Ordering::Relaxed) as usize;
+                    if mbar_on() && chosen.is_none() {
+                        let title = mbar_title_at(p);
+                        let let_go = desk.buttons & 2 != 0 && buttons & 2 == 0;
+                        if (clicked || right) && p.1 < MBAR_H {
+                            add(mbar_area());
+                            let to = match title {
+                                Some(t) if pulled != t + 1 || right => t + 1,
+                                _ => 0,
+                            };
+                            MBAR_OPEN.store(to as u64, Ordering::Relaxed);
+                            for flag in [&MENU_OPEN, &CTX_OPEN] {
+                                if flag.swap(false, Ordering::Relaxed) {
+                                    add(full_at());
+                                }
+                            }
+                            add(mbar_area());
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                        if pulled != 0 && buttons & 2 != 0 && !clicked {
+                            // The right button held: moving along the bar
+                            // pulls the next menu down.
+                            if let Some(t) = title.filter(|&t| t + 1 != pulled) {
+                                add(mbar_area());
+                                MBAR_OPEN.store(t as u64 + 1, Ordering::Relaxed);
+                                add(mbar_area());
+                            }
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                        if pulled != 0 && (clicked || let_go) {
+                            add(mbar_area());
+                            MBAR_OPEN.store(0, Ordering::Relaxed);
+                            match mbar_item(pulled - 1, p) {
+                                Some(MAct::Neo(i)) => chosen = Some(i),
+                                Some(MAct::Win(k)) => {
+                                    let seq = crate::front(&desk.windows).and_then(|i| desk.windows[i]).map(|w| w.seq);
+                                    if let Some(r) = seq.and_then(|seq| desk.window_action(seq, k)) {
+                                        add(r);
+                                    }
+                                }
+                                Some(MAct::BarOff) => keep_menubar(false),
+                                None => {}
+                            }
+                            if chosen.is_none() {
+                                desk.buttons = buttons;
+                                continue;
+                            }
+                        }
+                    }
                     if right && !RESET_ASK.load(Ordering::Relaxed) {
                         if let Some(target) = desk.ctx_target(p) {
                             if CTX_OPEN.load(Ordering::Relaxed) {
@@ -3573,6 +3827,12 @@ fn neo_main() -> i64 {
                     }
                     if let Some(r) = dog.pointer(p, clicked).filter(|_| closing.is_none()) {
                         add(r);
+                    }
+                }
+                neo_rt::MENUBAR => {
+                    // Neo DOS's ENVARC:menubar, or SETENV menubar (step 614).
+                    if set_menubar(&mut desk, m.a0 != 0) {
+                        add(full_at());
                     }
                 }
                 neo_rt::LANGUAGE => {

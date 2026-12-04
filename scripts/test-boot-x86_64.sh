@@ -949,7 +949,7 @@ import sys
 d = sys.stdin.buffer.read()
 w = int.from_bytes(d[4:8], "big")
 px, idx, (r, g, b), at = [], [0] * 64, (0, 0, 0), 14
-while len(px) < w * 20:
+while len(px) < w * 50:
     op = d[at]; at += 1; run = 1
     if op == 0xFE:
         r, g, b = d[at:at + 3]; at += 3
@@ -964,7 +964,7 @@ while len(px) < w * 20:
         run = (op & 63) + 1
     idx[(r * 3 + g * 5 + b * 7 + 255 * 11) % 64] = (r, g, b)
     px += [(r, g, b)] * run
-r, g, b = px[10 * w + 10]
+r, g, b = px[40 * w + 10]  # under the menu bar (step 614)
 assert r + g + b < 60, ("the desk is not the ICE black", r, g, b)
 ' || fail "a click on the look button did not switch to the ICE Look"
 rm -f "$lookdisk"
@@ -1064,10 +1064,11 @@ expect "^cyr"
 # Step 613: the right-click menu. A right click on the Bar opens the desk's
 # menu; its Jezik item switches the language as the Neo menu's does. Then
 # Shift+F10 opens the same menu from the keyboard, where the pointer is.
+# (Six items since step 614: the menu stands at y 387, Jezik at 456.)
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
 rclick='{sleep 0.2}{mouse_button 2}{sleep 0.2}{mouse_button 0}{sleep 0.5}'
-python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 100 280}$rclick{mouse_move 20 -93}$click{sleep 1}{mouse_move -20 93}{sleep 0.3}{sendkey shift-f10}{sleep 0.8}{mouse_move 20 -93}$click{sleep 1}endcli\r" &
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 100 280}$rclick{mouse_move 20 -124}$click{sleep 1}{mouse_move -20 124}{sleep 0.3}{sendkey shift-f10}{sleep 0.8}{mouse_move 20 -124}$click{sleep 1}endcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1076,6 +1077,20 @@ read_only_disk
 [ "$status" -eq 33 ] || fail "Right-click menu: exit status $status, expected 33"
 expect "^Language: English (a click on the Bar's time switches it)"
 expect "^Jezik: srpski, latinica (klik na sat u Traci ga menja)"
+# Step 614: the menu bar at the top. A click on Izgled pulls its menu down,
+# Jezik in it switches the language; SETENV menubar off takes the bar away.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -260 -288}$click{sleep 0.5}{mouse_move 20 78}$click{sleep 1}setenv menubar off\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "Menu bar: exit status $status, expected 33"
+expect "^Language: English (a click on the Bar's time switches it)"
+expect "^Menu bar at the top: off (a right click on the desk brings it back)"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds

@@ -358,6 +358,18 @@ Isto kao lista: 1) Alt+Shift ide kroz US, SR i СР; 2) kucanje ćirilice prikaz
 
 Isto kao lista: 1) desni klik na radnu površinu otvara njen meni; 2) Jezik radi iz njega; 3) meni prozora ga šalje na Traku; 4) i vraća ga; 5) taster Menu i Shift+F10 ga otvaraju i zatvaraju; 6) unutar programa desni klik ostaje programu.
 
+## 4t. Traka menija gore (3. decembar 2026, korak 614)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj vrh ekrana | traka sa Neo, Prozor, Izgled, Pomoć; desno ime prednjeg prozora |
+| 2 | Klikni *Izgled*, pa *Jezik* | meni se spusti; jezik ide na sledeći |
+| 3 | Drži desni taster na *Neo*, pređi desno do *Pomoć* i dole do *Prvi koraci*, pusti | meniji prate pokazivač; otvara se obilazak |
+| 4 | Povuci prozor do vrha | naslovna traka staje ispod trake menija |
+| 5 | *Izgled* › *Bez trake menija*, pa desni klik na radnu površinu › *Traka menija gore* | traka nestane, pa se vrati; oba se pamte posle restarta |
+
+Isto kao lista: 1) traka menija je gore; 2) klik otvara meni i stavka radi; 3) držanje desnog tastera radi na Amiga način; 4) prozori ostaju ispod trake; 5) traka može da se isključi i uključi, i to se pamti.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

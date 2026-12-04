@@ -2661,7 +2661,7 @@ The owner's order; no new features until these are done.
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
 | 10 | Right-click menu for the whole system (the owner, 3 December 2026: "enter them and code them, without fail") | 613 | first part **done** (3 December 2026): desk, windows, Bar, Menu key, Shift+F10 |
-| 11 | Menu bar at the top, Amiga and Mac style | 614 | queued, after 613 |
+| 11 | Menu bar at the top, Amiga and Mac style | 614 | first part **done** (3 December 2026) |
 | last | Animated backdrops for the looks (eye candy) | 612 | at the end of the roadmap, by the owner's rule |
 
 ## Fixes from the ICE Look test (3 December 2026)
@@ -3110,3 +3110,33 @@ Queue item 10 (the owner: "enter them and code them, without fail").
 - Inspired by: Workbench's right mouse button menus (Amiga, 1985), the
   context menu (Windows 95, 1995), the Services menu (NeXTSTEP, 1989).
 - About 120 hours.
+
+## Step 614: the menu bar at the top, first part (3 December 2026)
+
+Queue item 11 (the owner: "Da li cemo imati amiga/mek meni gore?").
+
+| Menu | Items |
+| --- | --- |
+| Neo | Neo DOS, About, Restart, Shut down |
+| Prozor · Window | To the front, To the Bar, Close (the front window) |
+| Izgled · View | Look, Look at start, Language, Backdrop, Gramophone, Menu bar off |
+| Pomoć · Help | Help, First steps |
+
+- A click on a title pulls its menu down (a second click puts it back); a
+  click on an item does it. The Amiga way: hold the right button on the
+  bar, move along the titles and down to an item, let go.
+- On the right the front window's name, as the Amiga's screen title.
+- Windows stay under the bar when dragged; a double click on a title fills
+  the desk below it.
+- `SETENV SAVE menubar off` (or *Menu bar off* in View, or the desk's
+  right-click menu) keeps the Bar alone; `on` brings it back. The desk's
+  right-click menu has a sixth item for it.
+- Every item is one the Neo menu already has: the pull-down rule of 3
+  December 2026 lands here, and new features add their item to these menus.
+- Not yet: programs' own menus (File, Edit) sent to the bar, keyboard
+  shortcuts shown in the menus, Dijana's corner on the left.
+- Test: a click on Izgled, then Jezik: English; `SETENV menubar off`.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4t.
+- Inspired by: the Workbench screen title bar menus (Amiga, 1985), the
+  Macintosh menu bar (1984), GEM (Atari ST, 1985).
+- About 150 hours.

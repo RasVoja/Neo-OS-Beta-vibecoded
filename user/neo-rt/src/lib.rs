@@ -537,6 +537,18 @@ pub fn set_language(lang: u64) {
     }
 }
 
+/// The tag that turns the desk's menu bar at the top on (a0 1) or off
+/// (a0 0), step 614: Neo DOS sends it for `SETENV menubar on|off`.
+pub const MENUBAR: u64 = 21;
+
+/// Tells the display service to show the menu bar or not; never waits.
+pub fn set_menubar(on: bool) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, MENUBAR, on as u64, 0);
+        let _ = close(display);
+    }
+}
+
 /// The tag that starts the first-steps tour (step 142) on the desk: the
 /// Welcome window comes to the front with its first page.
 pub const TOUR: u64 = 14;
