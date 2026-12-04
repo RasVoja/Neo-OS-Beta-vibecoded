@@ -84,6 +84,8 @@ The same as a list: the dictionary has the command `РЕЧНИК` (with `RECNIK`
 | 596 | The dictionary: `РЕЧНИК`, `БРЕ`, the window, word of the day, `ENVARC:recnik` |
 | 597 | Look chooser entry, Neo menu and pull-down items, help pages SR and EN, tone check, demo HTML and video plan |
 
+**First part coded (4 December 2026).** `SETENV SAVE look srbija`, LOOKMENU 7 or Win+L after Clear Grey: cream linen windows, walnut title bars, the red and white woven border, the green desk; the desk and Neo DOS in Cyrillic while the look is on (the chosen language comes back when it goes); prompt `BOOT: Бре>`; Cyrillic command names `ДИР`, `ПОМОЋ`, `ТИП`, `ИЗГЛЕД`, `КРАЈ`, `ВЕР`, `ДАТУМ`, `РЕЧНИК`, `БРЕ`, `РЕСТАРТ`; `RECNIK` (`РЕЧНИК`, `DICTIONARY`) with the eight words, found also when typed without č, ć, š, ž; `BRE`. Still to come: backdrops and *Feast* (592), Dijana's costume and Čika Bre (593), the spit and the boot lines (594), sounds and Kolo (595), `RECNIK DODAJ` and the word of the day (596), the Neo menu's Речник item (597).
+
 About **4 person-months** in all. HTML demo and video are made at the next milestone, not now (render rule); English videos show English pictures, with the Cyrillic screens subtitled.
 
 ## Inspired by

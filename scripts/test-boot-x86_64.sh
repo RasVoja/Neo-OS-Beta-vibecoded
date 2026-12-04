@@ -1044,6 +1044,19 @@ expect "^nema.txt: нема таквог фајла"
 expect "^Фајлови: DIR \\[вол:\\] \\[узорак\\], TYPE <фајл>"
 expect "^Стрелице, Home, End и Delete уређују ред"
 expect "^Довиђења."
+# Steps 590, 594 and 596: the look Ја волим Србију. Neo DOS speaks
+# Cyrillic in it, the prompt is Бре>, ДИР is DIR, RECNIK finds a word typed
+# without its marks, BRE answers.
+input='setenv look srbija\rrecnik komsibut\rbre\rдир\rsetenv look silver\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Ja volim Srbiju: exit status $status, expected 33"
+expect "^Look: Ja volim Srbiju (I love Serbia) (Neo+L switches it at once)"
+expect "^BOOT: Бре> recnik komsibut"
+expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
+expect "^Фајлова на BOOT: 11"
+expect "^Look: Neo Silver"
+expect "^Bye."
 # Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
 # time goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
 fresh_disk

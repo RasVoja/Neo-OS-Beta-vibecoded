@@ -370,6 +370,19 @@ The same as a list: 1) a right click on the desk opens its menu; 2) Language wor
 
 The same as a list: 1) the menu bar is at the top; 2) a click opens a menu and an item works; 3) the right button held works the Amiga way; 4) windows stay under the bar; 5) the bar can be turned off and on, and it is kept.
 
+## 4u. The look *Ја волим Србију* (4 December 2026, steps 590 to 596, first part)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `LOOKMENU`, then `7` | cream windows with walnut title bars and a red and white woven border, a green desk; every word on the desk in Cyrillic |
+| 2 | Look at Neo DOS | the prompt is `BOOT: Бре>`; answers in Cyrillic |
+| 3 | `RECNIK`, then `RECNIK komsibut` | a joke word with its meaning, then *комшибут* |
+| 4 | `BRE` | a short line such as *Ајде, бре!* |
+| 5 | Type `ДИР` on the СР layout | the same list as `DIR` |
+| 6 | Win+L | Neo Silver again, the desk back in the language it had |
+
+The same as a list: 1) the look turns everything Cyrillic; 2) Neo DOS has the Бре> prompt; 3) RECNIK gives the joke words; 4) BRE answers; 5) Cyrillic command names work; 6) leaving the look brings the language back.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

@@ -222,13 +222,38 @@ const ICE8: Palette = Palette {
     title_ink: 0x000000,
     bevel: false,
 };
+/// *Ја волим Србију* (steps 590 and 591, docs/SRBIJA-THEME.md): cream
+/// linen windows, walnut title bars with cream words, a red and white
+/// woven border of our own (`stripes`), the green hills of Šumadija on the
+/// desk. Everything in Cyrillic while it is on. Optional, never the
+/// default. Inspired by: Serbian woven ćilim borders and Sunday lunch in
+/// Šumadija; Serbian's Cyrillic, letter for letter.
+const SRBIJA: Palette = Palette {
+    wall_top: 0x7FA34A,
+    wall_bottom: 0x2F4A1C,
+    window: 0xF3EBD8,
+    page: 0xFFFDF6,
+    ink: 0x2A1A10,
+    muted: 0x6A5040,
+    line: 0x6B4226,
+    accent: 0xB22222,
+    amber: 0xC8A000,
+    tile: 0xF3EBD8,
+    bar: 0xEDE2C8,
+    border: 2,
+    title: 0x6B4226,
+    title_ink: 0xFFF8E8,
+    bevel: false,
+};
+/// The look's number (step 590).
+const SRBIJA_LOOK: u64 = 6;
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
-/// 5 Clear Grey.
+/// 5 Clear Grey, 6 Ја волим Србију.
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 6;
+const LOOKS: u64 = 7;
 fn pal() -> &'static Palette {
     match LOOK.load(Ordering::Relaxed) {
         1 => &ICE,
@@ -236,6 +261,7 @@ fn pal() -> &'static Palette {
         3 => &ICE8,
         4 => &GREY_OFFICE,
         5 => &CLEAR_GREY,
+        SRBIJA_LOOK => &SRBIJA,
         _ => &SILVER,
     }
 }
@@ -247,6 +273,18 @@ fn ice() -> bool {
 
 /// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
 fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
+    if LOOK.load(Ordering::Relaxed) == SRBIJA_LOOK {
+        // The woven border (step 591): red, a row of small red and white
+        // steps, red. Our own pattern, not copied from any ćilim.
+        s.rect(x, y, w, 1, 0xB22222);
+        let mut k = 0;
+        while k < w {
+            s.rect(x + k, y + 1, 3.min(w - k), 1, if (k / 3) % 2 == 0 { 0xFFFFFF } else { 0xB22222 });
+            k += 3;
+        }
+        s.rect(x, y + 2, w, 1, 0xB22222);
+        return;
+    }
     if LOOK.load(Ordering::Relaxed) == 2 {
         for (k, c) in ROOTS_STRIPES.iter().enumerate() {
             s.rect(x, y + k as i32, w, 1, *c);
@@ -1226,6 +1264,7 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("ICE 8", "ICE 8"),
     ("Siva kancelarija", "Grey Office"),
     ("Čisto sivo", "Clear Grey"),
+    ("Ja volim Srbiju", "I love Serbia"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -1235,6 +1274,7 @@ fn look_swatch(look: u64) -> [u32; 3] {
         3 => [0x0000B0, 0xC800C8, 0x00C8C8],
         4 => [0x008080, 0xC0C0C0, 0x000080],
         5 => [0x5E7A5A, 0xEDECEB, 0x6A8F5C],
+        SRBIJA_LOOK => [0x7FA34A, 0xB22222, 0xF3EBD8],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -1248,6 +1288,7 @@ fn next_look() -> u64 {
         3 => 2,
         2 => 4,
         4 => 5,
+        5 => SRBIJA_LOOK,
         _ => 0,
     }
 }
@@ -1320,6 +1361,7 @@ fn say_look(dog: &mut Dijana) {
         3 => dog.say("ICE 8: osam boja QL-a.", "ICE 8: the QL's eight colours."),
         4 => dog.say("Siva kancelarija, kao NT 4.0.", "Grey Office, as NT 4.0 and 2000."),
         5 => dog.say("Čisto sivo, kao MATE.", "Clear Grey, as MATE."),
+        SRBIJA_LOOK => dog.say("Ja volim Srbiju. Sve je na ćirilici, bre.", "I love Serbia: all in Cyrillic."),
         _ => dog.say("Opet Neo Srebro.", "Neo Silver again."),
     }
 }
@@ -2702,6 +2744,8 @@ impl Desk {
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
         }
+        // Ја волим Србију: everything in Cyrillic, and back when it goes.
+        lang::force_cyrillic(look == SRBIJA_LOOK);
         // The Gramophone comes the first time the Roots look does, then
         // stays in every look until it is put away in the Neo menu (the
         // owner's test, 3.12.2026).
