@@ -522,6 +522,19 @@ pub fn set_look(look: u64) {
     }
 }
 
+/// The tag of the desk's language (step 372): a0 is 0 for Serbian and
+/// English side by side, 1 English, 2 Serbian Latin, 3 Serbian Cyrillic.
+pub const LANGUAGE: u64 = 15;
+
+/// Tells the display service which language to draw, if it runs; never
+/// waits.
+pub fn set_language(lang: u64) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, LANGUAGE, lang, 0);
+        let _ = close(display);
+    }
+}
+
 /// The tag that starts the first-steps tour (step 142) on the desk: the
 /// Welcome window comes to the front with its first page.
 pub const TOUR: u64 = 14;

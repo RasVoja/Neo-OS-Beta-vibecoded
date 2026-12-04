@@ -48,6 +48,9 @@ pub const CTRL: u64 = 2;
 pub const ALT: u64 = 4;
 /// The logo key (Neo key; Amiga key on an Amiga keyboard).
 pub const NEO: u64 = 8;
+/// The byte a tap of the Neo (Win) key alone types, with NEO held: the
+/// kernel hands it to the desk, which opens the Neo menu.
+pub const NEO_TAP: u8 = 0x1E;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -183,6 +186,10 @@ pub struct Keys {
     shifts: u8,
     ctrls: u8,
     neos: u8,
+    /// The Neo (Win) key went down with nothing else pressed since.
+    neo_alone: bool,
+    /// The Neo key was just tapped alone: this event reports NEO_TAP.
+    neo_tap: bool,
     alt: bool,
     /// Right Alt (AltGr) types like no Alt at all.
     altgr: bool,
@@ -196,13 +203,17 @@ impl Keys {
         (self.shift as u64) * SHIFT
             | (self.ctrls != 0) as u64 * CTRL
             | (self.alt as u64) * ALT
-            | (self.neos != 0) as u64 * NEO
+            | (self.neos != 0 || self.neo_tap) as u64 * NEO
     }
 
     /// Feeds one key event; returns the character it types, if any. With
     /// Ctrl held, a letter gives its control character (Ctrl+C is 3, as on
     /// every terminal).
     pub fn key(&mut self, code: u16, down: bool) -> Option<char> {
+        self.neo_tap = false;
+        if down && !matches!(code, LNEO | RNEO) {
+            self.neo_alone = false;
+        }
         let bit = |held: &mut u8, b: u8| {
             if down {
                 *held |= b
@@ -226,7 +237,18 @@ impl Keys {
             }
             RALT => self.altgr = down,
             LCTRL | RCTRL => bit(&mut self.ctrls, if code == LCTRL { 1 } else { 2 }),
-            LNEO | RNEO => bit(&mut self.neos, if code == LNEO { 1 } else { 2 }),
+            LNEO | RNEO => {
+                if down && self.neos == 0 {
+                    self.neo_alone = true;
+                }
+                bit(&mut self.neos, if code == LNEO { 1 } else { 2 });
+                // The Win key pressed and let go alone opens the Neo menu
+                // (the owner, 3.12.2026), as the Start menu on a PC.
+                if !down && self.neos == 0 && core::mem::take(&mut self.neo_alone) {
+                    self.neo_tap = true;
+                    return Some(NEO_TAP as char);
+                }
+            }
             CAPS if down => self.caps = !self.caps,
             _ if !down || self.alt => {}
             k if self.ctrls != 0 => {

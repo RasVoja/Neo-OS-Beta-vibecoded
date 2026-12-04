@@ -48,6 +48,7 @@ use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU64, Ordering};
 use neo_gfx::dijana;
 use neo_rt::{Error, Handle};
 
+mod lang;
 mod roots;
 
 const FRAMEBUFFER: Handle = 0;
@@ -917,13 +918,13 @@ fn draw(s: &Screen) {
     s.rect(tx_at() + 5, ty_at() + 6, TW, TH, mix(pal().wall_bottom, 0, 1, 2));
     s.rect(tx_at(), ty_at(), TW, TH, pal().tile);
     s.frame(tx_at(), ty_at(), TW, TH, pal().line);
-    s.text(tx_at() + 10, ty_at() + 6, "Sat · Clock", 1, pal().ink);
+    s.text(tx_at() + 10, ty_at() + 6, lang::pick("Sat", "Clock").as_str(), 1, pal().ink);
 
     // The Meter tile's frame; the readings are drawn by `meter`.
     s.rect(mx_at() + 5, my_at() + 6, MW, MH, mix(pal().wall_bottom, 0, 1, 2));
     s.rect(mx_at(), my_at(), MW, MH, pal().tile);
     s.frame(mx_at(), my_at(), MW, MH, pal().line);
-    s.text(mx_at() + 10, my_at() + 6, "Merač · Meter", 1, pal().ink);
+    s.text(mx_at() + 10, my_at() + 6, lang::pick("Merač", "Meter").as_str(), 1, pal().ink);
 
     // The Gramophone tile (step 383), when it is shown.
     roots::draw(s);
@@ -1067,7 +1068,7 @@ impl Calc {
         s.rect(cx_at() + 5, cy_at() + 6, CW, CH, mix(pal().wall_bottom, 0, 1, 2));
         s.rect(cx_at(), cy_at(), CW, CH, pal().tile);
         s.frame(cx_at(), cy_at(), CW, CH, pal().line);
-        s.text(cx_at() + 10, cy_at() + 6, "Kalkulator", 1, pal().ink);
+        s.text(cx_at() + 10, cy_at() + 6, lang::pick_one("Kalkulator", "Calculator").as_str(), 1, pal().ink);
         // The display, numbers on the right.
         let (dx, dy, dw, dh) = (cx_at() + 9, cy_at() + 26, CW - 18, 22);
         s.rect(dx, dy, dw, dh, pal().page);
@@ -1208,7 +1209,7 @@ fn meter(s: &Screen) {
     }
     let mut d = [0u8; 20];
     s.rect(mx_at() + 1, my_at() + 96, MW - 2, 18, pal().tile);
-    s.text(mx_at() + 10, my_at() + 96, "Procesi · Proc.", 1, pal().muted);
+    s.text(mx_at() + 10, my_at() + 96, lang::pick("Procesi", "Proc.").as_str(), 1, pal().muted);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
     s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 96, n, 1, pal().ink);
@@ -1329,6 +1330,37 @@ fn layout_box_at() -> Rect {
     (desk_w() - 104, desk_h() - 32, 36, 24)
 }
 
+/// The Bar's time, right of the layout switch: a click switches the desk's
+/// language (step 372), as the language switch next to the clock does on
+/// other desks.
+fn time_box_at() -> Rect {
+    (desk_w() - 62, desk_h() - 34, 56, 28)
+}
+static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
+
+/// The next language of the desk, from the time or the Neo menu: Dijana
+/// says it, Neo DOS keeps it in ENVARC:lang, everything is drawn again.
+fn next_language(desk: &mut Desk, dog: &mut Dijana) {
+    desk.set_lang(lang::next());
+    let (sr, en) = lang::name(lang::get());
+    dog.say(lang_say(sr), en);
+    dog.wake();
+    let keys = [0x18].iter().chain(b"setenv save lang ".iter());
+    for b in keys.chain(lang::word(lang::get()).as_bytes()).chain(b"\r") {
+        let _ = neo_rt::type_to_console(FOCUS, *b);
+    }
+}
+/// What Dijana says for each language (Serbian side; Cyrillic is
+/// transliterated when drawn).
+fn lang_say(name: &'static str) -> &'static str {
+    match name {
+        "engleski" => "Jezik: engleski.",
+        "srpski, latinica" => "Jezik: srpski, latinica.",
+        "srpski, ćirilica" => "Jezik: srpski, ćirilica.",
+        _ => "Jezik: srpski i engleski.",
+    }
+}
+
 /// The Neo menu: opened by a click on Dijana's head and "Neo" at the left
 /// end of the Bar; it opens upwards, over everything. A click on an item
 /// does it and closes the menu; a click anywhere else only closes it.
@@ -1344,13 +1376,14 @@ fn neo_box_at() -> Rect {
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
 /// First steps starts the tour again (step 142).
-const MENU_ITEMS: [(&str, &str); 10] = [
+const MENU_ITEMS: [(&str, &str); 11] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
     ("Prvi koraci", "First steps"),
     ("Izgled", "Look"),
     ("Izgled pri startu", "Look at start"),
+    ("Jezik", "Language"),
     ("Pozadina", "Backdrop"),
     ("Gramofon", "Gramophone"),
     ("Ponovo pokreni", "Restart"),
@@ -1361,9 +1394,11 @@ const TOUR_ITEM: usize = 3;
 const LOOK_ITEM: usize = 4;
 /// The look chooser of step 148: LOOKMENU typed into Neo DOS, in front.
 const LOOK_START_ITEM: usize = 5;
-const BACKDROP_ITEM: usize = 6;
-const GRAMOPHONE_ITEM: usize = 7;
-const RESTART_ITEM: usize = 8;
+/// The desk's language (step 372): the next one, as a click on the time.
+const LANG_ITEM: usize = 6;
+const BACKDROP_ITEM: usize = 7;
+const GRAMOPHONE_ITEM: usize = 8;
+const RESTART_ITEM: usize = 9;
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
 }
@@ -1401,20 +1436,21 @@ fn menu(s: &Screen) {
                 _ => {}
             }
         }
-        let after = s.text(x + 22, iy + 5, sr, 1, pal().ink);
-        let after = if i == LOOK_ITEM {
-            // The look it switches to: "Izgled: ICE · Look".
-            let after = s.text(after, iy + 5, ": ", 1, pal().ink);
-            s.text(after, iy + 5, LOOK_NAMES[next_look() as usize].0, 1, pal().ink)
-        } else if i == BACKDROP_ITEM && roots::on() {
-            // The backdrop it switches to: "Pozadina: Vinil · Backdrop".
-            let after = s.text(after, iy + 5, ": ", 1, pal().ink);
-            s.text(after, iy + 5, roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0, 1, pal().ink)
-        } else {
-            after
+        // What the item switches to: "Izgled: ICE · Look",
+        // "Pozadina: Vinil · Backdrop", "Jezik: EN · Language".
+        let mut word = lang::Txt::new();
+        word.push(sr);
+        let to = match i {
+            LOOK_ITEM => Some(LOOK_NAMES[next_look() as usize].0),
+            BACKDROP_ITEM if roots::on() => Some(roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0),
+            LANG_ITEM => Some(lang::short(lang::next())),
+            _ => None,
         };
-        let after = s.text(after, iy + 5, " · ", 1, pal().muted);
-        s.text(after, iy + 5, en, 1, pal().muted);
+        if let Some(to) = to {
+            word.push(": ");
+            word.push(to);
+        }
+        lang::draw(s, x + 22, iy + 5, (word.as_str(), en), pal().ink, pal().muted);
     }
 }
 
@@ -1498,7 +1534,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         };
         s.rect(x, task_y_at(), TASK_W, TASK_H, fill);
         s.frame(x, task_y_at(), TASK_W, TASK_H, pal().line);
-        s.text(x + 8, task_y_at() + 4, task_name(&w), 1, ink);
+        if w.content.is_none() {
+            s.text(x + 8, task_y_at() + 4, lang::pick_one("Dobrodošli", "Welcome").as_str(), 1, ink);
+        } else {
+            s.text(x + 8, task_y_at() + 4, task_name(&w), 1, ink);
+        }
     }
     let hm = [two(h), two(m)];
     let digits = [hm[0][0], hm[0][1], b':', hm[1][0], hm[1][1]];
@@ -1547,6 +1587,9 @@ fn on_dot((x, y): (i32, i32), dot: (i32, i32), (px, py): (i32, i32)) -> bool {
 /// A window's frame and title bar (the shadow is drawn under it by
 /// `Window::draw`).
 fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
+    // "Prvi koraci · First steps": in one language only the one (step 372).
+    let title = lang::pick_joined(title);
+    let title = title.as_str();
     s.rect(x, y, w, wh, pal().window);
     // ICE: a coloured border of its own width, square corners.
     for k in 0..pal().border {
@@ -1706,13 +1749,13 @@ const TOUR: [TourPage; TOUR_PAGES as usize] = [
             "Prozor pomeraš za naslovnu traku, a veličinu",
             "mu menjaš za ivicu ili donji desni ugao.",
             "Dupli klik na naslov ga raširi i vrati.",
-            "Traka dole: dugme Neo, prozori, izgled, jezik.",
+            "Traka: Neo, prozori, izgled; sat menja jezik.",
         ],
         [
             "Drag a window by its title bar; its edge or",
             "lower right corner changes its size.",
             "Double click the title: full size and back.",
-            "The Bar below: Neo, the windows, look, layout.",
+            "The Bar: Neo, windows, look; the time: language.",
         ],
     ),
     (
@@ -1795,9 +1838,7 @@ fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str
     let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
     s.rect(x + bx, y + by, bw, bh, fill);
     s.frame(x + bx, y + by, bw, bh, pal().line);
-    let after = s.text(x + bx + 8, y + by + 5, sr, 1, ink);
-    let after = s.text(after, y + by + 5, " · ", 1, ink);
-    s.text(after, y + by + 5, en, 1, ink);
+    lang::draw(s, x + bx + 8, y + by + 5, (sr, en), ink, ink);
 }
 /// Puts the tour's first page in the Welcome window, in front.
 fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
@@ -1830,14 +1871,19 @@ fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
         let c = if k + 1 == page { pal().accent } else { pal().line };
         s.rect(x + WIN_W - 66 + 10 * k as i32, y + 47, 6, 6, c);
     }
-    let after = s.text(x + 16, y + 42, sr, 1, pal().accent);
-    let after = s.text(after, y + 42, " · ", 1, pal().muted);
-    s.text(after, y + 42, en, 1, pal().accent);
-    for (k, line) in lines_sr.iter().enumerate() {
-        s.text(x + 16, y + 62 + 16 * k as i32, line, 1, pal().ink);
-    }
-    for (k, line) in lines_en.iter().enumerate() {
-        s.text(x + 16, y + 130 + 16 * k as i32, line, 1, pal().muted);
+    lang::draw(s, x + 16, y + 42, (sr, en), pal().accent, pal().accent);
+    if lang::get() == lang::BOTH {
+        for (k, line) in lines_sr.iter().enumerate() {
+            s.text(x + 16, y + 62 + 16 * k as i32, line, 1, pal().ink);
+        }
+        for (k, line) in lines_en.iter().enumerate() {
+            s.text(x + 16, y + 130 + 16 * k as i32, line, 1, pal().muted);
+        }
+    } else {
+        // One language: its lines, a little apart.
+        for (k, (l_sr, l_en)) in lines_sr.iter().zip(lines_en.iter()).enumerate() {
+            s.text(x + 16, y + 66 + 22 * k as i32, lang::pick(l_sr, l_en).as_str(), 1, pal().ink);
+        }
     }
     tour_button(s, (x, y), TourButton::ShowMe, "Pokaži mi", "Show me", false);
     tour_button(s, (x, y), TourButton::Skip, "Preskoči", "Skip", false);
@@ -1885,10 +1931,13 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
             let ry = help_top(y) + HELP_ROW * k as i32;
             // A small button in front of each line: it is clicked.
             s.rect(x + 16, ry + 3, 8, 8, pal().accent);
-            s.text(x + 32, ry, line, 1, pal().ink);
+            // "TOUR     Prvi koraci · First steps": the command, then the words.
+            let (cmd, words) = line.split_at(9);
+            let after = s.text(x + 32, ry, cmd, 1, pal().ink);
+            s.text(after, ry, lang::pick_joined(words).as_str(), 1, pal().ink);
         }
         let below = help_top(y) + HELP_ROW * HELP_CMDS.len() as i32 + 4;
-        s.text(x + 16, below, "Klik na red: izvrši · Click a line: run it", 1, pal().muted);
+        s.text(x + 16, below, lang::pick("Klik na red: izvrši", "Click a line: run it").as_str(), 1, pal().muted);
         // The owner's soft reset (2 December 2026), said in more than one
         // place: here, in Dijana's tips, in Neo DOS's HELP and the boot log.
         s.text(x + 16, below + 18, "Restart: Shift+Alt+Alt (Amiga) · Ctrl+Alt+Del", 1, pal().ink);
@@ -2177,8 +2226,15 @@ impl Dijana {
                 s.put(bx + bw - 60 + d, by + body - 1 + d, pal().ink);
                 s.put(bx + bw - 48, by + body - 1 + d, pal().ink);
             }
-            s.text(bx + 10, by + 6, sr, 1, pal().ink);
-            s.text(bx + 10, by + 26, en, 1, pal().muted);
+            match lang::one(sr, en) {
+                Some(one) => {
+                    s.text(bx + 10, by + 16, one.as_str(), 1, pal().ink);
+                }
+                None => {
+                    s.text(bx + 10, by + 6, sr, 1, pal().ink);
+                    s.text(bx + 10, by + 26, en, 1, pal().muted);
+                }
+            }
         }
     }
 }
@@ -2382,6 +2438,19 @@ impl Desk {
         true
     }
 
+    /// A new language for the desk (step 372): every window's frame is
+    /// drawn again in it.
+    fn set_lang(&mut self, l: u64) -> bool {
+        if lang::get() == l {
+            return false;
+        }
+        lang::set(l);
+        for w in self.windows.iter_mut().flatten() {
+            w.stale = true;
+        }
+        true
+    }
+
     /// The next frame of a closed window's outline, until it is gone.
     fn tick_vanish(&mut self) -> Option<Rect> {
         let (r, f) = self.vanish?;
@@ -2515,6 +2584,12 @@ impl Desk {
             // The look button: the next look, at once (step 151).
             LOOK_CLICKED.store(true, Ordering::Relaxed);
             return self.set_look(next_look()).then(full_at);
+        }
+        let (tx, ty, tw, th) = time_box_at();
+        if pressed & 1 != 0 && (tx..tx + tw).contains(&px) && (ty..ty + th).contains(&py) {
+            // The time: the next language of the desk (step 372).
+            LANG_CLICKED.store(true, Ordering::Relaxed);
+            return None;
         }
         let (lx, ly, lw, lh) = layout_box_at();
         if pressed & 1 != 0 && (lx..lx + lw).contains(&px) && (ly..ly + lh).contains(&py) {
@@ -3143,6 +3218,10 @@ fn neo_main() -> i64 {
                                     dog.say("Izaberi izgled u Neo DOS-u.", "Pick a look in Neo DOS.");
                                     add(union(dog_at(), bubble_at()));
                                 }
+                                Some(LANG_ITEM) => {
+                                    next_language(&mut desk, &mut dog);
+                                    add(full_at());
+                                }
                                 Some(BACKDROP_ITEM) => {
                                     // The next Roots backdrop (step 382).
                                     if roots::on() {
@@ -3284,6 +3363,10 @@ fn neo_main() -> i64 {
                         say_look(&mut dog);
                         add(union(dog_at(), bubble_at()));
                     }
+                    if LANG_CLICKED.swap(false, Ordering::Relaxed) {
+                        next_language(&mut desk, &mut dog);
+                        add(full_at());
+                    }
                     if help == Some(0) {
                         // TOUR: the first-steps tour, here on the desk.
                         if let Some(r) = start_tour(&mut desk, &mut dog) {
@@ -3337,6 +3420,12 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::LANGUAGE => {
+                    // Neo DOS's ENVARC:lang, or SETENV lang (step 372).
+                    if desk.set_lang(m.a0 % lang::LANGS) {
+                        add(full_at());
+                    }
+                }
                 neo_rt::TOUR => {
                     // Neo DOS starts the tour (the first start, or TOUR).
                     if let Some(r) = start_tour(&mut desk, &mut dog) {
@@ -3358,6 +3447,16 @@ fn neo_main() -> i64 {
                     }
                     say_look(&mut dog);
                     add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::DESK_KEY if m.a0 == 0x1E => {
+                    // The Win key alone (the owner, 3.12.2026): the Neo menu
+                    // opens, or closes if it is open.
+                    let open = !MENU_OPEN.load(Ordering::Relaxed);
+                    MENU_OPEN.store(open, Ordering::Relaxed);
+                    add(full_at());
+                    if open {
+                        dog.wake();
+                    }
                 }
                 neo_rt::DESK_KEY => {
                     if let Some(r) = desk.key(m.a0 as u8) {

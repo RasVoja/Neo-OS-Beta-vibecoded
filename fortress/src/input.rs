@@ -129,7 +129,9 @@ const NEO: u64 = 8;
 /// 149) belong to the desk (step 130): while the display service runs they go to it, never to the
 /// window in focus or the console. True if it took the key.
 fn desk_key(b: u8, modifiers: u64) -> bool {
-    if modifiers & NEO == 0 || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l') {
+    // 0x1E: the Neo key tapped alone (neo-keys' NEO_TAP), the Neo menu.
+    if modifiers & NEO == 0 || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | 0x1E)
+    {
         return false;
     }
     match LAYOUT_SINK.lock().as_ref() {

@@ -75,7 +75,7 @@ Desk keys (steps 128 and 130), on every keyboard: they belong to the desk and ne
 | Neo + M | The screen to the front, or behind the desk | *Inspired by:* Amiga+M (Amiga, 1985) |
 | Neo + N | The desk to the front | *Inspired by:* Amiga+N (Amiga, 1985) |
 
-Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serbian Cyrillic).
+Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serbian Cyrillic). A click on the Bar's time switches the desk's language: Serbian and English, English, Serbian Latin, Serbian Cyrillic (step 372; also Neo menu › Language, `SETENV SAVE lang cyr`).
 
 ## 2. Being built [next]
 
