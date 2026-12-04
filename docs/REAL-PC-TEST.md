@@ -345,6 +345,19 @@ The same as a list: 1) copy a file to RAD:; 2) RESTART says it kept the file; 3)
 
 The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typing shows letters; 3) TYPE shows Cyrillic text; 4) the Bar's box goes through all three; 5) a click on the time changes the desk's language; 6) the language stays after a restart; 7) the Win key alone opens and closes the Neo menu; 8) Neo DOS answers in Cyrillic and in Serbian Latin.
 
+## 4s. The right-click menu (3 December 2026, step 613)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Right click on an empty part of the desk | a small menu at the pointer: Neo DOS, Look, Language, Help, About |
+| 2 | Pick *Jezik · Language* | the desk's language goes on to the next one, as a click on the time |
+| 3 | Right click on the Neo DOS title bar, pick *To the Bar* | Neo DOS goes to its button on the Bar |
+| 4 | Right click on Neo DOS's button on the Bar, pick *To the front* | it comes back |
+| 5 | Press the Menu key (right of the right Win key), then Shift+F10 | the menu opens where the pointer is; the second press closes it |
+| 6 | Right click inside Neo DOS's window | nothing opens (the inside belongs to the program) |
+
+The same as a list: 1) a right click on the desk opens its menu; 2) Language works from it; 3) a window's menu sends it to the Bar; 4) and brings it back; 5) the Menu key and Shift+F10 open and close it; 6) inside a program it stays the program's.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

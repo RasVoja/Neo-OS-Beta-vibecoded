@@ -908,6 +908,8 @@ fn hid_to_key(u: u8) -> Option<u16> {
         0x50 => 105,
         0x51 => 108,
         0x52 => 103,
+        // The Menu (Application) key, step 613.
+        0x65 => 127,
         // The numeric keypad (Num Lock is neo-keys' business).
         0x54 => 98,
         0x55 => 55,

@@ -38,6 +38,9 @@ const PAGE_UP: u16 = 104;
 const PAGE_DOWN: u16 = 109;
 const F1: u16 = 59;
 const F4: u16 = 62;
+const F10: u16 = 68;
+/// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
+const MENU: u16 = 127;
 const KP_ENTER: u16 = 96;
 const KP_SLASH: u16 = 98;
 
@@ -51,6 +54,9 @@ pub const NEO: u64 = 8;
 /// The byte a tap of the Neo (Win) key alone types, with NEO held: the
 /// kernel hands it to the desk, which opens the Neo menu.
 pub const NEO_TAP: u8 = 0x1E;
+/// The byte the Menu key or Shift+F10 types, with NEO held: the kernel
+/// hands it to the desk, which opens the right-click menu (step 613).
+pub const MENU_TAP: u8 = 0x1F;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -73,6 +79,7 @@ pub fn ps2_extended(code: u8) -> Option<u16> {
         0x35 => KP_SLASH,
         0x5B => LNEO,
         0x5C => RNEO,
+        0x5D => MENU,
         _ => return None,
     })
 }
@@ -250,6 +257,15 @@ impl Keys {
                 }
             }
             CAPS if down => self.caps = !self.caps,
+            // The Menu key, or Shift+F10 as on a PC: the right-click menu.
+            MENU if down => {
+                self.neo_tap = true;
+                return Some(MENU_TAP as char);
+            }
+            F10 if down && self.shift => {
+                self.neo_tap = true;
+                return Some(MENU_TAP as char);
+            }
             _ if !down || self.alt => {}
             k if self.ctrls != 0 => {
                 // Ctrl + a letter, [, backslash, ] or space: control characters.

@@ -725,6 +725,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     bar(s, now, windows);
     dog.draw(s);
     menu(s);
+    ctx_menu(s);
     reset_ask(s);
     if let Some(sc) = desk.screen {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sc.seq) {
@@ -1436,21 +1437,105 @@ fn menu(s: &Screen) {
                 _ => {}
             }
         }
-        // What the item switches to: "Izgled: ICE · Look",
-        // "Pozadina: Vinil · Backdrop", "Jezik: EN · Language".
-        let mut word = lang::Txt::new();
-        word.push(sr);
-        let to = match i {
-            LOOK_ITEM => Some(LOOK_NAMES[next_look() as usize].0),
-            BACKDROP_ITEM if roots::on() => Some(roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0),
-            LANG_ITEM => Some(lang::short(lang::next())),
-            _ => None,
-        };
-        if let Some(to) = to {
-            word.push(": ");
-            word.push(to);
-        }
+        let word = menu_word(i, sr);
         lang::draw(s, x + 22, iy + 5, (word.as_str(), en), pal().ink, pal().muted);
+    }
+}
+
+/// A Neo menu item's Serbian words with what it switches to:
+/// "Izgled: ICE · Look", "Pozadina: Vinil · Backdrop", "Jezik: EN · Language".
+fn menu_word(i: usize, sr: &str) -> lang::Txt {
+    let mut word = lang::Txt::new();
+    word.push(sr);
+    let to = match i {
+        LOOK_ITEM => Some(LOOK_NAMES[next_look() as usize].0),
+        BACKDROP_ITEM if roots::on() => Some(roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0),
+        LANG_ITEM => Some(lang::short(lang::next())),
+        _ => None,
+    };
+    if let Some(to) = to {
+        word.push(": ");
+        word.push(to);
+    }
+    word
+}
+
+// The right-click menu, one for the whole system (step 613, the owner,
+// 3.12.2026). A right click on the desk or the Bar gives the desk's menu,
+// on a window's title bar or its button on the Bar that window's menu; the
+// Menu key and Shift+F10 open it where the pointer is. Inside a program's
+// window the right click stays the program's (it adds its own entries
+// later). Inspired by: Workbench's right mouse button menus (Amiga, 1985),
+// the context menu (Windows 95, 1995), the Services menu (NeXTSTEP, 1989).
+static CTX_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+static CTX_X: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(0);
+static CTX_Y: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(0);
+/// 0: the desk's menu; otherwise the window's `seq` + 1.
+static CTX_WINDOW: AtomicU64 = AtomicU64::new(0);
+/// The desk's menu: these Neo menu items, which do the same there.
+const DESK_CTX: [usize; 5] = [0, LOOK_ITEM, LANG_ITEM, 2, 1];
+/// A window's menu.
+const WINDOW_CTX: [(&str, &str); 3] = [("Napred", "To the front"), ("Na Traku", "To the Bar"), ("Zatvori", "Close")];
+const CTX_W: i32 = 240;
+
+/// The window the open menu belongs to (its `seq`), or None for the desk.
+fn ctx_window() -> Option<u32> {
+    CTX_WINDOW.load(Ordering::Relaxed).checked_sub(1).map(|s| s as u32)
+}
+
+fn ctx_len() -> usize {
+    if ctx_window().is_some() {
+        WINDOW_CTX.len()
+    } else {
+        DESK_CTX.len()
+    }
+}
+
+/// Where the right-click menu is: at the pointer, kept on the desk and
+/// above the Bar.
+fn ctx_at() -> Rect {
+    let h = ITEM_H * ctx_len() as i32 + 8;
+    let x = CTX_X.load(Ordering::Relaxed).min(desk_w() - CTX_W - 8).max(0);
+    let y = CTX_Y.load(Ordering::Relaxed).min(desk_h() - 41 - h - 8).max(0);
+    (x, y, CTX_W + 4, h + 5)
+}
+
+/// Opens the right-click menu at `p`, for the desk or a window.
+fn ctx_open((px, py): (i32, i32), window: Option<u32>) {
+    CTX_X.store(px, Ordering::Relaxed);
+    CTX_Y.store(py, Ordering::Relaxed);
+    CTX_WINDOW.store(window.map_or(0, |s| s as u64 + 1), Ordering::Relaxed);
+    CTX_OPEN.store(true, Ordering::Relaxed);
+}
+
+/// The right-click menu's item at a point.
+fn ctx_item((px, py): (i32, i32)) -> Option<usize> {
+    let (x, y, _, _) = ctx_at();
+    let i = (py - y - 4).div_euclid(ITEM_H);
+    ((x..x + CTX_W).contains(&px) && py >= y + 4 && (i as usize) < ctx_len()).then_some(i as usize)
+}
+
+fn ctx_menu(s: &Screen) {
+    if !CTX_OPEN.load(Ordering::Relaxed) {
+        return;
+    }
+    let (x, y, _, h) = ctx_at();
+    let (w, h) = (CTX_W, h - 5);
+    s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    for k in 0..ctx_len() {
+        let iy = y + 4 + k as i32 * ITEM_H;
+        if ctx_window().is_some() {
+            if k == WINDOW_CTX.len() - 1 {
+                s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
+            }
+            lang::draw(s, x + 12, iy + 5, WINDOW_CTX[k], pal().ink, pal().muted);
+        } else {
+            let (sr, en) = MENU_ITEMS[DESK_CTX[k]];
+            let word = menu_word(DESK_CTX[k], sr);
+            lang::draw(s, x + 12, iy + 5, (word.as_str(), en), pal().ink, pal().muted);
+        }
     }
 }
 
@@ -2634,33 +2719,7 @@ impl Desk {
                     return self.make_screen(i);
                 }
                 if pressed & 1 != 0 && on_dot(w.at, close_dot(w.size().0), (px, py)) {
-                    // Neo DOS is the system's shell and cannot start again
-                    // yet: its X puts it on the Bar, and the Neo menu brings
-                    // it back (the owner's report, 30.11.2026).
-                    if Some(i) == self.neodos() {
-                        return Some(self.minimize(i));
-                    }
-                    match w.content {
-                        // The Welcome window is ours: it just goes (the
-                        // Neo menu's About brings it back).
-                        None => return Some(union(self.remove(i), bar_area_at())),
-                        // A program is asked to close its own window; it
-                        // answers with WINDOW_CLOSE. One without an event
-                        // port cannot be asked, so its window stays.
-                        // The second click on X closes it whatever the
-                        // program does (one that hangs, or has no event
-                        // port), as a force quit.
-                        Some(Content { events: Some(port), asked: false, .. }) => {
-                            let _ = neo_rt::try_send(port, neo_rt::EVENT_QUIT, 0, 0);
-                            if let Some(Some(Content { asked, .. })) =
-                                self.windows[i].as_mut().map(|w| w.content.as_mut())
-                            {
-                                *asked = true;
-                            }
-                        }
-                        Some(_) => return Some(self.close_at(i)),
-                    }
-                    return dirty.map(|d| union(d, bar_area_at()));
+                    return self.close_window(i).or(dirty.map(|d| union(d, bar_area_at())));
                 }
                 let (ww, wh) = w.size();
                 let edges = (px >= x + ww - EDGE) as u8 | ((py >= y + wh - EDGE) as u8) << 1;
@@ -2790,6 +2849,63 @@ impl Desk {
         if self.focus != port {
             self.focus = port;
             let _ = neo_rt::focus_keys(FOCUS, port);
+        }
+    }
+
+    /// What the close box does (and the right-click menu's Close, step
+    /// 613); returns the area to draw again, or None while a program is
+    /// asked to close.
+    fn close_window(&mut self, i: usize) -> Option<Rect> {
+        let w = self.windows[i]?;
+        // Neo DOS is the system's shell and cannot start again yet: its X
+        // puts it on the Bar, and the Neo menu brings it back (the owner's
+        // report, 30.11.2026).
+        if Some(i) == self.neodos() {
+            return Some(self.minimize(i));
+        }
+        match w.content {
+            // The Welcome window is ours: it just goes (the Neo menu's
+            // About brings it back).
+            None => Some(union(self.remove(i), bar_area_at())),
+            // A program is asked to close its own window; it answers with
+            // WINDOW_CLOSE. One without an event port cannot be asked, so
+            // its window stays. The second click on X closes it whatever
+            // the program does (one that hangs, or has no event port), as a
+            // force quit.
+            Some(Content { events: Some(port), asked: false, .. }) => {
+                let _ = neo_rt::try_send(port, neo_rt::EVENT_QUIT, 0, 0);
+                if let Some(Some(Content { asked, .. })) = self.windows[i].as_mut().map(|w| w.content.as_mut()) {
+                    *asked = true;
+                }
+                None
+            }
+            Some(_) => Some(self.close_at(i)),
+        }
+    }
+
+    /// What a right click at `p` opens (step 613): Some(None) the desk's
+    /// menu, Some(Some(seq)) a window's; None inside a program's window,
+    /// where the click is the program's.
+    fn ctx_target(&self, (px, py): (i32, i32)) -> Option<Option<u32>> {
+        if let Some(i) = task_at(&self.windows, (px, py)) {
+            return Some(self.windows[i].map(|w| w.seq));
+        }
+        if let Some(i) = self.hit((px, py)) {
+            let w = self.windows[i]?;
+            return (py < w.at.1 + TITLE_H || w.content.is_none()).then_some(Some(w.seq));
+        }
+        Some(None)
+    }
+
+    /// An item of a window's right-click menu: to the front, to the Bar,
+    /// or close.
+    fn window_action(&mut self, seq: u32, k: usize) -> Option<Rect> {
+        let i = self.windows.iter().position(|w| w.is_some_and(|w| w.seq == seq))?;
+        match k {
+            0 => self.bring_back(i),
+            1 if self.windows[i].is_some_and(|w| !w.hidden) => Some(self.minimize(i)),
+            1 => None,
+            _ => self.close_window(i).or(Some(bar_area_at())),
         }
     }
 
@@ -3139,17 +3255,56 @@ fn neo_main() -> i64 {
                             continue;
                         }
                     }
+                    // The right-click menu (step 613) takes the next click
+                    // while it is open; the desk's items are the Neo menu's.
+                    let mut chosen = None;
+                    if clicked && CTX_OPEN.load(Ordering::Relaxed) {
+                        CTX_OPEN.store(false, Ordering::Relaxed);
+                        add(ctx_at());
+                        match (ctx_item(p), ctx_window()) {
+                            (Some(k), None) => chosen = Some(DESK_CTX[k]),
+                            (Some(k), Some(seq)) => {
+                                if let Some(r) = desk.window_action(seq, k) {
+                                    add(r);
+                                }
+                                desk.buttons = buttons;
+                                continue;
+                            }
+                            (None, _) => {
+                                desk.buttons = buttons;
+                                continue;
+                            }
+                        }
+                    }
+                    let right = buttons & !desk.buttons & 2 != 0;
+                    if right && !RESET_ASK.load(Ordering::Relaxed) {
+                        if let Some(target) = desk.ctx_target(p) {
+                            if CTX_OPEN.load(Ordering::Relaxed) {
+                                add(ctx_at());
+                            }
+                            if MENU_OPEN.swap(false, Ordering::Relaxed) {
+                                add(union(menu_at(), neo_box_at()));
+                            }
+                            ctx_open(p, target);
+                            add(ctx_at());
+                            desk.buttons = buttons;
+                            continue;
+                        }
+                    }
                     // The Neo menu takes the click first.
                     let open = MENU_OPEN.load(Ordering::Relaxed);
                     let on_button = {
                         let (x, y, w, h) = neo_box_at();
                         (x..x + w).contains(&p.0) && (y..y + h).contains(&p.1)
                     };
-                    if clicked && (open || on_button) {
-                        MENU_OPEN.store(!open && on_button, Ordering::Relaxed);
-                        add(union(menu_at(), neo_box_at()));
-                        if open {
-                            match menu_item(p) {
+                    if (clicked && (open || on_button)) || chosen.is_some() {
+                        if chosen.is_none() {
+                            MENU_OPEN.store(!open && on_button, Ordering::Relaxed);
+                            add(union(menu_at(), neo_box_at()));
+                        }
+                        let picked = chosen.or(if open { menu_item(p) } else { None });
+                        if open || chosen.is_some() {
+                            match picked {
                                 Some(0) => {
                                     // Neo DOS's window back from the Bar, in front.
                                     match desk.neodos() {
@@ -3456,6 +3611,23 @@ fn neo_main() -> i64 {
                     add(full_at());
                     if open {
                         dog.wake();
+                    }
+                }
+                neo_rt::DESK_KEY if m.a0 == 0x1F => {
+                    // The Menu key or Shift+F10 (step 613): the right-click
+                    // menu where the pointer is, or closed if it is open.
+                    if CTX_OPEN.swap(false, Ordering::Relaxed) {
+                        add(ctx_at());
+                    } else {
+                        let p = pointer.unwrap_or((desk_w() / 2, desk_h() / 2));
+                        let target = desk
+                            .ctx_target(p)
+                            .unwrap_or_else(|| desk.hit(p).and_then(|i| desk.windows[i]).map(|w| w.seq));
+                        if MENU_OPEN.swap(false, Ordering::Relaxed) {
+                            add(union(menu_at(), neo_box_at()));
+                        }
+                        ctx_open(p, target);
+                        add(ctx_at());
                     }
                 }
                 neo_rt::DESK_KEY => {
