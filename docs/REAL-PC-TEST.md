@@ -383,6 +383,18 @@ The same as a list: 1) the menu bar is at the top; 2) a click opens a menu and a
 
 The same as a list: 1) the look turns everything Cyrillic; 2) Neo DOS has the Бре> prompt; 3) RECNIK gives the joke words; 4) BRE answers; 5) Cyrillic command names work; 6) leaving the look brings the language back.
 
+## 4v. Backdrops, the *Feast* and Čika Bre (4 December 2026, steps 592 and 593)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SETENV look srbija` | Čika Bre on the Bar left of Dijana raises his šajkača for three seconds; Dijana wears a red headscarf |
+| 2 | Neo menu, the backdrop item, which names the next one (three times) | Šumadija, Lunch in the yard, Village fair, then Šumadija again |
+| 3 | `SETENV pozadina dvoriste`, then `SETENV gozba jagnje` | the yard with the table; a lamb on the spit (put the windows on the Bar to see it) |
+| 4 | `SETENV gozba gibanica` | gibanica and proja instead of meat |
+| 5 | `SETENV cikabre ne`, then `SETENV cikabre da` | Čika Bre goes, then comes back |
+
+The same as a list: 1) Čika Bre greets and Dijana has her scarf; 2) the Backdrop item goes through three pictures; 3) the yard shows the chosen feast; 4) gibanica for those who eat no meat; 5) Čika Bre can rest.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

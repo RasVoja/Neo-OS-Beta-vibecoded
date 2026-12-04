@@ -2886,6 +2886,48 @@ fn set_var(arg: &str) {
             }
         );
     }
+    // Ја волим Србију (steps 592 and 593): the feast on the spit and Čika
+    // Bre on the Bar.
+    if name.eq_ignore_ascii_case("gozba") || name.eq_ignore_ascii_case("feast") {
+        let t = text.trim();
+        let feast = if ["jagnje", "lamb"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+            1
+        } else if ["gibanica", "proja", "posno", "veggie"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+            2
+        } else {
+            0
+        };
+        neo_rt::set_srbija_option(0, feast);
+        let (sr, en) =
+            [("prase", "a piglet"), ("jagnje", "a lamb"), ("gibanica i proja", "gibanica and proja")][feast as usize];
+        println!("{}: {}", tr("Gozba", "Feast"), tr(sr, en));
+    }
+    if name.eq_ignore_ascii_case("pozadina") {
+        let t = text.trim();
+        let which = if ["dvoriste", "dvorište", "rucak", "ručak", "yard"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+            1
+        } else if ["vasar", "vašar", "fair"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+            2
+        } else {
+            0
+        };
+        neo_rt::set_srbija_option(2, which);
+        let (sr, en) = [("Šumadija", "Šumadija"), ("Ručak u dvorištu", "Lunch in the yard"), ("Vašar", "Village fair")]
+            [which as usize];
+        println!("{}: {}", tr("Pozadina", "Backdrop"), tr(sr, en));
+    }
+    if name.eq_ignore_ascii_case("cikabre") {
+        let off = ["off", "no", "0", "ne"].iter().any(|w| text.trim().eq_ignore_ascii_case(w));
+        neo_rt::set_srbija_option(1, u64::from(!off));
+        println!(
+            "{}",
+            if off {
+                tr("Čika Bre se odmara.", "Čika Bre takes a rest.")
+            } else {
+                tr("Čika Bre je na Traci.", "Čika Bre is on the Bar.")
+            }
+        );
+    }
     // The desk's language (step 372): SETENV lang en, sr, cyr or both.
     if name.eq_ignore_ascii_case("lang") {
         let lang = lang_number(text);

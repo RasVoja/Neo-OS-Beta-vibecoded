@@ -50,6 +50,7 @@ use neo_rt::{Error, Handle};
 
 mod lang;
 mod roots;
+mod srbija;
 
 const FRAMEBUFFER: Handle = 0;
 const CONTROL: Handle = 1;
@@ -761,6 +762,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
         }
     }
     bar(s, now, windows);
+    srbija::guest(s, desk_w(), desk_h());
     dog.draw(s);
     menu_bar(s, windows);
     menu(s);
@@ -928,6 +930,8 @@ static WALL: AtomicPtr<u32> = AtomicPtr::new(core::ptr::null_mut());
 fn wallpaper(s: &Screen) {
     if roots::on() {
         roots::backdrop(s);
+    } else if srbija::on() {
+        srbija::backdrop(s);
     } else {
         for y in 0..desk_h() {
             s.rect(0, y, desk_w(), 1, mix(pal().wall_top, pal().wall_bottom, y, desk_h()));
@@ -1493,6 +1497,7 @@ fn menu_word(i: usize, sr: &str) -> lang::Txt {
     let to = match i {
         LOOK_ITEM => Some(LOOK_NAMES[next_look() as usize].0),
         BACKDROP_ITEM if roots::on() => Some(roots::BACKDROP_NAMES[roots::next_backdrop() as usize].0),
+        BACKDROP_ITEM if srbija::on() => Some(srbija::BACKDROP_NAMES[srbija::next_backdrop() as usize].0),
         LANG_ITEM => Some(lang::short(lang::next())),
         _ => None,
     };
@@ -2534,6 +2539,8 @@ impl Dijana {
         let y = dog_y_at() + self.nod();
         s.sprite(dog_x_at(), y, f, dijana::W, &dijana::PALETTE, DOG_SCALE);
         roots::dijana_over(s, (dog_x_at(), y), self.frame);
+        let off = neo_gfx::dijana_roots::OFFSET;
+        srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
         if let Some((sr, en)) = self.says {
             let (bx, by, bw, bh) = bubble_at();
             let body = bh - 12;
@@ -2746,6 +2753,10 @@ impl Desk {
         }
         // Ја волим Србију: everything in Cyrillic, and back when it goes.
         lang::force_cyrillic(look == SRBIJA_LOOK);
+        if look == SRBIJA_LOOK {
+            // Čika Bre raises his šajkača each time the look comes.
+            srbija::greet();
+        }
         // The Gramophone comes the first time the Roots look does, then
         // stays in every look until it is put away in the Neo menu (the
         // owner's test, 3.12.2026).
@@ -3684,6 +3695,14 @@ fn neo_main() -> i64 {
                                         let (sr, en) =
                                             roots::BACKDROP_NAMES[roots::BACKDROP.load(Ordering::Relaxed) as usize];
                                         dog.say(sr, en);
+                                    } else if srbija::on() {
+                                        // Ја волим Србију's three (step 592).
+                                        srbija::BACKDROP.store(srbija::next_backdrop(), Ordering::Relaxed);
+                                        paint_wall();
+                                        add(full_at());
+                                        let (sr, en) =
+                                            srbija::BACKDROP_NAMES[srbija::BACKDROP.load(Ordering::Relaxed) as usize];
+                                        dog.say(sr, en);
                                     } else {
                                         dog.say("Pozadine su u Roots izgledu.", "Backdrops come with the Roots look.");
                                     }
@@ -3873,6 +3892,20 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::SRBIJA_OPTION => {
+                    // Ја волим Србију's settings from Neo DOS (steps 592
+                    // and 593): 0 the feast, 1 Čika Bre on or off, 2 the
+                    // backdrop.
+                    match m.a0 {
+                        0 => srbija::FEAST.store(m.a1 % 3, Ordering::Relaxed),
+                        2 => srbija::BACKDROP.store(m.a1 % srbija::BACKDROPS, Ordering::Relaxed),
+                        _ => srbija::GUEST_SHOWN.store(m.a1 != 0, Ordering::Relaxed),
+                    }
+                    if srbija::on() {
+                        paint_wall();
+                        add(full_at());
+                    }
+                }
                 neo_rt::MENUBAR => {
                     // Neo DOS's ENVARC:menubar, or SETENV menubar (step 614).
                     if set_menubar(&mut desk, m.a0 != 0) {
@@ -3994,6 +4027,10 @@ fn neo_main() -> i64 {
         let nod = dog.nod();
         if roots::tick(20) {
             add(roots::area());
+        }
+        // Čika Bre raises his šajkača at the start (step 593).
+        if srbija::tick(20) {
+            add(srbija::guest_at(desk_w(), desk_h()));
         }
         if dog.nod() != nod {
             add(dog_at());

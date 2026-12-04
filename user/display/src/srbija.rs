@@ -1,0 +1,295 @@
+//! The look *Ја волим Србију*'s own pictures (steps 592 and 593,
+//! docs/SRBIJA-THEME.md): three backdrops, the *Feast* on the spit, Dijana's
+//! folk costume and the guest Čika Bre on the Bar. All drawn by us in code;
+//! no picture, flag or symbol taken from anywhere.
+//!
+//! Inspired by: Sunday lunch in Šumadija, village fairs (vašar), the
+//! Serbian folk costume (šajkača, gunj, jelek, opanci).
+
+use super::{mix, sin1000, Screen, LOOK, SRBIJA_LOOK};
+use core::sync::atomic::{AtomicBool, AtomicI32, AtomicU64, Ordering};
+
+/// Whether the desk shows the look now.
+pub fn on() -> bool {
+    LOOK.load(Ordering::Relaxed) == SRBIJA_LOOK
+}
+
+const RED: u32 = 0xB22222;
+const WHITE: u32 = 0xFFFFFF;
+const WALNUT: u32 = 0x6B4226;
+const CREAM: u32 = 0xF3EBD8;
+const SKIN: u32 = 0xE8B48A;
+const DARK: u32 = 0x2A1A10;
+
+// ---------------------------------------------------------------- backdrops
+
+/// 0 Šumadija, 1 Lunch in the yard, 2 Village fair. The Neo menu's
+/// *Pozadina · Backdrop* goes to the next one in this look.
+pub static BACKDROP: AtomicU64 = AtomicU64::new(0);
+pub const BACKDROPS: u64 = 3;
+pub const BACKDROP_NAMES: [(&str, &str); BACKDROPS as usize] =
+    [("Šumadija", "Šumadija"), ("Ručak u dvorištu", "Lunch in the yard"), ("Vašar", "Village fair")];
+
+pub fn next_backdrop() -> u64 {
+    (BACKDROP.load(Ordering::Relaxed) + 1) % BACKDROPS
+}
+
+/// The *Feast* on the spit (step 592): 0 a piglet, 1 a lamb, 2 gibanica and
+/// proja for those who eat no meat or no pork. `SETENV SAVE gozba prase |
+/// jagnje | gibanica` in Neo DOS.
+pub static FEAST: AtomicU64 = AtomicU64::new(0);
+
+/// Čika Bre on the Bar (step 593); `SETENV SAVE cikabre off` hides him.
+pub static GUEST_SHOWN: AtomicBool = AtomicBool::new(true);
+
+/// Paints the backdrop now chosen over the whole canvas `c`.
+pub fn backdrop(c: &Screen) {
+    match BACKDROP.load(Ordering::Relaxed) {
+        1 => yard(c),
+        2 => fair(c),
+        _ => sumadija(c),
+    }
+}
+
+fn sky(c: &Screen, y0: i32, y1: i32, top: u32, bottom: u32) {
+    for y in y0..y1 {
+        c.rect(0, y, c.w, 1, mix(top, bottom, y - y0, (y1 - y0).max(1)));
+    }
+}
+
+/// A hill: the ground under a gentle wave from `y` at its crest.
+fn hill(c: &Screen, y: i32, amp: i32, period: i32, phase: i32, col: u32) {
+    for x in 0..c.w {
+        let top = y - amp * sin1000((x * 360 / period.max(1) + phase) % 360) / 1000;
+        c.rect(x, top, 1, c.h - top, col);
+    }
+}
+
+/// A plum tree: a trunk and a round crown with dark plums.
+fn plum_tree(c: &Screen, x: i32, ground: i32, size: i32) {
+    c.rect(x - size / 10, ground - size, size / 5, size, 0x4A3020);
+    c.disc(x, ground - size, size * 6 / 10, 0x3E6B2A);
+    c.disc(x - size / 3, ground - size + size / 6, size * 4 / 10, 0x4F7F33);
+    for k in 0..6 {
+        let a = k * 60 + 15;
+        let (px, py) = (x + size * 4 / 10 * sin1000(a) / 1000, ground - size + size * 3 / 10 * sin1000(a + 90) / 1000);
+        c.disc(px, py, (size / 18).max(2), 0x4B2A6B);
+    }
+}
+
+/// A Šumadija house: white walls, a brown roof, a small window and door.
+fn house(c: &Screen, x: i32, ground: i32, w: i32) {
+    let h = w * 6 / 10;
+    c.rect(x, ground - h, w, h, 0xF4F1E8);
+    for k in 0..w / 2 + 4 {
+        c.rect(x - 4 + k, ground - h - k * 6 / 10, w + 8 - 2 * k, 2, 0x8A4B2A);
+    }
+    c.rect(x + w / 6, ground - h * 6 / 10, w / 5, h / 3, 0x6FA0C8);
+    c.frame(x + w / 6, ground - h * 6 / 10, w / 5, h / 3, WALNUT);
+    c.rect(x + w * 6 / 10, ground - h / 2, w / 5, h / 2, WALNUT);
+}
+
+/// *Šumadija*: green hills under a clear sky, plum trees, a white house.
+fn sumadija(c: &Screen) {
+    let (w, h) = (c.w, c.h);
+    sky(c, 0, h, 0x9CC8E8, 0xE8F0E0);
+    hill(c, h * 45 / 100, h / 20, w * 3 / 4, 40, 0x8DB45A);
+    hill(c, h * 58 / 100, h / 24, w / 2, 200, 0x6F9A44);
+    let ground = h * 72 / 100;
+    hill(c, ground, h / 30, w, 120, 0x557F33);
+    house(c, w * 62 / 100, ground + h / 60, w / 9);
+    for (k, x) in [12, 24, 40, 84, 92].iter().enumerate() {
+        plum_tree(c, w * x / 100, ground + h / 40 + (k as i32 % 2) * h / 40, h / 9);
+    }
+}
+
+/// The feast on its spit at `(x, y)` (the spit's left end), `len` long.
+pub fn feast(c: &Screen, x: i32, y: i32, len: i32, golden: i32) {
+    // The fire under it, then the two forks and the spit.
+    for k in 0..5 {
+        c.disc(x + len / 6 + k * len / 6, y + len / 5, len / 14, if k % 2 == 0 { 0xE86A10 } else { 0xF2B705 });
+    }
+    c.line(x, y - len / 10, x, y + len / 4, 3, DARK);
+    c.line(x + len, y - len / 10, x + len, y + len / 4, 3, DARK);
+    c.line(x - 4, y, x + len + 4, y, 2, 0x707070);
+    let body = mix(0xE8A070, 0xB8601E, golden, 100);
+    match FEAST.load(Ordering::Relaxed) {
+        1 => {
+            // A lamb: a long body with a lighter fleece edge.
+            c.disc(x + len / 2, y, len / 5, body);
+            c.disc(x + len / 3, y, len / 6, body);
+            c.disc(x + len * 7 / 10, y - 2, len / 8, mix(body, CREAM, 1, 3));
+        }
+        2 => {
+            // Gibanica on a tray and a proja beside it: no spit turns.
+            c.rect(x + len / 6, y - len / 10, len / 3, len / 8, 0xE0B050);
+            c.rect(x + len / 6, y - len / 10, len / 3, 2, 0xB07020);
+            c.rect(x + len * 6 / 10, y - len / 12, len / 4, len / 10, 0xF0D070);
+        }
+        _ => {
+            // A piglet: round body, a snout and a curl of a tail.
+            c.disc(x + len / 2, y, len / 5, body);
+            c.disc(x + len * 3 / 4, y - 2, len / 9, body);
+            c.disc(x + len * 3 / 4 + len / 10, y - 1, len / 30 + 1, mix(body, RED, 1, 3));
+            c.ring(x + len / 4, y - len / 10, len / 30 + 1, body);
+            // An ear and an eye, so it reads as a piglet from afar.
+            c.rect(x + len * 3 / 4 - 2, y - len / 9 - 3, 4, 4, mix(body, DARK, 1, 3));
+            c.put(x + len * 3 / 4 + len / 20, y - len / 30, DARK);
+        }
+    }
+}
+
+/// *Lunch in the yard*: the long table with its cloth, guests as
+/// silhouettes, and the feast on the spit.
+fn yard(c: &Screen) {
+    let (w, h) = (c.w, c.h);
+    sky(c, 0, h / 2, 0xF2C88A, 0xF8E8C0);
+    hill(c, h / 2, h / 40, w, 60, 0x7FA34A);
+    for y in h / 2..h {
+        c.rect(0, y, w, 1, mix(0x7FA34A, 0x4F7030, y - h / 2, h / 2));
+    }
+    plum_tree(c, w * 8 / 100, h * 62 / 100, h / 6);
+    let ty = h * 68 / 100;
+    // Guests behind the table.
+    for k in 0..7 {
+        let gx = w * 22 / 100 + k * w * 6 / 100;
+        c.disc(gx, ty - h / 14, h / 50, 0x3A2A20);
+        c.rect(gx - h / 50, ty - h / 18, h / 25, h / 18, 0x3A2A20);
+    }
+    c.rect(w * 18 / 100, ty, w * 44 / 100, h / 60, WHITE);
+    c.rect(w * 18 / 100, ty + h / 60, w * 44 / 100, h / 40, 0xF0F0F0);
+    for k in 0..w * 44 / 100 / 12 {
+        c.rect(w * 18 / 100 + k * 12, ty + h / 60 + h / 40 - 2, 6, 2, RED);
+    }
+    c.rect(w * 20 / 100, ty + h / 60, 4, h / 12, WALNUT);
+    c.rect(w * 60 / 100, ty + h / 60, 4, h / 12, WALNUT);
+    // In front of the table, where the Clock and the Meter do not stand.
+    feast(c, w * 30 / 100, h * 84 / 100, w / 5, 80);
+}
+
+/// *Village fair*: a dusk sky, strings of lights, striped stalls and a
+/// wheel.
+fn fair(c: &Screen) {
+    let (w, h) = (c.w, c.h);
+    sky(c, 0, h * 7 / 10, 0x2A2050, 0xE88A50);
+    for y in h * 7 / 10..h {
+        c.rect(0, y, w, 1, mix(0x4A3A30, 0x201810, y - h * 7 / 10, h * 3 / 10));
+    }
+    // The wheel.
+    let (wx, wy, r) = (w * 78 / 100, h * 42 / 100, h / 5);
+    c.ring(wx, wy, r, 0xF2E0B0);
+    for a in (0..360).step_by(30) {
+        c.line(wx, wy, wx + r * sin1000(a) / 1000, wy + r * sin1000(a + 90) / 1000, 1, 0xF2E0B0);
+        c.disc(
+            wx + r * sin1000(a) / 1000,
+            wy + r * sin1000(a + 90) / 1000,
+            4,
+            [RED, 0xF2B705, 0x3A8AD0][(a / 30 % 3) as usize],
+        );
+    }
+    c.line(wx, wy, wx - r / 2, h * 7 / 10, 3, 0x806040);
+    c.line(wx, wy, wx + r / 2, h * 7 / 10, 3, 0x806040);
+    // Stalls with striped roofs.
+    for k in 0..4 {
+        let sx = w * 6 / 100 + k * w * 15 / 100;
+        let sy = h * 7 / 10;
+        c.rect(sx, sy - h / 10, w / 9, h / 10, 0x5A4030);
+        for s in 0..6 {
+            c.rect(
+                sx - 4 + s * (w / 9 + 8) / 6,
+                sy - h / 10 - h / 30,
+                (w / 9 + 8) / 6,
+                h / 30,
+                if s % 2 == 0 { RED } else { WHITE },
+            );
+        }
+    }
+    // Strings of lights hanging between poles.
+    for s in 0..3 {
+        let (x0, x1) = (s * w / 3, (s + 1) * w / 3);
+        for k in 0..12 {
+            let x = x0 + (x1 - x0) * k / 12;
+            let t = (x - x0) * 1000 / (x1 - x0).max(1);
+            let sag = h / 14 * (4 * t * (1000 - t) / 1000) / 1000;
+            c.disc(x, h / 6 + sag, 3, [0xFFE080, 0xFF8080, 0x80E0FF][(k % 3) as usize]);
+        }
+    }
+}
+
+// ------------------------------------------------- Dijana and the guest
+
+/// Dijana's costume (step 593): a red head scarf with white dots and an
+/// embroidered vest (jelek), over her frame drawn at `(x, y)`.
+pub fn dijana_over(c: &Screen, (x, y): (i32, i32), (dx, dy): (i32, i32)) {
+    if !on() {
+        return;
+    }
+    // The top of her head is 13 rows down the sprite, from x 46 to 62.
+    let (hx, hy) = (x + 47 + dx, y + 11 + dy);
+    c.rect(hx + 2, hy, 12, 2, RED);
+    c.rect(hx, hy + 2, 16, 3, RED);
+    for k in 0..4 {
+        c.put(hx + 2 + k * 4, hy + 3, WHITE);
+    }
+    // The knot and its two ends at the back of her head.
+    c.rect(hx - 3, hy + 4, 3, 3, RED);
+    c.rect(hx - 5, hy + 7, 2, 3, RED);
+}
+
+/// Time since the desk started, for Čika Bre's greeting (milliseconds).
+static MS: AtomicI32 = AtomicI32::new(0);
+
+/// Counts time; true while the greeting moves (draw him again).
+pub fn tick(ms: i32) -> bool {
+    let before = MS.fetch_add(ms, Ordering::Relaxed);
+    on() && GUEST_SHOWN.load(Ordering::Relaxed) && before < GREETING_MS + 200
+}
+
+const GREETING_MS: i32 = 3000;
+
+/// Starts Čika Bre's greeting again (the look was just chosen).
+pub fn greet() {
+    MS.store(0, Ordering::Relaxed);
+}
+
+/// Where Čika Bre stands: at the Bar, left of Dijana.
+pub fn guest_at(desk_w: i32, desk_h: i32) -> (i32, i32, i32, i32) {
+    (desk_w - 228, desk_h - 48, 22, 46)
+}
+
+/// Čika Bre (step 593), our own character: a peasant in a brown gunj and
+/// a šajkača, a moustache, opanci. He raises his šajkača for the first
+/// seconds after the start.
+pub fn guest(c: &Screen, desk_w: i32, desk_h: i32) {
+    if !on() || !GUEST_SHOWN.load(Ordering::Relaxed) {
+        return;
+    }
+    let (x, y, _, _) = guest_at(desk_w, desk_h);
+    let raised = MS.load(Ordering::Relaxed) < GREETING_MS;
+    let lift = if raised { 5 } else { 0 };
+    // Šajkača: a grey-olive cap with the dip on top.
+    let cap = 0x5A5A40;
+    c.rect(x + 5, y + 2 - lift, 12, 4, cap);
+    c.rect(x + 9, y + 1 - lift, 4, 1, mix(cap, DARK, 1, 2));
+    c.rect(x + 4, y + 5 - lift, 14, 2, mix(cap, DARK, 1, 3));
+    // Face, eyes and moustache.
+    c.rect(x + 6, y + 7, 10, 8, SKIN);
+    c.put(x + 8, y + 9, DARK);
+    c.put(x + 13, y + 9, DARK);
+    c.rect(x + 7, y + 12, 8, 2, DARK);
+    // Gunj, belt, trousers, opanci.
+    c.rect(x + 3, y + 15, 16, 14, 0x7A5030);
+    c.rect(x + 3, y + 23, 16, 2, RED);
+    c.rect(x + 5, y + 29, 5, 12, 0x30302A);
+    c.rect(x + 12, y + 29, 5, 12, 0x30302A);
+    c.rect(x + 4, y + 41, 7, 3, 0x9A7040);
+    c.rect(x + 11, y + 41, 7, 3, 0x9A7040);
+    // Arms; one holds the cap up while he greets.
+    c.rect(x, y + 16, 3, 10, 0x7A5030);
+    if raised {
+        c.rect(x + 19, y + 4, 3, 12, 0x7A5030);
+        c.rect(x + 19, y + 2, 3, 2, SKIN);
+    } else {
+        c.rect(x + 19, y + 16, 3, 10, 0x7A5030);
+    }
+}

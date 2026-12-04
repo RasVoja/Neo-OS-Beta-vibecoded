@@ -541,6 +541,19 @@ pub fn set_language(lang: u64) {
 /// (a0 0), step 614: Neo DOS sends it for `SETENV menubar on|off`.
 pub const MENUBAR: u64 = 21;
 
+/// The tag for a setting of the look Ја волим Србију (steps 592 and 593):
+/// a0 0 the feast (a1 0 piglet, 1 lamb, 2 gibanica and proja), a0 1 Čika
+/// Bre (a1 1 shown, 0 hidden).
+pub const SRBIJA_OPTION: u64 = 22;
+
+/// Sends a setting of the look Ја волим Србију to the desk; never waits.
+pub fn set_srbija_option(which: u64, value: u64) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, SRBIJA_OPTION, which, value);
+        let _ = close(display);
+    }
+}
+
 /// Tells the display service to show the menu bar or not; never waits.
 pub fn set_menubar(on: bool) {
     if let Ok(display) = find_port("display") {
