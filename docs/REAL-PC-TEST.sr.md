@@ -439,6 +439,17 @@ Isto kao lista: 1) meni Pomoć ima Rečnik; 2) on pokazuje reč dana u Neo DOS-u
 
 Isto kao lista: 1) tri nova zvuka; 2) frula na startu; 3) Kolo posle odmora koji izabereš; 4) miš ga prekida; 5) oba se mogu isključiti.
 
+## 4aa. BENCH prema drugim mašinama (4. decembar 2026, koraci 419 do 421)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BENCH` | deset memorijskih redova, pa tri reda procesora; svaki ima broj, brzinu kao `1.5x` (prema Pi 5) i reč |
+| 2 | Pogledaj kraj | *Neo mark* prema QEMU, Pi 5, Zen 2 i Intel, i red *Verdict* |
+| 3 | `BENCH SAVE` | `Saved DH0:bench-result.txt (... bytes, anonymous)` |
+| 4 | `TYPE DH0:bench-result.txt` | procesor, jezgra, memorija i 13 rezultata; bez imena i serijskih brojeva |
+
+Isto kao lista: 1) svaki test prema Pi 5 sa rečju; 2) jedna ocena za svaku mašinu; 3) BENCH SAVE piše fajl; 4) fajl je anoniman. **Molim pošalji fajl** (ili sliku): to postaje prvi izmereni red za tvoj računar.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

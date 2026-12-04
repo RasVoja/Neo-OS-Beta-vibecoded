@@ -2,7 +2,7 @@
 
 [English](SYSINFO-BENCH.md) · **Srpski** · Plan, 30. novembar 2026 · **NIZAK prioritet** (posle ISO testa i QL/ICE Look-a)
 
-*Stranica plana; kodiran je samo prvi deo. Koraci 419 do 424 ([lite]).*
+*Stranica plana; koraci 419 do 421 su kodirani (4. decembar 2026), 422 do 424 dolaze ([lite]).*
 
 Danas `BENCH` u Neo DOS-u pušta deset mešanih memorijskih testova i daje jedan "Neo memory score" (PR #138). Vlasnik želi da postane ono što je SysInfo bio na Amigi: brojevi koji se **porede**, reči koje **nasmeju** i **lep prozor**.
 
@@ -31,3 +31,13 @@ Inspirisano: SysInfo, Nic Wilson (Amiga, 1990-e; Dhrystones, MIPS, trake prema A
 | 424 | Dokumentacija SR+EN, stranica u Pomoći, demo HTML stranica; video tek na milestone-u | 0,2 čovek-meseca |
 
 Ukupno oko **2,2 čovek-meseca**. Sledeći slobodan korak posle ovoga: 425.
+
+## Kodirano (4. decembar 2026): koraci 419, 420 i 421
+
+| Korak | Urađeno sada |
+| --- | --- |
+| 419 | `BENCH` posle deset memorijskih testova pušta tri testa procesora: petlju sa celim brojevima na način Dhrystone-a i float test na jednom procesoru, i isti posao sa celim brojevima na svim procesorima odjednom kao poslove jezgra (hardverski poziv 13, `cores=N one=X all=Y`). Float je softverski do FPU profila (koraci 496 do 503), i red to kaže |
+| 420 | Tabela poređenja u Neo DOS-u: QEMU (izmeren na CI mašini), Raspberry Pi 5, AMD Zen 2 (TR 3945WX), Intel laptop 10. generacije (**procene** dok testeri ne pošalju rezultate). Svaki red pokazuje broj, brzinu prema Pi 5 (1.0x) i reč (puž, kornjača, žustar, brz, raketa); na kraju **Neo ocena**, geometrijska sredina svih 13 testova prema svakoj mašini, i red presude na SR ili EN (*Brže od Fiće nizbrdo*, *Kao Galaksija na steroidima*) |
+| 421 | `BENCH SAVE` upisuje `bench-result.txt` na DH0: (RAM: kad DH0: ne može da se piše): verzija, model procesora, jezgra, niti, memorija, 13 rezultata, ocena; bez imena, serijskih brojeva i adresa. Javni repo dobija `bench-results/` sa uputstvom na SR i EN i prvim fajlom (QEMU, 4 procesora) |
+
+Sledeće: 422 prozor *Neo SysInfo*, 423 deo na način sysbench-a, 424 stranica u Pomoći i demo.

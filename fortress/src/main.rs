@@ -12,6 +12,8 @@ extern crate alloc;
 #[cfg(target_arch = "x86_64")]
 mod acpi;
 mod arch;
+#[cfg(target_arch = "x86_64")]
+mod bench;
 mod bootfs;
 mod bootline;
 mod clock;

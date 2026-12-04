@@ -2656,7 +2656,7 @@ The owner's order; no new features until these are done.
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
 | 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592 to 596 **done**, 597 first part |
-| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
+| 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | 419, 420 and 421 **done** (4 December 2026); 422-424 next |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
 | 9 | Eye candy by GPU class (MID): classes 3 and 0 first, then 1, then 2; 425-428 on the framebuffer, 429-434 after Neo RTG on the GPU. HTML demos and the video come later, at a milestone (step 435) | 425-435 ([EYE-CANDY.md](EYE-CANDY.md), PR #143) | queued |
@@ -3242,4 +3242,20 @@ Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), sixth part.
 - Not yet: the knock for Dijana's notifications and the truba for errors on the desk (they need sound from the display service, a later step), program skins (T2).
 - Inspired by: the kolo dance of Serbia (UNESCO list, 2017), the frula, Guča trumpets; After Dark (Mac, 1989) for a screen saver that is a little show.
 - About 110 hours.
+
+## Steps 419 to 421: BENCH against reference machines (4 December 2026)
+
+Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
+
+| Step | Done now |
+| --- | --- |
+| 419 | Processor tests after the memory tests: integer (Dhrystone-like) and float (software until the FPU profile) on one processor; the integer work on every processor as kernel jobs (`fortress/src/bench.rs`, hardware call 13) |
+| 420 | Reference table (QEMU measured; Pi 5, Zen 2, Intel 10th gen estimated), speed against a Pi 5 and a word on each line, the Neo mark (geometric mean in fixed point, no FPU needed) against each reference, a verdict with a Yugo touch |
+| 421 | `BENCH SAVE`: anonymous `bench-result.txt` (format 1) on DH0: or RAM:; `bench-results/` in the repo with a how-to SR/EN and the QEMU file |
+
+- `BENCH` alone keeps its old lines (memory MB/s and the memory score) and adds the new ones; `BENCH SAVE` (or `SACUVAJ`) also writes the file.
+- Test: the existing BENCH boot checks the new columns, the processor lines and the verdict; a new boot with 2 processors runs `BENCH SAVE` and reads the file back.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aa. On the owner's Threadripper this is the first measured Zen 2 line.
+- Inspired by: SysInfo by Nic Wilson (Amiga, 1990s), AIBB (Amiga), sysbench (Linux, 2004), Geekbench browser (2007).
+- About 140 hours.
 

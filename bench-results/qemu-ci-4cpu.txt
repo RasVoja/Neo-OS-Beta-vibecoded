@@ -1,0 +1,20 @@
+# Neo BENCH result, format 1 (docs/SYSINFO-BENCH.md).
+# Anonymous: no names, serial numbers or addresses. Send it freely.
+os=0.1-dev (test build 2026-12-04, 574c9b6, x86_64)
+cpu=QEMU Virtual CPU version 2.5+
+machine=4 cores, 4 threads, 0.5 GB RAM
+processors=4
+copy4k=2387
+copy64k=1564
+copy1m=1476
+copy16m=1342
+copy1m_odd=2818
+copy16m_odd=2751
+small=791
+fill=2322
+read=2147
+back=1543
+int=1084
+float=6
+all=6401
+mark_pi5_milli=396

@@ -581,6 +581,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         10 => crate::hda::play(crate::hda::Tune::Frula),
         11 => crate::hda::play(crate::hda::Tune::Knock),
         12 => crate::hda::play(crate::hda::Tune::Truba),
+        13 => crate::bench::cores(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
@@ -595,6 +596,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             let (w, h, pitch) = crate::display::mode();
             alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
         }
+        13 => alloc::string::String::from("cores=0 one=0 all=0\n"),
         8..=12 => alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n"),
         _ => return Err(ERR_NOT_FOUND),
     };
