@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pregled vlasnikovih dodataka: da li svaki ima smisla za NBPOS
+Lite, i kada?</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="pregled-vlasnikovih-dodataka-da-li-svaki-ima-smisla-za-nbpos-lite-i-kada">Pregled
+vlasnikovih dodataka: da li svaki ima smisla za NBPOS Lite, i kada?</h1>
+<p><em>Neo Boing Platinum OS (NBPOS). Samo analiza, 2. decembar 2026:
+kod i ISO nisu menjani. English: <a
+href="../html-en/ADDITIONS-REVIEW.html">ADDITIONS-REVIEW.md</a>.</em></p>
+<p>Stanje u trenutku pisanja: koraci 1 do 138 gotovi (ISO
+<code>S-138</code>, 30. novembar 2026). Koraci do <strong>418</strong>
+su već planirani, pa novi predlozi počinju od <strong>419</strong>.
+Grupe su iste kao u <a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>
+(1: ono što koči test na vlasnikovom PC-ju, 2: ISO prekretnica, 3:
+podaci i pomoć, 4: teme i skinovi, 5: napredne ideje, 6: odvojeno).</p>
+<h2 id="odobreno-3-decembar-2026-konačni-brojevi-koraka">Odobreno, 3.
+decembar 2026: konačni brojevi koraka</h2>
+<p>Vlasnik je odobrio predlog. Koraci 419 do 430 su u međuvremenu
+zauzeti drugim planovima (SysInfo, Eye candy), pa odobreni koraci
+dobijaju nove brojeve, <strong>572 do 581</strong>. Dva predloga su
+izbačena kao duplikati: efekti Šok budućnosti su već plan Eye candy
+(koraci 425 do 435, <a href="EYE-CANDY.sr.html">EYE-CANDY.sr.md</a>), a
+Šou režim po Hollywoodu je već Neo BASIC u Hollywood stilu (koraci 510
+do 518). Tabela ispod još pokazuje brojeve iz prvog predloga; važi ova
+lista.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Bio</th>
+<th>Šta</th>
+<th>Grupa</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>572</td>
+<td>420</td>
+<td>Kristal izgled DJ Nicka, samo uz njegovu pismenu dozvolu i
+fajlove</td>
+<td>4</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>573</td>
+<td>421</td>
+<td>Izgled po programu u Centrali tema (MUI stil),
+<code>ENVARC:</code></td>
+<td>4</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>574</td>
+<td>423</td>
+<td>Tačkasti izgled i svetleća traka na Traci (Nothing)</td>
+<td>4</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>575</td>
+<td>429</td>
+<td>Jaje <code>VOODOO</code> u Neo DOS-u, bez 3dfx crteža</td>
+<td>4</td>
+<td>0,2 č-m</td>
+</tr>
+<tr class="odd">
+<td>576</td>
+<td>430</td>
+<td>Slogan dana</td>
+<td>4</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="even">
+<td>577</td>
+<td>422</td>
+<td>Dan bez mreže i Papir izgled (Mudita)</td>
+<td>5</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>578</td>
+<td>424</td>
+<td>Kalendar sa zumom vremena (Balmuda)</td>
+<td>5</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>579</td>
+<td>425</td>
+<td>Strana Energija u Meteru (Puma Phone)</td>
+<td>5</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>580</td>
+<td>426</td>
+<td>Warp3D i MiniGL u Amiga sloju</td>
+<td>5</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>581</td>
+<td>428</td>
+<td>ARM profil Neo Svuda, netestiran dok se ne javi ARM tester</td>
+<td>5</td>
+<td>4 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko <strong>14 čovek-meseci</strong>, još nije u proceni od 5
+350 č-m. Sledeći slobodan korak: 582.</p>
+<h2 id="kratak-rezime">Kratak rezime</h2>
+<ul>
+<li><strong>Već pokriveno, bez novog koraka:</strong> teme uopšte, KDE,
+Intel Arc, OpenGL kao takav, MUI kao ideja alata. Sve je već u roadmapu;
+ova strana samo pokazuje korake.</li>
+<li><strong>Vredi dodati u Lite (12 novih koraka, 419 do 430, oko 19
+čovek-meseci):</strong> stil efekata Šok budućnosti, Kristal izgled DJ
+Nicka (treba njegova dozvola), izgled po programu na MUI način, Dan bez
+mreže (Mudita), Tačkasti izgled sa svetlima stanja (Nothing), kalendar
+sa zumom vremena (Balmuda), strana Energija (Puma Phone), Warp3D u Amiga
+sloju, Šou režim za Neo BASIC (Hollywood), ARM profil Neo Svuda,
+uskršnje jaje <code>VOODOO</code> i retro slogan dana.</li>
+<li><strong>Samo konceptni hardver (grupa 6):</strong> fizička svetla
+nalik Glyph, solarno punjenje, NeoPocket sa E Ink ekranom i malo kućište
+nalik Balmudi. Ostaju u <a
+href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>.</li>
+</ul>
+<h2 id="stavka-po-stavka">Stavka po stavka</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Dodatak</th>
+<th>Za Lite?</th>
+<th>Šta Neo uzima</th>
+<th>Faza</th>
+<th>Inspirisano (naziv, platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Teme</strong></td>
+<td>Da, već planirano</td>
+<td>Ništa novo: 148 do 149, 267, 285, 304 do 324, 376 do 385, 412 do
+418</td>
+<td>Grupa 4</td>
+<td>Vidi <a href="THEMES.sr.html">THEMES.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Efekti</strong> (Šok budućnosti)</td>
+<td>Da, kao opcija</td>
+<td><strong>Korak 419</strong>: jedan prekidač <em>Retro</em> ↔︎ <em>Šok
+budućnosti</em>; zum pri otvaranju i zatvaranju, umanjivanje u stilu
+lampe, pretapanje, žive senke, po želji „gumeni” prozori i klizanje
+između radnih stolova. <em>Manje pokreta</em> uvek pobeđuje; na
+Raspberry Pi 5 isključeno po podrazumevanju</td>
+<td>Grupa 4, posle kompozitora</td>
+<td>Compiz Fusion (Linux, 2006 do 2007); Genie umanjivanje (Mac OS X
+10.0, Apple, 2001); KWin efekti (KDE 4.0, 2008); kompozicija u AmigaOS
+4.1 (Hyperion, 2008)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>DJ Nick, Šok budućnosti / Kristal tema</strong></td>
+<td>Da, samo uz pismenu dozvolu</td>
+<td><strong>Korak 420</strong>: Kristal izgled (stakleni prozori,
+Kristal zvučna tema koja već postoji, Zmija kao stanar) za stil Šok
+budućnosti; dok ne stignu dozvola i originalni fajlovi, prazno
+mesto</td>
+<td>Grupa 4, čeka dozvolu</td>
+<td>Crystal tema DJ Nicka (Deetronic Design Studio, AmigaOS 4,
+2013)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Amiga MUI</strong></td>
+<td>Da, ideja alata je planirana</td>
+<td>Već postoji: Neo Kit kontrole 222 do 228, prozor kao podaci (THEMES
+S2), merači u Meteru 387. Novi <strong>korak 421</strong>: izgled svakog
+programa (kontrole, fontovi, boje, okviri) korisnik podešava u Centrali
+tema, čuva se u <code>ENVARC:</code></td>
+<td>Grupa 4, posle 383</td>
+<td>MUI podešavanja po programu (Stefan Stuntz, Amiga, 1993); Zune
+(AROS, 2000-te)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>KDE</strong></td>
+<td>Da, već planirano</td>
+<td>Ništa novo: KDE Connect (veza sa telefonom), udaljeni folderi u
+stilu KIO, Qt boje iz fajla teme za programe u Linux kutiji</td>
+<td>Grupe 4 i 5</td>
+<td>KDE (1996), KDE Connect (2013)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Balmuda</strong></td>
+<td>Delimično</td>
+<td><strong>Korak 424</strong>: kalendar sa zumom vremena, jedna
+vremenska linija od sata do godine, točkićem ili štipanjem, u Kalendaru
+svakodnevnih programa. Malo zaobljeno kućište je konceptni hardver</td>
+<td>Grupa 5 (svakodnevni programi)</td>
+<td>BALMUDA Phone i njegov program Scheduler (BALMUDA, Japan, 2021)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Mudita</strong></td>
+<td>Da</td>
+<td><strong>Korak 422</strong>: <em>Dan bez mreže</em>: jedan prekidač
+ili raspored gasi mrežu, obaveštenja i vesti na zadate sate; alarmi i
+pozivi od omiljenih ostaju. Uz to miran <em>Papir</em> izgled pogodan za
+E Ink (bez animacija, malo iscrtavanja). Gradi na nivou Mira (404), ne
+ponavlja ga</td>
+<td>Grupa 5</td>
+<td>Mudita Pure (Mudita, Poljska, 2021); offline režim Mudita Kompakt
+(2024); Light Phone II (2019)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>Nothing</strong></td>
+<td>Da, izgled; svetla su koncept</td>
+<td><strong>Korak 423</strong>: <em>Tačkasti izgled</em>: font od
+tačaka, jednobojni vidžeti, jedan crveni akcenat; tanka svetleća traka
+na Traci za obaveštenja i napredak (na PC-ju na ekranu, LED tastature po
+želji preko OpenRGB). Prava Glyph svetla na kućištu idu u grupu 6</td>
+<td>Grupa 4</td>
+<td>Nothing Phone (1), Glyph Interface i tačkasti stil Nothing OS-a
+(Nothing, London, 2022)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><strong>Puma Phone</strong></td>
+<td>Delimično</td>
+<td><strong>Korak 425</strong>: strana <em>Energija</em> u Meteru:
+potrošnja (RAPL na x86, PMIC na Pi-ju), baterija ili UPS, profil
+<em>Eko</em>. Solarno punjenje je konceptni hardver (NeoPocket)</td>
+<td>Grupa 5; hrani i red 14</td>
+<td>Puma Phone sa solarnim panelom (Sagem Wireless i Puma, 2010)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><strong>OpenGL</strong></td>
+<td>Da, već planirano</td>
+<td>Ništa novo: Vulkan 1.4 kao osnova, OpenGL preko Zinka, put
+kompatibilnosti (OpenGL 2.1), korak 407</td>
+<td>Grupe 1 i 5</td>
+<td>Mesa Zink (2018)</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><strong>Warp3D</strong></td>
+<td>Da, u Amiga sloju</td>
+<td><strong>Korak 426</strong>: Warp3D i MiniGL pozivi Amiga programa
+prevode se na OpenGL (pa na Vulkan preko Zinka); deo AmigaOS skupa
+funkcija koji još nema broj</td>
+<td>Grupa 5, posle AROS sloja</td>
+<td>Warp3D (Haage &amp; Partner, AmigaOS, 1998); MiniGL (Hyperion,
+AmigaOS, rane 2000-te, treba proveriti); Warp3D Nova (AmigaOS 4.1,
+2016)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><strong>Intel Arc</strong></td>
+<td>Da, već prvi prioritet</td>
+<td>Ništa novo: vlasnikova Arc B580 (xe drajver, Linux 6.12+), rezervna
+rezolucija 1920 × 1080, AV1 kodiranje u koracima 286 do 291</td>
+<td>Grupa 1</td>
+<td>Intel Arc Alchemist (2022), Battlemage B580 (decembar 2024)</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><strong>Hollywood</strong></td>
+<td>Da, kao režim Neo BASIC-a</td>
+<td><strong>Korak 427</strong>: <em>Šou režim</em>: jedna skripta pravi
+prezentaciju, kiosk ili malu igru sa sprajtovima, zvukom i videom, i
+izvozi program za NBPOS i Linux. Sam Hollywood je komercijalan; njegova
+Linux verzija može da radi u Linux kutiji</td>
+<td>Grupa 5, posle Neo BASIC-a 258 do 269</td>
+<td>Hollywood (Andreas Falkenhahn, Airsoft Softwair, Amiga, 2002);
+AmigaVision (Commodore, 1990); Scala Multimedia (Amiga, 1990-te)</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><strong>ARM za Afriku, Aziju i Latinsku Ameriku</strong></td>
+<td>Da, ali ARM je <strong>netestiran</strong></td>
+<td><strong>Korak 428</strong>: profil <em>Neo Svuda</em> na jeftinim
+ARM pločama: paket znanja bez mreže (Kiwix: Vikipedija i lekcije),
+ažuriranja sa USB fleša i male delta izmene na sporoj vezi, štednja
+podataka, jezički paketi prvo za svahili, hausa, joruba, amharski,
+hindi, bengalski, indonežanski, vijetnamski, španski, portugalski i
+kečua, jedan deljeni računar za učionicu, i strana Energija (425) za
+solarno ili baterijsko napajanje. Otvoreni prevod bez mreže ovde mnogo
+pomaže</td>
+<td>Dokumentacija sada; kod u grupi 5 kad se javi ARM tester</td>
+<td>One Laptop per Child XO (OLPC, 2007); Raspberry Pi (2012); Kiwix
+(2007); Endless OS (Endless, 2016); RACHEL server bez mreže (World
+Possible, 2010-te, treba proveriti)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><strong>3dfx uskršnje jaje</strong></td>
+<td>Da, malo</td>
+<td><strong>Korak 429</strong>: <code>VOODOO</code> u Neo DOS-u:
+rotirajući, nacrtani <em>Neo 3D</em> uvodni ekran u stilu 3D kartice iz
+90-ih, rečenica <em>SLI: dve Dijane crtaju svaku drugu liniju</em>, i
+namig ka Glide retro režimu. Bez 3dfx logotipa i zaštićenih crteža</td>
+<td>Grupa 4 (jaja)</td>
+<td>Uvodni ekran 3dfx Voodoo Graphics (3dfx Interactive, PC, 1996);
+Voodoo2 SLI (1998)</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><strong>Retro slogani</strong></td>
+<td>Da, malo</td>
+<td><strong>Korak 430</strong>: <em>slogan dana</em> u O sistemu, pri
+pokretanju i u jednom čuvaru ekrana, u duhu reklama iz 80-ih, sve
+Neo-ove sopstvene rečenice (Neo Zen i lajtmotiv ostaju kakvi jesu;
+Osternostalgie ima svoje rečenice u 412)</td>
+<td>Grupa 4</td>
+<td>„Only Amiga makes it possible” (Commodore, 1980-te); „Power Without
+the Price” (Atari, 1985); reklame za Sinclair QL (1984)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="predlog-faza">Predlog faza</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kada</th>
+<th>Koraci</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sada</strong> (grupe 1 i 2)</td>
+<td>nijedan novi</td>
+<td>Prvo ide ISO test na vlasnikovom PC-ju (Arc B580)</td>
+</tr>
+<tr class="even">
+<td><strong>Uz teme</strong> (grupa 4)</td>
+<td>419, 420, 421, 423, 429, 430</td>
+<td>Treba im kompozitor i Centrala tema (382 do 385); 420 čeka dozvolu
+DJ Nicka</td>
+</tr>
+<tr class="odd">
+<td><strong>Svakodnevni programi i mir</strong> (grupa 5, rano)</td>
+<td>422, 424, 425</td>
+<td>Mali, korisni na svakom PC-ju, bez novog hardvera</td>
+</tr>
+<tr class="even">
+<td><strong>Napredno</strong> (grupa 5, kasnije)</td>
+<td>426, 427</td>
+<td>Prvo treba AROS sloj i Neo BASIC</td>
+</tr>
+<tr class="odd">
+<td><strong>Kad se ARM testira</strong></td>
+<td>428</td>
+<td>ARM ostaje <em>netestiran, nepopravljen</em> dok se ne javi tester
+sa Pi 5 ili drugim ARM-om</td>
+</tr>
+<tr class="even">
+<td><strong>Konceptni hardver</strong> (grupa 6)</td>
+<td>nijedan</td>
+<td>Glyph svetla, solarni panel, E Ink NeoPocket, malo kućište</td>
+</tr>
+</tbody>
+</table>
+<p>Novi koraci ukupno: oko <strong>19 čovek-meseci</strong> (419: 2,
+420: 1, 421: 1, 422: 1, 423: 1,5, 424: 1, 425: 1, 426: 3, 427: 3, 428:
+4, 429: 0,2, 430: 0,3). Još nisu dodati u procenu od 5 350 č-m. Kad ih
+odobriš, svaki ide uobičajenim putem: dokumentacija SR i EN, lista
+jedinstvenih / inspirisanih funkcija, roadmap, i demo strana i video na
+sledećoj prekretnici.</p>
+</body>
+</html>

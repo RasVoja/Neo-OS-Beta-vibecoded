@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>"Ја волим Србију" (I love Serbia): a Cyrillic look</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="ја-волим-србију-i-love-serbia-a-cyrillic-look">"Ја волим Србију"
+(I love Serbia): a Cyrillic look</h1>
+<p><em>Proposal of 3 December 2026, <strong>accepted by the owner the
+same day</strong> (with the eight dictionary words). Priority LOW.
+[lite]: needs no Neo hardware. Steps 590 to 597 are item 39 of the
+roadmap in <a href="../../docs/PROGRESS.md">PROGRESS.md</a>; the look stays a
+proposal until step 374 (the Serbian Cyrillic font) is coded. Serbian
+page: <a href="../html-sr/SRBIJA-THEME.sr.html">SRBIJA-THEME.sr.md</a>.</em></p>
+<p>A warm, joking folk look in which <strong>everything is in Serbian
+Cyrillic</strong>: window titles, menus, messages, Neo DOS answers, help
+and the dictionary definitions. The mood is a Sunday lunch in Šumadija:
+a peasant in a <em>gunj</em> (the woollen <em>geža</em> jacket) and a
+<em>šajkača</em> cap, a piglet turning on the spit, and the word
+<strong>„Бре”</strong> where other systems would say <em>OK</em>.</p>
+<p>The humour is self-ironic and friendly, about everyday life,
+computers and ourselves, never against anyone.</p>
+<h2 id="what-it-needs-first">What it needs first</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Needed</th>
+<th>Step</th>
+<th>State (3 Dec. 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Serbian Cyrillic keyboard layout and font check</td>
+<td>374</td>
+<td><strong>done</strong> (3 Dec. 2026): layout in Alt+Shift and on the
+Bar, Neo DOS shows UTF-8 text; the bitmap font has all 30 letters
+(upright only); the OFL font with <code>locl SRB</code> comes with the
+theme kit</td>
+</tr>
+<tr class="even">
+<td>Quick language switch by the clock, Cyrillic as a choice</td>
+<td>372</td>
+<td>queued</td>
+</tr>
+<tr class="odd">
+<td>Bilingual Neo DOS</td>
+<td>373</td>
+<td>queued</td>
+</tr>
+<tr class="even">
+<td>Theme kit T1 to T12 (every look's parts)</td>
+<td>425 to 427</td>
+<td>queued</td>
+</tr>
+</tbody>
+</table>
+<p>The same as text: this look waits for step 374 (the Cyrillic layout
+and a font with real Serbian letter forms), for steps 372 and 373
+(Cyrillic as a language choice and Neo DOS in two languages) and for the
+theme kit of steps 425 to 427. Before those, only the drawings and the
+dictionary text can be prepared.</p>
+<p><strong>The font has to be Serbian, not only Cyrillic.</strong>
+Serbian and Macedonian write italic <em>б, г, д, п, т</em> differently
+from Russian, and upright <em>б</em> differs too. The chosen OFL font
+must carry the OpenType <code>locl</code> forms for <code>SRB</code> and
+the UI must ask for them, or every italic title in this look will look
+Russian. Step 374 checks this; this look is the first that depends on
+it.</p>
+<h2 id="rules-first">Rules first</h2>
+<ul>
+<li><strong>Optional, never the default.</strong> Neo Silver stays the
+default look. <em>Ја волим Србију</em> is picked in the look chooser
+like any other, and one click (or Win+L) goes back.</li>
+<li><strong>All in Cyrillic, in this look only.</strong> Picking the
+look switches the interface to <code>sr-Cyrl</code> and says so in one
+line, with a button <em>Back to my language</em> (in the language the
+user had before). Leaving the look puts the old language back. Files and
+documents are never changed.</li>
+<li><strong>Our own drawings and our own words.</strong> The idea comes
+from Serbian folk humour sites; we copy <strong>no</strong> text,
+picture, joke or dictionary entry from Srbovanje, Vukajlija or anywhere
+else. Every definition in the dictionary is written for Neo.</li>
+<li><strong>Tone.</strong> No flags, coats of arms, religious or
+political symbols, no real people, no jokes about other nations, regions
+or faiths. The joke is always on us and on computers.</li>
+<li><strong>The piglet is a choice.</strong> Settings › Looks ›
+<em>Feast</em> offers the piglet on the spit (default), a lamb, or
+<em>gibanica and proja</em> for those who do not eat meat or pork. The
+progress bar and the backdrop follow the choice.</li>
+</ul>
+<h2 id="the-parts-theme-kit-t1-to-t12">The parts (theme kit T1 to
+T12)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kit</th>
+<th>In this look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1 Windows and menus</td>
+<td>Cream linen windows, a red and white woven border (<em>ćilim</em>
+pattern, our own), title bars in walnut brown; all menu words in
+Cyrillic</td>
+</tr>
+<tr class="even">
+<td>T2 Program skins</td>
+<td>Clock as a <em>sat na zidu</em> with a pendulum, Calculator as an
+abacus-like wooden box, Gramophone as a village radio set</td>
+</tr>
+<tr class="odd">
+<td>T3 Visualisation</td>
+<td>A <em>kolo</em> of small figures dancing around the waveform</td>
+</tr>
+<tr class="even">
+<td>T4 Progress and busy</td>
+<td><strong>The spit</strong>: the piglet turns along the bar and gets
+more golden as the percentage grows; the busy pointer is a small turning
+spit</td>
+</tr>
+<tr class="odd">
+<td>T5 Pointers</td>
+<td>A wooden spoon arrow; the text cursor is a thin cane</td>
+</tr>
+<tr class="even">
+<td>T6 Sounds</td>
+<td>A short <em>frula</em> (shepherd's flute) phrase at start, a wooden
+knock for notifications, a brass <em>truba</em> stab for errors (our own
+recordings)</td>
+</tr>
+<tr class="odd">
+<td>T7 Effects</td>
+<td>Windows open like a garden gate; off with <em>Reduced
+motion</em></td>
+</tr>
+<tr class="even">
+<td>T8 Backdrops</td>
+<td>Three: <strong>Шумадија</strong> (green hills, plum trees, a wooden
+house), <strong>Ручак у дворишту</strong> (the yard with the spit and a
+long table, silhouettes), <strong>Вашар</strong> (a village fair at dusk
+with lights)</td>
+</tr>
+<tr class="odd">
+<td>T9 Screen saver</td>
+<td><strong>Коло</strong>: figures dance in a ring; the ring grows while
+the computer rests</td>
+</tr>
+<tr class="even">
+<td>T10 Dijana's costume</td>
+<td>Embroidered vest (<em>jelek</em>), a red head scarf and
+<em>opanci</em>; she lifts a glass of water for "Живели" when a long job
+ends</td>
+</tr>
+<tr class="odd">
+<td>T11 Boot line</td>
+<td>Picked by the clock: <em>„Полако, бре.”</em>, <em>„Само да проври
+кафа.”</em>, <em>„Стиже, стиже.”</em></td>
+</tr>
+<tr class="even">
+<td>T12 Neo DOS</td>
+<td>Prompt <code>Бре&gt;</code>, cream text on walnut; Cyrillic commands
+as aliases (<code>ДИР</code>, <code>ПОМОЋ</code>), the Latin and English
+commands still work</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The guest: Чика Бре.</strong> A drawn peasant in a gunj and
+šajkača, our own character (no real person, no copied drawing). He
+stands at the end of the Bar, raises his šajkača when you log in, and
+turns the spit while you wait. Like DJ Nick's Snake, he is a guest
+beside Dijana, not instead of her logo role (<a
+href="RESIDENTS.html">RESIDENTS.md</a>); he can be hidden from the Neo
+menu.</p>
+<p><strong>Neo menu and pull-down (owner's rule, 3 December
+2026).</strong> The look gets its icon in the look chooser and on the
+Bar's theme button, an item <strong>Ја волим Србију</strong> in the Neo
+menu › Looks, and a <strong>Речник</strong> item in the Neo menu's
+pull-down (it opens the dictionary window). Backdrops are switched from
+Neo menu › <strong>Позадина</strong>, and the choice is kept in
+<code>ENVARC:</code>.</p>
+<h2 id="the-easter-egg-the-joke-dictionary-речник">The easter egg: the
+joke dictionary (Речник)</h2>
+<p>A Neo DOS command <code>РЕЧНИК</code> (also <code>RECNIK</code> and
+<code>DICTIONARY</code>) and a small window from the pull-down menu. It
+holds <strong>joke neologisms about computers and everyday
+life</strong>, each with a definition and an example sentence, all
+written for Neo. Dijana offers a <em>word of the day</em> in her bubble
+(off by default, on in this look).</p>
+<ul>
+<li><code>РЕЧНИК</code> shows a random word;
+<code>РЕЧНИК &lt;реч&gt;</code> looks one up; <code>РЕЧНИК ДОДАЈ</code>
+lets you write your own entry, kept in <code>ENVARC:recnik</code> (yours
+only, never sent anywhere).</li>
+<li>New entries for the base system come through the public repository
+with a review, under the same tone rules. Nothing is copied from other
+dictionaries.</li>
+<li><code>БРЕ</code> alone answers with one of a few short lines
+(<em>„Ајде, бре!”</em>, <em>„Е, бре…”</em>).</li>
+</ul>
+<p>First words (accepted by the owner, 3 December 2026):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Word</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>полакоризација</strong></td>
+<td>An optimisation after which nothing is faster, but everyone feels
+calmer.</td>
+</tr>
+<tr class="even">
+<td><strong>шајкачење</strong></td>
+<td>When the computer works slowly, but with dignity.</td>
+</tr>
+<tr class="odd">
+<td><strong>кафеинсталација</strong></td>
+<td>An installation that lasts exactly one Turkish coffee.</td>
+</tr>
+<tr class="even">
+<td><strong>слава-режим</strong></td>
+<td>A sleep mode in which the computer does nothing but welcome
+guests.</td>
+</tr>
+<tr class="odd">
+<td><strong>ражњотека</strong></td>
+<td>The folder that holds the photos of every family celebration since
+2003.</td>
+</tr>
+<tr class="even">
+<td><strong>подбрекивање</strong></td>
+<td>Adding <em>бре</em> to the end of a sentence so that the error
+message sounds convincing.</td>
+</tr>
+<tr class="odd">
+<td><strong>комшибут</strong></td>
+<td>A start-up so loud that the neighbour knows you are awake.</td>
+</tr>
+<tr class="even">
+<td><strong>прасебајт</strong></td>
+<td>Memory taken up by pictures of roast.</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: the dictionary has the command
+<code>РЕЧНИК</code> (with <code>RECNIK</code> and
+<code>DICTIONARY</code>), a window from the pull-down menu, a word of
+the day from Dijana, your own entries in <code>ENVARC:recnik</code>, and
+reviewed additions through the repository. The eight drafts above
+(polakorizacija, šajkačenje, kafeinstalacija, slava-režim, ražnjoteka,
+podbrekivanje, komšibut, prasebajt) are ours and accepted by the
+owner.</p>
+<h2 id="steps-590-to-597-roadmap-item-39">Steps 590 to 597 (roadmap item
+39)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>590</td>
+<td>The <code>sr-Cyrl</code> catalogue for the whole UI: generated from
+the Serbian Latin texts by transliteration, with an exception list for
+foreign words and names; the look switches the language and back</td>
+</tr>
+<tr class="even">
+<td>591</td>
+<td>Palette, window frames with the woven border, icons (šajkača,
+opanak, ćup, spit, wooden spoon), pointers</td>
+</tr>
+<tr class="odd">
+<td>592</td>
+<td>The three backdrops (Šumadija, Lunch in the yard, Village fair) and
+the <em>Feast</em> choice</td>
+</tr>
+<tr class="even">
+<td>593</td>
+<td>Dijana's costume and Čika Bre as a guest on the Bar</td>
+</tr>
+<tr class="odd">
+<td>594</td>
+<td>The spit progress bar and busy pointer, the boot lines, Neo DOS
+prompt and Cyrillic aliases</td>
+</tr>
+<tr class="even">
+<td>595</td>
+<td>Sounds (frula, knock, truba), the <em>Kolo</em> screen saver, the
+program skins</td>
+</tr>
+<tr class="odd">
+<td>596</td>
+<td>The dictionary: <code>РЕЧНИК</code>, <code>БРЕ</code>, the window,
+word of the day, <code>ENVARC:recnik</code></td>
+</tr>
+<tr class="even">
+<td>597</td>
+<td>Look chooser entry, Neo menu and pull-down items, help pages SR and
+EN, tone check, demo HTML and video plan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>First part coded (4 December 2026).</strong>
+<code>SETENV SAVE look srbija</code>, LOOKMENU 7 or Win+L after Clear
+Grey: cream linen windows, walnut title bars, the red and white woven
+border, the green desk; the desk and Neo DOS in Cyrillic while the look
+is on (the chosen language comes back when it goes); prompt
+<code>BOOT: Бре&gt;</code>; Cyrillic command names <code>ДИР</code>,
+<code>ПОМОЋ</code>, <code>ТИП</code>, <code>ИЗГЛЕД</code>,
+<code>КРАЈ</code>, <code>ВЕР</code>, <code>ДАТУМ</code>,
+<code>РЕЧНИК</code>, <code>БРЕ</code>, <code>РЕСТАРТ</code>;
+<code>RECNIK</code> (<code>РЕЧНИК</code>, <code>DICTIONARY</code>) with
+the eight words, found also when typed without č, ć, š, ž;
+<code>BRE</code>. <strong>592 and 593 coded (4 December 2026).</strong>
+Backdrops <em>Šumadija</em>, <em>Lunch in the yard</em> and <em>Village
+fair</em> (Neo menu Backdrop, or
+<code>SETENV pozadina sumadija / dvoriste / vasar</code>);
+<em>Feast</em> <code>SETENV gozba prase / jagnje / gibanica</code> on
+the spit in front of the table; Dijana's red headscarf; Čika Bre on the
+Bar, raising his šajkača when the look comes
+(<code>SETENV cikabre ne</code> lets him rest). <strong>594 coded (4
+December 2026):</strong> the Meter's bars as the spit, the look's boot
+screen (walnut to green, woven rules) with its T11 line and Dijana's
+words in Cyrillic; the busy pointer comes with the pointers. <strong>596
+coded (4 December 2026):</strong>
+<code>RECNIK DODAJ reč = značenje</code> (your words in
+<code>DH0:s/recnik</code>), <code>RECNIK LISTA</code>,
+<code>RECNIK DANA</code> and the word of the day when Neo DOS starts in
+the look. <strong>597 first part (4 December 2026):</strong> Help ›
+Rečnik in the menu bar (Neo DOS in front, <code>RECNIK DANA</code>).
+<strong>595 coded (4 December 2026):</strong> <code>SOUND FRULA</code>,
+<code>KUCANJE</code>, <code>TRUBA</code> (our own notes), the frula when
+Neo DOS starts in the look (<code>SETENV SAVE zvuk off</code>), and the
+<em>Коло</em> screen saver (<code>SETENV kolo 5</code>,
+<code>30s</code>, <code>off</code>). Still to come: the spit and the
+boot lines (594), sounds and Kolo (595), <code>RECNIK DODAJ</code> and
+the word of the day (596), the Neo menu's Речник item (597).</p>
+<p>About <strong>4 person-months</strong> in all. HTML demo and video
+are made at the next milestone, not now (render rule); English videos
+show English pictures, with the Cyrillic screens subtitled.</p>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A theme of joking national folk humour</td>
+<td>Srbovanje (Serbian humour site and pages, 2010s); idea only</td>
+</tr>
+<tr class="even">
+<td>A dictionary of joke neologisms with examples</td>
+<td>Vukajlija (Serbian slang dictionary site, 2007); Urban Dictionary
+(web, 1999); idea only, no entries copied</td>
+</tr>
+<tr class="odd">
+<td>A dictionary as a cultural object</td>
+<td>Vuk Karadžić's <em>Srpski rječnik</em> (Vienna, 1818)</td>
+</tr>
+<tr class="even">
+<td>One alphabet for the whole interface</td>
+<td>Vuk's reform of Serbian Cyrillic (1818)</td>
+</tr>
+<tr class="odd">
+<td>A guest character next to the mascot</td>
+<td>Clippy and the Office Assistants (Microsoft Office 97, 1997), as the
+opposite: Čika Bre never interrupts</td>
+</tr>
+<tr class="even">
+<td>A folk look for a desktop</td>
+<td>Desktop themes of Microsoft Plus! (Windows 95, 1995)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="serbian-angle">Serbian angle</h2>
+<p>This look <em>is</em> the Serbian angle. It also puts a Cyrillic UI
+one click away, and it tests the Serbian letter forms that every other
+look will use when the user picks Cyrillic.</p>
+</body>
+</html>

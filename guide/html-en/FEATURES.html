@@ -90,9 +90,9 @@ Translation</td>
 <td>Apps</td>
 <td></td>
 <td></td>
-<td>Cabinet Pro, Album (gThumb), FilmCraft (Kdenlive), PhotoCraft (GIMP
-and Inkscape), DreamCatcher, Channel (FreeTube), Meeting (Jitsi),
-Broadcast (OBS), Decks (Mixxx), office, mail, web</td>
+<td>Cabinet Pro, Album (gThumb), NeoFilm (Kdenlive), NeoPhoto (GIMP and
+Inkscape), DreamCatcher, Channel (FreeTube), Meeting (Jitsi), Broadcast
+(OBS), Decks (Mixxx), office, mail, web</td>
 </tr>
 <tr class="odd">
 <td>Games</td>
@@ -135,8 +135,9 @@ a disk image.</li>
 <li>User-mode services: console, keyboard (PS/2, virtio-input),
 framebuffer display, virtio block device with a file system that can be
 written.</li>
-<li>Keyboard layouts US and Serbian Latin (č, ć, ž, š, đ), switched with
-Alt+Shift.</li>
+<li>Keyboard layouts US, Serbian Latin (č, ć, ž, š, đ) and Serbian
+Cyrillic (step 374), switched with Alt+Shift or a click on the Bar's US
+/ SR / СР box.</li>
 <li>Neo DOS 0.6 with BOOT: and DH0: volumes, line editing and history,
 BOOTLOG, USB and PCI; WRITE, COPY, RENAME and DELETE on a writable DH0:,
 ECHO &gt; and &gt;&gt;, scripts (EXECUTE and
@@ -288,7 +289,10 @@ desk and never reach the window in focus.</p>
 </tbody>
 </table>
 <p>Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian
-Latin).</p>
+Latin, Serbian Cyrillic). A click on the Bar's time switches the desk's
+language: Serbian and English, English, Serbian Latin, Serbian Cyrillic
+(step 372; also Neo menu › Language,
+<code>SETENV SAVE lang cyr</code>).</p>
 <h2 id="2-being-built-next">2. Being built [next]</h2>
 <ul>
 <li>First boot on real PCs (see <a
@@ -431,9 +435,9 @@ href="SYSTEM7-REFERENCE.html">SYSTEM7-REFERENCE.md</a>), Time Traveller,
 Readers.</li>
 <li>Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen
 and a beatmaker, tracker exchange (<a href="MUSIC.html">MUSIC.md</a>);
-FilmCraft (video editor, based on Kdenlive), PhotoCraft (image editor,
-based on GIMP and Inkscape) and Album (image viewer, based on gThumb)
-(<a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>).</li>
+NeoFilm (video editor, based on Kdenlive), NeoPhoto (image editor, based
+on GIMP and Inkscape) and Album (image viewer, based on gThumb) (<a
+href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>).</li>
 <li>Ready-made free games through Flatpak in the Linux box:
 SuperTuxKart, 0 A.D., Luanti (Minetest), Frozen Bubble, Battle for
 Wesnoth; Arcade with MAME, DOSBox, ScummVM, RetroArch and a ZX Spectrum
@@ -682,7 +686,7 @@ Gecko per tab when a page fails; after Odyssey on MorphOS and Edge IE
 mode, 2021); <strong>Arcade</strong> picks ScummVM or <strong>FinalBurn
 Neo</strong> by itself (after the MorphOS Chrysalis pack and RetroArch,
 2010).</li>
-<li><strong>PhotoCraft pixel art mode</strong> with limited palettes and
+<li><strong>NeoPhoto pixel art mode</strong> with limited palettes and
 RAW import (after Deluxe Paint, Amiga, 1985, GrafX2, 1996, and SilkRAW
 on MorphOS); <strong>Gramophone Production</strong> with synthesizer,
 step sequencer and tracker (after ProTrekkr and the Amiga trackers from
@@ -717,7 +721,7 @@ after the QL Math Package.</li>
 <code>DEFPROC</code>, <code>DO</code>/<code>LOOP</code>,
 <code>TRAP</code>, <code>HELP</code> after an error, the split editor
 with 40/64/85 columns, <code>RENUM</code> that fixes references,
-<code>SPRITE</code> with <code>SPRITE EDIT</code> in PhotoCraft,
+<code>SPRITE</code> with <code>SPRITE EDIT</code> in NeoPhoto,
 <code>PLAY</code> through Gramophone, dot commands for Neo DOS, a
 <strong>freeze key</strong> in Neo BASIC and Arcade (after the MEGA65
 Freezer and Multiface, 1986).</li>
@@ -1051,10 +1055,28 @@ with Albanian and Hungarian, and a keyboard for each (with steps 372 to
 flags, red star, portraits or 1990s wars. Coding steps 580 to 586, about
 3 person-months. No new programs.</li>
 </ul>
+<p><strong>Sound and motion for every theme</strong> (added 3 December
+2026, the very end of the roadmap; details in <a
+href="THEME-SOUND-MOTION.html">THEME-SOUND-MOTION.md</a>)</p>
+<ul>
+<li><strong>Theme animations [lite]:</strong> the pushed car, the
+workers' council vote and Galaksija palettes (Yugonostalgia), the piglet
+that turns golden on the spit and the Kolo (Cyrillic look), the
+Gramophone at 33 and 45 (Roots), cogs and steam (Brass Works), scanlines
+and zine pages (Retrofuture), the bouncing Platinum Ball (Neo Silver),
+QL palettes and the Microdrive (ICE Look), one set for every other
+theme. Calm by default, off with <em>Reduced motion</em>; Neo menu ›
+Look › <em>Sound and motion</em>. Inspired by: Galaksija (1983), Boing
+Ball (Amiga, 1984), Sinclair QL (1984).</li>
+<li><strong>Theme sounds [lite]:</strong> one sound set per theme, our
+own recordings. The audio driver's first slice is in (step 146, HD
+Audio, <code>SOUND TEST</code>); the sets themselves are not planned for
+now. Steps 600 to 611, about 7.6 person-months.</li>
+</ul>
 <p><strong>Video, the trade of our day</strong> (added 29 November 2026;
 details in <a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>)</p>
 <ul>
-<li><strong>FilmCraft is the default video program [lite]</strong>, with
+<li><strong>NeoFilm is the default video program [lite]</strong>, with
 the pro path inside it, not in a new program. One video, three jobs:
 <strong>FFV1</strong> (lossless master for editing and archive),
 <strong>ProRes or DNxHR proxies</strong> (smooth cutting),
@@ -1595,7 +1617,7 @@ plus open-source games through Flatpak</td>
 </tr>
 <tr class="odd">
 <td>Workshop pack (video, photo, drawing)</td>
-<td>FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album
+<td>NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album
 (gThumb)</td>
 </tr>
 <tr class="even">
@@ -1730,11 +1752,11 @@ down</td>
 </tr>
 <tr class="even">
 <td>Linux box programs (Flatpak)</td>
-<td>Office, browser with about 10 tabs, Album (gThumb), PhotoCraft
-(GIMP) fine; FilmCraft (Kdenlive) 1080p with proxy files; 3–4 heavy
-programs at once</td>
-<td>all of them; FilmCraft 4K with proxy files</td>
-<td>all of them; FilmCraft 4K, rendering on the graphics card</td>
+<td>Office, browser with about 10 tabs, Album (gThumb), NeoPhoto (GIMP)
+fine; NeoFilm (Kdenlive) 1080p with proxy files; 3–4 heavy programs at
+once</td>
+<td>all of them; NeoFilm 4K with proxy files</td>
+<td>all of them; NeoFilm 4K, rendering on the graphics card</td>
 </tr>
 <tr class="odd">
 <td>Games</td>
@@ -1825,7 +1847,7 @@ and the Startup Editor with the cost of every line</li>
 <code>ENV:</code> folder, ten versions back, never touched by an
 update</li>
 <li>One video, three jobs: lossless master, proxies and AV1 delivery in
-FilmCraft, <em>Convert to…</em> by right-click on any video</li>
+NeoFilm, <em>Convert to…</em> by right-click on any video</li>
 <li>Time Traveller: a restore that shows the past before you go there
 (the Desk then and now, a list of changes), two confirmations and a
 return ticket, in a file any system can open</li>

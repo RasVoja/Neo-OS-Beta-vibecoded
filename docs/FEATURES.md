@@ -23,7 +23,7 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 | Kernel and programs | Fortress on x86_64 and AArch64, user programs, ports, capabilities | Genode on seL4 | Renewal, Chronos, Lock |
 | Boot and drivers | ISO for BIOS and UEFI, GOP desk, USB keyboard and mouse, PCI, ACPI | First boot on real PCs | Network services (web view, remote folders, SMB, WebDAV), drivers only for found devices, network, sound, storage, Raspberry Pi 5 (main ARM target) and Pi 4 |
 | Desktop | First window, Clock, Meter and Calculator tiles, Dijana, Neo DOS 0.6 | Compositor, Tiles, Shelf and Bar | Neo Kit, Neo Silver, First Desk, live language switch, Open Translation |
-| Apps | | | Cabinet Pro, Album (gThumb), FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), DreamCatcher, Channel (FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), office, mail, web |
+| Apps | | | Cabinet Pro, Album (gThumb), NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), DreamCatcher, Channel (FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), office, mail, web |
 | Games | | | Neo's own games (with School Bell), Flatpak games, Arcade (MAME, DOSBox, ScummVM, RetroArch, ZX Spectrum) |
 | Music | | | HippoPlayer, qBittorrent, Hydrogen, tracker, beatmaker |
 | Help | Beta manual, HTML and PDF guide | | Help program, F1, pictures of the real screen |
@@ -113,7 +113,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 
 **Apps (P0 first)**
 - Cabinet (file manager, dual pane), Caretaker (tasks and temperature), Map, Shell, Neo BASIC, Quill, Abacus, Letter (mail), Browser, Album, Gramophone, Cinema, Calendar and contacts, Keyring, Arcade (emulators and boxes, with a Classic Mac emulator: [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md)), Time Traveller, Readers.
-- Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen and a beatmaker, tracker exchange ([MUSIC.md](MUSIC.md)); FilmCraft (video editor, based on Kdenlive), PhotoCraft (image editor, based on GIMP and Inkscape) and Album (image viewer, based on gThumb) ([CREATIVE-APPS.md](CREATIVE-APPS.md)).
+- Added in November 2026: HippoPlayer engine, qBittorrent, Hydrogen and a beatmaker, tracker exchange ([MUSIC.md](MUSIC.md)); NeoFilm (video editor, based on Kdenlive), NeoPhoto (image editor, based on GIMP and Inkscape) and Album (image viewer, based on gThumb) ([CREATIVE-APPS.md](CREATIVE-APPS.md)).
 - Ready-made free games through Flatpak in the Linux box: SuperTuxKart, 0 A.D., Luanti (Minetest), Frozen Bubble, Battle for Wesnoth; Arcade with MAME, DOSBox, ScummVM, RetroArch and a ZX Spectrum box (Fuse); **School Bell**, Neo's own school adventure and a homage to the Spectrum's *Skool Daze*, with questions from Neo School ([GAMES.md](GAMES.md)).
 - Every program shows a simple name and says what it is based on, on its splash screen, in About, in Help and in the documentation ([APP-NAMES.md](APP-NAMES.md)).
 - **Neo Boing Platinum OS Lite for children:** the same Lite with the Kids' room profile as default, a smaller program set and adult functions locked ([KIDS.md](KIDS.md)).
@@ -176,14 +176,14 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 
 **More in each program, not more programs** (rule set 28 November 2026; details and credits in [MORE-IN-EACH.md](MORE-IN-EACH.md))
 - **The rule:** grow a program before adding one. One Browser with **two web engines** (WebKit, and Servo or Gecko per tab when a page fails; after Odyssey on MorphOS and Edge IE mode, 2021); **Arcade** picks ScummVM or **FinalBurn Neo** by itself (after the MorphOS Chrysalis pack and RetroArch, 2010).
-- **PhotoCraft pixel art mode** with limited palettes and RAW import (after Deluxe Paint, Amiga, 1985, GrafX2, 1996, and SilkRAW on MorphOS); **Gramophone Production** with synthesizer, step sequencer and tracker (after ProTrekkr and the Amiga trackers from 1987); the separate Tracker and beatmaker fold into it.
+- **NeoPhoto pixel art mode** with limited palettes and RAW import (after Deluxe Paint, Amiga, 1985, GrafX2, 1996, and SilkRAW on MorphOS); **Gramophone Production** with synthesizer, step sequencer and tracker (after ProTrekkr and the Amiga trackers from 1987); the separate Tracker and beatmaker fold into it.
 - **Caretaker Cleaning tab, "Neo Metlar"** (after WitchCleaner on MorphOS and BleachBit, 2008); **DreamCatcher tables** with links and no SQL (after MUIbase, Amiga, 1990s); **Lock a folder** by right-click, encrypted with fscrypt (after GiCryptoFileX on AROS One and Windows EFS, 2000).
 - Coding steps 251 to 257, about 16 person-months.
 
 **Neo BASIC grows; the ICE Look theme** (added 29 November 2026; details and credits in [NEO-BASIC.md](NEO-BASIC.md) and [THEMES.md](THEMES.md))
 - **From SuperBASIC (Sinclair QL, 1984) [lite]:** `DEFine PROCedure` and `FuNction` with `LOCal`, named `REPeat` loops with `EXIT` and `NEXT`, `FOR` over ranges, `SELect ON`, slicing with `TO`, keywords you may shorten shown in capitals, `WHEN ERRor`.
 - **From Toolkit II (QJump, 1986 on) [lite]:** `OPEN_NEW`, `FOPEN` and the file facts, direct access, wildcard `WCOPY`, `WDEL`, `WREN`, `PRINT_USING` and `FDEC$`, `EX`, `JOBS`, `RJOB`, `ED`, `ALTKEY`, `ERR_xx`, `EXTRAS`; matrices after the QL Math Package.
-- **From NextBASIC (ZX Spectrum Next, 2017 on) and BASIC 65 (MEGA65, 2020, from Commodore BASIC 7.0, 1985) [lite]:** `DEFPROC`, `DO`/`LOOP`, `TRAP`, `HELP` after an error, the split editor with 40/64/85 columns, `RENUM` that fixes references, `SPRITE` with `SPRITE EDIT` in PhotoCraft, `PLAY` through Gramophone, dot commands for Neo DOS, a **freeze key** in Neo BASIC and Arcade (after the MEGA65 Freezer and Multiface, 1986).
+- **From NextBASIC (ZX Spectrum Next, 2017 on) and BASIC 65 (MEGA65, 2020, from Commodore BASIC 7.0, 1985) [lite]:** `DEFPROC`, `DO`/`LOOP`, `TRAP`, `HELP` after an error, the split editor with 40/64/85 columns, `RENUM` that fixes references, `SPRITE` with `SPRITE EDIT` in NeoPhoto, `PLAY` through Gramophone, dot commands for Neo DOS, a **freeze key** in Neo BASIC and Arcade (after the MEGA65 Freezer and Multiface, 1986).
 - **ICE Look [lite]:** an optional theme after QL ICE (Eidersoft, 1985) and the QJump Pointer Environment: paper, ink, strip and border colours, ICE 4 and ICE 8 palettes, square windows with Move, Resize, Sleep and Esc gadgets, the Neo QL font. **SymbOS Look [lite]:** grey raised windows, Start button and taskbar, compact icons, after SymbOS (Prodatron, Amstrad CPC, 2006). From SymbOS also: **tiles as tasks of their own** that talk to the desk by messages, and windows described as data.
 - Coding steps 258 to 269, about 20 person-months. No new programs.
 
@@ -265,7 +265,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Theme sounds [lite]:** one sound set per theme, our own recordings. The audio driver's first slice is in (step 146, HD Audio, `SOUND TEST`); the sets themselves are not planned for now. Steps 600 to 611, about 7.6 person-months.
 
 **Video, the trade of our day** (added 29 November 2026; details in [CREATIVE-APPS.md](CREATIVE-APPS.md))
-- **FilmCraft is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
+- **NeoFilm is the default video program [lite]**, with the pro path inside it, not in a new program. One video, three jobs: **FFV1** (lossless master for editing and archive), **ProRes or DNxHR proxies** (smooth cutting), **AV1** (delivery to the web and YouTube).
 - **Proxy editing [lite]:** proxies are made in the background for 4K or on slow machines, you cut on them, the export reads the originals at full resolution; a *Proxy / Original* switch above the preview.
 - **Codecs out of the box [lite]:** H.264, H.265/HEVC, AV1, VP9, FFV1 and DNxHR read and write, ProRes read (and written as a proxy), through FFmpeg and MLT; licence check for H.264 and H.265 before the first release.
 - **Hardware encoding and decoding [lite]:** Intel Arc B580 with AV1 encode (VA-API and oneVPL, `xe` driver), AMD through VA-API, NVIDIA NVENC (with the NVIDIA driver), the processor as fallback (SVT-AV1, x264, x265); the engine in use is shown in one line.
@@ -404,7 +404,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | --- | --- |
 | All games ([GAMES.md](GAMES.md)) | Software versions; Warblade Neo waits for its licence |
 | Arcade | Emulators: MAME, DOSBox, ScummVM, RetroArch, FS-UAE, Classic Mac; plus open-source games through Flatpak |
-| Workshop pack (video, photo, drawing) | FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album (gThumb) |
+| Workshop pack (video, photo, drawing) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb) |
 | Studio sound features | HippoPlayer, qBittorrent, Hydrogen, tracker, beatmaker ([MUSIC.md](MUSIC.md)) |
 | Neo School, Neo Cards, Neo BASIC, languages course, news, phone link | Same programs, on generic hardware (demos already in `docs/html/en/demo`) |
 | Claude help | **Distant future, not guaranteed.** Not planned for Lite; the demo only shows an idea |
@@ -432,7 +432,7 @@ These are engineering estimates for the planned Lite 1.0 desktop, worked out fro
 | Windows open before anything slows | about 15–20 | about 40 | 50 or more |
 | Native Neo program starts (Cabinet, Quill, Abacus) | under 1 s | under 0.3 s | under 0.3 s |
 | Memory for the desk and a few programs | about 400–600 MB | about 400–600 MB | about 400–600 MB |
-| Linux box programs (Flatpak) | Office, browser with about 10 tabs, Album (gThumb), PhotoCraft (GIMP) fine; FilmCraft (Kdenlive) 1080p with proxy files; 3–4 heavy programs at once | all of them; FilmCraft 4K with proxy files | all of them; FilmCraft 4K, rendering on the graphics card |
+| Linux box programs (Flatpak) | Office, browser with about 10 tabs, Album (gThumb), NeoPhoto (GIMP) fine; NeoFilm (Kdenlive) 1080p with proxy files; 3–4 heavy programs at once | all of them; NeoFilm 4K with proxy files | all of them; NeoFilm 4K, rendering on the graphics card |
 | Games | Frozen Bubble, Wesnoth and Neo's 2D games at full speed; SuperTuxKart and Luanti 720p–1080p on low, 30–60 fps; 0 A.D. small maps | SuperTuxKart and Luanti 1080p medium; 0 A.D. medium maps | 1080p–1440p on high |
 | Arcade (emulators) | DOSBox, ScummVM, FS-UAE (Amiga 500 and 1200) at full speed; MAME for most 1980s and early 1990s games; RetroArch up to PlayStation 1 | MAME for nearly all 2D games; RetroArch up to Nintendo 64 and Dreamcast | up to PlayStation 2 and GameCube in most games |
 | Local models ("Ask Neo", speech) | speech with small models; a 1–3 B language model at a few tokens a second | a 3–4 B model at about 8–12 tokens a second | a 7–8 B model at about 6–10 tokens a second on the processor, faster on the graphics card |
@@ -470,7 +470,7 @@ Kept on a page of its own, [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), with what c
 20. An installer that shows its whole plan in plain sentences and can undo what it added
 21. A start of the system you can read, edit and take back: a boot menu and the Startup Editor with the cost of every line
 22. Your settings as versions: every program's settings in its own `ENV:` folder, ten versions back, never touched by an update
-23. One video, three jobs: lossless master, proxies and AV1 delivery in FilmCraft, *Convert to…* by right-click on any video
+23. One video, three jobs: lossless master, proxies and AV1 delivery in NeoFilm, *Convert to…* by right-click on any video
 24. Time Traveller: a restore that shows the past before you go there (the Desk then and now, a list of changes), two confirmations and a return ticket, in a file any system can open
 25. Help that knows where you came from: one search for help, menus, Settings and files, and *If you are coming from…* pages for Windows, Mac, Linux, Amiga and the 8-bit classics
 26. Sharing between people with no cloud and no account, near or far, even with no internet (Pass it on and Beehive), with photo data removed before anything leaves

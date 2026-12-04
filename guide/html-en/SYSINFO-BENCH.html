@@ -30,8 +30,8 @@
 <p><strong>English</strong> · <a href="../html-sr/SYSINFO-BENCH.sr.html">Srpski</a> ·
 Plan, 30 November 2026 · <strong>LOW priority</strong> (after the ISO
 test and QL/ICE Look)</p>
-<p><em>Plan page; only the first part is coded. Steps 419 to 424
-([lite]).</em></p>
+<p><em>Plan page; steps 419 to 421 are coded (4 December 2026), 422 to
+424 to come ([lite]).</em></p>
 <p>Today <code>BENCH</code> in Neo DOS runs ten mixed memory tests and
 gives one "Neo memory score" (PR #138). The owner wants it to become
 what SysInfo was on the Amiga: numbers you can <strong>compare</strong>,
@@ -145,5 +145,182 @@ milestone</td>
 </table>
 <p>Total about <strong>2.2 person-months</strong>. Next free step after
 this: 425.</p>
+<h2 id="coded-4-december-2026-steps-419-420-and-421">Coded (4 December
+2026): steps 419, 420 and 421</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Done now</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>419</td>
+<td><code>BENCH</code> runs three processor tests after the ten memory
+tests: an integer loop in the manner of Dhrystone and a float test on
+one processor, and the same integer work on every processor at once as
+kernel jobs (hardware call 13, <code>cores=N one=X all=Y</code>). Float
+is software until the FPU profile (steps 496 to 503), and the line says
+so</td>
+</tr>
+<tr class="even">
+<td>420</td>
+<td>Reference table in Neo DOS: QEMU (measured on the CI machine),
+Raspberry Pi 5, AMD Zen 2 (TR 3945WX), Intel 10th gen laptop
+(<strong>estimates</strong> until testers send results). Each line shows
+the number, the speed against a Pi 5 (1.0x) and a word (snail, tortoise,
+brisk, quick, rocket); at the end the <strong>Neo mark</strong>, the
+geometric mean of all 13 tests against each reference, and a verdict
+line in SR or EN (<em>Brže od Fiće nizbrdo</em>, <em>Kao Galaksija na
+steroidima</em>)</td>
+</tr>
+<tr class="odd">
+<td>421</td>
+<td><code>BENCH SAVE</code> writes <code>bench-result.txt</code> to DH0:
+(RAM: when DH0: is read-only): build, processor model, cores, threads,
+memory, the 13 results, the mark; no names, serials or addresses. The
+public repo gets <code>bench-results/</code> with a how-to in SR and EN
+and the first file (QEMU, 4 processors)</td>
+</tr>
+</tbody>
+</table>
+<p>Next: 422 the <em>Neo SysInfo</em> window, 423 the sysbench-style
+part, 424 Help page and demo.</p>
+<h2 id="coded-4-december-2026-step-422">Coded (4 December 2026): step
+422</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Done now</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Window</td>
+<td><em>Neo SysInfo</em> opens by itself when <code>BENCH</code> ends
+(Dijana: "BENCH is done: Neo SysInfo."); it is a page of the Welcome
+window, so it follows the current look (Silver, ICE, Grey Office,
+Srbija)</td>
+</tr>
+<tr class="even">
+<td>Facts</td>
+<td>The processor model and the machine line (cores, threads, RAM) from
+the system</td>
+</tr>
+<tr class="odd">
+<td>Bars</td>
+<td><em>This PC</em> in the accent colour, then QEMU (CI), Raspberry Pi
+5, AMD Zen 2 and Intel 10th gen, all in Pi 5 units (Pi 5 = 1.0x), each
+with its number</td>
+</tr>
+<tr class="even">
+<td>Menu</td>
+<td>Neo › <em>Neo SysInfo</em> in the menu bar at the top shows the last
+results; before any BENCH it types <code>BENCH</code> into Neo DOS, and
+the window opens when it ends</td>
+</tr>
+<tr class="odd">
+<td>Language</td>
+<td>Labels in one language (SR or EN), also in the two-language
+mode</td>
+</tr>
+</tbody>
+</table>
+<p>Memory and volumes in the window, and a close look per theme, come
+with 424. Next: 423 the sysbench-style part.</p>
+<h2 id="coded-4-december-2026-step-423">Coded (4 December 2026): step
+423</h2>
+<p><code>BENCH STANDARD</code> (also <code>BENCH STD</code>,
+<code>BENCH SYSBENCH</code>) runs the work of sysbench 1.0, so a number
+lines up with what Linux users measure. Each line ends with the Linux
+command to compare.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>What Neo does</th>
+<th>Linux command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cpu, 1 thread</td>
+<td>events a second; an event tests every number from 3 to 10000 for a
+prime, as sysbench does (in the kernel, hardware call 14)</td>
+<td><code>sysbench cpu run</code></td>
+</tr>
+<tr class="even">
+<td>cpu, N threads</td>
+<td>the same on every processor at once (shown when there is more than
+one)</td>
+<td><code>sysbench cpu --threads=N run</code></td>
+</tr>
+<tr class="odd">
+<td>memory write / read</td>
+<td>the same 1 KiB block written or read again and again (so, as in
+sysbench, the nearest cache), MiB/s</td>
+<td><code>sysbench memory run</code>,
+<code>--memory-oper=read</code></td>
+</tr>
+<tr class="even">
+<td>threads</td>
+<td>Neo's scheduler path: messages sent and received through a port,
+events a second</td>
+<td><code>sysbench threads run</code> (not the same work; the nearest
+Neo has)</td>
+</tr>
+<tr class="odd">
+<td>fileio seqwr / seqrd</td>
+<td>a 128 KiB file written on RAM: and read back in 16 KiB blocks,
+MiB/s</td>
+<td><code>sysbench fileio --file-test-mode=seqwr run</code> (and
+<code>seqrd</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: cpu on one and on all processors, memory write
+and read, threads as port messages, fileio on RAM:. Runs are a quarter
+of a second, not ten seconds as in sysbench, so a few percent either way
+is noise. On ARM the cpu lines come later (x86_64 first).</p>
+<p>Next: 424 the Help page and the demo.</p>
+<h2 id="coded-4-december-2026-step-424-queue-item-7-done">Coded (4
+December 2026): step 424, queue item 7 done</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Done now</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Help window</td>
+<td>Help › Help has a ninth line, <strong>BENCH Speed, SysInfo</strong>:
+a click runs BENCH, and Neo SysInfo opens when it ends</td>
+</tr>
+<tr class="even">
+<td>Neo DOS</td>
+<td><code>HELP</code> names <code>BENCH</code>, <code>BENCH SAVE</code>
+and <code>BENCH STANDARD</code> in SR and EN</td>
+</tr>
+<tr class="odd">
+<td>Demo</td>
+<td><a href="../../docs/html/en/demo/neo-sysinfo.html">neo-sysinfo.html</a> (SR: <a
+href="../../docs/html/sr/demo/neo-sysinfo.html">neo-sysinfo.html</a>): pick a
+machine or a speed, run BENCH or BENCH STANDARD, see the Neo DOS lines
+and the SysInfo bars; listed on the demos page</td>
+</tr>
+<tr class="even">
+<td>Docs</td>
+<td>This page, PROGRESS and REAL-PC-TEST 4aa to 4ac, in SR and EN</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: a Help line, the Neo DOS help, a demo in the
+browser, docs. Video only at a milestone (render rule). What stays for
+later: memory and volumes in the window, and the real numbers for Pi 5,
+Zen 2 and Intel once testers send <code>BENCH SAVE</code> files.</p>
 </body>
 </html>

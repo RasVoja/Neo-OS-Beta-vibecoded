@@ -36,7 +36,7 @@ For a developer, or an AI assistant with a small context window (for example a f
 4. **Files:** dual-pane Cabinet, archives, Btrfs and EROFS; `RAD:` level 1 ([RAD.md](RAD.md)).
 5. **Drivers for everyday use:** storage (NVMe, AHCI), network, audio. Everything below needs them.
 6. **Linux box** (applications domain). Needed by the photo viewer, HippoPlayer, qBittorrent and Hydrogen.
-7. **Image viewer, FilmCraft and PhotoCraft** ([CREATIVE-APPS.md](CREATIVE-APPS.md)). Album is gThumb, FilmCraft is Kdenlive, PhotoCraft is GIMP and Inkscape.
+7. **Image viewer, NeoFilm and NeoPhoto** ([CREATIVE-APPS.md](CREATIVE-APPS.md)). Album is gThumb, NeoFilm is Kdenlive, NeoPhoto is GIMP and Inkscape.
 8. **Games** ([GAMES.md](GAMES.md)), starting with Solitaire and Minesweeper. **Help** ([HELP.md](HELP.md)): the one-source HTML/PDF build exists; screenshots test and the in-system Help program follow the desktop.
 9. **Music and apps** in the order of [MUSIC.md](MUSIC.md).
 10. **Kids' version** ([KIDS.md](KIDS.md)) once the desktop, Easy layout and Lock Keys exist, and the **app name and credits rule** ([APP-NAMES.md](APP-NAMES.md)) from the first program on.

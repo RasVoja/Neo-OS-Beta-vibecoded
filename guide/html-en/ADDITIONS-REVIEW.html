@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Review of the owner's additions: does each one fit NBPOS Lite,
+and when?</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="review-of-the-owners-additions-does-each-one-fit-nbpos-lite-and-when">Review
+of the owner's additions: does each one fit NBPOS Lite, and when?</h1>
+<p><em>Neo Boing Platinum OS (NBPOS). Analysis only, 2 December 2026: no
+code and no ISO changed. Srpski: <a
+href="../html-sr/ADDITIONS-REVIEW.sr.html">ADDITIONS-REVIEW.sr.md</a>.</em></p>
+<p>Progress at the time of writing: steps 1 to 138 done (ISO
+<code>S-138</code>, 30 November 2026). Steps up to <strong>418</strong>
+are already planned, so the new proposals below start at
+<strong>419</strong>. Groups are the ones in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a> (1: what stops testing on the
+owner's PC, 2: the ISO milestone, 3: data and help, 4: themes and skins,
+5: advanced ideas, 6: kept apart).</p>
+<h2 id="approved-3-december-2026-final-step-numbers">Approved, 3
+December 2026: final step numbers</h2>
+<p>The owner approved the proposal. Steps 419 to 430 were taken
+meanwhile by other plans (SysInfo, Eye candy), so the approved steps get
+new numbers, <strong>572 to 581</strong>. Two proposals were dropped as
+duplicates: the Future Shock effects are already the Eye candy plan
+(steps 425 to 435, <a href="EYE-CANDY.html">EYE-CANDY.md</a>), and the
+Hollywood Show mode is already Neo BASIC in the Hollywood style (steps
+510 to 518). The table below still shows the first proposal numbers;
+this list is the one that counts.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Was</th>
+<th>What</th>
+<th>Group</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>572</td>
+<td>420</td>
+<td>Crystal look by DJ Nick, only with his written permission and
+files</td>
+<td>4</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>573</td>
+<td>421</td>
+<td>Per-program look in Theme Central (MUI style),
+<code>ENVARC:</code></td>
+<td>4</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>574</td>
+<td>423</td>
+<td>Dot look and the light strip on the Bar (Nothing)</td>
+<td>4</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>575</td>
+<td>429</td>
+<td><code>VOODOO</code> egg in Neo DOS, no 3dfx art</td>
+<td>4</td>
+<td>0.2 pm</td>
+</tr>
+<tr class="odd">
+<td>576</td>
+<td>430</td>
+<td>Slogan of the day</td>
+<td>4</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="even">
+<td>577</td>
+<td>422</td>
+<td>Offline day and the Paper look (Mudita)</td>
+<td>5</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>578</td>
+<td>424</td>
+<td>Time-zoom calendar (Balmuda)</td>
+<td>5</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>579</td>
+<td>425</td>
+<td>Energy page in Meter (Puma Phone)</td>
+<td>5</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>580</td>
+<td>426</td>
+<td>Warp3D and MiniGL in the Amiga layer</td>
+<td>5</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>581</td>
+<td>428</td>
+<td>Neo Everywhere ARM profile, untested until an ARM tester
+reports</td>
+<td>5</td>
+<td>4 pm</td>
+</tr>
+</tbody>
+</table>
+<p>Together about <strong>14 person-months</strong>, not yet in the 5
+350 pm estimate. Next free step: 582.</p>
+<h2 id="short-summary">Short summary</h2>
+<ul>
+<li><strong>Already covered, no new step:</strong> themes in general,
+KDE, Intel Arc, OpenGL as such, MUI as a toolkit idea. They are in the
+roadmap; this page only points to the steps.</li>
+<li><strong>Worth adding to Lite (12 new steps, 419 to 430, about 19
+person-months):</strong> the Future Shock effects style, the Crystal
+look by DJ Nick (needs his permission), per-program looks in the MUI
+way, an Offline day (Mudita), a Dot look with status lights (Nothing), a
+time-zoom calendar (Balmuda), an energy page (Puma Phone), Warp3D in the
+Amiga layer, a Show mode for Neo BASIC (Hollywood), the Neo Everywhere
+ARM profile, the <code>VOODOO</code> egg and a retro slogan line.</li>
+<li><strong>Concept hardware only (Group 6):</strong> physical
+Glyph-style lights, solar charging, the E Ink NeoPocket and the small
+Balmuda-like case. They stay in <a
+href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>.</li>
+</ul>
+<h2 id="item-by-item">Item by item</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Addition</th>
+<th>Fits Lite?</th>
+<th>What Neo takes</th>
+<th>Phase</th>
+<th>Inspired by (name, platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Themes</strong></td>
+<td>Yes, already planned</td>
+<td>Nothing new: 148 to 149, 267, 285, 304 to 324, 376 to 385, 412 to
+418</td>
+<td>Group 4</td>
+<td>See <a href="THEMES.html">THEMES.md</a></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Effects</strong> (Future Shock)</td>
+<td>Yes, as an option</td>
+<td><strong>Step 419</strong>: one switch <em>Retro</em> ↔︎ <em>Future
+Shock</em>; zoom open and close, lamp-style minimise, fade, live
+shadows, optional wobbly windows and a sliding desk switch. <em>Reduced
+motion</em> always wins, off by default on a Raspberry Pi 5</td>
+<td>Group 4, after the compositor</td>
+<td>Compiz Fusion (Linux, 2006 to 2007); Genie minimise (Mac OS X 10.0,
+Apple, 2001); KWin desktop effects (KDE 4.0, 2008); AmigaOS 4.1
+compositing (Hyperion, 2008)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>DJ Nick, Future Shock / Crystal theme</strong></td>
+<td>Yes, only with written permission</td>
+<td><strong>Step 420</strong>: Crystal look (glass windows, the Crystal
+sound theme that already exists, the Snake as resident) for the Future
+Shock style; until permission and the original files arrive, an empty
+slot</td>
+<td>Group 4, blocked on permission</td>
+<td>Crystal theme by DJ Nick (Deetronic Design Studio, AmigaOS 4,
+2013)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Amiga MUI</strong></td>
+<td>Yes, the toolkit idea is planned</td>
+<td>Already: Neo Kit gadgets 222 to 228, window as data (THEMES S2),
+Meter gauges 387. New <strong>step 421</strong>: each program's look
+(gadgets, fonts, colours, frames) set by the user in Theme Central,
+saved in <code>ENVARC:</code></td>
+<td>Group 4, after 383</td>
+<td>MUI per-application settings (Stefan Stuntz, Amiga, 1993); Zune
+(AROS, 2000s)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>KDE</strong></td>
+<td>Yes, already planned</td>
+<td>Nothing new: KDE Connect (phone link), KIO-style remote folders, Qt
+colours from the theme file for Linux box programs</td>
+<td>Groups 4 and 5</td>
+<td>KDE (1996), KDE Connect (2013)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Balmuda</strong></td>
+<td>Partly</td>
+<td><strong>Step 424</strong>: a time-zoom calendar, one timeline zoomed
+from hour to year by scroll or pinch, in the Calendar of the everyday
+apps. The small rounded case is concept hardware</td>
+<td>Group 5 (everyday apps)</td>
+<td>BALMUDA Phone and its Scheduler app (BALMUDA, Japan, 2021)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Mudita</strong></td>
+<td>Yes</td>
+<td><strong>Step 422</strong>: <em>Offline day</em>: one switch or a
+schedule turns off the network, notifications and feeds for set hours;
+alarms and calls from favourites stay. Adds a calm, E Ink-friendly
+<em>Paper</em> look (no animation, few redraws). Builds on the Calm
+level (404), does not repeat it</td>
+<td>Group 5</td>
+<td>Mudita Pure (Mudita, Poland, 2021); Mudita Kompakt offline mode
+(2024); Light Phone II (2019)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>Nothing</strong></td>
+<td>Yes, the look; lights are concept</td>
+<td><strong>Step 423</strong>: <em>Dot look</em>: dot-matrix font,
+monochrome widgets, one red accent; a thin light strip on the Bar that
+shows notifications and progress (on a PC on screen, keyboard LEDs
+optional through OpenRGB). Real Glyph lights on a case go to Group
+6</td>
+<td>Group 4</td>
+<td>Nothing Phone (1), Glyph Interface and the dot-matrix Nothing OS
+style (Nothing, London, 2022)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><strong>Puma Phone</strong></td>
+<td>Partly</td>
+<td><strong>Step 425</strong>: <em>Energy</em> page in Meter: power draw
+(RAPL on x86, the PMIC on a Pi), battery or UPS, an <em>Eco</em>
+profile. Solar charging is concept hardware (NeoPocket)</td>
+<td>Group 5; also feeds row 13</td>
+<td>Puma Phone with a solar panel (Sagem Wireless and Puma, 2010)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><strong>OpenGL</strong></td>
+<td>Yes, already planned</td>
+<td>Nothing new: Vulkan 1.4 base, OpenGL through Zink, the compatibility
+path (OpenGL 2.1), step 407</td>
+<td>Groups 1 and 5</td>
+<td>Mesa Zink (2018)</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><strong>Warp3D</strong></td>
+<td>Yes, in the Amiga layer</td>
+<td><strong>Step 426</strong>: Warp3D and MiniGL calls of Amiga programs
+mapped to OpenGL (then Vulkan through Zink); part of the AmigaOS feature
+set, which has no number yet</td>
+<td>Group 5, after the AROS layer</td>
+<td>Warp3D (Haage &amp; Partner, AmigaOS, 1998); MiniGL (Hyperion,
+AmigaOS, early 2000s, to be checked); Warp3D Nova (AmigaOS 4.1,
+2016)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><strong>Intel Arc</strong></td>
+<td>Yes, already top priority</td>
+<td>Nothing new: the owner's Arc B580 (xe driver, Linux 6.12+), 1920 ×
+1080 fallback, AV1 encode in steps 286 to 291</td>
+<td>Group 1</td>
+<td>Intel Arc Alchemist (2022), Battlemage B580 (December 2024)</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><strong>Hollywood</strong></td>
+<td>Yes, as a mode of Neo BASIC</td>
+<td><strong>Step 427</strong>: <em>Show mode</em>: one script makes a
+presentation, kiosk or small game with sprites, sound and video, and
+exports a program for NBPOS and Linux. Hollywood itself is commercial;
+its Linux version can run in the Linux box</td>
+<td>Group 5, after Neo BASIC 258 to 269</td>
+<td>Hollywood (Andreas Falkenhahn, Airsoft Softwair, Amiga, 2002);
+AmigaVision (Commodore, 1990); Scala Multimedia (Amiga, 1990s)</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><strong>ARM for Africa, Asia and Latin America</strong></td>
+<td>Yes, but ARM is <strong>untested</strong></td>
+<td><strong>Step 428</strong>: <em>Neo Everywhere</em> profile on cheap
+ARM boards: offline knowledge pack (Kiwix: Wikipedia and lessons),
+updates from a USB stick and small delta updates on slow links, a data
+saver, language packs first for Swahili, Hausa, Yoruba, Amharic, Hindi,
+Bengali, Indonesian, Vietnamese, Spanish, Portuguese and Quechua, one
+shared classroom computer, and the Energy page (425) for solar or
+battery power. Offline Open Translation helps here</td>
+<td>Docs now; code in Group 5 after an ARM tester reports</td>
+<td>One Laptop per Child XO (OLPC, 2007); Raspberry Pi (2012); Kiwix
+(2007); Endless OS (Endless, 2016); RACHEL offline server (World
+Possible, 2010s, to be checked)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><strong>3dfx easter egg</strong></td>
+<td>Yes, small</td>
+<td><strong>Step 429</strong>: <code>VOODOO</code> in Neo DOS: a
+spinning, drawn <em>Neo 3D</em> splash in the style of a 1990s 3D card,
+the line <em>SLI: two Dijanas draw every other line</em>, and a wink to
+the Glide retro mode. No 3dfx logo or trademark art</td>
+<td>Group 4 (eggs)</td>
+<td>3dfx Voodoo Graphics start splash (3dfx Interactive, PC, 1996);
+Voodoo2 SLI (1998)</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><strong>Retro slogans</strong></td>
+<td>Yes, small</td>
+<td><strong>Step 430</strong>: a <em>slogan of the day</em> in About, at
+boot and in one screensaver, in the voice of 1980s ads, all Neo's own
+lines (Neo Zen and the leitmotiv stay as they are; Osternostalgie keeps
+its own lines in 412)</td>
+<td>Group 4</td>
+<td>"Only Amiga makes it possible" (Commodore, 1980s); "Power Without
+the Price" (Atari, 1985); Sinclair QL ads (1984)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="proposed-phases">Proposed phases</h2>
+<table>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>Steps</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Now</strong> (Group 1 and 2)</td>
+<td>none new</td>
+<td>The ISO test on the owner's PC (Arc B580) comes first</td>
+</tr>
+<tr class="even">
+<td><strong>With the themes</strong> (Group 4)</td>
+<td>419, 420, 421, 423, 429, 430</td>
+<td>They need the compositor and Theme Central (382 to 385); 420 waits
+for DJ Nick's permission</td>
+</tr>
+<tr class="odd">
+<td><strong>Everyday apps and calm</strong> (Group 5, early)</td>
+<td>422, 424, 425</td>
+<td>Small, useful on every PC, no new hardware</td>
+</tr>
+<tr class="even">
+<td><strong>Advanced</strong> (Group 5, later)</td>
+<td>426, 427</td>
+<td>Need the AROS layer and Neo BASIC first</td>
+</tr>
+<tr class="odd">
+<td><strong>When ARM is tested</strong></td>
+<td>428</td>
+<td>ARM stays <em>untested, unfixed</em> until a Pi 5 or other ARM
+tester reports</td>
+</tr>
+<tr class="even">
+<td><strong>Concept hardware</strong> (Group 6)</td>
+<td>none</td>
+<td>Glyph lights, solar panel, E Ink NeoPocket, small case</td>
+</tr>
+</tbody>
+</table>
+<p>New steps together: about <strong>19 person-months</strong> (419: 2,
+420: 1, 421: 1, 422: 1, 423: 1.5, 424: 1, 425: 1, 426: 3, 427: 3, 428:
+4, 429: 0.2, 430: 0.3). Not yet added to the 5 350 pm estimate. Each
+one, once approved, follows the usual rule: documentation SR and EN, the
+Unique / Inspired features list, the roadmap, and a demo page and video
+at the next milestone.</p>
+</body>
+</html>

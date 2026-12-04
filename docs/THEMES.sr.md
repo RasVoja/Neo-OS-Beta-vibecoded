@@ -279,7 +279,7 @@ Za one koji prelamaju strane: čist, minimalistički, precizan radni prostor.
 | --- | --- | --- | --- |
 | P1 | **Bela strana na sivoj podlozi** | Dokumenti su bele strane na svetlosivoj podlozi; bez pozadinske slike, bez šarenih okvira | Calamus (Ditek i DMC, Atari ST, 1987) |
 | P2 | **Precizni paneli alata** | Paneli alata usidreni sa strane, polja za brojeve u mm, pt i ciceru, male tačne ikone | Calamus i Calamus SL (Atari ST, 1987 i 1990-e; treba proveriti) |
-| P3 | **Lenjiri i vođice** | Lenjiri, vođice i mreža osnovnih linija u prikazu strane u Peru i u PhotoCraft-u, tankim mirnim linijama | Calamus (1987); Atari ST kao DTP mašina (kraj 1980-ih) |
+| P3 | **Lenjiri i vođice** | Lenjiri, vođice i mreža osnovnih linija u prikazu strane u Peru i u NeoPhoto-u, tankim mirnim linijama | Calamus (1987); Atari ST kao DTP mašina (kraj 1980-ih) |
 | P4 | **Boja ostaje verna** | Sama tema je neutralno siva i bela, pa nikad ne boji ono što vidiš na slici ili strani | DTP praksa (od 1980-ih) |
 
 ### Ideje za podrazumevani izgled (predlog, nije odlučeno)
@@ -429,7 +429,7 @@ Takođe planirano zajedno sa demoom za Neo BASIC ([NEO-BASIC.sr.md](NEO-BASIC.sr
 | 321 | Inje: zamućeni paneli, pokretač preko celog ekrana, dva režima doka, bočni kontrolni panel, animacije sa proverom *Smanjeno kretanje* |
 | 322 | GEM Look: sivi i zeleni sto, GEM prozori i dugmad, meniji koji se spuste na dodir, font Neo GEM, dodiri TOS-a 2 |
 | 323 | MiNT Look: 3D objekti i ikone u boji, dugme iconify, stilovi naslovne trake i lista prozora |
-| 324 | Štamparski sto: podloga, usidreni paneli alata sa mm, pt i cicerom, lenjiri i vođice u Peru i PhotoCraft-u; zatim svih devet izgleda u biraču tema, strane pomoći, devet kartica u demou tema i video na sledećoj prekretnici |
+| 324 | Štamparski sto: podloga, usidreni paneli alata sa mm, pt i cicerom, lenjiri i vođice u Peru i NeoPhoto-u; zatim svih devet izgleda u biraču tema, strane pomoći, devet kartica u demou tema i video na sledećoj prekretnici |
 | 376 | Lila kontroler: lila paleta sa tamnom varijantom i varijantom za daltoniste, okrugla dugmad u četiri boje sa natpisima, menjanje kartica sa L i R u Neo Kit-u, izborna pozadina nagnutog poda sa proverom *Smanjenog kretanja*, zvuci |
 | 377 | Turbo crna: dva režima u jednom fajlu teme (8 i 16 bita), pozadina sa mrežom i hromirane naslovne trake, Neo širok font naslova, mape kontrolera sa tri i šest dugmadi |
 | 378 | Noćna mačka: paleta sa ljubičastom varijantom, teške ivice i prelazi u kompozitoru, panel maske tastature (maska svakog programa je mali fajl u njegovom paketu), svetlosni šou kao podrazumevani u režimu Koncert |
