@@ -358,6 +358,18 @@ The same as a list: 1) Alt+Shift goes through US, SR and СР; 2) Cyrillic typin
 
 The same as a list: 1) a right click on the desk opens its menu; 2) Language works from it; 3) a window's menu sends it to the Bar; 4) and brings it back; 5) the Menu key and Shift+F10 open and close it; 6) inside a program it stays the program's.
 
+## 4t. The menu bar at the top (3 December 2026, step 614)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the top of the screen | a bar with Neo, Prozor, Izgled, Pomoć; on the right the front window's name |
+| 2 | Click *Izgled*, then *Jezik* | the menu pulls down; the language goes on to the next one |
+| 3 | Hold the right button on *Neo*, move right to *Pomoć* and down to *Prvi koraci*, let go | the menus follow the pointer; the tour opens |
+| 4 | Drag a window up to the top | its title bar stops under the menu bar |
+| 5 | *Izgled* › *Bez trake menija*, then a right click on the desk › *Traka menija gore* | the bar goes, then comes back; both kept after a restart |
+
+The same as a list: 1) the menu bar is at the top; 2) a click opens a menu and an item works; 3) the right button held works the Amiga way; 4) windows stay under the bar; 5) the bar can be turned off and on, and it is kept.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

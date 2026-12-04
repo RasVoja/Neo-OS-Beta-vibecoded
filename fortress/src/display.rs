@@ -416,7 +416,7 @@ pub fn self_test() -> (bool, String) {
     let (dw, dh) = desk();
     let (rx, by) = (dw - WIDTH, dh - HEIGHT);
     let checks = [
-        (0, 0, 0x5A8086u32),            // wallpaper, top
+        (0, 0, 0xFFFFFFu32),            // the menu bar at the top (step 614)
         (300, 120, 0xECECEA),           // the window's title bar
         (300, 215, 0xFFFFFF),           // the window's page
         (404 + rx, 500 + by, 0xFFFFFF), // Dijana's greeting bubble

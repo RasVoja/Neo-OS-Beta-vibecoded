@@ -2843,6 +2843,9 @@ fn set_var(arg: &str) {
             neo_rt::set_look(0);
             println!("Look: Neo Silver");
         }
+        if name.eq_ignore_ascii_case("menubar") {
+            neo_rt::set_menubar(true);
+        }
         if name.eq_ignore_ascii_case("lang") {
             neo_rt::set_language(0);
             println!(
@@ -2865,6 +2868,23 @@ fn set_var(arg: &str) {
         let look = look_number(text);
         neo_rt::set_look(look);
         println!("Look: {} (Neo+L switches it at once)", look_name(look));
+    }
+    // The menu bar at the top (step 614): SETENV menubar off keeps the Bar
+    // alone; anything else shows it.
+    if name.eq_ignore_ascii_case("menubar") {
+        let on = !["off", "no", "0", "isklj", "iskljuceno"].iter().any(|w| text.eq_ignore_ascii_case(w));
+        neo_rt::set_menubar(on);
+        println!(
+            "{}",
+            if on {
+                tr("Traka menija gore: uključena", "Menu bar at the top: on")
+            } else {
+                tr(
+                    "Traka menija gore: isključena (desni klik na radnu površinu je vraća)",
+                    "Menu bar at the top: off (a right click on the desk brings it back)",
+                )
+            }
+        );
     }
     // The desk's language (step 372): SETENV lang en, sr, cyr or both.
     if name.eq_ignore_ascii_case("lang") {

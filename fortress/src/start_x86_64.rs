@@ -754,7 +754,8 @@ fn click_test() -> (bool, alloc::string::String) {
     };
     ok &= double(670, 354);
     resized &= wait_until(100, || px(5, 470) == 0xFFFFFF);
-    ok &= double(100, 14);
+    // (A full window starts under the menu bar, step 614.)
+    ok &= double(100, 24 + 14);
     resized &= wait_until(100, || px(5, 470) == wall && px(rx + 10, ry + 10) == 0xFFFFFF);
     ok &= mouse_to(rx + 20, ry + 30, 1) && mouse_to(rx, ry, 1) && mouse_to(rx, ry, 0);
     // The arrow is drawn there now: move it off the place looked at.
