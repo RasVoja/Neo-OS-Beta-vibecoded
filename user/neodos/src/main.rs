@@ -2802,6 +2802,9 @@ fn bench(arg: &str) {
     println!("{}: {}", tr("Ocena", "Verdict"), tr(line_sr, line_en));
     let _ = (sr, en);
     unsafe { *core::ptr::addr_of_mut!(BENCH_LAST) = results };
+    // The desk shows the marks as bars in *Neo SysInfo* (step 422).
+    let marks = [0, 1, 2, 3].map(|r| bench_mark(&results, r));
+    neo_rt::show_sysinfo(cores, marks);
     let _ = neo_rt::unmap(a);
     let _ = neo_rt::unmap(b);
     if save {

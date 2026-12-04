@@ -41,3 +41,15 @@ Ukupno oko **2,2 čovek-meseca**. Sledeći slobodan korak posle ovoga: 425.
 | 421 | `BENCH SAVE` upisuje `bench-result.txt` na DH0: (RAM: kad DH0: ne može da se piše): verzija, model procesora, jezgra, niti, memorija, 13 rezultata, ocena; bez imena, serijskih brojeva i adresa. Javni repo dobija `bench-results/` sa uputstvom na SR i EN i prvim fajlom (QEMU, 4 procesora) |
 
 Sledeće: 422 prozor *Neo SysInfo*, 423 deo na način sysbench-a, 424 stranica u Pomoći i demo.
+
+## Kodirano (4. decembar 2026): korak 422
+
+| Deo | Urađeno sada |
+| --- | --- |
+| Prozor | *Neo SysInfo* se otvara sam kad `BENCH` završi (Dijana: „BENCH je gotov: Neo SysInfo."); to je strana prozora Dobrodošli, pa prati trenutni izgled (Srebrni, ICE, Sivi ured, Srbija) |
+| Podaci | Model procesora i red o mašini (jezgra, niti, RAM) iz sistema |
+| Trake | *Ovaj PC* u boji naglaska, pa QEMU (CI), Raspberry Pi 5, AMD Zen 2 i Intel 10. gen, sve u jedinicama Pi 5 (Pi 5 = 1.0x), svaka sa brojem |
+| Meni | Neo › *Neo SysInfo* u traci menija gore pokazuje poslednje rezultate; pre prvog BENCH-a ukuca `BENCH` u Neo DOS, i prozor se otvori kad završi |
+| Jezik | Natpisi na jednom jeziku (SR ili EN), i u dvojezičnom režimu |
+
+Memorija i diskovi u prozoru, i doterivanje po temi, dolaze sa 424. Sledeće: 423 deo na način sysbench-a.

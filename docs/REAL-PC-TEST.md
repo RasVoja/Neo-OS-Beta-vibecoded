@@ -450,6 +450,16 @@ The same as a list: 1) three new sounds; 2) the frula at start; 3) Kolo after th
 
 The same as a list: 1) every test against a Pi 5 with a word; 2) one mark per reference machine; 3) BENCH SAVE writes the file; 4) the file is anonymous. **Please send the file** (or a photo): it becomes the first measured line for your PC.
 
+## 4ab. The Neo SysInfo window (4 December 2026, step 422)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BENCH`, wait for the verdict | the *Neo SysInfo* window opens by itself, with your processor at the top |
+| 2 | Look at the bars | *This PC* in colour, then QEMU, Pi 5, Zen 2, Intel, each with a number such as `3.1x` |
+| 3 | Close it, then Neo › Neo SysInfo in the menu bar | the same window comes back without a new BENCH |
+
+The same as a list: 1) the window opens after BENCH; 2) bars against the four references; 3) the Neo menu brings it back. **A photo of the window** on your PC helps most.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

@@ -41,3 +41,15 @@ Total about **2.2 person-months**. Next free step after this: 425.
 | 421 | `BENCH SAVE` writes `bench-result.txt` to DH0: (RAM: when DH0: is read-only): build, processor model, cores, threads, memory, the 13 results, the mark; no names, serials or addresses. The public repo gets `bench-results/` with a how-to in SR and EN and the first file (QEMU, 4 processors) |
 
 Next: 422 the *Neo SysInfo* window, 423 the sysbench-style part, 424 Help page and demo.
+
+## Coded (4 December 2026): step 422
+
+| Part | Done now |
+| --- | --- |
+| Window | *Neo SysInfo* opens by itself when `BENCH` ends (Dijana: "BENCH is done: Neo SysInfo."); it is a page of the Welcome window, so it follows the current look (Silver, ICE, Grey Office, Srbija) |
+| Facts | The processor model and the machine line (cores, threads, RAM) from the system |
+| Bars | *This PC* in the accent colour, then QEMU (CI), Raspberry Pi 5, AMD Zen 2 and Intel 10th gen, all in Pi 5 units (Pi 5 = 1.0x), each with its number |
+| Menu | Neo › *Neo SysInfo* in the menu bar at the top shows the last results; before any BENCH it types `BENCH` into Neo DOS, and the window opens when it ends |
+| Language | Labels in one language (SR or EN), also in the two-language mode |
+
+Memory and volumes in the window, and a close look per theme, come with 424. Next: 423 the sysbench-style part.
