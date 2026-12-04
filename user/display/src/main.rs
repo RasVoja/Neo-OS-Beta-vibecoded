@@ -1530,6 +1530,8 @@ enum MAct {
     Neo(usize),
     Win(usize),
     BarOff,
+    /// Речник (step 597): the word of the day in Neo DOS.
+    Recnik,
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
     (("Neo", "Neo"), &[MAct::Neo(0), MAct::Neo(1), MAct::Neo(RESTART_ITEM), MAct::Neo(RESTART_ITEM + 1)]),
@@ -1545,7 +1547,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::BarOff,
         ],
     ),
-    (("Pomoć", "Help"), &[MAct::Neo(2), MAct::Neo(TOUR_ITEM)]),
+    (("Pomoć", "Help"), &[MAct::Neo(2), MAct::Neo(TOUR_ITEM), MAct::Recnik]),
 ];
 const MBAR_MENU_W: i32 = 320;
 
@@ -1618,6 +1620,11 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Bez trake menija");
             (t, "Menu bar off")
+        }
+        MAct::Recnik => {
+            let mut t = lang::Txt::new();
+            t.push("Rečnik");
+            (t, "Dictionary")
         }
     }
 }
@@ -3582,6 +3589,20 @@ fn neo_main() -> i64 {
                                     }
                                 }
                                 Some(MAct::BarOff) => keep_menubar(false),
+                                Some(MAct::Recnik) => {
+                                    // The joke dictionary's word of the day
+                                    // (step 597), in Neo DOS, in front.
+                                    if let Some(i) = desk.neodos() {
+                                        if let Some(r) = desk.bring_back(i) {
+                                            add(r);
+                                        }
+                                    }
+                                    for b in b"recnik dana\r" {
+                                        let _ = neo_rt::type_to_console(FOCUS, *b);
+                                    }
+                                    dog.say("Reč dana čeka u Neo DOS-u.", "The word of the day is in Neo DOS.");
+                                    add(union(dog_at(), bubble_at()));
+                                }
                                 None => {}
                             }
                             if chosen.is_none() {

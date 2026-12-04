@@ -1136,6 +1136,17 @@ read_only_disk
 [ "$status" -eq 33 ] || fail "Menu bar: exit status $status, expected 33"
 expect "^Language: English (a click on the Bar's time switches it)"
 expect "^Menu bar at the top: off (a right click on the desk brings it back)"
+# Step 597: Help › Rečnik in the menu bar types RECNIK DANA into Neo DOS.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -183 -296}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Help Recnik: exit status $status, expected 33"
+expect "^BOOT:> recnik dana"
+expect "^Word of the day: "
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds
