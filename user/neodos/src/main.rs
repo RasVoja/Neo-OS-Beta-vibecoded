@@ -4951,13 +4951,19 @@ fn tour(arg: &str) {
     let arg = arg.trim();
     if arg.eq_ignore_ascii_case("done") || arg.eq_ignore_ascii_case("off") {
         setenv("save tour done");
-        println!("The tour will not open at the start. TOUR, Help or Neo menu > First steps show it.");
+        println!(
+            "{}",
+            tr(
+                "Obilazak se neće otvarati na startu. TOUR, Pomoć ili Neo meni > Prvi koraci ga pokazuju.",
+                "The tour will not open at the start. TOUR, Help or Neo menu > First steps show it."
+            )
+        );
     } else if arg.eq_ignore_ascii_case("again") || arg.eq_ignore_ascii_case("on") {
         unsetenv("save tour");
-        println!("The tour opens again at the next start.");
+        println!("{}", tr("Obilazak se opet otvara na sledećem startu.", "The tour opens again at the next start."));
     } else if arg.is_empty() {
         if neo_rt::start_tour() {
-            println!("The first-steps tour is on the desk.");
+            println!("{}", tr("Obilazak Prvi koraci je na radnoj površini.", "The first-steps tour is on the desk."));
         } else {
             println!("TOUR needs the desk, and the desk is not running.");
         }

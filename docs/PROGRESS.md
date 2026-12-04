@@ -3303,3 +3303,15 @@ Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
 - Queue item 7 (Neo SysInfo, a comparable BENCH, steps 419 to 424) is done. Next in the queue: item 8, the test list merged with the ISO.
 - About 40 hours.
 
+
+## S-153 report on the Threadripper: sound and the tour line (4 December 2026)
+
+The owner's photos of ISO S-153 on the WRX80 (4 December 2026).
+
+| Seen | Fixed now |
+| --- | --- |
+| `SOUND`: "the HD Audio controller is not usable: no codec answered" | The wait for codecs after the link reset was counted in loop rounds, about 40 microseconds on a fast Zen 2 instead of the 521 the HD Audio spec asks for. Every round now takes at least a microsecond (I/O port 0x80), the first millisecond is waited in full, then up to 50 ms for the codecs; old "codec here" bits are cleared first. When no controller works, `SOUND` names each one (`1022:1487 …; 8086:…`), since the board's Realtek and the Arc B580's HDMI audio are both HD Audio |
+| `TOUR DONE` answered in English in the Serbian and Cyrillic languages | The three TOUR lines are in SR, Cyrillic and EN |
+
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p points 7 to 9 again (SOUND, SOUND TEST, BOOTLOG sound).
+- About 30 hours.

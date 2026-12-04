@@ -138,14 +138,30 @@ fn set32(regs: usize, off: usize, v: u32) {
     unsafe { write_volatile((regs + off) as *mut u32, v) }
 }
 
-/// Waits until `done` holds, about `us` microseconds at most (counted in
-/// register reads, so it works before the timer runs).
+/// Waits until `done` holds, `us` microseconds at most. Timed by the
+/// processor's time stamp counter once it is calibrated; before that, by
+/// counting rounds, which is far too short on a fast PC (the owner's
+/// Threadripper said "no codec answered", 4.12.2026), so every round then
+/// also takes at least a microsecond on the slow I/O port 0x80.
 fn wait(us: u64, mut done: impl FnMut() -> bool) -> bool {
+    if let Some(t0) = crate::arch::boot_us() {
+        loop {
+            if done() {
+                return true;
+            }
+            let now = crate::arch::boot_us().unwrap_or(t0 + us);
+            if now.saturating_sub(t0) >= us {
+                return done();
+            }
+            core::hint::spin_loop();
+        }
+    }
     for _ in 0..us.max(1) {
         if done() {
             return true;
         }
-        core::hint::spin_loop();
+        // An ISA port write takes about a microsecond on every PC.
+        unsafe { core::arch::asm!("out 0x80, al", in("al") 0u8, options(nomem, nostack)) };
     }
     done()
 }
@@ -163,7 +179,10 @@ impl Hda {
         f.enable(0x6);
         let bar = f.mem_bar(0).ok_or("no register block")?;
         let regs = pci::map(bar)?;
-        // Out of reset and into it again, so every codec starts fresh.
+        // Old "codec is here" bits are cleared (they are write-1-to-clear),
+        // then the link goes into reset and out again, so every codec
+        // starts fresh and says it is there.
+        set16(regs, STATESTS, 0x7FFF);
         set32(regs, GCTL, reg32(regs, GCTL) & !1);
         if !wait(100_000, || reg32(regs, GCTL) & 1 == 0) {
             return Err("the controller did not enter reset");
@@ -172,8 +191,13 @@ impl Hda {
         if !wait(100_000, || reg32(regs, GCTL) & 1 == 1) {
             return Err("the controller did not leave reset");
         }
-        // Codecs say they are there within 521 us after the reset.
-        wait(2_000, || false);
+        // Codecs say they are there within 521 us after the reset (the
+        // HD Audio spec); some Realtek codecs take longer, so up to 50 ms,
+        // and a little more after the first one for the others.
+        wait(1_000, || false);
+        if wait(50_000, || reg16(regs, STATESTS) & 0x7FFF != 0) {
+            wait(2_000, || false);
+        }
         let present = reg16(regs, STATESTS) & 0x7FFF;
         let gcap = reg16(regs, GCAP);
         let inputs = (gcap >> 8 & 0xF) as usize;
@@ -521,7 +545,7 @@ static SOUND: SpinLock<Option<Hda>> = SpinLock::new(None);
 /// playing sleeps and a spin lock must not be held across a sleep.
 static PLAYING: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// Why there is no sound, when a controller was found but did not work.
-static TROUBLE: SpinLock<Option<&'static str>> = SpinLock::new(None);
+static TROUBLE: SpinLock<Option<String>> = SpinLock::new(None);
 
 /// Looks for an HD Audio controller and sets up the first one that
 /// answers. Returns None without one, otherwise the boot log's line.
@@ -530,8 +554,11 @@ pub fn init() -> Option<String> {
     if funcs.is_empty() {
         return None;
     }
-    let mut error = "no usable HD Audio controller";
+    // A PC often has more than one (the board's, and the graphics card's
+    // for HDMI): each is tried, and each one's trouble is told.
+    let mut error = String::new();
     for f in funcs {
+        let id = f.id;
         match Hda::init(f) {
             Ok(h) => {
                 let mut text = String::new();
@@ -539,11 +566,17 @@ pub fn init() -> Option<String> {
                 *SOUND.lock() = Some(h);
                 return Some(text);
             }
-            Err(e) => error = e,
+            Err(e) => {
+                if !error.is_empty() {
+                    error.push_str("; ");
+                }
+                let _ = write!(error, "{:04x}:{:04x} {}", id & 0xFFFF, id >> 16, e);
+            }
         }
     }
+    let line = alloc::format!("Sound: HD Audio controller found but not usable: {}.\n", error);
     *TROUBLE.lock() = Some(error);
-    Some(alloc::format!("Sound: HD Audio controller found but not usable: {}.\n", error))
+    Some(line)
 }
 
 /// What `SOUND` in Neo DOS shows.
@@ -554,7 +587,7 @@ pub fn listing() -> String {
         None if PLAYING.load(Ordering::Relaxed) => {
             let _ = writeln!(text, "Sound: playing just now.");
         }
-        None => match *TROUBLE.lock() {
+        None => match TROUBLE.lock().as_deref() {
             Some(e) => {
                 let _ = writeln!(text, "Sound: the HD Audio controller is not usable: {}.", e);
             }
