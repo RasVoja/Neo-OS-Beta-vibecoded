@@ -53,3 +53,30 @@ Sledeće: 422 prozor *Neo SysInfo*, 423 deo na način sysbench-a, 424 stranica u
 | Jezik | Natpisi na jednom jeziku (SR ili EN), i u dvojezičnom režimu |
 
 Memorija i diskovi u prozoru, i doterivanje po temi, dolaze sa 424. Sledeće: 423 deo na način sysbench-a.
+
+## Kodirano (4. decembar 2026): korak 423
+
+`BENCH STANDARD` (i `BENCH STD`, `BENCH SYSBENCH`) pušta posao sysbench-a 1.0, pa se broj poklapa sa onim što mere korisnici Linuxa. Svaki red se završava Linux komandom za poređenje.
+
+| Test | Šta Neo radi | Linux komanda |
+| --- | --- | --- |
+| cpu, 1 nit | događaja u sekundi; događaj proverava da li je prost svaki broj od 3 do 10000, kao sysbench (u jezgru, hardverski poziv 14) | `sysbench cpu run` |
+| cpu, N niti | isto na svim procesorima odjednom (vidi se kad ih ima više od jednog) | `sysbench cpu --threads=N run` |
+| memorija pisanje / čitanje | isti blok od 1 KiB piše se ili čita ukrug (pa je to, kao u sysbench-u, najbliži keš), MiB/s | `sysbench memory run`, `--memory-oper=read` |
+| threads | put Neo raspoređivača: poruke poslate i primljene kroz port, događaja u sekundi | `sysbench threads run` (nije isti posao; najbliže što Neo ima) |
+| fileio seqwr / seqrd | fajl od 128 KiB upisan na RAM: i pročitan u blokovima od 16 KiB, MiB/s | `sysbench fileio --file-test-mode=seqwr run` (i `seqrd`) |
+
+Isto kao lista: cpu na jednom i na svim procesorima, pisanje i čitanje memorije, threads kao poruke kroz port, fileio na RAM:. Merenja traju četvrt sekunde, ne deset sekundi kao u sysbench-u, pa je nekoliko procenata gore-dole šum. Na ARM-u cpu redovi dolaze kasnije (prvo x86_64).
+
+Sledeće: 424 stranica u Pomoći i demo.
+
+## Kodirano (4. decembar 2026): korak 424, stavka reda 7 gotova
+
+| Deo | Urađeno sada |
+| --- | --- |
+| Prozor Pomoć | Pomoć › Pomoć ima deveti red, **BENCH  Brzina, SysInfo**: klik pušta BENCH, a Neo SysInfo se otvori kad završi |
+| Neo DOS | `HELP` navodi `BENCH`, `BENCH SAVE` i `BENCH STANDARD` na SR i EN |
+| Demo | [neo-sysinfo.html](html/sr/demo/neo-sysinfo.html) (EN: [neo-sysinfo.html](html/en/demo/neo-sysinfo.html)): izaberi mašinu ili brzinu, pusti BENCH ili BENCH STANDARD, vidi redove Neo DOS-a i trake SysInfo-a; na strani sa demoima |
+| Dokumentacija | Ova strana, PROGRESS i REAL-PC-TEST 4aa do 4ac, na SR i EN |
+
+Isto kao lista: red u Pomoći, pomoć u Neo DOS-u, demo u pregledaču, dokumentacija. Video tek na milestone-u (pravilo renderovanja). Za kasnije ostaje: memorija i diskovi u prozoru, i pravi brojevi za Pi 5, Zen 2 i Intel kad testeri pošalju `BENCH SAVE` fajlove.

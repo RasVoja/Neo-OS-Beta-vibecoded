@@ -457,8 +457,18 @@ The same as a list: 1) every test against a Pi 5 with a word; 2) one mark per re
 | 1 | `BENCH`, wait for the verdict | the *Neo SysInfo* window opens by itself, with your processor at the top |
 | 2 | Look at the bars | *This PC* in colour, then QEMU, Pi 5, Zen 2, Intel, each with a number such as `3.1x` |
 | 3 | Close it, then Neo › Neo SysInfo in the menu bar | the same window comes back without a new BENCH |
+| 4 | Help › Help, click the BENCH line (step 424) | BENCH runs in Neo DOS, then the window opens |
 
 The same as a list: 1) the window opens after BENCH; 2) bars against the four references; 3) the Neo menu brings it back. **A photo of the window** on your PC helps most.
+
+## 4ac. BENCH STANDARD, to compare with Linux (4 December 2026, step 423)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BENCH STANDARD` | six or seven lines: cpu (1 thread and all), memory write and read, threads, fileio write and read, each with a number and a Linux command |
+| 2 | If the PC also runs Linux: `sysbench cpu run` there | a number of events a second close to Neo's cpu line (a few percent apart) |
+
+The same as a list: 1) all lines with numbers; 2) the cpu line near Linux's. **A photo of both** says whether Neo's numbers can be trusted.
 
 ## 5. Tell us
 

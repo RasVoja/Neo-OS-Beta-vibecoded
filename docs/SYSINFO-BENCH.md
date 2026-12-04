@@ -53,3 +53,30 @@ Next: 422 the *Neo SysInfo* window, 423 the sysbench-style part, 424 Help page a
 | Language | Labels in one language (SR or EN), also in the two-language mode |
 
 Memory and volumes in the window, and a close look per theme, come with 424. Next: 423 the sysbench-style part.
+
+## Coded (4 December 2026): step 423
+
+`BENCH STANDARD` (also `BENCH STD`, `BENCH SYSBENCH`) runs the work of sysbench 1.0, so a number lines up with what Linux users measure. Each line ends with the Linux command to compare.
+
+| Test | What Neo does | Linux command |
+| --- | --- | --- |
+| cpu, 1 thread | events a second; an event tests every number from 3 to 10000 for a prime, as sysbench does (in the kernel, hardware call 14) | `sysbench cpu run` |
+| cpu, N threads | the same on every processor at once (shown when there is more than one) | `sysbench cpu --threads=N run` |
+| memory write / read | the same 1 KiB block written or read again and again (so, as in sysbench, the nearest cache), MiB/s | `sysbench memory run`, `--memory-oper=read` |
+| threads | Neo's scheduler path: messages sent and received through a port, events a second | `sysbench threads run` (not the same work; the nearest Neo has) |
+| fileio seqwr / seqrd | a 128 KiB file written on RAM: and read back in 16 KiB blocks, MiB/s | `sysbench fileio --file-test-mode=seqwr run` (and `seqrd`) |
+
+The same as a list: cpu on one and on all processors, memory write and read, threads as port messages, fileio on RAM:. Runs are a quarter of a second, not ten seconds as in sysbench, so a few percent either way is noise. On ARM the cpu lines come later (x86_64 first).
+
+Next: 424 the Help page and the demo.
+
+## Coded (4 December 2026): step 424, queue item 7 done
+
+| Part | Done now |
+| --- | --- |
+| Help window | Help › Help has a ninth line, **BENCH  Speed, SysInfo**: a click runs BENCH, and Neo SysInfo opens when it ends |
+| Neo DOS | `HELP` names `BENCH`, `BENCH SAVE` and `BENCH STANDARD` in SR and EN |
+| Demo | [neo-sysinfo.html](html/en/demo/neo-sysinfo.html) (SR: [neo-sysinfo.html](html/sr/demo/neo-sysinfo.html)): pick a machine or a speed, run BENCH or BENCH STANDARD, see the Neo DOS lines and the SysInfo bars; listed on the demos page |
+| Docs | This page, PROGRESS and REAL-PC-TEST 4aa to 4ac, in SR and EN |
+
+The same as a list: a Help line, the Neo DOS help, a demo in the browser, docs. Video only at a milestone (render rule). What stays for later: memory and volumes in the window, and the real numbers for Pi 5, Zen 2 and Intel once testers send `BENCH SAVE` files.

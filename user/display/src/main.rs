@@ -2151,7 +2151,7 @@ const SYSINFO_REFS: [&str; 4] = ["QEMU (CI)", "Raspberry Pi 5", "AMD Zen 2", "In
 /// The Help page (the owner's report, 30.11.2026: "make it useful"): a
 /// click on a line runs its command in Neo DOS, in front.
 /// The first line starts the first-steps tour (step 142) on the desk.
-const HELP_CMDS: [(&str, &str); 8] = [
+const HELP_CMDS: [(&str, &str); 9] = [
     ("TOUR     Prvi koraci · First steps", "tour"),
     ("VER ALL  Verzije · Versions", "ver all"),
     ("MEM      Memorija · Memory", "mem"),
@@ -2159,9 +2159,10 @@ const HELP_CMDS: [(&str, &str); 8] = [
     ("PROCS    Procesi · Processes", "procs"),
     ("CPU      Procesori · Processors", "cpu"),
     ("BOOTLOG  Dnevnik · Boot log", "bootlog"),
+    ("BENCH    Brzina, SysInfo · Speed", "bench"),
     ("HELP     Sve komande · All commands", "help"),
 ];
-const HELP_ROW: i32 = 20;
+const HELP_ROW: i32 = 18;
 fn help_top(y: i32) -> i32 {
     y + 44
 }

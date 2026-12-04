@@ -2217,7 +2217,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2240,7 +2240,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -2480,7 +2480,14 @@ fn ticks() -> (u64, u64) {
 
 /// One BENCH test: runs `round` (which moves the bytes it returns) for
 /// a quarter of a second and gives MB/s (1 MB = 1 000 000 bytes).
-fn bench_run(mut round: impl FnMut() -> u64) -> u64 {
+fn bench_run(round: impl FnMut() -> u64) -> u64 {
+    let (units, micros) = bench_time(round);
+    units / micros.max(1)
+}
+
+/// Runs `round` for a quarter of a second; gives the units it returned
+/// and the microseconds it took.
+fn bench_time(mut round: impl FnMut() -> u64) -> (u64, u64) {
     // Start on a tick's edge, so the 10 ms steps do not skew short runs.
     let (t0, hz) = ticks();
     let mut start = t0;
@@ -2494,8 +2501,7 @@ fn bench_run(mut round: impl FnMut() -> u64) -> u64 {
         bytes += round();
         now = ticks().0;
     }
-    let micros = (now - start) * 1_000_000 / hz;
-    bytes / micros.max(1)
+    (bytes, ((now - start) * 1_000_000 / hz).max(1))
 }
 
 /// The tests BENCH runs: ten of memory (MB/s) and three of the processor
@@ -2671,8 +2677,14 @@ fn int_round() -> u64 {
 /// (Linux, 2006), sysbench (Linux, 2004).
 fn bench(arg: &str) {
     let save = arg.trim().eq_ignore_ascii_case("save") || arg.trim().eq_ignore_ascii_case("sacuvaj");
+    if ["standard", "std", "sysbench", "standardni"].iter().any(|w| arg.trim().eq_ignore_ascii_case(w)) {
+        bench_standard();
+        return;
+    }
     if !arg.trim().is_empty() && !save {
-        println!("BENCH [SAVE]  (SAVE also writes an anonymous result file)");
+        println!(
+            "BENCH [SAVE | STANDARD]  (SAVE also writes an anonymous result file; STANDARD runs the work of sysbench)"
+        );
         return;
     }
     const PAGES: u64 = 4096; // 16 MiB, the largest share
@@ -2810,6 +2822,162 @@ fn bench(arg: &str) {
     if save {
         bench_save(&results, cores);
     }
+}
+
+/// A value times 100 as text with two decimals ("312.45").
+fn fixed2(v: u64, buf: &mut [u8; 24]) -> &str {
+    let mut n = [0u8; 20];
+    let whole = number_text(v / 100, &mut n);
+    let k = whole.len();
+    buf[..k].copy_from_slice(whole.as_bytes());
+    buf[k] = b'.';
+    buf[k + 1] = b'0' + (v / 10 % 10) as u8;
+    buf[k + 2] = b'0' + (v % 10) as u8;
+    core::str::from_utf8(&buf[..k + 3]).unwrap_or("?")
+}
+
+/// BENCH STANDARD (step 423): the work of sysbench 1.0, so a number lines
+/// up with what Linux users measure: cpu (primes to 10000, one thread and
+/// one per processor), memory (1 KiB blocks, write and read), threads
+/// (here: messages through a port, Neo's scheduler path) and fileio
+/// (sequential write and read of 128 KiB on RAM:). Runs are a quarter of a
+/// second, not sysbench's ten, so expect a few percent of noise.
+/// Inspired by: sysbench by Alexey Kopytov (Linux, 2004).
+fn bench_standard() {
+    println!("BENCH STANDARD: the work of sysbench 1.0, in short runs; compare with the Linux command at the end of each line.");
+    let line = |what: &str, unit: &str, v: u64, cmd: &str| {
+        let mut b = [0u8; 24];
+        println!("  {:<34} {:<9} {:>10}  sysbench {}", what, unit, fixed2(v, &mut b), cmd);
+    };
+    // cpu: the kernel runs the events on one and on every processor.
+    let mut buf = [0u8; 128];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_BENCH_PRIMES, &mut buf).unwrap_or(0);
+    let text = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");
+    let field = |k: &str| {
+        text.split_whitespace().find_map(|w| w.strip_prefix(k)).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0)
+    };
+    let cores = field("cores=");
+    if cores == 0 {
+        println!("  cpu: comes later on this processor family (x86_64 PCs first)");
+    } else {
+        line("cpu, primes to 10000, 1 thread", "events/s", field("one="), "cpu run");
+    }
+    if cores > 1 {
+        let mut what = [0u8; 48];
+        let mut num = [0u8; 20];
+        let mut k = 0;
+        for part in ["cpu, primes to 10000, ", number_text(cores, &mut num), " threads"] {
+            what[k..k + part.len()].copy_from_slice(part.as_bytes());
+            k += part.len();
+        }
+        let mut cmd = [0u8; 40];
+        let mut c = 0;
+        for part in ["cpu --threads=", number_text(cores, &mut num), " run"] {
+            cmd[c..c + part.len()].copy_from_slice(part.as_bytes());
+            c += part.len();
+        }
+        line(
+            core::str::from_utf8(&what[..k]).unwrap_or(""),
+            "events/s",
+            field("all="),
+            core::str::from_utf8(&cmd[..c]).unwrap_or(""),
+        );
+    }
+    // memory: sysbench writes (or reads) the same 1 KiB block again and
+    // again, so this is the processor's nearest cache, as there.
+    let mib_x100 = |(bytes, us): (u64, u64)| bytes * 100 * 1_000_000 / 1_048_576 / us;
+    let mut block = [0u64; 128];
+    let w = bench_time(|| {
+        for r in 0..1024u64 {
+            for (i, x) in block.iter_mut().enumerate() {
+                *x = r ^ i as u64;
+            }
+            core::hint::black_box(&mut block);
+        }
+        1024 * 1024
+    });
+    line("memory, write, block 1K", "MiB/s", mib_x100(w), "memory run");
+    let r = bench_time(|| {
+        let mut sum = 0u64;
+        for _ in 0..1024 {
+            for x in core::hint::black_box(&block).iter() {
+                sum = sum.wrapping_add(*x);
+            }
+        }
+        core::hint::black_box(sum);
+        1024 * 1024
+    });
+    line("memory, read, block 1K", "MiB/s", mib_x100(r), "memory --memory-oper=read run");
+    // threads: sysbench's threads test is the scheduler's path; Neo's is
+    // a message through a port, sent and received.
+    match neo_rt::new_port(64) {
+        Ok(port) => {
+            let (events, us) = bench_time(|| {
+                for i in 0..64 {
+                    let _ = neo_rt::try_send(port, 1, i, 0);
+                }
+                let mut got = 0;
+                while let Ok(Some(_)) = neo_rt::try_recv(port) {
+                    got += 1;
+                }
+                got
+            });
+            let _ = neo_rt::close(port);
+            line("threads (messages through a port)", "events/s", events * 100_000_000 / us, "threads run");
+        }
+        Err(_) => println!("  threads: no port free"),
+    }
+    // fileio: sequential write and read of 128 KiB on RAM: (a file is
+    // written in one go, at most 256 KiB), 16 KiB blocks for the read
+    // (sysbench's default block size).
+    const SIZE: usize = 128 << 10;
+    let name = "bench-fileio.tmp";
+    let ram = VOLUMES[2].1;
+    let Ok(h) = neo_rt::share((SIZE as u64 + 4096) / 4096) else {
+        println!("  fileio: not enough free memory");
+        return;
+    };
+    let Ok(at) = neo_rt::map_device(h) else {
+        let _ = neo_rt::close(h);
+        println!("  fileio: not enough free memory");
+        return;
+    };
+    let _ = neo_rt::close(h);
+    let all = unsafe { core::slice::from_raw_parts_mut(at, SIZE + name.len()) };
+    all[..name.len()].copy_from_slice(name.as_bytes());
+    for (i, x) in all[name.len()..].iter_mut().enumerate() {
+        *x = (i * 13 + i / 4096) as u8;
+    }
+    let mut ok = true;
+    let wr = bench_time(|| match neo_rt::put(ram, all, name.len()) {
+        Ok(_) => SIZE as u64,
+        Err(_) => {
+            ok = false;
+            SIZE as u64
+        }
+    });
+    if ok {
+        line("fileio, seqwr, 128 KiB on RAM:", "MiB/s", mib_x100(wr), "fileio --file-test-mode=seqwr run");
+        let rd = bench_time(|| {
+            let Ok(f) = neo_rt::open(ram, name) else { return 0 };
+            let mut chunk = [0u8; 16384];
+            let mut off = 0u64;
+            while let Ok(n) = neo_rt::read(f, &mut chunk, off) {
+                if n == 0 {
+                    break;
+                }
+                off += n as u64;
+            }
+            let _ = neo_rt::close(f);
+            off
+        });
+        line("fileio, seqrd, 128 KiB on RAM:", "MiB/s", mib_x100(rd), "fileio --file-test-mode=seqrd run");
+        let _ = neo_rt::remove(ram, name);
+    } else {
+        println!("  fileio: RAM: has no room for 128 KiB");
+    }
+    let _ = neo_rt::unmap(at);
+    println!("A sysbench run on Linux takes 10 s a test; these take a quarter of a second, so a few percent either way is noise.");
 }
 
 /// BENCH SAVE (step 421): a small text file anyone can send, with no

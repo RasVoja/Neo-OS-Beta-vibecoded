@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo SysInfo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0ec;--panel:#f8f9f6;--fg:#1b2125;--muted:#56616a;--line:#cfd4cd;--accent:#0d6f78;--amber:#c86f00;--soft:#e2e6e0;--bar:#56616a;
+ --font-display:"Chakra Petch","Bahnschrift",system-ui,sans-serif;--font-body:"IBM Plex Sans",system-ui,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--soft:#252b2f;--bar:#7d8a92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131719;--panel:#1b2023;--fg:#e4e8e5;--muted:#9aa5ac;--line:#2e363a;--accent:#4fb7bf;--amber:#f2a33a;--soft:#252b2f;--bar:#7d8a92;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 40px;display:grid;gap:16px}
+.back{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+h1{font-family:var(--font-display);font-size:clamp(26px,4vw,38px);margin:4px 0 0;line-height:1.05}
+.lead{margin:6px 0 0;color:var(--muted);max-width:72ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:600 13px var(--font-body);border:0;background:transparent;color:var(--fg);padding:8px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.btn{font:600 13px var(--font-body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.btn.pri{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.btn:disabled{opacity:.5}
+label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.win h2{margin:0;font:600 13px var(--font-mono);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft);display:flex;justify-content:space-between}
+.body{padding:14px 16px}
+.facts{font:13px var(--font-mono);margin-bottom:10px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) 48px;gap:10px;align-items:center;font:13px var(--font-mono);margin:6px 0}
+.row .track{height:12px;background:var(--soft);border-radius:2px;overflow:hidden}
+.row .fill{height:100%;background:var(--bar);width:0;transition:width .6s ease}
+.row.me{color:var(--accent);font-weight:600}.row.me .fill{background:var(--accent)}
+.row .v{text-align:right}
+.foot{font:12px var(--font-mono);color:var(--muted);margin-top:10px}
+.dos{font:12.5px/1.45 var(--font-mono);background:#10181b;color:#d7e3e0;padding:12px;min-height:320px;max-height:420px;overflow:auto;white-space:pre;border-radius:0 0 6px 6px}
+.say{font-size:13px;color:var(--amber);min-height:20px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.how h3{margin:0 0 4px;font:600 14px var(--font-display)}
+.insp{font-size:12px;color:var(--muted)}
+code{font-family:var(--font-mono)}
+</style>
+<div class="wrap">
+ <div><a class="back" href="neo-demos.html">← All demos</a><h1>Neo SysInfo and BENCH</h1><p class="lead">How the BENCH command and the Neo SysInfo window compare a PC with four reference machines. Pick a machine to play "This PC" and run BENCH; the numbers are the same tables Neo uses.</p></div>
+ <div class="ctl"><span>This PC is</span><div class="seg" id="seg"></div>
+  <label>or set the speed against a Pi 5 <input type="range" id="sp" min="0.1" max="6" step="0.1" value="1"> <span id="spv">1.0x</span></label></div>
+ <div class="ctl"><button class="btn pri" id="go">Run BENCH</button><button class="btn" id="std">Run BENCH STANDARD</button><span class="say" id="say"></span></div>
+ <div class="stage">
+  <div class="win"><h2><span>Neo SysInfo</span><span>▫ ▭ ✕</span></h2><div class="body">
+   <div class="facts" id="facts"></div><div id="bars"></div><div class="foot" id="foot"></div></div></div>
+  <div class="win"><h2><span>Neo DOS</span><span>▫ ▭ ✕</span></h2><div class="dos" id="dos">BOOT:&gt; </div></div>
+ </div>
+ <div class="how"><div><h3>Run</h3><p>Type <code>BENCH</code> in Neo DOS, or pick Neo › Neo SysInfo in the menu bar. It takes about 15 seconds.</p></div><div><h3>Read</h3><p>Every test is set against a Raspberry Pi 5 (1.0x) with a word: snail, tortoise, brisk, quick, rocket. The window shows the Neo mark as bars.</p></div><div><h3>Share</h3><p><code>BENCH SAVE</code> writes <code>bench-result.txt</code> with no names or serials. <code>BENCH STANDARD</code> runs the work of sysbench, to compare with Linux.</p></div></div>
+ <p class="insp">Inspired by: SysInfo by Nic Wilson (Amiga, 1990s), AIBB (Amiga), sysbench (Linux, 2004). Reference lines for Pi 5, Zen 2 and Intel are estimates until testers send BENCH SAVE files.</p>
+</div>
+<script>
+const T={"cores": "cores", "busy": "BENCH is running…", "this": "This PC", "foot": "Pi 5 = 1.0x · BENCH SAVE writes an anonymous file", "nores": "Type BENCH in Neo DOS", "verdict": "Verdict", "mark": "Neo mark (geometric mean of all 13 tests)", "dijana": "BENCH is done: Neo SysInfo.", "words": ["snail", "tortoise", "brisk", "quick", "rocket"], "lines": ["Slower than a Fiat 600 uphill.", "Like a Galaksija after midnight.", "About a Pi 5, no more, no less.", "Faster than a Fiat 600 downhill.", "Like a Galaksija on steroids."], "refs": ["QEMU (CI)", "Raspberry Pi 5", "AMD Zen 2", "Intel 10th gen"], "custom": "Your own speed", "tests": ["Copy 4 KiB (cache L1)", "Copy 64 KiB (cache L2)", "Copy 1 MiB (cache L3)", "Copy 16 MiB (RAM)", "Copy 1 MiB not aligned", "Copy 16 MiB not aligned", "Small copies 1-256 B", "Fill 16 MiB (write)", "Read 16 MiB (sum)", "Copy 16 MiB backwards", "Integer, one processor", "Float (software), one processor", "Integer, all processors"]};
+const REFS=[[2390, 1560, 1480, 1340, 2820, 2750, 790, 2320, 2150, 1540, 1080, 6, 6400], [7170, 4680, 4440, 4020, 8460, 8250, 2370, 6960, 6450, 4620, 2700, 15, 10800], [19120, 12480, 11840, 10720, 22560, 22000, 6320, 18560, 17200, 12320, 8640, 48, 120960], [14340, 9360, 8880, 8040, 16920, 16500, 4740, 13920, 12900, 9240, 7560, 42, 37800]];
+const NAMES=["QEMU Virtual CPU version 2.5+","Raspberry Pi 5 (Cortex-A76)","AMD Ryzen Threadripper PRO 3945WX","Intel Core i5-10210U"];
+const CORES=[1,4,12,4];
+let pick=1, speed=null;
+const seg=document.getElementById('seg');
+T.refs.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{pick=i;speed=null;sync();};seg.appendChild(b);});
+const sp=document.getElementById('sp'),spv=document.getElementById('spv');
+sp.oninput=()=>{speed=+sp.value;pick=-1;sync();};
+function sync(){[...seg.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));spv.textContent=(speed??mark(results(),1)).toFixed(1)+'x';}
+function results(){
+ if(pick>=0) return REFS[pick].map(v=>Math.round(v*(0.97+Math.random()*0.06)));
+ return REFS[1].map(v=>Math.max(1,Math.round(v*speed*(0.95+Math.random()*0.1))));
+}
+function mark(r,ref){let s=0;r.forEach((v,i)=>s+=Math.log(v/REFS[ref][i]));return Math.exp(s/r.length);}
+function band(x){return x<0.25?0:x<0.6?1:x<1.5?2:x<4?3:4;}
+const dos=document.getElementById('dos'),bars=document.getElementById('bars'),facts=document.getElementById('facts'),foot=document.getElementById('foot'),say=document.getElementById('say');
+function empty(){facts.textContent='';bars.innerHTML='<p style="color:var(--muted);font:13px var(--font-mono)">'+T.nores+'</p>';foot.textContent='';}
+empty();sync();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pad=(s,n)=>(s+' '.repeat(n)).slice(0,n);
+async function bench(){
+ go.disabled=stdb.disabled=true;say.textContent=T.busy;
+ const r=results();const me=pick>=0?pick:1;
+ dos.textContent='BOOT:> bench\nBENCH: memory, MB/s (against a Raspberry Pi 5)\n';
+ for(let i=0;i<13;i++){
+  if(i===10) dos.textContent+='BENCH: processor, millions of operations a second\n';
+  await sleep(220);
+  const x=r[i]/REFS[1][i];
+  dos.textContent+='  '+pad(T.tests[i],34)+String(r[i]).padStart(7)+'  '+(x.toFixed(1)+'x').padStart(6)+'  '+T.words[band(x)]+'\n';
+  dos.scrollTop=dos.scrollHeight;
+ }
+ dos.textContent+=T.mark+':\n';
+ T.refs.forEach((n,k)=>dos.textContent+='  '+pad(n,24)+(mark(r,k).toFixed(1)+'x').padStart(7)+'\n');
+ const m=mark(r,1);
+ dos.textContent+=T.verdict+': '+T.lines[band(m)]+'\nBOOT:> ';dos.scrollTop=dos.scrollHeight;
+ facts.innerHTML=(pick>=0?NAMES[pick]:T.custom)+'<br>'+(pick>=0?CORES[pick]:4)+' '+T.cores;
+ const rows=[[T.this,m,true]].concat(T.refs.map((n,k)=>[n,m/mark(r,k),false]));
+ const max=Math.max(...rows.map(x=>x[1]));
+ bars.innerHTML=rows.map(([n,v,me])=>'<div class="row'+(me?' me':'')+'"><span>'+n+'</span><div class="track"><div class="fill" data-w="'+(v/max*100)+'"></div></div><span class="v">'+v.toFixed(1)+'x</span></div>').join('');
+ requestAnimationFrame(()=>bars.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+ foot.textContent=T.foot;say.textContent='Dijana: '+T.dijana;
+ go.disabled=stdb.disabled=false;
+}
+async function standard(){
+ go.disabled=stdb.disabled=true;say.textContent=T.busy;
+ const k=pick>=0?mark(REFS[pick],1):speed; const c=pick>=0?CORES[pick]:4;
+ const lines=[['cpu, primes to 10000, 1 thread','events/s',890*k/0.36,'cpu run']];
+ if(c>1) lines.push(['cpu, primes to 10000, '+c+' threads','events/s',890*k/0.36*c*0.95,'cpu --threads='+c+' run']);
+ lines.push(['memory, write, block 1K','MiB/s',2670*k/0.36,'memory run'],['memory, read, block 1K','MiB/s',3770*k/0.36,'memory --memory-oper=read run'],['threads (messages through a port)','events/s',703000*k/0.36,'threads run'],['fileio, seqwr, 128 KiB on RAM:','MiB/s',27*k/0.36,'fileio --file-test-mode=seqwr run'],['fileio, seqrd, 128 KiB on RAM:','MiB/s',28*k/0.36,'fileio --file-test-mode=seqrd run']);
+ dos.textContent='BOOT:> bench standard\nBENCH STANDARD: the work of sysbench 1.0, in short runs\n';
+ for(const [w,u,v,cmd] of lines){await sleep(300);dos.textContent+='  '+pad(w,34)+' '+pad(u,9)+v.toFixed(2).padStart(11)+'  sysbench '+cmd+'\n';dos.scrollTop=dos.scrollHeight;}
+ dos.textContent+='BOOT:> ';say.textContent='';go.disabled=stdb.disabled=false;
+}
+const go=document.getElementById('go'),stdb=document.getElementById('std');
+go.onclick=bench;stdb.onclick=standard;
+</script>
