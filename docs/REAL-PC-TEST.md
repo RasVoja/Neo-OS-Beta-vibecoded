@@ -427,6 +427,18 @@ The same as a list: 1) you add a word; 2) the list shows it; 3) the word of the 
 
 The same as a list: 1) the Help pull-down has Rečnik; 2) it shows the word of the day in Neo DOS.
 
+## 4z. Frula, knock, truba and *Коло* (4 December 2026, step 595)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUND FRULA`, `SOUND KUCANJE`, `SOUND TRUBA` (a PC with HD Audio, speakers on) | a quick flute phrase, two knocks, a short trumpet stab |
+| 2 | `SETENV SAVE look srbija`, `RESTART` | after the word of the day, the frula plays once |
+| 3 | `SETENV kolo 30s`, then leave the mouse and keyboard | after 30 s dancers in a ring under a night sky; the ring turns |
+| 4 | Move the mouse | the desk comes back at once |
+| 5 | `SETENV SAVE zvuk off`, `SETENV SAVE kolo off` | no frula at start, no Kolo |
+
+The same as a list: 1) three new sounds; 2) the frula at start; 3) Kolo after the rest you chose; 4) the mouse ends it; 5) both can be turned off.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

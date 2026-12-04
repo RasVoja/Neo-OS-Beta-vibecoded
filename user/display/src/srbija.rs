@@ -320,3 +320,79 @@ pub fn spit_bar(c: &Screen, (bx, by, bw, bh): (i32, i32, i32, i32), part: u64, w
     c.put(px + 3, py - 4, mix(body, DARK, 1, 3));
     true
 }
+
+/// How long the desk rests before *Коло* starts (step 595, theme kit T9),
+/// in milliseconds; 0 = never. `SETENV kolo 5` (minutes), `30s`, `off`.
+pub static KOLO_AFTER_MS: AtomicI32 = AtomicI32::new(5 * 60 * 1000);
+/// Time without the pointer or the keyboard, and how long Kolo has danced.
+static IDLE_MS: AtomicI32 = AtomicI32::new(0);
+static KOLO_MS: AtomicI32 = AtomicI32::new(0);
+
+/// Kolo is on the screen now.
+pub fn kolo_showing() -> bool {
+    let after = KOLO_AFTER_MS.load(Ordering::Relaxed);
+    on() && after > 0 && IDLE_MS.load(Ordering::Relaxed) >= after
+}
+
+/// The pointer moved or a key was typed: the desk is in use again. True
+/// when Kolo was showing (the whole desk is drawn again).
+pub fn activity() -> bool {
+    let was = kolo_showing();
+    IDLE_MS.store(0, Ordering::Relaxed);
+    KOLO_MS.store(0, Ordering::Relaxed);
+    was
+}
+
+/// Counts the rest; true when Kolo needs drawing (each 100 ms).
+pub fn kolo_tick(ms: i32) -> bool {
+    let idle = IDLE_MS.load(Ordering::Relaxed);
+    IDLE_MS.store(idle.saturating_add(ms), Ordering::Relaxed);
+    if !kolo_showing() {
+        return false;
+    }
+    let before = KOLO_MS.fetch_add(ms, Ordering::Relaxed);
+    before / 100 != (before + ms) / 100
+}
+
+/// *Коло*: dancers in a ring under the night sky over Šumadija, holding
+/// hands, their feet on the beat; one more joins every half minute, up to
+/// twenty, and the ring grows with them. Our own drawing.
+pub fn kolo(c: &Screen, w: i32, h: i32) {
+    if !kolo_showing() {
+        return;
+    }
+    let t = KOLO_MS.load(Ordering::Relaxed);
+    sky(c, 0, h, 0x0A1030, 0x2A3A20);
+    for k in 0..40 {
+        let (sx, sy) = ((k * 7919) % w, (k * 3571) % (h / 2));
+        c.put(sx, sy, if k % 3 == 0 { 0xF2E8C0 } else { 0x8890B0 });
+    }
+    let dancers = (8 + t / 30_000).min(20);
+    let (cx, cy) = (w / 2, h * 6 / 10);
+    let r = h / 6 + dancers * h / 120;
+    let turn = t / 40;
+    let mut hands = [(0, 0); 20];
+    for k in 0..dancers {
+        let a = turn + k * 360 / dancers;
+        let x = cx + r * sin1000(a) / 1000;
+        // The ring seen from a little above: an ellipse, the back smaller.
+        let depth = sin1000(a + 90);
+        let y = cy + r * depth / 3000;
+        let size = 18 + (depth + 1000) / 140;
+        let step = if (t / 250 + k) % 2 == 0 { 2 } else { 0 };
+        let dress = if k % 2 == 0 { RED } else { WHITE };
+        // Legs, then the costume, the belt, the head.
+        c.rect(x - size / 4, y + size, size / 5, size - step, DARK);
+        c.rect(x + size / 10, y + size + step, size / 5, size - step, DARK);
+        c.rect(x - size / 3, y, size * 2 / 3, size + 2, dress);
+        c.rect(x - size / 3, y + size / 2, size * 2 / 3, 2, WALNUT);
+        c.disc(x, y - size / 3, size / 4 + 1, SKIN);
+        hands[k as usize] = (x, y + size / 3);
+    }
+    for k in 0..dancers as usize {
+        let (a, b) = (hands[k], hands[(k + 1) % dancers as usize]);
+        c.line(a.0, a.1, b.0, b.1, 1, CREAM);
+    }
+    let note = "Коло · помери миш или куцни тастер";
+    c.text(w / 2 - note.chars().count() as i32 * 4, h - 30, note, 1, CREAM);
+}

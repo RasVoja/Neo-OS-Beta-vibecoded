@@ -366,6 +366,11 @@ pub const HW_VIDEO: u64 = 7;
 pub const HW_SOUND: u64 = 8;
 /// Sound (step 146): plays Neo's chime and says what happened.
 pub const HW_CHIME: u64 = 9;
+/// The Ja volim Srbiju sounds (step 595): the frula phrase, a knock on
+/// wood, the truba stab.
+pub const HW_FRULA: u64 = 10;
+pub const HW_KNOCK: u64 = 11;
+pub const HW_TRUBA: u64 = 12;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

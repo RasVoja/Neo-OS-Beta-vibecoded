@@ -463,29 +463,30 @@ impl Hda {
     /// Fills the buffer with Neo's chime: two soft notes, a fifth apart
     /// (A 440 Hz, then E 660 Hz), a triangle wave that fades in and out so
     /// it does not click; silence after.
-    fn chime(&mut self) {
+    /// Writes `tune` into the sound buffer (one second at most), silence
+    /// after it.
+    fn render(&mut self, tune: Tune) {
         let frames = BUFFER_PAGES * PAGE_SIZE as usize / 4;
         let out = unsafe { core::slice::from_raw_parts_mut(self.buffer as *mut i16, frames * 2) };
-        let note = RATE * 3 / 10; // 0.3 s each
+        let notes = tune.notes();
+        let mut starts = [0usize; 16];
+        let mut at = 0;
+        for (k, n) in notes.iter().enumerate() {
+            starts[k] = at;
+            at += RATE * n.ms as usize / 1000;
+        }
+        let end = at.min(frames);
+        let mut k = 0;
         for (i, pair) in out.chunks_exact_mut(2).enumerate() {
-            let (freq, at) = if i < note {
-                (440, i)
-            } else if i < 2 * note {
-                (660, i - note)
-            } else {
-                (0, 0)
-            };
-            let v = if freq == 0 {
+            let v = if i >= end {
                 0
             } else {
-                // Triangle: phase 0..RATE over one period.
-                let phase = (at * freq) % RATE;
-                let tri =
-                    if phase < RATE / 2 { phase as i64 * 4 - RATE as i64 } else { 3 * RATE as i64 - phase as i64 * 4 };
-                // Fade in and out over 20 ms.
-                let edge = RATE / 50;
-                let env = at.min(note - at).min(edge) as i64;
-                (tri * 8000 / RATE as i64) * env / edge as i64
+                while k + 1 < notes.len() && i >= starts[k + 1] {
+                    k += 1;
+                }
+                let n = notes[k];
+                let len = RATE * n.ms as usize / 1000;
+                sample(n, i - starts[k], len)
             };
             pair[0] = v as i16;
             pair[1] = v as i16;
@@ -565,8 +566,112 @@ pub fn listing() -> String {
     text
 }
 
+/// How a note sounds: a soft triangle (the chime, the frula), a square
+/// with its octave (the truba), or a falling thump (a knock on wood).
+#[derive(Clone, Copy, PartialEq)]
+enum Wave {
+    Triangle,
+    Brass,
+    Knock,
+    Rest,
+}
+
+/// One note: its pitch (Hz), length (ms) and wave.
+#[derive(Clone, Copy)]
+struct Note {
+    hz: u32,
+    ms: u32,
+    wave: Wave,
+}
+
+const fn n(hz: u32, ms: u32, wave: Wave) -> Note {
+    Note { hz, ms, wave }
+}
+
+const CHIME: [Note; 2] = [n(440, 300, Wave::Triangle), n(660, 300, Wave::Triangle)];
+/// D E F# A F# E D, quick, as a frula plays in a kolo.
+const FRULA: [Note; 7] = [
+    n(1175, 110, Wave::Triangle),
+    n(1319, 110, Wave::Triangle),
+    n(1480, 110, Wave::Triangle),
+    n(1760, 220, Wave::Triangle),
+    n(1480, 110, Wave::Triangle),
+    n(1319, 110, Wave::Triangle),
+    n(1175, 180, Wave::Triangle),
+];
+const KNOCK: [Note; 3] = [n(140, 70, Wave::Knock), n(0, 110, Wave::Rest), n(140, 70, Wave::Knock)];
+const TRUBA: [Note; 3] = [n(392, 90, Wave::Brass), n(0, 30, Wave::Rest), n(587, 260, Wave::Brass)];
+
+/// The sounds the kernel can play (step 595 adds the Ja volim Srbiju
+/// ones). All are our own, made here from notes, no recordings.
+#[derive(Clone, Copy)]
+pub enum Tune {
+    /// Neo's chime: A, then E.
+    Chime,
+    /// A frula phrase (a shepherd's flute) for the start of the look.
+    Frula,
+    /// Two knocks on wood, for a notification.
+    Knock,
+    /// A short brass stab (truba), for an error.
+    Truba,
+}
+
+impl Tune {
+    fn notes(self) -> &'static [Note] {
+        match self {
+            Tune::Chime => &CHIME,
+            Tune::Frula => &FRULA,
+            Tune::Knock => &KNOCK,
+            Tune::Truba => &TRUBA,
+        }
+    }
+
+    /// What Neo DOS says when it played.
+    fn said(self) -> &'static str {
+        match self {
+            Tune::Chime => "Played Neo's chime: A, then E (0.6 s, 48 kHz).\n",
+            Tune::Frula => "Played the frula: D, E, F#, A, F#, E, D (0.95 s).\n",
+            Tune::Knock => "Played a knock on wood, twice (0.25 s).\n",
+            Tune::Truba => "Played the truba: G, then D (0.38 s).\n",
+        }
+    }
+}
+
+/// Sample `i` of a note `len` samples long.
+fn sample(note: Note, i: usize, len: usize) -> i64 {
+    if note.wave == Wave::Rest || note.hz == 0 {
+        return 0;
+    }
+    let phase = (i * note.hz as usize) % RATE;
+    let tri = |p: usize| if p < RATE / 2 { p as i64 * 4 - RATE as i64 } else { 3 * RATE as i64 - p as i64 * 4 };
+    // Fade in and out over 10 ms, so no note clicks.
+    let edge = RATE / 100;
+    let env = i.min(len - i).min(edge) as i64;
+    let v = match note.wave {
+        Wave::Triangle => tri(phase) * 8000 / RATE as i64,
+        Wave::Brass => {
+            let sq = |p: usize| if p < RATE / 2 { 5000 } else { -5000 };
+            let octave = (i * note.hz as usize * 2) % RATE;
+            (sq(phase) + sq(octave) / 2 + tri(phase) * 2000 / RATE as i64) * 2 / 3
+        }
+        Wave::Knock => {
+            // The pitch and the loudness fall fast: wood, not a drum.
+            let left = (len - i) as i64;
+            let p = (i * note.hz as usize * (len + len - i) / len) % RATE;
+            tri(p) * 12_000 / RATE as i64 * left / len as i64
+        }
+        Wave::Rest => 0,
+    };
+    v * env / edge as i64
+}
+
 /// Plays Neo's chime (`SOUND TEST`); returns what happened, as text.
 pub fn chime() -> String {
+    play(Tune::Chime)
+}
+
+/// Plays `tune`; returns what happened, as text.
+pub fn play(tune: Tune) -> String {
     if PLAYING.swap(true, Ordering::Acquire) {
         return String::from("Sound: busy playing.\n");
     }
@@ -575,9 +680,10 @@ pub fn chime() -> String {
         PLAYING.store(false, Ordering::Release);
         return String::from("Sound: nothing to play on (SOUND tells why).\n");
     };
-    h.chime();
-    let said = match h.play(700) {
-        Ok(()) => String::from("Played Neo's chime: A, then E (0.6 s, 48 kHz).\n"),
+    h.render(tune);
+    let ms = tune.notes().iter().map(|n| n.ms as u64).sum::<u64>() + 100;
+    let said = match h.play(ms) {
+        Ok(()) => String::from(tune.said()),
         Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
     };
     *SOUND.lock() = Some(h);
