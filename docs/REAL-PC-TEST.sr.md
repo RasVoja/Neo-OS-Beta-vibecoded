@@ -370,6 +370,19 @@ Isto kao lista: 1) desni klik na radnu površinu otvara njen meni; 2) Jezik radi
 
 Isto kao lista: 1) traka menija je gore; 2) klik otvara meni i stavka radi; 3) držanje desnog tastera radi na Amiga način; 4) prozori ostaju ispod trake; 5) traka može da se isključi i uključi, i to se pamti.
 
+## 4u. Izgled *Ја волим Србију* (4. decembar 2026, koraci 590 do 596, prvi deo)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `LOOKMENU`, pa `7` | krem prozori sa naslovnim trakama boje oraha i crveno-belim tkanim rubom, zelena površina; svaka reč na ćirilici |
+| 2 | Pogledaj Neo DOS | odziv je `BOOT: Бре>`; odgovori na ćirilici |
+| 3 | `RECNIK`, pa `RECNIK komsibut` | šaljiva reč sa značenjem, pa *комшибут* |
+| 4 | `BRE` | kratak red kao *Ајде, бре!* |
+| 5 | Otkucaj `ДИР` na СР rasporedu | isti spisak kao `DIR` |
+| 6 | Win+L | opet Neo Srebro, radna površina na jeziku koji je imala |
+
+Isto kao lista: 1) izgled sve prebacuje na ćirilicu; 2) Neo DOS ima odziv Бре>; 3) RECNIK daje šaljive reči; 4) BRE odgovara; 5) ćirilične naredbe rade; 6) izlazak iz izgleda vraća jezik.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

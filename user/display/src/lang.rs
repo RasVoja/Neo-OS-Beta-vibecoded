@@ -23,9 +23,21 @@ pub const CYR: u64 = 3;
 pub const LANGS: u64 = 4;
 
 static LANG: AtomicU64 = AtomicU64::new(BOTH);
+/// The look *Ја волим Србију* (step 590) draws everything in Cyrillic
+/// while it is on; leaving it brings the chosen language back.
+static FORCED_CYR: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
 pub fn get() -> u64 {
+    if FORCED_CYR.load(Ordering::Relaxed) {
+        return CYR;
+    }
     LANG.load(Ordering::Relaxed)
+}
+
+/// Cyrillic for the look *Ја волим Србију* (step 590), or the chosen
+/// language again.
+pub fn force_cyrillic(on: bool) {
+    FORCED_CYR.store(on, Ordering::Relaxed);
 }
 
 pub fn set(lang: u64) {
@@ -33,7 +45,7 @@ pub fn set(lang: u64) {
 }
 
 pub fn next() -> u64 {
-    (get() + 1) % LANGS
+    (LANG.load(Ordering::Relaxed) + 1) % LANGS
 }
 
 /// The word Neo DOS keeps in ENVARC:lang.

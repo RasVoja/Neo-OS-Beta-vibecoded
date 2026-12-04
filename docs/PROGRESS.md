@@ -2655,7 +2655,7 @@ The owner's order; no new features until these are done.
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
-| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | queued |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596 |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
@@ -3140,3 +3140,21 @@ Queue item 11 (the owner: "Da li cemo imati amiga/mek meni gore?").
 - Inspired by: the Workbench screen title bar menus (Amiga, 1985), the
   Macintosh menu bar (1984), GEM (Atari ST, 1985).
 - About 150 hours.
+
+## Steps 590 to 596, first part: the look *Ја волим Србију* (4 December 2026)
+
+Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
+
+| Step | Done now |
+| --- | --- |
+| 590 | Look number 6 (`SETENV look srbija`, LOOKMENU 7, Win+L after Clear Grey); the desk draws in Cyrillic while it is on, and the chosen language comes back when it goes; Neo DOS answers in Cyrillic in it |
+| 591 | Palette: cream linen windows, walnut title bars with cream words, red accent, green Šumadija desk; the red and white woven border (our own pattern) under title bars and on the Bar |
+| 594 (part) | Neo DOS prompt `BOOT: Бре>`; Cyrillic command names `ДИР`, `ПОМОЋ`, `ТИП`, `ИЗГЛЕД`, `КРАЈ`, `ВЕР`, `ДАТУМ`, `РЕЧНИК`, `БРЕ`, `РЕСТАРТ` |
+| 596 (part) | `RECNIK` (`РЕЧНИК`, `DICTIONARY`) [word]: the eight accepted words, in Cyrillic, Serbian Latin or with the English meaning; a word typed without č, ć, š, ž is found; `BRE` answers with a short line |
+
+- The transliteration keeps "E," at the start of a sentence Serbian; a single capital alone (a key, `T:`) stays Latin.
+- Still to come: backdrops and *Feast* (592), Dijana's costume and Čika Bre (593), the spit and the boot lines (594), sounds and Kolo (595), `RECNIK DODAJ` and the word of the day (596), the Neo menu's Речник item (597).
+- Test: `SETENV look srbija`, `RECNIK komsibut`, `BRE`, `ДИР`, `SETENV look silver`.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4u.
+- Inspired by: Serbian ćilim weaving and Sunday lunch in Šumadija; Vuk's *Srpski rječnik* (1818); Srbovanje and Vukajlija (idea only, nothing copied).
+- About 180 hours.

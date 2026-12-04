@@ -68,8 +68,9 @@ fn keep_latin(w: &str) -> bool {
         || w.contains(['+', '/', '_', '\\', '@', '*', '|', '$'])
         || bare.contains('.')
         || KEYS.contains(&bare.trim_start_matches('('))
-        // One capital letter alone is a key to press (A, N) or a name (T:).
-        || matches!(bare.as_bytes(), [b'A'..=b'Z'])
+        // One capital letter alone is a key to press (A, N) or a name (T:);
+        // "E," starting a sentence is Serbian.
+        || matches!(w.trim_end().as_bytes(), [b'A'..=b'Z'] | [b'A'..=b'Z', b':'])
 }
 
 fn word_to_cyr(w: &str, out: &mut Txt) {

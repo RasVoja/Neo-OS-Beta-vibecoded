@@ -2203,7 +2203,7 @@ fn help() {
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it.",
-        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once.",
+        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary), BRE, and Cyrillic names such as ДИР and ПОМОЋ.",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
@@ -2226,7 +2226,7 @@ fn help() {
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
         "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
         "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili klik na sat u Traci.",
-        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah.",
+        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik), BRE i ćirilične naredbe kao ДИР i ПОМОЋ.",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
         "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
         "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
@@ -2912,7 +2912,150 @@ const LANG_NAMES_SR_EN: [(&str, &str); 4] = [
 /// Serbian for sr and cyr; English for en and for both (a line in the
 /// terminal has room for one language).
 fn dos_lang() -> u64 {
+    // The look Ја волим Србију speaks Cyrillic, whatever lang says (step 590).
+    if srbija() {
+        return 3;
+    }
     var_value(b"lang").and_then(|t| core::str::from_utf8(t).ok()).map_or(0, lang_number)
+}
+
+/// The look *Ја волим Србију* is on (ENV:look, step 590).
+fn srbija() -> bool {
+    var_value(b"look").and_then(|t| core::str::from_utf8(t).ok()).is_some_and(|t| look_number(t) == SRBIJA_LOOK)
+}
+
+/// The desk's number for *Ја волим Србију* (step 590).
+const SRBIJA_LOOK: u64 = 6;
+
+/// The joke dictionary (step 596, docs/SRBIJA-THEME.md): our own words,
+/// accepted by the owner on 3.12.2026, in Serbian Latin (the Cyrillic is
+/// made from it) with the English meaning. Nothing copied from other
+/// dictionaries. Inspired by: Serbian folk humour and wordplay.
+const RECNIK: [(&str, &str, &str); 8] = [
+    (
+        "polakorizacija",
+        "Optimizacija posle koje ništa nije brže, ali su svi mirniji.",
+        "An optimisation after which nothing is faster, but everyone feels calmer.",
+    ),
+    ("šajkačenje", "Kad računar radi sporo, ali dostojanstveno.", "When the computer works slowly, but with dignity."),
+    (
+        "kafeinstalacija",
+        "Instalacija koja traje tačno jednu tursku kafu.",
+        "An installation that lasts exactly one Turkish coffee.",
+    ),
+    (
+        "slava-režim",
+        "Režim spavanja u kome računar ne radi ništa, samo dočekuje goste.",
+        "A sleep mode in which the computer does nothing but welcome guests.",
+    ),
+    (
+        "ražnjoteka",
+        "Fascikla sa slikama sa svake porodične slave od 2003.",
+        "The folder that holds the photos of every family celebration since 2003.",
+    ),
+    (
+        "podbrekivanje",
+        "Dodavanje „bre” na kraj rečenice, da poruka o grešci zvuči ubedljivo.",
+        "Adding bre to the end of a sentence so that the error message sounds convincing.",
+    ),
+    (
+        "komšibut",
+        "Pokretanje toliko glasno da komšija zna da si budan.",
+        "A start-up so loud that the neighbour knows you are awake.",
+    ),
+    ("prasebajt", "Memorija koju zauzimaju slike pečenja.", "Memory taken up by pictures of roast."),
+];
+
+/// РЕЧНИК (RECNIK, DICTIONARY) [reč]: a word from the joke dictionary, at
+/// random or the one asked for (in Latin or Cyrillic).
+fn recnik(arg: &str) {
+    let arg = arg.trim();
+    let pick = if arg.is_empty() {
+        Some((neo_rt::clock() % RECNIK.len() as u64) as usize)
+    } else {
+        RECNIK.iter().position(|(w, _, _)| {
+            w.eq_ignore_ascii_case(arg) || cyr(w).as_str() == arg || plain_eq(w, arg) || {
+                // Cyrillic capitals typed: compare letter by letter, lower case.
+                let made = cyr(w);
+                made.as_str().chars().count() == arg.chars().count()
+                    && made.as_str().chars().zip(arg.chars()).all(|(a, b)| a == b || lower_cyr(b) == a)
+            }
+        })
+    };
+    let Some(i) = pick else {
+        println!(
+            "{}",
+            tr(
+                "Te reči nema u rečniku. RECNIK bez reči daje jednu nasumice.",
+                "That word is not in the dictionary. RECNIK alone gives one at random."
+            )
+        );
+        return;
+    };
+    let (word, sr, en) = RECNIK[i];
+    match dos_lang() {
+        3 => println!("{}: {}", cyr(word), cyr(sr)),
+        2 => println!("{}: {}", word, sr),
+        _ => println!("{}: {}", word, en),
+    }
+}
+
+/// The same word without the marks: `komsibut` finds `komšibut`, as a US
+/// keyboard types it (č and ć as c, š as s, ž as z, đ as d).
+fn plain_eq(word: &str, typed: &str) -> bool {
+    let fold = |c: char| match c {
+        'č' | 'ć' | 'Č' | 'Ć' => 'c',
+        'š' | 'Š' => 's',
+        'ž' | 'Ž' => 'z',
+        'đ' | 'Đ' => 'd',
+        c => c.to_ascii_lowercase(),
+    };
+    let a = word.chars().map(fold);
+    let b = typed.chars().map(fold);
+    a.eq(b)
+}
+
+/// A Cyrillic capital as its small letter (А-Я and the Serbian ones).
+fn lower_cyr(c: char) -> char {
+    let u = c as u32;
+    let low = match u {
+        0x410..=0x42F => u + 0x20,
+        0x400..=0x40F => u + 0x50,
+        _ => u,
+    };
+    char::from_u32(low).unwrap_or(c)
+}
+
+/// БРЕ (BRE): one of a few short answers.
+fn bre() {
+    const LINES: [&str; 4] = ["Ajde, bre!", "E, bre...", "Polako, bre.", "Samo da provri kafa, bre."];
+    let line = LINES[(neo_rt::clock() % LINES.len() as u64) as usize];
+    if dos_lang() == 3 {
+        println!("{}", cyr(line));
+    } else {
+        println!("{}", line);
+    }
+}
+
+/// Cyrillic names for the commonest commands (step 594): ДИР is DIR,
+/// ПОМОЋ is HELP; the Latin and English names still work.
+fn cyr_alias(cmd: &str) -> &str {
+    const ALIASES: [(&str, &str); 10] = [
+        ("дир", "dir"),
+        ("помоћ", "help"),
+        ("тип", "type"),
+        ("изглед", "lookmenu"),
+        ("крај", "endcli"),
+        ("вер", "ver"),
+        ("датум", "date"),
+        ("речник", "recnik"),
+        ("бре", "bre"),
+        ("рестарт", "restart"),
+    ];
+    let lower_eq = |a: &str| {
+        a.chars().count() == cmd.chars().count() && a.chars().zip(cmd.chars()).all(|(x, y)| x == lower_cyr(y))
+    };
+    ALIASES.iter().find(|(c, _)| lower_eq(c)).map_or(cmd, |(_, l)| l)
 }
 
 /// A pair in Neo DOS's language: Serbian in Latin or Cyrillic, or English.
@@ -2955,13 +3098,14 @@ fn lang_number(text: &str) -> u64 {
 /// The looks the chooser offers, in its order (step 148): the number the
 /// desk knows each by, its name, and the word `SETENV look` takes.
 /// Grey Office and Clear Grey are step 145, a small preview each.
-const LOOK_CHOICES: [(u64, &str, &str); 6] = [
+const LOOK_CHOICES: [(u64, &str, &str); 7] = [
     (0, "Neo Silver", "silver"),
     (1, "ICE Look", "ice"),
     (3, "ICE 8", "ice8"),
     (2, "Roots", "roots"),
     (4, "Grey Office", "office"),
     (5, "Clear Grey", "mate"),
+    (6, "Ja volim Srbiju (I love Serbia)", "srbija"),
 ];
 
 /// The desk's number for a look's word: 1 ICE Look (ICE 4), 3 ICE 8 (the
@@ -2981,6 +3125,9 @@ fn look_number(text: &str) -> u64 {
     } else if ["mate", "cleargrey", "clear", "cistosivo"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
         // Step 145: Clear Grey, after MATE.
         5
+    } else if ["srbija", "jvs", "javolimsrbiju", "serbia", "србија"].iter().any(|w| t.eq_ignore_ascii_case(w)) {
+        // Step 590: Ја волим Србију.
+        6
     } else {
         0
     }
@@ -3021,7 +3168,7 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
             println!("Look: {} stays.", look_name(now));
             return;
         }
-        [d @ b'1'..=b'6'] => LOOK_CHOICES[(d - b'1') as usize].2,
+        [d @ b'1'..=b'7'] => LOOK_CHOICES[(d - b'1') as usize].2,
         [b'a' | b'A'] => {
             setenv("save lookmenu on");
             println!("The chooser comes at every start now (N, or UNSETENV SAVE lookmenu, turns it off).");
@@ -3036,7 +3183,7 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
             LOOK_CHOICES.iter().find(|c| c.0 == look_number(text)).map_or("silver", |c| c.2)
         }
         _ => {
-            println!("LOOKMENU: 1 to 4, A, N or Enter. Look: {} stays.", look_name(now));
+            println!("LOOKMENU: 1 to 7, A, N or Enter. Look: {} stays.", look_name(now));
             return;
         }
     };
@@ -3308,7 +3455,12 @@ fn show_prompt(shell: &Shell) {
     // Safe: only the one thread of Neo DOS uses the text.
     let (text, len) = unsafe { &*core::ptr::addr_of!(PROMPT_TEXT) };
     if *len == 0 {
-        print!("{}> ", Volume(VOLUMES[shell.current].0));
+        // Ја волим Србију: `BOOT: Бре> ` (step 594).
+        if srbija() {
+            print!("{} Бре> ", Volume(VOLUMES[shell.current].0));
+        } else {
+            print!("{}> ", Volume(VOLUMES[shell.current].0));
+        }
         return;
     }
     let text = &text[..*len];
@@ -3461,6 +3613,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         Some((c, a)) => (c, a.trim()),
         None => (text, ""),
     };
+    let cmd = cyr_alias(cmd);
     let is = |name: &str| cmd.eq_ignore_ascii_case(name);
     if cmd.is_empty() {
     } else if is("dir") || is("ls") {
@@ -3739,6 +3892,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         easter_egg(h);
     } else if is("koan") || is("fortune") {
         koan();
+    } else if is("recnik") || is("rečnik") || is("dictionary") {
+        recnik(arg);
+    } else if is("bre") {
+        bre();
     } else if is("mem") {
         mem();
     } else if is("avail") {
