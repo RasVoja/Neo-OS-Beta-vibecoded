@@ -1236,7 +1236,7 @@ extra=""
 expect "^Sound: HD Audio controller 8086:2668, codec 1af4:"
 expect "^Sound out: line out (pin 0x[0-9a-f]*) <- 0x[0-9a-f]* (converter), 48 kHz, 16 bits, stereo."
 expect "^Played Neo's chime: A, then E (0.6 s, 48 kHz)."
-expect "^SOUND \[TEST\]"
+expect "^SOUND \[TEST | FRULA | KUCANJE | TRUBA\]"
 python3 - "$wav" <<'PY' || fail "SOUND TEST did not play the chime"
 import struct, sys, wave
 w = wave.open(sys.argv[1])
