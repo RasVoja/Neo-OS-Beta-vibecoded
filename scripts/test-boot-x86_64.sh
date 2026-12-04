@@ -1057,6 +1057,15 @@ expect "^комшибут: Покретање толико гласно да к�
 expect "^Фајлова на BOOT: 11"
 expect "^Look: Neo Silver"
 expect "^Bye."
+# Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
+# while the look speaks Cyrillic.
+input='setenv look srbija\rsetenv gozba jagnje\rsetenv pozadina vasar\rsetenv cikabre ne\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "Srbija feast: exit status $status, expected 33"
+expect "^Гозба: јагње"
+expect "^Позадина: Вашар"
+expect "^Чика Бре се одмара."
 # Step 372: the desk's language. SETENV lang sr, then a click on the Bar's
 # time goes on to Cyrillic, which the desk has Neo DOS keep (SETENV SAVE).
 fresh_disk

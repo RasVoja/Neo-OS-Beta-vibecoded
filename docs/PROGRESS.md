@@ -2655,7 +2655,7 @@ The owner's order; no new features until these are done.
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
-| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596 |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592 and 593 **done** |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
@@ -3158,3 +3158,19 @@ Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)).
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4u.
 - Inspired by: Serbian ćilim weaving and Sunday lunch in Šumadija; Vuk's *Srpski rječnik* (1818); Srbovanje and Vukajlija (idea only, nothing copied).
 - About 180 hours.
+
+## Steps 592 and 593: backdrops, the *Feast* and Čika Bre (4 December 2026)
+
+Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), second part.
+
+| Step | Done now |
+| --- | --- |
+| 592 | Three backdrops of our own for the look: *Šumadija* (hills, plum trees, a house with a red roof), *Ručak u dvorištu* (the long table with its cloth, guests and the *Feast* on the spit before it), *Vašar* (dusk, strings of lights, striped stalls and a wheel). The Neo menu's Backdrop item (and View in the menu bar) goes through them; `SETENV pozadina sumadija / dvoriste / vasar` picks one. *Feast*: `SETENV gozba prase` (piglet), `jagnje` (lamb) or `gibanica` (gibanica and proja, for those who eat no meat or pork) |
+| 593 | Dijana wears a red headscarf with white dots while the look is on, and it moves with her. Čika Bre, our own character (šajkača, moustache, brown gunj, red belt, opanci), stands on the Bar left of Dijana and raises his šajkača for three seconds each time the look comes; `SETENV cikabre ne` lets him rest, `da` brings him back |
+
+- `SETENV SAVE` keeps each of them in ENVARC:.
+- Test: `SETENV look srbija`, `SETENV gozba jagnje`, `SETENV pozadina vasar`, `SETENV cikabre ne`; the answers come in Cyrillic (Гозба: јагње).
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4v.
+- Still to come: the spit progress bar and the boot lines (594), sounds and Kolo (595), `RECNIK DODAJ` and the word of the day (596), the Neo menu's Речник item and help pages (597).
+- Inspired by: Sunday lunch and the village fair (vašar) in Šumadija; Paja Jovanović's village scenes (idea only); Clippy-style desk guests (Microsoft Office, 1997) for Čika Bre, made our own.
+- About 140 hours.

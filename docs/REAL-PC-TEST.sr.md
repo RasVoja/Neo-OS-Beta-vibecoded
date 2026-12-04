@@ -383,6 +383,18 @@ Isto kao lista: 1) traka menija je gore; 2) klik otvara meni i stavka radi; 3) d
 
 Isto kao lista: 1) izgled sve prebacuje na ćirilicu; 2) Neo DOS ima odziv Бре>; 3) RECNIK daje šaljive reči; 4) BRE odgovara; 5) ćirilične naredbe rade; 6) izlazak iz izgleda vraća jezik.
 
+## 4v. Pozadine, *Gozba* i Čika Bre (4. decembar 2026, koraci 592 i 593)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SETENV look srbija` | Čika Bre na Traci levo od Dijane skida šajkaču tri sekunde; Dijana nosi crvenu maramu |
+| 2 | Neo meni, stavka pozadine, koja nosi ime sledeće (tri puta) | Šumadija, Ručak u dvorištu, Vašar, pa opet Šumadija |
+| 3 | `SETENV pozadina dvoriste`, pa `SETENV gozba jagnje` | dvorište sa stolom; jagnje na ražnju (prozore spusti na Traku da se vidi) |
+| 4 | `SETENV gozba gibanica` | gibanica i proja umesto mesa |
+| 5 | `SETENV cikabre ne`, pa `SETENV cikabre da` | Čika Bre ode, pa se vrati |
+
+Isto kao lista: 1) Čika Bre pozdravlja, a Dijana ima maramu; 2) stavka Pozadina menja tri slike; 3) dvorište pokazuje izabranu gozbu; 4) gibanica za one koji ne jedu meso; 5) Čika Bre može da se odmori.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:
