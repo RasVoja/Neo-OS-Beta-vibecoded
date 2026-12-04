@@ -293,3 +293,30 @@ pub fn guest(c: &Screen, desk_w: i32, desk_h: i32) {
         c.rect(x + 19, y + 16, 3, 10, 0x7A5030);
     }
 }
+
+/// The spit as a progress bar (step 594, theme kit T4): the embers burn
+/// along the part that is done, and the piglet sits where it ends,
+/// more golden as the part grows. False when the look is off (draw the
+/// plain bar then). Used by the Meter's gauges.
+pub fn spit_bar(c: &Screen, (bx, by, bw, bh): (i32, i32, i32, i32), part: u64, whole: u64) -> bool {
+    if !on() {
+        return false;
+    }
+    let pct = if whole == 0 { 0 } else { (part.min(whole) * 100 / whole) as i32 };
+    let fill = (bw - 2) * pct / 100;
+    c.rect(bx, by, bw, bh, CREAM);
+    c.frame(bx, by, bw, bh, WALNUT);
+    let mut k = 0;
+    while k + 3 <= fill {
+        c.rect(bx + 1 + k, by + bh - 3, 3, 2, if (k / 4) % 2 == 0 { 0xE86A10 } else { 0xF2B705 });
+        k += 4;
+    }
+    c.rect(bx - 2, by + bh / 2 - 2, bw + 4, 2, 0x707070);
+    let body = mix(0xE8A070, 0xB8601E, pct, 100);
+    let (px, py) = (bx + 1 + fill.max(5).min(bw - 9), by + bh / 2 - 2);
+    c.disc(px, py, 4, body);
+    c.disc(px + 4, py, 2, body);
+    c.put(px + 6, py, mix(body, RED, 1, 2));
+    c.put(px + 3, py - 4, mix(body, DARK, 1, 3));
+    true
+}

@@ -2655,7 +2655,7 @@ The owner's order; no new features until these are done.
 | 4 | Look chooser at start, QL gadgets, ICE 8, Neo QL font | 148, rest of 149 | **done** (3 December 2026) except the Neo QL font, which stays in step 267; with step 442 (AVAIL VRAM/RAM/DISK) |
 | 5 | RAD: level 3 (survives a restart Neo starts), then ENVARC: on RAD: and boot from RAD: | RAD.md | **done** on x86_64 (3 December 2026): level 3, ENVARC: on RAD:, RAD:s/startup-sequence |
 | 6 | Full Cyrillic support (the keyboard is ready, hidden) | 372-374 | **done** (3 December 2026: 374, 372, 373) |
-| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592 and 593 **done** |
+| 6b | The Cyrillic look *Ја волим Србију* (the owner, 3 December 2026: right after Cyrillic) | 590-597 (PR #162) | first part **done** (4 December 2026): 590, 591, parts of 594 and 596; 592, 593 and 594 **done** |
 | 7 | Neo SysInfo, a comparable BENCH (LOW) | 419-424 | queued |
 | 8 | Test list joined with the task list | at ISO 146 | queued |
 | 8b | Win key alone opens the Neo menu (the owner, 3 December 2026, for the next ISO test) | S-152 task 8 | **done** (3 December 2026, with step 372) |
@@ -3174,3 +3174,21 @@ Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), second part.
 - Still to come: the spit progress bar and the boot lines (594), sounds and Kolo (595), `RECNIK DODAJ` and the word of the day (596), the Neo menu's Речник item and help pages (597).
 - Inspired by: Sunday lunch and the village fair (vašar) in Šumadija; Paja Jovanović's village scenes (idea only); Clippy-style desk guests (Microsoft Office, 1997) for Čika Bre, made our own.
 - About 140 hours.
+
+## Step 594: the spit bar and the boot screen of *Ја волим Србију* (4 December 2026)
+
+Queue item 6b ([SRBIJA-THEME.md](SRBIJA-THEME.md)), third part.
+
+| Part | Done now |
+| --- | --- |
+| Spit bar (T4) | In the look, the Meter's CPU and RAM bars are a spit: embers burn along the part that is done, and the piglet sits where it ends, more golden as the part grows |
+| Boot screen | `SETENV SAVE look srbija` (or `neo.look=srbija`) gives the boot screen its own colours: walnut to Šumadija green, cream name, red and white rules |
+| Boot line (T11) | Picked by the clock, in Cyrillic: „Полако, бре.”, „Само да проври кафа.”, „Стиже, стиже.”; Dijana says one of three lines of her own (Чика Бре окреће ражањ...). `BOOTLOG` shows them in Latin letters |
+
+- The serial log and `BOOTLOG` now write Serbian Cyrillic in Latin letters (Vuk's alphabet), so any Cyrillic line stays readable there.
+- Test: a boot with `neo.look=srbija` expects `Boot screen: Ja volim Srbiju.` and Dijana's line.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4w.
+- Not yet: the busy pointer as a small turning spit (with the pointer work of the theme kit), the spit in programs' own progress bars (Neo Kit ProgressBar, steps 436 and 437).
+- Inspired by: Sunday spit roasts in Šumadija; the Windows 95 start-up screen (1995) and AmigaOS version lines (1985) for the boot line.
+- About 90 hours.
+

@@ -395,6 +395,17 @@ The same as a list: 1) the look turns everything Cyrillic; 2) Neo DOS has the Б
 
 The same as a list: 1) Čika Bre greets and Dijana has her scarf; 2) the Backdrop item goes through three pictures; 3) the yard shows the chosen feast; 4) gibanica for those who eat no meat; 5) Čika Bre can rest.
 
+## 4w. The spit bar and the boot screen (4 December 2026, step 594)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SETENV SAVE look srbija`, then `RESTART` | the boot screen in walnut and green with red and white lines; under the name one of „Полако, бре.”, „Само да проври кафа.”, „Стиже, стиже.”; Dijana's words beside her |
+| 2 | `BOOTLOG` | `Boot screen: Ja volim Srbiju.` with the same line in Latin letters |
+| 3 | Look at the Meter (put the windows on the Bar) | the CPU and RAM bars are a spit with embers and a small piglet |
+| 4 | `SETENV SAVE look silver`, `RESTART` | the usual Neo Silver boot screen |
+
+The same as a list: 1) the look has its own boot screen and lines; 2) BOOTLOG shows them; 3) the Meter's bars are a spit; 4) Silver brings the usual screen back.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
