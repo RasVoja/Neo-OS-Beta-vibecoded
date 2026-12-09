@@ -226,6 +226,9 @@ pub enum Event {
     Quit,
     /// The mouse wheel over the window: steps, positive away from the user.
     Wheel(i64),
+    /// The wheel as lines (smooth scrolling, E20): the desk sends a line
+    /// or a few a frame, positive up.
+    WheelLines(i64),
     /// The window's inside got a new size (step 139): width, height.
     Resize(i32, i32),
 }
@@ -290,6 +293,7 @@ impl Window {
                     Event::Key(m.a0 as u8)
                 }
                 neo_rt::EVENT_QUIT => Event::Quit,
+                neo_rt::EVENT_WHEEL if m.a1 == neo_rt::WHEEL_IN_LINES => Event::WheelLines(m.a0 as i64),
                 neo_rt::EVENT_WHEEL => Event::Wheel(m.a0 as i64),
                 neo_rt::EVENT_RESIZE => Event::Resize((m.a0 >> 16) as i32 & 0xFFFF, m.a0 as i32 & 0xFFFF),
                 _ => continue,

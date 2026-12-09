@@ -150,11 +150,12 @@ impl Term {
         self.win.drawn_at(self.cols as i32 * CW, self.rows as i32 * CH)
     }
 
-    /// The wheel: `steps` up (positive) or down. Returns whether the view moved.
-    fn wheel(&mut self, steps: i64) -> bool {
+    /// The wheel: `lines` up (positive) or down. Returns whether the view
+    /// moved.
+    fn wheel(&mut self, lines_up: i64) -> bool {
         let before = self.back;
-        let lines = steps.unsigned_abs() as usize * WHEEL_LINES;
-        self.back = if steps > 0 { (self.back + lines).min(self.kept) } else { self.back.saturating_sub(lines) };
+        let lines = lines_up.unsigned_abs() as usize;
+        self.back = if lines_up > 0 { (self.back + lines).min(self.kept) } else { self.back.saturating_sub(lines) };
         self.back != before
     }
 
@@ -292,8 +293,15 @@ fn run() -> Result<i64, Error> {
                     }
                     let _ = neo_rt::type_to_console(TYPING, k);
                 }
-                Event::Wheel(steps) => {
-                    if t.wheel(steps) {
+                Event::Wheel(_) | Event::WheelLines(_) => {
+                    // Steps are three lines each; the desk's smooth
+                    // scrolling (E20) sends lines.
+                    let lines = match event {
+                        Event::Wheel(steps) => steps * WHEEL_LINES as i64,
+                        Event::WheelLines(n) => n,
+                        _ => 0,
+                    };
+                    if t.wheel(lines) {
                         t.redraw();
                         if t.back == 0 {
                             t.draw_cursor(true);

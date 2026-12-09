@@ -511,6 +511,19 @@ Isto kao lista: 1) jezik ima svoje dugme; 2) jedan klik po jeziku, Neo DOS ga pa
 
 Isto kao lista: 1) EFFECTS navodi karticu i klasu 0; 2) snap levo, desno i gore radi sa okvirom; 3) protresanje nalazi pokazivač; 4) spuštanje na Traku klizi mekano; 5) dodaci Po meri rade; 6) Win+E gasi sve efekte i vraća ih; 7) meniji menjaju profil; 8) EFFECTS LIST ih objašnjava. Slika `EFFECTS` i jedna slika copper naslovnih traka, molim.
 
+## 4ag. Ukrasi za oko, ostatak klase 0 (9. decembar 2026, korak 428)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj uglove prozora u Neo Silver, pa u ICE (Izgled › izgled) | mali zaobljeni uglovi u Neo Silver; kvadratni u ICE i Grey Office |
+| 2 | Klikni taster Kalkulatora | taster se na trenutak utisne |
+| 3 | `EFFECTS ADD kilim` | iza tastera Kalkulatora crveno-krem šara u duhu pirotskog ćilima; `EFFECTS REMOVE kilim` je skida |
+| 4 | Ukucaj `HELP` u Neo DOS-u, pa okreni točkić miša nagore iznad njegovog prozora | tekst klizi nagore red po red, ne skače |
+| 5 | Win+F na Neo DOS-u (sopstveni ekran), pa Win+M, pa opet Win+M | ekran klizi dole iza radne površine i vraća se gore, mekano na kraju |
+| 6 | `EFFECTS OFF`, pa opet probaj 1 do 5 | kvadratni uglovi, nema utiskivanja, točkić skače po tri reda, ekran je odmah tu |
+
+Isto kao lista: 1) zaobljeni uglovi prate izgled; 2) tasteri se utiskuju; 3) dodatak kilim crta iza tastera; 4) točkić klizi; 5) ekran programa klizi do radne površine i nazad; 6) Isključeno sve to gasi. Slika Kalkulatora sa ćilimom, molim.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:
