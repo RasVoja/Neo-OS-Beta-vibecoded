@@ -13,7 +13,7 @@ The owner asked that the user guide and help be as available as possible: **insi
 | Beta manual of the desktop | [neo-manual-beta.html](html/en/neo-manual-beta.html) | [neo-prirucnik-beta.html](html/sr/neo-prirucnik-beta.html) |
 | Feature list | [FEATURES.html](../guide/html-en/FEATURES.html) | [FEATURES.sr.html](../guide/html-sr/FEATURES.sr.html) |
 | Games | [GAMES.html](../guide/html-en/GAMES.html) | [GAMES.sr.html](../guide/html-sr/GAMES.sr.html) |
-| Creative apps (FilmCraft, PhotoCraft, Album) | [CREATIVE-APPS.html](../guide/html-en/CREATIVE-APPS.html) | [CREATIVE-APPS.sr.html](../guide/html-sr/CREATIVE-APPS.sr.html) |
+| Creative apps (NeoFilm, NeoPhoto, Album) | [CREATIVE-APPS.html](../guide/html-en/CREATIVE-APPS.html) | [CREATIVE-APPS.sr.html](../guide/html-sr/CREATIVE-APPS.sr.html) |
 | Music | [MUSIC.html](../guide/html-en/MUSIC.html) | [MUSIC.sr.html](../guide/html-sr/MUSIC.sr.html) |
 | For children | [KIDS.html](../guide/html-en/KIDS.html) | [KIDS.sr.html](../guide/html-sr/KIDS.sr.html) |
 | Bootable image and first boot | [BUILD-ISO.html](../guide/html-en/BUILD-ISO.html) | [BUILD-ISO.sr.html](../guide/html-sr/BUILD-ISO.sr.html) |

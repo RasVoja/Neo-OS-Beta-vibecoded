@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Zvuk i pokret za svaku temu: poslednji deo roadmapa</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="zvuk-i-pokret-za-svaku-temu-poslednji-deo-roadmapa">Zvuk i
+pokret za svaku temu: poslednji deo roadmapa</h1>
+<p><a href="../html-en/THEME-SOUND-MOTION.html">English</a> · <strong>Srpski</strong>
+· Planirano 3. decembra 2026.</p>
+<p><em>Vlasnik je tražio (3. decembar 2026): „Neka dopune tema zvukom i
+animacijama (svih) idu na sam kraj roadmapa.” Zato su koraci <strong>600
+do 611</strong> <strong>poslednja stavka roadmapa</strong> (stavka 40 u
+<a href="../../docs/PROGRESS.md">PROGRESS.md</a>, poslednji red u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>). Dolaze posle svih
+ostalih planiranih koraka, i posle koraka 590 do 597 ćirilične teme. Sve
+ovde je <strong>[lite]</strong>, neobavezno, i bez novog programa:
+popunjava delove T6 (Zvuci) i T7 (Efekti) kompleta tema (<a
+href="THEME-KIT.sr.html">THEME-KIT.sr.md</a>) za svaku temu.</em></p>
+<h2 id="zavisnost-zvuk-traži-audio-drajver">Zavisnost: zvuk traži audio
+drajver</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Prvo treba</th>
+<th>Danas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Animacije</strong> (koraci 600 do 608)</td>
+<td>Neo Kit i datoteka teme (222 do 224), komplet tema (425 do 427),
+profili efekata (<a href="EYE-CANDY.sr.html">EYE-CANDY.sr.md</a>)</td>
+<td>Mogu da rade na framebufferu, GPU klasa 0, bez drajvera</td>
+</tr>
+<tr class="even">
+<td><strong>Zvuci</strong> (korak 609)</td>
+<td><strong>Korak 146: audio drajver</strong> (Intel HDA → ALSA →
+PipeWire, prvi deo Sonic Weapon-a)</td>
+<td><strong>Lite nema audio drajver, i on sada nije u planu.</strong>
+Korak 609 ostaje blokiran dok se ne uradi korak 146</td>
+</tr>
+<tr class="odd">
+<td><strong>Animacije koje prate muziku</strong> (korak 610)</td>
+<td>Korak 146, jezgro Sonic Weapon-a (331), skinovi tema i vizualizacije
+(384, 441)</td>
+<td>Blokirano, kao korak 609</td>
+</tr>
+</tbody>
+</table>
+<p>Dok audio drajver ne postoji, svaka animacija radi u tišini ili uz
+stalni ugrađeni ritam, pa na zvuk čekaju samo koraci 609 i 610.</p>
+<h2 id="pravila-za-svaku-temu">Pravila za svaku temu</h2>
+<ul>
+<li><strong>Mirno podrazumevano.</strong> Animacije prate profile
+efekata <em>Isključeno / Mirno / Puno / Po meri</em>. <em>Mirno</em>
+pokazuje samo male i spore; <em>Manje pokreta</em> i <em>Manje
+treptanja</em> gase sve; Win+Shift+F12 zaustavlja sve odjednom.</li>
+<li><strong>Zvuci isključeni ili tihi podrazumevano</strong>, i uvek
+ispod sistemske jačine. Svi zvuci su naši snimci ili vlasnikovi
+instrumentali; bez semplova drugih sistema.</li>
+<li><strong>Ista funkcija u svakoj temi.</strong> Animacija nikad ne
+krije procenat, dugme ili poruku.</li>
+<li><strong>Pull-down meni i ikona</strong> (vlasnikovo pravilo): Neo
+meni › <em>Izgled</em> › <em>Zvuk i pokret</em> sa prekidačem po temi, i
+mala ikona note i talasa u prozoru Izgled. Neo DOS:
+<code>SETENV themesound on SAVE</code>,
+<code>SETENV thememotion calm SAVE</code>.</li>
+</ul>
+<h2 id="šta-svaka-tema-dobija">Šta svaka tema dobija</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Animacije</th>
+<th>Zvuci (posle koraka 146)</th>
+<th>Inspirisano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Jugonostalgija</strong></td>
+<td><strong>Auto koji se gura</strong> da upali: mali hečbek koji gura
+čovečuljak, zakašlje dimom i krene (zauzeti pokazivač i boot);
+<strong>glasanje radničkog saveta</strong>: ruke se dižu jedna po jedna
+kako se traka napretka puni, pa <em>„Usvojeno”</em>; <strong>Galaksija
+palete</strong>: Neo DOS prozor i pozadina smenjuju boje Galaksije,
+Orla, Pecoma i TIM-011 uz CRT treperenje</td>
+<td>Klik klavirske dirke, kašalj i paljenje auta, čekić saveta, ton
+kraja programa</td>
+<td>Galaksija (1983), Orao (1984), Pecom (1985), TIM-011 (1987);
+jugoslovenska svakodnevica 1980-ih</td>
+</tr>
+<tr class="even">
+<td><strong>„Ја волим Србију”</strong> (ćirilična tema)</td>
+<td><strong>Prase na ražnju</strong> se okreće duž trake napretka i
+<strong>sve više rumeni i zlati</strong> kako procenat raste (jagnje ili
+<em>gibanica i proja</em> kad se izaberu); <strong>Kolo</strong>: krug
+malih igrača obilazi vizualizaciju i čuvar ekrana, brže pred kraj</td>
+<td>Frula, kucanje na vrata, kratka truba na 100%</td>
+<td>Seoske slave u Šumadiji; kolo (UNESCO lista, 2017)</td>
+</tr>
+<tr class="odd">
+<td><strong>Roots (Korenje)</strong></td>
+<td><strong>Gramofon na 33 i 45</strong>: ploča ubrzava i usporava kad
+se promeni brzina, etiketa se malo njiše, ručica prilazi i diže se na
+pauzi, prašina u svetlu</td>
+<td>Spuštanje igle, brujanje gramofona, dub eho na obaveštenjima,
+vlasnikovi instrumentali</td>
+<td>Jamajčanski sound system-i (od 1950-ih); Technics SL-1200
+(1972)</td>
+</tr>
+<tr class="even">
+<td><strong>Mesingana radionica</strong> (steampunk)</td>
+<td>Zupčanici se okreću u naslovnim trakama dok program radi, para pufne
+na otvaranju i zatvaranju, kazaljka manometra drhti pred 100%, džepni
+sat Clock kucka</td>
+<td>Šištanje pare, kucanje, mali pisak na 100%</td>
+<td>Steampunk (K. W. Jeter, 1987); Bebidžova diferencijalna mašina
+(1822)</td>
+</tr>
+<tr class="odd">
+<td><strong>Retrofutura</strong> (Anarho i retrofuturističke
+pozadine)</td>
+<td>Linije skeniranja koje klize, kratak crveni glitch na otvaranju
+(bezbedan za fotosenzitivne), stranice zina koje se listaju na pozadini,
+linija <em>Piratski signal</em></td>
+<td>Kratak radio šum, zaustavljanje trake, pisaća mašina za zin</td>
+<td>Sajberpank zinovi (1980-te); piratski radio (od 1960-ih)</td>
+</tr>
+<tr class="even">
+<td><strong>Neo srebrni</strong></td>
+<td><strong>Platinasta lopta</strong>: Boing lopta skakuće duž trake
+napretka i na boot ekranu; blag odsjaj pređe preko Trake jednom u
+minuti</td>
+<td>Odskok lopte, blag zvon na startu</td>
+<td>Boing Ball (Amiga, 1984); Mac OS 8 Platinum (1997)</td>
+</tr>
+<tr class="odd">
+<td><strong>ICE Look</strong></td>
+<td>QL stil: ICE 4 i ICE 8 palete bljesnu na startu, šrafure uklizaju
+ispod prozora, <em>Microdrive</em> traka se vrti dok radi</td>
+<td>QL bip (naša kopija tona, ne sempl), zujanje Microdrive-a</td>
+<td>Sinclair QL (1984); QL ICE (Eidersoft, 1985)</td>
+</tr>
+<tr class="even">
+<td><strong>Sve ostale teme</strong> (Workbench, AmigaOS 4, Kristal,
+Prvi sto, Spectrum, Osternostalgie, GEM, Windows i Linux izgledi,
+konzolni izgledi i ostale)</td>
+<td>Po jedan mali komplet animacija iz svog reda kompleta tema: traka
+napretka, zauzeti pokazivač, otvaranje i zatvaranje, vizualizacija uz
+stalni ritam</td>
+<td>Po jedan komplet zvukova (start, obaveštenje, greška, Kanta)</td>
+<td>Red svake teme u <a href="THEME-KIT.sr.html">THEME-KIT.sr.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: Jugonostalgija dobija auto koji se gura, glasanje
+radničkog saveta i Galaksija palete; ćirilična tema dobija prase koje
+rumeni na ražnju i Kolo; Roots dobija Gramofon na 33 i 45; Mesingana
+radionica dobija zupčanike, paru i manometar; Retrofutura dobija linije
+skeniranja, glitch i stranice zina; Neo srebrni dobija Platinastu loptu
+koja skakuće; ICE Look dobija QL palete, šrafure i Microdrive; svaka
+ostala tema dobija jedan mali komplet iz svog reda. Zvuci za sve njih
+čekaju audio drajver (korak 146).</p>
+<p><strong>Srpski aspekt:</strong> dve od sedam imenovanih tema su naše
+(Jugonostalgija i ćirilična tema), a Kolo je i izbor čuvara ekrana u
+svakoj temi.</p>
+<h2 id="koraci-600-do-611-sam-kraj-roadmapa">Koraci 600 do 611 (sam kraj
+roadmapa)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Posao</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>600</td>
+<td>Sloj animacija u kompletu tema: jedna vremenska linija po temi u
+datoteci teme, sličice crta Neo, poštuju se profili efekata i <em>Manje
+pokreta</em>, rezerva za GPU klasu 0 (manje sličica), meni <em>Zvuk i
+pokret</em> i njegova ikona</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>601</td>
+<td>Jugonostalgija: auto koji se gura, glasanje radničkog saveta, smena
+Galaksija paleta</td>
+<td>0,4 č-m</td>
+</tr>
+<tr class="odd">
+<td>602</td>
+<td>Ćirilična tema: prase koje rumeni na ražnju (sa izborima
+<em>Gozbe</em>), Kolo</td>
+<td>0,4 č-m</td>
+</tr>
+<tr class="even">
+<td>603</td>
+<td>Roots: Gramofon na 33 i 45, promena brzine, ručica, prašina</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="odd">
+<td>604</td>
+<td>Mesingana radionica: zupčanici, para, kazaljka manometra, sat koji
+kucka</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="even">
+<td>605</td>
+<td>Retrofutura: linije skeniranja, bezbedan glitch, stranice zina,
+Piratski signal</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="odd">
+<td>606</td>
+<td>Neo srebrni: Platinasta lopta koja skakuće, odsjaj Trake</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="even">
+<td>607</td>
+<td>ICE Look: bljesak paleta, šrafure, Microdrive traka</td>
+<td>0,3 č-m</td>
+</tr>
+<tr class="odd">
+<td>608</td>
+<td>Po jedan komplet animacija za svaku ostalu temu, iz njenog reda
+kompleta tema</td>
+<td>2 č-m</td>
+</tr>
+<tr class="even">
+<td>609</td>
+<td><strong>Kompleti zvukova za svaku temu</strong> (deo T6), vlasnikovi
+instrumentali gde pristaju. <strong>Treba korak 146, audio
+drajver</strong></td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>610</td>
+<td>Animacije koje prate muziku: Kolo, Gramofon, zupčanici i
+vizualizacije igraju uz pravi ritam. <strong>Trebaju koraci 146, 331,
+384 i 441</strong></td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>611</td>
+<td>Strane pomoći SR i EN, provera teme, HTML demo kartica i video (na
+prekretnici, pravilo rendera)</td>
+<td>0,3 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Oko <strong>7,6 čovek-meseci</strong>, još nije u proceni od 5 350
+č-m. Sledeći slobodan korak posle ove strane: 612 (590 do 597 zauzima
+ćirilična tema).</p>
+</body>
+</html>

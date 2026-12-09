@@ -36,7 +36,7 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 4. **Fajlovi:** Ormar sa dva panela, arhive, Btrfs i EROFS; `RAD:` nivo 1 ([RAD.sr.md](RAD.sr.md)).
 5. **Drajveri za svakodnevnu upotrebu:** skladište (NVMe, AHCI), mreža, zvuk. Sve ispod njih traži.
 6. **Linux box** (domen Aplikacije). Trebaju mu foto viewer, HippoPlayer, qBittorrent i Hydrogen.
-7. **Pregledač slika, FilmCraft i PhotoCraft** ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)). Album je gThumb, FilmCraft je Kdenlive, PhotoCraft je GIMP i Inkscape.
+7. **Pregledač slika, NeoFilm i NeoPhoto** ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)). Album je gThumb, NeoFilm je Kdenlive, NeoPhoto je GIMP i Inkscape.
 8. **Igre** ([GAMES.sr.md](GAMES.sr.md)), počev od Pasijansa i Minolovca. **Pomoć** ([HELP.sr.md](HELP.sr.md)): gradnja HTML/PDF iz jednog izvora postoji; proba sa snimcima ekrana i program Pomoć u sistemu slede posle radne površine.
 9. **Muzika i programi** redom iz [MUSIC.sr.md](MUSIC.sr.md).
 10. **Dečja verzija** ([KIDS.sr.md](KIDS.sr.md)) kad postoje radna površina, Lako raspored i Ključevi u Bravi, i **pravilo o imenima i zaslugama programa** ([APP-NAMES.sr.md](APP-NAMES.sr.md)) od prvog programa.

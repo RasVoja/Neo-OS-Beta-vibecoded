@@ -1,29 +1,38 @@
-# Kreativni programi: FilmCraft, PhotoCraft i Album
+# Kreativni programi: NeoFilm, NeoPhoto i Album
 
-[English](CREATIVE-APPS.md) · **Srpski** · Plan, osveženo 29. novembra 2026.
+[English](CREATIVE-APPS.md) · **Srpski** · Plan, osveženo 4. decembra 2026.
 
 Sva tri su **[lite]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo hardver. Svaki prvo radi kao zreo slobodan program u **Linux kutiji** (preko Flatpaka), pod jednostavnim Neo imenom, sa redom „zasnovano na” na uvodnom ekranu, u O programu i u Pomoći ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Neo Kit interfejs dolazi kad radna površina bude postojala. Licence se moraju ponovo proveriti u repozitorijumu svakog projekta pre ubacivanja bilo kog koda.
 
 | Prikazuje se kao | Zasnovano na | Licenca (proveriti ponovo) | Šta radi |
 | --- | --- | --- | --- |
-| **FilmCraft** | Kdenlive | GPL-3.0+ (neki delovi GPL-2.0+) | Video editor sa vremenskom linijom |
-| **PhotoCraft** | GIMP (raster) i Inkscape (vektor) | GPL-3.0+ / GPL-2.0+ | Editor slika, jedna stavka za fotografije i crteže |
+| **NeoFilm** | Kdenlive | GPL-3.0+ (neki delovi GPL-2.0+) | Video editor sa vremenskom linijom |
+| **NeoPhoto** | GIMP (raster) i Inkscape (vektor) | GPL-3.0+ / GPL-2.0+ | Editor slika, jedna stavka za fotografije i crteže |
 | **Album** | gThumb | GPL-2.0+ | Pregledač i organizator slika |
 
-## FilmCraft: video editor (Kdenlive)
+## Imena: NeoFilm i NeoPhoto (4. decembar 2026)
 
-- **Plan.** FilmCraft je Kdenlive pod Neo imenom. Zreo je, radi na x86_64 i ARM-u i ima ga na Flathubu, pa može da stigne sa prvim Lite-om koji ima Linux kutiju. Ovo zamenjuje raniju stavku „Montaža (Kdenlive)” iz specifikacije; program je isti, ime koje se vidi je FilmCraft.
+| Staro ime | Novo ime | Zašto |
+| --- | --- | --- |
+| FilmCraft | **NeoFilm** | ArtCraft (storytold/artcraft, MIT ili Apache-2.0) je u oktobru 2026. izdao svoj video editor koji se zove FilmCraft |
+| PhotoCraft | **NeoPhoto** | Ista ArtCraft porodica ima editor slika koji se zove PhotoCraft |
+
+Video i foto programi u Lite-u preimenovani su 4. decembra 2026. (odluka Vojina), da se ne mešaju sa ArtCraft-ovim FilmCraft-om i PhotoCraft-om, koji su drugi programi drugog projekta. Imena FilmCraft i PhotoCraft na ovim stranama sada znače samo ArtCraft programe. Brza pretraga na vebu nije našla poznat program koji se zove NeoFilm ili NeoPhoto; ovo nije pravna provera žiga. Imena kasnijih profesionalnih izdanja planiranih za Neo 1.1 (ranije zapisana kao „FilmCraft Pro” i „PhotoCraft Pro”, na osnovu ArtCraft-a) još su otvorena i traže novu odluku.
+
+## NeoFilm: video editor (Kdenlive)
+
+- **Plan.** NeoFilm je Kdenlive pod Neo imenom. Zreo je, radi na x86_64 i ARM-u i ima ga na Flathubu, pa može da stigne sa prvim Lite-om koji ima Linux kutiju. Ovo zamenjuje raniju stavku „Montaža (Kdenlive)” iz specifikacije; program je isti, ime koje se vidi je NeoFilm.
 - **Neo dodaci.** Otvara fajlove iz Ormara i Albuma, čuva gotove snimke u korisnikov folder Filmovi, koristi Tipove podataka za formate kad budu postojali i prikazuje Neo strane pomoći.
-- **Kasnije.** Neo Kit interfejs („NeoGUI”) preko istog motora (MLT). Rust video editor projekta ArtCraft, koji se takođe zove FilmCraft, prati se kao mogući kasniji motor; još je u ranoj fazi (verzije 0.2 do 0.5 u izveštajima).
+- **Kasnije.** Neo Kit interfejs („NeoGUI”) preko istog motora (MLT). Rust video editor projekta ArtCraft (njegovo ime je FilmCraft, vidi Imena ispod) prati se kao mogući kasniji motor; još je u ranoj fazi (verzije 0.2 do 0.5 u izveštajima).
 - **Prvo treba.** Linux kutija, zvučni server, GPU ili softversko iscrtavanje preko Mese.
 
-## FilmCraft za današnji video rad (dodato 29. novembra 2026)
+## NeoFilm za današnji video rad (dodato 29. novembra 2026)
 
-Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodični filmovi, kanali, male firme i studiji. Zato je FilmCraft **podrazumevani video program** NBPOS-a, a profesionalni put živi u njemu. Novi program se ne dodaje: profesionalni režimi su režimi FilmCraft-a, a brza konverzija koristi VideoCraft motor (HandBrake i FFmpeg, [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)) desnim klikom bilo gde. Sve ovde je **[lite]**: traži FFmpeg, MLT i grafičke drajvere, nikad Neo hardver.
+Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodični filmovi, kanali, male firme i studiji. Zato je NeoFilm **podrazumevani video program** NBPOS-a, a profesionalni put živi u njemu. Novi program se ne dodaje: profesionalni režimi su režimi NeoFilm-a, a brza konverzija koristi VideoCraft motor (HandBrake i FFmpeg, [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)) desnim klikom bilo gde. Sve ovde je **[lite]**: traži FFmpeg, MLT i grafičke drajvere, nikad Neo hardver.
 
 ### Jedan video, tri posla
 
-| Posao | Format koji FilmCraft bira | Zašto |
+| Posao | Format koji NeoFilm bira | Zašto |
 | --- | --- | --- |
 | **Čuvanje i montaža (original)** | **FFV1** u Matroski (MKV), zvuk u FLAC-u | Bez gubitka i otvoren (IETF RFC 9043); filmski arhivi ga koriste; svaka kopija je tačna |
 | **Glatko sečenje (proksi)** | **ProRes 422 Proxy ili LT**, ili **DNxHR LB**; mali H.264 na najslabijim mašinama | Svaki kadar stoji sam za sebe, pa premotavanje i sečenje ostaju glatki i na Raspberry Pi 5 |
@@ -37,7 +46,7 @@ Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodi
 
 ### Montaža preko proksija
 
-- Kad je snimak 4K ili veći, ili je mašina spora (Raspberry Pi 5), FilmCraft pravi **proksi fajlove u pozadini** dok ti već radiš. Montiraš lake proksije; konačni izvoz uvek čita **originale u punoj rezoluciji**.
+- Kad je snimak 4K ili veći, ili je mašina spora (Raspberry Pi 5), NeoFilm pravi **proksi fajlove u pozadini** dok ti već radiš. Montiraš lake proksije; konačni izvoz uvek čita **originale u punoj rezoluciji**.
 - Jedan prekidač iznad pregleda, **Proksi / Original**, pokazuje šta gledaš. Proksiji žive u kešu koji Domar može da očisti.
 - Kdenlive već ima proksi klipove; NBPOS ih čini automatskim i podrazumevanim.
 
@@ -50,7 +59,7 @@ Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodi
 | **NVIDIA** | NVENC i NVDEC | H.264 i HEVC; AV1 kodiranje od GeForce RTX 40; traži NVIDIA drajver, koji korisnik sam bira da instalira |
 | **Raspberry Pi 5** | V4L2 | Samo HEVC dekodiranje; kodiranje ide na procesoru, pa su proksiji ovde najvažniji |
 
-- FilmCraft sam bira motor i pokazuje ga u jednom redu (*Izvoz na Intel Arc-u, AV1*). Bez hardverskog kodera koristi procesor (SVT-AV1, x264, x265). Vulkan Video dolazi kasnije, kad ga drajveri budu imali.
+- NeoFilm sam bira motor i pokazuje ga u jednom redu (*Izvoz na Intel Arc-u, AV1*). Bez hardverskog kodera koristi procesor (SVT-AV1, x264, x265). Vulkan Video dolazi kasnije, kad ga drajveri budu imali.
 - Domar pokazuje izvoz koji traje kao zadatak, sa motorom i temperaturom.
 
 ### Konvertuj u… desnim klikom
@@ -66,7 +75,7 @@ Video je jedna od svakodnevnih delatnosti našeg doba: školski projekti, porodi
 
 ### Šta očekivati (procena, nije mereno)
 
-| Mašina | FilmCraft |
+| Mašina | NeoFilm |
 | --- | --- |
 | Raspberry Pi 5 (8 GB) | 1080p montaža sa proksijima; izvoz na procesoru, sporiji od realnog vremena |
 | AMD Zen 2 PC (referenca) | 4K sa proksijima; 1080p AV1 izvoz na procesoru oko realnog vremena |
@@ -83,13 +92,13 @@ Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 201
 | 286 | Skup kodeka FFmpeg i MLT u Linux kutiji; video tip podataka (Svojstva iz `ffprobe`); provera licenci kodeka |
 | 287 | Prepoznavanje hardverskog motora (VA-API, oneVPL, NVENC, V4L2) i red sa motorom; rezerva na procesoru |
 | 288 | Automatski proksiji u pozadini, prekidač *Proksi / Original*, izvoz iz originala; keš u Domaru |
-| 289 | Tri posla kao preseti izvoza u FilmCraft-u: Original (FFV1), Proksi (ProRes ili DNxHR), Objava (AV1) |
+| 289 | Tri posla kao preseti izvoza u NeoFilm-u: Original (FFV1), Proksi (ProRes ili DNxHR), Objava (AV1) |
 | 290 | *Konvertuj u…* u Ormaru, Albumu, Pismu i Kanalu, Smart Drop *Malo za poštu*, `CONVERT` u Neo DOS-u, zadatak u pozadini i Dijanina poruka |
 | 291 | Strane pomoći, HTML demo i kratak video (SR i EN) |
 
-## PhotoCraft: editor slika (GIMP i Inkscape)
+## NeoPhoto: editor slika (GIMP i Inkscape)
 
-- **Plan.** PhotoCraft je tanak Neo omotač sa jednom stavkom na Polici i jednim prvim ekranom: „Uredi fotografiju” otvara GIMP, „Crtaj ili dizajniraj” otvara Inkscape. Korisnik vidi jedan program, PhotoCraft; O programu i Pomoć navode oba programa na kojima je zasnovan.
+- **Plan.** NeoPhoto je tanak Neo omotač sa jednom stavkom na Polici i jednim prvim ekranom: „Uredi fotografiju” otvara GIMP, „Crtaj ili dizajniraj” otvara Inkscape. Korisnik vidi jedan program, NeoPhoto; O programu i Pomoć navode oba programa na kojima je zasnovan.
 - **Neo dodaci.** Zajednička lista skorašnjih fajlova, ista mesta za Otvori i Sačuvaj, Neo strane pomoći sa slikama i Lako profil koji krije stručne menije gde programi to dozvoljavaju.
 - **Kasnije.** Neo Kit interfejs; mesto „Kist” u paketu Radionica (Krita) ostaje kao opcija za crtanje na tabletu.
 - **Prvo treba.** Linux kutija; oba programa su na Flathubu.
@@ -99,7 +108,7 @@ Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 201
 **Odlučeno 27. novembra 2026: pregledač slika je gThumb, prikazan kao Album.**
 
 - gThumb je slobodan softver (GPL-2.0+), pa može da se isporuči u Neo-u i da se menja.
-- Dobija osećaj biblioteke, albuma, foldera i brzih ispravki u Neo stilu: vremenska linija fotografija, albumi kao Blokovi, okretanje, sečenje i ispravka svetla jednim klikom. Veće izmene otvaraju se u PhotoCraftu.
+- Dobija osećaj biblioteke, albuma, foldera i brzih ispravki u Neo stilu: vremenska linija fotografija, albumi kao Blokovi, okretanje, sečenje i ispravka svetla jednim klikom. Veće izmene otvaraju se u NeoPhoto-u.
 - Album je i podrazumevani pregledač slika otvorenih iz Ormara, pošte i veba.
 - Prvo treba: Linux kutija (ili kasnije izvorni GTK prenos) i Tipovi podataka za formate.
 
@@ -107,5 +116,5 @@ Cinelerra (Heroine Virtual, Linux, 2002) i njena Cinelerra-GG linija (Linux, 201
 
 1. Linux kutija sa Flatpakom.
 2. Album (gThumb), najmanji i najviše korišćen.
-3. FilmCraft (Kdenlive) i PhotoCraft (GIMP i Inkscape); zatim profesionalni video put FilmCraft-a (koraci 286 do 291).
+3. NeoFilm (Kdenlive) i NeoPhoto (GIMP i Inkscape); zatim profesionalni video put NeoFilm-a (koraci 286 do 291).
 4. Neo Kit interfejsi za sva tri, posle radne površine.

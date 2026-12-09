@@ -70,7 +70,10 @@ region, jumps back to its entry point without the firmware resetting
 memory, finds the region by a header and checks it</td>
 <td>a reserved region from the memory map, a restart path that
 re-initialises devices (xHCI and others), a test in QEMU</td>
-<td>to do</td>
+<td><strong>first slice done</strong> (3.12.2026, x86_64): at Neo's own
+restart the files go to a window of RAM (top of the RAM below 1 GiB,
+minus 32 MiB), found again by a header with a CRC-32; the PC's warm
+reset re-initialises the devices; see <em>Level 3 as built</em></td>
 </tr>
 </tbody>
 </table>
@@ -98,10 +101,66 @@ Private are not kept in <code>RAD:</code> unless it is encrypted with a
 passphrase.</li>
 <li>Boot from it, as on the Amiga, for quick tests of images.</li>
 </ul>
+<h2 id="level-3-as-built-3-december-2026">Level 3 as built (3 December
+2026)</h2>
+<ul>
+<li><strong>Where:</strong> a window of up to 64 MiB at the same address
+on every boot of the same PC: the top of the RAM below 1 GiB, minus 32
+MiB left for what a boot loader puts at the top of RAM. Between restarts
+it is ordinary free memory; only the part the files need is taken, and
+only at the restart (the owner's rule: only the used part is
+reserved).</li>
+<li><strong>At the restart</strong> (Neo menu <em>Restart</em>, Neo DOS
+<code>RESTART</code>, Ctrl+Alt+Del, Shift+Alt+Alt): just before the warm
+reset Fortress writes each file of <code>RAD:</code> there (name, time,
+bytes and the file's own CRC-32), then a header (<code>NEORAD3</code>,
+version, number of files, length, CRC-32 of the whole), flushes the
+caches (<code>WBINVD</code>) and says
+<code>RAD: kept 2 files (9 bytes) for the restart.</code> It never waits
+for a lock: if <code>RAD:</code> or memory is busy it says so and
+restarts anyway.</li>
+<li><strong>At the next boot,</strong> before the frame allocator hands
+out anything, the window is checked; a copy is set aside, put back into
+<code>RAD:</code> with each file's checksum checked, the mark is wiped
+(a later power cycle that keeps memory does not bring old files back),
+and the memory is given back:
+<code>RAD: came back after the restart: 2 files, 9 bytes.</code></li>
+<li><strong>Honest messages:</strong> a damaged copy
+(<code>...is damaged (checksum), so RAD: starts empty.</code>), damaged
+files left out one by one, a copy under the boot loader's data, files
+that did not fit.</li>
+<li><strong>Not yet:</strong> ARM (no restart there yet), a jump back to
+the kernel's entry without the firmware (the warm reset of the PC is
+used instead; whether the firmware keeps RAM on a warm reset is what <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4q asks), Private files,
+booting a kernel image from <code>RAD:</code> (for quick tests of
+images).</li>
+<li><strong><code>ENVARC:</code> on <code>RAD:</code>:</strong> on a PC
+with no Neo disk yet, DH0: is in memory; then every
+<code>SETENV SAVE</code> is kept in <code>RAD:envarc/</code> too (and
+<code>UNSETENV SAVE</code> takes it out there too). At start Neo DOS
+puts them back into <code>DH0:envarc/</code> before ENV: is loaded
+(<code>ENVARC: 2 settings came back from RAD: (kept over the restart)</code>),
+and the boot screen takes its look from them. So the look, the tour and
+other settings last over a restart (not over switching off) on the
+ISO.</li>
+<li><strong>Boot from <code>RAD:</code>:</strong> if <code>RAD:</code>
+holds <code>s/startup-sequence</code>, Neo DOS runs it at start, after
+DH0:'s (<code>Running RAD:s/startup-sequence</code>), as an Amiga booted
+from a recoverable RAD:.</li>
+<li>Code: <code>fortress/src/radkeep.rs</code>; frame allocator
+<code>claim</code> and <code>release</code>;
+<code>SpinLock::try_lock</code>; Neo DOS <code>envarc_on_rad</code>,
+<code>envarc_from_rad</code>.</li>
+</ul>
 <h2 id="test">Test</h2>
 <p>A CI boot test that writes to <code>RAD:</code>, restarts through
-Fortress, and reads the content back, in QEMU with BIOS and with
-UEFI.</p>
+Fortress, and reads the content back, in QEMU with BIOS and with UEFI.
+<strong>Done for BIOS (PVH) boots</strong> in
+<code>scripts/test-boot-x86_64.sh</code>: two files to
+<code>RAD:</code>, <code>RESTART</code>, both come back; one deleted
+(into RAD:'s Bin), <code>RESTART</code> again, the file and the Bin come
+back. UEFI follows with the ISO test.</p>
 <h2 id="concept-hardware-separate">Concept hardware (separate)</h2>
 <blockquote>
 <p>A <code>RAD:</code> that survives power loss (a fourth level, with an

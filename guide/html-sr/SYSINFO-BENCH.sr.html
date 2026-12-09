@@ -30,8 +30,8 @@
 <p><a href="../html-en/SYSINFO-BENCH.html">English</a> · <strong>Srpski</strong> ·
 Plan, 30. novembar 2026 · <strong>NIZAK prioritet</strong> (posle ISO
 testa i QL/ICE Look-a)</p>
-<p><em>Stranica plana; kodiran je samo prvi deo. Koraci 419 do 424
-([lite]).</em></p>
+<p><em>Stranica plana; koraci 419 do 421 su kodirani (4. decembar 2026),
+422 do 424 dolaze ([lite]).</em></p>
 <p>Danas <code>BENCH</code> u Neo DOS-u pušta deset mešanih memorijskih
 testova i daje jedan "Neo memory score" (PR #138). Vlasnik želi da
 postane ono što je SysInfo bio na Amigi: brojevi koji se
@@ -147,5 +147,183 @@ tek na milestone-u</td>
 </table>
 <p>Ukupno oko <strong>2,2 čovek-meseca</strong>. Sledeći slobodan korak
 posle ovoga: 425.</p>
+<h2 id="kodirano-4-decembar-2026-koraci-419-420-i-421">Kodirano (4.
+decembar 2026): koraci 419, 420 i 421</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Urađeno sada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>419</td>
+<td><code>BENCH</code> posle deset memorijskih testova pušta tri testa
+procesora: petlju sa celim brojevima na način Dhrystone-a i float test
+na jednom procesoru, i isti posao sa celim brojevima na svim procesorima
+odjednom kao poslove jezgra (hardverski poziv 13,
+<code>cores=N one=X all=Y</code>). Float je softverski do FPU profila
+(koraci 496 do 503), i red to kaže</td>
+</tr>
+<tr class="even">
+<td>420</td>
+<td>Tabela poređenja u Neo DOS-u: QEMU (izmeren na CI mašini), Raspberry
+Pi 5, AMD Zen 2 (TR 3945WX), Intel laptop 10. generacije
+(<strong>procene</strong> dok testeri ne pošalju rezultate). Svaki red
+pokazuje broj, brzinu prema Pi 5 (1.0x) i reč (puž, kornjača, žustar,
+brz, raketa); na kraju <strong>Neo ocena</strong>, geometrijska sredina
+svih 13 testova prema svakoj mašini, i red presude na SR ili EN
+(<em>Brže od Fiće nizbrdo</em>, <em>Kao Galaksija na
+steroidima</em>)</td>
+</tr>
+<tr class="odd">
+<td>421</td>
+<td><code>BENCH SAVE</code> upisuje <code>bench-result.txt</code> na
+DH0: (RAM: kad DH0: ne može da se piše): verzija, model procesora,
+jezgra, niti, memorija, 13 rezultata, ocena; bez imena, serijskih
+brojeva i adresa. Javni repo dobija <code>bench-results/</code> sa
+uputstvom na SR i EN i prvim fajlom (QEMU, 4 procesora)</td>
+</tr>
+</tbody>
+</table>
+<p>Sledeće: 422 prozor <em>Neo SysInfo</em>, 423 deo na način
+sysbench-a, 424 stranica u Pomoći i demo.</p>
+<h2 id="kodirano-4-decembar-2026-korak-422">Kodirano (4. decembar 2026):
+korak 422</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Urađeno sada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prozor</td>
+<td><em>Neo SysInfo</em> se otvara sam kad <code>BENCH</code> završi
+(Dijana: „BENCH je gotov: Neo SysInfo."); to je strana prozora
+Dobrodošli, pa prati trenutni izgled (Srebrni, ICE, Sivi ured,
+Srbija)</td>
+</tr>
+<tr class="even">
+<td>Podaci</td>
+<td>Model procesora i red o mašini (jezgra, niti, RAM) iz sistema</td>
+</tr>
+<tr class="odd">
+<td>Trake</td>
+<td><em>Ovaj PC</em> u boji naglaska, pa QEMU (CI), Raspberry Pi 5, AMD
+Zen 2 i Intel 10. gen, sve u jedinicama Pi 5 (Pi 5 = 1.0x), svaka sa
+brojem</td>
+</tr>
+<tr class="even">
+<td>Meni</td>
+<td>Neo › <em>Neo SysInfo</em> u traci menija gore pokazuje poslednje
+rezultate; pre prvog BENCH-a ukuca <code>BENCH</code> u Neo DOS, i
+prozor se otvori kad završi</td>
+</tr>
+<tr class="odd">
+<td>Jezik</td>
+<td>Natpisi na jednom jeziku (SR ili EN), i u dvojezičnom režimu</td>
+</tr>
+</tbody>
+</table>
+<p>Memorija i diskovi u prozoru, i doterivanje po temi, dolaze sa 424.
+Sledeće: 423 deo na način sysbench-a.</p>
+<h2 id="kodirano-4-decembar-2026-korak-423">Kodirano (4. decembar 2026):
+korak 423</h2>
+<p><code>BENCH STANDARD</code> (i <code>BENCH STD</code>,
+<code>BENCH SYSBENCH</code>) pušta posao sysbench-a 1.0, pa se broj
+poklapa sa onim što mere korisnici Linuxa. Svaki red se završava Linux
+komandom za poređenje.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Šta Neo radi</th>
+<th>Linux komanda</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cpu, 1 nit</td>
+<td>događaja u sekundi; događaj proverava da li je prost svaki broj od 3
+do 10000, kao sysbench (u jezgru, hardverski poziv 14)</td>
+<td><code>sysbench cpu run</code></td>
+</tr>
+<tr class="even">
+<td>cpu, N niti</td>
+<td>isto na svim procesorima odjednom (vidi se kad ih ima više od
+jednog)</td>
+<td><code>sysbench cpu --threads=N run</code></td>
+</tr>
+<tr class="odd">
+<td>memorija pisanje / čitanje</td>
+<td>isti blok od 1 KiB piše se ili čita ukrug (pa je to, kao u
+sysbench-u, najbliži keš), MiB/s</td>
+<td><code>sysbench memory run</code>,
+<code>--memory-oper=read</code></td>
+</tr>
+<tr class="even">
+<td>threads</td>
+<td>put Neo raspoređivača: poruke poslate i primljene kroz port,
+događaja u sekundi</td>
+<td><code>sysbench threads run</code> (nije isti posao; najbliže što Neo
+ima)</td>
+</tr>
+<tr class="odd">
+<td>fileio seqwr / seqrd</td>
+<td>fajl od 128 KiB upisan na RAM: i pročitan u blokovima od 16 KiB,
+MiB/s</td>
+<td><code>sysbench fileio --file-test-mode=seqwr run</code> (i
+<code>seqrd</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: cpu na jednom i na svim procesorima, pisanje i
+čitanje memorije, threads kao poruke kroz port, fileio na RAM:. Merenja
+traju četvrt sekunde, ne deset sekundi kao u sysbench-u, pa je nekoliko
+procenata gore-dole šum. Na ARM-u cpu redovi dolaze kasnije (prvo
+x86_64).</p>
+<p>Sledeće: 424 stranica u Pomoći i demo.</p>
+<h2
+id="kodirano-4-decembar-2026-korak-424-stavka-reda-7-gotova">Kodirano
+(4. decembar 2026): korak 424, stavka reda 7 gotova</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Urađeno sada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prozor Pomoć</td>
+<td>Pomoć › Pomoć ima deveti red, <strong>BENCH Brzina,
+SysInfo</strong>: klik pušta BENCH, a Neo SysInfo se otvori kad
+završi</td>
+</tr>
+<tr class="even">
+<td>Neo DOS</td>
+<td><code>HELP</code> navodi <code>BENCH</code>, <code>BENCH SAVE</code>
+i <code>BENCH STANDARD</code> na SR i EN</td>
+</tr>
+<tr class="odd">
+<td>Demo</td>
+<td><a href="../../docs/html/sr/demo/neo-sysinfo.html">neo-sysinfo.html</a> (EN: <a
+href="../../docs/html/en/demo/neo-sysinfo.html">neo-sysinfo.html</a>): izaberi
+mašinu ili brzinu, pusti BENCH ili BENCH STANDARD, vidi redove Neo DOS-a
+i trake SysInfo-a; na strani sa demoima</td>
+</tr>
+<tr class="even">
+<td>Dokumentacija</td>
+<td>Ova strana, PROGRESS i REAL-PC-TEST 4aa do 4ac, na SR i EN</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: red u Pomoći, pomoć u Neo DOS-u, demo u pregledaču,
+dokumentacija. Video tek na milestone-u (pravilo renderovanja). Za
+kasnije ostaje: memorija i diskovi u prozoru, i pravi brojevi za Pi 5,
+Zen 2 i Intel kad testeri pošalju <code>BENCH SAVE</code> fajlove.</p>
 </body>
 </html>
