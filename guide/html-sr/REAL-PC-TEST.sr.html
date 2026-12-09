@@ -1074,7 +1074,7 @@ trake, 3D ivice), Čisto sivo</td>
 <td>7</td>
 <td><code>SOUND</code></td>
 <td>HD Audio kontroler, kodek (Realtek na WRX80) i <em>Sound out: line
-out</em> ili drugi pin</td>
+out (rear green)</em> ili drugi pin (vidi 4ad)</td>
 </tr>
 <tr class="even">
 <td>8</td>
@@ -1672,6 +1672,181 @@ razlike)</td>
 <p>Isto kao lista: 1) svi redovi sa brojevima; 2) cpu red blizu
 Linuxovog. <strong>Slika oba</strong> kaže da li se Neo brojevima može
 verovati.</p>
+<h2 id="4ad-popravke-iz-testa-s-154-4-decembar-2026">4ad. Popravke iz
+testa S-154 (4. decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pokreni ISO i gledaj GRUB meni</td>
+<td>broji jednu sekundu i diže prvu stavku; treća stavka sada glasi
+<em>boot self-test (for developers; restarts after)</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND</code></td>
+<td><code>Sound: HD Audio controller 1022:...</code> sa kodekom, na
+primer <code>codec 10ec:1220 (Realtek ALC1220)</code>, pa po jedan red
+<code>Sound out:</code> za svaki priključak: <em>line out (rear
+green)</em>, <em>headphones (front)</em>; možda još jedan red za HDMI
+kontroler Arc kartice, <em>not used</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Zvučnici u zadnji zeleni priključak i slušalice napred, pa
+<code>SOUND TEST</code></td>
+<td>dva meka tona; javi koji od ta dva svira (ili oba, ili nijedan)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BOOTLOG sound</code> i <code>BOOTLOG SOUND</code></td>
+<td>isti redovi oba puta (mala ili velika slova nisu bitna)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>BOOTLOG rad</code> (odmah posle starta)</td>
+<td>jedan red koji počinje sa <code>RAD:</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>WRITE ram:a.txt zdravo</code>,
+<code>COPY ram:a.txt rad:b.txt</code>, <code>RESTART</code>, pa
+<code>DIR RAD:</code> i <code>BOOTLOG rad</code></td>
+<td>ili se <code>b.txt</code> vratio, ili red <em>RAD: nothing came
+back: ... this PC clears its memory on a restart</em>; slikaj ga</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Ctrl+Alt+Del (taster Del iznad strelica)</td>
+<td>PC se restartuje; ako ne, Shift+Alt+Alt, pa
+<code>BOOTLOG keys</code> i slika redova <em>Keys:
+Ctrl+Alt+key</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Dupli klik na dugme prozora na Traci</td>
+<td>prozor dođe napred i raširi se preko radne površine; drugi dupli
+klik ga vraća</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) GRUB sam diže prvu stavku; 2) SOUND nalazi Realtek
+kodek i navodi zadnji i prednji priključak; 3) SOUND TEST svira, javi
+gde; 4) BOOTLOG sound radi i malim i velikim slovima; 5) BOOTLOG rad
+uvek ima red; 6) posle RESTART-a RAD: se vraća ili dnevnik kaže zašto
+ne; 7) Ctrl+Alt+Del restartuje, ili BOOTLOG keys pokazuje šta Del šalje;
+8) dupli klik na dugme na Traci radi kao na naslovnoj traci.</p>
+<h2 id="4ae-dugme-za-jezik-i-datum-4-decembar-2026-korak-615">4ae. Dugme
+za jezik i datum (4. decembar 2026, korak 615)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pogledaj Traku levo od Dijane</td>
+<td>malo dugme <strong>S·E</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Klikni ga četiri puta</td>
+<td>ENG, SRP, СРП, S·E: jezik radne površine se menja na svaki klik; Neo
+DOS ga čuva (<code>Sačuvano lang=...</code>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Klikni sat na desnom kraju Trake</td>
+<td>Dijana kaže dan, datum i vreme, na srpskom i engleskom</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Gore Izgled › <em>Jezik · Language</em></td>
+<td>i odatle se jezik menja</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) jezik ima svoje dugme; 2) jedan klik po jeziku,
+Neo DOS ga pamti; 3) sat pokazuje datum; 4) i pull-down meni ima
+jezik.</p>
+<h2
+id="4af-ukrasi-za-oko-prvi-deo-4-decembar-2026-koraci-425-do-428">4af.
+Ukrasi za oko, prvi deo (4. decembar 2026, koraci 425 do 428)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>EFFECTS</code></td>
+<td><em>Effects: Calm</em>, <em>Card: 8086:e20b Intel Arc B580 (class 3
+once its driver comes)</em>, <em>Class now: 0</em>, traka budžeta</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Povuci Neo DOS za naslovnu traku do leve ivice ekrana, pusti</td>
+<td>dok držiš, okvir pokazuje levu polovinu; prozor zauzme levu
+polovinu. Pa desna ivica, pa vrh (cela radna površina)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Brzo protresi miš levo-desno</td>
+<td>prstenovi se skupljaju oko pokazivača</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Spusti prozor na Traku (njegovo dugme), pa ga vrati</td>
+<td>klizi u Traku i nazad, mekano na kraju</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>EFFECTS CUSTOM</code>, <code>EFFECTS ADD copper</code>,
+<code>EFFECTS ADD ripple</code>, <code>EFFECTS ADD boing</code></td>
+<td>naslovne trake dobiju tanke trake boja; svaki klik ostavi krugove;
+posle minuta mira crveno-bela lopta skakuće gore desno i stane kad
+pomeriš miš</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Win+E, pa opet Win+E</td>
+<td>Dijana kaže <em>Isključeno</em>: ništa se ne pomera, nema okvira za
+snap; pa se profil vrati</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo meni, prvi red <em>Efekti</em>, i Izgled › <em>Efekti</em></td>
+<td>svaki klik ide na sledeći profil: Isključeno, Mirno, Puno, Po
+meri</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>EFFECTS LIST</code></td>
+<td>efekti sa profilom, klasom i cenom</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) EFFECTS navodi karticu i klasu 0; 2) snap levo,
+desno i gore radi sa okvirom; 3) protresanje nalazi pokazivač; 4)
+spuštanje na Traku klizi mekano; 5) dodaci Po meri rade; 6) Win+E gasi
+sve efekte i vraća ih; 7) meniji menjaju profil; 8) EFFECTS LIST ih
+objašnjava. Slika <code>EFFECTS</code> i jedna slika copper naslovnih
+traka, molim.</p>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

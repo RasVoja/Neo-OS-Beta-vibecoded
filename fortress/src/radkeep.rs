@@ -60,12 +60,19 @@ fn header(at: u64) -> [u64; 4] {
 /// At boot, before the frame allocator hands anything out: sets the window
 /// and, if it holds a copy, takes its frames. Returns a line for the log.
 pub fn at_boot(info: &pvh::BootInfo, fa: &mut crate::mem::frame::FrameAllocator) -> Option<&'static str> {
-    let at = place(info)?;
+    let Some(at) = place(info) else {
+        return Some("RAD: this PC has no memory window to keep RAD: over a restart, so RAD: starts empty.");
+    };
     AT.store(at, Ordering::Relaxed);
     let h = header(at);
     let (version, len) = (h[1] as u32, h[2]);
     if h[0] != MAGIC {
-        return None;
+        // Always a line, so BOOTLOG RAD says something after every start
+        // (S-154 test: "0 lines" told the owner nothing).
+        return Some(
+            "RAD: nothing came back: a cold start, or this PC clears its memory on a restart (ECC memory and \
+             many firmwares do). RAD: starts empty.",
+        );
     }
     if version != VERSION || len > SIZE - HEADER {
         return Some("RAD: a copy from before the restart has an unknown form, so it is not used.");

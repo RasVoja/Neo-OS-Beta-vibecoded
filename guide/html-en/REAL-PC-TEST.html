@@ -1081,7 +1081,7 @@ edges), Clear Grey</td>
 <td>7</td>
 <td><code>SOUND</code></td>
 <td>the HD Audio controller, the codec (Realtek on the WRX80) and
-<em>Sound out: line out</em> or another pin</td>
+<em>Sound out: line out (rear green)</em> or another pin (see 4ad)</td>
 </tr>
 <tr class="even">
 <td>8</td>
@@ -1685,6 +1685,185 @@ apart)</td>
 <p>The same as a list: 1) all lines with numbers; 2) the cpu line near
 Linux's. <strong>A photo of both</strong> says whether Neo's numbers can
 be trusted.</p>
+<h2 id="4ad-fixes-from-the-s-154-test-4-december-2026">4ad. Fixes from
+the S-154 test (4 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Boot the ISO and watch the GRUB menu</td>
+<td>it counts one second and boots the first entry; the third entry now
+reads <em>boot self-test (for developers; restarts after)</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND</code></td>
+<td><code>Sound: HD Audio controller 1022:...</code> with a codec, for
+example <code>codec 10ec:1220 (Realtek ALC1220)</code>, then one
+<code>Sound out:</code> line per jack: <em>line out (rear green)</em>,
+<em>headphones (front)</em>; maybe one more line for the Arc's HDMI
+controller, <em>not used</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Speakers in the rear green jack and headphones in the front, then
+<code>SOUND TEST</code></td>
+<td>two soft notes; tell us which of the two plays (or both, or
+none)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BOOTLOG sound</code> and <code>BOOTLOG SOUND</code></td>
+<td>the same lines both times (lower or upper case does not matter)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>BOOTLOG rad</code> (right after the start)</td>
+<td>one line that starts with <code>RAD:</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>WRITE ram:a.txt zdravo</code>,
+<code>COPY ram:a.txt rad:b.txt</code>, <code>RESTART</code>, then
+<code>DIR RAD:</code> and <code>BOOTLOG rad</code></td>
+<td>either <code>b.txt</code> is back, or the line <em>RAD: nothing came
+back: ... this PC clears its memory on a restart</em>; a photo of
+it</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Ctrl+Alt+Del (the Del key above the arrows)</td>
+<td>the PC restarts; if not, Shift+Alt+Alt, then
+<code>BOOTLOG keys</code> and a photo of the <em>Keys: Ctrl+Alt+key</em>
+lines</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Double click a window's button on the Bar</td>
+<td>the window comes to the front and fills the desk; a second double
+click puts it back</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) GRUB boots the first entry by itself; 2) SOUND
+finds the Realtek codec and lists the rear and front jacks; 3) SOUND
+TEST plays, tell us where; 4) BOOTLOG sound works in any case; 5)
+BOOTLOG rad always has a line; 6) after RESTART, RAD: comes back or the
+log says why; 7) Ctrl+Alt+Del restarts, or BOOTLOG keys shows what Del
+sends; 8) a double click on a Bar button works like one on the title
+bar.</p>
+<h2
+id="4ae-the-language-button-and-the-date-4-december-2026-step-615">4ae.
+The language button and the date (4 December 2026, step 615)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Look at the Bar left of Dijana</td>
+<td>a small button <strong>S·E</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Click it four times</td>
+<td>ENG, SRP, СРП, S·E: the desk's language changes with each click; Neo
+DOS saves it (<code>Saved lang=...</code>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Click the time at the right end of the Bar</td>
+<td>Dijana says the day, the date and the time, in Serbian and
+English</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>View › <em>Jezik · Language</em> at the top</td>
+<td>the language changes too</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) the language has its own button; 2) one click
+per language, kept by Neo DOS; 3) the clock shows the date; 4) the
+pull-down menu has the language as well.</p>
+<h2 id="4af-eye-candy-first-part-4-december-2026-steps-425-to-428">4af.
+Eye candy, first part (4 December 2026, steps 425 to 428)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>EFFECTS</code></td>
+<td><em>Effects: Calm</em>, <em>Card: 8086:e20b Intel Arc B580 (class 3
+once its driver comes)</em>, <em>Class now: 0</em>, a budget bar</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Drag Neo DOS by its title bar to the left edge of the screen, let
+go</td>
+<td>a frame shows the left half while you hold it; the window takes the
+left half. Then the right edge, then the top (the whole desk)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Shake the mouse left and right quickly</td>
+<td>rings close in on the pointer</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Minimize a window (its Bar button), then bring it back</td>
+<td>it slides into the Bar and out, softly at the end</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>EFFECTS CUSTOM</code>, <code>EFFECTS ADD copper</code>,
+<code>EFFECTS ADD ripple</code>, <code>EFFECTS ADD boing</code></td>
+<td>title bars get thin colour bands; every click leaves rings; after a
+quiet minute a red and white ball bounces at the top right and stops
+when you move the mouse</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Win+E, then Win+E again</td>
+<td>Dijana says <em>Off</em>: nothing moves, no snap frame; then the
+profile comes back</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo menu, first row <em>Efekti</em>, and View › <em>Efekti</em></td>
+<td>each click goes to the next profile: Off, Calm, Full, Custom</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>EFFECTS LIST</code></td>
+<td>the effects with their profile, class and cost</td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: 1) EFFECTS names the card and class 0; 2) snap to
+the left, right and top works with a preview; 3) shaking finds the
+pointer; 4) minimizing slides softly; 5) the Custom extras work; 6)
+Win+E turns all effects off and back; 7) the menus switch the profile;
+8) EFFECTS LIST explains them. A photo of <code>EFFECTS</code> and one
+of the copper title bars, please.</p>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>
