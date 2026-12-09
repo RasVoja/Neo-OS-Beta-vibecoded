@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>„Ја волим Србију”: ćirilični izgled</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="ја-волим-србију-ćirilični-izgled">„Ја волим Србију”: ćirilični
+izgled</h1>
+<p><em>Predlog od 3. decembra 2026, <strong>vlasnik ga je prihvatio
+istog dana</strong> (sa osam reči iz rečnika). Prioritet LOW. [lite]: ne
+treba Neo hardver. Koraci 590 do 597 su stavka 39 roadmapa u <a
+href="../../docs/PROGRESS.md">PROGRESS.md</a>; izgled ostaje predlog dok se ne
+kodira korak 374 (srpski ćirilični font). Engleska stranica: <a
+href="../html-en/SRBIJA-THEME.html">SRBIJA-THEME.md</a>.</em></p>
+<p>Topao, šaljiv narodski izgled u kome je <strong>sve na srpskoj
+ćirilici</strong>: naslovi prozora, meniji, poruke, odgovori Neo DOS-a,
+pomoć i definicije u rečniku. Atmosfera je nedeljni ručak u Šumadiji:
+seljak u gunju (geži) i šajkači, prase koje se okreće na ražnju i reč
+<strong>„Бре”</strong> tamo gde drugi sistemi kažu <em>OK</em>.</p>
+<p>Humor je samoironičan i prijateljski, o svakodnevici, računarima i
+nama samima, nikad protiv nekoga.</p>
+<h2 id="šta-mu-treba-pre-toga">Šta mu treba pre toga</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Potrebno</th>
+<th>Korak</th>
+<th>Stanje (3. dec. 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Srpski ćirilični raspored tastature i provera fonta</td>
+<td>374</td>
+<td><strong>urađeno</strong> (3. dec. 2026): raspored u Alt+Shift i na
+Traci, Neo DOS prikazuje UTF-8 tekst; bitmap font ima svih 30 slova
+(samo uspravno); OFL font sa <code>locl SRB</code> dolazi uz komplet
+teme</td>
+</tr>
+<tr class="even">
+<td>Brza promena jezika kod sata, ćirilica kao izbor</td>
+<td>372</td>
+<td>na čekanju</td>
+</tr>
+<tr class="odd">
+<td>Dvojezični Neo DOS</td>
+<td>373</td>
+<td>na čekanju</td>
+</tr>
+<tr class="even">
+<td>Komplet teme T1 do T12 (delovi svakog izgleda)</td>
+<td>425 do 427</td>
+<td>na čekanju</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao tekst: ovaj izgled čeka korak 374 (ćirilični raspored i font
+sa pravim srpskim oblicima slova), korake 372 i 373 (ćirilica kao izbor
+jezika i Neo DOS na dva jezika) i komplet teme iz koraka 425 do 427. Pre
+toga mogu da se pripreme samo crteži i tekst rečnika.</p>
+<p><strong>Font mora da bude srpski, ne samo ćirilični.</strong> Srpski
+i makedonski pišu kurzivna <em>б, г, д, п, т</em> drugačije od ruskog, a
+i uspravno <em>б</em> se razlikuje. Izabrani OFL font mora da ima
+OpenType <code>locl</code> oblike za <code>SRB</code> i interfejs mora
+da ih traži, inače će svaki kurzivni naslov u ovom izgledu izgledati
+ruski. Korak 374 to proverava; ovaj izgled je prvi koji od toga
+zavisi.</p>
+<h2 id="prvo-pravila">Prvo pravila</h2>
+<ul>
+<li><strong>Po izboru, nikad podrazumevano.</strong> Neo Silver ostaje
+podrazumevani izgled. <em>Ја волим Србију</em> se bira u biraču izgleda
+kao svaki drugi, a jedan klik (ili Win+L) vraća nazad.</li>
+<li><strong>Sve na ćirilici, samo u ovom izgledu.</strong> Izbor izgleda
+prebacuje interfejs na <code>sr-Cyrl</code> i to kaže u jednom redu, sa
+dugmetom <em>Nazad na moj jezik</em> (na jeziku koji je korisnik imao).
+Izlazak iz izgleda vraća stari jezik. Fajlovi i dokumenti se nikad ne
+menjaju.</li>
+<li><strong>Naši crteži i naše reči.</strong> Ideja dolazi sa srpskih
+sajtova narodnog humora; <strong>ne</strong> kopiramo nijedan tekst,
+sliku, vic ni odrednicu sa Srbovanja, Vukajlije ili bilo odakle. Svaka
+definicija u rečniku je napisana za Neo.</li>
+<li><strong>Ton.</strong> Bez zastava, grbova, verskih i političkih
+simbola, bez stvarnih ljudi, bez šala na račun drugih naroda, krajeva
+ili vera. Šala je uvek na naš račun i na račun računara.</li>
+<li><strong>Prase je izbor.</strong> Podešavanja › Izgledi ›
+<em>Gozba</em> nudi prase na ražnju (podrazumevano), jagnje, ili
+<em>gibanicu i proju</em> za one koji ne jedu meso ili svinjetinu. Traka
+napretka i pozadina prate izbor.</li>
+</ul>
+<h2 id="delovi-komplet-teme-t1-do-t12">Delovi (komplet teme T1 do
+T12)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Komplet</th>
+<th>U ovom izgledu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1 Prozori i meniji</td>
+<td>Prozori od krem platna, crveno-beli tkani rub (naš <em>ćilim</em>
+motiv), naslovne trake boje oraha; sve reči u menijima na ćirilici</td>
+</tr>
+<tr class="even">
+<td>T2 Skinovi programa</td>
+<td>Sat kao <em>sat na zidu</em> sa klatnom, Kalkulator kao drvena
+kutija nalik računaljci, Gramofon kao seoski radio</td>
+</tr>
+<tr class="odd">
+<td>T3 Vizualizacija</td>
+<td><em>Kolo</em> malih figura koje igraju oko talasa zvuka</td>
+</tr>
+<tr class="even">
+<td>T4 Napredak i zauzeto</td>
+<td><strong>Ražanj</strong>: prase se okreće duž trake i postaje sve
+rumenije kako procenat raste; pokazivač zauzetosti je mali ražanj koji
+se vrti</td>
+</tr>
+<tr class="odd">
+<td>T5 Pokazivači</td>
+<td>Strelica od drvene kašike; kursor za tekst je tanak štap</td>
+</tr>
+<tr class="even">
+<td>T6 Zvuci</td>
+<td>Kratka fraza <em>frule</em> na startu, kucanje u drvo za
+obaveštenja, udarac <em>trube</em> za greške (naši snimci)</td>
+</tr>
+<tr class="odd">
+<td>T7 Efekti</td>
+<td>Prozori se otvaraju kao kapija dvorišta; isključeno uz <em>Manje
+pokreta</em></td>
+</tr>
+<tr class="even">
+<td>T8 Pozadine</td>
+<td>Tri: <strong>Шумадија</strong> (zelena brda, šljive, drvena kuća),
+<strong>Ручак у дворишту</strong> (dvorište sa ražnjem i dugim stolom,
+siluete), <strong>Вашар</strong> (seoski vašar u sumrak sa
+svetlima)</td>
+</tr>
+<tr class="odd">
+<td>T9 Čuvar ekrana</td>
+<td><strong>Коло</strong>: figure igraju u krugu; krug raste dok računar
+odmara</td>
+</tr>
+<tr class="even">
+<td>T10 Dijanina nošnja</td>
+<td>Vezeni jelek, crvena marama i opanci; podiže čašu vode za „Живели”
+kad se dugačak posao završi</td>
+</tr>
+<tr class="odd">
+<td>T11 Red na startu</td>
+<td>Bira se po satu: <em>„Полако, бре.”</em>, <em>„Само да проври
+кафа.”</em>, <em>„Стиже, стиже.”</em></td>
+</tr>
+<tr class="even">
+<td>T12 Neo DOS</td>
+<td>Prompt <code>Бре&gt;</code>, krem tekst na orahu; ćirilične komande
+kao alijasi (<code>ДИР</code>, <code>ПОМОЋ</code>), latinične i engleske
+komande i dalje rade</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gost: Чика Бре.</strong> Nacrtan seljak u gunju i šajkači,
+naš sopstveni lik (nije stvarna osoba ni kopiran crtež). Stoji na kraju
+Trake, podigne šajkaču kad se prijavite i okreće ražanj dok čekate. Kao
+Zmija DJ Nika, on je gost pored Dijane, ne umesto njene uloge logoa (<a
+href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>); može da se sakrije iz Neo
+menija.</p>
+<p><strong>Neo meni i pull-down (pravilo vlasnika, 3. decembar
+2026).</strong> Izgled dobija ikonu u biraču izgleda i na dugmetu teme
+na Traci, stavku <strong>Ја волим Србију</strong> u Neo meni › Izgledi i
+stavku <strong>Речник</strong> u pull-down meniju Neo menija (otvara
+prozor rečnika). Pozadine se menjaju iz Neo meni ›
+<strong>Позадина</strong>, a izbor se pamti u <code>ENVARC:</code>.</p>
+<h2 id="easter-egg-šaljivi-rečnik-речник">Easter egg: šaljivi rečnik
+(Речник)</h2>
+<p>Neo DOS komanda <code>РЕЧНИК</code> (i <code>RECNIK</code> i
+<code>DICTIONARY</code>) i mali prozor iz pull-down menija. Sadrži
+<strong>šaljive neologizme o računarima i svakodnevici</strong>, svaki
+sa definicijom i primerom rečenice, sve napisano za Neo. Dijana nudi
+<em>reč dana</em> u svom oblačiću (podrazumevano isključeno, uključeno u
+ovom izgledu).</p>
+<ul>
+<li><code>РЕЧНИК</code> pokazuje slučajnu reč;
+<code>РЕЧНИК &lt;реч&gt;</code> traži jednu; <code>РЕЧНИК ДОДАЈ</code>
+pušta vas da napišete svoju odrednicu, čuva se u
+<code>ENVARC:recnik</code> (samo vaša, nikad se nigde ne šalje).</li>
+<li>Nove odrednice za osnovni sistem stižu preko javnog repozitorijuma
+uz pregled, po istim pravilima tona. Ništa se ne kopira iz drugih
+rečnika.</li>
+<li><code>БРЕ</code> sam odgovara jednim od nekoliko kratkih redova
+(<em>„Ајде, бре!”</em>, <em>„Е, бре…”</em>).</li>
+</ul>
+<p>Prve reči (vlasnik prihvatio, 3. decembar 2026):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Reč</th>
+<th>Definicija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>полакоризација</strong></td>
+<td>Оптимизација после које ништа није брже, али су сви мирнији.</td>
+</tr>
+<tr class="even">
+<td><strong>шајкачење</strong></td>
+<td>Кад рачунар ради споро, али достојанствено.</td>
+</tr>
+<tr class="odd">
+<td><strong>кафеинсталација</strong></td>
+<td>Инсталација која траје тачно једну турску кафу.</td>
+</tr>
+<tr class="even">
+<td><strong>слава-режим</strong></td>
+<td>Режим спавања у ком рачунар не ради ништа осим што дочекује
+госте.</td>
+</tr>
+<tr class="odd">
+<td><strong>ражњотека</strong></td>
+<td>Фасцикла са сликама са свих породичних слава од 2003.</td>
+</tr>
+<tr class="even">
+<td><strong>подбрекивање</strong></td>
+<td>Додавање „бре” на крај реченице да би порука о грешци звучала
+убедљиво.</td>
+</tr>
+<tr class="odd">
+<td><strong>комшибут</strong></td>
+<td>Покретање толико гласно да комшија зна да сте будни.</td>
+</tr>
+<tr class="even">
+<td><strong>прасебајт</strong></td>
+<td>Меморија коју заузимају слике печења.</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: rečnik ima komandu <code>РЕЧНИК</code> (sa
+<code>RECNIK</code> i <code>DICTIONARY</code>), prozor iz pull-down
+menija, reč dana od Dijane, vaše odrednice u <code>ENVARC:recnik</code>
+i pregledane dodatke preko repozitorijuma. Osam nacrta iznad
+(polakorizacija, šajkačenje, kafeinstalacija, slava-režim, ražnjoteka,
+podbrekivanje, komšibut, prasebajt) su naši i vlasnik ih je
+prihvatio.</p>
+<h2 id="koraci-590-do-597-stavka-39-roadmapa">Koraci 590 do 597 (stavka
+39 roadmapa)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>590</td>
+<td>Katalog <code>sr-Cyrl</code> za ceo interfejs: pravi se iz srpskih
+latiničnih tekstova preslovljavanjem, sa listom izuzetaka za strane reči
+i imena; izgled menja jezik i vraća ga</td>
+</tr>
+<tr class="even">
+<td>591</td>
+<td>Paleta, okviri prozora sa tkanim rubom, ikone (šajkača, opanak, ćup,
+ražanj, drvena kašika), pokazivači</td>
+</tr>
+<tr class="odd">
+<td>592</td>
+<td>Tri pozadine (Šumadija, Ručak u dvorištu, Vašar) i izbor
+<em>Gozba</em></td>
+</tr>
+<tr class="even">
+<td>593</td>
+<td>Dijanina nošnja i Čika Bre kao gost na Traci</td>
+</tr>
+<tr class="odd">
+<td>594</td>
+<td>Traka napretka sa ražnjem i pokazivač zauzetosti, redovi na startu,
+Neo DOS prompt i ćirilični alijasi</td>
+</tr>
+<tr class="even">
+<td>595</td>
+<td>Zvuci (frula, kucanje, truba), čuvar ekrana <em>Kolo</em>, skinovi
+programa</td>
+</tr>
+<tr class="odd">
+<td>596</td>
+<td>Rečnik: <code>РЕЧНИК</code>, <code>БРЕ</code>, prozor, reč dana,
+<code>ENVARC:recnik</code></td>
+</tr>
+<tr class="even">
+<td>597</td>
+<td>Stavka u biraču izgleda, stavke u Neo meniju i pull-down meniju,
+stranice pomoći SR i EN, provera tona, plan HTML demoa i videa</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prvi deo kodiran (4. decembar 2026).</strong>
+<code>SETENV SAVE look srbija</code>, LOOKMENU 7 ili Win+L posle Čisto
+sivo: prozori od krem platna, naslovne trake boje oraha, crveno-beli
+tkani rub, zelena radna površina; radna površina i Neo DOS na ćirilici
+dok je izgled uključen (izabrani jezik se vraća kad izgled ode); odziv
+<code>BOOT: Бре&gt;</code>; ćirilične naredbe <code>ДИР</code>,
+<code>ПОМОЋ</code>, <code>ТИП</code>, <code>ИЗГЛЕД</code>,
+<code>КРАЈ</code>, <code>ВЕР</code>, <code>ДАТУМ</code>,
+<code>РЕЧНИК</code>, <code>БРЕ</code>, <code>РЕСТАРТ</code>;
+<code>RECNIK</code> (<code>РЕЧНИК</code>, <code>DICTIONARY</code>) sa
+osam reči, koje nalazi i kad se otkucaju bez č, ć, š, ž;
+<code>BRE</code>. <strong>592 i 593 kodirani (4. decembar
+2026).</strong> Pozadine <em>Šumadija</em>, <em>Ručak u dvorištu</em> i
+<em>Vašar</em> (Neo meni Pozadina, ili
+<code>SETENV pozadina sumadija / dvoriste / vasar</code>);
+<em>Gozba</em> <code>SETENV gozba prase / jagnje / gibanica</code> na
+ražnju ispred stola; Dijanina crvena marama; Čika Bre na Traci, skida
+šajkaču kad izgled dođe (<code>SETENV cikabre ne</code> ga pušta da se
+odmori). <strong>594 kodiran (4. decembar 2026):</strong> trake Merača
+kao ražanj, ekran pri pokretanju ovog izgleda (orah do zelene, tkane
+linije) sa redom T11 i Dijaninim rečima na ćirilici; pokazivač
+zauzetosti dolazi sa pokazivačima. <strong>596 kodiran (4. decembar
+2026):</strong> <code>RECNIK DODAJ reč = značenje</code> (tvoje reči u
+<code>DH0:s/recnik</code>), <code>RECNIK LISTA</code>,
+<code>RECNIK DANA</code> i reč dana kad se Neo DOS pokrene u ovom
+izgledu. <strong>597 prvi deo (4. decembar 2026):</strong> Pomoć ›
+Rečnik u traci menija (Neo DOS napred, <code>RECNIK DANA</code>).
+<strong>595 kodiran (4. decembar 2026):</strong>
+<code>SOUND FRULA</code>, <code>KUCANJE</code>, <code>TRUBA</code> (naše
+note), frula kad se Neo DOS pokrene u ovom izgledu
+(<code>SETENV SAVE zvuk off</code>) i čuvar ekrana <em>Коло</em>
+(<code>SETENV kolo 5</code>, <code>30s</code>, <code>off</code>). Dolazi
+kasnije: ražanj i redovi na startu (594), zvuci i Kolo (595),
+<code>RECNIK DODAJ</code> i reč dana (596), stavka Rečnik u Neo meniju
+(597).</p>
+<p>Ukupno oko <strong>4 čovek-meseca</strong>. HTML demo i video se
+prave na sledećem milestone-u, ne sada (pravilo renderovanja); engleski
+videi pokazuju engleske slike, a ćirilični ekrani dobijaju titl.</p>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Ideja</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tema šaljivog narodnog humora</td>
+<td>Srbovanje (srpski sajt i stranice humora, 2010-e); samo ideja</td>
+</tr>
+<tr class="even">
+<td>Rečnik šaljivih neologizama sa primerima</td>
+<td>Vukajlija (srpski sajt rečnika slenga, 2007); Urban Dictionary (veb,
+1999); samo ideja, nijedna odrednica nije kopirana</td>
+</tr>
+<tr class="odd">
+<td>Rečnik kao deo kulture</td>
+<td>Vukov <em>Srpski rječnik</em> (Beč, 1818)</td>
+</tr>
+<tr class="even">
+<td>Jedno pismo za ceo interfejs</td>
+<td>Vukova reforma srpske ćirilice (1818)</td>
+</tr>
+<tr class="odd">
+<td>Lik gost pored maskote</td>
+<td>Clippy i Office pomoćnici (Microsoft Office 97, 1997), kao
+suprotnost: Čika Bre nikad ne prekida</td>
+</tr>
+<tr class="even">
+<td>Narodni izgled za desktop</td>
+<td>Teme za desktop iz Microsoft Plus! (Windows 95, 1995)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="srpski-ugao">Srpski ugao</h2>
+<p>Ovaj izgled <em>jeste</em> srpski ugao. Uz to, ćirilični interfejs je
+jedan klik daleko, a izgled testira srpske oblike slova koje će svaki
+drugi izgled koristiti kad korisnik izabere ćirilicu.</p>
+</body>
+</html>

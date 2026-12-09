@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sound and motion for every theme: the last part of the
+roadmap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="sound-and-motion-for-every-theme-the-last-part-of-the-roadmap">Sound
+and motion for every theme: the last part of the roadmap</h1>
+<p><strong>English</strong> · <a
+href="../html-sr/THEME-SOUND-MOTION.sr.html">Srpski</a> · Planned 3 December
+2026.</p>
+<p><em>The owner asked (3 December 2026): "Let the theme upgrades with
+sound and animations (for all of them) go at the very end of the
+roadmap." So steps <strong>600 to 611</strong> are the <strong>last item
+of the roadmap</strong> (item 40 in <a
+href="../../docs/PROGRESS.md">PROGRESS.md</a>, the last row of <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>). They come after every other
+planned step, also after steps 590 to 597 of the Cyrillic look.
+Everything here is <strong>[lite]</strong>, optional, and no new
+program: it fills parts T6 (Sounds) and T7 (Effects) of the theme kit
+(<a href="THEME-KIT.html">THEME-KIT.md</a>) for every theme.</em></p>
+<h2 id="the-dependency-sound-needs-the-audio-driver">The dependency:
+sound needs the audio driver</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Needs first</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Animations</strong> (steps 600 to 608)</td>
+<td>Neo Kit and the theme file (222 to 224), the theme kit (425 to 427),
+the effect profiles (<a href="EYE-CANDY.html">EYE-CANDY.md</a>)</td>
+<td>Can run on the framebuffer, GPU class 0, without a driver</td>
+</tr>
+<tr class="even">
+<td><strong>Sounds</strong> (step 609)</td>
+<td><strong>Step 146: the audio driver</strong> (Intel HDA → ALSA →
+PipeWire, the first slice of Sonic Weapon)</td>
+<td><strong>Lite has no audio driver, and it is not in the plan for
+now.</strong> Step 609 stays blocked until step 146 is done</td>
+</tr>
+<tr class="odd">
+<td><strong>Animations that follow the music</strong> (step 610)</td>
+<td>Step 146, Sonic Weapon core (331), theme skins and visualisations
+(384, 441)</td>
+<td>Blocked, like step 609</td>
+</tr>
+</tbody>
+</table>
+<p>Until the audio driver exists, every animation runs in silence or to
+a steady built-in beat, so nothing waits on sound except steps 609 and
+610.</p>
+<h2 id="the-rules-for-every-theme">The rules for every theme</h2>
+<ul>
+<li><strong>Calm by default.</strong> Animations follow the effect
+profiles <em>Off / Calm / Full / Custom</em>. <em>Calm</em> shows only
+the small, slow ones; <em>Reduced motion</em> and <em>Reduced
+flashing</em> turn them all off; Win+Shift+F12 stops everything at
+once.</li>
+<li><strong>Sounds off or quiet by default</strong>, and always under
+the system volume. All sounds are our own recordings or the owner's
+instrumentals; no samples from other systems.</li>
+<li><strong>Same function in every theme.</strong> An animation never
+hides the percentage text, a button or a message.</li>
+<li><strong>Pull-down menu and icon</strong> (the owner's rule): Neo
+menu › <em>Look</em> › <em>Sound and motion</em> (SR: <em>Izgled › Zvuk
+i pokret</em>) with a switch per theme, and a small note-and-wave icon
+in the Look window. Neo DOS: <code>SETENV themesound on SAVE</code>,
+<code>SETENV thememotion calm SAVE</code>.</li>
+</ul>
+<h2 id="what-each-theme-gets">What each theme gets</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Theme</th>
+<th>Animations</th>
+<th>Sounds (after step 146)</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Yugonostalgia</strong></td>
+<td>The <strong>car that is pushed</strong> to start: a small hatchback
+pushed by a figure, coughs smoke and drives off (busy pointer and boot);
+the <strong>workers' council votes</strong>: hands go up one by one as
+the progress bar fills, then <em>"Approved"</em>; <strong>Galaksija
+palettes</strong>: the Neo DOS window and backdrop cycle through
+Galaksija, Orao, Pecom and TIM-011 colours with a CRT flicker</td>
+<td>Piano-key click, the car's cough and start, the council's gavel, the
+end-of-programme tone</td>
+<td>Galaksija (1983), Orao (1984), Pecom (1985), TIM-011 (1987);
+everyday Yugoslav life of the 1980s</td>
+</tr>
+<tr class="even">
+<td><strong>"Ја волим Србију"</strong> (the Cyrillic look)</td>
+<td>The <strong>piglet on the spit</strong> turns along the progress bar
+and <strong>gets more golden and rosy</strong> as the percentage grows
+(lamb or <em>gibanica and proja</em> when chosen); the
+<strong>Kolo</strong>: a ring of small dancers circles the visualisation
+and the screen saver, faster at the end</td>
+<td>Frula, a knock on the door, a short truba fanfare at 100%</td>
+<td>Šumadija village feasts; the kolo (UNESCO list, 2017)</td>
+</tr>
+<tr class="odd">
+<td><strong>Roots</strong></td>
+<td>The <strong>Gramophone at 33 and 45</strong>: the record speeds up
+and slows down when the speed is switched, the label wobbles a little,
+the tonearm swings on and lifts on pause, dust in the light</td>
+<td>Needle drop, the hum of the turntable, dub echo on notifications,
+the owner's instrumentals</td>
+<td>Jamaican sound systems (1950s on); Technics SL-1200 (1972)</td>
+</tr>
+<tr class="even">
+<td><strong>Brass Works</strong> (steampunk)</td>
+<td>Cogs turn in the title bars while a program is busy, steam puffs on
+open and close, the pressure-gauge needle shakes near 100%, the
+pocket-watch Clock ticks</td>
+<td>Steam hiss, ticking, a small whistle at 100%</td>
+<td>Steampunk (K. W. Jeter, 1987); Babbage's Difference Engine
+(1822)</td>
+</tr>
+<tr class="odd">
+<td><strong>Retrofuture</strong> (Anarcho and the retrofuture
+backdrops)</td>
+<td>Scanlines that drift, a short red glitch on open (safe for
+photosensitive users), zine pages that flip on the backdrop, the
+<em>Pirate Signal</em> line</td>
+<td>Short radio static, a tape stop, a typewriter for the zine</td>
+<td>Cyberpunk zines (1980s); pirate radio (1960s on)</td>
+</tr>
+<tr class="even">
+<td><strong>Neo Silver</strong></td>
+<td>The <strong>Platinum Ball</strong>: the Boing ball bounces along the
+progress bar and on the boot screen; a soft shine runs over the Bar once
+a minute</td>
+<td>The ball's bounce, a soft chime at start</td>
+<td>Boing Ball (Amiga, 1984); Mac OS 8 Platinum (1997)</td>
+</tr>
+<tr class="odd">
+<td><strong>ICE Look</strong></td>
+<td>QL style: the ICE 4 and ICE 8 palettes flash in on start, stipples
+slide in under windows, the <em>Microdrive</em> tape loop turns while
+busy</td>
+<td>The QL beep (our own copy of the tone, not a sample), the Microdrive
+whirr</td>
+<td>Sinclair QL (1984); QL ICE (Eidersoft, 1985)</td>
+</tr>
+<tr class="even">
+<td><strong>All other themes</strong> (Workbench, AmigaOS 4, Crystal,
+First Desk, Spectrum, Osternostalgie, GEM, the Windows and Linux looks,
+the console looks and the rest)</td>
+<td>One small animation set each from their own theme kit row: progress
+bar, busy pointer, open and close, the visualisation moving to a steady
+beat</td>
+<td>One sound set each (start, notification, error, Bin)</td>
+<td>Each theme's own row in <a href="THEME-KIT.html">THEME-KIT.md</a></td>
+</tr>
+</tbody>
+</table>
+<p>The same as a list: Yugonostalgia gets the pushed car, the voting
+workers' council and the Galaksija palettes; the Cyrillic look gets the
+piglet that turns golden on the spit and the Kolo; Roots gets the
+Gramophone at 33 and 45; Brass Works gets cogs, steam and the gauge;
+Retrofuture gets scanlines, glitch and zine pages; Neo Silver gets the
+bouncing Platinum Ball; the ICE Look gets the QL palettes, stipples and
+the Microdrive; every other theme gets one small set from its own theme
+kit row. Sounds for all of them wait for the audio driver (step
+146).</p>
+<p><strong>Serbian angle:</strong> two of the seven named themes are
+ours (Yugonostalgia and the Cyrillic look), and the Kolo also appears as
+a choice of screen saver in every theme.</p>
+<h2 id="steps-600-to-611-the-very-end-of-the-roadmap">Steps 600 to 611
+(the very end of the roadmap)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>600</td>
+<td>The animation layer of the theme kit: one timeline per theme in the
+theme file, frames drawn by Neo, the effect profiles and <em>Reduced
+motion</em> respected, GPU class 0 fallback (fewer frames), the menu
+<em>Sound and motion</em> and its icon</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>601</td>
+<td>Yugonostalgia: the pushed car, the workers' council vote, the
+Galaksija palette cycle</td>
+<td>0.4 pm</td>
+</tr>
+<tr class="odd">
+<td>602</td>
+<td>The Cyrillic look: the piglet that turns golden on the spit (with
+the <em>Feast</em> choices), the Kolo</td>
+<td>0.4 pm</td>
+</tr>
+<tr class="even">
+<td>603</td>
+<td>Roots: the Gramophone at 33 and 45, speed change, tonearm, dust</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="odd">
+<td>604</td>
+<td>Brass Works: cogs, steam, gauge needle, ticking Clock</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="even">
+<td>605</td>
+<td>Retrofuture: scanlines, safe glitch, zine pages, Pirate Signal</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="odd">
+<td>606</td>
+<td>Neo Silver: the bouncing Platinum Ball, the Bar shine</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="even">
+<td>607</td>
+<td>ICE Look: palette flash, stipples, Microdrive loop</td>
+<td>0.3 pm</td>
+</tr>
+<tr class="odd">
+<td>608</td>
+<td>One animation set for every other theme, from its theme kit row</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>609</td>
+<td><strong>Sound sets for every theme</strong> (part T6), the owner's
+instrumentals where they fit. <strong>Needs step 146, the audio
+driver</strong></td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>610</td>
+<td>Animations that follow the music: the Kolo, the Gramophone, the cogs
+and the visualisations move with the real beat. <strong>Needs steps 146,
+331, 384 and 441</strong></td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>611</td>
+<td>Help pages SR and EN, the theme check, the HTML demo tab and the
+video (at a milestone, render rule)</td>
+<td>0.3 pm</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>7.6 person-months</strong>, not yet in the 5 350 pm
+estimate. Next free step number after this page: 612 (590 to 597 are
+taken by the Cyrillic look).</p>
+</body>
+</html>

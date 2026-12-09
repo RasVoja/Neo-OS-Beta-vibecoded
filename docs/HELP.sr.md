@@ -13,7 +13,7 @@ Vlasnik je tražio da uputstvo i pomoć budu što dostupniji: **u samom sistemu*
 | Beta priručnik radne površine | [neo-prirucnik-beta.html](html/sr/neo-prirucnik-beta.html) | [neo-manual-beta.html](html/en/neo-manual-beta.html) |
 | Lista mogućnosti | [FEATURES.sr.html](../guide/html-sr/FEATURES.sr.html) | [FEATURES.html](../guide/html-en/FEATURES.html) |
 | Igre | [GAMES.sr.html](../guide/html-sr/GAMES.sr.html) | [GAMES.html](../guide/html-en/GAMES.html) |
-| Kreativni programi (FilmCraft, PhotoCraft, Album) | [CREATIVE-APPS.sr.html](../guide/html-sr/CREATIVE-APPS.sr.html) | [CREATIVE-APPS.html](../guide/html-en/CREATIVE-APPS.html) |
+| Kreativni programi (NeoFilm, NeoPhoto, Album) | [CREATIVE-APPS.sr.html](../guide/html-sr/CREATIVE-APPS.sr.html) | [CREATIVE-APPS.html](../guide/html-en/CREATIVE-APPS.html) |
 | Muzika | [MUSIC.sr.html](../guide/html-sr/MUSIC.sr.html) | [MUSIC.html](../guide/html-en/MUSIC.html) |
 | Za decu | [KIDS.sr.html](../guide/html-sr/KIDS.sr.html) | [KIDS.html](../guide/html-en/KIDS.html) |
 | Pokretačka slika i prvo paljenje | [BUILD-ISO.sr.html](../guide/html-sr/BUILD-ISO.sr.html) | [BUILD-ISO.html](../guide/html-en/BUILD-ISO.html) |

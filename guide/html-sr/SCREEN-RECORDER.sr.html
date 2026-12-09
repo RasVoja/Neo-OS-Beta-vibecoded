@@ -150,8 +150,8 @@ slike (<code>They took 19.8 s: 5.0 pictures a second</code>).</p></li>
 bez gubitka kvaliteta, dovoljno jednostavni da se pišu u kernelu, a
 čitaju ih ffmpeg, GIMP, ImageMagick i većina pregledača. Snimak je
 <code>rec-01-0001.qoi</code>, <code>rec-01-0002.qoi</code> i tako dalje.
-Pun Sto 1920 × 1080 je oko 100 do 300 KB po slici, 800 × 600 oko 30
-KB.</p></li>
+Pun Sto 1920 × 1080 je oko 50 do 150 KB po slici (65 KB na test PC-ju:
+ravne boje se dobro pakuju), 800 × 600 oko 25 KB.</p></li>
 <li><p>Na bilo kom računaru sa ffmpeg-om (5.1 ili novijim),
 <code>scripts/rec-to-video.sh</code> pretvara snimak u MP4 (H.264) koji
 pušta svaki telefon, pregledač i video sajt: daš mu folder sa slikama,
@@ -159,6 +159,12 @@ ili Neo disk iz QEMU-a direktno:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/rec-to-video.sh</span> /putanja/do/slika 1 5 test-izvestaj.mp4</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/rec-to-video.sh</span> dh0.img 1 5 promo.mp4   <span class="co"># RECORD ... DH0 u QEMU-u</span></span></code></pre></div></li>
+<li><p>Slike se čitaju iz zadnjeg bafera servisa ekrana (Sto nacrtan u
+običnom RAM-u), sa strelicom miša preko, a ne iz video memorije: čitanje
+video memorije nazad traje oko sekunde po slici na pravoj kartici.
+Snimak traje onoliko sekundi koliko je traženo; računar sporiji od
+tražene brzine preskače slike umesto da snima duže (popravljeno posle
+testa S-151b, 3. decembar 2026).</p></li>
 <li><p>Privatnost: samo Neo DOS na konzoli sme da slika ekran (programu
 treba ručka konzole, kao za <code>USB</code> i <code>PCI</code>).
 Kasnije Brava pita korisnika jednom po programu i pokazuje crvenu tačku
@@ -229,7 +235,7 @@ Dijana kaže gde je fajl otišao</td>
 <td><strong>Video u sistemu:</strong> MP4 sa H.264 ili AV1 koji piše sam
 Neo, na koderu grafičke karte gde ga ima (Intel Arc AV1 i H.264, AMD
 VCN, NVIDIA NVENC, Raspberry Pi 5 u softveru), FFV1 bez gubitka za
-FilmCraft; QOI slike ostaju rezerva koja uvek radi</td>
+NeoFilm; QOI slike ostaju rezerva koja uvek radi</td>
 <td>4 čovek-meseca</td>
 </tr>
 <tr class="odd">
@@ -258,7 +264,7 @@ do 525 su uzeli oko 220 sati.</p>
 href="APP-NAMES.sr.html">APP-NAMES.sr.md</a>): brzi snimač je funkcija
 sistema (Neo DOS, Neo meni i tasteri), kao <code>GRAB</code>;
 <strong>Emisija</strong> (OBS Studio) ostaje program za strimovanje i
-scene, a <strong>FilmCraft</strong> za montažu (<a
+scene, a <strong>NeoFilm</strong> za montažu (<a
 href="CREATIVE-APPS.sr.html">CREATIVE-APPS.sr.md</a>).</li>
 <li>DeLorean nikad ne pravi kopiju <code>TEMP:</code> osim ako to
 štikliraš (<a href="BACKUP.sr.html">BACKUP.sr.md</a>); podešavanja ostaju

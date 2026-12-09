@@ -175,7 +175,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Neo DOS grows up:** full AmigaDOS `ASSIGN` (`ADD`, `DEFER`, `PATH`), `COMMAND ?` templates, `#?` patterns, `ASK` with `IF WARN`, `CHARSETCONVERT` for old Serbian code pages, and from MorphOS `MOUNT SSH:`, `MIRROR`, `AUTOMATE`, `NTP`, `PING` and `TRACE` ([docs/NEO-DOS.md](docs/NEO-DOS.md)). The hidden commands are all in the **Hidden Treasure** ([docs/EASTER-EGGS.md](docs/EASTER-EGGS.md)).
 
-**More in each program, not more programs:** one Browser with two web engines, Arcade that picks ScummVM or FinalBurn Neo by itself, a pixel art mode in PhotoCraft, a Production button in Gramophone, a Cleaning tab in Caretaker, tables in DreamCatcher and *Lock this folder* in Lock ([docs/MORE-IN-EACH.md](docs/MORE-IN-EACH.md)).
+**More in each program, not more programs:** one Browser with two web engines, Arcade that picks ScummVM or FinalBurn Neo by itself, a pixel art mode in NeoPhoto, a Production button in Gramophone, a Cleaning tab in Caretaker, tables in DreamCatcher and *Lock this folder* in Lock ([docs/MORE-IN-EACH.md](docs/MORE-IN-EACH.md)).
 
 **Neo BASIC grows, and a QL look:** the best of Sinclair QL SuperBASIC with Toolkit II, the ZX Spectrum Next's NextBASIC and the MEGA65's BASIC 65 go into Neo BASIC: named procedures and loops, `WHEN ERRor`, Toolkit II files and tasks, sprites, `PLAY`, a split editor and a freeze key. The optional **ICE Look** theme brings the QL's paper and ink colours and square windows, and the **SymbOS Look** a compact Windows 95 style desk after SymbOS on the Amstrad CPC; try both in the [themes demo](docs/html/en/demo/neo-themes.html) ([docs/NEO-BASIC.md](docs/NEO-BASIC.md), [docs/THEMES.md](docs/THEMES.md)). From **OS-9** (Microware, 1979): modules checked before they load, shared modules, named shared data and task groups ([docs/ADVANCED.md](docs/ADVANCED.md), steps 270 to 273).
 
@@ -208,7 +208,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
-| [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | FilmCraft (Kdenlive), PhotoCraft (GIMP and Inkscape), Album (gThumb); FilmCraft for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
+| [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb); NeoFilm for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |
 | [docs/WIDGETS.md](docs/WIDGETS.md) | Widget mode for every program, the music widget, media keys and voice commands |
 | [docs/APP-NAMES.md](docs/APP-NAMES.md) | Simple app names and what each program is based on |

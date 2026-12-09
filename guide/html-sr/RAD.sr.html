@@ -69,7 +69,10 @@ region, vraća se na svoju ulaznu tačku bez resetovanja memorije od
 strane firmvera, nalazi region po zaglavlju i proverava ga</td>
 <td>rezervisan region iz mape memorije, put restarta koji ponovo
 inicijalizuje uređaje (xHCI i druge), proba u QEMU-u</td>
-<td>za uraditi</td>
+<td><strong>prvi deo urađen</strong> (3.12.2026, x86_64): pri Neo-ovom
+restartu fajlovi idu u prozor RAM-a (vrh RAM-a ispod 1 GiB, minus 32
+MiB), koji se ponovo nalazi po zaglavlju sa CRC-32; topli reset PC-ja
+ponovo inicijalizuje uređaje; vidi <em>Nivo 3 kako je urađen</em></td>
 </tr>
 </tbody>
 </table>
@@ -97,9 +100,64 @@ oznakom Lično ne drže u <code>RAD:</code> osim ako je šifrovan
 lozinkom.</li>
 <li>Podizanje sistema sa njega, kao na Amigi, za brze probe slika.</li>
 </ul>
+<h2 id="nivo-3-kako-je-urađen-3-decembar-2026">Nivo 3 kako je urađen (3.
+decembar 2026)</h2>
+<ul>
+<li><strong>Gde:</strong> prozor do 64 MiB na istoj adresi pri svakom
+paljenju istog PC-ja: vrh RAM-a ispod 1 GiB, minus 32 MiB ostavljenih za
+ono što boot loader stavi na vrh RAM-a. Između restarta to je obična
+slobodna memorija; zauzima se samo deo koji fajlovima treba, i to tek
+pri restartu (vlasnikovo pravilo: rezerviše se samo korišćeni deo).</li>
+<li><strong>Pri restartu</strong> (Neo meni <em>Restartuj</em>, Neo DOS
+<code>RESTART</code>, Ctrl+Alt+Del, Shift+Alt+Alt): tik pre toplog
+reseta Fortress tamo upiše svaki fajl iz <code>RAD:</code> (ime, vreme,
+bajtove i sopstveni CRC-32 fajla), pa zaglavlje (<code>NEORAD3</code>,
+verzija, broj fajlova, dužina, CRC-32 celine), isprazni keš
+(<code>WBINVD</code>) i kaže
+<code>RAD: kept 2 files (9 bytes) for the restart.</code> Nikad ne čeka
+na bravu: ako su <code>RAD:</code> ili memorija zauzeti, kaže to i ipak
+restartuje.</li>
+<li><strong>Pri sledećem paljenju,</strong> pre nego što alokator okvira
+bilo šta podeli, prozor se proveri; kopija se odvoji, vrati u
+<code>RAD:</code> uz proveru kontrolnog zbira svakog fajla, oznaka se
+obriše (kasnije gašenje koje sačuva memoriju ne vraća stare fajlove) i
+memorija se vrati:
+<code>RAD: came back after the restart: 2 files, 9 bytes.</code></li>
+<li><strong>Iskrene poruke:</strong> oštećena kopija
+(<code>...is damaged (checksum), so RAD: starts empty.</code>), oštećeni
+fajlovi izostavljeni jedan po jedan, kopija ispod podataka boot loadera,
+fajlovi koji nisu stali.</li>
+<li><strong>Još ne:</strong> ARM (tamo još nema restarta), skok nazad na
+ulaz kernela bez firmvera (koristi se topli reset PC-ja; da li firmver
+čuva RAM pri toplom resetu pita <a
+href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a> 4q), privatni fajlovi,
+podizanje slike kernela sa <code>RAD:</code> (za brze probe slika).</li>
+<li><strong><code>ENVARC:</code> na <code>RAD:</code>:</strong> na PC-ju
+bez Neo diska DH0: je u memoriji; tada se svaki <code>SETENV SAVE</code>
+čuva i u <code>RAD:envarc/</code> (a <code>UNSETENV SAVE</code> ga i
+odatle briše). Pri pokretanju Neo DOS ih vraća u
+<code>DH0:envarc/</code> pre nego što se ENV: učita
+(<code>ENVARC: 2 settings came back from RAD: (kept over the restart)</code>),
+a boot ekran iz njih uzima izgled. Tako izgled, tura i ostala
+podešavanja traju posle restarta (ne posle gašenja) na ISO-u.</li>
+<li><strong>Podizanje sa <code>RAD:</code>:</strong> ako
+<code>RAD:</code> ima <code>s/startup-sequence</code>, Neo DOS ga
+pokreće na startu, posle onog sa DH0:
+(<code>Running RAD:s/startup-sequence</code>), kao Amiga podignuta sa
+RAD:.</li>
+<li>Kod: <code>fortress/src/radkeep.rs</code>; alokator okvira
+<code>claim</code> i <code>release</code>;
+<code>SpinLock::try_lock</code>; Neo DOS <code>envarc_on_rad</code>,
+<code>envarc_from_rad</code>.</li>
+</ul>
 <h2 id="proba">Proba</h2>
 <p>CI proba paljenja koja piše u <code>RAD:</code>, restartuje preko
-Fortress-a i čita sadržaj nazad, u QEMU-u sa BIOS-om i sa UEFI-jem.</p>
+Fortress-a i čita sadržaj nazad, u QEMU-u sa BIOS-om i sa UEFI-jem.
+<strong>Urađeno za BIOS (PVH) paljenja</strong> u
+<code>scripts/test-boot-x86_64.sh</code>: dva fajla u <code>RAD:</code>,
+<code>RESTART</code>, oba se vrate; jedan obrisan (u Kantu na RAD:),
+ponovo <code>RESTART</code>, vrate se fajl i Kanta. UEFI dolazi uz probu
+ISO-a.</p>
 <h2 id="konceptni-hardver-odvojeno">Konceptni hardver (odvojeno)</h2>
 <blockquote>
 <p><code>RAD:</code> koji preživljava nestanak struje (četvrti nivo, sa

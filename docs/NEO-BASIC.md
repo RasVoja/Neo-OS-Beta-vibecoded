@@ -4,7 +4,7 @@
 
 Neo BASIC is NBPOS's first language: it starts in a window, a child can type `PRINT "Hello"` and press Enter, and a grown-up can write a real program in the same window. Its core is SmallBASIC ([APP-NAMES.md](APP-NAMES.md)). This page plans what it takes from the BASICs that users kept improving for decades: Sinclair QL **SuperBASIC** with **Toolkit II** and the community toolkits, **SMSQ/E SBASIC**, the ZX Spectrum Next's **NextBASIC** and the MEGA65's **BASIC 65**. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers.
 
-**The rule** (Vojin, 28 November 2026): no new programs. Every idea on this page makes Neo BASIC (or a program it already talks to) do more. A sprite editor is not a new app: `SPRITE EDIT` opens PhotoCraft's pixel art mode. A freezer is not a new app: it is a key in Neo BASIC and in Arcade.
+**The rule** (Vojin, 28 November 2026): no new programs. Every idea on this page makes Neo BASIC (or a program it already talks to) do more. A sprite editor is not a new app: `SPRITE EDIT` opens NeoPhoto's pixel art mode. A freezer is not a new app: it is a key in Neo BASIC and in Arcade.
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
 
@@ -100,7 +100,7 @@ A running Neo BASIC program is a **task** like any other, seen in Caretaker and 
 
 | # | In Neo BASIC | What it does | Inspired by (platform, year) | Also seen in |
 | --- | --- | --- | --- | --- |
-| B42 | **`SPRITE`, `MOVSPR`, `SPRITE EDIT`** | Show a small picture that moves by itself (`MOVSPR 1, 90#2`: direction 90, speed 2) and tells you when it touches another. `SPRITE EDIT 1` opens **PhotoCraft's pixel art mode** ([MORE-IN-EACH.md](MORE-IN-EACH.md), E3) on that sprite, no separate editor | Commodore BASIC 7.0 `SPRITE`, `MOVSPR`, `SPRDEF` sprite editor (C128, 1985), in BASIC 65 (to be checked); NextBASIC `SPRITE` (to be checked) | Scratch (2007) |
+| B42 | **`SPRITE`, `MOVSPR`, `SPRITE EDIT`** | Show a small picture that moves by itself (`MOVSPR 1, 90#2`: direction 90, speed 2) and tells you when it touches another. `SPRITE EDIT 1` opens **NeoPhoto's pixel art mode** ([MORE-IN-EACH.md](MORE-IN-EACH.md), E3) on that sprite, no separate editor | Commodore BASIC 7.0 `SPRITE`, `MOVSPR`, `SPRDEF` sprite editor (C128, 1985), in BASIC 65 (to be checked); NextBASIC `SPRITE` (to be checked) | Scratch (2007) |
 | B43 | **`LAYER`, `TILE`, `PALETTE`** | Draw on layers (background, tiles, sprites, text), make a level from tiles, change colours of a palette for colour cycling | NextBASIC `LAYER`, `TILE`, `PALETTE` (ZX Spectrum Next, to be checked) | PICO-8 (2015) |
 | B44 | **`PAPER`, `INK`, `STRIP`, `BORDER`, `WINDOW`, `CSIZE`, `CURSEN`, `CURDIS`, `CHAR_USE`, `CHAR_INC`** | QL screen words: paper (background), ink (text), strip (behind one line), border of the window; window size; character size; cursor on and off; another font and character spacing. Colours can be the QL eight or any colour. In the **ICE Look** theme ([THEMES.md](THEMES.md)) the output window looks like a QL window | SuperBASIC `PAPER`, `INK`, `STRIP`, `BORDER`, `WINDOW`, `CSIZE` (1984); Toolkit II `CURSEN`, `CURDIS`, `CHAR_USE`, `CHAR_INC` (QJump, 1986 on) | Spectrum `PAPER`, `INK`, `BORDER` (1982) |
 | B45 | **`LINE`, `CIRCLE`, `ELLIPSE`, `ARC`, `FILL`, `BOX`, `PAINT`, `SCALE`, `TURN`, `MOVE`, `PENUP`, `PENDOWN`** | Drawing with your own scale, and turtle graphics (`TURN`, `MOVE`) for the youngest | SuperBASIC graphics and turtle commands (1984); Commodore BASIC 7.0 `BOX`, `PAINT` (1985) | Logo (1967) |
@@ -148,7 +148,7 @@ Sources: Hollywood's own pages (hollywood-mal.com: *Introduction*, *Features*, D
 | H9 | **A program can never crash the system** | Every Neo BASIC program runs in its own sandbox with the Lock rules of the permission card; a wrong line stops the program with a message in plain words, never the desk | Hollywood's sandboxed scripts: "programs can never crash" (Amiga, 2002 on) | Neo permission card ([MODERN-OS.md](MODERN-OS.md)) |
 | H10 | **Windows and forms from a small file: `WINDOW FROM "form.xml"`** | A form with buttons, lists and fields is described in a short XML or Neo Kit file and drawn with real Neo Kit controls, so a Neo BASIC tool looks like any other Neo program and follows the theme | RapaGUI, Hollywood's plugin for native GUIs described in XML (Windows, macOS, Linux, AmigaOS; year to be checked) | MUI (Amiga, 1993); Glade (Linux, 1998) |
 | H11 | **Smooth pictures: `DOUBLE BUFFER`, `FLIP`, vector shapes and SVG** | Drawing goes to a hidden picture and appears at once, with the graphics card's help; `LOAD PICTURE` reads SVG and keeps it sharp at any size; vector fonts | Hollywood hardware double-buffered displays and SVG, Bézier and vector fonts (5.0, 2012) | |
-| H12 | **Video and animation as objects: `PLAY VIDEO 1 IN LAYER 2`, `RECORD "game.mp4"`** | A video or an animation plays inside a layer like a picture; a program can record what it draws to a video file (FilmCraft opens it) | Hollywood animation, video playback and export to video (5.0, 2012) | |
+| H12 | **Video and animation as objects: `PLAY VIDEO 1 IN LAYER 2`, `RECORD "game.mp4"`** | A video or an animation plays inside a layer like a picture; a program can record what it draws to a video file (NeoFilm opens it) | Hollywood animation, video playback and export to video (5.0, 2012) | |
 | H13 | **Packs that teach Neo BASIC new formats** | An extension pack ([B39](#5-programs-as-tasks)) can also bring a picture, sound or video format, but in Neo most formats are already there through Datatypes, so the language does not need its own decoders | Hollywood plugin system that adds file formats, display and sound drivers, with a public SDK (Amiga, 2002 on) | Amiga Datatypes (1992) |
 | H14 | **Run, stop and build from the window** | One key runs the program, one stops it, one makes the app; errors jump to the line (B18) | Hollywood IDE on Windows (4.5, 2010) | |
 
@@ -225,7 +225,7 @@ After step 257 ([MORE-IN-EACH.md](MORE-IN-EACH.md)):
 | 261 | Text and numbers: `PRINT_USING`, `FDEC$` family, `HEX$`/`BIN$`, `INSTR`, `FILL$`, `UPPER$`/`LOWER$`/`TRIM$`/`PAD$` with Serbian rules, date words, `CLOCK`, `ALARM` (B28 to B34) |
 | 262 | Programs as tasks: own interpreter per program, `EX`/`EW`/`ET`, job commands through Caretaker's rules, `EXTRAS`, extension packs from Treasury, `BUFFER` (B35 to B40) |
 | 263 | Matrices (B41) |
-| 264 | Pictures and sound: sprites with `SPRITE EDIT` in PhotoCraft, layers and tiles, QL screen words, drawing and turtle, `PLAY` through Gramophone (B42 to B46) |
+| 264 | Pictures and sound: sprites with `SPRITE EDIT` in NeoPhoto, layers and tiles, QL screen words, drawing and turtle, `PLAY` through Gramophone (B42 to B46) |
 | 265 | Editor: `ED`, split editor and columns, `RENUM` with references, `AUTO`/`FIND`/`CHANGE`, mode cursor, `ALTKEY`, load family, old listings, dot commands (B47 to B53, B55, B56) |
 | 266 | The freeze key in Neo BASIC and Arcade, snapshots; Arcade personalities; Neo School course; `HELP KEYS` (B54, N1 to N4) |
 | 267 | The **ICE Look** and **SymbOS Look** themes ([THEMES.md](THEMES.md)) |

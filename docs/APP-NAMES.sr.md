@@ -16,7 +16,7 @@
 
 ## Imena
 
-Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2026.
+Preuzeto iz specifikacije; redovi od NeoFilm-a naniže su dopune iz novembra 2026. NeoFilm i NeoPhoto su se do 4. decembra 2026. zvali FilmCraft i PhotoCraft ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md), Imena).
 
 | Neo ime | Radi | Zasnovano na |
 | --- | --- | --- |
@@ -36,8 +36,8 @@ Preuzeto iz specifikacije; redovi od FilmCraft-a naniže su dopune iz novembra 2
 | Arkada | igre, retro | RetroArch, libretro, MAME, DOSBox, ScummVM, FS-UAE |
 | Neo BASIC | prvi programi | jezgro SmallBASIC-a, prošireno idejama iz SuperBASIC-a, Toolkit II, NextBASIC-a i BASIC-a 65 ([NEO-BASIC.sr.md](NEO-BASIC.sr.md)) |
 | Vremeplov (bio Čuvar, pa DeLorean u planu) | rezervne kopije i vraćanje ([BACKUP.sr.md](BACKUP.sr.md)) | tar i zstd, PAR2, Btrfs snimci; ideje iz Amiga Backup 3 i Time Machine-a |
-| FilmCraft | video montaža, podrazumevani video program: proksiji, FFV1 original, AV1 objava, hardversko kodiranje (vidi [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)) | Kdenlive i MLT, FFmpeg (kasnije Neo Kit interfejs) |
-| PhotoCraft | obrada slika i crtanje | GIMP i Inkscape (kasnije Neo Kit interfejs) |
+| NeoFilm | video montaža, podrazumevani video program: proksiji, FFV1 original, AV1 objava, hardversko kodiranje (vidi [CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md)) | Kdenlive i MLT, FFmpeg (kasnije Neo Kit interfejs) |
+| NeoPhoto | obrada slika i crtanje | GIMP i Inkscape (kasnije Neo Kit interfejs) |
 | Treker (sada režim Gramofona) | muzika u modulima, u režimu Produkcija u Gramofonu, ne zaseban program od 28. novembra 2026 ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)) | libopenmpt, uz ideje iz Schism Trackera, MilkyTrackera i ProTrekkr-a |
 | Bubnjevi | bubnjarska mašina | Hydrogen |
 | Torrent | preuzimanja | qBittorrent |

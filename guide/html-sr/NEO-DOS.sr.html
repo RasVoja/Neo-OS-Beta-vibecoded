@@ -78,6 +78,19 @@ koja je samo za čitanje; običan <code>WRITE test.txt tekst</code> tu
 sada ide na <code>DH0:</code> i to kaže, a upis na <code>BOOT:</code>
 objašnjava kako se piše na disk. <code>HELP</code> se prelama po celim
 rečima na 80 kolona.</p>
+<p>Od koraka 148 i 442 (3. decembar 2026): <code>LOOKMENU</code> (i
+<code>LOOKS</code>, <code>IZGLED</code>) je izbor izgleda: 1 Neo Silver,
+2 ICE Look, 3 ICE 8, 4 Roots, čuva se u <code>ENVARC:look</code>;
+<code>A</code> pita na svakom startu (<code>ENVARC:lookmenu on</code>),
+<code>N</code> nikad. <em>Inspirisano: meni sesije na Linux ekranima za
+prijavu (GDM, LightDM, 2000-te), Early Startup Control (AmigaOS
+Kickstart 2.0, 1990).</em> <code>AVAIL</code> počinje tabelom
+<strong>VRAM</strong> (današnji CHIP), <strong>RAM</strong> (FAST) i
+<strong>DISK</strong> u MiB; <code>AVAIL VRAM</code>, <code>FAST</code>
+ili <code>DISK</code> pokazuje jedan red, <code>AVAIL FUN</code> dodaje
+šalu. VRAM je deo grafičke kartice koji pokazuje PCI magistrala, dok Neo
+RTG ne dobije drajver. <em>Inspirisano: AmigaDOS AVAIL sa CHIP i FAST
+(Commodore, 1985).</em></p>
 <p>Od koraka 134 do 136 (29. novembar 2026): <strong><code>ENV:</code> i
 <code>ENVARC:</code></strong>. <code>ENV:</code> su podešavanja u
 memoriji (ista tabela kao <code>SET</code> i <code>$ime</code>);
@@ -167,6 +180,41 @@ stolu dolazi u koracima 490 do 494 (<a
 href="AMIGA.sr.html">AMIGA.sr.md</a> A11). <em>Inspirisano: Guru
 Meditation (AmigaOS 1.x, Commodore, 1985), Grim Reaper prozor za pad
 (AmigaOS 4.0, Hyperion Entertainment, 2006).</em></p>
+<p>Od koraka 142 (3. decembar 2026): <strong><code>TOUR</code></strong>
+otvara Dijanin obilazak „Prvi koraci” na radnom stolu; sam se otvara pri
+prvom paljenju. <code>TOUR DONE</code> (ili <code>OFF</code>) ga sklanja
+sa starta (<code>tour=done</code> u <code>ENVARC:</code>, kuca ga radni
+sto kad pritisneš Preskoči ili Gotovo), <code>TOUR AGAIN</code> (ili
+<code>ON</code>) ga vraća. <em>Inspirisano: Guided Tour diskovi
+(Macintosh, 1984).</em></p>
+<p>Od koraka 146 (3. decembar 2026): <strong><code>SOUND</code></strong>
+(ili <code>AUDIO</code>) pokazuje zvučnu karticu (HD Audio kontroler),
+njene kodeke i put do izlaza koji je jezgro našlo (line out, zvučnik ili
+slušalice); <code>SOUND TEST</code> pušta Neo zvonce, A pa E.
+<em>Inspirisano: AHI (Amiga, 1996), aplay -l (ALSA, 1998).</em></p>
+<p>Od RAD: nivoa 3 (3. decembar 2026): <strong><code>RAD:</code>
+preživljava <code>RESTART</code></strong> i svaki drugi restart koji Neo
+sam pokrene (ne gašenje). Na PC-ju bez Neo diska
+<code>SETENV SAVE</code> čuva podešavanje i u <code>RAD:envarc/</code>,
+pa se ono vraća posle restarta
+(<code>ENVARC: 1 setting came back from RAD: (kept over the restart)</code>);
+<code>RAD:s/startup-sequence</code>, ako postoji, pokreće se na startu
+posle onog sa DH0:. Vidi <a href="RAD.sr.html">RAD.sr.md</a>.
+<em>Inspirisano: RAD:, RAM disk koji se oporavlja (Amiga, AmigaOS 1.3,
+1988).</em></p>
+<p>Od koraka 373 (3. decembar 2026): <strong>Neo DOS govori jezikom
+radnog stola.</strong> Uz <code>SETENV lang sr</code> (ili dugme jezika
+u Traci, korak 615) <code>HELP</code> i svakodnevni odgovori su na
+srpskom: <code>nema.txt: nema takvog fajla</code>,
+<code>Upisano 6 bajtova u ram:a.txt</code>, <code>Doviđenja.</code>; uz
+<code>cyr</code> isto na ćirilici (<code>нема таквог фајла</code>),
+napravljeno od latinice reč po reč, dok naredbe, volumeni, fajlovi i
+tasteri ostaju kakvi jesu (<code>DIR</code>, <code>DH0:</code>,
+<code>Home</code>). <code>en</code> i <code>both</code> ostaju na
+engleskom (red u terminalu ima mesta za jedan jezik). Još nije na
+srpskom: ređe poruke i reči samih programa. <em>Inspirisano: Locale i
+njegovi katalozi (AmigaOS 2.1, 1992), <code>LANG</code> u Unix ljuskama
+(POSIX, 1988).</em></p>
 <h2 id="plan-iz-amigados-a">Plan: iz AmigaDOS-a</h2>
 <p>Zasluge navodimo što poštenije možemo; gde detalj originala još treba
 proveriti, red to i kaže.</p>
