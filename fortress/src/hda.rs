@@ -116,7 +116,13 @@ pub struct Hda {
     pci_id: u32,
     codecs: [u32; 4],
     codec_count: usize,
-    path: Option<Path>,
+    /// The codecs the controller saw after its reset (STATESTS), one bit
+    /// each.
+    present: u16,
+    /// Every way out found, the best first: line out (rear green), speaker,
+    /// headphones (front). All of them play at once, so the sound comes
+    /// out wherever the speakers or headphones are plugged in.
+    paths: [Option<Path>; 4],
 }
 
 fn reg8(regs: usize, off: usize) -> u8 {
@@ -138,32 +144,43 @@ fn set32(regs: usize, off: usize, v: u32) {
     unsafe { write_volatile((regs + off) as *mut u32, v) }
 }
 
-/// Waits until `done` holds, `us` microseconds at most. Timed by the
-/// processor's time stamp counter once it is calibrated; before that, by
-/// counting rounds, which is far too short on a fast PC (the owner's
-/// Threadripper said "no codec answered", 4.12.2026), so every round then
-/// also takes at least a microsecond on the slow I/O port 0x80.
+/// Waits until `done` holds, `us` microseconds at most. Each round waits a
+/// real microsecond (port 0x80), so the time holds on fast processors too:
+/// counting bare spins waited far too little on the Threadripper, and the
+/// codecs had not said they were there yet (S-154 test, "no codec
+/// answered").
 fn wait(us: u64, mut done: impl FnMut() -> bool) -> bool {
-    if let Some(t0) = crate::arch::boot_us() {
-        loop {
-            if done() {
-                return true;
-            }
-            let now = crate::arch::boot_us().unwrap_or(t0 + us);
-            if now.saturating_sub(t0) >= us {
-                return done();
-            }
-            core::hint::spin_loop();
-        }
-    }
     for _ in 0..us.max(1) {
         if done() {
             return true;
         }
-        // An ISA port write takes about a microsecond on every PC.
-        unsafe { core::arch::asm!("out 0x80, al", in("al") 0u8, options(nomem, nostack)) };
+        crate::arch::delay_us(1);
     }
     done()
+}
+
+/// Writes a cache line out to RAM, for a controller that does not look into
+/// the processor's caches (no snoop).
+fn flush_line(addr: u64) {
+    unsafe { core::arch::asm!("clflush [{}]", in(reg) addr, options(nostack)) };
+    fence(Ordering::SeqCst);
+}
+
+/// What Linux does for these chipsets before using the controller: AMD and
+/// ATI need snooping switched on in their own register (0x42), Intel's
+/// traffic class select (0x44) cleared and "no snoop" (0x78 bit 11) off.
+fn chipset_setup(f: &pci::Function) {
+    let vendor = f.id & 0xFFFF;
+    if vendor == 0x1022 || vendor == 0x1002 {
+        let v = f.read(0x40);
+        let b = (v >> 16 & 0xFF) & !0x07 | 0x02;
+        f.write(0x40, v & !(0xFF << 16) | b << 16);
+    } else if vendor == 0x8086 {
+        let v = f.read(0x44);
+        f.write(0x44, v & !0x07);
+        let d = f.read(0x78);
+        f.write(0x78, d & !(1 << 11));
+    }
 }
 
 fn zeroed_pages(n: usize) -> Result<u64, &'static str> {
@@ -173,31 +190,35 @@ fn zeroed_pages(n: usize) -> Result<u64, &'static str> {
 }
 
 impl Hda {
-    fn init(f: pci::Function) -> Result<Hda, &'static str> {
-        // Memory and bus mastering, and the PCI Express "no snoop" off is
-        // the default; the controller's DMA sees the CPU's caches on PCs.
+    fn init(f: pci::Function, tries: u32) -> Result<Hda, &'static str> {
+        // Memory and bus mastering; snooping on, so the controller's DMA
+        // sees what the processor wrote (AMD's controller on the WRX80
+        // needs it switched on, as Linux does).
         f.enable(0x6);
+        chipset_setup(&f);
         let bar = f.mem_bar(0).ok_or("no register block")?;
         let regs = pci::map(bar)?;
-        // Old "codec is here" bits are cleared (they are write-1-to-clear),
-        // then the link goes into reset and out again, so every codec
-        // starts fresh and says it is there.
+        // The rings stop before the reset, as the specification asks.
+        set8(regs, CORBCTL, 0);
+        set8(regs, RIRBCTL, 0);
+        wait(1_000, || reg8(regs, CORBCTL) & 2 == 0 && reg8(regs, RIRBCTL) & 2 == 0);
+        // Into reset and out of it again, so every codec starts fresh.
         set16(regs, STATESTS, 0x7FFF);
         set32(regs, GCTL, reg32(regs, GCTL) & !1);
         if !wait(100_000, || reg32(regs, GCTL) & 1 == 0) {
             return Err("the controller did not enter reset");
         }
+        // At least 100 us in reset (the specification), more on a retry.
+        crate::arch::delay_us(200 * tries as u64);
         set32(regs, GCTL, reg32(regs, GCTL) | 1);
         if !wait(100_000, || reg32(regs, GCTL) & 1 == 1) {
             return Err("the controller did not leave reset");
         }
-        // Codecs say they are there within 521 us after the reset (the
-        // HD Audio spec); some Realtek codecs take longer, so up to 50 ms,
-        // and a little more after the first one for the others.
-        wait(1_000, || false);
-        if wait(50_000, || reg16(regs, STATESTS) & 0x7FFF != 0) {
-            wait(2_000, || false);
-        }
+        // Codecs say they are there within 521 us after the reset; Linux
+        // waits a millisecond, then some more for slow ones.
+        crate::arch::delay_us(1_000 * tries as u64);
+        wait(100_000, || reg16(regs, STATESTS) & 0x7FFF != 0);
+        crate::arch::delay_us(1_000);
         let present = reg16(regs, STATESTS) & 0x7FFF;
         let gcap = reg16(regs, GCAP);
         let inputs = (gcap >> 8 & 0xF) as usize;
@@ -218,29 +239,41 @@ impl Hda {
             pci_id: f.id,
             codecs: [0; 4],
             codec_count: 0,
-            path: None,
+            present,
+            paths: [None; 4],
         };
         hda.start_rings()?;
+        // The codecs the controller saw; if it saw none (some boards clear
+        // the bits), the first four addresses are asked anyway.
+        let ask = if present != 0 { present } else { 0x000F };
         for cad in 0..15u32 {
-            if present & (1 << cad) == 0 || hda.codec_count == hda.codecs.len() {
+            if ask & (1 << cad) == 0 || hda.codec_count == hda.codecs.len() {
                 continue;
             }
             let Some(vendor) = hda.verb(cad, 0, GET_PARAMETER, P_VENDOR) else { continue };
+            if vendor == 0 || vendor == 0xFFFF_FFFF {
+                continue;
+            }
             hda.codecs[hda.codec_count] = vendor;
             hda.codec_count += 1;
-            if let Some(p) = hda.find_path(cad) {
-                if hda.path.is_none_or(|q| p.kind < q.kind) {
-                    hda.path = Some(p);
-                }
-            }
+            hda.find_paths(cad);
         }
         if hda.codec_count == 0 {
-            return Err("no codec answered");
+            return Err(if present == 0 {
+                "no codec answered (none reported after the reset)"
+            } else {
+                "no codec answered"
+            });
         }
-        if let Some(p) = hda.path {
+        for p in hda.paths.into_iter().flatten() {
             hda.open_path(p);
         }
         Ok(hda)
+    }
+
+    /// Whether a way out to analog speakers or headphones was found.
+    fn has_out(&self) -> bool {
+        self.paths[0].is_some()
     }
 
     /// The command and response rings, 256 entries each where the
@@ -298,18 +331,39 @@ impl Hda {
         let r = self.regs;
         let wp = (reg16(r, CORBWP) as usize & 0xFF) + 1;
         let wp = wp % self.corb_entries.max(1);
-        unsafe { write_volatile((self.corb as *mut u32).add(wp), word) };
-        fence(Ordering::SeqCst);
+        let slot = unsafe { (self.corb as *mut u32).add(wp) };
+        unsafe { write_volatile(slot, word) };
+        flush_line(slot as u64);
         set16(r, CORBWP, wp as u16);
         // The answer is in when the response ring's write pointer moves.
-        let want = (self.rirb_read + 1) % self.rirb_entries.max(1);
-        if !wait(200_000, || reg16(r, RIRBWP) as usize & 0xFF == want) {
-            return None;
+        // Every response that came is read: an unsolicited one (a jack
+        // plugged in) is passed over, and the pointer can never get out of
+        // step.
+        let n = self.rirb_entries.max(1);
+        for _ in 0..50_000 {
+            let now = reg16(r, RIRBWP) as usize & 0xFF;
+            if now == self.rirb_read {
+                crate::arch::delay_us(1);
+                continue;
+            }
+            let mut answer = None;
+            while self.rirb_read != now {
+                self.rirb_read = (self.rirb_read + 1) % n;
+                let at = unsafe { (self.rirb as *const u32).add(2 * self.rirb_read) };
+                flush_line(at as u64);
+                // Each response is 8 bytes: the answer, then which codec
+                // sent it (bits 0-3) and whether it was unsolicited (bit 4).
+                let (value, ext) = unsafe { (read_volatile(at), read_volatile(at.add(1))) };
+                if ext & 0x10 == 0 && ext & 0xF == cad {
+                    answer = Some(value);
+                }
+            }
+            set8(r, 0x5D, 0x05); // RIRBSTS: response and overrun seen
+            if answer.is_some() {
+                return answer;
+            }
         }
-        self.rirb_read = want;
-        fence(Ordering::SeqCst);
-        // Each response is 8 bytes: the answer, then which codec sent it.
-        Some(unsafe { read_volatile((self.rirb as *const u32).add(2 * self.rirb_read)) })
+        None
     }
 
     fn param(&mut self, cad: u32, nid: u32, p: u32) -> u32 {
@@ -344,11 +398,11 @@ impl Hda {
         self.param(cad, nid, P_WIDGET_CAPS) >> 20 & 0xF
     }
 
-    /// Finds the best output pin of codec `cad` and the converter behind it.
-    fn find_path(&mut self, cad: u32) -> Option<Path> {
+    /// Finds every analog output pin of codec `cad` with a converter
+    /// behind it and adds them to the controller's ways out, best first.
+    fn find_paths(&mut self, cad: u32) {
         let nodes = self.param(cad, 0, P_NODES);
         let (first, count) = (nodes >> 16 & 0xFF, nodes & 0xFF);
-        let mut best: Option<Path> = None;
         for g in first..first + count {
             if self.param(cad, g, P_GROUP_TYPE) & 0xFF != 1 {
                 continue; // not the audio function group
@@ -369,17 +423,27 @@ impl Hda {
                 if config >> 30 == 1 || kind > 2 {
                     continue;
                 }
-                if best.is_some_and(|b| b.kind <= kind) {
-                    continue;
-                }
                 let mut path = Path { codec: cad, nodes: [0; 6], select: [0; 6], len: 1, kind };
                 path.nodes[0] = nid as u8;
                 if self.walk(&mut path) {
-                    best = Some(path);
+                    self.add_path(path);
                 }
             }
         }
-        best
+    }
+
+    /// Keeps `p` among the ways out, sorted by kind; the last is dropped
+    /// when all four places are taken by better ones.
+    fn add_path(&mut self, p: Path) {
+        let mut at = self.paths.iter().position(|q| q.is_none_or(|q| p.kind < q.kind)).unwrap_or(self.paths.len());
+        if at == self.paths.len() {
+            return;
+        }
+        let mut carry = Some(p);
+        while at < self.paths.len() && carry.is_some() {
+            carry = core::mem::replace(&mut self.paths[at], carry);
+            at += 1;
+        }
     }
 
     /// Follows connections from the path's last node to a converter.
@@ -443,7 +507,7 @@ impl Hda {
     /// Plays `ms` milliseconds of what is in the buffer (it loops), then
     /// stops. Needs the timer (it sleeps), so only from a program's call.
     fn play(&mut self, ms: u64) -> Result<(), &'static str> {
-        if self.path.is_none() {
+        if !self.has_out() {
             return Err("no way out to a speaker");
         }
         let r = self.regs;
@@ -521,21 +585,19 @@ impl Hda {
     fn describe(&self, out: &mut String) {
         let _ = write!(out, "Sound: HD Audio controller {:04x}:{:04x}", self.pci_id & 0xFFFF, self.pci_id >> 16);
         for &v in &self.codecs[..self.codec_count] {
-            let _ = write!(out, ", codec {:04x}:{:04x}", v >> 16, v & 0xFFFF);
+            let _ = write!(out, ", codec {:04x}:{:04x} ({})", v >> 16, v & 0xFFFF, codec_name(v));
         }
-        let _ = writeln!(out, ".");
-        match self.path {
-            Some(p) => {
-                let kind = ["line out", "speaker", "headphones"][p.kind as usize];
-                let _ = write!(out, "Sound out: {} (pin {:#x})", kind, p.nodes[0]);
-                for &n in &p.nodes[1..p.len] {
-                    let _ = write!(out, " <- {:#x}", n);
-                }
-                let _ = writeln!(out, " (converter), 48 kHz, 16 bits, stereo.");
+        let _ = writeln!(out, " (codec mask {:#06x}).", self.present);
+        if !self.has_out() {
+            let _ = writeln!(out, "Sound out: no analog output pin with a converter found (HDMI or digital only).");
+        }
+        for p in self.paths.iter().flatten() {
+            let kind = ["line out (rear green)", "speaker", "headphones (front)"][p.kind as usize];
+            let _ = write!(out, "Sound out: {} (codec {}, pin {:#x})", kind, p.codec, p.nodes[0]);
+            for &n in &p.nodes[1..p.len] {
+                let _ = write!(out, " <- {:#x}", n);
             }
-            None => {
-                let _ = writeln!(out, "Sound out: no output pin with a converter found.");
-            }
+            let _ = writeln!(out, " (converter), 48 kHz, 16 bits, stereo.");
         }
     }
 }
@@ -545,7 +607,9 @@ static SOUND: SpinLock<Option<Hda>> = SpinLock::new(None);
 /// playing sleeps and a spin lock must not be held across a sleep.
 static PLAYING: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// Why there is no sound, when a controller was found but did not work.
-static TROUBLE: SpinLock<Option<String>> = SpinLock::new(None);
+static TROUBLE: SpinLock<Option<&'static str>> = SpinLock::new(None);
+/// One line for each other controller: not used, or why not usable.
+static OTHERS: SpinLock<String> = SpinLock::new(String::new());
 
 /// Looks for an HD Audio controller and sets up the first one that
 /// answers. Returns None without one, otherwise the boot log's line.
@@ -554,29 +618,81 @@ pub fn init() -> Option<String> {
     if funcs.is_empty() {
         return None;
     }
-    // A PC often has more than one (the board's, and the graphics card's
-    // for HDMI): each is tried, and each one's trouble is told.
-    let mut error = String::new();
+    // Every controller is tried (a PC often has two: the board's analog
+    // one and the graphics card's HDMI one), and the one with a way out to
+    // analog speakers or headphones wins. A controller whose codecs did not
+    // answer is tried once more with longer waits, as Linux does for AMD.
+    let mut error = "no usable HD Audio controller";
+    let mut chosen: Option<Hda> = None;
+    let mut others = String::new();
     for f in funcs {
         let id = f.id;
-        match Hda::init(f) {
+        let got = Hda::init(f, 1).or_else(|_| Hda::init(f, 5));
+        match got {
             Ok(h) => {
-                let mut text = String::new();
-                h.describe(&mut text);
-                *SOUND.lock() = Some(h);
-                return Some(text);
+                if chosen.as_ref().is_none_or(|c| !c.has_out() && h.has_out()) {
+                    if let Some(old) = chosen.replace(h) {
+                        let _ = writeln!(
+                            others,
+                            "Sound: also controller {:04x}:{:04x} ({} codec(s), not used).",
+                            old.pci_id & 0xFFFF,
+                            old.pci_id >> 16,
+                            old.codec_count
+                        );
+                    }
+                } else {
+                    let _ = writeln!(
+                        others,
+                        "Sound: also controller {:04x}:{:04x} ({} codec(s), not used).",
+                        h.pci_id & 0xFFFF,
+                        h.pci_id >> 16,
+                        h.codec_count
+                    );
+                }
             }
             Err(e) => {
-                if !error.is_empty() {
-                    error.push_str("; ");
-                }
-                let _ = write!(error, "{:04x}:{:04x} {}", id & 0xFFFF, id >> 16, e);
+                error = e;
+                let _ = writeln!(others, "Sound: controller {:04x}:{:04x} not usable: {}.", id & 0xFFFF, id >> 16, e);
             }
         }
     }
-    let line = alloc::format!("Sound: HD Audio controller found but not usable: {}.\n", error);
-    *TROUBLE.lock() = Some(error);
-    Some(line)
+    *OTHERS.lock() = others.clone();
+    match chosen {
+        Some(h) => {
+            let mut text = String::new();
+            h.describe(&mut text);
+            text += &others;
+            *SOUND.lock() = Some(h);
+            Some(text)
+        }
+        None => {
+            *TROUBLE.lock() = Some(error);
+            Some(alloc::format!("Sound: HD Audio controller found but not usable: {}.\n{}", error, others))
+        }
+    }
+}
+
+/// A codec's maker and model in words, for the ones PCs have most.
+fn codec_name(vendor: u32) -> &'static str {
+    match vendor >> 16 {
+        0x10EC => match vendor & 0xFFFF {
+            0x1220 => "Realtek ALC1220",
+            0x0897 => "Realtek ALC897",
+            0x0887 => "Realtek ALC887",
+            0x0892 => "Realtek ALC892",
+            0x1150 => "Realtek ALC1150",
+            0x4080 => "Realtek ALC4080",
+            _ => "Realtek",
+        },
+        0x8086 => "Intel HDMI",
+        0x1002 => "AMD HDMI",
+        0x10DE => "NVIDIA HDMI",
+        0x14F1 => "Conexant",
+        0x111D | 0x8384 => "IDT/Sigmatel",
+        0x1106 => "VIA",
+        0x1AF4 => "QEMU",
+        _ => "unknown",
+    }
 }
 
 /// What `SOUND` in Neo DOS shows.
@@ -587,7 +703,7 @@ pub fn listing() -> String {
         None if PLAYING.load(Ordering::Relaxed) => {
             let _ = writeln!(text, "Sound: playing just now.");
         }
-        None => match TROUBLE.lock().as_deref() {
+        None => match *TROUBLE.lock() {
             Some(e) => {
                 let _ = writeln!(text, "Sound: the HD Audio controller is not usable: {}.", e);
             }
@@ -596,6 +712,7 @@ pub fn listing() -> String {
             }
         },
     }
+    text += &OTHERS.lock();
     text
 }
 

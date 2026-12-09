@@ -75,7 +75,7 @@ Tasteri Stola (koraci 128 i 130), na svakoj tastaturi: pripadaju Stolu i nikad n
 | Neo + M | Ekran napred ili iza Stola | *Inspirisano:* Amiga+M (Amiga, 1985) |
 | Neo + N | Sto napred | *Inspirisano:* Amiga+N (Amiga, 1985) |
 
-Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska ćirilica). Klik na sat na Traci menja jezik radne površine: srpski i engleski, engleski, srpska latinica, srpska ćirilica (korak 372; i Neo meni › Jezik, `SETENV SAVE lang cyr`).
+Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska ćirilica). Dugme za jezik na Traci (levo od Dijane, korak 615) jednim klikom menja jezik radne površine: srpski i engleski, engleski, srpska latinica, srpska ćirilica (korak 372; i Neo meni › Jezik, gore Izgled › Jezik, `SETENV SAVE lang cyr`). Klik na sat pokazuje dan i datum. Win+E gasi sve efekte i vraća ih; `EFFECTS` u Neo DOS-u bira profil Isključeno, Mirno, Puno ili Po meri (koraci 425 do 428: snap do ivice, prstenovi koji nađu pokazivač, talas na klik, copper naslovne trake, Boing lopta).
 
 ## 2. U izradi [u izradi]
 

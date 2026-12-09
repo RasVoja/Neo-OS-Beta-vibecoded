@@ -3303,7 +3303,6 @@ Queue item 7 ([SYSINFO-BENCH.md](SYSINFO-BENCH.md)).
 - Queue item 7 (Neo SysInfo, a comparable BENCH, steps 419 to 424) is done. Next in the queue: item 8, the test list merged with the ISO.
 - About 40 hours.
 
-
 ## S-153 report on the Threadripper: sound and the tour line (4 December 2026)
 
 The owner's photos of ISO S-153 on the WRX80 (4 December 2026).
@@ -3315,3 +3314,52 @@ The owner's photos of ISO S-153 on the WRX80 (4 December 2026).
 
 - Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4p points 7 to 9 again (SOUND, SOUND TEST, BOOTLOG sound).
 - About 30 hours.
+
+## Fixes from the S-154 test (4 December 2026)
+
+The owner's Threadripper test of ISO S-154 (photos in the project thread).
+
+| Report | Cause | Fix |
+| --- | --- | --- |
+| `SOUND`: *no codec answered* | after the controller left reset the kernel counted 2 000 bare spins (a few microseconds on a Zen 2) instead of waiting the 521 µs the codecs need; AMD's controller also needs snooping switched on | waits in real microseconds (port 0x80), then until STATESTS shows a codec (up to 100 ms); AMD/ATI snoop bit (PCI 0x42), Intel TCSEL and no-snoop as Linux; CORB/RIRB lines flushed; a codec that did not answer is tried again with longer waits; the response ring is read entry by entry (unsolicited jack answers skipped) |
+| only one jack | the kernel opened one pin | every analog pin with a converter plays at once: rear green line out, speaker, front headphones (up to four ways); `SOUND` lists each with its codec and pin, the codec's name (Realtek ALC1220 ...) and the codec mask; a second controller (the Arc's HDMI) is listed as *not used* |
+| `BOOTLOG sound` lowercase | works (the photo shows *1 line with "sound"*); the line it found was the sound error itself | nothing to fix; the log lines are now 256 characters long in BOOTLOG (they were cut at 160) |
+| `BOOTLOG rad`: 0 lines | with no copy in memory the kernel wrote nothing | every start now writes a RAD: line; after a restart on a PC that clears its memory: *RAD: nothing came back: a cold start, or this PC clears its memory on a restart (ECC memory and many firmwares do)* |
+| RAD: empty after the restart, the tour back each time | the WRX80 with registered ECC memory most likely clears RAM at every reset (ECC init); ENVARC: on an ISO lives in RAD:, so it goes too | explained in the boot log; a real fix is a writable DH0: (USB stick or disk), planned with the installer |
+| third GRUB entry, then a frozen mouse | GRUB read keys from the serial port too; a serial port with nothing on it can read noise as keys and pick another entry. The self-test entry then halted on a real PC | GRUB takes keys from the keyboard only; the self-test entry says *for developers; restarts after* and restarts the PC 15 seconds after the self-test |
+| Ctrl+Alt+Del did nothing | works in QEMU on a USB keyboard; the owner's keyboard is not known yet | every Ctrl+Alt+key is written to the boot log (`BOOTLOG keys`), so a photo shows what the Del key sends |
+| double click on a Bar button hid and showed the window | the first click minimized it, the second brought it back | a double click on a Bar button works as one on the title bar: the window is in front and fills the desk, or goes back to its size |
+
+- Tests: SOUND with QEMU's codec (codec 0), and by hand with two codecs (duplex + output) on an ICH9 controller: both found, both ways opened.
+- About 120 hours.
+
+## Step 615: the language button, and the date on the clock (4 December 2026)
+
+The owner (S-154 test): *the language is hidden behind the clock; a click on the clock should give the time or the clock, and the language its own option, in the pull-down menu and elsewhere, with one click.*
+
+| Place | Now |
+| --- | --- |
+| Bar | a language button left of Dijana: **S·E** (both), **ENG**, **SRP**, **СРП**; one click, the next language |
+| Bar's time | a click: Dijana says the day, the date and the time (*Petak, 4. decembar 2026, 17:02 (UTC)*) |
+| Neo menu, View pull-down, right-click menu | *Jezik · Language*, as before |
+
+- Inspired by: the language bar of Windows XP (2001), the input menu of Mac OS X (2001).
+- Serbian angle: the button says СРП in Cyrillic, both scripts alike.
+- Test: the language boot clicks the new button (Serbian Latin to Cyrillic).
+- About 40 hours.
+
+## Steps 425 to 428: eye candy, first part (4 December 2026)
+
+Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on today's framebuffer (class 0).
+
+| Step | Done now |
+| --- | --- |
+| 425 engine | an ease-out curve for every movement, the 200 ms limit of Calm, *reduced motion* (a move is just done), a cost per effect (`user/display/src/effects.rs`) |
+| 426 profiles | Off, Calm (default), Full, Custom; `EFFECTS` in Neo DOS (OFF, CALM, FULL, CUSTOM, ADD, REMOVE, REDUCED, LIST), kept in `ENVARC:effects`; **Win+E** all off and back; Neo menu (first row) and View › Effects |
+| 427 class | class 0 now (no graphics driver); `EFFECTS` names the card and the class it gets with its driver (Intel Arc B580: class 3) |
+| 428 class 0 subset | close shrink (E2) and slide into the Bar (E3) eased; **snap** (E10): drag a window to the left or right edge for a half, to the top for the whole desk, with a preview frame; **pointer finder** (E27): shake the mouse, rings show where it is; Custom extras: click ripple (E28), copper title bars (E34), Boing idle (E35, our own ball after a quiet minute), Dijana reacts (E36) |
+
+- Full is not offered on class 0: it draws as Calm and says so, by the plan.
+- Steps 429 to 434 (fade, blur, shadows with alpha, overview, wobbly windows, watchdog) need Neo RTG on the graphics card (steps 333 and on); 435 (help pages, demo, video) at the next milestone.
+- Inspired by: KWin effects (KDE 4.0, 2008), Aero Snap (Windows 7, 2009), the Copper (Amiga, 1985), the Boing Ball (Amiga, 1984).
+- About 300 hours.

@@ -1,6 +1,6 @@
 # Ukrasi za oko: efekti po klasi grafičke karte, uz Neo Zen
 
-*Dodato 2. decembra 2026. Strana plana; ništa ovde još nije kodirano. Koraci 425 do 435 ([lite]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
+*Dodato 2. decembra 2026. **Koraci 425 do 428 kodirani 4. decembra 2026** (klasa 0: profili, `EFFECTS`, Win+E, snap, prstenovi pokazivača, talas na klik, copper, Boing u miru, Dijana reaguje; vidi PROGRESS.md). Koraci 429 do 434 čekaju drajver grafičke karte. Koraci 425 do 435 ([lite]). Prioritet: MID. Godine i verzije koje nismo mogli da potvrdimo označene su sa **treba proveriti**.*
 
 [English](EYE-CANDY.md) · **Srpski**
 

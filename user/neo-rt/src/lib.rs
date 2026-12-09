@@ -565,6 +565,20 @@ pub fn set_srbija_option(which: u64, value: u64) {
     }
 }
 
+/// The tag of the effects profile (step 426): a0 the profile (0 Off, 1
+/// Calm, 2 Full, 3 Custom) with *reduced motion* in bit 8, a1 the Custom
+/// extras (1 click ripple, 2 copper title bars, 4 Boing idle, 8 Dijana
+/// reacts).
+pub const EFFECTS: u64 = 24;
+
+/// Sends the effects profile to the desk; never waits.
+pub fn set_effects(profile: u64, extras: u64) {
+    if let Ok(display) = find_port("display") {
+        let _ = try_send(display, EFFECTS, profile, extras);
+        let _ = close(display);
+    }
+}
+
 /// Tells the display service to show the menu bar or not; never waits.
 pub fn set_menubar(on: bool) {
     if let Ok(display) = find_port("display") {

@@ -461,6 +461,15 @@ fn self_test() {
             && mp
             && rg,
     );
+    // On a real PC there is no QEMU to leave: say so and restart, so the
+    // self-test never ends on a frozen screen (S-154 test, 4 December 2026:
+    // the third GRUB entry left the owner with a still mouse).
+    kprintln!("Self-test done on a real PC (it is meant for QEMU and CI). Neo restarts in 15 seconds; Ctrl+Alt+Del restarts now.");
+    kprintln!("Self-test gotov na pravom PC-ju (namenjen je QEMU-u i CI-ju). Neo se restartuje za 15 sekundi; Ctrl+Alt+Del odmah.");
+    for _ in 0..15_000 {
+        arch::delay_us(1_000);
+    }
+    arch::reset(false);
 }
 
 /// Presses a key as if on the keyboard: the PS/2 controller's command 0xD2
