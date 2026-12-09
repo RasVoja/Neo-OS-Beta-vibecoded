@@ -4668,11 +4668,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
 /// The effects, the Custom extras and their costs (steps 425 to 428,
 /// docs/EYE-CANDY.md): the word EFFECTS takes, the bit the desk reads, the
 /// names, the effect number and the cost on the budget.
-const EXTRAS: [(&str, u64, &str, &str, &str, u32); 4] = [
+const EXTRAS: [(&str, u64, &str, &str, &str, u32); 5] = [
     ("ripple", 1, "talas na klik", "click ripple", "E28", 6),
     ("copper", 2, "copper naslovne trake", "copper title bars", "E34", 4),
     ("boing", 4, "Boing lopta u miru", "Boing idle", "E35", 5),
     ("dijana", 8, "Dijana reaguje", "Dijana reacts", "E36", 2),
+    ("kilim", 16, "pirotski ćilim iza dugmadi", "Pirot kilim behind buttons", "E18", 3),
 ];
 const PROFILES: [(&str, &str, &str); 4] = [
     ("off", "Isključeno", "Off"),
@@ -4806,13 +4807,13 @@ fn effects(arg: &str) {
         println!(
             "{}",
             tr(
-                "EFFECTS OFF|CALM|FULL|CUSTOM, EFFECTS ADD|REMOVE ripple|copper|boing|dijana, EFFECTS REDUCED ON|OFF, EFFECTS LIST; Win+E sve isključi i vrati.",
-                "EFFECTS OFF|CALM|FULL|CUSTOM, EFFECTS ADD|REMOVE ripple|copper|boing|dijana, EFFECTS REDUCED ON|OFF, EFFECTS LIST; Win+E all off and back."
+                "EFFECTS OFF|CALM|FULL|CUSTOM, EFFECTS ADD|REMOVE ripple|copper|boing|dijana|kilim, EFFECTS REDUCED ON|OFF, EFFECTS LIST; Win+E sve isključi i vrati.",
+                "EFFECTS OFF|CALM|FULL|CUSTOM, EFFECTS ADD|REMOVE ripple|copper|boing|dijana|kilim, EFFECTS REDUCED ON|OFF, EFFECTS LIST; Win+E all off and back."
             )
         );
     } else if cmd.eq_ignore_ascii_case("list") || cmd.eq_ignore_ascii_case("lista") {
         changed = false;
-        let rows: [(&str, &str, &str, &str); 9] = [
+        let rows: [(&str, &str, &str, &str); 14] = [
             ("E2", "zatvoreni prozor se skupi", "close shrink", "C, 0"),
             ("E3", "klizanje u Traku, ublaženo", "slide into the Bar, eased", "C, 0"),
             ("E10", "snap: prozor do ivice, okvir pokaže gde pada", "snap preview: drag to an edge", "C, 0"),
@@ -4825,6 +4826,26 @@ fn effects(arg: &str) {
                 "Dijana reaguje kad zatvoriš poslednji prozor",
                 "Dijana reacts to the last window closed",
                 "+, 0, 2",
+            ),
+            (
+                "E14",
+                "zaobljeni uglovi (Neo Silver, Roots; ICE kvadratni)",
+                "rounded corners (Neo Silver, Roots; ICE square)",
+                "C, 0",
+            ),
+            (
+                "E18",
+                "MUI pozadina iza dugmadi; ćilim u Po meri",
+                "MUI background behind buttons; kilim in Custom",
+                "C, 0, +3",
+            ),
+            ("E19", "dugme se vidno utisne", "buttons press in visibly", "C, 0"),
+            ("E20", "točkić klizi red po red", "the wheel glides a line at a time", "C, 0"),
+            (
+                "E23",
+                "ekran programa klizi do radne površine i nazad",
+                "a program's screen slides to the desk and back",
+                "C, 0",
             ),
             (
                 "E1+",
@@ -4855,7 +4876,7 @@ fn effects(arg: &str) {
                 profile = profile & !0xFF | 3;
             }
             None => {
-                println!("EFFECTS ADD ripple|copper|boing|dijana");
+                println!("EFFECTS ADD ripple|copper|boing|dijana|kilim");
                 return;
             }
         }
@@ -4863,7 +4884,7 @@ fn effects(arg: &str) {
         match EXTRAS.iter().find(|e| e.0.eq_ignore_ascii_case(rest)) {
             Some(e) => extras &= !e.1,
             None => {
-                println!("EFFECTS REMOVE ripple|copper|boing|dijana");
+                println!("EFFECTS REMOVE ripple|copper|boing|dijana|kilim");
                 return;
             }
         }

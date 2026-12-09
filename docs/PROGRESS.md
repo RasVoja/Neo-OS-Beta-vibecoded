@@ -3375,6 +3375,25 @@ Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on tod
 - Renamed in docs SR and EN, README, the guide, the demo pages and the beta manual. No code named them yet (they are Linux box programs, not on the desk).
 - Kept on purpose: "FilmCraft" where it means ArtCraft's Rust editor ([CREATIVE-APPS.md](CREATIVE-APPS.md)); the names of the later 1.1 pro editions are still open.
 
+## Step 428, the rest of class 0 (9 December 2026)
+
+The owner's choice after 425 to 428 (*Ostatak klase 0*): the effects of class 0 that were still missing, all on today's framebuffer, no graphics driver needed.
+
+| Effect | Done now |
+| --- | --- |
+| E14 rounded corners | windows round their corners in Neo Silver, Roots and *Ја волим Србију*; ICE and Grey Office stay square; Off makes them square too. What is under a corner is kept, so the shadow and the windows behind show through |
+| E18 MUI backgrounds | the Calculator's keys stand on a soft gradient (from the tile colour to 13 % darker); flat in ICE, Grey Office and Off. Custom extra **kilim** (`EFFECTS ADD kilim`, cost 3): a pattern in the manner of the Pirot kilim, red stepped diamonds with a dark heart on cream, behind the keys only, our own drawing |
+| E19 button press | a Calculator key presses in for about 120 ms (dark above and left, light below and right); not with Off |
+| E20 smooth scrolling | the wheel over Neo DOS glides a line a frame (a little more when much is waiting) instead of jumping three lines; Off and *reduced motion* jump as before. New: `EVENT_WHEEL` with `a1 = WHEEL_IN_LINES`, `Event::WheelLines` in neo-gfx |
+| E23 slide between desks | a program's screen (step 128, Win+F) slides behind the desk and back, eased (Win+M, the depth box, the Bar button) |
+
+- `EFFECTS LIST` has five new rows; `EFFECTS ADD|REMOVE` knows `kilim`.
+- The glow of the default button (E19 in Full) waits for class 1 and up: on class 0 Full draws as Calm.
+- Inspired by: Aqua (Mac OS X, 2001), MUI (Stefan Stuntz, Amiga, 1993), iPhone OS kinetic scrolling (2007), KWin Slide (KDE 4.x), AmigaOS screens (Amiga, 1985).
+- Serbian angle: the Pirot kilim (south-east Serbia) as a background, as EYE-CANDY.md section 8 planned.
+- Tests: screenshots in QEMU (corners, gradient, kilim, a key pressed, the wheel half way, the screen half way down); the boot tests pass.
+- About 120 hours.
+
 ## Fixes from the Cyrillic test (9 December 2026, step 374)
 
 The owner's test of list 4r on the Threadripper (WRX80).

@@ -511,7 +511,20 @@ The same as a list: 1) the language has its own button; 2) one click per languag
 
 The same as a list: 1) EFFECTS names the card and class 0; 2) snap to the left, right and top works with a preview; 3) shaking finds the pointer; 4) minimizing slides softly; 5) the Custom extras work; 6) Win+E turns all effects off and back; 7) the menus switch the profile; 8) EFFECTS LIST explains them. A photo of `EFFECTS` and one of the copper title bars, please.
 
-## 4ag. Fixes from the Cyrillic test (9 December 2026, step 374)
+## 4ag. Eye candy, the rest of class 0 (9 December 2026, step 428)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at a window's corners in Neo Silver, then in ICE (View › look) | small round corners in Neo Silver; square in ICE and Grey Office |
+| 2 | Click a Calculator key | the key presses in for a moment |
+| 3 | `EFFECTS ADD kilim` | behind the Calculator's keys a red and cream pattern in the manner of the Pirot kilim; `EFFECTS REMOVE kilim` takes it away |
+| 4 | Type `HELP` in Neo DOS, then turn the mouse wheel up over its window | the text glides up line by line, it does not jump |
+| 5 | Win+F on Neo DOS (its own screen), then Win+M, then Win+M again | the screen slides down behind the desk and comes back up, softly at the end |
+| 6 | `EFFECTS OFF`, then try 1 to 5 again | square corners, no press, the wheel jumps three lines, the screen is just there |
+
+The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the kilim extra draws behind the keys; 4) the wheel glides; 5) a program's screen slides to the desk and back; 6) Off turns all of it off. A photo of the kilim Calculator, please.
+
+## 4ah. Fixes from the Cyrillic test (9 December 2026, step 374)
 
 | # | Try | Expect |
 | --- | --- | --- |

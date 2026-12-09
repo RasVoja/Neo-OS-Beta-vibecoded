@@ -273,6 +273,12 @@ fn ice() -> bool {
     matches!(LOOK.load(Ordering::Relaxed), 1 | 3)
 }
 
+/// The looks whose windows stay square (E14): ICE, as the QL, and Grey
+/// Office, as NT 4.0.
+fn square_look() -> bool {
+    ice() || pal().bevel
+}
+
 /// Roots: three thin stripes (red, gold, green) `w` wide from `(x, y)`.
 fn stripes(s: &Screen, x: i32, y: i32, w: i32) {
     if LOOK.load(Ordering::Relaxed) == SRBIJA_LOOK {
@@ -694,11 +700,23 @@ impl Window {
         let (x, y) = self.at;
         let (w, h) = self.size();
         s.rect(x + 6, y + 8, w, h, mix(pal().wall_bottom, 0, 1, 2));
-        if self.pic.is_null() || self.stale {
-            return self.paint(s, self.at);
+        // Rounded corners (E14): what is under the corners is kept and put
+        // back over the window, then the arc's edge is drawn.
+        let round = effects::rounds(square_look());
+        let mut under = [0u32; effects::CORNER_PIXELS];
+        if round {
+            effects::corner_cut((x, y, w, h), |n, px, py| under[n] = s.get(px, py));
         }
-        // The picture holds w x h pixels.
-        unsafe { s.blit(x, y, self.pic, w, h, w) };
+        if self.pic.is_null() || self.stale {
+            self.paint(s, self.at);
+        } else {
+            // The picture holds w x h pixels.
+            unsafe { s.blit(x, y, self.pic, w, h, w) };
+        }
+        if round {
+            effects::corner_cut((x, y, w, h), |n, px, py| s.put(px, py, under[n]));
+            effects::corner_edge(s, (x, y, w, h), pal().line);
+        }
     }
 
     /// Paints frame and contents with the top left corner at `(x, y)`.
@@ -802,7 +820,12 @@ struct ProgramScreen {
     y: i32,
     /// Held by its title bar: where the pointer took it, from the top.
     grab: Option<i32>,
+    /// Sliding to the front or behind the desk (E23): from, to, frame.
+    glide: Option<(i32, i32, i32)>,
 }
+
+/// Frames the screen takes to slide to the desk or back (E23), in Calm.
+const SCREEN_FRAMES: i32 = 10;
 
 /// A screen's contents: the part of its window's picture inside the
 /// frame, and where it goes on the screen at `y`.
@@ -1043,6 +1066,12 @@ impl Calc {
         Calc { shown: 0, before: 0, op: None, fresh: true, error: None }
     }
 
+    /// The place of the key at a point on the screen, for the press (E19).
+    fn key_rect((px, py): (i32, i32)) -> Rect {
+        let (col, row) = ((px - keys_x_at()) / (KEY_W + KEY_GAP), (py - keys_y_at()) / (KEY_H + KEY_GAP));
+        (keys_x_at() + col * (KEY_W + KEY_GAP), keys_y_at() + row * (KEY_H + KEY_GAP), KEY_W, KEY_H)
+    }
+
     /// The key at a point on the screen, if any.
     fn key_at((px, py): (i32, i32)) -> Option<u8> {
         let (dx, dy) = (px - keys_x_at(), py - keys_y_at());
@@ -1120,7 +1149,14 @@ impl Calc {
 
     fn draw(&self, s: &Screen) {
         s.rect(cx_at() + 5, cy_at() + 6, CW, CH, mix(pal().wall_bottom, 0, 1, 2));
-        s.rect(cx_at(), cy_at(), CW, CH, pal().tile);
+        // A MUI background behind the group of keys (E18).
+        effects::back(
+            s,
+            calc_at(),
+            (cx_at() + 1, keys_y_at() - 4, CW - 2, CH - (keys_y_at() - 4 - cy_at()) - 1),
+            pal().tile,
+            square_look(),
+        );
         s.frame(cx_at(), cy_at(), CW, CH, pal().line);
         s.text(cx_at() + 10, cy_at() + 6, lang::pick_one("Kalkulator", "Calculator").as_str(), 1, pal().ink);
         // The display, numbers on the right.
@@ -2928,7 +2964,7 @@ impl Desk {
     /// that was there becomes a window again. Returns the area to draw.
     fn make_screen(&mut self, i: usize) -> Option<Rect> {
         let w = self.windows[i]?;
-        self.screen = Some(ProgramScreen { seq: w.seq, y: 0, grab: None });
+        self.screen = Some(ProgramScreen { seq: w.seq, y: 0, grab: None, glide: None });
         if let Some(wi) = self.windows[i].as_mut() {
             wi.hidden = false;
         }
@@ -2947,9 +2983,17 @@ impl Desk {
     /// (Neo+M, the depth box; `front` None toggles).
     fn screen_to(&mut self, front: Option<bool>) -> Option<Rect> {
         let sc = self.screen.as_mut()?;
-        let to_front = front.unwrap_or(sc.y >= desk_h());
-        sc.y = if to_front { 0 } else { desk_h() };
+        let to_front = front.unwrap_or(sc.y >= desk_h() || sc.glide.is_some_and(|g| g.1 >= desk_h()));
+        let to = if to_front { 0 } else { desk_h() };
         sc.grab = None;
+        // It slides there (E23), eased; with Off or reduced motion it is
+        // just there.
+        if effects::motion() && sc.y != to {
+            sc.glide = Some((sc.y, to, 0));
+        } else {
+            sc.y = to;
+            sc.glide = None;
+        }
         let seq = sc.seq;
         let events = self.index_of(seq).and_then(|i| self.windows[i]).and_then(|w| w.content).and_then(|c| c.events);
         self.set_focus(if to_front { events } else { None });
@@ -2994,6 +3038,7 @@ impl Desk {
                 return Some(Some(self.unmake_screen()));
             }
             sc.grab = Some(py - sc.y);
+            sc.glide = None;
             self.screen = Some(sc);
             self.set_focus(w.content.and_then(|c| c.events));
             return Some(None);
@@ -3054,6 +3099,19 @@ impl Desk {
             w.stale = true;
         }
         true
+    }
+
+    /// The next frame of the screen sliding (E23); returns the area to draw.
+    fn tick_screen(&mut self) -> Option<Rect> {
+        let sc = self.screen.as_mut()?;
+        let (from, to, f) = sc.glide?;
+        let n = effects::frames(SCREEN_FRAMES);
+        let f = f + 1;
+        let old = sc.y;
+        sc.y = from + (to - from) * effects::ease(f, n) / 1000;
+        sc.glide = (f < n).then_some((from, to, f));
+        let top = old.min(sc.y);
+        Some((0, top, desk_w(), desk_h() - top))
     }
 
     /// The next frame of a closed window's outline, until it is gone.
@@ -3774,6 +3832,8 @@ fn neo_main() -> i64 {
     let mut tips: i64 = 0;
     // Time left before the desk goes, once Dijana has said good night.
     let mut closing: Option<i32> = None;
+    // The wheel's lines still to scroll, and the window's port (E20).
+    let mut wheel: Option<(u64, i64)> = None;
     // A tile being moved: which, where the pointer took it, its offset then.
     let mut tile_grab: Option<(usize, (i32, i32), (i32, i32))> = None;
     loop {
@@ -3803,7 +3863,19 @@ fn neo_main() -> i64 {
                         .and_then(|w| w.content)
                         .and_then(|c| c.events);
                     if let Some(port) = port {
-                        let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, m.a0, 0);
+                        // Smooth scrolling (E20): the steps become lines
+                        // the loop sends a few a frame. Another window
+                        // first gets what was left for the last one.
+                        if let Some((was, left)) = wheel.filter(|w| w.0 != port) {
+                            let _ = neo_rt::try_send(was, neo_rt::EVENT_WHEEL, left as u64, neo_rt::WHEEL_IN_LINES);
+                            wheel = None;
+                        }
+                        if effects::motion() {
+                            let left = wheel.map_or(0, |w| w.1) + m.a0 as i64 * effects::WHEEL_LINES;
+                            wheel = (left != 0).then_some((port, left));
+                        } else {
+                            let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, m.a0, 0);
+                        }
                     }
                 }
                 neo_rt::POINTER_MOVED => {
@@ -4218,6 +4290,12 @@ fn neo_main() -> i64 {
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
+                    if key.is_some() {
+                        // The key presses in for a moment (E19).
+                        if let Some(r) = effects::press(Calc::key_rect(p)) {
+                            add(r);
+                        }
+                    }
                     // A tile held by its title strip moves with the pointer.
                     if let Some((i, from, off)) = tile_grab {
                         if buttons & 1 == 0 {
@@ -4513,6 +4591,15 @@ fn neo_main() -> i64 {
         desk.turns = desk.turns.wrapping_add(1);
         if let Some(r) = desk.tick_slide() {
             add(r);
+        }
+        if let Some(r) = desk.tick_screen() {
+            add(r);
+        }
+        // Smooth scrolling (E20): the lines still to go, a few a frame.
+        if let Some((port, left)) = wheel {
+            let step = effects::wheel_step(left);
+            let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, step as u64, neo_rt::WHEEL_IN_LINES);
+            wheel = (left != step).then_some((port, left - step));
         }
         if let Some(left) = closing {
             if left <= 0 {

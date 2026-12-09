@@ -483,6 +483,9 @@ pub const EVENT_KEY: u64 = 18;
 /// The wheel turned over the window: `a0` is the steps as an i64
 /// (positive: scroll up).
 pub const EVENT_WHEEL: u64 = 20;
+/// `a1` of `EVENT_WHEEL` when `a0` is lines, not wheel steps: the desk's
+/// smooth scrolling (E20) sends a line or a few a frame.
+pub const WHEEL_IN_LINES: u64 = 1;
 /// The window's inside got a new size (step 139): a0 is width << 16 |
 /// height. A program that can draw at any size draws again at it.
 pub const EVENT_RESIZE: u64 = 19;
