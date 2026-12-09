@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Creative apps: FilmCraft, PhotoCraft and Album</title>
+  <title>Creative apps: NeoFilm, NeoPhoto and Album</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,10 +26,10 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
-<h1 id="creative-apps-filmcraft-photocraft-and-album">Creative apps:
-FilmCraft, PhotoCraft and Album</h1>
+<h1 id="creative-apps-neofilm-neophoto-and-album">Creative apps:
+NeoFilm, NeoPhoto and Album</h1>
 <p><strong>English</strong> · <a href="../html-sr/CREATIVE-APPS.sr.html">Srpski</a> ·
-Plan, updated 29 November 2026</p>
+Plan, updated 4 December 2026</p>
 <p>All three are <strong>[lite]</strong>: they run on generic x86_64 and
 ARM hardware and do not wait for Neo hardware. Each one first runs as a
 mature free program in the <strong>Linux box</strong> (through Flatpak),
@@ -49,13 +49,13 @@ merged.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>FilmCraft</strong></td>
+<td><strong>NeoFilm</strong></td>
 <td>Kdenlive</td>
 <td>GPL-3.0+ (some parts GPL-2.0+)</td>
 <td>Video editor with a timeline</td>
 </tr>
 <tr class="even">
-<td><strong>PhotoCraft</strong></td>
+<td><strong>NeoPhoto</strong></td>
 <td>GIMP (raster) and Inkscape (vector)</td>
 <td>GPL-3.0+ / GPL-2.0+</td>
 <td>Image editor, one entry for photos and drawings</td>
@@ -68,42 +68,73 @@ merged.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="filmcraft-video-editor-kdenlive">FilmCraft: video editor
+<h2 id="names-neofilm-and-neophoto-4-december-2026">Names: NeoFilm and
+NeoPhoto (4 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Old name</th>
+<th>New name</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FilmCraft</td>
+<td><strong>NeoFilm</strong></td>
+<td>ArtCraft (storytold/artcraft, MIT or Apache-2.0) released its own
+video editor called FilmCraft in October 2026</td>
+</tr>
+<tr class="even">
+<td>PhotoCraft</td>
+<td><strong>NeoPhoto</strong></td>
+<td>The same ArtCraft family has an image editor called PhotoCraft</td>
+</tr>
+</tbody>
+</table>
+<p>The Lite video and image programs were renamed on 4 December 2026
+(Vojin's decision), so they are not confused with ArtCraft's FilmCraft
+and PhotoCraft, which are different programs from a different project.
+The names FilmCraft and PhotoCraft are now used in these pages only for
+the ArtCraft programs. A quick web search found no well-known program
+called NeoFilm or NeoPhoto; this is not a legal trademark check. The
+names of the later pro editions planned for Neo 1.1 (once written as
+"FilmCraft Pro" and "PhotoCraft Pro", based on ArtCraft) are still open
+and need a new decision.</p>
+<h2 id="neofilm-video-editor-kdenlive">NeoFilm: video editor
 (Kdenlive)</h2>
 <ul>
-<li><strong>Plan.</strong> FilmCraft is Kdenlive under the Neo name. It
-is mature, runs on x86_64 and ARM, and is on Flathub, so it can ship
-with the first Lite that has the Linux box. This replaces the earlier
+<li><strong>Plan.</strong> NeoFilm is Kdenlive under the Neo name. It is
+mature, runs on x86_64 and ARM, and is on Flathub, so it can ship with
+the first Lite that has the Linux box. This replaces the earlier
 "Montage (Kdenlive)" slot in the specification; the program is the same,
-the name shown is FilmCraft.</li>
+the name shown is NeoFilm.</li>
 <li><strong>Neo touches.</strong> Opens files from Cabinet and Album,
 saves renders to the user's Films folder, uses Datatypes for formats
 when they exist, and shows Neo help pages.</li>
 <li><strong>Later.</strong> A Neo Kit interface ("NeoGUI") over the same
-engine (MLT). The Rust video editor of the ArtCraft project, also called
-FilmCraft, is watched as a possible later engine; it is still early
-(versions 0.2 to 0.5 in reports).</li>
+engine (MLT). The Rust video editor of the ArtCraft project (its own
+name is FilmCraft, see Names below) is watched as a possible later
+engine; it is still early (versions 0.2 to 0.5 in reports).</li>
 <li><strong>Needs first.</strong> Linux box, audio server, GPU or
 software rendering through Mesa.</li>
 </ul>
-<h2
-id="filmcraft-for-todays-video-work-added-29-november-2026">FilmCraft
+<h2 id="neofilm-for-todays-video-work-added-29-november-2026">NeoFilm
 for today's video work (added 29 November 2026)</h2>
 <p>Video is one of the everyday trades of our time: school projects,
-family films, channels, small businesses and studios. So FilmCraft is
-the <strong>default video program</strong> of NBPOS, and the
-professional path lives inside it. No new program is added: the pro
-modes are FilmCraft modes, and quick conversion uses the VideoCraft
-engine (HandBrake and FFmpeg, <a
-href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a>) from a right-click
-anywhere. Everything here is <strong>[lite]</strong>: it needs FFmpeg,
-MLT and the graphics drivers, never Neo hardware.</p>
+family films, channels, small businesses and studios. So NeoFilm is the
+<strong>default video program</strong> of NBPOS, and the professional
+path lives inside it. No new program is added: the pro modes are NeoFilm
+modes, and quick conversion uses the VideoCraft engine (HandBrake and
+FFmpeg, <a href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a>) from a
+right-click anywhere. Everything here is <strong>[lite]</strong>: it
+needs FFmpeg, MLT and the graphics drivers, never Neo hardware.</p>
 <h3 id="one-video-three-jobs">One video, three jobs</h3>
 <table>
 <thead>
 <tr class="header">
 <th>Job</th>
-<th>Format FilmCraft picks</th>
+<th>Format NeoFilm picks</th>
 <th>Why</th>
 </tr>
 </thead>
@@ -147,7 +178,7 @@ distributions do); this is <em>to be checked</em>.</li>
 <h3 id="proxy-editing">Proxy editing</h3>
 <ul>
 <li>When a clip is 4K or larger, or the machine is slow (Raspberry Pi
-5), FilmCraft makes <strong>proxy files in the background</strong> while
+5), NeoFilm makes <strong>proxy files in the background</strong> while
 you already work. You edit the light proxies; the final export always
 reads the <strong>originals at full resolution</strong>.</li>
 <li>One switch above the preview, <strong>Proxy / Original</strong>,
@@ -195,7 +226,7 @@ most here</td>
 </tbody>
 </table>
 <ul>
-<li>FilmCraft picks the engine by itself and shows it in one line
+<li>NeoFilm picks the engine by itself and shows it in one line
 (<em>Exporting on Intel Arc, AV1</em>). With no hardware encoder it uses
 the processor (SVT-AV1, x264, x265). Vulkan Video comes later, when the
 drivers have it.</li>
@@ -228,7 +259,7 @@ not measured)</h3>
 <thead>
 <tr class="header">
 <th>Machine</th>
-<th>FilmCraft</th>
+<th>NeoFilm</th>
 </tr>
 </thead>
 <tbody>
@@ -283,7 +314,7 @@ switch, export from originals; cache in Caretaker</td>
 </tr>
 <tr class="even">
 <td>289</td>
-<td>The three jobs as FilmCraft export presets: Master (FFV1), Proxy
+<td>The three jobs as NeoFilm export presets: Master (FFV1), Proxy
 (ProRes or DNxHR), Deliver (AV1)</td>
 </tr>
 <tr class="odd">
@@ -298,13 +329,13 @@ background task and Dijana's note</td>
 </tr>
 </tbody>
 </table>
-<h2 id="photocraft-image-editor-gimp-and-inkscape">PhotoCraft: image
-editor (GIMP and Inkscape)</h2>
+<h2 id="neophoto-image-editor-gimp-and-inkscape">NeoPhoto: image editor
+(GIMP and Inkscape)</h2>
 <ul>
-<li><strong>Plan.</strong> PhotoCraft is a thin Neo wrapper with one
-entry on the Shelf and one first screen: "Edit a photo" opens GIMP,
-"Draw or design" opens Inkscape. The user sees one program, PhotoCraft;
-About and Help name both programs it is based on.</li>
+<li><strong>Plan.</strong> NeoPhoto is a thin Neo wrapper with one entry
+on the Shelf and one first screen: "Edit a photo" opens GIMP, "Draw or
+design" opens Inkscape. The user sees one program, NeoPhoto; About and
+Help name both programs it is based on.</li>
 <li><strong>Neo touches.</strong> A shared recent-files list, the same
 Open and Save places, Neo help pages with pictures, and an Easy profile
 that hides the expert menus where the programs allow it.</li>
@@ -321,7 +352,7 @@ as Album.</strong></p>
 changed.</li>
 <li>It gets the library, albums, folders and quick-fix feel in the Neo
 style: a timeline of photos, albums as Pads, one-click rotate, crop and
-light fixes. Bigger edits open in PhotoCraft.</li>
+light fixes. Bigger edits open in NeoPhoto.</li>
 <li>Album is also the default viewer for pictures opened from Cabinet,
 mail and the web.</li>
 <li>Needs first: the Linux box (or a native GTK port later), and
@@ -331,8 +362,8 @@ Datatypes for formats.</li>
 <ol type="1">
 <li>Linux box with Flatpak.</li>
 <li>Album (gThumb), the smallest and most used.</li>
-<li>FilmCraft (Kdenlive) and PhotoCraft (GIMP and Inkscape); then
-FilmCraft's pro video path (steps 286 to 291).</li>
+<li>NeoFilm (Kdenlive) and NeoPhoto (GIMP and Inkscape); then NeoFilm's
+pro video path (steps 286 to 291).</li>
 <li>Neo Kit interfaces for all three, after the desktop.</li>
 </ol>
 </body>

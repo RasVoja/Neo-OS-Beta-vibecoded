@@ -1733,14 +1733,14 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    `AUTOMATE`, `NTP`, `PING`, `ROUTE`, `TRACE`. See [NEO-DOS.md](NEO-DOS.md).
 18. More in each program, not more programs (planned 28 November
    2026), steps 251 to 257: two web engines in the Browser, FinalBurn
-   Neo in Arcade, PhotoCraft pixel art mode and RAW import, Gramophone
+   Neo in Arcade, NeoPhoto pixel art mode and RAW import, Gramophone
    Production, Caretaker Cleaning tab, DreamCatcher tables, Lock a
    folder. See [MORE-IN-EACH.md](MORE-IN-EACH.md).
 19. Neo BASIC from SuperBASIC, Toolkit II, NextBASIC and BASIC 65,
    the ICE Look and SymbOS Look themes (planned 29 November 2026),
    steps 258 to 269: procedures and named loops, `WHEN ERRor`, files and channels,
    formatting, programs as tasks, matrices, sprites and sound through
-   PhotoCraft and Gramophone, the editor, the freeze key in Neo BASIC
+   NeoPhoto and Gramophone, the editor, the freeze key in Neo BASIC
    and Arcade, the ICE Look and SymbOS Look themes, demo and video,
    tiles as tasks with messages after SymbOS. See
    [NEO-BASIC.md](NEO-BASIC.md) and [THEMES.md](THEMES.md).
@@ -1765,7 +1765,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    [EASTER-EGGS.md](EASTER-EGGS.md), [LOOK-AND-KIT.md](LOOK-AND-KIT.md).
    The Potjera combat racer is in the games plan ([GAMES.md](GAMES.md)).
 22. Video, the trade of our day (planned 29 November 2026), steps 286
-   to 291, inside FilmCraft and VideoCraft, no new programs: 286 the
+   to 291, inside NeoFilm and VideoCraft, no new programs: 286 the
    FFmpeg and MLT codec set and the video datatype; 287 hardware engine
    detection (VA-API, oneVPL for Intel Arc AV1, NVENC, V4L2) with
    processor fallback; 288 automatic proxies and the *Proxy / Original*
@@ -3363,6 +3363,17 @@ Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on tod
 - Steps 429 to 434 (fade, blur, shadows with alpha, overview, wobbly windows, watchdog) need Neo RTG on the graphics card (steps 333 and on); 435 (help pages, demo, video) at the next milestone.
 - Inspired by: KWin effects (KDE 4.0, 2008), Aero Snap (Windows 7, 2009), the Copper (Amiga, 1985), the Boing Ball (Amiga, 1984).
 - About 300 hours.
+
+## Rename: NeoFilm and NeoPhoto (4 December 2026)
+
+| Old | New |
+| --- | --- |
+| FilmCraft (Kdenlive) | NeoFilm |
+| PhotoCraft (GIMP and Inkscape) | NeoPhoto |
+
+- Vojin's decision: the Lite video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
+- Renamed in docs SR and EN, README, the guide, the demo pages and the beta manual. No code named them yet (they are Linux box programs, not on the desk).
+- Kept on purpose: "FilmCraft" where it means ArtCraft's Rust editor ([CREATIVE-APPS.md](CREATIVE-APPS.md)); the names of the later 1.1 pro editions are still open.
 
 ## Step 428, the rest of class 0 (9 December 2026)
 

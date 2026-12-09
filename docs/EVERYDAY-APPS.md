@@ -16,7 +16,7 @@ The owner listed programs people like and asked for their best ideas in NBPOS. R
 | **Discogs and IMDb** | A catalogue of your own records and films, credits, release details | **Collection** (SR: Kolekcija): a local SQLite database of your music, films, books and games, scanned from your folders or typed in; offline-first; filling in details from MusicBrainz (CC0) and, if the user turns them on, the Discogs API and TMDB | SQLite (public domain), MusicBrainz; Discogs and TMDB only as optional online sources, under their terms |
 | **PDFGear** | A free PDF tool: read, annotate, merge, split, no cloud | **Reader** (SR: Listaj), PDF tools: highlight, notes, drawing, forms, signatures; merge, split, reorder, compress; all on the computer | Poppler (GPL-2.0+), **qpdf** (Apache-2.0), ideas from **Xournal++** (GPL-2.0+) |
 | **Icecream Ebook Reader** | A bookshelf, bookmarks, reading progress | **Reader**, books: a shelf for EPUB, MOBI, FB2, CBZ and PDF, bookmarks and notes, reading progress, an optional daily reading goal (Dijana mentions it at most once a day, only if asked) | **Foliate** (GPL-3.0) |
-| **HandBrake** | Convert video in batches with ready presets, clean interface | **VideoCraft** (SR: VideoCraft): a converter next to FilmCraft: drop files, pick a preset ("for phone", "for TV", "small for mail", "archive"), run a batch; uses the graphics card when it can | **HandBrake** (GPL-2.0), FFmpeg |
+| **HandBrake** | Convert video in batches with ready presets, clean interface | **VideoCraft** (SR: VideoCraft): a converter next to NeoFilm: drop files, pick a preset ("for phone", "for TV", "small for mail", "archive"), run a batch; uses the graphics card when it can | **HandBrake** (GPL-2.0), FFmpeg |
 
 ## Estimate and order
 

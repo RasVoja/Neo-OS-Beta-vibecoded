@@ -152,8 +152,8 @@ pictures
 Image</em>): lossless, simple enough to write inside the kernel, and
 read by ffmpeg, GIMP, ImageMagick and most viewers. A take is
 <code>rec-01-0001.qoi</code>, <code>rec-01-0002.qoi</code> and so on. A
-full 1920 × 1080 desk is about 100 to 300 KB a picture, an 800 × 600 one
-about 30 KB.</p></li>
+full 1920 × 1080 desk is about 50 to 150 KB a picture (65 KB on the test
+PC: flat colours pack well), an 800 × 600 one about 25 KB.</p></li>
 <li><p>On any computer with ffmpeg (5.1 or newer),
 <code>scripts/rec-to-video.sh</code> turns a take into an MP4 (H.264)
 that every phone, browser and video site plays: give it the folder with
@@ -161,6 +161,12 @@ the pictures, or the Neo disk image straight from QEMU:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/rec-to-video.sh</span> /path/to/pictures 1 5 test-report.mp4</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/rec-to-video.sh</span> dh0.img 1 5 promo.mp4   <span class="co"># a RECORD ... DH0 in QEMU</span></span></code></pre></div></li>
+<li><p>Pictures are read from the display service's back buffer (the
+desk drawn in ordinary RAM), with the pointer's arrow laid on top, not
+from video memory: reading video memory back takes about a second per
+picture on a real card. A take lasts the seconds asked for; a computer
+slower than the rate asked skips pictures instead of running longer
+(fixed after the S-151b test, 3 December 2026).</p></li>
 <li><p>Privacy: only Neo DOS on the console may take pictures of the
 screen (a program needs the console's handle, as for <code>USB</code>
 and <code>PCI</code>). Later, Lock asks the user once per program and
@@ -233,7 +239,7 @@ screen; Dijana says where the file went</td>
 <td><strong>Video in the system:</strong> MP4 with H.264 or AV1 written
 in Neo itself, on the graphics card's encoder where there is one (Intel
 Arc AV1 and H.264, AMD VCN, NVIDIA NVENC, Raspberry Pi 5 in software),
-lossless FFV1 for FilmCraft; the QOI pictures stay as the fallback that
+lossless FFV1 for NeoFilm; the QOI pictures stay as the fallback that
 always works</td>
 <td>4 person-months</td>
 </tr>
@@ -264,9 +270,8 @@ to 525 took about 220 hours.</p>
 <li>One program per job (<a href="APP-NAMES.html">APP-NAMES.md</a>): the
 quick recorder is a system function (Neo DOS, the Neo menu and the
 keys), like <code>GRAB</code>; <strong>Broadcast</strong> (OBS Studio)
-stays the program for streaming and scenes, and
-<strong>FilmCraft</strong> for editing (<a
-href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>).</li>
+stays the program for streaming and scenes, and <strong>NeoFilm</strong>
+for editing (<a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>).</li>
 <li><code>TEMP:</code> is never backed up by DeLorean unless you tick it
 (<a href="BACKUP.html">BACKUP.md</a>); settings stay in <code>ENV:</code>
 (<a href="ADVANCED.html">ADVANCED.md</a>).</li>

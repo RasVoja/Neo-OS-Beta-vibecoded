@@ -22,7 +22,7 @@
 - **Programi iz Linux kutije:** program koji govori MPRIS (muzički i video plejeri) ili ima ikonicu u sistemskoj traci dobija opšte vidžet lice od Nea; ostali idu u ikonicu kao do sada.
 - **Lako za računar:** vidžet se iscrtava najviše jednom u sekundi osim dok svira ili dok ga koristiš, a skriven vidžet se ne iscrtava uopšte; ograničenja pločica iz specifikacije (8 MB, izdvojen proces) važe za vidžet deo.
 - **Pristupačnost:** svaka kontrola vidžeta ima ime i ulogu preko AT-SPI2, a fokus tastature stiže do vidžeta sa Neo+W (to je već taster stola za vidžete, korak 130).
-- **Prvi programi sa vidžet licem:** Gramofon (W2), Sat i tajmer, Kalendar, Beleške, Merač, Vreme, Kalkulator, Pismo (broj nepročitanih), Razgovor (ko je na mreži), qBittorrent u Linux kutiji (brzina preuzimanja), FilmCraft i *Pretvori u…* (napredak renderovanja), Bioskop (mali plejer).
+- **Prvi programi sa vidžet licem:** Gramofon (W2), Sat i tajmer, Kalendar, Beleške, Merač, Vreme, Kalkulator, Pismo (broj nepročitanih), Razgovor (ko je na mreži), qBittorrent u Linux kutiji (brzina preuzimanja), NeoFilm i *Pretvori u…* (napredak renderovanja), Bioskop (mali plejer).
 
 ### Inspirisano
 
@@ -94,7 +94,7 @@ Inspirisano: Winamp skinovi i AVS vizuelizacije (Nullsoft, 1997. i 1999), Window
 | Korak | Šta |
 | --- | --- |
 | 325 | Vidžet režim u stolu i Neo Kitu: umanjenje u vidžet, malo i veliko lice, raspored vidžeta u manifestu programa i tool types, podešavanje po programu, mesto zapamćeno po monitoru |
-| 326 | Vidžet lica za prve programe (Sat, Kalendar, Beleške, Merač, Vreme, Kalkulator, Pismo, Razgovor, renderovanje u FilmCraftu, Bioskop); opšta lica za programe iz Linux kutije preko MPRIS-a i ikonica u sistemskoj traci |
+| 326 | Vidžet lica za prve programe (Sat, Kalendar, Beleške, Merač, Vreme, Kalkulator, Pismo, Razgovor, renderovanje u NeoFilm-u, Bioskop); opšta lica za programe iz Linux kutije preko MPRIS-a i ikonica u sistemskoj traci |
 | 327 | Muzički vidžet: malo i veliko lice Gramofona, omot, premotavanje, nasumično, ponavljanje, jedan vidžet za svaki MPRIS plejer |
 | 328 | Izgledi muzičkog vidžeta za svaku temu i skinovi *Džepni*, *Dek*, *Klasik*; plejer u jednom redu pored sata |
 | 329 | Multimedijalni tasteri: HID Consumer Page u drajveru za USB tastaturu, Bluetooth AVRCP, slanje poslednjem plejeru, znak na ekranu, Neo DOS `PLAY`, `NEXT`, `VOLUME` i ostale |

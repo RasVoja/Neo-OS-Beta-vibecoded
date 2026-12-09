@@ -22,7 +22,7 @@
 - **Linux box programs:** a program that speaks MPRIS (media players) or shows a tray item gets a generic widget face from Neo; others go to an icon as before.
 - **Light on the machine:** a widget redraws at most once a second unless it is playing or being used, and a hidden widget does not redraw at all; tile limits from the specification (8 MB, isolated process) apply to the widget part.
 - **Accessibility:** every widget control has a name and role over AT-SPI2, and keyboard focus reaches widgets with Neo+W (already the desk key for widgets, step 130).
-- **First programs with a widget face:** Gramophone (W2), Clock and timer, Calendar, Notes, Meter, Weather, Calculator, Letter (unread count), Talk (who is online), qBittorrent in the Linux box (download speed), FilmCraft and *Convert to…* (progress of a render), Cinema (a small player).
+- **First programs with a widget face:** Gramophone (W2), Clock and timer, Calendar, Notes, Meter, Weather, Calculator, Letter (unread count), Talk (who is online), qBittorrent in the Linux box (download speed), NeoFilm and *Convert to…* (progress of a render), Cinema (a small player).
 
 ### Inspired by
 
@@ -94,7 +94,7 @@ Inspired by: Winamp skins and AVS visualisations (Nullsoft, 1997 and 1999), Wind
 | Step | What |
 | --- | --- |
 | 325 | Widget mode in the desk and Neo Kit: minimise to a widget, small and large face, the widget's layout in the program manifest and tool types, per-program setting, place remembered per monitor |
-| 326 | Widget faces for the first programs (Clock, Calendar, Notes, Meter, Weather, Calculator, Letter, Talk, FilmCraft render, Cinema); generic faces for Linux box programs through MPRIS and tray items |
+| 326 | Widget faces for the first programs (Clock, Calendar, Notes, Meter, Weather, Calculator, Letter, Talk, NeoFilm render, Cinema); generic faces for Linux box programs through MPRIS and tray items |
 | 327 | The music player widget: Gramophone's small and large face, cover, seek, shuffle, repeat, one widget for every MPRIS player |
 | 328 | Music widget looks for every theme and the skins *Pocket*, *Deck*, *Classic*; the one-line player next to the clock |
 | 329 | Multimedia keys: HID Consumer Page in the USB keyboard driver, Bluetooth AVRCP, routing to the last player, the on-screen sign, Neo DOS `PLAY`, `NEXT`, `VOLUME` and friends |
