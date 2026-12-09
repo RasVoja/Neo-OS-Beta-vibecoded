@@ -511,6 +511,18 @@ Isto kao lista: 1) jezik ima svoje dugme; 2) jedan klik po jeziku, Neo DOS ga pa
 
 Isto kao lista: 1) EFFECTS navodi karticu i klasu 0; 2) snap levo, desno i gore radi sa okvirom; 3) protresanje nalazi pokazivač; 4) spuštanje na Traku klizi mekano; 5) dodaci Po meri rade; 6) Win+E gasi sve efekte i vraća ih; 7) meniji menjaju profil; 8) EFFECTS LIST ih objašnjava. Slika `EFFECTS` i jedna slika copper naslovnih traka, molim.
 
+## 4ag. Popravke iz testa ćirilice (9. decembar 2026, korak 374)
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Levi Alt + Shift dva puta (polje na Traci pokazuje СР) | u Neo DOS-u se pojave redovi `setenv save kbd sr`, pa `setenv save kbd cyr` i *Tastatura: СР* |
+| 2 | Neo meni › Ponovo pokreni | na tvom PC-ju (WRX80, ECC memorija) `BOOTLOG rad` verovatno kaže *RAD: nothing came back*: memorija se briše pri restartu, pa ništa iz ENVARC: ne preživi dok Neo ne piše na USB fleš (koraci 526 do 531); slikaj taj red |
+| 3 | Odmah posle starta: `SETENV kbd cyr` | polje na Traci je СР, kucanje je ćirilica (ovo ručno vraća raspored kad restart ne pamti) |
+| 4 | Pokreni ISO i ne diraj ništa | GRUB posle jedne sekunde diže prvu stavku (Neo Boing Platinum OS Lite), ne treću |
+| 5 | Neo meni › Gramofon, pa klik na sat dok ne dođe ćirilica | naslov *Грамофон*, ispod *Стоји*, pa *Свира* kad klikneš ploču |
+
+Isto kao lista: 1) Alt+Shift čuva raspored u ENVARC:kbd; 2) restart na tvom PC-ju još ne pamti (memorija se briše), BOOTLOG rad to kaže; 3) SETENV kbd cyr vraća ćirilicu ručno; 4) GRUB sam diže prvu stavku; 5) Gramofon piše ćirilicom.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

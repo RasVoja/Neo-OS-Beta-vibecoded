@@ -3363,3 +3363,17 @@ Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on tod
 - Steps 429 to 434 (fade, blur, shadows with alpha, overview, wobbly windows, watchdog) need Neo RTG on the graphics card (steps 333 and on); 435 (help pages, demo, video) at the next milestone.
 - Inspired by: KWin effects (KDE 4.0, 2008), Aero Snap (Windows 7, 2009), the Copper (Amiga, 1985), the Boing Ball (Amiga, 1984).
 - About 300 hours.
+
+## Fixes from the Cyrillic test (9 December 2026, step 374)
+
+The owner's test of list 4r on the Threadripper (WRX80).
+
+| Report | Cause | Fix |
+| --- | --- | --- |
+| After Neo menu › Restart the desk was back on US and Latin | the keyboard layout (Alt+Shift, the Bar's switch) was never saved, only the desk language (the clock) was; on the WRX80 memory is also cleared on a restart, so RAD: (where ENVARC: lives without a Neo disk) is empty after it | the kernel tells the desk when the user switched the layout (LAYOUT_CHANGED a1 = 1); the desk has Neo DOS keep it with `SETENV SAVE kbd us/sr/cyr`; Neo DOS sets it again from ENVARC:kbd at start (call 26 now takes the console handle for that). On a PC that clears its memory a setting still needs a writable disk (USB writes, steps 526 to 531) |
+| GRUB started the third entry by itself | GRUB read the empty serial port, whose noise stopped the count and moved the choice (S-154 ISO: `terminal_input console serial`) | already fixed with the S-154 fixes: keys from the keyboard only, `set default=0` checked in the shipped ISO |
+| The Gramophone stayed in Latin | its title and state were fixed text | `lang::pick` as the Clock and the Meter: Грамофон, Свира, Стоји |
+
+- Tested in QEMU from the ISO with a non-Neo NVMe disk (as the owner's PC): Alt+Shift twice saved `kbd=cyr`, the restart kept it in RAD:, and after it the Bar showed СР and Neo DOS said *Keyboard: СР*. `scripts/test-boot-x86_64.sh` passed.
+- About 20 hours.
+

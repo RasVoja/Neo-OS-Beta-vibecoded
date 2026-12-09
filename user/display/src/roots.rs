@@ -407,7 +407,9 @@ pub fn draw(s: &Screen) {
     s.rect(x, y, w, h, pal().tile);
     s.frame(x, y, w, h, pal().line);
     single(s, x + 8, y + 5);
-    s.text(x + 22, y + 6, "Gramofon · Gramophone", 1, pal().ink);
+    // In the desk's language, like the Clock and the Meter (owner's
+    // Cyrillic test, 9.12.2026: it stayed in Latin).
+    s.text(x + 22, y + 6, super::lang::pick("Gramofon", "Gramophone").as_str(), 1, pal().ink);
     // The plinth.
     s.rect(x + 6, y + 26, w - 12, 140, WOOD);
     s.frame(x + 6, y + 26, w - 12, 140, 0x4A2E1A);
@@ -441,8 +443,8 @@ pub fn draw(s: &Screen) {
         s.text(bx + 5, by + 1, label, 1, if lit { pal().page } else { pal().ink });
     }
     let playing = PLAYING.load(Ordering::Relaxed);
-    let words = if playing { "Svira · Plays" } else { "Stoji · Stopped" };
-    s.text(x + 68, y + h - 22, words, 1, pal().ink);
+    let words = if playing { super::lang::pick("Svira", "Plays") } else { super::lang::pick("Stoji", "Stopped") };
+    s.text(x + 68, y + h - 22, words.as_str(), 1, pal().ink);
     // The guest resident dances beside it while it plays, once it is here.
     if playing && on() {
         guest(s, (guest_x(), y + h - 52));

@@ -512,7 +512,8 @@ pub fn layout_set(n: u64) -> u64 {
         n & 1
     }
 }
-/// The display service hears about a new layout with this tag; a0 is it.
+/// The display service hears about a new layout with this tag; a0 is it,
+/// a1 is 1 when the user switched it (Alt+Shift, the Bar's switch).
 pub const LAYOUT_CHANGED: u64 = 9;
 
 /// Asks the display service for one of Dijana's tips after an error, as

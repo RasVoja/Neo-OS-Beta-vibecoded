@@ -67,7 +67,10 @@ static LAYOUT: AtomicU64 = AtomicU64::new(0);
 /// Who hears about a new layout: the display service's port.
 static LAYOUT_SINK: crate::sync::SpinLock<Option<alloc::sync::Arc<crate::ipc::Port>>> =
     crate::sync::SpinLock::new(None);
-/// The tag of that message (`LAYOUT_CHANGED` in neo-rt); a0 is the layout.
+/// The tag of that message (`LAYOUT_CHANGED` in neo-rt); a0 is the layout,
+/// a1 is 1 when the user switched it (Alt+Shift, the Bar), so the desk
+/// keeps it in ENVARC:kbd, and 0 when a program set it (Neo DOS loading
+/// ENVARC:kbd at start, a test).
 pub const LAYOUT_CHANGED: u64 = 9;
 
 pub fn layout() -> u64 {
@@ -80,10 +83,20 @@ pub const LAYOUTS_SHOWN: u64 = 3;
 
 /// Sets the layout (0, 1 or 2) and tells the display service if it changed.
 pub fn set_layout(layout: u64) {
+    change_layout(layout, false);
+}
+
+/// The user switched the layout (Alt+Shift, a click on the Bar's switch):
+/// as `set_layout`, and the display service is told to keep it.
+pub fn user_layout(layout: u64) {
+    change_layout(layout, true);
+}
+
+fn change_layout(layout: u64, by_user: bool) {
     let layout = layout % 3;
     if LAYOUT.swap(layout, Ordering::Relaxed) != layout {
         if let Some(port) = LAYOUT_SINK.lock().as_ref() {
-            port.try_send(crate::ipc::Message::new(LAYOUT_CHANGED, [layout, 0, 0]));
+            port.try_send(crate::ipc::Message::new(LAYOUT_CHANGED, [layout, u64::from(by_user), 0]));
         }
     }
 }
