@@ -17,6 +17,14 @@
 //!   (E28), copper title bars (E34), Boing idle (E35, our own ball), Dijana
 //!   reacts (E36).
 //!
+//! - 428 rest of class 0 (the owner's choice, 4.12.2026, "Ostatak klase
+//!   0"): rounded corners (E14, Neo Silver and Roots round, ICE and Grey
+//!   Office stay square), MUI backgrounds (E18: a soft gradient behind a
+//!   group of buttons, or the Pirot kilim pattern as a Custom extra),
+//!   button press (E19), smooth scrolling (E20: the wheel glides a line a
+//!   frame) and the screen sliding to and from the desk (E23, the depth
+//!   box and Win+M on a program's screen, step 128).
+//!
 //! The effects that need a graphics driver (fade, blur, shadows with alpha,
 //! overview, wobbly windows, steps 429 to 434) wait for Neo RTG on the GPU
 //! (steps 333 and on).
@@ -38,6 +46,9 @@ pub const RIPPLE: u64 = 1;
 pub const COPPER: u64 = 2;
 pub const BOING: u64 = 4;
 pub const DIJANA: u64 = 8;
+pub const KILIM: u64 = 16;
+/// All the extras' bits.
+pub const ALL_EXTRAS: u64 = 0x1F;
 
 static PROFILE: AtomicU64 = AtomicU64::new(CALM);
 static REDUCED: AtomicBool = AtomicBool::new(false);
@@ -58,20 +69,21 @@ pub fn profile() -> u64 {
 /// Sets the profile, *reduced motion* (bit 8 of `a0`) and the extras, as
 /// Neo DOS sends them. Full is not offered on class 0 (Calm is the top
 /// there), so it draws as Calm. Returns true if the look of windows changed
-/// (copper title bars), so every window is drawn again.
+/// (copper title bars, the kilim, corners and backgrounds with Off), so
+/// every window is drawn again.
 pub fn set(a0: u64, extras: u64) -> bool {
-    let copper = extra(COPPER);
+    let look = (extra(COPPER), extra(KILIM), profile() == OFF);
     let p = (a0 & 0xFF).min(CUSTOM);
     PROFILE.store(p, Ordering::Relaxed);
     REDUCED.store(a0 >> 8 & 1 != 0, Ordering::Relaxed);
-    EXTRAS.store(extras & 0xF, Ordering::Relaxed);
+    EXTRAS.store(extras & ALL_EXTRAS, Ordering::Relaxed);
     if p != OFF {
         BEFORE_OFF.store(p, Ordering::Relaxed);
     }
     if p == OFF || REDUCED.load(Ordering::Relaxed) {
         stop_all();
     }
-    copper != extra(COPPER)
+    look != (extra(COPPER), extra(KILIM), profile() == OFF)
 }
 
 /// Win+E: everything off, and back to the profile it had. Returns the new
@@ -241,6 +253,7 @@ fn union(a: Rect, b: Rect) -> Rect {
 
 fn stop_all() {
     FINDER.store(0, Ordering::Relaxed);
+    PRESS_LEFT.store(0, Ordering::Relaxed);
     RIPPLE_LEFT.store(0, Ordering::Relaxed);
     BALL_ON.store(false, Ordering::Relaxed);
 }
@@ -309,6 +322,11 @@ pub fn tick(ms: u32, (dw, top): (i32, i32)) -> Option<Rect> {
         FINDER.store(f - 1, Ordering::Relaxed);
         add(finder_box(p));
     }
+    let pl = PRESS_LEFT.load(Ordering::Relaxed);
+    if pl > 0 {
+        PRESS_LEFT.store(pl - 1, Ordering::Relaxed);
+        add(pressed());
+    }
     let r = RIPPLE_LEFT.load(Ordering::Relaxed);
     if r > 0 {
         RIPPLE_LEFT.store(r - 1, Ordering::Relaxed);
@@ -359,6 +377,15 @@ pub fn overlay(s: &Screen, (dw, dh, top): (i32, i32, i32), accent: u32, ink: u32
         for k in 0..3 {
             s.frame(x + 4 + k, y + 4 + k, w - 8 - 2 * k, h - 8 - 2 * k, accent);
         }
+    }
+    if PRESS_LEFT.load(Ordering::Relaxed) > 0 {
+        // Pressed in: dark above and on the left, light below and on the
+        // right, the other way round from a raised button.
+        let (x, y, w, h) = pressed();
+        s.rect(x, y, w, 2, 0x505050);
+        s.rect(x, y, 2, h, 0x505050);
+        s.rect(x, y + h - 1, w, 1, 0xFFFFFF);
+        s.rect(x + w - 1, y, 1, h, 0xFFFFFF);
     }
     let r = RIPPLE_LEFT.load(Ordering::Relaxed);
     if r > 0 {
@@ -415,4 +442,154 @@ pub fn copper(s: &Screen, (x, y, w, h): Rect) {
         k += 1;
         row += 3;
     }
+}
+
+// --- Rounded corners (E14) ---
+
+/// How many pixels each corner row leaves out, from the outer row in: a
+/// small arc, as Aqua's and the Neo Kit's windows.
+const ROUND: [i32; 4] = [4, 2, 1, 1];
+/// The pixels one window's four corners leave out.
+pub const CORNER_PIXELS: usize = 32;
+
+/// Whether windows round their corners: not with Off, and only in a look
+/// that rounds (`square`: ICE and Grey Office stay square).
+pub fn rounds(square: bool) -> bool {
+    profile() != OFF && !square
+}
+
+/// Calls `f` with every pixel the corners of `(x, y, w, h)` leave out, in
+/// the same order each time (so what was under them can be put back).
+pub fn corner_cut((x, y, w, h): Rect, mut f: impl FnMut(usize, i32, i32)) {
+    let mut n = 0;
+    for (k, &cut) in ROUND.iter().enumerate() {
+        let k = k as i32;
+        for i in 0..cut {
+            for (px, py) in
+                [(x + i, y + k), (x + w - 1 - i, y + k), (x + i, y + h - 1 - k), (x + w - 1 - i, y + h - 1 - k)]
+            {
+                f(n, px, py);
+                n += 1;
+            }
+        }
+    }
+}
+
+/// Draws the arc's edge in `line`, where the cut corner meets the window.
+pub fn corner_edge(s: &Screen, (x, y, w, h): Rect, line: u32) {
+    for (k, &cut) in ROUND.iter().enumerate() {
+        let last = if k == 0 { cut } else { (ROUND[k - 1] - 1).max(cut) };
+        let k = k as i32;
+        for i in cut..=last {
+            s.put(x + i, y + k, line);
+            s.put(x + w - 1 - i, y + k, line);
+            s.put(x + i, y + h - 1 - k, line);
+            s.put(x + w - 1 - i, y + h - 1 - k, line);
+        }
+    }
+}
+
+// --- MUI backgrounds (E18) ---
+
+/// A colour made darker: `keep` thousandths of each channel.
+fn shade(c: u32, keep: u32) -> u32 {
+    let ch = |sh: u32| ((c >> sh & 0xFF) * keep / 1000) << sh;
+    ch(16) | ch(8) | ch(0)
+}
+
+/// The background of a group of buttons (MUI, Amiga, 1993): flat with Off
+/// or in a square look (`flat`), else a soft gradient from `base` down to
+/// a little darker; with the Custom extra Kilim, a pattern in the manner of
+/// the Pirot kilim (our own drawing of the stepped diamond, not copied
+/// from any one weave).
+/// `group` is the part where the buttons are: the kilim goes only there,
+/// so the title and the display stay easy to read.
+pub fn back(s: &Screen, (x, y, w, h): Rect, group: Rect, base: u32, flat: bool) {
+    if extra(KILIM) {
+        s.rect(x, y, w, h, base);
+        return kilim(s, group);
+    }
+    if profile() == OFF || flat || h <= 0 {
+        return s.rect(x, y, w, h, base);
+    }
+    // 1000 at the top to 870 at the bottom, in bands of two rows.
+    let mut row = 0;
+    while row < h {
+        let keep = 1000 - 130 * row as u32 / h.max(1) as u32;
+        s.rect(x, y + row, w, 2.min(h - row), shade(base, keep));
+        row += 2;
+    }
+}
+
+/// The kilim: on a cream ground, rows of red stepped diamonds with a dark
+/// heart, a black thread between the rows (steps of two pixels, as the
+/// weave goes).
+fn kilim(s: &Screen, (x, y, w, h): Rect) {
+    const CREAM: u32 = 0xEADCB8;
+    const RED: u32 = 0xB22222;
+    const DARK: u32 = 0x2A1A14;
+    const CELL: i32 = 16;
+    s.rect(x, y, w, h, CREAM);
+    let (x0, y0, x1, y1) = s.clip();
+    for py in y.max(y0)..(y + h).min(y1) {
+        let ry = (py - y) % CELL;
+        if ry == CELL - 1 {
+            s.rect(x.max(x0), py, (x + w).min(x1) - x.max(x0), 1, DARK);
+            continue;
+        }
+        for px in x.max(x0)..(x + w).min(x1) {
+            let rx = (px - x) % CELL;
+            // Steps of two: the distance from the cell's middle, rounded down.
+            let d = ((rx - 7).abs() / 2) + ((ry - 7).abs() / 2);
+            if d <= 1 {
+                s.put(px, py, DARK);
+            } else if d <= 3 {
+                s.put(px, py, RED);
+            }
+        }
+    }
+}
+
+// --- Button press (E19) ---
+
+/// The button pressed in: its place and size, and frames left.
+static PRESS_AT: AtomicU64 = AtomicU64::new(0);
+static PRESS_SIZE: AtomicU64 = AtomicU64::new(0);
+static PRESS_LEFT: AtomicI32 = AtomicI32::new(0);
+/// About 120 ms, so the eye sees it even after a quick click.
+const PRESS_FRAMES: i32 = 6;
+
+/// A button at `r` was pressed: it shows pressed in for a moment (not with
+/// Off). Returns the area to draw.
+pub fn press(r: Rect) -> Option<Rect> {
+    if profile() == OFF {
+        return None;
+    }
+    let old = pressed();
+    PRESS_AT.store(pack(r.0, r.1), Ordering::Relaxed);
+    PRESS_SIZE.store(pack(r.2, r.3), Ordering::Relaxed);
+    let was = PRESS_LEFT.swap(PRESS_FRAMES, Ordering::Relaxed);
+    Some(if was > 0 { union(old, r) } else { r })
+}
+
+fn pressed() -> Rect {
+    let (x, y) = unpack(PRESS_AT.load(Ordering::Relaxed));
+    let (w, h) = unpack(PRESS_SIZE.load(Ordering::Relaxed));
+    (x, y, w, h)
+}
+
+// --- Smooth scrolling (E20) ---
+
+/// Lines one wheel step scrolls (the terminal's too).
+pub const WHEEL_LINES: i64 = 3;
+
+/// Lines to send this frame out of `left` still to scroll: one a frame, a
+/// little more when much is waiting, so a fast wheel is not left behind.
+/// With Off or *reduced motion* everything at once.
+pub fn wheel_step(left: i64) -> i64 {
+    if !motion() {
+        return left;
+    }
+    let n = (left.abs() / 4).max(1).min(left.abs());
+    n * left.signum()
 }
