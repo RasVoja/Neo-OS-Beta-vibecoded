@@ -151,8 +151,18 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 
 - **Konceptni hardver**: Neo 500, 2000 i 4000, NeoPocket, FPGA čipovi. Vizija za budućnost, nikad prepreka za OS ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 - **Integracija sa Claude-om**: daleka budućnost, nije zagarantovano.
-- **Lite na telefonima**: 2.0. (**AxRT** za AROS programe prešao je u osnovni Lite 10. decembra 2026, korak 233 u grupi 5.)
-- **Promena jezika uživo u svakom otvorenom prozoru**: 1.5, najkasnije 2.0.
+- **AxRT** za AROS programe prešao je u osnovni Lite 10. decembra 2026, korak 233 u grupi 5.
+- **Verzija 1.2, nije u planu** (vlasnik, 10. decembar 2026; čeka zeleno svetlo vlasnika):
+
+| Stavka | Raniji cilj |
+| --- | --- |
+| Promena jezika uživo u svakom otvorenom prozoru | 1.5, najkasnije 2.0 |
+| Neo Studio, Cut, Broadcast (P2), strim kroz više Neo računara u kući | 1.5 |
+| Neo Oživi za stare x86 i ARM računare | 1.5 |
+| ReactOS kutija (eksperimentalno) | 2.0 |
+| Lite na telefonima (eksperimentalno) | 2.0 |
+| Izvoz iz Neo Studija za Android i iOS | 2.0 |
+
 - **Igre domaće u Neou**: 1.1, koraci 566 do 571, oko 24 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu ([GAMES.sr.md](GAMES.sr.md)).
 - **Neo Retro i686** (32-bitni PC): samo ideja.
 - **ARM (Raspberry Pi 5)**: ARM grana ima netestiran, nepopravljen kernel panic; ARM greške ostaju „netestirano, nepopravljeno” dok se ne javi neko ko testira na ARM-u.

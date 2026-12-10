@@ -151,8 +151,18 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 
 - **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 - **Claude integration**: distant future, not guaranteed.
-- **Lite on phones**: 2.0. (**AxRT** for AROS programs moved into base Lite on 10 December 2026, step 233 in group 5.)
-- **Live language switching of every open window**: 1.5, 2.0 at the latest.
+- **AxRT** for AROS programs moved into base Lite on 10 December 2026, step 233 in group 5.
+- **Version 1.2, not in the plan** (the owner, 10 December 2026; these wait for the owner's green light):
+
+| Item | Earlier target |
+| --- | --- |
+| Live language switching of every open window | 1.5, 2.0 at the latest |
+| Neo Studio, Cut, Broadcast (P2), stream across several Neo computers at home | 1.5 |
+| Neo Revive for old x86 and ARM computers | 1.5 |
+| ReactOS box (experimental) | 2.0 |
+| Lite on phones (experimental) | 2.0 |
+| Export from Neo Studio to Android and iOS | 2.0 |
+
 - **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Neo Retro i686** (32-bit PCs): only an idea.
 - **ARM (Raspberry Pi 5)**: the ARM branch has an untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until an ARM tester reports.
