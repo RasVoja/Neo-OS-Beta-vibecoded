@@ -536,6 +536,25 @@ The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the
 
 Same as a list: 1) Alt+Shift keeps the layout in ENVARC:kbd; 2) a restart on your PC does not keep it yet (memory is cleared), BOOTLOG rad says so; 3) SETENV kbd cyr brings Cyrillic back by hand; 4) GRUB starts the first entry by itself; 5) the Gramophone writes in Cyrillic.
 
+## 4ai. Warm restart (kexec) and RAD: (10 December 2026, step 616)
+
+Your PC clears memory when the BIOS restarts it, so Neo now restarts **without the BIOS**: it jumps back into itself and memory stays. This list says whether that works on your WRX80.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Neo DOS: `write rad:proba.txt zdravo`, then Neo menu › Restart | no ASUS logo and no GRUB menu: the screen goes straight to Neo's boot log and the desk, much faster than before |
+| 2 | `type rad:proba.txt` | `zdravo` (RAD: came back) |
+| 3 | `BOOTLOG warm` and `BOOTLOG rad` | *Warm start: Neo jumped back into itself without the BIOS (kexec)* and *RAD: came back after the restart: 1 file, 6 bytes*; take a photo |
+| 4 | Mouse, keyboard, `USB`, `SOUND TEST` after the warm restart | all work as after a cold start |
+| 5 | Shift + left Alt + right Alt (soft reset) | the same warm restart; `type rad:proba.txt` still says `zdravo` |
+| 6 | Neo menu › **Restart (BIOS)** | the ASUS logo and GRUB come back (a normal restart); RAD: is most likely empty after it on your PC |
+| 7 | Neo DOS `RESTART FULL` | the same as 6 |
+| 8 | Only if 1 shows a black screen or freezes for more than 30 seconds: hold the power button, start again and pick the GRUB entry **restart through the BIOS (if the warm restart freezes)** | everything as before this change; send a photo of the frozen screen |
+
+If 1 freezes, also look in the BIOS (ASUS WRX80 Creator, Advanced mode) and tell us what these say, without changing them: Advanced › AMD CBS › UMC Common Options › DDR4 Common Options › **Memory Clear**, **TSME** and **Data Scramble**; Boot › **Fast Boot**. They change only the restart through the BIOS, not the warm one, but they tell us why memory is cleared.
+
+Same as a list: 1) Restart without the ASUS logo; 2) the RAD: file comes back; 3) BOOTLOG says warm start and RAD: came back; 4) mouse, keys, USB and sound work after it; 5) Shift+Alt+Alt does the same; 6) Restart (BIOS) shows the logo; 7) RESTART FULL the same; 8) if frozen: power off, GRUB entry 4, photo.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

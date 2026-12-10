@@ -120,7 +120,57 @@ pub fn eoi() {
 fn ioapic() -> (usize, u32) {
     let (addr, base) = crate::acpi::get().map_or((0xFEC0_0000, 0), |a| (a.ioapic, a.gsi_base));
     let at = crate::arch::paging::map_device(addr, 0x20).unwrap_or(addr);
+    IOAPIC_AT.store(at as usize, core::sync::atomic::Ordering::Relaxed);
     (at as usize, base)
+}
+
+/// Where the I/O APIC's registers were mapped (0 = not yet), so the warm
+/// restart can mask it without mapping anything.
+static IOAPIC_AT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
+fn ioapic_read(at: usize, reg: u32) -> u32 {
+    unsafe {
+        (at as *mut u32).write_volatile(reg);
+        ((at + 0x10) as *const u32).read_volatile()
+    }
+}
+
+/// Before the warm restart (warm.rs): the timer stops, every interrupt in
+/// service gets its end (an interrupt handler may be what restarts, and an
+/// unanswered one would block the next kernel's), and every I/O APIC line
+/// is masked. Interrupts must be off.
+pub fn quiet_for_jump() {
+    write(REG_LVT_TIMER, 1 << 16);
+    write(REG_TIMER_INIT, 0);
+    // In-service bits: 8 registers of 32 at 0x100..0x170.
+    for _ in 0..256 {
+        if (0..8).all(|i| read(0x100 + i * 0x10) == 0) {
+            break;
+        }
+        write(REG_EOI, 0);
+    }
+    let at = IOAPIC_AT.load(core::sync::atomic::Ordering::Relaxed);
+    if at != 0 {
+        let lines = (ioapic_read(at, 1) >> 16 & 0xFF) + 1;
+        for pin in 0..lines {
+            let low = ioapic_read(at, 0x10 + 2 * pin);
+            ioapic_write(at, 0x10 + 2 * pin, low | 1 << 16);
+        }
+    }
+}
+
+/// Before the warm restart: an INIT to every other processor, which stops
+/// it where it is and leaves it waiting for a start, as at power on; the
+/// next kernel starts them again as at the first boot.
+pub fn init_others() {
+    // Level assert, INIT, all but this one.
+    send_ipi(0, 0x000C_4500);
+}
+
+/// True on the processor the firmware started first (the bootstrap one):
+/// only it may enter the kernel from the top.
+pub fn is_bsp() -> bool {
+    rdmsr(0x1B) & (1 << 8) != 0
 }
 
 fn ioapic_write(at: usize, reg: u32, v: u32) {

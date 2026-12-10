@@ -98,6 +98,11 @@ impl BootInfo {
         ]
     }
 
+    /// Where the start info lies (for `from_addr` later: the warm restart).
+    pub fn addr(&self) -> usize {
+        self.0 as *const StartInfo as usize
+    }
+
     /// The ACPI root pointer the loader gave, or 0.
     pub fn rsdp(&self) -> u64 {
         self.0.rsdp_paddr

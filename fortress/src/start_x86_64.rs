@@ -27,6 +27,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         arch::exit_qemu(false);
         arch::halt()
     };
+    // The warm restart (kexec) needs the boot information again later.
+    if let Some(line) = arch::warm::remember(&info) {
+        kprintln!("{}", line);
+    }
 
     let mut usable: u64 = 0;
     for e in info.memory_map() {
@@ -469,6 +473,9 @@ fn self_test() {
     for _ in 0..15_000 {
         arch::delay_us(1_000);
     }
+    // Through the BIOS, so GRUB starts its first entry (the desk), not
+    // the self-test again.
+    arch::warm::use_firmware();
     arch::reset(false);
 }
 

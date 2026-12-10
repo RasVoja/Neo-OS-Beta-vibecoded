@@ -240,8 +240,13 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         47 => grab(a0, a1, a2),
         43 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
             Some(Kind::KeyFocus) => {
-                if a1 == 1 {
+                // 1 = restart, 2 = restart through the BIOS (no warm jump).
+                if a1 == 1 || a1 == 2 {
                     crate::input::RESTART.store(true, core::sync::atomic::Ordering::Relaxed);
+                }
+                #[cfg(target_arch = "x86_64")]
+                if a1 == 2 {
+                    crate::arch::warm::use_firmware();
                 }
                 crate::input::push_console(0x04);
                 Ok(0)
@@ -249,7 +254,11 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
             // Neo DOS's RESTART (the owner's report, 3.12.2026): the
             // console's program marks the restart and then ends itself.
             Some(Kind::Console) => {
-                crate::input::RESTART.store(a1 == 1, core::sync::atomic::Ordering::Relaxed);
+                crate::input::RESTART.store(a1 == 1 || a1 == 2, core::sync::atomic::Ordering::Relaxed);
+                #[cfg(target_arch = "x86_64")]
+                if a1 == 2 {
+                    crate::arch::warm::use_firmware();
+                }
                 Ok(0)
             }
             Some(_) => Err(ERR_DENIED),
