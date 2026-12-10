@@ -539,11 +539,13 @@ fn get_lease(e: &mut E1000) -> Result<Lease, &'static str> {
         let p = ipv4(17, [0; 4], [255; 4], &udp(68, 67, &msg));
         e.send(&ether(BROADCAST, mac, 0x0800, &p))
     };
-    for _ in 0..3 {
+    // Five tries: QEMU's e1000 sometimes drops the first frames after
+    // the receiver starts (seen once in CI, 10.12.2026).
+    for _ in 0..5 {
         if !send(e, dhcp(mac, xid, 1, None)) {
             return Err("the card did not send");
         }
-        let Some(offer) = wait_for(e, None, 1_000, |f| dhcp_answer(f, xid).filter(|a| a.0 == 2).map(|a| a.1)) else {
+        let Some(offer) = wait_for(e, None, 1_500, |f| dhcp_answer(f, xid).filter(|a| a.0 == 2).map(|a| a.1)) else {
             continue;
         };
         send(e, dhcp(mac, xid, 3, Some((offer.ip, offer.server))));
