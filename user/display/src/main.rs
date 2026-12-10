@@ -1776,6 +1776,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(1),
             MAct::SysInfo,
             MAct::Dos("net", ("Mreža", "Network")),
+            MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),

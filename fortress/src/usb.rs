@@ -53,6 +53,8 @@ pub enum Kind {
     Mouse,
     /// A hub with this many ports.
     Hub(u8),
+    /// A USB stick or disk (mass storage, Bulk-Only; step 526).
+    Storage,
     Other,
 }
 
@@ -82,6 +84,20 @@ pub struct Device {
     hub: Option<HubState>,
     /// Class, subclass and protocol of each interface, for the boot log.
     interfaces: alloc::string::String,
+    /// A stick's endpoints and control ring, until usbstore takes them.
+    pub storage: Option<StorageEps>,
+}
+
+/// What a USB stick needs (step 526): its interface, bulk IN and OUT
+/// endpoints (address, packet size) and its control ring, for clearing
+/// a stalled endpoint.
+#[derive(Debug)]
+pub struct StorageEps {
+    pub iface: u8,
+    pub bulk_in: (u8, u16),
+    pub bulk_out: (u8, u16),
+    pub ring: ProducerRing,
+    pub slot_ctx: [u32; 3],
 }
 
 /// A hub's control endpoint and where it is, kept for hot-plug behind it.
@@ -140,6 +156,7 @@ impl Device {
                 },
                 Kind::Hub(0) => "hub (its ports could not be read)".into(),
                 Kind::Hub(n) => alloc::format!("hub, {} ports", n),
+                Kind::Storage => "USB stick or disk (mass storage, Bulk-Only)".into(),
                 // Class e0, subclass 01, protocol 01: a Bluetooth adapter. Found and
                 // named so far; the stack to talk to it (HCI) comes next.
                 Kind::Other if self.interfaces.contains(" e0.01.01") => {
@@ -185,7 +202,7 @@ fn reset_port(c: &Controller, port: u32) -> Result<u32, &'static str> {
 
 /// A control transfer on endpoint 0; `data` is the buffer page for IN data.
 /// Returns the length asked for (descriptors say their own length).
-fn control(
+pub(crate) fn control(
     c: &mut Controller,
     ring: &mut ProducerRing,
     slot: u32,
@@ -288,6 +305,7 @@ impl Device {
             slot_ctx: [0; 3],
             hub: None,
             interfaces: alloc::string::String::new(),
+            storage: None,
         }
     }
 }
@@ -394,6 +412,10 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     let mut i = 0;
     // The first interrupt IN endpoint of any interface: a hub's status change.
     let mut any_interrupt_in = None;
+    // A mass storage interface (class 08, SCSI 06, Bulk-Only 50) and its
+    // bulk endpoints (step 526).
+    let mut in_storage = false;
+    let mut storage: Option<(u8, Option<(u8, u16)>, Option<(u8, u16)>)> = None;
     while i + 2 <= cfg.len() && cfg[i] >= 2 {
         let (len, kind) = (cfg[i] as usize, cfg[i + 1]);
         if i + len > cfg.len() {
@@ -407,12 +429,27 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             4 if len >= 9 => {
                 // Alternate settings other than 0 are not used.
                 in_hid = cfg[i + 5] == 3 && cfg[i + 3] == 0 && n_hids < hids.len();
+                in_storage = cfg[i + 5] == 8 && cfg[i + 6] == 6 && cfg[i + 7] == 0x50 && cfg[i + 3] == 0;
+                if in_storage && storage.is_none() {
+                    storage = Some((cfg[i + 2], None, None));
+                }
                 if in_hid {
                     hids[n_hids] = (cfg[i + 2], cfg[i + 6], cfg[i + 7], None);
                     n_hids += 1;
                 }
             }
             0x21 if len >= 9 && in_hid => hid_lens[n_hids - 1] = u16::from_le_bytes([cfg[i + 7], cfg[i + 8]]),
+            5 if len >= 7 && in_storage && cfg[i + 3] & 3 == 2 => {
+                let address = cfg[i + 2];
+                let size = u16::from_le_bytes([cfg[i + 4], cfg[i + 5]]) & 0x7FF;
+                if let Some(s) = storage.as_mut() {
+                    if address & 0x80 != 0 {
+                        s.1.get_or_insert((address, size));
+                    } else {
+                        s.2.get_or_insert((address, size));
+                    }
+                }
+            }
             5 if len >= 7 => {
                 let address = cfg[i + 2];
                 if address & 0x80 != 0 && cfg[i + 3] & 3 == 3 {
@@ -453,6 +490,11 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             out[at].endpoint = any_interrupt_in;
             out[at].hub = Some(HubState { ring, buf, place: place.clone(), ports });
         }
+        return Ok(());
+    }
+    if let Some((iface, Some(bulk_in), Some(bulk_out))) = storage.filter(|_| interface.is_none()) {
+        d.kind = Kind::Storage;
+        d.storage = Some(StorageEps { iface, bulk_in, bulk_out, ring, slot_ctx: d.slot_ctx });
         return Ok(());
     }
     let Some((iface, ..)) = interface else { return Ok(()) };
@@ -1082,6 +1124,7 @@ fn port_changed(c: &mut Controller, port: u32) {
             crate::kprintln!("Plugged in: {}", d.describe());
         }
         start_reports(c, &devices);
+        crate::usbstore::attach(c, &mut devices);
         remember(c.id, &mut devices);
         PLUGGED.fetch_add(1, Ordering::Relaxed);
     } else if !connected && known {
@@ -1131,6 +1174,7 @@ fn hub_changed(c: &mut Controller, slot: u32, bits: u16) {
             crate::kprintln!("Plugged in: {}", d.describe());
         }
         start_reports(c, &devices);
+        crate::usbstore::attach(c, &mut devices);
         remember(c.id, &mut devices);
         PLUGGED.fetch_add(1, Ordering::Relaxed);
     }
@@ -1162,6 +1206,7 @@ fn forget(c: &mut Controller, path: &str) {
             }
         }
     }
+    let sticks = crate::usbstore::forget(c.id, &gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
     for d in gone.iter().filter(|d| d.slot != 0) {
         let _ = c.command(Trb { param: 0, status: 0, control: TRB_DISABLE_SLOT << 10 | d.slot << 24 });
         unsafe { (c.dcbaa as *mut u64).add(d.slot as usize).write_volatile(0) };
@@ -1171,6 +1216,7 @@ fn forget(c: &mut Controller, path: &str) {
     for r in &readers {
         r.pages.iter().copied().for_each(frame::free);
     }
+    sticks.into_iter().for_each(frame::free);
     for d in &gone {
         d.pages.iter().copied().for_each(frame::free);
     }

@@ -397,6 +397,12 @@ pub const HW_FSCHECK: u64 = 19;
 /// The network (step 625): NET, and NET PING to the gateway.
 pub const HW_NET: u64 = 20;
 pub const HW_NET_PING: u64 = 21;
+/// MOUNT (step 344): disks, partitions, file systems and the volumes.
+pub const HW_MOUNT_LIST: u64 = 22;
+/// MOUNT <vol> <disk> <partition>; the words go in the buffer, ended by 0.
+pub const HW_MOUNT: u64 = 23;
+/// DISMOUNT <vol>; the word goes in the buffer, ended by 0.
+pub const HW_DISMOUNT: u64 = 24;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

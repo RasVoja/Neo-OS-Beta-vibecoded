@@ -117,6 +117,8 @@ pub enum Volume {
     Rad,
     /// Holds a volume's place when it is not there (DH0: with no disk).
     Absent,
+    /// `USB0:`, `USB1:` or `DH1:` (mounts.rs): a stick or a foreign partition.
+    Mounted(u8),
 }
 
 /// The bytes of an open file: in the boot image, or read from the disk.

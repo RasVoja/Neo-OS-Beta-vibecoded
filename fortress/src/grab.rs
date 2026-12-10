@@ -23,6 +23,8 @@ use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 /// Where a picture goes: `TEMP:` in memory, or the disk.
 pub const TO_TEMP: u64 = 0;
 pub const TO_DISK: u64 = 1;
+/// `USB0:t/`, the first USB stick (step 527).
+pub const TO_USB: u64 = 2;
 
 /// Most frames in one take, and the frame rates a take may have.
 pub const MAX_FRAMES: u64 = 1800;
@@ -212,6 +214,8 @@ fn picture() -> Option<Vec<u8>> {
 fn store(to: u64, name: &str, data: &[u8]) -> Result<(), &'static str> {
     if to == TO_DISK {
         diskfs::write_file(name, data)
+    } else if to == TO_USB {
+        crate::mounts::write_file(0, name, data)
     } else {
         memvol::write_file(memvol::RAM, name, data)
     }
@@ -298,7 +302,7 @@ pub fn elapsed() -> u64 {
 /// fps x seconds pictures however long that took).
 fn recorder() {
     let plan = PLAN.load(Ordering::Relaxed);
-    let (fps, seconds, to) = (plan & 0xFF, plan >> 8 & 0xFFFF, plan >> 24 & 1);
+    let (fps, seconds, to) = (plan & 0xFF, plan >> 8 & 0xFFFF, plan >> 24 & 3);
     let take = (TAKE.load(Ordering::Relaxed) - 1) % 99 + 1;
     let hz = crate::arch::HZ as u64;
     let start = sched::TICKS.load(Ordering::Relaxed);

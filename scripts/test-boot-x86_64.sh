@@ -1363,7 +1363,11 @@ grep -q "^Sound: no HD Audio controller." "$log" && fail "SOUND: the controller 
 wav=$(mktemp --suffix=.wav)
 fresh_disk
 extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
-input='sound studiosound testsoundendcli'
+input='sound studio
+sound test
+sound
+endcli
+'
 boot "neo.shell"
 input=""
 extra=""
@@ -1390,7 +1394,14 @@ rm -f "$wav"
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's
 # EDID, GFX MODES lists its modes and the fallbacks, FSCHECK the disk.
 extra="-netdev user,id=n0 -device e1000e,netdev=n0"
-input='netnet pinggfxgfx modesgfx profilefscheckendcli'
+input='net
+net ping
+gfx
+gfx modes
+gfx profile
+fscheck
+endcli
+'
 boot "neo.shell"
 input=""
 extra=""
@@ -1405,7 +1416,9 @@ expect "^\*  800 x 600 "
 expect "^  HDR "
 expect "^FSCHECK DH0: "
 extra="-netdev user,id=n0 -device e1000,netdev=n0"
-input='netendcli'
+input='net
+endcli
+'
 boot "neo.shell"
 input=""
 extra=""
@@ -1437,6 +1450,135 @@ assert 1100 < f < 1250, ("the frula does not start on D", f)
 PY
 rm -f "$wav"
 # The other boots have no sound card, and say so.
+
+# Steps 526, 527, 341, 343 and 344: USB sticks. Stick 0 has an MBR with
+# a FAT32 partition (long names, a folder) and an NTFS one; stick 1 is
+# exFAT with no table. Neo DOS reads and writes FAT32 and exFAT, reads
+# NTFS after MOUNT, and the images are checked afterwards with the
+# Linux tools (fsck.fat, fsck.exfat and our own reading of exFAT).
+if command -v mkfs.fat >/dev/null && command -v mkfs.exfat >/dev/null && command -v mkntfs >/dev/null \
+    && command -v ntfscp >/dev/null && command -v mcopy >/dev/null; then
+    sticks=$(mktemp -d)
+    truncate -s 64M "$sticks/fat.img"
+    mkfs.fat -F 32 -n NEOSTICK "$sticks/fat.img" >/dev/null
+    printf 'hello from windows\n' >"$sticks/hello.txt"
+    head -c 300000 /dev/urandom >"$sticks/big.bin"
+    mcopy -i "$sticks/fat.img" "$sticks/hello.txt" ::/
+    mmd -i "$sticks/fat.img" ::/Photos
+    mcopy -i "$sticks/fat.img" "$sticks/big.bin" "::/Photos/A long picture name.bin"
+    truncate -s 64M "$sticks/ntfs.img"
+    mkntfs -F -f -q -L WINDOWS "$sticks/ntfs.img" >/dev/null 2>&1
+    ntfscp -f "$sticks/ntfs.img" "$sticks/big.bin" big.bin >/dev/null 2>&1
+    ntfscp -f "$sticks/ntfs.img" "$sticks/hello.txt" windows.txt >/dev/null 2>&1
+    python3 - "$sticks/two.img" "$sticks/fat.img" "$sticks/ntfs.img" <<'PY'
+import struct, sys
+out, parts, start, table = sys.argv[1], [(0x0C, sys.argv[2]), (0x07, sys.argv[3])], 2048, b""
+data = []
+for t, f in parts:
+    d = open(f, "rb").read()
+    table += struct.pack("<B3sB3sII", 0, b"\xfe\xff\xff", t, b"\xfe\xff\xff", start, len(d) // 512)
+    data.append((start, d))
+    start += len(d) // 512
+mbr = bytearray(512)
+mbr[446:446 + len(table)] = table
+mbr[510:512] = b"\x55\xaa"
+with open(out, "wb") as o:
+    o.write(mbr)
+    o.truncate(start * 512)
+    for s, d in data:
+        o.seek(s * 512)
+        o.write(d)
+PY
+    truncate -s 128M "$sticks/ex.img"
+    mkfs.exfat -L EXSTICK "$sticks/ex.img" >/dev/null
+    extra="-drive file=$sticks/two.img,format=raw,if=none,id=st0 -drive file=$sticks/ex.img,format=raw,if=none,id=st1 -device qemu-xhci -device usb-storage,drive=st0 -device usb-storage,drive=st1"
+    # Two boots: typed input waits in a small buffer while a long copy runs.
+    input='mount\rdir usb0:\rtype usb0:hello.txt\rwrite usb0:novi-fajl-sa-dugim-imenom.txt zdravo sa Nea\rcopy boot:bin/neodos usb0:programi/neodos.elf\rendcli\r'
+    boot "neo.shell"
+    [ "$status" -eq 33 ] || fail "USB sticks: exit status $status, expected 33"
+    cp "$log" "$sticks/first.log"
+    input='copy boot:bin/neodos usb1:neodos.elf\rwrite usb1:zdravo.txt Zdravo sa exFAT-a\rtype usb1:zdravo.txt\rendcli\r'
+    boot "neo.shell"
+    [ "$status" -eq 33 ] || fail "USB sticks (exFAT): exit status $status, expected 33"
+    cat "$log" >>"$sticks/first.log"
+    input='mount usb1 usb0 2\rdir usb1:\rcopy usb1:big.bin ram:big.bin\rcrc ram:big.bin\rwrite usb1:x.txt nope\ravail usb0:\rdismount usb0\rmount\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    [ "$status" -eq 33 ] || fail "USB sticks (NTFS): exit status $status, expected 33"
+    cat "$log" >>"$sticks/first.log"
+    cp "$sticks/first.log" "$log"
+    expect "USB stick or disk (mass storage, Bulk-Only)"
+    expect "stick \"QEMU QEMU HARDDISK\", 262144 blocks of 512 bytes"
+    expect "^USB0: mounted (FAT32, partition 1)."
+    expect "^USB1: mounted (exFAT, partition 0)."
+    expect "^    1    64 MiB  FAT        FAT  -> USB0:"
+    expect "^    2    64 MiB  NTFS       NTFS or exFAT"
+    expect "^USB1: exFAT on USB stick 1 partition 0, \"EXSTICK\""
+    expect "^  Photos/A long picture name.bin   300000 bytes"
+    expect "^hello from windows"
+    expect "^Wrote 13 bytes to usb0:novi-fajl-sa-dugim-imenom.txt"
+    expect "^Copied [0-9]* bytes to usb0:programi/neodos.elf"
+    expect "^Copied [0-9]* bytes to usb1:neodos.elf"
+    expect "^Zdravo sa exFAT-a"
+    expect "^USB1: NTFS on USB0 partition 2, read only"
+    expect "^Copied 300000 bytes to ram:big.bin"
+    expect "usb1:x.txt: that volume is read only"
+    expect "^USB0: available: [0-9]* MiB free to write."
+    expect "^USB0: dismounted. You can pull the stick out now."
+    expect "^Cache: [0-9]* of [0-9]* pieces of 4 KiB"
+    # NTFS: the bytes came across whole (CRC of the first 32 KiB).
+    want=$(python3 -c "import zlib,sys; print('%08x' % zlib.crc32(open(sys.argv[1],'rb').read()[:32768]))" "$sticks/big.bin")
+    # The files Neo wrote, as Linux sees them.
+    dd if="$sticks/two.img" of="$sticks/p1.img" bs=512 skip=2048 count=131072 status=none
+    fsck.fat -n "$sticks/p1.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "FAT32 written by Neo does not pass fsck.fat"; }
+    mtype -i "$sticks/p1.img" ::/novi-fajl-sa-dugim-imenom.txt | grep -q "zdravo sa Nea" || fail "FAT32: the long name file is not there for Linux"
+    tar xf "$bootfs" -O bin/neodos >"$sticks/ref.elf"
+    mtype -i "$sticks/p1.img" ::/programi/neodos.elf >"$sticks/got.elf"
+    cmp -s "$sticks/got.elf" "$sticks/ref.elf" || fail "FAT32: neodos.elf differs from the original"
+    fsck.exfat -n "$sticks/ex.img" >"$sticks/fsck.txt" 2>&1 || { cat "$sticks/fsck.txt"; fail "exFAT written by Neo does not pass fsck.exfat"; }
+    python3 - "$sticks/ex.img" "$sticks/ref.elf" <<'PY' || fail "exFAT: neodos.elf as Linux reads it differs"
+import struct, sys
+d = open(sys.argv[1], "rb").read()
+bps, spc = 1 << d[108], 1 << d[109]
+cb = bps * spc
+heap, root, fat = struct.unpack_from("<I", d, 88)[0] * bps, struct.unpack_from("<I", d, 96)[0], struct.unpack_from("<I", d, 80)[0] * bps
+at = lambda c: heap + (c - 2) * cb
+r, c = b"", root
+while c < 0xFFFFFFF0:
+    r += d[at(c):at(c) + cb]
+    c = struct.unpack_from("<I", d, fat + 4 * c)[0]
+i, found = 0, {}
+while i < len(r) and r[i]:
+    if r[i] == 0x85:
+        n, st = r[i + 1], r[i + 32:i + 64]
+        name = b"".join(r[i + 64 + 32 * k + 2:i + 96 + 32 * k] for k in range(n - 1)).decode("utf-16le")[:st[3]]
+        first, ln = struct.unpack_from("<I", st, 20)[0], struct.unpack_from("<Q", st, 24)[0]
+        assert st[1] & 2, "not one run"
+        found[name] = d[at(first):at(first) + ln]
+        i += 32 * (n + 1)
+    else:
+        i += 32
+assert found["neodos.elf"] == open(sys.argv[2], "rb").read(), "neodos.elf"
+assert found["zdravo.txt"] == b"Zdravo sa exFAT-a", found["zdravo.txt"]
+PY
+    expect "^$want ram:big.bin"
+    # Hot-plug: a stick plugged in after boot becomes USB0:, DISMOUNT lets
+    # it go, and pulling it out gives its memory back.
+    cp "$sticks/ex.img" "$sticks/hot.img"
+    extra="-drive file=$sticks/hot.img,format=raw,if=none,id=hs -device qemu-xhci,id=xhci -monitor unix:$sock,server,nowait"
+    python3 scripts/sendkeys.py "$sock" 3 '{device_add usb-storage,drive=hs,bus=xhci.0,id=hot}{sleep 3}dir usb0:\r{sleep 1}write usb0:vruce.txt stik\r{sleep 1}dismount usb0:\r{sleep 1}{device_del hot}{sleep 2}mount\r{sleep 1}endcli\r' &
+    boot "neo.shell"
+    extra=""
+    [ "$status" -eq 33 ] || fail "USB stick hot-plug: exit status $status, expected 33"
+    expect "Plugged in: USB port .*USB stick or disk"
+    expect "^Wrote 4 bytes to usb0:vruce.txt"
+    expect "^USB0: dismounted. You can pull the stick out now."
+    expect "USB stick pulled out."
+    rm -rf "$sticks"
+else
+    echo "USB stick tests skipped: mkfs.fat, mkfs.exfat, mkntfs, ntfscp or mtools missing."
+fi
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

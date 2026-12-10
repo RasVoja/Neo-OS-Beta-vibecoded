@@ -325,13 +325,17 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
             let data = memvol::read_file(mem_index(volume), name).map_err(|_| ERR_NOT_FOUND)?;
             Cap::File { name: intern(base_name(name)), data: FileData::Owned(data) }
         }
+        Volume::Mounted(k) => {
+            let data = crate::mounts::read_file(k as usize, name).map_err(|_| ERR_NOT_FOUND)?;
+            Cap::File { name: intern(base_name(name)), data: FileData::Owned(data.into()) }
+        }
         Volume::Absent => return Err(ERR_BAD_HANDLE),
     };
     sched::with_current_process(|p| p.grant(cap)).ok_or(ERR_BAD_HANDLE)
 }
 
 /// Most a single `put` takes: the name and the contents together.
-const MAX_PUT: u64 = 256 * 1024;
+const MAX_PUT: u64 = 4 * 1024 * 1024 + 512;
 
 /// The disk has no room for it, or the file is too large.
 pub const ERR_FULL: u64 = ERR_BASE + 5;
@@ -340,7 +344,8 @@ fn disk_error(e: &str) -> u64 {
     match e {
         "no such file" => ERR_NOT_FOUND,
         "bin/ is kept as it is" | "the disk is read-only" => ERR_DENIED,
-        "the disk is full" | "file too large" => ERR_FULL,
+        "the disk is full" | "file too large" | "the root directory is full" | "the directory is full" => ERR_FULL,
+        "the stick is write-protected" => ERR_DENIED,
         _ => ERR_BAD_POINTER,
     }
 }
@@ -363,6 +368,9 @@ fn put(handle: u64, buf: u64, len: u64, name_len: u64) -> Result<u64, u64> {
         Volume::Ram | Volume::Rad => {
             memvol::write_file(mem_index(volume), name, data).map(|_| data.len() as u64).map_err(disk_error)
         }
+        Volume::Mounted(k) => {
+            crate::mounts::write_file(k as usize, name, data).map(|_| data.len() as u64).map_err(disk_error)
+        }
     }
 }
 
@@ -374,6 +382,7 @@ fn remove(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
         Volume::Boot | Volume::Absent => Err(ERR_DENIED),
         Volume::Disk => diskfs::delete_file(name).map(|_| 0).map_err(disk_error),
         Volume::Ram | Volume::Rad => memvol::delete_file(mem_index(volume), name).map(|_| 0).map_err(disk_error),
+        Volume::Mounted(k) => crate::mounts::delete_file(k as usize, name).map(|_| 0).map_err(disk_error),
     }
 }
 
@@ -401,6 +410,16 @@ fn volume_status(handle: u64, op: u64) -> Result<u64, u64> {
         Volume::Ram | Volume::Rad if op == 2 => Ok(memvol::used(mem_index(v))),
         Volume::Ram | Volume::Rad => Ok(memvol::free_bytes(mem_index(v)) << 1 | 1),
         Volume::Boot | Volume::Absent => Ok(0),
+        Volume::Mounted(_) if op == 1 => Ok(0),
+        Volume::Mounted(k) if op == 2 => {
+            let (_, free) = crate::mounts::status(k as usize).map_err(|_| ERR_BAD_HANDLE)?;
+            Ok(crate::mounts::size(k as usize).saturating_sub(free))
+        }
+        Volume::Mounted(k) => match crate::mounts::status(k as usize) {
+            Ok((true, free)) => Ok(free << 1 | 1),
+            Ok((false, _)) => Ok(0),
+            Err(_) => Err(ERR_BAD_HANDLE),
+        },
         Volume::Disk => {
             if crate::virtio_blk::writable() {
                 Ok(diskfs::free_bytes().unwrap_or(0) << 1 | 1)
@@ -470,6 +489,12 @@ fn list(handle: u64, index: u64, buf: u64, len: u64) -> Result<u64, u64> {
             let name = memvol::name_at(mem_index(volume), index as usize).ok_or(ERR_NOT_FOUND)?;
             Ok(copy(name.as_bytes()))
         }
+        // Nothing mounted answers as no volume (Neo DOS leaves it out).
+        Volume::Mounted(k) if !crate::mounts::present(k as usize) => Err(ERR_BAD_HANDLE),
+        Volume::Mounted(k) => {
+            let name = crate::mounts::name_at(k as usize, index as usize).map_err(|_| ERR_NOT_FOUND)?;
+            Ok(copy(name.as_bytes()))
+        }
         Volume::Absent => Err(ERR_BAD_HANDLE),
     }
 }
@@ -491,6 +516,7 @@ fn file_time(handle: u64, name: u64, len: u64) -> Result<u64, u64> {
             files.iter().find(|f| f.name == name).map(|f| f.mtime).ok_or(ERR_NOT_FOUND)
         }
         Volume::Ram | Volume::Rad => memvol::mtime(mem_index(volume), name).ok_or(ERR_NOT_FOUND),
+        Volume::Mounted(k) => crate::mounts::mtime(k as usize, name).map_err(|_| ERR_NOT_FOUND),
         Volume::Absent => Err(ERR_BAD_HANDLE),
     }
 }
@@ -543,8 +569,16 @@ fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
-    let to = |w: u64| if w & 1 == 1 { crate::grab::TO_DISK } else { crate::grab::TO_TEMP };
-    if to(if op == 0 { plan } else { plan >> 24 }) == crate::grab::TO_DISK && !crate::virtio_blk::writable() {
+    let to = |w: u64| match w & 3 {
+        1 => crate::grab::TO_DISK,
+        2 => crate::grab::TO_USB,
+        _ => crate::grab::TO_TEMP,
+    };
+    let place = to(if op == 0 { plan } else { plan >> 24 });
+    if place == crate::grab::TO_DISK && !crate::virtio_blk::writable() {
+        return Err(ERR_DENIED);
+    }
+    if place == crate::grab::TO_USB && !matches!(crate::mounts::status(0), Ok((true, _))) {
         return Err(ERR_DENIED);
     }
     let err = |e: &str| match e {
@@ -575,58 +609,81 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
     if !range_ok(buf, len, true) {
         return Err(ERR_BAD_POINTER);
     }
-    #[cfg(target_arch = "x86_64")]
+    // MOUNT and DISMOUNT (23, 24) bring their words in the buffer, ended by 0.
+    let args = || -> alloc::string::String {
+        // Checked above: mapped and the program's own.
+        let b = unsafe { core::slice::from_raw_parts(buf as *const u8, len.min(256) as usize) };
+        let end = b.iter().position(|&c| c == 0).unwrap_or(b.len());
+        alloc::string::String::from(core::str::from_utf8(&b[..end]).unwrap_or(""))
+    };
     let text = match which {
-        0 => crate::usb::listing(),
-        1 => crate::pci::listing(),
-        2 => crate::smp::listing(),
-        3 => crate::sched::listing(),
-        4 => crate::version_text(),
-        5 => crate::process::last_stop_text(),
-        6 => crate::cpufeat::listing(&crate::cpufeat::Features::read()),
-        7 => crate::pci::video_text(),
-        8 => crate::hda::listing(),
-        9 => crate::hda::chime(),
-        10 => crate::hda::play(crate::hda::Tune::Frula),
-        11 => crate::hda::play(crate::hda::Tune::Knock),
-        12 => crate::hda::play(crate::hda::Tune::Truba),
-        13 => crate::bench::cores(),
-        14 => crate::bench::primes_events(),
-        15 => crate::gfx::board(false),
-        16 => crate::gfx::board(true),
-        17 => crate::hda::set_profile(crate::hda::Profile::Studio),
-        18 => crate::hda::set_profile(crate::hda::Profile::Everyday),
-        19 => crate::diskfs::check_text(),
-        20 => crate::net::listing(),
-        21 => crate::net::ping(),
-        _ => return Err(ERR_NOT_FOUND),
+        22 => Some(crate::mounts::listing()),
+        23 => Some(crate::mounts::mount(&args())),
+        24 => Some(crate::mounts::dismount(&args())),
+        _ => None,
+    };
+    #[cfg(target_arch = "x86_64")]
+    let text = if let Some(t) = text {
+        t
+    } else {
+        match which {
+            0 => crate::usb::listing(),
+            1 => crate::pci::listing(),
+            2 => crate::smp::listing(),
+            3 => crate::sched::listing(),
+            4 => crate::version_text(),
+            5 => crate::process::last_stop_text(),
+            6 => crate::cpufeat::listing(&crate::cpufeat::Features::read()),
+            7 => crate::pci::video_text(),
+            8 => crate::hda::listing(),
+            9 => crate::hda::chime(),
+            10 => crate::hda::play(crate::hda::Tune::Frula),
+            11 => crate::hda::play(crate::hda::Tune::Knock),
+            12 => crate::hda::play(crate::hda::Tune::Truba),
+            13 => crate::bench::cores(),
+            14 => crate::bench::primes_events(),
+            15 => crate::gfx::board(false),
+            16 => crate::gfx::board(true),
+            17 => crate::hda::set_profile(crate::hda::Profile::Studio),
+            18 => crate::hda::set_profile(crate::hda::Profile::Everyday),
+            19 => crate::diskfs::check_text(),
+            20 => crate::net::listing(),
+            21 => crate::net::ping(),
+            _ => return Err(ERR_NOT_FOUND),
+        }
     };
     #[cfg(not(target_arch = "x86_64"))]
-    let text = match which {
-        0 | 1 => alloc::string::String::new(),
-        2 => crate::smp::listing(),
-        3 => crate::sched::listing(),
-        4 => crate::version_text(),
-        5 => crate::process::last_stop_text(),
-        6 => alloc::string::String::from("CPU profiles are for x86_64 PCs so far (docs/CPU-PROFILES.md).\n"),
-        7 => {
-            let (w, h, pitch) = crate::display::mode();
-            alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
-        }
-        13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-        8..=12 | 17 | 18 => alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n"),
-        15 | 16 => {
-            let (w, h, pitch) = crate::display::mode();
-            alloc::format!(
+    let text = if let Some(t) = text {
+        t
+    } else {
+        match which {
+            0 | 1 => alloc::string::String::new(),
+            2 => crate::smp::listing(),
+            3 => crate::sched::listing(),
+            4 => crate::version_text(),
+            5 => crate::process::last_stop_text(),
+            6 => alloc::string::String::from("CPU profiles are for x86_64 PCs so far (docs/CPU-PROFILES.md).\n"),
+            7 => {
+                let (w, h, pitch) = crate::display::mode();
+                alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
+            }
+            13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
+            8..=12 | 17 | 18 => {
+                alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n")
+            }
+            15 | 16 => {
+                let (w, h, pitch) = crate::display::mode();
+                alloc::format!(
                 "record id=0000:0000 w={} h={} bpp=32 pitch={} aperture=0 edid=0 hz=0 maxhz=0 bits=0 hdr=0 native=0 xe=0 class=0 classnow=0\nScreen: {} x {} (ramfb). Neo RTG on ARM comes after the PC (AMD64 first).\n",
                 w, h, pitch, w, h
             )
+            }
+            19 => crate::diskfs::check_text(),
+            20 | 21 => alloc::string::String::from(
+                "Network on ARM comes later (AMD64 first; step 625 is the PC's LAN and Wi-Fi).\n",
+            ),
+            _ => return Err(ERR_NOT_FOUND),
         }
-        19 => crate::diskfs::check_text(),
-        20 | 21 => alloc::string::String::from(
-            "Network on ARM comes later (AMD64 first; step 625 is the PC's LAN and Wi-Fi).\n",
-        ),
-        _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);
     // Checked above: mapped, writable and the program's own.

@@ -96,7 +96,11 @@ const LINE_MAX: usize = 120;
 /// The volumes Neo DOS knows: name and directory handle.
 /// RAM: (the scratch disk) and RAD: (kept for the system and documents)
 /// live in memory and grow with their files (docs/RAD.md, level 1).
-const VOLUMES: [(&str, Handle); 4] = [("BOOT", 0), ("DH0", 2), ("RAM", 3), ("RAD", 4)];
+/// USB0: and USB1: are the first two USB sticks, DH1: a partition of the
+/// first disk from another system (Windows, Linux), read only (steps 526,
+/// 527 and 344); they answer only while something is mounted there.
+const VOLUMES: [(&str, Handle); 7] =
+    [("BOOT", 0), ("DH0", 2), ("RAM", 3), ("RAD", 4), ("USB0", 5), ("USB1", 6), ("DH1", 7)];
 /// DH0:'s place in VOLUMES (the Bin and ENVARC: live there).
 const DH0: usize = 1;
 /// RAD:'s place in VOLUMES (kept over a restart Neo starts, RAD.md level 3).
@@ -368,8 +372,11 @@ static mut SCRIPT_BUF: [u8; SCRIPT_LEN] = [0; SCRIPT_LEN];
 const ECHO_OLD: usize = 8192;
 static mut COPY_BUF: [u8; COPY_LEN] = [0; COPY_LEN];
 static mut OLD_BUF: [u8; ECHO_OLD] = [0; ECHO_OLD];
-/// Largest file COPY handles.
+/// Largest file COPY handles in its small buffer.
 const COPY_LEN: usize = 32 * 1024;
+/// Largest file COPY handles at all (screen recordings to a stick).
+const BIG_LEN: usize = 4 * 1024 * 1024;
+static mut BIG_BUF: [u8; BIG_LEN + 256] = [0; BIG_LEN + 256];
 /// The prompt text set by PROMPT (empty: the plain `VOL:> `).
 const PROMPT_LEN: usize = 40;
 static mut PROMPT_TEXT: ([u8; PROMPT_LEN], usize) = ([0; PROMPT_LEN], 0);
@@ -878,13 +885,17 @@ impl Shell {
             }
         }
         let size = neo_rt::file_size(f).unwrap_or(0);
-        close_after(f, ());
         if size > n as u64 {
-            if !quiet {
-                println!("{}: too large for COPY ({} bytes at most)", from, COPY_LEN);
+            // Larger files (screen recordings for a USB stick, step 527) go
+            // through the big buffer, up to 4 MiB.
+            let ok = self.copy_big(f, size as usize, to, quiet);
+            close_after(f, ());
+            if !ok && !quiet && size as usize > BIG_LEN {
+                println!("{}: too large for COPY ({} bytes at most)", from, BIG_LEN);
             }
-            return false;
+            return ok;
         }
+        close_after(f, ());
         if self.put(to, &data[..n]) {
             if !quiet {
                 println!("{} {} {} {}", tr("Kopirano", "Copied"), n, tr("bajtova u", "bytes to"), to);
@@ -892,6 +903,44 @@ impl Shell {
             return true;
         }
         false
+    }
+
+    /// COPY of a file over 32 KiB: read straight after the name in the big
+    /// buffer and handed to the system in one go.
+    fn copy_big(&self, f: Handle, size: usize, to: &str, quiet: bool) -> bool {
+        let Some((v, path)) = self.resolve(to) else {
+            println!("{}: no such volume", to);
+            return false;
+        };
+        if size > BIG_LEN {
+            return false;
+        }
+        // Safe: the one big buffer of this program, used only here.
+        let all = unsafe { &mut (&mut *core::ptr::addr_of_mut!(BIG_BUF))[..path.len() + size] };
+        all[..path.len()].copy_from_slice(path.as_bytes());
+        let mut n = 0;
+        while n < size {
+            match neo_rt::read(f, &mut all[path.len() + n..], n as u64) {
+                Ok(0) | Err(_) => break,
+                Ok(k) => n += k,
+            }
+        }
+        if n < size {
+            println!("{}: could not be read whole", to);
+            return false;
+        }
+        match neo_rt::put(VOLUMES[v].1, all, path.len()) {
+            Ok(_) => {
+                if !quiet {
+                    println!("{} {} {} {}", tr("Kopirano", "Copied"), n, tr("bajtova u", "bytes to"), to);
+                }
+                true
+            }
+            Err(e) => {
+                Self::say_write_error(to, e);
+                false
+            }
+        }
     }
 
     /// Reads the file `name` into `buf` (as much as fits); None when it
@@ -1658,7 +1707,9 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 107] = [
+const COMMANDS: [&str; 109] = [
+    "mount",
+    "dismount",
     "gfx",
     "fscheck",
     "net",
@@ -2131,6 +2182,40 @@ fn net(arg: &str) {
     }
 }
 
+/// MOUNT (step 344): every disk, its partitions and what they hold, and
+/// the volumes; MOUNT <vol> <disk> <partition> takes another partition.
+/// DISMOUNT <vol> lets it go (a stick can be pulled out then). Inspired
+/// by: AmigaDOS MOUNT and MountList (1985), CrossDOS (1989), mount (Unix).
+fn mount(arg: &str, dismount: bool) {
+    let arg = arg.trim();
+    if arg.is_empty() && !dismount {
+        print_hw(neo_rt::HW_MOUNT_LIST);
+        return;
+    }
+    if arg.is_empty() || arg.len() > 200 {
+        println!(
+            "{}",
+            if dismount {
+                "DISMOUNT <USB0:|USB1:|DH1:>"
+            } else {
+                "MOUNT [<USB0|USB1|DH1> <DH0|USB0|USB1> <partition>]"
+            }
+        );
+        return;
+    }
+    let mut buf = [0u8; 4096];
+    buf[..arg.len()].copy_from_slice(arg.as_bytes());
+    let which = if dismount { neo_rt::HW_DISMOUNT } else { neo_rt::HW_MOUNT };
+    match neo_rt::hardware(KEYBOARD, which, &mut buf) {
+        Ok(n) => {
+            for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+                println!("{}", l);
+            }
+        }
+        Err(e) => println!("Cannot ask the kernel ({:?})", e),
+    }
+}
+
 fn hardware(which: u64, name: &str) {
     let mut buf = [0u8; 12288];
     match neo_rt::hardware(KEYBOARD, which, &mut buf) {
@@ -2384,7 +2469,7 @@ fn help() {
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
-        "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
+        "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
         "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
@@ -2393,7 +2478,7 @@ fn help() {
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
         "Restart: Shift+Alt+Alt (soft reset, the Amiga way: either Shift, both Alt keys, any order) or Ctrl+Alt+Del. Hard reset (the whole PC, devices too): left Shift + right Shift + Esc. No numeric keypad needed: the digits above the letters do the same.",
-        "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files.",
+        "Volumes: BOOT: (the boot image, read only), DH0: (the disk, if there is one), RAM: (your scratch disk in memory) and RAD: (in memory, kept for the system and documents); RAM: and RAD: grow with their files. USB0: and USB1: are USB sticks (FAT32 and exFAT, read and write); DH1: is a Windows or Linux partition of the disk, read only.",
         "Neo DOS starts on BOOT:; a plain file name written there goes to DH0:.",
     ];
     // The same in Serbian (step 373), for SETENV lang sr or cyr; the
@@ -2407,7 +2492,7 @@ fn help() {
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
         "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
         "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
-        "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
+        "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
         "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
@@ -2416,7 +2501,7 @@ fn help() {
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
         "Ctrl+A i Ctrl+E: početak i kraj reda; Ctrl+X ga briše; Ctrl+C ga odbacuje (***Break).",
         "Restart: Shift+Alt+Alt (meki reset, na Amiga način: bilo koji Shift, oba Alt tastera, bilo kojim redom) ili Ctrl+Alt+Del. Tvrdi reset (ceo PC, i uređaji): levi Shift + desni Shift + Esc. Numerička tastatura nije potrebna: cifre iznad slova rade isto.",
-        "Volumeni: BOOT: (slika za pokretanje, samo za čitanje), DH0: (disk, ako postoji), RAM: (tvoj radni disk u memoriji) i RAD: (u memoriji, za sistem i dokumente, preživi restart); RAM: i RAD: rastu sa svojim fajlovima.",
+        "Volumeni: BOOT: (slika za pokretanje, samo za čitanje), DH0: (disk, ako postoji), RAM: (tvoj radni disk u memoriji) i RAD: (u memoriji, za sistem i dokumente, preživi restart); RAM: i RAD: rastu sa svojim fajlovima. USB0: i USB1: su USB stikovi (FAT32 i exFAT, čitanje i pisanje); DH1: je Windows ili Linux particija diska, samo za čitanje.",
         "Neo DOS počinje na BOOT:; obično ime fajla upisano tamo ide na DH0:.",
     ];
     let (parts, cyrillic) = match dos_lang() {
@@ -2491,7 +2576,7 @@ fn avail(which: &str) {
         && !is_ram
         && !VOLUMES.iter().any(|(n, h)| present(*h) && n.trim_end_matches(':').eq_ignore_ascii_case(which))
     {
-        println!("AVAIL: no volume {}: (RAM:, RAD:, BOOT: or DH0:)", which);
+        println!("AVAIL: no volume {}: (RAM:, RAD:, BOOT:, DH0:, USB0:, USB1: or DH1:)", which);
         return;
     }
     if all || is_ram {
@@ -4689,6 +4774,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // "BOOTLOG smp" was typed as a command): the start-up line and CPU.
         bootlog("smp");
         run_command(shell, hist, "cpu", depth + 1);
+    } else if is("mount") || is("montiraj") {
+        mount(arg, false);
+    } else if is("dismount") || is("umount") || is("unmount") || is("izbaci") {
+        mount(arg, true);
     } else if is("usb") || is("lsusb") {
         hardware(neo_rt::HW_USB, "USB");
     } else if is("pci") || is("lspci") {
@@ -5944,11 +6033,14 @@ fn temp(arg: &str) {
 }
 
 /// The words of GRAB and RECORD: numbers in order, and DH0 for the disk.
-fn grab_words(arg: &str) -> ([u64; 2], usize, bool) {
-    let (mut nums, mut count, mut disk) = ([0u64; 2], 0, false);
+/// Where GRAB and RECORD write: 0 TEMP:, 1 DH0:t/, 2 USB0:t/ (step 527).
+fn grab_words(arg: &str) -> ([u64; 2], usize, u64) {
+    let (mut nums, mut count, mut disk) = ([0u64; 2], 0, 0);
     for w in arg.split(' ').filter(|w| !w.is_empty()) {
         if w.trim_end_matches(':').eq_ignore_ascii_case("dh0") {
-            disk = true;
+            disk = 1;
+        } else if w.trim_end_matches(':').eq_ignore_ascii_case("usb0") {
+            disk = 2;
         } else if let (Ok(n), true) = (w.parse::<u64>(), count < 2) {
             nums[count] = n;
             count += 1;
@@ -5957,10 +6049,11 @@ fn grab_words(arg: &str) -> ([u64; 2], usize, bool) {
     (nums, count, disk)
 }
 
-fn grab_error(e: Error, disk: bool) {
+fn grab_error(e: Error, disk: u64) {
     match e {
         Error::NotFound => println!("There is no screen to take a picture of."),
-        Error::Denied if disk => println!("DH0: cannot be written; leave out DH0 to use TEMP:."),
+        Error::Denied if disk == 2 => println!("USB0: cannot be written (no stick, or it is write-protected)."),
+        Error::Denied if disk == 1 => println!("DH0: cannot be written; leave out DH0 to use TEMP:."),
         Error::Denied => println!("A recording is running already: RECORD STOP ends it."),
         Error::BadHandle => println!("Only Neo DOS on the console may take pictures of the screen."),
         _ => println!("No room for the picture: TEMP CLEAN, or a shorter RECORD."),
@@ -5971,9 +6064,9 @@ fn grab_error(e: Error, disk: bool) {
 fn grab(arg: &str) {
     sweep_temp(false);
     let (_, _, disk) = grab_words(arg);
-    match neo_rt::grab(KEYBOARD, neo_rt::GRAB_PICTURE, disk as u64) {
+    match neo_rt::grab(KEYBOARD, neo_rt::GRAB_PICTURE, disk) {
         Ok(n) => {
-            let place = if disk { "DH0:t/" } else { "TEMP:" };
+            let place = ["TEMP:", "DH0:t/", "USB0:t/"][disk as usize];
             println!("The screen is in {}grab-{:03}.qoi", place, n);
         }
         Err(e) => grab_error(e, disk),
@@ -6017,16 +6110,16 @@ fn record(arg: &str) {
                 );
             }
         }
-        println!("RECORD <seconds> [pictures a second, 1-10, 5] [DH0] records the screen; RECORD STOP.");
+        println!("RECORD <seconds> [pictures a second, 1-10, 5] [DH0|USB0] records the screen; RECORD STOP.");
         return;
     }
     sweep_temp(false);
     let seconds = nums[0].clamp(1, 600);
     let fps = if count > 1 { nums[1].clamp(1, 10) } else { 5 };
-    let plan = fps | seconds << 8 | (disk as u64) << 24;
+    let plan = fps | seconds << 8 | disk << 24;
     match neo_rt::grab(KEYBOARD, neo_rt::GRAB_RECORD, plan) {
         Ok(take) => {
-            let place = if disk { "DH0:t/" } else { "TEMP:" };
+            let place = ["TEMP:", "DH0:t/", "USB0:t/"][disk as usize];
             println!(
                 "Recording {} s, {} pictures a second, into {}rec-{:02}-NNNN.qoi. RECORD STOP ends it sooner.",
                 seconds, fps, place, take

@@ -1,0 +1,439 @@
+//! Volumes from other systems' disks (steps 343 and 344): `USB0:` and
+//! `USB1:` for the first two USB sticks, `DH1:` for a partition of the
+//! first disk that is not a Neo disk (Windows, Linux).
+//!
+//! A stick is mounted by itself when it is plugged in: its first partition
+//! Neo has a handler for (FAT, exFAT, NTFS). `DH1:` is mounted the first
+//! time it is asked for, from the first disk's largest NTFS, exFAT or FAT
+//! partition, read only. `MOUNT` lists every disk, its partitions and what
+//! they hold; `MOUNT DH1: DH0 3` takes partition 3 instead; `DISMOUNT
+//! USB0:` lets a stick go (pull it out after that).
+//!
+//! The handlers (FAT, exFAT, NTFS) are in the kernel for now, like the
+//! other bootstrap drivers; the Amiga way (a handler per file system in
+//! `L:`, one task each, docs/FILESYSTEM.md 344) comes with the move to
+//! user mode.
+//!
+//! Inspired by: AmigaDOS handlers and MountList (1985), the Amiga's
+//! CrossDOS `PC0:` (1989), and the Mac's disks on the desk (1984).
+
+use crate::blockdev::{self, Dev, Fs, Part};
+use crate::exfat::Exfat;
+use crate::fat::Fat;
+use crate::ntfs::Ntfs;
+use crate::sync::SpinLock;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+
+pub const NAMES: [&str; 3] = ["USB0", "USB1", "DH1"];
+/// Most files a volume lists (a stick with more still reads them by name).
+const MAX_LIST: usize = 4000;
+/// Largest file read or written in one go.
+pub const MAX_FILE: usize = 64 * 1024 * 1024;
+
+enum Handler {
+    Fat(Fat),
+    Exfat(Exfat),
+    Ntfs(Ntfs),
+}
+
+struct Mount {
+    dev: Dev,
+    number: u32,
+    fs: Handler,
+    part: Part,
+    /// The listing, kept until the next write.
+    list: Option<Vec<(String, u64, u64)>>,
+    /// Mounted by hand (MOUNT): kept when sticks come and go.
+    by_hand: bool,
+    read_only: bool,
+}
+
+static MOUNTS: SpinLock<[Option<Mount>; 3]> = SpinLock::new([None, None, None]);
+/// The stick generation the USB mounts were made for.
+static SEEN: AtomicU64 = AtomicU64::new(u64::MAX);
+/// DH1: was looked for (once; MOUNT can change it).
+static DH1_LOOKED: AtomicBool = AtomicBool::new(false);
+/// DISMOUNT of a stick: not mounted again until it is pulled out.
+static HELD_BACK: SpinLock<Vec<u64>> = SpinLock::new(Vec::new());
+
+fn mount_part(dev: Dev, f: &blockdev::Found) -> Result<Mount, &'static str> {
+    let fs = match f.fs {
+        Fs::Fat => Handler::Fat(Fat::mount(f.part)?),
+        Fs::Exfat => Handler::Exfat(Exfat::mount(f.part)?),
+        Fs::Ntfs => Handler::Ntfs(Ntfs::mount(f.part)?),
+        _ => return Err("Neo has no handler for that file system yet"),
+    };
+    let read_only = matches!(fs, Handler::Ntfs(_)) || !blockdev::writable(dev);
+    Ok(Mount { dev, number: f.number, fs, part: f.part, list: None, by_hand: false, read_only })
+}
+
+/// The first partition of `dev` with a handler (the largest, for DH1:).
+fn first_handled(dev: Dev, largest: bool) -> Option<Mount> {
+    let mut parts = blockdev::partitions(dev).ok()?;
+    parts.retain(|p| p.fs.handled());
+    if largest {
+        // Windows' own partition first (NTFS), then the largest.
+        parts.sort_by_key(|p| core::cmp::Reverse((p.fs == Fs::Ntfs, p.part.len)));
+    }
+    parts.iter().find_map(|p| mount_part(dev, p).ok())
+}
+
+/// Brings the USB mounts in step with the sticks plugged in.
+fn refresh() {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let generation = crate::usbstore::GENERATION.load(Ordering::Relaxed);
+        if SEEN.swap(generation, Ordering::Relaxed) == generation {
+            return;
+        }
+        let ids: Vec<u64> =
+            (0..crate::usbstore::count()).filter_map(|i| crate::usbstore::info(i).map(|s| s.0)).collect();
+        HELD_BACK.lock().retain(|id| ids.contains(id));
+        let mut m = MOUNTS.lock();
+        // Mounts of sticks that went away.
+        for slot in m.iter_mut() {
+            if let Some(mt) = slot {
+                if let Dev::Usb(id) = mt.dev {
+                    if !ids.contains(&id) {
+                        blockdev::forget(mt.dev);
+                        *slot = None;
+                    }
+                }
+            }
+        }
+        let held = HELD_BACK.lock().clone();
+        for id in ids {
+            let dev = Dev::Usb(id);
+            if held.contains(&id) || m.iter().flatten().any(|mt| mt.dev == dev) {
+                continue;
+            }
+            let Some(free) = m[..2].iter().position(|s| s.is_none()) else { break };
+            if let Some(mt) = first_handled(dev, false) {
+                crate::kprintln!("{}: mounted ({}, partition {}).", NAMES[free], kind(&mt.fs), mt.number);
+                m[free] = Some(mt);
+            }
+        }
+    }
+}
+
+/// DH1: from the first disk, the first time it is asked for.
+fn look_for_dh1() {
+    if DH1_LOOKED.swap(true, Ordering::Relaxed) {
+        return;
+    }
+    if crate::virtio_blk::sectors().is_none() || MOUNTS.lock()[2].is_some() {
+        return;
+    }
+    if let Some(mut mt) = first_handled(Dev::Dh0, true) {
+        crate::kprintln!("DH1: mounted ({}, partition {} of DH0, read only).", kind(&mt.fs), mt.number);
+        mt.read_only = true;
+        MOUNTS.lock()[2] = Some(mt);
+    }
+}
+
+fn kind(h: &Handler) -> &'static str {
+    match h {
+        Handler::Fat(f) if f.bits == 32 => "FAT32",
+        Handler::Fat(f) if f.bits == 16 => "FAT16",
+        Handler::Fat(_) => "FAT12",
+        Handler::Exfat(_) => "exFAT",
+        Handler::Ntfs(_) => "NTFS",
+    }
+}
+
+fn with_mount<R>(i: usize, f: impl FnOnce(&mut Mount) -> Result<R, &'static str>) -> Result<R, &'static str> {
+    refresh();
+    if i == 2 {
+        look_for_dh1();
+    }
+    let mut m = MOUNTS.lock();
+    let mt = m.get_mut(i).and_then(|s| s.as_mut()).ok_or("nothing mounted there")?;
+    f(mt)
+}
+
+fn listing_of(mt: &mut Mount) -> Result<&Vec<(String, u64, u64)>, &'static str> {
+    if mt.list.is_none() {
+        let l = match &mt.fs {
+            Handler::Fat(f) => f.list(MAX_LIST)?,
+            Handler::Exfat(x) => x.list(MAX_LIST)?,
+            Handler::Ntfs(n) => n.list()?,
+        };
+        mt.list = Some(l);
+    }
+    mt.list.as_ref().ok_or("no listing")
+}
+
+/// Whether volume `i` has something mounted.
+pub fn present(i: usize) -> bool {
+    with_mount(i, |_| Ok(())).is_ok()
+}
+
+/// The `index`th name on volume `i`.
+pub fn name_at(i: usize, index: usize) -> Result<String, &'static str> {
+    with_mount(i, |mt| listing_of(mt)?.get(index).map(|e| e.0.clone()).ok_or("no more files"))
+}
+
+pub fn read_file(i: usize, name: &str) -> Result<Vec<u8>, &'static str> {
+    with_mount(i, |mt| match &mt.fs {
+        Handler::Fat(f) => f.read_file(name, MAX_FILE),
+        Handler::Exfat(x) => x.read_file(name, MAX_FILE),
+        Handler::Ntfs(n) => n.read_file(name, MAX_FILE),
+    })
+}
+
+pub fn mtime(i: usize, name: &str) -> Result<u64, &'static str> {
+    with_mount(i, |mt| {
+        match &mt.fs {
+            Handler::Fat(f) => f.mtime(name),
+            Handler::Exfat(x) => x.mtime(name),
+            Handler::Ntfs(n) => n.mtime(name),
+        }
+        .ok_or("no such file")
+    })
+}
+
+pub fn write_file(i: usize, name: &str, data: &[u8]) -> Result<(), &'static str> {
+    with_mount(i, |mt| {
+        if mt.read_only {
+            return Err("the disk is read-only");
+        }
+        mt.list = None;
+        let r = match &mut mt.fs {
+            Handler::Fat(f) => f.write_file(name, data),
+            Handler::Exfat(x) => x.write_file(name, data),
+            Handler::Ntfs(_) => Err("the disk is read-only"),
+        };
+        flush(mt.dev);
+        r
+    })
+}
+
+pub fn delete_file(i: usize, name: &str) -> Result<(), &'static str> {
+    with_mount(i, |mt| {
+        if mt.read_only {
+            return Err("the disk is read-only");
+        }
+        mt.list = None;
+        let r = match &mut mt.fs {
+            Handler::Fat(f) => f.delete_file(name),
+            Handler::Exfat(x) => x.delete_file(name),
+            Handler::Ntfs(_) => Err("the disk is read-only"),
+        };
+        flush(mt.dev);
+        r
+    })
+}
+
+fn flush(_dev: Dev) {
+    #[cfg(target_arch = "x86_64")]
+    if let Dev::Usb(id) = _dev {
+        if let Some(i) = crate::usbstore::find(id) {
+            crate::usbstore::flush(i);
+        }
+    }
+}
+
+/// (writable, free bytes).
+pub fn status(i: usize) -> Result<(bool, u64), &'static str> {
+    with_mount(i, |mt| {
+        let free = match &mut mt.fs {
+            Handler::Fat(f) => f.free_bytes(),
+            Handler::Exfat(x) => x.free_bytes(),
+            Handler::Ntfs(n) => n.free_bytes(),
+        };
+        Ok((!mt.read_only, free))
+    })
+}
+
+/// How much volume `i` holds (its partition's size less the free bytes).
+pub fn size(i: usize) -> u64 {
+    with_mount(i, |mt| Ok(mt.part.len)).unwrap_or(0)
+}
+
+fn dev_name(dev: Dev) -> String {
+    match dev {
+        Dev::Dh0 => String::from("DH0"),
+        #[cfg(target_arch = "x86_64")]
+        Dev::Usb(id) => {
+            let i = crate::usbstore::find(id).unwrap_or(99);
+            alloc::format!("USB stick {}", i)
+        }
+    }
+}
+
+/// MOUNT: every disk, its partitions, what they hold, and the volumes.
+pub fn listing() -> String {
+    use core::fmt::Write;
+    refresh();
+    look_for_dh1();
+    let mut s = String::new();
+    let mut disks: Vec<(Dev, String)> = Vec::new();
+    if crate::virtio_blk::sectors().is_some() {
+        disks.push((Dev::Dh0, String::from("DH0 (the first disk)")));
+    }
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::usbstore::count() {
+        if let Some((id, name, blocks, block, ro, port)) = crate::usbstore::info(i) {
+            let size = crate::usbstore::size_text(blocks * block as u64);
+            let ro = if ro { ", write-protected" } else { "" };
+            disks.push((Dev::Usb(id), alloc::format!("USB{} \"{}\" on port {}, {}{}", i, name, port, size, ro)));
+        }
+    }
+    if disks.is_empty() {
+        s.push_str("No disks.\n");
+    }
+    let m = MOUNTS.lock();
+    for (dev, title) in &disks {
+        let _ = writeln!(s, "{}", title);
+        match blockdev::partitions(*dev) {
+            Ok(parts) => {
+                for p in parts {
+                    let on = m.iter().position(|x| x.as_ref().is_some_and(|x| x.dev == *dev && x.number == p.number));
+                    let size = size_text(p.part.len);
+                    let _ = writeln!(
+                        s,
+                        "  {} {:>9}  {:<10} {}{}",
+                        if p.number == 0 { String::from("all") } else { alloc::format!("{:>3}", p.number) },
+                        size,
+                        p.fs.name(),
+                        p.kind,
+                        match on {
+                            Some(k) => alloc::format!("  -> {}:", NAMES[k]),
+                            None if p.fs.handled() => String::new(),
+                            None => String::from("  (no handler yet)"),
+                        }
+                    );
+                }
+            }
+            Err(e) => {
+                let _ = writeln!(s, "  {}", e);
+            }
+        }
+    }
+    for (k, mt) in m.iter().enumerate() {
+        if let Some(mt) = mt {
+            let label = match &mt.fs {
+                Handler::Fat(f) => f.label.clone(),
+                Handler::Exfat(x) => x.label.clone(),
+                Handler::Ntfs(n) => n.label.clone(),
+            };
+            let _ = writeln!(
+                s,
+                "{}: {} on {} partition {}{}{}",
+                NAMES[k],
+                kind(&mt.fs),
+                dev_name(mt.dev),
+                mt.number,
+                if label.is_empty() { String::new() } else { alloc::format!(", \"{}\"", label) },
+                if mt.read_only { ", read only" } else { "" }
+            );
+        }
+    }
+    drop(m);
+    let (n, max, hits, misses) = blockdev::cache_stats();
+    let pct = (hits * 100).checked_div(hits + misses).unwrap_or(0);
+    let us = blockdev::AHEAD_US.load(Ordering::Relaxed);
+    let speed = if us > 0 { alloc::format!(", last 64 KiB read at {} MB/s", 65536 / us) } else { String::new() };
+    let _ = writeln!(
+        s,
+        "Cache: {} of {} pieces of 4 KiB ({} KiB of {} KiB), {} % found in it{}.",
+        n,
+        max,
+        n * 4,
+        max * 4,
+        pct,
+        speed
+    );
+    s
+}
+
+fn size_text(bytes: u64) -> String {
+    if bytes >= 1 << 30 {
+        alloc::format!("{}.{} GiB", bytes >> 30, (bytes % (1 << 30)) * 10 >> 30)
+    } else {
+        alloc::format!("{} MiB", bytes >> 20)
+    }
+}
+
+/// MOUNT <vol> <disk> <partition>: "DH1 DH0 3" or "USB0 USB1 1".
+pub fn mount(args: &str) -> String {
+    refresh();
+    let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
+    let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {
+        return String::from("MOUNT <USB0|USB1|DH1> <DH0|USB0|USB1> <partition number>\n");
+    };
+    let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
+        return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1 or DH1)\n", vol);
+    };
+    let dev = if disk.eq_ignore_ascii_case("DH0") {
+        Some(Dev::Dh0)
+    } else {
+        #[cfg(target_arch = "x86_64")]
+        {
+            disk.to_ascii_uppercase()
+                .strip_prefix("USB")
+                .and_then(|n| n.parse::<usize>().ok())
+                .and_then(crate::usbstore::info)
+                .map(|i| Dev::Usb(i.0))
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        None
+    };
+    let Some(dev) = dev else { return alloc::format!("{}: no such disk\n", disk) };
+    let parts = match blockdev::partitions(dev) {
+        Ok(p) => p,
+        Err(e) => return alloc::format!("{}: {}\n", disk, e),
+    };
+    let Some(p) = parts.iter().find(|p| p.number == num) else {
+        return alloc::format!("{} has no partition {}\n", disk, num);
+    };
+    match mount_part(dev, p) {
+        Ok(mut mt) => {
+            mt.by_hand = true;
+            if dev == Dev::Dh0 {
+                // The first disk's partitions are only read (Windows may be
+                // hibernated, and DH0: itself may be a Neo disk).
+                mt.read_only = true;
+            }
+            let text = alloc::format!(
+                "{}: {} on {} partition {}{}\n",
+                NAMES[k],
+                kind(&mt.fs),
+                disk.to_ascii_uppercase(),
+                num,
+                if mt.read_only { ", read only" } else { "" }
+            );
+            if k == 2 {
+                DH1_LOOKED.store(true, Ordering::Relaxed);
+            }
+            MOUNTS.lock()[k] = Some(mt);
+            text
+        }
+        Err(e) => alloc::format!("{} partition {}: {}\n", disk, num, e),
+    }
+}
+
+/// DISMOUNT <vol>: the volume goes; a stick can be pulled out then.
+pub fn dismount(args: &str) -> String {
+    let vol = args.trim().trim_end_matches(':');
+    let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
+        return String::from("DISMOUNT <USB0|USB1|DH1>\n");
+    };
+    refresh();
+    let gone = MOUNTS.lock()[k].take();
+    match gone {
+        Some(mt) => {
+            flush(mt.dev);
+            blockdev::forget(mt.dev);
+            #[cfg(target_arch = "x86_64")]
+            if let Dev::Usb(id) = mt.dev {
+                HELD_BACK.lock().push(id);
+                return alloc::format!("{}: dismounted. You can pull the stick out now.\n", NAMES[k]);
+            }
+            alloc::format!("{}: dismounted.\n", NAMES[k])
+        }
+        None => alloc::format!("{}: nothing is mounted there.\n", NAMES[k]),
+    }
+}
