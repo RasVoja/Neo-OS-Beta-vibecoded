@@ -114,7 +114,7 @@ Redosled unutar grupe: prvo ono što drugi delovi traže (Plan 9 `p9fs` pre Gost
 | 190 do 193 | Pametno spuštanje, Polica | NeXTSTEP Shelf (1989), RISC OS prevlačenje (1987) | 4 č-m (procena ove strane) | planirano |
 | 345 do 354 | Atari ideje, p.OS sređivanje, Amithlon klasična sesija, Neo svuda | Atari TOS (1985), FreeMiNT (1998), p.OS (1990-te), Amithlon (2002), Amiga Anywhere (2000-te) | 29 č-m | planirano |
 | 337 do 338 | Neo za retro PC (rani x86_64, Core 2, stariji ARM) | | 4 č-m | planirano |
-| 233 do 244 | Meni pri startu, Startup Editor, Stack & Tile, most za skripte, mrežna štampa, spojene fascikle | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 č-m | planirano |
+| 233 do 244 | AxRT (233, AROS programi kao Neo programi, posle Linux kutije), meni pri startu, Startup Editor, Stack & Tile, most za skripte, mrežna štampa, spojene fascikle | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 č-m | planirano |
 | 245 do 250 | Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` | AmigaDOS (1985), MorphOS (2000-te) | 5 č-m | planirano |
 | 251 do 257 | Dva veb motora, FinalBurn Neo, režim piksel arta, Gramofon Produkcija, Zaključaj fasciklu | FinalBurn Neo (2019), Deluxe Paint (1985) | 16 č-m | planirano |
 | 258 do 266, 268 do 269 | Neo BASIC | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 č-m | planirano |
@@ -148,15 +148,28 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 | 615 | **Dugme za jezik na Traci** (vlasnikov test S-154, 4. decembar 2026): jezik dobija svoje dugme na jedan klik (S·E, ENG, SRP, СРП) levo od Dijane, sat pokazuje datum; i u Neo meniju, Izgledu i meniju na desni klik | traka jezika (Windows XP, 2001), meni unosa (Mac OS X, 2001) | 0,25 č-m | gotovo, PR od 4. decembra 2026 |
 | 613 | **Meni na desni klik, jedan za ceo sistem** (vlasnik, 3. decembar 2026: „unesi ih i kodiraj ih obavezno”): desni klik na radnu površinu, prozor, fajl u Ormaru, dugme na Traci ili pločicu otvara mali meni sa onim što se tu može; programi i sistemske usluge dodaju svoje stavke (Otvori, Info, Crunch, Mount, Pretvori u…, Prevedi); sa tastature taster Menu i Shift+F10. Koraci 215, 290 i 510 kače svoje stavke na njega | meniji desnog tastera na Workbench-u (Amiga, 1985), kontekstni meni (Windows 95, 1995), meni Services (NeXTSTEP, 1989) | 2 č-m | prvi deo urađen (3. decembar 2026): meni radne površine, meni prozora, taster Menu i Shift+F10; stavke iz Ormara i programa (Otvori, Info, Crunch, Prevedi) dolaze sa njima |
 | 614 | **Traka menija na vrhu ekrana, kao na Amigi i Mac-u** (vlasnik, 3. decembar 2026): meniji programa koji je ispred u jednoj traci na vrhu (Neo, Datoteka, Uredi, Pogled, Prozor, Pomoć), otvaraju se klikom ili, kao na Amigi, držanjem desnog tastera; Dijanin ugao levo, sat i jezik desno u izgledima koji to žele; pull-down pravilo od 3. decembra 2026 (svaka funkcija dobija pull-down stavku) dobija svoje mesto ovde; podešavanje ostavlja samo Traku za one koji to više vole | meniji u naslovnoj traci ekrana na Workbench-u (Amiga, 1985), traka menija Macintosha (1984), GEM (Atari ST, 1985), BeOS Deskbar (1998) | 3 č-m | prvi deo urađen (3. decembar 2026): Neo, Prozor, Izgled, Pomoć gore, klik ili držanje desnog tastera, ime prednjeg prozora desno, `SETENV menubar off`; menije samih programa (Fajl, Uredi) dobijamo kad ih programi pošalju |
+| 620 do 623 | **Izbor stanara u Neo meniju** (vlasnik, 10. decembar 2026: „svi stanari, neka bude mogućnost izbora u meniju”): 620 izbor stanara (Neo meni › Stanar i pull-down Podešavanja › Stanar: Dijana, Prasence mangulica, Mačka, Šimpanza, bez stanara; čuva se u `ENV:resident`; logo sistema prati izbor, korak 624); 621 **Prasence mangulica** (kovrdžavo, njuška fajlove kao tartufe, valja se u Kanti, nakostreši se pri grešci); 622 **Mačka** (spava na Traci, juri kursor, prede kad je posao gotov); 623 **Šimpanza** (nosi alat, „popravlja” stvari, za Neo DOS i Alatnicu). Sve crtamo mi, istih sedam stanja kao Dijana, svoj detalj trake napretka (PB7), isključeno uz *Mir* i *Manje pokreta* ([RESIDENTS.sr.md](RESIDENTS.sr.md)) | Clippy i Office pomoćnici (Office 97, 1997), Neko (Mac, 1989), BonziBuddy (Windows, 1999, suprotno od onoga što hoćemo: bez reklama, bez podataka), Tamagotchi (1996) | 3,5 č-m | planirano, nije kodirano |
+| 624 | **Logo prati stanara** (vlasnik, 10. decembar 2026: „logo se menja zavisno od odabranog stanara, treba kodirati i slike”): za svakog stanara (Dijana, Prasence mangulica, Mačka, Šimpanza) crtamo i kodiramo komplet logoa: A, glava stanara u platinastom disku sa plavom orbitom (glava na Traci, Neo meni, O sistemu, Pomoć); C, piksel verzija 64 x 64 za ekran pri paljenju; NB monogram (favicon) ostaje isti za sve. SVG i piksel listovi u `assets/residents/<ime>/`, pravi ih skripta kao `make-dijana.py`; sistem bira komplet iz `ENV:resident`. Kad je izabrano *bez stanara*, prikazuje se NB monogram. Javni brend projekta (README, sajt, promo) ostaje Dijana | Clippy koji se menja u druge Office pomoćnike (Office 97, 1997), avatari korisnika na Mac ekranu za prijavu (Mac OS X, 2001) | 1 č-m | planirano, nije kodirano |
 
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
 
 - **Konceptni hardver**: Neo 500, 2000 i 4000, NeoPocket, FPGA čipovi. Vizija za budućnost, nikad prepreka za OS ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 - **Integracija sa Claude-om**: daleka budućnost, nije zagarantovano.
-- **AxRT** za AROS programe, **Lite na telefonima**: 2.0.
-- **Promena jezika uživo u svakom otvorenom prozoru**: 1.5, najkasnije 2.0.
+- **AxRT** za AROS programe prešao je u osnovni Lite 10. decembra 2026, korak 233 u grupi 5.
+- **Verzija 1.2, u planu** (vlasnik, 10. decembar 2026): posle 1.0 i 1.1, redom iz tabele:
+
+| Stavka | Raniji cilj |
+| --- | --- |
+| Promena jezika uživo u svakom otvorenom prozoru | 1.5, najkasnije 2.0 |
+| Neo Studio, Cut, Broadcast (P2), strim kroz više Neo računara u kući | 1.5 |
+| Neo Oživi za stare x86 i ARM računare | 1.5 |
+| ReactOS kutija (eksperimentalno) | 2.0 |
+| Lite na telefonima (eksperimentalno) | 2.0 |
+| Izvoz iz Neo Studija za Android i iOS | 2.0 |
+
 - **Igre domaće u Neou**: 1.1, koraci 566 do 571, oko 24 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu ([GAMES.sr.md](GAMES.sr.md)).
 - **Neo Retro i686** (32-bitni PC): samo ideja.
+- **Pregledač u 1.2: Chromium kao prvi web motor** (vlasnik, 10. decembar 2026). Veb danas drže sajtovi optimizovani za Chrome, pa u 1.2 Pregledač stranice prvo otvara Chromium-om; WebKit i Servo ili Gecko ostaju kao dodatni motori po kartici. Još bez broja koraka i van računa za 1.0 i 1.1; koraci 251 do 257 ostaju isti. Parola za promociju: *End of Web Wars* (Kraj ratova pregledača). Inspirisano sa: Microsoft Edge na Chromium-u (2020), Vivaldi (2016), Odyssey Web Browser (MorphOS, 2008).
 - **ARM (Raspberry Pi 5)**: ARM grana ima netestiran, nepopravljen kernel panic; ARM greške ostaju „netestirano, nepopravljeno” dok se ne javi neko ko testira na ARM-u.
 
 ## Inspiracije → koraci

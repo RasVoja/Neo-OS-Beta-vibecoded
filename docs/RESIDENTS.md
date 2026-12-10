@@ -2,7 +2,7 @@
 
 **English** · [Srpski](RESIDENTS.sr.md) · Plan, 27 November 2026, updated 10 December 2026
 
-Dijana is the first resident and the logo. A second resident will be **our own character**, drawn by us, so that the rights stay with the project.
+Dijana is the first resident and the default logo; the system logo follows the resident you pick (step 624). More residents are **our own characters**, drawn by us, so that the rights stay with the project: the Mangalica piglet, the Cat and the Chimpanzee, picked in the Neo menu.
 
 **Dropped (owner's decision, 5 December 2026):** the Snake from the song "Ide zmija" (DJ Nick) is no longer a resident candidate, because we cannot get the rights we would need. Its concept, demos, videos and the `running-snake-djnick` slot are removed. The Crystal theme stays as a proposed look, credited to its author (see below); Crystal brings no character of its own, and Dijana is its host as in every look.
 
@@ -22,6 +22,21 @@ A package of animations, sounds and rules made with a tool from the Neo SDK. It 
 | 6 | **Test build rules** | Closed testing with named testers, marked TEST, with an end date. A licensed resident's files live in a **separate package with its own licence file**, never in the public GPL repository |
 | 7 | **Keep licences apart** | The GPL covers Neo's code. It gives no right to a licensed character, and that licence gives no right over the code |
 
+## Pick your resident (10 December 2026)
+
+The owner chose **all three** proposals, with a choice in the menu. Steps 620 to 624 in [ROADMAP-1.0.md](ROADMAP-1.0.md), not coded yet.
+
+| Resident | Character | Serbian angle | Progress bar (PB7) |
+| --- | --- | --- | --- |
+| **Dijana** (default) | The basset: sleeps, sniffs, jokes | Red partisan scarf | Walks along the bar, sits at the end |
+| **Mangalica piglet** | Curly; sniffs files like truffles, rolls in the Bin, bristles on an error | The old curly breed of Zasavica and Vojvodina | Trots along the bar, curls get curlier as it fills |
+| **Cat** | Sleeps on the Bar, chases the pointer, purrs when a job is done | A Serbian yard cat; the user names it | Pounces on the fill at the end |
+| **Chimpanzee** | Carries tools and "fixes" things; at home in Neo DOS and the Toolbox | A nod to Belgrade Zoo's famous escaping chimp, without using his name | Pushes the fill like a wheelbarrow |
+
+**Where you choose:** Neo menu › Resident, and the pull-down Settings › Resident (Dijana, Mangalica piglet, Cat, Chimpanzee, none). Kept in `ENV:resident`. **The logo follows the pick** (step 624): the resident's head in the platinum disc on the Bar, in the Neo menu, About and Help, and a 64 x 64 pixel version on the boot screen; the NB monogram stays the same, and *none* shows only the monogram. Each resident also gets the outfit of every look, as Dijana does in Roots. The project's public brand stays Dijana. Children's profiles get the same choice. With the piglet picked, the *Ја волим Србију* feast defaults to lamb or gibanica on the spit, not the piglet.
+
+Inspired by: Clippy (Office 97, 1997), Neko (Mac, 1989), Tamagotchi (1996); BonziBuddy (Windows, 1999) is what we avoid: no ads, no data.
+
 ## The guest slot in the Roots look
 
 Step 384 made an empty guest place beside the Gramophone turntable, where a guest resident can dance while a record plays. Since 10 December 2026 it is named `resident.guest = "roots-guest"` and stays empty until our own second resident is drawn.
@@ -32,4 +47,4 @@ Crystal (AmigaOS 4 skin) © Nikola Tomić (DJ Nick, Nykk Deetronic), Deetronic D
 
 ## Order
 
-Resident framework with Dijana first; then our own second resident (a proposal is with the owner); licensed characters only after that, each with a written licence.
+Resident framework with Dijana first; then the three residents of steps 621 to 623; licensed characters only after that, each with a written licence.
