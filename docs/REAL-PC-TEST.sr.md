@@ -536,7 +536,7 @@ Isto kao lista: 1) zaobljeni uglovi prate izgled; 2) tasteri se utiskuju; 3) dod
 
 Isto kao lista: 1) Alt+Shift čuva raspored u ENVARC:kbd; 2) restart na tvom PC-ju još ne pamti (memorija se briše), BOOTLOG rad to kaže; 3) SETENV kbd cyr vraća ćirilicu ručno; 4) GRUB sam diže prvu stavku; 5) Gramofon piše ćirilicom.
 
-## 4aj. Deset koraka i mreža (10. decembar 2026, koraci 597, 147, 438, 331, 333 do 336, 339, 340, 617)
+## 4aj. Deset koraka i mreža (10. decembar 2026, koraci 597, 147, 438, 331, 333 do 336, 339, 340, 625)
 
 Za WRX80: pre starta uključi mrežni kabl u jedan od LAN portova ploče.
 

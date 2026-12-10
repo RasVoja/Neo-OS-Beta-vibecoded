@@ -387,7 +387,7 @@ pub const HW_SOUND_STUDIO: u64 = 17;
 pub const HW_SOUND_EVERYDAY: u64 = 18;
 /// FSCHECK (step 339): every file on DH0: against its CRC-32.
 pub const HW_FSCHECK: u64 = 19;
-/// The network (step 617): NET, and NET PING to the gateway.
+/// The network (step 625): NET, and NET PING to the gateway.
 pub const HW_NET: u64 = 20;
 pub const HW_NET_PING: u64 = 21;
 

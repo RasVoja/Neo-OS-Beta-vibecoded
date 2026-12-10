@@ -94,7 +94,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         }
         None => kprintln!("Sound: no HD Audio controller."),
     }
-    // The network (step 617): LAN and Wi-Fi controllers, the e1000 family
+    // The network (step 625): LAN and Wi-Fi controllers, the e1000 family
     // set up; the address comes by DHCP when NET first asks.
     for line in net::init().lines() {
         kprintln!("{}", line);

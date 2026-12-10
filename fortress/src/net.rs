@@ -1,4 +1,4 @@
-//! The network, the first slice (step 617, the owner's rule of 4 December
+//! The network, the first slice (step 625, the owner's rule of 4 December
 //! 2026: LAN and Wi-Fi drivers for the board are a must, on x86_64 first,
 //! then on ARM).
 //!
@@ -334,7 +334,7 @@ fn describe(net: &Net, t: &mut String) {
             Kind::Wifi(driver) => {
                 let _ = writeln!(
                     t,
-                    "Wi-Fi: {:04x}:{:04x} {} at {}: found; it needs its maker's firmware ({}) and WPA2/WPA3, which come next (step 617, part 2).",
+                    "Wi-Fi: {:04x}:{:04x} {} at {}: found; it needs its maker's firmware ({}) and WPA2/WPA3, which come next (step 625, part 2).",
                     vendor, device, f.name, place, driver
                 );
             }

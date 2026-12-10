@@ -67,7 +67,7 @@ AmigaOS je držao drajvere uređaja u `DEVS:` i pokretao uređaj tek kad se *mon
 
 Povezane strane: [FEATURES.sr.md](FEATURES.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)
 
-## LAN i Wi-Fi, korak 617 (10. decembar 2026, prvi deo)
+## LAN i Wi-Fi, korak 625 (10. decembar 2026, prvi deo)
 
 | Deo | Stanje |
 | --- | --- |

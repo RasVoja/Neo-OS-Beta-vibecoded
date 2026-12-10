@@ -2117,7 +2117,7 @@ fn fscheck() {
     print_hw(neo_rt::HW_FSCHECK);
 }
 
-/// NET (step 617): the LAN and Wi-Fi controllers, the address by DHCP;
+/// NET (step 625): the LAN and Wi-Fi controllers, the address by DHCP;
 /// NET PING asks the gateway. Inspired by: SANA-II and Roadshow (Amiga,
 /// 1992 and 2005), ipconfig (Windows NT, 1993).
 fn net(arg: &str) {

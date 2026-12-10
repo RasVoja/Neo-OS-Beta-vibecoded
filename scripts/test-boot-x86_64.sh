@@ -1346,7 +1346,7 @@ f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
 assert 400 < f < 480, ("the first note is not A", f)
 PY
 rm -f "$wav"
-# Step 617: the network. QEMU's e1000e (Intel 82574L) on its user-mode
+# Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's
 # EDID, GFX MODES lists its modes and the fallbacks, FSCHECK the disk.

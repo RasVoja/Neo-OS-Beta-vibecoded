@@ -536,7 +536,7 @@ The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the
 
 Same as a list: 1) Alt+Shift keeps the layout in ENVARC:kbd; 2) a restart on your PC does not keep it yet (memory is cleared), BOOTLOG rad says so; 3) SETENV kbd cyr brings Cyrillic back by hand; 4) GRUB starts the first entry by itself; 5) the Gramophone writes in Cyrillic.
 
-## 4aj. Ten steps and the network (10 December 2026, steps 597, 147, 438, 331, 333 to 336, 339, 340, 617)
+## 4aj. Ten steps and the network (10 December 2026, steps 597, 147, 438, 331, 333 to 336, 339, 340, 625)
 
 For the WRX80: plug a network cable into one of the board's LAN ports before you start.
 

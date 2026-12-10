@@ -67,7 +67,7 @@ AmigaOS kept device drivers in `DEVS:` and started a device only when it was *mo
 
 Related pages: [FEATURES.md](FEATURES.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [AMIGA.md](AMIGA.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md)
 
-## LAN and Wi-Fi, step 617 (10 December 2026, first part)
+## LAN and Wi-Fi, step 625 (10 December 2026, first part)
 
 | Part | State |
 | --- | --- |

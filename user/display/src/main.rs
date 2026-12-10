@@ -1760,7 +1760,7 @@ enum MAct {
     Recnik,
     /// The look chooser (step 438).
     Looks,
-    /// A command typed into Neo DOS, in front: NET (step 617), GFX (step
+    /// A command typed into Neo DOS, in front: NET (step 625), GFX (step
     /// 333).
     Dos(&'static str, (&'static str, &'static str)),
     /// *Neo SysInfo* (step 422): BENCH's bars, or BENCH run first.
