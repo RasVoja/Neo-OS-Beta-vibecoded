@@ -34,6 +34,9 @@ pub fn irq() {
     {
         let mut r = RING.lock();
         while let Some(b) = crate::arch::getc() {
+            if b == 0x1B && crate::fbcon::reveal() {
+                continue;
+            }
             r.put(b);
         }
     }
@@ -120,6 +123,10 @@ pub fn push(b: u8) {
 /// and NEO bits): a window in focus gets them as the event's second word.
 pub fn push_key(b: u8, modifiers: u64) {
     KEYS_TYPED.fetch_add(1, Ordering::Relaxed);
+    // Esc on the quiet boot screen shows the boot log, and only that.
+    if b == 0x1B && crate::fbcon::reveal() {
+        return;
+    }
     if desk_key(b, modifiers) {
         return;
     }

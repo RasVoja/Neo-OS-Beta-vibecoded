@@ -56,7 +56,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     // ENVARC: follows once the disk is found.
     let (look, serbian) = boot_style(info.cmdline(), None);
     let now = clock::unix_seconds();
-    fbcon::init(look, bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
+    // The log at once for the text and test entries and `neo.log`; else
+    // the quiet screen (logo and bar), and Esc shows the log.
+    let verbose = info.cmdline().split(' ').any(|w| matches!(w, "neo.text" | "neo.test" | "neo.log"));
+    fbcon::init(look, bootline::pick(now, look, serbian), bootline::hello(now, look, serbian), verbose);
 
     init_bootfs(info.module());
 

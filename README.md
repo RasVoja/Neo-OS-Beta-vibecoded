@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/dijana/svg/dijana.svg" alt="Dijana, the Neo Boing Platinum OS logo" width="180"></p>
+<p align="center"><img src="assets/logo/A-lockup-lat.svg" alt="Neo Boing Platinum OS logo: Dijana in the platinum seal" width="420"></p>
 
 # Neo Boing Platinum OS
 
@@ -11,6 +11,8 @@
 Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one system that is the same for a child, an adult and a professional. It is meant to be the only computer in the house, covering mail, web, office, photos, music, learning, games and retro, with no account and no telemetry.
 
 **Dijana**, the resident who lives on the desktop, is the system's logo for now. She appears on the demo pages and in the videos. Her art is in [assets/dijana/](assets/dijana/).
+
+The **logo** is Dijana in a platinum seal with a blue orbit (variants, Cyrillic version and boot screen: [docs/LOGO.md](docs/LOGO.md)).
 
 **The system stands on its own.** Its first release, **Neo Boing Platinum OS Lite**, is built for ordinary computers that exist today: generic **x86_64 PCs** and **ARM boards**. No special hardware is needed. A separate *concept computer* (concept hardware) is described briefly at the end of this page as an optional idea for the future; it is not needed to build, run or use the system.
 

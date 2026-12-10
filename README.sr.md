@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/dijana/svg/dijana.svg" alt="Dijana, logo sistema Neo Boing Platinum OS" width="180"></p>
+<p align="center"><img src="assets/logo/A-lockup-lat.svg" alt="Logo sistema Neo Boing Platinum OS: Dijana u platinastom pečatu" width="420"></p>
 
 # Neo Boing Platinum OS
 
@@ -11,6 +11,8 @@
 Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sistem, isti za dete, odraslog i profesionalca. Treba da bude jedini računar u kući: pošta, veb, kancelarija, fotografije, muzika, učenje, igre i retro, bez naloga i bez telemetrije.
 
 **Dijana**, stanar koji živi na radnoj površini, za sada je logo sistema. Pojavljuje se na stranama demoa i u video snimcima. Njeni crteži su u [assets/dijana/](assets/dijana/).
+
+**Logo** je Dijana u platinastom pečatu sa plavom orbitom (varijante, ćirilična verzija i ekran pokretanja: [docs/LOGO.sr.md](docs/LOGO.sr.md)).
 
 **Sistem stoji sam za sebe.** Njegovo prvo izdanje, **Neo Boing Platinum OS Lite**, pravi se za obične računare koji postoje danas: opšte **x86_64 PC računare** i **ARM ploče**. Nikakav poseban hardver nije potreban. Odvojeni *konceptni računar* (konceptni hardver) ukratko je opisan na kraju ove strane kao opciona ideja za budućnost; nije potreban da bi se sistem gradio, pokretao ili koristio.
 
