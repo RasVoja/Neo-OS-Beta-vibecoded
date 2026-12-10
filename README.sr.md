@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/dijana/svg/dijana.svg" alt="Dijana, logo sistema Neo Boing Platinum OS" width="180"></p>
+<p align="center"><img src="assets/logo/A-lockup-lat.svg" alt="Logo sistema Neo Boing Platinum OS: Dijana u platinastom pečatu" width="420"></p>
 
 # Neo Boing Platinum OS
 
@@ -11,6 +11,8 @@
 Neo Boing Platinum OS (NBPOS) je operativni sistem sa ljudskim licem: jedan sistem, isti za dete, odraslog i profesionalca. Treba da bude jedini računar u kući: pošta, veb, kancelarija, fotografije, muzika, učenje, igre i retro, bez naloga i bez telemetrije.
 
 **Dijana**, stanar koji živi na radnoj površini, za sada je logo sistema. Pojavljuje se na stranama demoa i u video snimcima. Njeni crteži su u [assets/dijana/](assets/dijana/).
+
+**Logo** je Dijana u platinastom pečatu sa plavom orbitom (varijante, ćirilična verzija i ekran pokretanja: [docs/LOGO.sr.md](docs/LOGO.sr.md)).
 
 **Sistem stoji sam za sebe.** Njegovo prvo izdanje, **Neo Boing Platinum OS Lite**, pravi se za obične računare koji postoje danas: opšte **x86_64 PC računare** i **ARM ploče**. Nikakav poseban hardver nije potreban. Odvojeni *konceptni računar* (konceptni hardver) ukratko je opisan na kraju ove strane kao opciona ideja za budućnost; nije potreban da bi se sistem gradio, pokretao ili koristio.
 
@@ -215,7 +217,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | [docs/KIDS.sr.md](docs/KIDS.sr.md) | Neo Boing Platinum OS Lite za decu |
 | [docs/RAD.sr.md](docs/RAD.sr.md) | RAD: u osnovnoj verziji |
 | [docs/AMIGA.sr.md](docs/AMIGA.sr.md), [docs/CLASSIC-MAC.sr.md](docs/CLASSIC-MAC.sr.md), [docs/MORPHOS.sr.md](docs/MORPHOS.sr.md), [docs/ATARI.sr.md](docs/ATARI.sr.md), [docs/BEOS-HAIKU.sr.md](docs/BEOS-HAIKU.sr.md), [docs/RISC-OS.sr.md](docs/RISC-OS.sr.md), [docs/SYSTEM7-REFERENCE.sr.md](docs/SYSTEM7-REFERENCE.sr.md) | Ideje i programi preuzeti iz drugih sistema |
-| [docs/RESIDENTS.sr.md](docs/RESIDENTS.sr.md), [docs/MASCOT.sr.md](docs/MASCOT.sr.md) | Stanari: Dijana, i naš drugi koji dolazi |
+| [docs/RESIDENTS.sr.md](docs/RESIDENTS.sr.md), [docs/MASCOT.sr.md](docs/MASCOT.sr.md) | Stanari: Dijana, plus Prasence mangulica, Mačka i Šimpanza za izbor u meniju |
 | [docs/DREAMCATCHER.sr.md](docs/DREAMCATCHER.sr.md), [docs/TOGETHER.sr.md](docs/TOGETHER.sr.md), [docs/EVERYDAY-APPS.sr.md](docs/EVERYDAY-APPS.sr.md), [docs/PLAN9.sr.md](docs/PLAN9.sr.md) | Novo 28. novembra 2026: **DreamCatcher** („Svaka ideja ima svoje mesto”: mapa uma, beleške, zadaci), **Kanal** (YouTube bez reklama, FreeTube), Sastanak (Jitsi), Emisija (OBS), DJ pult (Mixxx), Školska klupa, Vreme, Kolekcija, VideoCraft; **Pametno spuštanje**; odeljci o pristupačnosti i generaciji Z u [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.sr.md); omaž **Planu 9** (Neo Razvodnik, `p9fs`, imenski prostori); **Školsko zvono**, omaž ZX Spectrumu |
 | [docs/MODERN-OS.sr.md](docs/MODERN-OS.sr.md) | Novo 29. novembra 2026: istražena **moderna konkurencija** (FlowOS, HexOS, AnyVM, Friend OS i „Anywhere OS”, Redox, Theseus, Fuchsia, Qubes OS, NixOS) i šta NBPOS uzima: **Prozor u moj Neo** (tvoj sto u pregledaču), **Kućni server** sa Kopijom kod druga, **Gosti** (drugi slobodni sistemi jednim klikom), **Čuvar sistema**, **Neo recept**, **Boje poverenja**, **kartica dozvola**, živi titlovi i pokazivač glavom; koraci 355 do 360 |
 | [docs/WRITE-SEND-TALK.sr.md](docs/WRITE-SEND-TALK.sr.md) | Novo 28. novembra 2026: **piši, pošalji, pričaj**. Pero u tri režima (običan tekst, Markdown, HTML) sa izvozom u HTML, PDF i EPUB; **Pismo**, pošta po uzoru na YAM (Amiga) i Iris (MorphOS); **Razgovor**, čet i fajlovi na lokalnoj mreži bez naloga, po uzoru na WookieChat; Školska klupa na školskoj mreži |

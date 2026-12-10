@@ -2387,7 +2387,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2410,7 +2410,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -4800,8 +4800,17 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         effects(arg);
     } else if is("restart") || is("reboot") {
         // As the Neo menu's Restart: Neo DOS ends and the PC starts again.
-        if neo_rt::restart(KEYBOARD).is_ok() {
-            println!("Neo DOS ends; the PC starts again.");
+        // A plain RESTART is warm on x86_64 (Neo jumps back into itself, no
+        // BIOS, so RAD: stays); RESTART FULL (or BIOS) goes through the
+        // firmware, as a cold restart (docs/RAD.md, warm restart).
+        let full = ["full", "bios", "puni", "pun"].iter().any(|w| arg.trim().eq_ignore_ascii_case(w));
+        let asked = if full { neo_rt::restart_full(KEYBOARD) } else { neo_rt::restart(KEYBOARD) };
+        if asked.is_ok() {
+            if full {
+                println!("Neo DOS ends; the PC starts again through the BIOS (RAD: may be lost).");
+            } else {
+                println!("Neo DOS ends; the PC starts again.");
+            }
             return Some(0);
         }
         println!("Restart is not allowed here; use the Neo menu.");
@@ -5084,6 +5093,15 @@ fn neo_main() -> i64 {
         println!("TEMP: {} old {} cleaned away", cleaned, plural(cleaned, "file", "files"));
     }
     if present(VOLUMES[1].1) {
+        let from_disk = rad_from_disk();
+        if from_disk > 0 {
+            println!(
+                "RAD: {} {} came back from DH0:{} (written there at the last shut down)",
+                from_disk,
+                plural(from_disk, "file", "files"),
+                RADKEEP
+            );
+        }
         let back = envarc_from_rad();
         if back > 0 {
             println!(
@@ -5149,7 +5167,10 @@ fn neo_main() -> i64 {
     }
     loop {
         show_prompt(&shell);
-        let Some(text) = read_line(&mut keys, &mut line, &mut hist) else { return 1 };
+        let Some(text) = read_line(&mut keys, &mut line, &mut hist) else {
+            rad_to_disk();
+            return 1;
+        };
         // EDIT needs the keyboard, so only the typed line can start it.
         let text = text.trim();
         if text.len() >= 4 && text[..4].eq_ignore_ascii_case("more") && (text.len() == 4 || text.as_bytes()[4] == b' ')
@@ -5175,6 +5196,7 @@ fn neo_main() -> i64 {
             continue;
         }
         if let Some(code) = command(&mut shell, &hist, text, 0) {
+            rad_to_disk();
             return code;
         }
     }
@@ -5393,6 +5415,125 @@ fn envarc_from_rad() -> usize {
         }
     }
     count
+}
+
+/// RAD: on a real disk (docs/RAD.md, level 2: the warm restart's fallback):
+/// when DH0: is a Neo disk (not in memory), Neo DOS writes every file of
+/// RAD: to DH0:radkeep/ when it ends (Shut down, Restart), and puts them
+/// back at the next start if RAD: came back empty (a PC whose firmware
+/// clears memory, a restart through the BIOS, or a switch off after a
+/// proper shut down). Switching off without shutting down loses what
+/// changed since the last start. Files larger than the buffer stay out,
+/// and the message says so.
+const RADKEEP: &str = "radkeep/";
+const RADKEEP_LEN: usize = 256 * 1024;
+static mut RADKEEP_BUF: [u8; RADKEEP_LEN] = [0; RADKEEP_LEN];
+
+fn rad_on_disk() -> bool {
+    present(VOLUMES[DH0].1)
+        && present(VOLUMES[RAD].1)
+        && !neo_rt::volume_in_memory(VOLUMES[DH0].1)
+        && neo_rt::volume_status(VOLUMES[DH0].1).is_ok_and(|(w, _)| w)
+}
+
+/// Reads file `path` of `dir` into the buffer after `skip` bytes; the
+/// number of bytes read, or None if it is missing or does not fit.
+fn read_into(dir: Handle, path: &str, buf: &mut [u8], skip: usize) -> Option<usize> {
+    let f = neo_rt::open(dir, path).ok()?;
+    let size = neo_rt::file_size(f).unwrap_or(0) as usize;
+    if skip + size > buf.len() {
+        return close_after(f, None);
+    }
+    let mut got = 0;
+    while got < size {
+        match neo_rt::read(f, &mut buf[skip + got..skip + size], got as u64) {
+            Ok(0) | Err(_) => break,
+            Ok(k) => got += k,
+        }
+    }
+    close_after(f, Some(got))
+}
+
+/// When Neo DOS ends: RAD: to DH0:radkeep/. Says how many files.
+fn rad_to_disk() {
+    if !rad_on_disk() {
+        return;
+    }
+    let (rad, disk) = (VOLUMES[RAD].1, VOLUMES[DH0].1);
+    // Safe: Neo DOS ends after this; nothing else uses the buffer now.
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(RADKEEP_BUF) };
+    let (mut name, mut index, mut kept, mut left) = ([0u8; 100], 0, 0, 0);
+    while let Ok(n) = neo_rt::list(rad, index, &mut name) {
+        index += 1;
+        let Ok(path) = core::str::from_utf8(&name[..n.min(name.len())]) else { continue };
+        let skip = RADKEEP.len() + path.len();
+        if skip > 100 {
+            left += 1;
+            continue;
+        }
+        buf[..RADKEEP.len()].copy_from_slice(RADKEEP.as_bytes());
+        buf[RADKEEP.len()..skip].copy_from_slice(path.as_bytes());
+        match read_into(rad, path, buf, skip) {
+            Some(got) if neo_rt::put(disk, &buf[..skip + got], skip).is_ok() => kept += 1,
+            _ => left += 1,
+        }
+    }
+    if kept + left > 0 {
+        println!(
+            "RAD: {} {} written to DH0:{} for the next start{}",
+            kept,
+            plural(kept, "file", "files"),
+            RADKEEP,
+            if left > 0 { " (some were too large and stay out)" } else { "" }
+        );
+    }
+}
+
+/// At start: if RAD: came back empty, its files come back from
+/// DH0:radkeep/; the copy on the disk is used once and then removed.
+/// Returns how many came back.
+fn rad_from_disk() -> usize {
+    if !rad_on_disk() {
+        return 0;
+    }
+    let (rad, disk) = (VOLUMES[RAD].1, VOLUMES[DH0].1);
+    let mut name = [0u8; 100];
+    let rad_empty = neo_rt::list(rad, 0, &mut name).is_err();
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(RADKEEP_BUF) };
+    let (mut index, mut back) = (0, 0);
+    while let Ok(n) = neo_rt::list(disk, index, &mut name) {
+        index += 1;
+        let Ok(path) = core::str::from_utf8(&name[..n.min(name.len())]) else { continue };
+        let Some(rest) = path.strip_prefix(RADKEEP) else { continue };
+        if !rad_empty || rest.is_empty() {
+            continue;
+        }
+        buf[..rest.len()].copy_from_slice(rest.as_bytes());
+        if let Some(got) = read_into(disk, path, buf, rest.len()) {
+            if neo_rt::put(rad, &buf[..rest.len() + got], rest.len()).is_ok() {
+                back += 1;
+            }
+        }
+    }
+    // The disk copy is used once (RAD: from memory wins when it came back).
+    let mut guard = 0;
+    'again: while guard < 10_000 {
+        guard += 1;
+        let mut i = 0;
+        while let Ok(n) = neo_rt::list(disk, i, &mut name) {
+            i += 1;
+            let Ok(path) = core::str::from_utf8(&name[..n.min(name.len())]) else { continue };
+            if path.starts_with(RADKEEP) {
+                let mut p = [0u8; 100];
+                let k = path.len();
+                p[..k].copy_from_slice(path.as_bytes());
+                let _ = neo_rt::remove(disk, core::str::from_utf8(&p[..k]).unwrap_or(""));
+                continue 'again;
+            }
+        }
+        break;
+    }
+    back
 }
 
 /// GETENV <name>: the setting's text.

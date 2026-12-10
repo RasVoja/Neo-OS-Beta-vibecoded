@@ -27,6 +27,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         arch::exit_qemu(false);
         arch::halt()
     };
+    // The warm restart (kexec) needs the boot information again later.
+    if let Some(line) = arch::warm::remember(&info) {
+        kprintln!("{}", line);
+    }
 
     let mut usable: u64 = 0;
     for e in info.memory_map() {
@@ -56,7 +60,10 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     // ENVARC: follows once the disk is found.
     let (look, serbian) = boot_style(info.cmdline(), None);
     let now = clock::unix_seconds();
-    fbcon::init(look, bootline::pick(now, look, serbian), bootline::hello(now, look, serbian));
+    // The log at once for the text and test entries and `neo.log`; else
+    // the quiet screen (logo and bar), and Esc shows the log.
+    let verbose = info.cmdline().split(' ').any(|w| matches!(w, "neo.text" | "neo.test" | "neo.log"));
+    fbcon::init(look, bootline::pick(now, look, serbian), bootline::hello(now, look, serbian), verbose);
 
     init_bootfs(info.module());
 
@@ -474,6 +481,9 @@ fn self_test() {
     for _ in 0..15_000 {
         arch::delay_us(1_000);
     }
+    // Through the BIOS, so GRUB starts its first entry (the desk), not
+    // the self-test again.
+    arch::warm::use_firmware();
     arch::reset(false);
 }
 

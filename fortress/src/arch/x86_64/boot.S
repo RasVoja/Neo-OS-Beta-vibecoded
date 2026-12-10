@@ -103,6 +103,16 @@ long_mode:
     sub %rdi, %rcx
     xor %eax, %eax
     rep stosb
+
+    /* A clean copy of .data for the warm restart (warm.rs): the statics as
+       the loader put them, before kmain changes any. Only the boot page
+       tables above are already filled; the jump back fills them again. */
+    mov $__data_start, %rsi
+    mov $__kexec_stash, %rdi
+    mov $__data_end, %rcx
+    sub %rsi, %rcx
+    rep movsb
+
     mov %r12, %rdi
     mov %r13, %rsi
 
@@ -110,7 +120,74 @@ long_mode:
 2:  hlt
     jmp 2b
 
+/*
+ * The warm restart (kexec, warm.rs): Neo jumps back into its own entry
+ * without the firmware, so memory (and RAD:) stays as it was.
+ * %rdi = the Multiboot2 information Neo wrote for itself (below 4 GiB).
+ * Interrupts are off, the other processors stopped and the devices' DMA
+ * off. Puts .data back as the loader left it, drops to 32-bit protected
+ * mode with paging off (what a Multiboot2 loader hands over) and enters
+ * pvh_start32 as GRUB does. Runs identity mapped, in the first 1 GiB.
+ */
+    .section .text.boot, "ax"
+    .code64
+    .global warm_jump
+warm_jump:
+    cli
+    mov %rdi, %rbx
+    lgdt warm_gdt_ptr
+    /* CR4: only PAE (no PCID, global pages or others to trip on). */
+    mov $0x20, %eax
+    mov %rax, %cr4
+    /* .data as the loader left it. The stack may lie in .data (the boot
+       stack): nothing on it is needed after this. */
+    /* The boot stack's guard page is unmapped by now and only ever holds
+       zeros: copy around it. */
+    mov $__kexec_stash, %rsi
+    mov $__data_start, %rdi
+    mov $boot_stack_guard, %rcx
+    sub %rdi, %rcx
+    rep movsb
+    add $4096, %rsi
+    add $4096, %rdi
+    mov $__data_end, %rcx
+    sub %rdi, %rcx
+    rep movsb
+    /* Into 32-bit compatibility mode through the 32-bit code segment. */
+    pushq $0x18
+    lea 3f(%rip), %rax
+    pushq %rax
+    lretq
+    .code32
+3:  mov $0x10, %ax
+    mov %ax, %ds
+    mov %ax, %es
+    mov %ax, %ss
+    mov %ax, %fs
+    mov %ax, %gs
+    mov %cr0, %eax                  /* paging off: long mode ends */
+    and $0x7FFFFFFF, %eax
+    mov %eax, %cr0
+    mov $0xC0000080, %ecx           /* EFER.LME off */
+    rdmsr
+    and $~(1 << 8), %eax
+    wrmsr
+    mov $0x36d76289, %eax           /* as a Multiboot2 loader */
+    jmp pvh_start32
+    .code64
+
     .section .rodata
+    .p2align 3
+warm_gdt:
+    .quad 0
+    .quad 0x00AF9A000000FFFF        /* 0x08: 64-bit code */
+    .quad 0x00CF92000000FFFF        /* 0x10: data */
+    .quad 0x00CF9A000000FFFF        /* 0x18: 32-bit code */
+warm_gdt_end:
+warm_gdt_ptr:
+    .word warm_gdt_end - warm_gdt - 1
+    .quad warm_gdt
+
     .p2align 3
 boot_gdt:
     .quad 0

@@ -1634,7 +1634,10 @@ fn neo_box_at() -> Rect {
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
 /// First steps starts the tour again (step 142).
-const MENU_ITEMS: [(&str, &str); 12] = [
+/// Restart (BIOS): the firmware restarts the PC (a cold restart);
+/// the plain Restart jumps back into Neo without it, so RAD: stays (the
+/// warm restart, docs/RAD.md). Its row is under Restart.
+const MENU_ITEMS: [(&str, &str); 13] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
     ("Pomoć", "Help"),
@@ -1647,6 +1650,7 @@ const MENU_ITEMS: [(&str, &str); 12] = [
     ("Ponovo pokreni", "Restart"),
     ("Laku noć", "Shut down"),
     ("Efekti", "Effects"),
+    ("Ponovo (BIOS)", "Restart (BIOS)"),
 ];
 const ITEM_H: i32 = 26;
 const TOUR_ITEM: usize = 3;
@@ -1661,20 +1665,18 @@ const RESTART_ITEM: usize = 9;
 /// Effects (step 426): the next profile. Shown in the menu's first row, so
 /// every other item keeps its place on the screen.
 const EFFECTS_ITEM: usize = 11;
+/// Restart through the BIOS (the firmware), below Restart.
+const FULL_RESTART_ITEM: usize = 12;
+/// The items row by row: Effects first, Restart, Restart (BIOS)
+/// and Shut down last.
+const MENU_ORDER: [usize; 13] =
+    [EFFECTS_ITEM, 0, 1, 2, 3, 4, 5, 6, 7, 8, RESTART_ITEM, FULL_RESTART_ITEM, RESTART_ITEM + 1];
 /// The row an item is drawn in, and the item in a row.
 fn menu_row(i: usize) -> usize {
-    if i == EFFECTS_ITEM {
-        0
-    } else {
-        i + 1
-    }
+    MENU_ORDER.iter().position(|&k| k == i).unwrap_or(i)
 }
 fn row_item(r: usize) -> usize {
-    if r == 0 {
-        EFFECTS_ITEM
-    } else {
-        r - 1
-    }
+    MENU_ORDER[r]
 }
 fn menu_at() -> Rect {
     (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
@@ -1698,8 +1700,8 @@ fn menu(s: &Screen) {
     s.frame(x, y, w, h, pal().line);
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
         let iy = y + 4 + menu_row(i) as i32 * ITEM_H;
-        if menu_row(i) == MENU_ITEMS.len() - 2 {
-            // Restart and Shut down, apart from the rest.
+        if i == RESTART_ITEM {
+            // Restart, Restart (BIOS) and Shut down, apart from the rest.
             s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
         }
         if roots::on() {
@@ -1775,6 +1777,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::SysInfo,
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Neo(RESTART_ITEM),
+            MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
         ],
     ),
@@ -4504,6 +4507,13 @@ fn neo_main() -> i64 {
                                     dog.say("Vidimo se odmah!", "See you in a moment!");
                                     add(union(dog_at(), bubble_at()));
                                     let _ = neo_rt::restart(FOCUS);
+                                }
+                                Some(FULL_RESTART_ITEM) => {
+                                    // Through the firmware, as a cold restart:
+                                    // RAD: may not come back on every PC.
+                                    dog.say("Vidimo se, idem preko BIOS-a!", "See you, through the BIOS!");
+                                    add(union(dog_at(), bubble_at()));
+                                    let _ = neo_rt::restart_full(FOCUS);
                                 }
                                 Some(_) => {
                                     // Neo DOS ends; the kernel then stops us with a good night.

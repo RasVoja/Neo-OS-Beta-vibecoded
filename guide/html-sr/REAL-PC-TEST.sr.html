@@ -1950,6 +1950,81 @@ kad klikneš ploču</td>
 na tvom PC-ju još ne pamti (memorija se briše), BOOTLOG rad to kaže; 3)
 SETENV kbd cyr vraća ćirilicu ručno; 4) GRUB sam diže prvu stavku; 5)
 Gramofon piše ćirilicom.</p>
+<h2 id="4ai-topli-restart-kexec-i-rad-10-decembar-2026-korak-616">4ai.
+Topli restart (kexec) i RAD: (10. decembar 2026, korak 616)</h2>
+<p>Tvoj PC briše memoriju kad ga BIOS restartuje, pa se Neo sada
+restartuje <strong>bez BIOS-a</strong>: skoči nazad u sebe i memorija
+ostaje. Ova lista kaže da li to radi na tvom WRX80.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>U Neo DOS-u: <code>write rad:proba.txt zdravo</code>, pa Neo meni ›
+Ponovo pokreni</td>
+<td>nema ASUS logoa ni GRUB menija: ekran ide pravo na Neo boot log i
+radni sto, mnogo brže nego pre</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>type rad:proba.txt</code></td>
+<td><code>zdravo</code> (RAD: se vratio)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>BOOTLOG warm</code> i <code>BOOTLOG rad</code></td>
+<td><em>Warm start: Neo jumped back into itself without the BIOS
+(kexec)</em> i <em>RAD: came back after the restart: 1 file, 6
+bytes</em>; slikaj</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Miš, tastatura, <code>USB</code>, <code>SOUND TEST</code> posle
+toplog restarta</td>
+<td>sve radi kao posle hladnog starta</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Shift + levi Alt + desni Alt (meki reset)</td>
+<td>isti topli restart; <code>type rad:proba.txt</code> i dalje kaže
+<code>zdravo</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Neo meni › <strong>Ponovo (BIOS)</strong></td>
+<td>ASUS logo i GRUB se vraćaju (običan restart); RAD: je posle toga na
+tvom PC-ju verovatno prazan</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo DOS <code>RESTART FULL</code></td>
+<td>isto kao 6</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Samo ako 1 da crn ekran ili stoji duže od 30 sekundi: drži dugme za
+struju, pokreni ponovo i izaberi GRUB stavku <strong>restart through the
+BIOS (if the warm restart freezes)</strong></td>
+<td>sve kao pre ove promene; pošalji sliku zamrznutog ekrana</td>
+</tr>
+</tbody>
+</table>
+<p>Ako 1 zamrzne, pogledaj i u BIOS-u (ASUS WRX80 Creator, Advanced
+mode) i javi šta piše, bez menjanja: Advanced › AMD CBS › UMC Common
+Options › DDR4 Common Options › <strong>Memory Clear</strong>,
+<strong>TSME</strong> i <strong>Data Scramble</strong>; Boot ›
+<strong>Fast Boot</strong>. Oni menjaju samo restart kroz BIOS, ne
+topli, ali nam kažu zašto se memorija briše.</p>
+<p>Isto kao lista: 1) Restart bez ASUS logoa; 2) RAD: fajl se vraća; 3)
+BOOTLOG kaže topli start i RAD: se vratio; 4) miš, tasteri, USB i zvuk
+rade posle; 5) Shift+Alt+Alt radi isto; 6) Ponovo (BIOS) pokazuje logo;
+7) RESTART FULL isto; 8) ako zamrzne: ugasi, GRUB stavka 4, slika.</p>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/dijana/svg/dijana.svg" alt="Dijana, the Neo Boing Platinum OS logo" width="180"></p>
+<p align="center"><img src="assets/logo/A-lockup-lat.svg" alt="Neo Boing Platinum OS logo: Dijana in the platinum seal" width="420"></p>
 
 # Neo Boing Platinum OS
 
@@ -11,6 +11,8 @@
 Neo Boing Platinum OS (NBPOS) is an operating system with a human face: one system that is the same for a child, an adult and a professional. It is meant to be the only computer in the house, covering mail, web, office, photos, music, learning, games and retro, with no account and no telemetry.
 
 **Dijana**, the resident who lives on the desktop, is the system's logo for now. She appears on the demo pages and in the videos. Her art is in [assets/dijana/](assets/dijana/).
+
+The **logo** is Dijana in a platinum seal with a blue orbit (variants, Cyrillic version and boot screen: [docs/LOGO.md](docs/LOGO.md)).
 
 **The system stands on its own.** Its first release, **Neo Boing Platinum OS Lite**, is built for ordinary computers that exist today: generic **x86_64 PCs** and **ARM boards**. No special hardware is needed. A separate *concept computer* (concept hardware) is described briefly at the end of this page as an optional idea for the future; it is not needed to build, run or use the system.
 
@@ -215,7 +217,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | [docs/KIDS.md](docs/KIDS.md) | Neo Boing Platinum OS Lite for children |
 | [docs/RAD.md](docs/RAD.md) | RAD: in the base version |
 | [docs/AMIGA.md](docs/AMIGA.md), [docs/CLASSIC-MAC.md](docs/CLASSIC-MAC.md), [docs/MORPHOS.md](docs/MORPHOS.md), [docs/ATARI.md](docs/ATARI.md), [docs/BEOS-HAIKU.md](docs/BEOS-HAIKU.md), [docs/RISC-OS.md](docs/RISC-OS.md), [docs/SYSTEM7-REFERENCE.md](docs/SYSTEM7-REFERENCE.md) | Ideas and software taken from other systems |
-| [docs/RESIDENTS.md](docs/RESIDENTS.md), [docs/MASCOT.md](docs/MASCOT.md) | Residents: Dijana, and our own second one to come |
+| [docs/RESIDENTS.md](docs/RESIDENTS.md), [docs/MASCOT.md](docs/MASCOT.md) | Residents: Dijana, plus Mangalica piglet, Cat and Chimpanzee to pick in the menu |
 | [docs/DREAMCATCHER.md](docs/DREAMCATCHER.md), [docs/TOGETHER.md](docs/TOGETHER.md), [docs/EVERYDAY-APPS.md](docs/EVERYDAY-APPS.md), [docs/PLAN9.md](docs/PLAN9.md) | New on 28 November 2026: **DreamCatcher** ("Every idea has its place": mind map, notes, tasks), **Channel** (YouTube without adverts, FreeTube), Meeting (Jitsi), Broadcast (OBS), Decks (Mixxx), SchoolDesk, Weather, Collection, VideoCraft; **Smart Drop**; accessibility and Gen Z sections in [UNIQUE-FEATURES](docs/UNIQUE-FEATURES.md); homage to **Plan 9** (Neo Plumber, `p9fs`, namespaces); **School Bell**, a homage to the ZX Spectrum |
 | [docs/MODERN-OS.md](docs/MODERN-OS.md) | New on 29 November 2026: **modern rivals** researched (FlowOS, HexOS, AnyVM, Friend OS and the "Anywhere OS", Redox, Theseus, Fuchsia, Qubes OS, NixOS) and what NBPOS takes: **Window to my Neo** (your desk in a browser), **Home Server** with Buddy Backup, **Guests** (other free systems in one click), **Guardian**, **Neo Recipe**, **Trust colours**, the **permission card**, live captions and head pointer; steps 355 to 360 |
 | [docs/WRITE-SEND-TALK.md](docs/WRITE-SEND-TALK.md) | New on 28 November 2026: **write, send, talk**. Quill in three modes (plain text, Markdown, HTML) with export to HTML, PDF and EPUB; **Letter**, mail after YAM (Amiga) and Iris (MorphOS); **Talk**, chat and files on the local network with no account, after WookieChat; SchoolDesk on the school network |

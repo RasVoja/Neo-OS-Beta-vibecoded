@@ -12,6 +12,13 @@
 //! and filled again from the top, so the newest lines are always the ones
 //! to read.
 //!
+//! Quiet boot (2026-12-10): unless the boot line asks for the text
+//! (`neo.text`, `neo.test` or `neo.log`), the screen shows only the logo
+//! (variant C of assets/logo/), the name and a progress bar that moves
+//! with every line of the log. Esc, on any keyboard or the serial line,
+//! switches to the log as above, with everything printed so far. A panic
+//! always shows the log.
+//!
 //! The framebuffer may sit high in the address space (a 64-bit BAR of a
 //! graphics card), so it is mapped with `map_device_wc`, write-combining.
 
@@ -25,10 +32,14 @@ mod font;
 mod dijana;
 
 #[cfg(target_arch = "x86_64")]
+#[path = "logo64.rs"]
+mod logo;
+
+#[cfg(target_arch = "x86_64")]
 mod real {
     use core::sync::atomic::{AtomicBool, Ordering};
 
-    use super::{dijana, font};
+    use super::{dijana, font, logo};
 
     const CELL_W: u64 = 8;
     const CELL_H: u64 = 16;
@@ -116,10 +127,17 @@ mod real {
         line: &'static str,
         /// Dijana's words beside her picture.
         hello: &'static str,
+        /// The quiet boot screen (logo and bar) instead of the log.
+        quiet: bool,
+        /// Lines of the log since the start, for the bar.
+        lines: u64,
     }
 
     static mut SCREEN: Option<Screen> = None;
     static ON: AtomicBool = AtomicBool::new(false);
+    /// Esc was pressed: show the log at the next line (set from the
+    /// keyboard or an interrupt, acted on where the log is drawn).
+    static WANT_LOG: AtomicBool = AtomicBool::new(false);
 
     /// The kernel half of the work: map the framebuffer, draw the boot
     /// screen, show the log so far and keep showing new lines.
@@ -128,7 +146,7 @@ mod real {
     /// on a real PC the firmware's MTRRs leave it uncached, so each pixel
     /// was a trip of its own across the PCI Express link and a full
     /// 1920 x 1080 screen took a large part of a second (step 444).
-    pub fn init(look: u8, line: &'static str, hello: &'static str) {
+    pub fn init(look: u8, line: &'static str, hello: &'static str, verbose: bool) {
         let Some(fb) = crate::pvh::boot_framebuffer() else { return };
         if fb.kind != 1 || fb.bpp != 32 || fb.width < 320 || fb.height < 200 || fb.pitch < fb.width * 4 {
             return;
@@ -152,11 +170,17 @@ mod real {
                 look: look.min(3),
                 line,
                 hello,
+                quiet: !verbose,
+                lines: 0,
             })
         };
-        head();
-        clear_in();
-        replay(0);
+        if verbose {
+            head();
+            clear_in();
+            replay(0);
+        } else {
+            splash();
+        }
         ON.store(true, Ordering::Relaxed);
         crate::kprintln!(
             "Screen text: the log is drawn on the boot screen {}x{} (framebuffer at {:#x}, write-combining).",
@@ -177,9 +201,13 @@ mod real {
         s.look = look.min(3);
         s.line = line;
         s.hello = hello;
-        head();
-        clear_in();
-        replay(3000);
+        if s.quiet {
+            splash();
+        } else {
+            head();
+            clear_in();
+            replay(3000);
+        }
         ON.store(was, Ordering::Relaxed);
     }
 
@@ -350,6 +378,17 @@ mod real {
 
     fn draw(b: u8) {
         let Some(s) = screen() else { return };
+        if s.quiet {
+            if b == b'\n' {
+                s.lines += 1;
+                if esc_on_ps2() || WANT_LOG.swap(false, Ordering::Relaxed) {
+                    show_log();
+                } else {
+                    bar(s);
+                }
+            }
+            return;
+        }
         match b {
             b'\r' => {}
             b'\n' => {
@@ -396,6 +435,129 @@ mod real {
         }
     }
 
+    /// The quiet boot screen: the look's paper, the logo in the middle,
+    /// the name under it, the bar and the hint for Esc at the bottom.
+    fn splash() {
+        let Some(s) = screen() else { return };
+        let st = style(s);
+        fill_rows(s, 0, s.height, st.paper);
+        let scale = if s.height >= 900 {
+            4
+        } else if s.height >= 480 {
+            3
+        } else {
+            2
+        };
+        let lw = logo::W as u64 * scale;
+        let lx = s.width.saturating_sub(lw) / 2;
+        let ly = (s.height / 2).saturating_sub(lw / 2 + 64);
+        for py in 0..logo::H as u64 {
+            for px in 0..logo::W as u64 {
+                let i = logo::PIXELS[(py * logo::W as u64 + px) as usize] as usize;
+                if i == 0 {
+                    continue;
+                }
+                for sy in 0..scale {
+                    for sx in 0..scale {
+                        let (ax, ay) = (lx + px * scale + sx, ly + py * scale + sy);
+                        if ax < s.width && ay < s.height {
+                            put_pixel(s, ax, ay, logo::PALETTE[i]);
+                        }
+                    }
+                }
+            }
+        }
+        let name = "Neo Boing Platinum OS";
+        let y = ly + lw + 24;
+        text(s, s.width.saturating_sub(name.len() as u64 * 16) / 2, y, name, 2, st.title);
+        let len = s.line.chars().count() as u64;
+        text(s, s.width.saturating_sub(len * CELL_W) / 2, y + 40, s.line, 1, st.line);
+        let hint = "Esc: boot log \u{b7} dnevnik pokretanja";
+        let len = hint.chars().count() as u64;
+        text(s, s.width.saturating_sub(len * CELL_W) / 2, s.height.saturating_sub(32), hint, 1, st.line);
+        let (bx, by, bw, _) = bar_box(s);
+        // The frame of the bar, two pixels wide.
+        for y in [by, by + 1, by + 22, by + 23] {
+            for x in bx..bx + bw {
+                put_pixel(s, x, y, st.line);
+            }
+        }
+        for y in by..by + 24 {
+            for x in [bx, bx + 1, bx + bw - 2, bx + bw - 1] {
+                put_pixel(s, x, y, st.line);
+            }
+        }
+        bar(s);
+    }
+
+    /// Where the bar is: x, y, width and the number of segments in it.
+    fn bar_box(s: &Screen) -> (u64, u64, u64, u64) {
+        let bw = (s.width / 3).clamp(200, 640);
+        let segs = (bw - 8) / 20;
+        let bw = segs * 20 + 8;
+        let by = s.height.saturating_sub(s.height / 5).min(s.height.saturating_sub(80));
+        (s.width.saturating_sub(bw) / 2, by, bw, segs)
+    }
+
+    /// The bar's filling. How long the boot is is not known in advance,
+    /// so it fills as n / (n + 60) of the lines so far: always moving,
+    /// never full before the desk takes over. Every eighth segment is in
+    /// the colour of Dijana's scarf.
+    fn bar(s: &Screen) {
+        let (bx, by, _, segs) = bar_box(s);
+        let on = segs * s.lines / (s.lines + 60);
+        let tick = 0xC62828;
+        for n in 0..on {
+            let color = if n % 8 == 7 { tick } else { 0x3D8BFF_u32 };
+            let x0 = bx + 6 + n * 20;
+            for y in by + 6..by + 18 {
+                for x in x0..x0 + 16 {
+                    put_pixel(s, x, y, color);
+                }
+            }
+        }
+        flush();
+    }
+
+    /// From the quiet screen to the log: the head and all of the log so far.
+    fn show_log() {
+        let Some(s) = screen() else { return };
+        s.quiet = false;
+        head();
+        clear_in();
+        replay(0);
+    }
+
+    /// Esc: show the log (at the next line of it, where it is drawn).
+    /// True if the quiet screen was up, so the key needs no other use.
+    pub fn reveal() -> bool {
+        let quiet = ON.load(Ordering::Relaxed) && screen().is_some_and(|s| s.quiet);
+        if quiet {
+            WANT_LOG.store(true, Ordering::Relaxed);
+        }
+        quiet
+    }
+
+    /// Esc on a PS/2 keyboard (or a USB one the firmware shows as PS/2)
+    /// while the quiet screen is up. The keyboard service starts only
+    /// after the desk takes the screen, so until then the kernel may read
+    /// the controller itself; bytes from the mouse are left alone.
+    fn esc_on_ps2() -> bool {
+        let mut esc = false;
+        for _ in 0..16 {
+            // Safe: ports 0x60 and 0x64 are the keyboard controller's, and
+            // nobody else reads them before the keyboard service starts.
+            let status = unsafe { crate::arch::inb(0x64) };
+            // 0xFF: no controller; bit 0: a byte waits; bit 5: from the mouse.
+            if status == 0xFF || status & 1 == 0 || status & 0x20 != 0 {
+                break;
+            }
+            // 0x01 is Esc pressed in scan code set 1 (the controller translates).
+            esc |= unsafe { crate::arch::inb(0x60) } == 0x01;
+        }
+        esc
+    }
+
     /// One byte of kernel text.
     pub fn put(b: u8) {
         if ON.load(Ordering::Relaxed) {
@@ -414,6 +576,9 @@ mod real {
             return;
         }
         ON.store(false, Ordering::Relaxed);
+        if let Some(s) = screen() {
+            s.quiet = false;
+        }
         head();
         clear_in();
         replay(3000);
@@ -422,11 +587,11 @@ mod real {
 }
 
 #[cfg(target_arch = "x86_64")]
-pub use real::{init, put, restyle, resume, stop};
+pub use real::{init, put, restyle, resume, reveal, stop};
 
 #[cfg(not(target_arch = "x86_64"))]
 #[allow(dead_code)]
-pub fn init(_look: u8, _line: &'static str, _hello: &'static str) {}
+pub fn init(_look: u8, _line: &'static str, _hello: &'static str, _verbose: bool) {}
 #[cfg(not(target_arch = "x86_64"))]
 #[allow(dead_code)]
 pub fn restyle(_look: u8, _line: &'static str, _hello: &'static str) {}
@@ -436,3 +601,7 @@ pub fn put(_b: u8) {}
 pub fn resume() {}
 #[cfg(not(target_arch = "x86_64"))]
 pub fn stop() {}
+#[cfg(not(target_arch = "x86_64"))]
+pub fn reveal() -> bool {
+    false
+}

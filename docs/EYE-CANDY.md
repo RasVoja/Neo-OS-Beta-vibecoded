@@ -99,7 +99,7 @@ Legend for the profile columns: **C** = in Calm, **F** = in Full, **+** = Custom
 | E15 | **Blur behind** | Frosted glass behind menus, the Bar and panels; light on class 2, full on class 3 | C (2+) / F | 1 light, 2 full | medium–high | Aero Glass (Windows Vista, 2007); KWin Blur (KDE SC 4.4, 2010, *to be checked*); Deepin (2015, Frost look) |
 | E16 | **Background contrast** | Keeps text readable on glass, also with Cyrillic and thin fonts | with E15 | 1 | low | KWin Background Contrast (Plasma 5, *to be checked*) |
 | E17 | **Translucent Bar and menus** | Light see-through without blur | C | 1 | low | AmigaOS 4.1 transparent windows (2008, *to be checked*); Aero (2007) |
-| E18 | **MUI backgrounds** | Gradients, patterns or a picture per window or per group of buttons, chosen by the look or by the user | C (follows the look) | 0 | low | MUI (Stefan Stuntz, Amiga, 1993); MUI 4 alpha images and gradients (MorphOS 2.0, 2008, *to be checked*) |
+| E18 | **MUI backgrounds** | Gradients, patterns or a picture per window or per group of buttons, chosen by the look or by the user | C (follows the look) | 0 | low | MUI (Stefan Stuntz, Amiga, 1993); MUI 4 alpha blending and truecolor gradients (MorphOS, MUI 4 alpha 2005; checked 10 December 2026) |
 | E19 | **Button press and glow** | Buttons press in visibly; the default button glows softly in Full | C press / F glow | 0 | low | MUI image buttons (Amiga, 1993); the pulsing default button of Aqua (Mac OS X, 2001) |
 | E20 | **Smooth scrolling** | Lists and pages glide with the mouse wheel and touchpad, and stop when you stop | C | 0 | low | iPhone OS kinetic scrolling (2007); KDE smooth scrolling (Plasma 5, *to be checked*) |
 

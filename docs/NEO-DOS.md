@@ -30,6 +30,8 @@ Since step 146 (3 December 2026): **`SOUND`** (or `AUDIO`) shows the sound card 
 
 Since RAD: level 3 (3 December 2026): **`RAD:` survives `RESTART`** and every other restart Neo starts itself (not switching off). On a PC with no Neo disk yet, `SETENV SAVE` keeps the setting in `RAD:envarc/` too, so it comes back after the restart (`ENVARC: 1 setting came back from RAD: (kept over the restart)`); `RAD:s/startup-sequence`, if there, runs at start after DH0:'s. See [RAD.md](RAD.md). *Inspired by: RAD:, the recoverable RAM disk (Amiga, AmigaOS 1.3, 1988).*
 
+Since 10 December 2026 (step 616) `RESTART` is **warm** on x86_64: Neo jumps back into itself without the BIOS (kexec), so memory and `RAD:` stay even on PCs whose firmware clears memory (ECC boards). **`RESTART FULL`** (or `RESTART BIOS`) restarts through the BIOS, as the Neo menu's *Restart (BIOS)* does. When DH0: is a Neo disk, Neo DOS also writes `RAD:` to `DH0:radkeep/` when it ends and puts it back at start if `RAD:` came back empty. See [RAD.md](RAD.md). *Inspired by: kexec (Linux, 2005).*
+
 Since step 373 (3 December 2026): **Neo DOS speaks the desk's language.** With `SETENV lang sr` (or the Bar's language button, step 615) `HELP` and the everyday answers come in Serbian: `nema.txt: nema takvog fajla`, `Upisano 6 bajtova u ram:a.txt`, `Doviđenja.`; with `cyr` the same in Cyrillic (`нема таквог фајла`), made from the Latin word by word, while commands, volumes, files and keys stay as they are (`DIR`, `DH0:`, `Home`). `en` and `both` keep English (a terminal line has room for one language). Not yet in Serbian: the rarer messages and the programs' own words. *Inspired by: Locale and its catalogs (AmigaOS 2.1, 1992), `LANG` in Unix shells (POSIX, 1988).*
 
 ## Planned: from AmigaDOS

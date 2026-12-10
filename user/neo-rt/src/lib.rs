@@ -328,6 +328,13 @@ pub fn restart(focus: Handle) -> Result<(), Error> {
     check(unsafe { syscall(43, focus, 1, 0, 0) }).map(|_| ())
 }
 
+/// As `restart`, but always through the firmware (BIOS/UEFI), never the
+/// warm jump that keeps memory: the Neo menu's "Restart (BIOS)" and
+/// Neo DOS `RESTART FULL`.
+pub fn restart_full(focus: Handle) -> Result<(), Error> {
+    check(unsafe { syscall(43, focus, 2, 0, 0) }).map(|_| ())
+}
+
 /// How busy the machine is: timer ticks since boot and how many found it
 /// idle, ticks a second, usable RAM and free RAM in 4 KiB frames, threads.
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]

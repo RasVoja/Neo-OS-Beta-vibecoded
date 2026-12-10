@@ -2,13 +2,13 @@
 
 **English** · [Srpski](ADVANCED.sr.md) · Plan, 28 November 2026.
 
-These eleven ideas came up in the discussion and are harder than most of the plan: some go deep into the start of the system, some need a lot of compatibility work. All are **[lite]** (software only, on ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is **2.0 material**; the others can come before 1.0 if time allows. Where a part already exists in the plan, the row says so and only the new part is counted.
+These eleven ideas came up in the discussion and are harder than most of the plan: some go deep into the start of the system, some need a lot of compatibility work. All are **[lite]** (software only, on ordinary x86_64 and ARM computers, no Neo hardware needed). X1 is in base Lite since 10 December 2026 (it was 2.0 material; it needs the Linux box first); the others can come before 1.0 if time allows. Where a part already exists in the plan, the row says so and only the new part is counted.
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
 
 | # | Feature in NBPOS | What it does | Inspired by (platform, year) | Also seen in |
 | --- | --- | --- | --- | --- |
-| X1 | **AxRT: AROS programs as Neo programs** (2.0) | AROS and AmigaOS programs **rebuilt from source** with the AxRT runtime run on Neo as ordinary programs, with no emulator: they open Neo windows and see Neo volumes. It is a faster road to the AmigaOS API layer (A1 in [AMIGA.md](AMIGA.md)); old 68k programs without source still run in FS-UAE (A8). AxRT is under the AROS Public License, so it ships as a separate program | AxRT, the AROS runtime for Linux (around 2019-2020; author and year to be checked); AROS hosted on Linux (1990s on) | Wine runs Windows programs without an emulator; Darling for macOS programs |
+| X1 | **AxRT: AROS programs as Neo programs** (base Lite) | AROS and AmigaOS programs **rebuilt from source** with the AxRT runtime run on Neo as ordinary programs, with no emulator: they open Neo windows and see Neo volumes. It is a faster road to the AmigaOS API layer (A1 in [AMIGA.md](AMIGA.md)); old 68k programs without source still run in FS-UAE (A8). AxRT is under the AROS Public License, so it ships as a separate program | AxRT, the AROS runtime for Linux (around 2019-2020; author and year to be checked); AROS hosted on Linux (1990s on) | Wine runs Windows programs without an emulator; Darling for macOS programs |
 | X2 | **Boot menu by holding a key** | Hold **Esc** (or both mouse buttons, the Amiga way, or a long press on touch) while the Neo splash shows: a menu with the start device, the previous system (A or B), **Safe start** (no start items, default theme, 1920x1080), **Show every line** (verbose start), **Start as last time it worked** and the Startup Editor (X3) | Amiga Early Startup Control, both mouse buttons at power-on (Kickstart 2.0, 1990); Mac Startup Manager, hold Option (Mac OS X era) | Windows F8 safe mode (Windows 95, 1995), GRUB menu with Shift |
 | X3 | **Neo Startup Editor** | The start of the system stays one readable text file, `S:Startup-Sequence`, plus `S:User-Startup` for the user's own lines. The editor shows each line as a row: what it mounts, which service or program it starts, **how many seconds it costs**, a switch to turn it off, *Start later* (after the desk is up) and drag to reorder. Every change is kept, so the boot menu can go back to the last start that worked | AmigaOS `S:Startup-Sequence` (1985), `User-Startup` and `WBStartup` (AmigaOS 2.0, 1990) | Windows msconfig (1998) and the Task Manager *Startup* tab (2012), `systemd-analyze` (2010), macOS Login Items |
 | X4 | **Stack & Tile** | Drag a window's tab onto another window and they become one window with two tabs (**Stack**); hold Super and push two windows together by an edge and they move and resize as one (**Tile**); a group can be saved with a Project. No tiling window manager needed, and nothing changes for those who never use it. Specified as H3 in [BEOS-HAIKU.md](BEOS-HAIKU.md); this step codes it | Haiku Stack & Tile (Haiku, 2010s; it began as a student project, detail to be checked); BeOS sliding window tabs (1990s) | Windows Snap (2009) and Snap Layouts (2021), macOS window tabs (2016), Fluxbox tabs |
@@ -30,7 +30,7 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 
 | Step | Work |
 | --- | --- |
-| 233 | AxRT as a separate program; three AROS programs rebuilt and running in Neo windows (2.0) |
+| 233 | AxRT as a separate program; three AROS programs rebuilt and running in Neo windows (base Lite, after the Linux box) |
 | 234 | Boot menu: hold-key check in the splash, safe start, verbose start, the previous system, *last time it worked* |
 | 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history |
 | 236 | Stack & Tile in the compositor and Neo Kit, groups saved with Projects |

@@ -3408,6 +3408,22 @@ The owner's test of list 4r on the Threadripper (WRX80).
 - About 20 hours.
 
 
+## Warm restart (kexec) and RAD: on the disk (10 December 2026, step 616)
+
+The owner's choice after the S-154 test: try kexec first; if it is not reliable on the WRX80, save RAD: to the disk at shut down. Both are built; the real PC decides which one carries RAD: there.
+
+| Part | Done |
+| --- | --- |
+| Warm restart | a soft restart (Neo menu, `RESTART`, Shift+Alt+Alt, Ctrl+Alt+Del) jumps back into Fortress without the firmware: INIT to the other processors, bus master off on every device but bridges and the graphics card, LAPIC timer masked, interrupts in service ended, I/O APIC masked, `.data` put back from the copy `boot.S` makes at boot, 32-bit protected mode with paging off, `pvh_start32` with a Multiboot2 block Neo wrote for itself (`neo.warm=N` on the command line) |
+| Through the BIOS | hard reset, `RESTART FULL`/`RESTART BIOS`, Neo menu and Neo pull-down **Restart (BIOS)** (Ponovo (BIOS)), the self-test's restart, GRUB entry 4 (`neo.restart=bios`) |
+| RAD: on DH0: | Neo DOS writes RAD: to `DH0:radkeep/` when it ends and puts it back at start if RAD: is empty, when DH0: is a Neo disk (up to 256 KiB a file) |
+| Tests | `scripts/test-boot-x86_64.sh`: a warm restart with `-no-reboot` (QEMU would stop on a firmware reset) with 4 processors, xHCI and HD audio; the RAD: level 3 test now goes through two warm restarts (`neo.warm=2`); `RESTART FULL` stops QEMU; the key and menu reset tests use `neo.restart=bios`. By hand: the ISO on UEFI (OVMF, GOP 1920x1080), the desk back after the jump |
+
+- Inspired by: kexec (Linux 2.6.13, 2005), the Amiga's warm reset with RAD: (AmigaOS 1.3, 1988), Windows 8 fast startup (2012).
+- Serbian angle: Dijana says *Vidimo se, idem preko BIOS-a!* on the full restart.
+- REAL-PC-TEST 4ai (SR+EN).
+- About 100 hours.
+
 ## Ten steps and the network (10 December 2026)
 
 The owner's order of 10 December 2026: the rest of 597, then 147, 438, 331, 333, 334, 335, 336, 339, 340, and the LAN and Wi-Fi drivers right after them as step 625 (the rule of 4 December 2026: a must, x86_64 first, then ARM). Three steps a round; each step is a first slice where the roadmap's item is large (Neo RTG is 20 person-months, the native file system 34).

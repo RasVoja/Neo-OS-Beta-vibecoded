@@ -213,6 +213,29 @@ pub fn init() -> (usize, usize) {
     (n, buses)
 }
 
+/// Before the warm restart (kexec): every device that can write to memory
+/// on its own (bus master) is told to stop, so nothing writes into the
+/// memory the next kernel hands out before its drivers reset the devices.
+/// Bridges keep forwarding (the next kernel's devices behind them need
+/// it) and the graphics card keeps showing the screen. Never waits for a
+/// lock: None when the list is busy. Returns how many were stopped.
+pub fn stop_dma() -> Option<usize> {
+    let list = FUNCTIONS.try_lock()?;
+    let mut stopped = 0;
+    for f in list.iter() {
+        let class = f.class >> 8;
+        if class >> 8 == 0x06 || class >> 8 == 0x03 {
+            continue;
+        }
+        let cmd = f.read(0x04) & 0xFFFF;
+        if cmd & 0x4 != 0 {
+            f.write(0x04, cmd & !0x4);
+            stopped += 1;
+        }
+    }
+    Some(stopped)
+}
+
 /// The graphics card the PCI bus shows (step 442): its vendor:device id
 /// and its largest memory BAR, the part of its memory (VRAM) the
 /// processor can reach. Found once at boot, before the desk draws, as
