@@ -25,7 +25,7 @@ The same as text: this look waits for step 374 (the Cyrillic layout and a font w
 - **All in Cyrillic, in this look only.** Picking the look switches the interface to `sr-Cyrl` and says so in one line, with a button *Back to my language* (in the language the user had before). Leaving the look puts the old language back. Files and documents are never changed.
 - **Our own drawings and our own words.** The idea comes from Serbian folk humour sites; we copy **no** text, picture, joke or dictionary entry from Srbovanje, Vukajlija or anywhere else. Every definition in the dictionary is written for Neo.
 - **Tone.** No flags, coats of arms, religious or political symbols, no real people, no jokes about other nations, regions or faiths. The joke is always on us and on computers.
-- **The piglet is a choice.** With the Mangalica piglet as your resident (step 617), the feast defaults to lamb or gibanica. Settings › Looks › *Feast* offers the piglet on the spit (default), a lamb, or *gibanica and proja* for those who do not eat meat or pork. The progress bar and the backdrop follow the choice.
+- **The piglet is a choice.** With the Mangalica piglet as your resident (step 621), the feast defaults to lamb or gibanica. Settings › Looks › *Feast* offers the piglet on the spit (default), a lamb, or *gibanica and proja* for those who do not eat meat or pork. The progress bar and the backdrop follow the choice.
 
 ## The parts (theme kit T1 to T12)
 

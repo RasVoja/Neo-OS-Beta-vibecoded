@@ -24,7 +24,7 @@ A package of animations, sounds and rules made with a tool from the Neo SDK. It 
 
 ## Pick your resident (10 December 2026)
 
-The owner chose **all three** proposals, with a choice in the menu. Steps 616 to 619 in [ROADMAP-1.0.md](ROADMAP-1.0.md), not coded yet.
+The owner chose **all three** proposals, with a choice in the menu. Steps 620 to 623 in [ROADMAP-1.0.md](ROADMAP-1.0.md), not coded yet.
 
 | Resident | Character | Serbian angle | Progress bar (PB7) |
 | --- | --- | --- | --- |
@@ -47,4 +47,4 @@ Crystal (AmigaOS 4 skin) © Nikola Tomić (DJ Nick, Nykk Deetronic), Deetronic D
 
 ## Order
 
-Resident framework with Dijana first; then the three residents of steps 617 to 619; licensed characters only after that, each with a written licence.
+Resident framework with Dijana first; then the three residents of steps 621 to 623; licensed characters only after that, each with a written licence.

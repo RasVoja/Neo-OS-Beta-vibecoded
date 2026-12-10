@@ -24,7 +24,7 @@ Paket animacija, zvukova i pravila napravljen alatom iz Neo SDK-a. Dobija samo d
 
 ## Izbor stanara (10. decembar 2026)
 
-Vlasnik je izabrao **sva tri** predloga, uz izbor u meniju. Koraci 616 do 619 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), još nisu kodirani.
+Vlasnik je izabrao **sva tri** predloga, uz izbor u meniju. Koraci 620 do 623 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), još nisu kodirani.
 
 | Stanar | Lik | Srpski ugao | Traka napretka (PB7) |
 | --- | --- | --- | --- |
@@ -47,4 +47,4 @@ Crystal (AmigaOS 4 skin) © Nikola Tomić (DJ Nick, Nykk Deetronic), Deetronic D
 
 ## Redosled
 
-Prvo okvir za stanare sa Dijanom; zatim tri stanara iz koraka 617 do 619; licencirani likovi tek posle toga, svaki uz pisanu licencu.
+Prvo okvir za stanare sa Dijanom; zatim tri stanara iz koraka 621 do 623; licencirani likovi tek posle toga, svaki uz pisanu licencu.
