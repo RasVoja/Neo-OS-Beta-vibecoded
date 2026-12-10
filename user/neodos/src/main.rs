@@ -1658,7 +1658,11 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 103] = [
+const COMMANDS: [&str; 107] = [
+    "gfx",
+    "fscheck",
+    "net",
+    "ping",
     "effects",
     "sound",
     "tour",
@@ -1936,6 +1940,13 @@ fn bootlog(arg: &str) {
 fn sound(arg: &str) {
     let arg = arg.trim();
     let is = |words: &[&str]| words.iter().any(|w| arg.eq_ignore_ascii_case(w));
+    // Sonic Weapon's profiles (step 331), kept in ENVARC:sound.
+    if is(&["studio", "everyday", "svakodnevno", "obicno"]) {
+        let studio = is(&["studio"]);
+        print_hw(if studio { neo_rt::HW_SOUND_STUDIO } else { neo_rt::HW_SOUND_EVERYDAY });
+        setenv(if studio { "save sound studio" } else { "save sound everyday" });
+        return;
+    }
     let which = if is(&["test", "chime", "play", "beep"]) {
         neo_rt::HW_CHIME
     } else if is(&["frula", "flute"]) {
@@ -1947,7 +1958,7 @@ fn sound(arg: &str) {
     } else if arg.is_empty() {
         neo_rt::HW_SOUND
     } else {
-        println!("SOUND [TEST | FRULA | KUCANJE | TRUBA]  (the sound card; TEST plays Neo's chime, the others the sounds of Ja volim Srbiju)");
+        println!("SOUND [TEST | FRULA | KUCANJE | TRUBA | STUDIO | EVERYDAY]  (the sound card; TEST plays Neo's chime, the others the sounds of Ja volim Srbiju; STUDIO the best mode, EVERYDAY 48 kHz 16 bits)");
         return;
     };
     let mut buf = [0u8; 1024];
@@ -1959,6 +1970,164 @@ fn sound(arg: &str) {
             }
         }
         Err(e) => println!("SOUND: cannot ask the kernel ({:?})", e),
+    }
+}
+
+/// Prints what the kernel says for `which` (kernel call 28), the
+/// `record` line left out.
+fn print_hw(which: u64) {
+    let mut buf = [0u8; 8192];
+    match neo_rt::hardware(KEYBOARD, which, &mut buf) {
+        Ok(n) => {
+            for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+                if !l.starts_with("record ") {
+                    println!("{}", l);
+                }
+            }
+        }
+        Err(e) => println!("Cannot ask the kernel ({:?})", e),
+    }
+}
+
+/// The card board's record (step 333): the value of `key`, 0 if missing.
+fn gfx_record(key: &str) -> u64 {
+    let mut buf = [0u8; 8192];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_GFX, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let Some(line) = text.lines().find(|l| l.starts_with("record ")) else { return 0 };
+    line.split(' ')
+        .filter_map(|w| w.split_once('='))
+        .find(|(k, _)| *k == key)
+        .and_then(|(_, v)| v.parse().ok())
+        .unwrap_or(0)
+}
+
+/// GFX (Neo RTG, steps 333 to 336): the card board; GFX MODES the modes
+/// and fallbacks; GFX PROFILE [EFFICIENT | PRO | HDR] the profiles, with
+/// the reason for every option that is greyed. Inspired by: CyberGraphX
+/// and Picasso96 prefs (Amiga, 1995 and 1996), xrandr (X11, 2001).
+fn gfx(arg: &str) {
+    let arg = arg.trim();
+    let (first, rest) = arg.split_once(' ').map_or((arg, ""), |(a, b)| (a, b.trim()));
+    let is = |w: &[&str]| w.iter().any(|x| first.eq_ignore_ascii_case(x));
+    if arg.is_empty() {
+        print_hw(neo_rt::HW_GFX);
+        if let Some(p) = var_value(b"gfx").and_then(|t| core::str::from_utf8(t).ok()) {
+            println!("{} {}", tr("Profil ekrana:", "Screen profile:"), p);
+        }
+    } else if is(&["modes", "modovi", "rezolucije"]) {
+        print_hw(neo_rt::HW_GFX_MODES);
+    } else if is(&["profile", "profil"]) {
+        gfx_profile(rest);
+    } else {
+        println!("GFX [MODES | PROFILE [EFFICIENT | PRO | HDR]]  (the graphics card and the screen)");
+    }
+}
+
+/// The three screen profiles (step 335): what each would set, and why an
+/// option is greyed on this PC.
+fn gfx_profile(want: &str) {
+    let (hz, maxhz, bits, hdr, native, edid) = (
+        gfx_record("hz"),
+        gfx_record("maxhz"),
+        gfx_record("bits"),
+        gfx_record("hdr"),
+        gfx_record("native"),
+        gfx_record("edid"),
+    );
+    let pick = ["efficient", "pro", "hdr", "stedljivo", "štedljivo"].iter().position(|w| want.eq_ignore_ascii_case(w));
+    let profile = match pick {
+        Some(0) | Some(3) | Some(4) => "efficient",
+        Some(1) => "pro",
+        Some(2) => "hdr",
+        _ if want.is_empty() => "",
+        _ => {
+            println!("GFX PROFILE [EFFICIENT | PRO | HDR]");
+            return;
+        }
+    };
+    if profile == "hdr" && (hdr == 0 || native == 0) {
+        println!(
+            "{}",
+            tr(
+                "HDR je siv: treba monitor koji to kaže u EDID-u i Neo RTG-ov sopstveni drajver (korak 336).",
+                "HDR is greyed: it needs a monitor that says so in its EDID and Neo RTG's own driver (step 336)."
+            )
+        );
+        return;
+    }
+    if !profile.is_empty() {
+        let mut line = [0u8; 32];
+        let parts: [&[u8]; 2] = [b"save gfx ", profile.as_bytes()];
+        let mut n = 0;
+        for p in parts {
+            line[n..n + p.len()].copy_from_slice(p);
+            n += p.len();
+        }
+        setenv(core::str::from_utf8(&line[..n]).unwrap_or("save gfx efficient"));
+        if profile == "efficient" {
+            // Efficient keeps the eye candy calm (EFFECTS CALM).
+            neo_rt::set_effects(1, 0);
+        }
+    }
+    let now = var_value(b"gfx").and_then(|t| core::str::from_utf8(t).ok()).unwrap_or("pro");
+    println!("{} {}", tr("Profil:", "Profile:"), now);
+    let refresh = if maxhz > 0 { maxhz } else { hz };
+    let driver_sr = "treba Neo RTG-ov sopstveni drajver (korak 336)";
+    let driver_en = "needs Neo RTG's own driver (step 336)";
+    let rows: [(&str, &str, &str, bool, &str, &str); 6] = [
+        ("Osvežavanje", "Refresh", "", native != 0, driver_sr, driver_en),
+        ("Boja 30 bita", "30-bit colour", "", native != 0 && bits >= 10, driver_sr, driver_en),
+        (
+            "HDR",
+            "HDR",
+            "",
+            native != 0 && hdr != 0,
+            "monitor ne kaže HDR ili nema drajvera",
+            "the monitor says no HDR, or no driver yet",
+        ),
+        ("Celobrojno uvećanje", "Integer scaling", "", native != 0, driver_sr, driver_en),
+        ("Pun opseg RGB", "Full-range RGB", "", native != 0, driver_sr, driver_en),
+        ("Efekti po profilu", "Effects by profile", "", true, "", ""),
+    ];
+    for (sr, en, _, can, why_sr, why_en) in rows {
+        if can {
+            println!("  {:<22} {}", tr(sr, en).as_str(), tr("može", "available"));
+        } else {
+            println!("  {:<22} {} ({})", tr(sr, en).as_str(), tr("sivo", "greyed"), tr(why_sr, why_en));
+        }
+    }
+    println!(
+        "  {} {} Hz{}; {} {}.",
+        tr("Monitor:", "Monitor:"),
+        if refresh > 0 { refresh } else { 60 },
+        if edid == 0 { tr(" (pretpostavka, nema EDID-a)", " (assumed, no EDID)") } else { Txt::new() },
+        tr(
+            "Štedljivo: do 60 Hz, 24 bita, mirni efekti. Pro: najviše osvežavanje i boja koje monitor ima. HDR:",
+            "Efficient: up to 60 Hz, 24 bits, calm effects. Pro: the highest refresh and colour the monitor has. HDR:"
+        ),
+        tr("samo uz HDR monitor", "only with an HDR monitor")
+    );
+}
+
+/// FSCHECK [DH0:] (step 339): every file on the disk checked against
+/// the CRC-32 its header carries. Inspired by: DiskDoctor (Amiga, 1985),
+/// ZFS scrub (2005).
+fn fscheck() {
+    print_hw(neo_rt::HW_FSCHECK);
+}
+
+/// NET (step 617): the LAN and Wi-Fi controllers, the address by DHCP;
+/// NET PING asks the gateway. Inspired by: SANA-II and Roadshow (Amiga,
+/// 1992 and 2005), ipconfig (Windows NT, 1993).
+fn net(arg: &str) {
+    let arg = arg.trim();
+    if arg.eq_ignore_ascii_case("ping") || arg.eq_ignore_ascii_case("pinguj") {
+        print_hw(neo_rt::HW_NET_PING);
+    } else if arg.is_empty() {
+        print_hw(neo_rt::HW_NET);
+    } else {
+        println!("NET [PING]  (the network: LAN and Wi-Fi cards, the address; PING asks the gateway)");
     }
 }
 
@@ -2218,7 +2387,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32).",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, RESTART, VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2241,7 +2410,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32).",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, RESTART, VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -3464,44 +3633,9 @@ fn srbija() -> bool {
 /// The desk's number for *Ја волим Србију* (step 590).
 const SRBIJA_LOOK: u64 = 6;
 
-/// The joke dictionary (step 596, docs/SRBIJA-THEME.md): our own words,
-/// accepted by the owner on 3.12.2026, in Serbian Latin (the Cyrillic is
-/// made from it) with the English meaning. Nothing copied from other
-/// dictionaries. Inspired by: Serbian folk humour and wordplay.
-const RECNIK: [(&str, &str, &str); 8] = [
-    (
-        "polakorizacija",
-        "Optimizacija posle koje ništa nije brže, ali su svi mirniji.",
-        "An optimisation after which nothing is faster, but everyone feels calmer.",
-    ),
-    ("šajkačenje", "Kad računar radi sporo, ali dostojanstveno.", "When the computer works slowly, but with dignity."),
-    (
-        "kafeinstalacija",
-        "Instalacija koja traje tačno jednu tursku kafu.",
-        "An installation that lasts exactly one Turkish coffee.",
-    ),
-    (
-        "slava-režim",
-        "Režim spavanja u kome računar ne radi ništa, samo dočekuje goste.",
-        "A sleep mode in which the computer does nothing but welcome guests.",
-    ),
-    (
-        "ražnjoteka",
-        "Fascikla sa slikama sa svake porodične slave od 2003.",
-        "The folder that holds the photos of every family celebration since 2003.",
-    ),
-    (
-        "podbrekivanje",
-        "Dodavanje „bre” na kraj rečenice, da poruka o grešci zvuči ubedljivo.",
-        "Adding bre to the end of a sentence so that the error message sounds convincing.",
-    ),
-    (
-        "komšibut",
-        "Pokretanje toliko glasno da komšija zna da si budan.",
-        "A start-up so loud that the neighbour knows you are awake.",
-    ),
-    ("prasebajt", "Memorija koju zauzimaju slike pečenja.", "Memory taken up by pictures of roast."),
-];
+/// The joke dictionary (step 596): its words live in neo-rt, so the desk's
+/// Rečnik window (step 597) shows the same ones.
+const RECNIK: [(&str, &str, &str); neo_rt::recnik::COUNT] = neo_rt::recnik::WORDS;
 
 /// The words the user added with `RECNIK DODAJ` (step 596): DH0:s/recnik,
 /// one `word=meaning` a line, kept over a restart like ENVARC:.
@@ -3733,9 +3867,12 @@ fn bre() {
 /// Cyrillic names for the commonest commands (step 594): ДИР is DIR,
 /// ПОМОЋ is HELP; the Latin and English names still work.
 fn cyr_alias(cmd: &str) -> &str {
-    const ALIASES: [(&str, &str); 10] = [
+    const ALIASES: [(&str, &str); 12] = [
         ("дир", "dir"),
         ("помоћ", "help"),
+        // Step 597: the Latin name the greeting gives, with or without ć.
+        ("pomoć", "help"),
+        ("pomoc", "help"),
         ("тип", "type"),
         ("изглед", "lookmenu"),
         ("крај", "endcli"),
@@ -3746,7 +3883,8 @@ fn cyr_alias(cmd: &str) -> &str {
         ("рестарт", "restart"),
     ];
     let lower_eq = |a: &str| {
-        a.chars().count() == cmd.chars().count() && a.chars().zip(cmd.chars()).all(|(x, y)| x == lower_cyr(y))
+        a.chars().count() == cmd.chars().count()
+            && a.chars().zip(cmd.chars()).all(|(x, y)| x == lower_cyr(y) || y.to_lowercase().next() == Some(x))
     };
     ALIASES.iter().find(|(c, _)| lower_eq(c)).map_or(cmd, |(_, l)| l)
 }
@@ -4623,6 +4761,14 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         tour(arg);
     } else if is("sound") || is("audio") {
         sound(arg);
+    } else if is("gfx") || is("grafika") || is("screen") {
+        gfx(arg);
+    } else if is("fscheck") || is("fsck") {
+        fscheck();
+    } else if is("net") || is("mreza") || is("mreža") || is("network") {
+        net(arg);
+    } else if is("ping") {
+        net("ping");
     } else if is("grab") {
         grab(arg);
     } else if is("record") {
@@ -4976,6 +5122,17 @@ fn neo_main() -> i64 {
         println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
         shell.execute("rad:s/startup-sequence", &hist, 0);
     }
+    // Sonic Weapon's Studio profile, if it was chosen (step 331).
+    if var_value(b"sound").is_some_and(|t| t.eq_ignore_ascii_case(b"studio")) {
+        let mut buf = [0u8; 256];
+        let _ = neo_rt::hardware(KEYBOARD, neo_rt::HW_SOUND_STUDIO, &mut buf);
+    }
+    // In Serbian (the look Ја волим Србију, or SETENV SAVE lang sr) the
+    // greeting is said again in the user's language once ENV: is known
+    // (step 597): the first line comes before ENVARC: is read.
+    if dos_lang() >= 2 {
+        println!("{}", tr("Neo DOS 0.7. Otkucaj POMOĆ (HELP) za naredbe.", "Neo DOS 0.7. Type HELP for the commands."));
+    }
     // Ја волим Србију greets with the word of the day (step 596) and the
     // frula (step 595; SETENV SAVE zvuk off keeps it quiet).
     if srbija() {
@@ -5095,7 +5252,20 @@ fn setenv(arg: &str) {
         return;
     }
     if !save {
-        println!("{} = {} in ENV: until restart (SETENV SAVE {} {} keeps it)", name, text, name, text);
+        if dos_lang() >= 2 {
+            // Step 597: said in Serbian too (Cyrillic in the look).
+            println!(
+                "{} = {} {} (SETENV SAVE {} {} {})",
+                name,
+                text,
+                tr("u ENV: do restarta", ""),
+                name,
+                text,
+                tr("ga čuva", "")
+            );
+        } else {
+            println!("{} = {} in ENV: until restart (SETENV SAVE {} {} keeps it)", name, text, name, text);
+        }
         return;
     }
     {
@@ -5155,10 +5325,28 @@ fn in_memory_note() {
     static SAID: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
     if neo_rt::volume_in_memory(2) && !SAID.swap(true, core::sync::atomic::Ordering::Relaxed) {
         if envarc_on_rad() {
-            println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: is kept in RAD: too:");
-            println!("  it lasts over a restart Neo starts, not over switching off.");
+            println!(
+                "  {}",
+                tr(
+                    "Napomena: DH0: je u memoriji na ovom PC-ju (još nema Neo diska), pa se ENVARC: čuva i u RAD::",
+                    "Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: is kept in RAD: too:"
+                )
+            );
+            println!(
+                "  {}",
+                tr(
+                    "traje preko restarta koji Neo pokrene, ne preko gašenja.",
+                    "it lasts over a restart Neo starts, not over switching off."
+                )
+            );
         } else {
-            println!("  Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart.");
+            println!(
+                "  {}",
+                tr(
+                    "Napomena: DH0: je u memoriji na ovom PC-ju (još nema Neo diska), pa ENVARC: traje do restarta.",
+                    "Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart."
+                )
+            );
         }
     }
 }

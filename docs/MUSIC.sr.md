@@ -128,3 +128,7 @@ Zahtevi za zvuk koriste imena Sound Blaster kartica kao meru onoga što čujete:
 ## Konceptni hardver (odvojeno)
 
 > Zvučni čip na konceptnim računarima (Neo 500, 2000, 4000, NeoPocket; konceptni hardver, nije potreban) samo bi ubrzao ove programe ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
+
+## Stanje, 10. decembar 2026 (korak 331, prvi deo)
+
+`SOUND` pokazuje najbolji režim koji konverteri dele i da li je nešto uključeno u priključak; `SOUND STUDIO` svira u najboljem režimu (zasad do 96 kHz, 24 bita), `SOUND EVERYDAY` u 48 kHz, 16 bita; izbor se čuva u `ENVARC:sound`.

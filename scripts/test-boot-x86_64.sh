@@ -1177,6 +1177,31 @@ extra=""
 [ "$status" -eq 33 ] || fail "Help Recnik: exit status $status, expected 33"
 expect "^BOOT:> recnik dana"
 expect "^Word of the day: "
+# Step 438: View › Choose a look... opens the look chooser on the desk; a
+# click on ICE Look puts it on at once and Neo DOS keeps it in ENVARC:.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -260 -288}$click{sleep 0.5}{mouse_move 20 185}$click{sleep 1}$click{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "Look chooser: exit status $status, expected 33"
+expect "^BOOT:> setenv save look ice"
+expect "^Saved look=ice to ENVARC:"
+# Step 147: Neo DOS's window in front (its button on the Bar), then
+# Window › Widget or window: it becomes a widget; Neo DOS goes on.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "{mouse_move -170 280}$click{sleep 0.5}{mouse_move -150 -568}$click{sleep 0.5}{mouse_move 0 81}$click{sleep 1}echo widget ok\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Widget: exit status $status, expected 33"
+expect "^widget ok"
 # Step 422: Neo › Neo SysInfo with no BENCH marks yet types BENCH into Neo
 # DOS; when BENCH ends, the Neo SysInfo window opens with the bars.
 extra="-monitor unix:$sock,server,nowait"
@@ -1276,8 +1301,9 @@ extra=""
 [ "$status" -eq 33 ] || fail "SOUND: exit status $status, expected 33"
 expect "^Sound: HD Audio controller 8086:2668, codec 1af4:"
 expect "^Sound out: line out (rear green) (codec 0, pin 0x[0-9a-f]*) <- 0x[0-9a-f]* (converter), 48 kHz, 16 bits, stereo."
-expect "^Played Neo's chime: A, then E (0.6 s, 48 kHz)."
-expect "^SOUND \[TEST | FRULA | KUCANJE | TRUBA\]"
+expect "^Played Neo's chime: A, then E (0.6 s)."
+expect "^Sound mode: Everyday, 48 kHz, 16 bits"
+expect "^SOUND \[TEST | FRULA | KUCANJE | TRUBA | STUDIO | EVERYDAY\]"
 python3 - "$wav" <<'PY' || fail "SOUND TEST did not play the chime"
 import struct, sys, wave
 w = wave.open(sys.argv[1])
@@ -1293,6 +1319,59 @@ assert 0.4 * rate < loud[-1] - loud[0] < 0.9 * rate, ("the chime is not 0.6 s", 
 PY
 rm -f "$wav"
 grep -q "^Sound: no HD Audio controller." "$log" && fail "SOUND: the controller was not found"
+# Step 331: Sonic Weapon's Studio profile plays in the best mode the
+# converter takes (96 kHz with QEMU's codec); the chime still starts on A.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound studiosound testsoundendcli'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "SOUND STUDIO: exit status $status, expected 33"
+expect "^Sound profile: Studio, 96 kHz, 16 bits, stereo."
+expect "^Saved sound=studio to ENVARC:"
+expect "(converter), 96 kHz, 16 bits, stereo"
+python3 - "$wav" <<'PY' || fail "SOUND STUDIO did not play the chime"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(len(d) // 4)]
+loud = [i for i, x in enumerate(left) if abs(x) > 1000]
+assert loud, "silence"
+rate = w.getframerate()
+seg = left[loud[0]:loud[0] + rate // 10]
+f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
+assert 400 < f < 480, ("the first note is not A", f)
+PY
+rm -f "$wav"
+# Step 617: the network. QEMU's e1000e (Intel 82574L) on its user-mode
+# network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
+# older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's
+# EDID, GFX MODES lists its modes and the fallbacks, FSCHECK the disk.
+extra="-netdev user,id=n0 -device e1000e,netdev=n0"
+input='netnet pinggfxgfx modesgfx profilefscheckendcli'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "NET: exit status $status, expected 33"
+expect "^LAN: 8086:10d3 Intel 82574L (e1000e) at "
+expect "link up, 1000 Mb/s, address 10.0.2.15/24, gateway 10.0.2.2, DNS 10.0.2.3 (DHCP)."
+expect "^Gateway 10.0.2.2 is at 52:55:0a:00:02:02 (ARP)."
+expect "^Monitor: QEMU Monitor"
+expect "^Card: 1234:1111 "
+expect "^ 1024 x 768 "
+expect "^\*  800 x 600 "
+expect "^  HDR "
+expect "^FSCHECK DH0: "
+extra="-netdev user,id=n0 -device e1000,netdev=n0"
+input='netendcli'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "NET e1000: exit status $status, expected 33"
+expect "^LAN: 8086:100e Intel 82540EM (e1000) at .*address 10.0.2.15/24"
 # Step 595: the sounds of Ја волим Србију: the frula starts on D (1175
 # Hz), then the knock and the truba play.
 wav=$(mktemp --suffix=.wav)

@@ -23,6 +23,8 @@ mod cpufeat;
 mod diskfs;
 mod display;
 mod fbcon;
+#[cfg(target_arch = "x86_64")]
+mod gfx;
 mod grab;
 #[cfg(target_arch = "x86_64")]
 mod hda;
@@ -30,6 +32,8 @@ mod hda;
 mod hid;
 mod mem;
 mod memvol;
+#[cfg(target_arch = "x86_64")]
+mod net;
 #[cfg(target_arch = "x86_64")]
 mod nvme;
 #[cfg(target_arch = "x86_64")]

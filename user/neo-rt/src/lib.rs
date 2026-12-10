@@ -377,6 +377,19 @@ pub const HW_BENCH_CORES: u64 = 13;
 /// BENCH STANDARD (step 423): sysbench's cpu test (primes to 10000) on one
 /// and on every processor, "cores=N one=X all=Y" in events a second x 100.
 pub const HW_BENCH_PRIMES: u64 = 14;
+/// Neo RTG's card board (step 333): a `record key=value` line, then words.
+pub const HW_GFX: u64 = 15;
+/// The modes and fallbacks (step 334).
+pub const HW_GFX_MODES: u64 = 16;
+/// Sonic Weapon's profiles (step 331): Studio, the best mode; Everyday,
+/// 48 kHz and 16 bits.
+pub const HW_SOUND_STUDIO: u64 = 17;
+pub const HW_SOUND_EVERYDAY: u64 = 18;
+/// FSCHECK (step 339): every file on DH0: against its CRC-32.
+pub const HW_FSCHECK: u64 = 19;
+/// The network (step 617): NET, and NET PING to the gateway.
+pub const HW_NET: u64 = 20;
+pub const HW_NET_PING: u64 = 21;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -762,6 +775,61 @@ global_asm!(
     ".popsection",
     start = sym rust_start,
 );
+
+/// The joke dictionary of the look *Ја волим Србију* (steps 596 and 597),
+/// shared by Neo DOS (`RECNIK`) and the desk's Rečnik window.
+pub mod recnik {
+    /// How many of our own words there are.
+    pub const COUNT: usize = 8;
+    /// The joke dictionary (step 596, docs/SRBIJA-THEME.md): our own words,
+    /// accepted by the owner on 3.12.2026, in Serbian Latin (the Cyrillic is
+    /// made from it) with the English meaning. Nothing copied from other
+    /// dictionaries. Inspired by: Serbian folk humour and wordplay.
+    pub const WORDS: [(&str, &str, &str); COUNT] = [
+        (
+            "polakorizacija",
+            "Optimizacija posle koje ništa nije brže, ali su svi mirniji.",
+            "An optimisation after which nothing is faster, but everyone feels calmer.",
+        ),
+        (
+            "šajkačenje",
+            "Kad računar radi sporo, ali dostojanstveno.",
+            "When the computer works slowly, but with dignity.",
+        ),
+        (
+            "kafeinstalacija",
+            "Instalacija koja traje tačno jednu tursku kafu.",
+            "An installation that lasts exactly one Turkish coffee.",
+        ),
+        (
+            "slava-režim",
+            "Režim spavanja u kome računar ne radi ništa, samo dočekuje goste.",
+            "A sleep mode in which the computer does nothing but welcome guests.",
+        ),
+        (
+            "ražnjoteka",
+            "Fascikla sa slikama sa svake porodične slave od 2003.",
+            "The folder that holds the photos of every family celebration since 2003.",
+        ),
+        (
+            "podbrekivanje",
+            "Dodavanje „bre” na kraj rečenice, da poruka o grešci zvuči ubedljivo.",
+            "Adding bre to the end of a sentence so that the error message sounds convincing.",
+        ),
+        (
+            "komšibut",
+            "Pokretanje toliko glasno da komšija zna da si budan.",
+            "A start-up so loud that the neighbour knows you are awake.",
+        ),
+        ("prasebajt", "Memorija koju zauzimaju slike pečenja.", "Memory taken up by pictures of roast."),
+    ];
+
+    /// The day's word among ours: the same all day, another tomorrow
+    /// (Neo DOS counts the user's words too, the desk only ours).
+    pub fn of_day(unix_seconds: u64) -> usize {
+        ((unix_seconds / 86_400) % COUNT as u64) as usize
+    }
+}
 
 extern "Rust" {
     fn neo_main() -> i64;

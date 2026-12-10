@@ -128,3 +128,7 @@ The sound requirements use the Sound Blaster names as a measure of what you hear
 ## Concept hardware (separate)
 
 > A sound chip on the concept computers (Neo 500, 2000, 4000, NeoPocket; concept hardware, not needed) would only make these programs faster ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
+
+## State, 10 December 2026 (step 331, first part)
+
+`SOUND` shows the best mode the converters share and whether a jack is plugged in; `SOUND STUDIO` plays in the best mode (up to 96 kHz, 24 bits for now), `SOUND EVERYDAY` in 48 kHz, 16 bits; the choice is kept in `ENVARC:sound`.

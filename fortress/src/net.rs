@@ -1,0 +1,689 @@
+//! The network, the first slice (step 617, the owner's rule of 4 December
+//! 2026: LAN and Wi-Fi drivers for the board are a must, on x86_64 first,
+//! then on ARM).
+//!
+//! - Every network controller on the PCI bus is found and named: Ethernet
+//!   (class 02/00) and Wi-Fi (02/80), with the driver it needs and what is
+//!   still missing for it.
+//! - **LAN** works on the Intel e1000 family (82540, 82545, 82574, I217,
+//!   I218, I219: QEMU's network cards and many PC boards): a bootstrap
+//!   driver in the kernel, like the NVMe and sound ones, by polling. On
+//!   it a tiny IPv4 stack: ARP, DHCP for the address, and ICMP echo for
+//!   `NET PING`. The real stack (TCP:, UDP:, step 276) is a user-mode
+//!   service later.
+//! - **Wi-Fi** cards need their maker's firmware and WPA2/WPA3; they come
+//!   through the Linux driver box (iwlwifi, mt76, rtw89), the next part.
+//!
+//! Inspired by: the Amiga's SANA-II network drivers (1992), Roadshow
+//! (Amiga, 2005), lwIP (2001), the Linux e1000 driver (1999).
+
+use crate::mem::{frame, PAGE_SIZE};
+use crate::pci;
+use crate::sync::SpinLock;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt::Write;
+use core::ptr::{read_volatile, write_volatile};
+use core::sync::atomic::{fence, Ordering};
+
+// e1000 registers (Intel 8254x/8257x software developer's manuals).
+const CTRL: usize = 0x0000;
+const STATUS: usize = 0x0008;
+const EERD: usize = 0x0014;
+const ICR: usize = 0x00C0;
+const IMC: usize = 0x00D8;
+const RCTL: usize = 0x0100;
+const TCTL: usize = 0x0400;
+const TIPG: usize = 0x0410;
+const RDBAL: usize = 0x2800;
+const RDBAH: usize = 0x2804;
+const RDLEN: usize = 0x2808;
+const RDH: usize = 0x2810;
+const RDT: usize = 0x2818;
+const TDBAL: usize = 0x3800;
+const TDBAH: usize = 0x3804;
+const TDLEN: usize = 0x3808;
+const TDH: usize = 0x3810;
+const TDT: usize = 0x3818;
+const MTA: usize = 0x5200;
+const RAL0: usize = 0x5400;
+const RAH0: usize = 0x5404;
+
+const RX_N: usize = 32;
+const TX_N: usize = 8;
+const BUF: usize = 2048;
+
+/// What a network controller is, by its PCI id.
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    /// The e1000 driver here; `true` for the 82574 and later (e1000e),
+    /// whose EEPROM register is laid out differently.
+    E1000(bool),
+    /// Found and named; the driver comes later.
+    Later(&'static str),
+    Wifi(&'static str),
+}
+
+/// The name and kind of a network controller.
+fn known(id: u32, class: u32) -> (&'static str, Kind) {
+    let (vendor, device) = (id & 0xFFFF, id >> 16);
+    let later = Kind::Later;
+    match (vendor, device) {
+        (0x8086, 0x100E) => ("Intel 82540EM (e1000)", Kind::E1000(false)),
+        (0x8086, 0x100F) | (0x8086, 0x1004) | (0x8086, 0x1026) => ("Intel 8254x (e1000)", Kind::E1000(false)),
+        (0x8086, 0x10D3) => ("Intel 82574L (e1000e)", Kind::E1000(true)),
+        (0x8086, 0x153A) | (0x8086, 0x153B) => ("Intel I217 (e1000e)", Kind::E1000(true)),
+        (0x8086, 0x15A0..=0x15A3) => ("Intel I218 (e1000e)", Kind::E1000(true)),
+        (0x8086, 0x156F | 0x1570 | 0x15B7..=0x15BE | 0x15D6..=0x15D8 | 0x15E3 | 0x0D4C..=0x0D4F | 0x15F9..=0x15FC)
+        | (0x8086, 0x1A1E | 0x1A1F | 0x0DC5..=0x0DC8 | 0x550A..=0x550D) => ("Intel I219 (e1000e)", Kind::E1000(true)),
+        (0x8086, 0x1533 | 0x1536..=0x1538 | 0x157B | 0x157C) => ("Intel I210", later("igb, next part")),
+        (0x8086, 0x1539) => ("Intel I211", later("igb, next part")),
+        (0x8086, 0x15F2 | 0x15F3 | 0x0D9F | 0x125B..=0x125D | 0x3100 | 0x3102) => {
+            ("Intel I225/I226 2.5 GbE", later("igc, next part"))
+        }
+        (0x8086, 0x1528 | 0x1563 | 0x15D1 | 0x15FF | 0x1572 | 0x1581..=0x1584 | 0x1589 | 0x158A | 0x158B | 0x37D2) => {
+            ("Intel 10 GbE (X540, X550 or X710)", later("ixgbe or i40e, next part"))
+        }
+        (0x1D6A, _) => ("Marvell AQtion 10 GbE (AQC107 or AQC113)", later("atlantic, next part")),
+        (0x10EC, 0x8168 | 0x8161 | 0x8136) => ("Realtek RTL8111/8168 1 GbE", later("r8169, next part")),
+        (0x10EC, 0x8125 | 0x3000) => ("Realtek RTL8125 2.5 GbE", later("r8169, next part")),
+        (0x1AF4, 0x1000 | 0x1041) => ("virtio network card (QEMU)", later("virtio-net, next part")),
+        (0x8086, 0x2723) => ("Intel Wi-Fi 6 AX200", Kind::Wifi("iwlwifi, firmware iwlwifi-cc-a0")),
+        (0x8086, 0x2725) => ("Intel Wi-Fi 6E AX210", Kind::Wifi("iwlwifi, firmware iwlwifi-ty-a0-gf-a0")),
+        (0x8086, 0x272B) => ("Intel Wi-Fi 7 BE200", Kind::Wifi("iwlwifi, firmware iwlwifi-gl")),
+        (0x8086, 0x51F0 | 0x51F1 | 0x54F0 | 0x7AF0 | 0x7A70 | 0xA840 | 0x06F0 | 0x02F0 | 0xA0F0 | 0x34F0 | 0x43F0) => {
+            ("Intel Wi-Fi (CNVi, AX201 or AX211)", Kind::Wifi("iwlwifi, firmware by model"))
+        }
+        (0x8086, 0x2526 | 0x24FD | 0x24F3) => ("Intel Wireless-AC (9260, 8265 or 8260)", Kind::Wifi("iwlwifi")),
+        (0x14C3, 0x0608 | 0x0616 | 0x7961) => {
+            ("MediaTek Wi-Fi 6/6E (MT7921 or MT7922)", Kind::Wifi("mt7921e, firmware WIFI_RAM_CODE_MT7961"))
+        }
+        (0x10EC, 0xB852 | 0xC852 | 0x8852) => ("Realtek Wi-Fi 6 (RTL8852)", Kind::Wifi("rtw89, firmware rtw8852")),
+        (0x10EC, 0xC822 | 0xB822) => ("Realtek Wi-Fi 5 (RTL8822)", Kind::Wifi("rtw88, firmware rtw8822")),
+        (0x168C, _) | (0x17CB, _) => ("Qualcomm Atheros Wi-Fi", Kind::Wifi("ath9k, ath10k or ath11k")),
+        _ if class >> 8 == 0x0280 => ("Wi-Fi or other wireless", Kind::Wifi("driver by model")),
+        _ => ("network controller", later("not known yet")),
+    }
+}
+
+fn rd(regs: usize, off: usize) -> u32 {
+    unsafe { read_volatile((regs + off) as *const u32) }
+}
+fn wr(regs: usize, off: usize, v: u32) {
+    unsafe { write_volatile((regs + off) as *mut u32, v) }
+}
+
+fn zeroed(pages: usize) -> Option<u64> {
+    let p = if pages == 1 { frame::alloc() } else { frame::alloc_contiguous(pages) }?;
+    // RAM is identity mapped for the kernel.
+    unsafe { (p as *mut u8).write_bytes(0, pages * PAGE_SIZE as usize) };
+    Some(p)
+}
+
+/// One e1000 card, set up and running (by polling).
+struct E1000 {
+    regs: usize,
+    mac: [u8; 6],
+    rx_ring: u64,
+    rx_bufs: u64,
+    rx_next: usize,
+    tx_ring: u64,
+    tx_bufs: u64,
+    tx_next: usize,
+}
+
+impl E1000 {
+    fn init(f: &pci::Function, newer: bool) -> Result<E1000, &'static str> {
+        f.enable(0x6);
+        let bar = f.mem_bar(0).ok_or("no register block")?;
+        let regs = pci::map(bar)?;
+        // Reset; interrupts masked (this driver polls).
+        wr(regs, IMC, 0xFFFF_FFFF);
+        wr(regs, CTRL, rd(regs, CTRL) | 1 << 26);
+        crate::arch::delay_us(2_000);
+        wr(regs, IMC, 0xFFFF_FFFF);
+        let _ = rd(regs, ICR);
+        // Set link up, speed by itself; no link or PHY reset, no VLANs.
+        let ctrl = rd(regs, CTRL) & !(1 << 3 | 1 << 31 | 1 << 7 | 1 << 30);
+        wr(regs, CTRL, ctrl | 1 << 6 | 1 << 5);
+        // The address: the receive address register (the firmware loads
+        // it from the EEPROM), or the EEPROM itself.
+        let (lo, hi) = (rd(regs, RAL0), rd(regs, RAH0));
+        let mut mac = [lo as u8, (lo >> 8) as u8, (lo >> 16) as u8, (lo >> 24) as u8, hi as u8, (hi >> 8) as u8];
+        if mac == [0; 6] || mac == [0xFF; 6] {
+            for k in 0..3u32 {
+                let (shift, done) = if newer { (2, 1 << 1) } else { (8, 1 << 4) };
+                wr(regs, EERD, k << shift | 1);
+                let mut word = 0;
+                for _ in 0..10_000 {
+                    let v = rd(regs, EERD);
+                    if v & done != 0 {
+                        word = v >> 16;
+                        break;
+                    }
+                    crate::arch::delay_us(1);
+                }
+                mac[2 * k as usize] = word as u8;
+                mac[2 * k as usize + 1] = (word >> 8) as u8;
+            }
+        }
+        if mac == [0; 6] {
+            return Err("no hardware address");
+        }
+        wr(regs, RAL0, u32::from_le_bytes([mac[0], mac[1], mac[2], mac[3]]));
+        wr(regs, RAH0, u16::from_le_bytes([mac[4], mac[5]]) as u32 | 1 << 31);
+        for k in 0..128 {
+            wr(regs, MTA + 4 * k, 0);
+        }
+        let e = E1000 {
+            regs,
+            mac,
+            rx_ring: zeroed(1).ok_or("no memory")?,
+            rx_bufs: zeroed(RX_N * BUF / PAGE_SIZE as usize).ok_or("no memory")?,
+            rx_next: 0,
+            tx_ring: zeroed(1).ok_or("no memory")?,
+            tx_bufs: zeroed(TX_N * BUF / PAGE_SIZE as usize).ok_or("no memory")?,
+            tx_next: 0,
+        };
+        // Receive: 32 descriptors of 16 bytes, each a 2 KiB buffer.
+        for i in 0..RX_N {
+            let d = (e.rx_ring + 16 * i as u64) as *mut u64;
+            unsafe { d.write_volatile(e.rx_bufs + (i * BUF) as u64) };
+        }
+        wr(regs, RDBAL, e.rx_ring as u32);
+        wr(regs, RDBAH, (e.rx_ring >> 32) as u32);
+        wr(regs, RDLEN, (RX_N * 16) as u32);
+        wr(regs, RDH, 0);
+        wr(regs, RDT, (RX_N - 1) as u32);
+        // On, broadcasts too, 2 KiB buffers, the CRC stripped.
+        wr(regs, RCTL, 1 << 1 | 1 << 15 | 1 << 26);
+        wr(regs, TDBAL, e.tx_ring as u32);
+        wr(regs, TDBAH, (e.tx_ring >> 32) as u32);
+        wr(regs, TDLEN, (TX_N * 16) as u32);
+        wr(regs, TDH, 0);
+        wr(regs, TDT, 0);
+        // On, short packets padded, the collision values of the manual.
+        wr(regs, TCTL, 1 << 1 | 1 << 3 | 0x0F << 4 | 0x40 << 12);
+        wr(regs, TIPG, 0x0060_200A);
+        Ok(e)
+    }
+
+    /// Link up, and its speed in Mb/s.
+    fn link(&self) -> Option<u32> {
+        let s = rd(self.regs, STATUS);
+        (s & 2 != 0).then(|| match s >> 6 & 3 {
+            0 => 10,
+            1 => 100,
+            _ => 1000,
+        })
+    }
+
+    fn send(&mut self, frame: &[u8]) -> bool {
+        let i = self.tx_next;
+        let buf = self.tx_bufs + (i * BUF) as u64;
+        let n = frame.len().min(BUF);
+        unsafe {
+            core::ptr::copy_nonoverlapping(frame.as_ptr(), buf as *mut u8, n);
+            let d = (self.tx_ring + 16 * i as u64) as *mut u8;
+            (d as *mut u64).write_volatile(buf);
+            (d.add(8) as *mut u16).write_volatile(n.max(60) as u16);
+            // End of packet, insert the CRC, report status.
+            d.add(11).write_volatile(1 | 2 | 8);
+            d.add(12).write_volatile(0);
+        }
+        fence(Ordering::SeqCst);
+        self.tx_next = (i + 1) % TX_N;
+        wr(self.regs, TDT, self.tx_next as u32);
+        let status = (self.tx_ring + 16 * i as u64 + 12) as *const u8;
+        for _ in 0..100_000 {
+            if unsafe { status.read_volatile() } & 1 != 0 {
+                return true;
+            }
+            crate::arch::delay_us(1);
+        }
+        false
+    }
+
+    /// The next frame received, if one is there.
+    fn recv(&mut self, out: &mut [u8; BUF]) -> Option<usize> {
+        let i = self.rx_next;
+        let d = (self.rx_ring + 16 * i as u64) as *mut u8;
+        let status = unsafe { d.add(12).read_volatile() };
+        if status & 1 == 0 {
+            return None;
+        }
+        fence(Ordering::SeqCst);
+        let len = unsafe { (d.add(8) as *const u16).read_volatile() } as usize;
+        let len = len.min(BUF);
+        unsafe {
+            core::ptr::copy_nonoverlapping((self.rx_bufs + (i * BUF) as u64) as *const u8, out.as_mut_ptr(), len);
+            d.add(12).write_volatile(0);
+        }
+        self.rx_next = (i + 1) % RX_N;
+        wr(self.regs, RDT, i as u32);
+        Some(len)
+    }
+}
+
+/// One controller found on the bus.
+struct Found {
+    func: pci::Function,
+    name: &'static str,
+    kind: Kind,
+}
+
+/// The address the card got (DHCP).
+#[derive(Clone, Copy, Default)]
+struct Lease {
+    ip: [u8; 4],
+    mask: [u8; 4],
+    gateway: [u8; 4],
+    dns: [u8; 4],
+    server: [u8; 4],
+}
+
+struct Net {
+    found: Vec<Found>,
+    card: Option<(usize, E1000)>,
+    trouble: Option<&'static str>,
+    lease: Option<Lease>,
+    gateway_mac: Option<[u8; 6]>,
+}
+
+static NET: SpinLock<Option<Net>> = SpinLock::new(None);
+
+/// Finds every network controller and sets up the first e1000 one.
+/// Returns the boot log's lines (empty without a network controller).
+pub fn init() -> String {
+    let funcs = pci::find_all(|f| f.class >> 16 == 0x02);
+    let mut found = Vec::new();
+    for f in funcs {
+        let (name, kind) = known(f.id, f.class);
+        found.push(Found { func: f, name, kind });
+    }
+    let mut net = Net { found, card: None, trouble: None, lease: None, gateway_mac: None };
+    for (k, f) in net.found.iter().enumerate() {
+        if let Kind::E1000(newer) = f.kind {
+            match E1000::init(&f.func, newer) {
+                Ok(e) => {
+                    net.card = Some((k, e));
+                    break;
+                }
+                Err(e) => net.trouble = Some(e),
+            }
+        }
+    }
+    let mut text = String::new();
+    describe(&net, &mut text);
+    *NET.lock() = Some(net);
+    text
+}
+
+fn mac_text(m: &[u8; 6]) -> String {
+    alloc::format!("{:02x}:{:02x}:{:02x}:{:02x}:{:02x}:{:02x}", m[0], m[1], m[2], m[3], m[4], m[5])
+}
+fn ip_text(a: &[u8; 4]) -> String {
+    alloc::format!("{}.{}.{}.{}", a[0], a[1], a[2], a[3])
+}
+
+fn describe(net: &Net, t: &mut String) {
+    for (k, f) in net.found.iter().enumerate() {
+        let (vendor, device) = (f.func.id & 0xFFFF, f.func.id >> 16);
+        let place = alloc::format!("{:02x}:{:02x}.{}", f.func.bus, f.func.dev, f.func.func);
+        match f.kind {
+            Kind::Wifi(driver) => {
+                let _ = writeln!(
+                    t,
+                    "Wi-Fi: {:04x}:{:04x} {} at {}: found; it needs its maker's firmware ({}) and WPA2/WPA3, which come next (step 617, part 2).",
+                    vendor, device, f.name, place, driver
+                );
+            }
+            Kind::Later(driver) => {
+                let _ = writeln!(
+                    t,
+                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000 family today.",
+                    vendor, device, f.name, place, driver
+                );
+            }
+            Kind::E1000(_) => match &net.card {
+                Some((c, e)) if *c == k => {
+                    let link = match e.link() {
+                        Some(speed) => alloc::format!("link up, {} Mb/s", speed),
+                        None => String::from("no link (is the cable in?)"),
+                    };
+                    let _ = write!(
+                        t,
+                        "LAN: {:04x}:{:04x} {} at {}, MAC {}, {}",
+                        vendor,
+                        device,
+                        f.name,
+                        place,
+                        mac_text(&e.mac),
+                        link
+                    );
+                    match &net.lease {
+                        Some(l) => {
+                            let bits = l.mask.iter().map(|b| b.count_ones()).sum::<u32>();
+                            let _ = writeln!(
+                                t,
+                                ", address {}/{}, gateway {}, DNS {} (DHCP).",
+                                ip_text(&l.ip),
+                                bits,
+                                ip_text(&l.gateway),
+                                ip_text(&l.dns)
+                            );
+                        }
+                        None => {
+                            let _ = writeln!(t, ".");
+                        }
+                    }
+                }
+                _ => {
+                    let _ = writeln!(
+                        t,
+                        "LAN: {:04x}:{:04x} {} at {}: not set up ({}).",
+                        vendor,
+                        device,
+                        f.name,
+                        place,
+                        net.trouble.unwrap_or("another card is used")
+                    );
+                }
+            },
+        }
+    }
+}
+
+// The tiny stack: Ethernet, ARP, IPv4, UDP (DHCP) and ICMP (echo).
+const BROADCAST: [u8; 6] = [0xFF; 6];
+
+fn checksum(data: &[u8]) -> u16 {
+    let mut sum = 0u32;
+    for pair in data.chunks(2) {
+        sum += u16::from_be_bytes([pair[0], *pair.get(1).unwrap_or(&0)]) as u32;
+    }
+    while sum >> 16 != 0 {
+        sum = (sum & 0xFFFF) + (sum >> 16);
+    }
+    !(sum as u16)
+}
+
+/// An Ethernet frame around `payload`.
+fn ether(to: [u8; 6], from: [u8; 6], kind: u16, payload: &[u8]) -> Vec<u8> {
+    let mut f = Vec::with_capacity(14 + payload.len());
+    f.extend_from_slice(&to);
+    f.extend_from_slice(&from);
+    f.extend_from_slice(&kind.to_be_bytes());
+    f.extend_from_slice(payload);
+    f
+}
+
+/// An IPv4 packet around `payload`.
+fn ipv4(proto: u8, from: [u8; 4], to: [u8; 4], payload: &[u8]) -> Vec<u8> {
+    let len = 20 + payload.len();
+    let mut p = alloc::vec![0x45, 0, (len >> 8) as u8, len as u8, 0, 1, 0x40, 0, 64, proto, 0, 0];
+    p.extend_from_slice(&from);
+    p.extend_from_slice(&to);
+    let sum = checksum(&p);
+    p[10..12].copy_from_slice(&sum.to_be_bytes());
+    p.extend_from_slice(payload);
+    p
+}
+
+/// A UDP datagram (checksum 0: allowed on IPv4).
+fn udp(from: u16, to: u16, payload: &[u8]) -> Vec<u8> {
+    let len = 8 + payload.len();
+    let mut u = Vec::with_capacity(len);
+    u.extend_from_slice(&from.to_be_bytes());
+    u.extend_from_slice(&to.to_be_bytes());
+    u.extend_from_slice(&(len as u16).to_be_bytes());
+    u.extend_from_slice(&[0, 0]);
+    u.extend_from_slice(payload);
+    u
+}
+
+/// A DHCP message (RFC 2131): `kind` 1 discover, 3 request.
+fn dhcp(mac: [u8; 6], xid: u32, kind: u8, want: Option<([u8; 4], [u8; 4])>) -> Vec<u8> {
+    let mut d = alloc::vec![0u8; 240];
+    d[0] = 1; // request
+    d[1] = 1; // Ethernet
+    d[2] = 6;
+    d[4..8].copy_from_slice(&xid.to_be_bytes());
+    d[10] = 0x80; // answer by broadcast, we have no address yet
+    d[28..34].copy_from_slice(&mac);
+    d[236..240].copy_from_slice(&[99, 130, 83, 99]);
+    d.extend_from_slice(&[53, 1, kind]);
+    if let Some((ip, server)) = want {
+        d.extend_from_slice(&[50, 4]);
+        d.extend_from_slice(&ip);
+        d.extend_from_slice(&[54, 4]);
+        d.extend_from_slice(&server);
+    }
+    d.extend_from_slice(&[55, 3, 1, 3, 6, 255]);
+    d
+}
+
+/// Reads a DHCP answer for `xid`: its kind and the lease it offers.
+fn dhcp_answer(frame: &[u8], xid: u32) -> Option<(u8, Lease)> {
+    if frame.len() < 14 + 20 + 8 + 240 || frame[12..14] != [8, 0] || frame[23] != 17 {
+        return None;
+    }
+    let ihl = (frame[14] & 0xF) as usize * 4;
+    let u = &frame[14 + ihl..];
+    if u.len() < 8 + 240 || u16::from_be_bytes([u[2], u[3]]) != 68 {
+        return None;
+    }
+    let d = &u[8..];
+    if d[0] != 2 || u32::from_be_bytes([d[4], d[5], d[6], d[7]]) != xid {
+        return None;
+    }
+    let mut l = Lease { ip: [d[16], d[17], d[18], d[19]], ..Default::default() };
+    let mut kind = 0;
+    let mut at = 240;
+    while at + 1 < d.len() && d[at] != 255 {
+        if d[at] == 0 {
+            at += 1;
+            continue;
+        }
+        let (code, len) = (d[at], d[at + 1] as usize);
+        let v = &d[(at + 2).min(d.len())..(at + 2 + len).min(d.len())];
+        let four = |v: &[u8]| (v.len() >= 4).then(|| [v[0], v[1], v[2], v[3]]);
+        match code {
+            53 if !v.is_empty() => kind = v[0],
+            1 => l.mask = four(v).unwrap_or_default(),
+            3 => l.gateway = four(v).unwrap_or_default(),
+            6 => l.dns = four(v).unwrap_or_default(),
+            54 => l.server = four(v).unwrap_or_default(),
+            _ => {}
+        }
+        at += 2 + len;
+    }
+    Some((kind, l))
+}
+
+/// Waits up to `ms` for a frame `pick` accepts; answers ARP questions for
+/// our address on the way.
+fn wait_for<T>(e: &mut E1000, me: Option<[u8; 4]>, ms: u64, mut pick: impl FnMut(&[u8]) -> Option<T>) -> Option<T> {
+    let mut buf = [0u8; BUF];
+    for _ in 0..ms * 10 {
+        while let Some(n) = e.recv(&mut buf) {
+            let f = &buf[..n];
+            if let Some(ip) = me {
+                // Someone asks who has our address: we do.
+                if n >= 42 && f[12..14] == [8, 6] && f[20..22] == [0, 1] && f[38..42] == ip {
+                    let mut a = alloc::vec![0, 1, 8, 0, 6, 4, 0, 2];
+                    a.extend_from_slice(&e.mac);
+                    a.extend_from_slice(&ip);
+                    a.extend_from_slice(&f[22..28]);
+                    a.extend_from_slice(&f[28..32]);
+                    let asker = [f[6], f[7], f[8], f[9], f[10], f[11]];
+                    let mac = e.mac;
+                    e.send(&ether(asker, mac, 0x0806, &a));
+                    continue;
+                }
+            }
+            if let Some(v) = pick(f) {
+                return Some(v);
+            }
+        }
+        crate::arch::delay_us(100);
+    }
+    None
+}
+
+/// DHCP: discover, offer, request, acknowledge. Returns the lease.
+fn get_lease(e: &mut E1000) -> Result<Lease, &'static str> {
+    let xid = (crate::clock::unix_seconds() as u32) ^ 0x4E45_4F21;
+    let mac = e.mac;
+    let send = |e: &mut E1000, msg: Vec<u8>| {
+        let p = ipv4(17, [0; 4], [255; 4], &udp(68, 67, &msg));
+        e.send(&ether(BROADCAST, mac, 0x0800, &p))
+    };
+    for _ in 0..3 {
+        if !send(e, dhcp(mac, xid, 1, None)) {
+            return Err("the card did not send");
+        }
+        let Some(offer) = wait_for(e, None, 1_000, |f| dhcp_answer(f, xid).filter(|a| a.0 == 2).map(|a| a.1)) else {
+            continue;
+        };
+        send(e, dhcp(mac, xid, 3, Some((offer.ip, offer.server))));
+        if let Some((kind, lease)) = wait_for(e, None, 1_000, |f| dhcp_answer(f, xid).filter(|a| a.0 == 5 || a.0 == 6))
+        {
+            if kind == 6 {
+                return Err("the DHCP server said no");
+            }
+            return Ok(lease);
+        }
+    }
+    Err("no DHCP server answered")
+}
+
+/// ARP: the hardware address of `ip`.
+fn arp(e: &mut E1000, me: [u8; 4], ip: [u8; 4]) -> Option<[u8; 6]> {
+    let mut a = alloc::vec![0, 1, 8, 0, 6, 4, 0, 1];
+    a.extend_from_slice(&e.mac);
+    a.extend_from_slice(&me);
+    a.extend_from_slice(&[0; 6]);
+    a.extend_from_slice(&ip);
+    let mac = e.mac;
+    for _ in 0..3 {
+        e.send(&ether(BROADCAST, mac, 0x0806, &a));
+        let got = wait_for(e, Some(me), 500, |f| {
+            (f.len() >= 42 && f[12..14] == [8, 6] && f[20..22] == [0, 2] && f[28..32] == ip)
+                .then(|| [f[22], f[23], f[24], f[25], f[26], f[27]])
+        });
+        if got.is_some() {
+            return got;
+        }
+    }
+    None
+}
+
+/// Takes the network out of its lock for slow work (the lock is never
+/// held while waiting), and puts it back.
+fn with_net<T>(f: impl FnOnce(&mut Net) -> T) -> Option<T> {
+    let mut net = NET.lock().take()?;
+    let out = f(&mut net);
+    *NET.lock() = Some(net);
+    Some(out)
+}
+
+/// Gets an address by DHCP once, if a card is up and has a link.
+fn ensure_lease(net: &mut Net) -> Result<(), &'static str> {
+    if net.lease.is_some() {
+        return Ok(());
+    }
+    let Some((_, e)) = net.card.as_mut() else { return Err("no card Neo drives") };
+    if e.link().is_none() {
+        // A link can take a moment after the reset.
+        for _ in 0..30 {
+            crate::arch::delay_us(100_000);
+            if e.link().is_some() {
+                break;
+            }
+        }
+        if e.link().is_none() {
+            return Err("no link (is the cable in?)");
+        }
+    }
+    net.lease = Some(get_lease(e)?);
+    Ok(())
+}
+
+/// What `NET` shows (kernel call 28, `which` 20): every controller, and
+/// the address, asked for by DHCP the first time.
+pub fn listing() -> String {
+    let mut t = String::new();
+    let done = with_net(|net| {
+        if net.found.is_empty() {
+            t.push_str("Network: no network controller found on the PCI bus (USB ones come later).\n");
+            return;
+        }
+        let tried = net.card.is_some().then(|| ensure_lease(net));
+        describe(net, &mut t);
+        if let Some(Err(e)) = tried {
+            let _ = writeln!(t, "DHCP: {}.", e);
+        }
+    });
+    if done.is_none() {
+        t.push_str("Network: busy just now, or not started.\n");
+    }
+    t
+}
+
+/// `NET PING` (`which` 21): an echo to the gateway, and how long it took.
+pub fn ping() -> String {
+    let mut t = String::new();
+    let done = with_net(|net| {
+        if let Err(e) = ensure_lease(net) {
+            let _ = writeln!(t, "NET PING: {}.", e);
+            return;
+        }
+        let lease = net.lease.unwrap_or_default();
+        let Some((_, e)) = net.card.as_mut() else { return };
+        let gw = lease.gateway;
+        let mac = match net.gateway_mac {
+            Some(m) => m,
+            None => match arp(e, lease.ip, gw) {
+                Some(m) => {
+                    net.gateway_mac = Some(m);
+                    m
+                }
+                None => {
+                    let _ = writeln!(t, "NET PING: the gateway {} did not answer ARP.", ip_text(&gw));
+                    return;
+                }
+            },
+        };
+        let _ = writeln!(t, "Gateway {} is at {} (ARP).", ip_text(&gw), mac_text(&mac));
+        let mut icmp = alloc::vec![8, 0, 0, 0, 0x4E, 0x45, 0, 1];
+        icmp.extend_from_slice(b"Neo Boing Platinum OS ping, woof");
+        let sum = checksum(&icmp);
+        icmp[2..4].copy_from_slice(&sum.to_be_bytes());
+        let me = e.mac;
+        let start = crate::sched::TICKS.load(Ordering::Relaxed);
+        e.send(&ether(mac, me, 0x0800, &ipv4(1, lease.ip, gw, &icmp)));
+        let got = wait_for(e, Some(lease.ip), 1_000, |f| {
+            let ihl = (f.get(14).copied().unwrap_or(0) & 0xF) as usize * 4;
+            (f.len() >= 14 + ihl + 8
+                && f[12..14] == [8, 0]
+                && f[23] == 1
+                && f[14 + ihl] == 0
+                && f[14 + ihl + 4..14 + ihl + 6] == [0x4E, 0x45])
+            .then_some(())
+        });
+        let ms = (crate::sched::TICKS.load(Ordering::Relaxed) - start) * 1000 / crate::arch::HZ as u64;
+        match got {
+            Some(()) => {
+                let _ = writeln!(t, "Reply from {}: under {} ms.", ip_text(&gw), ms.max(10));
+            }
+            None => {
+                let _ = writeln!(t, "No echo from {} (ARP works, so the cable and the card do).", ip_text(&gw));
+            }
+        }
+    });
+    if done.is_none() {
+        t.push_str("Network: busy just now, or not started.\n");
+    }
+    t
+}

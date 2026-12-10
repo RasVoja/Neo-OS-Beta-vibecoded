@@ -59,3 +59,12 @@ About **20 person-months**: card board 2, modes and Settings 3, profiles 3, the 
 > **Concept hardware.** The VSA-6000 graphics chip of the Neo 500, 2000 and 4000 would be one more card on the card board, nothing more. None of it exists, and nothing above depends on it ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 
 See also [FEATURES.md](FEATURES.md), [MULTI-MONITOR.md](MULTI-MONITOR.md), [THEMES.md](THEMES.md), [FILESYSTEM.md](FILESYSTEM.md).
+
+## State, 10 December 2026
+
+| Step | Coded |
+| --- | --- |
+| 333 | `GFX` in Neo DOS: the card, the screen mode, the monitor's EDID (QEMU now; over the cable with the native driver), the GPU class |
+| 334 | `GFX MODES`: the monitor's modes and the three fallbacks; GRUB asks for 1920 x 1080, then 1024 x 768, 800 x 600 |
+| 335 | `GFX PROFILE EFFICIENT|PRO|HDR`: every option *available* or *greyed* with its reason |
+| 336 | first slice: the Intel Xe display's pipes read (never written) on an Arc card |

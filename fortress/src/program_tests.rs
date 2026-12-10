@@ -128,6 +128,24 @@ fn disk_write_test() -> Result<(), &'static str> {
     if diskfs::read_file("selftest/big.bin")? != big {
         return Err("a large file reads back wrong");
     }
+    // Steps 339 and 340: the files written carry a checksum, FSCHECK
+    // finds nothing damaged, and reading again uses the kept index
+    // instead of the disk's headers.
+    let (good, _, bad, old) = diskfs::check()?;
+    if good < 2 || !bad.is_empty() || old == 0 {
+        return Err("FSCHECK: checksums missing or a file damaged");
+    }
+    let scans = diskfs::scans();
+    for _ in 0..3 {
+        diskfs::read_file("selftest/big.bin")?;
+        diskfs::list()?;
+    }
+    if diskfs::scans() != scans {
+        return Err("the name index was not kept between reads");
+    }
+    if diskfs::crc32(b"123456789") != 0xCBF4_3926 {
+        return Err("CRC-32 is wrong");
+    }
     diskfs::delete_file("selftest/big.bin")?;
     diskfs::delete_file("selftest/note.txt")?;
     if diskfs::read_file("selftest/note.txt").is_ok() || diskfs::list()?.iter().any(|e| e.name.starts_with("selftest/"))

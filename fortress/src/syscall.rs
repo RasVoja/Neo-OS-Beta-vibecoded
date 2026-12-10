@@ -583,6 +583,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         12 => crate::hda::play(crate::hda::Tune::Truba),
         13 => crate::bench::cores(),
         14 => crate::bench::primes_events(),
+        15 => crate::gfx::board(false),
+        16 => crate::gfx::board(true),
+        17 => crate::hda::set_profile(crate::hda::Profile::Studio),
+        18 => crate::hda::set_profile(crate::hda::Profile::Everyday),
+        19 => crate::diskfs::check_text(),
+        20 => crate::net::listing(),
+        21 => crate::net::ping(),
         _ => return Err(ERR_NOT_FOUND),
     };
     #[cfg(not(target_arch = "x86_64"))]
@@ -598,7 +605,18 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
         }
         13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-        8..=12 => alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n"),
+        8..=12 | 17 | 18 => alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n"),
+        15 | 16 => {
+            let (w, h, pitch) = crate::display::mode();
+            alloc::format!(
+                "record id=0000:0000 w={} h={} bpp=32 pitch={} aperture=0 edid=0 hz=0 maxhz=0 bits=0 hdr=0 native=0 xe=0 class=0 classnow=0\nScreen: {} x {} (ramfb). Neo RTG on ARM comes after the PC (AMD64 first).\n",
+                w, h, pitch, w, h
+            )
+        }
+        19 => crate::diskfs::check_text(),
+        20 | 21 => alloc::string::String::from(
+            "Network on ARM comes later (AMD64 first; step 617 is the PC's LAN and Wi-Fi).\n",
+        ),
         _ => return Err(ERR_NOT_FOUND),
     };
     let n = text.len().min(len as usize);

@@ -66,3 +66,10 @@ After step 338 ([INSTALLER.md](INSTALLER.md), Neo for Retro PC):
 About **34 person-months**: the native file system 16 (steps 339 and 340), cache 3, protected system and user volumes 4, foreign and Amiga handlers 8, pluggable handlers and the installer rule 3.
 
 See also [FEATURES.md](FEATURES.md), [INSTALLER.md](INSTALLER.md), [ADVANCED.md](ADVANCED.md), [AMIGA.md](AMIGA.md), [GRAPHICS.md](GRAPHICS.md).
+
+## State, 10 December 2026
+
+| Step | Coded |
+| --- | --- |
+| 339 | on the disk's log (already copy-on-write): a CRC-32 in every new file's header, checked on reading; `FSCHECK` checks the whole disk |
+| 340 | the name index: a B-tree by name, read once, made again after a write |

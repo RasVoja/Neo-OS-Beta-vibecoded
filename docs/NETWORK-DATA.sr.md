@@ -66,3 +66,15 @@ AmigaOS je držao drajvere uređaja u `DEVS:` i pokretao uređaj tek kad se *mon
 6. Syncthing, KDE Connect i LocalSend kao Flatpak programi sa Neo imenima; zatim lokalni WebDAV prekidač i serverski paket.
 
 Povezane strane: [FEATURES.sr.md](FEATURES.sr.md) · [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) · [AMIGA.sr.md](AMIGA.sr.md) · [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md) · [RISC-OS.sr.md](RISC-OS.sr.md) · [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md)
+
+## LAN i Wi-Fi, korak 617 (10. decembar 2026, prvi deo)
+
+| Deo | Stanje |
+| --- | --- |
+| Svaki mrežni čip | pronađen i imenovan u `NET` (Intel, Marvell AQtion, Realtek, MediaTek, Qualcomm, virtio) |
+| Intel e1000 porodica (82540, 82545, 82574, I217, I218, I219) | radi: veza, DHCP, ARP, `NET PING` |
+| Intel I210/I211/I225/I226, X540/X550/X710, Marvell AQtion (WRX80 Creator R2.0), Realtek | drugi deo |
+| Wi-Fi (Intel AX200/AX210/BE200, MediaTek MT7921/22, Realtek RTL8852, Qualcomm) | imenovan sa firmverom koji mu treba; drajver i WPA2/WPA3 kroz Linux kutiju u drugom delu |
+| ARM | `NET` kaže da dolazi posle PC-ja |
+
+Inspirisano: SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001).

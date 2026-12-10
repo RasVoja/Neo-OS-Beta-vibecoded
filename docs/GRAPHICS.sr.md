@@ -59,3 +59,12 @@ Oko **20 čovek-meseci**: karton kartice 2, režimi i Podešavanja 3, profili 3,
 > **Konceptni hardver.** Grafički čip VSA-6000 u Neo 500, 2000 i 4000 bio bi samo još jedna kartica na kartonu, ništa više. Ništa od toga ne postoji i ništa gore ne zavisi od toga ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [MULTI-MONITOR.sr.md](MULTI-MONITOR.sr.md), [THEMES.sr.md](THEMES.sr.md), [FILESYSTEM.sr.md](FILESYSTEM.sr.md).
+
+## Stanje, 10. decembar 2026
+
+| Korak | Kodirano |
+| --- | --- |
+| 333 | `GFX` u Neo DOS-u: karta, režim ekrana, EDID monitora (sada QEMU; preko kabla uz sopstveni drajver), GPU klasa |
+| 334 | `GFX MODES`: režimi monitora i tri rezervna; GRUB traži 1920 x 1080, pa 1024 x 768, 800 x 600 |
+| 335 | `GFX PROFILE EFFICIENT|PRO|HDR`: svaka opcija *može* ili *sivo* sa razlogom |
+| 336 | prvi deo: pipe-ovi Intel Xe ekrana pročitani (nikad upisani) na Arc karti |

@@ -66,3 +66,10 @@ Posle koraka 338 ([INSTALLER.sr.md](INSTALLER.sr.md), Neo for Retro PC):
 Oko **34 čovek-meseca**: nativni fajl sistem 16 (koraci 339 i 340), keš 3, zaštićeni sistemski i korisnički volumeni 4, strani i Amiga hendleri 8, hendleri kao moduli i pravilo instalera 3.
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md), [ADVANCED.sr.md](ADVANCED.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GRAPHICS.sr.md](GRAPHICS.sr.md).
+
+## Stanje, 10. decembar 2026
+
+| Korak | Kodirano |
+| --- | --- |
+| 339 | na dnevniku diska (već copy-on-write): CRC-32 u zaglavlju svakog novog fajla, proverava se pri čitanju; `FSCHECK` proverava ceo disk |
+| 340 | indeks imena: B-stablo po imenu, čita se jednom, pravi se ponovo posle pisanja |

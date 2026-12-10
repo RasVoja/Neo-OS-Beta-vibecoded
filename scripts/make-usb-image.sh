@@ -38,6 +38,9 @@ terminal_input console
 terminal_output console serial
 # Video drivers, so GRUB can set the screen mode Fortress asks for.
 insmod all_video
+# Neo RTG's fallbacks (step 334): Full HD first (what Fortress asks for),
+# then 1024 x 768 and 800 x 600, then whatever the card has.
+set gfxpayload=1920x1080x32,1024x768x32,800x600x32,auto
 # One second to pick another entry (any key stops the count); it was 3
 # seconds, the longest part of the boot on a fast PC (step 444).
 set timeout=1

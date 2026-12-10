@@ -71,6 +71,9 @@ const P_WIDGET_CAPS: u32 = 0x09;
 const P_PIN_CAPS: u32 = 0x0C;
 const P_CONNECTIONS: u32 = 0x0E;
 const P_OUT_AMP: u32 = 0x12;
+/// The rates and sample sizes a converter takes (section 7.3.4.7).
+const P_PCM: u32 = 0x0A;
+const GET_PIN_SENSE: u32 = 0xF09;
 
 // Widget types (bits 20 to 23 of the widget capabilities).
 const W_OUTPUT: u32 = 0;
@@ -78,12 +81,70 @@ const W_MIXER: u32 = 2;
 const W_SELECTOR: u32 = 3;
 const W_PIN: u32 = 4;
 
-/// 48 kHz, 16 bits, two channels: the stream format and converter format.
-const FORMAT_48K_16_STEREO: u16 = 0x0011;
-const RATE: usize = 48_000;
-/// The sound buffer: one second of 48 kHz stereo 16-bit (4 bytes a frame),
-/// in whole pages.
-const BUFFER_PAGES: usize = (RATE * 4).div_ceil(PAGE_SIZE as usize);
+/// The highest rate the Studio profile plays at for now (step 331): one
+/// second of it, 24 bits in 32-bit containers, fits the buffer; 192 kHz
+/// comes with the ring of buffers that refills (later in Sonic Weapon).
+const STUDIO_MAX_RATE: usize = 96_000;
+/// The sound buffer: one second at the highest rate, 8 bytes a frame (two
+/// 32-bit samples), in whole pages.
+const BUFFER_PAGES: usize = (STUDIO_MAX_RATE * 8).div_ceil(PAGE_SIZE as usize);
+
+/// The two profiles of Sonic Weapon (step 331, docs/MUSIC.md M8).
+/// Everyday: 48 kHz, 16 bits, what every codec plays. Studio: the best
+/// mode the converters share, found by asking them.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Profile {
+    Everyday,
+    Studio,
+}
+
+/// A stream format: rate, bits per sample (16, 20 or 24) and the format
+/// word the controller and the converter take.
+#[derive(Clone, Copy)]
+struct Mode {
+    rate: usize,
+    bits: u32,
+}
+
+impl Mode {
+    const EVERYDAY: Mode = Mode { rate: 48_000, bits: 16 };
+
+    /// The format word (section 3.7.1): base 48 kHz, its multiple, bits,
+    /// two channels.
+    fn word(self) -> u16 {
+        let mult: u16 = match self.rate {
+            192_000 => 3,
+            96_000 => 1,
+            _ => 0,
+        };
+        let bits: u16 = match self.bits {
+            24 => 3,
+            20 => 2,
+            _ => 1,
+        };
+        mult << 11 | bits << 4 | 1
+    }
+
+    /// Bytes a frame: two 16-bit samples, or two 32-bit containers.
+    fn frame_bytes(self) -> usize {
+        if self.bits > 16 {
+            8
+        } else {
+            4
+        }
+    }
+}
+
+/// The best mode a set of PCM capabilities allows (rates in bits 0 to 11,
+/// sizes in bits 16 to 20), up to `max_rate`.
+fn best_mode(pcm: u32, max_rate: usize) -> Mode {
+    let rate = [(10, 192_000), (8, 96_000), (6, 48_000)]
+        .iter()
+        .find(|&&(bit, r)| pcm & 1 << bit != 0 && r <= max_rate)
+        .map_or(48_000, |&(_, r)| r);
+    let bits = [(19, 24), (18, 20), (17, 16)].iter().find(|&&(bit, _)| pcm & 1 << bit != 0).map_or(16, |&(_, b)| b);
+    Mode { rate, bits }
+}
 /// The stream number the output stream and the converter share.
 const STREAM: u32 = 1;
 
@@ -123,6 +184,10 @@ pub struct Hda {
     /// headphones (front). All of them play at once, so the sound comes
     /// out wherever the speakers or headphones are plugged in.
     paths: [Option<Path>; 4],
+    /// What every converter on a way out can play (the PCM capabilities
+    /// they share), step 331.
+    pcm: u32,
+    profile: Profile,
 }
 
 fn reg8(regs: usize, off: usize) -> u8 {
@@ -241,6 +306,8 @@ impl Hda {
             codec_count: 0,
             present,
             paths: [None; 4],
+            pcm: u32::MAX,
+            profile: Profile::Everyday,
         };
         hda.start_rings()?;
         // The codecs the controller saw; if it saw none (some boards clear
@@ -266,7 +333,21 @@ impl Hda {
             });
         }
         for p in hda.paths.into_iter().flatten() {
+            // What the converter takes; a converter that says nothing
+            // leaves it to its function group (node 1 on most codecs).
+            let dac = p.nodes[p.len - 1] as u32;
+            let mut pcm = hda.param(p.codec, dac, P_PCM);
+            if pcm == 0 {
+                pcm = hda.param(p.codec, 1, P_PCM);
+            }
+            if pcm == 0 {
+                pcm = 1 << 6 | 1 << 17;
+            }
+            hda.pcm &= pcm;
             hda.open_path(p);
+        }
+        if hda.pcm == u32::MAX {
+            hda.pcm = 1 << 6 | 1 << 17;
         }
         Ok(hda)
     }
@@ -500,7 +581,7 @@ impl Hda {
             let _ = self.verb(cad, pin, SET_EAPD, 0x02);
         }
         let dac = p.nodes[p.len - 1] as u32;
-        let _ = self.verb(cad, dac, SET_FORMAT, FORMAT_48K_16_STEREO as u32);
+        let _ = self.verb(cad, dac, SET_FORMAT, self.mode().word() as u32);
         let _ = self.verb(cad, dac, SET_STREAM_CHANNEL, STREAM << 4);
     }
 
@@ -512,7 +593,9 @@ impl Hda {
         }
         let r = self.regs;
         let sd = self.out_sd;
-        let bytes = (BUFFER_PAGES * PAGE_SIZE as usize) as u32;
+        let mode = self.mode();
+        // One second at the mode's rate (the buffer holds that much).
+        let bytes = (mode.rate * mode.frame_bytes()) as u32;
         // Stream reset, then out of it.
         set8(r, sd + SD_CTL, 0);
         wait(10_000, || reg8(r, sd + SD_CTL) & 2 == 0);
@@ -537,7 +620,7 @@ impl Hda {
         set32(r, sd + SD_BDPU, (self.bdl >> 32) as u32);
         set32(r, sd + SD_CBL, bytes);
         set16(r, sd + SD_LVI, 1);
-        set16(r, sd + SD_FMT, FORMAT_48K_16_STEREO);
+        set16(r, sd + SD_FMT, mode.word());
         set8(r, sd + SD_STS, 0x1C);
         // The stream number in bits 20 to 23 of the control register.
         set8(r, sd + SD_CTL + 2, (STREAM << 4) as u8);
@@ -554,18 +637,20 @@ impl Hda {
     /// Writes `tune` into the sound buffer (one second at most), silence
     /// after it.
     fn render(&mut self, tune: Tune) {
-        let frames = BUFFER_PAGES * PAGE_SIZE as usize / 4;
-        let out = unsafe { core::slice::from_raw_parts_mut(self.buffer as *mut i16, frames * 2) };
+        let mode = self.mode();
+        let rate = mode.rate;
+        let frames = rate;
         let notes = tune.notes();
         let mut starts = [0usize; 16];
         let mut at = 0;
         for (k, n) in notes.iter().enumerate() {
             starts[k] = at;
-            at += RATE * n.ms as usize / 1000;
+            at += rate * n.ms as usize / 1000;
         }
         let end = at.min(frames);
         let mut k = 0;
-        for (i, pair) in out.chunks_exact_mut(2).enumerate() {
+        let wide = mode.frame_bytes() == 8;
+        for i in 0..frames {
             let v = if i >= end {
                 0
             } else {
@@ -573,16 +658,55 @@ impl Hda {
                     k += 1;
                 }
                 let n = notes[k];
-                let len = RATE * n.ms as usize / 1000;
-                sample(n, i - starts[k], len)
+                let len = rate * n.ms as usize / 1000;
+                sample(n, i - starts[k], len, rate)
             };
-            pair[0] = v as i16;
-            pair[1] = v as i16;
+            // The buffer holds BUFFER_PAGES pages; one second at `rate` in
+            // this mode fits (STUDIO_MAX_RATE, 8 bytes a frame).
+            unsafe {
+                if wide {
+                    // 20 and 24 bits sit at the top of a 32-bit container.
+                    let out = self.buffer as *mut i32;
+                    let w = (v as i32) << 16;
+                    out.add(2 * i).write(w);
+                    out.add(2 * i + 1).write(w);
+                } else {
+                    let out = self.buffer as *mut i16;
+                    out.add(2 * i).write(v as i16);
+                    out.add(2 * i + 1).write(v as i16);
+                }
+            }
         }
         fence(Ordering::SeqCst);
     }
 
-    fn describe(&self, out: &mut String) {
+    /// The mode the profile plays in now.
+    fn mode(&self) -> Mode {
+        match self.profile {
+            Profile::Everyday => Mode::EVERYDAY,
+            Profile::Studio => best_mode(self.pcm, STUDIO_MAX_RATE),
+        }
+    }
+
+    /// A new profile: every way out is set up again in its mode.
+    fn set_profile(&mut self, profile: Profile) {
+        self.profile = profile;
+        for p in self.paths.into_iter().flatten() {
+            self.open_path(p);
+        }
+    }
+
+    /// Whether something is plugged into the pin (jack sensing), if the
+    /// pin can tell.
+    fn plugged(&mut self, p: &Path) -> Option<bool> {
+        let pin = p.nodes[0] as u32;
+        if self.param(p.codec, pin, P_PIN_CAPS) & 1 << 2 == 0 {
+            return None;
+        }
+        self.verb(p.codec, pin, GET_PIN_SENSE, 0).map(|v| v & 1 << 31 != 0)
+    }
+
+    fn describe(&mut self, out: &mut String) {
         let _ = write!(out, "Sound: HD Audio controller {:04x}:{:04x}", self.pci_id & 0xFFFF, self.pci_id >> 16);
         for &v in &self.codecs[..self.codec_count] {
             let _ = write!(out, ", codec {:04x}:{:04x} ({})", v >> 16, v & 0xFFFF, codec_name(v));
@@ -591,14 +715,31 @@ impl Hda {
         if !self.has_out() {
             let _ = writeln!(out, "Sound out: no analog output pin with a converter found (HDMI or digital only).");
         }
-        for p in self.paths.iter().flatten() {
+        for p in self.paths.into_iter().flatten() {
             let kind = ["line out (rear green)", "speaker", "headphones (front)"][p.kind as usize];
             let _ = write!(out, "Sound out: {} (codec {}, pin {:#x})", kind, p.codec, p.nodes[0]);
             for &n in &p.nodes[1..p.len] {
                 let _ = write!(out, " <- {:#x}", n);
             }
-            let _ = writeln!(out, " (converter), 48 kHz, 16 bits, stereo.");
+            let m = self.mode();
+            let jack = match self.plugged(&p) {
+                Some(true) => ", plugged in",
+                Some(false) => ", nothing plugged in",
+                None => "",
+            };
+            let _ = writeln!(out, " (converter), {} kHz, {} bits, stereo{}.", m.rate / 1000, m.bits, jack);
         }
+        let best = best_mode(self.pcm, 192_000);
+        let studio = best_mode(self.pcm, STUDIO_MAX_RATE);
+        let _ = writeln!(
+            out,
+            "Sound mode: {} (SOUND STUDIO or SOUND EVERYDAY); the best the converters share: {} kHz, {} bits; Studio plays {} kHz, {} bits.",
+            if self.profile == Profile::Studio { "Studio" } else { "Everyday, 48 kHz, 16 bits" },
+            best.rate / 1000,
+            best.bits,
+            studio.rate / 1000,
+            studio.bits
+        );
     }
 }
 
@@ -658,7 +799,7 @@ pub fn init() -> Option<String> {
     }
     *OTHERS.lock() = others.clone();
     match chosen {
-        Some(h) => {
+        Some(mut h) => {
             let mut text = String::new();
             h.describe(&mut text);
             text += &others;
@@ -698,7 +839,7 @@ fn codec_name(vendor: u32) -> &'static str {
 /// What `SOUND` in Neo DOS shows.
 pub fn listing() -> String {
     let mut text = String::new();
-    match SOUND.lock().as_ref() {
+    match SOUND.lock().as_mut() {
         Some(h) => h.describe(&mut text),
         None if PLAYING.load(Ordering::Relaxed) => {
             let _ = writeln!(text, "Sound: playing just now.");
@@ -779,7 +920,7 @@ impl Tune {
     /// What Neo DOS says when it played.
     fn said(self) -> &'static str {
         match self {
-            Tune::Chime => "Played Neo's chime: A, then E (0.6 s, 48 kHz).\n",
+            Tune::Chime => "Played Neo's chime: A, then E (0.6 s).\n",
             Tune::Frula => "Played the frula: D, E, F#, A, F#, E, D (0.95 s).\n",
             Tune::Knock => "Played a knock on wood, twice (0.25 s).\n",
             Tune::Truba => "Played the truba: G, then D (0.38 s).\n",
@@ -788,31 +929,48 @@ impl Tune {
 }
 
 /// Sample `i` of a note `len` samples long.
-fn sample(note: Note, i: usize, len: usize) -> i64 {
+fn sample(note: Note, i: usize, len: usize, rate: usize) -> i64 {
     if note.wave == Wave::Rest || note.hz == 0 {
         return 0;
     }
-    let phase = (i * note.hz as usize) % RATE;
-    let tri = |p: usize| if p < RATE / 2 { p as i64 * 4 - RATE as i64 } else { 3 * RATE as i64 - p as i64 * 4 };
+    let phase = (i * note.hz as usize) % rate;
+    let tri = |p: usize| if p < rate / 2 { p as i64 * 4 - rate as i64 } else { 3 * rate as i64 - p as i64 * 4 };
     // Fade in and out over 10 ms, so no note clicks.
-    let edge = RATE / 100;
+    let edge = rate / 100;
     let env = i.min(len - i).min(edge) as i64;
     let v = match note.wave {
-        Wave::Triangle => tri(phase) * 8000 / RATE as i64,
+        Wave::Triangle => tri(phase) * 8000 / rate as i64,
         Wave::Brass => {
-            let sq = |p: usize| if p < RATE / 2 { 5000 } else { -5000 };
-            let octave = (i * note.hz as usize * 2) % RATE;
-            (sq(phase) + sq(octave) / 2 + tri(phase) * 2000 / RATE as i64) * 2 / 3
+            let sq = |p: usize| if p < rate / 2 { 5000 } else { -5000 };
+            let octave = (i * note.hz as usize * 2) % rate;
+            (sq(phase) + sq(octave) / 2 + tri(phase) * 2000 / rate as i64) * 2 / 3
         }
         Wave::Knock => {
             // The pitch and the loudness fall fast: wood, not a drum.
             let left = (len - i) as i64;
-            let p = (i * note.hz as usize * (len + len - i) / len) % RATE;
-            tri(p) * 12_000 / RATE as i64 * left / len as i64
+            let p = (i * note.hz as usize * (len + len - i) / len) % rate;
+            tri(p) * 12_000 / rate as i64 * left / len as i64
         }
         Wave::Rest => 0,
     };
     v * env / edge as i64
+}
+
+/// Sets the profile (step 331, `SOUND STUDIO` or `SOUND EVERYDAY`);
+/// returns what it plays in now.
+pub fn set_profile(profile: Profile) -> String {
+    if PLAYING.load(Ordering::Relaxed) {
+        return String::from("Sound: busy playing.\n");
+    }
+    match SOUND.lock().as_mut() {
+        Some(h) => {
+            h.set_profile(profile);
+            let m = h.mode();
+            let name = if profile == Profile::Studio { "Studio" } else { "Everyday" };
+            alloc::format!("Sound profile: {}, {} kHz, {} bits, stereo.\n", name, m.rate / 1000, m.bits)
+        }
+        None => String::from("Sound: nothing to play on (SOUND tells why).\n"),
+    }
 }
 
 /// Plays Neo's chime (`SOUND TEST`); returns what happened, as text.
