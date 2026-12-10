@@ -31,6 +31,8 @@ Od koraka 146 (3. decembar 2026): **`SOUND`** (ili `AUDIO`) pokazuje zvučnu kar
 
 Od RAD: nivoa 3 (3. decembar 2026): **`RAD:` preživljava `RESTART`** i svaki drugi restart koji Neo sam pokrene (ne gašenje). Na PC-ju bez Neo diska `SETENV SAVE` čuva podešavanje i u `RAD:envarc/`, pa se ono vraća posle restarta (`ENVARC: 1 setting came back from RAD: (kept over the restart)`); `RAD:s/startup-sequence`, ako postoji, pokreće se na startu posle onog sa DH0:. Vidi [RAD.sr.md](RAD.sr.md). *Inspirisano: RAD:, RAM disk koji se oporavlja (Amiga, AmigaOS 1.3, 1988).*
 
+Od 10. decembra 2026 (korak 616) `RESTART` je **topli** na x86_64: Neo skoči nazad u sebe bez BIOS-a (kexec), pa memorija i `RAD:` ostaju i na PC-jevima čiji firmver briše memoriju (ECC ploče). **`RESTART FULL`** (ili `RESTART BIOS`) restartuje kroz BIOS, kao *Ponovo (BIOS)* u Neo meniju. Kad je DH0: Neo disk, Neo DOS pri završetku upiše i `RAD:` u `DH0:radkeep/` i vrati ga pri startu ako je `RAD:` došao prazan. Vidi [RAD.sr.md](RAD.sr.md). *Inspirisano: kexec (Linux, 2005).*
+
 Od koraka 373 (3. decembar 2026): **Neo DOS govori jezikom radnog stola.** Uz `SETENV lang sr` (ili dugme jezika u Traci, korak 615) `HELP` i svakodnevni odgovori su na srpskom: `nema.txt: nema takvog fajla`, `Upisano 6 bajtova u ram:a.txt`, `Doviđenja.`; uz `cyr` isto na ćirilici (`нема таквог фајла`), napravljeno od latinice reč po reč, dok naredbe, volumeni, fajlovi i tasteri ostaju kakvi jesu (`DIR`, `DH0:`, `Home`). `en` i `both` ostaju na engleskom (red u terminalu ima mesta za jedan jezik). Još nije na srpskom: ređe poruke i reči samih programa. *Inspirisano: Locale i njegovi katalozi (AmigaOS 2.1, 1992), `LANG` u Unix ljuskama (POSIX, 1988).*
 ## Plan: iz AmigaDOS-a
 

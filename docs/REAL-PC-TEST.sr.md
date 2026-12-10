@@ -536,6 +536,25 @@ Isto kao lista: 1) zaobljeni uglovi prate izgled; 2) tasteri se utiskuju; 3) dod
 
 Isto kao lista: 1) Alt+Shift čuva raspored u ENVARC:kbd; 2) restart na tvom PC-ju još ne pamti (memorija se briše), BOOTLOG rad to kaže; 3) SETENV kbd cyr vraća ćirilicu ručno; 4) GRUB sam diže prvu stavku; 5) Gramofon piše ćirilicom.
 
+## 4ai. Topli restart (kexec) i RAD: (10. decembar 2026, korak 616)
+
+Tvoj PC briše memoriju kad ga BIOS restartuje, pa se Neo sada restartuje **bez BIOS-a**: skoči nazad u sebe i memorija ostaje. Ova lista kaže da li to radi na tvom WRX80.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Neo DOS-u: `write rad:proba.txt zdravo`, pa Neo meni › Ponovo pokreni | nema ASUS logoa ni GRUB menija: ekran ide pravo na Neo boot log i radni sto, mnogo brže nego pre |
+| 2 | `type rad:proba.txt` | `zdravo` (RAD: se vratio) |
+| 3 | `BOOTLOG warm` i `BOOTLOG rad` | *Warm start: Neo jumped back into itself without the BIOS (kexec)* i *RAD: came back after the restart: 1 file, 6 bytes*; slikaj |
+| 4 | Miš, tastatura, `USB`, `SOUND TEST` posle toplog restarta | sve radi kao posle hladnog starta |
+| 5 | Shift + levi Alt + desni Alt (meki reset) | isti topli restart; `type rad:proba.txt` i dalje kaže `zdravo` |
+| 6 | Neo meni › **Ponovo (BIOS)** | ASUS logo i GRUB se vraćaju (običan restart); RAD: je posle toga na tvom PC-ju verovatno prazan |
+| 7 | Neo DOS `RESTART FULL` | isto kao 6 |
+| 8 | Samo ako 1 da crn ekran ili stoji duže od 30 sekundi: drži dugme za struju, pokreni ponovo i izaberi GRUB stavku **restart through the BIOS (if the warm restart freezes)** | sve kao pre ove promene; pošalji sliku zamrznutog ekrana |
+
+Ako 1 zamrzne, pogledaj i u BIOS-u (ASUS WRX80 Creator, Advanced mode) i javi šta piše, bez menjanja: Advanced › AMD CBS › UMC Common Options › DDR4 Common Options › **Memory Clear**, **TSME** i **Data Scramble**; Boot › **Fast Boot**. Oni menjaju samo restart kroz BIOS, ne topli, ali nam kažu zašto se memorija briše.
+
+Isto kao lista: 1) Restart bez ASUS logoa; 2) RAD: fajl se vraća; 3) BOOTLOG kaže topli start i RAD: se vratio; 4) miš, tasteri, USB i zvuk rade posle; 5) Shift+Alt+Alt radi isto; 6) Ponovo (BIOS) pokazuje logo; 7) RESTART FULL isto; 8) ako zamrzne: ugasi, GRUB stavka 4, slika.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

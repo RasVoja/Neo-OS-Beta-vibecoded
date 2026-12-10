@@ -6,7 +6,8 @@
 # PCs with BIOS or UEFI. GRUB loads Fortress with Multiboot2 and the boot
 # image as its first module. Prints the image's path.
 #
-# Menu entries: 0 Neo Boing Platinum OS Lite (default), 1 text only, 2 the boot self-test.
+# Menu entries: 0 Neo Boing Platinum OS Lite (default), 1 text only, 2 the boot self-test,
+# 3 restarts through the BIOS only (no warm jump).
 # Needs grub-pc-bin, grub-efi-amd64-bin, xorriso and mtools (Debian/Ubuntu).
 set -e
 cd "$(dirname "$0")/.."
@@ -57,6 +58,14 @@ menuentry "Neo Boing Platinum OS Lite: text only (no desk, shows the boot log)" 
 
 menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts after)" {
     multiboot2 /boot/fortress neo.test
+    module2 /boot/bootfs.tar bootfs
+    boot
+}
+
+# Restarts always through the BIOS (no warm jump): for a PC where Neo's
+# warm restart (kexec, docs/RAD.md) shows a black screen or freezes.
+menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm restart freezes)" {
+    multiboot2 /boot/fortress neo.shell neo.restart=bios
     module2 /boot/bootfs.tar bootfs
     boot
 }

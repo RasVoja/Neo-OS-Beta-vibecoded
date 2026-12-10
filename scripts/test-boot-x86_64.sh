@@ -901,7 +901,7 @@ read_only_disk
 # stops with Dijana's good night. Nothing is typed at all.
 extra="-monitor unix:$sock,server,nowait"
 click='{sleep 0.2}{mouse_button 1}{sleep 0.2}{mouse_button 0}{sleep 0.3}'
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -276}$click{mouse_move -60 276}$click{mouse_move 60 -42}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -302}$click{mouse_move -60 302}$click{mouse_move 60 -42}$click" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -1022,12 +1022,49 @@ assert px[305 * w + 402] == (255, 255, 255), ("the pointer is not white", px[305
 ' || fail "the Roots look has no Gramophone, no Roots backdrop or no white pointer"
 rm -f "$lookdisk"
 # RESTART typed in Neo DOS (the owner's report, 3.12.2026): as the Neo menu.
-input='restart\r'
+# RESTART FULL goes through the BIOS: QEMU (-no-reboot) stops with 0.
+input='restart full\r'
 boot "neo.shell"
 input=""
-[ "$status" -eq 0 ] || fail "RESTART: exit status $status, expected 0 (a reset)"
-expect "^Neo DOS ends; the PC starts again."
+[ "$status" -eq 0 ] || fail "RESTART FULL: exit status $status, expected 0 (a reset)"
+expect "^Neo DOS ends; the PC starts again through the BIOS"
 expect "^Restarting."
+expect "no warm jump (a restart through the BIOS was asked for)"
+# A plain RESTART is warm (kexec, docs/RAD.md): Neo jumps back into itself
+# without the firmware, so QEMU (-no-reboot) does not stop; the second
+# Neo DOS reads the next line, RAD: kept its file, four processors again.
+set +e
+(sleep 1; printf 'write rad:warm.txt toplo\rrestart\r'; sleep 9; printf 'type rad:warm.txt\rendcli\r') |
+    timeout 40 qemu-system-x86_64 -machine q35 -m 512M -smp 4 -display none -serial stdio -no-reboot $exitdev \
+        -device qemu-xhci -device usb-kbd -device intel-hda -device hda-duplex \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+echo "--- boot: warm restart (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "warm restart: exit status $status, expected 33"
+expect "^Restart: warm, without the BIOS (kexec): Neo jumps back into itself..."
+expect "^Warm start: Neo jumped back into itself without the BIOS (kexec); memory was kept."
+expect "^Command line: neo.shell neo.warm=1"
+expect "^RAD: came back after the restart: 1 file, 5 bytes."
+expect "^toplo"
+[ "$(grep -c '^SMP: 4 processors listed, 4 running' "$log")" -eq 2 ] || fail "warm restart: the processors did not all start again"
+[ "$(grep -c '^USB keyboard and mouse: reading reports.' "$log")" -eq 2 ] || fail "warm restart: USB did not come back"
+# RAD: on the disk (level 2, step 616): with DH0: a Neo disk, Neo DOS
+# writes RAD: to DH0:radkeep/ when it ends, and the next cold start puts
+# it back (the copy is then removed from the disk).
+fresh_disk
+input='write rad:dok.txt na disku\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "RAD: to the disk: exit status $status, expected 33"
+expect "^RAD: 1 file written to DH0:radkeep/ for the next start"
+input='type rad:dok.txt\recho\rdir dh0:radkeep\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "RAD: from the disk: exit status $status, expected 33"
+expect "^RAD: 1 file came back from DH0:radkeep/ (written there at the last shut down)"
+expect "^na disku"
+read_only_disk
+input=""
 # Step 374: Cyrillic (and č) typed, written and shown as letters, not dots.
 input='echo Здраво, Србијо! ЉЊЏЂЋЖЧШ љњџђћжчш\rwrite ram:ћирилица.txt Ја волим Србију\rtype ram:ћирилица.txt\recho\rhead ram:ћирилица.txt\rendcli\r'
 boot "neo.shell"
@@ -1212,12 +1249,14 @@ expect "^zdravo"
 expect "^  trash/dva.txt  *3 bytes"
 [ "$(grep -c '^RAD: kept 2 files (9 bytes) for the restart.' "$log")" -eq 2 ] || fail "RAD: level 3: not kept at both restarts"
 [ "$(grep -c '^RAD: came back' "$log")" -eq 2 ] || fail "RAD: level 3: the files did not come back twice"
+# Both restarts were warm (no firmware): the second says so in its command line.
+expect "^Command line: neo.shell neo.warm=2"
 # Step 138: the Neo menu's Restart ends Neo DOS the same way, and then the
 # PC restarts (QEMU, with -no-reboot, stops with 0 on a reset).
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -68}$click" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move -360 280}$click{mouse_move 60 -94}$click" &
 keys=$!
-boot "neo.shell"
+boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Restart: exit status $status, expected 0 (a reset)"
@@ -1229,7 +1268,7 @@ extra="-monitor unix:$sock,server,nowait"
 input='setenv look ice\r'
 python3 scripts/sendkeys.py "$sock" 5 "{mouse_move 178 280}$click{mouse_move -280 -241}$click" &
 keys=$!
-boot "neo.shell"
+boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
 input=""
@@ -1240,7 +1279,7 @@ expect "^Restarting."
 extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
 python3 scripts/sendkeys.py "$sock" 4 "{sendkey ctrl-meta_l-meta_r}" &
 keys=$!
-boot "neo.shell"
+boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Ctrl+Neo+Neo: exit status $status, expected 0 (a reset)"
@@ -1250,7 +1289,7 @@ expect "Soft reset (keyboard)."
 extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
 python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift_r-alt-alt_r}" &
 keys=$!
-boot "neo.shell"
+boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Shift+Alt+Alt (USB): exit status $status, expected 0 (a reset)"
@@ -1258,7 +1297,7 @@ expect "Soft reset (keyboard)."
 extra="-monitor unix:$sock,server,nowait"
 python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift-alt-alt_r}" &
 keys=$!
-boot "neo.shell"
+boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Shift+Alt+Alt (PS/2): exit status $status, expected 0 (a reset)"

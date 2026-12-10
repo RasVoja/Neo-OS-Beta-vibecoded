@@ -11,6 +11,7 @@ pub mod paging;
 pub mod percpu;
 pub mod smp;
 mod syscall;
+pub mod warm;
 
 pub use syscall::enter_user;
 
@@ -430,6 +431,12 @@ pub fn exit_qemu(success: bool) {
 pub fn reset(hard: bool) -> ! {
     // RAD: survives a restart Neo starts itself (docs/RAD.md, level 3).
     crate::radkeep::keep();
+    // A soft reset first jumps back into Neo without the firmware (warm.rs),
+    // so memory and RAD: stay even where the BIOS clears memory.
+    if !hard {
+        let why = warm::jump();
+        crate::kprintln!("Restart: no warm jump ({}); through the BIOS instead.", why);
+    }
     crate::kprintln!("Restart: chipset warm reset (0xCF9 = 0x06)...");
     crate::console::flush();
     unsafe {

@@ -26,10 +26,28 @@
 - **At the restart** (Neo menu *Restart*, Neo DOS `RESTART`, Ctrl+Alt+Del, Shift+Alt+Alt): just before the warm reset Fortress writes each file of `RAD:` there (name, time, bytes and the file's own CRC-32), then a header (`NEORAD3`, version, number of files, length, CRC-32 of the whole), flushes the caches (`WBINVD`) and says `RAD: kept 2 files (9 bytes) for the restart.` It never waits for a lock: if `RAD:` or memory is busy it says so and restarts anyway.
 - **At the next boot,** before the frame allocator hands out anything, the window is checked; a copy is set aside, put back into `RAD:` with each file's checksum checked, the mark is wiped (a later power cycle that keeps memory does not bring old files back), and the memory is given back: `RAD: came back after the restart: 2 files, 9 bytes.`
 - **Honest messages:** a damaged copy (`...is damaged (checksum), so RAD: starts empty.`), damaged files left out one by one, a copy under the boot loader's data, files that did not fit.
-- **Not yet:** ARM (no restart there yet), a jump back to the kernel's entry without the firmware (the warm reset of the PC is used instead; whether the firmware keeps RAM on a warm reset is what [REAL-PC-TEST.md](REAL-PC-TEST.md) 4q asks), Private files, booting a kernel image from `RAD:` (for quick tests of images).
+- **Not yet:** ARM (no restart there yet); the jump back to the kernel's entry without the firmware came on 10 December 2026 (see *Warm restart* below); Private files, booting a kernel image from `RAD:` (for quick tests of images).
 - **`ENVARC:` on `RAD:`:** on a PC with no Neo disk yet, DH0: is in memory; then every `SETENV SAVE` is kept in `RAD:envarc/` too (and `UNSETENV SAVE` takes it out there too). At start Neo DOS puts them back into `DH0:envarc/` before ENV: is loaded (`ENVARC: 2 settings came back from RAD: (kept over the restart)`), and the boot screen takes its look from them. So the look, the tour and other settings last over a restart (not over switching off) on the ISO.
 - **Boot from `RAD:`:** if `RAD:` holds `s/startup-sequence`, Neo DOS runs it at start, after DH0:'s (`Running RAD:s/startup-sequence`), as an Amiga booted from a recoverable RAD:.
 - Code: `fortress/src/radkeep.rs`; frame allocator `claim` and `release`; `SpinLock::try_lock`; Neo DOS `envarc_on_rad`, `envarc_from_rad`.
+
+## Warm restart (kexec) and RAD: on the disk (10 December 2026, step 616)
+
+The owner's WRX80 (registered ECC memory) clears memory on every firmware reset, so level 3 brought nothing back there (S-154 test). Two answers, both built:
+
+| Way | What happens | When it keeps RAD: |
+| --- | --- | --- |
+| **Warm restart** (default on x86_64) | Neo does not ask the BIOS to restart. It writes `RAD:` into its window as before, then stops the other processors (INIT), the devices' DMA (bus master off, not bridges or the graphics card), the timer and every interrupt line, puts its own `.data` back as the boot loader left it (a clean copy made by `boot.S` at boot) and enters its own entry as GRUB does, with a Multiboot2 block it wrote for itself: the same memory map, boot image, screen and ACPI root, and `neo.warm=N` on the command line. The firmware never runs, so it cannot clear memory. Every driver resets its device at boot (xHCI, HD audio, NVMe, virtio) | always, if the jump works on that PC |
+| **RAD: on DH0:** (level 2, first slice) | when DH0: is a Neo disk (not in memory), Neo DOS writes every file of `RAD:` to `DH0:radkeep/` when it ends (Shut down, Restart) and puts them back at the next start if `RAD:` came back empty; the copy is then removed | after a proper shut down or restart; **switching the power off without shutting down always loses RAD:** |
+
+- The log says which way was taken: `Restart: warm, without the BIOS (kexec): Neo jumps back into itself...`, then after it `Warm start: Neo jumped back into itself without the BIOS (kexec); memory was kept.` and `Command line: ... neo.warm=1`. When the jump cannot be made safely the line is `Restart: no warm jump (<why>); through the BIOS instead.`
+- Through the BIOS always: the hard reset (left Shift + right Shift + Esc), Neo DOS `RESTART FULL` (or `RESTART BIOS`), the Neo menu's new item **Restart (BIOS)** (Neo menu and the Neo pull-down menu, under Restart), the boot self-test's restart, and the new GRUB entry **restart through the BIOS (if the warm restart freezes)**, which adds `neo.restart=bios`.
+- Not jumped (falls back to the BIOS, with the reason): not on the first processor, the PCI list busy, the local APIC in x2APIC mode with other processors running.
+- Today DH0: is a Neo disk only in a virtual machine (virtio) or on a blank NVMe disk; on the owner's PC the disk way waits for USB writes (steps 526 to 531). Files larger than 256 KiB are not written to the disk yet (the message says so).
+- ARM: no restart yet (switches off), so no warm jump either; the menu item and `RESTART FULL` do the same as Restart there.
+- Tested in QEMU: BIOS (PVH) and UEFI (the ISO, GRUB, OVMF, GOP 1920x1080), four processors, USB keyboard and tablet, HD audio, two warm restarts in a row; RAD:, the desk and every device came back. A real PC is the owner's test (REAL-PC-TEST 4ai).
+- Inspired by: kexec (Linux 2.6.13, 2005); the Amiga's warm reset that kept the recoverable RAD: (AmigaOS 1.3, 1988); Windows 8 "fast startup" (2012) for the disk copy at shut down.
+- Code: `fortress/src/arch/x86_64/warm.rs`, `warm_jump` in `boot.S`, `.kexec` in `linker.ld`; `apic::quiet_for_jump`, `apic::init_others`, `pci::stop_dma`; Neo DOS `rad_to_disk`, `rad_from_disk`.
 
 ## Test
 
