@@ -152,7 +152,7 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 - **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 - **Claude integration**: distant future, not guaranteed.
 - **AxRT** for AROS programs moved into base Lite on 10 December 2026, step 233 in group 5.
-- **Version 1.2, not in the plan** (the owner, 10 December 2026; these wait for the owner's green light):
+- **Version 1.2, in the plan** (the owner, 10 December 2026): after 1.0 and 1.1, in this order of the table:
 
 | Item | Earlier target |
 | --- | --- |

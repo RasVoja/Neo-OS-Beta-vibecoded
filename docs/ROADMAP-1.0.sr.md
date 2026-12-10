@@ -152,7 +152,7 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 - **Konceptni hardver**: Neo 500, 2000 i 4000, NeoPocket, FPGA čipovi. Vizija za budućnost, nikad prepreka za OS ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 - **Integracija sa Claude-om**: daleka budućnost, nije zagarantovano.
 - **AxRT** za AROS programe prešao je u osnovni Lite 10. decembra 2026, korak 233 u grupi 5.
-- **Verzija 1.2, nije u planu** (vlasnik, 10. decembar 2026; čeka zeleno svetlo vlasnika):
+- **Verzija 1.2, u planu** (vlasnik, 10. decembar 2026): posle 1.0 i 1.1, redom iz tabele:
 
 | Stavka | Raniji cilj |
 | --- | --- |
