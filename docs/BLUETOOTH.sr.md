@@ -16,4 +16,4 @@
 
 Oznaka: **[next]** za korak 1, **[lite]** za ostalo.
 
-Na putu do 1.0 (10. decembar 2026) stavke 1 i 2 su **korak 628**, stavke 3 i 4 (sa slušalicama, medijskim tasterima i slanjem fajlova) **korak 629**; vidi [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+Na putu do 1.0 (10. decembar 2026) stavke 1 i 2 su **korak 627**, stavke 3 i 4 (sa slušalicama, medijskim tasterima i slanjem fajlova) **korak 628**; vidi [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).

@@ -16,4 +16,4 @@
 
 Tag: **[next]** for step 1, **[lite]** for the rest.
 
-In the road to 1.0 (10 December 2026) items 1 and 2 are **step 628**, items 3 and 4 (with headphones, media keys and file sending) **step 629**; see [ROADMAP-1.0.md](ROADMAP-1.0.md).
+In the road to 1.0 (10 December 2026) items 1 and 2 are **step 627**, items 3 and 4 (with headphones, media keys and file sending) **step 628**; see [ROADMAP-1.0.md](ROADMAP-1.0.md).
