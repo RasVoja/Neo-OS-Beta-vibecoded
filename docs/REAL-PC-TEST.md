@@ -555,6 +555,26 @@ If 1 freezes, also look in the BIOS (ASUS WRX80 Creator, Advanced mode) and tell
 
 Same as a list: 1) Restart without the ASUS logo; 2) the RAD: file comes back; 3) BOOTLOG says warm start and RAD: came back; 4) mouse, keys, USB and sound work after it; 5) Shift+Alt+Alt does the same; 6) Restart (BIOS) shows the logo; 7) RESTART FULL the same; 8) if frozen: power off, GRUB entry 4, photo.
 
+## 4aj. Ten steps and the network (10 December 2026, steps 597, 147, 438, 331, 333 to 336, 339, 340, 625)
+
+For the WRX80: plug a network cable into one of the board's LAN ports before you start.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Help (Pomoć) › Rečnik | a *Rečnik · Dictionary* window: the word of the day large, its meaning, the other seven words; Neo DOS also says the word of the day |
+| 2 | `SETENV look srbija`, then `SETENV kraj dobar` | the line is in Cyrillic: *kraj = dobar у ENV: до рестарта (SETENV SAVE ... га чува)*; `ПОМОЋ` and `pomoć` both show the help |
+| 3 | Neo DOS's window in front, then menu bar › Window › *Widget or window* | the window becomes a small tile (half size) with its name on a thin strip; drag it anywhere; a double click makes it a window again |
+| 4 | Menu bar › View (Izgled) › *Choose a look...*, then click *ICE Look* | the look changes at once, every window stays where it was; Neo DOS shows `setenv save look ice`; after Restart the desk comes up in ICE (if ENVARC: survives on your PC) |
+| 5 | `SOUND` | a new line *Sound mode: Everyday ...; the best the converters share: ... kHz, ... bits*; for the rear green jack also *plugged in* or *nothing plugged in* |
+| 6 | `SOUND STUDIO`, then `SOUND TEST`, then `SOUND EVERYDAY` | *Sound profile: Studio, 96 kHz, 24 bits* (or what your Realtek takes), the chime plays clean in both; photo of the lines |
+| 7 | `GFX` | *Card: 8086:e20b Intel Arc B580 ...*, *Screen: 1920 x 1080 ...*, *Monitor: EDID not read yet ...*, and **Xe display: pipe A runs 1920 x 1080 ...** (read from the card's registers, nothing is written); photo |
+| 8 | `GFX MODES`, `GFX PROFILE`, `GFX PROFILE EFFICIENT` | the modes with 1920 x 1080 marked `*` and the fallbacks; the profile options with *greyed* and why; Efficient makes the effects calm |
+| 9 | `FSCHECK` | on your PC (no Neo disk yet) *FSCHECK: no Neo disk*; that is right for now |
+| 10 | `NET` | one line per network controller of the board, with its PCI id; **photo please**: we need the ids of your LAN and Wi-Fi chips (the ASRock WRX80 Creator R2.0 has Marvell AQtion 10 GbE and Intel Wi-Fi as far as we know). A chip Neo does not drive yet says *found; its driver comes next* |
+| 11 | Menu bar › Neo › *Network*, and View › *Screen and card* | Neo DOS comes to the front and runs `NET` or `GFX` |
+
+Same as a list: 1) Help › Rečnik opens the dictionary window; 2) Neo DOS's SETENV line is in Serbian in the look; 3) Window › Widget or window makes a tile and back; 4) View › Choose a look changes it at once and keeps it; 5) SOUND shows the mode and the jacks; 6) SOUND STUDIO plays in the best mode; 7) GFX shows the card, the screen and the Xe pipe; 8) GFX MODES and GFX PROFILE; 9) FSCHECK; 10) NET lists the network chips (photo); 11) the two new menu items.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

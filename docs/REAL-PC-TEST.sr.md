@@ -555,6 +555,26 @@ Ako 1 zamrzne, pogledaj i u BIOS-u (ASUS WRX80 Creator, Advanced mode) i javi š
 
 Isto kao lista: 1) Restart bez ASUS logoa; 2) RAD: fajl se vraća; 3) BOOTLOG kaže topli start i RAD: se vratio; 4) miš, tasteri, USB i zvuk rade posle; 5) Shift+Alt+Alt radi isto; 6) Ponovo (BIOS) pokazuje logo; 7) RESTART FULL isto; 8) ako zamrzne: ugasi, GRUB stavka 4, slika.
 
+## 4aj. Deset koraka i mreža (10. decembar 2026, koraci 597, 147, 438, 331, 333 do 336, 339, 340, 625)
+
+Za WRX80: pre starta uključi mrežni kabl u jedan od LAN portova ploče.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Pomoć › Rečnik | prozor *Rečnik · Dictionary*: reč dana krupno, njeno značenje, ostalih sedam reči; i Neo DOS kaže reč dana |
+| 2 | `SETENV look srbija`, pa `SETENV kraj dobar` | red je na ćirilici: *kraj = dobar у ENV: до рестарта (SETENV SAVE ... га чува)*; `ПОМОЋ` i `pomoć` oba daju pomoć |
+| 3 | Prozor Neo DOS-a napred, pa traka menija › Prozor › *Pločica ili prozor* | prozor postaje mala pločica (pola veličine) sa imenom na tankoj traci; vuci je bilo gde; dupli klik je vraća u prozor |
+| 4 | Traka menija › Izgled › *Izaberi izgled...*, pa klik na *ICE* | izgled se menja odmah, svaki prozor ostaje gde je bio; Neo DOS pokazuje `setenv save look ice`; posle restarta radni sto je u ICE (ako ENVARC: preživi na tvom PC-ju) |
+| 5 | `SOUND` | novi red *Sound mode: Everyday ...; the best the converters share: ... kHz, ... bits*; za zadnji zeleni priključak i *plugged in* ili *nothing plugged in* |
+| 6 | `SOUND STUDIO`, pa `SOUND TEST`, pa `SOUND EVERYDAY` | *Sound profile: Studio, 96 kHz, 24 bits* (ili šta tvoj Realtek prima), zvonce svira čisto u oba; slika redova |
+| 7 | `GFX` | *Card: 8086:e20b Intel Arc B580 ...*, *Screen: 1920 x 1080 ...*, *Monitor: EDID not read yet ...* i **Xe display: pipe A runs 1920 x 1080 ...** (pročitano iz registara karte, ništa se ne upisuje); slika |
+| 8 | `GFX MODES`, `GFX PROFILE`, `GFX PROFILE EFFICIENT` | modovi sa 1920 x 1080 označenim `*` i rezervni; opcije profila sa *greyed* i razlogom; Efficient smiruje efekte |
+| 9 | `FSCHECK` | na tvom PC-ju (još nema Neo diska) *FSCHECK: no Neo disk*; to je zasad ispravno |
+| 10 | `NET` | po jedan red za svaki mrežni čip ploče, sa PCI id-om; **slika molim**: trebaju nam id-ovi tvog LAN i Wi-Fi čipa (ASRock WRX80 Creator R2.0 koliko znamo ima Marvell AQtion 10 GbE i Intel Wi-Fi). Čip koji Neo još ne vozi kaže *found; its driver comes next* |
+| 11 | Traka menija › Neo › *Mreža* i Izgled › *Ekran i karta* | Neo DOS dolazi napred i pokreće `NET` ili `GFX` |
+
+Isto kao lista: 1) Pomoć › Rečnik otvara prozor rečnika; 2) SETENV red Neo DOS-a je na srpskom u izgledu; 3) Prozor › Pločica ili prozor pravi pločicu i nazad; 4) Izgled › Izaberi izgled menja odmah i čuva; 5) SOUND pokazuje mod i priključke; 6) SOUND STUDIO svira u najboljem modu; 7) GFX pokazuje kartu, ekran i Xe pipe; 8) GFX MODES i GFX PROFILE; 9) FSCHECK; 10) NET izlistava mrežne čipove (slika); 11) dve nove stavke menija.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

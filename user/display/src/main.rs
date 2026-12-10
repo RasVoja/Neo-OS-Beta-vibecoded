@@ -630,7 +630,20 @@ struct Window {
     /// Where it was and how large before a double click on the title bar
     /// maximized it; a second double click puts it back.
     restore: Option<((i32, i32), Option<(i32, i32)>)>,
+    /// Its widget face (step 147, the first slice of step 325): the window
+    /// shown small, half size, as a pločica on the desk, with its name on
+    /// a thin strip and no gadgets; the program keeps drawing. A double
+    /// click (or the window's menu) makes it a window again.
+    widget: bool,
 }
+
+/// Looks changed in the chooser (step 438), for the test's count.
+static LIFTS: AtomicU64 = AtomicU64::new(0);
+/// The widget face's strip and its smallest width (step 147).
+const WIDGET_BAR: i32 = 18;
+const WIDGET_MIN_W: i32 = 96;
+/// Windows turned into widgets (step 147), for the test's count.
+static WIDGETS: AtomicU64 = AtomicU64::new(0);
 
 /// Window pictures made (step 127), and how often windows moved; the
 /// exit code carries both, so the kernel's test can see that moving a
@@ -675,10 +688,44 @@ impl Window {
         }
     }
 
+    /// The size it takes on the desk: `size()`, or the widget face's.
+    fn shown(&self) -> (i32, i32) {
+        match self.content {
+            Some(_) if self.widget => {
+                let (w, h) = self.size();
+                (((w - 2) / 2 + 2).max(WIDGET_MIN_W), (h - TITLE_H - 2) / 2 + WIDGET_BAR + 2)
+            }
+            _ => self.size(),
+        }
+    }
+
     /// The window with its shadow.
     fn area(&self) -> Rect {
-        let (w, h) = self.size();
+        let (w, h) = self.shown();
         (self.at.0, self.at.1, w + 6, h + 8)
+    }
+
+    /// The widget face (step 147): a thin strip with the name, then the
+    /// window's picture at half size.
+    fn draw_widget(&self, s: &Screen) {
+        let (x, y) = self.at;
+        let (tw, th) = self.shown();
+        s.rect(x + 4, y + 5, tw, th, mix(pal().wall_bottom, 0, 1, 2));
+        s.rect(x, y, tw, th, pal().page);
+        s.rect(x + 1, y + 1, tw - 2, WIDGET_BAR, pal().title);
+        let name = core::str::from_utf8(&self.title).unwrap_or("?").trim_end_matches('\0');
+        s.text(x + 6, y + 2, lang::pick_joined(name).as_str(), 1, pal().ink);
+        s.frame(x, y, tw, th, pal().line);
+        let (ww, wh) = self.size();
+        if self.pic.is_null() || self.stale {
+            return;
+        }
+        // The contents start one pixel in and a title bar down in the
+        // picture, which holds ww x wh pixels.
+        let to = (x + 1, y + 1 + WIDGET_BAR, tw - 2, th - WIDGET_BAR - 2);
+        unsafe {
+            s.blit_scaled(to, self.pic.add((TITLE_H + 1) as usize * ww as usize + 1), ww - 2, wh - TITLE_H - 2, ww)
+        };
     }
 
     /// Makes the window's picture again, if it is stale.
@@ -697,6 +744,9 @@ impl Window {
     /// Draws the window: its shadow, then its picture (or, without one,
     /// the window itself).
     fn draw(&self, s: &Screen) {
+        if self.widget && self.content.is_some() {
+            return self.draw_widget(s);
+        }
         let (x, y) = self.at;
         let (w, h) = self.size();
         s.rect(x + 6, y + 8, w, h, mix(pal().wall_bottom, 0, 1, 2));
@@ -1708,8 +1758,13 @@ enum MAct {
     Neo(usize),
     Win(usize),
     BarOff,
-    /// Речник (step 597): the word of the day in Neo DOS.
+    /// Речник (step 597): the dictionary's page on the desk.
     Recnik,
+    /// The look chooser (step 438).
+    Looks,
+    /// A command typed into Neo DOS, in front: NET (step 625), GFX (step
+    /// 333).
+    Dos(&'static str, (&'static str, &'static str)),
     /// *Neo SysInfo* (step 422): BENCH's bars, or BENCH run first.
     SysInfo,
 }
@@ -1720,12 +1775,13 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(0),
             MAct::Neo(1),
             MAct::SysInfo,
+            MAct::Dos("net", ("Mreža", "Network")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
         ],
     ),
-    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2)]),
+    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(3)]),
     (
         ("Izgled", "View"),
         &[
@@ -1735,6 +1791,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(EFFECTS_ITEM),
             MAct::Neo(BACKDROP_ITEM),
             MAct::Neo(GRAMOPHONE_ITEM),
+            MAct::Looks,
+            MAct::Dos("gfx", ("Ekran i karta", "Screen and card")),
             MAct::BarOff,
         ],
     ),
@@ -1816,6 +1874,16 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Rečnik");
             (t, "Dictionary")
+        }
+        MAct::Dos(_, (sr, en)) => {
+            let mut t = lang::Txt::new();
+            t.push(sr);
+            (t, en)
+        }
+        MAct::Looks => {
+            let mut t = lang::Txt::new();
+            t.push("Izaberi izgled...");
+            (t, "Choose a look...")
         }
         MAct::SysInfo => {
             let mut t = lang::Txt::new();
@@ -1911,7 +1979,13 @@ static CTX_WINDOW: AtomicU64 = AtomicU64::new(0);
 const DESK_CTX: [usize; 6] = [0, LOOK_ITEM, LANG_ITEM, 2, 1, MBAR_ITEM];
 const MBAR_ITEM: usize = 100;
 /// A window's menu.
-const WINDOW_CTX: [(&str, &str); 3] = [("Napred", "To the front"), ("Na Traku", "To the Bar"), ("Zatvori", "Close")];
+const WINDOW_CTX: [(&str, &str); 4] = [
+    ("Napred", "To the front"),
+    ("Na Traku", "To the Bar"),
+    // Step 147: the widget face, and back (the same item).
+    ("Pločica ili prozor", "Widget or window"),
+    ("Zatvori", "Close"),
+];
 const CTX_W: i32 = 240;
 
 /// The window the open menu belongs to (its `seq`), or None for the desk.
@@ -2251,6 +2325,103 @@ fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
 /// BENCH's mark as bars beside the reference machines, all in Pi 5 units
 /// (this PC in the accent colour), as SysInfo set an Amiga beside an
 /// A600, A1200 and A4000. Follows the look's palette.
+/// Shows one page in the Welcome window, in front: 1 Rečnik, 2 looks.
+fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
+    HELP_PAGE.store(false, Ordering::Relaxed);
+    ABOUT_PAGE.store(false, Ordering::Relaxed);
+    SYSINFO_PAGE.store(false, Ordering::Relaxed);
+    TOUR_PAGE.store(0, Ordering::Relaxed);
+    RECNIK_PAGE.store(page == 1, Ordering::Relaxed);
+    LOOKS_PAGE.store(page == 2, Ordering::Relaxed);
+    desk.welcome()
+}
+
+/// Text cut to `n` letters, for the narrow rows.
+fn cut(t: &str, n: usize) -> &str {
+    t.char_indices().nth(n).map_or(t, |(i, _)| &t[..i])
+}
+
+/// The Rečnik (step 597): the word of the day large, its meaning, then
+/// every word of ours with its meaning on one row; the words the user adds
+/// (RECNIK DODAJ) are in Neo DOS.
+fn recnik_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Rečnik · Dictionary");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let words = &neo_rt::recnik::WORDS;
+    let today = neo_rt::recnik::of_day(neo_rt::clock());
+    let (word, sr, en) = words[today];
+    lang::draw(s, x + 16, y + 42, ("Reč dana", "Word of the day"), pal().muted, pal().muted);
+    s.text(x + 16, y + 60, lang::pick_one(word, word).as_str(), 2, pal().accent);
+    // Both languages: the Serbian meaning, the English one under it.
+    s.text(x + 16, y + 92, cut(one_side(sr, en).as_str(), 54), 1, pal().ink);
+    if lang::get() == lang::BOTH {
+        s.text(x + 16, y + 108, cut(en, 54), 1, pal().muted);
+    }
+    let mut row = y + 132;
+    s.rect(x + 16, row - 6, w - 32, 1, pal().line);
+    for (k, (word, sr, en)) in words.iter().enumerate() {
+        if k == today {
+            continue;
+        }
+        let name = lang::pick_one(word, word);
+        let after = s.text(x + 16, row, name.as_str(), 1, pal().accent);
+        let meaning = one_side(sr, en);
+        let room = ((x + w - 20 - after - 8) / 8).max(0) as usize;
+        s.text(after + 8, row, cut(meaning.as_str(), room), 1, pal().ink);
+        row += 16;
+    }
+    lang::draw(s, x + 16, y + wh - 22, ("Tvoje: RECNIK DODAJ", "Yours: RECNIK ADD"), pal().muted, pal().muted);
+}
+
+/// One language of a pair, never both: English, or the Serbian in Latin
+/// or Cyrillic (the Rečnik's meanings are too long for two).
+fn one_side(sr: &str, en: &str) -> lang::Txt {
+    match lang::get() {
+        lang::EN => lang::pick(sr, en),
+        lang::CYR => lang::cyr(sr),
+        _ => {
+            let mut t = lang::Txt::new();
+            t.push(sr);
+            t
+        }
+    }
+}
+
+/// The look chooser's rows (step 438).
+const LOOKS_ROW: i32 = 26;
+fn looks_top(y: i32) -> i32 {
+    y + 64
+}
+/// Neo DOS's word for each look, for `SETENV SAVE look`.
+const LOOK_WORDS: [&str; LOOKS as usize] = ["silver", "ice", "roots", "ice8", "office", "mate", "srbija"];
+/// The order the chooser lists the looks in (as Win+L goes round).
+const LOOK_ORDER: [u64; LOOKS as usize] = [0, 1, 3, 2, 4, 5, SRBIJA_LOOK];
+
+/// Facelifting on the fly (step 438): every look with its colours; the
+/// one on now is lit. A click puts it on at once, every window where it
+/// was, and Neo DOS keeps it for the next start.
+fn looks_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Izgled · Look");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    lang::draw(s, x + 16, y + 42, ("Klikni, menja se odmah.", "Click, it changes at once."), pal().muted, pal().muted);
+    let now = LOOK.load(Ordering::Relaxed);
+    for (k, &look) in LOOK_ORDER.iter().enumerate() {
+        let ry = looks_top(y) + LOOKS_ROW * k as i32;
+        if look == now {
+            s.rect(x + 12, ry - 3, w - 24, LOOKS_ROW - 2, pal().tile);
+        }
+        for (c, colour) in look_swatch(look).iter().enumerate() {
+            s.rect(x + 18 + 14 * c as i32, ry + 1, 12, 14, *colour);
+        }
+        s.frame(x + 17, ry, 43, 16, pal().line);
+        let (sr, en) = LOOK_NAMES[look as usize];
+        lang::draw(s, x + 72, ry + 2, (sr, en), pal().ink, pal().muted);
+        if look == now {
+            s.rect(x + w - 36, ry + 4, 8, 8, pal().accent);
+        }
+    }
+}
+
 fn sysinfo_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     frame(s, (x, y), (w, wh), "Neo SysInfo");
     s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
@@ -2334,6 +2505,12 @@ static ABOUT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBo
 /// The Welcome window shows *Neo SysInfo* (step 422): BENCH's marks
 /// against the reference machines as bars.
 static SYSINFO_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Welcome window shows the Rečnik (step 597): the word of the day
+/// and all of the joke dictionary's words.
+static RECNIK_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Welcome window shows the look chooser (step 438): every look, a
+/// click changes it at once and Neo DOS keeps it in ENVARC:look.
+static LOOKS_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// BENCH's last processors and marks (see neo_rt::SYSINFO).
 static SYSINFO_CORES: AtomicU64 = AtomicU64::new(0);
 static SYSINFO_MARKS: AtomicU64 = AtomicU64::new(0);
@@ -2471,6 +2648,8 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     HELP_PAGE.store(false, Ordering::Relaxed);
     ABOUT_PAGE.store(false, Ordering::Relaxed);
     SYSINFO_PAGE.store(false, Ordering::Relaxed);
+    RECNIK_PAGE.store(false, Ordering::Relaxed);
+    LOOKS_PAGE.store(false, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
     dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
     dog.wake();
@@ -2485,6 +2664,8 @@ fn end_tour(help: bool) {
     HELP_PAGE.store(help, Ordering::Relaxed);
     ABOUT_PAGE.store(false, Ordering::Relaxed);
     SYSINFO_PAGE.store(false, Ordering::Relaxed);
+    RECNIK_PAGE.store(false, Ordering::Relaxed);
+    LOOKS_PAGE.store(false, Ordering::Relaxed);
     for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
@@ -2530,6 +2711,14 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     }
     if SYSINFO_PAGE.load(Ordering::Relaxed) {
         sysinfo_page(s, (x, y), (w, wh));
+        return;
+    }
+    if RECNIK_PAGE.load(Ordering::Relaxed) {
+        recnik_page(s, (x, y), (w, wh));
+        return;
+    }
+    if LOOKS_PAGE.load(Ordering::Relaxed) {
+        looks_page(s, (x, y), (w, wh));
         return;
     }
     if ABOUT_PAGE.load(Ordering::Relaxed) {
@@ -2917,7 +3106,7 @@ impl Desk {
     fn hit(&self, (px, py): (i32, i32)) -> Option<usize> {
         (0..MAX_WINDOWS).rev().find(|&i| {
             self.windows[i].is_some_and(|w| {
-                let ((x, y), (ww, wh)) = (w.at, w.size());
+                let ((x, y), (ww, wh)) = (w.at, w.shown());
                 !w.hidden && !self.is_screen(&w) && (x..x + ww).contains(&px) && (y..y + wh).contains(&py)
             })
         })
@@ -2951,6 +3140,17 @@ impl Desk {
         let (x, y) = w.at;
         let k = (py - help_top(y) + 4).div_euclid(HELP_ROW);
         ((x + 12..x + WIN_W - 12).contains(&px) && (0..HELP_CMDS.len() as i32).contains(&k)).then_some(k as usize)
+    }
+
+    /// The look chooser's row under the point (step 438): the look.
+    fn look_line(&self, (px, py): (i32, i32)) -> Option<u64> {
+        if !LOOKS_PAGE.load(Ordering::Relaxed) {
+            return None;
+        }
+        let w = self.windows[self.hit((px, py))?].filter(|w| w.content.is_none())?;
+        let (x, y) = w.at;
+        let k = (py - looks_top(y) + 3).div_euclid(LOOKS_ROW);
+        ((x + 12..x + WIN_W - 12).contains(&px) && (0..LOOKS as i32).contains(&k)).then(|| LOOK_ORDER[k as usize])
     }
 
     /// Whether window `w` is a screen just now.
@@ -3325,8 +3525,12 @@ impl Desk {
         if pressed != 0 {
             // The window clicked gets the keys; the desk gives them back
             // to the console.
-            let target =
-                self.hit((px, py)).and_then(|i| self.windows[i]).and_then(|w| w.content).and_then(|c| c.events);
+            let target = self
+                .hit((px, py))
+                .and_then(|i| self.windows[i])
+                .filter(|w| !w.widget)
+                .and_then(|w| w.content)
+                .and_then(|c| c.events);
             self.set_focus(target);
             if let Some(mut i) = self.hit((px, py)) {
                 if self.windows.get(i + 1).is_some_and(|w| w.is_some()) {
@@ -3335,6 +3539,24 @@ impl Desk {
                 }
                 let Some(w) = self.windows[i] else { return dirty };
                 let (x, y) = w.at;
+                if w.widget && w.content.is_some() {
+                    // A widget (step 147) moves wherever it is held; a
+                    // double click makes it a window again.
+                    if pressed & 1 != 0 {
+                        let now = ticks();
+                        let double = self
+                            .last_title
+                            .is_some_and(|(seq, t)| seq == w.seq && now.wrapping_sub(t) <= DOUBLE_CLICK_TICKS);
+                        if double {
+                            self.last_title = None;
+                            let r = self.toggle_widget(i).unwrap_or(w.area());
+                            return Some(union(dirty.unwrap_or(r), r));
+                        }
+                        self.last_title = Some((w.seq, now));
+                        self.grab = Some((i, w.at, (px - x, py - y)));
+                    }
+                    return dirty;
+                }
                 if pressed & 1 != 0 && on_dot(w.at, min_dot(w.size().0), (px, py)) {
                     return Some(self.minimize(i));
                 }
@@ -3379,7 +3601,8 @@ impl Desk {
             // desk the preview showed (E10, step 428).
             let side = effects::take_snap();
             if let Some((i, _, _)) = self.grab.take() {
-                if side != 0 {
+                // A widget keeps its size (step 147): no snapping.
+                if side != 0 && !self.windows[i].is_some_and(|w| w.widget) {
                     if let Some(r) = self.snap(i, side) {
                         return Some(union(union(dirty.unwrap_or(r), r), full_at()));
                     }
@@ -3549,7 +3772,7 @@ impl Desk {
         }
         if let Some(i) = self.hit((px, py)) {
             let w = self.windows[i]?;
-            return (py < w.at.1 + TITLE_H || w.content.is_none()).then_some(Some(w.seq));
+            return (py < w.at.1 + TITLE_H || w.content.is_none() || w.widget).then_some(Some(w.seq));
         }
         Some(None)
     }
@@ -3562,8 +3785,32 @@ impl Desk {
             0 => self.bring_back(i),
             1 if self.windows[i].is_some_and(|w| !w.hidden) => Some(self.minimize(i)),
             1 => None,
+            2 => self.toggle_widget(i),
             _ => self.close_window(i).or(Some(bar_area_at())),
         }
+    }
+
+    /// Window `i` becomes its widget face, or a window again (step 147).
+    /// Returns the area to draw again; None for the Welcome window, which
+    /// has no widget face.
+    fn toggle_widget(&mut self, i: usize) -> Option<Rect> {
+        let w = self.windows[i].as_mut().filter(|w| w.content.is_some())?;
+        let old = w.area();
+        w.widget = !w.widget;
+        w.hidden = false;
+        w.stale = true;
+        let (seq, now) = (w.seq, w.widget);
+        let area = w.area();
+        if now {
+            WIDGETS.fetch_add(1, Ordering::Relaxed);
+            // A widget does not take the keys.
+            self.set_focus(None);
+            if self.screen.is_some_and(|sc| sc.seq == seq) {
+                self.screen = None;
+            }
+        }
+        self.grab = None;
+        Some(union(union(old, area), bar_area_at()))
     }
 
     /// A program closes its window; returns the area it leaves.
@@ -3670,6 +3917,7 @@ impl Desk {
                     stale: true,
                     view: None,
                     restore: None,
+                    widget: false,
                 });
                 slot
             }
@@ -3728,8 +3976,18 @@ impl Desk {
         let content =
             Some(Content { pixels: pixels as *const u32, w, h, stride: bw, cap_h: bh, owner, events, asked: false });
         let pic = picture_memory(ow, oh);
-        let win =
-            Window { at, title, seq: self.seq, hidden: false, content, pic, stale: true, view: None, restore: None };
+        let win = Window {
+            at,
+            title,
+            seq: self.seq,
+            hidden: false,
+            content,
+            pic,
+            stale: true,
+            view: None,
+            restore: None,
+            widget: false,
+        };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
         self.set_focus(events);
@@ -3809,6 +4067,7 @@ fn neo_main() -> i64 {
         stale: true,
         view: None,
         restore: None,
+        widget: false,
     };
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
@@ -4031,6 +4290,8 @@ fn neo_main() -> i64 {
                                         ABOUT_PAGE.store(false, Ordering::Relaxed);
                                         TOUR_PAGE.store(0, Ordering::Relaxed);
                                         SYSINFO_PAGE.store(true, Ordering::Relaxed);
+                                        RECNIK_PAGE.store(false, Ordering::Relaxed);
+                                        LOOKS_PAGE.store(false, Ordering::Relaxed);
                                         if let Some(r) = desk.welcome() {
                                             add(r);
                                         }
@@ -4038,17 +4299,40 @@ fn neo_main() -> i64 {
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(MAct::Recnik) => {
-                                    // The joke dictionary's word of the day
-                                    // (step 597), in Neo DOS, in front.
+                                    // The joke dictionary on the desk (step
+                                    // 597): the word of the day and the rest.
+                                    if let Some(r) = show_page(&mut desk, 1) {
+                                        add(r);
+                                    }
+                                    // Neo DOS says it too, behind (and counts
+                                    // the user's own words, which the page
+                                    // does not).
+                                    for b in b"recnik dana\r" {
+                                        let _ = neo_rt::type_to_console(FOCUS, *b);
+                                    }
+                                    dog.say("Reč dana i ostale reči.", "Word of the day and more.");
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(MAct::Dos(cmd, _)) => {
+                                    // Neo DOS in front, the command typed
+                                    // on a fresh line (Ctrl+X first).
                                     if let Some(i) = desk.neodos() {
                                         if let Some(r) = desk.bring_back(i) {
                                             add(r);
                                         }
                                     }
-                                    for b in b"recnik dana\r" {
-                                        let _ = neo_rt::type_to_console(FOCUS, *b);
+                                    for b in core::iter::once(0x18).chain(cmd.bytes()).chain(core::iter::once(b'\r')) {
+                                        let _ = neo_rt::type_to_console(FOCUS, b);
                                     }
-                                    dog.say("Reč dana čeka u Neo DOS-u.", "The word of the day is in Neo DOS.");
+                                    dog.say("Neo DOS radi to za tebe.", "Neo DOS runs it for you.");
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(MAct::Looks) => {
+                                    // Facelifting on the fly (step 438).
+                                    if let Some(r) = show_page(&mut desk, 2) {
+                                        add(r);
+                                    }
+                                    dog.say("Klikni izgled. Prozori ostaju gde su.", "Click a look. Windows stay put.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 None => {}
@@ -4105,6 +4389,8 @@ fn neo_main() -> i64 {
                                     HELP_PAGE.store(false, Ordering::Relaxed);
                                     ABOUT_PAGE.store(true, Ordering::Relaxed);
                                     SYSINFO_PAGE.store(false, Ordering::Relaxed);
+                                    RECNIK_PAGE.store(false, Ordering::Relaxed);
+                                    LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
@@ -4119,6 +4405,8 @@ fn neo_main() -> i64 {
                                     HELP_PAGE.store(true, Ordering::Relaxed);
                                     ABOUT_PAGE.store(false, Ordering::Relaxed);
                                     SYSINFO_PAGE.store(false, Ordering::Relaxed);
+                                    RECNIK_PAGE.store(false, Ordering::Relaxed);
+                                    LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
@@ -4304,6 +4592,8 @@ fn neo_main() -> i64 {
                     }
                     // A click on a line of the Help page runs it in Neo DOS.
                     let help = desk.help_line(p).filter(|_| clicked);
+                    // A click on a look in the chooser (step 438).
+                    let look_pick = desk.look_line(p).filter(|_| clicked);
                     // A click on the Calculator, where no window covers it.
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if key.is_some() {
@@ -4346,6 +4636,25 @@ fn neo_main() -> i64 {
                         let (sr, en) = date_words(neo_rt::clock());
                         dog.say(sr, en);
                         dog.wake();
+                        add(union(dog_at(), bubble_at()));
+                    }
+                    if let Some(look) = look_pick {
+                        // Facelifting on the fly (step 438): the new look at
+                        // once, every window stays where it is; Neo DOS keeps
+                        // it in ENVARC:look (Ctrl+X clears a half-typed line).
+                        if desk.set_look(look) {
+                            add(full_at());
+                            LIFTS.fetch_add(1, Ordering::Relaxed);
+                            let word = LOOK_WORDS[look as usize];
+                            for b in core::iter::once(0x18)
+                                .chain(b"setenv save look ".iter().copied())
+                                .chain(word.bytes())
+                                .chain(core::iter::once(b'\r'))
+                            {
+                                let _ = neo_rt::type_to_console(FOCUS, b);
+                            }
+                        }
+                        say_look(&mut dog);
                         add(union(dog_at(), bubble_at()));
                     }
                     if help == Some(0) {
@@ -4451,6 +4760,8 @@ fn neo_main() -> i64 {
                     ABOUT_PAGE.store(false, Ordering::Relaxed);
                     TOUR_PAGE.store(0, Ordering::Relaxed);
                     SYSINFO_PAGE.store(true, Ordering::Relaxed);
+                    RECNIK_PAGE.store(false, Ordering::Relaxed);
+                    LOOKS_PAGE.store(false, Ordering::Relaxed);
                     if let Some(r) = desk.welcome() {
                         add(r);
                     }

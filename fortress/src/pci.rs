@@ -241,20 +241,32 @@ pub fn stop_dma() -> Option<usize> {
 /// processor can reach. Found once at boot, before the desk draws, as
 /// sizing a BAR switches its decoding off for a moment.
 static VIDEO: SpinLock<Option<(u32, u64)>> = SpinLock::new(None);
+/// The graphics card itself and its memory BARs (step 333, Neo RTG's
+/// card board): found at the same time, so they are never sized again
+/// while the desk draws.
+static VIDEO_CARD: SpinLock<Option<(Function, [Option<Bar>; 6])>> = SpinLock::new(None);
+
+/// The graphics card and its BARs, as found at boot.
+pub fn video_card() -> Option<(Function, [Option<Bar>; 6])> {
+    *VIDEO_CARD.lock()
+}
 
 /// Notes the first display controller (class 0x03) and its largest BAR.
 pub fn note_video() {
     let Some(f) = find(|f| f.class >> 16 == 0x03) else { return };
     let mut largest = 0;
+    let mut bars = [None; 6];
     let mut n = 0;
     while n < 6 {
         let wide = f.read(0x10 + 4 * n) & 0x7 == 0x4;
         if let Some(bar) = f.mem_bar(n) {
             largest = largest.max(bar.size);
+            bars[n as usize] = Some(bar);
         }
         n += if wide { 2 } else { 1 };
     }
     *VIDEO.lock() = Some((f.id, largest));
+    *VIDEO_CARD.lock() = Some((f, bars));
 }
 
 /// For AVAIL and MEM (kernel call 28, `which` 7): one line of words,
@@ -341,7 +353,7 @@ fn class_name(class: u32) -> &'static str {
 
 /// Names of devices the project knows by vendor and device id, for the
 /// listing and the boot log (test machines send these in their reports).
-fn device_name(vendor: u32, device: u32) -> Option<&'static str> {
+pub fn device_name(vendor: u32, device: u32) -> Option<&'static str> {
     Some(match (vendor, device) {
         (0x1022, 0x1480) => "AMD Starship/Matisse root complex (Zen 2: Threadripper 3000 and PRO 3000WX, Ryzen 3000, TRX40 or WRX80 or X570 boards)",
         (0x1022, 0x1481) => "AMD IOMMU",

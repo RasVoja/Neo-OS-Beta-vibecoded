@@ -3423,3 +3423,30 @@ The owner's choice after the S-154 test: try kexec first; if it is not reliable 
 - Serbian angle: Dijana says *Vidimo se, idem preko BIOS-a!* on the full restart.
 - REAL-PC-TEST 4ai (SR+EN).
 - About 100 hours.
+
+## Ten steps and the network (10 December 2026)
+
+The owner's order of 10 December 2026: the rest of 597, then 147, 438, 331, 333, 334, 335, 336, 339, 340, and the LAN and Wi-Fi drivers right after them as step 625 (the rule of 4 December 2026: a must, x86_64 first, then ARM). Three steps a round; each step is a first slice where the roadmap's item is large (Neo RTG is 20 person-months, the native file system 34).
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| 597, the rest | Help › **Rečnik** opens a dictionary window on the desk (the word of the day large, its meaning, the other words); the words moved to `neo_rt::recnik`, shared by Neo DOS and the desk. In Serbian (or the look) Neo DOS greets again in Serbian once ENV: is read, the `SETENV` line (*у ENV: до рестарта*) and the *DH0: in memory* notes are Serbian; `pomoć` and `pomoc` are HELP | the old Help › Rečnik test, a screenshot | 40 h |
+| 147 | **Widget face of a program** (first slice of 325): menu bar › Window › *Widget or window* (also the window's right-click menu) shows a window at half size as a tile with its name on a thin strip; the program keeps drawing into it; it moves wherever held; a double click (or the item again) makes it a window. A widget does not take the keys | new boot test *Widget*, screenshots | 50 h |
+| 438 | **Facelifting on the fly**: View › *Choose a look...* puts every look with its colours in the Welcome window; a click puts it on at once, every window stays where it is (the desk redraws live, so no log-out is needed), and Neo DOS keeps it (`SETENV SAVE look ...`), so the next start comes up the same | new boot test *Look chooser* | 60 h |
+| 331 | **Sonic Weapon core**, first part: the converters are asked what they play (rates and sizes); `SOUND` shows the best mode they share; profiles **Everyday** (48 kHz, 16 bits, the default) and **Studio** (the best mode, up to 96 kHz and 24 bits for now; 192 kHz needs the refilling ring of buffers) with `SOUND STUDIO`, `SOUND EVERYDAY`, kept in `ENVARC:sound`; jack sensing says *plugged in* or not where the pin can tell | new boot test: Studio at 96 kHz, the chime still starts on A in the WAV file | 120 h |
+| 333 | **Neo RTG card board**: one record (`record key=value ...`, kernel call 28 `which` 15) from the PCI card, the screen mode now and the monitor's EDID (QEMU's standard VGA shows it in BAR 2; over the cable it needs the native driver); `GFX` in Neo DOS; the GPU class it would have and the one used now | boot test *NET* reads *Monitor: QEMU Monitor* | 120 h |
+| 334 | **Modes and fallbacks**: `GFX MODES` lists the monitor's detailed, standard and established modes and the fallbacks 800 x 600, 1024 x 768, 1920 x 1080 (always offered), the one in use marked; the ISO's GRUB asks for 1920 x 1080, then 1024 x 768, 800 x 600, then what the card has (`gfxpayload`) | boot test, the USB image test | 70 h |
+| 335 | **Profiles Efficient, Pro, HDR**: `GFX PROFILE` lists refresh, 30-bit colour, HDR, integer scaling and full-range RGB, each *available* or *greyed* with its reason (today: the native driver); Efficient keeps the effects calm; kept in `ENVARC:gfx`; HDR is refused without an HDR monitor and the driver | boot test | 50 h |
+| 336, first slice | **The Intel Xe display, read only**: on an Arc card (0x56xx, 0xE2xx) the display engine's registers show which pipes run, their size, the plane's stride and tiling, as the firmware set them up; nothing is written. Vulkan, Zink and the mode setting are the next parts | needs the WRX80 (REAL-PC-TEST 4aj item 7) | 60 h |
+| 339 | **Native file system, part 1** on the disk's log: every file written carries a CRC-32 (in the tar header's group field, `neo-crc32:...`, which `tar` ignores); reading checks it; **`FSCHECK`** checks every file and counts the old copies. The disk was already copy-on-write with the intent order data, end, header | the kernel's disk self-test (FSCHECK finds every file whole, CRC of *123456789*) | 80 h |
+| 340, first slice | **The name index**: the headers are read once and kept as a B-tree by name (Rust's `BTreeMap`), made again only after a write; before, every open read every header | the self-test counts the reads | 50 h |
+| 625, LAN | **Network**: every LAN and Wi-Fi chip on the bus is found and named (Intel, Marvell AQtion, Realtek, MediaTek, Qualcomm, virtio). The **Intel e1000 family** (82540, 82545, 82574, I217, I218, I219) has a bootstrap driver (polling); on it a tiny IPv4 stack: ARP, **DHCP**, ICMP echo. `NET` and `NET PING` in Neo DOS; menu bar › Neo › *Network*. The other chips say which driver comes next | new boot tests: e1000e and e1000 get 10.0.2.15 by DHCP, ARP finds the gateway | 160 h |
+| 625, Wi-Fi | found and named, with the firmware each needs (iwlwifi, mt7921e, rtw89, ath); the driver and WPA2/WPA3 come through the Linux driver box in part 2 | — | in the 160 h |
+
+- ARM: every new command answers on ARM too (GFX shows ramfb; SOUND and NET say they come later), as the rule *AMD64 first* says; the AArch64 build passes.
+- New pull-down items: Help › Rečnik (now a window), Window › Widget or window, View › Choose a look..., View › Screen and card, Neo › Network. The Neo menu on the Bar is not changed in this round, because the open warm-restart work (step 616) changes it too; its rows follow once that is merged.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aj.
+- Inspired by: BeOS Replicants (1998), Mac OS X Lion Resume (2011), Amiga AHI (1996), PipeWire (2017), CyberGraphX (1995), Picasso96 (1996), EDID (VESA, 1994), Linux KMS (2008), ZFS (2005), Amiga SFS (1998), SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001).
+- Serbian angle: the Rečnik window, Neo DOS speaking Serbian in the look; `NET PING` sends *woof* in its echo, Dijana's.
+- Together about **860 hours** (5.4 person-months).
+- Next free step number: 626.

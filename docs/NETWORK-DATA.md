@@ -66,3 +66,15 @@ AmigaOS kept device drivers in `DEVS:` and started a device only when it was *mo
 6. Syncthing, KDE Connect and LocalSend as Flatpak programs with Neo names; then the local WebDAV switch and the server pack.
 
 Related pages: [FEATURES.md](FEATURES.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [AMIGA.md](AMIGA.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md)
+
+## LAN and Wi-Fi, step 625 (10 December 2026, first part)
+
+| Part | State |
+| --- | --- |
+| Every network chip | found and named by `NET` (Intel, Marvell AQtion, Realtek, MediaTek, Qualcomm, virtio) |
+| Intel e1000 family (82540, 82545, 82574, I217, I218, I219) | driven: link, DHCP, ARP, `NET PING` |
+| Intel I210/I211/I225/I226, X540/X550/X710, Marvell AQtion (the WRX80 Creator R2.0), Realtek | part 2 |
+| Wi-Fi (Intel AX200/AX210/BE200, MediaTek MT7921/22, Realtek RTL8852, Qualcomm) | named with the firmware each needs; driver and WPA2/WPA3 through the Linux driver box in part 2 |
+| ARM | `NET` answers that it comes after the PC |
+
+Inspired by: SANA-II (Amiga, 1992), Roadshow (Amiga, 2005), lwIP (2001).
