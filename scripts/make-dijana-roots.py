@@ -9,8 +9,7 @@ against the first idle frame), so every animation keeps working.
     scripts/make-dijana-roots.py > user/neo-gfx/src/dijana_roots.rs
 
 It also writes assets/dijana/pixel/dijana-roots-sheet.png and its x4
-copy, for the docs. Drawn by us; not after any real artist, and not DJ
-Nick's Running Snake (that is a separate guest resident).
+copy, for the docs. Drawn by us; not after any real artist.
 """
 import os
 import sys

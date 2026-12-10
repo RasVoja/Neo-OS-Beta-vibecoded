@@ -83,9 +83,8 @@ pub fn pick(seconds: u64, look: u8, serbian: bool) -> &'static str {
 
 /// Dijana's words on the boot screen (step 447), English and Serbian:
 /// short, calm, never a warning, and different in each look. A guest
-/// resident brings a picture and words of its own (the Snake of the
-/// Crystal look and of Roots, `running-snake-djnick`, once its files and
-/// DJ Nick's written OK arrive); none of those lines are used here.
+/// resident brings a picture and words of its own (our own second
+/// resident, `roots-guest`, once drawn); none of those lines are used here.
 /// Inspired by: Clippy turned around (Microsoft Office 97): she speaks
 /// once and keeps quiet.
 const HELLO_SILVER: [(&str, &str); 5] = [

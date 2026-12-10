@@ -20,14 +20,14 @@ Vlasnik, koji i sam snima rege kao **Ras Voja**, tražio je rastafarijansku temu
 | --- | --- | --- |
 | 382 | Paleta i pruge (2. dec.); tri pozadine *Korenje*, *Vinil* i *Sound system*; Roots ikone u Neo meniju (sanduk ploča, dugme miksete, palma, singlica od 7 inča; pletena korpa čeka Kantu) | `SETENV look roots` ili Win+L; Neo meni › **Pozadina · Backdrop** prelazi na sledeću pozadinu |
 | 383 | Pločica **Gramofon** sa gramofonom: ploča se vrti na 33 ili 45 (crveni, zlatni i zeleni krug i odštampane linije na etiketi to pokazuju), ručica prelazi preko ploče i diže se na pauzi | uključen sam uz Roots; u svakom izgledu Neo meni › **Gramofon · Gramophone**; klik na ploču, klik na 33 ili 45 |
-| 384 | **Dijana Korenje** (piksel sloj na svih 12 sličica i `assets/dijana/svg/dijana-roots.svg`): pletena kapa, okrugle naočare, slušalice; klima glavom u ritmu dok ploča svira; prazno mesto za gosta `running-snake-djnick` pored gramofona | glava na Traci i Dijana na Traci u Roots izgledu |
+| 384 | **Dijana Korenje** (piksel sloj na svih 12 sličica i `assets/dijana/svg/dijana-roots.svg`): pletena kapa, okrugle naočare, slušalice; klima glavom u ritmu dok ploča svira; prazno mesto za gosta `roots-guest` pored gramofona | glava na Traci i Dijana na Traci u Roots izgledu |
 | 385 (deo) | `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (2. dec.) | Neo DOS |
 
-**Posle vlasnikovog testa (3. decembar 2026):** Gramofon stoji ispod Kalkulatora kad ima mesta (gore levo na malom desktopu), dolazi prvi put sa Roots izgledom i zatim ostaje u svakom izgledu dok ga Neo meni › Gramofon ne skloni; svaka pločica (Sat, Merač, Kalkulator, Gramofon) se pomera za svoju traku sa naslovom. Demo za DJ Nicka (HTML i kratak video, SR i EN) pokazuje izgled, facelift, pozadine, traku napretka, boot, reset i prazno mesto za Zmiju.
+**Posle vlasnikovog testa (3. decembar 2026):** Gramofon stoji ispod Kalkulatora kad ima mesta (gore levo na malom desktopu), dolazi prvi put sa Roots izgledom i zatim ostaje u svakom izgledu dok ga Neo meni › Gramofon ne skloni; svaka pločica (Sat, Merač, Kalkulator, Gramofon) se pomera za svoju traku sa naslovom. Roots demo (HTML i kratak video, SR i EN) pokazuje izgled, facelift, pozadine, traku napretka, boot i reset.
 
-Isto kao lista: korak 382 sada ima tri pozadine i Roots ikone u Neo meniju (Pozadina · Backdrop menja pozadinu); korak 383 je pločica Gramofon, čija se ploča vrti na 33 ili 45, sa ručicom koja prelazi i diže se (uključen uz Roots, ili iz Neo meni › Gramofon u svakom izgledu); korak 384 je Dijana Korenje sa kapom, naočarima i slušalicama, koja klima u ritmu, i još prazno mesto za Zmiju u trku DJ Nicka; egg-ovi koraka 385 stigli su 2. decembra.
+Isto kao lista: korak 382 sada ima tri pozadine i Roots ikone u Neo meniju (Pozadina · Backdrop menja pozadinu); korak 383 je pločica Gramofon, čija se ploča vrti na 33 ili 45, sa ručicom koja prelazi i diže se (uključen uz Roots, ili iz Neo meni › Gramofon u svakom izgledu); korak 384 je Dijana Korenje sa kapom, naočarima i slušalicama, koja klima u ritmu, i još prazno mesto za gosta; egg-ovi koraka 385 stigli su 2. decembra.
 
-**Još nije:** zvuk. Lite još nema audio drajver, pa se ploča vrti bez muzike, a skank, dub eho i zvuk starta se ne puštaju; dolaze sa HD audio drajverom i sa vlasnikovim instrumentalima (vidi *Sopstvena muzika Ras Voje*). Takođe još nije: *Manje pokreta* (dolazi sa Podešavanjima), pozadine kao fajlovi u 4K i 1366 x 768 (sada se crtaju za svaku veličinu desktopa), *Dub talasi* (386), paket Root Sounds (387), demo i video (388). Mesto za Zmiju u trku ostaje prazno dok ne stignu originalni fajl i pismeni OK DJ Nicka; i tada Zmija dolazi kao poseban paket sa svojom licencom, nikad u javnom GPL repou ([RESIDENTS.sr.md](RESIDENTS.sr.md)).
+**Još nije:** zvuk. Lite još nema audio drajver, pa se ploča vrti bez muzike, a skank, dub eho i zvuk starta se ne puštaju; dolaze sa HD audio drajverom i sa vlasnikovim instrumentalima (vidi *Sopstvena muzika Ras Voje*). Takođe još nije: *Manje pokreta* (dolazi sa Podešavanjima), pozadine kao fajlovi u 4K i 1366 x 768 (sada se crtaju za svaku veličinu desktopa), *Dub talasi* (386), paket Root Sounds (387), demo i video (388). Mesto za gosta ostaje prazno dok ne nacrtamo našeg drugog stanara ([RESIDENTS.sr.md](RESIDENTS.sr.md)).
 
 ![Roots desktop: pozadine Korenje, Vinil i Sound system sa Gramofonom (QEMU, 800 x 600)](img/roots-desk.png)
 
@@ -74,7 +74,7 @@ Inspirisano: gramofoni u kulturi Winamp skinova (Windows, od 1997), Cover Flow n
 - **Dijana Korenje** je naša varijanta Dijane, baseta: okrugle naočare za sunce, pletena crveno-zlatno-zelena kapa i male slušalice oko vrata. Baset sa naočarima je lik Ras Voje i Dijane sa vlasnikovih izdanja, pa se uklapa; mi ga crtamo iznova u istom stilu kao [MASCOT.sr.md](MASCOT.sr.md).
 - Klima glavom u ritmu kad Gramofon svira (ne uz *Smanjeno kretanje*).
 - **Bez imena slavnih.** Varijanta nije nazvana po nekom stvarnom izvođaču.
-- **Zmija u trku, DJ Nick (gost stanar):** dozvola DJ Nick-a je za njegov lik **zmije** (Running Snake iz pesme „Ide zmija", već drugi kandidat za stanara u [RESIDENTS.sr.md](RESIDENTS.sr.md)), a ne za Dijanu. U izgledu Korenje zmija može da pleše pored gramofona dok Gramofon svira. **Nije ugrađena** dok ne stignu originalni fajl (SVG ili veliki PNG) i pismeno OK od DJ Nick-a. Mesto u temi: `resident.guest = "running-snake-djnick"` ostaje prazno do tada. Dijanu Korenje crtamo mi.
+- **Mesto za gosta:** `resident.guest = "roots-guest"` pored gramofona ostaje prazno dok ne nacrtamo našeg drugog stanara. Zmija u trku DJ Nicka je otpala 5. decembra 2026. (nema prava, vidi [RESIDENTS.sr.md](RESIDENTS.sr.md)). Dijanu Korenje crtamo mi.
 
 ## R4: Easter egg-ovi (koraci 385 i 386)
 
@@ -127,7 +127,7 @@ Vlasnik je odobrio sve tri integracije:
 
 1. **LTDFM muzika u Root Sounds: da.** Pre isporuke paketa, pismena dozvola izdavača se čuva kao `packages/root-sounds/PERMISSION.md` (ko je potpisao, koje pesme, šta je dozvoljeno). Do tada paket nema pesme.
 2. **`LEGALIZE`: da, samo u paketu Root Sounds**, nikad u osnovnom sistemu, skriven na dečjim nalozima.
-3. **Zmija u trku, DJ Nick: da** (ispravljeno 2. decembra 2026: dozvola je za zmiju, ne za Dijanu). Ulazi u mesto `running-snake-djnick` kad stignu originalni fajl i pismeno OK od DJ Nick-a.
+3. **Zmija u trku, DJ Nick: otpala** (vlasnik, 5. decembar 2026: ne možemo dobiti prava). Mesto za gosta se sada zove `roots-guest`, za naš sopstveni lik.
 
 Još otvoreno: koje pesme i koji džingl idu u prvu listu Root Sounds.
 
@@ -137,7 +137,7 @@ Još otvoreno: koje pesme i koji džingl idu u prvu listu Root Sounds.
 | --- | --- |
 | 382 | Izgled Korenje: fajl teme sa šest boja i proverom kontrasta, pruge, set ikona, tri pozadine, zvuci |
 | 383 | Izgled gramofona za Gramofon i njegov vidžet (vrtenje, ručica, tekst etikete, Smanjeno kretanje) |
-| 384 | Varijanta Dijana Korenje (SVG i piksel), animacija klimanja, prazno mesto za Zmiju u trku DJ Nick-a |
+| 384 | Varijanta Dijana Korenje (SVG i piksel), animacija klimanja, prazno mesto za gosta |
 | 385 | Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` sa testovima u boot skripti |
 | 386 | Čuvar ekrana "Dub talasi" i zvuk starta za Korenje |
 | 387 | Format paketa Root Sounds: poseban paket, ekran licence, krediti u O NBPOS-u i Zvuku, prekidač, mesto za `LEGALIZE` (prazno dok se ne odluči) |

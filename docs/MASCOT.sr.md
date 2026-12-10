@@ -20,7 +20,7 @@ U Neo Boing Platinum OS Lite ona već živi na Traci, ispred prozora, a njena gl
 
 ## Na ekranu pri paljenju (korak 447, 3. decembar 2026)
 
-Po želji vlasnika, ona je i na ekranu pri paljenju: njen prvi kadar mirovanja levo u glavi ekrana, dvaput veći, sa jednim kratkim redom pored nje (engleski ili srpski) i drugim rečima u svakom izgledu: Neo Silver, ICE Look i Korenje. To nije četvrti put da se sama javlja na radnoj površini: to je sam start, i nestaje sa ekranom pri paljenju. Gost stanar (Zmija) doneće tu svoju sliku i svoje reči. Vidi [PROGRESS.md](PROGRESS.md), korak 447.
+Po želji vlasnika, ona je i na ekranu pri paljenju: njen prvi kadar mirovanja levo u glavi ekrana, dvaput veći, sa jednim kratkim redom pored nje (engleski ili srpski) i drugim rečima u svakom izgledu: Neo Silver, ICE Look i Korenje. To nije četvrti put da se sama javlja na radnoj površini: to je sam start, i nestaje sa ekranom pri paljenju. Gost stanar (naš drugi, kad bude nacrtan) doneće tu svoju sliku i svoje reči. Vidi [PROGRESS.md](PROGRESS.md), korak 447.
 
 ## Dva izgleda
 
