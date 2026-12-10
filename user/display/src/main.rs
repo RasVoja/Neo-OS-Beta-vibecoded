@@ -1547,6 +1547,17 @@ fn next_language(desk: &mut Desk, dog: &mut Dijana) {
         let _ = neo_rt::type_to_console(FOCUS, *b);
     }
 }
+/// The keyboard layout the user picked (Alt+Shift, the Bar's switch) goes
+/// to ENVARC:kbd through Neo DOS, as the language does: Neo DOS sets it
+/// again at the next start (the owner's Cyrillic test, 9.12.2026).
+fn keep_layout(layout: u64) {
+    let word = ["us", "sr", "cyr"][layout.min(2) as usize];
+    let keys = [0x18].iter().chain(b"setenv save kbd ".iter());
+    for b in keys.chain(word.as_bytes()).chain(b"\r") {
+        let _ = neo_rt::type_to_console(FOCUS, *b);
+    }
+}
+
 /// What Dijana says for each language (Serbian side; Cyrillic is
 /// transliterated when drawn).
 fn lang_say(name: &'static str) -> &'static str {
@@ -4487,6 +4498,11 @@ fn neo_main() -> i64 {
                 neo_rt::LAYOUT_CHANGED => {
                     LAYOUT.store(m.a0 % 3, Ordering::Relaxed);
                     add(layout_box_at());
+                    if m.a1 == 1 {
+                        // The user switched it: Neo DOS keeps it in
+                        // ENVARC:kbd, so it is back after a restart.
+                        keep_layout(m.a0 % 3);
+                    }
                 }
                 neo_rt::WINDOW_EVENTS => {
                     if let Some(h) = m.handle {

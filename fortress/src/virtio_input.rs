@@ -167,7 +167,7 @@ impl Device {
                     let mut out = [0; 4];
                     let n = self.keys.key_bytes(ev.code, ev.value != 0, &mut out);
                     if self.keys.layout.number() != now {
-                        crate::input::set_layout(self.keys.layout.number());
+                        crate::input::user_layout(self.keys.layout.number());
                     }
                     for &b in &out[..n] {
                         crate::input::push_key(b, self.keys.modifiers());

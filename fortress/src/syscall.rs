@@ -657,17 +657,30 @@ fn focus_keys(handle: u64, target: u64) -> Result<u64, u64> {
 /// The keyboard layout: a keyboard driver (typing capability) sets it when
 /// Alt+Shift switches it, the display service (key focus) when the Bar's
 /// switch is clicked. 0 or 1 sets it, 2 goes to the next one (US, Latin,
-/// Cyrillic, step 374), 3 only asks, 4 sets Serbian Cyrillic.
+/// Cyrillic, step 374), 3 only asks, 4 sets Serbian Cyrillic. Neo DOS
+/// (the console) may set it too: ENVARC:kbd at start, `SETENV kbd`.
+/// A keyboard driver's change and the Bar's switch are the user's, so the
+/// desk keeps them in ENVARC:kbd (the owner's Cyrillic test, 9.12.2026:
+/// after a restart the layout was US again).
 fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
-    match sched::with_current_process(|p| p.kind(handle)).flatten() {
-        Some(Kind::Typing | Kind::KeyFocus) => {}
+    let by_user = match sched::with_current_process(|p| p.kind(handle)).flatten() {
+        Some(Kind::Typing) => true,
+        Some(Kind::KeyFocus) => op == 2,
+        Some(Kind::Console) => false,
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
-    }
+    };
+    let set = |layout: u64| {
+        if by_user {
+            crate::input::user_layout(layout)
+        } else {
+            crate::input::set_layout(layout)
+        }
+    };
     match op {
-        0 | 1 => crate::input::set_layout(op),
-        2 => crate::input::set_layout((crate::input::layout() + 1) % crate::input::LAYOUTS_SHOWN),
-        4 => crate::input::set_layout(2),
+        0 | 1 => set(op),
+        2 => set((crate::input::layout() + 1) % crate::input::LAYOUTS_SHOWN),
+        4 => set(2),
         3 => {}
         _ => return Err(ERR_DENIED),
     }

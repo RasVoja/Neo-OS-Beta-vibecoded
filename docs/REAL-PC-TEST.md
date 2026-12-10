@@ -524,6 +524,18 @@ The same as a list: 1) EFFECTS names the card and class 0; 2) snap to the left, 
 
 The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the kilim extra draws behind the keys; 4) the wheel glides; 5) a program's screen slides to the desk and back; 6) Off turns all of it off. A photo of the kilim Calculator, please.
 
+## 4ah. Fixes from the Cyrillic test (9 December 2026, step 374)
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Left Alt + Shift twice (the Bar's field shows СР) | Neo DOS shows `setenv save kbd sr`, then `setenv save kbd cyr` and *Keyboard: СР* |
+| 2 | Neo menu › Restart | on your PC (WRX80, ECC memory) `BOOTLOG rad` most likely says *RAD: nothing came back*: memory is cleared on a restart, so nothing in ENVARC: survives until Neo writes to a USB stick (steps 526 to 531); take a photo of that line |
+| 3 | Right after the start: `SETENV kbd cyr` | the Bar's field is СР, typing is Cyrillic (this sets the layout by hand while a restart cannot keep it) |
+| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS Lite), not the third |
+| 5 | Neo menu › Gramophone, then click the time until Cyrillic | title *Грамофон*, below it *Стоји*, then *Свира* when you click the record |
+
+Same as a list: 1) Alt+Shift keeps the layout in ENVARC:kbd; 2) a restart on your PC does not keep it yet (memory is cleared), BOOTLOG rad says so; 3) SETENV kbd cyr brings Cyrillic back by hand; 4) GRUB starts the first entry by itself; 5) the Gramophone writes in Cyrillic.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
