@@ -1,7 +1,7 @@
 //! The Roots look's own pictures (steps 382 to 384, docs/RASTA-THEME.md):
 //! three backdrops, the Gramophone tile with its turntable, small icons
-//! for the Neo menu, Dijana Roots and the empty slot for the guest
-//! resident, DJ Nick's Running Snake. All drawn by us in code, from the
+//! for the Neo menu, Dijana Roots and the empty slot for a guest
+//! resident of our own. All drawn by us in code, from the
 //! six Roots colours; no picture from a record cover.
 //!
 //! Inspired by: Jamaican sound system culture (1950s on), record shop
@@ -498,16 +498,13 @@ pub struct Guest {
     pub palette: &'static [u32],
 }
 
-/// The guest resident's slot (step 384): `resident.guest =
-/// "running-snake-djnick"`, DJ Nick's Running Snake from "Ide zmija",
-/// dancing beside the turntable while it plays in the Roots look. DJ
-/// Nick's permission is for the snake (not for Dijana, who is ours). The
-/// slot stays EMPTY until the original file (SVG or a large PNG) and DJ
-/// Nick's written OK are here; even then the Snake comes as a package of
-/// its own with its own licence, never in this GPL repository
-/// (docs/RESIDENTS.md), and only fills this slot.
+/// The guest resident's slot (step 384): `resident.guest = "roots-guest"`,
+/// beside the turntable, where a guest dances while a record plays in the
+/// Roots look. It stays EMPTY until our own second resident is drawn
+/// (docs/RESIDENTS.md); a licensed character would come as a package of
+/// its own with its own licence, never in this GPL repository.
 #[allow(dead_code)]
-pub const GUEST_SLOT: &str = "running-snake-djnick";
+pub const GUEST_SLOT: &str = "roots-guest";
 pub const GUEST: Option<Guest> = None;
 
 fn guest(s: &Screen, (x, y): (i32, i32)) {

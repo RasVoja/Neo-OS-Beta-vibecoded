@@ -43,7 +43,7 @@ The ball opens and closes the video, falling onto the platinum piece. See [EASTE
 
 ## Feature videos (concept material)
 
-These show the features and ideas one by one: apps, everyday life, Dijana's personality, the Crystal style with the Snake. They were made before the system and the concept were separated, so they mix both. On 27 November 2026 the old name *Neo OS* in them was replaced with *Neo Boing Platinum OS* (or "the system" where the line had no room). On 28 November 2026 they were rendered again with a label *Concept · not built yet* in the top corner of every frame and Dijana in the bottom corner, and 720p copies were added here.
+These show the features and ideas one by one: apps, everyday life, Dijana's personality. They were made before the system and the concept were separated, so they mix both. On 27 November 2026 the old name *Neo OS* in them was replaced with *Neo Boing Platinum OS* (or "the system" where the line had no room). On 28 November 2026 they were rendered again with a label *Concept · not built yet* in the top corner of every frame and Dijana in the bottom corner, and 720p copies were added here.
 
 | Video | English | Srpski | Side |
 | --- | --- | --- | --- |
@@ -53,7 +53,5 @@ These show the features and ideas one by one: apps, everyday life, Dijana's pers
 | From click to chip (2:45) | [Neo-from-click-to-chip-en.mp4](video/en/features/Neo-from-click-to-chip-en.mp4) | [Neo-od-klika-do-cipa-sr.mp4](video/sr/features/Neo-od-klika-do-cipa-sr.mp4) | concept (mixed) |
 | Everyday life (0:55) | [Neo-everyday-life-en.mp4](video/en/features/Neo-everyday-life-en.mp4) | [Neo-u-svakodnevici-sr.mp4](video/sr/features/Neo-u-svakodnevici-sr.mp4) | concept |
 | Identity (0:50) | [Neo-identity-en.mp4](video/en/features/Neo-identity-en.mp4) | [Neo-identitet-sr.mp4](video/sr/features/Neo-identitet-sr.mp4) | concept |
-| Crystal and Snake: promo (0:40) | [Neo-Crystal-Snake-promo-en.mp4](video/en/features/Neo-Crystal-Snake-promo-en.mp4) | [Neo-Kristal-Zmija-promo-sr.mp4](video/sr/features/Neo-Kristal-Zmija-promo-sr.mp4) | concept |
-| Crystal and Snake: a closer look (1:30) | [Neo-Crystal-and-Snake-closer-look-en.mp4](video/en/features/Neo-Crystal-and-Snake-closer-look-en.mp4) | [Neo-Kristal-i-Zmija-izbliza-sr.mp4](video/sr/features/Neo-Kristal-i-Zmija-izbliza-sr.mp4) | concept |
 
 Whatever in a feature video needs Neo hardware is concept hardware. Where one shows an app or a feature that does not need Neo hardware, that feature is part of the system and is listed in [FEATURES.md](FEATURES.md); it is planned, not built yet, unless the system videos above show it running.

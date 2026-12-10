@@ -1987,7 +1987,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    the ISO): 382 Roots look (red, gold, green
    stripes, vinyl black, sand, palm wood, record-crate icons, three
    backdrops, own sounds); 383 turntable skin for Gramophone; 384 Dijana
-   Roots variant and the empty slot for DJ Nick's Running Snake; 385 Neo DOS eggs `ONELOVE`,
+   Roots variant and the empty guest slot; 385 Neo DOS eggs `ONELOVE`,
    `ROOTS`, `DUB`, `SKANK`, `IRIE`; 386 *Dub waves* screen saver and
    start sound; 387 Root Sounds pack format (separate, non-GPL, outside
    the base ISO, only with LTDFM Music Global's written permission,
@@ -2627,7 +2627,7 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 | --- | --- | --- |
 | 382 | Three backdrops drawn in code for any desk size: *Roots* (a palm against a setting sun, its roots going down as sound waves, three of them red, gold and green), *Vinyl* (a large record and a 7-inch single), *Sound system* (a wall of speaker boxes at dusk, silhouettes); the wallpaper is now one picture made when the look or backdrop changes and then only copied. Roots icons in the Neo menu: a crate of records (Neo DOS), a mixing desk knob (Look), a palm (Backdrop), a 7-inch single (Gramophone) | `SETENV look roots`, then Neo menu › *Pozadina · Backdrop* |
 | 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: Lite has no audio driver | click the record; click 33 or 45 |
-| 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The `running-snake-djnick` guest slot beside the turntable stays empty until DJ Nick's file and written OK (the Snake then comes as its own package, not in this repository) | Win+L to Roots; play the record |
+| 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The guest slot beside the turntable stays empty (named `roots-guest` since 10 December 2026; the Snake was dropped on 5 December) | Win+L to Roots; play the record |
 
 - The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
 - Not yet: sound (HD audio driver, then the owner's instrumentals), *Reduced motion* (with Settings), *Dub waves* (386), Root Sounds (387), demo and video (388).
@@ -2749,7 +2749,7 @@ The owner's wish after steps 444 to 446: the mascot's picture and a message from
 
 - Dijana (the logo, `assets/dijana/pixel`, the same pixel frames as on the desk) at the left of the boot screen's head, twice her size, with one short line from her beside her, in English or Serbian like the line under the name, picked by the clock. It is also in `BOOTLOG` (`Dijana: ...`).
 - Her words differ by look: Neo Silver (*Hi! I am setting up your desk, just a moment.*, *Sniffing out your disks, keys and mice...*), ICE Look (*Starting like it is 1984, only faster.*), Roots (*Bass first, then the desk.*, *No rush, the good things come on the off-beat.*). Our own lines only.
-- The Snake (the Crystal look's resident and the Roots guest, `running-snake-djnick`) is not used: it will bring its own picture and words to the boot screen once its files and DJ Nick's written OK arrive. Dijana Roots in her costume comes with step 384.
+- A guest resident is not used yet: our own second one will bring its own picture and words to the boot screen once drawn (the Snake was dropped on 5 December 2026). Dijana Roots in her costume comes with step 384.
 - Screens narrower than 800 pixels show the head without her.
 - Preview: `neo-public/boot-screen/nbpos-boot-screen-*.png` in the project files.
 - Inspired by: the Workbench hand of the Kickstart screen (Amiga, 1985), Clippy turned around (Microsoft Office 97): she speaks once and keeps quiet.

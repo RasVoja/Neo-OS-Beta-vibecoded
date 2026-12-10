@@ -20,14 +20,14 @@ The owner, who also records reggae as **Ras Voja**, asked for a Rastafarian them
 | --- | --- | --- |
 | 382 | Palette and stripes (2 Dec.); the three backdrops *Roots*, *Vinyl* and *Sound system*; Roots icons in the Neo menu (crate of records, mixing desk knob, palm, 7-inch single; the woven basket waits for the Bin) | `SETENV look roots` or Win+L; Neo menu › **Pozadina · Backdrop** goes to the next backdrop |
 | 383 | The **Gramophone** tile with a turntable: the record turns at 33 or 45 (the red, gold and green rings and the printed lines on the label show it), the tonearm moves across and lifts on pause | on by default with Roots; in any look Neo menu › **Gramofon · Gramophone**; click the record, click 33 or 45 |
-| 384 | **Dijana Roots** (pixel overlay on all 12 frames, and `assets/dijana/svg/dijana-roots.svg`): knitted cap, round sunglasses, headphones; she nods on the beat while a record plays; the empty `running-snake-djnick` guest slot beside the turntable | the Bar's head and Dijana on the Bar in Roots |
+| 384 | **Dijana Roots** (pixel overlay on all 12 frames, and `assets/dijana/svg/dijana-roots.svg`): knitted cap, round sunglasses, headphones; she nods on the beat while a record plays; the empty `roots-guest` slot beside the turntable | the Bar's head and Dijana on the Bar in Roots |
 | 385 (part) | `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` (2 Dec.) | Neo DOS |
 
-**After the owner's test (3 December 2026):** the Gramophone sits under the Calculator when the desk has room (top left on a small desk), comes the first time Roots does and then stays in every look until Neo menu › Gramophone puts it away; every tile (Clock, Meter, Calculator, Gramophone) moves by its title strip. A demo for DJ Nick (HTML and a short video, SR and EN) shows the look, facelift, backdrops, progress bar, boot, reset and the Snake's empty place.
+**After the owner's test (3 December 2026):** the Gramophone sits under the Calculator when the desk has room (top left on a small desk), comes the first time Roots does and then stays in every look until Neo menu › Gramophone puts it away; every tile (Clock, Meter, Calculator, Gramophone) moves by its title strip. A Roots demo (HTML and a short video, SR and EN) shows the look, facelift, backdrops, progress bar, boot and reset.
 
-The same as a list: step 382 now has its three backdrops and the Roots icons in the Neo menu (Pozadina · Backdrop switches the backdrop); step 383 is the Gramophone tile, whose record turns at 33 or 45 with a tonearm that moves and lifts (on with Roots, or from Neo menu › Gramofon in any look); step 384 is Dijana Roots with cap, sunglasses and headphones, nodding on the beat, and the still empty slot for DJ Nick's Running Snake; the eggs of step 385 came on 2 December.
+The same as a list: step 382 now has its three backdrops and the Roots icons in the Neo menu (Pozadina · Backdrop switches the backdrop); step 383 is the Gramophone tile, whose record turns at 33 or 45 with a tonearm that moves and lifts (on with Roots, or from Neo menu › Gramofon in any look); step 384 is Dijana Roots with cap, sunglasses and headphones, nodding on the beat, and the still empty guest slot; the eggs of step 385 came on 2 December.
 
-**Not yet:** sound. Lite has no audio driver yet, so the record turns without music and the skank, dub echo and start sounds are not played; they come with the HD audio driver and with the owner's own instrumentals (see *Own music by Ras Voja*). Also not yet: *Reduced motion* (comes with Settings), the backdrops in 4K and 1366 x 768 as files (the backdrops are drawn for any desk size now), *Dub waves* (386), the Root Sounds pack (387), demo and video (388). The Running Snake slot stays empty until DJ Nick's original file and written OK arrive; even then the Snake comes as its own package with its own licence, never in the public GPL repository ([RESIDENTS.md](RESIDENTS.md)).
+**Not yet:** sound. Lite has no audio driver yet, so the record turns without music and the skank, dub echo and start sounds are not played; they come with the HD audio driver and with the owner's own instrumentals (see *Own music by Ras Voja*). Also not yet: *Reduced motion* (comes with Settings), the backdrops in 4K and 1366 x 768 as files (the backdrops are drawn for any desk size now), *Dub waves* (386), the Root Sounds pack (387), demo and video (388). The guest slot stays empty until our own second resident is drawn ([RESIDENTS.md](RESIDENTS.md)).
 
 ![Roots desk: the Roots, Vinyl and Sound system backdrops with the Gramophone (QEMU, 800 x 600)](img/roots-desk.png)
 
@@ -74,7 +74,7 @@ Inspired by: the turntable in the Winamp skin culture (Windows, 1997 on), the iP
 - **Dijana Roots** is our own variant of Dijana the basset: round sunglasses, a knitted red, gold and green cap, and a small pair of headphones around her neck. The basset with sunglasses is the character of Ras Voja and Dijana from the owner's own records, so it fits; it is redrawn by us in the same style as [MASCOT.md](MASCOT.md).
 - She nods to the beat when Gramophone plays (not with *Reduced motion*).
 - **No celebrity names.** The variant is not named after any real artist.
-- **Running Snake by DJ Nick (guest resident):** DJ Nick's permission is for his **snake** character (the Running Snake from "Ide zmija", already the second resident candidate in [RESIDENTS.md](RESIDENTS.md)), not for Dijana. In the Roots look the snake can dance beside the turntable while Gramophone plays. It is **not included** until the original file (SVG or large PNG) and DJ Nick's written OK arrive. Slot in the theme: `resident.guest = "running-snake-djnick"` stays empty until then. Dijana Roots is drawn by us.
+- **Guest slot:** `resident.guest = "roots-guest"` beside the turntable stays empty until our own second resident is drawn. The Running Snake by DJ Nick was dropped on 5 December 2026 (no rights, see [RESIDENTS.md](RESIDENTS.md)). Dijana Roots is drawn by us.
 
 ## R4: Easter eggs (steps 385 and 386)
 
@@ -127,7 +127,7 @@ The owner approved all three integrations:
 
 1. **LTDFM music in Root Sounds: yes.** Before the pack ships, the label's written permission is stored as `packages/root-sounds/PERMISSION.md` (who signed, which songs, what is allowed). Until then the pack has no songs.
 2. **`LEGALIZE`: yes, only in the Root Sounds pack**, never in the base system, hidden on children's accounts.
-3. **Running Snake by DJ Nick: yes** (corrected 2 December 2026: the permission is for the snake, not for Dijana). It goes into the `running-snake-djnick` slot when the original file and DJ Nick's written OK arrive.
+3. **Running Snake by DJ Nick: dropped** (owner, 5 December 2026: we cannot get the rights). The guest slot is now `roots-guest`, for our own character.
 
 Still open: which songs and which jingle go into the first Root Sounds list.
 
@@ -137,7 +137,7 @@ Still open: which songs and which jingle go into the first Root Sounds list.
 | --- | --- |
 | 382 | Roots look: theme file with the six colours and contrast check, stripe decorations, icon set, three backdrops, sounds |
 | 383 | Turntable skin for Gramophone and its widget (spin, tonearm, label text, Reduced motion) |
-| 384 | Dijana Roots variant (SVG and pixel), nodding animation, the empty slot for DJ Nick's Running Snake |
+| 384 | Dijana Roots variant (SVG and pixel), nodding animation, the empty guest slot |
 | 385 | Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK`, `IRIE` with tests in the boot script |
 | 386 | "Dub waves" screen saver and the Roots start sound |
 | 387 | Root Sounds pack format: separate package, licence screen, credits in About and Sound, on and off switch, `LEGALIZE` hook (empty until decided) |

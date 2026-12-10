@@ -16,7 +16,7 @@ In Neo Boing Platinum OS Lite she already lives on the Bar, in front of the wind
 
 ## On the boot screen (step 447, 3 December 2026)
 
-At the owner's wish she is also on the boot screen: her first idle frame at the left of the head, twice her size, with one short line beside her (English or Serbian), and other words in each look: Neo Silver, ICE Look and Roots. It is not a fourth time she speaks up on the desk: it is the start itself, and it goes away with the boot screen. A guest resident (the Snake) will bring its own picture and words there. See [PROGRESS.md](PROGRESS.md), step 447.
+At the owner's wish she is also on the boot screen: her first idle frame at the left of the head, twice her size, with one short line beside her (English or Serbian), and other words in each look: Neo Silver, ICE Look and Roots. It is not a fourth time she speaks up on the desk: it is the start itself, and it goes away with the boot screen. A guest resident (our own second one, once drawn) will bring its own picture and words there. See [PROGRESS.md](PROGRESS.md), step 447.
 
 ## Two looks
 

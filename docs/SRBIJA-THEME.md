@@ -44,7 +44,7 @@ The same as text: this look waits for step 374 (the Cyrillic layout and a font w
 | T11 Boot line | Picked by the clock: *„Полако, бре.”*, *„Само да проври кафа.”*, *„Стиже, стиже.”* |
 | T12 Neo DOS | Prompt `Бре>`, cream text on walnut; Cyrillic commands as aliases (`ДИР`, `ПОМОЋ`), the Latin and English commands still work |
 
-**The guest: Чика Бре.** A drawn peasant in a gunj and šajkača, our own character (no real person, no copied drawing). He stands at the end of the Bar, raises his šajkača when you log in, and turns the spit while you wait. Like DJ Nick's Snake, he is a guest beside Dijana, not instead of her logo role ([RESIDENTS.md](RESIDENTS.md)); he can be hidden from the Neo menu.
+**The guest: Чика Бре.** A drawn peasant in a gunj and šajkača, our own character (no real person, no copied drawing). He stands at the end of the Bar, raises his šajkača when you log in, and turns the spit while you wait. He is a guest beside Dijana, not instead of her logo role ([RESIDENTS.md](RESIDENTS.md)); he can be hidden from the Neo menu.
 
 **Neo menu and pull-down (owner's rule, 3 December 2026).** The look gets its icon in the look chooser and on the Bar's theme button, an item **Ја волим Србију** in the Neo menu › Looks, and a **Речник** item in the Neo menu's pull-down (it opens the dictionary window). Backdrops are switched from Neo menu › **Позадина**, and the choice is kept in `ENVARC:`.
 

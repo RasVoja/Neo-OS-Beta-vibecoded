@@ -44,7 +44,7 @@ Isto kao tekst: ovaj izgled čeka korak 374 (ćirilični raspored i font sa prav
 | T11 Red na startu | Bira se po satu: *„Полако, бре.”*, *„Само да проври кафа.”*, *„Стиже, стиже.”* |
 | T12 Neo DOS | Prompt `Бре>`, krem tekst na orahu; ćirilične komande kao alijasi (`ДИР`, `ПОМОЋ`), latinične i engleske komande i dalje rade |
 
-**Gost: Чика Бре.** Nacrtan seljak u gunju i šajkači, naš sopstveni lik (nije stvarna osoba ni kopiran crtež). Stoji na kraju Trake, podigne šajkaču kad se prijavite i okreće ražanj dok čekate. Kao Zmija DJ Nika, on je gost pored Dijane, ne umesto njene uloge logoa ([RESIDENTS.sr.md](RESIDENTS.sr.md)); može da se sakrije iz Neo menija.
+**Gost: Чика Бре.** Nacrtan seljak u gunju i šajkači, naš sopstveni lik (nije stvarna osoba ni kopiran crtež). Stoji na kraju Trake, podigne šajkaču kad se prijavite i okreće ražanj dok čekate. On je gost pored Dijane, ne umesto njene uloge logoa ([RESIDENTS.sr.md](RESIDENTS.sr.md)); može da se sakrije iz Neo menija.
 
 **Neo meni i pull-down (pravilo vlasnika, 3. decembar 2026).** Izgled dobija ikonu u biraču izgleda i na dugmetu teme na Traci, stavku **Ја волим Србију** u Neo meni › Izgledi i stavku **Речник** u pull-down meniju Neo menija (otvara prozor rečnika). Pozadine se menjaju iz Neo meni › **Позадина**, a izbor se pamti u `ENVARC:`.
 

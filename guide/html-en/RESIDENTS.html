@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Residents, and the Snake (Zmija) as the second one</title>
+  <title>Residents</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,27 +26,27 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
-<h1 id="residents-and-the-snake-zmija-as-the-second-one">Residents, and
-the Snake (Zmija) as the second one</h1>
+<h1 id="residents">Residents</h1>
 <p><strong>English</strong> · <a href="../html-sr/RESIDENTS.sr.html">Srpski</a> ·
-Plan, 27 November 2026</p>
-<p>Dijana is the first resident. The specification (chapter 8c) already
-names the first candidate for another one: the snake from the song "Ide
-zmija" by DJ Nick DeeTronic, as a dancing resident beside Gramophone.
-The owner has talked with DJ Nick and he agrees to a <strong>test
-build</strong>.</p>
-<p>The specification also lists the Crystal theme (by DJ Nick, Nikola
-Tomić, Deetronic Design Studio, for AmigaOS 4) as a third global style,
-whose host is the Snake. The written licence for the Snake should say
-whether it also covers the Crystal theme, its mouse, icons, backgrounds
-and boot sound.</p>
+Plan, 27 November 2026, updated 10 December 2026</p>
+<p>Dijana is the first resident and the logo. A second resident will be
+<strong>our own character</strong>, drawn by us, so that the rights stay
+with the project.</p>
+<p><strong>Dropped (owner's decision, 5 December 2026):</strong> the
+Snake from the song "Ide zmija" (DJ Nick) is no longer a resident
+candidate, because we cannot get the rights we would need. Its concept,
+demos, videos and the <code>running-snake-djnick</code> slot are
+removed. The Crystal theme stays as a proposed look, credited to its
+author (see below); Crystal brings no character of its own, and Dijana
+is its host as in every look.</p>
 <h2 id="what-a-resident-is">What a resident is</h2>
 <p>A package of animations, sounds and rules made with a tool from the
 Neo SDK. It only receives events from the system; it sees no files and
 no network, and shows no adverts. Residents are bought once and without
 subscription; community residents are free under a free licence;
 well-known characters need an official licence.</p>
-<h2 id="what-is-needed-for-the-snake">What is needed for the Snake</h2>
+<h2 id="what-any-licensed-resident-needs">What any licensed resident
+needs</h2>
 <table>
 <thead>
 <tr class="header">
@@ -59,30 +59,27 @@ well-known characters need an official licence.</p>
 <tr class="odd">
 <td>1</td>
 <td><strong>A written licence</strong></td>
-<td>Draft in the private folder
-(<code>nbpos-private/ZMIJA-LICENCA-NACRT.sr.md</code>): covers the
-character only, only for this OS, a test phase first. Needs a lawyer for
-intellectual property in Serbia before signing</td>
+<td>Covers the character only, only for this OS, a test phase first. A
+lawyer for intellectual property in Serbia before signing</td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td><strong>Who holds the rights</strong></td>
-<td>The character, the song (composition, lyrics) and the recording may
-belong to different people: co-authors, a publisher, a label. Get a
-short written confirmation of who owns what</td>
+<td>The character, a song (composition, lyrics) and a recording may
+belong to different people. Get a short written confirmation of who owns
+what</td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td><strong>The artwork</strong></td>
-<td>Who draws the Snake, and a written transfer or licence from that
-artist. Pixel, vector and animation versions, like Dijana's</td>
+<td>Who draws it, and a written transfer or licence from that artist.
+Pixel, vector and animation versions, like Dijana's</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td><strong>The song</strong></td>
-<td>Safest: do not ship it. The Snake dances to whatever plays in
-Gramophone (beat detection). If a short excerpt is wanted, composition
-and recording each need a licence</td>
+<td><strong>Music</strong></td>
+<td>Safest: ship none. A resident dances to whatever plays in Gramophone
+(beat detection)</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -94,32 +91,34 @@ the desktop</td>
 <tr class="even">
 <td>6</td>
 <td><strong>Test build rules</strong></td>
-<td>Closed testing with named testers, marked TEST, with an end date.
-The Snake's files live in a <strong>separate package with its own
-licence file</strong> and are <strong>not</strong> committed to the
-public GPL repository</td>
+<td>Closed testing with named testers, marked TEST, with an end date. A
+licensed resident's files live in a <strong>separate package with its
+own licence file</strong>, never in the public GPL repository</td>
 </tr>
 <tr class="odd">
 <td>7</td>
 <td><strong>Keep licences apart</strong></td>
-<td>The GPL covers Neo's code. It gives no right to the Snake, and the
-Snake's licence gives no right over the code</td>
+<td>The GPL covers Neo's code. It gives no right to a licensed
+character, and that licence gives no right over the code</td>
 </tr>
 </tbody>
 </table>
-<h2 id="the-slot-in-the-roots-look-3-december-2026">The slot in the
-Roots look (3 December 2026)</h2>
-<p>Step 384 made an empty place for the Snake:
-<code>resident.guest = "running-snake-djnick"</code>, beside the
-Gramophone turntable, where it will dance while a record plays in the
-Roots look. DJ Nick's permission (owner, 2 December 2026) is for the
-Snake, not for Dijana, who is drawn by us. The slot stays empty until
-the original file (SVG or a large PNG) and DJ Nick's written OK arrive;
-the Snake's files then come as their own package with their own licence
-(point 6 above) and only fill this slot.</p>
+<h2 id="the-guest-slot-in-the-roots-look">The guest slot in the Roots
+look</h2>
+<p>Step 384 made an empty guest place beside the Gramophone turntable,
+where a guest resident can dance while a record plays. Since 10 December
+2026 it is named <code>resident.guest = "roots-guest"</code> and stays
+empty until our own second resident is drawn.</p>
+<h2 id="crystal-theme-credit">Crystal theme credit</h2>
+<p>Crystal (AmigaOS 4 skin) © Nikola Tomić (DJ Nick, Nykk Deetronic),
+Deetronic Design Studio, 2012-2013. A Neo Crystal look comes only with
+his written licence; until then we do not draw or imitate it. His work:
+<a href="https://deetronic.rs/">deetronic.rs</a>, <a
+href="https://deetronic.rs/about/">about</a>, <a
+href="https://www.behance.net/djnick">Behance</a>.</p>
 <h2 id="order">Order</h2>
-<p>Resident framework with Dijana first; then the Snake as the second
-package, in a private test build; the commercial terms are decided only
-after the test.</p>
+<p>Resident framework with Dijana first; then our own second resident (a
+proposal is with the owner); licensed characters only after that, each
+with a written licence.</p>
 </body>
 </html>

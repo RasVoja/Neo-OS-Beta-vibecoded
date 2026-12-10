@@ -43,7 +43,7 @@ Loptica otvara i zatvara video, padajući na komad platine. Vidi [EASTER-EGGS.sr
 
 ## Videi o mogućnostima (konceptni materijal)
 
-Pokazuju mogućnosti i ideje jednu po jednu: programe, svakodnevicu, Dijaninu ličnost, stil Kristal sa Zmijom. Napravljeni su pre nego što su sistem i koncept razdvojeni, pa mešaju oboje. Dana 27. novembra 2026. staro ime *Neo OS* u njima je zamenjeno sa *Neo Boing Platinum OS* (ili sa „sistem” gde u redu nije bilo mesta). Dana 28. novembra 2026. ponovo su renderovani, sa oznakom *Koncept · još nije napravljeno* u gornjem uglu svakog kadra i Dijanom u donjem uglu, a ovde su dodate kopije u 720p.
+Pokazuju mogućnosti i ideje jednu po jednu: programe, svakodnevicu, Dijaninu ličnost. Napravljeni su pre nego što su sistem i koncept razdvojeni, pa mešaju oboje. Dana 27. novembra 2026. staro ime *Neo OS* u njima je zamenjeno sa *Neo Boing Platinum OS* (ili sa „sistem” gde u redu nije bilo mesta). Dana 28. novembra 2026. ponovo su renderovani, sa oznakom *Koncept · još nije napravljeno* u gornjem uglu svakog kadra i Dijanom u donjem uglu, a ovde su dodate kopije u 720p.
 
 | Video | Srpski | English | Strana |
 | --- | --- | --- | --- |
@@ -53,7 +53,5 @@ Pokazuju mogućnosti i ideje jednu po jednu: programe, svakodnevicu, Dijaninu li
 | Od klika do čipa (2:45) | [Neo-od-klika-do-cipa-sr.mp4](video/sr/features/Neo-od-klika-do-cipa-sr.mp4) | [Neo-from-click-to-chip-en.mp4](video/en/features/Neo-from-click-to-chip-en.mp4) | koncept (mešano) |
 | U svakodnevici (0:55) | [Neo-u-svakodnevici-sr.mp4](video/sr/features/Neo-u-svakodnevici-sr.mp4) | [Neo-everyday-life-en.mp4](video/en/features/Neo-everyday-life-en.mp4) | koncept |
 | Identitet (0:50) | [Neo-identitet-sr.mp4](video/sr/features/Neo-identitet-sr.mp4) | [Neo-identity-en.mp4](video/en/features/Neo-identity-en.mp4) | koncept |
-| Kristal i Zmija: promo (0:40) | [Neo-Kristal-Zmija-promo-sr.mp4](video/sr/features/Neo-Kristal-Zmija-promo-sr.mp4) | [Neo-Crystal-Snake-promo-en.mp4](video/en/features/Neo-Crystal-Snake-promo-en.mp4) | koncept |
-| Kristal i Zmija: izbliza (1:30) | [Neo-Kristal-i-Zmija-izbliza-sr.mp4](video/sr/features/Neo-Kristal-i-Zmija-izbliza-sr.mp4) | [Neo-Crystal-and-Snake-closer-look-en.mp4](video/en/features/Neo-Crystal-and-Snake-closer-look-en.mp4) | koncept |
 
 Sve u videu o mogućnostima što traži Neo hardver je konceptni hardver. Gde video pokazuje program ili mogućnost kojoj Neo hardver ne treba, ta mogućnost je deo sistema i navedena je u [FEATURES.sr.md](FEATURES.sr.md); u planu je, a još nije napravljena, osim ako je videi o sistemu iznad pokazuju kako radi.
