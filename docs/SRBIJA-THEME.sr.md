@@ -25,7 +25,7 @@ Isto kao tekst: ovaj izgled čeka korak 374 (ćirilični raspored i font sa prav
 - **Sve na ćirilici, samo u ovom izgledu.** Izbor izgleda prebacuje interfejs na `sr-Cyrl` i to kaže u jednom redu, sa dugmetom *Nazad na moj jezik* (na jeziku koji je korisnik imao). Izlazak iz izgleda vraća stari jezik. Fajlovi i dokumenti se nikad ne menjaju.
 - **Naši crteži i naše reči.** Ideja dolazi sa srpskih sajtova narodnog humora; **ne** kopiramo nijedan tekst, sliku, vic ni odrednicu sa Srbovanja, Vukajlije ili bilo odakle. Svaka definicija u rečniku je napisana za Neo.
 - **Ton.** Bez zastava, grbova, verskih i političkih simbola, bez stvarnih ljudi, bez šala na račun drugih naroda, krajeva ili vera. Šala je uvek na naš račun i na račun računara.
-- **Prase je izbor.** Podešavanja › Izgledi › *Gozba* nudi prase na ražnju (podrazumevano), jagnje, ili *gibanicu i proju* za one koji ne jedu meso ili svinjetinu. Traka napretka i pozadina prate izbor.
+- **Prase je izbor.** Kad je stanar Prasence mangulica (korak 617), gozba podrazumevano stavlja jagnje ili gibanicu. Podešavanja › Izgledi › *Gozba* nudi prase na ražnju (podrazumevano), jagnje, ili *gibanicu i proju* za one koji ne jedu meso ili svinjetinu. Traka napretka i pozadina prate izbor.
 
 ## Delovi (komplet teme T1 do T12)
 
