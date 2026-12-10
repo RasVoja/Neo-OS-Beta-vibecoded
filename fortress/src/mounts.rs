@@ -123,14 +123,25 @@ fn look_for_dh1() {
     if DH1_LOOKED.swap(true, Ordering::Relaxed) {
         return;
     }
-    if crate::virtio_blk::sectors().is_none() || MOUNTS.lock()[2].is_some() {
+    if MOUNTS.lock()[2].is_some() {
         return;
     }
-    if let Some(mut mt) = first_handled(Dev::Dh0, true) {
-        crate::kprintln!("DH1: mounted ({}, partition {} of DH0, read only).", kind(&mt.fs), mt.number);
+    let Some(dev) = other_system_disk() else { return };
+    if let Some(mut mt) = first_handled(dev, true) {
+        crate::kprintln!("DH1: mounted ({}, partition {} of {}, read only).", kind(&mt.fs), mt.number, dev_name(dev));
         mt.read_only = true;
         MOUNTS.lock()[2] = Some(mt);
     }
+}
+
+/// The disk another system lives on: the PC's NVMe disk when DH0: is a
+/// memory disk beside it, otherwise DH0: itself.
+fn other_system_disk() -> Option<Dev> {
+    #[cfg(target_arch = "x86_64")]
+    if crate::virtio_blk::ram_disk() && crate::nvme::sectors().is_some() {
+        return Some(Dev::Nvme);
+    }
+    crate::virtio_blk::sectors().map(|_| Dev::Dh0)
 }
 
 fn kind(h: &Handler) -> &'static str {
@@ -256,6 +267,8 @@ fn dev_name(dev: Dev) -> String {
     match dev {
         Dev::Dh0 => String::from("DH0"),
         #[cfg(target_arch = "x86_64")]
+        Dev::Nvme => String::from("NVMe"),
+        #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => {
             let i = crate::usbstore::find(id).unwrap_or(99);
             alloc::format!("USB stick {}", i)
@@ -270,8 +283,13 @@ pub fn listing() -> String {
     look_for_dh1();
     let mut s = String::new();
     let mut disks: Vec<(Dev, String)> = Vec::new();
-    if crate::virtio_blk::sectors().is_some() {
-        disks.push((Dev::Dh0, String::from("DH0 (the first disk)")));
+    match other_system_disk() {
+        #[cfg(target_arch = "x86_64")]
+        Some(Dev::Nvme) => {
+            disks.push((Dev::Nvme, String::from("NVMe (the PC's own disk; DH0: is in memory beside it)")))
+        }
+        Some(_) => disks.push((Dev::Dh0, String::from("DH0 (the first disk)"))),
+        None => {}
     }
     #[cfg(target_arch = "x86_64")]
     for i in 0..crate::usbstore::count() {
@@ -362,13 +380,13 @@ pub fn mount(args: &str) -> String {
     refresh();
     let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
     let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {
-        return String::from("MOUNT <USB0|USB1|DH1> <DH0|USB0|USB1> <partition number>\n");
+        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|USB0|USB1> <partition number>\n");
     };
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
         return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1 or DH1)\n", vol);
     };
-    let dev = if disk.eq_ignore_ascii_case("DH0") {
-        Some(Dev::Dh0)
+    let dev = if disk.eq_ignore_ascii_case("DH0") || disk.eq_ignore_ascii_case("NVME") {
+        other_system_disk()
     } else {
         #[cfg(target_arch = "x86_64")]
         {
@@ -392,7 +410,7 @@ pub fn mount(args: &str) -> String {
     match mount_part(dev, p) {
         Ok(mut mt) => {
             mt.by_hand = true;
-            if dev == Dev::Dh0 {
+            if dev == Dev::Dh0 || Some(dev) == other_system_disk() {
                 // The first disk's partitions are only read (Windows may be
                 // hibernated, and DH0: itself may be a Neo disk).
                 mt.read_only = true;

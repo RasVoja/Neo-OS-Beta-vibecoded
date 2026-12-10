@@ -1424,6 +1424,16 @@ input=""
 extra=""
 [ "$status" -eq 33 ] || fail "NET e1000: exit status $status, expected 33"
 expect "^LAN: 8086:100e Intel 82540EM (e1000) at .*address 10.0.2.15/24"
+# Step 625, part 2: igb (QEMU's 82576), advanced descriptors, the PHY's
+# auto-negotiation started again; DHCP and a ping through it.
+extra="-netdev user,id=n0 -device igb,netdev=n0"
+input='net\rnet ping\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "NET igb: exit status $status, expected 33"
+expect "^LAN: 8086:10c9 Intel 82576 (igb) at .*link up, 1000 Mb/s, address 10.0.2.15/24"
+expect "^Reply from 10.0.2.2: under 10 ms."
 # Step 595: the sounds of Ја волим Србију: the frula starts on D (1175
 # Hz), then the knock and the truba play.
 wav=$(mktemp --suffix=.wav)
@@ -1575,6 +1585,22 @@ PY
     expect "^Wrote 4 bytes to usb0:vruce.txt"
     expect "^USB0: dismounted. You can pull the stick out now."
     expect "USB stick pulled out."
+    # Step 298 and 344: a PC whose NVMe disk holds another system (FAT32
+    # and NTFS partitions here): four processors get four I/O queues, DH0:
+    # goes to memory, DH1: is the NTFS partition, read only.
+    diskdev=""
+    extra="-smp 4 -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -device nvme,drive=nv,serial=neo1"
+    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    diskdev="-device virtio-blk-pci,drive=d0,disable-modern=on"
+    [ "$status" -eq 33 ] || fail "NVMe with another system: exit status $status, expected 33"
+    expect "^NVMe: 4 I/O queues (one for each processor, step 298), up to [0-9]* KiB a command."
+    expect "^DH1: mounted (NTFS, partition 2 of NVMe, read only)."
+    expect "^NVMe (the PC's own disk; DH0: is in memory beside it)"
+    expect "^Copied 300000 bytes to ram:b"
+    expect "^$want ram:b"
     rm -rf "$sticks"
 else
     echo "USB stick tests skipped: mkfs.fat, mkfs.exfat, mkntfs, ntfscp or mtools missing."

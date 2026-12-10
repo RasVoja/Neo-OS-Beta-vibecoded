@@ -307,6 +307,13 @@ fn init_disk() {
                             ", read only (not a Neo disk)"
                         }
                     );
+                    let q = nvme::queues().len();
+                    kprintln!(
+                        "NVMe: {} I/O queue{} (one for each processor, step 298), up to {} KiB a command.",
+                        q,
+                        if q == 1 { "" } else { "s" },
+                        nvme::max_transfer() / 1024
+                    );
                     if !nvme::writable() {
                         virtio_blk::enable_ram_disk();
                         kprintln!(

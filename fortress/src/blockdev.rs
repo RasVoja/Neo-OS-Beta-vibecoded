@@ -31,6 +31,10 @@ pub enum Dev {
     /// A USB stick, by the id it keeps while it is plugged in.
     #[cfg(target_arch = "x86_64")]
     Usb(u64),
+    /// The PC's NVMe disk when DH0: is not on it (it holds another
+    /// system): read only, for MOUNT and DH1:.
+    #[cfg(target_arch = "x86_64")]
+    Nvme,
 }
 
 const PIECE: usize = 4096;
@@ -107,6 +111,8 @@ pub fn geometry(dev: Dev) -> Result<(u32, u64), &'static str> {
             let (_, _, blocks, block, _, _) = crate::usbstore::info(i).ok_or("the stick was pulled out")?;
             Ok((block, blocks))
         }
+        #[cfg(target_arch = "x86_64")]
+        Dev::Nvme => Ok((512, crate::nvme::sectors().ok_or("no NVMe disk")?)),
     }
 }
 
@@ -115,6 +121,8 @@ pub fn writable(dev: Dev) -> bool {
         Dev::Dh0 => crate::virtio_blk::writable(),
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => crate::usbstore::find(id).and_then(crate::usbstore::info).is_some_and(|i| !i.4),
+        #[cfg(target_arch = "x86_64")]
+        Dev::Nvme => false,
     }
 }
 
@@ -129,6 +137,8 @@ fn raw_read(dev: Dev, block: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         }
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => crate::usbstore::read(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf),
+        #[cfg(target_arch = "x86_64")]
+        Dev::Nvme => crate::nvme::read(block, buf).unwrap_or(Err("no NVMe disk")),
     }
 }
 
@@ -144,6 +154,8 @@ fn raw_write(dev: Dev, block: u64, buf: &[u8]) -> Result<(), &'static str> {
         Dev::Usb(id) => {
             crate::usbstore::write(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf)
         }
+        #[cfg(target_arch = "x86_64")]
+        Dev::Nvme => Err("the disk is read-only"),
     }
 }
 

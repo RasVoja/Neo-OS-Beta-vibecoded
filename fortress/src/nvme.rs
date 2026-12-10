@@ -1,12 +1,17 @@
 //! A disk on an NVMe controller (PCI class 01/08/02), the kind of disk a
 //! modern PC has.
 //!
-//! Like the virtio disk it is a bootstrap driver in the kernel, and it
-//! works in the simplest way: one admin queue and one I/O queue, one
-//! command at a time, completions found by polling (no interrupts), and
-//! every transfer through one page of memory (at most eight 512-byte
-//! sectors, so no PRP lists). It takes the first namespace, if its sectors
-//! are 512 bytes.
+//! Like the virtio disk it is a bootstrap driver in the kernel. Since step
+//! 298 it has one I/O queue pair for each processor (as many as the
+//! controller gives), each with its own lock and its own 64 KiB of pages
+//! named by a PRP list, so cores do not wait for each other and one
+//! command moves up to 64 KiB (or the controller's MDTS). Completions are
+//! found by polling; MSI-X per queue and DMA straight into programs'
+//! memory through the IOMMU are the rest of 298 to 303. It takes the first
+//! namespace, if its sectors are 512 bytes.
+//!
+//! Inspired by: NVMe's queue pairs (2011), Linux blk-mq (2013), io_uring
+//! (2019), and BeOS's one-thread-per-job design (1995).
 //!
 //! A PC's NVMe disk usually holds someone's own system, so the driver
 //! reads it but never writes to it unless sector 0 holds a ustar header,
@@ -20,8 +25,6 @@ use core::ptr::{read_volatile, write_volatile};
 use core::sync::atomic::{fence, Ordering};
 
 pub const SECTOR: usize = 512;
-/// Most sectors one command moves: one page.
-const MAX_SECTORS: usize = 8;
 /// Entries in each queue (a page holds 64 submission entries).
 const DEPTH: usize = 16;
 
@@ -77,17 +80,27 @@ struct Queue {
     depth: usize,
 }
 
+/// One I/O queue pair with its own pages for the data (step 298: one
+/// for each processor, so cores do not wait for each other).
+struct IoQueue {
+    q: Queue,
+    /// Pages the data moves through, and the PRP list that names them.
+    bounce: [u64; BOUNCE_PAGES],
+    prp_list: u64,
+    next_id: u32,
+    /// Commands this queue carried, for the log and tests.
+    commands: u64,
+}
+
 pub struct Nvme {
     regs: usize,
-    admin: Queue,
-    io: Queue,
-    /// A page the data moves through.
-    bounce: u64,
+    io: alloc::vec::Vec<SpinLock<IoQueue>>,
     pub sectors: u64,
     pub read_only: bool,
     /// Was an empty disk, taken for DH0:.
     pub blank: bool,
-    next_id: u32,
+    /// Most sectors one command moves (the controller's MDTS, at most 64 KiB).
+    max_sectors: usize,
 }
 
 /// Registers for the controller at `regs`, before the queues exist.
@@ -125,46 +138,50 @@ impl Queue {
     }
 }
 
-impl Nvme {
-    /// Sends one command on `io` (or the admin queue) and waits for its
-    /// completion; returns the completion's status code (0 = done).
-    fn run(&mut self, admin: bool, mut cmd: Command) -> Result<(), &'static str> {
-        self.next_id = self.next_id.wrapping_add(1);
-        cmd.dw0 = cmd.dw0 & 0xFF | (self.next_id & 0xFFFF) << 16;
-        let regs = self.regs;
-        let q = if admin { &mut self.admin } else { &mut self.io };
-        unsafe { write_volatile((q.sq as *mut Command).add(q.sq_tail), cmd) };
-        q.sq_tail = (q.sq_tail + 1) % q.depth;
-        fence(Ordering::SeqCst);
-        unsafe { write_volatile((regs + q.sq_bell) as *mut u32, q.sq_tail as u32) };
-        // Poll for the completion entry: its phase bit flips when it is new.
-        let entry = unsafe { (q.cq as *const [u32; 4]).add(q.cq_head) };
-        let mut spins = 0u64;
-        let dw3 = loop {
-            let dw3 = unsafe { read_volatile(&(*entry)[3]) };
-            if dw3 >> 16 & 1 == q.phase {
-                break dw3;
-            }
-            spins += 1;
-            if spins > 200_000_000 {
-                return Err("the disk did not answer");
-            }
-            core::hint::spin_loop();
-        };
-        q.cq_head += 1;
-        if q.cq_head == q.depth {
-            q.cq_head = 0;
-            q.phase ^= 1;
-        }
-        fence(Ordering::SeqCst);
-        unsafe { write_volatile((regs + q.cq_bell) as *mut u32, q.cq_head as u32) };
-        // Status: bits 31:17 (code in the low 8 of them, then the type).
-        if dw3 >> 17 != 0 {
-            return Err("the disk reported an error");
-        }
-        Ok(())
-    }
+/// Pages of data per command: 64 KiB.
+const BOUNCE_PAGES: usize = 16;
+/// Most I/O queues asked for.
+const MAX_QUEUES: usize = 64;
 
+/// Sends one command on queue `q` and waits for its completion; returns
+/// the completion's first word (Set Features answers there).
+fn run(regs: usize, q: &mut Queue, next_id: &mut u32, mut cmd: Command) -> Result<u32, &'static str> {
+    *next_id = next_id.wrapping_add(1);
+    cmd.dw0 = cmd.dw0 & 0xFF | (*next_id & 0xFFFF) << 16;
+    unsafe { write_volatile((q.sq as *mut Command).add(q.sq_tail), cmd) };
+    q.sq_tail = (q.sq_tail + 1) % q.depth;
+    fence(Ordering::SeqCst);
+    unsafe { write_volatile((regs + q.sq_bell) as *mut u32, q.sq_tail as u32) };
+    // Poll for the completion entry: its phase bit flips when it is new.
+    let entry = unsafe { (q.cq as *const [u32; 4]).add(q.cq_head) };
+    let mut spins = 0u64;
+    let dw3 = loop {
+        let dw3 = unsafe { read_volatile(&(*entry)[3]) };
+        if dw3 >> 16 & 1 == q.phase {
+            break dw3;
+        }
+        spins += 1;
+        if spins > 200_000_000 {
+            return Err("the disk did not answer");
+        }
+        core::hint::spin_loop();
+    };
+    let dw0 = unsafe { read_volatile(&(*entry)[0]) };
+    q.cq_head += 1;
+    if q.cq_head == q.depth {
+        q.cq_head = 0;
+        q.phase ^= 1;
+    }
+    fence(Ordering::SeqCst);
+    unsafe { write_volatile((regs + q.cq_bell) as *mut u32, q.cq_head as u32) };
+    // Status: bits 31:17 (code in the low 8 of them, then the type).
+    if dw3 >> 17 != 0 {
+        return Err("the disk reported an error");
+    }
+    Ok(dw0)
+}
+
+impl Nvme {
     fn init(f: pci::Function) -> Result<Nvme, &'static str> {
         // Memory space and bus mastering (the controller reads and writes
         // our memory).
@@ -186,7 +203,7 @@ impl Nvme {
             write_volatile((regs + CC) as *mut u32, 0);
         }
         wait_ready(regs, false, timeout)?;
-        let admin = Queue::new(0, stride, DEPTH)?;
+        let mut admin = Queue::new(0, stride, DEPTH)?;
         unsafe {
             write_volatile((regs + AQA) as *mut u32, ((DEPTH as u32 - 1) << 16) | (DEPTH as u32 - 1));
             write_volatile((regs + ASQ) as *mut u64, admin.sq);
@@ -194,39 +211,74 @@ impl Nvme {
             write_volatile((regs + CC) as *mut u32, CC_SETTINGS | CC_ENABLE);
         }
         wait_ready(regs, true, timeout)?;
+        let mut id = 0u32;
+        let page = zeroed_page()?;
 
-        let io = Queue::new(1, stride, DEPTH)?;
-        let bounce = zeroed_page()?;
-        let mut d = Nvme { regs, admin, io, bounce, sectors: 0, read_only: true, blank: false, next_id: 0 };
+        // The controller: the largest transfer (MDTS, in pages of 4 KiB).
+        let identify = Command { dw0: ADMIN_IDENTIFY, prp1: page, dw10: 1, ..Default::default() };
+        run(regs, &mut admin, &mut id, identify)?;
+        let mdts = unsafe { read_volatile((page as *const u8).add(77)) };
+        let max_pages = if mdts == 0 { BOUNCE_PAGES } else { (1usize << mdts).min(BOUNCE_PAGES) };
 
-        // The I/O queues: completion first, then the submission queue that
-        // reports to it. Both are one contiguous piece of memory.
-        let cq = Command {
-            dw0: ADMIN_CREATE_CQ,
-            prp1: d.io.cq,
-            dw10: ((DEPTH as u32 - 1) << 16) | 1,
-            dw11: 1,
-            ..Default::default()
+        // A queue pair for each processor (step 298), as many as the
+        // controller gives (Set Features, Number of Queues).
+        let cpus = crate::acpi::apic_ids().len().clamp(1, MAX_QUEUES);
+        let want = (cpus as u32 - 1) | (cpus as u32 - 1) << 16;
+        let given = run(regs, &mut admin, &mut id, Command { dw0: 0x09, dw10: 0x07, dw11: want, ..Default::default() })
+            .map(|dw0| ((dw0 & 0xFFFF).min(dw0 >> 16) + 1) as usize)
+            .unwrap_or(1);
+        let queues = cpus.min(given).max(1);
+        let mut io = alloc::vec::Vec::new();
+        for k in 1..=queues {
+            let q = Queue::new(k, stride, DEPTH)?;
+            // Completion queue first, then the submission queue that
+            // reports to it.
+            let cq = Command {
+                dw0: ADMIN_CREATE_CQ,
+                prp1: q.cq,
+                dw10: ((DEPTH as u32 - 1) << 16) | k as u32,
+                dw11: 1,
+                ..Default::default()
+            };
+            let sq = Command {
+                dw0: ADMIN_CREATE_SQ,
+                prp1: q.sq,
+                dw10: ((DEPTH as u32 - 1) << 16) | k as u32,
+                dw11: (k as u32) << 16 | 1,
+                ..Default::default()
+            };
+            if run(regs, &mut admin, &mut id, cq).and_then(|_| run(regs, &mut admin, &mut id, sq)).is_err() {
+                if io.is_empty() {
+                    return Err("the I/O queue was refused");
+                }
+                break;
+            }
+            let mut bounce = [0u64; BOUNCE_PAGES];
+            for b in bounce.iter_mut() {
+                *b = zeroed_page()?;
+            }
+            let prp_list = zeroed_page()?;
+            io.push(SpinLock::new(IoQueue { q, bounce, prp_list, next_id: 0, commands: 0 }));
+        }
+        let mut d = Nvme {
+            regs,
+            io,
+            sectors: 0,
+            read_only: true,
+            blank: false,
+            max_sectors: max_pages * PAGE_SIZE as usize / SECTOR,
         };
-        d.run(true, cq)?;
-        let sq = Command {
-            dw0: ADMIN_CREATE_SQ,
-            prp1: d.io.sq,
-            dw10: ((DEPTH as u32 - 1) << 16) | 1,
-            dw11: (1 << 16) | 1,
-            ..Default::default()
-        };
-        d.run(true, sq)?;
 
         // Namespace 1: its size and sector size.
-        unsafe { (d.bounce as *mut u8).write_bytes(0, PAGE_SIZE as usize) };
-        let identify = Command { dw0: ADMIN_IDENTIFY, nsid: 1, prp1: d.bounce, dw10: 0, ..Default::default() };
-        d.run(true, identify)?;
-        let ns = d.bounce as *const u8;
+        unsafe { (page as *mut u8).write_bytes(0, PAGE_SIZE as usize) };
+        let identify = Command { dw0: ADMIN_IDENTIFY, nsid: 1, prp1: page, dw10: 0, ..Default::default() };
+        run(regs, &mut admin, &mut id, identify)?;
+        let ns = page as *const u8;
         let size = unsafe { read_volatile(ns as *const u64) };
         let format = unsafe { read_volatile(ns.add(26)) } & 0xF;
         let lbaf = unsafe { read_volatile(ns.add(128 + 4 * format as usize) as *const u32) };
         let sector_bits = (lbaf >> 16) & 0xFF;
+        frame::free(page);
         if sector_bits != 9 {
             return Err("only disks with 512-byte sectors are supported");
         }
@@ -243,16 +295,9 @@ impl Nvme {
         // file system, nothing of anyone's) is an empty Neo archive: it is
         // used as DH0: and written. Anything else stays read-only.
         if d.read_only && size >= 131_072 && first.iter().all(|&b| b == 0) {
-            let mut chunk = [0u8; 8 * SECTOR];
-            let mut blank = true;
-            for at in (8..2048u64).step_by(8) {
-                d.transfer(at, Some(&mut chunk), None)?;
-                if chunk.iter().any(|&b| b != 0) {
-                    blank = false;
-                    break;
-                }
-            }
-            if blank {
+            let mut chunk = alloc::vec![0u8; 1 << 20];
+            d.transfer(0, Some(&mut chunk), None)?;
+            if chunk.iter().all(|&b| b == 0) {
                 d.read_only = false;
                 d.blank = true;
             }
@@ -260,26 +305,35 @@ impl Nvme {
         Ok(d)
     }
 
-    /// One command's worth: up to eight sectors.
-    fn piece(&mut self, sector: u64, count: usize, write: bool) -> Result<(), &'static str> {
+    /// One command's worth on queue `io`: up to `max_sectors` sectors
+    /// through its bounce pages.
+    fn piece(&self, io: &mut IoQueue, sector: u64, count: usize, write: bool) -> Result<(), &'static str> {
+        let pages = (count * SECTOR).div_ceil(PAGE_SIZE as usize);
+        let prp2 = match pages {
+            0 | 1 => 0,
+            2 => io.bounce[1],
+            _ => {
+                for k in 1..pages {
+                    unsafe { (io.prp_list as *mut u64).add(k - 1).write_volatile(io.bounce[k]) };
+                }
+                io.prp_list
+            }
+        };
         let cmd = Command {
             dw0: if write { IO_WRITE } else { IO_READ },
             nsid: 1,
-            prp1: self.bounce,
+            prp1: io.bounce[0],
+            prp2,
             dw10: sector as u32,
             dw11: (sector >> 32) as u32,
             dw12: count as u32 - 1,
             ..Default::default()
         };
-        self.run(false, cmd)
+        io.commands += 1;
+        run(self.regs, &mut io.q, &mut io.next_id, cmd).map(|_| ())
     }
 
-    fn transfer(
-        &mut self,
-        sector: u64,
-        mut output: Option<&mut [u8]>,
-        input: Option<&[u8]>,
-    ) -> Result<(), &'static str> {
+    fn transfer(&self, sector: u64, mut output: Option<&mut [u8]>, input: Option<&[u8]>) -> Result<(), &'static str> {
         let len = output.as_ref().map(|b| b.len()).or(input.map(|b| b.len())).unwrap_or(0);
         if len == 0 || len % SECTOR != 0 {
             return Err("a transfer is a whole number of sectors");
@@ -287,18 +341,27 @@ impl Nvme {
         if sector + (len / SECTOR) as u64 > self.sectors && self.sectors != 0 {
             return Err("beyond the end of the disk");
         }
+        // This processor's queue (step 298).
+        let mut io = self.io[crate::arch::cpu() % self.io.len()].lock();
+        let page = PAGE_SIZE as usize;
         let mut done = 0;
         while done < len {
-            let n = (len - done).min(MAX_SECTORS * SECTOR);
+            let n = (len - done).min(self.max_sectors * SECTOR);
             let at = sector + (done / SECTOR) as u64;
             if let Some(data) = input {
-                // Safe: the bounce page is ours, a page long.
-                unsafe { core::ptr::copy_nonoverlapping(data[done..].as_ptr(), self.bounce as *mut u8, n) };
-                self.piece(at, n / SECTOR, true)?;
+                for (k, chunk) in data[done..done + n].chunks(page).enumerate() {
+                    // Safe: the bounce pages are this queue's, a page each.
+                    unsafe { core::ptr::copy_nonoverlapping(chunk.as_ptr(), io.bounce[k] as *mut u8, chunk.len()) };
+                }
+                self.piece(&mut io, at, n / SECTOR, true)?;
             } else {
-                self.piece(at, n / SECTOR, false)?;
+                self.piece(&mut io, at, n / SECTOR, false)?;
                 if let Some(buf) = output.as_deref_mut() {
-                    unsafe { core::ptr::copy_nonoverlapping(self.bounce as *const u8, buf[done..].as_mut_ptr(), n) };
+                    for (k, chunk) in buf[done..done + n].chunks_mut(page).enumerate() {
+                        unsafe {
+                            core::ptr::copy_nonoverlapping(io.bounce[k] as *const u8, chunk.as_mut_ptr(), chunk.len())
+                        };
+                    }
                 }
             }
             done += n;
@@ -306,11 +369,11 @@ impl Nvme {
         Ok(())
     }
 
-    pub fn read(&mut self, sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
+    pub fn read(&self, sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         self.transfer(sector, Some(buf), None)
     }
 
-    pub fn write(&mut self, sector: u64, buf: &[u8]) -> Result<(), &'static str> {
+    pub fn write(&self, sector: u64, buf: &[u8]) -> Result<(), &'static str> {
         if self.read_only {
             return Err("the disk is read-only");
         }
@@ -318,7 +381,8 @@ impl Nvme {
     }
 }
 
-static DISK: SpinLock<Option<Nvme>> = SpinLock::new(None);
+/// The disk in use, set up once and then shared (each queue has its own lock).
+static DISK: SpinLock<Option<&'static Nvme>> = SpinLock::new(None);
 
 /// Looks for NVMe disks and sets them up; returns the size in sectors of
 /// the one used: a Neo disk first, then a blank one, otherwise the first
@@ -350,7 +414,7 @@ pub fn init() -> Option<Result<u64, &'static str>> {
     Some(match best {
         Some((_, d)) => {
             let sectors = d.sectors;
-            *DISK.lock() = Some(d);
+            *DISK.lock() = Some(alloc::boxed::Box::leak(alloc::boxed::Box::new(d)));
             Ok(sectors)
         }
         None => Err(error),
@@ -358,21 +422,35 @@ pub fn init() -> Option<Result<u64, &'static str>> {
 }
 
 pub fn blank() -> bool {
-    DISK.lock().as_ref().is_some_and(|d| d.blank)
+    disk().is_some_and(|d| d.blank)
+}
+
+fn disk() -> Option<&'static Nvme> {
+    *DISK.lock()
 }
 
 pub fn read(sector: u64, buf: &mut [u8]) -> Option<Result<(), &'static str>> {
-    DISK.lock().as_mut().map(|d| d.read(sector, buf))
+    disk().map(|d| d.read(sector, buf))
 }
 
 pub fn write(sector: u64, buf: &[u8]) -> Option<Result<(), &'static str>> {
-    DISK.lock().as_mut().map(|d| d.write(sector, buf))
+    disk().map(|d| d.write(sector, buf))
+}
+
+/// The I/O queues (one per processor) and the commands each carried.
+pub fn queues() -> alloc::vec::Vec<u64> {
+    disk().map_or(alloc::vec::Vec::new(), |d| d.io.iter().map(|q| q.lock().commands).collect())
+}
+
+/// Most bytes one command moves.
+pub fn max_transfer() -> usize {
+    disk().map_or(0, |d| d.max_sectors * SECTOR)
 }
 
 pub fn writable() -> bool {
-    DISK.lock().as_ref().is_some_and(|d| !d.read_only)
+    disk().is_some_and(|d| !d.read_only)
 }
 
 pub fn sectors() -> Option<u64> {
-    DISK.lock().as_ref().map(|d| d.sectors)
+    disk().map(|d| d.sectors)
 }

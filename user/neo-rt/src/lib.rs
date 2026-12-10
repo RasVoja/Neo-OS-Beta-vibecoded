@@ -403,6 +403,8 @@ pub const HW_MOUNT_LIST: u64 = 22;
 pub const HW_MOUNT: u64 = 23;
 /// DISMOUNT <vol>; the word goes in the buffer, ended by 0.
 pub const HW_DISMOUNT: u64 = 24;
+/// GFX EDID (step 336, part 2): the monitor's EDID over an Arc card's cable.
+pub const HW_GFX_EDID: u64 = 25;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

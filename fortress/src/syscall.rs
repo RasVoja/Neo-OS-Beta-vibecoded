@@ -649,6 +649,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             19 => crate::diskfs::check_text(),
             20 => crate::net::listing(),
             21 => crate::net::ping(),
+            25 => crate::gfx::edid_over_cable(),
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -682,6 +683,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             20 | 21 => alloc::string::String::from(
                 "Network on ARM comes later (AMD64 first; step 625 is the PC's LAN and Wi-Fi).\n",
             ),
+            25 => alloc::string::String::from("GFX EDID reads over the cable of an Intel Arc card (PCs first).\n"),
             _ => return Err(ERR_NOT_FOUND),
         }
     };

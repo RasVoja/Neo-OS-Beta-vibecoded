@@ -6,7 +6,9 @@
 //!   (class 02/00) and Wi-Fi (02/80), with the driver it needs and what is
 //!   still missing for it.
 //! - **LAN** works on the Intel e1000 family (82540, 82545, 82574, I217,
-//!   I218, I219: QEMU's network cards and many PC boards): a bootstrap
+//!   I218, I219: QEMU's network cards and many PC boards) and, since part
+//!   2, on igb (82576, I350, I210, I211) and igc (I225, I226 2.5 GbE)
+//!   with their advanced descriptors and queue registers: a bootstrap
 //!   driver in the kernel, like the NVMe and sound ones, by polling. On
 //!   it a tiny IPv4 stack: ARP, DHCP for the address, and ICMP echo for
 //!   `NET PING`. The real stack (TCP:, UDP:, step 276) is a user-mode
@@ -35,17 +37,17 @@ const IMC: usize = 0x00D8;
 const RCTL: usize = 0x0100;
 const TCTL: usize = 0x0400;
 const TIPG: usize = 0x0410;
+// Queue 0 (the rest follow: base high +4, length +8, head +0x10, tail +0x18).
 const RDBAL: usize = 0x2800;
-const RDBAH: usize = 0x2804;
-const RDLEN: usize = 0x2808;
-const RDH: usize = 0x2810;
-const RDT: usize = 0x2818;
 const TDBAL: usize = 0x3800;
-const TDBAH: usize = 0x3804;
-const TDLEN: usize = 0x3808;
-const TDH: usize = 0x3810;
-const TDT: usize = 0x3818;
 const MTA: usize = 0x5200;
+// igb and igc (82576, I210, I225 manuals).
+const EECD: usize = 0x0010;
+const MDIC: usize = 0x0020;
+const EIMC: usize = 0x1528;
+const SRRCTL: usize = 0xC00C;
+const RXDCTL: usize = 0xC028;
+const TXDCTL: usize = 0xE028;
 const RAL0: usize = 0x5400;
 const RAH0: usize = 0x5404;
 
@@ -56,12 +58,25 @@ const BUF: usize = 2048;
 /// What a network controller is, by its PCI id.
 #[derive(Clone, Copy, PartialEq)]
 enum Kind {
-    /// The e1000 driver here; `true` for the 82574 and later (e1000e),
-    /// whose EEPROM register is laid out differently.
-    E1000(bool),
+    /// The e1000 driver here, in four generations.
+    E1000(Gen),
     /// Found and named; the driver comes later.
     Later(&'static str),
     Wifi(&'static str),
+}
+
+/// The generations the driver here knows (step 625, parts 1 and 2).
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Gen {
+    /// 8254x: e1000.
+    Classic,
+    /// 82574 and the I217/I218/I219 on boards: e1000e (another EEPROM
+    /// register layout).
+    Newer,
+    /// 82576, I350, I210, I211: igb (queues at 0xC000, advanced descriptors).
+    Igb,
+    /// I225 and I226 2.5 GbE: igc (as igb, its own reset bit, 2.5 Gb/s).
+    Igc,
 }
 
 /// The name and kind of a network controller.
@@ -69,17 +84,23 @@ fn known(id: u32, class: u32) -> (&'static str, Kind) {
     let (vendor, device) = (id & 0xFFFF, id >> 16);
     let later = Kind::Later;
     match (vendor, device) {
-        (0x8086, 0x100E) => ("Intel 82540EM (e1000)", Kind::E1000(false)),
-        (0x8086, 0x100F) | (0x8086, 0x1004) | (0x8086, 0x1026) => ("Intel 8254x (e1000)", Kind::E1000(false)),
-        (0x8086, 0x10D3) => ("Intel 82574L (e1000e)", Kind::E1000(true)),
-        (0x8086, 0x153A) | (0x8086, 0x153B) => ("Intel I217 (e1000e)", Kind::E1000(true)),
-        (0x8086, 0x15A0..=0x15A3) => ("Intel I218 (e1000e)", Kind::E1000(true)),
+        (0x8086, 0x100E) => ("Intel 82540EM (e1000)", Kind::E1000(Gen::Classic)),
+        (0x8086, 0x100F) | (0x8086, 0x1004) | (0x8086, 0x1026) => ("Intel 8254x (e1000)", Kind::E1000(Gen::Classic)),
+        (0x8086, 0x10D3) => ("Intel 82574L (e1000e)", Kind::E1000(Gen::Newer)),
+        (0x8086, 0x153A) | (0x8086, 0x153B) => ("Intel I217 (e1000e)", Kind::E1000(Gen::Newer)),
+        (0x8086, 0x15A0..=0x15A3) => ("Intel I218 (e1000e)", Kind::E1000(Gen::Newer)),
         (0x8086, 0x156F | 0x1570 | 0x15B7..=0x15BE | 0x15D6..=0x15D8 | 0x15E3 | 0x0D4C..=0x0D4F | 0x15F9..=0x15FC)
-        | (0x8086, 0x1A1E | 0x1A1F | 0x0DC5..=0x0DC8 | 0x550A..=0x550D) => ("Intel I219 (e1000e)", Kind::E1000(true)),
-        (0x8086, 0x1533 | 0x1536..=0x1538 | 0x157B | 0x157C) => ("Intel I210", later("igb, next part")),
-        (0x8086, 0x1539) => ("Intel I211", later("igb, next part")),
-        (0x8086, 0x15F2 | 0x15F3 | 0x0D9F | 0x125B..=0x125D | 0x3100 | 0x3102) => {
-            ("Intel I225/I226 2.5 GbE", later("igc, next part"))
+        | (0x8086, 0x1A1E | 0x1A1F | 0x0DC5..=0x0DC8 | 0x550A..=0x550D) => {
+            ("Intel I219 (e1000e)", Kind::E1000(Gen::Newer))
+        }
+        (0x8086, 0x1533 | 0x1536..=0x1538 | 0x157B | 0x157C) => ("Intel I210 (igb)", Kind::E1000(Gen::Igb)),
+        (0x8086, 0x1539) => ("Intel I211 (igb)", Kind::E1000(Gen::Igb)),
+        (0x8086, 0x10C9 | 0x10E6..=0x10E8 | 0x150A | 0x1518 | 0x1526 | 0x150D) => {
+            ("Intel 82576 (igb)", Kind::E1000(Gen::Igb))
+        }
+        (0x8086, 0x1521..=0x1524) => ("Intel I350 (igb)", Kind::E1000(Gen::Igb)),
+        (0x8086, 0x15F2 | 0x15F3 | 0x0D9F | 0x125B..=0x125D | 0x3100 | 0x3102 | 0x5502) => {
+            ("Intel I225/I226 2.5 GbE (igc)", Kind::E1000(Gen::Igc))
         }
         (0x8086, 0x1528 | 0x1563 | 0x15D1 | 0x15FF | 0x1572 | 0x1581..=0x1584 | 0x1589 | 0x158A | 0x158B | 0x37D2) => {
             ("Intel 10 GbE (X540, X550 or X710)", later("ixgbe or i40e, next part"))
@@ -113,6 +134,27 @@ fn wr(regs: usize, off: usize, v: u32) {
     unsafe { write_volatile((regs + off) as *mut u32, v) }
 }
 
+/// Writes PHY register `reg` through MDIC (PHY address 1).
+fn mdi_write(regs: usize, reg: u32, v: u32) {
+    wr(regs, MDIC, v & 0xFFFF | reg << 16 | 1 << 21 | 1 << 26);
+    for _ in 0..1000 {
+        if rd(regs, MDIC) & 1 << 28 != 0 {
+            return;
+        }
+        crate::arch::delay_us(10);
+    }
+}
+
+/// Waits (up to 10 ms) for `bit` of register `off` to be set.
+fn wait_bit(regs: usize, off: usize, bit: u32) {
+    for _ in 0..100 {
+        if rd(regs, off) & bit != 0 {
+            return;
+        }
+        crate::arch::delay_us(100);
+    }
+}
+
 fn zeroed(pages: usize) -> Option<u64> {
     let p = if pages == 1 { frame::alloc() } else { frame::alloc_contiguous(pages) }?;
     // RAM is identity mapped for the kernel.
@@ -122,6 +164,7 @@ fn zeroed(pages: usize) -> Option<u64> {
 
 /// One e1000 card, set up and running (by polling).
 struct E1000 {
+    gen: Gen,
     regs: usize,
     mac: [u8; 6],
     rx_ring: u64,
@@ -133,14 +176,49 @@ struct E1000 {
 }
 
 impl E1000 {
-    fn init(f: &pci::Function, newer: bool) -> Result<E1000, &'static str> {
+    /// Queue 0's registers: (RDBAL, TDBAL); the others follow at the same
+    /// offsets (BAH +4, LEN +8, H +0x10, T +0x18).
+    fn queues(&self) -> (usize, usize) {
+        match self.gen {
+            Gen::Igb | Gen::Igc => (0xC000, 0xE000),
+            _ => (RDBAL, TDBAL),
+        }
+    }
+
+    fn advanced(&self) -> bool {
+        matches!(self.gen, Gen::Igb | Gen::Igc)
+    }
+
+    fn init(f: &pci::Function, gen: Gen) -> Result<E1000, &'static str> {
+        let newer = gen != Gen::Classic;
         f.enable(0x6);
         let bar = f.mem_bar(0).ok_or("no register block")?;
         let regs = pci::map(bar)?;
         // Reset; interrupts masked (this driver polls).
         wr(regs, IMC, 0xFFFF_FFFF);
-        wr(regs, CTRL, rd(regs, CTRL) | 1 << 26);
-        crate::arch::delay_us(2_000);
+        if matches!(gen, Gen::Igb | Gen::Igc) {
+            wr(regs, EIMC, 0xFFFF_FFFF);
+        }
+        // igc resets with DEV_RST (bit 29), the others with RST (bit 26).
+        let reset = if gen == Gen::Igc { 1 << 29 } else { 1 << 26 };
+        wr(regs, CTRL, rd(regs, CTRL) | reset);
+        crate::arch::delay_us(if gen == Gen::Classic || gen == Gen::Newer { 2_000 } else { 20_000 });
+        for _ in 0..1000 {
+            if rd(regs, CTRL) & reset == 0 {
+                break;
+            }
+            crate::arch::delay_us(100);
+        }
+        // igb and igc load their settings from the NVM after a reset.
+        if matches!(gen, Gen::Igb | Gen::Igc) {
+            for _ in 0..1000 {
+                if rd(regs, EECD) & 1 << 9 != 0 {
+                    break;
+                }
+                crate::arch::delay_us(100);
+            }
+            wr(regs, EIMC, 0xFFFF_FFFF);
+        }
         wr(regs, IMC, 0xFFFF_FFFF);
         let _ = rd(regs, ICR);
         // Set link up, speed by itself; no link or PHY reset, no VLANs.
@@ -175,7 +253,13 @@ impl E1000 {
         for k in 0..128 {
             wr(regs, MTA + 4 * k, 0);
         }
+        if matches!(gen, Gen::Igb | Gen::Igc) {
+            // The PHY (address 1): auto-negotiation on and started again,
+            // as the Linux igb and igc drivers do after a reset.
+            mdi_write(regs, 0, 1 << 12 | 1 << 9 | 1 << 6);
+        }
         let e = E1000 {
+            gen,
             regs,
             mac,
             rx_ring: zeroed(1).ok_or("no memory")?,
@@ -187,30 +271,55 @@ impl E1000 {
         };
         // Receive: 32 descriptors of 16 bytes, each a 2 KiB buffer.
         for i in 0..RX_N {
-            let d = (e.rx_ring + 16 * i as u64) as *mut u64;
-            unsafe { d.write_volatile(e.rx_bufs + (i * BUF) as u64) };
+            e.give_rx(i);
         }
-        wr(regs, RDBAL, e.rx_ring as u32);
-        wr(regs, RDBAH, (e.rx_ring >> 32) as u32);
-        wr(regs, RDLEN, (RX_N * 16) as u32);
-        wr(regs, RDH, 0);
-        wr(regs, RDT, (RX_N - 1) as u32);
+        let (rq, tq) = e.queues();
+        wr(regs, rq, e.rx_ring as u32);
+        wr(regs, rq + 4, (e.rx_ring >> 32) as u32);
+        wr(regs, rq + 8, (RX_N * 16) as u32);
+        if e.advanced() {
+            // Advanced one-buffer descriptors, 2 KiB buffers, drop when
+            // full; then the queue is switched on and waited for.
+            wr(regs, SRRCTL, 2 | 1 << 25 | 1 << 31);
+            wr(regs, RXDCTL, rd(regs, RXDCTL) | 1 << 25);
+            wait_bit(regs, RXDCTL, 1 << 25);
+        }
+        wr(regs, rq + 0x10, 0);
+        wr(regs, rq + 0x18, (RX_N - 1) as u32);
         // On, broadcasts too, 2 KiB buffers, the CRC stripped.
         wr(regs, RCTL, 1 << 1 | 1 << 15 | 1 << 26);
-        wr(regs, TDBAL, e.tx_ring as u32);
-        wr(regs, TDBAH, (e.tx_ring >> 32) as u32);
-        wr(regs, TDLEN, (TX_N * 16) as u32);
-        wr(regs, TDH, 0);
-        wr(regs, TDT, 0);
+        wr(regs, tq, e.tx_ring as u32);
+        wr(regs, tq + 4, (e.tx_ring >> 32) as u32);
+        wr(regs, tq + 8, (TX_N * 16) as u32);
+        wr(regs, tq + 0x10, 0);
+        wr(regs, tq + 0x18, 0);
+        if e.advanced() {
+            wr(regs, TXDCTL, rd(regs, TXDCTL) | 1 << 25);
+            wait_bit(regs, TXDCTL, 1 << 25);
+        }
         // On, short packets padded, the collision values of the manual.
         wr(regs, TCTL, 1 << 1 | 1 << 3 | 0x0F << 4 | 0x40 << 12);
         wr(regs, TIPG, 0x0060_200A);
         Ok(e)
     }
 
+    /// Hands receive descriptor `i` its buffer (again).
+    fn give_rx(&self, i: usize) {
+        let d = (self.rx_ring + 16 * i as u64) as *mut u64;
+        unsafe {
+            d.write_volatile(self.rx_bufs + (i * BUF) as u64);
+            // The second half: the status (legacy) or the header address
+            // (advanced), cleared either way.
+            d.add(1).write_volatile(0);
+        }
+    }
+
     /// Link up, and its speed in Mb/s.
     fn link(&self) -> Option<u32> {
         let s = rd(self.regs, STATUS);
+        if self.gen == Gen::Igc && s & 2 != 0 && s & 1 << 22 != 0 {
+            return Some(2500);
+        }
         (s & 2 != 0).then(|| match s >> 6 & 3 {
             0 => 10,
             1 => 100,
@@ -222,18 +331,30 @@ impl E1000 {
         let i = self.tx_next;
         let buf = self.tx_bufs + (i * BUF) as u64;
         let n = frame.len().min(BUF);
+        let len = n.max(60);
         unsafe {
             core::ptr::copy_nonoverlapping(frame.as_ptr(), buf as *mut u8, n);
+            if len > n {
+                (buf as *mut u8).add(n).write_bytes(0, len - n);
+            }
             let d = (self.tx_ring + 16 * i as u64) as *mut u8;
             (d as *mut u64).write_volatile(buf);
-            (d.add(8) as *mut u16).write_volatile(n.max(60) as u16);
-            // End of packet, insert the CRC, report status.
-            d.add(11).write_volatile(1 | 2 | 8);
-            d.add(12).write_volatile(0);
+            if self.advanced() {
+                // Advanced data descriptor: length, type 3, end of packet,
+                // insert the CRC, report status, extended; payload length.
+                let cmd = len as u32 | 3 << 20 | 1 << 24 | 1 << 25 | 1 << 27 | 1 << 29;
+                (d.add(8) as *mut u32).write_volatile(cmd);
+                (d.add(12) as *mut u32).write_volatile((len as u32) << 14);
+            } else {
+                (d.add(8) as *mut u16).write_volatile(len as u16);
+                // End of packet, insert the CRC, report status.
+                d.add(11).write_volatile(1 | 2 | 8);
+                d.add(12).write_volatile(0);
+            }
         }
         fence(Ordering::SeqCst);
         self.tx_next = (i + 1) % TX_N;
-        wr(self.regs, TDT, self.tx_next as u32);
+        wr(self.regs, self.queues().1 + 0x18, self.tx_next as u32);
         let status = (self.tx_ring + 16 * i as u64 + 12) as *const u8;
         for _ in 0..100_000 {
             if unsafe { status.read_volatile() } & 1 != 0 {
@@ -248,19 +369,22 @@ impl E1000 {
     fn recv(&mut self, out: &mut [u8; BUF]) -> Option<usize> {
         let i = self.rx_next;
         let d = (self.rx_ring + 16 * i as u64) as *mut u8;
-        let status = unsafe { d.add(12).read_volatile() };
+        // Legacy: status at byte 12, length at 8. Advanced write-back:
+        // status at 8 (bit 0 done), length at 12.
+        let (status_at, len_at) = if self.advanced() { (8, 12) } else { (12, 8) };
+        let status = unsafe { d.add(status_at).read_volatile() };
         if status & 1 == 0 {
             return None;
         }
         fence(Ordering::SeqCst);
-        let len = unsafe { (d.add(8) as *const u16).read_volatile() } as usize;
+        let len = unsafe { (d.add(len_at) as *const u16).read_volatile() } as usize;
         let len = len.min(BUF);
         unsafe {
             core::ptr::copy_nonoverlapping((self.rx_bufs + (i * BUF) as u64) as *const u8, out.as_mut_ptr(), len);
-            d.add(12).write_volatile(0);
         }
+        self.give_rx(i);
         self.rx_next = (i + 1) % RX_N;
-        wr(self.regs, RDT, i as u32);
+        wr(self.regs, self.queues().0 + 0x18, i as u32);
         Some(len)
     }
 }
@@ -303,8 +427,8 @@ pub fn init() -> String {
     }
     let mut net = Net { found, card: None, trouble: None, lease: None, gateway_mac: None };
     for (k, f) in net.found.iter().enumerate() {
-        if let Kind::E1000(newer) = f.kind {
-            match E1000::init(&f.func, newer) {
+        if let Kind::E1000(gen) = f.kind {
+            match E1000::init(&f.func, gen) {
                 Ok(e) => {
                     net.card = Some((k, e));
                     break;
@@ -341,7 +465,7 @@ fn describe(net: &Net, t: &mut String) {
             Kind::Later(driver) => {
                 let _ = writeln!(
                     t,
-                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000 family today.",
+                    "LAN: {:04x}:{:04x} {} at {}: found; its driver ({}) comes next. Neo drives the Intel e1000, e1000e, igb and igc families today.",
                     vendor, device, f.name, place, driver
                 );
             }
@@ -349,7 +473,7 @@ fn describe(net: &Net, t: &mut String) {
                 Some((c, e)) if *c == k => {
                     let link = match e.link() {
                         Some(speed) => alloc::format!("link up, {} Mb/s", speed),
-                        None => String::from("no link (is the cable in?)"),
+                        None => String::from("no link yet (is the cable in? it can take a few seconds)"),
                     };
                     let _ = write!(
                         t,
