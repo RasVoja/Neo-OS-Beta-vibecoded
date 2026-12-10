@@ -155,6 +155,7 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 - **Promena jezika uživo u svakom otvorenom prozoru**: 1.5, najkasnije 2.0.
 - **Igre domaće u Neou**: 1.1, koraci 566 do 571, oko 24 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu ([GAMES.sr.md](GAMES.sr.md)).
 - **Neo Retro i686** (32-bitni PC): samo ideja.
+- **Pregledač u 1.2: Chromium kao prvi web motor** (vlasnik, 10. decembar 2026). Veb danas drže sajtovi optimizovani za Chrome, pa u 1.2 Pregledač stranice prvo otvara Chromium-om; WebKit i Servo ili Gecko ostaju kao dodatni motori po kartici. Još bez broja koraka i van računa za 1.0 i 1.1; koraci 251 do 257 ostaju isti. Parola za promociju: *End of Web Wars* (Kraj ratova pregledača). Inspirisano sa: Microsoft Edge na Chromium-u (2020), Vivaldi (2016), Odyssey Web Browser (MorphOS, 2008).
 - **ARM (Raspberry Pi 5)**: ARM grana ima netestiran, nepopravljen kernel panic; ARM greške ostaju „netestirano, nepopravljeno” dok se ne javi neko ko testira na ARM-u.
 
 ## Inspiracije → koraci

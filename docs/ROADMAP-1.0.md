@@ -155,6 +155,7 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 - **Live language switching of every open window**: 1.5, 2.0 at the latest.
 - **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Neo Retro i686** (32-bit PCs): only an idea.
+- **Browser in 1.2: Chromium as the first web engine** (the owner, 10 December 2026). The web today is dominated by sites optimised for Chrome, so in 1.2 the Browser opens pages in Chromium first; WebKit and Servo or Gecko stay as extra engines per tab. No step number yet and not in the 1.0 or 1.1 count; steps 251 to 257 are unchanged. Promo slogan: *End of Web Wars*. Inspired by: Microsoft Edge on Chromium (2020), Vivaldi (2016), Odyssey Web Browser (MorphOS, 2008).
 - **ARM (Raspberry Pi 5)**: the ARM branch has an untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until an ARM tester reports.
 
 ## Inspirations → steps
