@@ -396,7 +396,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine *Korenje*, *Vinil* i *Sound system* (Neo meni › Pozadina), Roots ikone u Neo meniju, pločica **Gramofon** sa pločom koja se vrti i ručicom (Neo meni › Gramofon, u svakom izgledu), Dijana Korenje koja klima u ritmu i prazno mesto za gosta. Još bez zvuka (nema audio drajvera). Posle vlasnikovog testa: Gramofon ostaje u svakom izgledu, a svaka pločica na desktopu se pomera za traku sa naslovom.
 - Koraci kodiranja 382 do 388, oko 7 čovek-meseci ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)).
 
-### Mreža, Bluetooth, HDR, štampa, fontovi i Wayland (dodato 10. decembra 2026)
+### Mreža, Bluetooth, HDR, štampa, fontovi, Wayland i najnoviji čipovi (dodato 10. decembra 2026)
 
 - **Žičana mreža i Wi-Fi [lite]:** Ethernet (Intel I21x/I22x, Realtek RTL8111/8125) i Wi-Fi (Intel, MediaTek, Realtek; WPA2 i WPA3), prvo x86_64, Pi 5 kasnije (drajveri: korak 625); **kutak za Wi-Fi** (korak 626) na Traci i u Podešavanja › Mreža, Neo DOS `NET` i `WIFI`. *Inspirisano: AmiTCP (Amiga, 1994), iwd (Intel, Linux, 2018), Mac OS AirPort meni (Apple, 1999).*
 - **Pun Bluetooth [lite]:** adapteri koji se već nalaze počinju da rade: tastature, miševi, gejmpedovi, slušalice (A2DP, HFP), medijski tasteri, slanje fajlova; Podešavanja › Bluetooth i ikona na Traci. *Inspirisano: BlueZ (Linux, 2001), Mac OS X Bluetooth Setup Assistant (Apple, 2002).*
@@ -404,7 +404,8 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **PCL štampa [lite]:** laserski štampači koji ne govore IPP Everywhere dobijaju PCL 5 i PCL 6 preko USB-a ili mreže, kao `PRT:` ikona. *Inspirisano: HP PCL (Hewlett-Packard, 1984), Amiga `DEVS:printers` (1985), CUPS (1999).*
 - **Osnovni fontovi [lite]:** DejaVu i Liberation (metrički jednaki Arial, Times New Roman, Courier New), sa srpskom ćirilicom i latinicom i srpskim kurzivnim б, г, д, п, т; Podešavanja › Fontovi. *Inspirisano: DejaVu (2004), Liberation (Red Hat, 2007), Amiga `FONTS:` (1985).*
 - **Wayland u Linux kutiji [lite]:** Linux programi kao Neo prozori kroz Wayland, Xwayland za starije X11 programe. *Inspirisano: Wayland (Linux, 2008), Xwayland (2014).*
-- Koraci kodiranja 626 do 632, oko 12 čovek-meseci ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
+- **Podešeno za najnovije čipove [lite]:** profili po čipu za najnovije Intel i AMD procesore (x86-64 v2/v3/v4, AVX-512, AVX10, AMX tek posle CPUID provere) i Neo RTG profili za najnovije grafičke kartice (prvo Arc B580). *Inspirisano: x86-64 nivoi mikroarhitekture (2020), CachyOS (2021), Picasso96 (Amiga, 1996).*
+- Koraci kodiranja 626 do 634, oko 17 čovek-meseci ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
 
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)

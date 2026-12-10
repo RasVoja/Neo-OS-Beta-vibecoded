@@ -396,7 +396,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - Coded 3 December 2026 (steps 382 to 384): the three backdrops *Roots*, *Vinyl* and *Sound system* (Neo menu › Backdrop), Roots icons in the Neo menu, the **Gramophone** tile with a turning record and tonearm (Neo menu › Gramophone, in any look), Dijana Roots who nods on the beat, and an empty guest slot. No sound yet (no audio driver). After the owner's test: the Gramophone stays in every look, and every desk tile moves by its title strip.
 - Coding steps 382 to 388, about 7 person-months ([RASTA-THEME.md](RASTA-THEME.md)).
 
-### Network, Bluetooth, HDR, printing, fonts and Wayland (added 10 December 2026)
+### Network, Bluetooth, HDR, printing, fonts, Wayland and the newest chips (added 10 December 2026)
 
 - **Wired network and Wi-Fi [lite]:** Ethernet (Intel I21x/I22x, Realtek RTL8111/8125) and Wi-Fi (Intel, MediaTek, Realtek; WPA2 and WPA3), x86_64 first, the Pi 5 later (drivers: step 625); a **Wi-Fi box** (step 626) on the Bar and in Settings › Network, Neo DOS `NET` and `WIFI`. *Inspired by: AmiTCP (Amiga, 1994), iwd (Intel, Linux, 2018), Mac OS AirPort menu (Apple, 1999).*
 - **Full Bluetooth [lite]:** the adapters already found start to work: keyboards, mice, game pads, headphones (A2DP, HFP), media keys, file sending; Settings › Bluetooth and a Bar icon. *Inspired by: BlueZ (Linux, 2001), Mac OS X Bluetooth Setup Assistant (Apple, 2002).*
@@ -404,7 +404,8 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **PCL printing [lite]:** laser printers that do not speak IPP Everywhere get PCL 5 and PCL 6 over USB or the network, as a `PRT:` icon. *Inspired by: HP PCL (Hewlett-Packard, 1984), Amiga `DEVS:printers` (1985), CUPS (1999).*
 - **Base fonts [lite]:** DejaVu and Liberation (metric-compatible with Arial, Times New Roman, Courier New), with Serbian Cyrillic and Latin and the Serbian italic б, г, д, п, т; Settings › Fonts. *Inspired by: DejaVu (2004), Liberation (Red Hat, 2007), Amiga `FONTS:` (1985).*
 - **Wayland in the Linux box [lite]:** Linux programs as Neo windows through Wayland, Xwayland for older X11 programs. *Inspired by: Wayland (Linux, 2008), Xwayland (2014).*
-- Coding steps 626 to 632, about 12 person-months ([ROADMAP-1.0.md](ROADMAP-1.0.md)).
+- **Tuned for the newest chips [lite]:** profiles per chip for the newest Intel and AMD processors (x86-64 v2/v3/v4, AVX-512, AVX10, AMX only after a CPUID check) and Neo RTG profiles for the newest graphics cards (Arc B580 first). *Inspired by: x86-64 microarchitecture levels (2020), CachyOS (2021), Picasso96 (Amiga, 1996).*
+- Coding steps 626 to 634, about 17 person-months ([ROADMAP-1.0.md](ROADMAP-1.0.md)).
 
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
