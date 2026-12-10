@@ -99,7 +99,7 @@ Legenda za kolone profila: **M** = u Mirnom, **P** = u Punom, **+** = samo Po me
 | E15 | **Zamućenje iza** | Mlečno staklo iza menija, Trake i panela; lako na klasi 2, puno na klasi 3 | M (2+) / P | 1 lako, 2 puno | srednja–visoka | Aero Glass (Windows Vista, 2007); KWin Blur (KDE SC 4.4, 2010, *treba proveriti*); Deepin (2015, izgled Frost) |
 | E16 | **Kontrast pozadine** | Drži tekst čitljivim na staklu, i sa ćirilicom i tankim fontovima | uz E15 | 1 | niska | KWin Background Contrast (Plasma 5, *treba proveriti*) |
 | E17 | **Providna Traka i meniji** | Laka providnost bez zamućenja | M | 1 | niska | providni prozori u AmigaOS 4.1 (2008, *treba proveriti*); Aero (2007) |
-| E18 | **MUI pozadine** | Prelivi, šare ili slika po prozoru ili po grupi dugmadi, po izgledu ili po izboru korisnika | M (prati izgled) | 0 | niska | MUI (Stefan Stuntz, Amiga, 1993); MUI 4 slike sa alfa kanalom i prelivi (MorphOS 2.0, 2008, *treba proveriti*) |
+| E18 | **MUI pozadine** | Prelivi, šare ili slika po prozoru ili po grupi dugmadi, po izgledu ili po izboru korisnika | M (prati izgled) | 0 | niska | MUI (Stefan Stuntz, Amiga, 1993); MUI 4 alfa providnost i prelivi u punoj boji (MorphOS, MUI 4 alfa 2005; provereno 10. decembra 2026) |
 | E19 | **Pritisak i sjaj dugmeta** | Dugmad se vidljivo utisnu; podrazumevano dugme blago sija u Punom | M pritisak / P sjaj | 0 | niska | MUI dugmad sa slikom (Amiga, 1993); pulsirajuće podrazumevano dugme u Aqui (Mac OS X, 2001) |
 | E20 | **Glatko listanje** | Liste i strane klize uz točkić i tačped, i stanu kad ti staneš | M | 0 | niska | kinetičko listanje u iPhone OS (2007); glatko listanje u KDE (Plasma 5, *treba proveriti*) |
 
