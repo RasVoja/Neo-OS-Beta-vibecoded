@@ -680,8 +680,9 @@ Amiga Anywhere (2000s)</td>
 </tr>
 <tr class="even">
 <td>233 to 244</td>
-<td>Boot menu, Startup Editor, Stack &amp; Tile, scripting bridge,
-network printing, union folders</td>
+<td>AxRT (233, AROS programs as Neo programs, after the Linux box), boot
+menu, Startup Editor, Stack &amp; Tile, scripting bridge, network
+printing, union folders</td>
 <td>Haiku Stack &amp; Tile (2010), ARexx (1987), Plan 9 union mounts
 (1992)</td>
 <td>22 pm</td>
@@ -886,6 +887,18 @@ animated wallpapers (2008)</td>
 <td>planned, at the end</td>
 </tr>
 <tr class="odd">
+<td>616</td>
+<td><strong>Warm restart (kexec) and RAD: on the disk</strong> (the
+owner, 10 December 2026): Neo restarts without the BIOS, so RAD: stays
+on PCs that clear memory (ECC); Restart (BIOS) in the Neo menu,
+<code>RESTART FULL</code>, a GRUB entry; RAD: to DH0:radkeep/ at shut
+down when DH0: is a disk</td>
+<td>kexec (Linux, 2005), the Amiga's warm reset with RAD: (1988),
+Windows 8 fast startup (2012)</td>
+<td>0.6 pm</td>
+<td>done in QEMU, PR of 10 December 2026; real PC: REAL-PC-TEST 4ai</td>
+</tr>
+<tr class="even">
 <td>615</td>
 <td><strong>Language button on the Bar</strong> (the owner's S-154 test,
 4 December 2026): the language gets its own one-click button (S·E, ENG,
@@ -895,7 +908,7 @@ menu, View and the right-click menu</td>
 <td>0.25 pm</td>
 <td>done, PR of 4 December 2026</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>613</td>
 <td><strong>Right-click menu, one for the whole system</strong> (the
 owner, 3 December 2026: "enter them and code them, without fail"): a
@@ -911,7 +924,7 @@ hang their entries on it</td>
 Menu key and Shift+F10; entries from Cabinet and programs (Open, Info,
 Crunch, Translate) come with them</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>614</td>
 <td><strong>Menu bar at the top of the screen, Amiga and Mac
 style</strong> (the owner, 3 December 2026): the front program's menus
@@ -928,6 +941,19 @@ bar (1984), GEM (Atari ST, 1985), BeOS Deskbar (1998)</td>
 top, click or right button held, the front window's name on the right,
 <code>SETENV menubar off</code>; programs' own menus (File, Edit) come
 when programs send them</td>
+</tr>
+<tr class="odd">
+<td>617 to 619</td>
+<td><strong>More from MUI 4 and MUI 5 in Neo Kit</strong> (the owner, 10
+December 2026: "take everything possible and sensible"): edit in the
+list, tabs and ToolBar by drag, button sets and sort arrows (617); Lamp,
+link gadget, one About window (618); background work and one colour
+picker (619); <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> K33 to
+K40</td>
+<td>MUI 4 (MorphOS and AmigaOS 4, 2005 to 2015), MUI 5 (AmigaOS 3 and 4,
+2016 to 2021), MorphOS 3.10 (2018)</td>
+<td>3.5 pm</td>
+<td>planned, after steps 222 to 224 and 436</td>
 </tr>
 <tr class="even">
 <td>620 to 623</td>
@@ -979,15 +1005,60 @@ NeoPocket, the FPGA chips. A future vision, never a blocker for the OS
 (<a href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>).</li>
 <li><strong>Claude integration</strong>: distant future, not
 guaranteed.</li>
-<li><strong>AxRT</strong> for AROS programs, <strong>Lite on
-phones</strong>: 2.0.</li>
-<li><strong>Live language switching of every open window</strong>: 1.5,
-2.0 at the latest.</li>
+<li><strong>AxRT</strong> for AROS programs moved into base Lite on 10
+December 2026, step 233 in group 5.</li>
+<li><strong>Version 1.2, in the plan</strong> (the owner, 10 December
+2026): after 1.0 and 1.1, in this order of the table:</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Earlier target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Live language switching of every open window</td>
+<td>1.5, 2.0 at the latest</td>
+</tr>
+<tr class="even">
+<td>Neo Studio, Cut, Broadcast (P2), stream across several Neo computers
+at home</td>
+<td>1.5</td>
+</tr>
+<tr class="odd">
+<td>Neo Revive for old x86 and ARM computers</td>
+<td>1.5</td>
+</tr>
+<tr class="even">
+<td>ReactOS box (experimental)</td>
+<td>2.0</td>
+</tr>
+<tr class="odd">
+<td>Lite on phones (experimental)</td>
+<td>2.0</td>
+</tr>
+<tr class="even">
+<td>Export from Neo Studio to Android and iOS</td>
+<td>2.0</td>
+</tr>
+</tbody>
+</table>
+<ul>
 <li><strong>Games made at home in Neo</strong>: 1.1, steps 566 to 571,
 about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to
 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL
 on Neo Kit (<a href="GAMES.html">GAMES.md</a>).</li>
 <li><strong>Neo Retro i686</strong> (32-bit PCs): only an idea.</li>
+<li><strong>Browser in 1.2: Chromium as the first web engine</strong>
+(the owner, 10 December 2026). The web today is dominated by sites
+optimised for Chrome, so in 1.2 the Browser opens pages in Chromium
+first; WebKit and Servo or Gecko stay as extra engines per tab. No step
+number yet and not in the 1.0 or 1.1 count; steps 251 to 257 are
+unchanged. Promo slogan: <em>End of Web Wars</em>. Inspired by:
+Microsoft Edge on Chromium (2020), Vivaldi (2016), Odyssey Web Browser
+(MorphOS, 2008).</li>
 <li><strong>ARM (Raspberry Pi 5)</strong>: the ARM branch has an
 untested, unfixed kernel panic; ARM bugs stay "untested, unfixed" until
 an ARM tester reports.</li>

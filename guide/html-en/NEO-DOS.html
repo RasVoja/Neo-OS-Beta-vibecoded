@@ -203,6 +203,16 @@ too, so it comes back after the restart
 <code>RAD:s/startup-sequence</code>, if there, runs at start after
 DH0:'s. See <a href="RAD.html">RAD.md</a>. <em>Inspired by: RAD:, the
 recoverable RAM disk (Amiga, AmigaOS 1.3, 1988).</em></p>
+<p>Since 10 December 2026 (step 616) <code>RESTART</code> is
+<strong>warm</strong> on x86_64: Neo jumps back into itself without the
+BIOS (kexec), so memory and <code>RAD:</code> stay even on PCs whose
+firmware clears memory (ECC boards).
+<strong><code>RESTART FULL</code></strong> (or
+<code>RESTART BIOS</code>) restarts through the BIOS, as the Neo menu's
+<em>Restart (BIOS)</em> does. When DH0: is a Neo disk, Neo DOS also
+writes <code>RAD:</code> to <code>DH0:radkeep/</code> when it ends and
+puts it back at start if <code>RAD:</code> came back empty. See <a
+href="RAD.html">RAD.md</a>. <em>Inspired by: kexec (Linux, 2005).</em></p>
 <p>Since step 373 (3 December 2026): <strong>Neo DOS speaks the desk's
 language.</strong> With <code>SETENV lang sr</code> (or the Bar's
 language button, step 615) <code>HELP</code> and the everyday answers

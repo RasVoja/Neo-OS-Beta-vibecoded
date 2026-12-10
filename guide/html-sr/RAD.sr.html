@@ -128,10 +128,9 @@ memorija se vrati:
 fajlovi izostavljeni jedan po jedan, kopija ispod podataka boot loadera,
 fajlovi koji nisu stali.</li>
 <li><strong>Još ne:</strong> ARM (tamo još nema restarta), skok nazad na
-ulaz kernela bez firmvera (koristi se topli reset PC-ja; da li firmver
-čuva RAM pri toplom resetu pita <a
-href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a> 4q), privatni fajlovi,
-podizanje slike kernela sa <code>RAD:</code> (za brze probe slika).</li>
+ulaz kernela bez firmvera stigao je 10. decembra 2026 (vidi <em>Topli
+restart</em> ispod); privatni fajlovi, podizanje slike kernela sa
+<code>RAD:</code> (za brze probe slika).</li>
 <li><strong><code>ENVARC:</code> na <code>RAD:</code>:</strong> na PC-ju
 bez Neo diska DH0: je u memoriji; tada se svaki <code>SETENV SAVE</code>
 čuva i u <code>RAD:envarc/</code> (a <code>UNSETENV SAVE</code> ga i
@@ -149,6 +148,81 @@ RAD:.</li>
 <code>claim</code> i <code>release</code>;
 <code>SpinLock::try_lock</code>; Neo DOS <code>envarc_on_rad</code>,
 <code>envarc_from_rad</code>.</li>
+</ul>
+<h2
+id="topli-restart-kexec-i-rad-na-disku-10-decembar-2026-korak-616">Topli
+restart (kexec) i RAD: na disku (10. decembar 2026, korak 616)</h2>
+<p>Vlasnikov WRX80 (registrovana ECC memorija) briše memoriju pri svakom
+resetu kroz firmver, pa nivo 3 tamo nije vraćao ništa (test S-154). Dva
+odgovora, oba urađena:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Način</th>
+<th>Šta se dešava</th>
+<th>Kad čuva RAD:</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Topli restart</strong> (podrazumevan na x86_64)</td>
+<td>Neo ne traži od BIOS-a da restartuje. Upiše <code>RAD:</code> u svoj
+prozor kao i pre, zaustavi ostale procesore (INIT), DMA uređaja (bus
+master isključen, osim mostova i grafičke karte), tajmer i sve linije
+prekida, vrati svoj <code>.data</code> kako ga je ostavio boot loader
+(čistu kopiju pravi <code>boot.S</code> pri startu) i uđe u svoju ulaznu
+tačku kao što to radi GRUB, sa Multiboot2 blokom koji je sam napisao:
+ista mapa memorije, boot slika, ekran i ACPI koren, i
+<code>neo.warm=N</code> na komandnoj liniji. Firmver se uopšte ne
+pokreće, pa ne može da obriše memoriju. Svaki drajver ionako resetuje
+svoj uređaj pri startu (xHCI, HD audio, NVMe, virtio)</td>
+<td>uvek, ako skok radi na tom PC-ju</td>
+</tr>
+<tr class="even">
+<td><strong>RAD: na DH0:</strong> (nivo 2, prvi deo)</td>
+<td>kad je DH0: Neo disk (nije u memoriji), Neo DOS pri završetku (Laku
+noć, Ponovo pokreni) upiše sve fajlove iz <code>RAD:</code> u
+<code>DH0:radkeep/</code> i vrati ih pri sledećem startu ako je
+<code>RAD:</code> došao prazan; kopija se zatim briše</td>
+<td>posle pravilnog gašenja ili restarta; <strong>gašenje struje bez
+gašenja sistema uvek briše RAD:</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Log kaže koji put je izabran:
+<code>Restart: warm, without the BIOS (kexec): Neo jumps back into itself...</code>,
+posle toga
+<code>Warm start: Neo jumped back into itself without the BIOS (kexec); memory was kept.</code>
+i <code>Command line: ... neo.warm=1</code>. Kad skok ne može bezbedno,
+red je
+<code>Restart: no warm jump (&lt;razlog&gt;); through the BIOS instead.</code></li>
+<li>Uvek kroz BIOS: tvrdi reset (levi Shift + desni Shift + Esc), Neo
+DOS <code>RESTART FULL</code> (ili <code>RESTART BIOS</code>), nova
+stavka <strong>Ponovo (BIOS)</strong> (Neo meni i padajući meni Neo,
+ispod Ponovo pokreni), restart posle samoprovere i nova GRUB stavka
+<strong>restart through the BIOS (if the warm restart freezes)</strong>,
+koja dodaje <code>neo.restart=bios</code>.</li>
+<li>Bez skoka (ide kroz BIOS, sa razlogom): nije prvi procesor, lista
+PCI zauzeta, lokalni APIC u x2APIC modu dok rade ostali procesori.</li>
+<li>Danas je DH0: Neo disk samo u virtuelnoj mašini (virtio) ili na
+praznom NVMe disku; na vlasnikovom PC-ju put preko diska čeka USB
+pisanje (koraci 526 do 531). Fajlovi veći od 256 KiB se još ne pišu na
+disk (poruka to kaže).</li>
+<li>ARM: restart još ne postoji (gasi se), pa ni topli skok; tamo stavka
+menija i <code>RESTART FULL</code> rade isto što i Ponovo pokreni.</li>
+<li>Probano u QEMU-u: BIOS (PVH) i UEFI (ISO, GRUB, OVMF, GOP
+1920x1080), četiri procesora, USB tastatura i tablet, HD audio, dva
+topla restarta zaredom; RAD:, radni sto i svi uređaji su se vratili.
+Pravi PC je vlasnikov test (REAL-PC-TEST 4ai).</li>
+<li>Inspirisano: kexec (Linux 2.6.13, 2005); Amigin topli reset koji je
+čuvao RAD: (AmigaOS 1.3, 1988); Windows 8 „brzo pokretanje” (2012) za
+kopiju na disku pri gašenju.</li>
+<li>Kod: <code>fortress/src/arch/x86_64/warm.rs</code>,
+<code>warm_jump</code> u <code>boot.S</code>, <code>.kexec</code> u
+<code>linker.ld</code>; <code>apic::quiet_for_jump</code>,
+<code>apic::init_others</code>, <code>pci::stop_dma</code>; Neo DOS
+<code>rad_to_disk</code>, <code>rad_from_disk</code>.</li>
 </ul>
 <h2 id="proba">Proba</h2>
 <p>CI proba paljenja koja piše u <code>RAD:</code>, restartuje preko
