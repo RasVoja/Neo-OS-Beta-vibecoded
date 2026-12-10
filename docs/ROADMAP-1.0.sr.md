@@ -114,7 +114,7 @@ Redosled unutar grupe: prvo ono što drugi delovi traže (Plan 9 `p9fs` pre Gost
 | 190 do 193 | Pametno spuštanje, Polica | NeXTSTEP Shelf (1989), RISC OS prevlačenje (1987) | 4 č-m (procena ove strane) | planirano |
 | 345 do 354 | Atari ideje, p.OS sređivanje, Amithlon klasična sesija, Neo svuda | Atari TOS (1985), FreeMiNT (1998), p.OS (1990-te), Amithlon (2002), Amiga Anywhere (2000-te) | 29 č-m | planirano |
 | 337 do 338 | Neo za retro PC (rani x86_64, Core 2, stariji ARM) | | 4 č-m | planirano |
-| 233 do 244 | Meni pri startu, Startup Editor, Stack & Tile, most za skripte, mrežna štampa, spojene fascikle | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 č-m | planirano |
+| 233 do 244 | AxRT (233, AROS programi kao Neo programi, posle Linux kutije), meni pri startu, Startup Editor, Stack & Tile, most za skripte, mrežna štampa, spojene fascikle | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 č-m | planirano |
 | 245 do 250 | Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` | AmigaDOS (1985), MorphOS (2000-te) | 5 č-m | planirano |
 | 251 do 257 | Dva veb motora, FinalBurn Neo, režim piksel arta, Gramofon Produkcija, Zaključaj fasciklu | FinalBurn Neo (2019), Deluxe Paint (1985) | 16 č-m | planirano |
 | 258 do 266, 268 do 269 | Neo BASIC | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 č-m | planirano |
@@ -151,7 +151,7 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 
 - **Konceptni hardver**: Neo 500, 2000 i 4000, NeoPocket, FPGA čipovi. Vizija za budućnost, nikad prepreka za OS ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 - **Integracija sa Claude-om**: daleka budućnost, nije zagarantovano.
-- **AxRT** za AROS programe, **Lite na telefonima**: 2.0.
+- **Lite na telefonima**: 2.0. (**AxRT** za AROS programe prešao je u osnovni Lite 10. decembra 2026, korak 233 u grupi 5.)
 - **Promena jezika uživo u svakom otvorenom prozoru**: 1.5, najkasnije 2.0.
 - **Igre domaće u Neou**: 1.1, koraci 566 do 571, oko 24 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu ([GAMES.sr.md](GAMES.sr.md)).
 - **Neo Retro i686** (32-bitni PC): samo ideja.

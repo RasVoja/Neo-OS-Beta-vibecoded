@@ -114,7 +114,7 @@ In order inside the group: what other parts need comes first (Plan 9 `p9fs` befo
 | 190 to 193 | Smart Drop, the Shelf | NeXTSTEP Shelf (1989), RISC OS drag and drop (1987) | 4 pm (this page's estimate) | planned |
 | 345 to 354 | Atari ideas, p.OS tidy-up, Amithlon classic session, Neo Anywhere | Atari TOS (1985), FreeMiNT (1998), p.OS (1990s), Amithlon (2002), Amiga Anywhere (2000s) | 29 pm | planned |
 | 337 to 338 | Neo for Retro PC (early x86_64, Core 2, older ARM) | | 4 pm | planned |
-| 233 to 244 | Boot menu, Startup Editor, Stack & Tile, scripting bridge, network printing, union folders | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 pm | planned |
+| 233 to 244 | AxRT (233, AROS programs as Neo programs, after the Linux box), boot menu, Startup Editor, Stack & Tile, scripting bridge, network printing, union folders | Haiku Stack & Tile (2010), ARexx (1987), Plan 9 union mounts (1992) | 22 pm | planned |
 | 245 to 250 | Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` | AmigaDOS (1985), MorphOS (2000s) | 5 pm | planned |
 | 251 to 257 | Two web engines, FinalBurn Neo, pixel art mode, Gramophone Production, Lock a folder | FinalBurn Neo (2019), Deluxe Paint (1985) | 16 pm | planned |
 | 258 to 266, 268 to 269 | Neo BASIC | SuperBASIC (QL, 1984), Toolkit II (1986), NextBASIC (2017), BASIC 65 (2020), SymbOS (2006) | 19 pm | planned |
@@ -151,7 +151,7 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 
 - **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 - **Claude integration**: distant future, not guaranteed.
-- **AxRT** for AROS programs, **Lite on phones**: 2.0.
+- **Lite on phones**: 2.0. (**AxRT** for AROS programs moved into base Lite on 10 December 2026, step 233 in group 5.)
 - **Live language switching of every open window**: 1.5, 2.0 at the latest.
 - **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Neo Retro i686** (32-bit PCs): only an idea.

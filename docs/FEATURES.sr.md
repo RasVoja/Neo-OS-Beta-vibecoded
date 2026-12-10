@@ -166,7 +166,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Prozori i ekrani [lite]:** **Stack & Tile** (Haiku, 2010-te), **poseban ekran** za program (Amiga posebni ekrani, 1985, koje je MorphOS zadržao), **sistemsko iscrtavanje fontova** uz FreeType i HarfBuzz i srpske kurzivne oblike.
 - **Programi rade zajedno [lite]:** **jedna skripta upravlja svakim programom** preko Lux portova, iz Neo DOS-a (`ADDRESS PERO ...`) ili Lua-e, sa snimačem *Gledaj me* (po uzoru na ARexx, Amiga, 1987, i AppleScript, 1993); **mrežno štampanje bez drajvera** kao ikone `PRT:` (IPP Everywhere, CUPS).
 - **Folderi i mreža [lite]:** **unija foldera koja se vidi** u Ormaru Pro i Bravi (Plan 9, 1992), **Neo mrežni disk** preko `p9fs` za NAS ili Raspberry Pi (Plan 9 9P, RISC OS ShareFS).
-- **AxRT [lite, 2.0]:** AROS programi prevedeni iz izvornog koda rade kao Neo programi, bez emulatora (AxRT, AROS runtime za Linux). **Neo Starter Pack [lite]:** pitanja pri prvom pokretanju i paketi iz Riznice (po uzoru na MorphOS paket Chrysalis i Ubuntu podešavanje pri prvom pokretanju).
+- **AxRT [lite]:** AROS programi prevedeni iz izvornog koda rade kao Neo programi, bez emulatora (AxRT, AROS runtime za Linux). **Neo Starter Pack [lite]:** pitanja pri prvom pokretanju i paketi iz Riznice (po uzoru na MorphOS paket Chrysalis i Ubuntu podešavanje pri prvom pokretanju).
 - Koraci kodiranja 233 do 244, oko 22 čovek-meseca.
 
 **Neo DOS naredbe iz AmigaDOS-a i MorphOS-a** (dodato 28. novembra 2026; detalji i zasluge u [NEO-DOS.sr.md](NEO-DOS.sr.md))

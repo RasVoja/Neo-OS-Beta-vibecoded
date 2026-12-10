@@ -166,7 +166,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Windows and screens [lite]:** **Stack & Tile** (Haiku, 2010s), a **screen of its own** for a program (Amiga custom screens, 1985, kept by MorphOS), **system font rendering** with FreeType and HarfBuzz and Serbian italic forms.
 - **Programs working together [lite]:** **one script drives every program** through the Lux ports, from Neo DOS (`ADDRESS QUILL ...`) or Lua, with a *Watch me* recorder (after ARexx, Amiga, 1987, and AppleScript, 1993); **network printing without drivers** as `PRT:` icons (IPP Everywhere, CUPS).
 - **Folders and network [lite]:** **union folders you can see** in Cabinet Pro and Lock (Plan 9, 1992), the **Neo network disk** over `p9fs` for a NAS or a Raspberry Pi (Plan 9 9P, RISC OS ShareFS).
-- **AxRT [lite, 2.0]:** AROS programs rebuilt from source run as Neo programs, no emulator (AxRT, AROS runtime for Linux). **Neo Starter Pack [lite]:** first-start questions and packs from Treasury (after the MorphOS Chrysalis pack and Ubuntu's first-start setup).
+- **AxRT [lite]:** AROS programs rebuilt from source run as Neo programs, no emulator (AxRT, AROS runtime for Linux). **Neo Starter Pack [lite]:** first-start questions and packs from Treasury (after the MorphOS Chrysalis pack and Ubuntu's first-start setup).
 - Coding steps 233 to 244, about 22 person-months.
 
 **Neo DOS commands from AmigaDOS and MorphOS** (added 28 November 2026; details and credits in [NEO-DOS.md](NEO-DOS.md))
