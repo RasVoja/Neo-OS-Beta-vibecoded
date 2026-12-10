@@ -1361,7 +1361,7 @@ expect "link up, 1000 Mb/s, address 10.0.2.15/24, gateway 10.0.2.2, DNS 10.0.2.3
 expect "^Gateway 10.0.2.2 is at 52:55:0a:00:02:02 (ARP)."
 expect "^Monitor: QEMU Monitor"
 expect "^Card: 1234:1111 "
-expect "^ 1024 x 768 "
+expect "^  1024 x 768 "
 expect "^\*  800 x 600 "
 expect "^  HDR "
 expect "^FSCHECK DH0: "
