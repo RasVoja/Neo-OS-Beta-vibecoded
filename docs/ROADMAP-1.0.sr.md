@@ -184,6 +184,7 @@ Srpski ugao: kutak za Wi-Fi i Bluetooth panel govore srpsku latinicu i ćirilicu
 | ReactOS kutija (eksperimentalno) | 2.0 |
 | Lite na telefonima (eksperimentalno) | 2.0 |
 | Izvoz iz Neo Studija za Android i iOS | 2.0 |
+| **Steam u Linux kutiji**, korisnik ga instalira sam (vlasnik, 10. decembar 2026): Valve-ova licenca ne dozvoljava da Steam isporučimo na ISO-u, pa stavka menija (Neo meni › Igre › Nabavi Steam, pull-down Arkada › Nabavi Steam) samo preuzme Valve-ov instaler; igre rade kroz Proton; prvo treba GPU podrška iz koraka 333 do 336 i 634. *Inspirisano: Valve Steam za Linux (2013), Proton (Valve, 2018).* | novo, posle koraka 634 |
 
 - **Igre domaće u Neou**: 1.1, koraci 566 do 571, oko 24 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu ([GAMES.sr.md](GAMES.sr.md)).
 - **Neo Retro i686** (32-bitni PC): samo ideja.

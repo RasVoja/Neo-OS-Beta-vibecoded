@@ -184,6 +184,7 @@ Serbian angle: the Wi-Fi box and the Bluetooth panel speak Serbian Latin and Cyr
 | ReactOS box (experimental) | 2.0 |
 | Lite on phones (experimental) | 2.0 |
 | Export from Neo Studio to Android and iOS | 2.0 |
+| **Steam in the Linux box**, the user installs it on their own (the owner, 10 December 2026): Valve's licence does not allow us to ship Steam on the ISO, so a menu entry (Neo menu › Games › Get Steam, pull-down Arkada › Get Steam) only fetches Valve's own installer; games run through Proton; needs the GPU support of steps 333 to 336 and 634 first. *Inspired by: Valve Steam for Linux (2013), Proton (Valve, 2018).* | new, after step 634 |
 
 - **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Neo Retro i686** (32-bit PCs): only an idea.
