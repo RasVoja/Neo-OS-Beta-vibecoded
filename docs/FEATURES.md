@@ -153,6 +153,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 
 **One look, one kit** (added 28 November 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
 - **System gadget classes [lite]:** ListViewer (100 000+ rows), Tabs, ToolBar, ProgressBar, PieChart in Neo Kit, the same in every program. Inspired by: MUI (Stefan Stuntz, Amiga, 1993), MUI 5 sortable and multi-column lists for the ListViewer (MUI 5.0-2016R1, AmigaOS 3 and 4, 2016), Enhancer Software (AmigaOS 4).
+- **More from MUI 4 and MUI 5 [lite]** (the owner, 10 December 2026): edit in the list (F2), tabs you open, close and drag, status lamps, a link gadget, one About window with the program's *Inspired by* list, work in the background without a frozen window, one colour picker with a Pirot kilim palette, button sets in the theme (an *Iskra* set for Yugonostalgia); all in Neo Kit, steps 617 to 619, [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K33 to K40. Inspired by: MUI 4 (MorphOS and AmigaOS 4, 2005 to 2015), MUI 5 (AmigaOS 3 and 4, 2016 to 2021), MorphOS 3.10 button sets (2018).
 - **SSH server as a folder [lite]** (`sftp://`, `SSH:`), **thumbnails as icons [lite]** through Datatypes, **one notification server [lite]** (after Ringhio, AmigaOS 4.1, 2008), **Neo icons [lite]** with one 16-colour core palette and four sizes (after MagicWB, Martin Huttenloher, 1993, and GlowIcons, 1999), **iconify to the desk [lite]** (AmigaOS 4, MorphOS), **one theme file [lite]** for every program (after MUI preferences).
 - Coding steps 222 to 228, about 11 person-months.
 

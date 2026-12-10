@@ -14,7 +14,7 @@ Zasluge navodimo što poštenije možemo; gde detalj originala još treba prover
 | K4 | **Jedan server za obaveštenja** | Svaki program, Neo ili iz Linux kutije, šalje obaveštenja jednom sistemskom serveru: jedan izgled, jedna istorija, jedno *Ne uznemiravaj*, jedno pravilo po programu; Dijana nikad ne prekida, a nivo Mirno ih zadržava | Ringhio, server obaveštenja u AmigaOS 4.1 (2008); Enhancer alati za obaveštenja | freedesktop obaveštenja (2004), macOS Notification Center (2012), Growl (2004) |
 | K5 | **Neo ikone** | Jedna osnovna paleta od 16 boja koju koristi svaka ikona (pa se slažu), blag sjaj pri prelasku mišem, i veličine 24, 48, 96 i 192 piksela iz jednog vektorskog izvora, oštre u svakoj razmeri, i verzije visokog kontrasta za pristupačnost | MagicWB (Martin Hutenloher, Amiga, 1993); GlowIcons (AmigaOS 3.5, 1999, i AmigaOS 4) | Tango smernice za ikone (2005), macOS mreža za ikone |
 | K6 | **Ikonifikuj na sto** | Alt-klik na dugme za spuštanje prozora i prozor postaje ikona na stolu umesto da ode na Traku; dvoklik ga vraća. Dobro za ono što ostavljaš satima | Dugme za ikonifikovanje u AmigaOS 4; MorphOS Ambient | klasični X11 menadžeri prozora (twm, 1987) |
-| K7 | **Jedan fajl teme** | Jedan JSON fajl teme određuje boje, fontove, oblik kontrola, razmake i zvuke za svaki Neo program i, koliko dozvole, za programe iz Linux kutije (GTK i Qt teme se prave iz njega); teme se dele kao jedan fajl | MUI podešavanja (Amiga, 1993): korisnik je na jednom mestu podešavao izgled svakog MUI programa; oblici kontrola i prelivi u punoj boji iz MUI 4 (MorphOS, MUI 4 alfa 2005) | KDE šeme boja, GTK teme, Windows teme |
+| K7 | **Jedan fajl teme** | Jedan JSON fajl teme određuje boje, fontove, oblik kontrola, razmake i zvuke za svaki Neo program i, koliko dozvole, za programe iz Linux kutije (GTK i Qt teme se prave iz njega); teme se dele kao jedan fajl | MUI podešavanja (Amiga, 1993): korisnik je na jednom mestu podešavao izgled svakog MUI programa; oblici kontrola, prelivi u punoj boji i promena uživo u svakom otvorenom programu iz MUI 4 (MorphOS, MUI 4 alfa 2005) | KDE šeme boja, GTK teme, Windows teme |
 
 ## Demo i video
 
@@ -132,5 +132,26 @@ Pravilo koje je postavio Vojin, 29. novembra 2026. Važi za svaku temu sistema, 
 | K32 | **Skinovi programa i jedna vizuelizacija** (za svaku temu) | Deo `skins/` u fajlu teme za Gramofon, Sat, Kalkulator, Merač, Neo DOS i traku alata Ormara; jedna vizuelizacija po temi. Skin menja samo izgled, nikad komande, tastere ni imena za pristupačnost | Winamp skinovi i AVS (Nullsoft, 1997. i 2000); Sonique (1998); MilkDrop (2001) |
 
 **Koraci 382 do 384** ([RETROFUTURE.sr.md](RETROFUTURE.sr.md)). K32 raste u ceo komplet teme T1 do T12 za svaku temu, koraci 425 do 427 ([THEME-KIT.sr.md](THEME-KIT.sr.md)).
+
+## Iz MUI 4 i MUI 5 (dodato 10. decembra 2026)
+
+Vlasnik je tražio (10. decembra 2026) da preuzmemo sve što je moguće i smisleno iz **MUI 4** (MorphOS, i AmigaOS 3 i 4) i **MUI 5** (AmigaOS 3 i 4), ne samo iz MUI-a iz 1993. Sve ide u **Neo Kit** i programe koji već postoje; nema novog programa. Svaka stavka ima mesto u meniju, kako pravilo traži.
+
+| # | Funkcija u NBPOS-u | Šta radi | Meni | Inspirisano sa (platforma, godina) |
+| --- | --- | --- | --- | --- |
+| K33 | **Uređivanje u listi** | F2 ili spori drugi klik menja ćeliju na licu mesta (preimenovanje u Cabinet Pro, polje u DreamCatcher-u); širine kolona se pamte po prozoru; kolone se premeštaju prevlačenjem naslova | Uredi > Preimenuj / Uredi ćeliju (F2) | MUI 5 uređivanje u listama i stalne širine kolona (MUI 5.0-2016R1, AmigaOS 3 i 4, 2016) |
+| K34 | **Kartice koje otvaraš, zatvaraš i pomeraš** | Kartice dobijaju dugme + i dugme za zatvaranje, srednji klik zatvara, kartice i dugmad Trake alata se premeštaju prevlačenjem (Cabinet Pro, Quill, prozori Neo DOS-a) | Fajl > Nova kartica (Ctrl+T), Prozor > Zatvori karticu (Ctrl+W) | MUI 4 klasa Title (MorphOS i AmigaOS 4, do 2012); MUI 5 premeštanje grupa (2016) i nove strane u Title (2021) |
+| K35 | **Lampica** | Malo svetlo stanja (radi, čeka, greška, ugašeno) za mrežu u Meraču, snimanje u Emisiji, server u Domaru; boje iz teme, uvek uz oblik i reč za daltoniste. Srpski aspekt: izborni stil *Iskra*, okrugle lampice sa jugoslovenskih radio i mernih uređaja | Prikaz > Lampice stanja | MUI 4 klasa Lamp (MorphOS i AmigaOS 4, do 2012) |
+| K36 | **Kontrola za link** | Link na koji se klikne u bilo kom Neo Kit prozoru (O programu, Pomoć, Podešavanja), dostupan tastaturom, pokaže adresu pre nego što se otvori u veb programu | (u prozorima koji ga koriste) | MUI klasa Hyperlink (MUI 4.0-2015R2, AmigaOS 3 i 4, 2015) |
+| K37 | **Jedan prozor O programu** | Pomoć > O programu u svakom Neo programu je isti Neo Kit prozor: verzija, autori, licenca (GPLv3), prevodioci i lista *Inspirisano sa* tog programa, na SR (latinica i ćirilica) i EN | Pomoć > O programu | MUI 4 klasa About (do 2012); prozor About MUI (Amiga, 1993) |
+| K38 | **Rad u pozadini** | Neo Kit pomoćnik vodi dug posao van prozora, pa se prozor nikad ne zamrzne; puni Traku napretka (preostalo vreme, Pauza) i dugme na Traci | Prikaz > Poslovi u pozadini | MUI 4 klasa Process (MorphOS i AmigaOS 4, do 2012) |
+| K39 | **Jedan birač boja** | Točak, klizači RGB i HSV, heks kod, pipeta, skorašnje boje i paleta teme, isti u Podešavanjima, Quill-u i Neo delu NeoPhoto-a; gotova paleta *Pirotski ćilim* (srpski aspekt) | Uredi > Izaberi boju | MUI 4 birač boja (MorphOS, MUI 4 alfa 2005) |
+| K40 | **Setovi dugmadi i strelice sortiranja u temi** | Fajl teme može da donese svoje slike dugmadi (obično, pritisnuto, podrazumevano, ugašeno) i strelice sortiranja liste; svaki izgled ima gotov set, plus set *Iskra* sa dugmićima kao na jugoslovenskim radio i TV aparatima za izgled Jugonostalgija | Podešavanja > Izgled > Dugmad | MorphOS 3.10 setovi MUI dugmadi (2018); MUI 5 strelice sortiranja iz korisnikovih slika (2021) |
+
+Takođe uz zaslugu, već u planu: fajl teme se primenjuje uživo na svaki otvoren Neo program (korak 224), kao u MUI 4 (*svi MUI programi odmah reaguju na promenu podešavanja*, MUI 4 alfa, MorphOS, 2005).
+
+Nije preuzeto: MUI 5 klasa Textdata za UTF-8 (Neo Kit je UTF-8 od početka), MUI 4 klasa Rawimage (unutrašnji detalj), MUI 4 pregledač slika (to već rade Album i birač slike u Podešavanjima).
+
+**Koraci kodiranja 617 do 619**, posle koraka 222 do 224 i 436: **617** uređivanje u listi, kartice i Traka alata prevlačenjem, setovi dugmadi i strelice sortiranja (K33, K34, K40); **618** Lampica, kontrola za link i jedan prozor O programu (K35 do K37); **619** rad u pozadini i birač boja (K38, K39). Oko **3,5 čovek-meseci**. Demo kartica i video na sledećem milestone-u, po pravilu za renderovanje.
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [MORPHOS.sr.md](MORPHOS.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md), [INSTALLER.sr.md](INSTALLER.sr.md).
