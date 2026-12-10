@@ -2,7 +2,7 @@
 
 [English](RESIDENTS.md) · **Srpski** · Plan, 27. novembar 2026, dopunjeno 10. decembra 2026.
 
-Dijana je prvi stanar i logo. Ostali stanari su **naši sopstveni likovi**, koje crtamo mi, da prava ostanu kod projekta: Prasence mangulica, Mačka i Šimpanza, biraju se u Neo meniju.
+Dijana je prvi stanar i podrazumevani logo; logo sistema prati stanara kog izabereš (korak 624). Ostali stanari su **naši sopstveni likovi**, koje crtamo mi, da prava ostanu kod projekta: Prasence mangulica, Mačka i Šimpanza, biraju se u Neo meniju.
 
 **Otpalo (odluka vlasnika, 5. decembar 2026):** Zmija iz pesme „Ide zmija” (DJ Nick) više nije kandidat za stanara, jer ne možemo dobiti potrebna prava. Njen koncept, demoi, videi i mesto `running-snake-djnick` su uklonjeni. Tema Kristal ostaje kao predlog izgleda, uz navođenje autora (vidi dole); Kristal ne donosi svoj lik, a domaćin je Dijana kao u svakom izgledu.
 
@@ -24,16 +24,16 @@ Paket animacija, zvukova i pravila napravljen alatom iz Neo SDK-a. Dobija samo d
 
 ## Izbor stanara (10. decembar 2026)
 
-Vlasnik je izabrao **sva tri** predloga, uz izbor u meniju. Koraci 620 do 623 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), još nisu kodirani.
+Vlasnik je izabrao **sva tri** predloga, uz izbor u meniju. Koraci 620 do 624 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), još nisu kodirani.
 
 | Stanar | Lik | Srpski ugao | Traka napretka (PB7) |
 | --- | --- | --- | --- |
-| **Dijana** (podrazumevano, i uvek logo) | Baset: spava, njuši, šali se | Crvena partizanska marama | Šeta po traci, sedne na kraju |
+| **Dijana** (podrazumevano) | Baset: spava, njuši, šali se | Crvena partizanska marama | Šeta po traci, sedne na kraju |
 | **Prasence mangulica** | Kovrdžavo; njuška fajlove kao tartufe, valja se u Kanti, nakostreši se pri grešci | Stara kovrdžava rasa sa Zasavice i iz Vojvodine | Kaska po traci, kovrdže se kovrdžaju kako se puni |
 | **Mačka** | Spava na Traci, juri kursor, prede kad je posao gotov | Mačka iz srpske avlije; ime daje korisnik | Skoči na punjenje na kraju |
 | **Šimpanza** | Nosi alat i „popravlja” stvari; kod kuće u Neo DOS-u i Alatnici | Mig na čuvenu šimpanzu iz beogradskog Zoo vrta koja je bežala, bez njenog imena | Gura punjenje kao tačke |
 
-**Gde se bira:** Neo meni › Stanar i pull-down Podešavanja › Stanar (Dijana, Prasence mangulica, Mačka, Šimpanza, bez stanara). Čuva se u `ENV:resident`. Dečji profili imaju isti izbor. Kad je izabrana mangulica, gozba u temi *Ја волим Србију* podrazumevano stavlja jagnje ili gibanicu na ražanj, ne prase.
+**Gde se bira:** Neo meni › Stanar i pull-down Podešavanja › Stanar (Dijana, Prasence mangulica, Mačka, Šimpanza, bez stanara). Čuva se u `ENV:resident`. **Logo prati izbor** (korak 624): glava stanara u platinastom disku na Traci, u Neo meniju, O sistemu i Pomoći, i piksel verzija 64 x 64 na ekranu pri paljenju; NB monogram ostaje isti, a *bez stanara* prikazuje samo monogram. Svaki stanar dobija i odeću za svaki izgled, kao Dijana u Korenju. Javni brend projekta ostaje Dijana. Dečji profili imaju isti izbor. Kad je izabrana mangulica, gozba u temi *Ја волим Србију* podrazumevano stavlja jagnje ili gibanicu na ražanj, ne prase.
 
 Inspirisano sa: Clippy (Office 97, 1997), Neko (Mac, 1989), Tamagotchi (1996); BonziBuddy (Windows, 1999) je ono što izbegavamo: bez reklama, bez podataka.
 

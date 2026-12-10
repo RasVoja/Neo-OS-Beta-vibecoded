@@ -930,8 +930,8 @@ dobijamo kad ih programi pošalju</td>
 2026: „svi stanari, neka bude mogućnost izbora u meniju”): 620 izbor
 stanara (Neo meni › Stanar i pull-down Podešavanja › Stanar: Dijana,
 Prasence mangulica, Mačka, Šimpanza, bez stanara; čuva se u
-<code>ENV:resident</code>; Dijana ostaje logo šta god da se izabere);
-621 <strong>Prasence mangulica</strong> (kovrdžavo, njuška fajlove kao
+<code>ENV:resident</code>; logo sistema prati izbor, korak 624); 621
+<strong>Prasence mangulica</strong> (kovrdžavo, njuška fajlove kao
 tartufe, valja se u Kanti, nakostreši se pri grešci); 622
 <strong>Mačka</strong> (spava na Traci, juri kursor, prede kad je posao
 gotov); 623 <strong>Šimpanza</strong> (nosi alat, „popravlja” stvari, za
@@ -942,6 +942,24 @@ pokreta</em> (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>)</td>
 BonziBuddy (Windows, 1999, suprotno od onoga što hoćemo: bez reklama,
 bez podataka), Tamagotchi (1996)</td>
 <td>3,5 č-m</td>
+<td>planirano, nije kodirano</td>
+</tr>
+<tr class="odd">
+<td>624</td>
+<td><strong>Logo prati stanara</strong> (vlasnik, 10. decembar 2026:
+„logo se menja zavisno od odabranog stanara, treba kodirati i slike”):
+za svakog stanara (Dijana, Prasence mangulica, Mačka, Šimpanza) crtamo i
+kodiramo komplet logoa: A, glava stanara u platinastom disku sa plavom
+orbitom (glava na Traci, Neo meni, O sistemu, Pomoć); C, piksel verzija
+64 x 64 za ekran pri paljenju; NB monogram (favicon) ostaje isti za sve.
+SVG i piksel listovi u <code>assets/residents/&lt;ime&gt;/</code>, pravi
+ih skripta kao <code>make-dijana.py</code>; sistem bira komplet iz
+<code>ENV:resident</code>. Kad je izabrano <em>bez stanara</em>,
+prikazuje se NB monogram. Javni brend projekta (README, sajt, promo)
+ostaje Dijana</td>
+<td>Clippy koji se menja u druge Office pomoćnike (Office 97, 1997),
+avatari korisnika na Mac ekranu za prijavu (Mac OS X, 2001)</td>
+<td>1 č-m</td>
 <td>planirano, nije kodirano</td>
 </tr>
 </tbody>
