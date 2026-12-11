@@ -2504,7 +2504,7 @@ fn close_dot(w: i32) -> (i32, i32) {
 /// box (as on the Amiga and the classic Mac); the window goes to its button
 /// on the Bar.
 fn min_dot(w: i32) -> (i32, i32) {
-    (w - 40, 14)
+    (w - 64, 14)
 }
 
 /// Whether a point is on the box around `dot` of a window at `at`.
@@ -2548,7 +2548,7 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.rect(x + mx - 6, y + my - 6, 13, 13, pal().page);
     s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
-    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
+    max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     s.text(x + 10, y + 6, title, 1, pal().title_ink);
 }
 
@@ -2572,7 +2572,7 @@ fn bevel(s: &Screen, (x, y): (i32, i32), (w, h): (i32, i32)) {
 /// square, flat, in the paper and border colours. **Move** (four arrows)
 /// at the left of the strip, where dragging the title moves the window;
 /// at the right **Esc** (a cross on a solid square: close), **Sleep** (zZ:
-/// to the Bar, Neo's iconify) and the screen box; **Resize** is the corner
+/// to the Bar, Neo's iconify) and the maximize box; **Resize** is the corner
 /// mark at the bottom right, where the corner is dragged. The same places
 /// and clicks as in every look, only drawn the QL way.
 /// Inspired by: the Move, Resize, Sleep and Esc items of the QJump Pointer
@@ -2609,7 +2609,7 @@ fn ql_gadgets(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     s.rect(mx, my - 4, 5, 1, ink);
     s.line(mx + 4, my - 4, mx, my + 4, 1, ink);
     s.rect(mx, my + 4, 5, 1, ink);
-    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
+    max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     // Resize: the corner mark, three steps.
     let (rx, ry) = (x + w - 4 - pal().border, y + wh - 4 - pal().border);
     for k in 0..3 {
@@ -2617,13 +2617,21 @@ fn ql_gadgets(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     }
 }
 
-/// The screen box (step 128), left of the minimize box: a square with a
-/// smaller square in its top left corner, as the Amiga's zoom gadget. A
-/// click makes the window a screen of its own; on a screen's title bar
-/// it makes the screen a window again.
+/// The maximize box, between minimize and close (the owner's S-162
+/// report, 11 December 2026: minimize, maximize, close, as on Windows and
+/// most desktops): the window fills the desk, a second click puts it back.
+/// A screen of its own (step 128) is Win+F.
 fn zoom_dot(w: i32) -> (i32, i32) {
-    (w - 64, 14)
+    (w - 40, 14)
 }
+/// A square with a thick top edge: a window as big as it gets.
+fn max_box(s: &Screen, (cx, cy): (i32, i32)) {
+    s.rect(cx - 6, cy - 6, 13, 13, pal().page);
+    s.frame(cx - 6, cy - 6, 13, 13, pal().line);
+    s.frame(cx - 4, cy - 4, 9, 8, pal().line);
+    s.rect(cx - 4, cy - 4, 9, 2, pal().line);
+}
+/// The Amiga-style screen box, on a screen's own title bar.
 fn screen_box(s: &Screen, (cx, cy): (i32, i32)) {
     s.rect(cx - 6, cy - 6, 13, 13, pal().page);
     s.frame(cx - 6, cy - 6, 13, 13, pal().line);
@@ -4754,6 +4762,11 @@ impl Desk {
                     return Some(self.minimize(i));
                 }
                 if pressed & 1 != 0 && on_dot(w.at, zoom_dot(w.size().0), (px, py)) {
+                    // Maximize, or back (the owner's report: not a black
+                    // screen of its own; that is Win+F).
+                    if w.content.is_some() && !w.widget {
+                        return Some(union(dirty.unwrap_or(w.area()), self.zoom(i)));
+                    }
                     return self.make_screen(i);
                 }
                 if pressed & 1 != 0 && on_dot(w.at, close_dot(w.size().0), (px, py)) {

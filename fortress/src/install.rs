@@ -701,6 +701,129 @@ fn install_check() -> String {
     out
 }
 
+/// `INSTALL UPDATE <disk>` (step 688, the owner's wish of 11 December
+/// 2026): a newer stick refreshes an installed Neo in place. Only the boot
+/// files in `\EFI\neo\` change (the kernel, the loader, the boot image,
+/// and the shim, MOK manager and key from a Secure Boot image); the
+/// partition tables, the Neo partition (DH0: with every file of yours),
+/// `neo.cfg`, the undo record and the Windows files are not touched. Each
+/// file is written to new clusters before its old ones are freed, so a
+/// power cut leaves the old or the new file, never half of one. Every
+/// file is read back and its SHA-256 checked.
+fn install_update(words: &[&str]) -> Result<String, String> {
+    let [disk, ..] = words else { return Err(String::from("INSTALL UPDATE <disk>")) };
+    let dev = disk_dev(disk).map_err(String::from)?;
+    let g = read_gpt(dev).map_err(String::from)?;
+    let (neo, esp) = find_neo(&g);
+    let (Some(_), Some(e)) = (neo, esp) else {
+        return Err(String::from("Neo is not installed on this disk (INSTALL CHECK; INSTALL DO installs it)"));
+    };
+    let files = payload();
+    if let Some(f) = files.iter().find(|f| f.2 && f.1.is_empty()) {
+        return Err(alloc::format!(
+            "{} is not at hand: start the new Neo from the stick (the ISO or the Secure Boot image)",
+            f.0
+        ));
+    }
+    let (ea, eb) = g.range(e);
+    let bs = g.bs;
+    let esp = Part { dev, start: ea * bs, len: (eb - ea + 1) * bs };
+    let mut fat = Fat::mount(esp).map_err(|e| alloc::format!("the EFI partition: {}", e))?;
+    let had_shim = fat.read_file("EFI/neo/shimx64.efi", 1).is_ok();
+    #[cfg(target_arch = "x86_64")]
+    if crate::efi::secure_boot() == Some(true) && !files.iter().any(|f| f.0 == "shimx64.efi") {
+        return Err(String::from(
+            "Secure Boot is on, and this stick has no signed loader: update from the Secure Boot image",
+        ));
+    }
+    // What changes: compare each file's SHA-256 with the one installed.
+    let mut changed: Vec<(&str, &[u8])> = Vec::new();
+    let mut out = String::new();
+    for (name, data, _) in &files {
+        if data.is_empty() {
+            continue;
+        }
+        let path = alloc::format!("{}/{}", FOLDER, name);
+        let same = fat
+            .read_file(&path, data.len() + 1)
+            .is_ok_and(|old| crate::syscheck::sha256(&old) == crate::syscheck::sha256(data));
+        if !same {
+            changed.push((name, data));
+        }
+    }
+    if changed.is_empty() {
+        let _ = writeln!(out, "Neo on {} is already this version ({}): nothing to update.", disk, crate::RELEASE);
+        return Ok(out);
+    }
+    let biggest = changed.iter().map(|c| c.1.len() as u64).max().unwrap_or(0);
+    if fat.free_bytes() < biggest + (1 << 20) {
+        return Err(alloc::format!(
+            "the EFI partition has {} MiB free, the update needs {} MiB at a time",
+            fat.free_bytes() >> 20,
+            (biggest + (1 << 20)).div_ceil(1 << 20)
+        ));
+    }
+    // Only the EFI partition is opened for writing.
+    blockdev::install_allow(dev, &[(esp.start, esp.start + esp.len)]);
+    let result = (|| -> Result<(), String> {
+        for (name, data) in &changed {
+            fat.write_file(&alloc::format!("{}/{}", FOLDER, name), data)
+                .map_err(|e| alloc::format!("{}: {}", name, e))?;
+            let _ = writeln!(out, "  {} ({} KiB) updated", name, data.len() / 1024);
+        }
+        let mut note = String::new();
+        let _ = writeln!(note, "Neo Boing Platinum OS {} updated in place (INSTALL UPDATE, step 688).", crate::RELEASE);
+        for (name, data) in &changed {
+            let _ = writeln!(note, "{} {}", name, hex(&crate::syscheck::sha256(data)));
+        }
+        fat.write_file("EFI/neo/update.txt", note.as_bytes()).map_err(String::from)?;
+        blockdev::forget(dev);
+        let fat = Fat::mount(esp).map_err(String::from)?;
+        for (name, data) in &changed {
+            let back = fat.read_file(&alloc::format!("{}/{}", FOLDER, name), data.len() + 1).map_err(String::from)?;
+            if crate::syscheck::sha256(&back) != crate::syscheck::sha256(data) {
+                return Err(alloc::format!("read back: {} differs", name));
+            }
+        }
+        Ok(())
+    })();
+    blockdev::install_allow(dev, &[]);
+    result?;
+    let _ = writeln!(out, "Read back: every updated file's SHA-256 matches.");
+    // The UEFI entry changes only when the loader does (a Secure Boot
+    // image brings the shim): the order the person chose stays.
+    let path = loader_path(&files);
+    let has_shim = files.iter().any(|f| f.0 == "shimx64.efi" && !f.1.is_empty());
+    // Also when the firmware lost Neo's entry (some do after a boot from
+    // the stick, or after a BIOS update): INSTALL UPDATE puts it back.
+    #[cfg(target_arch = "x86_64")]
+    let missing = crate::efi::entries().is_ok_and(|(_, list)| !list.iter().any(|x| x.name == ENTRY_NAME));
+    #[cfg(target_arch = "x86_64")]
+    if has_shim != had_shim || missing {
+        let mut esp_guid = [0u8; 16];
+        esp_guid.copy_from_slice(&g.entry(e)[16..32]);
+        let hd = crate::efi::HdPart { number: e as u32 + 1, first_lba: ea, sectors: eb - ea + 1, guid: esp_guid };
+        match crate::efi::add_neo_entry(&hd, path) {
+            Ok(n) => {
+                let _ = writeln!(out, "UEFI entry Boot{:04X} now starts {}.", n, path);
+            }
+            Err(e) => {
+                let _ = writeln!(out, "UEFI entry not changed ({}); it still starts the old loader.", e);
+            }
+        }
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = (path, has_shim, had_shim);
+    let _ = writeln!(
+        out,
+        "Neo on {} is updated ({} file{}). Your files on DH0: and the partitions were not touched. Take the stick out and restart.",
+        disk,
+        changed.len(),
+        if changed.len() == 1 { "" } else { "s" }
+    );
+    Ok(out)
+}
+
 /// Size of the EFI partition a whole-disk install makes (step 686).
 const WHOLE_ESP: u64 = 512 << 20;
 
@@ -829,9 +952,10 @@ pub fn run(args: &str) -> String {
     let r = match words.first().map(|w| w.to_ascii_lowercase()).as_deref() {
         Some("do") => install_do(&words[1..], script),
         Some("whole") => install_whole(&words[1..]),
+        Some("update") => install_update(&words[1..]),
         Some("undo") => install_undo(&words[1..]),
         Some("check") | None => Ok(install_check()),
-        _ => Err(String::from("install: do, whole, undo or check")),
+        _ => Err(String::from("install: do, whole, update, undo or check")),
     };
     match r {
         Ok(t) => t,

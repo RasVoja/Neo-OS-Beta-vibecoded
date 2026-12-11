@@ -691,6 +691,32 @@ pub fn install(shell: &Shell, arg: &str) {
         kernel_install(line.as_str(), "");
         return;
     }
+    // INSTALL UPDATE <disk> (step 688): a newer stick refreshes the
+    // installed Neo in place; partitions and DH0: stay as they are.
+    if first.eq_ignore_ascii_case("update") || first.eq_ignore_ascii_case("osvezi") {
+        let Some(name) = words.next() else {
+            println!(
+                "{}",
+                tr(
+                    "INSTALL UPDATE <disk>: sa novog stika osvežava instalirani Neo (INSTALL CHECK pokazuje disk). Tvoji fajlovi i particije ostaju.",
+                    "INSTALL UPDATE <disk>: refreshes the installed Neo from the new stick (INSTALL CHECK shows the disk). Your files and the partitions stay."
+                )
+            );
+            return;
+        };
+        println!(
+            "{}",
+            tr(
+                "Osvežavam Neo fajlove u \\EFI\\neo\\ (ne gasi računar):",
+                "Refreshing Neo's files in \\EFI\\neo\\ (do not switch off):"
+            )
+        );
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("update ");
+        line.push(name);
+        kernel_install(line.as_str(), "");
+        return;
+    }
     if first.eq_ignore_ascii_case("check") || first.eq_ignore_ascii_case("proveri") {
         kernel_install("check", "");
         return;
@@ -990,7 +1016,15 @@ fn kernel_install(line: &str, script: &str) {
 
 /// The kernel's Installer lines that matter most, in Serbian too (the rest
 /// stays as the kernel said it).
-const KERNEL_LINES: [(&str, &str); 6] = [
+const KERNEL_LINES: [(&str, &str); 8] = [
+        (
+            "Read back: every updated file's SHA-256 matches.",
+            "Provera: SHA-256 svakog osveženog fajla se slaže.",
+        ),
+        (
+            "Neo is not installed on this disk (INSTALL CHECK; INSTALL DO installs it)",
+            "Neo nije instaliran na ovom disku (INSTALL CHECK; INSTALL DO ga instalira)",
+        ),
         (
             "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows.",
             "Neo je instaliran. Izvadi stik i restartuj; firmver prvo pokreće Neo, a Neo meni nudi i Windows.",

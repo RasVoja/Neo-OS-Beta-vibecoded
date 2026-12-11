@@ -98,6 +98,25 @@ expect "^  Boot[0-9A-F]*  *1\.  Neo Boing Platinum OS"
 expect "^The Installer did nothing: Neo is running from this partition now"
 typed 15 'type dh0:install-test.txt\r'
 expect "^zdravo"
+# Step 688, INSTALL UPDATE (the owner's wish: test a new ISO without
+# installing again): an older kernel stands in \EFI\neo\ (a changed
+# file), the stick refreshes it in place, and the file on DH0: stays.
+printf 'an older Neo\n' > "$log.old"
+mcopy -o -i "$disk@@1048576" "$log.old" ::/EFI/neo/fortress
+rm -f "$log.old"
+typed 15 'install update nvme\r' -drive file="$image",media=cdrom,if=none,id=cd \
+    -device ide-cd,drive=cd,bus=ide.0,bootindex=0
+echo "--- UEFI: INSTALL UPDATE from the ISO (exit $status)"
+grep -a "updated\|Read back" "$log" || true
+[ "$status" -eq 33 ] || fail "INSTALL UPDATE: exit status $status, expected 33"
+expect "^  fortress ([0-9]* KiB) updated"
+expect "^Read back: every updated file's SHA-256 matches."
+expect "^Neo on nvme is updated (1 file)"
+typed 15 'type dh0:install-test.txt\rinstall update nvme\r'
+echo "--- UEFI: the updated Neo started from the disk (exit $status)"
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "start after INSTALL UPDATE: exit status $status, expected 33"; }
+expect "^Neo loader: starting the installed Neo"
+expect "^zdravo"
 # Neo is first in the firmware's order now: the stick is picked as with
 # the firmware's boot key (F11), by its boot index.
 typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,if=none,id=cd \
