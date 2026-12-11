@@ -19,7 +19,8 @@ tc=25.05
 sudo apt-get install -y qemu-system-x86 xorriso expect tclsh libxml2-utils \
 	cpio gawk bison flex python3-future python3-pyelftools python3-ply \
 	python3-jinja2 python3-six python3-yaml python3-lxml python3-jsonschema \
-	python-is-python3 python3-pip cmake ninja-build mtools >/dev/null
+	python-is-python3 python3-pip cmake ninja-build mtools \
+	libfl2 libmpfr6 libmpc3 libgmp10 libexpat1 libpython3.12 libqt5core5t64 >/dev/null
 
 if [ ! -x /usr/local/genode/tool/$tc/bin/genode-x86-g++ ]; then
 	curl -sSL -o /tmp/genode-toolchain.tar.xz \
