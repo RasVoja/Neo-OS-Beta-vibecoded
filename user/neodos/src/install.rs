@@ -248,7 +248,7 @@ struct Offer {
     size: &'static str,
 }
 
-const OFFERS: [Offer; 8] = [
+const OFFERS: [Offer; 7] = [
     Offer {
         when: |d| d.vendor == 0x8086 && d.class >> 16 == 0x03,
         what: ("Intel grafika: GuC, HuC i GSC firmver", "Intel graphics: GuC, HuC and GSC firmware"),
@@ -296,14 +296,6 @@ const OFFERS: [Offer; 8] = [
         licence: "redistributable (NVIDIA)",
         source: "linux-firmware (kernel.org)",
         size: "~30-70 MB",
-    },
-    Offer {
-        when: |d| d.class >> 8 == 0x0106,
-        what: ("SATA (AHCI) drajver", "SATA (AHCI) driver"),
-        based: "Fortress (Neo)",
-        licence: "GPL-3.0",
-        source: "Neo (no step number yet)",
-        size: "in the system",
     },
     Offer {
         when: |d| intel_vmd(d.vendor, d.device) || (d.vendor == 0x8086 && d.class >> 8 == 0x0104),
@@ -698,8 +690,8 @@ pub fn install(shell: &Shell, arg: &str) {
             println!(
                 "{}",
                 tr(
-                    "INSTALL UPDATE <disk>: sa novog stika osvežava instalirani Neo (INSTALL CHECK pokazuje disk). Tvoji fajlovi i particije ostaju.",
-                    "INSTALL UPDATE <disk>: refreshes the installed Neo from the new stick (INSTALL CHECK shows the disk). Your files and the partitions stay."
+                    "INSTALL UPDATE <disk>: sa novog stika osvežava instalirani Neo (INSTALL CHECK pokazuje disk). INSTALL UPDATE <disk> FROM USB0:neo-update.tar: iz fajla za osvežavanje na flešu. Tvoji fajlovi i particije ostaju.",
+                    "INSTALL UPDATE <disk>: refreshes the installed Neo from the new stick (INSTALL CHECK shows the disk). INSTALL UPDATE <disk> FROM USB0:neo-update.tar: from an update file on a flash stick. Your files and the partitions stay."
                 )
             );
             return;
@@ -714,6 +706,24 @@ pub fn install(shell: &Shell, arg: &str) {
         let mut line = neo_rt::lang::Txt::new();
         line.push("update ");
         line.push(name);
+        // INSTALL UPDATE <disk> FROM <volume:file> (step 690): the update
+        // file on a stick (FAT32, exFAT), no ISO start needed.
+        if let Some(w) = words.next() {
+            if w.eq_ignore_ascii_case("from") || w.eq_ignore_ascii_case("iz") {
+                let Some(file) = words.next() else {
+                    println!(
+                        "{}",
+                        tr(
+                            "INSTALL UPDATE <disk> FROM USB0:neo-update.tar (MOUNT pokazuje stik)",
+                            "INSTALL UPDATE <disk> FROM USB0:neo-update.tar (MOUNT shows the stick)"
+                        )
+                    );
+                    return;
+                };
+                line.push(" from ");
+                line.push(file);
+            }
+        }
         kernel_install(line.as_str(), "");
         return;
     }

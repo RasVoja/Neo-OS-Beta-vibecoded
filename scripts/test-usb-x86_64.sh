@@ -117,6 +117,42 @@ echo "--- UEFI: the updated Neo started from the disk (exit $status)"
 [ "$status" -eq 33 ] || { tail -40 "$log"; fail "start after INSTALL UPDATE: exit status $status, expected 33"; }
 expect "^Neo loader: starting the installed Neo"
 expect "^zdravo"
+# Step 690: INSTALL UPDATE ... FROM an update file on a FAT32 stick; the
+# installed Neo starts from the disk, no ISO start needed. The installed
+# files are this build's (an older Fortress would not start: the loader
+# checks its sum), so the file is read and checked and nothing changes;
+# the writing is the same as above. A damaged copy is refused.
+stick=$(mktemp)
+pkg=$(mktemp -d)
+./scripts/make-update-package.sh "$pkg/neo-update.tar"
+truncate -s 96M "$stick"
+python3 - "$stick" <<'PY'
+import struct, sys
+start, sectors = 2048, 96 * 2048
+mbr = bytearray(512)
+mbr[446:462] = struct.pack("<B3sB3sII", 0, b"\xfe\xff\xff", 0x0C, b"\xfe\xff\xff", start, sectors - start)
+mbr[510:512] = b"\x55\xaa"
+open(sys.argv[1], "r+b").write(mbr)
+PY
+mformat -i "$stick@@1048576" -F -v UPDATE ::
+mcopy -i "$stick@@1048576" "$pkg/neo-update.tar" ::/neo-update.tar
+python3 - "$pkg/neo-update.tar" <<'PY'
+import sys
+d = bytearray(open(sys.argv[1], "rb").read())
+d[len(d) // 2] ^= 0xFF
+open(sys.argv[1], "wb").write(d)
+PY
+mcopy -i "$stick@@1048576" "$pkg/neo-update.tar" ::/damaged.tar
+rm -rf "$pkg"
+typed 15 'install update nvme from usb0:neo-update.tar\rinstall update nvme from usb0:damaged.tar\r' -drive file="$stick",format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0
+echo "--- UEFI: INSTALL UPDATE FROM a file on a FAT32 stick (exit $status)"
+grep -a "Update file\|updated\|Read back" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "INSTALL UPDATE FROM: exit status $status, expected 33"; }
+expect "^Neo loader: starting the installed Neo"
+expect "^Update file usb0:neo-update.tar: [0-9]* KiB, Neo update .*every file matches its SHA-256."
+expect "^Neo on nvme is already this version: nothing to update."
+expect "^The Installer did nothing: usb0:damaged.tar: .* does not match its SHA-256\\|^The Installer did nothing: usb0:damaged.tar: not an update file"
+rm -f "$stick"
 # Neo is first in the firmware's order now: the stick is picked as with
 # the firmware's boot key (F11), by its boot index.
 typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,if=none,id=cd \

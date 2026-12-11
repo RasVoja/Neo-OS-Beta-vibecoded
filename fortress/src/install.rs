@@ -729,20 +729,107 @@ fn install_check() -> String {
 /// file is written to new clusters before its old ones are freed, so a
 /// power cut leaves the old or the new file, never half of one. Every
 /// file is read back and its SHA-256 checked.
+/// The files an update package may hold (step 690), and whether each must be there.
+const PACKAGE_FILES: [(&str, bool); 6] = [
+    ("grubx64.efi", true),
+    ("fortress", true),
+    ("bootfs.tar", true),
+    ("shimx64.efi", false),
+    ("mmx64.efi", false),
+    ("neo-secure-boot.der", false),
+];
+
+/// Reads and checks an update package `VOL:path` (step 690): a tar made by
+/// scripts/make-update-package.sh with the boot files and SHA256SUMS. Every
+/// file must match its sum, and the Neo loader in it must carry the sums of
+/// its own Fortress and boot image (step 657), so a mixed set is refused.
+fn read_package(spec: &str) -> Result<(Vec<u8>, String), String> {
+    let (vol, path) =
+        spec.split_once(':').ok_or_else(|| String::from("the update file: VOLUME:name, e.g. USB0:neo-update.tar"))?;
+    let i = crate::mounts::NAMES
+        .iter()
+        .position(|n| n.eq_ignore_ascii_case(vol))
+        .ok_or_else(|| alloc::format!("{}: not a volume (USB0, USB1 or DH1; MOUNT shows them)", vol))?;
+    let path = path.trim_start_matches('/');
+    let data = crate::mounts::read_file(i, path)
+        .map_err(|e| alloc::format!("{}:{}: {} (MOUNT shows what is on the stick)", vol, path, e))?;
+    let tar = crate::bootfs::BootFs::new(&data).map_err(|e| alloc::format!("{}: not an update file ({})", spec, e))?;
+    let sums = tar.find("SHA256SUMS").ok_or_else(|| alloc::format!("{}: no SHA256SUMS in it", spec))?;
+    let sums = core::str::from_utf8(sums).map_err(|_| String::from("SHA256SUMS is not text"))?;
+    let version = tar
+        .find("VERSION")
+        .and_then(|v| core::str::from_utf8(v).ok())
+        .map(|v| String::from(v.trim()))
+        .unwrap_or_default();
+    for (name, needed) in PACKAGE_FILES {
+        let Some(bytes) = tar.find(name) else {
+            if needed {
+                return Err(alloc::format!("{}: {} is missing", spec, name));
+            }
+            continue;
+        };
+        let want = sums
+            .lines()
+            .find_map(|l| {
+                let (h, n) = l.split_once(char::is_whitespace)?;
+                (n.trim().trim_start_matches('*') == name).then_some(h)
+            })
+            .ok_or_else(|| alloc::format!("{}: SHA256SUMS has no line for {}", spec, name))?;
+        if !hex(&crate::syscheck::sha256(bytes)).eq_ignore_ascii_case(want) {
+            return Err(alloc::format!(
+                "{}: {} does not match its SHA-256 (the file is damaged; copy it again)",
+                spec,
+                name
+            ));
+        }
+    }
+    let loader = tar.find("grubx64.efi").unwrap_or(&[]);
+    for name in ["fortress", "bootfs.tar"] {
+        let sum = crate::syscheck::sha256(tar.find(name).unwrap_or(&[]));
+        if !loader.windows(32).any(|w| w == sum) {
+            return Err(alloc::format!("{}: its Neo loader was not built with this {} (a mixed set)", spec, name));
+        }
+    }
+    Ok((data, version))
+}
+
 fn install_update(words: &[&str]) -> Result<String, String> {
-    let [disk, ..] = words else { return Err(String::from("INSTALL UPDATE <disk>")) };
+    let [disk, rest @ ..] = words else { return Err(String::from("INSTALL UPDATE <disk>")) };
+    // FROM <volume:file> (step 690): the files come from an update file,
+    // not from the stick Neo started from.
+    let package = match rest {
+        [from, spec, ..] if from.eq_ignore_ascii_case("from") => Some((read_package(spec)?, *spec)),
+        _ => None,
+    };
+    let tar = match &package {
+        Some(((data, _), _)) => Some(crate::bootfs::BootFs::new(data).map_err(String::from)?),
+        None => None,
+    };
+    let files: Vec<(&str, &[u8], bool)> = match &tar {
+        Some(t) => PACKAGE_FILES.iter().filter_map(|(n, need)| t.find(n).map(|b| (*n, b, *need))).collect(),
+        None => payload(),
+    };
     let dev = disk_dev(disk).map_err(String::from)?;
     let g = read_gpt(dev).map_err(String::from)?;
     let (neo, esp) = find_neo(&g);
     let (Some(_), Some(e)) = (neo, esp) else {
         return Err(String::from("Neo is not installed on this disk (INSTALL CHECK; INSTALL DO installs it)"));
     };
-    let files = payload();
     if let Some(f) = files.iter().find(|f| f.2 && f.1.is_empty()) {
         return Err(alloc::format!(
-            "{} is not at hand: start the new Neo from the stick (the ISO or the Secure Boot image)",
-            f.0
+            "{} is not at hand: start the new Neo from the stick (the ISO or the Secure Boot image), or INSTALL UPDATE {} FROM USB0:neo-update.tar",
+            f.0, disk
         ));
+    }
+    let mut out = String::new();
+    if let Some(((data, version), spec)) = &package {
+        let _ = writeln!(
+            out,
+            "Update file {}: {} KiB, {}every file matches its SHA-256.",
+            spec,
+            data.len() / 1024,
+            if version.is_empty() { String::new() } else { alloc::format!("{}, ", version) }
+        );
     }
     let (ea, eb) = g.range(e);
     let bs = g.bs;
@@ -757,7 +844,6 @@ fn install_update(words: &[&str]) -> Result<String, String> {
     }
     // What changes: compare each file's SHA-256 with the one installed.
     let mut changed: Vec<(&str, &[u8])> = Vec::new();
-    let mut out = String::new();
     for (name, data, _) in &files {
         if data.is_empty() {
             continue;
@@ -771,7 +857,7 @@ fn install_update(words: &[&str]) -> Result<String, String> {
         }
     }
     if changed.is_empty() {
-        let _ = writeln!(out, "Neo on {} is already this version ({}): nothing to update.", disk, crate::RELEASE);
+        let _ = writeln!(out, "Neo on {} is already this version: nothing to update.", disk);
         return Ok(out);
     }
     let biggest = changed.iter().map(|c| c.1.len() as u64).max().unwrap_or(0);
@@ -791,7 +877,22 @@ fn install_update(words: &[&str]) -> Result<String, String> {
             let _ = writeln!(out, "  {} ({} KiB) updated", name, data.len() / 1024);
         }
         let mut note = String::new();
-        let _ = writeln!(note, "Neo Boing Platinum OS {} updated in place (INSTALL UPDATE, step 688).", crate::RELEASE);
+        match &package {
+            Some(((_, v), spec)) => {
+                let _ = writeln!(
+                    note,
+                    "Neo Boing Platinum OS updated in place from {} ({}) (INSTALL UPDATE FROM, step 690).",
+                    spec, v
+                );
+            }
+            None => {
+                let _ = writeln!(
+                    note,
+                    "Neo Boing Platinum OS {} updated in place (INSTALL UPDATE, step 688).",
+                    crate::RELEASE
+                );
+            }
+        }
         for (name, data) in &changed {
             let _ = writeln!(note, "{} {}", name, hex(&crate::syscheck::sha256(data)));
         }

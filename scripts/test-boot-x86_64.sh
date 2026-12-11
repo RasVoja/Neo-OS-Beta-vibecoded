@@ -1766,10 +1766,9 @@ PY
     input='hwcheck\rdrivers save\rpart\rinstall plan\rinstall plan whole\rinstall plan whole nvme\rendcli\r'
     boot "neo.shell"
     [ "$status" -eq 33 ] || fail "Installer plan: exit status $status, expected 33"
-    expect "^\[??\]  00:1f.2  8086:2922  SATA (AHCI): no driver yet"
+    expect "^\[OK\]  00:1f.2  8086:2922  SATA (AHCI): Fortress driver (reads; only the Installer writes)"
     expect "^\[OK\]  00:[0-9a-f.]*  1b36:0010  NVMe disk: Fortress driver"
-    expect "^[0-9]* devices: [0-9]* work, 1 need something, 0 not yet."
-    expect "^  8086:2922  SATA (AHCI) driver"
+    expect "^[0-9]* devices: [0-9]* work, 0 need something, 0 not yet."
     expect "^The list is in dh0:neo-hardware.txt"
     expect "^NVMe disk, 20.0 GiB (GPT)"
     expect "^  \[EMW\.*\]"
