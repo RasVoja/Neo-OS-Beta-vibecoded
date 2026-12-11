@@ -22,7 +22,7 @@
 
 use crate::blockdev::{self, Dev, Part};
 use crate::fat::Fat;
-use alloc::string::String;
+use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use core::fmt::Write;
 
@@ -211,6 +211,13 @@ fn disk_dev(name: &str) -> Result<Dev, &'static str> {
     if name.eq_ignore_ascii_case("nvme") && crate::nvme::sectors().is_some() {
         return Ok(Dev::Nvme);
     }
+    // SATA disks (step 685): SATA0, SATA1...
+    #[cfg(target_arch = "x86_64")]
+    if let Some(i) = name.to_ascii_uppercase().strip_prefix("SATA").and_then(|n| n.parse::<u8>().ok()) {
+        if (i as usize) < crate::ahci::count() {
+            return Ok(Dev::Sata(i));
+        }
+    }
     if name.eq_ignore_ascii_case("dh0") && crate::virtio_blk::sectors().is_some() && !crate::virtio_blk::ram_disk() {
         return Ok(Dev::Dh0);
     }
@@ -352,7 +359,7 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
     let mut allow: Vec<(u64, u64)> = g.table_ranges().to_vec();
     allow.push((start, start + bytes));
     allow.push((esp.start, esp.start + esp.len));
-    blockdev::install_allow(&allow);
+    blockdev::install_allow(dev, &allow);
     let result = (|| -> Result<(), String> {
         let steps = 6;
         let mut step = 0;
@@ -471,7 +478,7 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
         }
         Ok(())
     })();
-    blockdev::install_allow(&[]);
+    blockdev::install_allow(dev, &[]);
     blockdev::forget(dev);
     result?;
     let _ = writeln!(out, "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows.");
@@ -510,7 +517,7 @@ fn install_undo(words: &[&str]) -> Result<String, String> {
         return Err(String::from("Neo is not installed on this disk."));
     }
     if let Some(n) = neo {
-        if crate::virtio_blk::window().is_some_and(|w| w.0 == g.range(n).0) {
+        if crate::virtio_blk::window().is_some_and(|w| w.0 == g.range(n).0) && window_dev() == Some(dev) {
             return Err(String::from(
                 "Neo is running from this partition now: start Neo from the stick to take it away",
             ));
@@ -526,7 +533,7 @@ fn install_undo(words: &[&str]) -> Result<String, String> {
         let (a, _) = g.range(n);
         allow.push((a * g.bs, a * g.bs + (1 << 20)));
     }
-    blockdev::install_allow(&allow);
+    blockdev::install_allow(dev, &allow);
     let result = (|| -> Result<(), String> {
         if let Some(e) = esp {
             let (a, b) = g.range(e);
@@ -561,7 +568,7 @@ fn install_undo(words: &[&str]) -> Result<String, String> {
         }
         Ok(())
     })();
-    blockdev::install_allow(&[]);
+    blockdev::install_allow(dev, &[]);
     blockdev::forget(dev);
     result?;
     #[cfg(target_arch = "x86_64")]
@@ -587,6 +594,10 @@ fn install_check() -> String {
     #[cfg(target_arch = "x86_64")]
     if crate::nvme::sectors().is_some() {
         disks.push(("NVMe", Dev::Nvme));
+    }
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::ahci::count().min(8) {
+        disks.push((["SATA0", "SATA1", "SATA2", "SATA3", "SATA4", "SATA5", "SATA6", "SATA7"][i], Dev::Sata(i as u8)));
     }
     if crate::virtio_blk::sectors().is_some() && !crate::virtio_blk::ram_disk() && crate::virtio_blk::window().is_none()
     {
@@ -690,6 +701,125 @@ fn install_check() -> String {
     out
 }
 
+/// Size of the EFI partition a whole-disk install makes (step 686).
+const WHOLE_ESP: u64 = 512 << 20;
+
+/// `INSTALL DO WHOLE <disk>` (step 686): an EMPTY disk (no partitions)
+/// gets a new GPT with an EFI partition (512 MiB, FAT32) and the rest for
+/// Neo, then the usual install (`install_do`) on it. A disk with any
+/// partition is refused: in this version Neo never erases data, the
+/// person deletes old partitions in Windows Disk Management or gdisk.
+fn install_whole(words: &[&str]) -> Result<String, String> {
+    let [disk, ..] = words else { return Err(String::from("INSTALL DO WHOLE <disk>")) };
+    let dev = disk_dev(disk).map_err(String::from)?;
+    if window_dev() == Some(dev) {
+        return Err(String::from("Neo is running from this disk now"));
+    }
+    let parts = blockdev::partitions(dev).unwrap_or_default();
+    let empty = match parts.as_slice() {
+        [] => true,
+        [p] => p.number == 0 && p.fs == blockdev::Fs::Unknown,
+        _ => false,
+    };
+    if !empty {
+        return Err(alloc::format!(
+            "{} has partitions or a file system: in this version Neo makes a whole disk only from an empty one (delete the partitions first, in Windows Disk Management or gdisk); nothing was written",
+            disk
+        ));
+    }
+    let files = payload();
+    if let Some(f) = files.iter().find(|f| f.2 && f.1.is_empty()) {
+        return Err(alloc::format!(
+            "{} is not at hand: start Neo from the stick (the ISO or the Secure Boot image)",
+            f.0
+        ));
+    }
+    #[cfg(target_arch = "x86_64")]
+    if crate::efi::secure_boot() == Some(true) && !files.iter().any(|f| f.0 == "shimx64.efi") {
+        return Err(String::from("Secure Boot is on, and this stick has no signed loader: use the Secure Boot image"));
+    }
+    let (bs, blocks) = blockdev::geometry(dev).map_err(String::from)?;
+    let bs = bs as u64;
+    if bs != 512 {
+        return Err(String::from("only disks with 512-byte sectors for now"));
+    }
+    let mib = (1u64 << 20) / bs;
+    let last = blocks - 1;
+    let last_usable = last - 33;
+    let esp_first = mib;
+    let esp_last = esp_first + WHOLE_ESP / bs - 1;
+    let neo_first = esp_last + 1;
+    let neo_bytes = ((last_usable + 1 - neo_first) / mib) * (1 << 20);
+    if neo_bytes < 16 << 30 {
+        return Err(String::from("the disk is too small (Neo needs 16 GiB beside its EFI partition)"));
+    }
+    let mut out = String::new();
+    // Only the tables and the new EFI partition are opened for writing.
+    let allow = [(0, 34 * bs), ((last - 32) * bs, blocks * bs), (esp_first * bs, (esp_last + 1) * bs)];
+    blockdev::install_allow(dev, &allow);
+    let made = (|| -> Result<(), &'static str> {
+        // Protective MBR.
+        let mut mbr = [0u8; 512];
+        mbr[446 + 2] = 2;
+        mbr[446 + 4] = 0xEE;
+        mbr[446 + 5..446 + 8].copy_from_slice(&[0xFF, 0xFF, 0xFF]);
+        mbr[446 + 8..446 + 12].copy_from_slice(&1u32.to_le_bytes());
+        mbr[446 + 12..446 + 16].copy_from_slice(&(last.min(0xFFFF_FFFF) as u32).to_le_bytes());
+        mbr[510] = 0x55;
+        mbr[511] = 0xAA;
+        blockdev::write_bytes(dev, 0, &mbr)?;
+        let mut h = alloc::vec![0u8; bs as usize];
+        h[0..8].copy_from_slice(b"EFI PART");
+        h[8..12].copy_from_slice(&0x0001_0000u32.to_le_bytes());
+        h[12..16].copy_from_slice(&92u32.to_le_bytes());
+        h[24..32].copy_from_slice(&1u64.to_le_bytes());
+        h[32..40].copy_from_slice(&last.to_le_bytes());
+        h[40..48].copy_from_slice(&34u64.to_le_bytes());
+        h[48..56].copy_from_slice(&last_usable.to_le_bytes());
+        h[56..72].copy_from_slice(&new_guid(b"disk"));
+        h[72..80].copy_from_slice(&2u64.to_le_bytes());
+        h[80..84].copy_from_slice(&128u32.to_le_bytes());
+        h[84..88].copy_from_slice(&128u32.to_le_bytes());
+        let mut g = Gpt {
+            dev,
+            bs,
+            header: h,
+            entries: alloc::vec![0u8; 128 * 128],
+            count: 128,
+            size: 128,
+            first_usable: 34,
+            last_usable,
+            alt: last,
+            alt_entries: last - 32,
+        };
+        let esp_guid = new_guid(b"esp");
+        let e = g.entry_mut(0);
+        e[..16].copy_from_slice(&ESP_TYPE);
+        e[16..32].copy_from_slice(&esp_guid);
+        e[32..40].copy_from_slice(&esp_first.to_le_bytes());
+        e[40..48].copy_from_slice(&esp_last.to_le_bytes());
+        for (i, c) in "EFI system partition".encode_utf16().enumerate() {
+            e[56 + 2 * i..58 + 2 * i].copy_from_slice(&c.to_le_bytes());
+        }
+        let esp = Part { dev, start: esp_first * bs, len: WHOLE_ESP };
+        crate::fat::format32(
+            esp,
+            b"NEO EFI    ",
+            u32::from_le_bytes([esp_guid[0], esp_guid[1], esp_guid[2], esp_guid[3]]),
+        )?;
+        write_gpt(&mut g)
+    })();
+    blockdev::install_allow(dev, &[]);
+    blockdev::forget(dev);
+    made.map_err(|e| alloc::format!("making the new table: {}", e))?;
+    let _ =
+        writeln!(out, "New GPT on {}: EFI system partition 512 MiB (FAT32), {} MiB for Neo.", disk, neo_bytes >> 20);
+    let start = (neo_first * bs).to_string();
+    let bytes = neo_bytes.to_string();
+    out.push_str(&install_do(&[disk, &start, &bytes, "1"], "")?);
+    Ok(out)
+}
+
 /// HW 35: `do ...`, `undo <disk>`, `check`. The text after the first NUL
 /// of the buffer is the Windows script (`do` only).
 pub fn run(args: &str) -> String {
@@ -698,9 +828,10 @@ pub fn run(args: &str) -> String {
     let words: Vec<&str> = line.split_whitespace().collect();
     let r = match words.first().map(|w| w.to_ascii_lowercase()).as_deref() {
         Some("do") => install_do(&words[1..], script),
+        Some("whole") => install_whole(&words[1..]),
         Some("undo") => install_undo(&words[1..]),
         Some("check") | None => Ok(install_check()),
-        _ => Err(String::from("install: do, undo or check")),
+        _ => Err(String::from("install: do, whole, undo or check")),
     };
     match r {
         Ok(t) => t,
@@ -708,27 +839,45 @@ pub fn run(args: &str) -> String {
     }
 }
 
-/// `neo.root=<GUID>` (step 677): the Neo partition DH0: lives on, on the
-/// NVMe disk. Returns (first sector, sectors, partition number).
-pub fn find_root(cmdline: &str) -> Option<Result<(u64, u64, usize), &'static str>> {
+/// The disk DH0:'s window is on (steps 677 and 685), if it has one.
+fn window_dev() -> Option<Dev> {
+    crate::virtio_blk::window()?;
+    #[cfg(target_arch = "x86_64")]
+    if let Some(i) = crate::virtio_blk::window_sata() {
+        return Some(Dev::Sata(i as u8));
+    }
+    #[cfg(target_arch = "x86_64")]
+    return Some(Dev::Nvme);
+    #[cfg(not(target_arch = "x86_64"))]
+    None
+}
+
+/// `neo.root=<GUID>` (steps 677 and 685): the Neo partition DH0: lives on,
+/// on the NVMe disk or a SATA disk. Returns (disk, first sector, sectors,
+/// partition number).
+pub fn find_root(cmdline: &str) -> Option<Result<(Dev, u64, u64, usize), &'static str>> {
     let want = cmdline.split(' ').find_map(|w| w.strip_prefix("neo.root="))?;
     let Some(guid) = parse_guid(want) else { return Some(Err("neo.root is not a GUID")) };
     #[cfg(target_arch = "x86_64")]
     {
-        let g = match read_gpt(Dev::Nvme) {
-            Ok(g) => g,
-            Err(e) => return Some(Err(e)),
-        };
-        for i in 0..g.count {
-            if g.used(i) && g.entry(i)[16..32] == guid {
-                if g.entry(i)[..16] != NEO_TYPE {
-                    return Some(Err("neo.root names a partition that is not Neo's"));
+        let mut devs = Vec::new();
+        if crate::nvme::sectors().is_some() {
+            devs.push(Dev::Nvme);
+        }
+        devs.extend((0..crate::ahci::count()).map(|i| Dev::Sata(i as u8)));
+        for dev in devs {
+            let Ok(g) = read_gpt(dev) else { continue };
+            for i in 0..g.count {
+                if g.used(i) && g.entry(i)[16..32] == guid {
+                    if g.entry(i)[..16] != NEO_TYPE {
+                        return Some(Err("neo.root names a partition that is not Neo's"));
+                    }
+                    let (a, b) = g.range(i);
+                    return Some(Ok((dev, a, b - a + 1, i + 1)));
                 }
-                let (a, b) = g.range(i);
-                return Some(Ok((a, b - a + 1, i + 1)));
             }
         }
-        Some(Err("no partition with that GUID on the NVMe disk"))
+        Some(Err("no partition with that GUID on the NVMe or SATA disks"))
     }
     #[cfg(not(target_arch = "x86_64"))]
     {

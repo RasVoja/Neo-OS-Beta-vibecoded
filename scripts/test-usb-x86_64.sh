@@ -130,4 +130,30 @@ _, used2 = table(alt)
 assert used == used2 == 3, (used, used2)
 print("GPT whole: 3 partitions in both copies")
 PY
+# SATA (steps 684 to 687): an empty SATA disk becomes Neo's whole disk
+# (INSTALL DO WHOLE: a new GPT, an EFI partition formatted FAT32, Neo),
+# the PC starts from it with DH0: on the Neo partition of the SATA disk,
+# and DUALBOOT KEEP puts Neo back first when something moved it.
+sata=$(mktemp)
+truncate -s 20G "$sata"
+cp "$template" "$vars"
+nvme="-drive file=$sata,format=raw,if=none,id=sd -device ide-hd,drive=sd,bus=ide.3"
+typed 15 'part\rinstall do whole sata0\r' -cdrom "$image"
+echo "--- SATA: INSTALL DO WHOLE (exit $status)"
+grep -a "^SATA\|^\[#\|^New GPT" "$log" || true
+[ "$status" -eq 33 ] || fail "INSTALL DO WHOLE: exit status $status, expected 33"
+expect "^SATA0: port 3, \"QEMU HARDDISK\", 20480 MiB, read only (step 684)"
+expect "^New GPT on SATA0: EFI system partition 512 MiB (FAT32), [0-9]* MiB for Neo."
+expect "^Neo is installed."
+typed 15 'echo sata > dh0:sata-test.txt\rdualboot first windows\rdualboot keep on\rmount\r'
+echo "--- SATA: started from the disk (exit $status)"
+grep -a "BdsDxe: starting\|DH0: is\|KEEP" "$log" || true
+[ "$status" -eq 33 ] || fail "start from the SATA disk: exit status $status, expected 33"
+expect "^DH0: is the Neo partition (partition 2 of the SATA0 disk"
+expect "^Wrote 5 bytes to dh0:sata-test.txt"
+expect "^DUALBOOT KEEP: Neo had been moved\\|^Neo is first in the firmware's list"
+typed 15 'type dh0:sata-test.txt\r'
+expect "^sata"
+sgdisk -v "$sata" | grep -q "No problems found" || { sgdisk -v "$sata"; fail "sgdisk finds problems on the SATA disk"; }
+rm -f "$sata"
 echo "USB IMAGE TEST PASSED"

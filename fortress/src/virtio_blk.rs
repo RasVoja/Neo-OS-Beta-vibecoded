@@ -357,6 +357,21 @@ pub fn window() -> Option<(u64, u64)> {
     *WINDOW.lock()
 }
 
+/// The SATA disk (step 685) the window is on; none: the NVMe disk.
+static WINDOW_SATA: SpinLock<Option<usize>> = SpinLock::new(None);
+
+/// Puts DH0: on a partition of a SATA disk (step 685).
+#[cfg(target_arch = "x86_64")]
+pub fn set_window_sata(disk: usize, first: u64, count: u64) {
+    *WINDOW_SATA.lock() = Some(disk);
+    set_window(first, count);
+}
+
+/// The SATA disk DH0:'s window is on, if any.
+pub fn window_sata() -> Option<usize> {
+    *WINDOW_SATA.lock()
+}
+
 fn in_window(sector: u64, len: usize) -> Result<Option<u64>, &'static str> {
     let Some((first, count)) = window() else { return Ok(None) };
     let n = (len / SECTOR) as u64;
@@ -392,6 +407,9 @@ pub fn read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
     }
     #[cfg(target_arch = "x86_64")]
     if let Some(at) = in_window(sector, buf.len())? {
+        if let Some(i) = window_sata() {
+            return crate::ahci::read(i, at, buf);
+        }
         return crate::nvme::read(at, buf).unwrap_or(Err("no disk"));
     }
     #[cfg(target_arch = "x86_64")]
@@ -417,6 +435,9 @@ pub fn write(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
     }
     #[cfg(target_arch = "x86_64")]
     if let Some(at) = in_window(sector, buf.len())? {
+        if let Some(i) = window_sata() {
+            return crate::ahci::write_any(i, at, buf);
+        }
         return crate::nvme::write_any(at, buf);
     }
     #[cfg(target_arch = "x86_64")]

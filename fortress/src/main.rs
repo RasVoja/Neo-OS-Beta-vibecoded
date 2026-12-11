@@ -11,6 +11,8 @@ extern crate alloc;
 
 #[cfg(target_arch = "x86_64")]
 mod acpi;
+#[cfg(target_arch = "x86_64")]
+mod ahci;
 mod arch;
 #[cfg(target_arch = "x86_64")]
 mod bench;
@@ -297,10 +299,27 @@ fn init_bootfs(range: Option<(u64, u64)>) {
 }
 
 /// Looks for a disk and reports it: a virtio disk, or on a PC an NVMe disk
-/// when there is no virtio one. With `neo.root=<GUID>` (an installed Neo,
-/// step 677) DH0: is the Neo partition of the NVMe disk.
+/// when there is no virtio one. SATA disks (step 684) are found too, read
+/// only. With `neo.root=<GUID>` (an installed Neo, steps 677 and 685)
+/// DH0: is the Neo partition of the NVMe or a SATA disk.
 #[cfg_attr(not(target_arch = "x86_64"), allow(unused_variables))]
 fn init_disk(cmdline: &str) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let n = ahci::init();
+        for line in ahci::lines() {
+            kprintln!("{}", line);
+        }
+        let (controllers, drives) = ahci::seen();
+        if controllers > 0 && n == 0 {
+            kprintln!(
+                "SATA: {} AHCI controller{}, no SATA disk{}.",
+                controllers,
+                if controllers == 1 { "" } else { "s" },
+                if drives > 0 { " (a CD or DVD drive is left alone)" } else { "" }
+            );
+        }
+    }
     match virtio_blk::init() {
         Some(Ok(sectors)) => {
             kprintln!("Disk: virtio, {} sectors ({} KiB)", sectors, sectors * virtio_blk::SECTOR as u64 / 1024)
@@ -308,54 +327,71 @@ fn init_disk(cmdline: &str) {
         Some(Err(e)) => kprintln!("Disk found but not usable: {}", e),
         None => {
             #[cfg(target_arch = "x86_64")]
-            match nvme::init() {
-                Some(Ok(sectors)) => {
-                    kprintln!(
-                        "Disk: NVMe, {} sectors ({} MiB){}",
-                        sectors,
-                        sectors * nvme::SECTOR as u64 / (1024 * 1024),
-                        if nvme::blank() {
-                            ", blank disk, used as DH0:"
-                        } else if nvme::writable() {
-                            ""
-                        } else {
-                            ", read only (not a Neo disk)"
-                        }
-                    );
-                    let q = nvme::queues().len();
-                    kprintln!(
-                        "NVMe: {} I/O queue{} (one for each processor, step 298), up to {} KiB a command.",
-                        q,
-                        if q == 1 { "" } else { "s" },
-                        nvme::max_transfer() / 1024
-                    );
-                    match install::find_root(cmdline) {
-                        Some(Ok((first, count, number))) if !nvme::writable() => {
-                            virtio_blk::set_window(first, count);
-                            kprintln!(
-                                "DH0: is the Neo partition (partition {} of the NVMe disk, {} MiB); the rest of the disk stays read only.",
-                                number,
-                                count * nvme::SECTOR as u64 >> 20
-                            );
+            {
+                let nv = nvme::init();
+                match nv {
+                    Some(Ok(sectors)) => {
+                        kprintln!(
+                            "Disk: NVMe, {} sectors ({} MiB){}",
+                            sectors,
+                            sectors * nvme::SECTOR as u64 / (1024 * 1024),
+                            if nvme::blank() {
+                                ", blank disk, used as DH0:"
+                            } else if nvme::writable() {
+                                ""
+                            } else {
+                                ", read only (not a Neo disk)"
+                            }
+                        );
+                        let q = nvme::queues().len();
+                        kprintln!(
+                            "NVMe: {} I/O queue{} (one for each processor, step 298), up to {} KiB a command.",
+                            q,
+                            if q == 1 { "" } else { "s" },
+                            nvme::max_transfer() / 1024
+                        );
+                        if nvme::writable() {
                             return;
                         }
-                        Some(Err(e)) => kprintln!("neo.root: {}.", e),
-                        _ => {}
                     }
-                    if !nvme::writable() {
-                        virtio_blk::enable_ram_disk();
+                    Some(Err(e)) => kprintln!("NVMe disk found but not usable: {}", e),
+                    None => {}
+                }
+                match install::find_root(cmdline) {
+                    Some(Ok((dev, first, count, number))) => {
+                        let name = match dev {
+                            blockdev::Dev::Sata(i) => {
+                                virtio_blk::set_window_sata(i as usize, first, count);
+                                alloc::format!("SATA{}", i)
+                            }
+                            _ => {
+                                virtio_blk::set_window(first, count);
+                                alloc::string::String::from("NVMe")
+                            }
+                        };
                         kprintln!(
-                            "DH0: is a {} MiB memory disk (the NVMe disk is left untouched).",
-                            virtio_blk::RAM_BYTES >> 20
+                            "DH0: is the Neo partition (partition {} of the {} disk, {} MiB); the rest of the disk stays read only.",
+                            number,
+                            name,
+                            count * nvme::SECTOR as u64 >> 20
                         );
+                        return;
                     }
+                    Some(Err(e)) => kprintln!("neo.root: {}.", e),
+                    None => {}
+                }
+                if matches!(nv, Some(Ok(_))) || ahci::count() > 0 {
+                    virtio_blk::enable_ram_disk();
+                    kprintln!(
+                        "DH0: is a {} MiB memory disk (the {} left untouched).",
+                        virtio_blk::RAM_BYTES >> 20,
+                        if matches!(nv, Some(Ok(_))) { "NVMe disk is" } else { "SATA disks are" }
+                    );
                     return;
                 }
-                Some(Err(e)) => {
-                    kprintln!("NVMe disk found but not usable: {}", e);
+                if nv.is_some() {
                     return;
                 }
-                None => {}
             }
             kprintln!("No disk.");
         }

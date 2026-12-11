@@ -107,9 +107,9 @@ fn verdict(d: &Dev) -> (Mark, &'static str, &'static str) {
         },
         0x0108 => (Mark::Works, "NVMe disk: Fortress drajver", "NVMe disk: Fortress driver"),
         0x0106 => (
-            Mark::Needs,
-            "SATA (AHCI): drajver još nije napisan; NVMe i USB rade",
-            "SATA (AHCI): no driver yet; NVMe and USB work",
+            Mark::Works,
+            "SATA (AHCI): Fortress drajver (čita; piše samo Instalacija)",
+            "SATA (AHCI): Fortress driver (reads; only the Installer writes)",
         ),
         0x0100 if v == 0x1AF4 => (Mark::Works, "virtio disk: Fortress drajver", "virtio disk: Fortress driver"),
         0x0403 => (Mark::Works, "HD Audio: Fortress drajver (SOUND)", "HD Audio: Fortress driver (SOUND)"),
@@ -607,8 +607,8 @@ pub fn part(_arg: &str) {
         println!(
             "{}",
             tr(
-                "Nema diska za instalaciju (DH0: u memoriji, nema NVMe diska).",
-                "No disk to install on (DH0: in memory, no NVMe disk)."
+                "Nema diska za instalaciju (DH0: u memoriji, nema NVMe ni SATA diska).",
+                "No disk to install on (DH0: in memory, no NVMe or SATA disk)."
             )
         );
         return;
@@ -698,9 +698,16 @@ pub fn install(shell: &Shell, arg: &str) {
     // INSTALL DO <disk> (step 674): the plan beside the other systems,
     // carried out once the disk's name is typed.
     let doit = first.eq_ignore_ascii_case("do") || first.eq_ignore_ascii_case("uradi");
-    let typed = if doit { words.next() } else { None };
+    let mut typed = None;
     if doit {
-        first = "beside";
+        // INSTALL DO WHOLE <disk> (step 686): an empty disk, all for Neo.
+        match words.next() {
+            Some(w) if w.eq_ignore_ascii_case("whole") || w.eq_ignore_ascii_case("ceo") => first = "whole",
+            w => {
+                typed = w;
+                first = "beside";
+            }
+        }
     }
     let mut disks = [Disk::default(); MAX_DISKS];
     let n = disk_map(&mut disks);
@@ -726,11 +733,14 @@ pub fn install(shell: &Shell, arg: &str) {
             println!("{}: {}", name, tr("nema takvog diska (PART)", "no such disk (PART)"));
             return;
         };
+        if doit {
+            typed = Some(name);
+        }
         plan.line(
             tr("Obriši sve na disku", "Erase everything on disk").as_str(),
             format_args!(" {} ({})", d.name(), Size(d.size)),
         );
-        for p in d.parts() {
+        for p in d.parts().iter().filter(|p| p.number != 0) {
             let (sr, en) = part_name(d, p);
             plan.line(
                 "  ",
@@ -909,6 +919,31 @@ pub fn install(shell: &Shell, arg: &str) {
         );
         return;
     }
+    if whole {
+        // Step 686: the kernel makes the new table only on an empty disk.
+        if !d.parts().iter().all(|p| p.number == 0 && p.fs() == "unknown") {
+            println!(
+                "{}",
+                tr(
+                    "Ovaj disk ima particije. U ovoj verziji Neo pravi ceo disk samo od praznog: obriši particije u Windowsu (Upravljanje diskovima) ili gdisk-om. Ništa nije zapisano.",
+                    "This disk has partitions. In this version Neo makes a whole disk only from an empty one: delete them in Windows (Disk Management) or with gdisk. Nothing was written."
+                )
+            );
+            return;
+        }
+        println!(
+            "{}",
+            tr(
+                "Instalacija pravi novu tabelu i EFI particiju, pa piše Neo (ne gasi računar):",
+                "The Installer makes a new table and EFI partition, then writes Neo (do not switch off):"
+            )
+        );
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("whole ");
+        line.push(d.name());
+        kernel_install(line.as_str(), "");
+        return;
+    }
     let (Some((at, size)), Some(e)) = (chosen, esp) else {
         println!(
             "{}",
@@ -1064,6 +1099,43 @@ pub fn dualboot(shell: &Shell, arg: &str) {
     }
     if a.eq_ignore_ascii_case("windows") {
         restart_into_windows();
+        return;
+    }
+    // DUALBOOT KEEP [ON|OFF] (step 687): Neo stays first after Windows
+    // updates. Kept in ENVARC:dualboot; checked at every start.
+    let mut kw = a.split_whitespace();
+    if kw.next().is_some_and(|x| x.eq_ignore_ascii_case("keep") || x.eq_ignore_ascii_case("cuvaj")) {
+        match kw.next() {
+            Some(w) if w.eq_ignore_ascii_case("on") || w.eq_ignore_ascii_case("da") => {
+                crate::setenv("save dualboot keep");
+                println!(
+                    "{}",
+                    tr(
+                        "DUALBOOT KEEP uključen: pri svakom startu Neo proverava da je prvi u spisku firmvera i vraća se na prvo mesto ako ga je Windows update pomerio.",
+                        "DUALBOOT KEEP on: at every start Neo checks that it is first in the firmware's list and goes back to first place if a Windows update moved it."
+                    )
+                );
+                keep_neo_first(true);
+            }
+            Some(w) if w.eq_ignore_ascii_case("off") || w.eq_ignore_ascii_case("ne") => {
+                crate::setenv("save dualboot off");
+                println!(
+                    "{}",
+                    tr(
+                        "DUALBOOT KEEP isključen: redosled ostaje kako ga firmver ili Windows postave.",
+                        "DUALBOOT KEEP off: the order stays as the firmware or Windows sets it."
+                    )
+                );
+            }
+            _ => {
+                let on = crate::var_text("dualboot").is_some_and(|t| t.trim().eq_ignore_ascii_case("keep"));
+                println!(
+                    "DUALBOOT KEEP: {} (DUALBOOT KEEP ON | OFF)",
+                    if on { tr("uključen", "on") } else { tr("isključen", "off") }.as_str()
+                );
+                keep_neo_first(true);
+            }
+        }
         return;
     }
     // DUALBOOT FIRST NEO|WINDOWS (step 683): which system the firmware starts
@@ -1234,6 +1306,71 @@ fn uefi_list() {
         );
     }
 }
+
+/// Step 687: puts Neo back first in the firmware's boot order when
+/// something (a Windows update, usually) moved it. Quiet when Neo was not
+/// started by UEFI or is not installed, unless `say` (DUALBOOT KEEP).
+pub fn keep_neo_first(say: bool) {
+    let mut buf = [0u8; 8192];
+    let text = hw_text(neo_rt::HW_UEFI_LIST, &mut buf);
+    if !text.starts_with("uefi") {
+        if say {
+            println!(
+                "{}",
+                tr(
+                    "Neo nije pokrenut preko UEFI-ja: nema šta da se proveri.",
+                    "Neo was not started by UEFI: nothing to check."
+                )
+            );
+        }
+        return;
+    }
+    let mut neo_place = None;
+    for l in text.lines() {
+        let Some(rest) = l.strip_prefix("entry ") else { continue };
+        let mut w = rest.splitn(4, ' ');
+        let (_, place, _, tail) = (w.next(), w.next().unwrap_or("0"), w.next(), w.next().unwrap_or(""));
+        if tail.split('\t').next() == Some(NEO_ENTRY) {
+            neo_place = Some(place.parse::<u32>().unwrap_or(0));
+        }
+    }
+    match neo_place {
+        None => {
+            if say {
+                println!(
+                    "{}",
+                    tr(
+                        "Neo nije u spisku firmvera (INSTALL CHECK).",
+                        "Neo is not in the firmware's list (INSTALL CHECK)."
+                    )
+                );
+            }
+        }
+        Some(1) => {
+            if say {
+                println!("{}", tr("Neo je prvi u spisku firmvera.", "Neo is first in the firmware's list."));
+            }
+        }
+        Some(p) => {
+            let mut b = [0u8; 256];
+            b[..9].copy_from_slice(b"first neo");
+            let r = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut b);
+            if r.trim().starts_with("first ") {
+                println!(
+                    "{} {}{}",
+                    tr("DUALBOOT KEEP: Neo je bio pomeren (mesto", "DUALBOOT KEEP: Neo had been moved (place"),
+                    p,
+                    tr("); sada je opet prvi.", "); it is first again.")
+                );
+            } else {
+                println!("DUALBOOT KEEP: {}", r.trim().strip_prefix("error ").unwrap_or(r.trim()));
+            }
+        }
+    }
+}
+
+/// The firmware entry's name (the kernel's `ENTRY_NAME`).
+const NEO_ENTRY: &str = "Neo Boing Platinum OS";
 
 /// DUALBOOT WINDOWS (step 683): restart into Windows once (BootNext), the
 /// way Windows' "Restart into Neo" works the other way round.
