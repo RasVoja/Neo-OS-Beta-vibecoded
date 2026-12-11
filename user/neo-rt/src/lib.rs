@@ -452,6 +452,8 @@ pub const HW_GFX_EDID: u64 = 25;
 pub const HW_IOSTAT: u64 = 26;
 /// MEM NUMA (step 300): the NUMA nodes from the ACPI SRAT and SLIT.
 pub const HW_NUMA: u64 = 27;
+/// SYSCHECK (step 342): BOOT: checked against its SHA-256 list.
+pub const HW_SYSCHECK: u64 = 28;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

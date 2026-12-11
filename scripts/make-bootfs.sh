@@ -30,7 +30,15 @@ else
     echo "Neo Boing Platinum OS Lite boot image ($arch)" > "$stage/README"
     image="$root/target/bootfs-$arch.tar"
 fi
-tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README bin
+# The system volume's list of SHA-256 sums (step 342): Fortress checks
+# BOOT: against it at start, SYSCHECK on demand.
+# The disk (DH0:) is the user's volume and has no such list.
+if [ "$kind" = disk ]; then
+    tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README bin
+else
+    (cd "$stage" && find README bin -type f | sort | xargs sha256sum >SYSTEM.sha256)
+    tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README SYSTEM.sha256 bin
+fi
 # The disk has room for new files: they are appended after the archive.
 [ "$kind" = disk ] && truncate -s 4M "$image"
 true

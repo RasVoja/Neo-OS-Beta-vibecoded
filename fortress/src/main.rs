@@ -42,6 +42,7 @@ mod nvme;
 #[cfg(target_arch = "x86_64")]
 mod pci;
 mod sync;
+mod syscheck;
 
 mod elf;
 mod exfat;
@@ -279,7 +280,14 @@ fn init_bootfs(range: Option<(u64, u64)>) {
         return;
     };
     match unsafe { bootfs::init(start, end) } {
-        Ok(fs) => kprintln!("Boot image at {:#x}: {} files, {} KiB", start, fs.files().count(), fs.size() / 1024),
+        Ok(fs) => {
+            kprintln!("Boot image at {:#x}: {} files, {} KiB", start, fs.files().count(), fs.size() / 1024);
+            // Step 342: the system volume checked against its SHA-256 list.
+            if !syscheck::self_test() {
+                kprintln!("Self-test: SHA-256 FAILED");
+            }
+            kprintln!("{}", syscheck::boot_line());
+        }
         Err(e) => kprintln!("Boot image at {:#x} refused: {}", start, e),
     }
 }

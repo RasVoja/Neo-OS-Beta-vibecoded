@@ -1877,6 +1877,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::SysInfo,
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
+            MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
+            MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
