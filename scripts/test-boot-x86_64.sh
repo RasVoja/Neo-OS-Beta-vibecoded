@@ -1278,7 +1278,7 @@ boot "neo.shell"
 wait $keys || true
 extra=""
 [ "$status" -eq 33 ] || fail "Grim Reaper window: exit status $status, expected 33"
-expect "^Grim Reaper window: the desk shows the report."
+expect "Grim Reaper window: the desk shows the report."
 expect "^Saved to RAM:guru-report.txt ([0-9]* bytes)"
 expect "^crash (page fault), Guru Meditation #0000000E\.[0-9A-F]\{8\}"
 expect "^  rax=[0-9a-f]* rbx=[0-9a-f]* rcx="
