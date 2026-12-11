@@ -14,6 +14,7 @@ mod acpi;
 mod arch;
 #[cfg(target_arch = "x86_64")]
 mod bench;
+mod blockdev;
 mod bootfs;
 mod bootline;
 mod clock;
@@ -32,8 +33,10 @@ mod hda;
 mod hid;
 mod mem;
 mod memvol;
+mod mounts;
 #[cfg(target_arch = "x86_64")]
 mod net;
+mod ntfs;
 #[cfg(target_arch = "x86_64")]
 mod nvme;
 #[cfg(target_arch = "x86_64")]
@@ -41,6 +44,8 @@ mod pci;
 mod sync;
 
 mod elf;
+mod exfat;
+mod fat;
 mod input;
 mod ipc;
 mod irq;
@@ -63,6 +68,8 @@ mod syscall;
 mod thread_tests;
 #[cfg(target_arch = "x86_64")]
 mod usb;
+#[cfg(target_arch = "x86_64")]
+mod usbstore;
 mod virtio_blk;
 #[cfg(target_arch = "aarch64")]
 mod virtio_input;
@@ -300,6 +307,13 @@ fn init_disk() {
                             ", read only (not a Neo disk)"
                         }
                     );
+                    let q = nvme::queues().len();
+                    kprintln!(
+                        "NVMe: {} I/O queue{} (one for each processor, step 298), up to {} KiB a command.",
+                        q,
+                        if q == 1 { "" } else { "s" },
+                        nvme::max_transfer() / 1024
+                    );
                     if !nvme::writable() {
                         virtio_blk::enable_ram_disk();
                         kprintln!(
@@ -336,6 +350,11 @@ fn run_shell() {
     caps.push(Cap::Dir(if virtio_blk::sectors().is_some() { Volume::Disk } else { Volume::Absent }));
     caps.push(Cap::Dir(Volume::Ram));
     caps.push(Cap::Dir(Volume::Rad));
+    // USB0:, USB1: and DH1: are 5, 6 and 7 (steps 526 and 344): there
+    // when a stick or a foreign partition is mounted.
+    for k in 0..3 {
+        caps.push(Cap::Dir(Volume::Mounted(k)));
+    }
     // The display service draws the desk and keeps running beside Neo DOS;
     // the kernel holds its control port and stops it when Neo DOS ends.
     let screen = display::start();

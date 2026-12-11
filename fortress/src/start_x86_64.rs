@@ -639,9 +639,9 @@ fn calculator_test() -> (bool, alloc::string::String) {
     };
     sched::sleep(20);
     // Where the display service puts the tile: on the right under the
-    // Meter, or bottom left on a desk lower than 682 pixels.
+    // Meter, or bottom left on a desk lower than 698 pixels.
     let (dw, dh) = display::desk();
-    let (cx, cy) = if dh >= 682 { (dw - 180, 464) } else { (8, dh - 218) };
+    let (cx, cy) = if dh >= 698 { (dw - 180, 480) } else { (8, dh - 218) };
     // The keys as the display service lays them out.
     const KEYS: [&[u8; 4]; 4] = [b"789/", b"456*", b"123-", b"C0=+"];
     let press = |k: u8| {

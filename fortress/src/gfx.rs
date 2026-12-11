@@ -60,6 +60,9 @@ pub const FALLBACKS: [(u32, u32); 3] = [(800, 600), (1024, 768), (1920, 1080)];
 /// Reads the EDID: QEMU's standard VGA (1234:1111) keeps it at the start
 /// of its register block (BAR 2).
 fn read_edid() -> Option<[u8; 256]> {
+    if let Some(e) = *CABLE_EDID.lock() {
+        return Some(e);
+    }
     let (f, bars) = pci::video_card()?;
     if f.id != 0x1111_1234 {
         return None;
@@ -72,6 +75,241 @@ fn read_edid() -> Option<[u8; 256]> {
         *b = unsafe { core::ptr::read_volatile((regs + i) as *const u8) };
     }
     (e[..8] == [0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0]).then_some(e)
+}
+
+/// The EDID read over the cable by `GFX EDID` (step 336, part 2), kept
+/// for `GFX` and `GFX MODES` after that.
+static CABLE_EDID: crate::sync::SpinLock<Option<[u8; 256]>> = crate::sync::SpinLock::new(None);
+
+fn edid_ok(e: &[u8]) -> bool {
+    e.len() >= 128
+        && e[..8] == [0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0]
+        && e[..128].iter().fold(0u8, |a, &b| a.wrapping_add(b)) == 0
+}
+
+/// The Intel Arc card's registers (BAR 0) and whether it is Battlemage.
+fn xe_regs() -> Option<(usize, bool)> {
+    let (f, bars) = pci::video_card()?;
+    let device = f.id >> 16;
+    if f.id & 0xFFFF != 0x8086 || !(device >> 8 == 0x56 || device >> 8 == 0xE2) {
+        return None;
+    }
+    let bar = bars[0]?;
+    if bar.size < 0x200000 {
+        return None;
+    }
+    Some((pci::map(bar).ok()?, device >> 8 == 0xE2))
+}
+
+/// GMBUS (the display's I2C engine, for HDMI and DVI): reads 128 bytes
+/// at `offset` of the monitor's EEPROM (I2C address 0x50) on `pin`.
+fn gmbus_read(regs: usize, pin: u32, offset: u8, out: &mut [u8]) -> bool {
+    const GMBUS0: usize = 0xC5100;
+    const GMBUS1: usize = 0xC5104;
+    const GMBUS2: usize = 0xC5108;
+    const GMBUS3: usize = 0xC510C;
+    let rd = |o: usize| unsafe { core::ptr::read_volatile((regs + o) as *const u32) };
+    let wr = |o: usize, v: u32| unsafe { core::ptr::write_volatile((regs + o) as *mut u32, v) };
+    let wait = |bit: u32| {
+        for _ in 0..5000 {
+            let s = rd(GMBUS2);
+            if s & 1 << 10 != 0 {
+                return false; // no answer (slave ack timeout)
+            }
+            if s & bit != 0 {
+                return true;
+            }
+            crate::arch::delay_us(10);
+        }
+        false
+    };
+    if rd(GMBUS2) == 0xFFFF_FFFF {
+        return false;
+    }
+    // Clear a stuck transfer, pick the pin at 100 kHz.
+    wr(GMBUS1, 1 << 31);
+    wr(GMBUS1, 0);
+    wr(GMBUS0, pin);
+    let len = out.len() as u32;
+    // Indexed read: index `offset`, `len` bytes, from 0x50, then wait.
+    wr(GMBUS1, 1 << 30 | 1 << 25 | 2 << 25 | len << 16 | (offset as u32) << 8 | 0x50 << 1 | 1);
+    let mut got = 0;
+    let mut ok = true;
+    while got < out.len() {
+        if !wait(1 << 11) {
+            ok = false;
+            break;
+        }
+        let v = rd(GMBUS3);
+        for k in 0..4 {
+            if got < out.len() {
+                out[got] = (v >> (8 * k)) as u8;
+                got += 1;
+            }
+        }
+    }
+    if ok {
+        ok = wait(1 << 14);
+    }
+    // Stop, let go of the pin.
+    wr(GMBUS1, 1 << 30 | 4 << 25);
+    for _ in 0..1000 {
+        if rd(GMBUS2) & 1 << 9 == 0 {
+            break;
+        }
+        crate::arch::delay_us(10);
+    }
+    wr(GMBUS1, 1 << 31);
+    wr(GMBUS1, 0);
+    wr(GMBUS0, 0);
+    ok
+}
+
+/// One DisplayPort AUX transaction on the channel whose control register
+/// is at `ctl`: sends `msg`, returns the reply bytes.
+fn aux(regs: usize, ctl: usize, msg: &[u8], battlemage: bool) -> Option<Vec<u8>> {
+    let rd = |o: usize| unsafe { core::ptr::read_volatile((regs + o) as *const u32) };
+    let wr = |o: usize, v: u32| unsafe { core::ptr::write_volatile((regs + o) as *mut u32, v) };
+    if rd(ctl) == 0xFFFF_FFFF || rd(ctl) & 1 << 31 != 0 {
+        return None;
+    }
+    for (i, chunk) in msg.chunks(4).enumerate() {
+        let mut v = 0u32;
+        for (k, &b) in chunk.iter().enumerate() {
+            v |= (b as u32) << (24 - 8 * k);
+        }
+        wr(ctl + 4 + 4 * i, v);
+    }
+    // Busy, done, errors cleared, the longest timeout, size, 32-pulse sync.
+    let mut v = 1 << 31 | 1 << 30 | 1 << 28 | 1 << 25 | 3 << 26 | (msg.len() as u32) << 20 | 31 << 5 | 31;
+    if battlemage {
+        v |= 1 << 19; // ask for the AUX power (Xe LPD+)
+    }
+    wr(ctl, v);
+    let mut s = 0;
+    for _ in 0..1000 {
+        s = rd(ctl);
+        if s & 1 << 31 == 0 {
+            break;
+        }
+        crate::arch::delay_us(10);
+    }
+    if s & (1 << 31 | 1 << 28 | 1 << 25) != 0 {
+        return None;
+    }
+    let n = ((s >> 20) & 0x1F) as usize;
+    let mut out = Vec::new();
+    for i in 0..n {
+        let w = rd(ctl + 4 + 4 * (i / 4));
+        out.push((w >> (24 - 8 * (i % 4))) as u8);
+    }
+    Some(out)
+}
+
+/// The EDID over DisplayPort: I2C over AUX, 16 bytes at a time.
+fn aux_edid(regs: usize, ctl: usize, battlemage: bool) -> Option<[u8; 256]> {
+    // I2C write with "middle of transaction": offset 0 to address 0x50.
+    let r = aux(regs, ctl, &[0x40, 0, 0x50, 0, 0], battlemage)?;
+    if r.first().is_none_or(|b| b & 0xF0 != 0) {
+        return None;
+    }
+    let mut e = [0u8; 256];
+    let mut at = 0;
+    while at < 256 {
+        let mut tries = 0;
+        let r = loop {
+            let r = aux(regs, ctl, &[0x50, 0, 0x50, 15], battlemage)?;
+            // Reply 0x20: defer, ask again.
+            if r.first() == Some(&0) && r.len() == 17 {
+                break r;
+            }
+            tries += 1;
+            if tries > 7 {
+                return None;
+            }
+            crate::arch::delay_us(500);
+        };
+        e[at..at + 16].copy_from_slice(&r[1..17]);
+        at += 16;
+        if at == 128 && e[126] == 0 {
+            break;
+        }
+    }
+    // End the I2C transaction.
+    let _ = aux(regs, ctl, &[0x10, 0, 0x50], battlemage);
+    edid_ok(&e).then_some(e)
+}
+
+/// `GFX EDID` (step 336, part 2): the monitor's EDID over the cable of an
+/// Intel Arc card, through GMBUS (HDMI, DVI) or DP AUX (DisplayPort).
+/// Only the I2C and AUX engines are used; the display's modes, planes
+/// and pipes are not touched.
+pub fn edid_over_cable() -> String {
+    let mut t = String::new();
+    let Some((regs, battlemage)) = xe_regs() else {
+        let _ =
+            writeln!(t, "GFX EDID reads over the cable of an Intel Arc card; this PC has none (or it is not set up).");
+        return t;
+    };
+    let mut found: Option<([u8; 256], String)> = None;
+    for pin in [1u32, 2, 3, 4, 9, 10, 11, 12] {
+        let mut e = [0u8; 256];
+        if gmbus_read(regs, pin, 0, &mut e[..128]) && edid_ok(&e) {
+            if e[126] > 0 {
+                let mut ext = [0u8; 128];
+                if gmbus_read(regs, pin, 128, &mut ext) {
+                    e[128..].copy_from_slice(&ext);
+                }
+            }
+            found = Some((e, alloc::format!("GMBUS pin {} (HDMI or DVI)", pin)));
+            break;
+        }
+    }
+    if found.is_none() {
+        let channels: &[(usize, &str)] = if battlemage {
+            &[
+                (0x64010, "A"),
+                (0x64110, "B"),
+                (0x16F210, "USB-C 1"),
+                (0x16F410, "USB-C 2"),
+                (0x16F610, "USB-C 3"),
+                (0x16F810, "USB-C 4"),
+            ]
+        } else {
+            &[
+                (0x64010, "A"),
+                (0x64110, "B"),
+                (0x64210, "C"),
+                (0x64310, "USB-C 1"),
+                (0x64410, "USB-C 2"),
+                (0x64510, "USB-C 3"),
+                (0x64610, "USB-C 4"),
+            ]
+        };
+        for &(ctl, name) in channels {
+            if let Some(e) = aux_edid(regs, ctl, battlemage) {
+                found = Some((e, alloc::format!("DisplayPort AUX {}", name)));
+                break;
+            }
+        }
+    }
+    match found {
+        Some((e, how)) => {
+            *CABLE_EDID.lock() = Some(e);
+            let m = parse_edid(&e);
+            let name = if m.name.is_empty() { "no name" } else { m.name.as_str() };
+            let _ = writeln!(t, "EDID read over {}: monitor {}, EDID {}.{}.", how, name, m.version.0, m.version.1);
+            let _ =
+                writeln!(t, "GFX and GFX MODES now use it; GFX PROFILE sees its refresh rates, colour depth and HDR.");
+        }
+        None => {
+            let _ = writeln!(
+                t,
+                "GFX EDID: no monitor answered on GMBUS pins 1-4 and 9-12 or on the DisplayPort AUX channels. Please send a photo of this screen."
+            );
+        }
+    }
+    t
 }
 
 /// The monitor's description from an EDID block (and its extension).
@@ -319,7 +557,7 @@ pub fn board(modes: bool) -> String {
             let _ = writeln!(t, "{}.", if m.hdr { ", HDR" } else { "" });
         }
         None => {
-            let _ = writeln!(t, "Monitor: EDID not read yet (over the cable it needs the native driver, step 336).");
+            let _ = writeln!(t, "Monitor: EDID not read yet (GFX EDID reads it over the cable of an Intel Arc card).");
         }
     }
     match &xe {

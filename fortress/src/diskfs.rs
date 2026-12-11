@@ -34,6 +34,15 @@ use alloc::collections::BTreeMap;
 use alloc::string::String;
 use alloc::vec::Vec;
 
+/// DH0:'s sectors through the cache (step 341).
+fn dh0_read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
+    crate::blockdev::read_bytes(crate::blockdev::Dev::Dh0, sector * SECTOR as u64, buf)
+}
+
+fn dh0_write(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
+    crate::blockdev::write_bytes(crate::blockdev::Dev::Dh0, sector * SECTOR as u64, buf)
+}
+
 /// CRC-32 (IEEE 802.3, the one zip and PNG use), bit by bit: small, and
 /// fast enough for files of a few megabytes.
 pub fn crc32(data: &[u8]) -> u32 {
@@ -133,7 +142,7 @@ fn scan() -> Result<(Vec<Raw>, u64), &'static str> {
     let mut h = [0u8; SECTOR];
     let mut at = 0u64;
     while at < total {
-        virtio_blk::read(at, &mut h)?;
+        dh0_read(at, &mut h)?;
         if h.iter().all(|&b| b == 0) {
             break; // end of archive
         }
@@ -180,7 +189,7 @@ pub fn list() -> Result<Vec<Entry>, &'static str> {
 fn read_raw(sector: u64, size: u64, crc: Option<u32>) -> Result<Vec<u8>, &'static str> {
     let mut data = alloc::vec![0u8; (size as usize).next_multiple_of(SECTOR)];
     for (i, chunk) in data.chunks_mut(8 * SECTOR).enumerate() {
-        virtio_blk::read(sector + 8 * i as u64, chunk)?;
+        dh0_read(sector + 8 * i as u64, chunk)?;
     }
     data.truncate(size as usize);
     if crc.is_some_and(|c| c != crc32(&data)) {
@@ -363,14 +372,14 @@ fn append(name: &str, data: &[u8], mode: u64) -> Result<(), &'static str> {
     for chunk in data.chunks(8 * SECTOR) {
         let mut padded = [0u8; 8 * SECTOR];
         padded[..chunk.len()].copy_from_slice(chunk);
-        virtio_blk::write(at, &padded[..chunk.len().next_multiple_of(SECTOR)])?;
+        dh0_write(at, &padded[..chunk.len().next_multiple_of(SECTOR)])?;
         at += chunk.len().div_ceil(SECTOR) as u64;
     }
     let zeros = [0u8; 2 * SECTOR];
     let marker = if at + 2 <= total { 2 } else { 1 };
-    virtio_blk::write(at, &zeros[..marker * SECTOR])?;
+    dh0_write(at, &zeros[..marker * SECTOR])?;
     let crc = (mode != 0).then(|| crc32(data));
-    virtio_blk::write(end, &header(name, data.len() as u64, mode, crc))?;
+    dh0_write(end, &header(name, data.len() as u64, mode, crc))?;
     forget_index();
     Ok(())
 }

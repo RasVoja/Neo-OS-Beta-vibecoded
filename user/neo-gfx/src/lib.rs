@@ -12,6 +12,7 @@
 pub mod dijana;
 pub mod dijana_roots;
 pub mod font;
+pub mod kit;
 
 use core::cell::Cell;
 use neo_rt::{Error, Handle};

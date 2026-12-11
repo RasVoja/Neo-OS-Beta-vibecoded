@@ -2,7 +2,6 @@
 //! machine has: the CMOS clock on a PC, the PL031 on AArch64 (QEMU `virt`).
 //! Used for the time of files written to the disk and for Neo DOS's DATE.
 
-#[cfg(target_arch = "x86_64")]
 /// Days from 1970-01-01 to a date in the proleptic Gregorian calendar.
 fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
     let y = if m <= 2 { y - 1 } else { y };
@@ -13,8 +12,8 @@ fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
     era * 146_097 + doe - 719_468
 }
 
-#[cfg(target_arch = "x86_64")]
-/// Seconds since the epoch for a date and time (UTC).
+/// Seconds since the epoch for a date and time (UTC); FAT and exFAT
+/// dates (step 527) use it on every machine.
 pub fn to_unix(year: i64, month: i64, day: i64, hour: i64, minute: i64, second: i64) -> u64 {
     let secs = days_from_civil(year, month, day) * 86_400 + hour * 3600 + minute * 60 + second;
     secs.max(0) as u64

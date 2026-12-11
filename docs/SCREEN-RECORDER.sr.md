@@ -2,7 +2,7 @@
 
 [English](SCREEN-RECORDER.md) · **Srpski** · 2. decembar 2026, na zahtev vlasnika (29. novembar 2026): „screen recorder koji dampuje u TEMP: ili negde radno, a meni na flash na FAT/NTFS čitljivu particiju, da kasnije mogu da učitam fajl za test i promo; verujem da gejmeri, testeri i drugi vole lak screen record", i „generalni TEMP: koji se autočisti".
 
-Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računarima. Koraci 520 do 525 **rade u ISO-u već sada**; koraci 526 do 531 su planirani.
+Sve na ovoj strani je **[lite]**: samo softver, na običnim x86_64 i ARM računarima. Koraci 520 do 525 **rade u ISO-u već sada**; koraci 526 i 527 rade od 11. decembra 2026 (USB stikovi sa FAT32, exFAT; NTFS samo za čitanje); 528 do 531 su planirani.
 
 ## Šta radi danas [done]
 

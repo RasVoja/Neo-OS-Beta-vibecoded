@@ -397,6 +397,14 @@ pub const HW_FSCHECK: u64 = 19;
 /// The network (step 625): NET, and NET PING to the gateway.
 pub const HW_NET: u64 = 20;
 pub const HW_NET_PING: u64 = 21;
+/// MOUNT (step 344): disks, partitions, file systems and the volumes.
+pub const HW_MOUNT_LIST: u64 = 22;
+/// MOUNT <vol> <disk> <partition>; the words go in the buffer, ended by 0.
+pub const HW_MOUNT: u64 = 23;
+/// DISMOUNT <vol>; the word goes in the buffer, ended by 0.
+pub const HW_DISMOUNT: u64 = 24;
+/// GFX EDID (step 336, part 2): the monitor's EDID over an Arc card's cable.
+pub const HW_GFX_EDID: u64 = 25;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -619,6 +627,21 @@ pub const TOUR: u64 = 14;
 /// processors, a1 four marks (times 1000, 16 bits each) against the
 /// references QEMU, Pi 5, Zen 2, Intel.
 pub const SYSINFO: u64 = 23;
+
+/// DH0:'s use for the Meter (step 443): a0 MiB in use, a1 MiB in all.
+pub const DISK_USE: u64 = 25;
+
+/// Tells the desk's Meter how full DH0: is; never waits.
+pub fn show_disk_use(used_mib: u64, all_mib: u64) -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, DISK_USE, used_mib, all_mib).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
 
 /// Shows *Neo SysInfo* on the desk with BENCH's marks; never waits.
 pub fn show_sysinfo(cores: u64, marks: [u64; 4]) -> bool {

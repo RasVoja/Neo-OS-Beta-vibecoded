@@ -411,6 +411,7 @@ fn start(f: &crate::pci::Function, base: usize, id: usize) -> Result<Found, &'st
     let plugged: alloc::vec::Vec<u32> = (1..=ports).filter(|&p| c.port_status(p) & PORT_CONNECTED != 0).collect();
     let mut devices: alloc::vec::Vec<_> = plugged.into_iter().flat_map(|p| crate::usb::enumerate(&mut c, p)).collect();
     crate::usb::start_reports(&mut c, &devices);
+    crate::usbstore::attach(&mut c, &mut devices);
     crate::usb::remember(id, &mut devices);
     CONTROLLERS.lock().push(Some(c));
     Ok(Found { version, ports, connected, scratchpads, devices, signal })

@@ -2,7 +2,7 @@
 
 **English** · [Srpski](SCREEN-RECORDER.sr.md) · 2 December 2026, at the owner's request (29 November 2026): "a screen recorder that dumps into TEMP: or a work folder, and for me onto a flash drive with a FAT/NTFS partition, so I can hand you the file for testing and promo; gamers and testers like easy screen recording too", and "a general TEMP: that cleans itself".
 
-Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM computers. Steps 520 to 525 **work in the ISO now**; steps 526 to 531 are planned.
+Everything on this page is **[lite]**: software only, on ordinary x86_64 and ARM computers. Steps 520 to 525 **work in the ISO now**; steps 526 and 527 work since 11 December 2026 (USB sticks with FAT32, exFAT; NTFS read only); 528 to 531 are planned.
 
 ## What works today [done]
 

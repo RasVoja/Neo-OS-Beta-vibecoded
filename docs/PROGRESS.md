@@ -3450,3 +3450,28 @@ The owner's order of 10 December 2026: the rest of 597, then 147, 438, 331, 333,
 - Serbian angle: the Rečnik window, Neo DOS speaking Serbian in the look; `NET PING` sends *woof* in its echo, Dijana's.
 - Together about **860 hours** (5.4 person-months).
 - Next free step number: 626.
+
+## USB sticks, foreign disks, the Neo Kit list and the Meter (11 December 2026)
+
+The owner's order of 10 December 2026 (*"Kreni kodiranje pa mi onda daj novi ISO kada uđu"*): the next ten steps, then a new ISO.
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| 526 | **USB sticks and disks**: USB mass storage (Bulk-Only Transport, SCSI) on the xHCI driver, also behind a hub and plugged in while running; INQUIRY, READ CAPACITY 10/16, write protect from MODE SENSE, READ/WRITE 10/16 up to 64 KiB a command, SYNCHRONIZE CACHE; a stall is cleared and a stuck stick reset (Bulk-Only reset recovery). A stick shows up as `USB0:` (the second as `USB1:`), Amiga style; `DISMOUNT USB0:` before pulling it out | new boot tests: FAT32, exFAT and NTFS images as USB sticks; a stick plugged in and pulled out while running | 150 h |
+| 527 | **FAT12/16/32 and exFAT, read and write**: long names (VFAT), folders made on the way, both FATs written; exFAT with its bitmap, up-case table and checksums, a file in one run where it fits. `COPY`, `TYPE`, `DIR`, `DELETE` work on the stick; Windows' own checkers (`fsck.fat`, `fsck.exfat`) find the sticks clean afterwards. `GRAB USB0` and `RECORD ... USB0` save straight to the stick | the boot test checks the files byte for byte, outside Neo | 180 h |
+| 341 | **Disk cache**: pieces of 4 KiB in memory (1/64 of free memory, 1 to 64 MiB), read ahead by 64 KiB, writes go through at once (a stick can be pulled after `DISMOUNT`); `MOUNT` shows how often the cache had the piece and the last read speed | the boot test | 50 h |
+| 343 | **Foreign handlers**: MBR and GPT partitions are read; each partition is named by its file system (FAT, exFAT, NTFS, ext, btrfs, ISO 9660, APFS, HFS+, swap, Neo) | the boot test | 40 h |
+| 344 | **`MOUNT` and NTFS, read only**: `MOUNT` lists every disk, its partitions and the volumes; `MOUNT DH1 DH0 3` takes partition 3; the largest partition of another system's disk (Windows first, NTFS) becomes **`DH1:` read only** at start, so **you can copy a file from your Windows partition** (`COPY DH1:Users/... RAM:`). NTFS: the MFT with fixups, runs, attribute lists, folder indexes, long names. Menu bar › Neo › *Disks and sticks* | the boot test: an NTFS partition on a USB stick and on an NVMe disk | 140 h |
+| 625, part 2 | **Intel igb and igc** (I210, I211, 82576, I350, I225, I226: the 1 and 2.5 GbE chips of many boards) with the advanced descriptors, PHY auto-negotiation restarted; DHCP and ping as on e1000. Marvell AQtion and Realtek stay named, their drivers next | new boot test: 82576 (igb) gets 10.0.2.15 and a ping answer | 80 h |
+| 336, part 2 | **`GFX EDID`**: on an Intel Arc card the monitor's EDID is read over the cable (GMBUS for HDMI, DisplayPort AUX for DP), read only; `GFX` then names the monitor | needs the WRX80 (REAL-PC-TEST 4ak) | 60 h |
+| 298, first slice | **NVMe with a queue per processor** (up to 64): each processor sends its commands into its own queue with its own lock; PRP lists, up to 64 KiB a command (as the drive's MDTS allows) | new boot test with 4 processors: *NVMe: 4 I/O queues*, an NTFS partition read from NVMe | 70 h |
+| 222, first slice | **Neo Kit list viewer and tabs** (in `neo-gfx`, for every program): rows come from a source when they are shown, so 100 000 rows draw as fast as ten; a click on a column title sorts, a second click turns it round; the chosen row stays chosen; typing letters finds a row; scroll bar with arrows, page clicks and the wheel. Help › *Neo Kit (list)* shows 100 000 made-up people with two tabs; `KIT` in Neo DOS times it | new boot test `KIT`: sorts checked, found, drawn | 90 h |
+| 443 | **Meter**: VRAM (the card's memory as the bus shows it, the screen's share) and DISK (DH0:) rows under CPU and RAM, and a **lightning bolt** beside the title that grows with the load, flickers each second, turns amber over 80 % and stands still with *Reduced motion* | screenshots | 40 h |
+
+- ARM: the stick, FAT, exFAT, NTFS and MOUNT code is shared; on ARM there is no USB storage yet, so `MOUNT` lists no disks. `GFX EDID` says it needs an Intel card. The AArch64 build passes (AMD64 first).
+- New pull-down items: Neo › *Disks and sticks* (`MOUNT`), Help › *Neo Kit (list)*.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ak.
+- Inspired by: AmigaDOS MOUNT and MountList (1985), CrossDOS (Amiga, 1989), Microsoft FAT and exFAT (1977, 2006), NTFS-3G (2006), Linux ntfs3 (2021), USB Mass Storage Bulk-Only (1999), MUI Listview and Register (Amiga, 1993), BeOS BColumnListView (1998), Mac OS List Manager (1984), Amiga PerfMeter / SysMon gauges, NVMe multi-queue (2011), Linux blk-mq (2013), Intel igb / igc Linux drivers.
+- Serbian angle: the Neo Kit's 100 000 people have Serbian names and towns, from Beograd to Zrenjanin, sorted by the Serbian alphabet (D, Đ).
+- Together about **900 hours** (5.6 person-months).
+- Next free step number: 635.

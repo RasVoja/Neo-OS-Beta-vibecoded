@@ -77,6 +77,7 @@ version = "0.0.1"
 name = "neodos"
 version = "0.0.1"
 dependencies = [
+ "neo-gfx",
  "neo-rt",
 ]
 
