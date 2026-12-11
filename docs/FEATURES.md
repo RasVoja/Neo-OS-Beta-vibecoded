@@ -441,6 +441,20 @@ Planned, docs only, nothing coded; details and Inspired by in [ROADMAP-1.0.md](R
 
 *Inspired by (a few): BeOS threads (1995), the Amiga Blitter (1985), OpenXR and Monado (2019), xrdesktop (2019), Virtuality arcade machines on the Amiga 3000 (1991), llama.cpp (2023), OLMo (2024), ARexx (1987), SearXNG (2021).*
 
+## 3e. A tester's window for 1.0; handwriting, touch, humour and assembly for 1.2 (added 11 December 2026)
+
+Planned, docs only, nothing coded; details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md). No new programs.
+
+| Version | What is added | Steps | About |
+| --- | --- | --- | --- |
+| 1.0 | **Tester's desk**: a temporary window with readable text instead of Neo DOS output: the ISO name and build, *Report a bug* (one report file on a stick, the GitHub address as a QR code), *Test tasks* (the current ISO's list with Passed, Failed, Skipped, exported as Markdown, no Word needed), *Open GitHub*; Neo menu › Tester, Help › Test this ISO, `TESTER` | 691 | 0.7 pm |
+| 1.2 | **Handwriting**: a writing pad that learns your hand, Serbian Latin and Cyrillic (part 1); free lines become text through a small open model on the computer (part 2, can move to a later version) | 692 | 5 pm |
+| 1.2 | **A desk for touch screens**: bigger targets while you touch, long press as right click, edge swipes, pinch zoom, on-screen keyboard; the mouse always works | 693 | 3 pm |
+| 1.2 | **The residents' humour file**: one editable text file per language, lines said by the chosen resident when Humor is on; Silly mode uses it too | 694 | 1 pm |
+| 1.2 | **Assembly where measured**: Rust stays the main language; hand-made paths only for interrupt and system-call entry, task switch and memory copy, each with a Rust twin and a test | 695 | 1.5 pm |
+
+*Inspired by (a few): Ubuntu Apport (2007), Apple Newton (1993), CellWriter (2007), HP-150 (1983), `fortune` (Unix V7, 1979), Talking Moose (Mac, 1986), AmigaOS Exec in 68000 assembly (1985).*
+
 ## 4. Performance on today's hardware (estimate)
 
 NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist today. Three machines are the yardstick: a **Raspberry Pi 5** as the minimum, an **AMD Zen 2** PC as the reference, and an **Intel Core 10th generation** PC as its Intel equivalent.

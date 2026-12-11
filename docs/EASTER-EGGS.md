@@ -118,6 +118,8 @@ Now and then the system says something as a real haiku, 5, 7 and 5 syllables. `H
 
 In the spirit of the *silly walk* option in some comedy games: a mode where the system plays the fool, for a laugh, never for work. On with *Settings → Fun → Silly mode*, or the secret: type `SILLY` in Neo DOS, or press the Neo key and S, I, L, L, Y on the desk. Off with the same, and by itself at midnight. *Planned* (only `KNIGHT` is in the ISO today).
 
+The lines of Silly mode, and the lines the residents say when *Humor* is on, come from one editable text file per language, the residents' humour file (version 1.2, step 694, [ROADMAP-1.0.md](ROADMAP-1.0.md)).
+
 - Dijana walks across the screen in a ridiculous walk, high steps and all.
 - Windows open with a short fanfare (a CC0 sound from the sound pack).
 - The Bin is called **the Holy Hand Grenade** and asks: "Are you sure? Are you REALLY sure? Three shall be the number thou shalt count..." One click still empties it.
