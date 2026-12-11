@@ -97,7 +97,7 @@ Browser simulations of features of the system itself. They are made to show how 
 | Crunch (compression and archives) | [neo-crunch.html](docs/html/en/demo/neo-crunch.html) | [neo-zgusni.html](docs/html/sr/demo/neo-zgusni.html) |
 | Write, send, talk: Quill in three modes, Letter and Talk (plan, not yet coded) | [neo-write-send-talk.html](docs/html/en/demo/neo-write-send-talk.html) | [neo-pisi-posalji-pricaj.html](docs/html/sr/demo/neo-pisi-posalji-pricaj.html) |
 | First Desk (the retro theme) | [neo-first-desk.html](docs/html/en/demo/neo-first-desk.html) | [neo-prvi-sto.html](docs/html/sr/demo/neo-prvi-sto.html) |
-| School, languages, news, phone link, and Claude help (distant future, not guaranteed) | [docs/html/en/demo](docs/html/en/demo) | [docs/html/sr/demo](docs/html/sr/demo) |
+| School, languages, news, phone link, and the Neo Assistant (an open model on your own computer, version 1.2) | [docs/html/en/demo](docs/html/en/demo) | [docs/html/sr/demo](docs/html/sr/demo) |
 | Dijana, the resident (pixel and vector art) | [assets/dijana/](assets/dijana/) | [assets/dijana/](assets/dijana/) |
 
 ## Slogans
@@ -244,7 +244,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md): what you need, how to build and r
 
 > **Concept hardware. Not available, not needed.** Everything in this section is a vision of a future computer. None of it exists, and the system above does not depend on it.
 
-In short: the **Neo 500, 2000 and 4000** and the **NeoPocket** handheld (concept hardware) are an idea of dedicated computers that would ship with Neo Boing Platinum OS, built around a fast ARM processor, an FPGA and the Neo chips. On them the preinstalled system would be **one feature among many**, not a requirement; the same system runs on any PC or ARM board. Claude integration is a separate distant-future idea, not guaranteed. See [docs/CONCEPT-COMPUTER.md](docs/CONCEPT-COMPUTER.md) for the rule that keeps the two apart.
+In short: the **Neo 500, 2000 and 4000** and the **NeoPocket** handheld (concept hardware) are an idea of dedicated computers that would ship with Neo Boing Platinum OS, built around a fast ARM processor, an FPGA and the Neo chips. On them the preinstalled system would be **one feature among many**, not a requirement; the same system runs on any PC or ARM board. No model from a company's cloud is built in; the Neo Assistant (version 1.2) is an open model that runs on your own computer. See [docs/CONCEPT-COMPUTER.md](docs/CONCEPT-COMPUTER.md) for the rule that keeps the two apart.
 
 | Concept document (concept hardware) | English | Srpski |
 | --- | --- | --- |

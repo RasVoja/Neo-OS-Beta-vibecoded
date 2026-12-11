@@ -45,7 +45,7 @@ concept/demo/         hardverski demoi (ploča, paket, Sunce stanica, FPGA)
 
 ## Glavni demoi sistema
 
-Već su u repozitorijumu i o sistemu: Ormar, Ormar Magelan, Neo DOS, Pločice, Zgusni, Prvi Sto, jezici, škola, vesti, Claude pomoć (daleka budućnost, nije garantovano), veza sa telefonom i beta priručnik. Oni postaju prvi red u spisku demoa.
+Već su u repozitorijumu i o sistemu: Ormar, Ormar Magelan, Neo DOS, Pločice, Zgusni, Prvi Sto, jezici, škola, vesti, Neo asistent (verzija 1.2), veza sa telefonom i beta priručnik. Oni postaju prvi red u spisku demoa.
 
 ## Drajveri na konceptnom računaru
 

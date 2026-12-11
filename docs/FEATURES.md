@@ -408,7 +408,7 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Workshop pack (video, photo, drawing) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb) |
 | Studio sound features | HippoPlayer, qBittorrent, Hydrogen, tracker, beatmaker ([MUSIC.md](MUSIC.md)) |
 | Neo School, Neo Cards, Neo BASIC, languages course, news, phone link | Same programs, on generic hardware (demos already in `docs/html/en/demo`) |
-| Claude help | **Distant future, not guaranteed.** Not planned for Lite; the demo only shows an idea |
+| Help from an assistant | Ask Neo with an open model on your own computer, off by default: version 1.2, steps 668 to 672 (section 3d); the demo shows the idea |
 | Cabinet Pro and Magellan (rules and automation), Crunch (archives), Tiles and the Bar | Same; they are the first desktop work |
 | Styles: Retro, Future Shock and the Crystal theme | Retro first; Future Shock and Crystal as the desktop allows. Crystal only with the written licence of its author, DJ Nick; Dijana is its host ([RESIDENTS.md](RESIDENTS.md)) |
 | Easy/Pro switch, Kids' room, large profile, accessibility | Lite, with the kids' version ([KIDS.md](KIDS.md)) |
@@ -428,6 +428,18 @@ Planned for 1.1, steps 635 to 654, about 41 person-months, nothing coded yet; de
 | 2000 to 2020 | USB 1.1 and 2.0 controllers; graphics 2010 to 2020 (Intel HD and UHD, AMD GCN and RDNA 1, NVIDIA Kepler to Turing); older wired network cards; older Wi-Fi cards and USB sticks; FireWire for musicians and DV; USB floppies as `DF0:` and Greaseweazle; `SER:` and `PAR:` | 648 to 654 |
 
 *Inspired by (a few): Thunderbolt (Intel and Apple, 2011), power-profiles-daemon (GNOME, 2020), libcamera (Linux, 2018), Arm SystemReady (2020), Poseidon USB (Amiga, 2002), FireWire (Apple, 1995), Greaseweazle (2019), AmigaDOS `SER:` and `PAR:` (1985).*
+
+## 3d. Version 1.1 and 1.2: high-end tuning, VR and the Neo Assistant (added 11 December 2026)
+
+Planned, docs only, nothing coded; details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md) (group 6). No new programs.
+
+| Version | What is added | Steps | About |
+| --- | --- | --- | --- |
+| 1.1 | Tuned for high-end AMD, Intel and ARM processors and graphics cards: a scheduler that knows cores, chiplets, P and E cores and NUMA; wide vectors (AVX-512, AVX10, SVE2, SME) in Crunch, NeoPhoto, NeoFilm, Sonic Weapon and the assistant; high-end ARM (Cortex-X925, Neoverse, Snapdragon X); Vulkan 1.4, shader cache, Resizable BAR, AV1 video engines and two cards at once; a *Speed* tab in Meter | 658 to 662 | 12 pm |
+| 1.2 | VR and mixed reality through OpenXR and Monado: Valve Index, Vive and Bigscreen natively, Quest and Pico through WiVRn or ALVR; the whole desk in the headset with no change to programs; a VR view in Arcade, Album, NeoFilm, Map, NeoPhoto, Neo BASIC and Neo School; comfort settings and an SDK page | 663 to 667 | 14 pm |
+| 1.2 | Neo Assistant in Ask Neo: an open language model (OLMo, Apertus, Qwen or gpt-oss class, Apache 2.0 or MIT, picked by our own Serbian and English test) through llama.cpp on your own computer; off by default, no account, no cloud; four help levels; web search through Mojeek or SearXNG with links to the sources; AI boxes that websites push in are hidden | 668 to 672 | 11 pm |
+
+*Inspired by (a few): BeOS threads (1995), the Amiga Blitter (1985), OpenXR and Monado (2019), xrdesktop (2019), Virtuality arcade machines on the Amiga 3000 (1991), llama.cpp (2023), OLMo (2024), ARexx (1987), SearXNG (2021).*
 
 ## 4. Performance on today's hardware (estimate)
 
@@ -507,7 +519,7 @@ The official leitmotiv, since 29 November 2026:
 
 ## Concept hardware (separate, not needed)
 
-> **Concept hardware.** A vision of a future dedicated computer. None of it exists, nothing above depends on it, and every feature above runs on ordinary x86_64 and ARM computers. Claude integration is not part of it either: it is a distant-future idea, not guaranteed.
+> **Concept hardware.** A vision of a future dedicated computer. None of it exists, nothing above depends on it, and every feature above runs on ordinary x86_64 and ARM computers. The Neo Assistant (an open model on your own computer, version 1.2) is not part of it either: it runs on ordinary computers.
 
 - **Neo 500, 2000 and 4000** boards, the **NeoPocket** handheld and the Neo 100 keyboard computer, with the exchangeable Neo card and Autoconfig.
 - The Neo package of chips (VSA-6000 graphics, Zrak, Panorama, Newton physics, Kopernik, Neuron AI, Orfej sound, Courier, Chronos and Safe), FPGA cores (Chameleon service, Arcade cores) and the Satellite x86 module.

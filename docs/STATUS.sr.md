@@ -136,4 +136,4 @@ Specifikacija procenjuje Neo Boing Platinum OS 1.0 na 5 350 čovek-meseci. Do sa
 
 ## Konceptni hardver (odvojeno)
 
-> Nije etapa sistema i ne koči ga. Neo 500, 2000 i 4000, ručni NeoPocket, Neo 100, Neo čipovi i FPGA jezgra su konceptni hardver, vizija za kasnije; Lite koristi softverske verzije svega što bi oni dodali ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)). Claude integracija je ideja za daleku budućnost, nije garantovano.
+> Nije etapa sistema i ne koči ga. Neo 500, 2000 i 4000, ručni NeoPocket, Neo 100, Neo čipovi i FPGA jezgra su konceptni hardver, vizija za kasnije; Lite koristi softverske verzije svega što bi oni dodali ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)). Neo asistent je otvoreni model na tvom računaru, u planu za verziju 1.2 (koraci 668 do 672).

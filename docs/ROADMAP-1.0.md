@@ -160,7 +160,7 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 ### Group 6: kept apart, not in the 1.0 count
 
 - **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
-- **Claude integration**: distant future, not guaranteed.
+- **AI assistant**: no model from a company's cloud is built in. Ask Neo gets an open model that runs on the computer itself, off until you turn it on: version 1.2, steps 668 to 672 below (the owner, 11 December 2026).
 - **AxRT** for AROS programs moved into base Lite on 10 December 2026, step 233 in group 5.
 - **Version 1.2, in the plan** (the owner, 10 December 2026): after 1.0 and 1.1, in this order of the table:
 
@@ -172,6 +172,8 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 | ReactOS box (experimental) | 2.0 |
 | Lite on phones (experimental) | 2.0 |
 | Export from Neo Studio to Android and iOS | 2.0 |
+| VR and mixed reality through OpenXR and Monado, steps 663 to 667 (the owner, 11 December 2026) | new |
+| Neo Assistant: an open model on your own computer for work and web search, steps 668 to 672 (the owner, 11 December 2026) | new |
 
 - **Games made at home in Neo**: 1.1, steps 566 to 571, about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL on Neo Kit ([GAMES.md](GAMES.md)).
 - **Neo Retro i686** (32-bit PCs): only an idea.
@@ -218,6 +220,67 @@ The owner asked (10 December 2026): review which hardware support is still missi
 **Left out on purpose:** native drivers for ISA Sound Blaster cards (no board has had an ISA slot for about twenty years; DOSBox and 86Box emulate the SB16 and AWE32 in Arcade, see [REQUIREMENTS.md](REQUIREMENTS.md)); 3dfx, AGP and plain PCI graphics (boot framebuffer only, decided 29 November 2026); Apple Silicon (the owner's call); DisplayLink docks (closed driver).
 
 Serbian angle: the null-modem cable of step 654 can talk to a **Galaksija** replica (Voja Antonić, Yugoslavia, 1983); `DF0:` (step 653) reads the Amiga floppies that went round Belgrade and Novi Sad in the 1990s; the battery and the camera dot speak Serbian Latin and Cyrillic from the first day.
+
+### Version 1.1: tuned for high-end processors and graphics cards (steps 658 to 662)
+
+The owner asked (11 December 2026): *"for 1.1, optimisation for modern high-end AMD, Intel and ARM processors and graphics cards"*. Steps 633 and 634 (end of 1.0) make the newest chips **work** and pick the right instruction level; steps 658 to 662 make them **fly**: they use many cores, big caches, wide vector units and strong graphics cards the way their makers meant. Docs only, nothing coded. Same rules as steps 635 to 654: no new programs, every item gets an icon or a place in the Neo menu plus an entry in the pull-down menu, x86_64 first, ARM untested until an ARM tester reports. Nothing here overclocks or goes past the limits set in the firmware.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 658 | **Many cores and chiplets**: the scheduler knows the shape of the processor: CCDs and CCXs that share an L3 cache (AMD Ryzen, Threadripper and EPYC), Intel P and E cores with Thread Director hints, SMT pairs, and NUMA nodes (on top of step 300). A program's threads stay on one cache island when they talk a lot, and spread out when they work alone; a long build or a video export gets all cores, the desk keeps one core free so it never stutters. Settings › Processor › Cores shows the map (pull-down Settings › Processor); Neo DOS `CPU MAP` | BeOS pervasive multithreading (Be, 1995); Linux scheduler domains (2004) and EEVDF (2023); Intel Thread Director (Intel and Microsoft, 2021) | 3 pm | planned for 1.1 |
+| 659 | **Wide vectors in the programs that need them**: Crunch, NeoPhoto filters, NeoFilm export, Sonic Weapon effects, the translator and the local assistant (step 668) get fast paths for AVX2, AVX-512 and AVX10 (x86) and Neon, SVE2 and SME (ARM), picked at start by what the processor says it has (CPUID, step 633), always with a plain fallback; the system itself is built with LTO, PGO and BOLT for each x86-64 level. About › This computer says which fast paths are on | Clear Linux function multiversioning (Intel, 2015); LLVM BOLT (2018); SLEEF vector maths (2016); the 68881 and 68882 FPU builds of Amiga programs (1980s) | 2.5 pm | planned for 1.1 |
+| 660 | **High-end ARM processors** (ARM): Cortex-X925 and A725 (2024), Neoverse V2 and V3 (Ampere, NVIDIA Grace, 2023 to 2024) and Snapdragon X (Oryon, 2024); big and small cores through Energy Aware Scheduling, the frequency driver (CPPC), SVE2 and SME from step 659, large pages; untested until an ARM tester reports | Energy Aware Scheduling (Arm and Linux, 2019); big.LITTLE (Arm, 2011); System76 Thelio Astra (Ampere workstation, 2024) | 2.5 pm | planned for 1.1, ARM untested |
+| 661 | **Strong graphics cards to the full**: through the open drivers (Mesa RADV, ANV and Xe for Intel Arc, NVK, Panthor on ARM): Vulkan 1.4, async compute queues, a shader cache on disk so a game starts fast the second time, Resizable BAR for large uploads (on the owner's WRX80 it is already on), the video engines for AV1, HEVC and H.264 (Vulkan Video and VA-API) in NeoFilm, Album and the screen recorder; two cards at once (the screen on one, video export or the local assistant on the other); GPU compute for NeoPhoto filters and for step 668. Settings › Screen › Card profile (pull-down Settings › Screen) | the Amiga Blitter that took work off the CPU (Commodore, 1985); Mesa ACO shader compiler (Valve, 2019); Vulkan Video (Khronos, 2022) | 3 pm | planned for 1.1 |
+| 662 | **Measure, do not guess**: a *Speed* tab in Meter runs short tests (cores, memory, disk, graphics, video engine) before and after a profile, keeps the numbers and shows them as bars; Caretaker suggests a profile when the numbers say so; heat and power limits are watched and the system slows down by itself before the firmware has to; Neo DOS `BENCH` | SysSpeed and AIBB (Amiga, 1990s); Phoronix Test Suite (2008) | 1 pm | planned for 1.1 |
+| | **Steps 658 to 662** | | **12 pm** | |
+
+Serbian angle: the *Speed* tab can show, just for fun, *"how many Galaksijas"* the computer is (Galaksija, Voja Antonić, Yugoslavia, 1983, Z80 at about 3 MHz); every name in Settings and Meter is in Serbian Latin and Cyrillic from the first day.
+
+### Version 1.2: VR and mixed reality (steps 663 to 667)
+
+The owner asked (11 December 2026): *"VR and mixed reality support, as far as open source exists for the most used headsets and sets; how can existing programs use it?"* The answer is **OpenXR**, the open Khronos standard, and **Monado**, the open OpenXR runtime (Collabora, Boost licence) that Android XR, Pico and Qualcomm also build on. Neo carries Monado in the Linux driver domain and talks OpenXR to the programs; no closed runtime (SteamVR, Meta) is shipped. Docs only, nothing coded, no step before 1.2. No new program: the headset lives in Settings, on the Bar and in Neo DOS, and existing programs get a VR mode.
+
+What open source reaches today (checked 11 December 2026 against the community list on vronlinux.org; it changes often and is checked again before coding):
+
+| Headset | Open way in Neo | State today |
+| --- | --- | --- |
+| Valve Index, HTC Vive, Vive Pro 2 | Monado, native (lighthouse tracking) | works well |
+| Bigscreen Beyond 1, 2 and 2e | Monado, native | works after kernel patches |
+| Pimax 5K, 8K, Crystal Light | Monado, native | works or partial, kernel patches |
+| Meta Quest 2, 3, 3S and Pro, Pico 4 and 4 Ultra | **WiVRn** (GPLv3) or **ALVR** (MIT): the picture is streamed over Wi-Fi or a cable from the PC to the headset | works well; the most used headsets of today |
+| PlayStation VR2 (with Sony's PC adapter) | Monado, native driver | partial |
+| Oculus Rift CV1 and Rift S | Monado with OpenHMD | partial |
+| Windows Mixed Reality (HP Reverb G2, Lenovo Explorer) | community drivers | partial or not yet |
+| Xreal and similar glasses (a screen in front of the eyes) | Monado and a plain extra screen | works as a screen, tracking partial |
+| Steam Frame (Valve, 2026) and Apple Vision Pro | no open way confirmed | to be checked; not promised |
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 663 | **The headset as a device**: Monado and the OpenXR loader in the Linux driver domain; native drivers for lighthouse headsets, WiVRn and ALVR for Quest and Pico over Wi-Fi 6 and 7 (step 625) or a cable; the room set-up (floor height, play area, guardian) once; a headset icon on the Bar while it is on; Settings › VR and mixed reality (pull-down Settings › VR); Neo DOS `XR` | Monado (Collabora, 2019); OpenXR 1.0 (Khronos, 2019); OpenHMD (2013) | 3 pm | planned for 1.2 |
+| 664 | **Your desk in the headset**: every Neo window can float in the room, be made large like a cinema screen or pinned to a wall; the Bar and the Neo menu follow your left hand; mouse and keyboard keep working, hand tracking and controllers point and click; in mixed reality (passthrough) the windows stand in your real room. Programs need no change: Neo Kit gives them this for free | xrdesktop (Collabora, 2019); Stardust XR (2021); SimulaVR (2017) | 4 pm | planned for 1.2 |
+| 665 | **A VR mode for the programs that gain from it**: Arcade puts an emulator into a virtual arcade cabinet or living room; Album and NeoFilm play 180° and 360° photos and films; Map shows terrain in 3D; NeoPhoto views panoramas; Neo BASIC gets `XR` commands so children can build a small VR world; Neo School opens a 3D model of the solar system. Each is an entry in the program's View menu (pull-down View › In the headset) | Virtuality arcade machines, built on the Amiga 3000 (W Industries, 1991); Bigscreen virtual cinema (2016) | 4 pm | planned for 1.2 |
+| 666 | **Games in VR through the Linux box**: OpenXR games run in the Linux box with Proton where needed; Steam and SteamVR only when the user installs them on their own (as for Steam in the Linux box); open VR games first (the Open Games Pack) | Proton (Valve, 2018); OpenComposite (2019, runs OpenVR games on OpenXR) | 2 pm | planned for 1.2 |
+| 667 | **For developers and for comfort**: an OpenXR page in the Application SDK (1.1) with a small sample in Rust and in Neo BASIC; comfort settings (snap turn, vignette, seated mode, a break reminder, and children under 12 only with a parent's choice, as the makers advise); everything in Serbian and English | OpenXR SDK samples (Khronos, 2019); Godot XR tools (2020) | 1 pm | planned for 1.2 |
+| | **Steps 663 to 667** | | **14 pm** | |
+
+How existing programs use it (the owner's question): **without any change**, every window can be shown in the headset (step 664). **With a small change**, a program adds a VR view through the Neo Kit XR layer and its View menu (step 665); the Application SDK shows how in a few lines (step 667). Programs from the Linux box speak OpenXR to Monado directly.
+
+Serbian angle: a *virtual Galaksija* in Arcade, where you sit at the 1983 computer in a Belgrade room of the 1980s; a VR walk through Neo School's history lesson (Studenica, Viminacium, the Petrovaradin fortress, in 3D models that are free to use); all VR menus in Serbian Latin and Cyrillic.
+
+### Version 1.2: Neo Assistant, an open model on your own computer (steps 668 to 672)
+
+The owner asked (11 December 2026): *"the best open, open-source AI model as an optional assistant for work and web search: ours, offline, not forced on us by websites"*. The assistant is **Ask Neo**, the program that is already planned (help, voice, search); it gets an open language model that runs on the computer itself. **Off until you turn it on.** No account, no cloud, nothing is sent anywhere; it works without the internet, and web search is a separate switch. No model from a company's cloud is built in.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 668 | **The engine and the model**: llama.cpp (MIT) with its Vulkan back end, so the same build runs on Intel Arc, AMD and NVIDIA (open drivers), on the NPU where one exists (step 642), or on the processor alone; models in the open GGUF format in `LIBS:models/`; a model is a package you add or remove like a program. Size by memory: **small** (about 4 to 8 billion parameters) for 8 to 16 GB, **medium** (about 20 to 35 billion, mixture-of-experts models run well on the processor) for 32 GB and more, such as the owner's 64 GB Threadripper with the 12 GB Arc B580 | llama.cpp (Georgi Gerganov, 2023); GGUF (2023); Ollama (2023) | 3 pm | planned for 1.2 |
+| 669 | **Which model: the best truly open one, chosen by test**: the rule is an open licence (Apache 2.0 or MIT), weights we may ship on the ISO, and, where it is good enough, open training data too. Candidates today: **OLMo** (Ai2, fully open: weights, data and code, Apache 2.0) and **Apertus** (Swiss AI, 2025, fully open, more than a thousand languages; Serbian to be confirmed in our test) as the default for openness; **Qwen** (Apache 2.0) and **gpt-oss** (Apache 2.0) as stronger open-weight choices. Models change every few months, so the pick is made at 1.2 by our own test in **Serbian and English** (writing, summary, Neo help, search answers), and the result is published | OLMo (Allen Institute for AI, 2024); Apertus (EPFL, ETH Zurich and CSCS, 2025); the Open Source AI Definition (OSI, 2024) | 2 pm | planned for 1.2 |
+| 670 | **Help with your work, at four levels**: *Off* (default), *Hint*, *Explain*, *Work with me* (it may act only after you approve each step). It sees only the window you show it (the menu bar says what it sees); it works through the program ports (the ARexx-style Lux ports of every program), so it can tell Abacus to add a column or Cabinet to rename photos, and every change goes to Caretaker's log and can be undone. Profiles: a child gets *Hint* at most, a school test turns it off (1.1 user profiles) | ARexx (William Hawes, Amiga, 1987); AppleScript (Apple, Mac, 1993); the Model Context Protocol, an open standard for tools (2024) | 3 pm | planned for 1.2 |
+| 671 | **Web search that is yours**: when you allow it, Ask Neo searches through the browser's own search engine (Mojeek by default, DuckDuckGo NoAI or your SearXNG server), reads the pages on your computer and answers with **links to the sources**; only the search words leave the computer. The browser gets *Hide AI boxes on pages*: chat bubbles and AI answers that websites push in are hidden, so the only assistant is the one you chose | SearXNG (2021); Perplexica (2024, open answer engine); uBlock Origin filter lists (2014) | 2 pm | planned for 1.2 |
+| 672 | **Where you find it**: a Dijana button in the Neo menu and the pull-down Help › Ask Neo, a right click on selected text or a file (*Ask Neo about this*, *Summarise*, *Translate*, next to the translator), a key (Win+Space), voice through SPEAK; Neo DOS `ASK "question"`; Settings › Assistant shows the model, its licence, its size, and a single big *Off* switch | Spotlight (Apple, 2005); Amiga `SPEAK:` (1985); KDE KRunner (2008) | 1 pm | planned for 1.2 |
+| | **Steps 668 to 672** | | **11 pm** | |
+
+Serbian angle: Serbian first, Latin and Cyrillic, with a Serbian test set (school texts, public administration, Vukajlija-style slang only if the user turns it on); open Serbian language resources (for example the CLASSLA tools and the Serbian corpora of the University of Belgrade) are welcome for the test; Dijana carries the answers, so the assistant has a familiar face, not a brand.
 
 ## Inspirations → steps
 
@@ -313,6 +376,20 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | FireWire, ALSA FireWire | Apple, Linux | 1995, 2014 | 652 | 6 (1.1) |
 | Greaseweazle, KryoFlux | PC | 2019, 2009 | 653 | 6 (1.1) |
 | AmigaDOS `SER:` and `PAR:` | Amiga | 1985 | 654 | 6 (1.1) |
+| BeOS threads, EEVDF, Thread Director | Be, Linux, Intel | 1995, 2023, 2021 | 658 | 6 (1.1) |
+| LLVM BOLT, SLEEF, function multiversioning | LLVM, Clear Linux | 2018, 2016, 2015 | 659 | 6 (1.1) |
+| Energy Aware Scheduling | Arm, Linux | 2019 | 660 | 6 (1.1) |
+| Amiga Blitter, Mesa ACO, Vulkan Video | Commodore, Valve, Khronos | 1985, 2019, 2022 | 661 | 6 (1.1) |
+| SysSpeed, AIBB, Phoronix Test Suite | Amiga, Linux | 1990s, 2008 | 662 | 6 (1.1) |
+| OpenXR, Monado, OpenHMD | Khronos, Collabora | 2019, 2019, 2013 | 663 | 6 (1.2) |
+| xrdesktop, Stardust XR, SimulaVR | Linux | 2019, 2021, 2017 | 664 | 6 (1.2) |
+| Virtuality arcade machines | Amiga 3000, W Industries | 1991 | 665 | 6 (1.2) |
+| Proton, OpenComposite | Valve, Linux | 2018, 2019 | 666 | 6 (1.2) |
+| llama.cpp, GGUF | open source | 2023 | 668 | 6 (1.2) |
+| OLMo, Apertus | Ai2, Swiss AI | 2024, 2025 | 669 | 6 (1.2) |
+| ARexx, AppleScript | Amiga, Mac | 1987, 1993 | 670 | 6 (1.2) |
+| SearXNG, Perplexica | open source | 2021, 2024 | 671 | 6 (1.2) |
+| Spotlight, KRunner | Mac, KDE | 2005, 2008 | 672 | 6 (1.2) |
 
 ## New: the ICE Look comes early, with a look chooser and its own Restart (steps 148 and 149)
 
