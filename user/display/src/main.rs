@@ -2003,6 +2003,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
             MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
             MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
+            MAct::Dos("install update flash", ("Osveži Neo sa fleša", "Update Neo from a flash stick")),
             MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
             MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),

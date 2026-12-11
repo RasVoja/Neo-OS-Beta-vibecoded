@@ -598,6 +598,20 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ar. Popravke iz testa S-163 i osvežavanje iz Neo menija (12. decembar 2026)
+
+**Stavka 1 piše na tvoj disk** (samo `\EFI\neo\`). Prvo zapiši BitLocker ključ za oporavak. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Kopiraj `neo-update.tar` (S-164) na FAT32 fleš. Pokreni **instalirani** Neo (bez stika za pokretanje), utakni fleš, pa Neo meni › *Osveži Neo sa fleša* | *Update file USB0:neo-update.tar: ... every file matches its SHA-256*, promenjeni fajlovi *updated*, *Neo on nvme is updated*; restart: O sistemu pokazuje novi build; slika |
+| 2 | `SETENV look ice`, pa `HELP` (red o izgledima) | **Win+L**, nigde Neo+L; nigde *Neo taster* / *Neo key* |
+| 3 | `ACCESS CAPTIONS ON` | `Saved access="... captions" to ENVARC:` (vrednost pod navodnicima) |
+| 4 | Izgled *Ja volim Srbiju* | dugmad na Traci ćirilicom: **Нео**, **Нео ДОС**; slika |
+| 5 | Instalirani Neo pokrenut sa diska: `SETENV SAVE boja plava` | nema napomene da je DH0: u memoriji |
+
+Isto kao lista: 1) Neo meni › Osveži Neo sa fleša (slika); 2) Win+L u HELP-u; 3) vrednost za access pod navodnicima; 4) Traka ćirilicom na Ja volim Srbiju (slika); 5) bez napomene o memoriji kad je start sa diska.
+
 ## 4aq. Osvežavanje u mestu, SATA diskovi, ceo prazan disk, Neo ostaje prvi, verzije podešavanja, Time Traveller, natpisi za zvuk, dugmad prozora (11. decembar 2026, koraci 684 do 688, 277, 278, 361, 362, 159)
 
 **Stavke 1 do 4 pišu na tvoj disk** (samo `\EFI\neo\`, posle instalacije iz 4ap). Pre početka: **zapiši BitLocker ključ za oporavak**. Traje oko 25 minuta.

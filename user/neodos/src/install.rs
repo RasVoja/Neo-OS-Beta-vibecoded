@@ -690,8 +690,8 @@ pub fn install(shell: &Shell, arg: &str) {
             println!(
                 "{}",
                 tr(
-                    "INSTALL UPDATE <disk>: sa novog stika osvežava instalirani Neo (INSTALL CHECK pokazuje disk). INSTALL UPDATE <disk> FROM USB0:neo-update.tar: iz fajla za osvežavanje na flešu. Tvoji fajlovi i particije ostaju.",
-                    "INSTALL UPDATE <disk>: refreshes the installed Neo from the new stick (INSTALL CHECK shows the disk). INSTALL UPDATE <disk> FROM USB0:neo-update.tar: from an update file on a flash stick. Your files and the partitions stay."
+                    "INSTALL UPDATE <disk>: sa novog stika osvežava instalirani Neo (INSTALL CHECK pokazuje disk). INSTALL UPDATE <disk> FROM USB0:neo-update.tar: iz fajla za osvežavanje na flešu; INSTALL UPDATE FLASH sam nalazi disk i fajl. Tvoji fajlovi i particije ostaju.",
+                    "INSTALL UPDATE <disk>: refreshes the installed Neo from the new stick (INSTALL CHECK shows the disk). INSTALL UPDATE <disk> FROM USB0:neo-update.tar: from an update file on a flash stick; INSTALL UPDATE FLASH finds the disk and the file itself. Your files and the partitions stay."
                 )
             );
             return;
