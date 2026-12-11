@@ -19,8 +19,14 @@ if [ ! -f "$keys/neo-sb.key" ]; then
     openssl x509 -in "$keys/neo-sb.crt" -outform DER -out "$keys/neo-sb.der"
 fi
 cargo build --release --quiet
-(cd loader && cargo build --release --quiet --target x86_64-unknown-uefi)
 bootfs=$(./scripts/make-bootfs.sh x86_64)
+# Step 657: the loader carries the SHA-256 of Fortress and of the boot image
+# and starts them only if they match, so the signature over the loader
+# covers them too (the chain: shim, loader, Fortress, SYSTEM.sha256).
+NEO_FORTRESS_SHA256=$(sha256sum target/x86_64-unknown-none/release/fortress | cut -d' ' -f1)
+NEO_BOOTFS_SHA256=$(sha256sum "$bootfs" | cut -d' ' -f1)
+export NEO_FORTRESS_SHA256 NEO_BOOTFS_SHA256
+(cd loader && cargo build --release --quiet --target x86_64-unknown-uefi)
 stage=target/secureboot-x86_64
 rm -rf "$stage"
 mkdir -p "$stage"

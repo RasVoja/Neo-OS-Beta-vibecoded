@@ -683,6 +683,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         26 => Some(crate::iostat::listing()),
         28 => Some(crate::syscheck::text()),
         29 => Some(crate::process::last_stop_text()),
+        31 => Some(crate::syscheck::chain_text()),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]

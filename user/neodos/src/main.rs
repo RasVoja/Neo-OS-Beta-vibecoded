@@ -1712,7 +1712,7 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 118] = [
+const COMMANDS: [&str; 120] = [
     "theme",
     "icons",
     "thumb",
@@ -1735,6 +1735,8 @@ const COMMANDS: [&str; 118] = [
     "record",
     "temp",
     "assign",
+    "startup",
+    "secureboot",
     "temphours",
     "restart",
     "reboot",
@@ -2808,12 +2810,12 @@ fn help() {
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it. Keyboard: SETENV SAVE kbd us|sr|cyr (Alt+Shift and the Bar do it themselves).",
         "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ. KIT [letters] tests the Neo Kit list (100000 rows: sort, find, draw).",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
-        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
+        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours. ASSIGN lists every name, as on the Amiga: SYS:, C: (the programs), S: (scripts: DH0:s/ then BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. STARTUP shows what ran at start (BOOT:s/startup-sequence first), STARTUP SKIP leaves your scripts out once.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU DETAILS the registers and return addresses, GURU SAVE writes RAM:guru-report.txt, GURU OFF (or ON) keeps it to one line, GURU STYLE CALM|CLASSIC|QUIET is kept in ENVARC:. On the desk the Grim Reaper window has Continue, Restart, Details and Save report; the next start says the last Guru number once.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2832,12 +2834,12 @@ fn help() {
         "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika u Traci. Tastatura: SETENV SAVE KBD US|SR|CYR (Alt+Shift i Traka to rade same).",
         "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ. KIT [slova] proverava Neo Kit listu (100000 redova: slaganje, traženje, crtanje).",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
-        "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
+        "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate. ASSIGN izlistava sva imena, kao na Amigi: SYS:, C: (programi), S: (skripte: DH0:s/ pa BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. STARTUP pokazuje šta je radilo pri startu (prvo BOOT:s/startup-sequence), STARTUP SKIP jednom preskače tvoje skripte.",
         "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU DETAILS registre i povratne adrese, GURU SAVE piše RAM:guru-report.txt, GURU OFF (ili ON) ga svodi na jedan red, GURU STYLE CALM|CLASSIC|QUIET se čuva u ENVARC:. Na radnom stolu prozor Kosača ima Nastavi, Ponovo, Detalji i Sačuvaj izveštaj; sledeći start jednom kaže poslednji Guru broj.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -4419,7 +4421,7 @@ fn look_menu(keys: &mut Keyboard, hist: &mut History, at_start: bool) {
 /// runs the line; a line that would grow past 250 letters is refused.
 fn expand_and_run(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i64> {
     let mut assigned = [0u8; 256];
-    let text = match temp_assign(text, &mut assigned) {
+    let text = match expand_assigns(text, &mut assigned) {
         Some(n) => core::str::from_utf8(&assigned[..n]).unwrap_or(text),
         None => text,
     };
@@ -5163,6 +5165,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         sound(arg);
     } else if is("gfx") || is("grafika") || is("screen") {
         gfx(arg);
+    } else if is("secureboot") || is("sb") {
+        // SECUREBOOT (step 657): the chain of trust, link by link.
+        print_hw(neo_rt::HW_SECUREBOOT);
     } else if is("syscheck") || is("sistem") {
         // SYSCHECK (step 342): the system volume against its SHA-256 list.
         print_hw(neo_rt::HW_SYSCHECK);
@@ -5204,6 +5209,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         shell.dir(cmd);
     } else if is("assign") {
         assign();
+    } else if is("startup") {
+        startup(arg);
     } else if is("temphours") {
         temphours(arg);
     } else if is("effects") || is("efekti") {
@@ -5488,6 +5495,80 @@ fn effects(arg: &str) {
 
 neo_rt::version!("neodos 0.7 (30.11.2026)");
 
+/// What ran at start (step 656), for STARTUP: one bit per script.
+static START_FLAGS: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
+const START_SYSTEM: u8 = 1;
+const START_DH0: u8 = 2;
+const START_USER: u8 = 4;
+const START_RAD: u8 = 8;
+const START_SKIPPED: u8 = 16;
+
+fn set_start(bit: u8) {
+    START_FLAGS.fetch_or(bit, core::sync::atomic::Ordering::Relaxed);
+}
+
+fn start_flags() -> u8 {
+    START_FLAGS.load(core::sync::atomic::Ordering::Relaxed)
+}
+
+/// The system's S:startup-sequence (BOOT:s/startup-sequence, step 656):
+/// it runs first, quietly, as SYS:S/Startup-Sequence did on the Amiga.
+fn run_system_startup(shell: &mut Shell, hist: &History) {
+    if let Ok(f) = neo_rt::open(VOLUMES[0].1, STARTUP) {
+        let _ = neo_rt::close(f);
+        shell.execute("boot:s/startup-sequence", hist, 0);
+        set_start(START_SYSTEM);
+    }
+}
+
+/// STARTUP: the start order and what ran this time (step 656); STARTUP
+/// SKIP leaves your own scripts out at the next start, once (for a script
+/// that went wrong), STARTUP ON takes that back. Inspired by: the
+/// Startup-Sequence and Early Startup Control (AmigaOS, 1985 and 1990).
+fn startup(arg: &str) {
+    let arg = arg.trim();
+    if arg.eq_ignore_ascii_case("skip") {
+        setenv("SAVE startup skip");
+        println!(
+            "{}",
+            tr(
+                "Pri sledećem startu radi samo sistemska S:startup-sequence; tvoje skripte jednom preskače.",
+                "At the next start only the system's S:startup-sequence runs; yours are left out once."
+            )
+        );
+        return;
+    }
+    if arg.eq_ignore_ascii_case("on") {
+        unsetenv("SAVE startup");
+        return;
+    }
+    let f = start_flags();
+    println!("{}", tr("Redosled pri startu (kao na Amigi):", "The start order (as on the Amiga):"));
+    let rows: [(&str, u8); 4] = [
+        ("BOOT:s/startup-sequence", START_SYSTEM),
+        ("DH0:s/startup-sequence", START_DH0),
+        ("DH0:s/user-startup", START_USER),
+        ("RAD:s/startup-sequence", START_RAD),
+    ];
+    for (i, (name, bit)) in rows.iter().enumerate() {
+        let state = if f & bit != 0 {
+            tr("pokrenuta", "ran")
+        } else if i > 0 && f & START_SKIPPED != 0 {
+            tr("preskočena (STARTUP SKIP)", "left out (STARTUP SKIP)")
+        } else {
+            tr("nema je", "not there")
+        };
+        println!("  {} {:<26}{}", i + 1, name, state);
+    }
+    println!(
+        "{}",
+        tr(
+            "S: je DH0:s/ pa BOOT:s/. STARTUP SKIP jednom preskače tvoje skripte, STARTUP ON to poništava.",
+            "S: is DH0:s/ then BOOT:s/. STARTUP SKIP leaves your scripts out once, STARTUP ON takes it back."
+        )
+    );
+}
+
 #[no_mangle]
 fn neo_main() -> i64 {
     neo_rt::keep_version!();
@@ -5537,23 +5618,47 @@ fn neo_main() -> i64 {
         if var_value(b"lookmenu").is_some_and(|t| t.eq_ignore_ascii_case(b"on")) {
             look_menu(&mut keys, &mut hist, true);
         }
-        if let Ok(f) = neo_rt::open(VOLUMES[1].1, STARTUP) {
-            let _ = neo_rt::close(f);
-            println!("Running {}:{}", VOLUMES[1].0, STARTUP);
-            shell.execute("dh0:s/startup-sequence", &hist, 0);
+        // The system's S:startup-sequence runs first (step 656).
+        run_system_startup(&mut shell, &hist);
+        // STARTUP SKIP: your own scripts are left out once (step 656).
+        let skip = var_value(b"startup").is_some_and(|t| t.eq_ignore_ascii_case(b"skip"));
+        if skip {
+            set_start(START_SKIPPED);
+            println!(
+                "{}",
+                tr(
+                    "STARTUP SKIP: tvoje skripte su ovaj put preskočene (STARTUP pokazuje redosled).",
+                    "STARTUP SKIP: your scripts were left out this once (STARTUP shows the order)."
+                )
+            );
+            unsetenv("SAVE startup");
         }
-        if let Ok(f) = neo_rt::open(VOLUMES[1].1, USER_STARTUP) {
-            let _ = neo_rt::close(f);
-            println!("Running {}:{}", VOLUMES[1].0, USER_STARTUP);
-            shell.execute("dh0:s/user-startup", &hist, 0);
+        if !skip {
+            if let Ok(f) = neo_rt::open(VOLUMES[1].1, STARTUP) {
+                let _ = neo_rt::close(f);
+                println!("Running {}:{}", VOLUMES[1].0, STARTUP);
+                shell.execute("dh0:s/startup-sequence", &hist, 0);
+                set_start(START_DH0);
+            }
+            if let Ok(f) = neo_rt::open(VOLUMES[1].1, USER_STARTUP) {
+                let _ = neo_rt::close(f);
+                println!("Running {}:{}", VOLUMES[1].0, USER_STARTUP);
+                shell.execute("dh0:s/user-startup", &hist, 0);
+                set_start(START_USER);
+            }
         }
+    } else {
+        run_system_startup(&mut shell, &hist);
     }
     // Boot from RAD: (queue item 5, RAD.md), as an Amiga booted from a
     // recoverable RAD: after a reset: its own startup sequence runs last.
-    if let Ok(f) = neo_rt::open(VOLUMES[RAD].1, STARTUP) {
-        let _ = neo_rt::close(f);
-        println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
-        shell.execute("rad:s/startup-sequence", &hist, 0);
+    if start_flags() & START_SKIPPED == 0 {
+        if let Ok(f) = neo_rt::open(VOLUMES[RAD].1, STARTUP) {
+            let _ = neo_rt::close(f);
+            println!("Running {}:{}", VOLUMES[RAD].0, STARTUP);
+            shell.execute("rad:s/startup-sequence", &hist, 0);
+            set_start(START_RAD);
+        }
     }
     // Sonic Weapon's Studio profile, if it was chosen (step 331).
     if var_value(b"sound").is_some_and(|t| t.eq_ignore_ascii_case(b"studio")) {
@@ -6252,34 +6357,86 @@ fn ver(arg: &str) {
     }
 }
 
-/// What `TEMP:` and `T:` stand for (steps 523 to 525).
-const TEMP_PLACE: &[u8] = b"RAM:t/";
+/// The assigns: a short name that stands for a place, as in AmigaOS
+/// (step 655, the owner's wish of 11.12.2026; TEMP: and T: since steps
+/// 523 to 525). Longest names first. `S:` is not here: it is two places
+/// (see `s_place`). Inspired by: the AmigaOS 1.x to 3.x layout and ASSIGN
+/// (Commodore, 1985 to 1992).
+const ASSIGNS: [(&[u8], &[u8], &str, &str); 9] = [
+    (b"EXPANSION:", b"BOOT:expansion/", "drivers for add-on cards", "drajveri za dodatne kartice"),
+    (b"PREFS:", b"BOOT:prefs/", "the settings programs", "programi za podešavanja"),
+    (b"TOOLS:", b"BOOT:tools/", "small tools", "mali alati"),
+    (b"TEMP:", b"RAM:t/", "things made for a moment", "stvari za trenutak"),
+    (b"LIBS:", b"BOOT:libs/", "shared libraries", "deljene biblioteke"),
+    (b"DEVS:", b"BOOT:devs/", "device drivers, keymaps", "drajveri uređaja, rasporedi tastera"),
+    (b"SYS:", b"BOOT:", "the system volume", "sistemski disk"),
+    (b"C:", b"BOOT:bin/", "commands and programs", "naredbe i programi"),
+    (b"L:", b"BOOT:l/", "handlers (RAM:, TEMP:, FAT, NTFS)", "rukovaoci (RAM:, TEMP:, FAT, NTFS)"),
+];
+/// `T:` is `TEMP:`, the short way.
+const T_PLACE: &[u8] = b"RAM:t/";
 /// Where the volume `RAM:` is in VOLUMES.
 const RAM: usize = 2;
 
-/// Writes `text` with every `TEMP:` and `T:` at the start of a word turned
-/// into `RAM:t/`; returns the new length, or None when there was none (or
-/// the line would be too long).
-fn temp_assign(text: &str, out: &mut [u8; 256]) -> Option<usize> {
+/// Where `S:` (the scripts) points for one file: S: is two folders, like
+/// AmigaOS `ASSIGN S: ... ADD`: your DH0:s/ first, then the system's
+/// BOOT:s/. A file only the system has is read from BOOT:s/; anything
+/// else (a new file too) goes to DH0:s/ when there is a disk.
+fn s_place(file: &[u8]) -> &'static [u8] {
+    let name = core::str::from_utf8(file).unwrap_or("");
+    let has = |v: usize| {
+        let mut path = [0u8; 80];
+        let p = b"s/";
+        if name.is_empty() || p.len() + name.len() > path.len() {
+            return false;
+        }
+        path[..2].copy_from_slice(p);
+        path[2..2 + name.len()].copy_from_slice(name.as_bytes());
+        let full = core::str::from_utf8(&path[..2 + name.len()]).unwrap_or("");
+        neo_rt::open(VOLUMES[v].1, full).map(|f| close_after(f, ())).is_ok()
+    };
+    let disk = present(VOLUMES[DH0].1);
+    if disk && !(has(0) && !has(DH0)) {
+        b"DH0:s/"
+    } else {
+        b"BOOT:s/"
+    }
+}
+
+/// Writes `text` with every assign at the start of a word (outside double
+/// quotes) turned into its place; returns the new length, or None when
+/// there was none (or the line would be too long).
+fn expand_assigns(text: &str, out: &mut [u8; 256]) -> Option<usize> {
     let b = text.as_bytes();
-    let (mut i, mut n, mut found) = (0, 0, false);
+    let (mut i, mut n, mut found, mut quoted) = (0, 0, false, false);
     while i < b.len() {
-        let word_start = i == 0 || matches!(b[i - 1], b' ' | b'>' | b'=');
-        let skip = if !word_start {
-            0
-        } else if b.len() >= i + 5 && b[i..i + 5].eq_ignore_ascii_case(b"temp:") {
-            5
-        } else if b.len() >= i + 2 && b[i..i + 2].eq_ignore_ascii_case(b"t:") {
-            2
-        } else {
-            0
-        };
-        if skip > 0 {
-            if n + TEMP_PLACE.len() > out.len() {
+        if b[i] == b'"' {
+            quoted = !quoted;
+        }
+        let word_start = !quoted && (i == 0 || matches!(b[i - 1], b' ' | b'>' | b'='));
+        let mut hit: Option<(usize, &[u8])> = None;
+        if word_start {
+            let rest = &b[i..];
+            for (name, place, _, _) in ASSIGNS {
+                if rest.len() >= name.len() && rest[..name.len()].eq_ignore_ascii_case(name) {
+                    hit = Some((name.len(), place));
+                    break;
+                }
+            }
+            if hit.is_none() && rest.len() >= 2 && rest[..2].eq_ignore_ascii_case(b"t:") {
+                hit = Some((2, T_PLACE));
+            }
+            if hit.is_none() && rest.len() >= 2 && rest[..2].eq_ignore_ascii_case(b"s:") {
+                let file_end = rest[2..].iter().position(|c| *c == b' ' || *c == b'"').map_or(rest.len(), |p| p + 2);
+                hit = Some((2, s_place(&rest[2..file_end])));
+            }
+        }
+        if let Some((skip, place)) = hit {
+            if n + place.len() > out.len() {
                 return None;
             }
-            out[n..n + TEMP_PLACE.len()].copy_from_slice(TEMP_PLACE);
-            n += TEMP_PLACE.len();
+            out[n..n + place.len()].copy_from_slice(place);
+            n += place.len();
             i += skip;
             found = true;
         } else {
@@ -6475,24 +6632,49 @@ fn record(arg: &str) {
 }
 
 /// ASSIGN: the names that stand for a place (steps 523 to 525; the
-/// owner's report of 3.12.2026 looked for `T:` there). Inspired by: ASSIGN
-/// in AmigaDOS (Amiga, 1985).
+/// owner's report of 3.12.2026 looked for `T:` there), and since step 655
+/// the whole AmigaOS-like layout: `C:`, `S:`, `L:`, `LIBS:`, `DEVS:`,
+/// `SYS:`, and the folders Prefs, Tools and Expansion. Inspired by: ASSIGN
+/// in AmigaDOS (Amiga, 1985) and the Workbench 1.3 to 3.1 disk layout.
 fn assign() {
-    println!("Volumes:");
+    println!("{}", tr("Diskovi:", "Volumes:"));
     for (name, dir) in VOLUMES {
         if present(dir) {
             println!("  {}", Volume(name));
         }
     }
-    println!("Assigns:");
-    println!(
-        "  TEMP:    RAM:t/   (also T:; empty after every restart, files older than {} hours cleaned)",
-        temp_hours()
-    );
-    println!("  T:       RAM:t/");
-    if present(VOLUMES[DH0].1) {
-        println!("  ENVARC:  DH0:envarc/   (your kept settings, protected)");
+    println!("{}", tr("Dodele (ASSIGN, kao na Amigi):", "Assigns (as on the Amiga):"));
+    // The order an Amiga user knows: SYS:, C:, S:, L:, LIBS:, DEVS:, then the rest.
+    let order: [&[u8]; 9] = [b"SYS:", b"C:", b"L:", b"LIBS:", b"DEVS:", b"PREFS:", b"TOOLS:", b"EXPANSION:", b"TEMP:"];
+    for (k, want) in order.iter().enumerate() {
+        let Some((name, place, en, srb)) = ASSIGNS.iter().find(|a| a.0 == *want) else { continue };
+        println!(
+            "  {:<11}{:<17}{}",
+            core::str::from_utf8(name).unwrap_or("?"),
+            core::str::from_utf8(place).unwrap_or("?"),
+            tr(srb, en)
+        );
+        if k == 1 {
+            let both = if present(VOLUMES[DH0].1) { "DH0:s/ + BOOT:s/" } else { "BOOT:s/" };
+            println!("  {:<11}{:<17}{}", "S:", both, tr("skripte (Startup-Sequence)", "scripts (Startup-Sequence)"));
+        }
     }
+    println!(
+        "  {:<11}{:<17}{}",
+        "T:",
+        "RAM:t/",
+        tr("isto što i TEMP: (prazno posle restarta)", "the same as TEMP: (empty after every restart)")
+    );
+    if present(VOLUMES[DH0].1) {
+        println!("  {:<11}{:<17}{}", "ENVARC:", "DH0:envarc/", tr("tvoja sačuvana podešavanja", "your kept settings, protected"));
+    }
+    println!(
+        "{}",
+        tr(
+            "TEMP: čisti fajlove starije od TEMPHOURS sati. DIR C: pokazuje programe, TYPE S:startup-sequence skriptu.",
+            "TEMP: cleans files older than TEMPHOURS hours. DIR C: shows the programs, TYPE S:startup-sequence the script."
+        )
+    );
 }
 
 /// TEMPHOURS [n]: how old a file in TEMP: may get before it is cleaned

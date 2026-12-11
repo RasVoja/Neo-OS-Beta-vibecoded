@@ -460,6 +460,9 @@ pub const HW_REAPER_WINDOW: u64 = 29;
 /// GFX MODE (steps 333 to 336): the mode now (measured on an Intel Arc)
 /// and the plan for 1920 x 1080 at the monitor's fastest refresh.
 pub const HW_GFX_MODE: u64 = 30;
+/// `which` for `hardware`: the Secure Boot chain of trust, link by link
+/// (step 657).
+pub const HW_SECUREBOOT: u64 = 31;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

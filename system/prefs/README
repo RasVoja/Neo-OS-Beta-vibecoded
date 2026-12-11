@@ -1,0 +1,5 @@
+Prefs: the settings programs (SYS:Prefs, PREFS:).
+Today: SETENV SAVE in Neo DOS, View > Theme file, the look chooser, LANG.
+Your settings themselves live in ENVARC: (DH0:envarc/).
+Theme Central (step 439) and the Prefs programs come here.
+Inspired by: Workbench Prefs drawer (Commodore, 1990).

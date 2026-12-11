@@ -1,0 +1,6 @@
+LIBS: holds the shared libraries.
+Today every Neo program carries neo-rt, neo-gfx and neo-kit inside it.
+With the Application SDK (1.1) they come here as neo-ui.library (Neo Kit,
+inspired by MUI), neo-rtg.library (screens and cards, inspired by Picasso96
+and CyberGraphX) and neo-ahi.library (sound, inspired by AHI).
+Inspired by: AmigaOS LIBS: and OpenLibrary(), 1985.

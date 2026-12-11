@@ -23,6 +23,12 @@ if [ "$arch" = x86_64 ]; then
         cp "$root/target/user/$triple/release/$prog" "$stage/bin/"
     done
 fi
+# The AmigaOS-like layout of the system volume (step 655): s/ (S:), l/
+# (L:), libs/ (LIBS:), devs/ (DEVS:), prefs/, tools/, expansion/; bin/ is C:.
+layout="s l libs devs prefs tools expansion"
+if [ "$kind" = boot ]; then
+    cp -r "$root"/system/* "$stage/"
+fi
 if [ "$kind" = disk ]; then
     echo "Neo Boing Platinum OS Lite disk DH0: ($arch)" > "$stage/README"
     image="$root/target/disk-$arch.img"
@@ -36,8 +42,10 @@ fi
 if [ "$kind" = disk ]; then
     tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README bin
 else
-    (cd "$stage" && find README bin -type f | sort | xargs sha256sum >SYSTEM.sha256)
-    tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README SYSTEM.sha256 bin
+    # shellcheck disable=SC2086
+    (cd "$stage" && find README bin $layout -type f | sort | xargs sha256sum >SYSTEM.sha256)
+    # shellcheck disable=SC2086
+    tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README SYSTEM.sha256 bin $layout
 fi
 # The disk has room for new files: they are appended after the archive.
 [ "$kind" = disk ] && truncate -s 4M "$image"

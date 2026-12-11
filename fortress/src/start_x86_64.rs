@@ -193,6 +193,8 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     if !cmdline.is_empty() {
         kprintln!("Command line: {}", cmdline);
     }
+    // Step 657: how far the Secure Boot chain reached.
+    crate::syscheck::note_chain(cmdline);
     kprintln!("Clock: {}", clock::describe());
     boot_time("the kernel is up");
     kprintln!("Fortress is up.");

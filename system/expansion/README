@@ -1,0 +1,5 @@
+Expansion: drivers for add-on cards (SYS:Expansion, EXPANSION:).
+On the Amiga, a Zorro card's driver was put here and loaded at start.
+On Neo it will hold Genode driver components for cards the system does
+not know by itself (sound cards, capture cards, special network cards).
+Inspired by: AmigaOS Expansion drawer and BindDrivers (Commodore, 1987).
