@@ -126,8 +126,25 @@ fn port(handle: u64, right: u8) -> Result<alloc::sync::Arc<ipc::Port>, u64> {
     }
 }
 
+/// BREAK, PAUSE and RESUME from Neo DOS (steps 206 and 207): "break 7".
+fn task_words(words: &str) -> alloc::string::String {
+    let mut it = words.split_whitespace();
+    let act = match it.next().unwrap_or("") {
+        "break" => sched::TaskAct::Break,
+        "pause" => sched::TaskAct::Pause,
+        "resume" => sched::TaskAct::Resume,
+        _ => return alloc::string::String::from("BREAK, PAUSE or RESUME <task>\n"),
+    };
+    match it.next().and_then(|n| n.parse::<u64>().ok()) {
+        Some(id) => sched::task_act(id, act),
+        None => alloc::string::String::from("Which task? TASKS lists their numbers.\n"),
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64) -> u64 {
+    // BREAK (step 206): a program asked to stop ends at its next call.
+    sched::end_if_broken();
     let r = match num {
         0 => process::exit(a0 as i64),
         1 => print(a0, a1),
@@ -656,8 +673,9 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // The version is no secret: the display service shows it in About
         // (the owner's report, 30.11.2026).
         // The last stopped program's report (5) is no secret either: the
-        // desk shows it in the Grim Reaper window (step 490).
-        Some(Kind::KeyFocus) if matches!(which, 4 | 5 | 7 | 29) => {
+        // desk shows it in the Grim Reaper window (step 490). The tasks (3)
+        // and the temperature (33) are the Caretaker's (steps 207 to 209).
+        Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
             }
@@ -684,6 +702,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         28 => Some(crate::syscheck::text()),
         29 => Some(crate::process::last_stop_text()),
         31 => Some(crate::syscheck::chain_text()),
+        32 => Some(task_words(&args())),
+        33 => Some(crate::sensors::text()),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]

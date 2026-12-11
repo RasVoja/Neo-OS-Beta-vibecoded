@@ -242,7 +242,8 @@ pub fn chain_text() -> String {
     let _ = writeln!(s, "  {}  1 firmware checks the shim (Microsoft's key)", yes(sb_on));
     let _ = writeln!(s, "  {}  2 shim checks the Neo loader (the Neo key, enrolled as a MOK)", yes(sb_on));
     let _ = writeln!(s, "  {}  3 Neo loader checks Fortress (SHA-256 inside the signed loader)", yes(files));
-    let _ = writeln!(s, "  {}  4 Neo loader checks the boot image BOOT: (SHA-256 inside the signed loader)", yes(files));
+    let _ =
+        writeln!(s, "  {}  4 Neo loader checks the boot image BOOT: (SHA-256 inside the signed loader)", yes(files));
     let whole = check().ok();
     let _ = writeln!(s, "  {}  5 Fortress checks every file of BOOT: against SYSTEM.sha256", yes(whole));
     if !via_loader {

@@ -63,6 +63,7 @@ mod radkeep;
 mod reset;
 mod ring_tests;
 mod sched;
+mod sensors;
 mod smp;
 #[cfg(target_arch = "x86_64")]
 mod start_x86_64;

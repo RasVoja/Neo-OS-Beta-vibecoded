@@ -48,6 +48,14 @@ struct Thread {
     /// Set when the thread runs a program in user mode.
     process: Option<Box<Process>>,
     _stack: Option<Box<[u8]>>,
+    /// Timer ticks it ran (step 206, for TASKS and the Caretaker).
+    ticks: u64,
+    /// The tick it started at.
+    born: u64,
+    /// BREAK n asked it to stop (step 206); it ends at its next kernel call.
+    break_pending: bool,
+    /// PAUSE n (step 207): it does not run until RESUME n.
+    paused: bool,
 }
 
 struct Scheduler {
@@ -77,6 +85,10 @@ pub fn init() {
         kstack_top: 0,
         process: None,
         _stack: None,
+        ticks: 0,
+        born: 0,
+        break_pending: false,
+        paused: false,
     });
     *SCHED.lock() = Some(Scheduler {
         threads: alloc::vec![boot],
@@ -131,6 +143,10 @@ fn spawn_inner(name: &'static str, entry: fn(), process: Option<Box<Process>>) -
         kstack_top: top & !0xF,
         process,
         _stack: Some(stack),
+        ticks: 0,
+        born: TICKS.load(Ordering::Relaxed),
+        break_pending: false,
+        paused: false,
     }));
     id
 }
@@ -174,6 +190,7 @@ pub fn park() {
         schedule();
     }
     arch::irq_restore(irq);
+    end_if_broken();
 }
 
 /// Wakes a parked thread, or makes its next `park` return at once.
@@ -236,6 +253,8 @@ pub fn timer_tick() {
                     }
                 }
                 s.slice_left = s.slice_left.saturating_sub(1);
+                let cur = s.current;
+                s.threads[cur].ticks += 1;
                 // Leave idle at once when someone woke up.
                 let idle = s.threads[s.current].id == s.idle_id;
                 if idle {
@@ -269,11 +288,11 @@ fn schedule() {
         let cur = s.current;
         let idle_id = s.idle_id;
         // Round-robin over ready threads; idle only when nobody else is ready.
-        let ready = |i: &usize| s.threads[*i].state == State::Ready;
+        let ready = |i: &usize| s.threads[*i].state == State::Ready && !s.threads[*i].paused;
         let candidates = (1..=n).map(|i| (cur + i) % n);
         let Some(next) = candidates.clone().filter(ready).find(|&i| s.threads[i].id != idle_id).or_else(|| {
             // The current thread may keep running if it still can.
-            if s.threads[cur].state == State::Running {
+            if s.threads[cur].state == State::Running && !s.threads[cur].paused {
                 Some(cur)
             } else {
                 candidates.filter(ready).next()
@@ -311,21 +330,29 @@ pub fn current_name() -> &'static str {
     SCHED.lock().as_ref().map_or("?", |s| s.threads[s.current].name)
 }
 
-/// One line per thread, for `TASKS` in Neo DOS (step 133): its number,
-/// name, what it is doing and whether it runs a program in user mode.
-/// Inspired by: STATUS in AmigaDOS (Amiga, 1985) and ps (Unix, 1973).
+/// Programs that keep the system going: BREAK and PAUSE leave them alone.
+const SYSTEM_TASKS: [&str; 6] = ["neodos", "display", "keyboard", "console", "terminal", "runner"];
+
+/// One line per task, for `TASKS` in Neo DOS (steps 133 and 206): its
+/// number, name, what it is doing, whether it runs a program in user mode,
+/// the processor time it used and its share since it started.
+/// Inspired by: STATUS and BREAK in AmigaDOS (Amiga, 1985), ps (Unix, 1973).
 pub fn listing() -> alloc::string::String {
     let guard = SCHED.lock();
     let Some(s) = guard.as_ref() else { return alloc::string::String::new() };
     let programs = s.threads.iter().filter(|t| t.process.is_some()).count();
+    let now = TICKS.load(Ordering::Relaxed);
+    let hz = arch::HZ as u64;
     let mut out = alloc::format!(
         "{} processes: {} programs, {} in the kernel\n",
         s.threads.len(),
         programs,
         s.threads.len() - programs
     );
+    out.push_str("Task  Name           State     Kind     CPU s   Share\n");
     for (i, t) in s.threads.iter().enumerate() {
         let state = match t.state {
+            _ if t.paused => "paused",
             _ if i == s.current => "running",
             State::Ready => "ready",
             State::Running => "running",
@@ -333,13 +360,91 @@ pub fn listing() -> alloc::string::String {
             State::Blocked => "waiting",
             State::Dead => "ended",
         };
+        let age = now.saturating_sub(t.born).max(1);
+        let kind = match &t.process {
+            None => "kernel",
+            Some(_) if SYSTEM_TASKS.contains(&t.name) => "system",
+            Some(_) => "program",
+        };
         out.push_str(&alloc::format!(
-            "{:4}  {:<14} {:<9} {}\n",
+            "{:4}  {:<14} {:<9} {:<8} {:>3}.{:02} {:>5}%\n",
             t.id,
             t.name,
             state,
-            if t.process.is_some() { "program" } else { "kernel" }
+            kind,
+            t.ticks / hz,
+            (t.ticks % hz) * 100 / hz,
+            t.ticks * 100 / age
         ));
     }
+    out.push_str("BREAK <task> stops a program, PAUSE <task> and RESUME <task> hold it (programs only).\n");
     out
+}
+
+/// What BREAK, PAUSE and RESUME do (steps 206 and 207).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum TaskAct {
+    Break,
+    Pause,
+    Resume,
+}
+
+/// BREAK, PAUSE or RESUME task `id`; says what happened. Only programs
+/// (not the kernel's own tasks, not the system's services) can be touched.
+pub fn task_act(id: u64, act: TaskAct) -> alloc::string::String {
+    let mut guard = SCHED.lock();
+    let Some(s) = guard.as_mut() else { return alloc::string::String::new() };
+    let cur = s.current;
+    let Some(i) = s.threads.iter().position(|t| t.id == id && t.state != State::Dead) else {
+        return alloc::format!("There is no task {} (TASKS lists them).\n", id);
+    };
+    let t = &mut s.threads[i];
+    if t.process.is_none() {
+        return alloc::format!("Task {} ({}) is part of the kernel; it cannot be stopped.\n", id, t.name);
+    }
+    if SYSTEM_TASKS.contains(&t.name) {
+        return alloc::format!("Task {} ({}) keeps the system going; it is left alone.\n", id, t.name);
+    }
+    if i == cur {
+        return alloc::format!("Task {} is the one asking.\n", id);
+    }
+    match act {
+        TaskAct::Break => {
+            t.break_pending = true;
+            t.paused = false;
+            // Wake it, so it meets the BREAK at once.
+            if matches!(t.state, State::Blocked | State::Sleeping(_)) {
+                t.state = State::Ready;
+            }
+            t.unpark_pending = true;
+            alloc::format!("BREAK sent to task {} ({}); it ends at its next call to the system.\n", id, t.name)
+        }
+        TaskAct::Pause => {
+            t.paused = true;
+            alloc::format!("Task {} ({}) is paused. RESUME {} lets it run again.\n", id, t.name, id)
+        }
+        TaskAct::Resume => {
+            let was = core::mem::replace(&mut t.paused, false);
+            if was {
+                alloc::format!("Task {} ({}) runs again.\n", id, t.name)
+            } else {
+                alloc::format!("Task {} ({}) was not paused.\n", id, t.name)
+            }
+        }
+    }
+}
+
+/// Ends the calling program if BREAK was sent to it (step 206). Called
+/// on every kernel call and when a parked task wakes.
+pub fn end_if_broken() {
+    let broken = {
+        let guard = SCHED.lock();
+        guard.as_ref().is_some_and(|s| {
+            let t = &s.threads[s.current];
+            t.break_pending && t.process.is_some()
+        })
+    };
+    if broken {
+        crate::process::end_by_break();
+    }
 }

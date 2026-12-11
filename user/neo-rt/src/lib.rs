@@ -463,6 +463,12 @@ pub const HW_GFX_MODE: u64 = 30;
 /// `which` for `hardware`: the Secure Boot chain of trust, link by link
 /// (step 657).
 pub const HW_SECUREBOOT: u64 = 31;
+/// `which` for `hardware`: BREAK, PAUSE or RESUME a task, words in the
+/// buffer ("break 7"), steps 206 and 207.
+pub const HW_TASK_ACT: u64 = 32;
+/// `which` for `hardware`: the processor's temperature, its limit and the
+/// last hour (step 208), first line `record temp=<tenths> crit= hour=`.
+pub const HW_SENSORS: u64 = 33;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -901,6 +907,9 @@ pub const HELP_TOPICS: u64 = 31;
 /// The tag of the first-start tutorial's *Coming from* choice (step 367):
 /// a0 0 none, 1 Windows, 2 Mac, 3 Amiga, 4 Linux.
 pub const COMING_FROM: u64 = 32;
+/// Opens the Caretaker on the desk (steps 207 to 209): a0 1 the tasks,
+/// 2 the temperature.
+pub const CARETAKER: u64 = 33;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

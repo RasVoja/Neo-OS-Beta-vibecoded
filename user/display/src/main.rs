@@ -49,6 +49,7 @@ use neo_gfx::dijana;
 use neo_gfx::kit;
 use neo_rt::{Error, Handle};
 
+mod caretaker;
 mod effects;
 mod lang;
 mod notes;
@@ -1624,6 +1625,14 @@ fn lang_box_at() -> Rect {
     (desk_w() - 276, desk_h() - 32, 32, 24)
 }
 static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
+/// The processor's temperature on the Bar (step 209), left of the language
+/// button; a click opens the Caretaker's temperature page.
+/// Inspired by: the CPU temperature in GNOME's and KDE's panels, and the
+/// BeOS Deskbar's replicants (1996).
+fn temp_box_at() -> Rect {
+    (desk_w() - 324, desk_h() - 32, 42, 24)
+}
+static TEMP_CLICKED: AtomicBool = AtomicBool::new(false);
 static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
 
 /// The language button's word: S·E (both), ENG, SRP, СРП.
@@ -1899,6 +1908,8 @@ enum MAct {
     Dos(&'static str, (&'static str, &'static str)),
     /// *Neo SysInfo* (step 422): BENCH's bars, or BENCH run first.
     SysInfo,
+    /// The Caretaker (steps 207 to 209): tasks and temperature.
+    Caretaker,
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
     (
@@ -1907,6 +1918,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(0),
             MAct::Neo(1),
             MAct::SysInfo,
+            MAct::Caretaker,
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
@@ -2046,6 +2058,11 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Neo Kit (lista, gadžeti, ikone)");
             (t, "Neo Kit (list, gadgets, icons)")
+        }
+        MAct::Caretaker => {
+            let mut t = lang::Txt::new();
+            t.push("Domar (zadaci, temperatura)");
+            (t, "Caretaker (tasks, temperature)")
         }
     }
 }
@@ -2318,6 +2335,19 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         s.frame(x, y, w, bh, pal().ink);
         s.rect(x + 9, y + 7, 10, 10, pal().line);
     }
+    // The temperature by the clock (step 209), when the kernel can read it.
+    let temp = caretaker::TEMP.load(Ordering::Relaxed);
+    if temp > 0 {
+        let (x, y, w, bh) = temp_box_at();
+        let h = caretaker::heat(temp, caretaker::CRIT.load(Ordering::Relaxed));
+        s.rect(x, y, w, bh, pal().page);
+        s.frame(x, y, w, bh, pal().line);
+        let mut t = lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{}", temp / 10));
+        let end = s.text(x + 6, y + 4, t.as_str(), 1, heat_colour(h));
+        degree(s, end + 1, y + 4, 1, heat_colour(h));
+        s.text(end + 6, y + 4, "C", 1, heat_colour(h));
+    }
     // The language button (step 615): the desk's language in three letters.
     let (x, y, w, bh) = lang_box_at();
     s.rect(x, y, w, bh, pal().page);
@@ -2494,6 +2524,15 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     KIT_PAGE.store(page == 3, Ordering::Relaxed);
     REAPER_PAGE.store(page == 4, Ordering::Relaxed);
     EXTRA_PAGE.store(0, Ordering::Relaxed);
+    caretaker::PAGE.store(0, Ordering::Relaxed);
+    desk.welcome()
+}
+
+/// The Caretaker in the Welcome window (steps 207 to 209): 1 tasks,
+/// 2 temperature.
+fn show_caretaker(desk: &mut Desk, tab: u64) -> Option<Rect> {
+    show_page(desk, 0);
+    caretaker::PAGE.store(tab, Ordering::Relaxed);
     desk.welcome()
 }
 
@@ -3355,11 +3394,183 @@ fn topics_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), open: Option
     }
 }
 
+/// What a click in the Caretaker hit.
+enum CareHit {
+    Tab(usize),
+    /// A task's row and its button: 0 Hold or Go, 1 Close, 2 Why.
+    Row(caretaker::Task, usize),
+}
+
+/// The Caretaker's tabs, rows and buttons (steps 207 to 209).
+const CARE_TABS: [(&str, &str); 2] = [("Zadaci", "Tasks"), ("Temperatura", "Temperature")];
+const CARE_ROW: i32 = 15;
+fn care_tab_x(k: usize) -> i32 {
+    12 + 128 * k as i32
+}
+fn care_rows_top(y: i32) -> i32 {
+    y + 82
+}
+/// The row buttons: Pause or Resume, Close, Why (x from the window's left, width).
+const CARE_BUTTONS: [(i32, i32); 3] = [(344, 46), (394, 22), (420, 22)];
+
+/// A tiny degree sign (the font has none).
+fn degree(s: &Screen, x: i32, y: i32, scale: i32, c: u32) {
+    s.frame(x, y, 3 * scale, 3 * scale, c);
+}
+
+/// The colour of a temperature: the look's ink while cool, amber when hot,
+/// red at the limit (step 209).
+fn heat_colour(h: u8) -> u32 {
+    match h {
+        0 => pal().ink,
+        1 => pal().accent,
+        2 => 0xD0_90_20,
+        _ => 0xC8_30_30,
+    }
+}
+
+fn caretaker_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Domar · Caretaker");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let tab = caretaker::PAGE.load(Ordering::Relaxed);
+    for (k, (sr, en)) in CARE_TABS.iter().enumerate() {
+        let tx = x + care_tab_x(k);
+        let on = tab == k as u64 + 1;
+        s.rect(tx, y + 40, 120, 20, if on { pal().accent } else { pal().window });
+        s.frame(tx, y + 40, 120, 20, pal().line);
+        s.text(tx + 8, y + 45, lang::pick_one(sr, en).as_str(), 1, if on { pal().page } else { pal().ink });
+    }
+    if tab == 2 {
+        return caretaker_heat(s, (x, y), (w, wh));
+    }
+    let mut buf = [0u8; 4096];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_TASKS, &mut buf).unwrap_or(0).min(buf.len());
+    let (rows, count) = caretaker::tasks(core::str::from_utf8(&buf[..n]).unwrap_or(""));
+    let head = lang::pick_one("Br.  Ime            Stanje    CPU s  Udeo", "No.  Name           State     CPU s Share");
+    s.text(x + 12, y + 66, head.as_str(), 1, pal().muted);
+    let mut kind = 9;
+    for (i, t) in rows[..count].iter().enumerate() {
+        let ry = care_rows_top(y) + CARE_ROW * i as i32;
+        if t.kind != kind {
+            kind = t.kind;
+            s.rect(x + 10, ry - 2, w - 20, 1, pal().line);
+        }
+        let ink = if t.kind == 0 { pal().ink } else { pal().muted };
+        let mut line = lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(
+            &mut line,
+            format_args!(
+                "{:>3}  {:<14} {:<9} {:>3}.{:02} {:>3}%",
+                t.id,
+                t.name(),
+                t.state(),
+                t.cpu / 100,
+                t.cpu % 100,
+                t.share
+            ),
+        );
+        s.text(x + 12, ry, line.as_str(), 1, ink);
+        for (k, (bx, bw)) in CARE_BUTTONS.iter().enumerate() {
+            if k < 2 && t.kind != 0 {
+                continue;
+            }
+            let word = match k {
+                0 if t.paused => lang::pick_one("Dalje", "Go"),
+                0 => lang::pick_one("Stani", "Hold"),
+                1 => lang::pick_one("X", "X"),
+                _ => lang::pick_one("?", "?"),
+            };
+            s.frame(x + bx, ry - 2, *bw, 14, pal().line);
+            s.text(x + bx + 4 - (k > 0) as i32, ry, word.as_str(), 1, pal().ink);
+        }
+    }
+    if count == 0 {
+        s.text(x + 16, y + 90, "TASKS?", 1, pal().muted);
+    }
+}
+
+/// The temperature tab (steps 208 and 209): the number, the limit and the
+/// last hour as bars, one a minute.
+fn caretaker_heat(s: &Screen, (x, y): (i32, i32), (w, _wh): (i32, i32)) {
+    let mut buf = [0u8; 2048];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_SENSORS, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let (temp, crit, hour) = caretaker::sensors(text);
+    if temp == 0 {
+        // No sensor this kernel reads here: the kernel's own words.
+        // Each line wrapped at a space, 54 letters a row.
+        let mut row = 0;
+        for l in text.lines().filter(|l| !l.starts_with("record ")) {
+            let mut rest = l;
+            while !rest.is_empty() && row < 9 {
+                let cut = if rest.chars().count() <= 54 {
+                    rest.len()
+                } else {
+                    rest.char_indices().filter(|(k, c)| *k <= 54 && *c == ' ').last().map_or(54, |(k, _)| k)
+                };
+                s.text(x + 16, y + 72 + 16 * row, &rest[..cut], 1, if row == 0 { pal().ink } else { pal().muted });
+                rest = rest[cut..].trim_start();
+                row += 1;
+            }
+        }
+        return;
+    }
+    let h = caretaker::heat(temp, crit);
+    let mut num = lang::Txt::new();
+    let _ = core::fmt::Write::write_fmt(&mut num, format_args!("{}.{}", temp / 10, temp % 10));
+    let end = s.text(x + 16, y + 70, num.as_str(), 3, heat_colour(h));
+    degree(s, end + 2, y + 70, 2, heat_colour(h));
+    s.text(end + 12, y + 70, "C", 3, heat_colour(h));
+    let mut lim = lang::Txt::new();
+    let _ = core::fmt::Write::write_fmt(
+        &mut lim,
+        format_args!("{} {} C", lang::pick_one("granica", "limit").as_str(), crit / 10),
+    );
+    s.text(x + 200, y + 72, lim.as_str(), 1, pal().muted);
+    let words = match h {
+        0 => ("Hladno.", "Cool."),
+        1 => ("Toplo, u redu.", "Warm, fine."),
+        2 => ("Vruće: pogledaj ventilatore i prašinu.", "Hot: check the fans and the dust."),
+        _ => ("Na granici: procesor sam usporava.", "At its limit: the processor slows down."),
+    };
+    s.text(x + 200, y + 88, lang::pick_one(words.0, words.1).as_str(), 1, heat_colour(h));
+    // The last hour: 60 bars from 20 °C to the limit.
+    let (gx, gy, gw, gh) = (x + 16, y + 112, w - 32, 128);
+    s.frame(gx, gy, gw, gh, pal().line);
+    let lo = 200u64;
+    let hi = crit.max(lo + 10);
+    for (i, v) in hour.iter().enumerate() {
+        let v = *v as u64;
+        if v == 0 {
+            continue;
+        }
+        let bh = ((v.clamp(lo, hi) - lo) * (gh as u64 - 4) / (hi - lo)) as i32;
+        let bx = gx + 2 + i as i32 * (gw - 4) / caretaker::HOUR as i32;
+        s.rect(
+            bx,
+            gy + gh - 2 - bh,
+            ((gw - 4) / caretaker::HOUR as i32 - 1).max(1),
+            bh,
+            heat_colour(caretaker::heat(v, crit)),
+        );
+    }
+    s.text(
+        gx + 4,
+        gy + gh + 2,
+        lang::pick_one("poslednji sat, jedan stubić u minutu", "the last hour, one bar a minute").as_str(),
+        1,
+        pal().muted,
+    );
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
     let page = TOUR_PAGE.load(Ordering::Relaxed);
     if (1..=TOUR_PAGES).contains(&page) {
         return tour(s, (x, y), page);
+    }
+    if caretaker::PAGE.load(Ordering::Relaxed) != 0 {
+        return caretaker_page(s, (x, y), (w, wh));
     }
     match EXTRA_PAGE.load(Ordering::Relaxed) {
         0 => {}
@@ -3797,6 +4008,33 @@ impl Desk {
         Some(self.windows[self.hit(p)?].filter(|w| w.content.is_none())?.at)
     }
 
+    /// A click in the Caretaker (steps 207 to 209): a tab, or a row's button.
+    fn care_click(&self, (px, py): (i32, i32)) -> Option<CareHit> {
+        let tab = caretaker::PAGE.load(Ordering::Relaxed);
+        if tab == 0 || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        if (y + 40..y + 60).contains(&py) {
+            return (0..CARE_TABS.len())
+                .find(|&k| (x + care_tab_x(k)..x + care_tab_x(k) + 120).contains(&px))
+                .map(CareHit::Tab);
+        }
+        if tab != 1 {
+            return None;
+        }
+        let i = (py - care_rows_top(y) + 2).div_euclid(CARE_ROW);
+        let k = CARE_BUTTONS.iter().position(|(bx, bw)| (x + bx..x + bx + bw).contains(&px))?;
+        let mut buf = [0u8; 4096];
+        let n = neo_rt::hardware(FOCUS, neo_rt::HW_TASKS, &mut buf).unwrap_or(0).min(buf.len());
+        let (rows, count) = caretaker::tasks(core::str::from_utf8(&buf[..n]).unwrap_or(""));
+        if !(0..count as i32).contains(&i) {
+            return None;
+        }
+        let t = rows[i as usize];
+        (k == 2 || t.kind == 0).then_some(CareHit::Row(t, k))
+    }
+
     /// A *Coming from* button on the tour's last page (step 367).
     fn from_button(&self, (px, py): (i32, i32)) -> Option<usize> {
         if TOUR_PAGE.load(Ordering::Relaxed) != TOUR_PAGES {
@@ -4224,6 +4462,16 @@ impl Desk {
         if pressed & 1 != 0 && (tx..tx + tw).contains(&px) && (ty..ty + th).contains(&py) {
             // The time: Dijana says the date (step 615).
             CLOCK_CLICKED.store(true, Ordering::Relaxed);
+            return None;
+        }
+        let (cx, cy, cw, ch) = temp_box_at();
+        if pressed & 1 != 0
+            && caretaker::TEMP.load(Ordering::Relaxed) > 0
+            && (cx..cx + cw).contains(&px)
+            && (cy..cy + ch).contains(&py)
+        {
+            // The temperature: the Caretaker's page for it (step 209).
+            TEMP_CLICKED.store(true, Ordering::Relaxed);
             return None;
         }
         let (gx, gy, gw, gh) = lang_box_at();
@@ -5087,6 +5335,13 @@ fn neo_main() -> i64 {
                                     dog.say("Reč dana i ostale reči.", "Word of the day and more.");
                                     add(union(dog_at(), bubble_at()));
                                 }
+                                Some(MAct::Caretaker) => {
+                                    if let Some(r) = show_caretaker(&mut desk, 1) {
+                                        add(r);
+                                    }
+                                    dog.say("Domar: ko radi i koliko.", "The Caretaker: who works, and how much.");
+                                    add(union(dog_at(), bubble_at()));
+                                }
                                 Some(MAct::Kit) => {
                                     // The Neo Kit (step 222): 100 000 rows.
                                     if let Some(r) = show_page(&mut desk, 3) {
@@ -5356,6 +5611,40 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // The Caretaker (steps 207 to 209): tabs, Hold or Go,
+                    // Close (BREAK) and Why, typed into Neo DOS.
+                    if let Some(hit) = desk.care_click(p).filter(|_| clicked) {
+                        match hit {
+                            CareHit::Tab(k) => caretaker::PAGE.store(k as u64 + 1, Ordering::Relaxed),
+                            CareHit::Row(t, k) if k < 2 => {
+                                let word: &[u8] = match (k, t.paused) {
+                                    (0, true) => b"resume ",
+                                    (0, false) => b"pause ",
+                                    _ => b"break ",
+                                };
+                                let mut num = lang::Txt::new();
+                                let _ = core::fmt::Write::write_fmt(&mut num, format_args!("{}", t.id));
+                                for b in core::iter::once(0x18)
+                                    .chain(word.iter().copied())
+                                    .chain(num.as_str().bytes())
+                                    .chain(core::iter::once(b'\r'))
+                                {
+                                    let _ = neo_rt::type_to_console(FOCUS, b);
+                                }
+                            }
+                            CareHit::Row(t, _) => {
+                                let (sr, en) = caretaker::why(&t);
+                                dog.say(sr, en);
+                                dog.wake();
+                                add(union(dog_at(), bubble_at()));
+                            }
+                        }
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // *Coming from* (step 367): Neo DOS keeps the choice.
                     if let Some(k) = desk.from_button(p).filter(|_| clicked) {
                         COMING_FROM.store(k as u64 + 1, Ordering::Relaxed);
@@ -5515,6 +5804,11 @@ fn neo_main() -> i64 {
                     if LANG_CLICKED.swap(false, Ordering::Relaxed) {
                         next_language(&mut desk, &mut dog);
                         add(full_at());
+                    }
+                    if TEMP_CLICKED.swap(false, Ordering::Relaxed) {
+                        if let Some(r) = show_caretaker(&mut desk, 2) {
+                            add(r);
+                        }
                     }
                     if CLOCK_CLICKED.swap(false, Ordering::Relaxed) {
                         let (sr, en) = date_words(neo_rt::clock());
@@ -5724,6 +6018,11 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::CARETAKER => {
+                    if let Some(r) = show_caretaker(&mut desk, m.a0.clamp(1, 2)) {
+                        add(r);
+                    }
+                }
                 neo_rt::COMING_FROM => {
                     COMING_FROM.store(m.a0.min(4), Ordering::Relaxed);
                     if TOUR_PAGE.load(Ordering::Relaxed) == TOUR_PAGES {
@@ -5852,6 +6151,29 @@ fn neo_main() -> i64 {
         }
         if notes::tick(20) {
             add(full_at());
+        }
+        // The temperature by the clock (step 209), every five seconds; the
+        // Caretaker's page every two. Dijana fans herself once when it is hot.
+        if desk.turns % 250 == 1 {
+            if caretaker::poll(FOCUS) {
+                add(temp_box_at());
+            }
+            let h = caretaker::heat(caretaker::TEMP.load(Ordering::Relaxed), caretaker::CRIT.load(Ordering::Relaxed));
+            if h >= 2 && caretaker::FANNED.swap(1, Ordering::Relaxed) == 0 {
+                dog.say(
+                    "Uf, vruće mi je! Mašem lepezom. Klik na stepene.",
+                    "Phew, it is hot! I fan myself. Click the degrees.",
+                );
+                dog.wake();
+                add(union(dog_at(), bubble_at()));
+            } else if h < 2 {
+                caretaker::FANNED.store(0, Ordering::Relaxed);
+            }
+        }
+        if caretaker::PAGE.load(Ordering::Relaxed) != 0 && desk.turns % 100 == 50 {
+            if let Some(r) = desk.refresh_welcome() {
+                add(r);
+            }
         }
         // The Gadgets tab (step 223): its ProgressBar fills, five times a second.
         if KIT_PAGE.load(Ordering::Relaxed) && KIT_TAB.load(Ordering::Relaxed) == 1 {

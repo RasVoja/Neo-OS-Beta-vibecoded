@@ -513,6 +513,12 @@ impl Shell {
     }
 
     fn run(&mut self, name: &str) {
+        // `RUN prog &` (step 206): started in the background, as AmigaDOS
+        // RUN did; TASKS shows it, BREAK <task> stops it.
+        let (name, back) = match name.trim_end().strip_suffix('&') {
+            Some(n) => (n.trim_end(), true),
+            None => (name, false),
+        };
         let Some(f) = self.find_program(name) else {
             match did_you_mean(name) {
                 Some(c) => {
@@ -536,6 +542,13 @@ impl Shell {
             return;
         };
         match neo_rt::spawn(f, VOLUMES[self.current].1) {
+            Ok(id) if back => println!(
+                "[{} {}] {} ({})",
+                tr("Zadatak", "Task"),
+                id,
+                name,
+                tr("radi u pozadini; TASKS, BREAK", "runs in the background; TASKS, BREAK")
+            ),
             Ok(id) => match neo_rt::wait(id) {
                 Ok(STOPPED_CODE) => {
                     println!("{} was stopped by the system; Neo DOS carries on", name);
@@ -1712,7 +1725,7 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 120] = [
+const COMMANDS: [&str; 125] = [
     "theme",
     "icons",
     "thumb",
@@ -1737,6 +1750,11 @@ const COMMANDS: [&str; 120] = [
     "assign",
     "startup",
     "secureboot",
+    "break",
+    "pause",
+    "resume",
+    "sensors",
+    "caretaker",
     "temphours",
     "restart",
     "reboot",
@@ -2425,6 +2443,39 @@ fn mount(arg: &str, dismount: bool) {
     }
 }
 
+/// BREAK, PAUSE and RESUME <task> (steps 206 and 207): asks the kernel to
+/// stop, hold or let go a program by its number from TASKS. Inspired by:
+/// BREAK in AmigaDOS (Amiga, 1985) and kill -STOP / -CONT (Unix).
+fn task_act(word: &str, arg: &str) {
+    let arg = arg.trim();
+    if arg.is_empty() || arg.len() > 20 {
+        println!(
+            "{} <task>  ({})",
+            match word {
+                "break" => "BREAK",
+                "pause" => "PAUSE",
+                _ => "RESUME",
+            },
+            tr("TASKS daje brojeve", "TASKS gives the numbers")
+        );
+        return;
+    }
+    let mut buf = [0u8; 512];
+    let mut n = 0;
+    for part in [word.as_bytes(), b" ", arg.as_bytes()] {
+        buf[n..n + part.len()].copy_from_slice(part);
+        n += part.len();
+    }
+    match neo_rt::hardware(KEYBOARD, neo_rt::HW_TASK_ACT, &mut buf) {
+        Ok(n) => {
+            for l in core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("?").lines() {
+                println!("{}", l);
+            }
+        }
+        Err(e) => println!("Cannot ask the kernel ({:?})", e),
+    }
+}
+
 fn hardware(which: u64, name: &str) {
     let mut buf = [0u8; 12288];
     match neo_rt::hardware(KEYBOARD, which, &mut buf) {
@@ -2815,7 +2866,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the tasks with their processor time (BREAK <task> stops a program, PAUSE and RESUME hold it), SENSORS the processor's temperature, CARETAKER both on the desk, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU DETAILS the registers and return addresses, GURU SAVE writes RAM:guru-report.txt, GURU OFF (or ON) keeps it to one line, GURU STYLE CALM|CLASSIC|QUIET is kept in ENVARC:. On the desk the Grim Reaper window has Continue, Restart, Details and Save report; the next start says the last Guru number once.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2839,7 +2890,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) zadaci sa vremenom procesora (BREAK <zadatak> zaustavlja program, PAUSE i RESUME ga drže), SENSORS temperatura procesora, CARETAKER (DOMAR) oba na radnom stolu, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU DETAILS registre i povratne adrese, GURU SAVE piše RAM:guru-report.txt, GURU OFF (ili ON) ga svodi na jedan red, GURU STYLE CALM|CLASSIC|QUIET se čuva u ENVARC:. Na radnom stolu prozor Kosača ima Nastavi, Ponovo, Detalji i Sačuvaj izveštaj; sledeći start jednom kaže poslednji Guru broj.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -5181,6 +5232,32 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         grab(arg);
     } else if is("record") {
         record(arg);
+    } else if is("sensors") || is("senzori") {
+        // SENSORS (step 208): the processor's temperature and the last hour.
+        print_hw(neo_rt::HW_SENSORS);
+        if arg.trim().eq_ignore_ascii_case("show") && !neo_rt::tell_desk(neo_rt::CARETAKER, 2, 0) {
+            println!("{}", tr("Nema radnog stola.", "There is no desk."));
+        }
+    } else if is("caretaker") || is("domar") {
+        // CARETAKER (step 207): the tasks on the desk; TASKS here.
+        let tab = if arg.trim().eq_ignore_ascii_case("temp") { 2 } else { 1 };
+        if neo_rt::tell_desk(neo_rt::CARETAKER, tab, 0) {
+            println!(
+                "{}",
+                tr(
+                    "Domar je na radnom stolu: zadaci i temperatura. Ovde: TASKS, SENSORS.",
+                    "The Caretaker is on the desk: tasks and temperature. Here: TASKS, SENSORS."
+                )
+            );
+        } else {
+            hardware(neo_rt::HW_TASKS, "TASKS");
+        }
+    } else if is("break") {
+        task_act("break", arg);
+    } else if is("pause") {
+        task_act("pause", arg);
+    } else if is("resume") {
+        task_act("resume", arg);
     } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
@@ -6666,7 +6743,12 @@ fn assign() {
         tr("isto što i TEMP: (prazno posle restarta)", "the same as TEMP: (empty after every restart)")
     );
     if present(VOLUMES[DH0].1) {
-        println!("  {:<11}{:<17}{}", "ENVARC:", "DH0:envarc/", tr("tvoja sačuvana podešavanja", "your kept settings, protected"));
+        println!(
+            "  {:<11}{:<17}{}",
+            "ENVARC:",
+            "DH0:envarc/",
+            tr("tvoja sačuvana podešavanja", "your kept settings, protected")
+        );
     }
     println!(
         "{}",
