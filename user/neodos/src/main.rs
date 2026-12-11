@@ -1654,7 +1654,7 @@ impl Shell {
             return;
         };
         for line in script.lines() {
-            let line = line.trim();
+            let line = strip_comment(line).trim();
             if line.is_empty() || line.starts_with(';') {
                 continue;
             }
@@ -6548,4 +6548,20 @@ fn temphours(arg: &str) {
         }
         _ => println!("TEMPHOURS takes hours from 1 to 8760 (a year)."),
     }
+}
+
+/// A script line without its comment: `;` after a space, outside double
+/// quotes, starts a comment to the end of the line (as in AmigaDOS scripts).
+fn strip_comment(line: &str) -> &str {
+    let mut quoted = false;
+    let mut prev_space = true;
+    for (i, c) in line.char_indices() {
+        match c {
+            '"' => quoted = !quoted,
+            ';' if !quoted && prev_space => return &line[..i],
+            _ => {}
+        }
+        prev_space = c == ' ' || c == '\t';
+    }
+    line
 }
