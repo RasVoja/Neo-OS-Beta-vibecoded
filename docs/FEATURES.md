@@ -45,7 +45,7 @@ Rule for the tags: anything that does not need Neo hardware is **[lite]** and ca
 - Genode on seL4 trial: an unchanged Neo program runs as a Genode component; the `neo_ports` server.
 - Contributor guide, twelve starter tasks, GPLv3-or-later.
 - Dijana's Bin: DELETE keeps a copy in the Bin (BIN, RESTORE, EMPTYBIN); NVMe disks: a Neo disk or a blank disk is written as DH0:, other disks are never written (memory disk instead); USB 3 hubs.
-- Bluetooth adapters found and named (driver comes next, see [BLUETOOTH.md](BLUETOOTH.md)).
+- Bluetooth adapters found and named (driver in steps 627 and 628, see [BLUETOOTH.md](BLUETOOTH.md)).
 - Every processor has a block of its own (its number, TSS and syscall stack), step 126.
 - Windows and screens (steps 127 to 130): every window keeps a picture of its own, so dragging only moves it; the screen box (or Neo+F) makes a window a screen of its own, scaled up sharp on black, whose title bar is pulled down to show the desk above it, and the depth box (or Neo+M) sends it behind the desk; minimized windows slide into their Bar button and back out. *Inspired by: AmigaOS screens, the depth gadget and Amiga+M/N (Amiga, 1985); the minimize animation of Windows 95 (PC, 1995).*
 - Screen recorder and `TEMP:` (steps 520 to 525, 2 December 2026): `GRAB` takes a picture of the screen, `RECORD 60` records it while you work (a kernel thread, up to 10 pictures a second, QOI files), `scripts/rec-to-video.sh` makes an MP4; `TEMP:` (`T:`) is `RAM:t/`, empty after every restart, files older than 24 hours cleaned away by themselves, `TEMP CLEAN` empties it now. USB sticks with FAT32/exFAT, keys on the desk and video encoding come next ([SCREEN-RECORDER.md](SCREEN-RECORDER.md)). *Inspired by: `T:` in AmigaOS (Amiga, 1985), Grabbit (Amiga, 1987), Shift-Cmd-5 (macOS, 2018), the QOI format (2021).*
@@ -396,6 +396,18 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Root Sounds** pack: songs and credits from Root Label / LTDFM Music Global, a separate non-GPL package outside the base ISO, only with the label's written permission; can be switched off or removed.
 - Coded 3 December 2026 (steps 382 to 384): the three backdrops *Roots*, *Vinyl* and *Sound system* (Neo menu › Backdrop), Roots icons in the Neo menu, the **Gramophone** tile with a turning record and tonearm (Neo menu › Gramophone, in any look), Dijana Roots who nods on the beat, and an empty guest slot. No sound yet (no audio driver). After the owner's test: the Gramophone stays in every look, and every desk tile moves by its title strip.
 - Coding steps 382 to 388, about 7 person-months ([RASTA-THEME.md](RASTA-THEME.md)).
+
+### Network, Bluetooth, HDR, printing, fonts, Wayland and the newest chips (added 10 December 2026)
+
+- **Wired network and Wi-Fi [lite]:** Ethernet (Intel I21x/I22x, Realtek RTL8111/8125) and Wi-Fi (Intel, MediaTek, Realtek; WPA2 and WPA3), x86_64 first, the Pi 5 later (drivers: step 625); a **Wi-Fi box** (step 626) on the Bar and in Settings › Network, Neo DOS `NET` and `WIFI`. *Inspired by: AmiTCP (Amiga, 1994), iwd (Intel, Linux, 2018), Mac OS AirPort menu (Apple, 1999).*
+- **Full Bluetooth [lite]:** the adapters already found start to work: keyboards, mice, game pads, headphones (A2DP, HFP), media keys, file sending; Settings › Bluetooth and a Bar icon. *Inspired by: BlueZ (Linux, 2001), Mac OS X Bluetooth Setup Assistant (Apple, 2002).*
+- **HDR [lite]:** the HDR profile of Neo RTG on HDR10 and HLG monitors, the desk mapped into HDR at the white level you choose, Settings › Screen › HDR. *Inspired by: Windows HDR (2017), KDE Plasma HDR (2024), macOS EDR (Apple, 2019).*
+- **PCL printing [lite]:** laser printers that do not speak IPP Everywhere get PCL 5 and PCL 6 over USB or the network, as a `PRT:` icon. *Inspired by: HP PCL (Hewlett-Packard, 1984), Amiga `DEVS:printers` (1985), CUPS (1999).*
+- **Base fonts [lite]:** DejaVu and Liberation (metric-compatible with Arial, Times New Roman, Courier New), with Serbian Cyrillic and Latin and the Serbian italic б, г, д, п, т; Settings › Fonts. *Inspired by: DejaVu (2004), Liberation (Red Hat, 2007), Amiga `FONTS:` (1985).*
+- **Wayland in the Linux box [lite]:** Linux programs as Neo windows through Wayland, Xwayland for older X11 programs. *Inspired by: Wayland (Linux, 2008), Xwayland (2014).*
+- **Tuned for the newest chips [lite]:** profiles per chip for the newest Intel and AMD processors (x86-64 v2/v3/v4, AVX-512, AVX10, AMX only after a CPUID check) and Neo RTG profiles for the newest graphics cards (Arc B580 first). *Inspired by: x86-64 microarchitecture levels (2020), CachyOS (2021), Picasso96 (Amiga, 1996).*
+- Coding steps 626 to 634, about 17 person-months ([ROADMAP-1.0.md](ROADMAP-1.0.md)).
+
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 
