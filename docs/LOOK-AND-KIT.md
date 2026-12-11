@@ -30,9 +30,9 @@ After step 221 ([MORPHOS.md](MORPHOS.md)):
 | 223 | ToolBar, ProgressBar, PieChart and bar charts **First slice done (11 December 2026)**: `neo_gfx::gadgets`, Help › Neo Kit › Gadgets, `KIT GADGETS`. |
 | 224 | The theme file: one JSON format, applied live to Neo Kit; GTK and Qt themes generated from it **First slice done (11 December 2026)**: `neo_gfx::theme` (13 colours, border, bevel), `THEME LOAD` puts it on the desk live; GTK and Qt next. |
 | 225 | Neo icons: the 16-colour core palette, the vector source, the four sizes, hover glow, high-contrast set **First slice done (11 December 2026)**: `neo_gfx::icons`, eight icons, Help › Neo Kit › Icons, `ICONS`. |
-| 226 | Thumbnails as icons through Datatypes, in a sandbox, with a cache |
+| 226 | Thumbnails as icons through Datatypes, in a sandbox, with a cache **First slice done (11 December 2026)**: `neo_gfx::datatypes` (a file's kind from its first bytes), the Drawer (`DRAWER <volume:>`, a window of Neo DOS's own: a QOI picture shows its thumbnail from the cache of step 302, a text its first lines, a program the Neo DOS icon), `DATATYPE <file>`; the files are read in Neo DOS, never in the desk |
 | 227 | The notification server (also for Linux box programs through the freedesktop interface) **First slice done (11 December 2026)**: `NOTIFY`, a box top right for 5 s, Neo › Notifications keeps the last eight; freedesktop next. |
-| 228 | Iconify to the desk; `SSH:` and `sftp://` mounted as a disk icon |
+| 228 | Iconify to the desk; `SSH:` and `sftp://` mounted as a disk icon **First slice done (11 December 2026)**: Window › Iconify to the desk (and the right-click menu), `ICONIFY` and `ICONIFY BACK`; the icon is a small copy of the window, a double click brings it back; `SSH:` comes with the network stack |
 
 About **11 person-months**: gadget classes 4, theme file 2, icons 2 (mostly drawing), thumbnails 1, notification server 1, iconify and SSH 1.
 

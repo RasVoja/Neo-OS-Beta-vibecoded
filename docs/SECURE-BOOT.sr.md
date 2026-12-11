@@ -40,8 +40,14 @@ dižu se odmah. Potpisan je samo naš loader.
 
 ## Nije urađeno / ograničenja
 
-- Fortress nije potpisan ni merenje; proverava se samo loader (hash Fortress-a
-  još ne).
+- Od koraka 657 (11. decembar 2026) loader nosi SHA-256 fajlova
+  `boot/fortress` i `boot/bootfs.tar` (upisuje ih build, pa ih pokriva
+  potpis) i ne pokreće ništa što se ne slaže; Tvrđava proverava svaki fajl
+  na `BOOT:` prema `SYSTEM.sha256`, koji je unutar proverene slike.
+  `SECUREBOOT` u Neo DOS-u pokazuje lanac kariku po kariku; zapis pri startu
+  kaže *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.* Test
+  menja sliku posle potpisa i očekuje da je loader odbije.
+- Još nije mereno u TPM (korak 641).
 - Probano samo u QEMU-u. Računar može da pokaže drugačiji MOK ekran; ako upis
   ne uspe, isključi Secure Boot u BIOS-u i koristi običan ISO.
 - Samo UEFI; BIOS računari nemaju Secure Boot.

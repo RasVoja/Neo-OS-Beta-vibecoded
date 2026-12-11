@@ -43,8 +43,15 @@ key start straight away. Only our loader is signed by it.
 
 ## Not done / limits
 
-- Fortress itself is not signed or measured; only the loader is checked.
-  The loader does not check Fortress's hash yet.
+- Since step 657 (11 December 2026) the loader carries the SHA-256 of
+  `boot/fortress` and `boot/bootfs.tar` (baked in by the build, so the
+  signature covers them) and starts nothing that does not match; Fortress
+  checks every file of `BOOT:` against `SYSTEM.sha256`, which is inside the
+  checked boot image. `SECUREBOOT` in Neo DOS shows the chain link by link;
+  the start log says *Secure Boot: on; shim, loader, Fortress and BOOT: all
+  checked.* The test changes the boot image after signing and expects the
+  loader to refuse it.
+- Not measured into a TPM yet (step 641).
 - Tested in QEMU only. A PC may show a different MOK screen; if enrolling
   fails, switch Secure Boot off in the BIOS and use the normal ISO.
 - UEFI only; BIOS PCs have no Secure Boot.

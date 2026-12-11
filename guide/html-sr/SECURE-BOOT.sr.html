@@ -72,8 +72,16 @@ self-test prolazi, bez njega Fortress se ne pokreće.</li>
 </ul>
 <h2 id="nije-urađeno--ograničenja">Nije urađeno / ograničenja</h2>
 <ul>
-<li>Fortress nije potpisan ni merenje; proverava se samo loader (hash
-Fortress-a još ne).</li>
+<li>Od koraka 657 (11. decembar 2026) loader nosi SHA-256 fajlova
+<code>boot/fortress</code> i <code>boot/bootfs.tar</code> (upisuje ih
+build, pa ih pokriva potpis) i ne pokreće ništa što se ne slaže; Tvrđava
+proverava svaki fajl na <code>BOOT:</code> prema
+<code>SYSTEM.sha256</code>, koji je unutar proverene slike.
+<code>SECUREBOOT</code> u Neo DOS-u pokazuje lanac kariku po kariku;
+zapis pri startu kaže <em>Secure Boot: on; shim, loader, Fortress and
+BOOT: all checked.</em> Test menja sliku posle potpisa i očekuje da je
+loader odbije.</li>
+<li>Još nije mereno u TPM (korak 641).</li>
 <li>Probano samo u QEMU-u. Računar može da pokaže drugačiji MOK ekran;
 ako upis ne uspe, isključi Secure Boot u BIOS-u i koristi običan
 ISO.</li>
