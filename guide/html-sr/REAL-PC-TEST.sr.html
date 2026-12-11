@@ -2246,6 +2246,122 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4an-amigaos-raspored-start-skripte-secure-boot-lanac-zadaci-domar-temperatura-fioka-ikona-na-stolu-dolaziš-sa-11-decembar-2026-koraci-655-do-657-206-do-209-226-228-368">4an.
+AmigaOS raspored, start skripte, Secure Boot lanac, zadaci, Domar,
+temperatura, Fioka, ikona na stolu, Dolaziš sa (11. decembar 2026,
+koraci 655 do 657, 206 do 209, 226, 228, 368)</h2>
+<p>Stik ne treba, osim za stavku 14 (Secure Boot stik, po želji).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>ASSIGN</code></td>
+<td>diskovi, pa <em>SYS:, C:, S:, L:, LIBS:, DEVS:, PREFS:, TOOLS:,
+EXPANSION:, TEMP:, T:</em> svaki sa svojim mestom, kao na Amigi;
+slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR C:</code>, pa <code>TYPE S:startup-sequence</code>, pa
+<code>TYPE LIBS:README</code></td>
+<td>programi; sistemska start skripta (komentari); šta će biti u
+LIBS:</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>STARTUP</code></td>
+<td><em>1 BOOT:s/startup-sequence ran</em>, pa tvoje DH0: skripte
+(<em>not there</em> ako ih nisi pravio)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SECUREBOOT</code></td>
+<td><em>Secure Boot: not used (started by GRUB, the normal stick)</em> i
+pet karika, samo karika 5 <em>yes</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SENSORS</code></td>
+<td><strong>temperatura Threadrippera</strong> (<em>AMD Zen Tctl
+(SMN)</em>) i po red za svaki CCD; <strong>slika molim</strong>: ako
+piše <em>No temperature sensor</em>, javi</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Pogledaj Bar, levo od dugmeta za jezik</td>
+<td>stepeni (npr. <em>45°C</em>), crno dok je hladno, narandžasto kad je
+vruće; klikni</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Traka menija › Neo › <em>Domar</em></td>
+<td>kartica <em>Zadaci</em>: prvo tvoji programi, pa <em>system</em>, pa
+<em>kernel</em>, sa CPU sekundama i udelom; slika</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>RUN hello-window &amp;</code>, pa u Domaru klik na
+<em>Stani</em> kod hello-window, pa <em>Dalje</em>, pa <em>X</em></td>
+<td>Neo DOS dobija <code>PAUSE n</code>, <code>RESUME n</code>,
+<code>BREAK n</code>; prozor prestane da odgovara, opet odgovara, pa se
+zatvori (<em>ended by BREAK</em> u <code>BOOTLOG</code>)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Klik na <em>?</em> pored <em>display</em></td>
+<td>Dijana kaže zašto radi (<em>Crta radni sto, prozore, Bar i
+mene</em>)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>TASKS</code>, pa <code>BREAK 5</code></td>
+<td>tabela sa <em>CPU s</em> i <em>Share</em>; BREAK na neodos kaže
+<em>keeps the system going; it is left alone</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>DRAWER BOOT:</code>, pa <code>GRAB</code> i
+<code>DRAWER RAM:t/</code></td>
+<td>prozor <em>Drawer</em> sa ikonama: programi, strane teksta sa
+redovima, skripta; snimak ekrana kao sopstvena mala slika; slika</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>RUN hello-window &amp;</code>, pa traka menija › Prozor ›
+<em>Ikona na radnom stolu</em> (ili <code>ICONIFY</code>)</td>
+<td>prozor postane svoja mala slika gore levo na radnom stolu; dupli
+klik ga vraća</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>KEYS FROM AMIGA</code> (i WINDOWS, MAC, LINUX, QL, CONSOLE,
+RARE); Pomoć › Prvi koraci, poslednja strana</td>
+<td>tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit,
+Konzola, Retko su nova)</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Po želji, sa Secure Boot stikom
+(<code>neo-boing-platinum-os-lite-x86_64-secureboot.img</code>, Secure
+Boot uključen, ključ upisan): <code>SECUREBOOT</code></td>
+<td><em>Secure Boot: on; shim, loader, Fortress and BOOT: all
+checked.</em>, karike 1 do 5 <em>yes</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4)
+SECUREBOOT; 5) SENSORS (slika); 6) stepeni na Baru i grafik sata; 7) Neo
+› Domar; 8) Stani, Dalje, X; 9) dugme ?; 10) TASKS, BREAK 5; 11) DRAWER
+(slika); 12) ikona na stolu; 13) KEYS FROM i sedam dugmadi; 14) po želji
+Secure Boot stik.</p>
+<h2
 id="4am-neo-kit-gadžeti-tema-iz-fajla-ikone-sličice-mod-ekrana-obaveštenja-pomoć-za-ceo-sistem-dolaziš-sa-11-decembar-2026-koraci-223-224-225-302-333-do-336-227-366-367">4am.
 Neo Kit gadžeti, tema iz fajla, ikone, sličice, mod ekrana, obaveštenja,
 Pomoć za ceo sistem, Dolaziš sa (11. decembar 2026, koraci 223, 224,

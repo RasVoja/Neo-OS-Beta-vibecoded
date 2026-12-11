@@ -1,0 +1,5 @@
+L: holds the handlers: the code behind a volume name.
+Today they are built into Fortress: RAM: and RAD: (memory), TEMP: (RAM:t/),
+FAT32, exFAT and NTFS (MOUNT), ENV: and ENVARC:.
+With the move to Genode they become components of their own and land here.
+Inspired by: AmigaOS L: (Port-Handler, Queue-Handler, FastFileSystem), 1985.

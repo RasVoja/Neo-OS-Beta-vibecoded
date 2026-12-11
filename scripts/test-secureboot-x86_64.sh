@@ -38,6 +38,28 @@ grep -a "Multiboot2\|Usable RAM\|Boot image\|Screen:\|Self-test: display" "$log"
 grep -aq "Booted by a Multiboot2 loader." "$log" || fail "not booted through Multiboot2 information"
 grep -aq "Self-test: display service ok" "$log" || fail "the desk was not drawn"
 grep -aq "Boot image at" "$log" || fail "boot image not found"
+# Step 657: the loader checked Fortress and the boot image, and Fortress says so.
+grep -a "Secure Boot: \|matches its SHA-256" "$log" || true
+grep -aq "Secure Boot: on; shim, loader, Fortress and BOOT: all checked." "$log" || fail "the chain of trust line is missing"
+
+# Step 657: a boot image changed after signing must not start.
+virt-fw-vars -i $ovmf/OVMF_VARS_4M.ms.fd -o "$vars" --add-mok 11111111-2222-3333-4444-555555555555 \
+    "${NEO_SB_KEY_DIR:-target/secure-boot}/neo-sb.crt" >/dev/null 2>&1
+bad=$(mktemp)
+cp "$image" "$bad"
+tampered=$(mktemp)
+mcopy -i "$bad@@1048576" ::/boot/bootfs.tar "$tampered"
+printf 'changed' | dd of="$tampered" bs=1 seek=100 conv=notrunc 2>/dev/null
+mcopy -o -i "$bad@@1048576" "$tampered" ::/boot/bootfs.tar
+good_image=$image
+image=$bad
+run 40
+image=$good_image
+rm -f "$bad" "$tampered"
+echo "--- Secure Boot on, boot image changed after signing (exit $status)"
+grep -a "does NOT match" "$log" || true
+grep -aq "Booted by a Multiboot2" "$log" && fail "Fortress started from a changed boot image"
+grep -aq "boot/bootfs.tar does NOT match" "$log" || fail "the loader did not say the boot image was changed"
 
 # The key not enrolled: Fortress must not start.
 cp $ovmf/OVMF_VARS_4M.ms.fd "$vars"

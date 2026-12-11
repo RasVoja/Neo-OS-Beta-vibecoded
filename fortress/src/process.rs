@@ -522,6 +522,14 @@ pub fn exit(code: i64) -> ! {
     sched::exit()
 }
 
+/// BREAK n ended this program (step 206): like Ctrl+C on the Amiga, which
+/// sent a break signal and the program ended with "***Break". The exit code
+/// is 20, the AmigaDOS RETURN_FAIL.
+pub fn end_by_break() -> ! {
+    crate::kprintln!("Program {} ended by BREAK.", sched::current_name());
+    exit(20)
+}
+
 /// The last program the kernel had to stop, for the Grim Reaper report in
 /// Neo DOS (`GURU`): name, reason, where, detail, the Guru Meditation
 /// number and how many programs were stopped since start.

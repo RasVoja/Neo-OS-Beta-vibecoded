@@ -1,0 +1,5 @@
+DEVS: holds the device drivers and keymaps.
+Today the drivers are in Fortress: xHCI USB, NVMe, HD Audio, Intel e1000,
+igb and igc, the Intel Xe display, PS/2. Keymaps: us, sr-lat, sr-cyr.
+New drivers come from Genode (decision 0001), not Fortress.
+Inspired by: AmigaOS DEVS: (trackdisk.device, keymaps), 1985.

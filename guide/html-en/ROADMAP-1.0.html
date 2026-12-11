@@ -319,25 +319,34 @@ asleep"</em>); <code>MEM</code> keeps its GB and percent</td>
 Neo RTG; <code>AVAIL VRAM</code>, <code>AVAIL FUN</code></td>
 </tr>
 <tr class="even">
-<td>no number, <strong>next</strong></td>
+<td><strong>655, 656</strong></td>
 <td><strong>AmigaOS-like inner layout</strong> (the owner, 11 December
-2026, priority right after this round): <code>C:</code> (commands),
-<code>S:</code> (scripts, Startup-Sequence), <code>L:</code> (handlers),
-<code>LIBS:</code>, <code>DEVS:</code>, <code>Prefs/</code>,
-<code>Tools/</code>, <code>Expansion/</code>, as assigns over the system
-volume</td>
-<td>AmigaOS 1.x to 3.x layout (Commodore, 1985 to 1992)</td>
+2026): <code>C:</code> (commands, BOOT:bin/), <code>S:</code> (scripts:
+DH0:s/ then BOOT:s/), <code>L:</code> (handlers), <code>LIBS:</code>,
+<code>DEVS:</code>, <code>SYS:</code>, <code>PREFS:</code>,
+<code>TOOLS:</code>, <code>EXPANSION:</code>, as assigns over the system
+volume; 656 the system's <code>S:startup-sequence</code> runs first,
+<code>STARTUP</code> shows the start order, <code>STARTUP SKIP</code>
+leaves your scripts out once</td>
+<td>AmigaOS 1.x to 3.x layout and ASSIGN (Commodore, 1985 to 1992),
+Early Startup Control (AmigaOS 2.0, 1990)</td>
 <td>1 pm</td>
-<td>planned, the next job</td>
+<td><strong>done (11 December 2026)</strong>: <code>ASSIGN</code>,
+<code>DIR C:</code>, <code>TYPE S:startup-sequence</code>,
+<code>STARTUP</code>, Neo › System folders, Start scripts</td>
 </tr>
 <tr class="odd">
-<td>no number, <strong>next</strong></td>
-<td><strong>Secure Boot, the rest</strong> (the owner, 11 December 2026,
-priority right after the layout): continues steps 113 to 117 (shim and
-signed GRUB)</td>
-<td>UEFI Secure Boot (2012), shim (2012)</td>
+<td><strong>657</strong></td>
+<td><strong>Secure Boot, the rest</strong> (the owner, 11 December
+2026): the signed Neo loader carries the SHA-256 of Fortress and of the
+boot image and starts only what matches; Fortress says how far the chain
+reached; <code>SECUREBOOT</code> shows it link by link</td>
+<td>UEFI Secure Boot (2012), shim (2012), ChromeOS verified boot (2009),
+macOS Signed System Volume (2020)</td>
 <td>1 pm</td>
-<td>planned, the job after the layout</td>
+<td><strong>done (11 December 2026)</strong>: tested in QEMU with OVMF
+(key enrolled, not enrolled, boot image changed after signing); measured
+start into the TPM is step 641</td>
 </tr>
 <tr class="even">
 <td>no number</td>
@@ -445,7 +454,12 @@ rows and tabs; 11 December 2026: 223 ToolBar, ProgressBar (also unknown
 time), PieChart and bar chart; 224 the theme file (JSON,
 <code>THEME LOAD</code> live); 225 Neo icons (16 colours, vector source,
 4 sizes, glow, high contrast); 227 the notification server
-(<code>NOTIFY</code>, Neo › Notifications); 226 and 228 next</td>
+(<code>NOTIFY</code>, Neo › Notifications);; 226 the Drawer
+(<code>DRAWER &lt;volume:&gt;</code>: icons made from the files through
+datatypes, a QOI picture its thumbnail, a text its first lines;
+<code>DATATYPE &lt;file&gt;</code>); 228 iconify to the desk (Window ›
+Iconify to the desk, <code>ICONIFY</code>, double click back);
+<code>SSH:</code> waits for the network</td>
 </tr>
 <tr class="even">
 <td>366 to 369</td>
@@ -456,7 +470,10 @@ first-start tutorial, <em>If you are coming from…</em></td>
 <td>366 first slice (11 December 2026): ten topics with Do it, Learn it,
 Watch it, Open it (<code>HELP &lt;topic&gt;</code>, Help › Help for the
 system); 367 <em>If you are coming from…</em> (Windows, Mac, Amiga,
-Linux) as the tour's last page and <code>TOUR FROM</code></td>
+Linux) as the tour's last page and <code>TOUR FROM</code>; 368 (11
+December 2026) seven systems (also QL and 8-bits, consoles, rare
+computers) and the key tables <code>KEYS FROM &lt;system&gt;</code>,
+docs/COMING-FROM.md</td>
 </tr>
 <tr class="odd">
 <td>372 to 374</td>
@@ -500,7 +517,14 @@ to 300 percent scale, reduced motion</td>
 <td>AmigaOS Exec (1985), BeOS Deskbar (1996), RISC OS iconbar
 (1987)</td>
 <td>4 pm</td>
-<td>planned</td>
+<td><strong>first slices done (11 December 2026)</strong>: 206
+<code>TASKS</code> with processor time and share,
+<code>RUN prog &amp;</code>, <code>BREAK</code>, <code>PAUSE</code>,
+<code>RESUME</code>; 207 the Caretaker (Neo › Caretaker,
+<code>CARETAKER</code>): tasks grouped, Hold or Go, X, <em>Why?</em>;
+208 <code>SENSORS</code> (AMD Zen Tctl and CCDs, Intel package sensor);
+209 the degrees on the Bar, coloured, the last hour, Dijana fans
+herself; ACPI thermal zones and fans through Genode</td>
 </tr>
 <tr class="odd">
 <td>229 to 232</td>

@@ -30,9 +30,9 @@ Posle koraka 221 ([MORPHOS.sr.md](MORPHOS.sr.md)):
 | 223 | Traka alata, Traka napretka, Pita i stubičasti grafikoni **Prvi deo urađen (11. decembar 2026)**: `neo_gfx::gadgets`, Pomoć › Neo Kit › Gadžeti, `KIT GADGETS`. |
 | 224 | Fajl teme: jedan JSON format, primenjen uživo na Neo Kit; GTK i Qt teme napravljene iz njega **Prvi deo urađen (11. decembar 2026)**: `neo_gfx::theme` (13 boja, okvir, reljef), `THEME LOAD` ga stavlja na radni sto uživo; sledi GTK i Qt. |
 | 225 | Neo ikone: osnovna paleta od 16 boja, vektorski izvor, četiri veličine, sjaj pri prelasku, komplet visokog kontrasta **Prvi deo urađen (11. decembar 2026)**: `neo_gfx::icons`, osam ikona, Pomoć › Neo Kit › Ikone, `ICONS`. |
-| 226 | Sličice kao ikone preko Datatypes, u peskovniku, sa kešom |
+| 226 | Sličice kao ikone preko Datatypes, u peskovniku, sa kešom **Prvi deo urađen (11. decembar 2026)**: `neo_gfx::datatypes` (vrsta fajla iz prvih bajtova), Fioka (`DRAWER <disk:>`, prozor samog Neo DOS-a: QOI slika pokazuje svoju sličicu iz keša koraka 302, tekst prve redove, program ikonu Neo DOS-a), `DATATYPE <fajl>`; fajlove čita Neo DOS, nikad radni sto |
 | 227 | Server za obaveštenja (i za programe iz Linux kutije preko freedesktop interfejsa) **Prvi deo urađen (11. decembar 2026)**: `NOTIFY`, okvir gore desno 5 s, Neo › Obaveštenja čuva poslednjih osam; sledi freedesktop. |
-| 228 | Ikonifikuj na sto; `SSH:` i `sftp://` montirani kao ikona diska |
+| 228 | Ikonifikuj na sto; `SSH:` i `sftp://` montirani kao ikona diska **Prvi deo urađen (11. decembar 2026)**: Prozor › Ikona na radnom stolu (i meni desnog klika), `ICONIFY` i `ICONIFY BACK`; ikona je umanjena kopija prozora, dupli klik ga vraća; `SSH:` dolazi sa mrežom |
 
 Oko **11 čovek-meseci**: klase kontrola 4, fajl teme 2, ikone 2 (uglavnom crtanje), sličice 1, server obaveštenja 1, ikonifikovanje i SSH 1.
 

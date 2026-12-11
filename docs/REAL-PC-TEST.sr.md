@@ -598,6 +598,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4an. AmigaOS raspored, start skripte, Secure Boot lanac, zadaci, Domar, temperatura, Fioka, ikona na stolu, Dolaziš sa (11. decembar 2026, koraci 655 do 657, 206 do 209, 226, 228, 368)
+
+Stik ne treba, osim za stavku 14 (Secure Boot stik, po želji).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ASSIGN` | diskovi, pa *SYS:, C:, S:, L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:, TEMP:, T:* svaki sa svojim mestom, kao na Amigi; slika |
+| 2 | `DIR C:`, pa `TYPE S:startup-sequence`, pa `TYPE LIBS:README` | programi; sistemska start skripta (komentari); šta će biti u LIBS: |
+| 3 | `STARTUP` | *1 BOOT:s/startup-sequence ran*, pa tvoje DH0: skripte (*not there* ako ih nisi pravio) |
+| 4 | `SECUREBOOT` | *Secure Boot: not used (started by GRUB, the normal stick)* i pet karika, samo karika 5 *yes* |
+| 5 | `SENSORS` | **temperatura Threadrippera** (*AMD Zen Tctl (SMN)*) i po red za svaki CCD; **slika molim**: ako piše *No temperature sensor*, javi |
+| 6 | Pogledaj Bar, levo od dugmeta za jezik | stepeni (npr. *45°C*), crno dok je hladno, narandžasto kad je vruće; klikni | Domar se otvara na *Temperatura*: veliki broj, granica, stubići poslednjeg sata (jedan u minutu: ostavi 10 minuta pa pogledaj opet) |
+| 7 | Traka menija › Neo › *Domar* | kartica *Zadaci*: prvo tvoji programi, pa *system*, pa *kernel*, sa CPU sekundama i udelom; slika |
+| 8 | `RUN hello-window &`, pa u Domaru klik na *Stani* kod hello-window, pa *Dalje*, pa *X* | Neo DOS dobija `PAUSE n`, `RESUME n`, `BREAK n`; prozor prestane da odgovara, opet odgovara, pa se zatvori (*ended by BREAK* u `BOOTLOG`) |
+| 9 | Klik na *?* pored *display* | Dijana kaže zašto radi (*Crta radni sto, prozore, Bar i mene*) |
+| 10 | `TASKS`, pa `BREAK 5` | tabela sa *CPU s* i *Share*; BREAK na neodos kaže *keeps the system going; it is left alone* |
+| 11 | `DRAWER BOOT:`, pa `GRAB` i `DRAWER RAM:t/` | prozor *Drawer* sa ikonama: programi, strane teksta sa redovima, skripta; snimak ekrana kao sopstvena mala slika; slika |
+| 12 | `RUN hello-window &`, pa traka menija › Prozor › *Ikona na radnom stolu* (ili `ICONIFY`) | prozor postane svoja mala slika gore levo na radnom stolu; dupli klik ga vraća |
+| 13 | `KEYS FROM AMIGA` (i WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Pomoć › Prvi koraci, poslednja strana | tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit, Konzola, Retko su nova) |
+| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
+
+Isto kao spisak: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (slika); 6) stepeni na Baru i grafik sata; 7) Neo › Domar; 8) Stani, Dalje, X; 9) dugme ?; 10) TASKS, BREAK 5; 11) DRAWER (slika); 12) ikona na stolu; 13) KEYS FROM i sedam dugmadi; 14) po želji Secure Boot stik.
+
 ## 4am. Neo Kit gadžeti, tema iz fajla, ikone, sličice, mod ekrana, obaveštenja, Pomoć za ceo sistem, Dolaziš sa (11. decembar 2026, koraci 223, 224, 225, 302, 333 do 336, 227, 366, 367)
 
 Stik nije potreban (pomaže za stavku 6). Traje oko 15 minuta.

@@ -78,8 +78,16 @@ not start.</li>
 </ul>
 <h2 id="not-done--limits">Not done / limits</h2>
 <ul>
-<li>Fortress itself is not signed or measured; only the loader is
-checked. The loader does not check Fortress's hash yet.</li>
+<li>Since step 657 (11 December 2026) the loader carries the SHA-256 of
+<code>boot/fortress</code> and <code>boot/bootfs.tar</code> (baked in by
+the build, so the signature covers them) and starts nothing that does
+not match; Fortress checks every file of <code>BOOT:</code> against
+<code>SYSTEM.sha256</code>, which is inside the checked boot image.
+<code>SECUREBOOT</code> in Neo DOS shows the chain link by link; the
+start log says <em>Secure Boot: on; shim, loader, Fortress and BOOT: all
+checked.</em> The test changes the boot image after signing and expects
+the loader to refuse it.</li>
+<li>Not measured into a TPM yet (step 641).</li>
 <li>Tested in QEMU only. A PC may show a different MOK screen; if
 enrolling fails, switch Secure Boot off in the BIOS and use the normal
 ISO.</li>

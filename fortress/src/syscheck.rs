@@ -188,3 +188,70 @@ pub fn self_test() -> bool {
         && hex(&sha256(b"")) == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         && hex(&sha256(&[b'a'; 1000])) == "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3"
 }
+
+/// How this start was checked (step 657), from the loader's words on the
+/// command line: 0 nothing said (GRUB, the normal ISO); else 1 + Secure
+/// Boot (0 off, 1 on, 2 setup) * 2 + files checked.
+static CHAIN: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
+
+/// Reads `neo.sb=` and `neo.signed=` (the Neo loader of the Secure Boot
+/// stick puts them there) and says in the log how far the chain reached.
+pub fn note_chain(cmdline: &str) {
+    let mut sb = None;
+    let mut signed = false;
+    for w in cmdline.split(' ') {
+        match w {
+            "neo.sb=on" => sb = Some(1u8),
+            "neo.sb=off" => sb = Some(0),
+            "neo.sb=setup" => sb = Some(2),
+            "neo.signed=ok" => signed = true,
+            _ => {}
+        }
+    }
+    if let Some(sb) = sb {
+        CHAIN.store(1 + sb * 2 + signed as u8, core::sync::atomic::Ordering::Relaxed);
+    }
+    crate::kprintln!("{}", chain_line());
+}
+
+fn chain_line() -> &'static str {
+    match CHAIN.load(core::sync::atomic::Ordering::Relaxed) {
+        0 => "Secure Boot: not used (started by GRUB, the normal stick).",
+        4 => "Secure Boot: on; shim, loader, Fortress and BOOT: all checked.",
+        3 => "Secure Boot: on; shim and loader checked, Fortress not (a loader built without sums).",
+        6 => "Secure Boot: setup mode (no keys in the firmware); the loader checked Fortress and BOOT: anyway.",
+        5 => "Secure Boot: setup mode (no keys in the firmware); nothing was checked before Fortress.",
+        2 => "Secure Boot: off in the firmware; the loader checked Fortress and BOOT: anyway.",
+        _ => "Secure Boot: off in the firmware; nothing was checked before Fortress.",
+    }
+}
+
+/// What `SECUREBOOT` shows in Neo DOS (step 657): the chain of trust,
+/// link by link, and what is still missing. Inspired by: UEFI Secure Boot
+/// (2012), shim (2012), ChromeOS verified boot (2009) and macOS's Signed
+/// System Volume (2020).
+pub fn chain_text() -> String {
+    let c = CHAIN.load(core::sync::atomic::Ordering::Relaxed);
+    let mut s = String::new();
+    let _ = writeln!(s, "{}", chain_line());
+    let yes = |b: bool| if b { "yes" } else { "no " };
+    let via_loader = c != 0;
+    let sb_on = c == 3 || c == 4;
+    let files = c > 0 && (c - 1) % 2 == 1;
+    let _ = writeln!(s, "The chain of trust, link by link:");
+    let _ = writeln!(s, "  {}  1 firmware checks the shim (Microsoft's key)", yes(sb_on));
+    let _ = writeln!(s, "  {}  2 shim checks the Neo loader (the Neo key, enrolled as a MOK)", yes(sb_on));
+    let _ = writeln!(s, "  {}  3 Neo loader checks Fortress (SHA-256 inside the signed loader)", yes(files));
+    let _ =
+        writeln!(s, "  {}  4 Neo loader checks the boot image BOOT: (SHA-256 inside the signed loader)", yes(files));
+    let whole = check().ok();
+    let _ = writeln!(s, "  {}  5 Fortress checks every file of BOOT: against SYSTEM.sha256", yes(whole));
+    if !via_loader {
+        let _ = writeln!(
+            s,
+            "Started by GRUB: links 1 to 4 need the Secure Boot stick (neo-boing-platinum-os-lite-x86_64-secureboot.img)."
+        );
+    }
+    let _ = writeln!(s, "Not yet: measured start into the TPM (step 641), A and B copies of BOOT: (step 342).");
+    s
+}

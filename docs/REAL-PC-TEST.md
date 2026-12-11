@@ -598,6 +598,29 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4an. AmigaOS layout, start scripts, Secure Boot chain, tasks, the Caretaker, temperature, the Drawer, iconify, Coming from (11 December 2026, steps 655 to 657, 206 to 209, 226, 228, 368)
+
+No stick needed, except for item 14 (the Secure Boot stick, optional).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ASSIGN` | the volumes, then *SYS:, C:, S:, L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:, TEMP:, T:* each with its place, as on the Amiga; photo |
+| 2 | `DIR C:`, then `TYPE S:startup-sequence`, then `TYPE LIBS:README` | the programs; the system's start script (comments); what LIBS: will hold |
+| 3 | `STARTUP` | *1 BOOT:s/startup-sequence ran*, then your DH0: scripts (*not there* unless you made them) |
+| 4 | `SECUREBOOT` | *Secure Boot: not used (started by GRUB, the normal stick)* and the five links, only link 5 *yes* |
+| 5 | `SENSORS` | **the Threadripper's temperature** (*AMD Zen Tctl (SMN)*), and one line per CCD; **photo please**: if it says *No temperature sensor*, tell me |
+| 6 | Look at the Bar, left of the language button | the degrees (e.g. *45°C*), in ink while cool, amber when hot; click it | the Caretaker opens on *Temperature*: the big number, the limit, the bars of the last hour (one a minute: leave it 10 minutes and look again) |
+| 7 | Menu bar › Neo › *Caretaker* | the *Tasks* tab: your programs first, then *system*, then *kernel*, with CPU seconds and share; photo |
+| 8 | `RUN hello-window &`, then in the Caretaker click *Hold* on hello-window, then *Go*, then *X* | Neo DOS gets `PAUSE n`, `RESUME n`, `BREAK n`; the window stops answering, answers again, then closes (*ended by BREAK* in `BOOTLOG`) |
+| 9 | Click *?* beside *display* | Dijana says why it runs (*Draws the desk, the windows, the Bar and me*) |
+| 10 | `TASKS`, then `BREAK 5` | the table with *CPU s* and *Share*; BREAK on neodos says *keeps the system going; it is left alone* |
+| 11 | `DRAWER BOOT:`, then `GRAB` and `DRAWER RAM:t/` | a *Drawer* window with icons: programs, text pages with their lines, the script; the grab shows as its own small picture; photo |
+| 12 | `RUN hello-window &`, then menu bar › Window › *Iconify to the desk* (or `ICONIFY`) | the window becomes a small picture of itself at the top left of the desk; a double click brings it back |
+| 13 | `KEYS FROM AMIGA` (and WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Help › First steps, last page | the key table; seven buttons on the tour's last page (QL/8-bit, Console, Rare are new) |
+| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
+
+Same as a list: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (photo); 6) degrees on the Bar and the hour graph; 7) Neo › Caretaker; 8) Hold, Go, X; 9) the ? button; 10) TASKS, BREAK 5; 11) DRAWER (photo); 12) iconify; 13) KEYS FROM and the tour's seven buttons; 14) optional Secure Boot stick.
+
 ## 4am. Neo Kit gadgets, theme file, icons, thumbnails, screen mode, notifications, Help for the whole system, Coming from (11 December 2026, steps 223, 224, 225, 302, 333 to 336, 227, 366, 367)
 
 No stick needed (one helps for item 6). Takes about 15 minutes.

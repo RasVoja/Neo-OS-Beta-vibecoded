@@ -1,0 +1,7 @@
+; S:Startup-Sequence, the system's start script (step 656).
+; Neo DOS runs it first, before your own DH0:s/startup-sequence and
+; DH0:s/user-startup, as AmigaOS ran SYS:S/Startup-Sequence.
+; Lines starting with ; are comments. Do not change this file: it is on
+; the read-only system volume and SYSCHECK checks it. Put your own lines
+; in DH0:s/user-startup (SAVECFG writes it for you).
+; Inspired by: AmigaOS Startup-Sequence (Commodore, 1985).

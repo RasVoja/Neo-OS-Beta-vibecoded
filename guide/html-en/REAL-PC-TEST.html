@@ -2269,6 +2269,123 @@ the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
 <h2
+id="4an-amigaos-layout-start-scripts-secure-boot-chain-tasks-the-caretaker-temperature-the-drawer-iconify-coming-from-11-december-2026-steps-655-to-657-206-to-209-226-228-368">4an.
+AmigaOS layout, start scripts, Secure Boot chain, tasks, the Caretaker,
+temperature, the Drawer, iconify, Coming from (11 December 2026, steps
+655 to 657, 206 to 209, 226, 228, 368)</h2>
+<p>No stick needed, except for item 14 (the Secure Boot stick,
+optional).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>ASSIGN</code></td>
+<td>the volumes, then <em>SYS:, C:, S:, L:, LIBS:, DEVS:, PREFS:,
+TOOLS:, EXPANSION:, TEMP:, T:</em> each with its place, as on the Amiga;
+photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR C:</code>, then <code>TYPE S:startup-sequence</code>, then
+<code>TYPE LIBS:README</code></td>
+<td>the programs; the system's start script (comments); what LIBS: will
+hold</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>STARTUP</code></td>
+<td><em>1 BOOT:s/startup-sequence ran</em>, then your DH0: scripts
+(<em>not there</em> unless you made them)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>SECUREBOOT</code></td>
+<td><em>Secure Boot: not used (started by GRUB, the normal stick)</em>
+and the five links, only link 5 <em>yes</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SENSORS</code></td>
+<td><strong>the Threadripper's temperature</strong> (<em>AMD Zen Tctl
+(SMN)</em>), and one line per CCD; <strong>photo please</strong>: if it
+says <em>No temperature sensor</em>, tell me</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Look at the Bar, left of the language button</td>
+<td>the degrees (e.g. <em>45°C</em>), in ink while cool, amber when hot;
+click it</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Menu bar › Neo › <em>Caretaker</em></td>
+<td>the <em>Tasks</em> tab: your programs first, then <em>system</em>,
+then <em>kernel</em>, with CPU seconds and share; photo</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>RUN hello-window &amp;</code>, then in the Caretaker click
+<em>Hold</em> on hello-window, then <em>Go</em>, then <em>X</em></td>
+<td>Neo DOS gets <code>PAUSE n</code>, <code>RESUME n</code>,
+<code>BREAK n</code>; the window stops answering, answers again, then
+closes (<em>ended by BREAK</em> in <code>BOOTLOG</code>)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Click <em>?</em> beside <em>display</em></td>
+<td>Dijana says why it runs (<em>Draws the desk, the windows, the Bar
+and me</em>)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>TASKS</code>, then <code>BREAK 5</code></td>
+<td>the table with <em>CPU s</em> and <em>Share</em>; BREAK on neodos
+says <em>keeps the system going; it is left alone</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>DRAWER BOOT:</code>, then <code>GRAB</code> and
+<code>DRAWER RAM:t/</code></td>
+<td>a <em>Drawer</em> window with icons: programs, text pages with their
+lines, the script; the grab shows as its own small picture; photo</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>RUN hello-window &amp;</code>, then menu bar › Window ›
+<em>Iconify to the desk</em> (or <code>ICONIFY</code>)</td>
+<td>the window becomes a small picture of itself at the top left of the
+desk; a double click brings it back</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>KEYS FROM AMIGA</code> (and WINDOWS, MAC, LINUX, QL, CONSOLE,
+RARE); Help › First steps, last page</td>
+<td>the key table; seven buttons on the tour's last page (QL/8-bit,
+Console, Rare are new)</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Optional, with the Secure Boot stick
+(<code>neo-boing-platinum-os-lite-x86_64-secureboot.img</code>, Secure
+Boot on, key enrolled): <code>SECUREBOOT</code></td>
+<td><em>Secure Boot: on; shim, loader, Fortress and BOOT: all
+checked.</em>, links 1 to 5 <em>yes</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4)
+SECUREBOOT; 5) SENSORS (photo); 6) degrees on the Bar and the hour
+graph; 7) Neo › Caretaker; 8) Hold, Go, X; 9) the ? button; 10) TASKS,
+BREAK 5; 11) DRAWER (photo); 12) iconify; 13) KEYS FROM and the tour's
+seven buttons; 14) optional Secure Boot stick.</p>
+<h2
 id="4am-neo-kit-gadgets-theme-file-icons-thumbnails-screen-mode-notifications-help-for-the-whole-system-coming-from-11-december-2026-steps-223-224-225-302-333-to-336-227-366-367">4am.
 Neo Kit gadgets, theme file, icons, thumbnails, screen mode,
 notifications, Help for the whole system, Coming from (11 December 2026,

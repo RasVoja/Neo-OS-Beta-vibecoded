@@ -3527,3 +3527,28 @@ The owner's order of 11 December 2026 (*"Izabrao genode. Kodiraj narednih 10 kor
 - Serbian angle: Neo DOS mini greets on Genode in Serbian (*Zdravo iz Neo DOS-a na Genode-u*) and gives the Rečnik's word of the day; the short theme in the test is *Vojvodina* (wheat gold accent).
 - Together about **510 hours** (3.2 person-months).
 - Next free step number: 655.
+
+## The AmigaOS-like layout, start scripts, Secure Boot chain, tasks and the Caretaker, sensors, the Drawer, iconify and *Coming from* (11 December 2026)
+
+The owner's order of 11 December 2026 (*"Kreni sa sledecih 10 koraka kodiranja"*): first the two queued jobs (the inner layout and the rest of Secure Boot, now steps 655 to 657), then tasks and sensors (206 to 209), then 226, 228 and 368.
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| 655 | **The AmigaOS-like inner layout** on `BOOT:`: `s/`, `l/`, `libs/`, `devs/`, `prefs/`, `tools/`, `expansion/`, each with a README; the assigns `C:`, `S:`, `L:`, `LIBS:`, `DEVS:`, `PREFS:`, `TOOLS:`, `EXPANSION:`, `SYS:`, `T:` and **`ASSIGN`** to list them; View › *System folders (ASSIGN)* | the boot test: ASSIGN, `DIR C:`, `TYPE S:startup-sequence`, SYSCHECK with 18 files | 60 h |
+| 656 | **`S:startup-sequence`** runs at every start (BOOT's first, then the user's on DH0:), **`STARTUP`**, `STARTUP SKIP` (once), `STARTUP ON`; Neo › *Start scripts* | the boot test | 40 h |
+| 657 | **The rest of Secure Boot**: the loader checks Fortress and `bootfs.tar` with SHA-256 sums baked in when the signed image is made and refuses a changed file; it reads the firmware's SecureBoot and SetupMode and tells Fortress; **`SECUREBOOT`** shows the whole chain; Neo › *Chain of trust* | `test-secureboot-x86_64.sh`: key enrolled, a changed boot image refused, key not enrolled | 80 h |
+| 206 | **`TASKS`** with CPU seconds and share, kind (program, system, kernel) | the boot test | 60 h |
+| 207 | **`BREAK`, `PAUSE`, `RESUME`**, `RUN prog &` in the background; system tasks are protected | the boot test: pause, resume, break of hello-window | 90 h |
+| 208 | **Sensors**: AMD Zen (SMN Tctl and CCDs) and Intel (package and core MSRs), **`SENSORS`**; `neo.temptest` gives a made-up sensor for QEMU | the boot test: 52.5 °C | 60 h |
+| 209 | **The Caretaker (Domar)**: a desk window with tasks (Pause, Resume, Break, *Why?*) and the temperature with an hour's graph; the temperature on the Bar, coloured by heat; Dijana fans herself when it is hot; Neo › *Caretaker*, **`CARETAKER`** / `DOMAR` | the boot test and screenshots | 50 h |
+| 226 | **Datatypes and thumbnails as icons**: `neo_gfx::datatypes` knows a file by its first bytes; **`DRAWER <volume:>`** opens a window with the files as icons (QOI pictures as thumbnails from the cache); **`DATATYPE <file>`** | the boot test: DRAWER BOOT:, DATATYPE | 70 h |
+| 228 | **Iconify to the desk**: a window becomes a 48-pixel picture of itself on the desk, a double click brings it back; the window's right-click menu and Window menu; **`ICONIFY [BACK]`** | screenshots | 50 h |
+| 368 | **Coming from…** pages with key tables for Windows, Mac, Amiga, Linux, QL, consoles and rare systems: **`KEYS FROM <system>`**, `TOUR FROM` for all seven; [COMING-FROM.md](COMING-FROM.md) | the boot test: KEYS FROM AMIGA, TOUR FROM QL | 40 h |
+
+- ARM: the layout, assigns, start scripts, tasks, datatypes and *Coming from* are shared; the sensors and the loader's checks are x86_64 first (AMD64 first). The AArch64 build passes; BOOT: has 16 files there.
+- New menu items: View › *System folders (ASSIGN)*; Neo › *Start scripts*, *Chain of trust*, *Caretaker*; Window › *Iconify to the desk*.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4an.
+- Inspired by: AmigaOS assigns and startup-sequence (1985), Workbench drawers and iconify (1985), Amiga datatypes (1992), UEFI Secure Boot (2011), shim (2012), Unix job control (BSD, 1979), the Amiga's Ctrl-C break (1985), Windows Task Manager (1996), lm-sensors (1998), k10temp (Linux 2.6.28, 2008), Haiku's ProcessController (2002).
+- Serbian angle: the task window is *Domar* (the caretaker of a Serbian apartment block); Dijana fans herself with a lepeza when the processor is hot.
+- Together about **600 hours** (3.75 person-months).
+- Next free step number: 658.
