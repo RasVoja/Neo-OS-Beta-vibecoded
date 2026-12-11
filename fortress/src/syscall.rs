@@ -704,6 +704,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         31 => Some(crate::syscheck::chain_text()),
         32 => Some(task_words(&args())),
         33 => Some(crate::sensors::text()),
+        // The disk map for the installer and dual boot (steps 230, 231, 658).
+        34 => Some(crate::mounts::disk_map()),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]
@@ -865,6 +867,10 @@ fn keyboard_layout(handle: u64, op: u64) -> Result<u64, u64> {
         2 => set((crate::input::layout() + 1) % crate::input::LAYOUTS_SHOWN),
         4 => set(2),
         3 => {}
+        // Sticky keys (step 152): 5 off, 6 on; 7 asks the layout with
+        // sticky keys in bit 8 (the PS/2 keyboard service, every key).
+        5 | 6 => crate::input::set_sticky(op == 6),
+        7 => return Ok(crate::input::layout() | (crate::input::sticky() as u64) << 8),
         _ => return Err(ERR_DENIED),
     }
     Ok(crate::input::layout())

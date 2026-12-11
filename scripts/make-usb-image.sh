@@ -72,6 +72,44 @@ menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm res
     module2 /boot/bootfs.tar bootfs
     boot
 }
+
+# Dual boot (step 658): the other systems on this PC's disks, found by
+# their UEFI loaders, so the firmware's boot key (F11, F8, F12) is not
+# needed. UEFI only; nothing on any disk is changed. Windows' own loader
+# is signed, so this works with Secure Boot too.
+if [ "\$grub_platform" = "efi" ]; then
+    insmod part_gpt
+    insmod part_msdos
+    insmod fat
+    insmod chain
+    if search --no-floppy --file --set=found /EFI/Microsoft/Boot/bootmgfw.efi; then
+        menuentry "Windows (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/Microsoft/Boot/bootmgfw.efi
+            chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+        }
+    fi
+    if search --no-floppy --file --set=found /EFI/ubuntu/shimx64.efi; then
+        menuentry "Linux: Ubuntu (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/ubuntu/shimx64.efi
+            chainloader /EFI/ubuntu/shimx64.efi
+        }
+    fi
+    if search --no-floppy --file --set=found /EFI/debian/shimx64.efi; then
+        menuentry "Linux: Debian (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/debian/shimx64.efi
+            chainloader /EFI/debian/shimx64.efi
+        }
+    fi
+    if search --no-floppy --file --set=found /EFI/fedora/shimx64.efi; then
+        menuentry "Linux: Fedora (on this PC's disk)" {
+            search --no-floppy --file --set=root /EFI/fedora/shimx64.efi
+            chainloader /EFI/fedora/shimx64.efi
+        }
+    fi
+    menuentry "UEFI firmware settings (BIOS)" {
+        fwsetup
+    }
+fi
 CFG
 image=target/neo-lite-x86_64.iso
 grub-mkrescue -o "$image" "$stage" >/dev/null 2>&1 || { grub-mkrescue -o "$image" "$stage"; exit 1; }

@@ -469,6 +469,9 @@ pub const HW_TASK_ACT: u64 = 32;
 /// `which` for `hardware`: the processor's temperature, its limit and the
 /// last hour (step 208), first line `record temp=<tenths> crit= hour=`.
 pub const HW_SENSORS: u64 = 33;
+/// The disk map for the Installer and dual boot (steps 230, 231 and 658):
+/// `disk`, `part` and `esp` records, one a line; nothing is written.
+pub const HW_DISKMAP: u64 = 34;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -599,6 +602,11 @@ pub fn keyboard_layout(h: Handle, op: u64) -> Result<u64, Error> {
 }
 pub const LAYOUT_SWITCH: u64 = 2;
 pub const LAYOUT_ASK: u64 = 3;
+/// Sticky keys (step 152): off, on, and the layout with sticky keys in
+/// bit 8 (for keyboard drivers).
+pub const STICKY_OFF: u64 = 5;
+pub const STICKY_ON: u64 = 6;
+pub const LAYOUT_ASK_STICKY: u64 = 7;
 pub const LAYOUT_CYRILLIC: u64 = 4;
 pub fn layout_set(n: u64) -> u64 {
     if n == 2 {
@@ -913,6 +921,9 @@ pub const CARETAKER: u64 = 33;
 /// Iconifies a program window (step 228): a0 0 the newest program window
 /// that is not Neo DOS's, 1 brings every icon back.
 pub const ICONIFY: u64 = 34;
+/// Accessibility for the desk (steps 151 and 153): a0 the pointer size
+/// (1, 2 or 3 times), a1 bit 0 the focus ring around the window in focus.
+pub const ACCESS: u64 = 35;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

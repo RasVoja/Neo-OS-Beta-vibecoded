@@ -76,6 +76,23 @@ static LAYOUT_SINK: crate::sync::SpinLock<Option<alloc::sync::Arc<crate::ipc::Po
 /// ENVARC:kbd at start, a test).
 pub const LAYOUT_CHANGED: u64 = 9;
 
+/// Sticky keys (step 152, accessibility): Shift, Ctrl, Alt or the Win key
+/// pressed and let go alone holds for the next key, so a shortcut needs no
+/// two fingers. Every keyboard driver reads it.
+/// Inspired by: StickyKeys (Windows 95 Accessibility Options, 1995; first
+/// in Easy Access, Mac System 6, 1988).
+static STICKY: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn sticky() -> bool {
+    STICKY.load(Ordering::Relaxed)
+}
+
+pub fn set_sticky(on: bool) {
+    if STICKY.swap(on, Ordering::Relaxed) != on {
+        crate::kprintln!("Sticky keys {}.", if on { "on" } else { "off" });
+    }
+}
+
 pub fn layout() -> u64 {
     LAYOUT.load(Ordering::Relaxed)
 }

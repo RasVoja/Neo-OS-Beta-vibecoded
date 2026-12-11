@@ -1,0 +1,1032 @@
+//! The Installer's first slices and dual boot (steps 229 to 232 and 658).
+//!
+//! - **229 `HWCHECK`** (*This computer*): every PCI device with a green,
+//!   amber or red mark: works, needs a driver or firmware (or a BIOS
+//!   switch), not supported yet. A known-device table names the cases
+//!   people meet on real PCs (Intel VMD/RST hiding the NVMe disks, Intel
+//!   Arc, Realtek LAN, Wi-Fi firmware).
+//! - **230 `PART`** (the partition engine, first slice: it reads, it
+//!   never writes): every disk as a bar of named partitions with the free
+//!   space between them, from the kernel's disk map (GPT or MBR).
+//! - **231 `INSTALL PLAN`**: the Installer's plan in plain sentences
+//!   (*beside Windows*, *the whole disk* only after the disk's name is
+//!   typed), with the undo record; a dry run that writes only to `RAM:`.
+//! - **232 `DRIVERS`**: what each amber device needs, what it is based on,
+//!   its licence, source and size; nothing is downloaded. `DRIVERS SAVE`
+//!   writes the list to DH0: (*Send this list*, by hand).
+//! - **658 `DUALBOOT`**: which systems the EFI system partition starts
+//!   (Windows Boot Manager, Linux loaders, Neo), the three ways to start
+//!   Neo without F11, and `DUALBOOT SCRIPT`, a Windows script that puts Neo
+//!   into the Windows boot menu (Secure Boot off) or into the firmware's
+//!   list with *Restart into Neo* (Secure Boot on). See docs/INSTALLER.md.
+//!
+//! Inspired by: the Haiku Installer (2000s), macOS Boot Camp Assistant
+//! (2006), Ubuntu's *Install alongside* (2009) and *Additional Drivers*
+//! (2008), GParted (2004), HDToolBox (AmigaOS, 1990), EasyBCD (NeoSmart,
+//! 2006), Windows `bcdedit` (Vista, 2007), fwupd and LVFS (2015).
+
+use crate::{tr, Shell, KEYBOARD};
+use neo_rt::println;
+
+/// Green, amber, red.
+#[derive(Clone, Copy, PartialEq)]
+enum Mark {
+    Works,
+    Needs,
+    Not,
+}
+
+/// One PCI device from the kernel's PCI list.
+struct Dev {
+    place: [u8; 8],
+    vendor: u32,
+    device: u32,
+    class: u32,
+}
+
+const MAX_DEVS: usize = 96;
+
+fn hw_text<'a>(which: u64, buf: &'a mut [u8]) -> &'a str {
+    let n = neo_rt::hardware(KEYBOARD, which, buf).unwrap_or(0).min(buf.len());
+    core::str::from_utf8(&buf[..n]).unwrap_or("")
+}
+
+fn hex(s: &str) -> Option<u32> {
+    u32::from_str_radix(s, 16).ok()
+}
+
+/// The PCI list: "bb:dd.f  vvvv:dddd  cccccc  name".
+fn pci_devices(out: &mut [Option<Dev>; MAX_DEVS]) -> usize {
+    let mut buf = [0u8; 8192];
+    let text = hw_text(neo_rt::HW_PCI, &mut buf);
+    let mut n = 0;
+    for line in text.lines() {
+        let mut w = line.split_whitespace();
+        let (Some(place), Some(id), Some(class)) = (w.next(), w.next(), w.next()) else { continue };
+        let Some((v, d)) = id.split_once(':') else { continue };
+        let (Some(vendor), Some(device), Some(class)) = (hex(v), hex(d), hex(class)) else { continue };
+        if n == MAX_DEVS {
+            break;
+        }
+        let mut p = [b' '; 8];
+        let k = place.len().min(8);
+        p[..k].copy_from_slice(&place.as_bytes()[..k]);
+        out[n] = Some(Dev { place: p, vendor, device, class });
+        n += 1;
+    }
+    n
+}
+
+/// Intel VMD (Volume Management Device, *Intel RST* in the BIOS): the
+/// NVMe disks sit behind it and no system without a VMD driver sees them.
+/// The ids are those Linux's vmd driver knows.
+fn intel_vmd(vendor: u32, device: u32) -> bool {
+    vendor == 0x8086 && matches!(device, 0x201D | 0x28C0 | 0x467F | 0x4C3D | 0x7D0B | 0x9A0B | 0xA77F | 0xAD0B | 0xB60B)
+}
+
+/// The verdict for one device: the mark and what it is (Serbian, English).
+fn verdict(d: &Dev) -> (Mark, &'static str, &'static str) {
+    let (v, id, class) = (d.vendor, d.device, d.class);
+    if intel_vmd(v, id) || (v == 0x8086 && class >> 8 == 0x0104) {
+        return (
+            Mark::Not,
+            "Intel VMD/RST: NVMe diskovi su skriveni iza njega. U BIOS-u prebaci SATA/NVMe na AHCI (isto traži i Linux)",
+            "Intel VMD/RST: the NVMe disks are hidden behind it. Switch SATA/NVMe to AHCI in the BIOS (Linux asks the same)",
+        );
+    }
+    match class >> 8 {
+        0x0C03 => match class & 0xFF {
+            0x30 => (Mark::Works, "USB 3 (xHCI): Fortress drajver", "USB 3 (xHCI): Fortress driver"),
+            0x00 | 0x10 | 0x20 => (Mark::Works, "USB 1/2: Fortress drajver", "USB 1/2: Fortress driver"),
+            0x40 => (
+                Mark::Needs,
+                "USB4/Thunderbolt: radi kao USB 3 kad ga BIOS tako pusti; tunel kasnije",
+                "USB4/Thunderbolt: works as USB 3 where the BIOS lets it; tunnels later",
+            ),
+            _ => (Mark::Needs, "USB kontroler nepoznate vrste", "USB controller of an unknown kind"),
+        },
+        0x0108 => (Mark::Works, "NVMe disk: Fortress drajver", "NVMe disk: Fortress driver"),
+        0x0106 => (
+            Mark::Needs,
+            "SATA (AHCI): drajver još nije napisan; NVMe i USB rade",
+            "SATA (AHCI): no driver yet; NVMe and USB work",
+        ),
+        0x0100 if v == 0x1AF4 => (Mark::Works, "virtio disk: Fortress drajver", "virtio disk: Fortress driver"),
+        0x0403 => (Mark::Works, "HD Audio: Fortress drajver (SOUND)", "HD Audio: Fortress driver (SOUND)"),
+        0x0401 => (Mark::Needs, "stari zvučni čip (AC'97): kasnije", "old sound chip (AC'97): later"),
+        0x0200 if v == 0x8086 => (
+            Mark::Works,
+            "Intel LAN: e1000, e1000e, igb, igc (NET kaže da li je ovaj vozi)",
+            "Intel LAN: e1000, e1000e, igb, igc (NET says if this one is driven)",
+        ),
+        0x0200 if v == 0x1AF4 => (Mark::Needs, "virtio mreža: kasnije", "virtio network: later"),
+        0x0200 if v == 0x10EC => (
+            Mark::Needs,
+            "Realtek LAN (r8169): drajver iz Linux kutije, deo 2 koraka 625",
+            "Realtek LAN (r8169): driver from the Linux box, step 625 part 2",
+        ),
+        0x0200 => (Mark::Needs, "LAN: drajver dolazi u koraku 625", "LAN: driver comes with step 625"),
+        0x0280 => (
+            Mark::Needs,
+            "Wi-Fi: treba firmver proizvođača (korak 626)",
+            "Wi-Fi: needs its maker's firmware (step 626)",
+        ),
+        0x0300 | 0x0302 | 0x0380 => match v {
+            0x1234 | 0x1AF4 | 0x15AD => (Mark::Works, "QEMU/virtuelna grafika", "QEMU/virtual graphics"),
+            0x8086 => (
+                Mark::Needs,
+                "Intel grafika: ekran od boot loadera; Neo RTG drajver (333-336) i GuC/HuC firmver dolaze",
+                "Intel graphics: the screen from the boot loader; the Neo RTG driver (333-336) and GuC/HuC firmware come",
+            ),
+            0x1002 => (
+                Mark::Needs,
+                "AMD Radeon: ekran od boot loadera; amdgpu firmver kasnije",
+                "AMD Radeon: the screen from the boot loader; amdgpu firmware later",
+            ),
+            0x10DE => (
+                Mark::Needs,
+                "NVIDIA: ekran od boot loadera; nouveau i GSP firmver kasnije",
+                "NVIDIA: the screen from the boot loader; nouveau and GSP firmware later",
+            ),
+            _ => (Mark::Needs, "grafika: ekran od boot loadera", "graphics: the screen from the boot loader"),
+        },
+        0x0600 | 0x0601 | 0x0604 | 0x0680 | 0x0500 | 0x0C05 | 0x0880 | 0x0800 | 0x0805 | 0x1180 | 0x0780 => {
+            (Mark::Works, "deo ploče: ne treba drajver", "part of the board: needs no driver")
+        }
+        0x0806 => (Mark::Works, "IOMMU: Fortress ga zna", "IOMMU: Fortress knows it"),
+        0x0C80 | 0x0D11 => (Mark::Needs, "Bluetooth ili serijski: kasnije", "Bluetooth or serial: later"),
+        0x1080 | 0x1000 => (Mark::Needs, "šifrovanje (PSP/ME): ne treba za start", "encryption (PSP/ME): not needed to start"),
+        0x0700 => (Mark::Works, "serijski port", "serial port"),
+        0x0C08 | 0x0C04 => (Mark::Needs, "brzi interfejs: kasnije", "fast interface: later"),
+        _ => (Mark::Not, "još nije podržano", "not supported yet"),
+    }
+}
+
+fn mark_word(m: Mark) -> &'static str {
+    match m {
+        Mark::Works => "[OK]  ",
+        Mark::Needs => "[??]  ",
+        Mark::Not => "[NE]  ",
+    }
+}
+
+/// HWCHECK (step 229): *This computer*, every device with its mark.
+pub fn hwcheck() {
+    let mut devs: [Option<Dev>; MAX_DEVS] = [const { None }; MAX_DEVS];
+    let n = pci_devices(&mut devs);
+    println!(
+        "{}",
+        tr(
+            "Ovaj računar (HWCHECK): [OK] radi, [??] treba drajver, firmver ili BIOS, [NE] još ne",
+            "This computer (HWCHECK): [OK] works, [??] needs a driver, firmware or BIOS, [NE] not yet"
+        )
+    );
+    let (mut ok, mut needs, mut not, mut vmd) = (0, 0, 0, false);
+    for d in devs[..n].iter().flatten() {
+        let (m, sr, en) = verdict(d);
+        match m {
+            Mark::Works => ok += 1,
+            Mark::Needs => needs += 1,
+            Mark::Not => not += 1,
+        }
+        vmd |= intel_vmd(d.vendor, d.device) || (d.vendor == 0x8086 && d.class >> 8 == 0x0104);
+        println!(
+            "{}{}  {:04x}:{:04x}  {}",
+            mark_word(m),
+            core::str::from_utf8(&d.place).unwrap_or("?").trim_end(),
+            d.vendor,
+            d.device,
+            tr(sr, en)
+        );
+    }
+    if n == 0 {
+        println!(
+            "{}",
+            tr(
+                "Nema PCI uređaja (ARM ploča: spisak iz device tree-a dolazi).",
+                "No PCI devices (an ARM board: the device tree list comes later)."
+            )
+        );
+        return;
+    }
+    println!(
+        "{} {} {} {}, {} {}, {} {}.",
+        n,
+        tr("uređaja:", "devices:"),
+        ok,
+        tr("radi", "work"),
+        needs,
+        tr("treba nešto", "need something"),
+        not,
+        tr("još ne", "not yet")
+    );
+    if vmd {
+        println!(
+            "{}",
+            tr(
+                "Važno: Intel VMD/RST krije diskove. Pre instalacije: BIOS > Storage > AHCI (Windows prvo pripremi: bcdedit /set {current} safeboot minimal).",
+                "Important: Intel VMD/RST hides the disks. Before installing: BIOS > Storage > AHCI (prepare Windows first: bcdedit /set {current} safeboot minimal)."
+            )
+        );
+    }
+    println!(
+        "{}",
+        tr(
+            "DRIVERS kaže šta treba za [??]; PART pokazuje diskove.",
+            "DRIVERS says what the [??] need; PART shows the disks."
+        )
+    );
+}
+
+/// One driver offer (step 232): what, based on, licence, source, size.
+struct Offer {
+    when: fn(&Dev) -> bool,
+    what: (&'static str, &'static str),
+    based: &'static str,
+    licence: &'static str,
+    source: &'static str,
+    size: &'static str,
+}
+
+const OFFERS: [Offer; 8] = [
+    Offer {
+        when: |d| d.vendor == 0x8086 && d.class >> 16 == 0x03,
+        what: ("Intel grafika: GuC, HuC i GSC firmver", "Intel graphics: GuC, HuC and GSC firmware"),
+        based: "i915/xe firmware",
+        licence: "redistributable (Intel)",
+        source: "linux-firmware (kernel.org)",
+        size: "~3 MB",
+    },
+    Offer {
+        when: |d| d.class >> 8 == 0x0280 && d.vendor == 0x8086,
+        what: ("Intel Wi-Fi firmver", "Intel Wi-Fi firmware"),
+        based: "iwlwifi",
+        licence: "redistributable (Intel)",
+        source: "linux-firmware (kernel.org)",
+        size: "~2 MB",
+    },
+    Offer {
+        when: |d| d.class >> 8 == 0x0280 && d.vendor != 0x8086,
+        what: ("Wi-Fi firmver proizvođača", "The maker's Wi-Fi firmware"),
+        based: "mt76, ath11k, rtw89",
+        licence: "redistributable (maker)",
+        source: "linux-firmware (kernel.org)",
+        size: "~1-4 MB",
+    },
+    Offer {
+        when: |d| d.class >> 8 == 0x0200 && d.vendor == 0x10EC,
+        what: ("Realtek LAN drajver i firmver", "Realtek LAN driver and firmware"),
+        based: "r8169 (Linux)",
+        licence: "GPL-2.0 + redistributable rtl_nic",
+        source: "Linux box (kernel.org)",
+        size: "~0.3 MB",
+    },
+    Offer {
+        when: |d| d.class >> 16 == 0x03 && d.vendor == 0x1002,
+        what: ("AMD grafika: amdgpu firmver", "AMD graphics: amdgpu firmware"),
+        based: "amdgpu",
+        licence: "redistributable (AMD)",
+        source: "linux-firmware (kernel.org)",
+        size: "~10-40 MB",
+    },
+    Offer {
+        when: |d| d.class >> 16 == 0x03 && d.vendor == 0x10DE,
+        what: ("NVIDIA grafika: GSP firmver", "NVIDIA graphics: GSP firmware"),
+        based: "nouveau/nova",
+        licence: "redistributable (NVIDIA)",
+        source: "linux-firmware (kernel.org)",
+        size: "~30-70 MB",
+    },
+    Offer {
+        when: |d| d.class >> 8 == 0x0106,
+        what: ("SATA (AHCI) drajver", "SATA (AHCI) driver"),
+        based: "Fortress (Neo)",
+        licence: "GPL-3.0",
+        source: "Neo (no step number yet)",
+        size: "in the system",
+    },
+    Offer {
+        when: |d| intel_vmd(d.vendor, d.device) || (d.vendor == 0x8086 && d.class >> 8 == 0x0104),
+        what: ("Intel VMD: nema drajvera, BIOS na AHCI", "Intel VMD: no driver, BIOS to AHCI"),
+        based: "BIOS setting",
+        licence: "-",
+        source: "the PC's BIOS",
+        size: "-",
+    },
+];
+
+/// DRIVERS [SAVE] (step 232): the offers for this PC; nothing is
+/// downloaded. SAVE writes the list to DH0:neo-hardware.txt.
+pub fn drivers(shell: &Shell, arg: &str) {
+    let mut devs: [Option<Dev>; MAX_DEVS] = [const { None }; MAX_DEVS];
+    let n = pci_devices(&mut devs);
+    let save = arg.trim().eq_ignore_ascii_case("save");
+    let mut file = [0u8; 4096];
+    let mut len = 0;
+    let mut add = |s: &str| {
+        let k = s.len().min(file.len() - len);
+        file[len..len + k].copy_from_slice(&s.as_bytes()[..k]);
+        len += k;
+    };
+    println!(
+        "{}",
+        tr("Drajveri i firmver za ovaj računar (DRIVERS):", "Drivers and firmware for this computer (DRIVERS):")
+    );
+    add("Neo Boing Platinum OS: this computer's devices (DRIVERS SAVE)\n");
+    let mut offered = 0;
+    for d in devs[..n].iter().flatten() {
+        let mut line = neo_rt::lang::Txt::new();
+        let _ = core::fmt::Write::write_fmt(
+            &mut line,
+            format_args!("{:04x}:{:04x} {:06x} {}\n", d.vendor, d.device, d.class, verdict(d).2),
+        );
+        add(line.as_str());
+        for o in OFFERS.iter().filter(|o| (o.when)(d)) {
+            offered += 1;
+            println!("  {:04x}:{:04x}  {}", d.vendor, d.device, tr(o.what.0, o.what.1));
+            println!(
+                "    {} {}; {} {}; {} {}; {} {}",
+                tr("osnova:", "based on:"),
+                o.based,
+                tr("licenca:", "licence:"),
+                o.licence,
+                tr("izvor:", "source:"),
+                o.source,
+                tr("veličina:", "size:"),
+                o.size
+            );
+        }
+    }
+    if offered == 0 {
+        println!(
+            "{}",
+            tr(
+                "  Ništa ne treba: sve što je nađeno ima drajver ili ga ne treba.",
+                "  Nothing needed: everything found has a driver or needs none."
+            )
+        );
+    }
+    println!(
+        "{}",
+        tr(
+            "Ništa se ne preuzima: Riznica (Treasury) se otvara sa mrežom; firmver uređaja (fwupd, LVFS) se nudi, nikad ne nameće.",
+            "Nothing is downloaded: Treasury opens with the network; device firmware (fwupd, LVFS) is offered, never forced."
+        )
+    );
+    if save {
+        let name = "dh0:neo-hardware.txt";
+        if shell.put(name, &file[..len]) {
+            println!(
+                "{} {} ({} {}).",
+                tr("Spisak je u", "The list is in"),
+                name,
+                len,
+                tr(
+                    "bajtova; pošalji ga ako želiš da pomogneš projektu",
+                    "bytes; send it if you want to help the project"
+                )
+            );
+        }
+    } else {
+        println!(
+            "{}",
+            tr(
+                "DRIVERS SAVE piše spisak u DH0:neo-hardware.txt (Pošalji ovaj spisak).",
+                "DRIVERS SAVE writes the list to DH0:neo-hardware.txt (Send this list)."
+            )
+        );
+    }
+}
+
+// ---- The disk map (steps 230, 231, 658) ----
+
+#[derive(Clone, Copy, Default)]
+struct Part {
+    number: u32,
+    start: u64,
+    len: u64,
+    fs: [u8; 12],
+    kind: [u8; 24],
+}
+
+impl Part {
+    fn fs(&self) -> &str {
+        word(&self.fs)
+    }
+    fn kind(&self) -> &str {
+        word(&self.kind)
+    }
+    fn is(&self, k: &str) -> bool {
+        self.kind() == k
+    }
+}
+
+fn word(b: &[u8]) -> &str {
+    let end = b.iter().position(|&c| c == 0).unwrap_or(b.len());
+    core::str::from_utf8(&b[..end]).unwrap_or("?")
+}
+
+fn copy_word(to: &mut [u8], s: &str) {
+    let k = s.len().min(to.len());
+    to[..k].copy_from_slice(&s.as_bytes()[..k]);
+}
+
+const MAX_PARTS: usize = 24;
+const MAX_DISKS: usize = 4;
+/// What an EFI system partition starts (DUALBOOT).
+const MAX_ESP: usize = 8;
+
+#[derive(Clone, Copy, Default)]
+struct Disk {
+    name: [u8; 8],
+    size: u64,
+    table: [u8; 4],
+    parts: [Part; MAX_PARTS],
+    count: usize,
+    /// (ESP partition number, what: "windows", "neo", "linux:<folder>").
+    esp: [(u32, [u8; 24]); MAX_ESP],
+    esps: usize,
+}
+
+impl Disk {
+    fn name(&self) -> &str {
+        word(&self.name)
+    }
+    fn parts(&self) -> &[Part] {
+        &self.parts[..self.count]
+    }
+    fn esp(&self) -> impl Iterator<Item = &str> {
+        self.esp[..self.esps].iter().map(|e| word(&e.1))
+    }
+    fn has(&self, what: &str) -> bool {
+        self.esp().any(|e| e == what)
+    }
+    fn linux(&self) -> Option<&str> {
+        self.esp().find_map(|e| e.strip_prefix("linux:"))
+    }
+    /// Windows lives here: its boot manager, or the Microsoft reserved
+    /// partition with an NTFS one.
+    fn windows(&self) -> bool {
+        self.has("windows")
+            || (self.parts().iter().any(|p| p.is("Microsoft reserved"))
+                && self.parts().iter().any(|p| p.fs() == "NTFS"))
+    }
+    /// The partition Windows most likely runs from: the largest NTFS.
+    fn windows_part(&self) -> Option<&Part> {
+        self.parts().iter().filter(|p| p.fs() == "NTFS").max_by_key(|p| p.len)
+    }
+    /// Free space between partitions, 1 MiB aligned, at least 16 MiB:
+    /// (first byte, bytes). GPT keeps its last 33 sectors.
+    fn gaps(&self, out: &mut [(u64, u64); MAX_PARTS + 1]) -> usize {
+        let mut parts = self.parts;
+        let parts = &mut parts[..self.count];
+        parts.sort_unstable_by_key(|p| p.start);
+        let mib: u64 = 1 << 20;
+        let end = if word(&self.table) == "gpt" { self.size.saturating_sub(33 * 512) } else { self.size };
+        let mut at: u64 = mib;
+        let mut n = 0;
+        if parts.len() == 1 && parts[0].number == 0 {
+            return 0;
+        }
+        for p in parts.iter().chain(core::iter::once(&Part { start: end, ..Part::default() })) {
+            let from = at.div_ceil(mib) * mib;
+            if p.start > from && p.start - from >= 16 * mib {
+                out[n] = (from, (p.start - from) / mib * mib);
+                n += 1;
+            }
+            at = at.max(p.start + p.len);
+        }
+        n
+    }
+}
+
+fn disk_map(disks: &mut [Disk; MAX_DISKS]) -> usize {
+    let mut buf = [0u8; 8192];
+    let text = hw_text(neo_rt::HW_DISKMAP, &mut buf);
+    let mut n = 0;
+    for line in text.lines() {
+        let mut w = line.splitn(6, ' ');
+        match w.next() {
+            Some("disk") if n < MAX_DISKS => {
+                let d = &mut disks[n];
+                *d = Disk::default();
+                copy_word(&mut d.name, w.next().unwrap_or("?"));
+                d.size = w.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+                copy_word(&mut d.table, w.next().unwrap_or("none"));
+                n += 1;
+            }
+            Some("part") if n > 0 => {
+                let d = &mut disks[n - 1];
+                if d.count == MAX_PARTS {
+                    continue;
+                }
+                let p = &mut d.parts[d.count];
+                p.number = w.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+                p.start = w.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+                p.len = w.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+                copy_word(&mut p.fs, w.next().unwrap_or("?"));
+                copy_word(&mut p.kind, w.next().unwrap_or("?"));
+                d.count += 1;
+            }
+            Some("esp") if n > 0 => {
+                let d = &mut disks[n - 1];
+                if d.esps == MAX_ESP {
+                    continue;
+                }
+                d.esp[d.esps].0 = w.next().and_then(|s| s.parse().ok()).unwrap_or(0);
+                copy_word(&mut d.esp[d.esps].1, w.next().unwrap_or("?"));
+                d.esps += 1;
+            }
+            _ => {}
+        }
+    }
+    n
+}
+
+/// A size in words: 512 MiB, 64.0 GiB, 1.8 TiB.
+struct Size(u64);
+
+impl core::fmt::Display for Size {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        let b = self.0;
+        let mut t = neo_rt::lang::Txt::new();
+        let _ = if b >= 1 << 40 {
+            core::fmt::Write::write_fmt(&mut t, format_args!("{}.{} TiB", b >> 40, (b % (1 << 40)) * 10 >> 40))
+        } else if b >= 1 << 30 {
+            core::fmt::Write::write_fmt(&mut t, format_args!("{}.{} GiB", b >> 30, (b % (1 << 30)) * 10 >> 30))
+        } else {
+            core::fmt::Write::write_fmt(&mut t, format_args!("{} MiB", b >> 20))
+        };
+        // Padding and alignment ({:>10}) apply to the whole size.
+        f.pad(t.as_str())
+    }
+}
+
+/// A short name for a partition, for the bar and the plan.
+fn part_name(d: &Disk, p: &Part) -> (&'static str, &'static str) {
+    if p.is("EFI system") {
+        ("EFI", "EFI")
+    } else if p.is("Microsoft reserved") {
+        ("MSR", "MSR")
+    } else if p.is("Windows recovery") {
+        ("Windows oporavak", "Windows recovery")
+    } else if p.fs() == "NTFS" && d.windows_part().map(|w| w.number) == Some(p.number) && d.windows() {
+        ("Windows (C:)", "Windows (C:)")
+    } else if p.fs() == "NTFS" {
+        ("Windows podaci", "Windows data")
+    } else if p.kind().starts_with("Linux") || p.fs() == "ext" || p.fs() == "btrfs" {
+        ("Linux", "Linux")
+    } else if p.fs() == "Neo" {
+        ("Neo", "Neo")
+    } else {
+        ("ostalo", "other")
+    }
+}
+
+/// The letter of a partition on the bar.
+fn bar_letter(d: &Disk, p: &Part) -> u8 {
+    match part_name(d, p).1 {
+        "EFI" => b'E',
+        "MSR" => b'M',
+        "Windows recovery" => b'R',
+        "Windows (C:)" => b'W',
+        "Windows data" => b'D',
+        "Linux" => b'L',
+        "Neo" => b'N',
+        _ => b'o',
+    }
+}
+
+const BAR: usize = 60;
+
+/// PART (step 230): every disk as a bar, its partitions and free space.
+pub fn part(_arg: &str) {
+    let mut disks = [Disk::default(); MAX_DISKS];
+    let n = disk_map(&mut disks);
+    if n == 0 {
+        println!(
+            "{}",
+            tr(
+                "Nema diska za instalaciju (DH0: u memoriji, nema NVMe diska).",
+                "No disk to install on (DH0: in memory, no NVMe disk)."
+            )
+        );
+        return;
+    }
+    for d in &disks[..n] {
+        println!("{} {}, {} ({})", d.name(), tr("disk", "disk"), Size(d.size), table_name(word(&d.table)));
+        let mut bar = [b'.'; BAR];
+        // Every partition gets at least one place, after the one before.
+        let mut sorted = d.parts;
+        let sorted = &mut sorted[..d.count];
+        sorted.sort_unstable_by_key(|p| p.start);
+        let mut next = 0;
+        for p in sorted.iter() {
+            let from = ((p.start as u128 * BAR as u128 / d.size.max(1) as u128) as usize).max(next).min(BAR - 1);
+            let to = (((p.start + p.len) as u128 * BAR as u128).div_ceil(d.size.max(1) as u128) as usize).min(BAR);
+            let letter = bar_letter(d, p);
+            let to = to.max(from + 1).min(BAR);
+            for c in &mut bar[from..to] {
+                *c = letter;
+            }
+            next = to;
+        }
+        println!("  [{}]", core::str::from_utf8(&bar).unwrap_or(""));
+        for p in d.parts() {
+            let (sr, en) = part_name(d, p);
+            println!("  {:>3} {:>10}  {:<8} {:<22} {}", p.number, Size(p.len), p.fs(), p.kind(), tr(sr, en));
+        }
+        let mut gaps = [(0, 0); MAX_PARTS + 1];
+        let count = d.gaps(&mut gaps);
+        for &(at, len) in &gaps[..count] {
+            println!("  {:>3} {:>10}  {} {}", "-", Size(len), tr("slobodno, od", "free, from"), Size(at));
+        }
+    }
+    println!(
+        "{}",
+        tr(
+            "E EFI, M MSR, W Windows, D podaci, R oporavak, L Linux, N Neo, . slobodno. PART samo čita; INSTALL PLAN kaže šta bi uradio.",
+            "E EFI, M MSR, W Windows, D data, R recovery, L Linux, N Neo, . free. PART only reads; INSTALL PLAN says what it would do."
+        )
+    );
+}
+
+fn table_name(t: &str) -> &'static str {
+    match t {
+        "gpt" => "GPT",
+        "mbr" => "MBR",
+        _ => "no table",
+    }
+}
+
+/// The least Neo asks for (16 GiB; 64 GiB is plenty), and the most it
+/// takes of one free space (256 GiB), the rest stays free.
+const LEAST: u64 = 16 << 30;
+const MOST: u64 = 256 << 30;
+
+/// INSTALL [PLAN] [BESIDE | WHOLE <disk>] (step 231): the plan in plain
+/// sentences, and the undo record. A dry run: only RAM: is written.
+pub fn install(shell: &Shell, arg: &str) {
+    let mut words = arg.split_whitespace();
+    let mut first = words.next().unwrap_or("plan");
+    if first.eq_ignore_ascii_case("plan") {
+        first = words.next().unwrap_or("beside");
+    }
+    if first.eq_ignore_ascii_case("do") || first.eq_ignore_ascii_case("uradi") {
+        println!(
+            "{}",
+            tr(
+                "Instalacija još ne piše na disk: plan se prvo proverava na pravom računaru (REAL-PC-TEST 4ao). INSTALL PLAN kaže šta bi uradila.",
+                "The Installer does not write to a disk yet: the plan is checked on a real PC first (REAL-PC-TEST 4ao). INSTALL PLAN says what it would do."
+            )
+        );
+        return;
+    }
+    let mut disks = [Disk::default(); MAX_DISKS];
+    let n = disk_map(&mut disks);
+    if n == 0 {
+        println!("{}", tr("Nema diska za instalaciju.", "No disk to install on."));
+        return;
+    }
+    let whole = first.eq_ignore_ascii_case("whole") || first.eq_ignore_ascii_case("ceo");
+    let mut plan = Plan::new();
+    let d = if whole {
+        let Some(name) = words.next() else {
+            println!(
+                "{}",
+                tr(
+                    "INSTALL PLAN WHOLE <disk>: ime diska se kuca da bi se potvrdilo (PART ga pokazuje).",
+                    "INSTALL PLAN WHOLE <disk>: the disk's name is typed to confirm it (PART shows it)."
+                )
+            );
+            return;
+        };
+        let Some(d) = disks[..n].iter().find(|d| d.name().eq_ignore_ascii_case(name)) else {
+            println!("{}: {}", name, tr("nema takvog diska (PART)", "no such disk (PART)"));
+            return;
+        };
+        plan.line(
+            tr("Obriši sve na disku", "Erase everything on disk").as_str(),
+            format_args!(" {} ({})", d.name(), Size(d.size)),
+        );
+        for p in d.parts() {
+            let (sr, en) = part_name(d, p);
+            plan.line(
+                "  ",
+                format_args!("{} {}, {}", tr("nestaje:", "goes:").as_str(), tr(sr, en).as_str(), Size(p.len)),
+            );
+        }
+        plan.line(
+            tr("Napravi novu GPT tabelu, EFI 512 MiB i \"Neo\"", "Make a new GPT table, EFI 512 MiB and \"Neo\"")
+                .as_str(),
+            format_args!(" {}", Size(d.size.saturating_sub(513 << 20))),
+        );
+        d
+    } else {
+        // Beside: the disk with the largest free gap.
+        let mut best: Option<(usize, u64, u64)> = None;
+        for (k, d) in disks[..n].iter().enumerate() {
+            let mut gaps = [(0, 0); MAX_PARTS + 1];
+            let count = d.gaps(&mut gaps);
+            for &(at, len) in &gaps[..count] {
+                if best.is_none_or(|b| len > b.2) {
+                    best = Some((k, at, len));
+                }
+            }
+        }
+        let windows = disks[..n].iter().find(|d| d.windows());
+        match best {
+            Some((k, at, len)) if len >= LEAST => {
+                let d = &disks[k];
+                let size = len.min(MOST);
+                plan.line(
+                    tr("Napravi \"Neo\"", "Make \"Neo\"").as_str(),
+                    format_args!(
+                        " {} {} {} {} {}.",
+                        Size(size),
+                        tr("u slobodnom prostoru diska", "in the free space of disk").as_str(),
+                        d.name(),
+                        tr("od", "from").as_str(),
+                        Size(at)
+                    ),
+                );
+                d
+            }
+            _ => {
+                let free = best.map_or(0, |b| b.2);
+                println!(
+                    "{} ({} {}).",
+                    tr("Nema dovoljno slobodnog mesta za Neo", "Not enough free space for Neo"),
+                    tr("najviše", "the most is"),
+                    Size(free)
+                );
+                if let Some(w) = windows {
+                    let c = w.windows_part().map_or(0, |p| p.len);
+                    println!(
+                        "{} {} {}",
+                        tr(
+                            "Neo nikad ne smanjuje Windows particiju sam. U Windowsu: Upravljanje diskovima > C: > Smanji volumen za 64 GB (bar 16 GB), pa ponovo INSTALL PLAN. C: sada:",
+                            "Neo never shrinks the Windows partition by itself. In Windows: Disk Management > C: > Shrink Volume by 64 GB (16 GB at least), then INSTALL PLAN again. C: now:"
+                        ),
+                        Size(c),
+                        tr("(ili INSTALL PLAN WHOLE <disk> za ceo disk).", "(or INSTALL PLAN WHOLE <disk> for a whole disk).")
+                    );
+                }
+                return;
+            }
+        }
+    };
+    let esp = d.parts().iter().find(|p| p.is("EFI system"));
+    match esp {
+        Some(e) if !whole => plan.line(
+            tr("Kopiraj Neo boot fajlove na EFI particiju", "Copy Neo's boot files to the EFI partition").as_str(),
+            format_args!(
+                " {} {} \\EFI\\neo\\ ({}).",
+                e.number,
+                tr("u njen folder", "into its own folder").as_str(),
+                tr(
+                    "Windows folder \\EFI\\Microsoft\\ se ne dira",
+                    "Windows' folder \\EFI\\Microsoft\\ is never touched"
+                )
+                .as_str()
+            ),
+        ),
+        _ => plan.line(
+            tr(
+                "Kopiraj Neo boot fajlove na novu EFI particiju u \\EFI\\neo\\.",
+                "Copy Neo's boot files to the new EFI partition in \\EFI\\neo\\.",
+            )
+            .as_str(),
+            format_args!(""),
+        ),
+    }
+    plan.line(
+        tr(
+            "Dodaj stavku za pokretanje \"Neo Boing Platinum OS\" u UEFI (prva u redu; Neo meni nudi i Windows).",
+            "Add a UEFI boot entry \"Neo Boing Platinum OS\" (first in the order; Neo's menu offers Windows too).",
+        )
+        .as_str(),
+        format_args!(""),
+    );
+    if d.windows() && !whole {
+        // Part of the installation (the owner, 11 December 2026): Neo goes
+        // into Windows' own boot menu too, the way DUALBOOT explains.
+        plan.line(
+            tr(
+                "Dodaj Neo u Windows boot meni (bcdedit; sa uključenim Secure Boot-om u firmverov spisak i \"Restartuj u Neo\" u Windowsu).",
+                "Add Neo to the Windows boot menu (bcdedit; with Secure Boot on, to the firmware list and \"Restart into Neo\" in Windows).",
+            )
+            .as_str(),
+            format_args!(""),
+        );
+        plan.line(
+            tr(
+                "Windows ostaje kakav jeste; Neo particija nema slovo u Windowsu.",
+                "Windows stays as it is; the Neo partition gets no drive letter in Windows.",
+            )
+            .as_str(),
+            format_args!(""),
+        );
+    }
+    if let Some(l) = d.linux().filter(|_| !whole) {
+        plan.line(
+            tr("Linux", "Linux").as_str(),
+            format_args!(
+                " ({}) {}",
+                l,
+                tr("ostaje i dobija stavku u Neo meniju.", "stays and gets an entry in Neo's menu.").as_str()
+            ),
+        );
+    }
+    println!("{}", tr("Plan instalacije (ništa nije zapisano):", "The installation plan (nothing written):"));
+    for (k, l) in plan.lines().enumerate() {
+        println!("  {}. {}", k + 1, l);
+    }
+    // The undo record: what the Installer would add, so it can be taken
+    // away again from the live stick (docs/INSTALLER.md).
+    let mut undo = Plan::new();
+    undo.line("NBPOS undo record (step 231): remove only what was added.", format_args!(""));
+    undo.line("disk", format_args!(" {}", d.name()));
+    undo.line("remove partition \"Neo\"", format_args!(""));
+    undo.line("remove folder \\EFI\\neo\\ on the EFI partition", format_args!(""));
+    undo.line("remove UEFI boot entry \"Neo Boing Platinum OS\"", format_args!(""));
+    undo.line("remove the Windows boot menu entry (neo-dual-boot.cmd remove)", format_args!(""));
+    let ok1 = shell.put("ram:install-plan.txt", plan.bytes());
+    let ok2 = shell.put("ram:install-undo.txt", undo.bytes());
+    if ok1 && ok2 {
+        println!(
+            "{}",
+            tr(
+                "Plan je u RAM:install-plan.txt, zapis za vraćanje u RAM:install-undo.txt. INSTALL DO će ga izvršiti kad se proveri na pravom PC-ju.",
+                "The plan is in RAM:install-plan.txt, the undo record in RAM:install-undo.txt. INSTALL DO will carry it out once it is checked on a real PC."
+            )
+        );
+    }
+}
+
+/// Lines of text, built in place.
+struct Plan {
+    buf: [u8; 2048],
+    len: usize,
+}
+
+impl Plan {
+    fn new() -> Self {
+        Plan { buf: [0; 2048], len: 0 }
+    }
+    fn line(&mut self, head: &str, rest: core::fmt::Arguments) {
+        let mut t = neo_rt::lang::Txt::new();
+        t.push(head);
+        let _ = core::fmt::Write::write_fmt(&mut t, rest);
+        t.push("\n");
+        let s = t.as_str().as_bytes();
+        let k = s.len().min(self.buf.len() - self.len);
+        self.buf[self.len..self.len + k].copy_from_slice(&s[..k]);
+        self.len += k;
+    }
+    fn bytes(&self) -> &[u8] {
+        &self.buf[..self.len]
+    }
+    fn lines(&self) -> core::str::Lines<'_> {
+        core::str::from_utf8(self.bytes()).unwrap_or("").lines()
+    }
+}
+
+/// The Windows script DUALBOOT SCRIPT writes (CRLF line ends). It only
+/// adds an entry and remembers its id in Neo's own folder, so
+/// `neo-dual-boot.cmd remove` takes it away again.
+const WINDOWS_SCRIPT: &str = "@echo off\r
+rem Neo Boing Platinum OS: start Neo without F11 (step 658, docs/INSTALLER.md).\r
+rem Run as administrator. Windows' own boot files are never changed.\r
+rem   neo-dual-boot.cmd          adds Neo (Windows boot menu or firmware list)\r
+rem   neo-dual-boot.cmd restart  restarts into Neo once\r
+rem   neo-dual-boot.cmd remove   takes the entry away again\r
+net session >nul 2>&1 || (echo Please run this as administrator. & pause & exit /b 1)\r
+mountvol S: /S >nul 2>&1\r
+if not exist S:\\EFI\\neo\\grubx64.efi (\r
+  echo Neo's boot files are not on the EFI partition yet: install Neo first.\r
+  mountvol S: /D & exit /b 1\r
+)\r
+if /i \"%1\"==\"remove\" goto remove\r
+if /i \"%1\"==\"restart\" goto restart\r
+powershell -NoProfile -Command \"try { if (Confirm-SecureBootUEFI) { exit 1 } else { exit 0 } } catch { exit 0 }\"\r
+set SB=%errorlevel%\r
+for /f \"tokens=2 delims={}\" %%g in ('bcdedit /copy {bootmgr} /d \"Neo Boing Platinum OS\"') do set NEO={%%g}\r
+if \"%NEO%\"==\"\" (echo bcdedit could not make the entry. & mountvol S: /D & exit /b 1)\r
+bcdedit /set %NEO% path \\EFI\\neo\\grubx64.efi >nul\r
+echo %NEO%> S:\\EFI\\neo\\bcd-id.txt\r
+if \"%SB%\"==\"1\" goto firmware\r
+rem Secure Boot off: Neo in the Windows boot menu itself.\r
+bcdedit /displayorder %NEO% /addlast >nul\r
+bcdedit /timeout 5 >nul\r
+echo Done: \"Neo Boing Platinum OS\" is in the Windows boot menu (5 seconds to choose).\r
+goto end\r
+:firmware\r
+rem Secure Boot on: the Windows Boot Manager starts only Windows-signed\r
+rem loaders, so Neo goes into the firmware's own list instead, and\r
+rem \"neo-dual-boot.cmd restart\" restarts into it once.\r
+bcdedit /set {fwbootmgr} displayorder %NEO% /addlast >nul\r
+echo Done: Neo is in the firmware boot list. Restart into it: neo-dual-boot.cmd restart\r
+goto end\r
+:restart\r
+set /p NEO=<S:\\EFI\\neo\\bcd-id.txt\r
+bcdedit /set {fwbootmgr} bootsequence %NEO% >nul\r
+mountvol S: /D\r
+shutdown /r /t 0\r
+exit /b 0\r
+:remove\r
+set /p NEO=<S:\\EFI\\neo\\bcd-id.txt\r
+bcdedit /delete %NEO% >nul\r
+del S:\\EFI\\neo\\bcd-id.txt\r
+echo The Neo entry is gone; Windows boots as before.\r
+:end\r
+mountvol S: /D\r
+";
+
+/// DUALBOOT [SCRIPT] (step 658): the systems found and the ways to start
+/// Neo without the firmware's boot key (F11, F8, F12).
+pub fn dualboot(shell: &Shell, arg: &str) {
+    if arg.trim().eq_ignore_ascii_case("script") {
+        // On a stick when one is in (to carry to Windows), else DH0:.
+        let name =
+            if crate::writable(crate::VOLUMES[4].1) { "usb0:neo-dual-boot.cmd" } else { "dh0:neo-dual-boot.cmd" };
+        if !shell.put(name, WINDOWS_SCRIPT.as_bytes()) {
+            return;
+        }
+        println!(
+            "{} {} ({} {}). {}",
+            tr("Windows skripta je u", "The Windows script is in"),
+            name,
+            WINDOWS_SCRIPT.len(),
+            tr("bajtova", "bytes"),
+            tr(
+                "U Windowsu: desni klik > Pokreni kao administrator. \"remove\" je vraća.",
+                "In Windows: right click > Run as administrator. \"remove\" takes it back."
+            )
+        );
+        return;
+    }
+    let mut disks = [Disk::default(); MAX_DISKS];
+    let n = disk_map(&mut disks);
+    println!("{}", tr("Sistemi na ovom računaru (DUALBOOT):", "Systems on this computer (DUALBOOT):"));
+    let mut any = false;
+    for d in &disks[..n] {
+        for (num, what) in d.esp[..d.esps].iter().map(|e| (e.0, word(&e.1))) {
+            any = true;
+            let (sr, en) = match what {
+                "windows" => (
+                    "Windows Boot Manager (\\EFI\\Microsoft\\Boot\\bootmgfw.efi)",
+                    "Windows Boot Manager (\\EFI\\Microsoft\\Boot\\bootmgfw.efi)",
+                ),
+                "neo" => ("Neo (\\EFI\\neo\\)", "Neo (\\EFI\\neo\\)"),
+                _ => ("Linux", "Linux"),
+            };
+            let folder = what.strip_prefix("linux:").unwrap_or("");
+            let sep = if folder.is_empty() { "" } else { " " };
+            println!("  {} {} EFI {}: {}{}{}", d.name(), tr("particija", "partition"), num, tr(sr, en), sep, folder);
+        }
+        if d.esps == 0 && d.windows() {
+            any = true;
+            println!(
+                "  {}: {}",
+                d.name(),
+                tr(
+                    "Windows (po particijama; EFI se nije dala pročitati)",
+                    "Windows (by its partitions; the EFI one could not be read)"
+                )
+            );
+        }
+    }
+    if !any {
+        println!("  {}", tr("nijedan drugi sistem nije nađen", "no other system found"));
+    }
+    println!("{}", tr("Kako se Neo pokreće bez F11:", "How Neo starts without F11:"));
+    println!(
+        "  1. {}",
+        tr(
+            "Neo prvi u UEFI redu: Neo meni nudi Windows (bootmgfw.efi, potpisan, radi i sa Secure Boot-om) i Linux. Ako ga Windows update pomeri, Neo to vidi i nudi popravku.",
+            "Neo first in the UEFI order: Neo's menu offers Windows (bootmgfw.efi, signed, works with Secure Boot too) and Linux. If a Windows update moves it, Neo notices and offers to fix it."
+        )
+    );
+    println!(
+        "  2. {}",
+        tr(
+            "Neo u Windows boot meniju (bcdedit): samo kad je Secure Boot isključen; Windows Boot Manager pokreće samo programe koje je Microsoft potpisao za Windows.",
+            "Neo in the Windows boot menu (bcdedit): only with Secure Boot off; the Windows Boot Manager starts only loaders Microsoft signed for Windows."
+        )
+    );
+    println!(
+        "  3. {}",
+        tr(
+            "\"Restartuj u Neo\" iz Windowsa: bcdedit /set {fwbootmgr} bootsequence (jednom, radi i sa Secure Boot-om).",
+            "\"Restart into Neo\" from Windows: bcdedit /set {fwbootmgr} bootsequence (once, works with Secure Boot too)."
+        )
+    );
+    println!(
+        "{}",
+        tr(
+            "DUALBOOT SCRIPT piše neo-dual-boot.cmd (USB0: ili DH0:) koji sam bira 2 ili 1+3. Linux: GRUB ga sam nađe (os-prober), a Neo meni nudi Linux.",
+            "DUALBOOT SCRIPT writes neo-dual-boot.cmd (USB0: or DH0:), which picks 2, or 1 and 3, by itself. Linux: GRUB finds it (os-prober), and Neo's menu offers Linux."
+        )
+    );
+}

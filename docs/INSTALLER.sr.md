@@ -52,7 +52,41 @@ Posle koraka 228 ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)):
 
 Oko **10 čovek-meseci**: pregled hardvera 2, mašina za particije 3, ekrani instalera i vraćanje 3, ponude drajvera 2. Faza 1 iz [BUILD-ISO.sr.md](BUILD-ISO.sr.md) (ručni dual boot) ostaje način za testiranje pre koraka 231.
 
+**Urađeno do sada (11. decembar 2026, prvi delovi):** 229 `HWCHECK` (Neo › *Ovaj računar*: svaki PCI uređaj sa *[OK]*, *[??]* ili *[NE]*, sa tabelom poznatih uređaja koja imenuje Intel VMD/RST, koji krije NVMe diskove, Arc, Realtek LAN, Wi-Fi firmver); 230 `PART` (čita GPT i MBR, disk kao traka sa slobodnim prostorom; nikad ne piše); 231 `INSTALL PLAN` (plan rečenicama i zapis za vraćanje, proba u `RAM:`; `INSTALL PLAN WHOLE <disk>` samo sa imenom diska; Neo nikad sam ne smanjuje Windows particiju); 232 `DRIVERS` (šta kome treba, osnova, licenca, izvor, veličina; `DRIVERS SAVE` je *Pošalji ovaj spisak*). Deo koji piše (pravljenje particije, `\EFI\neo\`, UEFI stavka) je sledeći.
+
 **Jedinstvena funkcija 20** ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)): instaler pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji uklanja samo ono što je dodao.
+
+## Dual boot sa Windowsom i Linuxom, bez F11 (korak 658, 11. decembar 2026)
+
+Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Windowsom i Linuxom. Sa Linuxom je lako, GRUB obično prepozna. Windows 11 ne dozvoljava GRUB rewrite, da li je moguće dodati se u njegov boot meni, da ne bude Select Boot from BIOS/F11?"*
+
+**Stanje: kodirani prvi delovi, JOŠ NIJE PROVERENO na pravom računaru sa Windowsom 10 ili Windowsom 11** (vlasnik, 11. decembar 2026: označiti dok se ne proveri). QEMU testovi pokazuju samo da Neo nalazi Windows boot menadžer i piše skriptu.
+
+**Šta važi za Windows boot menadžer** (provereno 11. decembra 2026):
+
+- Na UEFI-ju Windows nikad ne traži da GRUB piše preko njegovih fajlova: svaki sistem ima svoj folder na EFI particiji (`\EFI\Microsoft\`, `\EFI\ubuntu\`, `\EFI\neo\`), a firmver čuva spisak stavki za pokretanje i njihov red. Neo nikad ne dira `\EFI\Microsoft\`.
+- Windows Boot Manager *može* da prikaže loader koji nije Windows: `bcdedit /copy {bootmgr} /d "Neo Boing Platinum OS"`, pa `bcdedit /set {id} path \EFI\neo\grubx64.efi` i `bcdedit /displayorder {id} /addlast`. **To radi samo sa isključenim Secure Boot-om**: sa uključenim, Windows Boot Manager pokreće samo loadere potpisane za Windows, pa odbija loader kao kod Linuxa (shim ili GRUB, greška 0xc0000428). Windows 11 računari dolaze sa uključenim Secure Boot-om.
+- `bcdedit` menja i **firmverov** spisak (`{fwbootmgr}`): doda stavku, promeni red i postavi **bootsequence**, izbor samo za sledeći start. To radi i sa uključenim Secure Boot-om.
+
+**Zato Neo nudi tri načina, i sam bira:**
+
+| Način | Secure Boot | Šta korisnik vidi |
+| --- | --- | --- |
+| 1. Neo prvi u firmverovom redu; Neo GRUB meni nudi **Windows** (pokreće `bootmgfw.efi`, koji je potpisan, pa radi i sa Secure Boot-om) i Linux | uključen ili ne | Neo meni 1 sekundu, pa Neo; *Windows* je jedna strelica dalje |
+| 2. Neo u **Windows boot meniju** (`bcdedit`, plavi ekran *Choose an operating system*) | samo isključen | Windowsov meni, 5 sekundi, sa *Neo Boing Platinum OS* |
+| 3. **Restartuj u Neo** iz Windowsa: `bcdedit /set {fwbootmgr} bootsequence {neo}` pa restart | uključen ili ne | jedan klik u Windowsu, računar jednom pokrene Neo, Windows ostaje podrazumevan |
+
+**Kodirano sada:**
+
+- GRUB meni običnog ISO-a ima **Windows (on this PC's disk)**, **Linux: Ubuntu / Debian / Fedora (on this PC's disk)** kad nađe njihove loadere, i **UEFI firmware settings (BIOS)**, pa F11 ne treba ni sa stika (samo UEFI). Lanac Secure Boot slike (shim, Neo loader) nije menjan.
+- `DUALBOOT` kaže šta EFI particija pokreće (Windows Boot Manager, Linux loaderi po folderu, Neo) i tri načina.
+- `DUALBOOT SCRIPT` piše `neo-dual-boot.cmd` (na USB0: ili DH0:): pokrenuta kao administrator u Windowsu, proverava Secure Boot (`Confirm-SecureBootUEFI`) i bira način 2 (isključen) ili 1 + 3 (uključen); `neo-dual-boot.cmd restart` jednom restartuje u Neo; `neo-dual-boot.cmd remove` uklanja stavku. Odbija da radi dok Neo fajlovi nisu u `\EFI\neo\`, gde ih stavlja deo Instalera koji piše (korak 231, sledeći).
+- **Deo je instalacije** (vlasnik, 11. decembar 2026): `INSTALL PLAN` ima red *Dodaj Neo u Windows boot meni* kad god je Windows na disku, a zapis za vraćanje ga uklanja; `DUALBOOT SCRIPT` je isto to ručno.
+- Linux: GRUB-ov os-prober nalazi Neo kad je Neo na disku; Neo meni nudi Linux.
+
+**Sledeće (za 1.0):** deo Instalera koji piše (vlasnik, 11. decembar 2026: *ubaci instalaciju u kodiranje čim bude moguće*): Neo particija u slobodnom prostoru, `\EFI\neo\`, UEFI stavka za pokretanje (UEFI runtime servisi iz Tvrđave), i pri svakom startu provera da Windows posle ažuriranja nije pomerio Neo sa prvog mesta, sa popravkom jednim klikom. Zatim test na vlasnikovom WRX80 sa Windowsom 11 (REAL-PC-TEST 4ao) i na računaru sa Windowsom 10.
+
+**Inspirisano (platforma, godina):** EasyBCD (NeoSmart, 2006), Windows `bcdedit` i `{fwbootmgr}` (Windows Vista, 2007; UEFI od Windowsa 8, 2012), Boot Camp restart *Startup Disk* (macOS, 2006), rEFInd (2012), GRUB os-prober (2000-te).
 
 ## Obnova na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra 2026)
 

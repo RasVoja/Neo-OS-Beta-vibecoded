@@ -202,12 +202,22 @@ pub struct Keys {
     altgr: bool,
     caps: bool,
     pub layout: Layout,
+    /// Sticky keys (step 152): set by the driver from the kernel's switch.
+    pub sticky: bool,
+    /// The modifier pressed alone since it went down (its key code).
+    alone: Option<u16>,
+    /// Modifiers latched by a tap with sticky keys on: they count for the
+    /// next key, then let go (SHIFT | CTRL | ALT | NEO bits).
+    latched: u64,
+    /// The latch that counted for the key just typed (step 152).
+    latched_now: u64,
 }
 
 impl Keys {
     /// Shift, Ctrl, Alt and Neo held down now (`SHIFT | CTRL | ...`).
     pub fn modifiers(&self) -> u64 {
-        (self.shift as u64) * SHIFT
+        self.latched_now
+            | (self.shift as u64) * SHIFT
             | (self.ctrls != 0) as u64 * CTRL
             | (self.alt as u64) * ALT
             | (self.neos != 0 || self.neo_tap) as u64 * NEO
@@ -217,6 +227,59 @@ impl Keys {
     /// Ctrl held, a letter gives its control character (Ctrl+C is 3, as on
     /// every terminal).
     pub fn key(&mut self, code: u16, down: bool) -> Option<char> {
+        self.latched_now = 0;
+        let modifier = matches!(code, LSHIFT | RSHIFT | LCTRL | RCTRL | LALT | LNEO | RNEO);
+        if !self.sticky {
+            self.latched = 0;
+            return self.key_plain(code, down);
+        }
+        if modifier {
+            if down {
+                self.alone = Some(code);
+            } else if self.alone.take() == Some(code) {
+                // Tapped alone: held for the next key; a second tap lets go.
+                let bit = match code {
+                    LSHIFT | RSHIFT => SHIFT,
+                    LCTRL | RCTRL => CTRL,
+                    LALT => ALT,
+                    _ => NEO,
+                };
+                self.latched ^= bit;
+            }
+            // The Win key tapped alone still opens the Neo menu.
+            let out = self.key_plain(code, down);
+            if out.is_some() {
+                self.latched &= !NEO;
+            }
+            return out;
+        }
+        if !down {
+            return self.key_plain(code, down);
+        }
+        self.alone = None;
+        let latched = core::mem::take(&mut self.latched);
+        if latched == 0 {
+            return self.key_plain(code, down);
+        }
+        // The latched modifiers act as if held for this one key.
+        let saved = (self.shift, self.ctrls, self.alt, self.neos);
+        self.shift |= latched & SHIFT != 0;
+        if latched & CTRL != 0 {
+            self.ctrls |= 4;
+        }
+        self.alt |= latched & ALT != 0;
+        if latched & NEO != 0 {
+            self.neos |= 4;
+        }
+        let out = self.key_plain(code, down);
+        // Reported with this key's bytes (modifiers() reads it), until the
+        // next key event.
+        self.latched_now = latched;
+        (self.shift, self.ctrls, self.alt, self.neos) = saved;
+        out
+    }
+
+    fn key_plain(&mut self, code: u16, down: bool) -> Option<char> {
         self.neo_tap = false;
         if down && !matches!(code, LNEO | RNEO) {
             self.neo_alone = false;

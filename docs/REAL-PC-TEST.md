@@ -598,6 +598,31 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ao. This computer, drivers, partitions, the install plan, dual boot with Windows and Linux, accessibility (11 December 2026, steps 229 to 232, 658, 150 to 154)
+
+No stick needed (one helps for items 9 and 10). **Nothing in this list writes to your NVMe disk**: PART, INSTALL PLAN and DUALBOOT only read. Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `HWCHECK` (or menu bar › Neo › *This computer*) | every PCI device with *[OK]*, *[??]* or *[NE]*: the Arc B580 *[??]* (screen from the boot loader), NVMe *[OK]*, USB *[OK]*, Intel LAN *[OK]*, SATA *[??]*; the last line counts them; **photo please** |
+| 2 | `DRIVERS`, then `DRIVERS SAVE` | for each *[??]*: what it needs, *based on*, *licence*, *source*, *size*; nothing is downloaded; *The list is in dh0:neo-hardware.txt* |
+| 3 | `PART` (or Neo › *Partitions*) | your NVMe disk as a bar (E EFI, M MSR, W Windows, R recovery, . free) and one line per partition with its size; free space, if any; **photo please** |
+| 4 | `INSTALL PLAN` | either a numbered plan (*Make "Neo" ... in the free space*, *Copy Neo's boot files ... \EFI\neo\*, *Add a UEFI boot entry*, *Add Neo to the Windows boot menu*, *Windows stays as it is*) or, with no free space, *Neo never shrinks the Windows partition by itself* and how to shrink C: in Windows; photo |
+| 5 | `INSTALL PLAN WHOLE`, then `INSTALL DO` | it asks for the disk's name; *INSTALL DO* says the Installer does not write yet (**do not** type `INSTALL PLAN WHOLE NVMe` expecting anything to happen: it only prints a plan, but read it calmly) |
+| 6 | `DUALBOOT` (or Neo › *Windows and Linux beside Neo*) | *NVMe partition EFI 1: Windows Boot Manager*, any Linux it finds, then the three ways to start Neo without F11; photo |
+| 7 | Restart; in the GRUB menu (1 second, press an arrow key to stop it) | new entries at the bottom: **Windows (on this PC's disk)** and **UEFI firmware settings (BIOS)**; pick *Windows*: Windows 11 starts, without F11; tell me if it does not |
+| 8 | Back in Neo: `DUALBOOT SCRIPT` | *The Windows script is in dh0:neo-dual-boot.cmd* (or USB0: with a stick); `TYPE` it to read it. **Do not run it in Windows yet**: it needs Neo installed on the disk (step 231's writing part) |
+| 9 | Optional: with a FAT32 stick in, `DUALBOOT SCRIPT` | the script goes to `USB0:neo-dual-boot.cmd`, to carry to Windows later |
+| 10 | Optional, the Secure Boot stick (`...-secureboot.img`, Secure Boot on, key enrolled): items 1, 3 and 6 | the same answers; `SECUREBOOT` all *yes* |
+| 11 | `ACCESS CONTRAST ON` | the whole desk in black and white with a deep blue, thick borders; photo; `ACCESS CONTRAST OFF` brings your look back |
+| 12 | `ACCESS POINTER 3`, then `ACCESS POINTER 2` | the arrow three, then two times bigger; it still points where it did |
+| 13 | `ACCESS FOCUS ON`, then Win+Tab a few times | a thick frame around the window in front, moving with Win+Tab |
+| 14 | `ACCESS STICKY ON`; then press and let go **Shift**, then **a**; then **Win**+... as two presses: Win (let go), then **L** | a capital *A*; the next look comes (Win+L with one finger); `ACCESS STICKY OFF` ends it |
+| 15 | `ACCESS`, `ACCESS KEYS`, `ACCESS MOTION OFF` | the five settings and their state; the keyboard-only list; effects stay still (reduced motion) |
+| 16 | Restart (warm), then `ACCESS` | everything as you left it (kept in `ENVARC:access`) |
+
+Same as a list: 1) HWCHECK (photo); 2) DRIVERS, DRIVERS SAVE; 3) PART (photo); 4) INSTALL PLAN (photo); 5) INSTALL PLAN WHOLE, INSTALL DO; 6) DUALBOOT (photo); 7) GRUB: Windows entry starts Windows; 8) DUALBOOT SCRIPT, TYPE it (do not run it yet); 9) optional stick; 10) optional Secure Boot stick; 11) ACCESS CONTRAST ON/OFF (photo); 12) pointer 3x, 2x; 13) focus ring with Win+Tab; 14) sticky keys Shift then a, Win then L; 15) ACCESS, KEYS, MOTION OFF; 16) restart keeps it.
+
 ## 4an. AmigaOS layout, start scripts, Secure Boot chain, tasks, the Caretaker, temperature, the Drawer, iconify, Coming from (11 December 2026, steps 655 to 657, 206 to 209, 226, 228, 368)
 
 No stick needed, except for item 14 (the Secure Boot stick, optional).

@@ -472,3 +472,100 @@ pub fn dismount(args: &str) -> String {
         None => alloc::format!("{}: nothing is mounted there.\n", NAMES[k]),
     }
 }
+
+/// The disks for the installer (steps 230, 231 and 658): the disk another
+/// system lives on and the other NVMe namespaces (USB sticks are not
+/// install targets).
+fn install_disks() -> Vec<(Dev, String)> {
+    let mut disks = Vec::new();
+    match other_system_disk() {
+        #[cfg(target_arch = "x86_64")]
+        Some(Dev::Nvme) => disks.push((Dev::Nvme, String::from("NVMe"))),
+        Some(d) => disks.push((d, String::from("DH0"))),
+        None => {}
+    }
+    #[cfg(target_arch = "x86_64")]
+    for n in crate::nvme::extra_namespaces() {
+        disks.push((Dev::NvmeNs(n), alloc::format!("NVME{}", n)));
+    }
+    disks
+}
+
+/// Which table a disk has: "gpt", "mbr" or "none".
+fn table_of(dev: Dev) -> &'static str {
+    let mut mbr = [0u8; 512];
+    if blockdev::read_bytes(dev, 0, &mut mbr).is_err() || mbr[510] != 0x55 || mbr[511] != 0xAA {
+        return "none";
+    }
+    if (0..4).any(|i| mbr[446 + 16 * i + 4] == 0xEE) {
+        "gpt"
+    } else if (0..4).any(|i| mbr[446 + 16 * i + 4] != 0) {
+        "mbr"
+    } else {
+        "none"
+    }
+}
+
+/// What an EFI system partition starts: the Windows Boot Manager, a
+/// Linux loader (by its folder's name), Neo's own folder. Read with the
+/// FAT handler, never written.
+fn esp_systems(part: blockdev::Part) -> Vec<String> {
+    let mut out = Vec::new();
+    let Ok(fat) = Fat::mount(part) else { return out };
+    let Ok(list) = fat.list(MAX_LIST) else { return out };
+    for (name, _, _) in &list {
+        let low = name.to_ascii_lowercase();
+        let Some(rest) = low.strip_prefix("efi/") else { continue };
+        let Some((folder, file)) = rest.split_once('/') else { continue };
+        let what = if folder == "microsoft" && file == "boot/bootmgfw.efi" {
+            String::from("windows")
+        } else if folder == "neo" && file.ends_with(".efi") {
+            String::from("neo")
+        } else if folder != "boot"
+            && folder != "microsoft"
+            && folder != "neo"
+            && matches!(file, "shimx64.efi" | "grubx64.efi" | "systemd-bootx64.efi" | "shimaa64.efi" | "grubaa64.efi")
+        {
+            alloc::format!("linux:{}", folder)
+        } else {
+            continue;
+        };
+        if !out.contains(&what) {
+            out.push(what);
+        }
+    }
+    out
+}
+
+/// The disk map for the installer (HW 34, steps 230, 231 and 658), one
+/// record a line, for programs to read:
+///   disk <name> <bytes> <table> <sector size>
+///   part <number> <first byte> <bytes> <file system> <kind>
+///   esp <number> <what>   (windows, neo, linux:<folder>)
+/// Nothing here writes to a disk.
+pub fn disk_map() -> String {
+    use core::fmt::Write;
+    let mut s = String::new();
+    for (dev, name) in install_disks() {
+        let Ok((bs, blocks)) = blockdev::geometry(dev) else { continue };
+        let _ = writeln!(s, "disk {} {} {} {}", name, blocks * bs as u64, table_of(dev), bs);
+        let Ok(parts) = blockdev::partitions(dev) else { continue };
+        for p in &parts {
+            let _ = writeln!(
+                s,
+                "part {} {} {} {} {}",
+                p.number,
+                p.part.start,
+                p.part.len,
+                p.fs.name().replace(' ', "_"),
+                p.kind
+            );
+        }
+        for p in parts.iter().filter(|p| p.kind == "EFI system" && p.fs == Fs::Fat) {
+            for what in esp_systems(p.part) {
+                let _ = writeln!(s, "esp {} {}", p.number, what);
+            }
+        }
+    }
+    s
+}
