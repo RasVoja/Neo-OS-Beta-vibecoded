@@ -601,7 +601,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         Some(Kind::Console) => {}
         // The version is no secret: the display service shows it in About
         // (the owner's report, 30.11.2026).
-        Some(Kind::KeyFocus) if which == 4 => {}
+        Some(Kind::KeyFocus) if matches!(which, 4 | 7) => {}
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }

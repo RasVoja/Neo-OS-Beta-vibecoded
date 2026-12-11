@@ -628,6 +628,21 @@ pub const TOUR: u64 = 14;
 /// references QEMU, Pi 5, Zen 2, Intel.
 pub const SYSINFO: u64 = 23;
 
+/// DH0:'s use for the Meter (step 443): a0 MiB in use, a1 MiB in all.
+pub const DISK_USE: u64 = 25;
+
+/// Tells the desk's Meter how full DH0: is; never waits.
+pub fn show_disk_use(used_mib: u64, all_mib: u64) -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, DISK_USE, used_mib, all_mib).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
+
 /// Shows *Neo SysInfo* on the desk with BENCH's marks; never waits.
 pub fn show_sysinfo(cores: u64, marks: [u64; 4]) -> bool {
     let packed = marks.iter().enumerate().fold(0u64, |p, (i, m)| p | (*m).min(0xFFFF) << (16 * i));

@@ -1707,7 +1707,8 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 109] = [
+const COMMANDS: [&str; 110] = [
+    "kit",
     "mount",
     "dismount",
     "gfx",
@@ -2184,6 +2185,135 @@ fn net(arg: &str) {
     }
 }
 
+/// KIT (step 222): the Neo Kit's list viewer over 100 000 rows, without a
+/// window: sorts by every column (and checks the order), finds a name by
+/// its first letters, goes to the end and draws the list off screen, then
+/// the tabs. The same list is on the desk under Help › Neo Kit.
+/// Inspired by: MUI Listview and Register (Amiga, 1993), BeOS
+/// BColumnListView (1998), Mac OS List Manager (1984).
+fn kit(arg: &str) {
+    use neo_gfx::kit::{self, ListView, Nav, Source};
+    const W: i32 = 440;
+    const H: i32 = 240;
+    static mut ORDER: [u32; kit::DEMO_ROWS] = [0; kit::DEMO_ROWS];
+    static mut PX: [u32; (W * H) as usize] = [0; (W * H) as usize];
+    // Neo DOS runs one command at a time, so these are only ever used here.
+    let order = unsafe { &mut *core::ptr::addr_of_mut!(ORDER) };
+    let canvas = unsafe { neo_gfx::Canvas::new(core::ptr::addr_of_mut!(PX) as *mut u32, W, H) };
+    let src = kit::Demo;
+    let ms = |t0: u64, hz: u64| (ticks().0 - t0) * 1000 / hz;
+    let find = arg.trim();
+    let find = if find.is_empty() { "Voj" } else { find };
+    println!("{}", tr("Neo Kit (korak 222): lista sa 100000 redova.", "Neo Kit (step 222): a list of 100000 rows."));
+    let mut ok = true;
+    let mut view = ListView::new();
+    let visible = ListView::visible(H);
+    kit::reset_order(order);
+    let mut cell = [0u8; 64];
+    for (col, word) in [(1, ("imenu", "name")), (2, ("gradu", "town")), (3, ("veličini", "size"))] {
+        let (t0, hz) = ticks();
+        view.sort_by(&src, order, col, visible);
+        let took = ms(t0, hz);
+        let sorted = order.windows(2).all(|p| src.key(p[0] as usize, col) <= src.key(p[1] as usize, col));
+        ok &= sorted;
+        let n = src.cell(order[0] as usize, col, &mut cell);
+        println!(
+            "  {} {} {} {} ms{}; {}: {}",
+            tr("Složeno po", "Sorted by"),
+            tr(word.0, word.1),
+            tr("za", "in"),
+            took,
+            if sorted { "" } else { " (WRONG ORDER)" },
+            tr("prvi", "first"),
+            core::str::from_utf8(&cell[..n]).unwrap_or("?")
+        );
+    }
+    // The size again turns the order round.
+    view.sort_by(&src, order, 3, visible);
+    let down = order.windows(2).all(|p| src.key(p[0] as usize, 3) >= src.key(p[1] as usize, 3));
+    ok &= down && view.sort == Some((3, true));
+    println!(
+        "  {}",
+        if down {
+            tr("Drugi klik okreće red: najveći prvi.", "A second click turns it round: largest first.")
+        } else {
+            tr("Drugi klik NIJE okrenuo red.", "A second click did NOT turn it round.")
+        }
+    );
+    let (t0, hz) = ticks();
+    let mut found = None;
+    view.forget_find();
+    for b in find.bytes().take(20) {
+        found = view.type_letter(&src, order, 1, b, visible);
+    }
+    let took = ms(t0, hz);
+    match found {
+        Some(k) => {
+            let n = src.cell(order[k] as usize, 1, &mut cell);
+            let name = core::str::from_utf8(&cell[..n]).unwrap_or("?");
+            ok &= name.to_lowercase_prefix(find);
+            println!(
+                "  {} \"{}\": {} {} ({}), {} ms",
+                tr("Nađeno", "Found"),
+                find,
+                tr("mesto", "place"),
+                k + 1,
+                name,
+                took
+            );
+        }
+        None => println!("  \"{}\" {}", find, tr("nije nađeno", "not found")),
+    }
+    view.nav(Nav::End, order.len(), visible);
+    ok &= view.selected == Some(kit::DEMO_ROWS - 1) && view.top == kit::DEMO_ROWS - visible;
+    let look = kit::Look {
+        page: 0xFFFFFF,
+        ink: 0x000000,
+        muted: 0x606060,
+        line: 0x909090,
+        accent: 0x2050A0,
+        header: 0xE0E0E0,
+        selected_ink: 0xFFFFFF,
+    };
+    let (t0, hz) = ticks();
+    for _ in 0..20 {
+        view.draw(&canvas, (0, 0, W, H), &src, order, &look, true);
+    }
+    let took = ms(t0, hz);
+    // The last row is chosen, so the bottom row of the list is lit.
+    let lit = canvas.get(4, kit::HEADER_H + (visible as i32 - 1) * kit::ROW_H + 1) == look.accent;
+    ok &= lit;
+    println!(
+        "  {} {} {}, {} {}{}; {} 20 {} {} ms",
+        tr("Kraj: mesto", "End: place"),
+        kit::DEMO_ROWS,
+        tr("izabrano", "chosen"),
+        visible,
+        tr("redova na strani", "rows a page"),
+        if lit { "" } else { " (NOT LIT)" },
+        tr("nacrtano", "drawn"),
+        tr("puta za", "times in"),
+        took
+    );
+    let labels = ["Lista", "O Kitu"];
+    let end = kit::tabs(&canvas, 0, 0, &labels, 0, &look);
+    let second = kit::tab_at(0, 0, &labels, (end - 10, 10));
+    ok &= second == Some(1);
+    println!("  {}", tr("Kartice: klik na drugu je bira.", "Tabs: a click on the second picks it."));
+    println!("{}", if ok { tr("KIT: sve u redu.", "KIT: all good.") } else { tr("KIT: GREŠKA.", "KIT: FAILED.") });
+}
+
+trait PrefixFold {
+    fn to_lowercase_prefix(&self, p: &str) -> bool;
+}
+
+impl PrefixFold for str {
+    /// Whether the text starts with `p`, letters of any case.
+    fn to_lowercase_prefix(&self, p: &str) -> bool {
+        self.len() >= p.len() && self.as_bytes()[..p.len()].eq_ignore_ascii_case(p.as_bytes())
+    }
+}
+
 /// MOUNT (step 344): every disk, its partitions and what they hold, and
 /// the volumes; MOUNT <vol> <disk> <partition> takes another partition.
 /// DISMOUNT <vol> lets it go (a stick can be pulled out then). Inspired
@@ -2467,7 +2597,7 @@ fn help() {
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it. Keyboard: SETENV SAVE kbd us|sr|cyr (Alt+Shift and the Bar do it themselves).",
-        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ.",
+        "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Neo+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ. KIT [letters] tests the Neo Kit list (100000 rows: sort, find, draw).",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
         "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours, ASSIGN lists the names.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
@@ -2490,7 +2620,7 @@ fn help() {
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
         "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
         "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika u Traci. Tastatura: SETENV SAVE KBD US|SR|CYR (Alt+Shift i Traka to rade same).",
-        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ.",
+        "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Neo+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ. KIT [slova] proverava Neo Kit listu (100000 redova: slaganje, traženje, crtanje).",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
         "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate, ASSIGN izlistava imena.",
         "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
@@ -4776,6 +4906,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // "BOOTLOG smp" was typed as a command): the start-up line and CPU.
         bootlog("smp");
         run_command(shell, hist, "cpu", depth + 1);
+    } else if is("kit") {
+        kit(arg);
     } else if is("mount") || is("montiraj") {
         mount(arg, false);
     } else if is("dismount") || is("umount") || is("unmount") || is("izbaci") {
@@ -5257,6 +5389,8 @@ fn neo_main() -> i64 {
         println!("First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it.");
     }
     loop {
+        // The desk's Meter shows how full DH0: is (step 443).
+        disk_use();
         show_prompt(&shell);
         let Some(text) = read_line(&mut keys, &mut line, &mut hist) else {
             rad_to_disk();
@@ -5290,6 +5424,23 @@ fn neo_main() -> i64 {
             rad_to_disk();
             return code;
         }
+    }
+}
+
+/// Sends DH0:'s use to the desk's Meter (step 443), when it changed.
+fn disk_use() {
+    static LAST: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(u64::MAX);
+    let disk = VOLUMES[DH0].1;
+    let (used, all) = match (present(disk), neo_rt::volume_status(disk)) {
+        (true, Ok((_, free))) => {
+            let used = neo_rt::volume_used(disk).unwrap_or(0);
+            (used >> 20, (used + free) >> 20)
+        }
+        _ => (0, 0),
+    };
+    let packed = used << 32 | all;
+    if LAST.swap(packed, core::sync::atomic::Ordering::Relaxed) != packed && !neo_rt::show_disk_use(used, all) {
+        LAST.store(u64::MAX, core::sync::atomic::Ordering::Relaxed);
     }
 }
 

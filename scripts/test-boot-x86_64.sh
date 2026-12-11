@@ -698,6 +698,19 @@ input=""
 expect "^14"
 expect "^17"
 expect "^CALC <sum>, for example"
+# KIT (step 222): the Neo Kit list over 100 000 rows, sorted, found, drawn.
+input='ver\rkit\rkit mil\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "KIT: exit status $status, expected 33"
+expect "^Neo Kit (step 222): a list of 100000 rows."
+expect "^  Sorted by name in [0-9]* ms; first: Ana "
+expect "^  Sorted by size in [0-9]* ms; first: 0"
+expect "^  A second click turns it round: largest first."
+expect "^  Found \"Voj\": place [0-9]* (Vojin "
+expect "^  Found \"mil\": place [0-9]* (Mil"
+expect "^  End: place 100000 chosen"
+[ "$(grep -c '^KIT: all good.' "$log")" -eq 2 ] || fail "KIT is not all good"
 # UNIQ, repeated lines in a row.
 input='echo aa > dh0:u.txt\recho aa >> dh0:u.txt\recho bb >> dh0:u.txt\recho aa >> dh0:u.txt\runiq dh0:u.txt\rdelete dh0:u.txt\rendcli\r'
 boot "neo.shell"

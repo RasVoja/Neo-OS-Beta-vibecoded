@@ -46,6 +46,7 @@
 
 use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU64, Ordering};
 use neo_gfx::dijana;
+use neo_gfx::kit;
 use neo_rt::{Error, Handle};
 
 mod effects;
@@ -1265,7 +1266,7 @@ fn my_at() -> i32 {
     MY0 + tile_off(1).1
 }
 const MW: i32 = TW;
-const MH: i32 = 118;
+const MH: i32 = 158;
 fn meter_at() -> Rect {
     (mx_at(), my_at(), MW, MH)
 }
@@ -1276,6 +1277,28 @@ static CPU: AtomicU64 = AtomicU64::new(0);
 static RAM_USED: AtomicU64 = AtomicU64::new(0);
 static RAM_ALL: AtomicU64 = AtomicU64::new(0);
 static THREADS: AtomicU64 = AtomicU64::new(0);
+/// The graphics card's memory as the bus shows it, and the screen's share
+/// (MiB; step 443): read once from the kernel.
+static VRAM_ALL: AtomicU64 = AtomicU64::new(0);
+static VRAM_USED: AtomicU64 = AtomicU64::new(0);
+/// DH0: used and in all (MiB), as Neo DOS last sent them (step 443);
+/// 0 in all when there is no disk.
+static DISK_USED: AtomicU64 = AtomicU64::new(0);
+static DISK_ALL: AtomicU64 = AtomicU64::new(0);
+/// Seconds the Meter has counted, for the lightning's flicker.
+static BEATS: AtomicU64 = AtomicU64::new(0);
+
+/// Reads the card's memory once (HW_VIDEO: aperture= and screen=, bytes).
+fn read_vram() {
+    let mut buf = [0u8; 160];
+    let n = neo_rt::hardware(FOCUS, neo_rt::HW_VIDEO, &mut buf).unwrap_or(0).min(buf.len());
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    let value = |key: &str| {
+        text.split_whitespace().find_map(|w| w.strip_prefix(key)?.strip_prefix('=')?.parse::<u64>().ok()).unwrap_or(0)
+    };
+    VRAM_ALL.store(value("aperture") >> 20, Ordering::Relaxed);
+    VRAM_USED.store(value("screen").div_ceil(1 << 20), Ordering::Relaxed);
+}
 
 /// Reads the kernel's counters and works out the readings since `last`.
 fn measure(last: &mut neo_rt::Stats) {
@@ -1289,6 +1312,7 @@ fn measure(last: &mut neo_rt::Stats) {
     RAM_ALL.store(mib(now.ram_frames), Ordering::Relaxed);
     RAM_USED.store(mib(now.ram_frames.saturating_sub(now.free_frames)), Ordering::Relaxed);
     THREADS.store(now.threads, Ordering::Relaxed);
+    BEATS.fetch_add(1, Ordering::Relaxed);
     *last = now;
 }
 
@@ -1351,12 +1375,86 @@ fn meter(s: &Screen) {
     } else {
         gauge(s, my_at() + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
     }
+    // VRAM and DISK (step 443): one line each, a thin bar under it.
+    let (vu, va) = (VRAM_USED.load(Ordering::Relaxed), VRAM_ALL.load(Ordering::Relaxed));
+    small_gauge(s, my_at() + 96, "VRAM", vu, va);
+    let (du, da) = (DISK_USED.load(Ordering::Relaxed), DISK_ALL.load(Ordering::Relaxed));
+    small_gauge(s, my_at() + 116, "DISK", du, da);
     let mut d = [0u8; 20];
-    s.rect(mx_at() + 1, my_at() + 96, MW - 2, 18, pal().tile);
-    s.text(mx_at() + 10, my_at() + 96, lang::pick("Procesi", "Proc.").as_str(), 1, pal().muted);
+    s.rect(mx_at() + 1, my_at() + 136, MW - 2, 18, pal().tile);
+    s.text(mx_at() + 10, my_at() + 136, lang::pick("Procesi", "Proc.").as_str(), 1, pal().muted);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
-    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 96, n, 1, pal().ink);
+    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 136, n, 1, pal().ink);
+    lightning(s, cpu);
+}
+
+/// A short reading (step 443): label, "used / all" in MB or GB on the
+/// right, and a 3-pixel bar under them; a dash when there is nothing.
+fn small_gauge(s: &Screen, y: i32, label: &str, used: u64, all: u64) {
+    s.rect(mx_at() + 1, y, MW - 2, 20, pal().tile);
+    s.text(mx_at() + 10, y, label, 1, pal().muted);
+    let mut t = lang::Txt::new();
+    let (mut a, mut b, mut c, mut e) = ([0u8; 20], [0u8; 20], [0u8; 20], [0u8; 20]);
+    if all == 0 {
+        t.push("-");
+    } else if all >= 10 * 1024 {
+        let tenths = |mib: u64| (mib * 10 + 512) / 1024;
+        let (u, w) = (tenths(used), tenths(all));
+        t.push(number(u / 10, &mut a));
+        t.push(".");
+        t.push(number(u % 10, &mut b));
+        t.push("/");
+        t.push(number(w / 10, &mut c));
+        t.push(".");
+        t.push(number(w % 10, &mut e));
+        t.push(" GB");
+    } else {
+        t.push(number(used, &mut a));
+        t.push("/");
+        t.push(number(all, &mut b));
+        t.push(" MB");
+    }
+    let text = cut(t.as_str(), 12);
+    s.text(mx_at() + MW - 10 - 8 * text.chars().count() as i32, y, text, 1, pal().ink);
+    let (bx, by, bw) = (mx_at() + 10, y + 16, MW - 20);
+    s.rect(bx, by, bw, 3, pal().page);
+    if all > 0 {
+        let fill = ((bw as u64) * used.min(all) / all) as i32;
+        s.rect(bx, by, fill, 3, if used * 10 > all * 8 { pal().amber } else { pal().accent });
+    }
+}
+
+/// The Meter's lightning (step 443, Meter lightning): a bolt beside the
+/// title that grows with the load, from a spark when idle to the tile's
+/// full title height at 100 %. With motion it flickers from second to
+/// second; with Reduced motion (or effects off) it is a still picture.
+/// Inspired by: Amiga Workbench's PerfMeter / SysMon load gauges and the
+/// "Thunderbolt" of Tesla coils in old computer magazine covers.
+fn lightning(s: &Screen, load: u64) {
+    let (x, y) = (mx_at() + MW - 34, my_at() + 4);
+    s.rect(x - 2, y, 30, 22, pal().tile);
+    let h = 10 + (12 * load.min(100) / 100) as i32;
+    let bright = !effects::motion() || BEATS.load(Ordering::Relaxed) % 2 == 0;
+    let colour = if load >= 80 {
+        pal().amber
+    } else if bright {
+        pal().accent
+    } else {
+        mix(pal().accent, pal().tile, 1, 2)
+    };
+    // A zig-zag: down-left, across, down-left again, scaled by h.
+    let top = y + 22 - h;
+    let mid = top + h / 2;
+    let w = 4 + h / 3;
+    s.line(x + 12 + w / 2, top, x + 12 - w / 2, mid, 2, colour);
+    s.line(x + 12 - w / 2, mid, x + 12 + w / 2, mid, 2, colour);
+    s.line(x + 12 + w / 2, mid, x + 12 - w / 2, y + 21, 2, colour);
+    if load >= 50 && effects::motion() && bright {
+        // Sparks when it is busy.
+        s.put(x + 4, top + 2, colour);
+        s.put(x + 20, mid + 2, colour);
+    }
 }
 
 /// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
@@ -1762,6 +1860,8 @@ enum MAct {
     Recnik,
     /// The look chooser (step 438).
     Looks,
+    /// The Neo Kit's list of 100 000 rows and its tabs (step 222).
+    Kit,
     /// A command typed into Neo DOS, in front: NET (step 625), GFX (step
     /// 333).
     Dos(&'static str, (&'static str, &'static str)),
@@ -1797,7 +1897,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::BarOff,
         ],
     ),
-    (("Pomoć", "Help"), &[MAct::Neo(2), MAct::Neo(TOUR_ITEM), MAct::Recnik]),
+    (("Pomoć", "Help"), &[MAct::Neo(2), MAct::Neo(TOUR_ITEM), MAct::Recnik, MAct::Kit]),
 ];
 const MBAR_MENU_W: i32 = 320;
 
@@ -1890,6 +1990,11 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             let mut t = lang::Txt::new();
             t.push("Neo SysInfo");
             (t, "Neo SysInfo")
+        }
+        MAct::Kit => {
+            let mut t = lang::Txt::new();
+            t.push("Neo Kit (lista)");
+            (t, "Neo Kit (list)")
         }
     }
 }
@@ -2326,7 +2431,8 @@ fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
 /// BENCH's mark as bars beside the reference machines, all in Pi 5 units
 /// (this PC in the accent colour), as SysInfo set an Amiga beside an
 /// A600, A1200 and A4000. Follows the look's palette.
-/// Shows one page in the Welcome window, in front: 1 Rečnik, 2 looks.
+/// Shows one page in the Welcome window, in front: 1 Rečnik, 2 looks,
+/// 3 Neo Kit.
 fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     HELP_PAGE.store(false, Ordering::Relaxed);
     ABOUT_PAGE.store(false, Ordering::Relaxed);
@@ -2334,6 +2440,7 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     TOUR_PAGE.store(0, Ordering::Relaxed);
     RECNIK_PAGE.store(page == 1, Ordering::Relaxed);
     LOOKS_PAGE.store(page == 2, Ordering::Relaxed);
+    KIT_PAGE.store(page == 3, Ordering::Relaxed);
     desk.welcome()
 }
 
@@ -2397,6 +2504,93 @@ fn looks_top(y: i32) -> i32 {
 const LOOK_WORDS: [&str; LOOKS as usize] = ["silver", "ice", "roots", "ice8", "office", "mate", "srbija"];
 /// The order the chooser lists the looks in (as Win+L goes round).
 const LOOK_ORDER: [u64; LOOKS as usize] = [0, 1, 3, 2, 4, 5, SRBIJA_LOOK];
+
+/// The Welcome window shows the Neo Kit (step 222): a list of 100 000
+/// rows and tabs.
+static KIT_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The Neo Kit page's tab: 0 the list, 1 about.
+static KIT_TAB: AtomicU64 = AtomicU64::new(0);
+/// The list's state and its order (400 KB), made on first use.
+static mut KIT_VIEW: kit::ListView = kit::ListView::new();
+static mut KIT_ORDER: [u32; kit::DEMO_ROWS] = [0; kit::DEMO_ROWS];
+static KIT_READY: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// The list's state and order. The display service has one thread, and
+/// only the Neo Kit page uses them.
+fn kit_state() -> (&'static mut kit::ListView, &'static mut [u32]) {
+    let (view, order) = unsafe { (&mut *core::ptr::addr_of_mut!(KIT_VIEW), &mut *core::ptr::addr_of_mut!(KIT_ORDER)) };
+    if !KIT_READY.swap(true, Ordering::Relaxed) {
+        kit::reset_order(order);
+    }
+    (view, &mut order[..])
+}
+
+fn kit_look() -> kit::Look {
+    kit::Look {
+        page: pal().page,
+        ink: pal().ink,
+        muted: pal().muted,
+        line: pal().line,
+        accent: pal().accent,
+        header: pal().tile,
+        selected_ink: pal().page,
+    }
+}
+
+const KIT_TABS_SR: [&str; 2] = ["Lista", "O Kitu"];
+const KIT_TABS_EN: [&str; 2] = ["List", "About"];
+
+fn kit_tabs() -> [&'static str; 2] {
+    if lang::get() == lang::EN {
+        KIT_TABS_EN
+    } else {
+        KIT_TABS_SR
+    }
+}
+
+/// The list's place in the window at `(x, y)`.
+fn kit_list_at((x, y): (i32, i32)) -> Rect {
+    (x + 12, y + 36 + kit::TAB_H, WIN_W - 24, WIN_H - 44 - kit::TAB_H)
+}
+
+/// The Neo Kit page (step 222): two tabs; the first holds the list of
+/// 100 000 made-up people, the second says what the gadgets do.
+fn kit_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Neo Kit");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().window);
+    let look = kit_look();
+    let tab = KIT_TAB.load(Ordering::Relaxed) as usize;
+    kit::tabs(s, x + 12, y + 36, &kit_tabs(), tab, &look);
+    let r = kit_list_at((x, y));
+    if tab == 0 {
+        let (view, order) = kit_state();
+        view.draw(s, r, &kit::Demo, order, &look, lang::get() == lang::EN);
+        return;
+    }
+    s.rect(r.0, r.1, r.2, r.3, pal().page);
+    s.frame(r.0, r.1, r.2, r.3, pal().line);
+    let lines: [(&str, &str); 5] = [
+        ("100 000 redova; crta samo vidljive.", "100 000 rows; it draws only those shown."),
+        ("Klik na naslov slaže, drugi obrće.", "A click on a title sorts, again reverses."),
+        ("Točkić i strelice listaju.", "The wheel and the arrows scroll."),
+        ("KIT u Neo DOS-u meri brzinu.", "KIT in Neo DOS times it."),
+        ("Inspirisano: MUI Listview, BeOS.", "Inspired by: MUI Listview, BeOS."),
+    ];
+    let mut ty = r.1 + 8;
+    for (sr, en) in lines {
+        match lang::one(sr, en) {
+            Some(t) => {
+                s.text(r.0 + 10, ty, t.as_str(), 1, pal().ink);
+                ty += 20;
+            }
+            None => {
+                s.text(r.0 + 10, ty, sr, 1, pal().ink);
+                s.text(r.0 + 10, ty + 16, en, 1, pal().muted);
+                ty += 34;
+            }
+        }
+    }
+}
 
 /// Facelifting on the fly (step 438): every look with its colours; the
 /// one on now is lit. A click puts it on at once, every window where it
@@ -2650,6 +2844,7 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     ABOUT_PAGE.store(false, Ordering::Relaxed);
     SYSINFO_PAGE.store(false, Ordering::Relaxed);
     RECNIK_PAGE.store(false, Ordering::Relaxed);
+    KIT_PAGE.store(false, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
     dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
@@ -2666,6 +2861,7 @@ fn end_tour(help: bool) {
     ABOUT_PAGE.store(false, Ordering::Relaxed);
     SYSINFO_PAGE.store(false, Ordering::Relaxed);
     RECNIK_PAGE.store(false, Ordering::Relaxed);
+    KIT_PAGE.store(false, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
         let _ = neo_rt::type_to_console(FOCUS, b);
@@ -2720,6 +2916,10 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     }
     if LOOKS_PAGE.load(Ordering::Relaxed) {
         looks_page(s, (x, y), (w, wh));
+        return;
+    }
+    if KIT_PAGE.load(Ordering::Relaxed) {
+        kit_page(s, (x, y), (w, wh));
         return;
     }
     if ABOUT_PAGE.load(Ordering::Relaxed) {
@@ -3141,6 +3341,44 @@ impl Desk {
         let (x, y) = w.at;
         let k = (py - help_top(y) + 4).div_euclid(HELP_ROW);
         ((x + 12..x + WIN_W - 12).contains(&px) && (0..HELP_CMDS.len() as i32).contains(&k)).then_some(k as usize)
+    }
+
+    /// The Welcome window at `p`, when it shows the Neo Kit (step 222):
+    /// its top left corner.
+    fn kit_window(&self, p: (i32, i32)) -> Option<(i32, i32)> {
+        if !KIT_PAGE.load(Ordering::Relaxed) {
+            return None;
+        }
+        Some(self.windows[self.hit(p)?].filter(|w| w.content.is_none())?.at)
+    }
+
+    /// A click on the Neo Kit page: a tab, a column title (sorts), a row
+    /// (chooses it) or the scroll bar. True when the page must be drawn.
+    fn kit_click(&self, p: (i32, i32)) -> bool {
+        let Some((x, y)) = self.kit_window(p) else { return false };
+        if let Some(t) = kit::tab_at(x + 12, y + 36, &kit_tabs(), p) {
+            return KIT_TAB.swap(t as u64, Ordering::Relaxed) != t as u64;
+        }
+        if KIT_TAB.load(Ordering::Relaxed) != 0 {
+            return false;
+        }
+        let r = kit_list_at((x, y));
+        let (view, order) = kit_state();
+        match view.hit(&kit::Demo, r, order.len(), p) {
+            Some(hit) => view.press(&kit::Demo, order, hit, kit::ListView::visible(r.3)),
+            None => false,
+        }
+    }
+
+    /// The wheel over the Neo Kit's list: three rows a step.
+    fn kit_wheel(&self, p: (i32, i32), steps: i64) -> bool {
+        if self.kit_window(p).is_none() || KIT_TAB.load(Ordering::Relaxed) != 0 {
+            return false;
+        }
+        let (view, order) = kit_state();
+        let visible = kit::ListView::visible(WIN_H - 44 - kit::TAB_H);
+        view.scroll(-3 * steps, order.len(), visible);
+        true
     }
 
     /// The look chooser's row under the point (step 438): the look.
@@ -4091,6 +4329,7 @@ fn neo_main() -> i64 {
     let mut dog = Dijana::new();
     let mut calc = Calc::new();
     let mut readings = neo_rt::Stats::default();
+    read_vram();
     measure(&mut readings);
     let mut shown = time().unwrap_or((12, 0, 0));
     desk.refresh();
@@ -4125,8 +4364,16 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::POINTER_WHEEL => {
+                    // The Neo Kit's list scrolls itself (step 222).
+                    let kit = pointer.is_some_and(|p| desk.kit_wheel(p, m.a0 as i64));
+                    if kit {
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
                     // To the window under the pointer, if its program listens.
                     let port = pointer
+                        .filter(|_| !kit)
                         .and_then(|p| desk.hit(p))
                         .and_then(|i| desk.windows[i])
                         .and_then(|w| w.content)
@@ -4292,6 +4539,7 @@ fn neo_main() -> i64 {
                                         TOUR_PAGE.store(0, Ordering::Relaxed);
                                         SYSINFO_PAGE.store(true, Ordering::Relaxed);
                                         RECNIK_PAGE.store(false, Ordering::Relaxed);
+                                        KIT_PAGE.store(false, Ordering::Relaxed);
                                         LOOKS_PAGE.store(false, Ordering::Relaxed);
                                         if let Some(r) = desk.welcome() {
                                             add(r);
@@ -4312,6 +4560,14 @@ fn neo_main() -> i64 {
                                         let _ = neo_rt::type_to_console(FOCUS, *b);
                                     }
                                     dog.say("Reč dana i ostale reči.", "Word of the day and more.");
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(MAct::Kit) => {
+                                    // The Neo Kit (step 222): 100 000 rows.
+                                    if let Some(r) = show_page(&mut desk, 3) {
+                                        add(r);
+                                    }
+                                    dog.say("Klikni naslov kolone da složiš.", "Click a column title to sort.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(MAct::Dos(cmd, _)) => {
@@ -4391,6 +4647,7 @@ fn neo_main() -> i64 {
                                     ABOUT_PAGE.store(true, Ordering::Relaxed);
                                     SYSINFO_PAGE.store(false, Ordering::Relaxed);
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
+                                    KIT_PAGE.store(false, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
@@ -4407,6 +4664,7 @@ fn neo_main() -> i64 {
                                     ABOUT_PAGE.store(false, Ordering::Relaxed);
                                     SYSINFO_PAGE.store(false, Ordering::Relaxed);
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
+                                    KIT_PAGE.store(false, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
@@ -4595,6 +4853,8 @@ fn neo_main() -> i64 {
                     let help = desk.help_line(p).filter(|_| clicked);
                     // A click on a look in the chooser (step 438).
                     let look_pick = desk.look_line(p).filter(|_| clicked);
+                    // A click on the Neo Kit page (step 222).
+                    let kit_moved = clicked && desk.kit_click(p);
                     // A click on the Calculator, where no window covers it.
                     let key = Calc::key_at(p).filter(|_| clicked && desk.hit(p).is_none());
                     if key.is_some() {
@@ -4638,6 +4898,11 @@ fn neo_main() -> i64 {
                         dog.say(sr, en);
                         dog.wake();
                         add(union(dog_at(), bubble_at()));
+                    }
+                    if kit_moved {
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
                     }
                     if let Some(look) = look_pick {
                         // Facelifting on the fly (step 438): the new look at
@@ -4753,6 +5018,12 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                neo_rt::DISK_USE => {
+                    // Neo DOS's DH0: numbers for the Meter (step 443).
+                    DISK_USED.store(m.a0, Ordering::Relaxed);
+                    DISK_ALL.store(m.a1, Ordering::Relaxed);
+                    add(meter_at());
+                }
                 neo_rt::SYSINFO => {
                     // BENCH ended (step 422): its marks as bars, in front.
                     SYSINFO_CORES.store(m.a0, Ordering::Relaxed);
@@ -4762,6 +5033,7 @@ fn neo_main() -> i64 {
                     TOUR_PAGE.store(0, Ordering::Relaxed);
                     SYSINFO_PAGE.store(true, Ordering::Relaxed);
                     RECNIK_PAGE.store(false, Ordering::Relaxed);
+                    KIT_PAGE.store(false, Ordering::Relaxed);
                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                     if let Some(r) = desk.welcome() {
                         add(r);
