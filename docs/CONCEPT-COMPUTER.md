@@ -45,7 +45,7 @@ The six PDFs and the HTML pages now in `docs/pdf` and `docs/html` mix both. They
 
 ## What the system's main demos are
 
-Already in the repository and about the system: Cabinet, Cabinet Magellan, Neo DOS, Tiles, Crunch, First Desk, languages, school, news, Claude help (distant future, not guaranteed), phone link, and the beta manual. These become the first row in the demo list.
+Already in the repository and about the system: Cabinet, Cabinet Magellan, Neo DOS, Tiles, Crunch, First Desk, languages, school, news, the Neo Assistant (version 1.2), phone link, and the beta manual. These become the first row in the demo list.
 
 ## Drivers on the concept computer
 

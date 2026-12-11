@@ -408,7 +408,7 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Paket Radionica (video, foto, crtanje) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb) |
 | Studijske zvučne mogućnosti | HippoPlayer, qBittorrent, Hydrogen, treker, beatmaker ([MUSIC.sr.md](MUSIC.sr.md)) |
 | Neo škola, Neo Karte, Neo BASIC, kurs jezika, vesti, veza sa telefonom | Isti programi, na običnom hardveru (demoi već u `docs/html/sr/demo`) |
-| Claude pomoć | **Daleka budućnost, nije garantovano.** Nije u planu za Lite; demo samo pokazuje ideju |
+| Pomoć asistenta | Pitaj Neo sa otvorenim modelom na tvom računaru, podrazumevano isključen: verzija 1.2, koraci 668 do 672 (odeljak 3d); demo pokazuje ideju |
 | Ormar Pro i Magelan (pravila i automatizacija), Zgusni (arhive), Pločice i Traka | Isto; prvi su posao na radnoj površini |
 | Stilovi: Retro, Šok budućnosti i tema Kristal | Prvo Retro; Šok budućnosti i Kristal koliko radna površina dozvoli. Kristal samo uz pisanu licencu autora, DJ Nicka; domaćin je Dijana ([RESIDENTS.sr.md](RESIDENTS.sr.md)) |
 | Prekidač Lako/Pro, Dečja soba, veliki profil, pristupačnost | Lite, uz dečju verziju ([KIDS.sr.md](KIDS.sr.md)) |
@@ -428,6 +428,18 @@ U planu za 1.1, koraci 635 do 654, oko 41 čovek-mesec, još ništa nije kodiran
 | 2000 do 2020 | USB 1.1 i 2.0 kontroleri; grafika 2010 do 2020 (Intel HD i UHD, AMD GCN i RDNA 1, NVIDIA Kepler do Turing); starije mrežne kartice na kabl; starije Wi-Fi kartice i USB stikovi; FireWire za muzičare i DV; USB diskete kao `DF0:` i Greaseweazle; `SER:` i `PAR:` | 648 do 654 |
 
 *Inspirisano (nekoliko): Thunderbolt (Intel i Apple, 2011), power-profiles-daemon (GNOME, 2020), libcamera (Linux, 2018), Arm SystemReady (2020), Poseidon USB (Amiga, 2002), FireWire (Apple, 1995), Greaseweazle (2019), AmigaDOS `SER:` i `PAR:` (1985).*
+
+## 3d. Verzije 1.1 i 1.2: podešavanje za najjači hardver, VR i Neo asistent (dodato 11. decembra 2026)
+
+U planu, samo dokumentacija, ništa nije kodirano; detalji i Inspirisano u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (grupa 6). Bez novih programa.
+
+| Verzija | Šta se dodaje | Koraci | Oko |
+| --- | --- | --- | --- |
+| 1.1 | Podešeno za najjače AMD, Intel i ARM procesore i grafičke kartice: raspoređivač koji zna jezgra, čiplete, P i E jezgra i NUMA; široki vektori (AVX-512, AVX10, SVE2, SME) u Zgusni, NeoPhoto-u, NeoFilm-u, Sonic Weapon-u i asistentu; najjači ARM (Cortex-X925, Neoverse, Snapdragon X); Vulkan 1.4, keš šejdera, Resizable BAR, AV1 video motori i dve kartice odjednom; kartica *Brzina* u Meraču | 658 do 662 | 12 č-m |
+| 1.2 | VR i mešovita stvarnost kroz OpenXR i Monado: Valve Index, Vive i Bigscreen nativno, Quest i Pico kroz WiVRn ili ALVR; ceo radni sto u kacigi bez izmena u programima; VR prikaz u Arkadi, Albumu, NeoFilm-u, Mapi, NeoPhoto-u, Neo BASIC-u i Neo školi; podešavanja udobnosti i strana u SDK-u | 663 do 667 | 14 č-m |
+| 1.2 | Neo asistent u Pitaj Neo: otvoreni jezički model (klase OLMo, Apertus, Qwen ili gpt-oss, Apache 2.0 ili MIT, izabran našom probom na srpskom i engleskom) kroz llama.cpp na tvom računaru; podrazumevano isključen, bez naloga, bez oblaka; četiri nivoa pomoći; pretraga veba kroz Mojeek ili SearXNG sa linkovima ka izvorima; AI okviri koje sajtovi guraju se sakrivaju | 668 do 672 | 11 č-m |
+
+*Inspirisano (nekoliko): BeOS niti (1995), Amiga Blitter (1985), OpenXR i Monado (2019), xrdesktop (2019), Virtuality arkadne mašine na Amigi 3000 (1991), llama.cpp (2023), OLMo (2024), ARexx (1987), SearXNG (2021).*
 
 ## 4. Performanse na današnjem hardveru (procena)
 
@@ -507,7 +519,7 @@ Zvanični lajtmotiv, od 29. novembra 2026:
 
 ## Konceptni hardver (odvojeno, nije potreban)
 
-> **Konceptni hardver.** Vizija budućeg namenskog računara. Ništa od toga ne postoji, ništa gore ne zavisi od toga, i sve mogućnosti gore rade na običnim x86_64 i ARM računarima. Ni Claude integracija nije deo toga: to je ideja za daleku budućnost, nije garantovano.
+> **Konceptni hardver.** Vizija budućeg namenskog računara. Ništa od toga ne postoji, ništa gore ne zavisi od toga, i sve mogućnosti gore rade na običnim x86_64 i ARM računarima. Ni Neo asistent (otvoreni model na tvom računaru, verzija 1.2) nije deo toga: radi na običnim računarima.
 
 - Ploče **Neo 500, 2000 i 4000**, ručni računar **NeoPocket** i Neo 100, računar u tastaturi, sa izmenljivom Neo karticom i Autokonfigom.
 - Neo paket čipova (grafika VSA-6000, Zrak, Panorama, Njutn fizika, Kopernik, Neuron AI, Orfej zvuk, Kurir, Hronos i Sef), FPGA jezgra (servis Kameleon, jezgra u Arkadi) i x86 modul Satelit.

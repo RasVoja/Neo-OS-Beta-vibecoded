@@ -136,4 +136,4 @@ The specification estimates Neo Boing Platinum OS 1.0 at 5 350 person-months. Th
 
 ## Concept hardware (separate)
 
-> Not a milestone of the system and not a blocker for it. The Neo 500, 2000 and 4000, the NeoPocket handheld, the Neo 100, the Neo chips and FPGA cores are concept hardware, a vision for later; Lite uses software versions of everything they would add ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)). Claude integration is a distant-future idea, not guaranteed.
+> Not a milestone of the system and not a blocker for it. The Neo 500, 2000 and 4000, the NeoPocket handheld, the Neo 100, the Neo chips and FPGA cores are concept hardware, a vision for later; Lite uses software versions of everything they would add ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)). The Neo Assistant is an open model on your own computer, planned for version 1.2 (steps 668 to 672).

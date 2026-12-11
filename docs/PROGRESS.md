@@ -3552,3 +3552,16 @@ The owner's order of 11 December 2026 (*"Kreni sa sledecih 10 koraka kodiranja"*
 - Serbian angle: the task window is *Domar* (the caretaker of a Serbian apartment block); Dijana fans herself with a lepeza when the processor is hot.
 - Together about **600 hours** (3.75 person-months).
 - Next free step number: 658.
+
+## Roadmap: high-end tuning for 1.1, VR and the Neo Assistant for 1.2, no company AI in the product (11 December 2026)
+
+The owner's order of 11 December 2026. Docs only, nothing coded; the existing step numbers are unchanged. Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md) group 6 and [FEATURES.md](FEATURES.md) section 3d.
+
+| Steps | Version | What | About |
+| --- | --- | --- | --- |
+| 658 to 662 | 1.1 | Tuned for high-end AMD, Intel and ARM processors and graphics cards: cores and chiplets, wide vectors, high-end ARM, Vulkan 1.4 and video engines, a *Speed* tab in Meter | 12 pm |
+| 663 to 667 | 1.2 | VR and mixed reality through OpenXR and Monado (Index, Vive, Bigscreen, Pimax natively; Quest and Pico through WiVRn or ALVR); the desk in the headset; VR views in existing programs | 14 pm |
+| 668 to 672 | 1.2 | Neo Assistant in Ask Neo: an open model (Apache 2.0 or MIT, picked by a Serbian and English test) on your own computer, off by default; web search with sources; AI boxes on websites hidden | 11 pm |
+
+- No company's cloud AI is named or built into the product any more: the demo *Claude help* became *Neo Assistant* (`neo-assistant.html`, `neo-asistent.html`), and the spec, technical book, overview, school demo, README, FEATURES, STATUS, WIDGETS, CONCEPT-COMPUTER and HANDOFF now speak of the open local assistant. The developer tooling for scheduled coding (SCHEDULED-CODING, `scripts/nightly-*`) is not part of the product and is unchanged.
+- Next free step number: 673.

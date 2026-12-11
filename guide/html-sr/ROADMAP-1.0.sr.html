@@ -1131,8 +1131,10 @@ ulazi u račun za 1.0</h3>
 <li><strong>Konceptni hardver</strong>: Neo 500, 2000 i 4000, NeoPocket,
 FPGA čipovi. Vizija za budućnost, nikad prepreka za OS (<a
 href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>).</li>
-<li><strong>Integracija sa Claude-om</strong>: daleka budućnost, nije
-zagarantovano.</li>
+<li><strong>AI asistent</strong>: nijedan model iz oblaka neke kompanije
+nije ugrađen. Pitaj Neo dobija otvoreni model koji radi na samom
+računaru, isključen dok ga ne uključiš: verzija 1.2, koraci 668 do 672
+ispod (vlasnik, 11. decembar 2026).</li>
 <li><strong>AxRT</strong> za AROS programe prešao je u osnovni Lite 10.
 decembra 2026, korak 233 u grupi 5.</li>
 <li><strong>Verzija 1.2, u planu</strong> (vlasnik, 10. decembar 2026):
@@ -1170,6 +1172,16 @@ kući</td>
 <tr class="even">
 <td>Izvoz iz Neo Studija za Android i iOS</td>
 <td>2.0</td>
+</tr>
+<tr class="odd">
+<td>VR i mešovita stvarnost kroz OpenXR i Monado, koraci 663 do 667
+(vlasnik, 11. decembar 2026)</td>
+<td>novo</td>
+</tr>
+<tr class="even">
+<td>Neo asistent: otvoreni model na tvom računaru za rad i pretragu
+veba, koraci 668 do 672 (vlasnik, 11. decembar 2026)</td>
+<td>novo</td>
 </tr>
 </tbody>
 </table>
@@ -1520,6 +1532,397 @@ replikom <strong>Galaksije</strong> (Voja Antonić, Jugoslavija, 1983);
 <code>DF0:</code> (korak 653) čita Amiga diskete koje su kružile
 Beogradom i Novim Sadom devedesetih; baterija i tačka kamere govore
 srpski latinicom i ćirilicom od prvog dana.</p>
+<h3
+id="verzija-11-podešeno-za-najjače-procesore-i-grafičke-kartice-koraci-658-do-662">Verzija
+1.1: podešeno za najjače procesore i grafičke kartice (koraci 658 do
+662)</h3>
+<p>Vlasnik je tražio (11. decembar 2026): <em>„za 1.1 optimizacija za
+savremene high-end AMD, Intel i ARM procesore i grafičke karte”</em>.
+Koraci 633 i 634 (kraj 1.0) čine da najnoviji čipovi
+<strong>rade</strong> i biraju pravi nivo instrukcija; koraci 658 do 662
+čine da <strong>lete</strong>: koriste mnogo jezgara, velike keševe,
+široke vektorske jedinice i jake grafičke kartice onako kako su ih
+proizvođači zamislili. Samo dokumentacija, ništa nije kodirano. Ista
+pravila kao za korake 635 do 654: bez novih programa, svaka stavka
+dobija ikonu ili mesto u Neo meniju i stavku u padajućem meniju, prvo
+x86_64, ARM netestiran dok se ne javi ARM tester. Ništa ovde ne
+overklokuje niti prelazi granice koje je postavio firmware.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>658</td>
+<td><strong>Mnogo jezgara i čipleti</strong>: raspoređivač zna oblik
+procesora: CCD i CCX grupe koje dele L3 keš (AMD Ryzen, Threadripper i
+EPYC), Intel P i E jezgra sa savetima Thread Director-a, SMT parove i
+NUMA čvorove (nadogradnja koraka 300). Niti jednog programa ostaju na
+jednom „ostrvu” keša kad mnogo razgovaraju, a raziđu se kad rade svaka
+za sebe; duga kompilacija ili izvoz videa dobija sva jezgra, a radni sto
+čuva jedno slobodno jezgro da nikad ne zastane. Podešavanja › Procesor ›
+Jezgra prikazuje mapu (padajući meni Podešavanja › Procesor); Neo DOS
+<code>CPU MAP</code></td>
+<td>BeOS sveprisutne niti (Be, 1995); Linux scheduler domains (2004) i
+EEVDF (2023); Intel Thread Director (Intel i Microsoft, 2021)</td>
+<td>3 č-m</td>
+<td>u planu za 1.1</td>
+</tr>
+<tr class="even">
+<td>659</td>
+<td><strong>Široki vektori u programima kojima trebaju</strong>: Zgusni,
+filteri u NeoPhoto-u, izvoz u NeoFilm-u, efekti u Sonic Weapon-u,
+prevodilac i lokalni asistent (korak 668) dobijaju brze putanje za AVX2,
+AVX-512 i AVX10 (x86) i Neon, SVE2 i SME (ARM), birane pri startu prema
+onome što procesor kaže da ima (CPUID, korak 633), uvek sa običnom
+rezervom; sam sistem se gradi sa LTO, PGO i BOLT za svaki x86-64 nivo. O
+računaru › Ovaj računar kaže koje su brze putanje uključene</td>
+<td>Clear Linux function multiversioning (Intel, 2015); LLVM BOLT
+(2018); SLEEF vektorska matematika (2016); verzije Amiga programa za
+68881 i 68882 FPU (1980-e)</td>
+<td>2,5 č-m</td>
+<td>u planu za 1.1</td>
+</tr>
+<tr class="odd">
+<td>660</td>
+<td><strong>Najjači ARM procesori</strong> (ARM): Cortex-X925 i A725
+(2024), Neoverse V2 i V3 (Ampere, NVIDIA Grace, 2023 do 2024) i
+Snapdragon X (Oryon, 2024); velika i mala jezgra kroz Energy Aware
+Scheduling, drajver frekvencije (CPPC), SVE2 i SME iz koraka 659, velike
+stranice; netestirano dok se ne javi ARM tester</td>
+<td>Energy Aware Scheduling (Arm i Linux, 2019); big.LITTLE (Arm, 2011);
+System76 Thelio Astra (Ampere radna stanica, 2024)</td>
+<td>2,5 č-m</td>
+<td>u planu za 1.1, ARM netestiran</td>
+</tr>
+<tr class="even">
+<td>661</td>
+<td><strong>Jake grafičke kartice do kraja</strong>: kroz otvorene
+drajvere (Mesa RADV, ANV i Xe za Intel Arc, NVK, Panthor na ARM-u):
+Vulkan 1.4, asinhroni compute redovi, keš šejdera na disku da igra drugi
+put krene brzo, Resizable BAR za velike prenose (na vlasnikovoj WRX80 je
+već uključen), video motori za AV1, HEVC i H.264 (Vulkan Video i VA-API)
+u NeoFilm-u, Albumu i snimaču ekrana; dve kartice odjednom (ekran na
+jednoj, izvoz videa ili lokalni asistent na drugoj); GPU računanje za
+filtere u NeoPhoto-u i za korak 668. Podešavanja › Ekran › Profil
+kartice (padajući meni Podešavanja › Ekran)</td>
+<td>Amiga Blitter koji je skidao posao sa procesora (Commodore, 1985);
+Mesa ACO kompajler šejdera (Valve, 2019); Vulkan Video (Khronos,
+2022)</td>
+<td>3 č-m</td>
+<td>u planu za 1.1</td>
+</tr>
+<tr class="odd">
+<td>662</td>
+<td><strong>Meri, ne nagađaj</strong>: kartica <em>Brzina</em> u Meraču
+pokreće kratke probe (jezgra, memorija, disk, grafika, video motor) pre
+i posle profila, čuva brojeve i prikazuje ih kao stubiće; Domar predlaže
+profil kad brojevi to kažu; toplota i granice snage se prate i sistem
+sam uspori pre nego što firmware mora; Neo DOS <code>BENCH</code></td>
+<td>SysSpeed i AIBB (Amiga, 1990-e); Phoronix Test Suite (2008)</td>
+<td>1 č-m</td>
+<td>u planu za 1.1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Koraci 658 do 662</strong></td>
+<td></td>
+<td><strong>12 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Srpski ugao: kartica <em>Brzina</em> može, iz zabave, da pokaže
+<em>„koliko Galaksija”</em> vredi računar (Galaksija, Voja Antonić,
+Jugoslavija, 1983, Z80 na oko 3 MHz); svi nazivi u Podešavanjima i
+Meraču su na srpskoj latinici i ćirilici od prvog dana.</p>
+<h3 id="verzija-12-vr-i-mešovita-stvarnost-koraci-663-do-667">Verzija
+1.2: VR i mešovita stvarnost (koraci 663 do 667)</h3>
+<p>Vlasnik je tražio (11. decembar 2026): <em>„podrška za VR i mixed
+reality koliko postoji open source za najkorišćenije kacige i setove;
+kako da postojeće aplikacije iskoriste isto?”</em> Odgovor je
+<strong>OpenXR</strong>, otvoreni Khronos standard, i
+<strong>Monado</strong>, otvoreni OpenXR runtime (Collabora, Boost
+licenca) na kom grade i Android XR, Pico i Qualcomm. Neo nosi Monado u
+Linux domenu drajvera i sa programima razgovara preko OpenXR-a; nijedan
+zatvoreni runtime (SteamVR, Meta) se ne isporučuje. Samo dokumentacija,
+ništa nije kodirano, ništa pre 1.2. Bez novog programa: kaciga živi u
+Podešavanjima, na Traci i u Neo DOS-u, a postojeći programi dobijaju VR
+režim.</p>
+<p>Šta otvoreni kod danas pokriva (provereno 11. decembra 2026. prema
+spisku zajednice na vronlinux.org; često se menja i proverava se ponovo
+pre kodiranja):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Kaciga</th>
+<th>Otvoren put u Neo-u</th>
+<th>Stanje danas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Valve Index, HTC Vive, Vive Pro 2</td>
+<td>Monado, nativno (lighthouse praćenje)</td>
+<td>radi dobro</td>
+</tr>
+<tr class="even">
+<td>Bigscreen Beyond 1, 2 i 2e</td>
+<td>Monado, nativno</td>
+<td>radi uz zakrpe kernela</td>
+</tr>
+<tr class="odd">
+<td>Pimax 5K, 8K, Crystal Light</td>
+<td>Monado, nativno</td>
+<td>radi ili delimično, zakrpe kernela</td>
+</tr>
+<tr class="even">
+<td>Meta Quest 2, 3, 3S i Pro, Pico 4 i 4 Ultra</td>
+<td><strong>WiVRn</strong> (GPLv3) ili <strong>ALVR</strong> (MIT):
+slika se strimuje preko Wi-Fi-ja ili kabla sa računara na kacigu</td>
+<td>radi dobro; najkorišćenije kacige danas</td>
+</tr>
+<tr class="odd">
+<td>PlayStation VR2 (uz Sony PC adapter)</td>
+<td>Monado, nativni drajver</td>
+<td>delimično</td>
+</tr>
+<tr class="even">
+<td>Oculus Rift CV1 i Rift S</td>
+<td>Monado sa OpenHMD-om</td>
+<td>delimično</td>
+</tr>
+<tr class="odd">
+<td>Windows Mixed Reality (HP Reverb G2, Lenovo Explorer)</td>
+<td>drajveri zajednice</td>
+<td>delimično ili još ne</td>
+</tr>
+<tr class="even">
+<td>Xreal i slične naočare (ekran ispred očiju)</td>
+<td>Monado i običan dodatni ekran</td>
+<td>radi kao ekran, praćenje delimično</td>
+</tr>
+<tr class="odd">
+<td>Steam Frame (Valve, 2026) i Apple Vision Pro</td>
+<td>otvoren put nije potvrđen</td>
+<td>za proveru; ne obećava se</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>663</td>
+<td><strong>Kaciga kao uređaj</strong>: Monado i OpenXR loader u Linux
+domenu drajvera; nativni drajveri za lighthouse kacige, WiVRn i ALVR za
+Quest i Pico preko Wi-Fi 6 i 7 (korak 625) ili kabla; podešavanje sobe
+(visina poda, prostor za igru, granica) jednom; ikona kacige na Traci
+dok je uključena; Podešavanja › VR i mešovita stvarnost (padajući meni
+Podešavanja › VR); Neo DOS <code>XR</code></td>
+<td>Monado (Collabora, 2019); OpenXR 1.0 (Khronos, 2019); OpenHMD
+(2013)</td>
+<td>3 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="even">
+<td>664</td>
+<td><strong>Tvoj radni sto u kacigi</strong>: svaki Neo prozor može da
+lebdi u sobi, da se poveća kao bioskopsko platno ili zakači za zid;
+Traka i Neo meni prate levu ruku; miš i tastatura i dalje rade, praćenje
+ruku i kontroleri pokazuju i klikću; u mešovitoj stvarnosti
+(passthrough) prozori stoje u tvojoj pravoj sobi. Programima ne treba
+nikakva izmena: Neo Kit im to daje besplatno</td>
+<td>xrdesktop (Collabora, 2019); Stardust XR (2021); SimulaVR
+(2017)</td>
+<td>4 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="odd">
+<td>665</td>
+<td><strong>VR režim za programe koji od njega dobijaju</strong>: Arkada
+stavlja emulator u virtuelni arkadni ormarić ili dnevnu sobu; Album i
+NeoFilm puštaju 180° i 360° fotografije i filmove; Mapa prikazuje teren
+u 3D; NeoPhoto prikazuje panorame; Neo BASIC dobija <code>XR</code>
+komande da deca naprave mali VR svet; Neo škola otvara 3D model Sunčevog
+sistema. Svako je stavka u meniju Prikaz tog programa (padajući meni
+Prikaz › U kacigi)</td>
+<td>Virtuality arkadne mašine, građene na Amigi 3000 (W Industries,
+1991); Bigscreen virtuelni bioskop (2016)</td>
+<td>4 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="even">
+<td>666</td>
+<td><strong>Igre u VR-u kroz Linux kutiju</strong>: OpenXR igre rade u
+Linux kutiji, uz Proton gde treba; Steam i SteamVR samo kad ih korisnik
+sam instalira (kao Steam u Linux kutiji); prvo otvorene VR igre (Open
+Games Pack)</td>
+<td>Proton (Valve, 2018); OpenComposite (2019, pokreće OpenVR igre na
+OpenXR-u)</td>
+<td>2 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="odd">
+<td>667</td>
+<td><strong>Za programere i za udobnost</strong>: OpenXR strana u
+Application SDK-u (1.1) sa malim primerom u Rust-u i u Neo BASIC-u;
+podešavanja udobnosti (okret u skokovima, vinjeta, sedeći režim,
+podsetnik za pauzu, a deca mlađa od 12 samo uz izbor roditelja, kako
+proizvođači savetuju); sve na srpskom i engleskom</td>
+<td>OpenXR SDK primeri (Khronos, 2019); Godot XR tools (2020)</td>
+<td>1 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Koraci 663 do 667</strong></td>
+<td></td>
+<td><strong>14 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Kako postojeći programi to koriste (pitanje vlasnika): <strong>bez
+ikakve izmene</strong>, svaki prozor može da se prikaže u kacigi (korak
+664). <strong>Uz malu izmenu</strong>, program dodaje VR prikaz kroz XR
+sloj Neo Kit-a i svoj meni Prikaz (korak 665); Application SDK pokazuje
+kako u nekoliko redova (korak 667). Programi iz Linux kutije razgovaraju
+sa Monadom direktno preko OpenXR-a.</p>
+<p>Srpski ugao: <em>virtuelna Galaksija</em> u Arkadi, gde sedneš za
+računar iz 1983. u beogradskoj sobi iz osamdesetih; VR šetnja kroz čas
+istorije u Neo školi (Studenica, Viminacijum, Petrovaradinska tvrđava, u
+3D modelima slobodnim za upotrebu); svi VR meniji na srpskoj latinici i
+ćirilici.</p>
+<h3
+id="verzija-12-neo-asistent-otvoreni-model-na-tvom-računaru-koraci-668-do-672">Verzija
+1.2: Neo asistent, otvoreni model na tvom računaru (koraci 668 do
+672)</h3>
+<p>Vlasnik je tražio (11. decembar 2026): <em>„najbolji otvoreni open
+source AI model kao opcioni asistent za rad i web pretrage (naš,
+offline, ne nametnut od stranica)”</em>. Asistent je <strong>Pitaj
+Neo</strong>, program koji je već u planu (pomoć, glas, pretraga); on
+dobija otvoreni jezički model koji radi na samom računaru.
+<strong>Isključen dok ga ne uključiš.</strong> Bez naloga, bez oblaka,
+ništa se nikud ne šalje; radi bez interneta, a pretraga veba je poseban
+prekidač. Nijedan model iz oblaka neke kompanije nije ugrađen.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>668</td>
+<td><strong>Motor i model</strong>: llama.cpp (MIT) sa Vulkan pozadinom,
+pa isti build radi na Intel Arc, AMD i NVIDIA karticama (otvoreni
+drajveri), na NPU-u gde postoji (korak 642), ili samo na procesoru;
+modeli u otvorenom GGUF formatu u <code>LIBS:models/</code>; model je
+paket koji se dodaje ili uklanja kao program. Veličina prema memoriji:
+<strong>mali</strong> (oko 4 do 8 milijardi parametara) za 8 do 16 GB,
+<strong>srednji</strong> (oko 20 do 35 milijardi; mixture-of-experts
+modeli dobro rade na procesoru) za 32 GB i više, kao vlasnikov
+Threadripper sa 64 GB i Arc B580 sa 12 GB</td>
+<td>llama.cpp (Georgi Gerganov, 2023); GGUF (2023); Ollama (2023)</td>
+<td>3 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="even">
+<td>669</td>
+<td><strong>Koji model: najbolji zaista otvoren, izabran
+probom</strong>: pravilo je otvorena licenca (Apache 2.0 ili MIT),
+težine koje smemo da stavimo na ISO i, gde je dovoljno dobro, i otvoreni
+podaci za učenje. Kandidati danas: <strong>OLMo</strong> (Ai2, potpuno
+otvoren: težine, podaci i kod, Apache 2.0) i <strong>Apertus</strong>
+(Swiss AI, 2025, potpuno otvoren, više od hiljadu jezika; srpski
+potvrđujemo našom probom) kao podrazumevani zbog otvorenosti;
+<strong>Qwen</strong> (Apache 2.0) i <strong>gpt-oss</strong> (Apache
+2.0) kao jači izbori sa otvorenim težinama. Modeli se menjaju na
+nekoliko meseci, pa se izbor pravi u 1.2 našom probom na <strong>srpskom
+i engleskom</strong> (pisanje, sažetak, Neo pomoć, odgovori iz
+pretrage), a rezultat se objavljuje</td>
+<td>OLMo (Allen Institute for AI, 2024); Apertus (EPFL, ETH Cirih i
+CSCS, 2025); Open Source AI Definition (OSI, 2024)</td>
+<td>2 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="odd">
+<td>670</td>
+<td><strong>Pomoć u radu, u četiri nivoa</strong>: <em>Isključen</em>
+(podrazumevano), <em>Nagoveštaj</em>, <em>Objašnjenje</em>, <em>Radi sa
+mnom</em> (sme da radi tek kad potvrdiš svaki korak). Vidi samo prozor
+koji mu pokažeš (traka menija kaže šta vidi); radi kroz portove programa
+(ARexx-slični Lux portovi svakog programa), pa može da kaže Abakusu da
+sabere kolonu ili Ormaru da preimenuje fotografije, a svaka izmena ide u
+Domarov dnevnik i može da se vrati. Profili: dete dobija najviše
+<em>Nagoveštaj</em>, kontrolni u školi ga isključuje (korisnički profili
+iz 1.1)</td>
+<td>ARexx (William Hawes, Amiga, 1987); AppleScript (Apple, Mac, 1993);
+Model Context Protocol, otvoreni standard za alate (2024)</td>
+<td>3 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="even">
+<td>671</td>
+<td><strong>Pretraga veba koja je tvoja</strong>: kad dozvoliš, Pitaj
+Neo pretražuje kroz pretraživač samog pregledača (podrazumevano Mojeek,
+DuckDuckGo NoAI ili tvoj SearXNG server), čita stranice na tvom računaru
+i odgovara sa <strong>linkovima ka izvorima</strong>; računar napuštaju
+samo reči pretrage. Pregledač dobija <em>Sakrij AI okvire na
+stranicama</em>: čet-oblačići i AI odgovori koje sajtovi guraju se
+sakrivaju, pa je jedini asistent onaj koji si ti izabrao</td>
+<td>SearXNG (2021); Perplexica (2024, otvoren „answer engine”); uBlock
+Origin liste filtera (2014)</td>
+<td>2 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="odd">
+<td>672</td>
+<td><strong>Gde ga nalaziš</strong>: Dijanino dugme u Neo meniju i
+padajući meni Pomoć › Pitaj Neo, desni klik na izabran tekst ili fajl
+(<em>Pitaj Neo o ovome</em>, <em>Sažmi</em>, <em>Prevedi</em>, pored
+prevodioca), taster (Win+Space), glas kroz SPEAK; Neo DOS
+<code>ASK "pitanje"</code>; Podešavanja › Asistent prikazuje model,
+njegovu licencu, veličinu i jedan veliki prekidač <em>Isključi</em></td>
+<td>Spotlight (Apple, 2005); Amiga <code>SPEAK:</code> (1985); KDE
+KRunner (2008)</td>
+<td>1 č-m</td>
+<td>u planu za 1.2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Koraci 668 do 672</strong></td>
+<td></td>
+<td><strong>11 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Srpski ugao: srpski na prvom mestu, latinica i ćirilica, sa srpskim
+skupom za probu (školski tekstovi, javna uprava, sleng u duhu Vukajlije
+samo ako ga korisnik uključi); otvoreni resursi za srpski jezik (na
+primer CLASSLA alati i korpusi srpskog jezika Univerziteta u Beogradu)
+dobrodošli su za probu; odgovore nosi Dijana, pa asistent ima poznato
+lice, a ne brend.</p>
 <h2 id="inspiracije--koraci">Inspiracije → koraci</h2>
 <p>Svaka inspiracija koja je u planu, sa koracima koji je koriste.
 Godine i autori označeni sa „treba proveriti” na tematskim stranama
@@ -2151,6 +2554,104 @@ ostaju takvi i ovde.</p>
 <td>1985</td>
 <td>654</td>
 <td>6 (1.1)</td>
+</tr>
+<tr class="odd">
+<td>BeOS niti, EEVDF, Thread Director</td>
+<td>Be, Linux, Intel</td>
+<td>1995, 2023, 2021</td>
+<td>658</td>
+<td>6 (1.1)</td>
+</tr>
+<tr class="even">
+<td>LLVM BOLT, SLEEF, function multiversioning</td>
+<td>LLVM, Clear Linux</td>
+<td>2018, 2016, 2015</td>
+<td>659</td>
+<td>6 (1.1)</td>
+</tr>
+<tr class="odd">
+<td>Energy Aware Scheduling</td>
+<td>Arm, Linux</td>
+<td>2019</td>
+<td>660</td>
+<td>6 (1.1)</td>
+</tr>
+<tr class="even">
+<td>Amiga Blitter, Mesa ACO, Vulkan Video</td>
+<td>Commodore, Valve, Khronos</td>
+<td>1985, 2019, 2022</td>
+<td>661</td>
+<td>6 (1.1)</td>
+</tr>
+<tr class="odd">
+<td>SysSpeed, AIBB, Phoronix Test Suite</td>
+<td>Amiga, Linux</td>
+<td>1990-e, 2008</td>
+<td>662</td>
+<td>6 (1.1)</td>
+</tr>
+<tr class="even">
+<td>OpenXR, Monado, OpenHMD</td>
+<td>Khronos, Collabora</td>
+<td>2019, 2019, 2013</td>
+<td>663</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="odd">
+<td>xrdesktop, Stardust XR, SimulaVR</td>
+<td>Linux</td>
+<td>2019, 2021, 2017</td>
+<td>664</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="even">
+<td>Virtuality arkadne mašine</td>
+<td>Amiga 3000, W Industries</td>
+<td>1991</td>
+<td>665</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="odd">
+<td>Proton, OpenComposite</td>
+<td>Valve, Linux</td>
+<td>2018, 2019</td>
+<td>666</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="even">
+<td>llama.cpp, GGUF</td>
+<td>otvoren kod</td>
+<td>2023</td>
+<td>668</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="odd">
+<td>OLMo, Apertus</td>
+<td>Ai2, Swiss AI</td>
+<td>2024, 2025</td>
+<td>669</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="even">
+<td>ARexx, AppleScript</td>
+<td>Amiga, Mac</td>
+<td>1987, 1993</td>
+<td>670</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="odd">
+<td>SearXNG, Perplexica</td>
+<td>otvoren kod</td>
+<td>2021, 2024</td>
+<td>671</td>
+<td>6 (1.2)</td>
+</tr>
+<tr class="even">
+<td>Spotlight, KRunner</td>
+<td>Mac, KDE</td>
+<td>2005, 2008</td>
+<td>672</td>
+<td>6 (1.2)</td>
 </tr>
 </tbody>
 </table>
