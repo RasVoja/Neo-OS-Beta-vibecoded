@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Boing Platinum OS: logo za društvene mreže i OS
+(2026-12-10)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="neo-boing-platinum-os-logo-za-društvene-mreže-i-os-2026-12-10">Neo
+Boing Platinum OS: logo za društvene mreže i OS (2026-12-10)</h1>
+<p>Polazište je Vojinov predlog (platinasta kugla, plava orbita, „NEO
+BOING / PLATINUM OS”). Zadržao sam stil (platina, plava orbita, crna
+podloga, piksel boot), a ispravio ono što smeta.</p>
+<h2 id="šta-je-promenjeno">Šta je promenjeno</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Problem u predlogu</th>
+<th>Rešenje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Monogram se čita kao „NS” ili „N3”</td>
+<td>Čisto <strong>N + B</strong> sa zajedničkom nogom (varijanta B)</td>
+</tr>
+<tr class="even">
+<td>Sjajna kugla + „Boing” podseća na Amiga Boing Ball (zaštićen
+znak)</td>
+<td>Ravan platinasti <strong>disk sa plavim poljem</strong>, bez senke
+„odskakanja”</td>
+</tr>
+<tr class="odd">
+<td>Logo konkuriše Dijani</td>
+<td>Dijana ulazi <strong>u</strong> znak (varijanta A); B je pomoćni
+znak</td>
+</tr>
+<tr class="even">
+<td>Mnogo sjaja, nečitljivo na 16–32 px</td>
+<td>Ravnije boje, debeo obod, provereno na 256/64/32/16 px</td>
+</tr>
+<tr class="odd">
+<td>Boot slika je samo sivi raster</td>
+<td>Piksel znak 64×64 u boji + traka sa crvenim „otkucajima”</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tri-varijante">Tri varijante</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Varijanta</th>
+<th>Šta je</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A · Dijana pečat</strong></td>
+<td>Dijanina glava (iz assets/dijana, neizmenjena) u platinastom disku,
+plava orbita, crvena tačka u boji njene marame</td>
+<td>Avatar na mrežama, OS logo, baner, kutija</td>
+</tr>
+<tr class="even">
+<td><strong>B · NB monogram</strong></td>
+<td>N i B sa zajedničkom nogom, ista orbita i tačka</td>
+<td>Favicon, ikona 16–32 px, dugme, vodeni žig</td>
+</tr>
+<tr class="odd">
+<td><strong>C · Piksel 64×64</strong></td>
+<td>A pretvoren u 10 boja, oštri pikseli</td>
+<td>Boot ekran, Neo DOS, GRUB</td>
+</tr>
+</tbody>
+</table>
+<p>Predlog: <strong>A kao glavni logo, B samo za sitne veličine, C za
+boot.</strong></p>
+<h2 id="srpskiyugo-ugao">Srpski/Yugo ugao</h2>
+<ul>
+<li>Ćirilička verzija loga: „НЕО BOING / ПЛАТИНУМ ОС” (BOING ostaje
+latinicom).</li>
+<li>Crvena tačka na orbiti = boja Dijanine partizanske marame (bez
+zvezde u znaku, zvezda ostaje samo na Dijani).</li>
+<li>Piksel varijanta je pozdrav Galaksiji (1983) i 8-bitnim boot
+ekranima.</li>
+<li>Slogan na baneru: „OS sa ljudskim licem · ОС са људским лицем”.</li>
+</ul>
+<h2 id="odluke-vojin-2026-12-10">Odluke (Vojin, 2026-12-10)</h2>
+<ol type="1">
+<li>Glavni znak: <strong>A + B + C</strong> (A logo i avatar, B favicon
+16–32 px, C boot).</li>
+<li>Ćirilica: <strong>BOING ostaje latinicom</strong> („НЕО BOING /
+ПЛАТИНУМ ОС”), jer „Боинг” se čita kao Boeing.</li>
+<li>Crvena tačka <strong>ostaje</strong>: liči na atom i blago namiguje
+na Boing kuglu (bez šahovnice).</li>
+</ol>
+<h2 id="fajlovi">Fajlovi</h2>
+<p>Sve je u <a href="../../assets/logo/">assets/logo/</a>: znakovi A, B i C
+(SVG), znak sa imenom latinicom i ćirilicom, avatari 800 px, baneri 1500
+x 500 (SR i EN), boot slike 1920 x 1080, <code>pregled.png</code> i
+<code>tools/</code> (skripte; tekst je pretvoren u krive, font Inter
+Display, OFL).</p>
+<h2 id="tihi-ekran-pokretanja-varijanta-c-u-kernelu">Tihi ekran
+pokretanja (varijanta C u kernelu)</h2>
+<p>Od ove izmene pokretanje na PC-ju pokazuje samo logo (varijanta C, 64
+x 64, nacrtan 3 ili 4 puta veći), ime, red izgleda i traku napretka.
+Traka se pomera sa svakim redom dnevnika pokretanja; svaki osmi deo je u
+crvenoj boji Dijanine marame.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Taster ili stavka</th>
+<th>Šta se vidi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ništa</td>
+<td>Logo i traka dok se ne pojavi radni sto</td>
+</tr>
+<tr class="even">
+<td><strong>Esc</strong> tokom pokretanja (USB ili PS/2 tastatura, ili
+serijska linija)</td>
+<td>Dnevnik pokretanja, sa svim što je do tada ispisano, ispod
+uobičajene glave</td>
+</tr>
+<tr class="odd">
+<td>GRUB stavka „text only” ili „boot self-test”, ili
+<code>neo.log</code> u redu za pokretanje</td>
+<td>Dnevnik od početka, kao do sada</td>
+</tr>
+<tr class="even">
+<td>Pad kernela (panic)</td>
+<td>Uvek dnevnik</td>
+</tr>
+<tr class="odd">
+<td><code>BOOTLOG</code> u Neo DOS-u</td>
+<td>Ceo dnevnik bilo kada posle pokretanja</td>
+</tr>
+</tbody>
+</table>
+<p>Podaci loga su u <code>fortress/src/logo64.rs</code>, napravljeni od
+<code>assets/logo/C-piksel-64.svg</code> skriptom
+<code>assets/logo/tools/make_logo_rs.py</code>.</p>
+<h2 id="inspirisano-sa">Inspirisano sa</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Ideja</th>
+<th>Izvor</th>
+<th>Platforma</th>
+<th>Godina</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logo i traka, Esc pokazuje poruke</td>
+<td>Plymouth</td>
+<td>Linux (Fedora, Ubuntu)</td>
+<td>2008</td>
+</tr>
+<tr class="even">
+<td>Opširno pokretanje na taster</td>
+<td>Mac OS X, Cmd+V</td>
+<td>Macintosh</td>
+<td>2001</td>
+</tr>
+<tr class="odd">
+<td>Piksel logo pri pokretanju</td>
+<td>Galaksija</td>
+<td>jugoslovenski kućni računar</td>
+<td>1983</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -709,11 +709,13 @@ href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>)</p>
 <li><strong>Pravilo:</strong> prvo proširi program, pa tek onda dodaj
 novi. Jedan Pregledač sa <strong>dva web motora</strong> (WebKit, i
 Servo ili Gecko po kartici kad stranica ne radi; po uzoru na Odyssey na
-MorphOS-u i Edge IE režim, 2021); <strong>u 1.2 Chromium postaje prvi
-motor Pregledača</strong>, jer današnjim vebom vladaju sajtovi
-optimizovani za Chrome, a WebKit i Servo ili Gecko ostaju kao dodatni
-motori (vlasnik, 10. decembar 2026; parola za promociju <em>End of Web
-Wars</em>; inspirisano sa: Microsoft Edge na Chromium-u, 2020);
+MorphOS-u i Edge IE režim, 2021); <strong>u 1.2 Pregledač ima tri motora
+ovim redom: prvi WebKit (najbrži), drugi Gecko, treći Chromium kao
+poslednja rezerva</strong>, prvi samo na sajtovima gde se pokaže da
+najbolje prikazuje stranice; podrazumevani pretraživač je bez AI
+odgovora (Mojeek, uz DuckDuckGo NoAI kao brzi izbor u istom meniju i
+SearXNG kao dodatni izbor), nikad Google kao podrazumevani (vlasnik, 10.
+decembar 2026; parola za promociju <em>End of Web Wars</em>);
 <strong>Arkada</strong> sama bira ScummVM ili <strong>FinalBurn
 Neo</strong> (po uzoru na MorphOS paket Chrysalis i RetroArch,
 2010).</li>
@@ -1720,6 +1722,51 @@ emulatori</td>
 </tr>
 </tbody>
 </table>
+<h2
+id="3c-verzija-11-podrška-hardvera-od-2000-do-2027-dodato-10-decembra-2026">3c.
+Verzija 1.1: podrška hardvera od 2000 do 2027 (dodato 10. decembra
+2026)</h2>
+<p>U planu za 1.1, koraci 635 do 654, oko 41 čovek-mesec, još ništa nije
+kodirano; detalji i Inspirisano u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a> (grupa 6). Bez novih
+programa; prvo x86_64, ARM netestirano dok se ne javi ARM tester.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Godine</th>
+<th>Šta se dodaje</th>
+<th>Koraci</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2020 do 2027</td>
+<td>USB4 i Thunderbolt 3, 4, 5; napajanje za laptopove (baterija,
+spavanje, osvetljenje, profili napajanja); tačpedovi, ekrani na dodir,
+olovke; zvučni DSP-ovi novih laptopova (SOF, SoundWire); kamere (UVC,
+MIPI); džojpedovi na kabl; TPM 2.0, otisak prsta, FIDO2 ključevi; NPU,
+samo lokalno i podrazumevano isključen; porodica Raspberry Pi 5 kao cela
+ploča; RK3588 i SystemReady ARM računari; ECC, moduli memorije,
+ventilatori i svetla; čitači kartica, eMMC, UFS; skeneri bez
+drajvera</td>
+<td>635 do 647</td>
+</tr>
+<tr class="even">
+<td>2000 do 2020</td>
+<td>USB 1.1 i 2.0 kontroleri; grafika 2010 do 2020 (Intel HD i UHD, AMD
+GCN i RDNA 1, NVIDIA Kepler do Turing); starije mrežne kartice na kabl;
+starije Wi-Fi kartice i USB stikovi; FireWire za muzičare i DV; USB
+diskete kao <code>DF0:</code> i Greaseweazle; <code>SER:</code> i
+<code>PAR:</code></td>
+<td>648 do 654</td>
+</tr>
+</tbody>
+</table>
+<p><em>Inspirisano (nekoliko): Thunderbolt (Intel i Apple, 2011),
+power-profiles-daemon (GNOME, 2020), libcamera (Linux, 2018), Arm
+SystemReady (2020), Poseidon USB (Amiga, 2002), FireWire (Apple, 1995),
+Greaseweazle (2019), AmigaDOS <code>SER:</code> i <code>PAR:</code>
+(1985).</em></p>
 <h2 id="4-performanse-na-današnjem-hardveru-procena">4. Performanse na
 današnjem hardveru (procena)</h2>
 <p>NBPOS Lite pravi se za x86_64 i ARM (AArch64) računare koji postoje

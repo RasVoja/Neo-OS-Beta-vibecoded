@@ -598,6 +598,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4al. Brzina diskova, NUMA, NVMe imenski prostori, provera sistema i Kosač (11. decembar 2026, koraci 303, 300, 301, 299, 342, 490 do 494)
+
+Stik ne treba. Pre početka, u Windows-u ili BIOS-u pogledaj da li ploča ima *NUMA nodes per socket* (NPS) i zapiši na čemu je (NPS1 je uobičajeno).
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BOOTLOG` (pri vrhu) | *System volume: 11 files whole (SHA-256), read only.* i *NUMA: one memory node.* (ili *N memory nodes* sa NPS2/NPS4) |
+| 2 | `SYSCHECK` | *SYSCHECK: the system is whole: 11 files on BOOT: match their SHA-256 sums.* |
+| 3 | `IOSTAT` | red *NVMe* (i *memory disk*) sa čitanjima, bajtovima i MB/s, red putanje, *NVMe queues: N (one per processor)*, po jedan red za svaki NVMe imenski prostor; **slika molim** (brzina tvog NVMe-a) |
+| 4 | `COPY DH1:<neki tvoj veliki fajl, 10 do 60 MB> RAM:`, pa ponovo `IOSTAT` | red NVMe raste; MB/s je prava brzina čitanja tvog diska kroz Neo; slika |
+| 5 | `IOSTAT BATCH` | *IOSTAT BATCH: N files of BOOT: ... 2 calls instead of ...*, a u `IOSTAT`-u red *I/O batches (step 299)* |
+| 6 | `MEM NUMA` | *One memory node ...* ili čvorovi sa MiB i procesorima; slika |
+| 7 | `MOUNT` | ako tvoj NVMe disk ima više imenskih prostora (retko kod kuće), svaki se vidi kao `NVME2` ... samo za čitanje; inače ništa novo |
+| 8 | `CRASH` (program koji namerno greši) | Neo DOS pokaže okvir Kosača, a **na radnom stolu se otvori prozor Kosača**: program, *page fault*, Guru Meditation broj, dugmad *Nastavi*, *Ponovo*, *Detalji*, *Sačuvaj*; mirne boje, bez crvenog; slika |
+| 9 | Klikni *Detalji* | registri (rax ... rflags) i *trace* |
+| 10 | Klikni *Sačuvaj* | Neo DOS kuca `GURU SAVE`: *Saved to RAM:guru-report.txt*; sa stikom, `COPY RAM:guru-report.txt USB0:` |
+| 11 | Klikni *Ponovo*, pa *Nastavi* | program se pokreće ponovo (i opet se zaustavi); *Nastavi* zatvara prozor |
+| 12 | `GURU STYLE CLASSIC`, pa `CRASH` | okvir u Neo DOS-u je od zvezdica, prozor na stolu ima crveni okvir (ne sa Efekti › Isključeno); `GURU STYLE CALM` vraća mirno |
+| 13 | Traka menija › Neo › *Brzina diskova* i › *Provera sistema*; Pomoć › *Poslednji pad (GURU)* | Neo DOS dolazi napred i pokreće `IOSTAT`, `SYSCHECK`, `GURU` |
+| 14 | Samo sa Neo diskom u koji se piše (ne samo sa ISO-a): `CRASH`, pa `RESTART` | posle restarta Neo DOS jednom kaže *Last time the system stopped a program: crash, Guru Meditation #0000000E....* (na srpskom *Prošli put je sistem zaustavio program ...*) |
+
+Isto kao lista: 1) BOOTLOG redovi sistema i NUMA; 2) SYSCHECK; 3) IOSTAT (slika); 4) veliki fajl sa DH1:, pa IOSTAT (slika); 5) IOSTAT BATCH; 6) MEM NUMA (slika); 7) MOUNT i imenski prostori; 8) CRASH i prozor Kosača (slika); 9) Detalji; 10) Sačuvaj; 11) Ponovo i Nastavi; 12) GURU STYLE CLASSIC; 13) tri stavke menija; 14) poslednji Guru posle restarta (samo Neo disk).
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

@@ -2025,6 +2025,345 @@ topli, ali nam kažu zašto se memorija briše.</p>
 BOOTLOG kaže topli start i RAD: se vratio; 4) miš, tasteri, USB i zvuk
 rade posle; 5) Shift+Alt+Alt radi isto; 6) Ponovo (BIOS) pokazuje logo;
 7) RESTART FULL isto; 8) ako zamrzne: ugasi, GRUB stavka 4, slika.</p>
+<h2
+id="4aj-deset-koraka-i-mreža-10-decembar-2026-koraci-597-147-438-331-333-do-336-339-340-625">4aj.
+Deset koraka i mreža (10. decembar 2026, koraci 597, 147, 438, 331, 333
+do 336, 339, 340, 625)</h2>
+<p>Za WRX80: pre starta uključi mrežni kabl u jedan od LAN portova
+ploče.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Traka menija › Pomoć › Rečnik</td>
+<td>prozor <em>Rečnik · Dictionary</em>: reč dana krupno, njeno
+značenje, ostalih sedam reči; i Neo DOS kaže reč dana</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SETENV look srbija</code>, pa
+<code>SETENV kraj dobar</code></td>
+<td>red je na ćirilici: <em>kraj = dobar у ENV: до рестарта (SETENV SAVE
+... га чува)</em>; <code>ПОМОЋ</code> i <code>pomoć</code> oba daju
+pomoć</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Prozor Neo DOS-a napred, pa traka menija › Prozor › <em>Pločica ili
+prozor</em></td>
+<td>prozor postaje mala pločica (pola veličine) sa imenom na tankoj
+traci; vuci je bilo gde; dupli klik je vraća u prozor</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Traka menija › Izgled › <em>Izaberi izgled...</em>, pa klik na
+<em>ICE</em></td>
+<td>izgled se menja odmah, svaki prozor ostaje gde je bio; Neo DOS
+pokazuje <code>setenv save look ice</code>; posle restarta radni sto je
+u ICE (ako ENVARC: preživi na tvom PC-ju)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SOUND</code></td>
+<td>novi red <em>Sound mode: Everyday ...; the best the converters
+share: ... kHz, ... bits</em>; za zadnji zeleni priključak i <em>plugged
+in</em> ili <em>nothing plugged in</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>SOUND STUDIO</code>, pa <code>SOUND TEST</code>, pa
+<code>SOUND EVERYDAY</code></td>
+<td><em>Sound profile: Studio, 96 kHz, 24 bits</em> (ili šta tvoj
+Realtek prima), zvonce svira čisto u oba; slika redova</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>GFX</code></td>
+<td><em>Card: 8086:e20b Intel Arc B580 ...</em>, <em>Screen: 1920 x 1080
+...</em>, <em>Monitor: EDID not read yet ...</em> i <strong>Xe display:
+pipe A runs 1920 x 1080 ...</strong> (pročitano iz registara karte,
+ništa se ne upisuje); slika</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>GFX MODES</code>, <code>GFX PROFILE</code>,
+<code>GFX PROFILE EFFICIENT</code></td>
+<td>modovi sa 1920 x 1080 označenim <code>*</code> i rezervni; opcije
+profila sa <em>greyed</em> i razlogom; Efficient smiruje efekte</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>FSCHECK</code></td>
+<td>na tvom PC-ju (još nema Neo diska) <em>FSCHECK: no Neo disk</em>; to
+je zasad ispravno</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>NET</code></td>
+<td>po jedan red za svaki mrežni čip ploče, sa PCI id-om; <strong>slika
+molim</strong>: trebaju nam id-ovi tvog LAN i Wi-Fi čipa (ASRock WRX80
+Creator R2.0 koliko znamo ima Marvell AQtion 10 GbE i Intel Wi-Fi). Čip
+koji Neo još ne vozi kaže <em>found; its driver comes next</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Traka menija › Neo › <em>Mreža</em> i Izgled › <em>Ekran i
+karta</em></td>
+<td>Neo DOS dolazi napred i pokreće <code>NET</code> ili
+<code>GFX</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) Pomoć › Rečnik otvara prozor rečnika; 2) SETENV
+red Neo DOS-a je na srpskom u izgledu; 3) Prozor › Pločica ili prozor
+pravi pločicu i nazad; 4) Izgled › Izaberi izgled menja odmah i čuva; 5)
+SOUND pokazuje mod i priključke; 6) SOUND STUDIO svira u najboljem modu;
+7) GFX pokazuje kartu, ekran i Xe pipe; 8) GFX MODES i GFX PROFILE; 9)
+FSCHECK; 10) NET izlistava mrežne čipove (slika); 11) dve nove stavke
+menija.</p>
+<h2
+id="4ak-usb-stikovi-windows-particija-neo-kit-i-merač-11-decembar-2026-koraci-526-527-341-343-344-625-drugi-deo-336-drugi-deo-298-222-443">4ak.
+USB stikovi, Windows particija, Neo Kit i Merač (11. decembar 2026,
+koraci 526, 527, 341, 343, 344, 625 drugi deo, 336 drugi deo, 298, 222,
+443)</h2>
+<p>Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega
+što ti treba; Neo piše na njega). Mrežni kabl neka ostane uključen.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Uključi stik dok sto radi</td>
+<td>Neo DOS kaže <em>Plugged in: USB port ... USB stick or disk (mass
+storage, Bulk-Only)</em>; <code>MOUNT</code> ga izlistava i
+<code>USB0:</code> je montiran (FAT32 ili exFAT)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR USB0:</code> i
+<code>TYPE USB0:&lt;neki tekst fajl&gt;</code></td>
+<td>fajlovi sa stika sa dugim imenima; tekst</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>COPY BOOT:README USB0:neo/readme.txt</code>, pa
+<code>DIR USB0:neo</code></td>
+<td>fascikla je napravljena, fajl je tu; posle na Windows-u fajl se
+otvara i <em>Scan and fix</em> ne nalazi ništa</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>GRAB USB0</code></td>
+<td>slika ekrana ide pravo na stik (<code>USB0:grab-001.qoi</code>, QOI
+format; na Windows-u je otvori QOI pregledačem ili IrfanView-om)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RECORD 5 USB0</code></td>
+<td>snimak od 5 sekundi na stiku</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>DISMOUNT USB0:</code>, pa izvuci stik</td>
+<td><em>You can pull the stick out now.</em>, pa <em>USB stick pulled
+out.</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>MOUNT</code></td>
+<td>tvoji NVMe diskovi sa imenovanim particijama (NTFS za Windows, FAT
+za EFI ...), <strong><code>DH1:</code> = Windows particija, samo za
+čitanje</strong>, red <em>NVMe: N I/O queues (one for each processor
+...)</em> u <code>BOOTLOG</code>-u i red keša; <strong>slika
+molim</strong></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>DIR DH1:</code> i <code>COPY DH1:Windows/win.ini RAM:</code>
+(ili bilo koji tvoj mali fajl), pa <code>TYPE RAM:win.ini</code></td>
+<td><strong>ovo je obećanje iz koraka 344: fajl kopiran sa tvoje Windows
+particije.</strong> Pisanje na <code>DH1:</code> se odbija (samo za
+čitanje, namerno)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>NET</code></td>
+<td>ako je LAN na ploči Intel I210/I211/I225/I226, sada radi: <em>link
+up, 1000 (ili 2500) Mb/s, address ...</em>; Marvell AQtion i dalje kaže
+da drajver sledi. Slika</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>GFX EDID</code>, pa <code>GFX</code></td>
+<td><em>Monitor: <ime tvog monitora></em> pročitano preko kabla (HDMI
+ili DisplayPort), ili red koji kaže zašto ne; slika</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Traka menija › Pomoć › <em>Neo Kit (lista)</em></td>
+<td>prozor sa karticama <em>Lista</em> i <em>O Kitu</em>; 100 000
+redova; klikni naslove <em>Ime</em>, <em>Grad</em>, <em>KB</em> (drugi
+klik obrće); klikni red; strelice trake za listanje i točkić</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>KIT</code> u Neo DOS-u</td>
+<td><em>Sorted by name in N ms ...</em>, <em>KIT: all good.</em> (na
+srpskom <em>Složeno po imenu za N ms</em>, <em>KIT: sve u redu.</em>);
+slika (vremena pokazuju brzinu Threadripper-a)</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Pogledaj pločicu Merač (desno, ispod Sata)</td>
+<td>novi redovi VRAM i DISK, i mala munja pored <em>Merač</em> koja
+raste kad je procesor zauzet (probaj <code>BENCH</code>); sa Izgled ›
+Efekti › Isključeno stoji mirno</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Traka menija › Neo › <em>Diskovi i stikovi</em></td>
+<td>Neo DOS dolazi napred i pokreće <code>MOUNT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na
+njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5)
+RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1:
+i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
+na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
+DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
+<h2
+id="4al-brzina-diskova-numa-nvme-imenski-prostori-provera-sistema-i-kosač-11-decembar-2026-koraci-303-300-301-299-342-490-do-494">4al.
+Brzina diskova, NUMA, NVMe imenski prostori, provera sistema i Kosač
+(11. decembar 2026, koraci 303, 300, 301, 299, 342, 490 do 494)</h2>
+<p>Stik ne treba. Pre početka, u Windows-u ili BIOS-u pogledaj da li
+ploča ima <em>NUMA nodes per socket</em> (NPS) i zapiši na čemu je (NPS1
+je uobičajeno).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BOOTLOG</code> (pri vrhu)</td>
+<td><em>System volume: 11 files whole (SHA-256), read only.</em> i
+<em>NUMA: one memory node.</em> (ili <em>N memory nodes</em> sa
+NPS2/NPS4)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SYSCHECK</code></td>
+<td><em>SYSCHECK: the system is whole: 11 files on BOOT: match their
+SHA-256 sums.</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>IOSTAT</code></td>
+<td>red <em>NVMe</em> (i <em>memory disk</em>) sa čitanjima, bajtovima i
+MB/s, red putanje, <em>NVMe queues: N (one per processor)</em>, po jedan
+red za svaki NVMe imenski prostor; <strong>slika molim</strong> (brzina
+tvog NVMe-a)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>COPY DH1:&lt;neki tvoj veliki fajl, 10 do 60 MB&gt; RAM:</code>,
+pa ponovo <code>IOSTAT</code></td>
+<td>red NVMe raste; MB/s je prava brzina čitanja tvog diska kroz Neo;
+slika</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>IOSTAT BATCH</code></td>
+<td><em>IOSTAT BATCH: N files of BOOT: ... 2 calls instead of ...</em>,
+a u <code>IOSTAT</code>-u red <em>I/O batches (step 299)</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>MEM NUMA</code></td>
+<td><em>One memory node ...</em> ili čvorovi sa MiB i procesorima;
+slika</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>MOUNT</code></td>
+<td>ako tvoj NVMe disk ima više imenskih prostora (retko kod kuće),
+svaki se vidi kao <code>NVME2</code> ... samo za čitanje; inače ništa
+novo</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>CRASH</code> (program koji namerno greši)</td>
+<td>Neo DOS pokaže okvir Kosača, a <strong>na radnom stolu se otvori
+prozor Kosača</strong>: program, <em>page fault</em>, Guru Meditation
+broj, dugmad <em>Nastavi</em>, <em>Ponovo</em>, <em>Detalji</em>,
+<em>Sačuvaj</em>; mirne boje, bez crvenog; slika</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Klikni <em>Detalji</em></td>
+<td>registri (rax ... rflags) i <em>trace</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Klikni <em>Sačuvaj</em></td>
+<td>Neo DOS kuca <code>GURU SAVE</code>: <em>Saved to
+RAM:guru-report.txt</em>; sa stikom,
+<code>COPY RAM:guru-report.txt USB0:</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Klikni <em>Ponovo</em>, pa <em>Nastavi</em></td>
+<td>program se pokreće ponovo (i opet se zaustavi); <em>Nastavi</em>
+zatvara prozor</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>GURU STYLE CLASSIC</code>, pa <code>CRASH</code></td>
+<td>okvir u Neo DOS-u je od zvezdica, prozor na stolu ima crveni okvir
+(ne sa Efekti › Isključeno); <code>GURU STYLE CALM</code> vraća
+mirno</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Traka menija › Neo › <em>Brzina diskova</em> i › <em>Provera
+sistema</em>; Pomoć › <em>Poslednji pad (GURU)</em></td>
+<td>Neo DOS dolazi napred i pokreće <code>IOSTAT</code>,
+<code>SYSCHECK</code>, <code>GURU</code></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Samo sa Neo diskom u koji se piše (ne samo sa ISO-a):
+<code>CRASH</code>, pa <code>RESTART</code></td>
+<td>posle restarta Neo DOS jednom kaže <em>Last time the system stopped
+a program: crash, Guru Meditation #0000000E....</em> (na srpskom
+<em>Prošli put je sistem zaustavio program ...</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) BOOTLOG redovi sistema i NUMA; 2) SYSCHECK; 3)
+IOSTAT (slika); 4) veliki fajl sa DH1:, pa IOSTAT (slika); 5) IOSTAT
+BATCH; 6) MEM NUMA (slika); 7) MOUNT i imenski prostori; 8) CRASH i
+prozor Kosača (slika); 9) Detalji; 10) Sačuvaj; 11) Ponovo i Nastavi;
+12) GURU STYLE CLASSIC; 13) tri stavke menija; 14) poslednji Guru posle
+restarta (samo Neo disk).</p>
 <h2 id="5-javi-nam">5. Javi nam</h2>
 <p>Otvori issue sa šablonom <strong>Real PC report</strong> (može i na
 srpskom). Dodaj:</p>

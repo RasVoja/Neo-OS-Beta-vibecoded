@@ -598,6 +598,29 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4al. Disk speed, NUMA, NVMe namespaces, the system check and the Grim Reaper (11 December 2026, steps 303, 300, 301, 299, 342, 490 to 494)
+
+No stick needed. Before you start, on Windows check whether your board's BIOS has *NUMA nodes per socket* (NPS); note what it is set to (NPS1 is usual).
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BOOTLOG` (look near the top) | *System volume: 11 files whole (SHA-256), read only.* and *NUMA: one memory node.* (or *N memory nodes* with NPS2/NPS4) |
+| 2 | `SYSCHECK` | *SYSCHECK: the system is whole: 11 files on BOOT: match their SHA-256 sums.* |
+| 3 | `IOSTAT` | a row *NVMe* (and *memory disk*) with reads, bytes and MB/s, the path line, *NVMe queues: N (one per processor)*, one line per NVMe namespace; **photo please** (the speed of your NVMe) |
+| 4 | `COPY DH1:<a big file of yours, 10 to 60 MB> RAM:`, then `IOSTAT` again | the NVMe row grows; the MB/s is the real reading speed of your disk through Neo; photo |
+| 5 | `IOSTAT BATCH` | *IOSTAT BATCH: N files of BOOT: ... 2 calls instead of ...*, and in `IOSTAT` the line *I/O batches (step 299)* |
+| 6 | `MEM NUMA` | *One memory node ...* or the nodes with their MiB and processors; photo |
+| 7 | `MOUNT` | if your NVMe disk has more than one namespace (rare at home) each shows as `NVME2` ... read only; otherwise nothing new |
+| 8 | `CRASH` (a program that misbehaves on purpose) | Neo DOS shows the Grim Reaper box, and **on the desk the Grim Reaper window opens**: the program, *page fault*, the Guru Meditation number, buttons *Continue*, *Restart*, *Details*, *Save report*; calm colours, no red; photo |
+| 9 | Click *Details* | the registers (rax ... rflags) and *trace* |
+| 10 | Click *Save report* | Neo DOS types `GURU SAVE`: *Saved to RAM:guru-report.txt*; with a stick in, `COPY RAM:guru-report.txt USB0:` |
+| 11 | Click *Restart*, then *Continue* | the program runs again (and is stopped again); *Continue* closes the window |
+| 12 | `GURU STYLE CLASSIC`, then `CRASH` | the Neo DOS box has a frame of stars, the desk window a red frame (not with Effects Off); `GURU STYLE CALM` brings it back |
+| 13 | Menu bar › Neo › *Disk speed* and › *Check the system*; Help › *Last crash (GURU)* | Neo DOS comes to the front and runs `IOSTAT`, `SYSCHECK`, `GURU` |
+| 14 | With a writable Neo disk only (not from the ISO alone): `CRASH`, then `RESTART` | after the restart Neo DOS says once *Last time the system stopped a program: crash, Guru Meditation #0000000E....* |
+
+Same as a list: 1) BOOTLOG system volume and NUMA lines; 2) SYSCHECK; 3) IOSTAT (photo); 4) copy a big file from DH1:, IOSTAT again (photo); 5) IOSTAT BATCH; 6) MEM NUMA (photo); 7) MOUNT and namespaces; 8) CRASH and the Grim Reaper window (photo); 9) Details; 10) Save report; 11) Restart and Continue; 12) GURU STYLE CLASSIC; 13) the three menu items; 14) the last Guru after a restart (Neo disk only).
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:
