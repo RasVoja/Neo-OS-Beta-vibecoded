@@ -3662,4 +3662,13 @@ Second S-162 report (Neo installed on the owner's disk): the firmware started Ne
 | 695 | Assembly where measuring shows it helps; Rust stays the main language | 1.2 |
 
 - Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md).
-- Next free step number: 696.
+- Next free step number: 696 (taken the same day, see below).
+
+## A soft look for the whole system (11 December 2026, docs only)
+
+| Step | What | Version |
+| --- | --- | --- |
+| 696 | Rounded corners, smooth edges, soft shadows and the MUI frame and button settings for every window and program, through `neo-ui.library`; a *Square and sharp* switch; `LOOK SOFT` | 1.0, group 2 |
+
+- The owner, 11 December 2026: *"the GUI feels a bit rough for today's standards"*. Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K41.
+- Next free step number: 697.

@@ -95,7 +95,7 @@ Legenda za kolone profila: **M** = u Mirnom, **P** = u Punom, **+** = samo Po me
 | # | Efekat | Šta radi | Profil | Min. klasa | Cena | Inspirisano |
 | --- | --- | --- | --- | --- | --- | --- |
 | E13 | **Meke senke** | Meke senke ispod prozora i menija (ravna linija od 1 px na klasi 0) | M | 1 | niska | Aqua (Mac OS X, 2001); AmigaOS 4.1 kompozitovanje (2008, *treba proveriti*) |
-| E14 | **Zaobljeni uglovi** | Prati izgled: Neo Silver zaobljava, ICE Look ostaje kvadratan | M | 0 | niska | Aqua (Mac OS X, 2001); Neo Kit K11 ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)) |
+| E14 | **Zaobljeni uglovi** | Prati izgled: Neo Silver zaobljava, ICE Look ostaje kvadratan | M | 0 | niska | Aqua (Mac OS X, 2001); Neo Kit K11 i K41 ([LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)); za svaki prozor u koraku 696 |
 | E15 | **Zamućenje iza** | Mlečno staklo iza menija, Trake i panela; lako na klasi 2, puno na klasi 3 | M (2+) / P | 1 lako, 2 puno | srednja–visoka | Aero Glass (Windows Vista, 2007); KWin Blur (KDE SC 4.4, 2010, *treba proveriti*); Deepin (2015, izgled Frost) |
 | E16 | **Kontrast pozadine** | Drži tekst čitljivim na staklu, i sa ćirilicom i tankim fontovima | uz E15 | 1 | niska | KWin Background Contrast (Plasma 5, *treba proveriti*) |
 | E17 | **Providna Traka i meniji** | Laka providnost bez zamućenja | M | 1 | niska | providni prozori u AmigaOS 4.1 (2008, *treba proveriti*); Aero (2007) |

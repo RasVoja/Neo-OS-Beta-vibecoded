@@ -22,7 +22,7 @@ Pravilo za redosled: **prvo ono što smeta testiranju na vlasnikovom računaru**
 | # | Grupa | Koraci | Oko | Stanje |
 | --- | --- | --- | --- | --- |
 | 1 | Testiranje na Threadripper-u i Arc B580, i rani ICE Look | 138 do 149, 438, 442, 298 do 303, 331, 333 do 336, 339 do 344 | 83,3 č-m | 138 gotov, ostalo planirano |
-| 2 | ISO prekretnica: sto, Dijana, osnovni programi, tutorijal pri prvom paljenju | 150 do 159, 168 do 173, 194 do 197, 206 do 209, 222 do 232, 366 do 369, 372 do 374, 443 | 64,7 č-m | sto, Dijana na Traci i njena Kanta su gotovi (koraci 1 do 137); ostalo planirano |
+| 2 | ISO prekretnica: sto, Dijana, osnovni programi, tutorijal pri prvom paljenju | 150 do 159, 168 do 173, 194 do 197, 206 do 209, 222 do 232, 366 do 369, 372 do 374, 443, 696 | 64,7 č-m | sto, Dijana na Traci i njena Kanta su gotovi (koraci 1 do 137); ostalo planirano |
 | 3 | Čuvanje podataka: bekap, podešavanja, Obnova, pomoć uvek sveža | 277 do 280, 361 do 365 | 20 č-m | `ENV:` i `ENVARC:` u Neo DOS-u gotovi (koraci 134 do 136); ostalo planirano |
 | 4 | Teme i skinovi (sada mali preview; demoi i videi na prekretnicama) | 267, 285, 304 do 309, 312, 316 do 324, 328, 370 do 371, 376 do 381, 439 do 441 | 23 č-m | planirano |
 | 5 | Napredne ideje i moderne inspiracije | ostali [lite] koraci, spisak ispod | 372 č-m | planirano |
@@ -81,6 +81,7 @@ ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i nekoliko osnovnih
 | 168 do 173 | Prvi svakodnevni programi preko Flatpak-a, sa pravilima Brave | Flatpak (2015) | 8 č-m | planirano |
 | **443** | **Merač** sa istim trakama VRAM, RAM i DISK, i animiranom **munjom** koja raste sa opterećenjem procesora i grafičke kartice (mirna slika kad je uključeno *Smanjeno kretanje*) | MUI animirane slike i merači (Amiga, 1990-te, treba proveriti); merač memorije u Workbench-u (Amiga, 1985) | 0,7 č-m | urađeno (11. decembar 2026): trake VRAM i DISK, munja |
 | 194 do 197 | Pero u tri režima, izvoz u HTML, PDF, EPUB | Dreamweaver (1997), YAM uređivač (Amiga, 1995) | 8 č-m | planirano |
+| **696** | **Mek izgled za ceo sistem** (vlasnik, 11. decembar 2026: *"GUI deluje malo grubo za savremene standarde"*): `neo-ui.library` crta svaki prozor, upitnik, meni, iskačući prozor Trake i prozor Neo DOS-a istim mekim okvirom: **zaobljeni uglovi** (poluprečnik daje tema: 8 px u Neo Silver, 0 px u ICE izgledu i drugim četvrtastim izgledima, K11), ivice i tekst bez nazubljenja, meka senka ispod prozora, tanka svetla unutrašnja ivica umesto grubog reljefa, zaobljena dugmad i polja. **MUI podešavanja okvira i dugmadi** (vrsta okvira, oblik dugmeta, razmak, pozadine E18) stoje u fajlu teme i važe za **svaki prozor i svaki program**, ne samo u meniju. Prati razmeru (korak 155) i radi na GPU klasi 0 na framebufferu; uglovi efekta E14 ([EYE-CANDY.sr.md](EYE-CANDY.sr.md), prvi put kodirani u koraku 428 za radni sto) prelaze u `neo-ui.library` i postaju podrazumevani za sve. Prekidač **Četvrtasto i oštro** čuva stari izgled za one koji ga vole. Podešavanja › Izgled › Uglovi i senke (padajući meni Podešavanja › Izgled › Uglovi i senke); Neo DOS `LOOK SOFT 0` do `3`. Srpski ugao: latinica i ćirilica se jednako proveravaju u mekim okvirima, a *Ја волим Србију* (590 do 597) dobija svoj poluprečnik; vidi [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) K41 | MUI podešavanja okvira i slika (Stefan Stuntz, Amiga, 1993); Aqua (Mac OS X, 2001); KDE Plasma 5 Breeze (KDE, 2014); zaobljeni uglovi u Windows 11 (Microsoft, 2021); libadwaita (GNOME 42, 2022) | 1,5 č-m | planirano za 1.0, posle koraka 224 (jedan fajl teme) |
 
 ### Grupa 3: čuvanje podataka, i pomoć uvek sveža
 
@@ -323,6 +324,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | CyberGraphX, Picasso96 (RTG) | Amiga | 1995, 1996 | 333 do 336 | 1 |
 | FFS, SFS, PFS3 | Amiga | 1988, 1998, 1990-te | 339 do 344 | 1 |
 | MUI, MagicWB | Amiga | 1993 | 222 do 228 | 2 |
+| MUI okviri i dugmad za svaki prozor (Stefan Stuntz); Aqua; KDE Plasma 5 Breeze; uglovi u Windows 11; libadwaita | Amiga, Mac OS X, Linux, Windows | 1993, 2001, 2014, 2021, 2022 | **696** | 2 |
 | Workbench 3.1, AROS | Amiga, otvoreni kod | 1994, 1995 | 305 | 4 |
 | AmigaOS 4.1, Reaction | Amiga | 2008 | 304 | 4 |
 | ARexx | Amiga | 1987 | 233 do 244 | 5 |

@@ -22,7 +22,7 @@ The rule for the order: **first what stops testing on the owner's PC** (AMD Thre
 | # | Group | Steps | About | State |
 | --- | --- | --- | --- | --- |
 | 1 | Testing on the Threadripper and Arc B580, and the early ICE Look | 138 to 149, 438, 442, 298 to 303, 331, 333 to 336, 339 to 344 | 83.3 pm | 138 done, the rest planned |
-| 2 | The ISO milestone: desk, Dijana, basic programs, first-start tutorial | 150 to 159, 168 to 173, 194 to 197, 206 to 209, 222 to 232, 366 to 369, 372 to 374, 443 | 64.7 pm | the desk, Dijana on the Bar and her Bin are done (steps 1 to 137); the rest planned |
+| 2 | The ISO milestone: desk, Dijana, basic programs, first-start tutorial | 150 to 159, 168 to 173, 194 to 197, 206 to 209, 222 to 232, 366 to 369, 372 to 374, 443, 696 | 64.7 pm | the desk, Dijana on the Bar and her Bin are done (steps 1 to 137); the rest planned |
 | 3 | Keeping your data: backup, settings, Renewal, help kept fresh | 277 to 280, 361 to 365 | 20 pm | `ENV:` and `ENVARC:` in Neo DOS done (steps 134 to 136); the rest planned |
 | 4 | Themes and skins (a small preview now; demos and videos at milestones) | 267, 285, 304 to 309, 312, 316 to 324, 328, 370 to 371, 376 to 381, 439 to 441 | 23 pm | planned |
 | 5 | Advanced ideas and modern inspirations | the other [lite] steps, listed below | 372 pm | planned |
@@ -81,6 +81,7 @@ The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs
 | 168 to 173 | First everyday programs through Flatpak, with Lock rules | Flatpak (2015) | 8 pm | planned |
 | **443** | **Meter** with the same VRAM, RAM and DISK bars, and an animated **lightning bolt** that grows with the load of the processors and the graphics card (a calm still picture with *Reduced motion*) | MUI animated images and gauges (Amiga, 1990s, to be checked); Workbench memory gauge (Amiga, 1985) | 0.7 pm | done (11 December 2026): VRAM and DISK rows, the lightning |
 | 194 to 197 | Quill in three modes, export to HTML, PDF, EPUB | Dreamweaver (1997), YAM editor (Amiga, 1995) | 8 pm | planned |
+| **696** | **A soft look for the whole system** (the owner, 11 December 2026: *"the GUI feels a bit rough for today's standards"*): `neo-ui.library` draws every window, requester, menu, Bar pop-up and Neo DOS window with one soft frame: **rounded corners** (the radius comes from the theme: 8 px in Neo Silver, 0 px in the ICE Look and the other square looks, K11), anti-aliased edges and text, a soft shadow under the window, a thin light inner edge in place of the hard bevel, rounded buttons and fields. The **MUI settings for frames and buttons** (frame kind, button shape, padding, backgrounds E18) live in the theme file and hold for **every window and every program**, not only in the menu. Follows the scale (step 155) and works on GPU class 0 on the framebuffer; the corners of effect E14 ([EYE-CANDY.md](EYE-CANDY.md), first coded in step 428 for the desk) move into `neo-ui.library` and become the default for all. A **Square and sharp** switch keeps the old look for those who like it. Settings › Look › Corners and shadows (pull-down Settings › Look › Corners and shadows); Neo DOS `LOOK SOFT 0` to `3`. Serbian angle: Latin and Cyrillic text are checked equally in the soft frames, and *Ја волим Србију* (590 to 597) gets its own radius; see [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K41 | MUI frame and image settings (Stefan Stuntz, Amiga, 1993); Aqua (Mac OS X, 2001); KDE Plasma 5 Breeze (KDE, 2014); Windows 11 rounded corners (Microsoft, 2021); libadwaita (GNOME 42, 2022) | 1.5 pm | planned for 1.0, after step 224 (one theme file) |
 
 ### Group 3: keeping your data, and help kept fresh
 
@@ -323,6 +324,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | CyberGraphX, Picasso96 (RTG) | Amiga | 1995, 1996 | 333 to 336 | 1 |
 | FFS, SFS, PFS3 | Amiga | 1988, 1998, 1990s | 339 to 344 | 1 |
 | MUI, MagicWB | Amiga | 1993 | 222 to 228 | 2 |
+| MUI frames and buttons for every window (Stefan Stuntz); Aqua; KDE Plasma 5 Breeze; Windows 11 corners; libadwaita | Amiga, Mac OS X, Linux, Windows | 1993, 2001, 2014, 2021, 2022 | **696** | 2 |
 | Workbench 3.1, AROS | Amiga, open source | 1994, 1995 | 305 | 4 |
 | AmigaOS 4.1, Reaction | Amiga | 2008 | 304 | 4 |
 | ARexx | Amiga | 1987 | 233 to 244 | 5 |
