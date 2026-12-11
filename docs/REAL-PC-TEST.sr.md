@@ -619,8 +619,12 @@ Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) 
 | 13 | `ACCESS CAPTIONS ON`, `SOUND FRULA` | obaveštenje na radnom stolu *Zvuk: frula*, uz sam zvuk |
 | 14 | Bilo koji prozor: tri kvadratića gore desno | sleva **smanji, uvećaj, zatvori**; uvećaj širi prozor preko radnog stola (nema crnog ekrana), drugi klik ga vraća; Win+F i dalje pravi poseban ekran |
 | 15 | `THEME SHOW` dok je uključen Roots | *uzorak Neo Srebro kao JSON (sada uključen izgled: roots)* |
+| 16 | Neo meni, na oba jezika (SR · EN) | svaka stavka cela, nijedna odsečena; *Ponovo pokreni Neo* (brzo, toplo) i *Restart računara* (kroz BIOS) |
+| 17 | Neo je prvi od S-162: pokreni Neo (sam se pokreće), `DUALBOOT FIRST WINDOWS`, restart | **Windows se opet sam pokreće**, kao pre Neo-a; Neo sada iz menija firmvera (F11) › *Neo Boing Platinum OS* |
+| 18 | Pokreni Neo sa F11 › *Neo Boing Platinum OS* | čist ekran (bez logoa ploče ispod), meni 1 do 4, **odbrojavanje od 10 s** koje se vidi; bilo koji taster ga zaustavlja; Enter pokreće radni sto; 4 pokreće Windows |
+| 19 | `SOUND` | ako je zvuk ploče na USB-u (ASRock WRX80 Creator: Realtek ALC1220-VB): *this PC's sound chip is on USB (....:...., USB Audio Class)*; slika. `BOOTLOG usb`: red *USB sound (USB Audio Class, not driven yet: step 689)* |
 
-Isto kao spisak: 1) pokreni novi ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (slika); 3) restart: nova verzija, fajlovi ostali; 4) svaki novi ISO isto; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (slika); 7) MOUNT USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS i RESTORE; 10) BACKUP; 11) RESTORE pregled; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14) dugmad prozora; 15) THEME SHOW.
+Isto kao spisak: 1) pokreni novi ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (slika); 3) restart: nova verzija, fajlovi ostali; 4) svaki novi ISO isto; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (slika); 7) MOUNT USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS i RESTORE; 10) BACKUP; 11) RESTORE pregled; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14) dugmad prozora; 15) THEME SHOW; 16) meniji celi, nova imena za restart; 17) DUALBOOT FIRST WINDOWS: Windows se sam pokreće; 18) F11 › Neo: čist meni, 10 s odbrojavanja; 19) SOUND imenuje USB zvučni čip.
 
 ## 4ap. Instalater piše: Neo na tvom disku pored Windowsa, UEFI stavka, start sa diska, vraćanje (11. decembar 2026, koraci 674 do 683)
 

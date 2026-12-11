@@ -619,8 +619,12 @@ Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) 
 | 13 | `ACCESS CAPTIONS ON`, `SOUND FRULA` | a note on the desk *Sound: the frula*, as well as the sound |
 | 14 | Any window: the three boxes at the top right | from the left **minimize, maximize, close**; maximize fills the desk (no black screen), a second click puts it back; Win+F still makes a screen of its own |
 | 15 | `THEME SHOW` with Roots on | *the Neo Silver template as JSON (the look on now: roots)* |
+| 16 | Neo menu, in both languages (SR · EN) | every item whole, none cut off; *Restart Neo* (quick, warm) and *Restart the computer* (through the BIOS) |
+| 17 | Neo is first from S-162: start Neo (it starts by itself), `DUALBOOT FIRST WINDOWS`, restart | **Windows starts by itself again**, as before Neo; Neo now from the firmware's boot menu (F11) › *Neo Boing Platinum OS* |
+| 18 | Start Neo with F11 › *Neo Boing Platinum OS* | a clean screen (no board logo under it), the menu 1 to 4, **a count from 10 s** you can see; any key stops it; Enter starts the desk; 4 starts Windows |
+| 19 | `SOUND` | if the board's sound is on USB (ASRock WRX80 Creator: Realtek ALC1220-VB): *this PC's sound chip is on USB (....:...., USB Audio Class)*; photo. `BOOTLOG usb`: a line *USB sound (USB Audio Class, not driven yet: step 689)* |
 
-Same as a list: 1) start the new ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (photo); 3) restart: new version, files kept; 4) every new ISO the same; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (photo); 7) MOUNT USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS and RESTORE; 10) BACKUP; 11) RESTORE preview; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14) window buttons; 15) THEME SHOW.
+Same as a list: 1) start the new ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (photo); 3) restart: new version, files kept; 4) every new ISO the same; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (photo); 7) MOUNT USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS and RESTORE; 10) BACKUP; 11) RESTORE preview; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14) window buttons; 15) THEME SHOW; 16) menus whole, the new Restart names; 17) DUALBOOT FIRST WINDOWS: Windows starts by itself; 18) F11 › Neo: clean menu, 10 s count; 19) SOUND names the USB sound chip.
 
 ## 4ap. The Installer writes: Neo on your disk beside Windows, the UEFI entry, start from the disk, undo (11 December 2026, steps 674 to 683)
 

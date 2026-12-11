@@ -1839,10 +1839,10 @@ const MENU_ITEMS: [(&str, &str); 13] = [
     ("Jezik", "Language"),
     ("Pozadina", "Backdrop"),
     ("Gramofon", "Gramophone"),
-    ("Ponovo pokreni", "Restart"),
+    ("Ponovo pokreni Neo", "Restart Neo"),
     ("Laku noć", "Shut down"),
     ("Efekti", "Effects"),
-    ("Ponovo (BIOS)", "Restart (BIOS)"),
+    ("Restart računara", "Restart the computer"),
 ];
 const ITEM_H: i32 = 26;
 const TOUR_ITEM: usize = 3;
@@ -2003,6 +2003,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
             MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
             MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
+            MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
             MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),
             MAct::Dos("dualboot windows", ("Restartuj u Windows", "Restart into Windows")),
@@ -2272,7 +2273,6 @@ const WINDOW_CTX: [(&str, &str); 5] = [
 const CTX_W_ONE: i32 = 240;
 
 /// The right-click menu's width: wider when it shows both languages.
-
 fn ctx_w() -> i32 {
     if lang::get() == lang::BOTH {
         (CTX_W_ONE * 7 / 4).min(desk_w() - 8)

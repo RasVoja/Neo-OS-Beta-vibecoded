@@ -94,7 +94,7 @@ The owner asked (11 December 2026): *"Maximum dual boot support with Windows and
 
 | Command | What it does |
 | --- | --- |
-| `INSTALL DO <disk>` | the plan of `INSTALL PLAN`, carried out once the disk's name is typed: the Neo partition in the free space, Neo's files in `\EFI\neo\`, the UEFI entry first in the order, a progress bar of six steps, then everything read back |
+| `INSTALL DO <disk>` | the plan of `INSTALL PLAN`, carried out once the disk's name is typed: the Neo partition in the free space, Neo's files in `\EFI\neo\`, the UEFI entry (second, after Windows, when the Windows Boot Manager is first: Windows stays the default; first on a disk without Windows), a progress bar of six steps, then everything read back |
 | `INSTALL CHECK` | the tables, the Neo partition, every file against this system (SHA-256), `neo.cfg`, the UEFI entry |
 | `INSTALL UNDO <disk>` | takes away only what was added; from the stick, never from the installed Neo |
 | `DUALBOOT LIST` | the firmware's own boot list |
@@ -207,3 +207,5 @@ After step 336 ([GRAPHICS.md](GRAPHICS.md)):
 About **4 person-months**: builds and detection 2, old graphics and boards 2. The *Neo Retro i686* edition is not in the estimate.
 
 See also [BUILD-ISO.md](BUILD-ISO.md), [SECURE-BOOT.md](SECURE-BOOT.md), [TEST-MACHINES.md](TEST-MACHINES.md), [FEATURES.md](FEATURES.md).
+
+- **Windows stays the default** (S-162 fix): beside Windows, Neo's UEFI entry goes second; start Neo from the firmware's boot menu (F11 on ASRock and ASUS boards) or make it the default with `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` takes it back). The Neo loader's menu: a clean screen, 10 seconds counted on screen, any key stops the count.

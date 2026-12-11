@@ -123,7 +123,7 @@ typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,i
     -device ide-cd,drive=cd,bus=ide.0,bootindex=0
 echo "--- UEFI: INSTALL UNDO from the ISO (exit $status)"
 [ "$status" -eq 33 ] || fail "INSTALL UNDO: exit status $status, expected 33"
-expect "^\\\\EFI\\\\neo\\\\ removed (7 files)"
+expect "^\\\\EFI\\\\neo\\\\ removed (8 files)"
 expect "^Partition 4 \"Neo\" ([0-9]* MiB) removed from both tables"
 # OVMF rebuilds its list when QEMU names a boot index, and may already
 # have dropped Neo's entry; either answer is right here.

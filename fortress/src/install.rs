@@ -360,6 +360,8 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
     allow.push((start, start + bytes));
     allow.push((esp.start, esp.start + esp.len));
     blockdev::install_allow(dev, &allow);
+    // Windows first in the firmware's order: Neo goes second (S-162 on the WRX80).
+    let mut second = false;
     let result = (|| -> Result<(), String> {
         let steps = 6;
         let mut step = 0;
@@ -453,10 +455,23 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
         {
             let hd = crate::efi::HdPart { number: esp_num as u32, first_lba: ea, sectors: eb - ea + 1, guid: esp_guid };
             match crate::efi::add_neo_entry(&hd, path) {
-                Ok(n) => say(
-                    &mut out,
-                    &alloc::format!("UEFI entry Boot{:04X} \"{}\" ({}), first in the order", n, ENTRY_NAME, path),
-                ),
+                Ok((n, at)) => {
+                    second = at > 1;
+                    say(
+                        &mut out,
+                        &if at == 1 {
+                            alloc::format!("UEFI entry Boot{:04X} \"{}\" ({}), first in the order", n, ENTRY_NAME, path)
+                        } else {
+                            alloc::format!(
+                                "UEFI entry Boot{:04X} \"{}\" ({}), place {} in the order; Windows stays first",
+                                n,
+                                ENTRY_NAME,
+                                path,
+                                at
+                            )
+                        },
+                    )
+                }
                 Err(e) if !crate::efi::available() => {
                     let _ = e;
                     say(&mut out, "No UEFI here (BIOS or QEMU's -kernel): add the entry from the firmware's boot menu (F8, F11 or F12)")
@@ -481,7 +496,11 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
     blockdev::install_allow(dev, &[]);
     blockdev::forget(dev);
     result?;
-    let _ = writeln!(out, "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows.");
+    if second {
+        let _ = writeln!(out, "Neo is installed. Windows still starts by itself, as before. To start Neo: the firmware's boot menu (F11 on ASRock and ASUS, F12 or F8 elsewhere) and \"Neo Boing Platinum OS\", or in Neo DUALBOOT FIRST NEO to make Neo the default (DUALBOOT FIRST WINDOWS takes it back).");
+    } else {
+        let _ = writeln!(out, "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows (10 seconds to choose).");
+    }
     if !script.is_empty() {
         let _ = writeln!(
             out,
@@ -804,7 +823,7 @@ fn install_update(words: &[&str]) -> Result<String, String> {
         esp_guid.copy_from_slice(&g.entry(e)[16..32]);
         let hd = crate::efi::HdPart { number: e as u32 + 1, first_lba: ea, sectors: eb - ea + 1, guid: esp_guid };
         match crate::efi::add_neo_entry(&hd, path) {
-            Ok(n) => {
+            Ok((n, _)) => {
                 let _ = writeln!(out, "UEFI entry Boot{:04X} now starts {}.", n, path);
             }
             Err(e) => {

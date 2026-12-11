@@ -94,7 +94,7 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 
 | Komanda | Šta radi |
 | --- | --- |
-| `INSTALL DO <disk>` | plan iz `INSTALL PLAN`, izvršen tek kad se otkuca ime diska: Neo particija u slobodnom prostoru, Neo fajlovi u `\EFI\neo\`, UEFI stavka prva u redu, traka napretka u šest koraka, pa sve pročitano nazad |
+| `INSTALL DO <disk>` | plan iz `INSTALL PLAN`, izvršen tek kad se otkuca ime diska: Neo particija u slobodnom prostoru, Neo fajlovi u `\EFI\neo\`, UEFI stavka (druga, posle Windows-a, kad je Windows Boot Manager prvi: Windows ostaje podrazumevan; prva na disku bez Windows-a), traka napretka u šest koraka, pa sve pročitano nazad |
 | `INSTALL CHECK` | tabele, Neo particija, svaki fajl prema ovom sistemu (SHA-256), `neo.cfg`, UEFI stavka |
 | `INSTALL UNDO <disk>` | uklanja samo ono što je dodato; sa stika, nikad iz instaliranog Nea |
 | `DUALBOOT LIST` | spisak za pokretanje samog firmvera |
@@ -207,3 +207,5 @@ Posle koraka 336 ([GRAPHICS.sr.md](GRAPHICS.sr.md)):
 Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. Izdanje *Neo Retro i686* nije u proceni.
 
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).
+
+- **Windows ostaje podrazumevan** (popravka iz S-162): pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na ekranu, bilo koji taster ga zaustavlja.

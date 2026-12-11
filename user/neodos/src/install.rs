@@ -868,14 +868,25 @@ pub fn install(shell: &Shell, arg: &str) {
             format_args!(""),
         ),
     }
-    plan.line(
-        tr(
-            "Dodaj stavku za pokretanje \"Neo Boing Platinum OS\" u UEFI (prva u redu; Neo meni nudi i Windows).",
-            "Add a UEFI boot entry \"Neo Boing Platinum OS\" (first in the order; Neo's menu offers Windows too).",
-        )
-        .as_str(),
-        format_args!(""),
-    );
+    if d.windows() && !whole {
+        plan.line(
+            tr(
+                "Dodaj stavku \"Neo Boing Platinum OS\" u UEFI, DRUGU u redu: Windows ostaje prvi i podrazumevani. Neo biraš iz menija firmvera (F11) ili sa DUALBOOT FIRST NEO.",
+                "Add a UEFI boot entry \"Neo Boing Platinum OS\", SECOND in the order: Windows stays first and the default. Pick Neo from the firmware's menu (F11) or with DUALBOOT FIRST NEO.",
+            )
+            .as_str(),
+            format_args!(""),
+        );
+    } else {
+        plan.line(
+            tr(
+                "Dodaj stavku za pokretanje \"Neo Boing Platinum OS\" u UEFI (prva u redu).",
+                "Add a UEFI boot entry \"Neo Boing Platinum OS\" (first in the order).",
+            )
+            .as_str(),
+            format_args!(""),
+        );
+    }
     if d.windows() && !whole {
         // Part of the installation (the owner, 11 December 2026): Neo goes
         // into Windows' own boot menu too, the way DUALBOOT explains.
@@ -1016,7 +1027,7 @@ fn kernel_install(line: &str, script: &str) {
 
 /// The kernel's Installer lines that matter most, in Serbian too (the rest
 /// stays as the kernel said it).
-const KERNEL_LINES: [(&str, &str); 8] = [
+const KERNEL_LINES: [(&str, &str); 9] = [
         (
             "Read back: every updated file's SHA-256 matches.",
             "Provera: SHA-256 svakog osveženog fajla se slaže.",
@@ -1026,8 +1037,12 @@ const KERNEL_LINES: [(&str, &str); 8] = [
             "Neo nije instaliran na ovom disku (INSTALL CHECK; INSTALL DO ga instalira)",
         ),
         (
-            "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows.",
-            "Neo je instaliran. Izvadi stik i restartuj; firmver prvo pokreće Neo, a Neo meni nudi i Windows.",
+            "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows (10 seconds to choose).",
+            "Neo je instaliran. Izvadi stik i restartuj; firmver prvo pokreće Neo, a Neo meni nudi i Windows (10 sekundi za izbor).",
+        ),
+        (
+            "Neo is installed. Windows still starts by itself, as before. To start Neo: the firmware's boot menu (F11 on ASRock and ASUS, F12 or F8 elsewhere) and \"Neo Boing Platinum OS\", or in Neo DUALBOOT FIRST NEO to make Neo the default (DUALBOOT FIRST WINDOWS takes it back).",
+            "Neo je instaliran. Windows se i dalje sam pokreće, kao ranije. Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama, drugde F12 ili F8), stavka \"Neo Boing Platinum OS\", ili u Neo-u sa DUALBOOT FIRST NEO postaje podrazumevan (DUALBOOT FIRST WINDOWS vraća Windows).",
         ),
         (
             "Neo is not installed on this PC's disks (INSTALL PLAN, then INSTALL DO).",

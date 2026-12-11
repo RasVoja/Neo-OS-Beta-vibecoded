@@ -854,6 +854,19 @@ pub fn listing() -> String {
         },
     }
     text += &OTHERS.lock();
+    #[cfg(target_arch = "x86_64")]
+    {
+        let usb = crate::usb::AUDIO_SEEN.load(Ordering::Relaxed);
+        if usb != 0 && SOUND.lock().as_ref().is_none_or(|h| !h.has_out()) {
+            let _ = writeln!(
+                text,
+                "Sound: this PC's sound chip is on USB ({:04x}:{:04x}, USB Audio Class), as on ASRock's TRX40 and WRX80 Creator boards: \
+                 the HD Audio controller has no codec behind it. Neo's USB sound driver is step 689 (not done yet).",
+                usb >> 16,
+                usb & 0xFFFF
+            );
+        }
+    }
     text
 }
 
