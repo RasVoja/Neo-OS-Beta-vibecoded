@@ -3663,3 +3663,18 @@ Second S-162 report (Neo installed on the owner's disk): the firmware started Ne
 
 - Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md).
 - Next free step number: 696.
+
+## Fixes from the S-163 test and the update from the Neo menu (12 December 2026)
+
+The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, captions, versions, BACKUP and RESTORE).
+
+| Report | Fix |
+| --- | --- |
+| *Neo+L*, *Neo key*, *Neo taster* | **Win key everywhere**: left over from the concept hardware, in the OS and in 54 documents |
+| `Saved access=pointer=1 captions` read as one joined name | a saved value with spaces or `=` is quoted: `Saved access="pointer=1 captions" to ENVARC:` |
+| *Ja volim Srbiju*: the Bar's buttons in Latin | the Bar's names follow the language: **Нео**, **Нео ДОС** |
+| ACCESS: DH0: in memory after an update from the stick | expected when Neo started from the stick; the note says so now. From the disk DH0: is the Neo partition |
+| *"A da se lepo ubaci u meni ... install update from flash"* | **`INSTALL UPDATE FLASH`** and Neo menu › *Update Neo from a flash stick*: the installed disk and `neo-update.tar` (the Secure Boot one first with Secure Boot on) on any stick, found by themselves |
+
+- About 40 h. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ar.
+- Next free step number: 696.
