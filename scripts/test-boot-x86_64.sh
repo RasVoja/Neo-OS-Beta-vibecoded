@@ -1820,7 +1820,7 @@ read_only_disk
 [ "$status" -eq 33 ] || fail "accessibility: exit status $status, expected 33"
 expect "^Sticky keys on."
 expect "^Xy"
-expect "^Saved access=pointer=3 sticky focus to ENVARC:"
+expect "^Saved access=\"pointer=3 sticky focus\" to ENVARC:"
 expect "^Look: High contrast"
 expect "^  High contrast  *on"
 expect "^  Pointer size  *3x"

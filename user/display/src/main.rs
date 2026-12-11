@@ -2418,7 +2418,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     }
     s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
     roots::head_over(s, (4, desk_h() - 31));
-    s.text(36, desk_h() - 28, "Neo", 1, pal().ink);
+    s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
     let front = front(windows);
@@ -2435,7 +2435,10 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         if w.content.is_none() {
             s.text(x + 8, task_y_at() + 4, lang::pick_one("Dobrodošli", "Welcome").as_str(), 1, ink);
         } else {
-            s.text(x + 8, task_y_at() + 4, task_name(&w), 1, ink);
+            // In Cyrillic too (Ja volim Srbiju, S-163: "Neo DOS" stayed Latin).
+            let name =
+                if lang::get() == lang::CYR { lang::cyr(task_name(&w)) } else { lang::pick_joined(task_name(&w)) };
+            s.text(x + 8, task_y_at() + 4, name.as_str(), 1, ink);
         }
     }
     let hm = [two(h), two(m)];
