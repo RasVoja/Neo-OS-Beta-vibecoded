@@ -668,6 +668,9 @@ struct Window {
     /// a thin strip and no gadgets; the program keeps drawing. A double
     /// click (or the window's menu) makes it a window again.
     widget: bool,
+    /// Iconified (step 228): an icon on the desk instead of the window;
+    /// a double click on it brings the window back.
+    icon: bool,
 }
 
 /// Looks changed in the chooser (step 438), for the test's count.
@@ -848,6 +851,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     clock(s, now);
     meter(s);
     calc.draw(s);
+    draw_icons(s, windows, desk.last_icon.map(|l| l.0));
     for w in windows.iter().flatten().filter(|w| !w.hidden && !desk.is_screen(w)) {
         w.draw(s);
     }
@@ -1932,7 +1936,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(RESTART_ITEM + 1),
         ],
     ),
-    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(3)]),
+    (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)]),
     (
         ("Izgled", "View"),
         &[
@@ -2153,12 +2157,14 @@ static CTX_WINDOW: AtomicU64 = AtomicU64::new(0);
 const DESK_CTX: [usize; 6] = [0, LOOK_ITEM, LANG_ITEM, 2, 1, MBAR_ITEM];
 const MBAR_ITEM: usize = 100;
 /// A window's menu.
-const WINDOW_CTX: [(&str, &str); 4] = [
+const WINDOW_CTX: [(&str, &str); 5] = [
     ("Napred", "To the front"),
     ("Na Traku", "To the Bar"),
     // Step 147: the widget face, and back (the same item).
     ("Pločica ili prozor", "Widget or window"),
     ("Zatvori", "Close"),
+    // Step 228: iconify, as AmigaOS 4 and MorphOS do.
+    ("Ikona na radnom stolu", "Iconify to the desk"),
 ];
 const CTX_W: i32 = 240;
 
@@ -2363,6 +2369,74 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     s.text(x + 10, y + 4, name, 1, if serbian { pal().page } else { pal().ink });
 }
 
+/// Iconified windows so far (step 228), for the tests.
+static ICONIFIED: AtomicU64 = AtomicU64::new(0);
+/// An icon went away: the icons' column is drawn again.
+static DIRTY_ICONS: AtomicBool = AtomicBool::new(false);
+const ICON_CELL: i32 = 84;
+/// The iconified windows in the order of their icons (by when they opened).
+fn icon_order(windows: &[Option<Window>]) -> [Option<usize>; MAX_WINDOWS] {
+    let mut out = [None; MAX_WINDOWS];
+    let mut n = 0;
+    let mut seqs: [(u32, usize); MAX_WINDOWS] = [(u32::MAX, 0); MAX_WINDOWS];
+    for (i, w) in windows.iter().enumerate() {
+        if let Some(w) = w.filter(|w| w.icon) {
+            seqs[n] = (w.seq, i);
+            n += 1;
+        }
+    }
+    seqs[..n].sort_unstable();
+    for (k, (_, i)) in seqs[..n].iter().enumerate() {
+        out[k] = Some(*i);
+    }
+    out
+}
+/// Icon `k`'s place: a column on the desk's left, under the menu bar.
+fn icon_at(k: usize) -> Rect {
+    (10, desk_top() + 12 + ICON_CELL * k as i32, 72, ICON_CELL - 6)
+}
+/// The column all icons can take.
+fn icons_area() -> Rect {
+    (0, desk_top(), 92, desk_h() - desk_top() - 40)
+}
+
+/// The iconified windows as icons (step 228): a small copy of the window's
+/// own picture (the thumbnail as its icon, step 226's idea), its name under
+/// it; the one clicked last is lit.
+fn draw_icons(s: &Screen, windows: &[Option<Window>], lit: Option<u32>) {
+    for (k, i) in icon_order(windows).iter().enumerate() {
+        let Some(w) = i.and_then(|i| windows[i]) else { break };
+        let (x, y, iw, _) = icon_at(k);
+        let (bx, by, side) = (x + (iw - 52) / 2, y, 52);
+        let on = lit == Some(w.seq);
+        s.rect(bx, by, side, side, pal().page);
+        s.frame(bx, by, side, side, if on { pal().accent } else { pal().line });
+        let (ww, wh) = w.size();
+        if !w.pic.is_null() && ww > 0 && wh > 0 {
+            // Nearest pixel from the window's picture, 48 x 48 at most.
+            let scale = ww.max(wh) as i64;
+            let (tw, th) = ((ww as i64 * 48 / scale) as i32, (wh as i64 * 48 / scale) as i32);
+            let (ox, oy) = (bx + 2 + (48 - tw) / 2, by + 2 + (48 - th) / 2);
+            for ty in 0..th {
+                for tx in 0..tw {
+                    let sx = (tx as i64 * scale / 48) as i32;
+                    let sy = (ty as i64 * scale / 48) as i32;
+                    // Safe: the picture holds ww x wh pixels.
+                    let c = unsafe { *w.pic.add((sy * ww + sx) as usize) };
+                    s.rect(ox + tx, oy + ty, 1, 1, c);
+                }
+            }
+        }
+        let name = task_name(&w);
+        let cut = name.char_indices().nth(9).map_or(name.len(), |(k, _)| k);
+        let tx = x + (iw - name[..cut].chars().count() as i32 * 8) / 2;
+        if on {
+            s.rect(tx - 2, by + side + 3, name[..cut].chars().count() as i32 * 8 + 4, 14, pal().accent);
+        }
+        s.text(tx, by + side + 4, &name[..cut], 1, if on { pal().page } else { pal().ink });
+    }
+}
+
 /// The close box: a square with an X at the right end of a title bar, and
 /// the square around it that takes the click.
 fn close_dot(w: i32) -> (i32, i32) {
@@ -2524,6 +2598,7 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     KIT_PAGE.store(page == 3, Ordering::Relaxed);
     REAPER_PAGE.store(page == 4, Ordering::Relaxed);
     EXTRA_PAGE.store(0, Ordering::Relaxed);
+    caretaker::PAGE.store(0, Ordering::Relaxed);
     caretaker::PAGE.store(0, Ordering::Relaxed);
     desk.welcome()
 }
@@ -3147,6 +3222,7 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     RECNIK_PAGE.store(false, Ordering::Relaxed);
     KIT_PAGE.store(false, Ordering::Relaxed);
     EXTRA_PAGE.store(0, Ordering::Relaxed);
+    caretaker::PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
@@ -3166,6 +3242,7 @@ fn end_tour(help: bool) {
     RECNIK_PAGE.store(false, Ordering::Relaxed);
     KIT_PAGE.store(false, Ordering::Relaxed);
     EXTRA_PAGE.store(0, Ordering::Relaxed);
+    caretaker::PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
     for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
@@ -3209,8 +3286,11 @@ fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
 }
 
 /// The words of the *Coming from* choices, and what each one tells.
-const FROM_NAMES: [&str; 4] = ["Windows", "Mac", "Amiga", "Linux"];
-const FROM_TIPS: [[(&str, &str); 3]; 4] = [
+/// Step 368 added the QL, Spectrum and Commodore 8-bits, consoles, and
+/// rare computers (Atari ST, RISC OS, BeOS and Haiku).
+const FROM_NAMES: [&str; 7] = ["Windows", "Mac", "Amiga", "Linux", "QL/8-bit", "Konzola", "Retko"];
+const FROM_KEYS: [&str; 7] = ["windows", "mac", "amiga", "linux", "ql", "console", "rare"];
+const FROM_TIPS: [[(&str, &str); 3]; 7] = [
     [
         ("Win taster otvara Neo meni.", "The Win key opens the Neo menu."),
         ("Diskovi su DH0:, USB0:, RAM:.", "Disks are DH0:, USB0:, RAM:."),
@@ -3231,9 +3311,26 @@ const FROM_TIPS: [[(&str, &str); 3]; 4] = [
         ("Linux particija je DH1:.", "A Linux partition is DH1:."),
         ("ENVARC: je kao ~/.config.", "ENVARC: is like ~/.config."),
     ],
+    [
+        ("Neo BASIC dolazi (koraci 258+).", "Neo BASIC is coming (steps 258+)."),
+        ("ICE izgled je QL (Win+L).", "The ICE look is the QL (Win+L)."),
+        ("CALC računa kao PRINT 2+2.", "CALC works like PRINT 2+2."),
+    ],
+    [
+        ("Arkada i MAME dolaze kasnije.", "The Arcade Hall comes later."),
+        ("Džojpad kao tastatura: kasnije.", "A gamepad as keys: later."),
+        ("Win taster je Home dugme.", "The Win key is the Home button."),
+    ],
+    [
+        ("Atari: desni klik je meni.", "Atari: a right-click is the menu."),
+        ("RISC OS: srednji klik = meni.", "RISC OS: the middle click is a menu."),
+        ("BeOS: Bar je kao Deskbar.", "BeOS: the Bar is like the Deskbar."),
+    ],
 ];
+/// Two rows of buttons: four, then three.
 fn from_button_at(k: usize) -> Rect {
-    (16 + 108 * k as i32, 78, 100, 26)
+    let (row, col) = (k / 4, k % 4);
+    (16 + 108 * col as i32, 70 + 30 * row as i32, 100, 26)
 }
 /// The tour's last page (step 367): *If you are coming from...* four
 /// buttons; the chosen one's three tips under them. A click types `TOUR
@@ -3253,16 +3350,23 @@ fn coming_from_page(s: &Screen, (x, y): (i32, i32)) {
         let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
         s.rect(x + bx, y + by, bw, bh, fill);
         s.frame(x + bx, y + by, bw, bh, pal().line);
-        s.text(x + bx + 10, y + by + 5, name, 1, ink);
+        let name = if *name == "Konzola" {
+            lang::pick_one("Konzola", "Console")
+        } else if *name == "Retko" {
+            lang::pick_one("Retko", "Rare")
+        } else {
+            lang::pick_one(name, name)
+        };
+        s.text(x + bx + 10, y + by + 5, name.as_str(), 1, ink);
     }
     if chosen >= 1 {
         for (k, (sr, en)) in FROM_TIPS[chosen - 1].iter().enumerate() {
-            s.text(x + 16, y + 116 + 18 * k as i32, lang::pick(sr, en).as_str(), 1, pal().ink);
+            s.text(x + 16, y + 134 + 17 * k as i32, lang::pick_one(sr, en).as_str(), 1, pal().ink);
         }
     } else {
         s.text(
             x + 16,
-            y + 116,
+            y + 134,
             lang::pick("Izaberi: saveti za prelazak.", "Pick one: tips for switching.").as_str(),
             1,
             pal().muted,
@@ -3971,6 +4075,8 @@ struct Desk {
     /// The last press on a title bar: the window's number and the turn of
     /// the loop, for a double click (step 139).
     last_title: Option<(u32, u32)>,
+    /// The icon clicked last and when (step 228), for the double click.
+    last_icon: Option<(u32, u32)>,
     /// The last press on a window's button on the Bar, the same way, so a
     /// double click there works as one on the title bar.
     last_bar: Option<(u32, u32)>,
@@ -4041,7 +4147,7 @@ impl Desk {
             return None;
         }
         let (x, y) = self.welcome_at((px, py))?;
-        (0..4).find(|&k| {
+        (0..FROM_NAMES.len()).find(|&k| {
             let (bx, by, bw, bh) = from_button_at(k);
             (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
         })
@@ -4408,6 +4514,10 @@ impl Desk {
     /// Window `i` to the front with the keys; a minimized one slides out
     /// of its button first (step 129). A screen comes to the front.
     fn bring_back(&mut self, i: usize) -> Option<Rect> {
+        if let Some(w) = self.windows[i].as_mut().filter(|w| w.icon) {
+            w.icon = false;
+            DIRTY_ICONS.store(true, Ordering::Relaxed);
+        }
         let i = self.raise(i);
         let w = *self.windows[i].as_ref()?;
         self.set_focus(w.content.and_then(|c| c.events));
@@ -4529,6 +4639,21 @@ impl Desk {
                     return Some(self.minimize(i));
                 }
                 return self.bring_back(i);
+            }
+        }
+        // An iconified window's icon (step 228): a double click brings the
+        // window back.
+        if pressed & 1 != 0 && self.hit((px, py)).is_none() {
+            if let Some(i) = self.icon_hit((px, py)) {
+                let now = ticks();
+                let seq = self.windows[i].map(|w| w.seq).unwrap_or(0);
+                let double = self.last_icon.is_some_and(|(s, t)| s == seq && now.wrapping_sub(t) < DOUBLE_CLICK_TICKS);
+                if double {
+                    self.last_icon = None;
+                    return self.bring_back(i).map(|r| union(r, icons_area()));
+                }
+                self.last_icon = Some((seq, now));
+                return Some(icons_area());
             }
         }
         let mut dirty = None;
@@ -4796,8 +4921,39 @@ impl Desk {
             1 if self.windows[i].is_some_and(|w| !w.hidden) => Some(self.minimize(i)),
             1 => None,
             2 => self.toggle_widget(i),
+            4 => self.iconify(i),
             _ => self.close_window(i).or(Some(bar_area_at())),
         }
+    }
+
+    /// Window `i` becomes an icon on the desk (step 228): the program keeps
+    /// running, its button stays on the Bar, a double click on the icon (or
+    /// the button) brings it back. Inspired by: the iconify gadget of
+    /// AmigaOS 4 (2006) and MorphOS Ambient (2000s), and twm's icons (1987).
+    fn iconify(&mut self, i: usize) -> Option<Rect> {
+        let w = self.windows[i].as_mut().filter(|w| w.content.is_some() && !w.icon)?;
+        let area = w.area();
+        w.icon = true;
+        w.hidden = true;
+        w.widget = false;
+        let seq = w.seq;
+        if self.screen.is_some_and(|sc| sc.seq == seq) {
+            self.screen = None;
+        }
+        self.grab = None;
+        self.set_focus(None);
+        ICONIFIED.fetch_add(1, Ordering::Relaxed);
+        Some(union(union(area, icons_area()), bar_area_at()))
+    }
+
+    /// The iconified window whose icon is at `p`, if any.
+    fn icon_hit(&self, (px, py): (i32, i32)) -> Option<usize> {
+        let order = icon_order(&self.windows);
+        order.iter().enumerate().find_map(|(k, i)| {
+            let i = (*i)?;
+            let (x, y, w, h) = icon_at(k);
+            ((x..x + w).contains(&px) && (y..y + h).contains(&py)).then_some(i)
+        })
     }
 
     /// Window `i` becomes its widget face, or a window again (step 147).
@@ -4928,6 +5084,7 @@ impl Desk {
                     view: None,
                     restore: None,
                     widget: false,
+                    icon: false,
                 });
                 slot
             }
@@ -4997,6 +5154,7 @@ impl Desk {
             view: None,
             restore: None,
             widget: false,
+            icon: false,
         };
         self.windows[slot] = Some(win);
         // A new window comes up in front and gets the keys.
@@ -5078,6 +5236,7 @@ fn neo_main() -> i64 {
         view: None,
         restore: None,
         widget: false,
+        icon: false,
     };
     let mut desk = Desk {
         windows: [Some(welcome), None, None, None],
@@ -5094,6 +5253,7 @@ fn neo_main() -> i64 {
         welcome_pic,
         sizing: None,
         last_title: None,
+        last_icon: None,
         last_bar: None,
         turns: 0,
     };
@@ -5312,6 +5472,7 @@ fn neo_main() -> i64 {
                                         RECNIK_PAGE.store(false, Ordering::Relaxed);
                                         KIT_PAGE.store(false, Ordering::Relaxed);
                                         EXTRA_PAGE.store(0, Ordering::Relaxed);
+                                        caretaker::PAGE.store(0, Ordering::Relaxed);
                                         LOOKS_PAGE.store(false, Ordering::Relaxed);
                                         REAPER_PAGE.store(false, Ordering::Relaxed);
                                         if let Some(r) = desk.welcome() {
@@ -5429,6 +5590,7 @@ fn neo_main() -> i64 {
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                                     KIT_PAGE.store(false, Ordering::Relaxed);
                                     EXTRA_PAGE.store(0, Ordering::Relaxed);
+                                    caretaker::PAGE.store(0, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     REAPER_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
@@ -5448,6 +5610,7 @@ fn neo_main() -> i64 {
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                                     KIT_PAGE.store(false, Ordering::Relaxed);
                                     EXTRA_PAGE.store(0, Ordering::Relaxed);
+                                    caretaker::PAGE.store(0, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     REAPER_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
@@ -5648,7 +5811,7 @@ fn neo_main() -> i64 {
                     // *Coming from* (step 367): Neo DOS keeps the choice.
                     if let Some(k) = desk.from_button(p).filter(|_| clicked) {
                         COMING_FROM.store(k as u64 + 1, Ordering::Relaxed);
-                        let name = ["windows", "mac", "amiga", "linux"][k];
+                        let name = FROM_KEYS[k];
                         for b in core::iter::once(0x18)
                             .chain(b"tour from ".iter().copied())
                             .chain(name.bytes())
@@ -5670,6 +5833,7 @@ fn neo_main() -> i64 {
                             Some(1) if t.watch != 0 => {
                                 TOUR_PAGE.store(t.watch, Ordering::Relaxed);
                                 EXTRA_PAGE.store(0, Ordering::Relaxed);
+                                caretaker::PAGE.store(0, Ordering::Relaxed);
                             }
                             Some(1) => dog.say("Za ovo još nema prikaza.", "No show for this one yet."),
                             Some(k) => {
@@ -5964,6 +6128,7 @@ fn neo_main() -> i64 {
                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                     KIT_PAGE.store(false, Ordering::Relaxed);
                     EXTRA_PAGE.store(0, Ordering::Relaxed);
+                    caretaker::PAGE.store(0, Ordering::Relaxed);
                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                     REAPER_PAGE.store(false, Ordering::Relaxed);
                     if let Some(r) = desk.welcome() {
@@ -6018,13 +6183,35 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                neo_rt::ICONIFY => {
+                    if m.a0 == 1 {
+                        for i in 0..MAX_WINDOWS {
+                            if desk.windows[i].is_some_and(|w| w.icon) {
+                                if let Some(r) = desk.bring_back(i) {
+                                    add(r);
+                                }
+                            }
+                        }
+                        add(icons_area());
+                    } else {
+                        let pick = (0..MAX_WINDOWS)
+                            .filter(|&i| {
+                                desk.windows[i]
+                                    .is_some_and(|w| w.content.is_some() && !w.icon && !w.title.starts_with(b"Neo DOS"))
+                            })
+                            .max_by_key(|&i| desk.windows[i].map_or(0, |w| w.seq));
+                        if let Some(r) = pick.and_then(|i| desk.iconify(i)) {
+                            add(r);
+                        }
+                    }
+                }
                 neo_rt::CARETAKER => {
                     if let Some(r) = show_caretaker(&mut desk, m.a0.clamp(1, 2)) {
                         add(r);
                     }
                 }
                 neo_rt::COMING_FROM => {
-                    COMING_FROM.store(m.a0.min(4), Ordering::Relaxed);
+                    COMING_FROM.store(m.a0.min(FROM_NAMES.len() as u64), Ordering::Relaxed);
                     if TOUR_PAGE.load(Ordering::Relaxed) == TOUR_PAGES {
                         if let Some(r) = desk.welcome() {
                             add(r);
@@ -6169,6 +6356,9 @@ fn neo_main() -> i64 {
             } else if h < 2 {
                 caretaker::FANNED.store(0, Ordering::Relaxed);
             }
+        }
+        if DIRTY_ICONS.swap(false, Ordering::Relaxed) {
+            add(icons_area());
         }
         if caretaker::PAGE.load(Ordering::Relaxed) != 0 && desk.turns % 100 == 50 {
             if let Some(r) = desk.refresh_welcome() {

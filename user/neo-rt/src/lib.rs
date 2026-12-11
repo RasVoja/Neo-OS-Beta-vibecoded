@@ -910,6 +910,9 @@ pub const COMING_FROM: u64 = 32;
 /// Opens the Caretaker on the desk (steps 207 to 209): a0 1 the tasks,
 /// 2 the temperature.
 pub const CARETAKER: u64 = 33;
+/// Iconifies a program window (step 228): a0 0 the newest program window
+/// that is not Neo DOS's, 1 brings every icon back.
+pub const ICONIFY: u64 = 34;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

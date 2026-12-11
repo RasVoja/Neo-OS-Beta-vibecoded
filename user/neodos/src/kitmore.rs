@@ -585,14 +585,43 @@ impl Upper for str {
 /// TOUR FROM WINDOWS|MAC|AMIGA|LINUX|NONE (step 367): the first-start
 /// tutorial's *If you are coming from…*: the keys that differ, kept in
 /// ENVARC:from, and the desk's tour page shows the same.
+/// The systems a newcomer may come from (steps 367 and 368), with the
+/// words that name them.
+const FROM: [(&str, u64); 15] = [
+    ("none", 0),
+    ("windows", 1),
+    ("mac", 2),
+    ("macos", 2),
+    ("amiga", 3),
+    ("morphos", 3),
+    ("aros", 3),
+    ("linux", 4),
+    ("ql", 5),
+    ("spectrum", 5),
+    ("c64", 5),
+    ("commodore", 5),
+    ("console", 6),
+    ("konzola", 6),
+    ("rare", 7),
+];
+
+fn from_number(word: &str) -> Option<u64> {
+    let w = word.trim();
+    if w.eq_ignore_ascii_case("atari")
+        || w.eq_ignore_ascii_case("riscos")
+        || w.eq_ignore_ascii_case("haiku")
+        || w.eq_ignore_ascii_case("beos")
+        || w.eq_ignore_ascii_case("retko")
+    {
+        return Some(7);
+    }
+    FROM.iter().find(|(k, _)| w.eq_ignore_ascii_case(k)).map(|(_, n)| *n)
+}
+
 pub fn tour_from(arg: &str) {
     let word = arg.trim();
-    let which = [("none", 0u64), ("windows", 1), ("mac", 2), ("amiga", 3), ("linux", 4)]
-        .iter()
-        .find(|(w, _)| word.eq_ignore_ascii_case(w))
-        .map(|(_, n)| *n);
-    let Some(n) = which else {
-        println!("TOUR FROM WINDOWS | MAC | AMIGA | LINUX | NONE");
+    let Some(n) = from_number(word) else {
+        println!("TOUR FROM WINDOWS | MAC | AMIGA | LINUX | QL | CONSOLE | RARE | NONE");
         return;
     };
     let lines: &[(&str, &str)] = match n {
@@ -626,6 +655,33 @@ pub fn tour_from(arg: &str) {
             ("Linux programi idu u Linux kutiju (kasnije).", "Linux programs go into the Linux box (later)."),
             ("ENVARC: je kao ~/.config.", "ENVARC: is like ~/.config."),
         ],
+        5 => &[
+            ("Neo BASIC dolazi (koraci 258 do 269).", "Neo BASIC is coming (steps 258 to 269)."),
+            ("ICE izgled je QL: Win+L ili SETENV look ice.", "The ICE look is the QL: Win+L or SETENV look ice."),
+            ("CALC 2+2 je kao PRINT 2+2.", "CALC 2+2 is like PRINT 2+2."),
+            ("DIR je kao CAT i DIR na QL-u, LOAD je RUN.", "DIR is like CAT and DIR on the QL, LOAD is RUN."),
+        ],
+        6 => &[
+            ("Win taster je dugme Home.", "The Win key is the Home button."),
+            ("Arkada i MAME dolaze kasnije (koraci 292 do 297).", "The Arcade Hall comes later (steps 292 to 297)."),
+            ("Džojpad dolazi sa korakom 640.", "Game pads come with step 640."),
+            ("Esc je Back, Enter je A.", "Esc is Back, Enter is A."),
+        ],
+        7 => &[
+            (
+                "Atari ST: desni klik je meni, kao GEM pod MiNT-om.",
+                "Atari ST: a right-click is the menu, as GEM under MiNT.",
+            ),
+            (
+                "RISC OS: Bar je kao iconbar, Win taster je meni.",
+                "RISC OS: the Bar is like the iconbar, the Win key is the menu.",
+            ),
+            (
+                "BeOS i Haiku: Bar je kao Deskbar, Domar je Team Monitor.",
+                "BeOS and Haiku: the Bar is like the Deskbar, the Caretaker is the Team Monitor.",
+            ),
+            ("KEYS FROM <sistem> daje tabelu tastera.", "KEYS FROM <system> gives the key table."),
+        ],
         _ => &[("Bez saveta za prelazak.", "No switching tips.")],
     };
     for (sr, en) in lines {
@@ -639,4 +695,89 @@ pub fn tour_from(arg: &str) {
     cmd[text.len()..text.len() + k].copy_from_slice(&w[..k]);
     crate::setenv(core::str::from_utf8(&cmd[..text.len() + k]).unwrap_or("save from none"));
     let _ = neo_rt::tell_desk(neo_rt::COMING_FROM, n, 0);
+    if n > 0 {
+        println!("  {}{}", tr("Tabela tastera: KEYS FROM ", "The key table: KEYS FROM "), word);
+    }
+}
+
+/// One row of a key table: what you did there, and here (SR, EN).
+type KeyRow = (&'static str, &'static str, &'static str);
+
+/// The key tables of step 368: what a newcomer pressed or typed on the
+/// system they come from, and what does it on Neo. Also in
+/// docs/COMING-FROM.md.
+const KEYS: [&[KeyRow]; 7] = [
+    &[
+        ("Win (Start)", "Win: Neo meni", "Win: the Neo menu"),
+        ("Ctrl+Alt+Del", "restart (Ctrl+Alt+Del)", "restart (Ctrl+Alt+Del)"),
+        ("Alt+Tab", "klik na dugme na Baru", "click a button on the Bar"),
+        ("Win+D", "Prozor › Na Traku", "Window › To the Bar"),
+        ("Task Manager", "Domar: Neo › Domar, TASKS", "the Caretaker: Neo › Caretaker, TASKS"),
+        ("C:\\", "DH0:  (ASSIGN)", "DH0:  (ASSIGN)"),
+        ("cmd: dir, copy, del, type", "DIR, COPY, DELETE, TYPE", "DIR, COPY, DELETE, TYPE"),
+        ("taskkill /PID n", "BREAK n", "BREAK n"),
+    ],
+    &[
+        ("Command+Space", "Win: Neo meni", "Win: the Neo menu"),
+        ("Command+Q", "zatvori kućicu (X)", "the close box (X)"),
+        ("Command+M", "Prozor › Na Traku", "Window › To the Bar"),
+        ("Activity Monitor", "Domar, TASKS", "the Caretaker, TASKS"),
+        ("Trash", "Dijanina Korpa", "Dijana's Bin"),
+        ("Terminal: ls, cat", "Neo DOS: ls, cat (ili DIR, TYPE)", "Neo DOS: ls, cat (or DIR, TYPE)"),
+        ("Finder", "DRAWER <disk:>", "DRAWER <volume:>"),
+    ],
+    &[
+        ("Ctrl+Amiga+Amiga", "Shift+Alt+Alt ili Ctrl+Alt+Del", "Shift+Alt+Alt or Ctrl+Alt+Del"),
+        ("desni taster: meni", "desni klik na traku menija", "right-click the menu bar"),
+        ("Amiga+M", "Prozor › Na Traku", "Window › To the Bar"),
+        ("ASSIGN, C:, S:, LIBS:", "ASSIGN, C:, S:, LIBS: (korak 655)", "ASSIGN, C:, S:, LIBS: (step 655)"),
+        ("S:Startup-Sequence", "S:startup-sequence, STARTUP", "S:startup-sequence, STARTUP"),
+        ("STATUS, BREAK n", "STATUS, BREAK n", "STATUS, BREAK n"),
+        ("Workbench drawer", "DRAWER <disk:>", "DRAWER <volume:>"),
+        ("iconify gadget (OS4)", "Prozor › Ikona na radnom stolu", "Window › Iconify to the desk"),
+    ],
+    &[
+        ("Super", "Win: Neo meni", "Win: the Neo menu"),
+        ("ls, cat, ps", "ls, cat, ps", "ls, cat, ps"),
+        ("kill -9 n", "BREAK n", "BREAK n"),
+        ("kill -STOP / -CONT", "PAUSE n, RESUME n", "PAUSE n, RESUME n"),
+        ("sensors", "SENSORS", "SENSORS"),
+        ("~/.config", "ENVARC:", "ENVARC:"),
+        ("/tmp", "TEMP: (T:)", "TEMP: (T:)"),
+    ],
+    &[
+        ("F1 (QL), BREAK", "HELP, Ctrl+C", "HELP, Ctrl+C"),
+        ("PRINT 2+2", "CALC 2+2", "CALC 2+2"),
+        ("LOAD \"\", RUN", "RUN <program>", "RUN <program>"),
+        ("CAT, DIR mdv1_", "DIR DH0:", "DIR DH0:"),
+        ("QL izgled", "SETENV look ice (Win+L)", "SETENV look ice (Win+L)"),
+    ],
+    &[
+        ("Home", "Win taster", "the Win key"),
+        ("Start / Options", "Neo meni", "the Neo menu"),
+        ("A / B", "Enter / Esc", "Enter / Esc"),
+        ("D-pad", "strelice", "the arrows"),
+    ],
+    &[
+        ("Atari: Desk meni", "Neo meni (Win)", "the Neo menu (Win)"),
+        ("RISC OS: srednji klik", "desni klik (meni)", "a right-click (menu)"),
+        ("RISC OS: iconbar", "Bar", "the Bar"),
+        ("BeOS: Deskbar", "Bar, Neo meni", "the Bar, the Neo menu"),
+        ("BeOS: Team Monitor", "Domar", "the Caretaker"),
+        ("Haiku: Tracker", "DRAWER <disk:>", "DRAWER <volume:>"),
+    ],
+];
+
+/// KEYS FROM <system> (step 368): the key table for a newcomer.
+pub fn keys_from(arg: &str) {
+    let word = arg.trim();
+    let word = word.strip_prefix("from ").or_else(|| word.strip_prefix("FROM ")).unwrap_or(word);
+    let Some(n) = from_number(word).filter(|n| *n > 0) else {
+        println!("KEYS FROM WINDOWS | MAC | AMIGA | LINUX | QL | CONSOLE | RARE");
+        return;
+    };
+    println!("{:<24} {}", tr("Tamo", "There"), tr("Ovde, na Neo-u", "Here, on Neo"));
+    for (there, sr, en) in KEYS[n as usize - 1].iter() {
+        println!("{:<24} {}", there, tr(sr, en));
+    }
 }

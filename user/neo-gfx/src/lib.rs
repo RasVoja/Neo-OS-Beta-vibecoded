@@ -9,6 +9,7 @@
 
 #![no_std]
 
+pub mod datatypes;
 pub mod dijana;
 pub mod dijana_roots;
 pub mod font;
