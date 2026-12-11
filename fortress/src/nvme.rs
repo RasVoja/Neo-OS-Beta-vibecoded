@@ -490,6 +490,13 @@ pub fn write(sector: u64, buf: &[u8]) -> Option<Result<(), &'static str>> {
     disk().map(|d| d.write(sector, buf))
 }
 
+/// Writes even when the disk holds another system: only for the
+/// Installer's allowed ranges (blockdev) and the Neo partition that DH0:
+/// is on (`neo.root`, step 677). Callers check the range.
+pub fn write_any(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
+    disk().ok_or("no NVMe disk")?.transfer(sector, None, Some(buf))
+}
+
 /// The I/O queues (one per processor) and the commands each carried.
 pub fn queues() -> alloc::vec::Vec<u64> {
     disk().map_or(alloc::vec::Vec::new(), |d| d.io.iter().map(|q| q.lock().commands).collect())

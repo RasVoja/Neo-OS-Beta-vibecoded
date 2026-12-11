@@ -598,6 +598,31 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ap. Instalater piše: Neo na tvom disku pored Windowsa, UEFI stavka, start sa diska, vraćanje (11. decembar 2026, koraci 674 do 683)
+
+**Ova lista piše na tvoj NVMe disk** (samo stavka 6 i dalje, i tek kad otkucaš ime diska). Pre početka: u Windowsu napravi rezervnu kopiju u koju veruješ, a ako je BitLocker uključen (`manage-bde -status` u administratorskom prozoru, ili Podešavanja › Privatnost i bezbednost › Šifrovanje uređaja) **zapiši BitLocker ključ za oporavak** ili pauziraj BitLocker za jedan restart (`manage-bde -protectors -disable C: -RebootCount 3`). Kad se Windows pokreće preko drugog loadera, BitLocker jednom može da traži ključ. Prvo napravi mesto: Windows Upravljanje diskovima › C: › *Smanji volumen* za 64 GB (bar 16 GB). Traje oko 30 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pokreni sa stika: ISO sa **isključenim** Secure Boot-om, ili Secure Boot sliku (`...-secureboot.img`) sa **uključenim** Secure Boot-om i upisanim ključem | radni sto kao i uvek |
+| 2 | `PART` | traka diska sa slobodnim mestom koje si napravio (*free, from ...*); slikaj |
+| 3 | `INSTALL PLAN` | *Napravi "Neo" ... u slobodnom prostoru diska NVMe*, *Kopiraj Neo boot fajlove ... \EFI\neo\*, *Dodaj stavku za pokretanje u UEFI*, *Dodaj Neo u Windows boot meni*; slikaj |
+| 4 | `INSTALL DO` (bez imena diska) | *Ništa nije zapisano. Da bi Instalacija ovo uradila, otkucaj ime diska: INSTALL DO NVMe* |
+| 5 | `INSTALL CHECK` | *Neo nije instaliran na diskovima ovog računara*, i red za UEFI |
+| 6 | `INSTALL DO NVMe` | šest redova sa trakom, 1/6 do 6/6: stare tabele sačuvane, boot fajlovi u \EFI\neo\, Neo particija, *Partition N "Neo" in both copies of the GPT*, *Read back: ... match*, *UEFI entry Boot#### ... first in the order*; pa *Neo je instaliran*; **slikaj molim te**. Bilo koji red *Instalacija nije uradila ništa: ...*: slikaj, ništa nije zapisano |
+| 7 | `INSTALL CHECK`, pa `DUALBOOT LIST` (ili Neo › *Instalirani Neo (provera)*, *UEFI spisak za pokretanje*) | Neo particija *a Neo disk*, fajlovi *same as this system*, *neo.cfg: neo.root=...*; spisak firmvera sa *Neo Boing Platinum OS* na mestu 1 i *Windows Boot Manager* ispod; slikaj |
+| 8 | Izvadi stik, restartuj | firmver pokreće **Neo sa diska**: *Neo loader: starting the installed Neo*, meni 1 do 4 (4 = Windows) 3 sekunde, pa radni sto; javi ako firmver ode pravo u Windows |
+| 9 | `BOOTLOG partition`, `INSTALL CHECK` | *DH0: is the Neo partition (partition N of the NVMe disk, ... MiB)*; *DH0: is on it now* |
+| 10 | `ECHO zdravo > DH0:proba.txt`, restart, `TYPE DH0:proba.txt` | *zdravo*: Neo sad čuva tvoje fajlove na svojoj particiji |
+| 11 | Restart; u meniju loadera pritisni **4** | pokreće se Windows (BitLocker jednom može da traži ključ, vidi gore) |
+| 12 | U Windowsu kao administrator: `mountvol S: /S`, pa `S:\EFI\neo\neo-dual-boot.cmd` | Secure Boot isključen: *Neo is in the Windows boot menu*; uključen: *Neo is in the firmware boot list*. **Još nije provereno na Windowsu 10 ni 11: slikaj svaki red molim te.** `neo-dual-boot.cmd remove` vraća |
+| 13 | Nazad u Neu: `DUALBOOT WINDOWS` (ili Neo › *Restartuj u Windows*) | *Sledeći start jednom: Windows*; računar jednom startuje Windows, pa je Neo opet prvi |
+| 14 | `DUALBOOT FIRST WINDOWS`, restart; pa sa stika ili F11 `DUALBOOT FIRST NEO` | Windows se pokreće sam; pa opet Neo (Windows prvi ako BitLocker stalno traži ključ) |
+| 15 | `INSTALL UNDO NVMe` iz instaliranog Nea | *Instalacija nije uradila ništa: Neo is running from this partition now ...* (Neo ne briše sebe dok radi sa te particije; pokreni sa stika) |
+| 16 | Samo ako želiš da Neo ode: pokreni sa stika, `INSTALL UNDO NVMe`, pa `PART` | *\EFI\neo\ removed*, *Partition N "Neo" ... removed from both tables*, *UEFI entry ... removed*; PART opet pokazuje slobodno mesto; Windows se pokreće kao ranije |
+
+Isto kao lista: 1) start sa stika; 2) PART (slika); 3) INSTALL PLAN (slika); 4) INSTALL DO bez imena; 5) INSTALL CHECK; 6) INSTALL DO NVMe (slika); 7) INSTALL CHECK, DUALBOOT LIST (slika); 8) restart bez stika: Neo sa diska; 9) BOOTLOG partition, INSTALL CHECK; 10) fajl na DH0: preživi restart; 11) meni loadera 4 pokreće Windows; 12) neo-dual-boot.cmd u Windowsu (slika svakog reda); 13) DUALBOOT WINDOWS; 14) DUALBOOT FIRST WINDOWS i NEO; 15) INSTALL UNDO odbija sa diska; 16) po želji: INSTALL UNDO sa stika.
+
 ## 4ao. Ovaj računar, drajveri, particije, plan instalacije, dual boot sa Windowsom i Linuxom, pristupačnost (11. decembar 2026, koraci 229 do 232, 673, 150 do 154)
 
 Stik ne treba (pomaže za stavke 9 i 10). **Ništa sa ove liste ne piše na tvoj NVMe disk**: PART, INSTALL PLAN i DUALBOOT samo čitaju. Traje oko 15 minuta.

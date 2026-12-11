@@ -88,6 +88,35 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 
 **Inspirisano (platforma, godina):** EasyBCD (NeoSmart, 2006), Windows `bcdedit` i `{fwbootmgr}` (Windows Vista, 2007; UEFI od Windowsa 8, 2012), Boot Camp restart *Startup Disk* (macOS, 2006), rEFInd (2012), GRUB os-prober (2000-te).
 
+## Deo koji piše: `INSTALL DO`, UEFI stavka, start sa diska, `INSTALL UNDO` (koraci 674 do 683, 11. decembar 2026)
+
+**Stanje: kodirano i provereno u QEMU (UEFI, sa i bez Secure Boot-a); JOŠ NIJE PROVERENO na pravom računaru ni sa pravim Windowsom 10 ili 11** (REAL-PC-TEST 4ap).
+
+| Komanda | Šta radi |
+| --- | --- |
+| `INSTALL DO <disk>` | plan iz `INSTALL PLAN`, izvršen tek kad se otkuca ime diska: Neo particija u slobodnom prostoru, Neo fajlovi u `\EFI\neo\`, UEFI stavka prva u redu, traka napretka u šest koraka, pa sve pročitano nazad |
+| `INSTALL CHECK` | tabele, Neo particija, svaki fajl prema ovom sistemu (SHA-256), `neo.cfg`, UEFI stavka |
+| `INSTALL UNDO <disk>` | uklanja samo ono što je dodato; sa stika, nikad iz instaliranog Nea |
+| `DUALBOOT LIST` | spisak za pokretanje samog firmvera |
+| `DUALBOOT WINDOWS` | jednom restartuje u Windows (`BootNext`) |
+| `DUALBOOT FIRST NEO` ili `WINDOWS` | koji sistem firmver sam pokreće |
+
+**Šta gde ide:**
+
+| Mesto | Šta |
+| --- | --- |
+| Nova GPT particija *Neo*, tip `B0C8A6E2-6E65-4F00-8A1B-4E424F534C54` | DH0: instaliranog Nea (Neo disk; Windows joj ne daje slovo) |
+| `\EFI\neo\` na EFI particiji | `grubx64.efi` (Neo loader), `fortress`, `bootfs.tar`, `neo.cfg` (`neo.root=<GUID>`), `undo.txt`, `gpt-before.bin`, `neo-dual-boot.cmd`; sa Secure Boot-om i `shimx64.efi`, `mmx64.efi`, `neo-secure-boot.der` |
+| Spisak firmvera | `Boot####` *Neo Boing Platinum OS*, pokreće `\EFI\neo\shimx64.efi` (Secure Boot) ili `\EFI\neo\grubx64.efi`, prvi u `BootOrder` |
+
+**Bezbednost:** kernel još jednom proverava plan pre pisanja; disk računara je samo za čitanje osim bajtova ovog plana (tabele, nova particija, EFI particija), pa se Windows particije ne mogu zapisati ni greškom u kodu; rezervna tabela se piše pre glavne; ništa od Windowsa (`\EFI\Microsoft\`, njegove particije) se ne menja.
+
+**BitLocker:** kad se Windows pokrene preko drugog loadera (stavka 4 u Neo meniju), menja se ono što TPM meri, pa BitLocker jednom može da traži ključ za oporavak. Drži ključ pri ruci, ili ostavi Windows prvi (`DUALBOOT FIRST WINDOWS`) i Neo pokreći tasterom firmvera ili sa `neo-dual-boot.cmd restart`.
+
+**Sledeće:** ceo disk i MBR diskovi, AHCI (SATA) diskovi, Neo ostaje prvi posle Windows ažuriranja uz popravku jednim klikom, instalater kao prozor na radnom stolu.
+
+**Inspirisano (platforma, godina):** Haiku Installer (2000-te), Ubuntu *Install alongside* (2009), GPT fdisk (2009), efibootmgr (Linux, 2001), `bcdedit` (Windows Vista, 2007), rEFInd (2012), Boot Camp (macOS, 2006).
+
 ## Obnova na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra 2026)
 
 Obnova (potpisana A/B ažuriranja sa povratkom jednim klikom) već postoji u planu. Ovo joj daje lice koje svako može da koristi:

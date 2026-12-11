@@ -3591,3 +3591,32 @@ The owner's order of 11 December 2026 (*"Nastavi 10 koraka naredne runde"*, and 
 - Serbian angle: the plan and every line are in Serbian too (`SETENV lang sr`); the Windows script's comments stay English so they read the same in any Windows.
 - Together about **550 hours** (3.4 person-months).
 - Next free step number: 674.
+
+## The Installer writes: Neo on the disk beside Windows, the UEFI entry, starting from the disk, undo (11 December 2026)
+
+The owner's order of 11 December 2026 (*"Hajde da kodiramo još 10 koraka"*, and from the round before: *the writing part of the installation into coding as soon as it is possible*). The ten steps are the Installer's writing part, the installed system's start, and the dual boot tools that need the firmware's own boot list.
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| 674 | **`INSTALL DO <disk>`, the partition**: the plan of step 231 carried out once the disk's name is typed; the kernel checks everything again (both GPT copies and their CRCs, the free space, a free slot, the EFI partition and its room, every file at hand) and only then **opens just these byte ranges of the PC's disk** for writing: the two tables, the new partition and the EFI partition. The new partition has Neo's own type (`B0C8A6E2-6E65-4F00-8A1B-4E424F534C54`, so Windows gives it no letter); the backup table is written first, the primary last; the old tables are kept in `\EFI\neo\gpt-before.bin` | the ISO under UEFI on an NVMe disk like a Windows PC's; `sgdisk -v`: no problems | 90 h |
+| 675 | **Neo's boot files in `\EFI\neo\`**: the Neo loader (`grubx64.efi`), Fortress, the boot image, `neo.cfg`, the undo record; with the Secure Boot image also the shim, the MOK manager and the public key. They come from the stick as boot modules (GRUB's `module2`, the Neo loader's own), so they are exactly the files that started; each is read back and compared by SHA-256. `\EFI\Microsoft\` is never touched | the same | 70 h |
+| 676 | **The UEFI boot entry from Fortress**: UEFI's runtime services (the system table from Multiboot2 tag 12), called on a stack of their own with interrupts off and SSE on; `Boot####` with the EFI partition's device path and Neo first in `BootOrder` (the shim's path with Secure Boot) | OVMF: *Boot0008 "Neo Boing Platinum OS"* at place 1 | 100 h |
+| 677 | **DH0: on the Neo partition**: `neo.root=<GUID>` (from `neo.cfg`) puts DH0: on that partition of the NVMe disk; the rest of that disk stays read only. The partition starts as a Neo disk with its first file, `neo-installed.txt` | the PC starts from the disk alone; a file written to DH0: is there at the next start | 80 h |
+| 678 | **The Neo loader starts the installed Neo**: Fortress and the boot image from `\EFI\neo\` beside it, `neo.cfg` on the command line, the Installer's files passed on (so the installed Neo can install again), and **4 Windows** in its menu when `\EFI\Microsoft\Boot\bootmgfw.efi` is on the same partition (started by its full device path, so it finds its BCD) | under OVMF with and without Secure Boot: shim, signed loader, checked Fortress, DH0: on the partition | 70 h |
+| 679 | **The Windows boot menu, part of the installation**: `neo-dual-boot.cmd` goes to `\EFI\neo\` with the files (run in Windows: `mountvol S: /S`, then `S:\EFI\neo\neo-dual-boot.cmd`); it now points Windows at the shim when there is one. **Not yet tested on a real Windows 10 or 11 PC** | the script is on the EFI partition | 30 h |
+| 680 | **`INSTALL UNDO <disk>`**: `\EFI\neo\` emptied and gone, the Neo partition's first MiB cleared and its entry out of both tables, the UEFI entry gone; refused while Neo runs from that partition | from the ISO: both tables whole with the three partitions of "Windows" | 60 h |
+| 681 | **`INSTALL CHECK`** (Neo › *Installed Neo (check)*): both tables, the Neo partition and whether DH0: is on it, every file in `\EFI\neo\` against this system by SHA-256, `neo.cfg`, the UEFI entry and its place | the same | 40 h |
+| 682 | **`DUALBOOT LIST`** (Neo › *UEFI boot list*): the firmware's own list in order, Secure Boot as the firmware says, the next start's one-time choice | OVMF's nine entries | 30 h |
+| 683 | **`DUALBOOT WINDOWS`** (Neo › *Restart into Windows*): `BootNext` to the Windows Boot Manager and a restart through the firmware; **`DUALBOOT FIRST NEO`** or **`WINDOWS`**: which system the firmware starts by itself (Windows first if BitLocker asks for its key after starting through Neo) | the answer without a Windows entry | 40 h |
+
+- The ISO's GRUB now loads Fortress and the unsigned Neo loader as extra modules (about 11 MiB more memory); the Secure Boot image's loader passes the signed loader, the shim and the key too. The loader built for the ISO carries the same SHA-256 sums (step 657).
+- With Secure Boot on, `INSTALL DO` refuses an ISO start (no signed loader): install from the Secure Boot image.
+- Beside Windows only (GPT with an EFI partition); a whole disk and an MBR disk come later. AHCI (SATA) disks are not install targets yet: NVMe first.
+- ARM: the Neo DOS parts build; the writing part and the UEFI entries are x86_64 first (AMD64 first).
+- New menu items: Neo › *Installed Neo (check)*, *UEFI boot list*, *Restart into Windows*.
+- Tests: `scripts/test-usb-x86_64.sh` (install from the ISO, start from the disk, undo) and `scripts/test-secureboot-x86_64.sh` (install from the Secure Boot image, start from the disk with Secure Boot on); `scripts/make-test-windows-disk.sh` makes the disk.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ap (with the BitLocker note).
+- Inspired by: the Haiku Installer (2000s), Ubuntu's *Install alongside* (2009), GPT fdisk (2009), efibootmgr (2001), `bcdedit` and `{fwbootmgr}` (2007, 2012), rEFInd (2012), Boot Camp's *Restart in Windows* (2006).
+- Serbian angle: the Installer's questions and its most important answers are in Serbian too (`SETENV lang sr`); the first file on the Neo partition says where Neo was installed.
+- Together about **610 hours** (3.8 person-months).
+- Next free step number: 684.

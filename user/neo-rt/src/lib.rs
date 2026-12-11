@@ -472,6 +472,20 @@ pub const HW_SENSORS: u64 = 33;
 /// The disk map for the Installer and dual boot (steps 230, 231 and 673):
 /// `disk`, `part` and `esp` records, one a line; nothing is written.
 pub const HW_DISKMAP: u64 = 34;
+/// `which` for `hardware`: the Installer's writing part (steps 674 to 681).
+/// The buffer holds `do <disk> <first byte> <bytes> <EFI partition>`,
+/// `undo <disk>` or `check`, ended by a NUL; after `do` the Windows script
+/// may follow, ended by two NULs. The answer: lines of text, or `error ...`.
+pub const HW_INSTALL: u64 = 35;
+/// `which` for `hardware`: the firmware's boot list (step 682): `uefi
+/// secure=<on|off|?> next=<####|->`, then `entry <####> <place> <on|off>
+/// <name>\t<file>` lines; `none` when not started by UEFI.
+pub const HW_UEFI_LIST: u64 = 36;
+/// `which` for `hardware`: BootNext set to the Windows Boot Manager (step
+/// 683): `next <####>` or `error ...`. A full restart follows. With
+/// `first neo` or `first windows` in the buffer that entry goes first in
+/// the boot order instead: `first <####>`.
+pub const HW_BOOT_WINDOWS: u64 = 37;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

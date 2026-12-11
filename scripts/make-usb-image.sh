@@ -19,6 +19,17 @@ rm -rf "$stage"
 mkdir -p "$stage/boot/grub"
 cp target/x86_64-unknown-none/release/fortress "$stage/boot/fortress"
 cp "$bootfs" "$stage/boot/bootfs.tar"
+# The Installer's loader (steps 675 and 678): INSTALL DO copies it to
+# \EFI\neo\grubx64.efi, beside Fortress and the boot image, and the
+# firmware's boot entry starts it. It carries their SHA-256 sums (step 657);
+# this copy is not signed (for PCs with Secure Boot off; the Secure Boot
+# image brings the signed one and the shim).
+NEO_FORTRESS_SHA256=$(sha256sum target/x86_64-unknown-none/release/fortress | cut -d' ' -f1)
+NEO_BOOTFS_SHA256=$(sha256sum "$bootfs" | cut -d' ' -f1)
+export NEO_FORTRESS_SHA256 NEO_BOOTFS_SHA256
+(cd loader && cargo build --release --quiet --target x86_64-unknown-uefi)
+mkdir -p "$stage/boot/install"
+cp loader/target/x86_64-unknown-uefi/release/neo-loader.efi "$stage/boot/install/grubx64.efi"
 # The user guide as HTML (English and Serbian), to open on any computer
 # from the stick; the Neo menu's Help points to it (guide/index.html).
 mkdir -p "$stage/guide"
@@ -50,18 +61,24 @@ set default=$default
 menuentry "Neo Boing Platinum OS Lite" {
     multiboot2 /boot/fortress neo.shell
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 
 menuentry "Neo Boing Platinum OS Lite: text only (no desk, shows the boot log)" {
     multiboot2 /boot/fortress neo.text
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 
 menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts after)" {
     multiboot2 /boot/fortress neo.test
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 
@@ -70,6 +87,8 @@ menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts 
 menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm restart freezes)" {
     multiboot2 /boot/fortress neo.shell neo.restart=bios
     module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
     boot
 }
 

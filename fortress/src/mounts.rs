@@ -138,7 +138,7 @@ fn look_for_dh1() {
 /// memory disk beside it, otherwise DH0: itself.
 fn other_system_disk() -> Option<Dev> {
     #[cfg(target_arch = "x86_64")]
-    if crate::virtio_blk::ram_disk() && crate::nvme::sectors().is_some() {
+    if (crate::virtio_blk::ram_disk() || crate::virtio_blk::window().is_some()) && crate::nvme::sectors().is_some() {
         return Some(Dev::Nvme);
     }
     crate::virtio_blk::sectors().map(|_| Dev::Dh0)

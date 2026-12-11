@@ -1,0 +1,738 @@
+//! The Installer's writing part (steps 674 to 681): `INSTALL DO`,
+//! `INSTALL UNDO` and `INSTALL CHECK`.
+//!
+//! Neo DOS makes the plan (step 231) and hands it here in words:
+//! `do <disk> <first byte> <bytes> <EFI partition>`. The kernel checks
+//! everything again before it writes a byte: a valid GPT on both ends of
+//! the disk (both CRCs), the new partition inside the usable space and
+//! clear of every other one, a free slot in the table, the EFI partition a
+//! FAT one with room, and every file it will copy at hand. Then it opens
+//! only these byte ranges of the PC's disk for writing (blockdev's guard):
+//! the two partition tables, the new partition and the EFI partition.
+//! Windows' own partitions cannot be written even by mistake.
+//!
+//! The order keeps the disk bootable at every moment: the files go to
+//! `\EFI\neo\` first (Windows' `\EFI\Microsoft\` is never touched), then
+//! the Neo partition gets its first file, then the backup table and last
+//! the primary table, then the UEFI boot entry. The old tables are kept in
+//! `\EFI\neo\gpt-before.bin` and the undo record in `\EFI\neo\undo.txt`.
+//!
+//! Inspired by: the Haiku Installer (2000s), Ubuntu's *Install alongside*
+//! (Ubiquity, 2009), GPT fdisk (`sgdisk`, 2009), efibootmgr (2001).
+
+use crate::blockdev::{self, Dev, Part};
+use crate::fat::Fat;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt::Write;
+
+/// Neo's GPT partition type: B0C8A6E2-6E65-4F00-8A1B-4E424F534C54
+/// (the last eight bytes spell "NBOSLT").
+pub const NEO_TYPE: [u8; 16] =
+    [0xE2, 0xA6, 0xC8, 0xB0, 0x65, 0x6E, 0x00, 0x4F, 0x8A, 0x1B, 0x4E, 0x42, 0x4F, 0x53, 0x4C, 0x54];
+/// EFI system partition: C12A7328-F81F-11D2-BA4B-00A0C93EC93B.
+const ESP_TYPE: [u8; 16] =
+    [0x28, 0x73, 0x2A, 0xC1, 0x1F, 0xF8, 0xD2, 0x11, 0xBA, 0x4B, 0x00, 0xA0, 0xC9, 0x3E, 0xC9, 0x3B];
+
+const FOLDER: &str = "EFI/neo";
+/// The description of Neo's UEFI boot entry.
+pub const ENTRY_NAME: &str = "Neo Boing Platinum OS";
+/// The Neo partition's first file.
+const FIRST_FILE: &str = "neo-installed.txt";
+
+/// A GUID as text (the mixed-endian GPT form).
+pub fn guid_text(g: &[u8; 16]) -> String {
+    alloc::format!(
+        "{:08X}-{:04X}-{:04X}-{:02X}{:02X}-{:02X}{:02X}{:02X}{:02X}{:02X}{:02X}",
+        u32::from_le_bytes([g[0], g[1], g[2], g[3]]),
+        u16::from_le_bytes([g[4], g[5]]),
+        u16::from_le_bytes([g[6], g[7]]),
+        g[8],
+        g[9],
+        g[10],
+        g[11],
+        g[12],
+        g[13],
+        g[14],
+        g[15]
+    )
+}
+
+/// Text back into a GUID.
+pub fn parse_guid(t: &str) -> Option<[u8; 16]> {
+    let hex: Vec<u8> = t.bytes().filter(|&c| c != b'-').collect();
+    if hex.len() != 32 || t.len() != 36 {
+        return None;
+    }
+    let mut b = [0u8; 16];
+    for (i, x) in b.iter_mut().enumerate() {
+        *x = u8::from_str_radix(core::str::from_utf8(&hex[2 * i..2 * i + 2]).ok()?, 16).ok()?;
+    }
+    // The first three groups are stored little-endian.
+    b[0..4].reverse();
+    b[4..6].reverse();
+    b[6..8].reverse();
+    Some(b)
+}
+
+fn le32(b: &[u8], at: usize) -> u32 {
+    u32::from_le_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]])
+}
+
+fn le64(b: &[u8], at: usize) -> u64 {
+    let mut x = [0u8; 8];
+    x.copy_from_slice(&b[at..at + 8]);
+    u64::from_le_bytes(x)
+}
+
+/// A disk's GPT, both copies checked.
+struct Gpt {
+    dev: Dev,
+    bs: u64,
+    header: Vec<u8>,
+    entries: Vec<u8>,
+    count: usize,
+    size: usize,
+    first_usable: u64,
+    last_usable: u64,
+    /// The backup header's sector (the disk's last).
+    alt: u64,
+    /// Where the backup copy of the entries starts.
+    alt_entries: u64,
+}
+
+impl Gpt {
+    fn entry(&self, i: usize) -> &[u8] {
+        &self.entries[i * self.size..(i + 1) * self.size]
+    }
+    fn entry_mut(&mut self, i: usize) -> &mut [u8] {
+        &mut self.entries[i * self.size..(i + 1) * self.size]
+    }
+    fn used(&self, i: usize) -> bool {
+        self.entry(i)[..16].iter().any(|&b| b != 0)
+    }
+    /// (first sector, last sector) of entry `i`.
+    fn range(&self, i: usize) -> (u64, u64) {
+        (le64(self.entry(i), 32), le64(self.entry(i), 40))
+    }
+    fn entry_sectors(&self) -> u64 {
+        ((self.count * self.size) as u64).div_ceil(self.bs)
+    }
+    /// The byte ranges the tables take: the start (MBR, header, entries)
+    /// and the end (backup entries and header).
+    fn table_ranges(&self) -> [(u64, u64); 2] {
+        [(0, (2 + self.entry_sectors()) * self.bs), (self.alt_entries * self.bs, (self.alt + 1) * self.bs)]
+    }
+}
+
+fn read_gpt(dev: Dev) -> Result<Gpt, &'static str> {
+    let (bs, blocks) = blockdev::geometry(dev)?;
+    let bs = bs as u64;
+    let mut h = alloc::vec![0u8; bs as usize];
+    blockdev::read_bytes(dev, bs, &mut h)?;
+    if &h[0..8] != b"EFI PART" {
+        return Err("the disk has no GPT partition table (an MBR disk needs another way, later)");
+    }
+    let hsize = le32(&h, 12) as usize;
+    if !(92..=bs as usize).contains(&hsize) {
+        return Err("odd GPT header size");
+    }
+    let mut c = h[..hsize].to_vec();
+    c[16..20].fill(0);
+    if crate::diskfs::crc32(&c) != le32(&h, 16) {
+        return Err("the GPT header's CRC is wrong: the table is damaged, Neo writes nothing");
+    }
+    let count = le32(&h, 80) as usize;
+    let size = le32(&h, 84) as usize;
+    if !(128..=512).contains(&size) || count == 0 || count > 1024 {
+        return Err("odd GPT entries");
+    }
+    let mut entries = alloc::vec![0u8; count * size];
+    blockdev::read_bytes(dev, le64(&h, 72) * bs, &mut entries)?;
+    if crate::diskfs::crc32(&entries) != le32(&h, 88) {
+        return Err("the GPT entries' CRC is wrong: the table is damaged, Neo writes nothing");
+    }
+    let alt = le64(&h, 32);
+    if alt >= blocks || alt < 34 {
+        return Err("the backup GPT is not at the end of the disk");
+    }
+    // The backup header must be there and match.
+    let mut b = alloc::vec![0u8; bs as usize];
+    blockdev::read_bytes(dev, alt * bs, &mut b)?;
+    if &b[0..8] != b"EFI PART" || le32(&b, 88) != le32(&h, 88) {
+        return Err("the backup GPT at the end of the disk differs from the first: repair it first (in Windows: diskpart, or gdisk)");
+    }
+    let alt_entries = le64(&b, 72);
+    let gpt = Gpt {
+        dev,
+        bs,
+        first_usable: le64(&h, 40),
+        last_usable: le64(&h, 48),
+        header: h,
+        entries,
+        count,
+        size,
+        alt,
+        alt_entries,
+    };
+    if alt_entries + gpt.entry_sectors() > alt || alt_entries <= gpt.last_usable {
+        return Err("the backup GPT entries are not where they should be");
+    }
+    Ok(gpt)
+}
+
+/// Writes both copies: the backup first, the primary last.
+fn write_gpt(g: &mut Gpt) -> Result<(), &'static str> {
+    let crc = crate::diskfs::crc32(&g.entries);
+    let hsize = le32(&g.header, 12) as usize;
+    let mut primary = g.header.clone();
+    primary[88..92].copy_from_slice(&crc.to_le_bytes());
+    primary[16..20].fill(0);
+    let c = crate::diskfs::crc32(&primary[..hsize]);
+    primary[16..20].copy_from_slice(&c.to_le_bytes());
+    let mut backup = g.header.clone();
+    backup[24..32].copy_from_slice(&g.alt.to_le_bytes());
+    backup[32..40].copy_from_slice(&1u64.to_le_bytes());
+    backup[72..80].copy_from_slice(&g.alt_entries.to_le_bytes());
+    backup[88..92].copy_from_slice(&crc.to_le_bytes());
+    backup[16..20].fill(0);
+    let c = crate::diskfs::crc32(&backup[..hsize]);
+    backup[16..20].copy_from_slice(&c.to_le_bytes());
+    blockdev::write_bytes(g.dev, g.alt_entries * g.bs, &g.entries)?;
+    blockdev::write_bytes(g.dev, g.alt * g.bs, &backup)?;
+    blockdev::write_bytes(g.dev, le64(&g.header, 72) * g.bs, &g.entries)?;
+    blockdev::write_bytes(g.dev, g.bs, &primary)?;
+    g.header = primary;
+    Ok(())
+}
+
+fn disk_dev(name: &str) -> Result<Dev, &'static str> {
+    #[cfg(target_arch = "x86_64")]
+    if name.eq_ignore_ascii_case("nvme") && crate::nvme::sectors().is_some() {
+        return Ok(Dev::Nvme);
+    }
+    if name.eq_ignore_ascii_case("dh0") && crate::virtio_blk::sectors().is_some() && !crate::virtio_blk::ram_disk() {
+        return Ok(Dev::Dh0);
+    }
+    Err("no such disk to install on (PART shows the disks; namespaces and sticks are not install targets)")
+}
+
+/// Sixteen bytes nobody else has: SHA-256 of the time stamp counter, the
+/// clock and the disk's own GUID, made a version 4 GUID.
+fn new_guid(seed: &[u8]) -> [u8; 16] {
+    let mut s = Vec::from(seed);
+    #[cfg(target_arch = "x86_64")]
+    s.extend_from_slice(&crate::arch::rdtsc().to_le_bytes());
+    s.extend_from_slice(&crate::clock::unix_seconds().to_le_bytes());
+    let h = crate::syscheck::sha256(&s);
+    let mut g = [0u8; 16];
+    g.copy_from_slice(&h[..16]);
+    g[7] = (g[7] & 0x0F) | 0x40;
+    g[8] = (g[8] & 0x3F) | 0x80;
+    g
+}
+
+/// What the Installer copies: (name in \EFI\neo\, bytes, needed).
+fn payload() -> Vec<(&'static str, &'static [u8], bool)> {
+    #[cfg(target_arch = "x86_64")]
+    let extra = crate::pvh::extra_module;
+    #[cfg(not(target_arch = "x86_64"))]
+    let extra = |_: &str| -> Option<&'static [u8]> { None };
+    let mut v = Vec::new();
+    let boot = crate::bootfs::image().map(|b| b.data());
+    v.push(("grubx64.efi", extra("install:grubx64.efi").unwrap_or(&[]), true));
+    v.push(("fortress", extra("install:fortress").unwrap_or(&[]), true));
+    v.push(("bootfs.tar", boot.unwrap_or(&[]), true));
+    for (name, module) in [
+        ("shimx64.efi", "install:shimx64.efi"),
+        ("mmx64.efi", "install:mmx64.efi"),
+        ("neo-secure-boot.der", "install:neo-secure-boot.der"),
+    ] {
+        if let Some(b) = extra(module) {
+            v.push((name, b, false));
+        }
+    }
+    v
+}
+
+/// The file the firmware entry starts: the shim when there is one (Secure
+/// Boot), else the Neo loader.
+fn loader_path(files: &[(&str, &[u8], bool)]) -> &'static str {
+    if files.iter().any(|f| f.0 == "shimx64.efi") {
+        "\\EFI\\neo\\shimx64.efi"
+    } else {
+        "\\EFI\\neo\\grubx64.efi"
+    }
+}
+
+fn hex(b: &[u8]) -> String {
+    b.iter().fold(String::new(), |mut s, x| {
+        let _ = write!(s, "{:02x}", x);
+        s
+    })
+}
+
+/// `INSTALL DO`: carry out the plan. `words` are `<disk> <first byte>
+/// <bytes> <EFI partition>`; `script` is the Windows script (step 679).
+fn install_do(words: &[&str], script: &str) -> Result<String, String> {
+    let mut out = String::new();
+    let [disk, start, bytes, esp_num, ..] = words else {
+        return Err(String::from("INSTALL DO needs the plan (Neo DOS makes it)."));
+    };
+    let dev = disk_dev(disk).map_err(String::from)?;
+    let start: u64 = start.parse().map_err(|_| String::from("bad first byte"))?;
+    let bytes: u64 = bytes.parse().map_err(|_| String::from("bad size"))?;
+    let esp_num: usize = esp_num.parse().map_err(|_| String::from("bad EFI partition number"))?;
+    let mut g = read_gpt(dev).map_err(String::from)?;
+    let bs = g.bs;
+    let mib = 1 << 20;
+    if start % mib != 0 || bytes % mib != 0 || bytes < 16 * mib {
+        return Err(String::from("the new partition must be whole MiB, at least 16 MiB"));
+    }
+    let (first, last) = (start / bs, (start + bytes) / bs - 1);
+    if first < g.first_usable || last > g.last_usable {
+        return Err(String::from("the new partition would be outside the disk's usable space"));
+    }
+    for i in 0..g.count {
+        if g.used(i) {
+            let (a, b) = g.range(i);
+            if a <= last && first <= b {
+                return Err(alloc::format!("the new partition would overlap partition {}: Neo writes nothing", i + 1));
+            }
+            if g.entry(i)[..16] == NEO_TYPE {
+                return Err(String::from("Neo is already installed on this disk (INSTALL CHECK; INSTALL UNDO first)"));
+            }
+        }
+    }
+    let slot = (0..g.count).find(|&i| !g.used(i)).ok_or_else(|| String::from("the partition table is full"))?;
+    let e = esp_num
+        .checked_sub(1)
+        .filter(|&e| e < g.count && g.used(e))
+        .ok_or_else(|| String::from("no such EFI partition"))?;
+    if g.entry(e)[..16] != ESP_TYPE {
+        return Err(alloc::format!("partition {} is not the EFI system partition", esp_num));
+    }
+    let (ea, eb) = g.range(e);
+    let esp = Part { dev, start: ea * bs, len: (eb - ea + 1) * bs };
+    let mut esp_guid = [0u8; 16];
+    esp_guid.copy_from_slice(&g.entry(e)[16..32]);
+    let files = payload();
+    if let Some(f) = files.iter().find(|f| f.2 && f.1.is_empty()) {
+        return Err(alloc::format!(
+            "{} is not at hand: start Neo from the stick (the ISO or the Secure Boot image), not with QEMU's -kernel",
+            f.0
+        ));
+    }
+    let need: u64 = files.iter().map(|f| f.1.len() as u64).sum::<u64>() + (1 << 20);
+    {
+        let mut fat = Fat::mount(esp).map_err(|e| alloc::format!("the EFI partition: {}", e))?;
+        if fat.read_file("EFI/neo/fortress", 1).is_ok() {
+            return Err(String::from("\\EFI\\neo\\ is already there (INSTALL CHECK; INSTALL UNDO first)"));
+        }
+        let free = fat.free_bytes();
+        if free < need {
+            return Err(alloc::format!(
+                "the EFI partition has {} MiB free, Neo needs {} MiB",
+                free >> 20,
+                need.div_ceil(1 << 20)
+            ));
+        }
+    }
+    #[cfg(target_arch = "x86_64")]
+    let secure = crate::efi::secure_boot();
+    #[cfg(not(target_arch = "x86_64"))]
+    let secure: Option<bool> = None;
+    if secure == Some(true) && !files.iter().any(|f| f.0 == "shimx64.efi") {
+        return Err(String::from(
+            "Secure Boot is on, and this stick has no signed loader: install from the Secure Boot image (its shim and the Neo key), or switch Secure Boot off",
+        ));
+    }
+
+    // Open only what the plan writes.
+    let mut allow: Vec<(u64, u64)> = g.table_ranges().to_vec();
+    allow.push((start, start + bytes));
+    allow.push((esp.start, esp.start + esp.len));
+    blockdev::install_allow(&allow);
+    let result = (|| -> Result<(), String> {
+        let steps = 6;
+        let mut step = 0;
+        let mut say = |out: &mut String, what: &str| {
+            step += 1;
+            let filled = step * 20 / steps;
+            let _ = writeln!(out, "[{}{}] {}/{} {}", "#".repeat(filled), ".".repeat(20 - filled), step, steps, what);
+        };
+        // 1. The old tables, kept on the EFI partition.
+        let [(a0, a1), (b0, b1)] = g.table_ranges();
+        let mut before = alloc::vec![0u8; (a1 - a0 + b1 - b0) as usize];
+        blockdev::read_bytes(dev, a0, &mut before[..(a1 - a0) as usize]).map_err(String::from)?;
+        blockdev::read_bytes(dev, b0, &mut before[(a1 - a0) as usize..]).map_err(String::from)?;
+        let guid = new_guid(&g.header[56..72]);
+        let mut fat = Fat::mount(esp).map_err(String::from)?;
+        fat.write_file("EFI/neo/gpt-before.bin", &before).map_err(String::from)?;
+        say(&mut out, "The partition tables as they were: \\EFI\\neo\\gpt-before.bin");
+        // 2. The boot files.
+        for (name, data, _) in &files {
+            fat.write_file(&alloc::format!("{}/{}", FOLDER, name), data)
+                .map_err(|e| alloc::format!("{}: {}", name, e))?;
+        }
+        let cfg = alloc::format!("neo.root={}\n", guid_text(&guid));
+        fat.write_file("EFI/neo/neo.cfg", cfg.as_bytes()).map_err(String::from)?;
+        if !script.is_empty() {
+            fat.write_file("EFI/neo/neo-dual-boot.cmd", script.as_bytes()).map_err(String::from)?;
+        }
+        let mut undo = String::new();
+        let _ = writeln!(undo, "NBPOS undo record (step 680): INSTALL UNDO takes away only what was added.");
+        let _ = writeln!(undo, "disk {}", disk);
+        let _ = writeln!(undo, "partition {} {} {}..{} Neo", slot + 1, guid_text(&guid), first, last);
+        let _ = writeln!(undo, "folder \\EFI\\neo\\ on EFI partition {}", esp_num);
+        let _ = writeln!(undo, "uefi-entry \"{}\"", ENTRY_NAME);
+        let _ = writeln!(undo, "windows-menu neo-dual-boot.cmd remove (if it was run in Windows)");
+        let _ = writeln!(
+            undo,
+            "tables-before \\EFI\\neo\\gpt-before.bin (sectors 0..{} and {}..{})",
+            a1 / bs,
+            b0 / bs,
+            b1 / bs
+        );
+        fat.write_file("EFI/neo/undo.txt", undo.as_bytes()).map_err(String::from)?;
+        say(
+            &mut out,
+            &alloc::format!(
+                "Boot files in \\EFI\\neo\\ ({} files, {} KiB); \\EFI\\Microsoft\\ untouched",
+                files.len() + 3 + usize::from(!script.is_empty()),
+                files.iter().map(|f| f.1.len()).sum::<usize>() / 1024
+            ),
+        );
+        // 3. The Neo partition's first file, so it reads as a Neo disk.
+        let mut text = String::new();
+        let _ = writeln!(text, "Neo Boing Platinum OS was installed here ({}).", crate::RELEASE);
+        let _ = writeln!(text, "partition {} of {}, {} MiB", guid_text(&guid), disk, bytes >> 20);
+        let h =
+            crate::diskfs::header(FIRST_FILE, text.len() as u64, 0o644, Some(crate::diskfs::crc32(text.as_bytes())));
+        let mut first_mib = alloc::vec![0u8; 1 << 20];
+        first_mib[..512].copy_from_slice(&h);
+        first_mib[512..512 + text.len()].copy_from_slice(text.as_bytes());
+        blockdev::write_bytes(dev, start, &first_mib).map_err(String::from)?;
+        say(&mut out, &alloc::format!("The Neo partition, {} MiB, with its first file", bytes >> 20));
+        // 4. The table: backup first, then the primary.
+        let ent = g.entry_mut(slot);
+        ent.fill(0);
+        ent[..16].copy_from_slice(&NEO_TYPE);
+        ent[16..32].copy_from_slice(&guid);
+        ent[32..40].copy_from_slice(&first.to_le_bytes());
+        ent[40..48].copy_from_slice(&last.to_le_bytes());
+        for (k, u) in "Neo".encode_utf16().enumerate() {
+            ent[56 + 2 * k..58 + 2 * k].copy_from_slice(&u.to_le_bytes());
+        }
+        write_gpt(&mut g).map_err(String::from)?;
+        say(&mut out, &alloc::format!("Partition {} \"Neo\" in both copies of the GPT", slot + 1));
+        // 5. Read it all back.
+        let again = read_gpt(dev).map_err(|e| alloc::format!("read back: {}", e))?;
+        if again.entry(slot)[16..32] != guid {
+            return Err(String::from("read back: the new partition is not in the table"));
+        }
+        blockdev::forget(dev);
+        let fat = Fat::mount(esp).map_err(String::from)?;
+        for (name, data, _) in &files {
+            let back = fat.read_file(&alloc::format!("{}/{}", FOLDER, name), data.len() + 1).map_err(String::from)?;
+            if crate::syscheck::sha256(&back) != crate::syscheck::sha256(data) {
+                return Err(alloc::format!("read back: {} differs", name));
+            }
+        }
+        say(&mut out, "Read back: both tables' CRCs and every file's SHA-256 match");
+        // 6. The firmware's boot entry (step 676).
+        let path = loader_path(&files);
+        #[cfg(target_arch = "x86_64")]
+        {
+            let hd = crate::efi::HdPart { number: esp_num as u32, first_lba: ea, sectors: eb - ea + 1, guid: esp_guid };
+            match crate::efi::add_neo_entry(&hd, path) {
+                Ok(n) => say(
+                    &mut out,
+                    &alloc::format!("UEFI entry Boot{:04X} \"{}\" ({}), first in the order", n, ENTRY_NAME, path),
+                ),
+                Err(e) if !crate::efi::available() => {
+                    let _ = e;
+                    say(&mut out, "No UEFI here (BIOS or QEMU's -kernel): add the entry from the firmware's boot menu (F8, F11 or F12)")
+                }
+                Err(e) => say(
+                    &mut out,
+                    &alloc::format!(
+                        "UEFI entry NOT added: {}; the firmware's boot menu (F8, F11, F12) starts {} too",
+                        e,
+                        path
+                    ),
+                ),
+            }
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        {
+            let _ = (esp_guid, path);
+            say(&mut out, "UEFI entries on ARM come later (AMD64 first)");
+        }
+        Ok(())
+    })();
+    blockdev::install_allow(&[]);
+    blockdev::forget(dev);
+    result?;
+    let _ = writeln!(out, "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows.");
+    if !script.is_empty() {
+        let _ = writeln!(
+            out,
+            "Windows boot menu: in Windows as administrator run  mountvol S: /S  then  S:\\EFI\\neo\\neo-dual-boot.cmd  (\"remove\" takes it back)."
+        );
+    }
+    let _ = writeln!(out, "Undo: INSTALL UNDO {} (the record is in \\EFI\\neo\\undo.txt).", disk);
+    Ok(out)
+}
+
+/// Finds Neo's partition and the EFI partition with \EFI\neo\.
+fn find_neo(g: &Gpt) -> (Option<usize>, Option<usize>) {
+    let neo = (0..g.count).find(|&i| g.used(i) && g.entry(i)[..16] == NEO_TYPE);
+    let esp = (0..g.count).find(|&i| {
+        if !g.used(i) || g.entry(i)[..16] != ESP_TYPE {
+            return false;
+        }
+        let (a, b) = g.range(i);
+        Fat::mount(Part { dev: g.dev, start: a * g.bs, len: (b - a + 1) * g.bs })
+            .is_ok_and(|f| f.read_file("EFI/neo/undo.txt", 4096).is_ok())
+    });
+    (neo, esp)
+}
+
+/// `INSTALL UNDO <disk>` (step 680): the Neo partition out of both tables,
+/// `\EFI\neo\` emptied and gone, the UEFI entry gone.
+fn install_undo(words: &[&str]) -> Result<String, String> {
+    let [disk, ..] = words else { return Err(String::from("INSTALL UNDO <disk>")) };
+    let dev = disk_dev(disk).map_err(String::from)?;
+    let mut g = read_gpt(dev).map_err(String::from)?;
+    let (neo, esp) = find_neo(&g);
+    if neo.is_none() && esp.is_none() {
+        return Err(String::from("Neo is not installed on this disk."));
+    }
+    if let Some(n) = neo {
+        if crate::virtio_blk::window().is_some_and(|w| w.0 == g.range(n).0) {
+            return Err(String::from(
+                "Neo is running from this partition now: start Neo from the stick to take it away",
+            ));
+        }
+    }
+    let mut out = String::new();
+    let mut allow: Vec<(u64, u64)> = g.table_ranges().to_vec();
+    if let Some(e) = esp {
+        let (a, b) = g.range(e);
+        allow.push((a * g.bs, (b + 1) * g.bs));
+    }
+    if let Some(n) = neo {
+        let (a, _) = g.range(n);
+        allow.push((a * g.bs, a * g.bs + (1 << 20)));
+    }
+    blockdev::install_allow(&allow);
+    let result = (|| -> Result<(), String> {
+        if let Some(e) = esp {
+            let (a, b) = g.range(e);
+            let mut fat = Fat::mount(Part { dev, start: a * g.bs, len: (b - a + 1) * g.bs }).map_err(String::from)?;
+            let names: Vec<String> = fat
+                .list(4096)
+                .map_err(String::from)?
+                .into_iter()
+                .filter_map(|(n, _, _)| {
+                    (n.len() > 8 && n[..8].eq_ignore_ascii_case("efi/neo/")).then(|| String::from(&n[8..]))
+                })
+                .filter(|n| !n.is_empty() && !n.contains('/'))
+                .collect();
+            for n in &names {
+                fat.delete_file(&alloc::format!("{}/{}", FOLDER, n)).map_err(|e| alloc::format!("{}: {}", n, e))?;
+            }
+            fat.delete_file(FOLDER).map_err(|e| alloc::format!("\\EFI\\neo\\: {}", e))?;
+            let _ = writeln!(out, "\\EFI\\neo\\ removed ({} files); \\EFI\\Microsoft\\ untouched.", names.len());
+        }
+        if let Some(n) = neo {
+            let (a, b) = g.range(n);
+            // Its first MiB cleared, so nothing reads it as a Neo disk.
+            blockdev::write_bytes(dev, a * g.bs, &alloc::vec![0u8; 1 << 20]).map_err(String::from)?;
+            g.entry_mut(n).fill(0);
+            write_gpt(&mut g).map_err(String::from)?;
+            let _ = writeln!(
+                out,
+                "Partition {} \"Neo\" ({} MiB) removed from both tables; the space is free again.",
+                n + 1,
+                (b - a + 1) * g.bs >> 20
+            );
+        }
+        Ok(())
+    })();
+    blockdev::install_allow(&[]);
+    blockdev::forget(dev);
+    result?;
+    #[cfg(target_arch = "x86_64")]
+    match crate::efi::remove_neo_entry() {
+        Ok(Some(n)) => {
+            let _ = writeln!(out, "UEFI entry Boot{:04X} removed.", n);
+        }
+        Ok(None) => {
+            let _ = writeln!(out, "No Neo entry in the firmware's list.");
+        }
+        Err(e) => {
+            let _ = writeln!(out, "UEFI entry: {}.", e);
+        }
+    }
+    let _ = writeln!(out, "Neo is taken off this disk. In Windows, if you ran neo-dual-boot.cmd: run it with \"remove\" (or bcdedit /delete).");
+    Ok(out)
+}
+
+/// `INSTALL CHECK` (step 681): what is installed, and whether it is whole.
+fn install_check() -> String {
+    let mut out = String::new();
+    let mut disks: Vec<(&str, Dev)> = Vec::new();
+    #[cfg(target_arch = "x86_64")]
+    if crate::nvme::sectors().is_some() {
+        disks.push(("NVMe", Dev::Nvme));
+    }
+    if crate::virtio_blk::sectors().is_some() && !crate::virtio_blk::ram_disk() && crate::virtio_blk::window().is_none()
+    {
+        disks.push(("DH0", Dev::Dh0));
+    }
+    let mut found = false;
+    for (name, dev) in disks {
+        let Ok(g) = read_gpt(dev) else { continue };
+        let (neo, esp) = find_neo(&g);
+        if neo.is_none() && esp.is_none() {
+            continue;
+        }
+        found = true;
+        let _ = writeln!(out, "{}: GPT whole (both copies, CRCs match).", name);
+        match neo {
+            Some(n) => {
+                let (a, b) = g.range(n);
+                let mut guid = [0u8; 16];
+                guid.copy_from_slice(&g.entry(n)[16..32]);
+                let part = Part { dev, start: a * g.bs, len: (b - a + 1) * g.bs };
+                let fs = blockdev::identify(&part);
+                let _ = writeln!(
+                    out,
+                    "  partition {} \"Neo\" {} MiB, {}, {}",
+                    n + 1,
+                    part.len >> 20,
+                    guid_text(&guid),
+                    if fs == blockdev::Fs::Neo { "a Neo disk" } else { "NOT a Neo disk" }
+                );
+                if crate::virtio_blk::window().is_some_and(|w| w.0 == a) {
+                    let _ = writeln!(out, "  DH0: is on it now (Neo started from this disk).");
+                }
+            }
+            None => {
+                let _ = writeln!(out, "  no Neo partition");
+            }
+        }
+        if let Some(e) = esp {
+            let (a, b) = g.range(e);
+            if let Ok(fat) = Fat::mount(Part { dev, start: a * g.bs, len: (b - a + 1) * g.bs }) {
+                let _ = writeln!(out, "  EFI partition {}: \\EFI\\neo\\", e + 1);
+                for (f, data, _) in payload() {
+                    let path = alloc::format!("{}/{}", FOLDER, f);
+                    match fat.read_file(&path, 64 << 20) {
+                        Ok(b) if !data.is_empty() => {
+                            let same = crate::syscheck::sha256(&b) == crate::syscheck::sha256(data);
+                            let _ = writeln!(
+                                out,
+                                "    {:<20} {:>6} KiB  {}",
+                                f,
+                                b.len() / 1024,
+                                if same { "same as this system" } else { "differs from this system (another version)" }
+                            );
+                        }
+                        Ok(b) => {
+                            let _ = writeln!(
+                                out,
+                                "    {:<20} {:>6} KiB  sha256 {}",
+                                f,
+                                b.len() / 1024,
+                                &hex(&crate::syscheck::sha256(&b))[..16]
+                            );
+                        }
+                        Err(_) => {
+                            let _ = writeln!(out, "    {:<20} missing", f);
+                        }
+                    }
+                }
+                if let Ok(c) = fat.read_file("EFI/neo/neo.cfg", 4096) {
+                    let _ = writeln!(out, "    neo.cfg: {}", core::str::from_utf8(&c).unwrap_or("?").trim());
+                }
+            }
+        }
+    }
+    if !found {
+        let _ = writeln!(out, "Neo is not installed on this PC's disks (INSTALL PLAN, then INSTALL DO).");
+    }
+    #[cfg(target_arch = "x86_64")]
+    if crate::efi::available() {
+        match crate::efi::entries() {
+            Ok((order, list)) => match list.iter().find(|e| e.name == crate::efi::NEO_ENTRY) {
+                Some(e) => {
+                    let place = order.iter().position(|&n| n == e.number).map_or(0, |p| p + 1);
+                    let _ = writeln!(
+                        out,
+                        "UEFI: Boot{:04X} \"{}\" {}, place {} in the order.",
+                        e.number, e.name, e.file, place
+                    );
+                }
+                None => {
+                    let _ = writeln!(out, "UEFI: no Neo entry in the firmware's list.");
+                }
+            },
+            Err(e) => {
+                let _ = writeln!(out, "UEFI: {}.", e);
+            }
+        }
+    } else {
+        let _ = writeln!(out, "UEFI: not started by UEFI (the firmware's list cannot be read here).");
+    }
+    out
+}
+
+/// HW 35: `do ...`, `undo <disk>`, `check`. The text after the first NUL
+/// of the buffer is the Windows script (`do` only).
+pub fn run(args: &str) -> String {
+    let (line, script) = args.split_once('\0').unwrap_or((args, ""));
+    let script = script.trim_end_matches('\0');
+    let words: Vec<&str> = line.split_whitespace().collect();
+    let r = match words.first().map(|w| w.to_ascii_lowercase()).as_deref() {
+        Some("do") => install_do(&words[1..], script),
+        Some("undo") => install_undo(&words[1..]),
+        Some("check") | None => Ok(install_check()),
+        _ => Err(String::from("install: do, undo or check")),
+    };
+    match r {
+        Ok(t) => t,
+        Err(e) => alloc::format!("error {}\n", e),
+    }
+}
+
+/// `neo.root=<GUID>` (step 677): the Neo partition DH0: lives on, on the
+/// NVMe disk. Returns (first sector, sectors, partition number).
+pub fn find_root(cmdline: &str) -> Option<Result<(u64, u64, usize), &'static str>> {
+    let want = cmdline.split(' ').find_map(|w| w.strip_prefix("neo.root="))?;
+    let Some(guid) = parse_guid(want) else { return Some(Err("neo.root is not a GUID")) };
+    #[cfg(target_arch = "x86_64")]
+    {
+        let g = match read_gpt(Dev::Nvme) {
+            Ok(g) => g,
+            Err(e) => return Some(Err(e)),
+        };
+        for i in 0..g.count {
+            if g.used(i) && g.entry(i)[16..32] == guid {
+                if g.entry(i)[..16] != NEO_TYPE {
+                    return Some(Err("neo.root names a partition that is not Neo's"));
+                }
+                let (a, b) = g.range(i);
+                return Some(Ok((a, b - a + 1, i + 1)));
+            }
+        }
+        Some(Err("no partition with that GUID on the NVMe disk"))
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        let _ = guid;
+        Some(Err("an installed Neo on ARM comes later (AMD64 first)"))
+    }
+}

@@ -81,21 +81,28 @@ impl BootInfo {
     /// line, module list, the first module and the loader's framebuffer
     /// (which UEFI may place in ordinary RAM). The frame allocator must not
     /// hand these out while they are in use. Missing ones are (0, 0).
-    pub fn occupied(&self) -> [(u64, u64); 6] {
+    pub fn occupied(&self) -> [(u64, u64); 6 + MAX_EXTRA] {
         let si = self.0 as *const StartInfo as u64;
         let map = self.0.memmap_paddr;
         let map_len = self.0.memmap_entries as u64 * core::mem::size_of::<MemEntry>() as u64;
         let cmd = self.0.cmdline_paddr;
         let mods = self.0.modlist_paddr;
         let mods_len = self.0.nr_modules as u64 * core::mem::size_of::<ModEntry>() as u64;
-        [
+        let mut out = [(0, 0); 6 + MAX_EXTRA];
+        out[..6].copy_from_slice(&[
             (si, si + core::mem::size_of::<StartInfo>() as u64),
             (map, map + map_len),
             (cmd, cmd + self.cmdline().len() as u64 + 1),
             (mods, mods + mods_len),
             self.module().unwrap_or((0, 0)),
             boot_framebuffer().map_or((0, 0), |fb| (fb.addr, fb.addr + fb.pitch as u64 * fb.height as u64)),
-        ]
+        ]);
+        // The Installer's files (steps 675 and 678) stay where the loader
+        // put them for as long as the system runs.
+        for (k, m) in extra_modules().enumerate() {
+            out[6 + k] = (m.1, m.2);
+        }
+        out
     }
 
     /// Where the start info lies (for `from_addr` later: the warm restart).
@@ -144,6 +151,38 @@ pub struct Framebuffer {
 }
 
 static mut BOOT_FB: Option<Framebuffer> = None;
+
+/// Most modules after the boot image (the Installer's files, step 675).
+pub const MAX_EXTRA: usize = 6;
+
+/// Modules after the first: (name, first byte, end), the name is what the
+/// loader wrote after the file (GRUB: `module2 /boot/fortress install:fortress`).
+static mut EXTRA: [([u8; 32], u64, u64); MAX_EXTRA] = [([0; 32], 0, 0); MAX_EXTRA];
+
+/// The UEFI system table the loader passed (Multiboot2 tag 12), or 0
+/// (a BIOS boot, or QEMU's PVH start). Step 676.
+static mut EFI_SYSTEM_TABLE: u64 = 0;
+
+/// The extra modules: (name, first byte, end).
+pub fn extra_modules() -> impl Iterator<Item = (&'static str, u64, u64)> {
+    let all = unsafe { &*core::ptr::addr_of!(EXTRA) };
+    all.iter().filter(|m| m.2 > m.1).map(|m| {
+        let end = m.0.iter().position(|&c| c == 0).unwrap_or(32);
+        (core::str::from_utf8(&m.0[..end]).unwrap_or(""), m.1, m.2)
+    })
+}
+
+/// An extra module's bytes by its name ("install:fortress").
+pub fn extra_module(name: &str) -> Option<&'static [u8]> {
+    extra_modules()
+        .find(|m| m.0 == name)
+        .map(|(_, s, e)| unsafe { core::slice::from_raw_parts(s as *const u8, (e - s) as usize) })
+}
+
+/// The UEFI system table, if the system was started by UEFI.
+pub fn efi_system_table() -> u64 {
+    unsafe { *core::ptr::addr_of!(EFI_SYSTEM_TABLE) }
+}
 
 /// The framebuffer the boot loader set up, if it did.
 pub fn boot_framebuffer() -> Option<Framebuffer> {
@@ -210,6 +249,22 @@ impl BootInfo {
                     store.info.modlist_paddr = core::ptr::addr_of!(store.module) as u64;
                     store.info.nr_modules = 1;
                 }
+                3 => {
+                    let start = *((tag + 8) as *const u32) as u64;
+                    let end = *((tag + 12) as *const u32) as u64;
+                    let extra = &mut *core::ptr::addr_of_mut!(EXTRA);
+                    if let Some(slot) = extra.iter_mut().find(|m| m.2 == 0) {
+                        let mut k = 0;
+                        while k < 31 && 16 + k < size && *((tag + 16 + k) as *const u8) != 0 {
+                            slot.0[k] = *((tag + 16 + k) as *const u8);
+                            k += 1;
+                        }
+                        slot.1 = start;
+                        slot.2 = end;
+                    }
+                }
+                // The 64-bit UEFI system table (GRUB and the Neo loader).
+                12 if size >= 16 => *core::ptr::addr_of_mut!(EFI_SYSTEM_TABLE) = *((tag + 8) as *const u64),
                 6 => {
                     let entry_size = *((tag + 8) as *const u32) as usize;
                     if entry_size >= core::mem::size_of::<MemEntry>() {

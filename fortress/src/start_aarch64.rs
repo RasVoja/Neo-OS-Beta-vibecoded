@@ -60,7 +60,7 @@ pub extern "C" fn kmain(dtb: u64, start_el: u64) -> ! {
 
     init_bootfs(info.initrd);
 
-    init_disk();
+    init_disk(info.cmdline);
 
     if let Some(fb) = display::find() {
         kprintln!("Screen: {} {}x{} at {:#x}", display::kind(), display::WIDTH, display::HEIGHT, fb);

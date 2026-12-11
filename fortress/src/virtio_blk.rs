@@ -343,6 +343,29 @@ pub fn ram_disk() -> bool {
     RAM.lock().is_some()
 }
 
+/// DH0: on Neo's own partition of the PC's NVMe disk (step 677): (first
+/// sector, sectors). The rest of that disk stays read only.
+static WINDOW: SpinLock<Option<(u64, u64)>> = SpinLock::new(None);
+
+/// Puts DH0: on a partition of the NVMe disk (the installed system).
+pub fn set_window(first: u64, count: u64) {
+    *WINDOW.lock() = Some((first, count));
+}
+
+/// The Neo partition DH0: is on, if it is one: (first sector, sectors).
+pub fn window() -> Option<(u64, u64)> {
+    *WINDOW.lock()
+}
+
+fn in_window(sector: u64, len: usize) -> Result<Option<u64>, &'static str> {
+    let Some((first, count)) = window() else { return Ok(None) };
+    let n = (len / SECTOR) as u64;
+    if sector.checked_add(n).is_none_or(|end| end > count) {
+        return Err("sector out of range");
+    }
+    Ok(Some(first + sector))
+}
+
 fn ram_range(sector: u64, len: usize, total: usize) -> Result<core::ops::Range<usize>, &'static str> {
     let start = (sector as usize).checked_mul(SECTOR).ok_or("sector out of range")?;
     let end = start.checked_add(len).ok_or("sector out of range")?;
@@ -368,6 +391,10 @@ pub fn read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         return Ok(());
     }
     #[cfg(target_arch = "x86_64")]
+    if let Some(at) = in_window(sector, buf.len())? {
+        return crate::nvme::read(at, buf).unwrap_or(Err("no disk"));
+    }
+    #[cfg(target_arch = "x86_64")]
     if let Some(r) = crate::nvme::read(sector, buf) {
         return r;
     }
@@ -389,6 +416,10 @@ pub fn write(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
         return Ok(());
     }
     #[cfg(target_arch = "x86_64")]
+    if let Some(at) = in_window(sector, buf.len())? {
+        return crate::nvme::write_any(at, buf);
+    }
+    #[cfg(target_arch = "x86_64")]
     if let Some(r) = crate::nvme::write(sector, buf) {
         return r;
     }
@@ -400,7 +431,7 @@ pub fn writable() -> bool {
     if DISK.lock().is_some() {
         return DISK.lock().as_ref().is_some_and(|d| !d.read_only);
     }
-    if ram_disk() {
+    if ram_disk() || window().is_some() {
         return true;
     }
     #[cfg(target_arch = "x86_64")]
@@ -415,6 +446,9 @@ pub fn sectors() -> Option<u64> {
     }
     if let Some(r) = RAM.lock().as_ref() {
         return Some((r.len() / SECTOR) as u64);
+    }
+    if let Some((_, count)) = window() {
+        return Some(count);
     }
     #[cfg(target_arch = "x86_64")]
     return crate::nvme::sectors();
