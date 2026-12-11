@@ -1782,13 +1782,22 @@ PY
     expect "^INSTALL PLAN WHOLE <disk>: the disk's name is typed to confirm it"
     expect "^  1. Erase everything on disk NVMe (20.0 GiB)"
     expect "^  5. Make a new GPT table, EFI 512 MiB and \"Neo\" 19.4 GiB"
-    input='install plan\rinstall do\rdualboot\rdualboot script\rtype ram:install-undo.txt\rendcli\r'
+    input='install plan\rinstall do\rinstall do nvme\rinstall check\rdualboot list\rdualboot windows\rdualboot\rdualboot script\rtype ram:install-undo.txt\rendcli\r'
     boot "neo.shell"
     input=""
     extra=""
     diskdev="-device virtio-blk-pci,drive=d0,disable-modern=on"
     [ "$status" -eq 33 ] || fail "DUALBOOT: exit status $status, expected 33"
-    expect "^The Installer does not write to a disk yet"
+    # Steps 674 to 683: this disk has no backup GPT at its end, so the
+    # kernel refuses to write (and there are no install files and no UEFI
+    # with QEMU's -kernel anyway; the whole round trip runs from the ISO
+    # under UEFI in test-usb-x86_64.sh).
+    expect "^Nothing was written. To have the Installer do this, type the disk's name: INSTALL DO NVMe"
+    expect "^The Installer did nothing: the backup GPT at the end of the disk differs from the first"
+    expect "^Neo is not installed on this PC's disks"
+    expect "^UEFI: not started by UEFI"
+    expect "^Neo was not started by UEFI (BIOS, or QEMU's -kernel)"
+    expect "^Cannot restart into Windows: no UEFI here"
     expect "^  NVMe partition EFI 1: Windows Boot Manager"
     expect "^  NVMe partition EFI 1: Linux ubuntu"
     expect "^  2. Neo in the Windows boot menu (bcdedit): only with Secure Boot off"

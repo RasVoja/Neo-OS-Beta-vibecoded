@@ -44,10 +44,13 @@ mod pci;
 mod sync;
 mod syscheck;
 
+#[cfg(target_arch = "x86_64")]
+mod efi;
 mod elf;
 mod exfat;
 mod fat;
 mod input;
+mod install;
 mod iostat;
 mod ipc;
 mod irq;
@@ -294,8 +297,10 @@ fn init_bootfs(range: Option<(u64, u64)>) {
 }
 
 /// Looks for a disk and reports it: a virtio disk, or on a PC an NVMe disk
-/// when there is no virtio one.
-fn init_disk() {
+/// when there is no virtio one. With `neo.root=<GUID>` (an installed Neo,
+/// step 677) DH0: is the Neo partition of the NVMe disk.
+#[cfg_attr(not(target_arch = "x86_64"), allow(unused_variables))]
+fn init_disk(cmdline: &str) {
     match virtio_blk::init() {
         Some(Ok(sectors)) => {
             kprintln!("Disk: virtio, {} sectors ({} KiB)", sectors, sectors * virtio_blk::SECTOR as u64 / 1024)
@@ -324,6 +329,19 @@ fn init_disk() {
                         if q == 1 { "" } else { "s" },
                         nvme::max_transfer() / 1024
                     );
+                    match install::find_root(cmdline) {
+                        Some(Ok((first, count, number))) if !nvme::writable() => {
+                            virtio_blk::set_window(first, count);
+                            kprintln!(
+                                "DH0: is the Neo partition (partition {} of the NVMe disk, {} MiB); the rest of the disk stays read only.",
+                                number,
+                                count * nvme::SECTOR as u64 >> 20
+                            );
+                            return;
+                        }
+                        Some(Err(e)) => kprintln!("neo.root: {}.", e),
+                        _ => {}
+                    }
                     if !nvme::writable() {
                         virtio_blk::enable_ram_disk();
                         kprintln!(

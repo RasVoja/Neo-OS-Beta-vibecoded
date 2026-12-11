@@ -672,15 +672,35 @@ pub fn install(shell: &Shell, arg: &str) {
     if first.eq_ignore_ascii_case("plan") {
         first = words.next().unwrap_or("beside");
     }
-    if first.eq_ignore_ascii_case("do") || first.eq_ignore_ascii_case("uradi") {
-        println!(
-            "{}",
-            tr(
-                "Instalacija još ne piše na disk: plan se prvo proverava na pravom računaru (REAL-PC-TEST 4ao). INSTALL PLAN kaže šta bi uradila.",
-                "The Installer does not write to a disk yet: the plan is checked on a real PC first (REAL-PC-TEST 4ao). INSTALL PLAN says what it would do."
-            )
-        );
+    // INSTALL UNDO <disk> and INSTALL CHECK go straight to the kernel
+    // (steps 680 and 681).
+    if first.eq_ignore_ascii_case("undo") || first.eq_ignore_ascii_case("vrati") {
+        let Some(name) = words.next() else {
+            println!(
+                "{}",
+                tr(
+                    "INSTALL UNDO <disk>: ime diska se kuca da bi se potvrdilo (INSTALL CHECK ga pokazuje).",
+                    "INSTALL UNDO <disk>: the disk's name is typed to confirm it (INSTALL CHECK shows it)."
+                )
+            );
+            return;
+        };
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("undo ");
+        line.push(name);
+        kernel_install(line.as_str(), "");
         return;
+    }
+    if first.eq_ignore_ascii_case("check") || first.eq_ignore_ascii_case("proveri") {
+        kernel_install("check", "");
+        return;
+    }
+    // INSTALL DO <disk> (step 674): the plan beside the other systems,
+    // carried out once the disk's name is typed.
+    let doit = first.eq_ignore_ascii_case("do") || first.eq_ignore_ascii_case("uradi");
+    let typed = if doit { words.next() } else { None };
+    if doit {
+        first = "beside";
     }
     let mut disks = [Disk::default(); MAX_DISKS];
     let n = disk_map(&mut disks);
@@ -690,6 +710,7 @@ pub fn install(shell: &Shell, arg: &str) {
     }
     let whole = first.eq_ignore_ascii_case("whole") || first.eq_ignore_ascii_case("ceo");
     let mut plan = Plan::new();
+    let mut chosen: Option<(u64, u64)> = None;
     let d = if whole {
         let Some(name) = words.next() else {
             println!(
@@ -739,6 +760,7 @@ pub fn install(shell: &Shell, arg: &str) {
             Some((k, at, len)) if len >= LEAST => {
                 let d = &disks[k];
                 let size = len.min(MOST);
+                chosen = Some((at, size));
                 plan.line(
                     tr("Napravi \"Neo\"", "Make \"Neo\"").as_str(),
                     format_args!(
@@ -751,6 +773,16 @@ pub fn install(shell: &Shell, arg: &str) {
                     ),
                 );
                 d
+            }
+            _ if disks[..n].iter().any(|d| d.has("neo")) => {
+                println!(
+                    "{}",
+                    tr(
+                        "Neo je već instaliran na ovom računaru (INSTALL CHECK; INSTALL UNDO <disk> ga uklanja).",
+                        "Neo is already installed on this computer (INSTALL CHECK; INSTALL UNDO <disk> takes it away)."
+                    )
+                );
+                return;
             }
             _ => {
                 let free = best.map_or(0, |b| b.2);
@@ -853,16 +885,93 @@ pub fn install(shell: &Shell, arg: &str) {
     undo.line("remove the Windows boot menu entry (neo-dual-boot.cmd remove)", format_args!(""));
     let ok1 = shell.put("ram:install-plan.txt", plan.bytes());
     let ok2 = shell.put("ram:install-undo.txt", undo.bytes());
-    if ok1 && ok2 {
+    if !doit {
+        if ok1 && ok2 {
+            println!(
+                "{}",
+                tr(
+                    "Plan je u RAM:install-plan.txt, zapis za vraćanje u RAM:install-undo.txt. INSTALL DO <disk> ga izvršava (ime diska se kuca kao potvrda).",
+                    "The plan is in RAM:install-plan.txt, the undo record in RAM:install-undo.txt. INSTALL DO <disk> carries it out (the disk's name is typed to confirm)."
+                )
+            );
+        }
+        return;
+    }
+    // Step 674: the disk's name, typed, is the yes.
+    if !typed.is_some_and(|t| t.eq_ignore_ascii_case(d.name())) {
+        println!(
+            "{} INSTALL DO {}",
+            tr(
+                "Ništa nije zapisano. Da bi Instalacija ovo uradila, otkucaj ime diska:",
+                "Nothing was written. To have the Installer do this, type the disk's name:"
+            ),
+            d.name()
+        );
+        return;
+    }
+    let (Some((at, size)), Some(e)) = (chosen, esp) else {
         println!(
             "{}",
             tr(
-                "Plan je u RAM:install-plan.txt, zapis za vraćanje u RAM:install-undo.txt. INSTALL DO će ga izvršiti kad se proveri na pravom PC-ju.",
-                "The plan is in RAM:install-plan.txt, the undo record in RAM:install-undo.txt. INSTALL DO will carry it out once it is checked on a real PC."
+                "Instalacija pored drugog sistema traži GPT disk sa EFI particijom (UEFI). Ovaj disk je nema; INSTALL DO zato ne piše ništa.",
+                "Installing beside another system needs a GPT disk with an EFI partition (UEFI). This disk has none, so INSTALL DO writes nothing."
             )
         );
+        return;
+    };
+    println!(
+        "{}",
+        tr(
+            "Instalacija još jednom proverava plan, pa piše na disk (ne gasi računar):",
+            "The Installer checks the plan once more, then writes to the disk (do not switch off):"
+        )
+    );
+    let mut line = neo_rt::lang::Txt::new();
+    let _ = core::fmt::Write::write_fmt(&mut line, format_args!("do {} {} {} {}", d.name(), at, size, e.number));
+    let script = if d.windows() { WINDOWS_SCRIPT } else { "" };
+    kernel_install(line.as_str(), script);
+}
+
+/// Hands `line` (and the Windows script) to the kernel's Installer and
+/// prints its answer, in Serbian too (steps 674 to 681).
+fn kernel_install(line: &str, script: &str) {
+    let mut buf = [0u8; 16384];
+    let n = line.len().min(255);
+    buf[..n].copy_from_slice(&line.as_bytes()[..n]);
+    // The script after one NUL; two NULs end it all.
+    let k = script.len().min(buf.len() - n - 4);
+    buf[n + 1..n + 1 + k].copy_from_slice(&script.as_bytes()[..k]);
+    let text = hw_text(neo_rt::HW_INSTALL, &mut buf);
+    for l in text.lines() {
+        match l.strip_prefix("error ") {
+            Some(e) => println!("{} {}", tr("Instalacija nije uradila ništa:", "The Installer did nothing:"), e),
+            None => match KERNEL_LINES.iter().find(|p| p.0 == l) {
+                Some((en, sr)) => println!("{}", tr(sr, en)),
+                None => println!("{}", l),
+            },
+        }
     }
 }
+
+/// The kernel's Installer lines that matter most, in Serbian too (the rest
+/// stays as the kernel said it).
+const KERNEL_LINES: [(&str, &str); 6] = [
+        (
+            "Neo is installed. Take the stick out and restart; the firmware starts Neo first, and Neo's menu offers Windows.",
+            "Neo je instaliran. Izvadi stik i restartuj; firmver prvo pokreće Neo, a Neo meni nudi i Windows.",
+        ),
+        (
+            "Neo is not installed on this PC's disks (INSTALL PLAN, then INSTALL DO).",
+            "Neo nije instaliran na diskovima ovog računara (INSTALL PLAN, pa INSTALL DO).",
+        ),
+        ("Neo is not installed on this disk.", "Neo nije instaliran na ovom disku."),
+        ("UEFI: no Neo entry in the firmware's list.", "UEFI: Neo nije u spisku firmvera."),
+        (
+            "UEFI: not started by UEFI (the firmware's list cannot be read here).",
+            "UEFI: sistem nije pokrenut preko UEFI-ja (spisak firmvera se ovde ne čita).",
+        ),
+        ("No Neo entry in the firmware's list.", "Neo nije bio u spisku firmvera."),
+];
 
 /// Lines of text, built in place.
 struct Plan {
@@ -913,7 +1022,9 @@ powershell -NoProfile -Command \"try { if (Confirm-SecureBootUEFI) { exit 1 } el
 set SB=%errorlevel%\r
 for /f \"tokens=2 delims={}\" %%g in ('bcdedit /copy {bootmgr} /d \"Neo Boing Platinum OS\"') do set NEO={%%g}\r
 if \"%NEO%\"==\"\" (echo bcdedit could not make the entry. & mountvol S: /D & exit /b 1)\r
-bcdedit /set %NEO% path \\EFI\\neo\\grubx64.efi >nul\r
+set LOADER=\\EFI\\neo\\grubx64.efi\r
+if exist S:\\EFI\\neo\\shimx64.efi set LOADER=\\EFI\\neo\\shimx64.efi\r
+bcdedit /set %NEO% path %LOADER% >nul\r
 echo %NEO%> S:\\EFI\\neo\\bcd-id.txt\r
 if \"%SB%\"==\"1\" goto firmware\r
 rem Secure Boot off: Neo in the Windows boot menu itself.\r
@@ -946,6 +1057,45 @@ mountvol S: /D\r
 /// DUALBOOT [SCRIPT] (step 673): the systems found and the ways to start
 /// Neo without the firmware's boot key (F11, F8, F12).
 pub fn dualboot(shell: &Shell, arg: &str) {
+    let a = arg.trim();
+    if a.eq_ignore_ascii_case("list") || a.eq_ignore_ascii_case("spisak") {
+        uefi_list();
+        return;
+    }
+    if a.eq_ignore_ascii_case("windows") {
+        restart_into_windows();
+        return;
+    }
+    // DUALBOOT FIRST NEO|WINDOWS (step 683): which system the firmware starts
+    // by itself. Windows first keeps BitLocker's measurements as Windows
+    // expects them; Neo first shows Neo's menu, which offers Windows.
+    let mut w = a.split_whitespace();
+    if w.next().is_some_and(|x| x.eq_ignore_ascii_case("first") || x.eq_ignore_ascii_case("prvi")) {
+        let which = w.next().unwrap_or("");
+        let neo = which.eq_ignore_ascii_case("neo");
+        if !neo && !which.eq_ignore_ascii_case("windows") {
+            println!("DUALBOOT FIRST NEO | WINDOWS");
+            return;
+        }
+        let mut buf = [0u8; 256];
+        let ask: &[u8] = if neo { b"first neo" } else { b"first windows" };
+        buf[..ask.len()].copy_from_slice(ask);
+        let text = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut buf);
+        match text.trim().strip_prefix("first ") {
+            Some(n) => println!(
+                "{} Boot{} {}",
+                tr("Firmver sad prvo pokreće", "The firmware now starts first"),
+                n,
+                if neo { "(Neo)" } else { "(Windows)" }
+            ),
+            None => println!(
+                "{} {}",
+                tr("Redosled nije promenjen:", "The order was not changed:"),
+                text.trim().strip_prefix("error ").unwrap_or(text.trim())
+            ),
+        }
+        return;
+    }
     if arg.trim().eq_ignore_ascii_case("script") {
         // On a stick when one is in (to carry to Windows), else DH0:.
         let name =
@@ -1029,4 +1179,81 @@ pub fn dualboot(shell: &Shell, arg: &str) {
             "DUALBOOT SCRIPT writes neo-dual-boot.cmd (USB0: or DH0:), which picks 2, or 1 and 3, by itself. Linux: GRUB finds it (os-prober), and Neo's menu offers Linux."
         )
     );
+}
+
+/// DUALBOOT LIST (step 682): the firmware's own boot list, as `efibootmgr`
+/// or `bcdedit /enum firmware` show it, read through UEFI's runtime services.
+fn uefi_list() {
+    let mut buf = [0u8; 8192];
+    let text = hw_text(neo_rt::HW_UEFI_LIST, &mut buf);
+    let mut lines = text.lines();
+    let Some(head) = lines.next().filter(|h| h.starts_with("uefi")) else {
+        println!(
+            "{}",
+            tr(
+                "Neo nije pokrenut preko UEFI-ja (BIOS, ili QEMU sa -kernel): spisak firmvera se ne može pročitati.",
+                "Neo was not started by UEFI (BIOS, or QEMU's -kernel): the firmware's list cannot be read."
+            )
+        );
+        return;
+    };
+    let field = |k: &str| head.split(' ').find_map(|w| w.strip_prefix(k)).unwrap_or("?");
+    println!(
+        "{} Secure Boot: {}; {}: {}",
+        tr("UEFI spisak za pokretanje.", "The UEFI boot list."),
+        field("secure="),
+        tr("sledeći put jednom", "next time once"),
+        field("next=")
+    );
+    for l in lines {
+        if let Some(e) = l.strip_prefix("error ") {
+            println!("  {}", e);
+            continue;
+        }
+        let Some(rest) = l.strip_prefix("entry ") else { continue };
+        let mut w = rest.splitn(4, ' ');
+        let (num, place, on, tail) =
+            (w.next().unwrap_or("?"), w.next().unwrap_or("0"), w.next().unwrap_or("?"), w.next().unwrap_or(""));
+        let (name, file) = tail.split_once('\t').unwrap_or((tail, ""));
+        let place = if place == "0" {
+            tr("van reda", "not in order")
+        } else {
+            let mut t = neo_rt::lang::Txt::new();
+            t.push(place);
+            t.push(".");
+            t
+        };
+        println!(
+            "  Boot{}  {:>10}  {}{}{}{}",
+            num,
+            place.as_str(),
+            name,
+            if file.is_empty() { "" } else { "  " },
+            file,
+            if on == "off" { tr("  (isključen)", "  (off)") } else { neo_rt::lang::Txt::new() }.as_str()
+        );
+    }
+}
+
+/// DUALBOOT WINDOWS (step 683): restart into Windows once (BootNext), the
+/// way Windows' "Restart into Neo" works the other way round.
+fn restart_into_windows() {
+    let mut buf = [0u8; 256];
+    let text = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut buf);
+    match text.trim().strip_prefix("next ") {
+        Some(n) => {
+            println!(
+                "{} Boot{}. {}",
+                tr("Sledeći start jednom: Windows,", "Next start, once: Windows,"),
+                n,
+                tr("Restartujem kroz firmver...", "Restarting through the firmware...")
+            );
+            let _ = neo_rt::restart_full(KEYBOARD);
+        }
+        None => println!(
+            "{} {}",
+            tr("Ne mogu da restartujem u Windows:", "Cannot restart into Windows:"),
+            text.trim().strip_prefix("error ").unwrap_or(text.trim())
+        ),
+    }
 }

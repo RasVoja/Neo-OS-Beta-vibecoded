@@ -50,4 +50,84 @@ run UEFI -drive if=pflash,format=raw,readonly=on,file="$code" -drive if=pflash,f
 grep -aq "Screen: boot loader.s framebuffer.* 1920x1080" "$log" || fail "UEFI: the screen is not 1920x1080"
 cp "$template" "$vars"
 run "UEFI, GOP only" -vga none -device ramfb -drive if=pflash,format=raw,readonly=on,file="$code" -drive if=pflash,format=raw,file="$vars"
+
+# Steps 674 to 683 (11 December 2026): the Installer writes, under UEFI.
+# The ISO (desk entry) installs Neo beside "Windows" on an NVMe disk like a
+# Windows PC's; the PC then starts from that disk alone through the
+# firmware's new boot entry, with DH0: on the Neo partition (a file written
+# there is still there at the next start); at last the ISO takes it all
+# away again (INSTALL UNDO) and the disk's tables are whole.
+image=$(./scripts/make-usb-image.sh 0)
+disk=$(mktemp)
+trap 'rm -f "$log" "$vars" "$disk"' EXIT
+./scripts/make-test-windows-disk.sh "$disk"
+cp "$template" "$vars"
+nvme="-drive file=$disk,format=raw,if=none,id=nv -device nvme,id=nvc,serial=neo1 -device nvme-ns,drive=nv,bus=nvc,nsid=1"
+typed() { # $1 = seconds before typing, $2 = lines (\r between), rest = QEMU options
+    wait=$1
+    keys=$2
+    shift 2
+    set +e
+    (sleep "$wait"; printf "$keys"; sleep 30; printf 'endcli\r') | timeout 150 qemu-system-x86_64 -machine q35 -m 1G \
+        -display none -serial stdio -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04 -smp 2 \
+        -drive if=pflash,format=raw,readonly=on,file="$code" -drive if=pflash,format=raw,file="$vars" \
+        $nvme "$@" >"$log" 2>&1
+    status=$?
+    set -e
+}
+expect() { grep -aq "$1" "$log" || { cat "$log"; fail "missing \"$1\""; }; }
+typed 15 'install do nvme\r' -cdrom "$image"
+echo "--- UEFI: INSTALL DO (exit $status)"
+grep -a "^\[#" "$log" || true
+[ "$status" -eq 33 ] || fail "INSTALL DO: exit status $status, expected 33"
+expect "^\[######..............\] 2/6 Boot files in \\\\EFI\\\\neo\\\\ (7 files"
+expect "^\[################....\] 5/6 Read back: both tables' CRCs and every file's SHA-256 match"
+expect "^\[####################\] 6/6 UEFI entry Boot[0-9A-F]* \"Neo Boing Platinum OS\" (\\\\EFI\\\\neo\\\\grubx64.efi), first in the order"
+expect "^Neo is installed."
+typed 15 'echo zdravo > dh0:install-test.txt\rinstall check\rdualboot list\rinstall undo nvme\r'
+echo "--- UEFI: started from the disk (exit $status)"
+grep -a "BdsDxe: starting\|Neo loader: starting\|DH0: is" "$log" || true
+[ "$status" -eq 33 ] || fail "start from the disk: exit status $status, expected 33"
+expect "BdsDxe: starting Boot[0-9A-F]* \"Neo Boing Platinum OS\""
+expect "^Neo loader: starting the installed Neo"
+expect "^DH0: is the Neo partition (partition 4 of the NVMe disk"
+expect "^Wrote 7 bytes to dh0:install-test.txt"
+expect "^  DH0: is on it now (Neo started from this disk)."
+expect "^    fortress  *[0-9]* KiB  same as this system"
+expect "^  Boot[0-9A-F]*  *1\.  Neo Boing Platinum OS"
+expect "^The Installer did nothing: Neo is running from this partition now"
+typed 15 'type dh0:install-test.txt\r'
+expect "^zdravo"
+# Neo is first in the firmware's order now: the stick is picked as with
+# the firmware's boot key (F11), by its boot index.
+typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,if=none,id=cd \
+    -device ide-cd,drive=cd,bus=ide.0,bootindex=0
+echo "--- UEFI: INSTALL UNDO from the ISO (exit $status)"
+[ "$status" -eq 33 ] || fail "INSTALL UNDO: exit status $status, expected 33"
+expect "^\\\\EFI\\\\neo\\\\ removed (7 files)"
+expect "^Partition 4 \"Neo\" ([0-9]* MiB) removed from both tables"
+# OVMF rebuilds its list when QEMU names a boot index, and may already
+# have dropped Neo's entry; either answer is right here.
+expect "^UEFI entry Boot[0-9A-F]* removed.\\|^No Neo entry in the firmware's list."
+expect "^Neo is not installed on this PC's disks"
+# Both GPT copies whole again, with the three partitions of "Windows".
+python3 - "$disk" <<'PY' || fail "the disk's tables are not whole after INSTALL UNDO"
+import struct, sys, zlib
+f = open(sys.argv[1], "rb")
+def table(lba):
+    f.seek(lba * 512)
+    h = bytearray(f.read(92))
+    crc = struct.unpack_from("<I", h, 16)[0]
+    struct.pack_into("<I", h, 16, 0)
+    assert h[:8] == b"EFI PART" and zlib.crc32(bytes(h)) == crc
+    alt, ent, n, size, ecrc = struct.unpack_from("<Q", h, 32)[0], *struct.unpack_from("<QIII", h, 72)
+    f.seek(ent * 512)
+    e = f.read(n * size)
+    assert zlib.crc32(e) == ecrc
+    return alt, sum(1 for i in range(n) if any(e[i * size:i * size + 16]))
+alt, used = table(1)
+_, used2 = table(alt)
+assert used == used2 == 3, (used, used2)
+print("GPT whole: 3 partitions in both copies")
+PY
 echo "USB IMAGE TEST PASSED"

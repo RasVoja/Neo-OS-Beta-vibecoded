@@ -598,6 +598,31 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ap. The Installer writes: Neo on your disk beside Windows, the UEFI entry, start from the disk, undo (11 December 2026, steps 674 to 683)
+
+**This list writes to your NVMe disk** (only items 6 and later, and only after you type the disk's name). Before you start: in Windows, make a backup you trust, and if BitLocker is on (`manage-bde -status` in an administrator window, or Settings › Privacy & security › Device encryption) **write down the BitLocker recovery key** or suspend BitLocker for one restart (`manage-bde -protectors -disable C: -RebootCount 3`). Starting Windows through another loader can make BitLocker ask for its key once. Make room first: Windows Disk Management › C: › *Shrink Volume* by 64 GB (16 GB at least). Takes about 30 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Start from the stick: the ISO with Secure Boot **off**, or the Secure Boot image (`...-secureboot.img`) with Secure Boot **on** and the key enrolled | the desk as always |
+| 2 | `PART` | your disk's bar with the free space you made (*free, from ...*); photo |
+| 3 | `INSTALL PLAN` | *Make "Neo" ... in the free space of disk NVMe*, *Copy Neo's boot files ... \EFI\neo\*, *Add a UEFI boot entry*, *Add Neo to the Windows boot menu*; photo |
+| 4 | `INSTALL DO` (without the disk's name) | *Nothing was written. To have the Installer do this, type the disk's name: INSTALL DO NVMe* |
+| 5 | `INSTALL CHECK` | *Neo is not installed on this PC's disks*, and the UEFI line |
+| 6 | `INSTALL DO NVMe` | six lines with a bar, 1/6 to 6/6: old tables kept, boot files in \EFI\neo\, the Neo partition, *Partition N "Neo" in both copies of the GPT*, *Read back: ... match*, *UEFI entry Boot#### ... first in the order*; then *Neo is installed*; **photo please**. Any line *The Installer did nothing: ...*: photo, and nothing was written |
+| 7 | `INSTALL CHECK`, then `DUALBOOT LIST` (or Neo › *Installed Neo (check)*, *UEFI boot list*) | the Neo partition *a Neo disk*, the files *same as this system*, *neo.cfg: neo.root=...*; the firmware's list with *Neo Boing Platinum OS* at place 1 and *Windows Boot Manager* below; photo |
+| 8 | Take the stick out, restart | the firmware starts **Neo from the disk**: *Neo loader: starting the installed Neo*, a menu 1 to 4 (4 = Windows) for 3 seconds, then the desk; tell me if the firmware goes straight to Windows |
+| 9 | `BOOTLOG partition`, `INSTALL CHECK` | *DH0: is the Neo partition (partition N of the NVMe disk, ... MiB)*; *DH0: is on it now* |
+| 10 | `ECHO zdravo > DH0:proba.txt`, restart, `TYPE DH0:proba.txt` | *zdravo*: Neo keeps your files on its own partition now |
+| 11 | Restart; in the loader's menu press **4** | Windows starts (BitLocker may ask for its key once, see above) |
+| 12 | In Windows as administrator: `mountvol S: /S`, then `S:\EFI\neo\neo-dual-boot.cmd` | Secure Boot off: *Neo is in the Windows boot menu*; on: *Neo is in the firmware boot list*. **Not yet tested on Windows 10 or 11: photo of every line please.** `neo-dual-boot.cmd remove` takes it back |
+| 13 | Back in Neo: `DUALBOOT WINDOWS` (or Neo › *Restart into Windows*) | *Next start, once: Windows*; the PC restarts into Windows once, then Neo is first again |
+| 14 | `DUALBOOT FIRST WINDOWS`, restart; then from the stick or F11 `DUALBOOT FIRST NEO` | Windows starts by itself; then Neo again (use Windows first if BitLocker keeps asking) |
+| 15 | `INSTALL UNDO NVMe` from the installed Neo | *Neo is running from this partition now: start Neo from the stick to take it away* |
+| 16 | Only if you want Neo gone: start from the stick, `INSTALL UNDO NVMe`, then `PART` | *\EFI\neo\ removed*, *Partition N "Neo" ... removed from both tables*, *UEFI entry ... removed*; PART shows the free space again; Windows starts as before |
+
+Same as a list: 1) start from the stick; 2) PART (photo); 3) INSTALL PLAN (photo); 4) INSTALL DO without a name; 5) INSTALL CHECK; 6) INSTALL DO NVMe (photo); 7) INSTALL CHECK, DUALBOOT LIST (photo); 8) restart without the stick: Neo from the disk; 9) BOOTLOG partition, INSTALL CHECK; 10) a file on DH0: survives a restart; 11) loader menu 4 starts Windows; 12) neo-dual-boot.cmd in Windows (photo of every line); 13) DUALBOOT WINDOWS; 14) DUALBOOT FIRST WINDOWS and NEO; 15) INSTALL UNDO refuses from the disk; 16) optional: INSTALL UNDO from the stick.
+
 ## 4ao. This computer, drivers, partitions, the install plan, dual boot with Windows and Linux, accessibility (11 December 2026, steps 229 to 232, 673, 150 to 154)
 
 No stick needed (one helps for items 9 and 10). **Nothing in this list writes to your NVMe disk**: PART, INSTALL PLAN and DUALBOOT only read. Takes about 15 minutes.

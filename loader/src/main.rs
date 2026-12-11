@@ -358,12 +358,17 @@ fn mb2_kind(t: MemoryType) -> u32 {
     }
 }
 
-fn menu(default: &'static str, quick: bool) -> &'static str {
+fn menu(default: &'static str, quick: bool, windows: bool) -> &'static str {
     println!("Neo Boing Platinum OS Lite");
     println!("  1  desk (default)");
     println!("  2  text only (no desk, shows the boot log)");
     println!("  3  boot self-test");
-    println!("Starting {} in 3 seconds; press 1, 2 or 3.", default);
+    if windows {
+        println!("  4  Windows (on this PC's disk)");
+        println!("Starting {} in 3 seconds; press 1, 2, 3 or 4.", default);
+    } else {
+        println!("Starting {} in 3 seconds; press 1, 2 or 3.", default);
+    }
     let mut chosen = default;
     if quick {
         return chosen;
@@ -384,6 +389,10 @@ fn menu(default: &'static str, quick: bool) -> &'static str {
                     chosen = "neo.test";
                     break 'wait;
                 }
+                '4' if windows => {
+                    chosen = "windows";
+                    break 'wait;
+                }
                 _ => {}
             }
         }
@@ -392,10 +401,84 @@ fn menu(default: &'static str, quick: bool) -> &'static str {
     chosen
 }
 
+/// The files the Installer copies to `\EFI\neo\` (steps 675 and 678),
+/// passed on to Fortress as Multiboot2 modules after the boot image:
+/// (module name, path when installed, path on the Secure Boot stick).
+const INSTALL_FILES: [(&str, &uefi::CStr16, &uefi::CStr16); 4] = [
+    ("install:grubx64.efi", cstr16!(r"\EFI\neo\grubx64.efi"), cstr16!(r"\EFI\BOOT\grubx64.efi")),
+    ("install:shimx64.efi", cstr16!(r"\EFI\neo\shimx64.efi"), cstr16!(r"\EFI\BOOT\BOOTX64.EFI")),
+    ("install:mmx64.efi", cstr16!(r"\EFI\neo\mmx64.efi"), cstr16!(r"\EFI\BOOT\mmx64.efi")),
+    ("install:neo-secure-boot.der", cstr16!(r"\EFI\neo\neo-secure-boot.der"), cstr16!(r"\neo-secure-boot.der")),
+];
+
+/// The Windows Boot Manager, on the EFI partition the loader is on.
+const WINDOWS: &uefi::CStr16 = cstr16!(r"\EFI\Microsoft\Boot\bootmgfw.efi");
+
+/// Starts the Windows Boot Manager from the loader's own partition (its
+/// full device path, so it finds its BCD store). With Secure Boot on the
+/// firmware checks Microsoft's signature, as it always does.
+fn start_windows() -> Result<(), &'static str> {
+    use uefi::boot::{LoadImageSource, OpenProtocolAttributes, OpenProtocolParams};
+    use uefi::proto::device_path::DevicePath;
+    use uefi::proto::loaded_image::LoadedImage;
+    use uefi::proto::BootPolicy;
+    let me = boot::image_handle();
+    let device = boot::open_protocol_exclusive::<LoadedImage>(me)
+        .ok()
+        .and_then(|l| l.device())
+        .ok_or("cannot find the loader's own partition")?;
+    let dp = unsafe {
+        boot::open_protocol::<DevicePath>(
+            OpenProtocolParams { handle: device, agent: me, controller: None },
+            OpenProtocolAttributes::GetProtocol,
+        )
+    }
+    .map_err(|_| "the partition has no device path")?;
+    // The partition's nodes, then the file, then the end.
+    let mut bytes: Vec<u8> = Vec::new();
+    let mut p = dp.as_ffi_ptr() as *const u8;
+    loop {
+        let (kind, sub) = unsafe { (*p, *p.add(1)) };
+        let len = unsafe { u16::from_le_bytes([*p.add(2), *p.add(3)]) } as usize;
+        if kind == 0x7F && sub == 0xFF || len < 4 || bytes.len() > 4096 {
+            break;
+        }
+        bytes.extend_from_slice(unsafe { core::slice::from_raw_parts(p, len) });
+        p = unsafe { p.add(len) };
+    }
+    let file: Vec<u16> = WINDOWS.as_slice_with_nul().iter().map(|c| u16::from(*c)).collect();
+    bytes.extend_from_slice(&[4, 4]);
+    bytes.extend_from_slice(&((4 + 2 * file.len()) as u16).to_le_bytes());
+    file.iter().for_each(|u| bytes.extend_from_slice(&u.to_le_bytes()));
+    bytes.extend_from_slice(&[0x7F, 0xFF, 4, 0]);
+    let full: &DevicePath = bytes.as_slice().try_into().map_err(|_| "bad device path")?;
+    println!("Neo loader: starting Windows.");
+    let image = boot::load_image(
+        me,
+        LoadImageSource::FromDevicePath { device_path: full, boot_policy: BootPolicy::ExactMatch },
+    )
+    .map_err(|_| "the firmware would not load the Windows Boot Manager")?;
+    boot::start_image(image).map_err(|_| "the Windows Boot Manager stopped")?;
+    Ok(())
+}
+
 fn run() -> Result<(), &'static str> {
     let mut fs = FileSystem::new(boot::get_image_file_system(boot::image_handle()).map_err(|_| "no file system")?);
-    let kernel = fs.read(cstr16!(r"\boot\fortress")).map_err(|_| "cannot read \\boot\\fortress")?;
-    let bootfs = fs.read(cstr16!(r"\boot\bootfs.tar")).map_err(|_| "cannot read \\boot\\bootfs.tar")?;
+    // Installed on a disk (step 678): Fortress and the boot image live in
+    // \EFI\neo\ beside the loader, and neo.cfg names the Neo partition.
+    // On the stick they are in \boot\.
+    let installed = fs.try_exists(cstr16!(r"\EFI\neo\fortress")).unwrap_or(false);
+    let (kpath, bpath) = if installed {
+        (cstr16!(r"\EFI\neo\fortress"), cstr16!(r"\EFI\neo\bootfs.tar"))
+    } else {
+        (cstr16!(r"\boot\fortress"), cstr16!(r"\boot\bootfs.tar"))
+    };
+    let kernel = fs.read(kpath).map_err(|_| "cannot read fortress")?;
+    let bootfs = fs.read(bpath).map_err(|_| "cannot read bootfs.tar")?;
+    let cfg = if installed { fs.read(cstr16!(r"\EFI\neo\neo.cfg")).ok() } else { None };
+    if installed {
+        println!("Neo loader: starting the installed Neo (\\EFI\\neo\\).");
+    }
     // An optional `\boot\default.txt` names the entry started when no key is pressed (the tests use it).
     let default = fs.read(cstr16!(r"\boot\default.txt")).ok().and_then(|b| {
         let line = core::str::from_utf8(&b).ok()?.lines().next()?.trim();
@@ -409,14 +492,44 @@ fn run() -> Result<(), &'static str> {
     println!("Neo loader: Secure Boot is {}.", sb);
     let checked = check("boot/fortress", &kernel, sums::FORTRESS)? & check("boot/bootfs.tar", &bootfs, sums::BOOTFS)?;
     let chain = Chain { secure_boot: sb, checked };
-    let entry_name = menu(default.unwrap_or("neo.shell"), default.is_some());
+    // Installed beside Windows (step 678): the menu offers the Windows Boot
+    // Manager on the same EFI partition, so no firmware key (F11) is needed.
+    let windows = installed && fs.try_exists(WINDOWS).unwrap_or(false);
+    let entry_name = menu(default.unwrap_or("neo.shell"), default.is_some(), windows);
+    if entry_name == "windows" {
+        return start_windows();
+    }
     let mut line = alloc::string::String::from(entry_name);
     line.push_str(" neo.sb=");
     line.push_str(chain.secure_boot);
     line.push_str(if chain.checked { " neo.signed=ok" } else { " neo.signed=none" });
+    // neo.cfg: words for Fortress (neo.root=<GUID>), letters, digits, '.', '=' and '-' only.
+    if let Some(words) = cfg.as_deref().and_then(|b| core::str::from_utf8(b).ok()) {
+        for w in words.split_whitespace() {
+            if w.bytes().all(|c| c.is_ascii_alphanumeric() || matches!(c, b'.' | b'=' | b'-' | b'_')) {
+                line.push(' ');
+                line.push_str(w);
+            }
+        }
+    }
     let cmdline = line.as_str();
     let screen = find_screen();
     let acpi = rsdp();
+    // The Installer's files (step 675): Fortress itself, then the loader,
+    // the shim, its MOK manager and the public key when they are there.
+    let mut extras: Vec<(&str, *mut u8, usize)> = Vec::new();
+    let mut keep = |name: &'static str, data: &[u8]| -> Result<(), &'static str> {
+        let p = low_alloc(data.len()).map_err(|_| "no memory")?;
+        unsafe { core::ptr::copy_nonoverlapping(data.as_ptr(), p, data.len()) };
+        extras.push((name, p, data.len()));
+        Ok(())
+    };
+    keep("install:fortress", &kernel)?;
+    for (name, there, stick) in INSTALL_FILES {
+        if let Ok(data) = fs.read(if installed { there } else { stick }) {
+            keep(name, &data)?;
+        }
+    }
     let entry = load_kernel(&kernel)?;
     drop(kernel);
 
@@ -454,6 +567,21 @@ fn run() -> Result<(), &'static str> {
     w.u32(module as u32 + module_len as u32);
     w.bytes(b"bootfs\0");
     w.end_tag(t);
+    for (name, p, len) in &extras {
+        let t = w.tag(3);
+        w.u32(*p as u32);
+        w.u32(*p as u32 + *len as u32);
+        w.bytes(name.as_bytes());
+        w.u8(0);
+        w.end_tag(t);
+    }
+    // The UEFI system table (tag 12): Fortress reads and writes the
+    // firmware's boot entries through its runtime services (step 676).
+    if let Some(st) = uefi::table::system_table_raw() {
+        let t = w.tag(12);
+        w.u64(st.as_ptr() as u64);
+        w.end_tag(t);
+    }
     if let Some(s) = &screen {
         let t = w.tag(8);
         w.u64(s.addr);

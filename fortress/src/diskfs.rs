@@ -273,7 +273,7 @@ pub fn free_bytes() -> Result<u64, &'static str> {
 }
 
 /// A ustar header for a regular file.
-fn header(name: &str, size: u64, mode: u64, crc: Option<u32>) -> [u8; SECTOR] {
+pub(crate) fn header(name: &str, size: u64, mode: u64, crc: Option<u32>) -> [u8; SECTOR] {
     let mut h = [0u8; SECTOR];
     h[..name.len()].copy_from_slice(name.as_bytes());
     if let Some(c) = crc {

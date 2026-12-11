@@ -96,7 +96,7 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
         n => kprintln!("NUMA: {} memory nodes (SRAT); MEM NUMA shows them.", n),
     }
 
-    init_disk();
+    init_disk(info.cmdline());
     // Sound (step 146): an HD Audio controller, its codecs and the way out.
     match hda::init() {
         Some(text) => {

@@ -706,6 +706,35 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         33 => Some(crate::sensors::text()),
         // The disk map for the installer and dual boot (steps 230, 231, 673).
         34 => Some(crate::mounts::disk_map()),
+        // INSTALL DO, UNDO and CHECK (steps 674 to 681): the plan's words,
+        // then after a NUL the Windows script, may fill the buffer.
+        35 => {
+            // Checked above: mapped and the program's own.
+            let b = unsafe { core::slice::from_raw_parts(buf as *const u8, len as usize) };
+            let end = b.windows(2).position(|w| w == [0, 0]).unwrap_or(b.len());
+            Some(crate::install::run(core::str::from_utf8(&b[..end]).unwrap_or("")))
+        }
+        // The firmware's boot list (step 682) and the restart into Windows (683).
+        #[cfg(target_arch = "x86_64")]
+        36 => Some(crate::efi::list_text()),
+        #[cfg(target_arch = "x86_64")]
+        37 if args().starts_with("first ") => Some(match crate::efi::put_first(args().ends_with("neo")) {
+            Ok(n) => alloc::format!("first {:04X}\n", n),
+            Err(e) => alloc::format!("error {}\n", e),
+        }),
+        #[cfg(target_arch = "x86_64")]
+        37 => Some(match crate::efi::windows_entry() {
+            Some(n) => match crate::efi::set_boot_next(n) {
+                Ok(()) => alloc::format!("next {:04X}\n", n),
+                Err(e) => alloc::format!("error {}\n", e),
+            },
+            None if !crate::efi::available() => alloc::string::String::from("error no UEFI here\n"),
+            None => alloc::string::String::from("error the firmware has no Windows Boot Manager entry\n"),
+        }),
+        #[cfg(not(target_arch = "x86_64"))]
+        36 => Some(alloc::string::String::from("none\n")),
+        #[cfg(not(target_arch = "x86_64"))]
+        37 => Some(alloc::string::String::from("error UEFI boot entries on ARM come later (AMD64 first)\n")),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]

@@ -162,9 +162,32 @@ fn raw_write(dev: Dev, block: u64, buf: &[u8]) -> Result<(), &'static str> {
         Dev::Usb(id) => {
             crate::usbstore::write(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf)
         }
+        // The PC's own disk is written only by the Installer (steps 674
+        // to 680), and only where its plan says: the partition tables, the
+        // new Neo partition and the EFI partition.
         #[cfg(target_arch = "x86_64")]
-        Dev::Nvme | Dev::NvmeNs(_) => Err("the disk is read-only"),
+        Dev::Nvme => {
+            let (a, b) = (block * 512, block * 512 + buf.len() as u64);
+            if !INSTALL_ALLOW.lock().iter().any(|&(s, e)| s <= a && b <= e) {
+                return Err("the disk is read-only");
+            }
+            crate::nvme::write_any(block, buf)
+        }
+        #[cfg(target_arch = "x86_64")]
+        Dev::NvmeNs(_) => Err("the disk is read-only"),
     }
+}
+
+/// Byte ranges of the PC's own disk the Installer may write while it works
+/// (empty otherwise: the disk is read only).
+static INSTALL_ALLOW: SpinLock<Vec<(u64, u64)>> = SpinLock::new(Vec::new());
+
+/// Opens these byte ranges of the PC's disk for the Installer; an empty
+/// list closes it again.
+pub fn install_allow(ranges: &[(u64, u64)]) {
+    let mut a = INSTALL_ALLOW.lock();
+    a.clear();
+    a.extend_from_slice(ranges);
 }
 
 fn micros() -> u64 {
@@ -401,6 +424,8 @@ fn gpt_kind(t: &[u8]) -> &'static str {
         0x4F68BCE3 => "Linux root (x86-64)",
         0x7C3457EF => "Apple APFS",
         0x48465300 => "Apple HFS+",
+        // Neo's own partition (step 674): B0C8A6E2-6E65-4F00-8A1B-4E424F534C54.
+        0xB0C8A6E2 => "Neo",
         _ => "other",
     }
 }

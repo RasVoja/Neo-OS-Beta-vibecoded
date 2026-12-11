@@ -88,6 +88,35 @@ The owner asked (11 December 2026): *"Maximum dual boot support with Windows and
 
 **Inspired by (platform, year):** EasyBCD (NeoSmart, 2006), Windows `bcdedit` and `{fwbootmgr}` (Windows Vista, 2007; UEFI from Windows 8, 2012), Boot Camp's *Startup Disk* restart (macOS, 2006), rEFInd (2012), GRUB os-prober (2000s).
 
+## The writing part: `INSTALL DO`, the UEFI entry, starting from the disk, `INSTALL UNDO` (steps 674 to 683, 11 December 2026)
+
+**Status: coded and tested in QEMU (UEFI, with and without Secure Boot); NOT YET TESTED on a real PC or with a real Windows 10 or 11** (REAL-PC-TEST 4ap).
+
+| Command | What it does |
+| --- | --- |
+| `INSTALL DO <disk>` | the plan of `INSTALL PLAN`, carried out once the disk's name is typed: the Neo partition in the free space, Neo's files in `\EFI\neo\`, the UEFI entry first in the order, a progress bar of six steps, then everything read back |
+| `INSTALL CHECK` | the tables, the Neo partition, every file against this system (SHA-256), `neo.cfg`, the UEFI entry |
+| `INSTALL UNDO <disk>` | takes away only what was added; from the stick, never from the installed Neo |
+| `DUALBOOT LIST` | the firmware's own boot list |
+| `DUALBOOT WINDOWS` | restarts into Windows once (`BootNext`) |
+| `DUALBOOT FIRST NEO` or `WINDOWS` | which system the firmware starts by itself |
+
+**What lands where:**
+
+| Place | What |
+| --- | --- |
+| New GPT partition *Neo*, type `B0C8A6E2-6E65-4F00-8A1B-4E424F534C54` | DH0: of the installed Neo (a Neo disk; Windows gives it no letter) |
+| `\EFI\neo\` on the EFI partition | `grubx64.efi` (the Neo loader), `fortress`, `bootfs.tar`, `neo.cfg` (`neo.root=<GUID>`), `undo.txt`, `gpt-before.bin`, `neo-dual-boot.cmd`; with Secure Boot also `shimx64.efi`, `mmx64.efi`, `neo-secure-boot.der` |
+| The firmware's list | `Boot####` *Neo Boing Platinum OS*, starting `\EFI\neo\shimx64.efi` (Secure Boot) or `\EFI\neo\grubx64.efi`, first in `BootOrder` |
+
+**Safety:** the kernel checks the plan again before writing; the PC's disk is read only except for the byte ranges of this plan (the tables, the new partition, the EFI partition), so Windows' partitions cannot be written even by a mistake in the code; the backup table is written before the primary; nothing of Windows' (`\EFI\Microsoft\`, its partitions) is changed.
+
+**BitLocker:** starting Windows through another loader (Neo's menu item 4) changes what the TPM measures, so BitLocker may ask for its recovery key once. Have the key at hand, or keep Windows first (`DUALBOOT FIRST WINDOWS`) and start Neo with the firmware's key or `neo-dual-boot.cmd restart`.
+
+**Next:** a whole disk and MBR disks, AHCI (SATA) disks, keeping Neo first after a Windows update with a one-click fix, the installer as a desk window.
+
+**Inspired by (platform, year):** the Haiku Installer (2000s), Ubuntu's *Install alongside* (2009), GPT fdisk (2009), efibootmgr (Linux, 2001), `bcdedit` (Windows Vista, 2007), rEFInd (2012), Boot Camp (macOS, 2006).
+
 ## Renewal, the Grunch way: one window, one button (added 29 November 2026)
 
 Renewal (signed A/B updates with one-click return) already exists in the plan. This gives it a face that anyone can use:
