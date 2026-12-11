@@ -20,12 +20,20 @@ if [ "$kind" = secureboot ]; then
     cp /usr/lib/shim/shimx64.efi.signed "$dir/shimx64.efi"
     cp /usr/lib/shim/mmx64.efi "$dir/mmx64.efi"
     cp "$keys/neo-sb.der" "$dir/neo-secure-boot.der"
-    bootfs=$(./scripts/make-bootfs.sh x86_64)
+    # The very files on the Secure Boot image (make-bootfs.sh is not byte
+    # for byte the same twice, and the signed loader carries their sums).
+    img=target/neo-lite-x86_64-secureboot.img
+    mcopy -o -i "$img@@1048576" ::/boot/bootfs.tar "$dir/bootfs-sb.tar"
+    mcopy -o -i "$img@@1048576" ::/boot/fortress "$dir/fortress"
+    mcopy -o -i "$img@@1048576" ::/EFI/BOOT/grubx64.efi "$dir/grubx64.efi"
+    mv "$dir/bootfs-sb.tar" "$dir/bootfs-sb"
+    bootfs="$dir/bootfs-sb"
 else
     cp target/usb-x86_64/boot/install/grubx64.efi "$dir/grubx64.efi"
     bootfs=target/usb-x86_64/boot/bootfs.tar
 fi
 cp "${bootfs:?run make-usb-image.sh first}" "$dir/bootfs.tar"
+rm -f "$dir/bootfs-sb"
 # The loader must carry the sums of this Fortress and boot image (step 657).
 for f in fortress bootfs.tar; do
     sum=$(sha256sum "$dir/$f" | cut -d' ' -f1)
