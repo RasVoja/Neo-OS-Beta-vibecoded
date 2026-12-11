@@ -1266,7 +1266,7 @@ fn my_at() -> i32 {
     MY0 + tile_off(1).1
 }
 const MW: i32 = TW;
-const MH: i32 = 158;
+const MH: i32 = 134;
 fn meter_at() -> Rect {
     (mx_at(), my_at(), MW, MH)
 }
@@ -1333,7 +1333,7 @@ fn number(n: u64, buf: &mut [u8; 20]) -> &str {
 
 /// A reading: label, value text, and a bar filled `part` of `whole`.
 fn gauge(s: &Screen, y: i32, label: &str, value: &[&str], part: u64, whole: u64) {
-    s.rect(mx_at() + 1, y, MW - 2, 34, pal().tile);
+    s.rect(mx_at() + 1, y, MW - 2, 30, pal().tile);
     s.text(mx_at() + 10, y, label, 1, pal().muted);
     let mut x = mx_at() + 54;
     for v in value {
@@ -1353,7 +1353,7 @@ fn gauge(s: &Screen, y: i32, label: &str, value: &[&str], part: u64, whole: u64)
 fn meter(s: &Screen) {
     let (mut a, mut b, mut c) = ([0u8; 20], [0u8; 20], [0u8; 20]);
     let cpu = CPU.load(Ordering::Relaxed);
-    gauge(s, my_at() + 28, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
+    gauge(s, my_at() + 24, "CPU", &[number(cpu, &mut a), " %"], cpu, 100);
     let (used, all) = (RAM_USED.load(Ordering::Relaxed), RAM_ALL.load(Ordering::Relaxed));
     if all >= 4096 {
         // 4 GB and more in GB with a tenth (the owner's report, 30.11.2026):
@@ -1371,28 +1371,28 @@ fn meter(s: &Screen) {
             number(t % 10, &mut f),
             " GB",
         ];
-        gauge(s, my_at() + 62, "RAM", &parts, used, all);
+        gauge(s, my_at() + 54, "RAM", &parts, used, all);
     } else {
-        gauge(s, my_at() + 62, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
+        gauge(s, my_at() + 54, "RAM", &[number(used, &mut b), " / ", number(all, &mut c), " MB"], used, all);
     }
     // VRAM and DISK (step 443): one line each, a thin bar under it.
     let (vu, va) = (VRAM_USED.load(Ordering::Relaxed), VRAM_ALL.load(Ordering::Relaxed));
-    small_gauge(s, my_at() + 96, "VRAM", vu, va);
+    small_gauge(s, my_at() + 84, "VRAM", vu, va);
     let (du, da) = (DISK_USED.load(Ordering::Relaxed), DISK_ALL.load(Ordering::Relaxed));
-    small_gauge(s, my_at() + 116, "DISK", du, da);
+    small_gauge(s, my_at() + 101, "DISK", du, da);
     let mut d = [0u8; 20];
-    s.rect(mx_at() + 1, my_at() + 136, MW - 2, 18, pal().tile);
-    s.text(mx_at() + 10, my_at() + 136, lang::pick("Procesi", "Proc.").as_str(), 1, pal().muted);
+    s.rect(mx_at() + 1, my_at() + 118, MW - 2, 15, pal().tile);
+    s.text(mx_at() + 10, my_at() + 118, lang::pick("Procesi", "Proc.").as_str(), 1, pal().muted);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
-    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 136, n, 1, pal().ink);
+    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 118, n, 1, pal().ink);
     lightning(s, cpu);
 }
 
 /// A short reading (step 443): label, "used / all" in MB or GB on the
-/// right, and a 3-pixel bar under them; a dash when there is nothing.
+/// right, and a 2-pixel bar under them; a dash when there is nothing.
 fn small_gauge(s: &Screen, y: i32, label: &str, used: u64, all: u64) {
-    s.rect(mx_at() + 1, y, MW - 2, 20, pal().tile);
+    s.rect(mx_at() + 1, y, MW - 2, 17, pal().tile);
     s.text(mx_at() + 10, y, label, 1, pal().muted);
     let mut t = lang::Txt::new();
     let (mut a, mut b, mut c, mut e) = ([0u8; 20], [0u8; 20], [0u8; 20], [0u8; 20]);
@@ -1417,11 +1417,11 @@ fn small_gauge(s: &Screen, y: i32, label: &str, used: u64, all: u64) {
     }
     let text = cut(t.as_str(), 12);
     s.text(mx_at() + MW - 10 - 8 * text.chars().count() as i32, y, text, 1, pal().ink);
-    let (bx, by, bw) = (mx_at() + 10, y + 16, MW - 20);
-    s.rect(bx, by, bw, 3, pal().page);
+    let (bx, by, bw) = (mx_at() + 10, y + 15, MW - 20);
+    s.rect(bx, by, bw, 2, pal().page);
     if all > 0 {
         let fill = ((bw as u64) * used.min(all) / all) as i32;
-        s.rect(bx, by, fill, 3, if used * 10 > all * 8 { pal().amber } else { pal().accent });
+        s.rect(bx, by, fill, 2, if used * 10 > all * 8 { pal().amber } else { pal().accent });
     }
 }
 
@@ -1433,8 +1433,8 @@ fn small_gauge(s: &Screen, y: i32, label: &str, used: u64, all: u64) {
 /// "Thunderbolt" of Tesla coils in old computer magazine covers.
 fn lightning(s: &Screen, load: u64) {
     let (x, y) = (mx_at() + MW - 34, my_at() + 4);
-    s.rect(x - 2, y, 30, 22, pal().tile);
-    let h = 10 + (12 * load.min(100) / 100) as i32;
+    s.rect(x - 2, y, 30, 19, pal().tile);
+    let h = 8 + (10 * load.min(100) / 100) as i32;
     let bright = !effects::motion() || BEATS.load(Ordering::Relaxed) % 2 == 0;
     let colour = if load >= 80 {
         pal().amber
@@ -1444,12 +1444,12 @@ fn lightning(s: &Screen, load: u64) {
         mix(pal().accent, pal().tile, 1, 2)
     };
     // A zig-zag: down-left, across, down-left again, scaled by h.
-    let top = y + 22 - h;
+    let top = y + 19 - h;
     let mid = top + h / 2;
     let w = 4 + h / 3;
     s.line(x + 12 + w / 2, top, x + 12 - w / 2, mid, 2, colour);
     s.line(x + 12 - w / 2, mid, x + 12 + w / 2, mid, 2, colour);
-    s.line(x + 12 + w / 2, mid, x + 12 - w / 2, y + 21, 2, colour);
+    s.line(x + 12 + w / 2, mid, x + 12 - w / 2, y + 18, 2, colour);
     if load >= 50 && effects::motion() && bright {
         // Sparks when it is busy.
         s.put(x + 4, top + 2, colour);

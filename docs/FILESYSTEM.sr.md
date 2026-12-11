@@ -24,10 +24,10 @@ NBPOS čita i piše diskove koje već imaš. Svaki fajl sistem je **hendler**: m
 
 | Fajl sistem | Gde ga srećeš | Čitanje | Pisanje | Kroz |
 |---|---|---|---|---|
-| **FAT32** | USB štapići, SD kartice, EFI particije | da | da | hendler u Tvrđavi |
-| **exFAT** | veliki USB štapići i SD kartice, kamere | da | da | hendler u Tvrđavi (otvorena specifikacija od 2019) |
+| **FAT32** | USB štapići, SD kartice, EFI particije | da | da | hendler u Tvrđavi (radi od 11. decembra 2026, korak 527) |
+| **exFAT** | veliki USB štapići i SD kartice, kamere | da | da | hendler u Tvrđavi (otvorena specifikacija od 2019; radi od 11. decembra 2026, korak 527) |
 | **ext3 / ext4** | Linux diskovi, kartice Raspberry Pi-ja | da | da | Linux domen drajvera |
-| **NTFS** | Windows diskovi | da | da | Linux domen drajvera (kernelov `ntfs3`, `ntfs-3g` kao rezerva); nikad Windows sistemska particija dok je Windows u hibernaciji |
+| **NTFS** | Windows diskovi | da | da | Linux domen drajvera (kernelov `ntfs3`, `ntfs-3g` kao rezerva); nikad Windows sistemska particija dok je Windows u hibernaciji. Danas (korak 344, 11. decembar 2026) mali hendler u Tvrđavi već **čita** NTFS: Windows particija je `DH1:`, samo za čitanje |
 | **btrfs** | Linux diskovi (Fedora, openSUSE) | da | ne (kasnije) | Linux domen drajvera |
 | **ISO 9660 / UDF** | CD, DVD, ISO fajlovi | da | ne | hendler u Tvrđavi |
 | **OFS / FFS** (Amigin Old i Fast File System) | Amiga hard fajlovi, CF kartice, ADF slike disketa | da | da | prvo Linux drajver `affs`, zatim Neo hendler |

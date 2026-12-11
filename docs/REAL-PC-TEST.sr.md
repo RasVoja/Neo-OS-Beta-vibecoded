@@ -575,6 +575,29 @@ Za WRX80: pre starta uključi mrežni kabl u jedan od LAN portova ploče.
 
 Isto kao lista: 1) Pomoć › Rečnik otvara prozor rečnika; 2) SETENV red Neo DOS-a je na srpskom u izgledu; 3) Prozor › Pločica ili prozor pravi pločicu i nazad; 4) Izgled › Izaberi izgled menja odmah i čuva; 5) SOUND pokazuje mod i priključke; 6) SOUND STUDIO svira u najboljem modu; 7) GFX pokazuje kartu, ekran i Xe pipe; 8) GFX MODES i GFX PROFILE; 9) FSCHECK; 10) NET izlistava mrežne čipove (slika); 11) dve nove stavke menija.
 
+## 4ak. USB stikovi, Windows particija, Neo Kit i Merač (11. decembar 2026, koraci 526, 527, 341, 343, 344, 625 drugi deo, 336 drugi deo, 298, 222, 443)
+
+Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treba; Neo piše na njega). Mrežni kabl neka ostane uključen.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Uključi stik dok sto radi | Neo DOS kaže *Plugged in: USB port ... USB stick or disk (mass storage, Bulk-Only)*; `MOUNT` ga izlistava i `USB0:` je montiran (FAT32 ili exFAT) |
+| 2 | `DIR USB0:` i `TYPE USB0:<neki tekst fajl>` | fajlovi sa stika sa dugim imenima; tekst |
+| 3 | `COPY BOOT:README USB0:neo/readme.txt`, pa `DIR USB0:neo` | fascikla je napravljena, fajl je tu; posle na Windows-u fajl se otvara i *Scan and fix* ne nalazi ništa |
+| 4 | `GRAB USB0` | slika ekrana ide pravo na stik (`USB0:grab-001.qoi`, QOI format; na Windows-u je otvori QOI pregledačem ili IrfanView-om) |
+| 5 | `RECORD 5 USB0` | snimak od 5 sekundi na stiku |
+| 6 | `DISMOUNT USB0:`, pa izvuci stik | *You can pull the stick out now.*, pa *USB stick pulled out.* |
+| 7 | `MOUNT` | tvoji NVMe diskovi sa imenovanim particijama (NTFS za Windows, FAT za EFI ...), **`DH1:` = Windows particija, samo za čitanje**, red *NVMe: N I/O queues (one for each processor ...)* u `BOOTLOG`-u i red keša; **slika molim** |
+| 8 | `DIR DH1:` i `COPY DH1:Windows/win.ini RAM:` (ili bilo koji tvoj mali fajl), pa `TYPE RAM:win.ini` | **ovo je obećanje iz koraka 344: fajl kopiran sa tvoje Windows particije.** Pisanje na `DH1:` se odbija (samo za čitanje, namerno) |
+| 9 | `NET` | ako je LAN na ploči Intel I210/I211/I225/I226, sada radi: *link up, 1000 (ili 2500) Mb/s, address ...*; Marvell AQtion i dalje kaže da drajver sledi. Slika |
+| 10 | `GFX EDID`, pa `GFX` | *Monitor: <ime tvog monitora>* pročitano preko kabla (HDMI ili DisplayPort), ili red koji kaže zašto ne; slika |
+| 11 | Traka menija › Pomoć › *Neo Kit (lista)* | prozor sa karticama *Lista* i *O Kitu*; 100 000 redova; klikni naslove *Ime*, *Grad*, *KB* (drugi klik obrće); klikni red; strelice trake za listanje i točkić |
+| 12 | `KIT` u Neo DOS-u | *Sorted by name in N ms ...*, *KIT: all good.* (na srpskom *Složeno po imenu za N ms*, *KIT: sve u redu.*); slika (vremena pokazuju brzinu Threadripper-a) |
+| 13 | Pogledaj pločicu Merač (desno, ispod Sata) | novi redovi VRAM i DISK, i mala munja pored *Merač* koja raste kad je procesor zauzet (probaj `BENCH`); sa Izgled › Efekti › Isključeno stoji mirno |
+| 14 | Traka menija › Neo › *Diskovi i stikovi* | Neo DOS dolazi napred i pokreće `MOUNT` |
+
+Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
+
 ## 5. Javi nam
 
 Otvori issue sa šablonom **Real PC report** (može i na srpskom). Dodaj:

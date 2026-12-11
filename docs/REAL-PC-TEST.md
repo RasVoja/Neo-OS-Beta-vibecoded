@@ -575,6 +575,29 @@ For the WRX80: plug a network cable into one of the board's LAN ports before you
 
 Same as a list: 1) Help › Rečnik opens the dictionary window; 2) Neo DOS's SETENV line is in Serbian in the look; 3) Window › Widget or window makes a tile and back; 4) View › Choose a look changes it at once and keeps it; 5) SOUND shows the mode and the jacks; 6) SOUND STUDIO plays in the best mode; 7) GFX shows the card, the screen and the Xe pipe; 8) GFX MODES and GFX PROFILE; 9) FSCHECK; 10) NET lists the network chips (photo); 11) the two new menu items.
 
+## 4ak. USB sticks, the Windows partition, the Neo Kit and the Meter (11 December 2026, steps 526, 527, 341, 343, 344, 625 part 2, 336 part 2, 298, 222, 443)
+
+Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; Neo writes to it). Leave the network cable in.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Plug the stick in while the desk runs | Neo DOS says *Plugged in: USB port ... USB stick or disk (mass storage, Bulk-Only)*; `MOUNT` lists it, and `USB0:` mounted (FAT32 or exFAT) |
+| 2 | `DIR USB0:` and `TYPE USB0:<a text file>` | the stick's files with their long names; the text |
+| 3 | `COPY BOOT:README USB0:neo/readme.txt`, then `DIR USB0:neo` | the folder is made, the file is there; on Windows afterwards the file opens and *Scan and fix* finds nothing |
+| 4 | `GRAB USB0` | a picture of the screen goes straight to the stick (`USB0:grab-001.qoi`, QOI format; on Windows open it with a QOI viewer or IrfanView) |
+| 5 | `RECORD 5 USB0` | a 5 second recording on the stick |
+| 6 | `DISMOUNT USB0:`, then pull the stick out | *You can pull the stick out now.*, then *USB stick pulled out.* |
+| 7 | `MOUNT` | your NVMe disk(s) with their partitions named (NTFS for Windows, FAT for EFI ...), **`DH1:` = the Windows partition, read only**, the line *NVMe: N I/O queues (one for each processor ...)* in `BOOTLOG`, and the cache line; **photo please** |
+| 8 | `DIR DH1:` and `COPY DH1:Windows/win.ini RAM:` (or any small file of yours), then `TYPE RAM:win.ini` | **this is the step-344 promise: a file copied from your Windows partition.** Writing to `DH1:` is refused (read only, on purpose) |
+| 9 | `NET` | if your board's LAN is an Intel I210/I211/I225/I226 it is now driven: *link up, 1000 (or 2500) Mb/s, address ...*; Marvell AQtion still says its driver comes next. Photo |
+| 10 | `GFX EDID`, then `GFX` | *Monitor: <your monitor's name>* read over the cable (HDMI or DisplayPort), or a line saying why not; photo |
+| 11 | Menu bar › Help › *Neo Kit (list)* | a window with tabs *List* and *About*; 100 000 rows; click *Name*, *Town*, *KB* titles (a second click turns it round); click a row; the scroll bar arrows and the wheel |
+| 12 | `KIT` in Neo DOS | *Sorted by name in N ms ...*, *KIT: all good.*; photo (the times show the Threadripper's speed) |
+| 13 | Look at the Meter tile (right, under the Clock) | new rows VRAM and DISK, and a small lightning bolt beside *Meter* that grows when the processor is busy (try `BENCH`); with View › Effects › Off it stands still |
+| 14 | Menu bar › Neo › *Disks and sticks* | Neo DOS comes to the front and runs `MOUNT` |
+
+Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
+
 ## 5. Tell us
 
 Open an issue with the **Real PC report** template (or write in Serbian, that is fine). Add:

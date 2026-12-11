@@ -24,10 +24,10 @@ NBPOS reads and writes the disks you already have. Each file system is a **handl
 
 | File system | Where you meet it | Read | Write | Through |
 |---|---|---|---|---|
-| **FAT32** | USB sticks, SD cards, EFI partitions | yes | yes | Fortress handler |
-| **exFAT** | big USB sticks and SD cards, cameras | yes | yes | Fortress handler (open specification since 2019) |
+| **FAT32** | USB sticks, SD cards, EFI partitions | yes | yes | Fortress handler (works since 11 December 2026, step 527) |
+| **exFAT** | big USB sticks and SD cards, cameras | yes | yes | Fortress handler (open specification since 2019; works since 11 December 2026, step 527) |
 | **ext3 / ext4** | Linux disks, Raspberry Pi cards | yes | yes | Linux driver domain |
-| **NTFS** | Windows disks | yes | yes | Linux driver domain (kernel `ntfs3`, `ntfs-3g` as the fallback); never the Windows system partition while Windows is hibernated |
+| **NTFS** | Windows disks | yes | yes | Linux driver domain (kernel `ntfs3`, `ntfs-3g` as the fallback); never the Windows system partition while Windows is hibernated. Today (step 344, 11 December 2026) a small Fortress handler already **reads** NTFS: the Windows partition is `DH1:`, read only |
 | **btrfs** | Linux disks (Fedora, openSUSE) | yes | no (later) | Linux driver domain |
 | **ISO 9660 / UDF** | CDs, DVDs, ISO files | yes | no | Fortress handler |
 | **OFS / FFS** (Amiga Old and Fast File System) | Amiga hard files, CF cards, ADF floppy images | yes | yes | Linux `affs` driver at first, then a Neo handler |
