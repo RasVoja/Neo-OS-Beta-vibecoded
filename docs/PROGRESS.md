@@ -3474,4 +3474,4 @@ The owner's order of 10 December 2026 (*"Kreni kodiranje pa mi onda daj novi ISO
 - Inspired by: AmigaDOS MOUNT and MountList (1985), CrossDOS (Amiga, 1989), Microsoft FAT and exFAT (1977, 2006), NTFS-3G (2006), Linux ntfs3 (2021), USB Mass Storage Bulk-Only (1999), MUI Listview and Register (Amiga, 1993), BeOS BColumnListView (1998), Mac OS List Manager (1984), Amiga PerfMeter / SysMon gauges, NVMe multi-queue (2011), Linux blk-mq (2013), Intel igb / igc Linux drivers.
 - Serbian angle: the Neo Kit's 100 000 people have Serbian names and towns, from Beograd to Zrenjanin, sorted by the Serbian alphabet (D, Đ).
 - Together about **900 hours** (5.6 person-months).
-- Next free step number: 635.
+- Next free step number: 655 (635 to 654 are the 1.1 hardware support steps).
