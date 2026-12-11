@@ -1112,7 +1112,7 @@ input=""
 expect "^Look: Ja volim Srbiju (I love Serbia) (Neo+L switches it at once)"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 11"
+expect "^Фајлова на BOOT: 12"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -1266,6 +1266,40 @@ extra=""
 [ "$status" -eq 33 ] || fail "Neo SysInfo: exit status $status, expected 33"
 expect "^BOOT:> bench"
 expect "^Verdict: "
+# Steps 490 to 494: a program Neo DOS runs is stopped; the desk opens the
+# Grim Reaper window (the kernel logs that it gave the report), Details
+# shows the registers, Save report types GURU SAVE, Continue closes it.
+# GURU DETAILS, GURU STYLE CLASSIC (a frame of stars) in Neo DOS.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "crash\r{sleep 4}{mouse_move -26 41}$click{sleep 1}{mouse_move 109 0}$click{sleep 2}{mouse_move -327 0}$click{sleep 1}guru details\rguru style classic\rguru\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Grim Reaper window: exit status $status, expected 33"
+expect "^Grim Reaper window: the desk shows the report."
+expect "^Saved to RAM:guru-report.txt ([0-9]* bytes)"
+expect "^crash (page fault), Guru Meditation #0000000E\.[0-9A-F]\{8\}"
+expect "^  rax=[0-9a-f]* rbx=[0-9a-f]* rcx="
+expect "^  Return addresses: "
+expect "^  \* crash was stopped: page fault"
+# Step 493: on a writable disk the Guru number is kept and said once at the
+# next start (QEMU restarts with the disk as it was).
+fresh_disk
+set +e
+(sleep 1; printf 'crash\rrestart\r'; sleep 9; printf 'endcli\r') |
+    timeout 40 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio $exitdev \
+        -drive file="$diskfile",format=raw,if=none,id=d0,$diskopt $diskdev \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+read_only_disk
+echo "--- boot: the Guru number at the next start (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "Guru at the next start: exit status $status, expected 33"
+expect "^Last time the system stopped a program: crash, Guru Meditation #0000000E\."
+[ "$(grep -c '^Last time the system stopped a program' "$log")" -eq 1 ] || fail "Guru at the next start: said more than once"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds

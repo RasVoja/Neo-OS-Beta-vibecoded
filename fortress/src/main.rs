@@ -48,8 +48,8 @@ mod elf;
 mod exfat;
 mod fat;
 mod input;
-mod ipc;
 mod iostat;
+mod ipc;
 mod irq;
 mod pointer;
 mod process;
@@ -498,6 +498,7 @@ fn panic(info: &PanicInfo) -> ! {
     kprintln!("  |  Software Failure. The system has to stop.                 |");
     kprintln!("  |  Guru Meditation #{:08X}.{:08X}                        |", a, b);
     kprintln!("  |  Write the number down, then switch off or press reset.    |");
+    kprintln!("  |  Softverska greska. Sistem mora da stane. Zapisi broj.     |");
     kprintln!("  +------------------------------------------------------------+");
     // A wink at Plan 9 from Outer Space and The Hitchhiker's Guide
     // (docs/EASTER-EGGS.md); the lines above are the ones to read.

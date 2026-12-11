@@ -454,6 +454,9 @@ pub const HW_IOSTAT: u64 = 26;
 pub const HW_NUMA: u64 = 27;
 /// SYSCHECK (step 342): BOOT: checked against its SHA-256 list.
 pub const HW_SYSCHECK: u64 = 28;
+/// The last stop's report for the desk's Grim Reaper window (step 490);
+/// the same text as `HW_LAST_STOP`, and the kernel logs that it was shown.
+pub const HW_REAPER_WINDOW: u64 = 29;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -685,6 +688,23 @@ pub fn show_disk_use(used_mib: u64, all_mib: u64) -> bool {
     match find_port("display") {
         Ok(display) => {
             let sent = try_send(display, DISK_USE, used_mib, all_mib).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
+
+/// The Grim Reaper window on the desk (step 490): a program Neo DOS ran
+/// was stopped; the desk reads the report itself. a0: 1 for the Classic
+/// style (step 494).
+pub const GRIM_REAPER: u64 = 26;
+
+/// Opens the Grim Reaper window on the desk; never waits. False with no desk.
+pub fn show_reaper(classic: bool) -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, GRIM_REAPER, classic as u64, 0).is_ok();
             let _ = close(display);
             sent
         }

@@ -91,7 +91,11 @@ fn speed(bytes: u64, us: u64) -> String {
 /// The text `IOSTAT` shows.
 pub fn listing() -> String {
     let mut s = String::new();
-    let _ = writeln!(s, "{:<12} {:>8} {:>10} {:>11}   {:>8} {:>10} {:>11}", "Disk", "reads", "read", "speed", "writes", "written", "speed");
+    let _ = writeln!(
+        s,
+        "{:<12} {:>8} {:>10} {:>11}   {:>8} {:>10} {:>11}",
+        "Disk", "reads", "read", "speed", "writes", "written", "speed"
+    );
     let mut any = false;
     for k in 0..KINDS {
         let row = &COUNT[k];
@@ -146,7 +150,15 @@ pub fn listing() -> String {
     }
     let (n, max, hits, misses) = crate::blockdev::cache_stats();
     let pct = (hits * 100).checked_div(hits + misses).unwrap_or(0);
-    let _ = writeln!(s, "Cache: {} of {} pieces of 4 KiB, {} % of reads found in it ({} of {}).", n, max, pct, hits, hits + misses);
+    let _ = writeln!(
+        s,
+        "Cache: {} of {} pieces of 4 KiB, {} % of reads found in it ({} of {}).",
+        n,
+        max,
+        pct,
+        hits,
+        hits + misses
+    );
     #[cfg(not(target_arch = "x86_64"))]
     s.push_str("Times on ARM come with its microsecond timer (AMD64 first).\n");
     s

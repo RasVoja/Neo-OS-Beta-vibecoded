@@ -655,7 +655,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         Some(Kind::Console) => {}
         // The version is no secret: the display service shows it in About
         // (the owner's report, 30.11.2026).
-        Some(Kind::KeyFocus) if matches!(which, 4 | 7) => {}
+        // The last stopped program's report (5) is no secret either: the
+        // desk shows it in the Grim Reaper window (step 490).
+        Some(Kind::KeyFocus) if matches!(which, 4 | 5 | 7 | 29) => {
+            if which == 29 {
+                crate::kprintln!("Grim Reaper window: the desk shows the report.");
+            }
+        }
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
@@ -676,6 +682,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         24 => Some(crate::mounts::dismount(&args())),
         26 => Some(crate::iostat::listing()),
         28 => Some(crate::syscheck::text()),
+        29 => Some(crate::process::last_stop_text()),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]

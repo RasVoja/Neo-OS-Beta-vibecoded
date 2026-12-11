@@ -297,7 +297,8 @@ pub fn listing() -> String {
     #[cfg(target_arch = "x86_64")]
     for n in crate::nvme::extra_namespaces() {
         let size = crate::nvme::ns_sectors(n).unwrap_or(0) * 512;
-        disks.push((Dev::NvmeNs(n), alloc::format!("NVME{} (NVMe namespace {}, {}, read only)", n, n, size_text(size))));
+        disks
+            .push((Dev::NvmeNs(n), alloc::format!("NVME{} (NVMe namespace {}, {}, read only)", n, n, size_text(size))));
     }
     #[cfg(target_arch = "x86_64")]
     for i in 0..crate::usbstore::count() {

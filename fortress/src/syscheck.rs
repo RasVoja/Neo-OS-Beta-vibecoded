@@ -166,9 +166,17 @@ pub fn text() -> String {
         let _ = writeln!(s, "  not on the list: {}", n);
     }
     if r.ok() {
-        let _ = writeln!(s, "SYSCHECK: the system is whole: {} files on BOOT: match their SHA-256 sums. BOOT: is read only.", r.whole);
+        let _ = writeln!(
+            s,
+            "SYSCHECK: the system is whole: {} files on BOOT: match their SHA-256 sums. BOOT: is read only.",
+            r.whole
+        );
     } else {
-        let _ = writeln!(s, "SYSCHECK: the system is NOT whole ({} files match). Make the USB stick again from the ISO.", r.whole);
+        let _ = writeln!(
+            s,
+            "SYSCHECK: the system is NOT whole ({} files match). Make the USB stick again from the ISO.",
+            r.whole
+        );
     }
     s.push_str("The signature over the list, the A and B copies and snapshots before updates come next (step 342).\n");
     s

@@ -538,6 +538,43 @@ struct LastStop {
 
 static LAST_STOP: SpinLock<Option<LastStop>> = SpinLock::new(None);
 
+/// The registers and the return addresses of the last stopped program
+/// (step 491), set by the exception handler just before `stop`. Names
+/// of the registers in the order they are kept.
+pub const REG_NAMES: [&str; 18] = [
+    "rax", "rbx", "rcx", "rdx", "rsi", "rdi", "rbp", "rsp", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15",
+    "rip", "rflags",
+];
+static LAST_REGS: SpinLock<Option<([u64; 18], [u64; 8], usize)>> = SpinLock::new(None);
+
+/// Keeps the registers of the program that is about to be stopped, and
+/// walks its stack by the frame pointers (rbp) for up to eight return
+/// addresses, reading only memory that is the program's own.
+pub fn note_registers(regs: [u64; 18]) {
+    let mut trace = [0u64; 8];
+    let mut n = 0;
+    let mut fp = regs[6];
+    while n < trace.len() && fp != 0 && fp % 8 == 0 {
+        let ok = sched::with_current_process(|p| p.space().user_range_ok(fp, 16, false)).unwrap_or(false);
+        if !ok {
+            break;
+        }
+        // Checked above: mapped and the program's own, in the address
+        // space that is active now.
+        let (next, ret) = unsafe { (*(fp as *const u64), *((fp + 8) as *const u64)) };
+        if ret == 0 {
+            break;
+        }
+        trace[n] = ret;
+        n += 1;
+        if next <= fp {
+            break;
+        }
+        fp = next;
+    }
+    *LAST_REGS.lock() = Some((regs, trace, n));
+}
+
 /// The Guru Meditation number of a program that was stopped: what went
 /// wrong (the CPU exception, or the exception class on ARM) and the low
 /// half of the address it happened at. Bit 31 of the first half stays
@@ -555,7 +592,7 @@ pub fn last_stop_text() -> alloc::string::String {
         return alloc::string::String::new();
     };
     let (a, b) = guru_number(s.code, s.pc);
-    alloc::format!(
+    let mut text = alloc::format!(
         "name {}\nreason {}\nat {:#x}\ndetail {:#x}\nguru {:08X}.{:08X}\nstopped {}\n",
         s.name,
         s.reason,
@@ -564,7 +601,28 @@ pub fn last_stop_text() -> alloc::string::String {
         a,
         b,
         STOPPED.load(Ordering::Relaxed)
-    )
+    );
+    // Step 491: the registers, two lines of nine, and the return
+    // addresses found by the frame pointers.
+    if let Some((regs, trace, n)) = *LAST_REGS.lock() {
+        use core::fmt::Write;
+        for half in 0..2 {
+            text.push_str("regs");
+            for k in half * 9..half * 9 + 9 {
+                let _ = write!(text, " {}={:x}", REG_NAMES[k], regs[k]);
+            }
+            text.push('\n');
+        }
+        text.push_str("trace");
+        if n == 0 {
+            text.push_str(" none (no frame pointers)");
+        }
+        for r in &trace[..n] {
+            let _ = write!(text, " {:#x}", r);
+        }
+        text.push('\n');
+    }
+    text
 }
 
 /// A program did something it may not: report it and end that program only.
@@ -577,6 +635,10 @@ pub fn stop(reason: &'static str, code: u64, pc: u64, detail: u64) -> ! {
     let (a, b) = guru_number(code, pc);
     crate::kprintln!("  Grim Reaper: Guru Meditation #{:08X}.{:08X}; the system carries on.", a, b);
     *LAST_STOP.lock() = Some(LastStop { name, reason, pc, detail, code });
+    #[cfg(not(target_arch = "x86_64"))]
+    {
+        *LAST_REGS.lock() = None;
+    }
     STOPPED.fetch_add(1, Ordering::Relaxed);
     record_exit(STOPPED_CODE);
     sched::exit()

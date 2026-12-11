@@ -34,6 +34,13 @@ impl Txt {
     }
 }
 
+impl core::fmt::Write for Txt {
+    fn write_str(&mut self, s: &str) -> core::fmt::Result {
+        self.push(s);
+        Ok(())
+    }
+}
+
 impl core::fmt::Display for Txt {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.write_str(self.as_str())
