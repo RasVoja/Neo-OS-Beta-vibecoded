@@ -12,7 +12,11 @@
 pub mod dijana;
 pub mod dijana_roots;
 pub mod font;
+pub mod gadgets;
+pub mod icons;
 pub mod kit;
+pub mod theme;
+pub mod thumb;
 
 use core::cell::Cell;
 use neo_rt::{Error, Handle};

@@ -1,0 +1,22 @@
+name: genode
+# The Genode trial (decision 0001): Neo programs on Genode with seL4 and
+# NOVA under QEMU. Runs when the trial or neo-rt changes, and by hand.
+# It does not block a merge yet (the owner, 11 December 2026: Fortress
+# and Genode side by side until the first good boot on the WRX80).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['genode/**', 'user/neo-rt/**', 'scripts/*genode*', '.github/workflows/genode.yml']
+  pull_request:
+    paths: ['genode/**', 'user/neo-rt/**', 'scripts/*genode*', '.github/workflows/genode.yml']
+jobs:
+  genode-x86_64:
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update || true
+      - run: rustup show
+      - run: ./scripts/setup-genode.sh "$HOME/genode"
+      - run: GENODE_DIR="$HOME/genode" ./scripts/test-genode-x86_64.sh

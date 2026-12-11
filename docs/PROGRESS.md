@@ -3502,3 +3502,28 @@ The owner's order of 11 December 2026 (*"pokreni kodiranje narednih 10 koraka"*)
 - Serbian angle: the Grim Reaper is *Kosač* in Serbian; the kernel's box says *Softverska greska. Sistem mora da stane.*
 - Together about **530 hours** (3.3 person-months).
 - Next free step number: 655.
+
+## Genode chosen; Neo Kit gadgets, theme file, icons, thumbnails, screen mode, notifications and Help for the whole system (11 December 2026)
+
+The owner's order of 11 December 2026 (*"Izabrao genode. Kodiraj narednih 10 koraka"*): Genode is the kernel direction (decision 0001, amended), then the next ten steps by priority. No WRX80 report for S-158 had come in yet, so no fixes from it in this round.
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| Genode | **The trial on Genode 26.02** (the last release on GitHub; later ones are on Codeberg) with the HID config format, on **seL4 and NOVA**; **Neo DOS mini**, the first real Neo program on Genode, runs command lines with Neo DOS's own `CALC` and `RECNIK` code (moved into `neo-rt`); `read_input` from the config; `scripts/setup-genode.sh`; a CI workflow `genode` (not blocking yet) | `neo_hello` and `neo_dos_mini` on seL4 and NOVA, `neo_echo` on NOVA, all passing here | 90 h |
+| 302, first slice | **Thumbnails and their cache**: a QOI picture (what `GRAB` saves) becomes a thumbnail while it is read (a box filter, no full picture in memory), kept in a cache of 32 in shared memory, the least used one given up; **`THUMB [picture]`** | the boot test: 640 x 360 to 96 x 54, then from the cache | 50 h |
+| 333 to 336, part 3 | **`GFX MODE`**: on an Intel Arc the transcoder's timing is read and the refresh **measured** from the pipe's frame counter (read only); the plan for **1920 x 1080 at the monitor's fastest refresh**: its own EDID timing, or VESA CVT-RB v2 (133.320 MHz at 60 Hz, 333.216 MHz at 144 Hz). Writing the mode follows once the WRX80 shows these numbers | the boot test checks the CVT-RB v2 plan; REAL-PC-TEST 4am | 60 h |
+| 223 | **ToolBar, ProgressBar, PieChart, bar chart** in Neo Kit (`neo_gfx::gadgets`): pressed and disabled buttons, separators; the bar with its percentage, *unknown time* that walks (still with reduced motion); the pie by angle with whole numbers only. Help › Neo Kit › *Gadgets*; **`KIT GADGETS`** | the boot test: every gadget drawn and checked | 70 h |
+| 224, first slice | **The theme file** (`neo_gfx::theme`): one small JSON file with 13 colours, border and bevel; keys left out keep Neo Silver's, unknown keys are skipped, a mistake is found with its byte. **`THEME LOAD <file>`** puts it on the desk **live**; `THEME SAVE`, `SHOW`, `TEST`; View › *Theme file* | the boot test: written, read back, a short theme, a bad colour | 60 h |
+| 225, first slice | **Neo icons** (`neo_gfx::icons`): the 16-colour core palette (MagicWB's greys and blue, and Neo's), a vector source for each icon, the four sizes with 4 x 4 samples a pixel, a hover glow, a high-contrast set; eight icons. Help › Neo Kit › *Icons*; **`ICONS`** | the boot test: 32 pictures, the high-contrast colours, the glow | 60 h |
+| 227, first slice | **The notification server**: `neo_rt::notify` from any program, **`NOTIFY [DONE|WARN] <text>`**; a box top right under the menu bar for five seconds (a click puts it away), the last eight in Neo › *Notifications* | the boot test sends one; screenshots | 40 h |
+| 366, first slice | **Help for the whole system**: ten topics (windows, looks, Neo DOS, disks, network, screen, pictures, notifications, speed, crashes), each with **Do it, Learn it, Watch it, Open it**, the same in Neo DOS (`HELP TOPICS`, **`HELP <topic> [DO|OPEN|WATCH]`**) and on the desk (Help › *Help for the system*), from one table in `neo-rt` | the boot test: the list, a topic, its Do it | 50 h |
+| 367, first slice | **The first-start tutorial's *If you are coming from…***: the tour's sixth page with Windows, Mac, Amiga and Linux, each with its tips; **`TOUR FROM <system>`** keeps it in `ENVARC:from` | the boot test: TOUR FROM AMIGA | 30 h |
+
+- ARM: the gadgets, the theme file, the icons, thumbnails, notifications and Help are shared code; `GFX MODE` says Neo RTG's modes on ARM come after the PC (AMD64 first). The AArch64 build passes.
+- New menu items: Neo › *Notifications*; View › *Screen mode*, *Theme file*; Help › *Help for the system*, *Thumbnails*; Help › *Neo Kit (list, gadgets, icons)*.
+- The owner's two next jobs (11 December 2026), written into ROADMAP-1.0 group 1 without numbers: the **AmigaOS-like inner layout** (`C:`, `S:`, `L:`, `LIBS:`, `DEVS:`, `Prefs/`, `Tools/`, `Expansion/`) and the rest of **Secure Boot**.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4am.
+- Inspired by: Genode (2008), seL4 (2009), NOVA (2010); MUI Toolbar and Gauge (Amiga, 1993), the Workbench 3.0 gauge (1992), BeOS BStatusBar (1998); MUI preferences and live update (1993, 2005), VS Code colour themes (2015); MagicWB (Amiga, 1993), NewIcons (1997), the Tango palette (2005), Haiku HVIF (2006); the freedesktop thumbnail cache (2002), Amiga datatypes (1992); VESA CVT (2003, RB v2 2013), Linux KMS (2008); Growl (2004), the freedesktop notifications (2004), Ringhio (AmigaOS 4.1, 2008); AmigaGuide (1992), Apple Guide (1995), Mac OS Balloon Help (1991).
+- Serbian angle: Neo DOS mini greets on Genode in Serbian (*Zdravo iz Neo DOS-a na Genode-u*) and gives the Rečnik's word of the day; the short theme in the test is *Vojvodina* (wheat gold accent).
+- Together about **510 hours** (3.2 person-months).
+- Next free step number: 655.

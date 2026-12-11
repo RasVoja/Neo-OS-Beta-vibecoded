@@ -69,3 +69,29 @@ in Fortress that Genode already has.
   into programs beyond what is documented.
 - The boot tests stay; under Genode they become run scripts that check the
   same lines.
+
+## Amendment, 11 December 2026: Genode is the direction
+
+The owner chose Genode as the kernel direction (*"Izabrao genode"*), with
+seL4 or NOVA under it, Fortress and Genode side by side until the switch:
+
+- **Fortress keeps** the features the desk and Neo DOS need, and stays
+  the kernel of every ISO until the switch.
+- **No new Fortress drivers that Genode already has** (USB, NVMe, AHCI,
+  Intel Wi-Fi, HD Audio, network cards). Work on these goes to Genode
+  components instead.
+- **The trial is current**: `genode/` now builds against Genode 26.02 (the
+  last release published on GitHub; later releases are on Codeberg, and
+  `scripts/setup-genode.sh` takes their address), with the HID config
+  format, on **seL4 and NOVA** (NOVA stays open beside seL4, because seL4's
+  multi-processor kernel is not verified).
+- **The first Neo program on Genode**: *Neo DOS mini* (`genode/neo-dos-mini`)
+  runs command lines with the same code as Neo DOS (`CALC` and `RECNIK`
+  come from `neo-rt`), on seL4 and on NOVA, and checks its output.
+- **The switch** comes after the first good boot of Genode on the owner's
+  WRX80; the third trigger above (one Neo program on Genode under QEMU) is
+  met. Expected cost: about 10 to 15 % slower work for three or four
+  rounds (2 to 4 person-months), while the display service and Neo DOS
+  become Genode components.
+- A CI workflow (`.github/workflows/genode.yml`) builds the trial and runs
+  its three run scripts; it does not block a merge yet.

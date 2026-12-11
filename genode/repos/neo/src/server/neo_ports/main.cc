@@ -101,8 +101,8 @@ struct Neo_ports::Root : Root_component<Session_component>
 	Registry      &_registry;
 	unsigned long  _next = 1;
 
-	Session_component *_create_session(const char *) override {
-		return new (md_alloc()) Session_component(_registry, _next++); }
+	Create_result _create_session(const char *) override {
+		return *new (md_alloc()) Session_component(_registry, _next++); }
 
 	Root(Entrypoint &ep, Allocator &alloc, Registry &registry)
 	: Root_component<Session_component>(ep, alloc), _registry(registry) { }

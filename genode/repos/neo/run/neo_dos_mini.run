@@ -1,0 +1,52 @@
+#
+# The first Neo program on Genode: Neo DOS mini runs the command lines of
+# its config, with the same CALC and RECNIK code as Neo DOS on Fortress.
+# Build the Rust part first: cargo build --release in genode/.
+#
+
+build { core init lib/ld app/neo_dos_mini }
+
+create_boot_directory
+
+install_config {
+config
++ parent-provides
+  + service LOG
+  + service PD
+  + service CPU
+  + service ROM
++ default-route | + any-service | + parent
++ default | caps: 100 | ram: 2M
++ start neo_dos_mini
+  + config
+    + line | text: VER
+    + line | text: ECHO Zdravo iz Neo DOS-a na Genode-u
+    + line | text: CALC (2+3)*4
+    + line | text: JEZIK SR
+    + line | text: RECNIK DANA
+    + line | text: KRAJ
+-
+}
+
+build_boot_image [build_artifacts]
+
+append qemu_args " -nographic "
+
+run_genode_until {child "neo_dos_mini" exited with exit value 0} 60
+
+grep_output {^\[init -\> neo_dos_mini\]}
+compare_output_to {
+[init -> neo_dos_mini] Neo DOS mini 0.1 (Genode)
+[init -> neo_dos_mini] 1.Genode:> VER
+[init -> neo_dos_mini] Neo DOS mini 0.1 (Genode)
+[init -> neo_dos_mini] 1.Genode:> ECHO Zdravo iz Neo DOS-a na Genode-u
+[init -> neo_dos_mini] Zdravo iz Neo DOS-a na Genode-u
+[init -> neo_dos_mini] 1.Genode:> CALC (2+3)*4
+[init -> neo_dos_mini] 20
+[init -> neo_dos_mini] 1.Genode:> JEZIK SR
+[init -> neo_dos_mini] Jezik: srpski
+[init -> neo_dos_mini] 1.Genode:> RECNIK DANA
+[init -> neo_dos_mini] polakorizacija: Optimizacija posle koje ništa nije brže, ali su svi mirniji.
+[init -> neo_dos_mini] 1.Genode:> KRAJ
+[init -> neo_dos_mini] Neo DOS mini: 6 komandi, kraj
+}

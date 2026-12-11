@@ -598,6 +598,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4am. Neo Kit gadžeti, tema iz fajla, ikone, sličice, mod ekrana, obaveštenja, Pomoć za ceo sistem, Dolaziš sa (11. decembar 2026, koraci 223, 224, 225, 302, 333 do 336, 227, 366, 367)
+
+Stik nije potreban (pomaže za stavku 6). Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `GFX MODE` | *Xe pipe A: 1920 x 1080, total ..., measured 59.9x Hz* (ili osvežavanje tvog monitora), pa *Target: 1920 x 1080 at N Hz*; **fotografija molim**: izmereno osvežavanje i ukupne vrednosti su ono što sledeći deo programira |
+| 2 | `GFX EDID`, pa ponovo `GFX MODE` | cilj sada navodi monitorov sopstveni tajming (EDID) i najbrže osvežavanje na 1920 x 1080; fotografija |
+| 3 | `KIT GADGETS` | četiri reda i *GADGETS: all good.* |
+| 4 | Pomoć › *Neo Kit (lista, gadžeti, ikone)*, kartica *Gadžeti* | traka alata, traka napretka koja se puni iznova, blok koji šeta, pita i četiri stubića, u bojama izgleda; fotografija |
+| 5 | Kartica *Ikone* | osam ikona u četiri veličine, prva sa mekim sjajem, i crni red u visokom kontrastu; fotografija |
+| 6 | `GRAB`, pa `THUMB TEMP:` + ime fajla koje je `GRAB` dao, dva puta | *3840 x 2160* ili *1920 x 1080 -> 96 x 54 in N ms*, drugi put *from the cache*; fotografija (vreme pokazuje brzinu Threadripper-a) |
+| 7 | `THEME TEST`, pa `THEME SAVE RAM:t.json`, pa `TYPE RAM:t.json` | *THEME: all good.* i tema Neo Srebro kao JSON |
+| 8 | `EDIT RAM:t.json`: promeni `"accent"` u `"#C8A020"`, sačuvaj; `THEME LOAD RAM:t.json` | ceo radni sto odmah dobija novi akcenat (dugmad naslova, Traka, Kit), ništa se ne restartuje; fotografija |
+| 9 | `NOTIFY DONE Proba` i `NOTIFY WARN Pazi` | okvir gore desno ispod trake menija 5 sekundi (zelena linija, pa narandžasta); klik ga sklanja |
+| 10 | Traka menija › Neo › *Obaveštenja* | spisak poslednjih, najnovije prvo |
+| 11 | Pomoć › *Pomoć za ceo sistem* | deset tema, svaka sa *Uradi*, *Gledaj*, *Otvori*; klik na ime teme: dva reda za čitanje; klik na *Uradi* kod *Diskovi i stikovi*: Neo DOS pušta `MOUNT`; fotografija |
+| 12 | `HELP DISKS`, `HELP LOOKS WATCH` | tekst teme i njena tri puta; obilazak se otvara na strani Izgled |
+| 13 | `TOUR`, pa *Dalje* do poslednje strane | *Dolaziš sa...* sa Windows, Mac, Amiga, Linux; klik na jedan: tri saveta; Neo DOS ga pamti (`GETENV from`); fotografija |
+| 14 | `TOUR FROM WINDOWS` u Neo DOS-u | četiri reda za korisnike Windows-a |
+
+Isto kao spisak: 1) GFX MODE (fotografija); 2) GFX EDID, pa GFX MODE (fotografija); 3) KIT GADGETS; 4) kartica Gadžeti (fotografija); 5) kartica Ikone (fotografija); 6) GRAB i dva puta THUMB (fotografija); 7) THEME TEST, SAVE, TYPE; 8) THEME LOAD sa novim akcentom (fotografija); 9) NOTIFY DONE i WARN; 10) Neo › Obaveštenja; 11) Pomoć za ceo sistem (fotografija); 12) HELP DISKS i HELP LOOKS WATCH; 13) strana Dolaziš sa u obilasku (fotografija); 14) TOUR FROM WINDOWS.
+
 ## 4al. Brzina diskova, NUMA, NVMe imenski prostori, provera sistema i Kosač (11. decembar 2026, koraci 303, 300, 301, 299, 342, 490 do 494)
 
 Stik ne treba. Pre početka, u Windows-u ili BIOS-u pogledaj da li ploča ima *NUMA nodes per socket* (NPS) i zapiši na čemu je (NPS1 je uobičajeno).

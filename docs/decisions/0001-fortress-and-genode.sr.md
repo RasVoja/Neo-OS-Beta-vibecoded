@@ -69,3 +69,28 @@ drajveri koje Genode već ima.
   brojeve poziva) u programe preko onoga što je dokumentovano.
 - Testovi podizanja ostaju; pod Genode-om postaju run skripte koje
   proveravaju iste redove.
+
+## Dopuna, 11. decembar 2026: smer je Genode
+
+Vlasnik je izabrao Genode kao smer jezgra (*"Izabrao genode"*), sa seL4 ili
+NOVA ispod njega; Tvrđava i Genode idu uporedo do prelaska:
+
+- **Tvrđava zadržava** funkcije koje trebaju radnom stolu i Neo DOS-u i
+  ostaje jezgro svakog ISO-a do prelaska.
+- **Nema novih drajvera u Tvrđavi koje Genode već ima** (USB, NVMe, AHCI,
+  Intel Wi-Fi, HD Audio, mrežne karte). Taj posao ide u Genode komponente.
+- **Proba je osvežena**: `genode/` se sada gradi nad Genode 26.02
+  (poslednje izdanje objavljeno na GitHub-u; kasnija su na Codeberg-u, a
+  `scripts/setup-genode.sh` prima njihovu adresu), sa HID formatom
+  podešavanja, na **seL4 i NOVA** (NOVA ostaje otvorena pored seL4, jer
+  seL4 za više procesora nije verifikovan).
+- **Prvi Neo program na Genode-u**: *Neo DOS mini* (`genode/neo-dos-mini`)
+  izvršava redove komandi istim kodom kao Neo DOS (`CALC` i `RECNIK` dolaze
+  iz `neo-rt`), na seL4 i na NOVA, i proverava svoj izlaz.
+- **Prelazak** dolazi posle prvog dobrog pokretanja Genode-a na
+  vlasnikovom WRX80; treći uslov iznad (jedan Neo program na Genode-u u
+  QEMU) je ispunjen. Očekivana cena: oko 10 do 15 % sporiji rad tri do
+  četiri runde (2 do 4 čoveko-meseca), dok servis ekrana i Neo DOS postaju
+  Genode komponente.
+- CI posao (`.github/workflows/genode.yml`) gradi probu i pušta njene tri
+  skripte; još ne blokira merge.

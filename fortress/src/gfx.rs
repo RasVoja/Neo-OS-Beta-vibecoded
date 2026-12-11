@@ -582,3 +582,228 @@ pub fn board(modes: bool) -> String {
     );
     t
 }
+
+/// A mode's timing: active, blanking start (front porch end), sync and
+/// total, for both directions, and the pixel clock in kHz.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Timing {
+    pub w: u32,
+    pub h: u32,
+    pub h_sync: (u32, u32),
+    pub h_total: u32,
+    pub v_sync: (u32, u32),
+    pub v_total: u32,
+    pub khz: u32,
+}
+
+impl Timing {
+    /// The refresh in hundredths of a hertz.
+    pub fn centi_hz(&self) -> u32 {
+        let pixels = self.h_total as u64 * self.v_total as u64;
+        if pixels == 0 {
+            return 0;
+        }
+        (self.khz as u64 * 100_000 / pixels) as u32
+    }
+}
+
+/// VESA CVT reduced blanking, version 2 (CVT 1.2, 2013): the timing a
+/// modern monitor takes for `w` x `h` at `hz`. Fixed blanking of 80
+/// pixels across, a vertical blank of at least 460 microseconds, the
+/// clock rounded to 1 kHz (CVT v2's 0.001 MHz step).
+pub fn cvt_rb2(w: u32, h: u32, hz: u32) -> Timing {
+    const H_BLANK: u32 = 80;
+    const H_FRONT: u32 = 8;
+    const H_SYNC: u32 = 32;
+    const V_FRONT_MIN: u32 = 1;
+    const V_SYNC: u32 = 8;
+    const V_BACK_MIN: u32 = 6;
+    const MIN_VBI_US: u64 = 460;
+    let h_total = w + H_BLANK;
+    // The line period in nanoseconds from the frame time less the blank.
+    let frame_ns = 1_000_000_000u64 / hz.max(1) as u64;
+    let line_ns = (frame_ns - MIN_VBI_US * 1000) / h as u64;
+    let vbi_lines = (MIN_VBI_US * 1000).div_ceil(line_ns.max(1)) as u32;
+    let v_blank = vbi_lines.max(V_FRONT_MIN + V_SYNC + V_BACK_MIN);
+    let v_total = h + v_blank;
+    let khz = (h_total as u64 * v_total as u64 * hz as u64 / 1000) as u32;
+    Timing {
+        w,
+        h,
+        h_sync: (w + H_FRONT, w + H_FRONT + H_SYNC),
+        h_total,
+        v_sync: (h + V_FRONT_MIN, h + V_FRONT_MIN + V_SYNC),
+        v_total,
+        khz,
+    }
+}
+
+/// A detailed timing descriptor of the EDID (18 bytes at `d`).
+fn dtd(d: &[u8]) -> Option<Timing> {
+    let khz = u16::from_le_bytes([d[0], d[1]]) as u32 * 10;
+    if khz == 0 {
+        return None;
+    }
+    let ha = d[2] as u32 | (d[4] as u32 >> 4) << 8;
+    let hb = d[3] as u32 | (d[4] as u32 & 15) << 8;
+    let va = d[5] as u32 | (d[7] as u32 >> 4) << 8;
+    let vb = d[6] as u32 | (d[7] as u32 & 15) << 8;
+    let hfp = d[8] as u32 | (d[11] as u32 >> 6) << 8;
+    let hsw = d[9] as u32 | (d[11] as u32 >> 4 & 3) << 8;
+    let vfp = (d[10] as u32 >> 4) | (d[11] as u32 >> 2 & 3) << 4;
+    let vsw = (d[10] as u32 & 15) | (d[11] as u32 & 3) << 4;
+    Some(Timing {
+        w: ha,
+        h: va,
+        h_sync: (ha + hfp, ha + hfp + hsw),
+        h_total: ha + hb,
+        v_sync: (va + vfp, va + vfp + vsw),
+        v_total: va + vb,
+        khz,
+    })
+}
+
+/// The monitor's detailed timings for `w` x `h`, from the base block and
+/// a CTA-861 extension, the fastest first.
+fn edid_timings(e: &[u8; 256], w: u32, h: u32) -> Vec<Timing> {
+    let mut out = Vec::new();
+    for k in 0..4 {
+        let at = 54 + 18 * k;
+        if let Some(t) = dtd(&e[at..at + 18]) {
+            out.push(t);
+        }
+    }
+    if e[126] > 0 && e[128] == 0x02 {
+        let start = e[130] as usize;
+        let mut at = 128 + start;
+        while start >= 4 && at + 18 <= 255 {
+            if let Some(t) = dtd(&e[at..at + 18]) {
+                out.push(t);
+            }
+            at += 18;
+        }
+    }
+    out.retain(|t| t.w == w && t.h == h);
+    out.sort_by_key(|t| core::cmp::Reverse(t.centi_hz()));
+    out
+}
+
+/// What the Xe display's pipe `k` runs: its transcoder's timing (the
+/// clock comes from the measured refresh, as the PLL is not read yet) and
+/// the frames counted in about a quarter of a second, read only.
+fn xe_timing(regs: usize, k: usize) -> Option<(Timing, u32)> {
+    let rd = |off: usize| unsafe { core::ptr::read_volatile((regs + off) as *const u32) };
+    let ctl = rd(0x70008 + 0x1000 * k); // PIPECONF / TRANSCONF
+    if ctl == 0xFFFF_FFFF || ctl & 1 << 31 == 0 {
+        return None;
+    }
+    let pair = |off: usize| {
+        let v = rd(off + 0x1000 * k);
+        ((v & 0xFFFF) + 1, (v >> 16 & 0xFFFF) + 1)
+    };
+    let (w, h_total) = pair(0x60000);
+    let (hs0, hs1) = pair(0x60008);
+    let (h, v_total) = pair(0x6000C);
+    let (vs0, vs1) = pair(0x60014);
+    // The refresh, measured: the pipe's frame counter over ~250 ms.
+    let f0 = rd(0x70040 + 0x1000 * k);
+    let t0 = crate::iostat::now();
+    let mut t1 = t0;
+    while t1.saturating_sub(t0) < 250_000 && t0 != 0 {
+        #[cfg(target_arch = "x86_64")]
+        crate::arch::delay_us(1000);
+        t1 = crate::iostat::now();
+    }
+    let frames = rd(0x70040 + 0x1000 * k).wrapping_sub(f0);
+    let centi = if t1 > t0 { (frames as u64 * 100_000_000 / (t1 - t0)) as u32 } else { 0 };
+    let khz = (h_total as u64 * v_total as u64 * centi as u64 / 100_000) as u32;
+    Some((Timing { w, h, h_sync: (hs0, hs1), h_total, v_sync: (vs0, vs1), v_total, khz }, centi))
+}
+
+/// GFX MODE (steps 333 to 336): the mode the screen runs now, measured on
+/// an Intel Arc card, and the plan for 1920 x 1080 at the monitor's
+/// fastest refresh (the owner's WRX80 monitor), with the timing Neo RTG
+/// would program. Writing the mode (the transcoder, the pipe, the plane
+/// and the display PHY's clock) is the next part, after the WRX80 shows
+/// these numbers are right.
+pub fn mode_text() -> String {
+    let mut t = String::new();
+    let (w, h, _) = crate::display::mode();
+    const WANT: (u32, u32) = (1920, 1080);
+    let edid = read_edid();
+    let mon = edid.as_ref().map(parse_edid);
+    let _ = writeln!(t, "Mode now: {} x {} (Neo RTG, steps 333 to 336).", w, h);
+    let xe = xe_regs();
+    let mut now_khz = 0;
+    if let Some((regs, _)) = xe {
+        let mut any = false;
+        for (k, name) in ['A', 'B', 'C', 'D'].into_iter().enumerate() {
+            if let Some((tm, centi)) = xe_timing(regs, k) {
+                any = true;
+                now_khz = tm.khz;
+                let _ = writeln!(
+                    t,
+                    "Xe pipe {}: {} x {}, total {} x {}, sync {}-{} / {}-{}, measured {}.{:02} Hz, about {}.{:03} MHz.",
+                    name,
+                    tm.w,
+                    tm.h,
+                    tm.h_total,
+                    tm.v_total,
+                    tm.h_sync.0,
+                    tm.h_sync.1,
+                    tm.v_sync.0,
+                    tm.v_sync.1,
+                    centi / 100,
+                    centi % 100,
+                    tm.khz / 1000,
+                    tm.khz % 1000
+                );
+            }
+        }
+        if !any {
+            let _ = writeln!(t, "Xe display: no pipe running that the registers show.");
+        }
+    } else {
+        let _ = writeln!(t, "No Intel Arc display here: the mode is the boot loader's (or QEMU's), and stays.");
+    }
+    // The target: 1920 x 1080 at the fastest refresh the monitor names.
+    let from_edid = edid.as_ref().map(|e| edid_timings(e, WANT.0, WANT.1)).unwrap_or_default();
+    let best_hz = mon
+        .as_ref()
+        .map(|m| m.modes.iter().filter(|x| x.w == WANT.0 && x.h == WANT.1).map(|x| x.hz).max().unwrap_or(0))
+        .unwrap_or(0);
+    let plan = match from_edid.first() {
+        Some(tm) if tm.centi_hz() / 100 >= best_hz => (*tm, "the monitor's own timing (EDID)"),
+        _ => (cvt_rb2(WANT.0, WANT.1, if best_hz > 0 { best_hz } else { 60 }), "VESA CVT-RB v2"),
+    };
+    let (tm, from) = plan;
+    let c = tm.centi_hz();
+    let _ = writeln!(
+        t,
+        "Target: {} x {} at {}.{:02} Hz: total {} x {}, {}.{:03} MHz, from {}.",
+        tm.w,
+        tm.h,
+        c / 100,
+        c % 100,
+        tm.h_total,
+        tm.v_total,
+        tm.khz / 1000,
+        tm.khz % 1000,
+        from
+    );
+    if mon.is_none() {
+        let _ =
+            writeln!(t, "The monitor's EDID is not read yet: GFX EDID reads it over the cable, then GFX MODE again.");
+    }
+    let same_size = w as u32 == WANT.0 && h as u32 == WANT.1;
+    let same_clock = now_khz != 0 && now_khz.abs_diff(tm.khz) * 100 < tm.khz;
+    let verdict = match (xe.is_some(), same_size, same_clock) {
+        (true, true, true) => "The Arc already runs the target: Neo RTG keeps it (nothing to change).",
+        (true, true, false) => "Same size, other refresh: Neo RTG keeps 1920 x 1080 now; the faster refresh needs the display PHY's clock (next part).",
+        (true, false, _) => "Another size: the boot loader is asked for 1920 x 1080 first; Neo RTG's own mode setting is the next part.",
+        (false, true, _) => "1920 x 1080 already (the boot loader's).",
+        (false, false, _) => "The boot loader gave another size; GRUB asks for 1920 x 1080 first at the next start.",
+    };
+    let _ = writeln!(t, "{}", verdict);
+    t
+}

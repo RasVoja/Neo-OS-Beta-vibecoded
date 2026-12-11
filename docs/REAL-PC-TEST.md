@@ -598,6 +598,29 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4am. Neo Kit gadgets, theme file, icons, thumbnails, screen mode, notifications, Help for the whole system, Coming from (11 December 2026, steps 223, 224, 225, 302, 333 to 336, 227, 366, 367)
+
+No stick needed (one helps for item 6). Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `GFX MODE` | *Xe pipe A: 1920 x 1080, total ..., measured 59.9x Hz* (or your monitor's refresh), then *Target: 1920 x 1080 at N Hz*; **photo please**: the measured refresh and the totals are what the next part programs |
+| 2 | `GFX EDID`, then `GFX MODE` again | the target now names the monitor's own timing (EDID) and its fastest refresh at 1920 x 1080; photo |
+| 3 | `KIT GADGETS` | four lines and *GADGETS: all good.* |
+| 4 | Help › *Neo Kit (list, gadgets, icons)*, tab *Gadgets* | a ToolBar, a ProgressBar that fills again and again, a walking block, a pie and four bars, in the look's colours; photo |
+| 5 | The tab *Icons* | eight icons in four sizes, the first with a soft glow, and a black row in high contrast; photo |
+| 6 | `GRAB`, then `THUMB TEMP:` + the file name `GRAB` gave, twice | *3840 x 2160* or *1920 x 1080 -> 96 x 54 in N ms*, the second time *from the cache*; photo (the time shows the Threadripper's speed) |
+| 7 | `THEME TEST`, then `THEME SAVE RAM:t.json`, then `TYPE RAM:t.json` | *THEME: all good.*, and the Neo Silver theme as JSON |
+| 8 | `EDIT RAM:t.json`: change `"accent"` to `"#C8A020"`, save; `THEME LOAD RAM:t.json` | the whole desk takes the new accent at once (title buttons, the Bar, the Kit), nothing restarts; photo |
+| 9 | `NOTIFY DONE Proba` and `NOTIFY WARN Pazi` | a box top right under the menu bar for 5 seconds (green line, then amber); a click puts it away |
+| 10 | Menu bar › Neo › *Notifications* | the list of the last ones, newest first |
+| 11 | Help › *Help for the system* | ten topics, each with *Do it*, *Watch*, *Open*; click a topic's name: two lines to read; click *Do it* on *Disks and sticks*: Neo DOS runs `MOUNT`; photo |
+| 12 | `HELP DISKS`, `HELP LOOKS WATCH` | the topic's text and its three ways in; the tour opens on its Looks page |
+| 13 | `TOUR`, then *Next* to the last page | *Coming from...* with Windows, Mac, Amiga, Linux; click one: three tips; Neo DOS keeps it (`GETENV from`); photo |
+| 14 | `TOUR FROM WINDOWS` in Neo DOS | four lines for Windows users |
+
+Same as a list: 1) GFX MODE (photo); 2) GFX EDID, GFX MODE again (photo); 3) KIT GADGETS; 4) the Gadgets tab (photo); 5) the Icons tab (photo); 6) GRAB and THUMB twice (photo); 7) THEME TEST, SAVE, TYPE; 8) THEME LOAD with a new accent (photo); 9) NOTIFY DONE and WARN; 10) Neo › Notifications; 11) Help for the system (photo); 12) HELP DISKS and HELP LOOKS WATCH; 13) the tour's Coming from page (photo); 14) TOUR FROM WINDOWS.
+
 ## 4al. Disk speed, NUMA, NVMe namespaces, the system check and the Grim Reaper (11 December 2026, steps 303, 300, 301, 299, 342, 490 to 494)
 
 No stick needed. Before you start, on Windows check whether your board's BIOS has *NUMA nodes per socket* (NPS); note what it is set to (NPS1 is usual).
