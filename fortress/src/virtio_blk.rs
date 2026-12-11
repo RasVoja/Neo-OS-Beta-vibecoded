@@ -355,12 +355,16 @@ fn ram_range(sector: u64, len: usize, total: usize) -> Result<core::ops::Range<u
 /// Reads sectors from the disk, if there is one (a virtio disk, a memory
 /// disk, or on a PC an NVMe disk).
 pub fn read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
+    let t = crate::iostat::now();
     if let Some(d) = DISK.lock().as_mut() {
-        return d.read(sector, buf);
+        let r = d.read(sector, buf);
+        crate::iostat::record(crate::iostat::Kind::Virtio, false, buf.len(), t);
+        return r;
     }
     if let Some(r) = RAM.lock().as_ref() {
         let range = ram_range(sector, buf.len(), r.len())?;
         buf.copy_from_slice(&r[range]);
+        crate::iostat::record(crate::iostat::Kind::Ram, false, buf.len(), t);
         return Ok(());
     }
     #[cfg(target_arch = "x86_64")]
@@ -372,12 +376,16 @@ pub fn read(sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
 
 /// Writes sectors to the disk, if there is one and it is not read-only.
 pub fn write(sector: u64, buf: &[u8]) -> Result<(), &'static str> {
+    let t = crate::iostat::now();
     if let Some(d) = DISK.lock().as_mut() {
-        return d.write(sector, buf);
+        let r = d.write(sector, buf);
+        crate::iostat::record(crate::iostat::Kind::Virtio, true, buf.len(), t);
+        return r;
     }
     if let Some(r) = RAM.lock().as_mut() {
         let range = ram_range(sector, buf.len(), r.len())?;
         r[range].copy_from_slice(buf);
+        crate::iostat::record(crate::iostat::Kind::Ram, true, buf.len(), t);
         return Ok(());
     }
     #[cfg(target_arch = "x86_64")]

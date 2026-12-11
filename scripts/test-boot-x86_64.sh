@@ -1602,8 +1602,11 @@ PY
     # and NTFS partitions here): four processors get four I/O queues, DH0:
     # goes to memory, DH1: is the NTFS partition, read only.
     diskdev=""
-    extra="-smp 4 -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -device nvme,drive=nv,serial=neo1"
-    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rendcli\r'
+    # Steps 300, 301 and 303: a second namespace (the exFAT stick's image)
+    # is a disk of its own, two NUMA nodes, and IOSTAT counts it all.
+    numa="-object memory-backend-ram,id=m0,size=256M -object memory-backend-ram,id=m1,size=256M -numa node,nodeid=0,cpus=0-1,memdev=m0 -numa node,nodeid=1,cpus=2-3,memdev=m1"
+    extra="-smp 4 $numa -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -drive file=$sticks/ex.img,format=raw,if=none,id=nv2,readonly=on -device nvme,id=nvc,serial=neo1 -device nvme-ns,drive=nv,bus=nvc,nsid=1 -device nvme-ns,drive=nv2,bus=nvc,nsid=2"
+    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rmount usb0 nvme2 0\rtype usb0:zdravo.txt\riostat\rmem numa\rendcli\r'
     boot "neo.shell"
     input=""
     extra=""
@@ -1614,6 +1617,15 @@ PY
     expect "^NVMe (the PC's own disk; DH0: is in memory beside it)"
     expect "^Copied 300000 bytes to ram:b"
     expect "^$want ram:b"
+    expect "^NUMA: 2 memory nodes (SRAT); MEM NUMA shows them."
+    expect "^NVME2 (NVMe namespace 2, 128 MiB, read only)"
+    expect "^USB0: exFAT on NVME2 partition 0, read only"
+    expect "^Zdravo sa exFAT-a"
+    expect "^NVMe  *[0-9]* *[0-9]* [KM]iB  *[0-9.]* MB/s"
+    expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
+    expect "^2 NUMA nodes (ACPI SRAT):"
+    expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
+    expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
     rm -rf "$sticks"
 else
     echo "USB stick tests skipped: mkfs.fat, mkfs.exfat, mkntfs, ntfscp or mtools missing."

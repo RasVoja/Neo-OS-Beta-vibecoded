@@ -405,6 +405,11 @@ pub const HW_MOUNT: u64 = 23;
 pub const HW_DISMOUNT: u64 = 24;
 /// GFX EDID (step 336, part 2): the monitor's EDID over an Arc card's cable.
 pub const HW_GFX_EDID: u64 = 25;
+/// IOSTAT (step 303): what every disk did, its speed and path, the NVMe
+/// queues and namespaces (step 301), the cache.
+pub const HW_IOSTAT: u64 = 26;
+/// MEM NUMA (step 300): the NUMA nodes from the ACPI SRAT and SLIT.
+pub const HW_NUMA: u64 = 27;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`

@@ -269,6 +269,8 @@ fn dev_name(dev: Dev) -> String {
         #[cfg(target_arch = "x86_64")]
         Dev::Nvme => String::from("NVMe"),
         #[cfg(target_arch = "x86_64")]
+        Dev::NvmeNs(n) => alloc::format!("NVME{}", n),
+        #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => {
             let i = crate::usbstore::find(id).unwrap_or(99);
             alloc::format!("USB stick {}", i)
@@ -290,6 +292,12 @@ pub fn listing() -> String {
         }
         Some(_) => disks.push((Dev::Dh0, String::from("DH0 (the first disk)"))),
         None => {}
+    }
+    // The NVMe controller's other namespaces (step 301).
+    #[cfg(target_arch = "x86_64")]
+    for n in crate::nvme::extra_namespaces() {
+        let size = crate::nvme::ns_sectors(n).unwrap_or(0) * 512;
+        disks.push((Dev::NvmeNs(n), alloc::format!("NVME{} (NVMe namespace {}, {}, read only)", n, n, size_text(size))));
     }
     #[cfg(target_arch = "x86_64")]
     for i in 0..crate::usbstore::count() {
@@ -380,13 +388,21 @@ pub fn mount(args: &str) -> String {
     refresh();
     let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
     let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {
-        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|USB0|USB1> <partition number>\n");
+        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|NVME2..|USB0|USB1> <partition number>\n");
     };
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
         return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1 or DH1)\n", vol);
     };
+    let ns = disk.to_ascii_uppercase().strip_prefix("NVME").and_then(|n| n.parse::<u32>().ok()).filter(|&n| n >= 2);
     let dev = if disk.eq_ignore_ascii_case("DH0") || disk.eq_ignore_ascii_case("NVME") {
         other_system_disk()
+    } else if let Some(_n) = ns {
+        #[cfg(target_arch = "x86_64")]
+        {
+            crate::nvme::extra_namespaces().contains(&_n).then_some(Dev::NvmeNs(_n))
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        None
     } else {
         #[cfg(target_arch = "x86_64")]
         {

@@ -48,6 +48,7 @@ mod exfat;
 mod fat;
 mod input;
 mod ipc;
+mod iostat;
 mod irq;
 mod pointer;
 mod process;

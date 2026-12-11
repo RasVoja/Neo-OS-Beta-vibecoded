@@ -90,6 +90,11 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     if let Some((port, value)) = acpi::reset_register() {
         kprintln!("ACPI reset register: port {:#x}, value {:#x}.", port, value);
     }
+    // NUMA nodes from the SRAT (step 300).
+    match acpi::nodes().len() {
+        0 | 1 => kprintln!("NUMA: one memory node."),
+        n => kprintln!("NUMA: {} memory nodes (SRAT); MEM NUMA shows them.", n),
+    }
 
     init_disk();
     // Sound (step 146): an HD Audio controller, its codecs and the way out.

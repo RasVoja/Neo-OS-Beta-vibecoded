@@ -30,7 +30,7 @@
 //! | 25  | focus_keys| key focus handle, port or NO_HANDLE | 0                  |
 //! | 26  | keyboard_layout | typing or key focus handle, 0/1 set, 2 switch, 3 ask | layout (0 US, 1 SR) |
 //! | 27  | read_log  | console handle, buffer, length, offset | bytes read        |
-//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI / 2 CPU | full text length |
+//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI / 2 CPU ... 26 IOSTAT / 27 NUMA | full text length |
 //! | 29  | stats     | buffer of 6 u64                 | 0                      |
 //! | 30  | unmap     | address map_device gave         | pages unmapped         |
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
@@ -620,6 +620,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         22 => Some(crate::mounts::listing()),
         23 => Some(crate::mounts::mount(&args())),
         24 => Some(crate::mounts::dismount(&args())),
+        26 => Some(crate::iostat::listing()),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]
@@ -650,6 +651,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             20 => crate::net::listing(),
             21 => crate::net::ping(),
             25 => crate::gfx::edid_over_cable(),
+            27 => crate::acpi::numa_text(),
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -684,6 +686,9 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 "Network on ARM comes later (AMD64 first; step 625 is the PC's LAN and Wi-Fi).\n",
             ),
             25 => alloc::string::String::from("GFX EDID reads over the cable of an Intel Arc card (PCs first).\n"),
+            27 => alloc::string::String::from(
+                "NUMA nodes on ARM come from the device tree later (AMD64 first); one node is assumed.\n",
+            ),
             _ => return Err(ERR_NOT_FOUND),
         }
     };

@@ -143,12 +143,132 @@ pub fn init(rsdp: u64) -> Result<Acpi, &'static str> {
         match &t[..4] {
             b"APIC" => madt(t, &mut a),
             b"FACP" => fadt(t, &mut a),
+            b"SRAT" => srat(t),
+            b"SLIT" => slit(t),
             _ => {}
         }
     }
     a.cpus = a.cpus.max(1);
     *ACPI.lock() = Some(a);
     Ok(a)
+}
+
+/// A NUMA node (step 300): its processors (APIC ids), its memory ranges.
+#[derive(Clone, Default)]
+pub struct Node {
+    pub domain: u32,
+    pub apic_ids: alloc::vec::Vec<u32>,
+    pub ranges: alloc::vec::Vec<(u64, u64)>,
+}
+
+static NODES: SpinLock<alloc::vec::Vec<Node>> = SpinLock::new(alloc::vec::Vec::new());
+/// The SLIT: number of localities, then their distances row by row.
+static DISTANCES: SpinLock<(usize, alloc::vec::Vec<u8>)> = SpinLock::new((0, alloc::vec::Vec::new()));
+
+fn node(nodes: &mut alloc::vec::Vec<Node>, domain: u32) -> &mut Node {
+    let at = match nodes.iter().position(|n| n.domain == domain) {
+        Some(i) => i,
+        None => {
+            nodes.push(Node { domain, ..Default::default() });
+            nodes.sort_by_key(|n| n.domain);
+            nodes.iter().position(|n| n.domain == domain).unwrap_or(0)
+        }
+    };
+    &mut nodes[at]
+}
+
+/// The System Resource Affinity Table: which processors and which memory
+/// belong to which node (step 300).
+fn srat(t: &[u8]) {
+    let mut nodes = NODES.lock();
+    let mut o = 48;
+    while o + 2 <= t.len() {
+        let (kind, len) = (t[o], t[o + 1] as usize);
+        if len < 2 || o + len > t.len() {
+            break;
+        }
+        let e = &t[o..o + len];
+        match kind {
+            // Processor (local APIC) affinity, enabled.
+            0 if len >= 16 && u32_at(e, 4) & 1 != 0 => {
+                let domain = e[2] as u32 | (e[9] as u32) << 8 | (e[10] as u32) << 16 | (e[11] as u32) << 24;
+                node(&mut nodes, domain).apic_ids.push(e[3] as u32);
+            }
+            // Memory affinity, enabled.
+            1 if len >= 40 && u32_at(e, 28) & 1 != 0 && u64_at(e, 16) > 0 => {
+                node(&mut nodes, u32_at(e, 2)).ranges.push((u64_at(e, 8), u64_at(e, 16)));
+            }
+            // Processor (x2APIC) affinity, enabled.
+            2 if len >= 24 && u32_at(e, 12) & 1 != 0 => {
+                let id = u32_at(e, 8);
+                let n = node(&mut nodes, u32_at(e, 4));
+                if !n.apic_ids.contains(&id) {
+                    n.apic_ids.push(id);
+                }
+            }
+            _ => {}
+        }
+        o += len;
+    }
+}
+
+/// The System Locality Information Table: how far each node is from
+/// each other (10 = the same node).
+fn slit(t: &[u8]) {
+    if t.len() < 44 {
+        return;
+    }
+    let n = (u64_at(t, 36) as usize).min(64);
+    if 44 + n * n <= t.len() {
+        *DISTANCES.lock() = (n, t[44..44 + n * n].to_vec());
+    }
+}
+
+/// The NUMA nodes from the SRAT (empty when the firmware gives none: one
+/// node, every core as near to all memory).
+pub fn nodes() -> alloc::vec::Vec<Node> {
+    NODES.lock().clone()
+}
+
+/// `MEM NUMA` (step 300): the nodes, their processors, their memory and
+/// the distances between them.
+pub fn numa_text() -> alloc::string::String {
+    use core::fmt::Write;
+    let mut s = alloc::string::String::new();
+    let nodes = nodes();
+    if nodes.is_empty() {
+        s.push_str("One memory node: the firmware gives no SRAT table, so every core is as near to all memory.\n");
+        s.push_str("(A one-socket PC, or a Threadripper PRO with NPS1 in the BIOS, looks like this.)\n");
+        return s;
+    }
+    let _ = writeln!(s, "{} NUMA node{} (ACPI SRAT):", nodes.len(), if nodes.len() == 1 { "" } else { "s" });
+    for n in &nodes {
+        let mib: u64 = n.ranges.iter().map(|r| r.1).sum::<u64>() >> 20;
+        let mut ids = n.apic_ids.clone();
+        ids.sort_unstable();
+        let list: alloc::vec::Vec<alloc::string::String> = ids.iter().map(|i| alloc::format!("{}", i)).collect();
+        let _ = writeln!(
+            s,
+            "  Node {}: {} MiB in {} range{}, {} processor{} (APIC {})",
+            n.domain,
+            mib,
+            n.ranges.len(),
+            if n.ranges.len() == 1 { "" } else { "s" },
+            ids.len(),
+            if ids.len() == 1 { "" } else { "s" },
+            if list.is_empty() { alloc::string::String::from("none") } else { list.join(" ") }
+        );
+    }
+    let (count, d) = DISTANCES.lock().clone();
+    if count > 0 {
+        s.push_str("  Distances (SLIT, 10 = the same node):\n");
+        for row in d.chunks(count) {
+            let r: alloc::vec::Vec<alloc::string::String> = row.iter().map(|x| alloc::format!("{:>4}", x)).collect();
+            let _ = writeln!(s, "  {}", r.concat());
+        }
+    }
+    s.push_str("Memory near the core that asks and huge pages for the file cache come next (step 300).\n");
+    s
 }
 
 fn madt(t: &[u8], a: &mut Acpi) {

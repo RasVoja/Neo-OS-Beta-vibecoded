@@ -468,6 +468,7 @@ fn with_stick<R>(i: usize, mut f: impl FnMut(&mut Stick, &mut Controller) -> R) 
 
 /// Reads whole blocks from stick `i` starting at block `lba`.
 pub fn read(i: usize, lba: u64, buf: &mut [u8]) -> Result<(), &'static str> {
+    let t = crate::iostat::now();
     let mut done = 0;
     while done < buf.len() {
         let r = with_stick(i, |s, c| {
@@ -491,11 +492,13 @@ pub fn read(i: usize, lba: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         BYTES_READ.fetch_add(r as u64, Ordering::Relaxed);
         done += r;
     }
+    crate::iostat::record(crate::iostat::Kind::Usb, false, buf.len(), t);
     Ok(())
 }
 
 /// Writes whole blocks to stick `i` starting at block `lba`.
 pub fn write(i: usize, lba: u64, buf: &[u8]) -> Result<(), &'static str> {
+    let t = crate::iostat::now();
     let mut done = 0;
     while done < buf.len() {
         let r = with_stick(i, |s, c| {
@@ -522,6 +525,7 @@ pub fn write(i: usize, lba: u64, buf: &[u8]) -> Result<(), &'static str> {
         BYTES_WRITTEN.fetch_add(r as u64, Ordering::Relaxed);
         done += r;
     }
+    crate::iostat::record(crate::iostat::Kind::Usb, true, buf.len(), t);
     Ok(())
 }
 
