@@ -441,6 +441,20 @@ U planu, samo dokumentacija, ništa nije kodirano; detalji i Inspirisano u [ROAD
 
 *Inspirisano (nekoliko): BeOS niti (1995), Amiga Blitter (1985), OpenXR i Monado (2019), xrdesktop (2019), Virtuality arkadne mašine na Amigi 3000 (1991), llama.cpp (2023), OLMo (2024), ARexx (1987), SearXNG (2021).*
 
+## 3e. Prozor za testere za 1.0; rukopis, dodir, humor i asembler za 1.2 (dodato 11. decembra 2026)
+
+U planu, samo dokumentacija, ništa nije kodirano; detalji i Inspirisano u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Bez novih programa.
+
+| Verzija | Šta se dodaje | Koraci | Oko |
+| --- | --- | --- | --- |
+| 1.0 | **Testerski sto**: privremeni prozor sa preglednim tekstom umesto Neo DOS ispisa: ime ISO-a i build, *Prijavi grešku* (jedan fajl prijave na stiku, GitHub adresa kao QR kod), *Test zadaci* (lista za trenutni ISO sa Prošlo, Nije prošlo, Preskočeno, izvoz u Markdown, bez Word-a), *Otvori GitHub*; Neo meni › Tester, Pomoć › Testiraj ovaj ISO, `TESTER` | 691 | 0,7 č-m |
+| 1.2 | **Rukopis**: polje za pisanje koje uči tvoj rukopis, srpska latinica i ćirilica (deo 1); slobodni redovi postaju tekst kroz mali otvoreni model na računaru (deo 2, može da se pomeri u kasniju verziju) | 692 | 5 č-m |
+| 1.2 | **Radni sto za ekrane na dodir**: veće mete dok dodiruješ, dugi pritisak kao desni klik, prevlačenje sa ivica, štipanje za zum, tastatura na ekranu; miš uvek radi | 693 | 3 č-m |
+| 1.2 | **Fajl humora za stanare**: jedan uređivi tekstualni fajl po jeziku, rečenice koje izabrani stanar kaže kad je Humor uključen; koristi ga i Šašavi mod | 694 | 1 č-m |
+| 1.2 | **Asembler gde merenje pokaže**: Rust ostaje glavni jezik; ručne putanje samo za ulaz prekida i sistemskih poziva, prebacivanje zadataka i kopiranje memorije, svaka sa Rust blizancem i testom | 695 | 1,5 č-m |
+
+*Inspirisano (nekoliko): Ubuntu Apport (2007), Apple Newton (1993), CellWriter (2007), HP-150 (1983), `fortune` (Unix V7, 1979), Talking Moose (Mac, 1986), AmigaOS Exec u 68000 asembleru (1985).*
+
 ## 4. Performanse na današnjem hardveru (procena)
 
 NBPOS Lite pravi se za x86_64 i ARM (AArch64) računare koji postoje danas. Tri mašine su merilo: **Raspberry Pi 5** kao minimum, PC sa **AMD Zen 2** procesorom kao referenca i PC sa **Intel Core 10. generacije** kao njen Intel ekvivalent.

@@ -118,6 +118,8 @@ Ponekad sistem kaže nešto kao pravi haiku, 5, 7 i 5 slogova. `HAIKU` u Neo DOS
 
 U duhu opcije *silly walk* iz nekih komičnih igara: mod u kom sistem pravi budalu od sebe, za smeh, nikad za posao. Uključuje se u *Podešavanja → Zabava → Šašavi mod*, ili tajno: ukucaj `SILLY` u Neo DOS-u, ili na stolu pritisni Neo taster pa S, I, L, L, Y. Isključuje se isto, i sam od sebe u ponoć. *U planu* (u ISO-u je danas samo `KNIGHT`).
 
+Rečenice Šašavog moda, i rečenice koje stanari kažu kad je *Humor* uključen, dolaze iz jednog uređivog tekstualnog fajla po jeziku, fajla humora za stanare (verzija 1.2, korak 694, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
+
 - Dijana pređe preko ekrana smešnim hodom, visoko dižući noge.
 - Prozori se otvaraju uz kratku fanfaru (CC0 zvuk iz zvučnog paketa).
 - Kanta se zove **Sveta ručna bomba** i pita: „Da li si siguran? Da li si ZAISTA siguran? Tri je broj do kog ćeš brojati...“ Jedan klik je i dalje prazni.

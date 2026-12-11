@@ -3649,4 +3649,17 @@ Second S-162 report (Neo installed on the owner's disk): the firmware started Ne
 - Together about **800 hours** (5.0 person-months).
 - Step 689 (taken, not done): USB sound, USB Audio Class 1 and 2.
 - **Step 690, `INSTALL UPDATE <disk> FROM <volume:file>`** (the owner, 11 December 2026: *"Meni je dovoljan update fajl, ne mora ISO"*): the installed Neo updates itself from **an update file on a FAT32 or exFAT stick**, no start from the ISO. `scripts/make-update-package.sh` makes `neo-update.tar` (the loader, Fortress, the boot image, with the Secure Boot image also the shim, the MOK manager and the key; `SHA256SUMS`, `VERSION`); Fortress checks every file against its sum and that the loader in it carries the sums of its own Fortress and boot image (a mixed set is refused), then writes as step 688. QEMU: from a FAT32 stick on USB, and a damaged copy refused. About 50 h.
-- Next free step number: 691.
+- Next free step number: 691 (taken the same day, see below).
+
+## Tester's desk for 1.0; handwriting, touch, humour and assembly for 1.2 (11 December 2026, docs only)
+
+| Step | What | Version |
+| --- | --- | --- |
+| 691 | Tester's desk: a temporary window with Report a bug, Test tasks (the current ISO's list) and Open GitHub; `TESTER` | 1.0, next coding round |
+| 692 | Handwriting (part 2 can move to a later version) | 1.2 |
+| 693 | A desk for touch screens, the mouse always works | 1.2 |
+| 694 | The residents' humour file | 1.2 |
+| 695 | Assembly where measuring shows it helps; Rust stays the main language | 1.2 |
+
+- Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+- Next free step number: 696.

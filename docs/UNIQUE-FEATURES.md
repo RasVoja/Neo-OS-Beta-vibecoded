@@ -4,7 +4,7 @@
 
 A separate list of the things Neo Boing Platinum OS (NBPOS) does differently from every current system we know of: Windows, macOS, the Linux desktops (GNOME, KDE), ChromeOS, Haiku and today's Amiga-like systems. Each item says honestly what comes closest, so the claim can be checked. "As far as we know" applies to every line: if you know a system that already does one of these, open an issue and we will correct the page.
 
-Everything here is **[lite]** or **[done]** and runs on ordinary x86_64 and ARM computers; nothing needs Neo hardware. The one exception in the list of proven ideas is handwriting (Newton), kept there only as a distant-future idea.
+Everything here is **[lite]** or **[done]** and runs on ordinary x86_64 and ARM computers; nothing needs Neo hardware. Handwriting (Newton), once kept here only as a distant-future idea, is now planned for version 1.2 (step 692).
 
 Tags: **[done]** works and is tested in CI · **[lite]** planned for Lite.
 
@@ -84,7 +84,7 @@ Not new, and that is the point: each of these made life easier on a system peopl
 | 1991 | **Alias that follows the original**, classic Mac System 7 | A link keeps working after the file is moved or renamed | Neo link, tracked by file identity, not by path | [lite] |
 | 1992 | **Datatypes**, AmigaOS 3.0 | The system knows the file type by its content, not by its extension; every program opens every known format | Datatypes, 1 000+ formats, decoders in a sandbox; the network too ([NETWORK-DATA.md](NETWORK-DATA.md)) | [lite] |
 | 1992 | **Everything is a file, network devices too**, Plan 9 from Bell Labs | One way to reach a disk, a server or a device | The philosophical base of the Neo mount system: volumes, servers and devices all open through the same names | [lite] |
-| 1993 | **Handwriting recognition**, Apple Newton | Write on the screen and it becomes text | Distant future, only mentioned here; not planned for Lite | idea |
+| 1993 | **Handwriting recognition**, Apple Newton | Write on the screen and it becomes text | A writing pad that learns your hand, Serbian Latin and Cyrillic; free lines through a small open model on the computer (part 2 can move to a later version) | 1.2, step 692 |
 | 1993 | **Keypad overlays**, the Atari Jaguar controller (Atari Corp.) | A small key panel always shows what the keys do in the program in front | The keypad overlay of the Night Cat look; every program can bring its own ([THEMES.md](THEMES.md), J3) | [lite], step 378 |
 | 1995 | **Retargetable graphics (RTG)**, CyberGraphX (1995) and Picasso96 (1996) on AmigaOS | Any graphics card works with every program; the system knows what the card can do | Neo RTG: one capability record, profiles that grey out what the card cannot do ([GRAPHICS.md](GRAPHICS.md)) | [lite] |
 | 1997 | **Spring-loaded folders**, Mac OS 8 | Drag a file onto a folder, wait, and it opens so you can go deeper | Cabinet and the desk | [lite] |

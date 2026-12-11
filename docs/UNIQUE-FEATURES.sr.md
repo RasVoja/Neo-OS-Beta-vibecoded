@@ -4,7 +4,7 @@
 
 Posebna lista stvari koje Neo Boing Platinum OS (NBPOS) radi drugačije od svih današnjih sistema koje znamo: Windows, macOS, Linux radne površine (GNOME, KDE), ChromeOS, Haiku i današnji sistemi nalik Amigi. Uz svaku stavku pošteno piše šta joj je najbliže, da se tvrdnja može proveriti. „Koliko znamo” važi za svaki red: ako znaš sistem koji nešto od ovoga već radi, otvori issue i ispravićemo stranicu.
 
-Sve ovde je **[lite]** ili **[gotovo]** i radi na običnim x86_64 i ARM računarima; ništa ne traži Neo hardver. Jedini izuzetak u listi dokazanih ideja je rukopis (Newton), koji tu stoji samo kao ideja za daleku budućnost.
+Sve ovde je **[lite]** ili **[gotovo]** i radi na običnim x86_64 i ARM računarima; ništa ne traži Neo hardver. Rukopis (Newton), koji je ovde ranije stajao samo kao ideja za daleku budućnost, sada je u planu za verziju 1.2 (korak 692).
 
 Oznake: **[gotovo]** radi i testirano je u CI-ju · **[lite]** planirano za Lite.
 
@@ -84,7 +84,7 @@ Nisu nove, i u tome je poenta: svaka je olakšala život na sistemu koji su ljud
 | 1991 | **Alias koji prati original**, klasični Mac System 7 | Veza radi i kad se fajl premesti ili preimenuje | Neo veza, prati fajl po identitetu, ne po putanji | [lite] |
 | 1992 | **Tipovi podataka (datatypes)**, AmigaOS 3.0 | Sistem zna tip fajla po sadržaju, ne po ekstenziji; svaki program otvara svaki poznat format | Tipovi podataka, preko 1.000 formata, dekoderi u pesku; i mreža ([NETWORK-DATA.sr.md](NETWORK-DATA.sr.md)) | [lite] |
 | 1992 | **Sve je fajl, i mrežni uređaji**, Plan 9 iz Bell Labs | Jedan način da se dođe do diska, servera ili uređaja | Filozofski osnov Neo sistema montiranja: diskovi, serveri i uređaji otvaraju se kroz ista imena | [lite] |
-| 1993 | **Prepoznavanje rukopisa**, Apple Newton | Pišeš po ekranu i to postaje tekst | Daleka budućnost, ovde samo pomenuto; nije planirano za Lite | ideja |
+| 1993 | **Prepoznavanje rukopisa**, Apple Newton | Pišeš po ekranu i to postaje tekst | Polje za pisanje koje uči tvoj rukopis, srpska latinica i ćirilica; slobodni redovi kroz mali otvoreni model na računaru (deo 2 može da se pomeri u kasniju verziju) | 1.2, korak 692 |
 | 1993 | **Maske za tastaturu**, kontroler Atari Jaguar-a (Atari Corp.) | Mali panel tastera uvek pokazuje šta tasteri rade u programu u prvom planu | Maska tastature izgleda Noćna mačka; svaki program može da donese svoju ([THEMES.sr.md](THEMES.sr.md), J3) | [lite], korak 378 |
 | 1995 | **Grafika koja se preusmerava (RTG)**, CyberGraphX (1995) i Picasso96 (1996) na AmigaOS-u | Svaka grafička kartica radi sa svakim programom; sistem zna šta kartica ume | Neo RTG: jedan zapis mogućnosti, profili koji zasive ono što kartica ne može ([GRAPHICS.sr.md](GRAPHICS.sr.md)) | [lite] |
 | 1997 | **Folderi na oprugu**, Mac OS 8 | Prevučeš fajl na folder, sačekaš, i on se otvori da ideš dublje | Ormar i sto | [lite] |
