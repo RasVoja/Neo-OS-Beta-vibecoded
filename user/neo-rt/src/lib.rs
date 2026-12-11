@@ -218,6 +218,48 @@ pub fn read(file: Handle, buf: &mut [u8], offset: u64) -> Result<usize, Error> {
     check(unsafe { syscall(11, file, buf.as_mut_ptr() as u64, buf.len() as u64, offset) }).map(|n| n as usize)
 }
 
+/// One request of an I/O batch (step 299), 32 bytes as the kernel reads it.
+#[repr(C)]
+#[derive(Clone, Copy, Default, Debug)]
+pub struct IoEntry {
+    /// 0 nothing, `IO_READ` or `IO_SIZE`.
+    pub op: u32,
+    pub handle: u32,
+    pub offset: u64,
+    pub buf: u64,
+    pub len: u32,
+    /// Filled in: bytes read or the size, or negative: -1 bad handle, -2
+    /// bad pointer, -3 unknown op.
+    pub result: i32,
+}
+
+pub const IO_READ: u32 = 1;
+pub const IO_SIZE: u32 = 2;
+
+impl IoEntry {
+    /// Read up to `buf.len()` bytes of `file` from `offset` into `buf`.
+    pub fn read(file: Handle, buf: &mut [u8], offset: u64) -> IoEntry {
+        IoEntry {
+            op: IO_READ,
+            handle: file as u32,
+            offset,
+            buf: buf.as_mut_ptr() as u64,
+            len: buf.len().min(u32::MAX as usize) as u32,
+            result: 0,
+        }
+    }
+    /// The size of `file`.
+    pub fn size(file: Handle) -> IoEntry {
+        IoEntry { op: IO_SIZE, handle: file as u32, ..Default::default() }
+    }
+}
+
+/// Sends up to 64 requests in one call (step 299, in the manner of
+/// io_uring); each entry's `result` is filled in.
+pub fn io_batch(entries: &mut [IoEntry]) -> Result<usize, Error> {
+    check(unsafe { syscall(48, entries.as_mut_ptr() as u64, entries.len() as u64, 0, 0) }).map(|n| n as usize)
+}
+
 /// Name of file number `index` in the directory, written into `buf`;
 /// returns the full name length (the name may have been cut), or NotFound
 /// past the last file.
@@ -405,6 +447,16 @@ pub const HW_MOUNT: u64 = 23;
 pub const HW_DISMOUNT: u64 = 24;
 /// GFX EDID (step 336, part 2): the monitor's EDID over an Arc card's cable.
 pub const HW_GFX_EDID: u64 = 25;
+/// IOSTAT (step 303): what every disk did, its speed and path, the NVMe
+/// queues and namespaces (step 301), the cache.
+pub const HW_IOSTAT: u64 = 26;
+/// MEM NUMA (step 300): the NUMA nodes from the ACPI SRAT and SLIT.
+pub const HW_NUMA: u64 = 27;
+/// SYSCHECK (step 342): BOOT: checked against its SHA-256 list.
+pub const HW_SYSCHECK: u64 = 28;
+/// The last stop's report for the desk's Grim Reaper window (step 490);
+/// the same text as `HW_LAST_STOP`, and the kernel logs that it was shown.
+pub const HW_REAPER_WINDOW: u64 = 29;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -636,6 +688,23 @@ pub fn show_disk_use(used_mib: u64, all_mib: u64) -> bool {
     match find_port("display") {
         Ok(display) => {
             let sent = try_send(display, DISK_USE, used_mib, all_mib).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
+
+/// The Grim Reaper window on the desk (step 490): a program Neo DOS ran
+/// was stopped; the desk reads the report itself. a0: 1 for the Classic
+/// style (step 494).
+pub const GRIM_REAPER: u64 = 26;
+
+/// Opens the Grim Reaper window on the desk; never waits. False with no desk.
+pub fn show_reaper(classic: bool) -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = try_send(display, GRIM_REAPER, classic as u64, 0).is_ok();
             let _ = close(display);
             sent
         }

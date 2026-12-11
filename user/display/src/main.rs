@@ -1877,6 +1877,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::SysInfo,
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
+            MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
+            MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
@@ -1897,7 +1899,16 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::BarOff,
         ],
     ),
-    (("Pomoć", "Help"), &[MAct::Neo(2), MAct::Neo(TOUR_ITEM), MAct::Recnik, MAct::Kit]),
+    (
+        ("Pomoć", "Help"),
+        &[
+            MAct::Neo(2),
+            MAct::Neo(TOUR_ITEM),
+            MAct::Recnik,
+            MAct::Kit,
+            MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
+        ],
+    ),
 ];
 const MBAR_MENU_W: i32 = 320;
 
@@ -2441,7 +2452,138 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     RECNIK_PAGE.store(page == 1, Ordering::Relaxed);
     LOOKS_PAGE.store(page == 2, Ordering::Relaxed);
     KIT_PAGE.store(page == 3, Ordering::Relaxed);
+    REAPER_PAGE.store(page == 4, Ordering::Relaxed);
     desk.welcome()
+}
+
+/// The Grim Reaper window (step 490): shown when Neo DOS says a program it
+/// ran was stopped. Calm by default, in the look's colours: never red
+/// (unless the user chose Classic, step 494), never blinking, never takes
+/// the keys. Continue closes it, Restart types GURU AGAIN, Details shows
+/// the registers and the return addresses (step 491), Save report types
+/// GURU SAVE. Inspired by: Guru Meditation (AmigaOS 1.x, 1985), the Grim
+/// Reaper (AmigaOS 4.0, 2006), the Mac's bomb box (System 1, 1984).
+static REAPER_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+static REAPER_DETAILS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+static REAPER_CLASSIC: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// The report as the kernel gave it, and its length.
+static mut REAPER_TEXT: ([u8; 1024], usize) = ([0; 1024], 0);
+/// Programs the kernel stopped, as last seen (step 492).
+static STOPS_SEEN: AtomicU64 = AtomicU64::new(0);
+/// The system's own services: when one of these stops, the Bar gets one
+/// quiet note instead of a window (step 492).
+const SERVICES: [&str; 5] = ["keyboard", "console", "terminal", "hello-console", "runner"];
+
+/// Reads the last stop's report from the kernel into REAPER_TEXT; returns
+/// (stopped since start, its name is a service).
+fn reaper_read() -> (u64, bool) {
+    // Safe: only the display's one thread uses it.
+    let t = unsafe { &mut *core::ptr::addr_of_mut!(REAPER_TEXT) };
+    t.1 = neo_rt::hardware(FOCUS, neo_rt::HW_REAPER_WINDOW, &mut t.0).unwrap_or(0).min(t.0.len());
+    let text = reaper_text();
+    let n = reaper_field(text, "stopped").parse::<u64>().unwrap_or(0);
+    (n, SERVICES.contains(&reaper_field(text, "name")))
+}
+fn reaper_text() -> &'static str {
+    // Safe: only the display's one thread uses it.
+    let t = unsafe { &*core::ptr::addr_of!(REAPER_TEXT) };
+    core::str::from_utf8(&t.0[..t.1]).unwrap_or("")
+}
+fn reaper_field<'a>(text: &'a str, field: &str) -> &'a str {
+    text.lines().find_map(|l| l.strip_prefix(field).and_then(|v| v.strip_prefix(' '))).unwrap_or("?")
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum ReaperButton {
+    Continue,
+    Restart,
+    Details,
+    Save,
+}
+const REAPER_BUTTONS: [ReaperButton; 4] =
+    [ReaperButton::Continue, ReaperButton::Restart, ReaperButton::Details, ReaperButton::Save];
+fn reaper_button_at(b: ReaperButton) -> Rect {
+    let w = (WIN_W - 16 * 2 - 8 * 3) / 4;
+    let k = REAPER_BUTTONS.iter().position(|&x| x == b).unwrap_or(0) as i32;
+    (16 + k * (w + 8), WIN_H - 42, w, 26)
+}
+
+fn reaper_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Kosač · Grim Reaper");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    // Classic (step 494): a red frame, as the Amiga's alert, only while
+    // effects may move (not Off, not reduced motion).
+    if REAPER_CLASSIC.load(Ordering::Relaxed) && effects::motion() {
+        for k in 0..3 {
+            s.frame(x + 8 + k, y + 36 + k, w - 16 - 2 * k, wh - 44 - 2 * k, 0x00CC_2222);
+        }
+    }
+    let text = reaper_text();
+    let f = |n| reaper_field(text, n);
+    let mut row = y + 46;
+    let room = ((w - 36) / 8) as usize;
+    let mut line = |s: &Screen, t: &str, c: u32| {
+        s.text(x + 18, row, cut(t, room), 1, c);
+        row += 16;
+    };
+    // Both languages: the Serbian line, the English one under it, muted.
+    let both = lang::get() == lang::BOTH;
+    let mut l = neo_rt::lang::Txt::new();
+    let _ = core::fmt::write(&mut l, format_args!("{}: {}", f("name"), f("reason")));
+    line(s, l.as_str(), pal().accent);
+    let mut l = neo_rt::lang::Txt::new();
+    let _ = core::fmt::write(&mut l, format_args!("Guru Meditation #{}", f("guru")));
+    line(s, l.as_str(), pal().ink);
+    let details = REAPER_DETAILS.load(Ordering::Relaxed);
+    // Details take the room of the words (they would run into the buttons).
+    for (sr, en) in if details {
+        &[][..]
+    } else {
+        &[
+            ("Sistem je zaustavio samo taj program.", "The system stopped only that program."),
+            ("Neo DOS i ostali programi rade dalje.", "Neo DOS and your other programs carry on."),
+        ][..]
+    } {
+        if both {
+            line(s, sr, pal().ink);
+            line(s, en, pal().muted);
+        } else {
+            line(s, lang::pick_one(sr, en).as_str(), pal().ink);
+        }
+    }
+    line(s, "", pal().muted);
+    if details {
+        let mut l = neo_rt::lang::Txt::new();
+        let _ = core::fmt::write(&mut l, format_args!("at {}  detail {}", f("at"), f("detail")));
+        line(s, l.as_str(), pal().muted);
+        for r in text.lines().filter_map(|l| l.strip_prefix("regs ")) {
+            // Nine registers on two short rows each.
+            let words: [&str; 9] = core::array::from_fn(|k| r.split(' ').nth(k).unwrap_or(""));
+            for chunk in words.chunks(3) {
+                let mut l = neo_rt::lang::Txt::new();
+                let _ = core::fmt::write(&mut l, format_args!("{} {} {}", chunk[0], chunk[1], chunk[2]));
+                line(s, l.as_str(), pal().ink);
+            }
+        }
+        let mut l = neo_rt::lang::Txt::new();
+        let _ = core::fmt::write(&mut l, format_args!("trace {}", f("trace")));
+        line(s, l.as_str(), pal().ink);
+    } else {
+        line(
+            s,
+            lang::pick_one("Detalji: registri i stek.", "Details: the registers and the stack.").as_str(),
+            pal().muted,
+        );
+    }
+    let labels = [("Nastavi", "Continue"), ("Ponovo", "Restart"), ("Detalji", "Details"), ("Sačuvaj", "Save report")];
+    for (b, (sr, en)) in REAPER_BUTTONS.iter().zip(labels) {
+        let (bx, by, bw, bh) = reaper_button_at(*b);
+        let lit = *b == ReaperButton::Continue;
+        let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+        s.rect(x + bx, y + by, bw, bh, fill);
+        s.frame(x + bx, y + by, bw, bh, pal().line);
+        s.text(x + bx + 8, y + by + 5, cut(lang::pick_one(sr, en).as_str(), (bw as usize - 12) / 8), 1, ink);
+    }
 }
 
 /// Text cut to `n` letters, for the narrow rows.
@@ -2846,6 +2988,7 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     RECNIK_PAGE.store(false, Ordering::Relaxed);
     KIT_PAGE.store(false, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
+    REAPER_PAGE.store(false, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
     dog.say("Zdravo! Ja sam Dijana. Kreni sa Dalje.", "Hi! I am Dijana. Start with Next.");
     dog.wake();
@@ -2863,6 +3006,7 @@ fn end_tour(help: bool) {
     RECNIK_PAGE.store(false, Ordering::Relaxed);
     KIT_PAGE.store(false, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
+    REAPER_PAGE.store(false, Ordering::Relaxed);
     for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
@@ -2905,6 +3049,10 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let page = TOUR_PAGE.load(Ordering::Relaxed);
     if (1..=TOUR_PAGES).contains(&page) {
         return tour(s, (x, y), page);
+    }
+    if REAPER_PAGE.load(Ordering::Relaxed) {
+        reaper_page(s, (x, y), (w, wh));
+        return;
     }
     if SYSINFO_PAGE.load(Ordering::Relaxed) {
         sysinfo_page(s, (x, y), (w, wh));
@@ -3329,6 +3477,24 @@ impl Desk {
             let (bx, by, bw, bh) = tour_button_at(b);
             (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
         })
+    }
+
+    /// The Grim Reaper's button under the point (step 490), if its window
+    /// is in front there.
+    fn reaper_button(&self, (px, py): (i32, i32)) -> Option<(usize, ReaperButton)> {
+        if !REAPER_PAGE.load(Ordering::Relaxed) {
+            return None;
+        }
+        let i = self.hit((px, py))?;
+        let w = self.windows[i].filter(|w| w.content.is_none())?;
+        let (x, y) = w.at;
+        REAPER_BUTTONS
+            .into_iter()
+            .find(|&b| {
+                let (bx, by, bw, bh) = reaper_button_at(b);
+                (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
+            })
+            .map(|b| (i, b))
     }
 
     /// The Help page's line under the point, if the Help page is in front
@@ -4541,6 +4707,7 @@ fn neo_main() -> i64 {
                                         RECNIK_PAGE.store(false, Ordering::Relaxed);
                                         KIT_PAGE.store(false, Ordering::Relaxed);
                                         LOOKS_PAGE.store(false, Ordering::Relaxed);
+                                        REAPER_PAGE.store(false, Ordering::Relaxed);
                                         if let Some(r) = desk.welcome() {
                                             add(r);
                                         }
@@ -4649,6 +4816,7 @@ fn neo_main() -> i64 {
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                                     KIT_PAGE.store(false, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
+                                    REAPER_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
@@ -4666,6 +4834,7 @@ fn neo_main() -> i64 {
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                                     KIT_PAGE.store(false, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
+                                    REAPER_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
@@ -4782,6 +4951,36 @@ fn neo_main() -> i64 {
                             }
                         }
                         // The desk does not see this click, only that the button is down.
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // A click on a button of the Grim Reaper (steps 490, 491).
+                    if let Some((i, b)) = desk.reaper_button(p).filter(|_| clicked) {
+                        let typed: &[u8] = match b {
+                            ReaperButton::Continue => {
+                                REAPER_PAGE.store(false, Ordering::Relaxed);
+                                if let Some(r) = desk.close_window(i) {
+                                    add(r);
+                                }
+                                b""
+                            }
+                            ReaperButton::Restart => b"guru again\r",
+                            ReaperButton::Details => {
+                                REAPER_DETAILS.fetch_xor(true, Ordering::Relaxed);
+                                if let Some(r) = desk.welcome() {
+                                    add(r);
+                                }
+                                b""
+                            }
+                            ReaperButton::Save => b"guru save\r",
+                        };
+                        for &c in typed {
+                            let _ = neo_rt::type_to_console(FOCUS, c);
+                        }
+                        if !typed.is_empty() {
+                            dog.say("Neo DOS to radi za tebe.", "Neo DOS does it for you.");
+                            add(union(dog_at(), bubble_at()));
+                        }
                         desk.buttons = buttons;
                         continue;
                     }
@@ -5018,6 +5217,18 @@ fn neo_main() -> i64 {
                         add(full_at());
                     }
                 }
+                neo_rt::GRIM_REAPER => {
+                    // Step 490: a program Neo DOS ran was stopped.
+                    let (n, _) = reaper_read();
+                    STOPS_SEEN.store(n, Ordering::Relaxed);
+                    REAPER_CLASSIC.store(m.a0 & 1 != 0, Ordering::Relaxed);
+                    REAPER_DETAILS.store(false, Ordering::Relaxed);
+                    if let Some(r) = show_page(&mut desk, 4) {
+                        add(r);
+                    }
+                    dog.say("Program je pao; ostalo radi.", "A program crashed; the rest is fine.");
+                    add(union(dog_at(), bubble_at()));
+                }
                 neo_rt::DISK_USE => {
                     // Neo DOS's DH0: numbers for the Meter (step 443).
                     DISK_USED.store(m.a0, Ordering::Relaxed);
@@ -5035,6 +5246,7 @@ fn neo_main() -> i64 {
                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                     KIT_PAGE.store(false, Ordering::Relaxed);
                     LOOKS_PAGE.store(false, Ordering::Relaxed);
+                    REAPER_PAGE.store(false, Ordering::Relaxed);
                     if let Some(r) = desk.welcome() {
                         add(r);
                     }
@@ -5237,6 +5449,27 @@ fn neo_main() -> i64 {
             }
             shown = now;
             redraws += 1;
+            // Step 492: a system service stopped (the kernel counts every
+            // stop): one quiet note on the Bar, no window. A program Neo
+            // DOS ran gets its window through GRIM_REAPER instead.
+            if redraws % 2 == 0 {
+                let mut b = [0u8; 256];
+                let report = neo_rt::hardware(FOCUS, neo_rt::HW_LAST_STOP, &mut b).unwrap_or(0).min(b.len());
+                let text = core::str::from_utf8(&b[..report]).unwrap_or("");
+                let n = reaper_field(text, "stopped").parse::<u64>().unwrap_or(0);
+                if n > STOPS_SEEN.load(Ordering::Relaxed) {
+                    STOPS_SEEN.store(n, Ordering::Relaxed);
+                    if SERVICES.contains(&reaper_field(text, "name")) {
+                        dog.say(
+                            "Jedan servis je stao; BOOTLOG kaže koji.",
+                            "A system service stopped; BOOTLOG says which.",
+                        );
+                        let r = union(dog_at(), bubble_at());
+                        repaint(&screen, r, &desk, now, &dog, &calc);
+                        out.present(r);
+                    }
+                }
+            }
         }
         out.move_arrow(pointer);
         neo_rt::sleep(2);

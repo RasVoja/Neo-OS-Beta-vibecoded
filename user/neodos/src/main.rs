@@ -543,7 +543,11 @@ impl Shell {
                     self.stopped_len = n;
                     if !self.reaper_quiet {
                         grim_reaper(false);
+                        // Step 490: the Grim Reaper window on the desk too.
+                        neo_rt::show_reaper(reaper_classic());
                     }
+                    // Step 493: kept for the next start, shown once then.
+                    keep_last_guru();
                     neo_rt::dijana_tip(neo_rt::TIP_PROGRAM_STOPPED);
                 }
                 Ok(0) => {}
@@ -1650,7 +1654,7 @@ impl Shell {
             return;
         };
         for line in script.lines() {
-            let line = line.trim();
+            let line = strip_comment(line).trim();
             if line.is_empty() || line.starts_with(';') {
                 continue;
             }
@@ -1707,7 +1711,10 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 110] = [
+const COMMANDS: [&str; 113] = [
+    "syscheck",
+    "iostat",
+    "numa",
     "kit",
     "mount",
     "dismount",
@@ -2164,6 +2171,66 @@ fn gfx_profile(want: &str) {
     );
 }
 
+/// The first 512 bytes of up to 64 files, for IOSTAT BATCH.
+static mut BATCH_BUF: [u8; 64 * 512] = [0; 64 * 512];
+
+/// IOSTAT BATCH (step 299): opens up to 64 files of BOOT:, asks all their
+/// sizes in one call and reads the first 512 bytes of each in a second
+/// call, where one call a file would have taken twice as many. Inspired
+/// by: io_uring (Linux 5.1, 2019), the Amiga's asynchronous DoIO/SendIO
+/// (1985).
+fn io_batch_demo() {
+    let mut handles = [0 as Handle; 64];
+    let mut n = 0;
+    let mut name = [0u8; 128];
+    let mut index = 0;
+    while n < handles.len() {
+        let Ok(len) = neo_rt::list(VOLUMES[0].1, index, &mut name) else { break };
+        index += 1;
+        let Ok(text) = core::str::from_utf8(&name[..len.min(name.len())]) else { continue };
+        if let Ok(h) = neo_rt::open(VOLUMES[0].1, text) {
+            handles[n] = h;
+            n += 1;
+        }
+    }
+    if n == 0 {
+        println!("IOSTAT BATCH: no files on BOOT:.");
+        return;
+    }
+    let mut entries = [neo_rt::IoEntry::default(); 64];
+    for k in 0..n {
+        entries[k] = neo_rt::IoEntry::size(handles[k]);
+    }
+    let sized = neo_rt::io_batch(&mut entries[..n]);
+    let total: i64 = entries[..n].iter().map(|e| e.result.max(0) as i64).sum();
+    // Safe: Neo DOS runs one command at a time; nothing else uses it.
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(BATCH_BUF) };
+    for (k, chunk) in buf.chunks_mut(512).take(n).enumerate() {
+        entries[k] = neo_rt::IoEntry::read(handles[k], chunk, 0);
+    }
+    let read = neo_rt::io_batch(&mut entries[..n]);
+    let got: i64 = entries[..n].iter().map(|e| e.result.max(0) as i64).sum();
+    let bad = entries[..n].iter().filter(|e| e.result < 0).count();
+    for h in &handles[..n] {
+        let _ = neo_rt::close(*h);
+    }
+    match (sized, read) {
+        (Ok(_), Ok(_)) => {
+            println!(
+                "IOSTAT BATCH: {} files of BOOT: ({} KiB), sizes in 1 call, first 512 bytes of each ({} bytes) in 1 call: 2 calls instead of {}.",
+                n,
+                (total as u64).div_ceil(1024),
+                got,
+                2 * n
+            );
+            if bad > 0 {
+                println!("{} entries came back with an error.", bad);
+            }
+        }
+        (Err(e), _) | (_, Err(e)) => println!("IOSTAT BATCH: the kernel said {:?}", e),
+    }
+}
+
 /// FSCHECK [DH0:] (step 339): every file on the disk checked against
 /// the CRC-32 its header carries. Inspired by: DiskDoctor (Amiga, 1985),
 /// ZFS scrub (2005).
@@ -2517,7 +2584,126 @@ fn reaper_line(args: core::fmt::Arguments) {
     let mut l = LineBuf { b: [0; 96], n: 0 };
     let _ = core::fmt::write(&mut l, args);
     let text = core::str::from_utf8(&l.b[..l.n.min(REAPER_WIDTH)]).unwrap_or("?");
-    println!("  | {:<w$} |", text, w = REAPER_WIDTH);
+    // Classic (step 494): the Amiga's frame of stars instead of lines.
+    let side = if reaper_classic() { '*' } else { '|' };
+    println!("  {} {:<w$} {}", side, text, side, w = REAPER_WIDTH);
+}
+
+/// The Grim Reaper's style (step 494), kept in ENVARC:guru: calm (the
+/// default), classic (a frame of stars here, a red frame on the desk while
+/// effects may move) or quiet (one line). GURU OFF and ON are quiet and calm.
+fn reaper_classic() -> bool {
+    var_value(b"guru").is_some_and(|t| t.eq_ignore_ascii_case(b"classic"))
+}
+
+/// Step 493: the last stopped program and its Guru Meditation number go to
+/// ENVARC:lastguru (and RAD: when DH0: is in memory), so the next start
+/// says it once, as the Amiga showed the Guru after a reset.
+fn keep_last_guru() {
+    let mut buf = [0u8; 512];
+    let Ok(n) = neo_rt::hardware(KEYBOARD, neo_rt::HW_LAST_STOP, &mut buf) else { return };
+    let report = core::str::from_utf8(&buf[..n.min(buf.len())]).unwrap_or("");
+    let mut l = LineBuf { b: [0; 96], n: 0 };
+    let _ =
+        core::fmt::write(&mut l, format_args!("{} #{}", report_field(report, "name"), report_field(report, "guru")));
+    let text = &l.b[..l.n.min(VAR_TEXT)];
+    let disk = VOLUMES[DH0].1;
+    if !writable(disk) {
+        return;
+    }
+    let mut b = [0u8; 40];
+    let path = env_path(&mut b, "lastguru");
+    let mut all = [0u8; 40 + VAR_TEXT];
+    all[..path.len()].copy_from_slice(path.as_bytes());
+    all[path.len()..path.len() + text.len()].copy_from_slice(text);
+    if neo_rt::put(disk, &all[..path.len() + text.len()], path.len()).is_ok() && envarc_on_rad() {
+        let _ = neo_rt::put(VOLUMES[RAD].1, &all[..path.len() + text.len()], path.len());
+    }
+}
+
+/// At start (step 493): the program stopped last time, said once, then
+/// forgotten.
+fn say_last_guru() {
+    let Some(text) = var_value(b"lastguru") else { return };
+    let text = core::str::from_utf8(text).unwrap_or("?");
+    let (name, guru) = text.split_once(' ').unwrap_or((text, ""));
+    println!(
+        "{} {}, Guru Meditation {}",
+        tr("Prošli put je sistem zaustavio program", "Last time the system stopped a program:"),
+        name,
+        guru
+    );
+    let mut b = [0u8; 40];
+    if envarc_on_rad() {
+        let _ = neo_rt::remove(VOLUMES[RAD].1, env_path(&mut b, "lastguru"));
+    }
+    let _ = neo_rt::remove(VOLUMES[DH0].1, env_path(&mut b, "lastguru"));
+    set_var("lastguru");
+}
+
+/// GURU DETAILS (step 491): the registers and the return addresses.
+fn guru_details() {
+    let mut buf = [0u8; 1024];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_LAST_STOP, &mut buf).unwrap_or(0).min(buf.len());
+    if n == 0 {
+        println!("No program has been stopped since start.");
+        return;
+    }
+    let report = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    println!(
+        "{} ({}), Guru Meditation #{}",
+        report_field(report, "name"),
+        report_field(report, "reason"),
+        report_field(report, "guru")
+    );
+    println!("  at {}, detail {}", report_field(report, "at"), report_field(report, "detail"));
+    let mut any = false;
+    for l in report.lines() {
+        if let Some(r) = l.strip_prefix("regs ") {
+            any = true;
+            println!("  {}", r);
+        } else if let Some(t) = l.strip_prefix("trace ") {
+            println!("  {} {}", tr("Povratne adrese:", "Return addresses:"), t);
+        }
+    }
+    if !any {
+        println!("  {}", tr("Registri dolaze sa ARM-om kasnije.", "The registers come on ARM later (AMD64 first)."));
+    }
+    println!("  {}", tr("Imena funkcija iz ELF-a: sledeći deo.", "Function names from the ELF: the next part."));
+}
+
+/// GURU SAVE (step 491): the report as a text file, RAM:guru-report.txt
+/// (and DH0: when it can be written), for a bug report.
+fn guru_save() {
+    let mut buf = [0u8; 1024];
+    let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_LAST_STOP, &mut buf).unwrap_or(0).min(buf.len());
+    if n == 0 {
+        println!("No program has been stopped since start. Nothing to save.");
+        return;
+    }
+    const NAME: &str = "guru-report.txt";
+    const HEAD: &str = "Neo Boing Platinum OS: Grim Reaper report (GURU SAVE)
+";
+    let mut all = [0u8; 1200];
+    let mut at = 0;
+    for part in [NAME.as_bytes(), HEAD.as_bytes(), &buf[..n]] {
+        all[at..at + part.len()].copy_from_slice(part);
+        at += part.len();
+    }
+    match neo_rt::put(VOLUMES[2].1, &all[..at], NAME.len()) {
+        Ok(_) => println!("{} RAM:{} ({} bytes)", tr("Sačuvano u", "Saved to"), NAME, at - NAME.len()),
+        Err(e) => Shell::say_write_error("RAM:guru-report.txt", e),
+    }
+    if writable(VOLUMES[DH0].1)
+        && !neo_rt::volume_in_memory(VOLUMES[DH0].1)
+        && neo_rt::put(VOLUMES[DH0].1, &all[..at], NAME.len()).is_ok()
+    {
+        println!("{} DH0:{}", tr("I u", "And to"), NAME);
+    }
+    println!(
+        "{}",
+        tr("COPY RAM:guru-report.txt USB0: ga stavlja na stik.", "COPY RAM:guru-report.txt USB0: puts it on a stick.")
+    );
 }
 
 /// The value of `field` in the kernel's report (`field value` lines).
@@ -2578,14 +2764,28 @@ fn guru(shell: &mut Shell, arg: &str) {
         let name = core::str::from_utf8(&name[..n]).unwrap_or("?");
         println!("Running {} again.", name);
         shell.run(name);
-    } else if is("off") {
+    } else if is("details") || is("detalji") || is("regs") {
+        guru_details();
+    } else if is("save") || is("sacuvaj") || is("sačuvaj") {
+        guru_save();
+    } else if is("off") || is("style quiet") {
         shell.reaper_quiet = true;
         println!("A stopped program now gets one line. GURU shows the full report.");
-    } else if is("on") {
+        if arg.len() > 3 {
+            setenv("SAVE guru quiet");
+        }
+    } else if is("on") || is("style calm") {
         shell.reaper_quiet = false;
         println!("A stopped program gets the Grim Reaper box again.");
+        if arg.len() > 3 {
+            setenv("SAVE guru calm");
+        }
+    } else if is("style classic") {
+        shell.reaper_quiet = false;
+        setenv("SAVE guru classic");
+        println!("Classic: a frame of stars here, a red frame on the desk (not with EFFECTS OFF or reduced motion).");
     } else {
-        println!("GURU [AGAIN | OFF | ON]");
+        println!("GURU [AGAIN | DETAILS | SAVE | OFF | ON | STYLE CALM|CLASSIC|QUIET]");
     }
 }
 
@@ -2604,8 +2804,8 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
-        "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU DETAILS the registers and return addresses, GURU SAVE writes RAM:guru-report.txt, GURU OFF (or ON) keeps it to one line, GURU STYLE CALM|CLASSIC|QUIET is kept in ENVARC:. On the desk the Grim Reaper window has Continue, Restart, Details and Save report; the next start says the last Guru number once.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
         "Ctrl+A and Ctrl+E: start and end of the line; Ctrl+X clears it; Ctrl+C drops it (***Break).",
@@ -2627,8 +2827,8 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
-        "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU DETAILS registre i povratne adrese, GURU SAVE piše RAM:guru-report.txt, GURU OFF (ili ON) ga svodi na jedan red, GURU STYLE CALM|CLASSIC|QUIET se čuva u ENVARC:. Na radnom stolu prozor Kosača ima Nastavi, Ponovo, Detalji i Sačuvaj izveštaj; sledeći start jednom kaže poslednji Guru broj.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
         "Ctrl+A i Ctrl+E: početak i kraj reda; Ctrl+X ga briše; Ctrl+C ga odbacuje (***Break).",
@@ -4972,8 +5172,24 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         recnik(arg);
     } else if is("bre") {
         bre();
+    } else if (is("mem") && (arg.trim().eq_ignore_ascii_case("numa") || arg.trim().eq_ignore_ascii_case("nodes")))
+        || is("numa")
+    {
+        // MEM NUMA (step 300): the NUMA nodes.
+        print_hw(neo_rt::HW_NUMA);
     } else if is("mem") {
         mem();
+    } else if (is("iostat") || is("diskspeed")) && !arg.trim().is_empty() {
+        // IOSTAT BATCH (step 299): many reads in one call.
+        let a = arg.trim();
+        if a.eq_ignore_ascii_case("batch") || a.eq_ignore_ascii_case("ring") {
+            io_batch_demo();
+        } else {
+            println!("IOSTAT [BATCH]  (what every disk did; BATCH reads every BOOT: file in one call)");
+        }
+    } else if is("iostat") || is("diskspeed") {
+        // IOSTAT (step 303): what every disk did, its speed and path.
+        print_hw(neo_rt::HW_IOSTAT);
     } else if is("avail") {
         avail(arg);
     } else if is("bench") {
@@ -4986,6 +5202,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         sound(arg);
     } else if is("gfx") || is("grafika") || is("screen") {
         gfx(arg);
+    } else if is("syscheck") || is("sistem") {
+        // SYSCHECK (step 342): the system volume against its SHA-256 list.
+        print_hw(neo_rt::HW_SYSCHECK);
     } else if is("fscheck") || is("fsck") {
         fscheck();
     } else if is("net") || is("mreza") || is("mreža") || is("network") {
@@ -5341,6 +5560,11 @@ fn neo_main() -> i64 {
                 println!("ENV: has {} {} from ENVARC:", n, plural(n, "setting", "settings"));
             }
         }
+        // The Grim Reaper's style (step 494) and last time's Guru (step 493).
+        if var_value(b"guru").is_some_and(|t| t.eq_ignore_ascii_case(b"quiet") || t.eq_ignore_ascii_case(b"off")) {
+            shell.reaper_quiet = true;
+        }
+        say_last_guru();
         // The look chooser at start (step 148), only when asked for.
         if var_value(b"lookmenu").is_some_and(|t| t.eq_ignore_ascii_case(b"on")) {
             look_menu(&mut keys, &mut hist, true);
@@ -6324,4 +6548,20 @@ fn temphours(arg: &str) {
         }
         _ => println!("TEMPHOURS takes hours from 1 to 8760 (a year)."),
     }
+}
+
+/// A script line without its comment: `;` after a space, outside double
+/// quotes, starts a comment to the end of the line (as in AmigaDOS scripts).
+fn strip_comment(line: &str) -> &str {
+    let mut quoted = false;
+    let mut prev_space = true;
+    for (i, c) in line.char_indices() {
+        match c {
+            '"' => quoted = !quoted,
+            ';' if !quoted && prev_space => return &line[..i],
+            _ => {}
+        }
+        prev_space = c == ' ' || c == '\t';
+    }
+    line
 }

@@ -161,6 +161,11 @@ extern "C" fn exception_dispatch(f: &mut Frame) {
     // From user mode: stop that program, not the system.
     if f.cs & 3 == 3 {
         let detail = if v == 14 { read_cr2() } else { f.error };
+        // Step 491: the registers and the stack for the Grim Reaper's Details.
+        crate::process::note_registers([
+            f.rax, f.rbx, f.rcx, f.rdx, f.rsi, f.rdi, f.rbp, f.rsp, f.r8, f.r9, f.r10, f.r11, f.r12, f.r13, f.r14,
+            f.r15, f.rip, f.rflags,
+        ]);
         crate::process::stop(NAMES[v], v as u64, f.rip, detail);
     }
 

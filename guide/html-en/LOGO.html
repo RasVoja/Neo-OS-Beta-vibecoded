@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Boing Platinum OS: logo for social groups and the OS
+(2026-12-10)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="neo-boing-platinum-os-logo-for-social-groups-and-the-os-2026-12-10">Neo
+Boing Platinum OS: logo for social groups and the OS (2026-12-10)</h1>
+<p>The starting point is Vojin's proposal (platinum sphere, blue orbit,
+"NEO BOING / PLATINUM OS"). I kept the style (platinum, blue orbit,
+black background, pixel boot) and fixed what gets in the way.</p>
+<h2 id="what-changed">What changed</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Issue in the proposal</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The monogram reads as "NS" or "N3"</td>
+<td>A clean <strong>N + B</strong> sharing one stem (variant B)</td>
+</tr>
+<tr class="even">
+<td>A shiny ball + "Boing" recalls the Amiga Boing Ball (a registered
+mark)</td>
+<td>A flat platinum <strong>disc with a blue field</strong>, no bounce
+shadow</td>
+</tr>
+<tr class="odd">
+<td>The logo competes with Dijana</td>
+<td>Dijana goes <strong>inside</strong> the mark (variant A); B is a
+secondary mark</td>
+</tr>
+<tr class="even">
+<td>Heavy glow, unreadable at 16–32 px</td>
+<td>Flatter colours, thick rim, checked at 256/64/32/16 px</td>
+</tr>
+<tr class="odd">
+<td>The boot image is a grey raster</td>
+<td>A 64×64 colour pixel mark and a bar with red "ticks"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="three-variants">Three variants</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Variant</th>
+<th>What it is</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A · Dijana seal</strong></td>
+<td>Dijana's head (from assets/dijana, unchanged) in a platinum disc,
+blue orbit, a red dot in her scarf colour</td>
+<td>Social avatar, OS logo, banner, box</td>
+</tr>
+<tr class="even">
+<td><strong>B · NB monogram</strong></td>
+<td>N and B sharing a stem, same orbit and dot</td>
+<td>Favicon, 16–32 px icon, button, watermark</td>
+</tr>
+<tr class="odd">
+<td><strong>C · Pixel 64×64</strong></td>
+<td>A reduced to 10 colours, crisp pixels</td>
+<td>Boot screen, Neo DOS, GRUB</td>
+</tr>
+</tbody>
+</table>
+<p>Suggestion: <strong>A as the main logo, B only for tiny sizes, C for
+boot.</strong></p>
+<h2 id="serbianyugo-angle">Serbian/Yugo angle</h2>
+<ul>
+<li>A Cyrillic version of the lockup: "НЕО BOING / ПЛАТИНУМ ОС" (BOING
+stays in Latin).</li>
+<li>The red dot on the orbit is the colour of Dijana's partisan scarf
+(no star in the mark; the star stays on Dijana).</li>
+<li>The pixel variant nods to Galaksija (1983) and 8-bit boot
+screens.</li>
+<li>Banner slogan: "The OS with a human face" (SR: "OS sa ljudskim licem
+· ОС са људским лицем").</li>
+</ul>
+<h2 id="decisions-vojin-2026-12-10">Decisions (Vojin, 2026-12-10)</h2>
+<ol type="1">
+<li>Main mark: <strong>A + B + C</strong> (A logo and avatar, B favicon
+16–32 px, C boot).</li>
+<li>Cyrillic: <strong>BOING stays in Latin</strong> ("НЕО BOING /
+ПЛАТИНУМ ОС"), because "Боинг" reads as Boeing.</li>
+<li>The red dot <strong>stays</strong>: it looks like an atom and gives
+a light wink at the Boing ball (no checkerboard).</li>
+</ol>
+<h2 id="files">Files</h2>
+<p>Everything is in <a href="../../assets/logo/">assets/logo/</a>: marks A,
+B and C (SVG), the mark with the name in Latin and Cyrillic, 800 px
+avatars, 1500 x 500 banners (SR and EN), 1920 x 1080 boot pictures,
+<code>pregled.png</code> and <code>tools/</code> (scripts; text is
+outlined, Inter Display font, OFL).</p>
+<h2 id="quiet-boot-screen-variant-c-in-the-kernel">Quiet boot screen
+(variant C in the kernel)</h2>
+<p>From this change the PC boot shows only the logo (variant C, 64 x 64,
+drawn 3 or 4 times larger), the name, the look's line and a progress
+bar. The bar moves with every line of the boot log; every eighth segment
+is in the red of Dijana's scarf.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key or entry</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nothing</td>
+<td>Logo and bar until the desk appears</td>
+</tr>
+<tr class="even">
+<td><strong>Esc</strong> during boot (USB or PS/2 keyboard, or the
+serial line)</td>
+<td>The boot log, with everything printed so far, under the usual
+head</td>
+</tr>
+<tr class="odd">
+<td>GRUB entry "text only" or "boot self-test", or <code>neo.log</code>
+on the boot line</td>
+<td>The log from the start, as before</td>
+</tr>
+<tr class="even">
+<td>A kernel panic</td>
+<td>Always the log</td>
+</tr>
+<tr class="odd">
+<td><code>BOOTLOG</code> in Neo DOS</td>
+<td>The whole log at any time after boot</td>
+</tr>
+</tbody>
+</table>
+<p>The logo data is <code>fortress/src/logo64.rs</code>, made from
+<code>assets/logo/C-piksel-64.svg</code> by
+<code>assets/logo/tools/make_logo_rs.py</code>.</p>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Source</th>
+<th>Platform</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logo and bar, Esc shows the messages</td>
+<td>Plymouth</td>
+<td>Linux (Fedora, Ubuntu)</td>
+<td>2008</td>
+</tr>
+<tr class="even">
+<td>Verbose boot on a key</td>
+<td>Mac OS X, Cmd+V</td>
+<td>Macintosh</td>
+<td>2001</td>
+</tr>
+<tr class="odd">
+<td>Pixel boot logo</td>
+<td>Galaksija</td>
+<td>Yugoslav home computer</td>
+<td>1983</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

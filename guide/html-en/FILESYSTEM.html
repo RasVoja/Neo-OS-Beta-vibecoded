@@ -143,14 +143,15 @@ in Neo DOS and an icon in Cabinet.</p>
 <td>USB sticks, SD cards, EFI partitions</td>
 <td>yes</td>
 <td>yes</td>
-<td>Fortress handler</td>
+<td>Fortress handler (works since 11 December 2026, step 527)</td>
 </tr>
 <tr class="even">
 <td><strong>exFAT</strong></td>
 <td>big USB sticks and SD cards, cameras</td>
 <td>yes</td>
 <td>yes</td>
-<td>Fortress handler (open specification since 2019)</td>
+<td>Fortress handler (open specification since 2019; works since 11
+December 2026, step 527)</td>
 </tr>
 <tr class="odd">
 <td><strong>ext3 / ext4</strong></td>
@@ -166,7 +167,9 @@ in Neo DOS and an icon in Cabinet.</p>
 <td>yes</td>
 <td>Linux driver domain (kernel <code>ntfs3</code>, <code>ntfs-3g</code>
 as the fallback); never the Windows system partition while Windows is
-hibernated</td>
+hibernated. Today (step 344, 11 December 2026) a small Fortress handler
+already <strong>reads</strong> NTFS: the Windows partition is
+<code>DH1:</code>, read only</td>
 </tr>
 <tr class="odd">
 <td><strong>btrfs</strong></td>
@@ -301,5 +304,27 @@ foreign and Amiga handlers 8, pluggable handlers and the installer rule
 href="INSTALLER.html">INSTALLER.md</a>, <a
 href="ADVANCED.html">ADVANCED.md</a>, <a href="AMIGA.html">AMIGA.md</a>, <a
 href="GRAPHICS.html">GRAPHICS.md</a>.</p>
+<h2 id="state-10-december-2026">State, 10 December 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Coded</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>339</td>
+<td>on the disk's log (already copy-on-write): a CRC-32 in every new
+file's header, checked on reading; <code>FSCHECK</code> checks the whole
+disk</td>
+</tr>
+<tr class="even">
+<td>340</td>
+<td>the name index: a B-tree by name, read once, made again after a
+write</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>

@@ -2045,6 +2045,345 @@ comes back; 3) BOOTLOG says warm start and RAD: came back; 4) mouse,
 keys, USB and sound work after it; 5) Shift+Alt+Alt does the same; 6)
 Restart (BIOS) shows the logo; 7) RESTART FULL the same; 8) if frozen:
 power off, GRUB entry 4, photo.</p>
+<h2
+id="4aj-ten-steps-and-the-network-10-december-2026-steps-597-147-438-331-333-to-336-339-340-625">4aj.
+Ten steps and the network (10 December 2026, steps 597, 147, 438, 331,
+333 to 336, 339, 340, 625)</h2>
+<p>For the WRX80: plug a network cable into one of the board's LAN ports
+before you start.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Menu bar › Help (Pomoć) › Rečnik</td>
+<td>a <em>Rečnik · Dictionary</em> window: the word of the day large,
+its meaning, the other seven words; Neo DOS also says the word of the
+day</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SETENV look srbija</code>, then
+<code>SETENV kraj dobar</code></td>
+<td>the line is in Cyrillic: <em>kraj = dobar у ENV: до рестарта (SETENV
+SAVE ... га чува)</em>; <code>ПОМОЋ</code> and <code>pomoć</code> both
+show the help</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Neo DOS's window in front, then menu bar › Window › <em>Widget or
+window</em></td>
+<td>the window becomes a small tile (half size) with its name on a thin
+strip; drag it anywhere; a double click makes it a window again</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Menu bar › View (Izgled) › <em>Choose a look...</em>, then click
+<em>ICE Look</em></td>
+<td>the look changes at once, every window stays where it was; Neo DOS
+shows <code>setenv save look ice</code>; after Restart the desk comes up
+in ICE (if ENVARC: survives on your PC)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SOUND</code></td>
+<td>a new line <em>Sound mode: Everyday ...; the best the converters
+share: ... kHz, ... bits</em>; for the rear green jack also <em>plugged
+in</em> or <em>nothing plugged in</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>SOUND STUDIO</code>, then <code>SOUND TEST</code>, then
+<code>SOUND EVERYDAY</code></td>
+<td><em>Sound profile: Studio, 96 kHz, 24 bits</em> (or what your
+Realtek takes), the chime plays clean in both; photo of the lines</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>GFX</code></td>
+<td><em>Card: 8086:e20b Intel Arc B580 ...</em>, <em>Screen: 1920 x 1080
+...</em>, <em>Monitor: EDID not read yet ...</em>, and <strong>Xe
+display: pipe A runs 1920 x 1080 ...</strong> (read from the card's
+registers, nothing is written); photo</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>GFX MODES</code>, <code>GFX PROFILE</code>,
+<code>GFX PROFILE EFFICIENT</code></td>
+<td>the modes with 1920 x 1080 marked <code>*</code> and the fallbacks;
+the profile options with <em>greyed</em> and why; Efficient makes the
+effects calm</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>FSCHECK</code></td>
+<td>on your PC (no Neo disk yet) <em>FSCHECK: no Neo disk</em>; that is
+right for now</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>NET</code></td>
+<td>one line per network controller of the board, with its PCI id;
+<strong>photo please</strong>: we need the ids of your LAN and Wi-Fi
+chips (the ASRock WRX80 Creator R2.0 has Marvell AQtion 10 GbE and Intel
+Wi-Fi as far as we know). A chip Neo does not drive yet says <em>found;
+its driver comes next</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Menu bar › Neo › <em>Network</em>, and View › <em>Screen and
+card</em></td>
+<td>Neo DOS comes to the front and runs <code>NET</code> or
+<code>GFX</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) Help › Rečnik opens the dictionary window; 2) Neo
+DOS's SETENV line is in Serbian in the look; 3) Window › Widget or
+window makes a tile and back; 4) View › Choose a look changes it at once
+and keeps it; 5) SOUND shows the mode and the jacks; 6) SOUND STUDIO
+plays in the best mode; 7) GFX shows the card, the screen and the Xe
+pipe; 8) GFX MODES and GFX PROFILE; 9) FSCHECK; 10) NET lists the
+network chips (photo); 11) the two new menu items.</p>
+<h2
+id="4ak-usb-sticks-the-windows-partition-the-neo-kit-and-the-meter-11-december-2026-steps-526-527-341-343-344-625-part-2-336-part-2-298-222-443">4ak.
+USB sticks, the Windows partition, the Neo Kit and the Meter (11
+December 2026, steps 526, 527, 341, 343, 344, 625 part 2, 336 part 2,
+298, 222, 443)</h2>
+<p>Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it
+you need; Neo writes to it). Leave the network cable in.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Plug the stick in while the desk runs</td>
+<td>Neo DOS says <em>Plugged in: USB port ... USB stick or disk (mass
+storage, Bulk-Only)</em>; <code>MOUNT</code> lists it, and
+<code>USB0:</code> mounted (FAT32 or exFAT)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR USB0:</code> and
+<code>TYPE USB0:&lt;a text file&gt;</code></td>
+<td>the stick's files with their long names; the text</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>COPY BOOT:README USB0:neo/readme.txt</code>, then
+<code>DIR USB0:neo</code></td>
+<td>the folder is made, the file is there; on Windows afterwards the
+file opens and <em>Scan and fix</em> finds nothing</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>GRAB USB0</code></td>
+<td>a picture of the screen goes straight to the stick
+(<code>USB0:grab-001.qoi</code>, QOI format; on Windows open it with a
+QOI viewer or IrfanView)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RECORD 5 USB0</code></td>
+<td>a 5 second recording on the stick</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>DISMOUNT USB0:</code>, then pull the stick out</td>
+<td><em>You can pull the stick out now.</em>, then <em>USB stick pulled
+out.</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>MOUNT</code></td>
+<td>your NVMe disk(s) with their partitions named (NTFS for Windows, FAT
+for EFI ...), <strong><code>DH1:</code> = the Windows partition, read
+only</strong>, the line <em>NVMe: N I/O queues (one for each processor
+...)</em> in <code>BOOTLOG</code>, and the cache line; <strong>photo
+please</strong></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>DIR DH1:</code> and <code>COPY DH1:Windows/win.ini RAM:</code>
+(or any small file of yours), then <code>TYPE RAM:win.ini</code></td>
+<td><strong>this is the step-344 promise: a file copied from your
+Windows partition.</strong> Writing to <code>DH1:</code> is refused
+(read only, on purpose)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>NET</code></td>
+<td>if your board's LAN is an Intel I210/I211/I225/I226 it is now
+driven: <em>link up, 1000 (or 2500) Mb/s, address ...</em>; Marvell
+AQtion still says its driver comes next. Photo</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>GFX EDID</code>, then <code>GFX</code></td>
+<td><em>Monitor: &lt;your monitor's name&gt;</em> read over the cable
+(HDMI or DisplayPort), or a line saying why not; photo</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Menu bar › Help › <em>Neo Kit (list)</em></td>
+<td>a window with tabs <em>List</em> and <em>About</em>; 100 000 rows;
+click <em>Name</em>, <em>Town</em>, <em>KB</em> titles (a second click
+turns it round); click a row; the scroll bar arrows and the wheel</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>KIT</code> in Neo DOS</td>
+<td><em>Sorted by name in N ms ...</em>, <em>KIT: all good.</em>; photo
+(the times show the Threadripper's speed)</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Look at the Meter tile (right, under the Clock)</td>
+<td>new rows VRAM and DISK, and a small lightning bolt beside
+<em>Meter</em> that grows when the processor is busy (try
+<code>BENCH</code>); with View › Effects › Off it stands still</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Menu bar › Neo › <em>Disks and sticks</em></td>
+<td>Neo DOS comes to the front and runs <code>MOUNT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE
+on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5)
+RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and
+the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
+NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
+Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
+<h2
+id="4al-disk-speed-numa-nvme-namespaces-the-system-check-and-the-grim-reaper-11-december-2026-steps-303-300-301-299-342-490-to-494">4al.
+Disk speed, NUMA, NVMe namespaces, the system check and the Grim Reaper
+(11 December 2026, steps 303, 300, 301, 299, 342, 490 to 494)</h2>
+<p>No stick needed. Before you start, on Windows check whether your
+board's BIOS has <em>NUMA nodes per socket</em> (NPS); note what it is
+set to (NPS1 is usual).</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BOOTLOG</code> (look near the top)</td>
+<td><em>System volume: 11 files whole (SHA-256), read only.</em> and
+<em>NUMA: one memory node.</em> (or <em>N memory nodes</em> with
+NPS2/NPS4)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SYSCHECK</code></td>
+<td><em>SYSCHECK: the system is whole: 11 files on BOOT: match their
+SHA-256 sums.</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>IOSTAT</code></td>
+<td>a row <em>NVMe</em> (and <em>memory disk</em>) with reads, bytes and
+MB/s, the path line, <em>NVMe queues: N (one per processor)</em>, one
+line per NVMe namespace; <strong>photo please</strong> (the speed of
+your NVMe)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>COPY DH1:&lt;a big file of yours, 10 to 60 MB&gt; RAM:</code>,
+then <code>IOSTAT</code> again</td>
+<td>the NVMe row grows; the MB/s is the real reading speed of your disk
+through Neo; photo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>IOSTAT BATCH</code></td>
+<td><em>IOSTAT BATCH: N files of BOOT: ... 2 calls instead of ...</em>,
+and in <code>IOSTAT</code> the line <em>I/O batches (step 299)</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>MEM NUMA</code></td>
+<td><em>One memory node ...</em> or the nodes with their MiB and
+processors; photo</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>MOUNT</code></td>
+<td>if your NVMe disk has more than one namespace (rare at home) each
+shows as <code>NVME2</code> ... read only; otherwise nothing new</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>CRASH</code> (a program that misbehaves on purpose)</td>
+<td>Neo DOS shows the Grim Reaper box, and <strong>on the desk the Grim
+Reaper window opens</strong>: the program, <em>page fault</em>, the Guru
+Meditation number, buttons <em>Continue</em>, <em>Restart</em>,
+<em>Details</em>, <em>Save report</em>; calm colours, no red; photo</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Click <em>Details</em></td>
+<td>the registers (rax ... rflags) and <em>trace</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Click <em>Save report</em></td>
+<td>Neo DOS types <code>GURU SAVE</code>: <em>Saved to
+RAM:guru-report.txt</em>; with a stick in,
+<code>COPY RAM:guru-report.txt USB0:</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Click <em>Restart</em>, then <em>Continue</em></td>
+<td>the program runs again (and is stopped again); <em>Continue</em>
+closes the window</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>GURU STYLE CLASSIC</code>, then <code>CRASH</code></td>
+<td>the Neo DOS box has a frame of stars, the desk window a red frame
+(not with Effects Off); <code>GURU STYLE CALM</code> brings it back</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Menu bar › Neo › <em>Disk speed</em> and › <em>Check the
+system</em>; Help › <em>Last crash (GURU)</em></td>
+<td>Neo DOS comes to the front and runs <code>IOSTAT</code>,
+<code>SYSCHECK</code>, <code>GURU</code></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>With a writable Neo disk only (not from the ISO alone):
+<code>CRASH</code>, then <code>RESTART</code></td>
+<td>after the restart Neo DOS says once <em>Last time the system stopped
+a program: crash, Guru Meditation #0000000E....</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) BOOTLOG system volume and NUMA lines; 2) SYSCHECK;
+3) IOSTAT (photo); 4) copy a big file from DH1:, IOSTAT again (photo);
+5) IOSTAT BATCH; 6) MEM NUMA (photo); 7) MOUNT and namespaces; 8) CRASH
+and the Grim Reaper window (photo); 9) Details; 10) Save report; 11)
+Restart and Continue; 12) GURU STYLE CLASSIC; 13) the three menu items;
+14) the last Guru after a restart (Neo disk only).</p>
 <h2 id="5-tell-us">5. Tell us</h2>
 <p>Open an issue with the <strong>Real PC report</strong> template (or
 write in Serbian, that is fine). Add:</p>

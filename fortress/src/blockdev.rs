@@ -35,6 +35,10 @@ pub enum Dev {
     /// system): read only, for MOUNT and DH1:.
     #[cfg(target_arch = "x86_64")]
     Nvme,
+    /// Another namespace of the NVMe controller (step 301): a disk of its
+    /// own, read only.
+    #[cfg(target_arch = "x86_64")]
+    NvmeNs(u32),
 }
 
 const PIECE: usize = 4096;
@@ -113,6 +117,8 @@ pub fn geometry(dev: Dev) -> Result<(u32, u64), &'static str> {
         }
         #[cfg(target_arch = "x86_64")]
         Dev::Nvme => Ok((512, crate::nvme::sectors().ok_or("no NVMe disk")?)),
+        #[cfg(target_arch = "x86_64")]
+        Dev::NvmeNs(n) => Ok((512, crate::nvme::ns_sectors(n).ok_or("no such namespace")?)),
     }
 }
 
@@ -122,7 +128,7 @@ pub fn writable(dev: Dev) -> bool {
         #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => crate::usbstore::find(id).and_then(crate::usbstore::info).is_some_and(|i| !i.4),
         #[cfg(target_arch = "x86_64")]
-        Dev::Nvme => false,
+        Dev::Nvme | Dev::NvmeNs(_) => false,
     }
 }
 
@@ -139,6 +145,8 @@ fn raw_read(dev: Dev, block: u64, buf: &mut [u8]) -> Result<(), &'static str> {
         Dev::Usb(id) => crate::usbstore::read(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf),
         #[cfg(target_arch = "x86_64")]
         Dev::Nvme => crate::nvme::read(block, buf).unwrap_or(Err("no NVMe disk")),
+        #[cfg(target_arch = "x86_64")]
+        Dev::NvmeNs(n) => crate::nvme::read_ns(n, block, buf),
     }
 }
 
@@ -155,7 +163,7 @@ fn raw_write(dev: Dev, block: u64, buf: &[u8]) -> Result<(), &'static str> {
             crate::usbstore::write(crate::usbstore::find(id).ok_or("the stick was pulled out")?, block, buf)
         }
         #[cfg(target_arch = "x86_64")]
-        Dev::Nvme => Err("the disk is read-only"),
+        Dev::Nvme | Dev::NvmeNs(_) => Err("the disk is read-only"),
     }
 }
 

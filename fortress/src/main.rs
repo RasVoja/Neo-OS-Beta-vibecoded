@@ -42,11 +42,13 @@ mod nvme;
 #[cfg(target_arch = "x86_64")]
 mod pci;
 mod sync;
+mod syscheck;
 
 mod elf;
 mod exfat;
 mod fat;
 mod input;
+mod iostat;
 mod ipc;
 mod irq;
 mod pointer;
@@ -278,7 +280,14 @@ fn init_bootfs(range: Option<(u64, u64)>) {
         return;
     };
     match unsafe { bootfs::init(start, end) } {
-        Ok(fs) => kprintln!("Boot image at {:#x}: {} files, {} KiB", start, fs.files().count(), fs.size() / 1024),
+        Ok(fs) => {
+            kprintln!("Boot image at {:#x}: {} files, {} KiB", start, fs.files().count(), fs.size() / 1024);
+            // Step 342: the system volume checked against its SHA-256 list.
+            if !syscheck::self_test() {
+                kprintln!("Self-test: SHA-256 FAILED");
+            }
+            kprintln!("{}", syscheck::boot_line());
+        }
         Err(e) => kprintln!("Boot image at {:#x} refused: {}", start, e),
     }
 }
@@ -489,6 +498,7 @@ fn panic(info: &PanicInfo) -> ! {
     kprintln!("  |  Software Failure. The system has to stop.                 |");
     kprintln!("  |  Guru Meditation #{:08X}.{:08X}                        |", a, b);
     kprintln!("  |  Write the number down, then switch off or press reset.    |");
+    kprintln!("  |  Softverska greska. Sistem mora da stane. Zapisi broj.     |");
     kprintln!("  +------------------------------------------------------------+");
     // A wink at Plan 9 from Outer Space and The Hitchhiker's Guide
     // (docs/EASTER-EGGS.md); the lines above are the ones to read.

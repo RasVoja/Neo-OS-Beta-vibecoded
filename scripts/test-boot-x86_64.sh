@@ -103,9 +103,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 11 files"
+expect "Boot image at 0x[0-9a-f]*: 12 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (11 files"
+expect "Self-test: boot image ok (12 files"
+# Step 342: the system volume checked against its SHA-256 list.
+expect "^System volume: 11 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS Lite boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -161,10 +163,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *11 files"
+expect "  BOOT:  *12 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
-expect "11 files on BOOT:"
+expect "12 files on BOOT:"
 expect "Neo Boing Platinum OS Lite boot image"
 expect "Neo Boing Platinum OS Lite disk DH0:"
 expect "DH0:> crash"
@@ -607,7 +609,7 @@ expect "lookmenu is gone from ENV: and ENVARC:"
 expect "look is gone from ENV: and ENVARC:"
 # Scripts: ECHO > and >> make one a line at a time, EXECUTE runs it, and a
 # startup sequence on the disk runs by itself at the next boot.
-input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'
+input='cd dh0:\recho echo Zdravo iz skripte > s/startup-sequence\recho ; komentar >> s/startup-sequence\recho info ; d >> s/startup-sequence\rexecute s/startup-sequence\rwrite s/nest execute s/startup-sequence\rexecute s/nest\rexecute nope\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "scripts: exit status $status, expected 33"
@@ -615,7 +617,8 @@ expect "Wrote 23 bytes to s/startup-sequence"
 expect "Added 11 bytes to s/startup-sequence"
 expect "^DH0:> echo Zdravo iz skripte"
 expect "^Zdravo iz skripte"
-expect "^DH0:> info"
+# A comment after a space ends a script line (AmigaDOS style).
+expect "^DH0:> info$"
 expect "EXECUTE: scripts do not run scripts"
 expect "nope: no such file"
 # The same disk, booted again: the file is still there, the deleted one is not.
@@ -1110,7 +1113,7 @@ input=""
 expect "^Look: Ja volim Srbiju (I love Serbia) (Neo+L switches it at once)"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 11"
+expect "^Фајлова на BOOT: 12"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -1264,6 +1267,40 @@ extra=""
 [ "$status" -eq 33 ] || fail "Neo SysInfo: exit status $status, expected 33"
 expect "^BOOT:> bench"
 expect "^Verdict: "
+# Steps 490 to 494: a program Neo DOS runs is stopped; the desk opens the
+# Grim Reaper window (the kernel logs that it gave the report), Details
+# shows the registers, Save report types GURU SAVE, Continue closes it.
+# GURU DETAILS, GURU STYLE CLASSIC (a frame of stars) in Neo DOS.
+extra="-monitor unix:$sock,server,nowait"
+input=''
+python3 scripts/sendkeys.py "$sock" 5 "crash\r{sleep 4}{mouse_move -26 41}$click{sleep 1}{mouse_move 109 0}$click{sleep 2}{mouse_move -327 0}$click{sleep 1}guru details\rguru style classic\rguru\rendcli\r" &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "Grim Reaper window: exit status $status, expected 33"
+expect "Grim Reaper window: the desk shows the report."
+expect "^Saved to RAM:guru-report.txt ([0-9]* bytes)"
+expect "^crash (page fault), Guru Meditation #0000000E\.[0-9A-F]\{8\}"
+expect "^  rax=[0-9a-f]* rbx=[0-9a-f]* rcx="
+expect "^  Return addresses: "
+expect "^  \* crash was stopped: page fault"
+# Step 493: on a writable disk the Guru number is kept and said once at the
+# next start (QEMU restarts with the disk as it was).
+fresh_disk
+set +e
+(sleep 1; printf 'crash\rrestart\r'; sleep 9; printf 'endcli\r') |
+    timeout 40 qemu-system-x86_64 -machine q35 -m 512M -display none -serial stdio $exitdev \
+        -drive file="$diskfile",format=raw,if=none,id=d0,$diskopt $diskdev \
+        -kernel "$kernel" -initrd "$bootfs" -append "neo.shell" >"$log" 2>&1
+status=$?
+set -e
+read_only_disk
+echo "--- boot: the Guru number at the next start (exit $status)"
+cat "$log"
+[ "$status" -eq 33 ] || fail "Guru at the next start: exit status $status, expected 33"
+expect "^Last time the system stopped a program: crash, Guru Meditation #0000000E\."
+[ "$(grep -c '^Last time the system stopped a program' "$log")" -eq 1 ] || fail "Guru at the next start: said more than once"
 # RAD: level 3 (docs/RAD.md): RAD: survives a restart Neo starts itself.
 # Without -no-reboot QEMU starts again with its RAM as it was; the second
 # boot finds the files; one deleted (into RAD:'s Bin), the third boot finds
@@ -1602,8 +1639,11 @@ PY
     # and NTFS partitions here): four processors get four I/O queues, DH0:
     # goes to memory, DH1: is the NTFS partition, read only.
     diskdev=""
-    extra="-smp 4 -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -device nvme,drive=nv,serial=neo1"
-    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rendcli\r'
+    # Steps 300, 301 and 303: a second namespace (the exFAT stick's image)
+    # is a disk of its own, two NUMA nodes, and IOSTAT counts it all.
+    numa="-object memory-backend-ram,id=m0,size=256M -object memory-backend-ram,id=m1,size=256M -numa node,nodeid=0,cpus=0-1,memdev=m0 -numa node,nodeid=1,cpus=2-3,memdev=m1"
+    extra="-smp 4 $numa -drive file=$sticks/two.img,format=raw,if=none,id=nv,readonly=on -drive file=$sticks/ex.img,format=raw,if=none,id=nv2,readonly=on -device nvme,id=nvc,serial=neo1 -device nvme-ns,drive=nv,bus=nvc,nsid=1 -device nvme-ns,drive=nv2,bus=nvc,nsid=2"
+    input='mount\rcopy dh1:big.bin ram:b\rcrc ram:b\rmount usb0 nvme2 0\rtype usb0:zdravo.txt\riostat batch\riostat\rmem numa\rsyscheck\rendcli\r'
     boot "neo.shell"
     input=""
     extra=""
@@ -1614,6 +1654,18 @@ PY
     expect "^NVMe (the PC's own disk; DH0: is in memory beside it)"
     expect "^Copied 300000 bytes to ram:b"
     expect "^$want ram:b"
+    expect "^NUMA: 2 memory nodes (SRAT); MEM NUMA shows them."
+    expect "^NVME2 (NVMe namespace 2, 128 MiB, read only)"
+    expect "^USB0: exFAT on NVME2 partition 0, read only"
+    expect "^Zdravo sa exFAT-a"
+    expect "^NVMe  *[0-9]* *[0-9]* [KM]iB  *[0-9.]* MB/s"
+    expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
+    expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
+    expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
+    expect "^SYSCHECK: the system is whole: 11 files on BOOT: match their SHA-256 sums."
+    expect "^2 NUMA nodes (ACPI SRAT):"
+    expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
+    expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
     rm -rf "$sticks"
 else
     echo "USB stick tests skipped: mkfs.fat, mkfs.exfat, mkntfs, ntfscp or mtools missing."

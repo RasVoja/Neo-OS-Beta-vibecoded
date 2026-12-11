@@ -30,7 +30,7 @@
 //! | 25  | focus_keys| key focus handle, port or NO_HANDLE | 0                  |
 //! | 26  | keyboard_layout | typing or key focus handle, 0/1 set, 2 switch, 3 ask | layout (0 US, 1 SR) |
 //! | 27  | read_log  | console handle, buffer, length, offset | bytes read        |
-//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI / 2 CPU | full text length |
+//! | 28  | hardware  | console handle, buffer, length, 0 USB / 1 PCI / 2 CPU ... 26 IOSTAT / 27 NUMA | full text length |
 //! | 29  | stats     | buffer of 6 u64                 | 0                      |
 //! | 30  | unmap     | address map_device gave         | pages unmapped         |
 //! | 40  | put       | disk directory handle, buffer, total length, name length | 0 |
@@ -39,6 +39,14 @@
 //! | 43  | shut_down | key focus (or console) handle, 0 off / 1 restart | 0     |
 //! | 46  | file_time | directory handle, name ptr, length | seconds since 1970 (0: no dates) |
 //! | 47  | grab      | console handle, 0 picture / 1 record / 2 stop / 3 status, plan | see `grab` |
+//! | 48  | io_batch  | entries ptr, count (1-64)       | entries done           |
+//!
+//! `io_batch` (step 299) carries many requests in one call, in the manner
+//! of io_uring: each entry is 32 bytes, `op` (u32: 0 nothing, 1 read, 2
+//! size), `handle` (u32, a file handle), `offset` (u64), `buf` (u64),
+//! `len` (u32) and `result` (i32), which the kernel fills in: bytes read
+//! or the size, or a negative error (-1 bad handle, -2 bad pointer, -3
+//! unknown op). One bad entry does not stop the others.
 //!
 //! `shut_down` asks the console's program (Neo DOS) to end, as if ENDCLI
 //! were typed: it puts an end-of-input byte (0x04) in the console input,
@@ -238,6 +246,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         45 => Ok(crate::clock::unix_seconds()),
         46 => file_time(a0, a1, a2),
         47 => grab(a0, a1, a2),
+        48 => io_batch(a0, a1),
         43 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
             Some(Kind::KeyFocus) => {
                 // 1 = restart, 2 = restart through the BIOS (no warm jump).
@@ -462,6 +471,51 @@ fn read(handle: u64, buf: u64, len: u64, offset: u64) -> Result<u64, u64> {
     Ok(n as u64)
 }
 
+/// Step 299: many requests in one call (see the table above).
+fn io_batch(entries: u64, count: u64) -> Result<u64, u64> {
+    const ENTRY: u64 = 32;
+    if count == 0 || count > 64 {
+        return Err(ERR_DENIED);
+    }
+    if !range_ok(entries, count * ENTRY, true) {
+        return Err(ERR_BAD_POINTER);
+    }
+    let t = crate::iostat::now();
+    let mut bytes = 0u64;
+    for k in 0..count {
+        let e = (entries + k * ENTRY) as *mut u8;
+        // Checked above: mapped, writable and the program's own.
+        let (op, handle, offset, buf, len) = unsafe {
+            (
+                (e as *const u32).read_unaligned(),
+                (e.add(4) as *const u32).read_unaligned() as u64,
+                (e.add(8) as *const u64).read_unaligned(),
+                (e.add(16) as *const u64).read_unaligned(),
+                (e.add(24) as *const u32).read_unaligned() as u64,
+            )
+        };
+        let result: i64 = match op {
+            0 => 0,
+            1 => match read(handle, buf, len, offset) {
+                Ok(n) => {
+                    bytes += n;
+                    n as i64
+                }
+                Err(ERR_BAD_POINTER) => -2,
+                Err(_) => -1,
+            },
+            2 => match file(handle) {
+                Ok((_, data)) => data.bytes().len() as i64,
+                Err(_) => -1,
+            },
+            _ => -3,
+        };
+        unsafe { (e.add(28) as *mut i32).write_unaligned(result.clamp(i32::MIN as i64, i32::MAX as i64) as i32) };
+    }
+    crate::iostat::batch(count, bytes, t);
+    Ok(count)
+}
+
 fn list(handle: u64, index: u64, buf: u64, len: u64) -> Result<u64, u64> {
     let volume = dir(handle)?;
     let len = len.min(MAX_READ);
@@ -601,7 +655,13 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         Some(Kind::Console) => {}
         // The version is no secret: the display service shows it in About
         // (the owner's report, 30.11.2026).
-        Some(Kind::KeyFocus) if matches!(which, 4 | 7) => {}
+        // The last stopped program's report (5) is no secret either: the
+        // desk shows it in the Grim Reaper window (step 490).
+        Some(Kind::KeyFocus) if matches!(which, 4 | 5 | 7 | 29) => {
+            if which == 29 {
+                crate::kprintln!("Grim Reaper window: the desk shows the report.");
+            }
+        }
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
@@ -620,6 +680,9 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         22 => Some(crate::mounts::listing()),
         23 => Some(crate::mounts::mount(&args())),
         24 => Some(crate::mounts::dismount(&args())),
+        26 => Some(crate::iostat::listing()),
+        28 => Some(crate::syscheck::text()),
+        29 => Some(crate::process::last_stop_text()),
         _ => None,
     };
     #[cfg(target_arch = "x86_64")]
@@ -650,6 +713,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             20 => crate::net::listing(),
             21 => crate::net::ping(),
             25 => crate::gfx::edid_over_cable(),
+            27 => crate::acpi::numa_text(),
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -684,6 +748,9 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 "Network on ARM comes later (AMD64 first; step 625 is the PC's LAN and Wi-Fi).\n",
             ),
             25 => alloc::string::String::from("GFX EDID reads over the cable of an Intel Arc card (PCs first).\n"),
+            27 => alloc::string::String::from(
+                "NUMA nodes on ARM come from the device tree later (AMD64 first); one node is assumed.\n",
+            ),
             _ => return Err(ERR_NOT_FOUND),
         }
     };

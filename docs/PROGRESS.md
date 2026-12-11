@@ -3475,3 +3475,30 @@ The owner's order of 10 December 2026 (*"Kreni kodiranje pa mi onda daj novi ISO
 - Serbian angle: the Neo Kit's 100 000 people have Serbian names and towns, from Beograd to Zrenjanin, sorted by the Serbian alphabet (D, Đ).
 - Together about **900 hours** (5.6 person-months).
 - Next free step number: 655 (635 to 654 are the 1.1 hardware support steps).
+
+## Disk speed, NUMA, namespaces, the system check and the Grim Reaper (11 December 2026)
+
+The owner's order of 11 December 2026 (*"pokreni kodiranje narednih 10 koraka"*): the next ten free steps by priority, TOP first (group 1 of the road to 1.0: 299 to 303, 342), then HIGH (the Grim Reaper on the desk, 490 to 494). Three steps a round; each a first slice where the roadmap's item is large.
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| 303 | **`IOSTAT`**: every disk driver counts its requests, bytes and microseconds at the lowest level (virtio, memory disk, NVMe, USB sticks); `IOSTAT` lists reads, writes, MiB and MB/s per kind, the path the data takes, the NVMe queues and the cache. Menu bar › Neo › *Disk speed* | the NVMe boot test reads the rows | 40 h |
+| 300, first slice | **NUMA nodes** from the ACPI SRAT (processor and memory affinity, x2APIC too) and the SLIT distances; a boot log line; **`MEM NUMA`** (also `NUMA`). Huge pages for the file cache and memory given near the core that asks are next | QEMU with two nodes of 256 MiB and two processors each | 60 h |
+| 301, first slice | **NVMe namespaces**: the active namespace list (Identify CNS 2), each one's size and sector size; namespaces 2 and up with 512-byte sectors are disks of their own, read only: `MOUNT` lists them as `NVME2` ..., `MOUNT USB0 NVME2 0` mounts one; `IOSTAT` names them | a controller with two namespaces, exFAT on the second, a file read from it | 60 h |
+| 299, first slice | **I/O in batches** (`io_batch`, kernel call 48): up to 64 requests of 32 bytes (read, size) in one call, each answered in its own entry, one bad entry does not stop the others; `neo_rt::IoEntry`; **`IOSTAT BATCH`** reads every BOOT: file's size and first 512 bytes in two calls | the NVMe boot test | 70 h |
+| 342, first slice | **The protected system volume**: the build puts a SHA-256 list of every file on BOOT: (`SYSTEM.sha256`); Fortress has its own SHA-256 (FIPS 180-4, self-tested) and checks BOOT: at start (*System volume: 11 files whole*) and on demand with **`SYSCHECK`**, naming changed, missing and extra files. The signature over the list, A and B copies and snapshots are next. Menu bar › Neo › *Check the system* | boot tests | 60 h |
+| 490 | **The Grim Reaper window on the desk**: when a program Neo DOS ran is stopped, Neo DOS tells the desk (`GRIM_REAPER`), and the desk opens a calm requester in the look's colours with the program, the reason, the Guru number and **Continue**, **Restart** (types `GURU AGAIN`), **Details**, **Save report** (types `GURU SAVE`). It never takes the keys | new boot test: the window shown, Details, Save report, Continue | 80 h |
+| 491 | **Details**: the kernel keeps the registers of the stopped program and walks its stack by the frame pointers (only memory that is the program's own); `GURU DETAILS` and the window's Details show them; **`GURU SAVE`** writes `RAM:guru-report.txt` (and DH0: on a Neo disk) for bug reports. Names from the ELF next | the boot test reads `rax=` | 60 h |
+| 492, first slice | **Services**: the desk looks at the kernel's stop count every two seconds; when a system service (keyboard, console, terminal) stops, Dijana gives one quiet note on the Bar instead of a window. Guardian's restart is step 358 | by hand | 30 h |
+| 493 | **The Guru at the next start**: the last stopped program and its number go to `ENVARC:lastguru` and Neo DOS says it once at the next start, then forgets it (as the Amiga showed the Guru after a reset); the kernel's own *Software Failure* box has a Serbian line | new boot test: a crash, a restart, the line once | 40 h |
+| 494 | **Styles**: `GURU STYLE CALM` (the default), `CLASSIC` (a frame of stars in Neo DOS, a red frame on the desk while effects may move, never with Off or reduced motion) and `QUIET` (one line), kept in `ENVARC:guru`; GURU OFF and ON stay. Help in SR and EN; Help › *Last crash (GURU)* | the boot test sees the frame of stars | 30 h |
+
+- ARM: IOSTAT, SYSCHECK and the window are shared; `MEM NUMA` says NUMA on ARM comes from the device tree later; the registers come on ARM later (AMD64 first). The AArch64 build passes.
+- New menu items: Neo › *Disk speed*, Neo › *Check the system*, Help › *Last crash (GURU)*.
+- Fixed on the way: the group 2 table of ROADMAP-1.0 had lost its 222 to 228 row (EN and SR).
+- The owner's choice of 11 December 2026: icons with `.info` files go at the end of 1.0 (ROADMAP-1.0, no step number yet).
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4al.
+- Inspired by: iostat (System V, 1980s), DiskSpeed (Amiga, 1989), ACPI SRAT and SLIT (ACPI 2.0 and 3.0), NVMe namespaces (2011), io_uring (Linux 5.1, 2019), the Amiga's SendIO (1985), the Kickstart ROM checksum (1985), macOS Signed System Volume (2020), ChromeOS verified boot (2009), Guru Meditation (AmigaOS 1.x, 1985), Grim Reaper (AmigaOS 4.0, 2006), the Mac's bomb box (1984).
+- Serbian angle: the Grim Reaper is *Kosač* in Serbian; the kernel's box says *Softverska greska. Sistem mora da stane.*
+- Together about **530 hours** (3.3 person-months).
+- Next free step number: 655.

@@ -8,7 +8,10 @@
 //! command moves up to 64 KiB (or the controller's MDTS). Completions are
 //! found by polling; MSI-X per queue and DMA straight into programs'
 //! memory through the IOMMU are the rest of 298 to 303. It takes the first
-//! namespace, if its sectors are 512 bytes.
+//! namespace, if its sectors are 512 bytes. Since step 301 the other
+//! namespaces of the controller (Identify, active namespace list) are
+//! disks of their own, read only, that `MOUNT` lists and can mount as
+//! `NVME2`, `NVME3`...; every request is counted for `IOSTAT` (step 303).
 //!
 //! Inspired by: NVMe's queue pairs (2011), Linux blk-mq (2013), io_uring
 //! (2019), and BeOS's one-thread-per-job design (1995).
@@ -101,6 +104,8 @@ pub struct Nvme {
     pub blank: bool,
     /// Most sectors one command moves (the controller's MDTS, at most 64 KiB).
     max_sectors: usize,
+    /// Every active namespace (step 301): its id, sectors and sector size.
+    namespaces: alloc::vec::Vec<(u32, u64, u32)>,
 }
 
 /// Registers for the controller at `regs`, before the queues exist.
@@ -267,6 +272,7 @@ impl Nvme {
             read_only: true,
             blank: false,
             max_sectors: max_pages * PAGE_SIZE as usize / SECTOR,
+            namespaces: alloc::vec::Vec::new(),
         };
 
         // Namespace 1: its size and sector size.
@@ -278,6 +284,38 @@ impl Nvme {
         let format = unsafe { read_volatile(ns.add(26)) } & 0xF;
         let lbaf = unsafe { read_volatile(ns.add(128 + 4 * format as usize) as *const u32) };
         let sector_bits = (lbaf >> 16) & 0xFF;
+        // Every active namespace (step 301): the list (CNS 2), then each
+        // one's size and sector size.
+        unsafe { (page as *mut u8).write_bytes(0, PAGE_SIZE as usize) };
+        let list = Command { dw0: ADMIN_IDENTIFY, nsid: 0, prp1: page, dw10: 2, ..Default::default() };
+        let mut ids = alloc::vec::Vec::new();
+        if run(regs, &mut admin, &mut id, list).is_ok() {
+            for k in 0..64 {
+                let n = unsafe { read_volatile((page as *const u32).add(k)) };
+                if n == 0 {
+                    break;
+                }
+                ids.push(n);
+            }
+        }
+        if ids.is_empty() {
+            ids.push(1);
+        }
+        for nsid in ids {
+            if nsid == 1 {
+                d.namespaces.push((1, size, 1 << sector_bits));
+                continue;
+            }
+            unsafe { (page as *mut u8).write_bytes(0, PAGE_SIZE as usize) };
+            let ask = Command { dw0: ADMIN_IDENTIFY, nsid, prp1: page, dw10: 0, ..Default::default() };
+            if run(regs, &mut admin, &mut id, ask).is_ok() {
+                let ns = page as *const u8;
+                let n_size = unsafe { read_volatile(ns as *const u64) };
+                let f = unsafe { read_volatile(ns.add(26)) } & 0xF;
+                let lbaf = unsafe { read_volatile(ns.add(128 + 4 * f as usize) as *const u32) };
+                d.namespaces.push((nsid, n_size, 1 << ((lbaf >> 16) & 0xFF)));
+            }
+        }
         frame::free(page);
         if sector_bits != 9 {
             return Err("only disks with 512-byte sectors are supported");
@@ -307,7 +345,7 @@ impl Nvme {
 
     /// One command's worth on queue `io`: up to `max_sectors` sectors
     /// through its bounce pages.
-    fn piece(&self, io: &mut IoQueue, sector: u64, count: usize, write: bool) -> Result<(), &'static str> {
+    fn piece(&self, io: &mut IoQueue, nsid: u32, sector: u64, count: usize, write: bool) -> Result<(), &'static str> {
         let pages = (count * SECTOR).div_ceil(PAGE_SIZE as usize);
         let prp2 = match pages {
             0 | 1 => 0,
@@ -321,7 +359,7 @@ impl Nvme {
         };
         let cmd = Command {
             dw0: if write { IO_WRITE } else { IO_READ },
-            nsid: 1,
+            nsid,
             prp1: io.bounce[0],
             prp2,
             dw10: sector as u32,
@@ -333,12 +371,27 @@ impl Nvme {
         run(self.regs, &mut io.q, &mut io.next_id, cmd).map(|_| ())
     }
 
-    fn transfer(&self, sector: u64, mut output: Option<&mut [u8]>, input: Option<&[u8]>) -> Result<(), &'static str> {
+    fn transfer(&self, sector: u64, output: Option<&mut [u8]>, input: Option<&[u8]>) -> Result<(), &'static str> {
+        let t = crate::iostat::now();
+        let len = output.as_ref().map(|b| b.len()).or(input.map(|b| b.len())).unwrap_or(0);
+        let r = self.transfer_ns(1, self.sectors, sector, output, input);
+        crate::iostat::record(crate::iostat::Kind::Nvme, input.is_some(), len, t);
+        r
+    }
+
+    fn transfer_ns(
+        &self,
+        nsid: u32,
+        sectors: u64,
+        sector: u64,
+        mut output: Option<&mut [u8]>,
+        input: Option<&[u8]>,
+    ) -> Result<(), &'static str> {
         let len = output.as_ref().map(|b| b.len()).or(input.map(|b| b.len())).unwrap_or(0);
         if len == 0 || len % SECTOR != 0 {
             return Err("a transfer is a whole number of sectors");
         }
-        if sector + (len / SECTOR) as u64 > self.sectors && self.sectors != 0 {
+        if sector + (len / SECTOR) as u64 > sectors && sectors != 0 {
             return Err("beyond the end of the disk");
         }
         // This processor's queue (step 298).
@@ -353,9 +406,9 @@ impl Nvme {
                     // Safe: the bounce pages are this queue's, a page each.
                     unsafe { core::ptr::copy_nonoverlapping(chunk.as_ptr(), io.bounce[k] as *mut u8, chunk.len()) };
                 }
-                self.piece(&mut io, at, n / SECTOR, true)?;
+                self.piece(&mut io, nsid, at, n / SECTOR, true)?;
             } else {
-                self.piece(&mut io, at, n / SECTOR, false)?;
+                self.piece(&mut io, nsid, at, n / SECTOR, false)?;
                 if let Some(buf) = output.as_deref_mut() {
                     for (k, chunk) in buf[done..done + n].chunks_mut(page).enumerate() {
                         unsafe {
@@ -453,4 +506,50 @@ pub fn writable() -> bool {
 
 pub fn sectors() -> Option<u64> {
     disk().map(|d| d.sectors)
+}
+
+/// The other namespaces (step 301) that Neo can read: 512-byte sectors.
+pub fn extra_namespaces() -> alloc::vec::Vec<u32> {
+    disk().map_or(alloc::vec::Vec::new(), |d| {
+        d.namespaces.iter().filter(|n| n.0 != 1 && n.2 == SECTOR as u32 && n.1 > 0).map(|n| n.0).collect()
+    })
+}
+
+/// Sectors of namespace `nsid`.
+pub fn ns_sectors(nsid: u32) -> Option<u64> {
+    disk().and_then(|d| d.namespaces.iter().find(|n| n.0 == nsid).map(|n| n.1))
+}
+
+/// Reads from namespace `nsid` (read only: another namespace is never
+/// written until the protected volumes of step 342 use them).
+pub fn read_ns(nsid: u32, sector: u64, buf: &mut [u8]) -> Result<(), &'static str> {
+    let d = disk().ok_or("no NVMe disk")?;
+    let n = d.namespaces.iter().find(|n| n.0 == nsid).ok_or("no such namespace")?;
+    if n.2 != SECTOR as u32 {
+        return Err("only namespaces with 512-byte sectors are read so far");
+    }
+    let t = crate::iostat::now();
+    let r = d.transfer_ns(nsid, n.1, sector, Some(buf), None);
+    crate::iostat::record(crate::iostat::Kind::Nvme, false, buf.len(), t);
+    r
+}
+
+/// One line per namespace, for IOSTAT and MOUNT.
+pub fn namespace_lines() -> alloc::vec::Vec<alloc::string::String> {
+    disk().map_or(alloc::vec::Vec::new(), |d| {
+        d.namespaces
+            .iter()
+            .map(|&(id, n, bs)| {
+                let mib = n * bs as u64 >> 20;
+                let what = if id == 1 {
+                    "the disk Neo reads first"
+                } else if bs == SECTOR as u32 {
+                    "a disk of its own, read only"
+                } else {
+                    "sectors other than 512 bytes: later"
+                };
+                alloc::format!("NVMe namespace {}: {} MiB, {}-byte sectors, {}.", id, mib, bs, what)
+            })
+            .collect()
+    })
 }

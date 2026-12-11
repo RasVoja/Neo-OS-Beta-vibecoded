@@ -145,14 +145,15 @@ i ikonu u Ormaru.</p>
 <td>USB štapići, SD kartice, EFI particije</td>
 <td>da</td>
 <td>da</td>
-<td>hendler u Tvrđavi</td>
+<td>hendler u Tvrđavi (radi od 11. decembra 2026, korak 527)</td>
 </tr>
 <tr class="even">
 <td><strong>exFAT</strong></td>
 <td>veliki USB štapići i SD kartice, kamere</td>
 <td>da</td>
 <td>da</td>
-<td>hendler u Tvrđavi (otvorena specifikacija od 2019)</td>
+<td>hendler u Tvrđavi (otvorena specifikacija od 2019; radi od 11.
+decembra 2026, korak 527)</td>
 </tr>
 <tr class="odd">
 <td><strong>ext3 / ext4</strong></td>
@@ -168,7 +169,9 @@ i ikonu u Ormaru.</p>
 <td>da</td>
 <td>Linux domen drajvera (kernelov <code>ntfs3</code>,
 <code>ntfs-3g</code> kao rezerva); nikad Windows sistemska particija dok
-je Windows u hibernaciji</td>
+je Windows u hibernaciji. Danas (korak 344, 11. decembar 2026) mali
+hendler u Tvrđavi već <strong>čita</strong> NTFS: Windows particija je
+<code>DH1:</code>, samo za čitanje</td>
 </tr>
 <tr class="odd">
 <td><strong>btrfs</strong></td>
@@ -303,5 +306,27 @@ href="INSTALLER.sr.html">INSTALLER.sr.md</a>, <a
 href="ADVANCED.sr.html">ADVANCED.sr.md</a>, <a
 href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
 href="GRAPHICS.sr.html">GRAPHICS.sr.md</a>.</p>
+<h2 id="stanje-10-decembar-2026">Stanje, 10. decembar 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Kodirano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>339</td>
+<td>na dnevniku diska (već copy-on-write): CRC-32 u zaglavlju svakog
+novog fajla, proverava se pri čitanju; <code>FSCHECK</code> proverava
+ceo disk</td>
+</tr>
+<tr class="even">
+<td>340</td>
+<td>indeks imena: B-stablo po imenu, čita se jednom, pravi se ponovo
+posle pisanja</td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>
