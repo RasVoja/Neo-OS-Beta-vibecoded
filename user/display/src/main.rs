@@ -252,16 +252,42 @@ const SRBIJA: Palette = Palette {
 };
 /// The look's number (step 590).
 const SRBIJA_LOOK: u64 = 6;
+/// High contrast (step 150, accessibility): black ink on white paper, a
+/// black desk and title bars with white words, a deep blue for what is
+/// chosen, thick borders. Black on white is 21 to 1, well past WCAG AAA
+/// (7 to 1); the blue on white is 12.6 to 1.
+/// Inspired by: Windows 95 High Contrast (1995), WCAG 2.0 (W3C, 2008),
+/// GNOME's HighContrast theme (2000s).
+const CONTRAST: Palette = Palette {
+    wall_top: 0x000000,
+    wall_bottom: 0x000000,
+    window: 0xFFFFFF,
+    page: 0xFFFFFF,
+    ink: 0x000000,
+    muted: 0x000000,
+    line: 0x000000,
+    accent: 0x0000B4,
+    amber: 0x8B0000,
+    tile: 0xFFFFFF,
+    bar: 0xFFFFFF,
+    border: 3,
+    title: 0x000000,
+    title_ink: 0xFFFFFF,
+    bevel: false,
+};
+/// Its number (step 150).
+const CONTRAST_LOOK: u64 = 7;
 /// The Roots stripes, top to bottom.
 const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 /// 0 Neo Silver, 1 ICE Look (ICE 4), 2 Roots, 3 ICE 8, 4 Grey Office,
-/// 5 Clear Grey, 6 Ја волим Србију.
+/// 5 Clear Grey, 6 Ја волим Србију, 7 high contrast.
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
-const LOOKS: u64 = 7;
+const LOOKS: u64 = 8;
 /// The look of a theme file (step 224): its colours come from Neo DOS's
 /// `THEME LOAD` in THEME_COLOUR messages, and THEME_APPLY puts it in use.
-const CUSTOM_LOOK: u64 = 7;
+/// (It was 7 until high contrast took that number, step 150.)
+const CUSTOM_LOOK: u64 = 64;
 static mut CUSTOM: Palette = SILVER;
 fn custom() -> &'static mut Palette {
     // Only the display service's one thread uses it.
@@ -297,6 +323,7 @@ fn pal() -> &'static Palette {
         4 => &GREY_OFFICE,
         5 => &CLEAR_GREY,
         SRBIJA_LOOK => &SRBIJA,
+        CONTRAST_LOOK => &CONTRAST,
         _ => &SILVER,
     }
 }
@@ -392,6 +419,13 @@ const SIZE_ARROW: [&[u8; 12]; 19] = [
 static SIZE_POINTER: AtomicBool = AtomicBool::new(false);
 const ARROW_W: i32 = 12;
 const ARROW_H: i32 = 19;
+/// The pointer 1, 2 or 3 times its size (step 153, `ACCESS POINTER`).
+static POINTER_SCALE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1);
+/// A thick frame around the window in focus (step 151, `ACCESS FOCUS`).
+static FOCUS_RING: AtomicBool = AtomicBool::new(false);
+fn arrow_scale() -> i32 {
+    POINTER_SCALE.load(Ordering::Relaxed).clamp(1, 3)
+}
 
 /// The first piece of the compositor: the desk is drawn in a back buffer
 /// in ordinary (cached) memory, and finished areas are copied to the
@@ -428,7 +462,8 @@ impl Compositor {
         if x1 <= x0 || y1 <= y0 {
             return;
         }
-        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H);
+        let k = arrow_scale();
+        let arrow_rows = self.arrow.map_or(0..0, |(_, ay)| ay..ay + ARROW_H * k);
         for yy in y0..y1 {
             let row = (yy * desk_w()) as usize;
             let out = (yy * self.pitch) as isize;
@@ -451,9 +486,9 @@ impl Compositor {
                 let mut c = unsafe { self.back.add(row + xx as usize).read() };
                 if let Some((ax, ay)) = self.arrow {
                     let (dx, dy) = (xx - ax, yy - ay);
-                    if (0..ARROW_W).contains(&dx) && (0..ARROW_H).contains(&dy) {
+                    if (0..ARROW_W * k).contains(&dx) && (0..ARROW_H * k).contains(&dy) {
                         let shape = if self.size_shape { &SIZE_ARROW } else { &ARROW };
-                        match shape[dy as usize][dx as usize] {
+                        match shape[(dy / k) as usize][(dx / k) as usize] {
                             b'#' => c = POINTER_EDGE,
                             b'o' => c = POINTER_BODY,
                             _ => {}
@@ -483,8 +518,9 @@ impl Compositor {
         self.size_shape = size_shape;
         let old = self.arrow;
         self.arrow = to;
+        // The old place at the largest size, in case the size just changed.
         for (x, y) in [old, to].into_iter().flatten() {
-            self.present((x, y, ARROW_W, ARROW_H));
+            self.present((x, y, ARROW_W * 3, ARROW_H * 3));
         }
     }
 }
@@ -854,6 +890,16 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     draw_icons(s, windows, desk.last_icon.map(|l| l.0));
     for w in windows.iter().flatten().filter(|w| !w.hidden && !desk.is_screen(w)) {
         w.draw(s);
+    }
+    // The focus ring (step 151): three pixels of the look's accent just
+    // inside the front window's edge, so the keyboard's place is plain.
+    if FOCUS_RING.load(Ordering::Relaxed) {
+        if let Some(w) = windows.iter().flatten().rev().find(|w| !w.hidden && !desk.is_screen(w) && !w.icon) {
+            let ((x, y), (ww, wh)) = (w.at, w.shown());
+            for k in 0..3 {
+                s.frame(x + k, y + k, ww - 2 * k, wh - 2 * k, pal().accent);
+            }
+        }
     }
     if let Some(sl) = desk.slide {
         if let Some(w) = windows.iter().flatten().find(|w| w.seq == sl.seq) {
@@ -1504,6 +1550,7 @@ const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Siva kancelarija", "Grey Office"),
     ("Čisto sivo", "Clear Grey"),
     ("Ja volim Srbiju", "I love Serbia"),
+    ("Visok kontrast", "High contrast"),
 ];
 /// Three colours that stand for a look, on the Bar's look button.
 fn look_swatch(look: u64) -> [u32; 3] {
@@ -1514,6 +1561,7 @@ fn look_swatch(look: u64) -> [u32; 3] {
         4 => [0x008080, 0xC0C0C0, 0x000080],
         5 => [0x5E7A5A, 0xEDECEB, 0x6A8F5C],
         SRBIJA_LOOK => [0x7FA34A, 0xB22222, 0xF3EBD8],
+        CONTRAST_LOOK => [0x000000, 0xFFFFFF, 0x0000B4],
         _ => [0x5A8086, 0x0D6F78, 0xE4E8E5],
     }
 }
@@ -1528,6 +1576,7 @@ fn next_look() -> u64 {
         2 => 4,
         4 => 5,
         5 => SRBIJA_LOOK,
+        SRBIJA_LOOK => CONTRAST_LOOK,
         _ => 0,
     }
 }
@@ -1925,11 +1974,17 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Caretaker,
             MAct::Dos("net", ("Mreža", "Network")),
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
+            MAct::Dos("part", ("Particije (PART)", "Partitions (PART)")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
             MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
             MAct::Dos("assign", ("Sistemske fascikle (ASSIGN)", "System folders (ASSIGN)")),
             MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)")),
             MAct::Dos("secureboot", ("Lanac poverenja (Secure Boot)", "Chain of trust (Secure Boot)")),
+            MAct::Dos("hwcheck", ("Ovaj računar", "This computer")),
+            MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
+            MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
+            MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
+            MAct::Dos("access", ("Pristupačnost", "Accessibility")),
             MAct::Dos("notify", ("Obaveštenja", "Notifications")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(FULL_RESTART_ITEM),
@@ -2805,9 +2860,9 @@ fn looks_top(y: i32) -> i32 {
     y + 64
 }
 /// Neo DOS's word for each look, for `SETENV SAVE look`.
-const LOOK_WORDS: [&str; LOOKS as usize] = ["silver", "ice", "roots", "ice8", "office", "mate", "srbija"];
+const LOOK_WORDS: [&str; LOOKS as usize] = ["silver", "ice", "roots", "ice8", "office", "mate", "srbija", "contrast"];
 /// The order the chooser lists the looks in (as Win+L goes round).
-const LOOK_ORDER: [u64; LOOKS as usize] = [0, 1, 3, 2, 4, 5, SRBIJA_LOOK];
+const LOOK_ORDER: [u64; LOOKS as usize] = [0, 1, 3, 2, 4, 5, SRBIJA_LOOK, CONTRAST_LOOK];
 
 /// The Welcome window shows the Neo Kit (step 222): a list of 100 000
 /// rows and tabs.
@@ -6204,6 +6259,12 @@ fn neo_main() -> i64 {
                             add(r);
                         }
                     }
+                }
+                neo_rt::ACCESS => {
+                    // Neo DOS's ACCESS and ENVARC:access (steps 151 and 153).
+                    POINTER_SCALE.store(m.a0.clamp(1, 3) as i32, Ordering::Relaxed);
+                    FOCUS_RING.store(m.a1 & 1 != 0, Ordering::Relaxed);
+                    add(full_at());
                 }
                 neo_rt::CARETAKER => {
                     if let Some(r) = show_caretaker(&mut desk, m.a0.clamp(1, 2)) {

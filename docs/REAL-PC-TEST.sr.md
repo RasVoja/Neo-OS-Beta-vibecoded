@@ -598,6 +598,31 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ao. Ovaj računar, drajveri, particije, plan instalacije, dual boot sa Windowsom i Linuxom, pristupačnost (11. decembar 2026, koraci 229 do 232, 673, 150 do 154)
+
+Stik ne treba (pomaže za stavke 9 i 10). **Ništa sa ove liste ne piše na tvoj NVMe disk**: PART, INSTALL PLAN i DUALBOOT samo čitaju. Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `HWCHECK` (ili traka menija › Neo › *Ovaj računar*) | svaki PCI uređaj sa *[OK]*, *[??]* ili *[NE]*: Arc B580 *[??]* (ekran od boot loadera), NVMe *[OK]*, USB *[OK]*, Intel LAN *[OK]*, SATA *[??]*; poslednji red ih broji; **slikaj molim te** |
+| 2 | `DRIVERS`, pa `DRIVERS SAVE` | za svaki *[??]*: šta mu treba, *osnova*, *licenca*, *izvor*, *veličina*; ništa se ne preuzima; *Spisak je u dh0:neo-hardware.txt* |
+| 3 | `PART` (ili Neo › *Particije*) | tvoj NVMe disk kao traka (E EFI, M MSR, W Windows, R oporavak, . slobodno) i red za svaku particiju sa veličinom; slobodan prostor, ako ga ima; **slikaj molim te** |
+| 4 | `INSTALL PLAN` | ili plan sa brojevima (*Napravi "Neo" ... u slobodnom prostoru*, *Kopiraj Neo boot fajlove ... \EFI\neo\*, *Dodaj stavku za pokretanje u UEFI*, *Dodaj Neo u Windows boot meni*, *Windows ostaje kakav jeste*) ili, bez slobodnog mesta, *Neo nikad ne smanjuje Windows particiju sam* i kako se C: smanjuje u Windowsu; slikaj |
+| 5 | `INSTALL PLAN WHOLE`, pa `INSTALL DO` | traži ime diska; *INSTALL DO* kaže da Instaler još ne piše (`INSTALL PLAN WHOLE NVMe` samo ispiše plan, ništa se ne dešava, ali ga čitaj mirno) |
+| 6 | `DUALBOOT` (ili Neo › *Windows i Linux pored Nea*) | *NVMe partition EFI 1: Windows Boot Manager*, Linux ako ga nađe, pa tri načina da se Neo pokrene bez F11; slikaj |
+| 7 | Restart; u GRUB meniju (1 sekunda, strelica ga zaustavlja) | nove stavke dole: **Windows (on this PC's disk)** i **UEFI firmware settings (BIOS)**; izaberi *Windows*: Windows 11 se pokreće, bez F11; javi ako ne |
+| 8 | Nazad u Neu: `DUALBOOT SCRIPT` | *Windows skripta je u dh0:neo-dual-boot.cmd* (ili USB0: sa stikom); `TYPE` da je pročitaš. **Ne pokreći je još u Windowsu**: treba joj Neo instaliran na disk (deo koraka 231 koji piše) |
+| 9 | Po želji: sa FAT32 stikom, `DUALBOOT SCRIPT` | skripta ide na `USB0:neo-dual-boot.cmd`, da je kasnije poneseš u Windows |
+| 10 | Po želji, Secure Boot stik (`...-secureboot.img`, Secure Boot uključen, ključ upisan): stavke 1, 3 i 6 | isti odgovori; `SECUREBOOT` sve *yes* |
+| 11 | `ACCESS CONTRAST ON` | ceo radni sto crno-belo sa tamnoplavom, debele ivice; slikaj; `ACCESS CONTRAST OFF` vraća tvoj izgled |
+| 12 | `ACCESS POINTER 3`, pa `ACCESS POINTER 2` | strelica tri, pa dva puta veća; i dalje pokazuje gde je pokazivala |
+| 13 | `ACCESS FOCUS ON`, pa nekoliko puta Win+Tab | debeo okvir oko prozora napred, ide sa Win+Tab |
+| 14 | `ACCESS STICKY ON`; pritisni i pusti **Shift**, pa **a**; pa **Win** (pusti), pa **L** | veliko *A*; dolazi sledeći izgled (Win+L jednim prstom); `ACCESS STICKY OFF` gasi |
+| 15 | `ACCESS`, `ACCESS KEYS`, `ACCESS MOTION OFF` | pet podešavanja i stanje; spisak za samo tastaturu; efekti stoje (smanjeno kretanje) |
+| 16 | Restart (topli), pa `ACCESS` | sve kako si ostavio (čuva se u `ENVARC:access`) |
+
+Isto kao lista: 1) HWCHECK (slika); 2) DRIVERS, DRIVERS SAVE; 3) PART (slika); 4) INSTALL PLAN (slika); 5) INSTALL PLAN WHOLE, INSTALL DO; 6) DUALBOOT (slika); 7) GRUB: stavka Windows pokreće Windows; 8) DUALBOOT SCRIPT, TYPE (ne pokreći još); 9) stik po želji; 10) Secure Boot stik po želji; 11) ACCESS CONTRAST ON/OFF (slika); 12) pokazivač 3x, 2x; 13) okvir fokusa sa Win+Tab; 14) lepljivi tasteri Shift pa a, Win pa L; 15) ACCESS, KEYS, MOTION OFF; 16) restart čuva.
+
 ## 4an. AmigaOS raspored, start skripte, Secure Boot lanac, zadaci, Domar, temperatura, Fioka, ikona na stolu, Dolaziš sa (11. decembar 2026, koraci 655 do 657, 206 do 209, 226, 228, 368)
 
 Stik ne treba, osim za stavku 14 (Secure Boot stik, po želji).

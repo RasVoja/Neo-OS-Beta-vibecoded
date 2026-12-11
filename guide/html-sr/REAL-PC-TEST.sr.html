@@ -2246,6 +2246,143 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4ao-ovaj-računar-drajveri-particije-plan-instalacije-dual-boot-sa-windowsom-i-linuxom-pristupačnost-11-decembar-2026-koraci-229-do-232-673-150-do-154">4ao.
+Ovaj računar, drajveri, particije, plan instalacije, dual boot sa
+Windowsom i Linuxom, pristupačnost (11. decembar 2026, koraci 229 do
+232, 673, 150 do 154)</h2>
+<p>Stik ne treba (pomaže za stavke 9 i 10). <strong>Ništa sa ove liste
+ne piše na tvoj NVMe disk</strong>: PART, INSTALL PLAN i DUALBOOT samo
+čitaju. Traje oko 15 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>HWCHECK</code> (ili traka menija › Neo › <em>Ovaj
+računar</em>)</td>
+<td>svaki PCI uređaj sa <em>[OK]</em>, <em>[??]</em> ili <em>[NE]</em>:
+Arc B580 <em>[??]</em> (ekran od boot loadera), NVMe <em>[OK]</em>, USB
+<em>[OK]</em>, Intel LAN <em>[OK]</em>, SATA <em>[??]</em>; poslednji
+red ih broji; <strong>slikaj molim te</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DRIVERS</code>, pa <code>DRIVERS SAVE</code></td>
+<td>za svaki <em>[??]</em>: šta mu treba, <em>osnova</em>,
+<em>licenca</em>, <em>izvor</em>, <em>veličina</em>; ništa se ne
+preuzima; <em>Spisak je u dh0:neo-hardware.txt</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PART</code> (ili Neo › <em>Particije</em>)</td>
+<td>tvoj NVMe disk kao traka (E EFI, M MSR, W Windows, R oporavak, .
+slobodno) i red za svaku particiju sa veličinom; slobodan prostor, ako
+ga ima; <strong>slikaj molim te</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>INSTALL PLAN</code></td>
+<td>ili plan sa brojevima (<em>Napravi "Neo" ... u slobodnom
+prostoru</em>, *Kopiraj Neo boot fajlove ... \EFI\neo*, <em>Dodaj stavku
+za pokretanje u UEFI</em>, <em>Dodaj Neo u Windows boot meni</em>,
+<em>Windows ostaje kakav jeste</em>) ili, bez slobodnog mesta, <em>Neo
+nikad ne smanjuje Windows particiju sam</em> i kako se C: smanjuje u
+Windowsu; slikaj</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>INSTALL PLAN WHOLE</code>, pa <code>INSTALL DO</code></td>
+<td>traži ime diska; <em>INSTALL DO</em> kaže da Instaler još ne piše
+(<code>INSTALL PLAN WHOLE NVMe</code> samo ispiše plan, ništa se ne
+dešava, ali ga čitaj mirno)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>DUALBOOT</code> (ili Neo › <em>Windows i Linux pored
+Nea</em>)</td>
+<td><em>NVMe partition EFI 1: Windows Boot Manager</em>, Linux ako ga
+nađe, pa tri načina da se Neo pokrene bez F11; slikaj</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Restart; u GRUB meniju (1 sekunda, strelica ga zaustavlja)</td>
+<td>nove stavke dole: <strong>Windows (on this PC's disk)</strong> i
+<strong>UEFI firmware settings (BIOS)</strong>; izaberi
+<em>Windows</em>: Windows 11 se pokreće, bez F11; javi ako ne</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Nazad u Neu: <code>DUALBOOT SCRIPT</code></td>
+<td><em>Windows skripta je u dh0:neo-dual-boot.cmd</em> (ili USB0: sa
+stikom); <code>TYPE</code> da je pročitaš. <strong>Ne pokreći je još u
+Windowsu</strong>: treba joj Neo instaliran na disk (deo koraka 231 koji
+piše)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Po želji: sa FAT32 stikom, <code>DUALBOOT SCRIPT</code></td>
+<td>skripta ide na <code>USB0:neo-dual-boot.cmd</code>, da je kasnije
+poneseš u Windows</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Po želji, Secure Boot stik (<code>...-secureboot.img</code>, Secure
+Boot uključen, ključ upisan): stavke 1, 3 i 6</td>
+<td>isti odgovori; <code>SECUREBOOT</code> sve <em>yes</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>ACCESS CONTRAST ON</code></td>
+<td>ceo radni sto crno-belo sa tamnoplavom, debele ivice; slikaj;
+<code>ACCESS CONTRAST OFF</code> vraća tvoj izgled</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>ACCESS POINTER 3</code>, pa <code>ACCESS POINTER 2</code></td>
+<td>strelica tri, pa dva puta veća; i dalje pokazuje gde je
+pokazivala</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>ACCESS FOCUS ON</code>, pa nekoliko puta Win+Tab</td>
+<td>debeo okvir oko prozora napred, ide sa Win+Tab</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>ACCESS STICKY ON</code>; pritisni i pusti
+<strong>Shift</strong>, pa <strong>a</strong>; pa <strong>Win</strong>
+(pusti), pa <strong>L</strong></td>
+<td>veliko <em>A</em>; dolazi sledeći izgled (Win+L jednim prstom);
+<code>ACCESS STICKY OFF</code> gasi</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>ACCESS</code>, <code>ACCESS KEYS</code>,
+<code>ACCESS MOTION OFF</code></td>
+<td>pet podešavanja i stanje; spisak za samo tastaturu; efekti stoje
+(smanjeno kretanje)</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Restart (topli), pa <code>ACCESS</code></td>
+<td>sve kako si ostavio (čuva se u <code>ENVARC:access</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) HWCHECK (slika); 2) DRIVERS, DRIVERS SAVE; 3) PART
+(slika); 4) INSTALL PLAN (slika); 5) INSTALL PLAN WHOLE, INSTALL DO; 6)
+DUALBOOT (slika); 7) GRUB: stavka Windows pokreće Windows; 8) DUALBOOT
+SCRIPT, TYPE (ne pokreći još); 9) stik po želji; 10) Secure Boot stik po
+želji; 11) ACCESS CONTRAST ON/OFF (slika); 12) pokazivač 3x, 2x; 13)
+okvir fokusa sa Win+Tab; 14) lepljivi tasteri Shift pa a, Win pa L; 15)
+ACCESS, KEYS, MOTION OFF; 16) restart čuva.</p>
+<h2
 id="4an-amigaos-raspored-start-skripte-secure-boot-lanac-zadaci-domar-temperatura-fioka-ikona-na-stolu-dolaziš-sa-11-decembar-2026-koraci-655-do-657-206-do-209-226-228-368">4an.
 AmigaOS raspored, start skripte, Secure Boot lanac, zadaci, Domar,
 temperatura, Fioka, ikona na stolu, Dolaziš sa (11. decembar 2026,

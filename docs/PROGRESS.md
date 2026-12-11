@@ -3565,3 +3565,29 @@ The owner's order of 11 December 2026. Docs only, nothing coded; the existing st
 
 - No company's cloud AI is named or built into the product any more: the demo *Claude help* became *Neo Assistant* (`neo-assistant.html`, `neo-asistent.html`), and the spec, technical book, overview, school demo, README, FEATURES, STATUS, WIDGETS, CONCEPT-COMPUTER and HANDOFF now speak of the open local assistant. The developer tooling for scheduled coding (SCHEDULED-CODING, `scripts/nightly-*`) is not part of the product and is unchanged.
 - Next free step number: 673.
+
+## This computer, the install plan, dual boot with Windows and Linux, and accessibility (11 December 2026)
+
+The owner's order of 11 December 2026 (*"Nastavi 10 koraka naredne runde"*, and for 1.0 *"maksimalna podrška dual bootu sa Windowsom i Linuxom ... da li je moguće dodati se u njegov boot meni"*). The ten steps the coordinator proposed first (302, 333 to 336, 223 to 227, 366, 367) were already done in S-159, so this round took the next TOP and HIGH steps of group 2: the Installer's first slices, dual boot, and accessibility. A friend's Intel PC (DJ Nick) is the next real test: `HWCHECK` names Intel VMD/RST, the most common reason a new system does not see an Intel laptop's NVMe disk.
+
+| Step | Done now | Test (QEMU) | About |
+| --- | --- | --- | --- |
+| 229 | **`HWCHECK`**, *This computer*: every PCI device with *[OK]* works, *[??]* needs a driver, firmware or a BIOS switch, *[NE]* not yet; a known-device table (Intel VMD/RST hiding the NVMe disks, Intel Arc, Realtek LAN, Wi-Fi firmware, AHCI); Neo › *This computer* | the boot test: SATA *[??]*, NVMe *[OK]*, the count | 70 h |
+| 230 | **The partition engine, first slice**: the kernel's disk map (HW call 34: disks, GPT or MBR, partitions, what the EFI system partition starts, read with the FAT handler); **`PART`** shows each disk as a bar (E, M, W, D, R, L, N, free) with the free space 1 MiB aligned; it never writes; Neo › *Partitions* | a 20 GiB GPT disk like a Windows PC (EFI with bootmgfw.efi and an Ubuntu shim, MSR, NTFS, free space) | 80 h |
+| 231 | **`INSTALL PLAN`**: the Installer's plan in numbered sentences (beside Windows in the largest free space, at most 256 GiB; `WHOLE <disk>` only with the disk's name); Neo never shrinks the Windows partition itself and says how to do it in Windows; with Windows on the disk the plan also **adds Neo to the Windows boot menu** (part of the installation, the owner, 11 December 2026); the plan and the **undo record** go to `RAM:`; `INSTALL DO` says the writing part comes next; Neo › *Install (plan)* | the boot test: both plans, the undo record | 80 h |
+| 232 | **`DRIVERS`**: for each device that needs something, what, based on, licence, source and size (linux-firmware, r8169, GuC/HuC, amdgpu, GSP, AHCI, VMD); nothing is downloaded; **`DRIVERS SAVE`** writes *Send this list* to `DH0:neo-hardware.txt`; Neo › *Drivers and firmware* | the boot test | 50 h |
+| 673 | **Dual boot without F11**: GRUB on the normal ISO lists **Windows (on this PC's disk)**, Ubuntu, Debian and Fedora when their loaders are found, and **UEFI firmware settings**; **`DUALBOOT`** names what the EFI partition starts and the three ways; **`DUALBOOT SCRIPT`** writes `neo-dual-boot.cmd` for Windows (`bcdedit`: the Windows boot menu with Secure Boot off; the firmware list and *Restart into Neo* with Secure Boot on; `remove` undoes it); Neo › *Windows and Linux beside Neo*. **Not yet tested on a real Windows 10 or 11 PC.** The Secure Boot image's chain is unchanged | the boot test: Windows Boot Manager and Ubuntu found, the script written | 90 h |
+| 150 | **High contrast**, look number 7 (black ink on white, black desk and title bars, deep blue, borders of 3): Win+L, View › *Choose a look*, `SETENV look contrast`, `ACCESS CONTRAST ON` (OFF brings the look before back) | the boot test | 40 h |
+| 151 | **Keyboard only, first slice**: the **focus ring** (three pixels of the accent inside the front window; `ACCESS FOCUS ON`) and **`ACCESS KEYS`**, every keyboard way in one list | screenshots | 30 h |
+| 152 | **Sticky keys** in neo-keys for every keyboard (PS/2, USB, virtio): Shift, Ctrl, Alt or Win pressed alone holds for the next key, twice lets go; the Win key alone still opens the Neo menu; `ACCESS STICKY ON` | the boot test: Shift, then x gives X, Shift twice, then y gives y | 50 h |
+| 153 | **A bigger pointer** (2 or 3 times, `ACCESS POINTER`) and **reduced motion** from the same panel (`ACCESS MOTION OFF`) | screenshots | 30 h |
+| 154 | **One panel, `ACCESS`** (Neo › *Accessibility*): the five settings and their state, kept in `ENVARC:access` and put back at every start | the boot test | 30 h |
+
+- ARM: all the Neo DOS parts are shared; the disk map reads the first disk on ARM too; PCI lists are empty on ARM until the device tree list (AMD64 first). The AArch64 build passes.
+- New menu items: Neo › *Partitions*, *This computer*, *Drivers and firmware*, *Install (plan)*, *Windows and Linux beside Neo*, *Accessibility*; the look *High contrast* in View › *Choose a look*.
+- Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ao.
+- From this round on every ISO comes with the **Secure Boot image signed with the same key** (the owner, 11 December 2026).
+- Inspired by: the Haiku Installer (2000s), Boot Camp Assistant (2006), Ubuntu's *Install alongside* (2009) and *Additional Drivers* (2008), GParted (2004), HDToolBox (AmigaOS, 1990), EasyBCD (2006), `bcdedit` (Windows Vista, 2007), rEFInd (2012), fwupd and LVFS (2015), Easy Access (Mac System 6, 1988), Windows 95 Accessibility Options (1995), WCAG 2.0 (2008).
+- Serbian angle: the plan and every line are in Serbian too (`SETENV lang sr`); the Windows script's comments stay English so they read the same in any Windows.
+- Together about **550 hours** (3.4 person-months).
+- Next free step number: 674.

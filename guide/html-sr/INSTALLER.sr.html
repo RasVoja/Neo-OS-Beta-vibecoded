@@ -165,10 +165,124 @@ drajvera, <em>Pošalji ovaj spisak</em></td>
 particije 3, ekrani instalera i vraćanje 3, ponude drajvera 2. Faza 1 iz
 <a href="BUILD-ISO.sr.html">BUILD-ISO.sr.md</a> (ručni dual boot) ostaje
 način za testiranje pre koraka 231.</p>
+<p><strong>Urađeno do sada (11. decembar 2026, prvi delovi):</strong>
+229 <code>HWCHECK</code> (Neo › <em>Ovaj računar</em>: svaki PCI uređaj
+sa <em>[OK]</em>, <em>[??]</em> ili <em>[NE]</em>, sa tabelom poznatih
+uređaja koja imenuje Intel VMD/RST, koji krije NVMe diskove, Arc,
+Realtek LAN, Wi-Fi firmver); 230 <code>PART</code> (čita GPT i MBR, disk
+kao traka sa slobodnim prostorom; nikad ne piše); 231
+<code>INSTALL PLAN</code> (plan rečenicama i zapis za vraćanje, proba u
+<code>RAM:</code>; <code>INSTALL PLAN WHOLE &lt;disk&gt;</code> samo sa
+imenom diska; Neo nikad sam ne smanjuje Windows particiju); 232
+<code>DRIVERS</code> (šta kome treba, osnova, licenca, izvor, veličina;
+<code>DRIVERS SAVE</code> je <em>Pošalji ovaj spisak</em>). Deo koji
+piše (pravljenje particije, <code>\EFI\neo\</code>, UEFI stavka) je
+sledeći.</p>
 <p><strong>Jedinstvena funkcija 20</strong> (<a
 href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>): instaler
 pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji
 uklanja samo ono što je dodao.</p>
+<h2
+id="dual-boot-sa-windowsom-i-linuxom-bez-f11-korak-673-11-decembar-2026">Dual
+boot sa Windowsom i Linuxom, bez F11 (korak 673, 11. decembar 2026)</h2>
+<p>Vlasnik je pitao (11. decembar 2026): <em>"Maksimalna podrška dual
+bootu sa Windowsom i Linuxom. Sa Linuxom je lako, GRUB obično prepozna.
+Windows 11 ne dozvoljava GRUB rewrite, da li je moguće dodati se u
+njegov boot meni, da ne bude Select Boot from BIOS/F11?"</em></p>
+<p><strong>Stanje: kodirani prvi delovi, JOŠ NIJE PROVERENO na pravom
+računaru sa Windowsom 10 ili Windowsom 11</strong> (vlasnik, 11.
+decembar 2026: označiti dok se ne proveri). QEMU testovi pokazuju samo
+da Neo nalazi Windows boot menadžer i piše skriptu.</p>
+<p><strong>Šta važi za Windows boot menadžer</strong> (provereno 11.
+decembra 2026):</p>
+<ul>
+<li>Na UEFI-ju Windows nikad ne traži da GRUB piše preko njegovih
+fajlova: svaki sistem ima svoj folder na EFI particiji
+(<code>\EFI\Microsoft\</code>, <code>\EFI\ubuntu\</code>,
+<code>\EFI\neo\</code>), a firmver čuva spisak stavki za pokretanje i
+njihov red. Neo nikad ne dira <code>\EFI\Microsoft\</code>.</li>
+<li>Windows Boot Manager <em>može</em> da prikaže loader koji nije
+Windows:
+<code>bcdedit /copy {bootmgr} /d "Neo Boing Platinum OS"</code>, pa
+<code>bcdedit /set {id} path \EFI\neo\grubx64.efi</code> i
+<code>bcdedit /displayorder {id} /addlast</code>. <strong>To radi samo
+sa isključenim Secure Boot-om</strong>: sa uključenim, Windows Boot
+Manager pokreće samo loadere potpisane za Windows, pa odbija loader kao
+kod Linuxa (shim ili GRUB, greška 0xc0000428). Windows 11 računari
+dolaze sa uključenim Secure Boot-om.</li>
+<li><code>bcdedit</code> menja i <strong>firmverov</strong> spisak
+(<code>{fwbootmgr}</code>): doda stavku, promeni red i postavi
+<strong>bootsequence</strong>, izbor samo za sledeći start. To radi i sa
+uključenim Secure Boot-om.</li>
+</ul>
+<p><strong>Zato Neo nudi tri načina, i sam bira:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Način</th>
+<th>Secure Boot</th>
+<th>Šta korisnik vidi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Neo prvi u firmverovom redu; Neo GRUB meni nudi
+<strong>Windows</strong> (pokreće <code>bootmgfw.efi</code>, koji je
+potpisan, pa radi i sa Secure Boot-om) i Linux</td>
+<td>uključen ili ne</td>
+<td>Neo meni 1 sekundu, pa Neo; <em>Windows</em> je jedna strelica
+dalje</td>
+</tr>
+<tr class="even">
+<td>2. Neo u <strong>Windows boot meniju</strong> (<code>bcdedit</code>,
+plavi ekran <em>Choose an operating system</em>)</td>
+<td>samo isključen</td>
+<td>Windowsov meni, 5 sekundi, sa <em>Neo Boing Platinum OS</em></td>
+</tr>
+<tr class="odd">
+<td>3. <strong>Restartuj u Neo</strong> iz Windowsa:
+<code>bcdedit /set {fwbootmgr} bootsequence {neo}</code> pa restart</td>
+<td>uključen ili ne</td>
+<td>jedan klik u Windowsu, računar jednom pokrene Neo, Windows ostaje
+podrazumevan</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kodirano sada:</strong></p>
+<ul>
+<li>GRUB meni običnog ISO-a ima <strong>Windows (on this PC's
+disk)</strong>, <strong>Linux: Ubuntu / Debian / Fedora (on this PC's
+disk)</strong> kad nađe njihove loadere, i <strong>UEFI firmware
+settings (BIOS)</strong>, pa F11 ne treba ni sa stika (samo UEFI). Lanac
+Secure Boot slike (shim, Neo loader) nije menjan.</li>
+<li><code>DUALBOOT</code> kaže šta EFI particija pokreće (Windows Boot
+Manager, Linux loaderi po folderu, Neo) i tri načina.</li>
+<li><code>DUALBOOT SCRIPT</code> piše <code>neo-dual-boot.cmd</code> (na
+USB0: ili DH0:): pokrenuta kao administrator u Windowsu, proverava
+Secure Boot (<code>Confirm-SecureBootUEFI</code>) i bira način 2
+(isključen) ili 1 + 3 (uključen); <code>neo-dual-boot.cmd restart</code>
+jednom restartuje u Neo; <code>neo-dual-boot.cmd remove</code> uklanja
+stavku. Odbija da radi dok Neo fajlovi nisu u <code>\EFI\neo\</code>,
+gde ih stavlja deo Instalera koji piše (korak 231, sledeći).</li>
+<li><strong>Deo je instalacije</strong> (vlasnik, 11. decembar 2026):
+<code>INSTALL PLAN</code> ima red <em>Dodaj Neo u Windows boot meni</em>
+kad god je Windows na disku, a zapis za vraćanje ga uklanja;
+<code>DUALBOOT SCRIPT</code> je isto to ručno.</li>
+<li>Linux: GRUB-ov os-prober nalazi Neo kad je Neo na disku; Neo meni
+nudi Linux.</li>
+</ul>
+<p><strong>Sledeće (za 1.0):</strong> deo Instalera koji piše (vlasnik,
+11. decembar 2026: <em>ubaci instalaciju u kodiranje čim bude
+moguće</em>): Neo particija u slobodnom prostoru,
+<code>\EFI\neo\</code>, UEFI stavka za pokretanje (UEFI runtime servisi
+iz Tvrđave), i pri svakom startu provera da Windows posle ažuriranja
+nije pomerio Neo sa prvog mesta, sa popravkom jednim klikom. Zatim test
+na vlasnikovom WRX80 sa Windowsom 11 (REAL-PC-TEST 4ao) i na računaru sa
+Windowsom 10.</p>
+<p><strong>Inspirisano (platforma, godina):</strong> EasyBCD (NeoSmart,
+2006), Windows <code>bcdedit</code> i <code>{fwbootmgr}</code> (Windows
+Vista, 2007; UEFI od Windowsa 8, 2012), Boot Camp restart <em>Startup
+Disk</em> (macOS, 2006), rEFInd (2012), GRUB os-prober (2000-te).</p>
 <h2
 id="obnova-na-grunch-način-jedan-prozor-jedno-dugme-dodato-29-novembra-2026">Obnova
 na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra

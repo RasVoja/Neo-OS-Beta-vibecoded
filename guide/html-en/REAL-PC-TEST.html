@@ -2269,6 +2269,148 @@ the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
 <h2
+id="4ao-this-computer-drivers-partitions-the-install-plan-dual-boot-with-windows-and-linux-accessibility-11-december-2026-steps-229-to-232-673-150-to-154">4ao.
+This computer, drivers, partitions, the install plan, dual boot with
+Windows and Linux, accessibility (11 December 2026, steps 229 to 232,
+673, 150 to 154)</h2>
+<p>No stick needed (one helps for items 9 and 10). <strong>Nothing in
+this list writes to your NVMe disk</strong>: PART, INSTALL PLAN and
+DUALBOOT only read. Takes about 15 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>HWCHECK</code> (or menu bar › Neo › <em>This
+computer</em>)</td>
+<td>every PCI device with <em>[OK]</em>, <em>[??]</em> or <em>[NE]</em>:
+the Arc B580 <em>[??]</em> (screen from the boot loader), NVMe
+<em>[OK]</em>, USB <em>[OK]</em>, Intel LAN <em>[OK]</em>, SATA
+<em>[??]</em>; the last line counts them; <strong>photo
+please</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DRIVERS</code>, then <code>DRIVERS SAVE</code></td>
+<td>for each <em>[??]</em>: what it needs, <em>based on</em>,
+<em>licence</em>, <em>source</em>, <em>size</em>; nothing is downloaded;
+<em>The list is in dh0:neo-hardware.txt</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PART</code> (or Neo › <em>Partitions</em>)</td>
+<td>your NVMe disk as a bar (E EFI, M MSR, W Windows, R recovery, .
+free) and one line per partition with its size; free space, if any;
+<strong>photo please</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>INSTALL PLAN</code></td>
+<td>either a numbered plan (<em>Make "Neo" ... in the free space</em>,
+*Copy Neo's boot files ... \EFI\neo*, <em>Add a UEFI boot entry</em>,
+<em>Add Neo to the Windows boot menu</em>, <em>Windows stays as it
+is</em>) or, with no free space, <em>Neo never shrinks the Windows
+partition by itself</em> and how to shrink C: in Windows; photo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>INSTALL PLAN WHOLE</code>, then <code>INSTALL DO</code></td>
+<td>it asks for the disk's name; <em>INSTALL DO</em> says the Installer
+does not write yet (<strong>do not</strong> type
+<code>INSTALL PLAN WHOLE NVMe</code> expecting anything to happen: it
+only prints a plan, but read it calmly)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>DUALBOOT</code> (or Neo › <em>Windows and Linux beside
+Neo</em>)</td>
+<td><em>NVMe partition EFI 1: Windows Boot Manager</em>, any Linux it
+finds, then the three ways to start Neo without F11; photo</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Restart; in the GRUB menu (1 second, press an arrow key to stop
+it)</td>
+<td>new entries at the bottom: <strong>Windows (on this PC's
+disk)</strong> and <strong>UEFI firmware settings (BIOS)</strong>; pick
+<em>Windows</em>: Windows 11 starts, without F11; tell me if it does
+not</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Back in Neo: <code>DUALBOOT SCRIPT</code></td>
+<td><em>The Windows script is in dh0:neo-dual-boot.cmd</em> (or USB0:
+with a stick); <code>TYPE</code> it to read it. <strong>Do not run it in
+Windows yet</strong>: it needs Neo installed on the disk (step 231's
+writing part)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Optional: with a FAT32 stick in, <code>DUALBOOT SCRIPT</code></td>
+<td>the script goes to <code>USB0:neo-dual-boot.cmd</code>, to carry to
+Windows later</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Optional, the Secure Boot stick (<code>...-secureboot.img</code>,
+Secure Boot on, key enrolled): items 1, 3 and 6</td>
+<td>the same answers; <code>SECUREBOOT</code> all <em>yes</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>ACCESS CONTRAST ON</code></td>
+<td>the whole desk in black and white with a deep blue, thick borders;
+photo; <code>ACCESS CONTRAST OFF</code> brings your look back</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>ACCESS POINTER 3</code>, then
+<code>ACCESS POINTER 2</code></td>
+<td>the arrow three, then two times bigger; it still points where it
+did</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>ACCESS FOCUS ON</code>, then Win+Tab a few times</td>
+<td>a thick frame around the window in front, moving with Win+Tab</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>ACCESS STICKY ON</code>; then press and let go
+<strong>Shift</strong>, then <strong>a</strong>; then
+<strong>Win</strong>+... as two presses: Win (let go), then
+<strong>L</strong></td>
+<td>a capital <em>A</em>; the next look comes (Win+L with one finger);
+<code>ACCESS STICKY OFF</code> ends it</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>ACCESS</code>, <code>ACCESS KEYS</code>,
+<code>ACCESS MOTION OFF</code></td>
+<td>the five settings and their state; the keyboard-only list; effects
+stay still (reduced motion)</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Restart (warm), then <code>ACCESS</code></td>
+<td>everything as you left it (kept in <code>ENVARC:access</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) HWCHECK (photo); 2) DRIVERS, DRIVERS SAVE; 3) PART
+(photo); 4) INSTALL PLAN (photo); 5) INSTALL PLAN WHOLE, INSTALL DO; 6)
+DUALBOOT (photo); 7) GRUB: Windows entry starts Windows; 8) DUALBOOT
+SCRIPT, TYPE it (do not run it yet); 9) optional stick; 10) optional
+Secure Boot stick; 11) ACCESS CONTRAST ON/OFF (photo); 12) pointer 3x,
+2x; 13) focus ring with Win+Tab; 14) sticky keys Shift then a, Win then
+L; 15) ACCESS, KEYS, MOTION OFF; 16) restart keeps it.</p>
+<h2
 id="4an-amigaos-layout-start-scripts-secure-boot-chain-tasks-the-caretaker-temperature-the-drawer-iconify-coming-from-11-december-2026-steps-655-to-657-206-to-209-226-228-368">4an.
 AmigaOS layout, start scripts, Secure Boot chain, tasks, the Caretaker,
 temperature, the Drawer, iconify, Coming from (11 December 2026, steps

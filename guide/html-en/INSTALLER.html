@@ -163,10 +163,131 @@ driver, <em>Send this list</em></td>
 engine 3, installer screens and undo 3, driver offers 2. Stage 1 of <a
 href="BUILD-ISO.html">BUILD-ISO.md</a> (manual dual boot) stays as the way
 to test before step 231.</p>
+<p><strong>Done so far (11 December 2026, first slices):</strong> 229
+<code>HWCHECK</code> (Neo › <em>This computer</em>: every PCI device
+marked <em>[OK]</em>, <em>[??]</em> or <em>[NE]</em>, with a
+known-device table that names Intel VMD/RST, which hides NVMe disks, the
+Arc, Realtek LAN, Wi-Fi firmware); 230 <code>PART</code> (reads GPT and
+MBR, the disk as a bar with free space; it never writes); 231
+<code>INSTALL PLAN</code> (the plan in sentences and the undo record, a
+dry run into <code>RAM:</code>;
+<code>INSTALL PLAN WHOLE &lt;disk&gt;</code> only with the disk's name;
+Neo never shrinks the Windows partition itself); 232
+<code>DRIVERS</code> (what each device needs, based on, licence, source,
+size; <code>DRIVERS SAVE</code> is <em>Send this list</em>). The writing
+part (making the partition, <code>\EFI\neo\</code>, the UEFI entry) is
+next.</p>
 <p><strong>Unique feature 20</strong> (<a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): the installer shows
 its whole plan in plain sentences and keeps an undo record that removes
 only what it added.</p>
+<h2
+id="dual-boot-with-windows-and-linux-without-f11-step-673-11-december-2026">Dual
+boot with Windows and Linux, without F11 (step 673, 11 December
+2026)</h2>
+<p>The owner asked (11 December 2026): <em>"Maximum dual boot support
+with Windows and Linux. With Linux it is easy, GRUB usually finds it.
+Windows 11 does not allow a GRUB rewrite: can we add ourselves to its
+boot menu, so it is not Select Boot from BIOS/F11?"</em></p>
+<p><strong>Status: coded first slices, NOT YET TESTED on a real Windows
+10 or Windows 11 PC</strong> (the owner, 11 December 2026: mark it until
+it is tested). The QEMU tests only show that Neo finds Windows' boot
+manager and writes the script.</p>
+<p><strong>What is true about Windows' boot manager</strong> (checked 11
+December 2026):</p>
+<ul>
+<li>On UEFI, Windows never needs GRUB to be written over its files: each
+system keeps its own folder on the EFI system partition
+(<code>\EFI\Microsoft\</code>, <code>\EFI\ubuntu\</code>,
+<code>\EFI\neo\</code>), and the firmware keeps a list of boot entries
+and their order. Neo never touches <code>\EFI\Microsoft\</code>.</li>
+<li>The Windows Boot Manager <em>can</em> list a non-Windows loader:
+<code>bcdedit /copy {bootmgr} /d "Neo Boing Platinum OS"</code>, then
+<code>bcdedit /set {id} path \EFI\neo\grubx64.efi</code> and
+<code>bcdedit /displayorder {id} /addlast</code>. <strong>This works
+only with Secure Boot off</strong>: with Secure Boot on, the Windows
+Boot Manager starts only loaders signed for Windows, so a Linux-style
+loader (shim or GRUB) is refused (error 0xc0000428). Windows 11 PCs ship
+with Secure Boot on.</li>
+<li><code>bcdedit</code> can also edit the <strong>firmware's</strong>
+list (<code>{fwbootmgr}</code>): put an entry in it, change its order,
+and set <strong>bootsequence</strong>, a one-time choice for the next
+start only. That works with Secure Boot on.</li>
+</ul>
+<p><strong>So Neo offers three ways, and picks by itself:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Way</th>
+<th>Secure Boot</th>
+<th>What the user sees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Neo first in the firmware's order; Neo's GRUB menu lists
+<strong>Windows</strong> (chainloads <code>bootmgfw.efi</code>, which is
+signed, so it also works with Secure Boot) and Linux</td>
+<td>on or off</td>
+<td>the Neo menu for 1 second, then Neo; <em>Windows</em> is one arrow
+key away</td>
+</tr>
+<tr class="even">
+<td>2. Neo in the <strong>Windows boot menu</strong>
+(<code>bcdedit</code>, the blue <em>Choose an operating system</em>
+screen)</td>
+<td>off only</td>
+<td>Windows' own menu, 5 seconds, with <em>Neo Boing Platinum
+OS</em></td>
+</tr>
+<tr class="odd">
+<td>3. <strong>Restart into Neo</strong> from Windows:
+<code>bcdedit /set {fwbootmgr} bootsequence {neo}</code> then a
+restart</td>
+<td>on or off</td>
+<td>one click in Windows, the PC starts Neo once, then Windows stays the
+default</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coded now:</strong></p>
+<ul>
+<li>The normal ISO's GRUB menu has <strong>Windows (on this PC's
+disk)</strong>, <strong>Linux: Ubuntu / Debian / Fedora (on this PC's
+disk)</strong> when their loaders are found, and <strong>UEFI firmware
+settings (BIOS)</strong>, so no F11 is needed even from the stick (UEFI
+only). The Secure Boot image's chain (shim, Neo's loader) is not
+changed.</li>
+<li><code>DUALBOOT</code> lists what the EFI system partition starts
+(Windows Boot Manager, Linux loaders by folder, Neo) and the three
+ways.</li>
+<li><code>DUALBOOT SCRIPT</code> writes <code>neo-dual-boot.cmd</code>
+(to USB0: or DH0:): run as administrator in Windows, it checks Secure
+Boot (<code>Confirm-SecureBootUEFI</code>) and takes way 2 (off) or way
+1 + 3 (on); <code>neo-dual-boot.cmd restart</code> restarts into Neo
+once; <code>neo-dual-boot.cmd remove</code> takes the entry away again.
+It refuses to run before Neo's files are in <code>\EFI\neo\</code>,
+which the Installer's writing part (step 231, next) puts there.</li>
+<li><strong>It is part of the installation</strong> (the owner, 11
+December 2026): <code>INSTALL PLAN</code> has the line <em>Add Neo to
+the Windows boot menu</em> whenever Windows is on the disk, and the undo
+record removes it again; <code>DUALBOOT SCRIPT</code> is the same thing
+by hand.</li>
+<li>Linux: GRUB's os-prober finds Neo once Neo is on the disk; Neo's own
+menu lists Linux.</li>
+</ul>
+<p><strong>Next (for 1.0):</strong> the Installer's writing part (owner,
+11 December 2026: <em>put the installation into coding as soon as it is
+possible</em>): the Neo partition in free space, <code>\EFI\neo\</code>,
+the UEFI boot entry (UEFI runtime services from Fortress), and at every
+start a check that Windows did not move Neo out of first place after an
+update, with a one-click fix. Then the test on the owner's WRX80 with
+Windows 11 (REAL-PC-TEST 4ao) and a Windows 10 PC.</p>
+<p><strong>Inspired by (platform, year):</strong> EasyBCD (NeoSmart,
+2006), Windows <code>bcdedit</code> and <code>{fwbootmgr}</code>
+(Windows Vista, 2007; UEFI from Windows 8, 2012), Boot Camp's
+<em>Startup Disk</em> restart (macOS, 2006), rEFInd (2012), GRUB
+os-prober (2000s).</p>
 <h2
 id="renewal-the-grunch-way-one-window-one-button-added-29-november-2026">Renewal,
 the Grunch way: one window, one button (added 29 November 2026)</h2>

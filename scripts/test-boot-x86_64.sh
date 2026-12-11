@@ -1719,10 +1719,104 @@ PY
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
+    # Steps 229 to 232 and 673 (11 December 2026): a Windows PC's NVMe
+    # disk (GPT: EFI with the Windows Boot Manager and an Ubuntu shim, MSR,
+    # NTFS, then 19.8 GiB free): HWCHECK, DRIVERS, PART, INSTALL PLAN (a
+    # dry run), DUALBOOT and its Windows script. Nothing is written to it.
+    truncate -s 40M "$sticks/esp.img"
+    mkfs.fat -F 32 -n EFI "$sticks/esp.img" >/dev/null
+    mmd -i "$sticks/esp.img" ::/EFI ::/EFI/Microsoft ::/EFI/Microsoft/Boot ::/EFI/ubuntu
+    mcopy -i "$sticks/esp.img" "$sticks/hello.txt" ::/EFI/Microsoft/Boot/bootmgfw.efi
+    mcopy -i "$sticks/esp.img" "$sticks/hello.txt" ::/EFI/ubuntu/shimx64.efi
+    python3 - "$sticks/win.img" "$sticks/esp.img" "$sticks/ntfs.img" <<'PY'
+import struct, sys, uuid, zlib
+out, esp, ntfs = sys.argv[1:4]
+size, sec = 20 << 30, 512
+g = lambda s: uuid.UUID(s).bytes_le
+parts = [("C12A7328-F81F-11D2-BA4B-00A0C93EC93B", open(esp, "rb").read()),
+         ("E3C9E316-0B5C-4DB8-817D-F92DF00215AE", bytes(16 << 20)),
+         ("EBD0A0A2-B9E5-4433-87C0-68B6B72699C7", open(ntfs, "rb").read())]
+entries, start, placed = b"", 2048, []
+for t, d in parts:
+    n = len(d) // sec
+    entries += g(t) + uuid.uuid4().bytes_le + struct.pack("<QQQ", start, start + n - 1, 0) + bytes(72)
+    placed.append((start, d))
+    start += n
+entries = entries.ljust(128 * 128, b"\0")
+last = size // sec - 1
+hdr = bytearray(struct.pack("<8sIIIIQQQQ16sQIII", b"EFI PART", 0x10000, 92, 0, 0, 1, last, 34, last - 33,
+                            uuid.uuid4().bytes_le, 2, 128, 128, zlib.crc32(entries)))
+struct.pack_into("<I", hdr, 16, zlib.crc32(bytes(hdr)))
+mbr = bytearray(512)
+mbr[446:462] = struct.pack("<B3sB3sII", 0, b"\0\2\0", 0xEE, b"\xff\xff\xff", 1, 0xFFFFFFFF)
+mbr[510:512] = b"\x55\xaa"
+with open(out, "wb") as o:
+    o.truncate(size)
+    o.write(mbr)
+    o.seek(sec)
+    o.write(bytes(hdr))
+    o.seek(2 * sec)
+    o.write(entries)
+    for s, d in placed:
+        o.seek(s * sec)
+        o.write(d)
+PY
+    diskdev=""
+    extra="-smp 2 -drive file=$sticks/win.img,format=raw,if=none,id=nv,readonly=on -device nvme,id=nvc,serial=neo1 -device nvme-ns,drive=nv,bus=nvc,nsid=1"
+    input='hwcheck\rdrivers save\rpart\rinstall plan\rinstall plan whole\rinstall plan whole nvme\rendcli\r'
+    boot "neo.shell"
+    [ "$status" -eq 33 ] || fail "Installer plan: exit status $status, expected 33"
+    expect "^\[??\]  00:1f.2  8086:2922  SATA (AHCI): no driver yet"
+    expect "^\[OK\]  00:[0-9a-f.]*  1b36:0010  NVMe disk: Fortress driver"
+    expect "^[0-9]* devices: [0-9]* work, 1 need something, 0 not yet."
+    expect "^  8086:2922  SATA (AHCI) driver"
+    expect "^The list is in dh0:neo-hardware.txt"
+    expect "^NVMe disk, 20.0 GiB (GPT)"
+    expect "^  \[EMW\.*\]"
+    expect "^    3     64 MiB  NTFS     Microsoft basic data   Windows (C:)"
+    expect "^    -   19.8 GiB  free, from 121 MiB"
+    expect "^  1. Make \"Neo\" 19.8 GiB in the free space of disk NVMe from 121 MiB."
+    expect "^  2. Copy Neo's boot files to the EFI partition 1 into its own folder"
+    expect "^  4. Add Neo to the Windows boot menu (bcdedit; with Secure Boot on"
+    expect "^  6. Linux (ubuntu) stays and gets an entry in Neo's menu."
+    expect "^INSTALL PLAN WHOLE <disk>: the disk's name is typed to confirm it"
+    expect "^  1. Erase everything on disk NVMe (20.0 GiB)"
+    expect "^  5. Make a new GPT table, EFI 512 MiB and \"Neo\" 19.4 GiB"
+    input='install plan\rinstall do\rdualboot\rdualboot script\rtype ram:install-undo.txt\rendcli\r'
+    boot "neo.shell"
+    input=""
+    extra=""
+    diskdev="-device virtio-blk-pci,drive=d0,disable-modern=on"
+    [ "$status" -eq 33 ] || fail "DUALBOOT: exit status $status, expected 33"
+    expect "^The Installer does not write to a disk yet"
+    expect "^  NVMe partition EFI 1: Windows Boot Manager"
+    expect "^  NVMe partition EFI 1: Linux ubuntu"
+    expect "^  2. Neo in the Windows boot menu (bcdedit): only with Secure Boot off"
+    expect "^The Windows script is in dh0:neo-dual-boot.cmd ([0-9]* bytes)"
+    expect "^remove UEFI boot entry \"Neo Boing Platinum OS\""
     rm -rf "$sticks"
 else
     echo "USB stick tests skipped: mkfs.fat, mkfs.exfat, mkntfs, ntfscp or mtools missing."
 fi
+
+# Steps 150 to 154 (11 December 2026): accessibility. ACCESS keeps the
+# settings in ENVARC:access; sticky keys on the PS/2 keyboard: Shift
+# pressed and let go alone makes the next letter a capital.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 'access sticky on\r{sleep 1}echo {sendkey shift}{sleep 1}x{sendkey shift}{sendkey shift}y\r{sleep 1}access pointer 3\raccess focus on\raccess contrast on\r{sleep 1}access\r{sleep 1}access contrast off\raccess motion off\r{sleep 1}access keys\r{sleep 1}endcli\r' &
+boot "neo.shell"
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "accessibility: exit status $status, expected 33"
+expect "^Sticky keys on."
+expect "^Xy"
+expect "^Saved access=pointer=3 sticky focus to ENVARC:"
+expect "^Look: High contrast"
+expect "^  High contrast  *on"
+expect "^  Pointer size  *3x"
+expect "^Look: Neo Silver"
+expect "^  Win+Tab  *the next window"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as
