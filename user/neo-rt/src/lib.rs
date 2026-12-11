@@ -875,6 +875,77 @@ global_asm!(
     start = sym rust_start,
 );
 
+/// `CALC`'s arithmetic, shared by Neo DOS and the Neo program on Genode
+/// (decision 0001): whole numbers with + - * / and brackets.
+pub mod calc {
+    /// Reads whole numbers with + - * / and brackets, left to right with the
+    /// usual precedence. None on a mistake or a division by zero.
+    pub struct Calc<'a> {
+        text: &'a [u8],
+        at: usize,
+    }
+
+    impl Calc<'_> {
+        pub fn peek(&mut self) -> Option<u8> {
+            while self.text.get(self.at) == Some(&b' ') {
+                self.at += 1;
+            }
+            self.text.get(self.at).copied()
+        }
+
+        pub fn sum(&mut self) -> Option<i64> {
+            let mut v = self.product()?;
+            while let Some(op @ (b'+' | b'-')) = self.peek() {
+                self.at += 1;
+                let r = self.product()?;
+                v = if op == b'+' { v.checked_add(r)? } else { v.checked_sub(r)? };
+            }
+            Some(v)
+        }
+
+        fn product(&mut self) -> Option<i64> {
+            let mut v = self.atom()?;
+            while let Some(op @ (b'*' | b'/')) = self.peek() {
+                self.at += 1;
+                let r = self.atom()?;
+                v = if op == b'*' { v.checked_mul(r)? } else { v.checked_div(r)? };
+            }
+            Some(v)
+        }
+
+        fn atom(&mut self) -> Option<i64> {
+            match self.peek()? {
+                b'-' => {
+                    self.at += 1;
+                    self.atom()?.checked_neg()
+                }
+                b'(' => {
+                    self.at += 1;
+                    let v = self.sum()?;
+                    (self.peek()? == b')').then(|| self.at += 1)?;
+                    Some(v)
+                }
+                b'0'..=b'9' => {
+                    let mut v: i64 = 0;
+                    while let Some(d @ b'0'..=b'9') = self.text.get(self.at).copied() {
+                        v = v.checked_mul(10)?.checked_add((d - b'0') as i64)?;
+                        self.at += 1;
+                    }
+                    Some(v)
+                }
+                _ => None,
+            }
+        }
+    }
+
+    /// The value of `text`, or None when it is empty, wrong or overflows.
+    pub fn eval(text: &str) -> Option<i64> {
+        let mut c = Calc { text: text.as_bytes(), at: 0 };
+        let v = c.sum()?;
+        (!text.trim().is_empty() && c.peek().is_none()).then_some(v)
+    }
+}
+
 /// The joke dictionary of the look *Ја волим Србију* (steps 596 and 597),
 /// shared by Neo DOS (`RECNIK`) and the desk's Rečnik window.
 pub mod recnik {

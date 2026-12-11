@@ -1,6 +1,7 @@
 #
 # Boots Genode with one component, neo_hello, which runs a neo-rt program.
 # Build the Rust part first: cargo build --release in genode/.
+# The config is in Genode's HID format (Genode 26.02 and later).
 #
 
 build { core init lib/ld app/neo_hello }
@@ -8,21 +9,17 @@ build { core init lib/ld app/neo_hello }
 create_boot_directory
 
 install_config {
-<config>
-	<parent-provides>
-		<service name="LOG"/>
-		<service name="PD"/>
-		<service name="CPU"/>
-		<service name="ROM"/>
-	</parent-provides>
-	<default-route>
-		<any-service> <parent/> </any-service>
-	</default-route>
-	<default caps="100"/>
-	<start name="neo_hello">
-		<resource name="RAM" quantum="2M"/>
-	</start>
-</config>}
+config
++ parent-provides
+  + service LOG
+  + service PD
+  + service CPU
+  + service ROM
++ default-route | + any-service | + parent
++ default | caps: 100 | ram: 2M
++ start neo_hello
+-
+}
 
 build_boot_image [build_artifacts]
 

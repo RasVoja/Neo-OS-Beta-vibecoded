@@ -10,46 +10,41 @@ build { core init lib/ld timer server/neo_ports app/neo_echo_server app/neo_echo
 create_boot_directory
 
 install_config {
-<config>
-	<parent-provides>
-		<service name="LOG"/>
-		<service name="PD"/>
-		<service name="CPU"/>
-		<service name="ROM"/>
-		<service name="IO_PORT"/>
-		<service name="IRQ"/>
-	</parent-provides>
-	<default-route>
-		<any-service> <parent/> <any-child/> </any-service>
-	</default-route>
-	<default caps="100"/>
-	<start name="timer">
-		<resource name="RAM" quantum="1M"/>
-		<provides><service name="Timer"/></provides>
-	</start>
-	<start name="neo_ports">
-		<resource name="RAM" quantum="2M"/>
-		<provides><service name="Neo_ports"/></provides>
-	</start>
-	<start name="neo_echo_server">
-		<resource name="RAM" quantum="2M"/>
-		<config>
-			<port handle="0" name="echo" create="yes" capacity="16"/>
-			<port handle="1" name="echo-reply" create="yes" capacity="16"/>
-		</config>
-	</start>
-	<start name="neo_echo_client">
-		<resource name="RAM" quantum="2M"/>
-		<config>
-			<port handle="0" name="echo-reply" create="yes" capacity="16"/>
-		</config>
-	</start>
-</config>}
+config
++ parent-provides
+  + service LOG
+  + service PD
+  + service CPU
+  + service ROM
+  + service IO_PORT
+  + service IRQ
++ default-route
+  + any-service
+    + parent
+    + any-child
++ default | caps: 100 | ram: 2M
++ start timer | ram: 1M
+  + provides | + service Timer
++ start neo_ports
+  + provides | + service Neo_ports
++ start neo_echo_server
+  + config
+    + port | handle: 0 | name: echo       | create: yes | capacity: 16
+    + port | handle: 1 | name: echo-reply | create: yes | capacity: 16
++ start neo_echo_client
+  + config
+    + port | handle: 0 | name: echo-reply | create: yes | capacity: 16
+-
+}
 
 build_boot_image [build_artifacts]
 
 append qemu_args " -nographic "
 
+# The two may finish in either order: wait for the client, then look for
+# the server in what was printed so far, or wait a little for it.
 run_genode_until {child "neo_echo_client" exited with exit value 0.*\n} 120
-set spawn_id [output_spawn_id]
-run_genode_until {child "neo_echo_server" exited with exit value 0.*\n} 30 $spawn_id
+if {![regexp {child "neo_echo_server" exited with exit value 0} $output]} {
+	set spawn_id [output_spawn_id]
+	run_genode_until {child "neo_echo_server" exited with exit value 0.*\n} 30 $spawn_id
+}
