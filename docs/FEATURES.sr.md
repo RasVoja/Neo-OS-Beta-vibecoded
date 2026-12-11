@@ -418,6 +418,17 @@ Sve što ne čeka potpuni hardver sada je Lite. Gde je Pro tekst tražio namensk
 | Grafika, AI i fizika koje je Pro tekst davao namenskim čipovima | Grafička kartica samog računara (Mesa, Vulkan) ili softversko iscrtavanje, lokalni modeli na procesoru, softverska fizika, emulatori |
 | Pomoć i korisničko uputstvo | U sistemu, HTML i PDF ([HELP.sr.md](HELP.sr.md)) |
 
+## 3c. Verzija 1.1: podrška hardvera od 2000 do 2027 (dodato 10. decembra 2026)
+
+U planu za 1.1, koraci 635 do 654, oko 41 čovek-mesec, još ništa nije kodirano; detalji i Inspirisano u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (grupa 6). Bez novih programa; prvo x86_64, ARM netestirano dok se ne javi ARM tester.
+
+| Godine | Šta se dodaje | Koraci |
+| --- | --- | --- |
+| 2020 do 2027 | USB4 i Thunderbolt 3, 4, 5; napajanje za laptopove (baterija, spavanje, osvetljenje, profili napajanja); tačpedovi, ekrani na dodir, olovke; zvučni DSP-ovi novih laptopova (SOF, SoundWire); kamere (UVC, MIPI); džojpedovi na kabl; TPM 2.0, otisak prsta, FIDO2 ključevi; NPU, samo lokalno i podrazumevano isključen; porodica Raspberry Pi 5 kao cela ploča; RK3588 i SystemReady ARM računari; ECC, moduli memorije, ventilatori i svetla; čitači kartica, eMMC, UFS; skeneri bez drajvera | 635 do 647 |
+| 2000 do 2020 | USB 1.1 i 2.0 kontroleri; grafika 2010 do 2020 (Intel HD i UHD, AMD GCN i RDNA 1, NVIDIA Kepler do Turing); starije mrežne kartice na kabl; starije Wi-Fi kartice i USB stikovi; FireWire za muzičare i DV; USB diskete kao `DF0:` i Greaseweazle; `SER:` i `PAR:` | 648 do 654 |
+
+*Inspirisano (nekoliko): Thunderbolt (Intel i Apple, 2011), power-profiles-daemon (GNOME, 2020), libcamera (Linux, 2018), Arm SystemReady (2020), Poseidon USB (Amiga, 2002), FireWire (Apple, 1995), Greaseweazle (2019), AmigaDOS `SER:` i `PAR:` (1985).*
+
 ## 4. Performanse na današnjem hardveru (procena)
 
 NBPOS Lite pravi se za x86_64 i ARM (AArch64) računare koji postoje danas. Tri mašine su merilo: **Raspberry Pi 5** kao minimum, PC sa **AMD Zen 2** procesorom kao referenca i PC sa **Intel Core 10. generacije** kao njen Intel ekvivalent.

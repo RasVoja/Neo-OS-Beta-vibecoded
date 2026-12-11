@@ -418,6 +418,17 @@ Everything that does not wait for full hardware is now Lite. Where the Pro text 
 | Graphics, AI and physics that the Pro text gave to dedicated chips | The computer's own graphics card (Mesa, Vulkan) or software rendering, local models on the processor, software physics, emulators |
 | Help and user guide | In the system, HTML and PDF ([HELP.md](HELP.md)) |
 
+## 3c. Version 1.1: hardware support from 2000 to 2027 (added 10 December 2026)
+
+Planned for 1.1, steps 635 to 654, about 41 person-months, nothing coded yet; details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md) (group 6). No new programs; x86_64 first, ARM untested until an ARM tester reports.
+
+| Years | What is added | Steps |
+| --- | --- | --- |
+| 2020 to 2027 | USB4 and Thunderbolt 3, 4, 5; power for laptops (battery, sleep, brightness, power profiles); touchpads, touch screens, pens; sound DSPs of new laptops (SOF, SoundWire); cameras (UVC, MIPI); game pads on a cable; TPM 2.0, fingerprint, FIDO2 keys; NPU, local only and off by default; the Raspberry Pi 5 family as a full board; RK3588 and SystemReady ARM computers; ECC, memory modules, fans and lights; card readers, eMMC, UFS; scanners without drivers | 635 to 647 |
+| 2000 to 2020 | USB 1.1 and 2.0 controllers; graphics 2010 to 2020 (Intel HD and UHD, AMD GCN and RDNA 1, NVIDIA Kepler to Turing); older wired network cards; older Wi-Fi cards and USB sticks; FireWire for musicians and DV; USB floppies as `DF0:` and Greaseweazle; `SER:` and `PAR:` | 648 to 654 |
+
+*Inspired by (a few): Thunderbolt (Intel and Apple, 2011), power-profiles-daemon (GNOME, 2020), libcamera (Linux, 2018), Arm SystemReady (2020), Poseidon USB (Amiga, 2002), FireWire (Apple, 1995), Greaseweazle (2019), AmigaDOS `SER:` and `PAR:` (1985).*
+
 ## 4. Performance on today's hardware (estimate)
 
 NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist today. Three machines are the yardstick: a **Raspberry Pi 5** as the minimum, an **AMD Zen 2** PC as the reference, and an **Intel Core 10th generation** PC as its Intel equivalent.
