@@ -714,6 +714,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             21 => crate::net::ping(),
             25 => crate::gfx::edid_over_cable(),
             27 => crate::acpi::numa_text(),
+            30 => crate::gfx::mode_text(),
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -751,6 +752,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             27 => alloc::string::String::from(
                 "NUMA nodes on ARM come from the device tree later (AMD64 first); one node is assumed.\n",
             ),
+            30 => {
+                let (w, h, _) = crate::display::mode();
+                alloc::format!(
+                    "Mode now: {} x {} (ramfb). Neo RTG's modes on ARM come after the PC (AMD64 first).\n",
+                    w,
+                    h
+                )
+            }
             _ => return Err(ERR_NOT_FOUND),
         }
     };

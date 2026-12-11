@@ -319,6 +319,27 @@ asleep"</em>); <code>MEM</code> keeps its GB and percent</td>
 Neo RTG; <code>AVAIL VRAM</code>, <code>AVAIL FUN</code></td>
 </tr>
 <tr class="even">
+<td>no number, <strong>next</strong></td>
+<td><strong>AmigaOS-like inner layout</strong> (the owner, 11 December
+2026, priority right after this round): <code>C:</code> (commands),
+<code>S:</code> (scripts, Startup-Sequence), <code>L:</code> (handlers),
+<code>LIBS:</code>, <code>DEVS:</code>, <code>Prefs/</code>,
+<code>Tools/</code>, <code>Expansion/</code>, as assigns over the system
+volume</td>
+<td>AmigaOS 1.x to 3.x layout (Commodore, 1985 to 1992)</td>
+<td>1 pm</td>
+<td>planned, the next job</td>
+</tr>
+<tr class="odd">
+<td>no number, <strong>next</strong></td>
+<td><strong>Secure Boot, the rest</strong> (the owner, 11 December 2026,
+priority right after the layout): continues steps 113 to 117 (shim and
+signed GRUB)</td>
+<td>UEFI Secure Boot (2012), shim (2012)</td>
+<td>1 pm</td>
+<td>planned, the job after the layout</td>
+</tr>
+<tr class="even">
 <td>no number</td>
 <td>Fixes from every new Threadripper report (always first, in the next
 coding round) and threads on every processor</td>
@@ -347,7 +368,10 @@ display driver (Intel Xe first, for the Arc B580), fallbacks 800 x 600,
 EDID, 334 GFX MODES and GRUB fallbacks, 335 GFX PROFILE with reasons,
 336 the Xe display read only; 336 part 2 (11 December 2026)
 <code>GFX EDID</code> over the cable; the native mode setting and Vulkan
-next</td>
+next; 11 December 2026: <code>GFX MODE</code> measures the Arc's refresh
+from its frame counter and plans 1920 x 1080 at the monitor's fastest
+refresh (EDID timing, or VESA CVT-RB v2); writing the mode after the
+WRX80 confirms the numbers</td>
 </tr>
 <tr class="odd">
 <td>339 to 344</td>
@@ -376,7 +400,9 @@ requests in one call) and <code>IOSTAT BATCH</code>, 300 NUMA nodes from
 the SRAT (<code>MEM NUMA</code>), 301 the other NVMe namespaces as
 read-only disks (<code>MOUNT USB0 NVME2 0</code>), 303
 <code>IOSTAT</code>; huge pages, memory near the core, zstd and the
-Arc's Resizable BAR next</td>
+Arc's Resizable BAR next; 302 first slice (11 December 2026): thumbnails
+made while a QOI picture is read (box filter, no full picture in memory)
+and kept in a cache in shared memory, <code>THUMB</code></td>
 </tr>
 <tr class="odd">
 <td><strong>625</strong></td>
@@ -415,7 +441,11 @@ notification server, iconify</td>
 <td>MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000s)</td>
 <td>11 pm</td>
 <td>222 R2 first slice done (11 December 2026): list viewer over 100 000
-rows and tabs</td>
+rows and tabs; 11 December 2026: 223 ToolBar, ProgressBar (also unknown
+time), PieChart and bar chart; 224 the theme file (JSON,
+<code>THEME LOAD</code> live); 225 Neo icons (16 colours, vector source,
+4 sizes, glow, high contrast); 227 the notification server
+(<code>NOTIFY</code>, Neo › Notifications); 226 and 228 next</td>
 </tr>
 <tr class="even">
 <td>366 to 369</td>
@@ -423,7 +453,10 @@ rows and tabs</td>
 first-start tutorial, <em>If you are coming from…</em></td>
 <td>AmigaGuide (1992), Mac OS Balloon Help (1991)</td>
 <td>10 pm</td>
-<td>planned</td>
+<td>366 first slice (11 December 2026): ten topics with Do it, Learn it,
+Watch it, Open it (<code>HELP &lt;topic&gt;</code>, Help › Help for the
+system); 367 <em>If you are coming from…</em> (Windows, Mac, Amiga,
+Linux) as the tour's last page and <code>TOUR FROM</code></td>
 </tr>
 <tr class="odd">
 <td>372 to 374</td>

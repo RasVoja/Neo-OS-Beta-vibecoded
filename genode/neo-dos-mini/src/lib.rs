@@ -31,7 +31,13 @@ fn tr(sr_text: &'static str, en: &'static str) -> &'static str {
 }
 
 fn help() {
-    println!("{}", tr("Komande: VER, ECHO <tekst>, CALC <račun>, RECNIK [DANA], JEZIK SR|EN, HELP, KRAJ", "Commands: VER, ECHO <text>, CALC <sum>, RECNIK [DANA], LANG SR|EN, HELP, ENDCLI"));
+    println!(
+        "{}",
+        tr(
+            "Komande: VER, ECHO <tekst>, CALC <račun>, RECNIK [DANA], JEZIK SR|EN, HELP, KRAJ",
+            "Commands: VER, ECHO <text>, CALC <sum>, RECNIK [DANA], LANG SR|EN, HELP, ENDCLI"
+        )
+    );
 }
 
 /// The day's word of the joke dictionary; with no clock on Genode yet

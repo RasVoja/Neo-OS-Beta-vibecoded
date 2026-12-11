@@ -457,6 +457,9 @@ pub const HW_SYSCHECK: u64 = 28;
 /// The last stop's report for the desk's Grim Reaper window (step 490);
 /// the same text as `HW_LAST_STOP`, and the kernel logs that it was shown.
 pub const HW_REAPER_WINDOW: u64 = 29;
+/// GFX MODE (steps 333 to 336): the mode now (measured on an Intel Arc)
+/// and the plan for 1920 x 1080 at the monitor's fastest refresh.
+pub const HW_GFX_MODE: u64 = 30;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -874,6 +877,209 @@ global_asm!(
     ".popsection",
     start = sym rust_start,
 );
+
+/// A colour of the theme file (step 224) for the desk: a0 the key's
+/// number (`neo_gfx::theme::COLOUR_KEYS`), a1 0xRRGGBB.
+pub const THEME_COLOUR: u64 = 27;
+/// Puts the theme the colours came in for into use, live (step 224): a0
+/// the border width, a1 1 for the bevel.
+pub const THEME_APPLY: u64 = 28;
+/// A piece of a notification's text (step 227): a0 and a1 hold 16 bytes
+/// (little-endian, 0 after the end).
+pub const NOTIFY_TEXT: u64 = 29;
+/// Shows the notification whose text came in NOTIFY_TEXT pieces (step
+/// 227): a0 the kind (0 information, 1 done, 2 warning), a1 0. With a0
+/// `NOTIFY_LIST` the desk shows the list of the last ones instead.
+pub const NOTIFY_SHOW: u64 = 30;
+pub const NOTIFY_LIST: u64 = 99;
+/// Opens *Help for the whole system* on the desk (step 366): a0 the
+/// topic's number + 1, or 0 for the list.
+pub const HELP_TOPICS: u64 = 31;
+/// The tag of the first-start tutorial's *Coming from* choice (step 367):
+/// a0 0 none, 1 Windows, 2 Mac, 3 Amiga, 4 Linux.
+pub const COMING_FROM: u64 = 32;
+
+/// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
+/// with no desk.
+pub fn tell_desk(tag: u64, a0: u64, a1: u64) -> bool {
+    match find_port("display") {
+        Ok(display) => {
+            let sent = send(display, tag, a0, a1).is_ok();
+            let _ = close(display);
+            sent
+        }
+        Err(_) => false,
+    }
+}
+
+/// Puts a notification on the desk (step 227): up to 96 bytes of text and
+/// its kind. False with no desk.
+pub fn notify(text: &str, kind: u64) -> bool {
+    let Ok(display) = find_port("display") else { return false };
+    let mut b = text.as_bytes();
+    let mut cut = b.len().min(96);
+    while !text.is_char_boundary(cut) {
+        cut -= 1;
+    }
+    b = &b[..cut];
+    let mut ok = true;
+    for piece in b.chunks(16) {
+        let mut w = [0u8; 16];
+        w[..piece.len()].copy_from_slice(piece);
+        let a0 = u64::from_le_bytes(w[..8].try_into().unwrap_or([0; 8]));
+        let a1 = u64::from_le_bytes(w[8..].try_into().unwrap_or([0; 8]));
+        ok &= send(display, NOTIFY_TEXT, a0, a1).is_ok();
+    }
+    ok &= send(display, NOTIFY_SHOW, kind, 0).is_ok();
+    let _ = close(display);
+    ok
+}
+
+/// Help for the whole system (step 366): every topic has four ways in,
+/// the same in Neo DOS (`HELP <topic>`) and on the desk (Help › Help for
+/// the whole system). Inspired by: AmigaGuide (1992), Mac OS Balloon Help
+/// and Apple Guide (1991, 1995), Windows' "Do it for me" (1995).
+pub mod help {
+    /// A topic: its key word, its name, what to read (Learn it), the
+    /// command that does it (Do it), the page of the tour that shows it
+    /// (Watch it, 0 for none), and where to find it (Open it).
+    pub struct Topic {
+        pub key: &'static str,
+        pub name: (&'static str, &'static str),
+        pub learn: (&'static str, &'static str),
+        pub do_it: &'static str,
+        pub watch: u64,
+        pub open: (&'static str, &'static str),
+    }
+
+    pub const TOPICS: [Topic; 10] = [
+        Topic {
+            key: "windows",
+            name: ("Prozori", "Windows"),
+            learn: (
+                "Prozor se pomera za naslov, a veličina menja za ivicu. Dupli klik na naslov: ceo ekran.",
+                "Drag a window by its title; its edge changes the size. Double-click the title: full screen.",
+            ),
+            do_it: "tour",
+            watch: 1,
+            open: ("Traka menija > Prozor", "Menu bar > Window"),
+        },
+        Topic {
+            key: "looks",
+            name: ("Izgled i teme", "Looks and themes"),
+            learn: (
+                "Sedam izgleda i tvoja tema iz fajla (THEME LOAD). Win+L menja izgled odmah.",
+                "Seven looks and your own theme file (THEME LOAD). Win+L changes the look at once.",
+            ),
+            do_it: "theme",
+            watch: 4,
+            open: ("Izgled > Izaberi izgled...", "View > Choose a look..."),
+        },
+        Topic {
+            key: "neodos",
+            name: ("Neo DOS", "Neo DOS"),
+            learn: (
+                "Komandna linija kao na Amigi. HELP daje sve komande, strelice vraćaju stare redove.",
+                "The command line, as on the Amiga. HELP lists every command; arrows bring back old lines.",
+            ),
+            do_it: "help",
+            watch: 3,
+            open: ("Neo meni > Neo DOS", "Neo menu > Neo DOS"),
+        },
+        Topic {
+            key: "disks",
+            name: ("Diskovi i stikovi", "Disks and sticks"),
+            learn: (
+                "USB stik je USB0:. MOUNT pokazuje diskove, DISMOUNT pre vađenja stika.",
+                "A USB stick is USB0:. MOUNT lists the disks; DISMOUNT before you pull a stick out.",
+            ),
+            do_it: "mount",
+            watch: 0,
+            open: ("Neo > Diskovi i stikovi", "Neo > Disks and sticks"),
+        },
+        Topic {
+            key: "network",
+            name: ("Mreža", "Network"),
+            learn: (
+                "NET pokazuje mrežne kartice i adresu, NET PING proverava vezu.",
+                "NET shows the network chips and the address; NET PING checks the line.",
+            ),
+            do_it: "net",
+            watch: 0,
+            open: ("Neo > Mreža", "Neo > Network"),
+        },
+        Topic {
+            key: "screen",
+            name: ("Ekran i karta", "Screen and card"),
+            learn: (
+                "GFX pokazuje kartu i monitor, GFX MODE mod i osvežavanje, GFX MODES sve modove.",
+                "GFX shows the card and monitor, GFX MODE the mode and refresh, GFX MODES every mode.",
+            ),
+            do_it: "gfx mode",
+            watch: 0,
+            open: ("Izgled > Ekran i karta", "View > Screen and card"),
+        },
+        Topic {
+            key: "pictures",
+            name: ("Slike i sličice", "Pictures and thumbnails"),
+            learn: (
+                "GRAB snima ekran (QOI). THUMB pravi sličicu i čuva je u kešu sličica.",
+                "GRAB saves the screen (QOI). THUMB makes a thumbnail and keeps it in the cache.",
+            ),
+            do_it: "thumb",
+            watch: 0,
+            open: ("Pomoć > Sličice", "Help > Thumbnails"),
+        },
+        Topic {
+            key: "notes",
+            name: ("Obaveštenja", "Notifications"),
+            learn: (
+                "Programi javljaju šta su uradili u uglu ekrana. NOTIFY <tekst> pravi jedno.",
+                "Programs say what they did in a corner of the screen. NOTIFY <text> makes one.",
+            ),
+            do_it: "notify",
+            watch: 0,
+            open: ("Neo > Obaveštenja", "Neo > Notifications"),
+        },
+        Topic {
+            key: "speed",
+            name: ("Brzina i merenje", "Speed and the Meter"),
+            learn: (
+                "BENCH meri brzinu i otvara SysInfo. Merač na Traci pokazuje CPU, RAM, VRAM i disk.",
+                "BENCH measures speed and opens SysInfo. The Meter on the Bar shows CPU, RAM, VRAM and disk.",
+            ),
+            do_it: "bench",
+            watch: 0,
+            open: ("Neo > Neo SysInfo", "Neo > Neo SysInfo"),
+        },
+        Topic {
+            key: "crash",
+            name: ("Kad program padne", "When a program crashes"),
+            learn: (
+                "Kosač kaže šta je stalo i nudi Nastavi, Ponovo, Detalji. GURU SAVE čuva izveštaj.",
+                "The Grim Reaper says what stopped and offers Continue, Restart, Details. GURU SAVE keeps a report.",
+            ),
+            do_it: "guru",
+            watch: 0,
+            open: ("Pomoć > Poslednji pad (GURU)", "Help > Last crash (GURU)"),
+        },
+    ];
+
+    /// The topic for a key word (or its name's start), any case.
+    pub fn find(word: &str) -> Option<usize> {
+        let w = word.trim();
+        if w.is_empty() {
+            return None;
+        }
+        TOPICS.iter().position(|t| {
+            t.key.eq_ignore_ascii_case(w)
+                || (w.len() >= 3
+                    && (t.name.1.len() >= w.len() && t.name.1.as_bytes()[..w.len()].eq_ignore_ascii_case(w.as_bytes())
+                        || t.name.0.len() >= w.len()
+                            && t.name.0.as_bytes()[..w.len()].eq_ignore_ascii_case(w.as_bytes())))
+        })
+    }
+}
 
 /// `CALC`'s arithmetic, shared by Neo DOS and the Neo program on Genode
 /// (decision 0001): whole numbers with + - * / and brackets.

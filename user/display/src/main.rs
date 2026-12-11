@@ -51,6 +51,7 @@ use neo_rt::{Error, Handle};
 
 mod effects;
 mod lang;
+mod notes;
 mod roots;
 mod srbija;
 
@@ -257,8 +258,38 @@ const ROOTS_STRIPES: [u32; 3] = [0xC8102E, 0xF2B705, 0x1E8C3A];
 static LOOK: AtomicU64 = AtomicU64::new(0);
 /// How many looks Win+L goes through.
 const LOOKS: u64 = 7;
+/// The look of a theme file (step 224): its colours come from Neo DOS's
+/// `THEME LOAD` in THEME_COLOUR messages, and THEME_APPLY puts it in use.
+const CUSTOM_LOOK: u64 = 7;
+static mut CUSTOM: Palette = SILVER;
+fn custom() -> &'static mut Palette {
+    // Only the display service's one thread uses it.
+    unsafe { &mut *core::ptr::addr_of_mut!(CUSTOM) }
+}
+/// Sets colour `k` of the theme file's look (`neo_gfx::theme::COLOUR_KEYS`).
+fn set_custom_colour(k: u64, v: u32) {
+    let c = custom();
+    let field = match k {
+        0 => &mut c.wall_top,
+        1 => &mut c.wall_bottom,
+        2 => &mut c.window,
+        3 => &mut c.page,
+        4 => &mut c.ink,
+        5 => &mut c.muted,
+        6 => &mut c.line,
+        7 => &mut c.accent,
+        8 => &mut c.amber,
+        9 => &mut c.tile,
+        10 => &mut c.bar,
+        11 => &mut c.title,
+        12 => &mut c.title_ink,
+        _ => return,
+    };
+    *field = v & 0xFF_FFFF;
+}
 fn pal() -> &'static Palette {
     match LOOK.load(Ordering::Relaxed) {
+        CUSTOM_LOOK => custom(),
         1 => &ICE,
         2 => &ROOTS,
         3 => &ICE8,
@@ -837,6 +868,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     menu_bar(s, windows);
     menu(s);
     ctx_menu(s);
+    note_toast(s);
     reset_ask(s);
     // Eye candy over the desk (step 428): snap preview, ripple, finder
     // rings, the Boing ball.
@@ -1879,6 +1911,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("mount", ("Diskovi i stikovi", "Disks and sticks")),
             MAct::Dos("iostat", ("Brzina diskova", "Disk speed")),
             MAct::Dos("syscheck", ("Provera sistema", "Check the system")),
+            MAct::Dos("notify", ("Obaveštenja", "Notifications")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
@@ -1896,6 +1929,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(GRAMOPHONE_ITEM),
             MAct::Looks,
             MAct::Dos("gfx", ("Ekran i karta", "Screen and card")),
+            MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
+            MAct::Dos("theme show", ("Tema iz fajla", "Theme file")),
             MAct::BarOff,
         ],
     ),
@@ -1905,7 +1940,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(2),
             MAct::Neo(TOUR_ITEM),
             MAct::Recnik,
+            MAct::Dos("help topics", ("Pomoć za ceo sistem", "Help for the system")),
             MAct::Kit,
+            MAct::Dos("thumb", ("Sličice", "Thumbnails")),
             MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
         ],
     ),
@@ -2004,8 +2041,8 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
         }
         MAct::Kit => {
             let mut t = lang::Txt::new();
-            t.push("Neo Kit (lista)");
-            (t, "Neo Kit (list)")
+            t.push("Neo Kit (lista, gadžeti, ikone)");
+            (t, "Neo Kit (list, gadgets, icons)")
         }
     }
 }
@@ -2453,6 +2490,14 @@ fn show_page(desk: &mut Desk, page: u8) -> Option<Rect> {
     LOOKS_PAGE.store(page == 2, Ordering::Relaxed);
     KIT_PAGE.store(page == 3, Ordering::Relaxed);
     REAPER_PAGE.store(page == 4, Ordering::Relaxed);
+    EXTRA_PAGE.store(0, Ordering::Relaxed);
+    desk.welcome()
+}
+
+/// Shows one of the extra pages (EXTRA_PAGE) in the Welcome window.
+fn show_extra(desk: &mut Desk, extra: u64) -> Option<Rect> {
+    show_page(desk, 0);
+    EXTRA_PAGE.store(extra, Ordering::Relaxed);
     desk.welcome()
 }
 
@@ -2679,10 +2724,10 @@ fn kit_look() -> kit::Look {
     }
 }
 
-const KIT_TABS_SR: [&str; 2] = ["Lista", "O Kitu"];
-const KIT_TABS_EN: [&str; 2] = ["List", "About"];
+const KIT_TABS_SR: [&str; 4] = ["Lista", "Gadžeti", "Ikone", "O Kitu"];
+const KIT_TABS_EN: [&str; 4] = ["List", "Gadgets", "Icons", "About"];
 
-fn kit_tabs() -> [&'static str; 2] {
+fn kit_tabs() -> [&'static str; 4] {
     if lang::get() == lang::EN {
         KIT_TABS_EN
     } else {
@@ -2695,7 +2740,66 @@ fn kit_list_at((x, y): (i32, i32)) -> Rect {
     (x + 12, y + 36 + kit::TAB_H, WIN_W - 24, WIN_H - 44 - kit::TAB_H)
 }
 
-/// The Neo Kit page (step 222): two tabs; the first holds the list of
+/// The Gadgets tab (step 223): a ToolBar, a ProgressBar that fills while
+/// it is watched, one of unknown time, a PieChart and a bar chart, in the
+/// look's colours.
+fn kit_gadgets_tab(s: &Screen, (x, y, w, h): Rect, look: &kit::Look) {
+    use neo_gfx::gadgets::{self, Part};
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    let en = lang::get() == lang::EN;
+    gadgets::toolbar(s, x + 8, y + 8, &gadgets::DEMO_TOOLS, None, look, en);
+    let t = KIT_FRAMES.load(Ordering::Relaxed);
+    gadgets::progress(s, (x + 8, y + 40, w - 16, 20), t % 101, 100, 0, false, look);
+    let reduced = effects::reduced_bit() != 0;
+    gadgets::progress(s, (x + 8, y + 66, w - 16, 12), 0, 0, t * 3, reduced, look);
+    let pie = [
+        Part { value: 45, colour: pal().accent },
+        Part { value: 30, colour: pal().amber },
+        Part { value: 25, colour: pal().line },
+    ];
+    gadgets::pie(s, x + 60, y + 136, 44, &pie, look);
+    let vals = [
+        Part { value: 4, colour: pal().accent },
+        Part { value: 9, colour: pal().amber },
+        Part { value: 6, colour: pal().accent },
+        Part { value: 7, colour: pal().accent },
+    ];
+    gadgets::bars(s, (x + 130, y + 92, w - 140, 88), &vals, look);
+}
+
+/// Frames the Gadgets tab has seen (its ProgressBar moves with them).
+static KIT_FRAMES: AtomicU64 = AtomicU64::new(0);
+
+/// The Icons tab (step 225): the eight icons at the four sizes, the first
+/// with its hover glow, and the high-contrast row.
+fn kit_icons_tab(s: &Screen, (x, y, w, h): Rect) {
+    use neo_gfx::icons;
+    static mut BUF: [u32; 48 * 48] = [0; 48 * 48];
+    // Only the display service's one thread draws.
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    let mut ix = x + 10;
+    for (k, icon) in icons::SET.iter().enumerate() {
+        let mut iy = y + 8;
+        for &size in icons::SIZES.iter().rev() {
+            icons::render(icon, size, &icons::PALETTE, buf);
+            let glow = (k == 0 && size == 48).then_some(pal().accent);
+            icons::draw(s, ix + (48 - size) / 2, iy, size, buf, glow);
+            iy += size + 6;
+        }
+        icons::render(icon, 24, &icons::HIGH_CONTRAST, buf);
+        s.rect(ix + 10, iy, 28, 28, 0x000000);
+        icons::draw(s, ix + 12, iy + 2, 24, buf, None);
+        ix += 54;
+        if ix + 48 > x + w {
+            break;
+        }
+    }
+}
+
+/// The Neo Kit page (step 222): four tabs; the first holds the list of
 /// 100 000 made-up people, the second says what the gadgets do.
 fn kit_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     frame(s, (x, y), (w, wh), "Neo Kit");
@@ -2708,6 +2812,12 @@ fn kit_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
         let (view, order) = kit_state();
         view.draw(s, r, &kit::Demo, order, &look, lang::get() == lang::EN);
         return;
+    }
+    if tab == 1 {
+        return kit_gadgets_tab(s, r, &look);
+    }
+    if tab == 2 {
+        return kit_icons_tab(s, r);
     }
     s.rect(r.0, r.1, r.2, r.3, pal().page);
     s.frame(r.0, r.1, r.2, r.3, pal().line);
@@ -2879,10 +2989,17 @@ fn help_top(y: i32) -> i32 {
 /// back. Inspired by: the Guided Tour disks (Macintosh, 1984) and
 /// AmigaGuide (Amiga, 1992).
 static TOUR_PAGE: AtomicU64 = AtomicU64::new(0);
-const TOUR_PAGES: u64 = 5;
+/// More pages of the Welcome window (11 December 2026): 1 the list of
+/// notifications (step 227), 2 Help for the whole system (step 366), 3 +
+/// n one topic of it.
+static EXTRA_PAGE: AtomicU64 = AtomicU64::new(0);
+/// The first-start tutorial's *Coming from* (step 367): 0 not chosen, 1
+/// Windows, 2 Mac, 3 Amiga, 4 Linux.
+static COMING_FROM: AtomicU64 = AtomicU64::new(0);
+const TOUR_PAGES: u64 = 6;
 /// Each page: its title, four Serbian lines, four English lines.
 type TourPage = ((&'static str, &'static str), [&'static str; 4], [&'static str; 4]);
-const TOUR: [TourPage; TOUR_PAGES as usize] = [
+const TOUR: [TourPage; TOUR_PAGES as usize - 1] = [
     (
         ("Radni sto", "The desk"),
         [
@@ -2987,6 +3104,7 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     SYSINFO_PAGE.store(false, Ordering::Relaxed);
     RECNIK_PAGE.store(false, Ordering::Relaxed);
     KIT_PAGE.store(false, Ordering::Relaxed);
+    EXTRA_PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
     TOUR_PAGE.store(1, Ordering::Relaxed);
@@ -3005,6 +3123,7 @@ fn end_tour(help: bool) {
     SYSINFO_PAGE.store(false, Ordering::Relaxed);
     RECNIK_PAGE.store(false, Ordering::Relaxed);
     KIT_PAGE.store(false, Ordering::Relaxed);
+    EXTRA_PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
     for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
@@ -3013,6 +3132,9 @@ fn end_tour(help: bool) {
 }
 /// The tour's page `page` (1 to `TOUR_PAGES`) in the Welcome window.
 fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
+    if page == TOUR_PAGES {
+        return coming_from_page(s, (x, y));
+    }
     let ((sr, en), lines_sr, lines_en) = TOUR[(page - 1) as usize];
     frame(s, (x, y), (WIN_W, WIN_H), "Prvi koraci · First steps");
     s.rect(x + 8, y + 36, WIN_W - 16, WIN_H - 44, pal().page);
@@ -3044,11 +3166,203 @@ fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
     }
 }
 
+/// The words of the *Coming from* choices, and what each one tells.
+const FROM_NAMES: [&str; 4] = ["Windows", "Mac", "Amiga", "Linux"];
+const FROM_TIPS: [[(&str, &str); 3]; 4] = [
+    [
+        ("Win taster otvara Neo meni.", "The Win key opens the Neo menu."),
+        ("Diskovi su DH0:, USB0:, RAM:.", "Disks are DH0:, USB0:, RAM:."),
+        ("Windows particija je DH1:.", "Your Windows partition is DH1:."),
+    ],
+    [
+        ("Traka menija je gore.", "The menu bar is at the top."),
+        ("Win radi što i Command.", "Win does what Command does."),
+        ("Kanta je Dijanina Korpa.", "The Trash is Dijana's Bin."),
+    ],
+    [
+        ("Shift+Alt+Alt: meki reset.", "Shift+Alt+Alt: the soft reset."),
+        ("Desni klik na traku menija.", "Right-click the menu bar."),
+        ("DH0:, RAM:, ENVARC: su tu.", "DH0:, RAM:, ENVARC: are here."),
+    ],
+    [
+        ("Neo DOS zna ls, cat, ps.", "Neo DOS takes ls, cat, ps."),
+        ("Linux particija je DH1:.", "A Linux partition is DH1:."),
+        ("ENVARC: je kao ~/.config.", "ENVARC: is like ~/.config."),
+    ],
+];
+fn from_button_at(k: usize) -> Rect {
+    (16 + 108 * k as i32, 78, 100, 26)
+}
+/// The tour's last page (step 367): *If you are coming from...* four
+/// buttons; the chosen one's three tips under them. A click types `TOUR
+/// FROM <name>` into Neo DOS, which keeps it in ENVARC:from.
+fn coming_from_page(s: &Screen, (x, y): (i32, i32)) {
+    frame(s, (x, y), (WIN_W, WIN_H), "Prvi koraci · First steps");
+    s.rect(x + 8, y + 36, WIN_W - 16, WIN_H - 44, pal().page);
+    for k in 0..TOUR_PAGES {
+        let c = if k + 1 == TOUR_PAGES { pal().accent } else { pal().line };
+        s.rect(x + WIN_W - 76 + 10 * k as i32, y + 47, 6, 6, c);
+    }
+    lang::draw(s, x + 16, y + 42, ("Dolaziš sa...", "Coming from..."), pal().accent, pal().accent);
+    let chosen = COMING_FROM.load(Ordering::Relaxed) as usize;
+    for (k, name) in FROM_NAMES.iter().enumerate() {
+        let (bx, by, bw, bh) = from_button_at(k);
+        let lit = chosen == k + 1;
+        let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
+        s.rect(x + bx, y + by, bw, bh, fill);
+        s.frame(x + bx, y + by, bw, bh, pal().line);
+        s.text(x + bx + 10, y + by + 5, name, 1, ink);
+    }
+    if chosen >= 1 {
+        for (k, (sr, en)) in FROM_TIPS[chosen - 1].iter().enumerate() {
+            s.text(x + 16, y + 116 + 18 * k as i32, lang::pick(sr, en).as_str(), 1, pal().ink);
+        }
+    } else {
+        s.text(
+            x + 16,
+            y + 116,
+            lang::pick("Izaberi: saveti za prelazak.", "Pick one: tips for switching.").as_str(),
+            1,
+            pal().muted,
+        );
+    }
+    tour_button(s, (x, y), TourButton::ShowMe, "Pokaži mi", "Show me", false);
+    tour_button(s, (x, y), TourButton::Skip, "Preskoči", "Skip", false);
+    tour_button(s, (x, y), TourButton::Next, "Gotovo", "Done", true);
+}
+
+/// The list of the last notifications (step 227).
+fn notes_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
+    frame(s, (x, y), (w, wh), "Obaveštenja · Notifications");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let mut ty = y + 46;
+    let mut any = false;
+    for n in notes::kept() {
+        any = true;
+        let colour = note_colour(n.kind);
+        s.rect(x + 16, ty + 3, 8, 8, colour);
+        let mut num = [0u8; 20];
+        let k = kit::decimal(n.seq, &mut num);
+        let after = s.text(x + 32, ty, core::str::from_utf8(&num[..k]).unwrap_or(""), 1, pal().muted);
+        let text = notes::text(&n);
+        let cut = text.char_indices().nth(40).map_or(text.len(), |(i, _)| i);
+        s.text(after + 8, ty, &text[..cut], 1, pal().ink);
+        ty += 20;
+    }
+    if !any {
+        s.text(
+            x + 16,
+            ty,
+            lang::pick(
+                "Još nema obaveštenja. NOTIFY <tekst> pravi jedno.",
+                "No notifications yet. NOTIFY <text> makes one.",
+            )
+            .as_str(),
+            1,
+            pal().muted,
+        );
+    }
+}
+
+fn note_colour(kind: u64) -> u32 {
+    match kind {
+        1 => 0x2E8B3A,
+        2 => pal().amber,
+        _ => pal().accent,
+    }
+}
+
+/// The notification showing now, top right under the menu bar.
+fn note_at() -> Rect {
+    (desk_w() - 352, desk_top() + 8, 344, 46)
+}
+fn note_toast(s: &Screen) {
+    let Some(n) = notes::current() else { return };
+    let (x, y, w, h) = note_at();
+    s.rect(x + 3, y + 3, w, h, mix(pal().wall_bottom, 0, 1, 2));
+    s.rect(x, y, w, h, pal().page);
+    s.frame(x, y, w, h, pal().line);
+    s.rect(x, y, 4, h, note_colour(n.kind));
+    let title = match n.kind {
+        1 => lang::pick("Gotovo", "Done"),
+        2 => lang::pick("Pažnja", "Attention"),
+        _ => lang::pick("Obaveštenje", "Notification"),
+    };
+    s.text(x + 12, y + 5, title.as_str(), 1, pal().muted);
+    let text = notes::text(&n);
+    let cut = text.char_indices().nth(40).map_or(text.len(), |(i, _)| i);
+    s.text(x + 12, y + 24, &text[..cut], 1, pal().ink);
+}
+
+/// Help for the whole system (step 366): every topic with its four ways
+/// in; a click on a topic's name shows what to read, the buttons do the
+/// rest (Do it and Open it type the command into Neo DOS, Watch it opens
+/// the tour's page).
+const TOPIC_ROW: i32 = 18;
+fn topics_top(y: i32) -> i32 {
+    y + 44
+}
+const TOPIC_BUTTONS: [(&str, &str); 3] = [("Uradi", "Do it"), ("Gledaj", "Watch"), ("Otvori", "Open")];
+fn topic_button_x(k: usize) -> i32 {
+    WIN_W - 16 - (3 - k as i32) * 72
+}
+fn topics_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), open: Option<usize>) {
+    frame(s, (x, y), (w, wh), "Pomoć za ceo sistem · Help");
+    s.rect(x + 8, y + 36, w - 16, wh - 44, pal().page);
+    let sr = lang::get() != lang::EN;
+    for (i, t) in neo_rt::help::TOPICS.iter().enumerate() {
+        let ry = topics_top(y) + TOPIC_ROW * i as i32;
+        let lit = open == Some(i);
+        if lit {
+            s.rect(x + 10, ry - 2, w - 20, TOPIC_ROW - 2, pal().tile);
+        }
+        s.text(x + 16, ry, lang::pick_one(t.name.0, t.name.1).as_str(), 1, if lit { pal().accent } else { pal().ink });
+        for (k, (bsr, ben)) in TOPIC_BUTTONS.iter().enumerate() {
+            let bx = x + topic_button_x(k);
+            let off = k == 1 && t.watch == 0;
+            s.frame(bx, ry - 1, 66, 17, pal().line);
+            s.text(bx + 6, ry, if sr { bsr } else { ben }, 1, if off { pal().line } else { pal().ink });
+        }
+    }
+    let below = topics_top(y) + TOPIC_ROW * neo_rt::help::TOPICS.len() as i32 + 4;
+    match open {
+        Some(i) => {
+            let t = &neo_rt::help::TOPICS[i];
+            let text = lang::pick_one(t.learn.0, t.learn.1);
+            // Two lines of what to read (Learn it), cut on a space.
+            let words = text.as_str();
+            let cut = words.char_indices().filter(|(k, c)| *k < 53 && *c == ' ').last().map_or(words.len(), |(k, _)| k);
+            let cut = if words.chars().count() <= 53 { words.len() } else { cut };
+            s.text(x + 16, below, &words[..cut], 1, pal().ink);
+            if cut < words.len() {
+                let rest = words[cut..].trim_start();
+                let end = rest.char_indices().nth(53).map_or(rest.len(), |(k, _)| k);
+                s.text(x + 16, below + 16, &rest[..end], 1, pal().ink);
+            }
+        }
+        None => {
+            s.text(
+                x + 16,
+                below,
+                lang::pick_one("Klik na temu: pročitaj (Nauči).", "Click a topic: read it (Learn it).").as_str(),
+                1,
+                pal().muted,
+            );
+        }
+    }
+}
+
 fn welcome(s: &Screen, (x, y): (i32, i32)) {
     let (w, wh) = (WIN_W, WIN_H);
     let page = TOUR_PAGE.load(Ordering::Relaxed);
     if (1..=TOUR_PAGES).contains(&page) {
         return tour(s, (x, y), page);
+    }
+    match EXTRA_PAGE.load(Ordering::Relaxed) {
+        0 => {}
+        1 => return notes_page(s, (x, y), (w, wh)),
+        2 => return topics_page(s, (x, y), (w, wh), None),
+        n => return topics_page(s, (x, y), (w, wh), Some(n as usize - 3)),
     }
     if REAPER_PAGE.load(Ordering::Relaxed) {
         reaper_page(s, (x, y), (w, wh));
@@ -3467,6 +3781,46 @@ impl Desk {
     }
 
     /// The tour's button under the point, if the tour is in front there.
+    /// The Welcome window drawn again where it is, not raised (the
+    /// Gadgets tab's ProgressBar moves).
+    fn refresh_welcome(&mut self) -> Option<Rect> {
+        let w = self.windows.iter_mut().flatten().find(|w| w.content.is_none() && !w.hidden)?;
+        w.stale = true;
+        Some(w.area())
+    }
+
+    /// The Welcome window's top left corner, if it is in front at `p`.
+    fn welcome_at(&self, p: (i32, i32)) -> Option<(i32, i32)> {
+        Some(self.windows[self.hit(p)?].filter(|w| w.content.is_none())?.at)
+    }
+
+    /// A *Coming from* button on the tour's last page (step 367).
+    fn from_button(&self, (px, py): (i32, i32)) -> Option<usize> {
+        if TOUR_PAGE.load(Ordering::Relaxed) != TOUR_PAGES {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        (0..4).find(|&k| {
+            let (bx, by, bw, bh) = from_button_at(k);
+            (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
+        })
+    }
+
+    /// A click on Help for the whole system (step 366): the topic and the
+    /// button (None for its name: Learn it).
+    fn topic_click(&self, (px, py): (i32, i32)) -> Option<(usize, Option<usize>)> {
+        if EXTRA_PAGE.load(Ordering::Relaxed) < 2 || TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+            return None;
+        }
+        let (x, y) = self.welcome_at((px, py))?;
+        let i = (py - topics_top(y) + 2).div_euclid(TOPIC_ROW);
+        if !(0..neo_rt::help::TOPICS.len() as i32).contains(&i) || !(x + 10..x + WIN_W - 10).contains(&px) {
+            return None;
+        }
+        let b = (0..3).find(|&k| (x + topic_button_x(k)..x + topic_button_x(k) + 66).contains(&px));
+        Some((i as usize, b))
+    }
+
     fn tour_button(&self, (px, py): (i32, i32)) -> Option<TourButton> {
         if TOUR_PAGE.load(Ordering::Relaxed) == 0 {
             return None;
@@ -4706,6 +5060,7 @@ fn neo_main() -> i64 {
                                         SYSINFO_PAGE.store(true, Ordering::Relaxed);
                                         RECNIK_PAGE.store(false, Ordering::Relaxed);
                                         KIT_PAGE.store(false, Ordering::Relaxed);
+                                        EXTRA_PAGE.store(0, Ordering::Relaxed);
                                         LOOKS_PAGE.store(false, Ordering::Relaxed);
                                         REAPER_PAGE.store(false, Ordering::Relaxed);
                                         if let Some(r) = desk.welcome() {
@@ -4815,6 +5170,7 @@ fn neo_main() -> i64 {
                                     SYSINFO_PAGE.store(false, Ordering::Relaxed);
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                                     KIT_PAGE.store(false, Ordering::Relaxed);
+                                    EXTRA_PAGE.store(0, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     REAPER_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
@@ -4833,6 +5189,7 @@ fn neo_main() -> i64 {
                                     SYSINFO_PAGE.store(false, Ordering::Relaxed);
                                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                                     KIT_PAGE.store(false, Ordering::Relaxed);
+                                    EXTRA_PAGE.store(0, Ordering::Relaxed);
                                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                                     REAPER_PAGE.store(false, Ordering::Relaxed);
                                     TOUR_PAGE.store(0, Ordering::Relaxed);
@@ -4980,6 +5337,70 @@ fn neo_main() -> i64 {
                         if !typed.is_empty() {
                             dog.say("Neo DOS to radi za tebe.", "Neo DOS does it for you.");
                             add(union(dog_at(), bubble_at()));
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // A click on the notification puts it away (step 227).
+                    let (nx, ny, nw, nh) = note_at();
+                    if clicked
+                        && notes::current().is_some()
+                        && (nx..nx + nw).contains(&p.0)
+                        && (ny..ny + nh).contains(&p.1)
+                    {
+                        notes::dismiss();
+                        add(full_at());
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // *Coming from* (step 367): Neo DOS keeps the choice.
+                    if let Some(k) = desk.from_button(p).filter(|_| clicked) {
+                        COMING_FROM.store(k as u64 + 1, Ordering::Relaxed);
+                        let name = ["windows", "mac", "amiga", "linux"][k];
+                        for b in core::iter::once(0x18)
+                            .chain(b"tour from ".iter().copied())
+                            .chain(name.bytes())
+                            .chain(core::iter::once(b'\r'))
+                        {
+                            let _ = neo_rt::type_to_console(FOCUS, b);
+                        }
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                        desk.buttons = buttons;
+                        continue;
+                    }
+                    // Help for the whole system (step 366).
+                    if let Some((i, b)) = desk.topic_click(p).filter(|_| clicked) {
+                        let t = &neo_rt::help::TOPICS[i];
+                        match b {
+                            None => EXTRA_PAGE.store(3 + i as u64, Ordering::Relaxed),
+                            Some(1) if t.watch != 0 => {
+                                TOUR_PAGE.store(t.watch, Ordering::Relaxed);
+                                EXTRA_PAGE.store(0, Ordering::Relaxed);
+                            }
+                            Some(1) => dog.say("Za ovo još nema prikaza.", "No show for this one yet."),
+                            Some(k) => {
+                                // Do it, Open it: Neo DOS does it.
+                                let cmd = if k == 0 { t.do_it } else { "" };
+                                let open: &[u8] = if k == 2 { b"help " } else { b"" };
+                                let tail: &[u8] = if k == 2 { b" open" } else { b"" };
+                                let key = if k == 2 { t.key } else { "" };
+                                for c in core::iter::once(0x18)
+                                    .chain(open.iter().copied())
+                                    .chain(key.bytes())
+                                    .chain(tail.iter().copied())
+                                    .chain(cmd.bytes())
+                                    .chain(core::iter::once(b'\r'))
+                                {
+                                    let _ = neo_rt::type_to_console(FOCUS, c);
+                                }
+                                dog.say("Neo DOS to radi za tebe.", "Neo DOS does it for you.");
+                            }
+                        }
+                        add(union(dog_at(), bubble_at()));
+                        if let Some(r) = desk.welcome() {
+                            add(r);
                         }
                         desk.buttons = buttons;
                         continue;
@@ -5245,6 +5666,7 @@ fn neo_main() -> i64 {
                     SYSINFO_PAGE.store(true, Ordering::Relaxed);
                     RECNIK_PAGE.store(false, Ordering::Relaxed);
                     KIT_PAGE.store(false, Ordering::Relaxed);
+                    EXTRA_PAGE.store(0, Ordering::Relaxed);
                     LOOKS_PAGE.store(false, Ordering::Relaxed);
                     REAPER_PAGE.store(false, Ordering::Relaxed);
                     if let Some(r) = desk.welcome() {
@@ -5258,7 +5680,54 @@ fn neo_main() -> i64 {
                     if let Some(r) = start_tour(&mut desk, &mut dog) {
                         add(r);
                     }
+                    // HELP <topic> WATCH (step 366): straight to its page.
+                    if (2..=TOUR_PAGES).contains(&m.a0) {
+                        TOUR_PAGE.store(m.a0, Ordering::Relaxed);
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
                     add(union(dog_at(), bubble_at()));
+                }
+                neo_rt::THEME_COLOUR => set_custom_colour(m.a0, m.a1 as u32),
+                neo_rt::THEME_APPLY => {
+                    // A theme file (step 224), live: every window again.
+                    let c = custom();
+                    c.border = (m.a0 as i32).clamp(0, 8);
+                    c.bevel = m.a1 & 1 != 0;
+                    LOOK.store(0, Ordering::Relaxed);
+                    if desk.set_look(CUSTOM_LOOK) {
+                        add(full_at());
+                    }
+                }
+                neo_rt::NOTIFY_TEXT => notes::piece(m.a0, m.a1),
+                neo_rt::NOTIFY_SHOW if m.a0 == neo_rt::NOTIFY_LIST => {
+                    if let Some(r) = show_extra(&mut desk, 1) {
+                        add(r);
+                    }
+                }
+                neo_rt::NOTIFY_SHOW => {
+                    notes::show(m.a0);
+                    add(note_at());
+                    if EXTRA_PAGE.load(Ordering::Relaxed) == 1 {
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
+                }
+                neo_rt::HELP_TOPICS => {
+                    let extra = if m.a0 == 0 { 2 } else { 2 + m.a0 };
+                    if let Some(r) = show_extra(&mut desk, extra) {
+                        add(r);
+                    }
+                }
+                neo_rt::COMING_FROM => {
+                    COMING_FROM.store(m.a0.min(4), Ordering::Relaxed);
+                    if TOUR_PAGE.load(Ordering::Relaxed) == TOUR_PAGES {
+                        if let Some(r) = desk.welcome() {
+                            add(r);
+                        }
+                    }
                 }
                 neo_rt::LOOK => {
                     // A new look (SETENV look ice): every window and tile
@@ -5377,6 +5846,18 @@ fn neo_main() -> i64 {
         // Each turn of the loop is about 20 ms (it sleeps two ticks).
         if let Some(r) = dog.tick(20) {
             add(r);
+        }
+        if notes::tick(20) {
+            add(full_at());
+        }
+        // The Gadgets tab (step 223): its ProgressBar fills, five times a second.
+        if KIT_PAGE.load(Ordering::Relaxed) && KIT_TAB.load(Ordering::Relaxed) == 1 {
+            let f = KIT_FRAMES.fetch_add(1, Ordering::Relaxed);
+            if f % 10 == 0 {
+                if let Some(r) = desk.refresh_welcome() {
+                    add(r);
+                }
+            }
         }
         // The Gramophone turns, and Dijana nods on the beat.
         let nod = dog.nod();

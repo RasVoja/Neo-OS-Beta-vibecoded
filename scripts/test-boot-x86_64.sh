@@ -714,6 +714,30 @@ expect "^  Found \"Voj\": place [0-9]* (Vojin "
 expect "^  Found \"mil\": place [0-9]* (Mil"
 expect "^  End: place 100000 chosen"
 [ "$(grep -c '^KIT: all good.' "$log")" -eq 2 ] || fail "KIT is not all good"
+# Steps 223, 224, 225, 302, 333 to 336, 366, 367 and 227 (11 December
+# 2026): Neo Kit gadgets, the theme file, Neo icons, thumbnails and their
+# cache, GFX MODE, Help for the whole system, TOUR FROM, NOTIFY.
+input='kit gadgets\rtheme test\ricons\rthumb\rthumb\rgfx mode\rhelp topics\rhelp disks\rhelp disks do\rtour from amiga\rnotify Zdravo\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "gadgets: exit status $status, expected 33"
+expect "^  ProgressBar: 37/100 = 74 px of 200"
+expect "^  Unknown time: the block walks, and stands still with reduced motion.$"
+expect "^  PieChart (50, 25, 25): "
+expect "^GADGETS: all good."
+expect "^  A bad colour found at byte 12.$"
+expect "^THEME: all good."
+expect "^  Help         16:"
+expect "^ICONS: all good."
+expect "^THUMB test 640x360: 640 x 360 -> 96 x 54 in [0-9]* ms; in the cache 1 thumbnails"
+expect "^  The gradient is kept in the thumbnail.$"
+expect "^THUMB test 640x360: 96 x 54 from the cache"
+expect "^Target: 1920 x 1080 at 60.00 Hz: total 2000 x 1111, 133.320 MHz, from VESA CVT-RB v2."
+expect "^  crash      When a program crashes"
+expect "^  Do it: HELP disks DO   (MOUNT)"
+expect "^DH0 (the first disk)"
+expect "^  Shift+Alt+Alt is the soft reset, as Ctrl+Amiga+Amiga."
+expect "^Notification sent: Zdravo"
 # UNIQ, repeated lines in a row.
 input='echo aa > dh0:u.txt\recho aa >> dh0:u.txt\recho bb >> dh0:u.txt\recho aa >> dh0:u.txt\runiq dh0:u.txt\rdelete dh0:u.txt\rendcli\r'
 boot "neo.shell"

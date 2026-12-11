@@ -87,6 +87,7 @@
 #![no_std]
 #![no_main]
 
+mod kitmore;
 use neo_rt::lang::{cyr, Txt};
 use neo_rt::{print, println, Error, Handle, STOPPED_CODE};
 
@@ -1711,7 +1712,12 @@ fn writable(h: Handle) -> bool {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 113] = [
+const COMMANDS: [&str; 118] = [
+    "theme",
+    "icons",
+    "thumb",
+    "notify",
+    "topics",
     "syscheck",
     "iostat",
     "numa",
@@ -2080,8 +2086,10 @@ fn gfx(arg: &str) {
         gfx_profile(rest);
     } else if is(&["edid"]) {
         print_hw(neo_rt::HW_GFX_EDID);
+    } else if is(&["mode", "mod"]) {
+        print_hw(neo_rt::HW_GFX_MODE);
     } else {
-        println!("GFX [MODES | EDID | PROFILE [EFFICIENT | PRO | HDR]]  (the graphics card and the screen)");
+        println!("GFX [MODE | MODES | EDID | PROFILE [EFFICIENT | PRO | HDR]]  (the graphics card and the screen)");
     }
 }
 
@@ -2792,7 +2800,8 @@ fn guru(shell: &mut Shell, arg: &str) {
 fn help() {
     // Each part is wrapped at the terminal's 80 columns on whole words
     // (the Threadripper report showed words cut at the window's edge).
-    const PARTS: [&str; 19] = [
+    const PARTS: [&str; 20] = [
+        "Help and the desk: HELP TOPICS (Help for the whole system), HELP <topic> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (tips for switching); THEME [SHOW | TEST | SAVE <file> | LOAD <file>] (a theme file, put in use at once); KIT GADGETS (ToolBar, ProgressBar, pie and bars); ICONS (the Neo icons); THUMB [picture] (a thumbnail, kept in the cache); NOTIFY [DONE|WARN] <text> (a notification on the desk; NOTIFY alone lists them); GFX MODE (the mode, the refresh and the 1920 x 1080 plan).",
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
         "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
@@ -2815,7 +2824,8 @@ fn help() {
     ];
     // The same in Serbian (step 373), for SETENV lang sr or cyr; the
     // Cyrillic is made from it word by word as it is wrapped.
-    const PARTS_SR: [&str; 19] = [
+    const PARTS_SR: [&str; 20] = [
+        "Pomoć i radni sto: HELP TOPICS (Pomoć za ceo sistem), HELP <tema> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (saveti za prelazak); THEME [SHOW | TEST | SAVE <fajl> | LOAD <fajl>] (fajl teme, odmah u upotrebi); KIT GADGETS (traka alata, traka napretka, pita i stubići); ICONS (Neo ikone); THUMB [slika] (sličica, čuva se u kešu); NOTIFY [DONE|WARN] <tekst> (obaveštenje na radnom stolu; samo NOTIFY ih izlistava); GFX MODE (režim, osvežavanje i plan za 1920 x 1080).",
         "Fajlovi: DIR [vol:] [uzorak], TYPE <fajl>, MORE <fajl>, CD <vol:>, INFO, WRITE <fajl> <tekst>, ECHO <tekst> [> ili >> <fajl>], COPY <odakle> <kuda> (ili <uzorak> <mesto>), MOVE, RENAME <staro> <novo>, DELETE <fajl ili uzorak>, TOUCH <fajl>, TREE [vol:], EDIT <fajl> (uređivač redova), HISTORY. Uzorci primaju * i ?.",
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
         "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
@@ -5045,8 +5055,18 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // "BOOTLOG smp" was typed as a command): the start-up line and CPU.
         bootlog("smp");
         run_command(shell, hist, "cpu", depth + 1);
+    } else if is("kit") && arg.trim().eq_ignore_ascii_case("gadgets") {
+        kitmore::kit_gadgets();
     } else if is("kit") {
         kit(arg);
+    } else if is("theme") || is("tema") {
+        kitmore::theme(shell, arg);
+    } else if is("icons") || is("ikone") {
+        kitmore::icons_cmd();
+    } else if is("thumb") || is("slicica") {
+        kitmore::thumb_cmd(shell, arg);
+    } else if is("notify") || is("javi") {
+        kitmore::notify(arg);
     } else if is("mount") || is("montiraj") {
         mount(arg, false);
     } else if is("dismount") || is("umount") || is("unmount") || is("izbaci") {
@@ -5135,6 +5155,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         bench(arg);
     } else if is("temp") {
         temp(arg);
+    } else if is("tour") && arg.trim().len() > 5 && arg.trim()[..5].eq_ignore_ascii_case("from ") {
+        kitmore::tour_from(&arg.trim()[5..]);
     } else if is("tour") {
         tour(arg);
     } else if is("sound") || is("audio") {
@@ -5160,6 +5182,13 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         ver(arg);
     } else if is("guru") || is("reaper") {
         guru(shell, arg);
+    } else if is("help") && !arg.trim().is_empty() {
+        // HELP <topic> (step 366): one topic's four ways in.
+        match kitmore::help_topic(arg) {
+            Some(c) if !c.is_empty() => return command(shell, hist, c, depth + 1),
+            Some(_) => {}
+            None => help(),
+        }
     } else if is("help") {
         help();
     } else if is("endcli") || is("exit") {

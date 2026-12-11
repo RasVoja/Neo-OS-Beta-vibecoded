@@ -316,6 +316,27 @@ dok ne dođe Neo RTG; <code>AVAIL VRAM</code>,
 <code>AVAIL FUN</code></td>
 </tr>
 <tr class="even">
+<td>bez broja, <strong>sledeće</strong></td>
+<td><strong>Unutrašnji raspored kao na AmigaOS-u</strong> (vlasnik, 11.
+decembar 2026, prioritet odmah posle ove runde): <code>C:</code>
+(komande), <code>S:</code> (skripte, Startup-Sequence), <code>L:</code>
+(rukovaoci), <code>LIBS:</code>, <code>DEVS:</code>,
+<code>Prefs/</code>, <code>Tools/</code>, <code>Expansion/</code>, kao
+dodele nad sistemskim volumenom</td>
+<td>raspored AmigaOS 1.x do 3.x (Commodore, 1985 do 1992)</td>
+<td>1 č-m</td>
+<td>planirano, sledeći posao</td>
+</tr>
+<tr class="odd">
+<td>bez broja, <strong>sledeće</strong></td>
+<td><strong>Secure Boot, ostatak</strong> (vlasnik, 11. decembar 2026,
+prioritet odmah posle rasporeda): nastavak koraka 113 do 117 (shim i
+potpisan GRUB)</td>
+<td>UEFI Secure Boot (2012), shim (2012)</td>
+<td>1 č-m</td>
+<td>planirano, posao posle rasporeda</td>
+</tr>
+<tr class="even">
 <td>bez broja</td>
 <td>Popravke iz svakog novog Threadripper izveštaja (uvek prve, u
 sledećoj rundi) i niti na svakom procesoru</td>
@@ -342,7 +363,10 @@ drajver za ekran (prvo Intel Xe, za Arc B580), rezervni režimi 800 x
 <td>prvi delovi urađeni (10. decembar 2026): 333 GFX i zapis sa EDID-om,
 334 GFX MODES i rezerve u GRUB-u, 335 GFX PROFILE sa razlozima, 336 Xe
 ekran samo čitanje; sledi postavljanje režima i Vulkan; 336 drugi deo
-(11. decembar 2026): <code>GFX EDID</code> preko kabla</td>
+(11. decembar 2026): <code>GFX EDID</code> preko kabla; 11. decembar
+2026: <code>GFX MODE</code> meri osvežavanje Arc-a iz brojača slika i
+planira 1920 x 1080 na najbržem osvežavanju monitora (tajming iz EDID-a
+ili VESA CVT-RB v2); upis režima kad WRX80 potvrdi brojeve</td>
 </tr>
 <tr class="odd">
 <td>339 do 344</td>
@@ -370,7 +394,10 @@ mnogo zahteva u jednom pozivu) i <code>IOSTAT BATCH</code>, 300 NUMA
 čvorovi iz SRAT-a (<code>MEM NUMA</code>), 301 ostali NVMe imenski
 prostori kao diskovi samo za čitanje (<code>MOUNT USB0 NVME2 0</code>),
 303 <code>IOSTAT</code>; velike stranice, memorija blizu jezgra, zstd i
-Resizable BAR do Arc-a sledeći</td>
+Resizable BAR do Arc-a sledeći; 302 prvi deo (11. decembar 2026):
+sličice se prave dok se QOI slika čita (prosek po kvadratu, cela slika
+ne staje u memoriju) i čuvaju u kešu u deljenoj memoriji,
+<code>THUMB</code></td>
 </tr>
 <tr class="odd">
 <td><strong>625</strong></td>
@@ -409,7 +436,11 @@ obaveštenja, spuštanje u ikonu</td>
 <td>MUI (Amiga, 1993), MagicWB (1993), Enhancer (2000-te)</td>
 <td>11 č-m</td>
 <td>222 R2 prvi deo urađen (11. decembar 2026): lista sa 100 000 redova
-i kartice</td>
+i kartice; 11. decembar 2026: 223 traka alata, traka napretka (i
+nepoznato vreme), pita i stubičasti grafikon; 224 fajl teme (JSON,
+<code>THEME LOAD</code> uživo); 225 Neo ikone (16 boja, vektorski izvor,
+4 veličine, sjaj, visok kontrast); 227 server obaveštenja
+(<code>NOTIFY</code>, Neo › Obaveštenja); sledi 226 i 228</td>
 </tr>
 <tr class="even">
 <td>366 do 369</td>
@@ -417,7 +448,10 @@ i kartice</td>
 prvom paljenju, <em>Ako dolaziš sa…</em></td>
 <td>AmigaGuide (1992), Mac OS Balloon Help (1991)</td>
 <td>10 č-m</td>
-<td>planirano</td>
+<td>366 prvi deo (11. decembar 2026): deset tema sa Uradi, Nauči,
+Pogledaj, Otvori (<code>HELP &lt;tema&gt;</code>, Pomoć › Pomoć za ceo
+sistem); 367 <em>Ako dolaziš sa…</em> (Windows, Mac, Amiga, Linux) kao
+poslednja strana obilaska i <code>TOUR FROM</code></td>
 </tr>
 <tr class="odd">
 <td>372 do 374</td>
