@@ -166,7 +166,18 @@ pub fn theme(shell: &Shell, arg: &str) {
     let mut text = [0u8; 1024];
     if arg.is_empty() || is("show") || is("pokazi") {
         let n = theme::write(&silver(), &mut text);
-        println!("{}", tr("Tema (korak 224), Neo Srebro kao JSON:", "Theme file (step 224), Neo Silver as JSON:"));
+        // The owner's S-162 report: with Roots on, this looked like the
+        // wrong theme. It is the template; say so, and which look is on.
+        let on = crate::var_text("look").unwrap_or("silver");
+        println!(
+            "{} {}). {}",
+            tr(
+                "Tema (korak 224), uzorak Neo Srebro kao JSON (sada uključen izgled:",
+                "Theme file (step 224), the Neo Silver template as JSON (the look on now:"
+            ),
+            on.trim(),
+            tr("Fajl teme za ostale izglede dolazi kasnije.", "Theme files for the other looks come later.")
+        );
         crate::print_text(&text[..n], true);
         println!(
             "{}",

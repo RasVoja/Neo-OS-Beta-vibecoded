@@ -1839,10 +1839,10 @@ const MENU_ITEMS: [(&str, &str); 13] = [
     ("Jezik", "Language"),
     ("Pozadina", "Backdrop"),
     ("Gramofon", "Gramophone"),
-    ("Ponovo pokreni", "Restart"),
+    ("Ponovo pokreni Neo", "Restart Neo"),
     ("Laku noć", "Shut down"),
     ("Efekti", "Effects"),
-    ("Ponovo (BIOS)", "Restart (BIOS)"),
+    ("Restart računara", "Restart the computer"),
 ];
 const ITEM_H: i32 = 26;
 const TOUR_ITEM: usize = 3;
@@ -1871,7 +1871,26 @@ fn row_item(r: usize) -> usize {
     MENU_ORDER[r]
 }
 fn menu_at() -> Rect {
-    (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
+    (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), menu_w(), ITEM_H * MENU_ITEMS.len() as i32 + 8)
+}
+
+/// The Neo menu as wide as its longest item (the owner's S-162 report:
+/// in both languages the items were cut off), at least 300 pixels.
+fn menu_w() -> i32 {
+    let both = lang::get() == lang::BOTH;
+    let longest = (0..MENU_ITEMS.len())
+        .map(|i| {
+            let (sr, en) = (menu_word(i, MENU_ITEMS[i].0), MENU_ITEMS[i].1);
+            let a = sr.as_str().chars().count();
+            if both {
+                a + 3 + en.chars().count()
+            } else {
+                a.max(en.chars().count())
+            }
+        })
+        .max()
+        .unwrap_or(0) as i32;
+    (longest * 8 + 34).max(300).min(desk_w() - 8)
 }
 static MENU_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
@@ -1984,6 +2003,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
             MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
             MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
+            MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
             MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),
             MAct::Dos("dualboot windows", ("Restartuj u Windows", "Restart into Windows")),
@@ -2024,7 +2044,33 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
         ],
     ),
 ];
-const MBAR_MENU_W: i32 = 320;
+/// The narrowest a pulled-down menu is.
+const MBAR_MENU_W: i32 = 200;
+
+/// A pulled-down menu as wide as its longest item, in the language shown
+/// (both languages make it wider; the owner's S-162 report: items were cut
+/// off at 320 pixels), never past the right edge of the desk.
+fn mbar_menu_w(t: usize) -> i32 {
+    let both = lang::get() == lang::BOTH;
+    let longest = MBAR[t]
+        .1
+        .iter()
+        .map(|a| {
+            let (sr, en) = mbar_words(*a);
+            let (a, b) = (sr.as_str().chars().count(), en.chars().count());
+            if both {
+                a + 3 + b
+            } else if lang::one(sr.as_str(), en).is_some_and(|t| t.as_str() == en) {
+                b
+            } else {
+                a
+            }
+        })
+        .max()
+        .unwrap_or(0) as i32;
+    let (x, _) = mbar_title_x(t);
+    (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - x - 8)
+}
 
 fn mbar_on() -> bool {
     MBAR_ON.load(Ordering::Relaxed)
@@ -2065,7 +2111,7 @@ fn mbar_title_at((px, py): (i32, i32)) -> Option<usize> {
 /// The pulled-down menu's place (with its shadow).
 fn mbar_menu_at(t: usize) -> Rect {
     let (x, _) = mbar_title_x(t);
-    (x, MBAR_H, MBAR_MENU_W + 4, ITEM_H * MBAR[t].1.len() as i32 + 8 + 5)
+    (x, MBAR_H, mbar_menu_w(t) + 4, ITEM_H * MBAR[t].1.len() as i32 + 8 + 5)
 }
 
 /// The bar and, if one is open, its menu: what to draw again.
@@ -2080,7 +2126,7 @@ fn mbar_area() -> Rect {
 fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
     let (x, y, _, _) = mbar_menu_at(t);
     let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + MBAR_MENU_W).contains(&px) && py >= y + 4).then(|| MBAR[t].1.get(i as usize).copied()).flatten()
+    ((x..x + mbar_menu_w(t)).contains(&px) && py >= y + 4).then(|| MBAR[t].1.get(i as usize).copied()).flatten()
 }
 
 fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
@@ -2224,7 +2270,16 @@ const WINDOW_CTX: [(&str, &str); 5] = [
     // Step 228: iconify, as AmigaOS 4 and MorphOS do.
     ("Ikona na radnom stolu", "Iconify to the desk"),
 ];
-const CTX_W: i32 = 240;
+const CTX_W_ONE: i32 = 240;
+
+/// The right-click menu's width: wider when it shows both languages.
+fn ctx_w() -> i32 {
+    if lang::get() == lang::BOTH {
+        (CTX_W_ONE * 7 / 4).min(desk_w() - 8)
+    } else {
+        CTX_W_ONE
+    }
+}
 
 /// The window the open menu belongs to (its `seq`), or None for the desk.
 fn ctx_window() -> Option<u32> {
@@ -2243,9 +2298,9 @@ fn ctx_len() -> usize {
 /// above the Bar.
 fn ctx_at() -> Rect {
     let h = ITEM_H * ctx_len() as i32 + 8;
-    let x = CTX_X.load(Ordering::Relaxed).min(desk_w() - CTX_W - 8).max(0);
+    let x = CTX_X.load(Ordering::Relaxed).min(desk_w() - ctx_w() - 8).max(0);
     let y = CTX_Y.load(Ordering::Relaxed).min(desk_h() - 41 - h - 8).max(0);
-    (x, y, CTX_W + 4, h + 5)
+    (x, y, ctx_w() + 4, h + 5)
 }
 
 /// Opens the right-click menu at `p`, for the desk or a window.
@@ -2260,7 +2315,7 @@ fn ctx_open((px, py): (i32, i32), window: Option<u32>) {
 fn ctx_item((px, py): (i32, i32)) -> Option<usize> {
     let (x, y, _, _) = ctx_at();
     let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + CTX_W).contains(&px) && py >= y + 4 && (i as usize) < ctx_len()).then_some(i as usize)
+    ((x..x + ctx_w()).contains(&px) && py >= y + 4 && (i as usize) < ctx_len()).then_some(i as usize)
 }
 
 fn ctx_menu(s: &Screen) {
@@ -2268,7 +2323,7 @@ fn ctx_menu(s: &Screen) {
         return;
     }
     let (x, y, _, h) = ctx_at();
-    let (w, h) = (CTX_W, h - 5);
+    let (w, h) = (ctx_w(), h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
@@ -2504,7 +2559,7 @@ fn close_dot(w: i32) -> (i32, i32) {
 /// box (as on the Amiga and the classic Mac); the window goes to its button
 /// on the Bar.
 fn min_dot(w: i32) -> (i32, i32) {
-    (w - 40, 14)
+    (w - 64, 14)
 }
 
 /// Whether a point is on the box around `dot` of a window at `at`.
@@ -2548,7 +2603,7 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     s.rect(x + mx - 6, y + my - 6, 13, 13, pal().page);
     s.frame(x + mx - 6, y + my - 6, 13, 13, pal().line);
     s.rect(x + mx - 4, y + my + 2, 9, 3, pal().line);
-    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
+    max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     s.text(x + 10, y + 6, title, 1, pal().title_ink);
 }
 
@@ -2572,7 +2627,7 @@ fn bevel(s: &Screen, (x, y): (i32, i32), (w, h): (i32, i32)) {
 /// square, flat, in the paper and border colours. **Move** (four arrows)
 /// at the left of the strip, where dragging the title moves the window;
 /// at the right **Esc** (a cross on a solid square: close), **Sleep** (zZ:
-/// to the Bar, Neo's iconify) and the screen box; **Resize** is the corner
+/// to the Bar, Neo's iconify) and the maximize box; **Resize** is the corner
 /// mark at the bottom right, where the corner is dragged. The same places
 /// and clicks as in every look, only drawn the QL way.
 /// Inspired by: the Move, Resize, Sleep and Esc items of the QJump Pointer
@@ -2609,7 +2664,7 @@ fn ql_gadgets(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     s.rect(mx, my - 4, 5, 1, ink);
     s.line(mx + 4, my - 4, mx, my + 4, 1, ink);
     s.rect(mx, my + 4, 5, 1, ink);
-    screen_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
+    max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     // Resize: the corner mark, three steps.
     let (rx, ry) = (x + w - 4 - pal().border, y + wh - 4 - pal().border);
     for k in 0..3 {
@@ -2617,13 +2672,21 @@ fn ql_gadgets(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     }
 }
 
-/// The screen box (step 128), left of the minimize box: a square with a
-/// smaller square in its top left corner, as the Amiga's zoom gadget. A
-/// click makes the window a screen of its own; on a screen's title bar
-/// it makes the screen a window again.
+/// The maximize box, between minimize and close (the owner's S-162
+/// report, 11 December 2026: minimize, maximize, close, as on Windows and
+/// most desktops): the window fills the desk, a second click puts it back.
+/// A screen of its own (step 128) is Win+F.
 fn zoom_dot(w: i32) -> (i32, i32) {
-    (w - 64, 14)
+    (w - 40, 14)
 }
+/// A square with a thick top edge: a window as big as it gets.
+fn max_box(s: &Screen, (cx, cy): (i32, i32)) {
+    s.rect(cx - 6, cy - 6, 13, 13, pal().page);
+    s.frame(cx - 6, cy - 6, 13, 13, pal().line);
+    s.frame(cx - 4, cy - 4, 9, 8, pal().line);
+    s.rect(cx - 4, cy - 4, 9, 2, pal().line);
+}
+/// The Amiga-style screen box, on a screen's own title bar.
 fn screen_box(s: &Screen, (cx, cy): (i32, i32)) {
     s.rect(cx - 6, cy - 6, 13, 13, pal().page);
     s.frame(cx - 6, cy - 6, 13, 13, pal().line);
@@ -4754,6 +4817,11 @@ impl Desk {
                     return Some(self.minimize(i));
                 }
                 if pressed & 1 != 0 && on_dot(w.at, zoom_dot(w.size().0), (px, py)) {
+                    // Maximize, or back (the owner's report: not a black
+                    // screen of its own; that is Win+F).
+                    if w.content.is_some() && !w.widget {
+                        return Some(union(dirty.unwrap_or(w.area()), self.zoom(i)));
+                    }
                     return self.make_screen(i);
                 }
                 if pressed & 1 != 0 && on_dot(w.at, close_dot(w.size().0), (px, py)) {

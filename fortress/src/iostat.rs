@@ -23,22 +23,24 @@ pub enum Kind {
     Ram = 1,
     Nvme = 2,
     Usb = 3,
+    Sata = 4,
 }
 
-const KINDS: usize = 4;
-const NAMES: [&str; KINDS] = ["virtio disk", "memory disk", "NVMe", "USB sticks"];
+const KINDS: usize = 5;
+const NAMES: [&str; KINDS] = ["virtio disk", "memory disk", "NVMe", "USB sticks", "SATA"];
 const PATHS: [&str; KINDS] = [
     "virtio queue, 8 sectors a request",
     "copies in memory",
     "a queue per processor, PRP lists, bounce pages",
     "Bulk-Only commands, up to 64 KiB each",
+    "AHCI, one command slot, 64 KiB a command",
 ];
 
 /// reads, writes, bytes read, bytes written, microseconds reading, writing.
 static COUNT: [[AtomicU64; 6]; KINDS] = {
     const Z: AtomicU64 = AtomicU64::new(0);
     const ROW: [AtomicU64; 6] = [Z, Z, Z, Z, Z, Z];
-    [ROW, ROW, ROW, ROW]
+    [ROW, ROW, ROW, ROW, ROW]
 };
 
 /// Batches (step 299): calls, entries, bytes, microseconds.

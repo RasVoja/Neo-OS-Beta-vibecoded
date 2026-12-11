@@ -128,7 +128,15 @@ fn zeroed_page() -> Option<u64> {
     Some(p)
 }
 
+/// A USB Audio device (interface class 01) was seen: the board's sound
+/// may be on USB instead of HD Audio.
+pub static AUDIO_SEEN: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+
 impl Device {
+    fn is_audio(&self) -> bool {
+        self.interfaces.split(' ').any(|i| i.starts_with("01."))
+    }
+
     /// One line for the boot log: what it is and how it is read.
     pub fn describe(&self) -> alloc::string::String {
         if let Some(e) = self.error {
@@ -161,6 +169,15 @@ impl Device {
                 // named so far; the stack to talk to it (HCI) comes next.
                 Kind::Other if self.interfaces.contains(" e0.01.01") => {
                     alloc::format!("Bluetooth adapter (not driven yet; interfaces{})", self.interfaces)
+                }
+                // Class 01: USB Audio. Boards like ASRock's TRX40 and WRX80
+                // Creator wire their back jacks to a Realtek ALC1220-VB on
+                // USB, not to HD Audio (S-162 test: "no codec").
+                Kind::Other if self.is_audio() => {
+                    alloc::format!(
+                        "USB sound (USB Audio Class, not driven yet: step 689; interfaces{})",
+                        self.interfaces
+                    )
                 }
                 Kind::Other => alloc::format!("not a boot keyboard or mouse (interfaces{})", self.interfaces),
             },
@@ -1097,7 +1114,13 @@ pub fn remember(ctl: usize, devices: &mut [Device]) {
             ctl,
             root_port: d.root_port,
             path: d.path.clone(),
-            line: d.describe(),
+            line: {
+                if d.is_audio() {
+                    AUDIO_SEEN
+                        .store(u32::from(d.vendor) << 16 | u32::from(d.product), core::sync::atomic::Ordering::Relaxed);
+                }
+                d.describe()
+            },
             slot: d.slot,
             pages: core::mem::take(&mut d.pages),
         });

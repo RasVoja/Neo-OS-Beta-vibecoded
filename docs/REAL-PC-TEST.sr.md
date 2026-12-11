@@ -598,6 +598,35 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4aq. Osvežavanje u mestu, SATA diskovi, ceo prazan disk, Neo ostaje prvi, verzije podešavanja, Time Traveller, natpisi za zvuk, dugmad prozora (11. decembar 2026, koraci 684 do 688, 277, 278, 361, 362, 159)
+
+**Stavke 1 do 4 pišu na tvoj disk** (samo `\EFI\neo\`, posle instalacije iz 4ap). Pre početka: **zapiši BitLocker ključ za oporavak**. Traje oko 25 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Sa Neom instaliranim iz S-162 (4ap): pokreni **ovaj** ISO (ili Secure Boot sliku) sa stika, `INSTALL CHECK` | fajlovi se *razlikuju od ovog sistema* (instaliran je stariji Neo) |
+| 2 | `INSTALL UPDATE NVMe` | po red za svaki fajl *updated*, *Provera: SHA-256 svakog osveženog fajla se slaže*, *Neo on NVMe is updated ... Your files on DH0: and the partitions were not touched*; slika |
+| 3 | Izvadi stik, restartuj | pokreće se instalirani Neo, sada ova verzija (`VERSION`, O sistemu); tvoj `DH0:proba.txt` iz 4ap je i dalje tu |
+| 4 | Od sada, za svaki novi ISO: ponovo koraci 1 do 3, bez nove instalacije | isto |
+| 5 | `HWCHECK` | dva SATA kontrolera (cf:00.0, d0:00.0) su *[OK] SATA (AHCI): Fortress drajver* |
+| 6 | `BOOTLOG sata`, pa `MOUNT` | *SATA0: port N, "<model>", ... read only* za svaki SATA disk; njihove particije; slika |
+| 7 | `MOUNT USB0 SATA0 1` (particija sa FAT, exFAT ili NTFS), `DIR USB0:` | njeni fajlovi; ništa se ne piše |
+| 8 | `DUALBOOT KEEP ON`, restartuj dva puta | *Neo je prvi u spisku firmvera*; Neo se pokreće sam oba puta |
+| 9 | `SETENV SAVE boja plava`, `SETENV SAVE boja crvena`, `ENVARC VERSIONS boja`, `ENVARC RESTORE boja 1`, `GETENV boja` | verzija 1 *plava*; zatim se *plava* vraća |
+| 10 | `BACKUP USB0:` sa stikom (ili `BACKUP RAM:`) | *Rezervna kopija: USB0:neo-....timetrip (N fajlova, ... KiB)* |
+| 11 | `ECHO drugo > DH0:proba.txt`, `RESTORE USB0:` | *menja se proba.txt*; *Ništa nije zapisano. Da vratiš, otkucaj i datum kopije: ... DO GGGG-MM-DD* |
+| 12 | `RESTORE USB0: DO <taj datum>`, `TYPE DH0:proba.txt` | *Vraćeno ... Povratna karta: RESTORE DH0:return.timetrip DO ...*; opet stari tekst |
+| 13 | `ACCESS CAPTIONS ON`, `SOUND FRULA` | obaveštenje na radnom stolu *Zvuk: frula*, uz sam zvuk |
+| 14 | Bilo koji prozor: tri kvadratića gore desno | sleva **smanji, uvećaj, zatvori**; uvećaj širi prozor preko radnog stola (nema crnog ekrana), drugi klik ga vraća; Win+F i dalje pravi poseban ekran |
+| 15 | `THEME SHOW` dok je uključen Roots | *uzorak Neo Srebro kao JSON (sada uključen izgled: roots)* |
+| 16 | Neo meni, na oba jezika (SR · EN) | svaka stavka cela, nijedna odsečena; *Ponovo pokreni Neo* (brzo, toplo) i *Restart računara* (kroz BIOS) |
+| 17 | Neo je prvi od S-162: pokreni Neo (sam se pokreće), `DUALBOOT FIRST WINDOWS`, restart | **Windows se opet sam pokreće**, kao pre Neo-a; Neo sada iz menija firmvera (F11) › *Neo Boing Platinum OS* |
+| 18 | Pokreni Neo sa F11 › *Neo Boing Platinum OS* | čist ekran (bez logoa ploče ispod), meni 1 do 4, **odbrojavanje od 10 s** koje se vidi; bilo koji taster ga zaustavlja; Enter pokreće radni sto; 4 pokreće Windows |
+| 19 | `SOUND` | ako je zvuk ploče na USB-u (ASRock WRX80 Creator: Realtek ALC1220-VB): *this PC's sound chip is on USB (....:...., USB Audio Class)*; slika. `BOOTLOG usb`: red *USB sound (USB Audio Class, not driven yet: step 689)* |
+| 20 | Kopiraj `neo-update.tar` (pored ISO-a) na FAT32 fleš. Pokreni **instalirani** Neo (bez ISO-a), utakni fleš, `MOUNT`, pa `INSTALL UPDATE NVME FROM USB0:neo-update.tar` | *Update file USB0:neo-update.tar: ... every file matches its SHA-256*, pa *already this version* (posle stavke 2) ili fajlovi *updated*; slika. Od sada je ovo dovoljno za svaku novu verziju |
+
+Isto kao spisak: 1) pokreni novi ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (slika); 3) restart: nova verzija, fajlovi ostali; 4) svaki novi ISO isto; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (slika); 7) MOUNT USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS i RESTORE; 10) BACKUP; 11) RESTORE pregled; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14) dugmad prozora; 15) THEME SHOW; 16) meniji celi, nova imena za restart; 17) DUALBOOT FIRST WINDOWS: Windows se sam pokreće; 18) F11 › Neo: čist meni, 10 s odbrojavanja; 19) SOUND imenuje USB zvučni čip; 20) INSTALL UPDATE NVME FROM USB0:neo-update.tar iz instaliranog Neo-a.
+
 ## 4ap. Instalater piše: Neo na tvom disku pored Windowsa, UEFI stavka, start sa diska, vraćanje (11. decembar 2026, koraci 674 do 683)
 
 **Ova lista piše na tvoj NVMe disk** (samo stavka 6 i dalje, i tek kad otkucaš ime diska). Pre početka: u Windowsu napravi rezervnu kopiju u koju veruješ, a ako je BitLocker uključen (`manage-bde -status` u administratorskom prozoru, ili Podešavanja › Privatnost i bezbednost › Šifrovanje uređaja) **zapiši BitLocker ključ za oporavak** ili pauziraj BitLocker za jedan restart (`manage-bde -protectors -disable C: -RebootCount 3`). Kad se Windows pokreće preko drugog loadera, BitLocker jednom može da traži ključ. Prvo napravi mesto: Windows Upravljanje diskovima › C: › *Smanji volumen* za 64 GB (bar 16 GB). Traje oko 30 minuta.

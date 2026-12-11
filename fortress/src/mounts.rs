@@ -126,8 +126,12 @@ fn look_for_dh1() {
     if MOUNTS.lock()[2].is_some() {
         return;
     }
-    let Some(dev) = other_system_disk() else { return };
-    if let Some(mut mt) = first_handled(dev, true) {
+    let mut devs: Vec<Dev> = other_system_disk().into_iter().collect();
+    // Then the SATA disks (step 684), when the first disk has nothing to read.
+    #[cfg(target_arch = "x86_64")]
+    devs.extend((0..crate::ahci::count()).map(|i| Dev::Sata(i as u8)));
+    let Some((dev, mut mt)) = devs.into_iter().find_map(|d| first_handled(d, true).map(|m| (d, m))) else { return };
+    {
         crate::kprintln!("DH1: mounted ({}, partition {} of {}, read only).", kind(&mt.fs), mt.number, dev_name(dev));
         mt.read_only = true;
         MOUNTS.lock()[2] = Some(mt);
@@ -138,8 +142,10 @@ fn look_for_dh1() {
 /// memory disk beside it, otherwise DH0: itself.
 fn other_system_disk() -> Option<Dev> {
     #[cfg(target_arch = "x86_64")]
-    if (crate::virtio_blk::ram_disk() || crate::virtio_blk::window().is_some()) && crate::nvme::sectors().is_some() {
-        return Some(Dev::Nvme);
+    if crate::virtio_blk::ram_disk() || crate::virtio_blk::window().is_some() {
+        // DH0: is in memory or on Neo's partition: the PC's own disk is the
+        // NVMe one; SATA disks (step 684) are listed by themselves.
+        return crate::nvme::sectors().map(|_| Dev::Nvme);
     }
     crate::virtio_blk::sectors().map(|_| Dev::Dh0)
 }
@@ -271,6 +277,8 @@ fn dev_name(dev: Dev) -> String {
         #[cfg(target_arch = "x86_64")]
         Dev::NvmeNs(n) => alloc::format!("NVME{}", n),
         #[cfg(target_arch = "x86_64")]
+        Dev::Sata(i) => alloc::format!("SATA{}", i),
+        #[cfg(target_arch = "x86_64")]
         Dev::Usb(id) => {
             let i = crate::usbstore::find(id).unwrap_or(99);
             alloc::format!("USB stick {}", i)
@@ -299,6 +307,17 @@ pub fn listing() -> String {
         let size = crate::nvme::ns_sectors(n).unwrap_or(0) * 512;
         disks
             .push((Dev::NvmeNs(n), alloc::format!("NVME{} (NVMe namespace {}, {}, read only)", n, n, size_text(size))));
+    }
+    // SATA disks (step 684), read only.
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::ahci::count() {
+        if let Some(d) = crate::ahci::info(i) {
+            let size = size_text(d.sectors * 512);
+            disks.push((
+                Dev::Sata(i as u8),
+                alloc::format!("SATA{} \"{}\" on port {}, {}, read only", i, d.model, d.port, size),
+            ));
+        }
     }
     #[cfg(target_arch = "x86_64")]
     for i in 0..crate::usbstore::count() {
@@ -389,14 +408,22 @@ pub fn mount(args: &str) -> String {
     refresh();
     let w: Vec<&str> = args.split_whitespace().map(|w| w.trim_end_matches(':')).collect();
     let (Some(vol), Some(disk), Some(num)) = (w.first(), w.get(1), w.get(2).and_then(|n| n.parse::<u32>().ok())) else {
-        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|NVME2..|USB0|USB1> <partition number>\n");
+        return String::from("MOUNT <USB0|USB1|DH1> <DH0|NVME|NVME2..|SATA0..|USB0|USB1> <partition number>\n");
     };
     let Some(k) = NAMES.iter().position(|n| n.eq_ignore_ascii_case(vol)) else {
         return alloc::format!("{}: not a volume MOUNT can fill (USB0, USB1 or DH1)\n", vol);
     };
     let ns = disk.to_ascii_uppercase().strip_prefix("NVME").and_then(|n| n.parse::<u32>().ok()).filter(|&n| n >= 2);
+    let sata = disk.to_ascii_uppercase().strip_prefix("SATA").and_then(|n| n.parse::<u8>().ok());
     let dev = if disk.eq_ignore_ascii_case("DH0") || disk.eq_ignore_ascii_case("NVME") {
         other_system_disk()
+    } else if let Some(_i) = sata {
+        #[cfg(target_arch = "x86_64")]
+        {
+            ((_i as usize) < crate::ahci::count()).then_some(Dev::Sata(_i))
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        None
     } else if let Some(_n) = ns {
         #[cfg(target_arch = "x86_64")]
         {
@@ -487,6 +514,11 @@ fn install_disks() -> Vec<(Dev, String)> {
     #[cfg(target_arch = "x86_64")]
     for n in crate::nvme::extra_namespaces() {
         disks.push((Dev::NvmeNs(n), alloc::format!("NVME{}", n)));
+    }
+    // SATA disks (steps 684 and 685): install targets like the NVMe disk.
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::ahci::count() {
+        disks.push((Dev::Sata(i as u8), alloc::format!("SATA{}", i)));
     }
     disks
 }

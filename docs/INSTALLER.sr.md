@@ -94,7 +94,7 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 
 | Komanda | Šta radi |
 | --- | --- |
-| `INSTALL DO <disk>` | plan iz `INSTALL PLAN`, izvršen tek kad se otkuca ime diska: Neo particija u slobodnom prostoru, Neo fajlovi u `\EFI\neo\`, UEFI stavka prva u redu, traka napretka u šest koraka, pa sve pročitano nazad |
+| `INSTALL DO <disk>` | plan iz `INSTALL PLAN`, izvršen tek kad se otkuca ime diska: Neo particija u slobodnom prostoru, Neo fajlovi u `\EFI\neo\`, UEFI stavka (druga, posle Windows-a, kad je Windows Boot Manager prvi: Windows ostaje podrazumevan; prva na disku bez Windows-a), traka napretka u šest koraka, pa sve pročitano nazad |
 | `INSTALL CHECK` | tabele, Neo particija, svaki fajl prema ovom sistemu (SHA-256), `neo.cfg`, UEFI stavka |
 | `INSTALL UNDO <disk>` | uklanja samo ono što je dodato; sa stika, nikad iz instaliranog Nea |
 | `DUALBOOT LIST` | spisak za pokretanje samog firmvera |
@@ -116,6 +116,14 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 **Sledeće:** ceo disk i MBR diskovi, AHCI (SATA) diskovi, Neo ostaje prvi posle Windows ažuriranja uz popravku jednim klikom, instalater kao prozor na radnom stolu.
 
 **Inspirisano (platforma, godina):** Haiku Installer (2000-te), Ubuntu *Install alongside* (2009), GPT fdisk (2009), efibootmgr (Linux, 2001), `bcdedit` (Windows Vista, 2007), rEFInd (2012), Boot Camp (macOS, 2006).
+
+## SATA diskovi, ceo prazan disk, `DUALBOOT KEEP` i `INSTALL UPDATE` (koraci 684 do 688, 11. decembar 2026)
+
+- **SATA diskovi** (684, 685): `PART` i `MOUNT` pokazuju `SATA0`, `SATA1`...; `INSTALL DO SATA0` instalira tamo kao na NVMe disk, a instalirani Neo nalazi svoju particiju na bilo kom.
+- **Ceo prazan disk** (686): `INSTALL PLAN WHOLE <disk>`, pa `INSTALL DO WHOLE <disk>`. Samo disk bez particija: Neo pravi novi GPT, EFI particiju (512 MiB, FAT32) i Neo particiju. Disk sa particijama se odbija; obriši ih sam pre toga (Windows Upravljanje diskovima ili gdisk).
+- **Neo ostaje prvi** (687): `DUALBOOT KEEP ON`; svaki start vraća Neo na vrh spiska firmvera ako ga je Windows pomerio.
+- **Osvežavanje u mestu** (688): pokreni noviji ISO ili Secure Boot sliku sa stika, pa `INSTALL UPDATE NVMe` (ili `SATA0`). Menja se samo `\EFI\neo\`; tvoji fajlovi na DH0: i particije ostaju. Nema nove instalacije za svaki novi ISO.
+- Još nije provereno na pravom računaru.
 
 ## Obnova na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra 2026)
 
@@ -199,3 +207,7 @@ Posle koraka 336 ([GRAPHICS.sr.md](GRAPHICS.sr.md)):
 Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. Izdanje *Neo Retro i686* nije u proceni.
 
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).
+
+- **Windows ostaje podrazumevan** (popravka iz S-162): pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na ekranu, bilo koji taster ga zaustavlja.
+
+- **Fajl za osvežavanje** (korak 690): kopiraj `neo-update.tar` na FAT32 ili exFAT fleš, pokreni instalirani Neo, utakni fleš i otkucaj `INSTALL UPDATE NVME FROM USB0:neo-update.tar` (`MOUNT` pokazuje fleš). Svaki fajl se proverava po SHA-256 pre bilo kakvog upisa. Prvi put instalirani Neo mora već da zna ovu komandu: osveži ga jednom sa S-163 stika (`INSTALL UPDATE NVME`).

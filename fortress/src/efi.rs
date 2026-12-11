@@ -285,9 +285,12 @@ fn load_option(desc: &str, p: &HdPart, file: &str) -> Vec<u8> {
     b
 }
 
-/// Adds (or renews) Neo's boot entry and puts it first in the boot order.
-/// Returns its number.
-pub fn add_neo_entry(p: &HdPart, file: &str) -> Result<u16, &'static str> {
+/// Adds (or renews) Neo's boot entry. Where the order already starts with
+/// the Windows Boot Manager, Neo goes SECOND and that system stays the
+/// default; on a disk with nothing else Neo goes first. An entry that is
+/// already there keeps its place (the person may have chosen it with
+/// DUALBOOT FIRST). Returns its number and its place (1 = first).
+pub fn add_neo_entry(p: &HdPart, file: &str) -> Result<(u16, usize), &'static str> {
     let (mut order, list) = entries()?;
     let number = match list.iter().find(|e| e.name == NEO_ENTRY) {
         Some(e) => e.number,
@@ -296,15 +299,18 @@ pub fn add_neo_entry(p: &HdPart, file: &str) -> Result<u16, &'static str> {
             .ok_or("no free boot entry number")?,
     };
     set(&alloc::format!("Boot{:04X}", number), &GLOBAL, &load_option(NEO_ENTRY, p, file))?;
-    order.retain(|&n| n != number);
-    order.insert(0, number);
+    if !order.contains(&number) {
+        let windows_first = order.first().and_then(|&n| entry(n)).is_some_and(|e| is_windows(&e));
+        let at = if windows_first { 1 } else { 0 };
+        order.insert(at, number);
+    }
     set_order(&order)?;
     // Read back: the firmware may have kept it, or quietly not.
     let (order, _) = entries()?;
-    if order.first() != Some(&number) {
-        return Err("the firmware did not keep Neo first in its boot order");
+    match order.iter().position(|&n| n == number) {
+        Some(at) => Ok((number, at + 1)),
+        None => Err("the firmware did not keep Neo in its boot order"),
     }
-    Ok(number)
 }
 
 /// Removes Neo's boot entry (INSTALL UNDO). Returns its number, if there was one.
@@ -317,10 +323,14 @@ pub fn remove_neo_entry() -> Result<Option<u16>, &'static str> {
     Ok(Some(e.number))
 }
 
+fn is_windows(e: &Entry) -> bool {
+    e.file.to_ascii_lowercase().ends_with("\\microsoft\\boot\\bootmgfw.efi")
+}
+
 /// The entry that starts Windows (its boot manager), if the firmware has one.
 pub fn windows_entry() -> Option<u16> {
     let (_, list) = entries().ok()?;
-    list.iter().find(|e| e.file.to_ascii_lowercase().ends_with("\\microsoft\\boot\\bootmgfw.efi")).map(|e| e.number)
+    list.iter().find(|e| is_windows(e)).map(|e| e.number)
 }
 
 /// Puts Neo's entry or the Windows Boot Manager's first in the boot order

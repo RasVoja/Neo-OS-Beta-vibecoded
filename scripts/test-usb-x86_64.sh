@@ -98,13 +98,68 @@ expect "^  Boot[0-9A-F]*  *1\.  Neo Boing Platinum OS"
 expect "^The Installer did nothing: Neo is running from this partition now"
 typed 15 'type dh0:install-test.txt\r'
 expect "^zdravo"
+# Step 688, INSTALL UPDATE (the owner's wish: test a new ISO without
+# installing again): an older kernel stands in \EFI\neo\ (a changed
+# file), the stick refreshes it in place, and the file on DH0: stays.
+printf 'an older Neo\n' > "$log.old"
+mcopy -o -i "$disk@@1048576" "$log.old" ::/EFI/neo/fortress
+rm -f "$log.old"
+typed 15 'install update nvme\r' -drive file="$image",media=cdrom,if=none,id=cd \
+    -device ide-cd,drive=cd,bus=ide.0,bootindex=0
+echo "--- UEFI: INSTALL UPDATE from the ISO (exit $status)"
+grep -a "updated\|Read back" "$log" || true
+[ "$status" -eq 33 ] || fail "INSTALL UPDATE: exit status $status, expected 33"
+expect "^  fortress ([0-9]* KiB) updated"
+expect "^Read back: every updated file's SHA-256 matches."
+expect "^Neo on nvme is updated (1 file)"
+typed 15 'type dh0:install-test.txt\rinstall update nvme\r'
+echo "--- UEFI: the updated Neo started from the disk (exit $status)"
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "start after INSTALL UPDATE: exit status $status, expected 33"; }
+expect "^Neo loader: starting the installed Neo"
+expect "^zdravo"
+# Step 690: INSTALL UPDATE ... FROM an update file on a FAT32 stick; the
+# installed Neo starts from the disk, no ISO start needed. The installed
+# files are this build's (an older Fortress would not start: the loader
+# checks its sum), so the file is read and checked and nothing changes;
+# the writing is the same as above. A damaged copy is refused.
+stick=$(mktemp)
+pkg=$(mktemp -d)
+./scripts/make-update-package.sh "$pkg/neo-update.tar"
+truncate -s 96M "$stick"
+python3 - "$stick" <<'PY'
+import struct, sys
+start, sectors = 2048, 96 * 2048
+mbr = bytearray(512)
+mbr[446:462] = struct.pack("<B3sB3sII", 0, b"\xfe\xff\xff", 0x0C, b"\xfe\xff\xff", start, sectors - start)
+mbr[510:512] = b"\x55\xaa"
+open(sys.argv[1], "r+b").write(mbr)
+PY
+mformat -i "$stick@@1048576" -F -v UPDATE ::
+mcopy -i "$stick@@1048576" "$pkg/neo-update.tar" ::/neo-update.tar
+python3 - "$pkg/neo-update.tar" <<'PY'
+import sys
+d = bytearray(open(sys.argv[1], "rb").read())
+d[len(d) // 2] ^= 0xFF
+open(sys.argv[1], "wb").write(d)
+PY
+mcopy -i "$stick@@1048576" "$pkg/neo-update.tar" ::/damaged.tar
+rm -rf "$pkg"
+typed 15 'install update nvme from usb0:neo-update.tar\rinstall update nvme from usb0:damaged.tar\r' -drive file="$stick",format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0
+echo "--- UEFI: INSTALL UPDATE FROM a file on a FAT32 stick (exit $status)"
+grep -a "Update file\|updated\|Read back" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "INSTALL UPDATE FROM: exit status $status, expected 33"; }
+expect "^Neo loader: starting the installed Neo"
+expect "^Update file usb0:neo-update.tar: [0-9]* KiB, Neo update .*every file matches its SHA-256."
+expect "^Neo on nvme is already this version: nothing to update."
+expect "^The Installer did nothing: usb0:damaged.tar: .* does not match its SHA-256\\|^The Installer did nothing: usb0:damaged.tar: not an update file"
+rm -f "$stick"
 # Neo is first in the firmware's order now: the stick is picked as with
 # the firmware's boot key (F11), by its boot index.
 typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,if=none,id=cd \
     -device ide-cd,drive=cd,bus=ide.0,bootindex=0
 echo "--- UEFI: INSTALL UNDO from the ISO (exit $status)"
 [ "$status" -eq 33 ] || fail "INSTALL UNDO: exit status $status, expected 33"
-expect "^\\\\EFI\\\\neo\\\\ removed (7 files)"
+expect "^\\\\EFI\\\\neo\\\\ removed (8 files)"
 expect "^Partition 4 \"Neo\" ([0-9]* MiB) removed from both tables"
 # OVMF rebuilds its list when QEMU names a boot index, and may already
 # have dropped Neo's entry; either answer is right here.
@@ -130,4 +185,30 @@ _, used2 = table(alt)
 assert used == used2 == 3, (used, used2)
 print("GPT whole: 3 partitions in both copies")
 PY
+# SATA (steps 684 to 687): an empty SATA disk becomes Neo's whole disk
+# (INSTALL DO WHOLE: a new GPT, an EFI partition formatted FAT32, Neo),
+# the PC starts from it with DH0: on the Neo partition of the SATA disk,
+# and DUALBOOT KEEP puts Neo back first when something moved it.
+sata=$(mktemp)
+truncate -s 20G "$sata"
+cp "$template" "$vars"
+nvme="-drive file=$sata,format=raw,if=none,id=sd -device ide-hd,drive=sd,bus=ide.3"
+typed 15 'part\rinstall do whole sata0\r' -cdrom "$image"
+echo "--- SATA: INSTALL DO WHOLE (exit $status)"
+grep -a "^SATA\|^\[#\|^New GPT" "$log" || true
+[ "$status" -eq 33 ] || fail "INSTALL DO WHOLE: exit status $status, expected 33"
+expect "^SATA0: port 3, \"QEMU HARDDISK\", 20480 MiB, read only (step 684)"
+expect "^New GPT on SATA0: EFI system partition 512 MiB (FAT32), [0-9]* MiB for Neo."
+expect "^Neo is installed."
+typed 15 'echo sata > dh0:sata-test.txt\rdualboot first windows\rdualboot keep on\rmount\r'
+echo "--- SATA: started from the disk (exit $status)"
+grep -a "BdsDxe: starting\|DH0: is\|KEEP" "$log" || true
+[ "$status" -eq 33 ] || fail "start from the SATA disk: exit status $status, expected 33"
+expect "^DH0: is the Neo partition (partition 2 of the SATA0 disk"
+expect "^Wrote 5 bytes to dh0:sata-test.txt"
+expect "^DUALBOOT KEEP: Neo had been moved\\|^Neo is first in the firmware's list"
+typed 15 'type dh0:sata-test.txt\r'
+expect "^sata"
+sgdisk -v "$sata" | grep -q "No problems found" || { sgdisk -v "$sata"; fail "sgdisk finds problems on the SATA disk"; }
+rm -f "$sata"
 echo "USB IMAGE TEST PASSED"

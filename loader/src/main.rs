@@ -358,25 +358,49 @@ fn mb2_kind(t: MemoryType) -> u32 {
     }
 }
 
+/// Seconds the start menu waits (S-162: 3 was too short to notice).
+const MENU_SECONDS: u32 = 10;
+
 fn menu(default: &'static str, quick: bool, windows: bool) -> &'static str {
-    println!("Neo Boing Platinum OS Lite");
-    println!("  1  desk (default)");
-    println!("  2  text only (no desk, shows the boot log)");
-    println!("  3  boot self-test");
+    // A clean screen: on some boards (ASRock, S-162) the firmware's logo
+    // stays and the menu was raw text over it.
+    if !quick {
+        let _ = uefi::system::with_stdout(|o| o.clear());
+    }
+    println!("");
+    println!("  ==============================================");
+    println!("   Neo Boing Platinum OS Lite");
+    println!("  ==============================================");
+    println!("");
+    println!("   1  Neo desk (default)");
+    println!("   2  Neo, text only (shows the boot log)");
+    println!("   3  Neo boot self-test");
     if windows {
-        println!("  4  Windows (on this PC's disk)");
-        println!("Starting {} in 3 seconds; press 1, 2, 3 or 4.", default);
+        println!("   4  Windows (on this PC's disk)");
+    }
+    println!("");
+    if windows {
+        println!("  Press 1, 2, 3 or 4; Enter starts the default.");
     } else {
-        println!("Starting {} in 3 seconds; press 1, 2 or 3.", default);
+        println!("  Press 1, 2 or 3; Enter starts the default.");
     }
     let mut chosen = default;
     if quick {
         return chosen;
     }
-    'wait: for _ in 0..60 {
+    // 10 seconds, counted on screen; any other key stops the count.
+    let mut left = MENU_SECONDS * 20;
+    let mut stopped = false;
+    'wait: loop {
+        if !stopped && left % 20 == 0 {
+            uefi::print!("\r  Starting {} in {:2} s  ", default, left / 20);
+        }
+        if !stopped && left == 0 {
+            break;
+        }
         let key = uefi::system::with_stdin(|i| i.read_key());
-        if let Ok(Some(uefi::proto::console::text::Key::Printable(c))) = key {
-            match char::from(c) {
+        match key {
+            Ok(Some(uefi::proto::console::text::Key::Printable(c))) => match char::from(c) {
                 '1' => {
                     chosen = "neo.shell";
                     break 'wait;
@@ -393,11 +417,26 @@ fn menu(default: &'static str, quick: bool, windows: bool) -> &'static str {
                     chosen = "windows";
                     break 'wait;
                 }
-                _ => {}
+                '\r' | '\n' => break 'wait,
+                _ => {
+                    if !stopped {
+                        stopped = true;
+                        uefi::print!("\r  Count stopped: choose 1 to {}.          ", if windows { 4 } else { 3 });
+                    }
+                }
+            },
+            Ok(Some(_)) if !stopped => {
+                stopped = true;
+                uefi::print!("\r  Count stopped: choose 1 to {}.          ", if windows { 4 } else { 3 });
             }
+            _ => {}
         }
         boot::stall(50_000);
+        if !stopped {
+            left -= 1;
+        }
     }
+    println!("");
     chosen
 }
 

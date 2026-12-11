@@ -2,7 +2,8 @@
 //! (Neo › Accessibility), for the high-contrast look (150), the keyboard
 //! alone with a focus ring (151), sticky keys (152), a larger pointer and
 //! calm motion (153), all kept together in `ENVARC:access` and put back at
-//! every start (154).
+//! every start (154). Step 159, first slice: `ACCESS CAPTIONS` shows every
+//! sound Neo plays as words on the desk.
 //!
 //! Inspired by: Easy Access (Mac System 6, 1988), Windows 95 Accessibility
 //! Options (StickyKeys, High Contrast, 1995), WCAG 2.0 (W3C, 2008; contrast
@@ -17,10 +18,12 @@ struct Access {
     pointer: u64,
     sticky: bool,
     focus: bool,
+    /// Step 159: every sound also shown on the desk as words.
+    captions: bool,
 }
 
 fn parse(text: &str) -> Access {
-    let mut a = Access { pointer: 1, sticky: false, focus: false };
+    let mut a = Access { pointer: 1, sticky: false, focus: false, captions: false };
     for w in text.split_whitespace() {
         if let Some(n) = w.strip_prefix("pointer=") {
             a.pointer = n.parse::<u64>().unwrap_or(1).clamp(1, 3);
@@ -28,6 +31,8 @@ fn parse(text: &str) -> Access {
             a.sticky = true;
         } else if w.eq_ignore_ascii_case("focus") {
             a.focus = true;
+        } else if w.eq_ignore_ascii_case("captions") {
+            a.captions = true;
         }
     }
     a
@@ -54,6 +59,9 @@ fn save(a: &Access) {
     }
     if a.focus {
         line.push(" focus");
+    }
+    if a.captions {
+        line.push(" captions");
     }
     setenv(line.as_str());
 }
@@ -105,6 +113,11 @@ pub fn access(arg: &str) {
             on_off(a.sticky)
         );
         println!("  {:<24} {}   ACCESS FOCUS ON|OFF", tr("Okvir fokusa", "Focus ring").as_str(), on_off(a.focus));
+        println!(
+            "  {:<24} {}   ACCESS CAPTIONS ON|OFF",
+            tr("Zvuci i na ekranu", "Sounds shown on screen").as_str(),
+            on_off(a.captions)
+        );
         println!(
             "{}",
             tr(
@@ -196,9 +209,33 @@ pub fn access(arg: &str) {
         };
         a.focus = on;
         println!("{} {}", tr("Okvir fokusa:", "Focus ring:"), on_off(on));
+    } else if is("captions", "titlovi") {
+        let Some(on) = yes(value) else {
+            println!("ACCESS CAPTIONS ON|OFF");
+            return;
+        };
+        a.captions = on;
+        println!(
+            "{} {}",
+            tr("Zvuci i na ekranu (obaveštenje na radnom stolu):", "Sounds shown on screen (a note on the desk):"),
+            on_off(on)
+        );
     } else {
-        println!("ACCESS [CONTRAST|MOTION|POINTER|STICKY|FOCUS <value>|KEYS]");
+        println!("ACCESS [CONTRAST|MOTION|POINTER|STICKY|FOCUS|CAPTIONS <value>|KEYS]");
         return;
     }
     save(&a);
+}
+
+/// Step 159: when ACCESS CAPTIONS is on, a sound Neo plays is also shown on
+/// the desk as words, for people who cannot hear it (or have the sound
+/// off). Inspired by: ShowSounds (Windows 95 Accessibility Options, 1995)
+/// and the screen flash for the alert sound (Mac OS X 10.2, 2002).
+pub fn caption(sr: &str, en: &str) {
+    if now().captions {
+        let mut t = neo_rt::lang::Txt::new();
+        t.push("(( )) ");
+        t.push(tr(sr, en).as_str());
+        let _ = neo_rt::notify(t.as_str(), 0);
+    }
 }
