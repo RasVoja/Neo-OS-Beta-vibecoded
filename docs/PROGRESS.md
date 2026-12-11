@@ -3646,6 +3646,7 @@ Second S-162 report (Neo installed on the owner's disk): the firmware started Ne
 - Not yet on a real PC: SATA disks, the whole-disk install, the update in place. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aq.
 - Inspired by: AHCI 1.0 (Intel, 2004), Linux libata (2003), the Amiga `scsi.device` (1990), `mkfs.fat` (1990s), Windows' in-place upgrade (Windows 2000), Haiku's *Update* in its Installer (2010s), VMS file versions (1977), AmigaOS `ENVARC:` (1990), Time Machine (2007), Amiga Backup (AmigaOS 3.2), ShowSounds (Windows 95, 1995).
 - Serbian angle: every new answer in Serbian too (`SETENV lang sr`); the captions name the frula and the trumpet of *Ja volim Srbiju*.
-- Together about **750 hours** (4.7 person-months).
+- Together about **800 hours** (5.0 person-months).
 - Step 689 (taken, not done): USB sound, USB Audio Class 1 and 2.
-- Next free step number: 690.
+- **Step 690, `INSTALL UPDATE <disk> FROM <volume:file>`** (the owner, 11 December 2026: *"Meni je dovoljan update fajl, ne mora ISO"*): the installed Neo updates itself from **an update file on a FAT32 or exFAT stick**, no start from the ISO. `scripts/make-update-package.sh` makes `neo-update.tar` (the loader, Fortress, the boot image, with the Secure Boot image also the shim, the MOK manager and the key; `SHA256SUMS`, `VERSION`); Fortress checks every file against its sum and that the loader in it carries the sums of its own Fortress and boot image (a mixed set is refused), then writes as step 688. QEMU: from a FAT32 stick on USB, and a damaged copy refused. About 50 h.
+- Next free step number: 691.

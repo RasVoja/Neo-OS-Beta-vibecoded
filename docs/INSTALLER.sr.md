@@ -209,3 +209,5 @@ Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. I
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).
 
 - **Windows ostaje podrazumevan** (popravka iz S-162): pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na ekranu, bilo koji taster ga zaustavlja.
+
+- **Fajl za osvežavanje** (korak 690): kopiraj `neo-update.tar` na FAT32 ili exFAT fleš, pokreni instalirani Neo, utakni fleš i otkucaj `INSTALL UPDATE NVME FROM USB0:neo-update.tar` (`MOUNT` pokazuje fleš). Svaki fajl se proverava po SHA-256 pre bilo kakvog upisa. Prvi put instalirani Neo mora već da zna ovu komandu: osveži ga jednom sa S-163 stika (`INSTALL UPDATE NVME`).

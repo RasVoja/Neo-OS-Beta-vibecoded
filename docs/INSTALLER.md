@@ -209,3 +209,5 @@ About **4 person-months**: builds and detection 2, old graphics and boards 2. Th
 See also [BUILD-ISO.md](BUILD-ISO.md), [SECURE-BOOT.md](SECURE-BOOT.md), [TEST-MACHINES.md](TEST-MACHINES.md), [FEATURES.md](FEATURES.md).
 
 - **Windows stays the default** (S-162 fix): beside Windows, Neo's UEFI entry goes second; start Neo from the firmware's boot menu (F11 on ASRock and ASUS boards) or make it the default with `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` takes it back). The Neo loader's menu: a clean screen, 10 seconds counted on screen, any key stops the count.
+
+- **Update file** (step 690): copy `neo-update.tar` to a FAT32 or exFAT stick, start the installed Neo, plug the stick in and type `INSTALL UPDATE NVME FROM USB0:neo-update.tar` (`MOUNT` shows the stick). Every file is checked by SHA-256 before anything is written. The first time, the installed Neo must already know this command: update once from the S-163 stick (`INSTALL UPDATE NVME`).
