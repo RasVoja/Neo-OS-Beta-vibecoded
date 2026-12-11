@@ -15,7 +15,7 @@ The system has a sense of humour, but it never gets in the way. Every joke here 
 | `ULLA` | a Martian tripod from *The War of the Worlds* and "No panic" | **in the ISO today** |
 | `KNIGHT` | "Ni! Ni! Ni! Bring us a shrubbery." | **in the ISO today** |
 | click Dijana **5 times** in an HTML demo | the platinum ball (Boing ball) drops in and bounces | in the demos today |
-| `SILLY` in Neo DOS, or the Neo key and S, I, L, L, Y | Silly mode: Dijana's silly walk, the Holy Hand Grenade Bin, Bender-style answers, Vogon poetry for a timeout | planned |
+| `SILLY` in Neo DOS, or the Win key and S, I, L, L, Y | Silly mode: Dijana's silly walk, the Holy Hand Grenade Bin, Bender-style answers, Vogon poetry for a timeout | planned |
 | a kernel panic | after the real reason, the calm *Software Failure* box with the Guru Meditation number, then: "Don't panic: something went wrong with the universe." | **in the ISO today** |
 | `GURU` in Neo DOS | the Grim Reaper box on the last stopped program; with none: "Nothing to meditate on." | **in the ISO today** |
 
@@ -116,7 +116,7 @@ Now and then the system says something as a real haiku, 5, 7 and 5 syllables. `H
 
 ## Silly mode
 
-In the spirit of the *silly walk* option in some comedy games: a mode where the system plays the fool, for a laugh, never for work. On with *Settings → Fun → Silly mode*, or the secret: type `SILLY` in Neo DOS, or press the Neo key and S, I, L, L, Y on the desk. Off with the same, and by itself at midnight. *Planned* (only `KNIGHT` is in the ISO today).
+In the spirit of the *silly walk* option in some comedy games: a mode where the system plays the fool, for a laugh, never for work. On with *Settings → Fun → Silly mode*, or the secret: type `SILLY` in Neo DOS, or press the Win key and S, I, L, L, Y on the desk. Off with the same, and by itself at midnight. *Planned* (only `KNIGHT` is in the ISO today).
 
 The lines of Silly mode, and the lines the residents say when *Humor* is on, come from one editable text file per language, the residents' humour file (version 1.2, step 694, [ROADMAP-1.0.md](ROADMAP-1.0.md)).
 

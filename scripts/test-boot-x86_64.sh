@@ -1164,7 +1164,7 @@ input='setenv look srbija\rrecnik komsibut\rbre\rдир\rsetenv look silver\rend
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Ja volim Srbiju: exit status $status, expected 33"
-expect "^Look: Ja volim Srbiju (I love Serbia) (Neo+L switches it at once)"
+expect "^Look: Ja volim Srbiju (I love Serbia) (Win+L switches it at once)"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
 expect "^Фајлова на BOOT: 19"

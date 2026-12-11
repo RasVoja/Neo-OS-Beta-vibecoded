@@ -21,7 +21,7 @@
 - **Program sam kaže šta ide u vidžet:** Neo Kit program u svom manifestu navodi koje kontrole idu na vidžet lice (mali raspored sa istim klasama gedžeta, pa sam prati temu). Isti podatak stoji i u ikonici programa kao **tool types** (`WIDGET=large`, `WIDGETPOS=right`), pa može da se promeni iz Ormara, preko *Informacija*, bez diranja programa.
 - **Programi iz Linux kutije:** program koji govori MPRIS (muzički i video plejeri) ili ima ikonicu u sistemskoj traci dobija opšte vidžet lice od Nea; ostali idu u ikonicu kao do sada.
 - **Lako za računar:** vidžet se iscrtava najviše jednom u sekundi osim dok svira ili dok ga koristiš, a skriven vidžet se ne iscrtava uopšte; ograničenja pločica iz specifikacije (8 MB, izdvojen proces) važe za vidžet deo.
-- **Pristupačnost:** svaka kontrola vidžeta ima ime i ulogu preko AT-SPI2, a fokus tastature stiže do vidžeta sa Neo+W (to je već taster stola za vidžete, korak 130).
+- **Pristupačnost:** svaka kontrola vidžeta ima ime i ulogu preko AT-SPI2, a fokus tastature stiže do vidžeta sa Win+W (to je već taster stola za vidžete, korak 130).
 - **Prvi programi sa vidžet licem:** Gramofon (W2), Sat i tajmer, Kalendar, Beleške, Merač, Vreme, Kalkulator, Pismo (broj nepročitanih), Razgovor (ko je na mreži), qBittorrent u Linux kutiji (brzina preuzimanja), NeoFilm i *Pretvori u…* (napredak renderovanja), Bioskop (mali plejer).
 
 ### Inspirisano
@@ -49,7 +49,7 @@ Moto: **Muzika svuda i uvek.**
 
 - **Tasteri na tastaturi:** USB HID **Consumer Page** (stranica upotrebe 0x0C): jače, tiše, bez zvuka, play/pauza, sledeća, prethodna, stop, plus nasumično i ponavljanje gde ih tastatura ima, i izbacivanje diska (Disk režim, M7). Isti tasteri i sa Bluetooth tastatura i slušalica (AVRCP), i medijski tasteri sa džojpeda i daljinskih koje deli Koncertni režim.
 - **Idu pravom programu:** plejeru koji je poslednji svirao (Gramofon, Bioskop ili MPRIS plejer u Linux kutiji), nikad prozoru koji je slučajno u fokusu. Mali znak na ekranu na sekundu pokaže novu jačinu ili pesmu, u izgledu teme; smanjeno kretanje ga pokazuje bez animacije.
-- **Softverska verzija:** mini vidžet sa istim dugmićima (prethodna, play/pauza, sledeća, nasumično, ponavljanje, jačina) koji može da stoji pored sata na Traci, u Neo meniju ili da pluta po stolu. Za tastature bez medijskih tastera: Neo+P play/pauza, Neo+[ i Neo+] prethodna i sledeća, Neo+F10 bez zvuka, Neo+F11 i Neo+F12 tiše i jače (proveriti prema mapi tastera stola; Neo+Tab, H, W, F, M i N su zauzeti).
+- **Softverska verzija:** mini vidžet sa istim dugmićima (prethodna, play/pauza, sledeća, nasumično, ponavljanje, jačina) koji može da stoji pored sata na Traci, u Neo meniju ili da pluta po stolu. Za tastature bez medijskih tastera: Win+P play/pauza, Neo+[ i Neo+] prethodna i sledeća, Win+F10 bez zvuka, Win+F11 i Win+F12 tiše i jače (proveriti prema mapi tastera stola; Win+Tab, H, W, F, M i N su zauzeti).
 - **Neo DOS:** `PLAY`, `PAUSE`, `NEXT`, `PREV`, `VOLUME 40`, `VOLUME UP`, `SHUFFLE ON`, `REPEAT ONE`, pa i skripte i Lux portovi u stilu ARexxa mogu da upravljaju muzikom.
 - **Osnovne glasovne komande, bez mreže:** *Pusti*, *Pauza*, *Stop*, *Sledeća*, *Prethodna*, *Jače*, *Tiše*, *Bez zvuka*, *Nasumično*, *Ponovi*, prvo na srpskom i engleskom, pa na svakom jeziku za koji postoji model. Mali lokalni prepoznavač govora (Vosk, Apache-2.0, ili whisper.cpp, MIT; proveriti) sa kratkim stalnim spiskom reči, pa radi i na Raspberry Pi 5. Podrazumevano isključeno; uključuje se tasterom „pritisni i govori” ili rečju za buđenje koju sam izabereš; ništa ne ide na servis u oblaku. (Ovo nije Neo asistent iz verzije 1.2; to je mali stalni spisak reči.)
 
@@ -98,7 +98,7 @@ Inspirisano: Winamp skinovi i AVS vizuelizacije (Nullsoft, 1997. i 1999), Window
 | 327 | Muzički vidžet: malo i veliko lice Gramofona, omot, premotavanje, nasumično, ponavljanje, jedan vidžet za svaki MPRIS plejer |
 | 328 | Izgledi muzičkog vidžeta za svaku temu i skinovi *Džepni*, *Dek*, *Klasik*; plejer u jednom redu pored sata |
 | 329 | Multimedijalni tasteri: HID Consumer Page u drajveru za USB tastaturu, Bluetooth AVRCP, slanje poslednjem plejeru, znak na ekranu, Neo DOS `PLAY`, `NEXT`, `VOLUME` i ostale |
-| 330 | Vidžet sa softverskim medijskim tasterima i prečice sa Neo tasterom; osnovne glasovne komande bez mreže („pritisni i govori”, srpski i engleski) |
+| 330 | Vidžet sa softverskim medijskim tasterima i prečice sa Win tasterom; osnovne glasovne komande bez mreže („pritisni i govori”, srpski i engleski) |
 
 **ISO miljokaz (odluka vlasnika projekta, 30. novembar 2026):** koraci 325 do 332 zajedno čine sledeći ISO za testiranje, odmah posle trenutnog ISO-a sa QL ispravkom. Javlja se kad bude spreman za test.
 

@@ -351,7 +351,7 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
     let secure: Option<bool> = None;
     if secure == Some(true) && !files.iter().any(|f| f.0 == "shimx64.efi") {
         return Err(String::from(
-            "Secure Boot is on, and this stick has no signed loader: install from the Secure Boot image (its shim and the Neo key), or switch Secure Boot off",
+            "Secure Boot is on, and this stick has no signed loader: install from the Secure Boot image (its shim and the Neo signing key), or switch Secure Boot off",
         ));
     }
 

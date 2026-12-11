@@ -46,7 +46,7 @@ Još redova za pozadine, dijaloge i promo materijal:
 | J6 | **Štafeta:** dok se fajlovi kopiraju, štafeta prelazi iz prozora u prozor; 25. maja jednom se pojavi mala kartica *Dan mladosti* (jedan prekidač je gasi). |
 | J7 | **TV kontrolna slika:** čuvar ekrana sa kontrolnom slikom našeg dizajna, a pri gašenju *„Kraj programa. Laku noć.”* sa slikom i kratkim tonom. |
 | J8 | **Gramofon sa etiketom ploče iz 1980-ih:** skin sa etiketom u stilu velikih jugoslovenskih diskografskih kuća (naš dizajn), omot levo; jedna sopstvena vizualizacija, *VU kazaljke*. Koristi skinove tema iz plana Retrofutura (K32 u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md)). |
-| J9 | **Nesvrstani prozor:** u ovom izgledu Neo+C (ili Alt uz dupli klik na naslovnu traku) šalje prozor u sredinu ekrana, nikad u levu ili desnu polovinu, uz *„Nesvrstan, i ponosan na to.”* Pravo, korisno smeštanje u sredinu sa šalom preko. |
+| J9 | **Nesvrstani prozor:** u ovom izgledu Win+C (ili Alt uz dupli klik na naslovnu traku) šalje prozor u sredinu ekrana, nikad u levu ili desnu polovinu, uz *„Nesvrstan, i ponosan na to.”* Pravo, korisno smeštanje u sredinu sa šalom preko. |
 | J10 | **Dijana na Jadranu:** Dijana u šeširu za sunce, sa loptom za plažu i šlaufom (kostim u njenom skupu crteža, [MASCOT.sr.md](MASCOT.sr.md)). |
 | J11 | **Svi naši jezici:** ovaj izgled stavlja napred izbor jezika i tastature za svaki jezik bivše Jugoslavije: srpski (latinica i ćirilica), hrvatski, bosanski, crnogorski, slovenački, makedonski (ćirilica), uz albanski i mađarski. Raspored tastature za svaki. Pravi posao je zajednički sa koracima 372 do 374 (jezici i ćirilica) i radi u svakom izgledu. |
 

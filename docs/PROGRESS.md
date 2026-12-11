@@ -1911,7 +1911,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    music widget; 328 its looks per theme, skins *Pocket*, *Deck*,
    *Classic*, the one-line player by the clock; 329 multimedia keys (HID
    Consumer Page, Bluetooth AVRCP, routing to the last player, Neo DOS
-   `PLAY`, `NEXT`, `VOLUME`); 330 software media keys widget, Neo key
+   `PLAY`, `NEXT`, `VOLUME`); 330 software media keys widget, Win key
    shortcuts, offline voice commands; 331 Sonic Weapon core (HDA, AC'97,
    USB Audio, HDMI → ALSA → PipeWire, Neo audio API, best mode found by
    itself, Everyday and Studio profiles); 332 pro cards, Sound Blaster
@@ -2099,7 +2099,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    581 Neo DOS Galaksija mode with Orao, Pecom and TIM-011 palettes; 582
    push-to-start pointer, self-management progress bar, relay baton;
    583 TV test card, end of programme, record-label Gramophone skin;
-   584 the non-aligned centre snap (Neo+C), Dijana on the Adriatic; 585
+   584 the non-aligned centre snap (Win+C), Dijana on the Adriatic; 585
    eggs GALAKSIJA, GURAJ, STAFETA, PLAVIVOZ, SAMOUPRAVA; 586 picker,
    all languages of the former Yugoslavia up front (with 372 to 374),
    tone check, help, demo tab and video at a milestone. Apart from
@@ -2130,7 +2130,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
 
 ## Reset keys and console print lock
 
-- Ctrl+Alt+Del (soft), Ctrl+Neo+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
+- Ctrl+Alt+Del (soft), Ctrl+Win+Esc (soft, Amiga-style; one logo key is enough) and LShift+RShift+Esc (hard, RISC OS style) on USB keyboards; `fortress/src/reset.rs`. Documented in FEATURES.md section 1b (SR+EN).
 - Console lines are printed atomically (per-line lock), so USB and boot output no longer interleave.
 
 ## Fix: DH0: on a PC whose disk is not a Neo disk
@@ -2173,7 +2173,7 @@ USB Bluetooth adapters are found and named (`USB`, boot log). The plan for HCI, 
 ## Step 122: the keyboard in the desk
 
 - neo-keys knows Ctrl (Ctrl+letter gives the control character, Ctrl+C
-  is 3), right Alt (AltGr), the Neo key, the number pad (Num Lock on),
+  is 3), right Alt (AltGr), the Win key, the number pad (Num Lock on),
   Insert, Page Up, Page Down and F1 to F4 (VT100 sequences). Left and right
   modifiers are tracked apart.
 - The modifiers go to the window in focus with every key (EVENT_KEY's
@@ -2267,14 +2267,14 @@ USB Bluetooth adapters are found and named (`USB`, boot log). The plan for HCI, 
 
 ## Step 128: a screen of its own, pulled down by its title bar (AMIGA A10)
 
-- A third box on every title bar, the screen box, or Neo+F, makes a
+- A third box on every title bar, the screen box, or Win+F, makes a
   window a screen of its own: it fills the desk under a title bar of its
   own, its contents scaled up by a whole number (nearest pixel, sharp) in
   the middle on black (`Canvas::blit_scaled`). A program's 200 x 120
   window becomes 800 x 480 on an 800 x 600 desk.
 - Pull the screen's title bar down and the desk shows above it; let go and
-  it stays there. The depth box at its right end, or Neo+M, sends it
-  behind the desk; Neo+M or its button on the Bar brings it back; Neo+N
+  it stays there. The depth box at its right end, or Win+M, sends it
+  behind the desk; Win+M or its button on the Bar brings it back; Win+N
   brings the desk to the front. Clicks on the screen reach the program at
   its own coordinates. The screen box on a screen makes it a window again.
 - Inspired by: AmigaOS screens, the depth gadget and Amiga+M/N (Amiga,
@@ -2284,17 +2284,17 @@ USB Bluetooth adapters are found and named (`USB`, boot log). The plan for HCI, 
 
 - A minimized window slides into its button on the Bar in eight frames
   (its picture, made smaller), and slides out of it when it comes back
-  (from its button or Neo+Tab).
+  (from its button or Win+Tab).
 - Inspired by: the minimize animation of Windows 95 (PC, 1995) and the
   Mac OS X Dock (2001).
 
 ## Step 130: the desk by keys
 
-- The kernel passes Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M and Neo+N to the
+- The kernel passes Win+Tab, Win+H, Win+W, Win+F, Win+M and Win+N to the
   display service (`DESK_KEY`), never to the window in focus, from every
-  keyboard: Neo+Tab the next window (minimized ones too), Neo+H minimize,
-  Neo+W close (the program is asked first), Neo+F a screen of its own and
-  back, Neo+M and Neo+N as above.
+  keyboard: Win+Tab the next window (minimized ones too), Win+H minimize,
+  Win+W close (the program is asked first), Win+F a screen of its own and
+  back, Win+M and Win+N as above.
 - Inspired by: Alt+Tab (Windows, 1990), Hide (classic Mac OS, 1988),
   Cmd+W (Mac, 1984), Amiga+M/N (Amiga, 1985).
 - Test: `Self-test: window pictures, screens and desk keys ok (dragged in
@@ -2412,7 +2412,7 @@ already `VER`, so the new steps are 138 to 147.)
   (`shut_down` call 43 with 1, `neo_rt::restart`).
 - Ctrl + left Neo + right Neo (the keys with the logo, as Ctrl+Amiga+Amiga
   on the Amiga) restarts at once, on a USB keyboard and now also on a
-  virtio keyboard; Ctrl+Alt+Del, Ctrl+Neo+Esc and Shift+Shift+Esc stay.
+  virtio keyboard; Ctrl+Alt+Del, Ctrl+Win+Esc and Shift+Shift+Esc stay.
 - Every restart first writes the FADT's ACPI reset register (when it is
   an I/O port, as on most PCs and the Threadripper's WRX80 board); the
   boot log says "ACPI reset register: port 0xcf9, value 0x6". Then the
@@ -2422,7 +2422,7 @@ already `VER`, so the new steps are 138 to 147.)
 - Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Restart in the Special
   menu (Macintosh, 1984).
 - Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
-  stops with 0 on the reset), and sends Ctrl+Neo+Neo to a USB keyboard.
+  stops with 0 on the reset), and sends Ctrl+Win+Win to a USB keyboard.
 
 ## Fixes from the third Threadripper report
 
@@ -2453,7 +2453,7 @@ The owner asked (30 November 2026) for a small animation when a window
 closes. A closed window's outline now shrinks to its middle in six
 frames (about a tenth of a second), two outlines a step apart, in the
 accent colour, whether it is closed with its X, by its program or with
-Neo+W. A close box for widgets comes with the widgets themselves.
+Win+W. A close box for widgets comes with the widgets themselves.
 Inspired by: the zoom rectangles of the Finder (Macintosh, 1984).
 
 ## Fixes from the fourth report (30 November 2026)
@@ -2600,7 +2600,7 @@ fly").
 - `SETENV look ice` switches the whole desk at once, windows and
   programs keep running; `UNSETENV look` (or `SETENV look silver`) goes
   back; `SETENV SAVE look ice` keeps it for the next start (`ENVARC:` is
-  loaded at every start). **Neo+L** switches between the two at once,
+  loaded at every start). **Win+L** switches between the two at once,
   and so does the Neo menu item *Izgled: ICE · Look* (it names the look
   it switches to; added 3 December 2026 at the owner's wish).
 - Not yet: the look chooser at start (step 148), the QL gadgets Move,
@@ -2706,7 +2706,7 @@ screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
 - Test: kernel self-test "screen grab (QOI)" (every pixel back, and the real
   screen); a boot types GRAB, a 2 s RECORD (10 pictures), DIR TEMP:, TEMP,
   TEMP CLEAN, GRAB DH0 and the picture is read back from the disk.
-- Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Neo+Shift+R on the
+- Planned: steps 526 to 531 (USB sticks, FAT32/exFAT, Win+Shift+R on the
   desk, H.264/AV1 on the graphics card, test reports, replay buffer) in
   [SCREEN-RECORDER.md](SCREEN-RECORDER.md). About 220 hours for 520-525.
 
@@ -2715,7 +2715,7 @@ screen recorder for tests, promo and gamers, and a TEMP: that cleans itself.
 The owner asked (3 December 2026) for a theme icon on the Bar and the theme in the Neo menu, in the same ISO as the recorder.
 
 - A button left of the layout switch shows three colours of the next look; a click switches to it at once and Dijana names it.
-- Neo menu › Look and Neo+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
+- Neo menu › Look and Win+L now go through all three looks (Neo Silver, ICE, Roots); the menu item names the next one. Before, the menu only switched between Silver and ICE.
 - Test: a boot clicks the button with the mouse only, then `GRAB DH0`; the picture read back from the disk has the ICE Look's black desk.
 
 ## Steps 444 to 446: faster boot and the boot screen (3 December 2026)
@@ -2807,9 +2807,9 @@ The owner's order, item 4, coded as the next milestone (*"code until the next mi
 **Step 148, the look chooser.** Neo DOS `LOOKMENU` (also `LOOKS`, `IZGLED`) lists Neo Silver, ICE Look, ICE 8 and Roots; a number switches the desk at once and keeps the look in `ENVARC:look`, which the boot screen reads too. `A` asks at every start (`ENVARC:lookmenu on`), `N` never; Enter alone goes on. At start the chooser comes only when `lookmenu` is on, before the startup sequence, so a normal start does not wait (fully optional, as the roadmap says). The Neo menu has a new item *Look at start* (owner's rule: every new feature gets a menu item), which brings Neo DOS to the front and runs `LOOKMENU`. Since the looks now change on the fly (step 151), there is no need to restart. Inspired by: the session menu of Linux login screens (GDM, LightDM, 2000s), Early Startup Control (AmigaOS Kickstart 2.0, 1990).
 
 **Step 149, the rest of the early ICE Look.**
-- **ICE 8** (Q2): a fourth look with the Sinclair QL's MODE 8 colours: blue desk, cyan strips, magenta borders, yellow Bar, black ink on white paper. `SETENV look ice8` (also `ql8`, `mode8`), the chooser, Neo+L, the Bar's look button and the Neo menu (order: Neo Silver, ICE Look, ICE 8, Roots). The boot screen uses the ICE colours for it. Inspired by: Sinclair QL MODE 8 (1984).
+- **ICE 8** (Q2): a fourth look with the Sinclair QL's MODE 8 colours: blue desk, cyan strips, magenta borders, yellow Bar, black ink on white paper. `SETENV look ice8` (also `ql8`, `mode8`), the chooser, Win+L, the Bar's look button and the Neo menu (order: Neo Silver, ICE Look, ICE 8, Roots). The boot screen uses the ICE colours for it. Inspired by: Sinclair QL MODE 8 (1984).
 - **QL gadgets** (Q5): in both ICE looks the title strip carries flat square gadgets drawn the QL way: **Move** (four arrows, left; dragging the title moves), **Esc** (cross on a solid square), **Sleep** (zZ, to the Bar) and the screen box at the right, and a **Resize** corner mark at the bottom right. Same places and clicks as in every look. Inspired by: the QJump Pointer Environment's Move, Resize, Sleep and Esc (Sinclair QL, 1986).
-- **RESET** (Q12): in the ICE looks a small square in the strip colour sits on the Bar left of Dijana; a click opens a QL information window *RESET: Restart, Shut down, Cancel*. Ctrl+Neo+Neo stays as in every look. The optional *F1 Desk / F2 Neo DOS* start question is not done (off by default anyway). Inspired by: the reset button on the side of the Sinclair QL (1984).
+- **RESET** (Q12): in the ICE looks a small square in the strip colour sits on the Bar left of Dijana; a click opens a QL information window *RESET: Restart, Shut down, Cancel*. Ctrl+Win+Win stays as in every look. The optional *F1 Desk / F2 Neo DOS* start question is not done (off by default anyway). Inspired by: the reset button on the side of the Sinclair QL (1984).
 - Not done: the **Neo QL font** stays in step 267, with the stipples and sounds.
 
 **Step 442, `AVAIL` the Amiga way.** `AVAIL` now starts with one table: **VRAM** (the CHIP of today), **RAM** (the FAST) and **DISK** (`DH0:`), each with available, in use and maximum in MiB, then every volume as before. `AVAIL VRAM` (or `CHIP`, `FAST`, `DISK`) shows one row, `AVAIL FUN` adds a wink line (*Plenty of CHIP and FAST left, the Guru stays asleep.*). The kernel notes the first graphics card at boot (class 0x03) and its largest memory BAR, the part of the VRAM the processor can reach; kernel call 28 with `which = 7` (`HW_VIDEO`). Honest limit: on the Arc B580 without Resizable BAR this is 256 MiB, not the card's 12 GB; the whole card comes with its own driver (Neo RTG, steps 333 to 336). The screen in use is the boot loader's framebuffer. `MEM` keeps its GB and percent. Inspired by: AmigaDOS `AVAIL` (Commodore, 1985).
@@ -2873,7 +2873,7 @@ the Threadripper now; their demos and videos come at a milestone.
   title bar with white words, the teal desk, navy selection. No gloss.
 - **Clear Grey** (after MATE and GNOME 2 with Clearlooks, E1): light grey
   faces, a green-grey selection, a calm green desk.
-- They join the round of looks: Neo+L (Win+L), the look button on the Bar and
+- They join the round of looks: Win+L (Win+L), the look button on the Bar and
   Neo menu › Look go Neo Silver › ICE › ICE 8 › Roots › Grey Office › Clear
   Grey; the look chooser (`LOOKMENU`, step 148) offers them as 5 and 6. The
   boot screen shows them in Neo Silver's colours for now.

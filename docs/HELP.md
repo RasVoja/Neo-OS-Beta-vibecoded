@@ -57,7 +57,7 @@ Every help page is written once, in Markdown, in English and in Serbian (`help/e
 
 The owner's goal: help and search that are **more interactive, more attractive and more intuitive**, easy for beginners, and work at the level of the **whole OS**, not only inside the documentation.
 
-- **One search box for everything.** Neo+Space (the command palette) and the search field of the Help program look in one local index (Find): help pages, **menu items of the open program**, **Settings pages**, programs, Neo DOS commands, your files and the "If you are coming from…" pages. Results are grouped by kind: *Do it* (a setting or menu command, opened in place), *Learn it* (a help page), *Watch it* (a short video), *Open it* (a file or program).
+- **One search box for everything.** Win+Space (the command palette) and the search field of the Help program look in one local index (Find): help pages, **menu items of the open program**, **Settings pages**, programs, Neo DOS commands, your files and the "If you are coming from…" pages. Results are grouped by kind: *Do it* (a setting or menu command, opened in place), *Learn it* (a help page), *Watch it* (a short video), *Open it* (a file or program).
 - **Ask in your own words, in your own system's words.** Typing *Control Panel*, *Start menu*, *Finder*, *Workbench*, *Prefs* or *LOAD ""* finds the Neo thing that does the same job, with a line that says so (*In NBPOS this is Settings*). Works offline; spelling mistakes and Latin, Cyrillic or English words are all understood.
 - **"Show me" from every result.** A result that is a place on screen can be pointed at: a frame pulses around the real control, one step at a time, and the user clicks it themselves. It never clicks for the user.
 - **Try it safely.** Tutorial steps that change something run in a small practice folder, so a beginner cannot spoil real documents while learning.
@@ -78,8 +78,8 @@ Pages that make the move easier: they show **what is the same, what is different
 
 | Coming from | What the page shows |
 | --- | --- |
-| **Windows** | Start menu → Neo menu and Neo+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → Time Traveller |
-| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Neo+Space; Time Machine → Time Traveller; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
+| **Windows** | Start menu → Neo menu and Win+Space; taskbar → the Bar; Explorer → Cabinet; Control Panel → Settings; Ctrl+Alt+Del → Caretaker; drive letters → named volumes (`DH0:`, `USB0:`); File History → Time Traveller |
+| **macOS and classic Mac OS** | The menu bar at the top stays; Finder → Cabinet; Spotlight → Win+Space; Time Machine → Time Traveller; First Desk theme for System 7 fans ([CLASSIC-MAC.md](CLASSIC-MAC.md)) |
 | **Linux** | The Linux box for your programs (Flatpak); the shell → Neo DOS or the Linux shell; where `~/.config` went (`ENV:`); packages → Treasury |
 | **AmigaOS, MorphOS, AROS** | Workbench → the Desk; CLI and Shell → Neo DOS with the same commands; Ctrl+Amiga+Amiga → **Shift+Alt+Alt** (soft reset), hard reset left Shift + right Shift + Esc; assigns, `ENV:`/`ENVARC:`, screens and screen drag; the Workbench and Ambient looks ([AMIGA.md](AMIGA.md), [MORPHOS.md](MORPHOS.md), [THEMES.md](THEMES.md)) |
 | **Sinclair QL, ZX Spectrum, Commodore 64 and 128** | Neo BASIC from SuperBASIC and NextBASIC, `LOAD`/`SAVE` habits, the ICE, Spectrum and GEOS looks, emulators in Arcade ([NEO-BASIC.md](NEO-BASIC.md), [THEMES.md](THEMES.md)) |
