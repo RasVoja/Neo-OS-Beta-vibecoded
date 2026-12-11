@@ -1,4 +1,4 @@
-//! The Installer's first slices and dual boot (steps 229 to 232 and 658).
+//! The Installer's first slices and dual boot (steps 229 to 232 and 673).
 //!
 //! - **229 `HWCHECK`** (*This computer*): every PCI device with a green,
 //!   amber or red mark: works, needs a driver or firmware (or a BIOS
@@ -14,7 +14,7 @@
 //! - **232 `DRIVERS`**: what each amber device needs, what it is based on,
 //!   its licence, source and size; nothing is downloaded. `DRIVERS SAVE`
 //!   writes the list to DH0: (*Send this list*, by hand).
-//! - **658 `DUALBOOT`**: which systems the EFI system partition starts
+//! - **673 `DUALBOOT`**: which systems the EFI system partition starts
 //!   (Windows Boot Manager, Linux loaders, Neo), the three ways to start
 //!   Neo without F11, and `DUALBOOT SCRIPT`, a Windows script that puts Neo
 //!   into the Windows boot menu (Secure Boot off) or into the firmware's
@@ -398,7 +398,7 @@ pub fn drivers(shell: &Shell, arg: &str) {
     }
 }
 
-// ---- The disk map (steps 230, 231, 658) ----
+// ---- The disk map (steps 230, 231, 673) ----
 
 #[derive(Clone, Copy, Default)]
 struct Part {
@@ -896,7 +896,7 @@ impl Plan {
 /// adds an entry and remembers its id in Neo's own folder, so
 /// `neo-dual-boot.cmd remove` takes it away again.
 const WINDOWS_SCRIPT: &str = "@echo off\r
-rem Neo Boing Platinum OS: start Neo without F11 (step 658, docs/INSTALLER.md).\r
+rem Neo Boing Platinum OS: start Neo without F11 (step 673, docs/INSTALLER.md).\r
 rem Run as administrator. Windows' own boot files are never changed.\r
 rem   neo-dual-boot.cmd          adds Neo (Windows boot menu or firmware list)\r
 rem   neo-dual-boot.cmd restart  restarts into Neo once\r
@@ -943,7 +943,7 @@ echo The Neo entry is gone; Windows boots as before.\r
 mountvol S: /D\r
 ";
 
-/// DUALBOOT [SCRIPT] (step 658): the systems found and the ways to start
+/// DUALBOOT [SCRIPT] (step 673): the systems found and the ways to start
 /// Neo without the firmware's boot key (F11, F8, F12).
 pub fn dualboot(shell: &Shell, arg: &str) {
     if arg.trim().eq_ignore_ascii_case("script") {

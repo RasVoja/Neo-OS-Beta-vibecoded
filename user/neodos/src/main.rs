@@ -5280,7 +5280,7 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // INSTALL PLAN [BESIDE|WHOLE <disk>] (step 231): a dry run.
         install::install(shell, arg);
     } else if is("dualboot") {
-        // DUALBOOT [SCRIPT] (step 658): Windows and Linux beside Neo.
+        // DUALBOOT [SCRIPT] (step 673): Windows and Linux beside Neo.
         install::dualboot(shell, arg);
     } else if is("access") || is("pristup") {
         // ACCESS (steps 150 to 154): accessibility in one place.

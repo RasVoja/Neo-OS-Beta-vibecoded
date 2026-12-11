@@ -56,7 +56,7 @@ About **10 person-months**: hardware check 2, partition engine 3, installer scre
 
 **Unique feature 20** ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)): the installer shows its whole plan in plain sentences and keeps an undo record that removes only what it added.
 
-## Dual boot with Windows and Linux, without F11 (step 658, 11 December 2026)
+## Dual boot with Windows and Linux, without F11 (step 673, 11 December 2026)
 
 The owner asked (11 December 2026): *"Maximum dual boot support with Windows and Linux. With Linux it is easy, GRUB usually finds it. Windows 11 does not allow a GRUB rewrite: can we add ourselves to its boot menu, so it is not Select Boot from BIOS/F11?"*
 

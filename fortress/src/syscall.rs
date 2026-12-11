@@ -704,7 +704,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         31 => Some(crate::syscheck::chain_text()),
         32 => Some(task_words(&args())),
         33 => Some(crate::sensors::text()),
-        // The disk map for the installer and dual boot (steps 230, 231, 658).
+        // The disk map for the installer and dual boot (steps 230, 231, 673).
         34 => Some(crate::mounts::disk_map()),
         _ => None,
     };

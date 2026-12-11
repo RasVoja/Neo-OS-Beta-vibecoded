@@ -1719,7 +1719,7 @@ PY
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
-    # Steps 229 to 232 and 658 (11 December 2026): a Windows PC's NVMe
+    # Steps 229 to 232 and 673 (11 December 2026): a Windows PC's NVMe
     # disk (GPT: EFI with the Windows Boot Manager and an Ubuntu shim, MSR,
     # NTFS, then 19.8 GiB free): HWCHECK, DRIVERS, PART, INSTALL PLAN (a
     # dry run), DUALBOOT and its Windows script. Nothing is written to it.

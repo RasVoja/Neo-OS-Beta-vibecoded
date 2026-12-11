@@ -473,7 +473,7 @@ pub fn dismount(args: &str) -> String {
     }
 }
 
-/// The disks for the installer (steps 230, 231 and 658): the disk another
+/// The disks for the installer (steps 230, 231 and 673): the disk another
 /// system lives on and the other NVMe namespaces (USB sticks are not
 /// install targets).
 fn install_disks() -> Vec<(Dev, String)> {
@@ -537,7 +537,7 @@ fn esp_systems(part: blockdev::Part) -> Vec<String> {
     out
 }
 
-/// The disk map for the installer (HW 34, steps 230, 231 and 658), one
+/// The disk map for the installer (HW 34, steps 230, 231 and 673), one
 /// record a line, for programs to read:
 ///   disk <name> <bytes> <table> <sector size>
 ///   part <number> <first byte> <bytes> <file system> <kind>

@@ -56,7 +56,7 @@ Oko **10 čovek-meseci**: pregled hardvera 2, mašina za particije 3, ekrani ins
 
 **Jedinstvena funkcija 20** ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)): instaler pokazuje ceo plan običnim rečenicama i čuva zapis za vraćanje koji uklanja samo ono što je dodao.
 
-## Dual boot sa Windowsom i Linuxom, bez F11 (korak 658, 11. decembar 2026)
+## Dual boot sa Windowsom i Linuxom, bez F11 (korak 673, 11. decembar 2026)
 
 Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Windowsom i Linuxom. Sa Linuxom je lako, GRUB obično prepozna. Windows 11 ne dozvoljava GRUB rewrite, da li je moguće dodati se u njegov boot meni, da ne bude Select Boot from BIOS/F11?"*
 

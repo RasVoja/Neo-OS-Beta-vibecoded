@@ -73,7 +73,7 @@ menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm res
     boot
 }
 
-# Dual boot (step 658): the other systems on this PC's disks, found by
+# Dual boot (step 673): the other systems on this PC's disks, found by
 # their UEFI loaders, so the firmware's boot key (F11, F8, F12) is not
 # needed. UEFI only; nothing on any disk is changed. Windows' own loader
 # is signed, so this works with Secure Boot too.

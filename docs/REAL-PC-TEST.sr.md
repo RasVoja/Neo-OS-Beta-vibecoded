@@ -598,7 +598,7 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
-## 4ao. Ovaj računar, drajveri, particije, plan instalacije, dual boot sa Windowsom i Linuxom, pristupačnost (11. decembar 2026, koraci 229 do 232, 658, 150 do 154)
+## 4ao. Ovaj računar, drajveri, particije, plan instalacije, dual boot sa Windowsom i Linuxom, pristupačnost (11. decembar 2026, koraci 229 do 232, 673, 150 do 154)
 
 Stik ne treba (pomaže za stavke 9 i 10). **Ništa sa ove liste ne piše na tvoj NVMe disk**: PART, INSTALL PLAN i DUALBOOT samo čitaju. Traje oko 15 minuta.
 

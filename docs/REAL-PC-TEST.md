@@ -598,7 +598,7 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
-## 4ao. This computer, drivers, partitions, the install plan, dual boot with Windows and Linux, accessibility (11 December 2026, steps 229 to 232, 658, 150 to 154)
+## 4ao. This computer, drivers, partitions, the install plan, dual boot with Windows and Linux, accessibility (11 December 2026, steps 229 to 232, 673, 150 to 154)
 
 No stick needed (one helps for items 9 and 10). **Nothing in this list writes to your NVMe disk**: PART, INSTALL PLAN and DUALBOOT only read. Takes about 15 minutes.
 

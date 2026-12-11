@@ -469,7 +469,7 @@ pub const HW_TASK_ACT: u64 = 32;
 /// `which` for `hardware`: the processor's temperature, its limit and the
 /// last hour (step 208), first line `record temp=<tenths> crit= hour=`.
 pub const HW_SENSORS: u64 = 33;
-/// The disk map for the Installer and dual boot (steps 230, 231 and 658):
+/// The disk map for the Installer and dual boot (steps 230, 231 and 673):
 /// `disk`, `part` and `esp` records, one a line; nothing is written.
 pub const HW_DISKMAP: u64 = 34;
 
