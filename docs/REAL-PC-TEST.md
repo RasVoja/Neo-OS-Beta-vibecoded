@@ -598,6 +598,30 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4aq. Update in place, SATA disks, a whole empty disk, Neo kept first, setting versions, Time Traveller, captions, window buttons (11 December 2026, steps 684 to 688, 277, 278, 361, 362, 159)
+
+**Items 1 to 4 write to your disk** (only `\EFI\neo\`, after Neo was installed with 4ap). Before you start: **write down the BitLocker recovery key**. Takes about 25 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | With Neo installed from S-162 (4ap): start **this** ISO (or the Secure Boot image) from the stick, `INSTALL CHECK` | the files *differ from this system* (an older Neo is installed) |
+| 2 | `INSTALL UPDATE NVMe` | one line per file *updated*, *Read back: every updated file's SHA-256 matches*, *Neo on NVMe is updated ... Your files on DH0: and the partitions were not touched*; photo |
+| 3 | Take the stick out, restart | the installed Neo starts, now this version (`VERSION`, About); your `DH0:proba.txt` from 4ap is still there |
+| 4 | From now on, for every new ISO: steps 1 to 3 again, no new installation | the same |
+| 5 | `HWCHECK` | the two SATA controllers (cf:00.0, d0:00.0) are *[OK] SATA (AHCI): Fortress driver* |
+| 6 | `BOOTLOG sata`, then `MOUNT` | *SATA0: port N, "<model>", ... read only* for each SATA disk; their partitions listed; photo |
+| 7 | `MOUNT USB0 SATA0 1` (a partition with FAT, exFAT or NTFS), `DIR USB0:` | its files; nothing is written |
+| 8 | `DUALBOOT KEEP ON`, restart twice | *Neo is first in the firmware's list*; Neo starts by itself both times |
+| 9 | `SETENV SAVE boja plava`, `SETENV SAVE boja crvena`, `ENVARC VERSIONS boja`, `ENVARC RESTORE boja 1`, `GETENV boja` | version 1 *plava*; then *plava* is back |
+| 10 | `BACKUP USB0:` with a stick in (or `BACKUP RAM:`) | *Backup: USB0:neo-....timetrip (N files, ... KiB)* |
+| 11 | `ECHO drugo > DH0:proba.txt`, `RESTORE USB0:` | *changed proba.txt*; *Nothing was written. To bring it back, type the backup's date too: ... DO YYYY-MM-DD* |
+| 12 | `RESTORE USB0: DO <that date>`, `TYPE DH0:proba.txt` | *Brought back ... Return ticket: RESTORE DH0:return.timetrip DO ...*; the old text again |
+| 13 | `ACCESS CAPTIONS ON`, `SOUND FRULA` | a note on the desk *Sound: the frula*, as well as the sound |
+| 14 | Any window: the three boxes at the top right | from the left **minimize, maximize, close**; maximize fills the desk (no black screen), a second click puts it back; Win+F still makes a screen of its own |
+| 15 | `THEME SHOW` with Roots on | *the Neo Silver template as JSON (the look on now: roots)* |
+
+Same as a list: 1) start the new ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (photo); 3) restart: new version, files kept; 4) every new ISO the same; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (photo); 7) MOUNT USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS and RESTORE; 10) BACKUP; 11) RESTORE preview; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14) window buttons; 15) THEME SHOW.
+
 ## 4ap. The Installer writes: Neo on your disk beside Windows, the UEFI entry, start from the disk, undo (11 December 2026, steps 674 to 683)
 
 **This list writes to your NVMe disk** (only items 6 and later, and only after you type the disk's name). Before you start: in Windows, make a backup you trust, and if BitLocker is on (`manage-bde -status` in an administrator window, or Settings › Privacy & security › Device encryption) **write down the BitLocker recovery key** or suspend BitLocker for one restart (`manage-bde -protectors -disable C: -RebootCount 3`). Starting Windows through another loader can make BitLocker ask for its key once. Make room first: Windows Disk Management › C: › *Shrink Volume* by 64 GB (16 GB at least). Takes about 30 minutes.

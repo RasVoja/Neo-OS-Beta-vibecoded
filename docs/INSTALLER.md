@@ -117,6 +117,14 @@ The owner asked (11 December 2026): *"Maximum dual boot support with Windows and
 
 **Inspired by (platform, year):** the Haiku Installer (2000s), Ubuntu's *Install alongside* (2009), GPT fdisk (2009), efibootmgr (Linux, 2001), `bcdedit` (Windows Vista, 2007), rEFInd (2012), Boot Camp (macOS, 2006).
 
+## SATA disks, a whole empty disk, `DUALBOOT KEEP` and `INSTALL UPDATE` (steps 684 to 688, 11 December 2026)
+
+- **SATA disks** (684, 685): `PART` and `MOUNT` show `SATA0`, `SATA1`...; `INSTALL DO SATA0` installs there like on the NVMe disk, and the installed Neo finds its partition on either.
+- **A whole empty disk** (686): `INSTALL PLAN WHOLE <disk>`, then `INSTALL DO WHOLE <disk>`. Only a disk with no partitions: Neo makes a new GPT, an EFI partition (512 MiB, FAT32) and the Neo partition. A disk with partitions is refused; delete them yourself first (Windows Disk Management or gdisk).
+- **Neo kept first** (687): `DUALBOOT KEEP ON`; every start puts Neo back at the top of the firmware's list if Windows moved it.
+- **Update in place** (688): start the newer ISO or Secure Boot image from the stick, then `INSTALL UPDATE NVMe` (or `SATA0`). Only `\EFI\neo\` changes; your files on DH0: and the partitions stay. No new installation for every new ISO.
+- Not yet tested on a real PC.
+
 ## Renewal, the Grunch way: one window, one button (added 29 November 2026)
 
 Renewal (signed A/B updates with one-click return) already exists in the plan. This gives it a face that anyone can use:

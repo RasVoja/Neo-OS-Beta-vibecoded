@@ -762,7 +762,8 @@ fn click_test() -> (bool, alloc::string::String) {
     // Its minimize box (a bar in a square) minimizes it: the desk shows again where it was, and
     // its button turns grey. A click on the button brings it back, the
     // disc still amber.
-    ok &= mouse_to(570 + 162, 340 + 14, 1) && mouse_to(570 + 162, 340 + 14, 0);
+    // (Minimize, maximize, close from the left since the S-162 report.)
+    ok &= mouse_to(570 + 138, 340 + 14, 1) && mouse_to(570 + 138, 340 + 14, 0);
     let mut minimized = wait_until(100, || px(721, 470) == px(5, 470) && px(190, bar_y - 8) == 0xECECEA);
     ok &= mouse_to(230, bar_y, 1) && mouse_to(230, bar_y, 0);
     minimized &= wait_until(100, || px(dx, dy) == 0xC86F00 && px(190, bar_y - 8) == 0x0D6F78);

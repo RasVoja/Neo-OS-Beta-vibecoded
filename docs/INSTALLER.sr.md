@@ -117,6 +117,14 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 
 **Inspirisano (platforma, godina):** Haiku Installer (2000-te), Ubuntu *Install alongside* (2009), GPT fdisk (2009), efibootmgr (Linux, 2001), `bcdedit` (Windows Vista, 2007), rEFInd (2012), Boot Camp (macOS, 2006).
 
+## SATA diskovi, ceo prazan disk, `DUALBOOT KEEP` i `INSTALL UPDATE` (koraci 684 do 688, 11. decembar 2026)
+
+- **SATA diskovi** (684, 685): `PART` i `MOUNT` pokazuju `SATA0`, `SATA1`...; `INSTALL DO SATA0` instalira tamo kao na NVMe disk, a instalirani Neo nalazi svoju particiju na bilo kom.
+- **Ceo prazan disk** (686): `INSTALL PLAN WHOLE <disk>`, pa `INSTALL DO WHOLE <disk>`. Samo disk bez particija: Neo pravi novi GPT, EFI particiju (512 MiB, FAT32) i Neo particiju. Disk sa particijama se odbija; obriši ih sam pre toga (Windows Upravljanje diskovima ili gdisk).
+- **Neo ostaje prvi** (687): `DUALBOOT KEEP ON`; svaki start vraća Neo na vrh spiska firmvera ako ga je Windows pomerio.
+- **Osvežavanje u mestu** (688): pokreni noviji ISO ili Secure Boot sliku sa stika, pa `INSTALL UPDATE NVMe` (ili `SATA0`). Menja se samo `\EFI\neo\`; tvoji fajlovi na DH0: i particije ostaju. Nema nove instalacije za svaki novi ISO.
+- Još nije provereno na pravom računaru.
+
 ## Obnova na Grunch način: jedan prozor, jedno dugme (dodato 29. novembra 2026)
 
 Obnova (potpisana A/B ažuriranja sa povratkom jednim klikom) već postoji u planu. Ovo joj daje lice koje svako može da koristi:

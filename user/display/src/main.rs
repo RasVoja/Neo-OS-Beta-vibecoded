@@ -1871,7 +1871,26 @@ fn row_item(r: usize) -> usize {
     MENU_ORDER[r]
 }
 fn menu_at() -> Rect {
-    (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), 300, ITEM_H * MENU_ITEMS.len() as i32 + 8)
+    (4, desk_h() - 41 - 4 - (ITEM_H * MENU_ITEMS.len() as i32 + 8), menu_w(), ITEM_H * MENU_ITEMS.len() as i32 + 8)
+}
+
+/// The Neo menu as wide as its longest item (the owner's S-162 report:
+/// in both languages the items were cut off), at least 300 pixels.
+fn menu_w() -> i32 {
+    let both = lang::get() == lang::BOTH;
+    let longest = (0..MENU_ITEMS.len())
+        .map(|i| {
+            let (sr, en) = (menu_word(i, MENU_ITEMS[i].0), MENU_ITEMS[i].1);
+            let a = sr.as_str().chars().count();
+            if both {
+                a + 3 + en.chars().count()
+            } else {
+                a.max(en.chars().count())
+            }
+        })
+        .max()
+        .unwrap_or(0) as i32;
+    (longest * 8 + 34).max(300).min(desk_w() - 8)
 }
 static MENU_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
@@ -2024,7 +2043,33 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
         ],
     ),
 ];
-const MBAR_MENU_W: i32 = 320;
+/// The narrowest a pulled-down menu is.
+const MBAR_MENU_W: i32 = 200;
+
+/// A pulled-down menu as wide as its longest item, in the language shown
+/// (both languages make it wider; the owner's S-162 report: items were cut
+/// off at 320 pixels), never past the right edge of the desk.
+fn mbar_menu_w(t: usize) -> i32 {
+    let both = lang::get() == lang::BOTH;
+    let longest = MBAR[t]
+        .1
+        .iter()
+        .map(|a| {
+            let (sr, en) = mbar_words(*a);
+            let (a, b) = (sr.as_str().chars().count(), en.chars().count());
+            if both {
+                a + 3 + b
+            } else if lang::one(sr.as_str(), en).is_some_and(|t| t.as_str() == en) {
+                b
+            } else {
+                a
+            }
+        })
+        .max()
+        .unwrap_or(0) as i32;
+    let (x, _) = mbar_title_x(t);
+    (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - x - 8)
+}
 
 fn mbar_on() -> bool {
     MBAR_ON.load(Ordering::Relaxed)
@@ -2065,7 +2110,7 @@ fn mbar_title_at((px, py): (i32, i32)) -> Option<usize> {
 /// The pulled-down menu's place (with its shadow).
 fn mbar_menu_at(t: usize) -> Rect {
     let (x, _) = mbar_title_x(t);
-    (x, MBAR_H, MBAR_MENU_W + 4, ITEM_H * MBAR[t].1.len() as i32 + 8 + 5)
+    (x, MBAR_H, mbar_menu_w(t) + 4, ITEM_H * MBAR[t].1.len() as i32 + 8 + 5)
 }
 
 /// The bar and, if one is open, its menu: what to draw again.
@@ -2080,7 +2125,7 @@ fn mbar_area() -> Rect {
 fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
     let (x, y, _, _) = mbar_menu_at(t);
     let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + MBAR_MENU_W).contains(&px) && py >= y + 4).then(|| MBAR[t].1.get(i as usize).copied()).flatten()
+    ((x..x + mbar_menu_w(t)).contains(&px) && py >= y + 4).then(|| MBAR[t].1.get(i as usize).copied()).flatten()
 }
 
 fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
@@ -2224,7 +2269,17 @@ const WINDOW_CTX: [(&str, &str); 5] = [
     // Step 228: iconify, as AmigaOS 4 and MorphOS do.
     ("Ikona na radnom stolu", "Iconify to the desk"),
 ];
-const CTX_W: i32 = 240;
+const CTX_W_ONE: i32 = 240;
+
+/// The right-click menu's width: wider when it shows both languages.
+
+fn ctx_w() -> i32 {
+    if lang::get() == lang::BOTH {
+        (CTX_W_ONE * 7 / 4).min(desk_w() - 8)
+    } else {
+        CTX_W_ONE
+    }
+}
 
 /// The window the open menu belongs to (its `seq`), or None for the desk.
 fn ctx_window() -> Option<u32> {
@@ -2243,9 +2298,9 @@ fn ctx_len() -> usize {
 /// above the Bar.
 fn ctx_at() -> Rect {
     let h = ITEM_H * ctx_len() as i32 + 8;
-    let x = CTX_X.load(Ordering::Relaxed).min(desk_w() - CTX_W - 8).max(0);
+    let x = CTX_X.load(Ordering::Relaxed).min(desk_w() - ctx_w() - 8).max(0);
     let y = CTX_Y.load(Ordering::Relaxed).min(desk_h() - 41 - h - 8).max(0);
-    (x, y, CTX_W + 4, h + 5)
+    (x, y, ctx_w() + 4, h + 5)
 }
 
 /// Opens the right-click menu at `p`, for the desk or a window.
@@ -2260,7 +2315,7 @@ fn ctx_open((px, py): (i32, i32), window: Option<u32>) {
 fn ctx_item((px, py): (i32, i32)) -> Option<usize> {
     let (x, y, _, _) = ctx_at();
     let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + CTX_W).contains(&px) && py >= y + 4 && (i as usize) < ctx_len()).then_some(i as usize)
+    ((x..x + ctx_w()).contains(&px) && py >= y + 4 && (i as usize) < ctx_len()).then_some(i as usize)
 }
 
 fn ctx_menu(s: &Screen) {
@@ -2268,7 +2323,7 @@ fn ctx_menu(s: &Screen) {
         return;
     }
     let (x, y, _, h) = ctx_at();
-    let (w, h) = (CTX_W, h - 5);
+    let (w, h) = (ctx_w(), h - 5);
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
