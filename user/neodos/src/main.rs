@@ -2166,6 +2166,66 @@ fn gfx_profile(want: &str) {
     );
 }
 
+/// The first 512 bytes of up to 64 files, for IOSTAT BATCH.
+static mut BATCH_BUF: [u8; 64 * 512] = [0; 64 * 512];
+
+/// IOSTAT BATCH (step 299): opens up to 64 files of BOOT:, asks all their
+/// sizes in one call and reads the first 512 bytes of each in a second
+/// call, where one call a file would have taken twice as many. Inspired
+/// by: io_uring (Linux 5.1, 2019), the Amiga's asynchronous DoIO/SendIO
+/// (1985).
+fn io_batch_demo() {
+    let mut handles = [0 as Handle; 64];
+    let mut n = 0;
+    let mut name = [0u8; 128];
+    let mut index = 0;
+    while n < handles.len() {
+        let Ok(len) = neo_rt::list(VOLUMES[0].1, index, &mut name) else { break };
+        index += 1;
+        let Ok(text) = core::str::from_utf8(&name[..len.min(name.len())]) else { continue };
+        if let Ok(h) = neo_rt::open(VOLUMES[0].1, text) {
+            handles[n] = h;
+            n += 1;
+        }
+    }
+    if n == 0 {
+        println!("IOSTAT BATCH: no files on BOOT:.");
+        return;
+    }
+    let mut entries = [neo_rt::IoEntry::default(); 64];
+    for k in 0..n {
+        entries[k] = neo_rt::IoEntry::size(handles[k]);
+    }
+    let sized = neo_rt::io_batch(&mut entries[..n]);
+    let total: i64 = entries[..n].iter().map(|e| e.result.max(0) as i64).sum();
+    // Safe: Neo DOS runs one command at a time; nothing else uses it.
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(BATCH_BUF) };
+    for (k, chunk) in buf.chunks_mut(512).take(n).enumerate() {
+        entries[k] = neo_rt::IoEntry::read(handles[k], chunk, 0);
+    }
+    let read = neo_rt::io_batch(&mut entries[..n]);
+    let got: i64 = entries[..n].iter().map(|e| e.result.max(0) as i64).sum();
+    let bad = entries[..n].iter().filter(|e| e.result < 0).count();
+    for h in &handles[..n] {
+        let _ = neo_rt::close(*h);
+    }
+    match (sized, read) {
+        (Ok(_), Ok(_)) => {
+            println!(
+                "IOSTAT BATCH: {} files of BOOT: ({} KiB), sizes in 1 call, first 512 bytes of each ({} bytes) in 1 call: 2 calls instead of {}.",
+                n,
+                (total as u64).div_ceil(1024),
+                got,
+                2 * n
+            );
+            if bad > 0 {
+                println!("{} entries came back with an error.", bad);
+            }
+        }
+        (Err(e), _) | (_, Err(e)) => println!("IOSTAT BATCH: the kernel said {:?}", e),
+    }
+}
+
 /// FSCHECK [DH0:] (step 339): every file on the disk checked against
 /// the CRC-32 its header carries. Inspired by: DiskDoctor (Amiga, 1985),
 /// ZFS scrub (2005).
@@ -2606,7 +2666,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast, MEM NUMA the memory nodes, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the processes, EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU OFF (or ON) keeps it to one line.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2629,7 +2689,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom, MEM NUMA čvorovi memorije, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) procesi, EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU OFF (ili ON) ga svodi na jedan red.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -4981,6 +5041,14 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         print_hw(neo_rt::HW_NUMA);
     } else if is("mem") {
         mem();
+    } else if (is("iostat") || is("diskspeed")) && !arg.trim().is_empty() {
+        // IOSTAT BATCH (step 299): many reads in one call.
+        let a = arg.trim();
+        if a.eq_ignore_ascii_case("batch") || a.eq_ignore_ascii_case("ring") {
+            io_batch_demo();
+        } else {
+            println!("IOSTAT [BATCH]  (what every disk did; BATCH reads every BOOT: file in one call)");
+        }
     } else if is("iostat") || is("diskspeed") {
         // IOSTAT (step 303): what every disk did, its speed and path.
         print_hw(neo_rt::HW_IOSTAT);

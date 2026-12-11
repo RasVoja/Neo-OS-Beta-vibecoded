@@ -41,6 +41,17 @@ static COUNT: [[AtomicU64; 6]; KINDS] = {
     [ROW, ROW, ROW, ROW]
 };
 
+/// Batches (step 299): calls, entries, bytes, microseconds.
+static BATCH: [AtomicU64; 4] = [AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0)];
+
+/// One `io_batch` call of `entries` requests that moved `bytes`.
+pub fn batch(entries: u64, bytes: u64, since: u64) {
+    BATCH[0].fetch_add(1, Ordering::Relaxed);
+    BATCH[1].fetch_add(entries, Ordering::Relaxed);
+    BATCH[2].fetch_add(bytes, Ordering::Relaxed);
+    BATCH[3].fetch_add(now().saturating_sub(since), Ordering::Relaxed);
+}
+
 /// Microseconds since the start, for timing a request (0 where there is
 /// no such clock yet).
 pub fn now() -> u64 {
@@ -121,6 +132,17 @@ pub fn listing() -> String {
         for line in crate::nvme::namespace_lines() {
             let _ = writeln!(s, "{}", line);
         }
+    }
+    let calls = BATCH[0].load(Ordering::Relaxed);
+    if calls > 0 {
+        let _ = writeln!(
+            s,
+            "I/O batches (step 299): {} call{} carried {} requests, {}.",
+            calls,
+            if calls == 1 { "" } else { "s" },
+            BATCH[1].load(Ordering::Relaxed),
+            bytes_text(BATCH[2].load(Ordering::Relaxed))
+        );
     }
     let (n, max, hits, misses) = crate::blockdev::cache_stats();
     let pct = (hits * 100).checked_div(hits + misses).unwrap_or(0);

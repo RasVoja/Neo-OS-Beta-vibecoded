@@ -218,6 +218,48 @@ pub fn read(file: Handle, buf: &mut [u8], offset: u64) -> Result<usize, Error> {
     check(unsafe { syscall(11, file, buf.as_mut_ptr() as u64, buf.len() as u64, offset) }).map(|n| n as usize)
 }
 
+/// One request of an I/O batch (step 299), 32 bytes as the kernel reads it.
+#[repr(C)]
+#[derive(Clone, Copy, Default, Debug)]
+pub struct IoEntry {
+    /// 0 nothing, `IO_READ` or `IO_SIZE`.
+    pub op: u32,
+    pub handle: u32,
+    pub offset: u64,
+    pub buf: u64,
+    pub len: u32,
+    /// Filled in: bytes read or the size, or negative: -1 bad handle, -2
+    /// bad pointer, -3 unknown op.
+    pub result: i32,
+}
+
+pub const IO_READ: u32 = 1;
+pub const IO_SIZE: u32 = 2;
+
+impl IoEntry {
+    /// Read up to `buf.len()` bytes of `file` from `offset` into `buf`.
+    pub fn read(file: Handle, buf: &mut [u8], offset: u64) -> IoEntry {
+        IoEntry {
+            op: IO_READ,
+            handle: file as u32,
+            offset,
+            buf: buf.as_mut_ptr() as u64,
+            len: buf.len().min(u32::MAX as usize) as u32,
+            result: 0,
+        }
+    }
+    /// The size of `file`.
+    pub fn size(file: Handle) -> IoEntry {
+        IoEntry { op: IO_SIZE, handle: file as u32, ..Default::default() }
+    }
+}
+
+/// Sends up to 64 requests in one call (step 299, in the manner of
+/// io_uring); each entry's `result` is filled in.
+pub fn io_batch(entries: &mut [IoEntry]) -> Result<usize, Error> {
+    check(unsafe { syscall(48, entries.as_mut_ptr() as u64, entries.len() as u64, 0, 0) }).map(|n| n as usize)
+}
+
 /// Name of file number `index` in the directory, written into `buf`;
 /// returns the full name length (the name may have been cut), or NotFound
 /// past the last file.

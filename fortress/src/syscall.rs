@@ -39,6 +39,14 @@
 //! | 43  | shut_down | key focus (or console) handle, 0 off / 1 restart | 0     |
 //! | 46  | file_time | directory handle, name ptr, length | seconds since 1970 (0: no dates) |
 //! | 47  | grab      | console handle, 0 picture / 1 record / 2 stop / 3 status, plan | see `grab` |
+//! | 48  | io_batch  | entries ptr, count (1-64)       | entries done           |
+//!
+//! `io_batch` (step 299) carries many requests in one call, in the manner
+//! of io_uring: each entry is 32 bytes, `op` (u32: 0 nothing, 1 read, 2
+//! size), `handle` (u32, a file handle), `offset` (u64), `buf` (u64),
+//! `len` (u32) and `result` (i32), which the kernel fills in: bytes read
+//! or the size, or a negative error (-1 bad handle, -2 bad pointer, -3
+//! unknown op). One bad entry does not stop the others.
 //!
 //! `shut_down` asks the console's program (Neo DOS) to end, as if ENDCLI
 //! were typed: it puts an end-of-input byte (0x04) in the console input,
@@ -238,6 +246,7 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         45 => Ok(crate::clock::unix_seconds()),
         46 => file_time(a0, a1, a2),
         47 => grab(a0, a1, a2),
+        48 => io_batch(a0, a1),
         43 => match sched::with_current_process(|p| p.kind(a0)).flatten() {
             Some(Kind::KeyFocus) => {
                 // 1 = restart, 2 = restart through the BIOS (no warm jump).
@@ -460,6 +469,51 @@ fn read(handle: u64, buf: u64, len: u64, offset: u64) -> Result<u64, u64> {
     // Checked above: mapped, writable and the program's own.
     unsafe { core::ptr::copy_nonoverlapping(data.as_ptr().add(from), buf as *mut u8, n) };
     Ok(n as u64)
+}
+
+/// Step 299: many requests in one call (see the table above).
+fn io_batch(entries: u64, count: u64) -> Result<u64, u64> {
+    const ENTRY: u64 = 32;
+    if count == 0 || count > 64 {
+        return Err(ERR_DENIED);
+    }
+    if !range_ok(entries, count * ENTRY, true) {
+        return Err(ERR_BAD_POINTER);
+    }
+    let t = crate::iostat::now();
+    let mut bytes = 0u64;
+    for k in 0..count {
+        let e = (entries + k * ENTRY) as *mut u8;
+        // Checked above: mapped, writable and the program's own.
+        let (op, handle, offset, buf, len) = unsafe {
+            (
+                (e as *const u32).read_unaligned(),
+                (e.add(4) as *const u32).read_unaligned() as u64,
+                (e.add(8) as *const u64).read_unaligned(),
+                (e.add(16) as *const u64).read_unaligned(),
+                (e.add(24) as *const u32).read_unaligned() as u64,
+            )
+        };
+        let result: i64 = match op {
+            0 => 0,
+            1 => match read(handle, buf, len, offset) {
+                Ok(n) => {
+                    bytes += n;
+                    n as i64
+                }
+                Err(ERR_BAD_POINTER) => -2,
+                Err(_) => -1,
+            },
+            2 => match file(handle) {
+                Ok((_, data)) => data.bytes().len() as i64,
+                Err(_) => -1,
+            },
+            _ => -3,
+        };
+        unsafe { (e.add(28) as *mut i32).write_unaligned(result.clamp(i32::MIN as i64, i32::MAX as i64) as i32) };
+    }
+    crate::iostat::batch(count, bytes, t);
+    Ok(count)
 }
 
 fn list(handle: u64, index: u64, buf: u64, len: u64) -> Result<u64, u64> {
