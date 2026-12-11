@@ -21,7 +21,7 @@
 - **Declared by the program:** a Neo Kit program says in its manifest which controls go on its widget face (a small layout with the same gadget classes, so it follows the theme by itself). The same information sits in the program's icon as **tool types** (`WIDGET=large`, `WIDGETPOS=right`), so you can change it from Cabinet's *Information* without touching the program.
 - **Linux box programs:** a program that speaks MPRIS (media players) or shows a tray item gets a generic widget face from Neo; others go to an icon as before.
 - **Light on the machine:** a widget redraws at most once a second unless it is playing or being used, and a hidden widget does not redraw at all; tile limits from the specification (8 MB, isolated process) apply to the widget part.
-- **Accessibility:** every widget control has a name and role over AT-SPI2, and keyboard focus reaches widgets with Neo+W (already the desk key for widgets, step 130).
+- **Accessibility:** every widget control has a name and role over AT-SPI2, and keyboard focus reaches widgets with Win+W (already the desk key for widgets, step 130).
 - **First programs with a widget face:** Gramophone (W2), Clock and timer, Calendar, Notes, Meter, Weather, Calculator, Letter (unread count), Talk (who is online), qBittorrent in the Linux box (download speed), NeoFilm and *Convert to…* (progress of a render), Cinema (a small player).
 
 ### Inspired by
@@ -49,7 +49,7 @@ Motto: **Music everywhere, always.**
 
 - **Keyboard keys:** the USB HID **Consumer Page** (usage page 0x0C): Volume Up, Volume Down, Mute, Play/Pause, Next, Previous, Stop, plus Shuffle and Repeat where a keyboard has them, and Eject (Disc mode, M7). Also the same keys from Bluetooth keyboards and headsets (AVRCP), and the media keys of game controllers and remotes shared with Concert mode.
 - **They go to the right program:** to the player that played last (Gramophone, Cinema or an MPRIS player in the Linux box), never to the window that happens to be in focus. A small on-screen sign shows the new volume or song for a second, in the theme's look; reduced motion shows it without animation.
-- **The software version:** a mini widget with the same buttons (previous, play/pause, next, shuffle, repeat, volume) that can sit next to the clock on the Bar, in the Neo menu, or float on the desk. For keyboards without media keys: Neo+P play/pause, Neo+[ and Neo+] previous and next, Neo+F10 mute, Neo+F11 and Neo+F12 volume down and up (to be checked against the desk's key map; Neo+Tab, H, W, F, M and N are taken).
+- **The software version:** a mini widget with the same buttons (previous, play/pause, next, shuffle, repeat, volume) that can sit next to the clock on the Bar, in the Neo menu, or float on the desk. For keyboards without media keys: Win+P play/pause, Neo+[ and Neo+] previous and next, Win+F10 mute, Win+F11 and Win+F12 volume down and up (to be checked against the desk's key map; Win+Tab, H, W, F, M and N are taken).
 - **Neo DOS:** `PLAY`, `PAUSE`, `NEXT`, `PREV`, `VOLUME 40`, `VOLUME UP`, `SHUFFLE ON`, `REPEAT ONE`, so scripts and ARexx-style Lux ports can drive music too.
 - **Basic voice commands, offline:** *Play*, *Pause*, *Stop*, *Next*, *Previous*, *Volume up*, *Volume down*, *Mute*, *Shuffle*, *Repeat*, in English and Serbian first, then any language with a model. A small local speech engine (Vosk, Apache-2.0, or whisper.cpp, MIT; to be checked) with a short fixed list of words, so it runs on a Raspberry Pi 5. Off by default; on with a push-to-talk key or a wake word you choose; nothing goes to a cloud service. (This is not the Neo Assistant of version 1.2; it is a small fixed word list.)
 
@@ -98,7 +98,7 @@ Inspired by: Winamp skins and AVS visualisations (Nullsoft, 1997 and 1999), Wind
 | 327 | The music player widget: Gramophone's small and large face, cover, seek, shuffle, repeat, one widget for every MPRIS player |
 | 328 | Music widget looks for every theme and the skins *Pocket*, *Deck*, *Classic*; the one-line player next to the clock |
 | 329 | Multimedia keys: HID Consumer Page in the USB keyboard driver, Bluetooth AVRCP, routing to the last player, the on-screen sign, Neo DOS `PLAY`, `NEXT`, `VOLUME` and friends |
-| 330 | The software media keys widget and Neo key shortcuts; basic offline voice commands (push-to-talk, English and Serbian) |
+| 330 | The software media keys widget and Win key shortcuts; basic offline voice commands (push-to-talk, English and Serbian) |
 
 **ISO milestone (set by the project owner, 30 November 2026):** steps 325 to 332 together are the next test ISO, right after the current QL fix ISO. It is announced when it is ready to test.
 

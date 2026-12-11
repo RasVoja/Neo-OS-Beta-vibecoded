@@ -63,7 +63,7 @@ pub fn wanted(held: u32, code: u16) -> Option<bool> {
     } else if ctrl && alt && (code == DELETE || code == KP_DELETE) {
         Some(false)
     } else if ctrl && both_neo && (code == L_NEO || code == R_NEO) {
-        // Ctrl+Amiga+Amiga (Amiga, 1985): the second Neo key completes it.
+        // Ctrl+Amiga+Amiga (Amiga, 1985): the second Win key completes it.
         Some(false)
     } else if ctrl && neo && code == ESC {
         Some(false)
