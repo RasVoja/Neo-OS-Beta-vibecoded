@@ -95,7 +95,7 @@ Legend for the profile columns: **C** = in Calm, **F** = in Full, **+** = Custom
 | # | Effect | What it does | Profile | Min class | Cost | Inspired by |
 | --- | --- | --- | --- | --- | --- | --- |
 | E13 | **Soft shadows** | Soft shadows under windows and menus (a flat 1 px line on class 0) | C | 1 | low | Aqua (Mac OS X, 2001); AmigaOS 4.1 compositing (2008, *to be checked*) |
-| E14 | **Rounded corners** | Follows the look: Neo Silver rounds, ICE Look stays square | C | 0 | low | Aqua (Mac OS X, 2001); Neo Kit K11 ([LOOK-AND-KIT.md](LOOK-AND-KIT.md)) |
+| E14 | **Rounded corners** | Follows the look: Neo Silver rounds, ICE Look stays square | C | 0 | low | Aqua (Mac OS X, 2001); Neo Kit K11 and K41 ([LOOK-AND-KIT.md](LOOK-AND-KIT.md)); for every window in step 696 |
 | E15 | **Blur behind** | Frosted glass behind menus, the Bar and panels; light on class 2, full on class 3 | C (2+) / F | 1 light, 2 full | medium–high | Aero Glass (Windows Vista, 2007); KWin Blur (KDE SC 4.4, 2010, *to be checked*); Deepin (2015, Frost look) |
 | E16 | **Background contrast** | Keeps text readable on glass, also with Cyrillic and thin fonts | with E15 | 1 | low | KWin Background Contrast (Plasma 5, *to be checked*) |
 | E17 | **Translucent Bar and menus** | Light see-through without blur | C | 1 | low | AmigaOS 4.1 transparent windows (2008, *to be checked*); Aero (2007) |

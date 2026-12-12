@@ -3677,4 +3677,13 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | *"A da se lepo ubaci u meni ... install update from flash"* | **`INSTALL UPDATE FLASH`** and Neo menu › *Update Neo from a flash stick*: the installed disk and `neo-update.tar` (the Secure Boot one first with Secure Boot on) on any stick, found by themselves |
 
 - About 40 h. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ar.
-- Next free step number: 696.
+- Next free step number: 696 (taken the same day, see below).
+
+## A soft look for the whole system (11 December 2026, docs only)
+
+| Step | What | Version |
+| --- | --- | --- |
+| 696 | Rounded corners, smooth edges, soft shadows and the MUI frame and button settings for every window and program, through `neo-ui.library`; a *Square and sharp* switch; `LOOK SOFT` | 1.0, group 2 |
+
+- The owner, 11 December 2026: *"the GUI feels a bit rough for today's standards"*. Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K41.
+- Next free step number: 697.
