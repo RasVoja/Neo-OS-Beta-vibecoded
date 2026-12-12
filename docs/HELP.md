@@ -103,6 +103,23 @@ Pages that make the move easier: they show **what is the same, what is different
 | 368 | The *If you are coming from…* pages for Windows, macOS, Linux, AmigaOS/MorphOS/AROS, QL/Spectrum/Commodore, consoles and rare computers, SR and EN, with key tables |
 | 369 | Videos from the promo section inside help (offline), help packs through Renewal, the review checklist for every release, *This page did not help* |
 
+## Manuals by version (steps 733 to 737, added 12 December 2026)
+
+The owner said yes (12 December 2026) to manuals for every program, in three stages. They use the three layers above and the one source; steps 366 to 369 stay as they are.
+
+| Version | Step | What the user gets | Where | About |
+| --- | --- | --- | --- | --- |
+| 1.0 | 733 | A short Help page in every shipped program, SR and EN: what it is, what it is based on, the first three things, the keys | F1, pull-down Help › This program, Neo DOS `HELP <program>` | 2 pm |
+| 1.0 | 734 | The written manual for the desk and the basic programs, HTML and PDF, SR and EN, replacing the beta manual | Help › Manual, Neo DOS `MANUAL`, `guide/`, the Neo folder | 2 pm |
+| 1.1 | 735 | The full manual per program: User guide and Reference for every program | Help › Manual for this program, `MANUAL <program>` | 6 pm |
+| 1.1 | 736 | Manual chapters for the pro package (step 728) and a refresh at every newest upstream release (step 732), with a *What changed* page | the same | 1.5 pm, then about 0.2 pm per release |
+| 1.2 | 737 | Interactive tutorials inside programs: lessons in the real window with "Show me", a practice copy, pause and resume, levels for children, everyday users and pros, a lesson format for the community and schools | Help › Tutorials, Neo DOS `LEARN <program>` | 4 pm |
+| | | **Total** | | **15.5 pm** |
+
+Inspired by: WinHelp (Windows 3.0, 1990), AmigaGuide per program (AmigaOS 3.0, 1992), Apple Guide coach marks (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), the built-in Inkscape tutorials (2000s, to be checked). Serbian angle: Latin and Cyrillic from one source, plain Serbian words first, a lesson pack for primary-school informatics, and the step-by-step tone of *Računari u vašoj kući* (1984). Details and the state are in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+
+How Help, the manuals and learning together are promoted: [LEARNING.md](LEARNING.md).
+
 ## Pictures from the real system
 
 A boot test runs the system in QEMU, opens each program in its main states and saves a screenshot with a name from a list (`help/shots.list`). The Help program shows these files, and the HTML and PDF builds include the same files. When the interface changes, the pictures change with the next build. Today the repository already has screenshots of this kind in `docs/img/`.

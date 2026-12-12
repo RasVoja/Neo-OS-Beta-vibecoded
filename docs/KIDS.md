@@ -47,3 +47,5 @@ No filter is complete, and an adult nearby is still needed. Before release, chec
 
 - The same ISO with a preset: the first-start choice "Who uses the computer: Kids' room" is stored as the default, and the program set comes from a list. In [BUILD-ISO.md](BUILD-ISO.md) terms it is a profile, for example `scripts/profiles/kids.env`.
 - It needs the desktop, the Easy layout and Lock's Keys first, so it comes after the desktop work in the [HANDOFF.md](HANDOFF.md) queue.
+
+Learning with Neo, by version, and how it is promoted: [LEARNING.md](LEARNING.md).

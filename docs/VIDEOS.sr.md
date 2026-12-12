@@ -35,6 +35,10 @@ Sledeći video o mogućnostima sistema pokazaće, sa pravim snimcima ekrana gde 
 
 Loptica otvara i zatvara video, padajući na komad platine. Vidi [EASTER-EGGS.sr.md](EASTER-EGGS.sr.md).
 
+### U planu: *Uči sa Neom* (oko 0:50)
+
+Pomoć sa *Pokaži mi*, kratka pomoć u programu, pisano uputstvo, DreamCatcher tabla na dva računara, Razgovor deli zadatak, Školska klupa, Dečja soba i Neo BASIC; poruka *OS sa kojim učiš praveći*. Scenario u [LEARNING.sr.md](LEARNING.sr.md); renderuje se na sledećoj prekretnici, sa oznakom *Plan, još nije kodirano* na svakom slajdu funkcije koja još nije kodirana.
+
 ## Konceptni hardver
 
 | Video | Srpski | English | Šta prikazuje |

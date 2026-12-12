@@ -35,6 +35,10 @@ The next system feature video will show, with real screenshots where the code ex
 
 The ball opens and closes the video, falling onto the platinum piece. See [EASTER-EGGS.md](EASTER-EGGS.md).
 
+### Planned: *Learn with Neo* (about 0:50)
+
+Help with *Show me*, a short Help page in a program, the written manual, a DreamCatcher board shared by two computers, Talk handing out a task, SchoolDesk, the Kids' room and Neo BASIC; message *The OS you learn with by making things*. Script in [LEARNING.md](LEARNING.md); rendered at the next milestone, with *Plan, not yet coded* on every slide of a feature that is not coded yet.
+
 ## Concept hardware
 
 | Video | English | Srpski | What it shows |
