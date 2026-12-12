@@ -13,10 +13,19 @@
 //! - left Shift + right Shift + Esc: hard reset (RISC OS style): the chipset
 //!   restarts the whole machine, devices included.
 //!
+//! The soft ones are the three-finger salute (step 697, the owner's rule of
+//! 12 December 2026): held for about 2 seconds (a slip of the hand does
+//! nothing), they do not restart at once. They first ask Neo DOS to save
+//! the state (as the Neo menu's Restart does: Neo DOS ends, writes
+//! `DH0:state/`, and only then the kernel makes the OS reset, the warm
+//! restart). If Neo DOS has not answered within 10 seconds, the salute
+//! held again restarts anyway. The hard reset stays at once: it is the
+//! bail-out for a frozen PC and saves nothing.
+//!
 //! Every reset first tries the ACPI reset register from the FADT (what the
 //! firmware itself uses), then the keyboard controller and the chipset.
 
-use core::sync::atomic::{AtomicU32, Ordering};
+use core::sync::atomic::{AtomicU32, AtomicU64, Ordering};
 
 const L_CTRL: u16 = 29;
 const R_CTRL: u16 = 97;
@@ -32,6 +41,20 @@ const KP_DELETE: u16 = 83;
 const ESC: u16 = 1;
 
 static HELD: AtomicU32 = AtomicU32::new(0);
+/// When the salute's keys were all down (microseconds since start, + 1;
+/// 0 = not armed).
+static ARMED: AtomicU64 = AtomicU64::new(0);
+/// When the save was asked for (microseconds + 1; 0 = not asked).
+static ASKED: AtomicU64 = AtomicU64::new(0);
+/// How long the salute is held (step 697).
+pub const HOLD_US: u64 = 2_000_000;
+/// How long Neo DOS has to save the state before the salute may restart
+/// anyway.
+pub const ANSWER_US: u64 = 10_000_000;
+
+fn now() -> u64 {
+    crate::iostat::now()
+}
 
 fn bit(code: u16) -> u32 {
     match code {
@@ -86,20 +109,67 @@ pub fn key(code: u16, down: bool) {
         }
     }
     if !down {
+        // A key of the salute let go: held long enough, it counts.
+        let armed = ARMED.load(Ordering::Relaxed);
+        if armed != 0 {
+            ARMED.store(0, Ordering::Relaxed);
+            salute(now().saturating_sub(armed - 1));
+        }
         return;
     }
     // The modifier just pressed counts as held already.
     let held = HELD.load(Ordering::Relaxed);
-    if let Some(hard) = wanted(held, code) {
-        crate::kprintln!("{} reset (keyboard).", if hard { "Hard" } else { "Soft" });
-        crate::arch::reset(hard);
+    let combo = wanted(held, code);
+    match combo {
+        Some(true) => {
+            // The bail-out: at once, nothing saved.
+            crate::kprintln!("Hard reset (keyboard): the bail-out, nothing is saved.");
+            crate::arch::reset(true);
+        }
+        Some(false) => {
+            let armed = ARMED.load(Ordering::Relaxed);
+            if armed == 0 {
+                ARMED.store(now() + 1, Ordering::Relaxed);
+                crate::kprintln!("Three-finger salute: hold it for 2 seconds (it saves the state first)...");
+            } else if now().saturating_sub(armed - 1) >= HOLD_US {
+                // A key repeat while held (PS/2 repeats the last key).
+                ARMED.store(0, Ordering::Relaxed);
+                salute(HOLD_US);
+            }
+        }
+        None => {}
     }
+
     // Ctrl+Alt with another key: written to the boot log, so BOOTLOG
     // CTRL+ALT shows what a keyboard's Del sends when Ctrl+Alt+Del does not
     // restart (S-154 test, 4 December 2026).
-    if held & 3 != 0 && held & 12 != 0 && bit(code) == 0 {
+    if combo.is_none() && held & 3 != 0 && held & 12 != 0 && bit(code) == 0 {
         crate::kprintln!("Keys: Ctrl+Alt+key {} (held {:#04x}); Del is 111, keypad Del 83.", code, held);
     }
+}
+
+/// The salute was held for `held` microseconds.
+fn salute(held: u64) {
+    // Without a clock (0) the time is unknown: it counts.
+    if held < HOLD_US && now() != 0 {
+        crate::kprintln!("Three-finger salute let go too soon ({} ms): nothing happens.", held / 1000);
+        return;
+    }
+    let asked = ASKED.load(Ordering::Relaxed);
+    if asked != 0 {
+        if now().saturating_sub(asked - 1) >= ANSWER_US || now() == 0 {
+            crate::kprintln!("Soft reset (keyboard): the state save did not answer; restarting anyway.");
+            crate::arch::reset(false);
+        }
+        crate::kprintln!("Three-finger salute: the state is still being saved.");
+        return;
+    }
+    ASKED.store(now() + 1, Ordering::Relaxed);
+    crate::kprintln!("Soft reset (keyboard): asking Neo DOS to save the state first.");
+    // As the Neo menu's Restart: Neo DOS ends, saves, and the kernel then
+    // restarts (main.rs).
+    crate::input::RESTART.store(true, Ordering::Relaxed);
+    crate::input::push_console(crate::input::STATE_RESTART);
 }
 
 #[cfg(test)]
