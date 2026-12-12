@@ -123,6 +123,18 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
+## The Browser
+
+The program people open most gets its own overview: **[docs/BROWSER.md](docs/BROWSER.md)**. Slogans: *End of Web Wars* · *Calm browsing, your rules.*
+
+| Version | What the Browser gets |
+|---|---|
+| 1.0 | WebKit with a second engine per tab when a page fails; privacy on from day one (Shield per site, cookie banners, clean links, HTTPS only, Forget site); vertical tabs, split view, Speed Dial, Win+K, Reader with Read aloud, page in Cyrillic or Latin (steps 251, 700-703) |
+| 1.1 | Fingerprint protection, Tor window, containers, sync only between your own PCs, WireGuard VPN, defence against pop-ups and phishing, download Quarantine; side panel, Peek, video pop-out (steps 704-707) |
+| 1.2 | Three engines: WebKit, then Gecko, then Chromium as the last fallback; *Hide AI boxes on pages*; Ask Neo searches with links to sources when you allow it (step 671) |
+
+Search without AI answers by default (Mojeek, DuckDuckGo NoAI, SearXNG), never Google by default, no company AI in the Browser.
+
 ## System videos
 
 Two short videos of the system itself, and both use real screenshots from QEMU. The first shows BIOS and UEFI boot, the first window, Neo DOS, keyboard layouts and what is planned for Lite. The second shows what is new: Dijana on the Bar, her tip after an error and her good night at shutdown, the Meter tile, and the work under the hood (no flicker, USB behind hubs, USB and PCI in Neo DOS). No concept hardware appears in either.
@@ -209,6 +221,7 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 | --- | --- |
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
+| [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb); NeoFilm for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |

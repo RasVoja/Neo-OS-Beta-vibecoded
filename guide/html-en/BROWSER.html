@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The Browser: an overview for 1.0, 1.1 and 1.2</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="the-browser-an-overview-for-10-11-and-12">The Browser: an
+overview for 1.0, 1.1 and 1.2</h1>
+<p>The Browser is the program people open most, so it gets one page that
+shows all of it at once: what comes in 1.0, what 1.1 adds and what 1.2
+adds. The owner asked for this overview in the README, the promo
+material, the docs and a video (12 December 2026). This page
+<strong>adds no roadmap steps</strong>: it gathers the steps that
+already exist. Details of each option, with <em>Inspired by</em>, the
+menu item and the Serbian angle, are in <a
+href="../../docs/BROWSER-OPTIONS.md">BROWSER-OPTIONS.md</a> (steps 700 to 707).</p>
+<p><strong>Slogans:</strong> <em>End of Web Wars</em> · <strong>Calm
+browsing, your rules.</strong> (Serbian: <em>Kraj ratova pregledača</em>
+· <em>Mirno pregledanje, tvoja pravila</em>). No superlatives that
+compare Neo with another browser by name.</p>
+<h2 id="1-the-rule-in-one-table">1. The rule in one table</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Principle</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One Browser</td>
+<td>No second browser app: engines, privacy and panels grow inside the
+one Browser (<a href="MORE-IN-EACH.html">MORE-IN-EACH.md</a>)</td>
+</tr>
+<tr class="even">
+<td>Engine for the page, not the page for the engine</td>
+<td>The Browser picks the engine per tab and per site; you only see the
+page</td>
+</tr>
+<tr class="odd">
+<td>Privacy on from day one</td>
+<td>No account, no company cloud, protection switched on when you first
+open it</td>
+</tr>
+<tr class="even">
+<td>Search without AI</td>
+<td>Mojeek by default, DuckDuckGo NoAI as the quick choice, your own
+SearXNG as a further choice; never Google by default</td>
+</tr>
+<tr class="odd">
+<td>No company AI</td>
+<td>No Opera Aria or Brave Leo; the only assistant is Ask Neo (1.2,
+offline, open model)</td>
+</tr>
+<tr class="even">
+<td>x86_64 first</td>
+<td>Every option first on x86_64, ARM stub until an ARM tester
+reports</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-by-version">2. By version</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Engines and search</th>
+<th>Privacy and safety</th>
+<th>Comfort</th>
+<th>Steps</th>
+<th>pm (estimate)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.0</strong></td>
+<td>WebKit, with a second engine (Servo or Gecko) per tab when a page
+fails; shared bookmarks, Keyring, Lock rules</td>
+<td>Shield per site, cookie banners rejected by themselves, clean links,
+HTTPS only, Forget this site</td>
+<td>Vertical tabs, tab stacks, split view, workspaces = Neo Projects,
+Speed Dial, Win+K quick commands, mouse gestures, themes follow the Neo
+look, sleeping tabs and limits, Reader with Read aloud, page in Cyrillic
+or Latin</td>
+<td>251, 700-703</td>
+<td>~7 for 700-703 (251 is inside 251-257)</td>
+</tr>
+<tr class="even">
+<td><strong>1.1</strong></td>
+<td>same</td>
+<td>Fingerprint protection, private window through Tor, containers tied
+to user profiles, sync only between your own Neo PCs, WireGuard VPN in
+network settings (off by default), defence at the door: pop-ups, fake
+notifications, phishing lists, download Quarantine with ClamAV, sandbox
+per tab</td>
+<td>Command chains, side panel with Neo programs, Peek at a link, video
+pop-out, whole-page capture into Clips</td>
+<td>704-707</td>
+<td>~9.4</td>
+</tr>
+<tr class="odd">
+<td><strong>1.2</strong></td>
+<td><strong>Three engines in this order:</strong> WebKit first
+(fastest), Gecko second, Chromium third as the last fallback, first only
+where it proves to show pages best</td>
+<td><em>Hide AI boxes on pages</em> (chat bubbles and AI answers that
+sites push in)</td>
+<td>Ask Neo can search through the Browser's own search engine and
+answer with links to the sources, only when you allow it</td>
+<td>671; three engines have no step number yet</td>
+<td>2 for 671</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-not-taken">3. Not taken</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Company AI in the browser (Opera Aria, Brave Leo)</td>
+<td>no AI from a company cloud in Neo</td>
+</tr>
+<tr class="even">
+<td>Brave Rewards, BAT, crypto wallet</td>
+<td>ads and crypto are not Neo</td>
+</tr>
+<tr class="odd">
+<td>Free company "VPN", Opera Turbo</td>
+<td>traffic goes through company servers; Tor and your own WireGuard
+instead</td>
+</tr>
+<tr class="even">
+<td>Google, or a search with AI answers, as the default</td>
+<td>Neo is DeGoogled; Mojeek stays</td>
+</tr>
+<tr class="odd">
+<td>Mail, calendar and RSS inside the Browser</td>
+<td>Letter, Calendar and the News tile already do that</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-serbian-angle">4. Serbian angle</h2>
+<ul>
+<li>Page in <strong>Cyrillic or Latin</strong> in one click (a Neo
+idea).</li>
+<li>Speed Dial starter set with eUprava, RTS and Mojeek, names in
+Cyrillic or Latin.</li>
+<li>Read aloud with the Piper Serbian voice.</li>
+<li>Recognises Serbian scam pages (fake prizes, "parcel waiting") in
+1.1.</li>
+<li>WireGuard so the diaspora can reach their own Neo in Serbia.</li>
+</ul>
+<h2 id="5-promo-video-and-demo-plan-not-rendered">5. Promo, video and
+demo (plan, not rendered)</h2>
+<p>Videos and HTML demos are rendered only at a milestone (render rule),
+so this is the plan for the next one.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>README</td>
+<td>short Browser section with the slogans and this table</td>
+<td><a href="../../README.md">README.md</a></td>
+</tr>
+<tr class="even">
+<td>Promo</td>
+<td>slogan pair in the Neo Zen slogan list</td>
+<td><a href="NEO-ZEN.html">NEO-ZEN.md</a> section 2</td>
+</tr>
+<tr class="odd">
+<td>Video <em>The Browser: calm browsing, your rules</em> (60 to 90 s,
+SR and EN, English video with English pictures)</td>
+<td>script below</td>
+<td>rendered at the next milestone</td>
+</tr>
+<tr class="even">
+<td>HTML demo <em>neo-browser</em></td>
+<td>one page: Shield count, engine switch on a page that fails,
+Cyrillic/Latin switch, Speed Dial</td>
+<td>rendered at the next milestone</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Video script (EN; the Serbian video uses the same shots with
+Serbian text):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Picture</th>
+<th>Text on screen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00</td>
+<td>Neo desktop, Dijana opens the Browser from the Neo menu</td>
+<td><em>One Browser.</em></td>
+</tr>
+<tr class="even">
+<td>0:08</td>
+<td>A page that does not show well; the Browser switches the engine in
+the tab</td>
+<td><em>The engine for the page, not the page for the engine.</em></td>
+</tr>
+<tr class="odd">
+<td>0:20</td>
+<td>Shield button counts blocked trackers; a cookie banner disappears by
+itself</td>
+<td><em>Privacy on from day one.</em></td>
+</tr>
+<tr class="even">
+<td>0:32</td>
+<td>Search menu: Mojeek, DuckDuckGo NoAI, SearXNG</td>
+<td><em>Search without AI answers. Never Google by default.</em></td>
+</tr>
+<tr class="odd">
+<td>0:42</td>
+<td>Vertical tabs, split view, Speed Dial with eUprava and RTS</td>
+<td><em>Your tabs, your way.</em></td>
+</tr>
+<tr class="even">
+<td>0:54</td>
+<td>Page flips from Cyrillic to Latin in one click</td>
+<td><em>Ćirilica ili latinica, one click.</em></td>
+</tr>
+<tr class="odd">
+<td>1:02</td>
+<td>Timeline 1.0 → 1.1 → 1.2 (Tor window, WireGuard, three engines)</td>
+<td><em>1.0 today's plan, 1.1 and 1.2 next.</em></td>
+</tr>
+<tr class="even">
+<td>1:12</td>
+<td>Neo logo with Dijana</td>
+<td><em><strong>End of Web Wars. Calm browsing, your
+rules.</strong></em></td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE
+mode (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser
+(2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).</p>
+</body>
+</html>

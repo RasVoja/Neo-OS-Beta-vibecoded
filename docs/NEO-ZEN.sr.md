@@ -61,6 +61,8 @@ Druge za video i brošuru:
 - *Nije presvlaka. Nego promišljanje.* (vidi odeljak 5)
 - *Najavljujemo ono što isporučimo.* (vidi odeljak 5)
 
+**Parole za Pregledač (1.2)**, uvek u paru i uvek na oba jezika: *Kraj ratova pregledača* (*End of Web Wars*) i **Mirno pregledanje, tvoja pravila.** (engleski: *Calm browsing, your rules*). Druga parola nosi ideju Neo Zena u Pregledač: tri motora koje sistem bira za tebe (WebKit, Gecko, Chromium), podrazumevana pretraga bez AI odgovora (Mojeek), nikad Google kao podrazumevani. Bez superlativa koji Neo porede sa drugim pregledačem po imenu (na primer „najbolji zen od svih pregledača", što upućuje na pregledač Zen): to se ne može pokazati pre izdanja (vlasnik, 12. decembar 2026). Ceo Pregledač za 1.0, 1.1 i 1.2, sa scenarijom promo videa, je u [BROWSER.sr.md](BROWSER.sr.md).
+
 **Nadimak:** „**mirni OS**" (*the calm OS* na engleskom), kao u „Neo Boing Platinum OS, mirni OS". Kratko, kaže ideju Zena bez reči Amiga i, koliko pretraga pokazuje, nije ime tuđeg proizvoda (**treba proveriti** pre štampe).
 
 ## 3. Neo Zen promo video (scenario, nije renderovan)
