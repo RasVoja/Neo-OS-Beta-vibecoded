@@ -45,7 +45,7 @@ Pravilo za oznake: sve što ne traži Neo hardver je **[lite]** i može odmah da
 - Proba Genode na seL4: neizmenjen Neo program radi kao Genode komponenta; server `neo_ports`.
 - Vodič za saradnike, dvanaest početnih zadataka, GPLv3 ili novija.
 - Dijanina korpa: DELETE čuva kopiju u korpi (BIN, RESTORE, EMPTYBIN); NVMe diskovi: Neo disk ili prazan disk se upisuje kao DH0:, drugi diskovi se nikad ne upisuju (umesto toga memorijski disk); USB 3 hubovi.
-- Bluetooth adapteri se nalaze i imenuju (drajver sledi, vidi [BLUETOOTH.sr.md](BLUETOOTH.sr.md)).
+- Bluetooth adapteri se nalaze i imenuju (drajver u koracima 627 i 628, vidi [BLUETOOTH.sr.md](BLUETOOTH.sr.md)).
 - Svaki procesor ima sopstveni blok (svoj broj, TSS i syscall stek), korak 126.
 - Prozori i ekrani (koraci 127 do 130): svaki prozor čuva sopstvenu sliku, pa ga prevlačenje samo pomera; kutijica ekrana (ili Win+F) pravi od prozora sopstveni ekran, uvećan oštro na crnom, čija se naslovna traka povlači nadole da se iznad vidi Sto, a kutijica dubine (ili Win+M) ga šalje iza Stola; umanjeni prozori skliznu u svoje dugme na Traci i iskliznu nazad. *Inspirisano: ekrani AmigaOS-a, kutijica dubine i Amiga+M/N (Amiga, 1985); animacija umanjivanja u Windows 95 (PC, 1995).*
 - Snimač ekrana i `TEMP:` (koraci 520 do 525, 2. decembar 2026): `GRAB` pravi sliku ekrana, `RECORD 60` ga snima dok radiš (nit u kernelu, do 10 slika u sekundi, QOI fajlovi), `scripts/rec-to-video.sh` pravi MP4; `TEMP:` (`T:`) je `RAM:t/`, prazan posle svakog restarta, fajlovi stariji od 24 sata se sami brišu, `TEMP CLEAN` ga odmah prazni. Sledeći su USB ključevi sa FAT32/exFAT, tasteri na Stolu i video kodiranje ([SCREEN-RECORDER.sr.md](SCREEN-RECORDER.sr.md)). *Inspirisano: `T:` u AmigaOS-u (Amiga, 1985), Grabbit (Amiga, 1987), Shift-Cmd-5 (macOS, 2018), QOI format (2021).*
@@ -396,6 +396,18 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - Paket **Root Sounds**: pesme i krediti Root Label / LTDFM Music Global, poseban paket van GPL-a i van osnovnog ISO-a, samo uz pismenu dozvolu izdavača; može da se isključi ili ukloni.
 - Kodirano 3. decembra 2026 (koraci 382 do 384): tri pozadine *Korenje*, *Vinil* i *Sound system* (Neo meni › Pozadina), Roots ikone u Neo meniju, pločica **Gramofon** sa pločom koja se vrti i ručicom (Neo meni › Gramofon, u svakom izgledu), Dijana Korenje koja klima u ritmu i prazno mesto za gosta. Još bez zvuka (nema audio drajvera). Posle vlasnikovog testa: Gramofon ostaje u svakom izgledu, a svaka pločica na desktopu se pomera za traku sa naslovom.
 - Koraci kodiranja 382 do 388, oko 7 čovek-meseci ([RASTA-THEME.sr.md](RASTA-THEME.sr.md)).
+
+### Mreža, Bluetooth, HDR, štampa, fontovi, Wayland i najnoviji čipovi (dodato 10. decembra 2026)
+
+- **Žičana mreža i Wi-Fi [lite]:** Ethernet (Intel I21x/I22x, Realtek RTL8111/8125) i Wi-Fi (Intel, MediaTek, Realtek; WPA2 i WPA3), prvo x86_64, Pi 5 kasnije (drajveri: korak 625); **kutak za Wi-Fi** (korak 626) na Traci i u Podešavanja › Mreža, Neo DOS `NET` i `WIFI`. *Inspirisano: AmiTCP (Amiga, 1994), iwd (Intel, Linux, 2018), Mac OS AirPort meni (Apple, 1999).*
+- **Pun Bluetooth [lite]:** adapteri koji se već nalaze počinju da rade: tastature, miševi, gejmpedovi, slušalice (A2DP, HFP), medijski tasteri, slanje fajlova; Podešavanja › Bluetooth i ikona na Traci. *Inspirisano: BlueZ (Linux, 2001), Mac OS X Bluetooth Setup Assistant (Apple, 2002).*
+- **HDR [lite]:** HDR profil Neo RTG-a na HDR10 i HLG monitorima, radni sto preslikan u HDR na nivou bele koji izabereš, Podešavanja › Ekran › HDR. *Inspirisano: Windows HDR (2017), KDE Plasma HDR (2024), macOS EDR (Apple, 2019).*
+- **PCL štampa [lite]:** laserski štampači koji ne govore IPP Everywhere dobijaju PCL 5 i PCL 6 preko USB-a ili mreže, kao `PRT:` ikona. *Inspirisano: HP PCL (Hewlett-Packard, 1984), Amiga `DEVS:printers` (1985), CUPS (1999).*
+- **Osnovni fontovi [lite]:** DejaVu i Liberation (metrički jednaki Arial, Times New Roman, Courier New), sa srpskom ćirilicom i latinicom i srpskim kurzivnim б, г, д, п, т; Podešavanja › Fontovi. *Inspirisano: DejaVu (2004), Liberation (Red Hat, 2007), Amiga `FONTS:` (1985).*
+- **Wayland u Linux kutiji [lite]:** Linux programi kao Neo prozori kroz Wayland, Xwayland za starije X11 programe. *Inspirisano: Wayland (Linux, 2008), Xwayland (2014).*
+- **Podešeno za najnovije čipove [lite]:** profili po čipu za najnovije Intel i AMD procesore (x86-64 v2/v3/v4, AVX-512, AVX10, AMX tek posle CPUID provere) i Neo RTG profili za najnovije grafičke kartice (prvo Arc B580). *Inspirisano: x86-64 nivoi mikroarhitekture (2020), CachyOS (2021), Picasso96 (Amiga, 1996).*
+- Koraci kodiranja 626 do 634, oko 17 čovek-meseci ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
+
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)
 
