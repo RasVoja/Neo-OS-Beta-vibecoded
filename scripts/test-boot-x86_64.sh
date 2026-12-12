@@ -627,7 +627,8 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "second boot of the written disk: exit status $status, expected 33"
 expect "  notes/hello.txt "
-expect "  notes/hello.txt  *11 bytes  $(date -u +%Y-%m-%d) [0-9][0-9]:[0-9][0-9]"
+# Today or yesterday (UTC): a run that crosses midnight wrote the file before it.
+expect "  notes/hello.txt  *11 bytes  \($(date -u +%Y-%m-%d)\|$(date -u -d yesterday +%Y-%m-%d)\) [0-9][0-9]:[0-9][0-9]"
 expect "^Running DH0:s/startup-sequence"
 expect "^BOOT:> echo Zdravo iz skripte"
 expect "^Zdravo disk"
@@ -960,7 +961,8 @@ input='date\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "DATE: exit status $status, expected 33"
-today=$(date -u +%Y-%m-%d)
+# Today or yesterday (UTC), for a run that crosses midnight.
+today="\($(date -u +%Y-%m-%d)\|$(date -u -d yesterday +%Y-%m-%d)\)"
 expect "^Clock: $today [0-9][0-9]:[0-9][0-9]:[0-9][0-9] UTC"
 expect "^$today [0-9][0-9]:[0-9][0-9]:[0-9][0-9] UTC"
 tar -tvf "$rwdisk" notes/hello.txt | grep -q "$today" || fail "a written file does not carry today's date"
