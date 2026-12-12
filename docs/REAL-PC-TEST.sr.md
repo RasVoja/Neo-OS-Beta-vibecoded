@@ -605,7 +605,7 @@ Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) 
 | # | Probaj | Očekuj |
 | --- | --- | --- |
 | 1 | Kopiraj `neo-update.tar` (S-164) na FAT32 fleš. Pokreni **instalirani** Neo (bez stika za pokretanje), utakni fleš, pa Neo meni › *Osveži Neo sa fleša* | *Update file USB0:neo-update.tar: ... every file matches its SHA-256*, promenjeni fajlovi *updated*, *Neo on nvme is updated*; restart: O sistemu pokazuje novi build; slika |
-| 2 | `SETENV look ice`, pa `HELP` (red o izgledima) | **Win+L**, nigde Neo+L; nigde *Neo taster* / *Neo key* |
+| 2 | `SETENV look ice`, pa `HELP` (red o izgledima) | **Win+L**, nigde Win+L; nigde *Win taster* / *Win key* |
 | 3 | `ACCESS CAPTIONS ON` | `Saved access="... captions" to ENVARC:` (vrednost pod navodnicima) |
 | 4 | Izgled *Ja volim Srbiju* | dugmad na Traci ćirilicom: **Нео**, **Нео ДОС**; slika |
 | 5 | Instalirani Neo pokrenut sa diska: `SETENV SAVE boja plava` | nema napomene da je DH0: u memoriji |

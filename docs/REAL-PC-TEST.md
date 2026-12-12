@@ -605,7 +605,7 @@ Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) 
 | # | Try | Expect |
 | --- | --- | --- |
 | 1 | Copy `neo-update.tar` (S-164) to a FAT32 stick. Start the **installed** Neo (no stick to start from), plug the stick in, then Neo menu › *Update Neo from a flash stick* | *Update file USB0:neo-update.tar: ... every file matches its SHA-256*, the changed files *updated*, *Neo on nvme is updated*; restart: About shows the new build; photo |
-| 2 | `SETENV look ice`, then `HELP` (the looks line) | **Win+L**, never Neo+L; no *Neo key* / *Neo taster* anywhere |
+| 2 | `SETENV look ice`, then `HELP` (the looks line) | **Win+L**, never Win+L; no *Win key* / *Win taster* anywhere |
 | 3 | `ACCESS CAPTIONS ON` | `Saved access="... captions" to ENVARC:` (the value in quotes) |
 | 4 | Look *Ja volim Srbiju* | the Bar's buttons in Cyrillic: **Нео**, **Нео ДОС**; photo |
 | 5 | Installed Neo started from the disk: `SETENV SAVE boja plava` | no note that DH0: is in memory |

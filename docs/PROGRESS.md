@@ -3670,7 +3670,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 
 | Report | Fix |
 | --- | --- |
-| *Neo+L*, *Neo key*, *Neo taster* | **Win key everywhere**: left over from the concept hardware, in the OS and in 54 documents |
+| *Win+L*, *Win key*, *Win taster* | **Win key everywhere**: left over from the concept hardware, in the OS and in 54 documents |
 | `Saved access=pointer=1 captions` read as one joined name | a saved value with spaces or `=` is quoted: `Saved access="pointer=1 captions" to ENVARC:` |
 | *Ja volim Srbiju*: the Bar's buttons in Latin | the Bar's names follow the language: **Нео**, **Нео ДОС** |
 | ACCESS: DH0: in memory after an update from the stick | expected when Neo started from the stick; the note says so now. From the disk DH0: is the Neo partition |
