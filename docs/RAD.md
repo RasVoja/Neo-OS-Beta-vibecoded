@@ -49,6 +49,19 @@ The owner's WRX80 (registered ECC memory) clears memory on every firmware reset,
 - Inspired by: kexec (Linux 2.6.13, 2005); the Amiga's warm reset that kept the recoverable RAD: (AmigaOS 1.3, 1988); Windows 8 "fast startup" (2012) for the disk copy at shut down.
 - Code: `fortress/src/arch/x86_64/warm.rs`, `warm_jump` in `boot.S`, `.kexec` in `linker.ld`; `apic::quiet_for_jump`, `apic::init_others`, `pci::stop_dma`; Neo DOS `rad_to_disk`, `rad_from_disk`.
 
+## New direction: the state save on disk is the main way, RAD: is an experiment (12 December 2026)
+
+After the S-164 test the owner decided: *"Three fingers stay, but they are also a soft reset of the OS with a state save. I am pleasantly surprised how fast it is, it feels almost like the RAD: disk."* Both changes are nearly as useful, safer to build, and keep the way of working.
+
+| What | How | Step |
+| --- | --- | --- |
+| **Restart and the three-finger salute save the state** | Both do the same: first a **request to save the state** (`ENV:` into `ENVARC:`, open programs and documents to `DH0:state/`); only when the save **answers that it succeeded** comes the OS reset (the warm restart, not the whole PC). Everything comes back at the next start. If the save fails, Neo asks instead of restarting. The salute (Ctrl+Alt+Del, Shift+Alt+Alt) is held about 2 seconds, so it never fires by accident | 697 |
+| **A snapshot every 5 minutes** | *If the power goes out, you are 5 minutes back where you left off.* Two snapshots in turn, each with a checksum | 698 |
+| **RAD: in memory becomes an experiment** | an option in **Advanced Prefs**, not the main mechanism; the warm restart (616) stays as it is | 699 |
+| **The hard reset (full PC reset through the BIOS)** | the bail-out for a frozen PC, no save: left Shift + right Shift + Esc, and a hidden option in **Advanced Prefs** (no longer in the Neo menu) | 697, 699 |
+
+Switching the power off without the state save still loses what was not saved since the last snapshot. Full description in [ROADMAP-1.0.md](ROADMAP-1.0.md), group 3.
+
 ## Test
 
 A CI boot test that writes to `RAD:`, restarts through Fortress, and reads the content back, in QEMU with BIOS and with UEFI. **Done for BIOS (PVH) boots** in `scripts/test-boot-x86_64.sh`: two files to `RAD:`, `RESTART`, both come back; one deleted (into RAD:'s Bin), `RESTART` again, the file and the Bin come back. UEFI follows with the ISO test.

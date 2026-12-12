@@ -49,6 +49,19 @@ Vlasnikov WRX80 (registrovana ECC memorija) briše memoriju pri svakom resetu kr
 - Inspirisano: kexec (Linux 2.6.13, 2005); Amigin topli reset koji je čuvao RAD: (AmigaOS 1.3, 1988); Windows 8 „brzo pokretanje” (2012) za kopiju na disku pri gašenju.
 - Kod: `fortress/src/arch/x86_64/warm.rs`, `warm_jump` u `boot.S`, `.kexec` u `linker.ld`; `apic::quiet_for_jump`, `apic::init_others`, `pci::stop_dma`; Neo DOS `rad_to_disk`, `rad_from_disk`.
 
+## Novi pravac: snimanje stanja na disk je glavni način, RAD: je eksperiment (12. decembar 2026)
+
+Posle testa S-164 vlasnik je odlučio: *„Tri prsta ostaju, ali su u suštini takođe soft reset OS-a sa snimanjem stanja. Prijatno sam iznenađen koliko je brzo, deluje skoro kao RAD: disk.”* Obe izmene su skoro jednako korisne, sigurnije za izradu i ne menjaju bitno filozofiju rada.
+
+| Šta | Kako | Korak |
+| --- | --- | --- |
+| **Restart i tri prsta snimaju stanje** | Oba rade isto: prvo **zahtev za snimanje stanja** (`ENV:` u `ENVARC:`, otvoreni programi i dokumenti u `DH0:state/`); tek kad snimanje **javi da je uspelo** dolazi reset OS-a (topli restart, ne ceo PC). Sve se vraća pri sledećem startu. Ako snimanje ne uspe, Neo pita umesto da restartuje. Tri prsta (Ctrl+Alt+Del, Shift+Alt+Alt) se drže oko 2 sekunde, pa nikad ne okidaju slučajno | 697 |
+| **Snimak na svakih 5 minuta** | *U slučaju nestanka struje ste 5 minuta nazad gde ste stali.* Dva snimka naizmenično, svaki sa kontrolnim zbirom | 698 |
+| **RAD: u memoriji postaje eksperiment** | opcija u **Naprednim podešavanjima**, ne glavni mehanizam; topli restart (616) ostaje kakav je | 699 |
+| **Tvrdi reset (pun reset PC-ja kroz BIOS)** | izlaz u nuždi za zamrznut PC, bez snimanja: levi Shift + desni Shift + Esc, i skrivena opcija u **Naprednim podešavanjima** (više nije u Neo meniju) | 697, 699 |
+
+Gašenje struje bez snimanja i dalje gubi ono što nije sačuvano od poslednjeg snimka. Ceo opis u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), grupa 3.
+
 ## Proba
 
 CI proba paljenja koja piše u `RAD:`, restartuje preko Fortress-a i čita sadržaj nazad, u QEMU-u sa BIOS-om i sa UEFI-jem. **Urađeno za BIOS (PVH) paljenja** u `scripts/test-boot-x86_64.sh`: dva fajla u `RAD:`, `RESTART`, oba se vrate; jedan obrisan (u Kantu na RAD:), ponovo `RESTART`, vrate se fajl i Kanta. UEFI dolazi uz probu ISO-a.
