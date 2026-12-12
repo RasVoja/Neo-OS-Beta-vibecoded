@@ -105,4 +105,6 @@ Rečeno jasno, da se gornja tabela ne čita kao obećanje:
 
 Izvori za brojke za Windows i Linux (treba ponovo proveriti pre štampe): Microsoft, *Windows 11 specifications and system requirements*; Ubuntu, *Ubuntu Desktop system requirements*; Fedora, *Fedora Workstation hardware overview*.
 
+**Šta dolazi u kutiji, alat po alat** (Neo 1.0, 1.1 i 1.2 naspram osnovne instalacije Windows 11, macOS 27 i Ubuntu 26.04, svaka tvrdnja sa izvorom): [IN-THE-BOX.sr.md](IN-THE-BOX.sr.md).
+
 Vidi i: [NEO-ZEN.sr.md](NEO-ZEN.sr.md), [FEATURES.sr.md](FEATURES.sr.md) odeljak 4, [STATUS.sr.md](STATUS.sr.md).
