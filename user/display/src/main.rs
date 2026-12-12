@@ -1826,9 +1826,11 @@ fn neo_box_at() -> Rect {
 /// 382 and 383; every new feature gets a menu item, the owner's rule of
 /// 3.12.2026).
 /// First steps starts the tour again (step 142).
-/// Restart (BIOS): the firmware restarts the PC (a cold restart);
-/// the plain Restart jumps back into Neo without it, so RAD: stays (the
-/// warm restart, docs/RAD.md). Its row is under Restart.
+/// Prefs (step 699): the row that was *Restart the computer* (through the
+/// BIOS) now opens Prefs; the hard reset lives in Advanced Prefs
+/// (`RESTART FULL`) and on left Shift + right Shift + Esc. The plain
+/// Restart saves the state first and jumps back into Neo without the
+/// firmware (steps 616 and 697).
 const MENU_ITEMS: [(&str, &str); 13] = [
     ("Neo DOS", "Neo DOS"),
     ("O sistemu", "About"),
@@ -1842,7 +1844,7 @@ const MENU_ITEMS: [(&str, &str); 13] = [
     ("Ponovo pokreni Neo", "Restart Neo"),
     ("Laku noć", "Shut down"),
     ("Efekti", "Effects"),
-    ("Restart računara", "Restart the computer"),
+    ("Podešavanja", "Prefs"),
 ];
 const ITEM_H: i32 = 26;
 const TOUR_ITEM: usize = 3;
@@ -1857,12 +1859,11 @@ const RESTART_ITEM: usize = 9;
 /// Effects (step 426): the next profile. Shown in the menu's first row, so
 /// every other item keeps its place on the screen.
 const EFFECTS_ITEM: usize = 11;
-/// Restart through the BIOS (the firmware), below Restart.
-const FULL_RESTART_ITEM: usize = 12;
-/// The items row by row: Effects first, Restart, Restart (BIOS)
+/// Prefs (step 699), below Restart (the row of the old Restart (BIOS)).
+const PREFS_ITEM: usize = 12;
+/// The items row by row: Effects first, Restart, Prefs
 /// and Shut down last.
-const MENU_ORDER: [usize; 13] =
-    [EFFECTS_ITEM, 0, 1, 2, 3, 4, 5, 6, 7, 8, RESTART_ITEM, FULL_RESTART_ITEM, RESTART_ITEM + 1];
+const MENU_ORDER: [usize; 13] = [EFFECTS_ITEM, 0, 1, 2, 3, 4, 5, 6, 7, 8, RESTART_ITEM, PREFS_ITEM, RESTART_ITEM + 1];
 /// The row an item is drawn in, and the item in a row.
 fn menu_row(i: usize) -> usize {
     MENU_ORDER.iter().position(|&k| k == i).unwrap_or(i)
@@ -1912,7 +1913,7 @@ fn menu(s: &Screen) {
     for (i, (sr, en)) in MENU_ITEMS.iter().enumerate() {
         let iy = y + 4 + menu_row(i) as i32 * ITEM_H;
         if i == RESTART_ITEM {
-            // Restart, Restart (BIOS) and Shut down, apart from the rest.
+            // Restart, Prefs and Shut down, apart from the rest.
             s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
         }
         if roots::on() {
@@ -2010,8 +2011,10 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("dualboot windows", ("Restartuj u Windows", "Restart into Windows")),
             MAct::Dos("access", ("Pristupačnost", "Accessibility")),
             MAct::Dos("notify", ("Obaveštenja", "Notifications")),
+            MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
+            MAct::Neo(PREFS_ITEM),
+            MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),
-            MAct::Neo(FULL_RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
         ],
     ),
@@ -5844,12 +5847,13 @@ fn neo_main() -> i64 {
                                     add(union(dog_at(), bubble_at()));
                                     let _ = neo_rt::restart(FOCUS);
                                 }
-                                Some(FULL_RESTART_ITEM) => {
-                                    // Through the firmware, as a cold restart:
-                                    // RAD: may not come back on every PC.
-                                    dog.say("Vidimo se, idem preko BIOS-a!", "See you, through the BIOS!");
+                                Some(PREFS_ITEM) => {
+                                    // Prefs (step 699): Neo DOS shows them.
+                                    dog.say("Podešavanja su u Neo DOS-u.", "Prefs are in Neo DOS.");
                                     add(union(dog_at(), bubble_at()));
-                                    let _ = neo_rt::restart_full(FOCUS);
+                                    for &b in b"\x18prefs\r" {
+                                        let _ = neo_rt::type_to_console(FOCUS, b);
+                                    }
                                 }
                                 Some(_) => {
                                     // Neo DOS ends; the kernel then stops us with a good night.

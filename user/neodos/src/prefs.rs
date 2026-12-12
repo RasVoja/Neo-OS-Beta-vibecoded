@@ -1,0 +1,328 @@
+//! One Prefs and one Advanced Prefs (step 699, the owner said yes on 12
+//! December 2026).
+//!
+//! `PREFS` shows the everyday choices by category with what each is set
+//! to now and the command that changes it; `PREFS ADVANCED` holds the
+//! rest: ENVARC: and the ten versions of a setting, RAD: in memory as an
+//! experiment, the hard reset through the BIOS (no longer in the Neo
+//! menu), the GPU class modes, the state snapshot's interval. `PREFS FIND
+//! <word>` searches both at once, by the Serbian or the English name.
+//! The Neo menu's row *Prefs* types `PREFS` here; the pull-down menu Neo
+//! has *Prefs* and *Advanced Prefs*.
+//!
+//! This first part is a list in Neo DOS; the graphic window with the same
+//! categories and search comes with the Neo Kit window of steps 617 to
+//! 619.
+//!
+//! Inspired by: the Amiga Prefs drawer (Workbench 2.0, 1990), System
+//! Preferences (Mac OS X, 2001), KDE System Settings with search (KDE 4,
+//! 2008) and `about:config` as the advanced layer (Firefox, 2004).
+
+use crate::{tr, var_text};
+use neo_rt::println;
+
+/// One setting: category (sr, en), name (sr, en), the ENV: name whose
+/// value is shown (or ""), the command that changes it, more words to
+/// find it by, and whether it is in Advanced Prefs.
+struct Pref {
+    cat: (&'static str, &'static str),
+    name: (&'static str, &'static str),
+    env: &'static str,
+    how: &'static str,
+    words: &'static str,
+    advanced: bool,
+}
+
+const fn p(
+    cat: (&'static str, &'static str),
+    name: (&'static str, &'static str),
+    env: &'static str,
+    how: &'static str,
+    words: &'static str,
+    advanced: bool,
+) -> Pref {
+    Pref { cat, name, env, how, words, advanced }
+}
+
+const LOOK: (&str, &str) = ("Izgled", "Look");
+const SOUND: (&str, &str) = ("Zvuk", "Sound");
+const NET: (&str, &str) = ("Mreža", "Network");
+const LANG: (&str, &str) = ("Jezik", "Language");
+const PROFILE: (&str, &str) = ("Profil korisnika", "User profile");
+const EFFECTS: (&str, &str) = ("Efekti", "Effects");
+const ACCESS: (&str, &str) = ("Pristupačnost", "Accessibility");
+const START: (&str, &str) = ("Start i restart", "Start and restart");
+const SETTINGS: (&str, &str) = ("Podešavanja (ENVARC:)", "Settings (ENVARC:)");
+const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
+const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
+const SYSTEM: (&str, &str) = ("Sistem", "System");
+
+const PREFS: [Pref; 24] = [
+    p(
+        LOOK,
+        ("Izgled radnog stola", "Desk look"),
+        "look",
+        "SETENV SAVE look silver|ice|roots|srbija",
+        "tema theme izgled look",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Izbor izgleda pri startu", "Look chooser at start"),
+        "lookmenu",
+        "SETENV SAVE lookmenu on|off",
+        "start chooser",
+        false,
+    ),
+    p(LOOK, ("Fajl teme", "Theme file"), "", "THEME LOAD <file>", "tema theme boje colours colors", false),
+    p(SOUND, ("Zvuk sistema", "System sound"), "zvuk", "SETENV SAVE zvuk on|off", "sound zvuk frula", false),
+    p(SOUND, ("Profil zvuka", "Sound profile"), "sound", "SOUND STUDIO | SOUND EVERYDAY", "audio studio", false),
+    p(
+        NET,
+        ("Mreža (LAN, Wi-Fi)", "Network (LAN, Wi-Fi)"),
+        "",
+        "NET, NET PING",
+        "lan wifi ethernet internet mreza",
+        false,
+    ),
+    p(
+        LANG,
+        ("Jezik sistema", "System language"),
+        "lang",
+        "SETENV SAVE lang sr|en|both",
+        "jezik language srpski english",
+        false,
+    ),
+    p(
+        LANG,
+        ("Raspored tastature", "Keyboard layout"),
+        "kbd",
+        "SETENV SAVE kbd us|sr|srcyr",
+        "tastatura keyboard layout",
+        false,
+    ),
+    p(
+        PROFILE,
+        ("Profil (dete, običan, pro)", "Profile (child, normal, pro)"),
+        "",
+        "1.1",
+        "profil profile kid dete",
+        false,
+    ),
+    p(
+        EFFECTS,
+        ("Efekti: Isključeno, Mirno, Puno", "Effects: Off, Calm, Full"),
+        "effects",
+        "EFFECTS OFF|CALM|FULL",
+        "efekti effects animacije animation",
+        false,
+    ),
+    p(
+        ACCESS,
+        ("Pristupačnost", "Accessibility"),
+        "access",
+        "ACCESS",
+        "kontrast contrast lepljivi sticky pokazivac pointer",
+        false,
+    ),
+    p(
+        START,
+        ("Automatski snimak stanja", "Automatic state snapshot"),
+        "stateauto",
+        "STATE AUTO <minuta|minutes> | OFF",
+        "snimak snapshot struja power stanje state",
+        false,
+    ),
+    p(START, ("Prvi koraci (tura)", "First steps (tour)"), "tour", "TOUR, TOUR OFF", "tura tour", false),
+    p(START, ("Start skripte", "Start scripts"), "startup", "STARTUP, STARTUP SKIP", "startup skripte scripts", false),
+    p(
+        SETTINGS,
+        ("Sva sačuvana podešavanja", "All saved settings"),
+        "",
+        "ENVARC",
+        "envarc env podesavanja settings",
+        true,
+    ),
+    p(
+        SETTINGS,
+        ("Deset verzija podešavanja", "Ten versions of a setting"),
+        "",
+        "ENVARC VERSIONS <ime|name>, ENVARC RESTORE <ime|name> <n>",
+        "verzije versions vrati restore",
+        true,
+    ),
+    p(
+        MEMORY,
+        ("RAD: u memoriji (eksperiment)", "RAD: in memory (experiment)"),
+        "",
+        "AVAIL RAD:, docs/RAD.md",
+        "rad ram memorija memory eksperiment experiment",
+        true,
+    ),
+    p(
+        MEMORY,
+        ("Snimci stanja na disku", "State snapshots on the disk"),
+        "",
+        "STATE, STATE SAVE, STATE FORGET",
+        "stanje state snimak snapshot",
+        true,
+    ),
+    p(
+        START,
+        ("Tvrdi reset (pun reset PC-ja kroz BIOS)", "Hard reset (full PC reset through the BIOS)"),
+        "",
+        "RESTART FULL, Shift+Shift+Esc",
+        "reset bios hard tvrdi restart",
+        true,
+    ),
+    p(
+        START,
+        ("Dual boot i Windows", "Dual boot and Windows"),
+        "",
+        "DUALBOOT, DUALBOOT FIRST NEO|WINDOWS",
+        "windows dualboot",
+        true,
+    ),
+    p(
+        GRAPHICS,
+        ("Profil grafike", "Graphics profile"),
+        "",
+        "GFX PROFILE EFFICIENT|PRO|HDR",
+        "gpu grafika graphics hdr",
+        true,
+    ),
+    p(
+        GRAPHICS,
+        ("Efekti po meri (po GPU klasi)", "Custom effects (by GPU class)"),
+        "",
+        "EFFECTS CUSTOM ...",
+        "gpu klasa class efekti effects",
+        true,
+    ),
+    p(
+        SYSTEM,
+        ("Provera sistema i Secure Boot", "System check and Secure Boot"),
+        "",
+        "SYSCHECK, SECUREBOOT",
+        "secure boot sha provera check",
+        true,
+    ),
+    p(SYSTEM, ("Testerski sto", "Tester's desk"), "", "TESTER", "test tester iso greska bug", true),
+];
+
+fn show(advanced: bool, only: Option<&str>) -> usize {
+    let mut last = ("", "");
+    let mut shown = 0;
+    for p in PREFS.iter().filter(|p| p.advanced == advanced || only.is_some()) {
+        if let Some(word) = only {
+            if !matches(p, word) {
+                continue;
+            }
+        }
+        if p.cat != last && only.is_none() {
+            println!("{}", tr(p.cat.0, p.cat.1));
+            last = p.cat;
+        }
+        let now = if p.env.is_empty() { None } else { Some(var_text(p.env).unwrap_or("-")) };
+        let place = if only.is_some() {
+            if p.advanced {
+                tr(" [Napredna podešavanja]", " [Advanced Prefs]")
+            } else {
+                tr(" [Podešavanja]", " [Prefs]")
+            }
+        } else {
+            tr("", "")
+        };
+        match now {
+            Some(v) => println!("  {}: {}  ({}){}", tr(p.name.0, p.name.1), v, p.how, place),
+            None => println!("  {}  ({}){}", tr(p.name.0, p.name.1), p.how, place),
+        }
+        shown += 1;
+    }
+    shown
+}
+
+/// A setting matches a search word by its names, category or words, in
+/// either language, without minding case or the Serbian letters' marks.
+fn matches(p: &Pref, word: &str) -> bool {
+    let mut w = [0u8; 40];
+    let w = fold(word, &mut w);
+    if w.is_empty() {
+        return false;
+    }
+    [p.name.0, p.name.1, p.cat.0, p.cat.1, p.words, p.how].iter().any(|t| {
+        let mut b = [0u8; 160];
+        let t = fold(t, &mut b);
+        t.windows(w.len()).any(|x| x == w)
+    })
+}
+
+/// Lower case, and č ć š ž đ as c c s z dj, so "zvuk" finds "Zvuk" and
+/// "podesavanja" finds "Podešavanja".
+fn fold<'a>(text: &str, out: &'a mut [u8]) -> &'a [u8] {
+    let mut n = 0;
+    let mut put = |b: u8| {
+        if n < out.len() {
+            out[n] = b;
+            n += 1;
+        }
+    };
+    for ch in text.chars() {
+        match ch {
+            'č' | 'ć' | 'Č' | 'Ć' => put(b'c'),
+            'š' | 'Š' => put(b's'),
+            'ž' | 'Ž' => put(b'z'),
+            'đ' | 'Đ' => {
+                put(b'd');
+                put(b'j');
+            }
+            c if c.is_ascii() => put(c.to_ascii_lowercase() as u8),
+            _ => {}
+        }
+    }
+    &out[..n]
+}
+
+/// PREFS [ADVANCED | FIND <word>].
+pub fn command(arg: &str) {
+    let arg = arg.trim();
+    let (first, rest) = arg.split_once(' ').unwrap_or((arg, ""));
+    if first.eq_ignore_ascii_case("advanced") || first.eq_ignore_ascii_case("napredna") {
+        println!(
+            "{}",
+            tr(
+                "Napredna podešavanja (sve što nije svakodnevno; PREFS za svakodnevna):",
+                "Advanced Prefs (everything that is not everyday; PREFS for the everyday ones):"
+            )
+        );
+        show(true, None);
+    } else if first.eq_ignore_ascii_case("find")
+        || first.eq_ignore_ascii_case("nadji")
+        || first.eq_ignore_ascii_case("nađi")
+    {
+        let word = rest.trim();
+        if word.is_empty() {
+            println!("PREFS FIND <{}>", tr("reč", "word"));
+            return;
+        }
+        let n = show(false, Some(word));
+        if n == 0 {
+            println!(
+                "{} \"{}\".",
+                tr("U Podešavanjima i Naprednim podešavanjima nema", "Nothing in Prefs or Advanced Prefs for"),
+                word
+            );
+        }
+    } else if first.is_empty() {
+        println!(
+            "{}",
+            tr(
+                "Podešavanja (svakodnevna; PREFS ADVANCED za ostalo, PREFS FIND <reč> traži u oba):",
+                "Prefs (the everyday ones; PREFS ADVANCED for the rest, PREFS FIND <word> searches both):"
+            )
+        );
+        show(false, None);
+    } else {
+        println!("PREFS [ADVANCED | FIND <{}>]", tr("reč", "word"));
+    }
+}

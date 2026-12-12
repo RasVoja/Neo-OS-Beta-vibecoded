@@ -274,7 +274,10 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
                 if a1 == 2 {
                     crate::arch::warm::use_firmware();
                 }
-                crate::input::push_console(0x04);
+                // A restart saves the state first (step 697); Shut down is
+                // a clean end.
+                let restart = a1 == 1 || a1 == 2;
+                crate::input::push_console(if restart { crate::input::STATE_RESTART } else { 0x04 });
                 Ok(0)
             }
             // Neo DOS's RESTART (the owner's report, 3.12.2026): the

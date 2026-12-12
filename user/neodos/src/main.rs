@@ -92,6 +92,9 @@ mod drawer;
 mod envver;
 mod install;
 mod kitmore;
+mod prefs;
+mod state;
+mod tester;
 mod timetrip;
 use neo_rt::lang::{cyr, Txt};
 use neo_rt::{print, println, Error, Handle, STOPPED_CODE};
@@ -121,12 +124,21 @@ struct Keyboard {
 
 impl Keyboard {
     fn next(&mut self) -> Option<u8> {
-        if self.at == self.end {
-            self.end = neo_rt::read_input(KEYBOARD, &mut self.buf).ok()?;
-            self.at = 0;
+        loop {
+            if self.at == self.end {
+                self.end = neo_rt::read_input(KEYBOARD, &mut self.buf).ok()?;
+                self.at = 0;
+            }
+            self.at += 1;
+            let b = self.buf[self.at - 1];
+            // The kernel's state beat and restart request (steps 697, 698)
+            // are not keys: every reader of keys passes them here.
+            match state::special(b) {
+                Some(None) => continue,
+                Some(Some(instead)) => return Some(instead),
+                None => return Some(b),
+            }
         }
-        self.at += 1;
-        Some(self.buf[self.at - 1])
     }
 }
 
@@ -252,6 +264,7 @@ impl History {
         if line.iter().all(|&b| b == b' ') || (self.count > 0 && self.get(1) == line) {
             return;
         }
+        state::remember_line(line);
         self.lines[self.next][..line.len()].copy_from_slice(line);
         self.lens[self.next] = line.len();
         self.next = (self.next + 1) % HISTORY;
@@ -1729,8 +1742,18 @@ fn writable(h: Handle) -> bool {
     present(h) && neo_rt::volume_status(h).is_ok_and(|(w, _)| w)
 }
 
+/// `word` in lower case (ASCII), in `buf`; too long a word gives "?".
+fn lower<'a>(word: &str, buf: &'a mut [u8; 16]) -> &'a str {
+    if word.len() > buf.len() {
+        return "?";
+    }
+    buf[..word.len()].copy_from_slice(word.as_bytes());
+    buf[..word.len()].make_ascii_lowercase();
+    core::str::from_utf8(&buf[..word.len()]).unwrap_or("?")
+}
+
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 136] = [
+const COMMANDS: [&str; 139] = [
     "theme",
     "icons",
     "thumb",
@@ -1772,6 +1795,9 @@ const COMMANDS: [&str; 136] = [
     "keys",
     "temphours",
     "restart",
+    "state",
+    "prefs",
+    "tester",
     "reboot",
     "alias",
     "avail",
@@ -2890,7 +2916,7 @@ fn help() {
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
         "Versions: VER (the system, its build and the kernel), VER <program> (its $VER string), VER ALL (every program on BOOT:).",
-        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the tasks with their processor time (BREAK <task> stops a program, PAUSE and RESUME hold it), SENSORS the processor's temperature, CARETAKER both on the desk, DRAWER <volume:> the files as icons made from the files (DATATYPE <file> says what one is), ICONIFY the newest window as an icon on the desk (ICONIFY BACK), KEYS FROM <system> the key table for newcomers (Windows, Mac, Amiga, Linux, QL, console, rare), EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, HWCHECK this computer's devices (works, needs something, not yet), DRIVERS what they need (DRIVERS SAVE the list), PART the disks and their partitions, INSTALL PLAN the Installer's plan (a dry run; INSTALL DO <disk> carries it out, INSTALL DO WHOLE <disk> takes an empty disk, BACKUP <volume:> everything of yours in one .timetrip file (RESTORE <file>.timetrip shows what would change, RESTORE <file> DO <date> brings it back with a return ticket), ENVARC VERSIONS <name> the last ten values of a setting (ENVARC RESTORE <name> <n>), INSTALL UPDATE <disk> refreshes an installed Neo from a newer stick (your files stay), INSTALL CHECK shows what is installed, INSTALL UNDO <disk> takes it away), DUALBOOT Windows and Linux beside Neo (DUALBOOT SCRIPT for Windows' boot menu, DUALBOOT LIST the firmware's boot list, DUALBOOT WINDOWS restarts into Windows once, DUALBOOT FIRST NEO|WINDOWS which one the firmware starts by itself, DUALBOOT KEEP ON keeps Neo first after Windows updates), ACCESS accessibility (contrast, motion, pointer, sticky keys, focus, captions for sounds, KEYS), RESTART (warm, RAD: stays; RESTART FULL through the BIOS), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "System: DATE (or TIME) in UTC, RUN <program> (or just its name), BOOTLOG [page|word], USB, PCI, CPU, PROFILE the CPU profile (FPU, MMU), SOUND the sound card (SOUND TEST plays a chime; FRULA, KUCANJE, TRUBA the sounds of Ja volim Srbiju), MEM the memory, BENCH memory and processor speed against a Pi 5, Zen 2 and Intel PCs (BENCH SAVE writes an anonymous result file; BENCH STANDARD runs the work of sysbench to compare with Linux) (AVAIL: VRAM, RAM and DISK the Amiga way, then every volume; AVAIL VRAM|FAST|DISK one row, AVAIL FUN a wink, AVAIL RAM:|RAD:|BOOT:|DH0: one volume), PROCS (or TASKS, STATUS) the tasks with their processor time (BREAK <task> stops a program, PAUSE and RESUME hold it), SENSORS the processor's temperature, CARETAKER both on the desk, DRAWER <volume:> the files as icons made from the files (DATATYPE <file> says what one is), ICONIFY the newest window as an icon on the desk (ICONIFY BACK), KEYS FROM <system> the key table for newcomers (Windows, Mac, Amiga, Linux, QL, console, rare), EFFECTS the eye candy (OFF, CALM, FULL, CUSTOM; Win+E), GFX the graphics card and monitor (GFX MODES, GFX EDID over the cable, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO or EVERYDAY the sound profile, NET the network (NET PING), FSCHECK the disk's checksums, IOSTAT what every disk did and how fast (IOSTAT BATCH many reads in one call), MEM NUMA the memory nodes, SYSCHECK checks the system (BOOT:) against its SHA-256 list, SECUREBOOT the chain of trust from the firmware to BOOT:, HWCHECK this computer's devices (works, needs something, not yet), DRIVERS what they need (DRIVERS SAVE the list), PART the disks and their partitions, INSTALL PLAN the Installer's plan (a dry run; INSTALL DO <disk> carries it out, INSTALL DO WHOLE <disk> takes an empty disk, BACKUP <volume:> everything of yours in one .timetrip file (RESTORE <file>.timetrip shows what would change, RESTORE <file> DO <date> brings it back with a return ticket), ENVARC VERSIONS <name> the last ten values of a setting (ENVARC RESTORE <name> <n>), INSTALL UPDATE <disk> refreshes an installed Neo from a newer stick (your files stay), INSTALL CHECK shows what is installed, INSTALL UNDO <disk> takes it away), DUALBOOT Windows and Linux beside Neo (DUALBOOT SCRIPT for Windows' boot menu, DUALBOOT LIST the firmware's boot list, DUALBOOT WINDOWS restarts into Windows once, DUALBOOT FIRST NEO|WINDOWS which one the firmware starts by itself, DUALBOOT KEEP ON keeps Neo first after Windows updates), ACCESS accessibility (contrast, motion, pointer, sticky keys, focus, captions for sounds, KEYS), RESTART (saves the state, then warm; RESTART FULL through the BIOS), STATE the state snapshots (SAVE, FORGET, AUTO <minutes>|OFF), PREFS the settings (PREFS ADVANCED, PREFS FIND <word>), TESTER the tester's desk (TASKS, PASS|FAIL|SKIP <n>, EXPORT, REPORT), VERSION (or VER), KOAN, HAIKU, HELP, ENDCLI.",
         "When a program is stopped, the Grim Reaper box tells what and where, with its Guru Meditation number; Neo DOS and the rest carry on. GURU shows the last one again, GURU AGAIN runs that program again, GURU DETAILS the registers and return addresses, GURU SAVE writes RAM:guru-report.txt, GURU OFF (or ON) keeps it to one line, GURU STYLE CALM|CLASSIC|QUIET is kept in ENVARC:. On the desk the Grim Reaper window has Continue, Restart, Details and Save report; the next start says the last Guru number once.",
         "A mistyped command gets a \"Did you mean\" (BOOT.LOG finds BOOTLOG).",
         "Arrows, Home, End and Delete edit the line; Up and Down bring back earlier ones.",
@@ -2914,7 +2940,7 @@ fn help() {
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
         "Verzije: VER (sistem, njegovo izdanje i jezgro), VER <program> (njegov $VER), VER ALL (svaki program na BOOT:).",
-        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) zadaci sa vremenom procesora (BREAK <zadatak> zaustavlja program, PAUSE i RESUME ga drže), SENSORS temperatura procesora, CARETAKER (DOMAR) oba na radnom stolu, DRAWER <disk:> fajlovi kao ikone napravljene od samih fajlova (DATATYPE <fajl> kaže šta je), ICONIFY najnoviji prozor kao ikona na radnom stolu (ICONIFY BACK), KEYS FROM <sistem> tabela tastera za pridošlice (Windows, Mac, Amiga, Linux, QL, konzola, retko), EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, HWCHECK uređaji ovog računara (radi, treba nešto, još ne), DRIVERS šta im treba (DRIVERS SAVE spisak), PART diskovi i particije, INSTALL PLAN plan instalacije (proba bez pisanja; INSTALL DO <disk> ga izvršava, INSTALL DO WHOLE <disk> uzima prazan disk, BACKUP <disk:> sve tvoje u jedan .timetrip fajl (RESTORE <fajl>.timetrip pokazuje šta bi se promenilo, RESTORE <fajl> DO <datum> vraća uz povratnu kartu), ENVARC VERSIONS <ime> poslednjih deset vrednosti podešavanja (ENVARC RESTORE <ime> <n>), INSTALL UPDATE <disk> osvežava instalirani Neo sa novijeg stika (tvoji fajlovi ostaju), INSTALL CHECK pokazuje šta je instalirano, INSTALL UNDO <disk> ga uklanja), DUALBOOT Windows i Linux pored Nea (DUALBOOT SCRIPT za Windows boot meni, DUALBOOT LIST spisak firmvera, DUALBOOT WINDOWS restartuje jednom u Windows, DUALBOOT FIRST NEO|WINDOWS koji firmver sam pokreće, DUALBOOT KEEP ON drži Neo prvim posle Windows update-a), ACCESS pristupačnost (kontrast, kretanje, pokazivač, lepljivi tasteri, fokus, zvuci i na ekranu, KEYS), RESTART (topli, RAD: ostaje; RESTART FULL kroz BIOS), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
+        "Sistem: DATE (ili TIME) u UTC, RUN <program> (ili samo njegovo ime), BOOTLOG [strana ili reč], USB, PCI, CPU, PROFILE profil procesora (FPU, MMU), SOUND zvučna karta (SOUND TEST pušta zvonce; FRULA, KUCANJE, TRUBA zvuci izgleda Ja volim Srbiju), MEM memorija, BENCH brzina memorije i procesora prema Pi 5, Zen 2 i Intel računarima (BENCH SAVE piše anonimni fajl rezultata; BENCH STANDARD pušta posao sysbench-a za poređenje sa Linuxom) (AVAIL: VRAM, RAM i DISK na Amiga način, pa svaki volumen; AVAIL VRAM|FAST|DISK jedan red, AVAIL FUN namig, AVAIL RAM:|RAD:|BOOT:|DH0: jedan volumen), PROCS (ili TASKS, STATUS) zadaci sa vremenom procesora (BREAK <zadatak> zaustavlja program, PAUSE i RESUME ga drže), SENSORS temperatura procesora, CARETAKER (DOMAR) oba na radnom stolu, DRAWER <disk:> fajlovi kao ikone napravljene od samih fajlova (DATATYPE <fajl> kaže šta je), ICONIFY najnoviji prozor kao ikona na radnom stolu (ICONIFY BACK), KEYS FROM <sistem> tabela tastera za pridošlice (Windows, Mac, Amiga, Linux, QL, konzola, retko), EFFECTS efekti (OFF, CALM, FULL, CUSTOM; Win+E), GFX grafička karta i monitor (GFX MODES, GFX EDID preko kabla, GFX PROFILE EFFICIENT|PRO|HDR), SOUND STUDIO ili EVERYDAY profil zvuka, NET mreža (NET PING), FSCHECK kontrolni zbirovi diska, IOSTAT šta je koji disk radio i kojom brzinom (IOSTAT BATCH mnogo čitanja u jednom pozivu), MEM NUMA čvorovi memorije, SYSCHECK proverava sistem (BOOT:) prema spisku SHA-256 zbirova, SECUREBOOT lanac poverenja od firmvera do BOOT:, HWCHECK uređaji ovog računara (radi, treba nešto, još ne), DRIVERS šta im treba (DRIVERS SAVE spisak), PART diskovi i particije, INSTALL PLAN plan instalacije (proba bez pisanja; INSTALL DO <disk> ga izvršava, INSTALL DO WHOLE <disk> uzima prazan disk, BACKUP <disk:> sve tvoje u jedan .timetrip fajl (RESTORE <fajl>.timetrip pokazuje šta bi se promenilo, RESTORE <fajl> DO <datum> vraća uz povratnu kartu), ENVARC VERSIONS <ime> poslednjih deset vrednosti podešavanja (ENVARC RESTORE <ime> <n>), INSTALL UPDATE <disk> osvežava instalirani Neo sa novijeg stika (tvoji fajlovi ostaju), INSTALL CHECK pokazuje šta je instalirano, INSTALL UNDO <disk> ga uklanja), DUALBOOT Windows i Linux pored Nea (DUALBOOT SCRIPT za Windows boot meni, DUALBOOT LIST spisak firmvera, DUALBOOT WINDOWS restartuje jednom u Windows, DUALBOOT FIRST NEO|WINDOWS koji firmver sam pokreće, DUALBOOT KEEP ON drži Neo prvim posle Windows update-a), ACCESS pristupačnost (kontrast, kretanje, pokazivač, lepljivi tasteri, fokus, zvuci i na ekranu, KEYS), RESTART (snimi stanje, pa topli; RESTART FULL kroz BIOS), STATE snimci stanja (SAVE, FORGET, AUTO <minuta>|OFF), PREFS podešavanja (PREFS ADVANCED, PREFS FIND <reč>), TESTER Testerski sto (TASKS, PASS|FAIL|SKIP <n>, EXPORT, REPORT), VERSION (ili VER), KOAN, HAIKU, HELP, ENDCLI.",
         "Kad se program zaustavi, Kosač (GRIM REAPER) kaže šta i gde, sa brojem GURU MEDITATION; Neo DOS i ostalo rade dalje. GURU ponovo pokazuje poslednji, GURU AGAIN ponovo pokreće taj program, GURU DETAILS registre i povratne adrese, GURU SAVE piše RAM:guru-report.txt, GURU OFF (ili ON) ga svodi na jedan red, GURU STYLE CALM|CLASSIC|QUIET se čuva u ENVARC:. Na radnom stolu prozor Kosača ima Nastavi, Ponovo, Detalji i Sačuvaj izveštaj; sledeći start jednom kaže poslednji Guru broj.",
         "Pogrešno otkucana naredba dobija \"Da li ste mislili\" (BOOT.LOG nalazi BOOTLOG).",
         "Strelice, Home, End i Delete uređuju red; gore i dole vraćaju ranije redove.",
@@ -5401,6 +5427,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         temphours(arg);
     } else if is("effects") || is("efekti") {
         effects(arg);
+    } else if is("state") || is("stanje") {
+        state::command(arg);
+    } else if is("prefs") || is("podesavanja") || is("podešavanja") {
+        prefs::command(arg);
+    } else if is("tester") {
+        tester::command(arg);
     } else if is("restart") || is("reboot") {
         // As the Neo menu's Restart: Neo DOS ends and the PC starts again.
         // A plain RESTART is warm on x86_64 (Neo jumps back into itself, no
@@ -5409,6 +5441,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         let full = ["full", "bios", "puni", "pun"].iter().any(|w| arg.trim().eq_ignore_ascii_case(w));
         let asked = if full { neo_rt::restart_full(KEYBOARD) } else { neo_rt::restart(KEYBOARD) };
         if asked.is_ok() {
+            // The state is saved first (step 697), when Neo DOS ends.
+            state::ASKED.store(true, core::sync::atomic::Ordering::Relaxed);
             if full {
                 println!("Neo DOS ends; the PC starts again through the BIOS (RAD: may be lost).");
             } else {
@@ -5871,11 +5905,17 @@ fn neo_main() -> i64 {
     if var_value(b"tour").is_none() && neo_rt::start_tour() {
         println!("First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it.");
     }
+    // The state of the last restart or snapshot comes back (steps 697, 698).
+    if present(VOLUMES[DH0].1) {
+        state::restore(&mut shell);
+    }
     loop {
         // The desk's Meter shows how full DH0: is (step 443).
         disk_use();
+        state::CURRENT.store(shell.current, core::sync::atomic::Ordering::Relaxed);
         show_prompt(&shell);
         let Some(text) = read_line(&mut keys, &mut line, &mut hist) else {
+            state::at_end();
             rad_to_disk();
             return 1;
         };
@@ -5904,6 +5944,7 @@ fn neo_main() -> i64 {
             continue;
         }
         if let Some(code) = command(&mut shell, &hist, text, 0) {
+            state::at_end();
             rad_to_disk();
             return code;
         }

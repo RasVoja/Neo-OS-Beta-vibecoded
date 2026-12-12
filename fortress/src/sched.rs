@@ -265,6 +265,14 @@ pub fn timer_tick() {
             None => false,
         }
     };
+    // The state snapshot's beat (step 698), on the x86_64 timer.
+    #[cfg(target_arch = "x86_64")]
+    {
+        let secs = crate::input::STATE_TICK_SECS.load(Ordering::Relaxed);
+        if secs > 0 && now % (secs * crate::arch::HZ as u64) == 0 {
+            crate::input::push_console(crate::input::STATE_BEAT);
+        }
+    }
     if due {
         schedule();
     }

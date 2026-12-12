@@ -62,6 +62,8 @@ Posle testa S-164 vlasnik je odlučio: *„Tri prsta ostaju, ali su u suštini t
 
 Gašenje struje bez snimanja i dalje gubi ono što nije sačuvano od poslednjeg snimka. Ceo opis u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), grupa 3.
 
+**Urađeno (12. decembar 2026):** tri prsta se drže 2 s, prvo zahtev za snimanje pa reset OS-a, snimak na svakih 5 minuta u dva mesta, `STATE`; testirano u QEMU, pravi PC u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4as.
+
 ## Proba
 
 CI proba paljenja koja piše u `RAD:`, restartuje preko Fortress-a i čita sadržaj nazad, u QEMU-u sa BIOS-om i sa UEFI-jem. **Urađeno za BIOS (PVH) paljenja** u `scripts/test-boot-x86_64.sh`: dva fajla u `RAD:`, `RESTART`, oba se vrate; jedan obrisan (u Kantu na RAD:), ponovo `RESTART`, vrate se fajl i Kanta. UEFI dolazi uz probu ISO-a.
