@@ -2269,6 +2269,373 @@ the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
 <h2
+id="4ar-fixes-from-the-s-163-test-and-the-update-from-the-neo-menu-12-december-2026">4ar.
+Fixes from the S-163 test, and the update from the Neo menu (12 December
+2026)</h2>
+<p><strong>Item 1 writes to your disk</strong> (only
+<code>\EFI\neo\</code>). Write down the BitLocker recovery key first.
+Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Copy <code>neo-update.tar</code> (S-164) to a FAT32 stick. Start the
+<strong>installed</strong> Neo (no stick to start from), plug the stick
+in, then Neo menu › <em>Update Neo from a flash stick</em></td>
+<td><em>Update file USB0:neo-update.tar: ... every file matches its
+SHA-256</em>, the changed files <em>updated</em>, <em>Neo on nvme is
+updated</em>; restart: About shows the new build; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SETENV look ice</code>, then <code>HELP</code> (the looks
+line)</td>
+<td><strong>Win+L</strong>, never Win+L; no <em>Win key</em> / <em>Win
+taster</em> anywhere</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>ACCESS CAPTIONS ON</code></td>
+<td><code>Saved access="... captions" to ENVARC:</code> (the value in
+quotes)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Look <em>Ja volim Srbiju</em></td>
+<td>the Bar's buttons in Cyrillic: <strong>Нео</strong>, <strong>Нео
+ДОС</strong>; photo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Installed Neo started from the disk:
+<code>SETENV SAVE boja plava</code></td>
+<td>no note that DH0: is in memory</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) Neo menu › Update Neo from a flash stick (photo);
+2) Win+L in HELP; 3) access value in quotes; 4) Cyrillic Bar on Ja volim
+Srbiju (photo); 5) no in-memory note when started from the disk.</p>
+<h2
+id="4aq-update-in-place-sata-disks-a-whole-empty-disk-neo-kept-first-setting-versions-time-traveller-captions-window-buttons-11-december-2026-steps-684-to-688-277-278-361-362-159">4aq.
+Update in place, SATA disks, a whole empty disk, Neo kept first, setting
+versions, Time Traveller, captions, window buttons (11 December 2026,
+steps 684 to 688, 277, 278, 361, 362, 159)</h2>
+<p><strong>Items 1 to 4 write to your disk</strong> (only
+<code>\EFI\neo\</code>, after Neo was installed with 4ap). Before you
+start: <strong>write down the BitLocker recovery key</strong>. Takes
+about 25 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>With Neo installed from S-162 (4ap): start <strong>this</strong> ISO
+(or the Secure Boot image) from the stick,
+<code>INSTALL CHECK</code></td>
+<td>the files <em>differ from this system</em> (an older Neo is
+installed)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>INSTALL UPDATE NVMe</code></td>
+<td>one line per file <em>updated</em>, <em>Read back: every updated
+file's SHA-256 matches</em>, <em>Neo on NVMe is updated ... Your files
+on DH0: and the partitions were not touched</em>; photo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Take the stick out, restart</td>
+<td>the installed Neo starts, now this version (<code>VERSION</code>,
+About); your <code>DH0:proba.txt</code> from 4ap is still there</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>From now on, for every new ISO: steps 1 to 3 again, no new
+installation</td>
+<td>the same</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>HWCHECK</code></td>
+<td>the two SATA controllers (cf:00.0, d0:00.0) are <em>[OK] SATA
+(AHCI): Fortress driver</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>BOOTLOG sata</code>, then <code>MOUNT</code></td>
+<td><em>SATA0: port N, "<model>", ... read only</em> for each SATA disk;
+their partitions listed; photo</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>MOUNT USB0 SATA0 1</code> (a partition with FAT, exFAT or
+NTFS), <code>DIR USB0:</code></td>
+<td>its files; nothing is written</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>DUALBOOT KEEP ON</code>, restart twice</td>
+<td><em>Neo is first in the firmware's list</em>; Neo starts by itself
+both times</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>SETENV SAVE boja plava</code>,
+<code>SETENV SAVE boja crvena</code>, <code>ENVARC VERSIONS boja</code>,
+<code>ENVARC RESTORE boja 1</code>, <code>GETENV boja</code></td>
+<td>version 1 <em>plava</em>; then <em>plava</em> is back</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>BACKUP USB0:</code> with a stick in (or
+<code>BACKUP RAM:</code>)</td>
+<td><em>Backup: USB0:neo-....timetrip (N files, ... KiB)</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>ECHO drugo &gt; DH0:proba.txt</code>,
+<code>RESTORE USB0:</code></td>
+<td><em>changed proba.txt</em>; <em>Nothing was written. To bring it
+back, type the backup's date too: ... DO YYYY-MM-DD</em></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>RESTORE USB0: DO &lt;that date&gt;</code>,
+<code>TYPE DH0:proba.txt</code></td>
+<td><em>Brought back ... Return ticket: RESTORE DH0:return.timetrip DO
+...</em>; the old text again</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>ACCESS CAPTIONS ON</code>, <code>SOUND FRULA</code></td>
+<td>a note on the desk <em>Sound: the frula</em>, as well as the
+sound</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Any window: the three boxes at the top right</td>
+<td>from the left <strong>minimize, maximize, close</strong>; maximize
+fills the desk (no black screen), a second click puts it back; Win+F
+still makes a screen of its own</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>THEME SHOW</code> with Roots on</td>
+<td><em>the Neo Silver template as JSON (the look on now:
+roots)</em></td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Neo menu, in both languages (SR · EN)</td>
+<td>every item whole, none cut off; <em>Restart Neo</em> (quick, warm)
+and <em>Restart the computer</em> (through the BIOS)</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Neo is first from S-162: start Neo (it starts by itself),
+<code>DUALBOOT FIRST WINDOWS</code>, restart</td>
+<td><strong>Windows starts by itself again</strong>, as before Neo; Neo
+now from the firmware's boot menu (F11) › <em>Neo Boing Platinum
+OS</em></td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Start Neo with F11 › <em>Neo Boing Platinum OS</em></td>
+<td>a clean screen (no board logo under it), the menu 1 to 4, <strong>a
+count from 10 s</strong> you can see; any key stops it; Enter starts the
+desk; 4 starts Windows</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><code>SOUND</code></td>
+<td>if the board's sound is on USB (ASRock WRX80 Creator: Realtek
+ALC1220-VB): <em>this PC's sound chip is on USB (....:...., USB Audio
+Class)</em>; photo. <code>BOOTLOG usb</code>: a line <em>USB sound (USB
+Audio Class, not driven yet: step 689)</em></td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Copy <code>neo-update.tar</code> (beside the ISO) to a FAT32 stick.
+Start the <strong>installed</strong> Neo (no ISO), plug the stick in,
+<code>MOUNT</code>, then
+<code>INSTALL UPDATE NVME FROM USB0:neo-update.tar</code></td>
+<td><em>Update file USB0:neo-update.tar: ... every file matches its
+SHA-256</em>, then <em>already this version</em> (after item 2) or the
+files <em>updated</em>; photo. From now on this is enough for every new
+version</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) start the new ISO, INSTALL CHECK; 2) INSTALL
+UPDATE NVMe (photo); 3) restart: new version, files kept; 4) every new
+ISO the same; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (photo); 7) MOUNT
+USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS and RESTORE; 10)
+BACKUP; 11) RESTORE preview; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14)
+window buttons; 15) THEME SHOW; 16) menus whole, the new Restart names;
+17) DUALBOOT FIRST WINDOWS: Windows starts by itself; 18) F11 › Neo:
+clean menu, 10 s count; 19) SOUND names the USB sound chip; 20) INSTALL
+UPDATE NVME FROM USB0:neo-update.tar from the installed Neo.</p>
+<h2
+id="4ap-the-installer-writes-neo-on-your-disk-beside-windows-the-uefi-entry-start-from-the-disk-undo-11-december-2026-steps-674-to-683">4ap.
+The Installer writes: Neo on your disk beside Windows, the UEFI entry,
+start from the disk, undo (11 December 2026, steps 674 to 683)</h2>
+<p><strong>This list writes to your NVMe disk</strong> (only items 6 and
+later, and only after you type the disk's name). Before you start: in
+Windows, make a backup you trust, and if BitLocker is on
+(<code>manage-bde -status</code> in an administrator window, or Settings
+› Privacy &amp; security › Device encryption) <strong>write down the
+BitLocker recovery key</strong> or suspend BitLocker for one restart
+(<code>manage-bde -protectors -disable C: -RebootCount 3</code>).
+Starting Windows through another loader can make BitLocker ask for its
+key once. Make room first: Windows Disk Management › C: › <em>Shrink
+Volume</em> by 64 GB (16 GB at least). Takes about 30 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Start from the stick: the ISO with Secure Boot <strong>off</strong>,
+or the Secure Boot image (<code>...-secureboot.img</code>) with Secure
+Boot <strong>on</strong> and the key enrolled</td>
+<td>the desk as always</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PART</code></td>
+<td>your disk's bar with the free space you made (<em>free, from
+...</em>); photo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>INSTALL PLAN</code></td>
+<td><em>Make "Neo" ... in the free space of disk NVMe</em>, *Copy Neo's
+boot files ... \EFI\neo*, <em>Add a UEFI boot entry</em>, <em>Add Neo to
+the Windows boot menu</em>; photo</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>INSTALL DO</code> (without the disk's name)</td>
+<td><em>Nothing was written. To have the Installer do this, type the
+disk's name: INSTALL DO NVMe</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>INSTALL CHECK</code></td>
+<td><em>Neo is not installed on this PC's disks</em>, and the UEFI
+line</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>INSTALL DO NVMe</code></td>
+<td>six lines with a bar, 1/6 to 6/6: old tables kept, boot files in
+\EFI\neo, the Neo partition, <em>Partition N "Neo" in both copies of the
+GPT</em>, <em>Read back: ... match</em>, <em>UEFI entry Boot#### ...
+first in the order</em>; then <em>Neo is installed</em>; <strong>photo
+please</strong>. Any line <em>The Installer did nothing: ...</em>:
+photo, and nothing was written</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>INSTALL CHECK</code>, then <code>DUALBOOT LIST</code> (or Neo
+› <em>Installed Neo (check)</em>, <em>UEFI boot list</em>)</td>
+<td>the Neo partition <em>a Neo disk</em>, the files <em>same as this
+system</em>, <em>neo.cfg: neo.root=...</em>; the firmware's list with
+<em>Neo Boing Platinum OS</em> at place 1 and <em>Windows Boot
+Manager</em> below; photo</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Take the stick out, restart</td>
+<td>the firmware starts <strong>Neo from the disk</strong>: <em>Neo
+loader: starting the installed Neo</em>, a menu 1 to 4 (4 = Windows) for
+3 seconds, then the desk; tell me if the firmware goes straight to
+Windows</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>BOOTLOG partition</code>, <code>INSTALL CHECK</code></td>
+<td><em>DH0: is the Neo partition (partition N of the NVMe disk, ...
+MiB)</em>; <em>DH0: is on it now</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>ECHO zdravo &gt; DH0:proba.txt</code>, restart,
+<code>TYPE DH0:proba.txt</code></td>
+<td><em>zdravo</em>: Neo keeps your files on its own partition now</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Restart; in the loader's menu press <strong>4</strong></td>
+<td>Windows starts (BitLocker may ask for its key once, see above)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>In Windows as administrator: <code>mountvol S: /S</code>, then
+<code>S:\EFI\neo\neo-dual-boot.cmd</code></td>
+<td>Secure Boot off: <em>Neo is in the Windows boot menu</em>; on:
+<em>Neo is in the firmware boot list</em>. <strong>Not yet tested on
+Windows 10 or 11: photo of every line please.</strong>
+<code>neo-dual-boot.cmd remove</code> takes it back</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Back in Neo: <code>DUALBOOT WINDOWS</code> (or Neo › <em>Restart
+into Windows</em>)</td>
+<td><em>Next start, once: Windows</em>; the PC restarts into Windows
+once, then Neo is first again</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>DUALBOOT FIRST WINDOWS</code>, restart; then from the stick or
+F11 <code>DUALBOOT FIRST NEO</code></td>
+<td>Windows starts by itself; then Neo again (use Windows first if
+BitLocker keeps asking)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>INSTALL UNDO NVMe</code> from the installed Neo</td>
+<td><em>Neo is running from this partition now: start Neo from the stick
+to take it away</em></td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Only if you want Neo gone: start from the stick,
+<code>INSTALL UNDO NVMe</code>, then <code>PART</code></td>
+<td><em>\EFI\neo\ removed</em>, <em>Partition N "Neo" ... removed from
+both tables</em>, <em>UEFI entry ... removed</em>; PART shows the free
+space again; Windows starts as before</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) start from the stick; 2) PART (photo); 3) INSTALL
+PLAN (photo); 4) INSTALL DO without a name; 5) INSTALL CHECK; 6) INSTALL
+DO NVMe (photo); 7) INSTALL CHECK, DUALBOOT LIST (photo); 8) restart
+without the stick: Neo from the disk; 9) BOOTLOG partition, INSTALL
+CHECK; 10) a file on DH0: survives a restart; 11) loader menu 4 starts
+Windows; 12) neo-dual-boot.cmd in Windows (photo of every line); 13)
+DUALBOOT WINDOWS; 14) DUALBOOT FIRST WINDOWS and NEO; 15) INSTALL UNDO
+refuses from the disk; 16) optional: INSTALL UNDO from the stick.</p>
+<h2
 id="4ao-this-computer-drivers-partitions-the-install-plan-dual-boot-with-windows-and-linux-accessibility-11-december-2026-steps-229-to-232-673-150-to-154">4ao.
 This computer, drivers, partitions, the install plan, dual boot with
 Windows and Linux, accessibility (11 December 2026, steps 229 to 232,

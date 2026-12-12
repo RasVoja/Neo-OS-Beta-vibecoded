@@ -123,6 +123,18 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
+## Pregledač
+
+Program koji se najčešće otvara dobija svoj pregled: **[docs/BROWSER.sr.md](docs/BROWSER.sr.md)**. Parole: *Kraj ratova pregledača* (*End of Web Wars*) · *Mirno pregledanje, tvoja pravila.*
+
+| Verzija | Šta Pregledač dobija |
+|---|---|
+| 1.0 | WebKit sa drugim motorom po kartici kad stranica ne radi; privatnost od prvog dana (Štit po sajtu, kolačić-baneri, čisti linkovi, samo HTTPS, Zaboravi sajt); kartice sa strane, dve stranice jedna pored druge, Brzo biranje, Win+K, Čitač sa čitanjem naglas, stranica ćirilicom ili latinicom (koraci 251, 700-703) |
+| 1.1 | Zaštita od otiska pregledača, Tor prozor, kontejneri, sinhronizacija samo između tvojih računara, WireGuard VPN, odbrana od iskačućih prozora i phishing-a, Karantin za preuzimanja; bočni panel, Zaviri, video u svom prozoru (koraci 704-707) |
+| 1.2 | Tri motora: WebKit, pa Gecko, pa Chromium kao poslednja rezerva; *Sakrij AI kutije na stranicama*; Pitaj Neo pretražuje sa linkovima ka izvorima kad dozvoliš (korak 671) |
+
+Podrazumevana pretraga bez AI odgovora (Mojeek, DuckDuckGo NoAI, SearXNG), nikad Google kao podrazumevani, bez AI kompanija u Pregledaču.
+
 ## Video snimci sistema
 
 Dva kratka videa samog sistema, oba sa pravim snimcima ekrana iz QEMU-a. Prvi pokazuje paljenje preko BIOS-a i UEFI-ja, prvi prozor, Neo DOS, srpsku latinicu i šta je u planu za Lite. Drugi pokazuje šta je novo: Dijanu na Traci, njen savet posle greške i laku noć pri gašenju, pločicu Merač i posao ispod haube (bez treperenja, USB iza razdelnika, USB i PCI u Neo DOS-u). Konceptni hardver se ne pojavljuje ni u jednom.
@@ -209,6 +221,7 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 | --- | --- |
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
+| [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
 | [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb); NeoFilm za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
 | [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |

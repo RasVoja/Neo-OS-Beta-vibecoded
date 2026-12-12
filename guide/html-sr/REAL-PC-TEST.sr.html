@@ -2246,6 +2246,375 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4ar-popravke-iz-testa-s-163-i-osvežavanje-iz-neo-menija-12-decembar-2026">4ar.
+Popravke iz testa S-163 i osvežavanje iz Neo menija (12. decembar
+2026)</h2>
+<p><strong>Stavka 1 piše na tvoj disk</strong> (samo
+<code>\EFI\neo\</code>). Prvo zapiši BitLocker ključ za oporavak. Traje
+oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Kopiraj <code>neo-update.tar</code> (S-164) na FAT32 fleš. Pokreni
+<strong>instalirani</strong> Neo (bez stika za pokretanje), utakni fleš,
+pa Neo meni › <em>Osveži Neo sa fleša</em></td>
+<td><em>Update file USB0:neo-update.tar: ... every file matches its
+SHA-256</em>, promenjeni fajlovi <em>updated</em>, <em>Neo on nvme is
+updated</em>; restart: O sistemu pokazuje novi build; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SETENV look ice</code>, pa <code>HELP</code> (red o
+izgledima)</td>
+<td><strong>Win+L</strong>, nigde Win+L; nigde <em>Win taster</em> /
+<em>Win key</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>ACCESS CAPTIONS ON</code></td>
+<td><code>Saved access="... captions" to ENVARC:</code> (vrednost pod
+navodnicima)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Izgled <em>Ja volim Srbiju</em></td>
+<td>dugmad na Traci ćirilicom: <strong>Нео</strong>, <strong>Нео
+ДОС</strong>; slika</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Instalirani Neo pokrenut sa diska:
+<code>SETENV SAVE boja plava</code></td>
+<td>nema napomene da je DH0: u memoriji</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) Neo meni › Osveži Neo sa fleša (slika); 2) Win+L u
+HELP-u; 3) vrednost za access pod navodnicima; 4) Traka ćirilicom na Ja
+volim Srbiju (slika); 5) bez napomene o memoriji kad je start sa
+diska.</p>
+<h2
+id="4aq-osvežavanje-u-mestu-sata-diskovi-ceo-prazan-disk-neo-ostaje-prvi-verzije-podešavanja-time-traveller-natpisi-za-zvuk-dugmad-prozora-11-decembar-2026-koraci-684-do-688-277-278-361-362-159">4aq.
+Osvežavanje u mestu, SATA diskovi, ceo prazan disk, Neo ostaje prvi,
+verzije podešavanja, Time Traveller, natpisi za zvuk, dugmad prozora
+(11. decembar 2026, koraci 684 do 688, 277, 278, 361, 362, 159)</h2>
+<p><strong>Stavke 1 do 4 pišu na tvoj disk</strong> (samo
+<code>\EFI\neo\</code>, posle instalacije iz 4ap). Pre početka:
+<strong>zapiši BitLocker ključ za oporavak</strong>. Traje oko 25
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Sa Neom instaliranim iz S-162 (4ap): pokreni <strong>ovaj</strong>
+ISO (ili Secure Boot sliku) sa stika, <code>INSTALL CHECK</code></td>
+<td>fajlovi se <em>razlikuju od ovog sistema</em> (instaliran je stariji
+Neo)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>INSTALL UPDATE NVMe</code></td>
+<td>po red za svaki fajl <em>updated</em>, <em>Provera: SHA-256 svakog
+osveženog fajla se slaže</em>, <em>Neo on NVMe is updated ... Your files
+on DH0: and the partitions were not touched</em>; slika</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Izvadi stik, restartuj</td>
+<td>pokreće se instalirani Neo, sada ova verzija (<code>VERSION</code>,
+O sistemu); tvoj <code>DH0:proba.txt</code> iz 4ap je i dalje tu</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Od sada, za svaki novi ISO: ponovo koraci 1 do 3, bez nove
+instalacije</td>
+<td>isto</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>HWCHECK</code></td>
+<td>dva SATA kontrolera (cf:00.0, d0:00.0) su <em>[OK] SATA (AHCI):
+Fortress drajver</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>BOOTLOG sata</code>, pa <code>MOUNT</code></td>
+<td><em>SATA0: port N, "<model>", ... read only</em> za svaki SATA disk;
+njihove particije; slika</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>MOUNT USB0 SATA0 1</code> (particija sa FAT, exFAT ili NTFS),
+<code>DIR USB0:</code></td>
+<td>njeni fajlovi; ništa se ne piše</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>DUALBOOT KEEP ON</code>, restartuj dva puta</td>
+<td><em>Neo je prvi u spisku firmvera</em>; Neo se pokreće sam oba
+puta</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>SETENV SAVE boja plava</code>,
+<code>SETENV SAVE boja crvena</code>, <code>ENVARC VERSIONS boja</code>,
+<code>ENVARC RESTORE boja 1</code>, <code>GETENV boja</code></td>
+<td>verzija 1 <em>plava</em>; zatim se <em>plava</em> vraća</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>BACKUP USB0:</code> sa stikom (ili
+<code>BACKUP RAM:</code>)</td>
+<td><em>Rezervna kopija: USB0:neo-....timetrip (N fajlova, ...
+KiB)</em></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>ECHO drugo &gt; DH0:proba.txt</code>,
+<code>RESTORE USB0:</code></td>
+<td><em>menja se proba.txt</em>; <em>Ništa nije zapisano. Da vratiš,
+otkucaj i datum kopije: ... DO GGGG-MM-DD</em></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>RESTORE USB0: DO &lt;taj datum&gt;</code>,
+<code>TYPE DH0:proba.txt</code></td>
+<td><em>Vraćeno ... Povratna karta: RESTORE DH0:return.timetrip DO
+...</em>; opet stari tekst</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>ACCESS CAPTIONS ON</code>, <code>SOUND FRULA</code></td>
+<td>obaveštenje na radnom stolu <em>Zvuk: frula</em>, uz sam zvuk</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Bilo koji prozor: tri kvadratića gore desno</td>
+<td>sleva <strong>smanji, uvećaj, zatvori</strong>; uvećaj širi prozor
+preko radnog stola (nema crnog ekrana), drugi klik ga vraća; Win+F i
+dalje pravi poseban ekran</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>THEME SHOW</code> dok je uključen Roots</td>
+<td><em>uzorak Neo Srebro kao JSON (sada uključen izgled:
+roots)</em></td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Neo meni, na oba jezika (SR · EN)</td>
+<td>svaka stavka cela, nijedna odsečena; <em>Ponovo pokreni Neo</em>
+(brzo, toplo) i <em>Restart računara</em> (kroz BIOS)</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Neo je prvi od S-162: pokreni Neo (sam se pokreće),
+<code>DUALBOOT FIRST WINDOWS</code>, restart</td>
+<td><strong>Windows se opet sam pokreće</strong>, kao pre Neo-a; Neo
+sada iz menija firmvera (F11) › <em>Neo Boing Platinum OS</em></td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Pokreni Neo sa F11 › <em>Neo Boing Platinum OS</em></td>
+<td>čist ekran (bez logoa ploče ispod), meni 1 do 4,
+<strong>odbrojavanje od 10 s</strong> koje se vidi; bilo koji taster ga
+zaustavlja; Enter pokreće radni sto; 4 pokreće Windows</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><code>SOUND</code></td>
+<td>ako je zvuk ploče na USB-u (ASRock WRX80 Creator: Realtek
+ALC1220-VB): <em>this PC's sound chip is on USB (....:...., USB Audio
+Class)</em>; slika. <code>BOOTLOG usb</code>: red <em>USB sound (USB
+Audio Class, not driven yet: step 689)</em></td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Kopiraj <code>neo-update.tar</code> (pored ISO-a) na FAT32 fleš.
+Pokreni <strong>instalirani</strong> Neo (bez ISO-a), utakni fleš,
+<code>MOUNT</code>, pa
+<code>INSTALL UPDATE NVME FROM USB0:neo-update.tar</code></td>
+<td><em>Update file USB0:neo-update.tar: ... every file matches its
+SHA-256</em>, pa <em>already this version</em> (posle stavke 2) ili
+fajlovi <em>updated</em>; slika. Od sada je ovo dovoljno za svaku novu
+verziju</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) pokreni novi ISO, INSTALL CHECK; 2) INSTALL
+UPDATE NVMe (slika); 3) restart: nova verzija, fajlovi ostali; 4) svaki
+novi ISO isto; 5) HWCHECK SATA; 6) BOOTLOG sata, MOUNT (slika); 7) MOUNT
+USB0 SATA0 1; 8) DUALBOOT KEEP ON; 9) ENVARC VERSIONS i RESTORE; 10)
+BACKUP; 11) RESTORE pregled; 12) RESTORE DO; 13) ACCESS CAPTIONS; 14)
+dugmad prozora; 15) THEME SHOW; 16) meniji celi, nova imena za restart;
+17) DUALBOOT FIRST WINDOWS: Windows se sam pokreće; 18) F11 › Neo: čist
+meni, 10 s odbrojavanja; 19) SOUND imenuje USB zvučni čip; 20) INSTALL
+UPDATE NVME FROM USB0:neo-update.tar iz instaliranog Neo-a.</p>
+<h2
+id="4ap-instalater-piše-neo-na-tvom-disku-pored-windowsa-uefi-stavka-start-sa-diska-vraćanje-11-decembar-2026-koraci-674-do-683">4ap.
+Instalater piše: Neo na tvom disku pored Windowsa, UEFI stavka, start sa
+diska, vraćanje (11. decembar 2026, koraci 674 do 683)</h2>
+<p><strong>Ova lista piše na tvoj NVMe disk</strong> (samo stavka 6 i
+dalje, i tek kad otkucaš ime diska). Pre početka: u Windowsu napravi
+rezervnu kopiju u koju veruješ, a ako je BitLocker uključen
+(<code>manage-bde -status</code> u administratorskom prozoru, ili
+Podešavanja › Privatnost i bezbednost › Šifrovanje uređaja)
+<strong>zapiši BitLocker ključ za oporavak</strong> ili pauziraj
+BitLocker za jedan restart
+(<code>manage-bde -protectors -disable C: -RebootCount 3</code>). Kad se
+Windows pokreće preko drugog loadera, BitLocker jednom može da traži
+ključ. Prvo napravi mesto: Windows Upravljanje diskovima › C: ›
+<em>Smanji volumen</em> za 64 GB (bar 16 GB). Traje oko 30 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pokreni sa stika: ISO sa <strong>isključenim</strong> Secure
+Boot-om, ili Secure Boot sliku (<code>...-secureboot.img</code>) sa
+<strong>uključenim</strong> Secure Boot-om i upisanim ključem</td>
+<td>radni sto kao i uvek</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PART</code></td>
+<td>traka diska sa slobodnim mestom koje si napravio (<em>free, from
+...</em>); slikaj</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>INSTALL PLAN</code></td>
+<td><em>Napravi "Neo" ... u slobodnom prostoru diska NVMe</em>, *Kopiraj
+Neo boot fajlove ... \EFI\neo*, <em>Dodaj stavku za pokretanje u
+UEFI</em>, <em>Dodaj Neo u Windows boot meni</em>; slikaj</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>INSTALL DO</code> (bez imena diska)</td>
+<td><em>Ništa nije zapisano. Da bi Instalacija ovo uradila, otkucaj ime
+diska: INSTALL DO NVMe</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>INSTALL CHECK</code></td>
+<td><em>Neo nije instaliran na diskovima ovog računara</em>, i red za
+UEFI</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>INSTALL DO NVMe</code></td>
+<td>šest redova sa trakom, 1/6 do 6/6: stare tabele sačuvane, boot
+fajlovi u \EFI\neo, Neo particija, <em>Partition N "Neo" in both copies
+of the GPT</em>, <em>Read back: ... match</em>, <em>UEFI entry Boot####
+... first in the order</em>; pa <em>Neo je instaliran</em>;
+<strong>slikaj molim te</strong>. Bilo koji red <em>Instalacija nije
+uradila ništa: ...</em>: slikaj, ništa nije zapisano</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>INSTALL CHECK</code>, pa <code>DUALBOOT LIST</code> (ili Neo ›
+<em>Instalirani Neo (provera)</em>, <em>UEFI spisak za
+pokretanje</em>)</td>
+<td>Neo particija <em>a Neo disk</em>, fajlovi <em>same as this
+system</em>, <em>neo.cfg: neo.root=...</em>; spisak firmvera sa <em>Neo
+Boing Platinum OS</em> na mestu 1 i <em>Windows Boot Manager</em> ispod;
+slikaj</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Izvadi stik, restartuj</td>
+<td>firmver pokreće <strong>Neo sa diska</strong>: <em>Neo loader:
+starting the installed Neo</em>, meni 1 do 4 (4 = Windows) 3 sekunde, pa
+radni sto; javi ako firmver ode pravo u Windows</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>BOOTLOG partition</code>, <code>INSTALL CHECK</code></td>
+<td><em>DH0: is the Neo partition (partition N of the NVMe disk, ...
+MiB)</em>; <em>DH0: is on it now</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>ECHO zdravo &gt; DH0:proba.txt</code>, restart,
+<code>TYPE DH0:proba.txt</code></td>
+<td><em>zdravo</em>: Neo sad čuva tvoje fajlove na svojoj particiji</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Restart; u meniju loadera pritisni <strong>4</strong></td>
+<td>pokreće se Windows (BitLocker jednom može da traži ključ, vidi
+gore)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>U Windowsu kao administrator: <code>mountvol S: /S</code>, pa
+<code>S:\EFI\neo\neo-dual-boot.cmd</code></td>
+<td>Secure Boot isključen: <em>Neo is in the Windows boot menu</em>;
+uključen: <em>Neo is in the firmware boot list</em>. <strong>Još nije
+provereno na Windowsu 10 ni 11: slikaj svaki red molim te.</strong>
+<code>neo-dual-boot.cmd remove</code> vraća</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Nazad u Neu: <code>DUALBOOT WINDOWS</code> (ili Neo › <em>Restartuj
+u Windows</em>)</td>
+<td><em>Sledeći start jednom: Windows</em>; računar jednom startuje
+Windows, pa je Neo opet prvi</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>DUALBOOT FIRST WINDOWS</code>, restart; pa sa stika ili F11
+<code>DUALBOOT FIRST NEO</code></td>
+<td>Windows se pokreće sam; pa opet Neo (Windows prvi ako BitLocker
+stalno traži ključ)</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><code>INSTALL UNDO NVMe</code> iz instaliranog Nea</td>
+<td><em>Instalacija nije uradila ništa: Neo is running from this
+partition now ...</em> (Neo ne briše sebe dok radi sa te particije;
+pokreni sa stika)</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Samo ako želiš da Neo ode: pokreni sa stika,
+<code>INSTALL UNDO NVMe</code>, pa <code>PART</code></td>
+<td><em>\EFI\neo\ removed</em>, <em>Partition N "Neo" ... removed from
+both tables</em>, <em>UEFI entry ... removed</em>; PART opet pokazuje
+slobodno mesto; Windows se pokreće kao ranije</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) start sa stika; 2) PART (slika); 3) INSTALL PLAN
+(slika); 4) INSTALL DO bez imena; 5) INSTALL CHECK; 6) INSTALL DO NVMe
+(slika); 7) INSTALL CHECK, DUALBOOT LIST (slika); 8) restart bez stika:
+Neo sa diska; 9) BOOTLOG partition, INSTALL CHECK; 10) fajl na DH0:
+preživi restart; 11) meni loadera 4 pokreće Windows; 12)
+neo-dual-boot.cmd u Windowsu (slika svakog reda); 13) DUALBOOT WINDOWS;
+14) DUALBOOT FIRST WINDOWS i NEO; 15) INSTALL UNDO odbija sa diska; 16)
+po želji: INSTALL UNDO sa stika.</p>
+<h2
 id="4ao-ovaj-računar-drajveri-particije-plan-instalacije-dual-boot-sa-windowsom-i-linuxom-pristupačnost-11-decembar-2026-koraci-229-do-232-673-150-do-154">4ao.
 Ovaj računar, drajveri, particije, plan instalacije, dual boot sa
 Windowsom i Linuxom, pristupačnost (11. decembar 2026, koraci 229 do

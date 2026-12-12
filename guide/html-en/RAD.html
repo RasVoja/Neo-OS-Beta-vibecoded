@@ -228,6 +228,62 @@ kept the recoverable RAD: (AmigaOS 1.3, 1988); Windows 8 "fast startup"
 <code>apic::init_others</code>, <code>pci::stop_dma</code>; Neo DOS
 <code>rad_to_disk</code>, <code>rad_from_disk</code>.</li>
 </ul>
+<h2
+id="new-direction-the-state-save-on-disk-is-the-main-way-rad-is-an-experiment-12-december-2026">New
+direction: the state save on disk is the main way, RAD: is an experiment
+(12 December 2026)</h2>
+<p>After the S-164 test the owner decided: <em>"Three fingers stay, but
+they are also a soft reset of the OS with a state save. I am pleasantly
+surprised how fast it is, it feels almost like the RAD: disk."</em> Both
+changes are nearly as useful, safer to build, and keep the way of
+working.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>How</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Restart and the three-finger salute save the
+state</strong></td>
+<td>Both do the same: first a <strong>request to save the state</strong>
+(<code>ENV:</code> into <code>ENVARC:</code>, open programs and
+documents to <code>DH0:state/</code>); only when the save
+<strong>answers that it succeeded</strong> comes the OS reset (the warm
+restart, not the whole PC). Everything comes back at the next start. If
+the save fails, Neo asks instead of restarting. The salute
+(Ctrl+Alt+Del, Shift+Alt+Alt) is held about 2 seconds, so it never fires
+by accident</td>
+<td>697</td>
+</tr>
+<tr class="even">
+<td><strong>A snapshot every 5 minutes</strong></td>
+<td><em>If the power goes out, you are 5 minutes back where you left
+off.</em> Two snapshots in turn, each with a checksum</td>
+<td>698</td>
+</tr>
+<tr class="odd">
+<td><strong>RAD: in memory becomes an experiment</strong></td>
+<td>an option in <strong>Advanced Prefs</strong>, not the main
+mechanism; the warm restart (616) stays as it is</td>
+<td>699</td>
+</tr>
+<tr class="even">
+<td><strong>The hard reset (full PC reset through the
+BIOS)</strong></td>
+<td>the bail-out for a frozen PC, no save: left Shift + right Shift +
+Esc, and a hidden option in <strong>Advanced Prefs</strong> (no longer
+in the Neo menu)</td>
+<td>697, 699</td>
+</tr>
+</tbody>
+</table>
+<p>Switching the power off without the state save still loses what was
+not saved since the last snapshot. Full description in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, group 3.</p>
 <h2 id="test">Test</h2>
 <p>A CI boot test that writes to <code>RAD:</code>, restarts through
 Fortress, and reads the content back, in QEMU with BIOS and with UEFI.

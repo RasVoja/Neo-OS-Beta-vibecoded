@@ -224,6 +224,59 @@ kopiju na disku pri gašenju.</li>
 <code>apic::init_others</code>, <code>pci::stop_dma</code>; Neo DOS
 <code>rad_to_disk</code>, <code>rad_from_disk</code>.</li>
 </ul>
+<h2
+id="novi-pravac-snimanje-stanja-na-disk-je-glavni-način-rad-je-eksperiment-12-decembar-2026">Novi
+pravac: snimanje stanja na disk je glavni način, RAD: je eksperiment
+(12. decembar 2026)</h2>
+<p>Posle testa S-164 vlasnik je odlučio: <em>„Tri prsta ostaju, ali su u
+suštini takođe soft reset OS-a sa snimanjem stanja. Prijatno sam
+iznenađen koliko je brzo, deluje skoro kao RAD: disk.”</em> Obe izmene
+su skoro jednako korisne, sigurnije za izradu i ne menjaju bitno
+filozofiju rada.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Kako</th>
+<th>Korak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Restart i tri prsta snimaju stanje</strong></td>
+<td>Oba rade isto: prvo <strong>zahtev za snimanje stanja</strong>
+(<code>ENV:</code> u <code>ENVARC:</code>, otvoreni programi i dokumenti
+u <code>DH0:state/</code>); tek kad snimanje <strong>javi da je
+uspelo</strong> dolazi reset OS-a (topli restart, ne ceo PC). Sve se
+vraća pri sledećem startu. Ako snimanje ne uspe, Neo pita umesto da
+restartuje. Tri prsta (Ctrl+Alt+Del, Shift+Alt+Alt) se drže oko 2
+sekunde, pa nikad ne okidaju slučajno</td>
+<td>697</td>
+</tr>
+<tr class="even">
+<td><strong>Snimak na svakih 5 minuta</strong></td>
+<td><em>U slučaju nestanka struje ste 5 minuta nazad gde ste stali.</em>
+Dva snimka naizmenično, svaki sa kontrolnim zbirom</td>
+<td>698</td>
+</tr>
+<tr class="odd">
+<td><strong>RAD: u memoriji postaje eksperiment</strong></td>
+<td>opcija u <strong>Naprednim podešavanjima</strong>, ne glavni
+mehanizam; topli restart (616) ostaje kakav je</td>
+<td>699</td>
+</tr>
+<tr class="even">
+<td><strong>Tvrdi reset (pun reset PC-ja kroz BIOS)</strong></td>
+<td>izlaz u nuždi za zamrznut PC, bez snimanja: levi Shift + desni Shift
++ Esc, i skrivena opcija u <strong>Naprednim podešavanjima</strong>
+(više nije u Neo meniju)</td>
+<td>697, 699</td>
+</tr>
+</tbody>
+</table>
+<p>Gašenje struje bez snimanja i dalje gubi ono što nije sačuvano od
+poslednjeg snimka. Ceo opis u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>, grupa 3.</p>
 <h2 id="proba">Proba</h2>
 <p>CI proba paljenja koja piše u <code>RAD:</code>, restartuje preko
 Fortress-a i čita sadržaj nazad, u QEMU-u sa BIOS-om i sa UEFI-jem.
