@@ -24,6 +24,13 @@ The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes late
 
 The full estimate, with programs, games, emulators and local models, is in [FEATURES.md, section 4](FEATURES.md#4-performance-on-todays-hardware-estimate). Your report turns these estimates into measurements.
 
+## Printers and scanners to test first
+
+| # | Device | What to try | Since |
+| --- | --- | --- | --- |
+| 1 | **HP LaserJet MFP M139-M142** (the owner's printer, print, copy, scan) | print over Wi-Fi and USB, manual duplex, toner level on the Bar, scan over Wi-Fi (eSCL), copy from Neo | steps 708 to 711, 751 to 753, 721 (1.0, not coded yet) |
+| 2 | Other HP LaserJet models (testers add theirs here) | print a Serbian test page | steps 708 to 711 |
+
 ## Test build names
 
 A test build's file name is short; the same facts, spelled out, are in About and in `VER`.
