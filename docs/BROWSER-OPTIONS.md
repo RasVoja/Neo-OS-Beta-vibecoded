@@ -1,6 +1,6 @@
 # Browser: what to take from Opera, Vivaldi, Zen and Brave
 
-Owner decision (12 December 2026). In the roadmap: steps 700 to 703 (1.0) and 704 to 705 (1.1), chosen by the owner on 12 December 2026.
+Owner decision (12 December 2026). In the roadmap: steps 700 to 703 (1.0) and 704 to 707 (1.1), chosen by the owner on 12 December 2026.
 
 Base: one Browser, WebKit first, Gecko second, Chromium third (1.2). Default search Mojeek, DuckDuckGo NoAI quick choice, SearXNG extra, never Google. All options are x86_64 first (ARM stub), [lite], and depend on step 251 (engine in the Browser).
 
@@ -17,6 +17,8 @@ Base: one Browser, WebKit first, Gecko second, Chromium third (1.2). Default sea
 | P7 | **Private window through Tor** (Tor from the Linux box) | Brave Private Window with Tor (2018); Tor Browser (2008) | 1.1 | 1 | File › New Tor window | |
 | P8 | **Containers**: separate cookies per purpose (work, bank, games), tied to 1.1 profiles | Firefox Multi-Account Containers (Mozilla, 2017); Zen Workspaces (2024) | 1.1 | 1 | View › Container | |
 | P9 | **Sync without a company cloud**: end-to-end encrypted, only between your own Neo PCs (LAN, Hive) | Vivaldi Sync (2017); Firefox Sync (2007) | 1.1 | 1 | Settings › Sync | |
+| P10 | **Defence at the door**: pop-ups, fake notifications, autoplay, redirects; offline lists of malicious and phishing sites; Quarantine + ClamAV for downloads; a sandbox per tab | Opera pop-up blocker (2000, to be checked); Gatekeeper (Mac OS X, 2007); ClamAV (2002); URLhaus (2018) | 1.1 (707) | 1.5 | Privacy › Pop-ups, Quarantine | recognises fake prize and "parcel waiting" scams in Serbian |
+| P11 | **WireGuard VPN** in the network settings, off by default, not in the Browser | WireGuard (Jason A. Donenfeld, 2015; Linux 5.6, 2020) | 1.1 (706) | 1.5 | Settings › Network › VPN | the diaspora to their own Neo in Serbia |
 
 ## B. Customisation
 
@@ -44,7 +46,7 @@ Base: one Browser, WebKit first, Gecko second, Chromium third (1.2). Default sea
 | Version | Options | pm |
 |---|---|---|
 | 1.0 (end of roadmap) | P1-P5, C1-C11 (16) | ~7.0 |
-| 1.1 | P6-P9, C12-C16 (9) | ~6.4 |
+| 1.1 | P6-P11, C12-C16 (11) | ~9.4 |
 
 ## Not taken
 
@@ -52,7 +54,7 @@ Base: one Browser, WebKit first, Gecko second, Chromium third (1.2). Default sea
 |---|---|
 | Opera Aria, Brave Leo (AI) | no AI from a company cloud; the only assistant is Neo Assistant in 1.2 |
 | Brave Rewards, BAT, crypto wallet | ads and crypto are not Neo |
-| Opera free "VPN", Opera Turbo | traffic goes through company servers; Tor (P7) instead |
+| Opera free "VPN", Opera Turbo | traffic goes through company servers; Tor (P7) and your own WireGuard (P11) instead |
 | Brave Search as default | has AI answers; Mojeek stays |
 | Vivaldi mail, calendar, RSS inside the browser | Letter, Calendar and the News tile already do that (grow a program, don't duplicate) |
 

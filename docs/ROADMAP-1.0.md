@@ -247,7 +247,7 @@ The owner asked (11 December 2026): *"for 1.1, optimisation for modern high-end 
 
 Serbian angle: the *Speed* tab can show, just for fun, *"how many Galaksijas"* the computer is (Galaksija, Voja Antonić, Yugoslavia, 1983, Z80 at about 3 MHz); every name in Settings and Meter is in Serbian Latin and Cyrillic from the first day.
 
-### Version 1.1: Browser, more privacy and customisation (steps 704 and 705)
+### Version 1.1: Browser, more privacy and customisation, WireGuard and defence at the door (steps 704 to 707)
 
 The owner chose this on 12 December 2026 ([BROWSER-OPTIONS.md](BROWSER-OPTIONS.md)).
 
@@ -255,7 +255,9 @@ The owner chose this on 12 December 2026 ([BROWSER-OPTIONS.md](BROWSER-OPTIONS.m
 | --- | --- | --- | --- | --- |
 | 704 | **Privacy 1.1**: fingerprint protection (random canvas, audio, fonts), private window through Tor (Tor from the Linux box, Win+Shift+T), containers tied to profiles (work, bank, games), end-to-end encrypted sync only between your own Neo PCs (LAN, Hive). Browser › Privacy › Fingerprint, File › New Tor window, View › Container, Settings › Sync | Brave farbling (2020); Tor Browser (2008); Brave Tor window (2018); Firefox Multi-Account Containers (2017); Vivaldi Sync (2017) | 4.5 pm | planned for 1.1 |
 | 705 | **Customisation 1.1**: command chains, a side panel with sites and Neo programs (Notes, Clips, Letter), *Peek at a link*, video pops out into its own window, whole-page capture into Clips. Settings › Chains, View › Side panel; right-click › Peek, Pop out, File › Capture whole page | Vivaldi Command Chains (2021); Amiga ARexx (1990); Vivaldi Web Panels (2015); Opera Sidebar (2017); Zen Glance (2024); Opera Video Pop-out (2016); Vivaldi Capture (2016) | 1.9 pm | planned for 1.1 |
-| | **Steps 704 and 705** | | **6.4 pm** | |
+| 706 | **WireGuard VPN in the network settings** (the owner, 12 December 2026: "Add WireGuard to the roadmap for 1.1"): a system VPN, **off by default**, never inside the Browser. You import one small key file (or a QR code) from a server you choose yourself: your own home Neo or NAS (Window to my Neo, Home Server), a company's or a provider's VPN. Neo runs no VPN server and sends traffic to nobody. A padlock on the Bar while the VPN is on; Lock shows the traffic through the tunnel. Settings › Network › VPN (pull-down Settings › Network › VPN); Neo DOS `VPN ON <profile>`, `VPN OFF`, `VPN SHOW`. Serbian angle: the diaspora, safely from Vienna or Chicago to your own Neo in Serbia | WireGuard (Jason A. Donenfeld, 2015; Linux kernel 5.6, 2020) | 1.5 pm | planned for 1.1, after step 625 |
+| 707 | **Defence at the door in the Browser** (the owner, 12 December 2026: "Add to 1.1"): a per-site pop-up blocker, a block for fake *Allow notifications*, sound autoplay and redirects; open lists of malicious and phishing sites downloaded once and working offline (URLhaus, Phishing Army; never Google Safe Browsing); **Quarantine** for downloaded files (they do not run until you let them, ClamAV checks them in the Linux box); every tab in its own sandbox, with no files, camera or microphone until you allow them (permission card, Lock). Browser › Privacy › Pop-ups and › Quarantine; Neo DOS `BROWSER QUARANTINE`. Serbian angle: recognises fake prize games and "parcel waiting" scams in Serbian | Opera pop-up blocker (Opera, 2000, to be checked); Gatekeeper quarantine (Mac OS X 10.5, 2007); ClamAV (2002); URLhaus (abuse.ch, 2018) | 1.5 pm | planned for 1.1, after step 700 |
+| | **Steps 704 to 707** | | **9.4 pm** | |
 
 ### Version 1.2: VR and mixed reality (steps 663 to 667)
 

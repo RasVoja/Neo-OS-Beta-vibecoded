@@ -1,6 +1,6 @@
 # Pregledač: šta uzeti iz Opere, Vivaldija, Zena i Brave-a
 
-Odluka vlasnika (12. decembar 2026). U roadmapu: koraci 700 do 703 (1.0) i 704 do 705 (1.1), vlasnik izabrao 12. decembra 2026.
+Odluka vlasnika (12. decembar 2026). U roadmapu: koraci 700 do 703 (1.0) i 704 do 707 (1.1), vlasnik izabrao 12. decembra 2026.
 
 Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći (1.2). Podrazumevana pretraga Mojeek, DuckDuckGo NoAI brzi izbor, SearXNG dodatni, Google nikad. Sve opcije ispod rade na x86_64 prvo (ARM stub), [lite], i zavise od koraka 251 (motor u Pregledaču).
 
@@ -17,6 +17,8 @@ Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći (1.2). Podra
 | P7 | **Privatni prozor kroz Tor** (Tor iz Linux kutije) | Brave Private Window with Tor (2018); Tor Browser (2008) | 1.1 | 1 | Datoteka › Novi Tor prozor | |
 | P8 | **Kontejneri**: odvojeni kolačići po namenama (posao, banka, igre), vezano za profile 1.1 | Firefox Multi-Account Containers (Mozilla, 2017); Zen Workspaces (2024) | 1.1 | 1 | Prikaz › Kontejner | |
 | P9 | **Sinhronizacija bez oblaka kompanije**: šifrovano s kraja na kraj, samo između tvojih Neo računara (LAN, Hive) | Vivaldi Sync (2017); Firefox Sync (2007) | 1.1 | 1 | Podešavanja › Sinhronizacija | |
+| P10 | **Odbrana na ulazu**: iskačući prozori, lažna obaveštenja, autoplay, preusmeravanja; offline liste zlonamernih i phishing sajtova; Karantin + ClamAV za preuzete fajlove; sandbox po kartici | Opera blokator iskačućih prozora (2000, proveriti); Gatekeeper (Mac OS X, 2007); ClamAV (2002); URLhaus (2018) | 1.1 (707) | 1,5 | Privatnost › Iskačući prozori, Karantin | prepoznaje lažne nagradne igre i "paket čeka" prevare na srpskom |
+| P11 | **WireGuard VPN** u mrežnim podešavanjima, isključen po defaultu, ne u Pregledaču | WireGuard (Jason A. Donenfeld, 2015; Linux 5.6, 2020) | 1.1 (706) | 1,5 | Podešavanja › Mreža › VPN | dijaspora do svog Neo-a u Srbiji |
 
 ## B. Prilagođavanje
 
@@ -44,7 +46,7 @@ Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći (1.2). Podra
 | Verzija | Opcije | č-m |
 |---|---|---|
 | 1.0 (kraj roadmapa) | P1-P5, C1-C11 (16) | ~7,0 |
-| 1.1 | P6-P9, C12-C16 (9) | ~6,4 |
+| 1.1 | P6-P11, C12-C16 (11) | ~9,4 |
 
 ## Ne uzimamo
 
@@ -52,7 +54,7 @@ Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći (1.2). Podra
 |---|---|
 | Opera Aria, Brave Leo (AI) | nema AI iz oblaka kompanije; jedini asistent je Neo asistent u 1.2 |
 | Brave Rewards, BAT, kripto novčanik | reklame i kripto nisu Neo |
-| Opera besplatni "VPN", Opera Turbo | saobraćaj ide preko servera kompanije; umesto toga Tor (P7) |
+| Opera besplatni "VPN", Opera Turbo | saobraćaj ide preko servera kompanije; umesto toga Tor (P7) i tvoj WireGuard (P11) |
 | Brave Search kao podrazumevana | ima AI odgovore; ostaje Mojeek |
 | Vivaldi pošta, kalendar, RSS u Pregledaču | to već rade Letter, Kalendar i News pločica (rastemo program, ne dupliramo) |
 

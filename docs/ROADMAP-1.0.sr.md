@@ -247,7 +247,7 @@ Vlasnik je tražio (11. decembar 2026): *„za 1.1 optimizacija za savremene hig
 
 Srpski ugao: kartica *Brzina* može, iz zabave, da pokaže *„koliko Galaksija”* vredi računar (Galaksija, Voja Antonić, Jugoslavija, 1983, Z80 na oko 3 MHz); svi nazivi u Podešavanjima i Meraču su na srpskoj latinici i ćirilici od prvog dana.
 
-### Verzija 1.1: Pregledač, još privatnosti i prilagođavanja (koraci 704 i 705)
+### Verzija 1.1: Pregledač, još privatnosti i prilagođavanja, WireGuard i odbrana na ulazu (koraci 704 do 707)
 
 Vlasnik izabrao 12. decembra 2026 ([BROWSER-OPTIONS.sr.md](BROWSER-OPTIONS.sr.md)).
 
@@ -255,7 +255,9 @@ Vlasnik izabrao 12. decembra 2026 ([BROWSER-OPTIONS.sr.md](BROWSER-OPTIONS.sr.md
 | --- | --- | --- | --- | --- |
 | 704 | **Privatnost 1.1**: zaštita od otiska prstiju (nasumični canvas, audio, fontovi), privatni prozor kroz Tor (Tor iz Linux kutije, Win+Shift+T), kontejneri vezani za profile (posao, banka, igre), sinhronizacija šifrovana s kraja na kraj samo između tvojih Neo računara (LAN, Hive). Pregledač › Privatnost › Otisak, Datoteka › Novi Tor prozor, Prikaz › Kontejner, Podešavanja › Sinhronizacija | Brave farbling (2020); Tor Browser (2008); Brave Tor prozor (2018); Firefox Multi-Account Containers (2017); Vivaldi Sync (2017) | 4,5 č-m | planirano za 1.1 |
 | 705 | **Prilagođavanje 1.1**: lanci komandi, bočni panel sa sajtovima i Neo programima (Beleške, Clips, Letter), *Zaviri u link*, video iskače u svoj prozor, snimak cele strane u Clips. Podešavanja › Lanci, Prikaz › Bočni panel; desni klik › Zaviri, Iskoči, Datoteka › Snimi celu stranu | Vivaldi Command Chains (2021); Amiga ARexx (1990); Vivaldi Web Panels (2015); Opera Sidebar (2017); Zen Glance (2024); Opera Video Pop-out (2016); Vivaldi Capture (2016) | 1,9 č-m | planirano za 1.1 |
-| | **Koraci 704 i 705** | | **6,4 č-m** | |
+| 706 | **WireGuard VPN u mrežnim podešavanjima** (vlasnik, 12. decembar 2026: „Dodaj WireGuard u roadmap za 1.1”): sistemski VPN, **isključen po defaultu**, nikad u Pregledaču. Uvoziš jedan mali fajl sa ključevima (ili QR kod) od servera koji sam izabereš: svoj kućni Neo ili NAS (Window to my Neo, Home Server), VPN firme ili provajdera. Neo ne pruža VPN server i ne šalje saobraćaj nikome. Ikona katanca na Traci kad je VPN uključen; Lock pokazuje saobraćaj kroz cev. Podešavanja › Mreža › VPN (pull-down Podešavanja › Mreža › VPN); Neo DOS `VPN ON <profil>`, `VPN OFF`, `VPN SHOW`. Srpski ugao: dijaspora, iz Beča ili Čikaga bezbedno do svog Neo-a u Srbiji | WireGuard (Jason A. Donenfeld, 2015; Linux kernel 5.6, 2020) | 1,5 č-m | planirano za 1.1, posle koraka 625 |
+| 707 | **Odbrana na ulazu u Pregledaču** (vlasnik, 12. decembar 2026: „Dodaj u 1.1”): blokator iskačućih prozora po sajtu, blok za lažna *Dozvoli obaveštenja*, autoplay zvuka i preusmeravanja; otvorene liste zlonamernih i phishing sajtova koje se preuzmu jednom i rade bez interneta (URLhaus, Phishing Army; nikad Google Safe Browsing); **Karantin** za preuzete fajlove (ne pokreću se dok ih ne pustiš, ClamAV ih proveri u Linux kutiji); svaka kartica u svom sandbox-u, bez fajlova, kamere i mikrofona dok ne dozvoliš (kartica dozvola, Lock). Pregledač › Privatnost › Iskačući prozori i › Karantin; Neo DOS `BROWSER QUARANTINE`. Srpski ugao: prepoznaje lažne nagradne igre i prevare „paket čeka” na srpskom | Opera blokator iskačućih prozora (Opera, 2000, proveriti); Gatekeeper karantin (Mac OS X 10.5, 2007); ClamAV (2002); URLhaus (abuse.ch, 2018) | 1,5 č-m | planirano za 1.1, posle koraka 700 |
+| | **Koraci 704 do 707** | | **9,4 č-m** | |
 
 ### Verzija 1.2: VR i mešovita stvarnost (koraci 663 do 667)
 
