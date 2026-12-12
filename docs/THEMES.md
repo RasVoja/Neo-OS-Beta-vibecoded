@@ -54,7 +54,7 @@ Sound themes (Neo basic, Crystal, Wood, Chip) are separate and can be mixed with
 | Q9 | **Pointer** | A plain arrow, a cross for Move and a corner for Resize, and a small "wait" sign, all in ink and paper colours | Pointer Environment pointer shapes (QJump, details to be checked) |
 | Q10 | **Sounds** | A short, low beep for errors and a soft click for gadgets, made with the software mixer; can be combined with any sound theme | SuperBASIC `BEEP` (1984) |
 | Q11 | **Keys that feel like a QL** (optional) | Ctrl+C moves the keyboard to the next window, as on the QL; Alt+Enter brings back the last line in Neo DOS and Neo BASIC | QL Ctrl+C between jobs (QDOS, 1984); Toolkit II Alt+Enter (QJump, 1986 on) |
-| Q12 | **RESET** (early, step 149) | A RESET item in the ICE desk-tray: the same Restart, Shut down, Cancel question as step 138, drawn as a QL information window; keys Ctrl+Neo+Neo, Ctrl+Alt+Del, Ctrl+Neo+Esc as in every look; optional *F1 Desk · F2 Neo DOS* start screen after a restart, off by default. The ICE Look comes early through the look chooser of step 148 ([ROADMAP-1.0.md](ROADMAP-1.0.md)) | Sinclair QL reset button and F1/F2 start question (1984) |
+| Q12 | **RESET** (early, step 149) | A RESET item in the ICE desk-tray: the same Restart, Shut down, Cancel question as step 138, drawn as a QL information window; keys Ctrl+Win+Neo, Ctrl+Alt+Del, Ctrl+Win+Esc as in every look; optional *F1 Desk · F2 Neo DOS* start screen after a restart, off by default. The ICE Look comes early through the look chooser of step 148 ([ROADMAP-1.0.md](ROADMAP-1.0.md)) | Sinclair QL reset button and F1/F2 start question (1984) |
 
 **What the ICE Look does not change.** Programs work the same; only the drawing changes. Accessibility settings (scale, contrast, reduced motion, screen reader) win over the theme. Linux box programs get matching GTK and Qt colours from the same file, without the QL frame.
 
@@ -189,7 +189,7 @@ For people who come from NT and 2000 and want a sober, fast, compact desk.
 | N1 | **Grey 3D bevels** | Two-pixel raised and sunken edges, a silver-grey face, square corners, no gloss, no shadows | Windows NT 4.0 (Microsoft, 1996) |
 | N2 | **The blue title bar** | A navy title bar (NT 4.0) or a navy-to-light-blue gradient (2000); inactive windows grey; caption buttons minimise, maximise and close on the right | Windows NT 4.0 (1996) and Windows 2000 (2000), Microsoft |
 | N3 | **Compact windows** | Tight spacing, small 16-pixel icons in lists, a status bar at the bottom of Cabinet Pro, details view with columns by default | Windows 2000 Explorer (Microsoft, 2000) |
-| N4 | **A classic one-column menu** | The Neo menu as one column with a vertical banner on the left and cascading submenus; Neo key opens it, arrow keys move | Start menu of Windows NT 4.0 and 2000 (Microsoft, 1996 and 2000) |
+| N4 | **A classic one-column menu** | The Neo menu as one column with a vertical banner on the left and cascading submenus; Win key opens it, arrow keys move | Start menu of Windows NT 4.0 and 2000 (Microsoft, 1996 and 2000) |
 | N5 | **Keyboard everywhere** | Underlined access letters in every menu and button (Alt shows them), Tab order in every Neo Kit dialog; Caretaker opens with Ctrl+Shift+Esc in this theme | Windows NT and 2000 keyboard use, Task Manager (Microsoft, 1996) |
 
 ### Glass (after Windows Vista and 7)
@@ -371,7 +371,7 @@ The pointer is part of every theme file, so a look brings its own pointer, but s
 | --- | --- |
 | **Default** | A white arrow with a **black edge**, visible on light, dark and busy backgrounds alike |
 | **Accessibility variant** | A black arrow with a **white edge**; also in high contrast and the large profile |
-| **Size** | **1x, 2x and 3x** in Settings › Pointer and with Neo+Shift+P; drawn from vectors, so it is sharp at every size, also on HiDPI screens; the large profile starts at 2x |
+| **Size** | **1x, 2x and 3x** in Settings › Pointer and with Win+Shift+P; drawn from vectors, so it is sharp at every size, also on HiDPI screens; the large profile starts at 2x |
 | **Find it** | Optional *shake to find*: a quick shake makes the pointer big for a moment |
 | **Per theme** | Workbench and AROS (the red-and-white Amiga-style arrow, Neo's own drawing), ICE (the QL pointer), Spectrum (a block cursor with BRIGHT), GEOS (a 1-bit arrow), First Desk (a classic black arrow), Gold Cabinet (a gold arrow); every themed pointer keeps an edge that contrasts with the background |
 | **Busy and other shapes** | Wait, text, move, resize, link and forbidden shapes in every theme; the busy pointer shows Dijana's ball only in the Neo looks |

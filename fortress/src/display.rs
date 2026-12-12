@@ -588,11 +588,11 @@ pub fn window_test() -> (bool, String) {
 
 /// Steps 127 to 130 on the desk, with bin/hello-window: its window is
 /// dragged (only its picture moves, the program draws nothing and the
-/// picture is not made again), made a screen of its own with Neo+F (its
+/// picture is not made again), made a screen of its own with Win+F (its
 /// pixels four times larger), the screen is pulled down by its title bar
 /// so the desk shows above it, sent behind the desk and brought back with
-/// Neo+M, made a window again, minimized with Neo+H (it slides into the
-/// Bar), brought back with Neo+Tab (it slides out) and closed with Neo+W.
+/// Win+M, made a window again, minimized with Win+H (it slides into the
+/// Bar), brought back with Win+Tab (it slides out) and closed with Win+W.
 #[cfg_attr(not(target_arch = "x86_64"), allow(dead_code))]
 pub fn desk_test() -> (bool, String) {
     let Some(fb) = find() else {
@@ -654,7 +654,7 @@ pub fn desk_test() -> (bool, String) {
         crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && px(nx + 190, ny + 112) == amber),
     );
 
-    // 128: Neo+F makes it a screen: 200 x 120 pixels scaled by k in the
+    // 128: Win+F makes it a screen: 200 x 120 pixels scaled by k in the
     // middle under the screen's title bar.
     let k = (dw / 200).min((dh - 28) / 120).max(1);
     let (sx, sy) = ((dw - 200 * k) / 2, 28 + (dh - 28 - 120 * k) / 2);
@@ -670,17 +670,17 @@ pub fn desk_test() -> (bool, String) {
     go(dw / 2, 310, 0);
     let desk_above = || px(5, 100) != black && px(5, 100) != teal && px(5, 100) == px(20, 100);
     ok &= check("pulled down", crate::thread_tests::wait_until(50, || screen(300) && desk_above()));
-    // Neo+M: behind the desk; again: in front, at the top.
+    // Win+M: behind the desk; again: in front, at the top.
     neo(b'm');
     ok &= check("behind", crate::thread_tests::wait_until(50, || !screen(300) && !screen(0) && desk_above()));
     neo(b'm');
     ok &= check("in front", crate::thread_tests::wait_until(50, || screen(0)));
-    // Neo+F again: a window where it was.
+    // Win+F again: a window where it was.
     neo(b'f');
     ok &= check("window again", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) == teal && desk_above()));
 
-    // 129 and 130: Neo+H minimizes it (it slides into the Bar), Neo+Tab
-    // brings it back (it slides out), Neo+W closes it.
+    // 129 and 130: Win+H minimizes it (it slides into the Bar), Win+Tab
+    // brings it back (it slides out), Win+W closes it.
     neo(b'h');
     ok &= check("minimized", crate::thread_tests::wait_until(50, || px(nx + 5, ny + 5) != teal));
     neo(b'\t');

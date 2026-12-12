@@ -54,7 +54,7 @@ Zvučne teme (Neo osnovna, Kristal, Drvo, Čip) su odvojene i mogu da se kombinu
 | Q9 | **Pokazivač** | Obična strelica, krst za Pomeri i ugao za Veličinu, i mali znak „čekaj”, sve u bojama mastila i papira | Oblici pokazivača u Pointer Environment-u (QJump, detalje treba proveriti) |
 | Q10 | **Zvuci** | Kratak, dubok pisak za greške i tih klik za gedžete, napravljeni softverskim mikserom; mogu da se kombinuju sa bilo kojom zvučnom temom | SuperBASIC `BEEP` (1984) |
 | Q11 | **Tasteri kao na QL-u** (izborno) | Ctrl+C prebacuje tastaturu na sledeći prozor, kao na QL-u; Alt+Enter vraća poslednji red u Neo DOS-u i Neo BASIC-u | QL Ctrl+C između poslova (QDOS, 1984); Toolkit II Alt+Enter (QJump, od 1986) |
-| Q12 | **RESET** (rano, korak 149) | Stavka RESET u ICE traci stola: isto pitanje Restart, Ugasi, Otkaži kao u koraku 138, nacrtano kao QL prozor sa informacijom; tasteri Ctrl+Neo+Neo, Ctrl+Alt+Del, Ctrl+Neo+Esc kao u svakom izgledu; izborni početni ekran *F1 Sto · F2 Neo DOS* posle restarta, podrazumevano isključen. ICE Look dolazi rano kroz izbor izgleda iz koraka 148 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)) | Sinclair QL dugme za reset i pitanje F1/F2 pri paljenju (1984) |
+| Q12 | **RESET** (rano, korak 149) | Stavka RESET u ICE traci stola: isto pitanje Restart, Ugasi, Otkaži kao u koraku 138, nacrtano kao QL prozor sa informacijom; tasteri Ctrl+Win+Neo, Ctrl+Alt+Del, Ctrl+Win+Esc kao u svakom izgledu; izborni početni ekran *F1 Sto · F2 Neo DOS* posle restarta, podrazumevano isključen. ICE Look dolazi rano kroz izbor izgleda iz koraka 148 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)) | Sinclair QL dugme za reset i pitanje F1/F2 pri paljenju (1984) |
 
 **Šta ICE Look ne menja.** Programi rade isto; menja se samo crtež. Podešavanja pristupačnosti (razmera, kontrast, smanjeno kretanje, čitač ekrana) imaju prednost nad temom. Programi iz Linux kutije dobijaju odgovarajuće GTK i Qt boje iz istog fajla, bez QL okvira.
 
@@ -189,7 +189,7 @@ Za one koji dolaze sa NT-a i 2000-ke i žele trezven, brz, kompaktan sto.
 | N1 | **Sive 3D ivice** | Ispupčene i udubljene ivice od dva piksela, srebrnosivo lice, četvrtasti uglovi, bez sjaja i senki | Windows NT 4.0 (Microsoft, 1996) |
 | N2 | **Plava naslovna traka** | Tamnoplava traka (NT 4.0) ili prelaz od tamnoplave do svetloplave (2000); neaktivni prozori sivi; dugmad za smanjenje, uvećanje i zatvaranje desno | Windows NT 4.0 (1996) i Windows 2000 (2000), Microsoft |
 | N3 | **Kompaktni prozori** | Zbijen razmak, male ikone od 16 piksela u listama, statusna traka na dnu Ormara Pro, prikaz detalja sa kolonama kao podrazumevan | Windows 2000 Explorer (Microsoft, 2000) |
-| N4 | **Klasičan meni u jednoj koloni** | Neo meni kao jedna kolona sa uspravnom trakom levo i podmenijima koji se otvaraju u stranu; Neo taster ga otvara, strelice pomeraju | Start meni Windows NT 4.0 i 2000 (Microsoft, 1996 i 2000) |
+| N4 | **Klasičan meni u jednoj koloni** | Neo meni kao jedna kolona sa uspravnom trakom levo i podmenijima koji se otvaraju u stranu; Win taster ga otvara, strelice pomeraju | Start meni Windows NT 4.0 i 2000 (Microsoft, 1996 i 2000) |
 | N5 | **Tastatura svuda** | Podvučena slova za pristup u svakom meniju i dugmetu (Alt ih pokazuje), redosled Tab u svakom Neo Kit dijalogu; Domar se u ovoj temi otvara sa Ctrl+Shift+Esc | Rad tastaturom u Windows NT i 2000, Task Manager (Microsoft, 1996) |
 
 ### Staklo (po Windows Vista i 7)
@@ -371,7 +371,7 @@ Pokazivač je deo svakog fajla teme, pa izgled donosi svoj pokazivač, ali neka 
 | --- | --- |
 | **Podrazumevano** | Bela strelica sa **crnom ivicom**, vidljiva na svetloj, tamnoj i šarenoj pozadini podjednako |
 | **Varijanta za pristupačnost** | Crna strelica sa **belom ivicom**; i u visokom kontrastu i velikom profilu |
-| **Veličina** | **1x, 2x i 3x** u Podešavanja › Pokazivač i sa Neo+Shift+P; crta se iz vektora, pa je oštar u svakoj veličini, i na HiDPI ekranima; veliki profil počinje od 2x |
+| **Veličina** | **1x, 2x i 3x** u Podešavanja › Pokazivač i sa Win+Shift+P; crta se iz vektora, pa je oštar u svakoj veličini, i na HiDPI ekranima; veliki profil počinje od 2x |
 | **Nađi ga** | Izborno *protresi da nađeš*: brzo protresanje na trenutak uveća pokazivač |
 | **Po temi** | Workbench i AROS (crveno-bela strelica u Amiga stilu, Neo-ov sopstveni crtež), ICE (QL pokazivač), Spectrum (blok kursor sa BRIGHT), GEOS (1-bitna strelica), Prvi Sto (klasična crna strelica), Zlatni ormarić (zlatna strelica); svaki pokazivač teme zadržava ivicu koja se ističe na pozadini |
 | **Zauzet i drugi oblici** | Čekaj, tekst, pomeri, promeni veličinu, veza i zabranjeno u svakoj temi; pokazivač zauzetosti pokazuje Dijaninu lopticu samo u Neo izgledima |

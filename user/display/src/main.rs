@@ -1540,7 +1540,7 @@ fn lightning(s: &Screen, load: u64) {
     }
 }
 
-/// The looks by name (Serbian, English), in the order Neo+L, the Neo menu
+/// The looks by name (Serbian, English), in the order Win+L, the Neo menu
 /// and the look button on the Bar go through them.
 const LOOK_NAMES: [(&str, &str); LOOKS as usize] = [
     ("Neo Srebro", "Neo Silver"),
@@ -1585,7 +1585,7 @@ fn next_look() -> u64 {
 static LOOK_CLICKED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 /// The Bar's look button, left of the layout switch (step 151, the owner's
 /// wish of 3.12.2026: a theme icon on the Bar): it shows the colours of the
-/// next look, and a click switches to it, as Neo+L.
+/// next look, and a click switches to it, as Win+L.
 /// Inspired by: the colour scheme switcher of the Windows 95 Plus! pack
 /// (PC, 1995) and the light/dark switch in the macOS Control Center (2020).
 fn look_box_at() -> Rect {
@@ -1594,7 +1594,7 @@ fn look_box_at() -> Rect {
 
 /// The RESET square on the Bar in the ICE looks (step 149, Q12), left of
 /// Dijana (she lives left of the look button): a click asks Restart, Shut down or Cancel in a QL
-/// information window. The keys stay as in every look: Ctrl+Neo+Neo.
+/// information window. The keys stay as in every look: Ctrl+Win+Neo.
 /// Inspired by: the reset button on the side of the Sinclair QL (1984).
 fn reset_box_at() -> Rect {
     (desk_w() - 236, desk_h() - 32, 28, 24)
@@ -1819,7 +1819,7 @@ fn neo_box_at() -> Rect {
 }
 /// Neo DOS first (the owner's report, 30.11.2026: a closed Neo DOS window
 /// could not be called back).
-/// The look item goes to the next look (Neo Silver, ICE, Roots), as Neo+L
+/// The look item goes to the next look (Neo Silver, ICE, Roots), as Win+L
 /// does (the owner's wish, 3.12.2026: the theme as a menu choice); its
 /// words name the look it switches to.
 /// The Roots backdrop and the Gramophone have items of their own (steps
@@ -2003,6 +2003,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
             MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
             MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
+            MAct::Dos("install update flash", ("Osveži Neo sa fleša", "Update Neo from a flash stick")),
             MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
             MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),
@@ -2418,7 +2419,7 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     }
     s.sprite(4, desk_h() - 31, &dijana::HEAD, dijana::HEAD_W, &dijana::PALETTE, 1);
     roots::head_over(s, (4, desk_h() - 31));
-    s.text(36, desk_h() - 28, "Neo", 1, pal().ink);
+    s.text(36, desk_h() - 28, lang::pick_one("Neo", "Neo").as_str(), 1, pal().ink);
     s.rect(70, desk_h() - 32, 1, 24, pal().line);
     let (order, n) = tasks(windows);
     let front = front(windows);
@@ -2435,7 +2436,10 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         if w.content.is_none() {
             s.text(x + 8, task_y_at() + 4, lang::pick_one("Dobrodošli", "Welcome").as_str(), 1, ink);
         } else {
-            s.text(x + 8, task_y_at() + 4, task_name(&w), 1, ink);
+            // In Cyrillic too (Ja volim Srbiju, S-163: "Neo DOS" stayed Latin).
+            let name =
+                if lang::get() == lang::CYR { lang::cyr(task_name(&w)) } else { lang::pick_joined(task_name(&w)) };
+            s.text(x + 8, task_y_at() + 4, name.as_str(), 1, ink);
         }
     }
     let hm = [two(h), two(m)];
@@ -2695,7 +2699,7 @@ fn screen_box(s: &Screen, (cx, cy): (i32, i32)) {
 
 /// The depth box at the right end of a screen's title bar: two
 /// overlapping squares, as on the Amiga. A click sends the screen behind
-/// the desk (Neo+M brings it back, so does its button on the Bar).
+/// the desk (Win+M brings it back, so does its button on the Bar).
 fn depth_box(s: &Screen, (cx, cy): (i32, i32)) {
     s.rect(cx - 6, cy - 6, 13, 13, pal().page);
     s.frame(cx - 6, cy - 6, 13, 13, pal().line);
@@ -4416,7 +4420,7 @@ impl Desk {
     }
 
     /// Brings the screen to the front, or sends it behind the desk
-    /// (Neo+M, the depth box; `front` None toggles).
+    /// (Win+M, the depth box; `front` None toggles).
     fn screen_to(&mut self, front: Option<bool>) -> Option<Rect> {
         let sc = self.screen.as_mut()?;
         let to_front = front.unwrap_or(sc.y >= desk_h() || sc.glide.is_some_and(|g| g.1 >= desk_h()));
@@ -4581,10 +4585,10 @@ impl Desk {
         Some(area)
     }
 
-    /// A Neo key combination for the desk (step 130), as the kernel passes
-    /// them on: Neo+Tab the next window, Neo+H minimize, Neo+W close, Neo+F
-    /// a screen of its own (and back), Neo+M the screen to the front or
-    /// behind the desk, Neo+N the desk to the front. Returns the area.
+    /// A Win key combination for the desk (step 130), as the kernel passes
+    /// them on: Win+Tab the next window, Win+H minimize, Win+W close, Win+F
+    /// a screen of its own (and back), Win+M the screen to the front or
+    /// behind the desk, Win+N the desk to the front. Returns the area.
     fn key(&mut self, k: u8) -> Option<Rect> {
         let front = front(&self.windows);
         match k.to_ascii_lowercase() {
@@ -5756,7 +5760,7 @@ fn neo_main() -> i64 {
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(LOOK_ITEM) => {
-                                    // The next look, at once, as Neo+L (all three,
+                                    // The next look, at once, as Win+L (all three,
                                     // Roots too).
                                     if desk.set_look(next_look()) {
                                         add(full_at());
@@ -6358,7 +6362,7 @@ fn neo_main() -> i64 {
                     }
                 }
                 neo_rt::DESK_KEY if (m.a0 as u8).eq_ignore_ascii_case(&b'l') => {
-                    // Neo+L: the next look, at once.
+                    // Win+L: the next look, at once.
                     if desk.set_look(next_look()) {
                         add(full_at());
                     }

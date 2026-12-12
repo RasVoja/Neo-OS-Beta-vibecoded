@@ -49,7 +49,7 @@ const KP_SLASH: u16 = 98;
 pub const SHIFT: u64 = 1;
 pub const CTRL: u64 = 2;
 pub const ALT: u64 = 4;
-/// The logo key (Neo key; Amiga key on an Amiga keyboard).
+/// The logo key (Win key; Amiga key on an Amiga keyboard).
 pub const NEO: u64 = 8;
 /// The byte a tap of the Neo (Win) key alone types, with NEO held: the
 /// kernel hands it to the desk, which opens the Neo menu.
@@ -183,19 +183,19 @@ const KEYPAD: [(u16, u8); 15] = [
     (KP_SLASH, b'/'),
 ];
 
-/// Shift, Ctrl, Alt, the Neo key and Caps Lock state, the layout, and the
+/// Shift, Ctrl, Alt, the Win key and Caps Lock state, the layout, and the
 /// translation itself.
 #[derive(Default)]
 pub struct Keys {
     shift: bool,
-    /// Left and right Shift, Ctrl and the Neo keys apart, so letting go of
+    /// Left and right Shift, Ctrl and the Win keys apart, so letting go of
     /// one while the other is held keeps the modifier.
     shifts: u8,
     ctrls: u8,
     neos: u8,
     /// The Neo (Win) key went down with nothing else pressed since.
     neo_alone: bool,
-    /// The Neo key was just tapped alone: this event reports NEO_TAP.
+    /// The Win key was just tapped alone: this event reports NEO_TAP.
     neo_tap: bool,
     alt: bool,
     /// Right Alt (AltGr) types like no Alt at all.
