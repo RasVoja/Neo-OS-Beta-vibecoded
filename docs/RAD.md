@@ -55,10 +55,10 @@ After the S-164 test the owner decided: *"Three fingers stay, but they are also 
 
 | What | How | Step |
 | --- | --- | --- |
-| **Restart and the three-finger salute save the state** | `ENV:` into `ENVARC:`, open programs and documents to `DH0:state/`, then the real restart; everything comes back at the next start. The salute (Ctrl+Alt+Del, Shift+Alt+Alt) is held about 2 seconds, so it never fires by accident | 697 |
+| **Restart and the three-finger salute save the state** | Both do the same: first a **request to save the state** (`ENV:` into `ENVARC:`, open programs and documents to `DH0:state/`); only when the save **answers that it succeeded** comes the OS reset (the warm restart, not the whole PC). Everything comes back at the next start. If the save fails, Neo asks instead of restarting. The salute (Ctrl+Alt+Del, Shift+Alt+Alt) is held about 2 seconds, so it never fires by accident | 697 |
 | **A snapshot every 5 minutes** | *If the power goes out, you are 5 minutes back where you left off.* Two snapshots in turn, each with a checksum | 698 |
 | **RAD: in memory becomes an experiment** | an option in **Advanced Prefs**, not the main mechanism; the warm restart (616) stays as it is | 699 |
-| **The full PC reset through the BIOS** | moves from the Neo menu to **Advanced Prefs** | 699 |
+| **The hard reset (full PC reset through the BIOS)** | the bail-out for a frozen PC, no save: left Shift + right Shift + Esc, and a hidden option in **Advanced Prefs** (no longer in the Neo menu) | 697, 699 |
 
 Switching the power off without the state save still loses what was not saved since the last snapshot. Full description in [ROADMAP-1.0.md](ROADMAP-1.0.md), group 3.
 

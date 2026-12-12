@@ -55,10 +55,10 @@ Posle testa S-164 vlasnik je odlučio: *„Tri prsta ostaju, ali su u suštini t
 
 | Šta | Kako | Korak |
 | --- | --- | --- |
-| **Restart i tri prsta snimaju stanje** | `ENV:` u `ENVARC:`, otvoreni programi i dokumenti u `DH0:state/`, pa pravi restart; sve se vraća pri sledećem startu. Tri prsta (Ctrl+Alt+Del, Shift+Alt+Alt) se drže oko 2 sekunde, pa nikad ne okidaju slučajno | 697 |
+| **Restart i tri prsta snimaju stanje** | Oba rade isto: prvo **zahtev za snimanje stanja** (`ENV:` u `ENVARC:`, otvoreni programi i dokumenti u `DH0:state/`); tek kad snimanje **javi da je uspelo** dolazi reset OS-a (topli restart, ne ceo PC). Sve se vraća pri sledećem startu. Ako snimanje ne uspe, Neo pita umesto da restartuje. Tri prsta (Ctrl+Alt+Del, Shift+Alt+Alt) se drže oko 2 sekunde, pa nikad ne okidaju slučajno | 697 |
 | **Snimak na svakih 5 minuta** | *U slučaju nestanka struje ste 5 minuta nazad gde ste stali.* Dva snimka naizmenično, svaki sa kontrolnim zbirom | 698 |
 | **RAD: u memoriji postaje eksperiment** | opcija u **Naprednim podešavanjima**, ne glavni mehanizam; topli restart (616) ostaje kakav je | 699 |
-| **Pun reset PC-ja kroz BIOS** | prelazi iz Neo menija u **Napredna podešavanja** | 699 |
+| **Tvrdi reset (pun reset PC-ja kroz BIOS)** | izlaz u nuždi za zamrznut PC, bez snimanja: levi Shift + desni Shift + Esc, i skrivena opcija u **Naprednim podešavanjima** (više nije u Neo meniju) | 697, 699 |
 
 Gašenje struje bez snimanja i dalje gubi ono što nije sačuvano od poslednjeg snimka. Ceo opis u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), grupa 3.
 
