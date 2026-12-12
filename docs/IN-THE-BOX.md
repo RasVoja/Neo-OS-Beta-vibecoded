@@ -64,7 +64,7 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 | Point | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Help | Help program, F1, pictures of the real screen, *If you are coming from…* pages, offline; beta manual in HTML and PDF **(works today)** | + manuals for every program in Serbian and English | Same | search on the taskbar, *Get Help* app, support.microsoft.com [W8] | Tips app [M1]; macOS User Guide online [M1] | *to be checked* |
-| Serbian | Latin and Cyrillic everywhere, Serbian keyboards **(keyboards work today)** | Same | + live language switch for every open window | Serbian Latin full language pack, Serbian Cyrillic as an interface pack [W6] | Serbian is not a system language; Serbian keyboards exist [M3] | *to be checked* |
+| Serbian | Latin and Cyrillic everywhere, Serbian keyboards **(keyboards work today)** | Same | + live language switch for every open window | Serbian Latin full language pack, Serbian Cyrillic as an interface pack [W6] | Apple's System Language list for macOS 27 names Croatian but not Serbian; Serbian keyboards (Latin and Cyrillic) exist [M3]; the owner reports Serbian on iOS, so this stays out of promo until checked on a Mac | *to be checked* |
 
 ## What may go into promo
 
@@ -72,8 +72,9 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 
 - NBPOS never asks for an online account; Windows 11 Home and Pro for personal use do [W1].
 - NBPOS has no cloud AI; Windows 11 ships Copilot [W2].
-- NBPOS speaks Serbian in Latin and Cyrillic; macOS 27 does not offer Serbian as a system language [M3].
 - NBPOS 1.2 plans VR through open OpenXR; Windows 11 removed Windows Mixed Reality in 24H2 [W3].
+
+**Taken out of promo on 12 December 2026:** the line on Serbian in macOS, because the owner sees Serbian on iOS; it goes back only after someone checks it on a real Mac.
 
 **Not for promo yet:** every *to be checked* cell, and every NBPOS cell that is a plan. Say "planned for 1.0" (or 1.1, 1.2) next to any NBPOS feature that is not marked **(works today)**.
 

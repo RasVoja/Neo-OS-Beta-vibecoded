@@ -64,7 +64,7 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 | Tačka | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pomoć | program Pomoć, F1, slike pravog ekrana, strane *Ako dolazite sa…*, bez interneta; beta priručnik u HTML-u i PDF-u **(radi danas)** | + uputstva za svaki program na srpskom i engleskom | Isto | pretraga na traci zadataka, aplikacija *Get Help*, support.microsoft.com [W8] | aplikacija Tips [M1]; macOS User Guide na mreži [M1] | *proveriti* |
-| Srpski | latinica i ćirilica svuda, srpski rasporedi tastature **(rasporedi rade danas)** | Isto | + promena jezika uživo za svaki otvoren prozor | Srpski (latinica) pun jezički paket, srpski (ćirilica) kao paket interfejsa [W6] | Srpski nije sistemski jezik; srpski rasporedi tastature postoje [M3] | *proveriti* |
+| Srpski | latinica i ćirilica svuda, srpski rasporedi tastature **(rasporedi rade danas)** | Isto | + promena jezika uživo za svaki otvoren prozor | Srpski (latinica) pun jezički paket, srpski (ćirilica) kao paket interfejsa [W6] | Apple-ov spisak sistemskih jezika za macOS 27 navodi hrvatski, ali ne i srpski; srpski rasporedi tastature (latinica i ćirilica) postoje [M3]; vlasnik vidi srpski na iOS-u, pa ovo ne ide u promo dok se ne proveri na Mac-u | *proveriti* |
 
 ## Šta sme u promo
 
@@ -72,8 +72,9 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 
 - NBPOS nikad ne traži onlajn nalog; Windows 11 Home i Pro za ličnu upotrebu traže [W1].
 - NBPOS nema AI u oblaku; Windows 11 dolazi sa Copilot-om [W2].
-- NBPOS govori srpski, latinicom i ćirilicom; macOS 27 ne nudi srpski kao sistemski jezik [M3].
 - NBPOS 1.2 planira VR preko otvorenog OpenXR-a; Windows 11 je uklonio Windows Mixed Reality u 24H2 [W3].
+
+**Izbačeno iz promoa 12. decembra 2026:** rečenica o srpskom u macOS-u, jer vlasnik vidi srpski na iOS-u; vraća se tek kad neko proveri na pravom Mac-u.
 
 **Još ne za promo:** svako polje *proveriti* i svako NBPOS polje koje je plan. Uz svaku NBPOS funkciju koja nema oznaku **(radi danas)** napisati "planirano za 1.0" (ili 1.1, 1.2).
 
