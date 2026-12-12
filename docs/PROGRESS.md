@@ -2422,7 +2422,7 @@ already `VER`, so the new steps are 138 to 147.)
 - Inspired by: Ctrl+Amiga+Amiga (Amiga, 1985), Restart in the Special
   menu (Macintosh, 1984).
 - Test: `scripts/test-boot-x86_64.sh` clicks the Neo menu's Restart (QEMU
-  stops with 0 on the reset), and sends Ctrl+Win+Win to a USB keyboard.
+  stops with 0 on the reset), and sends Ctrl+Win+Neo to a USB keyboard.
 
 ## Fixes from the third Threadripper report
 
@@ -2809,7 +2809,7 @@ The owner's order, item 4, coded as the next milestone (*"code until the next mi
 **Step 149, the rest of the early ICE Look.**
 - **ICE 8** (Q2): a fourth look with the Sinclair QL's MODE 8 colours: blue desk, cyan strips, magenta borders, yellow Bar, black ink on white paper. `SETENV look ice8` (also `ql8`, `mode8`), the chooser, Win+L, the Bar's look button and the Neo menu (order: Neo Silver, ICE Look, ICE 8, Roots). The boot screen uses the ICE colours for it. Inspired by: Sinclair QL MODE 8 (1984).
 - **QL gadgets** (Q5): in both ICE looks the title strip carries flat square gadgets drawn the QL way: **Move** (four arrows, left; dragging the title moves), **Esc** (cross on a solid square), **Sleep** (zZ, to the Bar) and the screen box at the right, and a **Resize** corner mark at the bottom right. Same places and clicks as in every look. Inspired by: the QJump Pointer Environment's Move, Resize, Sleep and Esc (Sinclair QL, 1986).
-- **RESET** (Q12): in the ICE looks a small square in the strip colour sits on the Bar left of Dijana; a click opens a QL information window *RESET: Restart, Shut down, Cancel*. Ctrl+Win+Win stays as in every look. The optional *F1 Desk / F2 Neo DOS* start question is not done (off by default anyway). Inspired by: the reset button on the side of the Sinclair QL (1984).
+- **RESET** (Q12): in the ICE looks a small square in the strip colour sits on the Bar left of Dijana; a click opens a QL information window *RESET: Restart, Shut down, Cancel*. Ctrl+Win+Neo stays as in every look. The optional *F1 Desk / F2 Neo DOS* start question is not done (off by default anyway). Inspired by: the reset button on the side of the Sinclair QL (1984).
 - Not done: the **Neo QL font** stays in step 267, with the stipples and sounds.
 
 **Step 442, `AVAIL` the Amiga way.** `AVAIL` now starts with one table: **VRAM** (the CHIP of today), **RAM** (the FAST) and **DISK** (`DH0:`), each with available, in use and maximum in MiB, then every volume as before. `AVAIL VRAM` (or `CHIP`, `FAST`, `DISK`) shows one row, `AVAIL FUN` adds a wink line (*Plenty of CHIP and FAST left, the Guru stays asleep.*). The kernel notes the first graphics card at boot (class 0x03) and its largest memory BAR, the part of the VRAM the processor can reach; kernel call 28 with `which = 7` (`HW_VIDEO`). Honest limit: on the Arc B580 without Resizable BAR this is 256 MiB, not the card's 12 GB; the whole card comes with its own driver (Neo RTG, steps 333 to 336). The screen in use is the boot loader's framebuffer. `MEM` keeps its GB and percent. Inspired by: AmigaDOS `AVAIL` (Commodore, 1985).
@@ -3662,4 +3662,19 @@ Second S-162 report (Neo installed on the owner's disk): the firmware started Ne
 | 695 | Assembly where measuring shows it helps; Rust stays the main language | 1.2 |
 
 - Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+- Next free step number: 696.
+
+## Fixes from the S-163 test and the update from the Neo menu (12 December 2026)
+
+The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, captions, versions, BACKUP and RESTORE).
+
+| Report | Fix |
+| --- | --- |
+| *Win+L*, *Win key*, *Win taster* | **Win key everywhere**: left over from the concept hardware, in the OS and in 54 documents |
+| `Saved access=pointer=1 captions` read as one joined name | a saved value with spaces or `=` is quoted: `Saved access="pointer=1 captions" to ENVARC:` |
+| *Ja volim Srbiju*: the Bar's buttons in Latin | the Bar's names follow the language: **Нео**, **Нео ДОС** |
+| ACCESS: DH0: in memory after an update from the stick | expected when Neo started from the stick; the note says so now. From the disk DH0: is the Neo partition |
+| *"A da se lepo ubaci u meni ... install update from flash"* | **`INSTALL UPDATE FLASH`** and Neo menu › *Update Neo from a flash stick*: the installed disk and `neo-update.tar` (the Secure Boot one first with Secure Boot on) on any stick, found by themselves |
+
+- About 40 h. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ar.
 - Next free step number: 696.

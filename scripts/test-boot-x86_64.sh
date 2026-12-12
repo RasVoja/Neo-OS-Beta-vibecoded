@@ -1406,14 +1406,14 @@ input=""
 [ "$status" -eq 0 ] || fail "RESET: exit status $status, expected 0 (a reset)"
 expect "Neo DOS ended (code 0)"
 expect "^Restarting."
-# Ctrl+Amiga+Amiga: Ctrl with both Neo keys on a USB keyboard restarts at once.
+# Ctrl+Amiga+Amiga: Ctrl with both Win keys on a USB keyboard restarts at once.
 extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
 python3 scripts/sendkeys.py "$sock" 4 "{sendkey ctrl-meta_l-meta_r}" &
 keys=$!
 boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
-[ "$status" -eq 0 ] || fail "Ctrl+Neo+Neo: exit status $status, expected 0 (a reset)"
+[ "$status" -eq 0 ] || fail "Ctrl+Win+Neo: exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
 # Shift + left Alt + right Alt (the owner's soft reset, 2 December 2026):
 # on a USB keyboard and on the PS/2 one (through the keyboard service).
@@ -1822,7 +1822,7 @@ read_only_disk
 [ "$status" -eq 33 ] || fail "accessibility: exit status $status, expected 33"
 expect "^Sticky keys on."
 expect "^Xy"
-expect "^Saved access=pointer=3 sticky focus to ENVARC:"
+expect "^Saved access=\"pointer=3 sticky focus\" to ENVARC:"
 expect "^Look: High contrast"
 expect "^  High contrast  *on"
 expect "^  Pointer size  *3x"

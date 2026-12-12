@@ -6031,7 +6031,13 @@ pub fn setenv(arg: &str) {
         all[path.len()..path.len() + text.len()].copy_from_slice(text.as_bytes());
         match neo_rt::put(disk, &all[..path.len() + text.len()], path.len()) {
             Ok(_) => {
-                println!("{} {}={} {} ENVARC:", tr("Sačuvano", "Saved"), name, text, tr("u", "to"));
+                // A value with spaces or '=' in quotes, so it does not
+                // read as part of the name (S-163: access=pointer=1 captions).
+                if text.contains(' ') || text.contains('=') {
+                    println!("{} {}=\"{}\" {} ENVARC:", tr("Sačuvano", "Saved"), name, text, tr("u", "to"));
+                } else {
+                    println!("{} {}={} {} ENVARC:", tr("Sačuvano", "Saved"), name, text, tr("u", "to"));
+                }
                 // DH0: in memory: a copy in RAD: lasts over a restart.
                 if envarc_on_rad() {
                     let _ = neo_rt::put(VOLUMES[RAD].1, &all[..path.len() + text.len()], path.len());
@@ -6077,8 +6083,8 @@ fn in_memory_note() {
             println!(
                 "  {}",
                 tr(
-                    "Napomena: DH0: je u memoriji na ovom PC-ju (još nema Neo diska), pa se ENVARC: čuva i u RAD::",
-                    "Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: is kept in RAD: too:"
+                    "Napomena: DH0: je u memoriji (Neo je pokrenut sa stika, ili još nema Neo diska), pa se ENVARC: čuva i u RAD::",
+                    "Note: DH0: is in memory (Neo started from the stick, or no Neo disk yet), so ENVARC: is kept in RAD: too:"
                 )
             );
             println!(
@@ -6092,8 +6098,8 @@ fn in_memory_note() {
             println!(
                 "  {}",
                 tr(
-                    "Napomena: DH0: je u memoriji na ovom PC-ju (još nema Neo diska), pa ENVARC: traje do restarta.",
-                    "Note: DH0: is in memory on this PC (no Neo disk yet), so ENVARC: lasts until restart."
+                    "Napomena: DH0: je u memoriji (Neo je pokrenut sa stika, ili još nema Neo diska), pa ENVARC: traje do restarta.",
+                    "Note: DH0: is in memory (Neo started from the stick, or no Neo disk yet), so ENVARC: lasts until restart."
                 )
             );
         }

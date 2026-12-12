@@ -144,13 +144,15 @@ open(sys.argv[1], "wb").write(d)
 PY
 mcopy -i "$stick@@1048576" "$pkg/neo-update.tar" ::/damaged.tar
 rm -rf "$pkg"
-typed 15 'install update nvme from usb0:neo-update.tar\rinstall update nvme from usb0:damaged.tar\r' -drive file="$stick",format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0
+typed 15 'install update nvme from usb0:neo-update.tar\rinstall update nvme from usb0:damaged.tar\rinstall update flash\r' -drive file="$stick",format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0
 echo "--- UEFI: INSTALL UPDATE FROM a file on a FAT32 stick (exit $status)"
 grep -a "Update file\|updated\|Read back" "$log" || true
 [ "$status" -eq 33 ] || { tail -40 "$log"; fail "INSTALL UPDATE FROM: exit status $status, expected 33"; }
 expect "^Neo loader: starting the installed Neo"
 expect "^Update file usb0:neo-update.tar: [0-9]* KiB, Neo update .*every file matches its SHA-256."
 expect "^Neo on nvme is already this version: nothing to update."
+# The Neo menu's "Update Neo from a flash stick": the disk and the file found.
+expect "^Update file USB0:neo-update.tar: [0-9]* KiB"
 expect "^The Installer did nothing: usb0:damaged.tar: .* does not match its SHA-256\\|^The Installer did nothing: usb0:damaged.tar: not an update file"
 rm -f "$stick"
 # Neo is first in the firmware's order now: the stick is picked as with

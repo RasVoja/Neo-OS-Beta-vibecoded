@@ -598,6 +598,20 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ar. Fixes from the S-163 test, and the update from the Neo menu (12 December 2026)
+
+**Item 1 writes to your disk** (only `\EFI\neo\`). Write down the BitLocker recovery key first. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Copy `neo-update.tar` (S-164) to a FAT32 stick. Start the **installed** Neo (no stick to start from), plug the stick in, then Neo menu › *Update Neo from a flash stick* | *Update file USB0:neo-update.tar: ... every file matches its SHA-256*, the changed files *updated*, *Neo on nvme is updated*; restart: About shows the new build; photo |
+| 2 | `SETENV look ice`, then `HELP` (the looks line) | **Win+L**, never Win+L; no *Win key* / *Win taster* anywhere |
+| 3 | `ACCESS CAPTIONS ON` | `Saved access="... captions" to ENVARC:` (the value in quotes) |
+| 4 | Look *Ja volim Srbiju* | the Bar's buttons in Cyrillic: **Нео**, **Нео ДОС**; photo |
+| 5 | Installed Neo started from the disk: `SETENV SAVE boja plava` | no note that DH0: is in memory |
+
+Same as a list: 1) Neo menu › Update Neo from a flash stick (photo); 2) Win+L in HELP; 3) access value in quotes; 4) Cyrillic Bar on Ja volim Srbiju (photo); 5) no in-memory note when started from the disk.
+
 ## 4aq. Update in place, SATA disks, a whole empty disk, Neo kept first, setting versions, Time Traveller, captions, window buttons (11 December 2026, steps 684 to 688, 277, 278, 361, 362, 159)
 
 **Items 1 to 4 write to your disk** (only `\EFI\neo\`, after Neo was installed with 4ap). Before you start: **write down the BitLocker recovery key**. Takes about 25 minutes.

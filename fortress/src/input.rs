@@ -159,14 +159,14 @@ pub fn push_key(b: u8, modifiers: u64) {
 /// (`DESK_KEY` in neo-rt); a0 is the key.
 pub const DESK_KEY: u64 = 11;
 
-/// The neo-keys bit for the Neo key (the one with the logo).
+/// The neo-keys bit for the Win key (the one with the logo).
 const NEO: u64 = 8;
 
-/// Neo+Tab, Neo+H, Neo+W, Neo+F, Neo+M, Neo+N and Neo+L (the look, step
+/// Win+Tab, Win+H, Win+W, Win+F, Win+M, Win+N and Win+L (the look, step
 /// 149) belong to the desk (step 130): while the display service runs they go to it, never to the
 /// window in focus or the console. True if it took the key.
 fn desk_key(b: u8, modifiers: u64) -> bool {
-    // 0x1E: the Neo key tapped alone (neo-keys' NEO_TAP), the Neo menu;
+    // 0x1E: the Win key tapped alone (neo-keys' NEO_TAP), the Neo menu;
     // 0x1F: the Menu key or Shift+F10 (MENU_TAP), the right-click menu.
     if modifiers & NEO == 0
         || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | 0x1E | 0x1F)

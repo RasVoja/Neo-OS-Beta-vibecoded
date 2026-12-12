@@ -351,7 +351,7 @@ fn install_do(words: &[&str], script: &str) -> Result<String, String> {
     let secure: Option<bool> = None;
     if secure == Some(true) && !files.iter().any(|f| f.0 == "shimx64.efi") {
         return Err(String::from(
-            "Secure Boot is on, and this stick has no signed loader: install from the Secure Boot image (its shim and the Neo signing key), or switch Secure Boot off",
+            "Secure Boot is on, and this stick has no signed loader: install from the Secure Boot image (its shim and Neo's signing key), or switch Secure Boot off",
         ));
     }
 
@@ -793,7 +793,63 @@ fn read_package(spec: &str) -> Result<(Vec<u8>, String), String> {
     Ok((data, version))
 }
 
+/// The disk Neo is installed on, for `INSTALL UPDATE FLASH`: the one it
+/// started from, else the first disk with a Neo partition.
+fn installed_disk() -> Option<String> {
+    let mut names: Vec<String> = Vec::new();
+    names.push(String::from("nvme"));
+    #[cfg(target_arch = "x86_64")]
+    for i in 0..crate::ahci::count() {
+        names.push(alloc::format!("SATA{}", i));
+    }
+    let here = window_dev();
+    let has_neo = |n: &str| {
+        disk_dev(n).ok().and_then(|d| read_gpt(d).ok().map(|g| (d, g))).filter(|(_, g)| {
+            let (neo, esp) = find_neo(g);
+            neo.is_some() && esp.is_some()
+        })
+    };
+    if let Some(n) = names.iter().find(|n| has_neo(n).is_some_and(|(d, _)| Some(d) == here)) {
+        return Some(n.clone());
+    }
+    names.into_iter().find(|n| has_neo(n).is_some())
+}
+
+/// The update file on a stick, for `INSTALL UPDATE FLASH` (step 690, the
+/// owner's menu item): neo-update.tar (neo-update-secureboot.tar first
+/// with Secure Boot on) on USB0:, USB1: or DH1:.
+fn update_file_on_stick() -> Option<String> {
+    #[cfg(target_arch = "x86_64")]
+    let secure = crate::efi::secure_boot() == Some(true);
+    #[cfg(not(target_arch = "x86_64"))]
+    let secure = false;
+    let files: [&str; 2] = if secure {
+        ["neo-update-secureboot.tar", "neo-update.tar"]
+    } else {
+        ["neo-update.tar", "neo-update-secureboot.tar"]
+    };
+    for (i, vol) in crate::mounts::NAMES.iter().enumerate() {
+        for f in files {
+            if crate::mounts::mtime(i, f).is_ok() {
+                return Some(alloc::format!("{}:{}", vol, f));
+            }
+        }
+    }
+    None
+}
+
 fn install_update(words: &[&str]) -> Result<String, String> {
+    // INSTALL UPDATE FLASH: the installed disk and the file on the stick, found.
+    if words.first().is_some_and(|w| w.eq_ignore_ascii_case("flash")) {
+        let disk =
+            installed_disk().ok_or_else(|| String::from("Neo is not installed on this PC's disks (INSTALL CHECK)"))?;
+        let spec = update_file_on_stick().ok_or_else(|| {
+            String::from(
+                "no neo-update.tar on a stick: copy it to a FAT32 or exFAT stick, plug it in, and MOUNT shows it",
+            )
+        })?;
+        return install_update(&[disk.as_str(), "from", spec.as_str()]);
+    }
     let [disk, rest @ ..] = words else { return Err(String::from("INSTALL UPDATE <disk>")) };
     // FROM <volume:file> (step 690): the files come from an update file,
     // not from the stick Neo started from.
