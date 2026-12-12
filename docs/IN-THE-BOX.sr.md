@@ -64,7 +64,7 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 | Tačka | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pomoć | program Pomoć, F1, slike pravog ekrana, strane *Ako dolazite sa…*, bez interneta; beta priručnik u HTML-u i PDF-u **(radi danas)** | + uputstva za svaki program na srpskom i engleskom | Isto | pretraga na traci zadataka, aplikacija *Get Help*, support.microsoft.com [W8] | aplikacija Tips [M1]; macOS User Guide na mreži [M1] | *proveriti* |
-| Srpski | latinica i ćirilica svuda, srpski rasporedi tastature **(rasporedi rade danas)** | Isto | + promena jezika uživo za svaki otvoren prozor | Srpski (latinica) pun jezički paket, srpski (ćirilica) kao paket interfejsa [W6] | Apple-ov spisak sistemskih jezika za macOS 27 navodi hrvatski, ali ne i srpski; srpski rasporedi tastature (latinica i ćirilica) postoje [M3]; vlasnik vidi srpski na iOS-u, pa ovo ne ide u promo dok se ne proveri na Mac-u | *proveriti* |
+| Srpski | latinica i ćirilica svuda, srpski rasporedi tastature **(rasporedi rade danas)** | Isto | + promena jezika uživo za svaki otvoren prozor | Srpski (latinica) pun jezički paket, srpski (ćirilica) kao paket interfejsa [W6] | Apple-ov spisak sistemskih jezika za macOS 27 navodi hrvatski, ali ne i srpski; srpski rasporedi tastature (latinica i ćirilica) postoje [M3]; korisnici iPhone-a su vlasniku 12. decembra 2026. potvrdili da iOS nudi srpski, pa ovo ne ide u promo dok se ne proveri na Mac-u | *proveriti* |
 
 ## Šta sme u promo
 

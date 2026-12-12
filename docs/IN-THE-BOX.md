@@ -64,7 +64,7 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 | Point | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Help | Help program, F1, pictures of the real screen, *If you are coming from…* pages, offline; beta manual in HTML and PDF **(works today)** | + manuals for every program in Serbian and English | Same | search on the taskbar, *Get Help* app, support.microsoft.com [W8] | Tips app [M1]; macOS User Guide online [M1] | *to be checked* |
-| Serbian | Latin and Cyrillic everywhere, Serbian keyboards **(keyboards work today)** | Same | + live language switch for every open window | Serbian Latin full language pack, Serbian Cyrillic as an interface pack [W6] | Apple's System Language list for macOS 27 names Croatian but not Serbian; Serbian keyboards (Latin and Cyrillic) exist [M3]; the owner reports Serbian on iOS, so this stays out of promo until checked on a Mac | *to be checked* |
+| Serbian | Latin and Cyrillic everywhere, Serbian keyboards **(keyboards work today)** | Same | + live language switch for every open window | Serbian Latin full language pack, Serbian Cyrillic as an interface pack [W6] | Apple's System Language list for macOS 27 names Croatian but not Serbian; Serbian keyboards (Latin and Cyrillic) exist [M3]; iPhone users confirmed to the owner on 12 December 2026 that iOS offers Serbian, so this stays out of promo until checked on a Mac | *to be checked* |
 
 ## What may go into promo
 
