@@ -46,7 +46,7 @@ More lines for backdrops, dialogs and promo material:
 | J6 | **The relay baton:** when files are copied, a baton passes from window to window; on 25 May a small *Day of Youth* card appears once (one switch turns it off). |
 | J7 | **TV test card:** a test-card screensaver of our own design, and at shutdown *"End of programme. Good night."* with the card and a short tone. |
 | J8 | **Gramophone with a 1980s record label:** a skin with a label in the style of the big Yugoslav record houses (our own design), the sleeve on the left; one visualisation of its own, *VU needles*. Uses the theme skins of the Retrofuture plan (K32 in [LOOK-AND-KIT.md](LOOK-AND-KIT.md)). |
-| J9 | **The non-aligned window:** with this look, Neo+C (or Alt with a double click on the title bar) sends a window to the middle of the screen, never to the left or right half, with *"Non-aligned, and proud of it."* A real, useful centre snap with a joke on top. |
+| J9 | **The non-aligned window:** with this look, Win+C (or Alt with a double click on the title bar) sends a window to the middle of the screen, never to the left or right half, with *"Non-aligned, and proud of it."* A real, useful centre snap with a joke on top. |
 | J10 | **Dijana on the Adriatic:** Dijana in a sun hat with a beach ball and an inflatable ring (a costume in her asset set, [MASCOT.md](MASCOT.md)). |
 | J11 | **All our languages:** this look puts the language and keyboard choice for every language of the former Yugoslavia up front: Serbian (Latin and Cyrillic), Croatian, Bosnian, Montenegrin, Slovenian, Macedonian (Cyrillic), with Albanian and Hungarian. Keyboard layouts for each. The real work is shared with steps 372 to 374 (languages and Cyrillic) and works in every look. |
 

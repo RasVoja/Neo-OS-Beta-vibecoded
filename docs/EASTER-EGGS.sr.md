@@ -15,7 +15,7 @@ Sistem ima smisao za humor, ali nikad ne smeta. Svaka šala ovde je mala, gasi s
 | `ULLA` | marsovski tronožac iz *Rata svetova* i „No panic“ | **u ISO-u danas** |
 | `KNIGHT` | „Ni! Ni! Ni! Bring us a shrubbery.“ | **u ISO-u danas** |
 | **5 klikova** na Dijanu u HTML demou | platinasta loptica (Boing loptica) upadne i skače | u demoima danas |
-| `SILLY` u Neo DOS-u, ili Neo taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
+| `SILLY` u Neo DOS-u, ili Win taster i S, I, L, L, Y | Šašavi mod: Dijanin smešni hod, Kanta kao Sveta ručna granata, odgovori u Benderovom stilu, vogonska poezija kad nešto istekne | u planu |
 | pad jezgra (kernel panic) | posle pravog razloga miran okvir *Software Failure* sa Guru Meditation brojem, pa: „Don't panic: something went wrong with the universe.“ | **u ISO-u danas** |
 | `GURU` u Neo DOS-u | Grim Reaper okvir za poslednji zaustavljeni program; ako ga nema: „Nothing to meditate on.“ („Nema o čemu da se meditira.“) | **u ISO-u danas** |
 
@@ -116,7 +116,7 @@ Ponekad sistem kaže nešto kao pravi haiku, 5, 7 i 5 slogova. `HAIKU` u Neo DOS
 
 ## Šašavi mod
 
-U duhu opcije *silly walk* iz nekih komičnih igara: mod u kom sistem pravi budalu od sebe, za smeh, nikad za posao. Uključuje se u *Podešavanja → Zabava → Šašavi mod*, ili tajno: ukucaj `SILLY` u Neo DOS-u, ili na stolu pritisni Neo taster pa S, I, L, L, Y. Isključuje se isto, i sam od sebe u ponoć. *U planu* (u ISO-u je danas samo `KNIGHT`).
+U duhu opcije *silly walk* iz nekih komičnih igara: mod u kom sistem pravi budalu od sebe, za smeh, nikad za posao. Uključuje se u *Podešavanja → Zabava → Šašavi mod*, ili tajno: ukucaj `SILLY` u Neo DOS-u, ili na stolu pritisni Win taster pa S, I, L, L, Y. Isključuje se isto, i sam od sebe u ponoć. *U planu* (u ISO-u je danas samo `KNIGHT`).
 
 Rečenice Šašavog moda, i rečenice koje stanari kažu kad je *Humor* uključen, dolaze iz jednog uređivog tekstualnog fajla po jeziku, fajla humora za stanare (verzija 1.2, korak 694, [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)).
 
