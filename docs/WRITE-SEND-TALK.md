@@ -106,3 +106,5 @@ Coding steps 194 to 205 (steps 160 to 193 are already planned for Plan 9, the to
 About **24 person-months**: Quill modes and export 6, Letter 8, Talk 6, SchoolDesk classroom additions 4 (on top of SchoolDesk's 5 in [EVERYDAY-APPS.md](EVERYDAY-APPS.md)). Licences are checked again before code is merged; Veyon (GPL-2.0) and the Geary core (LGPL) run as separate programs.
 
 See also [FEATURES.md](FEATURES.md), [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) (items 17 and 18), [TOGETHER.md](TOGETHER.md), [APP-NAMES.md](APP-NAMES.md).
+
+How Talk, DreamCatcher and SchoolDesk fit into learning together: [LEARNING.md](LEARNING.md).

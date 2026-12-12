@@ -215,6 +215,12 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 **Korenje, Rasta i Reggae izgled (opciono):** crvena, zlatna i zelena pruga na vinil crnoj, gramofon u Gramofonu, Dijana sa naočarima, čuvar ekrana *Dub talasi* i Neo DOS egg-ovi `ONELOVE`, `ROOTS`, `DUB`, `SKANK` i `IRIE`. Nikad podrazumevano. Pesme Root Label / LTDFM Music Global mogu kasnije da dođu kao poseban Root Sounds paket van GPL-a, samo uz pismenu dozvolu izdavača ([docs/RASTA-THEME.sr.md](docs/RASTA-THEME.sr.md), koraci 382 do 388).
 
+## Učenje sa Neom
+
+> ***OS sa kojim učiš praveći.***
+
+Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (1.0), puna uputstva (1.1) i interaktivni tutorijali u programima (1.2). Za zajedničko učenje ne treba nalog ni oblak: **Razgovor**, **DreamCatcher** table, **Pero zajedno** i **Školska klupa** rade na kućnoj ili školskoj mreži, pa rad dece ostaje u učionici. Plan po verzijama, sa scenarijom videa i time kako se uklapaju chat, zajednički rad i deljenje fajlova: [docs/LEARNING.sr.md](docs/LEARNING.sr.md). Gde piše *Plan*, još nije kodirano.
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |

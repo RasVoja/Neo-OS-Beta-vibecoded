@@ -47,3 +47,5 @@ Nijedan filter nije potpun, a odrasla osoba u blizini i dalje je potrebna. Pre i
 
 - Isti ISO sa unapred postavljenim izborom: izbor pri prvom paljenju „Ko koristi računar: Dečja soba” upisuje se kao podrazumevan, a skup programa dolazi sa spiska. U smislu [BUILD-ISO.sr.md](BUILD-ISO.sr.md) to je profil, na primer `scripts/profiles/kids.env`.
 - Prvo traži radnu površinu, Lako raspored i Ključeve u Bravi, pa dolazi posle rada na radnoj površini u redu čekanja iz [HANDOFF.sr.md](HANDOFF.sr.md).
+
+Učenje sa Neom, po verzijama, i kako se promoviše: [LEARNING.sr.md](LEARNING.sr.md).

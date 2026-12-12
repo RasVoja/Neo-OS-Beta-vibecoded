@@ -118,6 +118,8 @@ Vlasnik je rekao da (12. decembar 2026) za uputstva za svaki program, u tri faze
 
 Inspirisano: WinHelp (Windows 3.0, 1990), AmigaGuide po programu (AmigaOS 3.0, 1992), Apple Guide coach marks (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), ugrađeni Inkscape tutorijali (2000-te, za proveru). Srpski aspekt: latinica i ćirilica iz jednog izvora, prvo naše reči, paket lekcija za informatiku u osnovnoj školi, i ton korak po korak iz *Računari u vašoj kući* (1984). Detalji i stanje su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
 
+Kako se promovišu pomoć, uputstva i zajedničko učenje: [LEARNING.sr.md](LEARNING.sr.md).
+
 ## Slike iz pravog sistema
 
 Proba paljenja pokreće sistem u QEMU-u, otvara svaki program u glavnim stanjima i snima sliku ekrana sa imenom sa spiska (`help/shots.list`). Program Pomoć prikazuje te fajlove, a HTML i PDF gradnja uključuju iste fajlove. Kad se interfejs promeni, slike se promene sa sledećom gradnjom. Danas repozitorijum već ima ovakve snimke ekrana u `docs/img/`.

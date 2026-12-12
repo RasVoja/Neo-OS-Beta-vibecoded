@@ -118,6 +118,8 @@ The owner said yes (12 December 2026) to manuals for every program, in three sta
 
 Inspired by: WinHelp (Windows 3.0, 1990), AmigaGuide per program (AmigaOS 3.0, 1992), Apple Guide coach marks (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), the built-in Inkscape tutorials (2000s, to be checked). Serbian angle: Latin and Cyrillic from one source, plain Serbian words first, a lesson pack for primary-school informatics, and the step-by-step tone of *Računari u vašoj kući* (1984). Details and the state are in [ROADMAP-1.0.md](ROADMAP-1.0.md).
 
+How Help, the manuals and learning together are promoted: [LEARNING.md](LEARNING.md).
+
 ## Pictures from the real system
 
 A boot test runs the system in QEMU, opens each program in its main states and saves a screenshot with a name from a list (`help/shots.list`). The Help program shows these files, and the HTML and PDF builds include the same files. When the interface changes, the pictures change with the next build. Today the repository already has screenshots of this kind in `docs/img/`.
