@@ -61,7 +61,7 @@ Others for videos and the brochure:
 - *Not a reskin. A rethink.* (see section 5)
 - *We announce what we ship.* (see section 5)
 
-**Browser (1.2) slogans**, always as a pair and always in both languages: *End of Web Wars* and **Calm browsing, your rules.** (Serbian: *Kraj ratova pregledača* and *Mirno pregledanje, tvoja pravila*). The second slogan carries the Neo Zen idea into the Browser: three engines picked for you (WebKit, Gecko, Chromium), a default search with no AI answers (Mojeek), never Google by default. No superlatives that compare Neo with another browser by name (for example "the best Zen of all browsers", which points at the Zen browser): they cannot be shown before release (the owner, 12 December 2026). See [FEATURES.md](FEATURES.md) and [ROADMAP-1.0.md](ROADMAP-1.0.md) group 6.
+**Browser (1.2) slogans**, always as a pair and always in both languages: *End of Web Wars* and **Calm browsing, your rules.** (Serbian: *Kraj ratova pregledača* and *Mirno pregledanje, tvoja pravila*). The second slogan carries the Neo Zen idea into the Browser: three engines picked for you (WebKit, Gecko, Chromium), a default search with no AI answers (Mojeek), never Google by default. No superlatives that compare Neo with another browser by name (for example "the best Zen of all browsers", which points at the Zen browser): they cannot be shown before release (the owner, 12 December 2026). The whole Browser for 1.0, 1.1 and 1.2, with the promo video script, is in [BROWSER.md](BROWSER.md).
 
 **Moniker:** "**the calm OS**" (*mirni OS* in Serbian), used as in "Neo Boing Platinum OS, the calm OS". Short, says the Zen idea without the word Amiga, and is not, as far as a web search shows, a product name of anyone else (**to be checked** before printing).
 

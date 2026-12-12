@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pregledač: pregled za 1.0, 1.1 i 1.2</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="pregledač-pregled-za-10-11-i-12">Pregledač: pregled za 1.0, 1.1
+i 1.2</h1>
+<p>Pregledač je program koji se najčešće otvara, pa dobija jednu stranu
+koja ga pokazuje celog: šta dolazi u 1.0, šta dodaje 1.1, a šta 1.2.
+Vlasnik je tražio ovaj pregled u README-u, promo materijalu,
+dokumentaciji i videu (12. decembar 2026). Ova strana <strong>ne dodaje
+korake u plan</strong>: skuplja korake koji već postoje. Detalji svake
+opcije, sa <em>Inspirisano sa</em>, stavkom menija i srpskim aspektom,
+su u <a href="../../docs/BROWSER-OPTIONS.sr.md">BROWSER-OPTIONS.sr.md</a> (koraci
+700 do 707).</p>
+<p><strong>Parole:</strong> <em>Kraj ratova pregledača</em> (<em>End of
+Web Wars</em>) · <strong>Mirno pregledanje, tvoja pravila.</strong>
+(engleski: <em>Calm browsing, your rules</em>). Bez superlativa koji Neo
+porede sa drugim pregledačem po imenu.</p>
+<h2 id="1-pravilo-u-jednoj-tabeli">1. Pravilo u jednoj tabeli</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Načelo</th>
+<th>Šta znači</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jedan Pregledač</td>
+<td>Nema drugog programa za veb: motori, privatnost i paneli rastu u
+jednom Pregledaču (<a
+href="MORE-IN-EACH.sr.html">MORE-IN-EACH.sr.md</a>)</td>
+</tr>
+<tr class="even">
+<td>Motor za stranicu, ne stranica za motor</td>
+<td>Pregledač bira motor po kartici i po sajtu; ti vidiš samo
+stranicu</td>
+</tr>
+<tr class="odd">
+<td>Privatnost uključena od prvog dana</td>
+<td>Bez naloga, bez oblaka kompanije, zaštita uključena čim ga prvi put
+otvoriš</td>
+</tr>
+<tr class="even">
+<td>Pretraga bez AI</td>
+<td>Mojeek podrazumevano, DuckDuckGo NoAI kao brzi izbor, sopstveni
+SearXNG kao dodatni izbor; nikad Google kao podrazumevani</td>
+</tr>
+<tr class="odd">
+<td>Bez AI kompanija</td>
+<td>Nema Opera Aria ni Brave Leo; jedini asistent je Pitaj Neo (1.2,
+offline, otvoreni model)</td>
+</tr>
+<tr class="even">
+<td>Prvo x86_64</td>
+<td>Svaka opcija prvo na x86_64, ARM stub dok ARM tester ne javi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-po-verzijama">2. Po verzijama</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Motori i pretraga</th>
+<th>Privatnost i bezbednost</th>
+<th>Udobnost</th>
+<th>Koraci</th>
+<th>č-m (procena)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1.0</strong></td>
+<td>WebKit, uz drugi motor (Servo ili Gecko) po kartici kad stranica ne
+radi; zajednički obeleživači, Ključar, pravila Brave</td>
+<td>Štit po sajtu, kolačić-baneri se odbijaju sami, čisti linkovi, samo
+HTTPS, Zaboravi ovaj sajt</td>
+<td>Kartice sa strane, gomile kartica, dve stranice jedna pored druge,
+radni prostori = Neo Projekti, Brzo biranje, Win+K brze komande, pokreti
+mišem, teme prate Neo izgled, uspavane kartice i ograničenja, Čitač sa
+čitanjem naglas, stranica ćirilicom ili latinicom</td>
+<td>251, 700-703</td>
+<td>~7 za 700-703 (251 je u 251-257)</td>
+</tr>
+<tr class="even">
+<td><strong>1.1</strong></td>
+<td>isto</td>
+<td>Zaštita od otiska pregledača, privatni prozor kroz Tor, kontejneri
+vezani za korisničke profile, sinhronizacija samo između tvojih Neo
+računara, WireGuard VPN u podešavanjima mreže (podrazumevano isključen),
+odbrana na vratima: iskačući prozori, lažna obaveštenja, liste za
+phishing, Karantin za preuzimanja sa ClamAV-om, sandbox po kartici</td>
+<td>Lanci komandi, bočni panel sa Neo programima, Zaviri u link, video
+iskače u svoj prozor, snimak cele stranice u Isečke</td>
+<td>704-707</td>
+<td>~9,4</td>
+</tr>
+<tr class="odd">
+<td><strong>1.2</strong></td>
+<td><strong>Tri motora ovim redom:</strong> prvi WebKit (najbrži), drugi
+Gecko, treći Chromium kao poslednja rezerva, prvi samo gde se pokaže da
+najbolje prikazuje</td>
+<td><em>Sakrij AI kutije na stranicama</em> (čet-oblačići i AI odgovori
+koje sajtovi guraju)</td>
+<td>Pitaj Neo može da pretražuje preko pretraživača samog Pregledača i
+odgovara sa linkovima ka izvorima, samo kad dozvoliš</td>
+<td>671; tri motora još bez broja koraka</td>
+<td>2 za 671</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-šta-ne-uzimamo">3. Šta ne uzimamo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI kompanija u pregledaču (Opera Aria, Brave Leo)</td>
+<td>nema AI iz oblaka kompanije u Neo-u</td>
+</tr>
+<tr class="even">
+<td>Brave Rewards, BAT, kripto novčanik</td>
+<td>reklame i kripto nisu Neo</td>
+</tr>
+<tr class="odd">
+<td>Besplatni „VPN" kompanije, Opera Turbo</td>
+<td>saobraćaj ide preko servera kompanije; umesto toga Tor i tvoj
+WireGuard</td>
+</tr>
+<tr class="even">
+<td>Google ili pretraga sa AI odgovorima kao podrazumevana</td>
+<td>Neo je DeGoogled; ostaje Mojeek</td>
+</tr>
+<tr class="odd">
+<td>Pošta, kalendar i RSS u Pregledaču</td>
+<td>to već rade Pismo, Kalendar i pločica Vesti</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-srpski-aspekt">4. Srpski aspekt</h2>
+<ul>
+<li>Stranica <strong>ćirilicom ili latinicom</strong> jednim klikom (Neo
+ideja).</li>
+<li>Početni set Brzog biranja sa eUpravom, RTS-om i Mojeek-om, imena
+ćirilicom ili latinicom.</li>
+<li>Čitanje naglas srpskim Piper glasom.</li>
+<li>Prepoznaje srpske prevarne stranice (lažne nagrade, „paket čeka") u
+1.1.</li>
+<li>WireGuard da dijaspora stigne do svog Neo računara u Srbiji.</li>
+</ul>
+<h2 id="5-promocija-video-i-demo-plan-nije-renderovano">5. Promocija,
+video i demo (plan, nije renderovano)</h2>
+<p>Videi i HTML demoi se renderuju samo na milestone (pravilo
+renderovanja), pa je ovo plan za sledeći.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Materijal</th>
+<th>Šta</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>README</td>
+<td>kratak odeljak o Pregledaču sa parolama i ovom tabelom</td>
+<td><a href="../../README.sr.md">README.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>Promocija</td>
+<td>par parola u listi Neo Zen parola</td>
+<td><a href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a> odeljak 2</td>
+</tr>
+<tr class="odd">
+<td>Video <em>Pregledač: mirno pregledanje, tvoja pravila</em> (60 do 90
+s, SR i EN, engleski video sa engleskim slikama)</td>
+<td>scenario ispod</td>
+<td>renderuje se na sledećem milestone-u</td>
+</tr>
+<tr class="even">
+<td>HTML demo <em>neo-pregledac</em></td>
+<td>jedna strana: brojač Štita, promena motora na stranici koja ne radi,
+prekidač ćirilica/latinica, Brzo biranje</td>
+<td>renderuje se na sledećem milestone-u</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scenario videa (SR; engleski video ima iste kadrove sa
+engleskim tekstom):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Vreme</th>
+<th>Slika</th>
+<th>Tekst na ekranu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00</td>
+<td>Neo radni sto, Dijana otvara Pregledač iz Neo menija</td>
+<td><em>Jedan Pregledač.</em></td>
+</tr>
+<tr class="even">
+<td>0:08</td>
+<td>Stranica koja ne izgleda dobro; Pregledač menja motor u kartici</td>
+<td><em>Motor za stranicu, ne stranica za motor.</em></td>
+</tr>
+<tr class="odd">
+<td>0:20</td>
+<td>Dugme Štit broji blokirane pratioce; kolačić-baner nestaje sam</td>
+<td><em>Privatnost od prvog dana.</em></td>
+</tr>
+<tr class="even">
+<td>0:32</td>
+<td>Meni pretrage: Mojeek, DuckDuckGo NoAI, SearXNG</td>
+<td><em>Pretraga bez AI odgovora. Nikad Google kao
+podrazumevani.</em></td>
+</tr>
+<tr class="odd">
+<td>0:42</td>
+<td>Kartice sa strane, dve stranice jedna pored druge, Brzo biranje sa
+eUpravom i RTS-om</td>
+<td><em>Tvoje kartice, po tvome.</em></td>
+</tr>
+<tr class="even">
+<td>0:54</td>
+<td>Stranica prelazi sa ćirilice na latinicu jednim klikom</td>
+<td><em>Ćirilica ili latinica, jednim klikom.</em></td>
+</tr>
+<tr class="odd">
+<td>1:02</td>
+<td>Vremenska linija 1.0 → 1.1 → 1.2 (Tor prozor, WireGuard, tri
+motora)</td>
+<td><em>1.0 je današnji plan, 1.1 i 1.2 slede.</em></td>
+</tr>
+<tr class="even">
+<td>1:12</td>
+<td>Neo logo sa Dijanom</td>
+<td><em><strong>Kraj ratova pregledača. Mirno pregledanje, tvoja
+pravila.</strong></em></td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano sa: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge
+IE režim (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser
+(2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).</p>
+</body>
+</html>
