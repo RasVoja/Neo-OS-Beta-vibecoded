@@ -163,6 +163,20 @@ The owner asked (12 December 2026): *"Better support for HP LaserJet in 1.0, a w
 
 Serbian angle: the test page and every printer message in Serbian Latin and Cyrillic, and a list of the LaserJet models found in Serbian schools, municipalities and offices tested first (the owner and testers add their model to `docs/REAL-PC-TEST.md`).
 
+#### Full support for the owner's HP LaserJet MFP M139-M142 (steps 751 to 753, with 721 and the eSCL part of 647 moved into 1.0)
+
+The owner asked (12 December 2026): *"Put full support into 1.0."* His printer is an **HP LaserJet MFP M139-M142** (print, copy and scan in one box), so it is the **first model on the 1.0 test list**. What is known about it: it speaks AirPrint and Mopria, so on Wi-Fi it prints driverless through IPP Everywhere (241) and scans through **eSCL** (reports from Linux users show scanning working over the network through the eSCL port 443, while USB scanning through HPLIP needs HP's closed plugin). Over USB, Neo uses **IPP over USB** when the printer offers it (step 708 reads the USB interfaces at plug-in; *to be checked on the owner's printer*), otherwise the PCL path of 709. The *we* models of this family (M140we and others) are **HP+**: HP asks for an HP account and the internet and allows only original toner; Neo cannot change that and says so in plain words when the printer reports *setup incomplete*. HP's closed plugin is never shipped.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 751 | **HP LaserJet MFP M139-M142 first**: the model in the 708 table with its Device ID, Wi-Fi (IPP Everywhere, AirPrint) and USB (IPP over USB, else PCL); print, duplex by hand (*turn the pages*, the M139-M142 has no duplexer), toner level and *paper out* on the Bar; the owner's printer is test task 1 of every printing ISO; HP+ message as above | AirPrint (Apple, 2010); Mopria (Mopria Alliance, 2013); IPP Everywhere (PWG, 2013) | 0.7 pm | planned for 1.0, first printer to test |
+| 752 | **Scanning without drivers in 1.0 (the eSCL part of 647)**: our own eSCL client in Rust (HTTP and XML, the scanner sends JPEG or PDF), on the network (mDNS `_uscan._tcp`, port 443 or 80) and over USB through 721; flatbed, 75 to 600 dpi, colour, grey, black and white, a preview first; File › Scan in NeoPhoto and Quill, right click on the desk › Scan, Neo DOS `SCAN [TO file] [DPI n] [GREY]`; the picture lands in Documents. WSD and SANE for older scanners stay in 1.1 (647) | sane-airscan (Alexander Pevzner, Linux, 2020); eSCL (Apple and Mopria, 2010s); Image Capture (Apple, Mac OS X, 2002) | 1.5 pm | planned for 1.0 (moved from 1.1) |
+| 753 | **Copy from Neo**: the printer's own Copy button works without Neo; in Neo, *Copy* scans and prints in one go (copies, lighter or darker, 2 pages on 1 sheet, ID card copy front and back on one page), from the printer pill on the Bar and Neo DOS `COPY PRT:` | Photocopy on multifunction printers (HP OfficeJet, 1990s); Xerox 914 (Xerox, 1959) | 0.3 pm | planned for 1.0 |
+| 721 | **IPP over USB** (moved from 1.2, see the table there) | IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020) | 0.5 pm | planned for 1.0 (moved from 1.2) |
+| | **Steps 751 to 753 with 721** | | **3 pm** | |
+
+With 708 to 711 the whole LaserJet work in 1.0 is **7.5 pm**. Serbian angle: the ID card copy (*kopija lične karte*, front and back on one page) that every Serbian office and bank asks for is one button.
+
 ### Last of all: sound and motion for every theme
 
 On the owner's wish (3 December 2026) these steps come **after everything else on this page**. Details in [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md).
@@ -236,7 +250,7 @@ The owner asked (10 December 2026): review which hardware support is still missi
 | 644 | **Other ARM computers** (ARM): RK3588 boards (Orange Pi 5, Radxa ROCK 5, 2022 to 2023) with the open Mali G610 driver Panthor; ARM computers that start the standard way (UEFI and ACPI, Arm SystemReady): Ampere Altra workstations and, experimental, Snapdragon X laptops (2024); untested until an ARM tester reports | Armbian (2013); Arm SystemReady (Arm, 2020); Panthor (Collabora, Linux, 2024) | 3 pm | planned for 1.1, ARM untested |
 | 645 | **Memory and board health**: ECC memory reporting (corrected and uncorrected errors, which module, for the WRX80 with ECC RDIMMs), memory modules read from SPD (DDR4, DDR5, speed, timings), fan curves on boards that allow it, and board and keyboard lights through an OpenRGB-style service (one colour per look, off by default); Caretaker shows it, Settings › This computer (pull-down Settings › This computer), Neo DOS `MEM ECC` | EDAC (Linux, 2006); CPU-Z (2000); lm-sensors fancontrol (Linux, 1998); OpenRGB (2019) | 2 pm | planned for 1.1 |
 | 646 | **Card readers and soldered storage**: SD and microSD card readers (PCI SDHCI, Realtek and Genesys readers, USB readers), SD Express (2018), eMMC and UFS in light laptops and boards; a card shows as a desk icon like any disk | SD card (SanDisk, Panasonic and Toshiba, 1999); the CF slot of the Amiga 600 and 1200 (PCMCIA, Commodore, 1992) | 1.5 pm | planned for 1.1 |
-| 647 | **Scanners without drivers**: network and USB scanners that speak eSCL (AirScan) or WSD, found by themselves; File › Scan in NeoPhoto and Pero, the picture lands in Documents; SANE as an optional package for older scanners | sane-airscan (Linux, 2020); SANE (1996); Image Capture (Apple, Mac OS X, 2002) | 1.5 pm | planned for 1.1 |
+| 647 | **Scanners without drivers**: network and USB scanners that speak eSCL (AirScan) or WSD, found by themselves; File › Scan in NeoPhoto and Pero, the picture lands in Documents; SANE as an optional package for older scanners. **The eSCL part moved to 1.0 as step 752** (the owner, 12 December 2026); WSD and SANE stay here | sane-airscan (Linux, 2020); SANE (1996); Image Capture (Apple, Mac OS X, 2002) | 0.7 pm (eSCL now in 752) | planned for 1.1 |
 
 #### 2000 to 2020 (steps 648 to 654)
 
@@ -361,9 +375,9 @@ The owner asked (12 December 2026) for a wider printer family and the devices th
 | 718 | **SIM cards in a reader**: contacts and saved SMS read from an old SIM (to move them to a new phone or keep them), with the PIN asked once | Nokia PC Suite (Nokia, Windows, 2000s); pySim (Osmocom, Linux, 2010s) | 0.5 pm | proposed for 1.2, after 715 |
 | 719 | **4G and 5G modems**: USB sticks and M.2 modems through MBIM and QMI, PIN, APN for Serbian operators ready, signal on the Bar, data use counted; SMS in the Neo chat | ModemManager, libmbim and libqmi (freedesktop.org, Linux, 2008 and 2012) | 2 pm | proposed for 1.2 |
 | 720 | **Phones and cameras over USB**: MTP and PTP, so photos and files come off phones and cameras as a disk icon; Album imports with dates | PTP (ISO 15740, 2005); MTP (Microsoft, 2004); libgphoto2 (Linux, 2000s) | 1 pm | proposed for 1.2 |
-| 721 | **IPP over USB**: new USB printers and scanners that speak IPP Everywhere and eSCL over the USB cable, so they work without any driver, the same way as on the network | IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020) | 0.5 pm | proposed for 1.2 |
+| 721 | **IPP over USB**: new USB printers and scanners that speak IPP Everywhere and eSCL over the USB cable, so they work without any driver, the same way as on the network | IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020) | 0.5 pm | **moved to 1.0** (the owner, 12 December 2026, for his M139-M142; counted with 751 to 753) |
 | 722 | **Text from a scan (OCR)**: after a scan (647) or on a picture, right click › Text from picture: Serbian Cyrillic and Latin and English, the result in Quill or as a searchable PDF; on the computer itself | Tesseract (Hewlett-Packard, 1985; open source 2005); OCRopus (2007) | 1 pm | proposed for 1.2 |
-| | **Steps 712 to 722** | | **14.5 pm** | |
+| | **Steps 712 to 722 (without 721, now in 1.0)** | | **14 pm** | |
 
 Serbian angle: the Serbian eID, the RFZO health card and the vehicle registration card read and signed with open tools; Serbian operators' APNs ready for 4G and 5G; OCR that knows both Serbian scripts; old YUSCII documents printed right on old office printers.
 
