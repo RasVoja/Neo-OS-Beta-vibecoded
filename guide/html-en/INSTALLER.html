@@ -289,6 +289,130 @@ Windows 11 (REAL-PC-TEST 4ao) and a Windows 10 PC.</p>
 <em>Startup Disk</em> restart (macOS, 2006), rEFInd (2012), GRUB
 os-prober (2000s).</p>
 <h2
+id="the-writing-part-install-do-the-uefi-entry-starting-from-the-disk-install-undo-steps-674-to-683-11-december-2026">The
+writing part: <code>INSTALL DO</code>, the UEFI entry, starting from the
+disk, <code>INSTALL UNDO</code> (steps 674 to 683, 11 December
+2026)</h2>
+<p><strong>Status: coded and tested in QEMU (UEFI, with and without
+Secure Boot); NOT YET TESTED on a real PC or with a real Windows 10 or
+11</strong> (REAL-PC-TEST 4ap).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INSTALL DO &lt;disk&gt;</code></td>
+<td>the plan of <code>INSTALL PLAN</code>, carried out once the disk's
+name is typed: the Neo partition in the free space, Neo's files in
+<code>\EFI\neo\</code>, the UEFI entry (second, after Windows, when the
+Windows Boot Manager is first: Windows stays the default; first on a
+disk without Windows), a progress bar of six steps, then everything read
+back</td>
+</tr>
+<tr class="even">
+<td><code>INSTALL CHECK</code></td>
+<td>the tables, the Neo partition, every file against this system
+(SHA-256), <code>neo.cfg</code>, the UEFI entry</td>
+</tr>
+<tr class="odd">
+<td><code>INSTALL UNDO &lt;disk&gt;</code></td>
+<td>takes away only what was added; from the stick, never from the
+installed Neo</td>
+</tr>
+<tr class="even">
+<td><code>DUALBOOT LIST</code></td>
+<td>the firmware's own boot list</td>
+</tr>
+<tr class="odd">
+<td><code>DUALBOOT WINDOWS</code></td>
+<td>restarts into Windows once (<code>BootNext</code>)</td>
+</tr>
+<tr class="even">
+<td><code>DUALBOOT FIRST NEO</code> or <code>WINDOWS</code></td>
+<td>which system the firmware starts by itself</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What lands where:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Place</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>New GPT partition <em>Neo</em>, type
+<code>B0C8A6E2-6E65-4F00-8A1B-4E424F534C54</code></td>
+<td>DH0: of the installed Neo (a Neo disk; Windows gives it no
+letter)</td>
+</tr>
+<tr class="even">
+<td><code>\EFI\neo\</code> on the EFI partition</td>
+<td><code>grubx64.efi</code> (the Neo loader), <code>fortress</code>,
+<code>bootfs.tar</code>, <code>neo.cfg</code>
+(<code>neo.root=&lt;GUID&gt;</code>), <code>undo.txt</code>,
+<code>gpt-before.bin</code>, <code>neo-dual-boot.cmd</code>; with Secure
+Boot also <code>shimx64.efi</code>, <code>mmx64.efi</code>,
+<code>neo-secure-boot.der</code></td>
+</tr>
+<tr class="odd">
+<td>The firmware's list</td>
+<td><code>Boot####</code> <em>Neo Boing Platinum OS</em>, starting
+<code>\EFI\neo\shimx64.efi</code> (Secure Boot) or
+<code>\EFI\neo\grubx64.efi</code>, first in <code>BootOrder</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Safety:</strong> the kernel checks the plan again before
+writing; the PC's disk is read only except for the byte ranges of this
+plan (the tables, the new partition, the EFI partition), so Windows'
+partitions cannot be written even by a mistake in the code; the backup
+table is written before the primary; nothing of Windows'
+(<code>\EFI\Microsoft\</code>, its partitions) is changed.</p>
+<p><strong>BitLocker:</strong> starting Windows through another loader
+(Neo's menu item 4) changes what the TPM measures, so BitLocker may ask
+for its recovery key once. Have the key at hand, or keep Windows first
+(<code>DUALBOOT FIRST WINDOWS</code>) and start Neo with the firmware's
+key or <code>neo-dual-boot.cmd restart</code>.</p>
+<p><strong>Next:</strong> a whole disk and MBR disks, AHCI (SATA) disks,
+keeping Neo first after a Windows update with a one-click fix, the
+installer as a desk window.</p>
+<p><strong>Inspired by (platform, year):</strong> the Haiku Installer
+(2000s), Ubuntu's <em>Install alongside</em> (2009), GPT fdisk (2009),
+efibootmgr (Linux, 2001), <code>bcdedit</code> (Windows Vista, 2007),
+rEFInd (2012), Boot Camp (macOS, 2006).</p>
+<h2
+id="sata-disks-a-whole-empty-disk-dualboot-keep-and-install-update-steps-684-to-688-11-december-2026">SATA
+disks, a whole empty disk, <code>DUALBOOT KEEP</code> and
+<code>INSTALL UPDATE</code> (steps 684 to 688, 11 December 2026)</h2>
+<ul>
+<li><strong>SATA disks</strong> (684, 685): <code>PART</code> and
+<code>MOUNT</code> show <code>SATA0</code>, <code>SATA1</code>...;
+<code>INSTALL DO SATA0</code> installs there like on the NVMe disk, and
+the installed Neo finds its partition on either.</li>
+<li><strong>A whole empty disk</strong> (686):
+<code>INSTALL PLAN WHOLE &lt;disk&gt;</code>, then
+<code>INSTALL DO WHOLE &lt;disk&gt;</code>. Only a disk with no
+partitions: Neo makes a new GPT, an EFI partition (512 MiB, FAT32) and
+the Neo partition. A disk with partitions is refused; delete them
+yourself first (Windows Disk Management or gdisk).</li>
+<li><strong>Neo kept first</strong> (687):
+<code>DUALBOOT KEEP ON</code>; every start puts Neo back at the top of
+the firmware's list if Windows moved it.</li>
+<li><strong>Update in place</strong> (688): start the newer ISO or
+Secure Boot image from the stick, then <code>INSTALL UPDATE NVMe</code>
+(or <code>SATA0</code>). Only <code>\EFI\neo\</code> changes; your files
+on DH0: and the partitions stay. No new installation for every new
+ISO.</li>
+<li>Not yet tested on a real PC.</li>
+</ul>
+<h2
 id="renewal-the-grunch-way-one-window-one-button-added-29-november-2026">Renewal,
 the Grunch way: one window, one button (added 29 November 2026)</h2>
 <p>Renewal (signed A/B updates with one-click return) already exists in
@@ -591,5 +715,21 @@ estimate.</p>
 href="SECURE-BOOT.html">SECURE-BOOT.md</a>, <a
 href="TEST-MACHINES.html">TEST-MACHINES.md</a>, <a
 href="FEATURES.html">FEATURES.md</a>.</p>
+<ul>
+<li><p><strong>Windows stays the default</strong> (S-162 fix): beside
+Windows, Neo's UEFI entry goes second; start Neo from the firmware's
+boot menu (F11 on ASRock and ASUS boards) or make it the default with
+<code>DUALBOOT FIRST NEO</code> (<code>DUALBOOT FIRST WINDOWS</code>
+takes it back). The Neo loader's menu: a clean screen, 10 seconds
+counted on screen, any key stops the count.</p></li>
+<li><p><strong>Update file</strong> (step 690): copy
+<code>neo-update.tar</code> to a FAT32 or exFAT stick, start the
+installed Neo, plug the stick in and type
+<code>INSTALL UPDATE NVME FROM USB0:neo-update.tar</code>
+(<code>MOUNT</code> shows the stick). Every file is checked by SHA-256
+before anything is written. The first time, the installed Neo must
+already know this command: update once from the S-163 stick
+(<code>INSTALL UPDATE NVME</code>).</p></li>
+</ul>
 </body>
 </html>
