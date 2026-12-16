@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4at. The start menu like GRUB, and no Windows in the Neo menu (16 December 2026, step 757)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS Lite" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
+| 2 | Restart, press **Down** once | The bar moves to *Neo, text only*; the line says *Count stopped: choose with ↑ ↓ and press Enter.* and nothing starts by itself |
+| 3 | **Up**, **Down**, **Home**, **End** a few times, then **Enter** on the first entry | The bar follows the keys (Up from the top goes to the bottom); Enter starts the entry under the bar |
+| 4 | Restart, press **2** | Neo text only starts at once (the number keys still work) |
+| 5 | Restart, choose *Windows (on this PC's disk)* with the arrows and Enter | Windows starts (BitLocker may ask for its key once) |
+| 6 | Restart, choose *UEFI firmware settings (BIOS)* | The PC restarts straight into the ASRock UEFI setup; leave it with *Exit without saving* |
+| 7 | In Neo: menu bar › Neo | There is **no** *Restart into Windows* any more; in its place *Restart the PC (through the BIOS)* |
+| 8 | Click *Restart the PC (through the BIOS)* | Neo DOS runs `RESTART FULL`: the PC goes through the BIOS (no warm jump into Neo) and stops at the start menu of task 1 |
+
+Same as a list: 1) the start menu with a bar and a 10 s count (photo); 2) Down stops the count; 3) Up, Down, Home, End, Enter; 4) the key 2 still starts text only; 5) Windows from the menu; 6) the firmware's setup from the menu; 7) no *Restart into Windows* in the Neo menu; 8) *Restart the PC* goes through the BIOS to the start menu.
+
 ## 4as. The state save, the three-finger salute held 2 seconds, Prefs, the tester's desk (12 December 2026, steps 697, 698, 699, 691)
 
 Start the **installed** Neo, updated with `neo-update.tar` (S-165) by item 13 first (Neo menu › *Update Neo from a flash stick*). The state is written to the Neo partition (`DH0:state/`). Write down the BitLocker recovery key first. Takes about 20 minutes. The same list is in Neo: `TESTER TASKS`, and `TESTER PASS <n>`, `TESTER EXPORT` write your marks as Markdown.
@@ -688,7 +705,7 @@ Same as a list: 1) start the new ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (pho
 | 10 | `ECHO zdravo > DH0:proba.txt`, restart, `TYPE DH0:proba.txt` | *zdravo*: Neo keeps your files on its own partition now |
 | 11 | Restart; in the loader's menu press **4** | Windows starts (BitLocker may ask for its key once, see above) |
 | 12 | In Windows as administrator: `mountvol S: /S`, then `S:\EFI\neo\neo-dual-boot.cmd` | Secure Boot off: *Neo is in the Windows boot menu*; on: *Neo is in the firmware boot list*. **Not yet tested on Windows 10 or 11: photo of every line please.** `neo-dual-boot.cmd remove` takes it back |
-| 13 | Back in Neo: `DUALBOOT WINDOWS` (or Neo › *Restart into Windows*) | *Next start, once: Windows*; the PC restarts into Windows once, then Neo is first again |
+| 13 | Back in Neo: `DUALBOOT WINDOWS` in Neo DOS (since step 757 no longer in the Neo menu; Windows is an entry of the start menu) | *Next start, once: Windows*; the PC restarts into Windows once, then Neo is first again |
 | 14 | `DUALBOOT FIRST WINDOWS`, restart; then from the stick or F11 `DUALBOOT FIRST NEO` | Windows starts by itself; then Neo again (use Windows first if BitLocker keeps asking) |
 | 15 | `INSTALL UNDO NVMe` from the installed Neo | *Neo is running from this partition now: start Neo from the stick to take it away* |
 | 16 | Only if you want Neo gone: start from the stick, `INSTALL UNDO NVMe`, then `PART` | *\EFI\neo\ removed*, *Partition N "Neo" ... removed from both tables*, *UEFI entry ... removed*; PART shows the free space again; Windows starts as before |

@@ -111,7 +111,7 @@ The owner asked (11 December 2026): *"Maximum dual boot support with Windows and
 
 **Safety:** the kernel checks the plan again before writing; the PC's disk is read only except for the byte ranges of this plan (the tables, the new partition, the EFI partition), so Windows' partitions cannot be written even by a mistake in the code; the backup table is written before the primary; nothing of Windows' (`\EFI\Microsoft\`, its partitions) is changed.
 
-**BitLocker:** starting Windows through another loader (Neo's menu item 4) changes what the TPM measures, so BitLocker may ask for its recovery key once. Have the key at hand, or keep Windows first (`DUALBOOT FIRST WINDOWS`) and start Neo with the firmware's key or `neo-dual-boot.cmd restart`.
+**BitLocker:** starting Windows through another loader (the *Windows* entry of Neo's start menu; since step 757 no longer in the Neo menu on the desk) changes what the TPM measures, so BitLocker may ask for its recovery key once. Have the key at hand, or keep Windows first (`DUALBOOT FIRST WINDOWS`) and start Neo with the firmware's key or `neo-dual-boot.cmd restart`.
 
 **Next:** a whole disk and MBR disks, AHCI (SATA) disks, keeping Neo first after a Windows update with a one-click fix, the installer as a desk window.
 
@@ -208,6 +208,6 @@ About **4 person-months**: builds and detection 2, old graphics and boards 2. Th
 
 See also [BUILD-ISO.md](BUILD-ISO.md), [SECURE-BOOT.md](SECURE-BOOT.md), [TEST-MACHINES.md](TEST-MACHINES.md), [FEATURES.md](FEATURES.md).
 
-- **Windows stays the default** (S-162 fix): beside Windows, Neo's UEFI entry goes second; start Neo from the firmware's boot menu (F11 on ASRock and ASUS boards) or make it the default with `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` takes it back). The Neo loader's menu: a clean screen, 10 seconds counted on screen, any key stops the count.
+- **Windows stays the default** (S-162 fix): beside Windows, Neo's UEFI entry goes second; start Neo from the firmware's boot menu (F11 on ASRock and ASUS boards) or make it the default with `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` takes it back). The Neo loader's menu: a clean screen, 10 seconds counted on screen, any key stops the count. Since step 757 (16 December 2026) it is a list like GRUB's: a light bar on the chosen entry, Up, Down, Home and End move it, Enter starts it, the number keys still start an entry at once; the entries are Neo, Neo text only, the boot self-test, Neo with restarts through the BIOS, Windows (when it is on the disk) and the UEFI firmware settings.
 
 - **Update file** (step 690): copy `neo-update.tar` to a FAT32 or exFAT stick, start the installed Neo, plug the stick in and type `INSTALL UPDATE NVME FROM USB0:neo-update.tar` (`MOUNT` shows the stick). Every file is checked by SHA-256 before anything is written. The first time, the installed Neo must already know this command: update once from the S-163 stick (`INSTALL UPDATE NVME`).

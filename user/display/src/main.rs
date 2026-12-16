@@ -2008,7 +2008,11 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("install update", ("Osveži instalirani Neo", "Update the installed Neo")),
             MAct::Dos("dualboot", ("Windows i Linux pored Nea", "Windows and Linux beside Neo")),
             MAct::Dos("dualboot list", ("UEFI spisak za pokretanje", "UEFI boot list")),
-            MAct::Dos("dualboot windows", ("Restartuj u Windows", "Restart into Windows")),
+            // Step 757: no "Restart into Windows" here any more (the owner,
+            // 12 December 2026: it only invites mistakes, BitLocker asking
+            // for its key). A full restart through the BIOS instead, so the
+            // PC comes to the start menu, where Windows is one entry.
+            MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
             MAct::Dos("access", ("Pristupačnost", "Accessibility")),
             MAct::Dos("notify", ("Obaveštenja", "Notifications")),
             MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
