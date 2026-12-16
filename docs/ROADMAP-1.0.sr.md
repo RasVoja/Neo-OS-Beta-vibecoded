@@ -599,12 +599,12 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | Synergy, Input Leap, Scribble snimač makroa | MorphOS 3.6 i 3.8, otvoren kod | godine za proveru, 2021 | 774, 775 | 6 (1.1) |
 | `OFHash`, `Time`, `Newer`, `PathPart`, `Clone`, `RequestString`, `WaitForLib`, TLSF | MorphOS 2.0 do 3.20 | 2026 i godine za proveru; TLSF 2004 | 776, 777 | 5 |
 | `sensors.library` | MorphOS 3.2 | godina za proveru | 778 | 6 (1.1) |
-| Prefs drawer, MUI, System Preferences, Android and Windows 11 Settings | Amiga, Mac, Android, Windows | 1985, 1993, 2001, 2008, 2021 | 789, 790 | 5 |
+| Prefs fioka, MUI, System Preferences, podešavanja Androida i Windowsa 11 | Amiga, Mac, Android, Windows | 1985, 1993, 2001, 2008, 2021 | 789, 790 | 5 |
 | Plasma Activities, Task Gallery, Lotus Agenda | Linux, Windows, DOS | 2008, 2000, 1988 | 791 | 6 (1.1) |
 | Put-That-There, Automator, Shortcuts | MIT, Mac, iOS | 1980, 2005, 2018 | 792, 794 | 6 (1.1, 1.2) |
 | OLE 2, OpenDoc, datatypes | Windows, Mac, Amiga | 1993, 1994, 1992 | 793 | 6 (1.1) |
-| Filmation, Voxel Space, SGI fsn, BumpTop | ZX Spectrum, DOS, IRIX, Windows/Mac | 1984, 1992, 1992, 2006 | 796, 798 | 6 (1.1) |
-| SonicFinder, Aureal A3D, Microsoft Soundscape | Mac, PC, Windows/iOS | 1989, 1997, 2018 | 797 | 6 (1.1) |
+| Filmation, Voxel Space, SGI fsn, BumpTop | ZX Spectrum, DOS, IRIX, Windows i Mac | 1984, 1992, 1992, 2006 | 796, 798 | 6 (1.1) |
+| SonicFinder, Aureal A3D, Microsoft Soundscape | Mac, PC, Windows i iOS | 1989, 1997, 2018 | 797 | 6 (1.1) |
 | Project Looking Glass, Virtuality 1000CS, visionOS | Java, Amiga 3000, Apple | 2003, 1991, 2024 | 799, 800 | 6 (1.2) |
 | Atomix, Trex Warrior, Columns, Elite, Frontier | Amiga, Atari ST, Sega, BBC Micro | 1990, 1991, 1990, 1984, 1993 | 801 do 804 | 6 (1.1, 1.2) |
 | VNCServer, RDesktop, VNC, FreeRDP | MorphOS 3.2 do 3.6, Olivetti, otvoren kod | godine za proveru, 1998, 2009 | 786 | 6 (1.1) |
