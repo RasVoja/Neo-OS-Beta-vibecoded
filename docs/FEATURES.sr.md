@@ -478,6 +478,14 @@ U planu, samo dokumentacija, ništa nije kodirano; detalji i Inspirisano u [ROAD
 
 *Inspirisano (nekoliko): Ubuntu Apport (2007), Apple Newton (1993), CellWriter (2007), HP-150 (1983), `fortune` (Unix V7, 1979), Talking Moose (Mac, 1986), AmigaOS Exec u 68000 asembleru (1985).*
 
+## 3f. Mozak i DreamCatcher kao lični pomoćnik (dodato 16. decembra 2026)
+
+Moto: **„Uči sa tobom, ne umesto tebe.”** Mozak je lokalno pamćenje i pravila, ne čet-bot i ne AI iz oblaka; slobodan razgovor samo kroz Neo asistenta (668 do 672). Ceo opis: [BRAIN.sr.md](BRAIN.sr.md).
+
+- **1.0**: DreamCatcher Beleške umesto Notes widgeta, Win+D odasvud (korak 821).
+- **1.1**: Mozak i stranica *Šta znam o tebi* (816), „Neo, uradi” sa planom pre izvršenja (817), „Pokaži mi kako” (818), Razgovor i Radni listovi (819), lestvica pomoći „Prvo ti” (820), šifrovano Stanje mozga (822), sinhronizacija sa Android, iPhone, Windows, Linux i macOS preko otvorenih protokola (823), Selidba telefona (824), NeoGenie (825), IFF i Neo objekti sa vezama (826, 827), `neo-newton.library` (829), moto i SDK (830, 831).
+- **1.2**: NeoGenie sa slobodnim opisom (825) i datatype koji se crta u 2.5D i 3D (828), u sinergiji sa Sobom i Prostorom (789 do 805).
+
 ## 4. Performanse na današnjem hardveru (procena)
 
 NBPOS Lite pravi se za x86_64 i ARM (AArch64) računare koji postoje danas. Tri mašine su merilo: **Raspberry Pi 5** kao minimum, PC sa **AMD Zen 2** procesorom kao referenca i PC sa **Intel Core 10. generacije** kao njen Intel ekvivalent.

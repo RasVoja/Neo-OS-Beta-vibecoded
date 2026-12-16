@@ -478,6 +478,14 @@ Planned, docs only, nothing coded; details and Inspired by in [ROADMAP-1.0.md](R
 
 *Inspired by (a few): Ubuntu Apport (2007), Apple Newton (1993), CellWriter (2007), HP-150 (1983), `fortune` (Unix V7, 1979), Talking Moose (Mac, 1986), AmigaOS Exec in 68000 assembly (1985).*
 
+## 3f. The Brain and DreamCatcher as a personal helper (added 16 December 2026)
+
+Motto: **"Learns with you, not for you."** The Brain is local memory and rules, not a chatbot and not cloud AI; free conversation only through the Neo assistant (668 to 672). Full description: [BRAIN.md](BRAIN.md).
+
+- **1.0**: DreamCatcher Notes instead of the Notes widget, Win+D from anywhere (step 821).
+- **1.1**: the Brain and the *What I know about you* page (816), "Neo, do" with a plan before execution (817), "Show me how" (818), Conversation and Worksheets (819), "You first" help ladder (820), encrypted Brain state (822), sync with Android, iPhone, Windows, Linux and macOS over open protocols (823), Move to a new phone (824), NeoGenie (825), IFF and Neo objects with links (826, 827), `neo-newton.library` (829), motto and SDK (830, 831).
+- **1.2**: NeoGenie with free description (825) and a datatype that draws itself in 2.5D and 3D (828), in synergy with the Room and Space (789 to 805).
+
 ## 4. Performance on today's hardware (estimate)
 
 NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist today. Three machines are the yardstick: a **Raspberry Pi 5** as the minimum, an **AMD Zen 2** PC as the reference, and an **Intel Core 10th generation** PC as its Intel equivalent.

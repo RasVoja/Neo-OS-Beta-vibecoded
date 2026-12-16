@@ -12,7 +12,7 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 - **Dokumenti su pravi čvorovi.** Prevucite fajl iz Ormara na tablu i on je povezan, ne kopiran; preimenujete ili premestite fajl, a tabla ga i dalje nalazi (preko Traži, lokalnog indeksa). Dvoklik ga otvara u njegovom programu, preko Neo Razvodnika ([PLAN9.sr.md](PLAN9.sr.md)).
 - **Od mape do sadržaja do zadataka.** Ista tabla se vidi kao mapa uma, kao sadržaj (koji Pero otvara kao kostur dokumenta) ili kao spisak zadataka u tri kolone: *Za uraditi*, *U toku*, *Gotovo*. Čvor postaje zadatak jednim tasterom.
 - **Pratilac toka rada.** Tabla može imati korake („Istraživanje › Nacrt › Pregled › Slanje”). DreamCatcher pokazuje na kom ste koraku, šta je još otvoreno i nudi Blok (šablon) za sledeći korak. Bez napadnih rokova: Dijana pomene otvoren korak najviše jednom dnevno, i to samo ako ste je zamolili.
-- **Brzo hvatanje.** Kombinacija tastera odasvud (Neo + D) otvara mali prozor: otkucajte ili izgovorite ideju, ona pada na tablu „Prijemno” i čeka da je rasporedite.
+- **Brzo hvatanje.** Kombinacija tastera odasvud (Win+D) otvara mali prozor: otkucajte ili izgovorite ideju, ona pada na tablu „Prijemno” i čeka da je rasporedite.
 - **Zajedno na lokalnoj mreži.** Dva ili više NBPOS računara u istoj kući ili učionici mogu da otvore jednu tablu i menjaju je u isto vreme, svako sa svojim obojenim pokazivačem, bez naloga i bez servera na internetu (vidi [TOGETHER.sr.md](TOGETHER.sr.md)).
 - **Običan format fajla.** Tabla je folder sa jednim tekstualnim fajlom (čvorovi i veze) i njenim slikama, pa je Vremeplov, Hronos i `p9fs` tretiraju kao svaki drugi folder; izvoz u OPML, Markdown, FreeMind `.mm`, PNG, SVG i PDF.
 
@@ -30,6 +30,10 @@ Ime je radno; provera žiga dolazi pre izdanja (nekoliko proizvoda već koristi 
 ## Od mape do programa (dodato 30. novembra 2026)
 
 **Napravi program od ove mape** pretvara tablu u kostur Neo BASIC programa: središnji čvor je program, čvorovi deca postaju procedure sa beleškama kao komentarima, čvorovi označeni sa *Kad*, *Pitaj*, *Prikaži*, *Ponavljaj* ili *Biraj* postaju događaji i komande, slike i zvuci na čvorovima postaju redovi `USE`, a tabla toka rada postaje mala mašina stanja. Radi i obrnuto: Neo BASIC pokazuje svaki program kao mapu, a redovi napisani rukom se nikad ne prepisuju. U Dečjoj sobi mapa od slika postaje blokovi. Pravila i zasluge (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.sr.md](NEO-BASIC.sr.md), odeljak 11 (M1 do M6); korak kodiranja 517.
+
+## Mozak, Beleške i Radni listovi (dodato 16. decembra 2026)
+
+DreamCatcher postaje radni prostor Mozga: Beleške umesto Notes widgeta (korak 821, 1.0), panel Razgovor i Radni listovi (819), Zadatak i „Neo, uradi” (791, 817), „Pokaži mi kako” (818), NeoGenie (825) i veze objekata (827), sve bez AI-ja iz oblaka. Vidi [BRAIN.sr.md](BRAIN.sr.md).
 
 ## Zasnovano na
 
