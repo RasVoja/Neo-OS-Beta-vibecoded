@@ -598,6 +598,28 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4as. The state save, the three-finger salute held 2 seconds, Prefs, the tester's desk (12 December 2026, steps 697, 698, 699, 691)
+
+Start the **installed** Neo, updated with `neo-update.tar` (S-165) by item 13 first (Neo menu › *Update Neo from a flash stick*). The state is written to the Neo partition (`DH0:state/`). Write down the BitLocker recovery key first. Takes about 20 minutes. The same list is in Neo: `TESTER TASKS`, and `TESTER PASS <n>`, `TESTER EXPORT` write your marks as Markdown.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Press Ctrl+Alt+Del briefly and let go | Nothing happens; BOOTLOG salute says "let go too soon" |
+| 2 | Hold Ctrl+Alt+Del for 2 to 3 seconds, then let go | "State saved to DH0:state/...", then the warm restart; after the start "Picking up where you left off (restart...)" |
+| 3 | Hold Shift + left Alt + right Alt for 2 seconds | The same as task 2 |
+| 4 | SET probe yes, CD RAM:, then Neo menu › Restart Neo | After the restart SET shows probe = yes and the prompt is on RAM: |
+| 5 | STATE | Automatic snapshot every 5 minutes, the snapshots in DH0:state/ |
+| 6 | STATE AUTO 1, wait 2 minutes, switch the power off with the button, then on | "Picking up where you left off (automatic snapshot...)" and "After a power cut" |
+| 7 | Neo menu › Shut down, then switch on | A clean start: no "Picking up where you left off" line |
+| 8 | Left Shift + right Shift + Esc | Hard reset at once, nothing saved (the bail-out) |
+| 9 | Neo menu › Prefs | Neo DOS shows PREFS: look, sound, network, language, effects, accessibility, start |
+| 10 | PREFS ADVANCED, then PREFS FIND sound | Advanced Prefs with the hard reset (RESTART FULL) and RAD: as an experiment; the search finds Sound |
+| 11 | TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT | The list of these tasks; the file tester-results.md on the stick (USB0:) or DH0: |
+| 12 | TESTER REPORT a test report | The file neo-bug-report.md with the end of the boot log |
+| 13 | INSTALL UPDATE FLASH (Neo menu › Update Neo from a flash stick) | The installed Neo gets S-165 without losing your files |
+
+Same as a list: 1) short Ctrl+Alt+Del does nothing; 2) Ctrl+Alt+Del held: state saved, warm restart, picking up (photo); 3) Shift+Alt+Alt held; 4) SET and CD come back after Restart; 5) STATE; 6) power cut: back to the last snapshot (photo); 7) Shut down: clean start; 8) Shift+Shift+Esc at once; 9) Neo menu › Prefs; 10) PREFS ADVANCED, PREFS FIND; 11) TESTER, EXPORT; 12) TESTER REPORT; 13) INSTALL UPDATE FLASH.
+
 ## 4ar. Fixes from the S-163 test, and the update from the Neo menu (12 December 2026)
 
 **Item 1 writes to your disk** (only `\EFI\neo\`). Write down the BitLocker recovery key first. Takes about 10 minutes.

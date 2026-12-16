@@ -598,6 +598,28 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4as. Snimanje stanja, tri prsta koja se drže 2 sekunde, Podešavanja, Testerski sto (12. decembar 2026, koraci 697, 698, 699, 691)
+
+Pokreni **instalirani** Neo, prvo osvežen sa `neo-update.tar` (S-165) kroz zadatak 13 (Neo meni › *Osveži Neo sa fleša*). Stanje se piše na Neo particiju (`DH0:state/`). Prvo zapiši BitLocker ključ za oporavak. Traje oko 20 minuta. Ista lista je i u Neo-u: `TESTER TASKS`, a `TESTER PASS <n>` i `TESTER EXPORT` pišu tvoje oznake u Markdown.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Ctrl+Alt+Del pritisni kratko i pusti | Ništa se ne dešava; BOOTLOG salute kaže "let go too soon" |
+| 2 | Ctrl+Alt+Del drži 2 do 3 sekunde, pa pusti | "State saved to DH0:state/...", pa topli restart; posle starta "Nastavljaš gde si stao (restart...)" |
+| 3 | Shift + levi Alt + desni Alt drži 2 sekunde | Isto kao zadatak 2 |
+| 4 | SET probni da, CD RAM:, pa Neo meni › Ponovo pokreni Neo | Posle restarta SET pokazuje probni = da, a prompt je na RAM: |
+| 5 | STATE | Automatski snimak na svakih 5 minuta, spisak snimaka u DH0:state/ |
+| 6 | STATE AUTO 1, sačekaj 2 minuta, ugasi struju dugmetom, pa upali | "Nastavljaš gde si stao (automatski snimak...)" i "Posle nestanka struje" |
+| 7 | Neo meni › Laku noć, pa upali | Čist start: nema reda "Nastavljaš gde si stao" |
+| 8 | Levi Shift + desni Shift + Esc | Tvrdi reset odmah, ništa se ne snima (izlaz u nuždi) |
+| 9 | Neo meni › Podešavanja | Neo DOS pokazuje PREFS: izgled, zvuk, mreža, jezik, efekti, pristupačnost, start |
+| 10 | PREFS ADVANCED, pa PREFS FIND zvuk | Napredna podešavanja sa tvrdim resetom (RESTART FULL) i RAD: kao eksperiment; pretraga nalazi Zvuk |
+| 11 | TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT | Lista ovih zadataka; fajl tester-results.md na stiku (USB0:) ili DH0: |
+| 12 | TESTER REPORT probna prijava | Fajl neo-bug-report.md sa krajem boot loga |
+| 13 | INSTALL UPDATE FLASH (Neo meni › Osveži Neo sa fleša) | Instalirani Neo dobija S-165 bez brisanja tvojih fajlova |
+
+Isto kao spisak: 1) kratko Ctrl+Alt+Del ne radi ništa; 2) Ctrl+Alt+Del držan: stanje sačuvano, topli restart, nastavljaš (slika); 3) Shift+Alt+Alt držan; 4) SET i CD se vraćaju posle Restarta; 5) STATE; 6) nestanak struje: nazad na poslednji snimak (slika); 7) Laku noć: čist start; 8) Shift+Shift+Esc odmah; 9) Neo meni › Podešavanja; 10) PREFS ADVANCED, PREFS FIND; 11) TESTER, EXPORT; 12) TESTER REPORT; 13) INSTALL UPDATE FLASH.
+
 ## 4ar. Popravke iz testa S-163 i osvežavanje iz Neo menija (12. decembar 2026)
 
 **Stavka 1 piše na tvoj disk** (samo `\EFI\neo\`). Prvo zapiši BitLocker ključ za oporavak. Traje oko 10 minuta.

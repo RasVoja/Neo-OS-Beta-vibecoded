@@ -103,11 +103,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 19 files"
+expect "Boot image at 0x[0-9a-f]*: 21 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (19 files"
+expect "Self-test: boot image ok (21 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 18 files whole (SHA-256), read only."
+expect "^System volume: 20 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS Lite boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -163,10 +163,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *19 files"
+expect "  BOOT:  *21 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
-expect "19 files on BOOT:"
+expect "21 files on BOOT:"
 expect "Neo Boing Platinum OS Lite boot image"
 expect "Neo Boing Platinum OS Lite disk DH0:"
 expect "DH0:> crash"
@@ -1169,7 +1169,7 @@ input=""
 expect "^Look: Ja volim Srbiju (I love Serbia) (Win+L switches it at once)"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 19"
+expect "^Фајлова на BOOT: 21"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -1406,9 +1406,10 @@ input=""
 [ "$status" -eq 0 ] || fail "RESET: exit status $status, expected 0 (a reset)"
 expect "Neo DOS ended (code 0)"
 expect "^Restarting."
-# Ctrl+Amiga+Amiga: Ctrl with both Win keys on a USB keyboard restarts at once.
+# Ctrl+Amiga+Amiga: Ctrl with both Win keys on a USB keyboard, held 2.5 s
+# (step 697: the salute is held 2 seconds and saves the state first).
 extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "{sendkey ctrl-meta_l-meta_r}" &
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey ctrl-meta_l-meta_r 2500}" &
 keys=$!
 boot "neo.shell neo.restart=bios"
 wait $keys || true
@@ -1418,7 +1419,7 @@ expect "Soft reset (keyboard)."
 # Shift + left Alt + right Alt (the owner's soft reset, 2 December 2026):
 # on a USB keyboard and on the PS/2 one (through the keyboard service).
 extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift_r-alt-alt_r}" &
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift_r-alt-alt_r 2500}" &
 keys=$!
 boot "neo.shell neo.restart=bios"
 wait $keys || true
@@ -1426,13 +1427,89 @@ extra=""
 [ "$status" -eq 0 ] || fail "Shift+Alt+Alt (USB): exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift-alt-alt_r}" &
+python3 scripts/sendkeys.py "$sock" 4 "{sendkey shift-alt-alt_r 2500}" &
 keys=$!
 boot "neo.shell neo.restart=bios"
 wait $keys || true
 extra=""
 [ "$status" -eq 0 ] || fail "Shift+Alt+Alt (PS/2): exit status $status, expected 0 (a reset)"
 expect "Soft reset (keyboard)."
+
+# Steps 697 and 698: the state save. The salute held 2.5 s on the USB
+# keyboard asks Neo DOS to save the state first (ENV:, aliases, the
+# volume, the lines typed) to DH0:state/, then the OS reset; the next
+# start picks up where it was left.
+fresh_disk
+extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
+input='set kept yes\rcd ram:\r'
+python3 scripts/sendkeys.py "$sock" 5 "{sendkey ctrl-alt-delete 2500}" &
+keys=$!
+boot "neo.shell neo.restart=bios"
+wait $keys || true
+extra=""
+input=""
+[ "$status" -eq 0 ] || fail "salute with state save: exit status $status, expected 0 (a reset)"
+expect "Three-finger salute: hold it for 2 seconds (it saves the state first)..."
+expect "^Soft reset (keyboard): asking Neo DOS to save the state first."
+expect "^State saved to DH0:state/ (1 setting, 0 programs, 2 lines typed); now the OS reset."
+expect "^Restarting."
+input='set\rstate\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "state restore: exit status $status, expected 33"
+expect "^Picking up where you left off (restart, [0-9:]* UTC): 1 setting, 0 programs, 2 lines typed."
+expect "^kept = yes"
+expect "^RAM:"
+expect "^  DH0:state/snap-a  #1 "
+# Shut down (ENDCLI) is a clean end: the snapshots go.
+input='state\rendcli\r'
+boot "neo.shell"
+grep -q "^Picking up where you left off" "$log" && fail "a clean end still brought the state back"
+expect "^  No state snapshots (STATE SAVE makes one)."
+# A short press does nothing (a slip of the hand).
+input=""
+extra="-device qemu-xhci -device usb-kbd -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 5 "{sendkey ctrl-alt-delete}{sleep 1}endcli\r" &
+keys=$!
+boot "neo.shell neo.restart=bios"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "short salute: exit status $status, expected 33 (no reset)"
+expect "Three-finger salute let go too soon"
+grep -q "^Soft reset (keyboard)" "$log" && fail "a short salute restarted"
+# The automatic snapshot (step 698, a beat a second here) and a power
+# cut (QEMU quits): the next start is back where it was.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+input='set kept power\r'
+python3 scripts/sendkeys.py "$sock" 10 "{quit}" &
+keys=$!
+boot "neo.shell neo.statetick=1"
+wait $keys || true
+extra=""
+input='set\rstate\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "after a power cut: exit status $status, expected 33"
+expect "^Picking up where you left off (automatic snapshot, [0-9:]* UTC): 1 setting"
+expect "^After a power cut: the last automatic snapshot came back. STATE FORGET starts clean."
+expect "^kept = power"
+expect "^If the power goes out, you are 5 minutes back where you left off."
+# Step 699: Prefs and Advanced Prefs with one search; step 691: the
+# tester's desk.
+input='prefs\rprefs advanced\rprefs find zvuk\rtester\rtester tasks\rtester pass 1\rtester fail 2\rtester export\rtype dh0:tester-results.md\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "PREFS and TESTER: exit status $status, expected 33"
+expect "^Prefs (the everyday ones; PREFS ADVANCED for the rest, PREFS FIND <word> searches both):"
+expect "^  Effects: Off, Calm, Full: -  (EFFECTS OFF|CALM|FULL)"
+expect "^Advanced Prefs (everything that is not everyday; PREFS for the everyday ones):"
+expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shift+Esc)"
+expect "^  RAD: in memory (experiment)"
+expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
+expect "^Tester's desk"
+expect "^  This ISO's test tasks: 13 (TESTER TASKS)"
+expect "^  1. \[-\] Press Ctrl+Alt+Del briefly"
+expect "^Task 2: Failed"
+expect "^Written to DH0:tester-results.md"
+expect "^| 1 | Press Ctrl+Alt+Del briefly and let go | .* | Passed |"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
@@ -1718,7 +1795,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 18 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 20 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"

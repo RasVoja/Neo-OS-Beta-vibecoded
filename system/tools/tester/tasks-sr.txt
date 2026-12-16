@@ -1,0 +1,14 @@
+# NBPOS S-165: snimanje stanja, tri prsta, Podešavanja, Testerski sto
+1 | Ctrl+Alt+Del pritisni kratko i pusti | Ništa se ne dešava; BOOTLOG salute kaže "let go too soon"
+2 | Ctrl+Alt+Del drži 2 do 3 sekunde, pa pusti | "State saved to DH0:state/...", pa topli restart; posle starta "Nastavljaš gde si stao (restart...)"
+3 | Shift + levi Alt + desni Alt drži 2 sekunde | Isto kao zadatak 2
+4 | SET probni da, CD RAM:, pa Neo meni › Ponovo pokreni Neo | Posle restarta SET pokazuje probni = da, a prompt je na RAM:
+5 | STATE | Automatski snimak na svakih 5 minuta, spisak snimaka u DH0:state/
+6 | STATE AUTO 1, sačekaj 2 minuta, ugasi struju dugmetom, pa upali | "Nastavljaš gde si stao (automatski snimak...)" i "Posle nestanka struje"
+7 | Neo meni › Laku noć, pa upali | Čist start: nema reda "Nastavljaš gde si stao"
+8 | Levi Shift + desni Shift + Esc | Tvrdi reset odmah, ništa se ne snima (izlaz u nuždi)
+9 | Neo meni › Podešavanja | Neo DOS pokazuje PREFS: izgled, zvuk, mreža, jezik, efekti, pristupačnost, start
+10 | PREFS ADVANCED, pa PREFS FIND zvuk | Napredna podešavanja sa tvrdim resetom (RESTART FULL) i RAD: kao eksperiment; pretraga nalazi Zvuk
+11 | TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT | Lista ovih zadataka; fajl tester-results.md na stiku (USB0:) ili DH0:
+12 | TESTER REPORT probna prijava | Fajl neo-bug-report.md sa krajem boot loga
+13 | INSTALL UPDATE FLASH (Neo meni › Osveži Neo sa fleša) | Instalirani Neo dobija S-165 bez brisanja tvojih fajlova

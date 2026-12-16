@@ -62,6 +62,8 @@ After the S-164 test the owner decided: *"Three fingers stay, but they are also 
 
 Switching the power off without the state save still loses what was not saved since the last snapshot. Full description in [ROADMAP-1.0.md](ROADMAP-1.0.md), group 3.
 
+**Built (12 December 2026):** the salute held 2 s, the save request first and the OS reset after it, the snapshot every 5 minutes with two slots, `STATE`; tested in QEMU, real PC in [REAL-PC-TEST.md](REAL-PC-TEST.md) 4as.
+
 ## Test
 
 A CI boot test that writes to `RAD:`, restarts through Fortress, and reads the content back, in QEMU with BIOS and with UEFI. **Done for BIOS (PVH) boots** in `scripts/test-boot-x86_64.sh`: two files to `RAD:`, `RESTART`, both come back; one deleted (into RAD:'s Bin), `RESTART` again, the file and the Bin come back. UEFI follows with the ISO test.

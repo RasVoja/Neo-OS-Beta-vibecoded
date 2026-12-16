@@ -105,4 +105,6 @@ Said plainly, so the table above is not read as a promise:
 
 Sources for Windows and Linux figures (to be checked again before printing): Microsoft, *Windows 11 specifications and system requirements*; Ubuntu, *Ubuntu Desktop system requirements*; Fedora, *Fedora Workstation hardware overview*.
 
+**What comes in the box, tool by tool** (Neo 1.0, 1.1 and 1.2 against a basic install of Windows 11, macOS 27 and Ubuntu 26.04, every claim with a source): [IN-THE-BOX.md](IN-THE-BOX.md).
+
 See also: [NEO-ZEN.md](NEO-ZEN.md), [FEATURES.md](FEATURES.md) section 4, [STATUS.md](STATUS.md).
