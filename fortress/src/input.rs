@@ -190,6 +190,18 @@ pub static DESK_KEYS: AtomicU64 = AtomicU64::new(0);
 /// DOS ends, the machine restarts instead of switching off.
 pub static RESTART: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
+/// The state snapshot's beat (step 698): every this many seconds the timer
+/// puts byte 0x1F into the console input; Neo DOS counts the beats and
+/// writes its snapshot when its own interval (5 minutes by default) is
+/// up. `neo.statetick=N` on the command line changes it (tests); 0 = off.
+pub static STATE_TICK_SECS: AtomicU64 = AtomicU64::new(60);
+/// The byte of that beat.
+pub const STATE_BEAT: u8 = 0x1F;
+/// "A restart was asked for: save the state, then end" (step 697): the
+/// Neo menu's Restart and the three-finger salute put it into the console
+/// input instead of Ctrl+D, which Shut down still uses (a clean end).
+pub const STATE_RESTART: u8 = 0x1E;
+
 /// Bytes typed on any keyboard (not the serial line), for `USB` and tests.
 pub static KEYS_TYPED: AtomicU64 = AtomicU64::new(0);
 

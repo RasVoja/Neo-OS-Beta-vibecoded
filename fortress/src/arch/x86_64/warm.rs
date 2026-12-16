@@ -48,6 +48,10 @@ pub fn remember(info: &pvh::BootInfo) -> Option<&'static str> {
         if w == "neo.restart=bios" {
             FIRMWARE.store(true, Ordering::Relaxed);
         }
+        // The state snapshot's beat in seconds (step 698, tests).
+        if let Some(n) = w.strip_prefix("neo.statetick=").and_then(|n| n.parse::<u64>().ok()) {
+            crate::input::STATE_TICK_SECS.store(n, Ordering::Relaxed);
+        }
         if let Some(n) = w.strip_prefix("neo.warm=") {
             warm = n.parse::<usize>().ok();
         }

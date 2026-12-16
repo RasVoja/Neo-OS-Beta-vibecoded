@@ -3687,3 +3687,16 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 
 - The owner, 11 December 2026: *"the GUI feels a bit rough for today's standards"*. Details and Inspired by in [ROADMAP-1.0.md](ROADMAP-1.0.md) and [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K41.
 - Next free step number: 697.
+
+## The state save, Prefs and the tester's desk (12 December 2026, steps 697, 698, 699, 691)
+
+| Step | What is built | Code |
+| --- | --- | --- |
+| 697 | The three-finger salute (Ctrl+Alt+Del, Shift+Alt+Alt, Ctrl+Win+Win, Ctrl+Win+Esc) is held 2 s; it asks Neo DOS to save the state (`DH0:state/`) and only then the warm OS reset; held again after 10 s without an answer it restarts anyway. Neo menu *Restart* and `RESTART` save too; Shut down is a clean end. The hard reset (Shift+Shift+Esc) stays at once, nothing saved | `fortress/src/reset.rs`, `input::STATE_RESTART`, `user/neodos/src/state.rs` |
+| 698 | A snapshot every 5 minutes (a beat from the kernel's timer each minute, `neo.statetick=N` for tests), two slots with CRC-32, back after a power cut; `STATE`, `STATE SAVE`, `STATE FORGET`, `STATE AUTO` | `sched::timer_tick`, `state.rs` |
+| 699 | `PREFS`, `PREFS ADVANCED`, `PREFS FIND`; Neo menu row *Prefs* instead of *Restart the computer*; pull-down Neo › Prefs, Advanced Prefs | `user/neodos/src/prefs.rs`, `user/display/src/main.rs` |
+| 691 | `TESTER`, `TESTER TASKS`, `PASS`, `FAIL`, `SKIP`, `EXPORT`, `REPORT`; the ISO's list in `BOOT:tools/tester/` | `user/neodos/src/tester.rs`, `system/tools/tester/` |
+
+- Tested in QEMU (boot tests: the salute held and short, the state back after the restart, the clean end, a power cut after the automatic snapshot, PREFS and TESTER). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4as.
+- About 470 h (697 200, 698 120, 699 80, 691 70).
+- Next free step number: 700.
