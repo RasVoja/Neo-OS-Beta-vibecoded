@@ -241,52 +241,58 @@ bezbedno pokretanje, opširno pokretanje, prethodni sistem, <em>poslednji
 put kad je radilo</em></td>
 </tr>
 <tr class="odd">
+<td>757</td>
+<td>Meni za start Neo loader-a kao GRUB: spisak sa trakom, strelice,
+Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja
+kao stavke (urađeno 16. decembra 2026, vidi dole)</td>
+</tr>
+<tr class="even">
 <td>235</td>
 <td>Neo uređivač pokretanja: <code>S:Startup-Sequence</code> i
 <code>S:User-Startup</code>, sekunde po redu, uključi i isključi,
 pokreni kasnije, istorija</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>236</td>
 <td>Stack &amp; Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa
 Projektima</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>237</td>
 <td>Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i
 Linux kutiju, srpski <code>locl</code> oblici</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>238</td>
 <td>Poseban ekran: zahtev za ekran u Neo Kit-u, koriste ga Arkada i
 NeoFilm, uz povlačenje ekrana</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>239</td>
 <td>Most za skripte: <code>ADDRESS</code> u Neo DOS-u, Lua veza sa Lux
 portovima, pitanje Brave</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>240</td>
 <td><em>Gledaj me</em> snimač za Lux skripte</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>241</td>
 <td>Mrežno štampanje: pronalaženje IPP Everywhere i AirPrint štampača,
 ikone <code>PRT:</code>, deljenje USB štampača, red štampanja
 odeljenja</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>242</td>
 <td>Unija foldera u Ormaru Pro (oznaka slojeva, <em>Prikaži
 slojeve</em>) i pogled po programu u Bravi</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>243</td>
 <td>Neo mrežni disk: pronalaženje na kućnoj mreži, <code>p9fs</code>
 montiran kao ikona diska, SMB kao rezerva</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>244</td>
 <td>Neo Starter Pack: pitanja pri prvom pokretanju, paketi iz Riznice,
 moto ili koan</td>
@@ -302,6 +308,61 @@ href="PLAN9.sr.html">PLAN9.sr.md</a>.</p>
 <p><strong>Jedinstvena funkcija 21</strong> (<a
 href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a>): pokretanje
 sistema koje možeš da pročitaš, izmeniš i vratiš.</p>
+<h2 id="meni-za-start-kao-grub-korak-757-16-decembar-2026">Meni za start
+kao GRUB (korak 757, 16. decembar 2026)</h2>
+<p>Vlasnik, 12. decembar 2026: <em>"Ukini Windows boot iz Neo menija,
+samo može da napravi gluposti. Zameni sa Restartuj PC, ne idi u Neo.
+Uradi meni slično GRUB-u, a ne samo kao tastere (može da ostane i
+to)."</em> Urađeno:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Pre</th>
+<th>Sada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Meni za start Neo loader-a (instalirani Neo, Secure Boot stik)</td>
+<td>redovi 1 do 4, samo tasteri sa brojevima</td>
+<td>okvir sa stavkama i <strong>svetla traka</strong> na izabranoj;
+<strong>strelice gore i dole, Home, End</strong> je pomeraju,
+<strong>Enter</strong> pokreće, <strong>1 do 6</strong> i dalje odmah
+pokreću stavku</td>
+</tr>
+<tr class="even">
+<td>Odbrojavanje i podrazumevana stavka</td>
+<td>10 s, bilo koji taster zaustavlja</td>
+<td>isto; red ispod okvira kaže koja stavka kreće i za koliko sekundi, a
+posle tastera <em>Count stopped</em></td>
+</tr>
+<tr class="odd">
+<td>Stavke</td>
+<td>Neo, samo tekst, samoprovera, Windows</td>
+<td>Neo, samo tekst, samoprovera, <strong>Neo sa restartom kroz
+BIOS</strong> (kao 4. stavka GRUB-a), Windows (kad je na disku),
+<strong>UEFI podešavanja firmvera (BIOS)</strong> (kao GRUB
+<code>fwsetup</code>, kad ih firmver nudi)</td>
+</tr>
+<tr class="even">
+<td>Traka menija › Neo</td>
+<td><em>Restartuj u Windows</em></td>
+<td><strong>Restartuj računar (kroz BIOS)</strong>:
+<code>RESTART FULL</code>, bez toplog skoka u Neo; računar dolazi do
+menija za start, gde je Windows jedna stavka.
+<code>DUALBOOT WINDOWS</code> ostaje u Neo DOS-u za one koji ga
+žele</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: GRUB 2 meni (GNU, 2009), rEFInd (Roderick W. Smith,
+2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Srpski ugao:
+red sa uputstvom ispod okvira je na engleskom i srpskom. Kod:
+<code>loader/src/main.rs</code>, <code>user/display/src/main.rs</code>;
+test: <code>scripts/test-usb-x86_64.sh</code> (dole, dole, Enter bira
+samoproveru). Pravi računar: <a
+href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a> 4at.</p>
 <h2 id="iz-os-9-dodato-29-novembra-2026">Iz OS-9 (dodato 29. novembra
 2026)</h2>
 <p><strong>OS-9</strong> firme Microware (sa Motorolom, za 6809, 1979;

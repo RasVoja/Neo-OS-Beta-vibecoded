@@ -32,6 +32,7 @@ Posle koraka 232 ([INSTALLER.sr.md](INSTALLER.sr.md)):
 | --- | --- |
 | 233 | AxRT kao zaseban program; tri AROS programa prevedena i pokrenuta u Neo prozorima (osnovni Lite, posle Linux kutije) |
 | 234 | Meni pri pokretanju: provera držanog tastera na uvodnoj slici, bezbedno pokretanje, opširno pokretanje, prethodni sistem, *poslednji put kad je radilo* |
+| 757 | Meni za start Neo loader-a kao GRUB: spisak sa trakom, strelice, Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja kao stavke (urađeno 16. decembra 2026, vidi dole) |
 | 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija |
 | 236 | Stack & Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa Projektima |
 | 237 | Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i Linux kutiju, srpski `locl` oblici |
@@ -46,6 +47,19 @@ Posle koraka 232 ([INSTALLER.sr.md](INSTALLER.sr.md)):
 Oko **22 čovek-meseca** novog posla: AxRT 6, meni pri pokretanju 1, uređivač pokretanja 1,5, Stack & Tile 2, fontovi 1,5, posebni ekrani 1,5, most za skripte i Gledaj me 3, mrežno štampanje 2, pogled na uniju 1, mrežni disk 1, Starter Pack 1,5. Samo montiranje unije, pogled po programu i `p9fs` ostaju računati u [PLAN9.sr.md](PLAN9.sr.md).
 
 **Jedinstvena funkcija 21** ([UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md)): pokretanje sistema koje možeš da pročitaš, izmeniš i vratiš.
+
+## Meni za start kao GRUB (korak 757, 16. decembar 2026)
+
+Vlasnik, 12. decembar 2026: *"Ukini Windows boot iz Neo menija, samo može da napravi gluposti. Zameni sa Restartuj PC, ne idi u Neo. Uradi meni slično GRUB-u, a ne samo kao tastere (može da ostane i to)."* Urađeno:
+
+| Šta | Pre | Sada |
+| --- | --- | --- |
+| Meni za start Neo loader-a (instalirani Neo, Secure Boot stik) | redovi 1 do 4, samo tasteri sa brojevima | okvir sa stavkama i **svetla traka** na izabranoj; **strelice gore i dole, Home, End** je pomeraju, **Enter** pokreće, **1 do 6** i dalje odmah pokreću stavku |
+| Odbrojavanje i podrazumevana stavka | 10 s, bilo koji taster zaustavlja | isto; red ispod okvira kaže koja stavka kreće i za koliko sekundi, a posle tastera *Count stopped* |
+| Stavke | Neo, samo tekst, samoprovera, Windows | Neo, samo tekst, samoprovera, **Neo sa restartom kroz BIOS** (kao 4. stavka GRUB-a), Windows (kad je na disku), **UEFI podešavanja firmvera (BIOS)** (kao GRUB `fwsetup`, kad ih firmver nudi) |
+| Traka menija › Neo | *Restartuj u Windows* | **Restartuj računar (kroz BIOS)**: `RESTART FULL`, bez toplog skoka u Neo; računar dolazi do menija za start, gde je Windows jedna stavka. `DUALBOOT WINDOWS` ostaje u Neo DOS-u za one koji ga žele |
+
+Inspired by: GRUB 2 meni (GNU, 2009), rEFInd (Roderick W. Smith, 2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Srpski ugao: red sa uputstvom ispod okvira je na engleskom i srpskom. Kod: `loader/src/main.rs`, `user/display/src/main.rs`; test: `scripts/test-usb-x86_64.sh` (dole, dole, Enter bira samoproveru). Pravi računar: [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4at.
 
 ## Iz OS-9 (dodato 29. novembra 2026)
 

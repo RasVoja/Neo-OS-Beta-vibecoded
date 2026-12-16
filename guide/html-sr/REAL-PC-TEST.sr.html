@@ -2274,6 +2274,84 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4at-meni-za-start-kao-grub-i-nema-više-windows-a-u-neo-meniju-16-decembar-2026-korak-757">4at.
+Meni za start kao GRUB, i nema više Windows-a u Neo meniju (16. decembar
+2026, korak 757)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut iz Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Uključi računar (Neo prvi) i sačekaj</td>
+<td>Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla
+traka), <em>"Neo Boing Platinum OS Lite" starts in 10 s.</em> odbrojava;
+posle 10 s Neo se sam pokreće; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Restartuj, pritisni jednom <strong>strelicu dole</strong></td>
+<td>Traka prelazi na <em>Neo, text only</em>; red kaže <em>Count
+stopped: choose with ↑ ↓ and press Enter.</em> i ništa se ne pokreće
+samo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Nekoliko puta <strong>gore</strong>, <strong>dole</strong>,
+<strong>Home</strong>, <strong>End</strong>, pa <strong>Enter</strong>
+na prvoj stavci</td>
+<td>Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku
+pod trakom</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restartuj, pritisni <strong>2</strong></td>
+<td>Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje
+rade)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Restartuj, strelicama i Enterom izaberi <em>Windows (on this PC's
+disk)</em></td>
+<td>Pokreće se Windows (BitLocker jednom može da traži ključ)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Restartuj, izaberi <em>UEFI firmware settings (BIOS)</em></td>
+<td>Računar se restartuje pravo u ASRock UEFI podešavanja; izađi sa
+<em>Exit without saving</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>U Neu: traka menija › Neo</td>
+<td><strong>Nema više</strong> <em>Restartuj u Windows</em>; na njenom
+mestu <em>Restartuj računar (kroz BIOS)</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Klikni <em>Restartuj računar (kroz BIOS)</em></td>
+<td>Neo DOS pokreće <code>RESTART FULL</code>: računar ide kroz BIOS
+(bez toplog skoka u Neo) i staje u meniju za start iz zadatka 1</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) meni za start sa trakom i odbrojavanjem 10 s
+(slika); 2) strelica dole zaustavlja odbrojavanje; 3) gore, dole, Home,
+End, Enter; 4) taster 2 i dalje pokreće samo tekst; 5) Windows iz
+menija; 6) podešavanja firmvera iz menija; 7) nema <em>Restartuj u
+Windows</em> u Neo meniju; 8) <em>Restartuj računar</em> ide kroz BIOS
+do menija za start.</p>
+<h2
 id="4as-snimanje-stanja-tri-prsta-koja-se-drže-2-sekunde-podešavanja-testerski-sto-12-decembar-2026-koraci-697-698-699-691">4as.
 Snimanje stanja, tri prsta koja se drže 2 sekunde, Podešavanja,
 Testerski sto (12. decembar 2026, koraci 697, 698, 699, 691)</h2>
@@ -2705,8 +2783,8 @@ provereno na Windowsu 10 ni 11: slikaj svaki red molim te.</strong>
 </tr>
 <tr class="odd">
 <td>13</td>
-<td>Nazad u Neu: <code>DUALBOOT WINDOWS</code> (ili Neo › <em>Restartuj
-u Windows</em>)</td>
+<td>Nazad u Neu: <code>DUALBOOT WINDOWS</code> u Neo DOS-u (od koraka
+757 više nije u Neo meniju; Windows je stavka menija za start)</td>
 <td><em>Sledeći start jednom: Windows</em>; računar jednom startuje
 Windows, pa je Neo opet prvi</td>
 </tr>

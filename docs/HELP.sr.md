@@ -103,6 +103,23 @@ Strane koje olakšavaju prelaz: pokazuju **šta je isto, šta je drugačije i gd
 | 368 | Strane *Ako prelazite sa…* za Windows, macOS, Linux, AmigaOS/MorphOS/AROS, QL/Spectrum/Commodore, konzole i retke računare, SR i EN, sa tabelama tastera |
 | 369 | Videi iz promo sekcije u pomoći (bez mreže), paketi pomoći kroz Obnovu, spisak za pregled na svakom izdanju, *Ova strana nije pomogla* |
 
+## Uputstva po verzijama (koraci 733 do 737, dodato 12. decembra 2026)
+
+Vlasnik je rekao da (12. decembar 2026) za uputstva za svaki program, u tri faze. Koriste tri sloja odozgo i jedan izvor; koraci 366 do 369 ostaju kakvi jesu.
+
+| Verzija | Korak | Šta korisnik dobija | Gde | Oko |
+| --- | --- | --- | --- | --- |
+| 1.0 | 733 | Kratka strana pomoći u svakom programu koji ide u izdanje, SR i EN: šta je, na čemu je zasnovan, prve tri stvari, tasteri | F1, pull-down Pomoć › Ovaj program, Neo DOS `HELP <program>` | 2 č-m |
+| 1.0 | 734 | Pisano uputstvo za radnu površinu i osnovne programe, HTML i PDF, SR i EN, umesto beta priručnika | Pomoć › Uputstvo, Neo DOS `MANUAL`, `guide/`, Neo folder | 2 č-m |
+| 1.1 | 735 | Puno uputstvo za svaki program: Uputstvo i Priručnik za svaki program | Pomoć › Uputstvo za ovaj program, `MANUAL <program>` | 6 č-m |
+| 1.1 | 736 | Poglavlja za pro paket (korak 728) i osvežavanje uz svako najnovije upstream izdanje (korak 732), sa stranom *Šta je novo* | isto | 1,5 č-m, pa oko 0,2 č-m po izdanju |
+| 1.2 | 737 | Interaktivni tutorijali u programima: lekcije u pravom prozoru sa "Pokaži mi", kopija za vežbu, pauza i nastavak, nivoi za decu, svakodnevne korisnike i profesionalce, format lekcije za zajednicu i škole | Pomoć › Tutorijali, Neo DOS `LEARN <program>` | 4 č-m |
+| | | **Ukupno** | | **15,5 č-m** |
+
+Inspirisano: WinHelp (Windows 3.0, 1990), AmigaGuide po programu (AmigaOS 3.0, 1992), Apple Guide coach marks (System 7.5, 1994), Apple Help Viewer (Mac OS 8.5, 1998), ugrađeni Inkscape tutorijali (2000-te, za proveru). Srpski aspekt: latinica i ćirilica iz jednog izvora, prvo naše reči, paket lekcija za informatiku u osnovnoj školi, i ton korak po korak iz *Računari u vašoj kući* (1984). Detalji i stanje su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
+Kako se promovišu pomoć, uputstva i zajedničko učenje: [LEARNING.sr.md](LEARNING.sr.md).
+
 ## Slike iz pravog sistema
 
 Proba paljenja pokreće sistem u QEMU-u, otvara svaki program u glavnim stanjima i snima sliku ekrana sa imenom sa spiska (`help/shots.list`). Program Pomoć prikazuje te fajlove, a HTML i PDF gradnja uključuju iste fajlove. Kad se interfejs promeni, slike se promene sa sledećom gradnjom. Danas repozitorijum već ima ovakve snimke ekrana u `docs/img/`.

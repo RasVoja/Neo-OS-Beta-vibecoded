@@ -111,7 +111,7 @@ Vlasnik je pitao (11. decembar 2026): *"Maksimalna podrška dual bootu sa Window
 
 **Bezbednost:** kernel još jednom proverava plan pre pisanja; disk računara je samo za čitanje osim bajtova ovog plana (tabele, nova particija, EFI particija), pa se Windows particije ne mogu zapisati ni greškom u kodu; rezervna tabela se piše pre glavne; ništa od Windowsa (`\EFI\Microsoft\`, njegove particije) se ne menja.
 
-**BitLocker:** kad se Windows pokrene preko drugog loadera (stavka 4 u Neo meniju), menja se ono što TPM meri, pa BitLocker jednom može da traži ključ za oporavak. Drži ključ pri ruci, ili ostavi Windows prvi (`DUALBOOT FIRST WINDOWS`) i Neo pokreći tasterom firmvera ili sa `neo-dual-boot.cmd restart`.
+**BitLocker:** kad se Windows pokrene preko drugog loadera (stavka *Windows* menija za start; od koraka 757 više ne u Neo meniju na radnom stolu), menja se ono što TPM meri, pa BitLocker jednom može da traži ključ za oporavak. Drži ključ pri ruci, ili ostavi Windows prvi (`DUALBOOT FIRST WINDOWS`) i Neo pokreći tasterom firmvera ili sa `neo-dual-boot.cmd restart`.
 
 **Sledeće:** ceo disk i MBR diskovi, AHCI (SATA) diskovi, Neo ostaje prvi posle Windows ažuriranja uz popravku jednim klikom, instalater kao prozor na radnom stolu.
 
@@ -208,6 +208,6 @@ Oko **4 čovek-meseca**: buildovi i prepoznavanje 2, stara grafika i ploče 2. I
 
 Vidi i [BUILD-ISO.sr.md](BUILD-ISO.sr.md), [SECURE-BOOT.sr.md](SECURE-BOOT.sr.md), [TEST-MACHINES.sr.md](TEST-MACHINES.sr.md), [FEATURES.sr.md](FEATURES.sr.md).
 
-- **Windows ostaje podrazumevan** (popravka iz S-162): pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na ekranu, bilo koji taster ga zaustavlja.
+- **Windows ostaje podrazumevan** (popravka iz S-162): pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa `DUALBOOT FIRST NEO` (`DUALBOOT FIRST WINDOWS` vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na ekranu, bilo koji taster ga zaustavlja. Od koraka 757 (16. decembar 2026) to je spisak kao u GRUB-u: svetla traka na izabranoj stavci, strelice gore i dole, Home i End je pomeraju, Enter pokreće, tasteri sa brojevima i dalje odmah pokreću stavku; stavke su Neo, Neo samo tekst, samoprovera pri startu, Neo sa restartom kroz BIOS, Windows (kad je na disku) i UEFI podešavanja firmvera.
 
 - **Fajl za osvežavanje** (korak 690): kopiraj `neo-update.tar` na FAT32 ili exFAT fleš, pokreni instalirani Neo, utakni fleš i otkucaj `INSTALL UPDATE NVME FROM USB0:neo-update.tar` (`MOUNT` pokazuje fleš). Svaki fajl se proverava po SHA-256 pre bilo kakvog upisa. Prvi put instalirani Neo mora već da zna ovu komandu: osveži ga jednom sa S-163 stika (`INSTALL UPDATE NVME`).

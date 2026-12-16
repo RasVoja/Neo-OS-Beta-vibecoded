@@ -3701,6 +3701,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - About 470 h (697 200, 698 120, 699 80, 691 70).
 - Next free step number: 700.
 
+## The start menu like GRUB, no Windows in the Neo menu (16 December 2026, step 757)
+
+| What | Code |
+| --- | --- |
+| The Neo loader's start menu: a frame, a light bar, Up, Down, Home, End, Enter, number keys kept, 10 s count, default entry; entries Neo, text only, self-test, restart through the BIOS, Windows, UEFI firmware settings (`OsIndications`, as GRUB's `fwsetup`) | `loader/src/main.rs` |
+| Menu bar › Neo: *Restart into Windows* (step 683) replaced by *Restart the PC (through the BIOS)* (`RESTART FULL`); `DUALBOOT WINDOWS` stays in Neo DOS | `user/display/src/main.rs` |
+
+- The owner, 12 December 2026: *"Ukini windows boot iz neo menija ... Uradi meni slicno grub a ne samo kao tastere (moze da ostane i to)"*.
+- Tested in QEMU (`scripts/test-usb-x86_64.sh`: Down, Down, Enter starts the self-test from the installed disk). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4at.
+- About 70 h.
+- Next free step number: 758.
+
 ## "Do not show again" in the tour, and the Serbian check (16 December 2026, step 758)
 
 | What | Where |

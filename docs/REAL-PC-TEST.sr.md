@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4at. Meni za start kao GRUB, i nema više Windows-a u Neo meniju (16. decembar 2026, korak 757)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla traka), *"Neo Boing Platinum OS Lite" starts in 10 s.* odbrojava; posle 10 s Neo se sam pokreće; slika |
+| 2 | Restartuj, pritisni jednom **strelicu dole** | Traka prelazi na *Neo, text only*; red kaže *Count stopped: choose with ↑ ↓ and press Enter.* i ništa se ne pokreće samo |
+| 3 | Nekoliko puta **gore**, **dole**, **Home**, **End**, pa **Enter** na prvoj stavci | Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku pod trakom |
+| 4 | Restartuj, pritisni **2** | Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje rade) |
+| 5 | Restartuj, strelicama i Enterom izaberi *Windows (on this PC's disk)* | Pokreće se Windows (BitLocker jednom može da traži ključ) |
+| 6 | Restartuj, izaberi *UEFI firmware settings (BIOS)* | Računar se restartuje pravo u ASRock UEFI podešavanja; izađi sa *Exit without saving* |
+| 7 | U Neu: traka menija › Neo | **Nema više** *Restartuj u Windows*; na njenom mestu *Restartuj računar (kroz BIOS)* |
+| 8 | Klikni *Restartuj računar (kroz BIOS)* | Neo DOS pokreće `RESTART FULL`: računar ide kroz BIOS (bez toplog skoka u Neo) i staje u meniju za start iz zadatka 1 |
+
+Isto kao spisak: 1) meni za start sa trakom i odbrojavanjem 10 s (slika); 2) strelica dole zaustavlja odbrojavanje; 3) gore, dole, Home, End, Enter; 4) taster 2 i dalje pokreće samo tekst; 5) Windows iz menija; 6) podešavanja firmvera iz menija; 7) nema *Restartuj u Windows* u Neo meniju; 8) *Restartuj računar* ide kroz BIOS do menija za start.
+
 ## 4as. Snimanje stanja, tri prsta koja se drže 2 sekunde, Podešavanja, Testerski sto (12. decembar 2026, koraci 697, 698, 699, 691)
 
 Pokreni **instalirani** Neo, prvo osvežen sa `neo-update.tar` (S-165) kroz zadatak 13 (Neo meni › *Osveži Neo sa fleša*). Stanje se piše na Neo particiju (`DH0:state/`). Prvo zapiši BitLocker ključ za oporavak. Traje oko 20 minuta. Ista lista je i u Neo-u: `TESTER TASKS`, a `TESTER PASS <n>` i `TESTER EXPORT` pišu tvoje oznake u Markdown.
@@ -688,7 +705,7 @@ Isto kao spisak: 1) pokreni novi ISO, INSTALL CHECK; 2) INSTALL UPDATE NVMe (sli
 | 10 | `ECHO zdravo > DH0:proba.txt`, restart, `TYPE DH0:proba.txt` | *zdravo*: Neo sad čuva tvoje fajlove na svojoj particiji |
 | 11 | Restart; u meniju loadera pritisni **4** | pokreće se Windows (BitLocker jednom može da traži ključ, vidi gore) |
 | 12 | U Windowsu kao administrator: `mountvol S: /S`, pa `S:\EFI\neo\neo-dual-boot.cmd` | Secure Boot isključen: *Neo is in the Windows boot menu*; uključen: *Neo is in the firmware boot list*. **Još nije provereno na Windowsu 10 ni 11: slikaj svaki red molim te.** `neo-dual-boot.cmd remove` vraća |
-| 13 | Nazad u Neu: `DUALBOOT WINDOWS` (ili Neo › *Restartuj u Windows*) | *Sledeći start jednom: Windows*; računar jednom startuje Windows, pa je Neo opet prvi |
+| 13 | Nazad u Neu: `DUALBOOT WINDOWS` u Neo DOS-u (od koraka 757 više nije u Neo meniju; Windows je stavka menija za start) | *Sledeći start jednom: Windows*; računar jednom startuje Windows, pa je Neo opet prvi |
 | 14 | `DUALBOOT FIRST WINDOWS`, restart; pa sa stika ili F11 `DUALBOOT FIRST NEO` | Windows se pokreće sam; pa opet Neo (Windows prvi ako BitLocker stalno traži ključ) |
 | 15 | `INSTALL UNDO NVMe` iz instaliranog Nea | *Instalacija nije uradila ništa: Neo is running from this partition now ...* (Neo ne briše sebe dok radi sa te particije; pokreni sa stika) |
 | 16 | Samo ako želiš da Neo ode: pokreni sa stika, `INSTALL UNDO NVMe`, pa `PART` | *\EFI\neo\ removed*, *Partition N "Neo" ... removed from both tables*, *UEFI entry ... removed*; PART opet pokazuje slobodno mesto; Windows se pokreće kao ranije |

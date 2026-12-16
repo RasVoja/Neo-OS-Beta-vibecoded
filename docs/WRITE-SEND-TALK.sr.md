@@ -106,3 +106,5 @@ Koraci kodiranja 194 do 205 (koraci 160 do 193 su već planirani za Plan 9, prog
 Oko **24 čovek-meseca**: režimi i izvoz Pera 6, Pismo 8, Razgovor 6, dodaci Školskoj klupi za učionicu 4 (povrh 5 za Školsku klupu u [EVERYDAY-APPS.sr.md](EVERYDAY-APPS.sr.md)). Licence se ponovo proveravaju pre spajanja koda; Veyon (GPL-2.0) i jezgro Geary-ja (LGPL) rade kao zasebni programi.
 
 Vidi i [FEATURES.sr.md](FEATURES.sr.md), [UNIQUE-FEATURES.sr.md](UNIQUE-FEATURES.sr.md) (stavke 17 i 18), [TOGETHER.sr.md](TOGETHER.sr.md), [APP-NAMES.sr.md](APP-NAMES.sr.md).
+
+Kako se Razgovor, DreamCatcher i Školska klupa uklapaju u zajedničko učenje: [LEARNING.sr.md](LEARNING.sr.md).

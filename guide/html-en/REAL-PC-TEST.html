@@ -2297,6 +2297,83 @@ the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
 <h2
+id="4at-the-start-menu-like-grub-and-no-windows-in-the-neo-menu-16-december-2026-step-757">4at.
+The start menu like GRUB, and no Windows in the Neo menu (16 December
+2026, step 757)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Switch the PC on (Neo first) and wait</td>
+<td>The start menu: a frame with the entries, the first one in reverse
+colours (light bar), <em>"Neo Boing Platinum OS Lite" starts in 10
+s.</em> counting down; after 10 s Neo starts by itself; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Restart, press <strong>Down</strong> once</td>
+<td>The bar moves to <em>Neo, text only</em>; the line says <em>Count
+stopped: choose with ↑ ↓ and press Enter.</em> and nothing starts by
+itself</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Up</strong>, <strong>Down</strong>, <strong>Home</strong>,
+<strong>End</strong> a few times, then <strong>Enter</strong> on the
+first entry</td>
+<td>The bar follows the keys (Up from the top goes to the bottom); Enter
+starts the entry under the bar</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restart, press <strong>2</strong></td>
+<td>Neo text only starts at once (the number keys still work)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Restart, choose <em>Windows (on this PC's disk)</em> with the arrows
+and Enter</td>
+<td>Windows starts (BitLocker may ask for its key once)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Restart, choose <em>UEFI firmware settings (BIOS)</em></td>
+<td>The PC restarts straight into the ASRock UEFI setup; leave it with
+<em>Exit without saving</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>In Neo: menu bar › Neo</td>
+<td>There is <strong>no</strong> <em>Restart into Windows</em> any more;
+in its place <em>Restart the PC (through the BIOS)</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Click <em>Restart the PC (through the BIOS)</em></td>
+<td>Neo DOS runs <code>RESTART FULL</code>: the PC goes through the BIOS
+(no warm jump into Neo) and stops at the start menu of task 1</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) the start menu with a bar and a 10 s count
+(photo); 2) Down stops the count; 3) Up, Down, Home, End, Enter; 4) the
+key 2 still starts text only; 5) Windows from the menu; 6) the
+firmware's setup from the menu; 7) no <em>Restart into Windows</em> in
+the Neo menu; 8) <em>Restart the PC</em> goes through the BIOS to the
+start menu.</p>
+<h2
 id="4as-the-state-save-the-three-finger-salute-held-2-seconds-prefs-the-testers-desk-12-december-2026-steps-697-698-699-691">4as.
 The state save, the three-finger salute held 2 seconds, Prefs, the
 tester's desk (12 December 2026, steps 697, 698, 699, 691)</h2>
@@ -2728,8 +2805,9 @@ Windows 10 or 11: photo of every line please.</strong>
 </tr>
 <tr class="odd">
 <td>13</td>
-<td>Back in Neo: <code>DUALBOOT WINDOWS</code> (or Neo › <em>Restart
-into Windows</em>)</td>
+<td>Back in Neo: <code>DUALBOOT WINDOWS</code> in Neo DOS (since step
+757 no longer in the Neo menu; Windows is an entry of the start
+menu)</td>
 <td><em>Next start, once: Windows</em>; the PC restarts into Windows
 once, then Neo is first again</td>
 </tr>

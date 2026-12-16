@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Learning with Neo: the education features, and how we show
+them</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="learning-with-neo-the-education-features-and-how-we-show-them">Learning
+with Neo: the education features, and how we show them</h1>
+<p><strong>English</strong> · <a href="../html-sr/LEARNING.sr.html">Srpski</a> ·
+Plan, 12 December 2026 · <strong>[lite]</strong></p>
+<p>The owner asked (12 December 2026) for a plan to promote the
+education features in the README, the docs, the promotion plan and the
+videos, and how our chat, cooperative work, file sharing and
+DreamCatcher fit in. This page gathers what already exists on other
+pages; its roadmap steps are 754 to 756 (the owner, 13 December 2026:
+<em>"the steps must go into the roadmap"</em>). Features that are not
+coded yet are always shown as <em>Plan, not yet coded</em>.</p>
+<p>Message: <em><strong>"The OS you learn with by making
+things."</strong></em> (SR: <em>„OS sa kojim učiš praveći.”</em>)</p>
+<h2 id="the-education-features-by-version">The education features, by
+version</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Feature</th>
+<th>Where it is described</th>
+<th>Steps</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Help for the whole system (<em>Do it, Learn it, Watch it, Open
+it</em>), the first-start tour, <em>If you are coming from…</em></td>
+<td><a href="HELP.html">HELP.md</a>, <a
+href="COMING-FROM.html">COMING-FROM.md</a></td>
+<td>366 to 369</td>
+<td>first slices in the ISO</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>Short Help in every program and the written manual (HTML, PDF)</td>
+<td><a href="HELP.html">HELP.md</a></td>
+<td>733, 734</td>
+<td>planned</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>Neo DOS and the desk in Serbian (Latin, Cyrillic) and English</td>
+<td><a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a></td>
+<td>372 to 374</td>
+<td>done</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>Kids' room, Neo BASIC, School Bell, DreamCatcher in its simple
+mode</td>
+<td><a href="KIDS.html">KIDS.md</a>, <a
+href="NEO-BASIC.html">NEO-BASIC.md</a>, <a href="GAMES.html">GAMES.md</a>,
+<a href="DREAMCATCHER.html">DREAMCATCHER.md</a></td>
+<td>various</td>
+<td>planned, Neo BASIC partly</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>Talk, Quill Together and SchoolDesk on the school network</td>
+<td><a href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a>, <a
+href="TOGETHER.html">TOGETHER.md</a></td>
+<td>194 to 205</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>The camera for learning by making (stop-motion, time-lapse, a camera
+for the notebook)</td>
+<td>proposed in PR #228</td>
+<td>738 to 742</td>
+<td>proposed</td>
+</tr>
+<tr class="odd">
+<td>1.1</td>
+<td>Full manual per program, chapters for the pro package</td>
+<td><a href="HELP.html">HELP.md</a></td>
+<td>735, 736</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>SchoolDesk with the notebook, Neo School's first ten courses, kid,
+normal and pro profiles</td>
+<td>proposed in PR #228</td>
+<td>743 to 747</td>
+<td>proposed</td>
+</tr>
+<tr class="odd">
+<td>1.2</td>
+<td>Interactive tutorials inside every program</td>
+<td><a href="HELP.html">HELP.md</a></td>
+<td>737</td>
+<td>planned</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>Handwriting and a touch desk; Neo Assistant at the <em>Explain</em>
+level; VR in Neo School</td>
+<td><a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a></td>
+<td>692, 693, 670, 663 to 667</td>
+<td>planned</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="how-chat-cooperative-work-file-sharing-and-dreamcatcher-fit-in">How
+chat, cooperative work, file sharing and DreamCatcher fit in</h2>
+<p>They are the <strong>"together" half</strong> of learning: help and
+tutorials teach one person, these let a class or a family learn
+together. They are <strong>not centralized</strong>: there is no Neo
+server and no account. They work <strong>local first</strong>, on the
+home or school network, and that is the point to promote, because
+children's work and data stay in the room.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>What it does in learning</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Talk</strong> (Razgovor)</td>
+<td>Class chat, handing out and collecting files, a live document sent
+to a friend</td>
+<td>No account, computers find each other on the network (mDNS), files
+go straight from computer to computer (LocalSend protocol), messages
+encrypted (Noise); a bridge to XMPP or Matrix only when the user turns
+it on</td>
+</tr>
+<tr class="even">
+<td><strong>DreamCatcher</strong></td>
+<td>A school project as a board: ideas, sources, tasks <em>To do, Doing,
+Done</em>; the teacher's task arrives as a card</td>
+<td>Two or more Neo computers edit one board at the same time on the
+local network; a board is a plain folder, exported to OPML, Markdown,
+PDF</td>
+</tr>
+<tr class="odd">
+<td><strong>Quill Together</strong></td>
+<td>Writing an essay or a class newspaper together</td>
+<td>The same live-file mechanism as Talk</td>
+</tr>
+<tr class="even">
+<td><strong>SchoolDesk</strong> (Školska klupa)</td>
+<td>The teacher sees the class as tiles, broadcasts a screen, sends a
+task</td>
+<td>Veyon (open source) on the school's own network; a clear eye sign
+whenever a screen is watched</td>
+</tr>
+<tr class="odd">
+<td><strong>Profiles</strong> (1.1)</td>
+<td>Kid, normal and pro, each with its own settings and documents</td>
+<td>Sharing between profiles only through Talk, the bulletin board or
+the Hive, with explicit consent</td>
+</tr>
+</tbody>
+</table>
+<p>What is missing for school today: homework from home without the
+bridge, and a link to the school's own platform. A bridge to an existing
+school server (for example Moodle or Nextcloud) is an <strong>idea
+only</strong>, with no step, until the owner decides.</p>
+<h2 id="promotion-plan-for-the-education-features">Promotion plan for
+the education features</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>README</strong> (SR, EN)</td>
+<td>A section <em>Learning with Neo</em> with the message, the table
+above in short and a link here</td>
+<td>now (this change)</td>
+</tr>
+<tr class="even">
+<td><strong>Docs</strong></td>
+<td>This page, links from <a href="HELP.html">HELP.md</a>, <a
+href="KIDS.html">KIDS.md</a> and <a
+href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a></td>
+<td>now</td>
+</tr>
+<tr class="odd">
+<td><strong>Promotion plan</strong> (the project's plan document)</td>
+<td>An <em>education</em> line in each phase: devlog posts with the
+first manual and the tour (1.0), teachers and informatics groups at 1.0
+launch, schools and the course pack at 1.1, tutorials at 1.2; nothing is
+posted without the owner's go</td>
+<td>with the next update of the plan</td>
+</tr>
+<tr class="even">
+<td><strong>Video</strong> <em>Learn with Neo</em> (SR, EN, about
+0:50)</td>
+<td>See the script below</td>
+<td>first version January 2027 (step 756), then refreshed every month
+(step 754)</td>
+</tr>
+<tr class="odd">
+<td><strong>HTML demo</strong> <code>neo-learn.html</code> /
+<code>neo-ucenje.html</code></td>
+<td>Help with <em>Show me</em>, a manual page, a DreamCatcher board
+shared by two computers, Talk handing out a task, marked <em>Plan, not
+yet coded</em> where it is</td>
+<td>with the video</td>
+</tr>
+</tbody>
+</table>
+<h3 id="video-script-learn-with-neo-about-050">Video script: <em>Learn
+with Neo</em> (about 0:50)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Picture</th>
+<th>Words (EN; SR in the Serbian page)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00</td>
+<td>Dijana opens the Help window</td>
+<td><em>Neo teaches you while you work.</em></td>
+</tr>
+<tr class="even">
+<td>0:06</td>
+<td>F1 in a program, the quick-start page, the frame pulsing around a
+button (real screenshot of the tour where it exists)</td>
+<td><em>Every program has its own short help, in Serbian and
+English.</em></td>
+</tr>
+<tr class="odd">
+<td>0:15</td>
+<td>The written manual as HTML and PDF</td>
+<td><em>The whole manual, on the computer, offline.</em></td>
+</tr>
+<tr class="even">
+<td>0:22</td>
+<td>Two computers, one DreamCatcher board, two coloured pointers</td>
+<td><em>A class project on one board, no account, no cloud.</em></td>
+</tr>
+<tr class="odd">
+<td>0:30</td>
+<td>Talk: the teacher sends a task, a pupil sends back a file</td>
+<td><em>Files stay in the classroom.</em></td>
+</tr>
+<tr class="even">
+<td>0:38</td>
+<td>SchoolDesk tiles, screen broadcast</td>
+<td><em>The teacher sees the class and shares a screen.</em></td>
+</tr>
+<tr class="odd">
+<td>0:44</td>
+<td>Kids' room, Neo BASIC, School Bell</td>
+<td><em>From the first click to the first program.</em></td>
+</tr>
+<tr class="even">
+<td>0:48</td>
+<td>Dijana, the message</td>
+<td><em>The OS you learn with by making things.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Every slide of a feature that is not coded yet carries the label
+<em>Plan, not yet coded</em>.</p>
+<h2 id="month-by-month-phases-from-now-step-755">Month by month: phases
+from now (step 755)</h2>
+<p>The owner asked (13 December 2026) for the plan by phases and by
+months from now, with how we progress, and for the docs and videos to be
+refreshed every month (step 754). The months ahead are a plan, not a
+promise: at each monthly refresh the row <em>Where we are</em> is filled
+in and the later months move with the real pace.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Month</th>
+<th>Phase (promotion plan)</th>
+<th>Education focus</th>
+<th>Steps it needs</th>
+<th>What README, docs and video show that month</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>December 2026</td>
+<td>0, devlog</td>
+<td>The plan itself: Help, manuals, learning together</td>
+<td>733 to 737, 754 to 756 (written)</td>
+<td>This page, the README section, the script of <em>Learn with
+Neo</em></td>
+</tr>
+<tr class="even">
+<td>January 2027</td>
+<td>0, devlog</td>
+<td>Help for the whole system and the first-start tour, finished</td>
+<td>366 to 369</td>
+<td>First video <em>Learn with Neo</em> (756) with real shots of Help
+and the tour</td>
+</tr>
+<tr class="odd">
+<td>February 2027</td>
+<td>0, devlog</td>
+<td>Short Help in the first programs (F1, Help › This program)</td>
+<td>733 (first programs)</td>
+<td>Help pages of Cabinet, Neo DOS, Settings; shots of F1</td>
+</tr>
+<tr class="even">
+<td>March 2027</td>
+<td>1, quiet</td>
+<td>The written manual, first edition (HTML, PDF) with the milestone
+ISO</td>
+<td>734</td>
+<td>The manual in the Neo folder and on the web page; teachers' groups
+only with the owner's go</td>
+</tr>
+<tr class="odd">
+<td>April 2027</td>
+<td>1, quiet</td>
+<td>Quill and Talk on the local network</td>
+<td>194 to 197, 201 to 203</td>
+<td>Talk handing out a task, a live Quill file</td>
+</tr>
+<tr class="even">
+<td>May 2027</td>
+<td>1, quiet</td>
+<td>DreamCatcher board shared by two computers</td>
+<td>DreamCatcher steps in <a
+href="DREAMCATCHER.html">DREAMCATCHER.md</a></td>
+<td>Two pointers on one board</td>
+</tr>
+<tr class="odd">
+<td>June 2027</td>
+<td>1, quiet</td>
+<td>SchoolDesk class view and screen broadcast</td>
+<td>205</td>
+<td>SchoolDesk tiles; a school end-of-year demo</td>
+</tr>
+<tr class="even">
+<td>July 2027</td>
+<td>1, quiet</td>
+<td>Kids' room and Neo BASIC for the summer</td>
+<td><a href="KIDS.html">KIDS.md</a>, <a
+href="NEO-BASIC.html">NEO-BASIC.md</a></td>
+<td>A summer coding corner for children</td>
+</tr>
+<tr class="odd">
+<td>August 2027</td>
+<td>1, quiet</td>
+<td>The camera for learning by making, if approved</td>
+<td>738 to 742 (PR #228)</td>
+<td>Stop-motion made on Neo</td>
+</tr>
+<tr class="even">
+<td>September 2027</td>
+<td>1 → 2</td>
+<td>Back to school: the manual for every 1.0 program</td>
+<td>733, 734 complete</td>
+<td><em>Learn with Neo</em> with nearly all slides real</td>
+</tr>
+<tr class="odd">
+<td>October 2027</td>
+<td>2, launch when 1.0 is ready</td>
+<td>1.0 launch, if groups 1 and 2 are done</td>
+<td>groups 1 and 2</td>
+<td>Launch video and README; otherwise the month repeats the focus that
+is late</td>
+</tr>
+<tr class="even">
+<td>November 2027</td>
+<td>2 → 3</td>
+<td>Start of 1.1: full manuals and school use</td>
+<td>735, 736, 743 to 747</td>
+<td>What 1.1 brings for schools</td>
+</tr>
+<tr class="odd">
+<td>after 1.1</td>
+<td>3</td>
+<td>Interactive tutorials inside programs (1.2)</td>
+<td>737</td>
+<td>Tutorials in action</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-we-are-filled-in-every-month">Where we are (filled in
+every month)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Month</th>
+<th>Steps done (education)</th>
+<th>Coding overall</th>
+<th>Person-months</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>December 2026</td>
+<td>366 first slice, 367, 368, 372 to 374</td>
+<td>see <a href="../../docs/PROGRESS.md">PROGRESS.md</a></td>
+<td>about 66 of 5 350 pm (about 1.2 %)</td>
+<td>plan written; numbers from the last coding report</td>
+</tr>
+</tbody>
+</table>
+<h2 id="serbian-angle">Serbian angle</h2>
+<p>The tone of <em>Računari u vašoj kući</em> (1984), whose step-by-step
+texts taught a generation to build the Galaksija at home, is the model
+for the manual and the video (the Galaksija only as history, never as a
+predecessor of Neo). Lessons follow the primary-school informatics
+curriculum; everything in Latin and Cyrillic. Channels for teachers
+(Serbian informatics teachers' groups and forums) are listed in the
+promotion plan and used only with the owner's go.</p>
+<p>Inspired by: the BBC Computer Literacy Project and the BBC Micro in
+schools (BBC, United Kingdom, 1981), Apple II in classrooms and MECC
+(United States, 1978 and later), Scratch and its online-free desktop
+editor (MIT, 2007 and later), Veyon (2017, earlier iTALC 2004).</p>
+</body>
+</html>
