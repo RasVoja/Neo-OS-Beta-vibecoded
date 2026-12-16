@@ -33,6 +33,7 @@ Posle koraka 232 ([INSTALLER.sr.md](INSTALLER.sr.md)):
 | 233 | AxRT kao zaseban program; tri AROS programa prevedena i pokrenuta u Neo prozorima (osnovni Lite, posle Linux kutije) |
 | 234 | Meni pri pokretanju: provera držanog tastera na uvodnoj slici, bezbedno pokretanje, opširno pokretanje, prethodni sistem, *poslednji put kad je radilo* |
 | 757 | Meni za start Neo loader-a kao GRUB: spisak sa trakom, strelice, Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja kao stavke (urađeno 16. decembra 2026, vidi dole) |
+| 786 | Meni za start u Neo izgledu: Dijanin logo, Neo boje, stavke na engleskom i srpskom, odbrojavanje kao traka; K prebacuje na klasičan meni (urađeno 16. decembra 2026, vidi dole) |
 | 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija |
 | 236 | Stack & Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa Projektima |
 | 237 | Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i Linux kutiju, srpski `locl` oblici |
@@ -60,6 +61,31 @@ Vlasnik, 12. decembar 2026: *"Ukini Windows boot iz Neo menija, samo može da na
 | Traka menija › Neo | *Restartuj u Windows* | **Restartuj računar (kroz BIOS)**: `RESTART FULL`, bez toplog skoka u Neo; računar dolazi do menija za start, gde je Windows jedna stavka. `DUALBOOT WINDOWS` ostaje u Neo DOS-u za one koji ga žele |
 
 Inspired by: GRUB 2 meni (GNU, 2009), rEFInd (Roderick W. Smith, 2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Srpski ugao: red sa uputstvom ispod okvira je na engleskom i srpskom. Kod: `loader/src/main.rs`, `user/display/src/main.rs`; test: `scripts/test-usb-x86_64.sh` (dole, dole, Enter bira samoproveru). Pravi računar: [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4at.
+
+## Meni za start u Neo izgledu (korak 786, 16. decembar 2026)
+
+Vlasnik, 16. decembar 2026: *"Da li ovo može da izgleda malo lepše od GRUB-a, recimo vizuelno lepši meni u Neo stilu?"*
+
+![Meni za start u Neo izgledu](img/start-menu-neo-look.png)
+
+| Šta | Korak 757 (klasičan) | Korak 786 (Neo izgled, podrazumevan) |
+| --- | --- | --- |
+| Ekran | tekstualni ekran firmvera, crn | crta ga loader: noćnoplavi prelaz (boje logoa) |
+| Vrh | jedan žuti red | **Dijanin logo** (varijanta C, kao na ekranu pokretanja), *Neo Boing Platinum OS*, *start menu · meni za start* |
+| Stavke | okvir, samo engleski | **zaobljen panel** sa platinastom ivicom; svaka stavka na **engleskom**, a ispod na **srpskom**; **pločica sa brojem** (taster koji je odmah pokreće) |
+| Izabrana stavka | obrnute boje | **plava zaobljena traka** sa **crvenom tačkom Dijaninog šala** |
+| Podrazumevana | *(default)* | *default · podrazumevano* u boji njenog krzna |
+| Odbrojavanje | *... starts in 10 s.* | **traka koja se prazni** sa crvenom tačkom na kraju, *Starts in 7 s · Kreće za 7 s* |
+| Tasteri | strelice, Home, End, Enter, 1 do 9 | isto, plus **K** (*klasičan*, ili **C**) za klasičan meni |
+
+- **K ili C** prebacuje između dva izgleda na istoj stavci i pamti izbor u firmveru (UEFI promenljiva `NeoStartMenu`, Neo GUID `B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E`); ništa se ne piše ni na jedan disk.
+- Iz Nea: `DUALBOOT MENU` kaže koji je izgled postavljen; `DUALBOOT MENU NEO`, `CLASSIC` ili `SWITCH` ga menjaju (srpske reči: `MENI NEO`, `KLASICNI`, `PREBACI`). Traka menija › Neo › *Izgled menija za start (Neo / klasičan)* pokreće `DUALBOOT MENU SWITCH`.
+- Klasičan meni se sam pojavi kad firmver ne da ekran po kome se može crtati (nema GOP frame buffer-a, ili je manji od 640 x 480). Neo izgled crta u modu u kome je firmver (2x na 1920 x 1080 i više), a Fortress posle i dalje postavlja Full HD.
+- Testovi su isti: sa `\boot\default.txt` meni je običan tekst i ništa ne čeka.
+- Prvo AMD64: loader je UEFI x86_64 program; na ARM-u `DUALBOOT MENU` kaže da UEFI podešavanja pokretanja dolaze kasnije.
+- GRUB meni na samom stiku (običan ISO, Secure Boot isključen) ostaje kakav je: čeka samo 1 sekundu.
+
+Inspired by: rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu (2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes (2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth (Linux, 2008). Srpski ugao: svaka stavka ima svoj srpski red, a **K** (*klasičan*) radi pored C. Kod: `loader/src/look.rs` (novo), `loader/src/main.rs`, `fortress/src/efi.rs` (`start_menu`), `fortress/src/syscall.rs` (poziv 37 `menu`), `user/neodos/src/install.rs` (`DUALBOOT MENU`), `user/display/src/main.rs` (stavka menija).
 
 ## Iz OS-9 (dodato 29. novembra 2026)
 

@@ -98,7 +98,8 @@ expect "^  Boot[0-9A-F]*  *1\.  Neo Boing Platinum OS"
 expect "^The Installer did nothing: Neo is running from this partition now"
 typed 15 'type dh0:install-test.txt\r'
 expect "^zdravo"
-# Step 757: the start menu of the installed Neo is a list like GRUB's.
+# Step 757: the start menu of the installed Neo is a list like GRUB's
+# (step 786: drawn in the Neo look; it says so on the serial port).
 # Down twice and Enter pick its third entry, the boot self-test, which
 # ends QEMU with 33; Windows and the firmware's setup are rows of it.
 set +e
@@ -114,6 +115,8 @@ grep -aq "start menu (izbor pri startu)" "$log" || fail "the start menu has no t
 grep -aq "Windows (on this PC's disk)" "$log" || fail "the start menu has no Windows entry"
 grep -aq "UEFI firmware settings (BIOS)" "$log" || fail "the start menu has no firmware entry"
 grep -aq "Count stopped: choose with" "$log" || fail "a key did not stop the count"
+# Step 786: the menu is drawn in the Neo look (QEMU's screen can be drawn on).
+grep -aq "start menu (izbor pri startu), Neo look" "$log" || fail "the start menu is not in the Neo look"
 expect "Neo loader: start menu entry 3, Neo boot self-test (for developers)."
 expect "Neo loader: starting Fortress (neo.test "
 # Step 688, INSTALL UPDATE (the owner's wish: test a new ISO without

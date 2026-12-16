@@ -33,6 +33,7 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 | 233 | AxRT as a separate program; three AROS programs rebuilt and running in Neo windows (base Lite, after the Linux box) |
 | 234 | Boot menu: hold-key check in the splash, safe start, verbose start, the previous system, *last time it worked* |
 | 757 | The Neo loader's start menu like GRUB: a list with a bar, arrows, Enter, a count, a default entry, Windows and the UEFI settings as entries (done 16 December 2026, see below) |
+| 786 | The start menu in the Neo look: Dijana's logo, Neo colours, entries in English and Serbian, the count as a bar; C switches to the classic menu (done 16 December 2026, see below) |
 | 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history |
 | 236 | Stack & Tile in the compositor and Neo Kit, groups saved with Projects |
 | 237 | Font service: FreeType and HarfBuzz settings for Neo Kit and the Linux box, Serbian `locl` forms |
@@ -60,6 +61,31 @@ The owner, 12 December 2026: *"Take Windows boot out of the Neo menu, it only in
 | Neo menu › Neo | *Restart into Windows* | **Restart the PC (through the BIOS)**: `RESTART FULL`, no warm jump into Neo; the PC comes to the start menu, where Windows is one entry. `DUALBOOT WINDOWS` stays in Neo DOS for those who want it |
 
 Inspired by: GRUB 2 menu (GNU, 2009), rEFInd (Roderick W. Smith, 2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Serbian angle: the hint line under the frame is in English and Serbian. Code: `loader/src/main.rs`, `user/display/src/main.rs`; test: `scripts/test-usb-x86_64.sh` (Down, Down, Enter picks the self-test). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4at.
+
+## The start menu in the Neo look (step 786, 16 December 2026)
+
+The owner, 16 December 2026: *"Can it look a bit nicer than GRUB, a visually nicer menu in Neo style?"*
+
+![The start menu in the Neo look](img/start-menu-neo-look.png)
+
+| What | Step 757 (classic) | Step 786 (Neo look, the default) |
+| --- | --- | --- |
+| Screen | the firmware's text screen, black | drawn by the loader: a night-blue gradient (the logo's colours) |
+| Top | one yellow line | **Dijana's logo** (variant C, the boot screen's), *Neo Boing Platinum OS*, *start menu · meni za start* |
+| Entries | a frame, English only | a **rounded panel** with a platinum edge; each entry in **English** and under it in **Serbian**; a **number badge** (the key that starts it) |
+| Chosen entry | reverse colours | a **blue rounded bar** with **Dijana's red scarf dot** |
+| Default | *(default)* | *default · podrazumevano* in her coat's colour |
+| Count | *... starts in 10 s.* | a **bar that empties** with a red dot at its end, *Starts in 7 s · Kreće za 7 s* |
+| Keys | arrows, Home, End, Enter, 1 to 9 | the same, plus **C** (or **K**, *klasičan*) for the classic menu |
+
+- **C or K** switches between the two looks on the same entry and remembers the choice in the firmware (UEFI variable `NeoStartMenu`, Neo's own vendor GUID `B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E`); nothing on any disk is written.
+- From Neo: `DUALBOOT MENU` says which look is set; `DUALBOOT MENU NEO`, `CLASSIC` or `SWITCH` change it (Serbian words: `MENI NEO`, `KLASICNI`, `PREBACI`). Menu bar › Neo › *Start menu look (Neo / classic)* runs `DUALBOOT MENU SWITCH`.
+- The classic menu shows by itself when the firmware gives no screen that can be drawn on (no GOP frame buffer, or smaller than 640 x 480). The Neo look draws in the mode the firmware is in (2x on 1920 x 1080 and up), and Fortress still sets Full HD after it.
+- The tests are unchanged: with `\boot\default.txt` the menu is plain lines and nothing waits.
+- AMD64 first: the loader is a UEFI x86_64 program; on ARM, `DUALBOOT MENU` answers that UEFI boot settings come later.
+- The stick's own GRUB menu (normal ISO, Secure Boot off) stays as it is: it waits 1 second only.
+
+Inspired by: rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu (2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes (2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth (Linux, 2008). Serbian angle: every entry has its Serbian line, and **K** (*klasičan*) works beside C. Code: `loader/src/look.rs` (new), `loader/src/main.rs`, `fortress/src/efi.rs` (`start_menu`), `fortress/src/syscall.rs` (call 37 `menu`), `user/neodos/src/install.rs` (`DUALBOOT MENU`), `user/display/src/main.rs` (menu item).
 
 ## From OS-9 (added 29 November 2026)
 
