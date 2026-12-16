@@ -37,7 +37,7 @@ The ball opens and closes the video, falling onto the platinum piece. See [EASTE
 
 ### Planned: *Learn with Neo* (about 0:50)
 
-Help with *Show me*, a short Help page in a program, the written manual, a DreamCatcher board shared by two computers, Talk handing out a task, SchoolDesk, the Kids' room and Neo BASIC; message *The OS you learn with by making things*. Script in [LEARNING.md](LEARNING.md); rendered at the next milestone, with *Plan, not yet coded* on every slide of a feature that is not coded yet.
+Help with *Show me*, a short Help page in a program, the written manual, a DreamCatcher board shared by two computers, Talk handing out a task, SchoolDesk, the Kids' room and Neo BASIC; message *The OS you learn with by making things*. Script in [LEARNING.md](LEARNING.md); first version January 2027 (step 756), refreshed every month (step 754), with *Plan, not yet coded* on every slide of a feature that is not coded yet.
 
 ## Concept hardware
 

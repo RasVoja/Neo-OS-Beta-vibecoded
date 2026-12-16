@@ -2,7 +2,7 @@
 
 **English** · [Srpski](LEARNING.sr.md) · Plan, 12 December 2026 · **[lite]**
 
-The owner asked (12 December 2026) for a plan to promote the education features in the README, the docs, the promotion plan and the videos, and how our chat, cooperative work, file sharing and DreamCatcher fit in. This page gathers what already exists on other pages; it adds **no roadmap steps** (promotion never gets steps). Features that are not coded yet are always shown as *Plan, not yet coded*.
+The owner asked (12 December 2026) for a plan to promote the education features in the README, the docs, the promotion plan and the videos, and how our chat, cooperative work, file sharing and DreamCatcher fit in. This page gathers what already exists on other pages; its roadmap steps are 754 to 756 (the owner, 13 December 2026: *"the steps must go into the roadmap"*). Features that are not coded yet are always shown as *Plan, not yet coded*.
 
 Message: ***"The OS you learn with by making things."*** (SR: *„OS sa kojim učiš praveći.”*)
 
@@ -42,8 +42,8 @@ What is missing for school today: homework from home without the bridge, and a l
 | **README** (SR, EN) | A section *Learning with Neo* with the message, the table above in short and a link here | now (this change) |
 | **Docs** | This page, links from [HELP.md](HELP.md), [KIDS.md](KIDS.md) and [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) | now |
 | **Promotion plan** (the project's plan document) | An *education* line in each phase: devlog posts with the first manual and the tour (1.0), teachers and informatics groups at 1.0 launch, schools and the course pack at 1.1, tutorials at 1.2; nothing is posted without the owner's go | with the next update of the plan |
-| **Video** *Learn with Neo* (SR, EN, about 0:50) | See the script below | rendered at the next milestone (render rule), not before |
-| **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Help with *Show me*, a manual page, a DreamCatcher board shared by two computers, Talk handing out a task, marked *Plan, not yet coded* where it is | at the same milestone |
+| **Video** *Learn with Neo* (SR, EN, about 0:50) | See the script below | first version January 2027 (step 756), then refreshed every month (step 754) |
+| **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Help with *Show me*, a manual page, a DreamCatcher board shared by two computers, Talk handing out a task, marked *Plan, not yet coded* where it is | with the video |
 
 ### Video script: *Learn with Neo* (about 0:50)
 
@@ -59,6 +59,32 @@ What is missing for school today: homework from home without the bridge, and a l
 | 0:48 | Dijana, the message | *The OS you learn with by making things.* |
 
 Every slide of a feature that is not coded yet carries the label *Plan, not yet coded*.
+
+## Month by month: phases from now (step 755)
+
+The owner asked (13 December 2026) for the plan by phases and by months from now, with how we progress, and for the docs and videos to be refreshed every month (step 754). The months ahead are a plan, not a promise: at each monthly refresh the row *Where we are* is filled in and the later months move with the real pace.
+
+| Month | Phase (promotion plan) | Education focus | Steps it needs | What README, docs and video show that month |
+| --- | --- | --- | --- | --- |
+| December 2026 | 0, devlog | The plan itself: Help, manuals, learning together | 733 to 737, 754 to 756 (written) | This page, the README section, the script of *Learn with Neo* |
+| January 2027 | 0, devlog | Help for the whole system and the first-start tour, finished | 366 to 369 | First video *Learn with Neo* (756) with real shots of Help and the tour |
+| February 2027 | 0, devlog | Short Help in the first programs (F1, Help › This program) | 733 (first programs) | Help pages of Cabinet, Neo DOS, Settings; shots of F1 |
+| March 2027 | 1, quiet | The written manual, first edition (HTML, PDF) with the milestone ISO | 734 | The manual in the Neo folder and on the web page; teachers' groups only with the owner's go |
+| April 2027 | 1, quiet | Quill and Talk on the local network | 194 to 197, 201 to 203 | Talk handing out a task, a live Quill file |
+| May 2027 | 1, quiet | DreamCatcher board shared by two computers | DreamCatcher steps in [DREAMCATCHER.md](DREAMCATCHER.md) | Two pointers on one board |
+| June 2027 | 1, quiet | SchoolDesk class view and screen broadcast | 205 | SchoolDesk tiles; a school end-of-year demo |
+| July 2027 | 1, quiet | Kids' room and Neo BASIC for the summer | [KIDS.md](KIDS.md), [NEO-BASIC.md](NEO-BASIC.md) | A summer coding corner for children |
+| August 2027 | 1, quiet | The camera for learning by making, if approved | 738 to 742 (PR #228) | Stop-motion made on Neo |
+| September 2027 | 1 → 2 | Back to school: the manual for every 1.0 program | 733, 734 complete | *Learn with Neo* with nearly all slides real |
+| October 2027 | 2, launch when 1.0 is ready | 1.0 launch, if groups 1 and 2 are done | groups 1 and 2 | Launch video and README; otherwise the month repeats the focus that is late |
+| November 2027 | 2 → 3 | Start of 1.1: full manuals and school use | 735, 736, 743 to 747 | What 1.1 brings for schools |
+| after 1.1 | 3 | Interactive tutorials inside programs (1.2) | 737 | Tutorials in action |
+
+### Where we are (filled in every month)
+
+| Month | Steps done (education) | Coding overall | Person-months | Note |
+| --- | --- | --- | --- | --- |
+| December 2026 | 366 first slice, 367, 368, 372 to 374 | see [PROGRESS.md](PROGRESS.md) | about 66 of 5 350 pm (about 1.2 %) | plan written; numbers from the last coding report |
 
 ## Serbian angle
 

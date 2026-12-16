@@ -2,7 +2,7 @@
 
 [English](LEARNING.md) · **Srpski** · Plan, 12. decembar 2026 · **[lite]**
 
-Vlasnik je tražio (12. decembar 2026) plan za promociju obrazovnih funkcija u README-u, dokumentaciji, planu promocije i videima, i kako se u to uklapaju naš chat, zajednički rad, deljenje fajlova i DreamCatcher. Ova strana skuplja ono što već postoji na drugim stranama; **ne dodaje korake u roadmap** (promocija nikad ne dobija korake). Funkcije koje još nisu kodirane uvek se prikazuju kao *Plan, još nije kodirano*.
+Vlasnik je tražio (12. decembar 2026) plan za promociju obrazovnih funkcija u README-u, dokumentaciji, planu promocije i videima, i kako se u to uklapaju naš chat, zajednički rad, deljenje fajlova i DreamCatcher. Ova strana skuplja ono što već postoji na drugim stranama; njeni koraci u roadmapu su 754 do 756 (vlasnik, 13. decembar 2026: *„obavezno uneti korake u roadmap”*). Funkcije koje još nisu kodirane uvek se prikazuju kao *Plan, još nije kodirano*.
 
 Poruka: ***„OS sa kojim učiš praveći.”*** (EN: *"The OS you learn with by making things."*)
 
@@ -42,8 +42,8 @@ Oni su **„zajednička” polovina** učenja: pomoć i tutorijali uče jednu os
 | **README** (SR, EN) | Odeljak *Učenje sa Neom* sa porukom, kratkom tabelom i linkom ovde | sada (ova izmena) |
 | **Dokumentacija** | Ova strana, linkovi iz [HELP.sr.md](HELP.sr.md), [KIDS.sr.md](KIDS.sr.md) i [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md) | sada |
 | **Plan promocije** (dokument plana projekta) | Red za *obrazovanje* u svakoj fazi: devlog objave sa prvim uputstvom i obilaskom (1.0), nastavnici i grupe za informatiku na lansiranju 1.0, škole i paket kurseva u 1.1, tutorijali u 1.2; ništa se ne objavljuje bez vlasnikovog odobrenja | uz sledeće osvežavanje plana |
-| **Video** *Uči sa Neom* (SR, EN, oko 0:50) | Vidi scenario ispod | renderuje se na sledećoj prekretnici (pravilo renderovanja), ne pre |
-| **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Pomoć sa *Pokaži mi*, strana uputstva, DreamCatcher tabla na dva računara, Razgovor deli zadatak, oznaka *Plan, još nije kodirano* gde treba | na istoj prekretnici |
+| **Video** *Uči sa Neom* (SR, EN, oko 0:50) | Vidi scenario ispod | prva verzija januar 2027 (korak 756), pa osvežavanje svakog meseca (korak 754) |
+| **HTML demo** `neo-learn.html` / `neo-ucenje.html` | Pomoć sa *Pokaži mi*, strana uputstva, DreamCatcher tabla na dva računara, Razgovor deli zadatak, oznaka *Plan, još nije kodirano* gde treba | uz video |
 
 ### Scenario videa: *Uči sa Neom* (oko 0:50)
 
@@ -59,6 +59,32 @@ Oni su **„zajednička” polovina** učenja: pomoć i tutorijali uče jednu os
 | 0:48 | Dijana, poruka | *OS sa kojim učiš praveći.* |
 
 Svaki slajd funkcije koja još nije kodirana nosi oznaku *Plan, još nije kodirano*.
+
+## Mesec po mesec: faze od sada (korak 755)
+
+Vlasnik je tražio (13. decembar 2026) plan po fazama i po mesecima od sada, sa time kako napredujemo, i da se dokumentacija i videi osvežavaju svakog meseca (korak 754). Meseci ispred su plan, ne obećanje: pri svakom mesečnom osvežavanju popunjava se red *Gde smo*, a kasniji meseci se pomeraju po stvarnom tempu.
+
+| Mesec | Faza (plan promocije) | Obrazovni fokus | Koraci koji trebaju | Šta README, docs i video pokazuju tog meseca |
+| --- | --- | --- | --- | --- |
+| decembar 2026 | 0, devlog | Sam plan: pomoć, uputstva, zajedničko učenje | 733 do 737, 754 do 756 (upisani) | Ova strana, odeljak u README-u, scenario za *Uči sa Neom* |
+| januar 2027 | 0, devlog | Pomoć za ceo sistem i obilazak pri prvom paljenju, završeni | 366 do 369 | Prvi video *Uči sa Neom* (756) sa pravim snimcima Pomoći i obilaska |
+| februar 2027 | 0, devlog | Kratka pomoć u prvim programima (F1, Pomoć › Ovaj program) | 733 (prvi programi) | Strane pomoći za Ormar, Neo DOS, Podešavanja; snimci F1 |
+| mart 2027 | 1, tiho | Pisano uputstvo, prvo izdanje (HTML, PDF) uz ISO na prekretnici | 734 | Uputstvo u Neo folderu i na veb strani; grupe nastavnika samo uz vlasnikovo odobrenje |
+| april 2027 | 1, tiho | Pero i Razgovor na lokalnoj mreži | 194 do 197, 201 do 203 | Razgovor deli zadatak, živ fajl iz Pera |
+| maj 2027 | 1, tiho | DreamCatcher tabla na dva računara | koraci DreamCatcher-a u [DREAMCATCHER.sr.md](DREAMCATCHER.sr.md) | Dva pokazivača na jednoj tabli |
+| jun 2027 | 1, tiho | Školska klupa: pregled razreda i deljenje ekrana | 205 | Pločice Školske klupe; demo za kraj školske godine |
+| jul 2027 | 1, tiho | Dečja soba i Neo BASIC za leto | [KIDS.sr.md](KIDS.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md) | Letnji kutak programiranja za decu |
+| avgust 2027 | 1, tiho | Kamera za učenje kroz pravljenje, ako bude odobrena | 738 do 742 (PR #228) | Stop-motion napravljen na Neu |
+| septembar 2027 | 1 → 2 | Povratak u školu: uputstvo za svaki program iz 1.0 | 733, 734 završeni | *Uči sa Neom* sa skoro svim slajdovima pravim |
+| oktobar 2027 | 2, lansiranje kad je 1.0 spreman | Lansiranje 1.0, ako su grupe 1 i 2 gotove | grupe 1 i 2 | Video i README za lansiranje; inače mesec ponavlja fokus koji kasni |
+| novembar 2027 | 2 → 3 | Početak 1.1: puna uputstva i školska upotreba | 735, 736, 743 do 747 | Šta 1.1 donosi školama |
+| posle 1.1 | 3 | Interaktivni tutorijali u programima (1.2) | 737 | Tutorijali na delu |
+
+### Gde smo (popunjava se svakog meseca)
+
+| Mesec | Urađeni koraci (obrazovanje) | Kodiranje ukupno | Čovek-meseci | Napomena |
+| --- | --- | --- | --- | --- |
+| decembar 2026 | 366 prvi deo, 367, 368, 372 do 374 | vidi [PROGRESS.md](PROGRESS.md) | oko 66 od 5 350 č-m (oko 1,2 %) | plan upisan; brojevi iz poslednjeg izveštaja o kodiranju |
 
 ## Srpski aspekt
 
