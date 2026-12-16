@@ -212,6 +212,18 @@ Vlasnik je 16. decembra 2026 usvojio M8 do M24, D12 do D19, S1 i S2 i tražio ih
 | Sa prelaskom na Genode na seL4 | 777 TLSF | Pripada putanjama memorije u kernelu |
 | 1.1 | 766, 767, 774, 775, 778 | Posle 1.0, redom za 1.1 |
 
-Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 786 (779 do 785 su Sculpt OS koraci iz docs/SCULPT).
+Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 787 (779 do 785 su Sculpt OS koraci iz docs/SCULPT; 786 je ispod).
+
+### Udaljeni sto: VNC server i RDP klijent (1.1, korak 786, dodato 16. decembra 2026)
+
+Vlasnik je izabrao (16. decembar 2026): *„VNC server, RDesktop: stavi u 1.1.“*
+
+| # | Ideja | Ide u (bez novog programa) | Start meni / ikona i pull-down meni | Inspired by (izvor, platforma, godina) | Srpski aspekt |
+| --- | --- | --- | --- | --- | --- |
+| M25 | **Udaljeni sto u oba smera**: **VNC server** da drugi računar (ili telefon) vidi i pomogne na ovom Neo stolu, podrazumevano ugašen, samo u kućnoj mreži dok korisnik ne dozvoli više, lozinka i Lampica na Traci dok neko gleda, *Samo gledanje* ili *Dozvoli upravljanje*; i **RDP i VNC klijent** koji otvara Windows PC ili drugi računar u običnom Neo prozoru (klipbord, fajlovi prevlačenjem, zvuk) | Prozor u moj Neo (korak 355), Podešavanja › Deljenje, Ormar Pro za fajlove | Podešavanja › Deljenje › Dozvoli da neko vidi moj sto; start meni Mreža › Udaljeni sto…; Neo DOS `VNCSERVER ON`, `REMOTE <host>` | VNCServer (MorphOS 3.6), RDesktop i RDesktopGui (MorphOS 3.2, 3.4); RFB/VNC (Olivetti and Oracle Research Lab, 1998); FreeRDP (2009); KRDC i Remmina (Linux) | Pomozi roditeljima ili baki sa svog računara: dugme *Pomozi mi* šalje jednokratni kod umesto adrese |
+
+| Korak | Verzija | Rad | Oko |
+| --- | --- | --- | --- |
+| 786 | 1.1 | M25, VNC server (po uzoru na wayvnc, podrazumevano ugašen, lozinka, Lampica, gledanje ili upravljanje, jednokratni kod *Pomozi mi*) i RDP/VNC klijent u Neo prozoru (FreeRDP, LibVNCClient), klipbord i prevlačenje fajlova; prvo x86_64 (ARM stub) | 2 č-m |
 
 Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
