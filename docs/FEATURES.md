@@ -390,8 +390,8 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Control board [lite]:** Caretaker in full screen, drawn by the system, works even when the Desk hangs; Win+Shift+Esc (proposed), Neo menu › Control board, Caretaker *View › Full screen*. Inspired by: the Sculpt Leitzentrale on F12 (2017).
 - **Clean start and What I changed [lite]:** start with factory settings without deleting yours (start menu, step 757); a Prefs page with every difference from the factory settings and *Undo this*; `CHANGES`. Inspired by: Sculpt's stateless base (2018), Amiga *No Startup-Sequence* (1990).
 - **Publishers and versions in Treasury [lite]:** who published a program and its signature, a new publisher only by its key, *Program › Versions…* and *Use previous version* for one program. Inspired by: the Genode depot (Genode 17.05, 2017).
-- In 1.1: **Neo builds Neo**, the Application SDK on Neo itself, `BUILD`, `RUN`, `TEST` (step 782). Inspired by: the Goa SDK on Sculpt OS (2026).
-- Coding steps 776 to 781 (1.0, about 9 person-months) and 782 (1.1, about 3 person-months). Documentation only, nothing is coded.
+- In 1.1: **Neo builds Neo**, the Application SDK on Neo itself, `BUILD`, `RUN`, `TEST` (step 785). Inspired by: the Goa SDK on Sculpt OS (2026).
+- Coding steps 779 to 784 (1.0, about 9 person-months) and 785 (1.1, about 3 person-months). Documentation only, nothing is coded.
 
 **The progress bar follows the theme** (added 2 December 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md), PB1 to PB7)
 - **Themed progress bar [lite]:** the Neo Kit ProgressBar takes track, fill, border, shape and style from the theme file, with a style for every look (segmented blocks in Grey Office, a moving shine in Glass, loading stripes in Spectrum...). Today only the *Hello* window has a bar, a fixed amber one. Inspired by: MUI preferences (Amiga, 1993), MUI 4 truecolor gradients and user-defined gadget shapes (MorphOS, MUI 4 alpha 2005), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).

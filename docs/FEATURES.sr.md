@@ -390,8 +390,8 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Kontrolna tabla [lite]:** Domar preko celog ekrana, crta ga sistem, radi i kad se Sto zaglavi; Win+Shift+Esc (predlog), Neo meni › Kontrolna tabla, Domar *Prikaz › Preko celog ekrana*. Inspirisano: Sculpt Leitzentrale na F12 (2017).
 - **Čist start i Šta sam promenio [lite]:** start sa fabričkim podešavanjima bez brisanja tvojih (meni za start, korak 757); strana Podešavanja sa svakom razlikom od fabričkog i *Vrati ovo*; `CHANGES`. Inspirisano: Sculpt osnova bez stanja (2018), Amiga *No Startup-Sequence* (1990).
 - **Izdavači i verzije u Riznici [lite]:** ko je izdao program i njegov potpis, novi izdavač samo ključem, *Program › Verzije…* i *Koristi prethodnu verziju* za jedan program. Inspirisano: Genode depo (Genode 17.05, 2017).
-- U 1.1: **Neo pravi Neo**, Application SDK na samom Neou, `BUILD`, `RUN`, `TEST` (korak 782). Inspirisano: Goa SDK na Sculpt OS-u (2026).
-- Koraci kodiranja 776 do 781 (1.0, oko 9 čovek-meseci) i 782 (1.1, oko 3 čovek-meseca). Samo dokumentacija, ništa nije kodirano.
+- U 1.1: **Neo pravi Neo**, Application SDK na samom Neou, `BUILD`, `RUN`, `TEST` (korak 785). Inspirisano: Goa SDK na Sculpt OS-u (2026).
+- Koraci kodiranja 779 do 784 (1.0, oko 9 čovek-meseci) i 785 (1.1, oko 3 čovek-meseca). Samo dokumentacija, ništa nije kodirano.
 
 **Traka napretka prati temu** (dodato 2. decembra 2026; detalji i krediti u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md), PB1 do PB7)
 - **Traka napretka sa temama [lite]:** Neo Kit traka napretka uzima podlogu, punjenje, okvir, oblik i stil iz fajla teme, sa stilom za svaki izgled (blokovi u Sivoj kancelariji, odsjaj koji putuje u Staklu, pruge učitavanja u Spectrumu...). Danas traku ima samo prozor *Zdravo*, stalnu narandžastu. Inspirisano sa: MUI podešavanja (Amiga, 1993), MUI 4 prelivi u punoj boji i oblici kontrola po izboru korisnika (MorphOS, MUI 4 alfa 2005), Mac OS 8 Platinum (Apple, 1997), Windows NT 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft, 2007/2009).
