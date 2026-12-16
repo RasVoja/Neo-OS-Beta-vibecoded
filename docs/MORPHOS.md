@@ -147,4 +147,34 @@ The owner asked (13 December 2026): *"MorphOS recent release included two packag
 
 About **11 person-months** in 1.0 (steps 759 to 765) and **9.5 person-months** in 1.1 (766, 767). With the MorphOS part from 28 November (steps 215 to 221, about 9 pm), MorphOS now gives Neo about 29.5 pm of planned work. Docs only, nothing coded.
 
+### OS features from the whole MorphOS history (M17 to M24, added 16 December 2026)
+
+The owner asked the same day to look past the programs, at the **OS features** of every MorphOS release, for anything Neo missed. We read the release notes of 2.0 to 2.7 and 3.1 to 3.22 (3.1, 3.3, 3.5, 3.7 and 3.9 hold only fixes). Most of what MorphOS added is already in the Neo plan (the table above); these eight are not:
+
+| # | Idea | Goes into (no new program) | Start menu / icon and pull-down menu | Inspired by (source, platform, year) | Serbian angle |
+| --- | --- | --- | --- | --- | --- |
+| M17 | **Lock screen with a password**: Win+L locks the desk at once, as on Windows; also after the screen saver, on closing a laptop lid, and from the Neo menu; the user's password or PIN per profile; notifications hidden while locked; a Kids' room profile can have no lock. Today Win+L goes through the looks: on the recommendation here it moves to **Win+Shift+L** | The desk, Prefs › Users, Lock | Neo menu › Lock (Win+L); Prefs › Users › Lock the screen; Neo DOS `LOCK` | Password Lock and the Lock Screen hotkey in IControl (MorphOS 3.4); Win+L (Windows XP, 2001) | Dijana sleeps on her blanket on the lock screen; *Zaključano* / *Закључано* in the script of the profile |
+| M18 | **Pause a program**: right-click a program on the Bar or in Caretaker › *Pause*, and it stops using the processor until *Continue*; for a long render, a game behind a meeting, or a program that runs wild; the Bar shows a small pause mark | Caretaker, the Bar, Neo DOS | Caretaker › Program › Pause / Continue; right-click on the Bar button; Neo DOS `FREEZE`, `THAW` | `Freeze` (MorphOS 2.1); `SIGSTOP` and `SIGCONT` (Unix, 1980s) | Plain words: *Pauziraj*, *Nastavi* |
+| M19 | **Scripts that run on an event**: Neo DOS scripts in `S:` run by themselves when something happens: `S:Network-Up` when the network is there, `S:Stick-In` when a USB stick is plugged in, `S:Blank` when the screen saver starts, `S:Battery-Low`, `S:Shutdown`; edited and switched on and off in the Startup Editor, with the seconds each one costs | Neo DOS, the Startup Editor (steps 233 to 244) | Prefs › Startup › Event scripts; Neo DOS `EVENTS` lists them | `S:user-network-startup` and blanker DOS scripts (MorphOS 3.4); `S:User-Startup` (AmigaOS, 1985); NetworkManager dispatcher scripts (Linux, 2000s) | A ready example: a stick named NEO-TEST offers *Osveži Neo sa fleša* (INSTALL UPDATE FLASH) |
+| M20 | **Every text on screen can be copied**: drag over any text in any window (an error, a dialog, About, a label, a notification) and copy it; *Copy the whole message* on every error | Neo Kit (every program) | Right-click › Copy, Copy the whole message; Ctrl+C | `MUIA_Text_Marking` for marking and copying any text (MorphOS 3.4) | *Kopiraj kao latinicu* / *Kopiraj kao ćirilicu* on any text |
+| M21 | **Archives as folders**: ZIP, 7z, TAR, LHA, LZX and ADF open in Cabinet Pro like a folder: look inside, drag a file out, search inside; *Unpack here* and *Pack into ZIP* on right-click; read-only first, writing ZIP later | Cabinet Pro, Find, Neo DOS | Right-click › Open as folder, Unpack here, Pack into ZIP; Neo DOS `CD` into an archive | Archive browsing in Ambient (MorphOS 2.0), xadfs (MorphOS); xadmaster (Amiga, 1998); compressed folders (Windows XP, 2001) | Old Yugoslav archives with YUSCII file names come out with the right č, ć, ž, š, đ (the existing `CHARSETCONVERT`) |
+| M22 | **`neo:` links**: a link in Help, a Quill document, a DreamCatcher note or a Letter that opens a Prefs page (`neo:prefs/mouse`), a folder (`neo:cabinet/DH1:Work`) or a Neo DOS command (always with a question before it runs); the link gadget (K36) knows them | Neo Kit link gadget, Help, Prefs | Right-click on any Prefs page or folder › Copy link; Help pages use them | MUI Hyperlink class with `amigados:` and `workbench:` links (MorphOS 2.7) | Help in Serbian links straight to the right setting, no more *go to… then…* |
+| M23 | **One keyboard and mouse for two computers (1.1)**: move the mouse past the edge of the screen to the next computer on the desk (Neo, Windows, macOS, Linux), the clipboard comes along; **Wake-on-LAN** wakes the other computer from Meter | Prefs › Devices, Meter | Prefs › Devices › Shared keyboard and mouse; Meter › Network › Wake a computer; Neo DOS `WAKEONLAN` | Synergy client and server (MorphOS 3.6 and 3.8); Input Leap (open source, 2021); `WakeOnLAN` (MorphOS 2.3) | The owner's own case: the WRX80 test PC and a laptop on one desk |
+| M24 | **Macro recorder (1.1)**: *Record* in any Neo program writes what you do as a Lux script (or Neo BASIC), *Play* repeats it, the script can be edited, saved, put on the Bar or tied to a key | Neo Kit, Lux port, Neo BASIC | Program › Macro › Record, Stop, Play; Neo DOS `MACRO` | Lua macro recorder in Scribble (MorphOS 3.8); ARexx macros (Amiga, 1987) | Ready macros in Quill: *Convert the document to Cyrillic*, *Fix quotes to „Serbian“* |
+
+**A choice for the owner (M17):** Win+L today switches the looks. Windows users press Win+L to lock and would be surprised. The recommendation: Win+L locks, the looks move to Win+Shift+L (the Neo menu › Look stays). Changing this needs a small code step and a line in the test lists.
+
+| Step | Version | Work | About |
+| --- | --- | --- | --- |
+| 768 | 1.0 | M17, the lock screen: password or PIN per profile, Win+L, lid and screen saver, hidden notifications, Dijana asleep; the looks to Win+Shift+L | 1 pm |
+| 769 | 1.0 | M18, pause and continue a program (Caretaker, the Bar, `FREEZE`, `THAW`) | 0.5 pm |
+| 770 | 1.0 | M19, event scripts in `S:` (network up, stick in, blank, battery low, shutdown), the Startup Editor page, `EVENTS` | 1 pm |
+| 771 | 1.0 | M20, any text on screen can be selected and copied, *Copy the whole message*, copy as Latin or Cyrillic | 0.5 pm |
+| 772 | 1.0 | M21, archives as folders in Cabinet Pro (read-only), *Unpack here*, *Pack into ZIP* | 1.5 pm |
+| 773 | 1.0 | M22, `neo:` links for Prefs pages, folders and Neo DOS commands, *Copy link* | 0.5 pm |
+| 774 | 1.1 | M23, shared keyboard and mouse (Input Leap protocol) and Wake-on-LAN | 1.5 pm |
+| 775 | 1.1 | M24, the macro recorder in every Neo program (Lux script, Neo BASIC) | 2 pm |
+
+The OS-feature part adds about **5 pm** to 1.0 (768 to 773) and **3.5 pm** to 1.1 (774, 775). With the programs part above, this whole MorphOS review is about **16 pm in 1.0** and **13 pm in 1.1**. Next free step: 776.
+
 See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [GAMES.md](GAMES.md), [NETWORK-DATA.md](NETWORK-DATA.md).
