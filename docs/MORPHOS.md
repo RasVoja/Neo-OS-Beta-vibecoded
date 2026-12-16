@@ -212,6 +212,6 @@ The owner adopted M8 to M24, D12 to D19, S1 and S2 on 16 December 2026 and asked
 | With the move to Genode on seL4 | 777 TLSF | It belongs to the kernel memory paths |
 | 1.1 | 766, 767, 774, 775, 778 | After 1.0, in the 1.1 order |
 
-Together the MorphOS review is about **18 pm in 1.0** (759 to 765, 768 to 773, 776, 777) and **14.5 pm in 1.1** (766, 767, 774, 775, 778). Next free step: 779.
+Together the MorphOS review is about **18 pm in 1.0** (759 to 765, 768 to 773, 776, 777) and **14.5 pm in 1.1** (766, 767, 774, 775, 778). Next free step: 786 (779 to 785 are the Sculpt OS steps of docs/SCULPT).
 
 See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [GAMES.md](GAMES.md), [NETWORK-DATA.md](NETWORK-DATA.md).

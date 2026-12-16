@@ -212,6 +212,6 @@ Vlasnik je 16. decembra 2026 usvojio M8 do M24, D12 do D19, S1 i S2 i tražio ih
 | Sa prelaskom na Genode na seL4 | 777 TLSF | Pripada putanjama memorije u kernelu |
 | 1.1 | 766, 767, 774, 775, 778 | Posle 1.0, redom za 1.1 |
 
-Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 779.
+Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 786 (779 do 785 su Sculpt OS koraci iz docs/SCULPT).
 
 Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
