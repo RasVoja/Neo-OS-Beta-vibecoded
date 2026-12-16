@@ -3701,7 +3701,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - About 470 h (697 200, 698 120, 699 80, 691 70).
 - Next free step number: 700.
 
-## "Do not show again" in the tour, and the Serbian check (16 December 2026, step 757)
+## "Do not show again" in the tour, and the Serbian check (16 December 2026, step 758)
 
 | What | Where |
 | --- | --- |
@@ -3713,4 +3713,4 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 
 - Tested in QEMU: the boot test clicks Next, then the box (30 px above Next), then Skip, and expects `TOUR OFF` saved in ENVARC:.
 - About 50 h (box and Prefs 20, Serbian check 30).
-- Next free step number: 758.
+- Next free step number: 759.

@@ -1167,7 +1167,7 @@ input='setenv look srbija\rrecnik komsibut\rbre\rдир\rsetenv look silver\rend
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Ja volim Srbiju: exit status $status, expected 33"
-# Neo DOS speaks Cyrillic in this look, so the look line does too (step 757).
+# Neo DOS speaks Cyrillic in this look, so the look line does too (step 758).
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."

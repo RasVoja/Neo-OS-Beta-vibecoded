@@ -1,4 +1,4 @@
-# Srpska provera radnog stola, menija i Neo DOS-a (korak 757)
+# Srpska provera radnog stola, menija i Neo DOS-a (korak 758)
 
 Vlasnik je tražio (12. decembar 2026) proveru svake srpske reči u programima i u Neo DOS-u: pogrešne ili besmislene fraze, stavke menija i prečice koje ne kažu pravu radnju, i engleski ostavljen u srpskom. Pročitano je oko 805 srpsko-engleskih parova u `user/` i svaka poruka Neo DOS-a bez srpske verzije. Engleska verzija: [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md).
 

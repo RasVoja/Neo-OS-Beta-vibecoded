@@ -1,4 +1,4 @@
-# Serbian check of the desk, the menus and Neo DOS (step 757)
+# Serbian check of the desk, the menus and Neo DOS (step 758)
 
 The owner asked (12 December 2026) for a check of every Serbian word in the programs and Neo DOS: wrong or meaningless phrases, menu items and shortcuts that do not say the real action, and English left in Serbian. About 805 Serbian and English pairs in `user/` were read, plus every Neo DOS message without a Serbian version. Serbian version: [TRANSLATION-REVIEW.sr.md](TRANSLATION-REVIEW.sr.md).
 
