@@ -41,7 +41,7 @@ For a developer, or an AI assistant with a small context window (for example a f
 9. **Music and apps** in the order of [MUSIC.md](MUSIC.md).
 10. **Kids' version** ([KIDS.md](KIDS.md)) once the desktop, Easy layout and Lock Keys exist, and the **app name and credits rule** ([APP-NAMES.md](APP-NAMES.md)) from the first program on.
 11. **Installer** beside Windows 11 ([BUILD-ISO.md](BUILD-ISO.md), section 6).
-12. Plan pages in the order each states: [AMIGA.md](AMIGA.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [BEOS-HAIKU.md](BEOS-HAIKU.md), [RISC-OS.md](RISC-OS.md).
+12. Plan pages in the order each states: [AMIGA.md](AMIGA.md), [CLASSIC-MAC.md](CLASSIC-MAC.md), [BEOS-HAIKU.md](BEOS-HAIKU.md), [RISC-OS.md](RISC-OS.md). The MorphOS steps 759 to 778 go with the parts they grow: the order is in [MORPHOS.md](MORPHOS.md), *In the coding order* (776 commands, 765, 763 and 769 first).
 
 ## Open choices that are the owner's
 
