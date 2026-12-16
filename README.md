@@ -215,6 +215,12 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 **Roots, a Rasta and Reggae look (optional):** red, gold and green stripes on vinyl black, a turntable in Gramophone, Dijana in sunglasses, the *Dub waves* screen saver and the Neo DOS eggs `ONELOVE`, `ROOTS`, `DUB`, `SKANK` and `IRIE`. Never the default. Songs from Root Label / LTDFM Music Global may come later as a separate, non-GPL Root Sounds pack, only with the label's written permission ([docs/RASTA-THEME.md](docs/RASTA-THEME.md), steps 382 to 388).
 
+## Learning with Neo
+
+> ***The OS you learn with by making things.***
+
+Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
+
 ## Plans and feature lists
 
 | Page | What it covers |
