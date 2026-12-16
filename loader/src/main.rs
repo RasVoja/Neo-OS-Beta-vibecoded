@@ -502,7 +502,7 @@ fn draw_status(n: usize, text: &str) {
 const NEO_VENDOR: uefi::runtime::VariableVendor =
     uefi::runtime::VariableVendor(uefi::guid!("b0c8a6e2-6e65-4f00-8a1b-4e424f534d4e"));
 
-/// Whether the start menu is drawn in the Neo look (step 786) or as the
+/// Whether the start menu is drawn in the Neo look (step 806) or as the
 /// classic text list (step 757). Kept in the UEFI variable `NeoStartMenu`
 /// ("neo" or "classic"), which the menu's C key and Neo DOS's
 /// `DUALBOOT MENU` change; the Neo look when it is not set.
@@ -521,7 +521,7 @@ fn save_look(neo: bool) {
     let _ = uefi::runtime::set_variable(cstr16!("NeoStartMenu"), &NEO_VENDOR, attrs, value);
 }
 
-/// The start menu (steps 757 and 786): a list like GRUB's. Up and Down (or
+/// The start menu (steps 757 and 806): a list like GRUB's. Up and Down (or
 /// Home and End) move the bar, Enter starts the entry under it, a number
 /// starts its entry at once (the keys of the old menu, kept), and the
 /// default starts by itself after MENU_SECONDS unless a key stops the

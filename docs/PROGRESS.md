@@ -3727,7 +3727,7 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - About 50 h (box and Prefs 20, Serbian check 30).
 - Next free step number: 759.
 
-## The start menu in the Neo look (16 December 2026, step 786)
+## The start menu in the Neo look (16 December 2026, step 806)
 
 | What | Code |
 | --- | --- |
@@ -3736,6 +3736,6 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | `DUALBOOT MENU [NEO\|CLASSIC\|SWITCH]` (`MENI NEO\|KLASICNI\|PREBACI`) through call 37 `menu`; menu bar › Neo › *Start menu look (Neo / classic)*; HELP line | `fortress/src/efi.rs`, `fortress/src/syscall.rs`, `user/neodos/src/install.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs` |
 
 - The owner, 16 December 2026: *"Da li ovo moze da izgleda malo lepse od GRUB, recimo vizuelno lepsi meni u Neo stilu?"*
-- Tested in QEMU with OVMF at 1280 x 800 and 1920 x 1080: the Neo look, Down, C to the classic menu, a restart keeps the classic menu, K brings the Neo look back. Pictures: [img/start-menu-neo-look.png](img/start-menu-neo-look.png), [img/start-menu-classic.png](img/start-menu-classic.png). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4au.
+- Tested in QEMU with OVMF at 1280 x 800 and 1920 x 1080: the Neo look, Down, C to the classic menu, a restart keeps the classic menu, K brings the Neo look back. Pictures: [img/start-menu-neo-look.png](img/start-menu-neo-look.png), [img/start-menu-classic.png](img/start-menu-classic.png). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4av.
 - About 60 h.
-- Next free step number: 787.
+- Next free step number: 807.

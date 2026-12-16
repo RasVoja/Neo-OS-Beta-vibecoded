@@ -2013,7 +2013,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // for its key). A full restart through the BIOS instead, so the
             // PC comes to the start menu, where Windows is one entry.
             MAct::Dos("restart full", ("Restartuj računar (kroz BIOS)", "Restart the PC (through the BIOS)")),
-            // Step 786: the start menu in the Neo look or the classic one.
+            // Step 806: the start menu in the Neo look or the classic one.
             MAct::Dos(
                 "dualboot menu switch",
                 ("Izgled menija za start (Neo / klasičan)", "Start menu look (Neo / classic)"),

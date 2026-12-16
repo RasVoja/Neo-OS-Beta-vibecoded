@@ -33,7 +33,7 @@ Posle koraka 232 ([INSTALLER.sr.md](INSTALLER.sr.md)):
 | 233 | AxRT kao zaseban program; tri AROS programa prevedena i pokrenuta u Neo prozorima (osnovni Lite, posle Linux kutije) |
 | 234 | Meni pri pokretanju: provera držanog tastera na uvodnoj slici, bezbedno pokretanje, opširno pokretanje, prethodni sistem, *poslednji put kad je radilo* |
 | 757 | Meni za start Neo loader-a kao GRUB: spisak sa trakom, strelice, Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja kao stavke (urađeno 16. decembra 2026, vidi dole) |
-| 786 | Meni za start u Neo izgledu: Dijanin logo, Neo boje, stavke na engleskom i srpskom, odbrojavanje kao traka; K prebacuje na klasičan meni (urađeno 16. decembra 2026, vidi dole) |
+| 806 | Meni za start u Neo izgledu: Dijanin logo, Neo boje, stavke na engleskom i srpskom, odbrojavanje kao traka; K prebacuje na klasičan meni (urađeno 16. decembra 2026, vidi dole) |
 | 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija |
 | 236 | Stack & Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa Projektima |
 | 237 | Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i Linux kutiju, srpski `locl` oblici |
@@ -62,13 +62,13 @@ Vlasnik, 12. decembar 2026: *"Ukini Windows boot iz Neo menija, samo može da na
 
 Inspired by: GRUB 2 meni (GNU, 2009), rEFInd (Roderick W. Smith, 2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Srpski ugao: red sa uputstvom ispod okvira je na engleskom i srpskom. Kod: `loader/src/main.rs`, `user/display/src/main.rs`; test: `scripts/test-usb-x86_64.sh` (dole, dole, Enter bira samoproveru). Pravi računar: [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4at.
 
-## Meni za start u Neo izgledu (korak 786, 16. decembar 2026)
+## Meni za start u Neo izgledu (korak 806, 16. decembar 2026)
 
 Vlasnik, 16. decembar 2026: *"Da li ovo može da izgleda malo lepše od GRUB-a, recimo vizuelno lepši meni u Neo stilu?"*
 
 ![Meni za start u Neo izgledu](img/start-menu-neo-look.png)
 
-| Šta | Korak 757 (klasičan) | Korak 786 (Neo izgled, podrazumevan) |
+| Šta | Korak 757 (klasičan) | Korak 806 (Neo izgled, podrazumevan) |
 | --- | --- | --- |
 | Ekran | tekstualni ekran firmvera, crn | crta ga loader: noćnoplavi prelaz (boje logoa) |
 | Vrh | jedan žuti red | **Dijanin logo** (varijanta C, kao na ekranu pokretanja), *Neo Boing Platinum OS*, *start menu · meni za start* |

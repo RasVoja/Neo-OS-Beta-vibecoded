@@ -1160,7 +1160,7 @@ pub fn dualboot(shell: &Shell, arg: &str) {
         restart_into_windows();
         return;
     }
-    // DUALBOOT MENU [NEO|CLASSIC|SWITCH] (step 786): the look of the Neo
+    // DUALBOOT MENU [NEO|CLASSIC|SWITCH] (step 806): the look of the Neo
     // loader's start menu, kept in the firmware (UEFI variable NeoStartMenu).
     let mut mw = a.split_whitespace();
     if mw.next().is_some_and(|x| x.eq_ignore_ascii_case("menu") || x.eq_ignore_ascii_case("meni")) {

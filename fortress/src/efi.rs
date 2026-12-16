@@ -173,13 +173,13 @@ pub fn set(name: &str, guid: &[u8; 16], data: &[u8]) -> Result<(), &'static str>
     }
 }
 
-/// Neo's own variables (step 786): B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E,
+/// Neo's own variables (step 806): B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E,
 /// the Neo partition type's GUID with "MN" (menu) at the end. The Neo
 /// loader reads `NeoStartMenu` from it.
 pub const NEO_VENDOR: [u8; 16] =
     [0xE2, 0xA6, 0xC8, 0xB0, 0x65, 0x6E, 0x00, 0x4F, 0x8A, 0x1B, 0x4E, 0x42, 0x4F, 0x53, 0x4D, 0x4E];
 
-/// The look of the Neo loader's start menu (step 786): `"neo"` (drawn in
+/// The look of the Neo loader's start menu (step 806): `"neo"` (drawn in
 /// Neo's colours with Dijana's logo, the default) or `"classic"` (the text
 /// list of step 757). `want` sets it first: "neo", "classic" or "switch".
 pub fn start_menu(want: &str) -> Result<&'static str, &'static str> {

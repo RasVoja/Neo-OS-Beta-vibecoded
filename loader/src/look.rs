@@ -1,4 +1,4 @@
-//! The start menu in the Neo look (step 786): the same list as the
+//! The start menu in the Neo look (step 806): the same list as the
 //! classic menu of step 757, drawn on the screen in Neo's colours instead
 //! of the firmware's text. A night-blue backdrop, Dijana's logo (variant
 //! C of assets/logo/, the one the boot screen shows), the system's name,

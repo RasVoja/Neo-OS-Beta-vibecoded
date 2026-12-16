@@ -720,7 +720,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // The firmware's boot list (step 682) and the restart into Windows (683).
         #[cfg(target_arch = "x86_64")]
         36 => Some(crate::efi::list_text()),
-        // The start menu's look (step 786): "menu", "menu neo|classic|switch".
+        // The start menu's look (step 806): "menu", "menu neo|classic|switch".
         #[cfg(target_arch = "x86_64")]
         37 if args().starts_with("menu") => Some(match crate::efi::start_menu(args()[4..].trim()) {
             Ok(look) => alloc::format!("menu {}\n", look),
