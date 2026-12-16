@@ -212,6 +212,18 @@ The owner adopted M8 to M24, D12 to D19, S1 and S2 on 16 December 2026 and asked
 | With the move to Genode on seL4 | 777 TLSF | It belongs to the kernel memory paths |
 | 1.1 | 766, 767, 774, 775, 778 | After 1.0, in the 1.1 order |
 
-Together the MorphOS review is about **18 pm in 1.0** (759 to 765, 768 to 773, 776, 777) and **14.5 pm in 1.1** (766, 767, 774, 775, 778). Next free step: 786 (779 to 785 are the Sculpt OS steps of docs/SCULPT).
+Together the MorphOS review is about **18 pm in 1.0** (759 to 765, 768 to 773, 776, 777) and **14.5 pm in 1.1** (766, 767, 774, 775, 778). Next free step: 787 (779 to 785 are the Sculpt OS steps of docs/SCULPT; 786 is below).
+
+### Remote desk: VNC server and RDP client (1.1, step 786, added 16 December 2026)
+
+The owner chose (16 December 2026): *"VNC server, RDesktop: put them in 1.1."*
+
+| # | Idea | Goes into (no new program) | Start menu / icon and pull-down menu | Inspired by (source, platform, year) | Serbian angle |
+| --- | --- | --- | --- | --- | --- |
+| M25 | **Remote desk both ways**: a **VNC server** so another computer (or a phone) can see and help on this Neo desk, off by default, only on the home network unless the user allows more, a password and a lamp on the Bar while someone watches, *View only* or *Allow control*; and an **RDP and VNC client** that opens a Windows PC or another computer in an ordinary Neo window (clipboard, files by drag and drop, sound) | Window to my Neo (step 355), Prefs › Sharing, Cabinet Pro for files | Prefs › Sharing › Let someone see my desk; start menu Network › Remote desk…; Neo DOS `VNCSERVER ON`, `REMOTE <host>` | VNCServer (MorphOS 3.6), RDesktop and RDesktopGui (MorphOS 3.2, 3.4); RFB/VNC (Olivetti and Oracle Research Lab, 1998); FreeRDP (2009); KRDC and Remmina (Linux) | Help a parent or grandparent from your own computer: *Pomozi mi* button sends a one-time code instead of an address |
+
+| Step | Version | Work | About |
+| --- | --- | --- | --- |
+| 786 | 1.1 | M25, VNC server (wayvnc-style, off by default, password, lamp, view only or control, one-time *Help me* code) and RDP/VNC client in a Neo window (FreeRDP, LibVNCClient), clipboard and file drop; x86_64 first (ARM stub) | 2 pm |
 
 See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [GAMES.md](GAMES.md), [NETWORK-DATA.md](NETWORK-DATA.md).
