@@ -175,6 +175,43 @@ The owner asked the same day to look past the programs, at the **OS features** o
 | 774 | 1.1 | M23, shared keyboard and mouse (Input Leap protocol) and Wake-on-LAN | 1.5 pm |
 | 775 | 1.1 | M24, the macro recorder in every Neo program (Lux script, Neo BASIC) | 2 pm |
 
-The OS-feature part adds about **5 pm** to 1.0 (768 to 773) and **3.5 pm** to 1.1 (774, 775). With the programs part above, this whole MorphOS review is about **16 pm in 1.0** and **13 pm in 1.1**. Next free step: 776.
+The OS-feature part adds about **5 pm** to 1.0 (768 to 773) and **3.5 pm** to 1.1 (774, 775). With the programs part above, this whole MorphOS review is about **16 pm in 1.0** and **13 pm in 1.1**. Commands and system solutions follow below.
+
+### Commands and system solutions from MorphOS (added 16 December 2026)
+
+On the owner's follow-up (*"I meant OS concepts, commands and solutions too"*), the commands and inner solutions of every release, beyond what [NEO-DOS.md](NEO-DOS.md) D7 to D11 already took:
+
+| # | Command or solution | What it does in Neo | Inspired by (source, platform, year) | Serbian angle |
+| --- | --- | --- | --- | --- |
+| D12 | `HASH` | `HASH neo.iso SHA256` prints the sum; `HASH CHECK SHA256SUMS` checks every file in the list and says *good* or *changed* in words. Every NBPOS ISO comes with SHA256 sums, so a tester checks the stick on Neo itself | `OFHash` (MorphOS 3.20, 2026); `sha256sum` (GNU coreutils, 2002) | Messages *ispravan* / *izmenjen* |
+| D13 | `TIMEIT` | `TIMEIT COPY big.iso USB0:` runs a command and tells how long it took | `Time` (MorphOS 2.3); `time` (Unix, 1970s) | |
+| D14 | `NEWER` | `IF NEWER a b` for scripts: is one file newer (by date or by `$VER`) than another | `Newer` (MorphOS 3.6, `FILEDATES` in 3.8) | |
+| D15 | `PATHPART` | Splits and joins names in scripts: `PATHPART FILE DH1:Work/a.txt` gives `a.txt` | `PathPart` (MorphOS 3.2) | |
+| D16 | `TEE` | Runs a command, shows its output and writes it to a file at the same time: `TEE RAM:log.txt BOOTLOG` | `Clone` (MorphOS 3.4); `tee` (Unix, 1970s) | |
+| D17 | `REQUESTSTRING`, `REQUESTCHOICE` | A script asks for a line of text or a choice in a small Neo Kit window, the answer goes into `ENV:` | `RequestString`, `RequestChoice` (MorphOS 3.20; AmigaOS 3.x) | Buttons *Da / Ne* in the language of the profile |
+| D18 | `WAITFOR` | `WAITFOR VOLUME USB0:`, `WAITFOR NETWORK`, `WAITFOR PROGRAM Quill`: a script waits for a volume, the network or a program, with a time limit | `WaitForLib`, `WaitForNotification` (MorphOS 3.4, 3.10) | |
+| D19 | `BATTERY`, `NETSTAT`, `QUOTE` | Battery in words and per cent; open network connections by program; quote a string for the shell, a URL or JSON | `C/Battery` (MorphOS 3.0), `NetStat` (MorphOS 3.2), `Quote` (MorphOS 3.16) | |
+| S1 | **TLSF allocator in the Fortress** | Memory for drivers, sound and the compositor comes from a TLSF allocator: allocation and freeing in a bounded, constant time, so sound and the picture never stutter because of memory | TLSF memory system (MorphOS 2.0); TLSF (Masmano and others, 2004) | |
+| S2 | **One sensors interface (1.1)** | Light sensor, accelerometer, laptop lid, fans and temperatures, game pads behind one Neo interface: brightness follows the room, the screen turns with a tablet, Arcade sees every pad the same way | `sensors.library` (MorphOS 3.2) | |
+
+| Step | Version | Work | About |
+| --- | --- | --- | --- |
+| 776 | 1.0 | D12 to D19, the Neo DOS commands `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (x86_64 first, ARM stub) | 1 pm |
+| 777 | 1.0 | S1, TLSF allocator for the Fortress real-time paths (drivers, sound, compositor), with a timing test in CI | 1 pm |
+| 778 | 1.1 | S2, one sensors interface and its first users (brightness, screen turn, Arcade pads) | 1.5 pm |
+
+### In the coding order
+
+The owner adopted M8 to M24, D12 to D19, S1 and S2 on 16 December 2026 and asked for them in the coding order. They go with the parts they grow, not as a block at the end:
+
+| When | Steps | Why then |
+| --- | --- | --- |
+| Next coding rounds (small, on code that exists) | 776 commands, 765 *Generalka* fuzzing in CI, 763 disk health and *Write to USB stick…* (USB storage of step 526 is done), 769 `FREEZE`/`THAW` | Neo DOS, USB and tasks already run on the ISO; `HASH` and *Write to USB stick* help every ISO test |
+| With group 2, the ISO milestone (desk, Neo Kit, Prefs) | 771 copy any text, 768 lock screen, 773 `neo:` links, 762 Prefs search (with 699), 770 event scripts (with the Startup Editor), 759 spelling (with Neo Kit text fields) | They are parts of Neo Kit, the desk and Prefs, built in that group |
+| With Cabinet Pro, Quill and DreamCatcher (group 5) | 764 file notes, 772 archives as folders, 760 Quill page tools, 761 Sheet | Each one grows its program when that program is coded |
+| With the move to Genode on seL4 | 777 TLSF | It belongs to the kernel memory paths |
+| 1.1 | 766, 767, 774, 775, 778 | After 1.0, in the 1.1 order |
+
+Together the MorphOS review is about **18 pm in 1.0** (759 to 765, 768 to 773, 776, 777) and **14.5 pm in 1.1** (766, 767, 774, 775, 778). Next free step: 779.
 
 See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [GAMES.md](GAMES.md), [NETWORK-DATA.md](NETWORK-DATA.md).

@@ -175,6 +175,43 @@ Vlasnik je istog dana tražio da pogledamo i dalje od programa, **OS funkcije** 
 | 774 | 1.1 | M23, deljena tastatura i miš (Input Leap protokol) i Wake-on-LAN | 1,5 č-m |
 | 775 | 1.1 | M24, snimač makroa u svakom Neo programu (Lux skripta, Neo BASIC) | 2 č-m |
 
-Deo o OS funkcijama dodaje oko **5 č-m** u 1.0 (768 do 773) i **3,5 č-m** u 1.1 (774, 775). Sa delom o programima iznad, ceo ovaj pregled MorphOS-a je oko **16 č-m u 1.0** i **13 č-m u 1.1**. Sledeći slobodan korak: 776.
+Deo o OS funkcijama dodaje oko **5 č-m** u 1.0 (768 do 773) i **3,5 č-m** u 1.1 (774, 775). Sa delom o programima iznad, ceo ovaj pregled MorphOS-a je oko **16 č-m u 1.0** i **13 č-m u 1.1**. Komande i sistemska rešenja slede ispod.
+
+### Komande i sistemska rešenja iz MorphOS-a (dodato 16. decembra 2026)
+
+Na vlasnikovu dopunu (*„mislio sam i na OS koncepte, komande, rešenja“*), komande i unutrašnja rešenja svih izdanja, preko onoga što je [NEO-DOS.sr.md](NEO-DOS.sr.md) D7 do D11 već uzeo:
+
+| # | Komanda ili rešenje | Šta radi u Neu | Inspired by (izvor, platforma, godina) | Srpski aspekt |
+| --- | --- | --- | --- | --- |
+| D12 | `HASH` | `HASH neo.iso SHA256` ispisuje zbir; `HASH CHECK SHA256SUMS` proverava svaki fajl sa spiska i kaže rečima *ispravan* ili *izmenjen*. Svaki NBPOS ISO dolazi sa SHA256 zbirovima, pa tester proverava stik u samom Neu | `OFHash` (MorphOS 3.20, 2026); `sha256sum` (GNU coreutils, 2002) | Poruke *ispravan* / *izmenjen* |
+| D13 | `TIMEIT` | `TIMEIT COPY big.iso USB0:` pokreće komandu i kaže koliko je trajala | `Time` (MorphOS 2.3); `time` (Unix, 1970-e) | |
+| D14 | `NEWER` | `IF NEWER a b` za skripte: da li je jedan fajl noviji (po datumu ili po `$VER`) od drugog | `Newer` (MorphOS 3.6, `FILEDATES` u 3.8) | |
+| D15 | `PATHPART` | Deli i spaja imena u skriptama: `PATHPART FILE DH1:Work/a.txt` daje `a.txt` | `PathPart` (MorphOS 3.2) | |
+| D16 | `TEE` | Pokreće komandu, pokazuje njen izlaz i istovremeno ga piše u fajl: `TEE RAM:log.txt BOOTLOG` | `Clone` (MorphOS 3.4); `tee` (Unix, 1970-e) | |
+| D17 | `REQUESTSTRING`, `REQUESTCHOICE` | Skripta pita za red teksta ili izbor u malom Neo Kit prozoru, odgovor ide u `ENV:` | `RequestString`, `RequestChoice` (MorphOS 3.20; AmigaOS 3.x) | Dugmad *Da / Ne* na jeziku profila |
+| D18 | `WAITFOR` | `WAITFOR VOLUME USB0:`, `WAITFOR NETWORK`, `WAITFOR PROGRAM Quill`: skripta čeka disk, mrežu ili program, sa vremenskim ograničenjem | `WaitForLib`, `WaitForNotification` (MorphOS 3.4, 3.10) | |
+| D19 | `BATTERY`, `NETSTAT`, `QUOTE` | Baterija rečima i u procentima; otvorene mrežne veze po programu; navodnici oko teksta za ljusku, URL ili JSON | `C/Battery` (MorphOS 3.0), `NetStat` (MorphOS 3.2), `Quote` (MorphOS 3.16) | |
+| S1 | **TLSF alokator u Tvrđavi** | Memorija za drajvere, zvuk i kompozitor dolazi iz TLSF alokatora: zauzimanje i oslobađanje u ograničenom, stalnom vremenu, pa zvuk i slika nikad ne zastanu zbog memorije | TLSF sistem memorije (MorphOS 2.0); TLSF (Masmano i drugi, 2004) | |
+| S2 | **Jedan interfejs za senzore (1.1)** | Senzor svetla, akcelerometar, poklopac laptopa, ventilatori i temperature, gejmpadovi iza jednog Neo interfejsa: osvetljenje prati sobu, ekran se okreće sa tabletom, Arkada vidi svaki gejmpad isto | `sensors.library` (MorphOS 3.2) | |
+
+| Korak | Verzija | Rad | Oko |
+| --- | --- | --- | --- |
+| 776 | 1.0 | D12 do D19, Neo DOS komande `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (prvo x86_64, ARM stub) | 1 č-m |
+| 777 | 1.0 | S1, TLSF alokator za delove Tvrđave koji rade u realnom vremenu (drajveri, zvuk, kompozitor), sa testom vremena u CI | 1 č-m |
+| 778 | 1.1 | S2, jedan interfejs za senzore i prvi korisnici (osvetljenje, okretanje ekrana, gejmpadovi u Arkadi) | 1,5 č-m |
+
+### U rasporedu kodiranja
+
+Vlasnik je 16. decembra 2026 usvojio M8 do M24, D12 do D19, S1 i S2 i tražio ih u rasporedu kodiranja. Idu uz delove koje proširuju, ne kao blok na kraju:
+
+| Kada | Koraci | Zašto tada |
+| --- | --- | --- |
+| Sledeće runde kodiranja (malo, na kodu koji postoji) | 776 komande, 765 *Generalka* fuzzing u CI, 763 zdravlje diska i *Upiši na USB stik…* (USB diskovi iz koraka 526 su gotovi), 769 `FREEZE`/`THAW` | Neo DOS, USB i zadaci već rade na ISO-u; `HASH` i *Upiši na USB stik* pomažu svaki test ISO-a |
+| Sa grupom 2, ISO prekretnicom (sto, Neo Kit, Podešavanja) | 771 kopiranje svakog teksta, 768 zaključan ekran, 773 `neo:` linkovi, 762 pretraga Podešavanja (uz 699), 770 skripte za događaje (uz Uređivač pokretanja), 759 pravopis (uz Neo Kit polja) | Delovi su Neo Kit-a, stola i Podešavanja, koji se grade u toj grupi |
+| Sa Ormarom Pro, Quill-om i DreamCatcher-om (grupa 5) | 764 beleške uz fajlove, 772 arhive kao fascikle, 760 alati za stranu u Quill-u, 761 Tablica | Svaki proširuje svoj program kad se taj program kodira |
+| Sa prelaskom na Genode na seL4 | 777 TLSF | Pripada putanjama memorije u kernelu |
+| 1.1 | 766, 767, 774, 775, 778 | Posle 1.0, redom za 1.1 |
+
+Ukupno pregled MorphOS-a je oko **18 č-m u 1.0** (759 do 765, 768 do 773, 776, 777) i **14,5 č-m u 1.1** (766, 767, 774, 775, 778). Sledeći slobodan korak: 779.
 
 Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).

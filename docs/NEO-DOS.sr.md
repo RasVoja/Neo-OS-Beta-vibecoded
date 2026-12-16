@@ -58,6 +58,14 @@ Zasluge navodimo što poštenije možemo; gde detalj originala još treba prover
 | D9 | **`AUTOMATE`** | Upravlja otvorenim programom iz skripte: `AUTOMATE PERO OPEN "HOME:Izveštaj"`, `AUTOMATE PISMO CLICK "Pošalji"`. Neo programi odgovaraju preko svog Lux porta ([ADVANCED.sr.md](ADVANCED.sr.md) X7); programi iz Linux kutije preko stabla pristupačnosti (AT-SPI2). Brava pita prvi put | MorphOS alati za automatizaciju (detalj treba proveriti); ARexx (Amiga, 1987) | macOS Automator (2005) i AppleScript, AutoHotkey (2003) |
 | D10 | **`NTP`** | `NTP` odmah podesi sat sa mreže; `NTP AUTO` ga drži tačnim. Uz to vremenska zona za `DATE` i `TIME`, koji danas pokazuju UTC | MorphOS alati za mrežni sat (detalj treba proveriti); Amiga SNTP alati; NTP (Dejvid L. Mils, 1985) | `chrony`, Windows Time servis |
 | D11 | **`PING`, `ROUTE`, `TRACE`** | Provera mreže običnim rečima: `PING pi.local` (sa vremenom u ms i *nema odgovora* rečima), `ROUTE` za put iz ovog računara, `TRACE neo.example` za svaki skok na putu | mrežne naredbe Amiga TCP stekova (AmiTCP, 1990-te) i MorphOS mrežnog steka (detalj treba proveriti); `ping` (Majk Mus, 1983), `traceroute` (Van Džejkobson, 1987) | Windows `ping`, `route`, `tracert` |
+| D12 | **`HASH`** | `HASH neo.iso SHA256` ispisuje zbir; `HASH CHECK SHA256SUMS` proverava svaki fajl sa spiska i kaže rečima *ispravan* ili *izmenjen*; tester proverava ISO stik u samom Neu | `OFHash` (MorphOS 3.20, 2026) | `sha256sum` (GNU coreutils, 2002) |
+| D13 | **`TIMEIT`** | Pokreće komandu i kaže koliko je trajala | `Time` (MorphOS 2.3) | `time` (Unix, 1970-e) |
+| D14 | **`NEWER`** | `IF NEWER a b`: da li je jedan fajl noviji, po datumu ili po `$VER` | `Newer` (MorphOS 3.6) | |
+| D15 | **`PATHPART`** | Deli i spaja imena fajlova u skriptama | `PathPart` (MorphOS 3.2) | |
+| D16 | **`TEE`** | `TEE RAM:log.txt BOOTLOG` pokazuje izlaz i piše ga u fajl | `Clone` (MorphOS 3.4) | `tee` (Unix, 1970-e) |
+| D17 | **`REQUESTSTRING`, `REQUESTCHOICE`** | Skripta pita za tekst ili izbor u malom prozoru, odgovor ide u `ENV:` | MorphOS 3.20 | AmigaOS 3.x |
+| D18 | **`WAITFOR`** | Čeka disk, mrežu ili program, sa vremenskim ograničenjem | `WaitForLib`, `WaitForNotification` (MorphOS 3.4, 3.10) | |
+| D19 | **`BATTERY`, `NETSTAT`, `QUOTE`** | Baterija rečima; mrežne veze po programu; navodnici za ljusku, URL i JSON | MorphOS 3.0, 3.2, 3.16 | |
 
 ## Demo i video
 
@@ -75,6 +83,7 @@ Posle koraka 244 ([ADVANCED.sr.md](ADVANCED.sr.md)):
 | 248 | `CHARSETCONVERT` (sa srpskim kodnim stranama) i `CHANGETASKPRI` |
 | 249 | `MOUNT SSH:`, `SMB:`, `P9:` i `MIRROR` sa planom |
 | 250 | `AUTOMATE`, `NTP` i vremenska zona, `PING`, `ROUTE`, `TRACE` |
+| 776 | D12 do D19: `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (16. decembar 2026, [MORPHOS.sr.md](MORPHOS.sr.md); u sledećim rundama kodiranja) |
 
 Oko **5 čovek-meseci**: šabloni 0,5, `ASSIGN` 1, tok skripte 0,7, kodne strane i prioritet 0,5, montiranje i `MIRROR` 1,2, `AUTOMATE` i mrežne naredbe 1,1. Sami drajveri za montiranje ostaju računati u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) i [ADVANCED.sr.md](ADVANCED.sr.md).
 
