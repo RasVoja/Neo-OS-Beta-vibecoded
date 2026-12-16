@@ -171,7 +171,8 @@ Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog
 | 740 | **Snimke: kamera u Albumu** (vlasnik, 12. decembar 2026: „neka mala aplikacija za snimke”): sopstvena ikona *Snimke* u start meniju otvara Album u režimu kamere (pravilo: funkcije u postojeće programe); fotografija, kratak video (snimač iz koraka 520 do 531), samookidač 3 i 10 s, ogledalo, čuva u Dokumenti/Snimke; pull-down Album › Kamera, prečica Win+Shift+C. Srpski ugao: okvir *Đački album* za školske fotografije | Photo Booth (Apple, Mac OS X, 2005); Cheese (GNOME, 2007) | 1 č-m | planirano |
 | 741 | **Osnovna zaštita kamere**: kamera je isključena dok je ne dozvoliš za taj program (pitanje *Dozvoli kameru za…?*, odgovor se pamti u `ENVARC:camera`), mala tačka kamere na Traci dok radi, jedan prekidač *Kamera isključena* u Neo meniju i na Traci (gasi je za sve), `CAMERA OFF` i `CAMERA LOG` u Neo DOS-u (ko ju je i kada koristio), snimci ostaju na računaru dok ih sam ne pošalješ; Dečja soba je posle dobija iz koraka 743. Srpski ugao: Dijana pokrije oči šapama dok je kamera isključena | indikator kamere (Apple, macOS, 2020); dozvole za kameru (Android 6, 2015); privatnost kamere (Windows 10, 2018) | 0,75 č-m | planirano |
 | 742 | **Kamera za učenje**: stop-motion u Snimkama (kadar po kadar, providan prethodni kadar, izvoz u video), time-lapse (biljka, eksperiment, oblaci), kamera za svesku (snimak papira sa ispravljanjem nagiba); pull-down Album › Kamera › Stop-motion, Time-lapse, Sveska. Srpski ugao: stop-motion vežba u duhu Zagrebačke škole crtanog filma (Jugoslavija, 1950-e), primeri sa srpskim natpisima | Dragonframe (2007); Stop Motion Studio (Cateater, 2011); iStopMotion (Boinx, 2005) | 0,75 č-m | planirano |
-| | **Kamera u 1.0, koraci 738 do 742** | | **4,5 č-m** | |
+| 748 | **Biblioteka znanja, rano izdanje** (vlasnik izabrao 16. decembra 2026: „Rano u 1.0 + puno u 1.1”): Kiwix kao Flatpak u Linux kutiji sa srpskom (ćirilica i latinica) i engleskom Vikipedijom i Vikirečnikom bez interneta; ikona *Biblioteka znanja* u start meniju, pull-down Pomoć › Biblioteka znanja; paketi se preuzimaju jednom ili kopiraju sa USB fleša. Srpski ugao: srpska Vikipedija prva na spisku, u izabranom pismu | Kiwix (2007); Wikipedia (2001); Encarta (Microsoft, 1993) | 0,2 č-m | planirano |
+| | **Kamera i znanje u 1.0, koraci 738 do 742 i 748** | | **4,7 č-m** | |
 
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
 
@@ -265,7 +266,7 @@ Vlasnik izabrao 12. decembra 2026 ([BROWSER-OPTIONS.sr.md](BROWSER-OPTIONS.sr.md
 | 707 | **Odbrana na ulazu u Pregledaču** (vlasnik, 12. decembar 2026: „Dodaj u 1.1”): blokator iskačućih prozora po sajtu, blok za lažna *Dozvoli obaveštenja*, autoplay zvuka i preusmeravanja; otvorene liste zlonamernih i phishing sajtova koje se preuzmu jednom i rade bez interneta (URLhaus, Phishing Army; nikad Google Safe Browsing); **Karantin** za preuzete fajlove (ne pokreću se dok ih ne pustiš, ClamAV ih proveri u Linux kutiji); svaka kartica u svom sandbox-u, bez fajlova, kamere i mikrofona dok ne dozvoliš (kartica dozvola, Lock). Pregledač › Privatnost › Iskačući prozori i › Karantin; Neo DOS `BROWSER QUARANTINE`. Srpski ugao: prepoznaje lažne nagradne igre i prevare „paket čeka” na srpskom | Opera blokator iskačućih prozora (Opera, 2000, proveriti); Gatekeeper karantin (Mac OS X 10.5, 2007); ClamAV (2002); URLhaus (abuse.ch, 2018) | 1,5 č-m | planirano za 1.1, posle koraka 700 |
 | | **Koraci 704 do 707** | | **9,4 č-m** | |
 
-### Verzija 1.1: kamera u školi, bezbedno deljenje i Neo škola (koraci 743 do 747)
+### Verzija 1.1: kamera u školi, bezbedno deljenje i Neo škola (koraci 743 do 747 i 749)
 
 Vlasnik je pitao 12. decembra 2026: *„Zanima me kada nam dolazi puna edukativna upotrebljivost, jer igramo na OS sa kojim učite i edukativnu upotrebu za mlade.”* Odgovor: **u 1.0 Neo je OS sa kojim učiš praveći** (Neo BASIC, Neo DOS, Pomoć › Nauči, Snimke sa stop-motion-om, koraci 738 do 742), a **puna školska upotreba stiže u 1.1**, jer traži profile korisnika i Dečju sobu (1.1), Sastanak i Emisiju kroz Linux kutiju (koraci 168 do 173 i 174 do 189) i kurseve Neo škole, koji do sada nisu imali korak.
 
@@ -276,7 +277,8 @@ Vlasnik je pitao 12. decembra 2026: *„Zanima me kada nam dolazi puna edukativn
 | 745 | **Školska klupa vidi kameru**: učenik jednim klikom pokaže svesku ili ogled celom razredu (kamera za svesku iz koraka 742), nastavnik ga prikaže na svim monitorima; učenik uvek vidi kad se njegova kamera gleda. Srpski ugao: podrazumevani predmeti po srpskom školskom programu | Veyon (2017); dokument kamera u učionici (ELMO, 1980-e) | 0,5 č-m | u planu za 1.1 |
 | 746 | **Bezbedno deljenje snimaka**: pre slanja iz Snimki ili Albuma briše GPS i EXIF, po želji zamagli lica u pozadini i natpise sa imenima, pita *„Kome šalješ?”* u Dečjoj sobi; izvoz na školski PeerTube ili BBBS. Srpski ugao: savet o deljenju slika dece usklađen sa srpskim Zakonom o zaštiti podataka o ličnosti (2018), uz proveru pre izdanja | ExifCleaner (2019); Signal zamućenje lica (2020) | 1 č-m | u planu za 1.1 |
 | 747 | **Neo škola: prvih deset kurseva, SR i EN**: kursevi u Pomoći (Uradi, Nauči, Pogledaj, Otvori) koji vode kroz pravi program: Neo BASIC, komandna linija za decu, kucanje, crtanje, Snimke i stop-motion, film i zvuk, mapa uma, mreža, bezbednost na internetu, prvi kod za igru; napredak se čuva u profilu, bez naloga. Srpski ugao: primeri iz domaće istorije računara (Galaksija, Voja Antonić, 1983) i ćirilični kurs kucanja | Kolibri (Learning Equality, 2017); Scratch (MIT, 2007); Logo (Papert, 1967) | 4 č-m | u planu za 1.1 |
-| | **Koraci 743 do 747** | | **7,5 č-m** | |
+| 749 | **Biblioteka znanja, puno izdanje**: ZIM paketi se čitaju nativno u Listaj-u (bez Linux kutije), pretraga iz Pomoć › Nauči i iz Traži nalazi i članke, link iz kursa Neo škole otvara pravi članak, odabrani paketi lekcija preko Kolibrija, paketi po profilu (Dečja soba dobija izbore za decu), ažuriranje paketa sa fleša; x86_64 prvo, ARM profil Neo Svuda (korak 581) koristi isto. Srpski ugao: srpski školski pojmovnik i Vikiknjige na srpskom u istom pretraživanju | Kiwix i libzim (2007); Kolibri (Learning Equality, 2017); Encarta (Microsoft, 1993) | 1,3 č-m | u planu za 1.1 |
+| | **Koraci 743 do 747 i 749** | | **8,8 č-m** | |
 
 ### Verzija 1.2: VR i mešovita stvarnost (koraci 663 do 667)
 
@@ -425,6 +427,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | libinput, libcamera | Linux | 2014, 2018 | 637, 639 | 6 (1.1) |
 | USB Video Class, Photo Booth, Dragonframe | USB-IF, Apple | 2005, 2007 | 738 do 742 | 5 |
 | Kolibri, Scratch, Veyon | Learning Equality, MIT | 2017, 2007 | 743 do 747 | 6 (1.1) |
+| Kiwix, Encarta | Kiwix, Microsoft | 2007, 1993 | 748, 749 | 5, 6 (1.1) |
 | Sound Open Firmware | Intel, Linux Foundation | 2018 | 638 | 6 (1.1) |
 | SDL GameControllerDB | SDL | 2013 | 640 | 6 (1.1) |
 | TPM 2.0, FIDO2 | TCG, FIDO Alliance | 2014, 2018 | 641 | 6 (1.1) |

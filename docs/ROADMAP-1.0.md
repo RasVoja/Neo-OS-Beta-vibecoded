@@ -171,7 +171,8 @@ On the owner's wish (3 December 2026) these steps come **after everything else o
 | 740 | **Snaps: the camera in Album** (the owner, 12 December 2026: "some small app for snaps"): its own *Snaps* icon in the start menu opens Album in camera mode (rule: features go into existing programs); photo, short video (the recorder from steps 520 to 531), 3 and 10 s self-timer, mirror, saves to Documents/Snaps; pull-down Album › Camera, shortcut Win+Shift+C. Serbian angle: a *School album* frame for class photos | Photo Booth (Apple, Mac OS X, 2005); Cheese (GNOME, 2007) | 1 pm | planned |
 | 741 | **Basic camera protection**: the camera stays off until you allow it for that program (a *Allow the camera for…?* question, the answer kept in `ENVARC:camera`), a small camera dot on the Bar while it runs, one *Camera off* switch in the Neo menu and on the Bar (turns it off for all), `CAMERA OFF` and `CAMERA LOG` in Neo DOS (who used it and when), shots stay on the computer until you send them; Kids' Room gets it later through step 743. Serbian angle: Dijana covers her eyes with her paws while the camera is off | camera indicator (Apple, macOS, 2020); camera permissions (Android 6, 2015); camera privacy (Windows 10, 2018) | 0.75 pm | planned |
 | 742 | **Camera for learning**: stop-motion in Snaps (frame by frame, see-through previous frame, export to video), time-lapse (a plant, an experiment, clouds), notebook camera (a shot of paper with tilt correction); pull-down Album › Camera › Stop-motion, Time-lapse, Notebook. Serbian angle: a stop-motion exercise in the spirit of the Zagreb School of Animated Film (Yugoslavia, 1950s), examples with Serbian captions | Dragonframe (2007); Stop Motion Studio (Cateater, 2011); iStopMotion (Boinx, 2005) | 0.75 pm | planned |
-| | **Camera in 1.0, steps 738 to 742** | | **4.5 pm** | |
+| 748 | **Knowledge Library, early edition** (the owner chose on 16 December 2026: "Early in 1.0 + full in 1.1"): Kiwix as a Flatpak in the Linux box with the Serbian (Cyrillic and Latin) and English Wikipedia and Wiktionary, no internet needed; a *Knowledge Library* icon in the start menu, pull-down Help › Knowledge Library; packs are downloaded once or copied from a USB stick. Serbian angle: the Serbian Wikipedia first on the list, in the chosen script | Kiwix (2007); Wikipedia (2001); Encarta (Microsoft, 1993) | 0.2 pm | planned |
+| | **Camera and knowledge in 1.0, steps 738 to 742 and 748** | | **4.7 pm** | |
 
 ### Group 6: kept apart, not in the 1.0 count
 
@@ -265,7 +266,7 @@ The owner chose this on 12 December 2026 ([BROWSER-OPTIONS.md](BROWSER-OPTIONS.m
 | 707 | **Defence at the door in the Browser** (the owner, 12 December 2026: "Add to 1.1"): a per-site pop-up blocker, a block for fake *Allow notifications*, sound autoplay and redirects; open lists of malicious and phishing sites downloaded once and working offline (URLhaus, Phishing Army; never Google Safe Browsing); **Quarantine** for downloaded files (they do not run until you let them, ClamAV checks them in the Linux box); every tab in its own sandbox, with no files, camera or microphone until you allow them (permission card, Lock). Browser › Privacy › Pop-ups and › Quarantine; Neo DOS `BROWSER QUARANTINE`. Serbian angle: recognises fake prize games and "parcel waiting" scams in Serbian | Opera pop-up blocker (Opera, 2000, to be checked); Gatekeeper quarantine (Mac OS X 10.5, 2007); ClamAV (2002); URLhaus (abuse.ch, 2018) | 1.5 pm | planned for 1.1, after step 700 |
 | | **Steps 704 to 707** | | **9.4 pm** | |
 
-### Version 1.1: the camera at school, safe sharing and Neo School (steps 743 to 747)
+### Version 1.1: the camera at school, safe sharing and Neo School (steps 743 to 747 and 749)
 
 The owner asked on 12 December 2026: *"I want to know when full educational use arrives, since we play on the OS you learn with and educational use for young people."* The answer: **in 1.0 Neo is the OS you learn with by making things** (Neo BASIC, Neo DOS, Help › Learn, Snaps with stop-motion, steps 738 to 742), and **full school use arrives in 1.1**, because it needs user profiles and Kids' Room (1.1), Meeting and Broadcast through the Linux box (steps 168 to 173 and 174 to 189) and the Neo School courses, which had no step until now.
 
@@ -276,7 +277,8 @@ The owner asked on 12 December 2026: *"I want to know when full educational use 
 | 745 | **SchoolDesk sees the camera**: a pupil shows a notebook or an experiment to the whole class in one click (the notebook camera from step 742), the teacher shows it on every monitor; the pupil always sees when their camera is being watched. Serbian angle: default subjects follow the Serbian school curriculum | Veyon (2017); classroom document camera (ELMO, 1980s) | 0.5 pm | planned for 1.1 |
 | 746 | **Safe sharing of shots**: before sending from Snaps or Album it strips GPS and EXIF, can blur background faces and name tags, asks *"Who are you sending this to?"* in Kids' Room; export to a school PeerTube or BBBS. Serbian angle: advice on sharing children's pictures in line with the Serbian Personal Data Protection Law (2018), checked before release | ExifCleaner (2019); Signal face blur (2020) | 1 pm | planned for 1.1 |
 | 747 | **Neo School: the first ten courses, SR and EN**: courses in Help (Do, Learn, Watch, Open) that guide you through the real program: Neo BASIC, the command line for kids, typing, drawing, Snaps and stop-motion, film and sound, mind maps, networks, staying safe online, first game code; progress is kept in the profile, no account. Serbian angle: examples from local computer history (Galaksija, Voja Antonić, 1983) and a Cyrillic typing course | Kolibri (Learning Equality, 2017); Scratch (MIT, 2007); Logo (Papert, 1967) | 4 pm | planned for 1.1 |
-| | **Steps 743 to 747** | | **7.5 pm** | |
+| 749 | **Knowledge Library, full edition**: ZIM packs read natively in Reader (no Linux box), search from Help › Learn and from Find also finds articles, a link in a Neo School course opens the real article, selected lesson packs through Kolibri, packs per profile (Kids' Room gets choices for children), pack updates from a USB stick; x86_64 first, the ARM profile Neo Everywhere (step 581) uses the same. Serbian angle: a Serbian school glossary and Serbian Wikibooks in the same search | Kiwix and libzim (2007); Kolibri (Learning Equality, 2017); Encarta (Microsoft, 1993) | 1.3 pm | planned for 1.1 |
+| | **Steps 743 to 747 and 749** | | **8.8 pm** | |
 
 ### Version 1.2: VR and mixed reality (steps 663 to 667)
 
@@ -425,6 +427,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | libinput, libcamera | Linux | 2014, 2018 | 637, 639 | 6 (1.1) |
 | USB Video Class, Photo Booth, Dragonframe | USB-IF, Apple | 2005, 2007 | 738 to 742 | 5 |
 | Kolibri, Scratch, Veyon | Learning Equality, MIT | 2017, 2007 | 743 to 747 | 6 (1.1) |
+| Kiwix, Encarta | Kiwix, Microsoft | 2007, 1993 | 748, 749 | 5, 6 (1.1) |
 | Sound Open Firmware | Intel, Linux Foundation | 2018 | 638 | 6 (1.1) |
 | SDL GameControllerDB | SDL | 2013 | 640 | 6 (1.1) |
 | TPM 2.0, FIDO2 | TCG, FIDO Alliance | 2014, 2018 | 641 | 6 (1.1) |
