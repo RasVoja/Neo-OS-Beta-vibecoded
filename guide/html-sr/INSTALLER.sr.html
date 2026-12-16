@@ -369,7 +369,8 @@ zapisati ni greškom u kodu; rezervna tabela se piše pre glavne; ništa od
 Windowsa (<code>\EFI\Microsoft\</code>, njegove particije) se ne
 menja.</p>
 <p><strong>BitLocker:</strong> kad se Windows pokrene preko drugog
-loadera (stavka 4 u Neo meniju), menja se ono što TPM meri, pa BitLocker
+loadera (stavka <em>Windows</em> menija za start; od koraka 757 više ne
+u Neo meniju na radnom stolu), menja se ono što TPM meri, pa BitLocker
 jednom može da traži ključ za oporavak. Drži ključ pri ruci, ili ostavi
 Windows prvi (<code>DUALBOOT FIRST WINDOWS</code>) i Neo pokreći
 tasterom firmvera ili sa <code>neo-dual-boot.cmd restart</code>.</p>
@@ -709,7 +710,12 @@ pored Windows-a Neo UEFI stavka ide druga; Neo pokrećeš iz menija
 firmvera (F11 na ASRock i ASUS pločama) ili ga činiš podrazumevanim sa
 <code>DUALBOOT FIRST NEO</code> (<code>DUALBOOT FIRST WINDOWS</code>
 vraća). Meni Neo loader-a: čist ekran, 10 sekundi odbrojavanja na
-ekranu, bilo koji taster ga zaustavlja.</p></li>
+ekranu, bilo koji taster ga zaustavlja. Od koraka 757 (16. decembar
+2026) to je spisak kao u GRUB-u: svetla traka na izabranoj stavci,
+strelice gore i dole, Home i End je pomeraju, Enter pokreće, tasteri sa
+brojevima i dalje odmah pokreću stavku; stavke su Neo, Neo samo tekst,
+samoprovera pri startu, Neo sa restartom kroz BIOS, Windows (kad je na
+disku) i UEFI podešavanja firmvera.</p></li>
 <li><p><strong>Fajl za osvežavanje</strong> (korak 690): kopiraj
 <code>neo-update.tar</code> na FAT32 ili exFAT fleš, pokreni instalirani
 Neo, utakni fleš i otkucaj

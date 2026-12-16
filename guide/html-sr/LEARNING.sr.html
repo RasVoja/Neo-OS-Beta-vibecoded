@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Učenje sa Neom: obrazovne funkcije i kako ih
+prikazujemo</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="učenje-sa-neom-obrazovne-funkcije-i-kako-ih-prikazujemo">Učenje
+sa Neom: obrazovne funkcije i kako ih prikazujemo</h1>
+<p><a href="../html-en/LEARNING.html">English</a> · <strong>Srpski</strong> · Plan,
+12. decembar 2026 · <strong>[lite]</strong></p>
+<p>Vlasnik je tražio (12. decembar 2026) plan za promociju obrazovnih
+funkcija u README-u, dokumentaciji, planu promocije i videima, i kako se
+u to uklapaju naš chat, zajednički rad, deljenje fajlova i DreamCatcher.
+Ova strana skuplja ono što već postoji na drugim stranama; njeni koraci
+u roadmapu su 754 do 756 (vlasnik, 13. decembar 2026: <em>„obavezno
+uneti korake u roadmap”</em>). Funkcije koje još nisu kodirane uvek se
+prikazuju kao <em>Plan, još nije kodirano</em>.</p>
+<p>Poruka: <em><strong>„OS sa kojim učiš praveći.”</strong></em> (EN:
+<em>"The OS you learn with by making things."</em>)</p>
+<h2 id="obrazovne-funkcije-po-verzijama">Obrazovne funkcije po
+verzijama</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Funkcija</th>
+<th>Gde je opisana</th>
+<th>Koraci</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Pomoć za ceo sistem (<em>Uradi, Nauči, Pogledaj, Otvori</em>),
+obilazak pri prvom paljenju, <em>Ako dolaziš sa…</em></td>
+<td><a href="HELP.sr.html">HELP.sr.md</a>, <a
+href="COMING-FROM.sr.html">COMING-FROM.sr.md</a></td>
+<td>366 do 369</td>
+<td>prvi delovi u ISO-u</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>Kratka pomoć u svakom programu i pisano uputstvo (HTML, PDF)</td>
+<td><a href="HELP.sr.html">HELP.sr.md</a></td>
+<td>733, 734</td>
+<td>planirano</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>Neo DOS i radna površina na srpskom (latinica, ćirilica) i
+engleskom</td>
+<td><a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a></td>
+<td>372 do 374</td>
+<td>urađeno</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>Dečja soba, Neo BASIC, Školsko zvono, DreamCatcher u jednostavnom
+režimu</td>
+<td><a href="KIDS.sr.html">KIDS.sr.md</a>, <a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, <a
+href="GAMES.sr.html">GAMES.sr.md</a>, <a
+href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a></td>
+<td>razni</td>
+<td>planirano, Neo BASIC delom</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>Razgovor, Pero zajedno i Školska klupa na školskoj mreži</td>
+<td><a href="WRITE-SEND-TALK.sr.html">WRITE-SEND-TALK.sr.md</a>, <a
+href="TOGETHER.sr.html">TOGETHER.sr.md</a></td>
+<td>194 do 205</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>Kamera za učenje kroz pravljenje (stop-motion, time-lapse, kamera za
+svesku)</td>
+<td>predloženo u PR #228</td>
+<td>738 do 742</td>
+<td>predloženo</td>
+</tr>
+<tr class="odd">
+<td>1.1</td>
+<td>Puno uputstvo za svaki program, poglavlja za pro paket</td>
+<td><a href="HELP.sr.html">HELP.sr.md</a></td>
+<td>735, 736</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>Školska klupa sa sveskom, prvih deset kurseva Neo škole, profili za
+decu, obične korisnike i profesionalce</td>
+<td>predloženo u PR #228</td>
+<td>743 do 747</td>
+<td>predloženo</td>
+</tr>
+<tr class="odd">
+<td>1.2</td>
+<td>Interaktivni tutorijali u svakom programu</td>
+<td><a href="HELP.sr.html">HELP.sr.md</a></td>
+<td>737</td>
+<td>planirano</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>Rukopis i sto za dodir; Neo asistent na nivou <em>Objasni</em>; VR u
+Neo školi</td>
+<td><a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a></td>
+<td>692, 693, 670, 663 do 667</td>
+<td>planirano</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="kako-se-uklapaju-chat-zajednički-rad-deljenje-fajlova-i-dreamcatcher">Kako
+se uklapaju chat, zajednički rad, deljenje fajlova i DreamCatcher</h2>
+<p>Oni su <strong>„zajednička” polovina</strong> učenja: pomoć i
+tutorijali uče jednu osobu, a ovo omogućava razredu ili porodici da uče
+zajedno. <strong>Nisu centralizovani</strong>: nema Neo servera ni
+naloga. Rade <strong>prvo lokalno</strong>, na kućnoj ili školskoj
+mreži, i baš to treba promovisati, jer rad i podaci dece ostaju u
+učionici.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Funkcija</th>
+<th>Šta radi u učenju</th>
+<th>Kako radi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Razgovor</strong></td>
+<td>Chat razreda, deljenje i skupljanje fajlova, živ dokument poslat
+drugu</td>
+<td>Bez naloga, računari se sami nalaze na mreži (mDNS), fajlovi idu
+pravo sa računara na računar (LocalSend protokol), poruke šifrovane
+(Noise); most ka XMPP-u ili Matrix-u samo kad ga korisnik uključi</td>
+</tr>
+<tr class="even">
+<td><strong>DreamCatcher</strong></td>
+<td>Školski projekat kao tabla: ideje, izvori, zadaci <em>Za uraditi,
+Radim, Gotovo</em>; zadatak nastavnika stiže kao kartica</td>
+<td>Dva ili više Neo računara uređuju istu tablu u isto vreme na
+lokalnoj mreži; tabla je običan folder, izvoz u OPML, Markdown, PDF</td>
+</tr>
+<tr class="odd">
+<td><strong>Pero zajedno</strong></td>
+<td>Zajedničko pisanje sastava ili školskog lista</td>
+<td>Isti mehanizam živog fajla kao u Razgovoru</td>
+</tr>
+<tr class="even">
+<td><strong>Školska klupa</strong></td>
+<td>Nastavnik vidi razred kao pločice, deli ekran, šalje zadatak</td>
+<td>Veyon (otvoreni kod) na školskoj mreži; jasan znak oka kad god se
+ekran gleda</td>
+</tr>
+<tr class="odd">
+<td><strong>Profili</strong> (1.1)</td>
+<td>Dete, običan, pro, svaki sa svojim podešavanjima i dokumentima</td>
+<td>Razmena između profila samo kroz Razgovor, oglasnu tablu ili Hive,
+uz izričit pristanak</td>
+</tr>
+</tbody>
+</table>
+<p>Šta za školu danas nedostaje: domaći iz kuće bez mosta, i veza sa
+platformom škole. Most ka postojećem školskom serveru (na primer Moodle
+ili Nextcloud) je <strong>samo ideja</strong>, bez koraka, dok vlasnik
+ne odluči.</p>
+<h2 id="plan-promocije-obrazovnih-funkcija">Plan promocije obrazovnih
+funkcija</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Gde</th>
+<th>Šta</th>
+<th>Kada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>README</strong> (SR, EN)</td>
+<td>Odeljak <em>Učenje sa Neom</em> sa porukom, kratkom tabelom i linkom
+ovde</td>
+<td>sada (ova izmena)</td>
+</tr>
+<tr class="even">
+<td><strong>Dokumentacija</strong></td>
+<td>Ova strana, linkovi iz <a href="HELP.sr.html">HELP.sr.md</a>, <a
+href="KIDS.sr.html">KIDS.sr.md</a> i <a
+href="WRITE-SEND-TALK.sr.html">WRITE-SEND-TALK.sr.md</a></td>
+<td>sada</td>
+</tr>
+<tr class="odd">
+<td><strong>Plan promocije</strong> (dokument plana projekta)</td>
+<td>Red za <em>obrazovanje</em> u svakoj fazi: devlog objave sa prvim
+uputstvom i obilaskom (1.0), nastavnici i grupe za informatiku na
+lansiranju 1.0, škole i paket kurseva u 1.1, tutorijali u 1.2; ništa se
+ne objavljuje bez vlasnikovog odobrenja</td>
+<td>uz sledeće osvežavanje plana</td>
+</tr>
+<tr class="even">
+<td><strong>Video</strong> <em>Uči sa Neom</em> (SR, EN, oko 0:50)</td>
+<td>Vidi scenario ispod</td>
+<td>prva verzija januar 2027 (korak 756), pa osvežavanje svakog meseca
+(korak 754)</td>
+</tr>
+<tr class="odd">
+<td><strong>HTML demo</strong> <code>neo-learn.html</code> /
+<code>neo-ucenje.html</code></td>
+<td>Pomoć sa <em>Pokaži mi</em>, strana uputstva, DreamCatcher tabla na
+dva računara, Razgovor deli zadatak, oznaka <em>Plan, još nije
+kodirano</em> gde treba</td>
+<td>uz video</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scenario-videa-uči-sa-neom-oko-050">Scenario videa: <em>Uči sa
+Neom</em> (oko 0:50)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Vreme</th>
+<th>Slika</th>
+<th>Reči (SR)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0:00</td>
+<td>Dijana otvara prozor Pomoći</td>
+<td><em>Neo te uči dok radiš.</em></td>
+</tr>
+<tr class="even">
+<td>0:06</td>
+<td>F1 u programu, strana za brz početak, okvir pulsira oko dugmeta
+(pravi snimak obilaska gde postoji)</td>
+<td><em>Svaki program ima svoju kratku pomoć, na srpskom i
+engleskom.</em></td>
+</tr>
+<tr class="odd">
+<td>0:15</td>
+<td>Pisano uputstvo kao HTML i PDF</td>
+<td><em>Celo uputstvo, na računaru, bez interneta.</em></td>
+</tr>
+<tr class="even">
+<td>0:22</td>
+<td>Dva računara, jedna DreamCatcher tabla, dva obojena pokazivača</td>
+<td><em>Projekat razreda na jednoj tabli, bez naloga, bez
+oblaka.</em></td>
+</tr>
+<tr class="odd">
+<td>0:30</td>
+<td>Razgovor: nastavnik šalje zadatak, učenik vraća fajl</td>
+<td><em>Fajlovi ostaju u učionici.</em></td>
+</tr>
+<tr class="even">
+<td>0:38</td>
+<td>Pločice Školske klupe, deljenje ekrana</td>
+<td><em>Nastavnik vidi razred i deli ekran.</em></td>
+</tr>
+<tr class="odd">
+<td>0:44</td>
+<td>Dečja soba, Neo BASIC, Školsko zvono</td>
+<td><em>Od prvog klika do prvog programa.</em></td>
+</tr>
+<tr class="even">
+<td>0:48</td>
+<td>Dijana, poruka</td>
+<td><em>OS sa kojim učiš praveći.</em></td>
+</tr>
+</tbody>
+</table>
+<p>Svaki slajd funkcije koja još nije kodirana nosi oznaku <em>Plan, još
+nije kodirano</em>.</p>
+<h2 id="mesec-po-mesec-faze-od-sada-korak-755">Mesec po mesec: faze od
+sada (korak 755)</h2>
+<p>Vlasnik je tražio (13. decembar 2026) plan po fazama i po mesecima od
+sada, sa time kako napredujemo, i da se dokumentacija i videi osvežavaju
+svakog meseca (korak 754). Meseci ispred su plan, ne obećanje: pri
+svakom mesečnom osvežavanju popunjava se red <em>Gde smo</em>, a kasniji
+meseci se pomeraju po stvarnom tempu.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Mesec</th>
+<th>Faza (plan promocije)</th>
+<th>Obrazovni fokus</th>
+<th>Koraci koji trebaju</th>
+<th>Šta README, docs i video pokazuju tog meseca</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>decembar 2026</td>
+<td>0, devlog</td>
+<td>Sam plan: pomoć, uputstva, zajedničko učenje</td>
+<td>733 do 737, 754 do 756 (upisani)</td>
+<td>Ova strana, odeljak u README-u, scenario za <em>Uči sa
+Neom</em></td>
+</tr>
+<tr class="even">
+<td>januar 2027</td>
+<td>0, devlog</td>
+<td>Pomoć za ceo sistem i obilazak pri prvom paljenju, završeni</td>
+<td>366 do 369</td>
+<td>Prvi video <em>Uči sa Neom</em> (756) sa pravim snimcima Pomoći i
+obilaska</td>
+</tr>
+<tr class="odd">
+<td>februar 2027</td>
+<td>0, devlog</td>
+<td>Kratka pomoć u prvim programima (F1, Pomoć › Ovaj program)</td>
+<td>733 (prvi programi)</td>
+<td>Strane pomoći za Ormar, Neo DOS, Podešavanja; snimci F1</td>
+</tr>
+<tr class="even">
+<td>mart 2027</td>
+<td>1, tiho</td>
+<td>Pisano uputstvo, prvo izdanje (HTML, PDF) uz ISO na prekretnici</td>
+<td>734</td>
+<td>Uputstvo u Neo folderu i na veb strani; grupe nastavnika samo uz
+vlasnikovo odobrenje</td>
+</tr>
+<tr class="odd">
+<td>april 2027</td>
+<td>1, tiho</td>
+<td>Pero i Razgovor na lokalnoj mreži</td>
+<td>194 do 197, 201 do 203</td>
+<td>Razgovor deli zadatak, živ fajl iz Pera</td>
+</tr>
+<tr class="even">
+<td>maj 2027</td>
+<td>1, tiho</td>
+<td>DreamCatcher tabla na dva računara</td>
+<td>koraci DreamCatcher-a u <a
+href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a></td>
+<td>Dva pokazivača na jednoj tabli</td>
+</tr>
+<tr class="odd">
+<td>jun 2027</td>
+<td>1, tiho</td>
+<td>Školska klupa: pregled razreda i deljenje ekrana</td>
+<td>205</td>
+<td>Pločice Školske klupe; demo za kraj školske godine</td>
+</tr>
+<tr class="even">
+<td>jul 2027</td>
+<td>1, tiho</td>
+<td>Dečja soba i Neo BASIC za leto</td>
+<td><a href="KIDS.sr.html">KIDS.sr.md</a>, <a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a></td>
+<td>Letnji kutak programiranja za decu</td>
+</tr>
+<tr class="odd">
+<td>avgust 2027</td>
+<td>1, tiho</td>
+<td>Kamera za učenje kroz pravljenje, ako bude odobrena</td>
+<td>738 do 742 (PR #228)</td>
+<td>Stop-motion napravljen na Neu</td>
+</tr>
+<tr class="even">
+<td>septembar 2027</td>
+<td>1 → 2</td>
+<td>Povratak u školu: uputstvo za svaki program iz 1.0</td>
+<td>733, 734 završeni</td>
+<td><em>Uči sa Neom</em> sa skoro svim slajdovima pravim</td>
+</tr>
+<tr class="odd">
+<td>oktobar 2027</td>
+<td>2, lansiranje kad je 1.0 spreman</td>
+<td>Lansiranje 1.0, ako su grupe 1 i 2 gotove</td>
+<td>grupe 1 i 2</td>
+<td>Video i README za lansiranje; inače mesec ponavlja fokus koji
+kasni</td>
+</tr>
+<tr class="even">
+<td>novembar 2027</td>
+<td>2 → 3</td>
+<td>Početak 1.1: puna uputstva i školska upotreba</td>
+<td>735, 736, 743 do 747</td>
+<td>Šta 1.1 donosi školama</td>
+</tr>
+<tr class="odd">
+<td>posle 1.1</td>
+<td>3</td>
+<td>Interaktivni tutorijali u programima (1.2)</td>
+<td>737</td>
+<td>Tutorijali na delu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gde-smo-popunjava-se-svakog-meseca">Gde smo (popunjava se svakog
+meseca)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mesec</th>
+<th>Urađeni koraci (obrazovanje)</th>
+<th>Kodiranje ukupno</th>
+<th>Čovek-meseci</th>
+<th>Napomena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>decembar 2026</td>
+<td>366 prvi deo, 367, 368, 372 do 374</td>
+<td>vidi <a href="../../docs/PROGRESS.md">PROGRESS.md</a></td>
+<td>oko 66 od 5 350 č-m (oko 1,2 %)</td>
+<td>plan upisan; brojevi iz poslednjeg izveštaja o kodiranju</td>
+</tr>
+</tbody>
+</table>
+<h2 id="srpski-aspekt">Srpski aspekt</h2>
+<p>Uzor za uputstvo i video je ton <em>Računara u vašoj kući</em>
+(1984), čiji su tekstovi korak po korak naučili jednu generaciju da kod
+kuće sklopi Galaksiju (Galaksija samo kao istorija, nikad kao prethodnik
+Nea). Lekcije prate nastavni plan informatike za osnovnu školu; sve
+latinicom i ćirilicom. Kanali za nastavnike (grupe i forumi nastavnika
+informatike u Srbiji) su u planu promocije i koriste se samo uz
+vlasnikovo odobrenje.</p>
+<p>Inspirisano: BBC Computer Literacy Project i BBC Micro u školama
+(BBC, Velika Britanija, 1981), Apple II u učionicama i MECC (SAD, 1978 i
+kasnije), Scratch i njegov desktop editor bez interneta (MIT, 2007 i
+kasnije), Veyon (2017, ranije iTALC 2004).</p>
+</body>
+</html>

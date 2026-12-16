@@ -58,6 +58,14 @@ Credits are given as fairly as we can; where a detail of an original still needs
 | D9 | **`AUTOMATE`** | Drives an open program from a script: `AUTOMATE QUILL OPEN "HOME:Report"`, `AUTOMATE LETTER CLICK "Send"`. Neo programs answer through their Lux port ([ADVANCED.md](ADVANCED.md) X7); Linux box programs are reached through the accessibility tree (AT-SPI2). Lock asks the first time | MorphOS automation tools (detail to be checked); ARexx (Amiga, 1987) | macOS Automator (2005) and AppleScript, AutoHotkey (2003) |
 | D10 | **`NTP`** | `NTP` sets the clock from the network now; `NTP AUTO` keeps it right. Also a time zone for `DATE` and `TIME`, which show UTC today | MorphOS network clock tools (detail to be checked); Amiga SNTP tools; NTP (David L. Mills, 1985) | `chrony`, Windows Time service |
 | D11 | **`PING`, `ROUTE`, `TRACE`** | Network checks in plain words: `PING pi.local` (with the time in ms and *no answer* in words), `ROUTE` for the path out of this computer, `TRACE neo.example` for each hop on the way | Network commands of Amiga TCP stacks (AmiTCP, 1990s) and the MorphOS network stack (detail to be checked); `ping` (Mike Muuss, 1983), `traceroute` (Van Jacobson, 1987) | Windows `ping`, `route`, `tracert` |
+| D12 | **`HASH`** | `HASH neo.iso SHA256` prints the sum; `HASH CHECK SHA256SUMS` checks every file in the list and says *good* or *changed* in words; a tester checks the ISO stick on Neo itself | `OFHash` (MorphOS 3.20, 2026) | `sha256sum` (GNU coreutils, 2002) |
+| D13 | **`TIMEIT`** | Runs a command and tells how long it took | `Time` (MorphOS 2.3) | `time` (Unix, 1970s) |
+| D14 | **`NEWER`** | `IF NEWER a b`: is one file newer, by date or by `$VER` | `Newer` (MorphOS 3.6) | |
+| D15 | **`PATHPART`** | Splits and joins file names in scripts | `PathPart` (MorphOS 3.2) | |
+| D16 | **`TEE`** | `TEE RAM:log.txt BOOTLOG` shows the output and writes it to a file | `Clone` (MorphOS 3.4) | `tee` (Unix, 1970s) |
+| D17 | **`REQUESTSTRING`, `REQUESTCHOICE`** | A script asks for text or a choice in a small window, the answer goes into `ENV:` | MorphOS 3.20 | AmigaOS 3.x |
+| D18 | **`WAITFOR`** | Waits for a volume, the network or a program, with a time limit | `WaitForLib`, `WaitForNotification` (MorphOS 3.4, 3.10) | |
+| D19 | **`BATTERY`, `NETSTAT`, `QUOTE`** | Battery in words; network connections per program; quoting for the shell, URLs and JSON | MorphOS 3.0, 3.2, 3.16 | |
 
 ## Demo and video
 
@@ -75,6 +83,7 @@ After step 244 ([ADVANCED.md](ADVANCED.md)):
 | 248 | `CHARSETCONVERT` (with the Serbian code pages) and `CHANGETASKPRI` |
 | 249 | `MOUNT SSH:`, `SMB:`, `P9:` and `MIRROR` with its plan |
 | 250 | `AUTOMATE`, `NTP` and a time zone, `PING`, `ROUTE`, `TRACE` |
+| 776 | D12 to D19: `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (16 December 2026, [MORPHOS.md](MORPHOS.md); in the next coding rounds) |
 
 About **5 person-months**: patterns and templates 0.5, `ASSIGN` 1, script flow 0.7, charset and priority 0.5, mounts and `MIRROR` 1.2, `AUTOMATE` and network commands 1.1. The mount drivers themselves stay counted in [LOOK-AND-KIT.md](LOOK-AND-KIT.md) and [ADVANCED.md](ADVANCED.md).
 

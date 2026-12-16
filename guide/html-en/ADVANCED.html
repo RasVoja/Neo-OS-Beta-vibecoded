@@ -234,51 +234,57 @@ in Neo windows (base Lite, after the Linux box)</td>
 the previous system, <em>last time it worked</em></td>
 </tr>
 <tr class="odd">
+<td>757</td>
+<td>The Neo loader's start menu like GRUB: a list with a bar, arrows,
+Enter, a count, a default entry, Windows and the UEFI settings as
+entries (done 16 December 2026, see below)</td>
+</tr>
+<tr class="even">
 <td>235</td>
 <td>Neo Startup Editor: <code>S:Startup-Sequence</code> and
 <code>S:User-Startup</code>, seconds per line, on and off, start later,
 history</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>236</td>
 <td>Stack &amp; Tile in the compositor and Neo Kit, groups saved with
 Projects</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>237</td>
 <td>Font service: FreeType and HarfBuzz settings for Neo Kit and the
 Linux box, Serbian <code>locl</code> forms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>238</td>
 <td>A screen of its own: the screen request in Neo Kit, used by Arcade
 and NeoFilm, with screen drag</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>239</td>
 <td>Scripting bridge: <code>ADDRESS</code> in Neo DOS, Lua binding to
 Lux ports, Lock prompt</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>240</td>
 <td><em>Watch me</em> recorder for Lux scripts</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>241</td>
 <td>Network printing: IPP Everywhere and AirPrint discovery,
 <code>PRT:</code> icons, sharing a USB printer, class queue</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>242</td>
 <td>Union folders in Cabinet Pro (stack badge, <em>Show layers</em>) and
 the per-program view in Lock</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>243</td>
 <td>Neo network disk: discovery on the home network, <code>p9fs</code>
 mounts as disk icons, SMB fallback</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>244</td>
 <td>Neo Starter Pack: the first-start questions, packs from Treasury,
 motto or koan</td>
@@ -294,6 +300,60 @@ href="PLAN9.html">PLAN9.md</a>.</p>
 <p><strong>Unique feature 21</strong> (<a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>): a start of the system
 you can read, edit and take back.</p>
+<h2 id="the-start-menu-like-grub-step-757-16-december-2026">The start
+menu like GRUB (step 757, 16 December 2026)</h2>
+<p>The owner, 12 December 2026: <em>"Take Windows boot out of the Neo
+menu, it only invites mistakes. Replace it with Restart the PC, not into
+Neo. Make the boot menu like GRUB, not only keys (those can stay)."</em>
+Done:</p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Before</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo loader's start menu (installed Neo, Secure Boot stick)</td>
+<td>lines 1 to 4, only number keys</td>
+<td>a frame with the entries and a <strong>light bar</strong> on the
+chosen one; <strong>Up, Down, Home, End</strong> move it,
+<strong>Enter</strong> starts it, <strong>1 to 6</strong> still start an
+entry at once</td>
+</tr>
+<tr class="even">
+<td>Count and default</td>
+<td>10 s, any key stops it</td>
+<td>the same; the line under the frame says which entry starts and in
+how many seconds, and <em>Count stopped</em> after a key</td>
+</tr>
+<tr class="odd">
+<td>Entries</td>
+<td>Neo, text only, self-test, Windows</td>
+<td>Neo, text only, self-test, <strong>Neo with restarts through the
+BIOS</strong> (as GRUB's 4th entry), Windows (when it is on the disk),
+<strong>UEFI firmware settings (BIOS)</strong> (as GRUB's
+<code>fwsetup</code>, when the firmware offers it)</td>
+</tr>
+<tr class="even">
+<td>Neo menu › Neo</td>
+<td><em>Restart into Windows</em></td>
+<td><strong>Restart the PC (through the BIOS)</strong>:
+<code>RESTART FULL</code>, no warm jump into Neo; the PC comes to the
+start menu, where Windows is one entry. <code>DUALBOOT WINDOWS</code>
+stays in Neo DOS for those who want it</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: GRUB 2 menu (GNU, 2009), rEFInd (Roderick W. Smith,
+2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Serbian angle:
+the hint line under the frame is in English and Serbian. Code:
+<code>loader/src/main.rs</code>, <code>user/display/src/main.rs</code>;
+test: <code>scripts/test-usb-x86_64.sh</code> (Down, Down, Enter picks
+the self-test). Real PC: <a href="REAL-PC-TEST.html">REAL-PC-TEST.md</a>
+4at.</p>
 <h2 id="from-os-9-added-29-november-2026">From OS-9 (added 29 November
 2026)</h2>
 <p><strong>OS-9</strong> from Microware (with Motorola, for the 6809,

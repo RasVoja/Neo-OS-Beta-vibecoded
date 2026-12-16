@@ -708,6 +708,11 @@ pub fn set_menubar(on: bool) {
 /// The tag that starts the first-steps tour (step 142) on the desk: the
 /// Welcome window comes to the front with its first page.
 pub const TOUR: u64 = 14;
+/// TOUR's a1, bit 0: *Do not show again* is saved in ENVARC:tour.
+pub const TOUR_HIDDEN: u64 = 1;
+/// TOUR's a1, bit 1: only the saved state for the box; the tour is not
+/// opened.
+pub const TOUR_STATE_ONLY: u64 = 2;
 
 /// BENCH's results for the *Neo SysInfo* window (step 422): a0 the
 /// processors, a1 four marks (times 1000, 16 bits each) against the
@@ -1013,7 +1018,7 @@ pub mod help {
             ),
             do_it: "theme",
             watch: 4,
-            open: ("Izgled > Izaberi izgled...", "View > Choose a look..."),
+            open: ("Prikaz > Izaberi izgled...", "View > Choose a look..."),
         },
         Topic {
             key: "neodos",
@@ -1050,14 +1055,14 @@ pub mod help {
         },
         Topic {
             key: "screen",
-            name: ("Ekran i karta", "Screen and card"),
+            name: ("Ekran i grafička kartica", "Screen and card"),
             learn: (
-                "GFX pokazuje kartu i monitor, GFX MODE mod i osvežavanje, GFX MODES sve modove.",
+                "GFX pokazuje grafičku karticu i monitor, GFX MODE mod i osvežavanje, GFX MODES sve modove.",
                 "GFX shows the card and monitor, GFX MODE the mode and refresh, GFX MODES every mode.",
             ),
             do_it: "gfx mode",
             watch: 0,
-            open: ("Izgled > Ekran i karta", "View > Screen and card"),
+            open: ("Prikaz > Ekran i grafička kartica", "View > Screen and card"),
         },
         Topic {
             key: "pictures",
@@ -1096,7 +1101,7 @@ pub mod help {
             key: "crash",
             name: ("Kad program padne", "When a program crashes"),
             learn: (
-                "Kosač kaže šta je stalo i nudi Nastavi, Ponovo, Detalji. GURU SAVE čuva izveštaj.",
+                "Kosač kaže šta je stalo i nudi Nastavi, Restartuj, Detalji. GURU SAVE čuva izveštaj.",
                 "The Grim Reaper says what stopped and offers Continue, Restart, Details. GURU SAVE keeps a report.",
             ),
             do_it: "guru",

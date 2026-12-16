@@ -52,7 +52,7 @@ Svaki program ima budžet memorije i udeo procesora, vidljiv u Domaru kao traka.
 
 ### 782 Kontrolna tabla preko celog ekrana (1.0, oko 1 č-m)
 
-**Win+Shift+Esc** (predlog tastera, vlasnik potvrđuje) prebacuje na Kontrolnu tablu koju crta sam sistem, ne Sto: Mapa sistema, Domar, mreža, zvuk, *Ugasi*, *Restart* i Obnova *Vrati prethodnu verziju*. Radi i kad se Sto ili Traka zaglave, jer ne zavisi od njih. Isti taster vraća na Sto. Ovo je Domar u režimu preko celog ekrana, ne novi program.
+**Win+Shift+Esc** (usvojio vlasnik 16. decembra 2026; jedan Shift, bez Ctrl-a, pa se ne meša sa mekim resetom Ctrl+Win+Esc ni sa tvrdim resetom levi Shift + desni Shift + Esc, koji ima prednost kad su pritisnuta oba Shift-a) prebacuje na Kontrolnu tablu koju crta sam sistem, ne Sto: Mapa sistema, Domar, mreža, zvuk, *Ugasi*, *Restart* i Obnova *Vrati prethodnu verziju*. Radi i kad se Sto ili Traka zaglave, jer ne zavisi od njih. Isti taster vraća na Sto. Ovo je Domar u režimu preko celog ekrana, ne novi program.
 
 - Gde: Neo meni › **Kontrolna tabla**; Domar **Prikaz › Preko celog ekrana**; taster Win+Shift+Esc; tri prsta (697) i dalje vode na restart, a ovo na pregled.
 - Srpski ugao: zvuk prebacivanja po izboru je zvono iz stare telefonske centrale.

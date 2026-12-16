@@ -215,6 +215,23 @@ upiše i <code>RAD:</code> u <code>DH0:radkeep/</code> i vrati ga pri
 startu ako je <code>RAD:</code> došao prazan. Vidi <a
 href="RAD.sr.html">RAD.sr.md</a>. <em>Inspirisano: kexec (Linux,
 2005).</em></p>
+<p>Od 12. decembra 2026 (koraci 697 do 699, 691):
+<strong><code>RESTART</code> i tri prsta prvo snimaju stanje</strong>
+(drže se 2 s; ENV: promenljive, aliasi, prompt, volumen, poslednji
+otkucani redovi i otvoreni programi idu u <code>DH0:state/</code>, pa
+reset OS-a; sledeći start kaže <em>Nastavljaš gde si stao</em>).
+<strong><code>STATE</code></strong> pokazuje snimke,
+<code>STATE SAVE</code> pravi jedan sada, <code>STATE FORGET</code>
+počinje čisto, <code>STATE AUTO &lt;minuta&gt;|OFF</code> podešava
+automatski snimak (podrazumevano 5 minuta: <em>u slučaju nestanka struje
+ste 5 minuta nazad gde ste stali</em>). Laku noć i <code>ENDCLI</code>
+su čist kraj. Tvrdi reset je <code>RESTART FULL</code> ili levi Shift +
+desni Shift + Esc, u Naprednim podešavanjima.
+<strong><code>PREFS</code></strong>, <code>PREFS ADVANCED</code>,
+<code>PREFS FIND &lt;reč&gt;</code> izlistavaju podešavanja;
+<strong><code>TESTER</code></strong> je Testerski sto. <em>Inspirisano:
+Resume (Mac OS X Lion, 2011), Word AutoRecover (1997), Amiga fioka Prefs
+(1990), Ubuntu Apport (2007).</em></p>
 <p>Od koraka 373 (3. decembar 2026): <strong>Neo DOS govori jezikom
 radnog stola.</strong> Uz <code>SETENV lang sr</code> (ili dugme jezika
 u Traci, korak 615) <code>HELP</code> i svakodnevni odgovori su na

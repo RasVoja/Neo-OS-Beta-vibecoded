@@ -41,7 +41,7 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 9. **Muzika i programi** redom iz [MUSIC.sr.md](MUSIC.sr.md).
 10. **Dečja verzija** ([KIDS.sr.md](KIDS.sr.md)) kad postoje radna površina, Lako raspored i Ključevi u Bravi, i **pravilo o imenima i zaslugama programa** ([APP-NAMES.sr.md](APP-NAMES.sr.md)) od prvog programa.
 11. **Instaler** pored Windowsa 11 ([BUILD-ISO.sr.md](BUILD-ISO.sr.md), odeljak 6).
-12. Strane plana redom kako svaka kaže: [AMIGA.sr.md](AMIGA.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md), [RISC-OS.sr.md](RISC-OS.sr.md).
+12. Strane plana redom kako svaka kaže: [AMIGA.sr.md](AMIGA.sr.md), [CLASSIC-MAC.sr.md](CLASSIC-MAC.sr.md), [BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md), [RISC-OS.sr.md](RISC-OS.sr.md). MorphOS koraci 759 do 778 idu uz delove koje proširuju: redosled je u [MORPHOS.sr.md](MORPHOS.sr.md), *U rasporedu kodiranja* (prvo 776 komande, 765, 763 i 769).
 
 ## Otvoreni izbori koji pripadaju vlasniku
 

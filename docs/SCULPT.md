@@ -52,7 +52,7 @@ Every program has a memory budget and a CPU share, shown in Caretaker as a bar. 
 
 ### 782 Full-screen Control board (1.0, about 1 pm)
 
-**Win+Shift+Esc** (proposed key, the owner confirms) switches to a Control board drawn by the system itself, not the Desk: System map, Caretaker, network, sound, *Shut down*, *Restart* and Renewal *Go back to the previous version*. It works even when the Desk or the Bar hangs, because it does not depend on them. The same key goes back to the Desk. This is Caretaker in full-screen mode, not a new program.
+**Win+Shift+Esc** (adopted by the owner on 16 December 2026; one Shift, no Ctrl, so it never clashes with the soft reset Ctrl+Win+Esc or the hard reset left Shift + right Shift + Esc, which wins when both Shifts are down) switches to a Control board drawn by the system itself, not the Desk: System map, Caretaker, network, sound, *Shut down*, *Restart* and Renewal *Go back to the previous version*. It works even when the Desk or the Bar hangs, because it does not depend on them. The same key goes back to the Desk. This is Caretaker in full-screen mode, not a new program.
 
 - Where: Neo menu › **Control board**; Caretaker **View › Full screen**; the Win+Shift+Esc key; the three-finger salute (697) still leads to restart, this one to the overview.
 - Serbian angle: the optional switch sound is the bell of an old telephone exchange.

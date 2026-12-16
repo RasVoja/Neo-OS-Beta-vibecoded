@@ -284,6 +284,10 @@ in the Neo menu)</td>
 <p>Switching the power off without the state save still loses what was
 not saved since the last snapshot. Full description in <a
 href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, group 3.</p>
+<p><strong>Built (12 December 2026):</strong> the salute held 2 s, the
+save request first and the OS reset after it, the snapshot every 5
+minutes with two slots, <code>STATE</code>; tested in QEMU, real PC in
+<a href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4as.</p>
 <h2 id="test">Test</h2>
 <p>A CI boot test that writes to <code>RAD:</code>, restarts through
 Fortress, and reads the content back, in QEMU with BIOS and with UEFI.
