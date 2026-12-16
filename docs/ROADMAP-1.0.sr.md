@@ -163,6 +163,20 @@ Vlasnik je tražio (12. decembar 2026): *„Unesi bolju podršku za HP LaserJet 
 
 Srpski ugao: probna strana i svaka poruka štampača na srpskoj latinici i ćirilici, i spisak LaserJet modela iz srpskih škola, opština i kancelarija koji se prvi testiraju (vlasnik i testeri dopisuju svoj model u `docs/REAL-PC-TEST.md`).
 
+#### Puna podrška za vlasnikov HP LaserJet MFP M139-M142 (koraci 751 do 753, a 721 i eSCL deo koraka 647 prelaze u 1.0)
+
+Vlasnik je tražio (12. decembar 2026): *„Ubaci punu podršku u 1.0.”* Njegov štampač je **HP LaserJet MFP M139-M142** (štampa, kopira i skenira u jednom), pa je to **prvi model na test listi za 1.0**. Šta se zna o njemu: govori AirPrint i Mopria, pa na Wi-Fi mreži štampa bez drajvera kroz IPP Everywhere (241) i skenira kroz **eSCL** (izveštaji korisnika Linux-a pokazuju da skeniranje radi preko mreže kroz eSCL port 443, dok skeniranje preko USB-a kroz HPLIP traži HP-ov zatvoreni dodatak). Preko USB-a Neo koristi **IPP preko USB-a** kad ga štampač nudi (korak 708 čita USB interfejse pri uključivanju; *za proveru na vlasnikovom štampaču*), inače PCL put iz 709. Modeli *we* iz ove familije (M140we i drugi) su **HP+**: HP traži HP nalog i internet i dozvoljava samo originalni toner; Neo to ne može da promeni i kaže to jasnim rečima kad štampač javi *podešavanje nije završeno*. HP-ov zatvoreni dodatak se nikad ne isporučuje.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 751 | **HP LaserJet MFP M139-M142 prvi**: model u tabeli iz 708 sa svojim Device ID-jem, Wi-Fi (IPP Everywhere, AirPrint) i USB (IPP preko USB-a, inače PCL); štampa, ručno obostrano (*okreni papire*, M139-M142 nema duplex jedinicu), nivo tonera i *nema papira* na Traci; vlasnikov štampač je test zadatak 1 u svakom ISO-u sa štampanjem; HP+ poruka kao gore | AirPrint (Apple, 2010); Mopria (Mopria Alliance, 2013); IPP Everywhere (PWG, 2013) | 0,7 č-m | u planu za 1.0, prvi štampač za test |
+| 752 | **Skeniranje bez drajvera u 1.0 (eSCL deo koraka 647)**: naš eSCL klijent u Rust-u (HTTP i XML, skener šalje JPEG ili PDF), na mreži (mDNS `_uscan._tcp`, port 443 ili 80) i preko USB-a kroz 721; staklo, 75 do 600 dpi, boja, sivo, crno-belo, prvo pregled; Datoteka › Skeniraj u NeoPhoto-u i Quill-u, desni klik na radni sto › Skeniraj, Neo DOS `SCAN [TO fajl] [DPI n] [GREY]`; slika ide u Dokumente. WSD i SANE za starije skenere ostaju u 1.1 (647) | sane-airscan (Alexander Pevzner, Linux, 2020); eSCL (Apple i Mopria, 2010-e); Image Capture (Apple, Mac OS X, 2002) | 1,5 č-m | u planu za 1.0 (premešteno iz 1.1) |
+| 753 | **Kopiranje iz Neo-a**: dugme Copy na samom štampaču radi i bez Neo-a; u Neo-u *Kopiraj* skenira i štampa odjednom (broj kopija, svetlije ili tamnije, 2 strane na 1 listu, kopija lične karte, lice i poleđina na jednoj strani), sa pilule štampača na Traci i Neo DOS `COPY PRT:` | Kopiranje na višenamenskim štampačima (HP OfficeJet, 1990-e); Xerox 914 (Xerox, 1959) | 0,3 č-m | u planu za 1.0 |
+| 721 | **IPP preko USB-a** (premešteno iz 1.2, vidi tabelu tamo) | IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020) | 0,5 č-m | u planu za 1.0 (premešteno iz 1.2) |
+| | **Koraci 751 do 753 sa 721** | | **3 č-m** | |
+
+Sa 708 do 711 ceo LaserJet posao u 1.0 je **7,5 č-m**. Srpski ugao: kopija lične karte (lice i poleđina na jednoj strani), koju traži svaka srpska kancelarija i banka, je jedno dugme.
+
 ### Na samom kraju: zvuk i pokret za svaku temu
 
 Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze **posle svega ostalog na ovoj strani**. Detalji u [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md).
@@ -236,7 +250,7 @@ Vlasnik je tražio (10. decembar 2026): pregledati koja podrška hardvera još n
 | 644 | **Drugi ARM računari** (ARM): RK3588 ploče (Orange Pi 5, Radxa ROCK 5, 2022 do 2023) sa otvorenim Mali G610 drajverom Panthor; ARM računari koji startuju standardno (UEFI i ACPI, Arm SystemReady): Ampere Altra radne stanice i, eksperimentalno, Snapdragon X laptopovi (2024); netestirano dok se ne javi ARM tester | Armbian (2013); Arm SystemReady (Arm, 2020); Panthor (Collabora, Linux, 2024) | 3 č-m | u planu za 1.1, ARM netestirano |
 | 645 | **Zdravlje memorije i ploče**: izveštaj ECC memorije (ispravljene i neispravljene greške, koji modul, za WRX80 sa ECC RDIMM-ovima), moduli memorije pročitani iz SPD-a (DDR4, DDR5, brzina, tajminzi), krive ventilatora na pločama koje to dozvoljavaju, svetla ploče i tastature kroz servis po uzoru na OpenRGB (jedna boja po izgledu, podrazumevano isključeno); prikazuje Domar, Podešavanja › Ovaj računar (pull-down Podešavanja › Ovaj računar), Neo DOS `MEM ECC` | EDAC (Linux, 2006); CPU-Z (2000); lm-sensors fancontrol (Linux, 1998); OpenRGB (2019) | 2 č-m | u planu za 1.1 |
 | 646 | **Čitači kartica i zalemljena memorija**: čitači SD i microSD kartica (PCI SDHCI, Realtek i Genesys čitači, USB čitači), SD Express (2018), eMMC i UFS u lakim laptopovima i pločama; kartica se pojavi kao ikonica na radnoj površini kao svaki disk | SD kartica (SanDisk, Panasonic i Toshiba, 1999); CF slot Amige 600 i 1200 (PCMCIA, Commodore, 1992) | 1,5 č-m | u planu za 1.1 |
-| 647 | **Skeneri bez drajvera**: mrežni i USB skeneri koji govore eSCL (AirScan) ili WSD, pronađeni sami; Fajl › Skeniraj u NeoPhoto-u i Peru, slika ide u Dokumente; SANE kao opcioni paket za starije skenere | sane-airscan (Linux, 2020); SANE (1996); Image Capture (Apple, Mac OS X, 2002) | 1,5 č-m | u planu za 1.1 |
+| 647 | **Skeneri bez drajvera**: mrežni i USB skeneri koji govore eSCL (AirScan) ili WSD, pronađeni sami; Fajl › Skeniraj u NeoPhoto-u i Peru, slika ide u Dokumente; SANE kao opcioni paket za starije skenere. **eSCL deo prelazi u 1.0 kao korak 752** (vlasnik, 12. decembar 2026); WSD i SANE ostaju ovde | sane-airscan (Linux, 2020); SANE (1996); Image Capture (Apple, Mac OS X, 2002) | 0,7 č-m (eSCL sada u 752) | u planu za 1.1 |
 
 #### 2000 do 2020 (koraci 648 do 654)
 
@@ -361,9 +375,9 @@ Vlasnik je tražio (12. decembar 2026) veću familiju štampača i uređaje koji
 | 718 | **SIM kartice u čitaču**: kontakti i sačuvane SMS poruke sa stare SIM kartice (da se prebace na novi telefon ili sačuvaju), PIN se traži jednom | Nokia PC Suite (Nokia, Windows, 2000-e); pySim (Osmocom, Linux, 2010-e) | 0,5 č-m | predlog za 1.2, posle 715 |
 | 719 | **4G i 5G modemi**: USB stikovi i M.2 modemi preko MBIM i QMI, PIN, spremni APN-ovi srpskih operatera, signal na Traci, brojanje potrošnje podataka; SMS u Neo četu | ModemManager, libmbim i libqmi (freedesktop.org, Linux, 2008 i 2012) | 2 č-m | predlog za 1.2 |
 | 720 | **Telefoni i fotoaparati preko USB-a**: MTP i PTP, pa fotografije i fajlovi sa telefona i fotoaparata stižu kao ikona diska; Album uvozi sa datumima | PTP (ISO 15740, 2005); MTP (Microsoft, 2004); libgphoto2 (Linux, 2000-e) | 1 č-m | predlog za 1.2 |
-| 721 | **IPP preko USB-a**: novi USB štampači i skeneri koji govore IPP Everywhere i eSCL preko USB kabla rade bez ikakvog drajvera, isto kao na mreži | IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020) | 0,5 č-m | predlog za 1.2 |
+| 721 | **IPP preko USB-a**: novi USB štampači i skeneri koji govore IPP Everywhere i eSCL preko USB kabla rade bez ikakvog drajvera, isto kao na mreži | IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020) | 0,5 č-m | **premešteno u 1.0** (vlasnik, 12. decembar 2026, za njegov M139-M142; računa se uz 751 do 753) |
 | 722 | **Tekst iz skena (OCR)**: posle skeniranja (647) ili na slici, desni klik › Tekst sa slike: srpska ćirilica i latinica i engleski, rezultat u Quill-u ili kao PDF u kome se može tražiti; radi na samom računaru | Tesseract (Hewlett-Packard, 1985; otvoreni kod 2005); OCRopus (2007) | 1 č-m | predlog za 1.2 |
-| | **Koraci 712 do 722** | | **14,5 č-m** | |
+| | **Koraci 712 do 722 (bez 721, sada u 1.0)** | | **14 č-m** | |
 
 Srpski ugao: srpska lična karta, zdravstvena kartica RFZO i saobraćajna dozvola čitaju se i potpisuje se otvorenim alatima; APN-ovi srpskih operatera spremni za 4G i 5G; OCR koji zna oba srpska pisma; stari YUSCII dokumenti štampaju se ispravno na starim kancelarijskim štampačima.
 

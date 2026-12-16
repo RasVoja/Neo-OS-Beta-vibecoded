@@ -24,6 +24,13 @@ Slika je za sada samo za x86_64; ARM slika za Raspberry Pi 5 dolazi kasnije. Naj
 
 Cela procena, sa programima, igrama, emulatorima i lokalnim modelima, je u [FEATURES.sr.md, odeljak 4](FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena). Tvoj izveštaj pretvara ove procene u merenja.
 
+## Štampači i skeneri koje prvo testiramo
+
+| # | Uređaj | Šta da probaš | Od kad |
+| --- | --- | --- | --- |
+| 1 | **HP LaserJet MFP M139-M142** (vlasnikov štampač, štampa, kopira, skenira) | štampa preko Wi-Fi-ja i USB-a, ručno obostrano, nivo tonera na Traci, skeniranje preko Wi-Fi-ja (eSCL), kopiranje iz Neo-a | koraci 708 do 711, 751 do 753, 721 (1.0, još nije kodirano) |
+| 2 | Drugi HP LaserJet modeli (testeri ovde dopisuju svoj) | štampa srpske probne strane | koraci 708 do 711 |
+
 ## Imena test buildova
 
 Ime fajla test builda je kratko; iste podatke, ispisane cele, pokazuju O sistemu (About) i `VER`.
