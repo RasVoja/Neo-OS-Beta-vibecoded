@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pregledač: šta uzeti iz Opere, Vivaldija, Zena i
+Brave-a</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="pregledač-šta-uzeti-iz-opere-vivaldija-zena-i-brave-a">Pregledač:
+šta uzeti iz Opere, Vivaldija, Zena i Brave-a</h1>
+<p>Odluka vlasnika (12. decembar 2026). U roadmapu: koraci 700 do 703
+(1.0) i 704 do 707 (1.1), vlasnik izabrao 12. decembra 2026.</p>
+<p>Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći
+(1.2). Podrazumevana pretraga Mojeek, DuckDuckGo NoAI brzi izbor,
+SearXNG dodatni, Google nikad. Sve opcije ispod rade na x86_64 prvo (ARM
+stub), [lite], i zavise od koraka 251 (motor u Pregledaču).</p>
+<h2 id="a-privatnost">A. Privatnost</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Opcija</th>
+<th>Inspired by (izvor, platforma, godina)</th>
+<th>Verzija</th>
+<th>č-m</th>
+<th>Meni</th>
+<th>Srpski ugao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td><strong>Štit po sajtu</strong>: reklame, trackeri, kolačići trećih
+strana, skripte; broj blokiranih na dugmetu; izuzetak po sajtu</td>
+<td>Brave Shields (Brave, 2019); uBlock Origin (Firefox/Chrome, 2014);
+Vivaldi blokator (2020)</td>
+<td>1.0</td>
+<td>1,5</td>
+<td>Pregledač › Privatnost › Štit; Lock › Pregledač</td>
+<td>regionalne filter liste za .rs sajtove (proveriti koje postoje)</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td><strong>Odbij kolačić-banere sam</strong></td>
+<td>Brave Cookie consent blocking (2023); Consent-O-Matic (Aarhus univ.,
+2019)</td>
+<td>1.0</td>
+<td>0,5</td>
+<td>Privatnost › Baneri za kolačiće</td>
+<td>prepoznaje "Prihvatam / Odbijam / Слажем се"; srpski ZZPL
+(2018)</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td><strong>Čisti linkovi</strong>: skida utm/fbclid, preskače redirect
+trackere i AMP</td>
+<td>Brave debouncing i de-AMP (2021-2022); Firefox Query Parameter
+Stripping (2022)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>Privatnost › Čisti linkovi; desni klik › Kopiraj čist link</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td><strong>Samo HTTPS</strong></td>
+<td>HTTPS Everywhere (EFF, 2010); Firefox HTTPS-Only (2020); Brave
+(2021)</td>
+<td>1.0</td>
+<td>0,2</td>
+<td>Privatnost › Samo HTTPS</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td><strong>Zaboravi ovaj sajt</strong> kad zatvorim karticu</td>
+<td>Brave Forgetful Browsing (2023)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>desni klik na karticu › Zaboravi sajt</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td><strong>Zaštita od otiska prstiju</strong> (nasumični canvas, audio,
+fontovi)</td>
+<td>Brave farbling (2020); Tor Browser letterboxing (2019)</td>
+<td>1.1</td>
+<td>1,5</td>
+<td>Privatnost › Otisak</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>P7</td>
+<td><strong>Privatni prozor kroz Tor</strong> (Tor iz Linux kutije)</td>
+<td>Brave Private Window with Tor (2018); Tor Browser (2008)</td>
+<td>1.1</td>
+<td>1</td>
+<td>Datoteka › Novi Tor prozor</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P8</td>
+<td><strong>Kontejneri</strong>: odvojeni kolačići po namenama (posao,
+banka, igre), vezano za profile 1.1</td>
+<td>Firefox Multi-Account Containers (Mozilla, 2017); Zen Workspaces
+(2024)</td>
+<td>1.1</td>
+<td>1</td>
+<td>Prikaz › Kontejner</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>P9</td>
+<td><strong>Sinhronizacija bez oblaka kompanije</strong>: šifrovano s
+kraja na kraj, samo između tvojih Neo računara (LAN, Hive)</td>
+<td>Vivaldi Sync (2017); Firefox Sync (2007)</td>
+<td>1.1</td>
+<td>1</td>
+<td>Podešavanja › Sinhronizacija</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P10</td>
+<td><strong>Odbrana na ulazu</strong>: iskačući prozori, lažna
+obaveštenja, autoplay, preusmeravanja; offline liste zlonamernih i
+phishing sajtova; Karantin + ClamAV za preuzete fajlove; sandbox po
+kartici</td>
+<td>Opera blokator iskačućih prozora (2000, proveriti); Gatekeeper (Mac
+OS X, 2007); ClamAV (2002); URLhaus (2018)</td>
+<td>1.1 (707)</td>
+<td>1,5</td>
+<td>Privatnost › Iskačući prozori, Karantin</td>
+<td>prepoznaje lažne nagradne igre i "paket čeka" prevare na
+srpskom</td>
+</tr>
+<tr class="odd">
+<td>P11</td>
+<td><strong>WireGuard VPN</strong> u mrežnim podešavanjima, isključen po
+defaultu, ne u Pregledaču</td>
+<td>WireGuard (Jason A. Donenfeld, 2015; Linux 5.6, 2020)</td>
+<td>1.1 (706)</td>
+<td>1,5</td>
+<td>Podešavanja › Mreža › VPN</td>
+<td>dijaspora do svog Neo-a u Srbiji</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-prilagođavanje">B. Prilagođavanje</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Opcija</th>
+<th>Inspired by (izvor, platforma, godina)</th>
+<th>Verzija</th>
+<th>č-m</th>
+<th>Meni</th>
+<th>Srpski ugao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td><strong>Brzo biranje</strong> (pločice sajtova na novoj
+kartici)</td>
+<td>Opera Speed Dial (Opera 9.2, 2007); Vivaldi (2016)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>Prikaz › Brzo biranje</td>
+<td>početni set: eUprava, RTS, Mojeek; nazivi ćir/lat</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td><strong>Uspravne kartice i kompaktni režim</strong></td>
+<td>Vivaldi (2016); Zen (2024); Edge (2021)</td>
+<td>1.0</td>
+<td>0,5</td>
+<td>Prikaz › Kartice sa strane</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td><strong>Gomile kartica</strong> (grupa u jednoj kartici)</td>
+<td>Vivaldi Tab Stacks (2016)</td>
+<td>1.0</td>
+<td>0,4</td>
+<td>desni klik › Složi u gomilu</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td><strong>Dve strane jedna pored druge</strong></td>
+<td>Vivaldi Tab Tiling (2016); Zen Split View (2024); Haiku Stack &amp;
+Tile (2010)</td>
+<td>1.0</td>
+<td>0,5</td>
+<td>Prikaz › Podeli pogled</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C5</td>
+<td><strong>Radni prostori kartica = Neo Projekti</strong></td>
+<td>Vivaldi Workspaces (2022); Zen Workspaces (2024); Lisa (1983)</td>
+<td>1.0</td>
+<td>0,4</td>
+<td>Prozor › Projekat</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C6</td>
+<td><strong>Brze komande</strong> (kucaš ime radnje, kartice,
+istorije)</td>
+<td>Vivaldi Quick Commands (2016)</td>
+<td>1.0</td>
+<td>0,4</td>
+<td>Win+K u Pregledaču</td>
+<td>radi na srpskom i engleskom, ćir/lat</td>
+</tr>
+<tr class="odd">
+<td>C7</td>
+<td><strong>Pokreti mišem</strong></td>
+<td>Opera (Opera 5, 2001, proveriti godinu); Vivaldi (2016)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>Podešavanja › Pokreti</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C8</td>
+<td><strong>Teme Pregledača prate Neo izgled</strong>, po želji po dobu
+dana</td>
+<td>Vivaldi Theme Schedule (2020); Zen Mods (2024)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>Prikaz › Tema</td>
+<td>Ja volim Srbiju i Jugonostalgija izgledi i u Pregledaču</td>
+</tr>
+<tr class="odd">
+<td>C9</td>
+<td><strong>Uspavaj kartice + granice za RAM, CPU, mrežu</strong></td>
+<td>Vivaldi Hibernate Tabs (2016); Opera GX GX Control (2019)</td>
+<td>1.0</td>
+<td>0,5</td>
+<td>Kartica › Uspavaj; Domar prikazuje</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C10</td>
+<td><strong>Čitač</strong> sa Čitaj naglas (SPEAK)</td>
+<td>Safari Reader (Apple, 2010); Vivaldi Reader View (2016)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>Prikaz › Čitač</td>
+<td>Piper srpski glas</td>
+</tr>
+<tr class="odd">
+<td>C11</td>
+<td><strong>Stranica ćirilicom ili latinicom</strong> jednim klikom</td>
+<td>Neo ideja; slični dodaci za Firefox postoje (proveriti ime i
+godinu)</td>
+<td>1.0</td>
+<td>0,3</td>
+<td>Prikaz › Ćirilica/Latinica</td>
+<td>čisto srpska funkcija</td>
+</tr>
+<tr class="even">
+<td>C12</td>
+<td><strong>Lanci komandi</strong> (više radnji jednim tasterom)</td>
+<td>Vivaldi Command Chains (2021); Amiga ARexx (1990)</td>
+<td>1.1</td>
+<td>0,5</td>
+<td>Podešavanja › Lanci</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C13</td>
+<td><strong>Bočni panel</strong> sa sajtovima i Neo programima (Beleške,
+Clips, Letter)</td>
+<td>Vivaldi Web Panels (2015); Opera Sidebar (2017)</td>
+<td>1.1</td>
+<td>0,6</td>
+<td>Prikaz › Bočni panel</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C14</td>
+<td><strong>Zaviri u link</strong> bez nove kartice</td>
+<td>Zen Glance (2024); Arc Peek (2023)</td>
+<td>1.1</td>
+<td>0,3</td>
+<td>desni klik › Zaviri</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C15</td>
+<td><strong>Video iskače u svoj prozor</strong></td>
+<td>Opera Video Pop-out (2016)</td>
+<td>1.1</td>
+<td>0,3</td>
+<td>desni klik na video › Iskoči</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C16</td>
+<td><strong>Snimak cele strane</strong> u Clips</td>
+<td>Vivaldi Capture (2016)</td>
+<td>1.1</td>
+<td>0,2</td>
+<td>Datoteka › Snimi celu stranu</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="zbir">Zbir</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Opcije</th>
+<th>č-m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0 (kraj roadmapa)</td>
+<td>P1-P5, C1-C11 (16)</td>
+<td>~7,0</td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>P6-P11, C12-C16 (11)</td>
+<td>~9,4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ne-uzimamo">Ne uzimamo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Zašto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opera Aria, Brave Leo (AI)</td>
+<td>nema AI iz oblaka kompanije; jedini asistent je Neo asistent u
+1.2</td>
+</tr>
+<tr class="even">
+<td>Brave Rewards, BAT, kripto novčanik</td>
+<td>reklame i kripto nisu Neo</td>
+</tr>
+<tr class="odd">
+<td>Opera besplatni "VPN", Opera Turbo</td>
+<td>saobraćaj ide preko servera kompanije; umesto toga Tor (P7) i tvoj
+WireGuard (P11)</td>
+</tr>
+<tr class="even">
+<td>Brave Search kao podrazumevana</td>
+<td>ima AI odgovore; ostaje Mojeek</td>
+</tr>
+<tr class="odd">
+<td>Vivaldi pošta, kalendar, RSS u Pregledaču</td>
+<td>to već rade Letter, Kalendar i News pločica (rastemo program, ne
+dupliramo)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="privatnost-po-neo-filozofiji-kratko">Privatnost po Neo
+filozofiji (kratko)</h2>
+<ul>
+<li>Sve što štiti je <strong>uključeno od prvog dana</strong>, bez
+naloga i bez oblaka kompanije.</li>
+<li><strong>Jedan prekidač po sajtu</strong> (Štit), a Lock pokazuje sav
+saobraćaj Pregledača.</li>
+<li>Prečice sa <strong>Win tasterom</strong>: Win+Shift+N privatni
+prozor, Win+Shift+T Tor prozor (1.1), Win+Shift+Del zaboravi sajt, Win+K
+brze komande.</li>
+<li><strong>Nikad Google podrazumevano</strong>, pretraga bez AI
+(Mojeek).</li>
+<li>Lozinke samo u <strong>Keyring</strong>-u, sinhronizacija samo
+između tvojih računara.</li>
+<li>Neo DOS: <code>BROWSER SHIELD</code>,
+<code>BROWSER FORGET &lt;sajt&gt;</code>.</li>
+</ul>
+</body>
+</html>

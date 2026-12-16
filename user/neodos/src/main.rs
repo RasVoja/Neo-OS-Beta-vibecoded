@@ -691,7 +691,7 @@ impl Shell {
             i += skip;
         }
         if count > 0 && self.put(name, &out[..n]) {
-            println!("Replaced {} times in {}", count, name);
+            println!("{} {} {} {}", tr("Zamenjeno", "Replaced"), count, tr("puta u", "times in"), name);
         } else if count == 0 {
             println!("{}: nothing to replace", name);
         }
@@ -774,12 +774,12 @@ impl Shell {
         match self.read_all(arg, data) {
             None => {
                 if self.put(arg, b"") {
-                    println!("Made {}", arg);
+                    println!("{} {}", tr("Napravljen", "Made"), arg);
                 }
             }
             Some(n) if n < COPY_LEN => {
                 if self.put(arg, &data[..n]) {
-                    println!("Touched {}", arg);
+                    println!("{} {}", tr("Datum osvežen:", "Touched"), arg);
                 }
             }
             Some(_) => println!("{}: too large to touch (32 KiB at most)", arg),
@@ -1168,9 +1168,16 @@ impl Shell {
                 at + 1,
                 1 + da[..at].iter().filter(|&&c| c == b'\n').count()
             ),
-            None if na != nb => println!("The files differ in size: {} and {} bytes.", na, nb),
-            None if na == COPY_LEN / 2 => println!("The first 16 KiB are the same."),
-            None => println!("The files are the same."),
+            None if na != nb => println!(
+                "{} {} {} {} {}.",
+                tr("Fajlovi se razlikuju po veličini:", "The files differ in size:"),
+                na,
+                tr("i", "and"),
+                nb,
+                tr("bajtova", "bytes")
+            ),
+            None if na == COPY_LEN / 2 => println!("{}", tr("Prvih 16 KiB je isto.", "The first 16 KiB are the same.")),
+            None => println!("{}", tr("Fajlovi su isti.", "The files are the same.")),
         }
     }
 
@@ -1420,7 +1427,13 @@ impl Shell {
             return;
         }
         if v1 != v2 {
-            println!("RENAME stays on one volume; use COPY and DELETE between volumes");
+            println!(
+                "{}",
+                tr(
+                    "RENAME radi samo na jednom disku; između diskova koristi COPY i DELETE",
+                    "RENAME stays on one volume; use COPY and DELETE between volumes"
+                )
+            );
             return;
         }
         if self.open(to).map(|f| close_after(f, ())).is_some() {
@@ -1440,7 +1453,7 @@ impl Shell {
         }
         if self.copy_files(from, to) {
             match neo_rt::remove(VOLUMES[v1].1, p1) {
-                Ok(()) => println!("Renamed {} to {}", from, to),
+                Ok(()) => println!("{} {} {} {}", tr("Preimenovano", "Renamed"), from, tr("u", "to"), to),
                 Err(e) => Self::say_write_error(from, e),
             }
         }
@@ -1509,9 +1522,16 @@ impl Shell {
         }
         match neo_rt::remove(VOLUMES[v].1, path) {
             Ok(()) if kept => {
-                println!("Deleted {}. Dijana put it in the Bin: RESTORE {} brings it back.", name, path)
+                println!(
+                    "{} {}. {} {} {}",
+                    tr("Obrisano:", "Deleted"),
+                    name,
+                    tr("Dijana ga je stavila u Korpu: RESTORE", "Dijana put it in the Bin: RESTORE"),
+                    path,
+                    tr("ga vraća.", "brings it back.")
+                )
             }
-            Ok(()) => println!("Deleted {}", name),
+            Ok(()) => println!("{} {}", tr("Obrisano:", "Deleted"), name),
             Err(e) => Self::say_write_error(name, e),
         }
     }
@@ -1521,7 +1541,10 @@ impl Shell {
         let v = DH0;
         let ok = present(VOLUMES[v].1) && neo_rt::volume_status(VOLUMES[v].1).map(|r| r.0).unwrap_or(false);
         if !ok {
-            println!("There is no disk to write to, so there is no Bin.");
+            println!(
+                "{}",
+                tr("Nema diska za upis, pa nema ni Korpe.", "There is no disk to write to, so there is no Bin.")
+            );
         }
         ok.then_some(v)
     }
@@ -1539,7 +1562,7 @@ impl Shell {
             }
         }
         if count == 0 {
-            println!("The Bin is empty.");
+            println!("{}", tr("Korpa je prazna.", "The Bin is empty."));
         } else {
             println!(
                 "{} {} in the Bin. RESTORE <name> brings one back, EMPTYBIN deletes them all.",
@@ -1574,7 +1597,7 @@ impl Shell {
             let inside = bin_path(&mut p, "", name);
             let inside = inside.trim_start_matches(':');
             match neo_rt::remove(VOLUMES[v].1, inside) {
-                Ok(()) => println!("Restored {}", to),
+                Ok(()) => println!("{} {}", tr("Vraćeno:", "Restored"), to),
                 Err(e) => Self::say_write_error(to, e),
             }
         }
@@ -2380,9 +2403,9 @@ fn kit(arg: &str) {
     println!(
         "  {}",
         if down {
-            tr("Drugi klik okreće red: najveći prvi.", "A second click turns it round: largest first.")
+            tr("Drugi klik obrće redosled: najveći prvi.", "A second click turns it round: largest first.")
         } else {
-            tr("Drugi klik NIJE okrenuo red.", "A second click did NOT turn it round.")
+            tr("Drugi klik NIJE obrnuo redosled.", "A second click did NOT turn it round.")
         }
     );
     let (t0, hz) = ticks();
@@ -2757,7 +2780,7 @@ fn guru_details() {
     let mut buf = [0u8; 1024];
     let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_LAST_STOP, &mut buf).unwrap_or(0).min(buf.len());
     if n == 0 {
-        println!("No program has been stopped since start.");
+        println!("{}", tr("Od starta nijedan program nije zaustavljen.", "No program has been stopped since start."));
         return;
     }
     let report = core::str::from_utf8(&buf[..n]).unwrap_or("");
@@ -2789,7 +2812,13 @@ fn guru_save() {
     let mut buf = [0u8; 1024];
     let n = neo_rt::hardware(KEYBOARD, neo_rt::HW_LAST_STOP, &mut buf).unwrap_or(0).min(buf.len());
     if n == 0 {
-        println!("No program has been stopped since start. Nothing to save.");
+        println!(
+            "{}",
+            tr(
+                "Od starta nijedan program nije zaustavljen. Nema šta da se sačuva.",
+                "No program has been stopped since start. Nothing to save."
+            )
+        );
         return;
     }
     const NAME: &str = "guru-report.txt";
@@ -3028,7 +3057,14 @@ fn avail(which: &str) {
         let mib = st.free_frames * 4096 / (1024 * 1024);
         let gb10 = (st.free_frames * 4096 * 10 + (1 << 29)) / (1 << 30);
         // GB first (the owner's report, 30.11.2026).
-        println!("Memory available: {}.{} GB ({} MiB). MEM shows all of it.", gb10 / 10, gb10 % 10, mib);
+        println!(
+            "{} {}.{} GB ({} MiB). {}",
+            tr("Slobodna memorija:", "Memory available:"),
+            gb10 / 10,
+            gb10 % 10,
+            mib,
+            tr("MEM pokazuje sve.", "MEM shows all of it.")
+        );
     }
     // Every volume too (the owner's report, 30.11.2026), as AmigaDOS's
     // INFO lists the disks.
@@ -3950,7 +3986,7 @@ fn set_var(arg: &str) {
         }
         if name.eq_ignore_ascii_case("look") {
             neo_rt::set_look(0);
-            println!("Look: Neo Silver");
+            println!("{}", tr("Izgled: Neo Srebro", "Look: Neo Silver"));
         }
         if name.eq_ignore_ascii_case("menubar") {
             neo_rt::set_menubar(true);
@@ -3979,7 +4015,12 @@ fn set_var(arg: &str) {
     if name.eq_ignore_ascii_case("look") {
         let look = look_number(text);
         neo_rt::set_look(look);
-        println!("Look: {} (Win+L switches it at once)", look_name(look));
+        println!(
+            "{} {} {}",
+            tr("Izgled:", "Look:"),
+            look_name(look),
+            tr("(Win+L ga menja odmah)", "(Win+L switches it at once)")
+        );
     }
     // Accessibility (steps 150 to 154): sticky keys, pointer, focus ring.
     if name.eq_ignore_ascii_case("access") {
@@ -4721,7 +4762,7 @@ fn edit(shell: &Shell, keys: &mut Keyboard, hist: &mut History, name: &str) {
             return;
         }
         None => {
-            println!("A new file. H shows the commands.");
+            println!("{}", tr("Nov fajl. H pokazuje komande.", "A new file. H shows the commands."));
             0
         }
     };
@@ -4753,7 +4794,7 @@ fn edit(shell: &Shell, keys: &mut Keyboard, hist: &mut History, name: &str) {
             if insert_line(buf, &mut len, end, rest.as_bytes()) {
                 changed = true;
             } else {
-                println!("No room (32 KiB at most).");
+                println!("{}", tr("Nema mesta (najviše 32 KiB).", "No room (32 KiB at most)."));
             }
         } else if cmd.eq_ignore_ascii_case("i") || cmd.eq_ignore_ascii_case("r") {
             match numbered() {
@@ -4765,7 +4806,7 @@ fn edit(shell: &Shell, keys: &mut Keyboard, hist: &mut History, name: &str) {
                     if insert_line(buf, &mut len, at, t.as_bytes()) {
                         changed = true;
                     } else {
-                        println!("No room (32 KiB at most).");
+                        println!("{}", tr("Nema mesta (najviše 32 KiB).", "No room (32 KiB at most)."));
                     }
                 }
                 _ => println!("I or R <line number> <text>, the line must exist"),
@@ -4781,12 +4822,24 @@ fn edit(shell: &Shell, keys: &mut Keyboard, hist: &mut History, name: &str) {
             }
         } else if cmd.eq_ignore_ascii_case("w") {
             if shell.put(name, &buf[..len]) {
-                println!("Saved {} lines to {}", line_count(&buf[..len]), name);
+                println!(
+                    "{} {} {} {}",
+                    tr("Sačuvano", "Saved"),
+                    line_count(&buf[..len]),
+                    tr("redova u", "lines to"),
+                    name
+                );
                 changed = false;
             }
         } else if cmd.eq_ignore_ascii_case("q") {
             if changed && rest != "!" {
-                println!("There are changes. W saves them, Q ! leaves without saving.");
+                println!(
+                    "{}",
+                    tr(
+                        "Ima izmena. W ih čuva, Q ! izlazi bez čuvanja.",
+                        "There are changes. W saves them, Q ! leaves without saving."
+                    )
+                );
             } else {
                 return;
             }
@@ -5444,13 +5497,25 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
             // The state is saved first (step 697), when Neo DOS ends.
             state::ASKED.store(true, core::sync::atomic::Ordering::Relaxed);
             if full {
-                println!("Neo DOS ends; the PC starts again through the BIOS (RAD: may be lost).");
+                println!(
+                    "{}",
+                    tr(
+                        "Neo DOS se zatvara; računar se pokreće ponovo kroz BIOS (RAD: se može izgubiti).",
+                        "Neo DOS ends; the PC starts again through the BIOS (RAD: may be lost)."
+                    )
+                );
             } else {
-                println!("Neo DOS ends; the PC starts again.");
+                println!(
+                    "{}",
+                    tr("Neo DOS se zatvara; računar se pokreće ponovo.", "Neo DOS ends; the PC starts again.")
+                );
             }
             return Some(0);
         }
-        println!("Restart is not allowed here; use the Neo menu.");
+        println!(
+            "{}",
+            tr("Restart ovde nije dozvoljen; koristi Neo meni.", "Restart is not allowed here; use the Neo menu.")
+        );
     } else {
         shell.run(cmd);
     }
@@ -5902,8 +5967,19 @@ fn neo_main() -> i64 {
     }
     // The first start (step 142): no `tour` setting in ENVARC: yet, so
     // Dijana's first-steps tour opens on the desk.
-    if var_value(b"tour").is_none() && neo_rt::start_tour() {
-        println!("First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it.");
+    if var_value(b"tour").is_none() {
+        if neo_rt::start_tour() {
+            println!(
+                "{}",
+                tr(
+                    "Prvi start: obilazak Prvi koraci je na radnoj površini. TOUR ga opet pokazuje, TOUR OFF ga više ne prikazuje.",
+                    "First start: the First steps tour is on the desk. TOUR shows it again, TOUR OFF stops showing it."
+                )
+            );
+        }
+    } else {
+        // The desk's *Do not show again* box shows what is saved.
+        tour_tell_desk();
     }
     // The state of the last restart or snapshot comes back (steps 697, 698).
     if present(VOLUMES[DH0].1) {
@@ -5994,7 +6070,13 @@ fn strip_force(arg: &str) -> (&str, bool) {
 }
 
 fn envarc_protected() {
-    println!("ENVARC: keeps your saved settings and is protected.");
+    println!(
+        "{}",
+        tr(
+            "ENVARC: čuva tvoja sačuvana podešavanja i zaštićen je.",
+            "ENVARC: keeps your saved settings and is protected."
+        )
+    );
     println!("  UNSETENV SAVE <name> removes one; DELETE <file> FORCE if you really mean it.");
 }
 
@@ -6059,7 +6141,13 @@ pub fn setenv(arg: &str) {
     {
         let disk = VOLUMES[DH0].1;
         if !writable(disk) {
-            println!("SETENV: there is no disk to write to, so it stays in ENV: only.");
+            println!(
+                "{}",
+                tr(
+                    "SETENV: nema diska za upis, pa ostaje samo u ENV:.",
+                    "SETENV: there is no disk to write to, so it stays in ENV: only."
+                )
+            );
             return;
         }
         // Step 277: the text it held becomes a version.
@@ -6349,6 +6437,7 @@ fn tour(arg: &str) {
     let arg = arg.trim();
     if arg.eq_ignore_ascii_case("done") || arg.eq_ignore_ascii_case("off") {
         setenv("save tour done");
+        tour_tell_desk();
         println!(
             "{}",
             tr(
@@ -6358,16 +6447,37 @@ fn tour(arg: &str) {
         );
     } else if arg.eq_ignore_ascii_case("again") || arg.eq_ignore_ascii_case("on") {
         unsetenv("save tour");
+        tour_tell_desk();
         println!("{}", tr("Obilazak se opet otvara na sledećem startu.", "The tour opens again at the next start."));
     } else if arg.is_empty() {
         if neo_rt::start_tour() {
-            println!("{}", tr("Obilazak Prvi koraci je na radnoj površini.", "The first-steps tour is on the desk."));
+            tour_tell_desk();
+            println!("{}", tr("Obilazak Prvi koraci je na radnoj površini.", "The First steps tour is on the desk."));
         } else {
-            println!("TOUR needs the desk, and the desk is not running.");
+            println!(
+                "{}",
+                tr(
+                    "TOUR traži radnu površinu, a ona nije pokrenuta.",
+                    "TOUR needs the desk, and the desk is not running."
+                )
+            );
         }
     } else {
-        println!("TOUR [DONE|AGAIN]  (the first-steps tour on the desk)");
+        println!(
+            "{}",
+            tr(
+                "TOUR [OFF|ON]  (obilazak Prvi koraci; OFF = ne prikazuj na startu)",
+                "TOUR [OFF|ON]  (the First steps tour; OFF = do not show at the start)"
+            )
+        );
     }
+}
+
+/// Tells the desk whether *Do not show again* is saved, so the tour's box
+/// shows it; the tour itself is not opened.
+fn tour_tell_desk() {
+    let hidden = if var_value(b"tour").is_some() { neo_rt::TOUR_HIDDEN } else { 0 };
+    let _ = neo_rt::tell_desk(neo_rt::TOUR, 0, neo_rt::TOUR_STATE_ONLY | hidden);
 }
 
 /// Goes through ENVARC: on the disk; `load` puts each setting into ENV:,
@@ -6376,7 +6486,7 @@ fn load_envarc(load: bool) -> usize {
     let disk = VOLUMES[DH0].1;
     if !present(disk) {
         if !load {
-            println!("There is no disk, so there is no ENVARC:.");
+            println!("{}", tr("Nema diska, pa nema ni ENVARC:.", "There is no disk, so there is no ENVARC:."));
         }
         return 0;
     }
@@ -6417,7 +6527,13 @@ fn load_envarc(load: bool) -> usize {
         }
     }
     if !load && count == 0 {
-        println!("ENVARC: is empty. SETENV SAVE <name> <text> keeps a setting there.");
+        println!(
+            "{}",
+            tr(
+                "ENVARC: je prazan. SETENV SAVE <ime> <tekst> čuva podešavanje u njemu.",
+                "ENVARC: is empty. SETENV SAVE <name> <text> keeps a setting there."
+            )
+        );
     }
     count
 }
@@ -6760,7 +6876,7 @@ fn temp(arg: &str) {
         }
     }
     if let Ok((true, free)) = neo_rt::volume_status(VOLUMES[RAM].1) {
-        println!("RAM: has {} MiB free.", free >> 20);
+        println!("{} {} {}", tr("RAM: ima slobodno", "RAM: has"), free >> 20, tr("MiB.", "MiB free."));
     }
     println!(
         "Cleaned: at every restart, and files older than {} hours ({} just now). SETENV SAVE TEMPHOURS <n> changes it.",
@@ -6788,12 +6904,23 @@ fn grab_words(arg: &str) -> ([u64; 2], usize, u64) {
 
 fn grab_error(e: Error, disk: u64) {
     match e {
-        Error::NotFound => println!("There is no screen to take a picture of."),
+        Error::NotFound => {
+            println!("{}", tr("Nema ekrana koji bi se snimio.", "There is no screen to take a picture of."))
+        }
         Error::Denied if disk == 2 => println!("USB0: cannot be written (no stick, or it is write-protected)."),
         Error::Denied if disk == 1 => println!("DH0: cannot be written; leave out DH0 to use TEMP:."),
-        Error::Denied => println!("A recording is running already: RECORD STOP ends it."),
+        Error::Denied => println!(
+            "{}",
+            tr("Snimanje već traje: RECORD STOP ga završava.", "A recording is running already: RECORD STOP ends it.")
+        ),
         Error::BadHandle => println!("Only Neo DOS on the console may take pictures of the screen."),
-        _ => println!("No room for the picture: TEMP CLEAN, or a shorter RECORD."),
+        _ => println!(
+            "{}",
+            tr(
+                "Nema mesta za sliku: TEMP CLEAN, ili kraći RECORD.",
+                "No room for the picture: TEMP CLEAN, or a shorter RECORD."
+            )
+        ),
     }
 }
 
@@ -6804,7 +6931,7 @@ fn grab(arg: &str) {
     match neo_rt::grab(KEYBOARD, neo_rt::GRAB_PICTURE, disk) {
         Ok(n) => {
             let place = ["TEMP:", "DH0:t/", "USB0:t/"][disk as usize];
-            println!("The screen is in {}grab-{:03}.qoi", place, n);
+            println!("{} {}grab-{:03}.qoi", tr("Ekran je snimljen u", "The screen is in"), place, n);
         }
         Err(e) => grab_error(e, disk),
     }

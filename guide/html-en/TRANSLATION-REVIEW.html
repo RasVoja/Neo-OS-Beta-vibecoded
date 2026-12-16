@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Serbian check of the desk, the menus and Neo DOS (step
+757)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="serbian-check-of-the-desk-the-menus-and-neo-dos-step-757">Serbian
+check of the desk, the menus and Neo DOS (step 757)</h1>
+<p>The owner asked (12 December 2026) for a check of every Serbian word
+in the programs and Neo DOS: wrong or meaningless phrases, menu items
+and shortcuts that do not say the real action, and English left in
+Serbian. About 805 Serbian and English pairs in <code>user/</code> were
+read, plus every Neo DOS message without a Serbian version. Serbian
+version: <a
+href="../html-sr/TRANSLATION-REVIEW.sr.html">TRANSLATION-REVIEW.sr.md</a>.</p>
+<h2 id="fixed">Fixed</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>Was</th>
+<th>Now</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Menu bar, the <em>View</em> menu</td>
+<td>Izgled</td>
+<td><strong>Prikaz</strong></td>
+<td><em>Izgled</em> is the name of the look item inside the same menu
+(Izgled › Izgled); <em>Prikaz</em> is the usual Serbian word for View,
+and the docs already use it</td>
+</tr>
+<tr class="even">
+<td>View menu, Help topic</td>
+<td>Ekran i karta</td>
+<td><strong>Ekran i grafička kartica</strong></td>
+<td><em>karta</em> is a map or a ticket; a graphics card is <em>grafička
+kartica</em></td>
+</tr>
+<tr class="odd">
+<td>Help topic <em>Screen and card</em></td>
+<td>GFX pokazuje kartu i monitor</td>
+<td>GFX pokazuje <strong>grafičku karticu</strong> i monitor</td>
+<td>same</td>
+</tr>
+<tr class="even">
+<td>The RESET question (Restart, Shut down, Cancel)</td>
+<td>Ponovo</td>
+<td><strong>Restartuj</strong></td>
+<td><em>Ponovo</em> alone means <em>again</em> and does not say what
+happens</td>
+</tr>
+<tr class="odd">
+<td>The Grim Reaper's buttons and its Help topic</td>
+<td>Ponovo</td>
+<td><strong>Restartuj</strong></td>
+<td>same</td>
+</tr>
+<tr class="even">
+<td>A window's right-click menu</td>
+<td>Napred</td>
+<td><strong>U prvi plan</strong></td>
+<td><em>Napred</em> reads as <em>forward</em> or <em>next</em>; the
+action brings the window to the front</td>
+</tr>
+<tr class="odd">
+<td>The Caretaker, a paused task's button</td>
+<td>Dalje</td>
+<td><strong>Kreni</strong></td>
+<td><em>Dalje</em> means <em>next</em>; the button resumes the task
+(Go)</td>
+</tr>
+<tr class="even">
+<td>KIT GADGETS</td>
+<td>Pita, Stubići</td>
+<td><strong>Kružni grafikon, Stubičasti grafikon</strong></td>
+<td><em>pita</em> is a pastry; these are the chart names</td>
+</tr>
+<tr class="odd">
+<td>KEYS FROM MAC, Command+Q</td>
+<td>zatvori kućicu (X)</td>
+<td>zatvori <strong>prozor</strong> (X)</td>
+<td>the action closes the window</td>
+</tr>
+<tr class="even">
+<td>KIT LIST</td>
+<td>Drugi klik okreće red</td>
+<td>Drugi klik <strong>obrće redosled</strong></td>
+<td><em>red</em> is also a row; it is the order that turns round</td>
+</tr>
+<tr class="odd">
+<td>Neo DOS, about 35 messages only in English</td>
+<td>e.g. <em>Deleted</em>, <em>Renamed</em>, <em>The Bin is empty.</em>,
+<em>Look:</em>, EDIT, CMP, GRAB, ENVARC:, RAM:, Restart, NOTIFY,
+TOUR</td>
+<td>in Serbian (Latin and Cyrillic) when <code>lang</code> is
+<code>sr</code> or <code>cyr</code>; English stays word for word</td>
+<td>English left in Serbian</td>
+</tr>
+<tr class="even">
+<td>First start line</td>
+<td>English only</td>
+<td>Serbian too</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<h2 id="for-the-owner-to-decide">For the owner to decide</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Where</th>
+<th>Now</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo menu, RESET question</td>
+<td><em>Laku noć</em> = Shut down</td>
+<td>Keep the playful <em>Laku noć</em>, or write <em>Isključi</em> (what
+every other system says)?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Shift+Alt+Alt</td>
+<td>the tour says <em>meki reset</em>, ACCESS KEYS says <em>topli
+restart</em></td>
+<td>One name for both? (proposal: <em>topli restart</em>, as in the docs
+of step 616)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>The tour itself</td>
+<td><em>Prvi koraci</em> on the desk, <em>Obilazak</em> in Neo DOS,
+<em>tura</em> in Prefs, the owner says <em>tutorijal</em></td>
+<td>One word? (proposal: <em>Prvi koraci</em> everywhere,
+<em>tutorijal</em> only as a search word)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Grim Reaper button</td>
+<td><em>Sačuvaj</em> (EN <em>Save report</em>)</td>
+<td><em>Sačuvaj izveštaj</em> does not fit the 100 px button; keep
+<em>Sačuvaj</em>?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>GFX PROFILE</td>
+<td><em>sivo</em> for a greyed-out choice</td>
+<td><em>nedostupno</em>, or keep <em>sivo</em>?</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>TOUCH</td>
+<td><em>Datum osvežen:</em> (EN <em>Touched</em>)</td>
+<td>fine, or <em>Dodirnuto</em>?</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Dijana's bark</td>
+<td><em>Vau!</em></td>
+<td><em>Av!</em> is the Serbian bark; change?</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>INSTALL CHECK</td>
+<td><em>Neo nije bio u spisku firmvera.</em></td>
+<td><em>nije bio</em> (was not) for <em>No Neo entry</em>; make it
+<em>Neo nije u spisku firmvera.</em>?</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Time Traveller</td>
+<td><em>Povratna karta</em> (return ticket)</td>
+<td>the joke stays, or <em>zapis za vraćanje</em>?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-done-yet">Not done yet</h2>
+<ul>
+<li>About 120 Neo DOS lines are still English only: command usage lines
+(<code>COPY &lt;from&gt; &lt;to&gt;</code> and the like, where only
+<em><file></em>, <em><name></em> would change), BENCH and sysbench
+lines, GURU, kernel error lines (<em>cannot ask the kernel</em>), the
+EDIT key line, STARTUP's <em>Running</em>. A follow-up round can take
+them.</li>
+<li>The old test lists (REAL-PC-TEST 4n, 4ad and others) say <em>Izgled
+›</em> for the View menu; from the next ISO it is <em>Prikaz
+›</em>.</li>
+</ul>
+<p>Inspired by: the Serbian localisation of GNOME and LibreOffice
+(<em>Prikaz</em> for View, <em>grafička kartica</em>).</p>
+</body>
+</html>

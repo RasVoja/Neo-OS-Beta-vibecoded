@@ -78,8 +78,8 @@ traži.</p>
 <td>ISO prekretnica: sto, Dijana, osnovni programi, tutorijal pri prvom
 paljenju</td>
 <td>150 do 159, 168 do 173, 194 do 197, 206 do 209, 222 do 232, 366 do
-369, 372 do 374, 443, 696</td>
-<td>64,7 č-m</td>
+369, 372 do 374, 443, 696, 723 do 727, 729</td>
+<td>72,4 č-m</td>
 <td>sto, Dijana na Traci i njena Kanta su gotovi (koraci 1 do 137);
 ostalo planirano</td>
 </tr>
@@ -376,7 +376,16 @@ jezika</td>
 <td>Ubuntu Apport (Canonical, 2007); Feedback Hub (Windows 10,
 Microsoft, 2015); Grim Reaper izveštaj o padu (AmigaOS 4.0, 2006)</td>
 <td>0,7 č-m</td>
-<td>u planu, u narednoj rundi kodiranja</td>
+<td><strong>prvi deo urađen (12. decembar 2026)</strong> u Neo DOS-u:
+<code>TESTER</code> (build, broj zadataka, GitHub adresa),
+<code>TESTER TASKS</code> (ili <code>LIST</code>; lista ISO-a ugrađena
+kao <code>BOOT:tools/tester/</code>), <code>TESTER PASS</code>,
+<code>FAIL</code>, <code>SKIP &lt;n&gt;</code> (čuva se u
+<code>DH0:tester/marks</code>, pa preživi <em>INSTALL UPDATE</em>),
+<code>TESTER EXPORT</code> (Markdown na stik ili <code>DH0:</code>),
+<code>TESTER REPORT &lt;tekst&gt;</code> (lista, oznake i kraj boot
+loga); padajući meni Neo › Testerski sto. Prozor i QR kod dolaze sa Neo
+Kit prozorom (617 do 619)</td>
 </tr>
 <tr class="odd">
 <td>bez broja</td>
@@ -655,6 +664,140 @@ Windows 11 (Microsoft, 2021); libadwaita (GNOME 42, 2022)</td>
 <td>1,5 č-m</td>
 <td>planirano za 1.0, posle koraka 224 (jedan fajl teme)</td>
 </tr>
+<tr class="odd">
+<td><strong>723</strong></td>
+<td><strong>Linux programi dobijaju Neo izgled: teme i ikone</strong>
+(vlasnik, 12. decembar 2026: GTK i Qt izgled Linux kutije je
+<em>„neprihvatljiv za ozbiljan amaterski OS”</em>): Neo tema za GTK 3,
+GTK 4 (libadwaita boje) i Qt 5/6 (Qt stil plus platform tema),
+napravljena iz istog fajla teme kao Neo Kit (korak 224), pa meki okviri,
+boje i fontovi koraka 696 i izabrana tema (ICE, Roots, <em>Ја волим
+Србију</em>…) oblače i gThumb (Album), Kdenlive (NeoFilm), GIMP i
+Inkscape (NeoPhoto); Neo ikone (225) izvezene kao freedesktop tema
+ikona; ista razmera i visok kontrast (150 do 159). Promena teme u Neou
+stiže do otvorenih Linux programa bez ponovnog pokretanja gde alat to
+dozvoljava. Prefs › Izgled › Linux programi; Neo DOS
+<code>LINUXLOOK</code>, <code>LINUXLOOK THEME</code>. Srpski ugao:
+fontovi koraka 631 sa srpskim oblicima latinice i ćirilice (б, г, д, п,
+т) podešeni i za Linux kutiju</td>
+<td>GTK teme (GNOME 2, 2002); Breeze GTK (KDE, 2015); Kvantum (Qt,
+2014); MUI podešavanja koja stižu do svakog programa (Amiga, 1993)</td>
+<td>1,8 č-m</td>
+<td>planirano za 1.0, posle 224, 225 i 696</td>
+</tr>
+<tr class="even">
+<td><strong>724</strong></td>
+<td><strong>Neo okvir i oznaka LINUX na svakom Linux prozoru</strong>:
+Neo sam crta okvir prozora (na strani servera, protokol xdg-decoration u
+Waylandu koraka 632, a za X11 programe kroz Xwayland), sa Neo dugmadima,
+mekim uglovima i malom oznakom <strong>LINUX</strong> u naslovu, da se
+uvek zna da program radi u Linux kutiji; GTK programi koji sami crtaju
+zaglavlje dobijaju običan okvir gde alat to dozvoljava, inače zaglavlje
+nosi Neo temu koraka 723. Okvir daje Linux prozorima i Neo stvari:
+povlačenje ekrana, iconify (228), Stack &amp; Tile. Neo DOS
+<code>LINUXLOOK FRAME ON</code> / <code>OFF</code></td>
+<td>okviri prozora Amiga Workbench-a (1985); KWin okviri na strani
+servera i xdg-decoration (KDE, 2018); jezičci prozora u Haiku-u
+(2000-te)</td>
+<td>1,2 č-m</td>
+<td>planirano za 1.0, posle 632 (Wayland u Linux kutiji)</td>
+</tr>
+<tr class="odd">
+<td><strong>725</strong></td>
+<td><strong>Linux meniji u Neo traci menija gore</strong>: meniji Linux
+programa prelaze u traku menija koraka 614 (Neo, Fajl, Uredi, Prikaz,
+Prozor, Pomoć) kroz D-Bus globalni meni (Qt <code>dbusmenu</code> za
+Kdenlive, GTK appmenu modul za gThumb, GIMP i Inkscape), a Neo meni
+ostaje prvi; sopstvena traka menija u prozoru se skriva i vraća jednim
+prekidačem za programe koji se ne slažu. Prečice se pišu na Neo način
+(Win+…). Neo DOS <code>LINUXLOOK MENU TOP</code> /
+<code>IN-WINDOW</code></td>
+<td>traka menija Macintosha (Apple, 1984); meniji u naslovnoj traci
+ekrana (Amiga, 1985); Unity globalni meni (Ubuntu 10.10, 2010)</td>
+<td>1,2 č-m</td>
+<td>planirano za 1.0, posle 614</td>
+</tr>
+<tr class="even">
+<td><strong>726</strong></td>
+<td><strong>Neo prozor za fajlove u Linux programima</strong>:
+<em>Otvori</em> i <em>Sačuvaj</em> u gThumb-u, Kdenlive-u, GIMP-u i
+Inkscape-u otvaraju Neo birač fajlova (Neo Kit) kroz xdg-desktop-portal
+FileChooser pozadinu, sa Neo volumenima i mestima (DH0:, RAD:, USB
+stikovi, Dokumenti), sličicama (226), istim omiljenim mestima kao Ormar
+i jezikom stola; prevuci i pusti i klipbord između Neo i Linux programa
+rade u oba smera (fajlovi, tekst, slike). Neo DOS
+<code>LINUXLOOK DIALOG NEO</code> / <code>NATIVE</code></td>
+<td>ASL birač fajlova (Amiga, 1990); xdg-desktop-portal (Flatpak, 2016);
+KDE Plasma integracija za GTK programe (KDE, 2010-te)</td>
+<td>1,0 č-m</td>
+<td>planirano za 1.0, uz 168 do 173 (Flatpak)</td>
+</tr>
+<tr class="odd">
+<td><strong>727</strong></td>
+<td><strong>Podešavanje svakog od četiri programa</strong>: Neo profil
+za gThumb (Album), Kdenlive (NeoFilm), GIMP i Inkscape (NeoPhoto):
+pokretanje sa Neo podrazumevanim vrednostima (GIMP u jednom prozoru, Neo
+profil boja, Kdenlive proksiji kao u koracima 286 do 291), Neo prečice
+sa Win tasterom gde odgovara, jezik prati Neo (srpska latinica
+<code>sr@latin</code> ili ćirilica <code>sr</code>, engleski UK ili US),
+desni klik u Ormaru › <em>Otvori u NeoPhoto-u / NeoFilm-u / Albumu</em>,
+ikona u start meniju i stavka u padajućem meniju za svaki; test lista po
+programu (svaki prozor i dijalog proveren u svakoj temi). Svako novo
+izdanje programa traži proveru od oko 20 do 40 sati, u kasnijim rundama.
+<strong>Nativni Neo izgled</strong> ovih pro programa ostaje za
+<strong>1.1</strong> (korak 728). Neo DOS
+<code>LINUXLOOK APP gimp</code></td>
+<td>Ubuntu integracija GNOME i KDE programa (Canonical, 2010-te); dorada
+programa u Elementary OS-u (2011); MorphOS portovi sa nativnim izgledom
+(2000-te, za proveru)</td>
+<td>1,3 č-m</td>
+<td>planirano za 1.0, posle 723 do 726</td>
+</tr>
+<tr class="even">
+<td><strong>729</strong></td>
+<td><strong>Fajlovi sa telefona kablom i Bluetooth-om, minimum za
+1.0</strong> (vlasnik, 12. decembar 2026): uključi Android telefon (ili
+fotoaparat) USB kablom i on se vidi kao ikona diska na stolu i u Ormaru
+kroz osnovni <strong>MTP i PTP</strong> (kopiraj u oba smera, napravi
+fasciklu, obriši, sa trakom napretka); iPhone pokazuje svoje fotografije
+kroz PTP. Preko <strong>Bluetooth-a</strong> (na koracima 627 i 628)
+<em>Pošalji na telefon</em> i <em>Primi sa telefona</em> kroz OBEX
+Object Push, sa pitanjem da ili ne za svaki pristigli fajl, čuva se u
+<code>Dokumenti/Primljeno</code>. Desni klik u Ormaru › <em>Pošalji ›
+Telefon</em>. Ovo pomera osnovni deo koraka 720 iz 1.2 napred; uvoz u
+Album sa datumima, puna podrška za fotoaparate i ostatak 720 ostaju gde
+jesu. Neo DOS <code>PHONE LIST</code>, <code>PHONE COPY</code>,
+<code>BTSEND &lt;fajl&gt;</code>. Srpski ugao: imena fajlova i fascikli
+sa č, ć, đ, š, ž i ćirilicom prelaze neizmenjena</td>
+<td>MTP (Microsoft, 2004); PTP (ISO 15740, 2005); OBEX Object Push
+(IrDA, 1990-te, pa Bluetooth); Android File Transfer (Google, 2011)</td>
+<td>1,2 č-m</td>
+<td>planirano za 1.0, posle 526 do 531 (USB) i 627 do 628 (Bluetooth, PR
+#202)</td>
+</tr>
+<tr class="odd">
+<td><strong>757</strong></td>
+<td><strong>"Ne prikazuj ponovo" u obilasku Prvi koraci, i srpska
+provera svih programa</strong> (vlasnik, 12. decembar 2026: <em>"Dosadna
+je baš svaki put"</em>): kućica <strong>Ne prikazuj ponovo</strong> na
+svakoj strani obilaska (Dobrodošli u Neo, Prvi koraci), podrazumevano
+isključena; klik je čuva u ENVARC:tour za ovog korisnika (Neo DOS kuca
+<code>TOUR OFF</code>, a <code>TOUR ON</code> vraća), a isti izbor je u
+Podešavanjima › Start i restart › <em>Ne prikazuj Prvi koraci na
+startu</em> (<code>PREFS FIND tura</code>). <em>Gotovo</em> i dalje
+znači da je obilazak završen; <em>Preskoči</em> i X ga samo zatvaraju,
+pa dolazi opet dok kućica nije štiklirana. Uz to pregled srpskih reči na
+radnom stolu, u menijima i u Neo DOS-u: pogrešne ili prazne fraze
+ispravljene (meni View je <em>Prikaz</em>, ne drugi <em>Izgled</em>;
+<em>Ekran i grafička kartica</em>; <em>Restartuj</em> umesto golog
+<em>Ponovo</em>; <em>U prvi plan</em>; <em>Kreni</em> u Domaru;
+<em>kružni</em> i <em>stubičasti grafikon</em>), a oko 35 poruka Neo
+DOS-a koje su bile samo na engleskom sada govore i srpski</td>
+<td>"Show this Welcome Screen next time you start Windows" (Windows 95,
+Microsoft, 1995); AmigaGuide (Amiga, 1992)</td>
+<td>0,3 č-m</td>
+<td>urađeno (12. do 16. decembar 2026), test lista uz sledeći ISO</td>
+</tr>
 </tbody>
 </table>
 <h3 id="grupa-3-čuvanje-podataka-i-pomoć-uvek-sveža">Grupa 3: čuvanje
@@ -737,8 +880,17 @@ Pomoć kaže jasno, <em>Tri prsta više ne briše posao</em></td>
 posle prijave (Windows 10, 2017); brzo pokretanje u Windows 8
 (2012)</td>
 <td>1,5 č-m</td>
-<td>planirano za 1.0, posle diska u koji se piše (NVMe gotov, USB 526 do
-531)</td>
+<td><strong>prvi deo urađen (12. decembar 2026, x86_64)</strong>: tri
+prsta se drže 2 s (kratak pritisak ne radi ništa), kernel umesto
+restarta stavlja bajt <em>traži se restart</em> u ulaz konzole, Neo DOS
+snima (ENV: promenljive, aliase, prompt, volumen, poslednjih 16
+otkucanih redova, otvorene programe) u <code>DH0:state/</code> i
+završava, i tek onda reset OS-a (topli); sledeći start nastavlja gde je
+stao. Ako Neo DOS ne odgovori za 10 s, ponovo držana tri prsta ipak
+restartuju. Neo meni <em>Restart</em> i <code>RESTART</code> snimaju
+isto; Laku noć i ENDCLI su čist kraj (snimci se brišu). Otvoreni
+dokumenti čekaju Quill i ostale programe za dokumente; prozor <em>Snimi
+ponovo / Ipak restartuj / Otkaži</em> dolazi sa Neo Kit prozorom</td>
 </tr>
 <tr class="odd">
 <td>698</td>
@@ -760,7 +912,14 @@ Sačuvaj dvaput</td>
 <td>Word AutoRecover (Microsoft Word 97, 1997); Vim swap fajl (1991);
 Resume (Mac OS X Lion, 2011); hibernacija (Windows 2000, 2000)</td>
 <td>1 č-m</td>
-<td>planirano za 1.0, uz korak 697</td>
+<td><strong>prvi deo urađen (12. decembar 2026, x86_64)</strong>: tajmer
+kernela daje otkucaj u minuti, Neo DOS piše snimak na svakih
+<code>stateauto</code> otkucaja (podrazumevano 5) u
+<code>DH0:state/snap-a</code> i <code>snap-b</code> naizmenično, svaki
+sa rednim brojem i CRC-32; posle nestanka struje vraća se najnoviji
+ispravan (<em>Posle nestanka struje: vraćen je poslednji automatski
+snimak</em>). <code>STATE</code>, <code>STATE SAVE</code>,
+<code>STATE FORGET</code>, `STATE AUTO <minuta></td>
 </tr>
 <tr class="even">
 <td>699</td>
@@ -788,7 +947,17 @@ nalazi podešavanje po srpskom ili engleskom imenu</td>
 X, 2001); KDE System Settings sa pretragom (KDE 4, 2008);
 <code>about:config</code> kao napredni sloj (Firefox, 2004)</td>
 <td>0,8 č-m</td>
-<td>planirano za 1.0, zajedno sa korakom 224 (jedan fajl teme)</td>
+<td><strong>prvi deo urađen (12. decembar 2026)</strong>:
+<code>PREFS</code> (svakodnevna po kategorijama, sa trenutnom vrednošću
+i naredbom), <code>PREFS ADVANCED</code> (ENVARC: i verzije, RAD: kao
+eksperiment, tvrdi reset <code>RESTART FULL</code>, režimi po GPU klasi,
+dual boot, provera sistema, Testerski sto),
+<code>PREFS FIND &lt;reč&gt;</code> traži u oba, na srpskom ili
+engleskom (sa č, ć, š, ž, đ ili bez); red Neo menija <em>Restart
+računara</em> je sada <strong>Podešavanja</strong>, padajući meni Neo
+ima <em>Podešavanja</em> i <em>Napredna podešavanja</em>, a nema
+restarta kroz BIOS. Grafički prozor i meniji skraćeni na 5 do 7 stavki
+dolaze sa Neo Kit prozorom (617 do 619)</td>
 </tr>
 <tr class="odd">
 <td>uvek</td>
@@ -1128,6 +1297,204 @@ href="ADDITIONS-REVIEW.sr.html">ADDITIONS-REVIEW.sr.md</a>)</td>
 </tr>
 </tbody>
 </table>
+<h3 id="10-štampanje-na-hp-laserjet-koraci-708-do-711">1.0: štampanje na
+HP LaserJet (koraci 708 do 711)</h3>
+<p>Vlasnik je tražio (12. decembar 2026): <em>„Unesi bolju podršku za HP
+LaserJet u 1.0, za veću familiju štampača i nedostajuće uređaje u
+1.2.”</em> Samo dokumentacija, ništa nije kodirano. HP LaserJet je
+štampač koji većina kancelarija, škola i kuća u Srbiji i dalje ima,
+često stariji USB model (klase LaserJet 1010, P1102, M1132, Pro M404),
+pa 1.0 mora dobro da štampa na njega bez diska sa drajverom. Ovi koraci
+se oslanjaju na mrežno štampanje (241, IPP Everywhere i AirPrint, ikone
+<code>PRT:</code>), štamparsku sobu (349, Ghostscript i Gutenprint), PCL
+za laserske štampače (630) i osnovne fontove DejaVu i Liberation (631).
+<strong>Koraci 630 i 631 su još samo na grani PR-a #202, nisu u
+main-u</strong>; ako PR #202 ne uđe prvi, korak 709 nosi PCL pisač iz
+630, a korak 710 fontove iz 631. Ista pravila kao za ostale korake: bez
+novog programa (sve je u Podešavanja › Štampači, Datoteka › Štampaj i
+Neo DOS-u), prvo x86_64, ARM netestiran dok se ne javi ARM tester.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>708</td>
+<td><strong>Pronalaženje LaserJet-a na USB-u i na mreži</strong>: USB
+klasa štampača (dvosmerna), IEEE 1284 Device ID štampača se čita pri
+uključivanju
+(<code>MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL,POSTSCRIPT</code>),
+pa Neo zna model i šta govori; na mreži mDNS i DNS-SD, prvo IPP
+Everywhere (241), a za starije sirovi port 9100 (JetDirect); tabela
+poznatih LaserJet modela sa njihovim posebnostima (host-based „GDI”
+modeli kao LaserJet 1018, 1020 i P1005 traže fajl firmvera pri
+uključivanju, koji Neo traži od korisnika i čuva u
+<code>DEVS:printers/firmware/</code>, nikad ga ne isporučuje, jer HP-ova
+licenca to ne dozvoljava); štampač se sam pojavi kao ikona
+<code>PRT:</code></td>
+<td>HP JetDirect (Hewlett-Packard, 1991); IEEE 1284 Device ID (IEEE,
+1994); HPLIP (Hewlett-Packard, Linux, sredina 2000-ih); Amiga
+<code>DEVS:printers</code> (Commodore, 1985)</td>
+<td>1,5 č-m</td>
+<td>u planu za 1.0 (grupa 5)</td>
+</tr>
+<tr class="even">
+<td>709</td>
+<td><strong>PCL 5e, PCL 6 (PCL XL) i PJL u celosti</strong>: naš Rust
+pisač (630) sa LaserJet opcijama: obostrano (duža i kraća ivica, i ručno
+obostrano sa porukom <em>okreni papire</em> za modele bez duplex
+jedinice), fioke i ručno ulaganje, formati A4, A5, Letter i koverte, 600
+i 1200 dpi, štednja tonera (EconoMode), više strana na list i knjižica;
+PJL zaglavlja posla (ime posla na ekranu štampača, broj kopija, zadržani
+poslovi sa PIN-om za zajedničke kancelarijske štampače); PostScript
+izlaz za LaserJet-ove sa PostScript 3 emulacijom, Ghostscript samo kao
+opcioni paket</td>
+<td>HP PCL (Hewlett-Packard, 1984); PCL 6 (Hewlett-Packard, 1995); HP
+PJL (Hewlett-Packard, 1990-e); CUPS (Apple, 1999)</td>
+<td>1,5 č-m</td>
+<td>u planu za 1.0, posle ili zajedno sa 630</td>
+</tr>
+<tr class="odd">
+<td>710</td>
+<td><strong>Srpski tekst se štampa ispravno</strong>: fontovi u samom
+štampaču nemaju srpsku ćirilicu, a često ni č, ć, đ, pa se Neo nikad ne
+oslanja na njih: tekst ide našim fontovima (631, DejaVu i Liberation)
+kao PCL soft fontovi ili kao raster, sa srpskim kurzivnim oblicima б, г,
+д, п, т; srpska probna strana iz Podešavanja › Štampači › Probna strana
+(latinica i ćirilica, <em>Ђурђевдан, Šećer, Džep</em>, skala sivih i
+margine); isto i za engleski</td>
+<td>HP soft fontovi (LaserJet Plus, Hewlett-Packard, 1985); TrueType u
+drajveru štampača (Windows 3.1, Microsoft, 1992)</td>
+<td>0,7 č-m</td>
+<td>u planu za 1.0, treba mu 631</td>
+</tr>
+<tr class="even">
+<td>711</td>
+<td><strong>Stanje štampača i prozor za štampu</strong>: nivo tonera,
+nema papira, zaglavljen papir i broj strana preko SNMP-a (Printer MIB)
+na mreži i preko PJL stanja na USB-u; mala pilula štampača na Traci dok
+posao radi, sa <em>Pauza</em>, <em>Otkaži</em>, <em>Štampaj ponovo</em>;
+Dijana nanjuši zaglavljen papir i pokaže gde da se otvori štampač;
+prozor za štampu (padajući meni Datoteka › Štampaj, Win+P) pokazuje
+pregled, opcije iz 709 i <em>Sačuvaj kao PDF</em>; Podešavanja ›
+Štampači (Neo meni › Štampači); Neo DOS
+<code>PRINT &lt;fajl&gt; [TO PRT:ime] [DUPLEX] [COPIES n]</code>,
+<code>PRINTERS</code>, <code>PRINTSTATUS</code></td>
+<td>Printer MIB (IETF RFC 1759, 1995); HP Toolbox (Hewlett-Packard,
+Windows, 2000-e); Amiga <code>PRT:</code> i PrinterPrefs (Commodore,
+1985)</td>
+<td>0,8 č-m</td>
+<td>u planu za 1.0</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Koraci 708 do 711</strong></td>
+<td></td>
+<td><strong>4,5 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Srpski ugao: probna strana i svaka poruka štampača na srpskoj
+latinici i ćirilici, i spisak LaserJet modela iz srpskih škola, opština
+i kancelarija koji se prvi testiraju (vlasnik i testeri dopisuju svoj
+model u <code>docs/REAL-PC-TEST.md</code>).</p>
+<h4
+id="puna-podrška-za-vlasnikov-hp-laserjet-mfp-m139-m142-koraci-751-do-753-a-721-i-escl-deo-koraka-647-prelaze-u-10">Puna
+podrška za vlasnikov HP LaserJet MFP M139-M142 (koraci 751 do 753, a 721
+i eSCL deo koraka 647 prelaze u 1.0)</h4>
+<p>Vlasnik je tražio (12. decembar 2026): <em>„Ubaci punu podršku u
+1.0.”</em> Njegov štampač je <strong>HP LaserJet MFP M139-M142</strong>
+(štampa, kopira i skenira u jednom), pa je to <strong>prvi model na test
+listi za 1.0</strong>. Šta se zna o njemu: govori AirPrint i Mopria, pa
+na Wi-Fi mreži štampa bez drajvera kroz IPP Everywhere (241) i skenira
+kroz <strong>eSCL</strong> (izveštaji korisnika Linux-a pokazuju da
+skeniranje radi preko mreže kroz eSCL port 443, dok skeniranje preko
+USB-a kroz HPLIP traži HP-ov zatvoreni dodatak). Preko USB-a Neo koristi
+<strong>IPP preko USB-a</strong> kad ga štampač nudi (korak 708 čita USB
+interfejse pri uključivanju; <em>za proveru na vlasnikovom
+štampaču</em>), inače PCL put iz 709. Modeli <em>we</em> iz ove familije
+(M140we i drugi) su <strong>HP+</strong>: HP traži HP nalog i internet i
+dozvoljava samo originalni toner; Neo to ne može da promeni i kaže to
+jasnim rečima kad štampač javi <em>podešavanje nije završeno</em>. HP-ov
+zatvoreni dodatak se nikad ne isporučuje.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>751</td>
+<td><strong>HP LaserJet MFP M139-M142 prvi</strong>: model u tabeli iz
+708 sa svojim Device ID-jem, Wi-Fi (IPP Everywhere, AirPrint) i USB (IPP
+preko USB-a, inače PCL); štampa, ručno obostrano (<em>okreni
+papire</em>, M139-M142 nema duplex jedinicu), nivo tonera i <em>nema
+papira</em> na Traci; vlasnikov štampač je test zadatak 1 u svakom ISO-u
+sa štampanjem; HP+ poruka kao gore</td>
+<td>AirPrint (Apple, 2010); Mopria (Mopria Alliance, 2013); IPP
+Everywhere (PWG, 2013)</td>
+<td>0,7 č-m</td>
+<td>u planu za 1.0, prvi štampač za test</td>
+</tr>
+<tr class="even">
+<td>752</td>
+<td><strong>Skeniranje bez drajvera u 1.0 (eSCL deo koraka
+647)</strong>: naš eSCL klijent u Rust-u (HTTP i XML, skener šalje JPEG
+ili PDF), na mreži (mDNS <code>_uscan._tcp</code>, port 443 ili 80) i
+preko USB-a kroz 721; staklo, 75 do 600 dpi, boja, sivo, crno-belo, prvo
+pregled; Datoteka › Skeniraj u NeoPhoto-u i Quill-u, desni klik na radni
+sto › Skeniraj, Neo DOS <code>SCAN [TO fajl] [DPI n] [GREY]</code>;
+slika ide u Dokumente. WSD i SANE za starije skenere ostaju u 1.1
+(647)</td>
+<td>sane-airscan (Alexander Pevzner, Linux, 2020); eSCL (Apple i Mopria,
+2010-e); Image Capture (Apple, Mac OS X, 2002)</td>
+<td>1,5 č-m</td>
+<td>u planu za 1.0 (premešteno iz 1.1)</td>
+</tr>
+<tr class="odd">
+<td>753</td>
+<td><strong>Kopiranje iz Neo-a</strong>: dugme Copy na samom štampaču
+radi i bez Neo-a; u Neo-u <em>Kopiraj</em> skenira i štampa odjednom
+(broj kopija, svetlije ili tamnije, 2 strane na 1 listu, kopija lične
+karte, lice i poleđina na jednoj strani), sa pilule štampača na Traci i
+Neo DOS <code>COPY PRT:</code></td>
+<td>Kopiranje na višenamenskim štampačima (HP OfficeJet, 1990-e); Xerox
+914 (Xerox, 1959)</td>
+<td>0,3 č-m</td>
+<td>u planu za 1.0</td>
+</tr>
+<tr class="even">
+<td>721</td>
+<td><strong>IPP preko USB-a</strong> (premešteno iz 1.2, vidi tabelu
+tamo)</td>
+<td>IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020)</td>
+<td>0,5 č-m</td>
+<td>u planu za 1.0 (premešteno iz 1.2)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Koraci 751 do 753 sa 721</strong></td>
+<td></td>
+<td><strong>3 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Sa 708 do 711 ceo LaserJet posao u 1.0 je <strong>7,5 č-m</strong>.
+Srpski ugao: kopija lične karte (lice i poleđina na jednoj strani), koju
+traži svaka srpska kancelarija i banka, je jedno dugme.</p>
 <h3 id="na-samom-kraju-zvuk-i-pokret-za-svaku-temu">Na samom kraju: zvuk
 i pokret za svaku temu</h3>
 <p>Po vlasnikovoj želji (3. decembar 2026) ovi koraci dolaze
@@ -1322,6 +1689,68 @@ avatari korisnika na Mac ekranu za prijavu (Mac OS X, 2001)</td>
 <td>1 č-m</td>
 <td>planirano, nije kodirano</td>
 </tr>
+<tr class="even">
+<td>700</td>
+<td><strong>Pregledač: privatnost uključena od prvog dana</strong>
+(vlasnik izabrao 12. decembra 2026): Štit po sajtu (reklame, trackeri,
+kolačići trećih strana, skripte; broj blokiranih na dugmetu; izuzetak po
+sajtu, Lock prikazuje saobraćaj), odbijanje kolačić-banera samo od sebe,
+čisti linkovi (bez utm/fbclid, redirect trackera i AMP-a), samo HTTPS,
+<em>Zaboravi ovaj sajt</em> kad se kartica zatvori. Pregledač ›
+Privatnost (Štit, Baneri, Čisti linkovi, Samo HTTPS); desni klik na
+karticu › Zaboravi sajt; Win+Shift+N privatni prozor, Win+Shift+Del
+zaboravi sajt; Neo DOS <code>BROWSER SHIELD</code>,
+<code>BROWSER FORGET &lt;sajt&gt;</code>. Bez AI-ja, BAT-a, kripta i
+VPN-a preko servera kompanije. Srpski ugao: baneri se prepoznaju na
+srpskom (ćir/lat), regionalne filter liste za .rs sajtove
+(proveriti)</td>
+<td>Brave Shields (Brave, 2019); uBlock Origin (Firefox/Chrome, 2014);
+Consent-O-Matic (2019); Brave cookie consent blocking (2023); Brave
+debouncing i de-AMP (2021-2022); HTTPS Everywhere (EFF, 2010); Brave
+Forgetful Browsing (2023)</td>
+<td>2,8 č-m</td>
+<td>planirano za 1.0, posle koraka 251</td>
+</tr>
+<tr class="odd">
+<td>701</td>
+<td><strong>Pregledač: kartice po želji</strong>: uspravne kartice i
+kompaktni režim, gomile kartica, dve strane jedna pored druge, radni
+prostori kartica = Neo Projekti. Prikaz › Kartice sa strane, Prikaz ›
+Podeli pogled, Prozor › Projekat; desni klik › Složi u gomilu</td>
+<td>Vivaldi Tab Stacks i Tab Tiling (2016); Vivaldi Workspaces (2022);
+Zen Split View i Workspaces (2024); Haiku Stack &amp; Tile (2010)</td>
+<td>1,8 č-m</td>
+<td>planirano za 1.0</td>
+</tr>
+<tr class="even">
+<td>702</td>
+<td><strong>Pregledač: brzo biranje, brze komande, pokreti,
+teme</strong>: pločice sajtova na novoj kartici, Win+K brze komande
+(radnja, kartica, istorija), pokreti mišem, tema Pregledača prati Neo
+izgled (po želji po dobu dana). Prikaz › Brzo biranje, Prikaz › Tema,
+Podešavanja › Pokreti. Srpski ugao: početni set eUprava, RTS, Mojeek;
+brze komande na srpskom i engleskom; izgledi Ja volim Srbiju i
+Jugonostalgija i u Pregledaču</td>
+<td>Opera Speed Dial (Opera 9.2, 2007); Vivaldi Quick Commands (2016);
+Opera pokreti mišem (Opera 5, 2001, proveriti); Vivaldi Theme Schedule
+(2020); Zen Mods (2024)</td>
+<td>1,3 č-m</td>
+<td>planirano za 1.0</td>
+</tr>
+<tr class="odd">
+<td>703</td>
+<td><strong>Pregledač: štedljiv i čitljiv</strong>: uspavane kartice i
+granice za RAM, CPU i mrežu (Domar prikazuje), Čitač sa Čitaj naglas
+(SPEAK), stranica ćirilicom ili latinicom jednim klikom. Kartica ›
+Uspavaj, Prikaz › Čitač, Prikaz › Ćirilica/Latinica. Srpski ugao:
+ćir/lat prebacivanje je čisto srpska funkcija; Piper srpski glas u
+Čitaču</td>
+<td>Vivaldi Hibernate Tabs (2016); Opera GX Control (2019); Safari
+Reader (Apple, 2010); slični Firefox dodaci za ćir/lat (proveriti ime i
+godinu)</td>
+<td>1,1 č-m</td>
+<td>planirano za 1.0</td>
+</tr>
 </tbody>
 </table>
 <h3 id="grupa-6-odvojeno-ne-ulazi-u-račun-za-10">Grupa 6: odvojeno, ne
@@ -1388,9 +1817,64 @@ gde merenje pokaže korist, koraci 692 do 695 (vlasnik, 11. decembar
 2026)</td>
 <td>novo</td>
 </tr>
+<tr class="even">
+<td>Veća familija štampača (inkjet, višenamenski, nalepnice, računi,
+fotografije, matrični) i uređaji koji nedostaju (čitači pametnih
+kartica, čitanje srpske lične karte i kvalifikovani potpis, SIM, 4G i 5G
+modemi, MTP i PTP, IPP preko USB-a, OCR), koraci 712 do 722 (vlasnik,
+12. decembar 2026)</td>
+<td>novo</td>
+</tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Nativni Neo izgled za pro programe, 1.1, korak 728</strong>
+(vlasnik, 12. decembar 2026): u 1.0 gThumb, Kdenlive, GIMP i Inkscape
+samo <em>nose</em> Neo izgled (koraci 723 do 727, oko 6,5 č-m); u 1.1
+dobijaju nativni izgled: prvo <strong>Album</strong> napravljen iznova u
+Neo Kit-u po idejama gThumb-a (oko 5 do 8 č-m), pa nativne Neo Kit
+ljuske za <strong>NeoPhoto</strong> (nad GEGL i babl, motorom GIMP-a) i
+<strong>NeoFilm</strong> (nad MLT, motorom Kdenlive-a), svaka procena
+desetine č-m, deli se na korake kad se planira 1.1. Inspirisano: MorphOS
+nativni portovi (2000-te, za proveru); Haiku nativni programi (2009);
+Pixelmator na macOS-u (2007).</li>
+<li><strong>Razmena sa telefonom, 1.1, korak 730</strong> (vlasnik, 12.
+decembar 2026): osnovna razmena sa telefonom preko kućne mreže kroz
+otvoreni protokol <strong>KDE Connect</strong> (aplikacija za Android je
+besplatna; za iPhone samo ono što Apple dozvoli): upari jednom, šalji
+fajlove u oba smera, vidi fotografije sa telefona i kopiraj ih u Album,
+obaveštenja telefona na Traci, čitaj i odgovaraj na SMS sa stola,
+zajednički klipbord, telefon kao daljinski za muziku i slajdove.
+Podešavanja › Telefon; Neo DOS <code>PHONE PAIR</code>,
+<code>PHONE SMS</code>. Oko <strong>2,5 č-m</strong>. Inspirisano: KDE
+Connect (KDE, 2013); GSConnect (GNOME, 2017); Microsoft Phone Link (2015
+kao Your Phone). Srpski ugao: SMS na ćirilici i latinici prikazan i
+pisan bez lomljenja slova.</li>
+<li><strong>Široka podrška za Bluetooth uređaje, 1.1, korak 731</strong>
+(vlasnik, 12. decembar 2026): povrh koraka 627 i 628 (uparivanje, HID,
+A2DP, HFP, OBEX u 1.0): mnogo slušalica, zvučnika, tastatura, miševa i
+džojpeda provereno i zapamćeno: LE Audio sa LC3 i Auracast, aptX i aptX
+HD gde licenca dozvoljava, širokopojasni HFP (mSBC, LC3-SWB) za jasne
+razgovore, multipoint (jedne slušalice na Neou i telefonu), nivo
+baterije svakog uređaja na Traci, spisak posebnosti po modelu (prvo
+Sony, Bose, JBL, Logitech, Razer, Xbox i PlayStation džojpedi), samo
+ponovno povezivanje i prebacivanje zvuka, i javni spisak proverenih
+uređaja. Oko <strong>2 č-m</strong>. Inspirisano: BlueZ i PipeWire
+posebnosti uređaja (Linux, 2001 i 2017); Android Fast Pair (Google,
+2017); LE Audio (Bluetooth SIG, 2022).</li>
+<li><strong>Najsvežiji paketi za 1.1, korak 732</strong> (vlasnik, 12.
+decembar 2026): kad se pravi 1.1, uz pro paket (NeoFilm Pro i NeoPhoto
+Pro na ArtCraft-u) i nativni izgled koraka 728, Neo preuzima
+<strong>najnovija izdanja</strong> gThumb-a, Kdenlive-a, GIMP-a,
+Inkscape-a i ArtCraft-a u tom trenutku, jer će oni do tada sami
+ispraviti mnoge bagove. Za svaki: Neo izgled koraka 723 do 727 se ponovo
+primeni, test lista koraka 727 prođe u svakoj temi, nađeni bagovi se
+isprave (i pošalju autorima gde njima pripadaju), a osveženje stiže
+korisnicima kroz Obnovu (279 do 280) bez ponovne instalacije. Posle toga
+svako novo izdanje dobija istu proveru, oko 20 do 40 sati po programu.
+Oko <strong>1,5 č-m</strong> za prvo osveženje. Inspirisano: Debian
+zamrzavanje pred izdanje (1990-te); Flathub osvežavanja Flatpak programa
+(2017); Grunch na MorphOS-u (oko 2012).</li>
 <li><strong>Igre domaće u Neou</strong>: 1.1, koraci 566 do 571, oko 24
 č-m. U 1.0 Open Games Pack (polica strategija, koraci 560 do 565) radi
 bez promena u Linux kutiji; 1.1 ga prenosi domaće kroz SDL na Neo Kitu
@@ -1609,10 +2093,11 @@ pojavi kao ikonica na radnoj površini kao svaki disk</td>
 <td><strong>Skeneri bez drajvera</strong>: mrežni i USB skeneri koji
 govore eSCL (AirScan) ili WSD, pronađeni sami; Fajl › Skeniraj u
 NeoPhoto-u i Peru, slika ide u Dokumente; SANE kao opcioni paket za
-starije skenere</td>
+starije skenere. <strong>eSCL deo prelazi u 1.0 kao korak 752</strong>
+(vlasnik, 12. decembar 2026); WSD i SANE ostaju ovde</td>
 <td>sane-airscan (Linux, 2020); SANE (1996); Image Capture (Apple, Mac
 OS X, 2002)</td>
-<td>1,5 č-m</td>
+<td>0,7 č-m (eSCL sada u 752)</td>
 <td>u planu za 1.1</td>
 </tr>
 </tbody>
@@ -1850,6 +2335,94 @@ sam uspori pre nego što firmware mora; Neo DOS <code>BENCH</code></td>
 <em>„koliko Galaksija”</em> vredi računar (Galaksija, Voja Antonić,
 Jugoslavija, 1983, Z80 na oko 3 MHz); svi nazivi u Podešavanjima i
 Meraču su na srpskoj latinici i ćirilici od prvog dana.</p>
+<h3
+id="verzija-11-pregledač-još-privatnosti-i-prilagođavanja-wireguard-i-odbrana-na-ulazu-koraci-704-do-707">Verzija
+1.1: Pregledač, još privatnosti i prilagođavanja, WireGuard i odbrana na
+ulazu (koraci 704 do 707)</h3>
+<p>Vlasnik izabrao 12. decembra 2026 (<a
+href="BROWSER-OPTIONS.sr.html">BROWSER-OPTIONS.sr.md</a>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Otprilike</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>704</td>
+<td><strong>Privatnost 1.1</strong>: zaštita od otiska prstiju
+(nasumični canvas, audio, fontovi), privatni prozor kroz Tor (Tor iz
+Linux kutije, Win+Shift+T), kontejneri vezani za profile (posao, banka,
+igre), sinhronizacija šifrovana s kraja na kraj samo između tvojih Neo
+računara (LAN, Hive). Pregledač › Privatnost › Otisak, Datoteka › Novi
+Tor prozor, Prikaz › Kontejner, Podešavanja › Sinhronizacija</td>
+<td>Brave farbling (2020); Tor Browser (2008); Brave Tor prozor (2018);
+Firefox Multi-Account Containers (2017); Vivaldi Sync (2017)</td>
+<td>4,5 č-m</td>
+<td>planirano za 1.1</td>
+</tr>
+<tr class="even">
+<td>705</td>
+<td><strong>Prilagođavanje 1.1</strong>: lanci komandi, bočni panel sa
+sajtovima i Neo programima (Beleške, Clips, Letter), <em>Zaviri u
+link</em>, video iskače u svoj prozor, snimak cele strane u Clips.
+Podešavanja › Lanci, Prikaz › Bočni panel; desni klik › Zaviri, Iskoči,
+Datoteka › Snimi celu stranu</td>
+<td>Vivaldi Command Chains (2021); Amiga ARexx (1990); Vivaldi Web
+Panels (2015); Opera Sidebar (2017); Zen Glance (2024); Opera Video
+Pop-out (2016); Vivaldi Capture (2016)</td>
+<td>1,9 č-m</td>
+<td>planirano za 1.1</td>
+</tr>
+<tr class="odd">
+<td>706</td>
+<td><strong>WireGuard VPN u mrežnim podešavanjima</strong> (vlasnik, 12.
+decembar 2026: „Dodaj WireGuard u roadmap za 1.1”): sistemski VPN,
+<strong>isključen po defaultu</strong>, nikad u Pregledaču. Uvoziš jedan
+mali fajl sa ključevima (ili QR kod) od servera koji sam izabereš: svoj
+kućni Neo ili NAS (Window to my Neo, Home Server), VPN firme ili
+provajdera. Neo ne pruža VPN server i ne šalje saobraćaj nikome. Ikona
+katanca na Traci kad je VPN uključen; Lock pokazuje saobraćaj kroz cev.
+Podešavanja › Mreža › VPN (pull-down Podešavanja › Mreža › VPN); Neo DOS
+<code>VPN ON &lt;profil&gt;</code>, <code>VPN OFF</code>,
+<code>VPN SHOW</code>. Srpski ugao: dijaspora, iz Beča ili Čikaga
+bezbedno do svog Neo-a u Srbiji</td>
+<td>WireGuard (Jason A. Donenfeld, 2015; Linux kernel 5.6, 2020)</td>
+<td>1,5 č-m</td>
+<td>planirano za 1.1, posle koraka 625</td>
+</tr>
+<tr class="even">
+<td>707</td>
+<td><strong>Odbrana na ulazu u Pregledaču</strong> (vlasnik, 12.
+decembar 2026: „Dodaj u 1.1”): blokator iskačućih prozora po sajtu, blok
+za lažna <em>Dozvoli obaveštenja</em>, autoplay zvuka i preusmeravanja;
+otvorene liste zlonamernih i phishing sajtova koje se preuzmu jednom i
+rade bez interneta (URLhaus, Phishing Army; nikad Google Safe Browsing);
+<strong>Karantin</strong> za preuzete fajlove (ne pokreću se dok ih ne
+pustiš, ClamAV ih proveri u Linux kutiji); svaka kartica u svom
+sandbox-u, bez fajlova, kamere i mikrofona dok ne dozvoliš (kartica
+dozvola, Lock). Pregledač › Privatnost › Iskačući prozori i › Karantin;
+Neo DOS <code>BROWSER QUARANTINE</code>. Srpski ugao: prepoznaje lažne
+nagradne igre i prevare „paket čeka” na srpskom</td>
+<td>Opera blokator iskačućih prozora (Opera, 2000, proveriti);
+Gatekeeper karantin (Mac OS X 10.5, 2007); ClamAV (2002); URLhaus
+(abuse.ch, 2018)</td>
+<td>1,5 č-m</td>
+<td>planirano za 1.1, posle koraka 700</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Koraci 704 do 707</strong></td>
+<td></td>
+<td><strong>9,4 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="verzija-12-vr-i-mešovita-stvarnost-koraci-663-do-667">Verzija
 1.2: VR i mešovita stvarnost (koraci 663 do 667)</h3>
 <p>Vlasnik je tražio (11. decembar 2026): <em>„podrška za VR i mixed
@@ -2257,6 +2830,168 @@ KolibriOS (2004), sistemi u asembleru; Linux <code>entry_64.S</code>
 počinje našim rečenicama na srpskom (Čika Bre iz ćirilične teme,
 sopstvene rečenice u duhu narodnih priča o Eri), nikad prepisanim sa
 sajtova; rasporedi na dodir za srpsku latinicu i ćirilicu.</p>
+<h3
+id="verzija-12-veća-familija-štampača-i-uređaji-koji-nedostaju-koraci-712-do-722">Verzija
+1.2: veća familija štampača i uređaji koji nedostaju (koraci 712 do
+722)</h3>
+<p>Vlasnik je tražio (12. decembar 2026) veću familiju štampača i
+uređaje koji još nisu imali korak (iz pregleda skenera, štampača, kamera
+i čitača od 12. decembra 2026). Samo dokumentacija, ništa nije kodirano.
+Već je u planu i ovde se ne ponavlja: skeneri preko eSCL i WSD sa SANE
+(647), kamere UVC i MIPI (639), čitači SD kartica (646), TPM, otisak
+prsta i FIDO2 (641), FireWire DV (652), LPT i serijski portovi (654).
+Ista pravila: bez novog programa (Podešavanja, Traka, Neo DOS i
+postojeći programi kao Album, Quill i Trezor), svaka stavka dobija ikonu
+ili mesto u Neo meniju i stavku u padajućem meniju, prvo x86_64, ARM
+netestiran.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspirisano (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>712</td>
+<td><strong>Inkjet i višenamenski štampači</strong>: HP DeskJet,
+OfficeJet i ENVY, Epson, Canon i Brother preko IPP Everywhere kad ga
+govore; stariji modeli kroz Gutenprint i HPLIP-ov <code>hpcups</code>
+kao opcioni paket u Linux domenu drajvera; štampač i skener jednog
+višenamenskog uređaja su jedna ikona; nivo mastila na Traci</td>
+<td>Gutenprint (od Gimp-Print, Linux, 1999); HPLIP (Hewlett-Packard,
+Linux, sredina 2000-ih); IPP Everywhere (PWG, 2013)</td>
+<td>2 č-m</td>
+<td>predlog za 1.2</td>
+</tr>
+<tr class="even">
+<td>713</td>
+<td><strong>Štampači nalepnica, računa i fotografija</strong>: štampači
+nalepnica (Brother QL, Dymo LabelWriter, Zebra ZPL), ESC/POS štampači
+računa (58 i 80 mm) i sublimacioni foto štampači (klasa Canon Selphy
+kroz Gutenprint); Quill i Album štampaju nalepnice i fotografije pravo
+na njih; nije fiskalni uređaj (srpski fiskalni računi traže
+sertifikovani ESIR, a Neo to ne tvrdi da jeste)</td>
+<td>ESC/POS (Epson, 1990-e); ZPL (Zebra, 1980-e); Dymo LabelWriter
+(1990-e)</td>
+<td>1,5 č-m</td>
+<td>predlog za 1.2</td>
+</tr>
+<tr class="odd">
+<td>714</td>
+<td><strong>Stariji i klasični štampači</strong>: PostScript štampači
+bilo kog proizvođača, matrični štampači sa ESC/P i ESC/P2 (Epson i
+kompatibilni) preko LPT porta iz 654 i USB-paralelnih adaptera, sa
+tekstualnim režimom koji brzo štampa bez grafike; stari srpski tekst u
+YUSCII (č kao ^, ć kao ] i tako dalje) pretvara se usput za štampače sa
+jugoslovenskim skupom znakova</td>
+<td>Epson ESC/P (Epson, 1980-e); PostScript (Adobe, 1984); YUSCII (JUS
+I.B1.002, Jugoslavija, 1980-e)</td>
+<td>1 č-m</td>
+<td>predlog za 1.2, posle 654</td>
+</tr>
+<tr class="even">
+<td>715</td>
+<td><strong>Čitači pametnih kartica</strong>: PC/SC sa CCID čitačima na
+USB-u (i čitači ugrađeni u laptopove i tastature), uređaj
+<code>CARD:</code> i ikona kartice na radnom stolu kad se kartica ubaci;
+osnova za 716 do 718</td>
+<td>PC/SC (PC/SC Workgroup, 1996); pcsc-lite (Linux, 2000-e); CCID
+(USB-IF, 2001)</td>
+<td>1,5 č-m</td>
+<td>predlog za 1.2</td>
+</tr>
+<tr class="odd">
+<td>716</td>
+<td><strong>Čitanje srpske lične karte</strong>: lična karta sa čipom,
+zdravstvena kartica RFZO i saobraćajna dozvola; podaci na čitljivoj
+strani i, na zahtev, sačuvani kao PDF u Trezoru, nikad se nikud ne
+šalju; Neo DOS <code>EID READ</code></td>
+<td>Baš Čelik (Nikola Ubavić, otvoreni kod, Linux i Windows, oko 2019,
+za proveru); Čelik (MUP Srbije, Windows)</td>
+<td>1,5 č-m</td>
+<td>predlog za 1.2, posle 715</td>
+</tr>
+<tr class="even">
+<td>717</td>
+<td><strong>Kvalifikovani elektronski potpis</strong>: potpisivanje
+PDF-a (PAdES) i drugih dokumenata sertifikatom sa lične karte ili
+kvalifikovane kartice za potpis preko PKCS#11, PIN traži Neo i nikad ga
+ne čuva; provera potpisa na primljenim dokumentima; desni klik › Potpiši
+u Quill-u i u prikazu fajlova</td>
+<td>OpenSC (otvoreni kod, 2001); eIDAS (EU, 2014); potpisivanje u Adobe
+Reader-u (Adobe, 2000-e)</td>
+<td>2 č-m</td>
+<td>predlog za 1.2, posle 715</td>
+</tr>
+<tr class="odd">
+<td>718</td>
+<td><strong>SIM kartice u čitaču</strong>: kontakti i sačuvane SMS
+poruke sa stare SIM kartice (da se prebace na novi telefon ili
+sačuvaju), PIN se traži jednom</td>
+<td>Nokia PC Suite (Nokia, Windows, 2000-e); pySim (Osmocom, Linux,
+2010-e)</td>
+<td>0,5 č-m</td>
+<td>predlog za 1.2, posle 715</td>
+</tr>
+<tr class="even">
+<td>719</td>
+<td><strong>4G i 5G modemi</strong>: USB stikovi i M.2 modemi preko MBIM
+i QMI, PIN, spremni APN-ovi srpskih operatera, signal na Traci, brojanje
+potrošnje podataka; SMS u Neo četu</td>
+<td>ModemManager, libmbim i libqmi (freedesktop.org, Linux, 2008 i
+2012)</td>
+<td>2 č-m</td>
+<td>predlog za 1.2</td>
+</tr>
+<tr class="odd">
+<td>720</td>
+<td><strong>Telefoni i fotoaparati preko USB-a</strong>: MTP i PTP, pa
+fotografije i fajlovi sa telefona i fotoaparata stižu kao ikona diska;
+Album uvozi sa datumima</td>
+<td>PTP (ISO 15740, 2005); MTP (Microsoft, 2004); libgphoto2 (Linux,
+2000-e)</td>
+<td>1 č-m</td>
+<td>predlog za 1.2</td>
+</tr>
+<tr class="even">
+<td>721</td>
+<td><strong>IPP preko USB-a</strong>: novi USB štampači i skeneri koji
+govore IPP Everywhere i eSCL preko USB kabla rade bez ikakvog drajvera,
+isto kao na mreži</td>
+<td>IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020)</td>
+<td>0,5 č-m</td>
+<td><strong>premešteno u 1.0</strong> (vlasnik, 12. decembar 2026, za
+njegov M139-M142; računa se uz 751 do 753)</td>
+</tr>
+<tr class="odd">
+<td>722</td>
+<td><strong>Tekst iz skena (OCR)</strong>: posle skeniranja (647) ili na
+slici, desni klik › Tekst sa slike: srpska ćirilica i latinica i
+engleski, rezultat u Quill-u ili kao PDF u kome se može tražiti; radi na
+samom računaru</td>
+<td>Tesseract (Hewlett-Packard, 1985; otvoreni kod 2005); OCRopus
+(2007)</td>
+<td>1 č-m</td>
+<td>predlog za 1.2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Koraci 712 do 722 (bez 721, sada u 1.0)</strong></td>
+<td></td>
+<td><strong>14 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Srpski ugao: srpska lična karta, zdravstvena kartica RFZO i
+saobraćajna dozvola čitaju se i potpisuje se otvorenim alatima; APN-ovi
+srpskih operatera spremni za 4G i 5G; OCR koji zna oba srpska pisma;
+stari YUSCII dokumenti štampaju se ispravno na starim kancelarijskim
+štampačima.</p>
 <h2 id="inspiracije--koraci">Inspiracije → koraci</h2>
 <p>Svaka inspiracija koja je u planu, sa koracima koji je koriste.
 Godine i autori označeni sa „treba proveriti” na tematskim stranama

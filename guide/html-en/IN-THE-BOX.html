@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>What is in the box: NBPOS against a basic install of Windows
+11, macOS and Ubuntu</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="what-is-in-the-box-nbpos-against-a-basic-install-of-windows-11-macos-and-ubuntu">What
+is in the box: NBPOS against a basic install of Windows 11, macOS and
+Ubuntu</h1>
+<p><strong>English</strong> · <a href="../html-sr/IN-THE-BOX.sr.html">Srpski</a> ·
+Added 12 December 2026</p>
+<p>The owner asked for one table of <strong>every tool that comes in the
+box</strong> with NBPOS, set against what a <strong>basic
+install</strong> of the three big systems gives you on day one, before
+you download anything. This page grows out of <a
+href="COMPARISON.html">COMPARISON.md</a>, which scores the same systems in
+eight categories.</p>
+<h2 id="how-to-read-this-page">How to read this page</h2>
+<ul>
+<li><strong>Competitors, as checked on 12 December 2026:</strong>
+Windows 11 version 25H2, macOS 27 Golden Gate, Ubuntu 26.04 LTS
+(Desktop). Only what comes with the system counts, not what you can
+download later.</li>
+<li><strong>Every competitor claim has a source</strong> in square
+brackets, for example [W1]; the list is at the end. Claims with no
+official source we could read are marked <em><strong>to be
+checked</strong></em>. <strong>Do not use a <em>to be checked</em> line
+in promo</strong> until someone confirms it on the vendor's own
+page.</li>
+<li><strong>NBPOS columns are a plan</strong>, split by version:
+<strong>1.0</strong>, <strong>1.1</strong> and <strong>1.2</strong>.
+"Same" means the version keeps what the column to its left has. Today's
+NBPOS Lite is an early build (first desk, Neo DOS, small tools,
+installer, tested in QEMU and on one real PC); see <a
+href="STATUS.html">STATUS.md</a>. Where something already works today, the
+cell says <strong>(works today)</strong>.</li>
+<li>No new roadmap steps come from this page. Step numbers point to <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a> and <a
+href="FEATURES.html">FEATURES.md</a>.</li>
+</ul>
+<h2 id="1-programs-in-the-box">1. Programs in the box</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Job</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Web browser</td>
+<td>Browser (WebKit), privacy, tabs that sleep, Cyrillic/Latin in one
+click (steps 700 to 703)</td>
+<td>+ Tor window, containers, defence at the door with Quarantine (704
+to 707)</td>
+<td>Three engines: WebKit, then Gecko, then Chromium</td>
+<td>Microsoft Edge, Bing as default search [W7]</td>
+<td>Safari [M1]; default search <em>to be checked</em></td>
+<td>Firefox <em>to be checked</em> (Ubuntu names Firefox among its apps,
+not as preinstalled [U3])</td>
+</tr>
+<tr class="even">
+<td>Default search</td>
+<td>Mojeek, no AI answers; DuckDuckGo NoAI one click away</td>
+<td>Same</td>
+<td>Same</td>
+<td>Bing [W7]</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Mail</td>
+<td>Letter</td>
+<td>Same</td>
+<td>Same</td>
+<td>Outlook (new) [W2]; old Mail and Calendar ended 31 Dec 2024
+[W1]</td>
+<td>Mail [M1]</td>
+<td>Thunderbird in the full desktop set [U1]</td>
+</tr>
+<tr class="even">
+<td>Writing, spreadsheets, slides</td>
+<td>Quill, Abacus, Canvas and Stage</td>
+<td>+ Quill reads and writes an ODT and DOCX subset; LibreOffice as an
+optional package (1.1 candidate list)</td>
+<td>Same</td>
+<td>Notepad [W2]; WordPad removed in 24H2 [W3]; Microsoft 365 Copilot
+app (MicrosoftOfficeHub) [W2]</td>
+<td>Pages, Numbers, Keynote, TextEdit (some may need the App Store)
+[M1]</td>
+<td>LibreOffice in the full desktop set [U1]</td>
+</tr>
+<tr class="odd">
+<td>PDF and e-books</td>
+<td>Reader (PDF, EPUB, comics)</td>
+<td>Same</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td>Preview, Books [M1]</td>
+<td>Papers [U1]</td>
+</tr>
+<tr class="even">
+<td>Photos</td>
+<td>Album (gThumb base) and NeoPhoto (GIMP, Inkscape) in the Linux box
+with a Neo look (723 to 727)</td>
+<td>+ native Neo look (728)</td>
+<td>Same</td>
+<td>Photos, Paint [W2]</td>
+<td>Photos, Preview, Photo Booth, Image Playground [M1]</td>
+<td>Image Viewer (Loupe) [U1]</td>
+</tr>
+<tr class="odd">
+<td>Video editing</td>
+<td>NeoFilm (Kdenlive base)</td>
+<td>+ native look (728)</td>
+<td>Same</td>
+<td>Clipchamp [W2]</td>
+<td>iMovie (may need the App Store) [M1]</td>
+<td>none found <em>to be checked</em></td>
+</tr>
+<tr class="even">
+<td>Music and audio</td>
+<td>Gramophone with tracker mode, Wave, Drums</td>
+<td>Same</td>
+<td>Same</td>
+<td>Media Player, Sound Recorder [W2]</td>
+<td>Music, GarageBand, Voice Memos [M1]</td>
+<td>Rhythmbox in the full desktop set [U1]</td>
+</tr>
+<tr class="odd">
+<td>Video player</td>
+<td>Cinema (mpv)</td>
+<td>Same</td>
+<td>Same</td>
+<td>Media Player [W2]</td>
+<td>QuickTime Player, TV [M1]</td>
+<td>Showtime in the full desktop set [U1]</td>
+</tr>
+<tr class="even">
+<td>Screen shot and recording</td>
+<td><code>GRAB</code>, <code>RECORD</code> <strong>(works
+today)</strong></td>
+<td>Same</td>
+<td>Same</td>
+<td>Snipping Tool (ScreenSketch) [W2]</td>
+<td>Screenshot [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Backup</td>
+<td>Time Traveller to your own disk, with preview before restore</td>
+<td>Same</td>
+<td>Same</td>
+<td>Windows Backup (to OneDrive), File History, restore points [W4]</td>
+<td>Time Machine <em>to be checked</em> (not in the app list, lives in
+Settings)</td>
+<td>Déjà Dup in the full desktop set [U1]</td>
+</tr>
+<tr class="even">
+<td>Passwords</td>
+<td>Keyring (KeePassXC format)</td>
+<td>Same</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td>Passwords [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Calendar, contacts, notes</td>
+<td>Calendar; DreamCatcher (mind map, notes)</td>
+<td>Same</td>
+<td>Same</td>
+<td>Outlook, To Do, Sticky Notes [W2]</td>
+<td>Calendar, Contacts, Notes, Stickies, Reminders, Freeform [M1]</td>
+<td>GNOME Calendar in the full desktop set [U1]</td>
+</tr>
+<tr class="even">
+<td>Maps</td>
+<td>Map, offline (OpenStreetMap)</td>
+<td>Same</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td>Maps [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Translation</td>
+<td>Open Translation by right-click, offline</td>
+<td>Same</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td>Systemwide translation; Serbian not in its list [M3]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="even">
+<td>Assistant (AI)</td>
+<td>none, by rule</td>
+<td>none</td>
+<td>Ask Neo: an open model on your own computer, off until you turn it
+on (668 to 672)</td>
+<td>Copilot app preinstalled [W2]</td>
+<td>Apple Intelligence, Image Playground [M1]; Serbian not among its
+languages [M3]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Calls and chat</td>
+<td>Meeting (Jitsi), Talk on the local network without an account</td>
+<td>Same</td>
+<td>Same</td>
+<td>Teams [W2]</td>
+<td>FaceTime, Messages, Phone [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="even">
+<td>Games and retro</td>
+<td>Arcade (MAME, DOSBox, ScummVM, RetroArch), School Bell, Open Games
+Pack in the Linux box</td>
+<td>+ native ports of open games (566 to 571)</td>
+<td>Same</td>
+<td>Solitaire Collection, Xbox app [W2]</td>
+<td>Chess, Apple Games [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Learning to program</td>
+<td>Neo BASIC, Neo DOS <strong>(Neo DOS works today)</strong></td>
+<td>+ Application SDK</td>
+<td>+ assembly where it is measured to help (695)</td>
+<td>Windows Terminal [W2]</td>
+<td>Terminal, Script Editor, Automator, Shortcuts [M1]</td>
+<td>Terminal (Ptyxis) [U1]</td>
+</tr>
+<tr class="even">
+<td>System monitor</td>
+<td>Caretaker, Meter <strong>(Meter works today)</strong></td>
+<td>+ Speed tab in Meter (662)</td>
+<td>Same</td>
+<td>Task Manager <em>to be checked</em></td>
+<td>Activity Monitor [M1]</td>
+<td>Resources, Sysprof [U1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-privacy-and-safety-on-day-one">2. Privacy and safety on day
+one</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Point</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Online account to set up</td>
+<td>never</td>
+<td>never</td>
+<td>never</td>
+<td>Home and Pro for personal use need internet and a Microsoft account
+[W1]</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="even">
+<td>Disk encryption</td>
+<td>Strongroom (encrypted folder), Lock a folder (fscrypt)</td>
+<td>+ keys in the TPM chip, fingerprint, FIDO2 (641)</td>
+<td>Same</td>
+<td>Automatic device encryption is armed only after sign-in with a
+Microsoft or Entra account, not with a local account [W5]</td>
+<td>Data on Apple silicon is encrypted automatically; FileVault adds a
+layer [M4]</td>
+<td>TPM-backed full-disk encryption, optional at install [U1]</td>
+</tr>
+<tr class="odd">
+<td>Firewall and outgoing traffic</td>
+<td>Lock: per-program rights, log of outgoing traffic</td>
+<td>+ WireGuard VPN, off by default (706)</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td>Built-in firewall; default state <em>to be checked</em> [M5]</td>
+<td>ufw is initially disabled [U2]</td>
+</tr>
+<tr class="even">
+<td>Malware</td>
+<td>Signed read-only system, permission card before first run</td>
+<td>+ Quarantine for downloads with ClamAV (707)</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Usage data sent home</td>
+<td>nothing in the background without your yes</td>
+<td>Same</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+<td>Ubuntu Insights, opt-in [U1]</td>
+</tr>
+<tr class="even">
+<td>AI in the cloud</td>
+<td>none</td>
+<td>none</td>
+<td>none; the assistant runs on your computer</td>
+<td>Copilot preinstalled [W2]</td>
+<td>Apple Intelligence [M1]; where it runs <em>to be checked</em></td>
+<td>none found <em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Removing what came preinstalled</td>
+<td>every program can go</td>
+<td>Same</td>
+<td>Same</td>
+<td>Policy to remove Store apps, Enterprise and Education 25H2 only
+[W2]</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-devices-and-hardware">3. Devices and hardware</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Point</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Processors</td>
+<td>x86_64 (reference AMD Zen 2 and Intel 10th gen); ARM: Raspberry Pi 5
+as target, <strong>untested on real boards</strong></td>
+<td>+ tuned for high-end AMD, Intel and ARM (658 to 662)</td>
+<td>Same</td>
+<td>64-bit, 2 cores, 1 GHz, 4 GB RAM, 64 GB disk, UEFI Secure Boot, TPM
+2.0 [W1]</td>
+<td>Only Apple silicon Macs are listed [M2]</td>
+<td>x86_64 and an official generic ARM64 desktop ISO; Snapdragon X Elite
+first support; Raspberry Pi images [U1]</td>
+</tr>
+<tr class="even">
+<td>Older and newer hardware</td>
+<td>modern PCs, USB 3, NVMe, SATA <strong>(USB, NVMe and SATA work
+today)</strong></td>
+<td>2000 to 2027: USB 1 and 2, older graphics and network cards,
+FireWire, floppies, serial ports, Thunderbolt, laptops (635 to 654)</td>
+<td>Same</td>
+<td>See requirements [W1]</td>
+<td>See list [M2]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Network</td>
+<td>LAN and Wi-Fi (625, first part coded)</td>
+<td>+ older wired and Wi-Fi cards (650, 651)</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+<td>Installer offers third-party Wi-Fi drivers [U1]</td>
+</tr>
+<tr class="even">
+<td>Printers and scanners</td>
+<td>printers (<em>plan, steps to be confirmed</em>)</td>
+<td>+ scanners without drivers, eSCL and WSD (647)</td>
+<td>Same</td>
+<td><em>to be checked</em></td>
+<td>Print Center, Image Capture [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="odd">
+<td>Phone</td>
+<td>phone files by cable and Bluetooth (729, plan)</td>
+<td>+ KDE Connect exchange (730)</td>
+<td>Same</td>
+<td>Phone Link <em>to be checked</em></td>
+<td>iPhone Mirroring, Phone [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="even">
+<td>VR and mixed reality</td>
+<td>none</td>
+<td>none</td>
+<td>OpenXR through Monado (663 to 667)</td>
+<td>Windows Mixed Reality removed in 24H2 [W3]</td>
+<td><em>to be checked</em></td>
+<td><em>to be checked</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-help-manuals-and-language">4. Help, manuals and language</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Point</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Help</td>
+<td>Help program, F1, pictures of the real screen, <em>If you are coming
+from…</em> pages, offline; beta manual in HTML and PDF <strong>(works
+today)</strong></td>
+<td>+ manuals for every program in Serbian and English</td>
+<td>Same</td>
+<td>search on the taskbar, <em>Get Help</em> app, support.microsoft.com
+[W8]</td>
+<td>Tips app [M1]; macOS User Guide online [M1]</td>
+<td><em>to be checked</em></td>
+</tr>
+<tr class="even">
+<td>Serbian</td>
+<td>Latin and Cyrillic everywhere, Serbian keyboards <strong>(keyboards
+work today)</strong></td>
+<td>Same</td>
+<td>+ live language switch for every open window</td>
+<td>Serbian Latin full language pack, Serbian Cyrillic as an interface
+pack [W6]</td>
+<td>Apple's System Language list for macOS 27 names Croatian but not
+Serbian; Serbian keyboards (Latin and Cyrillic) exist [M3]; iPhone users
+confirmed to the owner on 12 December 2026 that iOS offers Serbian, so
+this stays out of promo until checked on a Mac</td>
+<td><em>to be checked</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-may-go-into-promo">What may go into promo</h2>
+<p><strong>Only lines with a source.</strong> For example, today we can
+say with sources:</p>
+<ul>
+<li>NBPOS never asks for an online account; Windows 11 Home and Pro for
+personal use do [W1].</li>
+<li>NBPOS has no cloud AI; Windows 11 ships Copilot [W2].</li>
+<li>NBPOS 1.2 plans VR through open OpenXR; Windows 11 removed Windows
+Mixed Reality in 24H2 [W3].</li>
+</ul>
+<p><strong>Taken out of promo on 12 December 2026:</strong> the line on
+Serbian in macOS, because the owner sees Serbian on iOS; it goes back
+only after someone checks it on a real Mac.</p>
+<p><strong>Not for promo yet:</strong> every <em>to be checked</em>
+cell, and every NBPOS cell that is a plan. Say "planned for 1.0" (or
+1.1, 1.2) next to any NBPOS feature that is not marked <strong>(works
+today)</strong>.</p>
+<h2 id="sources-read-on-12-december-2026">Sources (read on 12 December
+2026)</h2>
+<ul>
+<li>[W1] Microsoft, <em>Windows 11 Specs and System Requirements</em>,
+<a
+href="https://www.microsoft.com/en-us/windows/windows-11-specifications">https://www.microsoft.com/en-us/windows/windows-11-specifications</a></li>
+<li>[W2] Microsoft, <em>Policy-Based Removal of Pre-installed Microsoft
+Store Apps</em> (Windows 11 25H2), <a
+href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/08/policy-based-removal-of-pre-installed-microsoft-store-apps">https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/08/policy-based-removal-of-pre-installed-microsoft-store-apps</a></li>
+<li>[W3] Microsoft Learn, <em>Features and functionality removed in
+Windows client</em>, <a
+href="https://learn.microsoft.com/en-us/windows/whats-new/removed-features">https://learn.microsoft.com/en-us/windows/whats-new/removed-features</a></li>
+<li>[W4] Microsoft, <em>Backup, restore, and recovery in Windows</em>,
+<a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows">https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows</a></li>
+<li>[W5] Microsoft Learn, <em>BitLocker drive encryption in Windows 11
+for OEMs</em>, <a
+href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-bitlocker">https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-bitlocker</a></li>
+<li>[W6] Microsoft Learn, <em>Available Language Packs for Windows</em>,
+<a
+href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/available-language-packs-for-windows?view=windows-11">https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/available-language-packs-for-windows?view=windows-11</a></li>
+<li>[W7] Microsoft, <em>Change your default search engine in Microsoft
+Edge</em>, <a
+href="https://support.microsoft.com/en-us/edge/change-your-default-search-engine-in-microsoft-edge">https://support.microsoft.com/en-us/edge/change-your-default-search-engine-in-microsoft-edge</a></li>
+<li>[W8] Microsoft, <em>How to get help in Windows</em>, <a
+href="https://support.microsoft.com/en-us/windows/how-to-get-help-in-windows-711b6492-0435-0038-8706-7c6b0feb200a">https://support.microsoft.com/en-us/windows/how-to-get-help-in-windows-711b6492-0435-0038-8706-7c6b0feb200a</a></li>
+<li>[M1] Apple, <em>Apps included on your Mac</em> (macOS 27 guide), <a
+href="https://support.apple.com/guide/mac-help/mchl110b00b7">https://support.apple.com/guide/mac-help/mchl110b00b7</a></li>
+<li>[M2] Apple, <em>macOS 27 Golden Gate is compatible with these
+computers</em>, <a
+href="https://support.apple.com/en-us/127255">https://support.apple.com/en-us/127255</a></li>
+<li>[M3] Apple, <em>macOS Feature Availability</em>, <a
+href="https://www.apple.com/ph/macos/feature-availability/">https://www.apple.com/ph/macos/feature-availability/</a></li>
+<li>[M4] Apple, <em>Protect data on your Mac with FileVault</em>, <a
+href="https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac">https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac</a></li>
+<li>[M5] Apple, <em>Block connections to your Mac with a firewall</em>,
+<a
+href="https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac">https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac</a></li>
+<li>[U1] Canonical, <em>Ubuntu 26.04 LTS summary for LTS users</em>
+(release notes), <a
+href="https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/">https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/</a>
+. "Full desktop set" means the apps the release notes name as left out
+of the minimal seed (Thunderbird, LibreOffice, Rhythmbox, GNOME
+Calendar, Showtime, Déjà Dup); which of the two installer choices is the
+default is <em>to be checked</em>.</li>
+<li>[U2] Canonical, <em>Firewalls</em> (Ubuntu Server docs), <a
+href="https://ubuntu.com/server/docs/how-to/security/firewalls/">https://ubuntu.com/server/docs/how-to/security/firewalls/</a></li>
+<li>[U3] Canonical, <em>Ubuntu Desktop</em>, <a
+href="https://ubuntu.com/desktop">https://ubuntu.com/desktop</a></li>
+</ul>
+<p>See also: <a href="COMPARISON.html">COMPARISON.md</a>, <a
+href="FEATURES.html">FEATURES.md</a>, <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>.</p>
+</body>
+</html>

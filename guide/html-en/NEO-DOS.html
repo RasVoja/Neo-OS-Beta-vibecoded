@@ -215,6 +215,24 @@ firmware clears memory (ECC boards).
 writes <code>RAD:</code> to <code>DH0:radkeep/</code> when it ends and
 puts it back at start if <code>RAD:</code> came back empty. See <a
 href="RAD.html">RAD.md</a>. <em>Inspired by: kexec (Linux, 2005).</em></p>
+<p>Since 12 December 2026 (steps 697 to 699, 691):
+<strong><code>RESTART</code> and the three-finger salute save the state
+first</strong> (held 2 s; ENV: variables, aliases, the prompt, the
+volume, the last lines typed and the open programs go to
+<code>DH0:state/</code>, then the OS reset; the next start says
+<em>Picking up where you left off</em>).
+<strong><code>STATE</code></strong> shows the snapshots,
+<code>STATE SAVE</code> takes one now, <code>STATE FORGET</code> starts
+clean, <code>STATE AUTO &lt;minutes&gt;|OFF</code> sets the automatic
+snapshot (5 minutes by default: <em>if the power goes out, you are 5
+minutes back where you left off</em>). Shut down and <code>ENDCLI</code>
+are a clean end. The hard reset is <code>RESTART FULL</code> or left
+Shift + right Shift + Esc, in Advanced Prefs.
+<strong><code>PREFS</code></strong>, <code>PREFS ADVANCED</code>,
+<code>PREFS FIND &lt;word&gt;</code> list the settings;
+<strong><code>TESTER</code></strong> is the tester's desk. <em>Inspired
+by: Resume (Mac OS X Lion, 2011), Word AutoRecover (1997), the Amiga
+Prefs drawer (1990), Ubuntu Apport (2007).</em></p>
 <p>Since step 373 (3 December 2026): <strong>Neo DOS speaks the desk's
 language.</strong> With <code>SETENV lang sr</code> (or the Bar's
 language button, step 615) <code>HELP</code> and the everyday answers

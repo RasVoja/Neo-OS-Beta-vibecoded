@@ -81,8 +81,8 @@ Look</td>
 <td>The ISO milestone: desk, Dijana, basic programs, first-start
 tutorial</td>
 <td>150 to 159, 168 to 173, 194 to 197, 206 to 209, 222 to 232, 366 to
-369, 372 to 374, 443, 696</td>
-<td>64.7 pm</td>
+369, 372 to 374, 443, 696, 723 to 727, 729</td>
+<td>72.4 pm</td>
 <td>the desk, Dijana on the Bar and her Bin are done (steps 1 to 137);
 the rest planned</td>
 </tr>
@@ -379,7 +379,16 @@ report header in both languages</td>
 <td>Ubuntu Apport (Canonical, 2007); Feedback Hub (Windows 10,
 Microsoft, 2015); the Grim Reaper crash report (AmigaOS 4.0, 2006)</td>
 <td>0.7 pm</td>
-<td>planned, in the next coding round</td>
+<td><strong>first part done (12 December 2026)</strong> in Neo DOS:
+<code>TESTER</code> (the build, the count of tasks, the GitHub address),
+<code>TESTER TASKS</code> (or <code>LIST</code>; the ISO's list built in
+as <code>BOOT:tools/tester/</code>), <code>TESTER PASS</code>,
+<code>FAIL</code>, <code>SKIP &lt;n&gt;</code> (kept in
+<code>DH0:tester/marks</code>, so they survive <em>INSTALL UPDATE</em>),
+<code>TESTER EXPORT</code> (Markdown to the stick or <code>DH0:</code>),
+<code>TESTER REPORT &lt;text&gt;</code> (the list, the marks and the end
+of the boot log); pull-down Neo › Tester's desk. The window and the QR
+code come with the Neo Kit window (617 to 619)</td>
 </tr>
 <tr class="odd">
 <td>no number</td>
@@ -661,6 +670,141 @@ OS X, 2001); KDE Plasma 5 Breeze (KDE, 2014); Windows 11 rounded corners
 <td>1.5 pm</td>
 <td>planned for 1.0, after step 224 (one theme file)</td>
 </tr>
+<tr class="odd">
+<td><strong>723</strong></td>
+<td><strong>Linux programs wear the Neo look: themes and icons</strong>
+(the owner, 12 December 2026: the GTK and Qt look of the Linux box is
+<em>"not acceptable for a serious amateur OS"</em>): a Neo theme for GTK
+3, GTK 4 (libadwaita colours) and Qt 5/6 (a Qt style plus a platform
+theme), built from the same theme file as Neo Kit (step 224), so the
+soft frames, colours and fonts of step 696 and the chosen theme (ICE,
+Roots, <em>Ја волим Србију</em>…) also dress gThumb (Album), Kdenlive
+(NeoFilm), GIMP and Inkscape (NeoPhoto); the Neo icon set (225) exported
+as a freedesktop icon theme; the same scale and high contrast (150 to
+159). A theme change in Neo reaches open Linux programs without a
+restart where the toolkit allows. Prefs › Look › Linux programs; Neo DOS
+<code>LINUXLOOK</code>, <code>LINUXLOOK THEME</code>. Serbian angle: the
+fonts of step 631 with Serbian Latin and Cyrillic forms (б, г, д, п, т)
+set for the Linux box too</td>
+<td>GTK theme engines (GNOME 2, 2002); Breeze GTK (KDE, 2015); Kvantum
+(Qt, 2014); MUI prefs reaching every program (Amiga, 1993)</td>
+<td>1.8 pm</td>
+<td>planned for 1.0, after 224, 225 and 696</td>
+</tr>
+<tr class="even">
+<td><strong>724</strong></td>
+<td><strong>The Neo frame and the LINUX tag on every Linux
+window</strong>: Neo draws the window frame itself (server-side, the
+xdg-decoration protocol in the Wayland of step 632, and for X11 programs
+through Xwayland), with the Neo buttons, the soft corners and a small
+<strong>LINUX</strong> tag in the title, so you always know a program
+runs in the Linux box; GTK programs that draw their own header bar get a
+plain frame mode where the toolkit allows it, otherwise the header bar
+wears the Neo theme of step 723. The frame also gives Linux windows the
+Neo things: screen drag, iconify (228), Stack &amp; Tile. Neo DOS
+<code>LINUXLOOK FRAME ON</code> / <code>OFF</code></td>
+<td>Amiga Workbench window borders (1985); KWin server-side decorations
+and xdg-decoration (KDE, 2018); Haiku window tabs (2000s)</td>
+<td>1.2 pm</td>
+<td>planned for 1.0, after 632 (Wayland in the Linux box)</td>
+</tr>
+<tr class="odd">
+<td><strong>725</strong></td>
+<td><strong>Linux menus in the Neo menu bar at the top</strong>: the
+menus of Linux programs move into the menu bar of step 614 (Neo, File,
+Edit, View, Window, Help) through the D-Bus global menu (the Qt
+<code>dbusmenu</code> for Kdenlive, the GTK appmenu module for gThumb,
+GIMP and Inkscape), with the Neo menu kept first; the program's own menu
+bar inside the window is hidden, and comes back with one switch for
+programs that misbehave. Shortcuts are shown the Neo way (Win+…). Neo
+DOS <code>LINUXLOOK MENU TOP</code> / <code>IN-WINDOW</code></td>
+<td>Macintosh menu bar (Apple, 1984); Amiga screen title bar menus
+(1985); Unity global menu (Ubuntu 10.10, 2010)</td>
+<td>1.2 pm</td>
+<td>planned for 1.0, after 614</td>
+</tr>
+<tr class="even">
+<td><strong>726</strong></td>
+<td><strong>The Neo file dialog in Linux programs</strong>:
+<em>Open</em> and <em>Save</em> in gThumb, Kdenlive, GIMP and Inkscape
+open the Neo file requester (Neo Kit) through an xdg-desktop-portal
+FileChooser backend, with Neo volumes and places (DH0:, RAD:, USB
+sticks, Documents), thumbnails (226), the same favourites as Ormar, and
+the language of the desk; drag and drop and the clipboard between Neo
+and Linux programs work both ways (files, text, pictures). Neo DOS
+<code>LINUXLOOK DIALOG NEO</code> / <code>NATIVE</code></td>
+<td>ASL file requester (Amiga, 1990); xdg-desktop-portal (Flatpak,
+2016); KDE Plasma integration for GTK programs (KDE, 2010s)</td>
+<td>1.0 pm</td>
+<td>planned for 1.0, with 168 to 173 (Flatpak)</td>
+</tr>
+<tr class="odd">
+<td><strong>727</strong></td>
+<td><strong>Tuning each of the four programs</strong>: a Neo profile for
+gThumb (Album), Kdenlive (NeoFilm), GIMP and Inkscape (NeoPhoto):
+start-up with Neo defaults (single-window GIMP, Neo colour profile,
+Kdenlive proxies as in steps 286 to 291), Neo keyboard shortcuts with
+the Win key where it fits, the language following Neo (Serbian Latin
+<code>sr@latin</code> or Cyrillic <code>sr</code>, English UK or US),
+right click in Ormar › <em>Open in NeoPhoto / NeoFilm / Album</em>, a
+start-menu icon and a pull-down item for each; a test sheet per program
+(every window and dialog checked in each theme). Every new upstream
+release gets a check of about 20 to 40 hours, counted in later rounds.
+The <strong>native Neo look</strong> for these pro programs stays for
+<strong>1.1</strong> (step 728). Neo DOS
+<code>LINUXLOOK APP gimp</code></td>
+<td>Ubuntu desktop integration of GNOME and KDE programs (Canonical,
+2010s); Elementary OS app polish (2011); MorphOS ports with native look
+(2000s, to be checked)</td>
+<td>1.3 pm</td>
+<td>planned for 1.0, after 723 to 726</td>
+</tr>
+<tr class="even">
+<td><strong>729</strong></td>
+<td><strong>Phone files by cable and Bluetooth, the minimum for
+1.0</strong> (the owner, 12 December 2026): plug in an Android phone (or
+a camera) by USB and it shows as a disk icon on the desk and in Ormar
+through basic <strong>MTP and PTP</strong> (copy to and from, make a
+folder, delete, with a progress bar); an iPhone shows its photos through
+PTP. Over <strong>Bluetooth</strong> (on steps 627 and 628) <em>Send to
+phone</em> and <em>Receive from phone</em> through OBEX Object Push,
+with a yes or no question for every incoming file, saved to
+<code>Documents/Received</code>. Right click in Ormar › <em>Send to ›
+Phone</em>. This brings the basic part of step 720 forward from 1.2;
+Album import with dates, cameras in full and the rest of 720 stay where
+they are. Neo DOS <code>PHONE LIST</code>, <code>PHONE COPY</code>,
+<code>BTSEND &lt;file&gt;</code>. Serbian angle: file and folder names
+with č, ć, đ, š, ž and Cyrillic come across unchanged</td>
+<td>MTP (Microsoft, 2004); PTP (ISO 15740, 2005); OBEX Object Push
+(IrDA, 1990s, then Bluetooth); Android File Transfer (Google, 2011)</td>
+<td>1.2 pm</td>
+<td>planned for 1.0, after 526 to 531 (USB) and 627 to 628 (Bluetooth,
+PR #202)</td>
+</tr>
+<tr class="odd">
+<td><strong>757</strong></td>
+<td><strong>"Do not show again" in the first-steps tour, and a Serbian
+check of every program</strong> (the owner, 12 December 2026: <em>"the
+Welcome to Neo tutorial is boring every single time"</em>): a box
+<strong>Do not show again</strong> on every page of the tour (Welcome to
+Neo, First steps), off by default; a click keeps it in ENVARC:tour for
+this user (Neo DOS types <code>TOUR OFF</code>, or <code>TOUR ON</code>
+to take it back), and the same choice is in Prefs › Start and restart ›
+<em>Do not show First steps at the start</em>
+(<code>PREFS FIND tour</code>). <em>Done</em> still means the tour is
+finished; <em>Skip</em> and the close box only close it, so it comes
+again unless the box is checked. With it, a review of the Serbian words
+in the desk, the menus and Neo DOS: wrong or empty phrases fixed (the
+View menu is <em>Prikaz</em>, not a second <em>Izgled</em>; <em>Ekran i
+grafička kartica</em>; <em>Restartuj</em> instead of a bare
+<em>Ponovo</em>; <em>U prvi plan</em>; <em>Kreni</em> in the Caretaker;
+charts as <em>kružni</em> and <em>stubičasti grafikon</em>), and about
+35 Neo DOS messages that were English only now speak Serbian too</td>
+<td>"Show this Welcome Screen next time you start Windows" (Windows 95,
+Microsoft, 1995); AmigaGuide (Amiga, 1992)</td>
+<td>0.3 pm</td>
+<td>done (12 to 16 December 2026), test list with the next ISO</td>
+</tr>
 </tbody>
 </table>
 <h3 id="group-3-keeping-your-data-and-help-kept-fresh">Group 3: keeping
@@ -743,8 +887,17 @@ plainly, <em>Tri prsta više ne briše posao</em></td>
 1000, 1985); Resume (Mac OS X Lion, 2011); restart apps after sign-in
 (Windows 10, 2017); Windows 8 fast startup (2012)</td>
 <td>1.5 pm</td>
-<td>planned for 1.0, after a writable disk (NVMe done, USB 526 to
-531)</td>
+<td><strong>first part done (12 December 2026, x86_64)</strong>: the
+salute is held 2 s (a short press does nothing), the kernel puts a
+<em>restart asked</em> byte into the console instead of restarting, Neo
+DOS saves (ENV: variables, aliases, the prompt, the volume, the last 16
+lines typed, the open programs) to <code>DH0:state/</code> and ends, and
+only then the OS reset (warm); the next start picks up where it was. If
+Neo DOS does not answer in 10 s, the salute held again restarts anyway.
+Neo menu <em>Restart</em> and <code>RESTART</code> save the same way;
+Shut down and ENDCLI are a clean end (the snapshots go). Open documents
+wait for Quill and the other document programs; the <em>Save again /
+Restart anyway / Cancel</em> window comes with the Neo Kit window</td>
 </tr>
 <tr class="odd">
 <td>698</td>
@@ -767,7 +920,14 @@ struje ste 5 minuta nazad gde ste stali.”</em></td>
 <td>Word AutoRecover (Microsoft Word 97, 1997); Vim swap file (1991);
 Resume (Mac OS X Lion, 2011); hibernation (Windows 2000, 2000)</td>
 <td>1 pm</td>
-<td>planned for 1.0, with step 697</td>
+<td><strong>first part done (12 December 2026, x86_64)</strong>: the
+kernel's timer gives a beat a minute, Neo DOS writes the snapshot every
+<code>stateauto</code> beats (5 by default) into
+<code>DH0:state/snap-a</code> and <code>snap-b</code> in turn, each with
+a sequence number and CRC-32; after a power cut the newest good one
+comes back (<em>After a power cut: the last automatic snapshot came
+back</em>). <code>STATE</code>, <code>STATE SAVE</code>,
+<code>STATE FORGET</code>, `STATE AUTO <minutes></td>
 </tr>
 <tr class="even">
 <td>699</td>
@@ -794,7 +954,17 @@ Serbian or English name</td>
 X, 2001); KDE System Settings with search (KDE 4, 2008);
 <code>about:config</code> as the advanced layer (Firefox, 2004)</td>
 <td>0.8 pm</td>
-<td>planned for 1.0, together with step 224 (one theme file)</td>
+<td><strong>first part done (12 December 2026)</strong>:
+<code>PREFS</code> (the everyday ones by category, with what each is set
+to and the command), <code>PREFS ADVANCED</code> (ENVARC: and versions,
+RAD: as an experiment, the hard reset <code>RESTART FULL</code>, GPU
+class modes, dual boot, the system check, the tester's desk),
+<code>PREFS FIND &lt;word&gt;</code> searching both in Serbian or
+English (with or without č, ć, š, ž, đ); the Neo menu row <em>Restart
+the computer</em> is now <strong>Prefs</strong>, the pull-down Neo has
+<em>Prefs</em> and <em>Advanced Prefs</em> and no BIOS restart. The
+graphic window and the menus cut to 5 to 7 items come with the Neo Kit
+window (617 to 619)</td>
 </tr>
 <tr class="odd">
 <td>always</td>
@@ -1132,6 +1302,205 @@ href="ADDITIONS-REVIEW.html">ADDITIONS-REVIEW.md</a>)</td>
 </tr>
 </tbody>
 </table>
+<h3 id="10-hp-laserjet-printing-steps-708-to-711">1.0: HP LaserJet
+printing (steps 708 to 711)</h3>
+<p>The owner asked (12 December 2026): <em>"Better support for HP
+LaserJet in 1.0, a wider printer family and the missing devices in
+1.2."</em> Docs only, nothing coded. HP LaserJet is the printer most
+offices, schools and homes in Serbia still have, often an older USB
+model (LaserJet 1010, P1102, M1132, Pro M404 class), so 1.0 must print
+to it well without a driver disc. These steps build on network printing
+(241, IPP Everywhere and AirPrint, <code>PRT:</code> icons), the print
+room (349, Ghostscript and Gutenprint), PCL for laser printers (630) and
+the base fonts DejaVu and Liberation (631). <strong>Steps 630 and 631
+are still only on the branch of PR #202, not in main</strong>; if PR
+#202 is not merged first, step 709 carries the PCL writer of 630 and
+step 710 the fonts of 631. Same rules as the other steps: no new program
+(everything lives in Settings › Printers, File › Print and Neo DOS),
+x86_64 first, ARM untested until an ARM tester reports.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>708</td>
+<td><strong>Finding a LaserJet on USB and on the network</strong>: the
+USB printer class (bidirectional), the printer's IEEE 1284 Device ID
+read on plug-in
+(<code>MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL,POSTSCRIPT</code>),
+so Neo knows the model and what it speaks; on the network mDNS and
+DNS-SD, IPP Everywhere (241) first and raw port 9100 (JetDirect) for
+older ones; a table of known LaserJet models with their quirks
+(host-based "GDI" models such as the LaserJet 1018, 1020 and P1005 need
+a firmware file sent at plug-in, which Neo asks for and keeps in
+<code>DEVS:printers/firmware/</code>, never ships, since HP's licence
+does not allow it); the printer appears as a <code>PRT:</code> icon by
+itself</td>
+<td>HP JetDirect (Hewlett-Packard, 1991); IEEE 1284 Device ID (IEEE,
+1994); HPLIP (Hewlett-Packard, Linux, mid-2000s); Amiga
+<code>DEVS:printers</code> (Commodore, 1985)</td>
+<td>1.5 pm</td>
+<td>planned for 1.0 (group 5)</td>
+</tr>
+<tr class="even">
+<td>709</td>
+<td><strong>PCL 5e, PCL 6 (PCL XL) and PJL in full</strong>: our own
+Rust writer (630) with the LaserJet options: duplex (long and short
+edge, and manual duplex with a <em>turn the pages</em> prompt for models
+without a duplexer), trays and manual feed, paper sizes A4, A5, Letter
+and envelopes, 600 and 1200 dpi, toner saving (EconoMode), N-up and
+booklet; PJL job headers (job name on the printer's display, copies,
+held jobs with a PIN for shared office printers); PostScript output for
+LaserJets with PostScript 3 emulation, Ghostscript only as an optional
+package</td>
+<td>HP PCL (Hewlett-Packard, 1984); PCL 6 (Hewlett-Packard, 1995); HP
+PJL (Hewlett-Packard, 1990s); CUPS (Apple, 1999)</td>
+<td>1.5 pm</td>
+<td>planned for 1.0, after or together with 630</td>
+</tr>
+<tr class="odd">
+<td>710</td>
+<td><strong>Serbian text prints right</strong>: the printer's own fonts
+have no Serbian Cyrillic and often no č, ć, đ, so Neo never relies on
+them: text goes as our fonts (631, DejaVu and Liberation) as PCL soft
+fonts or as raster, with the Serbian italic forms of б, г, д, п, т; a
+Serbian test page from Settings › Printers › Print test page (Latin and
+Cyrillic, <em>Ђурђевдан, Šećer, Džep</em>, a grey scale and the page
+margins); same for English</td>
+<td>HP soft fonts (LaserJet Plus, Hewlett-Packard, 1985); TrueType in
+the printer driver (Windows 3.1, Microsoft, 1992)</td>
+<td>0.7 pm</td>
+<td>planned for 1.0, needs 631</td>
+</tr>
+<tr class="even">
+<td>711</td>
+<td><strong>Printer status and the print panel</strong>: toner level,
+paper out, jams and the page count through SNMP (the Printer MIB) on the
+network and through PJL status on USB; a small printer pill on the Bar
+while a job runs, with <em>Pause</em>, <em>Cancel</em>, <em>Print
+again</em>; Dijana sniffs a paper jam and shows where to open the
+printer; the print panel (pull-down File › Print, Win+P) shows a
+preview, the options of 709 and <em>Save as PDF</em>; Settings ›
+Printers (Neo menu › Printers); Neo DOS
+<code>PRINT &lt;file&gt; [TO PRT:name] [DUPLEX] [COPIES n]</code>,
+<code>PRINTERS</code>, <code>PRINTSTATUS</code></td>
+<td>Printer MIB (IETF RFC 1759, 1995); HP Toolbox (Hewlett-Packard,
+Windows, 2000s); Amiga <code>PRT:</code> and PrinterPrefs (Commodore,
+1985)</td>
+<td>0.8 pm</td>
+<td>planned for 1.0</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 708 to 711</strong></td>
+<td></td>
+<td><strong>4.5 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the test page and every printer message in Serbian
+Latin and Cyrillic, and a list of the LaserJet models found in Serbian
+schools, municipalities and offices tested first (the owner and testers
+add their model to <code>docs/REAL-PC-TEST.md</code>).</p>
+<h4
+id="full-support-for-the-owners-hp-laserjet-mfp-m139-m142-steps-751-to-753-with-721-and-the-escl-part-of-647-moved-into-10">Full
+support for the owner's HP LaserJet MFP M139-M142 (steps 751 to 753,
+with 721 and the eSCL part of 647 moved into 1.0)</h4>
+<p>The owner asked (12 December 2026): <em>"Put full support into
+1.0."</em> His printer is an <strong>HP LaserJet MFP M139-M142</strong>
+(print, copy and scan in one box), so it is the <strong>first model on
+the 1.0 test list</strong>. What is known about it: it speaks AirPrint
+and Mopria, so on Wi-Fi it prints driverless through IPP Everywhere
+(241) and scans through <strong>eSCL</strong> (reports from Linux users
+show scanning working over the network through the eSCL port 443, while
+USB scanning through HPLIP needs HP's closed plugin). Over USB, Neo uses
+<strong>IPP over USB</strong> when the printer offers it (step 708 reads
+the USB interfaces at plug-in; <em>to be checked on the owner's
+printer</em>), otherwise the PCL path of 709. The <em>we</em> models of
+this family (M140we and others) are <strong>HP+</strong>: HP asks for an
+HP account and the internet and allows only original toner; Neo cannot
+change that and says so in plain words when the printer reports
+<em>setup incomplete</em>. HP's closed plugin is never shipped.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>751</td>
+<td><strong>HP LaserJet MFP M139-M142 first</strong>: the model in the
+708 table with its Device ID, Wi-Fi (IPP Everywhere, AirPrint) and USB
+(IPP over USB, else PCL); print, duplex by hand (<em>turn the
+pages</em>, the M139-M142 has no duplexer), toner level and <em>paper
+out</em> on the Bar; the owner's printer is test task 1 of every
+printing ISO; HP+ message as above</td>
+<td>AirPrint (Apple, 2010); Mopria (Mopria Alliance, 2013); IPP
+Everywhere (PWG, 2013)</td>
+<td>0.7 pm</td>
+<td>planned for 1.0, first printer to test</td>
+</tr>
+<tr class="even">
+<td>752</td>
+<td><strong>Scanning without drivers in 1.0 (the eSCL part of
+647)</strong>: our own eSCL client in Rust (HTTP and XML, the scanner
+sends JPEG or PDF), on the network (mDNS <code>_uscan._tcp</code>, port
+443 or 80) and over USB through 721; flatbed, 75 to 600 dpi, colour,
+grey, black and white, a preview first; File › Scan in NeoPhoto and
+Quill, right click on the desk › Scan, Neo DOS
+<code>SCAN [TO file] [DPI n] [GREY]</code>; the picture lands in
+Documents. WSD and SANE for older scanners stay in 1.1 (647)</td>
+<td>sane-airscan (Alexander Pevzner, Linux, 2020); eSCL (Apple and
+Mopria, 2010s); Image Capture (Apple, Mac OS X, 2002)</td>
+<td>1.5 pm</td>
+<td>planned for 1.0 (moved from 1.1)</td>
+</tr>
+<tr class="odd">
+<td>753</td>
+<td><strong>Copy from Neo</strong>: the printer's own Copy button works
+without Neo; in Neo, <em>Copy</em> scans and prints in one go (copies,
+lighter or darker, 2 pages on 1 sheet, ID card copy front and back on
+one page), from the printer pill on the Bar and Neo DOS
+<code>COPY PRT:</code></td>
+<td>Photocopy on multifunction printers (HP OfficeJet, 1990s); Xerox 914
+(Xerox, 1959)</td>
+<td>0.3 pm</td>
+<td>planned for 1.0</td>
+</tr>
+<tr class="even">
+<td>721</td>
+<td><strong>IPP over USB</strong> (moved from 1.2, see the table
+there)</td>
+<td>IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020)</td>
+<td>0.5 pm</td>
+<td>planned for 1.0 (moved from 1.2)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 751 to 753 with 721</strong></td>
+<td></td>
+<td><strong>3 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>With 708 to 711 the whole LaserJet work in 1.0 is <strong>7.5
+pm</strong>. Serbian angle: the ID card copy (<em>kopija lične
+karte</em>, front and back on one page) that every Serbian office and
+bank asks for is one button.</p>
 <h3 id="last-of-all-sound-and-motion-for-every-theme">Last of all: sound
 and motion for every theme</h3>
 <p>On the owner's wish (3 December 2026) these steps come <strong>after
@@ -1328,6 +1697,66 @@ per-user avatars on the Mac login screen (Mac OS X, 2001)</td>
 <td>1 pm</td>
 <td>planned, not coded</td>
 </tr>
+<tr class="even">
+<td>700</td>
+<td><strong>Browser: privacy on from day one</strong> (the owner chose
+it on 12 December 2026): Shield per site (ads, trackers, third-party
+cookies, scripts; blocked count on the button; per-site exception, Lock
+shows the traffic), cookie banners rejected by themselves, clean links
+(no utm/fbclid, tracking redirects or AMP), HTTPS only, <em>Forget this
+site</em> when its tab closes. Browser › Privacy (Shield, Banners, Clean
+links, HTTPS only); right-click on a tab › Forget site; Win+Shift+N
+private window, Win+Shift+Del forget site; Neo DOS
+<code>BROWSER SHIELD</code>, <code>BROWSER FORGET &lt;site&gt;</code>.
+No AI, BAT, crypto or VPN through company servers. Serbian angle:
+banners recognised in Serbian (Cyrillic and Latin), regional filter
+lists for .rs sites (to be checked)</td>
+<td>Brave Shields (Brave, 2019); uBlock Origin (Firefox/Chrome, 2014);
+Consent-O-Matic (2019); Brave cookie consent blocking (2023); Brave
+debouncing and de-AMP (2021-2022); HTTPS Everywhere (EFF, 2010); Brave
+Forgetful Browsing (2023)</td>
+<td>2.8 pm</td>
+<td>planned for 1.0, after step 251</td>
+</tr>
+<tr class="odd">
+<td>701</td>
+<td><strong>Browser: tabs your way</strong>: vertical tabs and compact
+mode, tab stacks, two pages side by side, tab workspaces = Neo Projects.
+View › Tabs on the side, View › Split view, Window › Project;
+right-click › Stack tabs</td>
+<td>Vivaldi Tab Stacks and Tab Tiling (2016); Vivaldi Workspaces (2022);
+Zen Split View and Workspaces (2024); Haiku Stack &amp; Tile (2010)</td>
+<td>1.8 pm</td>
+<td>planned for 1.0</td>
+</tr>
+<tr class="even">
+<td>702</td>
+<td><strong>Browser: Speed Dial, quick commands, gestures,
+themes</strong>: site tiles on a new tab, Win+K quick commands (action,
+tab, history), mouse gestures, the Browser theme follows the Neo look
+(optionally by time of day). View › Speed Dial, View › Theme, Settings ›
+Gestures. Serbian angle: starter set eUprava, RTS, Mojeek; quick
+commands in Serbian and English; the I love Serbia and Yugonostalgia
+looks in the Browser too</td>
+<td>Opera Speed Dial (Opera 9.2, 2007); Vivaldi Quick Commands (2016);
+Opera mouse gestures (Opera 5, 2001, to be checked); Vivaldi Theme
+Schedule (2020); Zen Mods (2024)</td>
+<td>1.3 pm</td>
+<td>planned for 1.0</td>
+</tr>
+<tr class="odd">
+<td>703</td>
+<td><strong>Browser: light and readable</strong>: sleeping tabs and RAM,
+CPU and network limits (Caretaker shows them), Reader with Read aloud
+(SPEAK), a page in Cyrillic or Latin in one click. Tab › Sleep, View ›
+Reader, View › Cyrillic/Latin. Serbian angle: the Cyrillic/Latin switch
+is a purely Serbian feature; the Piper Serbian voice in the Reader</td>
+<td>Vivaldi Hibernate Tabs (2016); Opera GX Control (2019); Safari
+Reader (Apple, 2010); similar Firefox add-ons for Cyrillic/Latin (name
+and year to be checked)</td>
+<td>1.1 pm</td>
+<td>planned for 1.0</td>
+</tr>
 </tbody>
 </table>
 <h3 id="group-6-kept-apart-not-in-the-10-count">Group 6: kept apart, not
@@ -1394,9 +1823,64 @@ assembly where it is measured to help, steps 692 to 695 (the owner, 11
 December 2026)</td>
 <td>new</td>
 </tr>
+<tr class="even">
+<td>A wider printer family (inkjets, multifunction, label, receipt,
+photo, dot-matrix) and the missing devices (smart card readers, Serbian
+eID read and qualified signature, SIM, 4G and 5G modems, MTP and PTP,
+IPP over USB, OCR), steps 712 to 722 (the owner, 12 December 2026)</td>
+<td>new</td>
+</tr>
 </tbody>
 </table>
 <ul>
+<li><strong>Native Neo look for the pro programs, 1.1, step 728</strong>
+(the owner, 12 December 2026): in 1.0 gThumb, Kdenlive, GIMP and
+Inkscape only <em>wear</em> the Neo look (steps 723 to 727, about 6.5
+pm); in 1.1 they get a native look: first <strong>Album</strong> rebuilt
+in Neo Kit on the gThumb ideas (about 5 to 8 pm), then native Neo Kit
+shells for <strong>NeoPhoto</strong> (over GEGL and babl, the engine of
+GIMP) and <strong>NeoFilm</strong> (over MLT, the engine of Kdenlive),
+each an estimate of tens of pm, to be split into steps when 1.1 is
+planned. Inspired by: MorphOS native ports (2000s, to be checked); Haiku
+native apps (2009); Pixelmator on macOS (2007).</li>
+<li><strong>Phone exchange, 1.1, step 730</strong> (the owner, 12
+December 2026): basic exchange with the phone over the home network
+through the open <strong>KDE Connect</strong> protocol (an app for
+Android is free; iPhone only what Apple allows): pair once, send files
+both ways, see the phone's photos and copy them into Album, phone
+notifications on the Bar, read and answer SMS on the desk, a shared
+clipboard, the phone as a remote for music and slides. Settings › Phone;
+Neo DOS <code>PHONE PAIR</code>, <code>PHONE SMS</code>. About
+<strong>2.5 pm</strong>. Inspired by: KDE Connect (KDE, 2013); GSConnect
+(GNOME, 2017); Microsoft Phone Link (2015 as Your Phone). Serbian angle:
+SMS in Serbian Cyrillic and Latin shown and written without breaking
+letters.</li>
+<li><strong>Wide Bluetooth device support, 1.1, step 731</strong> (the
+owner, 12 December 2026): on top of steps 627 and 628 (pairing, HID,
+A2DP, HFP, OBEX in 1.0): many headphones, speakers, keyboards, mice and
+game pads tested and remembered: LE Audio with LC3 and Auracast, aptX
+and aptX HD where the licence allows, wideband HFP (mSBC, LC3-SWB) for
+clear calls, multipoint (one headset on Neo and the phone), the battery
+level of every device on the Bar, a quirks list per model (Sony, Bose,
+JBL, Logitech, Razer, Xbox and PlayStation pads first), auto-reconnect
+and switch on connect, and a public list of tested devices. About
+<strong>2 pm</strong>. Inspired by: BlueZ and PipeWire device quirks
+(Linux, 2001 and 2017); Android Fast Pair (Google, 2017); LE Audio
+(Bluetooth SIG, 2022).</li>
+<li><strong>The newest upstream packages for 1.1, step 732</strong> (the
+owner, 12 December 2026): when 1.1 is built, with the pro package
+(NeoFilm Pro and NeoPhoto Pro on ArtCraft) and the native look of step
+728, Neo takes the <strong>newest upstream releases</strong> of gThumb,
+Kdenlive, GIMP, Inkscape and ArtCraft at that moment, since they will
+have fixed many bugs on their own. For each one: the Neo look of steps
+723 to 727 is applied again, the test sheet of step 727 is run in every
+theme, the bugs found are fixed (sent upstream where they belong there),
+and the update reaches users through Renewal (279 to 280) without a
+reinstall. After that every new upstream release gets the same check,
+about 20 to 40 hours per program. About <strong>1.5 pm</strong> for the
+first refresh. Inspired by: Debian freeze before a release (1990s);
+Flathub updates of Flatpak apps (2017); Grunch on MorphOS (around
+2012).</li>
 <li><strong>Games made at home in Neo</strong>: 1.1, steps 566 to 571,
 about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to
 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL
@@ -1613,10 +2097,11 @@ Amiga 600 and 1200 (PCMCIA, Commodore, 1992)</td>
 <td><strong>Scanners without drivers</strong>: network and USB scanners
 that speak eSCL (AirScan) or WSD, found by themselves; File › Scan in
 NeoPhoto and Pero, the picture lands in Documents; SANE as an optional
-package for older scanners</td>
+package for older scanners. <strong>The eSCL part moved to 1.0 as step
+752</strong> (the owner, 12 December 2026); WSD and SANE stay here</td>
 <td>sane-airscan (Linux, 2020); SANE (1996); Image Capture (Apple, Mac
 OS X, 2002)</td>
-<td>1.5 pm</td>
+<td>0.7 pm (eSCL now in 752)</td>
 <td>planned for 1.1</td>
 </tr>
 </tbody>
@@ -1856,6 +2341,94 @@ firmware has to; Neo DOS <code>BENCH</code></td>
 <em>"how many Galaksijas"</em> the computer is (Galaksija, Voja Antonić,
 Yugoslavia, 1983, Z80 at about 3 MHz); every name in Settings and Meter
 is in Serbian Latin and Cyrillic from the first day.</p>
+<h3
+id="version-11-browser-more-privacy-and-customisation-wireguard-and-defence-at-the-door-steps-704-to-707">Version
+1.1: Browser, more privacy and customisation, WireGuard and defence at
+the door (steps 704 to 707)</h3>
+<p>The owner chose this on 12 December 2026 (<a
+href="BROWSER-OPTIONS.html">BROWSER-OPTIONS.md</a>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>704</td>
+<td><strong>Privacy 1.1</strong>: fingerprint protection (random canvas,
+audio, fonts), private window through Tor (Tor from the Linux box,
+Win+Shift+T), containers tied to profiles (work, bank, games),
+end-to-end encrypted sync only between your own Neo PCs (LAN, Hive).
+Browser › Privacy › Fingerprint, File › New Tor window, View ›
+Container, Settings › Sync</td>
+<td>Brave farbling (2020); Tor Browser (2008); Brave Tor window (2018);
+Firefox Multi-Account Containers (2017); Vivaldi Sync (2017)</td>
+<td>4.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>705</td>
+<td><strong>Customisation 1.1</strong>: command chains, a side panel
+with sites and Neo programs (Notes, Clips, Letter), <em>Peek at a
+link</em>, video pops out into its own window, whole-page capture into
+Clips. Settings › Chains, View › Side panel; right-click › Peek, Pop
+out, File › Capture whole page</td>
+<td>Vivaldi Command Chains (2021); Amiga ARexx (1990); Vivaldi Web
+Panels (2015); Opera Sidebar (2017); Zen Glance (2024); Opera Video
+Pop-out (2016); Vivaldi Capture (2016)</td>
+<td>1.9 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>706</td>
+<td><strong>WireGuard VPN in the network settings</strong> (the owner,
+12 December 2026: "Add WireGuard to the roadmap for 1.1"): a system VPN,
+<strong>off by default</strong>, never inside the Browser. You import
+one small key file (or a QR code) from a server you choose yourself:
+your own home Neo or NAS (Window to my Neo, Home Server), a company's or
+a provider's VPN. Neo runs no VPN server and sends traffic to nobody. A
+padlock on the Bar while the VPN is on; Lock shows the traffic through
+the tunnel. Settings › Network › VPN (pull-down Settings › Network ›
+VPN); Neo DOS <code>VPN ON &lt;profile&gt;</code>, <code>VPN OFF</code>,
+<code>VPN SHOW</code>. Serbian angle: the diaspora, safely from Vienna
+or Chicago to your own Neo in Serbia</td>
+<td>WireGuard (Jason A. Donenfeld, 2015; Linux kernel 5.6, 2020)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1, after step 625</td>
+</tr>
+<tr class="even">
+<td>707</td>
+<td><strong>Defence at the door in the Browser</strong> (the owner, 12
+December 2026: "Add to 1.1"): a per-site pop-up blocker, a block for
+fake <em>Allow notifications</em>, sound autoplay and redirects; open
+lists of malicious and phishing sites downloaded once and working
+offline (URLhaus, Phishing Army; never Google Safe Browsing);
+<strong>Quarantine</strong> for downloaded files (they do not run until
+you let them, ClamAV checks them in the Linux box); every tab in its own
+sandbox, with no files, camera or microphone until you allow them
+(permission card, Lock). Browser › Privacy › Pop-ups and › Quarantine;
+Neo DOS <code>BROWSER QUARANTINE</code>. Serbian angle: recognises fake
+prize games and "parcel waiting" scams in Serbian</td>
+<td>Opera pop-up blocker (Opera, 2000, to be checked); Gatekeeper
+quarantine (Mac OS X 10.5, 2007); ClamAV (2002); URLhaus (abuse.ch,
+2018)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1, after step 700</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 704 to 707</strong></td>
+<td></td>
+<td><strong>9.4 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="version-12-vr-and-mixed-reality-steps-663-to-667">Version 1.2:
 VR and mixed reality (steps 663 to 667)</h3>
 <p>The owner asked (11 December 2026): <em>"VR and mixed reality
@@ -2265,6 +2838,168 @@ the humour file starts with our own lines in Serbian (Čika Bre of the
 Cyrillic look, original lines in the spirit of the folk Ero tales),
 never copied from websites; touch layouts for Serbian Latin and
 Cyrillic.</p>
+<h3
+id="version-12-a-wider-printer-family-and-the-missing-devices-steps-712-to-722">Version
+1.2: a wider printer family and the missing devices (steps 712 to
+722)</h3>
+<p>The owner asked (12 December 2026) for a wider printer family and the
+devices that had no step yet (from the review of scanners, printers,
+cameras and readers on 12 December 2026). Docs only, nothing coded.
+Already planned and not repeated here: scanners over eSCL and WSD with
+SANE (647), cameras UVC and MIPI (639), SD card readers (646), TPM,
+fingerprint and FIDO2 (641), FireWire DV (652), LPT and serial ports
+(654). Same rules: no new program (Settings, the Bar, Neo DOS and
+existing programs such as Album, Quill and Strongroom), every item an
+icon or a Neo menu place and a pull-down entry, x86_64 first, ARM
+untested.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>712</td>
+<td><strong>Inkjets and multifunction printers</strong>: HP DeskJet,
+OfficeJet and ENVY, Epson, Canon and Brother through IPP Everywhere when
+they speak it; older models through Gutenprint and HPLIP's
+<code>hpcups</code> as an optional package in the Linux driver domain;
+the printer half and the scanner half of one multifunction device show
+as one icon; ink levels on the Bar</td>
+<td>Gutenprint (from Gimp-Print, Linux, 1999); HPLIP (Hewlett-Packard,
+Linux, mid-2000s); IPP Everywhere (PWG, 2013)</td>
+<td>2 pm</td>
+<td>proposed for 1.2</td>
+</tr>
+<tr class="even">
+<td>713</td>
+<td><strong>Label, receipt and photo printers</strong>: label printers
+(Brother QL, Dymo LabelWriter, Zebra ZPL), ESC/POS receipt printers (58
+and 80 mm) and dye-sublimation photo printers (Canon Selphy class
+through Gutenprint); Quill and Album print labels and photos straight to
+them; not a fiscal device (Serbian fiscal receipts need a certified
+ESIR, which Neo does not claim to be)</td>
+<td>ESC/POS (Epson, 1990s); ZPL (Zebra, 1980s); Dymo LabelWriter
+(1990s)</td>
+<td>1.5 pm</td>
+<td>proposed for 1.2</td>
+</tr>
+<tr class="odd">
+<td>714</td>
+<td><strong>Older and classic printers</strong>: PostScript printers of
+any make, dot-matrix printers with ESC/P and ESC/P2 (Epson and
+compatibles) over the LPT port of 654 and USB to parallel adapters, with
+a text mode that prints fast without graphics; old Serbian text in
+YUSCII (č as ^, ć as ], and so on) converted on the way for printers
+with a Yugoslav character set</td>
+<td>Epson ESC/P (Epson, 1980s); PostScript (Adobe, 1984); YUSCII (JUS
+I.B1.002, Yugoslavia, 1980s)</td>
+<td>1 pm</td>
+<td>proposed for 1.2, after 654</td>
+</tr>
+<tr class="even">
+<td>715</td>
+<td><strong>Smart card readers</strong>: PC/SC with CCID readers on USB
+(and the readers built into laptops and keyboards), a <code>CARD:</code>
+device and a card icon on the desk when a card goes in; the base for 716
+to 718</td>
+<td>PC/SC (PC/SC Workgroup, 1996); pcsc-lite (Linux, 2000s); CCID
+(USB-IF, 2001)</td>
+<td>1.5 pm</td>
+<td>proposed for 1.2</td>
+</tr>
+<tr class="odd">
+<td>716</td>
+<td><strong>Reading the Serbian eID</strong>: the identity card with a
+chip, the RFZO health card and the vehicle registration card; data shown
+in a readable page and saved as PDF in Strongroom on request, never sent
+anywhere; Neo DOS <code>EID READ</code></td>
+<td>Baš Čelik (Nikola Ubavić, open source, Linux and Windows, about
+2019, to be checked); Čelik (MUP Srbije, Windows)</td>
+<td>1.5 pm</td>
+<td>proposed for 1.2, after 715</td>
+</tr>
+<tr class="even">
+<td>717</td>
+<td><strong>Qualified electronic signature</strong>: signing PDF (PAdES)
+and other documents with the certificate on the eID or a qualified
+signing card through PKCS#11, with the PIN asked by Neo, never kept;
+checking signatures on received documents; right click › Sign in Quill
+and in the file view</td>
+<td>OpenSC (open source, 2001); eIDAS (EU, 2014); Adobe Reader signing
+(Adobe, 2000s)</td>
+<td>2 pm</td>
+<td>proposed for 1.2, after 715</td>
+</tr>
+<tr class="odd">
+<td>718</td>
+<td><strong>SIM cards in a reader</strong>: contacts and saved SMS read
+from an old SIM (to move them to a new phone or keep them), with the PIN
+asked once</td>
+<td>Nokia PC Suite (Nokia, Windows, 2000s); pySim (Osmocom, Linux,
+2010s)</td>
+<td>0.5 pm</td>
+<td>proposed for 1.2, after 715</td>
+</tr>
+<tr class="even">
+<td>719</td>
+<td><strong>4G and 5G modems</strong>: USB sticks and M.2 modems through
+MBIM and QMI, PIN, APN for Serbian operators ready, signal on the Bar,
+data use counted; SMS in the Neo chat</td>
+<td>ModemManager, libmbim and libqmi (freedesktop.org, Linux, 2008 and
+2012)</td>
+<td>2 pm</td>
+<td>proposed for 1.2</td>
+</tr>
+<tr class="odd">
+<td>720</td>
+<td><strong>Phones and cameras over USB</strong>: MTP and PTP, so photos
+and files come off phones and cameras as a disk icon; Album imports with
+dates</td>
+<td>PTP (ISO 15740, 2005); MTP (Microsoft, 2004); libgphoto2 (Linux,
+2000s)</td>
+<td>1 pm</td>
+<td>proposed for 1.2</td>
+</tr>
+<tr class="even">
+<td>721</td>
+<td><strong>IPP over USB</strong>: new USB printers and scanners that
+speak IPP Everywhere and eSCL over the USB cable, so they work without
+any driver, the same way as on the network</td>
+<td>IPP-USB (USB-IF, 2012); ipp-usb (OpenPrinting, Linux, 2020)</td>
+<td>0.5 pm</td>
+<td><strong>moved to 1.0</strong> (the owner, 12 December 2026, for his
+M139-M142; counted with 751 to 753)</td>
+</tr>
+<tr class="odd">
+<td>722</td>
+<td><strong>Text from a scan (OCR)</strong>: after a scan (647) or on a
+picture, right click › Text from picture: Serbian Cyrillic and Latin and
+English, the result in Quill or as a searchable PDF; on the computer
+itself</td>
+<td>Tesseract (Hewlett-Packard, 1985; open source 2005); OCRopus
+(2007)</td>
+<td>1 pm</td>
+<td>proposed for 1.2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 712 to 722 (without 721, now in 1.0)</strong></td>
+<td></td>
+<td><strong>14 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the Serbian eID, the RFZO health card and the vehicle
+registration card read and signed with open tools; Serbian operators'
+APNs ready for 4G and 5G; OCR that knows both Serbian scripts; old
+YUSCII documents printed right on old office printers.</p>
 <h2 id="inspirations--steps">Inspirations → steps</h2>
 <p>Every inspiration that is in the plan, with the steps that use it.
 Years and authors marked "to be checked" on the topic pages stay so

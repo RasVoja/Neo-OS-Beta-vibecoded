@@ -44,7 +44,7 @@ pub fn kit_gadgets() {
     println!(
         "{}",
         tr(
-            "Neo Kit (korak 223): traka alata, traka napretka, pita i stubići.",
+            "Neo Kit (korak 223): traka alata, traka napretka, kružni i stubičasti grafikon.",
             "Neo Kit (step 223): ToolBar, ProgressBar, PieChart and bar chart."
         )
     );
@@ -117,7 +117,7 @@ pub fn kit_gadgets() {
     ok &= pie;
     println!(
         "  {} {}.{} %, {}.{} %, {}.{} %{}",
-        tr("Pita (50, 25, 25):", "PieChart (50, 25, 25):"),
+        tr("Kružni grafikon (50, 25, 25):", "PieChart (50, 25, 25):"),
         share(0) / 10,
         share(0) % 10,
         share(1) / 10,
@@ -137,7 +137,7 @@ pub fn kit_gadgets() {
     ok &= bars;
     println!(
         "  {} {} px{}",
-        tr("Stubići: najviši", "Bar chart: the tallest"),
+        tr("Stubičasti grafikon: najviši", "Bar chart: the tallest"),
         tallest,
         if bars { "" } else { " (WRONG)" }
     );
@@ -495,7 +495,13 @@ pub fn notify(arg: &str) {
         if neo_rt::tell_desk(neo_rt::NOTIFY_SHOW, neo_rt::NOTIFY_LIST, 0) {
             println!("{}", tr("Spisak obaveštenja je na radnom stolu.", "The list of notifications is on the desk."));
         } else {
-            println!("NOTIFY needs the desk, and the desk is not running.");
+            println!(
+                "{}",
+                tr(
+                    "NOTIFY traži radnu površinu, a ona nije pokrenuta.",
+                    "NOTIFY needs the desk, and the desk is not running."
+                )
+            );
         }
         return;
     }
@@ -510,7 +516,13 @@ pub fn notify(arg: &str) {
     if neo_rt::notify(text, kind) {
         println!("{} {}", tr("Obaveštenje poslato:", "Notification sent:"), text);
     } else {
-        println!("NOTIFY needs the desk, and the desk is not running.");
+        println!(
+            "{}",
+            tr(
+                "NOTIFY traži radnu površinu, a ona nije pokrenuta.",
+                "NOTIFY needs the desk, and the desk is not running."
+            )
+        );
     }
 }
 
@@ -730,7 +742,7 @@ const KEYS: [&[KeyRow]; 7] = [
     ],
     &[
         ("Command+Space", "Win: Neo meni", "Win: the Neo menu"),
-        ("Command+Q", "zatvori kućicu (X)", "the close box (X)"),
+        ("Command+Q", "zatvori prozor (X)", "the close box (X)"),
         ("Command+M", "Prozor › Na Traku", "Window › To the Bar"),
         ("Activity Monitor", "Domar, TASKS", "the Caretaker, TASKS"),
         ("Trash", "Dijanina Korpa", "Dijana's Bin"),

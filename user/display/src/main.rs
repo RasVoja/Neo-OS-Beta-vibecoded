@@ -1606,7 +1606,7 @@ fn reset_ask_at() -> Rect {
     ((desk_w() - 320) / 2, (desk_h() - 130) / 2, 320, 130)
 }
 /// The question's three buttons: Restart, Shut down, Cancel.
-const RESET_BUTTONS: [(&str, &str); 3] = [("Ponovo", "Restart"), ("Laku noć", "Shut down"), ("Odustani", "Cancel")];
+const RESET_BUTTONS: [(&str, &str); 3] = [("Restartuj", "Restart"), ("Laku noć", "Shut down"), ("Odustani", "Cancel")];
 fn reset_button_at(k: usize) -> Rect {
     let (x, y, _, h) = reset_ask_at();
     (x + 12 + 102 * k as i32, y + h - 40, 92, 28)
@@ -2020,7 +2020,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
     ),
     (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)]),
     (
-        ("Izgled", "View"),
+        ("Prikaz", "View"),
         &[
             MAct::Neo(LOOK_ITEM),
             MAct::Neo(LOOK_START_ITEM),
@@ -2029,7 +2029,7 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Neo(BACKDROP_ITEM),
             MAct::Neo(GRAMOPHONE_ITEM),
             MAct::Looks,
-            MAct::Dos("gfx", ("Ekran i karta", "Screen and card")),
+            MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
             MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
             MAct::Dos("theme show", ("Tema iz fajla", "Theme file")),
             MAct::BarOff,
@@ -2266,7 +2266,7 @@ const DESK_CTX: [usize; 6] = [0, LOOK_ITEM, LANG_ITEM, 2, 1, MBAR_ITEM];
 const MBAR_ITEM: usize = 100;
 /// A window's menu.
 const WINDOW_CTX: [(&str, &str); 5] = [
-    ("Napred", "To the front"),
+    ("U prvi plan", "To the front"),
     ("Na Traku", "To the Bar"),
     // Step 147: the widget face, and back (the same item).
     ("Pločica ili prozor", "Widget or window"),
@@ -2865,7 +2865,8 @@ fn reaper_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
             pal().muted,
         );
     }
-    let labels = [("Nastavi", "Continue"), ("Ponovo", "Restart"), ("Detalji", "Details"), ("Sačuvaj", "Save report")];
+    let labels =
+        [("Nastavi", "Continue"), ("Restartuj", "Restart"), ("Detalji", "Details"), ("Sačuvaj", "Save report")];
     for (b, (sr, en)) in REAPER_BUTTONS.iter().zip(labels) {
         let (bx, by, bw, bh) = reaper_button_at(*b);
         let lit = *b == ReaperButton::Continue;
@@ -3241,6 +3242,14 @@ static EXTRA_PAGE: AtomicU64 = AtomicU64::new(0);
 /// The first-start tutorial's *Coming from* (step 367): 0 not chosen, 1
 /// Windows, 2 Mac, 3 Amiga, 4 Linux.
 static COMING_FROM: AtomicU64 = AtomicU64::new(0);
+/// The tour's box *Ne prikazuj ponovo · Do not show again* (the owner's
+/// wish, 12 December 2026: "dosadna je baš svaki put"). Off by default;
+/// a click types `TOUR OFF` (checked) or `TOUR ON` into Neo DOS, which
+/// keeps it in ENVARC:tour for this user. Neo DOS tells the desk the
+/// saved state at the start and after TOUR OFF/ON or Prefs, so the box
+/// shows the truth. Inspired by: the "Show this at startup" box of the
+/// Windows 95 Welcome screen (1995).
+static TOUR_HIDE: AtomicBool = AtomicBool::new(false);
 const TOUR_PAGES: u64 = 6;
 /// Each page: its title, four Serbian lines, four English lines.
 type TourPage = ((&'static str, &'static str), [&'static str; 4], [&'static str; 4]);
@@ -3335,6 +3344,26 @@ fn tour_button_at(b: TourButton) -> Rect {
         TourButton::Next => (WIN_W - 16 - 140, WIN_H - 42, 140, 26),
     }
 }
+/// The *Do not show again* box, relative to the window's top left corner:
+/// right of Show me, above Next.
+fn tour_check_at() -> Rect {
+    (WIN_W - 16 - 224, WIN_H - 72, 224, 26)
+}
+fn tour_check(s: &Screen, (x, y): (i32, i32)) {
+    let (bx, by, _, _) = tour_check_at();
+    s.rect(x + bx + 4, y + by + 5, 16, 16, pal().page);
+    s.frame(x + bx + 4, y + by + 5, 16, 16, pal().line);
+    if TOUR_HIDE.load(Ordering::Relaxed) {
+        s.rect(x + bx + 8, y + by + 9, 8, 8, pal().accent);
+    }
+    // Both languages at once take the short words, to fit.
+    let words = if lang::get() == lang::BOTH {
+        ("Ne prikazuj", "Do not show")
+    } else {
+        ("Ne prikazuj ponovo", "Do not show again")
+    };
+    lang::draw(s, x + bx + 26, y + by + 5, words, pal().ink, pal().muted);
+}
 fn tour_button(s: &Screen, (x, y): (i32, i32), b: TourButton, sr: &str, en: &str, lit: bool) {
     let (bx, by, bw, bh) = tour_button_at(b);
     let (fill, ink) = if lit { (pal().accent, pal().page) } else { (pal().page, pal().ink) };
@@ -3359,10 +3388,12 @@ fn start_tour(desk: &mut Desk, dog: &mut Dijana) -> Option<Rect> {
     desk.welcome()
 }
 /// Ends the tour (Skip, Done, or Show me on the last page, which leaves
-/// the Help page open) and has Neo DOS keep it in ENVARC:, so it does not
-/// come at the next start: `TOUR DONE` is typed on a fresh line (Ctrl+X
+/// the Help page open). Done and Show me on the last page finish it, and
+/// a finished tour does not come at the next start; Skip only closes it,
+/// and it comes again unless *Do not show again* is checked. Neo DOS
+/// keeps it in ENVARC:: `TOUR DONE` is typed on a fresh line (Ctrl+X
 /// first clears what may be half typed).
-fn end_tour(help: bool) {
+fn end_tour(help: bool, finished: bool) {
     TOUR_PAGE.store(0, Ordering::Relaxed);
     HELP_PAGE.store(help, Ordering::Relaxed);
     ABOUT_PAGE.store(false, Ordering::Relaxed);
@@ -3373,7 +3404,14 @@ fn end_tour(help: bool) {
     caretaker::PAGE.store(0, Ordering::Relaxed);
     LOOKS_PAGE.store(false, Ordering::Relaxed);
     REAPER_PAGE.store(false, Ordering::Relaxed);
-    for b in core::iter::once(0x18).chain(b"tour done\r".iter().copied()) {
+    if finished || TOUR_HIDE.load(Ordering::Relaxed) {
+        type_line(b"tour done\r");
+    }
+}
+/// Types one line into Neo DOS on a fresh line (Ctrl+X first clears what
+/// may be half typed).
+fn type_line(line: &[u8]) {
+    for b in core::iter::once(0x18).chain(line.iter().copied()) {
         let _ = neo_rt::type_to_console(FOCUS, b);
     }
 }
@@ -3411,6 +3449,7 @@ fn tour(s: &Screen, (x, y): (i32, i32), page: u64) {
     } else {
         tour_button(s, (x, y), TourButton::Next, "Dalje", "Next", true);
     }
+    tour_check(s, (x, y));
 }
 
 /// The words of the *Coming from* choices, and what each one tells.
@@ -3503,6 +3542,7 @@ fn coming_from_page(s: &Screen, (x, y): (i32, i32)) {
     tour_button(s, (x, y), TourButton::ShowMe, "Pokaži mi", "Show me", false);
     tour_button(s, (x, y), TourButton::Skip, "Preskoči", "Skip", false);
     tour_button(s, (x, y), TourButton::Next, "Gotovo", "Done", true);
+    tour_check(s, (x, y));
 }
 
 /// The list of the last notifications (step 227).
@@ -3707,7 +3747,7 @@ fn caretaker_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
                 continue;
             }
             let word = match k {
-                0 if t.paused => lang::pick_one("Dalje", "Go"),
+                0 if t.paused => lang::pick_one("Kreni", "Go"),
                 0 => lang::pick_one("Stani", "Hold"),
                 1 => lang::pick_one("X", "X"),
                 _ => lang::pick_one("?", "?"),
@@ -4294,6 +4334,19 @@ impl Desk {
         }
         let b = (0..3).find(|&k| (x + topic_button_x(k)..x + topic_button_x(k) + 66).contains(&px));
         Some((i as usize, b))
+    }
+
+    /// Whether the point is on the tour's *Do not show again* box.
+    fn tour_check(&self, (px, py): (i32, i32)) -> bool {
+        if TOUR_PAGE.load(Ordering::Relaxed) == 0 {
+            return false;
+        }
+        let Some(w) = self.hit((px, py)).and_then(|i| self.windows[i]).filter(|w| w.content.is_none()) else {
+            return false;
+        };
+        let (x, y) = w.at;
+        let (bx, by, bw, bh) = tour_check_at();
+        (x + bx..x + bx + bw).contains(&px) && (y + by..y + by + bh).contains(&py)
     }
 
     fn tour_button(&self, (px, py): (i32, i32)) -> Option<TourButton> {
@@ -5995,6 +6048,27 @@ fn neo_main() -> i64 {
                         desk.buttons = buttons;
                         continue;
                     }
+                    // A click on the tour's *Do not show again* box.
+                    if clicked && desk.tour_check(p) {
+                        let hide = !TOUR_HIDE.load(Ordering::Relaxed);
+                        TOUR_HIDE.store(hide, Ordering::Relaxed);
+                        if hide {
+                            type_line(b"tour off\r");
+                            dog.say(
+                                "Važi, neću je prikazivati na startu.",
+                                "All right, it will not show at the start.",
+                            );
+                        } else {
+                            type_line(b"tour on\r");
+                            dog.say("Opet ću je prikazati na startu.", "It will show at the start again.");
+                        }
+                        if let Some(r) = desk.refresh_welcome() {
+                            add(r);
+                        }
+                        add(union(dog_at(), bubble_at()));
+                        desk.buttons = buttons;
+                        continue;
+                    }
                     // A click on a button of the tour (step 142).
                     if let Some(b) = desk.tour_button(p).filter(|_| clicked) {
                         let page = TOUR_PAGE.load(Ordering::Relaxed);
@@ -6006,7 +6080,7 @@ fn neo_main() -> i64 {
                                 }
                             }
                             TourButton::Next | TourButton::Skip => {
-                                end_tour(false);
+                                end_tour(false, b == TourButton::Next);
                                 if let Some(r) = desk.welcome() {
                                     add(r);
                                 }
@@ -6046,7 +6120,7 @@ fn neo_main() -> i64 {
                                 }
                                 _ => {
                                     // The last page: the Help page itself.
-                                    end_tour(true);
+                                    end_tour(true, true);
                                     if let Some(r) = desk.welcome() {
                                         add(r);
                                     }
@@ -6272,6 +6346,18 @@ fn neo_main() -> i64 {
                     add(union(dog_at(), bubble_at()));
                 }
                 neo_rt::TOUR => {
+                    // a1 bit 0: *Do not show again* is saved in ENVARC:;
+                    // bit 1: only that news (TOUR OFF/ON, the start), the
+                    // tour is not opened.
+                    if m.a1 & neo_rt::TOUR_STATE_ONLY != 0 {
+                        TOUR_HIDE.store(m.a1 & neo_rt::TOUR_HIDDEN != 0, Ordering::Relaxed);
+                        if TOUR_PAGE.load(Ordering::Relaxed) != 0 {
+                            if let Some(r) = desk.refresh_welcome() {
+                                add(r);
+                            }
+                        }
+                        continue;
+                    }
                     // Neo DOS starts the tour (the first start, or TOUR).
                     if let Some(r) = start_tour(&mut desk, &mut dog) {
                         add(r);

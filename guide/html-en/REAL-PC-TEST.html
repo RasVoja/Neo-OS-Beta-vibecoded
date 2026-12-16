@@ -89,6 +89,34 @@ windows</td>
 is in <a
 href="FEATURES.html#4-performance-on-todays-hardware-estimate">FEATURES.md,
 section 4</a>. Your report turns these estimates into measurements.</p>
+<h2 id="printers-and-scanners-to-test-first">Printers and scanners to
+test first</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Device</th>
+<th>What to try</th>
+<th>Since</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>HP LaserJet MFP M139-M142</strong> (the owner's printer,
+print, copy, scan)</td>
+<td>print over Wi-Fi and USB, manual duplex, toner level on the Bar,
+scan over Wi-Fi (eSCL), copy from Neo</td>
+<td>steps 708 to 711, 751 to 753, 721 (1.0, not coded yet)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Other HP LaserJet models (testers add theirs here)</td>
+<td>print a Serbian test page</td>
+<td>steps 708 to 711</td>
+</tr>
+</tbody>
+</table>
 <h2 id="test-build-names">Test build names</h2>
 <p>A test build's file name is short; the same facts, spelled out, are
 in About and in <code>VER</code>.</p>
@@ -2268,6 +2296,107 @@ RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and
 the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
+<h2
+id="4as-the-state-save-the-three-finger-salute-held-2-seconds-prefs-the-testers-desk-12-december-2026-steps-697-698-699-691">4as.
+The state save, the three-finger salute held 2 seconds, Prefs, the
+tester's desk (12 December 2026, steps 697, 698, 699, 691)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with
+<code>neo-update.tar</code> (S-165) by item 13 first (Neo menu ›
+<em>Update Neo from a flash stick</em>). The state is written to the Neo
+partition (<code>DH0:state/</code>). Write down the BitLocker recovery
+key first. Takes about 20 minutes. The same list is in Neo:
+<code>TESTER TASKS</code>, and <code>TESTER PASS &lt;n&gt;</code>,
+<code>TESTER EXPORT</code> write your marks as Markdown.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Press Ctrl+Alt+Del briefly and let go</td>
+<td>Nothing happens; BOOTLOG salute says "let go too soon"</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Hold Ctrl+Alt+Del for 2 to 3 seconds, then let go</td>
+<td>"State saved to DH0:state/...", then the warm restart; after the
+start "Picking up where you left off (restart...)"</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hold Shift + left Alt + right Alt for 2 seconds</td>
+<td>The same as task 2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>SET probe yes, CD RAM:, then Neo menu › Restart Neo</td>
+<td>After the restart SET shows probe = yes and the prompt is on
+RAM:</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>STATE</td>
+<td>Automatic snapshot every 5 minutes, the snapshots in DH0:state/</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>STATE AUTO 1, wait 2 minutes, switch the power off with the button,
+then on</td>
+<td>"Picking up where you left off (automatic snapshot...)" and "After a
+power cut"</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo menu › Shut down, then switch on</td>
+<td>A clean start: no "Picking up where you left off" line</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Left Shift + right Shift + Esc</td>
+<td>Hard reset at once, nothing saved (the bail-out)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Neo menu › Prefs</td>
+<td>Neo DOS shows PREFS: look, sound, network, language, effects,
+accessibility, start</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>PREFS ADVANCED, then PREFS FIND sound</td>
+<td>Advanced Prefs with the hard reset (RESTART FULL) and RAD: as an
+experiment; the search finds Sound</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT</td>
+<td>The list of these tasks; the file tester-results.md on the stick
+(USB0:) or DH0:</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>TESTER REPORT a test report</td>
+<td>The file neo-bug-report.md with the end of the boot log</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>INSTALL UPDATE FLASH (Neo menu › Update Neo from a flash stick)</td>
+<td>The installed Neo gets S-165 without losing your files</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) short Ctrl+Alt+Del does nothing; 2) Ctrl+Alt+Del
+held: state saved, warm restart, picking up (photo); 3) Shift+Alt+Alt
+held; 4) SET and CD come back after Restart; 5) STATE; 6) power cut:
+back to the last snapshot (photo); 7) Shut down: clean start; 8)
+Shift+Shift+Esc at once; 9) Neo menu › Prefs; 10) PREFS ADVANCED, PREFS
+FIND; 11) TESTER, EXPORT; 12) TESTER REPORT; 13) INSTALL UPDATE
+FLASH.</p>
 <h2
 id="4ar-fixes-from-the-s-163-test-and-the-update-from-the-neo-menu-12-december-2026">4ar.
 Fixes from the S-163 test, and the update from the Neo menu (12 December

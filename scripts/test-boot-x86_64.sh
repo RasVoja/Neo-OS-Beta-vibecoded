@@ -984,24 +984,25 @@ expect "Neo DOS ended (code 0)"
 expect "Dijana gave 0 tips and said good night."
 grep -q "^Restarting." "$log" && fail "Shut down restarted the PC"
 # Step 142: the first start opens the first-steps tour in the Welcome
-# window; Next goes to page 2, Skip ends it and the desk types TOUR DONE,
-# which keeps it in ENVARC:; then TOUR AGAIN takes that back.
+# window; Next goes to page 2, a click on *Do not show again* (30 pixels
+# above Next) has the desk type TOUR OFF, which keeps it in ENVARC:, and
+# Skip ends the tour; then TOUR AGAIN takes that back.
 fresh_disk
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "{mouse_move 60 40}$click{mouse_move -290 0}$click{sleep 1}envarc\rtour again\rtour\rtour bad\rendcli\r" &
+python3 scripts/sendkeys.py "$sock" 4 "{mouse_move 60 40}$click{mouse_move 0 -30}$click{sleep 1}{mouse_move -290 30}$click{sleep 1}envarc\rtour again\rtour\rtour bad\rendcli\r" &
 keys=$!
 boot "neo.shell"
 wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "tour: exit status $status, expected 33"
-expect "^First start: the first-steps tour is on the desk. TOUR shows it again, TOUR OFF skips it."
+expect "^First start: the First steps tour is on the desk. TOUR shows it again, TOUR OFF stops showing it."
 expect "^Saved tour=done to ENVARC:"
 expect "^The tour will not open at the start. TOUR, Help or Neo menu > First steps show it."
 expect "^tour = done"
 expect "^tour is gone from ENV: and ENVARC:"
-expect "^The first-steps tour is on the desk."
-expect "^TOUR \[DONE|AGAIN\]"
+expect "^The First steps tour is on the desk."
+expect "^TOUR \[OFF|ON\]"
 # Step 151: the look button on the Bar (left of US) switches to the next
 # look with one click; GRAB DH0 then shows the ICE Look's black desk.
 saved_disk="$diskfile"
@@ -1166,7 +1167,8 @@ input='setenv look srbija\rrecnik komsibut\rbre\rдир\rsetenv look silver\rend
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "Ja volim Srbiju: exit status $status, expected 33"
-expect "^Look: Ja volim Srbiju (I love Serbia) (Win+L switches it at once)"
+# Neo DOS speaks Cyrillic in this look, so the look line does too (step 757).
+expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
 expect "^Фајлова на BOOT: 21"
