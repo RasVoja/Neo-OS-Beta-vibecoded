@@ -151,6 +151,14 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **Clips [lite]** (clipboard history, earlier *Zbirka*): the last 50 copied items on the Bar, Neo + Shift + V, pinning, never passwords.
 - Coding steps 215 to 221, about 9 person-months.
 
+**More from MorphOS 3.x and BasicWorks** (added 16 December 2026; the owner asked to learn from PageBasics and CellBasics and to read every MorphOS release note; details, credits and the Serbian angle in [MORPHOS.md](MORPHOS.md), M8 to M16)
+- **Spelling in every text field [lite]:** Serbian in both scripts, ekavian and ijekavian, English UK and US, in every Neo Kit field; Edit › Spelling (F7), Prefs › Language and spelling. Inspired by: MUI spell checking (MorphOS 3.12), Hunspell (2002).
+- **Quill page tools [lite]:** table of contents, bookmarks, cross-references, comments, footnotes, symbol and emoji picker, document colours, an *Official letter* template; the Insert menu. Inspired by: PageBasics (MorphOS, 2026), Wordsworth (Amiga, early 1990s).
+- **Sheet [lite]:** DreamCatcher tables get a sheet view with Excel-compatible formulas (IronCalc, Rust), currency in dinars, CSV and XLSX, *Open in Abacus*; its own *Sheet* entry in the start menu. Inspired by: CellBasics (MorphOS, 2026), MUIbase (Amiga, 1990s).
+- **Prefs search and *Settings for this…* [lite]**, **disk health and *Write to USB stick…* [lite]** in Caretaker and Cabinet Pro, **file notes [lite]** (Amiga `FILENOTE`) in Cabinet Pro, and **Generalka**, a fixes-only Renewal release every fourth time (after MorphOS 3.22, 2026).
+- In 1.1: Quill and Sheet open and save DOCX, ODT, RTF, XLSX and ODS natively (step 766); contacts and calendars through CardDAV and CalDAV (step 767).
+- Coding steps 759 to 765 (1.0, about 11 person-months) and 766 to 767 (1.1, about 9.5 person-months). Docs only, nothing coded.
+
 **One look, one kit** (added 28 November 2026; details and credits in [LOOK-AND-KIT.md](LOOK-AND-KIT.md))
 - **System gadget classes [lite]:** ListViewer (100 000+ rows), Tabs, ToolBar, ProgressBar, PieChart in Neo Kit, the same in every program. Inspired by: MUI (Stefan Stuntz, Amiga, 1993), MUI 5 sortable and multi-column lists for the ListViewer (MUI 5.0-2016R1, AmigaOS 3 and 4, 2016), Enhancer Software (AmigaOS 4).
 - **More from MUI 4 and MUI 5 [lite]** (the owner, 10 December 2026): edit in the list (F2), tabs you open, close and drag, status lamps, a link gadget, one About window with the program's *Inspired by* list, work in the background without a frozen window, one colour picker with a Pirot kilim palette, button sets in the theme (an *Iskra* set for Yugonostalgia); all in Neo Kit, steps 617 to 619, [LOOK-AND-KIT.md](LOOK-AND-KIT.md) K33 to K40. Inspired by: MUI 4 (MorphOS and AmigaOS 4, 2005 to 2015), MUI 5 (AmigaOS 3 and 4, 2016 to 2021), MorphOS 3.10 button sets (2018).

@@ -151,6 +151,14 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 - **Isečci [lite]** (istorija ostave, ranije *Zbirka*): poslednjih 50 kopiranih stavki na Traci, Neo + Shift + V, kačenje, nikad lozinke.
 - Koraci kodiranja 215 do 221, oko 9 čovek-meseci.
 
+**Još iz MorphOS-a 3.x i BasicWorks-a** (dodato 16. decembra 2026; vlasnik je tražio da učimo od PageBasics-a i CellBasics-a i da pročitamo release notes svih izdanja MorphOS-a; detalji, zasluge i srpski aspekt u [MORPHOS.sr.md](MORPHOS.sr.md), M8 do M16)
+- **Pravopis u svakom polju za tekst [lite]:** srpski na oba pisma, ekavica i ijekavica, engleski UK i US, u svakom Neo Kit polju; Uređivanje › Pravopis (F7), Podešavanja › Jezik i pravopis. Inspirisano: MUI provera pravopisa (MorphOS 3.12), Hunspell (2002).
+- **Alati za stranu u Quill-u [lite]:** sadržaj, obeleživači, unakrsne reference, komentari, fusnote, birač simbola i emodžija, boje iz dokumenta, šablon *Zvanični dopis*; meni Umetni. Inspirisano: PageBasics (MorphOS, 2026), Wordsworth (Amiga, rane 1990-e).
+- **Tablica [lite]:** DreamCatcher tabele dobijaju prikaz tablice sa formulama kompatibilnim sa Excel-om (IronCalc, Rust), valuta u dinarima, CSV i XLSX, *Otvori u Abakusu*; sopstvena stavka *Tablica* u start meniju. Inspirisano: CellBasics (MorphOS, 2026), MUIbase (Amiga, 1990-e).
+- **Pretraga Podešavanja i *Podešavanja za ovo…* [lite]**, **zdravlje diska i *Upiši na USB stik…* [lite]** u Domaru i Ormaru Pro, **beleške uz fajlove [lite]** (Amiga `FILENOTE`) u Ormaru Pro, i **Generalka**, svako četvrto izdanje Obnove samo sa popravkama (po uzoru na MorphOS 3.22, 2026).
+- U 1.1: Quill i Tablica nativno otvaraju i snimaju DOCX, ODT, RTF, XLSX i ODS (korak 766); kontakti i kalendari kroz CardDAV i CalDAV (korak 767).
+- Koraci kodiranja 759 do 765 (1.0, oko 11 čovek-meseci) i 766 do 767 (1.1, oko 9,5 čovek-meseci). Samo dokumentacija, ništa nije kodirano.
+
 **Jedan izgled, jedan kit** (dodato 28. novembra 2026; detalji i zasluge u [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md))
 - **Sistemske klase kontrola [lite]:** ListViewer (100 000+ redova), Kartice, Traka alata, Traka napretka, Pita grafikon u Neo Kit-u, iste u svakom programu. Inspirisano sa: MUI (Stefan Štuntz, Amiga, 1993), MUI 5 liste sa više kolona i sortiranjem za ListViewer (MUI 5.0-2016R1, AmigaOS 3 i 4, 2016), Enhancer Software (AmigaOS 4).
 - **Još iz MUI 4 i MUI 5 [lite]** (vlasnik, 10. decembar 2026): uređivanje u listi (F2), kartice koje otvaraš, zatvaraš i prevlačiš, lampice stanja, kontrola za link, jedan prozor O programu sa listom *Inspirisano sa* tog programa, rad u pozadini bez zamrznutog prozora, jedan birač boja sa paletom pirotskog ćilima, setovi dugmadi u temi (set *Iskra* za Jugonostalgiju); sve u Neo Kit-u, koraci 617 do 619, [LOOK-AND-KIT.sr.md](LOOK-AND-KIT.sr.md) K33 do K40. Inspirisano sa: MUI 4 (MorphOS i AmigaOS 4, 2005 do 2015), MUI 5 (AmigaOS 3 i 4, 2016 do 2021), MorphOS 3.10 setovi dugmadi (2018).

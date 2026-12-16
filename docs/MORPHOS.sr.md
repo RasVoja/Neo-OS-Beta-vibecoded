@@ -1,6 +1,6 @@
 # MorphOS: ideje vredne preuzimanja
 
-[English](MORPHOS.md) · **Srpski** · Plan, 28. novembar 2026.
+[English](MORPHOS.md) · **Srpski** · Plan, 28. novembar 2026; deo MorphOS 3.x i BasicWorks dodat 16. decembra 2026.
 
 **MorphOS** (prva javna izdanja od 2000, redovna izdanja od 2002. na PowerPC Mac-ovima i Pegasos pločama) je sistem u Amiga duhu koji je sačuvao Amiga osećaj i učinio ga brzim i modernim: radna površina *Ambient*, MUI programi, brzo pokretanje i miran, dosledan izgled. NBPOS već mnogo uzima od Amige ([AMIGA.sr.md](AMIGA.sr.md)); ova strana navodi sedam svakodnevnih pogodnosti koje korisnici MorphOS-a vole. Sve ovde je **[lite]**: samo softver, na običnim x86_64 i ARM računarima, Neo hardver nije potreban.
 
@@ -78,5 +78,73 @@ Posle Atari dela ([ATARI.sr.md](ATARI.sr.md), koraci 345 do 350):
 | 354 | P3, Neo Anywhere pakovanje: pločice, igre iz Dečje sobe i prevedeni Neo BASIC programi kao `.wasm` paketi, jedan fajl za oba procesora, demo u pregledaču |
 
 Oko **12 čovek-meseci**: Pospremanje 4, klasična sesija 3, Neo Anywhere okruženje 3, pakovanje 2. Sa Atari delom: koraci 345 do 354, oko 29 čovek-meseci.
+
+## MorphOS 3.x i BasicWorks: šta još da uzmemo (dodato 16. decembra 2026)
+
+Vlasnik je pitao (13. decembar 2026): *„Poslednje izdanje MorphOS-a donelo je dva paketa, PageBasics i CellBasics. Možemo li nešto da naučimo i da ugradimo u Quill i DreamCatcher? Proveri release notes svih izdanja MorphOS-a.“* Pročitali smo strane BasicWorks-a u MorphOS biblioteci i release notes za MorphOS 3.0, 3.10 i 3.12 do 3.22 na morphos-team.net. Uzimamo samo ideje, kod MorphOS-a se ne kopira (MorphOS je zatvorenog koda). Pravilo ostaje: **funkcije idu u postojeće programe**, svaka dobija stavku u start meniju ili ikonu i stavku u pull-down meniju.
+
+### Šta smo pročitali
+
+| Izvor | Šta donosi | Godina |
+| --- | --- | --- |
+| **BasicWorks** (PageBasics i CellBasics), novo u MorphOS-u 3.21 | Mali nativni kancelarijski paket: PageBasics piše dokumente sa slikama, oblicima, simbolima, emodžijima, obeleživačima, linkovima, komentarima, unakrsnim referencama, sadržajem, tabelama, listama i proverom pravopisa, i otvara i snima DOCX, ODT i RTF; CellBasics je tabelarni program sa formulama kompatibilnim sa Excel-om (stotine funkcija), CSV, XLSX i ODS, tipovima ćelija za datum, vreme, trajanje i valutu, spojenim ćelijama, ivicama, sortiranjem po više kolona; oba imaju poništavanje svuda, birač boja koji pamti skorašnje i boje *iz dokumenta*, i ARexx port. Nov kod u Objective-C++ na Cairo i HarfBuzz, sa učitavačima otvorenog koda za formule i XLSX | 2026 (MorphOS 3.21, 7. novembar 2026) |
+| MorphOS 3.22 | Izdanje samo sa popravkama: bezbednost memorije (use-after-free, čitanje van granica) u Exec-u, Intuition-u, MUI-ju, bibliotekama i drajverima | 2026 |
+| MorphOS 3.20 | Pretraga podešavanja po rečima, programi otvaraju tačno jednu stranu panela podešavanja, SMARTDoctor i Smart traka za zdravlje diska, DriveImager (ISO na stik i sa stika), MirrorBackup, Iris Contacts (CalDAV/CardDAV), višestruki izbor pri uređivanju liste, Automator koji upravlja MUI programima, QOI i FLAC datatipovi | 2026 |
+| MorphOS 3.16 | Expose (Command+Tab), MagicBeacon obaveštenja i `SendBeacon`, komanda `Quote`, prozori koji blede, Wayfarer kao podrazumevani pregledač | godina za proveru |
+| MorphOS 3.12 | Provera pravopisa u svakom MUI polju za tekst, tekst-podsetnik u praznom polju, asinhrono prevlačenje u listama; prečice na F tasterima u Ambient-u i kolona *Comment* koja se pretražuje | godina za proveru |
+| MorphOS 3.10 | FlowStudio, LogTool, SVG ikone, korpa, Ssh2FS, CSVViewer, FirstFlight, Calendar klasa | godina za proveru |
+| MorphOS 3.0 | Flacapella, Jalapeno, VPDF, Transfer, video sličice u Ambient-u, Slave.mui za niti | 2012 |
+| Vesti na morphos-user.com | MorphOS 3.22, MorphUAE 1.3, MBlue 1.0 (nativni Bluetooth), Wayfarer 12 i 13, Iris 1.58, Java 21 i NodeJS, BlueFox 57.4; na forumu se Wordsworth vraća kao WrightType | 2026 |
+| morphosjs.org i morphos.praxisjs.org | **Nisu MorphOS.** Dve JavaScript biblioteke sa istim imenom (JSON maper sa OpenAI i Anthropic modulima, i komponente za web interfejs). Nema šta da se uzme: Neo nema AI iz oblaka, a Neo Kit je nativan | 2020 do 2026 |
+
+### Nove ideje za Neo (M8 do M16)
+
+| # | Ideja | Ide u (bez novog programa) | Start meni / ikona i pull-down meni | Inspired by (izvor, platforma, godina) | Srpski aspekt |
+| --- | --- | --- | --- | --- | --- |
+| M8 | **Pravopis u svakom polju za tekst**: crvena talasasta linija u svakom Neo Kit polju (Quill, Pismo, DreamCatcher, Razgovor, obrasci u Pregledaču, imena fajlova), predlozi na desni klik, *Dodaj u moj rečnik* po profilu, tekst-podsetnik u praznom polju | Neo Kit (jedan servis za sve programe) | Podešavanja › Jezik i pravopis; Uređivanje › Pravopis (F7) u svakom programu; desni klik na reč | MUI provera pravopisa u String polju (MorphOS 3.12); Hunspell (László Németh, 2002) | Srpski na **oba pisma**, **ekavica i ijekavica**, pismo se samo prepoznaje iz teksta; engleski UK i US |
+| M9 | **Alati za stranu u Quill-u (Pero)**: sadržaj, obeleživači, unakrsne reference, komentari na margini, fusnote, birač simbola i emodžija, oblici i slike u tekstu, birač boja sa *bojama iz dokumenta* | Quill | Umetni › Sadržaj, Obeleživač, Unakrsna referenca, Komentar, Fusnota, Simbol…, Emodži…; start meni Quill › *Novi zvanični dopis* | PageBasics (BasicWorks, MorphOS, 2026); Wordsworth (Digita, Amiga, rane 1990-e; na MorphOS-u ponovo kao WrightType, 2026); Final Writer (SoftWood, Amiga, 1993) | Šablon **Zvanični dopis** (Broj, Datum, mesto za pečat), srpska slova (Ђ, Љ, Њ, Ћ, Џ i latinična đ, ć, č, ž, š, dž) prva u biraču simbola |
+| M10 | **Prikaz Tablica u DreamCatcher tabelama**: DreamCatcher tabele (već planirane po uzoru na MUIbase) dobijaju prikaz *Tablica* sa formulama kompatibilnim sa Excel-om, tipovima ćelija (broj, valuta, datum, vreme, trajanje, procenat, tekst), spojenim ćelijama, ivicama, sortiranjem po više kolona, umetanjem i brisanjem opsega, CSV i XLSX unos i izvoz; velike tablice se jednim klikom nastavljaju u Abakusu (LibreOffice Calc) | DreamCatcher (Abakus ostaje za pune tablice) | Start meni **Tablica** (otvara DreamCatcher u prikazu tablice, kao što *Snaps* otvara Album); Prikaz › Tablica; Tabela › Formula, Sortiraj…, Spoji ćelije; Fajl › Uvezi CSV/XLSX, Izvezi, *Otvori u Abakusu* | CellBasics (BasicWorks, MorphOS, 2026); IronCalc (tabelarni motor u Rust-u, MIT/Apache, 2023); MUIbase (Amiga, 1990-e) | Format dinara (1.234,56 RSD) i srpski datum; gotove tablice *Kućni budžet* i *Spisak gostiju za slavu* |
+| M11 | **Pretraga podešavanja i direktni linkovi**: jedno polje za pretragu na vrhu Podešavanja (reči na SR i EN, i reči drugih sistema: *Control Panel*, *Workbench*); svaki program ima *Podešavanja za ovo…* koja otvaraju Podešavanja tačno na njegovoj strani; Neo DOS `PREFS miš skrolovanje` | Podešavanja (korak 699) | Polje za pretragu u Podešavanjima (Ctrl+F); Program › Podešavanja za ovo…; Neo DOS `PREFS` | Pretraga podešavanja i direktne strane panela (MorphOS 3.20, 2026); pretraga u Windows 10 Settings (Microsoft, 2015) | Pretraga nalazi latinicu i ćirilicu, sa i bez kvačica (*misa* nalazi *miša*) |
+| M12 | **Zdravlje diska i upis slike na stik**: Domar dobija stranu *Diskovi* (SMART i NVMe zdravlje, temperatura, sati rada, trend), Lampica na Traci kad disk slabi, *Napravi rezervnu kopiju sada* kroz Vremeplov; Ormar Pro: desni klik na `.iso` ili `.img` › *Upiši na USB stik…*, provera posle upisa (SHA256), nikad ne nudi disk sa kog Neo radi | Domar, Ormar Pro, Lampica (K35) | Start meni Alati › Zdravlje diska; Domar › Diskovi; desni klik › Upiši na USB stik…; Neo DOS `DISKHEALTH`, `IMAGE WRITE` | SMARTDoctor i Smart traka, DriveImager (MorphOS 3.20, 2026); smartmontools (2002); balenaEtcher (2016); Rufus (2011) | Obične reči: *disk stari, prekopiraj svoj rad*; za upis sledećeg NBPOS ISO-a za test više ne treba Rufus na Windows-u |
+| M13 | **Beleške uz fajlove**: beleška na bilo kom fajlu (Amiga *filenote*), kao kolona *Beleška* u Ormaru Pro, menja se na licu mesta kao datum, Pretraga je pronalazi; čuva se u proširenom atributu pa je kopija zadržava; prekidač *Prikaži skrivene fajlove*; prečice na F tasterima u Ormaru Pro | Ormar Pro, Pretraga, Neo DOS | Desni klik › Beleška…; Prikaz › Kolona Beleška; Prikaz › Skriveni fajlovi; Neo DOS `FILENOTE`, `LIST` pokazuje beleške | AmigaDOS `FILENOTE` (Amiga, 1985); Ambient kolona Comment i F tasteri (MorphOS 3.12), skrivanje dotfajlova (MorphOS 3.20, 2026) | Beleške ćirilicom ili latinicom, pretraga u oba smera |
+| M14 | **„Generalka“, izdanje samo sa popravkama**: svako četvrto izdanje Obnove ne donosi nove funkcije, samo popravke: fuzzing svakog čitača fajlova (ISO 9660, DOCX, XLSX, PNG, QOI), Miri i sanitajzeri nad `unsafe` Rust-om, provera redosleda zaključavanja u svakom drajveru; Obnova kaže *Generalka: samo popravke* | Obnova, servis za gradnju | Pomoć › Šta je novo pokazuje *Generalka*; Neo DOS `VER` je imenuje | MorphOS 3.22 (2026); Mac OS X Snow Leopard, „bez novih funkcija“ (Apple, 2009) | Ime: *generalka*, generalna popravka koju je dobijao Jugo ili Zastava |
+| M15 | **Quill i Tablica nativno otvaraju kancelarijske fajlove (1.1)**: Quill čita i piše DOCX, ODT i RTF sopstvenim čitačem u Rust-u (zip i XML), Tablica čita i piše ODS i pun XLSX (stilovi, više listova); teški slučajevi i dalje idu kroz LibreOffice i *Pretvori u…* | Quill, DreamCatcher Tablica | Fajl › Otvori (svi formati); Fajl › Snimi kao › DOCX, ODT, RTF, XLSX, ODS | PageBasics i CellBasics (BasicWorks, MorphOS, 2026); ovo je opcija E sa 1.1 kancelarijske liste | Srpski fontovi i oba pisma tačno sačuvani pri snimanju |
+| M16 | **Kontakti i kalendari sa sopstvenog servera (1.1)**: kontakti u Pismu i Rokovnik se sinhronizuju kroz CardDAV i CalDAV (Nextcloud, Radicale, mejl provajderi koji to nude), Google nalog nije potreban | Pismo, Rokovnik | Pismo › Kontakti › Dodaj nalog…; Rokovnik › Dodaj kalendar… | Iris Contacts (MorphOS 3.20, 2026); DAVx5 (Android, 2013) | Gotov kalendar srpskih praznika, pravoslavni sa datumima po julijanskom kalendaru |
+
+### Već u Neu (MorphOS potvrđuje pravac)
+
+| MorphOS | Neo |
+| --- | --- |
+| Expose, Command+Tab (3.16) | Pregled, Win+Tab (EYE-CANDY E21) |
+| MagicBeacon i `SendBeacon` (3.16) | Server obaveštenja i `NOTIFY` (korak 227, prvi deo urađen) |
+| Automator upravlja MUI programima (3.20, 3.21) | `AUTOMATE` i Lux port u svakom programu (koraci 245 do 250, X7) |
+| MirrorBackup (3.20) | Vremeplov (BACKUP.sr.md) |
+| Ssh2FS, NetworksFS (3.10, 3.18) | `SSH:`, `SMB:`, `MOUNT` (koraci 222, 245 do 250) |
+| Workbench ekran na više monitora, EDID (3.20) | Više monitora (MULTI-MONITOR.sr.md), `GFX EDID` (korak 336) |
+| Uređivanje liste sa višestrukim izborom, birač boja sa skorašnjim bojama | Neo Kit K33 i K39 (koraci 617 do 619); M9 dodaje *boje iz dokumenta* |
+| QOI datatip (3.20) | QOI slike u snimaču ekrana (SCREEN-RECORDER.md) |
+| FirstFlight dobrodošlica (3.10) | Obilazak Prvi koraci (korak 757) |
+| Iris pošta, Wayfarer (WebKit) | Pismo, Pregledač (WebKit prvi) |
+| Hollywood u FlowStudio-u (3.12) | Neo BASIC u Hollywood stilu (NEO-BASIC.sr.md) |
+| Hex editor (3.18) | `HEXDUMP` u Neo DOS-u (korak 81); pun hex editor se ne uzima za 1.0 |
+| MBlue, nativni Bluetooth | Bluetooth koraci 627, 628 (1.0) i 731 (1.1) |
+| MorphUAE, Java 21 i NodeJS | Arkada Amiga čarobnjak (korak 220) i Linux kutija |
+| IFF HAM6 i HAM8 (3.20) | Ostavljeno za posebnu stavku *IFF format* sa vlasnikove liste |
+
+### Koraci 759 do 767
+
+| Korak | Verzija | Rad | Oko |
+| --- | --- | --- | --- |
+| 759 | 1.0 | M8, pravopis u svakom Neo Kit polju: Hunspell rečnici SR (ćirilica i latinica, ekavica i ijekavica) i EN (UK, US), pismo se samo prepoznaje, predlozi na desni klik, rečnik po profilu, tekst-podsetnik | 1,5 č-m |
+| 760 | 1.0 | M9, alati za stranu u Quill-u: sadržaj, obeleživači, unakrsne reference, komentari, fusnote, birač simbola i emodžija, oblici, boje iz dokumenta, šablon *Zvanični dopis*, Lux komande za sve to | 2,5 č-m |
+| 761 | 1.0 | M10, prikaz Tablica u DreamCatcher tabelama na IronCalc-u: formule, tipovi ćelija, spojene ćelije, ivice, sortiranje po više kolona, CSV i XLSX unos i izvoz, *Otvori u Abakusu*, stavka *Tablica* u start meniju, Lux komande | 3 č-m |
+| 762 | 1.0 | M11, pretraga Podešavanja (SR, EN, reči drugih sistema, sa i bez kvačica) i direktni linkovi *Podešavanja za ovo…*, Neo DOS `PREFS <reči>` | 1 č-m |
+| 763 | 1.0 | M12, zdravlje diska u Domaru (SMART, NVMe), Lampica na Traci, *Upiši na USB stik…* sa SHA256 proverom, `DISKHEALTH`, `IMAGE WRITE`; prvo x86_64 (ARM stub) | 1,5 č-m |
+| 764 | 1.0 | M13, beleške uz fajlove (prošireni atribut, kolona Beleška, izmena na licu mesta, Pretraga), *Skriveni fajlovi*, F tasteri u Ormaru Pro, `FILENOTE` | 1 č-m |
+| 765 | 1.0 | M14, ritam *Generalke*: fuzzing svakog čitača fajlova, Miri i sanitajzeri u CI, oznaka u Obnovi i `VER` | 0,5 č-m |
+| 766 | 1.1 | M15, Quill DOCX, ODT i RTF i Tablica ODS i pun XLSX nativno (opcija E sa 1.1 kancelarijske liste, sada sa brojem koraka) | 8 č-m |
+| 767 | 1.1 | M16, CardDAV i CalDAV u Pismu i Rokovniku, kalendar srpskih praznika | 1,5 č-m |
+
+Oko **11 čovek-meseci** u 1.0 (koraci 759 do 765) i **9,5 čovek-meseci** u 1.1 (766, 767). Sa MorphOS delom od 28. novembra (koraci 215 do 221, oko 9 č-m), MorphOS sada Neu daje oko 29,5 č-m planiranog rada. Samo dokumentacija, ništa nije kodirano.
 
 Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
