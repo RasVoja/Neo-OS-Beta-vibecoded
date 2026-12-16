@@ -98,6 +98,24 @@ expect "^  Boot[0-9A-F]*  *1\.  Neo Boing Platinum OS"
 expect "^The Installer did nothing: Neo is running from this partition now"
 typed 15 'type dh0:install-test.txt\r'
 expect "^zdravo"
+# Step 757: the start menu of the installed Neo is a list like GRUB's.
+# Down twice and Enter pick its third entry, the boot self-test, which
+# ends QEMU with 33; Windows and the firmware's setup are rows of it.
+set +e
+(sleep 6; printf '\033[B'; sleep 1; printf '\033[B'; sleep 1; printf '\r'; sleep 60) | timeout 120 qemu-system-x86_64 \
+    -machine q35 -m 1G -display none -serial stdio -no-reboot -device isa-debug-exit,iobase=0xf4,iosize=0x04 -smp 2 \
+    -drive if=pflash,format=raw,readonly=on,file="$code" -drive if=pflash,format=raw,file="$vars" $nvme >"$log" 2>&1
+status=$?
+set -e
+echo "--- UEFI: the start menu, Down Down Enter (exit $status)"
+grep -a "Neo loader: start menu\|Count stopped" "$log" | tr -d '\033' || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "start menu: exit status $status, expected 33"; }
+grep -aq "start menu (izbor pri startu)" "$log" || fail "the start menu has no title"
+grep -aq "Windows (on this PC's disk)" "$log" || fail "the start menu has no Windows entry"
+grep -aq "UEFI firmware settings (BIOS)" "$log" || fail "the start menu has no firmware entry"
+grep -aq "Count stopped: choose with" "$log" || fail "a key did not stop the count"
+expect "Neo loader: start menu entry 3, Neo boot self-test (for developers)."
+expect "Neo loader: starting Fortress (neo.test "
 # Step 688, INSTALL UPDATE (the owner's wish: test a new ISO without
 # installing again): an older kernel stands in \EFI\neo\ (a changed
 # file), the stick refreshes it in place, and the file on DH0: stays.

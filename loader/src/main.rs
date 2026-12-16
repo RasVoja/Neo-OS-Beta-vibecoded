@@ -19,6 +19,7 @@ use uefi::fs::FileSystem;
 use uefi::mem::memory_map::MemoryMap;
 use uefi::prelude::*;
 use uefi::proto::console::gop::{GraphicsOutput, PixelFormat};
+use uefi::proto::console::text::{Color, Key, ScanCode};
 use uefi::table::cfg::{ACPI2_GUID, ACPI_GUID};
 use uefi::{cstr16, println};
 
@@ -361,83 +362,243 @@ fn mb2_kind(t: MemoryType) -> u32 {
 /// Seconds the start menu waits (S-162: 3 was too short to notice).
 const MENU_SECONDS: u32 = 10;
 
-fn menu(default: &'static str, quick: bool, windows: bool) -> &'static str {
+/// What a start menu entry does.
+#[derive(Clone, Copy, PartialEq)]
+enum Choice {
+    /// Starts Fortress; the words begin its command line.
+    Neo(&'static str),
+    /// The Windows Boot Manager on the loader's own EFI partition.
+    Windows,
+    /// The firmware's own setup (BIOS), as GRUB's `fwsetup`.
+    Firmware,
+}
+
+/// One row of the start menu: what it says and what it does.
+#[derive(Clone, Copy)]
+struct Entry {
+    label: &'static str,
+    choice: Choice,
+}
+
+/// The Neo entries, always there (the words are what `\boot\default.txt`
+/// may name).
+const NEO_ENTRIES: [Entry; 4] = [
+    Entry { label: "Neo Boing Platinum OS Lite", choice: Choice::Neo("neo.shell") },
+    Entry { label: "Neo, text only (shows the boot log)", choice: Choice::Neo("neo.text") },
+    Entry { label: "Neo boot self-test (for developers)", choice: Choice::Neo("neo.test") },
+    Entry {
+        label: "Neo, restart through the BIOS (if the warm restart freezes)",
+        choice: Choice::Neo("neo.shell neo.restart=bios"),
+    },
+];
+
+/// At most this many rows: the Neo entries, Windows and the firmware.
+const MAX_ENTRIES: usize = NEO_ENTRIES.len() + 2;
+
+/// The menu's rows, in order: the Neo entries, then Windows when the
+/// Installer put Neo beside it, then the firmware's setup when the
+/// firmware can be asked to open it at the next start.
+fn entries(windows: bool, firmware: bool) -> ([Entry; MAX_ENTRIES], usize) {
+    let mut out = [NEO_ENTRIES[0]; MAX_ENTRIES];
+    let mut n = 0;
+    for e in NEO_ENTRIES {
+        out[n] = e;
+        n += 1;
+    }
+    if windows {
+        out[n] = Entry { label: "Windows (on this PC's disk)", choice: Choice::Windows };
+        n += 1;
+    }
+    if firmware {
+        out[n] = Entry { label: "UEFI firmware settings (BIOS)", choice: Choice::Firmware };
+        n += 1;
+    }
+    (out, n)
+}
+
+/// The width of the menu's frame, in characters, inside the borders.
+const MENU_W: usize = 66;
+/// The screen row of the frame's top border and of the first entry.
+const MENU_TOP: usize = 3;
+
+/// Writes text at a place on the text screen, in a colour.
+fn put(col: usize, row: usize, fg: Color, bg: Color, text: &str) {
+    uefi::system::with_stdout(|o| {
+        let _ = o.set_color(fg, bg);
+        let _ = o.set_cursor_position(col, row);
+        let _ = o.output_string(&cstr16_buf(text));
+    });
+}
+
+/// A text as UEFI's UCS-2 string; characters it cannot hold become '?'.
+fn cstr16_buf(text: &str) -> uefi::CString16 {
+    let mut s = uefi::CString16::new();
+    for c in text.chars() {
+        let c = uefi::Char16::try_from(c).unwrap_or(uefi::Char16::try_from('?').unwrap());
+        s.push(c);
+    }
+    s
+}
+
+/// One entry row: the selected one in reverse colours, as in GRUB; the
+/// number before it is the key that starts it at once.
+fn draw_entry(i: usize, e: &Entry, selected: bool, default: bool) {
+    let mut row = alloc::string::String::new();
+    let _ = core::fmt::Write::write_fmt(
+        &mut row,
+        format_args!(
+            " {} {}  {}{}",
+            if selected { '\u{25BA}' } else { ' ' },
+            i + 1,
+            e.label,
+            if default { "  (default)" } else { "" }
+        ),
+    );
+    while row.chars().count() < MENU_W {
+        row.push(' ');
+    }
+    let (fg, bg) = if selected { (Color::Black, Color::LightGray) } else { (Color::LightGray, Color::Black) };
+    put(1, MENU_TOP + 1 + i, Color::LightGray, Color::Black, "\u{2502}");
+    put(2, MENU_TOP + 1 + i, fg, bg, &row);
+    put(2 + MENU_W, MENU_TOP + 1 + i, Color::LightGray, Color::Black, "\u{2502}");
+}
+
+/// The line under the frame: the count, or what to do once it stopped.
+fn draw_status(n: usize, text: &str) {
+    let mut line = alloc::string::String::from(text);
+    while line.chars().count() < MENU_W + 2 {
+        line.push(' ');
+    }
+    put(1, MENU_TOP + n + 6, Color::White, Color::Black, &line);
+}
+
+/// The start menu (step 757): a list like GRUB's. Up and Down (or Home and
+/// End) move the bar, Enter starts the entry under it, a number starts its
+/// entry at once (the keys of the old menu, kept), and the default starts
+/// by itself after MENU_SECONDS unless a key stops the count.
+fn menu(default: &'static str, quick: bool, windows: bool, firmware: bool) -> Choice {
+    let (list, n) = entries(windows, firmware);
+    let list = &list[..n];
+    let first = list.iter().position(|e| e.choice == Choice::Neo(default)).unwrap_or(0);
+    if quick {
+        // `\boot\default.txt` (the tests): the list as plain lines, no wait.
+        println!("Neo loader: start menu");
+        for (i, e) in list.iter().enumerate() {
+            println!("  {}  {}", i + 1, e.label);
+        }
+        return list[first].choice;
+    }
     // A clean screen: on some boards (ASRock, S-162) the firmware's logo
     // stays and the menu was raw text over it.
-    if !quick {
-        let _ = uefi::system::with_stdout(|o| o.clear());
+    uefi::system::with_stdout(|o| {
+        let _ = o.set_color(Color::LightGray, Color::Black);
+        let _ = o.clear();
+        let _ = o.enable_cursor(false);
+    });
+    put(2, 1, Color::Yellow, Color::Black, "Neo Boing Platinum OS Lite  \u{00B7}  start menu (izbor pri startu)");
+    let mut border = alloc::string::String::from("\u{250C}");
+    (0..MENU_W).for_each(|_| border.push('\u{2500}'));
+    border.push('\u{2510}');
+    put(1, MENU_TOP, Color::LightGray, Color::Black, &border);
+    let mut bottom = alloc::string::String::from("\u{2514}");
+    (0..MENU_W).for_each(|_| bottom.push('\u{2500}'));
+    bottom.push('\u{2518}');
+    put(1, MENU_TOP + n + 1, Color::LightGray, Color::Black, &bottom);
+    let mut sel = first;
+    for (i, e) in list.iter().enumerate() {
+        draw_entry(i, e, i == sel, i == first);
     }
-    println!("");
-    println!("  ==============================================");
-    println!("   Neo Boing Platinum OS Lite");
-    println!("  ==============================================");
-    println!("");
-    println!("   1  Neo desk (default)");
-    println!("   2  Neo, text only (shows the boot log)");
-    println!("   3  Neo boot self-test");
-    if windows {
-        println!("   4  Windows (on this PC's disk)");
-    }
-    println!("");
-    if windows {
-        println!("  Press 1, 2, 3 or 4; Enter starts the default.");
-    } else {
-        println!("  Press 1, 2 or 3; Enter starts the default.");
-    }
-    let mut chosen = default;
-    if quick {
-        return chosen;
-    }
-    // 10 seconds, counted on screen; any other key stops the count.
+    let mut keys = alloc::string::String::new();
+    let _ = core::fmt::Write::write_fmt(
+        &mut keys,
+        format_args!(" \u{2191} \u{2193} choose, Enter starts, 1 to {} start at once.", n),
+    );
+    put(1, MENU_TOP + n + 3, Color::LightGray, Color::Black, &keys);
+    keys.clear();
+    let _ = core::fmt::Write::write_fmt(
+        &mut keys,
+        format_args!(" \u{2191} \u{2193} biraj, Enter pokre\u{0107}e, 1 do {} odmah.", n),
+    );
+    put(1, MENU_TOP + n + 4, Color::DarkGray, Color::Black, &keys);
+    // MENU_SECONDS, counted on screen; any key stops the count, as in GRUB.
     let mut left = MENU_SECONDS * 20;
     let mut stopped = false;
-    'wait: loop {
+    let chosen = loop {
         if !stopped && left % 20 == 0 {
-            uefi::print!("\r  Starting {} in {:2} s  ", default, left / 20);
+            let mut line = alloc::string::String::new();
+            let _ = core::fmt::Write::write_fmt(
+                &mut line,
+                format_args!(" \"{}\" starts in {:2} s.", list[first].label, left / 20),
+            );
+            draw_status(n, &line);
         }
         if !stopped && left == 0 {
-            break;
+            break first;
         }
         let key = uefi::system::with_stdin(|i| i.read_key());
+        let mut moved = None;
         match key {
-            Ok(Some(uefi::proto::console::text::Key::Printable(c))) => match char::from(c) {
-                '1' => {
-                    chosen = "neo.shell";
-                    break 'wait;
-                }
-                '2' => {
-                    chosen = "neo.text";
-                    break 'wait;
-                }
-                '3' => {
-                    chosen = "neo.test";
-                    break 'wait;
-                }
-                '4' if windows => {
-                    chosen = "windows";
-                    break 'wait;
-                }
-                '\r' | '\n' => break 'wait,
-                _ => {
-                    if !stopped {
-                        stopped = true;
-                        uefi::print!("\r  Count stopped: choose 1 to {}.          ", if windows { 4 } else { 3 });
-                    }
-                }
+            Ok(Some(Key::Printable(c))) => match char::from(c) {
+                '\r' | '\n' => break sel,
+                d @ '1'..='9' if (d as usize - '1' as usize) < n => break d as usize - '1' as usize,
+                _ => {}
             },
-            Ok(Some(_)) if !stopped => {
-                stopped = true;
-                uefi::print!("\r  Count stopped: choose 1 to {}.          ", if windows { 4 } else { 3 });
-            }
+            Ok(Some(Key::Special(ScanCode::UP))) => moved = Some(if sel == 0 { n - 1 } else { sel - 1 }),
+            Ok(Some(Key::Special(ScanCode::DOWN))) => moved = Some((sel + 1) % n),
+            Ok(Some(Key::Special(ScanCode::HOME | ScanCode::PAGE_UP))) => moved = Some(0),
+            Ok(Some(Key::Special(ScanCode::END | ScanCode::PAGE_DOWN))) => moved = Some(n - 1),
             _ => {}
+        }
+        if matches!(key, Ok(Some(_))) && !stopped {
+            stopped = true;
+            draw_status(n, " Count stopped: choose with \u{2191} \u{2193} and press Enter.");
+        }
+        if let Some(m) = moved {
+            draw_entry(sel, &list[sel], false, sel == first);
+            sel = m;
+            draw_entry(sel, &list[sel], true, sel == first);
         }
         boot::stall(50_000);
         if !stopped {
             left -= 1;
         }
-    }
-    println!("");
-    chosen
+    };
+    uefi::system::with_stdout(|o| {
+        let _ = o.set_color(Color::LightGray, Color::Black);
+        let _ = o.set_cursor_position(0, MENU_TOP + n + 8);
+    });
+    println!("Neo loader: start menu entry {}, {}.", chosen + 1, list[chosen].label);
+    list[chosen].choice
+}
+
+/// Whether the firmware can be asked to open its setup at the next start
+/// (UEFI's OsIndications, bit 0: boot to the firmware's user interface).
+fn firmware_setup_supported() -> bool {
+    use uefi::runtime::{self, VariableVendor};
+    let mut b = [0u8; 8];
+    runtime::get_variable(cstr16!("OsIndicationsSupported"), &VariableVendor::GLOBAL_VARIABLE, &mut b)
+        .is_ok_and(|(d, _)| d.first().is_some_and(|f| f & 1 == 1))
+}
+
+/// Asks the firmware to open its setup at the next start, and restarts,
+/// as GRUB's `fwsetup` does. Nothing else is changed.
+fn start_firmware_setup() -> Result<(), &'static str> {
+    use uefi::runtime::{self, ResetType, VariableAttributes, VariableVendor};
+    let mut b = [0u8; 8];
+    let now = runtime::get_variable(cstr16!("OsIndications"), &VariableVendor::GLOBAL_VARIABLE, &mut b)
+        .map(|(d, _)| {
+            let mut v = [0u8; 8];
+            let k = d.len().min(8);
+            v[..k].copy_from_slice(&d[..k]);
+            u64::from_le_bytes(v)
+        })
+        .unwrap_or(0);
+    let attrs =
+        VariableAttributes::NON_VOLATILE | VariableAttributes::BOOTSERVICE_ACCESS | VariableAttributes::RUNTIME_ACCESS;
+    runtime::set_variable(cstr16!("OsIndications"), &VariableVendor::GLOBAL_VARIABLE, attrs, &(now | 1).to_le_bytes())
+        .map_err(|_| "the firmware would not take the request to open its setup")?;
+    println!("Neo loader: restarting into the firmware's setup.");
+    runtime::reset(ResetType::COLD, Status::SUCCESS, None)
 }
 
 /// The files the Installer copies to `\EFI\neo\` (steps 675 and 678),
@@ -534,10 +695,12 @@ fn run() -> Result<(), &'static str> {
     // Installed beside Windows (step 678): the menu offers the Windows Boot
     // Manager on the same EFI partition, so no firmware key (F11) is needed.
     let windows = installed && fs.try_exists(WINDOWS).unwrap_or(false);
-    let entry_name = menu(default.unwrap_or("neo.shell"), default.is_some(), windows);
-    if entry_name == "windows" {
-        return start_windows();
-    }
+    let entry_name = match menu(default.unwrap_or("neo.shell"), default.is_some(), windows, firmware_setup_supported())
+    {
+        Choice::Neo(words) => words,
+        Choice::Windows => return start_windows(),
+        Choice::Firmware => return start_firmware_setup(),
+    };
     let mut line = alloc::string::String::from(entry_name);
     line.push_str(" neo.sb=");
     line.push_str(chain.secure_boot);

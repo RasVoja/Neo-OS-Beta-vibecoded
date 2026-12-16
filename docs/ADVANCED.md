@@ -32,6 +32,7 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 | --- | --- |
 | 233 | AxRT as a separate program; three AROS programs rebuilt and running in Neo windows (base Lite, after the Linux box) |
 | 234 | Boot menu: hold-key check in the splash, safe start, verbose start, the previous system, *last time it worked* |
+| 757 | The Neo loader's start menu like GRUB: a list with a bar, arrows, Enter, a count, a default entry, Windows and the UEFI settings as entries (done 16 December 2026, see below) |
 | 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history |
 | 236 | Stack & Tile in the compositor and Neo Kit, groups saved with Projects |
 | 237 | Font service: FreeType and HarfBuzz settings for Neo Kit and the Linux box, Serbian `locl` forms |
@@ -46,6 +47,19 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 About **22 person-months** of new work: AxRT 6, boot menu 1, Startup Editor 1.5, Stack & Tile 2, fonts 1.5, own screens 1.5, scripting bridge and Watch me 3, network printing 2, union view 1, network disk 1, Starter Pack 1.5. The union mounts, the per-program view and `p9fs` themselves stay counted in [PLAN9.md](PLAN9.md).
 
 **Unique feature 21** ([UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)): a start of the system you can read, edit and take back.
+
+## The start menu like GRUB (step 757, 16 December 2026)
+
+The owner, 12 December 2026: *"Take Windows boot out of the Neo menu, it only invites mistakes. Replace it with Restart the PC, not into Neo. Make the boot menu like GRUB, not only keys (those can stay)."* Done:
+
+| What | Before | Now |
+| --- | --- | --- |
+| Neo loader's start menu (installed Neo, Secure Boot stick) | lines 1 to 4, only number keys | a frame with the entries and a **light bar** on the chosen one; **Up, Down, Home, End** move it, **Enter** starts it, **1 to 6** still start an entry at once |
+| Count and default | 10 s, any key stops it | the same; the line under the frame says which entry starts and in how many seconds, and *Count stopped* after a key |
+| Entries | Neo, text only, self-test, Windows | Neo, text only, self-test, **Neo with restarts through the BIOS** (as GRUB's 4th entry), Windows (when it is on the disk), **UEFI firmware settings (BIOS)** (as GRUB's `fwsetup`, when the firmware offers it) |
+| Neo menu › Neo | *Restart into Windows* | **Restart the PC (through the BIOS)**: `RESTART FULL`, no warm jump into Neo; the PC comes to the start menu, where Windows is one entry. `DUALBOOT WINDOWS` stays in Neo DOS for those who want it |
+
+Inspired by: GRUB 2 menu (GNU, 2009), rEFInd (Roderick W. Smith, 2012), Amiga Early Startup Control (Kickstart 2.0, 1990). Serbian angle: the hint line under the frame is in English and Serbian. Code: `loader/src/main.rs`, `user/display/src/main.rs`; test: `scripts/test-usb-x86_64.sh` (Down, Down, Enter picks the self-test). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4at.
 
 ## From OS-9 (added 29 November 2026)
 
