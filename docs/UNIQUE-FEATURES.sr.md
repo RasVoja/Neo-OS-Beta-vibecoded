@@ -6,6 +6,8 @@ Posebna lista stvari koje Neo Boing Platinum OS (NBPOS) radi drugačije od svih 
 
 Sve ovde je **[lite]** ili **[gotovo]** i radi na običnim x86_64 i ARM računarima; ništa ne traži Neo hardver. Rukopis (Newton), koji je ovde ranije stajao samo kao ideja za daleku budućnost, sada je u planu za verziju 1.2 (korak 692).
 
+Moto (16. decembar 2026): **Retro, ali spreman za budućnost.** Ništa na ovoj strani ne traži napredni hardver; gde postoje jaka grafička karta, NPU ili posebne instrukcije procesora, one ga samo ubrzavaju ili utišavaju, a svaku možeš da vidiš i isključiš ([FUTURE-READY.sr.md](FUTURE-READY.sr.md)).
+
 Oznake: **[gotovo]** radi i testirano je u CI-ju · **[lite]** planirano za Lite.
 
 ## Sto i ekrani
