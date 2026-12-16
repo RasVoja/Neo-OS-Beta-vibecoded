@@ -376,10 +376,11 @@ partitions cannot be written even by a mistake in the code; the backup
 table is written before the primary; nothing of Windows'
 (<code>\EFI\Microsoft\</code>, its partitions) is changed.</p>
 <p><strong>BitLocker:</strong> starting Windows through another loader
-(Neo's menu item 4) changes what the TPM measures, so BitLocker may ask
-for its recovery key once. Have the key at hand, or keep Windows first
-(<code>DUALBOOT FIRST WINDOWS</code>) and start Neo with the firmware's
-key or <code>neo-dual-boot.cmd restart</code>.</p>
+(the <em>Windows</em> entry of Neo's start menu; since step 757 no
+longer in the Neo menu on the desk) changes what the TPM measures, so
+BitLocker may ask for its recovery key once. Have the key at hand, or
+keep Windows first (<code>DUALBOOT FIRST WINDOWS</code>) and start Neo
+with the firmware's key or <code>neo-dual-boot.cmd restart</code>.</p>
 <p><strong>Next:</strong> a whole disk and MBR disks, AHCI (SATA) disks,
 keeping Neo first after a Windows update with a one-click fix, the
 installer as a desk window.</p>
@@ -721,7 +722,12 @@ Windows, Neo's UEFI entry goes second; start Neo from the firmware's
 boot menu (F11 on ASRock and ASUS boards) or make it the default with
 <code>DUALBOOT FIRST NEO</code> (<code>DUALBOOT FIRST WINDOWS</code>
 takes it back). The Neo loader's menu: a clean screen, 10 seconds
-counted on screen, any key stops the count.</p></li>
+counted on screen, any key stops the count. Since step 757 (16 December
+2026) it is a list like GRUB's: a light bar on the chosen entry, Up,
+Down, Home and End move it, Enter starts it, the number keys still start
+an entry at once; the entries are Neo, Neo text only, the boot
+self-test, Neo with restarts through the BIOS, Windows (when it is on
+the disk) and the UEFI firmware settings.</p></li>
 <li><p><strong>Update file</strong> (step 690): copy
 <code>neo-update.tar</code> to a FAT32 or exFAT stick, start the
 installed Neo, plug the stick in and type

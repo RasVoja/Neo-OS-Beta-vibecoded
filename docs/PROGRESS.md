@@ -3712,3 +3712,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Tested in QEMU (`scripts/test-usb-x86_64.sh`: Down, Down, Enter starts the self-test from the installed disk). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4at.
 - About 70 h.
 - Next free step number: 758.
+
+## "Do not show again" in the tour, and the Serbian check (16 December 2026, step 758)
+
+| What | Where |
+| --- | --- |
+| A box **Ne prikazuj ponovo · Do not show again** on every page of the first-steps tour (Welcome to Neo), off by default; a click types `TOUR OFF` (or `TOUR ON`) into Neo DOS, which keeps it in ENVARC:tour. Neo DOS tells the desk what is saved at the start and after `TOUR OFF`/`ON` (TOUR message, a1 `TOUR_HIDDEN` and `TOUR_STATE_ONLY`), so the box shows the truth | `user/display/src/main.rs` (`TOUR_HIDE`, `tour_check`), `user/neodos/src/main.rs` (`tour`, `tour_tell_desk`), `user/neo-rt/src/lib.rs` |
+| *Done* finishes the tour (not shown again, as before); *Skip* and the close box only close it now, so it comes again unless the box is checked | `end_tour(help, finished)` |
+| Prefs › Start and restart › *Do not show First steps at the start*: yes or no, `TOUR OFF \| TOUR ON`; `PREFS FIND tour`, `tura`, `tutorijal` or `dobrodosli` finds it | `user/neodos/src/prefs.rs` |
+| `TOUR [OFF\|ON]` is the usage line now (DONE and AGAIN still work); its messages and the first-start line speak Serbian too | `user/neodos/src/main.rs` |
+| The Serbian check of the desk, the menus and Neo DOS: see [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md) | |
+
+- Tested in QEMU: the boot test clicks Next, then the box (30 px above Next), then Skip, and expects `TOUR OFF` saved in ENVARC:.
+- About 50 h (box and Prefs 20, Serbian check 30).
+- Next free step number: 759.

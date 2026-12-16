@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Browser: what to take from Opera, Vivaldi, Zen and
+Brave</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="browser-what-to-take-from-opera-vivaldi-zen-and-brave">Browser:
+what to take from Opera, Vivaldi, Zen and Brave</h1>
+<p>Owner decision (12 December 2026). In the roadmap: steps 700 to 703
+(1.0) and 704 to 707 (1.1), chosen by the owner on 12 December 2026.</p>
+<p>Base: one Browser, WebKit first, Gecko second, Chromium third (1.2).
+Default search Mojeek, DuckDuckGo NoAI quick choice, SearXNG extra,
+never Google. All options are x86_64 first (ARM stub), [lite], and
+depend on step 251 (engine in the Browser).</p>
+<h2 id="a-privacy">A. Privacy</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Option</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Version</th>
+<th>pm</th>
+<th>Menu</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1</td>
+<td><strong>Shield per site</strong>: ads, trackers, third-party
+cookies, scripts; blocked count on the button; per-site exception</td>
+<td>Brave Shields (Brave, 2019); uBlock Origin (Firefox/Chrome, 2014);
+Vivaldi blocker (2020)</td>
+<td>1.0</td>
+<td>1.5</td>
+<td>Browser › Privacy › Shield; Lock › Browser</td>
+<td>regional filter lists for .rs sites (to be checked)</td>
+</tr>
+<tr class="even">
+<td>P2</td>
+<td><strong>Reject cookie banners by itself</strong></td>
+<td>Brave cookie consent blocking (2023); Consent-O-Matic (Aarhus
+University, 2019)</td>
+<td>1.0</td>
+<td>0.5</td>
+<td>Privacy › Cookie banners</td>
+<td>understands Serbian banners; Serbian data law ZZPL (2018)</td>
+</tr>
+<tr class="odd">
+<td>P3</td>
+<td><strong>Clean links</strong>: strip utm/fbclid, skip tracking
+redirects and AMP</td>
+<td>Brave debouncing and de-AMP (2021-2022); Firefox Query Parameter
+Stripping (2022)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>Privacy › Clean links; right-click › Copy clean link</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P4</td>
+<td><strong>HTTPS only</strong></td>
+<td>HTTPS Everywhere (EFF, 2010); Firefox HTTPS-Only (2020); Brave
+(2021)</td>
+<td>1.0</td>
+<td>0.2</td>
+<td>Privacy › HTTPS only</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>P5</td>
+<td><strong>Forget this site</strong> when its tab closes</td>
+<td>Brave Forgetful Browsing (2023)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>right-click on tab › Forget site</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P6</td>
+<td><strong>Fingerprint protection</strong> (random canvas, audio,
+fonts)</td>
+<td>Brave farbling (2020); Tor Browser letterboxing (2019)</td>
+<td>1.1</td>
+<td>1.5</td>
+<td>Privacy › Fingerprint</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>P7</td>
+<td><strong>Private window through Tor</strong> (Tor from the Linux
+box)</td>
+<td>Brave Private Window with Tor (2018); Tor Browser (2008)</td>
+<td>1.1</td>
+<td>1</td>
+<td>File › New Tor window</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P8</td>
+<td><strong>Containers</strong>: separate cookies per purpose (work,
+bank, games), tied to 1.1 profiles</td>
+<td>Firefox Multi-Account Containers (Mozilla, 2017); Zen Workspaces
+(2024)</td>
+<td>1.1</td>
+<td>1</td>
+<td>View › Container</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>P9</td>
+<td><strong>Sync without a company cloud</strong>: end-to-end encrypted,
+only between your own Neo PCs (LAN, Hive)</td>
+<td>Vivaldi Sync (2017); Firefox Sync (2007)</td>
+<td>1.1</td>
+<td>1</td>
+<td>Settings › Sync</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>P10</td>
+<td><strong>Defence at the door</strong>: pop-ups, fake notifications,
+autoplay, redirects; offline lists of malicious and phishing sites;
+Quarantine + ClamAV for downloads; a sandbox per tab</td>
+<td>Opera pop-up blocker (2000, to be checked); Gatekeeper (Mac OS X,
+2007); ClamAV (2002); URLhaus (2018)</td>
+<td>1.1 (707)</td>
+<td>1.5</td>
+<td>Privacy › Pop-ups, Quarantine</td>
+<td>recognises fake prize and "parcel waiting" scams in Serbian</td>
+</tr>
+<tr class="odd">
+<td>P11</td>
+<td><strong>WireGuard VPN</strong> in the network settings, off by
+default, not in the Browser</td>
+<td>WireGuard (Jason A. Donenfeld, 2015; Linux 5.6, 2020)</td>
+<td>1.1 (706)</td>
+<td>1.5</td>
+<td>Settings › Network › VPN</td>
+<td>the diaspora to their own Neo in Serbia</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-customisation">B. Customisation</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Option</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Version</th>
+<th>pm</th>
+<th>Menu</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td><strong>Speed Dial</strong> (site tiles on a new tab)</td>
+<td>Opera Speed Dial (Opera 9.2, 2007); Vivaldi (2016)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>View › Speed Dial</td>
+<td>Serbian starter set: eUprava, RTS, Mojeek; Cyrillic/Latin names</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td><strong>Vertical tabs and compact mode</strong></td>
+<td>Vivaldi (2016); Zen (2024); Edge (2021)</td>
+<td>1.0</td>
+<td>0.5</td>
+<td>View › Tabs on the side</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td><strong>Tab stacks</strong></td>
+<td>Vivaldi Tab Stacks (2016)</td>
+<td>1.0</td>
+<td>0.4</td>
+<td>right-click › Stack tabs</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td><strong>Two pages side by side</strong></td>
+<td>Vivaldi Tab Tiling (2016); Zen Split View (2024); Haiku Stack &amp;
+Tile (2010)</td>
+<td>1.0</td>
+<td>0.5</td>
+<td>View › Split view</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C5</td>
+<td><strong>Tab workspaces = Neo Projects</strong></td>
+<td>Vivaldi Workspaces (2022); Zen Workspaces (2024); Lisa (1983)</td>
+<td>1.0</td>
+<td>0.4</td>
+<td>Window › Project</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C6</td>
+<td><strong>Quick commands</strong> (type an action, tab, history
+entry)</td>
+<td>Vivaldi Quick Commands (2016)</td>
+<td>1.0</td>
+<td>0.4</td>
+<td>Win+K in the Browser</td>
+<td>works in Serbian and English, Cyrillic/Latin</td>
+</tr>
+<tr class="odd">
+<td>C7</td>
+<td><strong>Mouse gestures</strong></td>
+<td>Opera (Opera 5, 2001, year to be checked); Vivaldi (2016)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>Settings › Gestures</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C8</td>
+<td><strong>Browser themes follow the Neo look</strong>, optionally by
+time of day</td>
+<td>Vivaldi Theme Schedule (2020); Zen Mods (2024)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>View › Theme</td>
+<td>I love Serbia and Yugonostalgia looks in the Browser too</td>
+</tr>
+<tr class="odd">
+<td>C9</td>
+<td><strong>Sleeping tabs + RAM, CPU, network limits</strong></td>
+<td>Vivaldi Hibernate Tabs (2016); Opera GX Control (2019)</td>
+<td>1.0</td>
+<td>0.5</td>
+<td>Tab › Sleep; Caretaker shows it</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C10</td>
+<td><strong>Reader</strong> with Read aloud (SPEAK)</td>
+<td>Safari Reader (Apple, 2010); Vivaldi Reader View (2016)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>View › Reader</td>
+<td>Piper Serbian voice</td>
+</tr>
+<tr class="odd">
+<td>C11</td>
+<td><strong>Page in Cyrillic or Latin</strong> in one click</td>
+<td>Neo idea; similar Firefox add-ons exist (name and year to be
+checked)</td>
+<td>1.0</td>
+<td>0.3</td>
+<td>View › Cyrillic/Latin</td>
+<td>purely Serbian feature</td>
+</tr>
+<tr class="even">
+<td>C12</td>
+<td><strong>Command chains</strong></td>
+<td>Vivaldi Command Chains (2021); Amiga ARexx (1990)</td>
+<td>1.1</td>
+<td>0.5</td>
+<td>Settings › Chains</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C13</td>
+<td><strong>Side panel</strong> with sites and Neo programs (Notes,
+Clips, Letter)</td>
+<td>Vivaldi Web Panels (2015); Opera Sidebar (2017)</td>
+<td>1.1</td>
+<td>0.6</td>
+<td>View › Side panel</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C14</td>
+<td><strong>Peek at a link</strong> without a new tab</td>
+<td>Zen Glance (2024); Arc Peek (2023)</td>
+<td>1.1</td>
+<td>0.3</td>
+<td>right-click › Peek</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>C15</td>
+<td><strong>Video pops out</strong> into its own window</td>
+<td>Opera Video Pop-out (2016)</td>
+<td>1.1</td>
+<td>0.3</td>
+<td>right-click on video › Pop out</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>C16</td>
+<td><strong>Whole-page capture</strong> into Clips</td>
+<td>Vivaldi Capture (2016)</td>
+<td>1.1</td>
+<td>0.2</td>
+<td>File › Capture whole page</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="totals">Totals</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Options</th>
+<th>pm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0 (end of roadmap)</td>
+<td>P1-P5, C1-C11 (16)</td>
+<td>~7.0</td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>P6-P11, C12-C16 (11)</td>
+<td>~9.4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-taken">Not taken</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Opera Aria, Brave Leo (AI)</td>
+<td>no AI from a company cloud; the only assistant is Neo Assistant in
+1.2</td>
+</tr>
+<tr class="even">
+<td>Brave Rewards, BAT, crypto wallet</td>
+<td>ads and crypto are not Neo</td>
+</tr>
+<tr class="odd">
+<td>Opera free "VPN", Opera Turbo</td>
+<td>traffic goes through company servers; Tor (P7) and your own
+WireGuard (P11) instead</td>
+</tr>
+<tr class="even">
+<td>Brave Search as default</td>
+<td>has AI answers; Mojeek stays</td>
+</tr>
+<tr class="odd">
+<td>Vivaldi mail, calendar, RSS inside the browser</td>
+<td>Letter, Calendar and the News tile already do that (grow a program,
+don't duplicate)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="privacy-the-neo-way-short">Privacy the Neo way (short)</h2>
+<ul>
+<li>Everything that protects is <strong>on from day one</strong>, no
+account, no company cloud.</li>
+<li><strong>One switch per site</strong> (Shield); Lock shows all
+Browser traffic.</li>
+<li><strong>Win key</strong> shortcuts: Win+Shift+N private window,
+Win+Shift+T Tor window (1.1), Win+Shift+Del forget site, Win+K quick
+commands.</li>
+<li><strong>Never Google by default</strong>, search without AI
+(Mojeek).</li>
+<li>Passwords only in <strong>Keyring</strong>, sync only between your
+own computers.</li>
+<li>Neo DOS: <code>BROWSER SHIELD</code>,
+<code>BROWSER FORGET &lt;site&gt;</code>.</li>
+</ul>
+</body>
+</html>

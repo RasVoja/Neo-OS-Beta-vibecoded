@@ -133,7 +133,14 @@ const PREFS: [Pref; 24] = [
         "snimak snapshot struja power stanje state",
         false,
     ),
-    p(START, ("Prvi koraci (tura)", "First steps (tour)"), "tour", "TOUR, TOUR OFF", "tura tour", false),
+    p(
+        START,
+        ("Ne prikazuj Prvi koraci na startu", "Do not show First steps at the start"),
+        "tour",
+        "TOUR OFF | TOUR ON",
+        "tura tour obilazak dobrodosli welcome prikazuj show tutorijal tutorial",
+        false,
+    ),
     p(START, ("Start skripte", "Start scripts"), "startup", "STARTUP, STARTUP SKIP", "startup skripte scripts", false),
     p(
         SETTINGS,
@@ -223,7 +230,15 @@ fn show(advanced: bool, only: Option<&str>) -> usize {
             println!("{}", tr(p.cat.0, p.cat.1));
             last = p.cat;
         }
-        let now = if p.env.is_empty() { None } else { Some(var_text(p.env).unwrap_or("-")) };
+        let yes_no = if var_text("tour").is_some() { tr("da", "yes") } else { tr("ne", "no") };
+        let now = if p.env == "tour" {
+            // Yes or no, not the word kept in ENVARC:.
+            Some(yes_no.as_str())
+        } else if p.env.is_empty() {
+            None
+        } else {
+            Some(var_text(p.env).unwrap_or("-"))
+        };
         let place = if only.is_some() {
             if p.advanced {
                 tr(" [Napredna podešavanja]", " [Advanced Prefs]")

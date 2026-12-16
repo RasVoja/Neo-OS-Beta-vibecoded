@@ -88,6 +88,34 @@ prozora</td>
 je u <a
 href="FEATURES.sr.html#4-performanse-na-današnjem-hardveru-procena">FEATURES.sr.md,
 odeljak 4</a>. Tvoj izveštaj pretvara ove procene u merenja.</p>
+<h2 id="štampači-i-skeneri-koje-prvo-testiramo">Štampači i skeneri koje
+prvo testiramo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Uređaj</th>
+<th>Šta da probaš</th>
+<th>Od kad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>HP LaserJet MFP M139-M142</strong> (vlasnikov štampač,
+štampa, kopira, skenira)</td>
+<td>štampa preko Wi-Fi-ja i USB-a, ručno obostrano, nivo tonera na
+Traci, skeniranje preko Wi-Fi-ja (eSCL), kopiranje iz Neo-a</td>
+<td>koraci 708 do 711, 751 do 753, 721 (1.0, još nije kodirano)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Drugi HP LaserJet modeli (testeri ovde dopisuju svoj)</td>
+<td>štampa srpske probne strane</td>
+<td>koraci 708 do 711</td>
+</tr>
+</tbody>
+</table>
 <h2 id="imena-test-buildova">Imena test buildova</h2>
 <p>Ime fajla test builda je kratko; iste podatke, ispisane cele,
 pokazuju O sistemu (About) i <code>VER</code>.</p>
@@ -2246,6 +2274,184 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4at-meni-za-start-kao-grub-i-nema-više-windows-a-u-neo-meniju-16-decembar-2026-korak-757">4at.
+Meni za start kao GRUB, i nema više Windows-a u Neo meniju (16. decembar
+2026, korak 757)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut iz Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Uključi računar (Neo prvi) i sačekaj</td>
+<td>Meni za start: okvir sa stavkama, prva u obrnutim bojama (svetla
+traka), <em>"Neo Boing Platinum OS Lite" starts in 10 s.</em> odbrojava;
+posle 10 s Neo se sam pokreće; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Restartuj, pritisni jednom <strong>strelicu dole</strong></td>
+<td>Traka prelazi na <em>Neo, text only</em>; red kaže <em>Count
+stopped: choose with ↑ ↓ and press Enter.</em> i ništa se ne pokreće
+samo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Nekoliko puta <strong>gore</strong>, <strong>dole</strong>,
+<strong>Home</strong>, <strong>End</strong>, pa <strong>Enter</strong>
+na prvoj stavci</td>
+<td>Traka prati tastere (gore sa vrha ide na dno); Enter pokreće stavku
+pod trakom</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restartuj, pritisni <strong>2</strong></td>
+<td>Odmah se pokreće Neo samo tekst (tasteri sa brojevima i dalje
+rade)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Restartuj, strelicama i Enterom izaberi <em>Windows (on this PC's
+disk)</em></td>
+<td>Pokreće se Windows (BitLocker jednom može da traži ključ)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Restartuj, izaberi <em>UEFI firmware settings (BIOS)</em></td>
+<td>Računar se restartuje pravo u ASRock UEFI podešavanja; izađi sa
+<em>Exit without saving</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>U Neu: traka menija › Neo</td>
+<td><strong>Nema više</strong> <em>Restartuj u Windows</em>; na njenom
+mestu <em>Restartuj računar (kroz BIOS)</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Klikni <em>Restartuj računar (kroz BIOS)</em></td>
+<td>Neo DOS pokreće <code>RESTART FULL</code>: računar ide kroz BIOS
+(bez toplog skoka u Neo) i staje u meniju za start iz zadatka 1</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) meni za start sa trakom i odbrojavanjem 10 s
+(slika); 2) strelica dole zaustavlja odbrojavanje; 3) gore, dole, Home,
+End, Enter; 4) taster 2 i dalje pokreće samo tekst; 5) Windows iz
+menija; 6) podešavanja firmvera iz menija; 7) nema <em>Restartuj u
+Windows</em> u Neo meniju; 8) <em>Restartuj računar</em> ide kroz BIOS
+do menija za start.</p>
+<h2
+id="4as-snimanje-stanja-tri-prsta-koja-se-drže-2-sekunde-podešavanja-testerski-sto-12-decembar-2026-koraci-697-698-699-691">4as.
+Snimanje stanja, tri prsta koja se drže 2 sekunde, Podešavanja,
+Testerski sto (12. decembar 2026, koraci 697, 698, 699, 691)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, prvo osvežen sa
+<code>neo-update.tar</code> (S-165) kroz zadatak 13 (Neo meni ›
+<em>Osveži Neo sa fleša</em>). Stanje se piše na Neo particiju
+(<code>DH0:state/</code>). Prvo zapiši BitLocker ključ za oporavak.
+Traje oko 20 minuta. Ista lista je i u Neo-u: <code>TESTER TASKS</code>,
+a <code>TESTER PASS &lt;n&gt;</code> i <code>TESTER EXPORT</code> pišu
+tvoje oznake u Markdown.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ctrl+Alt+Del pritisni kratko i pusti</td>
+<td>Ništa se ne dešava; BOOTLOG salute kaže "let go too soon"</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ctrl+Alt+Del drži 2 do 3 sekunde, pa pusti</td>
+<td>"State saved to DH0:state/...", pa topli restart; posle starta
+"Nastavljaš gde si stao (restart...)"</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Shift + levi Alt + desni Alt drži 2 sekunde</td>
+<td>Isto kao zadatak 2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>SET probni da, CD RAM:, pa Neo meni › Ponovo pokreni Neo</td>
+<td>Posle restarta SET pokazuje probni = da, a prompt je na RAM:</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>STATE</td>
+<td>Automatski snimak na svakih 5 minuta, spisak snimaka u
+DH0:state/</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>STATE AUTO 1, sačekaj 2 minuta, ugasi struju dugmetom, pa upali</td>
+<td>"Nastavljaš gde si stao (automatski snimak...)" i "Posle nestanka
+struje"</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo meni › Laku noć, pa upali</td>
+<td>Čist start: nema reda "Nastavljaš gde si stao"</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Levi Shift + desni Shift + Esc</td>
+<td>Tvrdi reset odmah, ništa se ne snima (izlaz u nuždi)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Neo meni › Podešavanja</td>
+<td>Neo DOS pokazuje PREFS: izgled, zvuk, mreža, jezik, efekti,
+pristupačnost, start</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>PREFS ADVANCED, pa PREFS FIND zvuk</td>
+<td>Napredna podešavanja sa tvrdim resetom (RESTART FULL) i RAD: kao
+eksperiment; pretraga nalazi Zvuk</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>TESTER, TESTER TASKS, TESTER PASS 1, TESTER EXPORT</td>
+<td>Lista ovih zadataka; fajl tester-results.md na stiku (USB0:) ili
+DH0:</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>TESTER REPORT probna prijava</td>
+<td>Fajl neo-bug-report.md sa krajem boot loga</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>INSTALL UPDATE FLASH (Neo meni › Osveži Neo sa fleša)</td>
+<td>Instalirani Neo dobija S-165 bez brisanja tvojih fajlova</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) kratko Ctrl+Alt+Del ne radi ništa; 2)
+Ctrl+Alt+Del držan: stanje sačuvano, topli restart, nastavljaš (slika);
+3) Shift+Alt+Alt držan; 4) SET i CD se vraćaju posle Restarta; 5) STATE;
+6) nestanak struje: nazad na poslednji snimak (slika); 7) Laku noć: čist
+start; 8) Shift+Shift+Esc odmah; 9) Neo meni › Podešavanja; 10) PREFS
+ADVANCED, PREFS FIND; 11) TESTER, EXPORT; 12) TESTER REPORT; 13) INSTALL
+UPDATE FLASH.</p>
+<h2
 id="4ar-popravke-iz-testa-s-163-i-osvežavanje-iz-neo-menija-12-decembar-2026">4ar.
 Popravke iz testa S-163 i osvežavanje iz Neo menija (12. decembar
 2026)</h2>
@@ -2577,8 +2783,8 @@ provereno na Windowsu 10 ni 11: slikaj svaki red molim te.</strong>
 </tr>
 <tr class="odd">
 <td>13</td>
-<td>Nazad u Neu: <code>DUALBOOT WINDOWS</code> (ili Neo › <em>Restartuj
-u Windows</em>)</td>
+<td>Nazad u Neu: <code>DUALBOOT WINDOWS</code> u Neo DOS-u (od koraka
+757 više nije u Neo meniju; Windows je stavka menija za start)</td>
 <td><em>Sledeći start jednom: Windows</em>; računar jednom startuje
 Windows, pa je Neo opet prvi</td>
 </tr>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Šta je u kutiji: NBPOS prema osnovnoj instalaciji Windows 11,
+macOS-a i Ubuntu-a</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="šta-je-u-kutiji-nbpos-prema-osnovnoj-instalaciji-windows-11-macos-a-i-ubuntu-a">Šta
+je u kutiji: NBPOS prema osnovnoj instalaciji Windows 11, macOS-a i
+Ubuntu-a</h1>
+<p><a href="../html-en/IN-THE-BOX.html">English</a> · <strong>Srpski</strong> ·
+Dodato 12. decembra 2026.</p>
+<p>Vlasnik je tražio jednu tabelu <strong>svih alata koji dolaze u
+kutiji</strong> sa NBPOS-om, naspram onoga što <strong>osnovna
+instalacija</strong> tri velika sistema daje prvog dana, pre nego što
+bilo šta preuzmete. Ova strana raste iz <a
+href="COMPARISON.sr.html">COMPARISON.sr.md</a>, koja ocenjuje iste sisteme
+u osam kategorija.</p>
+<h2 id="kako-čitati-ovu-stranu">Kako čitati ovu stranu</h2>
+<ul>
+<li><strong>Konkurenti, provereno 12. decembra 2026:</strong> Windows 11
+verzija 25H2, macOS 27 Golden Gate, Ubuntu 26.04 LTS (Desktop). Računa
+se samo ono što dolazi sa sistemom, ne ono što se kasnije preuzima.</li>
+<li><strong>Svaka tvrdnja o konkurentu ima izvor</strong> u uglastim
+zagradama, na primer [W1]; spisak je na kraju. Tvrdnje za koje nismo
+mogli da pročitamo zvaničan izvor označene su
+<em><strong>proveriti</strong></em>. <strong>Red sa oznakom
+<em>proveriti</em> ne ide u promo</strong> dok ga neko ne potvrdi na
+stranici samog proizvođača.</li>
+<li><strong>NBPOS kolone su plan</strong>, podeljen po verzijama:
+<strong>1.0</strong>, <strong>1.1</strong> i <strong>1.2</strong>.
+"Isto" znači da verzija zadržava ono što ima kolona levo od nje.
+Današnji NBPOS Lite je rana verzija (prvi sto, Neo DOS, mali alati,
+instaler, testiran u QEMU-u i na jednom pravom računaru); vidi <a
+href="STATUS.sr.html">STATUS.sr.md</a>. Gde nešto već radi danas, u polju
+piše <strong>(radi danas)</strong>.</li>
+<li>Ova strana ne dodaje nove korake u roadmap. Brojevi koraka upućuju
+na <a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a> i <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>.</li>
+</ul>
+<h2 id="1-programi-u-kutiji">1. Programi u kutiji</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Posao</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Veb pregledač</td>
+<td>Vidik, pregledač (WebKit), privatnost, kartice koje spavaju,
+ćirilica/latinica jednim klikom (koraci 700 do 703)</td>
+<td>+ Tor prozor, kontejneri, odbrana na ulazu sa Karantinom (704 do
+707)</td>
+<td>Tri pogona: WebKit, pa Gecko, pa Chromium</td>
+<td>Microsoft Edge, Bing kao podrazumevana pretraga [W7]</td>
+<td>Safari [M1]; podrazumevana pretraga <em>proveriti</em></td>
+<td>Firefox <em>proveriti</em> (Ubuntu navodi Firefox među aplikacijama,
+ne kao unapred instaliran [U3])</td>
+</tr>
+<tr class="even">
+<td>Podrazumevana pretraga</td>
+<td>Mojeek, bez AI odgovora; DuckDuckGo NoAI na jedan klik</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Bing [W7]</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Pošta</td>
+<td>Pismo</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Outlook (novi) [W2]; stari Mail i Calendar ugašeni 31. 12. 2024.
+[W1]</td>
+<td>Mail [M1]</td>
+<td>Thunderbird u punom skupu [U1]</td>
+</tr>
+<tr class="even">
+<td>Pisanje, tabele, slajdovi</td>
+<td>Pero, Abakus, Platno i Pozornica</td>
+<td>+ Pero čita i piše podskup ODT i DOCX; LibreOffice kao opcioni paket
+(spisak kandidata za 1.1)</td>
+<td>Isto</td>
+<td>Notepad [W2]; WordPad uklonjen u 24H2 [W3]; aplikacija Microsoft 365
+Copilot (MicrosoftOfficeHub) [W2]</td>
+<td>Pages, Numbers, Keynote, TextEdit (neke možda iz App Store-a)
+[M1]</td>
+<td>LibreOffice u punom skupu [U1]</td>
+</tr>
+<tr class="odd">
+<td>PDF i e-knjige</td>
+<td>Listaj (PDF, EPUB, stripovi)</td>
+<td>Isto</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td>Preview, Books [M1]</td>
+<td>Papers [U1]</td>
+</tr>
+<tr class="even">
+<td>Fotografije</td>
+<td>Album (osnova gThumb) i NeoPhoto (GIMP, Inkscape) u Linux kutiji sa
+Neo izgledom (723 do 727)</td>
+<td>+ nativni Neo izgled (728)</td>
+<td>Isto</td>
+<td>Photos, Paint [W2]</td>
+<td>Photos, Preview, Photo Booth, Image Playground [M1]</td>
+<td>Image Viewer (Loupe) [U1]</td>
+</tr>
+<tr class="odd">
+<td>Montaža videa</td>
+<td>NeoFilm (osnova Kdenlive)</td>
+<td>+ nativni izgled (728)</td>
+<td>Isto</td>
+<td>Clipchamp [W2]</td>
+<td>iMovie (možda iz App Store-a) [M1]</td>
+<td>nije nađeno, <em>proveriti</em></td>
+</tr>
+<tr class="even">
+<td>Muzika i zvuk</td>
+<td>Gramofon sa traker režimom, Talas, Bubnjevi</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Media Player, Sound Recorder [W2]</td>
+<td>Music, GarageBand, Voice Memos [M1]</td>
+<td>Rhythmbox u punom skupu [U1]</td>
+</tr>
+<tr class="odd">
+<td>Video plejer</td>
+<td>Bioskop (mpv)</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Media Player [W2]</td>
+<td>QuickTime Player, TV [M1]</td>
+<td>Showtime u punom skupu [U1]</td>
+</tr>
+<tr class="even">
+<td>Snimak ekrana</td>
+<td><code>GRAB</code>, <code>RECORD</code> <strong>(radi
+danas)</strong></td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Snipping Tool (ScreenSketch) [W2]</td>
+<td>Screenshot [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Rezervna kopija</td>
+<td>Vremeplov na vaš disk, sa pregledom pre vraćanja</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Windows Backup (na OneDrive), File History, tačke vraćanja [W4]</td>
+<td>Time Machine <em>proveriti</em> (nije u spisku aplikacija, nalazi se
+u Podešavanjima)</td>
+<td>Déjà Dup u punom skupu [U1]</td>
+</tr>
+<tr class="even">
+<td>Lozinke</td>
+<td>Ključar (KeePassXC format)</td>
+<td>Isto</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td>Passwords [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Kalendar, kontakti, beleške</td>
+<td>Rokovnik; DreamCatcher (mapa uma, beleške)</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Outlook, To Do, Sticky Notes [W2]</td>
+<td>Calendar, Contacts, Notes, Stickies, Reminders, Freeform [M1]</td>
+<td>GNOME Calendar u punom skupu [U1]</td>
+</tr>
+<tr class="even">
+<td>Mape</td>
+<td>Mapa, bez interneta (OpenStreetMap)</td>
+<td>Isto</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td>Maps [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Prevod</td>
+<td>Otvoreni prevod desnim klikom, bez interneta</td>
+<td>Isto</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td>Sistemski prevod; srpski nije u spisku [M3]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="even">
+<td>Asistent (AI)</td>
+<td>nema, po pravilu</td>
+<td>nema</td>
+<td>Pitaj Neo: otvoreni model na vašem računaru, isključen dok ga ne
+uključite (668 do 672)</td>
+<td>Copilot unapred instaliran [W2]</td>
+<td>Apple Intelligence, Image Playground [M1]; srpski nije među jezicima
+[M3]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Pozivi i ćaskanje</td>
+<td>Sastanak (Jitsi), Razgovor na lokalnoj mreži bez naloga</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Teams [W2]</td>
+<td>FaceTime, Messages, Phone [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="even">
+<td>Igre i retro</td>
+<td>Arkada (MAME, DOSBox, ScummVM, RetroArch), Školsko zvono, Open Games
+Pack u Linux kutiji</td>
+<td>+ nativni portovi otvorenih igara (566 do 571)</td>
+<td>Isto</td>
+<td>Solitaire Collection, Xbox aplikacija [W2]</td>
+<td>Chess, Apple Games [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Učenje programiranja</td>
+<td>Neo BASIC, Neo DOS <strong>(Neo DOS radi danas)</strong></td>
+<td>+ Application SDK</td>
+<td>+ asembler gde merenje pokaže korist (695)</td>
+<td>Windows Terminal [W2]</td>
+<td>Terminal, Script Editor, Automator, Shortcuts [M1]</td>
+<td>Terminal (Ptyxis) [U1]</td>
+</tr>
+<tr class="even">
+<td>Nadzor sistema</td>
+<td>Domar, Merač <strong>(Merač radi danas)</strong></td>
+<td>+ kartica Brzina u Meraču (662)</td>
+<td>Isto</td>
+<td>Task Manager <em>proveriti</em></td>
+<td>Activity Monitor [M1]</td>
+<td>Resources, Sysprof [U1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-privatnost-i-bezbednost-prvog-dana">2. Privatnost i bezbednost
+prvog dana</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tačka</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Onlajn nalog za podešavanje</td>
+<td>nikad</td>
+<td>nikad</td>
+<td>nikad</td>
+<td>Home i Pro za ličnu upotrebu traže internet i Microsoft nalog
+[W1]</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="even">
+<td>Šifrovanje diska</td>
+<td>Trezor (šifrovana fascikla), zaključavanje fascikle (fscrypt)</td>
+<td>+ ključevi u TPM čipu, otisak prsta, FIDO2 (641)</td>
+<td>Isto</td>
+<td>Automatsko šifrovanje uređaja se aktivira tek posle prijave
+Microsoft ili Entra nalogom, ne sa lokalnim nalogom [W5]</td>
+<td>Podaci na Apple silicon računarima su automatski šifrovani;
+FileVault dodaje sloj [M4]</td>
+<td>Šifrovanje celog diska preko TPM-a, opciono pri instalaciji
+[U1]</td>
+</tr>
+<tr class="odd">
+<td>Zaštitni zid i odlazni saobraćaj</td>
+<td>Brava: prava po programu, dnevnik odlaznog saobraćaja</td>
+<td>+ WireGuard VPN, isključen podrazumevano (706)</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td>Ugrađen zaštitni zid; podrazumevano stanje <em>proveriti</em>
+[M5]</td>
+<td>ufw je na početku isključen [U2]</td>
+</tr>
+<tr class="even">
+<td>Zlonamerni programi</td>
+<td>potpisan sistem samo za čitanje, kartica dozvola pre prvog
+pokretanja</td>
+<td>+ Karantin za preuzimanja sa ClamAV-om (707)</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Podaci o korišćenju koji se šalju</td>
+<td>ništa u pozadini bez vašeg "da"</td>
+<td>Isto</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+<td>Ubuntu Insights, samo uz pristanak [U1]</td>
+</tr>
+<tr class="even">
+<td>AI u oblaku</td>
+<td>nema</td>
+<td>nema</td>
+<td>nema; asistent radi na vašem računaru</td>
+<td>Copilot unapred instaliran [W2]</td>
+<td>Apple Intelligence [M1]; gde radi <em>proveriti</em></td>
+<td>nije nađeno, <em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Uklanjanje unapred instaliranog</td>
+<td>svaki program može da se ukloni</td>
+<td>Isto</td>
+<td>Isto</td>
+<td>Pravilo za uklanjanje Store aplikacija, samo Enterprise i Education
+25H2 [W2]</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-uređaji-i-hardver">3. Uređaji i hardver</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tačka</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Procesori</td>
+<td>x86_64 (referenca AMD Zen 2 i Intel 10. generacije); ARM: Raspberry
+Pi 5 kao cilj, <strong>netestirano na pravim pločama</strong></td>
+<td>+ podešeno za jake AMD, Intel i ARM procesore (658 do 662)</td>
+<td>Isto</td>
+<td>64-bitni, 2 jezgra, 1 GHz, 4 GB RAM, 64 GB disk, UEFI Secure Boot,
+TPM 2.0 [W1]</td>
+<td>Navedeni su samo Mac računari sa Apple silicon čipom [M2]</td>
+<td>x86_64 i zvanični opšti ARM64 desktop ISO; prva podrška za
+Snapdragon X Elite; slike za Raspberry Pi [U1]</td>
+</tr>
+<tr class="even">
+<td>Stariji i noviji hardver</td>
+<td>savremeni PC, USB 3, NVMe, SATA <strong>(USB, NVMe i SATA rade
+danas)</strong></td>
+<td>2000 do 2027: USB 1 i 2, starije grafičke i mrežne kartice,
+FireWire, diskete, serijski portovi, Thunderbolt, laptopovi (635 do
+654)</td>
+<td>Isto</td>
+<td>Vidi zahteve [W1]</td>
+<td>Vidi spisak [M2]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Mreža</td>
+<td>LAN i Wi-Fi (625, prvi deo kodiran)</td>
+<td>+ starije žične i Wi-Fi kartice (650, 651)</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+<td>Instaler nudi Wi-Fi drajvere trećih strana [U1]</td>
+</tr>
+<tr class="even">
+<td>Štampači i skeneri</td>
+<td>štampači (<em>plan, korake potvrditi</em>)</td>
+<td>+ skeneri bez drajvera, eSCL i WSD (647)</td>
+<td>Isto</td>
+<td><em>proveriti</em></td>
+<td>Print Center, Image Capture [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="odd">
+<td>Telefon</td>
+<td>fajlovi sa telefona kablom i Bluetooth-om (729, plan)</td>
+<td>+ razmena preko KDE Connect-a (730)</td>
+<td>Isto</td>
+<td>Phone Link <em>proveriti</em></td>
+<td>iPhone Mirroring, Phone [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="even">
+<td>VR i mešovita stvarnost</td>
+<td>nema</td>
+<td>nema</td>
+<td>OpenXR preko Monado-a (663 do 667)</td>
+<td>Windows Mixed Reality uklonjen u 24H2 [W3]</td>
+<td><em>proveriti</em></td>
+<td><em>proveriti</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-pomoć-uputstva-i-jezik">4. Pomoć, uputstva i jezik</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tačka</th>
+<th>NBPOS 1.0</th>
+<th>NBPOS 1.1</th>
+<th>NBPOS 1.2</th>
+<th>Windows 11</th>
+<th>macOS 27</th>
+<th>Ubuntu 26.04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pomoć</td>
+<td>program Pomoć, F1, slike pravog ekrana, strane <em>Ako dolazite
+sa…</em>, bez interneta; beta priručnik u HTML-u i PDF-u <strong>(radi
+danas)</strong></td>
+<td>+ uputstva za svaki program na srpskom i engleskom</td>
+<td>Isto</td>
+<td>pretraga na traci zadataka, aplikacija <em>Get Help</em>,
+support.microsoft.com [W8]</td>
+<td>aplikacija Tips [M1]; macOS User Guide na mreži [M1]</td>
+<td><em>proveriti</em></td>
+</tr>
+<tr class="even">
+<td>Srpski</td>
+<td>latinica i ćirilica svuda, srpski rasporedi tastature
+<strong>(rasporedi rade danas)</strong></td>
+<td>Isto</td>
+<td>+ promena jezika uživo za svaki otvoren prozor</td>
+<td>Srpski (latinica) pun jezički paket, srpski (ćirilica) kao paket
+interfejsa [W6]</td>
+<td>Apple-ov spisak sistemskih jezika za macOS 27 navodi hrvatski, ali
+ne i srpski; srpski rasporedi tastature (latinica i ćirilica) postoje
+[M3]; korisnici iPhone-a su vlasniku 12. decembra 2026. potvrdili da iOS
+nudi srpski, pa ovo ne ide u promo dok se ne proveri na Mac-u</td>
+<td><em>proveriti</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="šta-sme-u-promo">Šta sme u promo</h2>
+<p><strong>Samo redovi sa izvorom.</strong> Na primer, danas sa izvorom
+možemo da kažemo:</p>
+<ul>
+<li>NBPOS nikad ne traži onlajn nalog; Windows 11 Home i Pro za ličnu
+upotrebu traže [W1].</li>
+<li>NBPOS nema AI u oblaku; Windows 11 dolazi sa Copilot-om [W2].</li>
+<li>NBPOS 1.2 planira VR preko otvorenog OpenXR-a; Windows 11 je uklonio
+Windows Mixed Reality u 24H2 [W3].</li>
+</ul>
+<p><strong>Izbačeno iz promoa 12. decembra 2026:</strong> rečenica o
+srpskom u macOS-u, jer vlasnik vidi srpski na iOS-u; vraća se tek kad
+neko proveri na pravom Mac-u.</p>
+<p><strong>Još ne za promo:</strong> svako polje <em>proveriti</em> i
+svako NBPOS polje koje je plan. Uz svaku NBPOS funkciju koja nema oznaku
+<strong>(radi danas)</strong> napisati "planirano za 1.0" (ili 1.1,
+1.2).</p>
+<h2 id="izvori-pročitano-12-decembra-2026">Izvori (pročitano 12.
+decembra 2026)</h2>
+<p>Isti izvori kao u engleskoj verziji (<a
+href="../html-en/IN-THE-BOX.html">IN-THE-BOX.md</a>, odeljak Sources):</p>
+<ul>
+<li>[W1] Microsoft, <em>Windows 11 Specs and System Requirements</em>,
+<a
+href="https://www.microsoft.com/en-us/windows/windows-11-specifications">https://www.microsoft.com/en-us/windows/windows-11-specifications</a></li>
+<li>[W2] Microsoft, <em>Policy-Based Removal of Pre-installed Microsoft
+Store Apps</em> (Windows 11 25H2), <a
+href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/08/policy-based-removal-of-pre-installed-microsoft-store-apps">https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/08/policy-based-removal-of-pre-installed-microsoft-store-apps</a></li>
+<li>[W3] Microsoft Learn, <em>Features and functionality removed in
+Windows client</em>, <a
+href="https://learn.microsoft.com/en-us/windows/whats-new/removed-features">https://learn.microsoft.com/en-us/windows/whats-new/removed-features</a></li>
+<li>[W4] Microsoft, <em>Backup, restore, and recovery in Windows</em>,
+<a
+href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows">https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-restore-and-recovery-in-windows</a></li>
+<li>[W5] Microsoft Learn, <em>BitLocker drive encryption in Windows 11
+for OEMs</em>, <a
+href="https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-bitlocker">https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-bitlocker</a></li>
+<li>[W6] Microsoft Learn, <em>Available Language Packs for Windows</em>,
+<a
+href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/available-language-packs-for-windows?view=windows-11">https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/available-language-packs-for-windows?view=windows-11</a></li>
+<li>[W7] Microsoft, <em>Change your default search engine in Microsoft
+Edge</em>, <a
+href="https://support.microsoft.com/en-us/edge/change-your-default-search-engine-in-microsoft-edge">https://support.microsoft.com/en-us/edge/change-your-default-search-engine-in-microsoft-edge</a></li>
+<li>[W8] Microsoft, <em>How to get help in Windows</em>, <a
+href="https://support.microsoft.com/en-us/windows/how-to-get-help-in-windows-711b6492-0435-0038-8706-7c6b0feb200a">https://support.microsoft.com/en-us/windows/how-to-get-help-in-windows-711b6492-0435-0038-8706-7c6b0feb200a</a></li>
+<li>[M1] Apple, <em>Apps included on your Mac</em> (vodič za macOS 27),
+<a
+href="https://support.apple.com/guide/mac-help/mchl110b00b7">https://support.apple.com/guide/mac-help/mchl110b00b7</a></li>
+<li>[M2] Apple, <em>macOS 27 Golden Gate is compatible with these
+computers</em>, <a
+href="https://support.apple.com/en-us/127255">https://support.apple.com/en-us/127255</a></li>
+<li>[M3] Apple, <em>macOS Feature Availability</em>, <a
+href="https://www.apple.com/ph/macos/feature-availability/">https://www.apple.com/ph/macos/feature-availability/</a></li>
+<li>[M4] Apple, <em>Protect data on your Mac with FileVault</em>, <a
+href="https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac">https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac</a></li>
+<li>[M5] Apple, <em>Block connections to your Mac with a firewall</em>,
+<a
+href="https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac">https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac</a></li>
+<li>[U1] Canonical, <em>Ubuntu 26.04 LTS summary for LTS users</em>
+(napomene uz izdanje), <a
+href="https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/">https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/</a>
+. "Pun skup" su aplikacije za koje napomene kažu da su izostavljene iz
+minimalnog skupa (Thunderbird, LibreOffice, Rhythmbox, GNOME Calendar,
+Showtime, Déjà Dup); koji od dva izbora u instaleru je podrazumevan,
+<em>proveriti</em>.</li>
+<li>[U2] Canonical, <em>Firewalls</em> (dokumentacija za Ubuntu Server),
+<a
+href="https://ubuntu.com/server/docs/how-to/security/firewalls/">https://ubuntu.com/server/docs/how-to/security/firewalls/</a></li>
+<li>[U3] Canonical, <em>Ubuntu Desktop</em>, <a
+href="https://ubuntu.com/desktop">https://ubuntu.com/desktop</a></li>
+</ul>
+<p>Vidi i: <a href="COMPARISON.sr.html">COMPARISON.sr.md</a>, <a
+href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>.</p>
+</body>
+</html>
