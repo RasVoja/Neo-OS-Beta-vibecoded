@@ -106,6 +106,8 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 
 > **Svaka ideja ima svoje mesto, u pravo vreme i sa pravim alatom.**
 
+> **Uči sa tobom, ne umesto tebe.** (Mozak, [docs/BRAIN.sr.md](docs/BRAIN.sr.md))
+
 - *Samo otvori kutiju s alatom i radi.*
 - *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
 - *Majstor za sve.* (jedan sistem za poštu, školu, video, muziku, igre i retro)
@@ -220,6 +222,12 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 > ***OS sa kojim učiš praveći.***
 
 Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (1.0), puna uputstva (1.1) i interaktivni tutorijali u programima (1.2). Za zajedničko učenje ne treba nalog ni oblak: **Razgovor**, **DreamCatcher** table, **Pero zajedno** i **Školska klupa** rade na kućnoj ili školskoj mreži, pa rad dece ostaje u učionici. Plan po verzijama, sa scenarijom videa i time kako se uklapaju chat, zajednički rad i deljenje fajlova: [docs/LEARNING.sr.md](docs/LEARNING.sr.md). Gde piše *Plan*, još nije kodirano.
+
+## Mozak
+
+> ***Uči sa tobom, ne umesto tebe.***
+
+**Mozak** pamti i povezuje tvoje projekte, ljude, fajlove i ono što već znaš, na tvom računaru, bez naloga i bez oblaka. Pokaže ti kako se radi sve do klika, posao uradi tek kad potvrdiš njegov plan, i uči te lestvicom pomoći (nagoveštaj, objašnjenje, primer, rešenje) umesto da deli gotove odgovore. *Šta znam o tebi* pokazuje sve što pamti, sa dugmetom **Zaboravi ovo** na svakoj stavci. Pamćenje i pravila stižu u 1.1 bez AI modela; slobodan govor u 1.2 samo preko Neo asistenta, otvorenog modela na tvom računaru. Nijedan model iz oblaka neke kompanije nije ugrađen. Plan: [docs/BRAIN.sr.md](docs/BRAIN.sr.md).
 
 ## Planovi i liste mogućnosti
 

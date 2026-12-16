@@ -601,6 +601,62 @@ u običnom prozoru sa oštrim pikselima, Neo + Enter za ceo ekran (E-UAE
 V, kačenje, nikad lozinke.</li>
 <li>Koraci kodiranja 215 do 221, oko 9 čovek-meseci.</li>
 </ul>
+<p><strong>Još iz MorphOS-a 3.x i BasicWorks-a</strong> (dodato 16.
+decembra 2026; vlasnik je tražio da učimo od PageBasics-a i CellBasics-a
+i da pročitamo release notes svih izdanja MorphOS-a; detalji, zasluge i
+srpski aspekt u <a href="MORPHOS.sr.html">MORPHOS.sr.md</a>, M8 do
+M16)</p>
+<ul>
+<li><strong>Pravopis u svakom polju za tekst [lite]:</strong> srpski na
+oba pisma, ekavica i ijekavica, engleski UK i US, u svakom Neo Kit
+polju; Uređivanje › Pravopis (F7), Podešavanja › Jezik i pravopis.
+Inspirisano: MUI provera pravopisa (MorphOS 3.12), Hunspell (2002).</li>
+<li><strong>Alati za stranu u Quill-u [lite]:</strong> sadržaj,
+obeleživači, unakrsne reference, komentari, fusnote, birač simbola i
+emodžija, boje iz dokumenta, šablon <em>Zvanični dopis</em>; meni
+Umetni. Inspirisano: PageBasics (MorphOS, 2026), Wordsworth (Amiga, rane
+1990-e).</li>
+<li><strong>Tablica [lite]:</strong> DreamCatcher tabele dobijaju prikaz
+tablice sa formulama kompatibilnim sa Excel-om (IronCalc, Rust), valuta
+u dinarima, CSV i XLSX, <em>Otvori u Abakusu</em>; sopstvena stavka
+<em>Tablica</em> u start meniju. Inspirisano: CellBasics (MorphOS,
+2026), MUIbase (Amiga, 1990-e).</li>
+<li><strong>Pretraga Podešavanja i <em>Podešavanja za ovo…</em>
+[lite]</strong>, <strong>zdravlje diska i <em>Upiši na USB stik…</em>
+[lite]</strong> u Domaru i Ormaru Pro, <strong>beleške uz fajlove
+[lite]</strong> (Amiga <code>FILENOTE</code>) u Ormaru Pro, i
+<strong>Generalka</strong>, svako četvrto izdanje Obnove samo sa
+popravkama (po uzoru na MorphOS 3.22, 2026).</li>
+<li>U 1.1: Quill i Tablica nativno otvaraju i snimaju DOCX, ODT, RTF,
+XLSX i ODS (korak 766); kontakti i kalendari kroz CardDAV i CalDAV
+(korak 767).</li>
+<li><strong>OS funkcije iz cele istorije MorphOS-a</strong> (M17 do
+M24): <strong>zaključan ekran</strong> sa lozinkom na Win+Shift+L, Win+L
+ostaje za izglede (MorphOS 3.4, Windows XP), <strong>pauziraj
+program</strong> (<code>FREEZE</code>, MorphOS 2.1), <strong>skripte za
+događaje</strong> u <code>S:</code> (MorphOS 3.4), <strong>svaki tekst
+na ekranu se kopira</strong> (MorphOS 3.4), <strong>arhive kao
+fascikle</strong> u Ormaru Pro (Ambient, MorphOS 2.0; xadmaster, 1998),
+<strong><code>neo:</code> linkovi</strong> ka stranama Podešavanja i
+fasciklama (MorphOS 2.7); u 1.1 <strong>jedna tastatura i miš za dva
+računara</strong> sa Wake-on-LAN (Synergy na MorphOS-u 3.6) i
+<strong>snimač makroa</strong> (Scribble, MorphOS 3.8).</li>
+<li><strong>Neo DOS komande i sistemska rešenja iz MorphOS-a:</strong>
+<code>HASH</code> (provera SHA256 ISO-a u samom Neu),
+<code>TIMEIT</code>, <code>NEWER</code>, <code>PATHPART</code>,
+<code>TEE</code>, <code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code>, <code>WAITFOR</code>, <code>BATTERY</code>,
+<code>NETSTAT</code>, <code>QUOTE</code> (<a
+href="NEO-DOS.sr.html">NEO-DOS.sr.md</a> D12 do D19), TLSF alokator u
+Tvrđavi (MorphOS 2.0), i u 1.1 jedan interfejs za senzore
+(<code>sensors.library</code>, MorphOS 3.2).</li>
+<li>Koraci kodiranja 759 do 765, 768 do 773, 776 i 777 (1.0, oko 18
+čovek-meseci), 766, 767, 774, 775, 778 i 786 udaljeni sto sa VNC
+serverom i RDP klijentom (1.1, oko 16,5 čovek-meseci). Vlasnik ih je sve
+usvojio 16. decembra 2026; gde koji ide u rasporedu kodiranja piše u <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>. Samo dokumentacija, ništa nije
+kodirano.</li>
+</ul>
 <p><strong>Jedan izgled, jedan kit</strong> (dodato 28. novembra 2026;
 detalji i zasluge u <a
 href="LOOK-AND-KIT.sr.html">LOOK-AND-KIT.sr.md</a>)</p>
@@ -1943,6 +1999,40 @@ testom</td>
 (1993), CellWriter (2007), HP-150 (1983), <code>fortune</code> (Unix V7,
 1979), Talking Moose (Mac, 1986), AmigaOS Exec u 68000 asembleru
 (1985).</em></p>
+<h2
+id="3f-mozak-uči-sa-tobom-ne-umesto-tebe-dodato-16-decembra-2026">3f.
+Mozak: uči sa tobom, ne umesto tebe (dodato 16. decembra 2026)</h2>
+<p>Plan, samo dokumentacija, ništa nije kodirano; koraci se dogovaraju.
+Cela strana: <a href="BRAIN.sr.html">BRAIN.sr.md</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Šta se dodaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1</td>
+<td><strong>Mozak</strong> (pamćenje i pravila, bez AI modela): pamti
+tvoje projekte, ljude, fajlove, navike i nivo; <em>Neo, uradi …</em> sa
+planom koji prvo potvrdiš; <em>Pokaži mi kako</em> sve do klika; radi sa
+programima preko DreamCatcher-a; <em>Šta znam o tebi</em> i
+<strong>Zaboravi ovo</strong>; šifrovan Mozak koji ostaje tvoj; lestvica
+pomoći protiv „truljenja mozga” (Prvo ti, Nagoveštaj › Objašnjenje ›
+Primer › Rešenje, bez nizova dana)</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>Mozak slobodno i glasom govori samo preko Neo asistenta, otvorenog
+modela na tvom računaru, podrazumevano isključenog (koraci 668 do 672).
+Nema modela iz oblaka neke kompanije, po pravilu</td>
+</tr>
+</tbody>
+</table>
+<p><em>Inspirisano (nekoliko): ARexx (Amiga, 1987), Apple Guide (Mac OS
+7.5, 1994), TheBrain (Windows, 1998), Lajtnerova kutija (1972),
+SuperMemo (1987), Plan 9 razvodnik (1992).</em></p>
 <h2 id="4-performanse-na-današnjem-hardveru-procena">4. Performanse na
 današnjem hardveru (procena)</h2>
 <p>NBPOS Lite pravi se za x86_64 i ARM (AArch64) računare koji postoje
@@ -2150,7 +2240,8 @@ href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a>).</li>
 OS</em> (sitnim slovima, u planu uz komad platine, <a
 href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>); na dobrodošlici pri
 prvom pokretanju, u O sistemu i na kraju videa. Moto <em>Svaka ideja ima
-svoje mesto</em> ostaje uz DreamCatcher.</li>
+svoje mesto</em> ostaje uz DreamCatcher; <em>Uči sa tobom, ne umesto
+tebe</em> pripada Mozgu (<a href="BRAIN.sr.html">BRAIN.sr.md</a>).</li>
 <li>Uz Grim Reaper (dodato 2. decembra 2026): <em>Brz. Bezbedan. Radi.
 (Osim ako te ne uhvati Grim Reaper, a i tada ode samo taj jedan
 program.)</em> Na engleskom: <em>Fast. Safe. Works. (Unless you catch a
@@ -2200,6 +2291,7 @@ href="MULTI-MONITOR.sr.html">MULTI-MONITOR.sr.md</a> · <a
 href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a> · <a
 href="PLAN9.sr.html">PLAN9.sr.md</a> · <a
 href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a> · <a
+href="BRAIN.sr.html">BRAIN.sr.md</a> · <a
 href="TOGETHER.sr.html">TOGETHER.sr.md</a> · <a
 href="EVERYDAY-APPS.sr.html">EVERYDAY-APPS.sr.md</a> · <a
 href="WRITE-SEND-TALK.sr.html">WRITE-SEND-TALK.sr.md</a> · <a
