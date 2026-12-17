@@ -237,3 +237,12 @@ Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.m
 | 773 | `neo:` linkovi otkucani sami ili sa `OPEN`: `neo:prefs/<reč>`, `neo:dos/<naredba>` (`+` i `%20` za razmak), `neo:folder/<disk:putanja>`, `neo:help/<tema>`; `LINK <naredba>`, `LINK PREFS <reč>`, `LINK FOLDER <putanja>` prave link; Neo › *Alati › Napravi link (LINK)* | *Kopiraj link* u Podešavanjima i Ormaru (klipbord), linkovi na klik u Quill-u i Pismu |
 
 Inspirisano: MorphOS 2.0 do 3.20 (2008 do 2025), AmigaDOS 3.1 `PATHPART`, `REQUESTSTRING`, `REQUESTCHOICE` (1994), Unix `tee` (1974) i `time` (1971), Windows `ms-settings:` linkovi (2015).
+
+## Kod: koraci 762 i 764 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 762 | `PREFS <reči>`: svaka reč mora da se poklopi, na srpskom ili engleskom, sa ili bez č ć š ž đ; 30 reči drugih sistema (Windows *control panel*, *wallpaper*, *ease of access*, Mac *appearance*, *universal access*, AmigaOS *screenmode*, *locale*, *wbstartup*, srpski Windows *pozadina*, *bežična* ...) kažu koju Neo reč znače; linkovi `neo:prefs/<reč>` (korak 773) su direktni linkovi | Polje za pretragu u grafičkom prozoru Podešavanja (Neo Kit, koraci 617 do 619), *Podešavanja za ovo…* u meniju desnog klika |
+| 764 | `FILENOTE <fajl> "<beleška>"`, `FILENOTE <fajl>`, `FILENOTE <fajl> ""`, `FILENOTE LIST`, `FILENOTE FIND <reč>`; `DIR` pokazuje belešku ispod fajla; čuva se u `DH0:filenotes` | Pravi prošireni atribut u diskfs-u (beleška još ne prati `COPY` ni `RENAME`), kolona Beleška i *Skriveni fajlovi* u Ormaru Pro (još nije kodiran) |
+
+Inspirisano: FILENOTE (AmigaDOS, 1985), kolona Comment u Ambient-u (MorphOS), pretraga Windows Settings (2015) i macOS System Settings (2022). Test lista: REAL-PC-TEST 4bi.

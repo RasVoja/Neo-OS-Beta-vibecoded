@@ -2118,6 +2118,29 @@ expect "^ASSIGN SAVE: 1 assigns to ENVARC:assigns."
 expect "^ASSIGN: W: removed."
 expect "^ASSIGN LOAD: 1 assigns from ENVARC:assigns."
 
+# Steps 248, 762, 764: UTF-8 to CP1250 and back, PREFS in other words, FILENOTE.
+fresh_disk
+input='echo Čačak Šabac >dh0:u.txt
+charsetconvert utf8 cp1250 dh0:u.txt dh0:w.txt
+charsetconvert auto utf8 dh0:w.txt
+filenote dh0:u.txt "moj tekst"
+dir dh0:u#?
+prefs wallpaper
+prefs ease of access
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "CHARSETCONVERT and FILENOTE: exit status $status, expected 33"
+expect "^Converted dh0:u.txt UTF-8 -> CP1250 (Windows Latin 2): 12 bytes, 0 signs"
+expect "^dh0:w.txt: looks like CP1250"
+expect "^Čačak Šabac$"
+expect "^    : moj tekst"
+expect '^  "wallpaper" (Windows) = look'
+expect "^  Desk look: "
+expect '^  "ease of access" (Windows 10) = accessibility'
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

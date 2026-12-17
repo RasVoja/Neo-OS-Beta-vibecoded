@@ -3908,3 +3908,16 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: keyword synonyms from language packs (need the catalogs of step 863 per command).
 - Tested in QEMU (boot test: `COPY ?`, a script with ASK, IF WARN / ELSE / ENDIF, SKIP and LAB, IF FAIL; ASSIGN ADD, SAVE, REMOVE; DIR with `[a-c]#?`). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bh. Menu: Neo › *Tools › My assigns (ASSIGN)*.
 - About 230 h (245 70, 246 80, 247 80).
+
+## Old code pages to UTF-8, Prefs in other systems' words, file notes (17 December 2026, steps 248, 762 and 764)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 248 | `CHARSETCONVERT` CP1250, CP1251, ISO-8859-2/5, CP852, CP855, YUSCII to and from UTF-8, `GUESS`, `LIST`; tables in neo-locale.library with host tests | `user/neo-locale/src/charset.rs`, `user/neodos/src/notes.rs` |
+| 762 | `PREFS <words>` with 30 words of Windows, Mac, AmigaOS and Serbian Windows | `user/neodos/src/prefs.rs` |
+| 764 | `FILENOTE` set, show, remove, `LIST`, `FIND`; `DIR` shows notes (`DH0:filenotes`) | `user/neodos/src/notes.rs`, `user/neodos/src/main.rs` |
+
+- Inspired by: CharsetConvert and Ambient (MorphOS), FILENOTE (AmigaDOS, 1985), iconv, YUSCII, Windows Settings search (2015).
+- Not done: `CHANGETASKPRI` (no task priorities in the scheduler), notes as extended attributes (they do not follow COPY/RENAME yet), the Prefs window search field.
+- Tested in QEMU (boot test: UTF-8 to CP1250 and back with AUTO, GUESS, FILENOTE and DIR, PREFS wallpaper / control panel sound / ease of access). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bi. Menu: Neo › *Tools › File notes (FILENOTE)*, *Tools › Code pages (CHARSETCONVERT)*.
+- About 200 h (248 90, 762 50, 764 60).

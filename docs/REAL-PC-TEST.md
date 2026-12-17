@@ -605,6 +605,23 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bi. Old code pages, Prefs in other systems' words, file notes (17 December 2026, steps 248, 762, 764)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). An old text from Windows (Notepad *Save as* ANSI with Serbian letters, or an old .txt from the 1990s) on a stick helps. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `CHARSETCONVERT LIST` | Eight sets: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII |
+| 2 | `ECHO Čačak Šabac >DH0:u.txt`, `CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt`, `CHARSETCONVERT AUTO UTF8 DH0:w.txt` | *Converted ... 0 signs with no place*; *looks like CP1250*, then `Čačak Šabac` |
+| 3 | Your old Windows text: `CHARSETCONVERT GUESS USB0:<file>.txt`, then `CHARSETCONVERT AUTO UTF8 USB0:<file>.txt DH0:novo.txt`, `TYPE DH0:novo.txt` | The right set (CP1250 for Latin, CP1251 for Cyrillic); the letters č ć š ž đ or Cyrillic right |
+| 4 | `PREFS wallpaper`, `PREFS control panel sound`, `PREFS ease of access`, `PREFS bežična` | Each says which Neo word it means and shows the matching settings |
+| 5 | `PREFS nešto što ne postoji` | *Nothing in Prefs or Advanced Prefs for ...* |
+| 6 | `FILENOTE DH0:u.txt "moj prvi tekst"`, `DIR DH0:u#?` | Under u.txt: `: moj prvi tekst` |
+| 7 | `FILENOTE FIND prvi`, `FILENOTE LIST`, `FILENOTE DH0:u.txt ""` | The note found; listed; *note taken away* |
+| 8 | Neo › *Tools › File notes (FILENOTE)* and *Tools › Code pages (CHARSETCONVERT)* | Neo DOS runs `FILENOTE LIST` and `CHARSETCONVERT LIST` |
+
+Same as a list: 1) the sets; 2) UTF-8 to CP1250 and back; 3) your old Windows text; 4) PREFS in other words; 5) nothing found; 6) FILENOTE and DIR; 7) FIND, LIST, remove; 8) menu items.
+
 ## 4bh. Scripts the AmigaDOS way: templates, your own assigns, IF blocks (17 December 2026, steps 245, 246, 247)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.

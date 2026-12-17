@@ -310,6 +310,96 @@ const PREFS: [Pref; 35] = [
     p(SYSTEM, ("Testerski sto", "Tester's desk"), "", "TESTER", "test tester iso greska bug", true),
 ];
 
+/// Step 762: words other systems use, and the word Neo finds them by.
+/// (word, Neo word, where it comes from).
+const OTHER: [(&str, &str, &str); 30] = [
+    ("control panel", "prefs", "Windows"),
+    ("wallpaper", "look", "Windows"),
+    ("background", "look", "Windows, Mac"),
+    ("pozadina", "look", "Windows SR"),
+    ("personalization", "look", "Windows 10/11"),
+    ("personalizacija", "look", "Windows SR"),
+    ("appearance", "look", "Mac, GNOME"),
+    ("dark", "look", "Mac, Windows"),
+    ("screenmode", "gpu", "AmigaOS"),
+    ("display", "graphics", "Windows, Mac"),
+    ("ekran", "graphics", "Windows SR"),
+    ("monitor", "graphics", "Linux"),
+    ("resolution", "graphics", "Windows"),
+    ("rezolucija", "graphics", "Windows SR"),
+    ("volume", "sound", "Windows, Mac"),
+    ("jacina", "sound", "Windows SR"),
+    ("speaker", "sound", "Windows"),
+    ("ahi", "sound", "AmigaOS"),
+    ("locale", "language", "AmigaOS, Linux"),
+    ("region", "language", "Windows"),
+    ("input", "keyboard", "Windows, GNOME"),
+    ("ease of access", "accessibility", "Windows 10"),
+    ("universal access", "accessibility", "Mac, GNOME"),
+    ("wireless", "wifi", "Mac, Windows"),
+    ("bezicna", "wifi", "Windows SR"),
+    ("startup", "start", "Windows, AmigaOS"),
+    ("wbstartup", "start", "AmigaOS"),
+    ("users", "profile", "Windows, Mac"),
+    ("nalozi", "profile", "Windows SR"),
+    ("update", "install", "Windows Update"),
+];
+
+/// The Neo word for a word of another system (with its source), if any.
+fn other(word: &str) -> Option<(&'static str, &'static str)> {
+    let mut a = [0u8; 40];
+    let a = fold(word, &mut a);
+    OTHER.iter().find_map(|(w, neo, from)| {
+        let mut b = [0u8; 40];
+        (fold(w, &mut b) == a).then_some((*neo, *from))
+    })
+}
+
+/// `PREFS <words>`: the settings that match every word (step 762). A
+/// phrase of another system ("control panel", "ease of access") counts
+/// as one word.
+fn search(words: &str) -> usize {
+    let mut shown = 0;
+    let mut list: [&str; 8] = [""; 8];
+    let mut n = 0;
+    let mut rest = words.trim();
+    while !rest.is_empty() && n < list.len() {
+        // A two or three word phrase from OTHER first.
+        let mut took = None;
+        for len in [3usize, 2] {
+            let mut ends = rest.match_indices(' ').map(|(i, _)| i);
+            if let Some(end) =
+                ends.nth(len - 1).or(if rest.split(' ').count() == len { Some(rest.len()) } else { None })
+            {
+                if other(&rest[..end]).is_some() {
+                    took = Some(end);
+                    break;
+                }
+            }
+        }
+        let end = took.unwrap_or_else(|| rest.find(' ').unwrap_or(rest.len()));
+        list[n] = &rest[..end];
+        n += 1;
+        rest = rest[end..].trim_start();
+    }
+    for w in &list[..n] {
+        if let Some((neo, from)) = other(w) {
+            println!("  \"{}\" ({}) = {}", w, from, neo);
+        }
+    }
+    for p in PREFS.iter() {
+        let all = list[..n].iter().all(|w| {
+            let w = other(w).map(|o| o.0).unwrap_or(w);
+            w == "prefs" || matches(p, w)
+        });
+        if all {
+            show_one(p, true);
+            shown += 1;
+        }
+    }
+    shown
+}
+
 fn show(advanced: bool, only: Option<&str>) -> usize {
     let mut last = ("", "");
     let mut shown = 0;
@@ -323,31 +413,35 @@ fn show(advanced: bool, only: Option<&str>) -> usize {
             println!("{}", tr(p.cat.0, p.cat.1));
             last = p.cat;
         }
-        let yes_no = if var_text("tour").is_some() { tr("da", "yes") } else { tr("ne", "no") };
-        let now = if p.env == "tour" {
-            // Yes or no, not the word kept in ENVARC:.
-            Some(yes_no.as_str())
-        } else if p.env.is_empty() {
-            None
-        } else {
-            Some(var_text(p.env).unwrap_or("-"))
-        };
-        let place = if only.is_some() {
-            if p.advanced {
-                tr(" [Napredna podešavanja]", " [Advanced Prefs]")
-            } else {
-                tr(" [Podešavanja]", " [Prefs]")
-            }
-        } else {
-            tr("", "")
-        };
-        match now {
-            Some(v) => println!("  {}: {}  ({}){}", tr(p.name.0, p.name.1), v, p.how, place),
-            None => println!("  {}  ({}){}", tr(p.name.0, p.name.1), p.how, place),
-        }
+        show_one(p, only.is_some());
         shown += 1;
     }
     shown
+}
+
+fn show_one(p: &Pref, search: bool) {
+    let yes_no = if var_text("tour").is_some() { tr("da", "yes") } else { tr("ne", "no") };
+    let now = if p.env == "tour" {
+        // Yes or no, not the word kept in ENVARC:.
+        Some(yes_no.as_str())
+    } else if p.env.is_empty() {
+        None
+    } else {
+        Some(var_text(p.env).unwrap_or("-"))
+    };
+    let place = if search {
+        if p.advanced {
+            tr(" [Napredna podešavanja]", " [Advanced Prefs]")
+        } else {
+            tr(" [Podešavanja]", " [Prefs]")
+        }
+    } else {
+        tr("", "")
+    };
+    match now {
+        Some(v) => println!("  {}: {}  ({}){}", tr(p.name.0, p.name.1), v, p.how, place),
+        None => println!("  {}  ({}){}", tr(p.name.0, p.name.1), p.how, place),
+    }
 }
 
 /// A setting matches a search word by its names, category or words, in
@@ -430,7 +524,13 @@ pub fn command(arg: &str) {
             )
         );
         show(false, None);
-    } else {
-        println!("PREFS [ADVANCED | FIND <{}>]", tr("reč", "word"));
+    } else if search(arg) == 0 {
+        println!(
+            "{} \"{}\". PREFS [ADVANCED | FIND <{}> | <{}>]",
+            tr("U Podešavanjima i Naprednim podešavanjima nema", "Nothing in Prefs or Advanced Prefs for"),
+            arg,
+            tr("reč", "word"),
+            tr("reči", "words")
+        );
     }
 }

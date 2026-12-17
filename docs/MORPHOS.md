@@ -237,3 +237,12 @@ See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md),
 | 773 | `neo:` links typed alone or with `OPEN`: `neo:prefs/<word>`, `neo:dos/<command>` (`+` and `%20` for spaces), `neo:folder/<volume:path>`, `neo:help/<topic>`; `LINK <command>`, `LINK PREFS <word>`, `LINK FOLDER <path>` make one; Neo › *Tools › Make a link (LINK)* | *Copy link* in Prefs and Cabinet (clipboard), links clicked in Quill and Letter |
 
 Inspired by: MorphOS 2.0 to 3.20 (2008 to 2025), AmigaDOS 3.1 `PATHPART`, `REQUESTSTRING`, `REQUESTCHOICE` (1994), Unix `tee` (1974) and `time` (1971), Windows `ms-settings:` links (2015).
+
+## Code: steps 762 and 764 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 762 | `PREFS <words>`: every word must match, in Serbian or English, with or without č ć š ž đ; 30 words of other systems (Windows *control panel*, *wallpaper*, *ease of access*, Mac *appearance*, *universal access*, AmigaOS *screenmode*, *locale*, *wbstartup*, Serbian Windows *pozadina*, *bežična* ...) say which Neo word they mean; `neo:prefs/<word>` links (step 773) are the direct links | The search field of the graphic Prefs window (Neo Kit, steps 617 to 619), *Settings for this…* in right-click menus |
+| 764 | `FILENOTE <file> "<note>"`, `FILENOTE <file>`, `FILENOTE <file> ""`, `FILENOTE LIST`, `FILENOTE FIND <word>`; `DIR` shows the note under its file; kept in `DH0:filenotes` | A real extended attribute in diskfs (the note does not follow a `COPY` or `RENAME` yet), the Note column and *Hidden files* in Cabinet Pro (not coded yet) |
+
+Inspired by: FILENOTE (AmigaDOS, 1985), Ambient's Comment column (MorphOS), the search of Windows Settings (2015) and macOS System Settings (2022). Test list: REAL-PC-TEST 4bi.

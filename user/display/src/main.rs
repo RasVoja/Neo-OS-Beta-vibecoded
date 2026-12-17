@@ -2103,6 +2103,12 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("link", ("Alati › Napravi link (LINK)", "Tools › Make a link (LINK)")),
             // Steps 245 to 247: your own assigns, templates, script blocks.
             MAct::Dos("assign", ("Alati › Moje dodele (ASSIGN)", "Tools › My assigns (ASSIGN)")),
+            // Steps 764 and 248: file notes, old code pages to UTF-8.
+            MAct::Dos("filenote list", ("Alati › Beleške fajlova (FILENOTE)", "Tools › File notes (FILENOTE)")),
+            MAct::Dos(
+                "charsetconvert list",
+                ("Alati › Kodne strane (CHARSETCONVERT)", "Tools › Code pages (CHARSETCONVERT)"),
+            ),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),
