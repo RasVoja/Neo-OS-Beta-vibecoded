@@ -43,7 +43,9 @@ if [ "$kind" = boot ]; then
                     users="${users:+$users,}$prog"
                 fi
             done
-            rlib=$(ls "$root/target/user/$triple/release/deps/lib$(echo "$lib" | tr - _)"-*.rlib 2>/dev/null | head -n 1)
+            name=$(echo "$lib" | tr - _)
+            rlib="$root/target/user/$triple/release/lib$name.rlib"
+            [ -f "$rlib" ] || rlib=$(ls "$root/target/user/$triple/release/deps/lib$name"-*.rlib 2>/dev/null | head -n 1)
             code=0
             if [ -n "$rlib" ] && command -v size >/dev/null 2>&1; then
                 code=$(size -t "$rlib" 2>/dev/null | awk 'END { print $1 + 0 }')
