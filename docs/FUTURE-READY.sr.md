@@ -15,7 +15,7 @@ Ova strana je **analiza i predlog**. Moto je usvojen; koraci u odeljku 6 (**832 
 | R1 | **Sve radi i bez naprednog hardvera** | Svaki posao ima običan put samo na procesoru. Čip ga samo ubrzava, utišava ili produžava bateriju; rezultat je isti (proverava se test fajlovima u CI-u) |
 | R2 | **Vidiš koji čip radi i možeš da ga isključiš** | Jedna strana pokazuje svaku jedinicu, koji posao sada radi i prekidač *Isključeno / Auto*; jedan glavni prekidač *Samo procesor* |
 | R3 | **Neural API je lokalan i offline** | Modeli su na tvom disku (`LIBS:models/`), neuronska biblioteka od jezgra Tvrđava **ne dobija dozvolu za mrežu**, pa ništa ne može da pošalje ni greškom |
-| R4 | **Mozak ne šalje ništa van uređaja**, i u proizvodu **nema Claude-a ni AI iz oblaka kompanije** | Jedini asistent je Neo asistent (otvoreni model na tvom računaru, koraci 668 do 672, verzija 1.2) |
+| R4 | **Mozak ne šalje ništa van uređaja**, i u proizvodu **nema AI iz oblaka kompanije** | Jedini asistent je Neo asistent (otvoreni model na tvom računaru, koraci 668 do 672, verzija 1.2) |
 
 ## 2. Šta je već planirano, a šta nedostaje
 

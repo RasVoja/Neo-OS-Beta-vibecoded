@@ -4,7 +4,7 @@
 
 Vlasnik je pitao (16. decembra 2026) kako da unapredimo nedostatke programa koje isporučujemo, uz tabelu poređenja GIMP-a, Inkscape-a i Kdenlive-a sa Adobe Photoshop-om, Illustrator-om, Premiere Pro-om i DaVinci Resolve-om. Ova strana je **analiza i predlog**: koraci u odeljku 5 (**841 do 851**) **nisu u roadmapu** dok vlasnik ne kaže da.
 
-Pravila projekta važe i ovde: **funkcije idu u postojeće programe** (NeoPhoto, NeoFilm, Album, Quill), ne pravimo nove aplikacije; svaka ideja ima *Inspired by*; svaka AI pomoć je **lokalna, offline i isključena dok je ne uključiš**, bez Claude-a i AI iz oblaka kompanije; ispravke šaljemo nazad autorima (upstream, koraci 787 i 788).
+Pravila projekta važe i ovde: **funkcije idu u postojeće programe** (NeoPhoto, NeoFilm, Album, Quill), ne pravimo nove aplikacije; svaka ideja ima *Inspired by*; svaka AI pomoć je **lokalna, offline i isključena dok je ne uključiš**, bez AI iz oblaka kompanije; ispravke šaljemo nazad autorima (upstream, koraci 787 i 788).
 
 ## 1. Šta isporučujemo i gde smo danas
 
