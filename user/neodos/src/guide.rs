@@ -31,7 +31,7 @@
 //! Amiga, 1996).
 
 use crate::{command, dos_lang, read_line, setenv, tr, var_text, History, Keyboard, Shell, LINE_MAX};
-use neo_guide::{Answers, Ask, Decision, Level, Line};
+use neo_guide::{Answers, Ask, Decision, Level, Line, Tongue};
 use neo_rt::{print, println};
 
 /// The guides Neo brings: (name, Serbian alias, text).
@@ -85,16 +85,21 @@ UNDO SOUND EVERYDAY
         "GUIDE install
 TITLE Instalacija Nea (prvi ekrani) | Installing Neo (the first screens)
 ASK how | Kako? | How? | beside,whole | beside | matters
+ASK groups | Šta da instaliram? (lite, all, ili grupe: office,music...) | What to install? (lite, all, or groups: office,music...) | | lite | matters known=installgroups
 ASK disk | Na koji disk? (PART ih pokazuje, prazno = Neo bira) | Which disk? (PART shows them, empty = Neo picks) | |
 PLAN Pokazaću plan instalacije ({how}) i ništa neću pisati na disk. | I will show the plan of the installation ({how}) and write nothing to the disk.
 PLAN Prava instalacija posle toga: INSTALL DO {disk} (ili INSTALL DO WHOLE {disk}). | The real installation after that: INSTALL DO {disk} (or INSTALL DO WHOLE {disk}).
+DO INSTALL GROUPS {groups}
 DO INSTALL PLAN
+UNDO INSTALL GROUPS {was:installgroups}
 ",
     ),
 ];
 
 /// Where people's own guides live.
 const DIR: &str = "guides/";
+/// Where WIZARD CATALOG writes (step 866).
+pub const CATALOGS: &str = "catalogs/";
 /// A guide file read from DH0:guides/.
 static mut FILE: [u8; 4096] = [0; 4096];
 /// The text of a line filled with answers.
@@ -285,6 +290,10 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
     }
     if first.eq_ignore_ascii_case("make") || first.eq_ignore_ascii_case("napravi") {
         make(hist, rest);
+        return;
+    }
+    if first.eq_ignore_ascii_case("catalog") || first.eq_ignore_ascii_case("katalog") {
+        catalogs(rest.trim());
         return;
     }
     // Step 857: a guide that was stopped (or cut by a restart) goes on.
@@ -630,6 +639,71 @@ fn make(hist: &History, rest: &str) {
         ),
         Err(e) => Shell::say_write_error(path, e),
     }
+}
+
+/// Step 866: a guide's texts as three catalogs in DH0:catalogs/ (Serbian
+/// Latin, Serbian Cyrillic, English), the files a translator edits and
+/// `LOCALE CATALOG <guide>.<tongue> <key>` reads.
+fn catalogs(name: &str) {
+    if name.is_empty() {
+        println!("WIZARD CATALOG <{}>", tr("vodič", "guide"));
+        return;
+    }
+    let Some(text) = find(name) else {
+        println!("WIZARD CATALOG: {} {}", name, tr("nije vodič.", "is not a guide."));
+        return;
+    };
+    let gname = neo_guide::name(text);
+    let gname = if gname.is_empty() { name } else { gname };
+    let disk = crate::VOLUMES[crate::DH0].1;
+    let mut count = 0;
+    for (tongue, ext, cyrillic) in [
+        (Tongue::Serbian, ".sr-Latn.catalog", false),
+        (Tongue::Serbian, ".sr-Cyrl.catalog", true),
+        (Tongue::English, ".en.catalog", false),
+    ] {
+        let mut out = [0u8; 4096];
+        let mut w = neo_guide::Out { out: &mut out, n: 0 };
+        w.push(CATALOGS);
+        w.push(&gname[..gname.len().min(32)]);
+        w.push(ext);
+        let head = w.n;
+        w.push("# ");
+        w.push(gname);
+        w.push(ext);
+        w.push(if serbian() {
+            " (napravio WIZARD CATALOG; menjaj tekst posle =)\n"
+        } else {
+            " (made by WIZARD CATALOG; change the text after =)\n"
+        });
+        count = neo_guide::catalog(text, tongue, |k, v| {
+            w.push(k);
+            w.push(" = ");
+            if cyrillic {
+                w.push(neo_rt::lang::cyr(v).as_str());
+            } else {
+                w.push(v);
+            }
+            w.push("\n");
+        });
+        let n = w.n;
+        let path = core::str::from_utf8(&out[..head]).unwrap_or("");
+        match neo_rt::put(disk, &out[..n], head) {
+            Ok(_) => println!("  DH0:{}", path),
+            Err(e) => {
+                Shell::say_write_error(path, e);
+                return;
+            }
+        }
+    }
+    println!(
+        "{} {} ({} {}). LOCALE CATALOG {}.en title",
+        tr("Katalozi napravljeni:", "Catalogs made:"),
+        3,
+        count,
+        tr("tekstova u svakom", "texts in each"),
+        gname
+    );
 }
 
 /// Step 855: the guide as Neo DOS commands, with the answers in them.

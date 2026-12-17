@@ -2093,6 +2093,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("wizard", ("Alati › Vodiči…", "Tools › Guides…")),
             // Step 864: what programs can do (neo-lux.library).
             MAct::Dos("lux", ("Alati › Radnje programa (LUX)", "Tools › Program actions (LUX)")),
+            // Step 865: Neo BASIC (neo-basic.library); step 878: what to install.
+            MAct::Dos("basic", ("Alati › Neo BASIC", "Tools › Neo BASIC")),
+            MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),

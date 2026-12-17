@@ -14,6 +14,7 @@ neo-hw = { path = "../neo-hw" }
 neo-look = { path = "../neo-look" }
 neo-locale = { path = "../neo-locale" }
 neo-lux = { path = "../neo-lux" }
+neo-basic = { path = "../neo-basic" }
 
 [[bin]]
 name = "neodos"

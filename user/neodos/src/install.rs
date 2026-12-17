@@ -664,6 +664,21 @@ pub fn install(shell: &Shell, arg: &str) {
     if first.eq_ignore_ascii_case("plan") {
         first = words.next().unwrap_or("beside");
     }
+    // INSTALL GROUPS (step 878): what to install.
+    if first.eq_ignore_ascii_case("groups") || first.eq_ignore_ascii_case("grupe") {
+        let rest: neo_rt::lang::Txt = {
+            let mut t = neo_rt::lang::Txt::new();
+            for (k, w) in words.enumerate() {
+                if k > 0 {
+                    t.push(" ");
+                }
+                t.push(w);
+            }
+            t
+        };
+        crate::groups::command(rest.as_str());
+        return;
+    }
     // INSTALL UNDO <disk> and INSTALL CHECK go straight to the kernel
     // (steps 680 and 681).
     if first.eq_ignore_ascii_case("undo") || first.eq_ignore_ascii_case("vrati") {
@@ -927,6 +942,11 @@ pub fn install(shell: &Shell, arg: &str) {
             ),
         );
     }
+    // Step 878: the groups of programs chosen on *What to install*.
+    plan.line(
+        tr("Grupe programa", "Program groups").as_str(),
+        format_args!(": {}", crate::groups::plan_line().as_str()),
+    );
     println!("{}", tr("Plan instalacije (ništa nije zapisano):", "The installation plan (nothing written):"));
     for (k, l) in plan.lines().enumerate() {
         println!("  {}. {}", k + 1, l);

@@ -3810,3 +3810,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Fix on the way: the look chooser's boot test no longer fails when the kernel's boot line lands before the prompt.
 - Tested in QEMU (boot test: LOOK, LOOK roots with its colours, LOCALE PLURAL 22 and 11, LOCALE CASES Dijana with Cyrillic, LOCALE CATALOG, LUX sound, LUX desk effects full, a missing parameter). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ba.
 - About 330 h (862 120, 863 120, 864 90).
+
+## Neo BASIC, guide catalogs and what to install (17 December 2026, steps 865, 866 and 878)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 865 | **`neo-basic.library`** (alias `neobasic.library`): a small Neo BASIC any program can carry for macros. PRINT (and `?`), LET, IF THEN, GOTO, GOSUB/RETURN, FOR/NEXT/STEP, END, REM, `:` between statements, LEN, ABS, STR$, CHR$, MOD, AND, OR, NOT; `DOS "…"` runs a Neo DOS command, `LUX "…"` a program's action. A step limit stops a program that never ends. `BASIC <file>` runs a program, `BASIC <statements>` one line. Neo menu › *Tools › Neo BASIC* | `user/neo-basic/`, `user/neodos/src/basic.rs` |
+| 866 | **Catalogs from a guide**: `WIZARD CATALOG <guide>` writes `DH0:catalogs/<guide>.sr-Latn.catalog`, `.sr-Cyrl.catalog` (made from the Latin one) and `.en.catalog` with the title, every question and every plan line as `key = text`; a translator changes the text after `=`. `LOCALE CATALOG <guide>.en title` reads one. The window editor of step 866 waits for the Neo BASIC IDE | `user/neo-guide/`, `user/neodos/src/guide.rs`, `user/neodos/src/libapis.rs` |
+| 878 | **What to install**: `INSTALL GROUPS` shows eight groups (Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop) with planned sizes; `INSTALL GROUPS LITE`, `ALL` or `office,music`. The choice is kept in ENVARC:installgroups, `INSTALL PLAN` shows it and the install guide asks it. Neo menu › *What to install (groups)* | `user/neodos/src/groups.rs`, `install.rs` |
+
+- Moved forward from 1.1 (865, 866): the owner asked for 20 steps that can be coded now.
+- Inspired by: ARexx in every Amiga program (1987), VBA (Microsoft, 1993), SuperBASIC (Sinclair QL, 1984); locale.library catalogs and CatComp (AmigaOS 2.1, 1992), wizard.library (HAAGE & PARTNER, Amiga, 1996); the NixOS installer's package sets (2003/2006), MorphOS Chrysalis.
+- Not done: the window editor (866) needs the Neo BASIC IDE; the groups other than Basics have no packages yet (Treasury, 879).
+- `LIBSTAT` shows eleven libraries.
+- Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS LITE and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
+- About 300 h (865 150, 866 70, 878 80).

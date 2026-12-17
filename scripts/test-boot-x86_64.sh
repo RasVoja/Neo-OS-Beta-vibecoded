@@ -1801,6 +1801,46 @@ expect "^  sound *profile *PROFILE/A *Sound profile: everyday, studio"
 expect "^LUX desk effects: EFFECTS full"
 expect "^Effects: Full"
 expect "^LUX desk look: needs (LOOK/A)"
+# Step 865: BASIC runs Neo BASIC from neo-basic.library, a DOS command
+# inside it too. Step 878: INSTALL GROUPS keeps the choice.
+input='basic for i=1 to 3: print i*i;" ";: next: print
+basic print len("Dijana"); " "; 7 mod 4: dos "echo iz basica"
+basic
+install groups lite
+install groups music,games
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC, INSTALL GROUPS: exit status $status, expected 33"
+expect "^1 4 9 $"
+expect "^6 3$"
+expect "^iz basica$"
+expect "^Neo BASIC (neo-basic.library): BASIC <file> runs a program"
+expect "^  \\[x\\] basics     Basics  *40 MB  Neo DOS, the desk"
+expect "^  \\[x\\] retro      Retro and Arcade  *350 MB"
+expect "^Choice: Lite, ~390 MB."
+expect "^  \\[x\\] music      Music  *700 MB  Gramophone, Wave, Production"
+expect "^Choice: My choice, ~1340 MB."
+# Step 866: WIZARD CATALOG writes a guide's texts as three catalogs,
+# LOCALE CATALOG reads one back.
+fresh_disk
+input='wizard catalog sound
+locale catalog sound.en title
+locale catalog sound.sr-Cyrl title
+locale catalog sound.sr-Latn ask.profile
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD CATALOG: exit status $status, expected 33"
+expect "^  DH0:catalogs/sound.sr-Latn.catalog"
+expect "^  DH0:catalogs/sound.sr-Cyrl.catalog"
+expect "^Catalogs made: 3 ("
+expect "^title: Sound"
+expect "^title: Звук"
+expect "^ask.profile: Profil zvuka"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's
