@@ -6,6 +6,8 @@ A separate list of the things Neo Boing Platinum OS (NBPOS) does differently fro
 
 Everything here is **[lite]** or **[done]** and runs on ordinary x86_64 and ARM computers; nothing needs Neo hardware. Handwriting (Newton), once kept here only as a distant-future idea, is now planned for version 1.2 (step 692).
 
+Motto (16 December 2026): **Retro but future ready.** Nothing on this page needs advanced hardware; where a strong graphics card, an NPU or special processor instructions exist, they only make it faster or quieter, and you can see and switch off each one ([FUTURE-READY.md](FUTURE-READY.md)).
+
 Tags: **[done]** works and is tested in CI · **[lite]** planned for Lite.
 
 ## Desk and screens

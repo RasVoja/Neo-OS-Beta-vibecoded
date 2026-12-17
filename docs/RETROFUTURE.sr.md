@@ -23,6 +23,7 @@ Slogani drugog reda, izabrani sa vlasnikove liste (30. novembar 2026), za videe,
 - *Stari šmek, nova snaga.* · *Old charm, new power.*
 - *Korak unazad za skok unapred.* · *One step back for a leap forward.*
 - *Tamo gde juče sreće sutra.* · *Where yesterday meets tomorrow.*
+- **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026. kao moto celog sistema, [FUTURE-READY.sr.md](FUTURE-READY.sr.md))
 
 Parovi logo i moto za plakate: **NEO BOING PLATINUM OS · Napred u prošlost** (glavni); **RETROFUTURA · Nadograđena nostalgija** (plakat Mesingane radionice); **RETROFUTURA · Stari šmek, nova snaga** (plakat Anarha). Dijana ostaje logo; na plakatima Mesingane radionice nosi mesingane naočare.
 
