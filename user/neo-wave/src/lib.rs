@@ -19,6 +19,8 @@
 //! The library needs no allocator.
 #![no_std]
 
+pub mod marks;
+
 /// The rate of the working form: 24 kHz, the same as the kernel's clips
 /// (hardware call 40), so a second of sound is one call.
 pub const RATE: u32 = 24_000;
