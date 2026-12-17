@@ -2,7 +2,7 @@
 
 [English](CREATIVE-APPS.md) · **Srpski** · Plan, osveženo 4. decembra 2026.
 
-> **Slabosti naspram Photoshop-a, Illustrator-a, Premiere-a i Resolve-a, i kako ih zatvaramo** (16. decembar 2026, predlog koraka 841 do 851): [APP-GAPS.sr.md](APP-GAPS.sr.md).
+> **Slabosti naspram Photoshop-a, Illustrator-a, Premiere-a i Resolve-a, i kako ih zatvaramo** (16. decembar 2026, koraci 841 do 851, u roadmapu od 17. decembra 2026): [APP-GAPS.sr.md](APP-GAPS.sr.md).
 
 Sva tri su **[lite]**: rade na običnom x86_64 i ARM hardveru i ne čekaju Neo hardver. Svaki prvo radi kao zreo slobodan program u **Linux kutiji** (preko Flatpaka), pod jednostavnim Neo imenom, sa redom „zasnovano na” na uvodnom ekranu, u O programu i u Pomoći ([APP-NAMES.sr.md](APP-NAMES.sr.md)). Neo Kit interfejs dolazi kad radna površina bude postojala. Licence se moraju ponovo proveriti u repozitorijumu svakog projekta pre ubacivanja bilo kog koda.
 
