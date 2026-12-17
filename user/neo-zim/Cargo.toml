@@ -1,0 +1,9 @@
+[package]
+name = "neo-zim"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-zim.library: reads ZIM files (Kiwix offline libraries) for the Knowledge Library, step 748"
+
+[lib]
+bench = false

@@ -1048,7 +1048,7 @@ pub fn install(shell: &Shell, arg: &str) {
 
 /// Hands `line` (and the Windows script) to the kernel's Installer and
 /// prints its answer, in Serbian too (steps 674 to 681).
-fn kernel_install(line: &str, script: &str) {
+pub(crate) fn kernel_install(line: &str, script: &str) {
     let mut buf = [0u8; 16384];
     let n = line.len().min(255);
     buf[..n].copy_from_slice(&line.as_bytes()[..n]);

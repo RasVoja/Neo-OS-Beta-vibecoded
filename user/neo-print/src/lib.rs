@@ -19,9 +19,13 @@
 //! drivers (1985), CUPS and its model tables (1999).
 #![no_std]
 
+pub mod escl;
 #[path = "../../neo-gfx/src/font.rs"]
 mod font;
+pub mod ipp;
 pub mod models;
+pub mod pclxl;
+pub mod pwg;
 
 #[cfg(test)]
 mod tests;
@@ -118,11 +122,13 @@ pub struct Options<'a> {
     pub econo: bool,
     pub dpi: usize,
     pub paper: Paper,
+    /// PCL XL (PCL 6) instead of PCL 5e (step 630).
+    pub xl: bool,
 }
 
 impl Default for Options<'_> {
     fn default() -> Self {
-        Options { job: "Neo", copies: 1, duplex: Duplex::Off, econo: false, dpi: 300, paper: Paper::A4 }
+        Options { job: "Neo", copies: 1, duplex: Duplex::Off, econo: false, dpi: 300, paper: Paper::A4, xl: false }
     }
 }
 
@@ -202,6 +208,11 @@ pub fn pjl_begin(o: &Options, out: &mut Out) {
     out.num(o.dpi as u64);
     out.put(b"\r\n@PJL SET PAPER = ");
     out.put(o.paper.name().as_bytes());
+    if o.xl {
+        out.put(b"\r\n@PJL ENTER LANGUAGE = PCLXL\r\n");
+        pclxl::begin(o.dpi, out);
+        return;
+    }
     out.put(b"\r\n@PJL ENTER LANGUAGE = PCL\r\n");
     // PCL: reset, paper, duplex, copies, units.
     out.put(b"\x1BE\x1B&l");
@@ -219,7 +230,11 @@ pub fn pjl_begin(o: &Options, out: &mut Out) {
 
 /// The end of the job: reset and back to PJL.
 pub fn pjl_end(o: &Options, out: &mut Out) {
-    out.put(b"\x1BE");
+    if o.xl {
+        pclxl::end(out);
+    } else {
+        out.put(b"\x1BE");
+    }
     out.put(UEL);
     out.put(b"@PJL EOJ NAME = \"");
     let job: &str = o.job.split(|c: char| !c.is_ascii() || c == '"').next().unwrap_or("Neo");
@@ -338,6 +353,15 @@ pub fn packbits(row: &[u8], out: &mut [u8]) -> usize {
         n += 1 + len;
     }
     n
+}
+
+/// One page in the job's language: PCL XL or PCL 5e raster.
+pub fn job_page(o: &Options, page: &Page, out: &mut Out) {
+    if o.xl {
+        pclxl::page(page, o.paper, 1, out);
+    } else {
+        pcl_page(page, o.dpi, out);
+    }
 }
 
 /// One page as PCL raster graphics (mode 2), then a form feed. Blank rows

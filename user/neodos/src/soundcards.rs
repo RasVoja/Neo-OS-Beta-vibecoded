@@ -359,3 +359,138 @@ pub fn why() {
         }
     );
 }
+
+/// The programs that make sound, for the sound map (step 887).
+const SOUNDERS: [(&str, &str, &str); 6] = [
+    ("system", "Sistem i Dijana", "System and Dijana"),
+    ("gramofon", "Gramofon", "Gramophone"),
+    ("talas", "Talas", "Wave"),
+    ("ritam", "Ritam 8", "Ritam 8"),
+    ("kiselina", "Kiselina 3", "Kiselina 3"),
+    ("basic", "Neo BASIC", "Neo BASIC"),
+];
+
+/// The sound cards as SOUND CARDS numbers them, then USB sound: names.
+fn card_names(f: &Facts, out: &mut [neo_rt::lang::Txt; 8]) -> usize {
+    let mut n = 0;
+    for l in f.pci.lines() {
+        let Some((addr, id, class)) = pci_fields(l) else { continue };
+        if !(class.starts_with("0403") || class.starts_with("0401")) || n >= out.len() {
+            continue;
+        }
+        out[n] = neo_rt::lang::Txt::new();
+        let _ = core::fmt::write(&mut out[n], format_args!("HD Audio {} [{}]", id, addr));
+        n += 1;
+    }
+    for l in f.usb.lines().filter(|l| l.contains("USB sound")) {
+        if n >= out.len() {
+            break;
+        }
+        out[n] = neo_rt::lang::Txt::new();
+        let port = l.split(':').next().unwrap_or("USB");
+        let _ = core::fmt::write(&mut out[n], format_args!("{} (USB Audio)", port));
+        n += 1;
+    }
+    n
+}
+
+fn map_text() -> &'static str {
+    crate::var_text("soundmap").unwrap_or("").trim_matches('"')
+}
+
+/// The card program `p` is wired to (1 = the first card).
+fn wired(map: &str, p: &str) -> usize {
+    map.split(',')
+        .find_map(|w| w.split_once('=').filter(|(a, _)| *a == p).and_then(|(_, c)| c.parse().ok()))
+        .unwrap_or(1)
+}
+
+/// SOUND MAP (step 887, first part): the wires from the programs that make
+/// sound to the cards, as text; `SOUND MAP <program> <card>` moves one,
+/// `SOUND MAP SAVE|LOAD <project>` keeps a layout per project, all in
+/// ENVARC:. The mixer that follows the wires comes with neo-ahi.library.
+/// Inspired by: qpwgraph (Linux, 2021), Patchage and JACK (2000s), AHI's
+/// music unit per program (Amiga, 1996).
+pub fn map(arg: &str) {
+    let f = facts();
+    let mut names: [neo_rt::lang::Txt; 8] = core::array::from_fn(|_| neo_rt::lang::Txt::new());
+    let cards = card_names(&f, &mut names);
+    let mut w = arg.split_whitespace();
+    let op = w.next().unwrap_or("");
+    let is = |a: &str, b: &str| op.eq_ignore_ascii_case(a) || op.eq_ignore_ascii_case(b);
+    let mut line = neo_rt::lang::Txt::new();
+    if is("save", "sacuvaj") || is("load", "ucitaj") {
+        let Some(project) = w.next().filter(|p| p.len() <= 16 && p.bytes().all(|b| b.is_ascii_alphanumeric())) else {
+            println!("SOUND MAP SAVE|LOAD <{}>", tr("projekat (slova i brojevi)", "project (letters and digits)"));
+            return;
+        };
+        let mut key = neo_rt::lang::Txt::new();
+        key.push("smap");
+        key.push(project);
+        if is("save", "sacuvaj") {
+            let m = map_text();
+            line.push("save ");
+            line.push(key.as_str());
+            line.push(" ");
+            line.push(if m.is_empty() { "-" } else { m });
+            crate::setenv(line.as_str());
+            println!("{} {}", tr("Raspored žica sačuvan za projekat", "The wiring is kept for project"), project);
+        } else {
+            let Some(m) = crate::var_text(key.as_str()) else {
+                println!("{} {}", tr("Nema sačuvanog rasporeda za", "No wiring kept for"), project);
+                return;
+            };
+            line.push("save soundmap ");
+            line.push(m.trim_matches('"'));
+            crate::setenv(line.as_str());
+            println!("{} {}", tr("Raspored žica učitan iz projekta", "The wiring is loaded from project"), project);
+        }
+        return;
+    }
+    if !op.is_empty() && !is("list", "spisak") {
+        // SOUND MAP <program> <card>
+        let Some(k) = SOUNDERS.iter().position(|s| s.0.eq_ignore_ascii_case(op)) else {
+            println!("SOUND MAP [<program> <card> | SAVE <project> | LOAD <project>]");
+            return;
+        };
+        let card = w.next().and_then(|c| c.parse::<usize>().ok()).unwrap_or(0);
+        if card == 0 || card > cards.max(1) {
+            println!("{} 1-{}", tr("Karta:", "Card:"), cards.max(1));
+            return;
+        }
+        let m = map_text();
+        line.push("save soundmap ");
+        let mut any = false;
+        for (i, s) in SOUNDERS.iter().enumerate() {
+            let c = if i == k { card } else { wired(m, s.0) };
+            if c != 1 {
+                if any {
+                    line.push(",");
+                }
+                let _ = core::fmt::write(&mut line, format_args!("{}={}", s.0, c));
+                any = true;
+            }
+        }
+        if !any {
+            line.push("-");
+        }
+        crate::setenv(line.as_str());
+    }
+    println!("{}", tr("Mapa zvuka (Podešavanja › Zvuk › Mapa):", "Sound map (Settings › Sound › Map):"));
+    let m = map_text();
+    for s in SOUNDERS {
+        let c = wired(m, s.0);
+        let name = if c <= cards { names[c - 1].as_str() } else { "-" };
+        println!("  {:<12} ───> {} {}", tr(s.1, s.2).as_str(), c, name);
+    }
+    if cards == 0 {
+        println!("  {}", tr("Nema zvučne karte: žice čekaju kartu.", "No sound card: the wires wait for one."));
+    }
+    println!(
+        "{}",
+        tr(
+            "SOUND MAP <program> <karta> pomera žicu; SAVE|LOAD <projekat>. Mikser koji prati žice dolazi sa neo-ahi.library.",
+            "SOUND MAP <program> <card> moves a wire; SAVE|LOAD <project>. The mixer that follows the wires comes with neo-ahi.library."
+        )
+    );
+}

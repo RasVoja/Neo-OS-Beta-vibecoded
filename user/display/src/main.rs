@@ -849,6 +849,7 @@ impl Window {
         if round {
             effects::corner_cut((x, y, w, h), |n, px, py| s.put(px, py, under[n]));
             effects::corner_edge(s, (x, y, w, h), pal().line);
+            effects::inner_edge(s, (x, y, w, h), mix(pal().page, 0x00FF_FFFF, 1, 2), mix(pal().line, 0, 1, 3));
         }
     }
 
@@ -2250,6 +2251,10 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Steps 772 and 763: ZIP archives, the disk's health.
             MAct::Dos("zip", ("Alati › ZIP arhive (ZIP)", "Tools › ZIP archives (ZIP)")),
             MAct::Dos("diskhealth", ("Alati › Zdravlje diska (DISKHEALTH)", "Tools › Disk health (DISKHEALTH)")),
+            MAct::Dos(
+                "rescue gpt check nvme",
+                ("Alati › Spas tabele particija (SPAS)", "Tools › Partition table rescue (RESCUE)"),
+            ),
             // Steps 250 and 770: the clock from the network, event scripts.
             MAct::Dos("ntp", ("Alati › Sat sa mreže (NTP)", "Tools › Clock from the network (NTP)")),
             MAct::Dos("events", ("Alati › Skripte događaja (EVENTS)", "Tools › Event scripts (EVENTS)")),
@@ -2279,6 +2284,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Looks,
             MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
             MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
+            MAct::Dos("gfx card", ("Profil grafičke kartice", "Graphics card profile")),
+            MAct::Dos("profile", ("Profil procesora", "Processor profile")),
             MAct::Dos("theme show", ("Tema iz fajla", "Theme file")),
             // Step 875: the goodbye screens on shutting down.
             MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
@@ -2300,6 +2307,26 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Steps 708 to 710: printers and the Serbian test page.
             MAct::Dos("printers", ("Štampači", "Printers")),
             MAct::Dos("print test to ram:probna.pcl", ("Štampači › Probna strana (PCL)", "Printers › Test page (PCL)")),
+            // Round 4: PCL XL (630), IPP and PWG raster (721, 751), status (711).
+            MAct::Dos(
+                "print test to ram:probna.pxl xl",
+                ("Štampači › Probna strana (PCL XL)", "Printers › Test page (PCL XL)"),
+            ),
+            MAct::Dos(
+                "print test to ram:probna.pwg ipp",
+                ("Štampači › Probna strana (IPP)", "Printers › Test page (IPP)"),
+            ),
+            MAct::Dos("printstatus", ("Štampači › Stanje (PRINTSTATUS)", "Printers › Status (PRINTSTATUS)")),
+            // Steps 738 and 741: webcams and who may use them.
+            MAct::Dos("camera", ("Kamera i dozvole (CAMERA)", "Camera and permissions (CAMERA)")),
+            // Step 748: the Knowledge Library, Neo's own ZIM first.
+            MAct::Dos("know boot:tools/neo-znanje.zim", ("Biblioteka znanja (KNOW)", "Knowledge Library (KNOW)")),
+            // Steps 752, 879, 631: scanning, the Treasury shelf, fonts.
+            MAct::Dos("scan", ("Skener (SCAN, eSCL)", "Scanner (SCAN, eSCL)")),
+            MAct::Dos("treasury", ("Riznica › Polica", "Treasury › Shelf")),
+            MAct::Dos("fonts", ("Fontovi (FONTS)", "Fonts (FONTS)")),
+            MAct::Dos("wifi", ("Mreža › Wi-Fi (WIFI)", "Network › Wi-Fi (WIFI)")),
+            MAct::Dos("sound map", ("Gramofon › Mapa zvuka", "Gramophone › Sound map")),
         ],
     ),
     (
@@ -2345,8 +2372,22 @@ fn mbar_menu_w(t: usize) -> i32 {
         })
         .max()
         .unwrap_or(0) as i32;
+    (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - 16)
+}
+
+/// A long menu in columns (the Tools menu passed the screen's bottom on
+/// 800x600 and its last items could not be reached): (left, column width,
+/// rows per column, columns), kept inside the desk.
+fn mbar_layout(t: usize) -> (i32, i32, usize, usize) {
+    let n = MBAR[t].1.len().max(1);
+    let rows = (((desk_h() - MBAR_H - 8 - 5 - 44) / ITEM_H).max(1) as usize).min(n);
+    let cols = n.div_ceil(rows);
+    let cw = mbar_menu_w(t);
+    let total = cw * cols as i32;
     let (x, _) = mbar_title_x(t);
-    (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - x - 8)
+    let x = x.min(desk_w() - total - 8).max(0);
+    let cw = if total > desk_w() { (desk_w() - 8) / cols as i32 } else { cw };
+    (x, cw, rows, cols)
 }
 
 fn mbar_on() -> bool {
@@ -2387,8 +2428,8 @@ fn mbar_title_at((px, py): (i32, i32)) -> Option<usize> {
 
 /// The pulled-down menu's place (with its shadow).
 fn mbar_menu_at(t: usize) -> Rect {
-    let (x, _) = mbar_title_x(t);
-    (x, MBAR_H, mbar_menu_w(t) + 4, ITEM_H * MBAR[t].1.len() as i32 + 8 + 5)
+    let (x, cw, rows, cols) = mbar_layout(t);
+    (x, MBAR_H, cw * cols as i32 + 4, ITEM_H * rows as i32 + 8 + 5)
 }
 
 /// The bar and, if one is open, its menu: what to draw again.
@@ -2401,9 +2442,14 @@ fn mbar_area() -> Rect {
 }
 
 fn mbar_item(t: usize, (px, py): (i32, i32)) -> Option<MAct> {
-    let (x, y, _, _) = mbar_menu_at(t);
-    let i = (py - y - 4).div_euclid(ITEM_H);
-    ((x..x + mbar_menu_w(t)).contains(&px) && py >= y + 4).then(|| MBAR[t].1.get(i as usize).copied()).flatten()
+    let (x, cw, rows, cols) = mbar_layout(t);
+    let y = MBAR_H;
+    let row = (py - y - 4).div_euclid(ITEM_H);
+    let col = (px - x).div_euclid(cw);
+    if px < x || col >= cols as i32 || py < y + 4 || row >= rows as i32 {
+        return None;
+    }
+    MBAR[t].1.get(col as usize * rows + row as usize).copied()
 }
 
 fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
@@ -2525,13 +2571,20 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     s.rect(x + 4, y + 5, w, h, mix(pal().wall_bottom, 0, 1, 2));
     s.rect(x, y, w, h, pal().page);
     s.frame(x, y, w, h, pal().line);
+    let (_, cw, rows, _) = mbar_layout(t);
     for (k, a) in MBAR[t].1.iter().enumerate() {
-        let iy = y + 4 + k as i32 * ITEM_H;
+        let (col, row) = ((k / rows) as i32, (k % rows) as i32);
+        let (ix, iy) = (x + col * cw, y + 4 + row * ITEM_H);
+        if col > 0 && row == 0 {
+            s.rect(ix, y + 4, 1, h - 8, pal().line);
+        }
         if matches!(a, MAct::BarOff | MAct::Win(2)) || *a == MAct::Neo(RESTART_ITEM) {
-            s.rect(x + 6, iy - 1, w - 12, 1, pal().line);
+            s.rect(ix + 6, iy - 1, cw - 12, 1, pal().line);
         }
         let (sr, en) = mbar_words(*a);
-        lang::draw(s, x + 12, iy + 5, (sr.as_str(), en), pal().ink, pal().muted);
+        let room = ((cw - 16) / 8).max(4) as usize;
+        let (sr, en) = (cut(sr.as_str(), room), cut(en, room));
+        lang::draw(s, ix + 12, iy + 5, (sr, en), pal().ink, pal().muted);
     }
 }
 
@@ -3062,7 +3115,8 @@ fn show_extra(desk: &mut Desk, extra: u64) -> Option<Rect> {
 /// (unless the user chose Classic, step 494), never blinking, never takes
 /// the keys. Continue closes it, Restart types GURU AGAIN, Details shows
 /// the registers and the return addresses (step 491), Save report types
-/// GURU SAVE. Inspired by: Guru Meditation (AmigaOS 1.x, 1985), the Grim
+/// GURU SAVE, Report types BUGREPORT with the Guru number (step 813).
+/// Inspired by: Guru Meditation (AmigaOS 1.x, 1985), the Grim
 /// Reaper (AmigaOS 4.0, 2006), the Mac's bomb box (System 1, 1984).
 static REAPER_PAGE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 static REAPER_DETAILS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
@@ -3100,11 +3154,13 @@ enum ReaperButton {
     Restart,
     Details,
     Save,
+    /// Report a bug (step 813): types BUGREPORT with the Guru number.
+    Report,
 }
-const REAPER_BUTTONS: [ReaperButton; 4] =
-    [ReaperButton::Continue, ReaperButton::Restart, ReaperButton::Details, ReaperButton::Save];
+const REAPER_BUTTONS: [ReaperButton; 5] =
+    [ReaperButton::Continue, ReaperButton::Restart, ReaperButton::Details, ReaperButton::Save, ReaperButton::Report];
 fn reaper_button_at(b: ReaperButton) -> Rect {
-    let w = (WIN_W - 16 * 2 - 8 * 3) / 4;
+    let w = (WIN_W - 16 * 2 - 8 * 4) / 5;
     let k = REAPER_BUTTONS.iter().position(|&x| x == b).unwrap_or(0) as i32;
     (16 + k * (w + 8), WIN_H - 42, w, 26)
 }
@@ -3176,8 +3232,13 @@ fn reaper_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
             pal().muted,
         );
     }
-    let labels =
-        [("Nastavi", "Continue"), ("Restartuj", "Restart"), ("Detalji", "Details"), ("Sačuvaj", "Save report")];
+    let labels = [
+        ("Nastavi", "Continue"),
+        ("Pokreni", "Restart"),
+        ("Detalji", "Details"),
+        ("Sačuvaj", "Save"),
+        ("Prijavi", "Report"),
+    ];
     for (b, (sr, en)) in REAPER_BUTTONS.iter().zip(labels) {
         let (bx, by, bw, bh) = reaper_button_at(*b);
         let lit = *b == ReaperButton::Continue;
@@ -6305,9 +6366,20 @@ fn neo_main() -> i64 {
                                 b""
                             }
                             ReaperButton::Save => b"guru save\r",
+                            ReaperButton::Report => b"bugreport Guru Meditation #",
                         };
                         for &c in typed {
                             let _ = neo_rt::type_to_console(FOCUS, c);
+                        }
+                        if b == ReaperButton::Report {
+                            // The Guru number and the program's name go in the
+                            // report's first line.
+                            let t = reaper_text();
+                            for part in [reaper_field(t, "guru"), " ", reaper_field(t, "name"), "\r"] {
+                                for c in part.bytes() {
+                                    let _ = neo_rt::type_to_console(FOCUS, c);
+                                }
+                            }
                         }
                         if !typed.is_empty() {
                             dog.say("Neo DOS to radi za tebe.", "Neo DOS does it for you.");

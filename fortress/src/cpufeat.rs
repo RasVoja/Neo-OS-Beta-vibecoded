@@ -45,6 +45,8 @@ pub struct Features {
     pub lzcnt: bool,
     pub movbe: bool,
     pub avx512f: bool,
+    /// AVX-512 BW, DQ, CD and VL (with F: x86-64-v4, step 633).
+    pub avx512_v4: bool,
     pub xsave: bool,
     pub osxsave: bool,
     pub now3d: bool,
@@ -75,6 +77,11 @@ pub struct Features {
     pub sme: bool,
     pub sev: bool,
     pub hypervisor: bool,
+    /// Family, model and stepping as CPUID leaf 1 gives them, the
+    /// extended fields added (step 633).
+    pub family: u32,
+    pub model: u32,
+    pub stepping: u32,
 }
 
 /// The optimisation profile (docs/CPU-PROFILES.md).
@@ -114,11 +121,18 @@ impl Features {
         vendor[0..4].copy_from_slice(&l0.ebx.to_le_bytes());
         vendor[4..8].copy_from_slice(&l0.edx.to_le_bytes());
         vendor[8..12].copy_from_slice(&l0.ecx.to_le_bytes());
-        let (c1, d1) = if max >= 1 {
+        let (a1, c1, d1) = if max >= 1 {
             let r = __cpuid(1);
-            (r.ecx, r.edx)
+            (r.eax, r.ecx, r.edx)
         } else {
-            (0, 0)
+            (0, 0, 0)
+        };
+        let base_family = (a1 >> 8) & 0xF;
+        let family = if base_family == 0xF { base_family + ((a1 >> 20) & 0xFF) } else { base_family };
+        let model = if base_family == 0x6 || base_family == 0xF {
+            ((a1 >> 4) & 0xF) | (((a1 >> 16) & 0xF) << 4)
+        } else {
+            (a1 >> 4) & 0xF
         };
         let (b7, c7) = if max >= 7 {
             let r = __cpuid_count(7, 0);
@@ -160,6 +174,7 @@ impl Features {
             lzcnt: bit(ce, 5),
             movbe: bit(c1, 22),
             avx512f: bit(b7, 16),
+            avx512_v4: bit(b7, 17) && bit(b7, 28) && bit(b7, 30) && bit(b7, 31),
             xsave: bit(c1, 26),
             osxsave: bit(c1, 27),
             // 3DNow! bits are AMD-only; Intel uses bit 31 for nothing here.
@@ -189,6 +204,9 @@ impl Features {
             sme: bit(enc, 0),
             sev: bit(enc, 1),
             hypervisor: bit(c1, 31),
+            family,
+            model,
+            stepping: a1 & 0xF,
         }
     }
 
@@ -215,6 +233,24 @@ impl Features {
         } else {
             Profile::Below
         }
+    }
+
+    /// The x86-64 micro-architecture level, 0 to 4 (step 633: v4 is
+    /// AVX-512 F, BW, CD, DQ and VL on top of v3).
+    pub fn level(&self) -> u8 {
+        match self.profile() {
+            Profile::Below => 0,
+            Profile::Base => 1,
+            Profile::Middle => 2,
+            Profile::Zen2Intel10 if self.avx512f && self.avx512_v4 => 4,
+            Profile::Zen2Intel10 => 3,
+        }
+    }
+
+    /// The chip family by vendor, family and model (step 633), and what
+    /// Neo tunes for it.
+    pub fn chip(&self) -> (&'static str, &'static str) {
+        chip(&self.vendor, self.family, self.model)
     }
 
     fn fpu_rows(&self) -> [Row; 16] {
@@ -282,6 +318,69 @@ pub fn boot_lines(f: &Features) -> [String; 3] {
     ]
 }
 
+/// Chip family and its tuning hint (step 633, docs/CPU-PROFILES.md).
+/// Unknown models get the generic line: the level alone decides.
+pub fn chip(vendor: &[u8; 12], family: u32, model: u32) -> (&'static str, &'static str) {
+    const GENERIC: (&str, &str) = ("not in Neo's table", "the x86-64 level alone decides");
+    if vendor == b"AuthenticAMD" {
+        return match (family, model) {
+            (0x10, _) => ("AMD K10 (Phenom, Athlon II)", "Base AMD64 build"),
+            (0x15, _) => {
+                ("AMD Bulldozer family (FX, A-series)", "two cores share one FPU: one FPU-heavy job per module")
+            }
+            (0x16, _) => ("AMD Jaguar/Puma", "small cores: effects Calm"),
+            (0x17, 0x00..=0x2F) => ("AMD Zen / Zen+", "v3 build; 4-core CCX: one program's threads on one CCX"),
+            (0x17, _) => (
+                "AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome)",
+                "v3 build; 4-core CCX: one program's threads on one CCX; no PCID",
+            ),
+            (0x19, 0x10..=0x1F) | (0x19, 0x60..=0x7F) | (0x19, 0xA0..=0xAF) => (
+                "AMD Zen 4 (Ryzen 7000/8000, Threadripper 7000, EPYC Genoa)",
+                "v4 build: AVX-512 (in two halves, still faster); 8-core CCD",
+            ),
+            (0x19, _) => (
+                "AMD Zen 3 (Ryzen 5000, Threadripper 5000, EPYC Milan)",
+                "v3 build; 8-core CCX: one program's threads on one CCD",
+            ),
+            (0x1A, _) => (
+                "AMD Zen 5 (Ryzen 9000, Ryzen AI 300, EPYC Turin)",
+                "v4 build: full-width AVX-512; dense cores (Zen 5c) get background jobs",
+            ),
+            _ => GENERIC,
+        };
+    }
+    if vendor == b"GenuineIntel" && family == 6 {
+        return match model {
+            0x4E | 0x5E => ("Intel Core 6th gen (Skylake)", "v3 build"),
+            0x8E | 0x9E => ("Intel Core 7th-9th gen (Kaby/Coffee Lake)", "v3 build"),
+            0xA5 | 0xA6 => ("Intel Core 10th gen (Comet Lake)", "v3 build (Lite's Intel target)"),
+            0x7D | 0x7E | 0x6A | 0x6C => ("Intel Ice Lake (Core 10th mobile, Xeon 3rd gen)", "v4 build: AVX-512"),
+            0xA7 => ("Intel Core 11th gen (Rocket Lake)", "v4 build: AVX-512"),
+            0x8C | 0x8D => ("Intel Core 11th gen mobile (Tiger Lake)", "v4 build: AVX-512"),
+            0x55 => ("Intel Xeon Scalable (Skylake-SP, Cascade Lake)", "v4 build: AVX-512"),
+            0x8F | 0xCF => ("Intel Xeon 4th/5th gen (Sapphire/Emerald Rapids)", "v4 build: AVX-512, AMX later"),
+            0xAD | 0xAE => ("Intel Xeon 6 (Granite Rapids)", "v4 build: AVX-512, AMX later"),
+            0xAF => ("Intel Xeon 6 E-cores (Sierra Forest)", "v3 build: many small cores, jobs spread wide"),
+            0x97 | 0x9A => (
+                "Intel Core 12th gen (Alder Lake, hybrid)",
+                "v3 build; P-cores for the program in front, E-cores for background jobs",
+            ),
+            0xB7 | 0xBA | 0xBF => (
+                "Intel Core 13th/14th gen (Raptor Lake, hybrid)",
+                "v3 build; P-cores for the program in front, E-cores for background jobs",
+            ),
+            0xAA | 0xAC => ("Intel Core Ultra 1 (Meteor Lake, hybrid)", "v3 build; low-power E-cores for idle work"),
+            0xBD => ("Intel Core Ultra 200V (Lunar Lake, hybrid)", "v3 build; E-cores first, battery"),
+            0xC5 | 0xC6 => {
+                ("Intel Core Ultra 200S/H (Arrow Lake, hybrid)", "v3 build; P-cores for the program in front")
+            }
+            0xCC => ("Intel Core Ultra 300 (Panther Lake, hybrid)", "v3 build; P-cores for the program in front"),
+            _ => GENERIC,
+        };
+    }
+    GENERIC
+}
+
 /// What Neo DOS's PROFILE shows: the profile, every feature, what
 /// Fortress uses today and the fallback for each missing one.
 pub fn listing(f: &Features) -> String {
@@ -290,6 +389,16 @@ pub fn listing(f: &Features) -> String {
         s.push_str(&l);
         s.push('\n');
     }
+    let (name, hint) = f.chip();
+    s.push_str(&alloc::format!(
+        "CPU family {:#x}, model {:#x}, stepping {}: {}.\nx86-64 level: v{}; tuned: {} (step 633).\n",
+        f.family,
+        f.model,
+        f.stepping,
+        name,
+        f.level(),
+        hint
+    ));
     s.push_str(&alloc::format!(
         "CPU extras: SSE4a {}, CMPXCHG16B {}, LZCNT {}, MOVBE {}, XSAVE {}, 3DNow! {}, CLFLUSHOPT {}, FSGSBASE {}, RDRAND {}.\n",
         yn(f.sse4a),

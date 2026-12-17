@@ -438,6 +438,9 @@ fn self_test() {
     let (tl, report) = crate::mem::tlsf::self_test();
     kprintln!("Self-test: TLSF real-time allocator {} ({})", if tl { "ok" } else { "FAILED" }, report);
 
+    let (hd, report) = crate::gfx::hdr_self_test();
+    kprintln!("Self-test: HDR from the EDID {} ({})", if hd { "ok" } else { "FAILED" }, report);
+
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 

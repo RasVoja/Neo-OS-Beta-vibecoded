@@ -68,6 +68,10 @@ name = "neo-dos"
 version = "0.1.0"
 
 [[package]]
+name = "neo-font"
+version = "0.1.0"
+
+[[package]]
 name = "neo-gfx"
 version = "0.0.1"
 dependencies = [
@@ -122,6 +126,10 @@ name = "neo-wave"
 version = "0.1.0"
 
 [[package]]
+name = "neo-zim"
+version = "0.1.0"
+
+[[package]]
 name = "neo-zip"
 version = "0.1.0"
 
@@ -132,6 +140,7 @@ dependencies = [
  "neo-basic",
  "neo-disc",
  "neo-dos",
+ "neo-font",
  "neo-gfx",
  "neo-guide",
  "neo-hw",
@@ -142,6 +151,7 @@ dependencies = [
  "neo-print",
  "neo-rt",
  "neo-wave",
+ "neo-zim",
  "neo-zip",
 ]
 

@@ -20,6 +20,8 @@ neo-disc = { path = "../neo-disc" }
 neo-zip = { path = "../neo-zip" }
 neo-jpeg = { path = "../neo-jpeg" }
 neo-print = { path = "../neo-print" }
+neo-zim = { path = "../neo-zim" }
+neo-font = { path = "../neo-font" }
 
 [[bin]]
 name = "neodos"

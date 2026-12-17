@@ -1,0 +1,9 @@
+[package]
+name = "neo-font"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-font.library (alias diskfont.library): reads TrueType and OpenType fonts, names, glyph coverage for Serbian Latin and Cyrillic, step 631"
+
+[lib]
+bench = false

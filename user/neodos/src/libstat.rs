@@ -43,6 +43,8 @@ fn alias(name: &str) -> &'static str {
         "neo-zip" => "xadmaster.library",
         "neo-jpeg" => "jpeg.datatype",
         "neo-print" => "printer.device",
+        "neo-zim" => "zim.datatype",
+        "neo-font" => "diskfont.library",
         _ => "-",
     }
 }

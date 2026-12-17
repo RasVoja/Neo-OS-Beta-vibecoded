@@ -251,7 +251,7 @@ Inspirisano: FILENOTE (AmigaDOS, 1985), kolona Comment u Ambient-u (MorphOS), pr
 
 | Korak | Urađeno | Još nije |
 | --- | --- | --- |
-| 772 | neo-zip.library (alias xadmaster.library): ZIP čitanje (stored i deflate, provera CRC-32), pisanje (stored); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <fascikla/ ili obrazac>`; imena ne mogu da izađu iz fascikle | Arhive kao fascikle u Ormaru Pro i Fioci, pisanje sa sažimanjem, LhA, 7z, tar.gz; arhive preko 2 MB |
+| 772 | neo-zip.library (alias xadmaster.library): ZIP čitanje (stored i deflate, provera CRC-32), pisanje (stored i deflate, drugi deo koraka 772); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <fascikla/ ili obrazac>`; imena ne mogu da izađu iz fascikle | Arhive kao fascikle u Ormaru Pro i Fioci, LhA, 7z, tar.gz; arhive preko 2 MB |
 | 763 | `DISKHEALTH`: zdravstveni dnevnik NVMe diska (temperatura, potrošeno od veka, rezerva, sati, paljenja, gašenja bez reda, greške medija) i presuda jednostavnim rečima; kernel čuva admin red za to (HW poziv 41) | SATA SMART preko AHCI, strana Diskovi u Domaru, Lampica, kretanje kroz vreme, `IMAGE WRITE` na stik (pisanje na USB stikove prvo traži sigurnosne provere Instalera) |
 | 765 | *Generalka* provere u CI: testovi na hostu koji hiljade oštećenih ulaza daju svakom čitaču fajlova koji Neo ima u biblioteci (ISO 9660/Joliet, ZIP i inflate, WAV zaglavlje i markeri, kodne strane); našli su i popravili pad na prekratkom ISO zapisu fascikle; `VER` kaže vrstu izdanja | Miri i sanitajzeri (traže nightly alat u CI), čitači DOCX/XLSX/PNG/QOI (još nisu kodirani), oznaka u Obnovi |
 

@@ -13,6 +13,7 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod deflate;
 pub mod inflate;
 
 pub const NAME: &str = "neo-zip.library";
@@ -204,12 +205,14 @@ pub struct Writer<'a> {
     pub len: usize,
     /// (local header offset, name start in `out`, name length, crc, size, date, time) per member.
     members: [(u32, u32, u16, u32, u32, u16, u16); 128],
+    /// Per member: method (0 stored, 8 deflate) and the packed size.
+    packed: [(u16, u32); 128],
     pub count: usize,
 }
 
 impl<'a> Writer<'a> {
     pub fn new(out: &'a mut [u8]) -> Writer<'a> {
-        Writer { out, len: 0, members: [(0, 0, 0, 0, 0, 0, 0); 128], count: 0 }
+        Writer { out, len: 0, members: [(0, 0, 0, 0, 0, 0, 0); 128], packed: [(0, 0); 128], count: 0 }
     }
 
     fn put(&mut self, bytes: &[u8]) -> Result<(), Error> {
@@ -219,8 +222,18 @@ impl<'a> Writer<'a> {
         Ok(())
     }
 
-    /// Adds one file; `date`/`time` in MS-DOS form.
+    /// Adds one file stored as it is; `date`/`time` in MS-DOS form.
     pub fn add(&mut self, name: &str, data: &[u8], date: u16, time: u16) -> Result<(), Error> {
+        self.add_as(name, data, date, time, false)
+    }
+
+    /// Adds one file packed with deflate when that makes it smaller
+    /// (step 772, second part), else stored.
+    pub fn add_packed(&mut self, name: &str, data: &[u8], date: u16, time: u16) -> Result<(), Error> {
+        self.add_as(name, data, date, time, true)
+    }
+
+    fn add_as(&mut self, name: &str, data: &[u8], date: u16, time: u16, pack: bool) -> Result<(), Error> {
         if self.count == self.members.len() || name.len() > 255 {
             return Err(Error::TooBig);
         }
@@ -241,7 +254,27 @@ impl<'a> Writer<'a> {
         self.put(&h)?;
         let name_at = self.len as u32;
         self.put(name.as_bytes())?;
-        self.put(data)?;
+        let mut method = 0u16;
+        let mut csize = size;
+        if pack && data.len() > 64 {
+            let room = (self.out.len() - self.len).min(data.len());
+            if let Some(n) = deflate::compress(data, &mut self.out[self.len..self.len + room]) {
+                if n < data.len() {
+                    method = 8;
+                    csize = n as u32;
+                    self.len += n;
+                }
+            }
+        }
+        if method == 0 {
+            self.put(data)?;
+        } else {
+            // The local header says deflate and the packed size.
+            let l = local as usize;
+            self.out[l + 8..l + 10].copy_from_slice(&8u16.to_le_bytes());
+            self.out[l + 18..l + 22].copy_from_slice(&csize.to_le_bytes());
+        }
+        self.packed[self.count] = (method, csize);
         self.members[self.count] = (local, name_at, name.len() as u16, crc, size, date, time);
         self.count += 1;
         Ok(())
@@ -259,8 +292,10 @@ impl<'a> Writer<'a> {
             h[8..10].copy_from_slice(&0x0800u16.to_le_bytes());
             h[12..14].copy_from_slice(&time.to_le_bytes());
             h[14..16].copy_from_slice(&date.to_le_bytes());
+            let (method, csize) = self.packed[k];
+            h[10..12].copy_from_slice(&method.to_le_bytes());
             h[16..20].copy_from_slice(&crc.to_le_bytes());
-            h[20..24].copy_from_slice(&size.to_le_bytes());
+            h[20..24].copy_from_slice(&csize.to_le_bytes());
             h[24..28].copy_from_slice(&size.to_le_bytes());
             h[28..30].copy_from_slice(&name_len.to_le_bytes());
             h[42..46].copy_from_slice(&local.to_le_bytes());
@@ -343,6 +378,36 @@ mod tests {
         let n = a.unpack(&e, &mut out).unwrap();
         assert_eq!(&out[..n], "šta".as_bytes());
         assert_eq!(e.time().0, 2026);
+    }
+
+    #[test]
+    fn deflate_round_trip() {
+        let text = "Čačak, Ђорђе, Kragujevac. ".repeat(300);
+        let mut rng = 7u32;
+        let noise: std::vec::Vec<u8> = (0..5000)
+            .map(|_| {
+                rng = rng.wrapping_mul(1_103_515_245).wrapping_add(12345);
+                (rng >> 16) as u8
+            })
+            .collect();
+        let mut buf = std::vec![0u8; 64 * 1024];
+        let mut w = Writer::new(&mut buf);
+        let (d, t) = dos_time(1_797_000_000);
+        w.add_packed("tekst.txt", text.as_bytes(), d, t).unwrap();
+        w.add_packed("noise.bin", &noise, d, t).unwrap();
+        w.add_packed("small.txt", b"hi", d, t).unwrap();
+        let len = w.finish().unwrap();
+        assert!(len < text.len() / 4 + noise.len() + 400, "len {}", len);
+        let a = Archive::open(&buf[..len]).unwrap();
+        let mut out = std::vec![0u8; 16_000];
+        let e = a.find("tekst.txt").unwrap();
+        assert_eq!(e.method, 8);
+        let n = a.unpack(&e, &mut out).unwrap();
+        assert_eq!(&out[..n], text.as_bytes());
+        let e = a.find("noise.bin").unwrap();
+        let n = a.unpack(&e, &mut out).unwrap();
+        assert_eq!(&out[..n], &noise[..]);
+        std::fs::write(std::env::temp_dir().join("neo-deflate-test.zip"), &buf[..len]).unwrap();
     }
 
     /// Generalka (step 765): random and damaged archives never panic.
