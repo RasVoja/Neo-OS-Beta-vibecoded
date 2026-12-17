@@ -539,7 +539,7 @@ Serbian angle: the Brain speaks and remembers Latin and Cyrillic; a calendar of 
 
 ### Versions 1.1 and 1.2: Retro but future ready, advanced hardware as part of bigger features (steps 832 to 840)
 
-The owner adopted the motto *Retro but future ready* and said **"Da"** to these steps (16 and 17 December 2026). Full description, the four rules and the decisions: [FUTURE-READY.md](FUTURE-READY.md). Docs only, nothing is coded. **Everything works without advanced hardware**; you see which chip works and can switch each one off; the Neural API is local and has no network permission; the Brain sends nothing off the device; no Claude and no company cloud AI. Decisions taken with the "Da", as proposed: friendly chip names with the real name beside each (*Neuron: Intel AI Boost*); neural features off by default; the Serbian motto line *Retro, ali spreman za budućnost*.
+The owner adopted the motto *Retro but future ready* and said **"Da"** to these steps (16 and 17 December 2026). Full description, the four rules and the decisions: [FUTURE-READY.md](FUTURE-READY.md). Docs only, nothing is coded. **Everything works without advanced hardware**; you see which chip works and can switch each one off; the Neural API is local and has no network permission; the Brain sends nothing off the device; no cloud AI from any company. Decisions taken with the "Da", as proposed: friendly chip names with the real name beside each (*Neuron: Intel AI Boost*); neural features off by default; the Serbian motto line *Retro, ali spreman za budućnost*.
 
 | Step | What | Inspired by (source, platform, year) | About | State |
 | --- | --- | --- | --- | --- |

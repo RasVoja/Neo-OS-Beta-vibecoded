@@ -539,7 +539,7 @@ Srpski ugao: Mozak govori i pamti latinicu i ćirilicu; kalendar pravoslavnih i 
 
 ### Verzije 1.1 i 1.2: Retro, ali spreman za budućnost, napredni hardver kao deo većih funkcija (koraci 832 do 840)
 
-Vlasnik je usvojio moto *Retro but future ready* i rekao **„Da“** ovim koracima (16. i 17. decembra 2026). Pun opis, četiri pravila i odluke: [FUTURE-READY.sr.md](FUTURE-READY.sr.md). Samo docs, ništa nije kodirano. **Sve radi i bez naprednog hardvera**; vidiš koji čip radi i svaki možeš da isključiš; Neural API je lokalan i nema dozvolu za mrežu; Mozak ništa ne šalje van uređaja; nema Claude-a ni AI iz oblaka kompanije. Odluke donete uz „Da“, kako je predloženo: prijateljska imena čipova uz pravo ime pored svakog (*Neuron: Intel AI Boost*); neuronske funkcije podrazumevano isključene; srpski red motoa *Retro, ali spreman za budućnost*.
+Vlasnik je usvojio moto *Retro but future ready* i rekao **„Da“** ovim koracima (16. i 17. decembra 2026). Pun opis, četiri pravila i odluke: [FUTURE-READY.sr.md](FUTURE-READY.sr.md). Samo docs, ništa nije kodirano. **Sve radi i bez naprednog hardvera**; vidiš koji čip radi i svaki možeš da isključiš; Neural API je lokalan i nema dozvolu za mrežu; Mozak ništa ne šalje van uređaja; nema AI iz oblaka nijedne kompanije. Odluke donete uz „Da“, kako je predloženo: prijateljska imena čipova uz pravo ime pored svakog (*Neuron: Intel AI Boost*); neuronske funkcije podrazumevano isključene; srpski red motoa *Retro, ali spreman za budućnost*.
 
 | Korak | Šta | Inspired by (izvor, platforma, godina) | Procena | Stanje |
 | --- | --- | --- | --- | --- |
