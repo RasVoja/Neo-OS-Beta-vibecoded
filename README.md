@@ -5,6 +5,8 @@
 > **Ease of look, ease of feel, ease of work, and real fun.**
 >
 > *Retrograde to the Future.* · *Upgraded Nostalgia.*
+>
+> **Retro but future ready.**
 
 **English** · [Srpski](README.sr.md)
 
@@ -106,6 +108,8 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 
 > **Every idea has its place, in the right time and with the right tool.**
 
+> **Learns with you, not for you.** (the Brain, [docs/BRAIN.md](docs/BRAIN.md))
+
 - *Just open the toolbox and work.*
 - *The best files are yours to view, use and make.*
 - *Jack of all trades.* (one system for mail, school, video, music, games and retro)
@@ -120,6 +124,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *The Martians are coming? Fine, we have a backup.*
 - *Don't panic. It's only an operating system.* (Douglas Adams)
 - *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
+- **Retro but future ready.** (adopted 16 December 2026: the classics' look and habits on a base that uses the newest chips when they are there, and works fine without them; advanced hardware plan: [docs/FUTURE-READY.md](docs/FUTURE-READY.md))
 
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
@@ -221,6 +226,12 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 
 Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
 
+## The Brain
+
+> ***Learns with you, not for you.***
+
+The **Brain** remembers and connects your projects, people, files and what you already know, on your own computer, with no account and no cloud. It shows you how down to the click, does a job only after you confirm its plan, and teaches with a help ladder (hint, explanation, example, solution) instead of handing out answers. *What I know about you* shows everything it remembers, with **Forget this** on each item. Memory and rules come in 1.1 with no AI model; free speech in 1.2 only through the Neo Assistant, an open model on your own computer. No model from a company's cloud is built in. Plan: [docs/BRAIN.md](docs/BRAIN.md).
+
 ## Plans and feature lists
 
 | Page | What it covers |
@@ -228,6 +239,7 @@ Help that teaches while you work, a short Help page in every program and a writt
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
+| [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; steps 832 to 840 (in the roadmap); added 16 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb); NeoFilm for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |
@@ -252,6 +264,8 @@ Help that teaches while you work, a short Help page in every program and a writt
 ## Built on open source
 
 Anything that already exists as a mature open project is used as the foundation; only what is new is written from scratch, and changes go back upstream. Candidates include Genode on seL4, Linux driver code in isolated components, Btrfs and EROFS, Mesa, Smithay, the Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM and Rust.
+
+**Giving back is a standard feature of the OS** (16 December 2026): whenever Neo extends a free program it ships, the work goes in one order: **Neo add-ons and services first** (GIMP and Inkscape in NeoPhoto, Kdenlive in NeoFilm: plug-ins, extensions, presets, palettes), **a patch upstream after**, **a fork only if upstream refuses**. Every change is on a public upstream list, and you see it in the system: Help › *Neo add-ons and upstream*, a tab in the Treasury, Neo DOS `UPSTREAM`. Serbian translations go back to the GNOME and KDE teams too. *Built on free software, giving back.* Steps 787 (1.0) and 788 (1.1), [docs/UPSTREAM.md](docs/UPSTREAM.md).
 
 ## How to help
 

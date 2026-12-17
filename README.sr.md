@@ -5,6 +5,8 @@
 > **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
 >
 > *Napred u prošlost.* · *Nadograđena nostalgija.*
+>
+> **Retro, ali spreman za budućnost.** (*Retro but future ready.*)
 
 [English](README.md) · **Srpski**
 
@@ -106,6 +108,8 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 
 > **Svaka ideja ima svoje mesto, u pravo vreme i sa pravim alatom.**
 
+> **Uči sa tobom, ne umesto tebe.** (Mozak, [docs/BRAIN.sr.md](docs/BRAIN.sr.md))
+
 - *Samo otvori kutiju s alatom i radi.*
 - *Najbolji fajlovi su tvoji: da ih gledaš, koristiš i praviš.*
 - *Majstor za sve.* (jedan sistem za poštu, školu, video, muziku, igre i retro)
@@ -120,6 +124,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Marsovci dolaze? Neka, imamo rezervnu kopiju.*
 - *Bez panike. To je samo operativni sistem.* (Daglas Adams)
 - *Napred u prošlost.* · *Nadograđena nostalgija.* · *Premotaj. Razvij. Ubrzaj.* (podcelina Retrofutura, [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md))
+- **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026: izgled i navike klasika na osnovi koja koristi najnovije čipove kad ih ima, a radi i bez njih; plan za napredni hardver: [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md))
 
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
@@ -221,6 +226,12 @@ Izgled radne površine, *Neo Srebro*, prati klasični Mac OS uz najbolje iz BeOS
 
 Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (1.0), puna uputstva (1.1) i interaktivni tutorijali u programima (1.2). Za zajedničko učenje ne treba nalog ni oblak: **Razgovor**, **DreamCatcher** table, **Pero zajedno** i **Školska klupa** rade na kućnoj ili školskoj mreži, pa rad dece ostaje u učionici. Plan po verzijama, sa scenarijom videa i time kako se uklapaju chat, zajednički rad i deljenje fajlova: [docs/LEARNING.sr.md](docs/LEARNING.sr.md). Gde piše *Plan*, još nije kodirano.
 
+## Mozak
+
+> ***Uči sa tobom, ne umesto tebe.***
+
+**Mozak** pamti i povezuje tvoje projekte, ljude, fajlove i ono što već znaš, na tvom računaru, bez naloga i bez oblaka. Pokaže ti kako se radi sve do klika, posao uradi tek kad potvrdiš njegov plan, i uči te lestvicom pomoći (nagoveštaj, objašnjenje, primer, rešenje) umesto da deli gotove odgovore. *Šta znam o tebi* pokazuje sve što pamti, sa dugmetom **Zaboravi ovo** na svakoj stavci. Pamćenje i pravila stižu u 1.1 bez AI modela; slobodan govor u 1.2 samo preko Neo asistenta, otvorenog modela na tvom računaru. Nijedan model iz oblaka neke kompanije nije ugrađen. Plan: [docs/BRAIN.sr.md](docs/BRAIN.sr.md).
+
 ## Planovi i liste mogućnosti
 
 | Strana | Šta pokriva |
@@ -228,6 +239,7 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
+| [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md) | *Retro, ali spreman za budućnost*: moto i napredni hardver (3D GUI, lokalni Neural API, Mozak na tihom čipu, sistemski offload, instrukcije po poslu) uz pravilo da sve radi i bez njega; koraci 832 do 840 (u roadmapu); dodato 16. decembra 2026 |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
 | [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb); NeoFilm za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
 | [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |
@@ -252,6 +264,8 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 ## Na temeljima otvorenog koda
 
 Sve što već postoji kao zreo otvoren projekat uzima se kao temelj, ispočetka se piše samo ono što je novo, a izmene se vraćaju izvornim projektima. Kandidati su Genode na seL4, kod Linux drajvera u izolovanim komponentama, Btrfs i EROFS, Mesa, Smithay, Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM i Rust.
+
+**Vraćanje zajednici je standardna funkcija OS-a** (16. decembar 2026): kad god Neo dopunjuje slobodan program koji isporučuje, rad ide jednim redom: **prvo Neo dodaci i servisi** (GIMP i Inkscape u NeoPhoto-u, Kdenlive u NeoFilm-u: dodaci, ekstenzije, šabloni, palete), **posle zakrpa upstream-u**, **fork samo ako upstream odbije**. Svaka izmena je na javnom spisku za upstream, i vidi se u sistemu: Pomoć › *Neo dodaci i upstream*, kartica u Riznici, Neo DOS `UPSTREAM`. I srpski prevodi se vraćaju GNOME i KDE timovima. *Gradimo na slobodnom softveru i vraćamo.* Koraci 787 (1.0) i 788 (1.1), [docs/UPSTREAM.sr.md](docs/UPSTREAM.sr.md).
 
 ## Kako pomoći
 

@@ -413,6 +413,72 @@ steka (detalj treba proveriti); <code>ping</code> (Majk Mus, 1983),
 <td>Windows <code>ping</code>, <code>route</code>,
 <code>tracert</code></td>
 </tr>
+<tr class="even">
+<td>D12</td>
+<td><strong><code>HASH</code></strong></td>
+<td><code>HASH neo.iso SHA256</code> ispisuje zbir;
+<code>HASH CHECK SHA256SUMS</code> proverava svaki fajl sa spiska i kaže
+rečima <em>ispravan</em> ili <em>izmenjen</em>; tester proverava ISO
+stik u samom Neu</td>
+<td><code>OFHash</code> (MorphOS 3.20, 2026)</td>
+<td><code>sha256sum</code> (GNU coreutils, 2002)</td>
+</tr>
+<tr class="odd">
+<td>D13</td>
+<td><strong><code>TIMEIT</code></strong></td>
+<td>Pokreće komandu i kaže koliko je trajala</td>
+<td><code>Time</code> (MorphOS 2.3)</td>
+<td><code>time</code> (Unix, 1970-e)</td>
+</tr>
+<tr class="even">
+<td>D14</td>
+<td><strong><code>NEWER</code></strong></td>
+<td><code>IF NEWER a b</code>: da li je jedan fajl noviji, po datumu ili
+po <code>$VER</code></td>
+<td><code>Newer</code> (MorphOS 3.6)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D15</td>
+<td><strong><code>PATHPART</code></strong></td>
+<td>Deli i spaja imena fajlova u skriptama</td>
+<td><code>PathPart</code> (MorphOS 3.2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>D16</td>
+<td><strong><code>TEE</code></strong></td>
+<td><code>TEE RAM:log.txt BOOTLOG</code> pokazuje izlaz i piše ga u
+fajl</td>
+<td><code>Clone</code> (MorphOS 3.4)</td>
+<td><code>tee</code> (Unix, 1970-e)</td>
+</tr>
+<tr class="odd">
+<td>D17</td>
+<td><strong><code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code></strong></td>
+<td>Skripta pita za tekst ili izbor u malom prozoru, odgovor ide u
+<code>ENV:</code></td>
+<td>MorphOS 3.20</td>
+<td>AmigaOS 3.x</td>
+</tr>
+<tr class="even">
+<td>D18</td>
+<td><strong><code>WAITFOR</code></strong></td>
+<td>Čeka disk, mrežu ili program, sa vremenskim ograničenjem</td>
+<td><code>WaitForLib</code>, <code>WaitForNotification</code> (MorphOS
+3.4, 3.10)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D19</td>
+<td><strong><code>BATTERY</code>, <code>NETSTAT</code>,
+<code>QUOTE</code></strong></td>
+<td>Baterija rečima; mrežne veze po programu; navodnici za ljusku, URL i
+JSON</td>
+<td>MorphOS 3.0, 3.2, 3.16</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <h2 id="demo-i-video">Demo i video</h2>
@@ -465,6 +531,16 @@ kodirano”.</p>
 <td>250</td>
 <td><code>AUTOMATE</code>, <code>NTP</code> i vremenska zona,
 <code>PING</code>, <code>ROUTE</code>, <code>TRACE</code></td>
+</tr>
+<tr class="odd">
+<td>776</td>
+<td>D12 do D19: <code>HASH</code>, <code>TIMEIT</code>,
+<code>NEWER</code>, <code>PATHPART</code>, <code>TEE</code>,
+<code>REQUESTSTRING</code>, <code>REQUESTCHOICE</code>,
+<code>WAITFOR</code>, <code>BATTERY</code>, <code>NETSTAT</code>,
+<code>QUOTE</code> (16. decembar 2026, <a
+href="MORPHOS.sr.html">MORPHOS.sr.md</a>; u sledećim rundama
+kodiranja)</td>
 </tr>
 </tbody>
 </table>

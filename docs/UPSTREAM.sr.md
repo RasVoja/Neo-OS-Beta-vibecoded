@@ -1,0 +1,72 @@
+# Vraćamo slobodnom softveru: put ka upstream-u (koraci 787 i 788)
+
+*English version: [UPSTREAM.md](UPSTREAM.md)*
+
+Vlasnik je odlučio (16. decembar 2026): *„ubaci i u promo, i u zadatke, i upstream kao standardni feature OS-a pri dopuni FLOSS softvera“*. Zato kad god Neo Boing Platinum OS nešto dodaje slobodnom programu koji isporučuje, rad ide uvek istim redom, i korisnik to vidi u sistemu. Samo dokumentacija, ništa nije kodirano.
+
+## Pravilo u tri koraka
+
+| Red | Šta Neo radi | Kada | Šta ostaje u Neu |
+| --- | --- | --- | --- |
+| 1 | **Prvo Neo dodaci i servisi**: dodaci (plug-ins), ekstenzije, šabloni podešavanja, palete, predlošci i Neo servisi sa kojima program već razgovara (portali, D-Bus, sličice). Kod samog programa se ne dira | uvek prvo, od 1.0 | dodatak, u Neo paketu |
+| 2 | **Posle toga zakrpa upstream-u**: ono što ne može kroz dodatak ide u projekat samog programa kao merge request, sa testom i opisom na engleskom | kad dodatak nije dovoljan, od 1.1 | ništa, čim upstream prihvati |
+| 3 | **Fork samo ako upstream odbije**: mala javna Neo grana samo sa odbijenom izmenom, presložena (rebase) na svako novo izdanje, sa zapisanim razlogom | tek posle jasnog „ne“ | najmanja izmena, javno |
+
+Svaka izmena ima jedan red u javnom **spisku za upstream** (`docs/upstream/LIST.md`, nastaje kad se kodira korak 787): program, izmena, vrsta (dodatak, zakrpa, fork), link, stanje (*u Neu*, *poslato*, *prihvaćeno*, *odbijeno*), datum. Zakrpa koju upstream prihvati uklanja se iz Nea sa sledećim izdanjem upstream-a.
+
+Licence: dodaci i zakrpe nose licencu samog programa (GIMP i Inkscape GPLv3 ili novija, Kdenlive GPLv2 ili novija, MLT LGPL) i navode autore; Neo kod ostaje GPLv3.
+
+## Prva tri programa
+
+Nema novog programa: sve živi u NeoPhoto-u, NeoFilm-u i Linux kutiji (pravilo *više u svakom programu*).
+
+| Program u Neu | Upstream | Neo dodaci i servisi (korak 787, 1.0) | Zakrpe upstream-u (korak 788, 1.1) |
+| --- | --- | --- | --- |
+| **NeoPhoto** (rasterska slika) | GIMP 3 | Python dodaci: *Sačuvaj za Neo* (izvoz za pozadine stola, ikone i sličice), Neo profil boja, paleta (`.gpl`) za svaku Neo temu, Neo četkice i predlošci (A4 pismo, plakat, Dijanine nalepnice) | ono što test lista koraka 727 nađe a samo GIMP može da popravi: kuke za teme, detalji dijaloga za fajlove preko portala, srpski tekst |
+| **NeoPhoto** (vektori, Inkscape deo) | Inkscape 1.x | ekstenzije (`.inx` sa Python-om): izvoz u Neo set ikona (korak 225) u svim veličinama, palete tema, predlošci, biblioteka Dijaninih simbola | isto kao gore, za Inkscape |
+| **NeoFilm** | Kdenlive nad MLT-om | profili za izvoz za Neo plejer i telefone, šabloni efekata i prelaza, predlošci natpisa, LUT-ovi po temi, Neo raspored tastera sa Win tasterom, proxy podešavanja koraka 286 do 291 | popravke nađene u koracima 727 i 732, MLT popravke gde tamo pripadaju |
+
+Servisi koje sva tri koriste bez zakrpe: Neo dijalog za fajlove preko xdg-desktop-portal-a (korak 726), meniji u Neo traci menija preko D-Bus globalnog menija (korak 725), Neo tema za GTK i Qt (korak 723), Neo sličice (korak 226).
+
+Posle ova tri, isti put važi za **svaki slobodan program koji Neo doda ili dopuni** (gThumb za Album, Paket otvorenih igara, LibreOffice u 1.1, programi Linux kutije u koraku 750): to je standardni deo dopune FLOSS softvera u Neu, a ne jednokratna stvar.
+
+## Gde se vidi u sistemu
+
+| Gde | Šta |
+| --- | --- |
+| **Pomoć › Neo dodaci i upstream** (stavka pull-down menija u NeoPhoto-u, NeoFilm-u i Albumu) | koje Neo dodatke ovaj program ima i šta je poslato njegovim autorima |
+| **Riznica (katalog otvorenih programa), kartica programa** | kartica *Neo i upstream*: dodaci, poslate zakrpe, prihvaćene zakrpe, fork ako postoji, sa linkovima |
+| **Start meni › Sistem › Vraćamo zajednici** | ceo spisak za upstream, po programima |
+| **Neo DOS** | `UPSTREAM` (spisak), `UPSTREAM gimp` (jedan program), `UPSTREAM STATUS` (poslato, prihvaćeno, odbijeno) |
+| **O programu** u svakom programu | *Napravljeno na GIMP-u 3 (GPLv3), Neo dodataka: 6, prihvaćeno upstream: 2* i zahvalnica autorima |
+
+## Koraci
+
+| Korak | Šta | Verzija | Oko |
+| --- | --- | --- | --- |
+| **787** | **Prvo Neo dodaci i spisak za upstream**: dodaci i servisi iznad za GIMP, Inkscape i Kdenlive, javni spisak za upstream, kartica u Riznici, stavka u Pomoći, stavka u start meniju, `UPSTREAM` u Neo DOS-u i pravilo zapisano u CONTRIBUTING (dodatak, pa zakrpa, pa fork). Dolazi posle 723 do 727 | 1.0, grupa 2 | 1,5 č-m |
+| **788** | **Zakrpe upstream-u kao standardni put**: ono što dodaci ne mogu ide GIMP-u (GNOME GitLab), Inkscape-u (GitLab) i KDE Invent-u (Kdenlive) kao merge request sa testovima; srpski prevodi timovima za prevod; fork samo ako odbiju, mali i javni; prihvaćene zakrpe izlaze iz Nea sa sledećim izdanjem upstream-a; isti put za svako novo izdanje upstream-a uz korak 732 i za svaki FLOSS program dodat kasnije | 1.1 | 2 č-m |
+
+Svako novo izdanje upstream-a i dalje dobija proveru od 20 do 40 sati po programu (koraci 727 i 732); korak 788 dodaje samo vraćanje izmena.
+
+## Srpski aspekt
+
+Srpski prevodi GIMP-a, Inkscape-a i Kdenlive-a (ćirilica `sr`, latinica `sr@latin`) koje Neo proverava za korake 727 i 758 vraćaju se GNOME i KDE timovima za prevod, pa ih dobija svaki korisnik Linuksa u Srbiji, ne samo korisnici Nea. Problemi sa srpskim oblicima ćiriličnih slova (б, г, д, п, т u kurzivu) prijavljuju se projektima fontova i alata. Promo rečenica: *Neo gradi na slobodnom softveru i vraća, i na srpskom.*
+
+## Inspirisano sa
+
+| Izvor | Platforma | Godina |
+| --- | --- | --- |
+| Načelo „upstream first“ (ostani blizu upstream-a) | Fedora | 2008, za proveru |
+| DEP-3 označavanje zakrpa (Forwarded, Applied-Upstream) | Debian | 2009 |
+| Upstream first za izmene kernela | ChromeOS | 2010-e, za proveru |
+| GIMP dodaci i Script-Fu | GIMP | 1997 |
+| Inkscape ekstenzije | Inkscape | 2000-e, za proveru |
+| MLT šabloni i Kdenlive profili za izvoz | KDE, MLT | 2000-e, za proveru |
+| Portovi koji šalju popravke autorima | MorphOS, Haiku | 2000-e, za proveru |
+
+## Promo
+
+- Slogan: *Gradimo na slobodnom softveru i vraćamo.* Engleski: *Built on free software, giving back.*
+- Gde: README (odeljak *Napravljeno na otvorenom kodu*), promo brošura, glasno lansiranje 1.0 (FLOSS Reddit, Hacker News, OSNews), strana *Šta donosi 1.1*. Ništa se ne objavljuje bez vlasnikovog zelenog svetla.
+- Video i demo: kratka scena *Pomoć › Neo dodaci i upstream* i kartica u Riznici, renderuje se na sledećem milestone-u, SR i EN.

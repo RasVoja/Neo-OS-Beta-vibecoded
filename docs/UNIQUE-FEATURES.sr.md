@@ -6,6 +6,8 @@ Posebna lista stvari koje Neo Boing Platinum OS (NBPOS) radi drugačije od svih 
 
 Sve ovde je **[lite]** ili **[gotovo]** i radi na običnim x86_64 i ARM računarima; ništa ne traži Neo hardver. Rukopis (Newton), koji je ovde ranije stajao samo kao ideja za daleku budućnost, sada je u planu za verziju 1.2 (korak 692).
 
+Moto (16. decembar 2026): **Retro, ali spreman za budućnost.** Ništa na ovoj strani ne traži napredni hardver; gde postoje jaka grafička karta, NPU ili posebne instrukcije procesora, one ga samo ubrzavaju ili utišavaju, a svaku možeš da vidiš i isključiš ([FUTURE-READY.sr.md](FUTURE-READY.sr.md)).
+
 Oznake: **[gotovo]** radi i testirano je u CI-ju · **[lite]** planirano za Lite.
 
 ## Sto i ekrani
@@ -35,6 +37,7 @@ Oznake: **[gotovo]** radi i testirano je u CI-ju · **[lite]** planirano za Lite
 | # | Funkcija | Šta je drugačije | Najbliže postojeće | Stanje |
 | --- | --- | --- | --- | --- |
 | 9 | **Dijana, stanarka koja nikad ne prekida** | Logo je lik koji živi na Traci, pozdravlja, spava, da savet posle greške i kaže laku noć, ali nikad ne iskače na put ([MASCOT.sr.md](MASCOT.sr.md)) | Clippy (on je prekidao), ljubimci za radnu površinu (nisu deo sistema) | [gotovo] prvi deo |
+| 34 | **Mozak koji uči umesto da odgovara** | Pamti te na tvom računaru, pokaže kako se radi sve do klika, radi tek kad potvrdiš plan, daje lestvicu pomoći umesto odgovora i pušta te da vidiš i obrišeš sve što zna ([BRAIN.sr.md](BRAIN.sr.md)). Bez modela iz oblaka, po pravilu | asistenti iz oblaka koji odgovaraju umesto tebe (Copilot i drugi); TheBrain i Obsidian za mapu | 1.1 (govor 1.2) |
 | 10 | **Tri navike za reset odjednom** | Rade Shift+Alt+Alt (Amigin Ctrl+Amiga+Amiga na svakoj PC tastaturi, glavni meki reset), Ctrl+Alt+Del (DOS i Windows), Ctrl+Win+Esc i oba Shift tastera + Esc za tvrdi reset (RISC OS), na USB i PS/2 | svaki sistem ima samo svoju | [gotovo] |
 | 16 | **Smisao za humor koji se može isključiti** | Platinasta loptica, namigivanja Planu 9 i Autostoperskom vodiču, rečenice dana iz naučne fantastike i epske fantastike, haiku od sistema, ime za tvoj računar, tvoj lični moto i Šašavi mod; jedan prekidač ih sve gasi, a prava poruka je uvek prva ([EASTER-EGGS.sr.md](EASTER-EGGS.sr.md)). Inspirisano sistemom **Plan 9 from Bell Labs** (i filmom *Plan 9 from Outer Space*), namerno | `fortune` na Unixu, skrivene igre u starim sistemima | [gotovo] prvi deo (`PLAN9`, `ULLA`, `BOING`, `KNIGHT`, `KOAN`, `HAIKU` u Neo DOS-u) |
 | 11 | **Svaki program kaže na čemu je zasnovan** | Jednostavna imena (Album, NeoFilm, NeoPhoto) i, na uvodnom ekranu, u O programu i u Pomoći, otvoreni projekat ispod (gThumb, Kdenlive, GIMP) ([APP-NAMES.sr.md](APP-NAMES.sr.md)) | Linux distribucije pokazuju samo originalna imena | [lite] |

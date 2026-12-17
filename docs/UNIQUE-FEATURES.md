@@ -6,6 +6,8 @@ A separate list of the things Neo Boing Platinum OS (NBPOS) does differently fro
 
 Everything here is **[lite]** or **[done]** and runs on ordinary x86_64 and ARM computers; nothing needs Neo hardware. Handwriting (Newton), once kept here only as a distant-future idea, is now planned for version 1.2 (step 692).
 
+Motto (16 December 2026): **Retro but future ready.** Nothing on this page needs advanced hardware; where a strong graphics card, an NPU or special processor instructions exist, they only make it faster or quieter, and you can see and switch off each one ([FUTURE-READY.md](FUTURE-READY.md)).
+
 Tags: **[done]** works and is tested in CI · **[lite]** planned for Lite.
 
 ## Desk and screens
@@ -35,6 +37,7 @@ Tags: **[done]** works and is tested in CI · **[lite]** planned for Lite.
 | # | Feature | What is different | Closest existing thing | Status |
 | --- | --- | --- | --- | --- |
 | 9 | **Dijana, a resident that never interrupts** | The logo is a character who lives on the Bar, greets, sleeps, gives a tip after an error and says good night, but never pops up in your way ([MASCOT.md](MASCOT.md)) | Clippy (it interrupted), desktop pets (not part of the system) | [done] first part |
+| 34 | **A Brain that teaches instead of answering** | Remembers you on your own computer, shows how down to the click, acts only after you confirm a plan, gives a help ladder instead of answers, and lets you see and delete everything it knows ([BRAIN.md](BRAIN.md)). No cloud model, by rule | cloud assistants that answer for you (Copilot and others); TheBrain and Obsidian for the map | 1.1 (speech 1.2) |
 | 10 | **Three reset habits at once** | Shift+Alt+Alt (the Amiga's Ctrl+Amiga+Amiga on any PC keyboard, the primary soft reset), Ctrl+Alt+Del (DOS and Windows), Ctrl+Win+Esc and both Shift keys + Esc for a hard reset (RISC OS) all work, on USB and PS/2 | each system has its own one | [done] |
 | 16 | **A sense of humour you can switch off** | The platinum ball, Plan 9 and Hitchhiker winks, lines for the day from science fiction and fantasy, haiku from the system, a name for your computer, your own motto and a Silly mode; one switch turns them all off and the real message always comes first ([EASTER-EGGS.md](EASTER-EGGS.md)). Inspired by **Plan 9 from Bell Labs** (and the film *Plan 9 from Outer Space*), with intent | `fortune` on Unix, hidden games in old systems | [done] first part (`PLAN9`, `ULLA`, `BOING`, `KNIGHT`, `KOAN`, `HAIKU` in Neo DOS) |
 | 11 | **Every program says what it is based on** | Simple names (Album, NeoFilm, NeoPhoto) and, on the splash screen, in About and in Help, the open project underneath (gThumb, Kdenlive, GIMP) ([APP-NAMES.md](APP-NAMES.md)) | Linux distributions show the original names only | [lite] |

@@ -33,6 +33,8 @@ The owner asked (12 December 2026) for a check of every Serbian word in the prog
 | 8 | INSTALL CHECK | *Neo nije bio u spisku firmvera.* | *nije bio* (was not) for *No Neo entry*; make it *Neo nije u spisku firmvera.*? |
 | 9 | Time Traveller | *Povratna karta* (return ticket) | the joke stays, or *zapis za vraćanje*? |
 
+These nine questions are test tasks in [REAL-PC-TEST.md](REAL-PC-TEST.md), section 4au: the owner decides them later (16 December 2026).
+
 ## Not done yet
 
 - About 120 Neo DOS lines are still English only: command usage lines (`COPY <from> <to>` and the like, where only *<file>*, *<name>* would change), BENCH and sysbench lines, GURU, kernel error lines (*cannot ask the kernel*), the EDIT key line, STARTUP's *Running*. A follow-up round can take them.

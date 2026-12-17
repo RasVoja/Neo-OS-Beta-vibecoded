@@ -2,6 +2,8 @@
 
 **English** · [Srpski](CREATIVE-APPS.sr.md) · Plan, updated 4 December 2026
 
+> **Gaps against Photoshop, Illustrator, Premiere and Resolve, and how we close them** (16 December 2026, steps 841 to 851, in the roadmap since 17 December 2026): [APP-GAPS.md](APP-GAPS.md).
+
 All three are **[lite]**: they run on generic x86_64 and ARM hardware and do not wait for Neo hardware. Each one first runs as a mature free program in the **Linux box** (through Flatpak), under its simple Neo name, with the "based on" line on its splash screen, in About and in Help ([APP-NAMES.md](APP-NAMES.md)). A Neo Kit interface comes after the desktop exists. Licences must be re-checked in each project's own repository before any code is merged.
 
 | Shown as | Based on | Licence (to re-check) | What it does |
