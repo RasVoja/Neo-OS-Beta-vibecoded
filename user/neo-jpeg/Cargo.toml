@@ -1,0 +1,9 @@
+[package]
+name = "neo-jpeg"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-jpeg.library (alias jpeg.datatype): baseline JPEG and MJPEG frames decoded band by band, and QOI written, for Neo's datatypes (step 739)"
+
+[lib]
+bench = false

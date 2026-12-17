@@ -3945,3 +3945,33 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: `AUTOMATE`, NTP at every start by itself, battery-low event, the Startup Editor page.
 - Tested in QEMU: ROUTE, TZ and DATE (CET), TRACE to the gateway, events at start and at ENDCLI in the boot test; NTP and NSLOOKUP by hand against a small NTP and DNS server on the host (*The clock was behind by 125 s; corrected.*). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bk. Menu: Neo › *Tools › Clock from the network (NTP)*, *Tools › Event scripts (EVENTS)*.
 - About 220 h (250 150, 770 70).
+
+## Round 3 of 17 December 2026: Renewal, lock screen, clipboard, TLSF, F1, JPEG, Notes, printing, bilingual commands, Prefs hubs (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 279 | Renewal: `RENEWAL` (SR `OBNOVA`) shows the installed and running version, the update file on a stick, *What is new* (`NEWS.sr`/`NEWS.en` in the package) and file by file *same* or *changes*; `RENEWAL DO`; Neo › *Renewal* | `fortress/src/install.rs` (`renewal`), `user/neodos/src/install.rs`, `scripts/renewal/` |
+| 280 | Differential update `NEODELTA1` (content-defined chunks, gear hash): `scripts/make-delta.py`, `NEO_UPDATE_BASE` in `make-update-package.sh` makes `neo-update-delta.tar`; the kernel builds each file from the installed one and checks SHA-256 before writing; a delta made for another set gives way to the full file | `fortress/src/delta.rs`, `fortress/src/install.rs`, `scripts/make-update-package.sh` |
+| 342 | Going back: INSTALL UPDATE keeps the changed files as `prev-*` (+ `prev.txt`); `INSTALL BACK <disk>` / `RENEWAL BACK` swaps them after checking the loader carries their sums; UNDO takes them too | `fortress/src/install.rs` |
+| 768 | Lock screen (Win+Shift+L, `LOCK`, PIN as SHA-256, HW call 43) | `fortress/src/lock.rs`, `fortress/src/input.rs`, `user/display`, `user/neodos/src/lockscreen.rs` |
+| 771 | Clipboard in the kernel (HW call 44), `CLIP`/`OSTAVA`, terminal select and Ctrl+V | `fortress/src/clip.rs`, `user/neodos/src/clip.rs`, `user/terminal` |
+| 777 | TLSF real-time allocator, its pool for the sound clip, boot self-test | `fortress/src/mem/tlsf.rs` |
+| 733 | F1 (and Help › *This program (F1)*): the short help of the window in front; `HELP PROGRAMS`, `HELP <program>`; 10 pages SR and EN | `user/neodos/src/progdocs.rs`, `user/display`, `user/neo-keys` |
+| 739 | neo-jpeg.library (alias jpeg.datatype): baseline JPEG band by band (4:4:4, 4:2:2, 4:2:0, grey, restart markers, bilinear chroma), a cut or damaged file refused; QOI writer; `JPEG <file> [TO <file.qoi>]`, `JPEG TEST`, THUMB, DATATYPE and Drawer thumbnails for JPEG | `user/neo-jpeg/`, `user/neodos/src/jpeg.rs` |
+| 821 | DreamCatcher Notes: `NOTE` (SR `ZABELEZI`) in `DH0:dreamcatcher/inbox.md` (Markdown task list), TASK, DONE, DEL, FIND across scripts and marks; **Win+D** quick capture | `user/neodos/src/dreamnotes.rs`, `fortress/src/input.rs`, `user/display` |
+| 708 | USB printer class found (07.01), IEEE 1284 Device ID read (GET_DEVICE_ID), HW call 45; `PRINTERS` (SR `STAMPACI`), the LaserJet model table (PCL, PCL XL, host-based, driverless) | `fortress/src/usb.rs`, `user/neo-print/src/models.rs`, `user/neodos/src/printing.rs` |
+| 709 | neo-print.library (alias printer.device): PJL job header (name, copies, duplex, EconoMode, resolution, paper) and PCL 5e raster pages (PackBits); `PRINT <file> TO <file.pcl>` with DUPLEX, SHORT, COPIES, ECONO, 600, LETTER, A5 | `user/neo-print/` |
+| 710 | Serbian text printed in Neo's own font (Latin and Cyrillic), the Serbian test page (`PRINT TEST TO`, `EN` for English) | `user/neo-print/src/lib.rs` |
+| 363 | `RESTORE <backup> ONLY <file|prefix*>` and `RESTORE <backup> PROGRAM <name>`: one file or one program's settings and files | `user/neodos/src/timetrip.rs` |
+| 814 | Serbian command names in Latin (marks optional) and Cyrillic: `KOPIRAJ`, `SPISAK`, `OBRIŠI`, `PRIKAŽI` and 36 more; argument words `SVE`, `SILOM`, `U`, `OD`; `KOMANDE`; CLIP's Serbian name is now `OSTAVA` | `user/neodos/src/srdos.rs` |
+| 813 | `BUGREPORT` (SR `PRIJAVI`), Help › *Report a bug…*: version, date, language, CPU, last stopped program, end of BOOTLOG into `RAM:bug-report.txt` (and DH0:); nothing is sent | `user/neodos/src/bugreport.rs` |
+| 811 | The Neo test box: `scripts/testbox/neo-testbox.bat` (Windows, WHPX or TCG), `neo-testbox.sh` (Linux KVM, macOS HVF), README SR and EN, `scripts/make-testbox.sh` | `scripts/testbox/` |
+| 789 | Prefs hubs: `PREFS HUBS`, `PREFS <hub>` with the easy choices, `MORE` unfolds the advanced ones in place; new rows Printers, Lock screen and PIN, Secure Boot | `user/neodos/src/prefs.rs` |
+| 790 | Deep links `PREFS look/theme` | `user/neodos/src/prefs.rs` |
+| 734 | The written manual of the desk and basic programs from the same pages as F1: `scripts/make-program-manual.py` writes `docs/PROGRAMS.md` and `PROGRAMS.sr.md`, the guide build makes HTML and PDF | `scripts/make-program-manual.py`, `docs/PROGRAMS*.md` |
+| 696 | First part: the soft shadow under windows (four fading bands; square looks keep the hard one) | `user/display/src/main.rs` |
+
+- Fixed on the way: `RENEWAL` on an installed Neo said *no update file* when the delta on the stick was made for the older set; now a file already at its target counts as *same*.
+- Not done: sending a job to a USB printer (bulk OUT), network printers (241), PCL XL and the print panel (711), GDI firmware upload; Notes tile on the desk; Neo BASIC keywords in Serbian (815); per-profile lock password; the rest of 696 (theme radius, inner edge, MUI frames in every window); live preview and Undo bar in the Prefs window; GPT backup and rescue (364).
+- Tested in QEMU: boot test (RENEWAL without install, LOCK, CLIP in both scripts, JPEG TEST and QOI, THUMB and DATATYPE for JPEG, PRINTERS, PRINT TEST, KOMANDE and Cyrillic commands, BUGREPORT, NOTE with Cyrillic FIND, PREFS hubs, RESTORE ONLY and PROGRAM, the TLSF and lock self-tests), USB test (RENEWAL and a differential update from the ISO, INSTALL BACK refusing a mixed set, then going back on the installed Neo). Host tests: neo-jpeg against libjpeg fixtures (Pillow) and 2 000 damaged files, neo-print (Device ID, PackBits round trip, the PCL stream read back row by row). The test box script started the S-168 ISO in QEMU on Linux; the Windows .bat is untested. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bl to 4br.
+- About 1 400 h (279 90, 280 120, 342 70, 768 80, 771 60, 777 80, 733 60, 739 140, 821 70, 708 90, 709 110, 710 50, 363 40, 814 70, 813 50, 811 50, 789 70, 790 20, 734 50, 696 30) plus fixes.

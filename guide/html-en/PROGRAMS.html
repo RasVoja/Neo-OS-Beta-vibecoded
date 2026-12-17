@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The desk and the basic programs: the manual</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="the-desk-and-the-basic-programs-the-manual">The desk and the
+basic programs: the manual</h1>
+<p><a href="../html-sr/PROGRAMS.sr.html">Srpski</a></p>
+<p>The written manual of Neo's desk and basic programs (step 734). Every
+page here is the one <strong>F1</strong> shows for the window in front,
+and the one Neo DOS <code>HELP &lt;program&gt;</code> prints: this file
+is made from the same source (<code>user/neodos/src/progdocs.rs</code>)
+by <code>scripts/make-program-manual.py</code>, so the two never differ.
+The full manual per program (the user guide and the reference) is step
+735 in 1.1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Programs</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo DOS</td>
+<td>Neo's command line: everything the desk does can be typed here in
+words, in Serbian or English.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>The desk</td>
+<td>Windows, the Bar below, the menu bar at the top and Dijana:
+everything starts here.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Calculator</td>
+<td>A tile on the desk for quick sums.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Caretaker</td>
+<td>Who works and how much: tasks, processor, temperature; hold or let
+go a program.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Drawer</td>
+<td>One volume's files as icons made from the files themselves.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Neo SysInfo and Meter</td>
+<td>This computer's speed against a Pi 5, Zen 2 and Intel PCs; the Meter
+shows VRAM, RAM and disk.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Gramophone › Wave</td>
+<td>The sound editor: cut, fade, normalise, echo, markers and
+regions.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Tester's desk</td>
+<td>This ISO's test tasks, with Passed / Failed / Skipped and an
+export.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Renewal</td>
+<td>Updates the installed Neo from a flash stick: shows what is new, one
+button, and a way back.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Lock screen</td>
+<td>Covers the desk while you are away; the PIN opens it, and no program
+sees what you type.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-neo-dos">1. Neo DOS</h2>
+<p>Neo's command line: everything the desk does can be typed here in
+words, in Serbian or English.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code (Rust); modelled on
+AmigaDOS 1.3 to 3.1 (Commodore, 1985 to 1994).</li>
+<li><strong>Keys:</strong> Up and Down: earlier commands; Tab:
+completion; Ctrl+X: clears the line; wheel: back.</li>
+<li><strong>Found by:</strong> F1, <code>HELP NEODOS</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>DIR shows the files, CD DH0: changes place.</li>
+<li>HELP TOPICS: the help topics; <COMMAND> ? gives the template.</li>
+<li>A click on a line, then on another, copies the text; Ctrl+V types it
+(CLIP).</li>
+</ol>
+<h2 id="2-the-desk">2. The desk</h2>
+<p>Windows, the Bar below, the menu bar at the top and Dijana:
+everything starts here.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on Workbench
+(Amiga, 1985) and the classic Mac (1984).</li>
+<li><strong>Keys:</strong> Win+Tab, Win+H, Win+W, Win+F, Win+M, Win+E;
+F1: help for the window in front.</li>
+<li><strong>Found by:</strong> F1, <code>HELP DESK</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>The Win key alone opens the Neo menu.</li>
+<li>Win+L changes the look; Win+Shift+L locks the screen.</li>
+<li>A right click on the desk or a window gives a menu.</li>
+</ol>
+<h2 id="3-calculator">3. Calculator</h2>
+<p>A tile on the desk for quick sums.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on Calculator
+(Mac, 1984).</li>
+<li><strong>Keys:</strong> The mouse.</li>
+<li><strong>Found by:</strong> F1, <code>HELP CALCULATOR</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>Click the digits and signs, = gives the result.</li>
+<li>C clears.</li>
+<li>Move the tile by dragging it.</li>
+</ol>
+<h2 id="4-caretaker">4. Caretaker</h2>
+<p>Who works and how much: tasks, processor, temperature; hold or let go
+a program.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on Exec
+(AmigaOS, 1985) and the BeOS Deskbar (1996).</li>
+<li><strong>Keys:</strong> Win+Shift+Esc: the control board (later); in
+Neo DOS TASKS, FREEZE.</li>
+<li><strong>Found by:</strong> F1, <code>HELP CARETAKER</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>Neo › Caretaker opens the window.</li>
+<li>Hold / Go stops and lets go a program.</li>
+<li>Why? says why a program is slow.</li>
+</ol>
+<h2 id="5-drawer">5. Drawer</h2>
+<p>One volume's files as icons made from the files themselves.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on Workbench
+drawers (Amiga, 1985).</li>
+<li><strong>Keys:</strong> The mouse; X closes.</li>
+<li><strong>Found by:</strong> F1, <code>HELP DRAWER</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>DRAWER DH0: opens a drawer.</li>
+<li>A double click opens a file.</li>
+<li>DATATYPE <file> says what a file is.</li>
+</ol>
+<h2 id="6-neo-sysinfo-and-meter">6. Neo SysInfo and Meter</h2>
+<p>This computer's speed against a Pi 5, Zen 2 and Intel PCs; the Meter
+shows VRAM, RAM and disk.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on SysInfo
+(Amiga, Nic Wilson, 1990s).</li>
+<li><strong>Keys:</strong> The mouse.</li>
+<li><strong>Found by:</strong> F1, <code>HELP SYSINFO</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>Neo › Neo SysInfo.</li>
+<li>BENCH measures, BENCH SAVE keeps the result.</li>
+<li>AVAIL shows the memory the Amiga way.</li>
+</ol>
+<h2 id="7-gramophone--wave">7. Gramophone › Wave</h2>
+<p>The sound editor: cut, fade, normalise, echo, markers and
+regions.</p>
+<ul>
+<li><strong>Based on:</strong> neo-wave.library; modelled on Audacity
+(2000) and Sound Forge (1993).</li>
+<li><strong>Keys:</strong> Commands in Neo DOS; the Gramophone window
+comes later.</li>
+<li><strong>Found by:</strong> F1, <code>HELP TALAS</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>TALAS OPEN &lt;file.wav&gt; or SAMPLES MAKE, then SAMPLES kick.</li>
+<li>TALAS VIEW, PLAY, CUT, UNDO.</li>
+<li>TALAS SAVE &lt;file.wav&gt;.</li>
+</ol>
+<h2 id="8-testers-desk">8. Tester's desk</h2>
+<p>This ISO's test tasks, with Passed / Failed / Skipped and an
+export.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on Ubuntu Apport
+(2007).</li>
+<li><strong>Keys:</strong> Commands in Neo DOS.</li>
+<li><strong>Found by:</strong> F1, <code>HELP TESTER</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>TESTER TASKS.</li>
+<li>TESTER PASS <n> or FAIL <n>.</li>
+<li>TESTER EXPORT to a stick.</li>
+</ol>
+<h2 id="9-renewal">9. Renewal</h2>
+<p>Updates the installed Neo from a flash stick: shows what is new, one
+button, and a way back.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on Grunch
+(MorphOS, around 2012).</li>
+<li><strong>Keys:</strong> Neo › Renewal.</li>
+<li><strong>Found by:</strong> F1, <code>HELP RENEWAL</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>Put neo-update.tar (or neo-update-delta.tar) on a FAT32 stick.</li>
+<li>RENEWAL shows what it brings.</li>
+<li>RENEWAL DO updates; RENEWAL BACK goes back.</li>
+</ol>
+<h2 id="10-lock-screen">10. Lock screen</h2>
+<p>Covers the desk while you are away; the PIN opens it, and no program
+sees what you type.</p>
+<ul>
+<li><strong>Based on:</strong> Neo's own code; modelled on the MorphOS
+lock and Win+L in Windows XP (2001).</li>
+<li><strong>Keys:</strong> Win+Shift+L; Win+L stays the look
+switch.</li>
+<li><strong>Found by:</strong> F1, <code>HELP LOCK</code></li>
+</ul>
+<p>The first three things:</p>
+<ol type="1">
+<li>LOCK PIN <pin> sets the PIN.</li>
+<li>Win+Shift+L locks.</li>
+<li>The PIN, then Enter, opens it.</li>
+</ol>
+<p>Inspired by: the Amiga Workbench manual (Commodore, 1985), the
+Macintosh owner's guide (Apple, 1984); Serbian angle: <em>Računari u
+vašoj kući</em> (Galaksija, 1984).</p>
+</body>
+</html>

@@ -46,6 +46,8 @@ mod pci;
 mod sync;
 mod syscheck;
 
+mod clip;
+mod delta;
 #[cfg(target_arch = "x86_64")]
 mod efi;
 mod elf;
@@ -56,6 +58,7 @@ mod install;
 mod iostat;
 mod ipc;
 mod irq;
+mod lock;
 mod pointer;
 mod process;
 mod program_tests;

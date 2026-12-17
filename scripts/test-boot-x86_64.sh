@@ -73,6 +73,7 @@ expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
+expect "Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds, pool whole again"
 expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
 expect "ACPI [0-9.+]*: 4 CPUs, I/O APIC at 0xfec00000, [0-9]* interrupt overrides, power off ready."
@@ -219,7 +220,7 @@ expect "^A stopped program gets the Grim Reaper box again."
 # Neo DOS typed on the PS/2 keyboard: QEMU's monitor presses the keys, the
 # keyboard service in user mode turns them into characters.
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}echo ;[]\recho {sendkey alt-shift}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
+python3 scripts/sendkeys.py "$sock" 2 'echo Typed on PS/2!\rcho Strelice na PS/2{sendkey home}e{sendkey end}!\recho AXB{sendkey left}{sendkey left}{sendkey delete}C\r{sendkey alt-shift}{sleep 1}echo ;[]\recho {sendkey alt-shift}{sleep 1}qwe;{sendkey apostrophe}\r{sendkey alt-shift}{mouse_move 30 20}{mouse_move 10 5}endcli\r' &
 keys=$!
 boot "neo.shell"
 wait $keys || true
@@ -376,7 +377,54 @@ expect "Wrote 2 bytes to dh0:x"
 # Step 763: the NVMe health log.
 expect "^NVMe disk: QEMU NVMe Ctrl"
 expect "^Verdict: the disk is healthy."
+# Steps 279, 768 and 771 (17 December 2026): Renewal with nothing
+# installed, the lock screen's PIN, the clipboard in both scripts and the
+# last command's whole output.
+input='renewal\rlock state\rlock pin 2468\rlock state\rlock pin off\rclip Zdravo svete, ljubav i Džem\rclip\rclip cyrillic\rclip latin\rver\rclip last\rclip\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "RENEWAL, LOCK, CLIP: exit status $status, expected 33"
+expect "^Neo is not installed on this PC's disk; Renewal refreshes an installed Neo"
+expect "^No update file on a flash stick"
+expect "^Screen: open; PIN: not set (Enter unlocks); wrong tries: 0"
+expect "^The PIN is set; only its SHA-256 is kept, in ENVARC:lockpin."
+expect "^Screen: open; PIN: set; wrong tries: 0"
+expect "^The PIN is gone: Enter unlocks."
+expect "^Zdravo svete, ljubav i Džem"
+expect "^Здраво свете, љубав и Џем"
+expect "^The last command's whole output is in the clipboard: [1-9][0-9]* bytes"
+expect "^Neo Boing Platinum OS"
 [ "$(tr -d '\0' < "$rwdisk" | wc -c)" -eq 0 ] || fail "something was written to a disk that is not a Neo disk"
+# Steps 739, 708 to 710, 814, 813 (17 December 2026), a session of their
+# own (typed-ahead serial input over 256 bytes is lost).
+input='jpeg test\rjpeg ram:test.jpg to ram:t.qoi\rthumb ram:t.qoi\rthumb ram:test.jpg\rdatatype ram:test.jpg\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "JPEG: exit status $status, expected 33"
+# Step 739: a JPEG photo decoded, compared with libjpeg, turned into QOI.
+expect "^JPEG TEST: 64 x 48, 4:2:0; mean difference from libjpeg [0-3]\.[0-9], largest [0-9]* (OK)"
+expect "^  Thumbnail: 64 x 48 (OK)"
+expect "^  Half a file: refused, not shown half-read. (OK)"
+expect "^JPEG ram:test.jpg: 64 x 48, 4:2:0, baseline (2019 bytes; jpeg.datatype 0.1)"
+expect "^  Written as QOI: ram:t.qoi"
+expect "^THUMB ram:t.qoi: 64 x 48 -> 64 x 48"
+expect "^THUMB ram:test.jpg: 64 x 48 -> 64 x 48"
+expect "^ram:test.jpg: picture, JPEG 64 x 48, 4:2:0 (2019 bytes)"
+input='printers\rprinters id MFG:HP;MDL:HP LaserJet 1020;CMD:ZJS;\rprint test to ram:t.pcl\rkopiraj boot:README u ram:r.txt\rприкажи ram:r.txt\rkomande\rbugreport Probni izvestaj\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PRINT, KOMANDE, BUGREPORT: exit status $status, expected 33"
+# Steps 708 to 710: printers, the LaserJet table, the Serbian test page in PCL.
+expect "^  No USB printer found."
+expect "^    In the LaserJet table: LaserJet 1020; duplex: by hand"
+expect "^    Takes: host-based (GDI): needs HP's firmware file"
+expect "^PRINT: 1 pages of the test page (A4, one side, 300 dpi, toner normal, 1 cop.) written to ram:t.pcl ([0-9]* bytes of PCL)."
+# Step 814: Serbian command names in both scripts, Serbian argument words.
+expect "^Neo Boing Platinum OS Lite boot image (x86_64)"
+expect "^  KOPIRAJ  *КОПИРАЈ  *COPY"
+expect "^  OBRIŠI  *ОБРИШИ  *DELETE"
+# Step 813: the bug report, written to RAM:, never sent.
+expect "^The bug report is in RAM:bug-report.txt.* ([0-9]* lines, [0-9]* bytes)."
 # ENVARC: on RAD: and boot from RAD: (queue item 5, RAD.md): with DH0: in
 # memory, saved settings are kept in RAD: too and come back after a restart
 # Neo starts, the boot screen takes its look from them, and RAD:'s own
@@ -463,7 +511,7 @@ expect "^Fortress uses today: integer code and software floating point"
 expect "^  SSE2 registers saved per thread (FXSAVE): ready"
 expect "^  PCID: \\(ready\\|not here, fallback: a full TLB flush\\)"
 expect "^Programs on BOOT:"
-expect "^  terminal 0.5 (3.12.2026)"
+expect "^  terminal 0.6 (17.12.2026)"
 expect "^  crash 0.2 (29.11.2026)"
 # The third report (30 November 2026): runner's whole $VER string, AVAIL
 # only what is free, PROCS the processes.
@@ -587,7 +635,7 @@ expect "^kraj = dobar in ENV: until restart"
 expect "Did you mean: SETENV a b?"
 expect "^Neo DOS 0.7 on Fortress"
 expect "^neodos 0.7 (30.11.2026)"
-expect "^terminal 0.5 (3.12.2026)"
+expect "^terminal 0.6 (17.12.2026)"
 expect "kraj is gone from ENV: and ENVARC:"
 # Step 148: the look chooser. LOOKMENU picks a look (2 = ICE Look) and
 # keeps it in ENVARC:look; A asks at every start. The next start asks
@@ -767,7 +815,7 @@ expect "^Task 5 (neodos) keeps the system going"
 expect "Program hello-window ended by BREAK."
 expect "^Processor: 52.5 °C (made up for the test (neo.temptest)), limit 95.0 °C"
 expect "^The Caretaker is on the desk"
-expect "^BOOT:s/startup-sequence: script (446 bytes)"
+expect "^BOOT:s/startup-sequence: script (446"
 expect "^DRAWER BOOT: 15 icons (more not shown)"
 expect "^   10 Neo program"
 expect "^Ctrl+Amiga+Amiga *Shift+Alt+Alt or Ctrl+Alt+Del"
@@ -2143,6 +2191,70 @@ expect "^    : moj tekst"
 expect '^  "wallpaper" (Windows) = look'
 expect "^  Desk look: "
 expect '^  "ease of access" (Windows 10) = accessibility'
+
+# Step 821: DreamCatcher Notes (the Inbox in Markdown on DH0:), a note
+# made a task and done, FIND without Serbian marks and across scripts.
+fresh_disk
+input='note
+note Kupi čašu za Džem
+note Позови Ђорђа
+note casa
+note task 1
+note done 1
+note find djordja
+note list
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "NOTE: exit status $status, expected 33"
+expect "^  Empty. NOTE <text> or Win+D anywhere adds a note."
+expect "^Note 2 is in the Inbox"
+expect "^Now a task 1: Kupi čašu za Džem"
+expect "^Done 1: Kupi čašu za Džem"
+expect "^  2.     Позови Ђорђа"
+expect "^1 found (marks and script ignored)."
+expect "^  1. \[x\] Kupi čašu za Džem"
+expect "^3 notes, 0 open tasks."
+
+# Steps 789 and 790: the eight Prefs hubs, a deep link, More… in place.
+input='prefs hubs\rprefs look/goodbye\rprefs privacy\rprefs privacy more\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "PREFS hubs: exit status $status, expected 33"
+expect "^Prefs: eight hubs (PREFS <hub>):"
+expect "^  8. Privacy and security  (PREFS privacy; 1 easy, 1 more)"
+expect "^  Goodbye screens: "
+expect "^  Lock screen and PIN: -  (LOCK PIN <pin>"
+expect "^  More… (1 advanced): PREFS privacy MORE"
+expect "^  Secure Boot  (SECUREBOOT)"
+
+# Step 363: RESTORE of one file (ONLY) and of one program's settings
+# and files (PROGRAM) from a Time Traveller backup; only the preview.
+fresh_disk
+input='write dh0:a.txt jedan
+write dh0:b.txt dva
+setenv save talasvol 5
+backup dh0:
+write dh0:a.txt promenjen
+write dh0:b.txt promenjen
+setenv save talasvol 7
+restore dh0: only a.txt
+restore dh0: program talas
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "RESTORE ONLY: exit status $status, expected 33"
+expect "^Only: a.txt"
+expect "^  changed  a.txt "
+expect "^0 new, 1 changed, 0 the same"
+expect "^Nothing was written. To bring it back, type the backup's date too: RESTORE DH0:neo-[0-9-]*.timetrip ONLY a.txt DO "
+expect "^Only the program: talas"
+expect "^  changed  envarc/talasvol "
+expect "^0 new, 1 changed, 0 the same"
 
 # Steps 772, 765: PACK a folder into a ZIP, list it, unpack it, the VER
 # release line.

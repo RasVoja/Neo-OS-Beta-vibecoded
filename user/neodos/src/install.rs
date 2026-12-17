@@ -679,6 +679,18 @@ pub fn install(shell: &Shell, arg: &str) {
         crate::groups::command(rest.as_str());
         return;
     }
+    // INSTALL BACK [<disk>] (step 342): the kept earlier version and the
+    // installed one change places (Renewal's Go back, step 279).
+    if first.eq_ignore_ascii_case("back") || first.eq_ignore_ascii_case("nazad") {
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("back");
+        if let Some(d) = words.next() {
+            line.push(" ");
+            line.push(d);
+        }
+        kernel_install(line.as_str(), "");
+        return;
+    }
     // INSTALL UNDO <disk> and INSTALL CHECK go straight to the kernel
     // (steps 680 and 681).
     if first.eq_ignore_ascii_case("undo") || first.eq_ignore_ascii_case("vrati") {
@@ -1525,4 +1537,167 @@ fn restart_into_windows() {
             text.trim().strip_prefix("error ").unwrap_or(text.trim())
         ),
     }
+}
+
+/// `RENEWAL` (SR `OBNOVA`, step 279, Renewal the Grunch way): one place,
+/// one button. Without a word it shows what the update file on a stick
+/// would bring before anything is written: the installed version and the
+/// new one, *What is new* in plain words (System, Programs, Drivers), the
+/// files that change and how much travels (a differential file carries
+/// only the changes, step 280), and the earlier version kept to go back
+/// to (step 342). `RENEWAL DO` updates (as `INSTALL UPDATE FLASH`),
+/// `RENEWAL BACK` goes back (and forward again), `RENEWAL DETAILS` adds
+/// the files that stay the same.
+///
+/// Inspired by: Grunch (MorphOS, around 2012), Software Update (Mac OS X
+/// 10.0, 2001), ChromeOS A/B updates (2010s).
+pub fn renewal(arg: &str) {
+    let mut words = arg.split_whitespace();
+    let first = words.next().unwrap_or("");
+    let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
+    if is("do", "uradi") || is("update", "osvezi") {
+        println!(
+            "{}",
+            tr(
+                "Obnova: osvežavam Neo sa fleša (ne gasi računar).",
+                "Renewal: updating Neo from the flash stick (do not switch off)."
+            )
+        );
+        kernel_install("update flash", "");
+        return;
+    }
+    if is("back", "nazad") {
+        let mut line = neo_rt::lang::Txt::new();
+        line.push("back");
+        if let Some(d) = words.next() {
+            line.push(" ");
+            line.push(d);
+        }
+        kernel_install(line.as_str(), "");
+        return;
+    }
+    if !first.is_empty() && !is("details", "detalji") {
+        println!(
+            "{}",
+            tr(
+                "OBNOVA [DETALJI] pokazuje šta donosi fajl za osvežavanje na flešu; OBNOVA URADI osvežava, OBNOVA NAZAD vraća raniju verziju.",
+                "RENEWAL [DETAILS] shows what the update file on a flash stick brings; RENEWAL DO updates, RENEWAL BACK returns to the earlier version."
+            )
+        );
+        return;
+    }
+    let details = !first.is_empty();
+    let mut buf = [0u8; 16384];
+    let line: &str = if matches!(crate::dos_lang(), 2 | 3) { "renewal sr" } else { "renewal en" };
+    buf[..line.len()].copy_from_slice(line.as_bytes());
+    let text = hw_text(neo_rt::HW_INSTALL, &mut buf);
+    if let Some(e) = text.lines().find_map(|l| l.strip_prefix("error ")) {
+        println!("{} {}", tr("Obnova ne može da pročita fajl:", "Renewal cannot read the file:"), e);
+        return;
+    }
+    let get =
+        |key: &str| text.lines().find_map(|l| l.strip_prefix("v ").and_then(|r| r.strip_prefix(key)).map(str::trim));
+    println!("{}", tr("Obnova (Renewal)", "Renewal"));
+    println!("{}", tr("================", "======="));
+    let disk = get("disk ").unwrap_or("-");
+    if disk == "-" {
+        println!(
+            "{}",
+            tr(
+                "Neo nije instaliran na disku ovog računara; Obnova osvežava instalirani Neo (INSTALL PLAN, pa INSTALL DO).",
+                "Neo is not installed on this PC's disk; Renewal refreshes an installed Neo (INSTALL PLAN, then INSTALL DO)."
+            )
+        );
+    } else {
+        println!("{} {}: {}", tr("Instaliran na", "Installed on"), disk, get("installed ").unwrap_or("-"));
+    }
+    println!("{} {}", tr("Sada radi:", "Running now:"), get("running ").unwrap_or("-"));
+    if let Some(k) = text.lines().find_map(|l| l.strip_prefix("k ")) {
+        println!("{} {}", tr("Ranija verzija čuvana za povratak:", "Earlier version kept to go back to:"), k);
+    }
+    let file = get("file ").unwrap_or("-");
+    if file == "-" {
+        println!(
+            "{}",
+            tr(
+                "Na flešu nema fajla za osvežavanje (neo-update.tar ili neo-update-delta.tar na FAT32 ili exFAT stiku; MOUNT ga pokazuje).",
+                "No update file on a flash stick (neo-update.tar or neo-update-delta.tar on a FAT32 or exFAT stick; MOUNT shows it)."
+            )
+        );
+        return;
+    }
+    println!("{} {}", tr("Fajl:", "File:"), file);
+    println!("{} {}", tr("Nova verzija:", "New version:"), get("new ").unwrap_or("-"));
+    let news: neo_rt::lang::Txt = {
+        let mut t = neo_rt::lang::Txt::new();
+        for l in text.lines().filter_map(|l| l.strip_prefix("n ")) {
+            t.push(l);
+            t.push("\n");
+        }
+        t
+    };
+    if !news.as_str().is_empty() {
+        println!();
+        println!("{}", tr("Šta je novo:", "What is new:"));
+        for l in news.as_str().lines() {
+            println!("  {}", l);
+        }
+    }
+    println!();
+    let (mut changes, mut travels, mut full) = (0, 0u64, 0u64);
+    for l in text.lines().filter_map(|l| l.strip_prefix("f ")) {
+        let mut w = l.split_whitespace();
+        let (Some(name), Some(state), Some(kib), Some(delta)) = (w.next(), w.next(), w.next(), w.next()) else {
+            continue;
+        };
+        let kib: u64 = kib.parse().unwrap_or(0);
+        let delta: u64 = delta.parse().unwrap_or(0);
+        let same = state == "same";
+        if !same {
+            changes += 1;
+            full += kib;
+            travels += if delta > 0 { delta } else { kib };
+        }
+        if same && !details {
+            continue;
+        }
+        let how = if same {
+            tr("isto", "same")
+        } else if delta > 0 {
+            tr("menja se, stiže samo razlika", "changes, only the difference travels")
+        } else {
+            tr("menja se", "changes")
+        };
+        if delta > 0 && !same {
+            println!("  {:<20} {:>7} KiB  {} ({} KiB)", name, kib, how, delta);
+        } else {
+            println!("  {:<20} {:>7} KiB  {}", name, kib, how);
+        }
+    }
+    if changes == 0 {
+        println!(
+            "{}",
+            tr(
+                "Instalirani Neo je već ova verzija: nema šta da se osveži.",
+                "The installed Neo is already this version: nothing to update."
+            )
+        );
+        return;
+    }
+    println!(
+        "{} {} ({} {} KiB {} {} KiB).",
+        tr("Menja se fajlova:", "Files that change:"),
+        changes,
+        tr("stiže", "travelling"),
+        travels,
+        tr("od", "of"),
+        full
+    );
+    println!(
+        "{}",
+        tr(
+            "[ Osveži ]  OBNOVA URADI (Neo › Obnova › Osveži). Tvoji fajlovi na DH0: i podešavanja u ENVARC: ostaju; ranija verzija se čuva za OBNOVA NAZAD.",
+            "[ Update ]  RENEWAL DO (Neo › Renewal › Update). Your files on DH0: and your settings in ENVARC: stay; the earlier version is kept for RENEWAL BACK."
+        )
+    );
 }

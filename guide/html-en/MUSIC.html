@@ -400,6 +400,347 @@ Stripes (Spectrum) and more. Gramophone also gets
 <strong>Station</strong>, a local stream for the home, school or club
 network. Step 384 and 388; see <a
 href="RETROFUTURE.html">RETROFUTURE.md</a>, sections 4.5 and 5.</p>
+<h2
+id="m10-wave-talas-gramophones-edit-mode-added-17-december-2026-step-867">M10:
+Wave (Talas), Gramophone's Edit mode (added 17 December 2026, step
+867)</h2>
+<p>The owner asked (17 December 2026) for a central audio editor
+<strong>based on Audacity</strong>, with <em>"something smart that Cool
+Edit, WaveLab and Sound Forge had"</em>. By the rule <em>grow a program
+before adding one</em> it is <strong>not a new program</strong>: it is
+Gramophone's <strong>Edit</strong> mode, beside Library, Production and
+Disc. The Audacity engine does the work (GPL-2.0 or later, to be
+checked); Neo adds the Neo Kit window, the menus and the ideas below.
+Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm).</p>
+<h3 id="what-we-take-from-the-classics">What we take from the
+classics</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>What it does in Wave</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Live preview of an effect</td>
+<td>Hear the effect while you turn its knobs, before <em>Apply</em>;
+bypass button</td>
+<td>Sound Forge (Sonic Foundry, Windows, 1993)</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>Work in the background</td>
+<td>Long effects and saving run in the background with a progress bar;
+you keep listening and editing elsewhere</td>
+<td>Cool Edit (Syntrillium, Windows, 1996, to be checked)</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>Snap to zero crossing, trim silence</td>
+<td>Cuts land on zero crossings (no clicks); <em>Trim silence</em> at
+the start and the end</td>
+<td>Sound Forge (1993)</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>Fades with curves</td>
+<td>Fade in and out, crossfade, with linear, logarithmic and S curves
+drawn on the wave</td>
+<td>Sound Forge (1993); Cool Edit (1996)</td>
+<td>1.0</td>
+</tr>
+<tr class="odd">
+<td>Markers and regions</td>
+<td>Markers and named regions in a list; <em>Save each region as a
+file</em> (cuts a long recording into tracks)</td>
+<td>Sound Forge regions list (1990s); WaveLab (Steinberg, Windows,
+1995)</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td>Spectral view and spectral repair</td>
+<td>Switch the wave to a spectrogram, select a cough, a whistle or a
+phone ring by time and frequency and remove it</td>
+<td>Cool Edit spectral view (Syntrillium, 1996, to be checked); Adobe
+Audition spectral editing (2000s, to be checked)</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>Noise print</td>
+<td>Select a few seconds of pure noise, <em>Learn noise</em>, then
+remove it from the whole file</td>
+<td>Cool Edit noise reduction (1996, to be checked)</td>
+<td>1.0 (Audacity already has it)</td>
+</tr>
+<tr class="even">
+<td>Restoration</td>
+<td>Click, pop and crackle removal for records and tapes, hum filter 50
+Hz (Europe) and 60 Hz</td>
+<td>Sound Forge Noise Reduction plug-in (1990s); WaveLab restoration (to
+be checked)</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>Smart loudness</td>
+<td>Normalise to loudness, not only to peak: EBU R128 and LUFS targets
+(streaming, radio, podcast presets), true peak limit; a loudness
+meter</td>
+<td>WaveLab (Steinberg, from the 2000s, to be checked); EBU R128
+(2010)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>Mastering chain</td>
+<td>A chain of effects saved as a preset (EQ, compressor, limiter,
+dither) and used on any file</td>
+<td>Sound Forge Plug-in Chainer (1990s); WaveLab Master Section</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>Batch processing</td>
+<td>Run a chain, a format conversion or loudness on a whole folder; also
+as Neo DOS
+<code>WAVE BATCH &lt;folder&gt; CHAIN=&lt;preset&gt;</code></td>
+<td>Sound Forge Batch Converter; WaveLab Batch Processor (to be
+checked)</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>Montage to disc</td>
+<td>Order tracks, gaps and crossfades, then burn an audio CD or write a
+disc image through step 869</td>
+<td>WaveLab Audio Montage (Steinberg, 2000s)</td>
+<td>1.1, after 869</td>
+</tr>
+<tr class="odd">
+<td>Pencil</td>
+<td>Redraw a single click by hand at sample zoom</td>
+<td>Cool Edit and Sound Forge (1990s)</td>
+<td>1.0 (Audacity already has it)</td>
+</tr>
+<tr class="even">
+<td>Macros</td>
+<td>Record what you did as a Neo BASIC macro
+(<code>neo-basic.library</code>, step 865)</td>
+<td>Sound Forge scripting (2000s); Cool Edit scripts (1990s, to be
+checked)</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="moving-sound-between-gramophones-modes-added-17-december-2026-part-of-step-867">Moving
+sound between Gramophone's modes (added 17 December 2026, part of step
+867)</h3>
+<p>Until now only Production had an exchange (M6: MIDI ports and a
+shared Stems folder). With Edit, all four modes share one path, so
+nothing is copied by hand:</p>
+<table>
+<thead>
+<tr class="header">
+<th>From › to</th>
+<th>How</th>
+<th>What happens to the file</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Library › Edit</td>
+<td>right click on a song › <em>Edit in Wave</em>, or drag it onto the
+Edit tab</td>
+<td>Wave opens the original; <em>Save</em> writes a new version next to
+it (Time Traveller keeps the old one), <em>Save as</em> makes a
+copy</td>
+</tr>
+<tr class="even">
+<td>Disc › Library or Edit</td>
+<td><em>Rip to Library</em> (secure rip, step 869), then <em>Edit</em>;
+or rip straight into Edit</td>
+<td>a FLAC in the Library, with the disc's names and cover</td>
+</tr>
+<tr class="odd">
+<td>Edit › Production</td>
+<td><em>Send to Production</em>: the selection or the whole file goes in
+as a sample or a stem</td>
+<td>a link in the project, not a copy; <code>SAMPLES:</code> and the
+Stems folder of M6 are the same place</td>
+</tr>
+<tr class="even">
+<td>Production › Edit</td>
+<td>right click on a sample or a bounced stem › <em>Edit in Wave</em>;
+on save, Production reloads it</td>
+<td>one file, used by both</td>
+</tr>
+<tr class="odd">
+<td>Edit or Production › Library</td>
+<td><em>Add to Library</em> (export with loudness preset, step 867 smart
+tools)</td>
+<td>a new song in the Library with tags</td>
+</tr>
+<tr class="even">
+<td>Library, Edit or Production › Disc</td>
+<td><em>Add to disc montage</em> (WaveLab-style montage, then burn
+through step 869)</td>
+<td>the montage only points to the files until the burn</td>
+</tr>
+</tbody>
+</table>
+<p>Under it: one <strong>shared clip list</strong> (Gramophone ›
+<em>Clips</em>, also a panel in every mode) holds the last 50 selections
+and files; dragging between modes and to other programs (NeoFilm, Quill,
+Letter) goes through the system Clips (steps 215 to 221) and Smart Drop.
+Files are never duplicated inside Gramophone: every mode points to the
+same file on disk, a copy is made only on <em>Save as</em> or on export.
+Neo DOS:
+<code>GRAMOPHONE SEND &lt;file&gt; TO EDIT|PRODUCTION|LIBRARY|DISC</code>.</p>
+<h3 id="giving-back-to-audacity">Giving back to Audacity</h3>
+<p>The same upstream rule as for GIMP, Inkscape and Kdenlive (steps 787
+and 788, <a href="UPSTREAM.html">UPSTREAM.md</a>): Neo add-ons for
+Audacity first (Nyquist plug-ins, macros, presets), what they cannot do
+goes to Audacity as a patch, a fork only if refused. Wave's About says
+<em>Built on Audacity (GPL), Neo add-ons: n, accepted upstream:
+n</em>.</p>
+<h3 id="what-we-skip">What we skip</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multitrack mixing inside the editor (Cool Edit Pro, 1997)</td>
+<td>That is Gramophone's Production mode and Neo Studio in 1.2; Wave
+stays an editor for one file</td>
+</tr>
+<tr class="even">
+<td>Video track and DVD authoring (Sound Forge)</td>
+<td>Video belongs to NeoFilm; discs to step 869</td>
+</tr>
+<tr class="odd">
+<td>Closed plug-in formats first</td>
+<td>LV2 and CLAP first, LADSPA for old effects; VST3 only after its
+licence is checked</td>
+</tr>
+<tr class="even">
+<td>Cloud "AI" restoration</td>
+<td>No company cloud in Neo; a local open model could come with the Neo
+Assistant in 1.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Menu:</strong> pull-down Gramophone › Mode › Edit; right
+click on a sound file › <em>Edit in Wave</em>; start menu › Music ›
+Wave. <strong>Neo DOS:</strong> <code>WAVE &lt;file&gt;</code> (SR
+<code>TALAS</code>), <code>WAVE BATCH</code>. <strong>Serbian
+angle:</strong> loudness presets for RTS and Radio Beograd (the EBU R128
+standard Serbian broadcasting follows, to be checked), menus in Latin
+and Cyrillic, and a <em>Cut a cassette into songs</em> guide for family
+tapes from the Yugoslav years.</p>
+<p><strong>Code (17 December 2026, first part of 867 and the first code
+of 871 and 872, moved forward):</strong> <code>user/neo-wave</code>
+(<code>neo-wave.library</code>) and Neo DOS <code>TALAS</code>
+(<code>WAVE</code>): open WAV (8 to 32 bits, mono or stereo, any rate)
+into 16-bit mono at 24 kHz, 20 seconds for now; VIEW, PLAY (through the
+kernel's hardware call 40), CUT, KEEP, SILENCE, FADE IN/OUT with linear,
+log and S curves, GAIN, NORMALIZE, REVERSE, ECHO, TRIM silence, one
+UNDO, SAVE; cuts snap to zero crossings. <code>RITAM</code> (Ritam 8,
+eight voices made from nothing) and <code>KISELINA</code> (Kiselina 3,
+saw through a resonant filter with accent and slide) write into the same
+sound; both names are working names.
+<code>SAMPLES LIST | MAKE | &lt;name&gt;</code>: twelve CC0 sounds made
+by these synths in <code>SAMPLES:</code> (DH0:samples/) with
+CREDITS.txt. Pull-down View › Gramophone › <em>Edit sound (Wave)</em>
+and <em>Ritam 8</em>. Not yet: the Audacity engine and the Gramophone
+window (with the Linux box), FLAC/OGG/MP3/AIFF/8SVX, markers, spectrum,
+recorded samples (people's voices, Serbian shouts).</p>
+<p><strong>Code (17 December 2026, second part of 867):</strong> markers
+and regions (<code>TALAS MARK &lt;name&gt; &lt;place&gt;</code>,
+<code>TALAS REGION &lt;name&gt; &lt;from&gt; &lt;to&gt;</code>,
+<code>TALAS MARKS</code>, <code>TALAS UNMARK &lt;name&gt;|ALL</code>),
+kept in the WAV's <code>cue </code> and
+<code>LIST</code>/<code>adtl</code> chunks so Audacity, Sound Forge,
+WaveLab and Reaper read them; they follow CUT, KEEP, TRIM and REVERSE,
+and every place can be a marker's name (<code>TALAS PLAY verse</code>,
+<code>TALAS CUT drop drop.end</code>).
+<code>TALAS SPLIT &lt;folder/&gt;</code> saves each region as its own
+file. <strong>Live preview</strong>:
+<code>TALAS TRY &lt;effect&gt; [AT from to | AT region]</code> plays the
+effect on a copy of at most five seconds and changes nothing,
+<code>TALAS BYPASS</code> plays the same part without it,
+<code>TALAS APPLY</code> puts it on the whole sound. <strong>Work on
+many files</strong>:
+<code>TALAS BATCH &lt;pattern&gt; &lt;effect&gt;</code> runs an effect
+on every WAV the pattern finds, with a progress bar, into a
+<code>talas/</code> folder beside them; the open sound is set aside
+(TALAS UNDO brings it back). Pull-down View › Gramophone › <em>Markers
+and regions (Wave)</em>. Not yet: true background work while you keep
+editing (it needs the Gramophone window and a second thread; today BATCH
+shows its progress and you wait), the preview while a knob turns (the
+window), markers in the wave view.</p>
+<h2
+id="m11-production-as-a-mini-daw-added-17-december-2026-steps-885-to-888">M11:
+Production as a mini DAW (added 17 December 2026, steps 885 to 888)</h2>
+<p>Next to FL Studio, Production was strong in retro and smart parts
+(tracker, Amiga formats, beatmaker with a local model, 808/303) and weak
+in classic DAW parts. The owner chose <em>"a mini DAW"</em>: piano roll,
+arrangement with automation, a mixer with plug-ins, a sound map and open
+project exchange, on the LMMS core, in Gramophone, under the upstream
+rule. Steps and estimates: <a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>,
+885 to 888. The larger pro parts were adopted the same day (<em>"Yes,
+write all"</em>): multitrack recording on Ardour (889), the instrument
+and effect pack (890), controllers and Ableton Link (891) in 1.1, local
+stem separation and tempo tools (892), notation and DJ (893) in 1.2.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Production after 885 to 888</th>
+<th>FL Studio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Piano roll, patterns, playlist with automation</td>
+<td>yes (885)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td>Mixer with inserts and sends</td>
+<td>yes (886)</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>Plug-ins</td>
+<td>LV2, CLAP, VST3 (886)</td>
+<td>VST, its own</td>
+</tr>
+<tr class="even">
+<td>Tracker, MOD/XM/IT, Amiga feel</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>Drum patterns from a description, local model</td>
+<td>yes (M4)</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>Audio editor</td>
+<td>Wave (867)</td>
+<td>Edison</td>
+</tr>
+<tr class="odd">
+<td>Price and openness</td>
+<td>free, GPL, no cloud</td>
+<td>paid, closed</td>
+</tr>
+</tbody>
+</table>
 <h2 id="order">Order</h2>
 <ol type="1">
 <li>Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332

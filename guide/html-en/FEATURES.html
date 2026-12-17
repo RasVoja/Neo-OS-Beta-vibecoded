@@ -714,6 +714,15 @@ number keys still start an entry at once; Windows and the UEFI firmware
 settings are entries of it, and the Neo menu on the desk no longer has
 <em>Restart into Windows</em> (in its place <em>Restart the PC (through
 the BIOS)</em>). Inspired by: GRUB 2 (GNU, 2009), rEFInd (2012).</li>
+<li><strong>Start menu in the Neo look [lite]</strong> (step 806, done
+16 December 2026): the Neo loader's start menu drawn in Neo's colours
+with Dijana's logo, every entry in English and Serbian, a blue bar with
+her red scarf dot, the count as a bar; <strong>C</strong> (or
+<strong>K</strong>) switches to the classic menu and is remembered;
+<code>DUALBOOT MENU NEO|CLASSIC|SWITCH</code>, menu bar › Neo ›
+<em>Start menu look (Neo / classic)</em>. Inspired by: rEFInd (2012),
+Haiku boot menu (2009), Apple Startup Manager (2006), GRUB gfxmenu
+(2009). See <a href="ADVANCED.html">ADVANCED.md</a>.</li>
 <li><strong>Windows and screens [lite]:</strong> <strong>Stack &amp;
 Tile</strong> (Haiku, 2010s), a <strong>screen of its own</strong> for a
 program (Amiga custom screens, 1985, kept by MorphOS), <strong>system
@@ -733,7 +742,13 @@ Raspberry Pi (Plan 9 9P, RISC OS ShareFS).</li>
 as Neo programs, no emulator (AxRT, AROS runtime for Linux). <strong>Neo
 Starter Pack [lite]:</strong> first-start questions and packs from
 Treasury (after the MorphOS Chrysalis pack and Ubuntu's first-start
-setup).</li>
+setup). <strong>Packages by group and a Treasury shelf [lite]</strong>
+(steps 878 to 884, <a href="NIXOS.html">NIXOS.md</a>): the installer asks
+<em>What to install</em> by groups (Office, Classroom, Games, Retro…),
+Treasury adds and removes in one click like a game library, programs
+keep generations you can start again from Restart, <em>Try it</em> runs
+a program without installing it. Inspired by: NixOS (2003/2006), Steam
+library (Valve, 2003).</li>
 <li>Coding steps 233 to 244, about 22 person-months.</li>
 </ul>
 <p><strong>Neo DOS commands from AmigaDOS and MorphOS</strong> (added 28
@@ -1975,39 +1990,80 @@ CellWriter (2007), HP-150 (1983), <code>fortune</code> (Unix V7, 1979),
 Talking Moose (Mac, 1986), AmigaOS Exec in 68000 assembly
 (1985).</em></p>
 <h2
-id="3f-the-brain-learns-with-you-not-for-you-added-16-december-2026">3f.
-The Brain: learns with you, not for you (added 16 December 2026)</h2>
-<p>Plan, docs only, nothing coded; steps are being decided. Full page:
-<a href="BRAIN.html">BRAIN.md</a>.</p>
+id="3f-giving-back-to-free-software-the-upstream-way-added-16-december-2026">3f.
+Giving back to free software: the upstream way (added 16 December
+2026)</h2>
+<p>A standard feature of the OS (the owner, 16 December 2026): whenever
+Neo extends a free program it ships, the work goes in one order:
+<strong>Neo add-ons and services first, a patch upstream after, a fork
+only if upstream refuses</strong>. Plan page: <a
+href="UPSTREAM.html">UPSTREAM.md</a>.</p>
 <table>
 <thead>
 <tr class="header">
+<th>Step</th>
+<th>What</th>
 <th>Version</th>
-<th>What is added</th>
+<th>About</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1.1</td>
-<td><strong>The Brain</strong> (memory and rules, no AI model):
-remembers your projects, people, files, habits and level; <em>Neo, do
-…</em> with a plan you confirm first; <em>Show me how</em> down to the
-click; works with programs through DreamCatcher; <em>What I know about
-you</em> and <strong>Forget this</strong>; an encrypted Brain that stays
-yours; a help ladder against brain rot (You first, Hint › Explanation ›
-Example › Solution, no streaks)</td>
+<td>787</td>
+<td>Neo add-ons for GIMP and Inkscape (NeoPhoto) and Kdenlive (NeoFilm):
+plug-ins, extensions, presets, palettes, templates; the public upstream
+list, a <em>Neo and upstream</em> tab in the Treasury, Help › <em>Neo
+add-ons and upstream</em>, Start menu › System › <em>Giving back</em>,
+Neo DOS <code>UPSTREAM</code> [lite]</td>
+<td>1.0</td>
+<td>1.5 pm</td>
 </tr>
 <tr class="even">
-<td>1.2</td>
-<td>The Brain speaks freely and by voice only through the Neo Assistant,
-an open model on your own computer, off by default (steps 668 to 672).
-No model from a company's cloud, by rule</td>
+<td>867</td>
+<td>Wave (Audacity) joins the same way: Nyquist add-ons and presets
+first, then patches to Audacity on GitHub (added 17 December 2026); all
+contributions in one list in <a href="UPSTREAM.html">UPSTREAM.md</a></td>
+<td>1.0 and 1.1</td>
+<td>inside 867</td>
+</tr>
+<tr class="odd">
+<td>788</td>
+<td>Patches upstream (GNOME GitLab, Inkscape GitLab, KDE Invent,
+Audacity on GitHub) for what add-ons cannot do, Serbian translations to
+the GNOME and KDE teams, a small public fork only after a refusal; the
+same way for every FLOSS program Neo adds or extends later</td>
+<td>1.1</td>
+<td>2 pm</td>
 </tr>
 </tbody>
 </table>
-<p><em>Inspired by (a few): ARexx (Amiga, 1987), Apple Guide (Mac OS
-7.5, 1994), TheBrain (Windows, 1998), the Leitner box (1972), SuperMemo
-(1987), the Plan 9 plumber (1992).</em></p>
+<p>Inspired by: Fedora "upstream first" (2008, to be checked), Debian
+DEP-3 (2009), GIMP plug-ins and Script-Fu (1997), Inkscape extensions
+(2000s, to be checked), ChromeOS upstream first (2010s, to be checked).
+Serbian angle: Serbian Cyrillic and Latin translations reach every Linux
+user in Serbia, not only Neo users.</p>
+<h2
+id="3g-the-brain-and-dreamcatcher-as-a-personal-helper-added-16-december-2026">3g.
+The Brain and DreamCatcher as a personal helper (added 16 December
+2026)</h2>
+<p>Motto: <strong>"Learns with you, not for you."</strong> The Brain is
+local memory and rules, not a chatbot and not cloud AI; free
+conversation only through the Neo assistant (668 to 672). Full
+description: <a href="BRAIN.html">BRAIN.md</a>.</p>
+<ul>
+<li><strong>1.0</strong>: DreamCatcher Notes instead of the Notes
+widget, Win+D from anywhere (step 821).</li>
+<li><strong>1.1</strong>: the Brain and the <em>What I know about
+you</em> page (816), "Neo, do" with a plan before execution (817), "Show
+me how" (818), Conversation and Worksheets (819), "You first" help
+ladder (820), encrypted Brain state (822), sync with Android, iPhone,
+Windows, Linux and macOS over open protocols (823), Move to a new phone
+(824), NeoGenie (825), IFF and Neo objects with links (826, 827),
+<code>neo-newton.library</code> (829), motto and SDK (830, 831).</li>
+<li><strong>1.2</strong>: NeoGenie with free description (825) and a
+datatype that draws itself in 2.5D and 3D (828), in synergy with the
+Room and Space (789 to 805).</li>
+</ul>
 <h2 id="4-performance-on-todays-hardware-estimate">4. Performance on
 today's hardware (estimate)</h2>
 <p>NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist
@@ -2216,8 +2272,18 @@ on the <strong>splash screen</strong> under the name <em>Neo Boing
 Platinum OS</em> (small type, planned with the platinum piece, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
 in About and at the end of the videos. The motto <em>Every idea has its
-place</em> stays with DreamCatcher; <em>Learns with you, not for
-you</em> belongs to the Brain (<a href="BRAIN.html">BRAIN.md</a>).</li>
+place</em> stays with DreamCatcher.</li>
+<li><strong>Retro but future ready</strong> (adopted by the owner, 16
+December 2026): the motto for the whole system next to the leitmotiv;
+the classics' look and habits on a base that uses advanced hardware (3D
+on strong graphics cards, the NPU through a local, offline Neural API,
+quiet chips for the Brain, system offload, special instructions per job)
+<strong>only as an extra</strong>: everything works without it, you see
+which chip works and can switch it off, nothing goes to a cloud, and
+there is no company cloud AI in the product. Analysis and steps 832 to
+840 (in the roadmap since 17 December 2026): <a
+href="FUTURE-READY.html">FUTURE-READY.md</a>. Inspired by: the Amiga
+custom chips (Commodore, 1985), Core ML (Apple, 2017).</li>
 <li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
 (Unless you catch a Grim Reaper, and even then only that one program
 goes.)</em></li>
@@ -2228,6 +2294,10 @@ today, honestly: <a href="NEO-ZEN.html">NEO-ZEN.md</a>, <a
 href="COMPARISON.html">COMPARISON.md</a>. Inspired by: Zen of Amiga (Amiga
 users), Amiga User Interface Style Guide (Commodore, 1991), The Zen of
 Python (2004).</li>
+<li><strong>Giving back</strong> (added 16 December 2026): <em>Built on
+free software, giving back.</em> For the README, the brochure and the
+1.0 launch; the upstream way of steps 787 and 788, <a
+href="UPSTREAM.html">UPSTREAM.md</a>.</li>
 <li><strong>Eye candy by GPU class</strong> (added 2 December 2026,
 MID): profiles Off, Calm (default) and Full plus Custom, GPU classes 0
 to 3 (no driver, integrated, older dedicated, modern dedicated), 36
@@ -2238,6 +2308,27 @@ Inspired by: KDE Plasma KWin effects (KDE 4.0, 2008 onward), MUI (Stefan
 Stuntz, Amiga, 1993), MUI 4 alpha blending and gradients (MorphOS,
 2005), Compiz (Linux, 2006), Exposé (Mac OS X 10.3, 2003), Aero (Windows
 Vista, 2007), Galaksija (Yugoslavia, 1983).</li>
+</ul>
+<h3
+id="working-by-task-the-room-and-the-3d-desk-added-16-december-2026">Working
+by task, the Room and the 3D desk (added 16 December 2026)</h3>
+<ul>
+<li><strong>Prefs hubs</strong> (1.0, steps 789 and 790): 8 hubs with
+easy choices, <em>More…</em> in place, Advanced as a switch; one submenu
+level at most.</li>
+<li><strong>The Task</strong> in DreamCatcher (1.1, 791): open, park and
+finish a task with its windows and files; <code>TASK</code> in Neo DOS
+and Neo BASIC.</li>
+<li><strong>"What do you want to do?"</strong> with a plan and
+<em>Undo</em> (792), <strong>Step into the file</strong> (793),
+"this/here" by voice and pointer (794, 1.2), ambient triggers off by
+default (795).</li>
+<li><strong>Room (2.5D)</strong> desk mode for ordinary PCs (798, 1.1)
+and <strong>Space (3D)</strong> with VR (800, 1.2); libraries
+<code>neo-25dgui</code>, <code>neo-3dsound</code>,
+<code>neo-3dgui</code> (796, 797, 799); games Crystal: Jewels, Atoms,
+Arena 22, Orbit (801 to 804). Details: <a
+href="TASK-3D.html">TASK-3D.md</a>.</li>
 </ul>
 <h2 id="plan-pages">Plan pages</h2>
 <p><a href="NEO-ZEN.html">NEO-ZEN.md</a> · <a
@@ -2261,8 +2352,8 @@ href="MULTI-MONITOR.html">MULTI-MONITOR.md</a> · <a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a> · <a
 href="PLAN9.html">PLAN9.md</a> · <a
 href="DREAMCATCHER.html">DREAMCATCHER.md</a> · <a
-href="BRAIN.html">BRAIN.md</a> · <a href="TOGETHER.html">TOGETHER.md</a> ·
-<a href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a> · <a
+href="TOGETHER.html">TOGETHER.md</a> · <a
+href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a> · <a
 href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a> · <a
 href="TASKS.html">TASKS.md</a> · <a href="MAP.html">MAP.md</a> · <a
 href="MORPHOS.html">MORPHOS.md</a> · <a
@@ -2276,7 +2367,9 @@ href="FILESYSTEM.html">FILESYSTEM.md</a> · <a
 href="MODERN-OS.html">MODERN-OS.md</a> · <a
 href="RETROFUTURE.html">RETROFUTURE.md</a> · <a
 href="THEME-KIT.html">THEME-KIT.md</a> · <a
-href="SCREEN-RECORDER.html">SCREEN-RECORDER.md</a></p>
+href="SCREEN-RECORDER.html">SCREEN-RECORDER.md</a> · <a
+href="UPSTREAM.html">UPSTREAM.md</a> · <a
+href="FUTURE-READY.html">FUTURE-READY.md</a></p>
 <h2 id="concept-hardware-separate-not-needed">Concept hardware
 (separate, not needed)</h2>
 <blockquote>

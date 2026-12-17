@@ -264,3 +264,13 @@ Inspirisano: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), 
 | 770 | Skripte događaja `DH0:s/on-start`, `on-network` (prvi put kad NTP ili ROUTE nađu mrežu), `on-stick` (montiran stik), `on-shutdown` (ENDCLI ili gašenje); `EVENTS` ih izlistava, `EVENTS TEST <događaj>`, `EVENTS OFF` / `ON` | Slaba baterija (čeka čitanje baterije), stik uključen bez MOUNT-a, strana Startup Editor u Podešavanjima |
 
 Inspirisano: WBStartup i Startup Editor (MorphOS), udev pravila (Linux), Folder Actions (Mac OS 9, 1999). Test lista: REAL-PC-TEST 4bk.
+
+## Kod: koraci 768, 771 i 777 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 768 | Zaključan ekran na **Win+Shift+L** i `ZAKLJUCAJ` (EN `LOCK`): sat, Dijana spava, obaveštenja skrivena; `LOCK PIN <pin>` čuva samo SHA-256 u `ENVARC:lockpin`; kernel uzima svaki taster dok je zaključano, pa nijedan program ne vidi PIN; 30 s čekanja posle pet pogrešnih pokušaja (HW poziv 43) | Lozinka po profilu (profili su 1.1), poklopac i čuvar ekrana, Neo Kit prozor za PIN |
+| 771 | Ostava u kernelu (64 KiB, HW poziv 44): `OSTAVA`, `OSTAVA <tekst>`, `CLIP LAST` (ceo izlaz poslednje naredbe), `CLIP LATIN` / `CLIP CYRILLIC`, `CLIP SAVE` / `LOAD`; u terminalu klik bira red, drugi klik raspon, Ctrl+V ga kuca | Biranje u svakom Neo Kit polju i prozoru, *Kopiraj celu poruku* u dijalozima |
+| 777 | TLSF u Tvrđavi (`fortress/src/mem/tlsf.rs`): O(1) uzimanje i vraćanje iz bazena od 2 MiB za realno vreme; bafer zvučnog klipa (HW poziv 40) dolazi iz njega; samoprovera pri startu (512 blokova x 8 krugova) poredi najgore vreme sa kernelovim heap-om | Drajveri i kompozitor na njemu; merenje vremena kao poseban CI posao |
+
+Inspirisano: MorphOS zaključan ekran i clipboard.device (MorphOS 3.x), TLSF (M. Masmano i drugi, 2004). Test lista: REAL-PC-TEST 4bq.

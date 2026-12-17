@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Radni sto i osnovni programi: uputstvo</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="radni-sto-i-osnovni-programi-uputstvo">Radni sto i osnovni
+programi: uputstvo</h1>
+<p><a href="../html-en/PROGRAMS.html">English</a></p>
+<p>Pisano uputstvo za Neo radni sto i osnovne programe (korak 734).
+Svaka strana ovde je ista ona koju <strong>F1</strong> pokazuje za
+prozor u prvom planu i koju Neo DOS <code>HELP &lt;program&gt;</code>
+ispisuje: ovaj fajl se pravi iz istog izvora
+(<code>user/neodos/src/progdocs.rs</code>) skriptom
+<code>scripts/make-program-manual.py</code>, pa se nikad ne razlikuju.
+Puno uputstvo po programu (vodič i referenca) je korak 735 u 1.1.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Programi</th>
+<th>Šta je</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Neo DOS</td>
+<td>Komandna linija Nea: sve što radi radni sto, ovde se kuca rečima, na
+srpskom ili engleskom.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Radni sto</td>
+<td>Prozori, Traka dole, meni gore i Dijana: odatle se sve pokreće.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Kalkulator</td>
+<td>Pločica na stolu za brz račun.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Domar</td>
+<td>Ko radi i koliko: zadaci, procesor, temperatura; drži ili pusti
+program.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Fioka</td>
+<td>Fajlovi jednog diska kao ikone, napravljene od samih fajlova.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Neo SysInfo i Merač</td>
+<td>Brzina ovog računara prema Pi 5, Zen 2 i Intel računarima; Merač
+pokazuje VRAM, RAM i disk.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Gramofon › Talas</td>
+<td>Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i
+regioni.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Testerski sto</td>
+<td>Spisak test zadataka ovog ISO-a, sa Prošlo / Palo / Preskočeno i
+izvozom.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Obnova</td>
+<td>Osvežava instalirani Neo sa fleša: pokaže šta je novo, jedno dugme,
+i povratak na raniju verziju.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Zaključan ekran</td>
+<td>Prekriva sto dok nisi tu; PIN otključava, a nijedan program ne vidi
+šta kucaš.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-neo-dos">1. Neo DOS</h2>
+<p>Komandna linija Nea: sve što radi radni sto, ovde se kuca rečima, na
+srpskom ili engleskom.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod (Rust); ugledano na AmigaDOS
+1.3 do 3.1 (Commodore, 1985 do 1994).</li>
+<li><strong>Tasteri:</strong> Gore i Dole: ranije naredbe; Tab: dopuna;
+Ctrl+X: briše red; točkić: unazad.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP NEODOS</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>DIR pokazuje fajlove, CD DH0: menja mesto.</li>
+<li>HELP TOPICS: teme pomoći; <NAREDBA> ? daje šablon.</li>
+<li>Klik na red pa klik na drugi red kopira tekst; Ctrl+V ga kuca
+(CLIP).</li>
+</ol>
+<h2 id="2-radni-sto">2. Radni sto</h2>
+<p>Prozori, Traka dole, meni gore i Dijana: odatle se sve pokreće.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na Workbench
+(Amiga, 1985) i klasični Mac (1984).</li>
+<li><strong>Tasteri:</strong> Win+Tab, Win+H, Win+W, Win+F, Win+M,
+Win+E; F1: pomoć za prozor ispred.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP DESK</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>Win taster sam otvara Neo meni.</li>
+<li>Win+L menja izgled; Win+Shift+L zaključava ekran.</li>
+<li>Desni klik na sto ili prozor daje meni.</li>
+</ol>
+<h2 id="3-kalkulator">3. Kalkulator</h2>
+<p>Pločica na stolu za brz račun.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na Calculator (Mac,
+1984).</li>
+<li><strong>Tasteri:</strong> Miš.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP CALCULATOR</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>Klik na cifre i znake, = daje rezultat.</li>
+<li>C briše.</li>
+<li>Pomeri pločicu prevlačenjem.</li>
+</ol>
+<h2 id="4-domar">4. Domar</h2>
+<p>Ko radi i koliko: zadaci, procesor, temperatura; drži ili pusti
+program.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na Exec (AmigaOS,
+1985) i BeOS Deskbar (1996).</li>
+<li><strong>Tasteri:</strong> Win+Shift+Esc: kontrolna tabla (kasnije);
+u Neo DOS-u TASKS, FREEZE.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP CARETAKER</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>Neo › Domar otvara prozor.</li>
+<li>Drži / Idi zaustavlja i pušta program.</li>
+<li>Zašto? kaže zašto je program spor.</li>
+</ol>
+<h2 id="5-fioka">5. Fioka</h2>
+<p>Fajlovi jednog diska kao ikone, napravljene od samih fajlova.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na Workbench fioke
+(Amiga, 1985).</li>
+<li><strong>Tasteri:</strong> Miš; X zatvara.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP DRAWER</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>DRAWER DH0: otvara fioku.</li>
+<li>Dupli klik otvara fajl.</li>
+<li>DATATYPE <fajl> kaže šta je fajl.</li>
+</ol>
+<h2 id="6-neo-sysinfo-i-merač">6. Neo SysInfo i Merač</h2>
+<p>Brzina ovog računara prema Pi 5, Zen 2 i Intel računarima; Merač
+pokazuje VRAM, RAM i disk.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na SysInfo (Amiga,
+Nic Wilson, 1990-e).</li>
+<li><strong>Tasteri:</strong> Miš.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP SYSINFO</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>Neo › Neo SysInfo.</li>
+<li>BENCH meri, BENCH SAVE čuva rezultat.</li>
+<li>AVAIL pokazuje memoriju na Amiga način.</li>
+</ol>
+<h2 id="7-gramofon--talas">7. Gramofon › Talas</h2>
+<p>Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> neo-wave.library; ugledano na
+Audacity (2000) i Sound Forge (1993).</li>
+<li><strong>Tasteri:</strong> Naredbe u Neo DOS-u; prozor Gramofona
+dolazi kasnije.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP TALAS</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>TALAS OPEN &lt;fajl.wav&gt; ili SAMPLES MAKE pa SAMPLES kick.</li>
+<li>TALAS VIEW, PLAY, CUT, UNDO.</li>
+<li>TALAS SAVE &lt;fajl.wav&gt;.</li>
+</ol>
+<h2 id="8-testerski-sto">8. Testerski sto</h2>
+<p>Spisak test zadataka ovog ISO-a, sa Prošlo / Palo / Preskočeno i
+izvozom.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na Ubuntu Apport
+(2007).</li>
+<li><strong>Tasteri:</strong> Naredbe u Neo DOS-u.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP TESTER</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>TESTER TASKS.</li>
+<li>TESTER PASS <n> ili FAIL <n>.</li>
+<li>TESTER EXPORT na stik.</li>
+</ol>
+<h2 id="9-obnova">9. Obnova</h2>
+<p>Osvežava instalirani Neo sa fleša: pokaže šta je novo, jedno dugme, i
+povratak na raniju verziju.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na Grunch (MorphOS,
+oko 2012).</li>
+<li><strong>Tasteri:</strong> Neo › Obnova.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP RENEWAL</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>Stavi neo-update.tar (ili neo-update-delta.tar) na FAT32 stik.</li>
+<li>OBNOVA pokazuje šta donosi.</li>
+<li>OBNOVA URADI osvežava; OBNOVA NAZAD vraća.</li>
+</ol>
+<h2 id="10-zaključan-ekran">10. Zaključan ekran</h2>
+<p>Prekriva sto dok nisi tu; PIN otključava, a nijedan program ne vidi
+šta kucaš.</p>
+<ul>
+<li><strong>Zasnovano na:</strong> Neo kod; ugledano na MorphOS
+zaključavanje i Win+L u Windows XP (2001).</li>
+<li><strong>Tasteri:</strong> Win+Shift+L; Win+L ostaje promena
+izgleda.</li>
+<li><strong>Nalazi se sa:</strong> F1, <code>HELP LOCK</code></li>
+</ul>
+<p>Prve tri stvari:</p>
+<ol type="1">
+<li>LOCK PIN <pin> postavlja PIN.</li>
+<li>Win+Shift+L zaključava.</li>
+<li>PIN pa Enter otključava.</li>
+</ol>
+<p>Inspirisano: priručnik za Amiga Workbench (Commodore, 1985),
+Macintosh owner's guide (Apple, 1984); srpski ugao: <em>Računari u vašoj
+kući</em> (Galaksija, 1984).</p>
+</body>
+</html>

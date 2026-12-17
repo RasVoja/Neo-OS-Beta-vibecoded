@@ -56,8 +56,24 @@ const SETTINGS: (&str, &str) = ("Podešavanja (ENVARC:)", "Settings (ENVARC:)");
 const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
+const DEVICES: (&str, &str) = ("Uređaji", "Devices");
+const PRIVACY: (&str, &str) = ("Privatnost i bezbednost", "Privacy and security");
 
-const PREFS: [Pref; 35] = [
+/// The eight Prefs hubs (step 789): the link word (790, `PREFS look/theme`),
+/// the names, and the categories of settings each holds. "The menu
+/// chooses, the hub adjusts."
+const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
+    ("look", "izgled", ("Izgled", "Look"), &[LOOK, EFFECTS, ACCESS]),
+    ("sound", "zvuk", ("Zvuk", "Sound"), &[SOUND]),
+    ("network", "mreza", ("Mreža", "Network"), &[NET]),
+    ("language", "jezik", ("Jezik i tastatura", "Language and keyboard"), &[LANG]),
+    ("screen", "ekran", ("Ekran i napajanje", "Screen and power"), &[START, GRAPHICS, MEMORY]),
+    ("devices", "uredjaji", ("Uređaji", "Devices"), &[DEVICES]),
+    ("user", "korisnik", ("Korisnik i profili", "User and profiles"), &[PROFILE, SETTINGS, SYSTEM]),
+    ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
+];
+
+const PREFS: [Pref; 38] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -308,6 +324,23 @@ const PREFS: [Pref; 35] = [
         false,
     ),
     p(SYSTEM, ("Testerski sto", "Tester's desk"), "", "TESTER", "test tester iso greska bug", true),
+    p(
+        DEVICES,
+        ("Štampači", "Printers"),
+        "",
+        "PRINTERS, PRINT TEST TO <file.pcl>",
+        "printer stampac laserjet hp pcl",
+        false,
+    ),
+    p(
+        PRIVACY,
+        ("Zaključan ekran i PIN", "Lock screen and PIN"),
+        "lockpin",
+        "LOCK PIN <pin> | LOCK PIN OFF (Win+Shift+L)",
+        "lock zakljucaj pin lozinka password",
+        false,
+    ),
+    p(PRIVACY, ("Secure Boot", "Secure Boot"), "", "SECUREBOOT", "secure boot potpis signature mok", true),
 ];
 
 /// Step 762: words other systems use, and the word Neo finds them by.
@@ -485,10 +518,91 @@ fn fold<'a>(text: &str, out: &'a mut [u8]) -> &'a [u8] {
     &out[..n]
 }
 
-/// PREFS [ADVANCED | FIND <word>].
+/// The hub a word names (English or Serbian, marks optional).
+fn hub(word: &str) -> Option<usize> {
+    let mut a = [0u8; 40];
+    let a = fold(word, &mut a);
+    HUBS.iter().position(|h| {
+        let (mut b, mut c) = ([0u8; 40], [0u8; 40]);
+        fold(h.0, &mut b) == a || fold(h.1, &mut c) == a
+    })
+}
+
+/// PREFS HUBS: the eight hubs, how many settings each has.
+fn hubs() {
+    println!("{}", tr("Podešavanja: osam čvorišta (PREFS <čvorište>):", "Prefs: eight hubs (PREFS <hub>):"));
+    for (i, h) in HUBS.iter().enumerate() {
+        let easy = PREFS.iter().filter(|p| h.3.contains(&p.cat) && !p.advanced).count();
+        let more = PREFS.iter().filter(|p| h.3.contains(&p.cat) && p.advanced).count();
+        println!(
+            "  {}. {}  (PREFS {}; {} {}, {} {})",
+            i + 1,
+            tr(h.2 .0, h.2 .1),
+            if crate::dos_lang() == 2 || crate::dos_lang() == 3 { h.1 } else { h.0 },
+            easy,
+            tr("lakih", "easy"),
+            more,
+            tr("još", "more")
+        );
+    }
+}
+
+/// PREFS <hub>[/<word>] [MORE]: one hub's easy choices, MORE unfolds the
+/// rest in place (Advanced Prefs as a switch, step 789); `look/theme`
+/// is a deep link (790).
+fn hub_view(i: usize, word: Option<&str>, more: bool) {
+    let h = HUBS[i];
+    println!("{}", tr(h.2 .0, h.2 .1));
+    let mut shown = 0;
+    let mut hidden = 0;
+    for p in PREFS.iter().filter(|p| h.3.contains(&p.cat)) {
+        if word.is_some_and(|w| !matches(p, w)) {
+            continue;
+        }
+        if p.advanced && !more && word.is_none() {
+            hidden += 1;
+            continue;
+        }
+        show_one(p, false);
+        shown += 1;
+    }
+    if shown == 0 {
+        println!("  {}", tr("Ništa za tu reč u ovom čvorištu.", "Nothing for that word in this hub."));
+    }
+    if hidden > 0 {
+        println!(
+            "  {} ({} {}): PREFS {} {}",
+            tr("Još…", "More…"),
+            hidden,
+            tr("naprednih", "advanced"),
+            h.0,
+            tr("JOS", "MORE")
+        );
+    }
+}
+
+/// PREFS [HUBS | <hub>[/<word>] [MORE] | ADVANCED | FIND <word>].
 pub fn command(arg: &str) {
     let arg = arg.trim();
     let (first, rest) = arg.split_once(' ').unwrap_or((arg, ""));
+    if first.eq_ignore_ascii_case("hubs")
+        || first.eq_ignore_ascii_case("cvorista")
+        || first.eq_ignore_ascii_case("čvorišta")
+    {
+        hubs();
+        return;
+    }
+    let (name, word) = match first.split_once('/') {
+        Some((a, b)) => (a, Some(b).filter(|b| !b.is_empty())),
+        None => (first, None),
+    };
+    if let Some(i) = hub(name) {
+        let more = ["more", "jos", "još"].iter().any(|m| rest.trim().eq_ignore_ascii_case(m));
+        if rest.trim().is_empty() || more {
+            hub_view(i, word, more);
+            return;
+        }
+    }
     if first.eq_ignore_ascii_case("advanced") || first.eq_ignore_ascii_case("napredna") {
         println!(
             "{}",

@@ -264,3 +264,13 @@ Inspired by: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), 
 | 770 | Event scripts `DH0:s/on-start`, `on-network` (the first time NTP or ROUTE find the network), `on-stick` (a stick mounted), `on-shutdown` (ENDCLI or shutting down); `EVENTS` lists them, `EVENTS TEST <event>`, `EVENTS OFF` / `ON` | Battery low (waits for the battery reading), a stick plugged in without MOUNT, the Startup Editor page in Prefs |
 
 Inspired by: WBStartup and the Startup Editor (MorphOS), udev rules (Linux), Folder Actions (Mac OS 9, 1999). Test list: REAL-PC-TEST 4bk.
+
+## Code: steps 768, 771 and 777 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 768 | The lock screen on **Win+Shift+L** and `LOCK` (SR `ZAKLJUCAJ`): the clock, Dijana asleep, notifications hidden; `LOCK PIN <pin>` keeps only its SHA-256 in `ENVARC:lockpin`; the kernel takes every key while locked, so no program sees the PIN; 30 s wait after five wrong tries (HW call 43) | A password per profile (profiles are 1.1), the lid and the screen saver, the Neo Kit window to set the PIN |
+| 771 | The kernel's clipboard (64 KiB, HW call 44): `CLIP`, `CLIP <text>`, `CLIP LAST` (the last command's whole output), `CLIP LATIN` / `CLIP CYRILLIC`, `CLIP SAVE` / `LOAD` (SR `OSTAVA`); in the terminal a click picks a line, a second click a range, Ctrl+V types it | Selecting in every Neo Kit field and window, *Copy the whole message* in dialogs |
+| 777 | TLSF in the Fortress (`fortress/src/mem/tlsf.rs`): O(1) allocate and free from a 2 MiB real-time pool; the sound clip buffer (HW call 40) comes from it; a self-test at boot (512 blocks x 8 rounds) compares its worst time with the kernel heap's | Drivers and the compositor on it; the timing test as its own CI job |
+
+Inspired by: the MorphOS lock screen and its clipboard.device (MorphOS 3.x), TLSF (M. Masmano and others, 2004). Test list: REAL-PC-TEST 4bq.

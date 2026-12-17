@@ -1311,3 +1311,10 @@ fn panic(info: &core::panic::PanicInfo) -> ! {
 pub const HW_DISK_HEALTH: u64 = 41;
 /// NTP, ROUTE, TRACE, DNS (step 250): the words go in the buffer, ended by 0.
 pub const HW_NET_TOOLS: u64 = 42;
+/// LOCK (step 768): `now`, `pin <sha-256 hex>`, `pin off`, `state`.
+pub const HW_LOCK: u64 = 43;
+/// The clipboard (step 771): `set\n<text>`, `add\n<text>`, `get`.
+pub const HW_CLIP: u64 = 44;
+/// PRINTERS (step 708): the USB printers, `path|vid:pid|protocol|Device ID`
+/// a line each.
+pub const HW_PRINTERS: u64 = 45;

@@ -176,6 +176,67 @@ expect "^Neo on nvme is already this version: nothing to update."
 expect "^Update file USB0:neo-update.tar: [0-9]* KiB"
 expect "^The Installer did nothing: usb0:damaged.tar: .* does not match its SHA-256\\|^The Installer did nothing: usb0:damaged.tar: not an update file"
 rm -f "$stick"
+# Steps 279, 280 and 342 (17 December 2026): Renewal, a differential
+# update file and the kept earlier version. The installed boot image is
+# made "older" (a few bytes changed), the delta file is made against that
+# older set, so only the changed part travels; the ISO's RENEWAL shows it,
+# INSTALL UPDATE builds bootfs.tar from the installed one and keeps the
+# older one as prev-bootfs.tar. The older set would not start (the loader
+# carries the sums of its own files), so INSTALL BACK refuses it. Then the
+# kept copy is replaced by this build's (a whole set) and the installed
+# Neo goes back to it from the disk.
+base=$(mktemp -d)
+pkg=$(mktemp -d)
+for f in grubx64.efi fortress bootfs.tar; do mcopy -o -i "$disk@@1048576" "::/EFI/neo/$f" "$base/$f"; done
+cp "$base/bootfs.tar" "$pkg/real-bootfs.tar"
+python3 - "$base/bootfs.tar" <<'PY2'
+import sys
+d = bytearray(open(sys.argv[1], "rb").read())
+for i in range(len(d) // 3, len(d) // 3 + 64):
+    d[i] ^= 0x5A
+open(sys.argv[1], "wb").write(d)
+PY2
+mcopy -o -i "$disk@@1048576" "$base/bootfs.tar" ::/EFI/neo/bootfs.tar
+NEO_UPDATE_BASE="$base" ./scripts/make-update-package.sh "$pkg/neo-update-delta.tar"
+tar -tf "$pkg/neo-update-delta.tar" | grep -q '^bootfs.tar.delta$' || fail "the differential file has no bootfs.tar.delta"
+stick=$(mktemp)
+truncate -s 96M "$stick"
+python3 - "$stick" <<'PY2'
+import struct, sys
+start, sectors = 2048, 96 * 2048
+mbr = bytearray(512)
+mbr[446:462] = struct.pack("<B3sB3sII", 0, b"\xfe\xff\xff", 0x0C, b"\xfe\xff\xff", start, sectors - start)
+mbr[510:512] = b"\x55\xaa"
+open(sys.argv[1], "r+b").write(mbr)
+PY2
+mformat -i "$stick@@1048576" -F -v UPDATE ::
+mcopy -i "$stick@@1048576" "$pkg/neo-update-delta.tar" ::/neo-update-delta.tar
+usb="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+typed 15 'mount\rrenewal\rinstall update flash\rinstall back nvme\r' -drive file="$image",media=cdrom,if=none,id=cd \
+    -device ide-cd,drive=cd,bus=ide.0,bootindex=0 $usb
+echo "--- UEFI: RENEWAL and a differential update from the ISO (exit $status)"
+grep -a "^Renewal\|^File:\|^  bootfs\|built from\|earlier version\|Installer did nothing" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "differential update: exit status $status, expected 33"; }
+expect "^File: USB0:neo-update-delta.tar"
+expect "^New version: Neo update .*differential)"
+expect "^  - Renewal: one place shows what an update brings"
+expect "^  bootfs.tar .*changes, only the difference travels"
+expect "^  bootfs.tar built from the installed one: [0-9]* KiB carried instead of [0-9]* KiB (differential update, step 280)."
+expect "^  bootfs.tar ([0-9]* KiB) updated"
+expect "^The earlier version is kept beside it (prev-\*, step 342)"
+expect "^The Installer did nothing: the earlier version is not whole: its Neo loader was not built with this bootfs.tar"
+mcopy -o -i "$disk@@1048576" ::/EFI/neo/bootfs.tar "$pkg/built-bootfs.tar"
+cmp -s "$pkg/built-bootfs.tar" "$pkg/real-bootfs.tar" || fail "bootfs.tar built from the delta is not this build's"
+mcopy -o -i "$disk@@1048576" "$pkg/real-bootfs.tar" ::/EFI/neo/prev-bootfs.tar
+typed 15 'mount\rrenewal\rinstall back nvme\r' $usb
+echo "--- UEFI: RENEWAL BACK on the installed Neo (exit $status)"
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "INSTALL BACK: exit status $status, expected 33"; }
+expect "^Neo loader: starting the installed Neo"
+expect "^Earlier version kept to go back to: "
+expect "^The installed Neo is already this version: nothing to update."
+expect "^  bootfs.tar ([0-9]* KiB) back"
+expect "^Neo on nvme is back at the earlier version"
+rm -rf "$base" "$pkg" "$stick"
 # Neo is first in the firmware's order now: the stick is picked as with
 # the firmware's boot key (F11), by its boot index.
 typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,if=none,id=cd \
@@ -183,6 +244,7 @@ typed 15 'install undo nvme\rinstall check\r' -drive file="$image",media=cdrom,i
 echo "--- UEFI: INSTALL UNDO from the ISO (exit $status)"
 [ "$status" -eq 33 ] || fail "INSTALL UNDO: exit status $status, expected 33"
 expect "^\\\\EFI\\\\neo\\\\ removed (8 files)"
+expect "^The kept earlier version went with it (2 files)."
 expect "^Partition 4 \"Neo\" ([0-9]* MiB) removed from both tables"
 # OVMF rebuilds its list when QEMU names a boot index, and may already
 # have dropped Neo's entry; either answer is right here.

@@ -246,6 +246,57 @@ while commands, volumes, files and keys stay as they are
 room for one language). Not yet in Serbian: the rarer messages and the
 programs' own words. <em>Inspired by: Locale and its catalogs (AmigaOS
 2.1, 1992), <code>LANG</code> in Unix shells (POSIX, 1988).</em></p>
+<p>Since steps 245 to 247 (17 December 2026): <strong>scripts the
+AmigaDOS way.</strong> <code>COPY ?</code> (any command with
+<code>?</code>) prints its template, <code>COPY FROM/A,TO/A</code>.
+Patterns know <code>#?</code>, <code>~(...)</code>, <code>[a-z]</code>,
+<code>[~a-z]</code>, <code>%</code> (nothing) and <code>'</code> (the
+next sign as itself), in neo-dos.library.
+<code>ASSIGN WORK: DH0:work/</code> makes your own name,
+<code>ASSIGN WORK: RAM: ADD</code> puts a second place under it (the
+first place where the file is wins), <code>PREPEND</code> puts it first,
+<code>DEFER</code> checks the place only when used,
+<code>ASSIGN WORK: REMOVE</code> takes it away, <code>ASSIGN SAVE</code>
+keeps them in <code>ENVARC:assigns</code> and they come back at every
+start; the system's names (<code>C:</code>, <code>LIBS:</code> ...)
+cannot be taken. In <code>EXECUTE</code> scripts:
+<code>ASK "Go on?"</code> (yes gives WARN, 5),
+<code>IF WARN|ERROR|FAIL</code>,
+<code>IF [NOT] EXISTS &lt;file&gt;</code> and
+<code>IF &lt;a&gt; = &lt;b&gt;</code> as blocks with <code>ELSE</code>
+and <code>ENDIF</code>, <code>SKIP &lt;label&gt; [BACK]</code> to
+<code>LAB &lt;label&gt;</code>, <code>FAILAT &lt;n&gt;</code> stops the
+script when a return code reaches n, <code>QUIT [&lt;rc&gt;]</code>. A
+missing file or command gives 20 (FAIL); <code>RC</code> shows the last
+code. <em>Inspired by: AmigaDOS 1.3 to 3.1 scripts, ReadArgs templates
+and ASSIGN ADD/PATH/DEFER (Commodore, 1985 to 1994).</em> Not done:
+keyword synonyms from language packs (they need the locale catalogs of
+step 863 for every command). Since step 248 (17 December 2026):
+<strong><code>CHARSETCONVERT</code></strong> turns old texts into UTF-8
+and back:
+<code>CHARSETCONVERT AUTO UTF8 DH0:staro.txt DH0:novo.txt</code> guesses
+the set (CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII),
+<code>CHARSETCONVERT CP1251 UTF8 &lt;file&gt;</code> shows it on the
+screen, <code>CHARSETCONVERT GUESS &lt;file&gt;</code> only guesses,
+<code>CHARSETCONVERT LIST</code> lists the sets and their names; signs
+the target set has no place for become <code>?</code> and are counted.
+The tables live in neo-locale.library (charset part, with host tests).
+<em>Inspired by: CharsetConvert (MorphOS), iconv (Unix), YUSCII (JUS
+I.B1.002, Yugoslavia, 1980s).</em> <code>CHANGETASKPRI</code> is not
+done: Neo's scheduler has no task priorities yet. Since step 250 (17
+December 2026): <strong>the clock from the network and the time
+zone.</strong> <code>NTP</code> asks pool.ntp.org (through DNS) or
+<code>NTP &lt;server&gt;</code> for the time and corrects Neo's clock
+(the PC's clock chip is left alone, so Windows keeps its own);
+<code>TZ Europe/Belgrade</code> (or <code>TZ +1</code>,
+<code>TZ UTC</code>, <code>TZ LIST</code>) keeps the zone in ENVARC:,
+and <code>DATE</code> then shows the local time too, with the EU summer
+time (CET/CEST). <code>ROUTE</code> shows the local network, the default
+gateway and DNS; <code>TRACE &lt;host&gt;</code> the routers on the way;
+<code>NSLOOKUP &lt;name&gt; [&lt;server&gt;]</code> an address.
+<em>Inspired by: SNTP (RFC 4330), SetDST and TZ (AmigaOS), route,
+traceroute and nslookup (BSD, 1980s).</em> <code>AUTOMATE</code> comes
+later.</p>
 <h2 id="planned-from-amigados">Planned: from AmigaDOS</h2>
 <p>Credits are given as fairly as we can; where a detail of an original
 still needs checking, the line says so.</p>
@@ -503,24 +554,28 @@ also in the video <code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
 <td>245</td>
 <td><code>#?</code> and <code>~(...)</code> patterns next to
 <code>*</code> and <code>?</code>; one template per command,
-<code>COMMAND ?</code>, keyword synonyms from language packs</td>
+<code>COMMAND ?</code>, keyword synonyms from language packs (done 17
+Dec 2026, synonyms later)</td>
 </tr>
 <tr class="even">
 <td>246</td>
 <td><code>ASSIGN</code> with <code>ADD</code>, <code>PREPEND</code>,
 <code>REMOVE</code>, <code>DEFER</code>, <code>PATH</code>,
-<code>SAVE</code> and <code>LOAD</code>, on the Neo mount system</td>
+<code>SAVE</code> and <code>LOAD</code>, on the Neo mount system (done
+17 Dec 2026)</td>
 </tr>
 <tr class="odd">
 <td>247</td>
 <td><code>ASK</code>, <code>IF WARN</code>, <code>ELSE</code>,
 <code>ENDIF</code>, <code>SKIP</code>, <code>LAB</code>,
-<code>FAILAT</code> in <code>EXECUTE</code> scripts</td>
+<code>FAILAT</code> in <code>EXECUTE</code> scripts (done 17 Dec
+2026)</td>
 </tr>
 <tr class="even">
 <td>248</td>
 <td><code>CHARSETCONVERT</code> (with the Serbian code pages) and
-<code>CHANGETASKPRI</code></td>
+<code>CHANGETASKPRI</code> (CHARSETCONVERT done 17 Dec 2026;
+CHANGETASKPRI waits for task priorities in the scheduler)</td>
 </tr>
 <tr class="odd">
 <td>249</td>
@@ -530,7 +585,8 @@ also in the video <code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
 <tr class="even">
 <td>250</td>
 <td><code>AUTOMATE</code>, <code>NTP</code> and a time zone,
-<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code></td>
+<code>PING</code>, <code>ROUTE</code>, <code>TRACE</code> (NTP, TZ,
+ROUTE, TRACE, NSLOOKUP done 17 Dec 2026; AUTOMATE later)</td>
 </tr>
 <tr class="odd">
 <td>776</td>

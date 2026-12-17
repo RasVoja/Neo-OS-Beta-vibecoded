@@ -678,6 +678,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // The last stopped program's report (5) is no secret either: the
         // desk shows it in the Grim Reaper window (step 490). The tasks (3)
         // and the temperature (33) are the Caretaker's (steps 207 to 209).
+        // The clipboard (step 771): the terminal copies and pastes.
+        Some(Kind::Typing) if which == 44 => {}
         Some(Kind::KeyFocus) if matches!(which, 3 | 4 | 5 | 7 | 29 | 33) => {
             if which == 29 {
                 crate::kprintln!("Grim Reaper window: the desk shows the report.");
@@ -719,6 +721,28 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         42 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)\n")),
         #[cfg(not(target_arch = "x86_64"))]
         41 => Some(alloc::string::String::from("none\n")),
+        // CLIP (step 771): set, add or get the clipboard's text.
+        44 => {
+            // Checked above: mapped and the program's own.
+            let b = unsafe { core::slice::from_raw_parts(buf as *const u8, len as usize) };
+            let end = b.iter().position(|&c| c == 0).unwrap_or(b.len());
+            Some(crate::clip::run(&b[..end], len as usize))
+        }
+        // LOCK (step 768): now, pin <sum>, pin off, state.
+        43 => Some(crate::lock::run(&args())),
+        // PRINTERS (step 708): the USB printers and their Device IDs.
+        #[cfg(not(target_arch = "x86_64"))]
+        45 => Some(alloc::string::String::new()),
+        #[cfg(target_arch = "x86_64")]
+        45 => Some({
+            let list = crate::usb::PRINTERS.lock();
+            let mut t = alloc::string::String::new();
+            for l in list.iter() {
+                t.push_str(l);
+                t.push('\n');
+            }
+            t
+        }),
         // INSTALL DO, UNDO and CHECK (steps 674 to 681): the plan's words,
         // then after a NUL the Windows script, may fill the buffer.
         35 => {
@@ -791,10 +815,24 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             // Step 867: a clip the program put in the buffer (16-bit mono
             // samples at 24 kHz). Checked above: mapped and its own.
             40 => {
+                // The clip's buffer comes from the TLSF real-time pool
+                // (step 777): the same short time every time.
                 let n = (len as usize / 2).min(crate::hda::CLIP_RATE);
-                let mut clip = alloc::vec![0i16; n];
-                unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, clip.as_mut_ptr() as *mut u8, 2 * n) };
-                crate::hda::play_clip(&clip)
+                match crate::mem::tlsf::RtBuf::new(2 * n) {
+                    Some(mut b) => {
+                        let bytes = b.bytes();
+                        unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, bytes.as_mut_ptr(), 2 * n) };
+                        let clip = unsafe { core::slice::from_raw_parts(bytes.as_ptr() as *const i16, n) };
+                        crate::hda::play_clip(clip)
+                    }
+                    None => {
+                        let mut clip = alloc::vec![0i16; n];
+                        unsafe {
+                            core::ptr::copy_nonoverlapping(buf as *const u8, clip.as_mut_ptr() as *mut u8, 2 * n)
+                        };
+                        crate::hda::play_clip(&clip)
+                    }
+                }
             }
             _ => return Err(ERR_NOT_FOUND),
         }

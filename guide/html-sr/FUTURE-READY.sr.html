@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Retro, ali spreman za budućnost: napredni hardver kao deo većih
+funkcija</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="retro-ali-spreman-za-budućnost-napredni-hardver-kao-deo-većih-funkcija">Retro,
+ali spreman za budućnost: napredni hardver kao deo većih funkcija</h1>
+<p><a href="../html-en/FUTURE-READY.html">English</a> · <strong>Srpski</strong> ·
+Dodato 16. decembra 2026.</p>
+<blockquote>
+<p><strong>Retro but future ready.</strong> · <em>Retro, ali spreman za
+budućnost.</em></p>
+</blockquote>
+<p>Vlasnik je usvojio ovaj moto 16. decembra 2026. U četiri reči kaže
+šta je ceo sistem: izgled, navike i zabava klasika, na osnovi koja
+koristi najnoviji hardver kad ga ima. Stoji uz lajtmotiv (<em>Lako za
+oko, lako za ruku, lako za rad, i prava zabava</em>) i podcelinu
+Retrofutura (<em>Napred u prošlost</em>, <a
+href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a>); ne menja ih.</p>
+<p>Moto je usvojen, a vlasnik je 17. decembra 2026. rekao
+<strong>„Da“</strong> koracima iz odeljka 6 (<strong>832 do
+840</strong>): upisani su u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>. Samo docs, još ništa
+nije kodirano. Sve ovde je <strong>[lite]</strong>, za obične x86_64 i
+ARM računare. Konceptni računar (Neo 500, 2000, 4000) je odvojen i nije
+potreban (<em>konceptni hardver</em>, <a
+href="CONCEPT-COMPUTER.sr.html">CONCEPT-COMPUTER.sr.md</a>).</p>
+<h2 id="1-četiri-pravila-koja-se-ne-savijaju">1. Četiri pravila koja se
+ne savijaju</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pravilo</th>
+<th>Šta znači u praksi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>Sve radi i bez naprednog hardvera</strong></td>
+<td>Svaki posao ima običan put samo na procesoru. Čip ga samo ubrzava,
+utišava ili produžava bateriju; rezultat je isti (proverava se test
+fajlovima u CI-u)</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>Vidiš koji čip radi i možeš da ga isključiš</strong></td>
+<td>Jedna strana pokazuje svaku jedinicu, koji posao sada radi i
+prekidač <em>Isključeno / Auto</em>; jedan glavni prekidač <em>Samo
+procesor</em></td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>Neural API je lokalan i offline</strong></td>
+<td>Modeli su na tvom disku (<code>LIBS:models/</code>), neuronska
+biblioteka od jezgra Tvrđava <strong>ne dobija dozvolu za
+mrežu</strong>, pa ništa ne može da pošalje ni greškom</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>Mozak ne šalje ništa van uređaja</strong>, i u proizvodu
+<strong>nema AI iz oblaka kompanije</strong></td>
+<td>Jedini asistent je Neo asistent (otvoreni model na tvom računaru,
+koraci 668 do 672, verzija 1.2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-šta-je-već-planirano-a-šta-nedostaje">2. Šta je već planirano,
+a šta nedostaje</h2>
+<p>Napredni hardver je već u roadmapu, ali u delovima. Nedostaje ono što
+ih povezuje: jedno mesto koje vidi svaki čip, jedan način da program
+traži posao i jedno pravilo kada dodatni čipovi smeju da rade.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Već planirano</th>
+<th>Koraci</th>
+<th>Nedostaje (ovaj predlog)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Profili najnovijih procesora, x86-64 nivoi, P i E jezgra</td>
+<td>633, 658, 660</td>
+<td>Strana običnim rečima: <em>šta tvoj procesor ume i gde se
+koristi</em> (837)</td>
+</tr>
+<tr class="even">
+<td>Široki vektori (AVX2, AVX-512, Neon, SVE2) u programima</td>
+<td>659</td>
+<td>Instrukcije za šifrovanje, kontrolne zbirove i bitove za sistemske
+poslove (837)</td>
+</tr>
+<tr class="odd">
+<td>Jake grafičke karte, video mašine, dve karte</td>
+<td>634, 661</td>
+<td>Jedna biblioteka koja daje posao pravoj jedinici, uz rezervu
+(833)</td>
+</tr>
+<tr class="even">
+<td>NPU, samo lokalno i podrazumevano isključen</td>
+<td>642</td>
+<td>Pun <strong>Neural API</strong> za svaki program, ne samo za tri
+posla (834)</td>
+</tr>
+<tr class="odd">
+<td>Neo asistent (llama.cpp, otvoreni model)</td>
+<td>668 do 672</td>
+<td>Deli isti Neural API i iste prekidače (834)</td>
+</tr>
+<tr class="even">
+<td>Meri, ne pogađaj (<code>BENCH</code>)</td>
+<td>662</td>
+<td>Svaka jedinica dobija izmeren rezultat na strani Čipovi (832)</td>
+</tr>
+<tr class="odd">
+<td>2.5D i 3D radni sto, 3D biblioteke</td>
+<td>796, 799, 800 (predlog)</td>
+<td>Kada i kako se 3D sam uključuje na hardveru koji može (838)</td>
+</tr>
+<tr class="even">
+<td>Mozak (graf sećanja, pravila)</td>
+<td>816 do 822 (predlog)</td>
+<td>Gde Mozak radi da ga radni sto nikad ne oseti (835)</td>
+</tr>
+<tr class="odd">
+<td>Fizika (<code>neo-newton</code>), 3D zvuk</td>
+<td>797, 829 (predlog)</td>
+<td>Prebacivanje na grafičku kartu i zvučni DSP (839)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-šta-svaka-vrsta-čipa-daje-većim-funkcijama">3. Šta svaka vrsta
+čipa daje većim funkcijama</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Jedinica</th>
+<th>Gde je već ima</th>
+<th>Šta radi u NBPOS-u</th>
+<th>Rezerva</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Vektori i posebne instrukcije procesora</strong></td>
+<td>svaki x86_64 i ARM računar od oko 2011.</td>
+<td>šifrovanje Trezora i diska (AES-NI, VAES, ARMv8 Crypto), kontrolni
+zbirovi Vremeplova i Crunch-a (SHA-NI, CRC32C), filteri slike i zvuka
+(AVX2, AVX-512, Neon), neuronski poslovi na procesoru (AVX-512 VNNI,
+AMX, Arm i8mm i dot product)</td>
+<td>običan kod, isti rezultat</td>
+</tr>
+<tr class="even">
+<td><strong>Grafička karta (GPU)</strong></td>
+<td>integrisana u većini računara, posebna u test PC-ju (Intel Arc
+B580)</td>
+<td>3D radni sto, efekti, NeoPhoto filteri, fizika, neuronski poslovi
+preko Vulkan compute</td>
+<td>crta procesor (GPU klasa 0)</td>
+</tr>
+<tr class="odd">
+<td><strong>Video mašina</strong></td>
+<td>Intel Quick Sync, AMD VCN, NVIDIA NVENC</td>
+<td>izvoz u NeoFilm-u, sličice u Albumu i Ormaru, snimač ekrana, video
+pozivi</td>
+<td>softversko dekodiranje i kodiranje</td>
+</tr>
+<tr class="even">
+<td><strong>NPU (neuronska jedinica)</strong></td>
+<td>Intel AI Boost (Meteor Lake, 2023), AMD XDNA (Ryzen AI, 2023 do
+2024), Qualcomm Hexagon (Snapdragon X, 2024)</td>
+<td>tihi poslovi u pozadini: indeks Mozga, oznake fotografija,
+diktiranje, OCR, prevodilac</td>
+<td>GPU, pa procesor</td>
+</tr>
+<tr class="odd">
+<td><strong>Zvučni DSP</strong></td>
+<td>novi laptopovi (Intel SOF, SoundWire)</td>
+<td>3D zvuk, uklanjanje odjeka u Razgovoru, efekti Sonic Weapon-a</td>
+<td>procesor</td>
+</tr>
+<tr class="even">
+<td><strong>Bezbednosni čip (TPM)</strong></td>
+<td>skoro svaki PC od 2016.</td>
+<td>ključevi Trezora i stanja Mozga, mereni start</td>
+<td>lozinka i fraza za oporavak</td>
+</tr>
+<tr class="odd">
+<td><strong>Serverske mašine</strong> (Intel QAT, DSA, IAA)</td>
+<td>Xeon od 4. generacije (2023), neki Atom C</td>
+<td>Crunch kompresija, velika kopiranja u Ormaru, rezervne kopije</td>
+<td>procesor (iskreno: obični stoni računari ovo nemaju)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-tri-velike-funkcije-kojima-ovo-služi">4. Tri velike funkcije
+kojima ovo služi</h2>
+<h3 id="41-3d-gui-na-hardveru-koji-to-može">4.1 3D GUI na hardveru koji
+to može</h3>
+<p>Radni sto ostaje <strong>podrazumevano 2D</strong>. Soba 2.5D (796,
+798) već radi na GPU klasi 0 preko atlasa sličica. Ovaj predlog dodaje
+(838) pravilo za <strong>više</strong> kad hardver dozvoli:</p>
+<table>
+<thead>
+<tr class="header">
+<th>GPU klasa</th>
+<th>Šta pokazuju Soba i Svemir</th>
+<th>Kako se uključuje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 (bez drajvera)</td>
+<td>Soba 2.5D od slika, bez pravog 3D-a</td>
+<td>iz birača</td>
+</tr>
+<tr class="even">
+<td>1 (integrisana)</td>
+<td>2.5D sa mekim svetlom i senkama nacrtanim jednom</td>
+<td>iz birača</td>
+</tr>
+<tr class="odd">
+<td>2 (starija posebna)</td>
+<td>pravi 3D radni sto Svemir, jednostavno svetlo, cilj 60 slika u
+sekundi</td>
+<td>dugme <em>Probaj 3D</em>: 30 sekundi uz izmerene slike, pa
+<em>Zadrži</em> ili <em>Nazad</em></td>
+</tr>
+<tr class="even">
+<td>3 (moderna, Vulkan 1.3+)</td>
+<td>3D sa opcionim ray-traced senkama i odsjajima (Vulkan ray tracing na
+Arc B580), isti sto u VR-u (663 do 667)</td>
+<td><em>Probaj 3D</em>, pa Prefs › Izgled › Dubina</td>
+</tr>
+</tbody>
+</table>
+<p>Isti fajlovi, meniji, tasteri i Neo DOS komande u svakoj klasi. Ako
+broj slika padne (toplota, baterija, igra se pokrene), sto sam siđe
+jednu klasu niže i kaže to na Traci, isti čuvar kao kod efekata
+(EYE-CANDY.sr.md).</p>
+<h3 id="42-pametna-upotreba-neural-api-ja">4.2 Pametna upotreba Neural
+API-ja</h3>
+<p>Jedna biblioteka, <code>neo-neural.library</code> (834), za svaki
+program. Program traži <strong>posao</strong>, ne čip: <em>pročitaj
+tekst sa ove slike</em>, <em>zapiši šta govorim</em>, <em>nađi fajlove
+koji govore o ovome</em>, <em>očisti ovu fotografiju</em>. Biblioteka
+bira NPU, GPU ili procesor, kaže koji na strani Čipovi i radi samo sa
+modelima na disku.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Program (bez novih aplikacija)</th>
+<th>Neuronski posao</th>
+<th>Podrazumevano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ormar i Traži</td>
+<td>pretraga po smislu, ne samo po imenu (lokalni embeddingi)</td>
+<td>isključeno, jedan prekidač u Traži</td>
+</tr>
+<tr class="even">
+<td>Album</td>
+<td>oznake za fotografije (more, pas, sneg); lica
+<strong>isključena</strong> i nikad se ne dele</td>
+<td>isključeno</td>
+</tr>
+<tr class="odd">
+<td>NeoPhoto</td>
+<td>čišćenje šuma, oštrije uvećanje, izdvajanje subjekta</td>
+<td>na zahtev (stavka u meniju)</td>
+</tr>
+<tr class="even">
+<td>Pero i Quill</td>
+<td>diktiranje (whisper.cpp), OCR skena na srpskoj ćirilici i latinici
+(Tesseract <code>srp</code>, <code>srp_latn</code>)</td>
+<td>na zahtev</td>
+</tr>
+<tr class="odd">
+<td>Prevodilac (desni klik)</td>
+<td>LibreTranslate i Argos, modeli na disku</td>
+<td>na zahtev</td>
+</tr>
+<tr class="even">
+<td>Listaj</td>
+<td>čitanje naglas (Piper, sa srpskim glasom gde je dovoljno dobar,
+<strong>proveriti</strong>)</td>
+<td>na zahtev</td>
+</tr>
+<tr class="odd">
+<td>Mozak i DreamCatcher</td>
+<td>indeks, veze između beleški, kratak sažetak duge beleške</td>
+<td>isključeno dok ne uključiš Mozak</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-namenski-čipovi-za-mozak-i-sistemski-offload">4.3 Namenski
+čipovi za Mozak i sistemski offload</h3>
+<p>Mozak (816 do 822) radi najbolje kad ga nikad ne osetiš. Korak 835
+stavlja njegove teške poslove (indeks, embeddingi, veze) na
+<strong>najtišu jedinicu</strong>: NPU gde ga ima, inače mala jezgra (E
+jezgra, Zen 5c, Cortex-A7xx), inače procesor sa niskim prioritetom, i to
+samo kad računar miruje i radi na struju. Igra, izvoz videa ili baterija
+ga pauziraju. Budžet mu je isti kao svakom programu (Sculpt budžet,
+korak 781).</p>
+<p>Sistemski offload (836) daje dosadne poslove jedinicama napravljenim
+za njih: šifrovanje, kontrolne zbirove, kompresiju, velika kopiranja,
+sličice videa. Korisnik rezultat vidi kao <em>tiše ventilatore i radni
+sto koji ne štuca</em>, a na strani Čipovi vidi i koja jedinica je to
+uradila.</p>
+<h2 id="5-srpski-ugao">5. Srpski ugao</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Ideja</th>
+<th>Srpska ili jugoslovenska strana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prijateljska imena jedinica na strani Čipovi</td>
+<td>Imena iz koncepta Neo-Amiga čipseta na oba jezika:
+<strong>Neuron</strong> (NPU), <strong>Zrak</strong> (3D i ray tracing),
+<strong>Orfej</strong> (zvučni DSP), <strong>Kurir</strong> (kopiranje i
+kompresija), <strong>Kopernik</strong> (raspoređivač poslova, po Amiga
+Copper-u). Na običnim PC-jevima to su samo nadimci za prave jedinice,
+nikad tvrdnje o hardveru koji ne pravimo</td>
+</tr>
+<tr class="even">
+<td>Srpski prvi u neuronskim testovima</td>
+<td>Svaki model se testira na srpskoj latinici i ćirilici pre engleskog:
+OCR na skenovima javnog dobra sa Wikizvornika (Vuk Karadžić, Njegoš),
+diktiranje na srpskom govoru, prevodilac SR↔︎EN; model koji padne na
+srpskom nije podrazumevan</td>
+</tr>
+<tr class="odd">
+<td>Pozdrav u motou</td>
+<td>SR red <em>Retro, ali spreman za budućnost</em> na ekranu pokretanja
+izgleda Srbija i Jugonostalgija</td>
+</tr>
+<tr class="even">
+<td>Istorija</td>
+<td>Mihajlo Pupin (Pupinov kalem, 1899) u pomoći strane Čipovi, kao
+čovek zbog kog duge linije nose signal: <em>svaka jedinica na svojoj
+liniji</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-koraci-832-do-840-u-roadmapu-od-17-decembra-2026">6. Koraci
+832 do 840 (u roadmapu od 17. decembra 2026)</h2>
+<p>Koraci 789 do 805 (otvoren PR #238) i 807 do 831 (otvoreni PR #240 i
+#241) su zauzeti, pa predlog kreće od <strong>832</strong>. Svaki korak
+ima mesto u Neo meniju ili Podešavanjima i stavku u pull-down meniju, po
+pravilima projekta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Verzija</th>
+<th>Procena</th>
+<th>Inspired by (izvor, platforma, godina)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>832</td>
+<td><strong>Strana Čipovi</strong> <em>Ko radi šta</em>: svaka jedinica
+(jezgra, vektori, GPU, video mašina, NPU, DSP, TPM, serverske mašine) sa
+opterećenjem uživo, poslom koji radi, izmerenim rezultatom (662) i
+<em>Isključeno / Auto</em>; glavni prekidač <em>Samo procesor</em>; mala
+lampica čipa na Traci dok dodatna jedinica radi. Podešavanja › Ovaj
+računar › Čipovi (pull-down Podešavanja › Čipovi); Neo DOS
+<code>CHIPS</code>, <code>CHIPS OFF NPU</code></td>
+<td>1.1</td>
+<td>1,5 č-m</td>
+<td>Amiga čipovi Agnus, Denise i Paula (Commodore, 1985) i lampica
+diska; grafikon GPU-a u Task Manager-u (Microsoft, 2017) i NPU-a (2024);
+GPU History u Activity Monitor-u (Apple, macOS)</td>
+</tr>
+<tr class="even">
+<td>833</td>
+<td><strong><code>neo-accel.library</code> i
+<code>ACCEL:</code></strong>: jedan poziv <em>uradi ovaj posao</em>
+(dekodiraj, kodiraj, sažmi, izračunaj zbir, šifruj, zaključi, crtaj),
+bira jedinicu po profilu (<em>Tiho</em>, <em>Brzo</em>,
+<em>Baterija</em>), uvek se vraća na procesor; drajveri ubrzivača u
+<code>DEVS:</code> kao svaki drugi drajver (pravilo modularnosti)</td>
+<td>1.1</td>
+<td>3 č-m</td>
+<td>AHI (Martin Blom, Amiga, 1996) i Picasso96 (Amiga, 1996), prenosivi
+po zamisli; OpenCL (Khronos, 2009); oneAPI (Intel, 2019)</td>
+</tr>
+<tr class="odd">
+<td>834</td>
+<td><strong>Neural API <code>neo-neural.library</code></strong>:
+pozadine ONNX Runtime, OpenVINO i llama.cpp (Vulkan), modeli kao paketi
+u <code>LIBS:models/</code> sa prikazanom licencom i veličinom; bez
+dozvole za mrežu; poslovi iz 4.2 u postojećim programima; Neo asistent
+(668) koristi istu biblioteku</td>
+<td>1.1 (asistent 1.2)</td>
+<td>4 č-m</td>
+<td>Core ML (Apple, iOS, 2017); Android NNAPI (Google, 2017); Windows ML
+(Microsoft, 2018); Argos Translate (2020)</td>
+</tr>
+<tr class="even">
+<td>835</td>
+<td><strong>Mozak na tihoj jedinici</strong>: poslovi Mozga i
+DreamCatcher-a na NPU-u, pa na malim jezgrima, samo kad računar miruje i
+radi na struju, pauza za igre i bateriju; strana Čipovi kaže <em>Mozak
+radi na: Neuron</em></td>
+<td>1.1 (posle 816)</td>
+<td>1,5 č-m</td>
+<td>Amiga Copper koji radi pored 68000 (1985); analiza fotografija dok
+se puni (Apple, iOS 10, 2016)</td>
+</tr>
+<tr class="odd">
+<td>836</td>
+<td><strong>Sistemski offload</strong>: šifrovanje Trezora i diska na
+AES jedinicama, zbirovi Vremeplova i Crunch-a na SHA i CRC32C, Crunch na
+Intel QAT gde ga ima, velika kopiranja u Ormaru na DSA (samo Xeon),
+sličice na video mašini, raspakivanje podataka igara na GPU-u</td>
+<td>1.1</td>
+<td>2,5 č-m</td>
+<td>Amiga Blitter (1985); Intel QuickAssist (Intel, <strong>godinu
+proveriti</strong>); DirectStorage GPU dekompresija (Microsoft,
+2022)</td>
+</tr>
+<tr class="even">
+<td>837</td>
+<td><strong>Šta tvoj procesor ume, običnim rečima</strong>: O sistemu ›
+Ovaj računar › <em>Sposobnosti</em> navodi svaku porodicu instrukcija
+kao rečenicu (<em>Šifrovanje: hardversko, AES-NI</em>) i gde je sistem
+koristi; Neo DOS <code>CPU CAN</code>; nadovezuje se na 633 i 659,
+dodaje kripto, CRC, GFNI, BMI2, AMX i Arm crypto</td>
+<td>1.1</td>
+<td>1,5 č-m</td>
+<td>SetPatch i provera 68881 (Commodore, AmigaOS, 1985 do 1990); CPU-Z
+(CPUID, 2000)</td>
+</tr>
+<tr class="odd">
+<td>838</td>
+<td><strong>3D kad hardver može</strong>: tabela klasa iz 4.1,
+<em>Probaj 3D</em> sa izmerenim slikama, čuvar koji spušta klasu,
+opciono ray-traced svetlo na klasi 3; nadovezuje se na 796, 799,
+800</td>
+<td>1.2</td>
+<td>3 č-m</td>
+<td>File System Navigator (SGI, IRIX, 1992); Project Looking Glass (Sun,
+2004); BumpTop (2009); Compiz kocka (Linux, 2006)</td>
+</tr>
+<tr class="even">
+<td>839</td>
+<td><strong>Fizika i 3D zvuk na čipu</strong>: <code>neo-newton</code>
+(829) na GPU compute, <code>neo-3dsound</code> (797) na zvučnom DSP-u
+gde ga ima, oba sa istim rezultatom kao na procesoru</td>
+<td>1.2</td>
+<td>2 č-m</td>
+<td>PhysX (Ageia, 2006); A3D (Aureal, 1997); EAX (Creative, 1998)</td>
+</tr>
+<tr class="odd">
+<td>840</td>
+<td><strong>Moto u proizvodu i promociji</strong>: <em>Retro, ali
+spreman za budućnost</em> na ekranu pokretanja, u O sistemu i brošuri;
+HTML demo strane Čipovi i kratak video (render na milestone-u)</td>
+<td>uz 832</td>
+<td>1 č-m</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Ukupno</strong></td>
+<td></td>
+<td><strong>oko 20 č-m</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Od 20 č-m, oko 15,5 je za 1.1 i 4,5 za 1.2 (838, 839 i njihov deo
+840). Ništa ne ulazi u 1.0, pa se veličina 1.0 ne menja.</p>
+<h2 id="7-odluke-donete-uz-da-17-decembra-2026-kako-je-predloženo">7.
+Odluke (donete uz „Da“, 17. decembra 2026, kako je predloženo)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Koraci 832 do 840 u roadmap ovako kako su napisani?</td>
+<td>Da, 832 do 837 u 1.1, 838 i 839 u 1.2</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Neuronske funkcije podrazumevano isključene, svaka sa svojim
+prekidačem?</td>
+<td>Da, osim stavki u meniju na zahtev, koje rade samo kad ih
+izabereš</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Prijateljska imena čipova (Neuron, Zrak, Orfej, Kurir, Kopernik) na
+strani Čipovi?</td>
+<td>Da, uz pravo ime pored svakog (<em>Neuron: Intel AI Boost</em>)</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Srpski red motoa</td>
+<td><em>Retro, ali spreman za budućnost</em> (rezerva: <em>Retro, a
+spreman za sutra</em>)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

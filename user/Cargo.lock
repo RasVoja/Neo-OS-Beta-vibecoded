@@ -86,6 +86,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "neo-jpeg"
+version = "0.1.0"
+
+[[package]]
 name = "neo-keys"
 version = "0.0.1"
 
@@ -99,6 +103,10 @@ version = "0.1.0"
 
 [[package]]
 name = "neo-lux"
+version = "0.1.0"
+
+[[package]]
+name = "neo-print"
 version = "0.1.0"
 
 [[package]]
@@ -127,9 +135,11 @@ dependencies = [
  "neo-gfx",
  "neo-guide",
  "neo-hw",
+ "neo-jpeg",
  "neo-locale",
  "neo-look",
  "neo-lux",
+ "neo-print",
  "neo-rt",
  "neo-wave",
  "neo-zip",

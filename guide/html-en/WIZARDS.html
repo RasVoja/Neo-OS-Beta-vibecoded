@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Wizards (Guide) and shared libraries in Neo Boing Platinum
+OS</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="wizards-guide-and-shared-libraries-in-neo-boing-platinum-os">Wizards
+(Guide) and shared libraries in Neo Boing Platinum OS</h1>
+<p>17 December 2026. The owner adopted everything on the card (<em>"Yes,
+all"</em>, 17 December 2026): steps <strong>852 to 866</strong> in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. Documentation only, no code
+changed. Srpski: <a href="../html-sr/WIZARDS.sr.html">WIZARDS.sr.md</a>.</p>
+<p>Read: repo <code>RasVoja/Neo-OS-Beta-vibecoded</code> (main
+<code>7c06185</code>), docs/INSTALLER, MORPHOS (steps 220, 776-778),
+ADVANCED (239-240 Lux ports and <em>Watch me</em>), ROADMAP-1.0 (367,
+737, 789-794), the discussion NEO-BOOPSI (PR #210) (decision 2026-12-11:
+C now with 617-619, B after Genode, D for the 1.1 Application SDK), the
+MODULARITY rule (2026-12-16).</p>
+<h2 id="1-what-wizards-were-and-what-is-still-good">1. What wizards
+were, and what is still good</h2>
+<table>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Year</th>
+<th>What was smart</th>
+<th>What was bad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Amiga Installer</strong> (Sylvan Technical Arts / Commodore,
+AmigaOS 2.1)</td>
+<td>1991 DevCon, shipped 1992</td>
+<td>Three user levels (Novice, Average, Expert); <strong>"Pretend to
+install"</strong> (dry run); a log of everything done; one script
+language for all programs</td>
+<td>Lisp syntax hard for authors; no "back", no undo</td>
+</tr>
+<tr class="even">
+<td><strong>wizard.library + StormWizard</strong> (HAAGE &amp; PARTNER,
+Thomas Mittelsdorf)</td>
+<td>1996-1998</td>
+<td>GUI from a <strong>resource file</strong>, not code; automatic group
+layout, font-sensitive; <strong>Connection class</strong> (links without
+code); <strong>automatic Locale catalogs</strong>; usable from any
+language (C, E, Pascal, Blitz BASIC); external BOOPSI classes; WYSIWYG
+editor</td>
+<td>Closed source, tied to one company</td>
+</tr>
+<tr class="odd">
+<td><strong>Wizards</strong> (Microsoft Publisher PageWizards, then
+Windows 95)</td>
+<td>1991, 1995</td>
+<td>Step by step, Back / Next / Finish</td>
+<td>Same questions for experts; you never see what really happens</td>
+</tr>
+<tr class="even">
+<td><strong>Assistants</strong> (Mac OS 8 Setup Assistant; Mac OS X
+Setup and Migration Assistant)</td>
+<td>1997, 2001-2005</td>
+<td>Ask only what the system does not know; Migration moves a whole old
+computer</td>
+<td>Closed, not scriptable</td>
+</tr>
+<tr class="odd">
+<td><strong>Answers in advance</strong> (Windows unattend file; Debian
+preseed)</td>
+<td>1995+, 2000s (to be checked)</td>
+<td>The same wizard with no questions: for companies and schools</td>
+<td>Files unreadable for normal users</td>
+</tr>
+<tr class="even">
+<td><strong>"Script" button</strong> (SQL Server Management Studio)</td>
+<td>2005</td>
+<td>Every dialog shows the command it would run</td>
+<td>Only in one program</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion:</strong> a wizard "for lamers" is one that
+<strong>hides</strong> what it does. A Neo Zen wizard does the opposite:
+<strong>asks only what it does not know, shows its plan in sentences,
+can be tried without writing, and ends by showing the Neo DOS
+script</strong> an expert can save, edit and run with no questions. The
+same tool serves a child, a grandmother and a school admin.</p>
+<h2 id="2-what-neo-already-has-no-duplicates">2. What Neo already has
+(no duplicates)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Already there</th>
+<th>Where</th>
+<th>Link to wizards</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Installer: five screens, plan in sentences, undo record,
+<code>INSTALL PLAN</code> (dry run)</td>
+<td>steps 229-232, INSTALLER</td>
+<td>This <strong>is</strong> a Neo wizard, locked inside one
+program</td>
+</tr>
+<tr class="even">
+<td>Arcade Amiga wizard, Atari box</td>
+<td>step 220, ATARI T8</td>
+<td>Another hand-made wizard</td>
+</tr>
+<tr class="odd">
+<td><code>REQUESTSTRING</code>, <code>REQUESTCHOICE</code></td>
+<td>steps 776-777</td>
+<td>Building blocks for scripts</td>
+</tr>
+<tr class="even">
+<td>Lux ports, <code>ADDRESS</code>, <em>Watch me</em> recorder</td>
+<td>steps 239-240</td>
+<td>Programs can already be driven by script</td>
+</tr>
+<tr class="odd">
+<td>"Show me" and interactive tutorials</td>
+<td>steps 367, 737 (1.2)</td>
+<td>Learning, not setup</td>
+</tr>
+<tr class="even">
+<td>Prefs hubs, Task, Automator/Shortcuts idea</td>
+<td>789-794</td>
+<td>Workflows</td>
+</tr>
+<tr class="odd">
+<td>Neo BOOPSI (classes, notify, layout)</td>
+<td>decision C, with 617-619</td>
+<td>Base for the wizard GUI</td>
+</tr>
+<tr class="even">
+<td><code>neo-ui.library</code>, <code>.neoui</code> window files</td>
+<td>decision D, 1.1 Application SDK</td>
+<td>= the "gui.library" in the question; wizard.library ideas go
+<strong>here</strong></td>
+</tr>
+<tr class="odd">
+<td><code>neo-rtg</code>, <code>neo-ahi</code>, <code>crunch</code>,
+<code>sensors</code>, <code>neo-3dgui/25dgui/3dsound</code>, proposed
+<code>neo-print</code>, <code>neo-accel</code>,
+<code>neo-neural</code></td>
+<td>various steps and proposals</td>
+<td>Already named libraries</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gap:</strong> no shared <strong>engine</strong> for wizards.
+Each one (Installer, Arcade, Wi-Fi, printer, backup) would be hand-made,
+each behaving differently.</p>
+<h2 id="3-do-shared-libraries-really-save-memory-and-help-growth">3. Do
+shared libraries really save memory and help growth?</h2>
+<p>Honest answer: <strong>memory is the smallest gain today; maintenance
+and growth are the biggest.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Amiga 1985</th>
+<th>Today (Neo on x86_64/ARM)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Saves RAM?</td>
+<td>Hugely: 512 KB, one copy of <code>intuition.library</code> for
+all</td>
+<td><strong>Yes, moderately.</strong> Only code (read-only pages) is
+shared. If 20 programs each carry 2-4 MB of the same Neo Kit, sharing
+saves 40-80 MB. On 8 GB that is 1 %; on a 4 GB Raspberry Pi 5 and Lite
+targets it still matters</td>
+</tr>
+<tr class="even">
+<td>Saves disk and ISO?</td>
+<td>Yes</td>
+<td><strong>Yes</strong>, and a smaller <code>neo-update.tar</code></td>
+</tr>
+<tr class="odd">
+<td>A fix reaches everything?</td>
+<td>Yes</td>
+<td><strong>Yes, and this matters most</strong> for the <em>update in
+place</em> rule: a fix in <code>neo-ui.library</code> reaches every
+program without rebuilding them</td>
+</tr>
+<tr class="even">
+<td>Easier development?</td>
+<td>Yes (ROM Kernel Manuals)</td>
+<td><strong>Yes</strong>, if the API is stable and versioned
+(<code>OpenLibrary(name, version)</code>) with a C ABI layer: Rust, C,
+Zig and Neo BASIC call the same thing</td>
+</tr>
+<tr class="odd">
+<td>Modularity, new versions?</td>
+<td>Yes (Picasso96 replaced graphics without touching programs)</td>
+<td><strong>Yes</strong>: swap implementations (new GPU driver behind
+<code>neo-rtg</code>), third-party add-ons</td>
+</tr>
+<tr class="even">
+<td>Cost</td>
+<td>One bug crashes everything (no protection)</td>
+<td><strong>ABI must be kept</strong>; Rust has no stable ABI (needs an
+<code>extern "C"</code> boundary); "DLL hell" without versions; on a
+microkernel (Fortress, Genode) a library <strong>must not</strong> hold
+shared state: state is a <strong>service</strong>, the library is a thin
+client</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How this fits the 11 December decision</strong> (no
+duplicates): until Genode we write <strong>"library-shaped"
+crates</strong>: a Rust crate whose public API is exactly the future
+<code>.library</code> (function names, version, C boundary) but still
+linked statically. After Genode (option B) the same crate becomes a real
+<code>LIBS:neo-xxx.library</code> without changing programs. MODULARITY
+applies right away, and no dynamic loader is written in vain on
+Fortress.</p>
+<p>Proposed tool: <code>LIBSTAT</code> (Neo DOS) and the
+<em>Libraries</em> page in Prefs show each library, its version, how
+many programs use it and how much memory it shares. The gain is
+<strong>measured</strong>, not assumed. Inspired by: <code>Avail</code>
+and <code>Version</code> (AmigaDOS, 1985), Scout (Amiga, 1990s, to be
+checked).</p>
+<h2 id="4-proposal-neo-guide-wizards-in-neo-zen-style">4. Proposal: Neo
+Guide (wizards in Neo Zen style)</h2>
+<p>Not a new app: an <strong>engine</strong>
+(<code>neo-guide.library</code>) + a <strong>step description</strong>
+file (<code>.guide</code>, plain text) used by existing programs:
+Installer, Prefs, Arcade, Caretaker, Time Traveller, Letter (account),
+printer, Wi-Fi.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Feature</th>
+<th>What it does</th>
+<th>GUI</th>
+<th>Neo DOS</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td><strong>Wizard engine</strong> <code>neo-guide.library</code></td>
+<td>One look and behaviour for all guides: steps, Back/Next, input
+checks, live Cyrillic/Latin (layout from Neo BOOPSI)</td>
+<td>In every program <strong>Tools › Guides…</strong>; a <em>Guide
+me</em> button in each Prefs hub</td>
+<td><code>WIZARD &lt;name&gt;</code> (SR alias <code>VODIC</code>)</td>
+<td>Amiga Installer (Commodore, AmigaOS 2.1, 1992); Windows wizards
+(Microsoft, 1995)</td>
+<td>Dijana leads through the steps; first guides in Serbian, then
+English</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td><strong>Three levels, one guide</strong></td>
+<td><em>Guide me</em> (step by step), <em>Ask only what matters</em>
+(skips defaults), <em>Expert</em> (everything on one page as a
+form)</td>
+<td>Switch at the top; remembered in <code>ENVARC:</code></td>
+<td><code>WIZARD wifi LEVEL=EXPERT</code></td>
+<td>Installer Novice/Average/Expert (1992)</td>
+<td>"Like a craftsman" level: one page, no talk</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td><strong>Dry run and plan in sentences</strong></td>
+<td>Every guide shows what it will do ("I will make partition Neo, 200
+GB") and can run as a trial</td>
+<td><em>Try</em> button beside <em>Finish</em></td>
+<td><code>WIZARD … PRETEND</code></td>
+<td>Installer "Pretend to install" (1992); generalises our
+<code>INSTALL PLAN</code> (231)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td><strong>Show as script + answers in advance</strong></td>
+<td>At the end <em>Show as Neo DOS</em>: the commands it runs. Answers
+saved to an <code>.answers</code> file; the same guide runs with no
+questions on 30 PCs</td>
+<td><em>Show script</em>, <em>Save answers</em> buttons</td>
+<td><code>WIZARD … ANSWERS=WORK:school.answers</code></td>
+<td>Installer log (1992); Windows unattend (1995+); Debian preseed (to
+be checked); SQL Server "Script" button (2005)</td>
+<td>A Serbian school sets up a classroom with one file; the teacher
+needs no commands</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td><strong>Invisible wizard (asks only what it doesn't
+know)</strong></td>
+<td>Before each step it asks <code>neo-hw</code> and ENV; if it knows,
+it skips. If it knows everything, the guide is just a confirmation</td>
+<td>Shown greyed: "Already known: home Wi-Fi, Serbian keyboard"</td>
+<td>automatic</td>
+<td>Mac OS X Setup Assistant (Apple, 2001); Migration Assistant (2005,
+to be checked)</td>
+<td>Detects Serbian keyboard and language from Windows on the same
+disk</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td><strong>Resume + undo</strong></td>
+<td>A guide survives a restart (uses state saving, 697) and has an undo
+record like the Installer</td>
+<td>At start: "Continue the printer guide?"</td>
+<td><code>WIZARD RESUME</code>, <code>WIZARD UNDO</code></td>
+<td>Our Installer (232), Time Machine (Mac, 2007)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td><strong>Make a guide from what I did</strong></td>
+<td><em>Watch me</em> (240) records steps; one click turns them into a
+<code>.guide</code> for someone else: grandma, a class</td>
+<td>In <em>Watch me</em>: <em>Save as guide</em></td>
+<td><code>WIZARD MAKE FROM=recording</code></td>
+<td>Installer scripts (1992); Automator (Mac, 2005)</td>
+<td>A grandchild makes "How to send a photo" for grandma; Dijana reads
+it in Serbian</td>
+</tr>
+</tbody>
+</table>
+<p>For developers (from wizard.library, <strong>add to existing option D
+/ 1.1 Application SDK, no new step</strong>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>wizard.library had</th>
+<th>Neo today</th>
+<th>Add to D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GUI from a resource file</td>
+<td><code>.neoui</code> (D)</td>
+<td>nothing new</td>
+</tr>
+<tr class="even">
+<td>Automatic layout, font-sensitive</td>
+<td>layout (C, with 617-619)</td>
+<td>nothing new</td>
+</tr>
+<tr class="odd">
+<td>Connection class</td>
+<td>notify (C)</td>
+<td>nothing new</td>
+</tr>
+<tr class="even">
+<td><strong>Automatic Locale catalogs from the GUI file</strong></td>
+<td>none</td>
+<td>Yes: <code>.neoui</code> and <code>.guide</code> generate SR
+Latin/Cyrillic + EN catalogs for the Language SDK</td>
+</tr>
+<tr class="odd">
+<td><strong>WYSIWYG editor</strong></td>
+<td>none</td>
+<td>Yes: a window editor inside an existing program (proposal: Neo BASIC
+IDE or DreamCatcher), not a new app</td>
+</tr>
+<tr class="even">
+<td>Usable from any language</td>
+<td>C ABI (D)</td>
+<td>Neo BASIC first, then C/Rust/Zig</td>
+</tr>
+<tr class="odd">
+<td>Asynchronous dialogs</td>
+<td>K38 background work (619)</td>
+<td>nothing new</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-proposed-libraries-your-list-mapped-to-what-exists">5.
+Proposed libraries (your list mapped to what exists)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Your proposal</th>
+<th>Neo name</th>
+<th>Exists?</th>
+<th>What is new</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gui.library</td>
+<td><code>neo-ui.library</code></td>
+<td><strong>Yes</strong> (D, 1.1)</td>
+<td>nothing, only the additions above</td>
+<td>MUI (1993), wizard.library (1996)</td>
+</tr>
+<tr class="even">
+<td>theme.library</td>
+<td><code>neo-look.library</code></td>
+<td>Partly (looks, effects, Theme SDK 1.1)</td>
+<td>One API: colours, theme sounds, resident (Dijana), progress bar,
+effects by GPU class; Theme SDK on top</td>
+<td>MUI Prefs (1993), Kaleidoscope (Mac, 1997)</td>
+</tr>
+<tr class="odd">
+<td>neodos.library</td>
+<td><code>neo-dos.library</code></td>
+<td>No</td>
+<td>Template arguments (<code>ReadArgs</code>), assigns, paths,
+<code>#?</code>; every program gets the Neo DOS parser and the same
+errors</td>
+<td><code>dos.library</code> (AmigaOS 1.0, 1985; <code>ReadArgs</code>
+2.0, 1990)</td>
+</tr>
+<tr class="even">
+<td>neobasic.library</td>
+<td><code>neo-basic.library</code></td>
+<td>No (Neo BASIC is a program)</td>
+<td>Embedded interpreter: any program can have Neo BASIC macros</td>
+<td><code>rexxsyslib.library</code> (ARexx, 1987); VBA (Microsoft,
+1993)</td>
+</tr>
+<tr class="odd">
+<td>hardware.library</td>
+<td><code>neo-hw.library</code></td>
+<td>Partly: <code>HWCHECK</code> (229), <code>sensors.library</code>
+(778), proposal 832 <em>Who does what</em></td>
+<td>One live device list (USB plugged, Wi-Fi); <code>sensors</code> and
+832 become parts of it, not duplicates</td>
+<td><code>expansion.library</code> (Amiga, 1985); IOKit (Mac OS X,
+2001); udev (Linux, 2003)</td>
+</tr>
+<tr class="even">
+<td>wizards</td>
+<td><code>neo-guide.library</code></td>
+<td>No</td>
+<td>V1-V7</td>
+<td>Installer (1992)</td>
+</tr>
+<tr class="odd">
+<td>program functions as calls</td>
+<td><code>neo-lux.library</code></td>
+<td>Partly: Lux ports (239), Shortcuts idea (794)</td>
+<td>A program <strong>declares</strong> its actions (name, parameters,
+SR+EN description); Neo DOS, Neo BASIC, Guide and Task call them the
+same way</td>
+<td>ARexx ports (1987); App Intents (Apple, 2022)</td>
+</tr>
+<tr class="even">
+<td>language</td>
+<td><code>neo-locale.library</code></td>
+<td>Partly (372-374, Language SDK 1.1)</td>
+<td>Catalogs, Cyrillic/Latin, grammatical cases, dates; catalogs from
+<code>.neoui</code>/<code>.guide</code> land here</td>
+<td><code>locale.library</code> (AmigaOS 2.1, 1992)</td>
+</tr>
+</tbody>
+</table>
+<p>Rules for all: name <code>neo-*.library</code>, Amiga name as alias;
+opened with a version; C boundary; shared state as a service; until
+Genode "library-shaped" (static), after it real; each library has SR+EN
+docs, a Neo BASIC example and an entry in Prefs › Libraries.</p>
+<h2 id="6-rough-estimate-person-months-roadmap-scale">6. Rough estimate
+(person-months, roadmap scale)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Version (proposal)</th>
+<th>pm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1-V4 engine + three levels + dry run + script/answers, move the
+Installer onto the engine</td>
+<td>1.0 (with Installer)</td>
+<td>~3</td>
+</tr>
+<tr class="even">
+<td>V5-V7 invisible, resume/undo, guide from <em>Watch me</em></td>
+<td>1.1</td>
+<td>~2.5</td>
+</tr>
+<tr class="odd">
+<td><code>neo-dos</code>, <code>neo-hw</code> (library shape, merge with
+229/778)</td>
+<td>end of 1.0</td>
+<td>~2.5</td>
+</tr>
+<tr class="even">
+<td><code>neo-look</code>, <code>neo-locale</code>, <code>neo-lux</code>
+(API over what exists)</td>
+<td>1.1 (with Theme/Language/Application SDK)</td>
+<td>~4</td>
+</tr>
+<tr class="odd">
+<td><code>neo-basic.library</code> (embedded interpreter)</td>
+<td>1.1</td>
+<td>~2</td>
+</tr>
+<tr class="even">
+<td>Catalogs from <code>.neoui</code> + window editor (addition to
+option D)</td>
+<td>1.1</td>
+<td>~2</td>
+</tr>
+<tr class="odd">
+<td><code>LIBSTAT</code> + Prefs › Libraries measuring</td>
+<td>1.0</td>
+<td>~0.5</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>~16.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Code: 852 to 866 done 17 December 2026 (WIZARD, HW, LOOK, LOCALE,
+LUX, BASIC, WIZARD CATALOG; <code>user/neo-look/</code>,
+<code>user/neo-locale/</code>, <code>user/neo-lux/</code>,
+<code>user/neo-basic/</code>, <code>user/neo-guide/</code>,
+<code>user/neo-dos/</code>, <code>user/neo-hw/</code>); the window
+editor of 866 waits for the Neo BASIC IDE.</p>
+<p>Steps: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7
+= 858, <code>neo-dos</code> = 859, <code>neo-hw</code> = 860,
+<code>LIBSTAT</code> = 861, <code>neo-look</code> = 862,
+<code>neo-locale</code> = 863, <code>neo-lux</code> = 864,
+<code>neo-basic</code> = 865, catalogs and window editor = 866. The size
+table in ROADMAP-1.0 is updated.</p>
+</body>
+</html>

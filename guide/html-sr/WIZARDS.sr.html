@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Čarobnjaci (Vodič) i zajedničke biblioteke u Neo Boing Platinum
+OS-u</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="čarobnjaci-vodič-i-zajedničke-biblioteke-u-neo-boing-platinum-os-u">Čarobnjaci
+(Vodič) i zajedničke biblioteke u Neo Boing Platinum OS-u</h1>
+<ol start="17" type="1">
+<li>decembar 2026. Vlasnik je usvojio sve na kartici (<em>„Da,
+sve”</em>, 17. decembar 2026): koraci <strong>852 do 866</strong> u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>. Samo dokumentacija, kod
+nije menjan. English: <a href="../html-en/WIZARDS.html">WIZARDS.md</a>.</li>
+</ol>
+<p>Pročitano: repo <code>RasVoja/Neo-OS-Beta-vibecoded</code> (main
+<code>7c06185</code>), docs/INSTALLER, MORPHOS (koraci 220, 776-778),
+ADVANCED (239-240 Lux portovi i <em>Watch me</em>), ROADMAP-1.0 (367,
+737, 789-794), rasprava NEO-BOOPSI (PR #210) (odluka 2026-12-11: C sada
+uz 617-619, B posle Genode-a, D za 1.1 Application SDK), pravilo
+MODULARNOST (2026-12-16).</p>
+<h2 id="1-šta-su-čarobnjaci-bili-i-šta-je-od-toga-i-danas-dobro">1. Šta
+su čarobnjaci bili, i šta je od toga i danas dobro</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Sistem</th>
+<th>Godina</th>
+<th>Šta je bilo pametno</th>
+<th>Šta je bilo loše</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Amiga Installer</strong> (Sylvan Technical Arts / Commodore,
+AmigaOS 2.1)</td>
+<td>1991 DevCon, isporučen 1992</td>
+<td>Tri nivoa korisnika (Novice, Average, Expert); <strong>"Pretend to
+install"</strong> (proba bez upisivanja); zapis (log) svega što je
+urađeno; jedan skriptni jezik za sve programe</td>
+<td>Lisp sintaksa teška autorima; nema "nazad" i nema undo</td>
+</tr>
+<tr class="even">
+<td><strong>wizard.library + StormWizard</strong> (HAAGE &amp; PARTNER,
+Thomas Mittelsdorf)</td>
+<td>1996-1998</td>
+<td>GUI iz <strong>resurs-fajla</strong>, ne iz koda; automatski
+raspored u grupama, font-osetljivo; <strong>Connection klasa</strong>
+(veze bez koda); <strong>automatski Locale katalozi</strong> za prevod;
+radi iz svakog jezika (C, E, Pascal, Blitz BASIC); spoljne BOOPSI klase;
+editor sa WYSIWYG pregledom</td>
+<td>Zatvoren kod, vezan za jednu firmu</td>
+</tr>
+<tr class="odd">
+<td><strong>Wizards</strong> (Microsoft Publisher PageWizards, pa
+Windows 95)</td>
+<td>1991, 1995</td>
+<td>Korak po korak, "Nazad / Dalje / Završi"</td>
+<td>Ista pitanja i za eksperte; korisnik ne vidi šta se stvarno
+radi</td>
+</tr>
+<tr class="even">
+<td><strong>Assistants</strong> (Mac OS 8 Setup Assistant; Mac OS X
+Setup i Migration Assistant)</td>
+<td>1997, 2001-2005</td>
+<td>Pitaju samo ono što sistem ne zna; Migration prenosi ceo stari
+računar</td>
+<td>Zatvoreni, ne mogu da se skriptuju</td>
+</tr>
+<tr class="odd">
+<td><strong>Odgovori unapred</strong> (Windows unattend fajl; Debian
+preseed)</td>
+<td>1995+, 2000-te (za proveru)</td>
+<td>Isti čarobnjak bez ijednog pitanja: za firme i škole</td>
+<td>Fajlovi nečitljivi običnom korisniku</td>
+</tr>
+<tr class="even">
+<td><strong>"Script" dugme</strong> (SQL Server Management Studio)</td>
+<td>2005</td>
+<td>Svaki dijalog pokaže komandu koju bi izvršio</td>
+<td>Samo u jednom programu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zaključak:</strong> čarobnjak "za lamere" je onaj koji
+<strong>krije</strong> šta radi. Čarobnjak u Neo Zen stilu radi
+suprotno: <strong>pita samo ono što ne zna, pokazuje plan rečenicama,
+može da se proba bez upisivanja, i na kraju pokaže Neo DOS
+skriptu</strong> koju ekspert može da sačuva, izmeni i pokrene bez
+ijednog pitanja. Tako isti alat služi detetu, baki i administratoru
+škole.</p>
+<h2 id="2-šta-neo-već-ima-da-ne-dupliramo">2. Šta Neo već ima (da ne
+dupliramo)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Već postoji</th>
+<th>Gde</th>
+<th>Veza sa čarobnjacima</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instaler: pet ekrana, plan rečenicama, undo zapis,
+<code>INSTALL PLAN</code> (proba)</td>
+<td>koraci 229-232, INSTALLER</td>
+<td>Ovo <strong>jeste</strong> Neo čarobnjak, samo zatvoren u jedan
+program</td>
+</tr>
+<tr class="even">
+<td>Arkadni Amiga čarobnjak, Atari kutija</td>
+<td>korak 220, ATARI T8</td>
+<td>Drugi ručno pravljen čarobnjak</td>
+</tr>
+<tr class="odd">
+<td><code>REQUESTSTRING</code>, <code>REQUESTCHOICE</code></td>
+<td>koraci 776-777</td>
+<td>Gradivni blokovi za skripte</td>
+</tr>
+<tr class="even">
+<td>Lux portovi, <code>ADDRESS</code>, <em>Watch me</em> snimač</td>
+<td>koraci 239-240</td>
+<td>Programi se već mogu voditi skriptom</td>
+</tr>
+<tr class="odd">
+<td>"Pokaži mi" i interaktivni tutorijali</td>
+<td>koraci 367, 737 (1.2)</td>
+<td>Učenje, ne podešavanje</td>
+</tr>
+<tr class="even">
+<td>Prefs čvorišta, Zadatak, Automator/Shortcuts ideja</td>
+<td>789-794</td>
+<td>Tok rada</td>
+</tr>
+<tr class="odd">
+<td>Neo BOOPSI (klase, notify, layout)</td>
+<td>odluka C, uz 617-619</td>
+<td>Osnova za GUI čarobnjaka</td>
+</tr>
+<tr class="even">
+<td><code>neo-ui.library</code>, <code>.neoui</code> opis prozora</td>
+<td>odluka D, 1.1 Application SDK</td>
+<td>= "gui.library" iz pitanja; wizard.library ideje idu
+<strong>ovde</strong></td>
+</tr>
+<tr class="odd">
+<td><code>neo-rtg</code>, <code>neo-ahi</code>, <code>crunch</code>,
+<code>sensors</code>, <code>neo-3dgui/25dgui/3dsound</code>, predlozi
+<code>neo-print</code>, <code>neo-accel</code>,
+<code>neo-neural</code></td>
+<td>razni koraci i predlozi</td>
+<td>Već imenovane biblioteke</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rupa:</strong> nema zajedničkog <strong>motora</strong> za
+čarobnjake. Svaki (Instaler, Arkada, Wi-Fi, štampač, rezervna kopija) bi
+se pravio ručno, sa različitim ponašanjem.</p>
+<h2
+id="3-da-li-zajedničke-biblioteke-stvarno-štede-memoriju-i-olakšavaju-rast">3.
+Da li zajedničke biblioteke stvarno štede memoriju i olakšavaju
+rast?</h2>
+<p>Pošten odgovor: <strong>memorija je danas najmanja korist, održavanje
+i rast su najveća.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Pitanje</th>
+<th>Amiga 1985</th>
+<th>Danas (Neo na x86_64/ARM)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Štedi RAM?</td>
+<td>Ogromno: 512 KB, jedna kopija <code>intuition.library</code> za
+sve</td>
+<td><strong>Da, ali umereno.</strong> Deli se samo kod (stranice samo za
+čitanje). Ako 20 programa nosi po 2-4 MB istog Neo Kit-a, deljenjem se
+uštedi 40-80 MB. Na 8 GB to je 1 %, na Raspberry Pi 5 sa 4 GB i na Lite
+ciljevima i dalje vredi</td>
+</tr>
+<tr class="even">
+<td>Štedi disk i ISO?</td>
+<td>Da</td>
+<td><strong>Da</strong>, i manji je <code>neo-update.tar</code></td>
+</tr>
+<tr class="odd">
+<td>Ispravka stiže svuda?</td>
+<td>Da</td>
+<td><strong>Da, i to je najvažnije</strong> za pravilo <em>nadogradnja u
+mestu</em>: popravka u <code>neo-ui.library</code> stiže u sve programe
+bez ponovnog izgrađivanja</td>
+</tr>
+<tr class="even">
+<td>Lakši razvoj?</td>
+<td>Da (ROM Kernel Manuals)</td>
+<td><strong>Da</strong>, ako je API stabilan i verzionisan
+(<code>OpenLibrary(ime, verzija)</code>), sa C ABI slojem: Rust, C, Zig
+i Neo BASIC zovu isto</td>
+</tr>
+<tr class="odd">
+<td>Modularnost, nove verzije?</td>
+<td>Da (Picasso96 zamenio grafiku bez diranja programa)</td>
+<td><strong>Da</strong>: zamena implementacije (novi GPU drajver iza
+<code>neo-rtg</code>), dodaci trećih autora</td>
+</tr>
+<tr class="even">
+<td>Cena</td>
+<td>Jedan bag ruši sve (nema zaštite)</td>
+<td><strong>ABI se mora čuvati</strong>; Rust nema stabilan ABI (treba
+<code>extern "C"</code> granica); "DLL pakao" ako nema verzija; na
+mikrokernelu (Tvrđava, Genode) biblioteka <strong>ne sme</strong> da
+drži zajedničko stanje: stanje je <strong>servis</strong>, biblioteka je
+tanak klijent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kako to uklopiti sa odlukom od 11. decembra</strong> (bez
+dupliranja): do Genode-a pišemo <strong>"biblioteke po obliku"</strong>:
+Rust crate sa javnim API-jem tačno onakvim kakav će biti u
+<code>.library</code> (imena funkcija, verzija, C granica), ali se još
+linkuje statički. Posle Genode-a (opcija B) isti crate postaje pravi
+<code>LIBS:neo-xxx.library</code> bez prepravke programa. Tako
+MODULARNOST važi odmah, a dinamički loader na Tvrđavi ne pišemo
+uzalud.</p>
+<p>Predlog alata: <code>LIBSTAT</code> (Neo DOS) i stranica
+<em>Biblioteke</em> u Prefs pokazuju koja biblioteka, verzija, koliko je
+programa koristi i koliko memorije deli. Tako se korist
+<strong>meri</strong>, ne pretpostavlja. Inspired by: <code>Avail</code>
+i <code>Version</code> (AmigaDOS, 1985), Scout (Amiga, 1990-te, za
+proveru).</p>
+<h2 id="4-predlog-neo-vodič-čarobnjaci-u-neo-zen-stilu">4. Predlog: Neo
+Vodič (čarobnjaci u Neo Zen stilu)</h2>
+<p>Nije nova aplikacija: <strong>motor</strong>
+(<code>neo-guide.library</code>) + <strong>opis koraka</strong> u fajlu
+(<code>.vodic</code>, čitljiv tekst), koji koriste postojeći programi:
+Instaler, Prefs, Arkada, Domar, Vremeplov, Pero/Pismo (nalog), štampač,
+Wi-Fi.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Funkcija</th>
+<th>Šta radi</th>
+<th>GUI</th>
+<th>Neo DOS</th>
+<th>Inspired by (izvor, platforma, godina)</th>
+<th>Srpski ugao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td><strong>Motor čarobnjaka</strong>
+<code>neo-guide.library</code></td>
+<td>Jedan izgled i ponašanje za sve vodiče: koraci, Nazad/Dalje, provera
+unosa, ćir/lat uživo (layout iz Neo BOOPSI-ja)</td>
+<td>U svakom programu meni <strong>Alati › Vodiči…</strong>; u Prefs
+čvorištu dugme <em>Vodi me</em></td>
+<td><code>VODIC &lt;ime&gt;</code> (EN alias <code>WIZARD</code>)</td>
+<td>Amiga Installer (Commodore, AmigaOS 2.1, 1992); Windows wizards
+(Microsoft, 1995)</td>
+<td>Dijana vodi kroz korake; prvi vodiči na srpskom pa engleskom</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td><strong>Tri nivoa, isti vodič</strong></td>
+<td><em>Vodi me</em> (korak po korak), <em>Pitaj samo bitno</em>
+(preskače podrazumevano), <em>Ekspert</em> (sve na jednoj strani kao
+forma)</td>
+<td>Prekidač na vrhu vodiča; pamti se u <code>ENVARC:</code></td>
+<td><code>VODIC wifi NIVO=EKSPERT</code></td>
+<td>Installer Novice/Average/Expert (1992)</td>
+<td>Nivo "kao kod majstora": jedna strana, bez priče</td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td><strong>Proba bez upisivanja i plan rečenicama</strong></td>
+<td>Svaki vodič pre kraja pokaže šta će uraditi ("Napraviću particiju
+Neo 200 GB") i može da se pusti kao proba</td>
+<td>Dugme <em>Probaj</em> pored <em>Završi</em></td>
+<td><code>VODIC … PROBA</code> (alias <code>PRETEND</code>)</td>
+<td>Installer "Pretend to install" (1992); generalizuje naš
+<code>INSTALL PLAN</code> (231)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td><strong>Pokaži kao skriptu + odgovori unapred</strong></td>
+<td>Na kraju vodiča <em>Pokaži kao Neo DOS</em>: komande koje izvršava.
+Odgovori se snime u <code>.odgovori</code> fajl; isti vodič radi bez
+ijednog pitanja na 30 računara</td>
+<td>Dugmad <em>Pokaži skriptu</em>, <em>Sačuvaj odgovore</em></td>
+<td><code>VODIC … ODGOVORI=WORK:skola.odgovori</code></td>
+<td>Installer log (1992); Windows unattend (1995+); Debian preseed (za
+proveru); SQL Server "Script" dugme (2005)</td>
+<td>Škola u Srbiji podesi učionicu jednim fajlom; nastavnik ne mora da
+zna komande</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td><strong>Nevidljiv čarobnjak (pita samo ono što ne zna)</strong></td>
+<td>Pre svakog koraka pita <code>neo-hw</code> i ENV; ako zna odgovor,
+preskače. Ako zna sve, vodič je samo potvrda</td>
+<td>Prikazano sivo "Već znam: Wi-Fi kućni, srpska tastatura"</td>
+<td>automatski</td>
+<td>Mac OS X Setup Assistant (Apple, 2001); Migration Assistant (2005,
+za proveru)</td>
+<td>Prepozna srpsku tastaturu i jezik iz Windowsa na istom disku</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td><strong>Nastavi gde si stao + undo</strong></td>
+<td>Vodič preživi restart (koristi snimanje stanja 697) i ima undo zapis
+kao Instaler</td>
+<td>Pri startu: "Nastavi vodič za štampač?"</td>
+<td><code>VODIC NASTAVI</code>, <code>VODIC VRATI</code></td>
+<td>Naš Instaler (232), Time Machine (Mac, 2007)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td><strong>Napravi vodič od onoga što sam uradio</strong></td>
+<td><em>Watch me</em> (240) snimi korake; jednim klikom postane
+<code>.vodic</code> za drugog: za baku, za razred</td>
+<td>U <em>Watch me</em>: <em>Sačuvaj kao vodič</em></td>
+<td><code>VODIC NAPRAVI FROM=snimak</code></td>
+<td>Installer skripte (1992); Automator (Mac, 2005)</td>
+<td>Unuk napravi vodič "Kako da pošalješ sliku" za baku, Dijana ga čita
+na srpskom</td>
+</tr>
+</tbody>
+</table>
+<p>Za programere (iz wizard.library, <strong>upisati u postojeću opciju
+D / 1.1 Application SDK, bez novog koraka</strong>):</p>
+<table>
+<thead>
+<tr class="header">
+<th>wizard.library imala</th>
+<th>Neo danas</th>
+<th>Šta dodati u D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GUI iz resurs-fajla</td>
+<td><code>.neoui</code> (D)</td>
+<td>ništa novo</td>
+</tr>
+<tr class="even">
+<td>Automatski raspored, font-osetljivo</td>
+<td>layout (C, uz 617-619)</td>
+<td>ništa novo</td>
+</tr>
+<tr class="odd">
+<td>Connection klasa (veze bez koda)</td>
+<td>notify (C)</td>
+<td>ništa novo</td>
+</tr>
+<tr class="even">
+<td><strong>Automatski Locale katalozi iz GUI fajla</strong></td>
+<td>nema</td>
+<td>Da: iz <code>.neoui</code> i <code>.vodic</code> sami nastaju
+katalozi SR lat/ćir + EN za Language SDK</td>
+</tr>
+<tr class="odd">
+<td><strong>Editor sa WYSIWYG pregledom</strong></td>
+<td>nema</td>
+<td>Da: prozor-editor u postojećem programu (predlog: Neo BASIC IDE ili
+DreamCatcher), ne nova aplikacija</td>
+</tr>
+<tr class="even">
+<td>Radi iz svakog jezika</td>
+<td>C ABI (D)</td>
+<td>Neo BASIC prvi, pa C/Rust/Zig</td>
+</tr>
+<tr class="odd">
+<td>Asinhroni dijalozi</td>
+<td>K38 rad u pozadini (619)</td>
+<td>ništa novo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-predlog-biblioteka-mapiranje-tvoje-liste-na-postojeće">5.
+Predlog biblioteka (mapiranje tvoje liste na postojeće)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tvoj predlog</th>
+<th>Neo ime</th>
+<th>Već postoji?</th>
+<th>Šta je novo</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gui.library</td>
+<td><code>neo-ui.library</code></td>
+<td><strong>Da</strong> (D, 1.1)</td>
+<td>ništa, samo dodaci iz tabele gore</td>
+<td>MUI (1993), wizard.library (1996)</td>
+</tr>
+<tr class="even">
+<td>theme.library</td>
+<td><code>neo-look.library</code></td>
+<td>Delimično (izgledi, efekti, Theme SDK 1.1)</td>
+<td>Jedan API: boje, zvuci teme, stanar (Dijana), progress bar, efekti
+po GPU klasi; Theme SDK nad njom</td>
+<td>MUI Prefs (1993), Kaleidoscope (Mac, 1997)</td>
+</tr>
+<tr class="odd">
+<td>neodos.library</td>
+<td><code>neo-dos.library</code></td>
+<td>Ne</td>
+<td>Argumenti po šablonu (<code>ReadArgs</code>), dodele
+(<code>ASSIGN</code>), putanje, <code>#?</code>; svaki program dobija
+Neo DOS parser i iste greške</td>
+<td><code>dos.library</code> (AmigaOS 1.0, 1985; <code>ReadArgs</code>
+2.0, 1990)</td>
+</tr>
+<tr class="even">
+<td>neobasic.library</td>
+<td><code>neo-basic.library</code></td>
+<td>Ne (Neo BASIC je program)</td>
+<td>Ugrađeni interpreter: svaki program može da ima makroe u Neo
+BASIC-u</td>
+<td><code>rexxsyslib.library</code> (ARexx, 1987); VBA (Microsoft,
+1993)</td>
+</tr>
+<tr class="odd">
+<td>hardware.library</td>
+<td><code>neo-hw.library</code></td>
+<td>Delimično: <code>HWCHECK</code> (229), <code>sensors.library</code>
+(778), predlog 832 <em>Ko radi šta</em></td>
+<td>Jedan spisak uređaja sa promenama uživo (priključen USB, Wi-Fi);
+<code>sensors</code> i 832 postaju njeni delovi, ne duplikati</td>
+<td><code>expansion.library</code> (Amiga, 1985); IOKit (Mac OS X,
+2001); udev (Linux, 2003)</td>
+</tr>
+<tr class="even">
+<td>vodiči</td>
+<td><code>neo-guide.library</code></td>
+<td>Ne</td>
+<td>V1-V7</td>
+<td>Installer (1992)</td>
+</tr>
+<tr class="odd">
+<td>funkcije programa kao pozivi</td>
+<td><code>neo-lux.library</code></td>
+<td>Delimično: Lux portovi (239), Shortcuts ideja (794)</td>
+<td>Program <strong>izjavi</strong> svoje akcije (ime, parametri, SR+EN
+opis); Neo DOS, Neo BASIC, Vodič i Zadatak ih zovu isto</td>
+<td>ARexx portovi (1987); App Intents (Apple, 2022)</td>
+</tr>
+<tr class="even">
+<td>jezik</td>
+<td><code>neo-locale.library</code></td>
+<td>Delimično (372-374, Language SDK 1.1)</td>
+<td>Katalozi, ćir/lat, padeži, datumi; ovde završavaju katalozi iz
+<code>.neoui</code>/<code>.vodic</code></td>
+<td><code>locale.library</code> (AmigaOS 2.1, 1992)</td>
+</tr>
+</tbody>
+</table>
+<p>Pravila za sve: ime <code>neo-*.library</code>, Amiga ime kao alias;
+otvaranje sa verzijom; C granica; zajedničko stanje kao servis; do
+Genode-a "biblioteke po obliku" (statički), posle prave; svaka
+biblioteka ima SR+EN dokumentaciju, primer u Neo BASIC-u i stavku u
+Prefs › Biblioteke.</p>
+<h2 id="6-gruba-procena-č-m-ista-skala-kao-roadmap">6. Gruba procena
+(č-m, ista skala kao roadmap)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Stavka</th>
+<th>Verzija (predlog)</th>
+<th>č-m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1-V4 motor + tri nivoa + proba + skripta/odgovori, prepakovati
+Instaler na motor</td>
+<td>1.0 (uz Instaler)</td>
+<td>~3</td>
+</tr>
+<tr class="even">
+<td>V5-V7 nevidljiv, nastavak/undo, vodič iz <em>Watch me</em></td>
+<td>1.1</td>
+<td>~2,5</td>
+</tr>
+<tr class="odd">
+<td><code>neo-dos</code>, <code>neo-hw</code> (oblik biblioteke,
+spajanje sa 229/778)</td>
+<td>1.0 kraj</td>
+<td>~2,5</td>
+</tr>
+<tr class="even">
+<td><code>neo-look</code>, <code>neo-locale</code>, <code>neo-lux</code>
+(API iznad postojećeg)</td>
+<td>1.1 (uz Theme/Language/Application SDK)</td>
+<td>~4</td>
+</tr>
+<tr class="odd">
+<td><code>neo-basic.library</code> (ugrađeni interpreter)</td>
+<td>1.1</td>
+<td>~2</td>
+</tr>
+<tr class="even">
+<td>Katalozi iz <code>.neoui</code> + prozor-editor (dodatak opciji
+D)</td>
+<td>1.1</td>
+<td>~2</td>
+</tr>
+<tr class="odd">
+<td><code>LIBSTAT</code> + Prefs › Biblioteke merenje</td>
+<td>1.0</td>
+<td>~0,5</td>
+</tr>
+<tr class="even">
+<td><strong>Ukupno</strong></td>
+<td></td>
+<td><strong>~16,5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Kod: 852 do 866 urađeni 17. decembra 2026 (VODIC, HW, LOOK, LOCALE,
+LUX, BASIC, VODIC CATALOG; <code>user/neo-look/</code>,
+<code>user/neo-locale/</code>, <code>user/neo-lux/</code>,
+<code>user/neo-basic/</code>, <code>user/neo-guide/</code>,
+<code>user/neo-dos/</code>, <code>user/neo-hw/</code>); uređivač prozora
+iz 866 čeka Neo BASIC IDE.</p>
+<p>Koraci: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857,
+V7 = 858, <code>neo-dos</code> = 859, <code>neo-hw</code> = 860,
+<code>LIBSTAT</code> = 861, <code>neo-look</code> = 862,
+<code>neo-locale</code> = 863, <code>neo-lux</code> = 864,
+<code>neo-basic</code> = 865, katalozi i editor prozora = 866. Tabela
+veličina u ROADMAP-1.0 je dopunjena.</p>
+</body>
+</html>

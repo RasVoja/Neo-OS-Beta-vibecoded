@@ -90,8 +90,11 @@
 mod access;
 mod appspeed;
 mod basic;
+mod bugreport;
+mod clip;
 mod disc;
 mod drawer;
+mod dreamnotes;
 mod envver;
 mod events;
 mod groups;
@@ -99,15 +102,20 @@ mod guide;
 mod health;
 mod hw;
 mod install;
+mod jpeg;
 mod kitmore;
 mod libapis;
 mod libstat;
+mod lockscreen;
 mod morphos;
 mod nettools;
 mod notes;
 mod prefs;
+mod printing;
+mod progdocs;
 mod scripts;
 mod soundcards;
+mod srdos;
 mod state;
 mod talas;
 mod tester;
@@ -1801,7 +1809,7 @@ fn lower<'a>(word: &str, buf: &'a mut [u8; 16]) -> &'a str {
 }
 
 /// The commands, for "did you mean" (step 131).
-const COMMANDS: [&str; 152] = [
+const COMMANDS: &[&str] = &[
     "talas",
     "ritam",
     "kiselina",
@@ -1850,9 +1858,26 @@ const COMMANDS: [&str; 152] = [
     "drivers",
     "part",
     "install",
+    "renewal",
+    "obnova",
+    "lock",
+    "zakljucaj",
+    "clip",
+    "ostava",
+    "commands",
+    "komande",
+    "bugreport",
+    "prijavi",
     "dualboot",
     "access",
     "datatype",
+    "jpeg",
+    "note",
+    "zabelezi",
+    "print",
+    "stampaj",
+    "printers",
+    "stampaci",
     "keys",
     "temphours",
     "restart",
@@ -3356,7 +3381,7 @@ fn avail_table(st: &neo_rt::Stats, which: &str, fun: bool) {
 }
 
 /// The time in timer ticks (100 a second).
-fn ticks() -> (u64, u64) {
+pub(crate) fn ticks() -> (u64, u64) {
     neo_rt::stats().map(|s| (s.ticks, s.hz.max(1))).unwrap_or((0, 100))
 }
 
@@ -3989,7 +4014,7 @@ fn mem() {
 }
 
 /// Year, month, day, hour, minute, second of a time since 1 January 1970.
-fn from_unix(t: u64) -> (u64, u64, u64, u64, u64, u64) {
+pub(crate) fn from_unix(t: u64) -> (u64, u64, u64, u64, u64, u64) {
     let days = (t / 86_400) as i64;
     let rem = t % 86_400;
     let z = days + 719_468;
@@ -4091,7 +4116,7 @@ pub fn var_text(name: &str) -> Option<&'static str> {
     var_value(name.as_bytes()).and_then(|t| core::str::from_utf8(t).ok())
 }
 
-fn var_value(name: &[u8]) -> Option<&'static [u8]> {
+pub(crate) fn var_value(name: &[u8]) -> Option<&'static [u8]> {
     // Safe: only the one thread of Neo DOS uses the table.
     let table = unsafe { &*core::ptr::addr_of!(VAR_TABLE) };
     table
@@ -4177,6 +4202,10 @@ fn set_var(arg: &str) {
     // The goodbye screens (step 875): GOODBYE ON or OFF.
     if name.eq_ignore_ascii_case("goodbye") {
         neo_rt::tell_desk(neo_rt::GOODBYE, !text.trim().eq_ignore_ascii_case("off") as u64, 0);
+    }
+    // The lock screen's PIN sum (step 768) goes to the kernel.
+    if name.eq_ignore_ascii_case("lockpin") {
+        lockscreen::apply(text);
     }
     // Accessibility (steps 150 to 154): sticky keys, pointer, focus ring.
     if name.eq_ignore_ascii_case("access") {
@@ -4302,7 +4331,7 @@ const LANG_NAMES_SR_EN: [(&str, &str); 4] = [
 /// Neo DOS's language (step 373): ENV:lang, the one the desk shows.
 /// Serbian for sr and cyr; English for en and for both (a line in the
 /// terminal has room for one language).
-fn dos_lang() -> u64 {
+pub(crate) fn dos_lang() -> u64 {
     // The look Ја волим Србију speaks Cyrillic, whatever lang says (step 590).
     if srbija() {
         return 3;
@@ -4600,7 +4629,7 @@ fn say_long(sr: &str, en: &str) {
     }
 }
 
-fn tr(sr: &str, en: &str) -> Txt {
+pub(crate) fn tr(sr: &str, en: &str) -> Txt {
     match dos_lang() {
         2 => {
             let mut t = Txt::new();
@@ -5127,7 +5156,19 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
     if !first.eq_ignore_ascii_case("if") && !first.eq_ignore_ascii_case("rc") {
         scripts::set_rc(0);
     }
-    expand_and_run(shell, hist, text, depth)
+    // The last typed command's whole output is kept for CLIP LAST (step
+    // 771, *Copy the whole message*); TEE has its own capture, CLIP keeps
+    // the one before it.
+    let keep =
+        depth == 0 && !first.is_empty() && !["tee", "clip", "ostava"].iter().any(|w| first.eq_ignore_ascii_case(w));
+    if !keep {
+        return expand_and_run(shell, hist, text, depth);
+    }
+    let buf = clip::last_buffer();
+    neo_rt::capture_start(&mut buf[..]);
+    let r = expand_and_run(shell, hist, text, depth);
+    clip::last_done(neo_rt::capture_end());
+    r
 }
 
 /// Prints a line of a text file (its first 200 bytes); unprintable bytes
@@ -5202,6 +5243,30 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         None => (text, ""),
     };
     let cmd = cyr_alias(cmd);
+    // Step 814: a Serbian name in either script is the English command, and
+    // its Serbian argument words (SVE, SILOM, U, OD) the English ones.
+    let mut sr_args = Txt::new();
+    let (cmd, arg) = match srdos::english(cmd) {
+        Some(en) => {
+            let mut first = true;
+            for w in arg.split(' ') {
+                // KOPIRAJ a U b: COPY takes "a b", so U is left out.
+                if w.eq_ignore_ascii_case("u") && matches!(en, "copy" | "move" | "rename") {
+                    continue;
+                }
+                if !first {
+                    sr_args.push(" ");
+                }
+                first = false;
+                sr_args.push(srdos::english_arg(w).unwrap_or(w));
+            }
+            // A Txt holds 240 bytes: a longer line keeps its own words (U and
+            // the Serbian words make it no longer).
+            let fits = arg.len() < 200;
+            (en, if fits { sr_args.as_str() } else { arg })
+        }
+        None => (cmd, arg),
+    };
     let is = |name: &str| cmd.eq_ignore_ascii_case(name);
     if cmd.is_empty() {
     } else if arg == "?" && scripts::template(cmd) {
@@ -5695,6 +5760,15 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("part") || is("particije") {
         // PART (step 230): the disks as bars of partitions and free space.
         install::part(arg);
+    } else if is("clip") || is("ostava") {
+        // CLIP [LAST|LATIN|CYRILLIC|<text>] (step 771): the clipboard.
+        clip::command(shell, arg);
+    } else if is("lock") || is("zakljucaj") {
+        // LOCK [PIN <pin>|PIN OFF|STATE] (step 768): the lock screen.
+        lockscreen::command(arg);
+    } else if is("renewal") || is("obnova") {
+        // RENEWAL [DO|BACK|DETAILS] (step 279): what an update brings, one button.
+        install::renewal(arg);
     } else if is("install") || is("instaliraj") {
         // INSTALL PLAN [BESIDE|WHOLE <disk>] (step 231): a dry run.
         install::install(shell, arg);
@@ -5707,6 +5781,27 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("drawer") || is("fioka") {
         // DRAWER <volume:> (step 226): the files as icons, made from the files.
         drawer::drawer(shell, arg);
+    } else if is("note") || is("zabelezi") {
+        // NOTE <text> | LIST | TASK | DONE | DEL | FIND (step 821):
+        // DreamCatcher's Inbox, Win+D anywhere.
+        dreamnotes::command(arg);
+    } else if is("print") || is("stampaj") {
+        // PRINT <file>|TEST TO <file.pcl> (steps 709, 710): PJL and PCL.
+        printing::print(shell, arg);
+    } else if is("printers") || is("stampaci") {
+        // PRINTERS [ID "..."] (step 708): USB printers and the LaserJet table.
+        printing::printers(arg);
+    } else if is("bugreport") || is("prijavi") {
+        // BUGREPORT [what happened] (step 813): a log for a bug report,
+        // written, never sent.
+        bugreport::command(arg);
+    } else if is("commands") {
+        // KOMANDE (step 814): the bilingual table.
+        srdos::list();
+    } else if is("jpeg") {
+        // JPEG <file> [TO <file.qoi>] (step 739): a photo read and turned
+        // into QOI by neo-jpeg.library.
+        jpeg::command(shell, arg);
     } else if is("datatype") || is("vrsta") {
         drawer::datatype(shell, arg);
     } else if is("iconify") || is("ikona") {
@@ -5755,6 +5850,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("guru") || is("reaper") {
         guru(shell, arg);
     } else if is("help") && !arg.trim().is_empty() {
+        // HELP <program> (step 733): the program's short help, as F1.
+        if progdocs::help(arg) {
+            return None;
+        }
         // HELP <topic> (step 366): one topic's four ways in.
         match kitmore::help_topic(arg) {
             Some(c) if !c.is_empty() => return command(shell, hist, c, depth + 1),

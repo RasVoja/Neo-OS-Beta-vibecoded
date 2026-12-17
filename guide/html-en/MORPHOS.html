@@ -1249,5 +1249,207 @@ first (ARM stub)</td>
 href="FEATURES.html">FEATURES.md</a>, <a href="AMIGA.html">AMIGA.md</a>, <a
 href="GAMES.html">GAMES.md</a>, <a
 href="NETWORK-DATA.html">NETWORK-DATA.md</a>.</p>
+<h2 id="code-steps-776-769-and-773-17-december-2026">Code: steps 776,
+769 and 773 (17 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What works</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>776</td>
+<td>Neo DOS `HASH <file> [SHA256</td>
+<td>CRC32]<code>, </code>TIMEIT <command><code>, </code>NEWER <a>
+<b><code>(sets</code>newer<code>1 or 0),</code>PATHPART DIR</td>
+</tr>
+<tr class="even">
+<td>769</td>
+<td>`FREEZE &lt;task</td>
+<td>name&gt;<code>and</code>THAW &lt;task</td>
+</tr>
+<tr class="odd">
+<td>773</td>
+<td><code>neo:</code> links typed alone or with <code>OPEN</code>:
+<code>neo:prefs/&lt;word&gt;</code>,
+<code>neo:dos/&lt;command&gt;</code> (<code>+</code> and
+<code>%20</code> for spaces),
+<code>neo:folder/&lt;volume:path&gt;</code>,
+<code>neo:help/&lt;topic&gt;</code>; <code>LINK &lt;command&gt;</code>,
+<code>LINK PREFS &lt;word&gt;</code>,
+<code>LINK FOLDER &lt;path&gt;</code> make one; Neo › <em>Tools › Make a
+link (LINK)</em></td>
+<td><em>Copy link</em> in Prefs and Cabinet (clipboard), links clicked
+in Quill and Letter</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: MorphOS 2.0 to 3.20 (2008 to 2025), AmigaDOS 3.1
+<code>PATHPART</code>, <code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code> (1994), Unix <code>tee</code> (1974) and
+<code>time</code> (1971), Windows <code>ms-settings:</code> links
+(2015).</p>
+<h2 id="code-steps-762-and-764-17-december-2026">Code: steps 762 and 764
+(17 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Done</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>762</td>
+<td><code>PREFS &lt;words&gt;</code>: every word must match, in Serbian
+or English, with or without č ć š ž đ; 30 words of other systems
+(Windows <em>control panel</em>, <em>wallpaper</em>, <em>ease of
+access</em>, Mac <em>appearance</em>, <em>universal access</em>, AmigaOS
+<em>screenmode</em>, <em>locale</em>, <em>wbstartup</em>, Serbian
+Windows <em>pozadina</em>, <em>bežična</em> ...) say which Neo word they
+mean; <code>neo:prefs/&lt;word&gt;</code> links (step 773) are the
+direct links</td>
+<td>The search field of the graphic Prefs window (Neo Kit, steps 617 to
+619), <em>Settings for this…</em> in right-click menus</td>
+</tr>
+<tr class="even">
+<td>764</td>
+<td><code>FILENOTE &lt;file&gt; "&lt;note&gt;"</code>,
+<code>FILENOTE &lt;file&gt;</code>,
+<code>FILENOTE &lt;file&gt; ""</code>, <code>FILENOTE LIST</code>,
+<code>FILENOTE FIND &lt;word&gt;</code>; <code>DIR</code> shows the note
+under its file; kept in <code>DH0:filenotes</code></td>
+<td>A real extended attribute in diskfs (the note does not follow a
+<code>COPY</code> or <code>RENAME</code> yet), the Note column and
+<em>Hidden files</em> in Cabinet Pro (not coded yet)</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: FILENOTE (AmigaDOS, 1985), Ambient's Comment column
+(MorphOS), the search of Windows Settings (2015) and macOS System
+Settings (2022). Test list: REAL-PC-TEST 4bi.</p>
+<h2 id="code-steps-772-763-and-765-17-december-2026">Code: steps 772,
+763 and 765 (17 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Done</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>772</td>
+<td>neo-zip.library (alias xadmaster.library): ZIP read (stored and
+deflate, CRC-32 checked), written (stored); <code>ZIP LIST</code>,
+<code>ZIP TYPE</code>, <code>UNPACK [TO]</code>,
+<code>PACK &lt;folder/ or pattern&gt;</code>; names cannot leave the
+folder</td>
+<td>Archives shown as folders in Cabinet Pro and the Drawer, compressed
+writing, LhA, 7z, tar.gz; archives over 2 MB</td>
+</tr>
+<tr class="even">
+<td>763</td>
+<td><code>DISKHEALTH</code>: the NVMe health log (temperature, life
+used, spare, hours, power cycles, unsafe shutdowns, media errors) and a
+verdict in plain words; the kernel keeps the admin queue for it (HW call
+41)</td>
+<td>SATA SMART through AHCI, the Caretaker's Disks page, the Lamp, the
+trend over time, <code>IMAGE WRITE</code> to a stick (writing to USB
+sticks needs the Installer's safety checks first)</td>
+</tr>
+<tr class="odd">
+<td>765</td>
+<td><em>Generalka</em> checks in CI: host tests that feed thousands of
+damaged inputs to every file reader Neo has in a library (ISO
+9660/Joliet, ZIP and inflate, WAV header and markers, code pages); they
+found and fixed a crash on a too-short ISO directory record;
+<code>VER</code> names the release kind</td>
+<td>Miri and sanitizers (need a nightly toolchain in CI),
+DOCX/XLSX/PNG/QOI readers (not coded yet), Renewal's label</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS
+3.20, 2026), smartmontools (2002), MorphOS 3.22 and Snow Leopard
+(fixes-only releases). Test list: REAL-PC-TEST 4bj.</p>
+<h2 id="code-step-770-17-december-2026">Code: step 770 (17 December
+2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Done</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>770</td>
+<td>Event scripts <code>DH0:s/on-start</code>, <code>on-network</code>
+(the first time NTP or ROUTE find the network), <code>on-stick</code> (a
+stick mounted), <code>on-shutdown</code> (ENDCLI or shutting down);
+<code>EVENTS</code> lists them, <code>EVENTS TEST &lt;event&gt;</code>,
+<code>EVENTS OFF</code> / <code>ON</code></td>
+<td>Battery low (waits for the battery reading), a stick plugged in
+without MOUNT, the Startup Editor page in Prefs</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: WBStartup and the Startup Editor (MorphOS), udev rules
+(Linux), Folder Actions (Mac OS 9, 1999). Test list: REAL-PC-TEST
+4bk.</p>
+<h2 id="code-steps-768-771-and-777-17-december-2026">Code: steps 768,
+771 and 777 (17 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Done</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>768</td>
+<td>The lock screen on <strong>Win+Shift+L</strong> and
+<code>LOCK</code> (SR <code>ZAKLJUCAJ</code>): the clock, Dijana asleep,
+notifications hidden; <code>LOCK PIN &lt;pin&gt;</code> keeps only its
+SHA-256 in <code>ENVARC:lockpin</code>; the kernel takes every key while
+locked, so no program sees the PIN; 30 s wait after five wrong tries (HW
+call 43)</td>
+<td>A password per profile (profiles are 1.1), the lid and the screen
+saver, the Neo Kit window to set the PIN</td>
+</tr>
+<tr class="even">
+<td>771</td>
+<td>The kernel's clipboard (64 KiB, HW call 44): <code>CLIP</code>,
+<code>CLIP &lt;text&gt;</code>, <code>CLIP LAST</code> (the last
+command's whole output), <code>CLIP LATIN</code> /
+<code>CLIP CYRILLIC</code>, <code>CLIP SAVE</code> / <code>LOAD</code>
+(SR <code>OSTAVA</code>); in the terminal a click picks a line, a second
+click a range, Ctrl+V types it</td>
+<td>Selecting in every Neo Kit field and window, <em>Copy the whole
+message</em> in dialogs</td>
+</tr>
+<tr class="odd">
+<td>777</td>
+<td>TLSF in the Fortress (<code>fortress/src/mem/tlsf.rs</code>): O(1)
+allocate and free from a 2 MiB real-time pool; the sound clip buffer (HW
+call 40) comes from it; a self-test at boot (512 blocks x 8 rounds)
+compares its worst time with the kernel heap's</td>
+<td>Drivers and the compositor on it; the timing test as its own CI
+job</td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: the MorphOS lock screen and its clipboard.device
+(MorphOS 3.x), TLSF (M. Masmano and others, 2004). Test list:
+REAL-PC-TEST 4bq.</p>
 </body>
 </html>

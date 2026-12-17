@@ -63,6 +63,21 @@ pub fn datatype(shell: &Shell, arg: &str) {
     let _ = neo_rt::close(f);
     let k = datatypes::sniff(name, &head[..n]);
     let (sr, en) = k.name();
+    if let Some((w, h, samp, prog)) = crate::jpeg::describe(&head[..n]) {
+        // A JPEG photo: its size too (step 739).
+        println!(
+            "{}: {}, JPEG {} x {}, {}{} ({} {})",
+            name,
+            tr(sr, en),
+            w,
+            h,
+            samp,
+            if prog { tr(", progresivni", ", progressive") } else { neo_rt::lang::Txt::new() },
+            size,
+            tr("bajtova", "bytes")
+        );
+        return;
+    }
     println!("{}: {} ({} {})", name, tr(sr, en), size, tr("bajtova", "bytes"));
 }
 
@@ -92,7 +107,8 @@ fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind
     };
     let kind = datatypes::sniff(name, &head[..n]);
     let t = unsafe { &mut *core::ptr::addr_of_mut!(T) };
-    if kind == Kind::PictureQoi && size <= (2 << 20) - 1 {
+    let jpeg = kind == Kind::Picture && head[..n].starts_with(b"\xFF\xD8\xFF");
+    if (kind == Kind::PictureQoi || jpeg) && size <= (2 << 20) - 1 {
         let key = thumb::key(name, size, time);
         let mut have = cache().is_some_and(|mut ch| ch.get(key, t));
         if !have {
@@ -106,7 +122,12 @@ fn icon(c: &Canvas, (x, y): (i32, i32), dir: neo_rt::Handle, name: &str) -> Kind
                     }
                 }
                 let _ = neo_rt::close(f);
-                if thumb::from_qoi(&pic[..got], t).is_ok() {
+                let made = if jpeg {
+                    crate::jpeg::thumb_from(&pic[..got], t).is_ok()
+                } else {
+                    thumb::from_qoi(&pic[..got], t).is_ok()
+                };
+                if made {
                     if let Some(mut ch) = cache() {
                         ch.put(key, t);
                     }

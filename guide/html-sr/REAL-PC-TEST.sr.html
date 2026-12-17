@@ -2274,6 +2274,1695 @@ i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET
 na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM,
 DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.</p>
 <h2
+id="4br-obnova-šta-donosi-osvežavanje-diferencijalno-osvežavanje-povratak-17-decembar-2026-koraci-279-280-342">4br.
+Obnova: šta donosi osvežavanje, diferencijalno osvežavanje, povratak
+(17. decembar 2026, koraci 279, 280, 342)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo. <strong>Prvo zapiši
+BitLocker ključ za oporavak</strong> (Windows pokrenut preko Neo menija
+za start može da ga traži). Stavi novi <code>neo-update.tar</code> (ili
+<code>neo-update-delta.tar</code>) na FAT32 fleš. Traje oko 15
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>MOUNT</code>, pa <code>OBNOVA</code> (EN
+<code>RENEWAL</code>)</td>
+<td><em>Obnova</em>, <em>Instalirano na nvme: ...</em>, <em>Sada radi:
+...</em>, <em>Fajl: USB0:neo-update...</em>, <em>Nova verzija</em>,
+<em>Šta je novo</em> (nekoliko redova), pa red po fajlu: <em>isto</em>
+ili <em>menja se</em> sa veličinom</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Neo meni › <em>Obnova (šta donosi osvežavanje)</em></td>
+<td>Neo DOS pokreće <code>RENEWAL</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>OBNOVA DO</code> (ili Neo meni › <em>Obnova ›
+Osveži</em>)</td>
+<td>Fajlovi osveženi; sa delta fajlom <em>... napravljen od
+instaliranog: preneto N KiB umesto M KiB</em>; <em>Ranija verzija je
+sačuvana pored (prev-</em>)*</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restart sa diska</td>
+<td>Novi build u <code>VER</code>; tvoji fajlovi i podešavanja su
+tu</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Ponovo <code>OBNOVA</code></td>
+<td><em>Ranija verzija za povratak</em>, i <em>Instalirani Neo je već
+ova verzija</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>OBNOVA BACK</code> (ili <code>INSTALL BACK nvme</code>, Neo
+meni › <em>Obnova › Vrati raniju verziju</em>)</td>
+<td><em>Vraćam na: ...</em>, <em>Pročitano nazad: SHA-256 svakog fajla
+se slaže</em>, <em>Neo na nvme je vraćen na raniju verziju</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Restart sa diska</td>
+<td>Raniji build u <code>VER</code>; ponovo <code>OBNOVA BACK</code> ide
+napred</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) OBNOVA pokazuje osvežavanje; 2) stavka menija; 3)
+OBNOVA DO; 4) restart; 5) već ova verzija; 6) OBNOVA BACK; 7) restart,
+raniji build.</p>
+<h2
+id="4bq-zaključan-ekran-ostava-alokator-za-realno-vreme-17-decembar-2026-koraci-768-771-777">4bq.
+Zaključan ekran, ostava, alokator za realno vreme (17. decembar 2026,
+koraci 768, 771, 777)</h2>
+<p>Pokreni instalirani Neo osvežen novim fajlovima (4br). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pritisni <strong>Win+Shift+L</strong></td>
+<td>Zaključan ekran: sat, Dijana spava, <em>Pritisni Enter</em>; Enter
+ga otvara (PIN još nije zadat)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>ZAKLJUCAJ PIN 2468</code> (EN <code>LOCK</code>), pa
+Win+Shift+L</td>
+<td>Tačka za svaku otkucanu cifru; pogrešan PIN kaže koliko pokušaja;
+2468 i Enter otvara</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Pet pogrešnih PIN-ova</td>
+<td><em>Sačekaj 30 s</em>; tasteri do tada ništa ne rade</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>LOCK STATE</code>, <code>LOCK PIN OFF</code></td>
+<td><em>Ekran: otvoren; PIN: zadat</em>, pa <em>PIN-a više
+nema</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>U prozoru Neo DOS-a klikni red, pa drugi red</td>
+<td>Redovi su označeni; Ctrl+V ih kuca u komandnu liniju</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>OSTAVA Zdravo, ljubav i Džem</code>,
+<code>OSTAVA CYRILLIC</code>, <code>OSTAVA LATIN</code> (EN
+<code>CLIP</code>)</td>
+<td><em>Здраво, љубав и Џем</em>, pa opet latinica</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>DIR BOOT:</code>, pa <code>CLIP LAST</code>,
+<code>CLIP SAVE RAM:dir.txt</code>, <code>TYPE RAM:dir.txt</code></td>
+<td>Ceo spisak u fajlu</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>BOOTLOG TLSF</code></td>
+<td><em>Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds
+...)</em> sa najgorim vremenima; fotografija</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) Win+Shift+L; 2) PIN; 3) pet pogrešnih pokušaja; 4)
+LOCK STATE i PIN OFF; 5) označi redove i Ctrl+V; 6) OSTAVA na oba pisma;
+7) CLIP LAST i SAVE; 8) red TLSF samoprovere.</p>
+<h2
+id="4bp-f1-pomoć-jpeg-fotografije-dreamcatcher-beleške-17-decembar-2026-koraci-733-739-821">4bp.
+F1 pomoć, JPEG fotografije, DreamCatcher Beleške (17. decembar 2026,
+koraci 733, 739, 821)</h2>
+<p>Kopiraj dve-tri fotografije sa telefona ili aparata (JPEG, manje od
+16 MB) na fleš. Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Otvori Kalkulator, pritisni <strong>F1</strong></td>
+<td>Neo DOS dolazi napred sa kratkom pomoći za Kalkulator</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>HELP PROGRAMS</code>, pa Pomoć › <em>Ovaj program
+(F1)</em></td>
+<td>Spisak strana pomoći po programu; pomoć prozora u prvom planu</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>JPEG TEST</code></td>
+<td><em>prosečna razlika od libjpeg-a ... (OK)</em>, <em>Sličica: 64 x
+48 (OK)</em>, <em>Pola fajla: odbijeno (OK)</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>MOUNT</code>, <code>JPEG USB0:&lt;foto&gt;.jpg</code></td>
+<td>Veličina, <em>4:2:0</em>, <em>osnovni</em>, <em>Cela slika se čita,
+dekodirana za N ms</em>; progresivna fotografija kaže <em>progresivni
+JPEG (dolazi kasnije)</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>JPEG USB0:&lt;foto&gt;.jpg U DH0:foto.qoi</code>, pa
+<code>THUMB DH0:foto.qoi</code> i
+<code>THUMB USB0:&lt;foto&gt;.jpg</code></td>
+<td><em>Upisano kao QOI</em>, pa dve sličice</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>DRAWER USB0:</code></td>
+<td>Fotografije manje od 2 MB se vide kao male slike (veće za sada kao
+ikone)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Pritisni <strong>Win+D</strong> bilo gde, otkucaj <em>Kupi
+hleb</em>, Enter</td>
+<td>Neo DOS sa otkucanim <code>note </code>; <em>Beleška 1 je u
+Prijemnom</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>ZABELEZI Позови Ђорђа</code>, <code>NOTE TASK 1</code>,
+<code>NOTE DONE 1</code>, <code>NOTE FIND djordja</code>,
+<code>NOTE LIST</code></td>
+<td>Ćirilična beleška nađena sa <em>djordja</em>; <em>[x] Kupi
+hleb</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Neo meni › <em>DreamCatcher › Beleške (Win+D)</em></td>
+<td>Neo DOS pokreće <code>NOTE LIST</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) F1; 2) HELP PROGRAMS; 3) JPEG TEST; 4) tvoja
+fotografija; 5) u QOI i sličice; 6) Fioka; 7) Win+D; 8) beleške, zadaci,
+pretraga; 9) stavka menija.</p>
+<h2
+id="4bo-štampanje-na-hp-laserjet-koji-je-štampač-srpska-probna-strana-17-decembar-2026-prvi-delovi-koraka-708-709-710">4bo.
+Štampanje na HP LaserJet: koji je štampač, srpska probna strana (17.
+decembar 2026, prvi delovi koraka 708, 709, 710)</h2>
+<p>Tvoj <strong>HP LaserJet MFP M139-M142</strong> preko USB kabla.
+Traje oko 10 minuta. Napomena: ovaj model je najverovatnije <em>bez
+drajvera</em> (PWG raster, URF, PCLm), pa Neo na njega još ne može da
+štampa (IPP Everywhere, korak 241); ovaj test je o tome da ga
+pronađe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Štampač uključen, USB uključen, pa pokreni Neo;
+<code>BOOTLOG printer</code></td>
+<td><em>USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...</em>;
+fotografija reda</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>STAMPACI</code> (EN <code>PRINTERS</code>)</td>
+<td>Tvoj štampač, <em>dvosmerni</em> ili <em>IPP preko USB-a</em>,
+jezici, <em>U tabeli LaserJet-a: MFP M14x</em>, <em>Prima: bez drajvera
+...</em>; fotografija</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;</code></td>
+<td><em>Prima: PCL 5e i PCL 6 sa PJL: Neo štampa sam</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>STAMPAJ PROBA U DH0:probna.pcl</code> (EN
+<code>PRINT TEST TO</code>),
+<code>PRINT TEST TO DH0:test.pcl EN</code></td>
+<td><em>1 strana probne strane ... upisano</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Kopiraj <code>probna.pcl</code> na Windows; ako imaš bilo koji PCL
+LaserJet (škola, kancelarija), pošalji ga direktno
+(<code>copy /b probna.pcl \\racunar\stampac</code>)</td>
+<td>Jedna strana: oba pisma, <em>Ђурђевдан, Šećer, Džep</em>, skala
+sive, okvir na ivici strane</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Neo meni › <em>Štampači</em>, <em>Štampači › Probna strana
+(PCL)</em></td>
+<td>Neo DOS ih pokreće</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) BOOTLOG printer; 2) STAMPACI; 3) PRINTERS ID; 4)
+probna strana; 5) strana na PCL štampaču, ako ga imaš; 6) stavke
+menija.</p>
+<h2
+id="4bn-jedan-fajl-nazad-iz-rezervne-kopije-srpska-imena-komandi-prijava-greške-17-decembar-2026-koraci-363-814-813">4bn.
+Jedan fajl nazad iz rezervne kopije, srpska imena komandi, prijava
+greške (17. decembar 2026, koraci 363, 814, 813)</h2>
+<p>Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BACKUP USB0:</code> (fleš), pa promeni jedan svoj fajl na
+DH0:</td>
+<td>Fajl rezervne kopije</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RESTORE USB0: SAMO &lt;taj fajl&gt;</code></td>
+<td><em>Samo: ...</em>, jedan red <em>menja se</em>, i komanda sa
+<code>ONLY</code> i datumom za kucanje</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Otkucaj tu komandu sa datumom</td>
+<td>Vraća se samo taj fajl; povratna karta je zapisana</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>RESTORE USB0: PROGRAM talas</code></td>
+<td>Samo podešavanja Talasa (<code>envarc/talas...</code>)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>KOMANDE</code></td>
+<td>Tabela: latinica, ćirilica, engleski (<em>KOPIRAJ КОПИРАЈ
+COPY</em>)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>KOPIRAJ BOOT:README U RAM:r.txt</code>,
+<code>ПРИКАЖИ RAM:r.txt</code>, <code>OBRIŠI RAM:r.txt SILOM</code></td>
+<td>Kopirano, prikazano, obrisano, kao COPY, TYPE, DELETE</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>PRIJAVI Meni se zamrzne posle F1</code> (EN
+<code>BUGREPORT</code>), <code>TYPE RAM:bug-report.txt</code></td>
+<td><em>Izveštaj o grešci je u RAM:bug-report.txt i
+DH0:bug-report.txt</em>; u fajlu su verzija, procesor, poslednji
+zaustavljeni program i kraj BOOTLOG-a, nijedan tvoj fajl</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Pomoć › <em>Prijavi grešku…</em></td>
+<td>Neo DOS pokreće <code>BUGREPORT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) BACKUP; 2) RESTORE SAMO; 3) sa datumom; 4) RESTORE
+PROGRAM; 5) KOMANDE; 6) srpske komande; 7) PRIJAVI; 8) stavka
+menija.</p>
+<h2
+id="4bm-čvorišta-podešavanja-i-direktni-linkovi-meka-senka-17-decembar-2026-koraci-789-790-prvi-deo-696">4bm.
+Čvorišta Podešavanja i direktni linkovi, meka senka (17. decembar 2026,
+koraci 789, 790, prvi deo 696)</h2>
+<p>Traje oko 5 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PREFS CVORISTA</code> (EN <code>PREFS HUBS</code>)</td>
+<td>Osam čvorišta: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i
+napajanje, Uređaji, Korisnik i profili, Privatnost i bezbednost</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PREFS izgled</code>, <code>PREFS look</code></td>
+<td>Laki izbori čvorišta Izgled, i <em>Još… PREFS look JOS</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PREFS izgled JOS</code></td>
+<td>Napredni se otvore u istom spisku</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>PREFS look/goodbye</code>, <code>PREFS privacy/pin</code></td>
+<td>Samo to podešavanje (direktan link)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pogledaj prozor u izgledu Silver, pa
+<code>SETENV look ice</code></td>
+<td>Silver: meka senka koja bledi; ICE: tvrda, četvrtasta senka;
+fotografija oba</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) PREFS CVORISTA; 2) čvorište; 3) JOS; 4) direktni
+linkovi; 5) meka senka.</p>
+<h2
+id="4bl-neo-test-kutija-na-windowsu-uputstvo-za-programe-17-decembar-2026-koraci-811-734">4bl.
+Neo test kutija na Windowsu, uputstvo za programe (17. decembar 2026,
+koraci 811, 734)</h2>
+<p>Na Windowsu 10 ili 11, sa instaliranim QEMU-om za Windows
+(qemu.weilnetz.de). Traje oko 15 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Raspakuj <code>neo-testbox.zip</code>, dupli klik na
+<code>neo-testbox.bat</code></td>
+<td>QEMU prozor, Neo meni za start, pa radni sto</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>U prozoru: <code>SETENV SAVE look srbija</code>, zatvori QEMU,
+pokreni ponovo</td>
+<td>Izgled Srbija ostaje (fajl-disk od 2 GB čuva DH0:)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Otvori <code>guide/html-sr/PROGRAMS.sr.html</code> (ili
+<code>PROGRAMS.html</code>)</td>
+<td>Uputstvo za radni sto i osnovne programe, iste strane kao F1</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) test kutija se pokreće; 2) podešavanja ostaju; 3)
+uputstvo za programe.</p>
+<h2
+id="4bk-sat-sa-mreže-vremenska-zona-route-i-trace-skripte-događaja-17-decembar-2026-koraci-250-770">4bk.
+Sat sa mreže, vremenska zona, ROUTE i TRACE, skripte događaja (17.
+decembar 2026, koraci 250, 770)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). LAN kabl uključen
+(Intel LAN na WRX80). Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>ROUTE</code></td>
+<td>Tvoja mreža (na primer 192.168.1.0/24), <em>default</em> tvoj ruter,
+DNS</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>NSLOOKUP pool.ntp.org</code></td>
+<td>Adresa</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>NTP</code></td>
+<td><em>NTP: pool.ntp.org ... UTC</em> i koliko je sat odstupao
+(<em>ispravljeno</em>)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TZ Europe/Belgrade</code>, <code>DATE</code></td>
+<td>Red UTC, pa lokalno vreme sa <em>CET</em> (zimi)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TRACE 1.1.1.1</code></td>
+<td>Tvoj ruter kao skok 1, pa još skokova (neki mogu biti
+<code>*</code>)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>ECHO echo Zdravo od starta &gt;DH0:s/on-start</code>,
+<code>ECHO echo Laku noc &gt;DH0:s/on-shutdown</code>,
+<code>EVENTS</code></td>
+<td>Oba <em>ima skriptu</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Restartuj Neo</td>
+<td><em>Događaj start (DH0:s/on-start)</em>, pa <em>Zdravo od
+starta</em>; pri gašenju <em>Laku noc</em> pre pozdrava</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>ECHO echo Stik je tu &gt;DH0:s/on-stick</code>, uključi stik,
+<code>MOUNT USB0 USB0 1</code> (ili kako <code>MOUNT</code> pokaže)</td>
+<td>Posle montiranja <em>Stik je tu</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>EVENTS OFF</code>, restart</td>
+<td>Nema redova događaja; <code>EVENTS ON</code> ih vraća</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo › <em>Alati › Sat sa mreže (NTP)</em> i <em>Alati › Skripte
+događaja (EVENTS)</em></td>
+<td>Neo DOS pokreće <code>NTP</code> i <code>EVENTS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) ROUTE; 2) NSLOOKUP; 3) NTP; 4) TZ i DATE; 5)
+TRACE; 6) skripte događaja; 7) događaji start i gašenje; 8) događaj
+stik; 9) EVENTS OFF; 10) stavke menija.</p>
+<h2
+id="4bj-zip-arhive-zdravlje-diska-red-generalka-u-ver-17-decembar-2026-koraci-772-763-765">4bj.
+ZIP arhive, zdravlje diska, red Generalka u VER (17. decembar 2026,
+koraci 772, 763, 765)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Pomaže ZIP
+napravljen na Windows-u (desni klik › <em>Send to › Compressed
+folder</em>, do 2 MB) na stiku. Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>DISKHEALTH</code></td>
+<td>Model tvog NVMe diska (na WRX80 disk sa kog Neo radi), temperatura,
+potrošeno od veka, sati, presuda; slika molim</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PACK DH0:s.zip DH0:s/</code>,
+<code>ZIP LIST DH0:s.zip</code></td>
+<td><em>PACK: ... files</em>; spisak sa veličinama i
+<em>stored</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Kopiraj <code>DH0:s.zip</code> na stik, otvori ga na Windows-u</td>
+<td>Windows ga otvara i pokazuje fajlove</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Tvoj Windows ZIP: <code>ZIP LIST USB0:&lt;fajl&gt;.zip</code>,
+<code>UNPACK USB0:&lt;fajl&gt;.zip TO DH0:raspakovano/</code>,
+<code>DIR DH0:raspakovano/</code></td>
+<td>Članovi sa <em>deflate</em>; svaki <em>CRC u redu</em>; fajlovi su
+tu</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>ZIP TYPE USB0:&lt;fajl&gt;.zip &lt;neki .txt unutra&gt;</code></td>
+<td>Tekst na ekranu</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>VER</code></td>
+<td>Poslednji red: <em>Izdanje: nove funkcije (svako četvrto je
+Generalka, samo popravke)</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo › <em>Alati › ZIP arhive (ZIP)</em> i <em>Alati › Zdravlje diska
+(DISKHEALTH)</em></td>
+<td>Neo DOS pokreće <code>ZIP</code> i <code>DISKHEALTH</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) DISKHEALTH; 2) PACK i LIST; 3) Windows otvara Neov
+ZIP; 4) Windows ZIP raspakovan; 5) ZIP TYPE; 6) VER; 7) stavke
+menija.</p>
+<h2
+id="4bi-stare-kodne-strane-podešavanja-rečima-drugih-sistema-beleške-uz-fajlove-17-decembar-2026-koraci-248-762-764">4bi.
+Stare kodne strane, Podešavanja rečima drugih sistema, beleške uz
+fajlove (17. decembar 2026, koraci 248, 762, 764)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Pomaže stari tekst
+sa Windows-a na stiku (Notepad <em>Save as</em> ANSI sa srpskim slovima,
+ili stari .txt iz devedesetih). Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>CHARSETCONVERT LIST</code></td>
+<td>Osam skupova: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852,
+CP855, YUSCII</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>ECHO Čačak Šabac &gt;DH0:u.txt</code>,
+<code>CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt</code>,
+<code>CHARSETCONVERT AUTO UTF8 DH0:w.txt</code></td>
+<td><em>Pretvoreno ... 0 znakova bez mesta</em>; <em>izgleda kao
+CP1250</em>, pa <code>Čačak Šabac</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Tvoj stari Windows tekst:
+<code>CHARSETCONVERT GUESS USB0:&lt;fajl&gt;.txt</code>, pa
+<code>CHARSETCONVERT AUTO UTF8 USB0:&lt;fajl&gt;.txt DH0:novo.txt</code>,
+<code>TYPE DH0:novo.txt</code></td>
+<td>Pravi skup (CP1250 za latinicu, CP1251 za ćirilicu); slova č ć š ž đ
+ili ćirilica ispravna</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>PREFS wallpaper</code>,
+<code>PREFS control panel sound</code>,
+<code>PREFS ease of access</code>, <code>PREFS bežična</code></td>
+<td>Svaka kaže koju Neo reč znači i pokazuje podešavanja koja
+odgovaraju</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>PREFS nešto što ne postoji</code></td>
+<td><em>U Podešavanjima i Naprednim podešavanjima nema ...</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>FILENOTE DH0:u.txt "moj prvi tekst"</code>,
+<code>DIR DH0:u#?</code></td>
+<td>Ispod u.txt: <code>: moj prvi tekst</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>FILENOTE FIND prvi</code>, <code>FILENOTE LIST</code>,
+<code>FILENOTE DH0:u.txt ""</code></td>
+<td>Beleška nađena; na spisku; <em>beleška uklonjena</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Neo › <em>Alati › Beleške fajlova (FILENOTE)</em> i <em>Alati ›
+Kodne strane (CHARSETCONVERT)</em></td>
+<td>Neo DOS pokreće <code>FILENOTE LIST</code> i
+<code>CHARSETCONVERT LIST</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) skupovi; 2) UTF-8 u CP1250 i nazad; 3) tvoj stari
+Windows tekst; 4) PREFS drugim rečima; 5) ništa nađeno; 6) FILENOTE i
+DIR; 7) FIND, LIST, uklanjanje; 8) stavke menija.</p>
+<h2
+id="4bh-skripte-na-amigados-način-šabloni-tvoje-dodele-if-blokovi-17-decembar-2026-koraci-245-246-247">4bh.
+Skripte na AmigaDOS način: šabloni, tvoje dodele, IF blokovi (17.
+decembar 2026, koraci 245, 246, 247)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>COPY ?</code>, <code>ASSIGN ?</code>, <code>DISC ?</code></td>
+<td>Po jedan red šablona, <code>COPY FROM/A,TO/A</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR BOOT:[a-m]#?</code>, <code>DIR BOOT:[~a-m]#?</code></td>
+<td>Samo imena od a do m; pa sva ostala</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>MAKEDIR DH0:posao</code> (ili
+<code>ECHO x &gt;DH0:posao/x</code>),
+<code>ASSIGN POSAO: DH0:posao/</code>,
+<code>ASSIGN POSAO: RAM: ADD</code>, <code>ASSIGN</code></td>
+<td>Na kraju spiska <em>Tvoje dodele</em>:
+<code>POSAO: DH0:posao/ + RAM:</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>ECHO zdravo &gt;RAM:r.txt</code>,
+<code>TYPE POSAO:r.txt</code></td>
+<td><code>zdravo</code> (nađeno na drugom mestu)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>ASSIGN SAVE</code>, restartuj Neo,
+<code>TYPE POSAO:x</code></td>
+<td><em>1 dodela u ENVARC:assigns</em>; posle restarta POSAO: i dalje
+radi</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>ASSIGN C: DH0:</code></td>
+<td><em>pripada sistemu i ne menja se</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Sa <code>ECHO ... &gt;&gt;DH0:sk</code> napravi skriptu:
+<code>ask Dalje?</code>, <code>if warn</code>, <code>echo DA</code>,
+<code>else</code>, <code>echo NE</code>, <code>endif</code>; pa
+<code>EXECUTE DH0:sk</code>, odgovori <code>d</code></td>
+<td><code>DA</code>; pokreni opet i odgovori <code>n</code>:
+<code>NE</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Dodaj <code>skip kraj</code>, <code>echo preskočeno</code>,
+<code>lab kraj</code>, <code>failat 10</code>, <code>type nema</code>,
+<code>echo posle</code>; pokreni</td>
+<td>Nema <em>preskočeno</em>; <em>nema: nema takvog fajla</em>, pa
+<em>skripta staje posle reda ...</em>, nema <em>posle</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>TYPE nema</code>, <code>IF FAIL ECHO palo</code>,
+<code>RC</code></td>
+<td><code>palo</code>, pa <code>RC 0</code> (ECHO je uspeo)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo › <em>Alati › Moje dodele (ASSIGN)</em></td>
+<td>Neo DOS pokreće <code>ASSIGN</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) šabloni; 2) obrasci [a-m]; 3) ASSIGN ADD; 4) drugo
+mesto; 5) SAVE preživi restart; 6) sistemska imena zaštićena; 7) ASK i
+IF/ELSE; 8) SKIP, FAILAT; 9) IF FAIL i RC; 10) stavka menija.</p>
+<h2
+id="4bg-komande-iz-morphos-a-zamrzavanje-programa-neo-linkovi-17-decembar-2026-koraci-776-769-773">4bg.
+Komande iz MorphOS-a, zamrzavanje programa, neo: linkovi (17. decembar
+2026, koraci 776, 769, 773)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>HASH BOOT:README</code>,
+<code>HASH BOOT:README CRC32</code></td>
+<td>Red SHA256 i red CRC32</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>TIMEIT SYSCHECK</code></td>
+<td>SYSCHECK, pa <em>TIMEIT: n.nn s</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PATHPART BASE DH0:muzika/pesma.wav</code>,
+<code>PATHPART EXT DH0:muzika/pesma.wav</code></td>
+<td><code>pesma</code>, pa <code>wav</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TEE RAM:ver.txt VER</code>, <code>TYPE RAM:ver.txt</code></td>
+<td>VER na ekranu, pa isti tekst iz fajla</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>REQUESTSTRING "Kako se zoveš?" VAR=ime</code>, otkucaj ime, pa
+<code>ECHO $ime</code></td>
+<td><code>ime = &lt;tvoje ime&gt;</code>, pa tvoje ime</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>`REQUESTCHOICE "Neo" "Kafa?" "da</td>
+<td>ne</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>NEWER RAM:ver.txt BOOT:README</code>,
+<code>WAITFOR RAM:ver.txt</code>, <code>QUOTE a "b"</code></td>
+<td><em>je noviji od</em>; <em>je tu</em>; <code>"a *"b*""</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>BATTERY</code>, <code>NETSTAT</code></td>
+<td>Pošteno: baterija se još ne čita; tvoj LAN red, <em>Veze: nijedna
+otvorena</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>RUN hello-window &amp;</code>,
+<code>FREEZE hello-window</code>, <code>FREEZE</code>,
+<code>THAW hello-window</code></td>
+<td><em>is paused</em>; spisak ga pokazuje kao <em>paused</em>; <em>runs
+again</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>LINK PREFS zvuk</code>, pa otkucaj
+<code>neo:prefs/zvuk</code>; <code>neo:dos/ver</code></td>
+<td><code>neo:prefs/zvuk</code>; podešavanja zvuka; VER</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Neo › <em>Zamrzni program (FREEZE)</em> i <em>Alati › Napravi link
+(LINK)</em></td>
+<td>Neo DOS pokreće <code>FREEZE</code> i <code>LINK</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) HASH; 2) TIMEIT; 3) PATHPART; 4) TEE; 5)
+REQUESTSTRING; 6) REQUESTCHOICE; 7) NEWER, WAITFOR, QUOTE; 8) BATTERY,
+NETSTAT; 9) FREEZE i THAW; 10) neo: linkovi; 11) stavke menija.</p>
+<h2
+id="4bf-slike-diskova-u-oba-smera-šta-je-na-disku-o-putniku-17-decembar-2026-prvi-delovi-koraka-869-870-876">4bf.
+Slike diskova u oba smera, šta je na disku, O Putniku (17. decembar
+2026, prvi delovi koraka 869, 870, 876)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Pomaže FAT32 ili
+exFAT stik (korak 526). Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SAMPLES MAKE</code>,
+<code>DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi</code></td>
+<td><em>Image made ... 13 files</em> (na srpskom <em>Napravljena
+slika</em>), red sa SHA-256</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DISC INFO DH0:semplovi.iso</code>,
+<code>DISC LIST DH0:semplovi.iso</code></td>
+<td><em>ISO 9660 (2048)</em>, ime SEMPLOVI, Joliet, <em>Disk sa
+podacima</em>; 13 fajlova sa pravim imenima</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>COPY DH0:semplovi.iso USB0:</code>, otvori ga na Windows-u
+(dupli klik)</td>
+<td>Windows ga montira i pokaže 13 WAV fajlova</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Stavi na stik bilo koji ISO sa Windows-a (Linux ISO, sam Neo ISO),
+<code>DISC INFO USB0:&lt;fajl&gt;.iso</code></td>
+<td>Njegov oblik, ime i veličina</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>DISC CHECK USB0:&lt;fajl&gt;.iso &lt;njegov SHA-256 sa sajta&gt;</code></td>
+<td><em>Zbir se SLAŽE</em> (velike slike pokazuju korake od 10 %)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Ako imaš svoj DVD-Video ISO (kamera, kućni video):
+<code>DISC INFO USB0:&lt;dvd&gt;.iso</code></td>
+<td><em>DVD-Video: N naslova, najviše poglavlja: M</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Mali BIN/CUE (ispod 4 MB):
+<code>DISC CONVERT USB0:&lt;x&gt;.cue TO DH0:x.iso</code></td>
+<td><em>Pretvoreno ... sektora od 2048 bajtova</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>DISC BURN</code>, <code>DISC PLAY</code></td>
+<td>Pošteni odgovori: šta narezivanje i puštanje čekaju, bez
+ključeva</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>PUTNIK</code> i <code>PUTNIK BALL</code>; Pomoć › <em>O
+Putniku (Voyager)</em></td>
+<td>Platinasta kugla od slova, <em>U spomen na Olivera Wagnera. Hvala
+Davidu Gerberu.</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo › <em>Slike diskova (DISC)</em></td>
+<td>Neo DOS pokreće <code>DISC</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) DISC IMAGE; 2) INFO i LIST; 3) Windows je otvara;
+4) INFO tvog ISO-a; 5) CHECK sa zbirom; 6) DVD-Video naslovi; 7) CONVERT
+BIN-a; 8) pošteni BURN i PLAY; 9) Putnik; 10) stavka menija.</p>
+<h2
+id="4be-talas-markeri-pregled-uživo-mnogo-fajlova-odjednom-17-decembar-2026-korak-867-drugi-deo">4be.
+Talas: markeri, pregled uživo, mnogo fajlova odjednom (17. decembar
+2026, korak 867, drugi deo)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Zvučnici uključeni
+(na WRX80 zvuk može da kaže <em>no codec</em>: tada važi samo tekst).
+Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RITAM TEMPO=90 BARS=4</code>,
+<code>TALAS REGION strofa 0 3s</code>,
+<code>TALAS REGION refren 3s 6s</code>,
+<code>TALAS MARK drop 4500</code>, <code>TALAS MARKS</code></td>
+<td>Tri reda: strofa, drop, refren sa vremenima</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>TALAS PLAY refren</code></td>
+<td>Svira samo refren</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>TALAS TRY ECHO 300 60 AT strofa</code></td>
+<td><em>Pregled, ništa nije promenjeno</em>, strofa sa ehom, vrh posle
+efekta</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TALAS BYPASS</code>, pa <code>TALAS APPLY</code></td>
+<td>Isti deo bez eha; pa <em>Primenjujem na ceo zvuk</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TALAS SAVE DH0:pesma.wav</code>,
+<code>TALAS OPEN DH0:pesma.wav</code>, <code>TALAS MARKS</code></td>
+<td><em>3 markera i regiona</em>, isti spisak</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TALAS SPLIT DH0:delovi/</code>,
+<code>DIR DH0:delovi/</code></td>
+<td>strofa.wav i refren.wav</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>SAMPLES MAKE</code>,
+<code>TALAS BATCH DH0:samples/*.wav NORMALIZE</code></td>
+<td>Traka <code>[####....] n/12</code> za svaki fajl, pa <em>12
+gotovo</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Kopiraj <code>DH0:pesma.wav</code> na stik i otvori ga u Audacity-ju
+na Windows-u</td>
+<td>Markeri i regioni su tu kao oznake</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Prikaz › Gramofon › <em>Markeri i regioni (Talas)</em></td>
+<td>Neo DOS pokreće <code>TALAS MARKS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) regioni i marker; 2) sviraj region; 3) TRY; 4)
+BYPASS, APPLY; 5) snimljeno sa markerima; 6) SPLIT; 7) BATCH; 8)
+Audacity ih čita; 9) stavka menija.</p>
+<h2
+id="4bd-telefon-kao-arm-tester-profili-brzine-za-kreativne-programe-17-decembar-2026-koraci-873-i-845">4bd.
+Telefon kao ARM tester; profili brzine za kreativne programe (17.
+decembar 2026, koraci 873 i 845)</h2>
+<p>Deo A na PC-ju (instalirani Neo, osvežen novim
+<code>neo-update.tar</code>). <strong>Prvo zapiši BitLocker ključ za
+oporavak</strong> (Windows pokrenut preko Neo menija za start može da ga
+traži). Deo B na Android telefonu (na primer Nothing Phone 2a ili Redmi
+Turbo 5 Max). Traje oko 15 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>PC: <code>BENCH APPS</code></td>
+<td><em>Ovaj računar: ... MiB RAM, 24 jezgara, GPU klasa ...: profil
+Snažan</em> (Threadripper sa 64 GB), podešavanja za NeoPhoto, Inkscape i
+NeoFilm</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>PC: <code>BENCH APPS SAVE</code>, pa
+<code>GETENV appspeed</code></td>
+<td><em>strong</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Telefon: instaliraj Termux sa F-Droid-a,
+<code>pkg install qemu-system-aarch64-headless unzip</code></td>
+<td>Instalirano</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Telefon: raspakuj NBPOS-ARM zip iz Download-a,
+<code>sh start-neo-arm.sh</code></td>
+<td>Zbirovi provereni, <code>BOOT:&gt;</code> posle par sekundi</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Telefon: <code>VER</code>, <code>HELP</code>, <code>BENCH</code>,
+<code>ENDCLI</code></td>
+<td>Odgovori; Neo se završava</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Telefon: `cat neo-arm-report.txt</td>
+<td>head`</td>
+</tr>
+</tbody>
+</table>
+<p>Win taster: telefon u QEMU-u nema PC tastaturu, pa se prečice sa Win
+tasterom proveravaju samo na PC-ju.</p>
+<p>Isto kao lista: 1) BENCH APPS; 2) BENCH APPS SAVE; 3) Termux i QEMU;
+4) start na telefonu; 5) VER, HELP, BENCH; 6) fajl izveštaja.</p>
+<h2
+id="4bc-talas-ritam-8-kiselina-3-i-semplovi-17-decembar-2026-koraci-867-871-i-872">4bc.
+Talas, Ritam 8, Kiselina 3 i semplovi (17. decembar 2026, koraci 867,
+871 i 872)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Zvučnici ili
+slušalice na zadnjem zelenom priključku (na WRX80 je Realtek na USB-u,
+pa HD Audio može da kaže <em>no codec</em>: tada važe samo stavke sa
+tekstom). Traje oko 10 minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RITAM PLAY</code></td>
+<td>Osnovni ritam, dva takta na 120 BPM: bas bubanj, doboš, hi-hat</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY</code></td>
+<td>Rap ritam</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>KISELINA PLAY</code></td>
+<td>Kiseli bas (akcenti i klizanja)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TALAS VIEW</code>, <code>TALAS FADE OUT 500 S</code>,
+<code>TALAS PLAY</code></td>
+<td>Talas u tekstu; kraj se meko utišava</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TALAS UNDO</code>, <code>TALAS SAVE DH0:bas.wav</code></td>
+<td>Jedan korak nazad; fajl snimljen</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>SAMPLES MAKE</code>, <code>DIR SAMPLES:</code></td>
+<td>12 WAV fajlova i CREDITS.txt</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>SAMPLES dub-sirena</code>, <code>TALAS ECHO 300 50</code>,
+<code>TALAS PLAY</code></td>
+<td>Sirena sa ehom</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Kopiraj WAV iz Windowsa na stik,
+<code>TALAS OPEN USB0:&lt;fajl&gt;.wav</code>,
+<code>TALAS PLAY 0 5s</code></td>
+<td>Pet sekundi tvog fajla (stereo postaje mono)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Prikaz › Gramofon › <em>Uredi zvuk (Talas)</em> i <em>Ritam
+8</em></td>
+<td>Neo DOS pušta <code>TALAS</code>, pa <code>RITAM PLAY</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) RITAM PLAY; 2) rap ritam; 3) KISELINA PLAY; 4)
+pogled i utišavanje; 5) vraćanje i snimanje; 6) SAMPLES MAKE; 7) sirena
+sa ehom; 8) tvoj WAV; 9) stavke menija.</p>
+<h2
+id="4bb-neo-basic-katalozi-vodiča-i-šta-da-instaliram-17-decembar-2026-koraci-865-866-i-878">4bb.
+Neo BASIC, katalozi vodiča i šta da instaliram (17. decembar 2026,
+koraci 865, 866 i 878)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 5
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT</code></td>
+<td><em>1 2 3 4 5</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>BASIC DOS "VER"</code></td>
+<td>Red sa verzijom Neo DOS-a</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Neo › <em>Alati › Neo BASIC</em></td>
+<td>Neo DOS pokazuje kako se koristi BASIC</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>VODIC CATALOG zvuk</code></td>
+<td>Tri fajla u DH0:catalogs/</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LOCALE CATALOG sound.sr-Cyrl title</code>, pa
+<code>TYPE DH0:catalogs/sound.sr-Latn.catalog</code></td>
+<td><em>title: Звук</em>; srpski tekstovi vodiča za zvuk</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>INSTALL GROUPS</code>,
+<code>INSTALL GROUPS music,games</code>, pa
+<code>INSTALL PLAN</code></td>
+<td>Osam grupa; tvoj izbor sa veličinom; plan pokazuje <em>Grupe
+programa</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo › <em>Šta da instaliram (grupe)</em></td>
+<td>Neo DOS pušta <code>INSTALL GROUPS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) BASIC petlja; 2) DOS u BASIC-u; 3) stavka menija;
+4) VODIC CATALOG; 5) čitanje kataloga; 6) INSTALL GROUPS i plan; 7)
+stavka menija.</p>
+<h2
+id="4ba-izgledi-jezik-i-radnje-programa-kao-biblioteke-17-decembar-2026-koraci-862-do-864">4ba.
+Izgledi, jezik i radnje programa kao biblioteke (17. decembar 2026,
+koraci 862 do 864)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 5
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>LOOK</code>, pa <code>LOOK srbija</code></td>
+<td>Osam izgleda, <em>&lt;- sada</em> pored tvog; Ja volim Srbiju sa
+bojama, <em>Dijana (opanci)</em>, pljuckavica, zvuci drveta</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Win+L kroz sve izglede</td>
+<td>Svaki izgled izgleda isto kao pre (boje su prešle u
+neo-look.library); fotografija dva izgleda</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>LOCALE</code></td>
+<td>Današnji datum latinicom, ćirilicom i engleski, sa danom u
+nedelji</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>LOCALE PLURAL 21</code>, <code>LOCALE PLURAL 14</code>,
+<code>LOCALE CASES Traka</code></td>
+<td><em>21 fajl</em>, <em>14 fajlova</em>; Traka, Trake, Traci,
+Traku...</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LUX</code>, pa <code>LUX desk effects calm</code></td>
+<td>14 radnji; <em>LUX desk effects: EFFECTS calm</em> i efekti se
+menjaju</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Prikaz › <em>Jezik i datumi</em>; Neo › <em>Alati › Radnje
+programa</em></td>
+<td>Neo DOS pušta <code>LOCALE</code>, pa <code>LUX</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) LOOK; 2) svi izgledi isti kao pre (fotografija);
+3) LOCALE; 4) množina i padeži; 5) LUX; 6) dve stavke menija.</p>
+<h2
+id="4az-nevidljivi-vodič-nastavi-i-vrati-vodič-od-onoga-što-si-uradio-17-decembar-2026-koraci-856-do-858">4az.
+Nevidljivi vodič, nastavi i vrati, vodič od onoga što si uradio (17.
+decembar 2026, koraci 856 do 858)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>VODIC jezik</code></td>
+<td>Oba pitanja <em>(već poznato)</em> (jezik i tastatura su sačuvani);
+samo plan</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>VODIC jezik ALL</code></td>
+<td>Oba pitanja ponovo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>VODIC izgled</code>, odgovor <code>roots</code>, ostalo Enter;
+pa <code>VODIC UNDO</code></td>
+<td>Radni sto postaje Roots, pa se vraća izgled koji je bio</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>VODIC zvuk</code>, odgovori na profil, pa <code>x</code>;
+restartuj PC; <code>VODIC</code> pa <code>VODIC RESUME</code></td>
+<td><em>Prekinut vodič čeka</em>; RESUME počinje od sledećeg
+pitanja</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE effects full</code>, <code>GOODBYE OFF</code>, pa
+<code>VODIC MAKE FROM=HISTORY AS=moj</code>,
+<code>VODIC moj PRETEND</code></td>
+<td><em>Vodič napravljen: DH0:guides/moj.guide</em>; plan ima oba
+reda</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>VODIC zvuk</code> na WRX80</td>
+<td><em>Zvučna karta</em> je <em>(već poznato)</em> samo gde HD Audio
+ima kodek; na WRX80 se pita (zvuk je na USB-u, korak 689)</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) poznati odgovori se ne pitaju; 2) ALL; 3) UNDO; 4)
+RESUME posle restarta; 5) MAKE iz HISTORY; 6) zvučna karta poznata ili
+ne.</p>
+<h2
+id="4ay-vodič-kao-skripta-odgovori-unapred-šabloni-uređaji-17-decembar-2026-koraci-855-859-860">4ay.
+Vodič kao skripta, odgovori unapred, šabloni, uređaji (17. decembar
+2026, koraci 855, 859, 860)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>VODIC ?</code></td>
+<td>Šablon <code>NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>VODIC izgled SCRIPT SAVE=DH0:izgled.answers</code>, odgovori
+na pitanja</td>
+<td>Plan, <em>Kao Neo DOS skripta</em> sa SETENV, EFFECTS i GOODBYE,
+<em>Odgovori sačuvani</em>; izgled se menja</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>VODIC izgled ANSWERS=DH0:izgled.answers</code></td>
+<td>Bez pitanja; isti izgled ponovo</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>DIR DH0: #?.answers</code></td>
+<td><code>izgled.answers</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>HW</code></td>
+<td>Na WRX80: Arc B580 pod Grafika, LAN pod Mreža, NVMe i SATA pod
+Diskovi, USB uređaji; fotografija</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>HW WATCH 20</code>, uključi USB stik, izvuci ga</td>
+<td><code>+ USB port …</code> pa <code>- USB port …</code>, <em>2
+promene</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>HW SENSORS</code></td>
+<td>Temperatura Threadrippera</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>HW foo</code>, <code>VODIC izgled LEVEL</code></td>
+<td>Ista vrsta greške, sa brojem</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Traka menija › Neo › <em>Uređaji (HW)</em></td>
+<td>Neo DOS pušta <code>HW</code></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) VODIC ?; 2) SCRIPT i SAVE; 3) ANSWERS bez pitanja;
+4) DIR #?; 5) HW (fotografija); 6) HW WATCH sa stikom; 7) HW SENSORS; 8)
+greške; 9) Neo › Uređaji.</p>
+<h2
+id="4ax-neo-vodič-vodiči-tri-nivoa-proba-17-decembar-2026-koraci-852-do-854">4ax.
+Neo Vodič: vodiči, tri nivoa, proba (17. decembar 2026, koraci 852 do
+854)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut preko Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Traka menija › Neo › <em>Alati › Vodiči…</em></td>
+<td>Neo DOS pušta <code>WIZARD</code>: jezik, izgled, zvuk, instalacija
+i nivo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>VODIC zvuk PRETEND</code>; Enter, <code>9</code>,
+<code>2</code>, <code>&lt;</code>, <code>1</code>, <code>no</code></td>
+<td><code>9</code> se odbija, <code>&lt;</code> vraća jedno pitanje, pa
+<em>Plan:</em> i <em>Proba (PRETEND): ništa nije promenjeno.</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>WIZARD look LEVEL=ESSENTIAL</code>, odgovor
+<code>roots</code></td>
+<td>Pita samo izgled; radni sto postaje Roots, efekti mirno, ekrani za
+rastanak uključeni</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WIZARD language LEVEL=EXPERT</code>, odgovor
+<code>lang=sr kbd=sr</code></td>
+<td>Jedna strana sa dva pitanja; Neo DOS na srpskom, srpska
+tastatura</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>WIZARD LEVEL EXPERT</code>, restart,
+<code>WIZARD LEVEL</code></td>
+<td><em>Ekspert</em> ostaje</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>PREFS FIND vodic</code></td>
+<td><em>Vodiči (Vodi me) i njihov nivo</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao lista: 1) Alati › Vodiči…; 2) proba vodiča za zvuk sa
+pogrešnim odgovorom i nazad; 3) izgled na nivou Pitaj samo bitno; 4)
+jezik na nivou Ekspert; 5) nivo ostaje; 6) PREFS FIND.</p>
+<h2
+id="4aw-zvučne-karte-ekrani-za-rastanak-i-libstat-17-decembar-2026-koraci-868-875-861">4aw.
+Zvučne karte, ekrani za rastanak i LIBSTAT (17. decembar 2026, koraci
+868, 875, 861)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut iz Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SOUND CARDS</code> u Neo DOS-u</td>
+<td>Sve karte sa brojem: na WRX80 HD Audio ploče sa <em>no codec</em>,
+HDMI i DisplayPort zvuk Arc B580, i <em>USB zvuk (USB Audio Class)</em>
+(ALC1220-VB) sa <em>korak 689</em>; slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND WHY</code></td>
+<td>Provere redom; na WRX80: <em>nema kodek iza sebe</em> i <em>Zvuk ove
+ploče je na USB-u ... korak 689</em>; slika</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Na računaru gde zvuk radi (ili kasnije na WRX80):
+<code>SOUND TEST LEFT</code>, pa <code>SOUND TEST RIGHT</code></td>
+<td>Zvonce samo iz levog zvučnika, pa samo iz desnog</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Traka menija › Neo › <em>Zvučne karte</em></td>
+<td>Neo DOS dolazi napred i pokreće <code>SOUND CARDS</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>GOODBYE TEST</code></td>
+<td>Dve sekunde: Dijana sklupčana i <em>Dijani je žao što odlaziš ·
+Dijana is sad to see you go</em>; pa opet radni sto; slika</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>GOODBYE TEST NIGHT</code></td>
+<td>Isto sa <em>Laku noć · Good night</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo meni › <em>Laku noć</em> (gašenje)</td>
+<td>Ekran za rastanak dve sekunde, pa se računar gasi; sledeći put
+pritisni taster dok se vidi: odmah nestaje</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>GOODBYE OFF</code>, ugasi, pokreni ponovo,
+<code>GOODBYE ON</code></td>
+<td>Dok je isključeno, nema ekrana za rastanak</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>LIBSTAT</code>, pa <code>LIBSTAT neo-gfx</code></td>
+<td>Tabela biblioteka (neo-rt, neo-gfx, neo-keys, neo-ring), <em>Deljeno
+0 KB</em>, koliko bi deljenje uštedelo, i one u planu; pa programi koji
+nose neo-gfx</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>PREFS FIND karte</code>, <code>PREFS FIND rastanak</code>,
+<code>PREFS FIND biblioteke</code></td>
+<td><em>Zvučne karte</em>, <em>Ekrani za rastanak</em>,
+<em>Biblioteke</em></td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) SOUND CARDS (slika); 2) SOUND WHY (slika); 3)
+levo i desno gde zvuk radi; 4) Neo › Zvučne karte; 5) GOODBYE TEST
+(slika); 6) GOODBYE TEST NIGHT; 7) gašenje ga pokazuje, taster ga
+preskače; 8) GOODBYE OFF i ON; 9) LIBSTAT; 10) PREFS FIND nalazi sva
+tri.</p>
+<h2 id="4av-meni-za-start-u-neo-izgledu-16-decembar-2026-korak-806">4av.
+Meni za start u Neo izgledu (16. decembar 2026, korak 806)</h2>
+<p>Pokreni <strong>instalirani</strong> Neo, osvežen novim
+<code>neo-update.tar</code> (Neo meni › <em>Osveži Neo sa fleša</em>).
+<strong>Prvo zapiši BitLocker ključ za oporavak</strong> (Windows
+pokrenut iz Neo menija za start može da ga traži). Traje oko 10
+minuta.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Uključi računar (Neo prvi) i sačekaj</td>
+<td>Meni za start u Neo izgledu: noćnoplav ekran, Dijanin logo, <em>Neo
+Boing Platinum OS</em>, zaobljen panel sa stavkama na engleskom i
+srpskom, plava traka na prvoj sa crvenom tačkom, ispod panela traka koja
+se prazni, <em>Starts in N s · Kreće za N s</em>; posle 10 s kreće Neo;
+slika</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Restartuj, pritisni dva puta <strong>strelicu dole</strong>, pa
+jednom <strong>gore</strong></td>
+<td>Plava traka prati; <em>Count stopped · Odbrojavanje stalo</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Pritisni <strong>K</strong></td>
+<td>Klasičan tekstualni meni iz 4at, na istoj stavci; slika</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restartuj i sačekaj</td>
+<td>Opet klasičan meni (izbor je zapamćen)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Pritisni <strong>C</strong></td>
+<td>Opet Neo izgled; <strong>Enter</strong> na prvoj stavci, kreće
+Neo</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>U Neu: traka menija › Neo › <em>Izgled menija za start (Neo /
+klasičan)</em></td>
+<td>Neo DOS: <em>Meni za start: klasičan ...</em> i <em>Vidi se pri
+sledećem startu.</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Traka menija › Neo › <em>Restartuj računar (kroz BIOS)</em></td>
+<td>Pojavi se klasičan meni; <strong>C</strong> vraća Neo izgled</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>U Neo DOS-u: <code>DUALBOOT MENU</code></td>
+<td><em>Meni za start: Neo izgled ...</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Da li je u Neo izgledu nešto odsečeno ili mutno na 1920 x 1080?</td>
+<td>Zapiši uz sliku</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) Neo izgled i traka odbrojavanja (slika); 2)
+strelice pomeraju traku, odbrojavanje staje; 3) K daje klasičan meni
+(slika); 4) klasičan meni ostaje posle restarta; 5) C vraća Neo izgled;
+6) stavka Neo menija menja izgled; 7) sledeći start pokazuje klasičan
+meni; 8) <code>DUALBOOT MENU</code> kaže izgled; 9) ništa odsečeno na
+1920 x 1080.</p>
+<h2 id="4au-reči-za-prevod-tvoja-odluka-16-decembar-2026-korak-758">4au.
+Reči za prevod: tvoja odluka (16. decembar 2026, korak 758)</h2>
+<p>Devet srpskih reči iz <a
+href="TRANSLATION-REVIEW.sr.html">TRANSLATION-REVIEW.sr.md</a> koje čekaju
+tvoju odluku. Ništa nije promenjeno: pogledaj reč u Neo-u i u kolonu
+Rezultat upiši šta da ostane ili šta da bude. Radi u bilo kom ISO-u od
+S-165 dalje, sa jezikom <code>sr</code>. Traje oko 10 minuta. Prečice su
+već odlučene (16. decembar 2026): Win+L ostaje za izglede, zaključavanje
+ekrana je Win+Shift+L.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Probaj</th>
+<th>Očekuj</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RESET</code> u Neo DOS-u (pitanje sa dugmadima)</td>
+<td>Dugme za gašenje kaže <em>Laku noć</em>. Odluči: ostaje šaljivo
+<em>Laku noć</em>, ili <em>Isključi</em> kao svuda?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Prvi koraci, strana o restartu, pa <code>ACCESS KEYS</code></td>
+<td>Shift+Alt+Alt se u obilasku zove <em>meki reset</em>, a u ACCESS
+KEYS <em>topli restart</em>. Odluči jedno ime (predlog: <em>topli
+restart</em>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Neo meni › Prvi koraci, <code>TOUR</code> u Neo DOS-u,
+<code>PREFS FIND tura</code></td>
+<td>Isti obilazak se zove <em>Prvi koraci</em>, <em>Obilazak</em> i
+<em>tura</em>. Odluči jednu reč (predlog: <em>Prvi koraci</em> svuda,
+<em>tutorijal</em> samo za pretragu)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>CRASH</code>, pa pogledaj dugmad prozora Kosača</td>
+<td>Dugme kaže <em>Sačuvaj</em> (EN <em>Save report</em>); <em>Sačuvaj
+izveštaj</em> ne staje u dugme. Odluči: ostaje <em>Sačuvaj</em>?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>GFX PROFILE</code></td>
+<td>Izbor koji nije dostupan piše <em>sivo</em>. Odluči:
+<em>nedostupno</em>, ili ostaje <em>sivo</em>?</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TOUCH RAM:proba</code></td>
+<td>Red kaže <em>Datum osvežen: RAM:proba</em>. Odluči: u redu, ili
+<em>Dodirnuto</em>?</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Klikni Dijanu na stolu</td>
+<td>Oblačić kaže <em>Vau!</em>. Odluči: ostaje <em>Vau!</em>, ili srpski
+<em>Av!</em>?</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>INSTALL CHECK</code> (najlakše sa stika, bez Neo stavke u
+firmveru)</td>
+<td>Red <em>Neo nije bio u spisku firmvera.</em> Odluči: ostaje, ili
+<em>Neo nije u spisku firmvera.</em>?</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>RESTORE USB0: DO &lt;datum&gt;</code> (Vremeplov, kao 4aq
+tačka 12)</td>
+<td>Red <em>Povratna karta: ...</em>. Odluči: šala ostaje, ili <em>zapis
+za vraćanje</em>?</td>
+</tr>
+</tbody>
+</table>
+<p>Isto kao spisak: 1) Laku noć ili Isključi; 2) meki reset ili topli
+restart; 3) Prvi koraci, Obilazak, tura ili tutorijal; 4) Sačuvaj na
+Kosaču; 5) sivo ili nedostupno; 6) Datum osvežen ili Dodirnuto; 7) Vau
+ili Av; 8) nije bio ili nije u spisku firmvera; 9) Povratna karta ili
+zapis za vraćanje.</p>
+<h2
 id="4at-meni-za-start-kao-grub-i-nema-više-windows-a-u-neo-meniju-16-decembar-2026-korak-757">4at.
 Meni za start kao GRUB, i nema više Windows-a u Neo meniju (16. decembar
 2026, korak 757)</h2>

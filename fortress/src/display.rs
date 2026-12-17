@@ -695,6 +695,25 @@ pub fn desk_test() -> (bool, String) {
     ok &= check("closed", code == 0);
     let passed = crate::input::DESK_KEYS.load(Ordering::Relaxed) - keys;
     ok &= check("keys", passed == 7);
+    // 768: Win+Shift+L locks the desk; while locked the keys are the
+    // lock's, a wrong PIN leaves it locked, the right one opens it.
+    let sum = crate::lock::sum(b"2468");
+    let hex: alloc::string::String = sum.iter().map(|b| alloc::format!("{:02x}", b)).collect();
+    crate::lock::run(&alloc::format!("pin {}", hex));
+    let opened = crate::lock::OPENED.load(Ordering::Relaxed);
+    crate::input::push_key(b'L', 8 | 1);
+    sched::sleep(5);
+    ok &= check("locked", crate::lock::locked());
+    for &k in b"1111\r" {
+        crate::input::push_key(k, 0);
+    }
+    ok &= check("wrong PIN", crate::lock::locked());
+    for &k in b"2468\r" {
+        crate::input::push_key(k, 0);
+    }
+    ok &= check("unlocked", !crate::lock::locked() && crate::lock::OPENED.load(Ordering::Relaxed) == opened + 1);
+    crate::lock::run("pin off");
+    sched::sleep(5);
     let st = stop(service, false);
     // Without its own picture, every one of the ten moves would have made
     // the window again; with it, only what the program drew (eleven

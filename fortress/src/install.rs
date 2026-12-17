@@ -570,7 +570,12 @@ fn install_undo(words: &[&str]) -> Result<String, String> {
                 fat.delete_file(&alloc::format!("{}/{}", FOLDER, n)).map_err(|e| alloc::format!("{}: {}", n, e))?;
             }
             fat.delete_file(FOLDER).map_err(|e| alloc::format!("\\EFI\\neo\\: {}", e))?;
-            let _ = writeln!(out, "\\EFI\\neo\\ removed ({} files); \\EFI\\Microsoft\\ untouched.", names.len());
+            // The kept earlier version (step 342) is counted apart.
+            let kept = names.iter().filter(|n| n.starts_with(PREV) || n.as_str() == "prev.txt").count();
+            let _ = writeln!(out, "\\EFI\\neo\\ removed ({} files); \\EFI\\Microsoft\\ untouched.", names.len() - kept);
+            if kept > 0 {
+                let _ = writeln!(out, "The kept earlier version went with it ({} files).", kept);
+            }
         }
         if let Some(n) = neo {
             let (a, b) = g.range(n);
@@ -739,10 +744,26 @@ const PACKAGE_FILES: [(&str, bool); 6] = [
     ("neo-secure-boot.der", false),
 ];
 
+/// The earlier version is kept beside the new one as `prev-<name>` (step
+/// 342, the A/B copies), so `INSTALL BACK` (Renewal's *Go back*) can
+/// return to it.
+const PREV: &str = "prev-";
+const PREV_NOTE: &str = "EFI/neo/prev.txt";
+
+/// The SHA-256 a package's SHA256SUMS gives for `name`.
+fn sum_for<'a>(sums: &'a str, name: &str) -> Option<&'a str> {
+    sums.lines().find_map(|l| {
+        let (h, n) = l.split_once(char::is_whitespace)?;
+        (n.trim().trim_start_matches('*') == name).then_some(h)
+    })
+}
+
 /// Reads and checks an update package `VOL:path` (step 690): a tar made by
 /// scripts/make-update-package.sh with the boot files and SHA256SUMS. Every
-/// file must match its sum, and the Neo loader in it must carry the sums of
-/// its own Fortress and boot image (step 657), so a mixed set is refused.
+/// file must match its sum. A file may come as `<name>.delta` (step 280),
+/// built later from the installed one; the Neo loader must carry the sums
+/// of its own Fortress and boot image (step 657), checked once the whole
+/// set is at hand (`check_set`), so a mixed set is refused.
 fn read_package(spec: &str) -> Result<(Vec<u8>, String), String> {
     let (vol, path) =
         spec.split_once(':').ok_or_else(|| String::from("the update file: VOLUME:name, e.g. USB0:neo-update.tar"))?;
@@ -762,35 +783,84 @@ fn read_package(spec: &str) -> Result<(Vec<u8>, String), String> {
         .map(|v| String::from(v.trim()))
         .unwrap_or_default();
     for (name, needed) in PACKAGE_FILES {
-        let Some(bytes) = tar.find(name) else {
-            if needed {
-                return Err(alloc::format!("{}: {} is missing", spec, name));
+        let delta = alloc::format!("{}.delta", name);
+        let (file, bytes) = match (tar.find(name), tar.find(&delta)) {
+            (Some(b), _) => (name, b),
+            (None, Some(b)) => {
+                crate::delta::info(b).map_err(|e| alloc::format!("{}: {}: {}", spec, delta, e))?;
+                sum_for(sums, name).ok_or_else(|| alloc::format!("{}: SHA256SUMS has no line for {}", spec, name))?;
+                (delta.as_str(), b)
             }
-            continue;
+            (None, None) if needed => return Err(alloc::format!("{}: {} is missing", spec, name)),
+            _ => continue,
         };
-        let want = sums
-            .lines()
-            .find_map(|l| {
-                let (h, n) = l.split_once(char::is_whitespace)?;
-                (n.trim().trim_start_matches('*') == name).then_some(h)
-            })
-            .ok_or_else(|| alloc::format!("{}: SHA256SUMS has no line for {}", spec, name))?;
+        let want =
+            sum_for(sums, file).ok_or_else(|| alloc::format!("{}: SHA256SUMS has no line for {}", spec, file))?;
         if !hex(&crate::syscheck::sha256(bytes)).eq_ignore_ascii_case(want) {
             return Err(alloc::format!(
                 "{}: {} does not match its SHA-256 (the file is damaged; copy it again)",
                 spec,
-                name
+                file
             ));
         }
     }
-    let loader = tar.find("grubx64.efi").unwrap_or(&[]);
+    Ok((data, version))
+}
+
+/// A file to write: borrowed from the package or the stick, or built from a delta.
+type Bytes<'a> = alloc::borrow::Cow<'a, [u8]>;
+
+/// The package's files with every delta built from the installed file
+/// (step 280); the sums of the built files are checked against SHA256SUMS.
+/// Returns the files and, for each delta, (name, delta bytes, new size).
+#[allow(clippy::type_complexity)]
+fn package_files<'a>(
+    tar: &crate::bootfs::BootFs<'a>,
+    fat: &Fat,
+) -> Result<(Vec<(&'static str, Bytes<'a>, bool)>, Vec<(&'static str, usize, usize)>), String> {
+    let sums = tar.find("SHA256SUMS").and_then(|s| core::str::from_utf8(s).ok()).unwrap_or("");
+    let mut files = Vec::new();
+    let mut deltas = Vec::new();
+    for (name, need) in PACKAGE_FILES {
+        if let Some(b) = tar.find(name) {
+            files.push((name, Bytes::Borrowed(b), need));
+            continue;
+        }
+        let Some(d) = tar.find(&alloc::format!("{}.delta", name)) else { continue };
+        let path = alloc::format!("{}/{}", FOLDER, name);
+        let old = fat.read_file(&path, 256 << 20).map_err(|e| {
+            alloc::format!("{}: the installed file is needed for the differential update ({})", name, e)
+        })?;
+        let want = sum_for(sums, name).unwrap_or("");
+        // Already the new version: the installed file is the target itself
+        // (a delta made for an older set then still says "same").
+        if hex(&crate::syscheck::sha256(&old)).eq_ignore_ascii_case(want) {
+            files.push((name, Bytes::Owned(old), need));
+            continue;
+        }
+        let new =
+            crate::delta::apply(&old, d, crate::syscheck::sha256).map_err(|e| alloc::format!("{}: {}", name, e))?;
+        if !hex(&crate::syscheck::sha256(&new)).eq_ignore_ascii_case(want) {
+            return Err(alloc::format!("{}: the built file does not match SHA256SUMS", name));
+        }
+        deltas.push((name, d.len(), new.len()));
+        files.push((name, Bytes::Owned(new), need));
+    }
+    Ok((files, deltas))
+}
+
+/// The Neo loader of a set must carry the sums of the set's Fortress and
+/// boot image (step 657): a mixed set would not start.
+fn check_set(files: &[(&str, Bytes, bool)]) -> Result<(), String> {
+    let get = |n: &str| files.iter().find(|f| f.0 == n).map(|f| &f.1[..]).unwrap_or(&[]);
+    let loader = get("grubx64.efi");
     for name in ["fortress", "bootfs.tar"] {
-        let sum = crate::syscheck::sha256(tar.find(name).unwrap_or(&[]));
+        let sum = crate::syscheck::sha256(get(name));
         if !loader.windows(32).any(|w| w == sum) {
-            return Err(alloc::format!("{}: its Neo loader was not built with this {} (a mixed set)", spec, name));
+            return Err(alloc::format!("its Neo loader was not built with this {} (a mixed set)", name));
         }
     }
-    Ok((data, version))
+    Ok(())
 }
 
 /// The disk Neo is installed on, for `INSTALL UPDATE FLASH`: the one it
@@ -817,25 +887,70 @@ fn installed_disk() -> Option<String> {
 
 /// The update file on a stick, for `INSTALL UPDATE FLASH` (step 690, the
 /// owner's menu item): neo-update.tar (neo-update-secureboot.tar first
-/// with Secure Boot on) on USB0:, USB1: or DH1:.
+/// with Secure Boot on) on USB0:, USB1: or DH1:. A differential file
+/// (`neo-update-delta.tar`, step 280) is looked for first: it is used only
+/// when it was made for the installed version, else the full one.
 fn update_file_on_stick() -> Option<String> {
     #[cfg(target_arch = "x86_64")]
     let secure = crate::efi::secure_boot() == Some(true);
     #[cfg(not(target_arch = "x86_64"))]
     let secure = false;
-    let files: [&str; 2] = if secure {
-        ["neo-update-secureboot.tar", "neo-update.tar"]
+    let files: [&str; 4] = if secure {
+        ["neo-update-secureboot-delta.tar", "neo-update-secureboot.tar", "neo-update-delta.tar", "neo-update.tar"]
     } else {
-        ["neo-update.tar", "neo-update-secureboot.tar"]
+        ["neo-update-delta.tar", "neo-update.tar", "neo-update-secureboot-delta.tar", "neo-update-secureboot.tar"]
     };
+    let mut found = Vec::new();
     for (i, vol) in crate::mounts::NAMES.iter().enumerate() {
         for f in files {
             if crate::mounts::mtime(i, f).is_ok() {
-                return Some(alloc::format!("{}:{}", vol, f));
+                found.push(alloc::format!("{}:{}", vol, f));
             }
         }
     }
-    None
+    // A delta that does not fit the installed files gives way to a full file.
+    let fits = |spec: &str| -> bool {
+        if !spec.ends_with("-delta.tar") {
+            return true;
+        }
+        let Some(disk) = installed_disk() else { return false };
+        let Ok((data, _)) = read_package(spec) else { return false };
+        let Ok(tar) = crate::bootfs::BootFs::new(&data) else { return false };
+        open_esp(&disk).is_ok_and(|(_, _, fat)| package_files(&tar, &fat).is_ok())
+    };
+    found.iter().find(|s| fits(s)).cloned()
+}
+
+/// The EFI partition of an installed Neo on `disk`.
+fn open_esp(disk: &str) -> Result<(Dev, Part, Fat), String> {
+    let dev = disk_dev(disk).map_err(String::from)?;
+    let g = read_gpt(dev).map_err(String::from)?;
+    let (neo, esp) = find_neo(&g);
+    let (Some(_), Some(e)) = (neo, esp) else {
+        return Err(String::from("Neo is not installed on this disk (INSTALL CHECK; INSTALL DO installs it)"));
+    };
+    let (ea, eb) = g.range(e);
+    let esp = Part { dev, start: ea * g.bs, len: (eb - ea + 1) * g.bs };
+    let fat = Fat::mount(esp).map_err(|e| alloc::format!("the EFI partition: {}", e))?;
+    Ok((dev, esp, fat))
+}
+
+/// The kept earlier version (step 342): its file names and its note.
+fn prev_files(fat: &Fat) -> (Vec<String>, String) {
+    let names = fat
+        .list(4096)
+        .map(|l| {
+            l.into_iter()
+                .filter_map(|(n, _, _)| {
+                    let rest = n.get(8..).filter(|_| n.len() > 8 && n[..8].eq_ignore_ascii_case("efi/neo/"))?;
+                    let base = rest.strip_prefix(PREV)?;
+                    PACKAGE_FILES.iter().any(|p| p.0 == base).then(|| String::from(base))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let note = fat.read_file(PREV_NOTE, 4096).ok().and_then(|b| String::from_utf8(b).ok()).unwrap_or_default();
+    (names, note)
 }
 
 fn install_update(words: &[&str]) -> Result<String, String> {
@@ -861,21 +976,28 @@ fn install_update(words: &[&str]) -> Result<String, String> {
         Some(((data, _), _)) => Some(crate::bootfs::BootFs::new(data).map_err(String::from)?),
         None => None,
     };
-    let files: Vec<(&str, &[u8], bool)> = match &tar {
-        Some(t) => PACKAGE_FILES.iter().filter_map(|(n, need)| t.find(n).map(|b| (*n, b, *need))).collect(),
-        None => payload(),
-    };
     let dev = disk_dev(disk).map_err(String::from)?;
     let g = read_gpt(dev).map_err(String::from)?;
     let (neo, esp) = find_neo(&g);
     let (Some(_), Some(e)) = (neo, esp) else {
         return Err(String::from("Neo is not installed on this disk (INSTALL CHECK; INSTALL DO installs it)"));
     };
+    let (ea, eb) = g.range(e);
+    let bs = g.bs;
+    let esp = Part { dev, start: ea * bs, len: (eb - ea + 1) * bs };
+    let mut fat = Fat::mount(esp).map_err(|e| alloc::format!("the EFI partition: {}", e))?;
+    let (files, deltas): (Vec<(&str, Bytes, bool)>, Vec<(&str, usize, usize)>) = match &tar {
+        Some(t) => package_files(t, &fat)?,
+        None => (payload().into_iter().map(|(n, b, need)| (n, Bytes::Borrowed(b), need)).collect(), Vec::new()),
+    };
     if let Some(f) = files.iter().find(|f| f.2 && f.1.is_empty()) {
         return Err(alloc::format!(
             "{} is not at hand: start the new Neo from the stick (the ISO or the Secure Boot image), or INSTALL UPDATE {} FROM USB0:neo-update.tar",
             f.0, disk
         ));
+    }
+    if package.is_some() {
+        check_set(&files).map_err(|e| alloc::format!("{}: {}", package.as_ref().map_or("", |p| p.1), e))?;
     }
     let mut out = String::new();
     if let Some(((data, version), spec)) = &package {
@@ -887,10 +1009,15 @@ fn install_update(words: &[&str]) -> Result<String, String> {
             if version.is_empty() { String::new() } else { alloc::format!("{}, ", version) }
         );
     }
-    let (ea, eb) = g.range(e);
-    let bs = g.bs;
-    let esp = Part { dev, start: ea * bs, len: (eb - ea + 1) * bs };
-    let mut fat = Fat::mount(esp).map_err(|e| alloc::format!("the EFI partition: {}", e))?;
+    for (name, dsize, nsize) in &deltas {
+        let _ = writeln!(
+            out,
+            "  {} built from the installed one: {} KiB carried instead of {} KiB (differential update, step 280).",
+            name,
+            dsize.div_ceil(1024),
+            nsize.div_ceil(1024)
+        );
+    }
     let had_shim = fat.read_file("EFI/neo/shimx64.efi", 1).is_ok();
     #[cfg(target_arch = "x86_64")]
     if crate::efi::secure_boot() == Some(true) && !files.iter().any(|f| f.0 == "shimx64.efi") {
@@ -898,36 +1025,69 @@ fn install_update(words: &[&str]) -> Result<String, String> {
             "Secure Boot is on, and this stick has no signed loader: update from the Secure Boot image",
         ));
     }
-    // What changes: compare each file's SHA-256 with the one installed.
-    let mut changed: Vec<(&str, &[u8])> = Vec::new();
+    // What changes: compare each file's SHA-256 with the one installed;
+    // the installed one is kept as the earlier version (step 342).
+    let mut changed: Vec<(&str, &[u8], Option<Vec<u8>>)> = Vec::new();
     for (name, data, _) in &files {
         if data.is_empty() {
             continue;
         }
         let path = alloc::format!("{}/{}", FOLDER, name);
-        let same = fat
-            .read_file(&path, data.len() + 1)
-            .is_ok_and(|old| crate::syscheck::sha256(&old) == crate::syscheck::sha256(data));
-        if !same {
-            changed.push((name, data));
+        let old = fat.read_file(&path, 256 << 20).ok();
+        if old.as_ref().is_some_and(|o| crate::syscheck::sha256(o) == crate::syscheck::sha256(data)) {
+            continue;
         }
+        changed.push((name, data, old));
     }
     if changed.is_empty() {
         let _ = writeln!(out, "Neo on {} is already this version: nothing to update.", disk);
         return Ok(out);
     }
     let biggest = changed.iter().map(|c| c.1.len() as u64).max().unwrap_or(0);
-    if fat.free_bytes() < biggest + (1 << 20) {
+    let (old_prev, _) = prev_files(&fat);
+    let old_prev_bytes: u64 = old_prev
+        .iter()
+        .filter_map(|n| fat.read_file(&alloc::format!("{}/{}{}", FOLDER, PREV, n), 256 << 20).ok())
+        .map(|b| b.len() as u64)
+        .sum();
+    let keep_bytes: u64 = changed.iter().filter_map(|c| c.2.as_ref()).map(|o| o.len() as u64).sum();
+    let free = fat.free_bytes();
+    if free < biggest + (1 << 20) {
         return Err(alloc::format!(
             "the EFI partition has {} MiB free, the update needs {} MiB at a time",
-            fat.free_bytes() >> 20,
+            free >> 20,
             (biggest + (1 << 20)).div_ceil(1 << 20)
         ));
     }
+    // The earlier version is kept only when it fits beside the new one.
+    let keep = keep_bytes > 0 && free + old_prev_bytes >= biggest + keep_bytes + (2 << 20);
     // Only the EFI partition is opened for writing.
     blockdev::install_allow(dev, &[(esp.start, esp.start + esp.len)]);
     let result = (|| -> Result<(), String> {
-        for (name, data) in &changed {
+        // The old earlier version goes first: a set is kept whole or not at all.
+        for n in &old_prev {
+            let _ = fat.delete_file(&alloc::format!("{}/{}{}", FOLDER, PREV, n));
+        }
+        let _ = fat.delete_file(PREV_NOTE);
+        if keep {
+            let mut note = String::new();
+            let before = fat
+                .read_file("EFI/neo/update.txt", 4096)
+                .ok()
+                .and_then(|b| String::from_utf8(b).ok())
+                .and_then(|t| t.lines().next().map(String::from))
+                .unwrap_or_else(|| String::from("Neo Boing Platinum OS as first installed"));
+            let _ = writeln!(note, "{}", before);
+            for (name, _, old) in &changed {
+                if let Some(o) = old {
+                    fat.write_file(&alloc::format!("{}/{}{}", FOLDER, PREV, name), o)
+                        .map_err(|e| alloc::format!("keeping {}: {}", name, e))?;
+                    let _ = writeln!(note, "{} {}", name, hex(&crate::syscheck::sha256(o)));
+                }
+            }
+            fat.write_file(PREV_NOTE, note.as_bytes()).map_err(String::from)?;
+        }
+        for (name, data, _) in &changed {
             fat.write_file(&alloc::format!("{}/{}", FOLDER, name), data)
                 .map_err(|e| alloc::format!("{}: {}", name, e))?;
             let _ = writeln!(out, "  {} ({} KiB) updated", name, data.len() / 1024);
@@ -949,13 +1109,13 @@ fn install_update(words: &[&str]) -> Result<String, String> {
                 );
             }
         }
-        for (name, data) in &changed {
+        for (name, data, _) in &changed {
             let _ = writeln!(note, "{} {}", name, hex(&crate::syscheck::sha256(data)));
         }
         fat.write_file("EFI/neo/update.txt", note.as_bytes()).map_err(String::from)?;
         blockdev::forget(dev);
         let fat = Fat::mount(esp).map_err(String::from)?;
-        for (name, data) in &changed {
+        for (name, data, _) in &changed {
             let back = fat.read_file(&alloc::format!("{}/{}", FOLDER, name), data.len() + 1).map_err(String::from)?;
             if crate::syscheck::sha256(&back) != crate::syscheck::sha256(data) {
                 return Err(alloc::format!("read back: {} differs", name));
@@ -966,9 +1126,20 @@ fn install_update(words: &[&str]) -> Result<String, String> {
     blockdev::install_allow(dev, &[]);
     result?;
     let _ = writeln!(out, "Read back: every updated file's SHA-256 matches.");
+    if keep {
+        let _ = writeln!(
+            out,
+            "The earlier version is kept beside it (prev-*, step 342): INSTALL BACK {} (Renewal › Go back) returns to it.",
+            disk
+        );
+    } else if keep_bytes > 0 {
+        let _ =
+            writeln!(out, "No room on the EFI partition to keep the earlier version; the update went on without it.");
+    }
     // The UEFI entry changes only when the loader does (a Secure Boot
     // image brings the shim): the order the person chose stays.
-    let path = loader_path(&files);
+    let plain: Vec<(&str, &[u8], bool)> = files.iter().map(|f| (f.0, &f.1[..], f.2)).collect();
+    let path = loader_path(&plain);
     let has_shim = files.iter().any(|f| f.0 == "shimx64.efi" && !f.1.is_empty());
     // Also when the firmware lost Neo's entry (some do after a boot from
     // the stick, or after a BIOS update): INSTALL UPDATE puts it back.
@@ -997,6 +1168,159 @@ fn install_update(words: &[&str]) -> Result<String, String> {
         changed.len(),
         if changed.len() == 1 { "" } else { "s" }
     );
+    Ok(out)
+}
+
+/// `INSTALL BACK <disk>` (step 342, Renewal's *Go back*, step 279): the
+/// kept earlier version and the installed one change places, so a second
+/// `INSTALL BACK` goes forward again. The swapped set is checked in memory
+/// first (the loader must carry the sums of its Fortress and boot image),
+/// then written, then read back.
+fn install_back(words: &[&str]) -> Result<String, String> {
+    let disk = match words.first() {
+        Some(d) => String::from(*d),
+        None => {
+            installed_disk().ok_or_else(|| String::from("Neo is not installed on this PC's disks (INSTALL CHECK)"))?
+        }
+    };
+    let (dev, esp, mut fat) = open_esp(&disk)?;
+    let (names, note) = prev_files(&fat);
+    if names.is_empty() {
+        return Err(String::from(
+            "no earlier version is kept on this disk (it is kept by INSTALL UPDATE when the EFI partition has room)",
+        ));
+    }
+    let mut now: Vec<(&'static str, Vec<u8>)> = Vec::new();
+    let mut prev: Vec<(&'static str, Vec<u8>)> = Vec::new();
+    for (name, _) in PACKAGE_FILES {
+        let cur = fat.read_file(&alloc::format!("{}/{}", FOLDER, name), 256 << 20).ok();
+        if names.iter().any(|n| n == name) {
+            let p = fat
+                .read_file(&alloc::format!("{}/{}{}", FOLDER, PREV, name), 256 << 20)
+                .map_err(|e| alloc::format!("{}{}: {}", PREV, name, e))?;
+            prev.push((name, p));
+        }
+        if let Some(c) = cur {
+            now.push((name, c));
+        }
+    }
+    // The set after the swap.
+    let after: Vec<(&str, Bytes, bool)> = now
+        .iter()
+        .map(|(n, b)| {
+            let b = prev.iter().find(|p| p.0 == *n).map_or(&b[..], |p| &p.1[..]);
+            (*n, Bytes::Borrowed(b), true)
+        })
+        .collect();
+    check_set(&after).map_err(|e| alloc::format!("the earlier version is not whole: {}", e))?;
+    let mut out = String::new();
+    let was = note.lines().next().unwrap_or("the earlier version");
+    let _ = writeln!(out, "Going back to: {}", was);
+    let current_note = fat
+        .read_file("EFI/neo/update.txt", 4096)
+        .ok()
+        .and_then(|b| String::from_utf8(b).ok())
+        .and_then(|t| t.lines().next().map(String::from))
+        .unwrap_or_else(|| String::from("Neo Boing Platinum OS as first installed"));
+    blockdev::install_allow(dev, &[(esp.start, esp.start + esp.len)]);
+    let result = (|| -> Result<(), String> {
+        let mut new_prev_note = String::new();
+        let _ = writeln!(new_prev_note, "{}", current_note);
+        for (name, p) in &prev {
+            let cur = now.iter().find(|c| c.0 == *name).map(|c| &c.1[..]);
+            if let Some(c) = cur {
+                fat.write_file(&alloc::format!("{}/{}{}", FOLDER, PREV, name), c)
+                    .map_err(|e| alloc::format!("{}: {}", name, e))?;
+                let _ = writeln!(new_prev_note, "{} {}", name, hex(&crate::syscheck::sha256(c)));
+            }
+            fat.write_file(&alloc::format!("{}/{}", FOLDER, name), p).map_err(|e| alloc::format!("{}: {}", name, e))?;
+            let _ = writeln!(out, "  {} ({} KiB) back", name, p.len() / 1024);
+        }
+        fat.write_file(PREV_NOTE, new_prev_note.as_bytes()).map_err(String::from)?;
+        let mut upd = String::new();
+        let _ = writeln!(upd, "{} (INSTALL BACK, step 342)", was);
+        fat.write_file("EFI/neo/update.txt", upd.as_bytes()).map_err(String::from)?;
+        blockdev::forget(dev);
+        let fat = Fat::mount(esp).map_err(String::from)?;
+        for (name, p) in &prev {
+            let back = fat.read_file(&alloc::format!("{}/{}", FOLDER, name), p.len() + 1).map_err(String::from)?;
+            if crate::syscheck::sha256(&back) != crate::syscheck::sha256(p) {
+                return Err(alloc::format!("read back: {} differs", name));
+            }
+        }
+        Ok(())
+    })();
+    blockdev::install_allow(dev, &[]);
+    result?;
+    let _ = writeln!(out, "Read back: every file's SHA-256 matches.");
+    let _ = writeln!(
+        out,
+        "Neo on {} is back at the earlier version; the newer one is kept, INSTALL BACK {} goes forward again. Restart to use it.",
+        disk, disk
+    );
+    Ok(out)
+}
+
+/// `renewal [sr|en]` (step 279, Renewal the Grunch way): what an update
+/// file on a stick would bring, before anything is written. The installed
+/// version, the new one, *What is new* (NEWS.sr or NEWS.en in the file,
+/// grouped System, Programs, Drivers), what changes and how much travels,
+/// and whether there is an earlier version to go back to. Lines start
+/// with a tag for Neo DOS: `v` the versions, `n` news, `f` files, `k` kept.
+fn renewal(words: &[&str]) -> Result<String, String> {
+    let sr = words.first().is_some_and(|w| w.eq_ignore_ascii_case("sr"));
+    let mut out = String::new();
+    let disk = installed_disk();
+    let esp = disk.as_deref().map(open_esp);
+    let installed = match &esp {
+        Some(Ok((_, _, fat))) => fat
+            .read_file("EFI/neo/update.txt", 4096)
+            .ok()
+            .and_then(|b| String::from_utf8(b).ok())
+            .and_then(|t| t.lines().next().map(String::from))
+            .unwrap_or_else(|| String::from("as first installed")),
+        _ => String::from("-"),
+    };
+    let _ = writeln!(out, "v disk {}", disk.as_deref().unwrap_or("-"));
+    let _ = writeln!(out, "v installed {}", installed);
+    let _ = writeln!(out, "v running {} {}", crate::RELEASE, env!("NBPOS_COMMIT"));
+    if let Some(Ok((_, _, fat))) = &esp {
+        let (names, note) = prev_files(fat);
+        if !names.is_empty() {
+            let _ = writeln!(out, "k {} ({})", note.lines().next().unwrap_or("-"), names.join(", "));
+        }
+    }
+    let Some(spec) = update_file_on_stick() else {
+        let _ = writeln!(out, "v file -");
+        return Ok(out);
+    };
+    let (data, version) = read_package(&spec)?;
+    let tar = crate::bootfs::BootFs::new(&data).map_err(String::from)?;
+    let _ = writeln!(out, "v file {} {} KiB", spec, data.len() / 1024);
+    let _ = writeln!(out, "v new {}", if version.is_empty() { "-" } else { version.as_str() });
+    let news = tar.find(if sr { "NEWS.sr" } else { "NEWS.en" }).or_else(|| tar.find("NEWS.en"));
+    if let Some(t) = news.and_then(|n| core::str::from_utf8(n).ok()) {
+        for l in t.lines().take(40) {
+            let _ = writeln!(out, "n {}", l);
+        }
+    }
+    if let Some(Ok((_, _, fat))) = &esp {
+        let (files, deltas) = package_files(&tar, fat)?;
+        check_set(&files).map_err(|e| alloc::format!("{}: {}", spec, e))?;
+        for (name, data, _) in &files {
+            let old = fat.read_file(&alloc::format!("{}/{}", FOLDER, name), 256 << 20).ok();
+            let same = old.is_some_and(|o| crate::syscheck::sha256(&o) == crate::syscheck::sha256(data));
+            let delta = deltas.iter().find(|d| d.0 == *name);
+            let _ = writeln!(
+                out,
+                "f {} {} {} {}",
+                name,
+                if same { "same" } else { "changes" },
+                data.len().div_ceil(1024),
+                delta.map_or(0, |d| d.1.div_ceil(1024))
+            );
+        }
+    }
     Ok(out)
 }
 
@@ -1130,8 +1454,10 @@ pub fn run(args: &str) -> String {
         Some("whole") => install_whole(&words[1..]),
         Some("update") => install_update(&words[1..]),
         Some("undo") => install_undo(&words[1..]),
+        Some("back") => install_back(&words[1..]),
+        Some("renewal") => renewal(&words[1..]),
         Some("check") | None => Ok(install_check()),
-        _ => Err(String::from("install: do, whole, update, undo or check")),
+        _ => Err(String::from("install: do, whole, update, back, renewal, undo or check")),
     };
     match r {
         Ok(t) => t,

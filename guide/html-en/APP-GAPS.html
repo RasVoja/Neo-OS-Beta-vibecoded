@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How we close the gaps of the programs we ship</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="how-we-close-the-gaps-of-the-programs-we-ship">How we close the
+gaps of the programs we ship</h1>
+<p><strong>English</strong> · <a href="../html-sr/APP-GAPS.sr.html">Srpski</a> ·
+Added 16 December 2026</p>
+<p>The owner asked (16 December 2026) how to improve on the weak points
+of the programs we ship, with a comparison table of GIMP, Inkscape and
+Kdenlive against Adobe Photoshop, Illustrator, Premiere Pro and DaVinci
+Resolve. The owner said <strong>"Da"</strong> on 17 December 2026: the
+steps in section 5 (<strong>841 to 851</strong>) are in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. Docs only, nothing is coded
+yet.</p>
+<p>The project rules hold here too: <strong>features go into existing
+programs</strong> (NeoPhoto, NeoFilm, Album, Quill), no new
+applications; every idea has <em>Inspired by</em>; every AI help is
+<strong>local, offline and off until you turn it on</strong>, with no
+company cloud AI; fixes go back to the authors (upstream, steps 787 and
+788).</p>
+<h2 id="1-what-we-ship-and-where-it-stands-today">1. What we ship and
+where it stands today</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Neo name</th>
+<th>Based on</th>
+<th>Newest version (checked 16 Dec 2026)</th>
+<th>Already planned here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NeoPhoto</strong> (photos)</td>
+<td>GIMP</td>
+<td>3.2 (March 2026): non-destructive layers, vector and link layers,
+RAW through ART</td>
+<td>723 to 727 look in 1.0, 728 native look in 1.1, 732 newest
+packages</td>
+</tr>
+<tr class="even">
+<td><strong>NeoPhoto</strong> (drawing and design)</td>
+<td>Inkscape</td>
+<td>1.4.x; 1.5 in alpha (GTK4, tabs, new CapyPDF export)</td>
+<td>same</td>
+</tr>
+<tr class="odd">
+<td><strong>NeoFilm</strong></td>
+<td>Kdenlive</td>
+<td>25.12; 26.04 and a plan for 10/12-bit colour, OpenFX, a
+dopesheet</td>
+<td>286 to 291 (codecs, hardware encoding, proxies, <em>Convert
+to…</em>)</td>
+</tr>
+<tr class="even">
+<td><strong>Album</strong></td>
+<td>gThumb</td>
+<td>—</td>
+<td>723 to 727</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-the-gaps-in-the-table-and-how-we-close-them">2. The gaps in
+the table and how we close them</h2>
+<p>Four kinds of answer: <strong>(A)</strong> ship and tune what already
+exists as free software, inside the same Neo program;
+<strong>(B)</strong> add a Neo service shared by all programs;
+<strong>(C)</strong> send a fix to the authors; <strong>(D)</strong> say
+honestly where we do not reach.</p>
+<h3 id="21-neophoto-against-photoshop">2.1 NeoPhoto against
+Photoshop</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Gap</th>
+<th>Answer</th>
+<th>Kind</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>AI tools</strong> (Generative Fill, Content-Aware Fill)</td>
+<td>First <strong>without AI</strong>: <em>Smart repair</em> (Heal
+Selection from Resynthesizer, G'MIC inpaint) in the Filters menu. Then
+<strong>local AI</strong> through the Neo Neural API (846 below): object
+removal (LaMa), background removal, upscaling; the model is on disk,
+nothing goes to the network. Real <em>generative</em> fill only in 1.2,
+off, after the model's licence is checked</td>
+<td>A + B</td>
+<td>Resynthesizer (Paul Harrison, 2000); Content-Aware Fill (Adobe,
+Photoshop CS5, 2010); LaMa (Samsung AI, 2021)</td>
+</tr>
+<tr class="even">
+<td><strong>RAW photos</strong></td>
+<td>GIMP 3.2 already opens RAW through darktable, RawTherapee or ART. We
+ship <strong>darktable</strong> as the <em>Develop RAW</em> room of
+NeoPhoto, picked by itself; Album shows RAW thumbnails (LibRaw)</td>
+<td>A</td>
+<td>Lightroom (Adobe, 2007); darktable (2009)</td>
+</tr>
+<tr class="odd">
+<td><strong>Full CMYK print workflow</strong></td>
+<td>GIMP 3.x has a CMYK picker, soft proofing and total ink coverage; a
+print-shop-ready export is missing. One Neo service,
+<code>neo-print.library</code> (CapyPDF + LittleCMS): <strong>PDF/X-4
+and CMYK TIFF</strong> from NeoPhoto, Quill and Album, with the profiles
+print shops ask for</td>
+<td>B + C</td>
+<td>PDF/X (ISO 15930, 2001); Scribus print export (2003); CapyPDF (Jussi
+Pakkanen, 2022)</td>
+</tr>
+<tr class="even">
+<td><strong>Speed on large files</strong></td>
+<td>A Neo profile (part of 727) sets the tile cache and threads by RAM
+and cores (on the WRX80 with 64 GB the cache can be large), swap on
+NVMe; measured with <code>BENCH</code> (662). <strong>(D)</strong> For
+huge PSD files Photoshop stays faster</td>
+<td>A + D</td>
+<td>GEGL (GIMP, 2000s); Photoshop scratch disk (1990)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-neophoto-design-against-illustrator">2.2 NeoPhoto (design)
+against Illustrator</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Gap</th>
+<th>Answer</th>
+<th>Kind</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Advanced OpenType typography</strong></td>
+<td>Inkscape has an OpenType features tab and variable fonts; we add a
+Neo font preview with features (ligatures, small caps, figures) and,
+above all, <strong>correct Serbian Cyrillic</strong>: the italic forms
+of б, г, д, п, т (OpenType <code>locl</code> for Serbian) appear only
+when the text language is <code>sr</code>. Neo sets it by itself in
+Inkscape, GIMP, Quill and NeoFilm titles, and sends fixes to the
+authors</td>
+<td>B + C</td>
+<td>OpenType <code>locl</code> (Microsoft and Adobe, 1996 to 2000); Font
+Book (Apple, 2003)</td>
+</tr>
+<tr class="even">
+<td><strong>Ready print presets (CMYK/PDF)</strong></td>
+<td>The same <code>neo-print.library</code>; presets <em>Print shop
+(PDF/X-4)</em>, <em>Home printer</em>, <em>Web</em>; Inkscape 1.5 is
+moving to CapyPDF already, so this goes their way</td>
+<td>B + C</td>
+<td>Adobe PDF presets (Acrobat, 1990s)</td>
+</tr>
+<tr class="odd">
+<td><strong>Large-canvas speed</strong></td>
+<td>Neo profile: rendering threads, cache, a <em>Quick view</em> switch
+(outlines without filters) on the program's Bar; 1.5 brings GTK4.
+<strong>(D)</strong> With thousands of objects Illustrator is still
+faster</td>
+<td>A + D</td>
+<td>Outline mode (Illustrator, 1987)</td>
+</tr>
+<tr class="even">
+<td><strong>Creative Cloud linking</strong></td>
+<td>No cloud: <strong>shared libraries</strong> of colours, symbols,
+brushes and fonts in <code>WORK:Libraries/</code>, the same in NeoPhoto,
+NeoFilm and Quill; between your own computers through Syncthing (no
+account)</td>
+<td>B</td>
+<td>CC Libraries (Adobe, 2014); Syncthing (2013)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-neofilm-against-premiere-pro-and-davinci-resolve">2.3 NeoFilm
+against Premiere Pro and DaVinci Resolve</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Gap</th>
+<th>Answer</th>
+<th>Kind</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>GPU effects and rendering</strong></td>
+<td>Hardware encode and decode are already planned (287), proxies (288)
+keep it smooth. GPU effects go on only when the MLT/OpenFX path is
+stable; until then effects on the processor, on all cores (658).
+<strong>(D)</strong> Resolve is far ahead on the GPU</td>
+<td>A + D</td>
+<td>Mercury Playback Engine (Adobe, 2010)</td>
+</tr>
+<tr class="even">
+<td><strong>Deep colour grading</strong></td>
+<td>A <em>Colour</em> workspace in NeoFilm: vectorscope, waveform and
+histogram side by side, curves, 3D LUTs, a pack of open LUTs; 10/12-bit
+colour as soon as it reaches Kdenlive (their 2026 plan)</td>
+<td>A + C</td>
+<td>DaVinci Resolve colour page (Blackmagic, 2004 as its own
+system)</td>
+</tr>
+<tr class="odd">
+<td><strong>Stability</strong></td>
+<td>Here Kdenlive does not run on Windows but in the Linux box, where it
+is most stable. We add: project autosave, a Time Traveller snapshot of
+the project before export, the Grim Reaper stops only the failing
+program, a crash report goes to the authors only if you choose so</td>
+<td>A + B</td>
+<td>Guru Meditation (Amiga, 1985); Premiere auto-save (Adobe)</td>
+</tr>
+<tr class="even">
+<td><strong>Motion graphics</strong></td>
+<td><strong>Glaxnimate</strong> (KDE, for animated clips, Kdenlive
+already calls it) ships inside NeoFilm; Serbian title templates in Latin
+and Cyrillic; Natron for compositing as an optional pro package</td>
+<td>A</td>
+<td>After Effects (1993); Glaxnimate (2020)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-gaps-not-in-the-table-that-users-feel-on-day-one">2.4 Gaps
+not in the table that users feel on day one</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Gap</th>
+<th>Answer</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Adobe habits</strong></td>
+<td><em>Shortcuts like Photoshop / Illustrator / Premiere</em> (one
+switch), a glossary of menu names, <em>If you are coming from Adobe</em>
+pages in COMING-FROM</td>
+<td>Keymaps in Kdenlive and Blender; Help Viewer (Apple)</td>
+</tr>
+<tr class="even">
+<td><strong>Files from other programs</strong></td>
+<td>PSD (layers) in NeoPhoto, AI/PDF in Inkscape, edits from Premiere
+and Resolve through OpenTimelineIO, FCPXML or XML where Kdenlive reads
+them (<strong>to be checked</strong> which formats work in 25.12)</td>
+<td>OpenTimelineIO (Pixar, 2017)</td>
+</tr>
+<tr class="odd">
+<td><strong>Three windows instead of one program</strong></td>
+<td>Already planned: Neo frame, menus on top, Neo file dialog (723 to
+727); here only a shared recent-files list and <em>Open in…</em> between
+them</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-serbian-angle">3. Serbian angle</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Why it is Serbian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correct Serbian Cyrillic italic forms everywhere (OpenType
+<code>locl</code>)</td>
+<td>Russian italics are the default in most fonts; a Serbian reader sees
+it at once. First line of the test list for every font and every
+program</td>
+</tr>
+<tr class="even">
+<td>Presets for print shops in Serbia</td>
+<td>The usual ISO Coated v2 (FOGRA39) profile and PDF/X-4, Cyrillic
+fonts always embedded; <strong>to be checked</strong> with two print
+shops</td>
+</tr>
+<tr class="odd">
+<td>Title templates in NeoFilm</td>
+<td><em>News</em>, <em>Wedding</em>, <em>Slava</em>, <em>School
+show</em>, Cyrillic and Latin</td>
+</tr>
+<tr class="even">
+<td>An open LUT pack <em>Belgrade '85</em></td>
+<td>Warm tones of old film, a nod to Yugoslav cinema of the
+eighties</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-what-we-honestly-do-not-promise">4. What we honestly do not
+promise</h2>
+<ul>
+<li>That NeoPhoto or NeoFilm will be <strong>the same</strong> as
+Photoshop, Illustrator, Premiere or Resolve. The goal: everything a home
+user, a school and a small studio do, with no subscription and no
+cloud.</li>
+<li>Generative AI in 1.0. It comes in 1.2 at the earliest, off, with an
+open model whose licence we have checked.</li>
+<li>Dates we do not control: 10-bit colour in Kdenlive and
+colour-managed PDF in Inkscape depend on those programs' authors; we
+help, test and send fixes.</li>
+</ul>
+<h2 id="5-steps-841-to-851-in-the-roadmap-since-17-december-2026">5.
+Steps 841 to 851 (in the roadmap since 17 December 2026)</h2>
+<p>Numbers 832 to 840 are the advanced hardware proposal (<a
+href="FUTURE-READY.html">FUTURE-READY.md</a>), so this one starts at
+<strong>841</strong>. Every item has a place in the program's menu and
+in the pull-down menu.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>Estimate</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>841</td>
+<td><em>Smart repair</em> without AI in NeoPhoto (Resynthesizer, G'MIC),
+Filters › Smart repair</td>
+<td>1.0, with 727</td>
+<td>0.6 pm</td>
+<td>Resynthesizer (2000); Content-Aware Fill (2010)</td>
+</tr>
+<tr class="even">
+<td>842</td>
+<td><em>Develop RAW</em>: darktable as NeoPhoto's RAW room, RAW
+thumbnails in Album (LibRaw), File › Develop RAW</td>
+<td>1.1</td>
+<td>1.2 pm</td>
+<td>Lightroom (2007); darktable (2009)</td>
+</tr>
+<tr class="odd">
+<td>843</td>
+<td><code>neo-print.library</code> (CapyPDF + LittleCMS): PDF/X-4 and
+CMYK TIFF from NeoPhoto, Quill and Album, print shop presets, File ›
+Prepare for print; Neo DOS <code>PRINTREADY</code></td>
+<td>1.1</td>
+<td>3 pm</td>
+<td>PDF/X (2001); Scribus (2003)</td>
+</tr>
+<tr class="even">
+<td>844</td>
+<td>Typography: OpenType feature preview, text language <code>sr</code>
+set by itself, correct Serbian italics in every program, fixes to the
+authors</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>OpenType (1996); Font Book (2003)</td>
+</tr>
+<tr class="odd">
+<td>845</td>
+<td>Neo speed profiles for GIMP, Inkscape and Kdenlive by RAM, cores and
+GPU class, measured with <code>BENCH</code>; <em>Quick view</em> for a
+large canvas</td>
+<td>1.0, with 727</td>
+<td>0.8 pm</td>
+<td>Photoshop Performance prefs (Adobe)</td>
+</tr>
+<tr class="even">
+<td>846</td>
+<td>Local AI in NeoPhoto and NeoFilm: object and background removal,
+upscaling, subtitles from speech (Whisper, Kdenlive already has it); all
+off until you turn it on; generative fill in 1.2</td>
+<td>1.1 (+1.2)</td>
+<td>3 pm</td>
+<td>Core ML (2017); LaMa (2021)</td>
+</tr>
+<tr class="odd">
+<td>847</td>
+<td><em>Colour</em> workspace in NeoFilm: scopes, curves, 3D LUTs, an
+open LUT pack and <em>Belgrade '85</em>; 10-bit when it arrives</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>DaVinci Resolve (2004)</td>
+</tr>
+<tr class="even">
+<td>848</td>
+<td>Motion graphics: Glaxnimate in NeoFilm, Serbian title templates;
+Natron as an optional pro package</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>After Effects (1993)</td>
+</tr>
+<tr class="odd">
+<td>849</td>
+<td>Shared libraries of colours, symbols, brushes and fonts
+(<code>WORK:Libraries/</code>), Syncthing between your computers</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>CC Libraries (2014)</td>
+</tr>
+<tr class="even">
+<td>850</td>
+<td><em>Coming from Adobe</em>: shortcuts, menu glossary, import of PSD,
+AI/PDF and edits (OpenTimelineIO); pages in COMING-FROM</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>OpenTimelineIO (2017)</td>
+</tr>
+<tr class="odd">
+<td>851</td>
+<td>A gap table per release: after every new GIMP, Inkscape and Kdenlive
+(732) this page is refreshed, fixes go to the authors (787, 788)</td>
+<td>1.1, ongoing</td>
+<td>1 pm</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about 17 pm</strong> (1.0: 1.4; 1.1: about 15.5; part of 846
+in 1.2)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-decisions-taken-with-the-da-17-december-2026-as-proposed">6.
+Decisions (taken with the "Da", 17 December 2026, as proposed)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Steps 841 to 851 into the roadmap?</td>
+<td>Yes; 841 and 845 in 1.0 with 727, the rest in 1.1</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>darktable as the RAW room (a big program, but the best open one) or
+the lighter ART/RawTherapee?</td>
+<td>darktable, with ART as the fallback</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Natron and Blender as optional pro packages in NeoFilm?</td>
+<td>Natron yes, Blender later (large)</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Serbian print shops: do you have one or two we could send a test
+PDF/X to?</td>
+<td>If yes, give the name; we send only when you say so</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources</h2>
+<p><a href="https://www.gimp.org/release-notes/gimp-3.2.html">GIMP 3.2
+release notes</a> · <a
+href="https://wiki.inkscape.org/wiki/Release_notes/1.5">Inkscape 1.5
+release notes (in development)</a> · <a
+href="https://wiki.inkscape.org/wiki/Color_Management_Planning">Inkscape
+colour management planning</a> · <a
+href="https://planet.kde.org/kdenlive-2026-04-18-state-of-kdenlive-2026/">State
+of Kdenlive 2026</a> · <a
+href="https://kdenlive.org/news/releases/25.12.0">Kdenlive 25.12</a></p>
+</body>
+</html>

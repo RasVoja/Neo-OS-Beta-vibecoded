@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Giving back to free software: the upstream way (steps 787 and
+788)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="giving-back-to-free-software-the-upstream-way-steps-787-and-788">Giving
+back to free software: the upstream way (steps 787 and 788)</h1>
+<p><em>Serbian version: <a
+href="../html-sr/UPSTREAM.sr.html">UPSTREAM.sr.md</a></em></p>
+<p>The owner decided (16 December 2026): <em>"put it in the promo, in
+the tasks, and upstream as a standard feature of the OS whenever FLOSS
+software is extended"</em>. So whenever Neo Boing Platinum OS adds
+something to a free program it ships, the work follows one fixed order,
+and the user can see it in the system. Docs only, nothing is coded.</p>
+<h2 id="the-rule-in-three-steps">The rule in three steps</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>What Neo does</th>
+<th>When</th>
+<th>What stays in Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Neo add-ons and services first</strong>: plug-ins,
+extensions, presets, palettes, templates, and Neo services the program
+already talks to (portals, D-Bus, thumbnailers). The program's own code
+is not touched</td>
+<td>always first, from 1.0</td>
+<td>the add-on, in a Neo package</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>A patch upstream after that</strong>: what cannot be done
+through an add-on goes to the program's own project as a merge request,
+with a test and a description in English</td>
+<td>when an add-on is not enough, from 1.1</td>
+<td>nothing, once upstream accepts it</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>A fork only if upstream refuses</strong>: a small public Neo
+branch with only the refused change, rebased on every upstream release,
+with the reason written down</td>
+<td>only after a clear no</td>
+<td>the smallest change, kept public</td>
+</tr>
+</tbody>
+</table>
+<p>Every change has one line in the public <strong>upstream
+list</strong> (<code>docs/upstream/LIST.md</code>, made when step 787 is
+coded): program, change, kind (add-on, patch, fork), link, status
+(<em>in Neo</em>, <em>sent</em>, <em>accepted</em>, <em>refused</em>),
+date. A patch that upstream accepts is removed from Neo with the next
+upstream release.</p>
+<p>Licences: add-ons and patches carry the program's own licence (GIMP
+and Inkscape GPLv3 or later, Kdenlive GPLv2 or later, MLT LGPL) and
+credit their authors; Neo's own code stays GPLv3.</p>
+<h2 id="general-and-automatic-the-owner-17-december-2026">General and
+automatic (the owner, 17 December 2026)</h2>
+<p>The upstream way is <strong>a general rule for every Neo contribution
+to any free program</strong>, not a decision per program. It applies by
+itself: every roadmap step that adds to, fixes or translates a free
+program gets the three-step order above and a line on the upstream list
+<strong>without a separate decision</strong>. GIMP, Inkscape, Kdenlive
+and Audacity are only the first examples. When a step is coded, its
+upstream line is part of <em>done</em>, the same as its SR and EN
+docs.</p>
+<h2 id="our-programs-not-the-plain-ones">Our programs, not the plain
+ones</h2>
+<p>Where Neo has its own modified program, <strong>Neo offers only its
+own version</strong>. The Treasury, the Installer (<em>What to
+install</em>), the start menu and the promo do not offer the plain
+upstream program next to it (no plain GIMP beside NeoPhoto, no plain
+Audacity beside Wave). Every Neo program still says what it is built on
+(the APP-NAMES rule: splash, About, Help) and thanks its authors. Until
+a Neo version is coded, the upstream program may run in the Linux box,
+marked <em>temporary</em>. Anyone can still install anything from
+Flathub in the Linux box themselves; Neo simply does not put it on the
+shelf.</p>
+<p><strong>What is new, and why it is easier (to stress in docs and
+promo):</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Neo program</th>
+<th>Built on</th>
+<th>What Neo adds</th>
+<th>Why it is easier to use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NeoPhoto</strong></td>
+<td>GIMP and Inkscape</td>
+<td>raster and vector in one program, <em>Save for Neo</em>, smart
+repair (841), theme palettes, correct Serbian Cyrillic italics</td>
+<td>one place for photos and drawings, no choosing between two
+programs</td>
+</tr>
+<tr class="even">
+<td><strong>NeoFilm</strong></td>
+<td>Kdenlive and MLT</td>
+<td>proxies made in the background, FFV1 master, AV1 on the graphics
+card, Neo export profiles</td>
+<td>4K editing on an ordinary PC, export in one click</td>
+</tr>
+<tr class="odd">
+<td><strong>Wave / Talas</strong></td>
+<td>Audacity</td>
+<td>a mode of Gramophone, live effect preview, loudness to EBU R128,
+regions to files, sharing between modes</td>
+<td>fix a recording without leaving the music program</td>
+</tr>
+<tr class="even">
+<td><strong>Voyager / Putnik</strong></td>
+<td>WebKit</td>
+<td>engine per site, Shield on from the start, page in Cyrillic or
+Latin, Mojeek without AI, Retro view (877)</td>
+<td>calm, private browsing with no setup</td>
+</tr>
+<tr class="odd">
+<td><strong>Gramophone / Gramofon</strong></td>
+<td>HippoPlayer, libopenmpt, Hydrogen, projectM</td>
+<td>Library, Disc, Production and Edit in one window, Amiga and chip
+formats, theme skins</td>
+<td>all music work in one place</td>
+</tr>
+<tr class="even">
+<td><strong>Quill / Pero</strong></td>
+<td>LibreOffice Writer core</td>
+<td>plain text, Markdown and HTML modes, send as mail</td>
+<td>write and send without format worries</td>
+</tr>
+<tr class="odd">
+<td><strong>Album</strong></td>
+<td>gThumb</td>
+<td>Neo Kit interface, Smart Drop, camera import (738)</td>
+<td>photos sorted with no setup</td>
+</tr>
+<tr class="even">
+<td><strong>Cabinet / Ormar</strong></td>
+<td>Haiku Tracker, libarchive</td>
+<td>two panels, archives and discs as folders, <code>UDF:</code>
+(869)</td>
+<td>one file manager for disks, discs, phones and archives</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Promo line:</strong> <em>Not a bundle of other people's
+programs: Neo programs built on free software, made easier, with what we
+improve sent back.</em> SR: <em>Nije paket tuđih programa: Neo programi
+na slobodnom softveru, olakšani, a ono što poboljšamo vraćamo.</em></p>
+<h2 id="the-first-three-programs">The first three programs</h2>
+<p>No new program: everything lives inside NeoPhoto, NeoFilm and the
+Linux box (the rule <em>more in each program</em>).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Program in Neo</th>
+<th>Upstream</th>
+<th>Neo add-ons and services (step 787, 1.0)</th>
+<th>Patches upstream (step 788, 1.1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NeoPhoto</strong> (raster)</td>
+<td>GIMP 3</td>
+<td>Python plug-ins: <em>Save for Neo</em> (export presets for desk
+pictures, icons and thumbnails), the Neo colour profile, a palette
+(<code>.gpl</code>) for every Neo theme, Neo brushes and templates (A4
+letter, poster, Dijana stickers)</td>
+<td>what the test sheet of step 727 finds that only GIMP can fix: theme
+hooks, portal file dialog details, Serbian text</td>
+</tr>
+<tr class="even">
+<td><strong>NeoPhoto</strong> (vector, the Inkscape part)</td>
+<td>Inkscape 1.x</td>
+<td>extensions (<code>.inx</code> with Python): export to the Neo icon
+set (step 225) in every size, theme palettes, templates, a Dijana symbol
+library</td>
+<td>the same as above for Inkscape</td>
+</tr>
+<tr class="odd">
+<td><strong>NeoFilm</strong></td>
+<td>Kdenlive over MLT</td>
+<td>render profiles for the Neo player and phones, effect and transition
+presets, title templates, LUTs per theme, a Neo keyboard scheme with the
+Win key, proxy settings of steps 286 to 291</td>
+<td>fixes found in steps 727 and 732, MLT fixes where they belong</td>
+</tr>
+<tr class="even">
+<td><strong>Wave</strong> (Gramophone's Edit mode, added 17 December
+2026, step 867)</td>
+<td>Audacity 3.x (GitHub, audacity/audacity)</td>
+<td>Nyquist plug-ins and macros: loudness presets (EBU R128, RTS,
+streaming, podcast), mastering chain presets, <em>Cut a cassette into
+songs</em>, Neo theme colours, the Win-key keyboard scheme; the Neo file
+dialog and menus through the services below</td>
+<td>spectral repair, regions export and loudness details that a plug-in
+cannot do, Amiga 8SVX import and export, Serbian Cyrillic and Latin
+translation fixes (to the Audacity translators)</td>
+</tr>
+</tbody>
+</table>
+<p>Services that all three use without a patch: the Neo file dialog
+through the xdg-desktop-portal (step 726), menus in the Neo menu bar
+through the D-Bus global menu (step 725), the Neo theme for GTK and Qt
+(step 723), Neo thumbnails (step 226).</p>
+<p>After these three the same way applies to <strong>every free program
+Neo adds or extends</strong> (gThumb for Album, the Open Games Pack,
+LibreOffice in 1.1, Linux box programs in step 750): it is a standard
+part of extending FLOSS software in Neo, not a one-off.</p>
+<h2 id="where-you-see-it-in-the-system">Where you see it in the
+system</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Help › Neo add-ons and upstream</strong> (pull-down item in
+NeoPhoto, NeoFilm and Album)</td>
+<td>which Neo add-ons this program has, and what was sent to its
+authors</td>
+</tr>
+<tr class="even">
+<td><strong>Treasury (the open-source program catalogue), the program
+card</strong></td>
+<td>a tab <em>Neo and upstream</em>: add-ons, sent patches, accepted
+patches, a fork if there is one, with links</td>
+</tr>
+<tr class="odd">
+<td><strong>Start menu › System › Giving back</strong></td>
+<td>the whole upstream list, sorted by program</td>
+</tr>
+<tr class="even">
+<td><strong>Neo DOS</strong></td>
+<td><code>UPSTREAM</code> (the list), <code>UPSTREAM gimp</code> (one
+program), <code>UPSTREAM STATUS</code> (sent, accepted, refused)</td>
+</tr>
+<tr class="odd">
+<td><strong>About</strong> of every program</td>
+<td><em>Built on GIMP 3 (GPLv3), Neo add-ons: 6, accepted upstream:
+2</em> and thanks to the authors</td>
+</tr>
+</tbody>
+</table>
+<h2 id="steps">Steps</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>787</strong></td>
+<td><strong>Neo add-ons first and the upstream list</strong>: the
+add-ons and services above for GIMP, Inkscape and Kdenlive, the public
+upstream list, the Treasury tab, the Help item, the start-menu entry,
+<code>UPSTREAM</code> in Neo DOS, and the rule written in CONTRIBUTING
+(add-on, then patch, then fork). Comes after 723 to 727</td>
+<td>1.0, group 2</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td><strong>788</strong></td>
+<td><strong>Patches upstream as a standard way</strong>: what add-ons
+cannot do goes to GIMP (GNOME GitLab), Inkscape (GitLab) and KDE Invent
+(Kdenlive) as merge requests with tests; Serbian translations to the
+translation teams; a fork only if refused, kept small and public;
+accepted patches leave Neo with the next upstream release; the same way
+for each new upstream release with step 732 and for every FLOSS program
+added later</td>
+<td>1.1</td>
+<td>2 pm</td>
+</tr>
+</tbody>
+</table>
+<p>Every new upstream release still gets its check of 20 to 40 hours per
+program (steps 727 and 732); step 788 only adds the sending back.</p>
+<h2 id="our-floss-contributions-in-one-list-for-docs-and-promo">Our
+FLOSS contributions, in one list (for docs and promo)</h2>
+<p>The owner asked (17 December 2026) that Neo's contributions to free
+software stand out in the docs and the promo. Every one of them goes by
+the same rule (add-on, then patch, then fork only if refused) and
+appears on the public upstream list once coded.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Upstream project</th>
+<th>What Neo gives back</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GIMP</td>
+<td>patches from the NeoPhoto test sheet, Serbian translations</td>
+<td>787, 788, 727, 732</td>
+</tr>
+<tr class="even">
+<td>Inkscape</td>
+<td>the same for vectors</td>
+<td>787, 788</td>
+</tr>
+<tr class="odd">
+<td>Kdenlive and MLT</td>
+<td>fixes from NeoFilm, Serbian translations</td>
+<td>787, 788</td>
+</tr>
+<tr class="even">
+<td><strong>Audacity</strong></td>
+<td>fixes from Wave (spectral repair, regions, loudness, 8SVX), Serbian
+translations</td>
+<td>867, 788</td>
+</tr>
+<tr class="odd">
+<td>AROS</td>
+<td>Serbian catalogs, <code>serbian.language</code>, keymaps</td>
+<td>810</td>
+</tr>
+<tr class="even">
+<td>GNOME and KDE translation teams</td>
+<td>Serbian Cyrillic and Latin</td>
+<td>788, 758</td>
+</tr>
+<tr class="odd">
+<td>Disc tools (libburnia, udftools, dvdisaster)</td>
+<td>fixes found while building the <code>UDF:</code> handler and disc
+checks</td>
+<td>869</td>
+</tr>
+<tr class="even">
+<td>NetSurf</td>
+<td>fixes found in Voyager's Retro view</td>
+<td>877</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Promo line:</strong> <em>Built on free software, giving back:
+GIMP, Inkscape, Kdenlive, Audacity, AROS and the Serbian
+translations.</em> A counter in Help › <em>Neo add-ons and upstream</em>
+and on the README shows sent and accepted patches when step 787 is
+coded.</p>
+<h2 id="serbian-angle">Serbian angle</h2>
+<p>The Serbian translations of GIMP, Inkscape and Kdenlive (Cyrillic
+<code>sr</code>, Latin <code>sr@latin</code>) that Neo checks for steps
+727 and 758 go back to the GNOME and KDE translation teams, so every
+Linux user in Serbia gets them, not only Neo users. Problems with
+Serbian Cyrillic letter forms (б, г, д, п, т in italics) are reported to
+the font and toolkit projects. Promo line: <em>Neo builds on free
+software and gives back, in Serbian too.</em></p>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Platform</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"Upstream first" foundation (stay close to upstream)</td>
+<td>Fedora</td>
+<td>2008, to be checked</td>
+</tr>
+<tr class="even">
+<td>DEP-3 patch tagging (Forwarded, Applied-Upstream)</td>
+<td>Debian</td>
+<td>2009</td>
+</tr>
+<tr class="odd">
+<td>Upstream first for kernel changes</td>
+<td>ChromeOS</td>
+<td>2010s, to be checked</td>
+</tr>
+<tr class="even">
+<td>GIMP plug-ins and Script-Fu</td>
+<td>GIMP</td>
+<td>1997</td>
+</tr>
+<tr class="odd">
+<td>Inkscape extensions</td>
+<td>Inkscape</td>
+<td>2000s, to be checked</td>
+</tr>
+<tr class="even">
+<td>MLT presets and Kdenlive render profiles</td>
+<td>KDE, MLT</td>
+<td>2000s, to be checked</td>
+</tr>
+<tr class="odd">
+<td>Ports that send fixes back to their authors</td>
+<td>MorphOS, Haiku</td>
+<td>2000s, to be checked</td>
+</tr>
+</tbody>
+</table>
+<h2 id="promo">Promo</h2>
+<ul>
+<li>Slogan: <em>Built on free software, giving back.</em> Serbian:
+<em>Gradimo na slobodnom softveru i vraćamo.</em></li>
+<li>Where: README (section <em>Built on open source</em>), the promo
+brochure, the loud 1.0 launch (FLOSS Reddit, Hacker News, OSNews), the
+<em>What 1.1 brings</em> page. Nothing is posted without the owner's
+go.</li>
+<li>Video and demo: a short scene <em>Help › Neo add-ons and
+upstream</em> and the Treasury tab, rendered at the next milestone, SR
+and EN.</li>
+</ul>
+</body>
+</html>
