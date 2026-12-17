@@ -1614,7 +1614,8 @@ expect "^Goodbye screens: off."
 expect "^Libraries (LIBS:, Settings › Libraries):"
 expect "^  neo-rt.library *0.0.1 *10 "
 expect "^  neo-gfx.library *0.0.1 *4 "
-expect "^  neo-guide.library (wizard.library): planned, step 852"
+expect "^  neo-guide.library *0.1.0 *1 "
+expect "^  neo-dos.library (dos.library): planned, step 859"
 expect "^Today every program carries its own copy ("
 expect "^Sharing would save about [1-9][0-9]* KB of code"
 expect "^neo-gfx.library 0.0.1 (also as: graphics.library)"
@@ -1630,6 +1631,49 @@ assert any(abs(x) > 1000 for x in left), "the left side is silent"
 assert all(abs(x) < 50 for x in right), "the right side played too"
 PY
 rm -f "$wav"
+# Steps 852 to 854: the guides of neo-guide.library. WIZARD lists them;
+# the sound guide at the Guide me level asks one question at a time,
+# refuses an answer that is not a choice, goes back with <, and as a dry
+# run (PRETEND) only tells its plan. Ask only what matters asks one
+# question of three; Expert takes everything on one line and runs it.
+fresh_disk
+input='wizard
+wizard zvuk pretend
+
+9
+2
+<
+1
+no
+wizard look level=essential pretend
+roots
+wizard language level=expert
+lang=en kbd=us
+wizard level expert
+wizard level
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD: exit status $status, expected 33"
+expect "^Guides (Tools › Guides…):"
+expect "^  sound *zvuk *Sound"
+expect "^Guide: Sound (Guide me)"
+expect "That is not one of the choices; type the word or its number."
+expect "^   = studio"
+expect "^   = everyday"
+expect "^  - The sound profile will be everyday; test sound: no."
+expect "^A dry run (PRETEND): nothing was changed."
+expect "^Guide: The desk's look (Ask only what matters)"
+expect "^  - The look will be roots, effects calm, goodbye screens on."
+expect "^Everything on one page (name=value, Enter = defaults):"
+expect "^  - The system's language will be en, the keyboard us."
+expect "^Doing: SETENV SAVE kbd us"
+expect "^Guide done: 2 commands."
+expect "^Saved wizlevel=expert to ENVARC:"
+expect "^Guide level: Expert"
+grep -q "^2\. Efekti\|^2\. Effects" "$log" && fail "Ask only what matters asked about the effects"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's

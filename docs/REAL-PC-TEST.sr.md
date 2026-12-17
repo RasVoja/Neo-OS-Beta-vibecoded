@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ax. Neo Vodič: vodiči, tri nivoa, proba (17. decembar 2026, koraci 852 do 854)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Traka menija › Neo › *Alati › Vodiči…* | Neo DOS pušta `WIZARD`: jezik, izgled, zvuk, instalacija i nivo |
+| 2 | `VODIC zvuk PRETEND`; Enter, `9`, `2`, `<`, `1`, `no` | `9` se odbija, `<` vraća jedno pitanje, pa *Plan:* i *Proba (PRETEND): ništa nije promenjeno.* |
+| 3 | `WIZARD look LEVEL=ESSENTIAL`, odgovor `roots` | Pita samo izgled; radni sto postaje Roots, efekti mirno, ekrani za rastanak uključeni |
+| 4 | `WIZARD language LEVEL=EXPERT`, odgovor `lang=sr kbd=sr` | Jedna strana sa dva pitanja; Neo DOS na srpskom, srpska tastatura |
+| 5 | `WIZARD LEVEL EXPERT`, restart, `WIZARD LEVEL` | *Ekspert* ostaje |
+| 6 | `PREFS FIND vodic` | *Vodiči (Vodi me) i njihov nivo* |
+
+Isto kao lista: 1) Alati › Vodiči…; 2) proba vodiča za zvuk sa pogrešnim odgovorom i nazad; 3) izgled na nivou Pitaj samo bitno; 4) jezik na nivou Ekspert; 5) nivo ostaje; 6) PREFS FIND.
+
 ## 4aw. Zvučne karte, ekrani za rastanak i LIBSTAT (17. decembar 2026, koraci 868, 875, 861)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.

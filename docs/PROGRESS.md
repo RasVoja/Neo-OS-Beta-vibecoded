@@ -3754,3 +3754,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Tested in QEMU (boot test: SOUND CARDS, SOUND TEST LEFT with the right side silent in the WAV, SOUND WHY, GOODBYE, LIBSTAT). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aw.
 - About 320 h (868 160, 875 80, 861 80).
 - Next free step number: 876 (steps 867 to 875 come from PR #248).
+
+## Neo Guide: engine, three levels, dry run (17 December 2026, steps 852 to 854)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 852 | **Guide engine** `neo-guide.library` (alias `wizard.library`), a library-shaped crate: a `.guide` text file (GUIDE, TITLE, ASK, PLAN, DO, UNDO; `{var}` answers, `{was:name}` the ENV value before, `[var=value]` conditions), checked answers (a choice by word or number), Back with `<`, stop with `x`. Neo DOS `WIZARD` (SR `VODIC`, `VODIČ`) lists the guides; four built in (language, look, sound, the Installer's first screens) and people's own in `DH0:guides/`. Menu bar › Neo › *Tools › Guides…*; Prefs › System › *Guides* | `user/neo-guide/`, `user/neodos/src/guide.rs` |
+| 853 | **Three levels**: *Guide me* (one question at a time), *Ask only what matters* (questions marked `matters`, the rest by default), *Expert* (every question on one page, answered as `name=value` on one line). `WIZARD LEVEL` keeps it in `ENVARC:wizlevel`; `LEVEL=` for one run | same |
+| 854 | **Plan in sentences and a dry run**: every guide tells its plan before doing anything; `PRETEND` (also `PROBA`, `TRY`) stops there | same |
+
+- Inspired by: the Amiga Installer (Commodore, AmigaOS 2.1, 1992: Novice, Average, Expert and *Pretend to install*), the Windows 95 wizards (Microsoft, 1995), wizard.library (HAAGE & PARTNER, Amiga, 1996).
+- A guide started from a script or a FOR has no one to ask, so every question takes its default. ENV: now holds 24 settings (was 8).
+- `LIBSTAT` lists neo-guide.library 0.1.0 with its program.
+- Tested in QEMU (boot test: WIZARD, the sound guide with a wrong answer, Back and PRETEND, Ask only what matters, Expert running SETENV SAVE, WIZARD LEVEL). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ax.
+- About 330 h (852 170, 853 80, 854 80).

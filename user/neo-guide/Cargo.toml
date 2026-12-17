@@ -1,0 +1,10 @@
+[package]
+name = "neo-guide"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-guide.library (alias wizard.library): the engine of Neo's guides (steps 852 to 858)"
+
+[lib]
+test = false
+bench = false
