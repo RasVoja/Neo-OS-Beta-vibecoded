@@ -25,6 +25,7 @@ No new program: everything lives inside NeoPhoto, NeoFilm and the Linux box (the
 | **NeoPhoto** (raster) | GIMP 3 | Python plug-ins: *Save for Neo* (export presets for desk pictures, icons and thumbnails), the Neo colour profile, a palette (`.gpl`) for every Neo theme, Neo brushes and templates (A4 letter, poster, Dijana stickers) | what the test sheet of step 727 finds that only GIMP can fix: theme hooks, portal file dialog details, Serbian text |
 | **NeoPhoto** (vector, the Inkscape part) | Inkscape 1.x | extensions (`.inx` with Python): export to the Neo icon set (step 225) in every size, theme palettes, templates, a Dijana symbol library | the same as above for Inkscape |
 | **NeoFilm** | Kdenlive over MLT | render profiles for the Neo player and phones, effect and transition presets, title templates, LUTs per theme, a Neo keyboard scheme with the Win key, proxy settings of steps 286 to 291 | fixes found in steps 727 and 732, MLT fixes where they belong |
+| **Wave** (Gramophone's Edit mode, added 17 December 2026, step 867) | Audacity 3.x (GitHub, audacity/audacity) | Nyquist plug-ins and macros: loudness presets (EBU R128, RTS, streaming, podcast), mastering chain presets, *Cut a cassette into songs*, Neo theme colours, the Win-key keyboard scheme; the Neo file dialog and menus through the services below | spectral repair, regions export and loudness details that a plug-in cannot do, Amiga 8SVX import and export, Serbian Cyrillic and Latin translation fixes (to the Audacity translators) |
 
 Services that all three use without a patch: the Neo file dialog through the xdg-desktop-portal (step 726), menus in the Neo menu bar through the D-Bus global menu (step 725), the Neo theme for GTK and Qt (step 723), Neo thumbnails (step 226).
 
@@ -48,6 +49,23 @@ After these three the same way applies to **every free program Neo adds or exten
 | **788** | **Patches upstream as a standard way**: what add-ons cannot do goes to GIMP (GNOME GitLab), Inkscape (GitLab) and KDE Invent (Kdenlive) as merge requests with tests; Serbian translations to the translation teams; a fork only if refused, kept small and public; accepted patches leave Neo with the next upstream release; the same way for each new upstream release with step 732 and for every FLOSS program added later | 1.1 | 2 pm |
 
 Every new upstream release still gets its check of 20 to 40 hours per program (steps 727 and 732); step 788 only adds the sending back.
+
+## Our FLOSS contributions, in one list (for docs and promo)
+
+The owner asked (17 December 2026) that Neo's contributions to free software stand out in the docs and the promo. Every one of them goes by the same rule (add-on, then patch, then fork only if refused) and appears on the public upstream list once coded.
+
+| Upstream project | What Neo gives back | Steps |
+| --- | --- | --- |
+| GIMP | patches from the NeoPhoto test sheet, Serbian translations | 787, 788, 727, 732 |
+| Inkscape | the same for vectors | 787, 788 |
+| Kdenlive and MLT | fixes from NeoFilm, Serbian translations | 787, 788 |
+| **Audacity** | fixes from Wave (spectral repair, regions, loudness, 8SVX), Serbian translations | 867, 788 |
+| AROS | Serbian catalogs, `serbian.language`, keymaps | 810 |
+| GNOME and KDE translation teams | Serbian Cyrillic and Latin | 788, 758 |
+| Disc tools (libburnia, udftools, dvdisaster) | fixes found while building the `UDF:` handler and disc checks | 869 |
+| NetSurf | fixes found in Voyager's Retro view | 877 |
+
+**Promo line:** *Built on free software, giving back: GIMP, Inkscape, Kdenlive, Audacity, AROS and the Serbian translations.* A counter in Help › *Neo add-ons and upstream* and on the README shows sent and accepted patches when step 787 is coded.
 
 ## Serbian angle
 

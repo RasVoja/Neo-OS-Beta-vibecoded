@@ -486,7 +486,8 @@ Standardna funkcija OS-a (vlasnik, 16. decembar 2026): kad god Neo dopunjuje slo
 | Korak | Šta | Verzija | Oko |
 | --- | --- | --- | --- |
 | 787 | Neo dodaci za GIMP i Inkscape (NeoPhoto) i Kdenlive (NeoFilm): dodaci, ekstenzije, šabloni, palete, predlošci; javni spisak za upstream, kartica *Neo i upstream* u Riznici, Pomoć › *Neo dodaci i upstream*, Start meni › Sistem › *Vraćamo zajednici*, Neo DOS `UPSTREAM` [lite] | 1.0 | 1,5 č-m |
-| 788 | Zakrpe upstream-u (GNOME GitLab, Inkscape GitLab, KDE Invent) za ono što dodaci ne mogu, srpski prevodi GNOME i KDE timovima, mali javni fork tek posle odbijanja; isti put za svaki FLOSS program koji Neo kasnije doda ili dopuni | 1.1 | 2 č-m |
+| 867 | Talas (Audacity) ide istim putem: prvo Nyquist dodaci i predlošci, pa zakrpe Audacity-ju na GitHub-u (dodato 17. decembra 2026); svi doprinosi na jednom spisku u [UPSTREAM.sr.md](UPSTREAM.sr.md) | 1.0 i 1.1 | u okviru 867 |
+| 788 | Zakrpe upstream-u (GNOME GitLab, Inkscape GitLab, KDE Invent, Audacity na GitHub-u) za ono što dodaci ne mogu, srpski prevodi GNOME i KDE timovima, mali javni fork tek posle odbijanja; isti put za svaki FLOSS program koji Neo kasnije doda ili dopuni | 1.1 | 2 č-m |
 
 Inspirisano sa: Fedora „upstream first“ (2008, za proveru), Debian DEP-3 (2009), GIMP dodaci i Script-Fu (1997), Inkscape ekstenzije (2000-e, za proveru), ChromeOS upstream first (2010-e, za proveru). Srpski aspekt: srpski prevodi na ćirilici i latinici stižu do svakog korisnika Linuksa u Srbiji, ne samo do korisnika Nea.
 

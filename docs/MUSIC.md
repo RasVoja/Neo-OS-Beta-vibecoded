@@ -144,6 +144,10 @@ Until now only Production had an exchange (M6: MIDI ports and a shared Stems fol
 
 Under it: one **shared clip list** (Gramophone › *Clips*, also a panel in every mode) holds the last 50 selections and files; dragging between modes and to other programs (NeoFilm, Quill, Letter) goes through the system Clips (steps 215 to 221) and Smart Drop. Files are never duplicated inside Gramophone: every mode points to the same file on disk, a copy is made only on *Save as* or on export. Neo DOS: `GRAMOPHONE SEND <file> TO EDIT|PRODUCTION|LIBRARY|DISC`.
 
+### Giving back to Audacity
+
+The same upstream rule as for GIMP, Inkscape and Kdenlive (steps 787 and 788, [UPSTREAM.md](UPSTREAM.md)): Neo add-ons for Audacity first (Nyquist plug-ins, macros, presets), what they cannot do goes to Audacity as a patch, a fork only if refused. Wave's About says *Built on Audacity (GPL), Neo add-ons: n, accepted upstream: n*.
+
 ### What we skip
 
 | Idea | Why |

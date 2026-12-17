@@ -144,6 +144,10 @@ Do sada je razmenu imala samo Produkcija (M6: MIDI portovi i zajednička Stems f
 
 Ispod svega: jedna **zajednička lista isečaka** (Gramofon › *Isečci*, i panel u svakom režimu) drži poslednjih 50 izbora i fajlova; prevlačenje između režima i u druge programe (NeoFilm, Pero, Pismo) ide kroz sistemske Isečke (koraci 215 do 221) i Smart Drop. Fajlovi se u Gramofonu nikad ne dupliraju: svaki režim pokazuje na isti fajl na disku, kopija nastaje samo na *Sačuvaj kao* ili pri izvozu. Neo DOS: `GRAMOPHONE SEND <fajl> TO EDIT|PRODUCTION|LIBRARY|DISC`.
 
+### Vraćamo Audacity-ju
+
+Isto pravilo upstream-a kao za GIMP, Inkscape i Kdenlive (koraci 787 i 788, [UPSTREAM.sr.md](UPSTREAM.sr.md)): prvo Neo dodaci za Audacity (Nyquist dodaci, makroi, predlošci), ono što oni ne mogu ide Audacity-ju kao zakrpa, fork samo ako odbiju. O programu u Talasu kaže *Napravljeno na Audacity-ju (GPL), Neo dodaci: n, prihvaćeno upstream: n*.
+
 ### Šta preskačemo
 
 | Ideja | Zašto |
