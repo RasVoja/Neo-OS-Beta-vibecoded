@@ -363,7 +363,8 @@ impl Nvme {
         let (admin, id, page) = guard.as_mut().ok_or("no admin queue")?;
         unsafe { (*page as *mut u8).write_bytes(0, 512) };
         // 128 dwords of page 2, for the whole controller.
-        let cmd = Command { dw0: ADMIN_GET_LOG, nsid: 0xFFFF_FFFF, prp1: *page, dw10: (127 << 16) | 2, ..Default::default() };
+        let cmd =
+            Command { dw0: ADMIN_GET_LOG, nsid: 0xFFFF_FFFF, prp1: *page, dw10: (127 << 16) | 2, ..Default::default() };
         run(self.regs, admin, id, cmd)?;
         let mut log = [0u8; 512];
         unsafe { core::ptr::copy_nonoverlapping(*page as *const u8, log.as_mut_ptr(), 512) };
