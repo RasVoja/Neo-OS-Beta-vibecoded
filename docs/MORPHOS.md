@@ -246,3 +246,13 @@ Inspired by: MorphOS 2.0 to 3.20 (2008 to 2025), AmigaDOS 3.1 `PATHPART`, `REQUE
 | 764 | `FILENOTE <file> "<note>"`, `FILENOTE <file>`, `FILENOTE <file> ""`, `FILENOTE LIST`, `FILENOTE FIND <word>`; `DIR` shows the note under its file; kept in `DH0:filenotes` | A real extended attribute in diskfs (the note does not follow a `COPY` or `RENAME` yet), the Note column and *Hidden files* in Cabinet Pro (not coded yet) |
 
 Inspired by: FILENOTE (AmigaDOS, 1985), Ambient's Comment column (MorphOS), the search of Windows Settings (2015) and macOS System Settings (2022). Test list: REAL-PC-TEST 4bi.
+
+## Code: steps 772, 763 and 765 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 772 | neo-zip.library (alias xadmaster.library): ZIP read (stored and deflate, CRC-32 checked), written (stored); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <folder/ or pattern>`; names cannot leave the folder | Archives shown as folders in Cabinet Pro and the Drawer, compressed writing, LhA, 7z, tar.gz; archives over 2 MB |
+| 763 | `DISKHEALTH`: the NVMe health log (temperature, life used, spare, hours, power cycles, unsafe shutdowns, media errors) and a verdict in plain words; the kernel keeps the admin queue for it (HW call 41) | SATA SMART through AHCI, the Caretaker's Disks page, the Lamp, the trend over time, `IMAGE WRITE` to a stick (writing to USB sticks needs the Installer's safety checks first) |
+| 765 | *Generalka* checks in CI: host tests that feed thousands of damaged inputs to every file reader Neo has in a library (ISO 9660/Joliet, ZIP and inflate, WAV header and markers, code pages); they found and fixed a crash on a too-short ISO directory record; `VER` names the release kind | Miri and sanitizers (need a nightly toolchain in CI), DOCX/XLSX/PNG/QOI readers (not coded yet), Renewal's label |
+
+Inspired by: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), smartmontools (2002), MorphOS 3.22 and Snow Leopard (fixes-only releases). Test list: REAL-PC-TEST 4bj.
