@@ -257,6 +257,8 @@ Help that teaches while you work, a short Help page in every program and a writt
 
 Anything that already exists as a mature open project is used as the foundation; only what is new is written from scratch, and changes go back upstream. Candidates include Genode on seL4, Linux driver code in isolated components, Btrfs and EROFS, Mesa, Smithay, the Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM and Rust.
 
+**Giving back is a standard feature of the OS** (16 December 2026): whenever Neo extends a free program it ships, the work goes in one order: **Neo add-ons and services first** (GIMP and Inkscape in NeoPhoto, Kdenlive in NeoFilm: plug-ins, extensions, presets, palettes), **a patch upstream after**, **a fork only if upstream refuses**. Every change is on a public upstream list, and you see it in the system: Help › *Neo add-ons and upstream*, a tab in the Treasury, Neo DOS `UPSTREAM`. Serbian translations go back to the GNOME and KDE teams too. *Built on free software, giving back.* Steps 787 (1.0) and 788 (1.1), [docs/UPSTREAM.md](docs/UPSTREAM.md).
+
 ## How to help
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md): what you need, how to build and run the boot tests, and the rules a change must keep. [docs/STARTER-TASKS.md](docs/STARTER-TASKS.md) lists twelve starter tasks, each with its test, and each is also an issue. Questions, ideas and comments on the specification are welcome as issues too.

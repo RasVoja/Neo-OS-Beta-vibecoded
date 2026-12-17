@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4au. Reči za prevod: tvoja odluka (16. decembar 2026, korak 758)
+
+Devet srpskih reči iz [TRANSLATION-REVIEW.sr.md](TRANSLATION-REVIEW.sr.md) koje čekaju tvoju odluku. Ništa nije promenjeno: pogledaj reč u Neo-u i u kolonu Rezultat upiši šta da ostane ili šta da bude. Radi u bilo kom ISO-u od S-165 dalje, sa jezikom `sr`. Traje oko 10 minuta. Prečice su već odlučene (16. decembar 2026): Win+L ostaje za izglede, zaključavanje ekrana je Win+Shift+L.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RESET` u Neo DOS-u (pitanje sa dugmadima) | Dugme za gašenje kaže *Laku noć*. Odluči: ostaje šaljivo *Laku noć*, ili *Isključi* kao svuda? |
+| 2 | Prvi koraci, strana o restartu, pa `ACCESS KEYS` | Shift+Alt+Alt se u obilasku zove *meki reset*, a u ACCESS KEYS *topli restart*. Odluči jedno ime (predlog: *topli restart*) |
+| 3 | Neo meni › Prvi koraci, `TOUR` u Neo DOS-u, `PREFS FIND tura` | Isti obilazak se zove *Prvi koraci*, *Obilazak* i *tura*. Odluči jednu reč (predlog: *Prvi koraci* svuda, *tutorijal* samo za pretragu) |
+| 4 | `CRASH`, pa pogledaj dugmad prozora Kosača | Dugme kaže *Sačuvaj* (EN *Save report*); *Sačuvaj izveštaj* ne staje u dugme. Odluči: ostaje *Sačuvaj*? |
+| 5 | `GFX PROFILE` | Izbor koji nije dostupan piše *sivo*. Odluči: *nedostupno*, ili ostaje *sivo*? |
+| 6 | `TOUCH RAM:proba` | Red kaže *Datum osvežen: RAM:proba*. Odluči: u redu, ili *Dodirnuto*? |
+| 7 | Klikni Dijanu na stolu | Oblačić kaže *Vau!*. Odluči: ostaje *Vau!*, ili srpski *Av!*? |
+| 8 | `INSTALL CHECK` (najlakše sa stika, bez Neo stavke u firmveru) | Red *Neo nije bio u spisku firmvera.* Odluči: ostaje, ili *Neo nije u spisku firmvera.*? |
+| 9 | `RESTORE USB0: DO <datum>` (Vremeplov, kao 4aq tačka 12) | Red *Povratna karta: ...*. Odluči: šala ostaje, ili *zapis za vraćanje*? |
+
+Isto kao spisak: 1) Laku noć ili Isključi; 2) meki reset ili topli restart; 3) Prvi koraci, Obilazak, tura ili tutorijal; 4) Sačuvaj na Kosaču; 5) sivo ili nedostupno; 6) Datum osvežen ili Dodirnuto; 7) Vau ili Av; 8) nije bio ili nije u spisku firmvera; 9) Povratna karta ili zapis za vraćanje.
+
 ## 4at. Meni za start kao GRUB, i nema više Windows-a u Neo meniju (16. decembar 2026, korak 757)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.

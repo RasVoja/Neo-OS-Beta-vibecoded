@@ -33,6 +33,8 @@ Vlasnik je tražio (12. decembar 2026) proveru svake srpske reči u programima i
 | 8 | INSTALL CHECK | *Neo nije bio u spisku firmvera.* | *nije bio* za *No Neo entry*; da bude *Neo nije u spisku firmvera.*? |
 | 9 | Vremeplov | *Povratna karta* | šala ostaje, ili *zapis za vraćanje*? |
 
+Ovih devet pitanja su test zadaci u [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md), odeljak 4au: vlasnik ih rešava kasnije (16. decembar 2026).
+
 ## Još nije urađeno
 
 - Oko 120 redova Neo DOS-a je i dalje samo na engleskom: redovi upotrebe komandi (`COPY <from> <to>` i slično, gde bi se menjali samo *<file>*, *<name>*), BENCH i sysbench redovi, GURU, greške jezgra (*cannot ask the kernel*), red tastera EDIT-a, *Running* u STARTUP-u. Sledeća runda može da ih uzme.

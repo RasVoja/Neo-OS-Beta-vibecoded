@@ -257,6 +257,8 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 
 Sve što već postoji kao zreo otvoren projekat uzima se kao temelj, ispočetka se piše samo ono što je novo, a izmene se vraćaju izvornim projektima. Kandidati su Genode na seL4, kod Linux drajvera u izolovanim komponentama, Btrfs i EROFS, Mesa, Smithay, Haiku Interface Kit, PipeWire, Flatpak, QEMU, LLVM i Rust.
 
+**Vraćanje zajednici je standardna funkcija OS-a** (16. decembar 2026): kad god Neo dopunjuje slobodan program koji isporučuje, rad ide jednim redom: **prvo Neo dodaci i servisi** (GIMP i Inkscape u NeoPhoto-u, Kdenlive u NeoFilm-u: dodaci, ekstenzije, šabloni, palete), **posle zakrpa upstream-u**, **fork samo ako upstream odbije**. Svaka izmena je na javnom spisku za upstream, i vidi se u sistemu: Pomoć › *Neo dodaci i upstream*, kartica u Riznici, Neo DOS `UPSTREAM`. I srpski prevodi se vraćaju GNOME i KDE timovima. *Gradimo na slobodnom softveru i vraćamo.* Koraci 787 (1.0) i 788 (1.1), [docs/UPSTREAM.sr.md](docs/UPSTREAM.sr.md).
+
 ## Kako pomoći
 
 Počnite od [CONTRIBUTING.sr.md](CONTRIBUTING.sr.md): šta vam treba, kako se gradi i pokreću testovi podizanja i koja pravila izmena mora da poštuje. [docs/STARTER-TASKS.sr.md](docs/STARTER-TASKS.sr.md) navodi dvanaest početnih zadataka, svaki sa svojim testom, i svaki je i issue. Pitanja, ideje i komentari na specifikaciju takođe su dobrodošli kao issues.
