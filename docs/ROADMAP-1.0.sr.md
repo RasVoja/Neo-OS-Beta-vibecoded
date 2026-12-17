@@ -577,6 +577,31 @@ Vlasnik je pitao kako da popravimo slabosti GIMP-a, Inkscape-a i Kdenlive-a nasp
 
 Srpski ugao: ispravan srpski kurziv na ćirilici (OpenType `locl`) u svakom programu; postavke za štamparije u Srbiji (FOGRA39, PDF/X-4, ugrađeni ćirilični fontovi); šabloni naslova u NeoFilm-u *Vesti*, *Svadba*, *Slava*, *Školska priredba*; otvoreni LUT paket *Beograd '85*.
 
+### Verzije 1.0 i 1.1: Neo Vodič (čarobnjaci) i zajedničke biblioteke (koraci 852 do 866)
+
+Vlasnik je pitao (16. decembar 2026) za čarobnjake *„ali ne samo za lamere”* i za zajedničke biblioteke, i usvojio sve na kartici (17. decembar 2026, *„Da, sve”*). Pun opis, šta već imamo i odgovor da li biblioteke štede memoriju: [WIZARDS.sr.md](WIZARDS.sr.md). Samo dokumentacija, ništa nije kodirano. Vodič nije nova aplikacija: motor `neo-guide.library` i čitljiv `.vodic` fajl koriste postojeći programi (prvi je Instaler, 229 do 232). Biblioteke se do prelaska na Genode pišu „po obliku” (isti API, statički linkovane), a posle postaju prave `.library` (odluka B od 11. decembra), pa nema dupliranja sa Neo BOOPSI odlukom.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 852 | **Motor Vodiča** `neo-guide.library` (alias `wizard.library`): jedan izgled za sve vodiče (koraci, Nazad i Dalje, provera unosa, ćirilica i latinica uživo preko Neo BOOPSI rasporeda); u svakom programu **Alati › Vodiči…**, u Prefs čvorištu dugme *Vodi me*; Instaler prelazi na motor. Neo DOS `VODIC <ime>` (EN `WIZARD`) | Amiga Installer (Sylvan Technical Arts i Commodore, AmigaOS 2.1, 1992); čarobnjaci (Microsoft, Windows 95, 1995) | 1 č-m | u planu za 1.0, uz Instaler |
+| 853 | **Tri nivoa, isti vodič**: *Vodi me*, *Pitaj samo bitno*, *Ekspert* (sve na jednoj strani kao forma); pamti se u `ENVARC:`. `VODIC wifi NIVO=EKSPERT` | Installer nivoi Novice, Average, Expert (Amiga, 1992) | 0,5 č-m | u planu za 1.0 |
+| 854 | **Proba i plan rečenicama** u svakom vodiču: dugme *Probaj* pored *Završi*; uopštava `INSTALL PLAN` (231). `VODIC … PROBA` (alias `PRETEND`) | Installer „Pretend to install” (Amiga, 1992) | 0,5 č-m | u planu za 1.0 |
+| 855 | **Pokaži kao skriptu i odgovori unapred**: na kraju *Pokaži kao Neo DOS*; *Sačuvaj odgovore* u `.odgovori` fajl, pa isti vodič radi bez pitanja na više računara. `VODIC … ODGOVORI=<fajl>` | Installer log (Amiga, 1992); unattend fajl (Microsoft, Windows, 1995 i dalje); dugme Script (Microsoft, SQL Server Management Studio, 2005) | 1 č-m | u planu za 1.0 |
+| 856 | **Nevidljiv čarobnjak**: pre svakog koraka pita `neo-hw` i ENV, preskače ono što zna i prikaže sivo „Već znam: …”; ako zna sve, vodič je samo potvrda | Setup Assistant (Apple, Mac OS X, 2001) | 1 č-m | u planu za 1.1 |
+| 857 | **Nastavi i vrati**: vodič preživi restart (snimanje stanja, 697) i ima undo zapis kao Instaler. `VODIC NASTAVI`, `VODIC VRATI` | naš Instaler (232); Time Machine (Apple, Mac OS X, 2007) | 0,75 č-m | u planu za 1.1 |
+| 858 | **Vodič od onoga što sam uradio**: u *Watch me* (240) dugme *Sačuvaj kao vodič*. `VODIC NAPRAVI FROM=<snimak>` | Automator (Apple, Mac OS X, 2005) | 0,75 č-m | u planu za 1.1 |
+| 859 | **`neo-dos.library`** (alias `dos.library`): argumenti po šablonu, dodele, putanje, `#?` i iste poruke o greškama za svaki program | dos.library (AmigaOS 1.0, 1985; ReadArgs u 2.0, 1990) | 1,25 č-m | u planu za 1.0 |
+| 860 | **`neo-hw.library`** (alias `hardware.library`): jedan živi spisak uređaja sa promenama (USB, Wi-Fi, ekran); `HWCHECK` (229) i `sensors.library` (778) postaju njeni delovi; Prefs › Uređaji. Neo DOS `HW LIST`, `HW WATCH` | expansion.library (Amiga, 1985); IOKit (Apple, Mac OS X, 2001); udev (Linux, 2003) | 1,25 č-m | u planu za 1.0 |
+| 861 | **`LIBSTAT` i Prefs › Biblioteke**: koja biblioteka, verzija, koliko programa je koristi i koliko memorije deli; meri korist umesto pretpostavke | Avail i Version (AmigaDOS, 1985) | 0,5 č-m | u planu za 1.0 |
+| 862 | **`neo-look.library`** (alias `theme.library`): boje, zvuci teme, stanar, progress bar i efekti po GPU klasi kroz jedan API; Theme SDK (1.1) stoji na njoj | MUI Prefs (Amiga, 1993); Kaleidoscope (Mac, 1997) | 1,5 č-m | u planu za 1.1 |
+| 863 | **`neo-locale.library`** (alias `locale.library`): katalozi, ćirilica i latinica, padeži, datumi; Language SDK (1.1) stoji na njoj | locale.library (AmigaOS 2.1, 1992) | 1,25 č-m | u planu za 1.1 |
+| 864 | **`neo-lux.library`** (alias `rexxsyslib.library`): program izjavi svoje akcije (ime, parametri, opis SR i EN), a Neo DOS, Neo BASIC, Vodič i Zadatak (791) ih zovu isto; nad Lux portovima (239) | ARexx portovi (William Hawes, Amiga, 1987); App Intents (Apple, iOS, 2022) | 1,25 č-m | u planu za 1.1 |
+| 865 | **`neo-basic.library`** (alias `neobasic.library`): ugrađeni Neo BASIC, svaki program može da ima makroe | rexxsyslib.library (ARexx, Amiga, 1987); VBA (Microsoft, 1993) | 2 č-m | u planu za 1.1 |
+| 866 | **Katalozi iz GUI fajla i editor prozora** (dodatak opciji D, Application SDK): iz `.neoui` i `.vodic` sami nastaju katalozi SR lat, SR ćir i EN; editor prozora sa pregledom u postojećem programu (Neo BASIC IDE), ne nova aplikacija | wizard.library i StormWizard (HAAGE & PARTNER, Amiga, 1996 do 1998) | 2 č-m | u planu za 1.1 |
+| | **Koraci 852 do 866** | | **16,5 č-m**: 1.0 = 6; 1.1 = 10,5 | |
+
+Srpski ugao: Dijana vodi kroz korake na srpskom, latinicom ili ćirilicom; škola u Srbiji podesi celu učionicu jednim fajlom sa odgovorima, bez znanja komandi; unuk od *Watch me* snimka napravi vodič za baku „Kako da pošalješ sliku”.
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
@@ -595,12 +620,19 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 832 do 851, vlasnikovo „Da“, [FUTURE-READY.sr.md](FUTURE-READY.sr.md), [APP-GAPS.sr.md](APP-GAPS.sr.md)):** 1.0 raste za **1,4 č-m** (841, 845), 1.1 za **oko 29,5 č-m** (832 do 837, 840, 842 do 851 bez dela 846 za 1.2) i 1.2 za **oko 6 č-m** (838, 839, generativni fill u 846). Tabela gore ih još ne sadrži; 1.1 ostaje u okviru oko 3,5 do 6 %, a 1.2 oko 2,5 do 4 % od 1.0.
 
+**Dodato 17. decembra 2026 (koraci 852 do 866, [WIZARDS.sr.md](WIZARDS.sr.md)):** 1.0 raste za **6 č-m** (852 do 855, 859 do 861), a 1.1 za **10,5 č-m** (856 do 858, 862 do 866). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Amiga Installer, Windows 95 čarobnjaci | Amiga, Windows | 1992, 1995 | 852 do 855 | 5 |
+| Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 do 858 | 6 (1.1) |
+| dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 do 861 | 5 |
+| locale.library, MUI Prefs, ARexx, App Intents, VBA | Amiga, iOS, Windows | 1987 do 2022 | 862 do 865 | 6 (1.1) |
+| wizard.library, StormWizard | Amiga (HAAGE & PARTNER) | 1996 do 1998 | 866 | 6 (1.1) |
 | AmigaOS Exec, zadaci i poruke | Amiga | 1985 | niti na svakom procesoru, 206, 268 do 269 | 1, 2, 5 |
 | Reset Ctrl+Amiga+Amiga | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |
