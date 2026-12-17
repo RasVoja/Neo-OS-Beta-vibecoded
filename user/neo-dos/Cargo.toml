@@ -1,0 +1,10 @@
+[package]
+name = "neo-dos"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-dos.library (alias dos.library): template arguments, patterns, paths and errors for every Neo program (step 859)"
+
+[lib]
+test = false
+bench = false

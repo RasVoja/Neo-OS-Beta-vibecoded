@@ -10,6 +10,10 @@
 //! - **854** the plan in sentences before anything is done, and a dry run
 //!   (`PRETEND`, the *Try* answer) that changes nothing.
 //!
+//! - **855** *Show as Neo DOS* (`SCRIPT`, and with every dry run) and
+//!   answers in advance: `SAVE=<file>` keeps the answers, `ANSWERS=<file>`
+//!   runs the same guide with no questions (a classroom of 30 PCs).
+//!
 //! Guides come built in (language, look, sound, the Installer's first
 //! screens) and as `.guide` files in `DH0:guides/`.
 //!
@@ -156,31 +160,33 @@ fn list() {
     println!(
         "{}",
         tr(
-            "WIZARD <ime> [LEVEL=...] [PRETEND]: vodič; PRETEND samo pokazuje plan.",
-            "WIZARD <name> [LEVEL=...] [PRETEND]: a guide; PRETEND only shows the plan."
+            "WIZARD <ime> [LEVEL=...] [PRETEND] [SCRIPT] [ANSWERS=<fajl>] [SAVE=<fajl>]; WIZARD ? šablon.",
+            "WIZARD <name> [LEVEL=...] [PRETEND] [SCRIPT] [ANSWERS=<file>] [SAVE=<file>]; WIZARD ? the template."
         )
     );
 }
 
-/// The words after the guide's name: LEVEL=, PRETEND.
-struct Opts {
+/// WIZARD's template (step 859, neo-dos.library; `WIZARD ?` shows it).
+pub const TEMPLATE: &str = "NAME,LEVEL/K,PRETEND=PROBA=TRY/S,ANSWERS=ODGOVORI/K,SAVE=SACUVAJ/K,SCRIPT=SKRIPTA/S";
+
+/// The options of one run.
+struct Opts<'l> {
     level: Level,
     pretend: bool,
+    /// Step 855: answers in advance from a file, and where to save them.
+    answers: Option<&'l str>,
+    save: Option<&'l str>,
+    script: bool,
 }
 
-fn options(rest: &str) -> Opts {
-    let mut o = Opts { level: saved_level(), pretend: false };
-    for w in rest.split_whitespace() {
-        if let Some(l) = w.split_once('=').filter(|(k, _)| k.eq_ignore_ascii_case("level")).map(|(_, v)| v) {
-            if let Some(l) = Level::parse(l) {
-                o.level = l;
-            }
-        } else if w.eq_ignore_ascii_case("pretend") || w.eq_ignore_ascii_case("proba") || w.eq_ignore_ascii_case("try")
-        {
-            o.pretend = true;
-        }
+fn options<'l>(args: &neo_dos::Args<'l, '_>) -> Opts<'l> {
+    Opts {
+        level: args.get("LEVEL").and_then(Level::parse).unwrap_or(saved_level()),
+        pretend: args.switch("PRETEND"),
+        answers: args.get("ANSWERS"),
+        save: args.get("SAVE"),
+        script: args.switch("SCRIPT"),
     }
-    o
 }
 
 /// One question's line: the question, its choices numbered, the default.
@@ -245,6 +251,17 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
         }
         return;
     }
+    if first == "?" {
+        crate::template("WIZARD", TEMPLATE);
+        return;
+    }
+    let args = match neo_dos::read_args(TEMPLATE, arg) {
+        Ok(a) => a,
+        Err(e) => {
+            crate::fault("WIZARD", e);
+            return;
+        }
+    };
     let Some(text) = find(first) else {
         println!(
             "{}: {} {}",
@@ -254,12 +271,24 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
         );
         return;
     };
-    let opts = options(rest);
+    let opts = options(&args);
     let mut answers = Answers::new();
+    // Step 855: answers in advance; the guide asks nothing.
+    let mut given = Answers::new();
+    if let Some(file) = opts.answers {
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(FILE) };
+        let Some(t) = read_file(shell, file, buf) else {
+            crate::fault("WIZARD", neo_dos::Error { fault: neo_dos::Fault::NotFound, name: "ANSWERS" });
+            return;
+        };
+        let n = given.parse(t);
+        println!("{} {} {} {}", tr("Odgovori unapred:", "Answers in advance:"), n, tr("iz", "from"), file);
+    }
     let (sr, en) = neo_guide::title(text);
     let (lsr, len) = opts.level.names();
     println!("{} {} ({})", tr("Vodič:", "Guide:"), tr(sr, en), tr(lsr, len));
-    if !ask_all(text, &opts, keys, &mut answers) {
+    let keys = if opts.answers.is_some() { None } else { keys };
+    if !ask_all(text, &opts, keys, &given, &mut answers) {
         println!("{}", tr("Vodič prekinut, ništa nije urađeno.", "Guide stopped, nothing was done."));
         return;
     }
@@ -270,6 +299,13 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
             let s = fill(if serbian() { sr } else { en }, &answers);
             println!("  - {}", if dos_lang() == 3 { neo_rt::lang::cyr(s) } else { txt(s) });
         }
+    }
+    // Step 855: what it runs, as a Neo DOS script anyone can keep.
+    if opts.script || opts.pretend {
+        show_script(text, &answers);
+    }
+    if let Some(file) = opts.save {
+        save_answers(shell, file, neo_guide::name(text), &answers);
     }
     if opts.pretend {
         println!("{}", tr("Proba (PRETEND): ništa nije promenjeno.", "A dry run (PRETEND): nothing was changed."));
@@ -291,6 +327,60 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
     println!("{} {} {}", tr("Vodič gotov:", "Guide done:"), done, tr("komandi.", "commands."));
 }
 
+/// Step 855: the guide as Neo DOS commands, with the answers in them.
+fn show_script(text: &str, answers: &Answers) {
+    println!(
+        "{}",
+        tr(
+            "Kao Neo DOS skripta (EXECUTE ga pušta bez pitanja):",
+            "As a Neo DOS script (EXECUTE runs it with no questions):"
+        )
+    );
+    print!("  ; WIZARD {}", neo_guide::name(text));
+    for (n, v) in answers.iter() {
+        print!(" {}={}", n, v);
+    }
+    println!();
+    for l in neo_guide::lines(text) {
+        if let Line::Do(cmd) = l {
+            if let Some(cmd) = when(cmd, answers) {
+                println!("  {}", fill(cmd, answers));
+            }
+        }
+    }
+}
+
+/// Reads a small file by its Neo DOS name (`DH0:school.answers`).
+fn read_file<'b>(shell: &Shell, name: &str, buf: &'b mut [u8]) -> Option<&'b str> {
+    let (v, path) = shell.resolve(name)?;
+    let n = crate::envver::read_small(crate::VOLUMES[v].1, path, buf);
+    if n == 0 {
+        return None;
+    }
+    core::str::from_utf8(&buf[..n]).ok()
+}
+
+/// Writes the answers file (step 855).
+fn save_answers(shell: &Shell, name: &str, guide: &str, answers: &Answers) {
+    let Some((v, path)) = shell.resolve(name) else {
+        crate::fault("WIZARD", neo_dos::Error { fault: neo_dos::Fault::NotFound, name: "SAVE" });
+        return;
+    };
+    let mut out = [0u8; 1400];
+    out[..path.len()].copy_from_slice(path.as_bytes());
+    let n = answers.write(guide, &mut out[path.len()..]);
+    match neo_rt::put(crate::VOLUMES[v].1, &out[..path.len() + n], path.len()) {
+        Ok(_) => println!(
+            "{} {} ({} {})",
+            tr("Odgovori sačuvani u", "Answers saved to"),
+            name,
+            answers.len(),
+            tr("odgovora", "answers")
+        ),
+        Err(e) => Shell::say_write_error(name, e),
+    }
+}
+
 fn txt(s: &str) -> neo_rt::lang::Txt {
     let mut t = neo_rt::lang::Txt::new();
     t.push(s);
@@ -310,12 +400,12 @@ fn when<'c>(cmd: &'c str, answers: &Answers) -> Option<&'c str> {
 }
 
 /// Asks the questions at the level; false when stopped.
-fn ask_all(text: &str, opts: &Opts, mut keys: Option<&mut Keyboard>, answers: &mut Answers) -> bool {
+fn ask_all(text: &str, opts: &Opts, mut keys: Option<&mut Keyboard>, given: &Answers, answers: &mut Answers) -> bool {
     let asks = || neo_guide::asks(text);
     let count = asks().count();
     // Expert (step 853): every question on one page, answered on one line
     // as name=value words; Enter takes every default.
-    if opts.level == Level::Expert {
+    if opts.level == Level::Expert && given.is_empty() {
         println!(
             "{}",
             tr(
@@ -359,6 +449,22 @@ fn ask_all(text: &str, opts: &Opts, mut keys: Option<&mut Keyboard>, answers: &m
     let mut i = 0;
     while i < count {
         let Some(a) = asks().nth(i) else { break };
+        // Step 855: an answer given in advance is checked, not asked.
+        if let Some(v) = given.get(a.var) {
+            match a.check(v) {
+                Ok(v) => {
+                    println!("{}. {} = {}", i + 1, tr(a.sr, a.en), v);
+                    answers.set(a.var, v);
+                    i += 1;
+                    continue;
+                }
+                Err(p) => {
+                    let (sr, en) = p.text();
+                    println!("{}: {}", a.var, tr(sr, en));
+                    return false;
+                }
+            }
+        }
         match neo_guide::decide(&a, opts.level, false) {
             Decision::Default | Decision::Known => {
                 let v = a.check("").unwrap_or("");

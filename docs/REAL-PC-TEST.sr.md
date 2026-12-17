@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ay. Vodič kao skripta, odgovori unapred, šabloni, uređaji (17. decembar 2026, koraci 855, 859, 860)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VODIC ?` | Šablon `NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...` |
+| 2 | `VODIC izgled SCRIPT SAVE=DH0:izgled.answers`, odgovori na pitanja | Plan, *Kao Neo DOS skripta* sa SETENV, EFFECTS i GOODBYE, *Odgovori sačuvani*; izgled se menja |
+| 3 | `VODIC izgled ANSWERS=DH0:izgled.answers` | Bez pitanja; isti izgled ponovo |
+| 4 | `DIR DH0: #?.answers` | `izgled.answers` |
+| 5 | `HW` | Na WRX80: Arc B580 pod Grafika, LAN pod Mreža, NVMe i SATA pod Diskovi, USB uređaji; fotografija |
+| 6 | `HW WATCH 20`, uključi USB stik, izvuci ga | `+ USB port …` pa `- USB port …`, *2 promene* |
+| 7 | `HW SENSORS` | Temperatura Threadrippera |
+| 8 | `HW foo`, `VODIC izgled LEVEL` | Ista vrsta greške, sa brojem |
+| 9 | Traka menija › Neo › *Uređaji (HW)* | Neo DOS pušta `HW` |
+
+Isto kao lista: 1) VODIC ?; 2) SCRIPT i SAVE; 3) ANSWERS bez pitanja; 4) DIR #?; 5) HW (fotografija); 6) HW WATCH sa stikom; 7) HW SENSORS; 8) greške; 9) Neo › Uređaji.
+
 ## 4ax. Neo Vodič: vodiči, tri nivoa, proba (17. decembar 2026, koraci 852 do 854)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.

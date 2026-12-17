@@ -3768,3 +3768,16 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - `LIBSTAT` lists neo-guide.library 0.1.0 with its program.
 - Tested in QEMU (boot test: WIZARD, the sound guide with a wrong answer, Back and PRETEND, Ask only what matters, Expert running SETENV SAVE, WIZARD LEVEL). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ax.
 - About 330 h (852 170, 853 80, 854 80).
+
+## Guide as a script, neo-dos.library, neo-hw.library (17 December 2026, steps 855, 859, 860)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 855 | **Show as Neo DOS and answers in advance**: `WIZARD <name> SCRIPT` (and every `PRETEND`) prints the commands the guide runs with the answers in them, ready for `EXECUTE`; `SAVE=<file>` writes the answers (`name=value` lines), `ANSWERS=<file>` runs the same guide with no questions, each answer still checked (a classroom of 30 PCs from one file) | `user/neo-guide/`, `user/neodos/src/guide.rs` |
+| 859 | **`neo-dos.library`** (alias `dos.library`), library-shaped crate: `read_args` with AmigaDOS templates (`/A`, `/K`, `/S`, `/N`, `/M`, second names with `=`, quotes), `matches` for `#?`, `?`, `#x`, `(a\|b)`, `~` and `*` (DIR, COPY, DELETE and the rest use it now), `file_part`, `path_part`, `volume`, and numbered errors in SR and EN (`required argument missing`, 116; `keyword needs a value`, 114; ...). `WIZARD ?` and `HW ?` show the template | `user/neo-dos/` |
+| 860 | **`neo-hw.library`** (alias `hardware.library`): one snapshot of PCI devices by class, USB devices, the sound card and the network link, and the changes between two snapshots. Neo DOS `HW` (also `HW LIST`) lists them by class, `HW USB` (or GRAFIKA, NET, DISK...) one class, `HW WATCH [seconds]` shows what is plugged in or pulled out, `HW SENSORS` the temperature (778 is part of it now); `HWCHECK` (229) stays as its *what each needs* view. Settings › *Devices*, menu bar › Neo › *Devices (HW)* | `user/neo-hw/`, `user/neodos/src/hw.rs` |
+
+- Inspired by: Installer log (Amiga, 1992), unattend files (Microsoft, 1995+), the SQL Server *Script* button (2005); dos.library, ReadArgs and MatchPattern (AmigaOS 1.0 and 2.0, 1985 and 1990); expansion.library (Amiga, 1985), IOKit (Mac OS X, 2001), udev (Linux, 2003).
+- `LIBSTAT` lists neo-guide, neo-dos and neo-hw; no 1.0 library is planned any more.
+- Tested in QEMU (boot test: WIZARD ?, a keyword error, SCRIPT and SAVE, ANSWERS with no questions, DIR #?.answers, HW and HW USB, HW WATCH with a USB keyboard plugged in while it watches). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ay.
+- About 420 h (855 100, 859 160, 860 160).
