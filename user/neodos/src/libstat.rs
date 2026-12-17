@@ -38,6 +38,7 @@ fn alias(name: &str) -> &'static str {
         "neo-locale" => "locale.library",
         "neo-lux" => "rexxsyslib.library",
         "neo-basic" => "neobasic.library",
+        "neo-wave" => "audio.device",
         _ => "-",
     }
 }

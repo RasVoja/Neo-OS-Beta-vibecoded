@@ -605,6 +605,41 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bd. A phone as the ARM tester; speed profiles for the creative programs (17 December 2026, steps 873 and 845)
+
+Part A on the PC (installed Neo, updated with the new `neo-update.tar`). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Part B on an Android phone (for example Nothing Phone 2a or Redmi Turbo 5 Max). Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | PC: `BENCH APPS` | *This PC: ... MiB RAM, 24 cores, GPU class ...: profile Strong* (Threadripper with 64 GB), settings for NeoPhoto, Inkscape and NeoFilm |
+| 2 | PC: `BENCH APPS SAVE`, then `GETENV appspeed` | *strong* |
+| 3 | Phone: install Termux from F-Droid, `pkg install qemu-system-aarch64-headless unzip` | Installed |
+| 4 | Phone: unzip the NBPOS-ARM zip from Download, `sh start-neo-arm.sh` | Sums checked, `BOOT:>` after a few seconds |
+| 5 | Phone: `VER`, `HELP`, `BENCH`, `ENDCLI` | Answers; Neo ends |
+| 6 | Phone: `cat neo-arm-report.txt | head` | The phone model and Android version at the top, then the session |
+
+Win key: a phone in QEMU has no PC keyboard, so Win key shortcuts are tested on the PC only.
+
+Same as a list: 1) BENCH APPS; 2) BENCH APPS SAVE; 3) Termux and QEMU; 4) start on the phone; 5) VER, HELP, BENCH; 6) the report file.
+
+## 4bc. Wave, Ritam 8, Kiselina 3 and the samples (17 December 2026, steps 867, 871 and 872)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Speakers or headphones on the rear green jack (on the WRX80 the Realtek is on USB, so HD Audio may say *no codec*: then only the text items count). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RITAM PLAY` | A basic beat, two bars at 120 BPM: kick, snare, hat |
+| 2 | `RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY` | A rap beat |
+| 3 | `KISELINA PLAY` | A squelchy bass line (accents and glides) |
+| 4 | `TALAS VIEW`, `TALAS FADE OUT 500 S`, `TALAS PLAY` | The wave in text; the end fades softly |
+| 5 | `TALAS UNDO`, `TALAS SAVE DH0:bas.wav` | One step back; file saved |
+| 6 | `SAMPLES MAKE`, `DIR SAMPLES:` | 12 WAV files and CREDITS.txt |
+| 7 | `SAMPLES dub-sirena`, `TALAS ECHO 300 50`, `TALAS PLAY` | The siren with an echo |
+| 8 | Copy a WAV from Windows to a stick, `TALAS OPEN USB0:<file>.wav`, `TALAS PLAY 0 5s` | Five seconds of your file (stereo becomes mono) |
+| 9 | View › Gramophone › *Edit sound (Wave)* and *Ritam 8* | Neo DOS runs `TALAS`, then `RITAM PLAY` |
+
+Same as a list: 1) RITAM PLAY; 2) rap beat; 3) KISELINA PLAY; 4) view and fade; 5) undo and save; 6) SAMPLES MAKE; 7) siren with echo; 8) your WAV; 9) menu items.
+
 ## 4bb. Neo BASIC, guide catalogs and what to install (17 December 2026, steps 865, 866 and 878)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 5 minutes.

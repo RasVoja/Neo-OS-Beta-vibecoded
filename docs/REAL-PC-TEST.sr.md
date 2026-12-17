@@ -605,6 +605,41 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bd. Telefon kao ARM tester; profili brzine za kreativne programe (17. decembar 2026, koraci 873 i 845)
+
+Deo A na PC-ju (instalirani Neo, osvežen novim `neo-update.tar`). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Deo B na Android telefonu (na primer Nothing Phone 2a ili Redmi Turbo 5 Max). Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | PC: `BENCH APPS` | *Ovaj računar: ... MiB RAM, 24 jezgara, GPU klasa ...: profil Snažan* (Threadripper sa 64 GB), podešavanja za NeoPhoto, Inkscape i NeoFilm |
+| 2 | PC: `BENCH APPS SAVE`, pa `GETENV appspeed` | *strong* |
+| 3 | Telefon: instaliraj Termux sa F-Droid-a, `pkg install qemu-system-aarch64-headless unzip` | Instalirano |
+| 4 | Telefon: raspakuj NBPOS-ARM zip iz Download-a, `sh start-neo-arm.sh` | Zbirovi provereni, `BOOT:>` posle par sekundi |
+| 5 | Telefon: `VER`, `HELP`, `BENCH`, `ENDCLI` | Odgovori; Neo se završava |
+| 6 | Telefon: `cat neo-arm-report.txt | head` | Model telefona i verzija Androida na vrhu, pa sesija |
+
+Win taster: telefon u QEMU-u nema PC tastaturu, pa se prečice sa Win tasterom proveravaju samo na PC-ju.
+
+Isto kao lista: 1) BENCH APPS; 2) BENCH APPS SAVE; 3) Termux i QEMU; 4) start na telefonu; 5) VER, HELP, BENCH; 6) fajl izveštaja.
+
+## 4bc. Talas, Ritam 8, Kiselina 3 i semplovi (17. decembar 2026, koraci 867, 871 i 872)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Zvučnici ili slušalice na zadnjem zelenom priključku (na WRX80 je Realtek na USB-u, pa HD Audio može da kaže *no codec*: tada važe samo stavke sa tekstom). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RITAM PLAY` | Osnovni ritam, dva takta na 120 BPM: bas bubanj, doboš, hi-hat |
+| 2 | `RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY` | Rap ritam |
+| 3 | `KISELINA PLAY` | Kiseli bas (akcenti i klizanja) |
+| 4 | `TALAS VIEW`, `TALAS FADE OUT 500 S`, `TALAS PLAY` | Talas u tekstu; kraj se meko utišava |
+| 5 | `TALAS UNDO`, `TALAS SAVE DH0:bas.wav` | Jedan korak nazad; fajl snimljen |
+| 6 | `SAMPLES MAKE`, `DIR SAMPLES:` | 12 WAV fajlova i CREDITS.txt |
+| 7 | `SAMPLES dub-sirena`, `TALAS ECHO 300 50`, `TALAS PLAY` | Sirena sa ehom |
+| 8 | Kopiraj WAV iz Windowsa na stik, `TALAS OPEN USB0:<fajl>.wav`, `TALAS PLAY 0 5s` | Pet sekundi tvog fajla (stereo postaje mono) |
+| 9 | Prikaz › Gramofon › *Uredi zvuk (Talas)* i *Ritam 8* | Neo DOS pušta `TALAS`, pa `RITAM PLAY` |
+
+Isto kao lista: 1) RITAM PLAY; 2) rap ritam; 3) KISELINA PLAY; 4) pogled i utišavanje; 5) vraćanje i snimanje; 6) SAMPLES MAKE; 7) sirena sa ehom; 8) tvoj WAV; 9) stavke menija.
+
 ## 4bb. Neo BASIC, katalozi vodiča i šta da instaliram (17. decembar 2026, koraci 865, 866 i 878)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 5 minuta.

@@ -778,6 +778,14 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             30 => crate::gfx::mode_text(),
             38 => crate::hda::chime_side(true),
             39 => crate::hda::chime_side(false),
+            // Step 867: a clip the program put in the buffer (16-bit mono
+            // samples at 24 kHz). Checked above: mapped and its own.
+            40 => {
+                let n = (len as usize / 2).min(crate::hda::CLIP_RATE);
+                let mut clip = alloc::vec![0i16; n];
+                unsafe { core::ptr::copy_nonoverlapping(buf as *const u8, clip.as_mut_ptr() as *mut u8, 2 * n) };
+                crate::hda::play_clip(&clip)
+            }
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -797,7 +805,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
             }
             13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-            8..=12 | 17 | 18 | 38 | 39 => {
+            8..=12 | 17 | 18 | 38..=40 => {
                 alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n")
             }
             15 | 16 => {
