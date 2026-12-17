@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4av. The start menu in the Neo look (16 December 2026, step 806)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Switch the PC on (Neo first) and wait | The start menu in the Neo look: night-blue screen, Dijana's logo, *Neo Boing Platinum OS*, a rounded panel with the entries in English and Serbian, a blue bar on the first one with a red dot, a bar under the panel that empties, *Starts in N s · Kreće za N s*; after 10 s Neo starts; photo |
+| 2 | Restart, press **Down** twice, then **Up** once | The blue bar follows; *Count stopped · Odbrojavanje stalo* |
+| 3 | Press **K** | The classic text menu of 4at, on the same entry; photo |
+| 4 | Restart and wait | The classic menu again (the choice is kept) |
+| 5 | Press **C** | The Neo look again; press **Enter** on the first entry, Neo starts |
+| 6 | In Neo: menu bar › Neo › *Start menu look (Neo / classic)* | Neo DOS: *Start menu: classic ...* and *It shows at the next start.* |
+| 7 | Menu bar › Neo › *Restart the PC (through the BIOS)* | The classic menu shows; press **C** to go back to the Neo look |
+| 8 | In Neo DOS: `DUALBOOT MENU` | *Start menu: Neo look ...* |
+| 9 | On the Neo look, is anything cut off or blurry at 1920 x 1080? | Note it with a photo |
+
+Same as a list: 1) the Neo look and the count bar (photo); 2) Down and Up move the bar, the count stops; 3) K gives the classic menu (photo); 4) the classic menu is kept after a restart; 5) C brings the Neo look back; 6) the Neo menu item switches the look; 7) the next start shows the classic menu; 8) `DUALBOOT MENU` says the look; 9) nothing cut off at 1920 x 1080.
+
 ## 4au. Words for the translation: your decision (16 December 2026, step 758)
 
 Nine Serbian words from [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md) that wait for your decision. Nothing has been changed: look at the word in Neo and write in the Result column what stays or what it should be. Works on any ISO from S-165 on, with language `sr`. Takes about 10 minutes. The shortcuts are already decided (16 December 2026): Win+L stays for looks, the screen lock is Win+Shift+L.
