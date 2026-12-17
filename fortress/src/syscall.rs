@@ -712,6 +712,11 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         // DISKHEALTH (step 763): the NVMe health log.
         #[cfg(target_arch = "x86_64")]
         41 => Some(crate::nvme::health_text()),
+        // NTP, ROUTE, TRACE, DNS (step 250): the words in the buffer.
+        #[cfg(target_arch = "x86_64")]
+        42 => Some(crate::net::tools(&args())),
+        #[cfg(not(target_arch = "x86_64"))]
+        42 => Some(alloc::string::String::from("error the network on ARM comes later (AMD64 first)\n")),
         #[cfg(not(target_arch = "x86_64"))]
         41 => Some(alloc::string::String::from("none\n")),
         // INSTALL DO, UNDO and CHECK (steps 674 to 681): the plan's words,

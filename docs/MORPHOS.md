@@ -256,3 +256,11 @@ Inspired by: FILENOTE (AmigaDOS, 1985), Ambient's Comment column (MorphOS), the 
 | 765 | *Generalka* checks in CI: host tests that feed thousands of damaged inputs to every file reader Neo has in a library (ISO 9660/Joliet, ZIP and inflate, WAV header and markers, code pages); they found and fixed a crash on a too-short ISO directory record; `VER` names the release kind | Miri and sanitizers (need a nightly toolchain in CI), DOCX/XLSX/PNG/QOI readers (not coded yet), Renewal's label |
 
 Inspired by: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), smartmontools (2002), MorphOS 3.22 and Snow Leopard (fixes-only releases). Test list: REAL-PC-TEST 4bj.
+
+## Code: step 770 (17 December 2026)
+
+| Step | Done | Not yet |
+| --- | --- | --- |
+| 770 | Event scripts `DH0:s/on-start`, `on-network` (the first time NTP or ROUTE find the network), `on-stick` (a stick mounted), `on-shutdown` (ENDCLI or shutting down); `EVENTS` lists them, `EVENTS TEST <event>`, `EVENTS OFF` / `ON` | Battery low (waits for the battery reading), a stick plugged in without MOUNT, the Startup Editor page in Prefs |
+
+Inspired by: WBStartup and the Startup Editor (MorphOS), udev rules (Linux), Folder Actions (Mac OS 9, 1999). Test list: REAL-PC-TEST 4bk.

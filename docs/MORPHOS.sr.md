@@ -256,3 +256,11 @@ Inspirisano: FILENOTE (AmigaDOS, 1985), kolona Comment u Ambient-u (MorphOS), pr
 | 765 | *Generalka* provere u CI: testovi na hostu koji hiljade oštećenih ulaza daju svakom čitaču fajlova koji Neo ima u biblioteci (ISO 9660/Joliet, ZIP i inflate, WAV zaglavlje i markeri, kodne strane); našli su i popravili pad na prekratkom ISO zapisu fascikle; `VER` kaže vrstu izdanja | Miri i sanitajzeri (traže nightly alat u CI), čitači DOCX/XLSX/PNG/QOI (još nisu kodirani), oznaka u Obnovi |
 
 Inspirisano: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS 3.20, 2026), smartmontools (2002), MorphOS 3.22 i Snow Leopard (izdanja samo sa popravkama). Test lista: REAL-PC-TEST 4bj.
+
+## Kod: korak 770 (17. decembar 2026)
+
+| Korak | Urađeno | Još nije |
+| --- | --- | --- |
+| 770 | Skripte događaja `DH0:s/on-start`, `on-network` (prvi put kad NTP ili ROUTE nađu mrežu), `on-stick` (montiran stik), `on-shutdown` (ENDCLI ili gašenje); `EVENTS` ih izlistava, `EVENTS TEST <događaj>`, `EVENTS OFF` / `ON` | Slaba baterija (čeka čitanje baterije), stik uključen bez MOUNT-a, strana Startup Editor u Podešavanjima |
+
+Inspirisano: WBStartup i Startup Editor (MorphOS), udev pravila (Linux), Folder Actions (Mac OS 9, 1999). Test lista: REAL-PC-TEST 4bk.

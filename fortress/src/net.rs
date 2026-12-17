@@ -544,8 +544,13 @@ fn ether(to: [u8; 6], from: [u8; 6], kind: u16, payload: &[u8]) -> Vec<u8> {
 
 /// An IPv4 packet around `payload`.
 fn ipv4(proto: u8, from: [u8; 4], to: [u8; 4], payload: &[u8]) -> Vec<u8> {
+    ipv4_ttl(proto, from, to, payload, 64)
+}
+
+/// An IPv4 packet with its own time to live (TRACE, step 250).
+fn ipv4_ttl(proto: u8, from: [u8; 4], to: [u8; 4], payload: &[u8], ttl: u8) -> Vec<u8> {
     let len = 20 + payload.len();
-    let mut p = alloc::vec![0x45, 0, (len >> 8) as u8, len as u8, 0, 1, 0x40, 0, 64, proto, 0, 0];
+    let mut p = alloc::vec![0x45, 0, (len >> 8) as u8, len as u8, 0, 1, 0x40, 0, ttl, proto, 0, 0];
     p.extend_from_slice(&from);
     p.extend_from_slice(&to);
     let sum = checksum(&p);
@@ -810,6 +815,239 @@ pub fn ping() -> String {
     });
     if done.is_none() {
         t.push_str("Network: busy just now, or not started.\n");
+    }
+    t
+}
+
+// ---- Step 250: NTP, DNS, ROUTE, TRACE -------------------------------
+
+/// The gateway's hardware address (ARP once, then kept).
+fn gateway_mac(net: &mut Net) -> Result<[u8; 6], String> {
+    let lease = net.lease.unwrap_or_default();
+    if let Some(m) = net.gateway_mac {
+        return Ok(m);
+    }
+    let Some((_, e)) = net.card.as_mut() else { return Err(String::from("no card Neo drives")) };
+    match arp(e, lease.ip, lease.gateway) {
+        Some(m) => {
+            net.gateway_mac = Some(m);
+            Ok(m)
+        }
+        None => Err(alloc::format!("the gateway {} did not answer ARP", ip_text(&lease.gateway))),
+    }
+}
+
+fn parse_ip(text: &str) -> Option<[u8; 4]> {
+    let mut ip = [0u8; 4];
+    let mut parts = text.split('.');
+    for b in ip.iter_mut() {
+        *b = parts.next()?.parse().ok()?;
+    }
+    parts.next().is_none().then_some(ip)
+}
+
+/// Sends a UDP datagram through the gateway and waits for the answer
+/// from `to`'s port `port` to our port `mine`.
+fn udp_ask(net: &mut Net, to: [u8; 4], port: u16, mine: u16, msg: &[u8], ms: u64) -> Result<Vec<u8>, String> {
+    let lease = net.lease.unwrap_or_default();
+    let mac = gateway_mac(net)?;
+    let Some((_, e)) = net.card.as_mut() else { return Err(String::from("no card Neo drives")) };
+    let me = e.mac;
+    for _ in 0..3 {
+        e.send(&ether(mac, me, 0x0800, &ipv4(17, lease.ip, to, &udp(mine, port, msg))));
+        let got = wait_for(e, Some(lease.ip), ms, |f| {
+            let ihl = (f.get(14).copied().unwrap_or(0) & 0xF) as usize * 4;
+            let u = 14 + ihl;
+            (f.len() >= u + 8
+                && f[12..14] == [8, 0]
+                && f[23] == 17
+                && f[26..30] == to
+                && f[u..u + 2] == port.to_be_bytes()
+                && f[u + 2..u + 4] == mine.to_be_bytes())
+            .then(|| f[u + 8..].to_vec())
+        });
+        if let Some(g) = got {
+            return Ok(g);
+        }
+    }
+    Err(alloc::format!("{} did not answer", ip_text(&to)))
+}
+
+/// DNS: the first IPv4 address of `name` (an A question to the lease's
+/// DNS server, or the gateway).
+fn resolve(net: &mut Net, name: &str) -> Result<[u8; 4], String> {
+    resolve_via(net, name, None)
+}
+
+/// As `resolve`, asking `server` if given (NSLOOKUP <name> <server>).
+fn resolve_via(net: &mut Net, name: &str, server: Option<[u8; 4]>) -> Result<[u8; 4], String> {
+    if let Some(ip) = parse_ip(name) {
+        return Ok(ip);
+    }
+    let lease = net.lease.unwrap_or_default();
+    let dns = server.unwrap_or(if lease.dns == [0; 4] { lease.gateway } else { lease.dns });
+    let id = (crate::clock::unix_seconds() as u16) ^ 0x4E4F;
+    let mut q = alloc::vec![(id >> 8) as u8, id as u8, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0];
+    for label in name.trim_end_matches('.').split('.') {
+        if label.is_empty() || label.len() > 63 {
+            return Err(alloc::format!("{}: not a host name", name));
+        }
+        q.push(label.len() as u8);
+        q.extend_from_slice(label.as_bytes());
+    }
+    q.extend_from_slice(&[0, 0, 1, 0, 1]);
+    let a = udp_ask(net, dns, 53, 40053, &q, 1_500)?;
+    if a.len() < 12 || a[0..2] != id.to_be_bytes() {
+        return Err(String::from("a strange DNS answer"));
+    }
+    let answers = u16::from_be_bytes([a[6], a[7]]);
+    // Skip the question.
+    let mut at = 12;
+    while at < a.len() && a[at] != 0 {
+        at += 1 + a[at] as usize;
+    }
+    at += 5;
+    for _ in 0..answers {
+        // The name: a pointer (2 bytes) or labels.
+        if at >= a.len() {
+            break;
+        }
+        if a[at] & 0xC0 == 0xC0 {
+            at += 2;
+        } else {
+            while at < a.len() && a[at] != 0 {
+                at += 1 + a[at] as usize;
+            }
+            at += 1;
+        }
+        if at + 10 > a.len() {
+            break;
+        }
+        let kind = u16::from_be_bytes([a[at], a[at + 1]]);
+        let len = u16::from_be_bytes([a[at + 8], a[at + 9]]) as usize;
+        at += 10;
+        if kind == 1 && len == 4 && at + 4 <= a.len() {
+            return Ok([a[at], a[at + 1], a[at + 2], a[at + 3]]);
+        }
+        at += len;
+    }
+    Err(alloc::format!("{}: no address (DNS {})", name, ip_text(&dns)))
+}
+
+/// What Neo DOS asks with kernel call 28, `which` 42: `ntp [server]`,
+/// `route`, `trace <host>`, `dns <name>`.
+pub fn tools(args: &str) -> String {
+    let mut t = String::new();
+    let mut w = args.split_whitespace();
+    let what = w.next().unwrap_or("");
+    let arg = w.next();
+    let done = with_net(|net| {
+        if let Err(e) = ensure_lease(net) {
+            let _ = writeln!(t, "error {}", e);
+            return;
+        }
+        let lease = net.lease.unwrap_or_default();
+        match what {
+            "route" => {
+                let mut prefix = 0;
+                for b in lease.mask {
+                    prefix += b.count_ones();
+                }
+                let net_ip = [0, 1, 2, 3].map(|k| lease.ip[k] & lease.mask[k]);
+                let _ = writeln!(t, "net {}/{} lan0 {}", ip_text(&net_ip), prefix, ip_text(&lease.ip));
+                let _ = writeln!(t, "default {} lan0", ip_text(&lease.gateway));
+                let _ = writeln!(t, "dns {}", ip_text(&lease.dns));
+            }
+            "dns" => match resolve_via(net, arg.unwrap_or(""), w.next().and_then(parse_ip)) {
+                Ok(ip) => {
+                    let _ = writeln!(t, "ip {}", ip_text(&ip));
+                }
+                Err(e) => {
+                    let _ = writeln!(t, "error {}", e);
+                }
+            },
+            "ntp" => {
+                let server = arg.unwrap_or("pool.ntp.org");
+                let ip = match resolve(net, server) {
+                    Ok(ip) => ip,
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                        return;
+                    }
+                };
+                let mut msg = [0u8; 48];
+                msg[0] = 0x23;
+                match udp_ask(net, ip, 123, 40123, &msg, 1_500) {
+                    Ok(a) if a.len() >= 48 && a[0] & 7 == 4 => {
+                        let s = u32::from_be_bytes([a[40], a[41], a[42], a[43]]) as u64;
+                        if s < 2_208_988_800 + 1_700_000_000 {
+                            let _ = writeln!(t, "error the server's time is not plausible");
+                            return;
+                        }
+                        let unix = s - 2_208_988_800;
+                        let off = crate::clock::correct(unix);
+                        let _ = writeln!(t, "server {} {}\nunix {}\noffset {}", server, ip_text(&ip), unix, off);
+                    }
+                    Ok(_) => {
+                        let _ = writeln!(t, "error a strange NTP answer");
+                    }
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                    }
+                }
+            }
+            "trace" => {
+                let target = match resolve(net, arg.unwrap_or("")) {
+                    Ok(ip) => ip,
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                        return;
+                    }
+                };
+                let mac = match gateway_mac(net) {
+                    Ok(m) => m,
+                    Err(e) => {
+                        let _ = writeln!(t, "error {}", e);
+                        return;
+                    }
+                };
+                let Some((_, e)) = net.card.as_mut() else { return };
+                let me = e.mac;
+                for ttl in 1..=15u8 {
+                    let mut icmp = alloc::vec![8, 0, 0, 0, 0x4E, 0x54, 0, ttl];
+                    icmp.extend_from_slice(b"Neo TRACE");
+                    let sum = checksum(&icmp);
+                    icmp[2..4].copy_from_slice(&sum.to_be_bytes());
+                    let start = crate::sched::TICKS.load(Ordering::Relaxed);
+                    e.send(&ether(mac, me, 0x0800, &ipv4_ttl(1, lease.ip, target, &icmp, ttl)));
+                    // Time exceeded (11) from a router on the way, or the echo reply (0).
+                    let got = wait_for(e, Some(lease.ip), 1_000, |f| {
+                        let ihl = (f.get(14).copied().unwrap_or(0) & 0xF) as usize * 4;
+                        let i = 14 + ihl;
+                        (f.len() >= i + 8 && f[12..14] == [8, 0] && f[23] == 1 && (f[i] == 11 || f[i] == 0))
+                            .then(|| ([f[26], f[27], f[28], f[29]], f[i]))
+                    });
+                    let ms = (crate::sched::TICKS.load(Ordering::Relaxed) - start) * 1000 / crate::arch::HZ as u64;
+                    match got {
+                        Some((from, kind)) => {
+                            let _ = writeln!(t, "hop {} {} {}", ttl, ip_text(&from), ms.max(10));
+                            if kind == 0 || from == target {
+                                break;
+                            }
+                        }
+                        None => {
+                            let _ = writeln!(t, "hop {} * 0", ttl);
+                        }
+                    }
+                }
+            }
+            _ => {
+                let _ = writeln!(t, "error ntp [server] | route | trace <host> | dns <name>");
+            }
+        }
+    });
+    if done.is_none() {
+        t.push_str("error the network is busy just now, or not started\n");
     }
     t
 }

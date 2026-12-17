@@ -2165,6 +2165,35 @@ expect "^UNPACK: 1 unpacked, 0 not"
 expect "^; S:Startup-Sequence"
 expect "^Release: new features (every fourth one is a Generalka, fixes only)"
 
+# Steps 250, 770: ROUTE, TZ and the local time, event scripts at start
+# and at ENDCLI.
+fresh_disk
+input='route
+tz Europe/Belgrade
+date
+echo echo Zdravo od starta >dh0:s/on-start
+echo echo Laku noc >dh0:s/on-shutdown
+events
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ROUTE, TZ, EVENTS: exit status $status, expected 33"
+expect "^default  *10.0.2.2  *lan0"
+expect "^Saved tz=Europe/Belgrade to ENVARC:"
+expect "^20[0-9-]* [0-9:]* CES*T (local)"
+expect "^  start     DH0:s/on-start     has a script"
+expect "^Event shutdown (DH0:s/on-shutdown)"
+expect "^Laku noc$"
+input='endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "event at start: exit status $status, expected 33"
+expect "^Event start (DH0:s/on-start)"
+expect "^Zdravo od starta$"
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

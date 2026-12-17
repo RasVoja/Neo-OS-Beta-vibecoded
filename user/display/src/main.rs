@@ -2112,6 +2112,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Steps 772 and 763: ZIP archives, the disk's health.
             MAct::Dos("zip", ("Alati › ZIP arhive (ZIP)", "Tools › ZIP archives (ZIP)")),
             MAct::Dos("diskhealth", ("Alati › Zdravlje diska (DISKHEALTH)", "Tools › Disk health (DISKHEALTH)")),
+            // Steps 250 and 770: the clock from the network, event scripts.
+            MAct::Dos("ntp", ("Alati › Sat sa mreže (NTP)", "Tools › Clock from the network (NTP)")),
+            MAct::Dos("events", ("Alati › Skripte događaja (EVENTS)", "Tools › Event scripts (EVENTS)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),

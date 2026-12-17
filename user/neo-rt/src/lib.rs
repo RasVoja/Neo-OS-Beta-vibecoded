@@ -1309,3 +1309,5 @@ fn panic(info: &core::panic::PanicInfo) -> ! {
 
 /// DISKHEALTH (step 763): the NVMe health log as `key=value` lines.
 pub const HW_DISK_HEALTH: u64 = 41;
+/// NTP, ROUTE, TRACE, DNS (step 250): the words go in the buffer, ended by 0.
+pub const HW_NET_TOOLS: u64 = 42;
