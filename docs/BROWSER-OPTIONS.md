@@ -2,7 +2,7 @@
 
 Owner decision (12 December 2026). In the roadmap: steps 700 to 703 (1.0) and 704 to 707 (1.1), chosen by the owner on 12 December 2026.
 
-Base: one Browser, WebKit first, Gecko second, Chromium third (1.2). Default search Mojeek, DuckDuckGo NoAI quick choice, SearXNG extra, never Google. All options are x86_64 first (ARM stub), [lite], and depend on step 251 (engine in the Browser).
+Base: one Browser, WebKit first, Gecko second, Chromium third (1.2). Default search Mojeek, DuckDuckGo NoAI quick choice, SearXNG extra, never Google. All options are x86_64 first (ARM stub), [lite], and depend on step 894 (the Voyager base, the first browser of 1.0) and step 251 (second engine).
 
 ## A. Privacy
 
