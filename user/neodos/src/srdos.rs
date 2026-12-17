@@ -151,7 +151,9 @@ pub fn list() {
     );
     for (sr, en) in NAMES {
         let up = sr.to_owned_upper();
-        let c = neo_rt::lang::cyr(up.as_str());
+        // cyr() keeps words in capitals Latin (names like DIR): the
+        // lower-case word goes over, then it is put in capitals.
+        let c = neo_rt::lang::cyr(sr).as_str().to_owned_upper();
         let pad = |t: &str, w: usize| w.saturating_sub(t.chars().count());
         println!(
             "  {}{:p1$} {}{:p2$} {}",

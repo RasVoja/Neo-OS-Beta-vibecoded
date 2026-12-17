@@ -5248,15 +5248,21 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     let mut sr_args = Txt::new();
     let (cmd, arg) = match srdos::english(cmd) {
         Some(en) => {
-            for (i, w) in arg.split(' ').enumerate() {
-                if i > 0 {
+            let mut first = true;
+            for w in arg.split(' ') {
+                // KOPIRAJ a U b: COPY takes "a b", so U is left out.
+                if w.eq_ignore_ascii_case("u") && matches!(en, "copy" | "move" | "rename") {
+                    continue;
+                }
+                if !first {
                     sr_args.push(" ");
                 }
-                let to = (w.eq_ignore_ascii_case("u") && matches!(en, "copy" | "move" | "rename")).then_some("to");
-                sr_args.push(to.or_else(|| srdos::english_arg(w)).unwrap_or(w));
+                first = false;
+                sr_args.push(srdos::english_arg(w).unwrap_or(w));
             }
-            // A Txt holds 240 bytes: a longer line keeps its own words.
-            let fits = sr_args.as_str().len() >= arg.len();
+            // A Txt holds 240 bytes: a longer line keeps its own words (U and
+            // the Serbian words make it no longer).
+            let fits = arg.len() < 200;
             (en, if fits { sr_args.as_str() } else { arg })
         }
         None => (cmd, arg),
