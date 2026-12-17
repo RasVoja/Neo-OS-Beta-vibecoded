@@ -247,52 +247,58 @@ Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja
 kao stavke (urađeno 16. decembra 2026, vidi dole)</td>
 </tr>
 <tr class="even">
+<td>806</td>
+<td>Meni za start u Neo izgledu: Dijanin logo, Neo boje, stavke na
+engleskom i srpskom, odbrojavanje kao traka; K prebacuje na klasičan
+meni (urađeno 16. decembra 2026, vidi dole)</td>
+</tr>
+<tr class="odd">
 <td>235</td>
 <td>Neo uređivač pokretanja: <code>S:Startup-Sequence</code> i
 <code>S:User-Startup</code>, sekunde po redu, uključi i isključi,
 pokreni kasnije, istorija</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>236</td>
 <td>Stack &amp; Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa
 Projektima</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>237</td>
 <td>Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i
 Linux kutiju, srpski <code>locl</code> oblici</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>238</td>
 <td>Poseban ekran: zahtev za ekran u Neo Kit-u, koriste ga Arkada i
 NeoFilm, uz povlačenje ekrana</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>239</td>
 <td>Most za skripte: <code>ADDRESS</code> u Neo DOS-u, Lua veza sa Lux
 portovima, pitanje Brave</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>240</td>
 <td><em>Gledaj me</em> snimač za Lux skripte</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>241</td>
 <td>Mrežno štampanje: pronalaženje IPP Everywhere i AirPrint štampača,
 ikone <code>PRT:</code>, deljenje USB štampača, red štampanja
 odeljenja</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>242</td>
 <td>Unija foldera u Ormaru Pro (oznaka slojeva, <em>Prikaži
 slojeve</em>) i pogled po programu u Bravi</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>243</td>
 <td>Neo mrežni disk: pronalaženje na kućnoj mreži, <code>p9fs</code>
 montiran kao ikona diska, SMB kao rezerva</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>244</td>
 <td>Neo Starter Pack: pitanja pri prvom pokretanju, paketi iz Riznice,
 moto ili koan</td>
@@ -363,6 +369,99 @@ red sa uputstvom ispod okvira je na engleskom i srpskom. Kod:
 test: <code>scripts/test-usb-x86_64.sh</code> (dole, dole, Enter bira
 samoproveru). Pravi računar: <a
 href="REAL-PC-TEST.sr.html">REAL-PC-TEST.sr.md</a> 4at.</p>
+<h2 id="meni-za-start-u-neo-izgledu-korak-806-16-decembar-2026">Meni za
+start u Neo izgledu (korak 806, 16. decembar 2026)</h2>
+<p>Vlasnik, 16. decembar 2026: <em>"Da li ovo može da izgleda malo lepše
+od GRUB-a, recimo vizuelno lepši meni u Neo stilu?"</em></p>
+<p><img src="../../docs/img/start-menu-neo-look.png"
+alt="Meni za start u Neo izgledu" /></p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Korak 757 (klasičan)</th>
+<th>Korak 806 (Neo izgled, podrazumevan)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ekran</td>
+<td>tekstualni ekran firmvera, crn</td>
+<td>crta ga loader: noćnoplavi prelaz (boje logoa)</td>
+</tr>
+<tr class="even">
+<td>Vrh</td>
+<td>jedan žuti red</td>
+<td><strong>Dijanin logo</strong> (varijanta C, kao na ekranu
+pokretanja), <em>Neo Boing Platinum OS</em>, <em>start menu · meni za
+start</em></td>
+</tr>
+<tr class="odd">
+<td>Stavke</td>
+<td>okvir, samo engleski</td>
+<td><strong>zaobljen panel</strong> sa platinastom ivicom; svaka stavka
+na <strong>engleskom</strong>, a ispod na <strong>srpskom</strong>;
+<strong>pločica sa brojem</strong> (taster koji je odmah pokreće)</td>
+</tr>
+<tr class="even">
+<td>Izabrana stavka</td>
+<td>obrnute boje</td>
+<td><strong>plava zaobljena traka</strong> sa <strong>crvenom tačkom
+Dijaninog šala</strong></td>
+</tr>
+<tr class="odd">
+<td>Podrazumevana</td>
+<td><em>(default)</em></td>
+<td><em>default · podrazumevano</em> u boji njenog krzna</td>
+</tr>
+<tr class="even">
+<td>Odbrojavanje</td>
+<td><em>... starts in 10 s.</em></td>
+<td><strong>traka koja se prazni</strong> sa crvenom tačkom na kraju,
+<em>Starts in 7 s · Kreće za 7 s</em></td>
+</tr>
+<tr class="odd">
+<td>Tasteri</td>
+<td>strelice, Home, End, Enter, 1 do 9</td>
+<td>isto, plus <strong>K</strong> (<em>klasičan</em>, ili
+<strong>C</strong>) za klasičan meni</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>K ili C</strong> prebacuje između dva izgleda na istoj
+stavci i pamti izbor u firmveru (UEFI promenljiva
+<code>NeoStartMenu</code>, Neo GUID
+<code>B0C8A6E2-6E65-4F00-8A1B-4E424F534D4E</code>); ništa se ne piše ni
+na jedan disk.</li>
+<li>Iz Nea: <code>DUALBOOT MENU</code> kaže koji je izgled postavljen;
+<code>DUALBOOT MENU NEO</code>, <code>CLASSIC</code> ili
+<code>SWITCH</code> ga menjaju (srpske reči: <code>MENI NEO</code>,
+<code>KLASICNI</code>, <code>PREBACI</code>). Traka menija › Neo ›
+<em>Izgled menija za start (Neo / klasičan)</em> pokreće
+<code>DUALBOOT MENU SWITCH</code>.</li>
+<li>Klasičan meni se sam pojavi kad firmver ne da ekran po kome se može
+crtati (nema GOP frame buffer-a, ili je manji od 640 x 480). Neo izgled
+crta u modu u kome je firmver (2x na 1920 x 1080 i više), a Fortress
+posle i dalje postavlja Full HD.</li>
+<li>Testovi su isti: sa <code>\boot\default.txt</code> meni je običan
+tekst i ništa ne čeka.</li>
+<li>Prvo AMD64: loader je UEFI x86_64 program; na ARM-u
+<code>DUALBOOT MENU</code> kaže da UEFI podešavanja pokretanja dolaze
+kasnije.</li>
+<li>GRUB meni na samom stiku (običan ISO, Secure Boot isključen) ostaje
+kakav je: čeka samo 1 sekundu.</li>
+</ul>
+<p>Inspired by: rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu
+(2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes
+(2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth
+(Linux, 2008). Srpski ugao: svaka stavka ima svoj srpski red, a
+<strong>K</strong> (<em>klasičan</em>) radi pored C. Kod:
+<code>loader/src/look.rs</code> (novo), <code>loader/src/main.rs</code>,
+<code>fortress/src/efi.rs</code> (<code>start_menu</code>),
+<code>fortress/src/syscall.rs</code> (poziv 37 <code>menu</code>),
+<code>user/neodos/src/install.rs</code> (<code>DUALBOOT MENU</code>),
+<code>user/display/src/main.rs</code> (stavka menija).</p>
 <h2 id="iz-os-9-dodato-29-novembra-2026">Iz OS-9 (dodato 29. novembra
 2026)</h2>
 <p><strong>OS-9</strong> firme Microware (sa Motorolom, za 6809, 1979;

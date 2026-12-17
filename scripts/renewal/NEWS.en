@@ -1,0 +1,8 @@
+System
+- Renewal: one place shows what an update brings, one button updates (RENEWAL, Neo › Renewal).
+- Differential updates: only the changed parts of a file travel when the stick carries neo-update-delta.tar.
+- Go back: the earlier version is kept beside the new one; RENEWAL BACK returns to it and forward again.
+Programs
+- Neo DOS: RENEWAL (OBNOVA), INSTALL BACK.
+Drivers
+- No driver changes in this update.

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>What else Neo takes from NixOS: packages by group, a Treasury
+shelf, generations (steps 878 to 884)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="what-else-neo-takes-from-nixos-packages-by-group-a-treasury-shelf-generations-steps-878-to-884">What
+else Neo takes from NixOS: packages by group, a Treasury shelf,
+generations (steps 878 to 884)</h1>
+<p>The owner asked (17 December 2026): <em>"What else can we take from
+NixOS? For example a clear installer by kinds of packages, by bigger
+packs (programs, games, classroom...), a selective install with easy
+adding later, like on Steam, one click."</em> He adopted all seven
+proposals on the card the same day (<em>"Yes, all (N1-N7)"</em>).
+Documentation only, nothing is coded. Serbian: <a
+href="../html-sr/NIXOS.sr.html">NIXOS.sr.md</a>.</p>
+<h2 id="what-nixos-is">What NixOS is</h2>
+<p>NixOS is a Linux distribution built on the Nix package manager: the
+whole system (packages, services, users, settings) is written in
+configuration files; every package lives apart in
+<code>/nix/store</code> under a name made from its exact dependencies,
+so an update never overwrites an old version; every rebuild is a new
+<strong>generation</strong> you can pick from the boot menu; and the
+same file builds the same system on another PC.</p>
+<h2 id="what-neo-already-has-not-repeated-here">What Neo already has
+(not repeated here)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Neo Recipe</strong>: your whole Neo as one readable text
+file, <code>RECIPE SAVE</code> / <code>RECIPE APPLY</code>, NixOS
+already credited</td>
+<td>step 358, <a href="MODERN-OS.html">MODERN-OS.md</a> (29 November
+2026)</td>
+</tr>
+<tr class="even">
+<td>Ten versions of every saved setting (the generations idea for
+settings)</td>
+<td>277, 278 (coded)</td>
+</tr>
+<tr class="odd">
+<td>Renewal: signed A/B system, <em>Go back</em> in one click</td>
+<td>279, 280</td>
+</tr>
+<tr class="even">
+<td>Boot menu: previous system, <em>last time it worked</em>; First Aid
+ladder</td>
+<td>234, 504 to 507</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo Starter Pack</strong>: packs from Treasury at the first
+start (School, Office, Creative, Retro, Develop)</td>
+<td>244 (<a href="ADVANCED.html">ADVANCED.md</a>, X11)</td>
+</tr>
+<tr class="even">
+<td><em>Give only this</em>, publishers and versions in Treasury</td>
+<td>780, 785</td>
+</tr>
+<tr class="odd">
+<td>Arcade keeps the previous emulator for a one-click return</td>
+<td><a href="GAMES.html">GAMES.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-new-steps">The new steps</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>878</td>
+<td><strong>Installer screen <em>What to install</em></strong>: groups
+Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music,
+Develop, each with its size and a short sentence; three choices
+<em>Lite</em>, <em>Everything</em>, <em>My choice</em>. The same groups
+as the Starter Pack (244), so the first start only asks what the
+installer did not. Neo DOS <code>INSTALL GROUPS</code>,
+<code>INSTALL DO … GROUPS=office,classroom</code></td>
+<td>1.0</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>879</td>
+<td><strong>Treasury as a shelf</strong>: the groups are shelves with
+covers, every program and pack shows <em>Installed</em> or <em>Add</em>;
+<em>Add</em> and <em>Remove</em> in one click, downloads in the
+background with the progress bar of the current look; <em>Remove</em>
+leaves nothing behind (the program is one bundle folder); <strong>packs
+without the internet</strong> from a USB stick or the ISO
+(<code>TREASURY ADD FROM USB0:</code>)</td>
+<td>1.0</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>880</td>
+<td><strong>Generations of programs</strong>: every change in Treasury
+writes a new numbered generation (list of programs and versions, kept in
+a content store where equal files are kept once); <em>Restart › Start
+the previous generation</em> and the same item in the boot menu;
+<em>Remove old generations</em> frees the space. The system
+<code>SYS:</code> stays A/B as before. Neo DOS <code>GEN LIST</code>,
+<code>GEN BACK</code>, <code>GEN CLEAN</code></td>
+<td>1.1</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>881</td>
+<td><strong>The Recipe as a live file in <code>ENV:</code></strong>
+(<code>ENV:Neo.recipe</code>): edit the text, Neo shows the plan in
+sentences (what is added, removed, changed), <em>Apply</em> makes a new
+generation. <strong>Classroom recipe</strong>: a teacher prepares one
+recipe on a USB stick and sets up 30 PCs the same way, with no
+network</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>882</td>
+<td><strong>Two versions of one program side by side</strong> (the old
+and the new GIMP), each with its own menu entry while both are kept;
+<em>Back to the previous version</em> per program in Treasury</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>883</td>
+<td><strong>Try it</strong>: run a program from Treasury without
+installing it; it gets no menu entry and is gone after a restart (lives
+in <code>TEMP:</code>). Neo DOS <code>TRY gimp</code> (SR
+<code>PROBAJ</code>)</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>884</td>
+<td><strong>System state</strong> in the System map (779): the current
+generation, what differs from the Recipe (a program added by hand, a
+setting changed) with <em>Write into the Recipe</em> or <em>Put
+back</em></td>
+<td>1.1</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 878 to 884</strong></td>
+<td></td>
+<td><strong>10 pm</strong>: 1.0 = 3, 1.1 = 7</td>
+</tr>
+</tbody>
+</table>
+<p>All steps go into programs Neo already has (Installer, Treasury,
+Restart, boot menu, Neo DOS, System map). Each one gets a Start menu
+place and a pull-down item: Treasury › <em>Shelves</em>, Neo menu ›
+<em>Restart</em> › <em>Previous generation</em>, Treasury › <em>Try
+it</em>.</p>
+<h2 id="neo-zen-what-we-do-not-take">Neo Zen: what we do not take</h2>
+<table>
+<thead>
+<tr class="header">
+<th>NixOS</th>
+<th>Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The Nix language</td>
+<td>the Recipe is plain lines in Serbian or English; a child clicks
+<em>Add</em>, a professional opens the text</td>
+</tr>
+<tr class="even">
+<td>Paths with hashes (<code>/nix/store/…</code>)</td>
+<td>stay hidden; the user sees names and versions</td>
+</tr>
+<tr class="odd">
+<td>Flakes, channels, overlays</td>
+<td>one Treasury, signed, with a plan in sentences</td>
+</tr>
+<tr class="even">
+<td>Building from source on your PC</td>
+<td>Neo build servers build and sign, the PC only downloads</td>
+</tr>
+<tr class="odd">
+<td>An account or a cloud</td>
+<td>never; everything works offline, no AI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="serbian-angle">Serbian angle</h2>
+<p>The <strong>Classroom</strong> group follows the primary school
+informatics curriculum (grades 5 to 8); a classroom recipe on a USB
+stick suits schools with slow internet; group and package names in
+Cyrillic and Latin; the Retro shelf has the Galaksija.</p>
+<p><em>Inspired by: Nix (Eelco Dolstra, 2003), NixOS (Eelco Dolstra,
+2003/2006), Steam library (Valve, 2003), Fedora Silverblue (Fedora,
+2018), MorphOS Chrysalis pack, <code>nix-shell</code> and
+<code>nix run</code> (Nix, 2000s; for Try it).</em></p>
+</body>
+</html>

@@ -605,6 +605,115 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4br. Obnova: šta donosi osvežavanje, diferencijalno osvežavanje, povratak (17. decembar 2026, koraci 279, 280, 342)
+
+Pokreni **instalirani** Neo. **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Stavi novi `neo-update.tar` (ili `neo-update-delta.tar`) na FAT32 fleš. Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `MOUNT`, pa `OBNOVA` (EN `RENEWAL`) | *Obnova*, *Instalirano na nvme: ...*, *Sada radi: ...*, *Fajl: USB0:neo-update...*, *Nova verzija*, *Šta je novo* (nekoliko redova), pa red po fajlu: *isto* ili *menja se* sa veličinom |
+| 2 | Neo meni › *Obnova (šta donosi osvežavanje)* | Neo DOS pokreće `RENEWAL` |
+| 3 | `OBNOVA DO` (ili Neo meni › *Obnova › Osveži*) | Fajlovi osveženi; sa delta fajlom *... napravljen od instaliranog: preneto N KiB umesto M KiB*; *Ranija verzija je sačuvana pored (prev-*)* |
+| 4 | Restart sa diska | Novi build u `VER`; tvoji fajlovi i podešavanja su tu |
+| 5 | Ponovo `OBNOVA` | *Ranija verzija za povratak*, i *Instalirani Neo je već ova verzija* |
+| 6 | `OBNOVA BACK` (ili `INSTALL BACK nvme`, Neo meni › *Obnova › Vrati raniju verziju*) | *Vraćam na: ...*, *Pročitano nazad: SHA-256 svakog fajla se slaže*, *Neo na nvme je vraćen na raniju verziju* |
+| 7 | Restart sa diska | Raniji build u `VER`; ponovo `OBNOVA BACK` ide napred |
+
+Isto kao lista: 1) OBNOVA pokazuje osvežavanje; 2) stavka menija; 3) OBNOVA DO; 4) restart; 5) već ova verzija; 6) OBNOVA BACK; 7) restart, raniji build.
+
+## 4bq. Zaključan ekran, ostava, alokator za realno vreme (17. decembar 2026, koraci 768, 771, 777)
+
+Pokreni instalirani Neo osvežen novim fajlovima (4br). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pritisni **Win+Shift+L** | Zaključan ekran: sat, Dijana spava, *Pritisni Enter*; Enter ga otvara (PIN još nije zadat) |
+| 2 | `ZAKLJUCAJ PIN 2468` (EN `LOCK`), pa Win+Shift+L | Tačka za svaku otkucanu cifru; pogrešan PIN kaže koliko pokušaja; 2468 i Enter otvara |
+| 3 | Pet pogrešnih PIN-ova | *Sačekaj 30 s*; tasteri do tada ništa ne rade |
+| 4 | `LOCK STATE`, `LOCK PIN OFF` | *Ekran: otvoren; PIN: zadat*, pa *PIN-a više nema* |
+| 5 | U prozoru Neo DOS-a klikni red, pa drugi red | Redovi su označeni; Ctrl+V ih kuca u komandnu liniju |
+| 6 | `OSTAVA Zdravo, ljubav i Džem`, `OSTAVA CYRILLIC`, `OSTAVA LATIN` (EN `CLIP`) | *Здраво, љубав и Џем*, pa opet latinica |
+| 7 | `DIR BOOT:`, pa `CLIP LAST`, `CLIP SAVE RAM:dir.txt`, `TYPE RAM:dir.txt` | Ceo spisak u fajlu |
+| 8 | `BOOTLOG TLSF` | *Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds ...)* sa najgorim vremenima; fotografija |
+
+Isto kao lista: 1) Win+Shift+L; 2) PIN; 3) pet pogrešnih pokušaja; 4) LOCK STATE i PIN OFF; 5) označi redove i Ctrl+V; 6) OSTAVA na oba pisma; 7) CLIP LAST i SAVE; 8) red TLSF samoprovere.
+
+## 4bp. F1 pomoć, JPEG fotografije, DreamCatcher Beleške (17. decembar 2026, koraci 733, 739, 821)
+
+Kopiraj dve-tri fotografije sa telefona ili aparata (JPEG, manje od 16 MB) na fleš. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori Kalkulator, pritisni **F1** | Neo DOS dolazi napred sa kratkom pomoći za Kalkulator |
+| 2 | `HELP PROGRAMS`, pa Pomoć › *Ovaj program (F1)* | Spisak strana pomoći po programu; pomoć prozora u prvom planu |
+| 3 | `JPEG TEST` | *prosečna razlika od libjpeg-a ... (OK)*, *Sličica: 64 x 48 (OK)*, *Pola fajla: odbijeno (OK)* |
+| 4 | `MOUNT`, `JPEG USB0:<foto>.jpg` | Veličina, *4:2:0*, *osnovni*, *Cela slika se čita, dekodirana za N ms*; progresivna fotografija kaže *progresivni JPEG (dolazi kasnije)* |
+| 5 | `JPEG USB0:<foto>.jpg U DH0:foto.qoi`, pa `THUMB DH0:foto.qoi` i `THUMB USB0:<foto>.jpg` | *Upisano kao QOI*, pa dve sličice |
+| 6 | `DRAWER USB0:` | Fotografije manje od 2 MB se vide kao male slike (veće za sada kao ikone) |
+| 7 | Pritisni **Win+D** bilo gde, otkucaj *Kupi hleb*, Enter | Neo DOS sa otkucanim `note `; *Beleška 1 je u Prijemnom* |
+| 8 | `ZABELEZI Позови Ђорђа`, `NOTE TASK 1`, `NOTE DONE 1`, `NOTE FIND djordja`, `NOTE LIST` | Ćirilična beleška nađena sa *djordja*; *[x] Kupi hleb* |
+| 9 | Neo meni › *DreamCatcher › Beleške (Win+D)* | Neo DOS pokreće `NOTE LIST` |
+
+Isto kao lista: 1) F1; 2) HELP PROGRAMS; 3) JPEG TEST; 4) tvoja fotografija; 5) u QOI i sličice; 6) Fioka; 7) Win+D; 8) beleške, zadaci, pretraga; 9) stavka menija.
+
+## 4bo. Štampanje na HP LaserJet: koji je štampač, srpska probna strana (17. decembar 2026, prvi delovi koraka 708, 709, 710)
+
+Tvoj **HP LaserJet MFP M139-M142** preko USB kabla. Traje oko 10 minuta. Napomena: ovaj model je najverovatnije *bez drajvera* (PWG raster, URF, PCLm), pa Neo na njega još ne može da štampa (IPP Everywhere, korak 241); ovaj test je o tome da ga pronađe.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Štampač uključen, USB uključen, pa pokreni Neo; `BOOTLOG printer` | *USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...*; fotografija reda |
+| 2 | `STAMPACI` (EN `PRINTERS`) | Tvoj štampač, *dvosmerni* ili *IPP preko USB-a*, jezici, *U tabeli LaserJet-a: MFP M14x*, *Prima: bez drajvera ...*; fotografija |
+| 3 | `PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;` | *Prima: PCL 5e i PCL 6 sa PJL: Neo štampa sam* |
+| 4 | `STAMPAJ PROBA U DH0:probna.pcl` (EN `PRINT TEST TO`), `PRINT TEST TO DH0:test.pcl EN` | *1 strana probne strane ... upisano* |
+| 5 | Kopiraj `probna.pcl` na Windows; ako imaš bilo koji PCL LaserJet (škola, kancelarija), pošalji ga direktno (`copy /b probna.pcl \\racunar\stampac`) | Jedna strana: oba pisma, *Ђурђевдан, Šećer, Džep*, skala sive, okvir na ivici strane |
+| 6 | Neo meni › *Štampači*, *Štampači › Probna strana (PCL)* | Neo DOS ih pokreće |
+
+Isto kao lista: 1) BOOTLOG printer; 2) STAMPACI; 3) PRINTERS ID; 4) probna strana; 5) strana na PCL štampaču, ako ga imaš; 6) stavke menija.
+
+## 4bn. Jedan fajl nazad iz rezervne kopije, srpska imena komandi, prijava greške (17. decembar 2026, koraci 363, 814, 813)
+
+Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BACKUP USB0:` (fleš), pa promeni jedan svoj fajl na DH0: | Fajl rezervne kopije |
+| 2 | `RESTORE USB0: SAMO <taj fajl>` | *Samo: ...*, jedan red *menja se*, i komanda sa `ONLY` i datumom za kucanje |
+| 3 | Otkucaj tu komandu sa datumom | Vraća se samo taj fajl; povratna karta je zapisana |
+| 4 | `RESTORE USB0: PROGRAM talas` | Samo podešavanja Talasa (`envarc/talas...`) |
+| 5 | `KOMANDE` | Tabela: latinica, ćirilica, engleski (*KOPIRAJ КОПИРАЈ COPY*) |
+| 6 | `KOPIRAJ BOOT:README U RAM:r.txt`, `ПРИКАЖИ RAM:r.txt`, `OBRIŠI RAM:r.txt SILOM` | Kopirano, prikazano, obrisano, kao COPY, TYPE, DELETE |
+| 7 | `PRIJAVI Meni se zamrzne posle F1` (EN `BUGREPORT`), `TYPE RAM:bug-report.txt` | *Izveštaj o grešci je u RAM:bug-report.txt i DH0:bug-report.txt*; u fajlu su verzija, procesor, poslednji zaustavljeni program i kraj BOOTLOG-a, nijedan tvoj fajl |
+| 8 | Pomoć › *Prijavi grešku…* | Neo DOS pokreće `BUGREPORT` |
+
+Isto kao lista: 1) BACKUP; 2) RESTORE SAMO; 3) sa datumom; 4) RESTORE PROGRAM; 5) KOMANDE; 6) srpske komande; 7) PRIJAVI; 8) stavka menija.
+
+## 4bm. Čvorišta Podešavanja i direktni linkovi, meka senka (17. decembar 2026, koraci 789, 790, prvi deo 696)
+
+Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PREFS CVORISTA` (EN `PREFS HUBS`) | Osam čvorišta: Izgled, Zvuk, Mreža, Jezik i tastatura, Ekran i napajanje, Uređaji, Korisnik i profili, Privatnost i bezbednost |
+| 2 | `PREFS izgled`, `PREFS look` | Laki izbori čvorišta Izgled, i *Još… PREFS look JOS* |
+| 3 | `PREFS izgled JOS` | Napredni se otvore u istom spisku |
+| 4 | `PREFS look/goodbye`, `PREFS privacy/pin` | Samo to podešavanje (direktan link) |
+| 5 | Pogledaj prozor u izgledu Silver, pa `SETENV look ice` | Silver: meka senka koja bledi; ICE: tvrda, četvrtasta senka; fotografija oba |
+
+Isto kao lista: 1) PREFS CVORISTA; 2) čvorište; 3) JOS; 4) direktni linkovi; 5) meka senka.
+
+## 4bl. Neo test kutija na Windowsu, uputstvo za programe (17. decembar 2026, koraci 811, 734)
+
+Na Windowsu 10 ili 11, sa instaliranim QEMU-om za Windows (qemu.weilnetz.de). Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Raspakuj `neo-testbox.zip`, dupli klik na `neo-testbox.bat` | QEMU prozor, Neo meni za start, pa radni sto |
+| 2 | U prozoru: `SETENV SAVE look srbija`, zatvori QEMU, pokreni ponovo | Izgled Srbija ostaje (fajl-disk od 2 GB čuva DH0:) |
+| 3 | Otvori `guide/html-sr/PROGRAMS.sr.html` (ili `PROGRAMS.html`) | Uputstvo za radni sto i osnovne programe, iste strane kao F1 |
+
+Isto kao lista: 1) test kutija se pokreće; 2) podešavanja ostaju; 3) uputstvo za programe.
+
 ## 4bk. Sat sa mreže, vremenska zona, ROUTE i TRACE, skripte događaja (17. decembar 2026, koraci 250, 770)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). LAN kabl uključen (Intel LAN na WRX80). Traje oko 10 minuta.

@@ -397,7 +397,17 @@ pub fn thumb_cmd(shell: &Shell, arg: &str) {
         println!("THUMB {}: {} x {} {} ({} us)", label, t.w, t.h, tr("iz keša", "from the cache"), us);
         return;
     }
-    match thumb::from_qoi(&pic[..n], t) {
+    let made = if pic[..n].starts_with(b"\xFF\xD8") {
+        // A JPEG photo (step 739): made straight from its bands.
+        crate::jpeg::thumb_from(&pic[..n], t).map_err(|e| {
+            let (sr, en) = e.words();
+            println!("THUMB {}: {}", label, tr(sr, en));
+            None
+        })
+    } else {
+        thumb::from_qoi(&pic[..n], t).map_err(Some)
+    };
+    match made {
         Ok((w, h)) => {
             let ms = (ticks().0 - t0) * 1000 / hz;
             cache.put(key, t);
@@ -424,12 +434,13 @@ pub fn thumb_cmd(shell: &Shell, arg: &str) {
                 );
             }
         }
-        Err(thumb::Bad::NotQoi) => println!(
+        Err(None) => {}
+        Err(Some(thumb::Bad::NotQoi)) => println!(
             "THUMB: {} {}",
             label,
-            tr("nije QOI slika (GRAB ih pravi).", "is not a QOI picture (GRAB makes them).")
+            tr("nije QOI ni JPEG slika (GRAB pravi QOI).", "is not a QOI or JPEG picture (GRAB makes QOI).")
         ),
-        Err(thumb::Bad::Short) => {
+        Err(Some(thumb::Bad::Short)) => {
             println!("THUMB: {} {}", label, tr("je kraća nego što kaže.", "is shorter than it says."))
         }
     }

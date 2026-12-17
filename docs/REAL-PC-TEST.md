@@ -605,6 +605,115 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4br. Renewal: what an update brings, a differential update, going back (17 December 2026, steps 279, 280, 342)
+
+Start the **installed** Neo. **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Put the new `neo-update.tar` (or `neo-update-delta.tar`) on a FAT32 stick. Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `MOUNT`, then `RENEWAL` (SR `OBNOVA`) | *Renewal*, *Installed on nvme: ...*, *Running now: ...*, *File: USB0:neo-update...*, *New version*, *What is new* (a few lines), then a line per file: *same* or *changes* with its size |
+| 2 | Neo menu › *Renewal (what an update brings)* | Neo DOS runs `RENEWAL` |
+| 3 | `RENEWAL DO` (or Neo menu › *Renewal › Update*) | The files updated; with the delta file *... built from the installed one: N KiB carried instead of M KiB*; *The earlier version is kept beside it (prev-*)* |
+| 4 | Restart from the disk | The new build in `VER`; your files and settings are there |
+| 5 | `RENEWAL` again | *Earlier version kept to go back to*, and *The installed Neo is already this version* |
+| 6 | `RENEWAL BACK` (or `INSTALL BACK nvme`, Neo menu › *Renewal › Go back*) | *Going back to: ...*, *Read back: every file's SHA-256 matches*, *Neo on nvme is back at the earlier version* |
+| 7 | Restart from the disk | The earlier build in `VER`; `RENEWAL BACK` again goes forward |
+
+Same as a list: 1) RENEWAL shows the update; 2) menu item; 3) RENEWAL DO; 4) restart; 5) already this version; 6) RENEWAL BACK; 7) restart, earlier build.
+
+## 4bq. The lock screen, the clipboard, the real-time allocator (17 December 2026, steps 768, 771, 777)
+
+Start the installed Neo updated with the new files (4br). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Press **Win+Shift+L** | The lock screen: the clock, Dijana asleep, *Press Enter*; Enter opens it (no PIN set yet) |
+| 2 | `LOCK PIN 2468` (SR `ZAKLJUCAJ`), then Win+Shift+L | Dots for each digit typed; a wrong PIN says how many tries; 2468 and Enter opens |
+| 3 | Five wrong PINs | *Wait 30 s*; the keys do nothing until then |
+| 4 | `LOCK STATE`, `LOCK PIN OFF` | *Screen: open; PIN: set*, then *The PIN is gone* |
+| 5 | In the Neo DOS window click a line, click another line | The lines are marked; Ctrl+V types them at the prompt |
+| 6 | `CLIP Zdravo, ljubav i Džem`, `CLIP CYRILLIC`, `CLIP LATIN` (SR `OSTAVA`) | *Здраво, љубав и Џем*, then the Latin again |
+| 7 | `DIR BOOT:`, then `CLIP LAST`, `CLIP SAVE RAM:dir.txt`, `TYPE RAM:dir.txt` | The whole listing in the file |
+| 8 | `BOOTLOG TLSF` | *Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds ...)* with the worst times; photo |
+
+Same as a list: 1) Win+Shift+L; 2) PIN; 3) five wrong tries; 4) LOCK STATE and PIN OFF; 5) select lines and Ctrl+V; 6) CLIP in both scripts; 7) CLIP LAST and SAVE; 8) TLSF self-test line.
+
+## 4bp. F1 help, JPEG photos, DreamCatcher Notes (17 December 2026, steps 733, 739, 821)
+
+Copy two or three photos from your phone or camera (JPEG, under 16 MB) to a stick. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open the Calculator, press **F1** | Neo DOS comes forward with the Calculator's short help |
+| 2 | `HELP PROGRAMS`, then Help › *This program (F1)* | The list of program help pages; the help of the window in front |
+| 3 | `JPEG TEST` | *mean difference from libjpeg ... (OK)*, *Thumbnail: 64 x 48 (OK)*, *Half a file: refused (OK)* |
+| 4 | `MOUNT`, `JPEG USB0:<photo>.jpg` | Its size, *4:2:0*, *baseline*, *The whole picture reads, decoded in N ms*; a progressive photo says *progressive JPEG (comes later)* |
+| 5 | `JPEG USB0:<photo>.jpg TO DH0:photo.qoi`, then `THUMB DH0:photo.qoi` and `THUMB USB0:<photo>.jpg` | *Written as QOI*, then two thumbnails |
+| 6 | `DRAWER USB0:` | Photos under 2 MB show as small pictures (larger ones as icons, for now) |
+| 7 | Press **Win+D** anywhere, type *Kupi hleb*, Enter | Neo DOS with `note ` typed; *Note 1 is in the Inbox* |
+| 8 | `NOTE Позови Ђорђа`, `NOTE TASK 1`, `NOTE DONE 1`, `NOTE FIND djordja`, `NOTE LIST` (SR `ZABELEZI`) | The Cyrillic note found by *djordja*; *[x] Kupi hleb* |
+| 9 | Neo menu › *DreamCatcher › Notes (Win+D)* | Neo DOS runs `NOTE LIST` |
+
+Same as a list: 1) F1; 2) HELP PROGRAMS; 3) JPEG TEST; 4) your photo; 5) to QOI and thumbnails; 6) Drawer; 7) Win+D; 8) notes, tasks, find; 9) menu item.
+
+## 4bo. Printing to an HP LaserJet: what the printer is, the Serbian test page (17 December 2026, first parts of steps 708, 709, 710)
+
+Your **HP LaserJet MFP M139-M142** by USB cable. Takes about 10 minutes. Note: this model is most likely *driverless* (PWG raster, URF, PCLm), so Neo cannot print to it yet (IPP Everywhere, step 241); this test is about finding it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Printer on, USB in, then start Neo; `BOOTLOG printer` | *USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...*; photo of the line |
+| 2 | `PRINTERS` (SR `STAMPACI`) | Your printer, *bidirectional* or *IPP over USB*, its languages, *In the LaserJet table: MFP M14x*, *Takes: driverless ...*; photo |
+| 3 | `PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;` | *Takes: PCL 5e and PCL 6 with PJL: Neo prints by itself* |
+| 4 | `PRINT TEST TO DH0:probna.pcl` (SR `STAMPAJ PROBA U ...`), `PRINT TEST TO DH0:test.pcl EN` | *1 pages of the test page ... written* |
+| 5 | Copy `probna.pcl` to Windows; if you have any PCL LaserJet (school, office), send it raw (`copy /b probna.pcl \\computer\printer`) | One page: both scripts, *Ђурђевдан, Šećer, Džep*, a grey scale, a frame at the page's edge |
+| 6 | Neo menu › *Printers*, *Printers › Test page (PCL)* | Neo DOS runs them |
+
+Same as a list: 1) BOOTLOG printer; 2) PRINTERS; 3) PRINTERS ID; 4) PRINT TEST; 5) the page on a PCL printer, if you have one; 6) menu items.
+
+## 4bn. One file back from a backup, Serbian command names, a bug report (17 December 2026, steps 363, 814, 813)
+
+Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BACKUP USB0:` (a stick), then change one file of yours on DH0: | The backup file |
+| 2 | `RESTORE USB0: ONLY <that file>` | *Only: ...*, one line *changed*, and the command with `ONLY` and the date to type |
+| 3 | Type that command with the date | Only that one file comes back; the return ticket is written |
+| 4 | `RESTORE USB0: PROGRAM talas` | Only Wave's settings (`envarc/talas...`) |
+| 5 | `KOMANDE` | The table: Latin, Cyrillic, English (*KOPIRAJ КОПИРАЈ COPY*) |
+| 6 | `KOPIRAJ BOOT:README U RAM:r.txt`, `ПРИКАЖИ RAM:r.txt`, `OBRISI RAM:r.txt SILOM` | Copied, shown, deleted, as COPY, TYPE, DELETE |
+| 7 | `BUGREPORT Meni se zamrzne posle F1` (SR `PRIJAVI`), `TYPE RAM:bug-report.txt` | *The bug report is in RAM:bug-report.txt and DH0:bug-report.txt*; the file has the version, CPU, last stopped program and the end of BOOTLOG, none of your files |
+| 8 | Help › *Report a bug…* | Neo DOS runs `BUGREPORT` |
+
+Same as a list: 1) BACKUP; 2) RESTORE ONLY; 3) with the date; 4) RESTORE PROGRAM; 5) KOMANDE; 6) Serbian commands; 7) BUGREPORT; 8) menu item.
+
+## 4bm. Prefs hubs and deep links, the soft shadow (17 December 2026, steps 789, 790, first part of 696)
+
+Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PREFS HUBS` (SR `PREFS CVORISTA`) | Eight hubs: Look, Sound, Network, Language and keyboard, Screen and power, Devices, User and profiles, Privacy and security |
+| 2 | `PREFS look`, `PREFS izgled` | The Look hub's easy choices, and *More… PREFS look MORE* |
+| 3 | `PREFS look MORE` | The advanced ones unfold in the same list |
+| 4 | `PREFS look/goodbye`, `PREFS privacy/pin` | Only that setting (a deep link) |
+| 5 | Look at a window on the Silver look, then `SETENV look ice` | Silver: a soft shadow that fades out; ICE: the hard square shadow; photo of both |
+
+Same as a list: 1) PREFS HUBS; 2) a hub; 3) MORE; 4) deep links; 5) soft shadow.
+
+## 4bl. The Neo test box on Windows, the program manual (17 December 2026, steps 811, 734)
+
+On Windows 10 or 11, with QEMU for Windows installed (qemu.weilnetz.de). Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Unpack `neo-testbox.zip`, double-click `neo-testbox.bat` | A QEMU window, Neo's start menu, then the desk |
+| 2 | In the window: `SETENV SAVE look srbija`, close QEMU, start again | The Srbija look stays (the 2 GB disk file keeps DH0:) |
+| 3 | Open `guide/html-en/PROGRAMS.html` (or `PROGRAMS.sr.html`) | The manual of the desk and the basic programs, the same pages as F1 |
+
+Same as a list: 1) the test box starts; 2) settings stay; 3) the program manual.
+
 ## 4bk. The clock from the network, time zone, ROUTE and TRACE, event scripts (17 December 2026, steps 250, 770)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). The LAN cable in (the Intel LAN of the WRX80). Takes about 10 minutes.

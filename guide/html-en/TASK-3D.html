@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Boing Platinum OS: leaner menus, working by task, and an
+experimental 3D/2.5D GUI</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="neo-boing-platinum-os-leaner-menus-working-by-task-and-an-experimental-3d25d-gui">Neo
+Boing Platinum OS: leaner menus, working by task, and an experimental
+3D/2.5D GUI</h1>
+<p>Analysis of 16 December 2026, <strong>adopted by the owner the same
+evening</strong> (<em>"Implement everything and reserve the
+steps"</em>): steps <strong>789 to 805</strong> are reserved in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>, and decisions D1 to D6 at the
+end are taken as proposed. Docs only, nothing coded yet. Serbian: <a
+href="../html-sr/TASK-3D.sr.html">TASK-3D.sr.md</a>.</p>
+<p><strong>Short answer in three sentences</strong></p>
+<ol type="1">
+<li>Submenus stay only as one level and only for long lists of the same
+kind; everything else leads to <strong>hubs</strong> in one Prefs
+window, with 3-5 easy choices and a <em>More…</em> button.</li>
+<li>Neo already has most parts of a "task-oriented OS" (DreamCatcher,
+Neo Plumber, Smart Drop, state save, What I changed, Ask Neo); what is
+missing is one shared object, the <strong>Task</strong>, which
+DreamCatcher opens and closes.</li>
+<li>For 3D: <strong>the desk stays 2D</strong>, a <strong>2.5D
+"Room"</strong> view is added for orientation, and <strong>spatial
+sound</strong> works as a quiet helper; full 3D goes into 1.2, together
+with the GPU driver and VR (663-667).</li>
+</ol>
+<hr />
+<h2 id="1-prefs-hubs-and-menus">1. Prefs hubs and menus</h2>
+<h3 id="11-what-we-have-today">1.1 What we have today</h3>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Step 699</td>
+<td>One <strong>Prefs</strong> (everyday, categories) + <strong>Advanced
+Prefs</strong>, shared search, menus of 5-7 items. First part coded in
+S-165 (Neo DOS <code>PREFS</code>, <code>ADVANCED</code>,
+<code>FIND</code>); the graphic window waits for Neo Kit 617-619</td>
+</tr>
+<tr class="even">
+<td>Step 783</td>
+<td><em>What I changed</em> (CHANGES)</td>
+</tr>
+<tr class="odd">
+<td>Profiles 1.1</td>
+<td>Kid / normal / pro</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-proposal-two-levels-no-more">1.2 Proposal: two levels, no
+more</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>What the user sees</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Prefs home</strong></td>
+<td>8 large hub tiles + search at the top</td>
+<td>No submenus. A tile shows the current state ("Theme: Platinum,
+Calm")</td>
+</tr>
+<tr class="even">
+<td><strong>Hub</strong></td>
+<td>3-5 <strong>easy choices</strong> as cards with a live preview (e.g.
+4 theme thumbnails)</td>
+<td>Change applies at once, <em>Undo</em> bar for 10 s</td>
+</tr>
+<tr class="odd">
+<td><strong>More…</strong></td>
+<td>The rest of that hub's settings <strong>unfold in
+place</strong></td>
+<td>No new window, no third level</td>
+</tr>
+<tr class="even">
+<td><strong>Advanced</strong></td>
+<td>A switch at the bottom of the same window (Advanced Prefs is a mode,
+not a second program)</td>
+<td>Pro profile has it on</td>
+</tr>
+</tbody>
+</table>
+<p>Proposed eight hubs: <strong>Look</strong>, <strong>Sound</strong>,
+<strong>Network</strong>, <strong>Language and keyboard</strong>,
+<strong>Screen and power</strong>, <strong>Devices</strong>,
+<strong>User and profiles</strong>, <strong>Privacy and
+security</strong>.</p>
+<h3 id="13-pull-down-menus-do-submenus-stay">1.3 Pull-down menus: do
+submenus stay?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Submenu stays</th>
+<th>Leads to a hub</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recent files, theme list, language, Open with</td>
+<td>Every "Settings…" item in a program (e.g. <em>View › View
+settings…</em> opens the Look hub at the right spot)</td>
+</tr>
+<tr class="even">
+<td>At most one level, at most 7 items</td>
+<td>Anything with switches and sliders</td>
+</tr>
+</tbody>
+</table>
+<p>Rule: <strong>the menu chooses, the hub adjusts.</strong> Deep links
+also work from Neo DOS: <code>PREFS look/theme</code>.</p>
+<h3 id="14-what-is-better-than-android-and-windows">1.4 What is better
+than Android and Windows</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Their problem</th>
+<th>Neo answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The same thing in two places (Windows: Settings and Control
+Panel)</td>
+<td>Every setting has <strong>one home</strong>; other entries are only
+shortcuts</td>
+</tr>
+<tr class="even">
+<td>You do not know what you changed</td>
+<td><em>Undo</em> bar + <em>What I changed</em> list (783)</td>
+</tr>
+<tr class="odd">
+<td>Search knows only the exact word</td>
+<td>Synonyms in English (UK and US) and Serbian (both scripts):
+"wallpaper", "background", "pozadina" give the same result</td>
+</tr>
+<tr class="even">
+<td>A hidden expert world</td>
+<td>Each setting shows its Neo DOS equivalent in small type
+(<code>SETENV look roots</code>), so the user learns the command line on
+the way</td>
+</tr>
+<tr class="odd">
+<td>Too many choices for a beginner</td>
+<td>Ready sets at the top of a hub: <em>For kids</em>, <em>For
+work</em>, <em>For play</em>, <em>Quiet evening</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by:</strong> the AmigaOS Prefs drawer (Commodore,
+Amiga, 1985); MUI settings (Stefan Stuntz, Amiga, 1993); Mac OS X System
+Preferences (Apple, 2001); Android Settings (Google, 2008, Material
+2014); Windows 11 Settings (Microsoft, 2021); KDE System Settings (KDE,
+2008).</p>
+<p><strong>Serbian angle:</strong> the <em>Language and keyboard</em>
+hub puts <strong>Cyrillic / Latin / both live</strong> first, plus
+ekavian/ijekavian and the "Serbia" layout; a set <em>Like at home</em>
+(Serbian, 24-hour clock, day.month.year, dinar, Monday first).</p>
+<hr />
+<h2 id="2-modern-gui-paradigms-what-to-take-while-staying-neo">2. Modern
+GUI paradigms: what to take while staying Neo</h2>
+<p>The Neo philosophy stays: <strong>offline, no cloud AI, the user sees
+and approves, Neo Zen (calm by default), programs grow instead of new
+apps.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Paradigm</th>
+<th>We take</th>
+<th>We do not take</th>
+<th>What we already have</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Generative UI</strong></td>
+<td>"Build me a panel": Ask Neo picks only from a <strong>closed
+set</strong> of Neo Kit parts (button, list, chart) and saves it as a
+<code>.neoui</code> file the user can see and edit</td>
+<td>A UI that changes by itself, unpredictably</td>
+<td>Tiles, Neo BOOPSI (option D for 1.1)</td>
+<td>Neo Kit, DreamCatcher</td>
+</tr>
+<tr class="even">
+<td><strong>Intent / agentic</strong></td>
+<td>A <strong>"What do you want to do?"</strong> bar: verb + object
+("shrink these photos and send them to Marko"). First by rules (a verb
+dictionary), later with Ask Neo. Always a <strong>plan before
+running</strong></td>
+<td>An agent that clicks by itself without asking</td>
+<td>Neo Plumber (Plan 9 plumber), Smart Drop, Watch me,
+<code>AUTOMATE</code></td>
+<td>Find/Ask Neo, Neo DOS <code>DO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Spatial 3D</strong></td>
+<td>2.5D <em>Room</em> for overview, 3D in 1.2</td>
+<td>3D as a mandatory desk</td>
+<td>VR steps 663-667</td>
+<td>Desk (Cabinet)</td>
+</tr>
+<tr class="even">
+<td><strong>Multimodal input</strong></td>
+<td>"This/here": voice + whatever is under the pointer or finger</td>
+<td>Eye tracking as a requirement</td>
+<td>SPEAK, voice commands (325-330), touch 693</td>
+<td>Neo Kit, SPEAK</td>
+</tr>
+<tr class="odd">
+<td><strong>Zero-UI / ambient</strong></td>
+<td>Triggers from the computer itself: time, battery, network, a
+plugged-in device ("when I plug in the camera, open import")</td>
+<td>Biometrics, an always-on microphone, a camera that watches</td>
+<td><code>AUTOMATE</code>, Caretaker</td>
+<td>Prefs › Privacy: all off until the user turns it on</td>
+</tr>
+<tr class="even">
+<td><strong>Progressive disclosure</strong></td>
+<td>Hub › More… › Advanced; kid/normal/pro profiles</td>
+<td>Menus that hide items by themselves (Office 2000 "personalised
+menus" confused people)</td>
+<td>699, profiles</td>
+<td>Everywhere</td>
+</tr>
+<tr class="odd">
+<td><strong>Context awareness</strong></td>
+<td><em>Focus</em> mode per task, denser screen for pro, larger for
+kids, dark in the evening</td>
+<td>Guessing without explaining</td>
+<td>Effects by GPU class, profiles</td>
+<td>Prefs, Bar</td>
+</tr>
+<tr class="even">
+<td><strong>Human-in-the-loop</strong></td>
+<td>Every automatic action shows: what, why, how sure,
+<strong>Undo</strong></td>
+<td>Silent actions</td>
+<td>What I changed (783), Time Traveller, System map (779)</td>
+<td>Everywhere, mandatory</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by:</strong> "Put-That-There" (Richard Bolt, MIT,
+1980) for voice + pointing; the Plan 9 plumber (Bell Labs, 1992); ARexx
+(William Hawes, Amiga, 1987; in AmigaOS 2.0, 1990); Apple Automator (Mac
+OS X, 2005) and Shortcuts (iOS, 2018); generative UI in AI toolkits
+(2024-2025); Microsoft Office 2000 personalised menus as an example of
+what NOT to do.</p>
+<p><strong>Serbian angle:</strong> the "What do you want to do?" bar
+understands Serbian with its cases ("pošalji Marku", "slike od juče"),
+Cyrillic and Latin; voice commands come in Serbian first, not after
+English.</p>
+<hr />
+<h2 id="3-file-and-app-as-one-object-and-editing-inside-the-file">3.
+File and app as one object, and "editing inside the file"</h2>
+<p>Neo does not erase the difference between file and program, but
+<strong>moves it out of the way</strong>: the user works with
+<strong>things</strong> (a photo, a song, a letter), and the program is
+a tool that appears when needed.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>How in Neo</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Step into the file</strong></td>
+<td>A double click or tap on a photo, video or text in Cabinet (or in
+the Room) opens <strong>quick editing in place</strong>: a bar with 5-7
+actions (crop, rotate, trim, rename a heading). The code comes from the
+NeoPhoto/NeoFilm/Quill libraries; it is not a new program. <em>Open the
+full program</em> is one button</td>
+<td>OLE 2 in-place editing (Microsoft, Windows, 1993); OpenDoc (Apple,
+Mac, 1994-1997); Amiga datatypes (AmigaOS 3.0, 1992)</td>
+</tr>
+<tr class="even">
+<td><strong>A file knows what it is</strong></td>
+<td>Attributes and queries (who, when, which task) in Find</td>
+<td>BeOS attributes and queries (Be Inc., 1996-1998)</td>
+</tr>
+<tr class="odd">
+<td><strong>Document at the centre</strong></td>
+<td>A new document is made from Cabinet (<em>New › Letter</em>), not
+"open the program, then New"</td>
+<td>Xerox Star (1981)</td>
+</tr>
+<tr class="even">
+<td><strong>Verbs on the object</strong></td>
+<td>Right click gives the verbs the object knows ("send", "translate",
+"shrink"), whichever program does it</td>
+<td>Plan 9 plumber; Smart Drop (Neo)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2
+id="4-the-task-as-a-basic-object-dreamcatcher-as-beginning-and-end">4.
+The Task as a basic object: DreamCatcher as beginning and end</h2>
+<p>A <strong>Task</strong> = a node of type <em>task</em> in
+DreamCatcher that holds: files, open windows (through state save 697),
+browser tabs, notes, a deadline in the Calendar, and a history of what
+was done.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Moment</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Start</strong></td>
+<td>In DreamCatcher: idea › <em>Make a task</em>. Or the "What do you
+want to do?" bar suggests a task</td>
+</tr>
+<tr class="even">
+<td><strong>Work</strong></td>
+<td><em>Open task</em> brings back every window and file exactly where
+it was. Everything you save while the task is active belongs to it
+automatically. The Bar shows the task name</td>
+</tr>
+<tr class="odd">
+<td><strong>Pause</strong></td>
+<td><em>Park task</em>: save state, clear the desk. Another task opens
+on a clean desk</td>
+</tr>
+<tr class="even">
+<td><strong>End</strong></td>
+<td><em>Finish</em>: DreamCatcher writes a short report (what was made,
+which files), archives the task's desk, and the node moves to
+<em>Done</em></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>How it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GUI</td>
+<td>Tasks as tiles on the Bar; Win+Tab shows tasks, not windows</td>
+</tr>
+<tr class="even">
+<td><strong>Neo DOS</strong></td>
+<td><code>TASK NEW "Music video"</code>, <code>TASK OPEN</code>,
+<code>TASK ADD photo.png</code>, <code>TASK PARK</code>,
+<code>TASK DONE</code>, <code>TASK LIST</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Neo BASIC</strong></td>
+<td>A <code>TASK</code> object, <code>ON TASK OPEN DO …</code>,
+<code>FOR EACH FILE IN TASK</code> (e.g. a script that turns every image
+into a PDF when the task ends)</td>
+</tr>
+<tr class="even">
+<td>SDK</td>
+<td>A program declares what it can save and restore
+(<code>task.save_state</code>, <code>task.restore_state</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by:</strong> KDE Plasma Activities (KDE, Linux,
+2008); Microsoft Task Gallery (Microsoft Research, Windows, 2000); Mac
+Spaces (Apple, Mac OS X 10.5, 2007); Arc browser Spaces (The Browser
+Company, 2022); Lotus Agenda (Lotus, DOS, 1988) for things that find
+their own place.</p>
+<p><strong>Serbian angle:</strong> task templates <em>For school</em>
+(essay, presentation), <em>For paperwork</em> (official letter from
+760-765, scanned documents, deadline), <em>Slava</em> (guest list,
+recipes, budget), <em>For music</em> (song, cover, video).</p>
+<h3 id="41-demo-jobs-examples">4.1 Demo jobs (examples)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Job</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td><strong>Music video for a song</strong> (LTDFM)</td>
+<td>DreamCatcher: task "Video". Drag the song from Gramophone and the
+record cover from a folder. In NeoFilm <em>step into the clip</em>,
+point with the mouse and say "cut here". End: MP4 export, task done,
+report</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td><strong>School essay on Tesla</strong></td>
+<td>Task from a template. Ask Neo (offline) suggests a plan,
+DreamCatcher turns it into an outline in Quill. <em>Step into</em>
+photos and crop them in place. End: PDF and send to the teacher</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><strong>Holiday photos</strong></td>
+<td>Bar: "shrink these photos by half and send them to Marko". Neo shows
+the plan (14 photos, 48 MB › 9 MB, Pismo, recipient Marko), you click
+<em>Do it</em>, and <em>Undo</em> still works afterwards</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td><strong>A children's story</strong> (Kids' room)</td>
+<td>Large nodes and stickers, by voice "add a cat here", print</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-experimental-3d--25d-neo-gui">5. Experimental 3D / 2.5D Neo
+GUI</h2>
+<h3 id="51-three-desk-modes">5.1 Three desk modes</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Description</th>
+<th>Good for</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Flat (2D)</strong></td>
+<td>Today's Neo desk</td>
+<td>Work, precision, text. <strong>Default</strong></td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td><strong>Room (2.5D, isometric)</strong></td>
+<td>A study seen from above at an angle: files are objects on the desk
+and shelves. Document = a notebook whose thickness follows its size;
+photo = a frame; music = a <strong>vinyl record</strong> (with its
+sleeve); video = a film reel or cassette; folder = a box or drawer; task
+= a desk of its own. Zooming from the Room back to Flat is one key</td>
+<td>Overview, orientation, "where is what", kids, presenting</td>
+<td>1.1, experiment</td>
+</tr>
+<tr class="odd">
+<td><strong>Space (3D)</strong></td>
+<td>Windows and objects in 3D space, the camera moves; the same mode in
+VR (663-667)</td>
+<td>Viewing, play, VR, showing</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<p>Rule for mixing <strong>2D/3D</strong>: the window you work in is
+always <strong>flat and sharp</strong> (text in 3D reads badly); 3D is
+only surroundings, transition and overview. When you click an object in
+the Room, it "flies out" into an ordinary 2D window.</p>
+<p><strong>Inspired by:</strong> SGI fsn File System Navigator (SGI,
+IRIX, 1992); Xerox PARC Cone Trees (1991); Microsoft Data Mountain
+(Microsoft Research, 1998); Sun Project Looking Glass (Java, 2003-2004);
+BumpTop (Anand Agarawala, Windows/Mac, 2006-2009); the Compiz cube
+(Linux, 2006); Apple visionOS (2024); the Magic Cap room (General Magic,
+1994); Amiga isometry: Populous (Bullfrog, 1989), Cadaver (Bitmap
+Brothers, 1990), Syndicate (Bullfrog, 1993); Knight Lore's Filmation
+(Ultimate, ZX Spectrum, 1984); RoboCop 3 filled polygons (Digital Image
+Design/Ocean, Amiga, 1991-1992); Virtuality 1000CS (W Industries, Amiga
+3000 + two TMS34020 accelerators, 1991). A warning from history:
+Microsoft Bob (1995), a room that got in the way of work.</p>
+<p><strong>Serbian angle:</strong> a Room theme <strong>"Room from
+'85"</strong>: a Yugoslav flat of the 1980s, a Galaksija on the desk
+(1983), a cassette deck, a rug with a Pirot pattern, a calendar with a
+Yugo. A second theme: a <strong>reading room</strong> in the spirit of
+the National Library. Music as vinyl naturally carries your own record
+sleeves.</p>
+<h3
+id="52-what-your-pc-can-drive-threadripper-pro-3945wx-64-gb-arc-b580-12-gb">5.2
+What your PC can drive (Threadripper PRO 3945WX, 64 GB, Arc B580 12
+GB)</h3>
+<p>Important: today Neo has <strong>no GPU driver</strong> (class 0, the
+CPU draws through the UEFI framebuffer). The Arc driver is step 634.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Today (class 0, CPU draws, 24 threads)</th>
+<th>With an Arc B580 driver (class 3)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Flat 2D</td>
+<td>Already works</td>
+<td>Smooth, Full effects</td>
+</tr>
+<tr class="even">
+<td><strong>Room 2.5D</strong>, 1920x1080</td>
+<td><strong>Yes, 60 fps</strong> with pre-drawn objects (sprites) and
+redrawing only changed parts. Estimate: a few percent of CPU</td>
+<td>Trivial, also in 4K</td>
+</tr>
+<tr class="odd">
+<td>Space 3D, simple (hundreds of objects, textures, no shadows)</td>
+<td><strong>Possible, ~30-60 fps</strong> with a software rasteriser
+spread over 24 threads (estimate, not measured; comparison: Mesa
+llvmpipe)</td>
+<td>4K at 120 Hz with no trouble</td>
+</tr>
+<tr class="even">
+<td>Space 3D, pretty (shadows, reflections, glass)</td>
+<td>No, too slow</td>
+<td>Yes, the B580 is a current mid-range class card</td>
+</tr>
+<tr class="odd">
+<td>VR</td>
+<td>No</td>
+<td>Yes, with OpenXR/Monado (663)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Other targets</th>
+<th>Room 2.5D</th>
+<th>Space 3D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zen 2 / Intel 10th gen with integrated graphics (class 1, 649)</td>
+<td>Yes, smooth</td>
+<td>Yes, simple, 1080p</td>
+</tr>
+<tr class="even">
+<td>Raspberry Pi 5 (V3D 7)</td>
+<td>Yes</td>
+<td>Simple, 720p (untested, no ARM tester)</td>
+</tr>
+<tr class="odd">
+<td>Old PC with no driver</td>
+<td>Yes, CPU</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusion:</strong> the 2.5D Room is the right experiment
+for now: it runs on your PC already on the framebuffer, runs on every
+Lite target, and does not wait for a GPU driver.</p>
+<h3 id="53-texels-and-voxels-do-they-speed-up-25d">5.3 Texels and
+voxels: do they speed up 2.5D?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Technique</th>
+<th>What it is</th>
+<th>For Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Texel / sprite atlas (impostors)</strong></td>
+<td>An object is drawn once (from 4-8 angles) into a texture, afterwards
+it is only copied</td>
+<td><strong>The biggest speed-up for the Room.</strong> Icons and
+objects are ready pictures in an atlas; the CPU only places them and
+sorts by depth. This is the path for class 0</td>
+</tr>
+<tr class="even">
+<td><strong>Voxel Space (height map)</strong></td>
+<td>Terrain from a height and colour map, drawn in columns</td>
+<td>Excellent for <strong>terrain in games</strong> (a ship above a
+planet, Atoms in 3D) on the CPU; not needed for icons</td>
+</tr>
+<tr class="odd">
+<td><strong>True voxels (3D grid of cubes)</strong></td>
+<td>A world of cubes, easy to change</td>
+<td>Excellent for a <strong>level editor</strong> (Atoms, Arena): the
+user stacks cubes. Too much for the desk</td>
+</tr>
+<tr class="even">
+<td><strong>Dirty rectangles</strong></td>
+<td>Only what changed is redrawn</td>
+<td>Mandatory with all of the above, as on the Amiga</td>
+</tr>
+</tbody>
+</table>
+<p>Answer: <strong>yes, but the texel atlas (impostors) is the main gain
+for the desk; voxels are for games and level editors.</strong></p>
+<p><strong>Inspired by:</strong> Voxel Space (NovaLogic, Comanche, DOS,
+1992); Filmation (Ultimate, 1984); MagicaVoxel (ephtracy, 2013) for the
+editor; impostors in games (2000s).</p>
+<h3 id="54-spatial-and-pseudo-3d-sound">5.4 Spatial and pseudo-3D
+sound</h3>
+<p>Agreed: sound is underused, it helps orientation a lot and does not
+tire the eyes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>How it works</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sound follows place</strong></td>
+<td>A notification is heard from the side of the screen where its window
+is (left/right, gently); in the Room also distance</td>
+<td>Yes, in the Calm profile, quietly</td>
+</tr>
+<tr class="even">
+<td><strong>Earcon per kind</strong></td>
+<td>A short sound mark: a document rustles, a photo clicks, music
+crackles like a record, a folder sounds like wood</td>
+<td>Yes (already part of theme sounds 600-611)</td>
+</tr>
+<tr class="odd">
+<td><strong>Sonar</strong></td>
+<td>"Where is…?" in Find: a quiet ping comes from the object's direction
+in the Room, louder as the pointer gets closer</td>
+<td>On request</td>
+</tr>
+<tr class="even">
+<td><strong>Sound of a task's progress</strong></td>
+<td>The end of a long job (export, copy) has a sound that rises while it
+runs</td>
+<td>Yes, quietly</td>
+</tr>
+<tr class="odd">
+<td><strong>Accessibility</strong></td>
+<td>For low-vision users: the Room can be "walked" by sound and
+keyboard; every object says its name from its direction</td>
+<td>Included in ACCESS (150-154)</td>
+</tr>
+<tr class="even">
+<td><strong>Games and VR</strong></td>
+<td>Full HRTF 3D sound on headphones</td>
+<td>In games</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Best combination for work (recommendation):</strong>
+<strong>2D for work + the 2.5D Room for overview (one key) + quiet
+spatial sound everywhere.</strong> Full 3D only for viewing, play and
+VR. That gives orientation without tired eyes and without losing
+precision.</p>
+<p><strong>Inspired by:</strong> SonicFinder (William Gaver, Apple
+Macintosh, 1989); earcons (Meera Blattner and colleagues, 1989); Amiga
+Paula stereo channels (Commodore, 1985); Aureal A3D (PC, 1997);
+Microsoft Soundscape (2018, open-sourced 2023); OpenAL Soft (LGPL,
+Linux/Windows, 2009 to today) and Steam Audio (Valve, Apache 2.0 since
+2024).</p>
+<p><strong>Serbian angle:</strong> a sound set <em>Kafana and kolo</em>:
+notifications as a tamburica from the window's direction; in the Room
+from '85 the cassette deck plays from the corner of the room; <em>Ask
+Neo</em> speaks Serbian from where Dijana sits on the desk.</p>
+<hr />
+<h2 id="6-libraries-for-developers-sdk">6. Libraries for developers
+(SDK)</h2>
+<p>Names as you proposed, with the <code>neo-</code> prefix like the
+other libraries; your short names stay as aliases (like the Amiga
+names).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Library</th>
+<th>Alias</th>
+<th>What it gives</th>
+<th>Built on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>neo-25dgui.library</strong></td>
+<td><code>25dgui.library</code></td>
+<td>Isometric grid, sprites and atlas (impostors), depth sorting, dirty
+rects, click on an object, Voxel Space terrain</td>
+<td>neo-rtg.library; runs on class 0</td>
+</tr>
+<tr class="even">
+<td><strong>neo-3dgui.library</strong></td>
+<td><code>3dgui.library</code></td>
+<td>Scene, camera, meshes, textures, light; a window as a plane in 3D;
+software rasteriser (multithreaded) + Vulkan through Mesa when there is
+a driver; OpenXR bridge for VR</td>
+<td>neo-rtg.library; Warp3D/MiniGL aliases (581)</td>
+</tr>
+<tr class="odd">
+<td><strong>neo-3dsound.library</strong></td>
+<td><code>3dsound.library</code></td>
+<td>Sound at a position (x, y, z), distance, HRTF on headphones,
+earcons, sonar</td>
+<td>neo-ahi.library; OpenAL Soft or our own</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo BASIC</td>
+<td><code>SCENE</code>, <code>OBJECT 1 LOAD "ship.obj"</code>,
+<code>CAMERA 0,5,-10</code>, <code>ISO MAP 1</code>,
+<code>SOUND 3 AT x,y,z</code>, <code>VOXEL TERRAIN</code> (continuing
+B42/B43 SPRITE/LAYER/TILE)</td>
+</tr>
+<tr class="even">
+<td>Neo DOS</td>
+<td><code>LOOK DESK FLAT / ROOM / SPACE</code>,
+<code>SOUND SPATIAL ON</code></td>
+</tr>
+</tbody>
+</table>
+<p>Note: real shared <code>.library</code> files come after Genode
+(BOOPSI/LIBS decision: C now, B after Genode, D for 1.1). Until then
+these are modules inside Neo Kit with the same API, so programs do not
+change when they become real libraries.</p>
+<p><strong>Serbian angle:</strong> the first SDK sample is a <strong>3D
+Galaksija</strong> that turns (the 1983 computer as a model) and the
+isometric <em>Room from '85</em>; documentation in English and Serbian
+from day one.</p>
+<hr />
+<h2 id="7-games-that-show-off-the-engine-and-the-gui">7. Games that show
+off the engine and the GUI</h2>
+<p>All are <strong>original</strong> games (no one else's names,
+pictures, music or levels), on the shelves of the existing Arcade. Each
+has: player against the computer, co-op against the computer, player
+against player over LAN, a school mode (through Neo School, 743-747),
+and a <strong>level editor</strong> that is part of the game itself.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Working name</th>
+<th>Inspired by</th>
+<th>What it is</th>
+<th>2D › 2.5D › 3D › VR</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Atoms</strong> (new original game)</td>
+<td>Atomix (Thalion, Amiga/Atari ST, 1990); KAtomic (KDE, GPL,
+Linux)</td>
+<td>Slide atoms until you build the molecule</td>
+<td>2D board › isometric › 3D molecule in a voxel cube › VR "lab"</td>
+<td>Chemistry levels for school with Serbian names; a pack <em>Pavle
+Savić's lab</em></td>
+</tr>
+<tr class="even">
+<td><strong>Crystal: Jewels</strong> (a mode of the existing
+<strong>Crystal</strong>, not a new game)</td>
+<td>Columns (Sega, 1990); Bejeweled (PopCap, 2001)</td>
+<td>Next to hexagonal blocks, a jewel-matching mode and a level
+editor</td>
+<td>2D › 2.5D hex board › 3D tower</td>
+<td>Jewels with Pirot rug motifs; music from Gramophone</td>
+</tr>
+<tr class="odd">
+<td><strong>Arena 22</strong> (new original game)</td>
+<td>Trex Warrior: 22nd Century Gladiator (Thalion, Amiga/Atari ST,
+1991)</td>
+<td>A short arena: your vehicle against drones, jump/shield pads, buying
+weapons between days. <strong>A showcase users mod</strong> (new arena,
+drone, weapon as a text file)</td>
+<td>2.5D isometric › 3D › VR</td>
+<td>An arena in Belgrade in 2126, at Ušće; drones called "Sparrows"</td>
+</tr>
+<tr class="even">
+<td><strong>Orbit</strong> (new original game)</td>
+<td>Elite (Acornsoft, BBC Micro, 1984); Frontier: Elite II (1993);
+Frontier: First Encounters (1995); Oolite (GPL, 2004)</td>
+<td>A small space demo: one system, one ship, Newtonian flight, docking
+at a station, trade in 5 goods. Users add systems and ships</td>
+<td>Vector 3D with textures, Voxel Space for landing › VR cockpit</td>
+<td>The <em>Milanković</em> system, <em>Tesla</em> and <em>Pupin</em>
+stations, the ship <em>Galeb</em> (after the G-2 Galeb jet)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important for Orbit and JJFFE:</strong> JJFFE is a
+reconstruction of the <strong>original</strong> Frontier: First
+Encounters DOS executable; the new Amiga 68K port (November 2026) also
+needs the original game data and is not official. Neo <strong>cannot
+ship</strong> a game based on JJFFE. Proposal: <strong>our own
+engine</strong> on neo-3dgui.library; for fans, Oolite (GPL) in the
+Linux box and a <em>Bring your own files</em> page (as for OpenXcom) for
+those who own the original.</p>
+<p>Order by difficulty: Crystal mode (easiest, the game exists) › Atoms
+› Arena 22 › Orbit.</p>
+<hr />
+<h2 id="8-steps-reserved-16-december-2026">8. Steps (reserved 16
+December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>789</td>
+<td>Prefs hubs: 8 tiles, easy choices, <em>More…</em> in place, Advanced
+as a mode, <em>Undo</em> for 10 s, Neo DOS equivalent next to every
+setting, synonyms in search (upgrade of 699)</td>
+<td>1.0</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>790</td>
+<td>Menu rule: one submenu level, at most 7 items, "Settings…" leads to
+a hub, <code>PREFS look/theme</code> deep links</td>
+<td>1.0</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>791</td>
+<td><strong>Task</strong> in DreamCatcher: open/park/finish, window
+state (697), Bar and Win+Tab by task, <code>TASK</code> in Neo DOS,
+<code>TASK</code> in Neo BASIC</td>
+<td>1.1</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>792</td>
+<td><strong>"What do you want to do?"</strong> bar: English/Serbian verb
+dictionary, plan before running, Undo; later with Ask Neo (668-672)</td>
+<td>1.1 (rules), 1.2 (Ask Neo)</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>793</td>
+<td><strong>Step into the file</strong>: quick editing of photo, video
+and text in Cabinet from NeoPhoto/NeoFilm/Quill code</td>
+<td>1.1</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="even">
+<td>794</td>
+<td>Multimodal "this/here": voice + pointer/finger</td>
+<td>1.2</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>795</td>
+<td>Ambient triggers (time, battery, device) and <em>Focus</em> per
+task, all off until the user turns them on</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>796</td>
+<td><strong>neo-25dgui.library</strong> (isometry, atlas, dirty rects,
+Voxel Space)</td>
+<td>1.1</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>797</td>
+<td><strong>neo-3dsound.library</strong> + spatial sound on the desk,
+earcons, sonar</td>
+<td>1.1</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>798</td>
+<td><strong>Room 2.5D</strong> desk mode (objects by file kind, Room
+from '85)</td>
+<td>1.1, experiment</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td>799</td>
+<td><strong>neo-3dgui.library</strong> (software rasteriser, Vulkan
+through Mesa, OpenXR bridge)</td>
+<td>1.2</td>
+<td>4 pm</td>
+</tr>
+<tr class="even">
+<td>800</td>
+<td><strong>Space 3D</strong> desk mode, the same in VR</td>
+<td>1.2</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td>801</td>
+<td>Crystal: Jewels mode + level editor</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>802</td>
+<td>Atoms (2D/2.5D + editor), 3D/VR later</td>
+<td>1.1 / 1.2</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>803</td>
+<td>Arena 22 (2.5D, mod files, LAN)</td>
+<td>1.2</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>804</td>
+<td>Orbit (small space demo, our own engine)</td>
+<td>1.2</td>
+<td>4 pm</td>
+</tr>
+<tr class="odd">
+<td>805</td>
+<td>Demo jobs D1-D4 + HTML demo and video (by the render rule, at a
+milestone)</td>
+<td>with 791-798</td>
+<td>1 pm</td>
+</tr>
+</tbody>
+</table>
+<p>Total ~38 pm: <strong>1.0 = 2 pm</strong> (789-790), <strong>1.1 ≈
+20.5 pm</strong> (with 805), <strong>1.2 ≈ 15.5 pm</strong>. The size
+note in ROADMAP-1.0 and the planned updates list are updated with these
+numbers.</p>
+<p>Every feature gets an icon or a place in the start menu and an item
+in a pull-down menu (e.g. <em>View › Room</em>, <em>File › New
+task</em>), docs in English and Serbian, "Inspired by" and a demo.</p>
+<hr />
+<h2 id="9-decisions-taken-as-proposed-16-december-2026">9. Decisions
+(taken as proposed, 16 December 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Hubs: the 8 proposed?</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Advanced Prefs as a switch in the same window instead of a second
+window?</td>
+<td>Yes (changes the 699 description)</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Task in 1.1 or earlier?</td>
+<td>1.1, because it depends on DreamCatcher and state save</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Room 2.5D as an experiment in 1.1, 3D in 1.2?</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>Game names (Atoms, Crystal: Jewels, Arena 22, Orbit)</td>
+<td>Working names, change freely</td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td>Library names: <code>neo-3dgui</code>, <code>neo-25dgui</code>,
+<code>neo-3dsound</code> + your short ones as aliases?</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Sources checked: <a
+href="https://en.wikipedia.org/wiki/Trex_Warrior">Trex Warrior
+(Wikipedia)</a>, <a
+href="https://en.wikipedia.org/wiki/Virtuality_(product)">Virtuality
+(Wikipedia)</a>, <a
+href="https://www.generationamiga.com/2026/11/01/frontier-first-encounters-finally-arrives-on-amiga-68k-31-years-after-its-pc-debut/">FFE
+on Amiga 68K (Generation Amiga, Nov 2026)</a>.</p>
+</body>
+</html>

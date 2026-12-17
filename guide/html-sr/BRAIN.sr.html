@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mozak i DreamCatcher kao lični pomoćnik</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="mozak-i-dreamcatcher-kao-lični-pomoćnik">Mozak i DreamCatcher
+kao lični pomoćnik</h1>
+<p><a href="../html-en/BRAIN.html">English</a> · <strong>Srpski</strong> · Usvojeno
+16. decembra 2026 (vlasnik: <em>„Odlično, ugradi u OS”</em>). Samo
+dokumentacija, ništa nije kodirano. Koraci 816 do 831 su u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>. Moto: <strong>„Uči sa
+tobom, ne umesto tebe.”</strong></p>
+<h2 id="0-kratak-odgovor-šta-je-moguće">0. Kratak odgovor: šta je
+moguće</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Pitanje</th>
+<th>Odgovor</th>
+<th>Kada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a) Proces „mozak” koji pamti i pomaže, radi na „Neo, uradi”, glasom
+i preko Dijane</td>
+<td><strong>Da.</strong> Dva sloja: <em>Pamćenje</em> (bez AI modela,
+radi na svakom PC-ju) i <em>Govor</em> (Neo asistent, otvoreni offline
+model, koraci 668-672)</td>
+<td>Pamćenje 1.1, govor 1.2</td>
+</tr>
+<tr class="even">
+<td>(b) DreamCatcher sarađuje sa programima i pokazuje korake do
+klika</td>
+<td><strong>Da.</strong> Kroz portove programa (Lux, korak 670), Neo
+Razvodnik i objekat Zadatak; tri režima: <em>Pokaži mi</em>, <em>Radi sa
+mnom</em>, <em>Uradi posle potvrde</em></td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>(c) Razgovor i rezultati sa verzijama, bez plaćenog AI-ja i bez
+brainrota</td>
+<td><strong>Da.</strong> Razgovor pored table, a svaki rezultat je
+<em>Radni list</em> (čvor sa verzijama) na tabli. Lestvica pomoći „Prvo
+ti”</td>
+<td>1.1, slobodan tekst 1.2</td>
+</tr>
+<tr class="even">
+<td>DreamCatcher kao hub i umesto Notes widgeta</td>
+<td><strong>Da</strong> za Beleške (1.0), hub da, ali radni sto
+ostaje</td>
+<td>1.0 i 1.1</td>
+</tr>
+<tr class="odd">
+<td>„Stanje mozga” kao prenosiv i zaštićen backup</td>
+<td><strong>Da.</strong> Šifrovan fajl <code>.neomozak</code>, ključ
+samo kod tebe</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>Sinhronizacija sa Android, iOS, Windows, Linux, macOS u oba
+smera</td>
+<td><strong>Da, preko otvorenih protokola</strong> (CalDAV/CardDAV,
+Syncthing, KDE Connect), bez našeg oblaka</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>NeoGenie: zadatak u Neo BASIC, želja u korak/issue/web app</td>
+<td><strong>Da.</strong> Osnovno bez modela (mapa u BASIC već postoji,
+korak 517), slobodan tekst sa modelom</td>
+<td>1.1 i 1.2</td>
+</tr>
+<tr class="even">
+<td>IFF objekti, 3D prikaz, veze kao atomi</td>
+<td><strong>Da, ali pametno:</strong> IFF kao kontejner za Neo-ove
+sopstvene formate i uvoz Amiga fajlova; „objekat” = fajl + datatype +
+veze u indeksu, ne pretvaranje svih fajlova</td>
+<td>1.1, 3D deo 1.2</td>
+</tr>
+<tr class="odd">
+<td>newton.library</td>
+<td><strong>Da.</strong> Mala fizika (Rapier, Rust, Apache/MIT):
+raspored mape silama, mek pokret ikona, igre</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ime:</strong> javno ime je <strong>Mozak</strong> (EN
+<em>Brain</em>).</p>
+<h2 id="1-mozak-šta-je-a-šta-nije">1. Mozak: šta je, a šta nije</h2>
+<p>Mozak <strong>nije</strong> čet-bot. To je lokalni servis koji pamti
+i povezuje:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Sloj</th>
+<th>Šta radi</th>
+<th>Treba li AI model</th>
+<th>Gde živi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Pamćenje</strong></td>
+<td>Graf činjenica i veza: projekti, ljudi, fajlovi, navike (kad radiš,
+koje programe koristiš zajedno), tvoj rečnik i nivo znanja po
+oblasti</td>
+<td>Ne</td>
+<td><code>MOZAK:</code> (assign na <code>ENVARC:mozak/</code>),
+<code>neo-brain.library</code></td>
+</tr>
+<tr class="even">
+<td><strong>Pravila</strong></td>
+<td>„Kad uradiš X, ponudi Y” (jednom, tiho); predlozi iz navika, nikad
+sam ne pokreće</td>
+<td>Ne</td>
+<td>isto, pravila kao tekst koji možeš da čitaš i menjaš</td>
+</tr>
+<tr class="odd">
+<td><strong>Govor</strong></td>
+<td>Razume slobodan tekst i glas, piše objašnjenja</td>
+<td>Da, samo Neo asistent (668-672), isključen dok ga ne uključiš</td>
+<td><code>LIBS:models/</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>„Neo, uradi …”</strong>: bez modela radi preko gramatike
+namera na srpskom i engleskom („Neo, pošalji ovu fotku Marku”, „Neo,
+napravi tabelu troškova”). Sa modelom razume i slobodnije rečenice. Uvek
+prvo pokaže <strong>plan</strong> („Uradiću 3 koraka: …”), pa čeka
+potvrdu.</li>
+<li><strong>Glas</strong>: offline prepoznavanje (whisper.cpp, MIT;
+srpski radi) i offline glas (Piper, MIT; srpski glas proveriti).
+Mikrofon se pali samo tasterom, nikad „uvek sluša”.</li>
+<li><strong>Dijana</strong> je lice: oblačić, zvuk, mimika. Uvek jasno
+da je program, bez lažnih osećanja.</li>
+<li><strong>„Šta znam o tebi”</strong>: stranica u Podešavanjima gde
+vidiš, menjaš i brišeš sve što Mozak pamti. Dugme <strong>Zaboravi
+ovo</strong> na svakom čvoru.</li>
+<li><strong>Neo DOS dublet</strong>: <code>MOZAK SHOW</code>,
+<code>MOZAK FORGET &lt;stvar&gt;</code>, <code>NEO URADI "…"</code>,
+<code>NEO PLAN "…"</code> (samo plan, bez izvršenja).</li>
+</ul>
+<p><strong>Pravilo „pametan, ne autonoman”</strong>: Mozak predlaže, ne
+trči ispred korisnika. Najviše jedan nenametljiv predlog na sat po
+programu, nikad iskačući prozor, nikad sam ne šalje ništa van računara.
+Svaka izmena ide u Domarov dnevnik i može da se vrati (kao u koraku
+670).</p>
+<h2 id="2-saradnja-sa-programima-pokaži-mi-do-klika">2. Saradnja sa
+programima: „pokaži mi do klika”</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Režim</th>
+<th>Šta korisnik vidi</th>
+<th>Primer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Pokaži mi</strong></td>
+<td>Strelica i obeleženi meni/dugme, korak po korak; ti klikćeš</td>
+<td>„Kako da smanjim fotku?” › svetli NeoPhoto › Slika › Veličina ›
+upiši 1920</td>
+</tr>
+<tr class="even">
+<td><strong>Radi sa mnom</strong></td>
+<td>Mozak radi jedan korak, ti potvrdiš sledeći</td>
+<td>Preimenovanje 200 fotografija po datumu u Ormaru</td>
+</tr>
+<tr class="odd">
+<td><strong>Uradi</strong> (posle plana)</td>
+<td>Plan, jedna potvrda, rezultat se vraća kao čvor na tablu</td>
+<td>„Saberi kolonu B i pošalji rezultat u Pero”</td>
+</tr>
+</tbody>
+</table>
+<p>Kako tehnički: svaki program izlaže <strong>port</strong> (Lux, ARexx
+model). DreamCatcher šalje <strong>Zadatak</strong> (objekat iz predloga
+791) programu, program vraća rezultat (fajl, broj, tekst) koji pada kao
+čvor sa vezom „nastalo iz”. Režim <em>Pokaži mi</em> čita menije
+programa iz Neo Kit-a, pa radi i za programe trećih strana koji koriste
+Neo Kit.</p>
+<h2 id="3-razgovor-i-radni-listovi-bez-zavisnosti">3. Razgovor i radni
+listovi, bez zavisnosti</h2>
+<p>Asistent je koristan zbog dve stvari: <strong>razgovor</strong> koji
+razume kontekst i <strong>artifakt</strong> (rezultat koji živi
+odvojeno, ima verzije i može da se nastavi). U Neo-u:</p>
+<ul>
+<li><strong>Razgovor</strong> je panel sa desne strane DreamCatcher
+table (i Neo DOS <code>NEO</code>), ne poseban program.</li>
+<li><strong>Radni list</strong> = Neo artifakt: dokument, tabela, Neo
+BASIC listing, mala web stranica ili plan. Svaki je čvor na tabli, sa
+verzijama (Vremeplov) i vezom ka razgovoru iz kog je nastao. Otvara se u
+svom programu (Pero, Abakus, Neo BASIC, Pregledač).</li>
+<li><strong>Sve ostaje u OS-u</strong>: nema naloga, nema servera. Kad
+je model isključen, razgovor radi kao pametna pretraga i šabloni (Pomoć,
+uputstva 733-734, tvoje table).</li>
+</ul>
+<h3 id="protiv-brainrota-uči-sa-tobom-ne-umesto-tebe">Protiv brainrota:
+„Uči sa tobom, ne umesto tebe”</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mehanizam</th>
+<th>Kako radi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Prvo ti</strong></td>
+<td>Kod zadataka za učenje Mozak prvo pita „Šta bi ti probao?”</td>
+</tr>
+<tr class="even">
+<td><strong>Lestvica pomoći</strong></td>
+<td>Nagoveštaj › Objašnjenje › Primer › Rešenje; svaka stepenica je novo
+dugme, ne skače odmah na rešenje</td>
+</tr>
+<tr class="odd">
+<td><strong>Učvrsti</strong></td>
+<td>Ono što si naučio vraća se posle 1, 3, 7 dana kao kratko pitanje
+(Leitnerova kutija), samo ako to želiš</td>
+</tr>
+<tr class="even">
+<td><strong>Bez zavisnosti</strong></td>
+<td>Nema nizova dana, bodova za lojalnost, obaveštenja koja vuku nazad;
+možeš da zadaš dnevni limit</td>
+</tr>
+<tr class="odd">
+<td><strong>Po nivou</strong></td>
+<td>Dete: najviše nagoveštaj (profil iz 1.1). Običan korisnik: do
+primera. Profesionalac: sve, uključujući <em>Uradi</em></td>
+</tr>
+<tr class="even">
+<td><strong>Puna pomoć tamo gde treba</strong></td>
+<td>Za zadatke iznad tvog nivoa koje samo želiš završene (npr.
+podešavanje mreže), Mozak radi maksimalno, ali pokaže šta je uradio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Uzor je dobar šahovski program</strong>, ne prorok: igra na
+tvom nivou, posle partije pokaže gde si pogrešio i zašto, ponudi bolju
+varijantu, ali ne igra umesto tebe. Mozak isto: analizira, objasni,
+ponudi, a ti odlučuješ.</p>
+<h2 id="4-dreamcatcher-kao-hub-i-kao-beleške">4. DreamCatcher kao hub i
+kao Beleške</h2>
+<ul>
+<li><strong>Beleške</strong>: Notes widget (koji je čekao) postaje
+<strong>DreamCatcher Beleške</strong>: pločica na stolu = tabla
+<em>Prijemno</em>. Brzo hvatanje Win+D. Beleška je odmah čvor, može da
+postane zadatak, deo mape ili dokument.</li>
+<li><strong>Hub</strong>: prikaz <strong>Dan</strong> (danas: Rokovnik,
+otvoreni zadaci, beleške, pločice) kao jedan od prikaza table. Radni sto
+i programi ostaju; ko hoće, radi kroz zadatke i ne vidi strukturu OS-a,
+ko hoće da čačka, ide do Neo DOS-a i hardvera.</li>
+<li><strong>NeoUX-GUI-SDK</strong>: Mozak, Zadatak i Radni list su klase
+u Neo Kit-u (Neo BOOPSI, opcija C), pa ih svaki program dobija
+besplatno.</li>
+</ul>
+<h2 id="5-stanje-mozga-prenosiv-i-zaštićen">5. Stanje mozga: prenosiv i
+zaštićen</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Predlog</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Format</td>
+<td><code>.neomozak</code>: IFF-sličan kontejner (vidi odeljak 9) sa
+grafom, pravilima, tablama i radnim listovima</td>
+</tr>
+<tr class="even">
+<td>Šifrovanje</td>
+<td>XChaCha20-Poly1305, ključ iz lozinke preko Argon2id; na disku ključ
+zapečaćen u TPM-u + PIN</td>
+</tr>
+<tr class="odd">
+<td>Oporavak</td>
+<td>Fraza od 24 reči koju samo ti zapišeš (kao BitLocker ključ, samo
+tvoja)</td>
+</tr>
+<tr class="even">
+<td>Prenos</td>
+<td>Izvoz na stik ili kroz Syncthing; uvoz na bilo kom Neo-u traži
+lozinku</td>
+</tr>
+<tr class="odd">
+<td>Profili</td>
+<td>Svaki profil (dete, običan, pro) ima svoj Mozak; ne vide jedan
+drugog</td>
+</tr>
+<tr class="even">
+<td>Krađa</td>
+<td>Ukraden fajl bez lozinke je beskoristan; nema kopije na
+internetu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-sinhronizacija-sa-telefonom-i-drugim-os-ovima">6.
+Sinhronizacija sa telefonom i drugim OS-ovima</h2>
+<p><strong>Podešavanja › Sinhronizuj sa mojim drugim uređajima</strong>,
+sve isključeno dok ne izabereš.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Protokol</th>
+<th>Android</th>
+<th>iPhone</th>
+<th>Windows / Linux / macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kalendar, kontakti, zadaci</td>
+<td>CalDAV / CardDAV; Neo nosi mali lokalni server (Radicale,
+GPL-3)</td>
+<td>DAVx5 (besplatan na F-Droid-u)</td>
+<td>ugrađeno u iOS (Nalozi › CalDAV)</td>
+<td>Thunderbird; macOS ugrađeno</td>
+</tr>
+<tr class="even">
+<td>Beleške, dokumenti, fotografije</td>
+<td>Syncthing (MPL-2.0), direktno uređaj-uređaj</td>
+<td>Syncthing-Fork (F-Droid)</td>
+<td>samo preko aplikacija trećih strana, proveriti</td>
+<td>Syncthing</td>
+</tr>
+<tr class="odd">
+<td>Brza razmena, klipbord, SMS, obaveštenja</td>
+<td>KDE Connect (korak 730)</td>
+<td>puna aplikacija</td>
+<td>KDE Connect u App Store-u, manje mogućnosti</td>
+<td>KDE Connect / GSConnect</td>
+</tr>
+<tr class="even">
+<td>Kabl, bez mreže</td>
+<td>MTP/PTP (korak 729)</td>
+<td>da</td>
+<td>fotografije</td>
+<td>/</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Oba smera</strong>: beleške su Markdown, kalendar ICS,
+kontakti VCF, dokumenti ODT/DOCX. <strong>Izlazni paket</strong> spakuje
+sve u otvorene formate, pa možeš da nastaviš i <em>posle</em> Neo-a.
+Nema zaključavanja.</p>
+<h3
+id="vlasnikov-stvarni-primer-nothing-phone-2a--redmi-turbo-5-max">Vlasnikov
+stvarni primer: Nothing Phone 2a › Redmi Turbo 5 Max</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Faza</th>
+<th>Šta Neo radi za tebe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sada</strong> (Nothing OS na Androidu)</td>
+<td>Na telefon: DAVx5, Syncthing-Fork, KDE Connect (daješ dozvole na
+telefonu). Neo postaje „kuća” kalendara, kontakata i beleški;
+fotografije idu na Neo preko Syncthing-a</td>
+</tr>
+<tr class="even">
+<td><strong>Selidba</strong></td>
+<td>Čarobnjak <em>Podešavanja › Telefon › Selidba telefona</em>: spisak
+koraka, provera da je sve na Neo-u, pa na novom telefonu iste tri
+aplikacije i uparivanje; sve se vraća samo</td>
+</tr>
+<tr class="odd">
+<td><strong>Posle</strong> (Xiaomi HyperOS)</td>
+<td>Isto kao sada. Napomena: Redmi Turbo 5 Max je kineski model; kineski
+ROM obično nema Google servise, pa je baš otvoren put (CalDAV,
+Syncthing) koristan jer ne zavisi od Google naloga. Proveri koju verziju
+ROM-a kupuješ</td>
+</tr>
+<tr class="even">
+<td><strong>Iskrena granica</strong></td>
+<td>Neo ne može da prenese WhatsApp/Viber prepiske ni podatke
+aplikacija; za to služe njihove sopstvene rezervne kopije. SMS se
+prenosi otvorenom aplikacijom za izvoz/uvoz SMS-a (proveriti pre
+koraka)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-biblioteke-i-api-po-amiga-modelu-amiga-imena-kao-aliasi">7.
+Biblioteke i API (po Amiga modelu, Amiga imena kao aliasi)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Biblioteka (Neo ime)</th>
+<th>Tvoje ime kao alias</th>
+<th>Šta daje</th>
+<th>Logičko ime</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>neo-brain.library</code></td>
+<td><code>brain.library</code></td>
+<td>pamti, pitaj, predloži, zaboravi, „šta znam”</td>
+<td><code>MOZAK:</code></td>
+</tr>
+<tr class="even">
+<td><code>neo-dreamlink.library</code></td>
+<td><code>link2dreamcatch.library</code></td>
+<td>pošalji čvor/zadatak na tablu, primi rezultat, otvori radni
+list</td>
+<td>/</td>
+</tr>
+<tr class="odd">
+<td><code>neo-phonelink.library</code></td>
+<td><code>link2phone.library</code></td>
+<td>uparen telefon, pošalji/primi, kalendar, SMS</td>
+<td><code>PHONE:</code> handler u <code>DEVS:</code></td>
+</tr>
+<tr class="even">
+<td><code>neo-genie.library</code></td>
+<td><code>genie.library</code></td>
+<td>opis › plan › Neo BASIC / korak / issue / web app</td>
+<td>/</td>
+</tr>
+<tr class="odd">
+<td><code>neo-iff.library</code></td>
+<td><code>iffobject.library</code></td>
+<td>čitanje i pisanje IFF kontejnera (kao <code>iffparse.library</code>,
+AmigaOS 2.0, 1990)</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td><code>neo-links.library</code></td>
+<td><code>mindlinks.library</code></td>
+<td>graf veza među objektima (pune i moguće veze)</td>
+<td>/</td>
+</tr>
+<tr class="odd">
+<td>(metoda u <code>neo-25dgui.library</code>, predlog 796)</td>
+<td><code>iff25-3Dobject.library</code></td>
+<td>kako se objekat crta u 2.5D/3D</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td><code>neo-newton.library</code></td>
+<td><code>newton.library</code></td>
+<td>2D fizika, kasnije 3D</td>
+<td>/</td>
+</tr>
+</tbody>
+</table>
+<p>Svaka ima Neo DOS i Neo BASIC dublet i može se pozvati kao
+<strong>zadatak</strong> (Task) iz bilo kog programa.</p>
+<p>Logička imena i komande su dvojezični (dvojezične komande iz koraka
+807 do 815): <code>MOZAK:</code> = <code>BRAIN:</code>,
+<code>MOZAK SHOW</code> = <code>BRAIN SHOW</code>,
+<code>NEO URADI</code> = <code>NEO DO</code>.</p>
+<h2 id="8-neogenie">8. NeoGenie</h2>
+<ul>
+<li><strong>Učenik</strong>: „Hoću igru gde žaba skače preko auta” ›
+Genie napravi mapu u DreamCatcher-u › <em>Napravi program od ove
+mape</em> (korak 517) daje Neo BASIC kostur. U režimu učenja delovi su
+<strong>prazni sa nagoveštajem</strong> („ovde žaba treba da padne,
+probaj GRAVITY”), ne gotov program.</li>
+<li><strong>Developer / korisnik</strong>: čvor <strong>Želja</strong>
+(feature request) sa poljima koja već koristimo: šta, zašto, gde u
+meniju i start meniju, <em>Inspired by</em>, srpski ugao, verzija
+(1.0/1.1/1.2). Izlaz po izboru: nacrt koraka za roadmap, Neo BASIC
+prototip, mala web aplikacija, ili tekst GitHub prijave (veza sa 787-788
+upstream i 811 prijava greške). <strong>Nikad ne šalje sam</strong>; ti
+pritisneš Pošalji.</li>
+</ul>
+<h2 id="9-iff-objekti-i-3d">9. IFF, objekti i 3D</h2>
+<ul>
+<li>IFF (Electronic Arts i Commodore, 1985, Jerry Morrison) je kontejner
+od „komada” (FORM, ILBM, 8SVX, ANIM, FTXT). Mala ispravka: ILBM je imao
+jednostavnu kompresiju ByteRun1, ali uglavnom jeste bio „sirov”. Ideja
+je živa i danas: RIFF (WAV, AVI) je IFF potomak, a PNG je komadni format
+po istom principu.</li>
+<li><strong>Predlog</strong>: ne pretvarati sve fajlove u IFF (izgubili
+bismo saradnju sa ostatkom sveta). Umesto toga:
+<ol type="1">
+<li><strong>Neo objekat</strong> = fajl (u svom formatu) + datatype
+klasa (šta je) + veze i opis u indeksu (Traži). Svaki fajl je tako
+„objekat” bez diranja samog fajla.</li>
+<li><strong>IFF kao kontejner za naše sopstvene formate</strong>:
+DreamCatcher table, <code>.neomozak</code>, ikone, izvoz radnih
+listova.</li>
+<li><strong>Uvoz Amiga fajlova</strong> kroz datatypes: ILBM, 8SVX,
+ANIM, FTXT (mali posao, lep retro dodatak).</li>
+</ol></li>
+<li><strong>3D GUI</strong>: datatype zna šta je objekat i kako se
+otvara, pa dobija i metodu <em>nacrtaj se u 2.5D/3D</em>. Veze iz
+<code>neo-links.library</code> crtaju se kao na tvojoj slici:
+<strong>puna linija</strong> = postojeća veza, <strong>isprekidana i
+pulsirajuća</strong> = moguća veza koju predlaže Mozak. Ovo je isto što
+i predlog 802 (Atomi), pa se spajaju.</li>
+</ul>
+<h2 id="10-newtonlibrary">10. newton.library</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Upotreba</th>
+<th>Podrazumevano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raspored mape silama (opruge i odbijanje, Fruchterman-Reingold
+1991): čvorovi sami nađu mesto</td>
+<td>uključeno, mirno</td>
+</tr>
+<tr class="even">
+<td>Mek pokret: prozor ili ikona „klizne” i stane, ikona se blago odbije
+pri spuštanju</td>
+<td>prati profile efekata; <em>Isključeno</em> = bez fizike</td>
+</tr>
+<tr class="odd">
+<td>Dečja soba, igre, Neo BASIC naredbe <code>GRAVITY</code>,
+<code>BOUNCE</code></td>
+<td>uključeno</td>
+</tr>
+</tbody>
+</table>
+<p>Pravilo: fizika <strong>nikad sama ne pomera tvoje stvari</strong>;
+radi samo dok ti nešto pomeraš ili dok se mapa slaže. Motor: Rapier
+(Rust, Apache-2.0), radi i na GPU klasi 0.</p>
+<h2 id="11-moto-i-promo">11. Moto i promo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Moto</th>
+<th>Ocena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OS sa ljudskim licem / OS with a human face</strong></td>
+<td>Dobar i već je vizija. Napomena: podseća na „socijalizam sa ljudskim
+licem” (Dubček, 1968); za Jugo i istočnu publiku prepoznatljivo, u promo
+ga koristiti svesno</td>
+</tr>
+<tr class="even">
+<td><strong>Uči sa tobom, ne umesto tebe / Learns with you, not for
+you</strong></td>
+<td>Usvojen kao moto Mozga; najjasnije kaže razliku od klasičnog
+AI-ja</td>
+</tr>
+<tr class="odd">
+<td><strong>Raste sa tobom / Grows with you</strong></td>
+<td>Dobar; prati dodavanje i <strong>uklanjanje</strong> funkcija
+(Riznica, <em>Daj samo ovo</em> 780)</td>
+</tr>
+<tr class="even">
+<td><strong>Po tvojoj meri / Made to measure</strong></td>
+<td>Bolje od „fits your size” na engleskom</td>
+</tr>
+</tbody>
+</table>
+<p>Koliko OS liči na čoveka: <strong>ponaša se kao dobar
+učitelj</strong> (strpljiv, objasni, pamti šta znaš), a <strong>ne glumi
+čoveka</strong> (bez lažnih emocija, bez „nedostajao si mi”). Uči od
+čoveka: tvoj nivo, reči, navike, ali sve vidljivo na stranici „Šta znam
+o tebi”.</p>
+<p>Retro i savremeni uzori za promo: Apple Guide „coach marks” (Mac OS
+7.5, 1994) za <em>Pokaži mi</em>; ARexx (1987) za saradnju programa;
+Datatypes (AmigaOS 3.0, 1992) i IFF (1985) za objekte; TheBrain (1998) i
+Obsidian graf (2020) za mapu; Anki/SuperMemo za ponavljanje; šahovski
+trener za filozofiju.</p>
+<h2 id="12-srpski-ugao">12. Srpski ugao</h2>
+<ul>
+<li>Mozak govori srpski, latinicom i ćirilicom, i pamti koje pismo
+koristiš.</li>
+<li><strong>Teslin režim</strong> u 3D prikazu: „vidi mašinu pre nego
+što je napraviš” (Tesla je tvrdio da mašine gradi u glavi); dobar uvod
+za 2.5D objekte.</li>
+<li>Kalendar sa pravoslavnim i državnim praznicima Srbije kao ICS,
+sinhronizuje se na telefon.</li>
+<li>Učenička Genie biblioteka primera iz srpskog školskog programa (Neo
+Škola).</li>
+</ul>
+<h2 id="13-koraci-816-do-831-usvojeno-16-decembra-2026">13. Koraci (816
+do 831, usvojeno 16. decembra 2026)</h2>
+<p>789 do 805 su Zadatak i 3D prikaz (<a
+href="TASK-3D.sr.html">TASK-3D.sr.md</a>), 807 do 815 AROS i alati za
+developere.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Verzija</th>
+<th>Procena</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>816</td>
+<td>Mozak jezgro: graf pamćenja, pravila, „Šta znam o tebi”, Zaboravi;
+<code>neo-brain.library</code>, <code>MOZAK:</code>, Neo DOS
+<code>MOZAK</code></td>
+<td>1.1</td>
+<td>3 č-m</td>
+<td>TheBrain (1998); Plan 9 plumber (1992)</td>
+</tr>
+<tr class="even">
+<td>817</td>
+<td>„Neo, uradi”: gramatika namera SR/EN bez modela, plan pre izvršenja,
+potvrda; DOS <code>NEO URADI</code>, <code>NEO PLAN</code></td>
+<td>1.1</td>
+<td>2,5</td>
+<td>ARexx (1987); Quicksilver (Mac, 2003)</td>
+</tr>
+<tr class="odd">
+<td>818</td>
+<td>„Pokaži mi kako”: obeleženi meniji i dugmad korak po korak, iz
+Pomoći 733-734</td>
+<td>1.1</td>
+<td>2</td>
+<td>Apple Guide (1994)</td>
+</tr>
+<tr class="even">
+<td>819</td>
+<td>Razgovor pored table + Radni listovi (artifakti kao čvorovi,
+verzije)</td>
+<td>1.1</td>
+<td>3</td>
+<td>Leo outliner (1996); Jupyter notebooks (2014)</td>
+</tr>
+<tr class="odd">
+<td>820</td>
+<td>Lestvica pomoći „Prvo ti”, ponavljanje, limit, po profilu</td>
+<td>1.1</td>
+<td>2</td>
+<td>Leitnerova kutija (1972); SuperMemo (1987)</td>
+</tr>
+<tr class="even">
+<td>821</td>
+<td>DreamCatcher Beleške umesto Notes widgeta (pločica, Prijemno,
+Win+D)</td>
+<td>1.0</td>
+<td>1,5</td>
+<td>Stickies (Mac, 1994); Google Keep (2013)</td>
+</tr>
+<tr class="odd">
+<td>822</td>
+<td>Stanje mozga: šifrovan <code>.neomozak</code>, TPM + PIN, fraza za
+oporavak</td>
+<td>1.1</td>
+<td>1,5</td>
+<td>age (2019); BitLocker oporavak (2007)</td>
+</tr>
+<tr class="even">
+<td>823</td>
+<td>Sinhronizacija: lokalni CalDAV/CardDAV (Radicale), Syncthing,
+Markdown beleške, Izlazni paket</td>
+<td>1.1</td>
+<td>3</td>
+<td>Radicale (2008); Syncthing (2013)</td>
+</tr>
+<tr class="odd">
+<td>824</td>
+<td>Selidba telefona + <code>PHONE:</code> handler +
+<code>neo-phonelink.library</code> (na 729/730)</td>
+<td>1.1</td>
+<td>2</td>
+<td>Phone Clone / Mi Mover (2010-e); KDE Connect (2013)</td>
+</tr>
+<tr class="even">
+<td>825</td>
+<td>NeoGenie: zadatak › Neo BASIC sa prazninama; Želja › korak/issue/web
+app (bez modela 1.1, slobodan tekst 1.2)</td>
+<td>1.1 + 1.2</td>
+<td>3</td>
+<td>Logo (1967); GitHub issue šabloni (2016)</td>
+</tr>
+<tr class="odd">
+<td>826</td>
+<td><code>neo-iff.library</code> + uvoz/izvoz ILBM, 8SVX, ANIM,
+FTXT</td>
+<td>1.1</td>
+<td>1,5</td>
+<td>IFF (1985); iffparse.library (1990)</td>
+</tr>
+<tr class="even">
+<td>827</td>
+<td>Neo objekti: indeks + <code>neo-links.library</code>, pune i moguće
+veze u Ormaru i DreamCatcher-u</td>
+<td>1.1</td>
+<td>2,5</td>
+<td>Datatypes (1992); BeOS atributi (1996)</td>
+</tr>
+<tr class="odd">
+<td>828</td>
+<td>Datatype metoda za 2.5D/3D prikaz (zavisi od 796/799)</td>
+<td>1.2</td>
+<td>1,5</td>
+<td>Datatypes; File System Navigator (SGI, 1992)</td>
+</tr>
+<tr class="even">
+<td>829</td>
+<td><code>neo-newton.library</code> (Rapier): raspored silama, mek
+pokret, <code>GRAVITY</code> u Neo BASIC-u</td>
+<td>1.1</td>
+<td>2</td>
+<td>Box2D (2007); Fruchterman-Reingold (1991)</td>
+</tr>
+<tr class="odd">
+<td>830</td>
+<td>Moto i promo stranica „Uči sa tobom” SR+EN (video na milestone)</td>
+<td>1.1</td>
+<td>0,5</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td>831</td>
+<td>SDK: dokumentacija i primeri za sve biblioteke, DOS/BASIC
+dubleti</td>
+<td>1.1</td>
+<td>1,5</td>
+<td>AmigaOS RKM priručnici (1985-)</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno oko <strong>33,5 č-m</strong>: 1.0 = 1,5; 1.1 = oko 29; 1.2 =
+oko 3. Tabela veličina u ROADMAP-1.0 je dopunjena.</p>
+<h2 id="14-sinergija-sa-25d-i-3d-prikazom-koraci-789-do-805">14.
+Sinergija sa 2.5D i 3D prikazom (koraci 789 do 805)</h2>
+<p>Vlasnik je pitao (16. decembar 2026): <em>„Da li neki od koncepata
+mogu da se primene i na naš 2.5D i 3D prikaz? Sinergija?”</em> Da, i to
+bez novih koraka: Mozak i 3D prikaz dele <strong>jedan graf</strong>, pa
+svaki od njih dobija ono što drugi već pravi.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Koncept iz Mozga</th>
+<th>Šta daje 2.5D Sobi (798) i 3D Prostoru (800)</th>
+<th>Veza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jedan graf veza (<code>neo-links.library</code>, 827)</td>
+<td>Isti graf ima tri prikaza: mapa (2D, DreamCatcher), Atomi (2.5D,
+802), Prostor (3D, 800). Nema drugog modela podataka za 3D</td>
+<td>827 + 802 + 800</td>
+</tr>
+<tr class="even">
+<td>Moguće veze (Mozak predlaže)</td>
+<td>Isprekidana, pulsirajuća veza u Sobi i Prostoru; prevučeš objekat do
+nje i ona postaje puna (prihvaćeno). Ništa se ne spaja samo</td>
+<td>816 + 802</td>
+</tr>
+<tr class="odd">
+<td>Fizika (<code>neo-newton.library</code>, 829)</td>
+<td>„Magnetno privlačenje” sa slike: predložena veza blago privuče
+objekte dok ih pomeraš; raspored silama radi i u 3D (Rapier 3D)</td>
+<td>829 + 796/799</td>
+</tr>
+<tr class="even">
+<td>Datatype ume da se nacrta (828)</td>
+<td>Svaki fajl dobija svoj 2.5D lik (sprite atlas) i 3D oblik bez
+posebnog koda po tipu fajla; Soba i Prostor ga samo traže</td>
+<td>828 + 796/799</td>
+</tr>
+<tr class="odd">
+<td>Fokus po važnosti</td>
+<td>Ono na čemu danas radiš (Mozak zna iz Zadataka i Rokovnika) dolazi
+napred i oštro, ostalo se blago povlači u dubinu: fokus + kontekst sa
+slike</td>
+<td>816 + 791 + 798</td>
+</tr>
+<tr class="even">
+<td>„Neo, uradi” i traka „Šta želiš da uradiš?”</td>
+<td><strong>Jedna traka</strong>: 792 je izgled trake, 817 dodaje
+gramatiku namera, plan i glas. U Sobi traka pita i „ovo/ovde” (794 u
+1.2)</td>
+<td>792 + 817 + 794</td>
+</tr>
+<tr class="odd">
+<td>„Pokaži mi kako” (818)</td>
+<td>U Sobi Dijana prošeta do objekta ili menija koji treba; u Prostoru
+svetla putanja vodi do njega</td>
+<td>818 + 798/800</td>
+</tr>
+<tr class="even">
+<td>Prostorni zvuk (797)</td>
+<td>Tih nagoveštaj Mozga dolazi iz pravca objekta na koji se odnosi;
+podrazumevano mirno</td>
+<td>797 + 816</td>
+</tr>
+<tr class="odd">
+<td>Radni listovi (819)</td>
+<td>Stoje na „polici” u Sobi kao predmeti sa verzijama; otvaraš ih
+dvoklikom</td>
+<td>819 + 798</td>
+</tr>
+<tr class="even">
+<td>IFF kontejner (826)</td>
+<td>Scena Sobe i Prostora čuva se kao <code>FORM NSCN</code>, pa se
+prenosi kao i svaki Neo fajl (i unutar <code>.neomozak</code>)</td>
+<td>826 + 822</td>
+</tr>
+<tr class="odd">
+<td>Teslin režim</td>
+<td>Pre izgradnje (Neo BASIC, NeoGenie) predmet se vidi u 3D: „vidi
+mašinu pre nego što je napraviš”</td>
+<td>825 + 800</td>
+</tr>
+</tbody>
+</table>
+<p>Pravila ostaju: sto podrazumevano ostaje 2D, Soba radi i na GPU klasi
+0, fizika nikad sama ne pomera tvoje stvari, a Mozak ne preuređuje Sobu
+bez pitanja. Neo DOS: <code>LINKS SHOW &lt;fajl&gt;</code> (veze
+objekta), <code>ROOM FOCUS &lt;tema&gt;</code> (dovedi temu napred).</p>
+<h2 id="15-odluke-usvojeno-16-decembra-2026-sve-kako-je-predloženo">15.
+Odluke (usvojeno 16. decembra 2026, sve kako je predloženo)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Odluka</th>
+<th>Usvojeno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Ime</td>
+<td><strong>Mozak / Brain</strong> u dokumentaciji i u proizvodu</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Slojevi</td>
+<td>Pamćenje bez modela u 1.1, govor tek sa Neo asistentom u 1.2</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>DreamCatcher kao hub</td>
+<td>Da, prikaz <em>Dan</em>, ali radni sto ostaje</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Notes widget</td>
+<td>Postaje DreamCatcher Beleške u 1.0 (821)</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>Sinhronizacija</td>
+<td>Samo otvoreni protokoli, bez našeg oblaka</td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td>Moto</td>
+<td>„OS sa ljudskim licem” + „Uči sa tobom, ne umesto tebe” + „Raste sa
+tobom / Po tvojoj meri”</td>
+</tr>
+<tr class="odd">
+<td>D7</td>
+<td>IFF</td>
+<td>Kontejner za naše formate + uvoz Amiga fajlova; ne pretvaramo sve
+fajlove</td>
+</tr>
+<tr class="even">
+<td>D8</td>
+<td>newton.library</td>
+<td>Da, Rapier, nikad sama ne pomera tvoje stvari</td>
+</tr>
+<tr class="odd">
+<td>D9</td>
+<td>Koraci</td>
+<td>816 do 831 upisani; 789 do 805 su usvojeni istog dana, preklapanja
+(791, 792, 796, 802) su rešena u odeljku 14</td>
+</tr>
+</tbody>
+</table>
+<p>Izvori za telefon: <a
+href="https://www.gsmarena.com/redmi_turbo_5_max-14453.php">Redmi Turbo
+5 Max (GSMArena)</a>, <a
+href="https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork">Syncthing-Fork
+(F-Droid)</a>, <a
+href="https://apps.apple.com/us/app/kde-connect/id1580245991">KDE
+Connect za iPhone (App Store)</a>.</p>
+</body>
+</html>

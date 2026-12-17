@@ -1253,5 +1253,206 @@ href="FEATURES.sr.html">FEATURES.sr.md</a>, <a
 href="AMIGA.sr.html">AMIGA.sr.md</a>, <a
 href="GAMES.sr.html">GAMES.sr.md</a>, <a
 href="NETWORK-DATA.sr.html">NETWORK-DATA.sr.md</a>.</p>
+<h2 id="kod-koraci-776-769-i-773-17-decembar-2026">Kod: koraci 776, 769
+i 773 (17. decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta radi</th>
+<th>Još ne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>776</td>
+<td>Neo DOS `HASH <fajl> [SHA256</td>
+<td>CRC32]<code>, </code>TIMEIT <naredba><code>, </code>NEWER <a>
+<b><code>(postavlja</code>newer<code>na 1 ili 0),</code>PATHPART
+DIR</td>
+</tr>
+<tr class="even">
+<td>769</td>
+<td>`FREEZE &lt;zadatak</td>
+<td>ime&gt;<code>i</code>THAW &lt;zadatak</td>
+</tr>
+<tr class="odd">
+<td>773</td>
+<td><code>neo:</code> linkovi otkucani sami ili sa <code>OPEN</code>:
+<code>neo:prefs/&lt;reč&gt;</code>, <code>neo:dos/&lt;naredba&gt;</code>
+(<code>+</code> i <code>%20</code> za razmak),
+<code>neo:folder/&lt;disk:putanja&gt;</code>,
+<code>neo:help/&lt;tema&gt;</code>; <code>LINK &lt;naredba&gt;</code>,
+<code>LINK PREFS &lt;reč&gt;</code>,
+<code>LINK FOLDER &lt;putanja&gt;</code> prave link; Neo › <em>Alati ›
+Napravi link (LINK)</em></td>
+<td><em>Kopiraj link</em> u Podešavanjima i Ormaru (klipbord), linkovi
+na klik u Quill-u i Pismu</td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano: MorphOS 2.0 do 3.20 (2008 do 2025), AmigaDOS 3.1
+<code>PATHPART</code>, <code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code> (1994), Unix <code>tee</code> (1974) i
+<code>time</code> (1971), Windows <code>ms-settings:</code> linkovi
+(2015).</p>
+<h2 id="kod-koraci-762-i-764-17-decembar-2026">Kod: koraci 762 i 764
+(17. decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Urađeno</th>
+<th>Još nije</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>762</td>
+<td><code>PREFS &lt;reči&gt;</code>: svaka reč mora da se poklopi, na
+srpskom ili engleskom, sa ili bez č ć š ž đ; 30 reči drugih sistema
+(Windows <em>control panel</em>, <em>wallpaper</em>, <em>ease of
+access</em>, Mac <em>appearance</em>, <em>universal access</em>, AmigaOS
+<em>screenmode</em>, <em>locale</em>, <em>wbstartup</em>, srpski Windows
+<em>pozadina</em>, <em>bežična</em> ...) kažu koju Neo reč znače;
+linkovi <code>neo:prefs/&lt;reč&gt;</code> (korak 773) su direktni
+linkovi</td>
+<td>Polje za pretragu u grafičkom prozoru Podešavanja (Neo Kit, koraci
+617 do 619), <em>Podešavanja za ovo…</em> u meniju desnog klika</td>
+</tr>
+<tr class="even">
+<td>764</td>
+<td><code>FILENOTE &lt;fajl&gt; "&lt;beleška&gt;"</code>,
+<code>FILENOTE &lt;fajl&gt;</code>,
+<code>FILENOTE &lt;fajl&gt; ""</code>, <code>FILENOTE LIST</code>,
+<code>FILENOTE FIND &lt;reč&gt;</code>; <code>DIR</code> pokazuje
+belešku ispod fajla; čuva se u <code>DH0:filenotes</code></td>
+<td>Pravi prošireni atribut u diskfs-u (beleška još ne prati
+<code>COPY</code> ni <code>RENAME</code>), kolona Beleška i <em>Skriveni
+fajlovi</em> u Ormaru Pro (još nije kodiran)</td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano: FILENOTE (AmigaDOS, 1985), kolona Comment u Ambient-u
+(MorphOS), pretraga Windows Settings (2015) i macOS System Settings
+(2022). Test lista: REAL-PC-TEST 4bi.</p>
+<h2 id="kod-koraci-772-763-i-765-17-decembar-2026">Kod: koraci 772, 763
+i 765 (17. decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Urađeno</th>
+<th>Još nije</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>772</td>
+<td>neo-zip.library (alias xadmaster.library): ZIP čitanje (stored i
+deflate, provera CRC-32), pisanje (stored); <code>ZIP LIST</code>,
+<code>ZIP TYPE</code>, <code>UNPACK [TO]</code>,
+<code>PACK &lt;fascikla/ ili obrazac&gt;</code>; imena ne mogu da izađu
+iz fascikle</td>
+<td>Arhive kao fascikle u Ormaru Pro i Fioci, pisanje sa sažimanjem,
+LhA, 7z, tar.gz; arhive preko 2 MB</td>
+</tr>
+<tr class="even">
+<td>763</td>
+<td><code>DISKHEALTH</code>: zdravstveni dnevnik NVMe diska
+(temperatura, potrošeno od veka, rezerva, sati, paljenja, gašenja bez
+reda, greške medija) i presuda jednostavnim rečima; kernel čuva admin
+red za to (HW poziv 41)</td>
+<td>SATA SMART preko AHCI, strana Diskovi u Domaru, Lampica, kretanje
+kroz vreme, <code>IMAGE WRITE</code> na stik (pisanje na USB stikove
+prvo traži sigurnosne provere Instalera)</td>
+</tr>
+<tr class="odd">
+<td>765</td>
+<td><em>Generalka</em> provere u CI: testovi na hostu koji hiljade
+oštećenih ulaza daju svakom čitaču fajlova koji Neo ima u biblioteci
+(ISO 9660/Joliet, ZIP i inflate, WAV zaglavlje i markeri, kodne strane);
+našli su i popravili pad na prekratkom ISO zapisu fascikle;
+<code>VER</code> kaže vrstu izdanja</td>
+<td>Miri i sanitajzeri (traže nightly alat u CI), čitači
+DOCX/XLSX/PNG/QOI (još nisu kodirani), oznaka u Obnovi</td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano: xadmaster.library (Amiga, 1998), SMARTDoctor (MorphOS
+3.20, 2026), smartmontools (2002), MorphOS 3.22 i Snow Leopard (izdanja
+samo sa popravkama). Test lista: REAL-PC-TEST 4bj.</p>
+<h2 id="kod-korak-770-17-decembar-2026">Kod: korak 770 (17. decembar
+2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Urađeno</th>
+<th>Još nije</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>770</td>
+<td>Skripte događaja <code>DH0:s/on-start</code>,
+<code>on-network</code> (prvi put kad NTP ili ROUTE nađu mrežu),
+<code>on-stick</code> (montiran stik), <code>on-shutdown</code> (ENDCLI
+ili gašenje); <code>EVENTS</code> ih izlistava,
+<code>EVENTS TEST &lt;događaj&gt;</code>, <code>EVENTS OFF</code> /
+<code>ON</code></td>
+<td>Slaba baterija (čeka čitanje baterije), stik uključen bez MOUNT-a,
+strana Startup Editor u Podešavanjima</td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano: WBStartup i Startup Editor (MorphOS), udev pravila
+(Linux), Folder Actions (Mac OS 9, 1999). Test lista: REAL-PC-TEST
+4bk.</p>
+<h2 id="kod-koraci-768-771-i-777-17-decembar-2026">Kod: koraci 768, 771
+i 777 (17. decembar 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Urađeno</th>
+<th>Još nije</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>768</td>
+<td>Zaključan ekran na <strong>Win+Shift+L</strong> i
+<code>ZAKLJUCAJ</code> (EN <code>LOCK</code>): sat, Dijana spava,
+obaveštenja skrivena; <code>LOCK PIN &lt;pin&gt;</code> čuva samo
+SHA-256 u <code>ENVARC:lockpin</code>; kernel uzima svaki taster dok je
+zaključano, pa nijedan program ne vidi PIN; 30 s čekanja posle pet
+pogrešnih pokušaja (HW poziv 43)</td>
+<td>Lozinka po profilu (profili su 1.1), poklopac i čuvar ekrana, Neo
+Kit prozor za PIN</td>
+</tr>
+<tr class="even">
+<td>771</td>
+<td>Ostava u kernelu (64 KiB, HW poziv 44): <code>OSTAVA</code>,
+<code>OSTAVA &lt;tekst&gt;</code>, <code>CLIP LAST</code> (ceo izlaz
+poslednje naredbe), <code>CLIP LATIN</code> /
+<code>CLIP CYRILLIC</code>, <code>CLIP SAVE</code> / <code>LOAD</code>;
+u terminalu klik bira red, drugi klik raspon, Ctrl+V ga kuca</td>
+<td>Biranje u svakom Neo Kit polju i prozoru, <em>Kopiraj celu
+poruku</em> u dijalozima</td>
+</tr>
+<tr class="odd">
+<td>777</td>
+<td>TLSF u Tvrđavi (<code>fortress/src/mem/tlsf.rs</code>): O(1)
+uzimanje i vraćanje iz bazena od 2 MiB za realno vreme; bafer zvučnog
+klipa (HW poziv 40) dolazi iz njega; samoprovera pri startu (512 blokova
+x 8 krugova) poredi najgore vreme sa kernelovim heap-om</td>
+<td>Drajveri i kompozitor na njemu; merenje vremena kao poseban CI
+posao</td>
+</tr>
+</tbody>
+</table>
+<p>Inspirisano: MorphOS zaključan ekran i clipboard.device (MorphOS
+3.x), TLSF (M. Masmano i drugi, 2004). Test lista: REAL-PC-TEST 4bq.</p>
 </body>
 </html>

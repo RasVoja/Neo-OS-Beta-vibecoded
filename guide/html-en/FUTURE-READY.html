@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Retro but future ready: advanced hardware as part of bigger
+features</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1
+id="retro-but-future-ready-advanced-hardware-as-part-of-bigger-features">Retro
+but future ready: advanced hardware as part of bigger features</h1>
+<p><strong>English</strong> · <a href="../html-sr/FUTURE-READY.sr.html">Srpski</a> ·
+Added 16 December 2026</p>
+<blockquote>
+<p><strong>Retro but future ready.</strong> · <em>Retro, ali spreman za
+budućnost.</em></p>
+</blockquote>
+<p>The owner adopted this motto on 16 December 2026. It says in four
+words what the whole system is: the look, the habits and the fun of the
+classics, built on a base that uses the newest hardware when it is
+there. It sits next to the leitmotiv (<em>Ease of look, ease of feel,
+ease of work, and real fun</em>) and the Retrofuture sub-line
+(<em>Retrograde to the Future</em>, <a
+href="RETROFUTURE.html">RETROFUTURE.md</a>); it does not replace them.</p>
+<p>The motto is adopted, and the owner said <strong>"Da"</strong> to the
+steps in section 6 (<strong>832 to 840</strong>) on 17 December 2026:
+they are in <a href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. Docs only,
+nothing is coded yet. Everything here is <strong>[lite]</strong>, for
+ordinary x86_64 and ARM computers. The concept computer (Neo 500, 2000,
+4000) is separate and not needed (<em>concept hardware</em>, <a
+href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>).</p>
+<h2 id="1-four-rules-that-do-not-bend">1. Four rules that do not
+bend</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Rule</th>
+<th>What it means in practice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td><strong>Everything works without advanced hardware</strong></td>
+<td>Every job has a plain path on the processor alone. A chip only makes
+it faster, quieter or longer on battery; the result is the same (checked
+with test files in CI)</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>You see which chip works, and you can switch it
+off</strong></td>
+<td>One page shows every unit, what job it is doing now and a switch
+<em>Off / Auto</em>; one master switch <em>Processor only</em></td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><strong>The Neural API is local and offline</strong></td>
+<td>Models live on your disk (<code>LIBS:models/</code>), the neural
+library gets <strong>no network permission</strong> from the Fortress
+kernel at all, so it cannot send anything even by mistake</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td><strong>The Brain sends nothing off the device</strong>, and there
+is <strong>no company cloud AI</strong> in the product</td>
+<td>The only assistant is the Neo Assistant (an open model on your own
+computer, steps 668 to 672, version 1.2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-what-is-already-planned-and-what-is-missing">2. What is
+already planned, and what is missing</h2>
+<p>Advanced hardware is already in the roadmap in pieces. The gap is the
+thing that ties them together: one place that sees every chip, one way
+for programs to ask for a job, and one rule for when the extra chips may
+work.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Already planned</th>
+<th>Steps</th>
+<th>Missing (this proposal)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Newest processor profiles, x86-64 levels, P and E cores</td>
+<td>633, 658, 660</td>
+<td>A page in plain words: <em>what your processor can do and where it
+is used</em> (837)</td>
+</tr>
+<tr class="even">
+<td>Wide vectors (AVX2, AVX-512, Neon, SVE2) in programs</td>
+<td>659</td>
+<td>Crypto, checksum and bit instructions for the system jobs (837)</td>
+</tr>
+<tr class="odd">
+<td>Strong graphics cards, video engines, two cards</td>
+<td>634, 661</td>
+<td>One library that hands a job to the right unit, with fallback
+(833)</td>
+</tr>
+<tr class="even">
+<td>NPU, local only and off by default</td>
+<td>642</td>
+<td>A full <strong>Neural API</strong> for every program, not only three
+jobs (834)</td>
+</tr>
+<tr class="odd">
+<td>Neo Assistant (llama.cpp, open model)</td>
+<td>668 to 672</td>
+<td>Shares the same Neural API and the same switches (834)</td>
+</tr>
+<tr class="even">
+<td>Measure, do not guess (<code>BENCH</code>)</td>
+<td>662</td>
+<td>Each unit gets a measured score shown on the Chips page (832)</td>
+</tr>
+<tr class="odd">
+<td>2.5D and 3D desk, 3D libraries</td>
+<td>796, 799, 800 (proposal)</td>
+<td>When and how 3D turns on by itself on hardware that can (838)</td>
+</tr>
+<tr class="even">
+<td>The Brain (memory graph, rules)</td>
+<td>816 to 822 (proposal)</td>
+<td>Where the Brain's work runs so the desk never feels it (835)</td>
+</tr>
+<tr class="odd">
+<td>Physics (<code>neo-newton</code>), 3D sound</td>
+<td>797, 829 (proposal)</td>
+<td>Offload to the graphics card and the sound DSP (839)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-what-each-kind-of-chip-gives-in-the-bigger-features">3. What
+each kind of chip gives in the bigger features</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Where it already is</th>
+<th>What it does in NBPOS</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Processor vectors and special instructions</strong></td>
+<td>every x86_64 and ARM computer from about 2011</td>
+<td>Strongroom and disk encryption (AES-NI, VAES, ARMv8 Crypto), Time
+Traveller and Crunch checksums (SHA-NI, CRC32C), photo and sound filters
+(AVX2, AVX-512, Neon), neural jobs on the processor (AVX-512 VNNI, AMX,
+Arm i8mm and dot product)</td>
+<td>plain code, the same result</td>
+</tr>
+<tr class="even">
+<td><strong>Graphics card (GPU)</strong></td>
+<td>integrated in most computers, dedicated in the test PC (Intel Arc
+B580)</td>
+<td>the 3D desk, effects, NeoPhoto filters, physics, neural jobs through
+Vulkan compute</td>
+<td>the processor draws (GPU class 0)</td>
+</tr>
+<tr class="odd">
+<td><strong>Video engine</strong></td>
+<td>Intel Quick Sync, AMD VCN, NVIDIA NVENC</td>
+<td>NeoFilm export, thumbnails in Album and Cabinet, the screen
+recorder, video calls</td>
+<td>software decode and encode</td>
+</tr>
+<tr class="even">
+<td><strong>NPU (neural unit)</strong></td>
+<td>Intel AI Boost (Meteor Lake, 2023), AMD XDNA (Ryzen AI, 2023 to
+2024), Qualcomm Hexagon (Snapdragon X, 2024)</td>
+<td>quiet background jobs: the Brain's index, photo tags, voice typing,
+OCR, the translator</td>
+<td>GPU, then processor</td>
+</tr>
+<tr class="odd">
+<td><strong>Sound DSP</strong></td>
+<td>new laptops (Intel SOF, SoundWire)</td>
+<td>3D sound, echo cancelling in Talk, Sonic Weapon effects</td>
+<td>processor</td>
+</tr>
+<tr class="even">
+<td><strong>Security chip (TPM)</strong></td>
+<td>almost every PC from 2016</td>
+<td>keys of Strongroom and of the Brain's state, measured start</td>
+<td>password and recovery phrase</td>
+</tr>
+<tr class="odd">
+<td><strong>Server engines</strong> (Intel QAT, DSA, IAA)</td>
+<td>Xeon from the 4th generation (2023), some Atom C</td>
+<td>Crunch compression, large copies in Cabinet, backups</td>
+<td>processor (honestly: ordinary desktops do not have these)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-the-three-big-features-this-serves">4. The three big features
+this serves</h2>
+<h3 id="41-3d-gui-on-hardware-that-can">4.1 3D GUI on hardware that
+can</h3>
+<p>The desk stays <strong>2D by default</strong>. The 2.5D Room (796,
+798) already runs on GPU class 0 through a sprite atlas. What this
+proposal adds (838) is the rule for <strong>more</strong> when the
+hardware allows:</p>
+<table>
+<thead>
+<tr class="header">
+<th>GPU class</th>
+<th>What the Room and the Space desk show</th>
+<th>Turned on how</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 (no driver)</td>
+<td>2.5D Room from pictures, no real 3D</td>
+<td>from the picker</td>
+</tr>
+<tr class="even">
+<td>1 (integrated)</td>
+<td>2.5D with soft light and shadows drawn once</td>
+<td>from the picker</td>
+</tr>
+<tr class="odd">
+<td>2 (older dedicated)</td>
+<td>real 3D Space desk, simple light, 60 frames a second target</td>
+<td><em>Try 3D</em> button: 30 seconds with the measured frames shown,
+then <em>Keep</em> or <em>Back</em></td>
+</tr>
+<tr class="even">
+<td>3 (modern, Vulkan 1.3+)</td>
+<td>3D with optional ray-traced shadows and reflections (Vulkan ray
+tracing on the Arc B580), the same desk in VR (663 to 667)</td>
+<td><em>Try 3D</em>, then Prefs › Look › Depth</td>
+</tr>
+</tbody>
+</table>
+<p>The same files, menus, keys and Neo DOS commands in every class. If
+the frame rate falls (heat, battery, a game starting) the desk steps
+down one class by itself and says so on the Bar, the same watchdog as
+the effects (EYE-CANDY.md).</p>
+<h3 id="42-smart-use-of-the-neural-api">4.2 Smart use of the Neural
+API</h3>
+<p>One library, <code>neo-neural.library</code> (834), for every
+program. A program asks for a <strong>job</strong>, not for a chip:
+<em>read the text in this picture</em>, <em>write down what I say</em>,
+<em>find files that talk about this</em>, <em>clean this photo</em>. The
+library picks NPU, GPU or processor, says which on the Chips page, and
+works only with models on the disk.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Program (no new apps)</th>
+<th>Neural job</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cabinet and Find</td>
+<td>search by meaning, not only by name (local embeddings)</td>
+<td>off, one switch in Find</td>
+</tr>
+<tr class="even">
+<td>Album</td>
+<td>tags for photos (sea, dog, snow); faces <strong>off</strong> and
+never shared</td>
+<td>off</td>
+</tr>
+<tr class="odd">
+<td>NeoPhoto</td>
+<td>noise clean-up, sharper upscale, cut-out of the subject</td>
+<td>on demand (a menu item)</td>
+</tr>
+<tr class="even">
+<td>Pero and Quill</td>
+<td>voice typing (whisper.cpp), OCR of a scan in Serbian Cyrillic and
+Latin (Tesseract <code>srp</code>, <code>srp_latn</code>)</td>
+<td>on demand</td>
+</tr>
+<tr class="odd">
+<td>Translator (right click)</td>
+<td>LibreTranslate and Argos, models on the disk</td>
+<td>on demand</td>
+</tr>
+<tr class="even">
+<td>Reader (Listaj)</td>
+<td>read aloud (Piper, with a Serbian voice where one is good enough,
+<strong>to be checked</strong>)</td>
+<td>on demand</td>
+</tr>
+<tr class="odd">
+<td>The Brain and DreamCatcher</td>
+<td>index, links between notes, a short summary of a long note</td>
+<td>off until you turn the Brain on</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-dedicated-chips-for-the-brain-and-for-system-offload">4.3
+Dedicated chips for the Brain and for system offload</h3>
+<p>The Brain (816 to 822) works best when you never feel it. Step 835
+puts its heavy jobs (index, embeddings, links) on the <strong>quietest
+unit</strong>: the NPU where there is one, else the small cores (E
+cores, Zen 5c, Cortex-A7xx), else the processor at low priority, and
+only when the computer is idle and on mains power. A game, a video
+export or battery power pauses it. Its budget is the same as any
+program's (Sculpt budget, step 781).</p>
+<p>System offload (836) gives the boring jobs to the units built for
+them: encryption, checksums, compression, big copies, video thumbnails.
+The user sees the result as <em>quieter fans and a desk that does not
+stutter</em>, and, on the Chips page, which unit did it.</p>
+<h2 id="5-serbian-angle">5. Serbian angle</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>Serbian or Yugoslav side</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Friendly names for the units on the Chips page</td>
+<td>The names from the Neo-Amiga chipset concept in both languages:
+<strong>Neuron</strong> (NPU), <strong>Zrak</strong> (3D and ray
+tracing), <strong>Orfej</strong> (sound DSP), <strong>Kurir</strong>
+(copies and compression), <strong>Kopernik</strong> (the job dispatcher,
+after the Amiga Copper). On ordinary PCs they are only nicknames for
+real units, never claims about hardware we do not make</td>
+</tr>
+<tr class="even">
+<td>Serbian first in the neural tests</td>
+<td>Every model is tested in Serbian Latin and Cyrillic before English:
+OCR on public-domain scans from Wikizvornik (Vuk Karadžić, Njegoš),
+voice typing on Serbian speech, the translator SR↔︎EN; a model that fails
+Serbian is not the default</td>
+</tr>
+<tr class="odd">
+<td>A nod in the motto</td>
+<td>SR line <em>Retro, ali spreman za budućnost</em> on the splash
+screen of the Srbija and Yugonostalgia looks</td>
+</tr>
+<tr class="even">
+<td>History</td>
+<td>Mihajlo Pupin (the Pupin coil, 1899) in the Chips page help, as the
+man who made long lines carry the signal: <em>every unit on its own
+line</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-steps-832-to-840-in-the-roadmap-since-17-december-2026">6.
+Steps 832 to 840 (in the roadmap since 17 December 2026)</h2>
+<p>Steps 789 to 805 (open PR #238) and 807 to 831 (open PRs #240 and
+#241) are taken, so the proposal starts at <strong>832</strong>. Every
+step has a place in the Neo menu or Settings and an item in the
+pull-down menus, as the project rules ask.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>Estimate</th>
+<th>Inspired by (source, platform, year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>832</td>
+<td><strong>Chips page</strong> <em>Ko radi šta / Who does what</em>:
+every unit (cores, vectors, GPU, video engine, NPU, DSP, TPM, server
+engines) with live load, the job it runs, a measured score (662) and
+<em>Off / Auto</em>; master switch <em>Processor only</em>; a small chip
+light on the Bar while an extra unit works. Settings › This computer ›
+Chips (pull-down Settings › Chips); Neo DOS <code>CHIPS</code>,
+<code>CHIPS OFF NPU</code></td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>Amiga custom chips Agnus, Denise and Paula (Commodore, 1985) and the
+drive light; Windows Task Manager GPU graph (Microsoft, 2017) and NPU
+graph (2024); Activity Monitor GPU History (Apple, macOS)</td>
+</tr>
+<tr class="even">
+<td>833</td>
+<td><strong><code>neo-accel.library</code> and
+<code>ACCEL:</code></strong>: one call <em>do this job</em> (decode,
+encode, compress, hash, encrypt, infer, draw), picks the unit by profile
+(<em>Quiet</em>, <em>Fast</em>, <em>Battery</em>), always falls back to
+the processor; accelerator drivers in <code>DEVS:</code> like any other
+driver (modularity rule)</td>
+<td>1.1</td>
+<td>3 pm</td>
+<td>AHI (Martin Blom, Amiga, 1996) and Picasso96 (Amiga, 1996),
+retargetable by design; OpenCL (Khronos, 2009); oneAPI (Intel,
+2019)</td>
+</tr>
+<tr class="odd">
+<td>834</td>
+<td><strong>Neural API <code>neo-neural.library</code></strong>: back
+ends ONNX Runtime, OpenVINO and llama.cpp (Vulkan), models as packages
+in <code>LIBS:models/</code> with licence and size shown; no network
+capability; the jobs in 4.2 in existing programs; the Neo Assistant
+(668) uses the same library</td>
+<td>1.1 (assistant 1.2)</td>
+<td>4 pm</td>
+<td>Core ML (Apple, iOS, 2017); Android NNAPI (Google, 2017); Windows ML
+(Microsoft, 2018); Argos Translate (2020)</td>
+</tr>
+<tr class="even">
+<td>835</td>
+<td><strong>The Brain on the quiet unit</strong>: Brain and DreamCatcher
+jobs on NPU, then small cores, idle and mains power only, pause for
+games and battery; the Chips page says <em>Brain works on:
+Neuron</em></td>
+<td>1.1 (after 816)</td>
+<td>1.5 pm</td>
+<td>the Amiga Copper working beside the 68000 (1985); Photos analysis
+while charging (Apple, iOS 10, 2016)</td>
+</tr>
+<tr class="odd">
+<td>836</td>
+<td><strong>System offload</strong>: Strongroom and disk encryption on
+AES units, Time Traveller and Crunch checksums on SHA and CRC32C, Crunch
+on Intel QAT where present, big Cabinet copies on DSA (Xeon only),
+thumbnails on the video engine, game asset decompression on the GPU</td>
+<td>1.1</td>
+<td>2.5 pm</td>
+<td>the Amiga Blitter (1985); Intel QuickAssist (Intel, <strong>year to
+be checked</strong>); DirectStorage GPU decompression (Microsoft,
+2022)</td>
+</tr>
+<tr class="even">
+<td>837</td>
+<td><strong>What your processor can do, in plain words</strong>: About ›
+This computer › <em>Abilities</em> lists each instruction family as a
+sentence (<em>Encryption: in hardware, AES-NI</em>) and where the system
+uses it; Neo DOS <code>CPU CAN</code>; builds on 633 and 659, adds
+crypto, CRC, GFNI, BMI2, AMX and Arm crypto</td>
+<td>1.1</td>
+<td>1.5 pm</td>
+<td>SetPatch and the 68881 check (Commodore, AmigaOS, 1985 to 1990);
+CPU-Z (CPUID, 2000)</td>
+</tr>
+<tr class="odd">
+<td>838</td>
+<td><strong>3D when the hardware can</strong>: the class table in 4.1,
+<em>Try 3D</em> with measured frames, step-down watchdog, optional
+ray-traced light on class 3; on top of 796, 799, 800</td>
+<td>1.2</td>
+<td>3 pm</td>
+<td>File System Navigator (SGI, IRIX, 1992); Project Looking Glass (Sun,
+2004); BumpTop (2009); the Compiz cube (Linux, 2006)</td>
+</tr>
+<tr class="even">
+<td>839</td>
+<td><strong>Physics and 3D sound on the chip</strong>:
+<code>neo-newton</code> (829) on GPU compute, <code>neo-3dsound</code>
+(797) on the sound DSP where present, both with the same processor
+result</td>
+<td>1.2</td>
+<td>2 pm</td>
+<td>PhysX (Ageia, 2006); A3D (Aureal, 1997); EAX (Creative, 1998)</td>
+</tr>
+<tr class="odd">
+<td>840</td>
+<td><strong>Motto in the product and in promo</strong>: <em>Retro but
+future ready</em> on the splash screen, in About and the brochure; HTML
+demo of the Chips page and a short video (render at a milestone)</td>
+<td>with 832</td>
+<td>1 pm</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about 20 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Of the 20 pm, about 15.5 are 1.1 and 4.5 are 1.2 (838, 839 and their
+part of 840). Nothing here enters 1.0, so the 1.0 size does not
+change.</p>
+<h2 id="7-decisions-taken-with-the-da-17-december-2026-as-proposed">7.
+Decisions (taken with the "Da", 17 December 2026, as proposed)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Steps 832 to 840 into the roadmap as written?</td>
+<td>Yes, 832 to 837 in 1.1, 838 and 839 in 1.2</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Neural features off by default, each with its own switch?</td>
+<td>Yes, except on-demand menu items, which run only when you pick
+them</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Friendly chip names (Neuron, Zrak, Orfej, Kurir, Kopernik) on the
+Chips page?</td>
+<td>Yes, with the real name beside each (<em>Neuron: Intel AI
+Boost</em>)</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Serbian motto line</td>
+<td><em>Retro, ali spreman za budućnost</em> (alternative: <em>Retro, a
+spreman za sutra</em>)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

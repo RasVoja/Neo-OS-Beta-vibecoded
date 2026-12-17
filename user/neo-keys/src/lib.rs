@@ -37,6 +37,7 @@ const INSERT: u16 = 110;
 const PAGE_UP: u16 = 104;
 const PAGE_DOWN: u16 = 109;
 const F1: u16 = 59;
+const F2: u16 = 60;
 const F4: u16 = 62;
 const F10: u16 = 68;
 /// The Menu key, right of the right Win key (KEY_COMPOSE in Linux).
@@ -57,6 +58,9 @@ pub const NEO_TAP: u8 = 0x1E;
 /// The byte the Menu key or Shift+F10 types, with NEO held: the kernel
 /// hands it to the desk, which opens the right-click menu (step 613).
 pub const MENU_TAP: u8 = 0x1F;
+/// The byte F1 types, with NEO held: the kernel hands it to the desk,
+/// which opens the short help of the window in front (step 733).
+pub const HELP_TAP: u8 = 0x1C;
 
 /// PS/2 sends these keys as 0xE0 followed by a scan code that, alone,
 /// would be a key on the number pad. Turns that second code (without the
@@ -329,6 +333,11 @@ impl Keys {
                 self.neo_tap = true;
                 return Some(MENU_TAP as char);
             }
+            // F1: help for the program in front (step 733).
+            F1 if down => {
+                self.neo_tap = true;
+                return Some(HELP_TAP as char);
+            }
             _ if !down || self.alt => {}
             k if self.ctrls != 0 => {
                 // Ctrl + a letter, [, backslash, ] or space: control characters.
@@ -391,7 +400,8 @@ impl Keys {
             INSERT => b"\x1b[2~",
             PAGE_UP => b"\x1b[5~",
             PAGE_DOWN => b"\x1b[6~",
-            F1..=F4 => &[b"\x1bOP", b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1) as usize][..],
+            // F1 is the desk's (help, step 733); F2 to F4 as a VT100 sends them.
+            F2..=F4 => &[b"\x1bOQ", b"\x1bOR", b"\x1bOS"][(code - F1 - 1) as usize][..],
             _ => b"",
         };
         if !seq.is_empty() {

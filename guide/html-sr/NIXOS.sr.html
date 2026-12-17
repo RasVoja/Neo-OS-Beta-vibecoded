@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Šta Neo još uzima od NixOS-a: paketi po grupama, Riznica kao
+polica, generacije (koraci 878 do 884)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="šta-neo-još-uzima-od-nixos-a-paketi-po-grupama-riznica-kao-polica-generacije-koraci-878-do-884">Šta
+Neo još uzima od NixOS-a: paketi po grupama, Riznica kao polica,
+generacije (koraci 878 do 884)</h1>
+<p>Vlasnik je pitao (17. decembar 2026): <em>„Šta takođe može da se
+preuzme od NixOS-a? Recimo jasan, pregledan instaler po vrstama paketa i
+u suštini po većim paketima (programi, igre, učionica...), selektivni
+instal sa mogućnošću kasnijeg jednostavnog dodavanja (npr. kao na
+Steamu, praktično doinstalacije na klik).“</em> Istog dana je na kartici
+usvojio svih sedam predloga (<em>„Da, sve (N1-N7)“</em>). Samo
+dokumentacija, ništa nije kodirano. Engleski: <a
+href="../html-en/NIXOS.html">NIXOS.md</a>.</p>
+<h2 id="šta-je-nixos">Šta je NixOS</h2>
+<p>NixOS je Linux distribucija zasnovana na menadžeru paketa Nix: ceo
+sistem (paketi, servisi, korisnici, podešavanja) zapisan je u
+konfiguracionim fajlovima; svaki paket živi odvojeno u
+<code>/nix/store</code> pod imenom napravljenim od njegovih tačnih
+zavisnosti, pa ažuriranje nikad ne prepisuje staru verziju; svaka
+ponovna izgradnja je nova <strong>generacija</strong> koju možeš da
+izabereš u meniju pri startu; a isti fajl pravi isti sistem na drugom
+PC-ju.</p>
+<h2 id="šta-neo-već-ima-ne-ponavljamo">Šta Neo već ima (ne
+ponavljamo)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Gde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Neo recept</strong>: ceo tvoj Neo u jednom čitljivom
+tekstualnom fajlu, <code>RECIPE SAVE</code> / <code>RECIPE APPLY</code>,
+NixOS je već naveden kao uzor</td>
+<td>korak 358, <a href="MODERN-OS.sr.html">MODERN-OS.sr.md</a> (29.
+novembar 2026)</td>
+</tr>
+<tr class="even">
+<td>Deset verzija svakog snimljenog podešavanja (ideja generacija za
+podešavanja)</td>
+<td>277, 278 (kodirano)</td>
+</tr>
+<tr class="odd">
+<td>Obnova: potpisan A/B sistem, <em>Vrati se</em> jednim klikom</td>
+<td>279, 280</td>
+</tr>
+<tr class="even">
+<td>Meni pri startu: prethodni sistem, <em>kad je poslednji put
+radilo</em>; lestvica Prve pomoći</td>
+<td>234, 504 do 507</td>
+</tr>
+<tr class="odd">
+<td><strong>Neo Starter Pack</strong>: paketi iz Riznice pri prvom
+pokretanju (Škola, Kancelarija, Stvaralaštvo, Retro, Razvoj)</td>
+<td>244 (<a href="ADVANCED.sr.html">ADVANCED.sr.md</a>, X11)</td>
+</tr>
+<tr class="even">
+<td><em>Daj samo ovo</em>, izdavači i verzije u Riznici</td>
+<td>780, 785</td>
+</tr>
+<tr class="odd">
+<td>Arkada čuva prethodni emulator za povratak jednim klikom</td>
+<td><a href="GAMES.sr.html">GAMES.sr.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="novi-koraci">Novi koraci</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Verzija</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>878</td>
+<td><strong>Ekran instalera <em>Šta da instaliram</em></strong>: grupe
+Osnovno, Kancelarija, Učionica, Stvaralaštvo, Igre, Retro i Arkada,
+Muzika, Razvoj, svaka sa veličinom i kratkom rečenicom; tri izbora
+<em>Lite</em>, <em>Sve</em>, <em>Po mom izboru</em>. Iste grupe kao
+Starter Pack (244), pa prvo pokretanje pita samo ono što instaler nije.
+Neo DOS <code>INSTALL GROUPS</code>,
+<code>INSTALL DO … GROUPS=office,classroom</code></td>
+<td>1.0</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>879</td>
+<td><strong>Riznica kao polica</strong>: grupe su police sa omotima,
+svaki program i paket pokazuje <em>Instalirano</em> ili <em>Dodaj</em>;
+<em>Dodaj</em> i <em>Ukloni</em> jednim klikom, preuzimanje u pozadini
+sa progress barom trenutnog izgleda; <em>Ukloni</em> ne ostavlja ništa
+(program je jedan folder-paket); <strong>paketi bez interneta</strong>
+sa USB stika ili ISO-a (<code>TREASURY ADD FROM USB0:</code>)</td>
+<td>1.0</td>
+<td>2 č-m</td>
+</tr>
+<tr class="odd">
+<td>880</td>
+<td><strong>Generacije programa</strong>: svaka promena u Riznici zapiše
+novu numerisanu generaciju (spisak programa i verzija, u skladištu gde
+se isti fajlovi čuvaju jednom); <em>Restart › Pokreni prethodnu
+generaciju</em> i ista stavka u meniju pri startu; <em>Ukloni stare
+generacije</em> oslobađa prostor. Sistem <code>SYS:</code> ostaje A/B
+kao i do sada. Neo DOS <code>GEN LIST</code>, <code>GEN BACK</code>,
+<code>GEN CLEAN</code></td>
+<td>1.1</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>881</td>
+<td><strong>Recept kao živ fajl u <code>ENV:</code></strong>
+(<code>ENV:Neo.recipe</code>): izmeniš tekst, Neo pokaže plan rečenicama
+(šta se dodaje, uklanja, menja), <em>Primeni</em> pravi novu generaciju.
+<strong>Recept za učionicu</strong>: nastavnik pripremi jedan recept na
+USB stiku i podesi 30 računara isto, bez mreže</td>
+<td>1.1</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>882</td>
+<td><strong>Dve verzije istog programa jedna uz drugu</strong> (stari i
+novi GIMP), svaka sa svojom stavkom u meniju dok se obe čuvaju;
+<em>Vrati prethodnu verziju</em> po programu u Riznici</td>
+<td>1.1</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>883</td>
+<td><strong>Probaj</strong>: pokreni program iz Riznice bez
+instaliranja; ne dobija stavku u meniju i nestaje posle restarta (živi u
+<code>TEMP:</code>). Neo DOS <code>PROBAJ gimp</code> (EN
+<code>TRY</code>)</td>
+<td>1.1</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>884</td>
+<td><strong>Stanje sistema</strong> u Mapi sistema (779): trenutna
+generacija, šta se razlikuje od Recepta (program dodat ručno, promenjeno
+podešavanje) sa <em>Upiši u Recept</em> ili <em>Vrati</em></td>
+<td>1.1</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Koraci 878 do 884</strong></td>
+<td></td>
+<td><strong>10 č-m</strong>: 1.0 = 3, 1.1 = 7</td>
+</tr>
+</tbody>
+</table>
+<p>Svi koraci idu u programe koje Neo već ima (Instaler, Riznica,
+Restart, meni pri startu, Neo DOS, Mapa sistema). Svaki dobija mesto u
+start meniju i stavku u pull-down meniju: Riznica › <em>Police</em>, Neo
+meni › <em>Restart</em> › <em>Prethodna generacija</em>, Riznica ›
+<em>Probaj</em>.</p>
+<h2 id="neo-zen-šta-ne-uzimamo">Neo Zen: šta ne uzimamo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>NixOS</th>
+<th>Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nix jezik</td>
+<td>Recept su obične rečenice na srpskom ili engleskom; dete klikne
+<em>Dodaj</em>, profesionalac otvori tekst</td>
+</tr>
+<tr class="even">
+<td>Putanje sa heševima (<code>/nix/store/…</code>)</td>
+<td>ostaju skrivene; korisnik vidi imena i verzije</td>
+</tr>
+<tr class="odd">
+<td>Flakes, kanali, overlays</td>
+<td>jedna Riznica, potpisana, sa planom rečenicama</td>
+</tr>
+<tr class="even">
+<td>Kompajliranje iz izvornog koda na tvom PC-ju</td>
+<td>Neo serveri grade i potpisuju, PC samo preuzima</td>
+</tr>
+<tr class="odd">
+<td>Nalog ili oblak</td>
+<td>nikad; sve radi bez interneta, bez AI-ja</td>
+</tr>
+</tbody>
+</table>
+<h2 id="srpski-ugao">Srpski ugao</h2>
+<p>Grupa <strong>Učionica</strong> prati nastavni plan informatike u
+osnovnoj školi (5. do 8. razred); recept za učionicu na USB stiku
+odgovara školama sa sporim internetom; imena grupa i paketa na ćirilici
+i latinici; Retro polica ima Galaksiju.</p>
+<p><em>Inspirisano: Nix (Eelco Dolstra, 2003), NixOS (Eelco Dolstra,
+2003/2006), Steam biblioteka (Valve, 2003), Fedora Silverblue (Fedora,
+2018), MorphOS paket Chrysalis, <code>nix-shell</code> i
+<code>nix run</code> (Nix, 2000-te; za Probaj).</em></p>
+</body>
+</html>

@@ -12,6 +12,12 @@
 //! and new text or a key brings the live screen back (the owner's report,
 //! 30.11.2026: "scroll mouse support").
 //!
+//! Any text in it can be copied (step 771): a click picks a line, a click
+//! on another line picks everything between, a third click lets go; what
+//! is picked goes to the clipboard at once (the kernel's, shared by the
+//! whole system, Neo DOS `CLIP` shows it). Ctrl+V types the clipboard into
+//! the line (new lines become spaces, so nothing runs by itself).
+//!
 //! It ends when the display service stops, and returns how many bytes it
 //! showed.
 
@@ -47,6 +53,12 @@ const HISTORY: usize = 300;
 const WHEEL_LINES: usize = 3;
 /// A thin bar on the right while scrolled back, showing where.
 const SCROLL_BAR: u32 = 0x0D6F78;
+/// Picked lines (step 771).
+const PICKED: u32 = 0xCFE8EA;
+/// Ctrl+V.
+const CTRL_V: u8 = 0x16;
+/// The text handed to the clipboard and back.
+static mut CLIP_BUF: [u8; 32 * 1024] = [0; 32 * 1024];
 
 struct Term {
     win: Window,
@@ -66,6 +78,8 @@ struct Term {
     col: usize,
     row: usize,
     shown: i64,
+    /// The picked lines (first, last) on the view, or one picked end.
+    picked: Option<(usize, usize)>,
 }
 
 impl Term {
@@ -85,7 +99,8 @@ impl Term {
     fn draw_cell(&self, col: usize, row: usize) {
         let (x, y) = (col as i32 * CW, row as i32 * CH);
         let c = &self.win.canvas;
-        c.rect(x, y, CW, CH, PAGE);
+        let picked = self.picked.is_some_and(|(a, b)| (a..=b).contains(&row));
+        c.rect(x, y, CW, CH, if picked { PICKED } else { PAGE });
         let ch = self.shown_at(col, row);
         if ch != ' ' && ch != '\0' {
             c.text(x, y, ch.encode_utf8(&mut [0; 4]), 1, INK);
@@ -164,6 +179,59 @@ impl Term {
         if self.back != 0 {
             self.back = 0;
             self.redraw();
+        }
+    }
+
+    /// A click on view row `row` (step 771): one end, then the range,
+    /// then nothing. Returns true when the clipboard got new text.
+    fn pick(&mut self, row: usize) -> bool {
+        let row = row.min(self.rows - 1);
+        self.picked = match self.picked {
+            None => Some((row, row)),
+            Some((a, b)) if a == b && a != row => Some((a.min(row), a.max(row))),
+            Some(_) => None,
+        };
+        self.redraw();
+        let Some((a, b)) = self.picked else { return false };
+        // The lines as text, without the spaces at their ends.
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(CLIP_BUF) };
+        buf[..4].copy_from_slice(b"set\n");
+        let mut n = 4;
+        for r in a..=b {
+            let mut end = self.cols;
+            while end > 0 && matches!(self.shown_at(end - 1, r), ' ' | '\0') {
+                end -= 1;
+            }
+            for col in 0..end {
+                let ch = match self.shown_at(col, r) {
+                    '\0' => ' ',
+                    c => c,
+                };
+                let mut e = [0u8; 4];
+                let bytes = ch.encode_utf8(&mut e).as_bytes();
+                if n + bytes.len() + 2 >= buf.len() {
+                    break;
+                }
+                buf[n..n + bytes.len()].copy_from_slice(bytes);
+                n += bytes.len();
+            }
+            if r != b {
+                buf[n] = b'\n';
+                n += 1;
+            }
+        }
+        buf[n] = 0;
+        neo_rt::hardware(TYPING, neo_rt::HW_CLIP, &mut buf[..n + 1]).is_ok()
+    }
+
+    /// Ctrl+V: the clipboard typed into the line, new lines as spaces.
+    fn paste(&self) {
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(CLIP_BUF) };
+        buf[..4].copy_from_slice(b"get\0");
+        let n = neo_rt::hardware(TYPING, neo_rt::HW_CLIP, &mut buf[..]).unwrap_or(0).min(buf.len());
+        for &b in &buf[..n] {
+            let b = if b == b'\n' || b == b'\r' || b == b'\t' { b' ' } else { b };
+            let _ = neo_rt::type_to_console(TYPING, b);
         }
     }
 
@@ -255,6 +323,7 @@ fn run() -> Result<i64, Error> {
         col: 0,
         row: 0,
         shown: 0,
+        picked: None,
     };
     t.redraw();
     t.draw_cursor(true);
@@ -268,6 +337,9 @@ fn run() -> Result<i64, Error> {
             }
             if !changed {
                 t.live();
+                if t.picked.take().is_some() {
+                    t.redraw();
+                }
                 t.draw_cursor(false);
                 changed = true;
             }
@@ -291,7 +363,11 @@ fn run() -> Result<i64, Error> {
                         t.draw_cursor(true);
                         t.show()?;
                     }
-                    let _ = neo_rt::type_to_console(TYPING, k);
+                    if k == CTRL_V {
+                        t.paste();
+                    } else {
+                        let _ = neo_rt::type_to_console(TYPING, k);
+                    }
                 }
                 Event::Wheel(_) | Event::WheelLines(_) => {
                     // Steps are three lines each; the desk's smooth
@@ -320,6 +396,13 @@ fn run() -> Result<i64, Error> {
                         t.show()?;
                     }
                 }
+                Event::Click { y, buttons, .. } if buttons & 1 != 0 => {
+                    t.pick((y.max(0) / CH) as usize);
+                    if t.back == 0 {
+                        t.draw_cursor(true);
+                    }
+                    t.show()?;
+                }
                 Event::Click { .. } => {}
             }
         }
@@ -331,7 +414,7 @@ fn run() -> Result<i64, Error> {
     }
 }
 
-neo_rt::version!("terminal 0.5 (3.12.2026)");
+neo_rt::version!("terminal 0.6 (17.12.2026)");
 
 #[no_mangle]
 fn neo_main() -> i64 {

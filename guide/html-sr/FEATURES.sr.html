@@ -391,7 +391,7 @@ otvorenom prozoru je cilj za verziju 1.2, u planu (vlasnik, 10. decembar
 2026); 1.0 ima izbor pri prvom paljenju, brzu promenu pored sata za
 novootvorene prozore i dvojezični Neo DOS (koraci 372 do 374 dole).</li>
 <li><strong>Otvoreni prevod [lite]:</strong> desni klik na dokument, veb
-stranu ili označen tekst (u Ormaru, Peru, Vidiku, Listaj i Pismu), pa
+stranu ili označen tekst (u Ormaru, Peru, Putniku, Listaj i Pismu), pa
 <em>Prevedi na…</em> i jedan od velikih svetskih jezika: engleski,
 španski, francuski, nemački, portugalski, italijanski, ruski, kineski,
 japanski, korejski, arapski, hindi, turski i drugi, a srpski gde postoji
@@ -437,7 +437,7 @@ do 623 (<a href="RESIDENTS.sr.html">RESIDENTS.sr.md</a>).</li>
 <p><strong>Aplikacije (prvo P0)</strong></p>
 <ul>
 <li>Ormar (fajlovi, dva panela), Domar (zadaci i temperatura), Mapa,
-Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Vidik (veb), Album,
+Školjka, Neo BASIC, Pero, Abakus, Pismo (pošta), Putnik (veb), Album,
 Gramofon, Bioskop, Rokovnik, Ključar, Arkada (emulatori i boxovi, sa
 emulatorom Classic Mac-a: <a
 href="SYSTEM7-REFERENCE.sr.html">SYSTEM7-REFERENCE.sr.md</a>), Vremeplov,
@@ -725,6 +725,16 @@ stavku; Windows i UEFI podešavanja firmvera su njegove stavke, a Neo
 meni na radnom stolu više nema <em>Restartuj u Windows</em> (na tom
 mestu <em>Restartuj računar (kroz BIOS)</em>). Inspired by: GRUB 2 (GNU,
 2009), rEFInd (2012).</li>
+<li><strong>Meni za start u Neo izgledu [lite]</strong> (korak 806,
+urađeno 16. decembra 2026): meni za start Neo loader-a nacrtan u Neo
+bojama sa Dijaninim logom, svaka stavka na engleskom i srpskom, plava
+traka sa crvenom tačkom njenog šala, odbrojavanje kao traka;
+<strong>K</strong> (ili <strong>C</strong>) prebacuje na klasičan meni i
+pamti se; <code>DUALBOOT MENU NEO|CLASSIC|SWITCH</code>, traka menija ›
+Neo › <em>Izgled menija za start (Neo / klasičan)</em>. Inspired by:
+rEFInd (2012), Haiku boot meni (2009), Apple Startup Manager (2006),
+GRUB gfxmenu (2009). Vidi <a
+href="ADVANCED.sr.html">ADVANCED.sr.md</a>.</li>
 <li><strong>Prozori i ekrani [lite]:</strong> <strong>Stack &amp;
 Tile</strong> (Haiku, 2010-te), <strong>poseban ekran</strong> za
 program (Amiga posebni ekrani, 1985, koje je MorphOS zadržao),
@@ -744,7 +754,14 @@ disk</strong> preko <code>p9fs</code> za NAS ili Raspberry Pi (Plan 9
 koda rade kao Neo programi, bez emulatora (AxRT, AROS runtime za Linux).
 <strong>Neo Starter Pack [lite]:</strong> pitanja pri prvom pokretanju i
 paketi iz Riznice (po uzoru na MorphOS paket Chrysalis i Ubuntu
-podešavanje pri prvom pokretanju).</li>
+podešavanje pri prvom pokretanju). <strong>Paketi po grupama i Riznica
+kao polica [lite]</strong> (koraci 878 do 884, <a
+href="NIXOS.sr.html">NIXOS.sr.md</a>): instaler pita <em>Šta da
+instaliram</em> po grupama (Kancelarija, Učionica, Igre, Retro…),
+Riznica dodaje i uklanja jednim klikom kao biblioteka igara, programi
+čuvaju generacije koje možeš ponovo da pokreneš iz Restarta,
+<em>Probaj</em> pokreće program bez instaliranja. Inspirisano: NixOS
+(2003/2006), Steam biblioteka (Valve, 2003).</li>
 <li>Koraci kodiranja 233 do 244, oko 22 čovek-meseca.</li>
 </ul>
 <p><strong>Neo DOS naredbe iz AmigaDOS-a i MorphOS-a</strong> (dodato
@@ -2000,39 +2017,80 @@ testom</td>
 1979), Talking Moose (Mac, 1986), AmigaOS Exec u 68000 asembleru
 (1985).</em></p>
 <h2
-id="3f-mozak-uči-sa-tobom-ne-umesto-tebe-dodato-16-decembra-2026">3f.
-Mozak: uči sa tobom, ne umesto tebe (dodato 16. decembra 2026)</h2>
-<p>Plan, samo dokumentacija, ništa nije kodirano; koraci se dogovaraju.
-Cela strana: <a href="BRAIN.sr.html">BRAIN.sr.md</a>.</p>
+id="3f-vraćamo-slobodnom-softveru-put-ka-upstream-u-dodato-16-decembra-2026">3f.
+Vraćamo slobodnom softveru: put ka upstream-u (dodato 16. decembra
+2026)</h2>
+<p>Standardna funkcija OS-a (vlasnik, 16. decembar 2026): kad god Neo
+dopunjuje slobodan program koji isporučuje, rad ide jednim redom:
+<strong>prvo Neo dodaci i servisi, posle zakrpa upstream-u, fork samo
+ako upstream odbije</strong>. Strana plana: <a
+href="UPSTREAM.sr.html">UPSTREAM.sr.md</a>.</p>
 <table>
 <thead>
 <tr class="header">
+<th>Korak</th>
+<th>Šta</th>
 <th>Verzija</th>
-<th>Šta se dodaje</th>
+<th>Oko</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1.1</td>
-<td><strong>Mozak</strong> (pamćenje i pravila, bez AI modela): pamti
-tvoje projekte, ljude, fajlove, navike i nivo; <em>Neo, uradi …</em> sa
-planom koji prvo potvrdiš; <em>Pokaži mi kako</em> sve do klika; radi sa
-programima preko DreamCatcher-a; <em>Šta znam o tebi</em> i
-<strong>Zaboravi ovo</strong>; šifrovan Mozak koji ostaje tvoj; lestvica
-pomoći protiv „truljenja mozga” (Prvo ti, Nagoveštaj › Objašnjenje ›
-Primer › Rešenje, bez nizova dana)</td>
+<td>787</td>
+<td>Neo dodaci za GIMP i Inkscape (NeoPhoto) i Kdenlive (NeoFilm):
+dodaci, ekstenzije, šabloni, palete, predlošci; javni spisak za
+upstream, kartica <em>Neo i upstream</em> u Riznici, Pomoć › <em>Neo
+dodaci i upstream</em>, Start meni › Sistem › <em>Vraćamo
+zajednici</em>, Neo DOS <code>UPSTREAM</code> [lite]</td>
+<td>1.0</td>
+<td>1,5 č-m</td>
 </tr>
 <tr class="even">
-<td>1.2</td>
-<td>Mozak slobodno i glasom govori samo preko Neo asistenta, otvorenog
-modela na tvom računaru, podrazumevano isključenog (koraci 668 do 672).
-Nema modela iz oblaka neke kompanije, po pravilu</td>
+<td>867</td>
+<td>Talas (Audacity) ide istim putem: prvo Nyquist dodaci i predlošci,
+pa zakrpe Audacity-ju na GitHub-u (dodato 17. decembra 2026); svi
+doprinosi na jednom spisku u <a
+href="UPSTREAM.sr.html">UPSTREAM.sr.md</a></td>
+<td>1.0 i 1.1</td>
+<td>u okviru 867</td>
+</tr>
+<tr class="odd">
+<td>788</td>
+<td>Zakrpe upstream-u (GNOME GitLab, Inkscape GitLab, KDE Invent,
+Audacity na GitHub-u) za ono što dodaci ne mogu, srpski prevodi GNOME i
+KDE timovima, mali javni fork tek posle odbijanja; isti put za svaki
+FLOSS program koji Neo kasnije doda ili dopuni</td>
+<td>1.1</td>
+<td>2 č-m</td>
 </tr>
 </tbody>
 </table>
-<p><em>Inspirisano (nekoliko): ARexx (Amiga, 1987), Apple Guide (Mac OS
-7.5, 1994), TheBrain (Windows, 1998), Lajtnerova kutija (1972),
-SuperMemo (1987), Plan 9 razvodnik (1992).</em></p>
+<p>Inspirisano sa: Fedora „upstream first“ (2008, za proveru), Debian
+DEP-3 (2009), GIMP dodaci i Script-Fu (1997), Inkscape ekstenzije
+(2000-e, za proveru), ChromeOS upstream first (2010-e, za proveru).
+Srpski aspekt: srpski prevodi na ćirilici i latinici stižu do svakog
+korisnika Linuksa u Srbiji, ne samo do korisnika Nea.</p>
+<h2
+id="3g-mozak-i-dreamcatcher-kao-lični-pomoćnik-dodato-16-decembra-2026">3g.
+Mozak i DreamCatcher kao lični pomoćnik (dodato 16. decembra 2026)</h2>
+<p>Moto: <strong>„Uči sa tobom, ne umesto tebe.”</strong> Mozak je
+lokalno pamćenje i pravila, ne čet-bot i ne AI iz oblaka; slobodan
+razgovor samo kroz Neo asistenta (668 do 672). Ceo opis: <a
+href="BRAIN.sr.html">BRAIN.sr.md</a>.</p>
+<ul>
+<li><strong>1.0</strong>: DreamCatcher Beleške umesto Notes widgeta,
+Win+D odasvud (korak 821).</li>
+<li><strong>1.1</strong>: Mozak i stranica <em>Šta znam o tebi</em>
+(816), „Neo, uradi” sa planom pre izvršenja (817), „Pokaži mi kako”
+(818), Razgovor i Radni listovi (819), lestvica pomoći „Prvo ti” (820),
+šifrovano Stanje mozga (822), sinhronizacija sa Android, iPhone,
+Windows, Linux i macOS preko otvorenih protokola (823), Selidba telefona
+(824), NeoGenie (825), IFF i Neo objekti sa vezama (826, 827),
+<code>neo-newton.library</code> (829), moto i SDK (830, 831).</li>
+<li><strong>1.2</strong>: NeoGenie sa slobodnim opisom (825) i datatype
+koji se crta u 2.5D i 3D (828), u sinergiji sa Sobom i Prostorom (789 do
+805).</li>
+</ul>
 <h2 id="4-performanse-na-današnjem-hardveru-procena">4. Performanse na
 današnjem hardveru (procena)</h2>
 <p>NBPOS Lite pravi se za x86_64 i ARM (AArch64) računare koji postoje
@@ -2240,8 +2298,18 @@ href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a>).</li>
 OS</em> (sitnim slovima, u planu uz komad platine, <a
 href="EASTER-EGGS.sr.html">EASTER-EGGS.sr.md</a>); na dobrodošlici pri
 prvom pokretanju, u O sistemu i na kraju videa. Moto <em>Svaka ideja ima
-svoje mesto</em> ostaje uz DreamCatcher; <em>Uči sa tobom, ne umesto
-tebe</em> pripada Mozgu (<a href="BRAIN.sr.html">BRAIN.sr.md</a>).</li>
+svoje mesto</em> ostaje uz DreamCatcher.</li>
+<li><strong>Retro, ali spreman za budućnost</strong> (<em>Retro but
+future ready</em>, vlasnik usvojio 16. decembra 2026): moto celog
+sistema uz lajtmotiv; izgled i navike klasika na osnovi koja napredni
+hardver (3D na jakim grafičkim karticama, NPU kroz lokalni, offline
+Neural API, tihi čipovi za Mozak, sistemski offload, posebne instrukcije
+po poslu) koristi <strong>samo kao dodatak</strong>: sve radi i bez
+njega, vidiš koji čip radi i možeš da ga isključiš, ništa ne ide u
+oblak, i u proizvodu nema AI iz oblaka kompanije. Analiza i koraci 832
+do 840 (u roadmapu od 17. decembra 2026): <a
+href="FUTURE-READY.sr.html">FUTURE-READY.sr.md</a>. Inspired by: Amiga
+čipovi (Commodore, 1985), Core ML (Apple, 2017).</li>
 <li>Uz Grim Reaper (dodato 2. decembra 2026): <em>Brz. Bezbedan. Radi.
 (Osim ako te ne uhvati Grim Reaper, a i tada ode samo taj jedan
 program.)</em> Na engleskom: <em>Fast. Safe. Works. (Unless you catch a
@@ -2254,6 +2322,10 @@ href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a>, <a
 href="COMPARISON.sr.html">COMPARISON.sr.md</a>. Inspirisano: Zen of Amiga
 (Amiga korisnici), Amiga User Interface Style Guide (Commodore, 1991),
 The Zen of Python (2004).</li>
+<li><strong>Vraćamo zajednici</strong> (dodato 16. decembra 2026):
+<em>Gradimo na slobodnom softveru i vraćamo.</em> Za README, brošuru i
+lansiranje 1.0; put ka upstream-u iz koraka 787 i 788, <a
+href="UPSTREAM.sr.html">UPSTREAM.sr.md</a>.</li>
 <li><strong>Ukrasi za oko po klasi karte</strong> (dodato 2. decembra
 2026, MID): profili Isključeno, Mirno (podrazumevano) i Puno, plus Po
 meri, klase karata 0 do 3 (bez drajvera, integrisana, starija namenska,
@@ -2265,6 +2337,25 @@ efekti (KDE 4.0, 2008. i dalje), MUI (Stefan Stuntz, Amiga, 1993), MUI 4
 alfa providnost i prelivi (MorphOS, 2005), Compiz (Linux, 2006), Exposé
 (Mac OS X 10.3, 2003), Aero (Windows Vista, 2007), Galaksija
 (Jugoslavija, 1983).</li>
+</ul>
+<h3 id="rad-po-zadatku-soba-i-3d-radni-sto-dodato-16-decembra-2026">Rad
+po zadatku, Soba i 3D radni sto (dodato 16. decembra 2026)</h3>
+<ul>
+<li><strong>Prefs čvorišta</strong> (1.0, koraci 789 i 790): 8 čvorišta
+sa lakim izborima, <em>Više…</em> na istom mestu, Napredno kao prekidač;
+najviše jedan nivo podmenija.</li>
+<li><strong>Zadatak</strong> u DreamCatcher-u (1.1, 791): otvori, odloži
+i završi zadatak sa prozorima i fajlovima; <code>TASK</code> u Neo DOS-u
+i Neo BASIC-u.</li>
+<li><strong>„Šta želiš da uradiš?”</strong> sa planom i <em>Poništi</em>
+(792), <strong>Uđi u fajl</strong> (793), „ovo/ovde” glasom i mišem
+(794, 1.2), ambijentalni okidači isključeni podrazumevano (795).</li>
+<li><strong>Soba (2.5D)</strong> mod radnog stola za obične računare
+(798, 1.1) i <strong>Prostor (3D)</strong> sa VR-om (800, 1.2);
+biblioteke <code>neo-25dgui</code>, <code>neo-3dsound</code>,
+<code>neo-3dgui</code> (796, 797, 799); igre Kristal: Dragulji, Atomi,
+Arena 22, Orbita (801 do 804). Detalji: <a
+href="TASK-3D.sr.html">TASK-3D.sr.md</a>.</li>
 </ul>
 <h2 id="strane-plana">Strane plana</h2>
 <p><a href="NEO-ZEN.sr.html">NEO-ZEN.sr.md</a> · <a
@@ -2291,7 +2382,6 @@ href="MULTI-MONITOR.sr.html">MULTI-MONITOR.sr.md</a> · <a
 href="UNIQUE-FEATURES.sr.html">UNIQUE-FEATURES.sr.md</a> · <a
 href="PLAN9.sr.html">PLAN9.sr.md</a> · <a
 href="DREAMCATCHER.sr.html">DREAMCATCHER.sr.md</a> · <a
-href="BRAIN.sr.html">BRAIN.sr.md</a> · <a
 href="TOGETHER.sr.html">TOGETHER.sr.md</a> · <a
 href="EVERYDAY-APPS.sr.html">EVERYDAY-APPS.sr.md</a> · <a
 href="WRITE-SEND-TALK.sr.html">WRITE-SEND-TALK.sr.md</a> · <a
@@ -2309,7 +2399,9 @@ href="FILESYSTEM.sr.html">FILESYSTEM.sr.md</a> · <a
 href="MODERN-OS.sr.html">MODERN-OS.sr.md</a> · <a
 href="RETROFUTURE.sr.html">RETROFUTURE.sr.md</a> · <a
 href="THEME-KIT.sr.html">THEME-KIT.sr.md</a> · <a
-href="SCREEN-RECORDER.sr.html">SCREEN-RECORDER.sr.md</a></p>
+href="SCREEN-RECORDER.sr.html">SCREEN-RECORDER.sr.md</a> · <a
+href="UPSTREAM.sr.html">UPSTREAM.sr.md</a> · <a
+href="FUTURE-READY.sr.html">FUTURE-READY.sr.md</a></p>
 <h2 id="konceptni-hardver-odvojeno-nije-potreban">Konceptni hardver
 (odvojeno, nije potreban)</h2>
 <blockquote>

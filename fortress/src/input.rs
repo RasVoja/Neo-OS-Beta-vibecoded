@@ -144,6 +144,11 @@ pub fn push_key(b: u8, modifiers: u64) {
     if b == 0x1B && crate::fbcon::reveal() {
         return;
     }
+    // The lock screen (step 768): every key is the lock's while it is on.
+    if crate::lock::locked() {
+        crate::lock::key(b);
+        return;
+    }
     if desk_key(b, modifiers) {
         return;
     }
@@ -161,6 +166,16 @@ pub const DESK_KEY: u64 = 11;
 
 /// The neo-keys bit for the Win key (the one with the logo).
 const NEO: u64 = 8;
+/// The neo-keys bit for Shift.
+const SHIFT: u64 = 1;
+
+/// A message to the display service as a desk key with a code (the lock
+/// screen, step 768): a0 = `code`, a1 = what it says.
+pub fn desk_message(code: u64, a1: u64) {
+    if let Some(port) = LAYOUT_SINK.lock().as_ref() {
+        port.try_send(crate::ipc::Message::new(DESK_KEY, [code, a1, 0]));
+    }
+}
 
 /// Win+Tab, Win+H, Win+W, Win+F, Win+M, Win+N and Win+L (the look, step
 /// 149) belong to the desk (step 130): while the display service runs they go to it, never to the
@@ -169,9 +184,18 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
     // 0x1E: the Win key tapped alone (neo-keys' NEO_TAP), the Neo menu;
     // 0x1F: the Menu key or Shift+F10 (MENU_TAP), the right-click menu.
     if modifiers & NEO == 0
-        || !matches!(b.to_ascii_lowercase(), b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | 0x1E | 0x1F)
+        || !matches!(
+            b.to_ascii_lowercase(),
+            b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | b'd' | 0x1C | 0x1E | 0x1F
+        )
     {
         return false;
+    }
+    // Win+Shift+L locks the desk (step 768); Win+L alone is the look.
+    if b.eq_ignore_ascii_case(&b'l') && modifiers & SHIFT != 0 && LAYOUT_SINK.lock().is_some() {
+        crate::lock::lock();
+        DESK_KEYS.fetch_add(1, Ordering::Relaxed);
+        return true;
     }
     match LAYOUT_SINK.lock().as_ref() {
         Some(port) => {

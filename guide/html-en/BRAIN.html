@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The Brain and DreamCatcher as a personal helper</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="the-brain-and-dreamcatcher-as-a-personal-helper">The Brain and
+DreamCatcher as a personal helper</h1>
+<p><strong>English</strong> · <a href="../html-sr/BRAIN.sr.html">Srpski</a> · Adopted
+16 December 2026 (owner: <em>"Excellent, build it into the OS"</em>).
+Docs only, nothing is coded. Steps 816 to 831 are in <a
+href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>. Motto: <strong>"Learns with
+you, not for you."</strong></p>
+<h2 id="0-short-answer-what-is-possible">0. Short answer: what is
+possible</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(a) A "brain" process that remembers and helps, answers "Neo, do…",
+by voice and through Dijana</td>
+<td><strong>Yes.</strong> Two layers: <em>Memory</em> (no AI model, runs
+on every PC) and <em>Speech</em> (Neo assistant, open offline model,
+steps 668-672)</td>
+<td>Memory 1.1, speech 1.2</td>
+</tr>
+<tr class="even">
+<td>(b) DreamCatcher works with other programs and shows the steps down
+to the click</td>
+<td><strong>Yes.</strong> Through program ports (Lux, step 670), Neo
+Plumber and the Task object; three modes: <em>Show me</em>, <em>Do it
+with me</em>, <em>Do it after I confirm</em></td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>(c) Conversation and versioned results, without paid AI and without
+brain rot</td>
+<td><strong>Yes.</strong> Conversation beside the board; every result is
+a <em>Worksheet</em> (a versioned node) on the board. "You first" help
+ladder</td>
+<td>1.1, free text 1.2</td>
+</tr>
+<tr class="even">
+<td>DreamCatcher as the hub and instead of the Notes widget</td>
+<td><strong>Yes</strong> for Notes (1.0); hub yes, but the desk
+stays</td>
+<td>1.0 and 1.1</td>
+</tr>
+<tr class="odd">
+<td>"Brain state" as a portable, protected backup</td>
+<td><strong>Yes.</strong> Encrypted <code>.neobrain</code> file, key
+only with you</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>Two-way sync with Android, iOS, Windows, Linux, macOS</td>
+<td><strong>Yes, through open protocols</strong> (CalDAV/CardDAV,
+Syncthing, KDE Connect), no cloud of ours</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>NeoGenie: task to Neo BASIC, wish to step/issue/web app</td>
+<td><strong>Yes.</strong> Basic part without a model (map to BASIC
+exists, step 517), free text with a model</td>
+<td>1.1 and 1.2</td>
+</tr>
+<tr class="even">
+<td>IFF objects, 3D view, links like atoms</td>
+<td><strong>Yes, done carefully:</strong> IFF as the container for Neo's
+own formats plus Amiga file import; an "object" = file + datatype +
+links in the index, not converting every file</td>
+<td>1.1, 3D part 1.2</td>
+</tr>
+<tr class="odd">
+<td>newton.library</td>
+<td><strong>Yes.</strong> Small physics (Rapier, Rust, Apache/MIT):
+force layout for maps, soft icon motion, games</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Name:</strong> the public name is <strong>Brain</strong> (SR
+<em>Mozak</em>).</p>
+<h2 id="1-the-brain-what-it-is-and-what-it-is-not">1. The Brain: what it
+is and what it is not</h2>
+<p>The Brain is <strong>not</strong> a chatbot. It is a local service
+that remembers and connects:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it does</th>
+<th>Needs an AI model</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Memory</strong></td>
+<td>Graph of facts and links: projects, people, files, habits (when you
+work, which programs you use together), your vocabulary and skill level
+per subject</td>
+<td>No</td>
+<td><code>BRAIN:</code> (assign to <code>ENVARC:brain/</code>),
+<code>neo-brain.library</code></td>
+</tr>
+<tr class="even">
+<td><strong>Rules</strong></td>
+<td>"When you do X, offer Y" (once, quietly); suggestions from habits,
+never starts anything by itself</td>
+<td>No</td>
+<td>same; rules are text you can read and edit</td>
+</tr>
+<tr class="odd">
+<td><strong>Speech</strong></td>
+<td>Understands free text and voice, writes explanations</td>
+<td>Yes, only the Neo assistant (668-672), off until you turn it on</td>
+<td><code>LIBS:models/</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>"Neo, do …"</strong>: without a model it uses an intent
+grammar in Serbian and English ("Neo, send this photo to Marko", "Neo,
+make an expenses table"). With a model it also understands looser
+sentences. It always shows the <strong>plan</strong> first ("I will do 3
+steps: …") and waits for confirmation.</li>
+<li><strong>Voice</strong>: offline recognition (whisper.cpp, MIT;
+Serbian works) and offline voice (Piper, MIT; Serbian voice to be
+checked). The microphone opens only on a key press, never "always
+listening".</li>
+<li><strong>Dijana</strong> is the face: speech bubble, sound,
+expressions. Always clearly a program, no fake feelings.</li>
+<li><strong>"What I know about you"</strong>: a Settings page where you
+see, edit and delete everything the Brain remembers. A <strong>Forget
+this</strong> button on every node.</li>
+<li><strong>Neo DOS twin</strong>: <code>BRAIN SHOW</code>,
+<code>BRAIN FORGET &lt;thing&gt;</code>, <code>NEO DO "…"</code>,
+<code>NEO PLAN "…"</code> (plan only, no execution).</li>
+</ul>
+<p><strong>Rule "smart, not autonomous"</strong>: the Brain suggests and
+never runs ahead of the user. At most one unobtrusive suggestion per
+hour per program, never a pop-up, never sends anything off the computer
+by itself. Every change goes into the Caretaker log and can be undone
+(as in step 670).</p>
+<h2 id="2-working-with-programs-show-me-down-to-the-click">2. Working
+with programs: "show me down to the click"</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>What the user sees</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Show me</strong></td>
+<td>An arrow and a highlighted menu/button, step by step; you click</td>
+<td>"How do I shrink a photo?" › NeoPhoto lights up › Image › Size ›
+type 1920</td>
+</tr>
+<tr class="even">
+<td><strong>Do it with me</strong></td>
+<td>The Brain does one step, you confirm the next</td>
+<td>Renaming 200 photos by date in Cabinet</td>
+</tr>
+<tr class="odd">
+<td><strong>Do it</strong> (after the plan)</td>
+<td>Plan, one confirmation, the result comes back as a node on the
+board</td>
+<td>"Add up column B and send the result to Quill"</td>
+</tr>
+</tbody>
+</table>
+<p>How: every program exposes a <strong>port</strong> (Lux, ARexx
+model). DreamCatcher sends a <strong>Task</strong> (the object from
+proposal 791) to a program; the program returns a result (file, number,
+text) that lands as a node with a "made from" link. <em>Show me</em>
+reads program menus from Neo Kit, so it also works for third-party
+programs built on Neo Kit.</p>
+<h2 id="3-conversation-and-worksheets-without-dependence">3.
+Conversation and worksheets, without dependence</h2>
+<p>Two things make an assistant useful: a <strong>conversation</strong>
+that understands context and an <strong>artifact</strong> (a result that
+lives on its own, has versions and can be continued). In Neo:</p>
+<ul>
+<li><strong>Conversation</strong> is a panel on the right of the
+DreamCatcher board (and Neo DOS <code>NEO</code>), not a separate
+program.</li>
+<li><strong>Worksheet</strong> = a Neo artifact: document, table, Neo
+BASIC listing, small web page or plan. Each one is a node on the board,
+with versions (Time Traveller) and a link to the conversation it came
+from. It opens in its own program (Quill, Abacus, Neo BASIC,
+Browser).</li>
+<li><strong>Everything stays in the OS</strong>: no account, no server.
+With the model off, the conversation works as smart search plus
+templates (Help, manuals 733-734, your boards).</li>
+</ul>
+<h3 id="against-brain-rot-learns-with-you-not-for-you">Against brain
+rot: "Learns with you, not for you"</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>You first</strong></td>
+<td>For learning tasks the Brain first asks "What would you try?"</td>
+</tr>
+<tr class="even">
+<td><strong>Help ladder</strong></td>
+<td>Hint › Explanation › Example › Solution; each rung is a new button,
+it never jumps straight to the answer</td>
+</tr>
+<tr class="odd">
+<td><strong>Reinforce</strong></td>
+<td>What you learned comes back after 1, 3 and 7 days as a short
+question (Leitner box), only if you want it</td>
+</tr>
+<tr class="even">
+<td><strong>No addiction</strong></td>
+<td>No streaks, no loyalty points, no pull-back notifications; you can
+set a daily limit</td>
+</tr>
+<tr class="odd">
+<td><strong>By level</strong></td>
+<td>Child: hint at most (profiles from 1.1). Regular user: up to
+examples. Professional: everything, including <em>Do it</em></td>
+</tr>
+<tr class="even">
+<td><strong>Full help where it belongs</strong></td>
+<td>For tasks above your level that you just want done (e.g. network
+setup) the Brain helps fully, but shows what it did</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The model is a good chess program</strong>, not an oracle: it
+plays at your level, shows after the game where you went wrong and why,
+offers a better line, but does not play for you. The Brain does the
+same: it analyses, explains, offers, and you decide.</p>
+<h2 id="4-dreamcatcher-as-hub-and-as-notes">4. DreamCatcher as hub and
+as Notes</h2>
+<ul>
+<li><strong>Notes</strong>: the waiting Notes widget becomes
+<strong>DreamCatcher Notes</strong>: a tile on the desk = the
+<em>Inbox</em> board. Quick capture Win+D. A note is a node at once and
+can become a task, part of a map or a document.</li>
+<li><strong>Hub</strong>: a <strong>Day</strong> view (today: Calendar,
+open tasks, notes, tiles) as one of the board's views. The desk and
+programs stay; whoever wants works through tasks and never sees the OS
+structure, whoever wants to tinker goes down to Neo DOS and the
+hardware.</li>
+<li><strong>NeoUX-GUI-SDK</strong>: Brain, Task and Worksheet are Neo
+Kit classes (Neo BOOPSI, option C), so every program gets them for
+free.</li>
+</ul>
+<h2 id="5-brain-state-portable-and-protected">5. Brain state: portable
+and protected</h2>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Format</td>
+<td><code>.neobrain</code>: an IFF-like container (see section 9) with
+the graph, rules, boards and worksheets</td>
+</tr>
+<tr class="even">
+<td>Encryption</td>
+<td>XChaCha20-Poly1305, key derived from a passphrase with Argon2id; on
+disk the key is sealed in the TPM + PIN</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>A 24-word phrase only you write down (like a BitLocker key, but
+yours)</td>
+</tr>
+<tr class="even">
+<td>Moving</td>
+<td>Export to a stick or through Syncthing; import on any Neo asks for
+the passphrase</td>
+</tr>
+<tr class="odd">
+<td>Profiles</td>
+<td>Every profile (child, regular, pro) has its own Brain; they cannot
+see each other</td>
+</tr>
+<tr class="even">
+<td>Theft</td>
+<td>A stolen file without the passphrase is useless; no copy on the
+internet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-sync-with-the-phone-and-other-systems">6. Sync with the phone
+and other systems</h2>
+<p><strong>Settings › Sync with my other devices</strong>, everything
+off until you choose.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Protocol</th>
+<th>Android</th>
+<th>iPhone</th>
+<th>Windows / Linux / macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calendar, contacts, tasks</td>
+<td>CalDAV / CardDAV; Neo carries a small local server (Radicale,
+GPL-3)</td>
+<td>DAVx5 (free on F-Droid)</td>
+<td>built into iOS (Accounts › CalDAV)</td>
+<td>Thunderbird; built into macOS</td>
+</tr>
+<tr class="even">
+<td>Notes, documents, photos</td>
+<td>Syncthing (MPL-2.0), device to device</td>
+<td>Syncthing-Fork (F-Droid)</td>
+<td>only through third-party apps, to be checked</td>
+<td>Syncthing</td>
+</tr>
+<tr class="odd">
+<td>Quick exchange, clipboard, SMS, notifications</td>
+<td>KDE Connect (step 730)</td>
+<td>full app</td>
+<td>KDE Connect on the App Store, fewer features</td>
+<td>KDE Connect / GSConnect</td>
+</tr>
+<tr class="even">
+<td>Cable, no network</td>
+<td>MTP/PTP (step 729)</td>
+<td>yes</td>
+<td>photos</td>
+<td>/</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Both directions</strong>: notes are Markdown, calendar ICS,
+contacts VCF, documents ODT/DOCX. An <strong>Exit package</strong>
+bundles everything in open formats, so you can carry on <em>after</em>
+Neo too. No lock-in.</p>
+<h3 id="the-owners-real-case-nothing-phone-2a--redmi-turbo-5-max">The
+owner's real case: Nothing Phone 2a › Redmi Turbo 5 Max</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>What Neo does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Now</strong> (Nothing OS on Android)</td>
+<td>On the phone: DAVx5, Syncthing-Fork, KDE Connect (you grant
+permissions on the phone). Neo becomes the "home" of calendar, contacts
+and notes; photos go to Neo through Syncthing</td>
+</tr>
+<tr class="even">
+<td><strong>Moving</strong></td>
+<td>Wizard <em>Settings › Phone › Move to a new phone</em>: a checklist,
+a check that everything is on Neo, then the same three apps on the new
+phone and pairing; everything comes back by itself</td>
+</tr>
+<tr class="odd">
+<td><strong>After</strong> (Xiaomi HyperOS)</td>
+<td>Same as now. Note: the Redmi Turbo 5 Max is a China model; the
+Chinese ROM usually has no Google services, so the open route (CalDAV,
+Syncthing) is useful exactly because it does not need a Google account.
+Check which ROM you buy</td>
+</tr>
+<tr class="even">
+<td><strong>Honest limit</strong></td>
+<td>Neo cannot move WhatsApp/Viber chats or app data; their own backups
+do that. SMS moves with an open SMS export/import app (to be checked
+before the step)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-libraries-and-api-amiga-model-amiga-style-names-as-aliases">7.
+Libraries and API (Amiga model, Amiga-style names as aliases)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Library (Neo name)</th>
+<th>Owner's name as alias</th>
+<th>What it gives</th>
+<th>Logical name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>neo-brain.library</code></td>
+<td><code>brain.library</code></td>
+<td>remember, ask, suggest, forget, "what I know"</td>
+<td><code>BRAIN:</code></td>
+</tr>
+<tr class="even">
+<td><code>neo-dreamlink.library</code></td>
+<td><code>link2dreamcatch.library</code></td>
+<td>send node/task to a board, receive the result, open a worksheet</td>
+<td>/</td>
+</tr>
+<tr class="odd">
+<td><code>neo-phonelink.library</code></td>
+<td><code>link2phone.library</code></td>
+<td>paired phone, send/receive, calendar, SMS</td>
+<td><code>PHONE:</code> handler in <code>DEVS:</code></td>
+</tr>
+<tr class="even">
+<td><code>neo-genie.library</code></td>
+<td><code>genie.library</code></td>
+<td>description › plan › Neo BASIC / step / issue / web app</td>
+<td>/</td>
+</tr>
+<tr class="odd">
+<td><code>neo-iff.library</code></td>
+<td><code>iffobject.library</code></td>
+<td>read and write IFF containers (like <code>iffparse.library</code>,
+AmigaOS 2.0, 1990)</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td><code>neo-links.library</code></td>
+<td><code>mindlinks.library</code></td>
+<td>graph of links between objects (real and possible links)</td>
+<td>/</td>
+</tr>
+<tr class="odd">
+<td>(method in <code>neo-25dgui.library</code>, proposal 796)</td>
+<td><code>iff25-3Dobject.library</code></td>
+<td>how an object draws itself in 2.5D/3D</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td><code>neo-newton.library</code></td>
+<td><code>newton.library</code></td>
+<td>2D physics, 3D later</td>
+<td>/</td>
+</tr>
+</tbody>
+</table>
+<p>Each has a Neo DOS and Neo BASIC twin and can be called as a
+<strong>Task</strong> from any program.</p>
+<p>Logical names and commands are bilingual (bilingual commands from
+steps 807 to 815): <code>BRAIN:</code> = <code>MOZAK:</code>,
+<code>BRAIN SHOW</code> = <code>MOZAK SHOW</code>, <code>NEO DO</code> =
+<code>NEO URADI</code>.</p>
+<h2 id="8-neogenie">8. NeoGenie</h2>
+<ul>
+<li><strong>Pupil</strong>: "I want a game where a frog jumps over cars"
+› Genie builds a map in DreamCatcher › <em>Make a program from this
+map</em> (step 517) gives a Neo BASIC skeleton. In learning mode the
+parts are <strong>blank with a hint</strong> ("here the frog should
+fall, try GRAVITY"), not a finished program.</li>
+<li><strong>Developer / user</strong>: a <strong>Wish</strong> node
+(feature request) with the fields we already use: what, why, where in
+the menu and start menu, <em>Inspired by</em>, Serbian angle, version
+(1.0/1.1/1.2). Output by choice: a roadmap step draft, a Neo BASIC
+prototype, a small web app, or the text of a GitHub report (linked to
+787-788 upstream and 811 bug report). <strong>It never sends by
+itself</strong>; you press Send.</li>
+</ul>
+<h2 id="9-iff-objects-and-3d">9. IFF, objects and 3D</h2>
+<ul>
+<li>IFF (Electronic Arts and Commodore, 1985, Jerry Morrison) is a
+container of "chunks" (FORM, ILBM, 8SVX, ANIM, FTXT). A small
+correction: ILBM had simple ByteRun1 compression, but it was mostly
+"raw". The idea lives on: RIFF (WAV, AVI) is an IFF descendant and PNG
+is a chunked format on the same principle.</li>
+<li><strong>Proposal</strong>: do not convert every file to IFF (we
+would lose compatibility with the rest of the world). Instead:
+<ol type="1">
+<li><strong>Neo object</strong> = file (in its own format) + datatype
+class (what it is) + links and description in the index (Search). Every
+file becomes an "object" without touching the file.</li>
+<li><strong>IFF as the container for our own formats</strong>:
+DreamCatcher boards, <code>.neobrain</code>, icons, worksheet
+export.</li>
+<li><strong>Amiga file import</strong> through datatypes: ILBM, 8SVX,
+ANIM, FTXT (small job, nice retro bonus).</li>
+</ol></li>
+<li><strong>3D GUI</strong>: a datatype knows what an object is and how
+it opens, so it also gets a <em>draw yourself in 2.5D/3D</em> method.
+Links from <code>neo-links.library</code> are drawn as in the owner's
+picture: <strong>solid line</strong> = existing link, <strong>dashed and
+pulsing</strong> = possible link suggested by the Brain. This is the
+same as proposal 802 (Atoms), so they merge.</li>
+</ul>
+<h2 id="10-newtonlibrary">10. newton.library</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Use</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Force layout for maps (springs and repulsion, Fruchterman-Reingold
+1991): nodes find their own place</td>
+<td>on, calm</td>
+</tr>
+<tr class="even">
+<td>Soft motion: a window or icon "glides" and stops, an icon bounces
+lightly when dropped</td>
+<td>follows effect profiles; <em>Off</em> = no physics</td>
+</tr>
+<tr class="odd">
+<td>Kids' Room, games, Neo BASIC commands <code>GRAVITY</code>,
+<code>BOUNCE</code></td>
+<td>on</td>
+</tr>
+</tbody>
+</table>
+<p>Rule: physics <strong>never moves your things by itself</strong>; it
+acts only while you move something or while a map settles. Engine:
+Rapier (Rust, Apache-2.0), runs on GPU class 0 too.</p>
+<h2 id="11-motto-and-promo">11. Motto and promo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Motto</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OS with a human face / OS sa ljudskim licem</strong></td>
+<td>Good, and already the vision. Note: it echoes "socialism with a
+human face" (Dubček, 1968); recognisable to Yugoslav and Eastern
+audiences, use it knowingly in promo</td>
+</tr>
+<tr class="even">
+<td><strong>Learns with you, not for you / Uči sa tobom, ne umesto
+tebe</strong></td>
+<td>Adopted as the Brain's motto; states the difference from typical AI
+most clearly</td>
+</tr>
+<tr class="odd">
+<td><strong>Grows with you / Raste sa tobom</strong></td>
+<td>Good; covers adding and <strong>removing</strong> features
+(Treasury, <em>Give only this</em> 780)</td>
+</tr>
+<tr class="even">
+<td><strong>Made to measure / Po tvojoj meri</strong></td>
+<td>Better English than "fits your size"</td>
+</tr>
+</tbody>
+</table>
+<p>How human the OS should feel: <strong>it behaves like a good
+teacher</strong> (patient, explains, remembers what you know) and
+<strong>does not pretend to be a person</strong> (no fake emotions, no
+"I missed you"). It learns from the person: level, words, habits, all
+visible on the "What I know about you" page.</p>
+<p>Retro and modern references for promo: Apple Guide coach marks (Mac
+OS 7.5, 1994) for <em>Show me</em>; ARexx (1987) for programs working
+together; Datatypes (AmigaOS 3.0, 1992) and IFF (1985) for objects;
+TheBrain (1998) and the Obsidian graph (2020) for the map;
+Anki/SuperMemo for spaced review; a chess coach for the philosophy.</p>
+<h2 id="12-serbian-angle">12. Serbian angle</h2>
+<ul>
+<li>The Brain speaks Serbian, in Latin and Cyrillic, and remembers which
+script you use.</li>
+<li><strong>Tesla mode</strong> in the 3D view: "see the machine before
+you build it" (Tesla said he built machines in his head); a good
+introduction to 2.5D objects.</li>
+<li>A calendar with Serbian Orthodox and state holidays as ICS, synced
+to the phone.</li>
+<li>A Genie example library from the Serbian school curriculum (Neo
+School).</li>
+</ul>
+<h2 id="13-steps-816-to-831-adopted-16-december-2026">13. Steps (816 to
+831, adopted 16 December 2026)</h2>
+<p>789 to 805 are Task and the 3D views (<a
+href="TASK-3D.html">TASK-3D.md</a>), 807 to 815 AROS and developer
+tools.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Version</th>
+<th>Estimate</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>816</td>
+<td>Brain core: memory graph, rules, "What I know about you", Forget;
+<code>neo-brain.library</code>, <code>BRAIN:</code>, Neo DOS
+<code>BRAIN</code></td>
+<td>1.1</td>
+<td>3 pm</td>
+<td>TheBrain (1998); Plan 9 plumber (1992)</td>
+</tr>
+<tr class="even">
+<td>817</td>
+<td>"Neo, do": SR/EN intent grammar without a model, plan before
+execution, confirmation; DOS <code>NEO DO</code>,
+<code>NEO PLAN</code></td>
+<td>1.1</td>
+<td>2.5</td>
+<td>ARexx (1987); Quicksilver (Mac, 2003)</td>
+</tr>
+<tr class="odd">
+<td>818</td>
+<td>"Show me how": highlighted menus and buttons step by step, from Help
+733-734</td>
+<td>1.1</td>
+<td>2</td>
+<td>Apple Guide (1994)</td>
+</tr>
+<tr class="even">
+<td>819</td>
+<td>Conversation beside the board + Worksheets (artifacts as nodes,
+versions)</td>
+<td>1.1</td>
+<td>3</td>
+<td>Leo outliner (1996); Jupyter notebooks (2014)</td>
+</tr>
+<tr class="odd">
+<td>820</td>
+<td>"You first" help ladder, spaced review, limits, per profile</td>
+<td>1.1</td>
+<td>2</td>
+<td>Leitner box (1972); SuperMemo (1987)</td>
+</tr>
+<tr class="even">
+<td>821</td>
+<td>DreamCatcher Notes instead of the Notes widget (tile, Inbox,
+Win+D)</td>
+<td>1.0</td>
+<td>1.5</td>
+<td>Stickies (Mac, 1994); Google Keep (2013)</td>
+</tr>
+<tr class="odd">
+<td>822</td>
+<td>Brain state: encrypted <code>.neobrain</code>, TPM + PIN, recovery
+phrase</td>
+<td>1.1</td>
+<td>1.5</td>
+<td>age (2019); BitLocker recovery (2007)</td>
+</tr>
+<tr class="even">
+<td>823</td>
+<td>Sync: local CalDAV/CardDAV (Radicale), Syncthing, Markdown notes,
+Exit package</td>
+<td>1.1</td>
+<td>3</td>
+<td>Radicale (2008); Syncthing (2013)</td>
+</tr>
+<tr class="odd">
+<td>824</td>
+<td>Phone move wizard + <code>PHONE:</code> handler +
+<code>neo-phonelink.library</code> (on 729/730)</td>
+<td>1.1</td>
+<td>2</td>
+<td>Phone Clone / Mi Mover (2010s); KDE Connect (2013)</td>
+</tr>
+<tr class="even">
+<td>825</td>
+<td>NeoGenie: task › Neo BASIC with blanks; Wish › step/issue/web app
+(no model in 1.1, free text in 1.2)</td>
+<td>1.1 + 1.2</td>
+<td>3</td>
+<td>Logo (1967); GitHub issue templates (2016)</td>
+</tr>
+<tr class="odd">
+<td>826</td>
+<td><code>neo-iff.library</code> + ILBM, 8SVX, ANIM, FTXT
+import/export</td>
+<td>1.1</td>
+<td>1.5</td>
+<td>IFF (1985); iffparse.library (1990)</td>
+</tr>
+<tr class="even">
+<td>827</td>
+<td>Neo objects: index + <code>neo-links.library</code>, real and
+possible links in Cabinet and DreamCatcher</td>
+<td>1.1</td>
+<td>2.5</td>
+<td>Datatypes (1992); BeOS attributes (1996)</td>
+</tr>
+<tr class="odd">
+<td>828</td>
+<td>Datatype method for 2.5D/3D drawing (depends on 796/799)</td>
+<td>1.2</td>
+<td>1.5</td>
+<td>Datatypes; File System Navigator (SGI, 1992)</td>
+</tr>
+<tr class="even">
+<td>829</td>
+<td><code>neo-newton.library</code> (Rapier): force layout, soft motion,
+<code>GRAVITY</code> in Neo BASIC</td>
+<td>1.1</td>
+<td>2</td>
+<td>Box2D (2007); Fruchterman-Reingold (1991)</td>
+</tr>
+<tr class="odd">
+<td>830</td>
+<td>Motto and promo page "Learns with you" SR+EN (video at a
+milestone)</td>
+<td>1.1</td>
+<td>0.5</td>
+<td>/</td>
+</tr>
+<tr class="even">
+<td>831</td>
+<td>SDK: docs and examples for all libraries, DOS/BASIC twins</td>
+<td>1.1</td>
+<td>1.5</td>
+<td>AmigaOS RKM manuals (1985-)</td>
+</tr>
+</tbody>
+</table>
+<p>Total about <strong>33.5 pm</strong>: 1.0 = 1.5; 1.1 = about 29; 1.2
+= about 3. The size table in ROADMAP-1.0 is updated.</p>
+<h2 id="14-synergy-with-the-25d-and-3d-views-steps-789-to-805">14.
+Synergy with the 2.5D and 3D views (steps 789 to 805)</h2>
+<p>The owner asked (16 December 2026): <em>"Can some of these concepts
+be applied to our 2.5D and 3D view too? Synergy?"</em> Yes, and with no
+new steps: the Brain and the 3D views share <strong>one graph</strong>,
+so each gets what the other already builds.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Brain concept</th>
+<th>What it gives the 2.5D Room (798) and 3D Space (800)</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One link graph (<code>neo-links.library</code>, 827)</td>
+<td>The same graph has three views: map (2D, DreamCatcher), Atoms (2.5D,
+802), Space (3D, 800). No second data model for 3D</td>
+<td>827 + 802 + 800</td>
+</tr>
+<tr class="even">
+<td>Possible links (the Brain suggests)</td>
+<td>A dashed, pulsing link in the Room and Space; drag an object onto it
+and it turns solid (accepted). Nothing joins by itself</td>
+<td>816 + 802</td>
+</tr>
+<tr class="odd">
+<td>Physics (<code>neo-newton.library</code>, 829)</td>
+<td>The "magnetic pull" from the owner's picture: a suggested link
+gently pulls objects while you move them; force layout also works in 3D
+(Rapier 3D)</td>
+<td>829 + 796/799</td>
+</tr>
+<tr class="even">
+<td>A datatype can draw itself (828)</td>
+<td>Every file gets its 2.5D face (sprite atlas) and 3D shape with no
+per-type code; the Room and Space only ask for it</td>
+<td>828 + 796/799</td>
+</tr>
+<tr class="odd">
+<td>Focus by importance</td>
+<td>What you work on today (the Brain knows from Tasks and Calendar)
+comes forward and sharp, the rest recedes softly: focus + context from
+the picture</td>
+<td>816 + 791 + 798</td>
+</tr>
+<tr class="even">
+<td>"Neo, do" and the "What do you want to do?" bar</td>
+<td><strong>One bar</strong>: 792 is the bar's look, 817 adds the intent
+grammar, plan and voice. In the Room the bar also takes "this/here" (794
+in 1.2)</td>
+<td>792 + 817 + 794</td>
+</tr>
+<tr class="odd">
+<td>"Show me how" (818)</td>
+<td>In the Room Dijana walks to the object or menu you need; in Space a
+lit path leads to it</td>
+<td>818 + 798/800</td>
+</tr>
+<tr class="even">
+<td>Spatial sound (797)</td>
+<td>A quiet Brain hint comes from the direction of the object it is
+about; calm by default</td>
+<td>797 + 816</td>
+</tr>
+<tr class="odd">
+<td>Worksheets (819)</td>
+<td>They stand on a "shelf" in the Room as versioned objects;
+double-click opens them</td>
+<td>819 + 798</td>
+</tr>
+<tr class="even">
+<td>IFF container (826)</td>
+<td>A Room or Space scene saves as <code>FORM NSCN</code>, so it travels
+like any Neo file (and inside <code>.neobrain</code>)</td>
+<td>826 + 822</td>
+</tr>
+<tr class="odd">
+<td>Tesla mode</td>
+<td>Before building (Neo BASIC, NeoGenie) you see the thing in 3D: "see
+the machine before you build it"</td>
+<td>825 + 800</td>
+</tr>
+</tbody>
+</table>
+<p>The rules stay: the desk is 2D by default, the Room runs on GPU class
+0, physics never moves your things by itself, and the Brain never
+rearranges the Room without asking. Neo DOS:
+<code>LINKS SHOW &lt;file&gt;</code> (an object's links),
+<code>ROOM FOCUS &lt;topic&gt;</code> (bring a topic forward).</p>
+<h2 id="15-decisions-adopted-16-december-2026-all-as-proposed">15.
+Decisions (adopted 16 December 2026, all as proposed)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Decision</th>
+<th>Adopted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Name</td>
+<td><strong>Brain / Mozak</strong> in docs and in the product</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Layers</td>
+<td>Memory without a model in 1.1, speech only with the Neo assistant in
+1.2</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>DreamCatcher as hub</td>
+<td>Yes, a <em>Day</em> view, but the desk stays</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Notes widget</td>
+<td>Becomes DreamCatcher Notes in 1.0 (821)</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td>Sync</td>
+<td>Open protocols only, no cloud of ours</td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td>Motto</td>
+<td>"OS with a human face" + "Learns with you, not for you" + "Grows
+with you / Made to measure"</td>
+</tr>
+<tr class="odd">
+<td>D7</td>
+<td>IFF</td>
+<td>Container for our formats + Amiga file import; we do not convert
+every file</td>
+</tr>
+<tr class="even">
+<td>D8</td>
+<td>newton.library</td>
+<td>Yes, Rapier, never moves your things by itself</td>
+</tr>
+<tr class="odd">
+<td>D9</td>
+<td>Steps</td>
+<td>816 to 831 written in; 789 to 805 were adopted the same day,
+overlaps (791, 792, 796, 802) are resolved in section 14</td>
+</tr>
+</tbody>
+</table>
+<p>Phone sources: <a
+href="https://www.gsmarena.com/redmi_turbo_5_max-14453.php">Redmi Turbo
+5 Max (GSMArena)</a>, <a
+href="https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork">Syncthing-Fork
+(F-Droid)</a>, <a
+href="https://apps.apple.com/us/app/kde-connect/id1580245991">KDE
+Connect for iPhone (App Store)</a>.</p>
+</body>
+</html>

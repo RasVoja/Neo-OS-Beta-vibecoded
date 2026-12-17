@@ -2297,6 +2297,1708 @@ the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
 <h2
+id="4br-renewal-what-an-update-brings-a-differential-update-going-back-17-december-2026-steps-279-280-342">4br.
+Renewal: what an update brings, a differential update, going back (17
+December 2026, steps 279, 280, 342)</h2>
+<p>Start the <strong>installed</strong> Neo. <strong>Write down the
+BitLocker recovery key first</strong> (Windows started through Neo's
+start menu can ask for it). Put the new <code>neo-update.tar</code> (or
+<code>neo-update-delta.tar</code>) on a FAT32 stick. Takes about 15
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>MOUNT</code>, then <code>RENEWAL</code> (SR
+<code>OBNOVA</code>)</td>
+<td><em>Renewal</em>, <em>Installed on nvme: ...</em>, <em>Running now:
+...</em>, <em>File: USB0:neo-update...</em>, <em>New version</em>,
+<em>What is new</em> (a few lines), then a line per file: <em>same</em>
+or <em>changes</em> with its size</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Neo menu › <em>Renewal (what an update brings)</em></td>
+<td>Neo DOS runs <code>RENEWAL</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RENEWAL DO</code> (or Neo menu › <em>Renewal ›
+Update</em>)</td>
+<td>The files updated; with the delta file <em>... built from the
+installed one: N KiB carried instead of M KiB</em>; <em>The earlier
+version is kept beside it (prev-</em>)*</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restart from the disk</td>
+<td>The new build in <code>VER</code>; your files and settings are
+there</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>RENEWAL</code> again</td>
+<td><em>Earlier version kept to go back to</em>, and <em>The installed
+Neo is already this version</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>RENEWAL BACK</code> (or <code>INSTALL BACK nvme</code>, Neo
+menu › <em>Renewal › Go back</em>)</td>
+<td><em>Going back to: ...</em>, <em>Read back: every file's SHA-256
+matches</em>, <em>Neo on nvme is back at the earlier version</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Restart from the disk</td>
+<td>The earlier build in <code>VER</code>; <code>RENEWAL BACK</code>
+again goes forward</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) RENEWAL shows the update; 2) menu item; 3) RENEWAL
+DO; 4) restart; 5) already this version; 6) RENEWAL BACK; 7) restart,
+earlier build.</p>
+<h2
+id="4bq-the-lock-screen-the-clipboard-the-real-time-allocator-17-december-2026-steps-768-771-777">4bq.
+The lock screen, the clipboard, the real-time allocator (17 December
+2026, steps 768, 771, 777)</h2>
+<p>Start the installed Neo updated with the new files (4br). Takes about
+10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Press <strong>Win+Shift+L</strong></td>
+<td>The lock screen: the clock, Dijana asleep, <em>Press Enter</em>;
+Enter opens it (no PIN set yet)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>LOCK PIN 2468</code> (SR <code>ZAKLJUCAJ</code>), then
+Win+Shift+L</td>
+<td>Dots for each digit typed; a wrong PIN says how many tries; 2468 and
+Enter opens</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Five wrong PINs</td>
+<td><em>Wait 30 s</em>; the keys do nothing until then</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>LOCK STATE</code>, <code>LOCK PIN OFF</code></td>
+<td><em>Screen: open; PIN: set</em>, then <em>The PIN is gone</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>In the Neo DOS window click a line, click another line</td>
+<td>The lines are marked; Ctrl+V types them at the prompt</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>CLIP Zdravo, ljubav i Džem</code>, <code>CLIP CYRILLIC</code>,
+<code>CLIP LATIN</code> (SR <code>OSTAVA</code>)</td>
+<td><em>Здраво, љубав и Џем</em>, then the Latin again</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>DIR BOOT:</code>, then <code>CLIP LAST</code>,
+<code>CLIP SAVE RAM:dir.txt</code>, <code>TYPE RAM:dir.txt</code></td>
+<td>The whole listing in the file</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>BOOTLOG TLSF</code></td>
+<td><em>Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds
+...)</em> with the worst times; photo</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) Win+Shift+L; 2) PIN; 3) five wrong tries; 4) LOCK
+STATE and PIN OFF; 5) select lines and Ctrl+V; 6) CLIP in both scripts;
+7) CLIP LAST and SAVE; 8) TLSF self-test line.</p>
+<h2
+id="4bp-f1-help-jpeg-photos-dreamcatcher-notes-17-december-2026-steps-733-739-821">4bp.
+F1 help, JPEG photos, DreamCatcher Notes (17 December 2026, steps 733,
+739, 821)</h2>
+<p>Copy two or three photos from your phone or camera (JPEG, under 16
+MB) to a stick. Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Open the Calculator, press <strong>F1</strong></td>
+<td>Neo DOS comes forward with the Calculator's short help</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>HELP PROGRAMS</code>, then Help › <em>This program
+(F1)</em></td>
+<td>The list of program help pages; the help of the window in front</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>JPEG TEST</code></td>
+<td><em>mean difference from libjpeg ... (OK)</em>, <em>Thumbnail: 64 x
+48 (OK)</em>, <em>Half a file: refused (OK)</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>MOUNT</code>, <code>JPEG USB0:&lt;photo&gt;.jpg</code></td>
+<td>Its size, <em>4:2:0</em>, <em>baseline</em>, <em>The whole picture
+reads, decoded in N ms</em>; a progressive photo says <em>progressive
+JPEG (comes later)</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>JPEG USB0:&lt;photo&gt;.jpg TO DH0:photo.qoi</code>, then
+<code>THUMB DH0:photo.qoi</code> and
+<code>THUMB USB0:&lt;photo&gt;.jpg</code></td>
+<td><em>Written as QOI</em>, then two thumbnails</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>DRAWER USB0:</code></td>
+<td>Photos under 2 MB show as small pictures (larger ones as icons, for
+now)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Press <strong>Win+D</strong> anywhere, type <em>Kupi hleb</em>,
+Enter</td>
+<td>Neo DOS with <code>note </code> typed; <em>Note 1 is in the
+Inbox</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>NOTE Позови Ђорђа</code>, <code>NOTE TASK 1</code>,
+<code>NOTE DONE 1</code>, <code>NOTE FIND djordja</code>,
+<code>NOTE LIST</code> (SR <code>ZABELEZI</code>)</td>
+<td>The Cyrillic note found by <em>djordja</em>; <em>[x] Kupi
+hleb</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Neo menu › <em>DreamCatcher › Notes (Win+D)</em></td>
+<td>Neo DOS runs <code>NOTE LIST</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) F1; 2) HELP PROGRAMS; 3) JPEG TEST; 4) your photo;
+5) to QOI and thumbnails; 6) Drawer; 7) Win+D; 8) notes, tasks, find; 9)
+menu item.</p>
+<h2
+id="4bo-printing-to-an-hp-laserjet-what-the-printer-is-the-serbian-test-page-17-december-2026-first-parts-of-steps-708-709-710">4bo.
+Printing to an HP LaserJet: what the printer is, the Serbian test page
+(17 December 2026, first parts of steps 708, 709, 710)</h2>
+<p>Your <strong>HP LaserJet MFP M139-M142</strong> by USB cable. Takes
+about 10 minutes. Note: this model is most likely <em>driverless</em>
+(PWG raster, URF, PCLm), so Neo cannot print to it yet (IPP Everywhere,
+step 241); this test is about finding it.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Printer on, USB in, then start Neo;
+<code>BOOTLOG printer</code></td>
+<td><em>USB port N: printer, Device ID: MFG:HP;MDL:...;CMD:...</em>;
+photo of the line</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PRINTERS</code> (SR <code>STAMPACI</code>)</td>
+<td>Your printer, <em>bidirectional</em> or <em>IPP over USB</em>, its
+languages, <em>In the LaserJet table: MFP M14x</em>, <em>Takes:
+driverless ...</em>; photo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PRINTERS ID MFG:HP;MDL:LaserJet Pro M404dn;CMD:PCL,PJL,PCLXL;</code></td>
+<td><em>Takes: PCL 5e and PCL 6 with PJL: Neo prints by itself</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>PRINT TEST TO DH0:probna.pcl</code> (SR
+<code>STAMPAJ PROBA U ...</code>),
+<code>PRINT TEST TO DH0:test.pcl EN</code></td>
+<td><em>1 pages of the test page ... written</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Copy <code>probna.pcl</code> to Windows; if you have any PCL
+LaserJet (school, office), send it raw
+(<code>copy /b probna.pcl \\computer\printer</code>)</td>
+<td>One page: both scripts, <em>Ђурђевдан, Šećer, Džep</em>, a grey
+scale, a frame at the page's edge</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Neo menu › <em>Printers</em>, <em>Printers › Test page
+(PCL)</em></td>
+<td>Neo DOS runs them</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) BOOTLOG printer; 2) PRINTERS; 3) PRINTERS ID; 4)
+PRINT TEST; 5) the page on a PCL printer, if you have one; 6) menu
+items.</p>
+<h2
+id="4bn-one-file-back-from-a-backup-serbian-command-names-a-bug-report-17-december-2026-steps-363-814-813">4bn.
+One file back from a backup, Serbian command names, a bug report (17
+December 2026, steps 363, 814, 813)</h2>
+<p>Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BACKUP USB0:</code> (a stick), then change one file of yours
+on DH0:</td>
+<td>The backup file</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RESTORE USB0: ONLY &lt;that file&gt;</code></td>
+<td><em>Only: ...</em>, one line <em>changed</em>, and the command with
+<code>ONLY</code> and the date to type</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Type that command with the date</td>
+<td>Only that one file comes back; the return ticket is written</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>RESTORE USB0: PROGRAM talas</code></td>
+<td>Only Wave's settings (<code>envarc/talas...</code>)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>KOMANDE</code></td>
+<td>The table: Latin, Cyrillic, English (<em>KOPIRAJ КОПИРАЈ
+COPY</em>)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>KOPIRAJ BOOT:README U RAM:r.txt</code>,
+<code>ПРИКАЖИ RAM:r.txt</code>, <code>OBRISI RAM:r.txt SILOM</code></td>
+<td>Copied, shown, deleted, as COPY, TYPE, DELETE</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>BUGREPORT Meni se zamrzne posle F1</code> (SR
+<code>PRIJAVI</code>), <code>TYPE RAM:bug-report.txt</code></td>
+<td><em>The bug report is in RAM:bug-report.txt and
+DH0:bug-report.txt</em>; the file has the version, CPU, last stopped
+program and the end of BOOTLOG, none of your files</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Help › <em>Report a bug…</em></td>
+<td>Neo DOS runs <code>BUGREPORT</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) BACKUP; 2) RESTORE ONLY; 3) with the date; 4)
+RESTORE PROGRAM; 5) KOMANDE; 6) Serbian commands; 7) BUGREPORT; 8) menu
+item.</p>
+<h2
+id="4bm-prefs-hubs-and-deep-links-the-soft-shadow-17-december-2026-steps-789-790-first-part-of-696">4bm.
+Prefs hubs and deep links, the soft shadow (17 December 2026, steps 789,
+790, first part of 696)</h2>
+<p>Takes about 5 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PREFS HUBS</code> (SR <code>PREFS CVORISTA</code>)</td>
+<td>Eight hubs: Look, Sound, Network, Language and keyboard, Screen and
+power, Devices, User and profiles, Privacy and security</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PREFS look</code>, <code>PREFS izgled</code></td>
+<td>The Look hub's easy choices, and <em>More… PREFS look MORE</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PREFS look MORE</code></td>
+<td>The advanced ones unfold in the same list</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>PREFS look/goodbye</code>, <code>PREFS privacy/pin</code></td>
+<td>Only that setting (a deep link)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Look at a window on the Silver look, then
+<code>SETENV look ice</code></td>
+<td>Silver: a soft shadow that fades out; ICE: the hard square shadow;
+photo of both</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) PREFS HUBS; 2) a hub; 3) MORE; 4) deep links; 5)
+soft shadow.</p>
+<h2
+id="4bl-the-neo-test-box-on-windows-the-program-manual-17-december-2026-steps-811-734">4bl.
+The Neo test box on Windows, the program manual (17 December 2026, steps
+811, 734)</h2>
+<p>On Windows 10 or 11, with QEMU for Windows installed
+(qemu.weilnetz.de). Takes about 15 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Unpack <code>neo-testbox.zip</code>, double-click
+<code>neo-testbox.bat</code></td>
+<td>A QEMU window, Neo's start menu, then the desk</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>In the window: <code>SETENV SAVE look srbija</code>, close QEMU,
+start again</td>
+<td>The Srbija look stays (the 2 GB disk file keeps DH0:)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Open <code>guide/html-en/PROGRAMS.html</code> (or
+<code>PROGRAMS.sr.html</code>)</td>
+<td>The manual of the desk and the basic programs, the same pages as
+F1</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) the test box starts; 2) settings stay; 3) the
+program manual.</p>
+<h2
+id="4bk-the-clock-from-the-network-time-zone-route-and-trace-event-scripts-17-december-2026-steps-250-770">4bk.
+The clock from the network, time zone, ROUTE and TRACE, event scripts
+(17 December 2026, steps 250, 770)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). The LAN cable in (the Intel LAN of the WRX80). Takes about 10
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>ROUTE</code></td>
+<td>Your network (for example 192.168.1.0/24), <em>default</em> your
+router, DNS</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>NSLOOKUP pool.ntp.org</code></td>
+<td>An address</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>NTP</code></td>
+<td><em>NTP: pool.ntp.org ... UTC</em> and how far the clock was off
+(<em>corrected</em>)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TZ Europe/Belgrade</code>, <code>DATE</code></td>
+<td>The UTC line, then the local time with <em>CET</em> (in winter)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TRACE 1.1.1.1</code></td>
+<td>Your router as hop 1, more hops (some may be <code>*</code>)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>ECHO echo Zdravo od starta &gt;DH0:s/on-start</code>,
+<code>ECHO echo Laku noc &gt;DH0:s/on-shutdown</code>,
+<code>EVENTS</code></td>
+<td>Both <em>has a script</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Restart Neo</td>
+<td><em>Event start (DH0:s/on-start)</em>, then <em>Zdravo od
+starta</em>; on shutting down <em>Laku noc</em> before goodbye</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>ECHO echo Stik je tu &gt;DH0:s/on-stick</code>, plug in a
+stick, <code>MOUNT USB0 USB0 1</code> (or as <code>MOUNT</code>
+shows)</td>
+<td>After the mount, <em>Stik je tu</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>EVENTS OFF</code>, restart</td>
+<td>No event lines; <code>EVENTS ON</code> brings them back</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo › <em>Tools › Clock from the network (NTP)</em> and <em>Tools ›
+Event scripts (EVENTS)</em></td>
+<td>Neo DOS runs <code>NTP</code> and <code>EVENTS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) ROUTE; 2) NSLOOKUP; 3) NTP; 4) TZ and DATE; 5)
+TRACE; 6) event scripts; 7) start and shutdown events; 8) stick event;
+9) EVENTS OFF; 10) menu items.</p>
+<h2
+id="4bj-zip-archives-disk-health-the-generalka-line-in-ver-17-december-2026-steps-772-763-765">4bj.
+ZIP archives, disk health, the Generalka line in VER (17 December 2026,
+steps 772, 763, 765)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). A ZIP made on Windows (right-click › <em>Send to › Compressed
+folder</em>, under 2 MB) on a stick helps. Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>DISKHEALTH</code></td>
+<td>Your NVMe model (on the WRX80 the disk Neo runs from), temperature,
+life used, hours, a verdict; photo please</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PACK DH0:s.zip DH0:s/</code>,
+<code>ZIP LIST DH0:s.zip</code></td>
+<td><em>PACK: ... files</em>; the list with sizes and
+<em>stored</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Copy <code>DH0:s.zip</code> to a stick, open it on Windows</td>
+<td>Windows opens it and shows the files</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Your Windows ZIP: <code>ZIP LIST USB0:&lt;file&gt;.zip</code>,
+<code>UNPACK USB0:&lt;file&gt;.zip TO DH0:raspakovano/</code>,
+<code>DIR DH0:raspakovano/</code></td>
+<td>The members with <em>deflate</em>; each <em>CRC ok</em>; the files
+there</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>ZIP TYPE USB0:&lt;file&gt;.zip &lt;a .txt inside&gt;</code></td>
+<td>The text on the screen</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>VER</code></td>
+<td>The last line: <em>Release: new features (every fourth one is a
+Generalka, fixes only)</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo › <em>Tools › ZIP archives (ZIP)</em> and <em>Tools › Disk
+health (DISKHEALTH)</em></td>
+<td>Neo DOS runs <code>ZIP</code> and <code>DISKHEALTH</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) DISKHEALTH; 2) PACK and LIST; 3) Windows opens
+Neo's ZIP; 4) a Windows ZIP unpacked; 5) ZIP TYPE; 6) VER; 7) menu
+items.</p>
+<h2
+id="4bi-old-code-pages-prefs-in-other-systems-words-file-notes-17-december-2026-steps-248-762-764">4bi.
+Old code pages, Prefs in other systems' words, file notes (17 December
+2026, steps 248, 762, 764)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). An old text from Windows (Notepad <em>Save as</em> ANSI with
+Serbian letters, or an old .txt from the 1990s) on a stick helps. Takes
+about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>CHARSETCONVERT LIST</code></td>
+<td>Eight sets: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852,
+CP855, YUSCII</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>ECHO Čačak Šabac &gt;DH0:u.txt</code>,
+<code>CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt</code>,
+<code>CHARSETCONVERT AUTO UTF8 DH0:w.txt</code></td>
+<td><em>Converted ... 0 signs with no place</em>; <em>looks like
+CP1250</em>, then <code>Čačak Šabac</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Your old Windows text:
+<code>CHARSETCONVERT GUESS USB0:&lt;file&gt;.txt</code>, then
+<code>CHARSETCONVERT AUTO UTF8 USB0:&lt;file&gt;.txt DH0:novo.txt</code>,
+<code>TYPE DH0:novo.txt</code></td>
+<td>The right set (CP1250 for Latin, CP1251 for Cyrillic); the letters č
+ć š ž đ or Cyrillic right</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>PREFS wallpaper</code>,
+<code>PREFS control panel sound</code>,
+<code>PREFS ease of access</code>, <code>PREFS bežična</code></td>
+<td>Each says which Neo word it means and shows the matching
+settings</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>PREFS nešto što ne postoji</code></td>
+<td><em>Nothing in Prefs or Advanced Prefs for ...</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>FILENOTE DH0:u.txt "moj prvi tekst"</code>,
+<code>DIR DH0:u#?</code></td>
+<td>Under u.txt: <code>: moj prvi tekst</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>FILENOTE FIND prvi</code>, <code>FILENOTE LIST</code>,
+<code>FILENOTE DH0:u.txt ""</code></td>
+<td>The note found; listed; <em>note taken away</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Neo › <em>Tools › File notes (FILENOTE)</em> and <em>Tools › Code
+pages (CHARSETCONVERT)</em></td>
+<td>Neo DOS runs <code>FILENOTE LIST</code> and
+<code>CHARSETCONVERT LIST</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) the sets; 2) UTF-8 to CP1250 and back; 3) your old
+Windows text; 4) PREFS in other words; 5) nothing found; 6) FILENOTE and
+DIR; 7) FIND, LIST, remove; 8) menu items.</p>
+<h2
+id="4bh-scripts-the-amigados-way-templates-your-own-assigns-if-blocks-17-december-2026-steps-245-246-247">4bh.
+Scripts the AmigaDOS way: templates, your own assigns, IF blocks (17
+December 2026, steps 245, 246, 247)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>COPY ?</code>, <code>ASSIGN ?</code>, <code>DISC ?</code></td>
+<td>One template line each, <code>COPY FROM/A,TO/A</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DIR BOOT:[a-m]#?</code>, <code>DIR BOOT:[~a-m]#?</code></td>
+<td>Only names starting with a to m; then all the others</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>MAKEDIR DH0:posao</code> (or
+<code>ECHO x &gt;DH0:posao/x</code>),
+<code>ASSIGN POSAO: DH0:posao/</code>,
+<code>ASSIGN POSAO: RAM: ADD</code>, <code>ASSIGN</code></td>
+<td>At the end of the list <em>Your assigns</em>:
+<code>POSAO: DH0:posao/ + RAM:</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>ECHO zdravo &gt;RAM:r.txt</code>,
+<code>TYPE POSAO:r.txt</code></td>
+<td><code>zdravo</code> (found in the second place)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>ASSIGN SAVE</code>, restart Neo,
+<code>TYPE POSAO:x</code></td>
+<td><em>1 assigns to ENVARC:assigns</em>; after the restart POSAO: still
+works</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>ASSIGN C: DH0:</code></td>
+<td><em>belongs to the system and does not change</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>With <code>ECHO ... &gt;&gt;DH0:sk</code> make a script:
+<code>ask Dalje?</code>, <code>if warn</code>, <code>echo DA</code>,
+<code>else</code>, <code>echo NE</code>, <code>endif</code>; then
+<code>EXECUTE DH0:sk</code>, answer <code>d</code></td>
+<td><code>DA</code>; run it again and answer <code>n</code>:
+<code>NE</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Add to it <code>skip kraj</code>, <code>echo preskočeno</code>,
+<code>lab kraj</code>, <code>failat 10</code>, <code>type nema</code>,
+<code>echo posle</code>; run it</td>
+<td>No <em>preskočeno</em>; <em>nema: no such file</em>, then <em>the
+script stops after line ...</em>, no <em>posle</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>TYPE nema</code>, <code>IF FAIL ECHO palo</code>,
+<code>RC</code></td>
+<td><code>palo</code>, then <code>RC 0</code> (ECHO succeeded)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo › <em>Tools › My assigns (ASSIGN)</em></td>
+<td>Neo DOS runs <code>ASSIGN</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) templates; 2) [a-m] patterns; 3) ASSIGN ADD; 4)
+the second place; 5) SAVE survives a restart; 6) system names protected;
+7) ASK and IF/ELSE; 8) SKIP, FAILAT; 9) IF FAIL and RC; 10) menu
+item.</p>
+<h2
+id="4bg-commands-from-morphos-freezing-a-program-neo-links-17-december-2026-steps-776-769-773">4bg.
+Commands from MorphOS, freezing a program, neo: links (17 December 2026,
+steps 776, 769, 773)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>HASH BOOT:README</code>,
+<code>HASH BOOT:README CRC32</code></td>
+<td>A SHA256 line and a CRC32 line</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>TIMEIT SYSCHECK</code></td>
+<td>SYSCHECK, then <em>TIMEIT: n.nn s</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PATHPART BASE DH0:muzika/pesma.wav</code>,
+<code>PATHPART EXT DH0:muzika/pesma.wav</code></td>
+<td><code>pesma</code>, then <code>wav</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TEE RAM:ver.txt VER</code>, <code>TYPE RAM:ver.txt</code></td>
+<td>VER on the screen, then the same text from the file</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>REQUESTSTRING "Kako se zoveš?" VAR=ime</code>, type your name,
+then <code>ECHO $ime</code></td>
+<td><code>ime = &lt;your name&gt;</code>, then your name</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>`REQUESTCHOICE "Neo" "Kafa?" "da</td>
+<td>ne</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>NEWER RAM:ver.txt BOOT:README</code>,
+<code>WAITFOR RAM:ver.txt</code>, <code>QUOTE a "b"</code></td>
+<td><em>is newer than</em>; <em>is there</em>;
+<code>"a *"b*""</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>BATTERY</code>, <code>NETSTAT</code></td>
+<td>Honest: no battery read yet; your LAN line, <em>Connections: none
+open</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>RUN hello-window &amp;</code>,
+<code>FREEZE hello-window</code>, <code>FREEZE</code>,
+<code>THAW hello-window</code></td>
+<td><em>is paused</em>; the list shows it <em>paused</em>; <em>runs
+again</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>LINK PREFS zvuk</code>, then type <code>neo:prefs/zvuk</code>;
+<code>neo:dos/ver</code></td>
+<td><code>neo:prefs/zvuk</code>; the sound settings; VER</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Neo › <em>Freeze a program (FREEZE)</em> and <em>Tools › Make a link
+(LINK)</em></td>
+<td>Neo DOS runs <code>FREEZE</code> and <code>LINK</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) HASH; 2) TIMEIT; 3) PATHPART; 4) TEE; 5)
+REQUESTSTRING; 6) REQUESTCHOICE; 7) NEWER, WAITFOR, QUOTE; 8) BATTERY,
+NETSTAT; 9) FREEZE and THAW; 10) neo: links; 11) menu items.</p>
+<h2
+id="4bf-disc-images-both-ways-what-a-disc-holds-about-voyager-17-december-2026-first-parts-of-steps-869-870-876">4bf.
+Disc images both ways, what a disc holds, About Voyager (17 December
+2026, first parts of steps 869, 870, 876)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). A FAT32 or exFAT stick helps (step 526). Takes about 10
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SAMPLES MAKE</code>,
+<code>DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi</code></td>
+<td><em>Image made ... 13 files</em>, a SHA-256 line</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>DISC INFO DH0:semplovi.iso</code>,
+<code>DISC LIST DH0:semplovi.iso</code></td>
+<td><em>ISO 9660 (2048)</em>, label SEMPLOVI, Joliet, <em>A data
+disc</em>; the 13 files with real names</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>COPY DH0:semplovi.iso USB0:</code>, open it on Windows (double
+click)</td>
+<td>Windows mounts it and shows the 13 WAV files</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Put any ISO from Windows on the stick (a Linux ISO, the Neo ISO
+itself), <code>DISC INFO USB0:&lt;file&gt;.iso</code></td>
+<td>Its format, label and size</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>DISC CHECK USB0:&lt;file&gt;.iso &lt;its SHA-256 from the web page&gt;</code></td>
+<td><em>The sum MATCHES</em> (big images show 10 % steps)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>If you have a DVD-Video ISO of your own (camera, home video):
+<code>DISC INFO USB0:&lt;dvd&gt;.iso</code></td>
+<td><em>DVD-Video: N titles, most chapters: M</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>A small BIN/CUE (under 4 MB):
+<code>DISC CONVERT USB0:&lt;x&gt;.cue TO DH0:x.iso</code></td>
+<td><em>Converted ... sectors of 2048 bytes</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>DISC BURN</code>, <code>DISC PLAY</code></td>
+<td>Honest messages: what burning and playback wait for, no keys</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>VOYAGER</code> and <code>PUTNIK BALL</code>; Help › <em>About
+Voyager (Putnik)</em></td>
+<td>The platinum ball in letters, <em>In memory of Oliver Wagner. With
+thanks to David Gerber.</em></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo › <em>Disc images (DISC)</em></td>
+<td>Neo DOS runs <code>DISC</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) DISC IMAGE; 2) INFO and LIST; 3) Windows opens it;
+4) INFO of your ISO; 5) CHECK with the sum; 6) DVD-Video titles; 7)
+CONVERT a BIN; 8) honest BURN and PLAY; 9) Voyager; 10) menu item.</p>
+<h2
+id="4be-wave-markers-live-preview-many-files-at-once-17-december-2026-step-867-second-part">4be.
+Wave: markers, live preview, many files at once (17 December 2026, step
+867, second part)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Speakers on (on the WRX80 the sound may say <em>no codec</em>: then
+only the text counts). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RITAM TEMPO=90 BARS=4</code>,
+<code>TALAS REGION verse 0 3s</code>,
+<code>TALAS REGION chorus 3s 6s</code>,
+<code>TALAS MARK drop 4500</code>, <code>TALAS MARKS</code></td>
+<td>Three lines: verse, drop, chorus with their times</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>TALAS PLAY chorus</code></td>
+<td>Only the chorus part plays</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>TALAS TRY ECHO 300 60 AT verse</code></td>
+<td><em>Preview, nothing changed</em>, the verse with echo, the peak
+after it</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TALAS BYPASS</code>, then <code>TALAS APPLY</code></td>
+<td>The same part without echo; then <em>Applying to the whole
+sound</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TALAS SAVE DH0:pesma.wav</code>,
+<code>TALAS OPEN DH0:pesma.wav</code>, <code>TALAS MARKS</code></td>
+<td><em>3 markers and regions</em>, the same list</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TALAS SPLIT DH0:delovi/</code>,
+<code>DIR DH0:delovi/</code></td>
+<td>verse.wav and chorus.wav</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>SAMPLES MAKE</code>,
+<code>TALAS BATCH DH0:samples/*.wav NORMALIZE</code></td>
+<td>A bar <code>[####....] n/12</code> per file, then <em>12
+done</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Copy <code>DH0:pesma.wav</code> to a stick and open it in Audacity
+on Windows</td>
+<td>The markers and the regions are there as labels</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>View › Gramophone › <em>Markers and regions (Wave)</em></td>
+<td>Neo DOS runs <code>TALAS MARKS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) regions and marker; 2) play a region; 3) TRY; 4)
+BYPASS, APPLY; 5) saved with markers; 6) SPLIT; 7) BATCH; 8) Audacity
+reads them; 9) menu item.</p>
+<h2
+id="4bd-a-phone-as-the-arm-tester-speed-profiles-for-the-creative-programs-17-december-2026-steps-873-and-845">4bd.
+A phone as the ARM tester; speed profiles for the creative programs (17
+December 2026, steps 873 and 845)</h2>
+<p>Part A on the PC (installed Neo, updated with the new
+<code>neo-update.tar</code>). <strong>Write down the BitLocker recovery
+key first</strong> (Windows started through Neo's start menu can ask for
+it). Part B on an Android phone (for example Nothing Phone 2a or Redmi
+Turbo 5 Max). Takes about 15 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>PC: <code>BENCH APPS</code></td>
+<td><em>This PC: ... MiB RAM, 24 cores, GPU class ...: profile
+Strong</em> (Threadripper with 64 GB), settings for NeoPhoto, Inkscape
+and NeoFilm</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>PC: <code>BENCH APPS SAVE</code>, then
+<code>GETENV appspeed</code></td>
+<td><em>strong</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Phone: install Termux from F-Droid,
+<code>pkg install qemu-system-aarch64-headless unzip</code></td>
+<td>Installed</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Phone: unzip the NBPOS-ARM zip from Download,
+<code>sh start-neo-arm.sh</code></td>
+<td>Sums checked, <code>BOOT:&gt;</code> after a few seconds</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Phone: <code>VER</code>, <code>HELP</code>, <code>BENCH</code>,
+<code>ENDCLI</code></td>
+<td>Answers; Neo ends</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Phone: `cat neo-arm-report.txt</td>
+<td>head`</td>
+</tr>
+</tbody>
+</table>
+<p>Win key: a phone in QEMU has no PC keyboard, so Win key shortcuts are
+tested on the PC only.</p>
+<p>Same as a list: 1) BENCH APPS; 2) BENCH APPS SAVE; 3) Termux and
+QEMU; 4) start on the phone; 5) VER, HELP, BENCH; 6) the report
+file.</p>
+<h2
+id="4bc-wave-ritam-8-kiselina-3-and-the-samples-17-december-2026-steps-867-871-and-872">4bc.
+Wave, Ritam 8, Kiselina 3 and the samples (17 December 2026, steps 867,
+871 and 872)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Speakers or headphones on the rear green jack (on the WRX80 the
+Realtek is on USB, so HD Audio may say <em>no codec</em>: then only the
+text items count). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RITAM PLAY</code></td>
+<td>A basic beat, two bars at 120 BPM: kick, snare, hat</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>RITAM TEMPO=90 kick=X.....x...x..... snare=....X.......X... hat=x.x.x.x.x.x.x.xx PLAY</code></td>
+<td>A rap beat</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>KISELINA PLAY</code></td>
+<td>A squelchy bass line (accents and glides)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TALAS VIEW</code>, <code>TALAS FADE OUT 500 S</code>,
+<code>TALAS PLAY</code></td>
+<td>The wave in text; the end fades softly</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TALAS UNDO</code>, <code>TALAS SAVE DH0:bas.wav</code></td>
+<td>One step back; file saved</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>SAMPLES MAKE</code>, <code>DIR SAMPLES:</code></td>
+<td>12 WAV files and CREDITS.txt</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>SAMPLES dub-sirena</code>, <code>TALAS ECHO 300 50</code>,
+<code>TALAS PLAY</code></td>
+<td>The siren with an echo</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Copy a WAV from Windows to a stick,
+<code>TALAS OPEN USB0:&lt;file&gt;.wav</code>,
+<code>TALAS PLAY 0 5s</code></td>
+<td>Five seconds of your file (stereo becomes mono)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>View › Gramophone › <em>Edit sound (Wave)</em> and <em>Ritam
+8</em></td>
+<td>Neo DOS runs <code>TALAS</code>, then <code>RITAM PLAY</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) RITAM PLAY; 2) rap beat; 3) KISELINA PLAY; 4) view
+and fade; 5) undo and save; 6) SAMPLES MAKE; 7) siren with echo; 8) your
+WAV; 9) menu items.</p>
+<h2
+id="4bb-neo-basic-guide-catalogs-and-what-to-install-17-december-2026-steps-865-866-and-878">4bb.
+Neo BASIC, guide catalogs and what to install (17 December 2026, steps
+865, 866 and 878)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 5 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT</code></td>
+<td><em>1 2 3 4 5</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>BASIC DOS "VER"</code></td>
+<td>Neo DOS's version line</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Neo › <em>Tools › Neo BASIC</em></td>
+<td>Neo DOS shows how to use BASIC</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WIZARD CATALOG sound</code></td>
+<td>Three files in DH0:catalogs/</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LOCALE CATALOG sound.sr-Cyrl title</code>, then
+<code>TYPE DH0:catalogs/sound.en.catalog</code></td>
+<td><em>title: Звук</em>; the English texts of the sound guide</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>INSTALL GROUPS</code>,
+<code>INSTALL GROUPS music,games</code>, then
+<code>INSTALL PLAN</code></td>
+<td>Eight groups; your choice with its size; the plan shows <em>Program
+groups</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo › <em>What to install (groups)</em></td>
+<td>Neo DOS runs <code>INSTALL GROUPS</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) BASIC loop; 2) DOS inside BASIC; 3) menu item; 4)
+WIZARD CATALOG; 5) catalogs read; 6) INSTALL GROUPS and plan; 7) menu
+item.</p>
+<h2
+id="4ba-looks-language-and-program-actions-as-libraries-17-december-2026-steps-862-to-864">4ba.
+Looks, language and program actions as libraries (17 December 2026,
+steps 862 to 864)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 5 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>LOOK</code>, then <code>LOOK srbija</code></td>
+<td>Eight looks, <em>&lt;- now</em> by yours; Ja volim Srbiju with its
+colours, <em>Dijana (opanci)</em>, the spit bar, wood sounds</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Win+L through every look</td>
+<td>Every look looks exactly as before (the colours moved into
+neo-look.library); photo of two looks</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>LOCALE</code></td>
+<td>Today in Serbian Latin, Cyrillic and English with the day of the
+week</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>LOCALE PLURAL 21</code>, <code>LOCALE PLURAL 14</code>,
+<code>LOCALE CASES Traka</code></td>
+<td><em>21 fajl</em>, <em>14 fajlova</em>; Traka, Trake, Traci,
+Traku...</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LUX</code>, then <code>LUX desk effects calm</code></td>
+<td>14 actions; <em>LUX desk effects: EFFECTS calm</em> and the effects
+change</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>View › <em>Language and dates</em>; Neo › <em>Tools › Program
+actions</em></td>
+<td>Neo DOS runs <code>LOCALE</code>, then <code>LUX</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) LOOK; 2) all looks the same as before (photo); 3)
+LOCALE; 4) plurals and cases; 5) LUX; 6) the two menu items.</p>
+<h2
+id="4az-invisible-guide-resume-and-undo-a-guide-from-what-you-did-17-december-2026-steps-856-to-858">4az.
+Invisible guide, resume and undo, a guide from what you did (17 December
+2026, steps 856 to 858)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>WIZARD language</code></td>
+<td>Both questions <em>(already known)</em> (your language and keyboard
+are saved); only the plan</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>WIZARD language ALL</code></td>
+<td>Both questions asked again</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>WIZARD look</code>, answer <code>roots</code>, the rest Enter;
+then <code>WIZARD UNDO</code></td>
+<td>The desk turns Roots, then back to the look you had</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WIZARD zvuk</code>, answer the profile, then <code>x</code>;
+restart the PC; <code>WIZARD</code> then <code>WIZARD RESUME</code></td>
+<td><em>A stopped guide waits</em>; RESUME starts at the next
+question</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SETENV SAVE effects full</code>, <code>GOODBYE OFF</code>,
+then <code>WIZARD MAKE FROM=HISTORY AS=moj</code>,
+<code>WIZARD moj PRETEND</code></td>
+<td><em>Guide made: DH0:guides/moj.guide</em>; the plan has both
+lines</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>WIZARD zvuk</code> on the WRX80</td>
+<td><em>Sound card</em> is <em>(already known)</em> only where HD Audio
+has a codec; on the WRX80 it is asked (its sound is on USB, step
+689)</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) known answers not asked; 2) ALL; 3) UNDO; 4)
+RESUME after a restart; 5) MAKE from HISTORY; 6) sound card known or
+not.</p>
+<h2
+id="4ay-guide-as-a-script-answers-in-advance-templates-devices-17-december-2026-steps-855-859-860">4ay.
+Guide as a script, answers in advance, templates, devices (17 December
+2026, steps 855, 859, 860)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>WIZARD ?</code></td>
+<td>The template <code>NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>WIZARD look SCRIPT SAVE=DH0:look.answers</code>, answer the
+questions</td>
+<td>The plan, <em>As a Neo DOS script</em> with SETENV, EFFECTS and
+GOODBYE, <em>Answers saved</em>; the look changes</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>WIZARD look ANSWERS=DH0:look.answers</code></td>
+<td>No questions; the same look again</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>DIR DH0: #?.answers</code></td>
+<td><code>look.answers</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>HW</code></td>
+<td>On the WRX80: the Arc B580 under Graphics, the LAN under Network,
+NVMe and SATA under Storage, the USB devices; photo</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>HW WATCH 20</code>, plug in a USB stick, pull it out</td>
+<td><code>+ USB port …</code> then <code>- USB port …</code>, <em>2
+changes</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>HW SENSORS</code></td>
+<td>The Threadripper's temperature</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>HW foo</code>, <code>WIZARD look LEVEL</code></td>
+<td>The same kind of error, with its number</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Menu bar › Neo › <em>Devices (HW)</em></td>
+<td>Neo DOS runs <code>HW</code></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) WIZARD ?; 2) SCRIPT and SAVE; 3) ANSWERS with no
+questions; 4) DIR #?; 5) HW (photo); 6) HW WATCH with a stick; 7) HW
+SENSORS; 8) errors; 9) Neo › Devices.</p>
+<h2
+id="4ax-neo-guide-guides-three-levels-dry-run-17-december-2026-steps-852-to-854">4ax.
+Neo Guide: guides, three levels, dry run (17 December 2026, steps 852 to
+854)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Menu bar › Neo › <em>Tools › Guides…</em></td>
+<td>Neo DOS runs <code>WIZARD</code>: language, look, sound, install,
+and the level</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>VODIC zvuk PRETEND</code>; Enter, <code>9</code>,
+<code>2</code>, <code>&lt;</code>, <code>1</code>, <code>no</code></td>
+<td><code>9</code> is refused, <code>&lt;</code> goes back a question,
+then <em>The plan:</em> and <em>A dry run (PRETEND): nothing was
+changed.</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>WIZARD look LEVEL=ESSENTIAL</code>, answer
+<code>roots</code></td>
+<td>Only the look is asked; the desk turns Roots, effects calm, goodbye
+screens on</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WIZARD language LEVEL=EXPERT</code>, answer
+<code>lang=sr kbd=sr</code></td>
+<td>One page of two questions; Neo DOS in Serbian, the Serbian
+keyboard</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>WIZARD LEVEL EXPERT</code>, restart,
+<code>WIZARD LEVEL</code></td>
+<td><em>Expert</em> is kept</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>PREFS FIND vodic</code></td>
+<td><em>Guides (Guide me) and their level</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) Tools › Guides…; 2) sound guide dry run with a
+wrong answer and Back; 3) look at Ask only what matters; 4) language at
+Expert; 5) level kept; 6) PREFS FIND.</p>
+<h2
+id="4aw-sound-cards-goodbye-screens-and-libstat-17-december-2026-steps-868-875-861">4aw.
+Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868,
+875, 861)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SOUND CARDS</code> in Neo DOS</td>
+<td>Every card numbered: on the WRX80 the board's HD Audio with <em>no
+codec</em>, the Arc B580's HDMI and DisplayPort sound, and <em>USB sound
+(USB Audio Class)</em> (the ALC1220-VB) with <em>step 689</em>;
+photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND WHY</code></td>
+<td>The checks in order; on the WRX80: <em>no codec behind it</em> and
+<em>This board's sound is on USB ... step 689</em>; photo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>On a PC whose sound works (or later on the WRX80):
+<code>SOUND TEST LEFT</code>, then <code>SOUND TEST RIGHT</code></td>
+<td>The chime from the left speaker only, then the right only</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Menu bar › Neo › <em>Sound cards</em></td>
+<td>Neo DOS comes to the front and runs <code>SOUND CARDS</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>GOODBYE TEST</code></td>
+<td>For two seconds: Dijana curled up and <em>Dijani je žao što odlaziš
+· Dijana is sad to see you go</em>; then the desk again; photo</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>GOODBYE TEST NIGHT</code></td>
+<td>The same with <em>Laku noć · Good night</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Neo menu › <em>Shut down</em> (Laku noć)</td>
+<td>The goodbye screen for two seconds, then the PC switches off; on the
+next try press a key while it shows: it goes at once</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>GOODBYE OFF</code>, shut down, start again,
+<code>GOODBYE ON</code></td>
+<td>No goodbye screen while it is off</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>LIBSTAT</code>, then <code>LIBSTAT neo-gfx</code></td>
+<td>The table of libraries (neo-rt, neo-gfx, neo-keys, neo-ring),
+<em>Shared 0 KB</em>, what sharing would save, and the planned ones;
+then the programs that carry neo-gfx</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>PREFS FIND karte</code>, <code>PREFS FIND rastanak</code>,
+<code>PREFS FIND biblioteke</code></td>
+<td><em>Sound cards</em>, <em>Goodbye screens</em>,
+<em>Libraries</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) SOUND CARDS (photo); 2) SOUND WHY (photo); 3) left
+and right where sound works; 4) Neo › Sound cards; 5) GOODBYE TEST
+(photo); 6) GOODBYE TEST NIGHT; 7) Shut down shows it, a key skips it;
+8) GOODBYE OFF and ON; 9) LIBSTAT; 10) PREFS FIND finds all three.</p>
+<h2
+id="4av-the-start-menu-in-the-neo-look-16-december-2026-step-806">4av.
+The start menu in the Neo look (16 December 2026, step 806)</h2>
+<p>Start the <strong>installed</strong> Neo, updated with the new
+<code>neo-update.tar</code> (Neo menu › <em>Update Neo from a flash
+stick</em>). <strong>Write down the BitLocker recovery key
+first</strong> (Windows started through Neo's start menu can ask for
+it). Takes about 10 minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Switch the PC on (Neo first) and wait</td>
+<td>The start menu in the Neo look: night-blue screen, Dijana's logo,
+<em>Neo Boing Platinum OS</em>, a rounded panel with the entries in
+English and Serbian, a blue bar on the first one with a red dot, a bar
+under the panel that empties, <em>Starts in N s · Kreće za N s</em>;
+after 10 s Neo starts; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Restart, press <strong>Down</strong> twice, then <strong>Up</strong>
+once</td>
+<td>The blue bar follows; <em>Count stopped · Odbrojavanje
+stalo</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Press <strong>K</strong></td>
+<td>The classic text menu of 4at, on the same entry; photo</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Restart and wait</td>
+<td>The classic menu again (the choice is kept)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Press <strong>C</strong></td>
+<td>The Neo look again; press <strong>Enter</strong> on the first entry,
+Neo starts</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>In Neo: menu bar › Neo › <em>Start menu look (Neo /
+classic)</em></td>
+<td>Neo DOS: <em>Start menu: classic ...</em> and <em>It shows at the
+next start.</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Menu bar › Neo › <em>Restart the PC (through the BIOS)</em></td>
+<td>The classic menu shows; press <strong>C</strong> to go back to the
+Neo look</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>In Neo DOS: <code>DUALBOOT MENU</code></td>
+<td><em>Start menu: Neo look ...</em></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>On the Neo look, is anything cut off or blurry at 1920 x 1080?</td>
+<td>Note it with a photo</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) the Neo look and the count bar (photo); 2) Down
+and Up move the bar, the count stops; 3) K gives the classic menu
+(photo); 4) the classic menu is kept after a restart; 5) C brings the
+Neo look back; 6) the Neo menu item switches the look; 7) the next start
+shows the classic menu; 8) <code>DUALBOOT MENU</code> says the look; 9)
+nothing cut off at 1920 x 1080.</p>
+<h2
+id="4au-words-for-the-translation-your-decision-16-december-2026-step-758">4au.
+Words for the translation: your decision (16 December 2026, step
+758)</h2>
+<p>Nine Serbian words from <a
+href="TRANSLATION-REVIEW.html">TRANSLATION-REVIEW.md</a> that wait for
+your decision. Nothing has been changed: look at the word in Neo and
+write in the Result column what stays or what it should be. Works on any
+ISO from S-165 on, with language <code>sr</code>. Takes about 10
+minutes. The shortcuts are already decided (16 December 2026): Win+L
+stays for looks, the screen lock is Win+Shift+L.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RESET</code> in Neo DOS (the question with buttons)</td>
+<td>The shut-down button says <em>Laku noć</em> (Good night). Decide:
+keep the playful <em>Laku noć</em>, or <em>Isključi</em> (Shut down) as
+everywhere else?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>First steps, the restart page, then <code>ACCESS KEYS</code></td>
+<td>Shift+Alt+Alt is <em>meki reset</em> (soft reset) in the tour and
+<em>topli restart</em> (warm restart) in ACCESS KEYS. Decide one name
+(proposal: <em>topli restart</em>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Neo menu › First steps, <code>TOUR</code> in Neo DOS,
+<code>PREFS FIND tura</code></td>
+<td>The same tour is called <em>Prvi koraci</em>, <em>Obilazak</em> and
+<em>tura</em>. Decide one word (proposal: <em>Prvi koraci</em>
+everywhere, <em>tutorijal</em> only as a search word)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>CRASH</code>, then look at the Grim Reaper window buttons</td>
+<td>The button says <em>Sačuvaj</em> (Save; EN <em>Save report</em>);
+<em>Sačuvaj izveštaj</em> does not fit the button. Decide: keep
+<em>Sačuvaj</em>?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>GFX PROFILE</code></td>
+<td>A choice that is not available says <em>sivo</em> (grey). Decide:
+<em>nedostupno</em> (unavailable), or keep <em>sivo</em>?</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TOUCH RAM:proba</code></td>
+<td>The line says <em>Datum osvežen: RAM:proba</em> (Date refreshed).
+Decide: fine, or <em>Dodirnuto</em> (Touched)?</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Click Dijana on the desk</td>
+<td>The bubble says <em>Vau!</em>. Decide: keep <em>Vau!</em>, or the
+Serbian bark <em>Av!</em>?</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>INSTALL CHECK</code> (easiest from a stick, with no Neo entry
+in the firmware)</td>
+<td>The line <em>Neo nije bio u spisku firmvera.</em> (Neo was not in
+the firmware's list). Decide: keep it, or <em>Neo nije u spisku
+firmvera.</em> (Neo is not in the list)?</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>RESTORE USB0: DO &lt;date&gt;</code> (Time Traveller, as 4aq
+item 12)</td>
+<td>The line <em>Povratna karta: ...</em> (Return ticket). Decide: the
+joke stays, or <em>zapis za vraćanje</em> (restore record)?</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) Laku noć or Isključi; 2) meki reset or topli
+restart; 3) Prvi koraci, Obilazak, tura or tutorijal; 4) Sačuvaj on the
+Grim Reaper; 5) sivo or nedostupno; 6) Datum osvežen or Dodirnuto; 7)
+Vau or Av; 8) nije bio or nije u spisku firmvera; 9) Povratna karta or
+zapis za vraćanje.</p>
+<h2
 id="4at-the-start-menu-like-grub-and-no-windows-in-the-neo-menu-16-december-2026-step-757">4at.
 The start menu like GRUB, and no Windows in the Neo menu (16 December
 2026, step 757)</h2>

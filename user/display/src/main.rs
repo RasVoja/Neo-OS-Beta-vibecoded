@@ -822,10 +822,20 @@ impl Window {
         }
         let (x, y) = self.at;
         let (w, h) = self.size();
-        s.rect(x + 6, y + 8, w, h, mix(pal().wall_bottom, 0, 1, 2));
         // Rounded corners (E14): what is under the corners is kept and put
         // back over the window, then the arc's edge is drawn.
         let round = effects::rounds(square_look());
+        if round {
+            // The soft shadow (step 696): four bands, darkest under the
+            // window, fading outward; no pixel is read back, so it costs
+            // the same as the hard one.
+            for k in 0..4 {
+                s.rect(x + 2 + k, y + 3 + k, w + 4 - 2 * k, h + 5 - 2 * k, mix(pal().wall_bottom, 0, k + 1, 8));
+            }
+        } else {
+            // Square looks (ICE, Grey) keep the classic hard shadow.
+            s.rect(x + 6, y + 8, w, h, mix(pal().wall_bottom, 0, 1, 2));
+        }
         let mut under = [0u32; effects::CORNER_PIXELS];
         if round {
             effects::corner_cut((x, y, w, h), |n, px, py| under[n] = s.get(px, py));
@@ -920,7 +930,9 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
     menu_bar(s, windows);
     menu(s);
     ctx_menu(s);
-    note_toast(s);
+    if !LOCK_ON.load(Ordering::Relaxed) {
+        note_toast(s);
+    }
     reset_ask(s);
     // Eye candy over the desk (step 428): snap preview, ripple, finder
     // rings, the Boing ball.
@@ -938,6 +950,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
         }
     }
     goodbye(s);
+    lock_screen(s, now);
     s.set_clip(full_at());
 }
 
@@ -1655,6 +1668,128 @@ fn goodbye(s: &Screen) {
     line("Bilo koji taster preskače · Any key skips", py + 262, 1, pal().muted);
 }
 
+/// The lock screen (step 768): the kernel says locked (1), the dots typed
+/// (2 | n << 8), a wrong PIN (3 | tries << 8), waiting (4 | s << 8) or
+/// open (0) as a desk key with code 0x1D; every key while it is up is
+/// the kernel's, so no program sees the PIN.
+static LOCK_ON: AtomicBool = AtomicBool::new(false);
+/// What the lock screen says under the field: 0 nothing, 1 wrong, 2 wait.
+static LOCK_NOTE: AtomicU64 = AtomicU64::new(0);
+/// Dots typed, tries, seconds to wait.
+static LOCK_DOTS: AtomicU64 = AtomicU64::new(0);
+static LOCK_TRIES: AtomicU64 = AtomicU64::new(0);
+static LOCK_WAIT: AtomicU64 = AtomicU64::new(0);
+
+/// The kernel's lock messages (step 768). True when the screen changes.
+fn lock_message(a1: u64) -> bool {
+    let n = a1 >> 8;
+    match a1 & 0xFF {
+        0 => {
+            LOCK_ON.store(false, Ordering::Relaxed);
+            LOCK_NOTE.store(0, Ordering::Relaxed);
+            LOCK_DOTS.store(0, Ordering::Relaxed);
+        }
+        1 => {
+            LOCK_ON.store(true, Ordering::Relaxed);
+            LOCK_NOTE.store(0, Ordering::Relaxed);
+            LOCK_DOTS.store(0, Ordering::Relaxed);
+        }
+        2 => {
+            LOCK_DOTS.store(n, Ordering::Relaxed);
+            LOCK_NOTE.store(0, Ordering::Relaxed);
+        }
+        3 => {
+            LOCK_DOTS.store(0, Ordering::Relaxed);
+            LOCK_TRIES.store(n, Ordering::Relaxed);
+            LOCK_NOTE.store(1, Ordering::Relaxed);
+        }
+        _ => {
+            LOCK_WAIT.store(n, Ordering::Relaxed);
+            LOCK_NOTE.store(2, Ordering::Relaxed);
+        }
+    }
+    true
+}
+
+/// The lock screen over everything (step 768), in the look's colours:
+/// the time big, Dijana asleep, the PIN field as dots, no notifications.
+/// Inspired by: the MorphOS blanker lock (2009, to be checked), xlock
+/// (X11, 1988), the Windows XP Welcome lock (2001).
+fn lock_screen(s: &Screen, time: (i32, i32, i32)) {
+    if !LOCK_ON.load(Ordering::Relaxed) {
+        return;
+    }
+    let (w, h) = (desk_w(), desk_h());
+    s.rect(0, 0, w, h, pal().wall_bottom);
+    let mut t = [0u8; 5];
+    t[0] = b'0' + (time.0 / 10) as u8;
+    t[1] = b'0' + (time.0 % 10) as u8;
+    t[2] = b':';
+    t[3] = b'0' + (time.1 / 10) as u8;
+    t[4] = b'0' + (time.1 % 10) as u8;
+    let clock = core::str::from_utf8(&t).unwrap_or("--:--");
+    let line = |text: &str, y: i32, scale: i32, c: u32| {
+        let tw = text.chars().count() as i32 * 8 * scale;
+        s.text((w - tw) / 2, y, text, scale, c);
+    };
+    let top = (h / 2 - 220).max(20);
+    line(clock, top, 6, pal().ink);
+    let (pw, ph) = (440.min(w - 20), 250);
+    let (px, py) = ((w - pw) / 2, top + 130);
+    s.rect(px, py, pw, ph, pal().page);
+    for k in 0..2 {
+        s.frame(px + k, py + k, pw - 2 * k, ph - 2 * k, pal().line);
+    }
+    let f = &dijana::FRAMES[dijana::SLEEP.0];
+    s.sprite((w - dijana::W * 2) / 2, py + 14, f, dijana::W, &dijana::PALETTE, 2);
+    let cyr = LOOK.load(Ordering::Relaxed) == SRBIJA_LOOK;
+    line(if cyr { "Закључано" } else { "Zaključano" }, py + 104, 2, pal().ink);
+    line("Locked · Win+Shift+L", py + 138, 1, pal().muted);
+    // The field: one dot per character typed, never the characters.
+    let (fx, fy, fw) = (px + 60, py + 160, pw - 120);
+    s.rect(fx, fy, fw, 30, pal().window);
+    s.frame(fx, fy, fw, 30, pal().line);
+    let dots = LOCK_DOTS.load(Ordering::Relaxed).min(24) as i32;
+    for k in 0..dots {
+        s.rect(fx + 14 + k * 14, fy + 11, 8, 8, pal().ink);
+    }
+    let mut buf = [0u8; 80];
+    let note: &str = match LOCK_NOTE.load(Ordering::Relaxed) {
+        1 => {
+            let n = LOCK_TRIES.load(Ordering::Relaxed);
+            let mut c = Cursor { buf: &mut buf, len: 0 };
+            let _ = core::fmt::Write::write_fmt(&mut c, format_args!("Pogrešan PIN ({}) · Wrong PIN", n));
+            let len = c.len;
+            core::str::from_utf8(&buf[..len]).unwrap_or("")
+        }
+        2 => {
+            let n = LOCK_WAIT.load(Ordering::Relaxed);
+            let mut c = Cursor { buf: &mut buf, len: 0 };
+            let _ = core::fmt::Write::write_fmt(&mut c, format_args!("Sačekaj {} s · Wait {} s", n, n));
+            let len = c.len;
+            core::str::from_utf8(&buf[..len]).unwrap_or("")
+        }
+        _ => "PIN, pa Enter · PIN, then Enter",
+    };
+    line(note, py + 204, 1, pal().muted);
+    let _ = cyr;
+}
+
+/// A small text writer into a byte buffer (no heap in the desk).
+struct Cursor<'a> {
+    buf: &'a mut [u8],
+    len: usize,
+}
+impl core::fmt::Write for Cursor<'_> {
+    fn write_str(&mut self, t: &str) -> core::fmt::Result {
+        let b = t.as_bytes();
+        let n = b.len().min(self.buf.len() - self.len);
+        self.buf[self.len..self.len + n].copy_from_slice(&b[..n]);
+        self.len += n;
+        Ok(())
+    }
+}
+
 /// The RESET square on the Bar in the ICE looks (step 149, Q12), left of
 /// Dijana (she lives left of the look button): a click asks Restart, Shut down or Cancel in a QL
 /// information window. The keys stay as in every look: Ctrl+Win+Neo.
@@ -2046,6 +2181,9 @@ enum MAct {
     SysInfo,
     /// The Caretaker (steps 207 to 209): tasks and temperature.
     Caretaker,
+    /// Help › This program (step 733): the short help of the window in
+    /// front, as F1.
+    HelpThis,
 }
 const MBAR: [((&str, &str), &[MAct]); 4] = [
     (
@@ -2115,6 +2253,13 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Steps 250 and 770: the clock from the network, event scripts.
             MAct::Dos("ntp", ("Alati › Sat sa mreže (NTP)", "Tools › Clock from the network (NTP)")),
             MAct::Dos("events", ("Alati › Skripte događaja (EVENTS)", "Tools › Event scripts (EVENTS)")),
+            // Steps 279, 280 and 342: Renewal (what an update brings, one
+            // button, a differential file) and going back.
+            MAct::Dos("renewal", ("Obnova (šta donosi osvežavanje)", "Renewal (what an update brings)")),
+            MAct::Dos("renewal do", ("Obnova › Osveži", "Renewal › Update")),
+            MAct::Dos("renewal back", ("Obnova › Vrati raniju verziju", "Renewal › Go back")),
+            // Step 821: DreamCatcher Notes (Win+D adds one anywhere).
+            MAct::Dos("note list", ("DreamCatcher › Beleške (Win+D)", "DreamCatcher › Notes (Win+D)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),
@@ -2150,6 +2295,11 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
                 "talas marks",
                 ("Gramofon › Markeri i regioni (Talas)", "Gramophone › Markers and regions (Wave)"),
             ),
+            // Step 739: JPEG photos (neo-jpeg.library, jpeg.datatype).
+            MAct::Dos("jpeg test", ("Fotografije › Proba JPEG-a", "Photos › JPEG test")),
+            // Steps 708 to 710: printers and the Serbian test page.
+            MAct::Dos("printers", ("Štampači", "Printers")),
+            MAct::Dos("print test to ram:probna.pcl", ("Štampači › Probna strana (PCL)", "Printers › Test page (PCL)")),
         ],
     ),
     (
@@ -2164,6 +2314,10 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
             // Step 876: About Voyager, the homage.
             MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)")),
+            // Step 733: the short help of the program in front (F1).
+            MAct::HelpThis,
+            // Step 813: a bug report, written, never sent.
+            MAct::Dos("bugreport", ("Prijavi grešku…", "Report a bug…")),
         ],
     ),
 ];
@@ -2295,7 +2449,45 @@ fn mbar_words(a: MAct) -> (lang::Txt, &'static str) {
             t.push("Domar (zadaci, temperatura)");
             (t, "Caretaker (tasks, temperature)")
         }
+        MAct::HelpThis => {
+            let mut t = lang::Txt::new();
+            t.push("Ovaj program (F1)");
+            (t, "This program (F1)")
+        }
     }
+}
+
+/// F1 and Help › This program (step 733): Neo DOS shows the short help of
+/// the window in front (`HELP PROGRAM <its title>`); Neo DOS comes to the
+/// front to show it. Returns what must be drawn again.
+fn help_this(desk: &mut Desk) -> Option<Rect> {
+    let mut name = [0u8; 24];
+    let mut n = 0;
+    if let Some(w) = front(&desk.windows).and_then(|i| desk.windows[i]) {
+        for &b in task_name(&w).as_bytes().iter().take(name.len()) {
+            name[n] = b;
+            n += 1;
+        }
+    }
+    let mut r = None;
+    if let Some(i) = desk.neodos() {
+        r = desk.bring_back(i);
+    }
+    let cmd = b"help program ";
+    for &b in core::iter::once(&0x18u8).chain(cmd.iter()).chain(name[..n].iter()).chain(core::iter::once(&b'\r')) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
+    }
+    r
+}
+
+/// Win+D (step 821): Neo DOS forward with `NOTE ` typed, the line cleared
+/// first; the note is the rest of the line.
+fn quick_note(desk: &mut Desk) -> Option<Rect> {
+    let r = desk.neodos().and_then(|i| desk.bring_back(i));
+    for &b in core::iter::once(&0x18u8).chain(b"note ".iter()) {
+        let _ = neo_rt::type_to_console(FOCUS, b);
+    }
+    r
 }
 
 fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
@@ -5622,6 +5814,30 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                 }
+                // F1 (step 733): the short help of the window in front.
+                neo_rt::DESK_KEY if m.a0 == 0x1C => {
+                    if let Some(r) = help_this(&mut desk) {
+                        add(r);
+                    }
+                    dog.say("Kratka pomoć je u Neo DOS-u.", "The short help is in Neo DOS.");
+                    add(union(dog_at(), bubble_at()));
+                }
+                // Win+D (step 821): quick capture into DreamCatcher's Inbox.
+                neo_rt::DESK_KEY if m.a0 == b'd' as u64 || m.a0 == b'D' as u64 => {
+                    if let Some(r) = quick_note(&mut desk) {
+                        add(r);
+                    }
+                    dog.say("Napiši belešku i Enter.", "Type the note and press Enter.");
+                    add(union(dog_at(), bubble_at()));
+                }
+                // The lock screen (step 768): the kernel's messages.
+                neo_rt::DESK_KEY if m.a0 == 0x1D => {
+                    if lock_message(m.a1) {
+                        add(full_at());
+                    }
+                }
+                // While locked the pointer does nothing on the desk.
+                neo_rt::POINTER_WHEEL | neo_rt::POINTER_MOVED if LOCK_ON.load(Ordering::Relaxed) => {}
                 neo_rt::POINTER_WHEEL => {
                     // The Neo Kit's list scrolls itself (step 222).
                     let kit = pointer.is_some_and(|p| desk.kit_wheel(p, m.a0 as i64));
@@ -5853,6 +6069,13 @@ fn neo_main() -> i64 {
                                         let _ = neo_rt::type_to_console(FOCUS, b);
                                     }
                                     dog.say("Neo DOS radi to za tebe.", "Neo DOS runs it for you.");
+                                    add(union(dog_at(), bubble_at()));
+                                }
+                                Some(MAct::HelpThis) => {
+                                    if let Some(r) = help_this(&mut desk) {
+                                        add(r);
+                                    }
+                                    dog.say("Kratka pomoć je u Neo DOS-u.", "The short help is in Neo DOS.");
                                     add(union(dog_at(), bubble_at()));
                                 }
                                 Some(MAct::Looks) => {

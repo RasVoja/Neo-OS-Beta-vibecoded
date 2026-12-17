@@ -81,8 +81,9 @@ Look</td>
 <td>The ISO milestone: desk, Dijana, basic programs, first-start
 tutorial</td>
 <td>150 to 159, 168 to 173, 194 to 197, 206 to 209, 222 to 232, 366 to
-369, 372 to 374, 443, 696, 723 to 727, 729, 733 to 734</td>
-<td>76.4 pm</td>
+369, 372 to 374, 443, 696, 723 to 727, 729, 733 to 734, 787, 811,
+814</td>
+<td>79.9 pm</td>
 <td>the desk, Dijana on the Bar and her Bin are done (steps 1 to 137);
 the rest planned</td>
 </tr>
@@ -631,13 +632,37 @@ the BIOS)</em>; see <a href="ADVANCED.html">ADVANCED.md</a></td>
 href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4at</td>
 </tr>
 <tr class="even">
+<td><strong>806</strong></td>
+<td><strong>Start menu in the Neo look</strong> (the owner, 16 December
+2026: <em>"can it look a bit nicer than GRUB, a visually nicer menu in
+Neo style?"</em>): the Neo loader's start menu is drawn on the screen: a
+night-blue backdrop, Dijana's logo, the system's name, a rounded panel
+with every entry in English and in Serbian, a blue bar with Dijana's red
+scarf dot on the chosen entry, number badges, the default marked, the
+count as a bar that empties; <strong>C</strong> (or <strong>K</strong>)
+switches to the classic text menu of step 757 and back, remembered in
+the firmware (UEFI variable <code>NeoStartMenu</code>);
+<code>DUALBOOT MENU NEO|CLASSIC|SWITCH</code> in Neo DOS; menu bar › Neo
+› <em>Start menu look (Neo / classic)</em>; the classic menu shows by
+itself when the screen cannot be drawn on. x86_64 (the loader is UEFI
+x86_64); on ARM <code>DUALBOOT MENU</code> answers that it comes
+later</td>
+<td>rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu (2009),
+Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes (2009),
+AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth (Linux,
+2008)</td>
+<td>0.4 pm</td>
+<td>done (16 December 2026), tested in QEMU (1280 x 800 and 1920 x
+1080); real PC <a href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4av</td>
+</tr>
+<tr class="odd">
 <td>168 to 173</td>
 <td>First everyday programs through Flatpak, with Lock rules</td>
 <td>Flatpak (2015)</td>
 <td>8 pm</td>
 <td>planned</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>443</strong></td>
 <td><strong>Meter</strong> with the same VRAM, RAM and DISK bars, and an
 animated <strong>lightning bolt</strong> that grows with the load of the
@@ -648,14 +673,14 @@ Workbench memory gauge (Amiga, 1985)</td>
 <td>0.7 pm</td>
 <td>done (11 December 2026): VRAM and DISK rows, the lightning</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>194 to 197</td>
 <td>Quill in three modes, export to HTML, PDF, EPUB</td>
 <td>Dreamweaver (1997), YAM editor (Amiga, 1995)</td>
 <td>8 pm</td>
 <td>planned</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>696</strong></td>
 <td><strong>A soft look for the whole system</strong> (the owner, 11
 December 2026: <em>"the GUI feels a bit rough for today's
@@ -683,9 +708,10 @@ K41</td>
 OS X, 2001); KDE Plasma 5 Breeze (KDE, 2014); Windows 11 rounded corners
 (Microsoft, 2021); libadwaita (GNOME 42, 2022)</td>
 <td>1.5 pm</td>
-<td>planned for 1.0, after step 224 (one theme file)</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bm</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>723</strong></td>
 <td><strong>Linux programs wear the Neo look: themes and icons</strong>
 (the owner, 12 December 2026: the GTK and Qt look of the Linux box is
@@ -706,7 +732,7 @@ set for the Linux box too</td>
 <td>1.8 pm</td>
 <td>planned for 1.0, after 224, 225 and 696</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>724</strong></td>
 <td><strong>The Neo frame and the LINUX tag on every Linux
 window</strong>: Neo draws the window frame itself (server-side, the
@@ -723,7 +749,7 @@ and xdg-decoration (KDE, 2018); Haiku window tabs (2000s)</td>
 <td>1.2 pm</td>
 <td>planned for 1.0, after 632 (Wayland in the Linux box)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>725</strong></td>
 <td><strong>Linux menus in the Neo menu bar at the top</strong>: the
 menus of Linux programs move into the menu bar of step 614 (Neo, File,
@@ -738,7 +764,7 @@ DOS <code>LINUXLOOK MENU TOP</code> / <code>IN-WINDOW</code></td>
 <td>1.2 pm</td>
 <td>planned for 1.0, after 614</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>726</strong></td>
 <td><strong>The Neo file dialog in Linux programs</strong>:
 <em>Open</em> and <em>Save</em> in gThumb, Kdenlive, GIMP and Inkscape
@@ -753,7 +779,7 @@ and Linux programs work both ways (files, text, pictures). Neo DOS
 <td>1.0 pm</td>
 <td>planned for 1.0, with 168 to 173 (Flatpak)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>727</strong></td>
 <td><strong>Tuning each of the four programs</strong>: a Neo profile for
 gThumb (Album), Kdenlive (NeoFilm), GIMP and Inkscape (NeoPhoto):
@@ -774,7 +800,46 @@ The <strong>native Neo look</strong> for these pro programs stays for
 <td>1.3 pm</td>
 <td>planned for 1.0, after 723 to 726</td>
 </tr>
+<tr class="even">
+<td><strong>841</strong> and <strong>845</strong></td>
+<td><strong>Smart repair without AI</strong> in NeoPhoto (841) and
+<strong>Neo speed profiles</strong> for GIMP, Inkscape and Kdenlive
+(845), next to step 727; full rows in the section <em>closing the gaps
+of the programs we ship</em> below (<a
+href="APP-GAPS.html">APP-GAPS.md</a>)</td>
+<td>Resynthesizer (Paul Harrison, 2000); Content-Aware Fill (Adobe,
+Photoshop CS5, 2010); Photoshop Performance preferences (Adobe)</td>
+<td>1.4 pm</td>
+<td>planned for 1.0, with 727</td>
+</tr>
 <tr class="odd">
+<td><strong>787</strong></td>
+<td><strong>Giving back to free software: Neo add-ons first and the
+upstream list</strong> (the owner, 16 December 2026: <em>"upstream as a
+standard feature of the OS whenever FLOSS software is extended"</em>):
+what Neo adds to GIMP and Inkscape (NeoPhoto) and Kdenlive (NeoFilm) is
+made first as <strong>add-ons and services</strong>, without touching
+the program's code: GIMP 3 plug-ins (<em>Save for Neo</em>, the Neo
+colour profile, a palette for each theme, brushes and templates),
+Inkscape extensions (export to the Neo icon set of step 225, palettes, a
+Dijana symbol library), Kdenlive render profiles, effect presets, title
+templates, LUTs and a Win-key scheme; the portal, global menu, theme and
+thumbnail services of steps 723 to 726 and 226. A public
+<strong>upstream list</strong> (program, change, add-on, patch or fork,
+status), a tab <em>Neo and upstream</em> in the Treasury, Help › <em>Neo
+add-ons and upstream</em> in each program, Start menu › System ›
+<em>Giving back</em>, Neo DOS <code>UPSTREAM</code>, and the rule in
+CONTRIBUTING: <strong>add-on first, patch upstream after, fork only if
+upstream refuses</strong>. Serbian angle: Serbian translations
+(<code>sr</code>, <code>sr@latin</code>) go back to the GNOME and KDE
+teams. See <a href="UPSTREAM.html">UPSTREAM.md</a></td>
+<td>Fedora "upstream first" (2008, to be checked); Debian DEP-3 patch
+tags (2009); GIMP plug-ins and Script-Fu (1997); Inkscape extensions
+(2000s, to be checked)</td>
+<td>1.5 pm</td>
+<td>planned for 1.0, after 723 to 727</td>
+</tr>
+<tr class="even">
 <td><strong>729</strong></td>
 <td><strong>Phone files by cable and Bluetooth, the minimum for
 1.0</strong> (the owner, 12 December 2026): plug in an Android phone (or
@@ -796,7 +861,7 @@ with č, ć, đ, š, ž and Cyrillic come across unchanged</td>
 <td>planned for 1.0, after 526 to 531 (USB) and 627 to 628 (Bluetooth,
 PR #202)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>733 to 734</strong></td>
 <td><strong>Help for every program and the written manual</strong> (the
 owner, 12 December 2026). <strong>733</strong>: every program that ships
@@ -824,7 +889,7 @@ texts of <em>Računari u vašoj kući</em> (Galaksija, 1984)</td>
 <td>planned for 1.0; 733 grows with every program that ships, 734 is
 refreshed at every milestone ISO</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>758</strong></td>
 <td><strong>"Do not show again" in the first-steps tour, and a Serbian
 check of every program</strong> (the owner, 12 December 2026: <em>"the
@@ -847,6 +912,25 @@ charts as <em>kružni</em> and <em>stubičasti grafikon</em>), and about
 Microsoft, 1995); AmigaGuide (Amiga, 1992)</td>
 <td>0.3 pm</td>
 <td>done (12 to 16 December 2026), test list with the next ISO</td>
+</tr>
+<tr class="odd">
+<td><strong>821</strong></td>
+<td><strong>DreamCatcher Notes instead of the Notes widget</strong>
+(owner, 16 December 2026: <em>"Excellent, build it into the OS"</em>):
+the Notes tile on the desk is DreamCatcher's <em>Inbox</em> board; quick
+capture from anywhere with <strong>Win+D</strong> (type or speak); every
+note is a node at once and one key turns it into a task, part of a map
+or a Quill document. Where: tile on the desk, start menu › DreamCatcher
+› Notes, pull-down File › New note; Neo DOS <code>NOTE "text"</code>,
+<code>NOTE LIST</code>. Notes are Markdown, so sync (823) reads them
+later. Serbian angle: Latin and Cyrillic, search finds <em>čaša</em>
+even when you type <em>casa</em>. See <a
+href="BRAIN.html">BRAIN.md</a></td>
+<td>Stickies (Apple, Mac, 1994); Google Keep (Google, 2013); Post-it
+notes on Workbench (Amiga, 1990s, to be checked)</td>
+<td>1.5 pm</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bp</td>
 </tr>
 </tbody>
 </table>
@@ -1402,13 +1486,33 @@ order</em>)</td>
 <td>planned</td>
 </tr>
 <tr class="odd">
+<td>789 to 790</td>
+<td><strong>Leaner Prefs and menus</strong> (the owner, 16 December
+2026, adopted the same evening): <strong>789</strong> Prefs hubs: 8
+tiles (Look, Sound, Network, Language and keyboard, Screen and power,
+Devices, User and profiles, Privacy and security), 3 to 5 easy choices
+per hub with a live preview, <em>More…</em> unfolds in place,
+<strong>Advanced Prefs becomes a switch in the same window</strong>
+(changes step 699), an <em>Undo</em> bar for 10 s, the Neo DOS
+equivalent in small type next to every setting, search with synonyms in
+both scripts and English; <strong>790</strong> the menu rule: one
+submenu level at most, at most 7 items, <em>Settings…</em> opens the
+right hub, deep links <code>PREFS look/theme</code>. "The menu chooses,
+the hub adjusts." (<a href="TASK-3D.html">TASK-3D.md</a> section 1)</td>
+<td>AmigaOS Prefs drawer (1985), MUI (1993), Mac OS X System Preferences
+(2001), Android Settings (2008), Windows 11 Settings (2021), KDE System
+Settings (2008)</td>
+<td>2 pm</td>
+<td>planned</td>
+</tr>
+<tr class="even">
 <td>no number yet</td>
 <td>Several monitors and video walls</td>
 <td></td>
 <td>18 pm</td>
 <td>planned</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>no number yet</td>
 <td>AmigaOS feature set (AROS layer, Zune, Wanderer, Directory Opus 5,
 FS-UAE)</td>
@@ -1416,14 +1520,14 @@ FS-UAE)</td>
 <td>106 pm</td>
 <td>planned</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>no number yet</td>
 <td>Classic Mac look and software</td>
 <td>System 7 (Apple, 1991), Lisa (1983)</td>
 <td>13 pm</td>
 <td>planned</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>577 to 581</td>
 <td>Offline day and Paper look, time-zoom calendar, Energy page in
 Meter, Warp3D and MiniGL in the Amiga layer, Neo Everywhere ARM profile
@@ -1482,7 +1586,8 @@ itself</td>
 1994); HPLIP (Hewlett-Packard, Linux, mid-2000s); Amiga
 <code>DEVS:printers</code> (Commodore, 1985)</td>
 <td>1.5 pm</td>
-<td>planned for 1.0 (group 5)</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bo</td>
 </tr>
 <tr class="even">
 <td>709</td>
@@ -1498,7 +1603,8 @@ package</td>
 <td>HP PCL (Hewlett-Packard, 1984); PCL 6 (Hewlett-Packard, 1995); HP
 PJL (Hewlett-Packard, 1990s); CUPS (Apple, 1999)</td>
 <td>1.5 pm</td>
-<td>planned for 1.0, after or together with 630</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bo</td>
 </tr>
 <tr class="odd">
 <td>710</td>
@@ -1512,7 +1618,8 @@ margins); same for English</td>
 <td>HP soft fonts (LaserJet Plus, Hewlett-Packard, 1985); TrueType in
 the printer driver (Windows 3.1, Microsoft, 1992)</td>
 <td>0.7 pm</td>
-<td>planned for 1.0, needs 631</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bo</td>
 </tr>
 <tr class="even">
 <td>711</td>
@@ -1915,7 +2022,8 @@ Album, NeoPhoto and Cabinet</td>
 <td>datatypes (Amiga, AmigaOS 3.0, 1992); libjpeg (Independent JPEG
 Group, 1991)</td>
 <td>0.5 pm</td>
-<td>planned</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bp</td>
 </tr>
 <tr class="even">
 <td>740</td>
@@ -2314,6 +2422,23 @@ about 1.5 pm, <a href="MORPHOS.html">MORPHOS.md</a> S2. And 1.1,
 <strong>step 786</strong> (the owner, 16 December 2026): a VNC server
 and an RDP/VNC client in a Neo window, after VNCServer and RDesktop on
 MorphOS, about 2 pm, <a href="MORPHOS.html">MORPHOS.md</a> M25.</li>
+<li><strong>Patches upstream as a standard way, 1.1, step 788</strong>
+(the owner, 16 December 2026): what Neo add-ons (step 787) cannot do
+goes to the program's own project as a merge request with a test: GIMP
+(GNOME GitLab), Inkscape (GitLab), Kdenlive and MLT (KDE Invent);
+Serbian translations to the GNOME and KDE translation teams. A
+<strong>fork only if upstream refuses</strong>: a small public Neo
+branch with only the refused change and the reason, rebased on every
+upstream release. Accepted patches leave Neo with the next upstream
+release. The same way for every new upstream release (with step 732) and
+for <strong>every FLOSS program Neo adds or extends later</strong>
+(gThumb, the Open Games Pack, LibreOffice, step 750): a standard feature
+of the OS, shown in About (<em>Neo add-ons: 6, accepted upstream:
+2</em>) and in the Treasury. About <strong>2 pm</strong>. Inspired by:
+Fedora "upstream first" (2008, to be checked); Debian DEP-3 (2009);
+ChromeOS upstream first for the kernel (2010s, to be checked); MorphOS
+and Haiku ports sending fixes back (2000s, to be checked). See <a
+href="UPSTREAM.html">UPSTREAM.md</a>.</li>
 <li><strong>Games made at home in Neo</strong>: 1.1, steps 566 to 571,
 about 24 pm. In 1.0 the Open Games Pack (strategy shelf, steps 560 to
 565) runs unchanged in the Linux box; 1.1 ports it natively through SDL
@@ -3694,6 +3819,1657 @@ lesson pack that follows the primary-school informatics curriculum. The
 tone of the step-by-step texts of <em>Računari u vašoj kući</em> (1984),
 which taught a generation to build the Galaksija at home, is our
 model.</p>
+<h3
+id="versions-11-and-12-working-by-task-the-25d-room-and-the-3d-desk-spatial-sound-3d-libraries-and-games-steps-791-to-805">Versions
+1.1 and 1.2: working by task, the 2.5D Room and the 3D desk, spatial
+sound, 3D libraries and games (steps 791 to 805)</h3>
+<p>The owner asked (16 December 2026) for a more task-oriented OS,
+modern GUI paradigms kept in the Neo spirit, an experimental 3D GUI with
+an isometric mode, 3D sound, <code>3dgui.library</code>,
+<code>3dsound.library</code> and <code>25dgui.library</code> for
+developers, and small games that show it off; he adopted everything the
+same evening. Full analysis: <a href="TASK-3D.html">TASK-3D.md</a>. Docs
+only, nothing coded. <strong>The desk stays 2D by default</strong>; the
+<strong>Room (2.5D)</strong> is a desk mode for ordinary PCs, already
+possible on the framebuffer with no GPU driver; <strong>Space
+(3D)</strong> comes in 1.2 with a GPU driver and is the same mode in VR
+(663 to 667). No cloud AI: the intent bar works by rules first and uses
+only the offline Neo Assistant (668 to 672) later. Every automatic
+action shows a plan and has <em>Undo</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>791</td>
+<td><strong>The Task</strong> as an object in DreamCatcher: <em>Make a
+task</em>, <em>Open</em> (brings back windows, files and tabs through
+the state save of 697), <em>Park</em>, <em>Finish</em> (short report,
+archive); the Bar and Win+Tab show tasks; templates <em>For school</em>,
+<em>For paperwork</em>, <em>Slava</em>, <em>For music</em>; Neo DOS
+<code>TASK NEW/OPEN/ADD/PARK/DONE/LIST</code>, Neo BASIC
+<code>TASK</code>, <code>ON TASK OPEN</code>, SDK
+<code>task.save_state</code></td>
+<td>KDE Plasma Activities (Linux, 2008), Microsoft Task Gallery (2000),
+Mac Spaces (2007), Arc Spaces (2022), Lotus Agenda (DOS, 1988)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>792</td>
+<td><strong>"What do you want to do?" bar</strong>: verb + object in
+English and Serbian (with cases, both scripts), a plan before running,
+<em>Undo</em>; rules in 1.1, Ask Neo in 1.2; Neo DOS
+<code>DO</code></td>
+<td>Put-That-There (MIT, 1980), Plan 9 plumber (1992), ARexx (Amiga,
+1987), Automator (Mac, 2005), Shortcuts (iOS, 2018)</td>
+<td>2 pm</td>
+<td>planned for 1.1 (Ask Neo part 1.2)</td>
+</tr>
+<tr class="odd">
+<td>793</td>
+<td><strong>Step into the file</strong>: quick in-place editing of
+photos, video and text in Cabinet (crop, rotate, trim, rename a heading)
+from the NeoPhoto, NeoFilm and Quill code; <em>Open the full
+program</em> is one button</td>
+<td>OLE 2 (Windows, 1993), OpenDoc (Mac, 1994 to 1997), Amiga datatypes
+(AmigaOS 3.0, 1992), Xerox Star (1981)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>794</td>
+<td><strong>Multimodal "this/here"</strong>: voice + what is under the
+pointer or finger (SPEAK, touch 693)</td>
+<td>Put-That-There (Richard Bolt, MIT, 1980)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>795</td>
+<td><strong>Ambient triggers and Focus</strong>: time, battery, network,
+a plugged-in device start an action; <em>Focus</em> per task; all off
+until the user turns them on, no biometrics, no always-on
+microphone</td>
+<td>Apple Focus (iOS 15, 2021), Android Routines (2018), Amiga
+<code>AUTOMATE</code> ideas in Neo</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>796</td>
+<td><strong><code>neo-25dgui.library</code></strong> (alias
+<code>25dgui.library</code>): isometric grid, sprite atlas with
+impostors, depth sort, dirty rectangles, click on an object, Voxel Space
+terrain; runs on GPU class 0</td>
+<td>Filmation (Ultimate, ZX Spectrum, 1984), Populous (Amiga, 1989),
+Voxel Space (NovaLogic, DOS, 1992)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>797</td>
+<td><strong><code>neo-3dsound.library</code></strong> (alias
+<code>3dsound.library</code>) on <code>neo-ahi.library</code>: sound at
+a position, distance, HRTF on headphones; on the desk: notifications
+from the window's side, earcons per file kind, <em>Sonar</em> in Find,
+accessibility walk of the Room (ACCESS 150 to 154)</td>
+<td>SonicFinder (Apple Macintosh, 1989), earcons (1989), Aureal A3D (PC,
+1997), Microsoft Soundscape (2018), OpenAL Soft (LGPL)</td>
+<td>2 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>798</td>
+<td><strong>The Room (2.5D) desk mode</strong>, an experiment: files as
+objects (notebook, frame, vinyl record, film reel, box), a task as its
+own desk, one key back to Flat; the window you work in stays flat; look
+<em>Room from '85</em> (Galaksija on the desk, Pirot rug). View › Room,
+Neo DOS <code>LOOK DESK ROOM</code></td>
+<td>SGI fsn (IRIX, 1992), Data Mountain (Microsoft Research, 1998),
+BumpTop (2006 to 2009), Magic Cap (1994); warning: Microsoft Bob
+(1995)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>799</td>
+<td><strong><code>neo-3dgui.library</code></strong> (alias
+<code>3dgui.library</code>): scene, camera, meshes, textures, light, a
+window as a plane; multithreaded software rasteriser and Vulkan through
+Mesa when a driver exists; OpenXR bridge; Warp3D and MiniGL aliases
+(581)</td>
+<td>Project Looking Glass (Sun, 2003 to 2004), Compiz (Linux, 2006),
+Warp3D (Amiga, 1998)</td>
+<td>4 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td>800</td>
+<td><strong>The Space (3D) desk mode</strong>, the same in VR (663 to
+667); <code>LOOK DESK SPACE</code></td>
+<td>Virtuality 1000CS (Amiga 3000, 1991), Apple visionOS (2024)</td>
+<td>3 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>801</td>
+<td><strong>Crystal: Jewels</strong>, a mode of the existing Crystal
+game (not a new game): matching jewels next to the hex blocks, a level
+editor, 2.5D board</td>
+<td>Columns (Sega, 1990), Bejeweled (PopCap, 2001)</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>802</td>
+<td><strong>Atoms</strong>, an original game: slide atoms into a
+molecule; 2D and 2.5D with a level editor in 1.1, a 3D voxel cube and a
+VR lab in 1.2; school chemistry levels</td>
+<td>Atomix (Thalion, Amiga and Atari ST, 1990), KAtomic (KDE, GPL)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1 (3D and VR in 1.2)</td>
+</tr>
+<tr class="odd">
+<td>803</td>
+<td><strong>Arena 22</strong>, an original game: a short arena against
+drones, pads, weapons between days, mod files, LAN; a showcase users can
+extend</td>
+<td>Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST,
+1991)</td>
+<td>3 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td>804</td>
+<td><strong>Orbit</strong>, an original small space demo on our own
+engine (one system, Newtonian flight, docking, trade in 5 goods), users
+add systems and ships; not based on JJFFE (it needs the original game
+data), Oolite (GPL) offered in the Linux box</td>
+<td>Elite (BBC Micro, 1984), Frontier: Elite II (1993), Frontier: First
+Encounters (1995), Oolite (2004)</td>
+<td>4 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>805</td>
+<td><strong>Demo jobs</strong> D1 to D4 (music video, school essay,
+holiday photos, children's story) as an HTML demo and video, at a
+milestone (render rule)</td>
+<td></td>
+<td>1 pm</td>
+<td>planned with 791 to 798</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 789 to 805</strong></td>
+<td></td>
+<td><strong>38 pm</strong> (1.0: 2, 1.1: 20.5, 1.2: 15.5)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>All games: player against the computer, co-op against the computer,
+player against player over LAN, a school mode (Neo School, 743 to 747)
+and a level editor inside the game; on the existing Arcade shelves.
+Every feature gets an icon or a place in the start menu and an item in a
+pull-down menu (View › Room, File › New task). Until real shared
+libraries exist (BOOPSI/LIBS decision: B after Genode), the three
+libraries are Neo Kit modules with the same API.</p>
+<p>Serbian angle: the Room from '85 (a Yugoslav flat with the
+Galaksija), the <em>Kafana and kolo</em> sound set, task templates
+<em>Slava</em> and <em>For paperwork</em>, chemistry levels with
+<em>Pavle Savić's lab</em>, Arena 22 at Ušće in Belgrade in 2126,
+Orbit's <em>Milanković</em> system with <em>Tesla</em> and
+<em>Pupin</em> stations and the ship <em>Galeb</em>.</p>
+<h3
+id="version-12-two-steps-in-10-the-aros-pack-aros-legacy-tools-for-testers-and-developers-bilingual-commands-steps-807-to-815">Version
+1.2 (two steps in 1.0): the AROS pack, AROS Legacy, tools for testers
+and developers, bilingual commands (steps 807 to 815)</h3>
+<p>The owner asked (16 December 2026): <em>"If possible, put it in the
+plan. I think I had more suggestions (AROS Legacy, help for developers),
+bilingual BASIC/DOS commands."</em> Docs only, nothing coded. Everything
+goes into programs Neo already has (Treasury, Guests, AxRT, Help, the
+Grim Reaper window, the Tester's desk, Neo DOS, Neo BASIC); no new
+program. Each step gets a Start menu entry and a pull-down menu item, as
+the rule for new features says.</p>
+<p><strong>What we looked at in AROS (December 2026).</strong> AROS has
+two living lines: <strong>ABIv11</strong>, the 64-bit base (linux-x86_64
+hosted and pc-x86_64, release 20250418-1 with Update 3 in February
+2026), and <strong>ABIv0</strong>, the old 32-bit line (pc-i386), both
+kept by Deadwood in <code>deadwood2/AROS</code>, with AxRT (the AROS
+runtime for Linux) on its own branch. Distributions: <strong>AROS One
+1.3</strong> (DVD ISO and USB image), <strong>AROS Portable</strong> /
+the USB-bootable live AROS (2025) and AROS.games (2026). Software: the
+AROS Archives and the aros.org application list (Odyssey 3.0, Directory
+Opus 5 with 64-bit fixes, SDL2 games, RetroArch, VICE, DOSBox, ScummVM,
+Amiberry, VIM). For developers, 2026 brought a <strong>Rust cross
+compiler for AROS</strong> with patched crates, LLVM/Clang and GCC 16
+builds, AutoDocs for the APIs, <strong>ARDA</strong> (a read-only remote
+debug agent) and a <strong>symbol resolver with backtraces</strong> for
+x86_64 crashes, and nightly translation warnings sent to the
+translators' site. Hollywood programs are still 32-bit only, and
+Deadwood's <strong>EMUv0</strong> runs most of them on 64-bit AROS.
+Licences: AROS code is under the AROS Public License (APL 1.1) and parts
+under GPL/LGPL, so AROS programs stay <strong>separate programs</strong>
+next to Neo's GPLv3 code, as <a href="AMIGA.html">AMIGA.md</a> already
+says.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>807</td>
+<td><strong>The AROS pack in Treasury</strong>: free AROS programs with
+sources (from the AROS Archives, the aros.org list and the ABIv11
+<code>contrib</code> tree) rebuilt for Neo through AxRT (step 233) and
+the AROS layer (A1), so they open as ordinary Neo windows with no
+emulator. A first list of 20 to 40 programs (tools, games, Odyssey for
+testing pages, Directory Opus 5 next to Cabinet), each with its licence
+checked, its source link and an <em>Inspired by</em> line. Treasury ›
+<strong>AROS pack</strong>; Start › Programs › AROS; Neo DOS
+<code>TREASURY AROS</code></td>
+<td>AROS ABIv11 and <code>contrib</code> (AROS Development Team, x86_64,
+2025 to 2026); AxRuntime (Deadwood, Linux, 2019 to be checked); AROS One
+1.3 (AMIGASYSTEM, 2026)</td>
+<td>3 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td>808</td>
+<td><strong>AROS Legacy</strong>: old 32-bit AROS programs (ABIv0,
+pc-i386) for which there are no sources. Two ways, the first one
+preferred: a small 32-bit AROS (ABIv0) runs as a guest in
+<strong>Guests</strong> (QEMU, the <code>GUEST:</code> volume over 9P)
+and shows its windows on the Neo desk, or an EMUv0-style 32-bit runner
+inside the AROS layer when that is ready. Shared folder
+<code>AROS:</code> between Neo and the guest. Start › System › Guests ›
+<strong>AROS Legacy</strong>; Treasury › AROS pack › <em>Old 32-bit
+programs</em>; Neo DOS <code>GUEST AROS</code></td>
+<td>AROS ABIv0 (<code>alt-abiv0</code>, Deadwood, i386, 2022 to 2026);
+EMUv0 (Deadwood, AROS, 2025 to 2026); Amithlon (Haage &amp; Partner,
+2001)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>809</td>
+<td><strong>What Neo learns from AROS</strong> (into programs Neo
+already has): (a) <strong>API pages made from the code</strong>, the
+AutoDocs way: every <code>LIBS:</code> library documents its calls in
+the code and Help shows them (Help › For developers, Neo DOS
+<code>HELP LIB neo-ui.library</code>); (b) a <strong>nightly translation
+check</strong>: each build lists missing and broken Serbian and English
+strings on one page for translators (feeds the Language SDK of 1.1); (c)
+<strong>portable Neo</strong>: the same ISO starts from a USB stick on
+any PC and keeps settings on the stick (with steps 526 to 531); (d)
+<strong>one look for the AROS programs</strong>: the Workbench Look
+(AROS variant, step 305) is used for AROS pack windows when the user
+wants</td>
+<td>AutoDocs (Commodore, 1985; AROS, 2026); translators.aros.org nightly
+warnings (AROS, 2025); AROS Portable (2025)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td>810</td>
+<td><strong>Serbian back to AROS</strong> (the upstream rule of steps
+787 and 788): Serbian Latin and Cyrillic catalogs, a
+<code>serbian.language</code> and the Serbian keymaps sent to the AROS
+project, so AROS itself speaks Serbian (whether AROS already has some
+Serbian is to be checked). Treasury › <em>Neo and upstream</em> shows
+the state</td>
+<td>basque.language and catalogs (Javier Alaguero, AROS, 2025); Amiga
+Locale (1992)</td>
+<td>0.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>811</td>
+<td><strong>The Neo test box for testers on Windows, Linux and
+macOS</strong>: one download with QEMU settings ready, the latest ISO
+and a start script (a double click on Windows, a command on Linux and
+macOS); the tester gets Neo in a window in two minutes, with a shared
+folder for results. The test list (REAL-PC-TEST) opens next to it and
+the answers come back as one file. Real hardware stays the main test
+(the WRX80); the box widens the circle of testers. Help › <strong>For
+testers</strong>; on the Neo website and GitHub Releases</td>
+<td>AROS Portable on virtualization (2025); UTM (macOS, 2019); Quickemu
+(Linux, 2020); Windows Sandbox (2018)</td>
+<td>1 pm</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bl</td>
+</tr>
+<tr class="even">
+<td>812</td>
+<td><strong>Neo SDK and a ready cross-compile set for Windows, Linux and
+macOS</strong>: the Rust targets <code>x86_64-neo</code> and
+<code>aarch64-neo</code> (ARM untested until a tester reports),
+<code>neo_rt</code> and the <code>LIBS:</code> headers, the Neo BASIC
+compiler, samples (a window, a Neo DOS command, a Treasury package), the
+API pages of step 809, and one tool: <code>neo-sdk new</code>,
+<code>neo-sdk build</code>, <code>neo-sdk run</code> (starts the program
+in the test box of step 811) and <code>neo-sdk pack</code> (a Treasury
+package). Builds the same on all three systems (a container or a ready
+toolchain archive). It is the base of the Application SDK of 1.1. Start
+› System › <strong>For developers</strong>; Help › For developers</td>
+<td>Rust cross compiler for AROS (Nick Andrews, AROS, 2026); ElevenSDK
+(Deadwood, AROS ABIv11, 2025); Amiga NDK (Commodore, 1985); Haiku cross
+tools (2008, to be checked); devkitPro (2003)</td>
+<td>3 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>813</td>
+<td><strong>Report a bug, from the system itself</strong>: in the Grim
+Reaper window (step 490), in the Tester's desk (691) and in Help ›
+<strong>Report a bug…</strong> of every program, Neo gathers a sensible
+log: the end of BOOTLOG, the Guru number and the backtrace with names
+(step 491), the ISO build, <code>SYSINFO</code> in short and the last
+steps the user took; asks in plain words what happened and what was
+expected; and <strong>removes private data</strong> (names, user folder
+paths, Wi-Fi names, serial numbers), showing the user everything that
+would go out. It then makes a <strong>fix task</strong> for GitHub: a
+title, the template headings, labels, the area of the code it points to,
+and steps to repeat. <strong>Neo never sends it alone</strong>: the user
+presses <em>Open on GitHub</em> (the browser opens a filled new issue)
+or <em>Save to USB</em>. Neo DOS <code>BUGREPORT</code></td>
+<td>symbol resolver and backtraces, ARDA (Nick Andrews, AROS, 2026);
+Grim Reaper (AmigaOS 4, 2006); Ubuntu Apport (Linux, 2007); Haiku
+Debugger (Haiku, 2011, to be checked); GitHub issue templates
+(2016)</td>
+<td>2 pm</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bn</td>
+</tr>
+<tr class="even">
+<td>814</td>
+<td><strong>Bilingual Neo DOS commands</strong>: next to the English
+words (<code>COPY</code>, <code>DIR</code>, <code>DELETE</code>,
+<code>TYPE</code>) every command gets a Serbian name in Latin and
+Cyrillic (<code>KOPIRAJ</code>/<code>КОПИРАЈ</code>,
+<code>SPISAK</code>, <code>OBRIŠI</code>, <code>PRIKAŽI</code>), with
+Serbian argument words (<code>SVE</code>, <code>TIHO</code>) and Serbian
+<code>HELP</code>. Scripts are saved with the English words, so a script
+runs on every Neo in any language; Neo DOS shows them in the user's
+language. One table per language in <code>LOCALE:</code>, so other
+languages come through the Language SDK of 1.1. Settings › Language ›
+<strong>Commands: English, Serbian or both</strong>; Neo DOS
+<code>LANG COMMANDS SR</code></td>
+<td>Hedy, a programming language with keywords in many languages
+(Felienne Hermans, 2020); Rapira, a Russian school language (Ershov,
+USSR, 1980s); localised function names in Excel (Microsoft, 1987, to be
+checked); Amiga Locale (1992)</td>
+<td>1 pm</td>
+<td>first part coded (17 December 2026), tested in QEMU; real PC <a
+href="REAL-PC-TEST.html">REAL-PC-TEST.md</a> 4bn</td>
+</tr>
+<tr class="odd">
+<td>815</td>
+<td><strong>Bilingual Neo BASIC keywords</strong>:
+<code>ŠTAMPAJ</code>/<code>PRINT</code>,
+<code>AKO … ONDA</code>/<code>IF … THEN</code>,
+<code>PONAVLJAJ</code>/<code>REPeat</code>,
+<code>DEFiniši PROCeduru</code>/<code>DEFine PROCedure</code>, with the
+short forms of B10 in both languages and in both scripts. The program is
+kept in one form and <strong>shown</strong> in the language the user
+picks: a child writes in Serbian, a friend opens the same file in
+English. The Blocks view (V1) uses the same table. Neo BASIC View ›
+<strong>Keywords: Serbian or English</strong>;
+<code>LANG KEYWORDS SR</code></td>
+<td>Hedy (2020); SuperBASIC keyword display (Sinclair QL, 1984); Scratch
+localised blocks (MIT, 2007); Logo in many languages (1967 onwards)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 807 to 815</strong></td>
+<td></td>
+<td><strong>15 pm: 13 pm in 1.2, 2 pm (811, 814) in 1.0</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Moved into 1.0</strong> (the owner, 16 December 2026): the
+test box (811, about 1 pm) widens testing already before the ISO
+milestone, and the Neo DOS commands (814, about 1 pm) are a small table
+on top of the bilingual Neo DOS of step 374. Both belong to group 2; the
+other seven steps stay in 1.2.</p>
+<p>Serbian angle: Neo DOS and Neo BASIC in Serbian, in Latin and
+Cyrillic, open programming to children who do not yet read English, in
+the spirit of <em>Računari u vašoj kući</em> (1984) and the Galaksija;
+Serbian catalogs go back to AROS; the bug report form and the SDK pages
+are in Serbian and English from the start; a Serbian school can test Neo
+in the test box on the computers it already has.</p>
+<h3
+id="versions-11-and-12-the-brain-and-dreamcatcher-as-a-personal-helper-steps-816-to-831">Versions
+1.1 and 1.2: the Brain and DreamCatcher as a personal helper (steps 816
+to 831)</h3>
+<p>The owner said <em>"Excellent, build it into the OS"</em> (16
+December 2026). Full description, synergy with the 2.5D and 3D views,
+and decisions: <a href="BRAIN.html">BRAIN.md</a>. Docs only, nothing is
+coded. <strong>The Brain is not a chatbot</strong>: it is local memory
+(a graph of facts, habits and skill level) plus rules, with no AI model;
+free conversation comes only through the Neo assistant (668 to 672), off
+until you turn it on. Smart, not autonomous: always a plan first, then
+your confirmation; every change in the Caretaker log and undoable.
+Motto: <strong>"Learns with you, not for you."</strong> No new program:
+everything lives in DreamCatcher, Settings and Neo DOS. Libraries follow
+the modularity rule in <code>LIBS:</code> (Amiga-style names as
+aliases), the phone as a <code>PHONE:</code> handler in
+<code>DEVS:</code>. Step 821 (Notes) is in group 2 for 1.0.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>816</td>
+<td><strong>Brain core</strong>: memory graph (projects, people, files,
+habits, vocabulary, level per subject) and rules you can read; Settings
+› <strong>What I know about you</strong> page with a <em>Forget
+this</em> button; at most one quiet suggestion per hour per program,
+never a pop-up. <code>neo-brain.library</code> (alias
+<code>brain.library</code>), logical name <code>BRAIN:</code>; Neo DOS
+<code>BRAIN SHOW</code>, <code>BRAIN FORGET</code></td>
+<td>TheBrain (TheBrain Technologies, Windows, 1998); plumber (Plan 9,
+Bell Labs, 1992)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>817</td>
+<td><strong>"Neo, do"</strong>: intent grammar in Serbian and English
+with no AI model, plan before execution, one confirmation; the same bar
+as "What do you want to do?" (792), this step adds intents, plan and
+voice (offline whisper.cpp, microphone only on a key). Neo DOS
+<code>NEO DO "…"</code>, <code>NEO PLAN "…"</code></td>
+<td>ARexx (William Hawes, Amiga, 1987); Quicksilver (Blacktree, Mac,
+2003)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1, after 792</td>
+</tr>
+<tr class="odd">
+<td>818</td>
+<td><strong>"Show me how"</strong>: highlighted menu and button step by
+step, you click; three modes <em>Show me</em>, <em>Do it with me</em>,
+<em>Do it</em>; reads menus from Neo Kit so it works for third-party
+programs too; in the Room (798) Dijana walks to the object</td>
+<td>Apple Guide coach marks (Apple, System 7.5, 1994)</td>
+<td>2 pm</td>
+<td>planned for 1.1, after 733, 734 and 791</td>
+</tr>
+<tr class="even">
+<td>819</td>
+<td><strong>Conversation and Worksheets</strong>: a Conversation panel
+beside the DreamCatcher board; every result (document, table, Neo BASIC
+listing, small web page, plan) is a <em>Worksheet</em>, a node with
+versions in Time Traveller and a link to the conversation; with no model
+the conversation works as smart search plus templates</td>
+<td>Leo outliner (Edward K. Ream, 1996); Jupyter notebooks (Project
+Jupyter, 2014)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>820</td>
+<td><strong>"You first" help ladder</strong>: hint › explanation ›
+example › solution, each rung a new button; review of what you learned
+after 1, 3 and 7 days only if you want it; no streaks, no points; daily
+limit; level per profile (a child gets hints at most)</td>
+<td>Leitner box (Sebastian Leitner, paper, 1972); SuperMemo (Piotr
+Woźniak, DOS, 1987); chess coaches</td>
+<td>2 pm</td>
+<td>planned for 1.1, with profiles</td>
+</tr>
+<tr class="even">
+<td>822</td>
+<td><strong>Brain state</strong>: encrypted <code>.neobrain</code> file
+(XChaCha20-Poly1305, key from a passphrase via Argon2id, sealed in the
+TPM with a PIN on disk), 24-word recovery phrase, one Brain per profile;
+move it on a stick or through Syncthing</td>
+<td>age (Filippo Valsorda, 2019); BitLocker recovery key (Microsoft,
+Windows, 2007)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>823</td>
+<td><strong>Sync with my other devices</strong> (Settings, all off until
+you choose): a small local CalDAV/CardDAV server (Radicale) for
+calendar, contacts and tasks; Syncthing for notes, documents and photos;
+notes Markdown, calendar ICS, contacts VCF; an <strong>Exit
+package</strong> with everything in open formats. Android, iPhone,
+Windows, Linux and macOS, both ways, no cloud of ours</td>
+<td>Radicale (2008); Syncthing (2013); DAVx5 (Android, 2014)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>824</td>
+<td><strong>Move to a new phone</strong>: wizard Settings › Phone › Move
+(checks everything is on Neo, then the same apps on the new phone and
+pairing); <code>PHONE:</code> handler,
+<code>neo-phonelink.library</code> (alias
+<code>link2phone.library</code>); says honestly what it cannot do
+(WhatsApp and Viber chats, app data)</td>
+<td>Huawei Phone Clone and Xiaomi Mi Mover (Android, 2010s); KDE Connect
+(KDE, 2013)</td>
+<td>2 pm</td>
+<td>planned for 1.1, after 729 and 730</td>
+</tr>
+<tr class="odd">
+<td>825</td>
+<td><strong>NeoGenie</strong> in DreamCatcher: a pupil's description ›
+map › Neo BASIC skeleton with blanks and hints (on 517); a
+<strong>Wish</strong> node (what, why, menu and start menu, Inspired by,
+Serbian angle, version) › step draft, Neo BASIC prototype, small web app
+or GitHub report text (787, 788, 811); never sends by itself.
+<code>neo-genie.library</code> (alias <code>genie.library</code>); no
+model in 1.1, free description in 1.2</td>
+<td>Logo (Papert and Feurzeig, 1967); GitHub issue templates (GitHub,
+2016)</td>
+<td>3 pm (1.5 in 1.1 and 1.5 in 1.2)</td>
+<td>planned for 1.1 and 1.2</td>
+</tr>
+<tr class="even">
+<td>826</td>
+<td><strong><code>neo-iff.library</code></strong> (alias
+<code>iffobject.library</code>): read and write IFF containers for our
+formats (DreamCatcher boards, <code>.neobrain</code>, Room scenes as
+<code>FORM NSCN</code>) and datatypes to import and export Amiga ILBM,
+8SVX, ANIM and FTXT</td>
+<td>IFF (Electronic Arts and Commodore, Amiga, 1985); iffparse.library
+(AmigaOS 2.0, 1990)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>827</td>
+<td><strong>Neo objects and links</strong>: object = file in its own
+format + datatype + description and links in the index (Search), without
+touching the file; <code>neo-links.library</code> (alias
+<code>mindlinks.library</code>) holds real and possible links, the same
+graph drawn by the map, Atoms (802) and Space (800); in Cabinet <em>Show
+links</em>; Neo DOS <code>LINKS SHOW &lt;file&gt;</code></td>
+<td>Datatypes (AmigaOS 3.0, 1992); BFS file attributes (Be, BeOS,
+1996)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>828</td>
+<td><strong>A datatype can draw itself in 2.5D and 3D</strong>: a method
+the Room (798) and Space (800) ask of every file type, a sprite for 2.5D
+and a shape for 3D, in <code>neo-25dgui.library</code> and
+<code>neo-3dgui.library</code> (alias
+<code>iff25-3Dobject.library</code>); Neo DOS
+<code>ROOM FOCUS &lt;topic&gt;</code></td>
+<td>Datatypes (AmigaOS 3.0, 1992); File System Navigator (SGI, IRIX,
+1992)</td>
+<td>1.5 pm</td>
+<td>planned for 1.2, after 796 and 799</td>
+</tr>
+<tr class="odd">
+<td>829</td>
+<td><strong><code>neo-newton.library</code></strong> (alias
+<code>newton.library</code>): Rapier physics, 2D first then 3D; force
+layout for maps, soft window and icon motion per effects profile,
+"magnetic" pull of a suggested link, Neo BASIC <code>GRAVITY</code> and
+<code>BOUNCE</code>; never moves your things by itself</td>
+<td>Box2D (Erin Catto, 2007); Fruchterman-Reingold layout (1991); Rapier
+(Dimforge, Rust, 2020)</td>
+<td>2 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>830</td>
+<td><strong>Motto and promo</strong> "Learns with you, not for you" with
+"OS with a human face", "Grows with you" and "Made to measure": page in
+SR and EN, video only at a milestone</td>
+<td>/</td>
+<td>0.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>831</td>
+<td><strong>Brain SDK</strong>: docs and examples for every library in
+this block, each with a Neo DOS and Neo BASIC twin and callable as a
+Task (791)</td>
+<td>AmigaOS ROM Kernel Reference Manual (Commodore, 1985 onward)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 816 to 831</strong> (821 is in group 2)</td>
+<td></td>
+<td><strong>33 pm</strong>: 1.0 = 1.5; 1.1 = 28.5; 1.2 = 3</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the Brain speaks and remembers Latin and Cyrillic; a
+calendar of Serbian Orthodox and state holidays as ICS also goes to the
+phone; NeoGenie has examples from the Serbian school curriculum;
+<em>Tesla mode</em> in 3D: "see the machine before you build it".</p>
+<h3
+id="versions-11-and-12-retro-but-future-ready-advanced-hardware-as-part-of-bigger-features-steps-832-to-840">Versions
+1.1 and 1.2: Retro but future ready, advanced hardware as part of bigger
+features (steps 832 to 840)</h3>
+<p>The owner adopted the motto <em>Retro but future ready</em> and said
+<strong>"Da"</strong> to these steps (16 and 17 December 2026). Full
+description, the four rules and the decisions: <a
+href="FUTURE-READY.html">FUTURE-READY.md</a>. Docs only, nothing is coded.
+<strong>Everything works without advanced hardware</strong>; you see
+which chip works and can switch each one off; the Neural API is local
+and has no network permission; the Brain sends nothing off the device;
+no cloud AI from any company. Decisions taken with the "Da", as
+proposed: friendly chip names with the real name beside each
+(<em>Neuron: Intel AI Boost</em>); neural features off by default; the
+Serbian motto line <em>Retro, ali spreman za budućnost</em>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>832</td>
+<td><strong>Chips page</strong> <em>Ko radi šta / Who does what</em>:
+every unit (cores, vectors, GPU, video engine, NPU, DSP, TPM, server
+engines) with live load, the job it runs, a measured score (662) and
+<em>Off / Auto</em>; master switch <em>Processor only</em>; a small chip
+light on the Bar while an extra unit works. Settings › This computer ›
+Chips (pull-down Settings › Chips); Neo DOS <code>CHIPS</code>,
+<code>CHIPS OFF NPU</code></td>
+<td>Amiga custom chips Agnus, Denise and Paula (Commodore, 1985) and the
+drive light; Windows Task Manager GPU graph (Microsoft, 2017) and NPU
+graph (2024); Activity Monitor GPU History (Apple, macOS)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>833</td>
+<td><strong><code>neo-accel.library</code> and
+<code>ACCEL:</code></strong>: one call <em>do this job</em> (decode,
+encode, compress, hash, encrypt, infer, draw), picks the unit by profile
+(<em>Quiet</em>, <em>Fast</em>, <em>Battery</em>), always falls back to
+the processor; accelerator drivers in <code>DEVS:</code> like any other
+driver (modularity rule)</td>
+<td>AHI (Martin Blom, Amiga, 1996) and Picasso96 (Amiga, 1996),
+retargetable by design; OpenCL (Khronos, 2009); oneAPI (Intel,
+2019)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>834</td>
+<td><strong>Neural API <code>neo-neural.library</code></strong>: back
+ends ONNX Runtime, OpenVINO and llama.cpp (Vulkan), models as packages
+in <code>LIBS:models/</code> with licence and size shown; no network
+capability; the jobs in 4.2 in existing programs; the Neo Assistant
+(668) uses the same library</td>
+<td>Core ML (Apple, iOS, 2017); Android NNAPI (Google, 2017); Windows ML
+(Microsoft, 2018); Argos Translate (2020)</td>
+<td>4 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>835</td>
+<td><strong>The Brain on the quiet unit</strong>: Brain and DreamCatcher
+jobs on NPU, then small cores, idle and mains power only, pause for
+games and battery; the Chips page says <em>Brain works on:
+Neuron</em></td>
+<td>the Amiga Copper working beside the 68000 (1985); Photos analysis
+while charging (Apple, iOS 10, 2016)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1 (after 816)</td>
+</tr>
+<tr class="odd">
+<td>836</td>
+<td><strong>System offload</strong>: Strongroom and disk encryption on
+AES units, Time Traveller and Crunch checksums on SHA and CRC32C, Crunch
+on Intel QAT where present, big Cabinet copies on DSA (Xeon only),
+thumbnails on the video engine, game asset decompression on the GPU</td>
+<td>the Amiga Blitter (1985); Intel QuickAssist (Intel, <strong>year to
+be checked</strong>); DirectStorage GPU decompression (Microsoft,
+2022)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>837</td>
+<td><strong>What your processor can do, in plain words</strong>: About ›
+This computer › <em>Abilities</em> lists each instruction family as a
+sentence (<em>Encryption: in hardware, AES-NI</em>) and where the system
+uses it; Neo DOS <code>CPU CAN</code>; builds on 633 and 659, adds
+crypto, CRC, GFNI, BMI2, AMX and Arm crypto</td>
+<td>SetPatch and the 68881 check (Commodore, AmigaOS, 1985 to 1990);
+CPU-Z (CPUID, 2000)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>838</td>
+<td><strong>3D when the hardware can</strong>: the class table in 4.1,
+<em>Try 3D</em> with measured frames, step-down watchdog, optional
+ray-traced light on class 3; on top of 796, 799, 800</td>
+<td>File System Navigator (SGI, IRIX, 1992); Project Looking Glass (Sun,
+2004); BumpTop (2009); the Compiz cube (Linux, 2006)</td>
+<td>3 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td>839</td>
+<td><strong>Physics and 3D sound on the chip</strong>:
+<code>neo-newton</code> (829) on GPU compute, <code>neo-3dsound</code>
+(797) on the sound DSP where present, both with the same processor
+result</td>
+<td>PhysX (Ageia, 2006); A3D (Aureal, 1997); EAX (Creative, 1998)</td>
+<td>2 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td>840</td>
+<td><strong>Motto in the product and in promo</strong>: <em>Retro but
+future ready</em> on the splash screen, in About and the brochure; HTML
+demo of the Chips page and a short video (render at a milestone)</td>
+<td>/</td>
+<td>1 pm</td>
+<td>planned, with 832</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 832 to 840</strong></td>
+<td></td>
+<td><strong>about 20 pm</strong>: 1.1 = 15.5; 1.2 = 4.5</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the chip nicknames from the Neo-Amiga concept (Neuron,
+Zrak, Orfej, Kurir, Kopernik); every neural model is tested in Serbian
+Latin and Cyrillic first; Mihajlo Pupin in the help of the Chips
+page.</p>
+<h3
+id="versions-10-11-and-12-closing-the-gaps-of-the-programs-we-ship-steps-841-to-851">Versions
+1.0, 1.1 and 1.2: closing the gaps of the programs we ship (steps 841 to
+851)</h3>
+<p>The owner asked how to improve on the weak points of GIMP, Inkscape
+and Kdenlive against Photoshop, Illustrator, Premiere Pro and DaVinci
+Resolve, and said <strong>"Da"</strong> (17 December 2026). Full
+analysis, honest limits and sources: <a
+href="APP-GAPS.html">APP-GAPS.md</a>. Docs only, nothing is coded.
+Features go into NeoPhoto, NeoFilm, Album and Quill, no new programs.
+<strong>Steps 841 and 845 belong to group 2</strong>, next to step 727.
+Decisions taken with the "Da", as proposed: darktable as the RAW room
+with ART as the fallback; Natron as an optional pro package, Blender
+later; test PDFs go to a Serbian print shop only when the owner names
+one and says so.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>841</td>
+<td><em>Smart repair</em> without AI in NeoPhoto (Resynthesizer, G'MIC),
+Filters › Smart repair</td>
+<td>Resynthesizer (2000); Content-Aware Fill (2010)</td>
+<td>0.6 pm</td>
+<td>planned for 1.0, with 727</td>
+</tr>
+<tr class="even">
+<td>842</td>
+<td><em>Develop RAW</em>: darktable as NeoPhoto's RAW room, RAW
+thumbnails in Album (LibRaw), File › Develop RAW</td>
+<td>Lightroom (2007); darktable (2009)</td>
+<td>1.2 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>843</td>
+<td><code>neo-print.library</code> (CapyPDF + LittleCMS): PDF/X-4 and
+CMYK TIFF from NeoPhoto, Quill and Album, print shop presets, File ›
+Prepare for print; Neo DOS <code>PRINTREADY</code></td>
+<td>PDF/X (2001); Scribus (2003)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>844</td>
+<td>Typography: OpenType feature preview, text language <code>sr</code>
+set by itself, correct Serbian italics in every program, fixes to the
+authors</td>
+<td>OpenType (1996); Font Book (2003)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>845</td>
+<td>Neo speed profiles for GIMP, Inkscape and Kdenlive by RAM, cores and
+GPU class, measured with <code>BENCH</code>; <em>Quick view</em> for a
+large canvas</td>
+<td>Photoshop Performance prefs (Adobe)</td>
+<td>0.8 pm</td>
+<td><strong>first part done 17 December 2026</strong>
+(<code>BENCH APPS</code>: Light, Normal or Strong profile from RAM,
+cores and GPU class with the settings for GIMP, Inkscape and Kdenlive,
+<code>BENCH APPS SAVE</code> keeps it in ENVARC:appspeed; written into
+the programs with step 727)</td>
+</tr>
+<tr class="even">
+<td>846</td>
+<td>Local AI in NeoPhoto and NeoFilm: object and background removal,
+upscaling, subtitles from speech (Whisper, Kdenlive already has it); all
+off until you turn it on; generative fill in 1.2</td>
+<td>Core ML (2017); LaMa (2021)</td>
+<td>3 pm</td>
+<td>planned for 1.1, generative fill in 1.2</td>
+</tr>
+<tr class="odd">
+<td>847</td>
+<td><em>Colour</em> workspace in NeoFilm: scopes, curves, 3D LUTs, an
+open LUT pack and <em>Belgrade '85</em>; 10-bit when it arrives</td>
+<td>DaVinci Resolve (2004)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>848</td>
+<td>Motion graphics: Glaxnimate in NeoFilm, Serbian title templates;
+Natron as an optional pro package</td>
+<td>After Effects (1993)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>849</td>
+<td>Shared libraries of colours, symbols, brushes and fonts
+(<code>WORK:Libraries/</code>), Syncthing between your computers</td>
+<td>CC Libraries (2014)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>850</td>
+<td><em>Coming from Adobe</em>: shortcuts, menu glossary, import of PSD,
+AI/PDF and edits (OpenTimelineIO); pages in COMING-FROM</td>
+<td>OpenTimelineIO (2017)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>851</td>
+<td>A gap table per release: after every new GIMP, Inkscape and Kdenlive
+(732) this page is refreshed, fixes go to the authors (787, 788)</td>
+<td>—</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 841 to 851</strong> (841 and 845 are in group 2)</td>
+<td></td>
+<td><strong>about 17 pm</strong>: 1.0 = 1.4; 1.1 = 14.2; 1.2 = 1.5
+(generative fill, part of 846)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: correct Serbian Cyrillic italics (OpenType
+<code>locl</code>) in every program; print shop presets for Serbia
+(FOGRA39, PDF/X-4, Cyrillic fonts embedded); NeoFilm title templates
+<em>News</em>, <em>Wedding</em>, <em>Slava</em>, <em>School show</em>;
+the open LUT pack <em>Belgrade '85</em>.</p>
+<h3
+id="versions-10-and-11-neo-guide-wizards-and-shared-libraries-steps-852-to-866">Versions
+1.0 and 1.1: Neo Guide (wizards) and shared libraries (steps 852 to
+866)</h3>
+<p>The owner asked (16 December 2026) about wizards <em>"but not just
+for lamers"</em> and about shared libraries, and adopted everything on
+the card (17 December 2026, <em>"Yes, all"</em>). Full description, what
+we already have and the answer on whether libraries save memory: <a
+href="WIZARDS.html">WIZARDS.md</a>. Documentation only, nothing is coded.
+The Guide is not a new app: the <code>neo-guide.library</code> engine
+and a readable <code>.guide</code> file are used by existing programs
+(the Installer first, 229 to 232). Until the move to Genode the
+libraries are written "library-shaped" (same API, linked statically) and
+become real <code>.library</code> files after it (decision B of 11
+December), so nothing duplicates the Neo BOOPSI decision.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>852</td>
+<td><strong>Guide engine</strong> <code>neo-guide.library</code> (alias
+<code>wizard.library</code>): one look for all guides (steps, Back and
+Next, input checks, live Cyrillic and Latin through Neo BOOPSI layout);
+<strong>Tools › Guides…</strong> in every program, a <em>Guide me</em>
+button in each Prefs hub; the Installer moves onto the engine. Neo DOS
+<code>WIZARD &lt;name&gt;</code> (SR <code>VODIC</code>)</td>
+<td>Amiga Installer (Sylvan Technical Arts and Commodore, AmigaOS 2.1,
+1992); wizards (Microsoft, Windows 95, 1995)</td>
+<td>1 pm</td>
+<td><strong>done 17 December 2026</strong> (first part: the engine in
+Neo DOS, <code>WIZARD</code>/<code>VODIC</code>, four built-in guides
+and <code>DH0:guides/</code>, Tools › Guides…; the Neo Kit window comes
+with 617 to 619)</td>
+</tr>
+<tr class="even">
+<td>853</td>
+<td><strong>Three levels, one guide</strong>: <em>Guide me</em>, <em>Ask
+only what matters</em>, <em>Expert</em> (everything on one page as a
+form); kept in <code>ENVARC:</code>.
+<code>WIZARD wifi LEVEL=EXPERT</code></td>
+<td>Installer levels Novice, Average, Expert (Amiga, 1992)</td>
+<td>0.5 pm</td>
+<td><strong>done 17 December 2026</strong> (`LEVEL=GUIDE</td>
+</tr>
+<tr class="odd">
+<td>854</td>
+<td><strong>Dry run and plan in sentences</strong> in every guide: a
+<em>Try</em> button beside <em>Finish</em>; generalises
+<code>INSTALL PLAN</code> (231). <code>WIZARD … PRETEND</code></td>
+<td>Installer "Pretend to install" (Amiga, 1992)</td>
+<td>0.5 pm</td>
+<td><strong>done 17 December 2026</strong> (plan in sentences before
+every run, <code>PRETEND</code>)</td>
+</tr>
+<tr class="even">
+<td>855</td>
+<td><strong>Show as script and answers in advance</strong>: <em>Show as
+Neo DOS</em> at the end; <em>Save answers</em> to an
+<code>.answers</code> file, so the same guide runs with no questions on
+many PCs. <code>WIZARD … ANSWERS=&lt;file&gt;</code></td>
+<td>Installer log (Amiga, 1992); unattend file (Microsoft, Windows, 1995
+on); Script button (Microsoft, SQL Server Management Studio, 2005)</td>
+<td>1 pm</td>
+<td><strong>done 17 December 2026</strong> (<code>SCRIPT</code> shows
+the Neo DOS commands, also with every dry run;
+<code>SAVE=&lt;file&gt;</code> writes the answers,
+<code>ANSWERS=&lt;file&gt;</code> runs the guide with no questions)</td>
+</tr>
+<tr class="odd">
+<td>856</td>
+<td><strong>Invisible wizard</strong>: before each step it asks
+<code>neo-hw</code> and ENV, skips what it knows and shows it greyed
+("Already known: …"); if it knows everything, the guide is just a
+confirmation</td>
+<td>Setup Assistant (Apple, Mac OS X, 2001)</td>
+<td>1 pm</td>
+<td><strong>done 17 December 2026</strong> (first part, moved forward
+from 1.1: <code>known=</code> ENV and <code>hw=</code> neo-hw answers
+are not asked, shown as <em>already known</em>; <code>ALL</code> asks
+anyway)</td>
+</tr>
+<tr class="even">
+<td>857</td>
+<td><strong>Resume and undo</strong>: a guide survives a restart (state
+saving, 697) and keeps an undo record like the Installer.
+<code>WIZARD RESUME</code>, <code>WIZARD UNDO</code></td>
+<td>our Installer (232); Time Machine (Apple, Mac OS X, 2007)</td>
+<td>0.75 pm</td>
+<td><strong>done 17 December 2026</strong> (moved forward from 1.1:
+<code>WIZARD RESUME</code> from <code>DH0:wizard/resume</code>, also
+after a restart; <code>WIZARD UNDO</code> from the last guide's undo
+record)</td>
+</tr>
+<tr class="odd">
+<td>858</td>
+<td><strong>A guide from what I did</strong>: a <em>Save as guide</em>
+button in <em>Watch me</em> (240).
+<code>WIZARD MAKE FROM=&lt;recording&gt;</code></td>
+<td>Automator (Apple, Mac OS X, 2005)</td>
+<td>0.75 pm</td>
+<td><strong>done 17 December 2026</strong> (first part, moved forward
+from 1.1: `WIZARD MAKE FROM=&lt;script</td>
+</tr>
+<tr class="even">
+<td>859</td>
+<td><strong><code>neo-dos.library</code></strong> (alias
+<code>dos.library</code>): template arguments, assigns, paths,
+<code>#?</code> and the same error messages for every program</td>
+<td>dos.library (AmigaOS 1.0, 1985; ReadArgs in 2.0, 1990)</td>
+<td>1.25 pm</td>
+<td><strong>done 17 December 2026</strong> (first part:
+<code>user/neo-dos</code>, ReadArgs templates, <code>#?</code> patterns
+in DIR and the rest, paths, numbered errors; WIZARD and HW use it,
+<code>&lt;COMMAND&gt; ?</code>; other commands move onto it one by
+one)</td>
+</tr>
+<tr class="odd">
+<td>860</td>
+<td><strong><code>neo-hw.library</code></strong> (alias
+<code>hardware.library</code>): one live device list with changes (USB,
+Wi-Fi, screen); <code>HWCHECK</code> (229) and
+<code>sensors.library</code> (778) become parts of it; Prefs › Devices.
+Neo DOS <code>HW LIST</code>, <code>HW WATCH</code></td>
+<td>expansion.library (Amiga, 1985); IOKit (Apple, Mac OS X, 2001); udev
+(Linux, 2003)</td>
+<td>1.25 pm</td>
+<td><strong>done 17 December 2026</strong> (first part:
+<code>user/neo-hw</code>, <code>HW</code>,
+<code>HW &lt;class&gt;</code>, <code>HW WATCH</code>,
+<code>HW SENSORS</code>, Settings › Devices; Wi-Fi and screen changes
+come with their drivers)</td>
+</tr>
+<tr class="even">
+<td>861</td>
+<td><strong><code>LIBSTAT</code> and Prefs › Libraries</strong>: which
+library, version, how many programs use it and how much memory it
+shares; measures the gain instead of assuming it</td>
+<td>Avail and Version (AmigaDOS, 1985)</td>
+<td>0.5 pm</td>
+<td><strong>done 17 December 2026</strong> (first part: LIBSTAT; the
+Prefs window comes with the Neo Kit window)</td>
+</tr>
+<tr class="odd">
+<td>862</td>
+<td><strong><code>neo-look.library</code></strong> (alias
+<code>theme.library</code>): colours, theme sounds, resident, progress
+bar and effects by GPU class through one API; the Theme SDK (1.1) sits
+on it</td>
+<td>MUI Prefs (Amiga, 1993); Kaleidoscope (Mac, 1997)</td>
+<td>1.5 pm</td>
+<td><strong>done 17 December 2026</strong> (first part, moved forward
+from 1.1: <code>user/neo-look</code>, the eight looks' numbers, words,
+colours, resident, progress bar, theme sounds and effects by GPU class;
+the desk and Neo DOS use it; <code>LOOK</code>; the Theme SDK sits on it
+in 1.1)</td>
+</tr>
+<tr class="even">
+<td>863</td>
+<td><strong><code>neo-locale.library</code></strong> (alias
+<code>locale.library</code>): catalogs, Cyrillic and Latin, grammatical
+cases, dates; the Language SDK (1.1) sits on it</td>
+<td>locale.library (AmigaOS 2.1, 1992)</td>
+<td>1.25 pm</td>
+<td><strong>done 17 December 2026</strong> (first part, moved forward
+from 1.1: <code>user/neo-locale</code>, Serbian three plural forms,
+seven cases for -a and consonant words, dates in Latin, Cyrillic and
+English, catalogs; <code>LOCALE</code>)</td>
+</tr>
+<tr class="odd">
+<td>864</td>
+<td><strong><code>neo-lux.library</code></strong> (alias
+<code>rexxsyslib.library</code>): a program declares its actions (name,
+parameters, SR and EN description), and Neo DOS, Neo BASIC, the Guide
+and Task (791) call them the same way; over the Lux ports (239)</td>
+<td>ARexx ports (William Hawes, Amiga, 1987); App Intents (Apple, iOS,
+2022)</td>
+<td>1.25 pm</td>
+<td><strong>done 17 December 2026</strong> (first part, moved forward
+from 1.1: <code>user/neo-lux</code>, 14 actions of 7 programs,
+<code>LUX</code>, <code>DO LUX</code> in guides; they go to the Lux
+ports when step 239 is written)</td>
+</tr>
+<tr class="even">
+<td>865</td>
+<td><strong><code>neo-basic.library</code></strong> (alias
+<code>neobasic.library</code>): embedded Neo BASIC, so any program can
+have macros</td>
+<td>rexxsyslib.library (ARexx, Amiga, 1987); VBA (Microsoft, 1993)</td>
+<td>2 pm</td>
+<td><strong>done 17 December 2026</strong> (first part, moved forward
+from 1.1: <code>user/neo-basic</code>, PRINT, LET, IF, GOTO, GOSUB,
+FOR/NEXT, string and number functions, <code>DOS "…"</code> and
+<code>LUX "…"</code> inside a program; <code>BASIC &lt;file&gt;</code>
+and <code>BASIC &lt;statements&gt;</code> in Neo DOS; the Neo BASIC IDE
+stays for later)</td>
+</tr>
+<tr class="odd">
+<td>866</td>
+<td><strong>Catalogs from the GUI file and a window editor</strong>
+(addition to option D, Application SDK): <code>.neoui</code> and
+<code>.guide</code> generate SR Latin, SR Cyrillic and EN catalogs; a
+window editor with preview inside an existing program (Neo BASIC IDE),
+not a new app</td>
+<td>wizard.library and StormWizard (HAAGE &amp; PARTNER, Amiga, 1996 to
+1998)</td>
+<td>2 pm</td>
+<td><strong>catalogs done 17 December 2026</strong>
+(<code>WIZARD CATALOG &lt;guide&gt;</code> writes SR Latin, SR Cyrillic
+and EN catalogs in DH0:catalogs/,
+<code>LOCALE CATALOG &lt;guide&gt;.&lt;tongue&gt; &lt;key&gt;</code>
+reads them); the window editor waits for the Neo BASIC IDE and
+<code>.neoui</code> files</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 852 to 866</strong></td>
+<td></td>
+<td><strong>16.5 pm</strong>: 1.0 = 6; 1.1 = 10.5</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: Dijana leads through the steps in Serbian, Latin or
+Cyrillic; a Serbian school sets up a whole classroom with one answers
+file, no commands needed; a grandchild turns a <em>Watch me</em>
+recording into a guide for grandma, "How to send a photo".</p>
+<h3
+id="versions-10-11-and-12-topics-that-had-no-step-steps-867-to-877">Versions
+1.0, 1.1 and 1.2: topics that had no step (steps 867 to 877)</h3>
+<p>An audit on 17 December 2026 found topics that had been talked about
+but had no roadmap step, or only part of one. The owner answered
+<em>"Add all"</em> (17 December 2026). Documentation only, nothing is
+coded. No new programs: the audio editor is a mode of Gramophone, the
+drum machine and bass line live in its Production mode, discs go through
+Cabinet, Cinema and a file system handler in <code>DEVS:</code>, samples
+behind the logical name <code>SAMPLES:</code>. Every new function gets
+its place in the start menu or a menu of an existing program and an item
+in the pull-down menu. The browser name is decided (17 December 2026):
+<strong>Voyager</strong> in English, <strong>Putnik</strong> in Serbian,
+inspired by Voyager (Amiga, 1997), see <a
+href="BROWSER.html">BROWSER.md</a>; it is a name, not a step. The
+"millionaires" easter egg is not a step: it waits for the owner to
+confirm its text.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>867</td>
+<td><strong>Wave (Talas), the audio editor as Gramophone's Edit
+mode</strong> (beside Library, Production and Disc), not a new program:
+waveform and spectrum, cut, copy, paste, fades, normalise, noise
+reduction, LV2 and LADSPA effects, batch processing, undo history, plus
+the smart tools of Cool Edit, WaveLab and Sound Forge (live effect
+preview, background work, zero-crossing cuts, markers and regions,
+spectral repair, restoration, loudness to EBU R128, mastering chain,
+batch, montage to disc, macros; all four Gramophone modes share files
+without copies; what we take and what we skip: <a
+href="MUSIC.html">MUSIC.md</a>, M10); opens and saves WAV, FLAC, OGG, MP3,
+AIFF and Amiga 8SVX; right click on a sound file › <em>Edit in
+Wave</em>; pull-down Gramophone › Mode › Edit. Neo DOS
+<code>WAVE &lt;file&gt;</code> (SR <code>TALAS</code>). <strong>Upstream
+rule as for GIMP, Inkscape and Kdenlive</strong> (787, 788): Neo add-ons
+for Audacity first, then patches to Audacity, a fork only if refused (<a
+href="UPSTREAM.html">UPSTREAM.md</a>)</td>
+<td>Audacity (Dominic Mazzoni and Roger Dannenberg, 2000); AudioMaster
+(Aegis, Amiga, 1987, to be checked); Sound Forge (Sonic Foundry,
+Windows, 1993); Cool Edit (Syntrillium, Windows, 1996, to be checked);
+WaveLab (Steinberg, Windows, 1995)</td>
+<td>3.5 pm (core 2 in 1.0, smart tools 1.5 in 1.1)</td>
+<td><strong>first part done 17 December 2026</strong>
+(<code>user/neo-wave</code>, Neo DOS
+<code>TALAS</code>/<code>WAVE</code>: WAV in and out, view, play through
+hardware call 40, cut, keep, silence, fades with three curves, gain,
+normalise, reverse, echo, trim, undo, zero-crossing cuts; the Audacity
+engine, the window and the other formats come with the Linux box)</td>
+</tr>
+<tr class="even">
+<td>868</td>
+<td><strong>Sound cards view and test</strong>: Settings › Sound ›
+<em>Cards</em> lists every card (built-in HDA, USB, HDMI and
+DisplayPort, FireWire, Bluetooth) with chip, codec, driver, rates,
+channels and latency; a test per channel (left, right, 5.1, 7.1), a
+microphone meter, a loopback test and <em>Why no sound?</em> checks in
+words (HDA "no codec", USB sound of step 689). Neo DOS
+<code>SOUND CARDS</code>, <code>SOUND TEST</code></td>
+<td>AHI Prefs (Martin Blom, Amiga, 1996); speaker-test (ALSA, Linux,
+2000s); Sound control panel (Microsoft, Windows 95, 1995)</td>
+<td>1 pm</td>
+<td>planned for 1.0, with 331 and 689</td>
+</tr>
+<tr class="odd">
+<td>869</td>
+<td><strong>DVD and Blu-ray writing through the file system and images
+both ways</strong>: a <code>UDF:</code> handler in <code>DEVS:</code>
+mounts a DVD±RW or BD-RE like a stick (UDF packet writing, copy and
+delete like on any disk); write an ISO or IMG to a disc and read a disc
+back to ISO or IMG, checked with SHA-256; in Cabinet right click ›
+<em>Burn to disc</em> and <em>Save disc as image</em>. Neo DOS
+<code>DISC BURN</code>, <code>DISC IMAGE</code>,
+<code>DISC ERASE</code>. Everything free software can do (the owner,
+<em>"everything that is possible"</em>): CD-RW, DVD-RAM, BD-R as a file
+system (UDF 2.60 pseudo-overwrite), BD-XL, M-DISC, error-correction
+protection, disc health check, gapless audio CD with CD-Text, all common
+image formats with <code>DISC CONVERT</code>. Builds on the read-only
+ISO 9660 and UDF of step 343, image mounting of 215 and the backup
+burning of 362; details and open questions: <a
+href="DISCS.html">DISCS.md</a></td>
+<td>DirectCD (Adaptec, Windows, 1990s); Toast (Astarte and Roxio, Mac,
+1990s); growisofs and K3b (Linux, 2000s); dvdisaster (Carsten Gnörlich,
+Linux, 2004, to be checked)</td>
+<td>4 pm</td>
+<td>planned for 1.1; first part coded 17 December 2026:
+<code>DISC IMAGE</code>, <code>CONVERT</code>, <code>CHECK</code>,
+<code>LIST</code> (no burner yet)</td>
+</tr>
+<tr class="even">
+<td>870</td>
+<td><strong>DVD and Blu-ray playback in Cinema</strong>: discs and disc
+images with menus, chapters, audio tracks and subtitles (libdvdnav,
+libbluray); the Disc mode look of Gramophone. Neo ships <strong>no AACS
+keys and no copy protection breaking</strong>: unprotected discs and
+your own discs play, a protected disc gets an honest message. Also:
+AVCHD, VCD, SVCD, DVD-Audio without encryption, HDR10 from your own UHD
+discs, resume per disc; NeoFilm › Export › <em>Disc</em> makes a
+DVD-Video, Blu-ray or AVCHD disc with menus (dvdauthor, tsMuxeR);
+<em>Save disc as video</em> copies your own unprotected discs to MKV;
+legal limits stay open questions A and G in <a
+href="DISCS.html">DISCS.md</a></td>
+<td>VLC (VideoLAN, 2001); CDTV and CD32 players (Commodore, Amiga, 1991
+and 1993); DVDStyler (Linux and Windows, 2000s, to be checked)</td>
+<td>3.5 pm</td>
+<td>planned for 1.1, after 869; first part coded 17 December 2026:
+<code>DISC INFO</code> names DVD-Video titles and chapters, Blu-ray,
+AACS, VCD, AVCHD (no playback yet)</td>
+</tr>
+<tr class="odd">
+<td>871</td>
+<td><strong>808-style drum machine and 303-style bass line in Gramophone
+Production</strong>: open clones synthesised from scratch (no Roland
+samples, no Roland names in the product), step sequencer with accent and
+slide, MIDI sync with the tracker and the beatmaker; proposed names
+<em>Ritam 8</em> and <em>Kiselina 3</em> (to be confirmed)</td>
+<td>Roland TR-808 (1980) and TB-303 (1981); Open303 (Robin Schmidt,
+2009, to be checked); x0xb0x (open hardware, 2004, to be checked)</td>
+<td>2 pm</td>
+<td><strong>first part done 17 December 2026</strong> (moved forward
+from 1.1: <code>RITAM</code> Ritam 8 with eight voices and patterns,
+<code>KISELINA</code> Kiselina 3 with accent and slide, both made from
+nothing in <code>neo-wave.library</code>; names are working names; MIDI
+sync and the window come with Production)</td>
+</tr>
+<tr class="even">
+<td>872</td>
+<td><strong>Sample pack for rap and reggae</strong>: only CC0 and CC-BY
+sounds with a credits file (drums, bass, dub sirens, melodica, horns,
+scratches, shouts in Serbian recorded for Neo), behind the logical name
+<code>SAMPLES:</code>; the optional Root Sounds pack (LTDFM) sits beside
+it; Gramophone › Production › <em>Samples</em> and Neo DOS
+<code>SAMPLES LIST</code></td>
+<td>Freesound (Music Technology Group, 2005); Amiga ST-01 sample disks
+for ProTracker (1987 onward, to be checked)</td>
+<td>1 pm</td>
+<td><strong>first part done 17 December 2026</strong> (moved forward
+from 1.1: <code>SAMPLES:</code> with twelve CC0 sounds made by Ritam 8
+and Kiselina 3, CREDITS.txt, `SAMPLES LIST</td>
+</tr>
+<tr class="odd">
+<td>873</td>
+<td><strong>A phone as the ARM tester, without flashing</strong>: the
+Neo ARM image runs in QEMU inside Termux on an ordinary Android phone
+(no root, no unlocking, nothing written to the phone's system); a script
+and a page in REAL-PC-TEST; a report goes back the same way as from a PC
+tester. Target phones from the owner's list (for example Nothing Phone
+2a, Redmi Turbo 5 Max)</td>
+<td>Limbo PC Emulator (Android, 2012, to be checked); Termux (Fredrik
+Fornwall, Android, 2015); UTM SE (iOS, 2023)</td>
+<td>1.5 pm</td>
+<td><strong>done 17 December 2026</strong> (moved forward from 1.2:
+<code>scripts/make-arm-package.sh</code> makes the ARM zip with
+SHA256SUMS, <code>start-neo-arm.sh</code> checks QEMU and the sums and
+keeps neo-arm-report.txt with the phone model; test page in REAL-PC-TEST
+4bd and in the package)</td>
+</tr>
+<tr class="even">
+<td>874</td>
+<td><strong>The Android room</strong>: Android apps in a room of the
+Linux box through Waydroid with microG instead of Google services; apps
+open in Neo windows, files through a shared <code>ANDROID:</code>
+folder; installing from F-Droid; Settings › Rooms › Android. x86_64
+first</td>
+<td>Waydroid (2021); microG (Marvin Wißfeld, 2012); Anbox (2017)</td>
+<td>6 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>875</td>
+<td><strong>Goodbye screens on shutdown</strong>: <em>"Dijana is sad to
+see you go"</em> (SR <em>„Dijani je žao što odlaziš"</em>) on Shut down
+and <em>"Good night"</em> (<em>„Laku noć"</em>) on Good night, in every
+look, two seconds, any key skips them, off in Settings › Look ›
+<em>Goodbye screens</em>; Dijana curls up as in <a
+href="MASCOT.html">MASCOT.md</a></td>
+<td>"It's now safe to turn off your computer" (Microsoft, Windows 95,
+1995); Amiga Kickstart hand (Commodore, 1985)</td>
+<td>0.5 pm</td>
+<td>planned for 1.0, group 4</td>
+</tr>
+<tr class="even">
+<td>876</td>
+<td><strong>Homage to Voyager in the browser</strong> (the owner, 17
+December 2026: Voyager in English, Putnik in Serbian): a spinning
+platinum ball in the toolbar while a page loads, Help › About Voyager
+with the name's origin and <em>in memory of Oliver Wagner, with thanks
+to David Gerber</em>; see <a href="BROWSER.html">BROWSER.md</a> section
+6</td>
+<td>Voyager (Oliver Wagner and David Gerber, VaporWare, Amiga, 1995;
+animated logo, to be checked)</td>
+<td>0.25 pm</td>
+<td>planned for 1.0, with 700 to 703; first part coded 17 December 2026:
+<code>VOYAGER</code> About and the platinum ball (the toolbar waits for
+the Browser)</td>
+</tr>
+<tr class="odd">
+<td>877</td>
+<td><strong>Retro view in Voyager</strong>: per tab, the page as a 1997
+to 2003 browser drew it (HTML 3.2 and 4, CSS 1 and 2, no JavaScript by
+default, Topaz fonts, optional 256 colours), a <em>Wayback Machine</em>
+button, also a light mode for weak PCs; NetSurf core as a small third
+engine; Voyager's GPL source (zapek/Voyager, amigazen/Voyager) only as a
+reference. Neo DOS <code>VOYAGER RETRO &lt;address&gt;</code></td>
+<td>Voyager (Amiga, 1995 to 2002); AWeb (Amiga, 1996); NetSurf (RISC OS,
+2002); Wayback Machine (Internet Archive, 2001)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 867 to 877</strong></td>
+<td></td>
+<td><strong>25.75 pm</strong>: 1.0 = 3.75 (867 core, 868, 875, 876); 1.1
+= 20.5 (867 smart tools, 869 to 872, 874, 877); 1.2 = 1.5 (873)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the audio editor and the samples speak Serbian in
+Latin and Cyrillic, with shouts recorded in Serbian; the drum machine
+has a <em>kolo</em> and a <em>čoček</em> pattern (7/8, 9/8) beside the
+4/4 rap and the one drop; <em>"Laku noć"</em> on shutdown follows the
+Yugonostalgia look's <em>"Kraj programa"</em>; the phone test means a
+Serbian tester with only a phone can still help.</p>
+<h3
+id="versions-10-and-11-packages-by-group-treasury-as-a-shelf-generations-of-programs-steps-878-to-884">Versions
+1.0 and 1.1: packages by group, Treasury as a shelf, generations of
+programs (steps 878 to 884)</h3>
+<p>The owner asked (17 December 2026) what else Neo can take from NixOS,
+and for an installer by bigger packs (programs, games, classroom) with
+one-click adding later, like on Steam; he adopted all seven proposals
+the same day (<em>"Yes, all"</em>). Full text, what we already have (Neo
+Recipe 358, 277 and 278, Renewal A/B, Starter Pack 244) and what we do
+not take: <a href="NIXOS.html">NIXOS.md</a>. Documentation only, nothing
+is coded; everything goes into programs Neo already has.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>878</td>
+<td><strong>Installer screen <em>What to install</em></strong>: groups
+Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music,
+Develop with sizes; <em>Lite</em>, <em>Everything</em>, <em>My
+choice</em>; same groups as the Starter Pack (244).
+<code>INSTALL GROUPS</code></td>
+<td>NixOS (2003/2006); MorphOS Chrysalis</td>
+<td>1 pm</td>
+<td><strong>done 17 December 2026</strong> (<code>INSTALL GROUPS</code>:
+eight groups with planned sizes, <em>Lite</em>, <em>Everything</em>,
+<em>My choice</em>, kept in ENVARC:installgroups, in the install plan
+and the install guide; the packages of the other groups come with the
+Treasury, 879)</td>
+</tr>
+<tr class="even">
+<td>879</td>
+<td><strong>Treasury as a shelf</strong>: <em>Installed</em> or
+<em>Add</em>, <em>Add</em> and <em>Remove</em> in one click, background
+downloads with the look's progress bar, clean removal, packs without the
+internet from USB or the ISO</td>
+<td>Steam library (Valve, 2003)</td>
+<td>2 pm</td>
+<td>planned for 1.0</td>
+</tr>
+<tr class="odd">
+<td>880</td>
+<td><strong>Generations of programs</strong>: every Treasury change is a
+numbered generation in a content store; <em>Restart › Start the previous
+generation</em> and the boot menu; <code>GEN LIST</code>,
+<code>GEN BACK</code>, <code>GEN CLEAN</code>; <code>SYS:</code> stays
+A/B</td>
+<td>Nix generations (Eelco Dolstra, 2003); Fedora Silverblue (2018)</td>
+<td>3 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>881</td>
+<td><strong>The Recipe as a live file</strong>
+<code>ENV:Neo.recipe</code>: plan in sentences, <em>Apply</em> = new
+generation; <strong>classroom recipe</strong> on a USB stick for 30
+PCs</td>
+<td>NixOS <code>configuration.nix</code> (2006)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>882</td>
+<td><strong>Two versions of one program side by side</strong>, <em>Back
+to the previous version</em> per program</td>
+<td>Nix store (2003)</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>883</td>
+<td><strong>Try it</strong>: run without installing, gone after a
+restart; <code>TRY</code> (SR <code>PROBAJ</code>)</td>
+<td><code>nix-shell</code>, <code>nix run</code> (Nix)</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>884</td>
+<td><strong>System state</strong> in the System map (779): current
+generation and what differs from the Recipe</td>
+<td>NixOS rebuild diff</td>
+<td>0.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 878 to 884</strong></td>
+<td></td>
+<td><strong>10 pm</strong>: 1.0 = 3; 1.1 = 7</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: the Classroom group follows the primary school
+informatics curriculum (grades 5 to 8); a classroom recipe on a USB
+stick for schools with slow internet; group names in Cyrillic and Latin;
+the Galaksija on the Retro shelf.</p>
+<h3
+id="versions-10-11-and-12-gramophones-production-as-a-mini-daw-and-pro-audio-steps-885-to-893">Versions
+1.0, 1.1 and 1.2: Gramophone's Production as a mini DAW and pro audio
+(steps 885 to 893)</h3>
+<p>The owner compared the beatmaker with FL Studio and answered
+<em>"Yes, let it be a mini DAW"</em> (17 December 2026). Docs only. No
+new program: Production grows from beatmaker and tracker into a small
+DAW, built on <strong>LMMS</strong> (GPL-2.0 or later, to be checked)
+under the upstream rule (<a href="UPSTREAM.html">UPSTREAM.md</a>); Neo
+offers only its own Production, not plain LMMS. Details: <a
+href="MUSIC.html">MUSIC.md</a>, M11.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>885</td>
+<td><strong>Piano roll, patterns and arrangement</strong>: notes with
+velocity and scale helper (incl. Phrygian dominant, <em>kolo</em> and
+<em>čoček</em> meters 7/8, 9/8, 11/8), pattern clips for drums, bass and
+melody, a song timeline with audio and MIDI clips and <strong>automation
+clips</strong>; Hydrogen drums, the tracker, 808/303 (871) and Wave
+(867) as sources. Neo DOS <code>PRODUCTION NEW</code>,
+<code>PRODUCTION EXPORT</code></td>
+<td>FL Studio (Image-Line, Windows, 1997); LMMS (2004); OctaMED (Amiga,
+1990s, to be checked)</td>
+<td>4 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>886</td>
+<td><strong>Mixer and plug-ins</strong>: channels with insert effects,
+sends and groups, a master chain (Wave's mastering presets); host for
+LV2, CLAP and VST3 instruments and effects through Carla, one list in
+the Treasury; starter set Surge XT, ZynAddSubFX, Dexed, sfizz, LSP,
+Dragonfly reverb</td>
+<td>FL Studio mixer (1997); Carla (falkTX, Linux, 2011, to be
+checked)</td>
+<td>2.5 pm</td>
+<td>planned for 1.1, after 885</td>
+</tr>
+<tr class="odd">
+<td>887</td>
+<td><strong>Sound map</strong>: Settings › Sound › <em>Map</em> shows
+wires between programs, cards and MIDI devices (PipeWire graph), drag to
+connect, saved layouts per project; Studio profile of Sonic Weapon (331)
+on by itself</td>
+<td>qpwgraph (Linux, 2021); Patchage and JACK (Linux, 2000s); AHI
+(Amiga, 1996)</td>
+<td>1 pm</td>
+<td>planned for 1.0</td>
+</tr>
+<tr class="even">
+<td>888</td>
+<td><strong>Projects in and out</strong>: export stems, MIDI and the
+open <strong>DAWproject</strong> format, import MIDI, MOD/XM/IT and
+DAWproject, share a project folder through Syncthing; <em>Send to
+Library</em> and <em>Add to disc montage</em> as in M10</td>
+<td>DAWproject (Bitwig and PreSonus, 2023); MIDI (1983)</td>
+<td>1 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 885 to 888</strong></td>
+<td></td>
+<td><strong>8.5 pm</strong>: 1.0 = 1 (887); 1.1 = 7.5</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>889</td>
+<td><strong>Recording and mixing for musicians</strong> (the
+<em>Pro</em> level of Production): many audio tracks, punch-in and loop
+recording, comping takes, track and bus routing, a master section,
+latency compensation; on the Ardour core, under the upstream rule</td>
+<td>Ardour (Paul Davis, Linux, 2005); Bars&amp;Pipes Professional (Blue
+Ribbon, Amiga, 1990s, to be checked)</td>
+<td>3 pm</td>
+<td>planned for 1.1, after 886</td>
+</tr>
+<tr class="odd">
+<td>890</td>
+<td><strong>Instrument and effect pack</strong> in the Treasury as one
+<em>Neo Studio sounds</em> group: Surge XT, ZynAddSubFX, Dexed, OB-Xd,
+sfizz, DrumGizmo, LSP, Dragonfly reverb, x42, Guitarix; presets in Neo
+themes, free SFZ tamburica and accordion (with 872)</td>
+<td>Surge (Vember Audio, 2004, open since 2018); ZynAddSubFX (2002);
+Guitarix (2008)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="even">
+<td>891</td>
+<td><strong>Controllers and sync</strong>: MIDI learn on every knob,
+MPE, Mackie Control and HUI surfaces, Ableton Link and MIDI clock
+between PCs and phones, OSC for tablets as remote controls</td>
+<td>Ableton Link (2016, GPL release to be checked); Mackie Control
+(2002); OSC (CNMAT, 2002)</td>
+<td>1.5 pm</td>
+<td>planned for 1.1</td>
+</tr>
+<tr class="odd">
+<td>892</td>
+<td><strong>Smart tools on your own PC</strong>: split a song into stems
+(vocals, drums, bass, rest), find tempo and key, change speed without
+changing pitch and back; no cloud, models run locally, off until you
+turn them on</td>
+<td>Demucs (Meta AI research, MIT, 2019); Rubber Band (Breakfast Quay,
+2007); aubio (2003)</td>
+<td>2 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="even">
+<td>893</td>
+<td><strong>Notation and DJ beside Gramophone</strong>: show and print
+Production's MIDI as notes (MuseScore engine, export MusicXML), Decks
+(Mixxx) reads the Gramophone library and Production's stems
+directly</td>
+<td>MuseScore (2002); Mixxx (2001); Deluxe Music Construction Set
+(Electronic Arts, Amiga, 1986)</td>
+<td>2 pm</td>
+<td>planned for 1.2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 889 to 893</strong></td>
+<td></td>
+<td><strong>10 pm</strong>: 1.1 = 6 (889 to 891); 1.2 = 4 (892,
+893)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: scale helper with Serbian and Balkan folk scales, odd
+meters of <em>kolo</em> and <em>čoček</em> as ready patterns, free SFZ
+tamburica and accordion in the starter set (with 872).</p>
 <h2 id="how-big-are-11-and-12-next-to-10">How big are 1.1 and 1.2 next
 to 1.0</h2>
 <p>The owner asked (12 December 2026): <em>"How monstrously big are the
@@ -3716,10 +5492,13 @@ look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142).
 <tbody>
 <tr class="odd">
 <td><strong>1.0</strong></td>
-<td>about 685 pm (steps in groups 1 to 5 with 754 to 756, the last
-group, 626 to 634, 708 to 711, 751 to 753 with 721 moved into 1.0, 723
-to 727, 729, 733, 734, camera 738 to 742: 4.5 pm, MorphOS 3.x and
-BasicWorks 759 to 765, 768 to 773, 776, 777: 18 pm)</td>
+<td>about 690 pm (steps in groups 1 to 5 with 754 to 756, 806 start menu
+in the Neo look: 0.4 (done 16 December 2026), the last group, 626 to
+634, 708 to 711, 751 to 753 with 721 moved into 1.0, 723 to 727, 729,
+733, 734, camera 738 to 742: 4.5 pm, MorphOS 3.x and BasicWorks 759 to
+765, 768 to 773, 776, 777: 18 pm, upstream add-ons 787: 1.5 pm, test box
+811 and Neo DOS commands 814 moved from 1.2: 2 pm, DreamCatcher Notes
+821: 1.5 pm)</td>
 <td>the base system of the 1.0 estimate: Genode on seL4, drivers, the
 Linux box, translations, tests (the 5 350 pm of the specification
 already holds most planned steps)</td>
@@ -3729,10 +5508,11 @@ later)</td>
 </tr>
 <tr class="even">
 <td><strong>1.1</strong></td>
-<td>about 122.5 pm (635 to 654: 41, 658 to 662: 12, 704 to 707: 9.4, 730
+<td>about 153 pm (635 to 654: 41, 658 to 662: 12, 704 to 707: 9.4, 730
 to 732: 6, 735 and 736: 7.5, games 566 to 571: 24, camera and school 743
 to 747: 7.5, minus 1 pm from step 639, MorphOS ideas 766, 767, 774, 775,
-778, 786: 16.5) + step 728 native look 25 to 48 pm</td>
+778, 786: 16.5, patches upstream 788: 2, Brain 816 to 831 without 821
+and 828: 28.5) + step 728 native look 25 to 48 pm</td>
 <td>Office (own Quill with ODT and DOCX is now step 766; the full native
 office over LibreOfficeKit about 92 pm), Language, Application and Theme
 SDK (16 to 30), Android room (4 to 8), user profiles (4 to 6), Pro
@@ -3742,14 +5522,16 @@ editions on ArtCraft (6 to 12), Neo's own games (not estimated)</td>
 </tr>
 <tr class="odd">
 <td><strong>1.2</strong></td>
-<td>about 63 pm (663 to 667: 14, 668 to 672: 11, 692 to 695: 10.5, 712
-to 722 without 721: 14, 737: 4, 750: 9.5)</td>
+<td>about 79 pm (663 to 667: 14, 668 to 672: 11, 692 to 695: 10.5, 712
+to 722 without 721: 14, 737: 4, 750: 9.5, AROS, testers, developers and
+bilingual BASIC 807 to 810, 812, 813, 815: 13, Brain 825 part and 828:
+3)</td>
 <td>Live language switching (3 to 5), Neo Studio, Cut and Broadcast (20
 to 40), Neo Revive (5 to 10), ReactOS box (5 to 10), Lite on phones (15
 to 30), export to Android and iOS (10 to 20), Gecko and Chromium next to
 WebKit (8 to 15), Steam menu entry (0.5 to 1)</td>
-<td><strong>about 130 to 195 pm</strong></td>
-<td><strong>about 2.5 to 3.5 %</strong> of 1.0</td>
+<td><strong>about 143 to 208 pm</strong></td>
+<td><strong>about 2.5 to 4 %</strong> of 1.0</td>
 </tr>
 </tbody>
 </table>
@@ -3767,6 +5549,47 @@ chosen), the native looks of step 728 and Neo Studio in 1.2.</p>
 estimate made on 12 December 2026 and will be split into steps with
 their own estimate when that version is planned; the 5 350 pm of 1.0 is
 the specification's estimate of 5 November 2026.</p>
+<p><strong>Added on 16 December 2026 (steps 789 to 805, <a
+href="TASK-3D.html">TASK-3D.md</a>):</strong> 1.0 grows by <strong>2
+pm</strong> (789, 790), 1.1 by <strong>20.5 pm</strong> (791 to 793, 795
+to 798, 801, 802, 805) and 1.2 by <strong>15.5 pm</strong> (794, 799,
+800, 803, 804). The table above does not include them yet; the
+percentages hardly move (1.1 stays within about 3 to 5.5 %, 1.2 within
+about 2.5 to 3.5 % of 1.0).</p>
+<p><strong>Added on 17 December 2026 (steps 832 to 851, the owner's
+"Da", <a href="FUTURE-READY.html">FUTURE-READY.md</a>, <a
+href="APP-GAPS.html">APP-GAPS.md</a>):</strong> 1.0 grows by <strong>1.4
+pm</strong> (841, 845), 1.1 by <strong>about 29.5 pm</strong> (832 to
+837, 840, 842 to 851 without the 1.2 part of 846) and 1.2 by
+<strong>about 6 pm</strong> (838, 839, generative fill in 846). The
+table above does not include them yet; 1.1 stays within about 3.5 to 6 %
+and 1.2 within about 2.5 to 4 % of 1.0.</p>
+<p><strong>Added on 17 December 2026 (steps 852 to 866, <a
+href="WIZARDS.html">WIZARDS.md</a>):</strong> 1.0 grows by <strong>6
+pm</strong> (852 to 855, 859 to 861) and 1.1 by <strong>10.5 pm</strong>
+(856 to 858, 862 to 866). The table above does not include them yet; the
+percentages barely move.</p>
+<p><strong>Added on 17 December 2026 (steps 867 to 877, topics that had
+no step and the Voyager homage):</strong> 1.0 grows by <strong>3.75
+pm</strong> (867 core, 868, 875, 876), 1.1 by <strong>20.5 pm</strong>
+(867 smart tools, 869 to 872, 874, 877) and 1.2 by <strong>1.5
+pm</strong> (873). The Android room moves from <em>Agreed items without
+a step</em> (4 to 8 pm) to step 874 (6 pm), so 1.1 really grows by about
+14.5 pm. The table above does not include them yet; the percentages
+barely move.</p>
+<p><strong>Added on 17 December 2026 (steps 878 to 884, <a
+href="NIXOS.html">NIXOS.md</a>):</strong> 1.0 grows by <strong>3
+pm</strong> (878, 879) and 1.1 by <strong>7 pm</strong> (880 to 884).
+The table above does not include them yet; the percentages barely
+move.</p>
+<p><strong>Added on 17 December 2026 (steps 885 to 888, mini DAW, <a
+href="MUSIC.html">MUSIC.md</a> M11):</strong> 1.0 grows by <strong>1
+pm</strong> (887) and 1.1 by <strong>7.5 pm</strong> (885, 886,
+888).</p>
+<p><strong>Added on 17 December 2026 (steps 889 to 893, the rest of the
+audio proposal, the owner's <em>"Yes, write all"</em>):</strong> 1.1
+grows by <strong>6 pm</strong> (889 to 891) and 1.2 by <strong>4
+pm</strong> (892, 893).</p>
 <h2 id="inspirations--steps">Inspirations → steps</h2>
 <p>Every inspiration that is in the plan, with the steps that use it.
 Years and authors marked "to be checked" on the topic pages stay so
@@ -3783,880 +5606,246 @@ here.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>AmigaOS Exec, tasks and messages</td>
-<td>Amiga</td>
-<td>1985</td>
-<td>threads on every processor, 206, 268 to 269</td>
-<td>1, 2, 5</td>
+<td>Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs,
+MuseScore, Mixxx</td>
+<td>Linux, many</td>
+<td>2001 to 2019</td>
+<td>889 to 893</td>
+<td>6 (1.1, 1.2)</td>
 </tr>
 <tr class="even">
-<td>Ctrl+Amiga+Amiga reset</td>
-<td>Amiga</td>
-<td>1985</td>
-<td>138</td>
-<td>1</td>
+<td>FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject</td>
+<td>Windows, Linux, Amiga</td>
+<td>1990s to 2023</td>
+<td>885 to 888</td>
+<td>5, 6 (1.1)</td>
 </tr>
 <tr class="odd">
-<td>Guru Meditation</td>
-<td>Amiga</td>
-<td>1985</td>
-<td>144</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td><code>T:</code> in <code>RAM:</code></td>
-<td>Amiga</td>
-<td>1985</td>
-<td>141</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td><code>ENV:</code> and <code>ENVARC:</code></td>
-<td>AmigaOS 2.0</td>
-<td>1990</td>
-<td>134 to 136 (done), 148, 277 to 278</td>
-<td>1, 3</td>
-</tr>
-<tr class="even">
-<td><code>$VER:</code> and <code>VERSION</code></td>
-<td>AmigaOS</td>
-<td>1985, 1990</td>
-<td>137 (done)</td>
-<td>done</td>
-</tr>
-<tr class="odd">
-<td>AmigaDOS handlers <code>NIL:</code>, <code>PIPE:</code>,
-<code>SPEAK:</code></td>
-<td>Amiga</td>
-<td>1985</td>
-<td>274 to 276</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>AmigaDOS <code>ASSIGN</code>, <code>#?</code>, templates</td>
-<td>Amiga</td>
-<td>1985</td>
-<td>245 to 250</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Screen drag, slide into the Bar</td>
-<td>Amiga</td>
-<td>1985</td>
-<td>128 to 129 (done)</td>
-<td>done</td>
-</tr>
-<tr class="even">
-<td>Early Startup Control</td>
-<td>Amiga Kickstart 2.0</td>
-<td>1990</td>
-<td><strong>148</strong></td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>AmigaGuide</td>
-<td>Amiga</td>
-<td>1992</td>
-<td>142, 366 to 369</td>
-<td>1, 2</td>
-</tr>
-<tr class="even">
-<td>Locale</td>
-<td>AmigaOS 2.1</td>
-<td>1992</td>
-<td>372 to 374</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>AHI</td>
-<td>Amiga</td>
-<td>1996</td>
-<td>146, 331 to 332</td>
-<td>1, 5</td>
-</tr>
-<tr class="even">
-<td>CyberGraphX, Picasso96 (RTG)</td>
-<td>Amiga</td>
-<td>1995, 1996</td>
-<td>333 to 336</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>FFS, SFS, PFS3</td>
-<td>Amiga</td>
-<td>1988, 1998, 1990s</td>
-<td>339 to 344</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>MUI, MagicWB</td>
-<td>Amiga</td>
-<td>1993</td>
-<td>222 to 228</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>MUI frames and buttons for every window (Stefan Stuntz); Aqua; KDE
-Plasma 5 Breeze; Windows 11 corners; libadwaita</td>
-<td>Amiga, Mac OS X, Linux, Windows</td>
-<td>1993, 2001, 2014, 2021, 2022</td>
-<td><strong>696</strong></td>
-<td>2</td>
-</tr>
-<tr class="even">
-<td>Workbench 3.1, AROS</td>
-<td>Amiga, open source</td>
-<td>1994, 1995</td>
-<td>305</td>
-<td>4</td>
-</tr>
-<tr class="odd">
-<td>AmigaOS 4.1, Reaction</td>
-<td>Amiga</td>
-<td>2008</td>
-<td>304</td>
-<td>4</td>
-</tr>
-<tr class="even">
-<td>ARexx</td>
-<td>Amiga</td>
-<td>1987</td>
-<td>233 to 244</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>YAM, WookieChat</td>
-<td>Amiga</td>
-<td>1995, 2000s</td>
-<td>198 to 202</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>MovieShop, VLab Motion</td>
-<td>Amiga</td>
-<td>1995</td>
-<td>286 to 291</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>CDTV, CD32</td>
-<td>Amiga</td>
-<td>1991, 1993</td>
-<td>292 to 297, 310 to 315</td>
-<td>4, 5</td>
-</tr>
-<tr class="even">
-<td>AmigaOS feature set (Zune, Wanderer, DOpus 5, FS-UAE)</td>
-<td>Amiga</td>
-<td>1985 to 1994</td>
-<td>no number yet</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Ambient, Grunch, Iris, ISO mount, Clips</td>
-<td>MorphOS</td>
-<td>2000s, about 2012</td>
-<td>215 to 221, 279 to 280, 304</td>
-<td>3, 4, 5</td>
-</tr>
-<tr class="even">
-<td>p.OS, Amithlon, Amiga Anywhere</td>
-<td>Amiga</td>
-<td>1990s, 2002, 2000s</td>
-<td>351 to 354</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>SuperBASIC, QDOS keys</td>
-<td>Sinclair QL</td>
-<td>1984</td>
-<td>258 to 266</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>QL reset button</td>
-<td>Sinclair QL</td>
-<td>1984</td>
-<td><strong>149</strong></td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>ICE</td>
-<td>Sinclair QL</td>
-<td>1985</td>
-<td><strong>149</strong>, 267, 285</td>
-<td>1, 4</td>
-</tr>
-<tr class="even">
-<td>Pointer Environment</td>
-<td>Sinclair QL</td>
-<td>1986</td>
-<td><strong>149</strong>, 267</td>
-<td>1, 4</td>
-</tr>
-<tr class="odd">
-<td>Login screen session menu</td>
-<td>Linux (GDM, LightDM)</td>
-<td>2000s</td>
-<td><strong>148</strong>, <strong>438</strong></td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>Session restore, Resume</td>
-<td>GNOME, KDE, Mac OS X</td>
-<td>2000s, 2011</td>
-<td><strong>438</strong></td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>AmigaDOS <code>AVAIL</code> (CHIP and FAST)</td>
-<td>Amiga</td>
-<td>1985</td>
-<td><strong>442</strong></td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>MUI animated images, Workbench gauge</td>
-<td>Amiga</td>
-<td>1985, 1990s</td>
-<td><strong>443</strong></td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>IconEdit, Kaleidoscope, Appearance Manager</td>
-<td>Amiga, Mac OS</td>
-<td>1985, 1990s, 1997</td>
-<td><strong>439</strong>, <strong>440</strong></td>
-<td>4</td>
-</tr>
-<tr class="even">
-<td>Winamp skins and AVS, MilkDrop, projectM</td>
-<td>Windows, Linux</td>
-<td>1997 to 2003</td>
-<td><strong>441</strong></td>
-<td>4</td>
-</tr>
-<tr class="odd">
-<td>Toolkit II</td>
-<td>Sinclair QL</td>
-<td>1986</td>
-<td>258 to 266</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>ZX Spectrum 128, Spectrum Next, NextBASIC</td>
-<td>Sinclair, Spectrum Next</td>
-<td>1986, 2017</td>
-<td>258 to 266, 308</td>
-<td>4, 5</td>
-</tr>
-<tr class="odd">
-<td>BASIC 65</td>
-<td>MEGA65</td>
-<td>2020</td>
-<td>258 to 266</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>SymbOS</td>
-<td>Amstrad CPC</td>
-<td>2006</td>
-<td>267, 269</td>
-<td>4, 5</td>
-</tr>
-<tr class="odd">
-<td>GEOS</td>
-<td>Commodore 64</td>
-<td>1986</td>
-<td>307</td>
-<td>4</td>
-</tr>
-<tr class="even">
-<td>OS-9</td>
-<td>Microware</td>
-<td>1979</td>
-<td>270 to 273</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Atari TOS and GEM, FreeMiNT, N.AES, Calamus</td>
-<td>Atari ST</td>
-<td>1985, 1998, 1987</td>
-<td>322 to 324, 345 to 350</td>
-<td>4, 5</td>
-</tr>
-<tr class="even">
-<td>Lisa Office System, System 7, Platinum</td>
-<td>Apple</td>
-<td>1983, 1991, 1997</td>
-<td>139, Neo Silver, First Desk</td>
-<td>1, 4</td>
-</tr>
-<tr class="odd">
-<td>Time Machine</td>
-<td>Apple</td>
-<td>2007</td>
-<td>361 to 365</td>
-<td>3</td>
-</tr>
-<tr class="even">
-<td>Pro Keyboard media keys</td>
-<td>Apple</td>
-<td>2000</td>
-<td>329 to 330</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>BeOS Replicants, Deskbar</td>
-<td>BeOS</td>
-<td>1998, 1996</td>
-<td>147, 206 to 209, 325 to 327</td>
-<td>1, 2, 5</td>
-</tr>
-<tr class="even">
-<td>Haiku Stack &amp; Tile</td>
-<td>Haiku</td>
-<td>2010</td>
-<td>233 to 244</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>RISC OS iconbar, errors, drag and drop</td>
-<td>Acorn</td>
-<td>1987</td>
-<td>144, 190 to 193, 206 to 209</td>
-<td>1, 2, 5</td>
-</tr>
-<tr class="even">
-<td>NeXTSTEP Shelf</td>
-<td>NeXT</td>
-<td>1989</td>
-<td>190 to 193</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Plan 9</td>
-<td>Bell Labs</td>
-<td>1992</td>
-<td>160 to 167, 298 to 303</td>
-<td>1, 5</td>
-</tr>
-<tr class="even">
-<td>io_uring</td>
-<td>Linux</td>
-<td>2019</td>
-<td>298 to 303</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>ALSA, PipeWire</td>
-<td>Linux</td>
-<td>1998, 2017</td>
-<td>146, 331</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>GNOME 2, MATE, Zorin OS, Ubuntu Dock, Deepin</td>
-<td>Linux</td>
-<td>2002 to 2017</td>
-<td>145, 319 to 321</td>
-<td>1, 4</td>
-</tr>
-<tr class="odd">
-<td>Windows NT 4.0, 2000, 3.1, 95, ME, Vista, 7</td>
-<td>Microsoft</td>
-<td>1992 to 2009</td>
-<td>145, 316 to 318</td>
-<td>1, 4</td>
-</tr>
-<tr class="even">
-<td>Neo Geo MVS and AES</td>
-<td>SNK</td>
-<td>1990</td>
-<td>292 to 297, 306</td>
-<td>4, 5</td>
-</tr>
-<tr class="odd">
-<td>3DO</td>
-<td>The 3DO Company</td>
-<td>1993</td>
-<td>292 to 297, 310 to 315</td>
-<td>4, 5</td>
-</tr>
-<tr class="even">
-<td>EmulationStation, Attract-Mode</td>
-<td>Linux</td>
-<td>2012, 2013</td>
-<td>292 to 297</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Winamp, AmigaAMP</td>
-<td>Windows, Amiga</td>
-<td>1997</td>
-<td>327 to 328</td>
-<td>4, 5</td>
-</tr>
-<tr class="even">
-<td>Android widgets, Live Caption</td>
-<td>Google</td>
-<td>2009, 2019</td>
-<td>325, 360</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Friend OS, FlowOS</td>
-<td>web</td>
-<td>2014, 2020s</td>
-<td>355</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>HexOS</td>
-<td>Eshtek</td>
-<td>2024</td>
-<td>356</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>AnyVM</td>
-<td></td>
-<td>2020s</td>
-<td>357</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>MINIX 3, Redox, Theseus</td>
-<td></td>
-<td>2005, 2015, 2020</td>
-<td>358</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>NixOS</td>
-<td></td>
+<td>Steam library</td>
+<td>Valve</td>
 <td>2003</td>
-<td>358</td>
+<td>879</td>
 <td>5</td>
 </tr>
 <tr class="even">
-<td>Qubes OS</td>
-<td></td>
-<td>2012</td>
-<td>359</td>
+<td>Amiga Installer, Windows 95 wizards</td>
+<td>Amiga, Windows</td>
+<td>1992, 1995</td>
+<td>852 to 855</td>
 <td>5</td>
 </tr>
 <tr class="odd">
-<td>Fuchsia</td>
-<td>Google</td>
-<td>2016</td>
-<td>359</td>
-<td>5</td>
+<td>Setup Assistant, Automator, Time Machine</td>
+<td>Mac OS X</td>
+<td>2001, 2005, 2007</td>
+<td>856 to 858</td>
+<td>6 (1.1)</td>
 </tr>
 <tr class="even">
-<td>Dreamweaver, MetalWeb, RocketCake</td>
-<td></td>
-<td>1997, 2000s</td>
-<td>194 to 197</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>LocalSend, Veyon</td>
-<td></td>
-<td>2022, 2010s</td>
-<td>201 to 205</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>Organic Maps, OpenStreetMap</td>
-<td></td>
-<td>2021, 2004</td>
-<td>210 to 214</td>
+<td>dos.library, expansion.library, Avail, IOKit, udev</td>
+<td>Amiga, Mac OS X, Linux</td>
+<td>1985, 2001, 2003</td>
+<td>859 to 861</td>
 <td>5</td>
 </tr>
 <tr class="odd">
-<td>Cinelerra, DaVinci Resolve</td>
-<td>Linux, Blackmagic</td>
-<td>2002, 2010s</td>
-<td>286 to 291</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>WCAG 2.0, AT-SPI2 and Orca</td>
-<td>W3C, GNOME</td>
-<td>2008</td>
-<td>150 to 159</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>Flatpak</td>
-<td>Linux</td>
-<td>2015</td>
-<td>168 to 173</td>
-<td>2</td>
-</tr>
-<tr class="even">
-<td>fwupd</td>
-<td>Linux</td>
-<td>2015</td>
-<td>229 to 232</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>Thunderbolt, USB4</td>
-<td>Intel and Apple, USB-IF</td>
-<td>2011, 2019</td>
-<td>635</td>
+<td>locale.library, MUI Prefs, ARexx, App Intents, VBA</td>
+<td>Amiga, iOS, Windows</td>
+<td>1987 to 2022</td>
+<td>862 to 865</td>
 <td>6 (1.1)</td>
 </tr>
 <tr class="even">
-<td>power-profiles-daemon, amd-pstate</td>
-<td>GNOME, Linux</td>
-<td>2020, 2021</td>
-<td>636</td>
+<td>wizard.library, StormWizard</td>
+<td>Amiga (HAAGE &amp; PARTNER)</td>
+<td>1996 to 1998</td>
+<td>866</td>
 <td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>libinput, libcamera</td>
-<td>Linux</td>
-<td>2014, 2018</td>
-<td>637, 639</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>USB Video Class, Photo Booth, Dragonframe</td>
-<td>USB-IF, Apple</td>
-<td>2005, 2007</td>
-<td>738 to 742</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Kolibri, Scratch, Veyon</td>
-<td>Learning Equality, MIT</td>
-<td>2017, 2007</td>
-<td>743 to 747</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>Kiwix, Encarta</td>
-<td>Kiwix, Microsoft</td>
-<td>2007, 1993</td>
-<td>748, 749</td>
-<td>5, 6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>MUI spell checking, Hunspell</td>
-<td>MorphOS 3.12, Linux</td>
-<td>year to be checked, 2002</td>
-<td>759</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>BasicWorks (PageBasics, CellBasics), Wordsworth, IronCalc</td>
-<td>MorphOS, Amiga, Rust</td>
-<td>2026, early 1990s, 2023</td>
-<td>760, 761, 766</td>
-<td>5, 6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>Preferences search, SMARTDoctor, DriveImager</td>
-<td>MorphOS 3.20</td>
-<td>2026</td>
-<td>762, 763</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>AmigaDOS <code>FILENOTE</code>, Ambient Comment column</td>
-<td>Amiga, MorphOS 3.12</td>
-<td>1985, year to be checked</td>
-<td>764</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>MorphOS 3.22 fixes-only release, Snow Leopard</td>
-<td>MorphOS, Mac</td>
-<td>2026, 2009</td>
-<td>765</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>Iris Contacts, DAVx5</td>
-<td>MorphOS 3.20, Android</td>
-<td>2026, 2013</td>
-<td>767</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>Password Lock, Win+L</td>
-<td>MorphOS 3.4, Windows XP</td>
-<td>year to be checked, 2001</td>
-<td>768</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td><code>Freeze</code>, <code>S:user-network-startup</code>, text
-marking, Hyperlink class</td>
-<td>MorphOS 2.1 to 3.4</td>
-<td>years to be checked</td>
-<td>769 to 771, 773</td>
-<td>5</td>
-</tr>
-<tr class="odd">
-<td>Ambient archive browsing, xadmaster</td>
-<td>MorphOS 2.0, Amiga</td>
-<td>year to be checked, 1998</td>
-<td>772</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td>Synergy, Input Leap, Scribble macro recorder</td>
-<td>MorphOS 3.6 and 3.8, open source</td>
-<td>years to be checked, 2021</td>
-<td>774, 775</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td><code>OFHash</code>, <code>Time</code>, <code>Newer</code>,
-<code>PathPart</code>, <code>Clone</code>, <code>RequestString</code>,
-<code>WaitForLib</code>, TLSF</td>
-<td>MorphOS 2.0 to 3.20</td>
-<td>2026 and years to be checked; TLSF 2004</td>
-<td>776, 777</td>
-<td>5</td>
-</tr>
-<tr class="even">
-<td><code>sensors.library</code></td>
-<td>MorphOS 3.2</td>
-<td>year to be checked</td>
-<td>778</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>VNCServer, RDesktop, VNC, FreeRDP</td>
-<td>MorphOS 3.2 to 3.6, Olivetti, open source</td>
-<td>years to be checked, 1998, 2009</td>
-<td>786</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>Sound Open Firmware</td>
-<td>Intel, Linux Foundation</td>
-<td>2018</td>
-<td>638</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>SDL GameControllerDB</td>
-<td>SDL</td>
-<td>2013</td>
-<td>640</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>TPM 2.0, FIDO2</td>
-<td>TCG, FIDO Alliance</td>
-<td>2014, 2018</td>
-<td>641</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>OpenVINO</td>
-<td>Intel</td>
-<td>2018</td>
-<td>642</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>Arm SystemReady, Armbian</td>
-<td>Arm, Linux</td>
-<td>2020, 2013</td>
-<td>643, 644</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>EDAC, OpenRGB</td>
-<td>Linux</td>
-<td>2006, 2019</td>
-<td>645</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>sane-airscan, SANE</td>
-<td>Linux</td>
-<td>2020, 1996</td>
-<td>647</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>Poseidon USB</td>
-<td>Amiga</td>
-<td>2002</td>
-<td>648</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>NVK, Mesa</td>
-<td>Linux</td>
-<td>2024, 1993</td>
-<td>649</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>FireWire, ALSA FireWire</td>
-<td>Apple, Linux</td>
-<td>1995, 2014</td>
-<td>652</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>Greaseweazle, KryoFlux</td>
-<td>PC</td>
-<td>2019, 2009</td>
-<td>653</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>AmigaDOS <code>SER:</code> and <code>PAR:</code></td>
-<td>Amiga</td>
-<td>1985</td>
-<td>654</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>BeOS threads, EEVDF, Thread Director</td>
-<td>Be, Linux, Intel</td>
-<td>1995, 2023, 2021</td>
-<td>658</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>LLVM BOLT, SLEEF, function multiversioning</td>
-<td>LLVM, Clear Linux</td>
-<td>2018, 2016, 2015</td>
-<td>659</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>Energy Aware Scheduling</td>
-<td>Arm, Linux</td>
-<td>2019</td>
-<td>660</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>Amiga Blitter, Mesa ACO, Vulkan Video</td>
-<td>Commodore, Valve, Khronos</td>
-<td>1985, 2019, 2022</td>
-<td>661</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="even">
-<td>SysSpeed, AIBB, Phoronix Test Suite</td>
-<td>Amiga, Linux</td>
-<td>1990s, 2008</td>
-<td>662</td>
-<td>6 (1.1)</td>
-</tr>
-<tr class="odd">
-<td>OpenXR, Monado, OpenHMD</td>
-<td>Khronos, Collabora</td>
-<td>2019, 2019, 2013</td>
-<td>663</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>xrdesktop, Stardust XR, SimulaVR</td>
-<td>Linux</td>
-<td>2019, 2021, 2017</td>
-<td>664</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="odd">
-<td>Virtuality arcade machines</td>
-<td>Amiga 3000, W Industries</td>
-<td>1991</td>
-<td>665</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>Proton, OpenComposite</td>
-<td>Valve, Linux</td>
-<td>2018, 2019</td>
-<td>666</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="odd">
-<td>llama.cpp, GGUF</td>
-<td>open source</td>
-<td>2023</td>
-<td>668</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>OLMo, Apertus</td>
-<td>Ai2, Swiss AI</td>
-<td>2024, 2025</td>
-<td>669</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="odd">
-<td>ARexx, AppleScript</td>
-<td>Amiga, Mac</td>
-<td>1987, 1993</td>
-<td>670</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>SearXNG, Perplexica</td>
-<td>open source</td>
-<td>2021, 2024</td>
-<td>671</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="odd">
-<td>Spotlight, KRunner</td>
-<td>Mac, KDE</td>
-<td>2005, 2008</td>
-<td>672</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>Ubuntu Apport, Feedback Hub, Grim Reaper report</td>
-<td>Linux, Windows, AmigaOS 4</td>
-<td>2007, 2015, 2006</td>
-<td>691</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>Apple Newton, Graffiti, CellWriter, TrOCR</td>
-<td>Newton, Palm, Linux</td>
-<td>1993, 1996, 2007, 2021</td>
-<td>692</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>HP-150, iPhone multitouch, Windows 8 touch</td>
-<td>HP, Apple, Microsoft</td>
-<td>1983, 2007, 2012</td>
-<td>693</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="odd">
-<td><code>fortune</code>, Talking Moose, <code>SAY</code></td>
-<td>Unix, Mac, Amiga</td>
-<td>1979, 1986, 1985</td>
-<td>694</td>
-<td>6 (1.2)</td>
-</tr>
-<tr class="even">
-<td>AmigaOS Exec in assembly, MenuetOS, KolibriOS</td>
-<td>Amiga, x86</td>
-<td>1985, 2000, 2004</td>
-<td>695</td>
-<td>6 (1.2)</td>
 </tr>
 </tbody>
 </table>
+<p>| Audacity, AudioMaster, Sound Forge, Cool Edit, WaveLab | Windows,
+Amiga, Linux | 1987 to 2000 | 867 | 5, 6 (1.1) | | AHI Prefs, ALSA
+speaker-test, Windows Sound control panel | Amiga, Linux, Windows | 1995
+to 2000s | 868 | 5 | | DirectCD, Toast, growisofs, K3b, VLC, CDTV and
+CD32 players | Windows, Mac, Linux, Amiga | 1991 to 2001 | 869, 870 | 6
+(1.1) | | Roland TR-808 and TB-303, Open303, x0xb0x, Freesound, ST-01 |
+hardware, Amiga, web | 1980 to 2009 | 871, 872 | 6 (1.1) | | Limbo,
+Termux, UTM SE | Android, iOS | 2012 to 2023 | 873 | 6 (1.2) | |
+Waydroid, microG, Anbox | Linux, Android | 2012 to 2021 | 874 | 6 (1.1)
+| | Windows 95 shutdown screen, Amiga Kickstart hand | Windows, Amiga |
+1985, 1995 | 875 | 4 | | Voyager, AWeb, NetSurf, Wayback Machine |
+Amiga, RISC OS, web | 1995 to 2002 | 876, 877 | 5, 6 (1.1) | | AmigaOS
+Exec, tasks and messages | Amiga | 1985 | threads on every processor,
+206, 268 to 269 | 1, 2, 5 | | Ctrl+Amiga+Amiga reset | Amiga | 1985 |
+138 | 1 | | Guru Meditation | Amiga | 1985 | 144 | 1 | | <code>T:</code>
+in <code>RAM:</code> | Amiga | 1985 | 141 | 1 | | <code>ENV:</code> and
+<code>ENVARC:</code> | AmigaOS 2.0 | 1990 | 134 to 136 (done), 148, 277
+to 278 | 1, 3 | | <code>$VER:</code> and <code>VERSION</code> | AmigaOS
+| 1985, 1990 | 137 (done) | done | | AmigaDOS handlers
+<code>NIL:</code>, <code>PIPE:</code>, <code>SPEAK:</code> | Amiga |
+1985 | 274 to 276 | 5 | | AmigaDOS <code>ASSIGN</code>, <code>#?</code>,
+templates | Amiga | 1985 | 245 to 250 | 5 | | Screen drag, slide into
+the Bar | Amiga | 1985 | 128 to 129 (done) | done | | Early Startup
+Control | Amiga Kickstart 2.0 | 1990 | <strong>148</strong> | 1 | |
+AmigaGuide | Amiga | 1992 | 142, 366 to 369 | 1, 2 | | Locale | AmigaOS
+2.1 | 1992 | 372 to 374 | 2 | | AHI | Amiga | 1996 | 146, 331 to 332 |
+1, 5 | | CyberGraphX, Picasso96 (RTG) | Amiga | 1995, 1996 | 333 to 336
+| 1 | | FFS, SFS, PFS3 | Amiga | 1988, 1998, 1990s | 339 to 344 | 1 | |
+MUI, MagicWB | Amiga | 1993 | 222 to 228 | 2 | | MUI frames and buttons
+for every window (Stefan Stuntz); Aqua; KDE Plasma 5 Breeze; Windows 11
+corners; libadwaita | Amiga, Mac OS X, Linux, Windows | 1993, 2001,
+2014, 2021, 2022 | <strong>696</strong> | 2 | | Workbench 3.1, AROS |
+Amiga, open source | 1994, 1995 | 305 | 4 | | AmigaOS 4.1, Reaction |
+Amiga | 2008 | 304 | 4 | | ARexx | Amiga | 1987 | 233 to 244 | 5 | |
+YAM, WookieChat | Amiga | 1995, 2000s | 198 to 202 | 5 | | MovieShop,
+VLab Motion | Amiga | 1995 | 286 to 291 | 5 | | CDTV, CD32 | Amiga |
+1991, 1993 | 292 to 297, 310 to 315 | 4, 5 | | AmigaOS feature set
+(Zune, Wanderer, DOpus 5, FS-UAE) | Amiga | 1985 to 1994 | no number yet
+| 5 | | Ambient, Grunch, Iris, ISO mount, Clips | MorphOS | 2000s, about
+2012 | 215 to 221, 279 to 280, 304 | 3, 4, 5 | | p.OS, Amithlon, Amiga
+Anywhere | Amiga | 1990s, 2002, 2000s | 351 to 354 | 5 | | SuperBASIC,
+QDOS keys | Sinclair QL | 1984 | 258 to 266 | 5 | | QL reset button |
+Sinclair QL | 1984 | <strong>149</strong> | 1 | | ICE | Sinclair QL |
+1985 | <strong>149</strong>, 267, 285 | 1, 4 | | Pointer Environment |
+Sinclair QL | 1986 | <strong>149</strong>, 267 | 1, 4 | | Login screen
+session menu | Linux (GDM, LightDM) | 2000s | <strong>148</strong>,
+<strong>438</strong> | 1 | | Session restore, Resume | GNOME, KDE, Mac
+OS X | 2000s, 2011 | <strong>438</strong> | 1 | | AmigaDOS
+<code>AVAIL</code> (CHIP and FAST) | Amiga | 1985 | <strong>442</strong>
+| 1 | | MUI animated images, Workbench gauge | Amiga | 1985, 1990s |
+<strong>443</strong> | 2 | | IconEdit, Kaleidoscope, Appearance Manager
+| Amiga, Mac OS | 1985, 1990s, 1997 | <strong>439</strong>,
+<strong>440</strong> | 4 | | Winamp skins and AVS, MilkDrop, projectM |
+Windows, Linux | 1997 to 2003 | <strong>441</strong> | 4 | | Toolkit II
+| Sinclair QL | 1986 | 258 to 266 | 5 | | ZX Spectrum 128, Spectrum
+Next, NextBASIC | Sinclair, Spectrum Next | 1986, 2017 | 258 to 266, 308
+| 4, 5 | | BASIC 65 | MEGA65 | 2020 | 258 to 266 | 5 | | SymbOS |
+Amstrad CPC | 2006 | 267, 269 | 4, 5 | | GEOS | Commodore 64 | 1986 |
+307 | 4 | | OS-9 | Microware | 1979 | 270 to 273 | 5 | | Atari TOS and
+GEM, FreeMiNT, N.AES, Calamus | Atari ST | 1985, 1998, 1987 | 322 to
+324, 345 to 350 | 4, 5 | | Lisa Office System, System 7, Platinum |
+Apple | 1983, 1991, 1997 | 139, Neo Silver, First Desk | 1, 4 | | Time
+Machine | Apple | 2007 | 361 to 365 | 3 | | Pro Keyboard media keys |
+Apple | 2000 | 329 to 330 | 5 | | BeOS Replicants, Deskbar | BeOS |
+1998, 1996 | 147, 206 to 209, 325 to 327 | 1, 2, 5 | | Haiku Stack &amp;
+Tile | Haiku | 2010 | 233 to 244 | 5 | | RISC OS iconbar, errors, drag
+and drop | Acorn | 1987 | 144, 190 to 193, 206 to 209 | 1, 2, 5 | |
+NeXTSTEP Shelf | NeXT | 1989 | 190 to 193 | 5 | | Plan 9 | Bell Labs |
+1992 | 160 to 167, 298 to 303 | 1, 5 | | io_uring | Linux | 2019 | 298
+to 303 | 1 | | ALSA, PipeWire | Linux | 1998, 2017 | 146, 331 | 1 | |
+GNOME 2, MATE, Zorin OS, Ubuntu Dock, Deepin | Linux | 2002 to 2017 |
+145, 319 to 321 | 1, 4 | | Windows NT 4.0, 2000, 3.1, 95, ME, Vista, 7 |
+Microsoft | 1992 to 2009 | 145, 316 to 318 | 1, 4 | | Neo Geo MVS and
+AES | SNK | 1990 | 292 to 297, 306 | 4, 5 | | 3DO | The 3DO Company |
+1993 | 292 to 297, 310 to 315 | 4, 5 | | EmulationStation, Attract-Mode
+| Linux | 2012, 2013 | 292 to 297 | 5 | | Winamp, AmigaAMP | Windows,
+Amiga | 1997 | 327 to 328 | 4, 5 | | Android widgets, Live Caption |
+Google | 2009, 2019 | 325, 360 | 5 | | Friend OS, FlowOS | web | 2014,
+2020s | 355 | 5 | | HexOS | Eshtek | 2024 | 356 | 5 | | AnyVM | | 2020s
+| 357 | 5 | | MINIX 3, Redox, Theseus | | 2005, 2015, 2020 | 358 | 5 | |
+NixOS | | 2003 | 358, 878 to 884 | 5, 6 (1.1) | | Qubes OS | | 2012 |
+359 | 5 | | Fuchsia | Google | 2016 | 359 | 5 | | Dreamweaver, MetalWeb,
+RocketCake | | 1997, 2000s | 194 to 197 | 2 | | LocalSend, Veyon | |
+2022, 2010s | 201 to 205 | 5 | | Organic Maps, OpenStreetMap | | 2021,
+2004 | 210 to 214 | 5 | | Cinelerra, DaVinci Resolve | Linux, Blackmagic
+| 2002, 2010s | 286 to 291 | 5 | | WCAG 2.0, AT-SPI2 and Orca | W3C,
+GNOME | 2008 | 150 to 159 | 2 | | Flatpak | Linux | 2015 | 168 to 173 |
+2 | | fwupd | Linux | 2015 | 229 to 232 | 2 | | Thunderbolt, USB4 |
+Intel and Apple, USB-IF | 2011, 2019 | 635 | 6 (1.1) | |
+power-profiles-daemon, amd-pstate | GNOME, Linux | 2020, 2021 | 636 | 6
+(1.1) | | libinput, libcamera | Linux | 2014, 2018 | 637, 639 | 6 (1.1)
+| | USB Video Class, Photo Booth, Dragonframe | USB-IF, Apple | 2005,
+2007 | 738 to 742 | 5 | | Kolibri, Scratch, Veyon | Learning Equality,
+MIT | 2017, 2007 | 743 to 747 | 6 (1.1) | | Kiwix, Encarta | Kiwix,
+Microsoft | 2007, 1993 | 748, 749 | 5, 6 (1.1) | | MUI spell checking,
+Hunspell | MorphOS 3.12, Linux | year to be checked, 2002 | 759 | 5 | |
+BasicWorks (PageBasics, CellBasics), Wordsworth, IronCalc | MorphOS,
+Amiga, Rust | 2026, early 1990s, 2023 | 760, 761, 766 | 5, 6 (1.1) | |
+Preferences search, SMARTDoctor, DriveImager | MorphOS 3.20 | 2026 |
+762, 763 | 5 | | AmigaDOS <code>FILENOTE</code>, Ambient Comment column
+| Amiga, MorphOS 3.12 | 1985, year to be checked | 764 | 5 | | MorphOS
+3.22 fixes-only release, Snow Leopard | MorphOS, Mac | 2026, 2009 | 765
+| 5 | | Iris Contacts, DAVx5 | MorphOS 3.20, Android | 2026, 2013 | 767
+| 6 (1.1) | | Password Lock, Win+L | MorphOS 3.4, Windows XP | year to
+be checked, 2001 | 768 | 5 | | <code>Freeze</code>,
+<code>S:user-network-startup</code>, text marking, Hyperlink class |
+MorphOS 2.1 to 3.4 | years to be checked | 769 to 771, 773 | 5 | |
+Ambient archive browsing, xadmaster | MorphOS 2.0, Amiga | year to be
+checked, 1998 | 772 | 5 | | Synergy, Input Leap, Scribble macro recorder
+| MorphOS 3.6 and 3.8, open source | years to be checked, 2021 | 774,
+775 | 6 (1.1) | | <code>OFHash</code>, <code>Time</code>,
+<code>Newer</code>, <code>PathPart</code>, <code>Clone</code>,
+<code>RequestString</code>, <code>WaitForLib</code>, TLSF | MorphOS 2.0
+to 3.20 | 2026 and years to be checked; TLSF 2004 | 776, 777 | 5 | |
+<code>sensors.library</code> | MorphOS 3.2 | year to be checked | 778 |
+6 (1.1) | | Prefs drawer, MUI, System Preferences, Android and Windows
+11 Settings | Amiga, Mac, Android, Windows | 1985, 1993, 2001, 2008,
+2021 | 789, 790 | 5 | | Plasma Activities, Task Gallery, Lotus Agenda |
+Linux, Windows, DOS | 2008, 2000, 1988 | 791 | 6 (1.1) | |
+Put-That-There, Automator, Shortcuts | MIT, Mac, iOS | 1980, 2005, 2018
+| 792, 794 | 6 (1.1, 1.2) | | OLE 2, OpenDoc, datatypes | Windows, Mac,
+Amiga | 1993, 1994, 1992 | 793 | 6 (1.1) | | Filmation, Voxel Space, SGI
+fsn, BumpTop | ZX Spectrum, DOS, IRIX, Windows/Mac | 1984, 1992, 1992,
+2006 | 796, 798 | 6 (1.1) | | SonicFinder, Aureal A3D, Microsoft
+Soundscape | Mac, PC, Windows/iOS | 1989, 1997, 2018 | 797 | 6 (1.1) | |
+Project Looking Glass, Virtuality 1000CS, visionOS | Java, Amiga 3000,
+Apple | 2003, 1991, 2024 | 799, 800 | 6 (1.2) | | Atomix, Trex Warrior,
+Columns, Elite, Frontier | Amiga, Atari ST, Sega, BBC Micro | 1990,
+1991, 1990, 1984, 1993 | 801 to 804 | 6 (1.1, 1.2) | | VNCServer,
+RDesktop, VNC, FreeRDP | MorphOS 3.2 to 3.6, Olivetti, open source |
+years to be checked, 1998, 2009 | 786 | 6 (1.1) | | Fedora "upstream
+first", Debian DEP-3, GIMP plug-ins, Inkscape extensions, ChromeOS
+upstream first | Fedora, Debian, GIMP, Inkscape, ChromeOS | 2008 (to be
+checked), 2009, 1997, 2000s and 2010s (to be checked) | 787, 788 | 2, 6
+(1.1) | | AROS ABIv11 and <code>contrib</code>, AxRuntime, AROS One |
+AROS, x86_64, Linux | 2025 to 2026, 2019 to be checked, 2026 | 807 | 6
+(1.2) | | AROS ABIv0, EMUv0, Amithlon | AROS i386, x86 | 2022 to 2026,
+2025 to 2026, 2001 | 808 | 6 (1.2) | | AutoDocs, translators.aros.org,
+AROS Portable | Amiga, AROS | 1985, 2025, 2025 | 809 | 6 (1.2) | |
+basque.language, Amiga Locale | AROS, Amiga | 2025, 1992 | 810 | 6 (1.2)
+| | UTM, Quickemu, Windows Sandbox | macOS, Linux, Windows | 2019, 2020,
+2018 | 811 | 2 | | Rust cross compiler for AROS, ElevenSDK, Amiga NDK,
+devkitPro | AROS, Amiga, consoles | 2026, 2025, 1985, 2003 | 812 | 6
+(1.2) | | ARDA and the AROS symbol resolver, Haiku Debugger, GitHub
+issue templates | AROS, Haiku, GitHub | 2026, 2011 to be checked, 2016 |
+813 | 6 (1.2) | | Hedy, Rapira, Excel localised functions, Scratch, Logo
+| open source, USSR, Microsoft, MIT | 2020, 1980s, 1987 to be checked,
+2007, 1967 | 814, 815 | 2 (814), 6 (1.2, 815) | | Sound Open Firmware |
+Intel, Linux Foundation | 2018 | 638 | 6 (1.1) | | SDL GameControllerDB
+| SDL | 2013 | 640 | 6 (1.1) | | TPM 2.0, FIDO2 | TCG, FIDO Alliance |
+2014, 2018 | 641 | 6 (1.1) | | OpenVINO | Intel | 2018 | 642 | 6 (1.1) |
+| Arm SystemReady, Armbian | Arm, Linux | 2020, 2013 | 643, 644 | 6
+(1.1) | | EDAC, OpenRGB | Linux | 2006, 2019 | 645 | 6 (1.1) | |
+sane-airscan, SANE | Linux | 2020, 1996 | 647 | 6 (1.1) | | Poseidon USB
+| Amiga | 2002 | 648 | 6 (1.1) | | NVK, Mesa | Linux | 2024, 1993 | 649
+| 6 (1.1) | | FireWire, ALSA FireWire | Apple, Linux | 1995, 2014 | 652
+| 6 (1.1) | | Greaseweazle, KryoFlux | PC | 2019, 2009 | 653 | 6 (1.1) |
+| AmigaDOS <code>SER:</code> and <code>PAR:</code> | Amiga | 1985 | 654
+| 6 (1.1) | | BeOS threads, EEVDF, Thread Director | Be, Linux, Intel |
+1995, 2023, 2021 | 658 | 6 (1.1) | | LLVM BOLT, SLEEF, function
+multiversioning | LLVM, Clear Linux | 2018, 2016, 2015 | 659 | 6 (1.1) |
+| Energy Aware Scheduling | Arm, Linux | 2019 | 660 | 6 (1.1) | | Amiga
+Blitter, Mesa ACO, Vulkan Video | Commodore, Valve, Khronos | 1985,
+2019, 2022 | 661 | 6 (1.1) | | SysSpeed, AIBB, Phoronix Test Suite |
+Amiga, Linux | 1990s, 2008 | 662 | 6 (1.1) | | OpenXR, Monado, OpenHMD |
+Khronos, Collabora | 2019, 2019, 2013 | 663 | 6 (1.2) | | xrdesktop,
+Stardust XR, SimulaVR | Linux | 2019, 2021, 2017 | 664 | 6 (1.2) | |
+Virtuality arcade machines | Amiga 3000, W Industries | 1991 | 665 | 6
+(1.2) | | Proton, OpenComposite | Valve, Linux | 2018, 2019 | 666 | 6
+(1.2) | | llama.cpp, GGUF | open source | 2023 | 668 | 6 (1.2) | | OLMo,
+Apertus | Ai2, Swiss AI | 2024, 2025 | 669 | 6 (1.2) | | ARexx,
+AppleScript | Amiga, Mac | 1987, 1993 | 670 | 6 (1.2) | | SearXNG,
+Perplexica | open source | 2021, 2024 | 671 | 6 (1.2) | | Spotlight,
+KRunner | Mac, KDE | 2005, 2008 | 672 | 6 (1.2) | | Ubuntu Apport,
+Feedback Hub, Grim Reaper report | Linux, Windows, AmigaOS 4 | 2007,
+2015, 2006 | 691 | 1 | | Apple Newton, Graffiti, CellWriter, TrOCR |
+Newton, Palm, Linux | 1993, 1996, 2007, 2021 | 692 | 6 (1.2) | | HP-150,
+iPhone multitouch, Windows 8 touch | HP, Apple, Microsoft | 1983, 2007,
+2012 | 693 | 6 (1.2) | | <code>fortune</code>, Talking Moose,
+<code>SAY</code> | Unix, Mac, Amiga | 1979, 1986, 1985 | 694 | 6 (1.2) |
+| AmigaOS Exec in assembly, MenuetOS, KolibriOS | Amiga, x86 | 1985,
+2000, 2004 | 695 | 6 (1.2) |</p>
 <h2
 id="new-the-ice-look-comes-early-with-a-look-chooser-and-its-own-restart-steps-148-and-149">New:
 the ICE Look comes early, with a look chooser and its own Restart (steps

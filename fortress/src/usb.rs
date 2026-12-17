@@ -128,6 +128,20 @@ fn zeroed_page() -> Option<u64> {
     Some(p)
 }
 
+/// USB printers seen (step 708): one line each, `path|vid:pid|protocol|
+/// Device ID`, for HW 45 (Neo DOS PRINTERS).
+pub static PRINTERS: crate::sync::SpinLock<alloc::vec::Vec<alloc::string::String>> =
+    crate::sync::SpinLock::new(alloc::vec::Vec::new());
+
+fn printer_found(d: &Device, proto: u8, id: &str) {
+    let line = alloc::format!("{}|{:04x}:{:04x}|{}|{}", d.path, d.vendor, d.product, proto, id.trim());
+    crate::kprintln!("  USB port {}: printer, Device ID: {}", d.path, if id.is_empty() { "(none)" } else { id.trim() });
+    let mut list = PRINTERS.lock();
+    if !list.iter().any(|l| *l == line) && list.len() < 8 {
+        list.push(line);
+    }
+}
+
 /// A USB Audio device (interface class 01) was seen: the board's sound
 /// may be on USB instead of HD Audio.
 pub static AUDIO_SEEN: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
@@ -173,6 +187,10 @@ impl Device {
                 // Class 01: USB Audio. Boards like ASRock's TRX40 and WRX80
                 // Creator wire their back jacks to a Realtek ALC1220-VB on
                 // USB, not to HD Audio (S-162 test: "no codec").
+                // Class 07: a printer (step 708); its Device ID is in PRINTERS.
+                Kind::Other if self.interfaces.contains(" 07.01.") => {
+                    alloc::format!("printer (USB printer class; PRINTERS shows it; interfaces{})", self.interfaces)
+                }
                 Kind::Other if self.is_audio() => {
                     alloc::format!(
                         "USB sound (USB Audio Class, not driven yet: step 689; interfaces{})",
@@ -433,6 +451,9 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     // bulk endpoints (step 526).
     let mut in_storage = false;
     let mut storage: Option<(u8, Option<(u8, u16)>, Option<(u8, u16)>)> = None;
+    // A printer interface (class 07, subclass 01; step 708): number,
+    // alternate setting, protocol (1 one-way, 2 bidirectional, 4 IPP over USB).
+    let mut printer: Option<(u8, u8, u8)> = None;
     while i + 2 <= cfg.len() && cfg[i] >= 2 {
         let (len, kind) = (cfg[i] as usize, cfg[i + 1]);
         if i + len > cfg.len() {
@@ -447,6 +468,12 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
                 // Alternate settings other than 0 are not used.
                 in_hid = cfg[i + 5] == 3 && cfg[i + 3] == 0 && n_hids < hids.len();
                 in_storage = cfg[i + 5] == 8 && cfg[i + 6] == 6 && cfg[i + 7] == 0x50 && cfg[i + 3] == 0;
+                if cfg[i + 5] == 7 && cfg[i + 6] == 1 {
+                    // Prefer the bidirectional interface (protocol 2) for PCL.
+                    if printer.is_none_or(|p| p.2 != 2) {
+                        printer = Some((cfg[i + 2], cfg[i + 3], cfg[i + 7]));
+                    }
+                }
                 if in_storage && storage.is_none() {
                     storage = Some((cfg[i + 2], None, None));
                 }
@@ -507,6 +534,22 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             out[at].endpoint = any_interrupt_in;
             out[at].hub = Some(HubState { ring, buf, place: place.clone(), ports });
         }
+        return Ok(());
+    }
+    if let Some((iface, alt, proto)) = printer.filter(|_| interface.is_none()) {
+        // GET_DEVICE_ID (USB printer class 1.1, 4.2.1): two bytes of length
+        // (big-endian, counting themselves), then the IEEE 1284 Device ID.
+        unsafe { (buf as *mut u8).write_bytes(0, 1024) };
+        let wanted = (0xA1, 0, 0, (iface as u16) << 8 | alt as u16, 1023);
+        let id = match control(c, &mut ring, slot, wanted, buf) {
+            Ok(n) if n > 2 => {
+                let raw = unsafe { core::slice::from_raw_parts(buf as *const u8, n.min(1023)) };
+                let len = (u16::from_be_bytes([raw[0], raw[1]]) as usize).clamp(2, raw.len());
+                alloc::string::String::from_utf8_lossy(&raw[2..len]).into_owned()
+            }
+            _ => alloc::string::String::new(),
+        };
+        printer_found(&d, proto, &id);
         return Ok(());
     }
     if let Some((iface, Some(bulk_in), Some(bulk_out))) = storage.filter(|_| interface.is_none()) {

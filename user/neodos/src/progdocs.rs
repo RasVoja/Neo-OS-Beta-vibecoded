@@ -1,0 +1,279 @@
+//! Short in-app help for every program, step 733 (docs/HELP.md, *Manuals
+//! by version*): one quick-start page per program in Serbian and English:
+//! what it is, what it is based on (as in its About), the three things you
+//! will do first and its keys. F1 on the desk (or pull-down Help › *This
+//! program*) opens the page of the window in front; Neo DOS `HELP
+//! <program>` and `HELP PROGRAMS` the same. The pages follow the system
+//! language (372 to 374); Cyrillic comes from the Latin text.
+//!
+//! Inspired by: WinHelp (Windows 3.0, 1990), AmigaGuide per program
+//! (AmigaOS 3.0, 1992); Serbian angle: the step-by-step pages of *Računari
+//! u vašoj kući* (Galaksija, 1984).
+
+use crate::tr;
+use neo_rt::println;
+
+type Pair = (&'static str, &'static str);
+
+pub struct Page {
+    /// Words that find it: the command, the window's title, SR and EN names.
+    pub keys: &'static [&'static str],
+    pub name: Pair,
+    pub what: Pair,
+    pub based: Pair,
+    pub first: [Pair; 3],
+    pub keys_help: Pair,
+}
+
+pub const PAGES: [Page; 10] = [
+    Page {
+        keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
+        name: ("Neo DOS", "Neo DOS"),
+        what: (
+            "Komandna linija Nea: sve što radi radni sto, ovde se kuca rečima, na srpskom ili engleskom.",
+            "Neo's command line: everything the desk does can be typed here in words, in Serbian or English.",
+        ),
+        based: (
+            "Neo kod (Rust); ugledano na AmigaDOS 1.3 do 3.1 (Commodore, 1985 do 1994).",
+            "Neo's own code (Rust); modelled on AmigaDOS 1.3 to 3.1 (Commodore, 1985 to 1994).",
+        ),
+        first: [
+            ("DIR pokazuje fajlove, CD DH0: menja mesto.", "DIR shows the files, CD DH0: changes place."),
+            (
+                "HELP TOPICS: teme pomoći; <NAREDBA> ? daje šablon.",
+                "HELP TOPICS: the help topics; <COMMAND> ? gives the template.",
+            ),
+            (
+                "Klik na red pa klik na drugi red kopira tekst; Ctrl+V ga kuca (CLIP).",
+                "A click on a line, then on another, copies the text; Ctrl+V types it (CLIP).",
+            ),
+        ],
+        keys_help: (
+            "Gore i Dole: ranije naredbe; Tab: dopuna; Ctrl+X: briše red; točkić: unazad.",
+            "Up and Down: earlier commands; Tab: completion; Ctrl+X: clears the line; wheel: back.",
+        ),
+    },
+    Page {
+        keys: &["desk", "welcome", "dobrodosli", "dobrodošli", "radni sto", "sto"],
+        name: ("Radni sto", "The desk"),
+        what: (
+            "Prozori, Traka dole, meni gore i Dijana: odatle se sve pokreće.",
+            "Windows, the Bar below, the menu bar at the top and Dijana: everything starts here.",
+        ),
+        based: (
+            "Neo kod; ugledano na Workbench (Amiga, 1985) i klasični Mac (1984).",
+            "Neo's own code; modelled on Workbench (Amiga, 1985) and the classic Mac (1984).",
+        ),
+        first: [
+            ("Win taster sam otvara Neo meni.", "The Win key alone opens the Neo menu."),
+            (
+                "Win+L menja izgled; Win+Shift+L zaključava ekran.",
+                "Win+L changes the look; Win+Shift+L locks the screen.",
+            ),
+            ("Desni klik na sto ili prozor daje meni.", "A right click on the desk or a window gives a menu."),
+        ],
+        keys_help: (
+            "Win+Tab, Win+H, Win+W, Win+F, Win+M, Win+E; F1: pomoć za prozor ispred.",
+            "Win+Tab, Win+H, Win+W, Win+F, Win+M, Win+E; F1: help for the window in front.",
+        ),
+    },
+    Page {
+        keys: &["calculator", "calculat", "kalkulator", "digitron"],
+        name: ("Kalkulator", "Calculator"),
+        what: ("Pločica na stolu za brz račun.", "A tile on the desk for quick sums."),
+        based: ("Neo kod; ugledano na Calculator (Mac, 1984).", "Neo's own code; modelled on Calculator (Mac, 1984)."),
+        first: [
+            ("Klik na cifre i znake, = daje rezultat.", "Click the digits and signs, = gives the result."),
+            ("C briše.", "C clears."),
+            ("Pomeri pločicu prevlačenjem.", "Move the tile by dragging it."),
+        ],
+        keys_help: ("Miš.", "The mouse."),
+    },
+    Page {
+        keys: &["caretaker", "domar", "tasks", "procs"],
+        name: ("Domar", "Caretaker"),
+        what: (
+            "Ko radi i koliko: zadaci, procesor, temperatura; drži ili pusti program.",
+            "Who works and how much: tasks, processor, temperature; hold or let go a program.",
+        ),
+        based: (
+            "Neo kod; ugledano na Exec (AmigaOS, 1985) i BeOS Deskbar (1996).",
+            "Neo's own code; modelled on Exec (AmigaOS, 1985) and the BeOS Deskbar (1996).",
+        ),
+        first: [
+            ("Neo › Domar otvara prozor.", "Neo › Caretaker opens the window."),
+            ("Drži / Idi zaustavlja i pušta program.", "Hold / Go stops and lets go a program."),
+            ("Zašto? kaže zašto je program spor.", "Why? says why a program is slow."),
+        ],
+        keys_help: (
+            "Win+Shift+Esc: kontrolna tabla (kasnije); u Neo DOS-u TASKS, FREEZE.",
+            "Win+Shift+Esc: the control board (later); in Neo DOS TASKS, FREEZE.",
+        ),
+    },
+    Page {
+        keys: &["drawer", "fioka", "cabinet", "ormar"],
+        name: ("Fioka", "Drawer"),
+        what: (
+            "Fajlovi jednog diska kao ikone, napravljene od samih fajlova.",
+            "One volume's files as icons made from the files themselves.",
+        ),
+        based: (
+            "Neo kod; ugledano na Workbench fioke (Amiga, 1985).",
+            "Neo's own code; modelled on Workbench drawers (Amiga, 1985).",
+        ),
+        first: [
+            ("DRAWER DH0: otvara fioku.", "DRAWER DH0: opens a drawer."),
+            ("Dupli klik otvara fajl.", "A double click opens a file."),
+            ("DATATYPE <fajl> kaže šta je fajl.", "DATATYPE <file> says what a file is."),
+        ],
+        keys_help: ("Miš; X zatvara.", "The mouse; X closes."),
+    },
+    Page {
+        keys: &["sysinfo", "neo sysinfo", "bench", "meter", "merac"],
+        name: ("Neo SysInfo i Merač", "Neo SysInfo and Meter"),
+        what: (
+            "Brzina ovog računara prema Pi 5, Zen 2 i Intel računarima; Merač pokazuje VRAM, RAM i disk.",
+            "This computer's speed against a Pi 5, Zen 2 and Intel PCs; the Meter shows VRAM, RAM and disk.",
+        ),
+        based: (
+            "Neo kod; ugledano na SysInfo (Amiga, Nic Wilson, 1990-e).",
+            "Neo's own code; modelled on SysInfo (Amiga, Nic Wilson, 1990s).",
+        ),
+        first: [
+            ("Neo › Neo SysInfo.", "Neo › Neo SysInfo."),
+            ("BENCH meri, BENCH SAVE čuva rezultat.", "BENCH measures, BENCH SAVE keeps the result."),
+            ("AVAIL pokazuje memoriju na Amiga način.", "AVAIL shows the memory the Amiga way."),
+        ],
+        keys_help: ("Miš.", "The mouse."),
+    },
+    Page {
+        keys: &["talas", "wave", "gramophone", "gramofon"],
+        name: ("Gramofon › Talas", "Gramophone › Wave"),
+        what: (
+            "Uređivač zvuka: seci, utišaj, pojačaj, odjek, markeri i regioni.",
+            "The sound editor: cut, fade, normalise, echo, markers and regions.",
+        ),
+        based: (
+            "neo-wave.library; ugledano na Audacity (2000) i Sound Forge (1993).",
+            "neo-wave.library; modelled on Audacity (2000) and Sound Forge (1993).",
+        ),
+        first: [
+            (
+                "TALAS OPEN <fajl.wav> ili SAMPLES MAKE pa SAMPLES kick.",
+                "TALAS OPEN <file.wav> or SAMPLES MAKE, then SAMPLES kick.",
+            ),
+            ("TALAS VIEW, PLAY, CUT, UNDO.", "TALAS VIEW, PLAY, CUT, UNDO."),
+            ("TALAS SAVE <fajl.wav>.", "TALAS SAVE <file.wav>."),
+        ],
+        keys_help: (
+            "Naredbe u Neo DOS-u; prozor Gramofona dolazi kasnije.",
+            "Commands in Neo DOS; the Gramophone window comes later.",
+        ),
+    },
+    Page {
+        keys: &["tester", "testerski sto"],
+        name: ("Testerski sto", "Tester's desk"),
+        what: (
+            "Spisak test zadataka ovog ISO-a, sa Prošlo / Palo / Preskočeno i izvozom.",
+            "This ISO's test tasks, with Passed / Failed / Skipped and an export.",
+        ),
+        based: ("Neo kod; ugledano na Ubuntu Apport (2007).", "Neo's own code; modelled on Ubuntu Apport (2007)."),
+        first: [
+            ("TESTER TASKS.", "TESTER TASKS."),
+            ("TESTER PASS <n> ili FAIL <n>.", "TESTER PASS <n> or FAIL <n>."),
+            ("TESTER EXPORT na stik.", "TESTER EXPORT to a stick."),
+        ],
+        keys_help: ("Naredbe u Neo DOS-u.", "Commands in Neo DOS."),
+    },
+    Page {
+        keys: &["renewal", "obnova", "update"],
+        name: ("Obnova", "Renewal"),
+        what: (
+            "Osvežava instalirani Neo sa fleša: pokaže šta je novo, jedno dugme, i povratak na raniju verziju.",
+            "Updates the installed Neo from a flash stick: shows what is new, one button, and a way back.",
+        ),
+        based: (
+            "Neo kod; ugledano na Grunch (MorphOS, oko 2012).",
+            "Neo's own code; modelled on Grunch (MorphOS, around 2012).",
+        ),
+        first: [
+            (
+                "Stavi neo-update.tar (ili neo-update-delta.tar) na FAT32 stik.",
+                "Put neo-update.tar (or neo-update-delta.tar) on a FAT32 stick.",
+            ),
+            ("OBNOVA pokazuje šta donosi.", "RENEWAL shows what it brings."),
+            ("OBNOVA URADI osvežava; OBNOVA NAZAD vraća.", "RENEWAL DO updates; RENEWAL BACK goes back."),
+        ],
+        keys_help: ("Neo › Obnova.", "Neo › Renewal."),
+    },
+    Page {
+        keys: &["lock", "zakljucaj", "lock screen"],
+        name: ("Zaključan ekran", "Lock screen"),
+        what: (
+            "Prekriva sto dok nisi tu; PIN otključava, a nijedan program ne vidi šta kucaš.",
+            "Covers the desk while you are away; the PIN opens it, and no program sees what you type.",
+        ),
+        based: (
+            "Neo kod; ugledano na MorphOS zaključavanje i Win+L u Windows XP (2001).",
+            "Neo's own code; modelled on the MorphOS lock and Win+L in Windows XP (2001).",
+        ),
+        first: [
+            ("LOCK PIN <pin> postavlja PIN.", "LOCK PIN <pin> sets the PIN."),
+            ("Win+Shift+L zaključava.", "Win+Shift+L locks."),
+            ("PIN pa Enter otključava.", "The PIN, then Enter, opens it."),
+        ],
+        keys_help: ("Win+Shift+L; Win+L ostaje promena izgleda.", "Win+Shift+L; Win+L stays the look switch."),
+    },
+];
+
+fn find(word: &str) -> Option<&'static Page> {
+    let w = word.trim().trim_matches('"');
+    PAGES.iter().find(|p| p.keys.iter().any(|k| k.eq_ignore_ascii_case(w)))
+}
+
+/// `HELP <program>`, `HELP PROGRAM <window title>` (F1), `HELP PROGRAMS`.
+/// False when the words are no program.
+pub fn help(arg: &str) -> bool {
+    let arg = arg.trim();
+    if arg.eq_ignore_ascii_case("programs") || arg.eq_ignore_ascii_case("programi") {
+        println!(
+            "{}",
+            tr(
+                "Pomoć za programe (F1 na prozoru, HELP <program>):",
+                "Help for the programs (F1 on a window, HELP <program>):"
+            )
+        );
+        for p in PAGES.iter() {
+            println!("  {:<12} {}", p.keys[0], tr(p.name.0, p.name.1));
+        }
+        return true;
+    }
+    let (asked, word) = match arg.split_once(' ') {
+        Some((p, rest)) if p.eq_ignore_ascii_case("program") => (true, rest),
+        _ => (false, arg),
+    };
+    let Some(p) = find(word).or_else(|| if asked && word.trim().is_empty() { find("desk") } else { None }) else {
+        if asked {
+            println!(
+                "{} {} {}",
+                tr("Za", "No short help for"),
+                word.trim(),
+                tr(
+                    "još nema kratke pomoći; HELP PROGRAMS pokazuje koji imaju.",
+                    "yet; HELP PROGRAMS lists the ones that have it."
+                )
+            );
+            return true;
+        }
+        return false;
+    };
+    println!("{} · {}", tr(p.name.0, p.name.1), tr("kratka pomoć (F1)", "short help (F1)"));
+    crate::wrap(if crate::dos_lang() >= 2 { p.what.0 } else { p.what.1 }, 78, crate::dos_lang() == 3);
+    println!("{} {}", tr("Na čemu je:", "Based on:"), tr(p.based.0, p.based.1));
+    println!("{}", tr("Prve tri stvari:", "The first three things:"));
+    for (k, f) in p.first.iter().enumerate() {
+        println!("  {}. {}", k + 1, tr(f.0, f.1));
+    }
+    println!("{} {}", tr("Tasteri:", "Keys:"), tr(p.keys_help.0, p.keys_help.1));
+    true
+}

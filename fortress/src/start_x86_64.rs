@@ -435,6 +435,9 @@ fn self_test() {
     let (gb, report) = crate::grab::self_test();
     kprintln!("Self-test: screen grab (QOI) {} ({})", if gb { "ok" } else { "FAILED" }, report);
 
+    let (tl, report) = crate::mem::tlsf::self_test();
+    kprintln!("Self-test: TLSF real-time allocator {} ({})", if tl { "ok" } else { "FAILED" }, report);
+
     let (ca, report) = calculator_test();
     kprintln!("Self-test: Calculator tile {} ({})", if ca { "ok" } else { "FAILED" }, report);
 

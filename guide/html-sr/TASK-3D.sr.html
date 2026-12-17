@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Boing Platinum OS: sažeti meniji, rad po zadatku i
+eksperimentalni 3D/2.5D GUI</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1
+id="neo-boing-platinum-os-sažeti-meniji-rad-po-zadatku-i-eksperimentalni-3d25d-gui">Neo
+Boing Platinum OS: sažeti meniji, rad po zadatku i eksperimentalni
+3D/2.5D GUI</h1>
+<p>Analiza od 16. decembra 2026, <strong>vlasnik je usvojio iste
+večeri</strong> (<em>"Implementiraj sve i rezerviši korake"</em>):
+koraci <strong>789 do 805</strong> su rezervisani u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a>, a odluke O1 do O6 na
+kraju su prihvaćene kako su predložene. Samo dokumentacija, ništa još
+nije kodirano. Engleski: <a href="../html-en/TASK-3D.html">TASK-3D.md</a>.</p>
+<p><strong>Kratak odgovor u tri rečenice</strong></p>
+<ol type="1">
+<li>Podmeniji ostaju samo kao jedan nivo i samo za duge, istorodne
+liste; sve ostalo vodi u <strong>čvorišta (hubove)</strong> u jednom
+Prefs prozoru, sa 3-5 laganih izbora i dugmetom <em>Više…</em>.</li>
+<li>Neo već ima većinu delova "OS-a po zadatku" (DreamCatcher, Neo
+Razvodnik, Pametno spuštanje, snimanje stanja, Šta sam promenio, Pitaj
+Neo); fali im jedan zajednički objekat: <strong>Zadatak</strong>, koji
+DreamCatcher otvara i zatvara.</li>
+<li>Za 3D: <strong>radni sto ostaje 2D</strong>, dodaje se <strong>2.5D
+"Soba"</strong> kao pogled za orijentaciju i <strong>prostorni
+zvuk</strong> kao tihi pomoćnik; puni 3D ide u 1.2, uz GPU drajver i VR
+(663-667).</li>
+</ol>
+<hr />
+<h2 id="1-prefs-čvorišta-i-meniji">1. Prefs čvorišta i meniji</h2>
+<h3 id="11-šta-danas-imamo">1.1 Šta danas imamo</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Stanje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Korak 699</td>
+<td>Jedan <strong>Prefs</strong> (svakodnevno, kategorije) +
+<strong>Advanced Prefs</strong>, zajednička pretraga, meniji 5-7 stavki.
+Prvi deo kodiran u S-165 (Neo DOS <code>PREFS</code>,
+<code>ADVANCED</code>, <code>FIND</code>), grafički prozor čeka Neo Kit
+617-619</td>
+</tr>
+<tr class="even">
+<td>Korak 783</td>
+<td><em>Šta sam promenio</em> (CHANGES)</td>
+</tr>
+<tr class="odd">
+<td>Profili 1.1</td>
+<td>Dete / normalno / pro</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-predlog-dva-nivoa-ne-više">1.2 Predlog: dva nivoa, ne
+više</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Nivo</th>
+<th>Šta korisnik vidi</th>
+<th>Pravilo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Prefs početna</strong></td>
+<td>8 velikih pločica-čvorišta + pretraga na vrhu</td>
+<td>Bez podmenija. Pločica pokazuje trenutno stanje ("Tema: Platinum,
+Mirno")</td>
+</tr>
+<tr class="even">
+<td><strong>Čvorište</strong></td>
+<td>3-5 <strong>laganih izbora</strong> kao kartice sa živim pregledom
+(npr. 4 sličice teme)</td>
+<td>Promena odmah, traka <em>Vrati</em> 10 s</td>
+</tr>
+<tr class="odd">
+<td><strong>Više…</strong></td>
+<td>Ostala podešavanja tog čvorišta se <strong>rasklope na istom
+mestu</strong></td>
+<td>Nema novog prozora, nema trećeg nivoa</td>
+</tr>
+<tr class="even">
+<td><strong>Napredno</strong></td>
+<td>Prekidač na dnu istog prozora (Advanced Prefs je mod, ne drugi
+program)</td>
+<td>Pro profil ga ima uključenog</td>
+</tr>
+</tbody>
+</table>
+<p>Predlog osam čvorišta: <strong>Izgled</strong>,
+<strong>Zvuk</strong>, <strong>Mreža</strong>, <strong>Jezik i
+tastatura</strong>, <strong>Ekran i napajanje</strong>,
+<strong>Uređaji</strong>, <strong>Korisnik i profili</strong>,
+<strong>Privatnost i sigurnost</strong>.</p>
+<h3 id="13-pull-down-meniji-da-li-podmeniji-ostaju">1.3 Pull-down
+meniji: da li podmeniji ostaju?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Ostaje podmeni</th>
+<th>Vodi u čvorište</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Skorašnji fajlovi, lista tema, jezik, Otvori pomoću</td>
+<td>Svaka stavka "Podešavanja…" u programu (npr. <em>Prikaz ›
+Podešavanja prikaza…</em> otvara čvorište Izgled na pravom mestu)</td>
+</tr>
+<tr class="even">
+<td>Najviše jedan nivo, najviše 7 stavki</td>
+<td>Sve što ima prekidače i klizače</td>
+</tr>
+</tbody>
+</table>
+<p>Pravilo: <strong>meni bira, čvorište podešava.</strong> Duboki link
+radi i iz Neo DOS-a: <code>PREFS izgled/tema</code>.</p>
+<h3 id="14-šta-je-bolje-od-androida-i-windowsa">1.4 Šta je bolje od
+Androida i Windowsa</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Problem kod njih</th>
+<th>Neo rešenje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ista stvar na dva mesta (Windows: Settings i Control Panel)</td>
+<td>Svako podešavanje ima <strong>jedan dom</strong>; drugi ulazi su
+samo prečice</td>
+</tr>
+<tr class="even">
+<td>Ne znaš šta si promenio</td>
+<td>Traka <em>Vrati</em> + lista <em>Šta sam promenio</em> (783)</td>
+</tr>
+<tr class="odd">
+<td>Pretraga zna samo tačnu reč</td>
+<td>Sinonimi SR (ćir/lat, ekavski/ijekavski) i EN: "pozadina", "tapet",
+"wallpaper" daju isto</td>
+</tr>
+<tr class="even">
+<td>Skriveni naprednjački svet</td>
+<td>Uz svako podešavanje sitno piše Neo DOS ekvivalent
+(<code>SETENV look roots</code>), pa korisnik uči komandnu liniju
+usput</td>
+</tr>
+<tr class="odd">
+<td>Gomila izbora za početnika</td>
+<td>Gotovi setovi na vrhu čvorišta: <em>Za decu</em>, <em>Za posao</em>,
+<em>Za igru</em>, <em>Tiho veče</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by:</strong> AmigaOS Prefs fioka (Commodore, Amiga,
+1985); MUI podešavanja (Stefan Stuntz, Amiga, 1993); Mac OS X System
+Preferences (Apple, 2001); Android Settings (Google, 2008, Material
+2014); Windows 11 Settings (Microsoft, 2021); KDE System Settings (KDE,
+2008).</p>
+<p><strong>Srpski ugao:</strong> čvorište <em>Jezik i tastatura</em> ima
+na prvom mestu izbor <strong>ćirilica / latinica / obe uživo</strong>,
+ekavski/ijekavski i "Srbija" raspored; set <em>Kao kod kuće</em>
+(srpski, 24 h sat, dan.mesec.godina, dinar, ponedeljak prvi).</p>
+<hr />
+<h2 id="2-moderne-gui-paradigme-šta-uzeti-a-ostati-neo">2. Moderne GUI
+paradigme: šta uzeti, a ostati Neo</h2>
+<p>Neo filozofija ostaje: <strong>offline, bez AI iz oblaka, korisnik
+vidi i odobrava, Neo Zen (mirno podrazumevano), program raste umesto
+novih aplikacija.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Paradigma</th>
+<th>Uzimamo</th>
+<th>Ne uzimamo</th>
+<th>Šta već imamo</th>
+<th>Gde ide</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Generative UI</strong></td>
+<td>"Sastavi mi panel": Pitaj Neo bira samo iz <strong>zatvorenog
+skupa</strong> Neo Kit delova (dugme, lista, grafikon) i snima ga kao
+<code>.neoui</code> fajl koji korisnik vidi i menja</td>
+<td>UI koji se menja sam, nepredvidivo</td>
+<td>Pločice (Tiles), Neo BOOPSI (opcija D za 1.1)</td>
+<td>Neo Kit, DreamCatcher</td>
+</tr>
+<tr class="even">
+<td><strong>Intent / agentni</strong></td>
+<td>Traka <strong>"Šta želiš da uradiš?"</strong>: glagol + predmet
+("smanji ove slike i pošalji Marku"). Prvo pravilima (rečnik glagola),
+kasnije uz Pitaj Neo. Uvek <strong>plan pre izvršenja</strong></td>
+<td>Agent koji sam klikće bez pitanja</td>
+<td>Neo Razvodnik (Plan 9 plumber), Pametno spuštanje, Watch me,
+<code>AUTOMATE</code></td>
+<td>Find/Pitaj Neo, Neo DOS <code>DO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Prostorni 3D</strong></td>
+<td>2.5D <em>Soba</em> za pregled, 3D u 1.2</td>
+<td>3D kao obavezan radni sto</td>
+<td>VR koraci 663-667</td>
+<td>Radni sto (Cabinet)</td>
+</tr>
+<tr class="even">
+<td><strong>Multimodalni unos</strong></td>
+<td>"Ovo/ovde": glas + ono što je pod mišem ili prstom</td>
+<td>Praćenje pogleda kao obaveza</td>
+<td>SPEAK, glasovne komande (325-330), dodir 693</td>
+<td>Neo Kit, SPEAK</td>
+</tr>
+<tr class="odd">
+<td><strong>Zero-UI / ambijent</strong></td>
+<td>Okidači iz samog računara: vreme, baterija, mreža, priključen uređaj
+("kad uključim fotoaparat, otvori uvoz")</td>
+<td>Biometrija, stalni mikrofon, kamera koja posmatra</td>
+<td><code>AUTOMATE</code>, Domar</td>
+<td>Prefs › Privatnost: sve isključeno dok korisnik ne uključi</td>
+</tr>
+<tr class="even">
+<td><strong>Progressive disclosure</strong></td>
+<td>Čvorište › Više… › Napredno; profili dete/normalno/pro</td>
+<td>Meniji koji sami skrivaju stavke (Office 2000 "personalizovani
+meniji" su zbunjivali)</td>
+<td>699, profili</td>
+<td>Svuda</td>
+</tr>
+<tr class="odd">
+<td><strong>Context awareness</strong></td>
+<td><em>Fokus</em> mod po zadatku, gušći ekran za pro, krupniji za dete,
+tamno uveče</td>
+<td>Pogađanje bez objašnjenja</td>
+<td>Efekti po GPU klasi, profili</td>
+<td>Prefs, Traka</td>
+</tr>
+<tr class="even">
+<td><strong>Human-in-the-loop</strong></td>
+<td>Svaka automatska radnja: šta, zašto, koliko je sigurno,
+<strong>Poništi</strong></td>
+<td>Tihe radnje</td>
+<td>Šta sam promenio (783), Vremeplov, Mapa sistema (779)</td>
+<td>Svuda, obavezno</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by:</strong> "Put-That-There" (Richard Bolt, MIT,
+1980) za glas + pokazivanje; Plan 9 plumber (Bell Labs, 1992); ARexx
+(William Hawes, Amiga, 1987; u AmigaOS 2.0 1990); Apple Automator (Mac
+OS X, 2005) i Shortcuts (iOS, 2018); generativni UI u alatima za AI
+(2024-2025); Microsoft Office 2000 personalizovani meniji kao primer šta
+NE raditi.</p>
+<p><strong>Srpski ugao:</strong> traka "Šta želiš da uradiš?" razume
+srpski sa padežima ("pošalji Marku", "slike od juče"), ćirilicu i
+latinicu; glasovne komande prvo na srpskom, ne posle engleskog.</p>
+<hr />
+<h2
+id="3-fajl-i-aplikacija-kao-jedan-objekat-i-uređivanje-unutar-fajla">3.
+Fajl i aplikacija kao jedan objekat, i "uređivanje unutar fajla"</h2>
+<p>Neo ne briše razliku fajl/program, ali je <strong>sklanja sa
+puta</strong>: korisnik radi sa <strong>stvarima</strong> (slika, pesma,
+pismo), a program je alat koji se pojavi kad zatreba.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ideja</th>
+<th>Kako u Neu</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Uđi u fajl</strong></td>
+<td>Dupli klik ili tap na sliku, video ili tekst u Kabinetu (ili u Sobi)
+otvara <strong>brzo uređivanje na licu mesta</strong>: traka sa 5-7
+radnji (iseci, okreni, skrati, promeni naslov). Kod je iz
+NeoPhoto/NeoFilm/Quill biblioteka, nije nov program. <em>Otvori ceo
+program</em> je jedno dugme</td>
+<td>OLE 2 uređivanje u mestu (Microsoft, Windows, 1993); OpenDoc (Apple,
+Mac, 1994-1997); Amiga datatypes (AmigaOS 3.0, 1992)</td>
+</tr>
+<tr class="even">
+<td><strong>Fajl zna šta je</strong></td>
+<td>Atributi i upiti (ko, kad, za koji zadatak) u Find-u</td>
+<td>BeOS atributi i upiti (Be Inc., 1996-1998)</td>
+</tr>
+<tr class="odd">
+<td><strong>Dokument u središtu</strong></td>
+<td>Novi dokument se pravi iz Kabineta (<em>Novo › Pismo</em>), ne
+"otvori program pa Novo"</td>
+<td>Xerox Star (1981)</td>
+</tr>
+<tr class="even">
+<td><strong>Glagoli na objektu</strong></td>
+<td>Desni klik daje glagole koje objekat zna ("pošalji", "prevedi",
+"smanji"), bez obzira koji program to radi</td>
+<td>Plan 9 plumber; Smart Drop (Neo)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2
+id="4-zadatak-kao-osnovni-objekat-dreamcatcher-kao-početak-i-kraj">4.
+Zadatak kao osnovni objekat: DreamCatcher kao početak i kraj</h2>
+<p><strong>Zadatak</strong> = čvor tipa <em>zadatak</em> u
+DreamCatcher-u koji drži: fajlove, otvorene prozore (preko snimanja
+stanja 697), kartice pregledača, beleške, rok u Rokovniku, i istoriju
+šta je urađeno.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Trenutak</th>
+<th>Šta se dešava</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Početak</strong></td>
+<td>U DreamCatcher-u: ideja › <em>Napravi zadatak</em>. Ili traka "Šta
+želiš da uradiš?" predloži zadatak</td>
+</tr>
+<tr class="even">
+<td><strong>Rad</strong></td>
+<td><em>Otvori zadatak</em> vrati sve prozore i fajlove tačno gde su
+bili. Sve što sačuvaš dok je zadatak aktivan automatski mu pripada.
+Traka pokazuje ime zadatka</td>
+</tr>
+<tr class="odd">
+<td><strong>Prekid</strong></td>
+<td><em>Odloži zadatak</em>: snimi stanje, očisti sto. Drugi zadatak se
+otvara na čistom stolu</td>
+</tr>
+<tr class="even">
+<td><strong>Kraj</strong></td>
+<td><em>Završi</em>: DreamCatcher pravi kratak izveštaj (šta je
+napravljeno, koji fajlovi), arhivira radni sto zadatka, čvor ide u
+<em>Gotovo</em></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Sloj</th>
+<th>Kako se vidi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GUI</td>
+<td>Zadaci kao pločice na Traci; Win+Tab prikazuje zadatke, ne
+prozore</td>
+</tr>
+<tr class="even">
+<td><strong>Neo DOS</strong></td>
+<td><code>TASK NEW "Spot za pesmu"</code>, <code>TASK OPEN</code>,
+<code>TASK ADD slika.png</code>, <code>TASK PARK</code>,
+<code>TASK DONE</code>, <code>TASK LIST</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Neo BASIC</strong></td>
+<td><code>TASK</code> objekat, <code>ON TASK OPEN DO …</code>,
+<code>FOR EACH FILE IN TASK</code> (npr. skripta koja na kraju zadatka
+sve slike pretvori u PDF)</td>
+</tr>
+<tr class="even">
+<td>SDK</td>
+<td>Program prijavi šta ume da sačuva i vrati
+(<code>task.save_state</code>, <code>task.restore_state</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inspired by:</strong> KDE Plasma Activities (KDE, Linux,
+2008); Microsoft Task Gallery (Microsoft Research, Windows, 2000); Mac
+Spaces (Apple, Mac OS X 10.5, 2007); Arc browser Spaces (The Browser
+Company, 2022); Lotus Agenda (Lotus, DOS, 1988) za stvari koje same
+nalaze mesto.</p>
+<p><strong>Srpski ugao:</strong> šablon zadataka <em>Za školu</em>
+(referat, prezentacija), <em>Za papirologiju</em> (zvanično pismo iz
+760-765, skenirani dokumenti, rok), <em>Slava</em> (lista gostiju,
+recepti, budžet), <em>Za muziku</em> (pesma, omot, spot).</p>
+<h3 id="41-demo-poslovi-primeri">4.1 Demo poslovi (primeri)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Posao</th>
+<th>Kako izgleda</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td><strong>Spot za pesmu</strong> (LTDFM)</td>
+<td>DreamCatcher: zadatak "Spot". Iz Gramofona prevučeš pesmu, iz
+foldera omot ploče. U NeoFilm-u <em>uđeš u snimak</em>, pokažeš mišem
+mesto i kažeš "seci ovde". Kraj: izvoz MP4, zadatak gotov, izveštaj</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td><strong>Referat o Tesli</strong> (škola)</td>
+<td>Zadatak iz šablona. Pitaj Neo (offline) predloži plan, DreamCatcher
+ga pretvori u kostur u Quill-u. Slike <em>uđeš i iseci</em> na licu
+mesta. Kraj: PDF i pošalji nastavniku</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><strong>Slike sa puta</strong></td>
+<td>Traka: "smanji ove slike na pola i pošalji Marku". Neo pokaže plan
+(14 slika, 48 MB › 9 MB, Pismo, primalac Marko), ti klikneš
+<em>Uradi</em>, posle <em>Poništi</em> radi</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td><strong>Dečja priča</strong> (Dečja soba)</td>
+<td>Krupni čvorovi i nalepnice, glasom "dodaj mačku ovde", štampa</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-eksperimentalni-3d--25d-neo-gui">5. Eksperimentalni 3D / 2.5D
+Neo GUI</h2>
+<h3 id="51-tri-moda-radnog-stola">5.1 Tri moda radnog stola</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mod</th>
+<th>Opis</th>
+<th>Za šta je dobar</th>
+<th>Verzija</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ravno (2D)</strong></td>
+<td>Današnji Neo sto</td>
+<td>Rad, preciznost, tekst. <strong>Podrazumevan</strong></td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td><strong>Soba (2.5D, izometrijski)</strong></td>
+<td>Radna soba gledana odozgo-ukoso: fajlovi su predmeti na stolu i
+policama. Dokument = sveska čija debljina prati veličinu; slika = ram;
+muzika = <strong>ploča</strong> (vinil, sa omotom); video = filmska
+rolna ili kaseta; folder = kutija ili fioka; zadatak = sto za sebe. Zum
+iz Sobe nazad u Ravno je jedan taster</td>
+<td>Pregled, orijentacija, "gde mi je šta", deca, prezentacija</td>
+<td>1.1, eksperiment</td>
+</tr>
+<tr class="odd">
+<td><strong>Prostor (3D)</strong></td>
+<td>Prozori i predmeti u 3D prostoru, kamera se kreće; isti mod u VR
+(663-667)</td>
+<td>Gledanje, igra, VR, pokazivanje</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<p>Pravilo mešanja <strong>2D/3D</strong>: prozor u kome radiš je uvek
+<strong>ravan i oštar</strong> (tekst u 3D se loše čita); 3D je samo
+okolina, prelaz i pregled. Kad klikneš predmet u Sobi, on "izleti" u
+običan 2D prozor.</p>
+<p><strong>Inspired by:</strong> SGI fsn File System Navigator (SGI,
+IRIX, 1992); Xerox PARC Cone Trees (1991); Microsoft Data Mountain
+(Microsoft Research, 1998); Sun Project Looking Glass (Java, 2003-2004);
+BumpTop (Anand Agarawala, Windows/Mac, 2006-2009); Compiz kocka (Linux,
+2006); Apple visionOS (2024); Magic Cap soba (General Magic, 1994);
+izometrija Amige: Populous (Bullfrog, 1989), Cadaver (Bitmap Brothers,
+1990), Syndicate (Bullfrog, 1993); Knight Lore Filmation (Ultimate, ZX
+Spectrum, 1984); RoboCop 3 ispunjeni poligoni (Digital Image
+Design/Ocean, Amiga, 1991-1992); Virtuality 1000CS (W Industries, Amiga
+3000 + dva TMS34020 akceleratora, 1991). Upozorenje iz istorije:
+Microsoft Bob (1995), soba koja je smetala radu.</p>
+<p><strong>Srpski ugao:</strong> tema Sobe <strong>"Soba iz
+'85"</strong>: jugoslovenski stan 80-ih, Galaksija na stolu (1983),
+kasetofon, tepih sa pirotskim motivom, kalendar sa Jugom. Druga tema:
+<strong>čitaonica</strong> u duhu Narodne biblioteke. Muzika kao vinil
+prirodno nosi tvoje omote ploča.</p>
+<h3
+id="52-koliko-to-može-tvoj-računar-threadripper-pro-3945wx-64-gb-arc-b580-12-gb">5.2
+Koliko to može tvoj računar (Threadripper PRO 3945WX, 64 GB, Arc B580 12
+GB)</h3>
+<p>Bitno: Neo danas <strong>nema GPU drajver</strong> (klasa 0, crta
+procesor preko UEFI framebuffera). Drajver za Arc je korak 634.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Šta</th>
+<th>Danas (klasa 0, crta CPU, 24 niti)</th>
+<th>Sa drajverom za Arc B580 (klasa 3)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ravno 2D</td>
+<td>Već radi</td>
+<td>Glatko, efekti Puno</td>
+</tr>
+<tr class="even">
+<td><strong>Soba 2.5D</strong>, 1920x1080</td>
+<td><strong>Da, 60 fps</strong> uz unapred iscrtane predmete (sprajtove)
+i crtanje samo promenjenih delova. Procena: nekoliko procenata
+CPU-a</td>
+<td>Trivijalno, i u 4K</td>
+</tr>
+<tr class="odd">
+<td>Prostor 3D, jednostavan (stotine predmeta, teksture, bez senki)</td>
+<td><strong>Moguće, ~30-60 fps</strong> sa softverskim rasterizerom
+raspoređenim na 24 niti (procena, nije mereno; poređenje: Mesa
+llvmpipe)</td>
+<td>4K 120 Hz bez problema</td>
+</tr>
+<tr class="even">
+<td>Prostor 3D, lep (senke, odsjaj, staklo)</td>
+<td>Ne, presporo</td>
+<td>Da, B580 je klasa savremenih srednjih kartica</td>
+</tr>
+<tr class="odd">
+<td>VR</td>
+<td>Ne</td>
+<td>Da, uz OpenXR/Monado (663)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Ostali ciljevi</th>
+<th>Soba 2.5D</th>
+<th>Prostor 3D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zen 2 / Intel 10. gen sa ugrađenom grafikom (klasa 1, 649)</td>
+<td>Da, glatko</td>
+<td>Da, jednostavan, 1080p</td>
+</tr>
+<tr class="even">
+<td>Raspberry Pi 5 (V3D 7)</td>
+<td>Da</td>
+<td>Jednostavan, 720p (netestirano, nema ARM testera)</td>
+</tr>
+<tr class="odd">
+<td>Stari PC bez drajvera</td>
+<td>Da, CPU</td>
+<td>Ne</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zaključak:</strong> 2.5D Soba je pravi eksperiment za sada:
+radi na tvom PC-u već na framebufferu, radi na svim Lite ciljevima, i ne
+čeka GPU drajver.</p>
+<h3 id="53-texeli-i-vokseli-da-li-ubrzavaju-25d">5.3 Texeli i vokseli:
+da li ubrzavaju 2.5D?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Tehnika</th>
+<th>Šta je</th>
+<th>Za Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Texel / atlas sprajtova (impostori)</strong></td>
+<td>Predmet se iscrta jednom (iz 4-8 uglova) u teksturu, posle se samo
+kopira</td>
+<td><strong>Najveće ubrzanje za Sobu.</strong> Ikone i predmeti su
+gotove sličice u atlasu, CPU samo slaže i sortira po dubini. Ovo je put
+za klasu 0</td>
+</tr>
+<tr class="even">
+<td><strong>Voxel Space (visinska mapa)</strong></td>
+<td>Teren iz mape visina i boja, crta se kolonama</td>
+<td>Odlično za <strong>teren u igrama</strong> (svemirski brod iznad
+planete, Atomi u 3D) na CPU-u; nije potrebno za ikone</td>
+</tr>
+<tr class="odd">
+<td><strong>Pravi vokseli (3D mreža kockica)</strong></td>
+<td>Svet od kockica, lako se menja</td>
+<td>Odlično za <strong>editor nivoa</strong> (Atomi, Arena): korisnik
+slaže kockice. Za sto previše</td>
+</tr>
+<tr class="even">
+<td><strong>Dirty rectangles</strong></td>
+<td>Crta se samo ono što se promenilo</td>
+<td>Obavezno uz sve gore, kao na Amigi</td>
+</tr>
+</tbody>
+</table>
+<p>Odgovor: <strong>da, ali texel atlas (impostori) je glavni dobitak za
+sto, vokseli su za igre i editore nivoa.</strong></p>
+<p><strong>Inspired by:</strong> Voxel Space (NovaLogic, Comanche, DOS,
+1992); Filmation (Ultimate, 1984); MagicaVoxel (ephtracy, 2013) za
+editor; impostori u igrama (2000-te).</p>
+<h3 id="54-prostorni-i-pseudo-3d-zvuk">5.4 Prostorni i pseudo-3D
+zvuk</h3>
+<p>Slažem se: zvuk se premalo koristi, a mnogo pomaže orijentaciji i
+nije naporan za oči.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Ideja</th>
+<th>Kako radi</th>
+<th>Podrazumevano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Zvuk prati mesto</strong></td>
+<td>Obaveštenje se čuje sa strane ekrana na kojoj je prozor (levo/desno,
+blago); u Sobi i daljina</td>
+<td>Da, u profilu Mirno, tiho</td>
+</tr>
+<tr class="even">
+<td><strong>Earcon po vrsti</strong></td>
+<td>Kratak zvučni znak: dokument šušti, slika "škljocne", muzika kratko
+pucketanje ploče, folder drvo</td>
+<td>Da (već deo tema zvuka 600-611)</td>
+</tr>
+<tr class="odd">
+<td><strong>Sonar</strong></td>
+<td>"Gde je…?" u Find-u: tih ping dolazi iz pravca predmeta u Sobi, jači
+kako se mišem približavaš</td>
+<td>Uključuje se po želji</td>
+</tr>
+<tr class="even">
+<td><strong>Zvučni tok zadatka</strong></td>
+<td>Kraj dugog posla (izvoz, kopiranje) ima zvuk koji raste dok
+traje</td>
+<td>Da, tiho</td>
+</tr>
+<tr class="odd">
+<td><strong>Pristupačnost</strong></td>
+<td>Za slabovide: Soba se može "obići" zvukom i tastaturom, svaki
+predmet kaže ime iz svog pravca</td>
+<td>Uključeno u ACCESS (150-154)</td>
+</tr>
+<tr class="even">
+<td><strong>Igre i VR</strong></td>
+<td>Pun HRTF 3D zvuk na slušalicama</td>
+<td>U igrama</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Najbolja kombinacija za rad (preporuka):</strong> <strong>2D
+za rad + 2.5D Soba za pregled (jedan taster) + tih prostorni zvuk
+svuda.</strong> Puni 3D samo za gledanje, igru i VR. Tako se dobija
+orijentacija bez zamaranja očiju i bez gubitka preciznosti.</p>
+<p><strong>Inspired by:</strong> SonicFinder (William Gaver, Apple
+Macintosh, 1989); earcons (Meera Blattner i saradnici, 1989); Amiga
+Paula stereo kanali (Commodore, 1985); Aureal A3D (PC, 1997); Microsoft
+Soundscape (2018, otvoren kod 2023); OpenAL Soft (LGPL, Linux/Windows,
+2009-danas) i Steam Audio (Valve, Apache 2.0 od 2024).</p>
+<p><strong>Srpski ugao:</strong> set zvukova <em>Kafana i kolo</em>:
+obaveštenja kao tamburica iz pravca prozora; u Sobi iz '85 kasetofon
+svira iz ugla sobe; <em>Pitaj Neo</em> govori srpski iz smera Dijane na
+stolu.</p>
+<hr />
+<h2 id="6-biblioteke-za-developere-sdk">6. Biblioteke za developere
+(SDK)</h2>
+<p>Imena po tvom predlogu, sa <code>neo-</code> predznakom kao ostale
+biblioteke; tvoja kratka imena ostaju kao aliasi (kao Amiga imena).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Biblioteka</th>
+<th>Alias</th>
+<th>Šta daje</th>
+<th>Na čemu stoji</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>neo-25dgui.library</strong></td>
+<td><code>25dgui.library</code></td>
+<td>Izometrijska mreža, sprajtovi i atlas (impostori), sortiranje po
+dubini, dirty rects, klik na predmet, Voxel Space teren</td>
+<td>neo-rtg.library; radi na klasi 0</td>
+</tr>
+<tr class="even">
+<td><strong>neo-3dgui.library</strong></td>
+<td><code>3dgui.library</code></td>
+<td>Scena, kamera, mreže, teksture, svetlo; prozor kao ravan u 3D;
+softverski rasterizer (više niti) + Vulkan preko Mese kad postoji
+drajver; OpenXR most za VR</td>
+<td>neo-rtg.library; Warp3D/MiniGL aliasi (581)</td>
+</tr>
+<tr class="odd">
+<td><strong>neo-3dsound.library</strong></td>
+<td><code>3dsound.library</code></td>
+<td>Zvuk na poziciji (x, y, z), daljina, HRTF na slušalicama, earconi,
+sonar</td>
+<td>neo-ahi.library; OpenAL Soft ili sopstveni</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Sloj</th>
+<th>Primer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Neo BASIC</td>
+<td><code>SCENE</code>, <code>OBJECT 1 LOAD "brod.obj"</code>,
+<code>CAMERA 0,5,-10</code>, <code>ISO MAP 1</code>,
+<code>SOUND 3 AT x,y,z</code>, <code>VOXEL TERRAIN</code> (nastavak
+B42/B43 SPRITE/LAYER/TILE)</td>
+</tr>
+<tr class="even">
+<td>Neo DOS</td>
+<td><code>LOOK DESK FLAT / ROOM / SPACE</code>,
+<code>SOUND SPATIAL ON</code></td>
+</tr>
+</tbody>
+</table>
+<p>Napomena: prave deljene <code>.library</code> dolaze posle Genode-a
+(odluka BOOPSI/LIBS: C sada, B posle Genode-a, D za 1.1). Do tada su ovo
+moduli unutar Neo Kit-a sa istim API-jem, pa se programi ne menjaju kad
+postanu prave biblioteke.</p>
+<p><strong>Srpski ugao:</strong> prvi primer u SDK-u je <strong>3D
+Galaksija</strong> koja se okreće (model računara iz 1983) i
+izometrijska <em>Soba iz '85</em>; dokumentacija SR i EN od prvog
+dana.</p>
+<hr />
+<h2 id="7-igre-koje-pokazuju-motor-i-gui">7. Igre koje pokazuju motor i
+GUI</h2>
+<p>Sve su <strong>originalne</strong> igre (bez tuđih imena, slika,
+muzike i nivoa), na policama postojeće Arkade. Svaka ima: igrač protiv
+računara, kooperacija protiv računara, igrač protiv igrača preko LAN-a,
+školski mod (preko Neo School, 743-747), i <strong>editor nivoa</strong>
+koji je deo same igre.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Radno ime</th>
+<th>Inspired by</th>
+<th>Šta je</th>
+<th>2D › 2.5D › 3D › VR</th>
+<th>Srpski ugao</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Atomi</strong> (nova originalna igra)</td>
+<td>Atomix (Thalion, Amiga/Atari ST, 1990); KAtomic (KDE, GPL,
+Linux)</td>
+<td>Klizi atome dok ne složiš molekul</td>
+<td>2D tabla › izometrijska › 3D molekul u kocki od voksela › VR
+"laboratorija"</td>
+<td>Nivoi za hemiju u školi sa srpskim nazivima; paket <em>Laboratorija
+Pavla Savića</em></td>
+</tr>
+<tr class="even">
+<td><strong>Kristal: Dragulji</strong> (mod postojećeg
+<strong>Kristala</strong>, ne nova igra)</td>
+<td>Columns (Sega, 1990); Bejeweled (PopCap, 2001)</td>
+<td>Pored heksagonalnih blokova, mod spajanja dragulja i editor
+nivoa</td>
+<td>2D › 2.5D heks tabla › 3D toranj</td>
+<td>Dragulji kao motivi sa pirotskog ćilima; muzika iz Gramofona</td>
+</tr>
+<tr class="odd">
+<td><strong>Arena 22</strong> (nova originalna igra)</td>
+<td>Trex Warrior: 22nd Century Gladiator (Thalion, Amiga/Atari ST,
+1991)</td>
+<td>Kratka arena: tvoje vozilo protiv dronova, polja za skok/štit,
+kupovina oružja između dana. <strong>Showcase koji korisnici
+modduju</strong> (nova arena, dron, oružje kao tekst fajl)</td>
+<td>2.5D izometrijski › 3D › VR</td>
+<td>Arena u Beogradu 2126, na Ušću; dronovi "Vrapci"</td>
+</tr>
+<tr class="even">
+<td><strong>Orbita</strong> (nova originalna igra)</td>
+<td>Elite (Acornsoft, BBC Micro, 1984); Frontier: Elite II (1993);
+Frontier: First Encounters (1995); Oolite (GPL, 2004)</td>
+<td>Mali svemirski demo: jedan sistem, jedan brod, njutnovski let,
+pristajanje na stanicu, trgovina sa 5 roba. Korisnik dodaje sisteme i
+brodove</td>
+<td>Vektorski 3D sa teksturama, Voxel Space za sletanje › VR kokpit</td>
+<td>Sistem <em>Milanković</em>, stanice <em>Tesla</em> i <em>Pupin</em>,
+brod <em>Galeb</em> (po G-2 Galebu)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Važno za Orbitu i JJFFE:</strong> JJFFE je rekonstrukcija
+<strong>originalnog</strong> DOS izvršnog fajla Frontier: First
+Encounters; i novi Amiga 68K port (novembar 2026) zahteva originalne
+podatke igre i nije zvaničan. Neo <strong>ne može da isporuči</strong>
+igru zasnovanu na JJFFE. Predlog: <strong>sopstveni motor</strong> na
+neo-3dgui.library, a za ljubitelje Oolite (GPL) u Linux kutiji i
+<em>Donesi svoje fajlove</em> stranica (kao za OpenXcom) za one koji
+imaju original.</p>
+<p>Redosled po težini: Kristal mod (najlakši, igra postoji) › Atomi ›
+Arena 22 › Orbita.</p>
+<hr />
+<h2 id="8-koraci-rezervisani-16-decembra-2026">8. Koraci (rezervisani
+16. decembra 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Verzija</th>
+<th>Procena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>789</td>
+<td>Prefs čvorišta: 8 pločica, laki izbori, <em>Više…</em> u mestu,
+Napredno kao mod, <em>Vrati</em> 10 s, Neo DOS ekvivalent uz svako
+podešavanje, sinonimi u pretrazi (nadogradnja 699)</td>
+<td>1.0</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>790</td>
+<td>Pravilo menija: jedan nivo podmenija, najviše 7 stavki,
+"Podešavanja…" vodi u čvorište, <code>PREFS izgled/tema</code> duboki
+linkovi</td>
+<td>1.0</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>791</td>
+<td><strong>Zadatak</strong> u DreamCatcher-u: otvori/odloži/završi,
+stanje prozora (697), Traka i Win+Tab po zadacima, <code>TASK</code> u
+Neo DOS-u, <code>TASK</code> u Neo BASIC-u</td>
+<td>1.1</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>792</td>
+<td>Traka <strong>"Šta želiš da uradiš?"</strong>: rečnik glagola SR/EN,
+plan pre izvršenja, Poništi; kasnije uz Pitaj Neo (668-672)</td>
+<td>1.1 (pravila), 1.2 (Pitaj Neo)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="odd">
+<td>793</td>
+<td><strong>Uđi u fajl</strong>: brzo uređivanje slike, videa i teksta u
+Kabinetu iz NeoPhoto/NeoFilm/Quill koda</td>
+<td>1.1</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="even">
+<td>794</td>
+<td>Multimodalno "ovo/ovde": glas + pokazivač/prst</td>
+<td>1.2</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>795</td>
+<td>Ambijentalni okidači (vreme, baterija, uređaj) i <em>Fokus</em> po
+zadatku, sve isključeno dok korisnik ne uključi</td>
+<td>1.1</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>796</td>
+<td><strong>neo-25dgui.library</strong> (izometrija, atlas, dirty rects,
+Voxel Space)</td>
+<td>1.1</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>797</td>
+<td><strong>neo-3dsound.library</strong> + prostorni zvuk na stolu,
+earconi, sonar</td>
+<td>1.1</td>
+<td>2 č-m</td>
+</tr>
+<tr class="even">
+<td>798</td>
+<td><strong>Soba 2.5D</strong> mod radnog stola (predmeti po vrsti
+fajla, Soba iz '85)</td>
+<td>1.1, eksperiment</td>
+<td>3 č-m</td>
+</tr>
+<tr class="odd">
+<td>799</td>
+<td><strong>neo-3dgui.library</strong> (softverski rasterizer, Vulkan
+preko Mese, OpenXR most)</td>
+<td>1.2</td>
+<td>4 č-m</td>
+</tr>
+<tr class="even">
+<td>800</td>
+<td><strong>Prostor 3D</strong> mod radnog stola, isti u VR-u</td>
+<td>1.2</td>
+<td>3 č-m</td>
+</tr>
+<tr class="odd">
+<td>801</td>
+<td>Kristal: mod Dragulji + editor nivoa</td>
+<td>1.1</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>802</td>
+<td>Atomi (2D/2.5D + editor), 3D/VR kasnije</td>
+<td>1.1 / 1.2</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>803</td>
+<td>Arena 22 (2.5D, mod fajlovi, LAN)</td>
+<td>1.2</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>804</td>
+<td>Orbita (mali svemirski demo, sopstveni motor)</td>
+<td>1.2</td>
+<td>4 č-m</td>
+</tr>
+<tr class="odd">
+<td>805</td>
+<td>Demo poslovi D1-D4 + HTML demo i video (po pravilu renderovanja, na
+milestone-u)</td>
+<td>uz 791-798</td>
+<td>1 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Ukupno ~38 č-m: <strong>1.0 = 2 č-m</strong> (789-790), <strong>1.1 ≈
+20,5 č-m</strong> (sa 805), <strong>1.2 ≈ 15,5 č-m</strong>. Napomena o
+veličini u ROADMAP-1.0 i lista planiranih updatea su dopunjene ovim
+brojevima.</p>
+<p>Svaka funkcija dobija ikonu ili mesto u start meniju i stavku u
+pull-down meniju (npr. <em>Prikaz › Soba</em>, <em>Datoteka › Novi
+zadatak</em>), docs SR+EN, "Inspired by" i demo.</p>
+<hr />
+<h2 id="9-odluke-prihvaćene-kako-su-predložene-16-decembra-2026">9.
+Odluke (prihvaćene kako su predložene, 16. decembra 2026)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pitanje</th>
+<th>Odluka</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O1</td>
+<td>Čvorišta: 8 kako je predloženo?</td>
+<td>Da</td>
+</tr>
+<tr class="even">
+<td>O2</td>
+<td>Advanced Prefs kao prekidač u istom prozoru umesto drugog
+prozora?</td>
+<td>Da (menja opis 699)</td>
+</tr>
+<tr class="odd">
+<td>O3</td>
+<td>Zadatak u 1.1 ili ranije?</td>
+<td>1.1, jer zavisi od DreamCatcher-a i snimanja stanja</td>
+</tr>
+<tr class="even">
+<td>O4</td>
+<td>Soba 2.5D kao eksperiment u 1.1, 3D u 1.2?</td>
+<td>Da</td>
+</tr>
+<tr class="odd">
+<td>O5</td>
+<td>Imena igara (Atomi, Kristal: Dragulji, Arena 22, Orbita)</td>
+<td>Radna imena, menjaj slobodno</td>
+</tr>
+<tr class="even">
+<td>O6</td>
+<td>Imena biblioteka: <code>neo-3dgui</code>, <code>neo-25dgui</code>,
+<code>neo-3dsound</code> + tvoja kratka kao alias?</td>
+<td>Da</td>
+</tr>
+</tbody>
+</table>
+<p>Izvori provereni: <a
+href="https://en.wikipedia.org/wiki/Trex_Warrior">Trex Warrior
+(Wikipedia)</a>, <a
+href="https://en.wikipedia.org/wiki/Virtuality_(product)">Virtuality
+(Wikipedia)</a>, <a
+href="https://www.generationamiga.com/2026/11/01/frontier-first-encounters-finally-arrives-on-amiga-68k-31-years-after-its-pc-debut/">FFE
+na Amigi 68K (Generation Amiga, nov 2026)</a>.</p>
+</body>
+</html>

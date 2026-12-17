@@ -7,6 +7,11 @@
 #   scripts/make-update-package.sh <out.tar>              after make-usb-image.sh (Secure Boot off)
 #   scripts/make-update-package.sh <out.tar> secureboot   after make-secureboot-image.sh
 #                                                         (the signed loader, the shim, the key)
+#   NEO_UPDATE_BASE=<old neo-update.tar or folder> scripts/make-update-package.sh <out-delta.tar> [secureboot]
+#                                                         a differential file (step 280): a changed file
+#                                                         travels as <name>.delta when that is smaller
+#                                                         than 80 % of it; it applies only to that version
+# What is new (step 279, Renewal): scripts/renewal/NEWS.sr and NEWS.en go in.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=${1:?usage: make-update-package.sh <out.tar> [secureboot]}
@@ -41,8 +46,38 @@ for f in fortress bootfs.tar; do
         || { echo "the loader was not built with this $f: build again" >&2; exit 1; }
 done
 commit=$(git rev-parse --short HEAD)
-echo "Neo update $commit $(date -u +%Y-%m-%d) ($kind)" > "$dir/VERSION"
-(cd "$dir" && sha256sum -- * | grep -v ' VERSION$' > SHA256SUMS)
+cp scripts/renewal/NEWS.sr scripts/renewal/NEWS.en "$dir/" 2>/dev/null || true
+(cd "$dir" && sha256sum -- grubx64.efi fortress bootfs.tar) > "$dir/TARGETSUMS"
+delta=""
+if [ -n "${NEO_UPDATE_BASE:-}" ]; then
+    base=$(mktemp -d)
+    trap 'rm -rf "$dir" "$base"' EXIT
+    if [ -d "$NEO_UPDATE_BASE" ]; then cp "$NEO_UPDATE_BASE"/* "$base/"; else tar -C "$base" -xf "$NEO_UPDATE_BASE"; fi
+    for f in grubx64.efi fortress bootfs.tar; do
+        [ -f "$base/$f" ] || continue
+        cmp -s "$base/$f" "$dir/$f" && { rm "$dir/$f"; continue; }
+        set -- $(python3 -I scripts/make-delta.py "$base/$f" "$dir/$f" "$dir/$f.delta")
+        if [ "$1" -lt $(( $2 * 8 / 10 )) ]; then
+            echo "$f: $(( $1 / 1024 )) KiB delta instead of $(( $2 / 1024 )) KiB" >&2
+            rm "$dir/$f"
+        else
+            rm "$dir/$f.delta"
+        fi
+    done
+    # A file that did not change is not carried at all; the kernel builds
+    # the set from the installed files and checks the loader's sums.
+    for f in grubx64.efi fortress bootfs.tar; do
+        if [ ! -f "$dir/$f" ] && [ ! -f "$dir/$f.delta" ]; then
+            python3 -I scripts/make-delta.py "$base/$f" "$base/$f" "$dir/$f.delta" >/dev/null
+        fi
+    done
+    delta=", differential"
+fi
+echo "Neo update $commit $(date -u +%Y-%m-%d) ($kind$delta)" > "$dir/VERSION"
+(cd "$dir" && sha256sum -- $(ls | grep -v '^VERSION$\|^TARGETSUMS$') > SHA256SUMS)
+# The sums of the whole files a delta builds.
+cat "$dir/TARGETSUMS" >> "$dir/SHA256SUMS"
+rm "$dir/TARGETSUMS"
 files=$(cd "$dir" && ls)
 tar --format=ustar --owner=0 --group=0 -C "$dir" -cf "$out" $files
 echo "$out: $(du -k "$out" | cut -f1) KiB, $(cat "$dir/VERSION")"
