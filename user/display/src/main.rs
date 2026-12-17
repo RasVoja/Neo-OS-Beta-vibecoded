@@ -2101,6 +2101,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Steps 769 and 773: freeze a program by name, neo: links.
             MAct::Dos("freeze", ("Zamrzni program (FREEZE)", "Freeze a program (FREEZE)")),
             MAct::Dos("link", ("Alati › Napravi link (LINK)", "Tools › Make a link (LINK)")),
+            // Steps 245 to 247: your own assigns, templates, script blocks.
+            MAct::Dos("assign", ("Alati › Moje dodele (ASSIGN)", "Tools › My assigns (ASSIGN)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),

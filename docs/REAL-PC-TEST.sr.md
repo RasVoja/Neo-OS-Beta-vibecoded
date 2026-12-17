@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bh. Skripte na AmigaDOS način: šabloni, tvoje dodele, IF blokovi (17. decembar 2026, koraci 245, 246, 247)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `COPY ?`, `ASSIGN ?`, `DISC ?` | Po jedan red šablona, `COPY FROM/A,TO/A` |
+| 2 | `DIR BOOT:[a-m]#?`, `DIR BOOT:[~a-m]#?` | Samo imena od a do m; pa sva ostala |
+| 3 | `MAKEDIR DH0:posao` (ili `ECHO x >DH0:posao/x`), `ASSIGN POSAO: DH0:posao/`, `ASSIGN POSAO: RAM: ADD`, `ASSIGN` | Na kraju spiska *Tvoje dodele*: `POSAO: DH0:posao/ + RAM:` |
+| 4 | `ECHO zdravo >RAM:r.txt`, `TYPE POSAO:r.txt` | `zdravo` (nađeno na drugom mestu) |
+| 5 | `ASSIGN SAVE`, restartuj Neo, `TYPE POSAO:x` | *1 dodela u ENVARC:assigns*; posle restarta POSAO: i dalje radi |
+| 6 | `ASSIGN C: DH0:` | *pripada sistemu i ne menja se* |
+| 7 | Sa `ECHO ... >>DH0:sk` napravi skriptu: `ask Dalje?`, `if warn`, `echo DA`, `else`, `echo NE`, `endif`; pa `EXECUTE DH0:sk`, odgovori `d` | `DA`; pokreni opet i odgovori `n`: `NE` |
+| 8 | Dodaj `skip kraj`, `echo preskočeno`, `lab kraj`, `failat 10`, `type nema`, `echo posle`; pokreni | Nema *preskočeno*; *nema: nema takvog fajla*, pa *skripta staje posle reda ...*, nema *posle* |
+| 9 | `TYPE nema`, `IF FAIL ECHO palo`, `RC` | `palo`, pa `RC 0` (ECHO je uspeo) |
+| 10 | Neo › *Alati › Moje dodele (ASSIGN)* | Neo DOS pokreće `ASSIGN` |
+
+Isto kao lista: 1) šabloni; 2) obrasci [a-m]; 3) ASSIGN ADD; 4) drugo mesto; 5) SAVE preživi restart; 6) sistemska imena zaštićena; 7) ASK i IF/ELSE; 8) SKIP, FAILAT; 9) IF FAIL i RC; 10) stavka menija.
+
 ## 4bg. Komande iz MorphOS-a, zamrzavanje programa, neo: linkovi (17. decembar 2026, koraci 776, 769, 773)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.

@@ -3895,3 +3895,16 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: `BATTERY` without AML, `NETSTAT` without TCP, the Caretaker's freeze button, *Copy link* to the clipboard.
 - Tested in QEMU (boot test: HASH SHA-256 and CRC32, TIMEIT, PATHPART, TEE into RAM:, NEWER, REQUESTSTRING and REQUESTCHOICE answered, WAITFOR, QUOTE, FREEZE, LINK and a `neo:prefs/` link). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bg.
 - About 260 h (776 170, 769 30, 773 60).
+
+## Scripts the AmigaDOS way: templates, patterns, your own assigns, IF blocks (17 December 2026, steps 245, 246 and 247)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 245 | `COMMAND ?` gives the template (44 commands); patterns `[a-z]`, `[~a-z]`, `%`, `'` next to `#?` and `~( )`, with host tests | `user/neo-dos/src/lib.rs`, `user/neodos/src/scripts.rs` |
+| 246 | `ASSIGN <name:> <place> [ADD\|PREPEND\|DEFER\|PATH]`, `REMOVE`, `SAVE`, `LOAD` (`ENVARC:assigns`, loaded at start), names used in every command line | `user/neodos/src/scripts.rs`, `user/neodos/src/main.rs` |
+| 247 | `ASK`, `IF WARN\|ERROR\|FAIL`, `IF ... ELSE ... ENDIF` blocks, `SKIP [BACK]`/`LAB`, `FAILAT`, `QUIT`, `RC`; failures set the return code | `user/neodos/src/scripts.rs` |
+
+- Inspired by: AmigaDOS 1.3 to 3.1 (Commodore, 1985 to 1994).
+- Not done: keyword synonyms from language packs (need the catalogs of step 863 per command).
+- Tested in QEMU (boot test: `COPY ?`, a script with ASK, IF WARN / ELSE / ENDIF, SKIP and LAB, IF FAIL; ASSIGN ADD, SAVE, REMOVE; DIR with `[a-c]#?`). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bh. Menu: Neo › *Tools › My assigns (ASSIGN)*.
+- About 230 h (245 70, 246 80, 247 80).

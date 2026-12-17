@@ -36,6 +36,8 @@ Od 10. decembra 2026 (korak 616) `RESTART` je **topli** na x86_64: Neo skoči na
 Od 12. decembra 2026 (koraci 697 do 699, 691): **`RESTART` i tri prsta prvo snimaju stanje** (drže se 2 s; ENV: promenljive, aliasi, prompt, volumen, poslednji otkucani redovi i otvoreni programi idu u `DH0:state/`, pa reset OS-a; sledeći start kaže *Nastavljaš gde si stao*). **`STATE`** pokazuje snimke, `STATE SAVE` pravi jedan sada, `STATE FORGET` počinje čisto, `STATE AUTO <minuta>|OFF` podešava automatski snimak (podrazumevano 5 minuta: *u slučaju nestanka struje ste 5 minuta nazad gde ste stali*). Laku noć i `ENDCLI` su čist kraj. Tvrdi reset je `RESTART FULL` ili levi Shift + desni Shift + Esc, u Naprednim podešavanjima. **`PREFS`**, `PREFS ADVANCED`, `PREFS FIND <reč>` izlistavaju podešavanja; **`TESTER`** je Testerski sto. *Inspirisano: Resume (Mac OS X Lion, 2011), Word AutoRecover (1997), Amiga fioka Prefs (1990), Ubuntu Apport (2007).*
 
 Od koraka 373 (3. decembar 2026): **Neo DOS govori jezikom radnog stola.** Uz `SETENV lang sr` (ili dugme jezika u Traci, korak 615) `HELP` i svakodnevni odgovori su na srpskom: `nema.txt: nema takvog fajla`, `Upisano 6 bajtova u ram:a.txt`, `Doviđenja.`; uz `cyr` isto na ćirilici (`нема таквог фајла`), napravljeno od latinice reč po reč, dok naredbe, volumeni, fajlovi i tasteri ostaju kakvi jesu (`DIR`, `DH0:`, `Home`). `en` i `both` ostaju na engleskom (red u terminalu ima mesta za jedan jezik). Još nije na srpskom: ređe poruke i reči samih programa. *Inspirisano: Locale i njegovi katalozi (AmigaOS 2.1, 1992), `LANG` u Unix ljuskama (POSIX, 1988).*
+Od koraka 245 do 247 (17. decembar 2026): **skripte na AmigaDOS način.** `COPY ?` (svaka naredba sa `?`) ispisuje svoj šablon, `COPY FROM/A,TO/A`. Obrasci znaju `#?`, `~(...)`, `[a-z]`, `[~a-z]`, `%` (ništa) i `'` (sledeći znak kao takav), u neo-dos.library. `ASSIGN WORK: DH0:work/` pravi tvoje ime, `ASSIGN WORK: RAM: ADD` stavlja drugo mesto pod isto ime (pobeđuje prvo mesto gde fajl postoji), `PREPEND` ga stavlja prvo, `DEFER` proverava mesto tek pri upotrebi, `ASSIGN WORK: REMOVE` ga uklanja, `ASSIGN SAVE` ih čuva u `ENVARC:assigns` i vraćaju se pri svakom startu; sistemska imena (`C:`, `LIBS:` ...) se ne mogu uzeti. U `EXECUTE` skriptama: `ASK "Dalje?"` (da daje WARN, 5), `IF WARN|ERROR|FAIL`, `IF [NOT] EXISTS <fajl>` i `IF <a> = <b>` kao blokovi sa `ELSE` i `ENDIF`, `SKIP <oznaka> [BACK]` do `LAB <oznaka>`, `FAILAT <n>` zaustavlja skriptu kad povratni kod dostigne n, `QUIT [<rc>]`. Fajl ili naredba koje nema daju 20 (FAIL); `RC` pokazuje poslednji kod. *Inspirisano: skripte AmigaDOS-a 1.3 do 3.1, šabloni ReadArgs i ASSIGN ADD/PATH/DEFER (Commodore, 1985 do 1994).* Nije urađeno: sinonimi ključnih reči iz jezičkih paketa (traže kataloge koraka 863 za svaku naredbu).
+
 ## Plan: iz AmigaDOS-a
 
 Zasluge navodimo što poštenije možemo; gde detalj originala još treba proveriti, red to i kaže.
@@ -77,9 +79,9 @@ Posle koraka 244 ([ADVANCED.sr.md](ADVANCED.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 245 | Šabloni `#?` i `~(...)` pored `*` i `?`; jedan šablon argumenata po naredbi, `NAREDBA ?`, sinonimi ključnih reči iz jezičkih paketa |
-| 246 | `ASSIGN` sa `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` i `LOAD`, na Neo sistemu montiranja |
-| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` u `EXECUTE` skriptama |
+| 245 | Šabloni `#?` i `~(...)` pored `*` i `?`; jedan šablon argumenata po naredbi, `NAREDBA ?`, sinonimi ključnih reči iz jezičkih paketa (urađeno 17. dec 2026, sinonimi kasnije) |
+| 246 | `ASSIGN` sa `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` i `LOAD`, na Neo sistemu montiranja (urađeno 17. dec 2026) |
+| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` u `EXECUTE` skriptama (urađeno 17. dec 2026) |
 | 248 | `CHARSETCONVERT` (sa srpskim kodnim stranama) i `CHANGETASKPRI` |
 | 249 | `MOUNT SSH:`, `SMB:`, `P9:` i `MIRROR` sa planom |
 | 250 | `AUTOMATE`, `NTP` i vremenska zona, `PING`, `ROUTE`, `TRACE` |

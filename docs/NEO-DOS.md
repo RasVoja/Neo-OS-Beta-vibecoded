@@ -36,6 +36,8 @@ Since 12 December 2026 (steps 697 to 699, 691): **`RESTART` and the three-finger
 
 Since step 373 (3 December 2026): **Neo DOS speaks the desk's language.** With `SETENV lang sr` (or the Bar's language button, step 615) `HELP` and the everyday answers come in Serbian: `nema.txt: nema takvog fajla`, `Upisano 6 bajtova u ram:a.txt`, `Doviđenja.`; with `cyr` the same in Cyrillic (`нема таквог фајла`), made from the Latin word by word, while commands, volumes, files and keys stay as they are (`DIR`, `DH0:`, `Home`). `en` and `both` keep English (a terminal line has room for one language). Not yet in Serbian: the rarer messages and the programs' own words. *Inspired by: Locale and its catalogs (AmigaOS 2.1, 1992), `LANG` in Unix shells (POSIX, 1988).*
 
+Since steps 245 to 247 (17 December 2026): **scripts the AmigaDOS way.** `COPY ?` (any command with `?`) prints its template, `COPY FROM/A,TO/A`. Patterns know `#?`, `~(...)`, `[a-z]`, `[~a-z]`, `%` (nothing) and `'` (the next sign as itself), in neo-dos.library. `ASSIGN WORK: DH0:work/` makes your own name, `ASSIGN WORK: RAM: ADD` puts a second place under it (the first place where the file is wins), `PREPEND` puts it first, `DEFER` checks the place only when used, `ASSIGN WORK: REMOVE` takes it away, `ASSIGN SAVE` keeps them in `ENVARC:assigns` and they come back at every start; the system's names (`C:`, `LIBS:` ...) cannot be taken. In `EXECUTE` scripts: `ASK "Go on?"` (yes gives WARN, 5), `IF WARN|ERROR|FAIL`, `IF [NOT] EXISTS <file>` and `IF <a> = <b>` as blocks with `ELSE` and `ENDIF`, `SKIP <label> [BACK]` to `LAB <label>`, `FAILAT <n>` stops the script when a return code reaches n, `QUIT [<rc>]`. A missing file or command gives 20 (FAIL); `RC` shows the last code. *Inspired by: AmigaDOS 1.3 to 3.1 scripts, ReadArgs templates and ASSIGN ADD/PATH/DEFER (Commodore, 1985 to 1994).* Not done: keyword synonyms from language packs (they need the locale catalogs of step 863 for every command).
+
 ## Planned: from AmigaDOS
 
 Credits are given as fairly as we can; where a detail of an original still needs checking, the line says so.
@@ -77,9 +79,9 @@ After step 244 ([ADVANCED.md](ADVANCED.md)):
 
 | Step | Work |
 | --- | --- |
-| 245 | `#?` and `~(...)` patterns next to `*` and `?`; one template per command, `COMMAND ?`, keyword synonyms from language packs |
-| 246 | `ASSIGN` with `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` and `LOAD`, on the Neo mount system |
-| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` in `EXECUTE` scripts |
+| 245 | `#?` and `~(...)` patterns next to `*` and `?`; one template per command, `COMMAND ?`, keyword synonyms from language packs (done 17 Dec 2026, synonyms later) |
+| 246 | `ASSIGN` with `ADD`, `PREPEND`, `REMOVE`, `DEFER`, `PATH`, `SAVE` and `LOAD`, on the Neo mount system (done 17 Dec 2026) |
+| 247 | `ASK`, `IF WARN`, `ELSE`, `ENDIF`, `SKIP`, `LAB`, `FAILAT` in `EXECUTE` scripts (done 17 Dec 2026) |
 | 248 | `CHARSETCONVERT` (with the Serbian code pages) and `CHANGETASKPRI` |
 | 249 | `MOUNT SSH:`, `SMB:`, `P9:` and `MIRROR` with its plan |
 | 250 | `AUTOMATE`, `NTP` and a time zone, `PING`, `ROUTE`, `TRACE` |

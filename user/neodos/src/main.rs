@@ -102,6 +102,7 @@ mod libapis;
 mod libstat;
 mod morphos;
 mod prefs;
+mod scripts;
 mod soundcards;
 mod state;
 mod talas;
@@ -577,6 +578,7 @@ impl Shell {
                 }
                 None => println!("{}: {}", name, tr("nepoznata naredba ili program", "unknown command or program")),
             }
+            scripts::set_rc(20);
             neo_rt::dijana_tip(neo_rt::TIP_UNKNOWN_COMMAND);
             return;
         };
@@ -1729,16 +1731,8 @@ impl Shell {
             println!("{}: not text", name);
             return;
         };
-        for line in script.lines() {
-            let line = strip_comment(line).trim();
-            if line.is_empty() || line.starts_with(';') {
-                continue;
-            }
-            println!("{}> {}", Volume(VOLUMES[self.current].0), line);
-            if command(self, hist, line, 1).is_some() {
-                break;
-            }
-        }
+        // Blocks, labels, ASK and FAILAT (step 247) live in scripts.rs.
+        let _ = scripts::run(self, hist, script);
     }
 
     fn cd(&mut self, arg: &str) {
@@ -3073,11 +3067,11 @@ fn help() {
         "Help and the desk: HELP TOPICS (Help for the whole system), HELP <topic> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (tips for switching); THEME [SHOW | TEST | SAVE <file> | LOAD <file>] (a theme file, put in use at once); KIT GADGETS (ToolBar, ProgressBar, pie and bars); ICONS (the Neo icons); THUMB [picture] (a thumbnail, kept in the cache); NOTIFY [DONE|WARN] <text> (a notification on the desk; NOTIFY alone lists them); GFX MODE (the mode, the refresh and the 1920 x 1080 plan).",
         "Files: DIR [vol:] [pattern], TYPE <file>, MORE <file>, CD <vol:>, INFO, WRITE <file> <text>, ECHO <text> [> or >> <file>], COPY <from> <to> (or <pattern> <place>), MOVE, RENAME <from> <to>, DELETE <file or pattern>, TOUCH <file>, TREE [vol:], EDIT <file> (a line editor), HISTORY. Patterns take * and ?.",
         "Text: HEAD, TAIL <file> [n], WC, SORT, UNIQ, TAC, NUMBER <file>, CMP <a> <b>, HEXDUMP <file> [n], SEARCH <word> [vol:] (inside files), FIND <part> [vol:] (in names), REPLACE <file> <old> <new>.",
-        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
+        "Scripts: EXECUTE <script>, SET <name> <text> and $name, IF [NOT] EXISTS <file> <cmd>, IF [NOT] <a> = <b> <cmd>, IF WARN|ERROR|FAIL <cmd>; in a script IF ... ELSE ... ENDIF blocks, ASK \"<question>\" (yes = WARN), SKIP <label> [BACK] and LAB <label>, FAILAT <n>, QUIT [<rc>]; RC the last return code; <COMMAND> ? its template (AmigaDOS style); patterns #?, ~(...), [a-z], [~a-z], % and 'x; FOR <name> IN <words> DO <cmd>, REPEAT <n> <cmd>, WAIT <seconds>, ALIAS <name> <text>, CALC <sum>.",
         "Settings: SETENV [SAVE] <name> <text> (SAVE keeps it in ENVARC: on DH0:; SETENV SAVE alone keeps all of ENV:), GETENV <name>, UNSETENV [SAVE] <name>, ENV (what is set), ENVARC (what is kept). ENVARC: is loaded at start and is protected: DELETE <file> FORCE if you mean it. Keyboard: SETENV SAVE kbd us|sr|cyr (Alt+Shift and the Bar do it themselves).",
         "Looks: LOOKMENU (or LOOKS, IZGLED) picks Neo Silver, ICE Look, ICE 8 or Roots and keeps it in ENVARC:look; A there asks at every start, N never. SETENV look ice8 does it by hand; Win+L switches at once. SETENV look srbija is Ja volim Srbiju (I love Serbia): everything in Cyrillic, the prompt Бре>, RECNIK (the joke dictionary; RECNIK DODAJ word = meaning adds yours, RECNIK LISTA, RECNIK DANA), BRE, and Cyrillic names such as ДИР and ПОМОЋ. KIT [letters] tests the Neo Kit list (100000 rows: sort, find, draw).",
         "Bin: DELETE keeps a copy in the Bin (Dijana); BIN lists it, RESTORE <name>, EMPTYBIN.",
-        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours. ASSIGN lists every name, as on the Amiga: SYS:, C: (the programs), S: (scripts: DH0:s/ then BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. STARTUP shows what ran at start (BOOT:s/startup-sequence first), STARTUP SKIP leaves your scripts out once.",
+        "TEMP: (or T:) is RAM:t/, for things made for a moment: empty after every restart, files older than TEMPHOURS (24) hours cleaned away. TEMP: alone goes there, TEMP tells what is in it, TEMP CLEAN empties it now (and DH0:t/), TEMPHOURS <n> changes the hours. ASSIGN lists every name, as on the Amiga: SYS:, C: (the programs), S: (scripts: DH0:s/ then BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. ASSIGN <name:> <place> [ADD|PREPEND|DEFER|PATH] makes your own name (several places under one), ASSIGN <name:> REMOVE, ASSIGN SAVE and LOAD (ENVARC:assigns, loaded at start). STARTUP shows what ran at start (BOOT:s/startup-sequence first), STARTUP SKIP leaves your scripts out once.",
         "Screen: GRAB [DH0] one picture of the screen into TEMP:; RECORD <seconds> [fps] [DH0] records the screen while you work (up to 10 a second, 600 s), RECORD STOP ends it, RECORD alone tells how far it is. The pictures are QOI files; scripts/rec-to-video.sh makes an MP4.",
         "Disk: DU [vol:] (files and bytes), NEWEST [vol:] (last written), CRC <file> (CRC-32). MOUNT lists every disk and partition (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 takes partition 3; DISMOUNT USB0: before you pull a stick out.",
 "First steps: TOUR shows Dijana's tour of the desk (also Help and the Neo menu); TOUR DONE keeps it away at the start, TOUR AGAIN brings it back.",
@@ -3097,11 +3091,11 @@ fn help() {
         "Pomoć i radni sto: HELP TOPICS (Pomoć za ceo sistem), HELP <tema> [DO | OPEN | WATCH]; TOUR FROM WINDOWS|MAC|AMIGA|LINUX (saveti za prelazak); THEME [SHOW | TEST | SAVE <fajl> | LOAD <fajl>] (fajl teme, odmah u upotrebi); KIT GADGETS (traka alata, traka napretka, pita i stubići); ICONS (Neo ikone); THUMB [slika] (sličica, čuva se u kešu); NOTIFY [DONE|WARN] <tekst> (obaveštenje na radnom stolu; samo NOTIFY ih izlistava); GFX MODE (režim, osvežavanje i plan za 1920 x 1080).",
         "Fajlovi: DIR [vol:] [uzorak], TYPE <fajl>, MORE <fajl>, CD <vol:>, INFO, WRITE <fajl> <tekst>, ECHO <tekst> [> ili >> <fajl>], COPY <odakle> <kuda> (ili <uzorak> <mesto>), MOVE, RENAME <staro> <novo>, DELETE <fajl ili uzorak>, TOUCH <fajl>, TREE [vol:], EDIT <fajl> (uređivač redova), HISTORY. Uzorci primaju * i ?.",
         "Tekst: HEAD, TAIL <fajl> [n], WC, SORT, UNIQ, TAC, NUMBER <fajl>, CMP <a> <b>, HEXDUMP <fajl> [n], SEARCH <reč> [vol:] (u fajlovima), FIND <deo> [vol:] (u imenima), REPLACE <fajl> <staro> <novo>.",
-        "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
+        "Skripte: EXECUTE <skripta>, SET <ime> <tekst> i $ime, IF [NOT] EXISTS <fajl> <naredba>, IF [NOT] <a> = <b> <naredba>, IF WARN|ERROR|FAIL <naredba>; u skripti blokovi IF ... ELSE ... ENDIF, ASK \"<pitanje>\" (da = WARN), SKIP <oznaka> [BACK] i LAB <oznaka>, FAILAT <n>, QUIT [<rc>]; RC poslednji povratni kod; <NAREDBA> ? njen šablon (kao u AmigaDOS-u); obrasci #?, ~(...), [a-z], [~a-z], % i 'x; FOR <ime> IN <reči> DO <naredba>, REPEAT <n> <naredba>, WAIT <sekunde>, ALIAS <ime> <tekst>, CALC <račun>.",
         "Podešavanja: SETENV [SAVE] <ime> <tekst> (SAVE ga čuva u ENVARC: na DH0:; samo SETENV SAVE čuva ceo ENV:), GETENV <ime>, UNSETENV [SAVE] <ime>, ENV (šta je postavljeno), ENVARC (šta je sačuvano). ENVARC: se učitava na startu i zaštićen je: DELETE <fajl> FORCE ako baš želiš. Jezik: SETENV SAVE LANG EN|SR|CYR|BOTH, ili dugme jezika u Traci. Tastatura: SETENV SAVE KBD US|SR|CYR (Alt+Shift i Traka to rade same).",
         "Izgledi: LOOKMENU (ili LOOKS, IZGLED) bira NEO SILVER, ICE LOOK, ICE 8 ili ROOTS i čuva ga u ENVARC:look; A tamo pita na svakom startu, N nikad. SETENV LOOK ICE8 to radi ručno; Win+L menja odmah. SETENV LOOK SRBIJA je izgled Ja volim Srbiju: sve na ćirilici, odziv Бре>, RECNIK (šaljivi rečnik; RECNIK DODAJ reč = značenje dodaje tvoju, RECNIK LISTA, RECNIK DANA), BRE i ćirilične naredbe kao ДИР i ПОМОЋ. KIT [slova] proverava Neo Kit listu (100000 redova: slaganje, traženje, crtanje).",
         "Kanta: DELETE čuva kopiju u Kanti (Dijana); BIN je izlistava, RESTORE <ime>, EMPTYBIN.",
-        "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate. ASSIGN izlistava sva imena, kao na Amigi: SYS:, C: (programi), S: (skripte: DH0:s/ pa BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. STARTUP pokazuje šta je radilo pri startu (prvo BOOT:s/startup-sequence), STARTUP SKIP jednom preskače tvoje skripte.",
+        "TEMP: (ili T:) je RAM:t/, za stvari napravljene na trenutak: prazan posle svakog restarta, fajlovi stariji od TEMPHOURS (24) sati se čiste. Samo TEMP: ide tamo, TEMP kaže šta je u njemu, TEMP CLEAN ga odmah prazni (i DH0:t/), TEMPHOURS <n> menja sate. ASSIGN izlistava sva imena, kao na Amigi: SYS:, C: (programi), S: (skripte: DH0:s/ pa BOOT:s/), L:, LIBS:, DEVS:, PREFS:, TOOLS:, EXPANSION:. ASSIGN <ime:> <mesto> [ADD|PREPEND|DEFER|PATH] pravi tvoje ime (više mesta pod jednim), ASSIGN <ime:> REMOVE, ASSIGN SAVE i LOAD (ENVARC:assigns, učitava se pri startu). STARTUP pokazuje šta je radilo pri startu (prvo BOOT:s/startup-sequence), STARTUP SKIP jednom preskače tvoje skripte.",
         "Ekran: GRAB [DH0] jedna slika ekrana u TEMP:; RECORD <sekunde> [FPS] [DH0] snima ekran dok radiš (do 10 u sekundi, 600 s), RECORD STOP ga završava, samo RECORD kaže dokle je stigao. Slike su QOI fajlovi; scripts/rec-to-video.sh pravi MP4.",
         "Disk: DU [vol:] (fajlovi i bajtovi), NEWEST [vol:] (poslednje upisano), CRC <fajl> (CRC-32). MOUNT izlistava diskove i particije (FAT, exFAT, NTFS ...); MOUNT DH1 DH0 3 uzima particiju 3; DISMOUNT USB0: pre nego što izvučeš stik.",
         "Prvi koraci: TOUR pokazuje Dijanin obilazak stola (i Pomoć i Neo meni); TOUR DONE ga ne pušta na startu, TOUR AGAIN ga vraća.",
@@ -4609,6 +4603,7 @@ fn tr(sr: &str, en: &str) -> Txt {
 
 /// "<name>: no such file", in Neo DOS's language.
 fn no_file(name: &str) {
+    scripts::set_rc(20);
     println!("{}: {}", name, tr("nema takvog fajla", "no such file"));
 }
 
@@ -4743,6 +4738,14 @@ fn expand_and_run(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> O
     let mut assigned = [0u8; 256];
     let text = match expand_assigns(text, &mut assigned) {
         Some(n) => core::str::from_utf8(&assigned[..n]).unwrap_or(text),
+        None => text,
+    };
+    // Your own names (ASSIGN WORK: DH0:work/, step 246).
+    let mut own = [0u8; 256];
+    let is_assign = text.trim_start().get(..7).is_some_and(|w| w.eq_ignore_ascii_case("assign "));
+    let own_n = if is_assign { None } else { scripts::expand_line(shell, text, &mut own) };
+    let text = match own_n {
+        Some(n) => core::str::from_utf8(&own[..n]).unwrap_or(text),
         None => text,
     };
     // FOR fills in its own $name for each word, so its line is left as typed.
@@ -5103,6 +5106,12 @@ fn guide_words(text: &str) -> Option<&str> {
 fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i64> {
     // The Drawer's window (step 226): its close box is seen here.
     drawer::poll();
+    // Every command starts with a good return code; IF and RC look at the
+    // one before (step 247).
+    let first = text.trim_start().split(' ').next().unwrap_or("");
+    if !first.eq_ignore_ascii_case("if") && !first.eq_ignore_ascii_case("rc") {
+        scripts::set_rc(0);
+    }
     expand_and_run(shell, hist, text, depth)
 }
 
@@ -5180,6 +5189,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     let cmd = cyr_alias(cmd);
     let is = |name: &str| cmd.eq_ignore_ascii_case(name);
     if cmd.is_empty() {
+    } else if arg == "?" && scripts::template(cmd) {
+        // `COMMAND ?`: the AmigaDOS template (step 245).
+    } else if is("ask") {
+        scripts::ask(arg);
+    } else if is("rc") {
+        println!("RC {}", scripts::rc());
     } else if is("dir") || is("ls") {
         shell.dir(arg);
     } else if is("type") || is("cat") {
@@ -5292,6 +5307,20 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         }
         let mut r = rest;
         let first = next_word(&mut r);
+        // IF WARN|ERROR|FAIL <command>: the last return code (step 247).
+        if let Some(w) = first.filter(|w| ["warn", "error", "fail"].iter().any(|x| w.eq_ignore_ascii_case(x))) {
+            let limit = if w.eq_ignore_ascii_case("warn") {
+                5
+            } else if w.eq_ignore_ascii_case("error") {
+                10
+            } else {
+                20
+            };
+            if (scripts::rc() >= limit) != negate && !r.trim().is_empty() {
+                return command(shell, hist, r, depth);
+            }
+            return None;
+        }
         let verdict = match first {
             Some(w) if w.eq_ignore_ascii_case("exists") => {
                 next_word(&mut r).map(|f| shell.open(f).map(|h| close_after(h, ())).is_some())
@@ -5704,7 +5733,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         shell.cd(vol);
         shell.dir(cmd);
     } else if is("assign") {
-        assign();
+        if !scripts::assign(shell, arg) {
+            assign();
+            scripts::list();
+        }
     } else if is("startup") {
         startup(arg);
     } else if is("temphours") {
@@ -6117,6 +6149,7 @@ fn neo_main() -> i64 {
                 plural(back, "setting", "settings")
             );
         }
+        scripts::load();
         let n = load_envarc(true);
         if n > 0 {
             if dos_lang() >= 2 {
