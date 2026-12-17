@@ -239,7 +239,7 @@ The **Brain** remembers and connects your projects, people, files and what you a
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
-| [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; proposed steps 832 to 840; added 16 December 2026 |
+| [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; steps 832 to 840 (in the roadmap); added 16 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb); NeoFilm for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |

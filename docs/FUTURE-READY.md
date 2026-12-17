@@ -6,7 +6,7 @@
 
 The owner adopted this motto on 16 December 2026. It says in four words what the whole system is: the look, the habits and the fun of the classics, built on a base that uses the newest hardware when it is there. It sits next to the leitmotiv (*Ease of look, ease of feel, ease of work, and real fun*) and the Retrofuture sub-line (*Retrograde to the Future*, [RETROFUTURE.md](RETROFUTURE.md)); it does not replace them.
 
-This page is an **analysis and a proposal**. The motto is adopted; the steps in section 6 (**832 to 840**) are **not in the roadmap** until the owner says yes. Everything here is **[lite]**, for ordinary x86_64 and ARM computers. The concept computer (Neo 500, 2000, 4000) is separate and not needed (*concept hardware*, [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
+The motto is adopted, and the owner said **"Da"** to the steps in section 6 (**832 to 840**) on 17 December 2026: they are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Docs only, nothing is coded yet. Everything here is **[lite]**, for ordinary x86_64 and ARM computers. The concept computer (Neo 500, 2000, 4000) is separate and not needed (*concept hardware*, [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
 
 ## 1. Four rules that do not bend
 
@@ -89,7 +89,7 @@ System offload (836) gives the boring jobs to the units built for them: encrypti
 | A nod in the motto | SR line *Retro, ali spreman za budućnost* on the splash screen of the Srbija and Yugonostalgia looks |
 | History | Mihajlo Pupin (the Pupin coil, 1899) in the Chips page help, as the man who made long lines carry the signal: *every unit on its own line* |
 
-## 6. Proposed steps 832 to 840 (not in the roadmap until yes)
+## 6. Steps 832 to 840 (in the roadmap since 17 December 2026)
 
 Steps 789 to 805 (open PR #238) and 807 to 831 (open PRs #240 and #241) are taken, so the proposal starts at **832**. Every step has a place in the Neo menu or Settings and an item in the pull-down menus, as the project rules ask.
 
@@ -108,7 +108,7 @@ Steps 789 to 805 (open PR #238) and 807 to 831 (open PRs #240 and #241) are take
 
 Of the 20 pm, about 15.5 are 1.1 and 4.5 are 1.2 (838, 839 and their part of 840). Nothing here enters 1.0, so the 1.0 size does not change.
 
-## 7. Decisions for the owner
+## 7. Decisions (taken with the "Da", 17 December 2026, as proposed)
 
 | # | Question | Proposal |
 | --- | --- | --- |

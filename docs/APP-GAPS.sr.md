@@ -2,7 +2,7 @@
 
 [English](APP-GAPS.md) · **Srpski** · Dodato 16. decembra 2026.
 
-Vlasnik je pitao (16. decembra 2026) kako da unapredimo nedostatke programa koje isporučujemo, uz tabelu poređenja GIMP-a, Inkscape-a i Kdenlive-a sa Adobe Photoshop-om, Illustrator-om, Premiere Pro-om i DaVinci Resolve-om. Ova strana je **analiza i predlog**: koraci u odeljku 5 (**841 do 851**) **nisu u roadmapu** dok vlasnik ne kaže da.
+Vlasnik je pitao (16. decembra 2026) kako da unapredimo nedostatke programa koje isporučujemo, uz tabelu poređenja GIMP-a, Inkscape-a i Kdenlive-a sa Adobe Photoshop-om, Illustrator-om, Premiere Pro-om i DaVinci Resolve-om. Vlasnik je 17. decembra 2026. rekao **„Da“**: koraci iz odeljka 5 (**841 do 851**) upisani su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Samo docs, još ništa nije kodirano.
 
 Pravila projekta važe i ovde: **funkcije idu u postojeće programe** (NeoPhoto, NeoFilm, Album, Quill), ne pravimo nove aplikacije; svaka ideja ima *Inspired by*; svaka AI pomoć je **lokalna, offline i isključena dok je ne uključiš**, bez AI iz oblaka kompanije; ispravke šaljemo nazad autorima (upstream, koraci 787 i 788).
 
@@ -69,7 +69,7 @@ Pravila projekta važe i ovde: **funkcije idu u postojeće programe** (NeoPhoto,
 - Generativni AI u 1.0. On dolazi najranije u 1.2, isključen, sa otvorenim modelom čiju licencu proverimo.
 - Rokove koje ne držimo mi: 10-bitna boja u Kdenlive-u i color-managed PDF u Inkscape-u zavise od autora tih programa; mi pomažemo, testiramo i šaljemo ispravke.
 
-## 5. Predlog koraka 841 do 851 (nisu u roadmapu dok ne bude "da")
+## 5. Koraci 841 do 851 (u roadmapu od 17. decembra 2026)
 
 Brojevi 832 do 840 su predlog za napredni hardver ([FUTURE-READY.sr.md](FUTURE-READY.sr.md)), pa ovaj kreće od **841**. Svaka stavka ima mesto u meniju programa i u pull-down meniju.
 
@@ -88,7 +88,7 @@ Brojevi 832 do 840 su predlog za napredni hardver ([FUTURE-READY.sr.md](FUTURE-R
 | 851 | Tabela slabosti po izdanju: posle svakog novog GIMP-a, Inkscape-a i Kdenlive-a (732) ova strana se osveži, ispravke idu autorima (787, 788) | 1.1, trajno | 1 č-m | — |
 | | **Ukupno** | | **oko 17 č-m** (1.0: 1,4; 1.1: oko 15,5; deo 846 u 1.2) | |
 
-## 6. Odluke za vlasnika
+## 6. Odluke (donete uz „Da“, 17. decembra 2026, kako je predloženo)
 
 | # | Pitanje | Predlog |
 | --- | --- | --- |
