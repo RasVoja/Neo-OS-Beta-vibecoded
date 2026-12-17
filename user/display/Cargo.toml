@@ -8,6 +8,7 @@ description = "Display service: sets the screen mode and draws the first window"
 [dependencies]
 neo-rt = { path = "../neo-rt" }
 neo-gfx = { path = "../neo-gfx" }
+neo-look = { path = "../neo-look" }
 
 [[bin]]
 name = "display"

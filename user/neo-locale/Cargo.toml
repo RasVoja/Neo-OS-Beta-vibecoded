@@ -1,0 +1,10 @@
+[package]
+name = "neo-locale"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-locale.library (alias locale.library): Serbian Latin, Cyrillic and English: plurals, cases, dates, catalogs (step 863)"
+
+[lib]
+test = false
+bench = false

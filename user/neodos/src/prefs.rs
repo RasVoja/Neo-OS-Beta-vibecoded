@@ -57,7 +57,7 @@ const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
 
-const PREFS: [Pref; 29] = [
+const PREFS: [Pref; 32] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -158,6 +158,31 @@ const PREFS: [Pref; 29] = [
         false,
     ),
     p(START, ("Start skripte", "Start scripts"), "startup", "STARTUP, STARTUP SKIP", "startup skripte scripts", false),
+    // Steps 862 to 864: neo-look, neo-locale and neo-lux.
+    p(
+        LOOK,
+        ("Izgledi i njihove boje", "Looks and their colours"),
+        "look",
+        "LOOK, LOOK <reč|word>",
+        "izgled look boje colours tema theme",
+        false,
+    ),
+    p(
+        LANG,
+        ("Datumi, množina i padeži", "Dates, plurals and cases"),
+        "",
+        "LOCALE, LOCALE PLURAL <n>, LOCALE CASES <reč|word>",
+        "datum date mnozina plural padez case katalog catalog",
+        false,
+    ),
+    p(
+        SYSTEM,
+        ("Radnje programa", "Program actions"),
+        "",
+        "LUX, LUX <program> <radnja|action>",
+        "lux arexx radnje actions skripte",
+        true,
+    ),
     // Step 860: Settings › Devices, the one list of neo-hw.library.
     p(
         SYSTEM,

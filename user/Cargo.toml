@@ -3,7 +3,7 @@
 # resulting ELF files (see fortress/build.rs).
 [workspace]
 resolver = "2"
-members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw"]
+members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw", "neo-look", "neo-locale", "neo-lux"]
 
 [profile.dev]
 panic = "abort"
