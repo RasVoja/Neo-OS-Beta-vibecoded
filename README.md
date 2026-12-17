@@ -106,6 +106,8 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 
 > **Every idea has its place, in the right time and with the right tool.**
 
+> **Learns with you, not for you.** (the Brain, [docs/BRAIN.md](docs/BRAIN.md))
+
 - *Just open the toolbox and work.*
 - *The best files are yours to view, use and make.*
 - *Jack of all trades.* (one system for mail, school, video, music, games and retro)
@@ -220,6 +222,12 @@ The desktop look, *Neo Silver*, follows classic Mac OS with the best of BeOS, Ha
 > ***The OS you learn with by making things.***
 
 Help that teaches while you work, a short Help page in every program and a written manual (1.0), full manuals (1.1) and interactive tutorials inside programs (1.2). Learning together needs no account and no cloud: **Talk**, **DreamCatcher** boards, **Quill Together** and **SchoolDesk** work on the home or school network, so children's work stays in the room. The plan, by version, with the video script and how the chat, cooperative work and file sharing fit in: [docs/LEARNING.md](docs/LEARNING.md). Not coded yet where it says *Plan*.
+
+## The Brain
+
+> ***Learns with you, not for you.***
+
+The **Brain** remembers and connects your projects, people, files and what you already know, on your own computer, with no account and no cloud. It shows you how down to the click, does a job only after you confirm its plan, and teaches with a help ladder (hint, explanation, example, solution) instead of handing out answers. *What I know about you* shows everything it remembers, with **Forget this** on each item. Memory and rules come in 1.1 with no AI model; free speech in 1.2 only through the Neo Assistant, an open model on your own computer. No model from a company's cloud is built in. Plan: [docs/BRAIN.md](docs/BRAIN.md).
 
 ## Plans and feature lists
 

@@ -28,7 +28,8 @@
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
 <h1 id="morphos-ideas-worth-taking">MorphOS: ideas worth taking</h1>
 <p><strong>English</strong> · <a href="../html-sr/MORPHOS.sr.html">Srpski</a> · Plan,
-28 November 2026.</p>
+28 November 2026; MorphOS 3.x and BasicWorks part added 16 December
+2026.</p>
 <p><strong>MorphOS</strong> (first public releases from 2000, steady
 releases from 2002 on PowerPC Macs and Pegasos boards) is the
 Amiga-style system that kept the Amiga feel and made it fast and modern:
@@ -343,6 +344,907 @@ processors, the browser demo</td>
 <p>About <strong>12 person-months</strong>: Tidy-up 4, classic session
 3, Neo Anywhere runtime 3, packing 2. With the Atari part: steps 345 to
 354, about 29 person-months.</p>
+<h2
+id="morphos-3x-and-basicworks-what-else-to-take-added-16-december-2026">MorphOS
+3.x and BasicWorks: what else to take (added 16 December 2026)</h2>
+<p>The owner asked (13 December 2026): <em>"MorphOS recent release
+included two packages, PageBasics and CellBasics. Can we learn anything
+there, integrate in Quill and DreamCatcher? You check the release notes
+for all MorphOS editions."</em> We read the BasicWorks pages in the
+MorphOS Library and the release notes of MorphOS 3.0, 3.10, 3.12 to 3.22
+on morphos-team.net. Ideas only, no MorphOS code is copied (MorphOS is
+closed source). The rule stays: <strong>features go into existing
+programs</strong>, every feature gets a start menu entry or icon and a
+pull-down menu item.</p>
+<h3 id="what-we-read">What we read</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>What it brings</th>
+<th>Year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>BasicWorks</strong> (PageBasics and CellBasics), new in
+MorphOS 3.21</td>
+<td>A small native office suite: PageBasics writes documents with
+pictures, shapes, symbols, emoji, bookmarks, links, comments,
+cross-references, a table of contents, tables, lists and a spell
+checker, and loads and saves DOCX, ODT and RTF; CellBasics is a
+spreadsheet with an Excel-compatible formula engine (hundreds of
+functions), CSV, XLSX and ODS, cell types for dates, times, durations
+and currency, merged cells, borders, multi-column sort; both have undo
+everywhere, a colour picker that remembers recent and <em>document</em>
+colours, and an ARexx port. New code in Objective-C++ on Cairo and
+HarfBuzz, with open-source loaders for formulas and XLSX</td>
+<td>2026 (MorphOS 3.21, 7 November 2026)</td>
+</tr>
+<tr class="even">
+<td>MorphOS 3.22</td>
+<td>A release of fixes only: memory safety (use-after-free,
+out-of-bounds) in Exec, Intuition, MUI, libraries and drivers</td>
+<td>2026</td>
+</tr>
+<tr class="odd">
+<td>MorphOS 3.20</td>
+<td>Keyword search in Preferences, programs can open one page of a
+Preferences panel, SMARTDoctor and a Smart screenbar for disk health,
+DriveImager (ISO to and from a stick), MirrorBackup, Iris Contacts
+(CalDAV/CardDAV), multi-selection in list edit mode, Automator that
+controls MUI programs, QOI and FLAC datatypes</td>
+<td>2026</td>
+</tr>
+<tr class="even">
+<td>MorphOS 3.16</td>
+<td>Expose (Command+Tab), MagicBeacon notifications and
+<code>SendBeacon</code>, the <code>Quote</code> command, window fades,
+Wayfarer as the default browser</td>
+<td>year to be checked</td>
+</tr>
+<tr class="odd">
+<td>MorphOS 3.12</td>
+<td>Spell checking in every MUI text field, placeholder text,
+asynchronous drag and drop in lists; Ambient function key shortcuts and
+a searchable <em>Comment</em> column</td>
+<td>year to be checked</td>
+</tr>
+<tr class="even">
+<td>MorphOS 3.10</td>
+<td>FlowStudio, LogTool, SVG icons, trashcan, Ssh2FS, CSVViewer,
+FirstFlight, Calendar class</td>
+<td>year to be checked</td>
+</tr>
+<tr class="odd">
+<td>MorphOS 3.0</td>
+<td>Flacapella, Jalapeno, VPDF, Transfer, video thumbnails in Ambient,
+Slave.mui for threads</td>
+<td>2012</td>
+</tr>
+<tr class="even">
+<td>morphos-user.com news</td>
+<td>MorphOS 3.22, MorphUAE 1.3, MBlue 1.0 (a native Bluetooth stack),
+Wayfarer 12 and 13, Iris 1.58, Java 21 and NodeJS, BlueFox 57.4; in the
+forum, Wordsworth returns as WrightType</td>
+<td>2026</td>
+</tr>
+<tr class="odd">
+<td>morphosjs.org and morphos.praxisjs.org</td>
+<td><strong>Not MorphOS.</strong> Two JavaScript libraries that share
+the name (a JSON mapper with OpenAI and Anthropic modules, and web UI
+components). Nothing to take: Neo has no cloud AI, and Neo Kit is
+native</td>
+<td>2020 to 2026</td>
+</tr>
+</tbody>
+</table>
+<h3 id="new-ideas-for-neo-m8-to-m16">New ideas for Neo (M8 to M16)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>Goes into (no new program)</th>
+<th>Start menu / icon and pull-down menu</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M8</td>
+<td><strong>Spelling in every text field</strong>: a red wavy line in
+every Neo Kit text field (Quill, Letter, DreamCatcher, Talk, Browser
+forms, file names), suggestions on right-click, <em>Add to my
+dictionary</em> kept per profile, placeholder text in empty fields</td>
+<td>Neo Kit (one service for all programs)</td>
+<td>Prefs › Language and spelling; Edit › Spelling (F7) in every
+program; right-click on the word</td>
+<td>MUI String spell checking (MorphOS 3.12); Hunspell (László Németh,
+2002)</td>
+<td>Serbian in <strong>both scripts</strong> and <strong>ekavian and
+ijekavian</strong>, the script picked by itself from the text; English
+UK and US</td>
+</tr>
+<tr class="even">
+<td>M9</td>
+<td><strong>Quill page tools</strong>: table of contents, bookmarks,
+cross-references, comments in the margin, footnotes, a symbol and emoji
+picker, shapes and pictures in the text, the colour picker with
+<em>document colours</em></td>
+<td>Quill</td>
+<td>Insert › Table of contents, Bookmark, Cross-reference, Comment,
+Footnote, Symbol…, Emoji…; start menu Quill › <em>New official
+letter</em></td>
+<td>PageBasics (BasicWorks, MorphOS, 2026); Wordsworth (Digita, Amiga,
+early 1990s; back on MorphOS as WrightType, 2026); Final Writer
+(SoftWood, Amiga, 1993)</td>
+<td>Template <strong>Official letter</strong> (Broj, Datum, place for
+the stamp), Serbian letters (Ђ, Љ, Њ, Ћ, Џ and Latin đ, ć, č, ž, š, dž)
+first in the symbol picker</td>
+</tr>
+<tr class="odd">
+<td>M10</td>
+<td><strong>Sheet view in DreamCatcher tables</strong>: DreamCatcher
+tables (already planned after MUIbase) get a <em>Sheet</em> view with
+Excel-compatible formulas, cell types (number, currency, date, time,
+duration, percent, text), merged cells, borders, multi-column sort,
+insert and delete of ranges, CSV and XLSX in and out; heavy sheets go on
+in Abacus (LibreOffice Calc) with one click</td>
+<td>DreamCatcher (Abacus stays for full spreadsheets)</td>
+<td>Start menu <strong>Sheet</strong> (opens DreamCatcher in sheet view,
+like <em>Snaps</em> opens Album); View › Sheet; Table › Formula, Sort…,
+Merge cells; File › Import CSV/XLSX, Export, <em>Open in
+Abacus</em></td>
+<td>CellBasics (BasicWorks, MorphOS, 2026); IronCalc (Rust spreadsheet
+engine, MIT/Apache, 2023); MUIbase (Amiga, 1990s)</td>
+<td>Dinar format (1.234,56 RSD) and the Serbian date; ready sheets
+<em>Household budget</em> and <em>Slava guest list</em></td>
+</tr>
+<tr class="even">
+<td>M11</td>
+<td><strong>Prefs search and direct links</strong>: one search box at
+the top of Prefs (SR and EN words, and the words of other systems:
+<em>Control Panel</em>, <em>Workbench</em>); every program has
+<em>Settings for this…</em> that opens Prefs exactly on its page; Neo
+DOS <code>PREFS mouse scrolling</code></td>
+<td>Prefs (step 699)</td>
+<td>Prefs search box (Ctrl+F); Program › Settings for this…; Neo DOS
+<code>PREFS</code></td>
+<td>Preferences keyword search and direct panel pages (MorphOS 3.20,
+2026); Windows 10 Settings search (Microsoft, 2015)</td>
+<td>Search finds Latin and Cyrillic, with and without diacritics
+(<em>misa</em> finds <em>miša</em>)</td>
+</tr>
+<tr class="odd">
+<td>M12</td>
+<td><strong>Disk health and writing an image to a stick</strong>:
+Caretaker gets a <em>Disks</em> page (SMART and NVMe health,
+temperature, hours, the trend), a Lamp on the Bar when a disk gets
+worse, <em>Make a backup now</em> through Time Traveller; Cabinet Pro:
+right-click an <code>.iso</code> or <code>.img</code> › <em>Write to USB
+stick…</em>, check after writing (SHA256), never offers the disk Neo
+runs from</td>
+<td>Caretaker, Cabinet Pro, the Lamp (K35)</td>
+<td>Start menu Tools › Disk health; Caretaker › Disks; right-click ›
+Write to USB stick…; Neo DOS <code>DISKHEALTH</code>,
+<code>IMAGE WRITE</code></td>
+<td>SMARTDoctor and Smart screenbar, DriveImager (MorphOS 3.20, 2026);
+smartmontools (2002); balenaEtcher (2016); Rufus (2011)</td>
+<td>Plain words: <em>the disk is getting old, copy your work</em>;
+writing the next NBPOS ISO for a test no longer needs Rufus on
+Windows</td>
+</tr>
+<tr class="even">
+<td>M13</td>
+<td><strong>File notes</strong>: a note on any file (the Amiga
+<em>filenote</em>), shown as a <em>Note</em> column in Cabinet Pro,
+editable in place like the date, found by Find; kept in an extended
+attribute so a copy keeps it; <em>Show hidden files</em> switch;
+function key shortcuts in Cabinet Pro</td>
+<td>Cabinet Pro, Find, Neo DOS</td>
+<td>Right-click › Note…; View › Note column; View › Hidden files; Neo
+DOS <code>FILENOTE</code>, <code>LIST</code> shows notes</td>
+<td>AmigaDOS <code>FILENOTE</code> (Amiga, 1985); Ambient Comment column
+and F-keys (MorphOS 3.12), hide dotfiles (MorphOS 3.20, 2026)</td>
+<td>Notes in Cyrillic or Latin, searched both ways</td>
+</tr>
+<tr class="odd">
+<td>M14</td>
+<td><strong>"Generalka", a fixes-only release</strong>: every fourth
+Renewal release brings no new features, only fixes: fuzzing of every
+file reader (ISO 9660, DOCX, XLSX, PNG, QOI), Miri and sanitizers on the
+<code>unsafe</code> Rust, a check of every driver lock order; Renewal
+says <em>Generalka: only fixes</em></td>
+<td>Renewal, the build service</td>
+<td>Help › What is new shows <em>Generalka</em>; Neo DOS
+<code>VER</code> names it</td>
+<td>MorphOS 3.22 (2026); Mac OS X Snow Leopard, "no new features"
+(Apple, 2009)</td>
+<td>The name: <em>generalka</em>, the general overhaul a Yugo or a
+Zastava got</td>
+</tr>
+<tr class="even">
+<td>M15</td>
+<td><strong>Quill and Sheet open office files natively (1.1)</strong>:
+Quill reads and writes DOCX, ODT and RTF with its own Rust reader (zip
+and XML), Sheet reads and writes ODS and full XLSX (styles, several
+sheets); the hard cases still go through LibreOffice and <em>Convert
+to…</em></td>
+<td>Quill, DreamCatcher Sheet</td>
+<td>File › Open (all formats); File › Save as › DOCX, ODT, RTF, XLSX,
+ODS</td>
+<td>PageBasics and CellBasics (BasicWorks, MorphOS, 2026); this is
+option E of the 1.1 office list</td>
+<td>Serbian fonts and both scripts kept exactly on save</td>
+</tr>
+<tr class="odd">
+<td>M16</td>
+<td><strong>Contacts and calendars from your own server (1.1)</strong>:
+Letter's contacts and the Calendar sync through CardDAV and CalDAV
+(Nextcloud, Radicale, mailbox providers that offer it), no Google
+account needed</td>
+<td>Letter, Calendar</td>
+<td>Letter › Contacts › Add account…; Calendar › Add calendar…</td>
+<td>Iris Contacts (MorphOS 3.20, 2026); DAVx5 (Android, 2013)</td>
+<td>A ready calendar of Serbian holidays, the Orthodox ones with Julian
+dates</td>
+</tr>
+</tbody>
+</table>
+<h3 id="already-in-neo-morphos-confirms-the-direction">Already in Neo
+(MorphOS confirms the direction)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>MorphOS</th>
+<th>Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Expose, Command+Tab (3.16)</td>
+<td>Overview, Win+Tab (EYE-CANDY E21)</td>
+</tr>
+<tr class="even">
+<td>MagicBeacon and <code>SendBeacon</code> (3.16)</td>
+<td>The notification server and <code>NOTIFY</code> (step 227, first
+slice done)</td>
+</tr>
+<tr class="odd">
+<td>Automator controls MUI programs (3.20, 3.21)</td>
+<td><code>AUTOMATE</code> and the Lux port in every program (steps 245
+to 250, X7)</td>
+</tr>
+<tr class="even">
+<td>MirrorBackup (3.20)</td>
+<td>Time Traveller (BACKUP.md)</td>
+</tr>
+<tr class="odd">
+<td>Ssh2FS, NetworksFS (3.10, 3.18)</td>
+<td><code>SSH:</code>, <code>SMB:</code>, <code>MOUNT</code> (steps 222,
+245 to 250)</td>
+</tr>
+<tr class="even">
+<td>Workbench screen on several displays, EDID (3.20)</td>
+<td>Several monitors (MULTI-MONITOR.md), <code>GFX EDID</code> (step
+336)</td>
+</tr>
+<tr class="odd">
+<td>List edit with multi-selection, colour picker with recent
+colours</td>
+<td>Neo Kit K33 and K39 (steps 617 to 619); M9 adds <em>document
+colours</em></td>
+</tr>
+<tr class="even">
+<td>QOI datatype (3.20)</td>
+<td>QOI pictures in the screen recorder (SCREEN-RECORDER.md)</td>
+</tr>
+<tr class="odd">
+<td>FirstFlight welcome (3.10)</td>
+<td>The first-steps tour (step 757)</td>
+</tr>
+<tr class="even">
+<td>Iris mail, Wayfarer (WebKit)</td>
+<td>Letter, the Browser (WebKit first)</td>
+</tr>
+<tr class="odd">
+<td>Hollywood in FlowStudio (3.12)</td>
+<td>Neo BASIC in the Hollywood style (NEO-BASIC.md)</td>
+</tr>
+<tr class="even">
+<td>Hex editor (3.18)</td>
+<td><code>HEXDUMP</code> in Neo DOS (step 81); a full hex editor is not
+taken for 1.0</td>
+</tr>
+<tr class="odd">
+<td>MBlue, a native Bluetooth stack</td>
+<td>Bluetooth steps 627, 628 (1.0) and 731 (1.1)</td>
+</tr>
+<tr class="even">
+<td>MorphUAE, Java 21 and NodeJS</td>
+<td>The Arcade Amiga wizard (step 220) and the Linux box</td>
+</tr>
+<tr class="odd">
+<td>IFF HAM6 and HAM8 (3.20)</td>
+<td>Left for the separate <em>IFF format</em> item of the owner's
+list</td>
+</tr>
+</tbody>
+</table>
+<h3 id="steps-759-to-767">Steps 759 to 767</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Version</th>
+<th>Work</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>759</td>
+<td>1.0</td>
+<td>M8, spelling in every Neo Kit text field: Hunspell dictionaries SR
+(Cyrillic and Latin, ekavian and ijekavian) and EN (UK, US), the script
+found by itself, right-click suggestions, a dictionary per profile,
+placeholder text</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>760</td>
+<td>1.0</td>
+<td>M9, Quill page tools: table of contents, bookmarks,
+cross-references, comments, footnotes, symbol and emoji picker, shapes,
+document colours, the <em>Official letter</em> template, Lux commands
+for all of it</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="odd">
+<td>761</td>
+<td>1.0</td>
+<td>M10, the Sheet view in DreamCatcher tables on IronCalc: formulas,
+cell types, merged cells, borders, multi-column sort, CSV and XLSX in
+and out, <em>Open in Abacus</em>, the start menu entry <em>Sheet</em>,
+Lux commands</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td>762</td>
+<td>1.0</td>
+<td>M11, Prefs search (SR, EN, other systems' words, with and without
+diacritics) and <em>Settings for this…</em> direct links, Neo DOS
+<code>PREFS &lt;words&gt;</code></td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>763</td>
+<td>1.0</td>
+<td>M12, disk health in Caretaker (SMART, NVMe), the Lamp on the Bar,
+<em>Write to USB stick…</em> with a SHA256 check,
+<code>DISKHEALTH</code>, <code>IMAGE WRITE</code>; x86_64 first (ARM
+stub)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>764</td>
+<td>1.0</td>
+<td>M13, file notes (extended attribute, Note column, editing in place,
+Find), <em>Hidden files</em>, F-keys in Cabinet Pro,
+<code>FILENOTE</code></td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>765</td>
+<td>1.0</td>
+<td>M14, the <em>Generalka</em> rhythm: fuzzing of every file reader,
+Miri and sanitizers in CI, the Renewal and <code>VER</code> label</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>766</td>
+<td>1.1</td>
+<td>M15, Quill DOCX, ODT and RTF and Sheet ODS and full XLSX natively
+(option E of the 1.1 office list, now with a step number)</td>
+<td>8 pm</td>
+</tr>
+<tr class="odd">
+<td>767</td>
+<td>1.1</td>
+<td>M16, CardDAV and CalDAV in Letter and Calendar, the Serbian holidays
+calendar</td>
+<td>1.5 pm</td>
+</tr>
+</tbody>
+</table>
+<p>About <strong>11 person-months</strong> in 1.0 (steps 759 to 765) and
+<strong>9.5 person-months</strong> in 1.1 (766, 767). With the MorphOS
+part from 28 November (steps 215 to 221, about 9 pm), MorphOS now gives
+Neo about 29.5 pm of planned work. Docs only, nothing coded.</p>
+<h3
+id="os-features-from-the-whole-morphos-history-m17-to-m24-added-16-december-2026">OS
+features from the whole MorphOS history (M17 to M24, added 16 December
+2026)</h3>
+<p>The owner asked the same day to look past the programs, at the
+<strong>OS features</strong> of every MorphOS release, for anything Neo
+missed. We read the release notes of 2.0 to 2.7 and 3.1 to 3.22 (3.1,
+3.3, 3.5, 3.7 and 3.9 hold only fixes). Most of what MorphOS added is
+already in the Neo plan (the table above); these eight are not:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>Goes into (no new program)</th>
+<th>Start menu / icon and pull-down menu</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M17</td>
+<td><strong>Lock screen with a password</strong>:
+<strong>Win+Shift+L</strong> locks the desk at once; also after the
+screen saver, on closing a laptop lid, and from the Neo menu; the user's
+password or PIN per profile; notifications hidden while locked; a Kids'
+room profile can have no lock. <strong>Win+L stays the look
+switch</strong> (the owner's choice, 16 December 2026): the look is
+changed often, the lock is needed less often, so it gets the longer
+combination</td>
+<td>The desk, Prefs › Users, Lock</td>
+<td>Neo menu › Lock (Win+Shift+L); Prefs › Users › Lock the screen; Neo
+DOS <code>LOCK</code></td>
+<td>Password Lock and the Lock Screen hotkey in IControl (MorphOS 3.4);
+Win+L (Windows XP, 2001), here on Win+Shift+L</td>
+<td>Dijana sleeps on her blanket on the lock screen; <em>Zaključano</em>
+/ <em>Закључано</em> in the script of the profile</td>
+</tr>
+<tr class="even">
+<td>M18</td>
+<td><strong>Pause a program</strong>: right-click a program on the Bar
+or in Caretaker › <em>Pause</em>, and it stops using the processor until
+<em>Continue</em>; for a long render, a game behind a meeting, or a
+program that runs wild; the Bar shows a small pause mark</td>
+<td>Caretaker, the Bar, Neo DOS</td>
+<td>Caretaker › Program › Pause / Continue; right-click on the Bar
+button; Neo DOS <code>FREEZE</code>, <code>THAW</code></td>
+<td><code>Freeze</code> (MorphOS 2.1); <code>SIGSTOP</code> and
+<code>SIGCONT</code> (Unix, 1980s)</td>
+<td>Plain words: <em>Pauziraj</em>, <em>Nastavi</em></td>
+</tr>
+<tr class="odd">
+<td>M19</td>
+<td><strong>Scripts that run on an event</strong>: Neo DOS scripts in
+<code>S:</code> run by themselves when something happens:
+<code>S:Network-Up</code> when the network is there,
+<code>S:Stick-In</code> when a USB stick is plugged in,
+<code>S:Blank</code> when the screen saver starts,
+<code>S:Battery-Low</code>, <code>S:Shutdown</code>; edited and switched
+on and off in the Startup Editor, with the seconds each one costs</td>
+<td>Neo DOS, the Startup Editor (steps 233 to 244)</td>
+<td>Prefs › Startup › Event scripts; Neo DOS <code>EVENTS</code> lists
+them</td>
+<td><code>S:user-network-startup</code> and blanker DOS scripts (MorphOS
+3.4); <code>S:User-Startup</code> (AmigaOS, 1985); NetworkManager
+dispatcher scripts (Linux, 2000s)</td>
+<td>A ready example: a stick named NEO-TEST offers <em>Osveži Neo sa
+fleša</em> (INSTALL UPDATE FLASH)</td>
+</tr>
+<tr class="even">
+<td>M20</td>
+<td><strong>Every text on screen can be copied</strong>: drag over any
+text in any window (an error, a dialog, About, a label, a notification)
+and copy it; <em>Copy the whole message</em> on every error</td>
+<td>Neo Kit (every program)</td>
+<td>Right-click › Copy, Copy the whole message; Ctrl+C</td>
+<td><code>MUIA_Text_Marking</code> for marking and copying any text
+(MorphOS 3.4)</td>
+<td><em>Kopiraj kao latinicu</em> / <em>Kopiraj kao ćirilicu</em> on any
+text</td>
+</tr>
+<tr class="odd">
+<td>M21</td>
+<td><strong>Archives as folders</strong>: ZIP, 7z, TAR, LHA, LZX and ADF
+open in Cabinet Pro like a folder: look inside, drag a file out, search
+inside; <em>Unpack here</em> and <em>Pack into ZIP</em> on right-click;
+read-only first, writing ZIP later</td>
+<td>Cabinet Pro, Find, Neo DOS</td>
+<td>Right-click › Open as folder, Unpack here, Pack into ZIP; Neo DOS
+<code>CD</code> into an archive</td>
+<td>Archive browsing in Ambient (MorphOS 2.0), xadfs (MorphOS);
+xadmaster (Amiga, 1998); compressed folders (Windows XP, 2001)</td>
+<td>Old Yugoslav archives with YUSCII file names come out with the right
+č, ć, ž, š, đ (the existing <code>CHARSETCONVERT</code>)</td>
+</tr>
+<tr class="even">
+<td>M22</td>
+<td><strong><code>neo:</code> links</strong>: a link in Help, a Quill
+document, a DreamCatcher note or a Letter that opens a Prefs page
+(<code>neo:prefs/mouse</code>), a folder
+(<code>neo:cabinet/DH1:Work</code>) or a Neo DOS command (always with a
+question before it runs); the link gadget (K36) knows them</td>
+<td>Neo Kit link gadget, Help, Prefs</td>
+<td>Right-click on any Prefs page or folder › Copy link; Help pages use
+them</td>
+<td>MUI Hyperlink class with <code>amigados:</code> and
+<code>workbench:</code> links (MorphOS 2.7)</td>
+<td>Help in Serbian links straight to the right setting, no more <em>go
+to… then…</em></td>
+</tr>
+<tr class="odd">
+<td>M23</td>
+<td><strong>One keyboard and mouse for two computers (1.1)</strong>:
+move the mouse past the edge of the screen to the next computer on the
+desk (Neo, Windows, macOS, Linux), the clipboard comes along;
+<strong>Wake-on-LAN</strong> wakes the other computer from Meter</td>
+<td>Prefs › Devices, Meter</td>
+<td>Prefs › Devices › Shared keyboard and mouse; Meter › Network › Wake
+a computer; Neo DOS <code>WAKEONLAN</code></td>
+<td>Synergy client and server (MorphOS 3.6 and 3.8); Input Leap (open
+source, 2021); <code>WakeOnLAN</code> (MorphOS 2.3)</td>
+<td>The owner's own case: the WRX80 test PC and a laptop on one
+desk</td>
+</tr>
+<tr class="even">
+<td>M24</td>
+<td><strong>Macro recorder (1.1)</strong>: <em>Record</em> in any Neo
+program writes what you do as a Lux script (or Neo BASIC), <em>Play</em>
+repeats it, the script can be edited, saved, put on the Bar or tied to a
+key</td>
+<td>Neo Kit, Lux port, Neo BASIC</td>
+<td>Program › Macro › Record, Stop, Play; Neo DOS
+<code>MACRO</code></td>
+<td>Lua macro recorder in Scribble (MorphOS 3.8); ARexx macros (Amiga,
+1987)</td>
+<td>Ready macros in Quill: <em>Convert the document to Cyrillic</em>,
+<em>Fix quotes to „Serbian“</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The owner's choice (M17, 16 December 2026):</strong>
+<em>"Win+L stays the look change, and the more complex combination is
+the lock, which is needed less often."</em> So Win+L keeps going through
+the looks as today, and the lock is <strong>Win+Shift+L</strong>; the
+<em>If you are coming from Windows</em> page and the Neo menu say so.
+The owner adopted M8 to M24 the same day.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Version</th>
+<th>Work</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>768</td>
+<td>1.0</td>
+<td>M17, the lock screen: password or PIN per profile, Win+Shift+L
+(Win+L stays the look switch), lid and screen saver, hidden
+notifications, Dijana asleep</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>769</td>
+<td>1.0</td>
+<td>M18, pause and continue a program (Caretaker, the Bar,
+<code>FREEZE</code>, <code>THAW</code>)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>770</td>
+<td>1.0</td>
+<td>M19, event scripts in <code>S:</code> (network up, stick in, blank,
+battery low, shutdown), the Startup Editor page,
+<code>EVENTS</code></td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>771</td>
+<td>1.0</td>
+<td>M20, any text on screen can be selected and copied, <em>Copy the
+whole message</em>, copy as Latin or Cyrillic</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>772</td>
+<td>1.0</td>
+<td>M21, archives as folders in Cabinet Pro (read-only), <em>Unpack
+here</em>, <em>Pack into ZIP</em></td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>773</td>
+<td>1.0</td>
+<td>M22, <code>neo:</code> links for Prefs pages, folders and Neo DOS
+commands, <em>Copy link</em></td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>774</td>
+<td>1.1</td>
+<td>M23, shared keyboard and mouse (Input Leap protocol) and
+Wake-on-LAN</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>775</td>
+<td>1.1</td>
+<td>M24, the macro recorder in every Neo program (Lux script, Neo
+BASIC)</td>
+<td>2 pm</td>
+</tr>
+</tbody>
+</table>
+<p>The OS-feature part adds about <strong>5 pm</strong> to 1.0 (768 to
+773) and <strong>3.5 pm</strong> to 1.1 (774, 775). With the programs
+part above, this whole MorphOS review is about <strong>16 pm in
+1.0</strong> and <strong>13 pm in 1.1</strong>. Commands and system
+solutions follow below.</p>
+<h3
+id="commands-and-system-solutions-from-morphos-added-16-december-2026">Commands
+and system solutions from MorphOS (added 16 December 2026)</h3>
+<p>On the owner's follow-up (<em>"I meant OS concepts, commands and
+solutions too"</em>), the commands and inner solutions of every release,
+beyond what <a href="NEO-DOS.html">NEO-DOS.md</a> D7 to D11 already
+took:</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Command or solution</th>
+<th>What it does in Neo</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D12</td>
+<td><code>HASH</code></td>
+<td><code>HASH neo.iso SHA256</code> prints the sum;
+<code>HASH CHECK SHA256SUMS</code> checks every file in the list and
+says <em>good</em> or <em>changed</em> in words. Every NBPOS ISO comes
+with SHA256 sums, so a tester checks the stick on Neo itself</td>
+<td><code>OFHash</code> (MorphOS 3.20, 2026); <code>sha256sum</code>
+(GNU coreutils, 2002)</td>
+<td>Messages <em>ispravan</em> / <em>izmenjen</em></td>
+</tr>
+<tr class="even">
+<td>D13</td>
+<td><code>TIMEIT</code></td>
+<td><code>TIMEIT COPY big.iso USB0:</code> runs a command and tells how
+long it took</td>
+<td><code>Time</code> (MorphOS 2.3); <code>time</code> (Unix,
+1970s)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D14</td>
+<td><code>NEWER</code></td>
+<td><code>IF NEWER a b</code> for scripts: is one file newer (by date or
+by <code>$VER</code>) than another</td>
+<td><code>Newer</code> (MorphOS 3.6, <code>FILEDATES</code> in 3.8)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>D15</td>
+<td><code>PATHPART</code></td>
+<td>Splits and joins names in scripts:
+<code>PATHPART FILE DH1:Work/a.txt</code> gives <code>a.txt</code></td>
+<td><code>PathPart</code> (MorphOS 3.2)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D16</td>
+<td><code>TEE</code></td>
+<td>Runs a command, shows its output and writes it to a file at the same
+time: <code>TEE RAM:log.txt BOOTLOG</code></td>
+<td><code>Clone</code> (MorphOS 3.4); <code>tee</code> (Unix,
+1970s)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>D17</td>
+<td><code>REQUESTSTRING</code>, <code>REQUESTCHOICE</code></td>
+<td>A script asks for a line of text or a choice in a small Neo Kit
+window, the answer goes into <code>ENV:</code></td>
+<td><code>RequestString</code>, <code>RequestChoice</code> (MorphOS
+3.20; AmigaOS 3.x)</td>
+<td>Buttons <em>Da / Ne</em> in the language of the profile</td>
+</tr>
+<tr class="odd">
+<td>D18</td>
+<td><code>WAITFOR</code></td>
+<td><code>WAITFOR VOLUME USB0:</code>, <code>WAITFOR NETWORK</code>,
+<code>WAITFOR PROGRAM Quill</code>: a script waits for a volume, the
+network or a program, with a time limit</td>
+<td><code>WaitForLib</code>, <code>WaitForNotification</code> (MorphOS
+3.4, 3.10)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>D19</td>
+<td><code>BATTERY</code>, <code>NETSTAT</code>, <code>QUOTE</code></td>
+<td>Battery in words and per cent; open network connections by program;
+quote a string for the shell, a URL or JSON</td>
+<td><code>C/Battery</code> (MorphOS 3.0), <code>NetStat</code> (MorphOS
+3.2), <code>Quote</code> (MorphOS 3.16)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>S1</td>
+<td><strong>TLSF allocator in the Fortress</strong></td>
+<td>Memory for drivers, sound and the compositor comes from a TLSF
+allocator: allocation and freeing in a bounded, constant time, so sound
+and the picture never stutter because of memory</td>
+<td>TLSF memory system (MorphOS 2.0); TLSF (Masmano and others,
+2004)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><strong>One sensors interface (1.1)</strong></td>
+<td>Light sensor, accelerometer, laptop lid, fans and temperatures, game
+pads behind one Neo interface: brightness follows the room, the screen
+turns with a tablet, Arcade sees every pad the same way</td>
+<td><code>sensors.library</code> (MorphOS 3.2)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Version</th>
+<th>Work</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>776</td>
+<td>1.0</td>
+<td>D12 to D19, the Neo DOS commands <code>HASH</code>,
+<code>TIMEIT</code>, <code>NEWER</code>, <code>PATHPART</code>,
+<code>TEE</code>, <code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code>, <code>WAITFOR</code>, <code>BATTERY</code>,
+<code>NETSTAT</code>, <code>QUOTE</code> (x86_64 first, ARM stub)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>777</td>
+<td>1.0</td>
+<td>S1, TLSF allocator for the Fortress real-time paths (drivers, sound,
+compositor), with a timing test in CI</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>778</td>
+<td>1.1</td>
+<td>S2, one sensors interface and its first users (brightness, screen
+turn, Arcade pads)</td>
+<td>1.5 pm</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-the-coding-order">In the coding order</h3>
+<p>The owner adopted M8 to M24, D12 to D19, S1 and S2 on 16 December
+2026 and asked for them in the coding order. They go with the parts they
+grow, not as a block at the end:</p>
+<table>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>Steps</th>
+<th>Why then</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Next coding rounds (small, on code that exists)</td>
+<td>776 commands, 765 <em>Generalka</em> fuzzing in CI, 763 disk health
+and <em>Write to USB stick…</em> (USB storage of step 526 is done), 769
+<code>FREEZE</code>/<code>THAW</code></td>
+<td>Neo DOS, USB and tasks already run on the ISO; <code>HASH</code> and
+<em>Write to USB stick</em> help every ISO test</td>
+</tr>
+<tr class="even">
+<td>With group 2, the ISO milestone (desk, Neo Kit, Prefs)</td>
+<td>771 copy any text, 768 lock screen, 773 <code>neo:</code> links, 762
+Prefs search (with 699), 770 event scripts (with the Startup Editor),
+759 spelling (with Neo Kit text fields)</td>
+<td>They are parts of Neo Kit, the desk and Prefs, built in that
+group</td>
+</tr>
+<tr class="odd">
+<td>With Cabinet Pro, Quill and DreamCatcher (group 5)</td>
+<td>764 file notes, 772 archives as folders, 760 Quill page tools, 761
+Sheet</td>
+<td>Each one grows its program when that program is coded</td>
+</tr>
+<tr class="even">
+<td>With the move to Genode on seL4</td>
+<td>777 TLSF</td>
+<td>It belongs to the kernel memory paths</td>
+</tr>
+<tr class="odd">
+<td>1.1</td>
+<td>766, 767, 774, 775, 778</td>
+<td>After 1.0, in the 1.1 order</td>
+</tr>
+</tbody>
+</table>
+<p>Together the MorphOS review is about <strong>18 pm in 1.0</strong>
+(759 to 765, 768 to 773, 776, 777) and <strong>14.5 pm in 1.1</strong>
+(766, 767, 774, 775, 778). Next free step: 787 (779 to 785 are the
+Sculpt OS steps of docs/SCULPT; 786 is below).</p>
+<h3
+id="remote-desk-vnc-server-and-rdp-client-11-step-786-added-16-december-2026">Remote
+desk: VNC server and RDP client (1.1, step 786, added 16 December
+2026)</h3>
+<p>The owner chose (16 December 2026): <em>"VNC server, RDesktop: put
+them in 1.1."</em></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Idea</th>
+<th>Goes into (no new program)</th>
+<th>Start menu / icon and pull-down menu</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Serbian angle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M25</td>
+<td><strong>Remote desk both ways</strong>: a <strong>VNC
+server</strong> so another computer (or a phone) can see and help on
+this Neo desk, off by default, only on the home network unless the user
+allows more, a password and a lamp on the Bar while someone watches,
+<em>View only</em> or <em>Allow control</em>; and an <strong>RDP and VNC
+client</strong> that opens a Windows PC or another computer in an
+ordinary Neo window (clipboard, files by drag and drop, sound)</td>
+<td>Window to my Neo (step 355), Prefs › Sharing, Cabinet Pro for
+files</td>
+<td>Prefs › Sharing › Let someone see my desk; start menu Network ›
+Remote desk…; Neo DOS <code>VNCSERVER ON</code>,
+<code>REMOTE &lt;host&gt;</code></td>
+<td>VNCServer (MorphOS 3.6), RDesktop and RDesktopGui (MorphOS 3.2,
+3.4); RFB/VNC (Olivetti and Oracle Research Lab, 1998); FreeRDP (2009);
+KRDC and Remmina (Linux)</td>
+<td>Help a parent or grandparent from your own computer: <em>Pomozi
+mi</em> button sends a one-time code instead of an address</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Version</th>
+<th>Work</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>786</td>
+<td>1.1</td>
+<td>M25, VNC server (wayvnc-style, off by default, password, lamp, view
+only or control, one-time <em>Help me</em> code) and RDP/VNC client in a
+Neo window (FreeRDP, LibVNCClient), clipboard and file drop; x86_64
+first (ARM stub)</td>
+<td>2 pm</td>
+</tr>
+</tbody>
+</table>
 <p>See also <a href="ATARI.html">ATARI.md</a>, <a
 href="FEATURES.html">FEATURES.md</a>, <a href="AMIGA.html">AMIGA.md</a>, <a
 href="GAMES.html">GAMES.md</a>, <a

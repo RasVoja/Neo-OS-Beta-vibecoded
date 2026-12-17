@@ -414,6 +414,72 @@ network stack (detail to be checked); <code>ping</code> (Mike Muuss,
 <td>Windows <code>ping</code>, <code>route</code>,
 <code>tracert</code></td>
 </tr>
+<tr class="even">
+<td>D12</td>
+<td><strong><code>HASH</code></strong></td>
+<td><code>HASH neo.iso SHA256</code> prints the sum;
+<code>HASH CHECK SHA256SUMS</code> checks every file in the list and
+says <em>good</em> or <em>changed</em> in words; a tester checks the ISO
+stick on Neo itself</td>
+<td><code>OFHash</code> (MorphOS 3.20, 2026)</td>
+<td><code>sha256sum</code> (GNU coreutils, 2002)</td>
+</tr>
+<tr class="odd">
+<td>D13</td>
+<td><strong><code>TIMEIT</code></strong></td>
+<td>Runs a command and tells how long it took</td>
+<td><code>Time</code> (MorphOS 2.3)</td>
+<td><code>time</code> (Unix, 1970s)</td>
+</tr>
+<tr class="even">
+<td>D14</td>
+<td><strong><code>NEWER</code></strong></td>
+<td><code>IF NEWER a b</code>: is one file newer, by date or by
+<code>$VER</code></td>
+<td><code>Newer</code> (MorphOS 3.6)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D15</td>
+<td><strong><code>PATHPART</code></strong></td>
+<td>Splits and joins file names in scripts</td>
+<td><code>PathPart</code> (MorphOS 3.2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>D16</td>
+<td><strong><code>TEE</code></strong></td>
+<td><code>TEE RAM:log.txt BOOTLOG</code> shows the output and writes it
+to a file</td>
+<td><code>Clone</code> (MorphOS 3.4)</td>
+<td><code>tee</code> (Unix, 1970s)</td>
+</tr>
+<tr class="odd">
+<td>D17</td>
+<td><strong><code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code></strong></td>
+<td>A script asks for text or a choice in a small window, the answer
+goes into <code>ENV:</code></td>
+<td>MorphOS 3.20</td>
+<td>AmigaOS 3.x</td>
+</tr>
+<tr class="even">
+<td>D18</td>
+<td><strong><code>WAITFOR</code></strong></td>
+<td>Waits for a volume, the network or a program, with a time limit</td>
+<td><code>WaitForLib</code>, <code>WaitForNotification</code> (MorphOS
+3.4, 3.10)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>D19</td>
+<td><strong><code>BATTERY</code>, <code>NETSTAT</code>,
+<code>QUOTE</code></strong></td>
+<td>Battery in words; network connections per program; quoting for the
+shell, URLs and JSON</td>
+<td>MorphOS 3.0, 3.2, 3.16</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 <h2 id="demo-and-video">Demo and video</h2>
@@ -465,6 +531,15 @@ also in the video <code>docs/video/en/NBPOS-advanced-en.mp4</code> (SR:
 <td>250</td>
 <td><code>AUTOMATE</code>, <code>NTP</code> and a time zone,
 <code>PING</code>, <code>ROUTE</code>, <code>TRACE</code></td>
+</tr>
+<tr class="odd">
+<td>776</td>
+<td>D12 to D19: <code>HASH</code>, <code>TIMEIT</code>,
+<code>NEWER</code>, <code>PATHPART</code>, <code>TEE</code>,
+<code>REQUESTSTRING</code>, <code>REQUESTCHOICE</code>,
+<code>WAITFOR</code>, <code>BATTERY</code>, <code>NETSTAT</code>,
+<code>QUOTE</code> (16 December 2026, <a
+href="MORPHOS.html">MORPHOS.md</a>; in the next coding rounds)</td>
 </tr>
 </tbody>
 </table>
