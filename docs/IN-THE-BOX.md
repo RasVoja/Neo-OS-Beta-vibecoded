@@ -15,7 +15,7 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 
 | Job | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Web browser | Voyager, the browser (WebKit), privacy, tabs that sleep, Cyrillic/Latin in one click (steps 700 to 703) | + Tor window, containers, defence at the door with Quarantine (704 to 707) | Three engines: WebKit, then Gecko, then Chromium | Microsoft Edge, Bing as default search [W7] | Safari [M1]; default search *to be checked* | Firefox *to be checked* (Ubuntu names Firefox among its apps, not as preinstalled [U3]) |
+| Web browser | Voyager, the browser (WebKit, step 894), privacy, tabs that sleep, Cyrillic/Latin in one click (steps 700 to 703) | + Tor window, containers, defence at the door with Quarantine (704 to 707) | Three engines: WebKit, then Gecko, then Chromium | Microsoft Edge, Bing as default search [W7] | Safari [M1]; default search *to be checked* | Firefox *to be checked* (Ubuntu names Firefox among its apps, not as preinstalled [U3]) |
 | Default search | Mojeek, no AI answers; DuckDuckGo NoAI one click away | Same | Same | Bing [W7] | *to be checked* | *to be checked* |
 | Mail | Letter | Same | Same | Outlook (new) [W2]; old Mail and Calendar ended 31 Dec 2024 [W1] | Mail [M1] | Thunderbird in the full desktop set [U1] |
 | Writing, spreadsheets, slides | Quill, Abacus, Canvas and Stage | + Quill reads and writes an ODT and DOCX subset; LibreOffice as an optional package (1.1 candidate list) | Same | Notepad [W2]; WordPad removed in 24H2 [W3]; Microsoft 365 Copilot app (MicrosoftOfficeHub) [W2] | Pages, Numbers, Keynote, TextEdit (some may need the App Store) [M1] | LibreOffice in the full desktop set [U1] |

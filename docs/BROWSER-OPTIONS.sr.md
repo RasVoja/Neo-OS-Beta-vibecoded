@@ -2,7 +2,7 @@
 
 Odluka vlasnika (12. decembar 2026). U roadmapu: koraci 700 do 703 (1.0) i 704 do 707 (1.1), vlasnik izabrao 12. decembra 2026.
 
-Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći (1.2). Podrazumevana pretraga Mojeek, DuckDuckGo NoAI brzi izbor, SearXNG dodatni, Google nikad. Sve opcije ispod rade na x86_64 prvo (ARM stub), [lite], i zavise od koraka 251 (motor u Pregledaču).
+Osnova: jedan Pregledač, WebKit prvi, Gecko drugi, Chromium treći (1.2). Podrazumevana pretraga Mojeek, DuckDuckGo NoAI brzi izbor, SearXNG dodatni, Google nikad. Sve opcije ispod rade na x86_64 prvo (ARM stub), [lite], i zavise od koraka 894 (osnova Putnika, prvi pregledač u 1.0) i koraka 251 (drugi motor).
 
 ## A. Privatnost
 
