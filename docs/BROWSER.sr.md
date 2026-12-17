@@ -2,6 +2,8 @@
 
 Pregledač je program koji se najčešće otvara, pa dobija jednu stranu koja ga pokazuje celog: šta dolazi u 1.0, šta dodaje 1.1, a šta 1.2. Vlasnik je tražio ovaj pregled u README-u, promo materijalu, dokumentaciji i videu (12. decembar 2026). Ova strana **ne dodaje korake u plan**: skuplja korake koji već postoje. Detalji svake opcije, sa *Inspirisano sa*, stavkom menija i srpskim aspektom, su u [BROWSER-OPTIONS.sr.md](BROWSER-OPTIONS.sr.md) (koraci 700 do 707).
 
+**Ime (odlučeno 17. decembra 2026):** **Putnik** na srpskom, **Voyager** na engleskom (odeljak 6). Ispod, *Pregledač* znači Putnik.
+
 **Parole:** *Kraj ratova pregledača* (*End of Web Wars*) · **Mirno pregledanje, tvoja pravila.** (engleski: *Calm browsing, your rules*). Bez superlativa koji Neo porede sa drugim pregledačem po imenu.
 
 ## 1. Pravilo u jednoj tabeli
@@ -67,14 +69,14 @@ Videi i HTML demoi se renderuju samo na milestone (pravilo renderovanja), pa je 
 
 Inspirisano sa: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE režim (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser (2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).
 
-## 6. Otvoreno pitanje D: ime za Pregledač
+## 6. Odluka: ime Pregledača (17. decembar 2026)
 
-Danas se program zove samo *Pregledač* (EN *Browser*). Vlasnik još nije izabrao ime, pa **ime nije upisano ni u proizvod ni u plan**. Predlog: **Putnik** (u engleskim materijalima *Putnik* ili *Voyager*), kratko, lako za izgovor na oba jezika i tih pozdrav Amigi.
+Vlasnik je odlučio (17. decembar 2026): Pregledač se na engleskom zove **Voyager**, a na srpskom **Putnik**. Jedan program, dva imena, kao drugi Neo programi (Gramofon / Gramophone, Ormar / Cabinet). U start meniju, pull-down menijima, Pomoći i Neo DOS-u (`PUTNIK`, EN `VOYAGER`) ime prati jezik sistema.
 
-| Opcija | Za | Protiv |
+| Gde | Engleski | Srpski |
 | --- | --- | --- |
-| *Pregledač* / *Browser* (ostaje) | jasno svima, bez rizika od žiga | nema karakter |
-| **Putnik** (predlog) | srpski, prijatno, uklapa se u Neo imena programa (Gramofon, Ormar, Pismo) | treba provera imena (žigovi, drugi projekti) |
-| *Voyager* | Amiga fanovi ga prepoznaju | postojeće ime Amiga pregledača i mnogih proizvoda; ne za proizvod |
+| Ime programa, start meni, naslovna traka | Voyager | Putnik |
+| Neo DOS komanda | `VOYAGER` | `PUTNIK` |
+| Docs i promocija | Voyager (the Neo browser) | Putnik (Neo pregledač) |
 
-**Inspirisano:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, proveriti). Čeka vlasnikov odgovor.
+**Inspirisano:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, proveriti). Provera imena (žigovi, drugi projekti sa imenom Voyager) ostaje da se uradi pre javnog izdanja; odluka važi dok ta provera ne kaže drugačije.

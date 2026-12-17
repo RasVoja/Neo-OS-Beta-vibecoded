@@ -2,6 +2,8 @@
 
 The Browser is the program people open most, so it gets one page that shows all of it at once: what comes in 1.0, what 1.1 adds and what 1.2 adds. The owner asked for this overview in the README, the promo material, the docs and a video (12 December 2026). This page **adds no roadmap steps**: it gathers the steps that already exist. Details of each option, with *Inspired by*, the menu item and the Serbian angle, are in [BROWSER-OPTIONS.md](BROWSER-OPTIONS.md) (steps 700 to 707).
 
+**Name (decided 17 December 2026):** **Voyager** in English, **Putnik** in Serbian (section 6). Below, *the Browser* means Voyager.
+
 **Slogans:** *End of Web Wars* · **Calm browsing, your rules.** (Serbian: *Kraj ratova pregledača* · *Mirno pregledanje, tvoja pravila*). No superlatives that compare Neo with another browser by name.
 
 ## 1. The rule in one table
@@ -67,14 +69,14 @@ Videos and HTML demos are rendered only at a milestone (render rule), so this is
 
 Inspired by: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE mode (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser (2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).
 
-## 6. Open question D: a name for the Browser
+## 6. Decision: the Browser's name (17 December 2026)
 
-Today the program is just *Browser* (SR *Pregledač*). The owner has not chosen a name yet, so **no name is written into the product or the roadmap**. Proposal: **Putnik** (*traveller*; in English materials *Putnik* or *Voyager*), short, easy to say in both languages and a quiet nod to the Amiga.
+The owner decided (17 December 2026): the Browser is called **Voyager** in English and **Putnik** in Serbian (*traveller*). One program, two names, like the other Neo programs (Gramophone / Gramofon, Cabinet / Ormar). In the start menu, the pull-down menus, Help and Neo DOS (`VOYAGER`, SR `PUTNIK`) the name follows the system language.
 
-| Option | For | Against |
+| Where | English | Serbian |
 | --- | --- | --- |
-| *Browser* / *Pregledač* (keep) | clear for everyone, no trademark risk | no character |
-| **Putnik** (proposal) | Serbian, friendly, fits the Neo app names (Gramophone, Cabinet, Letter) | needs a name check (trademarks, other projects) |
-| *Voyager* | Amiga fans recognise it | an existing name of an Amiga browser and of many products; not for the product |
+| Program name, start menu, title bar | Voyager | Putnik |
+| Neo DOS command | `VOYAGER` | `PUTNIK` |
+| Docs and promo | Voyager (the Neo browser) | Putnik (Neo pregledač) |
 
-**Inspired by:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, to be checked). Waits for the owner's answer.
+**Inspired by:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, to be checked). A name check (trademarks, other projects named Voyager) is still to be done before the public release; the decision stands until that check says otherwise.

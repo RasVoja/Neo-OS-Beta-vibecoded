@@ -1,6 +1,6 @@
 # DVD and Blu-ray: writing through the file system, images both ways, playback (steps 869 and 870)
 
-The owner asked (17 December 2026) for full DVD and Blu-ray support: **transparent writing through the file system on RW media**, writing **from and to ISO, IMG and similar files**, and **the most playback that free software allows**. This page is the proposed solution and the open discussion. Documentation only, nothing is coded. Steps 869 (writing and images, 1.1, 2 pm) and 870 (playback, 1.1, 1.5 pm) are in [ROADMAP-1.0.md](ROADMAP-1.0.md). x86_64 first, ARM stub. Any USB or SATA optical drive; nothing needs Neo hardware.
+The owner asked (17 December 2026) for full DVD and Blu-ray support: **transparent writing through the file system on RW media**, writing **from and to ISO, IMG and similar files**, and **the most playback that free software allows**. This page is the proposed solution and the open discussion. Documentation only, nothing is coded. Steps 869 (writing, images and archives, 1.1, 4 pm) and 870 (playback, video discs and copying your own discs, 1.1, 3.5 pm) are in [ROADMAP-1.0.md](ROADMAP-1.0.md). x86_64 first, ARM stub. Any USB or SATA optical drive; nothing needs Neo hardware.
 
 ## 0. What the plan already had (checked in main on 17 December 2026)
 
@@ -27,6 +27,20 @@ So writing through the file system on RW media, images both ways and video playb
 | **DVD playback** | Cinema opens on the disc: menus, chapters, audio tracks, subtitles; the Disc mode look of Gramophone | libdvdnav and libdvdread on top of FFmpeg; hardware decoding through VA-API where the card has it (the owner's Arc B580 decodes MPEG-2 and H.264) | libdvdnav, libdvdread (GPL), FFmpeg (LGPL and GPL) |
 | **Blu-ray playback** | The same, with BD menus | libbluray; BD-J (Java) menus only if a Java runtime is installed, otherwise *simple menu* (title list) | libbluray (LGPL), optional OpenJDK |
 
+## 1b. Everything else that free software can do (the owner: *"everything that is possible"*, 17 December 2026)
+
+| Area | What Neo adds | Free software under it (licences to be checked) | Step |
+| --- | --- | --- | --- |
+| **More media as a file system** | CD-RW (UDF with fixed packets), DVD-RAM, **BD-R as a file system** through pseudo-overwrite (UDF 2.50 and 2.60: you can change files on a write-once Blu-ray until it is full), BD-XL (100 and 128 GB), DVD+R DL with the layer break set for you | our `UDF:` handler, libburn | 869 |
+| **Long-term archives** | M-DISC DVD and BD; *Protect this disc* adds error-correction data so a scratched disc can still be read (on the disc or as a file beside it) | dvdisaster (GPL) | 869 |
+| **Disc health** | *Check disc*: read speed, error rates (C1 and C2 on CD, PI and PO on DVD, LDC and BIS on BD where the drive reports them) and a picture of the surface; *Is this disc still safe?* | QPxTool (GPL, drive support varies), our own read test | 869 |
+| **Audio CDs** | Burn audio CDs gapless with CD-Text and mixed or Enhanced CD; **secure ripping** to FLAC with AccurateRip and CUETools database checks, in Gramophone's Disc mode | cdrdao (GPL), cyanrip or whipper (GPL), libcdio-paranoia | 869 (burning), 310 to 315 (ripping) |
+| **More image formats** | Read ISO, IMG, BIN and CUE, CCD and SUB, NRG, MDF and MDS, CDI, CHD; write ISO, BIN and CUE, CHD; convert between them (`DISC CONVERT`) | libcdio, libmirage (GPL, to be checked), chdman | 869 |
+| **Make a video disc** | NeoFilm › Export › *Disc*: a DVD-Video with menus and chapters, or a Blu-ray or AVCHD disc from your own videos; then burn or save as ISO | dvdauthor (GPL), tsMuxeR (Apache 2.0), FFmpeg | 870 |
+| **Copy an unprotected disc to files** | *Save disc as video*: titles of your own DVDs and Blu-rays to MKV with chapters, all audio tracks and subtitles | FFmpeg, libdvdnav, libbluray, mkvtoolnix (GPL) | 870 |
+| **Everything playable** | DVD-Video, Blu-ray (BDMV), AVCHD, VCD and SVCD, the video part of DVD-Audio and unencrypted DVD-Audio (MLP), HD DVD without encryption (to be checked), HDR10 from unencrypted UHD discs you made, PGS and DVD subtitles, resume and bookmarks per disc | FFmpeg, libdvdnav, libbluray | 870 |
+| **3D Blu-ray** | 2D playback always; 3D (MVC) only if a free decoder is mature (question H) | FFmpeg (MVC decoding to be checked) | 870 |
+
 ## 2. Playback: what free software can and cannot do
 
 | Disc | Plays in Neo? | Why |
@@ -46,9 +60,11 @@ When a disc cannot play, Cinema says so honestly in one sentence (*"This disc is
 | --- | --- | --- | --- |
 | **A** | CSS on commercial DVDs | 1) Neo does not ship libdvdcss, honest message; 2) Neo ships it; 3) a separate optional package the user adds | **1** until a legal check of Serbian and EU law (the Serbian copyright law, the EU Copyright Directive 2001/29/EC); this choice is the owner's after that check |
 | **B** | BD-J menus need Java (about 40 to 50 MB) | 1) never; 2) optional package; 3) always | **2**: simple title menu by default |
-| **C** | CD-RW in the `UDF:` handler | CD-RW needs fixed packets and is slow | **Later**: images and Burn folder on CD-RW now, UDF only if someone asks |
+| **C** | CD-RW in the `UDF:` handler | CD-RW needs fixed packets and is slow | **Decided: included** (the owner, *"everything that is possible"*, 17 December 2026), see 1b |
 | **D** | Where the RAM cache flushes | on Eject only, or also after 5 s quiet | **Both**, with the lamp; a power cut can lose at most the last 5 s |
 | **E** | The owner's drive | The WRX80 test PC may have no optical drive | **Ask the owner**; a USB DVD or BD writer is enough for the test |
+| **G** | AACS keys you bring yourself | libaacs can read a key file the user puts there; Neo never ships or downloads keys | **Open, legal**: same check as A; until then Neo does not look for such a file |
+| **H** | 3D Blu-ray (MVC) | wait for a free decoder, or 2D only | **2D only** until a free decoder is mature |
 | **F** | The Linux packet-writing driver (pktcdvd) | it is deprecated in recent Linux kernels (to be checked) | Our own handler, not pktcdvd; the Linux box only as a fallback |
 
 ## 4. Inspired by

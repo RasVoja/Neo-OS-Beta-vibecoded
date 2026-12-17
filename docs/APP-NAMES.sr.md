@@ -21,7 +21,7 @@ Preuzeto iz specifikacije; redovi od NeoFilm-a naniže su dopune iz novembra 202
 | Neo ime | Radi | Zasnovano na |
 | --- | --- | --- |
 | Ormar | fajlovi | Haiku Tracker, libarchive, GVfs |
-| Vidik | veb | WPE WebKit, delovi Epiphany-ja |
+| Putnik (ranije radno ime Vidik; ime odlučeno 17. decembra 2026, inspirisano Voyager-om, Amiga, 1997) | veb | WPE WebKit, delovi Epiphany-ja |
 | Pismo | pošta: HTML pisanje, šabloni, pregled priloga, pravila (raniji radni naziv Golub; inspirisano sa YAM, Amiga 1995, i Iris, MorphOS) | jezgro Geary-ja, lettre, Sequoia-PGP (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
 | Pero | tekst: režimi običan tekst, Markdown i HTML; izvoz HTML, PDF, EPUB; pošalji kao mejl | jezgro LibreOffice Writer-a, pulldown-cmark, WPE WebKit (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
 | Abakus | tabele | LibreOffice Calc |

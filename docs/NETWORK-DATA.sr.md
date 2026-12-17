@@ -18,7 +18,7 @@ Na Amigi (AmigaOS 3.0, 1992) je *datatype* (tip podataka) jednom naučio ceo sis
 
 | Servis | Šta korisnik radi | Na osnovu (licenca) | Koliko koristi |
 | --- | --- | --- | --- |
-| **Prikaz veba kao sistemska usluga** | Pomoć, pošta, Listaj, pregledi u Ormaru i svaki program prikazuju veb strane kroz jednu zajedničku mašinu; Vidik koristi istu | WebKit (WPE WebKit; LGPL-2.1 i BSD) | Mnogo: jedna mašina koju treba držati bezbednom, programi ostaju mali |
+| **Prikaz veba kao sistemska usluga** | Pomoć, pošta, Listaj, pregledi u Ormaru i svaki program prikazuju veb strane kroz jednu zajedničku mašinu; Putnik koristi istu | WebKit (WPE WebKit; LGPL-2.1 i BSD) | Mnogo: jedna mašina koju treba držati bezbednom, programi ostaju mali |
 | **Udaljeni folderi kao ikone na stolu** | U Ormar upišeš `ftp://`, `sftp://`, `smb://` ili `https://…/webdav`, ili izabereš *Poveži se sa serverom…*; server se pojavi kao ikona diska na stolu, kao disk na Amigi (`NAS:`, `POSAO:`), i otvara se u Ormaru, Neo DOS-u i svakom programu | Neo rukovaoci montiranjem; prvo u Linux boxu sa rclone (MIT) i Samba klijentskim bibliotekama (GPLv3) | Mnogo: nema posebnog FTP ili NAS programa za učenje |
 | **Lokalni WebDAV server (po izboru)** | Jedan prekidač u Podešavanjima deli izabrani folder sa drugim računarima i telefonima u kući; podrazumevano isključen, sa lozinkom, samo na kućnoj mreži | mali WebDAV server (npr. rclone serve webdav, MIT) | Srednje: lako deljenje bez oblaka |
 | **Flash sadržaj** | Stare `.swf` igre i animacije otvaraju se duplim klikom, u pesku, bez mreže osim ako je dozvoliš | Ruffle (MIT ili Apache-2.0) | Srednje, za ljubitelje retra i stare školske materijale |

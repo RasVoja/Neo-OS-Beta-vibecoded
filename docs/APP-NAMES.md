@@ -21,7 +21,7 @@ Taken from the specification; the rows from NeoFilm down are the November 2026 a
 | Neo name | Does | Based on |
 | --- | --- | --- |
 | Cabinet | files | Haiku Tracker, libarchive, GVfs |
-| Browser | web | WPE WebKit, Epiphany parts |
+| Voyager (was Browser; name decided 17 December 2026, inspired by Voyager, Amiga, 1997) | web | WPE WebKit, Epiphany parts |
 | Letter | mail: HTML writing, templates, previews, rules (earlier working name Pigeon; inspired by YAM, Amiga 1995, and Iris, MorphOS) | Geary core, lettre, Sequoia-PGP (see [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)) |
 | Quill | writing: plain text, Markdown and HTML modes; export HTML, PDF, EPUB; send as mail | LibreOffice Writer core, pulldown-cmark, WPE WebKit (see [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md)) |
 | Abacus | spreadsheets | LibreOffice Calc |

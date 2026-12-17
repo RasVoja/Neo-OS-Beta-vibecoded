@@ -37,7 +37,7 @@ Promena režima čuva sadržaj. Pri prelazu iz HTML-a u Markdown Pero upozori pr
 
 **Pošalji kao mejl** (Fajl › Pošalji kao mejl, ili prevuci dokument na Pismo na Traci): Pero predaje dokument Pismu kao HTML mejl sa slikama u tekstu (`multipart/related`, svaka slika preko `cid:`), uz deo u običnom tekstu za stare čitače. Pismo se otvori sa tekstom na mestu; dodaš samo adresu. Pametno spuštanje pokaže „Pismo: pošalji kao mejl” pre nego što pustiš.
 
-**Mašina:** Markdown režimi koriste `pulldown-cmark` (MIT) i CommonMark sa GitHub tabelama; HTML režim koristi isti WPE WebKit sistemski veb prikaz kao Vidik, pa ono što napišeš izgleda isto u Peru, Pismu, Vidiku i stranicama pomoći.
+**Mašina:** Markdown režimi koriste `pulldown-cmark` (MIT) i CommonMark sa GitHub tabelama; HTML režim koristi isti WPE WebKit sistemski veb prikaz kao Putnik, pa ono što napišeš izgleda isto u Peru, Pismu, Putniku i stranicama pomoći.
 
 ## Pismo: pošta sa ljudskim licem [lite]
 
