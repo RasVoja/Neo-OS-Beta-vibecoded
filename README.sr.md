@@ -126,6 +126,19 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Napred u prošlost.* · *Nadograđena nostalgija.* · *Premotaj. Razvij. Ubrzaj.* (podcelina Retrofutura, [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md))
 - **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026: izgled i navike klasika na osnovi koja koristi najnovije čipove kad ih ima, a radi i bez njih; plan za napredni hardver: [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md))
 
+### Tri parole za promociju
+
+Vlasnik ih je usvojio 17. decembra 2026. Idu zajedno, ovim redom, u objavama, brošuri, videima i demo stranama; moto ostaje red ispod naslova.
+
+| # | Tema | Srpski | English |
+| --- | --- | --- | --- |
+| 1 | Izgled | **Retro izgled, lokalni mozak.** | **Retro look, local brain.** |
+| 2 | Asistent | **Asistent radi na tvom računaru. Offline.** | **Your assistant runs on your PC. Offline.** |
+| 3 | Cela slika | **Retro, ali spreman za budućnost.** (moto, gore) | **Retro but future ready.** |
+
+- *Lokalni mozak* je Mozak ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)): uči na tvom računaru i ništa ne šalje van uređaja.
+- *Asistent* je Neo asistent, otvoreni model koji radi offline na tvom računaru. Planiran je za verziju 1.2, pa se do tada parola koristi uz „stiže u 1.2“. U proizvodu nema AI iz oblaka nijedne kompanije.
+
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
 ## Pregledač
