@@ -605,24 +605,6 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
-## 4au. Words for the translation: your decision (16 December 2026, step 758)
-
-Nine Serbian words from [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md) that wait for your decision. Nothing has been changed: look at the word in Neo and write in the Result column what stays or what it should be. Works on any ISO from S-165 on, with language `sr`. Takes about 10 minutes. The shortcuts are already decided (16 December 2026): Win+L stays for looks, the screen lock is Win+Shift+L.
-
-| # | Try | Expect |
-| --- | --- | --- |
-| 1 | `RESET` in Neo DOS (the question with buttons) | The shut-down button says *Laku noć* (Good night). Decide: keep the playful *Laku noć*, or *Isključi* (Shut down) as everywhere else? |
-| 2 | First steps, the restart page, then `ACCESS KEYS` | Shift+Alt+Alt is *meki reset* (soft reset) in the tour and *topli restart* (warm restart) in ACCESS KEYS. Decide one name (proposal: *topli restart*) |
-| 3 | Neo menu › First steps, `TOUR` in Neo DOS, `PREFS FIND tura` | The same tour is called *Prvi koraci*, *Obilazak* and *tura*. Decide one word (proposal: *Prvi koraci* everywhere, *tutorijal* only as a search word) |
-| 4 | `CRASH`, then look at the Grim Reaper window buttons | The button says *Sačuvaj* (Save; EN *Save report*); *Sačuvaj izveštaj* does not fit the button. Decide: keep *Sačuvaj*? |
-| 5 | `GFX PROFILE` | A choice that is not available says *sivo* (grey). Decide: *nedostupno* (unavailable), or keep *sivo*? |
-| 6 | `TOUCH RAM:proba` | The line says *Datum osvežen: RAM:proba* (Date refreshed). Decide: fine, or *Dodirnuto* (Touched)? |
-| 7 | Click Dijana on the desk | The bubble says *Vau!*. Decide: keep *Vau!*, or the Serbian bark *Av!*? |
-| 8 | `INSTALL CHECK` (easiest from a stick, with no Neo entry in the firmware) | The line *Neo nije bio u spisku firmvera.* (Neo was not in the firmware's list). Decide: keep it, or *Neo nije u spisku firmvera.* (Neo is not in the list)? |
-| 9 | `RESTORE USB0: DO <date>` (Time Traveller, as 4aq item 12) | The line *Povratna karta: ...* (Return ticket). Decide: the joke stays, or *zapis za vraćanje* (restore record)? |
-
-Same as a list: 1) Laku noć or Isključi; 2) meki reset or topli restart; 3) Prvi koraci, Obilazak, tura or tutorijal; 4) Sačuvaj on the Grim Reaper; 5) sivo or nedostupno; 6) Datum osvežen or Dodirnuto; 7) Vau or Av; 8) nije bio or nije u spisku firmvera; 9) Povratna karta or zapis za vraćanje.
-
 ## 4av. The start menu in the Neo look (16 December 2026, step 806)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
@@ -640,6 +622,24 @@ Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu ›
 | 9 | On the Neo look, is anything cut off or blurry at 1920 x 1080? | Note it with a photo |
 
 Same as a list: 1) the Neo look and the count bar (photo); 2) Down and Up move the bar, the count stops; 3) K gives the classic menu (photo); 4) the classic menu is kept after a restart; 5) C brings the Neo look back; 6) the Neo menu item switches the look; 7) the next start shows the classic menu; 8) `DUALBOOT MENU` says the look; 9) nothing cut off at 1920 x 1080.
+
+## 4au. Words for the translation: your decision (16 December 2026, step 758)
+
+Nine Serbian words from [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md) that wait for your decision. Nothing has been changed: look at the word in Neo and write in the Result column what stays or what it should be. Works on any ISO from S-165 on, with language `sr`. Takes about 10 minutes. The shortcuts are already decided (16 December 2026): Win+L stays for looks, the screen lock is Win+Shift+L.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RESET` in Neo DOS (the question with buttons) | The shut-down button says *Laku noć* (Good night). Decide: keep the playful *Laku noć*, or *Isključi* (Shut down) as everywhere else? |
+| 2 | First steps, the restart page, then `ACCESS KEYS` | Shift+Alt+Alt is *meki reset* (soft reset) in the tour and *topli restart* (warm restart) in ACCESS KEYS. Decide one name (proposal: *topli restart*) |
+| 3 | Neo menu › First steps, `TOUR` in Neo DOS, `PREFS FIND tura` | The same tour is called *Prvi koraci*, *Obilazak* and *tura*. Decide one word (proposal: *Prvi koraci* everywhere, *tutorijal* only as a search word) |
+| 4 | `CRASH`, then look at the Grim Reaper window buttons | The button says *Sačuvaj* (Save; EN *Save report*); *Sačuvaj izveštaj* does not fit the button. Decide: keep *Sačuvaj*? |
+| 5 | `GFX PROFILE` | A choice that is not available says *sivo* (grey). Decide: *nedostupno* (unavailable), or keep *sivo*? |
+| 6 | `TOUCH RAM:proba` | The line says *Datum osvežen: RAM:proba* (Date refreshed). Decide: fine, or *Dodirnuto* (Touched)? |
+| 7 | Click Dijana on the desk | The bubble says *Vau!*. Decide: keep *Vau!*, or the Serbian bark *Av!*? |
+| 8 | `INSTALL CHECK` (easiest from a stick, with no Neo entry in the firmware) | The line *Neo nije bio u spisku firmvera.* (Neo was not in the firmware's list). Decide: keep it, or *Neo nije u spisku firmvera.* (Neo is not in the list)? |
+| 9 | `RESTORE USB0: DO <date>` (Time Traveller, as 4aq item 12) | The line *Povratna karta: ...* (Return ticket). Decide: the joke stays, or *zapis za vraćanje* (restore record)? |
+
+Same as a list: 1) Laku noć or Isključi; 2) meki reset or topli restart; 3) Prvi koraci, Obilazak, tura or tutorijal; 4) Sačuvaj on the Grim Reaper; 5) sivo or nedostupno; 6) Datum osvežen or Dodirnuto; 7) Vau or Av; 8) nije bio or nije u spisku firmvera; 9) Povratna karta or zapis za vraćanje.
 
 ## 4at. The start menu like GRUB, and no Windows in the Neo menu (16 December 2026, step 757)
 
