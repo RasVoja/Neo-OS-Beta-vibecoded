@@ -34,7 +34,7 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 | 234 | Boot menu: hold-key check in the splash, safe start, verbose start, the previous system, *last time it worked* |
 | 757 | The Neo loader's start menu like GRUB: a list with a bar, arrows, Enter, a count, a default entry, Windows and the UEFI settings as entries (done 16 December 2026, see below) |
 | 806 | The start menu in the Neo look: Dijana's logo, Neo colours, entries in English and Serbian, the count as a bar; C switches to the classic menu (done 16 December 2026, see below) |
-| 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history |
+| 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 236 | Stack & Tile in the compositor and Neo Kit, groups saved with Projects |
 | 237 | Font service: FreeType and HarfBuzz settings for Neo Kit and the Linux box, Serbian `locl` forms |
 | 238 | A screen of its own: the screen request in Neo Kit, used by Arcade and NeoFilm, with screen drag |
@@ -108,7 +108,7 @@ After step 269 ([THEMES.md](THEMES.md)):
 | 270 | Module header, check sum and signature for drivers, libraries and program parts; the refusal message; the Installer's hardware check reads the headers (X12) |
 | 271 | Shared modules with link counts, Caretaker *Modules* tab, Neo DOS `MDIR` (X13) |
 | 272 | Named data modules between tasks with Lock rules; the Weather, Clock and Bar example (X14) |
-| 273 | Task groups System, Yours, Background in Caretaker and `TASKS`/`PROCS`; priority aging and the sound exception (X15, X16) |
+| 273 | Task groups System, Yours, Background in Caretaker and `TASKS`/`PROCS`; priority aging and the sound exception (X15, X16) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 
 About **6 person-months**: module check and signatures 2, shared modules 1.5, named data 1, groups and aging 1.5.
 

@@ -6,5 +6,5 @@ license = "GPL-3.0-or-later"
 description = "neo-basic.library (alias neobasic.library): embedded Neo BASIC, so any program can have macros (step 865)"
 
 [lib]
-test = false
+test = true
 bench = false

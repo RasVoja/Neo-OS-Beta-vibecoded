@@ -16,6 +16,8 @@ use neo_rt::println;
 pub const NAMES: &[(&str, &str)] = &[
     ("kopiraj", "copy"),
     ("spas", "rescue"),
+    ("nivo", "level"),
+    ("čisti", "clean"),
     ("spisak", "dir"),
     ("obriši", "delete"),
     ("prikaži", "type"),

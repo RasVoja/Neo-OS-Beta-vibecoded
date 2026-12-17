@@ -74,6 +74,10 @@ expect "Release 0.1-dev, test build "
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
 expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)"
+# Steps 497 to 501: NX, global kernel pages, SMEP and UMIP where the
+# processor has them; the entries carry the right bits.
+expect "Self-test: page protection ok"
+expect "^Page protection: NX on, global kernel pages on, SMEP .*SMAP not yet; 1 GiB pages: not used (steps 497 to 501)."
 expect "Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds, pool whole again"
 expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
@@ -2378,6 +2382,53 @@ expect "^  Ritam 8 *───> 1"
 expect "^Wi-Fi adapters:"
 expect "^Airplane mode: off"
 expect "^COPY: ID card, front and back on one page (A4, 1 cop.) written to ram:copy.pcl ([0-9]* bytes of PCL)."
+
+# Round 5: steps 401, 404, 390, 273, 235 (LEVEL, ZEN, TASKS GROUPS, STARTUP).
+fresh_disk
+input='level set gfx max
+level
+zen tip
+tasks groups
+startup add echo zdravo
+startup off 1
+startup list
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 5 (LEVEL, ZEN, TASKS GROUPS, STARTUP): exit status $status, expected 33"
+expect "^This PC's level (docs/REQUIREMENTS):"
+expect "^  Graphics *Maximum *(set)"
+expect "^The whole PC: Minimum"
+expect "^Neo Zen [0-9]*: "
+expect "^System (keeps the desk going): [0-9]* tasks"
+expect "^Yours: [0-9]* tasks"
+expect "^DH0:s/user-startup line added: echo zdravo"
+expect "^DH0:s/user-startup line off: echo zdravo"
+expect "^    1 echo zdravo off"
+
+# Round 5: steps 403, 255, 585, 417, 261, 840 (the boot menu's Minimum
+# profile, CLEAN, the eggs, Neo BASIC's text functions, the motto).
+fresh_disk
+input='clean
+galaksija
+plan
+samouprava echo odobreno
+basic print instr("Djurdjevdan","dj"); val("42")+1; asc("A")
+ver
+endcli
+'
+boot "neo.shell neo.level=min"
+input=""
+[ "$status" -eq 33 ] || fail "round 5 (Minimum profile, CLEAN, eggs, BASIC): exit status $status, expected 33"
+expect "^The Minimum profile for this start (boot menu): effects off, every part at Minimum."
+expect "^Cleaning (nothing is removed before CLEAN DO):"
+expect "^READY"
+expect "^Plan: 2.9% fulfilled"
+expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
+expect "^odobreno"
+expect "^54365"
+expect "^Retro but future ready."
 
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.

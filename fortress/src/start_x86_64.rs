@@ -42,7 +42,9 @@ pub extern "C" fn kmain(start_info: usize, magic: u32) -> ! {
     kprintln!("Usable RAM: {} MiB", usable / (1024 * 1024));
     init_frames(&info);
 
-    let mapped = arch::init_memory(ram_end(&info), kernel_image().1);
+    let noprotect = info.cmdline().split(' ').any(|w| w == "neo.noprotect");
+    cpufeat::set_boot_minimum(info.cmdline().split(' ').any(|w| w == "neo.level=min"));
+    let mapped = arch::init_memory(ram_end(&info), kernel_image().1, noprotect);
     mem::frame::FRAMES_ALLOC.lock().set_limit(mapped);
     kprintln!(
         "Kernel page tables active: {} GiB identity mapped, stack guard page at {:#x}",
@@ -357,6 +359,9 @@ fn self_test() {
 
     let pg = paging_test();
     kprintln!("Self-test: page tables {}", if pg { "ok" } else { "FAILED" });
+    let pp = arch::paging::protection_test();
+    kprintln!("Self-test: page protection {}", if pp { "ok" } else { "FAILED" });
+    kprintln!("{}", arch::paging::protection_line());
 
     let hp = heap_test();
     let st = mem::heap::stats();

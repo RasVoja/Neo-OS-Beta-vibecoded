@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup show
-      - run: cd user && cargo test -p neo-disc -p neo-dos -p neo-locale -p neo-zip -p neo-wave -p neo-jpeg -p neo-print -p neo-zim -p neo-font --target x86_64-unknown-linux-gnu
+      - run: cd user && cargo test -p neo-disc -p neo-dos -p neo-locale -p neo-zip -p neo-wave -p neo-jpeg -p neo-print -p neo-zim -p neo-font -p neo-basic --target x86_64-unknown-linux-gnu
   x86_64:
     runs-on: ubuntu-24.04
     steps:
@@ -24,6 +24,8 @@ jobs:
       - run: (sudo apt-get update || echo "apt-get update failed for a third-party source, using the Ubuntu lists") && sudo apt-get install -y qemu-system-x86 dosfstools mtools exfatprogs ntfs-3g
       - run: rustup show
       - run: ./scripts/test-boot-x86_64.sh
+      # Step 391: Neo Zen size limits (scripts/zen-limits.txt).
+      - run: ./scripts/zen-check.sh
   aarch64:
     runs-on: ubuntu-24.04
     steps:

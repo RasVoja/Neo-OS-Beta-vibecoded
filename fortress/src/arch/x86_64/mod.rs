@@ -125,8 +125,10 @@ pub fn prepare_thread(root: Option<u64>, kstack_top: u64) {
 }
 
 /// Switches to the kernel's own page tables; returns how much is mapped.
-pub fn init_memory(ram_end: u64, kernel_end: u64) -> u64 {
-    paging::init(ram_end, kernel_end)
+/// `protect_off` (neo.noprotect on the command line) leaves NX, global
+/// pages, SMEP, UMIP and 1 GiB pages off, for a PC where they trip.
+pub fn init_memory(ram_end: u64, kernel_end: u64, protect_off: bool) -> u64 {
+    paging::init(ram_end, kernel_end, protect_off)
 }
 
 /// Where the kernel heap lives in the address space (PML4 slot 288).

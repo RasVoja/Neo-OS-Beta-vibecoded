@@ -153,14 +153,14 @@ These steps follow the other planned steps; numbers 400 to 411 are kept for this
 | Step | Work |
 | --- | --- |
 | 400 | Detection service: CPUID / ARM ID registers, cores, memory, framebuffer; result in `ENV:Level` |
-| 401 | Neo DOS `LEVEL` command (show, `SET`, per part) and `ENVARC:Level` |
-| 402 | Settings › This computer › Level page with marks per part and the override choices |
-| 403 | Boot menu: Shift → *Start with the Minimum profile* |
-| 404 | Desk profile: screen size, effects on/off, Calm level, from the level |
+| 401 | Neo DOS `LEVEL` command (show, `SET`, per part) and `ENVARC:Level` **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
+| 402 | Settings › This computer › Level page with marks per part and the override choices **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
+| 403 | Boot menu: Shift → *Start with the Minimum profile* **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
+| 404 | Desk profile: screen size, effects on/off, Calm level, from the level **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 405 | Sound profile in Sonic Weapon: sample rate, channels, MIDI voices, SoundFont size, reverb, EAX-style rooms (OpenAL Soft) |
 | 406 | Cache and cores profile: cache sizes, background work priority, Linux box start policy |
 | 407 | Graphics detection once GPU drivers exist: Vulkan / OpenGL version, Zink, llvmpipe fallback |
-| 408 | Hardware change check at start and the one-line note |
+| 408 | Hardware change check at start and the one-line note **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 409 | ARM levels (Pi 3/4, Pi 5, strongest ARM), untested until an ARM tester reports |
 | 410 | IDE/PATA disk driver (legacy mode) for old-generation PCs, beside the planned AHCI driver |
 | 411 | SCSI/SAS driver (LSI / Adaptec class, *to be checked*) for old and middle-generation workstations |

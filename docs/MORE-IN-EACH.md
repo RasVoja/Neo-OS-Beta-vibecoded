@@ -35,7 +35,7 @@ After step 250 ([NEO-DOS.md](NEO-DOS.md)):
 | 252 | Arcade: FinalBurn Neo engine from Treasury, the engine chooser by game type |
 | 253 | NeoPhoto: pixel art mode (palette, grid, brushes, colour cycling, animation strip) and RAW import through LibRaw |
 | 254 | Gramophone: Production mode with synthesizer, step sequencer and the tracker (replaces the separate M4 and M5 programs) |
-| 255 | Caretaker: the Cleaning tab, with a list before anything is removed |
+| 255 | Caretaker: the Cleaning tab, with a list before anything is removed **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 256 | DreamCatcher: Table tab, links between tables, forms, views, CSV and ODS |
 | 257 | Lock: lock a folder (fscrypt), Keyring key, recovery key |
 

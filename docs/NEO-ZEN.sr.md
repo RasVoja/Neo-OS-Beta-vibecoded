@@ -121,8 +121,8 @@ Mala, poštena napomena za brošuru i stranu o klasicima. Hoćemo da šale budu 
 
 | Korak | Šta | Procena |
 | --- | --- | --- |
-| 390 | **Neo Zen u sistemu:** deset redova kao saveti koji se smenjuju na početnom ekranu i u Dijaninom *Da li si znao?*, strana *Neo Zen* u Pomoći, red u O sistemu; SR i EN | 0,3 čovek-meseca |
-| 391 | **Zen provere za programere:** `scripts/zen-check` javlja veličinu osnovne slike, vreme od starta do radne površine u QEMU-u i memoriju na radnoj površini, i obara CI kad promena to poveća preko zadate granice | 0,5 čovek-meseci |
+| 390 | **Neo Zen u sistemu:** deset redova kao saveti koji se smenjuju na početnom ekranu i u Dijaninom *Da li si znao?*, strana *Neo Zen* u Pomoći, red u O sistemu; SR i EN **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | 0,3 čovek-meseca |
+| 391 | **Zen provere za programere:** `scripts/zen-check` javlja veličinu osnovne slike, vreme od starta do radne površine u QEMU-u i memoriju na radnoj površini, i obara CI kad promena to poveća preko zadate granice **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | 0,5 čovek-meseci |
 | 392 | **Neo Zen video i demo strana:** scenario iz odeljka 3 renderovan na sledećoj prekretnici, plus mala HTML strana „Neo Zen" sa deset redova i živom štopericom starta (SR i EN) | 0,4 čovek-meseca |
 | 393 | **Značka Anywhere** u Riznici i O programu, test da program sa značkom radi na x86_64, ARM-u (QEMU) i u pregledaču | 0,3 čovek-meseca |
 | 394 | **Ponesi svoj Neo:** sesija gosta sa USB ključa sa `ENV:`, Hvatačem snova i Anywhere programima, ništa ne ostaje na domaćinu | 1 čovek-mesec |

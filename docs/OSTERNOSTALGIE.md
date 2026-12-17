@@ -94,7 +94,7 @@ Dates and makers are from general sources and are marked *to be checked* before 
 | 414 | The five-year plan progress bar in Neo Kit, *Ahead of plan!*, Sputnik on the Clock tile, the beep beep beep tone, the Sputnik screensaver (K5, K6) |
 | 415 | Planetarium and Laser show screensavers, the Magnifier lens skin (K7) |
 | 416 | Gramophone cassette-deck skin and the *Laser* visualisation (K8; needs the theme skins of step 441) |
-| 417 | Comrade Robi, Dijana the cosmonaut, *Peak 1989* card, the eggs `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` (K9 to K11, section 3) |
+| 417 | Comrade Robi, Dijana the cosmonaut, *Peak 1989* card, the eggs `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` (K9 to K11, section 3) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 418 | The look in the theme picker, the tone and brand check, help pages SR and EN, the demo tab and the video at the next milestone |
 
 About **3 person-months** (look 0.75, KC mode 0.5, plan bar and Sputnik 0.5, screensavers and lens 0.5, cassette skin 0.25, Robi and eggs 0.25, picker, help and demo 0.25). They need steps 222 to 224 (Neo Kit gadget classes and the theme file). No new programs. Not yet in the 5 350 person-month estimate.

@@ -94,7 +94,7 @@ Datumi i proizvođači su iz opštih izvora i označeni *za proveru* pre pisanja
 | 414 | Traka petogodišnjeg plana u Neo Kitu, *Plan prebačen!*, Sputnjik na pločici Sata, ton bip bip bip, čuvar ekrana Sputnjik (K5, K6) |
 | 415 | Čuvari ekrana Planetarijum i Laserski šou, skin sočiva za Lupu (K7) |
 | 416 | Skin kasetofona za Gramofon i vizualizacija *Laser* (K8; treba skinove tema iz koraka 441) |
-| 417 | Drug Robi, Dijana kosmonautkinja, kartica *Vrhunac 1989*, jaja `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` (K9 do K11, odeljak 3) |
+| 417 | Drug Robi, Dijana kosmonautkinja, kartica *Vrhunac 1989*, jaja `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` (K9 do K11, odeljak 3) **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 418 | Izgled u biraču tema, provera tona i brendova, strane pomoći SR i EN, kartica u demou i video na sledećoj prekretnici |
 
 Oko **3 čovek-meseca** (izgled 0,75, KC režim 0,5, traka plana i Sputnjik 0,5, čuvari ekrana i sočivo 0,5, skin kasetofona 0,25, Robi i jaja 0,25, birač, pomoć i demo 0,25). Treba im koraci 222 do 224 (klase gedžeta Neo Kita i fajl teme). Bez novih programa. Još nije u proceni od 5 350 čovek-meseci.

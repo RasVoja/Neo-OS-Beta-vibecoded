@@ -383,6 +383,15 @@ pub fn chip(vendor: &[u8; 12], family: u32, model: u32) -> (&'static str, &'stat
 
 /// What Neo DOS's PROFILE shows: the profile, every feature, what
 /// Fortress uses today and the fallback for each missing one.
+/// Step 403: the boot menu's *Start with the Minimum profile*
+/// (`neo.level=min`): Neo DOS reads it from PROFILE and starts with every
+/// part at Minimum and the effects off, this once.
+static BOOT_MINIMUM: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn set_boot_minimum(on: bool) {
+    BOOT_MINIMUM.store(on, core::sync::atomic::Ordering::Relaxed);
+}
+
 pub fn listing(f: &Features) -> String {
     let mut s = String::new();
     for l in boot_lines(f) {
@@ -399,6 +408,11 @@ pub fn listing(f: &Features) -> String {
         f.level(),
         hint
     ));
+    s.push_str(&crate::arch::paging::protection_line());
+    s.push('\n');
+    if BOOT_MINIMUM.load(core::sync::atomic::Ordering::Relaxed) {
+        s.push_str("Boot menu: the Minimum profile for this start (neo.level=min).\n");
+    }
     s.push_str(&alloc::format!(
         "CPU extras: SSE4a {}, CMPXCHG16B {}, LZCNT {}, MOVBE {}, XSAVE {}, 3DNow! {}, CLFLUSHOPT {}, FSGSBASE {}, RDRAND {}.\n",
         yn(f.sse4a),

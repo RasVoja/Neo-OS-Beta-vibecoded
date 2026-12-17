@@ -35,7 +35,7 @@ Posle koraka 250 ([NEO-DOS.sr.md](NEO-DOS.sr.md)):
 | 252 | Arkada: motor FinalBurn Neo iz Riznice, izbor motora po vrsti igre |
 | 253 | NeoPhoto: režim pikselske umetnosti (paleta, mreža, četke, kruženje boja, traka za animaciju) i RAW uvoz preko LibRaw |
 | 254 | Gramofon: režim Produkcija sa sintisajzerom, step sekvencerom i trekerom (zamenjuje zasebne programe M4 i M5) |
-| 255 | Domar: kartica Metlar, sa spiskom pre nego što se išta obriše |
+| 255 | Domar: kartica Metlar, sa spiskom pre nego što se išta obriše **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 256 | DreamCatcher: kartica Tabela, veze između tabela, obrasci, pogledi, CSV i ODS |
 | 257 | Brava: zaključavanje foldera (fscrypt), ključ u Ključaru, ključ za oporavak |
 

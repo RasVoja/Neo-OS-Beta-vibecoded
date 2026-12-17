@@ -1,0 +1,2 @@
+kernel 14336
+bootfs 2560

@@ -220,9 +220,9 @@ After step 257 ([MORE-IN-EACH.md](MORE-IN-EACH.md)):
 | Step | Work |
 | --- | --- |
 | 258 | Language: `DEFine PROCedure`/`FuNction`, `LOCal`, reference parameters and `PAR...` functions, named loops with `EXIT`/`NEXT`, `FOR` ranges, `SELect ON`, slicing with `TO`, short keywords in capitals, integers and `%`, labels; synonyms from NextBASIC and BASIC 65 (B1 to B13) |
-| 259 | Errors: `WHEN ERRor`, `ERNUM`/`ERLIN`/`REPORT`/`RETRY`/`CONTINUE`, `ERR_xx`, `TRAP`/`RESUME`/`ON ERROR`, `HELP` with Dijana's tip (B14 to B18) |
+| 259 | Errors: `WHEN ERRor`, `ERNUM`/`ERLIN`/`REPORT`/`RETRY`/`CONTINUE`, `ERR_xx`, `TRAP`/`RESUME`/`ON ERROR`, `HELP` with Dijana's tip (B14 to B18) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 260 | Files and channels: `OPEN_*`, `FOP_*`, file facts, direct access, default folders, wildcard care, copy family, `CHANNELS`, `FSERVE` through the Neo network disk (B19 to B27) |
-| 261 | Text and numbers: `PRINT_USING`, `FDEC$` family, `HEX$`/`BIN$`, `INSTR`, `FILL$`, `UPPER$`/`LOWER$`/`TRIM$`/`PAD$` with Serbian rules, date words, `CLOCK`, `ALARM` (B28 to B34) |
+| 261 | Text and numbers: `PRINT_USING`, `FDEC$` family, `HEX$`/`BIN$`, `INSTR`, `FILL$`, `UPPER$`/`LOWER$`/`TRIM$`/`PAD$` with Serbian rules, date words, `CLOCK`, `ALARM` (B28 to B34) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 262 | Programs as tasks: own interpreter per program, `EX`/`EW`/`ET`, job commands through Caretaker's rules, `EXTRAS`, extension packs from Treasury, `BUFFER` (B35 to B40) |
 | 263 | Matrices (B41) |
 | 264 | Pictures and sound: sprites with `SPRITE EDIT` in NeoPhoto, layers and tiles, QL screen words, drawing and turtle, `PLAY` through Gramophone (B42 to B46) |

@@ -2327,6 +2327,12 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("fonts", ("Fontovi (FONTS)", "Fonts (FONTS)")),
             MAct::Dos("wifi", ("Mreža › Wi-Fi (WIFI)", "Network › Wi-Fi (WIFI)")),
             MAct::Dos("sound map", ("Gramofon › Mapa zvuka", "Gramophone › Sound map")),
+            // Round 5: the level, start, cleaning, task groups, Neo Zen.
+            MAct::Dos("level", ("Nivo računara (LEVEL)", "This PC's level (LEVEL)")),
+            MAct::Dos("startup list", ("Šta se pokreće na startu", "What runs at start")),
+            MAct::Dos("clean", ("Domar › Čišćenje (CLEAN)", "Caretaker › Cleaning (CLEAN)")),
+            MAct::Dos("tasks groups", ("Domar › Grupe zadataka", "Caretaker › Task groups")),
+            MAct::Dos("zen", ("Neo Zen", "Neo Zen")),
         ],
     ),
     (
@@ -4263,7 +4269,15 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
                 row += 20;
             }
         }
-        s.text(x + 24, row + 6, "Neo DOS · Dijana · GPLv3 · VER ALL", 1, pal().muted);
+        // Step 840: the motto, in the language of the desk.
+        s.text(
+            x + 24,
+            row + 6,
+            lang::pick("Retro, ali spreman za budućnost", "Retro but future ready").as_str(),
+            1,
+            pal().accent,
+        );
+        s.text(x + 24, row + 26, "Neo DOS · Dijana · GPLv3 · VER ALL", 1, pal().muted);
         return;
     }
     if HELP_PAGE.load(Ordering::Relaxed) {

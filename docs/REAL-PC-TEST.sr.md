@@ -605,6 +605,29 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4by. Zaštita stranica, nivo računara, Neo Zen, redovi na startu, čišćenje, uskršnja jaja, Neo BASIC (17. decembar 2026, koraci 497, 498, 500, 501, 503, 401 do 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PROFILE` | Red *Page protection: NX on, global kernel pages on, SMEP on, UMIP on, SMAP not yet; 1 GiB pages: N in use*; na Threadripper-u sve četiri *on* i oko 60 stranica od 1 GiB; slika |
+| 2 | Koristi sto nekoliko minuta (prozori, Neo DOS, Gramofon) | Ništa što je radilo ne staje i ne zamrzava se; ako se desi, pokreni jednom sa `neo.noprotect` (meni za pokretanje, `e`) i javi šta se promenilo |
+| 3 | `NIVO` (EN `LEVEL`) | Red po delu (Procesor, Memorija, Disk, Grafika, Ekran) sa Minimum, Optimalno ili Maksimum; na Threadripper-u: Procesor Maksimum, Memorija Maksimum, Disk Optimalno, Grafika Minimum (još nema GPU drajvera), Ekran Optimalno; slika |
+| 4 | `LEVEL SET gfx opt`, `LEVEL`, pa `LEVEL SET all auto` | Grafika pokazuje *Optimalno (postavljeno)*, pa se vraća |
+| 5 | `LEVEL CHECK`, restart, pa opet `LEVEL CHECK` | Prvo *Hardver je zapamćen*, pa *Hardver je isti kao prošli put* |
+| 6 | Meni za pokretanje (sa fleša): *Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)* | Neo DOS kaže *Minimalni profil za ovaj start*; nema efekata; sledeći običan start ih vraća |
+| 7 | Ekran za pokretanje, nekoliko startova | Povremeno red Neo Zen-a (*Neo Zen 3: ti si glavni.*) ili *Retro, ali spreman za budućnost.*; `ZEN` daje svih deset redova |
+| 8 | Neo meni › O sistemu | Ispod verzije: *Retro, ali spreman za budućnost* |
+| 9 | `TASKS GROUPS` (ili `ZADACI GRUPE`) | *Sistem*, *Tvoji programi* i *U pozadini* sa zadacima i vremenom procesora |
+| 10 | `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | Red je na spisku; isključen se ne pokreće na startu; uključen opet radi |
+| 11 | `CLEAN` (ili `CISTI`), pa `CLEAN DO` | Prvo spisak sa veličinama, ništa obrisano; pa *Obrisano: N fajlova* |
+| 12 | `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA ver`, `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` | Svako se odigra u Neo DOS-u; SAMOUPRAVA usvaja i pokreće `VER` |
+| 13 | `BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1` i program sa `ON ERROR GOTO` (docs/NEO-BASIC) | *442*; greška je uhvaćena, `ERR`, `ERL`, `ERR$` i `RESUME NEXT` rade |
+| 14 | Traka menija: *Nivo računara*, *Šta se pokreće na startu*, *Domar › Čišćenje*, *Grupe zadataka*, *Neo Zen*; `PREFS FIND nivo` | Svaka radi; Podešavanja imaju red za nivo |
+
+Isto kao lista: 1) PROFILE zaštita stranica; 2) svakodnevni rad; 3) NIVO; 4) LEVEL SET; 5) LEVEL CHECK; 6) Minimalni profil u meniju za pokretanje; 7) Zen redovi na startu; 8) moto u O sistemu; 9) TASKS GROUPS; 10) STARTUP uređivač; 11) CLEAN; 12) uskršnja jaja; 13) Neo BASIC; 14) meniji i Podešavanja.
+
 ## 4bx. Fontovi, mapa zvuka, Wi-Fi i režim aviona, fotokopija od skenova, meke ivice prozora (17. decembar 2026, koraci 631, 887, 626, 753, 696)
 
 Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10 minuta. Za red 1 stavi TrueType font sa Windowsa (na primer `C:\Windows\Fonts\arial.ttf`) na FAT32 fleš.

@@ -605,6 +605,29 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4by. Page protection, the PC's level, Neo Zen, start-up lines, cleaning, the eggs, Neo BASIC (17 December 2026, steps 497, 498, 500, 501, 503, 401 to 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)
+
+Start the installed Neo updated with the new files. Takes about 15 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PROFILE` | A line *Page protection: NX on, global kernel pages on, SMEP on, UMIP on, SMAP not yet; 1 GiB pages: N in use*; on the Threadripper all four *on* and about 60 GiB pages; photo |
+| 2 | Use the desk for a few minutes (windows, Neo DOS, Gramophone) | Nothing stops or freezes that worked before; if something does, start once with `neo.noprotect` (boot menu, `e`) and tell what changed |
+| 3 | `LEVEL` (SR `NIVO`) | A line per part (Processor, Memory, Storage, Graphics, Screen) with Minimum, Optimal or Maximum; on the Threadripper: Processor Maximum, Memory Maximum, Storage Optimal, Graphics Minimum (no GPU driver yet), Screen Optimal; photo |
+| 4 | `LEVEL SET gfx opt`, `LEVEL`, then `LEVEL SET all auto` | Graphics shows *Optimal (set)*, then goes back |
+| 5 | `LEVEL CHECK`, restart, then `LEVEL CHECK` again | First *The hardware is remembered*, then *The hardware is the same as last time* |
+| 6 | Boot menu (from the stick): *Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
+| 7 | The boot screen, a few starts | Now and then a Neo Zen line (*Neo Zen 3: you are in charge.*) or *Retro but future ready.*; `ZEN` lists the ten lines |
+| 8 | Neo menu › About | Under the version: *Retro but future ready* (SR *Retro, ali spreman za budućnost*) |
+| 9 | `TASKS GROUPS` | *System*, *Yours* and *Background* with tasks and processor time |
+| 10 | `STARTUP ADD echo zdravo`, `STARTUP LIST`, `STARTUP OFF 1`, restart, `STARTUP ON 1` | The line is listed; when off it does not run at start; on again it does |
+| 11 | `CLEAN`, then `CLEAN DO` | A list with sizes first, nothing removed; then *Removed: N files* |
+| 12 | `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA ver`, `ROBI`, `PLAN`, `MEGABIT`, `SPUTNIK` | Each plays in Neo DOS; SAMOUPRAVA approves and runs `VER` |
+| 13 | `BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1` and a program with `ON ERROR GOTO` (docs/NEO-BASIC) | *442*; the error is caught, `ERR`, `ERL`, `ERR$` and `RESUME NEXT` work |
+| 14 | Menu bar: *This PC's level*, *What runs at start*, *Caretaker › Cleaning*, *Task groups*, *Neo Zen*; `PREFS FIND level` | Each runs; Prefs show the level row |
+
+Same as a list: 1) PROFILE page protection; 2) everyday use; 3) LEVEL; 4) LEVEL SET; 5) LEVEL CHECK; 6) Minimum profile in the boot menu; 7) Zen lines at start; 8) the motto in About; 9) TASKS GROUPS; 10) STARTUP editor; 11) CLEAN; 12) the eggs; 13) Neo BASIC; 14) menus and Prefs.
+
 ## 4bx. Fonts, the sound map, Wi-Fi and airplane mode, photocopies from scans, soft window edges (17 December 2026, steps 631, 887, 626, 753, 696)
 
 Start the installed Neo updated with the new files. Takes about 10 minutes. For row 1 put a TrueType font from Windows (for example `C:\Windows\Fonts\arial.ttf`) on a FAT32 stick.
