@@ -641,7 +641,7 @@ The owner asked (17 December 2026) what else Neo can take from NixOS, and for an
 
 Serbian angle: the Classroom group follows the primary school informatics curriculum (grades 5 to 8); a classroom recipe on a USB stick for schools with slow internet; group names in Cyrillic and Latin; the Galaksija on the Retro shelf.
 
-### Version 1.0 and 1.1: Gramophone's Production as a mini DAW (steps 885 to 888)
+### Versions 1.0, 1.1 and 1.2: Gramophone's Production as a mini DAW and pro audio (steps 885 to 893)
 
 The owner compared the beatmaker with FL Studio and answered *"Yes, let it be a mini DAW"* (17 December 2026). Docs only. No new program: Production grows from beatmaker and tracker into a small DAW, built on **LMMS** (GPL-2.0 or later, to be checked) under the upstream rule ([UPSTREAM.md](UPSTREAM.md)); Neo offers only its own Production, not plain LMMS. Details: [MUSIC.md](MUSIC.md), M11.
 
@@ -652,6 +652,12 @@ The owner compared the beatmaker with FL Studio and answered *"Yes, let it be a 
 | 887 | **Sound map**: Settings › Sound › *Map* shows wires between programs, cards and MIDI devices (PipeWire graph), drag to connect, saved layouts per project; Studio profile of Sonic Weapon (331) on by itself | qpwgraph (Linux, 2021); Patchage and JACK (Linux, 2000s); AHI (Amiga, 1996) | 1 pm | planned for 1.0 |
 | 888 | **Projects in and out**: export stems, MIDI and the open **DAWproject** format, import MIDI, MOD/XM/IT and DAWproject, share a project folder through Syncthing; *Send to Library* and *Add to disc montage* as in M10 | DAWproject (Bitwig and PreSonus, 2023); MIDI (1983) | 1 pm | planned for 1.1 |
 | | **Steps 885 to 888** | | **8.5 pm**: 1.0 = 1 (887); 1.1 = 7.5 | |
+| 889 | **Recording and mixing for musicians** (the *Pro* level of Production): many audio tracks, punch-in and loop recording, comping takes, track and bus routing, a master section, latency compensation; on the Ardour core, under the upstream rule | Ardour (Paul Davis, Linux, 2005); Bars&Pipes Professional (Blue Ribbon, Amiga, 1990s, to be checked) | 3 pm | planned for 1.1, after 886 |
+| 890 | **Instrument and effect pack** in the Treasury as one *Neo Studio sounds* group: Surge XT, ZynAddSubFX, Dexed, OB-Xd, sfizz, DrumGizmo, LSP, Dragonfly reverb, x42, Guitarix; presets in Neo themes, free SFZ tamburica and accordion (with 872) | Surge (Vember Audio, 2004, open since 2018); ZynAddSubFX (2002); Guitarix (2008) | 1.5 pm | planned for 1.1 |
+| 891 | **Controllers and sync**: MIDI learn on every knob, MPE, Mackie Control and HUI surfaces, Ableton Link and MIDI clock between PCs and phones, OSC for tablets as remote controls | Ableton Link (2016, GPL release to be checked); Mackie Control (2002); OSC (CNMAT, 2002) | 1.5 pm | planned for 1.1 |
+| 892 | **Smart tools on your own PC**: split a song into stems (vocals, drums, bass, rest), find tempo and key, change speed without changing pitch and back; no cloud, models run locally, off until you turn them on | Demucs (Meta AI research, MIT, 2019); Rubber Band (Breakfast Quay, 2007); aubio (2003) | 2 pm | planned for 1.2 |
+| 893 | **Notation and DJ beside Gramophone**: show and print Production's MIDI as notes (MuseScore engine, export MusicXML), Decks (Mixxx) reads the Gramophone library and Production's stems directly | MuseScore (2002); Mixxx (2001); Deluxe Music Construction Set (Electronic Arts, Amiga, 1986) | 2 pm | planned for 1.2 |
+| | **Steps 889 to 893** | | **10 pm**: 1.1 = 6 (889 to 891); 1.2 = 4 (892, 893) | |
 
 Serbian angle: scale helper with Serbian and Balkan folk scales, odd meters of *kolo* and *čoček* as ready patterns, free SFZ tamburica and accordion in the starter set (with 872).
 
@@ -681,12 +687,15 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 17 December 2026 (steps 885 to 888, mini DAW, [MUSIC.md](MUSIC.md) M11):** 1.0 grows by **1 pm** (887) and 1.1 by **7.5 pm** (885, 886, 888).
 
+**Added on 17 December 2026 (steps 889 to 893, the rest of the audio proposal, the owner's *"Yes, write all"*):** 1.1 grows by **6 pm** (889 to 891) and 1.2 by **4 pm** (892, 893).
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, many | 2001 to 2019 | 889 to 893 | 6 (1.1, 1.2) |
 | FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990s to 2023 | 885 to 888 | 5, 6 (1.1) |
 | Steam library | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 wizards | Amiga, Windows | 1992, 1995 | 852 to 855 | 5 |

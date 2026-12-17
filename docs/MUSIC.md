@@ -161,7 +161,7 @@ The same upstream rule as for GIMP, Inkscape and Kdenlive (steps 787 and 788, [U
 
 ## M11: Production as a mini DAW (added 17 December 2026, steps 885 to 888)
 
-Next to FL Studio, Production was strong in retro and smart parts (tracker, Amiga formats, beatmaker with a local model, 808/303) and weak in classic DAW parts. The owner chose *"a mini DAW"*: piano roll, arrangement with automation, a mixer with plug-ins, a sound map and open project exchange, on the LMMS core, in Gramophone, under the upstream rule. Steps and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), 885 to 888. Larger pro parts (multitrack recording on Ardour, controllers and Ableton Link, local stem separation, notation and DJ) were proposed on the same day and wait for the owner's answer.
+Next to FL Studio, Production was strong in retro and smart parts (tracker, Amiga formats, beatmaker with a local model, 808/303) and weak in classic DAW parts. The owner chose *"a mini DAW"*: piano roll, arrangement with automation, a mixer with plug-ins, a sound map and open project exchange, on the LMMS core, in Gramophone, under the upstream rule. Steps and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), 885 to 888. The larger pro parts were adopted the same day (*"Yes, write all"*): multitrack recording on Ardour (889), the instrument and effect pack (890), controllers and Ableton Link (891) in 1.1, local stem separation and tempo tools (892), notation and DJ (893) in 1.2.
 
 | | Production after 885 to 888 | FL Studio |
 | --- | --- | --- |

@@ -161,7 +161,7 @@ Isto pravilo upstream-a kao za GIMP, Inkscape i Kdenlive (koraci 787 i 788, [UPS
 
 ## M11: Produkcija kao mini DAW (dodato 17. decembra 2026, koraci 885 do 888)
 
-U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (treker, Amiga formati, bitmejker sa lokalnim modelom, 808/303), a slaba u klasičnom DAW delu. Vlasnik je izabrao *„mini DAW”*: piano roll, aranžman sa automatizacijom, mikser sa dodacima, mapu zvuka i otvorenu razmenu projekata, na jezgru LMMS-a, u Gramofonu, po pravilu upstream-a. Koraci i procene: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), 885 do 888. Veći pro delovi (snimanje više traka na Ardour-u, kontroleri i Ableton Link, lokalno razdvajanje stemova, note i DJ) predloženi su istog dana i čekaju vlasnikov odgovor.
+U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (treker, Amiga formati, bitmejker sa lokalnim modelom, 808/303), a slaba u klasičnom DAW delu. Vlasnik je izabrao *„mini DAW”*: piano roll, aranžman sa automatizacijom, mikser sa dodacima, mapu zvuka i otvorenu razmenu projekata, na jezgru LMMS-a, u Gramofonu, po pravilu upstream-a. Koraci i procene: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), 885 do 888. Veći pro delovi usvojeni su istog dana (*„Da, upiši sve”*): snimanje više traka na Ardour-u (889), paket instrumenata i efekata (890), kontroleri i Ableton Link (891) u 1.1, lokalno razdvajanje stemova i alati za tempo (892), note i DJ (893) u 1.2.
 
 | | Produkcija posle 885 do 888 | FL Studio |
 | --- | --- | --- |

@@ -641,7 +641,7 @@ Vlasnik je pitao (17. decembar 2026) šta Neo još može da preuzme od NixOS-a, 
 
 Srpski ugao: grupa Učionica prati nastavni plan informatike u osnovnoj školi (5. do 8. razred); recept za učionicu na USB stiku za škole sa sporim internetom; imena grupa na ćirilici i latinici; Galaksija na Retro polici.
 
-### Verzije 1.0 i 1.1: Produkcija u Gramofonu kao mini DAW (koraci 885 do 888)
+### Verzije 1.0, 1.1 i 1.2: Produkcija u Gramofonu kao mini DAW i pro zvuk (koraci 885 do 893)
 
 Vlasnik je uporedio bitmejker sa FL Studiom i odgovorio *„Da, da bude mini DAW”* (17. decembar 2026). Samo dokumentacija. Nema novog programa: Produkcija raste od bitmejkera i trekera u mali DAW, na osnovi **LMMS-a** (GPL-2.0 ili novija, proveriti), po pravilu upstream-a ([UPSTREAM.sr.md](UPSTREAM.sr.md)); Neo nudi samo svoju Produkciju, ne čist LMMS. Detalji: [MUSIC.sr.md](MUSIC.sr.md), M11.
 
@@ -652,6 +652,12 @@ Vlasnik je uporedio bitmejker sa FL Studiom i odgovorio *„Da, da bude mini DAW
 | 887 | **Mapa zvuka**: Podešavanja › Zvuk › *Mapa* pokazuje žice između programa, karata i MIDI uređaja (PipeWire graf), prevlačenjem se povezuje, rasporedi se čuvaju po projektu; Studio profil Sonic Weapon-a (331) se sam uključi | qpwgraph (Linux, 2021); Patchage i JACK (Linux, 2000-e); AHI (Amiga, 1996) | 1 č-m | u planu za 1.0 |
 | 888 | **Projekti unutra i napolje**: izvoz stemova, MIDI-ja i otvorenog formata **DAWproject**, uvoz MIDI, MOD/XM/IT i DAWproject, deljenje fascikle projekta preko Syncthing-a; *Pošalji u Biblioteku* i *Dodaj u montažu diska* kao u M10 | DAWproject (Bitwig i PreSonus, 2023); MIDI (1983) | 1 č-m | u planu za 1.1 |
 | | **Koraci 885 do 888** | | **8,5 č-m**: 1.0 = 1 (887); 1.1 = 7,5 | |
+| 889 | **Snimanje i miks za muzičare** (*Pro* nivo Produkcije): mnogo audio traka, punch-in i snimanje u petlji, komping snimaka, rutiranje traka i grupa, master sekcija, kompenzacija kašnjenja; na jezgru Ardour-a, po pravilu upstream-a | Ardour (Paul Davis, Linux, 2005); Bars&Pipes Professional (Blue Ribbon, Amiga, 1990-e, proveriti) | 3 č-m | u planu za 1.1, posle 886 |
+| 890 | **Paket instrumenata i efekata** u Riznici kao jedna grupa *Neo Studio zvuci*: Surge XT, ZynAddSubFX, Dexed, OB-Xd, sfizz, DrumGizmo, LSP, Dragonfly reverb, x42, Guitarix; predlošci u Neo temama, besplatna SFZ tamburica i harmonika (uz 872) | Surge (Vember Audio, 2004, otvoren od 2018); ZynAddSubFX (2002); Guitarix (2008) | 1,5 č-m | u planu za 1.1 |
+| 891 | **Kontroleri i sinhronizacija**: MIDI learn na svakom dugmetu, MPE, Mackie Control i HUI površine, Ableton Link i MIDI clock između PC-jeva i telefona, OSC za tablete kao daljinske upravljače | Ableton Link (2016, GPL izdanje proveriti); Mackie Control (2002); OSC (CNMAT, 2002) | 1,5 č-m | u planu za 1.1 |
+| 892 | **Pametni alati na tvom PC-ju**: razdvajanje pesme na stemove (vokal, bubnjevi, bas, ostalo), tempo i tonalitet, promena brzine bez promene visine i obrnuto; bez oblaka, modeli rade lokalno, isključeni dok ih ne uključiš | Demucs (Meta AI research, MIT, 2019); Rubber Band (Breakfast Quay, 2007); aubio (2003) | 2 č-m | u planu za 1.2 |
+| 893 | **Note i DJ pored Gramofona**: MIDI iz Produkcije kao note za prikaz i štampu (MuseScore jezgro, izvoz MusicXML), DJ pult (Mixxx) čita biblioteku Gramofona i stemove Produkcije direktno | MuseScore (2002); Mixxx (2001); Deluxe Music Construction Set (Electronic Arts, Amiga, 1986) | 2 č-m | u planu za 1.2 |
+| | **Koraci 889 do 893** | | **10 č-m**: 1.1 = 6 (889 do 891); 1.2 = 4 (892, 893) | |
 
 Srpski aspekt: pomoć za lestvice sa srpskim i balkanskim narodnim lestvicama, neparni metri *kola* i *čočeka* kao gotovi paterni, besplatna SFZ tamburica i harmonika u početnom skupu (uz 872).
 
@@ -681,12 +687,15 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 885 do 888, mini DAW, [MUSIC.sr.md](MUSIC.sr.md) M11):** 1.0 raste za **1 č-m** (887), a 1.1 za **7,5 č-m** (885, 886, 888).
 
+**Dodato 17. decembra 2026 (koraci 889 do 893, ostatak audio predloga, vlasnikovo *„Da, upiši sve”*):** 1.1 raste za **6 č-m** (889 do 891), a 1.2 za **4 č-m** (892, 893).
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, više platformi | 2001 do 2019 | 889 do 893 | 6 (1.1, 1.2) |
 | FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990-e do 2023 | 885 do 888 | 5, 6 (1.1) |
 | Steam biblioteka | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 čarobnjaci | Amiga, Windows | 1992, 1995 | 852 do 855 | 5 |
