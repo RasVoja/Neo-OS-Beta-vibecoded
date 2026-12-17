@@ -159,6 +159,20 @@ The same upstream rule as for GIMP, Inkscape and Kdenlive (steps 787 and 788, [U
 
 **Menu:** pull-down Gramophone › Mode › Edit; right click on a sound file › *Edit in Wave*; start menu › Music › Wave. **Neo DOS:** `WAVE <file>` (SR `TALAS`), `WAVE BATCH`. **Serbian angle:** loudness presets for RTS and Radio Beograd (the EBU R128 standard Serbian broadcasting follows, to be checked), menus in Latin and Cyrillic, and a *Cut a cassette into songs* guide for family tapes from the Yugoslav years.
 
+## M11: Production as a mini DAW (added 17 December 2026, steps 885 to 888)
+
+Next to FL Studio, Production was strong in retro and smart parts (tracker, Amiga formats, beatmaker with a local model, 808/303) and weak in classic DAW parts. The owner chose *"a mini DAW"*: piano roll, arrangement with automation, a mixer with plug-ins, a sound map and open project exchange, on the LMMS core, in Gramophone, under the upstream rule. Steps and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), 885 to 888. Larger pro parts (multitrack recording on Ardour, controllers and Ableton Link, local stem separation, notation and DJ) were proposed on the same day and wait for the owner's answer.
+
+| | Production after 885 to 888 | FL Studio |
+| --- | --- | --- |
+| Piano roll, patterns, playlist with automation | yes (885) | yes |
+| Mixer with inserts and sends | yes (886) | yes |
+| Plug-ins | LV2, CLAP, VST3 (886) | VST, its own |
+| Tracker, MOD/XM/IT, Amiga feel | yes | no |
+| Drum patterns from a description, local model | yes (M4) | no |
+| Audio editor | Wave (867) | Edison |
+| Price and openness | free, GPL, no cloud | paid, closed |
+
 ## Order
 
 1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).

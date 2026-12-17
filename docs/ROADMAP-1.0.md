@@ -641,6 +641,20 @@ The owner asked (17 December 2026) what else Neo can take from NixOS, and for an
 
 Serbian angle: the Classroom group follows the primary school informatics curriculum (grades 5 to 8); a classroom recipe on a USB stick for schools with slow internet; group names in Cyrillic and Latin; the Galaksija on the Retro shelf.
 
+### Version 1.0 and 1.1: Gramophone's Production as a mini DAW (steps 885 to 888)
+
+The owner compared the beatmaker with FL Studio and answered *"Yes, let it be a mini DAW"* (17 December 2026). Docs only. No new program: Production grows from beatmaker and tracker into a small DAW, built on **LMMS** (GPL-2.0 or later, to be checked) under the upstream rule ([UPSTREAM.md](UPSTREAM.md)); Neo offers only its own Production, not plain LMMS. Details: [MUSIC.md](MUSIC.md), M11.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 885 | **Piano roll, patterns and arrangement**: notes with velocity and scale helper (incl. Phrygian dominant, *kolo* and *čoček* meters 7/8, 9/8, 11/8), pattern clips for drums, bass and melody, a song timeline with audio and MIDI clips and **automation clips**; Hydrogen drums, the tracker, 808/303 (871) and Wave (867) as sources. Neo DOS `PRODUCTION NEW`, `PRODUCTION EXPORT` | FL Studio (Image-Line, Windows, 1997); LMMS (2004); OctaMED (Amiga, 1990s, to be checked) | 4 pm | planned for 1.1 |
+| 886 | **Mixer and plug-ins**: channels with insert effects, sends and groups, a master chain (Wave's mastering presets); host for LV2, CLAP and VST3 instruments and effects through Carla, one list in the Treasury; starter set Surge XT, ZynAddSubFX, Dexed, sfizz, LSP, Dragonfly reverb | FL Studio mixer (1997); Carla (falkTX, Linux, 2011, to be checked) | 2.5 pm | planned for 1.1, after 885 |
+| 887 | **Sound map**: Settings › Sound › *Map* shows wires between programs, cards and MIDI devices (PipeWire graph), drag to connect, saved layouts per project; Studio profile of Sonic Weapon (331) on by itself | qpwgraph (Linux, 2021); Patchage and JACK (Linux, 2000s); AHI (Amiga, 1996) | 1 pm | planned for 1.0 |
+| 888 | **Projects in and out**: export stems, MIDI and the open **DAWproject** format, import MIDI, MOD/XM/IT and DAWproject, share a project folder through Syncthing; *Send to Library* and *Add to disc montage* as in M10 | DAWproject (Bitwig and PreSonus, 2023); MIDI (1983) | 1 pm | planned for 1.1 |
+| | **Steps 885 to 888** | | **8.5 pm**: 1.0 = 1 (887); 1.1 = 7.5 | |
+
+Serbian angle: scale helper with Serbian and Balkan folk scales, odd meters of *kolo* and *čoček* as ready patterns, free SFZ tamburica and accordion in the starter set (with 872).
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
@@ -665,12 +679,15 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 17 December 2026 (steps 878 to 884, [NIXOS.md](NIXOS.md)):** 1.0 grows by **3 pm** (878, 879) and 1.1 by **7 pm** (880 to 884). The table above does not include them yet; the percentages barely move.
 
+**Added on 17 December 2026 (steps 885 to 888, mini DAW, [MUSIC.md](MUSIC.md) M11):** 1.0 grows by **1 pm** (887) and 1.1 by **7.5 pm** (885, 886, 888).
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990s to 2023 | 885 to 888 | 5, 6 (1.1) |
 | Steam library | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 wizards | Amiga, Windows | 1992, 1995 | 852 to 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 to 858 | 6 (1.1) |

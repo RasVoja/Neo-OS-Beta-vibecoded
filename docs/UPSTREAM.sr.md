@@ -16,6 +16,29 @@ Svaka izmena ima jedan red u javnom **spisku za upstream** (`docs/upstream/LIST.
 
 Licence: dodaci i zakrpe nose licencu samog programa (GIMP i Inkscape GPLv3 ili novija, Kdenlive GPLv2 ili novija, MLT LGPL) i navode autore; Neo kod ostaje GPLv3.
 
+## Opšte i automatski (vlasnik, 17. decembar 2026)
+
+Put ka upstream-u je **opšte pravilo za svaki doprinos Neo-a bilo kom slobodnom programu**, ne odluka po programu. Važi samo od sebe: svaki korak plana koji dopunjuje, popravlja ili prevodi slobodan program dobija red u tri koraka iznad i red na spisku za upstream **bez posebne odluke**. GIMP, Inkscape, Kdenlive i Audacity su samo prvi primeri. Kad se korak kodira, njegov red za upstream je deo *gotovog*, isto kao njegovi SR i EN docs.
+
+## Naši programi, ne čisti
+
+Gde Neo ima svoj izmenjeni program, **Neo nudi samo svoju verziju**. Riznica, Instaler (*Šta da instaliram*), start meni i promocija ne nude čist upstream program pored njega (nema čistog GIMP-a pored NeoPhoto-a, ni čistog Audacity-ja pored Talasa). Svaki Neo program i dalje kaže na čemu je napravljen (pravilo iz APP-NAMES: uvodni ekran, O programu, Pomoć) i zahvaljuje autorima. Dok se Neo verzija ne kodira, upstream program može da radi u Linux kutiji, označen kao *privremeno*. Svako i dalje može sam da instalira bilo šta sa Flathub-a u Linux kutiju; Neo to samo ne stavlja na policu.
+
+**Šta je novo i zašto je lakše (za isticanje u docs i promociji):**
+
+| Neo program | Napravljen na | Šta Neo dodaje | Zašto je lakše za upotrebu |
+| --- | --- | --- | --- |
+| **NeoPhoto** | GIMP i Inkscape | rasterska slika i vektori u jednom programu, *Sačuvaj za Neo*, pametna popravka (841), palete tema, ispravan srpski ćirilični kurziv | jedno mesto za fotografije i crteže, bez biranja između dva programa |
+| **NeoFilm** | Kdenlive i MLT | proxy fajlovi u pozadini, FFV1 master, AV1 na grafičkoj karti, Neo profili za izvoz | 4K montaža na običnom PC-ju, izvoz jednim klikom |
+| **Talas** | Audacity | režim Gramofona, pregled efekta uživo, glasnoća po EBU R128, regioni u fajlove, razmena među režimima | popraviš snimak bez izlaska iz muzičkog programa |
+| **Putnik** | WebKit | engine po sajtu, Štit uključen od starta, strana na ćirilici ili latinici, Mojeek bez AI, Retro prikaz (877) | mirno, privatno pregledanje bez podešavanja |
+| **Gramofon** | HippoPlayer, libopenmpt, Hydrogen, projectM | Biblioteka, Disk, Produkcija i Uredi u jednom prozoru, Amiga i čip formati, skinovi tema | sav rad sa muzikom na jednom mestu |
+| **Pero** | jezgro LibreOffice Writer-a | režimi običan tekst, Markdown i HTML, pošalji kao mejl | pišeš i šalješ bez brige o formatu |
+| **Album** | gThumb | Neo Kit interfejs, Smart Drop, uvoz sa kamere (738) | slike sređene bez podešavanja |
+| **Ormar** | Haiku Tracker, libarchive | dva panela, arhive i diskovi kao fascikle, `UDF:` (869) | jedan menadžer fajlova za diskove, optičke diskove, telefone i arhive |
+
+**Promo rečenica:** *Nije paket tuđih programa: Neo programi na slobodnom softveru, olakšani, a ono što poboljšamo vraćamo.* EN: *Not a bundle of other people's programs: Neo programs built on free software, made easier, with what we improve sent back.*
+
 ## Prva tri programa
 
 Nema novog programa: sve živi u NeoPhoto-u, NeoFilm-u i Linux kutiji (pravilo *više u svakom programu*).

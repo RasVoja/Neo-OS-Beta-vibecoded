@@ -14,6 +14,8 @@
 4. Credits are kept in one file per program (`CREDITS`), and all four places read it, so they cannot disagree.
 5. A program under a different licence is a separate program (see [AMIGA.md](AMIGA.md)); its licence text is shown in About.
 
+**Our programs, not the plain ones** (the owner, 17 December 2026): where Neo has its own modified program, the Treasury, the Installer, the start menu and the promo offer only the Neo version, never the plain upstream program beside it; the base is still named and thanked. What each one adds and why it is easier: [UPSTREAM.md](UPSTREAM.md#our-programs-not-the-plain-ones).
+
 ## Names
 
 Taken from the specification; the rows from NeoFilm down are the November 2026 additions. NeoFilm and NeoPhoto were called FilmCraft and PhotoCraft until 4 December 2026 ([CREATIVE-APPS.md](CREATIVE-APPS.md), Names).

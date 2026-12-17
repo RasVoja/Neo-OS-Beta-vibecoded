@@ -159,6 +159,20 @@ Isto pravilo upstream-a kao za GIMP, Inkscape i Kdenlive (koraci 787 i 788, [UPS
 
 **Meni:** pull-down Gramofon › Režim › Uredi; desni klik na zvučni fajl › *Uredi u Talasu*; start meni › Muzika › Talas. **Neo DOS:** `TALAS <fajl>` (EN `WAVE`), `WAVE BATCH`. **Srpski aspekt:** predlošci glasnoće za RTS i Radio Beograd (standard EBU R128 koji prati srpski emiter, proveriti), meniji latinicom i ćirilicom, i vodič *Iseci kasetu u pesme* za porodične kasete iz jugoslovenskih godina.
 
+## M11: Produkcija kao mini DAW (dodato 17. decembra 2026, koraci 885 do 888)
+
+U poređenju sa FL Studiom, Produkcija je bila jaka u retro i pametnom delu (treker, Amiga formati, bitmejker sa lokalnim modelom, 808/303), a slaba u klasičnom DAW delu. Vlasnik je izabrao *„mini DAW”*: piano roll, aranžman sa automatizacijom, mikser sa dodacima, mapu zvuka i otvorenu razmenu projekata, na jezgru LMMS-a, u Gramofonu, po pravilu upstream-a. Koraci i procene: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), 885 do 888. Veći pro delovi (snimanje više traka na Ardour-u, kontroleri i Ableton Link, lokalno razdvajanje stemova, note i DJ) predloženi su istog dana i čekaju vlasnikov odgovor.
+
+| | Produkcija posle 885 do 888 | FL Studio |
+| --- | --- | --- |
+| Piano roll, paterni, playlist sa automatizacijom | da (885) | da |
+| Mikser sa efektima i sendovima | da (886) | da |
+| Dodaci | LV2, CLAP, VST3 (886) | VST, sopstveni |
+| Treker, MOD/XM/IT, Amiga osećaj | da | ne |
+| Ritam iz opisa, lokalni model | da (M4) | ne |
+| Audio urednik | Talas (867) | Edison |
+| Cena i otvorenost | besplatno, GPL, bez oblaka | plaćeno, zatvoreno |
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).

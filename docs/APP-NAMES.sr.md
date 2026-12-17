@@ -14,6 +14,8 @@
 4. Zasluge stoje u jednom fajlu po programu (`CREDITS`), a sva četiri mesta ga čitaju, pa se ne mogu razilaziti.
 5. Program pod drugom licencom je poseban program (vidi [AMIGA.sr.md](AMIGA.sr.md)); tekst njegove licence prikazuje se u „O programu”.
 
+**Naši programi, ne čisti** (vlasnik, 17. decembar 2026): gde Neo ima svoj izmenjeni program, Riznica, Instaler, start meni i promocija nude samo Neo verziju, nikad čist upstream program pored nje; osnova se i dalje navodi i zahvaljuje joj se. Šta svaki dodaje i zašto je lakše: [UPSTREAM.sr.md](UPSTREAM.sr.md).
+
 ## Imena
 
 Preuzeto iz specifikacije; redovi od NeoFilm-a naniže su dopune iz novembra 2026. NeoFilm i NeoPhoto su se do 4. decembra 2026. zvali FilmCraft i PhotoCraft ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md), Imena).

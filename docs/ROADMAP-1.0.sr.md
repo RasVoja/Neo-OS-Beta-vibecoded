@@ -641,6 +641,20 @@ Vlasnik je pitao (17. decembar 2026) šta Neo još može da preuzme od NixOS-a, 
 
 Srpski ugao: grupa Učionica prati nastavni plan informatike u osnovnoj školi (5. do 8. razred); recept za učionicu na USB stiku za škole sa sporim internetom; imena grupa na ćirilici i latinici; Galaksija na Retro polici.
 
+### Verzije 1.0 i 1.1: Produkcija u Gramofonu kao mini DAW (koraci 885 do 888)
+
+Vlasnik je uporedio bitmejker sa FL Studiom i odgovorio *„Da, da bude mini DAW”* (17. decembar 2026). Samo dokumentacija. Nema novog programa: Produkcija raste od bitmejkera i trekera u mali DAW, na osnovi **LMMS-a** (GPL-2.0 ili novija, proveriti), po pravilu upstream-a ([UPSTREAM.sr.md](UPSTREAM.sr.md)); Neo nudi samo svoju Produkciju, ne čist LMMS. Detalji: [MUSIC.sr.md](MUSIC.sr.md), M11.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 885 | **Piano roll, paterni i aranžman**: note sa jačinom i pomoć za lestvice (i frigijska dominantna, metri *kola* i *čočeka* 7/8, 9/8, 11/8), klipovi paterna za bubnjeve, bas i melodiju, vremenska linija pesme sa audio i MIDI klipovima i **klipovima automatizacije**; Hydrogen bubnjevi, treker, 808/303 (871) i Talas (867) kao izvori. Neo DOS `PRODUCTION NEW`, `PRODUCTION EXPORT` | FL Studio (Image-Line, Windows, 1997); LMMS (2004); OctaMED (Amiga, 1990-e, proveriti) | 4 č-m | u planu za 1.1 |
+| 886 | **Mikser i dodaci**: kanali sa efektima, sendovima i grupama, master lanac (predlošci za mastering iz Talasa); host za LV2, CLAP i VST3 instrumente i efekte kroz Carla-u, jedan spisak u Riznici; početni skup Surge XT, ZynAddSubFX, Dexed, sfizz, LSP, Dragonfly reverb | mikser FL Studija (1997); Carla (falkTX, Linux, 2011, proveriti) | 2,5 č-m | u planu za 1.1, posle 885 |
+| 887 | **Mapa zvuka**: Podešavanja › Zvuk › *Mapa* pokazuje žice između programa, karata i MIDI uređaja (PipeWire graf), prevlačenjem se povezuje, rasporedi se čuvaju po projektu; Studio profil Sonic Weapon-a (331) se sam uključi | qpwgraph (Linux, 2021); Patchage i JACK (Linux, 2000-e); AHI (Amiga, 1996) | 1 č-m | u planu za 1.0 |
+| 888 | **Projekti unutra i napolje**: izvoz stemova, MIDI-ja i otvorenog formata **DAWproject**, uvoz MIDI, MOD/XM/IT i DAWproject, deljenje fascikle projekta preko Syncthing-a; *Pošalji u Biblioteku* i *Dodaj u montažu diska* kao u M10 | DAWproject (Bitwig i PreSonus, 2023); MIDI (1983) | 1 č-m | u planu za 1.1 |
+| | **Koraci 885 do 888** | | **8,5 č-m**: 1.0 = 1 (887); 1.1 = 7,5 | |
+
+Srpski aspekt: pomoć za lestvice sa srpskim i balkanskim narodnim lestvicama, neparni metri *kola* i *čočeka* kao gotovi paterni, besplatna SFZ tamburica i harmonika u početnom skupu (uz 872).
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
@@ -665,12 +679,15 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 878 do 884, [NIXOS.sr.md](NIXOS.sr.md)):** 1.0 raste za **3 č-m** (878, 879), a 1.1 za **7 č-m** (880 do 884). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
+**Dodato 17. decembra 2026 (koraci 885 do 888, mini DAW, [MUSIC.sr.md](MUSIC.sr.md) M11):** 1.0 raste za **1 č-m** (887), a 1.1 za **7,5 č-m** (885, 886, 888).
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990-e do 2023 | 885 do 888 | 5, 6 (1.1) |
 | Steam biblioteka | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 čarobnjaci | Amiga, Windows | 1992, 1995 | 852 do 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 do 858 | 6 (1.1) |

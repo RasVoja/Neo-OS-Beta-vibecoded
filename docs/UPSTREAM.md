@@ -16,6 +16,29 @@ Every change has one line in the public **upstream list** (`docs/upstream/LIST.m
 
 Licences: add-ons and patches carry the program's own licence (GIMP and Inkscape GPLv3 or later, Kdenlive GPLv2 or later, MLT LGPL) and credit their authors; Neo's own code stays GPLv3.
 
+## General and automatic (the owner, 17 December 2026)
+
+The upstream way is **a general rule for every Neo contribution to any free program**, not a decision per program. It applies by itself: every roadmap step that adds to, fixes or translates a free program gets the three-step order above and a line on the upstream list **without a separate decision**. GIMP, Inkscape, Kdenlive and Audacity are only the first examples. When a step is coded, its upstream line is part of *done*, the same as its SR and EN docs.
+
+## Our programs, not the plain ones
+
+Where Neo has its own modified program, **Neo offers only its own version**. The Treasury, the Installer (*What to install*), the start menu and the promo do not offer the plain upstream program next to it (no plain GIMP beside NeoPhoto, no plain Audacity beside Wave). Every Neo program still says what it is built on (the APP-NAMES rule: splash, About, Help) and thanks its authors. Until a Neo version is coded, the upstream program may run in the Linux box, marked *temporary*. Anyone can still install anything from Flathub in the Linux box themselves; Neo simply does not put it on the shelf.
+
+**What is new, and why it is easier (to stress in docs and promo):**
+
+| Neo program | Built on | What Neo adds | Why it is easier to use |
+| --- | --- | --- | --- |
+| **NeoPhoto** | GIMP and Inkscape | raster and vector in one program, *Save for Neo*, smart repair (841), theme palettes, correct Serbian Cyrillic italics | one place for photos and drawings, no choosing between two programs |
+| **NeoFilm** | Kdenlive and MLT | proxies made in the background, FFV1 master, AV1 on the graphics card, Neo export profiles | 4K editing on an ordinary PC, export in one click |
+| **Wave / Talas** | Audacity | a mode of Gramophone, live effect preview, loudness to EBU R128, regions to files, sharing between modes | fix a recording without leaving the music program |
+| **Voyager / Putnik** | WebKit | engine per site, Shield on from the start, page in Cyrillic or Latin, Mojeek without AI, Retro view (877) | calm, private browsing with no setup |
+| **Gramophone / Gramofon** | HippoPlayer, libopenmpt, Hydrogen, projectM | Library, Disc, Production and Edit in one window, Amiga and chip formats, theme skins | all music work in one place |
+| **Quill / Pero** | LibreOffice Writer core | plain text, Markdown and HTML modes, send as mail | write and send without format worries |
+| **Album** | gThumb | Neo Kit interface, Smart Drop, camera import (738) | photos sorted with no setup |
+| **Cabinet / Ormar** | Haiku Tracker, libarchive | two panels, archives and discs as folders, `UDF:` (869) | one file manager for disks, discs, phones and archives |
+
+**Promo line:** *Not a bundle of other people's programs: Neo programs built on free software, made easier, with what we improve sent back.* SR: *Nije paket tuđih programa: Neo programi na slobodnom softveru, olakšani, a ono što poboljšamo vraćamo.*
+
 ## The first three programs
 
 No new program: everything lives inside NeoPhoto, NeoFilm and the Linux box (the rule *more in each program*).
