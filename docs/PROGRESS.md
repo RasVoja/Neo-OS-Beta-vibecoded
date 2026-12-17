@@ -3727,6 +3727,19 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - About 50 h (box and Prefs 20, Serbian check 30).
 - Next free step number: 759.
 
+## The start menu in the Neo look (16 December 2026, step 806)
+
+| What | Code |
+| --- | --- |
+| The Neo loader's start menu drawn in the frame buffer: night-blue gradient, Dijana's logo (variant C), the name, a rounded panel with platinum edge, entries in English and Serbian, number badges, a blue bar with a red scarf dot, the default marked, the count as an emptying bar; 2x on 1920 x 1080 and up; the classic text menu when there is no usable frame buffer | `loader/src/look.rs` (new) |
+| C or K switches looks (same entry, count stopped) and stores `NeoStartMenu` ("neo" or "classic") under Neo's vendor GUID; entries carry a Serbian line | `loader/src/main.rs` |
+| `DUALBOOT MENU [NEO\|CLASSIC\|SWITCH]` (`MENI NEO\|KLASICNI\|PREBACI`) through call 37 `menu`; menu bar › Neo › *Start menu look (Neo / classic)*; HELP line | `fortress/src/efi.rs`, `fortress/src/syscall.rs`, `user/neodos/src/install.rs`, `user/display/src/main.rs`, `user/neodos/src/main.rs` |
+
+- The owner, 16 December 2026: *"Da li ovo moze da izgleda malo lepse od GRUB, recimo vizuelno lepsi meni u Neo stilu?"*
+- Tested in QEMU with OVMF at 1280 x 800 and 1920 x 1080: the Neo look, Down, C to the classic menu, a restart keeps the classic menu, K brings the Neo look back. Pictures: [img/start-menu-neo-look.png](img/start-menu-neo-look.png), [img/start-menu-classic.png](img/start-menu-classic.png). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4av.
+- About 60 h.
+- Next free step number: 807.
+
 ## Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868, 875, 861)
 
 | Step | What | Where |
@@ -3740,3 +3753,4 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not yet: 5.1 and 7.1, the microphone meter and the loopback test of 868 need the recording side of the driver (with the mixer service); HDMI sound itself is not played yet.
 - Tested in QEMU (boot test: SOUND CARDS, SOUND TEST LEFT with the right side silent in the WAV, SOUND WHY, GOODBYE, LIBSTAT). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aw.
 - About 320 h (868 160, 875 80, 861 80).
+- Next free step number: 876 (steps 867 to 875 come from PR #248).
