@@ -3867,3 +3867,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: true background work while editing goes on (needs the Gramophone window and a second thread), the preview while a knob turns, markers drawn in the wave view.
 - Tested in QEMU (boot test: markers and regions, a preview with BYPASS and APPLY, saved and read back with the markers, CUT moving them, SPLIT into two files, BATCH NORMALIZE over the twelve samples). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4be.
 - About 160 h (markers 80, preview 40, batch 40).
+
+## Disc images both ways, what a disc holds, the Voyager homage (17 December 2026, first parts of steps 869, 870 and 876)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 869 | **`neo-disc.library`** (alias `cdrom.library`): an ISO 9660 + Joliet writer (short and real names, path tables, both trees on the same data), image formats (ISO, raw 2352 mode 1 and 2, 2336, Nero NRG, UDF only), SHA-256. Neo DOS `DISC IMAGE <folder/> TO <file.iso> [LABEL=]`, `DISC LIST`, `DISC CHECK <image> [sum]` (any size, or `<image>.sha256` beside it), `DISC CONVERT <bin/cue/img/mdf/nrg> TO <file.iso>`. Neo › *Disc images (DISC)* | `user/neo-disc/`, `user/neodos/src/disc.rs` |
+| 870 | `DISC INFO <image>`: format, label, size, Joliet, UDF bridge, and the content: data, DVD-Video (titles from the VMG's title table, the most chapters), Blu-ray with or without AACS, VCD, AVCHD; `DISC PLAY` says honestly what playback waits for. No CSS or AACS is touched | `user/neo-disc/src/image.rs`, `user/neodos/src/disc.rs` |
+| 876 | `VOYAGER` (`PUTNIK`): the platinum ball and *About Voyager* (in memory of Oliver Wagner, thanks to David Gerber). Help › *About Voyager (Putnik)* | `user/neodos/src/voyager.rs` |
+
+- Moved forward from 1.1 (869, 870): the parts that need no burner and no player; the owner asked for 20 steps that can be coded now.
+- Inspired by: mkisofs and isoinfo (cdrtools, Jörg Schilling, 1990s), Toast (Astarte and Roxio, Mac, 1990s), Daemon Tools (Windows, 2000), lsdvd (Linux, 2003), the CDTV and CD32 (Commodore, 1991 and 1993); Voyager (Oliver Wagner and David Gerber, VaporWare, Amiga, 1995), the Boing Ball (Amiga, 1984).
+- Not done: burning (`DISC BURN`, `ERASE`, `UDF:`), images over 4 MiB (Neo's disk writes a file in one piece), playback in Cinema; the ball in the Browser's toolbar (no Browser yet).
+- `LIBSTAT` shows thirteen libraries.
+- Tested: `cargo test -p neo-disc --target x86_64-unknown-linux-gnu` (5 tests: SHA-256 against the standard vectors, an image read back through the ISO and Joliet trees, raw 2352, CUE, 200 random images), xorriso reads the image; QEMU boot test (DISC IMAGE of SAMPLES:, INFO, LIST, CHECK, VOYAGER). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bf.
+- About 330 h (869 200, 870 90, 876 40).

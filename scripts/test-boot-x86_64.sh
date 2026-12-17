@@ -2010,6 +2010,31 @@ read_only_disk
 expect "^  \[####################\] 12/12 rege-ritam-75.wav"
 expect "^TALAS BATCH: 12 done, 0 skipped, [0-9]* s. The new files are in DH0:samples/talas/"
 
+# Steps 869, 870, 876: a folder as an ISO 9660 + Joliet image, read back
+# (format, label, files, SHA-256), and the Voyager homage.
+fresh_disk
+input='samples make
+disc image dh0:samples/ to dh0:s.iso label=Semplovi
+disc info dh0:s.iso
+disc list dh0:s.iso
+disc check dh0:s.iso
+voyager
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "DISC: exit status $status, expected 33"
+expect "^Image made dh0:s.iso: 13 files, 0 folders, [0-9]* bytes"
+expect "^dh0:s.iso: 0.[0-9] MiB, format ISO 9660 (2048)"
+expect "^  Label: SEMPLOVI, [0-9]* sectors (0.[0-9] MiB), Joliet"
+expect "^  A data disc."
+expect "^  rege-ritam-75.wav  *307244 bytes"
+expect "^13 entries, [0-9]* bytes in files."
+expect "^SHA-256 [0-9a-f]\{64\}  dh0:s.iso"
+expect "^About Voyager (Putnik)"
+expect "^In memory of Oliver Wagner. With thanks to David Gerber."
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

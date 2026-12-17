@@ -2096,6 +2096,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Step 865: Neo BASIC (neo-basic.library); step 878: what to install.
             MAct::Dos("basic", ("Alati › Neo BASIC", "Tools › Neo BASIC")),
             MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
+            // Steps 869 and 870: disc images (neo-disc.library).
+            MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),
@@ -2143,6 +2145,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Kit,
             MAct::Dos("thumb", ("Sličice", "Thumbnails")),
             MAct::Dos("guru", ("Poslednji pad (GURU)", "Last crash (GURU)")),
+            // Step 876: About Voyager, the homage.
+            MAct::Dos("voyager", ("O Putniku (Voyager)", "About Voyager (Putnik)")),
         ],
     ),
 ];

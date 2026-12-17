@@ -87,3 +87,20 @@ Kad disk ne može da se pusti, Bioskop to iskreno kaže jednom rečenicom (*„O
 - Neo DOS: `DISC INFO`, `DISC BURN`, `DISC IMAGE`, `DISC MAKE`, `DISC ERASE`, `DISC FORMAT`, `DISC EJECT`.
 
 **Srpski aspekt:** imena diskova i fajlova na ćirilici ostaju (Joliet i UDF su Unicode); *Sačuvaj disk kao sliku* je najbrži način da se spasu porodični DVD-ovi i školski CD-ovi iz 2000-ih pre nego što izblede; vodič *Spasi stare diskove* u Neo Vodiču (852).
+
+## 6. Kod: šta radi danas (17. decembar 2026, prvi delovi koraka 869 i 870)
+
+`neo-disc.library` (alias `cdrom.library`, `user/neo-disc`) i Neo DOS `DISC`. Ništa od ovoga ne traži narezivač, pa radi na svakom računaru već sada. Padajući meni Neo › *Slike diskova (DISC)*.
+
+| Komanda | Šta radi |
+| --- | --- |
+| `DISC IMAGE <fascikla/> TO <fajl.iso> [LABEL=<ime>]` | Fascikla (sa podfasciklama) kao ISO 9660 + Joliet slika: kratka imena za stare sisteme, prava imena (ćirilica, č ć š ž đ) za Windows, macOS i Linux; pokazuje SHA-256. Za sada do 4 MiB (najveći fajl koji Neo disk piše odjednom), 128 fajlova, 32 fascikle |
+| `DISC INFO <slika>` | Oblik (ISO, sirovi 2352 BIN/IMG/MDF mod 1 ili 2, 2336, Nero NRG, samo UDF), ime i veličina volumena, Joliet i UDF most, i šta je disk: podaci, **DVD-Video sa naslovima i poglavljima**, Blu-ray (sa AACS-om ili bez), VCD, AVCHD (korak 870) |
+| `DISC LIST <slika> [fascikla]` | Fajlovi unutra, sa pravim imenima |
+| `DISC CHECK <slika> [zbir]` | SHA-256 slike bilo koje veličine, upoređen sa otkucanim zbirom ili sa `<slika>.sha256` pored nje |
+| `DISC CONVERT <slika> TO <fajl.iso>` | BIN (i preko njegovog CUE-a), IMG, MDF i NRG u običan ISO (ista granica od 4 MiB) |
+| `DISC BURN`, `DISC ERASE`, `DISC PLAY` | Kažu šta čekaju: drajver narezivača i `UDF:` (869), libdvdnav i libbluray u Bioskopu (870) |
+
+- Nijedna zaštita se ne razbija ni ne zaobilazi: CSS disk se imenuje, AACS Blu-ray dobija pošten odgovor, Neo ne isporučuje ključeve (otvorena pitanja A i G gore ostaju otvorena).
+- Testirano: testovi biblioteke na računaru (slika pročitana kroz oba stabla, sirova 2352 slika, CUE, 200 nasumičnih slika bez pada) i QEMU test pokretanja (IMAGE, INFO, LIST, CHECK); slika se otvara u xorriso-u.
+- Još ne: narezivač, `UDF:`, slike preko 4 MiB, puštanje.
