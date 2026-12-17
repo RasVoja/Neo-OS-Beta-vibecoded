@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ba. Looks, language and program actions as libraries (17 December 2026, steps 862 to 864)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `LOOK`, then `LOOK srbija` | Eight looks, *<- now* by yours; Ja volim Srbiju with its colours, *Dijana (opanci)*, the spit bar, wood sounds |
+| 2 | Win+L through every look | Every look looks exactly as before (the colours moved into neo-look.library); photo of two looks |
+| 3 | `LOCALE` | Today in Serbian Latin, Cyrillic and English with the day of the week |
+| 4 | `LOCALE PLURAL 21`, `LOCALE PLURAL 14`, `LOCALE CASES Traka` | *21 fajl*, *14 fajlova*; Traka, Trake, Traci, Traku... |
+| 5 | `LUX`, then `LUX desk effects calm` | 14 actions; *LUX desk effects: EFFECTS calm* and the effects change |
+| 6 | View › *Language and dates*; Neo › *Tools › Program actions* | Neo DOS runs `LOCALE`, then `LUX` |
+
+Same as a list: 1) LOOK; 2) all looks the same as before (photo); 3) LOCALE; 4) plurals and cases; 5) LUX; 6) the two menu items.
+
 ## 4az. Invisible guide, resume and undo, a guide from what you did (17 December 2026, steps 856 to 858)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.

@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ba. Izgledi, jezik i radnje programa kao biblioteke (17. decembar 2026, koraci 862 do 864)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `LOOK`, pa `LOOK srbija` | Osam izgleda, *<- sada* pored tvog; Ja volim Srbiju sa bojama, *Dijana (opanci)*, pljuckavica, zvuci drveta |
+| 2 | Win+L kroz sve izglede | Svaki izgled izgleda isto kao pre (boje su prešle u neo-look.library); fotografija dva izgleda |
+| 3 | `LOCALE` | Današnji datum latinicom, ćirilicom i engleski, sa danom u nedelji |
+| 4 | `LOCALE PLURAL 21`, `LOCALE PLURAL 14`, `LOCALE CASES Traka` | *21 fajl*, *14 fajlova*; Traka, Trake, Traci, Traku... |
+| 5 | `LUX`, pa `LUX desk effects calm` | 14 radnji; *LUX desk effects: EFFECTS calm* i efekti se menjaju |
+| 6 | Prikaz › *Jezik i datumi*; Neo › *Alati › Radnje programa* | Neo DOS pušta `LOCALE`, pa `LUX` |
+
+Isto kao lista: 1) LOOK; 2) svi izgledi isti kao pre (fotografija); 3) LOCALE; 4) množina i padeži; 5) LUX; 6) dve stavke menija.
+
 ## 4az. Nevidljivi vodič, nastavi i vrati, vodič od onoga što si uradio (17. decembar 2026, koraci 856 do 858)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.

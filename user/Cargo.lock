@@ -21,6 +21,7 @@ name = "display"
 version = "0.0.1"
 dependencies = [
  "neo-gfx",
+ "neo-look",
  "neo-rt",
 ]
 
@@ -81,6 +82,18 @@ name = "neo-keys"
 version = "0.0.1"
 
 [[package]]
+name = "neo-locale"
+version = "0.1.0"
+
+[[package]]
+name = "neo-look"
+version = "0.1.0"
+
+[[package]]
+name = "neo-lux"
+version = "0.1.0"
+
+[[package]]
 name = "neo-ring"
 version = "0.0.1"
 
@@ -96,6 +109,9 @@ dependencies = [
  "neo-gfx",
  "neo-guide",
  "neo-hw",
+ "neo-locale",
+ "neo-look",
+ "neo-lux",
  "neo-rt",
 ]
 

@@ -1300,7 +1300,8 @@ wait $keys || true
 extra=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "Look chooser: exit status $status, expected 33"
-expect "^BOOT:> setenv save look ice"
+# (the kernel's boot line can land before the prompt on a slow runner)
+expect "setenv save look ice$"
 expect "^Saved look=ice to ENVARC:"
 # Step 147: Neo DOS's window in front (its button on the Bar), then
 # Window › Widget or window: it becomes a widget; Neo DOS goes on.
@@ -1617,6 +1618,7 @@ expect "^  neo-gfx.library *0.0.1 *4 "
 expect "^  neo-guide.library *0.1.0 *1 "
 expect "^  neo-dos.library *0.1.0 *1 "
 expect "^  neo-hw.library *0.1.0 *1 "
+expect "^  neo-look.library *0.1.0 *2 "
 expect "^Today every program carries its own copy ("
 expect "^Sharing would save about [1-9][0-9]* KB of code"
 expect "^neo-gfx.library 0.0.1 (also as: graphics.library)"
@@ -1768,6 +1770,37 @@ expect "^  - The sound profile will be studio; test sound: no."
 expect "^Guide made: DH0:guides/moj.guide (1 questions, 1 commands). WIZARD moj runs it."
 expect "^  Yours (DH0:guides/):"
 expect "^    moj"
+# Step 862: LOOK lists the looks from neo-look.library, LOOK roots its
+# colours, resident and sounds. Step 863: LOCALE dates, Serbian plurals
+# and cases. Step 864: LUX lists the actions and runs one.
+input='look
+look roots
+locale plural 22
+locale plural 11
+locale cases Dijana
+locale catalog save
+lux sound
+lux desk effects full
+lux desk look
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "LOOK, LOCALE, LUX: exit status $status, expected 33"
+expect "^Looks (neo-look.library):"
+expect "^  srbija *Ja volim Srbiju (I love Serbia) *Dijana (opanci)"
+expect "^Roots (roots, number 2)"
+expect "^  Colours: wall #3A2616 window #F4E9D2 ink #141414 accent #1E8C3A"
+expect "^  Theme sounds: wood"
+expect "^22 fajla | 22 фајла | 22 files"
+expect "^11 fajlova | 11 фајлова | 11 files"
+expect "^  instrumental *s kim, s čim *Dijanom *Дијаном"
+expect "^  genitiv *od koga, od čega Dijane"
+expect "^save: Sačuvaj | Сачувај | Save"
+expect "^  sound *profile *PROFILE/A *Sound profile: everyday, studio"
+expect "^LUX desk effects: EFFECTS full"
+expect "^Effects: Full"
+expect "^LUX desk look: needs (LOOK/A)"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's

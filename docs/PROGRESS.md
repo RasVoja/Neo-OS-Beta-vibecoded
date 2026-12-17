@@ -3795,3 +3795,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not yet: *Save as guide* inside *Watch me* (step 240 is not written yet; MAKE takes a script or HISTORY meanwhile).
 - Tested in QEMU (boot test: the known look and sound card, ALL, UNDO, a guide stopped and resumed, MAKE FROM=HISTORY). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4az.
 - About 300 h (856 110, 857 100, 858 90).
+
+## neo-look, neo-locale and neo-lux (17 December 2026, steps 862 to 864)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 862 | **`neo-look.library`** (alias `theme.library`): the eight looks with their number, name, the words that choose them, eight colours, resident, progress bar style, theme sound set and the effects each GPU class gets. The desk's palettes take their colours from it and Neo DOS's look words and chooser come from it, so a look is described once. `LOOK` lists them, `LOOK <word>` shows one. View › *Looks and their colours* | `user/neo-look/`, `user/display/src/main.rs`, `user/neodos/src/libapis.rs` |
+| 863 | **`neo-locale.library`** (alias `locale.library`): Serbian plural forms (1 fajl, 2 fajla, 5 fajlova, 21 fajl, 11 fajlova), the seven cases for words on -a and on a consonant (Dijana, Dijane, Dijani...; NeoFilm, NeoFilma, NeoFilmom...), dates with the weekday in Serbian Latin, Cyrillic and English, catalogs (`key = Serbian \| English`). `LOCALE`, `LOCALE PLURAL <n>`, `LOCALE CASES <word>`, `LOCALE CATALOG <key>`. View › *Language and dates* | `user/neo-locale/` |
+| 864 | **`neo-lux.library`** (alias `rexxsyslib.library`): programs declare actions (name, parameters as a neo-dos template, Serbian and English sentence, how it is done now). `LUX` lists 14 actions of 7 programs, `LUX <program>` one program's, `LUX <program> <action> [words]` runs it; guides can say `DO LUX …`. Neo menu › *Tools › Program actions* | `user/neo-lux/` |
+
+- Moved forward from 1.1 (the owner asked for 20 steps that can be coded now): these are the API layers; the Theme SDK, Language SDK and the Lux ports (239) still come in 1.1.
+- Inspired by: MUI Prefs (Stefan Stuntz, Amiga, 1993), Kaleidoscope (Mac OS, 1997); locale.library (AmigaOS 2.1, 1992), gettext plurals (GNU, 1995), CLDR (Unicode, 2003); ARexx ports (William Hawes, Amiga, 1987), AppleScript dictionaries (1993), App Intents (Apple, 2022).
+- `LIBSTAT` shows all ten libraries (neo-look carried by two programs: the desk and Neo DOS).
+- Fix on the way: the look chooser's boot test no longer fails when the kernel's boot line lands before the prompt.
+- Tested in QEMU (boot test: LOOK, LOOK roots with its colours, LOCALE PLURAL 22 and 11, LOCALE CASES Dijana with Cyrillic, LOCALE CATALOG, LUX sound, LUX desk effects full, a missing parameter). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ba.
+- About 330 h (862 120, 863 120, 864 90).
