@@ -60,6 +60,10 @@ name = "neo-basic"
 version = "0.1.0"
 
 [[package]]
+name = "neo-disc"
+version = "0.1.0"
+
+[[package]]
 name = "neo-dos"
 version = "0.1.0"
 
@@ -114,6 +118,7 @@ name = "neodos"
 version = "0.0.1"
 dependencies = [
  "neo-basic",
+ "neo-disc",
  "neo-dos",
  "neo-gfx",
  "neo-guide",

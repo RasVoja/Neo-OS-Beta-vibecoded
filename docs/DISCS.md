@@ -87,3 +87,20 @@ When a disc cannot play, Cinema says so honestly in one sentence (*"This disc is
 - Neo DOS: `DISC INFO`, `DISC BURN`, `DISC IMAGE`, `DISC MAKE`, `DISC ERASE`, `DISC FORMAT`, `DISC EJECT`.
 
 **Serbian angle:** disc and file names in Cyrillic survive (Joliet and UDF are Unicode); *Save disc as image* is the quickest way to rescue family DVDs and school CDs from the 2000s before they fade; a guide *Save old discs* in the Neo Guide (852).
+
+## 6. Code: what works today (17 December 2026, first parts of steps 869 and 870)
+
+`neo-disc.library` (alias `cdrom.library`, `user/neo-disc`) and Neo DOS `DISC`. Nothing here needs a burner, so it works on every PC now. Pull-down Neo › *Disc images (DISC)*.
+
+| Command | What it does |
+| --- | --- |
+| `DISC IMAGE <folder/> TO <file.iso> [LABEL=<name>]` | A folder (with its subfolders) as an ISO 9660 + Joliet image: short names for old systems, real names (Cyrillic, č ć š ž đ) for Windows, macOS and Linux; the SHA-256 is shown. Up to 4 MiB for now (the biggest file Neo's disk writes in one go), 128 files, 32 folders |
+| `DISC INFO <image>` | The format (ISO, raw 2352 BIN/IMG/MDF mode 1 or 2, 2336, Nero NRG, UDF only), the volume's name and size, Joliet and UDF bridge, and what the disc is: data, **DVD-Video with its titles and chapters**, Blu-ray (with or without AACS), VCD, AVCHD (step 870) |
+| `DISC LIST <image> [folder]` | The files inside, with their real names |
+| `DISC CHECK <image> [sum]` | SHA-256 of an image of any size, compared with the sum typed or with `<image>.sha256` beside it |
+| `DISC CONVERT <image> TO <file.iso>` | BIN (also through its CUE), IMG, MDF and NRG to a plain ISO (same 4 MiB limit) |
+| `DISC BURN`, `DISC ERASE`, `DISC PLAY` | Say what they wait for: the burner driver and `UDF:` (869), libdvdnav and libbluray in Cinema (870) |
+
+- No copy protection is broken or skipped: a CSS disc is named, an AACS Blu-ray gets the honest message, Neo ships no keys (open questions A and G above stay open).
+- Tested: host tests of the library (an image read back through both trees, a raw 2352 image, a CUE sheet, 200 random images without a panic) and the QEMU boot test (IMAGE, INFO, LIST, CHECK); the image opens in xorriso.
+- Not yet: the burner, `UDF:`, images over 4 MiB, playback.

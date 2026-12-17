@@ -605,6 +605,25 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bf. Disc images both ways, what a disc holds, About Voyager (17 December 2026, first parts of steps 869, 870, 876)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). A FAT32 or exFAT stick helps (step 526). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SAMPLES MAKE`, `DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi` | *Image made ... 13 files*, a SHA-256 line |
+| 2 | `DISC INFO DH0:semplovi.iso`, `DISC LIST DH0:semplovi.iso` | *ISO 9660 (2048)*, label SEMPLOVI, Joliet, *A data disc*; the 13 files with real names |
+| 3 | `COPY DH0:semplovi.iso USB0:`, open it on Windows (double click) | Windows mounts it and shows the 13 WAV files |
+| 4 | Put any ISO from Windows on the stick (a Linux ISO, the Neo ISO itself), `DISC INFO USB0:<file>.iso` | Its format, label and size |
+| 5 | `DISC CHECK USB0:<file>.iso <its SHA-256 from the web page>` | *The sum MATCHES* (big images show 10 % steps) |
+| 6 | If you have a DVD-Video ISO of your own (camera, home video): `DISC INFO USB0:<dvd>.iso` | *DVD-Video: N titles, most chapters: M* |
+| 7 | A small BIN/CUE (under 4 MB): `DISC CONVERT USB0:<x>.cue TO DH0:x.iso` | *Converted ... sectors of 2048 bytes* |
+| 8 | `DISC BURN`, `DISC PLAY` | Honest messages: what burning and playback wait for, no keys |
+| 9 | `VOYAGER` and `PUTNIK BALL`; Help › *About Voyager (Putnik)* | The platinum ball in letters, *In memory of Oliver Wagner. With thanks to David Gerber.* |
+| 10 | Neo › *Disc images (DISC)* | Neo DOS runs `DISC` |
+
+Same as a list: 1) DISC IMAGE; 2) INFO and LIST; 3) Windows opens it; 4) INFO of your ISO; 5) CHECK with the sum; 6) DVD-Video titles; 7) CONVERT a BIN; 8) honest BURN and PLAY; 9) Voyager; 10) menu item.
+
 ## 4be. Wave: markers, live preview, many files at once (17 December 2026, step 867, second part)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Speakers on (on the WRX80 the sound may say *no codec*: then only the text counts). Takes about 10 minutes.

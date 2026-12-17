@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bf. Slike diskova u oba smera, šta je na disku, O Putniku (17. decembar 2026, prvi delovi koraka 869, 870, 876)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže FAT32 ili exFAT stik (korak 526). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SAMPLES MAKE`, `DISC IMAGE DH0:samples/ TO DH0:semplovi.iso LABEL=Semplovi` | *Image made ... 13 files* (na srpskom *Napravljena slika*), red sa SHA-256 |
+| 2 | `DISC INFO DH0:semplovi.iso`, `DISC LIST DH0:semplovi.iso` | *ISO 9660 (2048)*, ime SEMPLOVI, Joliet, *Disk sa podacima*; 13 fajlova sa pravim imenima |
+| 3 | `COPY DH0:semplovi.iso USB0:`, otvori ga na Windows-u (dupli klik) | Windows ga montira i pokaže 13 WAV fajlova |
+| 4 | Stavi na stik bilo koji ISO sa Windows-a (Linux ISO, sam Neo ISO), `DISC INFO USB0:<fajl>.iso` | Njegov oblik, ime i veličina |
+| 5 | `DISC CHECK USB0:<fajl>.iso <njegov SHA-256 sa sajta>` | *Zbir se SLAŽE* (velike slike pokazuju korake od 10 %) |
+| 6 | Ako imaš svoj DVD-Video ISO (kamera, kućni video): `DISC INFO USB0:<dvd>.iso` | *DVD-Video: N naslova, najviše poglavlja: M* |
+| 7 | Mali BIN/CUE (ispod 4 MB): `DISC CONVERT USB0:<x>.cue TO DH0:x.iso` | *Pretvoreno ... sektora od 2048 bajtova* |
+| 8 | `DISC BURN`, `DISC PLAY` | Pošteni odgovori: šta narezivanje i puštanje čekaju, bez ključeva |
+| 9 | `PUTNIK` i `PUTNIK BALL`; Pomoć › *O Putniku (Voyager)* | Platinasta kugla od slova, *U spomen na Olivera Wagnera. Hvala Davidu Gerberu.* |
+| 10 | Neo › *Slike diskova (DISC)* | Neo DOS pokreće `DISC` |
+
+Isto kao lista: 1) DISC IMAGE; 2) INFO i LIST; 3) Windows je otvara; 4) INFO tvog ISO-a; 5) CHECK sa zbirom; 6) DVD-Video naslovi; 7) CONVERT BIN-a; 8) pošteni BURN i PLAY; 9) Putnik; 10) stavka menija.
+
 ## 4be. Talas: markeri, pregled uživo, mnogo fajlova odjednom (17. decembar 2026, korak 867, drugi deo)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Zvučnici uključeni (na WRX80 zvuk može da kaže *no codec*: tada važi samo tekst). Traje oko 10 minuta.
