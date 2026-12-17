@@ -103,11 +103,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 21 files"
+expect "Boot image at 0x[0-9a-f]*: 22 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (21 files"
+expect "Self-test: boot image ok (22 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 20 files whole (SHA-256), read only."
+expect "^System volume: 21 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS Lite boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -163,10 +163,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *21 files"
+expect "  BOOT:  *22 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
-expect "21 files on BOOT:"
+expect "22 files on BOOT:"
 expect "Neo Boing Platinum OS Lite boot image"
 expect "Neo Boing Platinum OS Lite disk DH0:"
 expect "DH0:> crash"
@@ -1171,7 +1171,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 21"
+expect "^Фајлова на BOOT: 22"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -1574,6 +1574,62 @@ f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
 assert 400 < f < 480, ("the first note is not A", f)
 PY
 rm -f "$wav"
+# Step 868: the sound cards view and the channel test. SOUND CARDS lists
+# QEMU's HD Audio as the board's card in use, SOUND TEST LEFT plays the
+# chime on the left side only (the right stays silent in the WAV), SOUND
+# WHY finds the way out. Step 875: GOODBYE, its test on the desk and the
+# setting kept in ENVARC:. Step 861: LIBSTAT reads LIBS:LIBSTAT.list.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound cards
+sound test left
+sound why
+goodbye
+goodbye test
+goodbye off
+goodbye on
+libstat
+libstat neo-gfx
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "SOUND CARDS: exit status $status, expected 33"
+expect "^Sound cards (Settings › Sound › Cards):"
+expect "^  1. Built-in (HD Audio, the board's jacks)  \[8086:2668 "
+expect "^     Driver: Neo HD Audio (step 146)"
+expect "^     Plays: 48 kHz, 16 bits, 2 channels (stereo)"
+expect "^     State: IN USE (SOUND TEST)"
+expect "^Played Neo's chime on the left side only: A, then E (0.6 s)."
+expect "^Why no sound? The checks in order:"
+expect "^  2. Neo has a way out to the speakers: OK."
+expect "^So: it should work."
+expect "^Goodbye screens: on"
+expect "^Goodbye screen on the desk for two seconds: Dijana is sad to see you go."
+expect "^Saved goodbye=off to ENVARC:"
+expect "^Goodbye screens: off."
+expect "^Libraries (LIBS:, Settings › Libraries):"
+expect "^  neo-rt.library *0.0.1 *10 "
+expect "^  neo-gfx.library *0.0.1 *4 "
+expect "^  neo-guide.library (wizard.library): planned, step 852"
+expect "^Today every program carries its own copy ("
+expect "^Sharing would save about [1-9][0-9]* KB of code"
+expect "^neo-gfx.library 0.0.1 (also as: graphics.library)"
+expect "^  Carried by: .*display"
+python3 - "$wav" <<'PY' || fail "SOUND TEST LEFT did not play on the left only"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+n = len(d) // 4
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(n)]
+right = [struct.unpack_from("<h", d, 4 * i + 2)[0] for i in range(n)]
+assert any(abs(x) > 1000 for x in left), "the left side is silent"
+assert all(abs(x) < 50 for x in right), "the right side played too"
+PY
+rm -f "$wav"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's
@@ -1797,7 +1853,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 20 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 21 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"

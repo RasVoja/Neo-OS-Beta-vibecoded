@@ -4,3 +4,5 @@ With the Application SDK (1.1) they come here as neo-ui.library (Neo Kit,
 inspired by MUI), neo-rtg.library (screens and cards, inspired by Picasso96
 and CyberGraphX) and neo-ahi.library (sound, inspired by AHI).
 Inspired by: AmigaOS LIBS: and OpenLibrary(), 1985.
+LIBSTAT in Neo DOS (step 861) lists them from LIBSTAT.list, written by the
+build: version, the programs that carry a copy, and what sharing would save.

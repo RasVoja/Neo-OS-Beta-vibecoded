@@ -650,6 +650,9 @@ impl Hda {
         let end = at.min(frames);
         let mut k = 0;
         let wide = mode.frame_bytes() == 8;
+        // Step 868: one side only for the channel test (0 both, 1 left,
+        // 2 right).
+        let side = SIDE.load(Ordering::Relaxed);
         for i in 0..frames {
             let v = if i >= end {
                 0
@@ -668,12 +671,12 @@ impl Hda {
                     // 20 and 24 bits sit at the top of a 32-bit container.
                     let out = self.buffer as *mut i32;
                     let w = (v as i32) << 16;
-                    out.add(2 * i).write(w);
-                    out.add(2 * i + 1).write(w);
+                    out.add(2 * i).write(if side != 2 { w } else { 0 });
+                    out.add(2 * i + 1).write(if side != 1 { w } else { 0 });
                 } else {
                     let out = self.buffer as *mut i16;
-                    out.add(2 * i).write(v as i16);
-                    out.add(2 * i + 1).write(v as i16);
+                    out.add(2 * i).write(if side != 2 { v as i16 } else { 0 });
+                    out.add(2 * i + 1).write(if side != 1 { v as i16 } else { 0 });
                 }
             }
         }
@@ -983,6 +986,29 @@ pub fn set_profile(profile: Profile) -> String {
             alloc::format!("Sound profile: {}, {} kHz, {} bits, stereo.\n", name, m.rate / 1000, m.bits)
         }
         None => String::from("Sound: nothing to play on (SOUND tells why).\n"),
+    }
+}
+
+/// Which side the next sound plays on: 0 both, 1 left, 2 right (step
+/// 868, `SOUND TEST LEFT` and `SOUND TEST RIGHT`).
+static SIDE: core::sync::atomic::AtomicU8 = core::sync::atomic::AtomicU8::new(0);
+
+/// Plays Neo's chime on one side only (step 868, the channel test in
+/// Settings › Sound › Cards): `left` true for the left speaker. Returns
+/// what happened, as text.
+/// Inspired by: speaker-test (ALSA, Linux), the Sound control panel's
+/// Test button (Windows 95, 1995).
+pub fn chime_side(left: bool) -> String {
+    SIDE.store(if left { 1 } else { 2 }, Ordering::Relaxed);
+    let said = play(Tune::Chime);
+    SIDE.store(0, Ordering::Relaxed);
+    if said.starts_with("Played") {
+        alloc::format!(
+            "Played Neo's chime on the {} side only: A, then E (0.6 s).\n",
+            if left { "left" } else { "right" }
+        )
+    } else {
+        said
     }
 }
 

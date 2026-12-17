@@ -372,10 +372,15 @@ pub fn stop((id, control): (u64, Arc<ipc::Port>), good_night: bool) -> Stopped {
     crate::console::set_tee(None);
     crate::pointer::set_sink(None);
     crate::input::set_layout_sink(None);
-    crate::input::set_focus(None);
+    // Step 875: while the goodbye screen is up, any key goes to the
+    // display service and skips it; a1 1 says a restart follows (no
+    // goodbye screen then).
+    crate::input::set_focus(if good_night { Some(control.clone()) } else { None });
     ipc::withdraw(NAME);
-    control.send(ipc::Message::new(QUIT, [if good_night { GOOD_NIGHT } else { 0 }, 0, 0]));
+    let restart = crate::input::RESTART.load(core::sync::atomic::Ordering::Relaxed) as u64;
+    control.send(ipc::Message::new(QUIT, [if good_night { GOOD_NIGHT } else { 0 }, restart, 0]));
     let code = process::wait(id);
+    crate::input::set_focus(None);
     // Its back buffer goes back to the frame allocator.
     *BACK.lock() = None;
     // A program that was stopped answers with a negative code.
