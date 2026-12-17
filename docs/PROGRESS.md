@@ -3933,3 +3933,15 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: archives as folders, compressed writing, SATA SMART, Caretaker Disks page and the Lamp, `IMAGE WRITE`, Miri and sanitizers.
 - Tested in QEMU (boot test: PACK, ZIP LIST, UNPACK with CRC, TYPE; DISKHEALTH on QEMU's NVMe: *Verdict: the disk is healthy*; VER). Host tests: a ZIP made by Python's zipfile (deflate) unpacks byte for byte. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bj. Menu: Neo › *Tools › ZIP archives (ZIP)*, *Tools › Disk health (DISKHEALTH)*.
 - About 330 h (772 150, 763 110, 765 70).
+
+## The clock from the network, time zone, ROUTE and TRACE, event scripts (17 December 2026, steps 250 and 770)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 250 | Kernel: DNS (A), SNTP, ICMP with a TTL for TRACE, the route, HW call 42; the clock keeps an NTP offset (the chip is not written). Neo DOS: `NTP [server]`, `TZ`, `DATE` local time with EU summer time, `ROUTE`, `TRACE`, `NSLOOKUP <name> [<server>]` | `fortress/src/net.rs`, `fortress/src/clock.rs`, `user/neodos/src/nettools.rs` |
+| 770 | `DH0:s/on-start`, `on-network`, `on-stick`, `on-shutdown`; `EVENTS`, `EVENTS TEST`, `EVENTS OFF/ON` | `user/neodos/src/events.rs`, `user/neodos/src/main.rs` |
+
+- Inspired by: SNTP (RFC 4330), AmigaOS SetDST, BSD route/traceroute/nslookup, MorphOS Startup Editor, udev.
+- Not done: `AUTOMATE`, NTP at every start by itself, battery-low event, the Startup Editor page.
+- Tested in QEMU: ROUTE, TZ and DATE (CET), TRACE to the gateway, events at start and at ENDCLI in the boot test; NTP and NSLOOKUP by hand against a small NTP and DNS server on the host (*The clock was behind by 125 s; corrected.*). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bk. Menu: Neo › *Tools › Clock from the network (NTP)*, *Tools › Event scripts (EVENTS)*.
+- About 220 h (250 150, 770 70).

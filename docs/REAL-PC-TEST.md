@@ -605,6 +605,25 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bk. The clock from the network, time zone, ROUTE and TRACE, event scripts (17 December 2026, steps 250, 770)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). The LAN cable in (the Intel LAN of the WRX80). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `ROUTE` | Your network (for example 192.168.1.0/24), *default* your router, DNS |
+| 2 | `NSLOOKUP pool.ntp.org` | An address |
+| 3 | `NTP` | *NTP: pool.ntp.org ... UTC* and how far the clock was off (*corrected*) |
+| 4 | `TZ Europe/Belgrade`, `DATE` | The UTC line, then the local time with *CET* (in winter) |
+| 5 | `TRACE 1.1.1.1` | Your router as hop 1, more hops (some may be `*`) |
+| 6 | `ECHO echo Zdravo od starta >DH0:s/on-start`, `ECHO echo Laku noc >DH0:s/on-shutdown`, `EVENTS` | Both *has a script* |
+| 7 | Restart Neo | *Event start (DH0:s/on-start)*, then *Zdravo od starta*; on shutting down *Laku noc* before goodbye |
+| 8 | `ECHO echo Stik je tu >DH0:s/on-stick`, plug in a stick, `MOUNT USB0 USB0 1` (or as `MOUNT` shows) | After the mount, *Stik je tu* |
+| 9 | `EVENTS OFF`, restart | No event lines; `EVENTS ON` brings them back |
+| 10 | Neo › *Tools › Clock from the network (NTP)* and *Tools › Event scripts (EVENTS)* | Neo DOS runs `NTP` and `EVENTS` |
+
+Same as a list: 1) ROUTE; 2) NSLOOKUP; 3) NTP; 4) TZ and DATE; 5) TRACE; 6) event scripts; 7) start and shutdown events; 8) stick event; 9) EVENTS OFF; 10) menu items.
+
 ## 4bj. ZIP archives, disk health, the Generalka line in VER (17 December 2026, steps 772, 763, 765)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). A ZIP made on Windows (right-click › *Send to › Compressed folder*, under 2 MB) on a stick helps. Takes about 10 minutes.

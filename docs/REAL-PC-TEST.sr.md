@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bk. Sat sa mreže, vremenska zona, ROUTE i TRACE, skripte događaja (17. decembar 2026, koraci 250, 770)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). LAN kabl uključen (Intel LAN na WRX80). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `ROUTE` | Tvoja mreža (na primer 192.168.1.0/24), *default* tvoj ruter, DNS |
+| 2 | `NSLOOKUP pool.ntp.org` | Adresa |
+| 3 | `NTP` | *NTP: pool.ntp.org ... UTC* i koliko je sat odstupao (*ispravljeno*) |
+| 4 | `TZ Europe/Belgrade`, `DATE` | Red UTC, pa lokalno vreme sa *CET* (zimi) |
+| 5 | `TRACE 1.1.1.1` | Tvoj ruter kao skok 1, pa još skokova (neki mogu biti `*`) |
+| 6 | `ECHO echo Zdravo od starta >DH0:s/on-start`, `ECHO echo Laku noc >DH0:s/on-shutdown`, `EVENTS` | Oba *ima skriptu* |
+| 7 | Restartuj Neo | *Događaj start (DH0:s/on-start)*, pa *Zdravo od starta*; pri gašenju *Laku noc* pre pozdrava |
+| 8 | `ECHO echo Stik je tu >DH0:s/on-stick`, uključi stik, `MOUNT USB0 USB0 1` (ili kako `MOUNT` pokaže) | Posle montiranja *Stik je tu* |
+| 9 | `EVENTS OFF`, restart | Nema redova događaja; `EVENTS ON` ih vraća |
+| 10 | Neo › *Alati › Sat sa mreže (NTP)* i *Alati › Skripte događaja (EVENTS)* | Neo DOS pokreće `NTP` i `EVENTS` |
+
+Isto kao lista: 1) ROUTE; 2) NSLOOKUP; 3) NTP; 4) TZ i DATE; 5) TRACE; 6) skripte događaja; 7) događaji start i gašenje; 8) događaj stik; 9) EVENTS OFF; 10) stavke menija.
+
 ## 4bj. ZIP arhive, zdravlje diska, red Generalka u VER (17. decembar 2026, koraci 772, 763, 765)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže ZIP napravljen na Windows-u (desni klik › *Send to › Compressed folder*, do 2 MB) na stiku. Traje oko 10 minuta.
