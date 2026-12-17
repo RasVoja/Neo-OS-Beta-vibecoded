@@ -3853,3 +3853,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: the three programs run in the Linux box, so the profile is written into their settings with step 727; Win key shortcuts cannot be tested on a phone (no PC keyboard in QEMU virt).
 - Tested in QEMU (boot test: BENCH APPS on QEMU's 512 MiB gives Light with Quick view; BENCH APPS SAVE). The phone itself: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bd.
 - About 200 h (873 120, 845 80).
+
+## Wave: markers and regions, live preview, many files at once (17 December 2026, step 867, second part)
+
+| Part | What | Where |
+| --- | --- | --- |
+| Markers and regions | `TALAS MARK <name> <place>`, `TALAS REGION <name> <from> <to>`, `TALAS MARKS`, `TALAS UNMARK`; kept in the WAV's `cue ` and `LIST`/`adtl` (`labl`, `ltxt`) chunks, read back on OPEN (after the data or before it, from any editor; nameless ones become m1, m2...); they follow CUT, KEEP, TRIM, REVERSE and UNDO; any place may be a marker's name, a region's name alone is its stretch. `TALAS SPLIT <folder/>` saves each region as a file | `user/neo-wave/src/marks.rs`, `user/neodos/src/talas.rs` |
+| Live preview | `TALAS TRY <effect> [AT from to | AT region]`: the effect on a copy of at most 5 seconds, played, the peak after it shown, nothing changed; `TALAS BYPASS` the same part without it; `TALAS APPLY` on the whole sound | `user/neodos/src/talas.rs` |
+| Many files | `TALAS BATCH <pattern> <effect>`: every WAV the pattern finds, a progress bar per file, the results in a `talas/` folder beside them; the open sound is set aside for UNDO | `user/neodos/src/talas.rs` |
+
+- Inspired by: the Sound Forge regions list and Batch Converter (Sonic Foundry, Windows, 1990s), WaveLab markers and *Save each region* (Steinberg, Windows, 1995), Sound Forge's effect preview (1993), the RIFF WAVE cue chunk (Microsoft and IBM, 1991).
+- Pull-down View › Gramophone › *Markers and regions (Wave)*.
+- Not done: true background work while editing goes on (needs the Gramophone window and a second thread), the preview while a knob turns, markers drawn in the wave view.
+- Tested in QEMU (boot test: markers and regions, a preview with BYPASS and APPLY, saved and read back with the markers, CUT moving them, SPLIT into two files, BATCH NORMALIZE over the twelve samples). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4be.
+- About 160 h (markers 80, preview 40, batch 40).

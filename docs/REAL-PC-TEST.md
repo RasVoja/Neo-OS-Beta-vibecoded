@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4be. Wave: markers, live preview, many files at once (17 December 2026, step 867, second part)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Speakers on (on the WRX80 the sound may say *no codec*: then only the text counts). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RITAM TEMPO=90 BARS=4`, `TALAS REGION verse 0 3s`, `TALAS REGION chorus 3s 6s`, `TALAS MARK drop 4500`, `TALAS MARKS` | Three lines: verse, drop, chorus with their times |
+| 2 | `TALAS PLAY chorus` | Only the chorus part plays |
+| 3 | `TALAS TRY ECHO 300 60 AT verse` | *Preview, nothing changed*, the verse with echo, the peak after it |
+| 4 | `TALAS BYPASS`, then `TALAS APPLY` | The same part without echo; then *Applying to the whole sound* |
+| 5 | `TALAS SAVE DH0:pesma.wav`, `TALAS OPEN DH0:pesma.wav`, `TALAS MARKS` | *3 markers and regions*, the same list |
+| 6 | `TALAS SPLIT DH0:delovi/`, `DIR DH0:delovi/` | verse.wav and chorus.wav |
+| 7 | `SAMPLES MAKE`, `TALAS BATCH DH0:samples/*.wav NORMALIZE` | A bar `[####....] n/12` per file, then *12 done* |
+| 8 | Copy `DH0:pesma.wav` to a stick and open it in Audacity on Windows | The markers and the regions are there as labels |
+| 9 | View › Gramophone › *Markers and regions (Wave)* | Neo DOS runs `TALAS MARKS` |
+
+Same as a list: 1) regions and marker; 2) play a region; 3) TRY; 4) BYPASS, APPLY; 5) saved with markers; 6) SPLIT; 7) BATCH; 8) Audacity reads them; 9) menu item.
+
 ## 4bd. A phone as the ARM tester; speed profiles for the creative programs (17 December 2026, steps 873 and 845)
 
 Part A on the PC (installed Neo, updated with the new `neo-update.tar`). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Part B on an Android phone (for example Nothing Phone 2a or Redmi Turbo 5 Max). Takes about 15 minutes.

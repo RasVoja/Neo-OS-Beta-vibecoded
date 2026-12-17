@@ -16,6 +16,7 @@
 
 use crate::{tr, Shell, KEYBOARD};
 use neo_rt::{print, println};
+use neo_wave::marks::Marks;
 use neo_wave::{Curve, Drum, RATE};
 
 /// 20 seconds at 24 kHz.
@@ -23,26 +24,68 @@ const MAX: usize = 20 * RATE as usize;
 static mut WORK: [i16; MAX] = [0; MAX];
 static mut UNDO: [i16; MAX] = [0; MAX];
 /// A whole file for SAVE: its name, the header and the samples.
-static mut OUT: [u8; 2 * MAX + 200] = [0; 2 * MAX + 200];
+static mut OUT: [u8; 2 * MAX + 2000] = [0; 2 * MAX + 2000];
 /// What hardware call 40 gets: one second of samples.
 static mut CLIP: [u8; 2 * RATE as usize] = [0; 2 * RATE as usize];
 static mut LEN: usize = 0;
 /// How long the kept sound is; `NO_UNDO` when there is none.
 static mut UNDO_LEN: usize = NO_UNDO;
+static mut UNDO_MARKS: Marks = Marks::new();
+/// BATCH works quietly: no INFO line, no undo per file.
+static mut QUIET: bool = false;
+
+fn quiet() -> bool {
+    unsafe { QUIET }
+}
 const NO_UNDO: usize = usize::MAX;
 static mut NAME: [u8; 48] = [0; 48];
 static mut NAME_LEN: usize = 0;
 
-fn work() -> &'static mut [i16; MAX] {
-    unsafe { &mut *core::ptr::addr_of_mut!(WORK) }
+/// Markers and regions of the open sound (step 867, kept in the WAV's
+/// `cue ` and `adtl` chunks).
+static mut MARKS: Marks = Marks::new();
+/// Live preview (step 867): `TALAS TRY` works on a copy of at most five
+/// seconds, plays it and leaves the sound as it was.
+const PREVIEW_MAX: usize = 5 * RATE as usize;
+static mut PREVIEW: [i16; PREVIEW_MAX] = [0; PREVIEW_MAX];
+static mut PREVIEW_LEN: usize = 0;
+static mut IN_PREVIEW: bool = false;
+/// The last `TALAS TRY` effect and where it was heard, for APPLY and BYPASS.
+static mut TRIED: [u8; 80] = [0; 80];
+static mut TRIED_LEN: usize = 0;
+static mut TRIED_SPAN: (usize, usize) = (0, 0);
+
+fn preview() -> bool {
+    unsafe { IN_PREVIEW }
+}
+
+fn marks() -> &'static mut Marks {
+    unsafe { &mut *core::ptr::addr_of_mut!(MARKS) }
+}
+
+/// The samples being worked on: the sound, or the preview copy.
+fn work() -> &'static mut [i16] {
+    if preview() {
+        unsafe { &mut *core::ptr::addr_of_mut!(PREVIEW) }
+    } else {
+        unsafe { &mut *core::ptr::addr_of_mut!(WORK) }
+    }
 }
 
 fn len() -> usize {
-    unsafe { LEN }
+    if preview() {
+        unsafe { PREVIEW_LEN }
+    } else {
+        unsafe { LEN }
+    }
 }
 
 fn set_len(n: usize) {
-    unsafe { LEN = n.min(MAX) }
+    if preview() {
+        unsafe { PREVIEW_LEN = n.min(PREVIEW_MAX) }
+    } else {
+        unsafe { LEN = n.min(MAX) }
+    }
 }
 
 fn name() -> &'static str {
@@ -63,10 +106,16 @@ fn set_name(n: &str) {
 /// Keeps the sound as it is, for UNDO (one step back, as Cool Edit's
 /// first versions).
 fn keep_undo() {
+    if preview() || quiet() {
+        return;
+    }
     let u = unsafe { &mut *core::ptr::addr_of_mut!(UNDO) };
     let n = len();
     u[..n].copy_from_slice(&work()[..n]);
-    unsafe { UNDO_LEN = n };
+    unsafe {
+        UNDO_LEN = n;
+        UNDO_MARKS = MARKS;
+    }
 }
 
 fn ms_arg(w: Option<&str>) -> Option<u64> {
@@ -77,18 +126,35 @@ fn ms_arg(w: Option<&str>) -> Option<u64> {
     w.parse().ok()
 }
 
-/// `a b` in milliseconds, as samples snapped to zero crossings; the
-/// whole sound when none are given.
+/// A place: milliseconds (`1500`, `2s`) or the name of a marker (a
+/// region's start; `name.end` its end).
+fn place(w: &str) -> Option<usize> {
+    if let Some(ms) = ms_arg(Some(w)) {
+        return Some(neo_wave::snap(&work()[..len()], neo_wave::at(ms)));
+    }
+    let (name, end) = match w.strip_suffix(".end").or(w.strip_suffix(".kraj")) {
+        Some(n) => (n, true),
+        None => (w, false),
+    };
+    let m = marks().find(name)?;
+    Some(if end { m.end() } else { m.at } as usize)
+}
+
+/// `a b` in milliseconds or marker names, as samples snapped to zero
+/// crossings; a region's name alone is its stretch; nothing is the whole
+/// sound.
 fn span(words: &mut core::str::SplitWhitespace) -> Option<(usize, usize)> {
-    let s = &work()[..len()];
+    let total = len();
     match (words.next(), words.next()) {
-        (None, _) => Some((0, s.len())),
-        (Some(a), Some(b)) => {
-            let (a, b) = (ms_arg(Some(a))?, ms_arg(Some(b))?);
-            let (a, b) = (neo_wave::snap(s, neo_wave::at(a)), neo_wave::snap(s, neo_wave::at(b)));
-            (a < b).then_some((a, b.min(s.len())))
+        (None, _) => Some((0, total)),
+        (Some(r), None) => {
+            let m = marks().find(r).filter(|m| m.is_region())?;
+            Some((m.at as usize, (m.end() as usize).min(total)))
         }
-        _ => None,
+        (Some(a), Some(b)) => {
+            let (a, b) = (place(a)?, place(b)?);
+            (a < b).then_some((a, b.min(total)))
+        }
     }
 }
 
@@ -117,8 +183,8 @@ pub fn talas(shell: &mut Shell, arg: &str) {
             println!(
                 "{}",
                 tr(
-                    "TALAS OPEN <fajl> | NEW <ms> | VIEW [od do] | PLAY [od do] | CUT od do | KEEP od do | SILENCE od do | FADE IN|OUT <ms> [LINEAR|LOG|S] | GAIN <%> | NORMALIZE | REVERSE | ECHO <ms> <%> | TRIM | UNDO | SAVE <fajl>  (vreme u ms ili 2s)",
-                    "TALAS OPEN <file> | NEW <ms> | VIEW [from to] | PLAY [from to] | CUT from to | KEEP from to | SILENCE from to | FADE IN|OUT <ms> [LINEAR|LOG|S] | GAIN <%> | NORMALIZE | REVERSE | ECHO <ms> <%> | TRIM | UNDO | SAVE <file>  (times in ms or 2s)"
+                    "TALAS OPEN <fajl> | NEW <ms> | VIEW [od do] | PLAY [od do] | CUT od do | KEEP od do | SILENCE od do | FADE IN|OUT <ms> [LINEAR|LOG|S] | GAIN <%> | NORMALIZE | REVERSE | ECHO <ms> <%> | TRIM | UNDO | SAVE <fajl> | MARK <ime> <mesto> | REGION <ime> od do | MARKS | UNMARK <ime>|ALL | SPLIT <fascikla/> | TRY <efekat> [AT od do] | BYPASS | APPLY | BATCH <šablon> <efekat>  (vreme u ms, 2s ili ime markera)",
+                    "TALAS OPEN <file> | NEW <ms> | VIEW [from to] | PLAY [from to] | CUT from to | KEEP from to | SILENCE from to | FADE IN|OUT <ms> [LINEAR|LOG|S] | GAIN <%> | NORMALIZE | REVERSE | ECHO <ms> <%> | TRIM | UNDO | SAVE <file> | MARK <name> <place> | REGION <name> from to | MARKS | UNMARK <name>|ALL | SPLIT <folder/> | TRY <effect> [AT from to] | BYPASS | APPLY | BATCH <pattern> <effect>  (times in ms, 2s or a marker's name)"
                 )
             );
         }
@@ -133,6 +199,7 @@ pub fn talas(shell: &mut Shell, arg: &str) {
         keep_undo();
         neo_wave::silence(work(), 0, n);
         set_len(n);
+        marks().clear();
         set_name("new.wav");
         info();
         return;
@@ -148,6 +215,7 @@ pub fn talas(shell: &mut Shell, arg: &str) {
                 let u = unsafe { &*core::ptr::addr_of!(UNDO) };
                 work()[..n].copy_from_slice(&u[..n]);
                 set_len(n);
+                unsafe { MARKS = UNDO_MARKS };
                 println!("TALAS: {}", tr("vraćeno jedan korak.", "one step undone."));
                 info();
             }
@@ -155,7 +223,73 @@ pub fn talas(shell: &mut Shell, arg: &str) {
         }
         return;
     }
+    if is("batch") || is("serija") {
+        batch(shell, arg[first.len()..].trim());
+        return;
+    }
+    if is("marks") || is("markeri") || is("regions") || is("regioni") {
+        list_marks();
+        return;
+    }
     if !need_sound() {
+        return;
+    }
+    if is("mark") || is("marker") {
+        let (Some(name), Some(w)) = (words.next(), words.next()) else { return bad() };
+        let Some(at) = place(w) else { return bad() };
+        said_mark(marks().add(name, at as u32, 0, len() as u32), name, tr("marker", "marker"));
+        return;
+    }
+    if is("region") {
+        let Some(name) = words.next() else { return bad() };
+        let (Some(a), Some(b)) = (words.next().and_then(place), words.next().and_then(place)) else { return bad() };
+        if a >= b {
+            return bad();
+        }
+        said_mark(marks().add(name, a as u32, (b - a) as u32, len() as u32), name, tr("region", "region"));
+        return;
+    }
+    if is("unmark") || is("obrisi") || is("obriši") {
+        let w = words.next().unwrap_or("");
+        if w.eq_ignore_ascii_case("all") || w.eq_ignore_ascii_case("sve") {
+            marks().clear();
+            println!("TALAS: {}", tr("svi markeri i regioni obrisani.", "all markers and regions removed."));
+        } else if marks().remove(w) {
+            println!("TALAS: {} {}", w, tr("obrisan.", "removed."));
+        } else {
+            println!("TALAS: {} {}", w, tr("nije marker (TALAS MARKS).", "is not a marker (TALAS MARKS)."));
+        }
+        return;
+    }
+    if is("split") || is("razdvoji") {
+        split(shell, words.next().unwrap_or(""));
+        return;
+    }
+    if is("try") || is("probaj") {
+        try_effect(shell, arg[first.len()..].trim());
+        return;
+    }
+    if is("bypass") || is("bez") {
+        let (a, b) = unsafe { TRIED_SPAN };
+        if unsafe { TRIED_LEN } == 0 || b > len() {
+            println!("TALAS: {}", tr("prvo TALAS TRY <efekat>.", "first TALAS TRY <effect>."));
+            return;
+        }
+        println!("{} {}-{} ms", tr("Bez efekta:", "Bypass:"), neo_wave::ms(a), neo_wave::ms(b));
+        play(a, b);
+        return;
+    }
+    if is("apply") || is("primeni") {
+        let n = unsafe { core::mem::replace(&mut *core::ptr::addr_of_mut!(TRIED_LEN), 0) };
+        if n == 0 {
+            println!("TALAS: {}", tr("prvo TALAS TRY <efekat>.", "first TALAS TRY <effect>."));
+            return;
+        }
+        let mut line = [0u8; 80];
+        line[..n].copy_from_slice(unsafe { &(&*core::ptr::addr_of!(TRIED))[..n] });
+        let line = core::str::from_utf8(&line[..n]).unwrap_or("");
+        println!("{} {}", tr("Primenjujem na ceo zvuk:", "Applying to the whole sound:"), line);
+        talas(shell, line);
         return;
     }
     if is("view") || is("pogled") {
@@ -173,11 +307,17 @@ pub fn talas(shell: &mut Shell, arg: &str) {
         let Some((a, b)) = span(&mut words) else { return bad() };
         keep_undo();
         set_len(neo_wave::cut(work(), n, a, b));
+        if !preview() {
+            marks().cut(a as u32, b as u32);
+        }
         ("isečeno", "cut")
     } else if is("keep") || is("zadrzi") || is("zadrži") {
         let Some((a, b)) = span(&mut words) else { return bad() };
         keep_undo();
         set_len(neo_wave::keep(work(), n, a, b));
+        if !preview() {
+            marks().keep(a as u32, b as u32);
+        }
         ("zadržan deo", "kept the part")
     } else if is("silence") || is("tisina") || is("tišina") {
         let Some((a, b)) = span(&mut words) else { return bad() };
@@ -209,11 +349,16 @@ pub fn talas(shell: &mut Shell, arg: &str) {
     } else if is("normalize") || is("normalizuj") {
         keep_undo();
         let p = neo_wave::normalize(&mut work()[..n]);
-        println!("TALAS: {} {} %", tr("pojačanje", "gain"), p);
+        if !quiet() {
+            println!("TALAS: {} {} %", tr("pojačanje", "gain"), p);
+        }
         ("normalizovano na -0,3 dB", "normalised to -0.3 dB")
     } else if is("reverse") || is("unazad") {
         keep_undo();
         neo_wave::reverse(&mut work()[..n]);
+        if !preview() {
+            marks().reverse(n as u32);
+        }
         ("okrenuto unazad", "reversed")
     } else if is("echo") || is("eho") {
         let Some(ms) = ms_arg(words.next()) else { return bad() };
@@ -225,11 +370,16 @@ pub fn talas(shell: &mut Shell, arg: &str) {
         let (a, b) = neo_wave::sound_span(&work()[..n], 300);
         keep_undo();
         set_len(neo_wave::keep(work(), n, a, b));
+        if !preview() {
+            marks().keep(a as u32, b as u32);
+        }
         ("tišina na krajevima skinuta", "silence at the ends trimmed")
     } else {
         return bad();
     };
-    println!("TALAS: {}.", tr(done.0, done.1));
+    if !quiet() {
+        println!("TALAS: {}.", tr(done.0, done.1));
+    }
     info();
 }
 
@@ -239,6 +389,9 @@ fn bad() {
 
 /// Name, length, peak and loudness.
 pub fn info() {
+    if preview() || quiet() {
+        return;
+    }
     if len() == 0 {
         println!("{}", tr("Talas: nema otvorenog zvuka.", "Wave: no sound open."));
         return;
@@ -378,9 +531,21 @@ fn open(shell: &Shell, file: &str) {
         off += k as u64;
         left -= k;
     }
+    // Markers and regions: after the data (as Wave and most editors
+    // write them), else before it.
+    let mut tail = [0u8; 4096];
+    let after = (format.data + format.data_len + (format.data_len & 1)) as u64;
+    let t = neo_rt::read(f, &mut tail, after).unwrap_or(0);
     let _ = neo_rt::close(f);
     set_len(n);
     set_name(file);
+    marks().read(&tail[..t], RATE, format.rate, n as u32);
+    if marks().is_empty() && format.data > 20 {
+        marks().read(&head[12..(format.data - 8).min(got)], RATE, format.rate, n as u32);
+    }
+    if quiet() {
+        return;
+    }
     println!(
         "{} {}: {} kHz, {} {}, {} {}.",
         tr("Otvoren", "Opened"),
@@ -400,6 +565,9 @@ fn open(shell: &Shell, file: &str) {
             )
         );
     }
+    if !marks().is_empty() {
+        println!("{} {}", marks().len(), tr("markera i regiona (TALAS MARKS).", "markers and regions (TALAS MARKS)."));
+    }
     info();
 }
 
@@ -418,13 +586,16 @@ fn save(shell: &Shell, file: &str) {
     out[..path.len()].copy_from_slice(path.as_bytes());
     let mut at = path.len();
     let s = &work()[..len()];
-    out[at..at + 44].copy_from_slice(&neo_wave::header(s.len()));
+    let extra = marks().chunks_len();
+    out[at..at + 44].copy_from_slice(&neo_wave::marks::header_with(s.len(), extra));
     at += 44;
     for v in s {
         out[at..at + 2].copy_from_slice(&v.to_le_bytes());
         at += 2;
     }
+    at += marks().chunks(&mut out[at..]);
     match neo_rt::put(crate::VOLUMES[v].1, &out[..at], path.len()) {
+        Ok(_) if quiet() => {}
         Ok(_) => {
             set_name(file);
             println!("{} {} ({} {}).", tr("Snimljeno:", "Saved:"), file, at - path.len(), tr("bajtova", "bytes"));
@@ -637,4 +808,296 @@ Sounds recorded by people (CC0 or CC-BY, with their names) come later, each with
         set_name(f);
         info();
     }
+}
+
+fn said_mark(r: Result<(), neo_wave::marks::MarkProblem>, name: &str, what: crate::Txt) {
+    match r {
+        Ok(()) => {
+            let m = marks().find(name).copied().unwrap_or(neo_wave::marks::Mark::EMPTY);
+            if m.is_region() {
+                println!(
+                    "TALAS: {} {} {}-{} ms.",
+                    what,
+                    name,
+                    neo_wave::ms(m.at as usize),
+                    neo_wave::ms(m.end() as usize)
+                );
+            } else {
+                println!("TALAS: {} {} {} {} ms.", what, name, tr("na", "at"), neo_wave::ms(m.at as usize));
+            }
+        }
+        Err(p) => {
+            let (sr, en) = p.text();
+            println!("TALAS: {}: {}.", name, tr(sr, en));
+        }
+    }
+}
+
+/// `TALAS MARKS`: the list, as Sound Forge's regions list.
+fn list_marks() {
+    if marks().is_empty() {
+        println!(
+            "{}",
+            tr(
+                "Talas: nema markera. TALAS MARK <ime> <mesto>, TALAS REGION <ime> od do.",
+                "Wave: no markers. TALAS MARK <name> <place>, TALAS REGION <name> from to."
+            )
+        );
+        return;
+    }
+    println!("{}", tr("Markeri i regioni:", "Markers and regions:"));
+    for m in marks().iter() {
+        let (a, b) = (neo_wave::ms(m.at as usize), neo_wave::ms(m.end() as usize));
+        if m.is_region() {
+            println!("  {:<17} {} {:>6}-{} ms ({} ms)", m.name(), tr("region", "region"), a, b, b - a);
+        } else {
+            println!("  {:<17} {} {:>6} ms", m.name(), tr("marker", "marker"), a);
+        }
+    }
+}
+
+/// Joins pieces into a path in `buf`.
+fn join<'a>(buf: &'a mut [u8], parts: &[&str]) -> Option<&'a str> {
+    let mut at = 0;
+    for p in parts {
+        if at + p.len() > buf.len() {
+            return None;
+        }
+        buf[at..at + p.len()].copy_from_slice(p.as_bytes());
+        at += p.len();
+    }
+    core::str::from_utf8(&buf[..at]).ok()
+}
+
+/// `TALAS SPLIT <folder/>`: each region saved as its own file (WaveLab's
+/// *Save each region*, a long recording cut into tracks).
+fn split(shell: &Shell, folder: &str) {
+    let folder = if folder.is_empty() { "DH0:regions/" } else { folder };
+    if !folder.ends_with('/') && !folder.ends_with(':') {
+        println!("TALAS SPLIT <{}/>", tr("fascikla", "folder"));
+        return;
+    }
+    let count = marks().iter().filter(|m| m.is_region()).count();
+    if count == 0 {
+        println!(
+            "TALAS: {}",
+            tr("nema regiona (TALAS REGION <ime> od do).", "no regions (TALAS REGION <name> from to).")
+        );
+        return;
+    }
+    // Each region becomes the open sound for a moment (kept for UNDO).
+    keep_undo();
+    let all = *marks();
+    let n = len();
+    let mut saved = 0;
+    for m in all.iter().filter(|m| m.is_region()) {
+        let u = unsafe { &*core::ptr::addr_of!(UNDO) };
+        let (a, b) = (m.at as usize, (m.end() as usize).min(n));
+        work()[..b - a].copy_from_slice(&u[a..b]);
+        set_len(b - a);
+        marks().clear();
+        let mut p = [0u8; 120];
+        let Some(path) = join(&mut p, &[folder, m.name(), ".wav"]) else { continue };
+        unsafe { QUIET = true };
+        save(shell, path);
+        unsafe { QUIET = false };
+        println!("  {} ({} ms)", path, neo_wave::ms(b - a));
+        saved += 1;
+    }
+    // The whole sound back, as it was.
+    let u = unsafe { &*core::ptr::addr_of!(UNDO) };
+    work()[..n].copy_from_slice(&u[..n]);
+    set_len(n);
+    unsafe { MARKS = all };
+    println!("TALAS: {} {} {}.", tr("snimljeno regiona:", "regions saved:"), saved, folder);
+}
+
+/// The effects a preview and a batch may use (they keep the length, or
+/// only trim it).
+const EFFECTS: [&str; 16] = [
+    "gain",
+    "jacina",
+    "jačina",
+    "normalize",
+    "normalizuj",
+    "fade",
+    "echo",
+    "eho",
+    "reverse",
+    "unazad",
+    "silence",
+    "tisina",
+    "tišina",
+    "trim",
+    "skrati",
+    "keep",
+];
+
+fn is_effect(w: &str) -> bool {
+    EFFECTS.iter().any(|e| e.eq_ignore_ascii_case(w))
+}
+
+/// `TALAS TRY <effect> [AT from to | AT <region>]` (live preview, after
+/// Sound Forge): the effect on a copy of at most 5 seconds, played at
+/// once; the sound is not changed. APPLY keeps it, BYPASS plays the same
+/// part without it.
+fn try_effect(shell: &mut Shell, rest: &str) {
+    let (effect, at) = match rest.find(" at ").or(rest.find(" AT ")).or(rest.find(" na ")).or(rest.find(" NA ")) {
+        Some(k) => (rest[..k].trim(), rest[k + 4..].trim()),
+        None => (rest, ""),
+    };
+    let first = effect.split_whitespace().next().unwrap_or("");
+    if !is_effect(first) || first.eq_ignore_ascii_case("trim") || first.eq_ignore_ascii_case("keep") {
+        println!(
+            "TALAS TRY GAIN|NORMALIZE|FADE|ECHO|REVERSE|SILENCE ... [AT {}]",
+            tr("od do | region", "from to | region")
+        );
+        return;
+    }
+    let mut words = at.split_whitespace();
+    let Some((a, b)) = span(&mut words) else { return bad() };
+    let b = b.min(a + PREVIEW_MAX);
+    if effect.len() > 80 {
+        return bad();
+    }
+    unsafe {
+        let t = &mut *core::ptr::addr_of_mut!(TRIED);
+        t[..effect.len()].copy_from_slice(effect.as_bytes());
+        TRIED_LEN = effect.len();
+        TRIED_SPAN = (a, b);
+        let p = &mut *core::ptr::addr_of_mut!(PREVIEW);
+        p[..b - a].copy_from_slice(&(&*core::ptr::addr_of!(WORK))[a..b]);
+        PREVIEW_LEN = b - a;
+        IN_PREVIEW = true;
+    }
+    println!(
+        "{} {} ({}-{} ms):",
+        tr("Pregled, ništa nije promenjeno:", "Preview, nothing changed:"),
+        effect,
+        neo_wave::ms(a),
+        neo_wave::ms(b)
+    );
+    // The talas() of the effect, on the copy.
+    talas(shell, effect);
+    let n = len();
+    let pk = neo_wave::db_tenths(neo_wave::peak(&work()[..n]) as f32);
+    play(0, n);
+    unsafe { IN_PREVIEW = false };
+    println!(
+        "{} {}{}.{} dB. {}",
+        tr("Vrh posle efekta", "Peak after the effect"),
+        if pk < 0 { "-" } else { "" },
+        pk.unsigned_abs() / 10,
+        pk.unsigned_abs() % 10,
+        tr(
+            "TALAS APPLY ga primenjuje, TALAS BYPASS pušta isti deo bez njega.",
+            "TALAS APPLY applies it, TALAS BYPASS plays the same part without it."
+        )
+    );
+}
+
+/// `TALAS BATCH <pattern> <effect...>` (after Sound Forge's Batch
+/// Converter): the effect on every WAV the pattern finds, each saved in a
+/// `talas/` folder next to it, with a progress bar. The open sound is set
+/// aside: TALAS UNDO brings it back.
+fn batch(shell: &mut Shell, rest: &str) {
+    let (pattern, effect) = rest.split_once(' ').map(|(a, b)| (a, b.trim())).unwrap_or((rest, ""));
+    let first = effect.split_whitespace().next().unwrap_or("");
+    if pattern.is_empty() || !is_effect(first) {
+        println!(
+            "TALAS BATCH <{}> GAIN|NORMALIZE|FADE|ECHO|REVERSE|TRIM ...",
+            tr("šablon, npr. DH0:samples/#?.wav", "pattern, e.g. DH0:samples/#?.wav")
+        );
+        return;
+    }
+    let Some((v, pat)) = shell.resolve(pattern) else {
+        println!("TALAS: {} {}", pattern, tr("nema takvog diska.", "no such volume."));
+        return;
+    };
+    let dir = crate::VOLUMES[v].1;
+    let vol = crate::VOLUMES[v].0;
+    // First count, for the bar.
+    let mut name = [0u8; 100];
+    let mut total = 0;
+    let mut i = 0;
+    while let Ok(k) = neo_rt::list(dir, i, &mut name) {
+        i += 1;
+        let f = core::str::from_utf8(&name[..k.min(name.len())]).unwrap_or("");
+        if crate::wild_match(pat.as_bytes(), f.as_bytes()) && !f.contains("talas/") {
+            total += 1;
+        }
+    }
+    if total == 0 {
+        println!("TALAS BATCH: {} {}", pattern, tr("ne nalazi nijedan fajl.", "finds no file."));
+        return;
+    }
+    if len() > 0 {
+        keep_undo();
+        println!(
+            "{}",
+            tr(
+                "Otvoreni zvuk je sklonjen; TALAS UNDO ga vraća.",
+                "The open sound is set aside; TALAS UNDO brings it back."
+            )
+        );
+    }
+    let start = neo_rt::clock();
+    let (mut done, mut failed) = (0, 0);
+    i = 0;
+    while let Ok(k) = neo_rt::list(dir, i, &mut name) {
+        i += 1;
+        let mut copy = [0u8; 100];
+        let k = k.min(name.len());
+        copy[..k].copy_from_slice(&name[..k]);
+        let f = core::str::from_utf8(&copy[..k]).unwrap_or("");
+        if !crate::wild_match(pat.as_bytes(), f.as_bytes()) || f.contains("talas/") {
+            continue;
+        }
+        let (folder, base) = match f.rfind('/') {
+            Some(s) => (&f[..s + 1], &f[s + 1..]),
+            None => ("", f),
+        };
+        let mut src = [0u8; 120];
+        let mut dst = [0u8; 120];
+        let (Some(src), Some(dst)) =
+            (join(&mut src, &[vol, ":", f]), join(&mut dst, &[vol, ":", folder, "talas/", base]))
+        else {
+            continue;
+        };
+        unsafe { QUIET = true };
+        set_len(0);
+        open(shell, src);
+        let ok = len() > 0;
+        if ok {
+            talas(shell, effect);
+            save(shell, dst);
+        }
+        unsafe { QUIET = false };
+        if ok {
+            done += 1;
+        } else {
+            failed += 1;
+        }
+        let n = done + failed;
+        let fill = n * 20 / total;
+        print!("  [");
+        for c in 0..20 {
+            print!("{}", if c < fill { "#" } else { "." });
+        }
+        println!("] {}/{} {}{}", n, total, base, if ok { "" } else { " (nije WAV / not a WAV)" });
+    }
+    set_len(0);
+    marks().clear();
+    let folder = &pat[..pat.rfind('/').map(|k| k + 1).unwrap_or(0)];
+    println!(
+        "TALAS BATCH: {} {}, {} {}, {} s. {} {}:{}talas/",
+        done,
+        tr("gotovo", "done"),
+        failed,
+        tr("preskočeno", "skipped"),
+        neo_rt::clock().saturating_sub(start),
+        tr("Novi fajlovi su u", "The new files are in"),
+        vol,
+        folder,
+    );
 }

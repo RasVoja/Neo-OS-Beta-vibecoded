@@ -2126,6 +2126,11 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // pack (last, so the items above keep their places).
             MAct::Dos("talas", ("Gramofon › Uredi zvuk (Talas)", "Gramophone › Edit sound (Wave)")),
             MAct::Dos("ritam play", ("Gramofon › Ritam 8", "Gramophone › Ritam 8")),
+            // Step 867, second part: markers and regions.
+            MAct::Dos(
+                "talas marks",
+                ("Gramofon › Markeri i regioni (Talas)", "Gramophone › Markers and regions (Wave)"),
+            ),
         ],
     ),
     (

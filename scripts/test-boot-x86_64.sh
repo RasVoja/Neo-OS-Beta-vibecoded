@@ -1970,6 +1970,46 @@ expect "^Made 12 sounds in DH0:samples/ (SAMPLES:), plus CREDITS.txt."
 expect "^Opened DH0:samples/rege-ritam-75.wav"
 expect "^Sound: nothing to play on (SOUND tells why)."
 
+# Step 867, second part: markers and regions kept in the WAV, a live
+# preview that changes nothing, SPLIT and BATCH.
+fresh_disk
+input='ritam bars=2
+talas mark drop 1s
+talas region verse 0 2000
+talas try gain 50 at verse
+talas bypass
+talas apply
+talas save dh0:m.wav
+talas open dh0:m.wav
+talas cut 0 500
+talas marks
+talas split dh0:r/
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "TALAS MARK: exit status $status, expected 33"
+expect "^TALAS: marker drop at 1000 ms."
+expect "^TALAS: region verse 0-2000 ms."
+expect "^Preview, nothing changed: gain 50 (0-2000 ms):"
+expect "^Bypass: 0-2000 ms"
+expect "^Applying to the whole sound: gain 50"
+expect "^2 markers and regions (TALAS MARKS)."
+expect "^  verse  *region  *0-1500 ms (1500 ms)"
+expect "^  drop  *marker  *499 ms"
+expect "^  dh0:r/verse.wav (1500 ms)"
+expect "^TALAS: regions saved: 1 dh0:r/."
+input='samples make
+talas batch dh0:samples/*.wav normalize
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "TALAS BATCH: exit status $status, expected 33"
+expect "^  \[####################\] 12/12 rege-ritam-75.wav"
+expect "^TALAS BATCH: 12 done, 0 skipped, [0-9]* s. The new files are in DH0:samples/talas/"
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

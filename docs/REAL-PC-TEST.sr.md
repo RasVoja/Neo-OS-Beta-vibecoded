@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4be. Talas: markeri, pregled uživo, mnogo fajlova odjednom (17. decembar 2026, korak 867, drugi deo)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Zvučnici uključeni (na WRX80 zvuk može da kaže *no codec*: tada važi samo tekst). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RITAM TEMPO=90 BARS=4`, `TALAS REGION strofa 0 3s`, `TALAS REGION refren 3s 6s`, `TALAS MARK drop 4500`, `TALAS MARKS` | Tri reda: strofa, drop, refren sa vremenima |
+| 2 | `TALAS PLAY refren` | Svira samo refren |
+| 3 | `TALAS TRY ECHO 300 60 AT strofa` | *Pregled, ništa nije promenjeno*, strofa sa ehom, vrh posle efekta |
+| 4 | `TALAS BYPASS`, pa `TALAS APPLY` | Isti deo bez eha; pa *Primenjujem na ceo zvuk* |
+| 5 | `TALAS SAVE DH0:pesma.wav`, `TALAS OPEN DH0:pesma.wav`, `TALAS MARKS` | *3 markera i regiona*, isti spisak |
+| 6 | `TALAS SPLIT DH0:delovi/`, `DIR DH0:delovi/` | strofa.wav i refren.wav |
+| 7 | `SAMPLES MAKE`, `TALAS BATCH DH0:samples/*.wav NORMALIZE` | Traka `[####....] n/12` za svaki fajl, pa *12 gotovo* |
+| 8 | Kopiraj `DH0:pesma.wav` na stik i otvori ga u Audacity-ju na Windows-u | Markeri i regioni su tu kao oznake |
+| 9 | Prikaz › Gramofon › *Markeri i regioni (Talas)* | Neo DOS pokreće `TALAS MARKS` |
+
+Isto kao lista: 1) regioni i marker; 2) sviraj region; 3) TRY; 4) BYPASS, APPLY; 5) snimljeno sa markerima; 6) SPLIT; 7) BATCH; 8) Audacity ih čita; 9) stavka menija.
+
 ## 4bd. Telefon kao ARM tester; profili brzine za kreativne programe (17. decembar 2026, koraci 873 i 845)
 
 Deo A na PC-ju (instalirani Neo, osvežen novim `neo-update.tar`). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Deo B na Android telefonu (na primer Nothing Phone 2a ili Redmi Turbo 5 Max). Traje oko 15 minuta.
