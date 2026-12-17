@@ -603,6 +603,23 @@ Vlasnik je pitao (16. decembar 2026) za čarobnjake *„ali ne samo za lamere”
 
 Srpski ugao: Dijana vodi kroz korake na srpskom, latinicom ili ćirilicom; škola u Srbiji podesi celu učionicu jednim fajlom sa odgovorima, bez znanja komandi; unuk od *Watch me* snimka napravi vodič za baku „Kako da pošalješ sliku”.
 
+### Verzije 1.0 i 1.1: paketi po grupama, Riznica kao polica, generacije programa (koraci 878 do 884)
+
+Vlasnik je pitao (17. decembar 2026) šta Neo još može da preuzme od NixOS-a, i tražio instaler po većim paketima (programi, igre, učionica) sa kasnijim dodavanjem na klik, kao na Steamu; istog dana je usvojio svih sedam predloga (*„Da, hoću sve“*). Ceo tekst, šta već imamo (Neo recept 358, 277 i 278, Obnova A/B, Starter Pack 244) i šta ne uzimamo: [NIXOS.sr.md](NIXOS.sr.md). Samo dokumentacija, ništa nije kodirano; sve ide u programe koje Neo već ima.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 878 | **Ekran instalera *Šta da instaliram***: grupe Osnovno, Kancelarija, Učionica, Stvaralaštvo, Igre, Retro i Arkada, Muzika, Razvoj sa veličinama; *Lite*, *Sve*, *Po mom izboru*; iste grupe kao Starter Pack (244). `INSTALL GROUPS` | NixOS (2003/2006); MorphOS Chrysalis | 1 č-m | planirano za 1.0, uz Instaler |
+| 879 | **Riznica kao polica**: *Instalirano* ili *Dodaj*, *Dodaj* i *Ukloni* jednim klikom, preuzimanje u pozadini sa progress barom izgleda, čisto uklanjanje, paketi bez interneta sa USB-a ili ISO-a | Steam biblioteka (Valve, 2003) | 2 č-m | planirano za 1.0 |
+| 880 | **Generacije programa**: svaka promena u Riznici je numerisana generacija u skladištu sadržaja; *Restart › Pokreni prethodnu generaciju* i meni pri startu; `GEN LIST`, `GEN BACK`, `GEN CLEAN`; `SYS:` ostaje A/B | Nix generacije (Eelco Dolstra, 2003); Fedora Silverblue (2018) | 3 č-m | planirano za 1.1 |
+| 881 | **Recept kao živ fajl** `ENV:Neo.recipe`: plan rečenicama, *Primeni* = nova generacija; **recept za učionicu** na USB stiku za 30 računara | NixOS `configuration.nix` (2006) | 1,5 č-m | planirano za 1.1 |
+| 882 | **Dve verzije istog programa jedna uz drugu**, *Vrati prethodnu verziju* po programu | Nix store (2003) | 1 č-m | planirano za 1.1 |
+| 883 | **Probaj**: pokreni bez instaliranja, nestaje posle restarta; `PROBAJ` (EN `TRY`) | `nix-shell`, `nix run` (Nix) | 1 č-m | planirano za 1.1 |
+| 884 | **Stanje sistema** u Mapi sistema (779): trenutna generacija i šta se razlikuje od Recepta | razlika posle NixOS rebuild-a | 0,5 č-m | planirano za 1.1 |
+| | **Koraci 878 do 884** | | **10 č-m**: 1.0 = 3; 1.1 = 7 | |
+
+Srpski ugao: grupa Učionica prati nastavni plan informatike u osnovnoj školi (5. do 8. razred); recept za učionicu na USB stiku za škole sa sporim internetom; imena grupa na ćirilici i latinici; Galaksija na Retro polici.
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
@@ -623,12 +640,15 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 852 do 866, [WIZARDS.sr.md](WIZARDS.sr.md)):** 1.0 raste za **6 č-m** (852 do 855, 859 do 861), a 1.1 za **10,5 č-m** (856 do 858, 862 do 866). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
+**Dodato 17. decembra 2026 (koraci 878 do 884, [NIXOS.sr.md](NIXOS.sr.md)):** 1.0 raste za **3 č-m** (878, 879), a 1.1 za **7 č-m** (880 do 884). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Steam biblioteka | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 čarobnjaci | Amiga, Windows | 1992, 1995 | 852 do 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 do 858 | 6 (1.1) |
 | dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 do 861 | 5 |
@@ -698,7 +718,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | HexOS | Eshtek | 2024 | 356 | 5 |
 | AnyVM | | 2020-te | 357 | 5 |
 | MINIX 3, Redox, Theseus | | 2005, 2015, 2020 | 358 | 5 |
-| NixOS | | 2003 | 358 | 5 |
+| NixOS | | 2003 | 358, 878 do 884 | 5, 6 (1.1) |
 | Qubes OS | | 2012 | 359 | 5 |
 | Fuchsia | Google | 2016 | 359 | 5 |
 | Dreamweaver, MetalWeb, RocketCake | | 1997, 2000-te | 194 do 197 | 2 |

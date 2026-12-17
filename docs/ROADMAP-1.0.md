@@ -603,6 +603,23 @@ The owner asked (16 December 2026) about wizards *"but not just for lamers"* and
 
 Serbian angle: Dijana leads through the steps in Serbian, Latin or Cyrillic; a Serbian school sets up a whole classroom with one answers file, no commands needed; a grandchild turns a *Watch me* recording into a guide for grandma, "How to send a photo".
 
+### Versions 1.0 and 1.1: packages by group, Treasury as a shelf, generations of programs (steps 878 to 884)
+
+The owner asked (17 December 2026) what else Neo can take from NixOS, and for an installer by bigger packs (programs, games, classroom) with one-click adding later, like on Steam; he adopted all seven proposals the same day (*"Yes, all"*). Full text, what we already have (Neo Recipe 358, 277 and 278, Renewal A/B, Starter Pack 244) and what we do not take: [NIXOS.md](NIXOS.md). Documentation only, nothing is coded; everything goes into programs Neo already has.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 878 | **Installer screen *What to install***: groups Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop with sizes; *Lite*, *Everything*, *My choice*; same groups as the Starter Pack (244). `INSTALL GROUPS` | NixOS (2003/2006); MorphOS Chrysalis | 1 pm | planned for 1.0, with the Installer |
+| 879 | **Treasury as a shelf**: *Installed* or *Add*, *Add* and *Remove* in one click, background downloads with the look's progress bar, clean removal, packs without the internet from USB or the ISO | Steam library (Valve, 2003) | 2 pm | planned for 1.0 |
+| 880 | **Generations of programs**: every Treasury change is a numbered generation in a content store; *Restart › Start the previous generation* and the boot menu; `GEN LIST`, `GEN BACK`, `GEN CLEAN`; `SYS:` stays A/B | Nix generations (Eelco Dolstra, 2003); Fedora Silverblue (2018) | 3 pm | planned for 1.1 |
+| 881 | **The Recipe as a live file** `ENV:Neo.recipe`: plan in sentences, *Apply* = new generation; **classroom recipe** on a USB stick for 30 PCs | NixOS `configuration.nix` (2006) | 1.5 pm | planned for 1.1 |
+| 882 | **Two versions of one program side by side**, *Back to the previous version* per program | Nix store (2003) | 1 pm | planned for 1.1 |
+| 883 | **Try it**: run without installing, gone after a restart; `TRY` (SR `PROBAJ`) | `nix-shell`, `nix run` (Nix) | 1 pm | planned for 1.1 |
+| 884 | **System state** in the System map (779): current generation and what differs from the Recipe | NixOS rebuild diff | 0.5 pm | planned for 1.1 |
+| | **Steps 878 to 884** | | **10 pm**: 1.0 = 3; 1.1 = 7 | |
+
+Serbian angle: the Classroom group follows the primary school informatics curriculum (grades 5 to 8); a classroom recipe on a USB stick for schools with slow internet; group names in Cyrillic and Latin; the Galaksija on the Retro shelf.
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
@@ -623,12 +640,15 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 17 December 2026 (steps 852 to 866, [WIZARDS.md](WIZARDS.md)):** 1.0 grows by **6 pm** (852 to 855, 859 to 861) and 1.1 by **10.5 pm** (856 to 858, 862 to 866). The table above does not include them yet; the percentages barely move.
 
+**Added on 17 December 2026 (steps 878 to 884, [NIXOS.md](NIXOS.md)):** 1.0 grows by **3 pm** (878, 879) and 1.1 by **7 pm** (880 to 884). The table above does not include them yet; the percentages barely move.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| Steam library | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 wizards | Amiga, Windows | 1992, 1995 | 852 to 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 to 858 | 6 (1.1) |
 | dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 to 861 | 5 |
@@ -698,7 +718,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | HexOS | Eshtek | 2024 | 356 | 5 |
 | AnyVM | | 2020s | 357 | 5 |
 | MINIX 3, Redox, Theseus | | 2005, 2015, 2020 | 358 | 5 |
-| NixOS | | 2003 | 358 | 5 |
+| NixOS | | 2003 | 358, 878 to 884 | 5, 6 (1.1) |
 | Qubes OS | | 2012 | 359 | 5 |
 | Fuchsia | Google | 2016 | 359 | 5 |
 | Dreamweaver, MetalWeb, RocketCake | | 1997, 2000s | 194 to 197 | 2 |
