@@ -66,3 +66,15 @@ Videos and HTML demos are rendered only at a milestone (render rule), so this is
 | 1:12 | Neo logo with Dijana | ***End of Web Wars. Calm browsing, your rules.*** |
 
 Inspired by: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE mode (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser (2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).
+
+## 6. Open question D: a name for the Browser
+
+Today the program is just *Browser* (SR *Pregledač*). The owner has not chosen a name yet, so **no name is written into the product or the roadmap**. Proposal: **Putnik** (*traveller*; in English materials *Putnik* or *Voyager*), short, easy to say in both languages and a quiet nod to the Amiga.
+
+| Option | For | Against |
+| --- | --- | --- |
+| *Browser* / *Pregledač* (keep) | clear for everyone, no trademark risk | no character |
+| **Putnik** (proposal) | Serbian, friendly, fits the Neo app names (Gramophone, Cabinet, Letter) | needs a name check (trademarks, other projects) |
+| *Voyager* | Amiga fans recognise it | an existing name of an Amiga browser and of many products; not for the product |
+
+**Inspired by:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, to be checked). Waits for the owner's answer.

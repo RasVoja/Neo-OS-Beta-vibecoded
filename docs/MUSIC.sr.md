@@ -106,6 +106,40 @@ Ovo je korak 1 redosleda ispod, zvučni drajver i zvučni server koji treba svem
 
 Svaka tema sada može da da skin Gramofonu (i Satu, Kalkulatoru, Meraču, Neo DOS-u i traci alata Ormara) i **jednu svoju vizuelizaciju** za prikaz plejera i Koncertni režim, pored projectM preseta: Parne orgulje (Mesingana radionica), Piratski signal (Anarho), Platinasta loptica (Neo Srebro), Copper trake (Workbench), Pruge okvira (Spectrum) i druge. Gramofon dobija i **Stanicu**, lokalni strim za kućnu, školsku ili klupsku mrežu. Koraci 384 i 388; vidi [RETROFUTURE.sr.md](RETROFUTURE.sr.md), odeljci 4.5 i 5.
 
+## M10: Talas (Wave), režim Uredi u Gramofonu (dodato 17. decembra 2026, korak 867)
+
+Vlasnik je tražio (17. decembar 2026) centralni audio urednik **zasnovan na Audacity-ju**, uz *„nešto pametno što su imali Cool Edit, WaveLab i Sound Forge”*. Po pravilu *prvo proširi program, pa dodaj novi* to **nije nov program**: to je režim **Uredi** u Gramofonu, pored Biblioteke, Produkcije i Diska. Posao radi Audacity jezgro (GPL-2.0 ili novija, proveriti); Neo dodaje Neo Kit prozor, menije i ideje ispod. Korak 867: jezgro u 1.0 (2 č-m), „pametni” alati u 1.1 (1,5 č-m).
+
+### Šta uzimamo od klasika
+
+| Ideja | Šta radi u Talasu | Inspirisano (izvor, platforma, godina) | Verzija |
+| --- | --- | --- | --- |
+| Pregled efekta uživo | Čuješ efekat dok okrećeš dugmad, pre *Primeni*; dugme za zaobilaženje | Sound Forge (Sonic Foundry, Windows, 1993) | 1.0 |
+| Rad u pozadini | Dugi efekti i snimanje idu u pozadini sa trakom napretka; ti i dalje slušaš i uređuješ drugde | Cool Edit (Syntrillium, Windows, 1996, proveriti) | 1.0 |
+| Seci na nultom prolazu, skini tišinu | Rezovi padaju na nulti prolaz (bez klikova); *Skini tišinu* na početku i kraju | Sound Forge (1993) | 1.0 |
+| Utišavanja sa krivama | Utišavanje i pojačavanje, pretapanje, sa linearnom, logaritamskom i S krivom nacrtanom preko talasa | Sound Forge (1993); Cool Edit (1996) | 1.0 |
+| Markeri i regioni | Markeri i imenovani regioni u listi; *Sačuvaj svaki region kao fajl* (dug snimak se seče u pesme) | lista regiona u Sound Forge-u (1990-e); WaveLab (Steinberg, Windows, 1995) | 1.0 |
+| Spektralni prikaz i spektralna popravka | Talas se prebaci u spektrogram, izabereš kašalj, zvižduk ili zvono telefona po vremenu i frekvenciji i ukloniš ga | spektralni prikaz u Cool Edit-u (Syntrillium, 1996, proveriti); spektralno uređivanje u Adobe Audition-u (2000-e, proveriti) | 1.1 |
+| Otisak šuma | Izabereš nekoliko sekundi čistog šuma, *Nauči šum*, pa ga ukloniš iz celog fajla | uklanjanje šuma u Cool Edit-u (1996, proveriti) | 1.0 (Audacity to već ima) |
+| Restauracija | Uklanjanje klikova, pucketanja i krčanja sa ploča i kaseta, filter brujanja 50 Hz (Evropa) i 60 Hz | Sound Forge Noise Reduction dodatak (1990-e); restauracija u WaveLab-u (proveriti) | 1.1 |
+| Pametna glasnoća | Normalizacija po glasnoći, ne samo po vrhu: ciljevi EBU R128 i LUFS (predlošci za striming, radio, podkast), granica true peak; merač glasnoće | WaveLab (Steinberg, od 2000-ih, proveriti); EBU R128 (2010) | 1.1 |
+| Lanac za mastering | Lanac efekata sačuvan kao predložak (EQ, kompresor, limiter, dither) i primenjen na bilo koji fajl | Sound Forge Plug-in Chainer (1990-e); WaveLab Master Section | 1.1 |
+| Obrada više fajlova | Lanac, konverzija formata ili glasnoća na celoj fascikli; i kao Neo DOS `WAVE BATCH <fascikla> CHAIN=<predložak>` | Sound Forge Batch Converter; WaveLab Batch Processor (proveriti) | 1.1 |
+| Montaža za disk | Redosled pesama, pauze i pretapanja, pa snimanje audio CD-a ili slike diska kroz korak 869 | WaveLab Audio Montage (Steinberg, 2000-e) | 1.1, posle 869 |
+| Olovka | Ručno precrtaš jedan klik na zumu do semplova | Cool Edit i Sound Forge (1990-e) | 1.0 (Audacity to već ima) |
+| Makroi | Ono što si uradio snimi se kao Neo BASIC makro (`neo-basic.library`, korak 865) | skriptovanje u Sound Forge-u (2000-e); Cool Edit skripte (1990-e, proveriti) | 1.1 |
+
+### Šta preskačemo
+
+| Ideja | Zašto |
+| --- | --- |
+| Miksovanje više traka u uredniku (Cool Edit Pro, 1997) | To je režim Produkcija u Gramofonu i Neo Studio u 1.2; Talas ostaje urednik jednog fajla |
+| Video traka i pravljenje DVD-a (Sound Forge) | Video pripada NeoFilm-u, diskovi koraku 869 |
+| Zatvoreni formati dodataka na prvom mestu | Prvo LV2 i CLAP, LADSPA za stare efekte; VST3 tek kad se proveri licenca |
+| „AI” restauracija u oblaku | Nema oblaka kompanije u Neo-u; lokalni otvoreni model može da dođe uz Neo asistenta u 1.2 |
+
+**Meni:** pull-down Gramofon › Režim › Uredi; desni klik na zvučni fajl › *Uredi u Talasu*; start meni › Muzika › Talas. **Neo DOS:** `TALAS <fajl>` (EN `WAVE`), `WAVE BATCH`. **Srpski aspekt:** predlošci glasnoće za RTS i Radio Beograd (standard EBU R128 koji prati srpski emiter, proveriti), meniji latinicom i ćirilicom, i vodič *Iseci kasetu u pesme* za porodične kasete iz jugoslovenskih godina.
+
 ## Redosled
 
 1. Zvučni drajver i zvučni server: Sonic Weapon, M8, koraci 331 i 332 (sve ispod traži zvuk).

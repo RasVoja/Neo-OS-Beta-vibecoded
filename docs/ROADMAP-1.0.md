@@ -577,6 +577,25 @@ The owner asked how to improve on the weak points of GIMP, Inkscape and Kdenlive
 
 Serbian angle: correct Serbian Cyrillic italics (OpenType `locl`) in every program; print shop presets for Serbia (FOGRA39, PDF/X-4, Cyrillic fonts embedded); NeoFilm title templates *News*, *Wedding*, *Slava*, *School show*; the open LUT pack *Belgrade '85*.
 
+### Versions 1.0, 1.1 and 1.2: topics that had no step (steps 867 to 875)
+
+An audit on 17 December 2026 found topics that had been talked about but had no roadmap step, or only part of one. The owner answered *"Add all"* (17 December 2026). Documentation only, nothing is coded. No new programs: the audio editor is a mode of Gramophone, the drum machine and bass line live in its Production mode, discs go through Cabinet, Cinema and a file system handler in `DEVS:`, samples behind the logical name `SAMPLES:`. Every new function gets its place in the start menu or a menu of an existing program and an item in the pull-down menu. The browser name and the "millionaires" easter egg are **not** steps: the name is open question D in [BROWSER.md](BROWSER.md) (proposal *Putnik*), and the egg waits for the owner to confirm its text.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 867 | **Wave (Talas), the audio editor as Gramophone's Edit mode** (beside Library, Production and Disc), not a new program: waveform and spectrum, cut, copy, paste, fades, normalise, noise reduction, LV2 and LADSPA effects, batch processing, undo history, plus the smart tools of Cool Edit, WaveLab and Sound Forge (live effect preview, background work, zero-crossing cuts, markers and regions, spectral repair, restoration, loudness to EBU R128, mastering chain, batch, montage to disc, macros; what we take and what we skip: [MUSIC.md](MUSIC.md), M10); opens and saves WAV, FLAC, OGG, MP3, AIFF and Amiga 8SVX; right click on a sound file › *Edit in Wave*; pull-down Gramophone › Mode › Edit. Neo DOS `WAVE <file>` (SR `TALAS`) | Audacity (Dominic Mazzoni and Roger Dannenberg, 2000); AudioMaster (Aegis, Amiga, 1987, to be checked); Sound Forge (Sonic Foundry, Windows, 1993); Cool Edit (Syntrillium, Windows, 1996, to be checked); WaveLab (Steinberg, Windows, 1995) | 3.5 pm (core 2 in 1.0, smart tools 1.5 in 1.1) | planned for 1.0, group 5, and 1.1 |
+| 868 | **Sound cards view and test**: Settings › Sound › *Cards* lists every card (built-in HDA, USB, HDMI and DisplayPort, FireWire, Bluetooth) with chip, codec, driver, rates, channels and latency; a test per channel (left, right, 5.1, 7.1), a microphone meter, a loopback test and *Why no sound?* checks in words (HDA "no codec", USB sound of step 689). Neo DOS `SOUND CARDS`, `SOUND TEST` | AHI Prefs (Martin Blom, Amiga, 1996); speaker-test (ALSA, Linux, 2000s); Sound control panel (Microsoft, Windows 95, 1995) | 1 pm | planned for 1.0, with 331 and 689 |
+| 869 | **DVD and Blu-ray writing through the file system and images both ways**: a `UDF:` handler in `DEVS:` mounts a DVD±RW or BD-RE like a stick (UDF packet writing, copy and delete like on any disk); write an ISO or IMG to a disc and read a disc back to ISO or IMG, checked with SHA-256; in Cabinet right click › *Burn to disc* and *Save disc as image*. Neo DOS `DISC BURN`, `DISC IMAGE`, `DISC ERASE`. Builds on the read-only ISO 9660 and UDF of step 343, image mounting of 215 and the backup burning of 362; details and open questions: [DISCS.md](DISCS.md) | DirectCD (Adaptec, Windows, 1990s); Toast (Astarte and Roxio, Mac, 1990s); growisofs and K3b (Linux, 2000s) | 2 pm | planned for 1.1 |
+| 870 | **DVD and Blu-ray playback in Cinema**: discs and disc images with menus, chapters, audio tracks and subtitles (libdvdnav, libbluray); the Disc mode look of Gramophone. Neo ships **no AACS keys and no copy protection breaking**: unprotected discs and your own discs play, a protected disc gets an honest message | VLC (VideoLAN, 2001); CDTV and CD32 players (Commodore, Amiga, 1991 and 1993) | 1.5 pm | planned for 1.1, after 869 |
+| 871 | **808-style drum machine and 303-style bass line in Gramophone Production**: open clones synthesised from scratch (no Roland samples, no Roland names in the product), step sequencer with accent and slide, MIDI sync with the tracker and the beatmaker; proposed names *Ritam 8* and *Kiselina 3* (to be confirmed) | Roland TR-808 (1980) and TB-303 (1981); Open303 (Robin Schmidt, 2009, to be checked); x0xb0x (open hardware, 2004, to be checked) | 2 pm | planned for 1.1 |
+| 872 | **Sample pack for rap and reggae**: only CC0 and CC-BY sounds with a credits file (drums, bass, dub sirens, melodica, horns, scratches, shouts in Serbian recorded for Neo), behind the logical name `SAMPLES:`; the optional Root Sounds pack (LTDFM) sits beside it; Gramophone › Production › *Samples* and Neo DOS `SAMPLES LIST` | Freesound (Music Technology Group, 2005); Amiga ST-01 sample disks for ProTracker (1987 onward, to be checked) | 1 pm | planned for 1.1 |
+| 873 | **A phone as the ARM tester, without flashing**: the Neo ARM image runs in QEMU inside Termux on an ordinary Android phone (no root, no unlocking, nothing written to the phone's system); a script and a page in REAL-PC-TEST; a report goes back the same way as from a PC tester. Target phones from the owner's list (for example Nothing Phone 2a, Redmi Turbo 5 Max) | Limbo PC Emulator (Android, 2012, to be checked); Termux (Fredrik Fornwall, Android, 2015); UTM SE (iOS, 2023) | 1.5 pm | planned for 1.2 |
+| 874 | **The Android room**: Android apps in a room of the Linux box through Waydroid with microG instead of Google services; apps open in Neo windows, files through a shared `ANDROID:` folder; installing from F-Droid; Settings › Rooms › Android. x86_64 first | Waydroid (2021); microG (Marvin Wißfeld, 2012); Anbox (2017) | 6 pm | planned for 1.1 |
+| 875 | **Goodbye screens on shutdown**: *"Dijana is sad to see you go"* (SR *„Dijani je žao što odlaziš"*) on Shut down and *"Good night"* (*„Laku noć"*) on Good night, in every look, two seconds, any key skips them, off in Settings › Look › *Goodbye screens*; Dijana curls up as in [MASCOT.md](MASCOT.md) | "It's now safe to turn off your computer" (Microsoft, Windows 95, 1995); Amiga Kickstart hand (Commodore, 1985) | 0.5 pm | planned for 1.0, group 4 |
+| | **Steps 867 to 875** | | **19 pm**: 1.0 = 3.5 (867 core, 868, 875); 1.1 = 14 (867 smart tools, 869 to 872, 874); 1.2 = 1.5 (873) | |
+
+Serbian angle: the audio editor and the samples speak Serbian in Latin and Cyrillic, with shouts recorded in Serbian; the drum machine has a *kolo* and a *čoček* pattern (7/8, 9/8) beside the 4/4 rap and the one drop; *"Laku noć"* on shutdown follows the Yugonostalgia look's *"Kraj programa"*; the phone test means a Serbian tester with only a phone can still help.
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
@@ -595,12 +614,21 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 17 December 2026 (steps 832 to 851, the owner's "Da", [FUTURE-READY.md](FUTURE-READY.md), [APP-GAPS.md](APP-GAPS.md)):** 1.0 grows by **1.4 pm** (841, 845), 1.1 by **about 29.5 pm** (832 to 837, 840, 842 to 851 without the 1.2 part of 846) and 1.2 by **about 6 pm** (838, 839, generative fill in 846). The table above does not include them yet; 1.1 stays within about 3.5 to 6 % and 1.2 within about 2.5 to 4 % of 1.0.
 
+**Added on 17 December 2026 (steps 867 to 875, topics that had no step):** 1.0 grows by **3.5 pm** (867 core, 868, 875), 1.1 by **14 pm** (867 smart tools, 869 to 872, 874) and 1.2 by **1.5 pm** (873). The Android room moves from *Agreed items without a step* (4 to 8 pm) to step 874 (6 pm), so 1.1 really grows by about 8 pm. The table above does not include them yet; the percentages barely move.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| Audacity, AudioMaster, Sound Forge, Cool Edit, WaveLab | Windows, Amiga, Linux | 1987 to 2000 | 867 | 5, 6 (1.1) |
+| AHI Prefs, ALSA speaker-test, Windows Sound control panel | Amiga, Linux, Windows | 1995 to 2000s | 868 | 5 |
+| DirectCD, Toast, growisofs, K3b, VLC, CDTV and CD32 players | Windows, Mac, Linux, Amiga | 1991 to 2001 | 869, 870 | 6 (1.1) |
+| Roland TR-808 and TB-303, Open303, x0xb0x, Freesound, ST-01 | hardware, Amiga, web | 1980 to 2009 | 871, 872 | 6 (1.1) |
+| Limbo, Termux, UTM SE | Android, iOS | 2012 to 2023 | 873 | 6 (1.2) |
+| Waydroid, microG, Anbox | Linux, Android | 2012 to 2021 | 874 | 6 (1.1) |
+| Windows 95 shutdown screen, Amiga Kickstart hand | Windows, Amiga | 1985, 1995 | 875 | 4 |
 | AmigaOS Exec, tasks and messages | Amiga | 1985 | threads on every processor, 206, 268 to 269 | 1, 2, 5 |
 | Ctrl+Amiga+Amiga reset | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |

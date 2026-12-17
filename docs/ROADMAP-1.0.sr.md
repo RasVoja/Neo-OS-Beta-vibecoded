@@ -577,6 +577,25 @@ Vlasnik je pitao kako da popravimo slabosti GIMP-a, Inkscape-a i Kdenlive-a nasp
 
 Srpski ugao: ispravan srpski kurziv na ćirilici (OpenType `locl`) u svakom programu; postavke za štamparije u Srbiji (FOGRA39, PDF/X-4, ugrađeni ćirilični fontovi); šabloni naslova u NeoFilm-u *Vesti*, *Svadba*, *Slava*, *Školska priredba*; otvoreni LUT paket *Beograd '85*.
 
+### Verzije 1.0, 1.1 i 1.2: teme koje nisu imale korak (koraci 867 do 875)
+
+Provera 17. decembra 2026 našla je teme o kojima se pričalo, a nisu imale korak u planu, ili su imale samo deo. Vlasnik je odgovorio *„Dodaj sve”* (17. decembar 2026). Samo dokumentacija, ništa nije kodirano. Nema novih programa: audio urednik je režim Gramofona, ritam mašina i bas linija su u režimu Produkcija, diskovi idu kroz Ormar, Bioskop i handler fajl sistema u `DEVS:`, semplovi iza logičkog imena `SAMPLES:`. Svaka nova funkcija dobija mesto u start meniju ili meniju postojećeg programa i stavku u pull-down meniju. Ime pregledača i uskršnje jaje „milioneri” **nisu** koraci: ime je otvoreno pitanje D u [BROWSER.sr.md](BROWSER.sr.md) (predlog *Putnik*), a jaje čeka da vlasnik potvrdi tekst.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 867 | **Talas (Wave), audio urednik kao režim Uredi u Gramofonu** (pored Biblioteke, Produkcije i Diska), ne nov program: talasni oblik i spektar, iseci, kopiraj, nalepi, utišavanje i pojačavanje, normalizacija, uklanjanje šuma, LV2 i LADSPA efekti, obrada više fajlova, istorija poništavanja, plus pametni alati iz Cool Edit-a, WaveLab-a i Sound Forge-a (pregled efekta uživo, rad u pozadini, rezovi na nultom prolazu, markeri i regioni, spektralna popravka, restauracija, glasnoća po EBU R128, lanac za mastering, obrada više fajlova, montaža za disk, makroi; šta uzimamo i šta preskačemo: [MUSIC.sr.md](MUSIC.sr.md), M10); otvara i snima WAV, FLAC, OGG, MP3, AIFF i Amiga 8SVX; desni klik na zvučni fajl › *Uredi u Talasu*; pull-down Gramofon › Režim › Uredi. Neo DOS `TALAS <fajl>` (EN `WAVE`) | Audacity (Dominic Mazzoni i Roger Dannenberg, 2000); AudioMaster (Aegis, Amiga, 1987, proveriti); Sound Forge (Sonic Foundry, Windows, 1993); Cool Edit (Syntrillium, Windows, 1996, proveriti); WaveLab (Steinberg, Windows, 1995) | 3,5 č-m (jezgro 2 u 1.0, pametni alati 1,5 u 1.1) | u planu za 1.0, grupa 5, i 1.1 |
+| 868 | **Prikaz i test zvučnih karata**: Podešavanja › Zvuk › *Karte* pokazuje svaku kartu (ugrađeni HDA, USB, HDMI i DisplayPort, FireWire, Bluetooth) sa čipom, kodekom, drajverom, frekvencijama, kanalima i kašnjenjem; test po kanalu (levo, desno, 5.1, 7.1), merač mikrofona, test povratne petlje i provere *Zašto nema zvuka?* rečima (HDA „no codec”, USB zvuk iz koraka 689). Neo DOS `SOUND CARDS`, `SOUND TEST` | AHI Prefs (Martin Blom, Amiga, 1996); speaker-test (ALSA, Linux, 2000-e); kontrolna tabla Zvuk (Microsoft, Windows 95, 1995) | 1 č-m | u planu za 1.0, uz 331 i 689 |
+| 869 | **Snimanje DVD i Blu-ray diskova kroz fajl sistem i slike u oba smera**: handler `UDF:` u `DEVS:` montira DVD±RW ili BD-RE kao stik (UDF packet writing, kopiraš i brišeš kao na svakom disku); ISO ili IMG se snima na disk, a disk se čita nazad u ISO ili IMG, uz proveru SHA-256; u Ormaru desni klik › *Snimi na disk* i *Sačuvaj disk kao sliku*. Neo DOS `DISC BURN`, `DISC IMAGE`, `DISC ERASE`. Nadograđuje čitanje ISO 9660 i UDF iz koraka 343, montiranje slika iz 215 i snimanje rezervnih kopija iz 362; detalji i otvorena pitanja: [DISCS.sr.md](DISCS.sr.md) | DirectCD (Adaptec, Windows, 1990-e); Toast (Astarte i Roxio, Mac, 1990-e); growisofs i K3b (Linux, 2000-e) | 2 č-m | u planu za 1.1 |
+| 870 | **Puštanje DVD i Blu-ray diskova u Bioskopu**: diskovi i slike diskova sa menijima, poglavljima, audio trakama i titlovima (libdvdnav, libbluray); izgled kao Disk režim Gramofona. Neo **ne isporučuje AACS ključeve niti probijanje zaštite**: nezaštićeni i tvoji diskovi se puštaju, za zaštićen disk stiže iskrena poruka | VLC (VideoLAN, 2001); CDTV i CD32 plejeri (Commodore, Amiga, 1991 i 1993) | 1,5 č-m | u planu za 1.1, posle 869 |
+| 871 | **Ritam mašina u stilu 808 i bas linija u stilu 303 u Produkciji Gramofona**: otvoreni klonovi sintetizovani od nule (bez Roland semplova i bez Roland imena u proizvodu), sekvencer po koracima sa akcentom i klizanjem, MIDI sinhronizacija sa trekerom i bitmejkerom; predložena imena *Ritam 8* i *Kiselina 3* (čeka potvrdu) | Roland TR-808 (1980) i TB-303 (1981); Open303 (Robin Schmidt, 2009, proveriti); x0xb0x (otvoreni hardver, 2004, proveriti) | 2 č-m | u planu za 1.1 |
+| 872 | **Paket semplova za rep i rege**: samo CC0 i CC-BY zvuci sa fajlom zasluga (bubnjevi, bas, dub sirene, melodika, duvači, skrečevi, uzvici na srpskom snimljeni za Neo), iza logičkog imena `SAMPLES:`; opcioni paket Root Sounds (LTDFM) stoji pored; Gramofon › Produkcija › *Semplovi* i Neo DOS `SAMPLES LIST` | Freesound (Music Technology Group, 2005); Amiga ST-01 diskete sa semplovima za ProTracker (od 1987, proveriti) | 1 č-m | u planu za 1.1 |
+| 873 | **Telefon kao ARM tester, bez flešovanja**: Neo ARM slika radi u QEMU-u unutar Termux-a na običnom Android telefonu (bez root-a, bez otključavanja, ništa se ne upisuje u sistem telefona); skripta i strana u REAL-PC-TEST; izveštaj se vraća isto kao od testera na PC-ju. Ciljni telefoni sa vlasnikove liste (na primer Nothing Phone 2a, Redmi Turbo 5 Max) | Limbo PC Emulator (Android, 2012, proveriti); Termux (Fredrik Fornwall, Android, 2015); UTM SE (iOS, 2023) | 1,5 č-m | u planu za 1.2 |
+| 874 | **Android soba**: Android aplikacije u sobi Linux kutije kroz Waydroid, sa microG umesto Google servisa; aplikacije se otvaraju u Neo prozorima, fajlovi kroz zajedničku fasciklu `ANDROID:`; instalacija iz F-Droid-a; Podešavanja › Sobe › Android. Prvo x86_64 | Waydroid (2021); microG (Marvin Wißfeld, 2012); Anbox (2017) | 6 č-m | u planu za 1.1 |
+| 875 | **Ekrani za rastanak pri gašenju**: *„Dijani je žao što odlaziš”* (EN *"Dijana is sad to see you go"*) na Ugasi i *„Laku noć”* (*"Good night"*) na Laku noć, u svakom izgledu, dve sekunde, bilo koji taster ih preskače, isključuju se u Podešavanja › Izgled › *Ekrani za rastanak*; Dijana se sklupča kao u [MASCOT.sr.md](MASCOT.sr.md) | „It's now safe to turn off your computer” (Microsoft, Windows 95, 1995); ruka sa disketom u Amiga Kickstart-u (Commodore, 1985) | 0,5 č-m | u planu za 1.0, grupa 4 |
+| | **Koraci 867 do 875** | | **19 č-m**: 1.0 = 3,5 (jezgro 867, 868, 875); 1.1 = 14 (pametni alati 867, 869 do 872, 874); 1.2 = 1,5 (873) | |
+
+Srpski aspekt: audio urednik i semplovi govore srpski latinicom i ćirilicom, sa uzvicima snimljenim na srpskom; ritam mašina ima obrasce *kolo* i *čoček* (7/8, 9/8) pored 4/4 repa i one drop ritma; *„Laku noć”* pri gašenju prati *„Kraj programa”* iz izgleda Jugonostalgija; test na telefonu znači da i srpski tester koji ima samo telefon može da pomogne.
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
@@ -595,12 +614,21 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 832 do 851, vlasnikovo „Da“, [FUTURE-READY.sr.md](FUTURE-READY.sr.md), [APP-GAPS.sr.md](APP-GAPS.sr.md)):** 1.0 raste za **1,4 č-m** (841, 845), 1.1 za **oko 29,5 č-m** (832 do 837, 840, 842 do 851 bez dela 846 za 1.2) i 1.2 za **oko 6 č-m** (838, 839, generativni fill u 846). Tabela gore ih još ne sadrži; 1.1 ostaje u okviru oko 3,5 do 6 %, a 1.2 oko 2,5 do 4 % od 1.0.
 
+**Dodato 17. decembra 2026 (koraci 867 do 875, teme koje nisu imale korak):** 1.0 raste za **3,5 č-m** (jezgro 867, 868, 875), 1.1 za **14 č-m** (pametni alati 867, 869 do 872, 874), a 1.2 za **1,5 č-m** (873). Android soba prelazi iz *Dogovorenih stavki bez koraka* (4 do 8 č-m) u korak 874 (6 č-m), pa 1.1 stvarno raste za oko 8 č-m. Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Audacity, AudioMaster, Sound Forge, Cool Edit, WaveLab | Windows, Amiga, Linux | 1987 do 2000 | 867 | 5, 6 (1.1) |
+| AHI Prefs, ALSA speaker-test, kontrolna tabla Zvuk u Windows-u | Amiga, Linux, Windows | 1995 do 2000-ih | 868 | 5 |
+| DirectCD, Toast, growisofs, K3b, VLC, CDTV i CD32 plejeri | Windows, Mac, Linux, Amiga | 1991 do 2001 | 869, 870 | 6 (1.1) |
+| Roland TR-808 i TB-303, Open303, x0xb0x, Freesound, ST-01 | hardver, Amiga, veb | 1980 do 2009 | 871, 872 | 6 (1.1) |
+| Limbo, Termux, UTM SE | Android, iOS | 2012 do 2023 | 873 | 6 (1.2) |
+| Waydroid, microG, Anbox | Linux, Android | 2012 do 2021 | 874 | 6 (1.1) |
+| ekran za gašenje u Windows 95, ruka u Amiga Kickstart-u | Windows, Amiga | 1985, 1995 | 875 | 4 |
 | AmigaOS Exec, zadaci i poruke | Amiga | 1985 | niti na svakom procesoru, 206, 268 do 269 | 1, 2, 5 |
 | Reset Ctrl+Amiga+Amiga | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |

@@ -106,6 +106,40 @@ This is step 1 of the order below, the audio driver and audio server everything 
 
 Every theme can now skin Gramophone (and the Clock, Calculator, Meter, Neo DOS and Cabinet's toolbar) and bring **one visualisation of its own** for the player view and Concert mode, next to the projectM presets: Steam Organ (Brass Works), Pirate Signal (Anarcho), Platinum Ball (Neo Silver), Copper Bars (Workbench), Border Stripes (Spectrum) and more. Gramophone also gets **Station**, a local stream for the home, school or club network. Step 384 and 388; see [RETROFUTURE.md](RETROFUTURE.md), sections 4.5 and 5.
 
+## M10: Wave (Talas), Gramophone's Edit mode (added 17 December 2026, step 867)
+
+The owner asked (17 December 2026) for a central audio editor **based on Audacity**, with *"something smart that Cool Edit, WaveLab and Sound Forge had"*. By the rule *grow a program before adding one* it is **not a new program**: it is Gramophone's **Edit** mode, beside Library, Production and Disc. The Audacity engine does the work (GPL-2.0 or later, to be checked); Neo adds the Neo Kit window, the menus and the ideas below. Step 867: the core in 1.0 (2 pm), the "smart" tools in 1.1 (1.5 pm).
+
+### What we take from the classics
+
+| Idea | What it does in Wave | Inspired by (source, platform, year) | Version |
+| --- | --- | --- | --- |
+| Live preview of an effect | Hear the effect while you turn its knobs, before *Apply*; bypass button | Sound Forge (Sonic Foundry, Windows, 1993) | 1.0 |
+| Work in the background | Long effects and saving run in the background with a progress bar; you keep listening and editing elsewhere | Cool Edit (Syntrillium, Windows, 1996, to be checked) | 1.0 |
+| Snap to zero crossing, trim silence | Cuts land on zero crossings (no clicks); *Trim silence* at the start and the end | Sound Forge (1993) | 1.0 |
+| Fades with curves | Fade in and out, crossfade, with linear, logarithmic and S curves drawn on the wave | Sound Forge (1993); Cool Edit (1996) | 1.0 |
+| Markers and regions | Markers and named regions in a list; *Save each region as a file* (cuts a long recording into tracks) | Sound Forge regions list (1990s); WaveLab (Steinberg, Windows, 1995) | 1.0 |
+| Spectral view and spectral repair | Switch the wave to a spectrogram, select a cough, a whistle or a phone ring by time and frequency and remove it | Cool Edit spectral view (Syntrillium, 1996, to be checked); Adobe Audition spectral editing (2000s, to be checked) | 1.1 |
+| Noise print | Select a few seconds of pure noise, *Learn noise*, then remove it from the whole file | Cool Edit noise reduction (1996, to be checked) | 1.0 (Audacity already has it) |
+| Restoration | Click, pop and crackle removal for records and tapes, hum filter 50 Hz (Europe) and 60 Hz | Sound Forge Noise Reduction plug-in (1990s); WaveLab restoration (to be checked) | 1.1 |
+| Smart loudness | Normalise to loudness, not only to peak: EBU R128 and LUFS targets (streaming, radio, podcast presets), true peak limit; a loudness meter | WaveLab (Steinberg, from the 2000s, to be checked); EBU R128 (2010) | 1.1 |
+| Mastering chain | A chain of effects saved as a preset (EQ, compressor, limiter, dither) and used on any file | Sound Forge Plug-in Chainer (1990s); WaveLab Master Section | 1.1 |
+| Batch processing | Run a chain, a format conversion or loudness on a whole folder; also as Neo DOS `WAVE BATCH <folder> CHAIN=<preset>` | Sound Forge Batch Converter; WaveLab Batch Processor (to be checked) | 1.1 |
+| Montage to disc | Order tracks, gaps and crossfades, then burn an audio CD or write a disc image through step 869 | WaveLab Audio Montage (Steinberg, 2000s) | 1.1, after 869 |
+| Pencil | Redraw a single click by hand at sample zoom | Cool Edit and Sound Forge (1990s) | 1.0 (Audacity already has it) |
+| Macros | Record what you did as a Neo BASIC macro (`neo-basic.library`, step 865) | Sound Forge scripting (2000s); Cool Edit scripts (1990s, to be checked) | 1.1 |
+
+### What we skip
+
+| Idea | Why |
+| --- | --- |
+| Multitrack mixing inside the editor (Cool Edit Pro, 1997) | That is Gramophone's Production mode and Neo Studio in 1.2; Wave stays an editor for one file |
+| Video track and DVD authoring (Sound Forge) | Video belongs to NeoFilm; discs to step 869 |
+| Closed plug-in formats first | LV2 and CLAP first, LADSPA for old effects; VST3 only after its licence is checked |
+| Cloud "AI" restoration | No company cloud in Neo; a local open model could come with the Neo Assistant in 1.2 |
+
+**Menu:** pull-down Gramophone › Mode › Edit; right click on a sound file › *Edit in Wave*; start menu › Music › Wave. **Neo DOS:** `WAVE <file>` (SR `TALAS`), `WAVE BATCH`. **Serbian angle:** loudness presets for RTS and Radio Beograd (the EBU R128 standard Serbian broadcasting follows, to be checked), menus in Latin and Cyrillic, and a *Cut a cassette into songs* guide for family tapes from the Yugoslav years.
+
 ## Order
 
 1. Audio driver and audio server: Sonic Weapon, M8, steps 331 and 332 (everything below needs sound).

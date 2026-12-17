@@ -66,3 +66,15 @@ Videi i HTML demoi se renderuju samo na milestone (pravilo renderovanja), pa je 
 | 1:12 | Neo logo sa Dijanom | ***Kraj ratova pregledača. Mirno pregledanje, tvoja pravila.*** |
 
 Inspirisano sa: Odyssey Web Browser (MorphOS, 2008), Microsoft Edge IE režim (2021), Brave (2019), Vivaldi (2016), Opera (1995), Zen Browser (2024), Mojeek (2004), DuckDuckGo NoAI (2025), /e/OS (2020).
+
+## 6. Otvoreno pitanje D: ime za Pregledač
+
+Danas se program zove samo *Pregledač* (EN *Browser*). Vlasnik još nije izabrao ime, pa **ime nije upisano ni u proizvod ni u plan**. Predlog: **Putnik** (u engleskim materijalima *Putnik* ili *Voyager*), kratko, lako za izgovor na oba jezika i tih pozdrav Amigi.
+
+| Opcija | Za | Protiv |
+| --- | --- | --- |
+| *Pregledač* / *Browser* (ostaje) | jasno svima, bez rizika od žiga | nema karakter |
+| **Putnik** (predlog) | srpski, prijatno, uklapa se u Neo imena programa (Gramofon, Ormar, Pismo) | treba provera imena (žigovi, drugi projekti) |
+| *Voyager* | Amiga fanovi ga prepoznaju | postojeće ime Amiga pregledača i mnogih proizvoda; ne za proizvod |
+
+**Inspirisano:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, proveriti). Čeka vlasnikov odgovor.
