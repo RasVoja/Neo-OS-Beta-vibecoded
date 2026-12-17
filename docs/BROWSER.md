@@ -93,6 +93,28 @@ Voyager was a web browser for the Amiga, started in 1995 by **Oliver Wagner** (V
 | ARexx port for scripting the browser | The Voyager actions as Lux ports (`neo-lux.library`, step 864) | 864 |
 | Per-site settings, image cache, download list | already in steps 700 to 707 | 700 to 707 |
 
+### The Voyager look and the credits in About
+
+**Reference: Voyager • Next Generation 2.10 (10 February 1997), the owner's screenshot of 17 December 2026.** The window, top to bottom:
+
+| Part | Voyager 2.10 | In Neo's Voyager / Putnik |
+| --- | --- | --- |
+| Button bar | Large grey MUI buttons with an icon and a label: Back, Forward (blue triangles), Home, Reload, Images, Find, Print, Stop | *Classic Voyager* toolbar layout (Prefs › Voyager › Toolbar), with our own icons in the active Neo look; the default layout stays as in 700 to 703 |
+| Logo, top right | A triangular "V" with a ball, animated while a page loads | Step 876: our own triangle "V" with the **spinning platinum ball**, drawn by Neo, not the original graphic |
+| Location row | *Location:* field, a search button and *Add* (bookmark) | the same row; *Add* puts the page in Speed Dial (702) |
+| Fastlinks row | A row of small user buttons with a label and an address (Vapor, AT, Amiga Web, Amigaworld, Alta Vista, Archie, Yahoo, News) | **Fastlinks** as an optional row under the address bar, filled from Speed Dial; Serbian starter set (eUprava, RTS, Mojeek…) |
+| Page | Grey MUI background, Topaz-style bitmap fonts | the Retro view of step 877 uses the same feel |
+| Status bar | *Document done.* on the left, the page title and a progress box on the right | the same split; the progress box follows the theme's progress bar |
+
+**Voyager 3.x:** no public 3.x screenshot could be checked on 17 December 2026 (Wikipedia, amiga-news.de and the archived Voyager manual describe features and preferences, not the look). Voyager 3 was announced in May 1999, the stable 3.3.125 came on 16 April 2000, and the 3.3 alpha of August 2000 brought a new layout engine. The manual of that time lists Fastlink buttons with a label and an address, button commands (ARexx) and MUI colour and font settings, so the layout above is assumed to carry into 3.x. **To be checked** against the release at amigazen/Voyager or the owner's own copy, and only as a reference for the description; no graphics are copied.
+
+**Credits shown in Help › About Voyager (Neo):**
+
+> Named after **Voyager** for the Amiga, by **Oliver Wagner** (VaporWare, from 1995), later developed with **David Gerber** (zapek), source under the GPL since 2017. In memory of Oliver Wagner.
+> Voyager stood on **MUI** by **Stefan Stuntz**; **Bookmarks.mcc, Listtree.mcc and Busy.mcc** by **Klaus "kmel" Melchior**; **Textview.mcc** by **E. P. Pritchard**; button images and the original animation by **Robert "Devo" Bradman**. Neo's Voyager is a new program and uses none of their code or graphics; this is our thanks.
+
+These names agree with what the docs already said (Oliver Wagner, VaporWare, 1995; David Gerber for the later versions and the 2017 GPL release; MUI by Stefan Stuntz in [ROADMAP-1.0.md](ROADMAP-1.0.md) and the Neo Kit pages). The 2.10 screen also thanks a list of testers by nickname; Neo does not repeat that list.
+
 ### Retro view: the web of 1997 to 2003
 
 An optional mode per tab (View › *Retro view*, Neo DOS `VOYAGER RETRO <address>`): the page is drawn as a browser of that time drew it, HTML 3.2 and 4 with CSS 1 and 2, no JavaScript by default, frames and tables as then, Topaz and Workbench fonts, optionally 256 colours with dithering and an 800 × 600 window. For: old and archived pages (a *Wayback Machine* button opens the page as it was in a chosen year), home pages from Amiga and Yugoslav internet times, retro computer fans, and very weak PCs where the full engine is too heavy. Engine: the **NetSurf** core (HTML 4, CSS 2.1, its own small libraries; GPL-2.0 and MIT, to be checked), which also runs on the Amiga today, as a third, small engine beside WebKit and the second engine; no new program.

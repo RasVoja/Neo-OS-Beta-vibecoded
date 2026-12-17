@@ -93,6 +93,28 @@ Voyager je bio veb pregledač za Amigu, koji je 1995. započeo **Oliver Wagner**
 | ARexx port za skripte u pregledaču | Radnje Putnika kao Lux portovi (`neo-lux.library`, korak 864) | 864 |
 | Podešavanja po sajtu, keš slika, lista preuzimanja | već u koracima 700 do 707 | 700 do 707 |
 
+### Izgled Voyager-a i zasluge u O programu
+
+**Referenca: Voyager • Next Generation 2.10 (10. februar 1997), vlasnikov snimak ekrana od 17. decembra 2026.** Prozor, odozgo nadole:
+
+| Deo | Voyager 2.10 | U Neo Putniku / Voyager-u |
+| --- | --- | --- |
+| Traka dugmadi | Velika siva MUI dugmad sa ikonom i natpisom: Back, Forward (plavi trouglovi), Home, Reload, Images, Find, Print, Stop | raspored trake *Klasični Voyager* (Podešavanja › Putnik › Traka alata), sa našim ikonama u aktivnom Neo izgledu; podrazumevani raspored ostaje kao u 700 do 703 |
+| Logo, gore desno | Trougaono „V” sa kuglom, animirano dok se strana učitava | Korak 876: naše trougaono „V” sa **platinastom kuglom koja se vrti**, nacrtano u Neo-u, ne originalna grafika |
+| Red za adresu | Polje *Location:*, dugme za pretragu i *Add* (obeleživač) | isti red; *Dodaj* stavlja stranu u Brzo biranje (702) |
+| Red Fastlinks | Red male korisničke dugmadi sa natpisom i adresom (Vapor, AT, Amiga Web, Amigaworld, Alta Vista, Archie, Yahoo, News) | **Brze veze** kao opcioni red ispod adrese, popunjen iz Brzog biranja; srpski početni skup (eUprava, RTS, Mojeek…) |
+| Strana | Siva MUI pozadina, bitmap fontovi u stilu Topaz-a | Retro prikaz iz koraka 877 ima isti osećaj |
+| Statusna traka | *Document done.* levo, naslov strane i polje napretka desno | ista podela; polje napretka prati traku napretka teme |
+
+**Voyager 3.x:** 17. decembra 2026 nije mogao da se proveri nijedan javni snimak verzije 3.x (Wikipedia, amiga-news.de i arhivirano uputstvo za Voyager opisuju funkcije i podešavanja, ne izgled). Voyager 3 je najavljen u maju 1999, stabilna 3.3.125 izašla je 16. aprila 2000, a alfa 3.3 iz avgusta 2000 donela je nov engine za raspored. Uputstvo iz tog vremena navodi Fastlink dugmad sa natpisom i adresom, komande dugmadi (ARexx) i MUI podešavanja boja i fontova, pa pretpostavljamo da raspored iznad važi i za 3.x. **Proveriti** prema izdanju na amigazen/Voyager ili vlasnikovoj kopiji, i to samo kao referencu za opis; grafika se ne kopira.
+
+**Zasluge u Pomoć › O Putniku (Neo):**
+
+> Ime po **Voyager-u** za Amigu, autor **Oliver Wagner** (VaporWare, od 1995), kasnije razvijan sa **Davidom Gerberom** (zapek), izvorni kod pod GPL licencom od 2017. U spomen na Olivera Wagnera.
+> Voyager je stajao na **MUI-ju** **Stefana Stuntza**; **Bookmarks.mcc, Listtree.mcc i Busy.mcc** napravio je **Klaus „kmel” Melchior**; **Textview.mcc** **E. P. Pritchard**; slike dugmadi i originalnu animaciju **Robert „Devo” Bradman**. Neo Putnik je nov program i ne koristi njihov kod ni grafiku; ovo je naša zahvalnost.
+
+Ova imena se slažu sa onim što docs već kažu (Oliver Wagner, VaporWare, 1995; David Gerber za kasnije verzije i GPL izdanje 2017; MUI Stefana Stuntza u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) i stranama o Neo Kit-u). Ekran 2.10 zahvaljuje i listi testera po nadimcima; Neo tu listu ne ponavlja.
+
 ### Retro prikaz: veb od 1997. do 2003.
 
 Opcioni režim po kartici (Prikaz › *Retro prikaz*, Neo DOS `PUTNIK RETRO <adresa>`): strana se crta kako ju je crtao pregledač tog vremena, HTML 3.2 i 4 sa CSS 1 i 2, podrazumevano bez JavaScript-a, okviri i tabele kao tada, fontovi Topaz i Workbench, po želji 256 boja sa ditheringom i prozor 800 × 600. Za: stare i arhivirane strane (dugme *Wayback Machine* otvara stranu kakva je bila u izabranoj godini), lične strane iz vremena Amige i jugoslovenskog interneta, ljubitelje retro računara i veoma slabe PC-jeve gde je pun engine pretežak. Engine: jezgro **NetSurf-a** (HTML 4, CSS 2.1, sopstvene male biblioteke; GPL-2.0 i MIT, proveriti), koje i danas radi na Amigi, kao treći, mali engine pored WebKit-a i drugog engine-a; bez novog programa.
