@@ -15,7 +15,7 @@ This page is an **analysis and a proposal**. The motto is adopted; the steps in 
 | R1 | **Everything works without advanced hardware** | Every job has a plain path on the processor alone. A chip only makes it faster, quieter or longer on battery; the result is the same (checked with test files in CI) |
 | R2 | **You see which chip works, and you can switch it off** | One page shows every unit, what job it is doing now and a switch *Off / Auto*; one master switch *Processor only* |
 | R3 | **The Neural API is local and offline** | Models live on your disk (`LIBS:models/`), the neural library gets **no network permission** from the Fortress kernel at all, so it cannot send anything even by mistake |
-| R4 | **The Brain sends nothing off the device**, and there is **no Claude and no company cloud AI** in the product | The only assistant is the Neo Assistant (an open model on your own computer, steps 668 to 672, version 1.2) |
+| R4 | **The Brain sends nothing off the device**, and there is **no company cloud AI** in the product | The only assistant is the Neo Assistant (an open model on your own computer, steps 668 to 672, version 1.2) |
 
 ## 2. What is already planned, and what is missing
 
