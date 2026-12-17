@@ -11,4 +11,16 @@ if [ -n "$hits" ]; then
   echo "$hits"
   exit 1
 fi
+# No company's cloud AI in the product (owner's rule, 11 and 16 December 2026): the only
+# assistant is the Neo Assistant, and the public name of the memory service is the Brain
+# (Mozak). Developer tooling (nightly coding, handoff branch names, the developer log) may
+# still name the coding tool.
+ai=$(git grep -nIiE '\bclaude\b|\bkrang\b' -- . ':!guide' ':!*.pdf' ':!.github' ':!docs/SCHEDULED-CODING*' \
+  ':!docs/PROGRESS.md' ':!scripts/nightly-*' ':!scripts/setup-wsl.sh' ':!scripts/register-task.ps1' ':!scripts/check-name.sh' \
+  | grep -vE 'claude/')
+if [ -n "$ai" ]; then
+  echo "Cloud AI or internal nickname found in product text; use \"Neo Assistant\" or \"the Brain\" (Mozak):"
+  echo "$ai"
+  exit 1
+fi
 echo "Name check: OK"

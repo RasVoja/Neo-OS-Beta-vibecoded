@@ -596,6 +596,61 @@ screen (E-UAE <code>screen_type=public</code>).</li>
 pinning, never passwords.</li>
 <li>Coding steps 215 to 221, about 9 person-months.</li>
 </ul>
+<p><strong>More from MorphOS 3.x and BasicWorks</strong> (added 16
+December 2026; the owner asked to learn from PageBasics and CellBasics
+and to read every MorphOS release note; details, credits and the Serbian
+angle in <a href="MORPHOS.html">MORPHOS.md</a>, M8 to M16)</p>
+<ul>
+<li><strong>Spelling in every text field [lite]:</strong> Serbian in
+both scripts, ekavian and ijekavian, English UK and US, in every Neo Kit
+field; Edit › Spelling (F7), Prefs › Language and spelling. Inspired by:
+MUI spell checking (MorphOS 3.12), Hunspell (2002).</li>
+<li><strong>Quill page tools [lite]:</strong> table of contents,
+bookmarks, cross-references, comments, footnotes, symbol and emoji
+picker, document colours, an <em>Official letter</em> template; the
+Insert menu. Inspired by: PageBasics (MorphOS, 2026), Wordsworth (Amiga,
+early 1990s).</li>
+<li><strong>Sheet [lite]:</strong> DreamCatcher tables get a sheet view
+with Excel-compatible formulas (IronCalc, Rust), currency in dinars, CSV
+and XLSX, <em>Open in Abacus</em>; its own <em>Sheet</em> entry in the
+start menu. Inspired by: CellBasics (MorphOS, 2026), MUIbase (Amiga,
+1990s).</li>
+<li><strong>Prefs search and <em>Settings for this…</em>
+[lite]</strong>, <strong>disk health and <em>Write to USB stick…</em>
+[lite]</strong> in Caretaker and Cabinet Pro, <strong>file notes
+[lite]</strong> (Amiga <code>FILENOTE</code>) in Cabinet Pro, and
+<strong>Generalka</strong>, a fixes-only Renewal release every fourth
+time (after MorphOS 3.22, 2026).</li>
+<li>In 1.1: Quill and Sheet open and save DOCX, ODT, RTF, XLSX and ODS
+natively (step 766); contacts and calendars through CardDAV and CalDAV
+(step 767).</li>
+<li><strong>OS features from the whole MorphOS history</strong> (M17 to
+M24): a <strong>lock screen</strong> with a password on Win+Shift+L,
+Win+L stays the look switch (MorphOS 3.4, Windows XP), <strong>pause a
+program</strong> (<code>FREEZE</code>, MorphOS 2.1), <strong>event
+scripts</strong> in <code>S:</code> (MorphOS 3.4), <strong>every text on
+screen can be copied</strong> (MorphOS 3.4), <strong>archives as
+folders</strong> in Cabinet Pro (Ambient, MorphOS 2.0; xadmaster, 1998),
+<strong><code>neo:</code> links</strong> to Prefs pages and folders
+(MorphOS 2.7); in 1.1 <strong>one keyboard and mouse for two
+computers</strong> with Wake-on-LAN (Synergy on MorphOS 3.6) and a
+<strong>macro recorder</strong> (Scribble, MorphOS 3.8).</li>
+<li><strong>Neo DOS commands and system solutions from MorphOS:</strong>
+<code>HASH</code> (check the ISO's SHA256 on Neo itself),
+<code>TIMEIT</code>, <code>NEWER</code>, <code>PATHPART</code>,
+<code>TEE</code>, <code>REQUESTSTRING</code>,
+<code>REQUESTCHOICE</code>, <code>WAITFOR</code>, <code>BATTERY</code>,
+<code>NETSTAT</code>, <code>QUOTE</code> (<a
+href="NEO-DOS.html">NEO-DOS.md</a> D12 to D19), a TLSF allocator in the
+Fortress (MorphOS 2.0), and in 1.1 one sensors interface
+(<code>sensors.library</code>, MorphOS 3.2).</li>
+<li>Coding steps 759 to 765, 768 to 773, 776 and 777 (1.0, about 18
+person-months), 766, 767, 774, 775, 778 and 786 remote desk with a VNC
+server and an RDP client (1.1, about 16.5 person-months). The owner
+adopted all of them on 16 December 2026; where each one goes in the
+coding order is in <a href="MORPHOS.html">MORPHOS.md</a>. Docs only,
+nothing coded.</li>
+</ul>
 <p><strong>One look, one kit</strong> (added 28 November 2026; details
 and credits in <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
 <ul>
@@ -1919,6 +1974,40 @@ switch and memory copy, each with a Rust twin and a test</td>
 CellWriter (2007), HP-150 (1983), <code>fortune</code> (Unix V7, 1979),
 Talking Moose (Mac, 1986), AmigaOS Exec in 68000 assembly
 (1985).</em></p>
+<h2
+id="3f-the-brain-learns-with-you-not-for-you-added-16-december-2026">3f.
+The Brain: learns with you, not for you (added 16 December 2026)</h2>
+<p>Plan, docs only, nothing coded; steps are being decided. Full page:
+<a href="BRAIN.html">BRAIN.md</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>What is added</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1</td>
+<td><strong>The Brain</strong> (memory and rules, no AI model):
+remembers your projects, people, files, habits and level; <em>Neo, do
+…</em> with a plan you confirm first; <em>Show me how</em> down to the
+click; works with programs through DreamCatcher; <em>What I know about
+you</em> and <strong>Forget this</strong>; an encrypted Brain that stays
+yours; a help ladder against brain rot (You first, Hint › Explanation ›
+Example › Solution, no streaks)</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>The Brain speaks freely and by voice only through the Neo Assistant,
+an open model on your own computer, off by default (steps 668 to 672).
+No model from a company's cloud, by rule</td>
+</tr>
+</tbody>
+</table>
+<p><em>Inspired by (a few): ARexx (Amiga, 1987), Apple Guide (Mac OS
+7.5, 1994), TheBrain (Windows, 1998), the Leitner box (1972), SuperMemo
+(1987), the Plan 9 plumber (1992).</em></p>
 <h2 id="4-performance-on-todays-hardware-estimate">4. Performance on
 today's hardware (estimate)</h2>
 <p>NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist
@@ -2127,7 +2216,8 @@ on the <strong>splash screen</strong> under the name <em>Neo Boing
 Platinum OS</em> (small type, planned with the platinum piece, <a
 href="EASTER-EGGS.html">EASTER-EGGS.md</a>); on the first-start welcome,
 in About and at the end of the videos. The motto <em>Every idea has its
-place</em> stays with DreamCatcher.</li>
+place</em> stays with DreamCatcher; <em>Learns with you, not for
+you</em> belongs to the Brain (<a href="BRAIN.html">BRAIN.md</a>).</li>
 <li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
 (Unless you catch a Grim Reaper, and even then only that one program
 goes.)</em></li>
@@ -2171,8 +2261,8 @@ href="MULTI-MONITOR.html">MULTI-MONITOR.md</a> · <a
 href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a> · <a
 href="PLAN9.html">PLAN9.md</a> · <a
 href="DREAMCATCHER.html">DREAMCATCHER.md</a> · <a
-href="TOGETHER.html">TOGETHER.md</a> · <a
-href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a> · <a
+href="BRAIN.html">BRAIN.md</a> · <a href="TOGETHER.html">TOGETHER.md</a> ·
+<a href="EVERYDAY-APPS.html">EVERYDAY-APPS.md</a> · <a
 href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a> · <a
 href="TASKS.html">TASKS.md</a> · <a href="MAP.html">MAP.md</a> · <a
 href="MORPHOS.html">MORPHOS.md</a> · <a

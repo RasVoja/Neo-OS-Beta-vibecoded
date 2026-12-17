@@ -30,7 +30,7 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 | Kalendar, kontakti, beleške | Rokovnik; DreamCatcher (mapa uma, beleške) | Isto | Isto | Outlook, To Do, Sticky Notes [W2] | Calendar, Contacts, Notes, Stickies, Reminders, Freeform [M1] | GNOME Calendar u punom skupu [U1] |
 | Mape | Mapa, bez interneta (OpenStreetMap) | Isto | Isto | *proveriti* | Maps [M1] | *proveriti* |
 | Prevod | Otvoreni prevod desnim klikom, bez interneta | Isto | Isto | *proveriti* | Sistemski prevod; srpski nije u spisku [M3] | *proveriti* |
-| Asistent (AI) | nema, po pravilu | nema | Pitaj Neo: otvoreni model na vašem računaru, isključen dok ga ne uključite (668 do 672) | Copilot unapred instaliran [W2] | Apple Intelligence, Image Playground [M1]; srpski nije među jezicima [M3] | *proveriti* |
+| Asistent (AI) | nema, po pravilu | nema | Mozak (pamćenje, bez modela, [BRAIN.sr.md](BRAIN.sr.md)); Pitaj Neo: otvoreni model na vašem računaru, isključen dok ga ne uključite (668 do 672) | Copilot unapred instaliran [W2] | Apple Intelligence, Image Playground [M1]; srpski nije među jezicima [M3] | *proveriti* |
 | Pozivi i ćaskanje | Sastanak (Jitsi), Razgovor na lokalnoj mreži bez naloga | Isto | Isto | Teams [W2] | FaceTime, Messages, Phone [M1] | *proveriti* |
 | Igre i retro | Arkada (MAME, DOSBox, ScummVM, RetroArch), Školsko zvono, Open Games Pack u Linux kutiji | + nativni portovi otvorenih igara (566 do 571) | Isto | Solitaire Collection, Xbox aplikacija [W2] | Chess, Apple Games [M1] | *proveriti* |
 | Učenje programiranja | Neo BASIC, Neo DOS **(Neo DOS radi danas)** | + Application SDK | + asembler gde merenje pokaže korist (695) | Windows Terminal [W2] | Terminal, Script Editor, Automator, Shortcuts [M1] | Terminal (Ptyxis) [U1] |
