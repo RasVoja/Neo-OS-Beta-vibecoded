@@ -23,6 +23,7 @@ Second-line slogans, chosen from the owner's list (30 November 2026), for videos
 - *Old charm, new power.* · *Stari šmek, nova snaga.*
 - *One step back for a leap forward.* · *Korak unazad za skok unapred.*
 - *Where yesterday meets tomorrow.* · *Tamo gde juče sreće sutra.*
+- **Retro but future ready.** · *Retro, ali spreman za budućnost.* (adopted 16 December 2026 as the motto of the whole system, [FUTURE-READY.md](FUTURE-READY.md))
 
 Logo and motto pairs for posters: **NEO BOING PLATINUM OS · Retrograde to the Future** (main); **RETROFUTURA · Upgraded Nostalgia** (Brass Works poster); **RETROFUTURA · Stari šmek, nova snaga** (Anarcho poster). Dijana stays the logo; on Brass Works posters she wears brass goggles.
 

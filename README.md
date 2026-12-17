@@ -5,6 +5,8 @@
 > **Ease of look, ease of feel, ease of work, and real fun.**
 >
 > *Retrograde to the Future.* · *Upgraded Nostalgia.*
+>
+> **Retro but future ready.**
 
 **English** · [Srpski](README.sr.md)
 
@@ -122,6 +124,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *The Martians are coming? Fine, we have a backup.*
 - *Don't panic. It's only an operating system.* (Douglas Adams)
 - *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
+- **Retro but future ready.** (adopted 16 December 2026: the classics' look and habits on a base that uses the newest chips when they are there, and works fine without them; advanced hardware plan: [docs/FUTURE-READY.md](docs/FUTURE-READY.md))
 
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
@@ -236,6 +239,7 @@ The **Brain** remembers and connects your projects, people, files and what you a
 | [docs/FEATURES.md](docs/FEATURES.md) | Everything the system does or plans, tagged [done], [next], [lite] or [concept] |
 | [docs/STATUS.md](docs/STATUS.md) | Milestones and progress |
 | [docs/BROWSER.md](docs/BROWSER.md) | The Browser in 1.0, 1.1 and 1.2 on one page: engines, search without AI, privacy, slogans, video script; added 12 December 2026 |
+| [docs/FUTURE-READY.md](docs/FUTURE-READY.md) | *Retro but future ready*: the motto, and advanced hardware (3D GUI, local Neural API, the Brain on a quiet chip, system offload, instructions per job) with the rule that everything works without it; proposed steps 832 to 840; added 16 December 2026 |
 | [docs/GAMES.md](docs/GAMES.md) | Games in Lite: own games, Arcade (MAME, DOSBox, ScummVM, RetroArch) and open-source games through Flatpak |
 | [docs/CREATIVE-APPS.md](docs/CREATIVE-APPS.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP and Inkscape), Album (gThumb); NeoFilm for pro video work (FFV1 master, ProRes or DNxHR proxies, AV1 delivery, hardware encoding, *Convert to…* by right-click), added 29 November 2026 |
 | [docs/MUSIC.md](docs/MUSIC.md) | HippoPlayer, qBittorrent, Hydrogen, a beatmaker, tracker exchange, the CD player, Sonic Weapon sound system |

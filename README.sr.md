@@ -5,6 +5,8 @@
 > **Lako za oko, lako za ruku, lako za rad, i prava zabava.**
 >
 > *Napred u prošlost.* · *Nadograđena nostalgija.*
+>
+> **Retro, ali spreman za budućnost.** (*Retro but future ready.*)
 
 [English](README.md) · **Srpski**
 
@@ -122,6 +124,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Marsovci dolaze? Neka, imamo rezervnu kopiju.*
 - *Bez panike. To je samo operativni sistem.* (Daglas Adams)
 - *Napred u prošlost.* · *Nadograđena nostalgija.* · *Premotaj. Razvij. Ubrzaj.* (podcelina Retrofutura, [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md))
+- **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026: izgled i navike klasika na osnovi koja koristi najnovije čipove kad ih ima, a radi i bez njih; plan za napredni hardver: [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md))
 
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
@@ -236,6 +239,7 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
 | [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
+| [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md) | *Retro, ali spreman za budućnost*: moto i napredni hardver (3D GUI, lokalni Neural API, Mozak na tihom čipu, sistemski offload, instrukcije po poslu) uz pravilo da sve radi i bez njega; predlog koraka 832 do 840; dodato 16. decembra 2026 |
 | [docs/GAMES.sr.md](docs/GAMES.sr.md) | Igre u Lite-u: naše igre, Arkada (MAME, DOSBox, ScummVM, RetroArch) i igre otvorenog koda preko Flatpaka |
 | [docs/CREATIVE-APPS.sr.md](docs/CREATIVE-APPS.sr.md) | NeoFilm (Kdenlive), NeoPhoto (GIMP i Inkscape), Album (gThumb); NeoFilm za profesionalni video (FFV1 original, ProRes ili DNxHR proksi, AV1 za objavu, hardversko kodiranje, *Konvertuj u…* desnim klikom), dodato 29. novembra 2026 |
 | [docs/MUSIC.sr.md](docs/MUSIC.sr.md) | HippoPlayer, qBittorrent, Hydrogen, beatmaker, razmena sa trekerom, CD plejer, zvučni sistem Sonic Weapon |
