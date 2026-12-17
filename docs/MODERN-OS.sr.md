@@ -90,6 +90,8 @@ Napomena o imenu: program za rezervne kopije se sada zove Vremeplov (ranije Čuv
 
 **Šta NBPOS uzima:** **Neo recept** (EN *Neo Recipe*), bez programskog jezika. Podešavanja › *Ponesi svoj Neo* zapiše jedan čitljiv tekstualni fajl: programi instalirani iz Riznice, tema, Traka, podešavanja iz `ENVARC:`-a, deljenja Kućnog servera, Gosti. Na novom PC-ju instaler (ili `RECIPE APPLY` u Neo DOS-u) ga pročita, pokaže plan rečenicama kao što instaler već radi i napravi isti Neo. Dokumenti putuju sa Vremeplovom, ne u receptu.
 
+Još od NixOS-a (17. decembar 2026): paketi po grupama, Riznica kao polica, generacije programa, *Probaj*, koraci 878 do 884, [NIXOS.sr.md](NIXOS.sr.md).
+
 *Inspirisano: NixOS (Elko Dolstra, 2003/2006), Fedora Kickstart (Red Hat, 1999), Apple Migration Assistant (2003).*
 
 ### Qubes OS (Invisible Things Lab, 2012)
