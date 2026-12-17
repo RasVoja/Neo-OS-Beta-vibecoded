@@ -79,6 +79,7 @@ The milestone ISO has a desk (GUI), Dijana living on it, and some basic programs
 | 229 to 232 | The Installer with a plan in words and undo, driver and firmware offers | Haiku Installer (2000s), fwupd (2015) | 10 pm | first slices done (11 December 2026): 229 `HWCHECK` (This computer), 230 `PART` (reads GPT and MBR), 231 `INSTALL PLAN` (a dry run with the undo record), 232 `DRIVERS` (offers, *Send this list*); the writing part done (11 December 2026, steps 674 to 683): `INSTALL DO <disk>` (the Neo partition, `\EFI\neo\`, the UEFI entry first), DH0: on the Neo partition (`neo.root`), the Neo loader starts the installed Neo and offers Windows, `INSTALL CHECK`, `INSTALL UNDO`, `DUALBOOT LIST`, `DUALBOOT WINDOWS`, `DUALBOOT FIRST`; tested in QEMU only; also 11 December 2026, steps 684 to 688: SATA disks (AHCI, read only, install target), `INSTALL DO WHOLE <disk>` (an empty disk only), `DUALBOOT KEEP ON` (Neo first again after Windows updates), `INSTALL UPDATE <disk>` (a newer stick refreshes the installed Neo in place, your files stay) |
 | **673** | **Dual boot with Windows and Linux, without F11** (the owner, 11 December 2026, for 1.0): Windows and Linux entries in Neo's GRUB menu, `DUALBOOT`, and `DUALBOOT SCRIPT` for Windows (`bcdedit`: Neo in the Windows boot menu with Secure Boot off, in the firmware list with *Restart into Neo* with Secure Boot on); see [INSTALLER.md](INSTALLER.md) | EasyBCD (2006), bcdedit (Windows Vista, 2007), Boot Camp (2006), rEFInd (2012) | 1.5 pm | first slice done (11 December 2026); **not yet tested on a real Windows 10 or 11 PC**; the full support (Neo kept first after Windows updates, one-click fix) at the end of 1.0 |
 | **757** | **Start menu like GRUB, no Windows in the Neo menu** (the owner, 12 December 2026): the Neo loader's start menu is a list with a light bar, Up, Down, Home, End and Enter, a 10 s count and a default entry (number keys kept); entries Neo, text only, self-test, restart through the BIOS, Windows, UEFI firmware settings; Neo menu › *Restart into Windows* replaced by *Restart the PC (through the BIOS)*; see [ADVANCED.md](ADVANCED.md) | GRUB 2 (GNU, 2009), rEFInd (2012), Amiga Early Startup Control (Kickstart 2.0, 1990) | 0.5 pm | done (16 December 2026), tested in QEMU; real PC [REAL-PC-TEST.md](REAL-PC-TEST.md) 4at |
+| **806** | **Start menu in the Neo look** (the owner, 16 December 2026: *"can it look a bit nicer than GRUB, a visually nicer menu in Neo style?"*): the Neo loader's start menu is drawn on the screen: a night-blue backdrop, Dijana's logo, the system's name, a rounded panel with every entry in English and in Serbian, a blue bar with Dijana's red scarf dot on the chosen entry, number badges, the default marked, the count as a bar that empties; **C** (or **K**) switches to the classic text menu of step 757 and back, remembered in the firmware (UEFI variable `NeoStartMenu`); `DUALBOOT MENU NEO\|CLASSIC\|SWITCH` in Neo DOS; menu bar › Neo › *Start menu look (Neo / classic)*; the classic menu shows by itself when the screen cannot be drawn on. x86_64 (the loader is UEFI x86_64); on ARM `DUALBOOT MENU` answers that it comes later | rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu (2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes (2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth (Linux, 2008) | 0.4 pm | done (16 December 2026), tested in QEMU (1280 x 800 and 1920 x 1080); real PC [REAL-PC-TEST.md](REAL-PC-TEST.md) 4av |
 | 168 to 173 | First everyday programs through Flatpak, with Lock rules | Flatpak (2015) | 8 pm | planned |
 | **443** | **Meter** with the same VRAM, RAM and DISK bars, and an animated **lightning bolt** that grows with the load of the processors and the graphics card (a calm still picture with *Reduced motion*) | MUI animated images and gauges (Amiga, 1990s, to be checked); Workbench memory gauge (Amiga, 1985) | 0.7 pm | done (11 December 2026): VRAM and DISK rows, the lightning |
 | 194 to 197 | Quill in three modes, export to HTML, PDF, EPUB | Dreamweaver (1997), YAM editor (Amiga, 1995) | 8 pm | planned |
@@ -623,13 +624,30 @@ An audit on 17 December 2026 found topics that had been talked about but had no 
 
 Serbian angle: the audio editor and the samples speak Serbian in Latin and Cyrillic, with shouts recorded in Serbian; the drum machine has a *kolo* and a *čoček* pattern (7/8, 9/8) beside the 4/4 rap and the one drop; *"Laku noć"* on shutdown follows the Yugonostalgia look's *"Kraj programa"*; the phone test means a Serbian tester with only a phone can still help.
 
+### Versions 1.0 and 1.1: packages by group, Treasury as a shelf, generations of programs (steps 878 to 884)
+
+The owner asked (17 December 2026) what else Neo can take from NixOS, and for an installer by bigger packs (programs, games, classroom) with one-click adding later, like on Steam; he adopted all seven proposals the same day (*"Yes, all"*). Full text, what we already have (Neo Recipe 358, 277 and 278, Renewal A/B, Starter Pack 244) and what we do not take: [NIXOS.md](NIXOS.md). Documentation only, nothing is coded; everything goes into programs Neo already has.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 878 | **Installer screen *What to install***: groups Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop with sizes; *Lite*, *Everything*, *My choice*; same groups as the Starter Pack (244). `INSTALL GROUPS` | NixOS (2003/2006); MorphOS Chrysalis | 1 pm | planned for 1.0, with the Installer |
+| 879 | **Treasury as a shelf**: *Installed* or *Add*, *Add* and *Remove* in one click, background downloads with the look's progress bar, clean removal, packs without the internet from USB or the ISO | Steam library (Valve, 2003) | 2 pm | planned for 1.0 |
+| 880 | **Generations of programs**: every Treasury change is a numbered generation in a content store; *Restart › Start the previous generation* and the boot menu; `GEN LIST`, `GEN BACK`, `GEN CLEAN`; `SYS:` stays A/B | Nix generations (Eelco Dolstra, 2003); Fedora Silverblue (2018) | 3 pm | planned for 1.1 |
+| 881 | **The Recipe as a live file** `ENV:Neo.recipe`: plan in sentences, *Apply* = new generation; **classroom recipe** on a USB stick for 30 PCs | NixOS `configuration.nix` (2006) | 1.5 pm | planned for 1.1 |
+| 882 | **Two versions of one program side by side**, *Back to the previous version* per program | Nix store (2003) | 1 pm | planned for 1.1 |
+| 883 | **Try it**: run without installing, gone after a restart; `TRY` (SR `PROBAJ`) | `nix-shell`, `nix run` (Nix) | 1 pm | planned for 1.1 |
+| 884 | **System state** in the System map (779): current generation and what differs from the Recipe | NixOS rebuild diff | 0.5 pm | planned for 1.1 |
+| | **Steps 878 to 884** | | **10 pm**: 1.0 = 3; 1.1 = 7 | |
+
+Serbian angle: the Classroom group follows the primary school informatics curriculum (grades 5 to 8); a classroom recipe on a USB stick for schools with slow internet; group names in Cyrillic and Latin; the Galaksija on the Retro shelf.
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
 
 | Version | Planned steps with a number | Agreed items without a step yet (rough estimate) | About in all | Next to 1.0 |
 | --- | --- | --- | --- | --- |
-| **1.0** | about 690 pm (steps in groups 1 to 5 with 754 to 756, the last group, 626 to 634, 708 to 711, 751 to 753 with 721 moved into 1.0, 723 to 727, 729, 733, 734, camera 738 to 742: 4.5 pm, MorphOS 3.x and BasicWorks 759 to 765, 768 to 773, 776, 777: 18 pm, upstream add-ons 787: 1.5 pm, test box 811 and Neo DOS commands 814 moved from 1.2: 2 pm, DreamCatcher Notes 821: 1.5 pm) | the base system of the 1.0 estimate: Genode on seL4, drivers, the Linux box, translations, tests (the 5 350 pm of the specification already holds most planned steps) | **about 5 520 pm** (5 350 + about 170 pm of steps added later) | 100 % |
+| **1.0** | about 690 pm (steps in groups 1 to 5 with 754 to 756, 806 start menu in the Neo look: 0.4 (done 16 December 2026), the last group, 626 to 634, 708 to 711, 751 to 753 with 721 moved into 1.0, 723 to 727, 729, 733, 734, camera 738 to 742: 4.5 pm, MorphOS 3.x and BasicWorks 759 to 765, 768 to 773, 776, 777: 18 pm, upstream add-ons 787: 1.5 pm, test box 811 and Neo DOS commands 814 moved from 1.2: 2 pm, DreamCatcher Notes 821: 1.5 pm) | the base system of the 1.0 estimate: Genode on seL4, drivers, the Linux box, translations, tests (the 5 350 pm of the specification already holds most planned steps) | **about 5 520 pm** (5 350 + about 170 pm of steps added later) | 100 % |
 | **1.1** | about 153 pm (635 to 654: 41, 658 to 662: 12, 704 to 707: 9.4, 730 to 732: 6, 735 and 736: 7.5, games 566 to 571: 24, camera and school 743 to 747: 7.5, minus 1 pm from step 639, MorphOS ideas 766, 767, 774, 775, 778, 786: 16.5, patches upstream 788: 2, Brain 816 to 831 without 821 and 828: 28.5) + step 728 native look 25 to 48 pm | Office (own Quill with ODT and DOCX is now step 766; the full native office over LibreOfficeKit about 92 pm), Language, Application and Theme SDK (16 to 30), Android room (4 to 8), user profiles (4 to 6), Pro editions on ArtCraft (6 to 12), Neo's own games (not estimated) | **about 170 to 300 pm** | **about 3 to 5.5 %** of 1.0 |
 | **1.2** | about 79 pm (663 to 667: 14, 668 to 672: 11, 692 to 695: 10.5, 712 to 722 without 721: 14, 737: 4, 750: 9.5, AROS, testers, developers and bilingual BASIC 807 to 810, 812, 813, 815: 13, Brain 825 part and 828: 3) | Live language switching (3 to 5), Neo Studio, Cut and Broadcast (20 to 40), Neo Revive (5 to 10), ReactOS box (5 to 10), Lite on phones (15 to 30), export to Android and iOS (10 to 20), Gecko and Chromium next to WebKit (8 to 15), Steam menu entry (0.5 to 1) | **about 143 to 208 pm** | **about 2.5 to 4 %** of 1.0 |
 
@@ -645,12 +663,15 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 17 December 2026 (steps 867 to 877, topics that had no step and the Voyager homage):** 1.0 grows by **3.75 pm** (867 core, 868, 875, 876), 1.1 by **20.5 pm** (867 smart tools, 869 to 872, 874, 877) and 1.2 by **1.5 pm** (873). The Android room moves from *Agreed items without a step* (4 to 8 pm) to step 874 (6 pm), so 1.1 really grows by about 14.5 pm. The table above does not include them yet; the percentages barely move.
 
+**Added on 17 December 2026 (steps 878 to 884, [NIXOS.md](NIXOS.md)):** 1.0 grows by **3 pm** (878, 879) and 1.1 by **7 pm** (880 to 884). The table above does not include them yet; the percentages barely move.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| Steam library | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 wizards | Amiga, Windows | 1992, 1995 | 852 to 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 to 858 | 6 (1.1) |
 | dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 to 861 | 5 |
@@ -729,7 +750,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | HexOS | Eshtek | 2024 | 356 | 5 |
 | AnyVM | | 2020s | 357 | 5 |
 | MINIX 3, Redox, Theseus | | 2005, 2015, 2020 | 358 | 5 |
-| NixOS | | 2003 | 358 | 5 |
+| NixOS | | 2003 | 358, 878 to 884 | 5, 6 (1.1) |
 | Qubes OS | | 2012 | 359 | 5 |
 | Fuchsia | Google | 2016 | 359 | 5 |
 | Dreamweaver, MetalWeb, RocketCake | | 1997, 2000s | 194 to 197 | 2 |

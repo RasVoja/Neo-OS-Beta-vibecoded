@@ -79,6 +79,7 @@ ISO za prekretnicu ima sto (GUI), Dijanu koja na njemu živi i nekoliko osnovnih
 | 229 do 232 | Instalater sa planom rečima i poništavanjem, ponuda drajvera i firmvera | Haiku Installer (2000-te), fwupd (2015) | 10 č-m | prvi delovi urađeni (11. decembar 2026): 229 `HWCHECK` (Ovaj računar), 230 `PART` (čita GPT i MBR), 231 `INSTALL PLAN` (proba sa zapisom za vraćanje), 232 `DRIVERS` (ponude, *Pošalji ovaj spisak*); deo koji piše urađen (11. decembar 2026, koraci 674 do 683): `INSTALL DO <disk>` (Neo particija, `\EFI\neo\`, UEFI stavka prva), DH0: na Neo particiji (`neo.root`), Neo loader pokreće instalirani Neo i nudi Windows, `INSTALL CHECK`, `INSTALL UNDO`, `DUALBOOT LIST`, `DUALBOOT WINDOWS`, `DUALBOOT FIRST`; provereno samo u QEMU; takođe 11. decembar 2026, koraci 684 do 688: SATA diskovi (AHCI, samo čitanje, cilj instalacije), `INSTALL DO WHOLE <disk>` (samo prazan disk), `DUALBOOT KEEP ON` (Neo opet prvi posle Windows update-a), `INSTALL UPDATE <disk>` (noviji stik osvežava instalirani Neo u mestu, tvoji fajlovi ostaju) |
 | **673** | **Dual boot sa Windowsom i Linuxom, bez F11** (vlasnik, 11. decembar 2026, za 1.0): stavke Windows i Linux u Neo GRUB meniju, `DUALBOOT` i `DUALBOOT SCRIPT` za Windows (`bcdedit`: Neo u Windows boot meniju kad je Secure Boot isključen, u firmverovom spisku sa *Restartuj u Neo* kad je uključen); vidi [INSTALLER.sr.md](INSTALLER.sr.md) | EasyBCD (2006), bcdedit (Windows Vista, 2007), Boot Camp (2006), rEFInd (2012) | 1,5 č-m | prvi deo urađen (11. decembar 2026); **još nije provereno na pravom računaru sa Windowsom 10 ili 11**; puna podrška (Neo ostaje prvi posle Windows ažuriranja, popravka jednim klikom) na kraju 1.0 |
 | **757** | **Meni za start kao GRUB, bez Windows-a u Neo meniju** (vlasnik, 12. decembar 2026): meni za start Neo loader-a je spisak sa svetlom trakom, strelicama gore i dole, Home, End i Enterom, odbrojavanjem 10 s i podrazumevanom stavkom (tasteri sa brojevima ostaju); stavke Neo, samo tekst, samoprovera, restart kroz BIOS, Windows, UEFI podešavanja firmvera; Neo meni › *Restartuj u Windows* zamenjen sa *Restartuj računar (kroz BIOS)*; vidi [ADVANCED.sr.md](ADVANCED.sr.md) | GRUB 2 (GNU, 2009), rEFInd (2012), Amiga Early Startup Control (Kickstart 2.0, 1990) | 0,5 č-m | urađeno (16. decembar 2026), testirano u QEMU; pravi računar [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4at |
+| **806** | **Meni za start u Neo izgledu** (vlasnik, 16. decembar 2026: *"Da li ovo može da izgleda malo lepše od GRUB-a, recimo vizuelno lepši meni u Neo stilu?"*): meni za start Neo loader-a se crta na ekranu: noćnoplava pozadina, Dijanin logo, ime sistema, zaobljen panel sa svakom stavkom na engleskom i na srpskom, plava traka sa crvenom tačkom Dijaninog šala na izabranoj stavci, brojevi u pločicama, označena podrazumevana stavka, odbrojavanje kao traka koja se prazni; **K** (ili **C**) prebacuje na klasičan tekstualni meni iz koraka 757 i nazad, a izbor se pamti u firmveru (UEFI promenljiva `NeoStartMenu`); `DUALBOOT MENU NEO\|CLASSIC\|SWITCH` (ili `MENI NEO\|KLASICNI\|PREBACI`) u Neo DOS-u; traka menija › Neo › *Izgled menija za start (Neo / klasičan)*; klasičan meni se sam pojavi kad se po ekranu ne može crtati. x86_64 (loader je UEFI x86_64); na ARM-u `DUALBOOT MENU` kaže da dolazi kasnije | rEFInd (Roderick W. Smith, UEFI, 2012), Haiku boot menu (2009), Apple Startup Manager (Intel Macs, 2006), GRUB 2 gfxmenu themes (2009), AmigaOS Early Startup Control (Kickstart 2.0, 1990), Plymouth (Linux, 2008) | 0,4 č-m | urađeno (16. decembar 2026), testirano u QEMU (1280 x 800 i 1920 x 1080); pravi računar [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4av |
 | 168 do 173 | Prvi svakodnevni programi preko Flatpak-a, sa pravilima Brave | Flatpak (2015) | 8 č-m | planirano |
 | **443** | **Merač** sa istim trakama VRAM, RAM i DISK, i animiranom **munjom** koja raste sa opterećenjem procesora i grafičke kartice (mirna slika kad je uključeno *Smanjeno kretanje*) | MUI animirane slike i merači (Amiga, 1990-te, treba proveriti); merač memorije u Workbench-u (Amiga, 1985) | 0,7 č-m | urađeno (11. decembar 2026): trake VRAM i DISK, munja |
 | 194 do 197 | Pero u tri režima, izvoz u HTML, PDF, EPUB | Dreamweaver (1997), YAM uređivač (Amiga, 1995) | 8 č-m | planirano |
@@ -623,13 +624,30 @@ Provera 17. decembra 2026 našla je teme o kojima se pričalo, a nisu imale kora
 
 Srpski aspekt: audio urednik i semplovi govore srpski latinicom i ćirilicom, sa uzvicima snimljenim na srpskom; ritam mašina ima obrasce *kolo* i *čoček* (7/8, 9/8) pored 4/4 repa i one drop ritma; *„Laku noć”* pri gašenju prati *„Kraj programa”* iz izgleda Jugonostalgija; test na telefonu znači da i srpski tester koji ima samo telefon može da pomogne.
 
+### Verzije 1.0 i 1.1: paketi po grupama, Riznica kao polica, generacije programa (koraci 878 do 884)
+
+Vlasnik je pitao (17. decembar 2026) šta Neo još može da preuzme od NixOS-a, i tražio instaler po većim paketima (programi, igre, učionica) sa kasnijim dodavanjem na klik, kao na Steamu; istog dana je usvojio svih sedam predloga (*„Da, hoću sve“*). Ceo tekst, šta već imamo (Neo recept 358, 277 i 278, Obnova A/B, Starter Pack 244) i šta ne uzimamo: [NIXOS.sr.md](NIXOS.sr.md). Samo dokumentacija, ništa nije kodirano; sve ide u programe koje Neo već ima.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 878 | **Ekran instalera *Šta da instaliram***: grupe Osnovno, Kancelarija, Učionica, Stvaralaštvo, Igre, Retro i Arkada, Muzika, Razvoj sa veličinama; *Lite*, *Sve*, *Po mom izboru*; iste grupe kao Starter Pack (244). `INSTALL GROUPS` | NixOS (2003/2006); MorphOS Chrysalis | 1 č-m | planirano za 1.0, uz Instaler |
+| 879 | **Riznica kao polica**: *Instalirano* ili *Dodaj*, *Dodaj* i *Ukloni* jednim klikom, preuzimanje u pozadini sa progress barom izgleda, čisto uklanjanje, paketi bez interneta sa USB-a ili ISO-a | Steam biblioteka (Valve, 2003) | 2 č-m | planirano za 1.0 |
+| 880 | **Generacije programa**: svaka promena u Riznici je numerisana generacija u skladištu sadržaja; *Restart › Pokreni prethodnu generaciju* i meni pri startu; `GEN LIST`, `GEN BACK`, `GEN CLEAN`; `SYS:` ostaje A/B | Nix generacije (Eelco Dolstra, 2003); Fedora Silverblue (2018) | 3 č-m | planirano za 1.1 |
+| 881 | **Recept kao živ fajl** `ENV:Neo.recipe`: plan rečenicama, *Primeni* = nova generacija; **recept za učionicu** na USB stiku za 30 računara | NixOS `configuration.nix` (2006) | 1,5 č-m | planirano za 1.1 |
+| 882 | **Dve verzije istog programa jedna uz drugu**, *Vrati prethodnu verziju* po programu | Nix store (2003) | 1 č-m | planirano za 1.1 |
+| 883 | **Probaj**: pokreni bez instaliranja, nestaje posle restarta; `PROBAJ` (EN `TRY`) | `nix-shell`, `nix run` (Nix) | 1 č-m | planirano za 1.1 |
+| 884 | **Stanje sistema** u Mapi sistema (779): trenutna generacija i šta se razlikuje od Recepta | razlika posle NixOS rebuild-a | 0,5 č-m | planirano za 1.1 |
+| | **Koraci 878 do 884** | | **10 č-m**: 1.0 = 3; 1.1 = 7 | |
+
+Srpski ugao: grupa Učionica prati nastavni plan informatike u osnovnoj školi (5. do 8. razred); recept za učionicu na USB stiku za škole sa sporim internetom; imena grupa na ćirilici i latinici; Galaksija na Retro polici.
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
 
 | Verzija | Planirani koraci sa brojem | Dogovorene stavke još bez koraka (gruba procena) | Ukupno oko | U odnosu na 1.0 |
 | --- | --- | --- | --- | --- |
-| **1.0** | oko 690 č-m (koraci u grupama 1 do 5 sa 754 do 756, poslednja grupa, 626 do 634, 708 do 711, 751 do 753 sa 721 premeštenim u 1.0, 723 do 727, 729, 733, 734, kamera 738 do 742: 4,5 č-m, MorphOS 3.x i BasicWorks 759 do 765, 768 do 773, 776, 777: 18 č-m, upstream dodaci 787: 1,5 č-m, test kutija 811 i Neo DOS komande 814 premeštene iz 1.2: 2 č-m, DreamCatcher Beleške 821: 1,5 č-m) | osnovni sistem iz procene za 1.0: Genode na seL4, drajveri, Linux kutija, prevodi, testovi (5 350 č-m specifikacije već drži većinu planiranih koraka) | **oko 5 520 č-m** (5 350 + oko 170 č-m kasnije dodatih koraka) | 100 % |
+| **1.0** | oko 690 č-m (koraci u grupama 1 do 5 sa 754 do 756, 806 meni za start u Neo izgledu: 0,4 (urađeno 16. decembra 2026), poslednja grupa, 626 do 634, 708 do 711, 751 do 753 sa 721 premeštenim u 1.0, 723 do 727, 729, 733, 734, kamera 738 do 742: 4,5 č-m, MorphOS 3.x i BasicWorks 759 do 765, 768 do 773, 776, 777: 18 č-m, upstream dodaci 787: 1,5 č-m, test kutija 811 i Neo DOS komande 814 premeštene iz 1.2: 2 č-m, DreamCatcher Beleške 821: 1,5 č-m) | osnovni sistem iz procene za 1.0: Genode na seL4, drajveri, Linux kutija, prevodi, testovi (5 350 č-m specifikacije već drži većinu planiranih koraka) | **oko 5 520 č-m** (5 350 + oko 170 č-m kasnije dodatih koraka) | 100 % |
 | **1.1** | oko 153 č-m (635 do 654: 41, 658 do 662: 12, 704 do 707: 9,4, 730 do 732: 6, 735 i 736: 7,5, igre 566 do 571: 24, kamera i škola 743 do 747: 7,5, minus 1 č-m iz koraka 639, MorphOS ideje 766, 767, 774, 775, 778, 786: 16,5, zakrpe upstream-u 788: 2, Mozak 816 do 831 bez 821 i 828: 28,5) + korak 728 nativni izgled 25 do 48 č-m | Office (naš Quill sa ODT i DOCX je sada korak 766; pun nativni office nad LibreOfficeKit-om oko 92 č-m), Language, Application i Theme SDK (16 do 30), Android soba (4 do 8), profili korisnika (4 do 6), Pro izdanja na ArtCraft-u (6 do 12), sopstvene Neo igre (nije procenjeno) | **oko 170 do 300 č-m** | **oko 3 do 5,5 %** od 1.0 |
 | **1.2** | oko 79 č-m (663 do 667: 14, 668 do 672: 11, 692 do 695: 10,5, 712 do 722 bez 721: 14, 737: 4, 750: 9,5, AROS, testeri, developeri i dvojezični BASIC 807 do 810, 812, 813, 815: 13, Mozak 825 deo i 828: 3) | Promena jezika uživo (3 do 5), Neo Studio, Cut i Broadcast (20 do 40), Neo Oživi (5 do 10), ReactOS kutija (5 do 10), Lite na telefonima (15 do 30), izvoz za Android i iOS (10 do 20), Gecko i Chromium uz WebKit (8 do 15), Steam stavka u meniju (0,5 do 1) | **oko 143 do 208 č-m** | **oko 2,5 do 4 %** od 1.0 |
 
@@ -645,12 +663,15 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 867 do 877, teme koje nisu imale korak i omaž Voyager-u):** 1.0 raste za **3,75 č-m** (jezgro 867, 868, 875, 876), 1.1 za **20,5 č-m** (pametni alati 867, 869 do 872, 874, 877), a 1.2 za **1,5 č-m** (873). Android soba prelazi iz *Dogovorenih stavki bez koraka* (4 do 8 č-m) u korak 874 (6 č-m), pa 1.1 stvarno raste za oko 14,5 č-m. Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
+**Dodato 17. decembra 2026 (koraci 878 do 884, [NIXOS.sr.md](NIXOS.sr.md)):** 1.0 raste za **3 č-m** (878, 879), a 1.1 za **7 č-m** (880 do 884). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Steam biblioteka | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 čarobnjaci | Amiga, Windows | 1992, 1995 | 852 do 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 do 858 | 6 (1.1) |
 | dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 do 861 | 5 |
@@ -729,7 +750,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | HexOS | Eshtek | 2024 | 356 | 5 |
 | AnyVM | | 2020-te | 357 | 5 |
 | MINIX 3, Redox, Theseus | | 2005, 2015, 2020 | 358 | 5 |
-| NixOS | | 2003 | 358 | 5 |
+| NixOS | | 2003 | 358, 878 do 884 | 5, 6 (1.1) |
 | Qubes OS | | 2012 | 359 | 5 |
 | Fuchsia | Google | 2016 | 359 | 5 |
 | Dreamweaver, MetalWeb, RocketCake | | 1997, 2000-te | 194 do 197 | 2 |

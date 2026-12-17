@@ -1160,6 +1160,59 @@ pub fn dualboot(shell: &Shell, arg: &str) {
         restart_into_windows();
         return;
     }
+    // DUALBOOT MENU [NEO|CLASSIC|SWITCH] (step 806): the look of the Neo
+    // loader's start menu, kept in the firmware (UEFI variable NeoStartMenu).
+    let mut mw = a.split_whitespace();
+    if mw.next().is_some_and(|x| x.eq_ignore_ascii_case("menu") || x.eq_ignore_ascii_case("meni")) {
+        let w = mw.next().unwrap_or("");
+        let want: &[u8] = if w.eq_ignore_ascii_case("neo") {
+            b"menu neo"
+        } else if w.eq_ignore_ascii_case("classic") || w.eq_ignore_ascii_case("klasicni") {
+            b"menu classic"
+        } else if w.eq_ignore_ascii_case("switch") || w.eq_ignore_ascii_case("prebaci") {
+            b"menu switch"
+        } else if w.is_empty() {
+            b"menu"
+        } else {
+            println!("DUALBOOT MENU NEO | CLASSIC | SWITCH  (MENI NEO | KLASICNI | PREBACI)");
+            return;
+        };
+        let mut buf = [0u8; 256];
+        buf[..want.len()].copy_from_slice(want);
+        let text = hw_text(neo_rt::HW_BOOT_WINDOWS, &mut buf);
+        match text.trim().strip_prefix("menu ") {
+            Some(look) => {
+                let neo = look == "neo";
+                println!(
+                    "{} {}",
+                    tr("Meni za start:", "Start menu:"),
+                    if neo {
+                        tr(
+                            "Neo izgled (Dijana, Neo boje; taster K u meniju daje klasičan).",
+                            "Neo look (Dijana, Neo colours; the C key in the menu gives the classic one).",
+                        )
+                    } else {
+                        tr(
+                            "klasičan, tekst kao GRUB (taster K u meniju vraća Neo izgled).",
+                            "classic, text like GRUB (the C key in the menu brings the Neo look back).",
+                        )
+                    }
+                    .as_str()
+                );
+                if w.is_empty() {
+                    println!("DUALBOOT MENU NEO | CLASSIC | SWITCH");
+                } else {
+                    println!("{}", tr("Vidi se pri sledećem startu.", "It shows at the next start."));
+                }
+            }
+            None => println!(
+                "{} {}",
+                tr("Izgled menija nije promenjen:", "The menu's look was not changed:"),
+                text.trim().strip_prefix("error ").unwrap_or(text.trim())
+            ),
+        }
+        return;
+    }
     // DUALBOOT KEEP [ON|OFF] (step 687): Neo stays first after Windows
     // updates. Kept in ENVARC:dualboot; checked at every start.
     let mut kw = a.split_whitespace();

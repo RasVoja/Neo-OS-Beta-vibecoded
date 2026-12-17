@@ -605,6 +605,24 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4av. Meni za start u Neo izgledu (16. decembar 2026, korak 806)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Uključi računar (Neo prvi) i sačekaj | Meni za start u Neo izgledu: noćnoplav ekran, Dijanin logo, *Neo Boing Platinum OS*, zaobljen panel sa stavkama na engleskom i srpskom, plava traka na prvoj sa crvenom tačkom, ispod panela traka koja se prazni, *Starts in N s · Kreće za N s*; posle 10 s kreće Neo; slika |
+| 2 | Restartuj, pritisni dva puta **strelicu dole**, pa jednom **gore** | Plava traka prati; *Count stopped · Odbrojavanje stalo* |
+| 3 | Pritisni **K** | Klasičan tekstualni meni iz 4at, na istoj stavci; slika |
+| 4 | Restartuj i sačekaj | Opet klasičan meni (izbor je zapamćen) |
+| 5 | Pritisni **C** | Opet Neo izgled; **Enter** na prvoj stavci, kreće Neo |
+| 6 | U Neu: traka menija › Neo › *Izgled menija za start (Neo / klasičan)* | Neo DOS: *Meni za start: klasičan ...* i *Vidi se pri sledećem startu.* |
+| 7 | Traka menija › Neo › *Restartuj računar (kroz BIOS)* | Pojavi se klasičan meni; **C** vraća Neo izgled |
+| 8 | U Neo DOS-u: `DUALBOOT MENU` | *Meni za start: Neo izgled ...* |
+| 9 | Da li je u Neo izgledu nešto odsečeno ili mutno na 1920 x 1080? | Zapiši uz sliku |
+
+Isto kao spisak: 1) Neo izgled i traka odbrojavanja (slika); 2) strelice pomeraju traku, odbrojavanje staje; 3) K daje klasičan meni (slika); 4) klasičan meni ostaje posle restarta; 5) C vraća Neo izgled; 6) stavka Neo menija menja izgled; 7) sledeći start pokazuje klasičan meni; 8) `DUALBOOT MENU` kaže izgled; 9) ništa odsečeno na 1920 x 1080.
+
 ## 4au. Reči za prevod: tvoja odluka (16. decembar 2026, korak 758)
 
 Devet srpskih reči iz [TRANSLATION-REVIEW.sr.md](TRANSLATION-REVIEW.sr.md) koje čekaju tvoju odluku. Ništa nije promenjeno: pogledaj reč u Neo-u i u kolonu Rezultat upiši šta da ostane ili šta da bude. Radi u bilo kom ISO-u od S-165 dalje, sa jezikom `sr`. Traje oko 10 minuta. Prečice su već odlučene (16. decembar 2026): Win+L ostaje za izglede, zaključavanje ekrana je Win+Shift+L.

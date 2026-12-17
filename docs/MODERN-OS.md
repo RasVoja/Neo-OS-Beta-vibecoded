@@ -88,6 +88,8 @@ Everything taken from here is **[lite]**: software only, on ordinary x86_64 and 
 
 **What NBPOS takes:** **Neo Recipe** (SR: *Recept*), without the programming language. Settings › *Take my Neo with me* writes one readable text file: installed programs from Treasury, theme, Bar, `ENVARC:` settings, Home Server shares, Guests. On a new PC the installer (or `RECIPE APPLY` in Neo DOS) reads it, shows the plan in sentences like the installer already does, and builds the same Neo. Documents travel with Time Traveller, not in the recipe.
 
+More from NixOS (17 December 2026): packages by group, Treasury as a shelf, generations of programs, *Try it*, steps 878 to 884, [NIXOS.md](NIXOS.md).
+
 *Inspired by: NixOS (Eelco Dolstra, 2003/2006), Fedora Kickstart (Red Hat, 1999), Apple Migration Assistant (2003).*
 
 ### Qubes OS (Invisible Things Lab, 2012)
