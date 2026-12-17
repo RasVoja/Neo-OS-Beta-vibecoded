@@ -536,6 +536,31 @@ The owner said *"Excellent, build it into the OS"* (16 December 2026). Full desc
 
 Serbian angle: the Brain speaks and remembers Latin and Cyrillic; a calendar of Serbian Orthodox and state holidays as ICS also goes to the phone; NeoGenie has examples from the Serbian school curriculum; *Tesla mode* in 3D: "see the machine before you build it".
 
+### Versions 1.0 and 1.1: Neo Guide (wizards) and shared libraries (steps 852 to 866)
+
+The owner asked (16 December 2026) about wizards *"but not just for lamers"* and about shared libraries, and adopted everything on the card (17 December 2026, *"Yes, all"*). Full description, what we already have and the answer on whether libraries save memory: [WIZARDS.md](WIZARDS.md). Documentation only, nothing is coded. The Guide is not a new app: the `neo-guide.library` engine and a readable `.guide` file are used by existing programs (the Installer first, 229 to 232). Until the move to Genode the libraries are written "library-shaped" (same API, linked statically) and become real `.library` files after it (decision B of 11 December), so nothing duplicates the Neo BOOPSI decision.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 852 | **Guide engine** `neo-guide.library` (alias `wizard.library`): one look for all guides (steps, Back and Next, input checks, live Cyrillic and Latin through Neo BOOPSI layout); **Tools › Guides…** in every program, a *Guide me* button in each Prefs hub; the Installer moves onto the engine. Neo DOS `WIZARD <name>` (SR `VODIC`) | Amiga Installer (Sylvan Technical Arts and Commodore, AmigaOS 2.1, 1992); wizards (Microsoft, Windows 95, 1995) | 1 pm | planned for 1.0, with the Installer |
+| 853 | **Three levels, one guide**: *Guide me*, *Ask only what matters*, *Expert* (everything on one page as a form); kept in `ENVARC:`. `WIZARD wifi LEVEL=EXPERT` | Installer levels Novice, Average, Expert (Amiga, 1992) | 0.5 pm | planned for 1.0 |
+| 854 | **Dry run and plan in sentences** in every guide: a *Try* button beside *Finish*; generalises `INSTALL PLAN` (231). `WIZARD … PRETEND` | Installer "Pretend to install" (Amiga, 1992) | 0.5 pm | planned for 1.0 |
+| 855 | **Show as script and answers in advance**: *Show as Neo DOS* at the end; *Save answers* to an `.answers` file, so the same guide runs with no questions on many PCs. `WIZARD … ANSWERS=<file>` | Installer log (Amiga, 1992); unattend file (Microsoft, Windows, 1995 on); Script button (Microsoft, SQL Server Management Studio, 2005) | 1 pm | planned for 1.0 |
+| 856 | **Invisible wizard**: before each step it asks `neo-hw` and ENV, skips what it knows and shows it greyed ("Already known: …"); if it knows everything, the guide is just a confirmation | Setup Assistant (Apple, Mac OS X, 2001) | 1 pm | planned for 1.1 |
+| 857 | **Resume and undo**: a guide survives a restart (state saving, 697) and keeps an undo record like the Installer. `WIZARD RESUME`, `WIZARD UNDO` | our Installer (232); Time Machine (Apple, Mac OS X, 2007) | 0.75 pm | planned for 1.1 |
+| 858 | **A guide from what I did**: a *Save as guide* button in *Watch me* (240). `WIZARD MAKE FROM=<recording>` | Automator (Apple, Mac OS X, 2005) | 0.75 pm | planned for 1.1 |
+| 859 | **`neo-dos.library`** (alias `dos.library`): template arguments, assigns, paths, `#?` and the same error messages for every program | dos.library (AmigaOS 1.0, 1985; ReadArgs in 2.0, 1990) | 1.25 pm | planned for 1.0 |
+| 860 | **`neo-hw.library`** (alias `hardware.library`): one live device list with changes (USB, Wi-Fi, screen); `HWCHECK` (229) and `sensors.library` (778) become parts of it; Prefs › Devices. Neo DOS `HW LIST`, `HW WATCH` | expansion.library (Amiga, 1985); IOKit (Apple, Mac OS X, 2001); udev (Linux, 2003) | 1.25 pm | planned for 1.0 |
+| 861 | **`LIBSTAT` and Prefs › Libraries**: which library, version, how many programs use it and how much memory it shares; measures the gain instead of assuming it | Avail and Version (AmigaDOS, 1985) | 0.5 pm | planned for 1.0 |
+| 862 | **`neo-look.library`** (alias `theme.library`): colours, theme sounds, resident, progress bar and effects by GPU class through one API; the Theme SDK (1.1) sits on it | MUI Prefs (Amiga, 1993); Kaleidoscope (Mac, 1997) | 1.5 pm | planned for 1.1 |
+| 863 | **`neo-locale.library`** (alias `locale.library`): catalogs, Cyrillic and Latin, grammatical cases, dates; the Language SDK (1.1) sits on it | locale.library (AmigaOS 2.1, 1992) | 1.25 pm | planned for 1.1 |
+| 864 | **`neo-lux.library`** (alias `rexxsyslib.library`): a program declares its actions (name, parameters, SR and EN description), and Neo DOS, Neo BASIC, the Guide and Task (791) call them the same way; over the Lux ports (239) | ARexx ports (William Hawes, Amiga, 1987); App Intents (Apple, iOS, 2022) | 1.25 pm | planned for 1.1 |
+| 865 | **`neo-basic.library`** (alias `neobasic.library`): embedded Neo BASIC, so any program can have macros | rexxsyslib.library (ARexx, Amiga, 1987); VBA (Microsoft, 1993) | 2 pm | planned for 1.1 |
+| 866 | **Catalogs from the GUI file and a window editor** (addition to option D, Application SDK): `.neoui` and `.guide` generate SR Latin, SR Cyrillic and EN catalogs; a window editor with preview inside an existing program (Neo BASIC IDE), not a new app | wizard.library and StormWizard (HAAGE & PARTNER, Amiga, 1996 to 1998) | 2 pm | planned for 1.1 |
+| | **Steps 852 to 866** | | **16.5 pm**: 1.0 = 6; 1.1 = 10.5 | |
+
+Serbian angle: Dijana leads through the steps in Serbian, Latin or Cyrillic; a Serbian school sets up a whole classroom with one answers file, no commands needed; a grandchild turns a *Watch me* recording into a guide for grandma, "How to send a photo".
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
@@ -552,12 +577,19 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 16 December 2026 (steps 789 to 805, [TASK-3D.md](TASK-3D.md)):** 1.0 grows by **2 pm** (789, 790), 1.1 by **20.5 pm** (791 to 793, 795 to 798, 801, 802, 805) and 1.2 by **15.5 pm** (794, 799, 800, 803, 804). The table above does not include them yet; the percentages hardly move (1.1 stays within about 3 to 5.5 %, 1.2 within about 2.5 to 3.5 % of 1.0).
 
+**Added on 17 December 2026 (steps 852 to 866, [WIZARDS.md](WIZARDS.md)):** 1.0 grows by **6 pm** (852 to 855, 859 to 861) and 1.1 by **10.5 pm** (856 to 858, 862 to 866). The table above does not include them yet; the percentages barely move.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| Amiga Installer, Windows 95 wizards | Amiga, Windows | 1992, 1995 | 852 to 855 | 5 |
+| Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 to 858 | 6 (1.1) |
+| dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 to 861 | 5 |
+| locale.library, MUI Prefs, ARexx, App Intents, VBA | Amiga, iOS, Windows | 1987 to 2022 | 862 to 865 | 6 (1.1) |
+| wizard.library, StormWizard | Amiga (HAAGE & PARTNER) | 1996 to 1998 | 866 | 6 (1.1) |
 | AmigaOS Exec, tasks and messages | Amiga | 1985 | threads on every processor, 206, 268 to 269 | 1, 2, 5 |
 | Ctrl+Amiga+Amiga reset | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |
