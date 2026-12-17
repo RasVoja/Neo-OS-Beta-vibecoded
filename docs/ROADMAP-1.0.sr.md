@@ -4,6 +4,8 @@
 
 Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene inspiracije OS-a u roadmapu.”* Od 18. novembra 2026. na mnogo strana isplanirano je više od 230 koraka kodiranja (138 do 443), svaki iz jedne inspiracije. Ova strana ih stavlja u **jedan redosled rada** za Neo Boing Platinum OS Lite 1.0, sa procenom u čovek-mesecima (č-m) i stanjem za svaku grupu. Spiskovi koraka na drugim stranama ostaju kakvi jesu; ova strana samo kaže **šta ide prvo**.
 
+**Tri parole koje kažu kuda put vodi** (usvojene za promociju, 17. decembra 2026): *Retro izgled, lokalni mozak.* · *Asistent radi na tvom računaru. Offline.* · *Retro, ali spreman za budućnost.* Prva važi za 1.0 (klasičan izgled i Mozak na tvom računaru), druga je Neo asistent iz verzije 1.2, treća je moto (koraci 832 do 840). Ne dodaju korake i ne menjaju procenu.
+
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 ## Gde smo

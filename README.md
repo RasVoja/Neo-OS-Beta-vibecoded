@@ -126,6 +126,19 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
 - **Retro but future ready.** (adopted 16 December 2026: the classics' look and habits on a base that uses the newest chips when they are there, and works fine without them; advanced hardware plan: [docs/FUTURE-READY.md](docs/FUTURE-READY.md))
 
+### Three lines for promotion
+
+Adopted by the owner on 17 December 2026. They go together, in this order, in posts, the brochure, the videos and the demo pages; the motto stays the line under the title.
+
+| # | Theme | English | Srpski |
+| --- | --- | --- | --- |
+| 1 | The look | **Retro look, local brain.** | **Retro izgled, lokalni mozak.** |
+| 2 | The assistant | **Your assistant runs on your PC. Offline.** | **Asistent radi na tvom računaru. Offline.** |
+| 3 | The whole picture | **Retro but future ready.** (the motto, above) | **Retro, ali spreman za budućnost.** |
+
+- *Local brain* means the Brain ([docs/BRAIN.md](docs/BRAIN.md)): it learns on your computer and sends nothing off the device.
+- *Your assistant* is the Neo Assistant, an open model that runs offline on your PC. It is planned for version 1.2, so until then the line is used with "coming in 1.2". There is no cloud AI from any company in the product.
+
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
 
 ## The Browser
