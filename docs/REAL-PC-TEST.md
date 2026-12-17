@@ -605,6 +605,25 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bh. Scripts the AmigaDOS way: templates, your own assigns, IF blocks (17 December 2026, steps 245, 246, 247)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `COPY ?`, `ASSIGN ?`, `DISC ?` | One template line each, `COPY FROM/A,TO/A` |
+| 2 | `DIR BOOT:[a-m]#?`, `DIR BOOT:[~a-m]#?` | Only names starting with a to m; then all the others |
+| 3 | `MAKEDIR DH0:posao` (or `ECHO x >DH0:posao/x`), `ASSIGN POSAO: DH0:posao/`, `ASSIGN POSAO: RAM: ADD`, `ASSIGN` | At the end of the list *Your assigns*: `POSAO: DH0:posao/ + RAM:` |
+| 4 | `ECHO zdravo >RAM:r.txt`, `TYPE POSAO:r.txt` | `zdravo` (found in the second place) |
+| 5 | `ASSIGN SAVE`, restart Neo, `TYPE POSAO:x` | *1 assigns to ENVARC:assigns*; after the restart POSAO: still works |
+| 6 | `ASSIGN C: DH0:` | *belongs to the system and does not change* |
+| 7 | With `ECHO ... >>DH0:sk` make a script: `ask Dalje?`, `if warn`, `echo DA`, `else`, `echo NE`, `endif`; then `EXECUTE DH0:sk`, answer `d` | `DA`; run it again and answer `n`: `NE` |
+| 8 | Add to it `skip kraj`, `echo preskočeno`, `lab kraj`, `failat 10`, `type nema`, `echo posle`; run it | No *preskočeno*; *nema: no such file*, then *the script stops after line ...*, no *posle* |
+| 9 | `TYPE nema`, `IF FAIL ECHO palo`, `RC` | `palo`, then `RC 0` (ECHO succeeded) |
+| 10 | Neo › *Tools › My assigns (ASSIGN)* | Neo DOS runs `ASSIGN` |
+
+Same as a list: 1) templates; 2) [a-m] patterns; 3) ASSIGN ADD; 4) the second place; 5) SAVE survives a restart; 6) system names protected; 7) ASK and IF/ELSE; 8) SKIP, FAILAT; 9) IF FAIL and RC; 10) menu item.
+
 ## 4bg. Commands from MorphOS, freezing a program, neo: links (17 December 2026, steps 776, 769, 773)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.

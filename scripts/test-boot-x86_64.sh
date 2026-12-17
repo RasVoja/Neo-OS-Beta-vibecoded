@@ -2063,6 +2063,61 @@ expect "^No program is frozen."
 expect "^The link opens: pathpart ext x.wav"
 expect "^wav$"
 
+# Steps 245 to 247: templates, a script with ASK, IF blocks, SKIP and LAB.
+fresh_disk
+input='cd dh0:
+echo ask Da? >sk
+echo if warn >>sk
+echo echo DA >>sk
+echo else >>sk
+echo echo NE >>sk
+echo endif >>sk
+echo skip k >>sk
+echo echo X >>sk
+echo lab k >>sk
+echo type n >>sk
+echo if fail >>sk
+echo echo PALO >>sk
+echo endif >>sk
+execute sk
+d
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "script blocks: exit status $status, expected 33"
+expect "^Da? (y/n)"
+expect "^DA$"
+expect "^DH0:> skip k"
+expect "^n: no such file"
+expect "^PALO$"
+grep -q "^X$" "$log" && fail "SKIP did not skip"
+grep -q "^NE$" "$log" && fail "ELSE ran after a yes"
+# Your own assigns, a [a-c] pattern, COPY ?.
+input='echo hi >dh0:w/a1
+copy ?
+assign W: dh0:w/
+assign W: ram: add
+type W:a1
+dir dh0:w/[a-c]#?
+assign save
+assign W: remove
+assign load
+type W:a1
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "assigns: exit status $status, expected 33"
+expect "^COPY FROM/A,TO/A"
+expect "^  W:         dh0:w/ + ram:"
+expect "^hi$"
+expect "^  w/a1 "
+expect "^ASSIGN SAVE: 1 assigns to ENVARC:assigns."
+expect "^ASSIGN: W: removed."
+expect "^ASSIGN LOAD: 1 assigns from ENVARC:assigns."
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

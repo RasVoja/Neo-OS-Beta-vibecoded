@@ -20,7 +20,7 @@
 //! Inspired by: dos.library (AmigaOS 1.0, 1985), `ReadArgs()` and
 //! `MatchPattern()` (AmigaOS 2.0, 1990), `Fault()` (AmigaOS 2.0, 1990).
 
-#![no_std]
+#![cfg_attr(not(test), no_std)]
 
 pub const NAME: &str = "neo-dos.library";
 pub const ALIAS: &str = "dos.library";
@@ -285,8 +285,41 @@ fn m(p: &[u8], n: &[u8]) -> bool {
             let inner = &group[1..group.len().saturating_sub(1).max(1)];
             inner.split(|&b| b == b'|').any(|alt| (0..=n.len()).any(|k| m(alt, &n[..k]) && m(after, &n[k..])))
         }
+        Some((b'[', _)) => {
+            // A class (step 245): [abc], [a-z], [~0-9] for "not".
+            let (class, after) = unit(p);
+            let k = char_len(n);
+            k > 0 && in_class(&class[1..class.len().saturating_sub(1).max(1)], &n[..k]) && m(after, &n[k..])
+        }
+        // `%` is nothing (AmigaDOS), `'` takes the next letter as it is.
+        Some((b'%', rest)) => m(rest, n),
+        Some((b'\'', rest)) if !rest.is_empty() => {
+            n.first().is_some_and(|c| c.eq_ignore_ascii_case(&rest[0])) && m(&rest[1..], &n[1..])
+        }
         Some((&b, rest)) => n.first().is_some_and(|c| c.eq_ignore_ascii_case(&b)) && m(rest, &n[1..]),
     }
+}
+
+/// Whether one letter is in a class's inside (`abc`, `a-z`, `~0-9`).
+fn in_class(class: &[u8], letter: &[u8]) -> bool {
+    let (not, class) = match class.split_first() {
+        Some((b'~', rest)) => (true, rest),
+        _ => (false, class),
+    };
+    let c = if letter.len() == 1 { letter[0].to_ascii_lowercase() } else { 0 };
+    let mut hit = false;
+    let mut i = 0;
+    while i < class.len() {
+        if i + 2 < class.len() && class[i + 1] == b'-' {
+            let (a, b) = (class[i].to_ascii_lowercase(), class[i + 2].to_ascii_lowercase());
+            hit |= c != 0 && a <= c && c <= b;
+            i += 3;
+        } else {
+            hit |= c != 0 && class[i].to_ascii_lowercase() == c;
+            i += 1;
+        }
+    }
+    hit != not
 }
 
 /// The length of the first UTF-8 letter of `n` (0 when empty).
@@ -320,13 +353,18 @@ fn unit(p: &[u8]) -> (&[u8], &[u8]) {
         }
         return (p, &[]);
     }
-    let len = 1.min(p.len());
+    if p.first() == Some(&b'[') {
+        if let Some(e) = p.iter().position(|&b| b == b']') {
+            return (&p[..=e], &p[e + 1..]);
+        }
+    }
+    let len = if p.first() == Some(&b'\'') { 2 } else { 1 }.min(p.len());
     (&p[..len], &p[len..])
 }
 
 /// Whether a word has pattern letters in it.
 pub fn is_pattern(word: &str) -> bool {
-    word.contains(['#', '?', '*', '(', '~'])
+    word.contains(['#', '?', '*', '(', '~', '['])
 }
 
 /// The volume of a name (`DH0` of `DH0:guides/x`), if it has one.
@@ -343,4 +381,25 @@ pub fn file_part(path: &str) -> &str {
 /// The folder part (`PathPart`): `DH0:guides/` of `DH0:guides/x.guide`.
 pub fn path_part(path: &str) -> &str {
     &path[..path.len() - file_part(path).len()]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::matches;
+
+    #[test]
+    fn patterns() {
+        assert!(matches("#?.wav", "Pesma.WAV"));
+        assert!(matches("~(#?.info)", "pesma.wav"));
+        assert!(!matches("~(#?.info)", "disk.info"));
+        assert!(matches("[a-c]#?", "beat.wav"));
+        assert!(!matches("[~a-c]#?", "beat.wav"));
+        assert!(matches("r(i|a)tam8-#[a-z].wav", "ritam8-kick.wav"));
+        assert!(matches("a'?b", "a?b"));
+        assert!(!matches("a'?b", "axb"));
+        assert!(matches("x%y", "xy"));
+        assert!(matches("*.wav", "a.wav"));
+        assert!(matches("#[0-9]", "2026"));
+        assert!(!matches("#[0-9]", "20x6"));
+    }
 }
