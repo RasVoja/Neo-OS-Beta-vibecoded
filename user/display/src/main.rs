@@ -2109,6 +2109,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
                 "charsetconvert list",
                 ("Alati › Kodne strane (CHARSETCONVERT)", "Tools › Code pages (CHARSETCONVERT)"),
             ),
+            // Steps 772 and 763: ZIP archives, the disk's health.
+            MAct::Dos("zip", ("Alati › ZIP arhive (ZIP)", "Tools › ZIP archives (ZIP)")),
+            MAct::Dos("diskhealth", ("Alati › Zdravlje diska (DISKHEALTH)", "Tools › Disk health (DISKHEALTH)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),

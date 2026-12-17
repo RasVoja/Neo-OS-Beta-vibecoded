@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bj. ZIP arhive, zdravlje diska, red Generalka u VER (17. decembar 2026, koraci 772, 763, 765)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže ZIP napravljen na Windows-u (desni klik › *Send to › Compressed folder*, do 2 MB) na stiku. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | Model tvog NVMe diska (na WRX80 disk sa kog Neo radi), temperatura, potrošeno od veka, sati, presuda; slika molim |
+| 2 | `PACK DH0:s.zip DH0:s/`, `ZIP LIST DH0:s.zip` | *PACK: ... files*; spisak sa veličinama i *stored* |
+| 3 | Kopiraj `DH0:s.zip` na stik, otvori ga na Windows-u | Windows ga otvara i pokazuje fajlove |
+| 4 | Tvoj Windows ZIP: `ZIP LIST USB0:<fajl>.zip`, `UNPACK USB0:<fajl>.zip TO DH0:raspakovano/`, `DIR DH0:raspakovano/` | Članovi sa *deflate*; svaki *CRC u redu*; fajlovi su tu |
+| 5 | `ZIP TYPE USB0:<fajl>.zip <neki .txt unutra>` | Tekst na ekranu |
+| 6 | `VER` | Poslednji red: *Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)* |
+| 7 | Neo › *Alati › ZIP arhive (ZIP)* i *Alati › Zdravlje diska (DISKHEALTH)* | Neo DOS pokreće `ZIP` i `DISKHEALTH` |
+
+Isto kao lista: 1) DISKHEALTH; 2) PACK i LIST; 3) Windows otvara Neov ZIP; 4) Windows ZIP raspakovan; 5) ZIP TYPE; 6) VER; 7) stavke menija.
+
 ## 4bi. Stare kodne strane, Podešavanja rečima drugih sistema, beleške uz fajlove (17. decembar 2026, koraci 248, 762, 764)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže stari tekst sa Windows-a na stiku (Notepad *Save as* ANSI sa srpskim slovima, ili stari .txt iz devedesetih). Traje oko 10 minuta.

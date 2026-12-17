@@ -3921,3 +3921,15 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: `CHANGETASKPRI` (no task priorities in the scheduler), notes as extended attributes (they do not follow COPY/RENAME yet), the Prefs window search field.
 - Tested in QEMU (boot test: UTF-8 to CP1250 and back with AUTO, GUESS, FILENOTE and DIR, PREFS wallpaper / control panel sound / ease of access). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bi. Menu: Neo › *Tools › File notes (FILENOTE)*, *Tools › Code pages (CHARSETCONVERT)*.
 - About 200 h (248 90, 762 50, 764 60).
+
+## ZIP archives, disk health, Generalka checks (17 December 2026, steps 772, 763 and 765)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 772 | neo-zip.library: inflate, CRC-32, central directory, stored writer; `ZIP LIST/TYPE`, `UNPACK`, `PACK` | `user/neo-zip/`, `user/neodos/src/zip.rs` |
+| 763 | NVMe Get Log Page 2 (SMART / Health), admin queue kept, HW call 41; `DISKHEALTH` with a verdict | `fortress/src/nvme.rs`, `fortress/src/syscall.rs`, `user/neodos/src/health.rs` |
+| 765 | Fuzz host tests for neo-disc, neo-zip, neo-wave, neo-locale in CI (`host-tests`); a crash on short ISO records fixed; `VER` release line (`NEO_GENERALKA=1` at build makes it a Generalka) | `user/neo-*/src`, `.github/workflows/boot.yml`, `user/neodos/src/main.rs` |
+
+- Not done: archives as folders, compressed writing, SATA SMART, Caretaker Disks page and the Lamp, `IMAGE WRITE`, Miri and sanitizers.
+- Tested in QEMU (boot test: PACK, ZIP LIST, UNPACK with CRC, TYPE; DISKHEALTH on QEMU's NVMe: *Verdict: the disk is healthy*; VER). Host tests: a ZIP made by Python's zipfile (deflate) unpacks byte for byte. Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bj. Menu: Neo › *Tools › ZIP archives (ZIP)*, *Tools › Disk health (DISKHEALTH)*.
+- About 330 h (772 150, 763 110, 765 70).

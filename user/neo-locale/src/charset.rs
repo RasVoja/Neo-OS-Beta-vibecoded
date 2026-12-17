@@ -356,4 +356,36 @@ mod tests {
         assert!(d.cut);
         assert_eq!(d.written, 2);
     }
+
+    /// Generalka (step 765): any bytes in any set never panic.
+    #[test]
+    fn fuzz_never_panics() {
+        let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = move || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        let sets = [
+            Charset::Utf8,
+            Charset::Cp1250,
+            Charset::Cp1251,
+            Charset::Iso8859_2,
+            Charset::Iso8859_5,
+            Charset::Cp852,
+            Charset::Cp855,
+            Charset::Yuscii,
+        ];
+        let mut out = [0u8; 300];
+        for _ in 0..20_000 {
+            let mut input = [0u8; 100];
+            let n = (next() % 100) as usize;
+            input[..n].iter_mut().for_each(|b| *b = next() as u8);
+            let (from, to) = (sets[next() as usize % 8], sets[next() as usize % 8]);
+            let d = convert(from, to, &input[..n], &mut out[..(next() % 300) as usize]);
+            assert!(d.read <= n);
+            let _ = guess(&input[..n]);
+        }
+    }
 }

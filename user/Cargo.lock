@@ -114,6 +114,10 @@ name = "neo-wave"
 version = "0.1.0"
 
 [[package]]
+name = "neo-zip"
+version = "0.1.0"
+
+[[package]]
 name = "neodos"
 version = "0.0.1"
 dependencies = [
@@ -128,6 +132,7 @@ dependencies = [
  "neo-lux",
  "neo-rt",
  "neo-wave",
+ "neo-zip",
 ]
 
 [[package]]

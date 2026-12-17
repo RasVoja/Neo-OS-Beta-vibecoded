@@ -365,7 +365,7 @@ expect "^Disk: NVMe, [0-9]* sectors (4 MiB)"
 expect "Self-test: disk ok (11 files on [0-9]* KiB, programs match the boot image, hello-rust ran from the disk, written, rewritten and deleted files, 0 frames leaked)"
 tar -tf "$rwdisk" >/dev/null 2>&1 || fail "tar cannot read the NVMe disk after writing"
 head -c 4194304 /dev/zero > "$rwdisk"
-input='info\rwrite dh0:x no\rendcli\r'
+input='info\rwrite dh0:x no\rdiskhealth\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "NVMe disk of someone else's: exit status $status, expected 33"
@@ -373,6 +373,9 @@ expect "^Disk: NVMe, [0-9]* sectors (4 MiB), read only (not a Neo disk)"
 expect "^DH0: is a 16 MiB memory disk"
 expect "(disk, read and write, [0-9]* KiB free)"
 expect "Wrote 2 bytes to dh0:x"
+# Step 763: the NVMe health log.
+expect "^NVMe disk: QEMU NVMe Ctrl"
+expect "^Verdict: the disk is healthy."
 [ "$(tr -d '\0' < "$rwdisk" | wc -c)" -eq 0 ] || fail "something was written to a disk that is not a Neo disk"
 # ENVARC: on RAD: and boot from RAD: (queue item 5, RAD.md): with DH0: in
 # memory, saved settings are kept in RAD: too and come back after a restart
@@ -2140,6 +2143,27 @@ expect "^    : moj tekst"
 expect '^  "wallpaper" (Windows) = look'
 expect "^  Desk look: "
 expect '^  "ease of access" (Windows 10) = accessibility'
+
+# Steps 772, 765: PACK a folder into a ZIP, list it, unpack it, the VER
+# release line.
+fresh_disk
+input='pack dh0:t.zip boot:s/
+zip list dh0:t.zip
+unpack dh0:t.zip to dh0:x/
+type dh0:x/startup-sequence
+ver
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "ZIP: exit status $status, expected 33"
+expect "^PACK: dh0:t.zip 1 files"
+expect "^  startup-sequence  *[0-9]* *[0-9]* stored"
+expect "^  startup-sequence  *[0-9]* CRC ok"
+expect "^UNPACK: 1 unpacked, 0 not"
+expect "^; S:Startup-Sequence"
+expect "^Release: new features (every fourth one is a Generalka, fixes only)"
 
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.

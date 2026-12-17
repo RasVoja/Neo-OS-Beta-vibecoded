@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bj. ZIP archives, disk health, the Generalka line in VER (17 December 2026, steps 772, 763, 765)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). A ZIP made on Windows (right-click › *Send to › Compressed folder*, under 2 MB) on a stick helps. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `DISKHEALTH` | Your NVMe model (on the WRX80 the disk Neo runs from), temperature, life used, hours, a verdict; photo please |
+| 2 | `PACK DH0:s.zip DH0:s/`, `ZIP LIST DH0:s.zip` | *PACK: ... files*; the list with sizes and *stored* |
+| 3 | Copy `DH0:s.zip` to a stick, open it on Windows | Windows opens it and shows the files |
+| 4 | Your Windows ZIP: `ZIP LIST USB0:<file>.zip`, `UNPACK USB0:<file>.zip TO DH0:raspakovano/`, `DIR DH0:raspakovano/` | The members with *deflate*; each *CRC ok*; the files there |
+| 5 | `ZIP TYPE USB0:<file>.zip <a .txt inside>` | The text on the screen |
+| 6 | `VER` | The last line: *Release: new features (every fourth one is a Generalka, fixes only)* |
+| 7 | Neo › *Tools › ZIP archives (ZIP)* and *Tools › Disk health (DISKHEALTH)* | Neo DOS runs `ZIP` and `DISKHEALTH` |
+
+Same as a list: 1) DISKHEALTH; 2) PACK and LIST; 3) Windows opens Neo's ZIP; 4) a Windows ZIP unpacked; 5) ZIP TYPE; 6) VER; 7) menu items.
+
 ## 4bi. Old code pages, Prefs in other systems' words, file notes (17 December 2026, steps 248, 762, 764)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). An old text from Windows (Notepad *Save as* ANSI with Serbian letters, or an old .txt from the 1990s) on a stick helps. Takes about 10 minutes.
