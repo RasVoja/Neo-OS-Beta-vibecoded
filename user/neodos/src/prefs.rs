@@ -57,7 +57,7 @@ const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
 
-const PREFS: [Pref; 27] = [
+const PREFS: [Pref; 28] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -158,6 +158,15 @@ const PREFS: [Pref; 27] = [
         false,
     ),
     p(START, ("Start skripte", "Start scripts"), "startup", "STARTUP, STARTUP SKIP", "startup skripte scripts", false),
+    // Step 852: *Guide me*, the guides of neo-guide.library and their level (853).
+    p(
+        SYSTEM,
+        ("Vodiči (Vodi me) i njihov nivo", "Guides (Guide me) and their level"),
+        "wizlevel",
+        "WIZARD, WIZARD <ime|name>, WIZARD LEVEL GUIDE|ESSENTIAL|EXPERT",
+        "vodic vodič wizard guide carobnjak čarobnjak pomocnik",
+        false,
+    ),
     p(
         SETTINGS,
         ("Sva sačuvana podešavanja", "All saved settings"),

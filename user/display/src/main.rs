@@ -2086,6 +2086,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             // Step 868: the sound cards view and test; step 861: LIBSTAT.
             MAct::Dos("sound cards", ("Zvučne karte", "Sound cards")),
             MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)")),
+            // Step 852: Tools › Guides… (neo-guide.library).
+            MAct::Dos("wizard", ("Alati › Vodiči…", "Tools › Guides…")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),

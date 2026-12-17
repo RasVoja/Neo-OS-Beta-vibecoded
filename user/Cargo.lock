@@ -62,6 +62,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "neo-guide"
+version = "0.1.0"
+
+[[package]]
 name = "neo-keys"
 version = "0.0.1"
 
@@ -78,6 +82,7 @@ name = "neodos"
 version = "0.0.1"
 dependencies = [
  "neo-gfx",
+ "neo-guide",
  "neo-rt",
 ]
 

@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ax. Neo Guide: guides, three levels, dry run (17 December 2026, steps 852 to 854)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Menu bar › Neo › *Tools › Guides…* | Neo DOS runs `WIZARD`: language, look, sound, install, and the level |
+| 2 | `VODIC zvuk PRETEND`; Enter, `9`, `2`, `<`, `1`, `no` | `9` is refused, `<` goes back a question, then *The plan:* and *A dry run (PRETEND): nothing was changed.* |
+| 3 | `WIZARD look LEVEL=ESSENTIAL`, answer `roots` | Only the look is asked; the desk turns Roots, effects calm, goodbye screens on |
+| 4 | `WIZARD language LEVEL=EXPERT`, answer `lang=sr kbd=sr` | One page of two questions; Neo DOS in Serbian, the Serbian keyboard |
+| 5 | `WIZARD LEVEL EXPERT`, restart, `WIZARD LEVEL` | *Expert* is kept |
+| 6 | `PREFS FIND vodic` | *Guides (Guide me) and their level* |
+
+Same as a list: 1) Tools › Guides…; 2) sound guide dry run with a wrong answer and Back; 3) look at Ask only what matters; 4) language at Expert; 5) level kept; 6) PREFS FIND.
+
 ## 4aw. Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868, 875, 861)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.

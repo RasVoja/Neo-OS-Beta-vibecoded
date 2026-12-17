@@ -31,13 +31,13 @@ fn alias(name: &str) -> &'static str {
         "neo-gfx" => "graphics.library",
         "neo-keys" => "keymap.library",
         "neo-ring" => "-",
+        "neo-guide" => "wizard.library",
         _ => "-",
     }
 }
 
 /// Libraries of the 1.0 plan, not written yet: name, alias, step.
-const PLANNED: [(&str, &str, u32); 3] =
-    [("neo-guide", "wizard.library", 852), ("neo-dos", "dos.library", 859), ("neo-hw", "hardware.library", 860)];
+const PLANNED: [(&str, &str, u32); 2] = [("neo-dos", "dos.library", 859), ("neo-hw", "hardware.library", 860)];
 
 fn list() -> &'static str {
     // Safe: only the one thread of Neo DOS uses the buffer.
