@@ -15,6 +15,7 @@ use neo_rt::println;
 /// Serbian name (Latin) and the English command.
 pub const NAMES: &[(&str, &str)] = &[
     ("kopiraj", "copy"),
+    ("spas", "rescue"),
     ("spisak", "dir"),
     ("obriši", "delete"),
     ("prikaži", "type"),

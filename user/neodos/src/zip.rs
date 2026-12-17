@@ -6,7 +6,7 @@
 //! - `UNPACK <file.zip> [TO <folder/>]` (also `ZIP UNPACK`): every member
 //!   out, CRC-32 checked; folders as the archive has them.
 //! - `PACK <file.zip> <volume:folder/ | pattern>` (also `ZIP PACK`): a new
-//!   archive, members stored (not compressed yet); Windows opens it.
+//!   archive, members packed with deflate (STORE: as they are); Windows opens it.
 //!
 //! Inspired by: xadmaster.library and UnArc (Amiga, 1998), Ambient's
 //! archives as folders (MorphOS), PKZIP (1989), Windows Explorer's
@@ -199,7 +199,7 @@ fn pack(shell: &Shell, arg: &str) {
     let mut w = arg.split_whitespace();
     let (Some(zip), Some(what)) = (w.next(), w.next()) else {
         return println!(
-            "PACK <{}.zip> <{}/ | {}>",
+            "PACK <{}.zip> <{}/ | {}> [STORE]",
             tr("fajl", "file"),
             tr("fascikla", "folder"),
             tr("obrazac", "pattern")
@@ -207,6 +207,8 @@ fn pack(shell: &Shell, arg: &str) {
     };
     let Some((zv, zpath)) = shell.resolve(zip) else { return println!("{}: no such volume", zip) };
     let Some((v, pattern)) = shell.resolve(what) else { return println!("{}: no such volume", what) };
+    // Packed with deflate (step 772, second part) unless STORE is asked.
+    let store = w.next().is_some_and(|x| x.eq_ignore_ascii_case("store") || x.eq_ignore_ascii_case("bez"));
     let dir = VOLUMES[v].1;
     let big = crate::disc::big();
     let mut writer = Writer::new(&mut big[200..]);
@@ -241,7 +243,12 @@ fn pack(shell: &Shell, arg: &str) {
         let (date, time) = neo_zip::dos_time(neo_rt::file_time(dir, file).unwrap_or(0));
         // In the archive the name starts after the folder given.
         let inside = if in_folder { &file[pattern.len()..] } else { file };
-        match writer.add(inside, &buf[..got], date, time) {
+        let added = if store {
+            writer.add(inside, &buf[..got], date, time)
+        } else {
+            writer.add_packed(inside, &buf[..got], date, time)
+        };
+        match added {
             Ok(()) => {
                 print!(".");
                 total += got;

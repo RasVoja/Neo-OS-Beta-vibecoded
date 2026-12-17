@@ -15,7 +15,7 @@ use neo_rt::{print, println};
 
 /// (word, Serbian, English, planned size in MB, in Lite, what is in it:
 /// Serbian, English).
-const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
+pub(crate) const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
     (
         "basics",
         "Osnovno",
@@ -74,11 +74,11 @@ const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
     ("develop", "Razvoj", "Develop", 800, false, "Neo BASIC, SDK, Rust, QEMU kutija", "Neo BASIC, SDK, Rust, QEMU box"),
 ];
 
-fn chosen() -> &'static str {
+pub(crate) fn chosen() -> &'static str {
     var_text("installgroups").unwrap_or("lite")
 }
 
-fn is_in(choice: &str, k: usize) -> bool {
+pub(crate) fn is_in(choice: &str, k: usize) -> bool {
     let g = &GROUPS[k];
     if choice.eq_ignore_ascii_case("all") || choice.eq_ignore_ascii_case("sve") {
         return true;

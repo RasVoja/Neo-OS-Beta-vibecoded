@@ -605,6 +605,95 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bx. Fontovi, mapa zvuka, Wi-Fi i režim aviona, fotokopija od skenova, meke ivice prozora (17. decembar 2026, koraci 631, 887, 626, 753, 696)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10 minuta. Za red 1 stavi TrueType font sa Windowsa (na primer `C:\Windows\Fonts\arial.ttf`) na FAT32 fleš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `MOUNT`, pa `FONTOVI USB0:arial.ttf` (EN `FONTS`) | *Arial Regular, ..., N znakova, ... KB* i *Ima sva srpska slova, latinicu i ćirilicu.* (ili slova koja nedostaju) |
+| 2 | `SOUND MAP` | *Mapa zvuka (Podešavanja › Zvuk › Mapa):*, red po programu sa žicom do karte 1 i njenim imenom |
+| 3 | `SOUND MAP ritam 2`, `SOUND MAP SAVE pesma`, `SOUND MAP ritam 1`, `SOUND MAP LOAD pesma` | Ritam 8 prelazi na kartu 2 i vraća se sa sačuvanim projektom (treba dve karte, na primer na ploči i USB) |
+| 4 | `WIFI` | *Wi-Fi adapteri:* sa imenom kartice ako ploča ima Wi-Fi (*... nađen; drajver dolazi u koraku 625*), inače *Nema Wi-Fi adaptera*; *Režim aviona: isključen*; slika |
+| 5 | `WIFI AVION ON`, restart, `WIFI`, pa `WIFI AVION OFF` | *Režim aviona: uključen* ostaje posle restarta |
+| 6 | Kopiraj JPEG sliku dokumenta (na primer slika lične karte sa telefona, lice i poleđina) na fleš, pa `COPY PRT: USB0:lice.jpg USB0:poledjina.jpg IDCARD` | *COPY: lična karta, lice i poleđina na jednoj strani (A4, 1 kop.) upisano u RAM:copy.pcl (N bajtova PCL).* |
+| 7 | `COPY PRT: USB0:lice.jpg TWOUP` i `COPY PRT: USB0:lice.jpg DARKER COPIES 2 TO RAM:c.pcl` | *IDCARD i TWOUP traže dva skena*; drugi se upisuje sa *tamnije, ... 2 kop.* |
+| 8 | Prikaz › Efekti › Puno, otvori dva prozora | Zaobljeni prozori sada imaju meku svetlu ivicu unutra gore i levo i tamnu desno i dole; slika |
+| 9 | Meni na traci sa *Fontovi (FONTS)*, *Mreža › Wi-Fi (WIFI)*, *Gramofon › Mapa zvuka*; `PREFS` | Neo DOS pokreće svaku; Podešavanja imaju *Fontovi*, *Wi-Fi i režim aviona*, *Mapa zvuka* |
+
+Isto kao lista: 1) FONTOVI na Windows fontu; 2) SOUND MAP; 3) pomeri žicu, SAVE i LOAD; 4) WIFI; 5) režim aviona posle restarta; 6) kopija lične karte; 7) TWOUP i DARKER; 8) meke ivice prozora; 9) meniji i Podešavanja.
+
+## 4bw. Spas tabele particija (17. decembar 2026, korak 364)
+
+Pokreni Neo **sa stika** (ISO). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Za sačuvanu tabelu treba FAT32 fleš. Traje oko 10 minuta. Na tvom računaru su dovoljni `PROVERI` i `SACUVAJ`; `POPRAVI` i `VRATI` pišu tabelu, pa ih probaj samo na rezervnom disku.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PART`, pa `SPAS GPT PROVERI nvme` (EN `RESCUE GPT CHECK nvme`) | *GPT on NVME: ... sectors*, *First copy (start of the disk): good*, *Backup copy (end of the disk): good*, *Both copies are good and the same.*; slika |
+| 2 | `MOUNT`, pa `SPAS GPT SACUVAJ nvme USB0:gpt-nvme.neogpt` | *The partition table of NVME (N partitions, disk ...) is saved in USB0:gpt-nvme.neogpt*; na Windows-u fajl ima oko 17 KB |
+| 3 | `SPAS GPT POPRAVI nvme` (bez potvrde) | Dva reda *!! Ovo piše tabelu particija diska...* i ništa se ne piše |
+| 4 | Traka menija › Alati › *Spas tabele particija (SPAS)* | Neo DOS pokreće `RESCUE GPT CHECK nvme` |
+| 5 | (samo rezervni disk) `SPAS GPT VRATI <disk> USB0:gpt-<disk>.neogpt DA <disk>` | *The partition table of ... is back as saved*; sa fajlom drugog diska: *... wrong disk* |
+
+Isto kao lista: 1) SPAS GPT PROVERI; 2) SACUVAJ na stik; 3) POPRAVI bez potvrde ne piše ništa; 4) stavka menija; 5) VRATI samo na rezervnom disku.
+
+## 4bv. Štampanje bez drajvera: PCL XL, IPP, stanje štampača, skeniranje (17. decembar 2026, koraci 630, 711, 721, 751, 752)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta. Slanje samom štampaču dolazi u sledećem delu, pa se poslovi pišu u fajlove; na Windows-u možeš da pošalješ fajl štampaču da proveriš.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `STAMPAJ TEST U RAM:t.pxl XL` | *PRINT: 1 strana probne strane ... upisano u RAM:t.pxl (N bajtova PCL XL)* |
+| 2 | `STAMPAJ TEST U RAM:t.pwg IPP` | *... (N bajtova IPP i PWG rastera)*; to je format za HP LaserJet MFP M139-M142 |
+| 3 | Priključi M139-M142 (ili drugi štampač) preko USB-a, pa `PRINTERS` i `USB` | Štampač sa svojim Device ID-jem; `USB` kaže *printer, IPP over USB (driverless)* za M139-M142; slika |
+| 4 | `WRITE RAM:s.txt CODE=41000`, pa `PRINTSTATUS RAM:s.txt` | *Štampač (PJL): stao, treba ti pažnja* i *Nema papira: dodaj papir u ladicu.* |
+| 5 | `SKENIRAJ POSAO U RAM:j.xml BOJA PDF`, pa `TYPE RAM:j.xml` | *posao za eSCL skener (300 dpi, u boji, PDF) upisan u RAM:j.xml*; XML koji Neo šalje skeneru |
+| 6 | Traka menija › Prikaz › *Štampači › Probna strana (PCL XL)*, *(IPP)*, *Stanje* | Neo DOS pokreće svaku |
+| 7 | (po želji, na Windows-u) kopiraj `t.pxl` na stik i pošalji ga PCL 6 LaserJet-u (`copy /b t.pxl \\localhost\<deljeni štampač>`) | Srpska probna strana sa č, ć, đ i ćirilicom; slika |
+
+Isto kao lista: 1) PCL XL fajl; 2) IPP fajl; 3) USB štampač prepoznat; 4) PRINTSTATUS; 5) SKENIRAJ POSAO; 6) stavke menija; 7) po želji štampa sa Windows-a.
+
+## 4bu. Podešeno za ovaj PC: procesor, grafička kartica, HDR (17. decembar 2026, koraci 629, 633, 634)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `PROFILE` (ili Traka menija › Prikaz › *Profil procesora*) | *CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome)* i *x86-64 level: v3; tuned: v3 build; 4-core CCX ...*; slika |
+| 2 | `GFX CARD` (ili Prikaz › *Profil grafičke kartice*) | *Kartica: 8086:e20b Intel Arc B580*, *Porodica: Intel Xe2 (Battlemage)*, najbolji mod, 10 bita, HDR, AV1, *Resizable BAR: koristi se kad je uključen u BIOS-u*; slika |
+| 3 | `GFX EDID`, pa `GFX` | Sa HDR monitorom red *HDR: PQ (HDR10) ..., up to N nits, BT.2020 colours*; bez njega nema HDR reda |
+| 4 | `BOOTLOG HDR` | *Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)* |
+
+Isto kao lista: 1) PROFILE sa Zen 2 i v3; 2) GFX CARD sa Arc B580; 3) HDR red od monitora; 4) HDR samoprovera.
+
+## 4bt. Kamera, Biblioteka znanja, polica Riznice (17. decembar 2026, koraci 738, 741, 748, 879)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Priključi USB veb kameru, pa `KAMERA` (EN `CAMERA`) | Njen red *webcam (USB Video Class ...)*, *Slika stiže sa UVC drajverom*, *Kamera je isključena za sve programe.* |
+| 2 | `KAMERA DOZVOLI snaps`, `KAMERA`, `KAMERA ZABRANI snaps` | *Kameru smeju da koriste: snaps*, pa *snaps više ne sme da koristi kameru.*; spisak ostaje i posle restarta |
+| 3 | `ZNANJE BOOT:tools/neo-znanje.zim` (EN `KNOW`) | *ZIM 6.1, N unosa*, *Glavna strana: Neo: programi i priručnik* |
+| 4 | `ZNANJE BOOT:tools/neo-znanje.zim FIND kalk`, pa `... READ Renewal` | Nađen *Kalkulator*; strana Renewal kao tekst |
+| 5 | (po želji) Kiwix ZIM sa download.kiwix.org na stiku: `ZNANJE USB0:<ime>.zim` i `FIND` | Njegova veličina i nađeni naslovi; `READ` kaže *compressed with zstd (the decoder comes next)* |
+| 6 | `RIZNICA` (EN `TREASURY`), `RIZNICA DODAJ office`, `RIZNICA`, `RIZNICA UKLONI office` | Polica sa *[Instalirano]* i *[Dodaj]*; Kancelarija prelazi između njih; Osnovno ne može da se ukloni |
+| 7 | Traka menija › Prikaz › *Kamera i dozvole*, *Biblioteka znanja*; `PREFS privatnost`, `PREFS uredjaji` | Svaka se pokreće; Podešavanja pokazuju *Kamera: ko sme da je koristi* i *Stanje štampača* |
+
+Isto kao lista: 1) veb kamera prepoznata; 2) KAMERA DOZVOLI i ZABRANI; 3) ZNANJE; 4) FIND i READ; 5) pravi Kiwix fajl; 6) polica Riznice; 7) meniji i Podešavanja.
+
+## 4bs. Prijava greške iz Kosača, meniji u kolonama, ZIP sa sažimanjem (17. decembar 2026, koraci 772, 813)
+
+Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `RUN crash` | Prozor Kosača sa pet dugmadi; *Prijavi* kuca `BUGREPORT Guru Meditation #... crash` i prijava je u RAM:bug-report.txt |
+| 2 | Otvori prvi meni trake menija (onaj dugački) | Prikazan je u kolonama i svaka stavka može da se klikne, i poslednje (ranije su izlazile ispod ekrana) |
+| 3 | `PACK RAM:t.zip BOOT:s/`, `ZIP LIST RAM:t.zip` | Fajl spakovan sa *deflate* (manji nego ranije); na Windows-u se ZIP otvara |
+
+Isto kao lista: 1) dugme Prijavi; 2) dugački meniji u kolonama; 3) ZIP sa deflate.
+
 ## 4br. Obnova: šta donosi osvežavanje, diferencijalno osvežavanje, povratak (17. decembar 2026, koraci 279, 280, 342)
 
 Pokreni **instalirani** Neo. **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Stavi novi `neo-update.tar` (ili `neo-update-delta.tar`) na FAT32 fleš. Traje oko 15 minuta.

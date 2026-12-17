@@ -1456,8 +1456,9 @@ pub fn run(args: &str) -> String {
         Some("undo") => install_undo(&words[1..]),
         Some("back") => install_back(&words[1..]),
         Some("renewal") => renewal(&words[1..]),
+        Some("gpt") => gpt_rescue(&words[1..]),
         Some("check") | None => Ok(install_check()),
-        _ => Err(String::from("install: do, whole, update, back, renewal, undo or check")),
+        _ => Err(String::from("install: do, whole, update, back, renewal, gpt, undo or check")),
     };
     match r {
         Ok(t) => t,
@@ -1510,4 +1511,262 @@ pub fn find_root(cmdline: &str) -> Option<Result<(Dev, u64, u64, usize), &'stati
         let _ = guid;
         Some(Err("an installed Neo on ARM comes later (AMD64 first)"))
     }
+}
+
+// ---- Step 364: GPT rescue (RESCUE GPT SAVE / CHECK / REPAIR / RESTORE) ----
+
+/// File format of a saved partition table: magic, sector size, disk size in
+/// sectors, the primary header sector, the entries, then SHA-256 of all of it.
+const GPT_MAGIC: &[u8; 8] = b"NEOGPT01";
+
+/// One copy of the table (`lba` 1 = primary, the last sector = backup):
+/// the header sector and the entries, if both CRCs are right.
+fn gpt_copy(dev: Dev, bs: u64, lba: u64) -> Result<(Vec<u8>, Vec<u8>), &'static str> {
+    let mut h = alloc::vec![0u8; bs as usize];
+    blockdev::read_bytes(dev, lba * bs, &mut h)?;
+    if &h[0..8] != b"EFI PART" {
+        return Err("no GPT header");
+    }
+    let hsize = le32(&h, 12) as usize;
+    if !(92..=bs as usize).contains(&hsize) {
+        return Err("odd header size");
+    }
+    let mut c = h[..hsize].to_vec();
+    c[16..20].fill(0);
+    if crate::diskfs::crc32(&c) != le32(&h, 16) {
+        return Err("header CRC is wrong");
+    }
+    if le64(&h, 24) != lba {
+        return Err("the header says it lives elsewhere");
+    }
+    let count = le32(&h, 80) as usize;
+    let size = le32(&h, 84) as usize;
+    if !(128..=512).contains(&size) || count == 0 || count > 1024 {
+        return Err("odd entries");
+    }
+    let mut e = alloc::vec![0u8; count * size];
+    blockdev::read_bytes(dev, le64(&h, 72) * bs, &mut e)?;
+    if crate::diskfs::crc32(&e) != le32(&h, 88) {
+        return Err("entries CRC is wrong");
+    }
+    Ok((h, e))
+}
+
+/// The header of a good copy rewritten as the primary one.
+fn as_primary(mut h: Vec<u8>, alt: u64) -> Vec<u8> {
+    if le64(&h, 24) != 1 {
+        h[72..80].copy_from_slice(&2u64.to_le_bytes());
+    }
+    h[24..32].copy_from_slice(&1u64.to_le_bytes());
+    h[32..40].copy_from_slice(&alt.to_le_bytes());
+    h
+}
+
+/// A `Gpt` from a primary header and its entries, ready for `write_gpt`.
+fn gpt_from(dev: Dev, bs: u64, blocks: u64, header: Vec<u8>, entries: Vec<u8>) -> Result<Gpt, String> {
+    let count = le32(&header, 80) as usize;
+    let size = le32(&header, 84) as usize;
+    if entries.len() != count * size {
+        return Err(String::from("the entries do not fit the header"));
+    }
+    let alt = blocks - 1;
+    let es = ((count * size) as u64).div_ceil(bs);
+    let g = Gpt {
+        dev,
+        bs,
+        first_usable: le64(&header, 40),
+        last_usable: le64(&header, 48),
+        header: as_primary(header, alt),
+        entries,
+        count,
+        size,
+        alt,
+        alt_entries: alt - es,
+    };
+    if g.last_usable >= g.alt_entries || g.first_usable < 2 + es {
+        return Err(String::from("the table does not fit this disk"));
+    }
+    Ok(g)
+}
+
+fn write_tables(g: &mut Gpt) -> Result<(), String> {
+    let mut allow = g.table_ranges().to_vec();
+    // The protective MBR's sector stays as it is; only the tables are allowed.
+    allow[0].0 = g.bs;
+    blockdev::install_allow(g.dev, &allow);
+    let r = write_gpt(g).map_err(String::from);
+    blockdev::install_allow(g.dev, &[]);
+    r
+}
+
+/// `VOL:name` on DH0: (Neo disk) or a mounted volume.
+fn vol_write(spec: &str, data: &[u8]) -> Result<(), String> {
+    let (vol, path) =
+        spec.split_once(':').ok_or_else(|| String::from("the file: VOLUME:name, e.g. USB0:gpt-nvme.neogpt"))?;
+    let path = path.trim_start_matches('/');
+    if vol.eq_ignore_ascii_case("DH0") {
+        return crate::diskfs::write_file(path, data).map_err(|e| alloc::format!("{}: {}", spec, e));
+    }
+    let i = crate::mounts::NAMES
+        .iter()
+        .position(|n| n.eq_ignore_ascii_case(vol))
+        .ok_or_else(|| alloc::format!("{}: not a volume (DH0, USB0, USB1 or DH1)", vol))?;
+    crate::mounts::write_file(i, path, data).map_err(|e| alloc::format!("{}: {}", spec, e))
+}
+
+fn vol_read(spec: &str) -> Result<Vec<u8>, String> {
+    let (vol, path) =
+        spec.split_once(':').ok_or_else(|| String::from("the file: VOLUME:name, e.g. USB0:gpt-nvme.neogpt"))?;
+    let path = path.trim_start_matches('/');
+    if vol.eq_ignore_ascii_case("DH0") {
+        return crate::diskfs::read_file(path).map_err(|e| alloc::format!("{}: {}", spec, e));
+    }
+    let i = crate::mounts::NAMES
+        .iter()
+        .position(|n| n.eq_ignore_ascii_case(vol))
+        .ok_or_else(|| alloc::format!("{}: not a volume (DH0, USB0, USB1 or DH1)", vol))?;
+    crate::mounts::read_file(i, path).map_err(|e| alloc::format!("{}: {}", spec, e))
+}
+
+fn guid_of(h: &[u8]) -> String {
+    let mut g = [0u8; 16];
+    g.copy_from_slice(&h[56..72]);
+    guid_text(&g)
+}
+
+/// `gpt check|save|repair|restore <disk> [VOL:file] [yes]` (step 364).
+fn gpt_rescue(words: &[&str]) -> Result<String, String> {
+    let usage = "gpt check <disk> | save <disk> VOL:file | repair <disk> yes | restore <disk> VOL:file yes";
+    let (Some(op), Some(disk)) = (words.first(), words.get(1)) else { return Err(String::from(usage)) };
+    let dev = disk_dev(disk).map_err(String::from)?;
+    let (bs, blocks) = blockdev::geometry(dev).map_err(String::from)?;
+    let bs = bs as u64;
+    let primary = gpt_copy(dev, bs, 1);
+    let backup = gpt_copy(dev, bs, blocks - 1);
+    let same = matches!((&primary, &backup), (Ok(p), Ok(b)) if p.1 == b.1 && p.0[56..72] == b.0[56..72]);
+    let yes = words.iter().any(|w| w.eq_ignore_ascii_case("yes"));
+    let mut out = String::new();
+    match op.to_ascii_lowercase().as_str() {
+        "check" => {
+            let state = |c: &Result<(Vec<u8>, Vec<u8>), &str>| match c {
+                Ok((h, _)) => alloc::format!("good (disk {})", guid_of(h)),
+                Err(e) => alloc::format!("damaged: {}", e),
+            };
+            let _ = writeln!(out, "GPT on {}: {} sectors of {} bytes.", disk.to_ascii_uppercase(), blocks, bs);
+            let _ = writeln!(out, "  First copy (start of the disk): {}", state(&primary));
+            let _ = writeln!(out, "  Backup copy (end of the disk): {}", state(&backup));
+            let verdict = match (&primary, &backup) {
+                (Ok(_), Ok(_)) if same => "Both copies are good and the same.",
+                (Ok(_), Ok(_)) => {
+                    "Both copies are good but differ: RESCUE GPT REPAIR copies the first one over the backup."
+                }
+                (Ok(_), Err(_)) | (Err(_), Ok(_)) => {
+                    "One copy is damaged: RESCUE GPT REPAIR rebuilds it from the good one."
+                }
+                _ => "Both copies are damaged: only RESCUE GPT RESTORE from a saved file can help.",
+            };
+            let _ = writeln!(out, "  {}", verdict);
+        }
+        "save" => {
+            let spec = words.get(2).ok_or_else(|| String::from(usage))?;
+            let (h, e) = match (primary, backup) {
+                (Ok(p), _) => p,
+                (Err(_), Ok((h, e))) => (as_primary(h, blocks - 1), e),
+                _ => return Err(String::from("both copies of the table are damaged: there is nothing good to save")),
+            };
+            let mut f = Vec::with_capacity(52 + h.len() + e.len());
+            f.extend_from_slice(GPT_MAGIC);
+            f.extend_from_slice(&(bs as u32).to_le_bytes());
+            f.extend_from_slice(&blocks.to_le_bytes());
+            f.extend_from_slice(&h);
+            f.extend_from_slice(&e);
+            let sum = crate::syscheck::sha256(&f);
+            f.extend_from_slice(&sum);
+            vol_write(spec, &f)?;
+            let used = (0..le32(&h, 80) as usize)
+                .filter(|&i| e[i * le32(&h, 84) as usize..][..16].iter().any(|&b| b != 0))
+                .count();
+            let _ = writeln!(
+                out,
+                "The partition table of {} ({} partition{}, disk {}) is saved in {} ({} bytes, SHA-256 {}).",
+                disk.to_ascii_uppercase(),
+                used,
+                if used == 1 { "" } else { "s" },
+                guid_of(&h),
+                spec,
+                f.len(),
+                &hex(&sum)[..16]
+            );
+        }
+        "repair" => {
+            let (h, e) = match (&primary, &backup) {
+                (Ok(_), Ok(_)) if same => {
+                    return Ok(String::from("Both copies are good and the same: nothing to repair.\n"))
+                }
+                (Ok(p), _) => p.clone(),
+                (Err(_), Ok((h, e))) => (h.clone(), e.clone()),
+                _ => return Err(String::from("both copies are damaged: use RESCUE GPT RESTORE with a saved file")),
+            };
+            if !yes {
+                return Err(String::from("repair writes the partition table: add YES"));
+            }
+            let mut g = gpt_from(dev, bs, blocks, h, e)?;
+            write_tables(&mut g)?;
+            let _ = writeln!(
+                out,
+                "Both copies of the table on {} are written again from the good one. Your partitions were not touched.",
+                disk.to_ascii_uppercase()
+            );
+        }
+        "restore" => {
+            let spec = words.get(2).ok_or_else(|| String::from(usage))?;
+            let f = vol_read(spec)?;
+            if f.len() < 52 + 92 || &f[..8] != GPT_MAGIC {
+                return Err(alloc::format!("{}: not a saved partition table", spec));
+            }
+            let (body, sum) = f.split_at(f.len() - 32);
+            if crate::syscheck::sha256(body)[..] != sum[..] {
+                return Err(alloc::format!("{}: the file is damaged (SHA-256 differs)", spec));
+            }
+            let fbs = le32(body, 8) as u64;
+            let fblocks = le64(body, 12);
+            if fbs != bs || fblocks != blocks {
+                return Err(alloc::format!(
+                    "{} was saved from a disk of {} sectors of {} bytes; this one has {} of {}: wrong disk",
+                    spec,
+                    fblocks,
+                    fbs,
+                    blocks,
+                    bs
+                ));
+            }
+            let h = body[20..20 + bs as usize].to_vec();
+            let e = body[20 + bs as usize..].to_vec();
+            // The disk's GUID must match a copy still readable, so a file
+            // from another disk of the same size is refused.
+            for c in [&primary, &backup].into_iter().flatten() {
+                if c.0[56..72] != h[56..72] {
+                    return Err(alloc::format!(
+                        "{} belongs to disk {}, but this one is {}: wrong disk",
+                        spec,
+                        guid_of(&h),
+                        guid_of(&c.0)
+                    ));
+                }
+            }
+            if !yes {
+                return Err(String::from("restore writes the partition table: add YES"));
+            }
+            let mut g = gpt_from(dev, bs, blocks, h, e)?;
+            write_tables(&mut g)?;
+            let _ = writeln!(
+                out,
+                "The partition table of {} is back as saved in {}. Restart before using its partitions.",
+                disk.to_ascii_uppercase(),
+                spec
+            );
+        }
+        _ => return Err(String::from(usage)),
+    }
+    Ok(out)
 }

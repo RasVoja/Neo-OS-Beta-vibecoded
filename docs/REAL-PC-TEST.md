@@ -605,6 +605,95 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bx. Fonts, the sound map, Wi-Fi and airplane mode, photocopies from scans, soft window edges (17 December 2026, steps 631, 887, 626, 753, 696)
+
+Start the installed Neo updated with the new files. Takes about 10 minutes. For row 1 put a TrueType font from Windows (for example `C:\Windows\Fonts\arial.ttf`) on a FAT32 stick.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `MOUNT`, then `FONTS USB0:arial.ttf` (SR `FONTOVI`) | *Arial Regular, outlines, N glyphs, ... KB* and *Has every Serbian letter, Latin and Cyrillic.* (or the letters it misses) |
+| 2 | `SOUND MAP` | *Sound map (Settings › Sound › Map):*, a line per program with a wire to card 1 and its name |
+| 3 | `SOUND MAP ritam 2`, `SOUND MAP SAVE pesma`, `SOUND MAP ritam 1`, `SOUND MAP LOAD pesma` | Ritam 8 moves to card 2 and comes back with the saved project (needs two cards, for example the onboard and a USB one) |
+| 4 | `WIFI` | *Wi-Fi adapters:* with the card's name if the board has Wi-Fi (*... found; its driver comes in step 625*), else *No Wi-Fi adapter*; *Airplane mode: off*; photo |
+| 5 | `WIFI AIRPLANE ON`, restart, `WIFI`, then `WIFI AIRPLANE OFF` | *Airplane mode: on* stays after the restart |
+| 6 | Copy a JPEG photo of a document (for example a phone photo of an ID card front and back) to the stick, then `COPY PRT: USB0:front.jpg USB0:back.jpg IDCARD` | *COPY: ID card, front and back on one page (A4, 1 cop.) written to RAM:copy.pcl (N bytes of PCL).* |
+| 7 | `COPY PRT: USB0:front.jpg TWOUP` and `COPY PRT: USB0:front.jpg DARKER COPIES 2 TO RAM:c.pcl` | *TWOUP and IDCARD need two scans*; the second is written with *darker, ... 2 cop.* |
+| 8 | View › Effects › Full, open two windows | Rounded windows now have a soft light edge inside the top and left and a dark one inside the right and bottom; photo |
+| 9 | The menu bar menu with *Fonts (FONTS)*, *Network › Wi-Fi (WIFI)*, *Gramophone › Sound map*; `PREFS` | Neo DOS runs each; Prefs list *Fonts*, *Wi-Fi and airplane mode*, *Sound map* |
+
+Same as a list: 1) FONTS on a Windows font; 2) SOUND MAP; 3) move a wire, SAVE and LOAD; 4) WIFI; 5) airplane mode after a restart; 6) ID card copy; 7) TWOUP and DARKER; 8) soft window edges; 9) menus and Prefs.
+
+## 4bw. Partition table rescue (17 December 2026, step 364)
+
+Start Neo **from the stick** (the ISO). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Use a FAT32 stick for the saved table. Takes about 10 minutes. Only `CHECK` and `SAVE` are needed on your PC; `REPAIR` and `RESTORE` write the table, so try them only on a spare disk.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PART`, then `RESCUE GPT CHECK nvme` (SR `SPAS GPT PROVERI nvme`) | *GPT on NVME: ... sectors*, *First copy (start of the disk): good*, *Backup copy (end of the disk): good*, *Both copies are good and the same.*; photo |
+| 2 | `MOUNT`, then `RESCUE GPT SAVE nvme USB0:gpt-nvme.neogpt` | *The partition table of NVME (N partitions, disk ...) is saved in USB0:gpt-nvme.neogpt*; on Windows the file is about 17 KB |
+| 3 | `RESCUE GPT REPAIR nvme` (no confirmation) | Two red lines *!! This writes the disk's partition table...* and nothing is written |
+| 4 | Menu bar › Tools › *Partition table rescue (RESCUE)* | Neo DOS runs `RESCUE GPT CHECK nvme` |
+| 5 | (spare disk only) `RESCUE GPT RESTORE <disk> USB0:gpt-<disk>.neogpt YES <disk>` | *The partition table of ... is back as saved*; with the file of another disk: *... wrong disk* |
+
+Same as a list: 1) RESCUE GPT CHECK; 2) SAVE to a stick; 3) REPAIR without confirmation writes nothing; 4) the menu item; 5) RESTORE on a spare disk only.
+
+## 4bv. Printing without drivers: PCL XL, IPP, printer status, scanning (17 December 2026, steps 630, 711, 721, 751, 752)
+
+Start the installed Neo updated with the new files. Takes about 15 minutes. Sending to the printer itself comes in the next part, so the jobs are written to files; on Windows you can send a file to a printer to check it.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PRINT TEST TO RAM:t.pxl XL` | *PRINT: 1 pages of the test page ... written to RAM:t.pxl (N bytes of PCL XL)* |
+| 2 | `PRINT TEST TO RAM:t.pwg IPP` | *... (N bytes of IPP and PWG raster)*; this is the format of the HP LaserJet MFP M139-M142 |
+| 3 | Plug in the M139-M142 (or another printer) by USB, then `PRINTERS` and `USB` | The printer with its Device ID; `USB` says *printer, IPP over USB (driverless)* for the M139-M142; photo |
+| 4 | `WRITE RAM:s.txt CODE=41000`, then `PRINTSTATUS RAM:s.txt` | *Printer (PJL): stopped, needs you* and *Out of paper: put paper in the tray.* |
+| 5 | `SCAN JOB TO RAM:j.xml COLOR PDF`, then `TYPE RAM:j.xml` | *an eSCL scan job (300 dpi, colour, PDF) written to RAM:j.xml*; the XML Neo will send to the scanner |
+| 6 | Menu bar › View › *Printers › Test page (PCL XL)*, *(IPP)*, *Status* | Neo DOS runs each |
+| 7 | (optional, on Windows) copy `t.pxl` to a stick and send it to a PCL 6 LaserJet (`copy /b t.pxl \\localhost\<shared printer>`) | The Serbian test page with č, ć, đ and Cyrillic; photo |
+
+Same as a list: 1) PCL XL file; 2) IPP file; 3) USB printer named; 4) PRINTSTATUS; 5) SCAN JOB; 6) menu items; 7) optional print from Windows.
+
+## 4bu. Tuned for this PC: processor, graphics card, HDR (17 December 2026, steps 629, 633, 634)
+
+Start the installed Neo updated with the new files. Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `PROFILE` (or Menu bar › View › *Processor profile*) | *CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000, Threadripper 3000, EPYC Rome)* and *x86-64 level: v3; tuned: v3 build; 4-core CCX ...*; photo |
+| 2 | `GFX CARD` (or View › *Graphics card profile*) | *Card: 8086:e20b Intel Arc B580*, *Family: Intel Xe2 (Battlemage)*, the best mode, 10 bits, HDR, AV1, *Resizable BAR: used when it is on in the BIOS*; photo |
+| 3 | `GFX EDID`, then `GFX` | With an HDR monitor a line *HDR: PQ (HDR10) ..., up to N nits, BT.2020 colours*; without one no HDR line |
+| 4 | `BOOTLOG HDR` | *Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)* |
+
+Same as a list: 1) PROFILE with Zen 2 and v3; 2) GFX CARD with Arc B580; 3) HDR line from the monitor; 4) the HDR self-test.
+
+## 4bt. Camera, Knowledge Library, the Treasury shelf (17 December 2026, steps 738, 741, 748, 879)
+
+Start the installed Neo updated with the new files. Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Plug in a USB webcam, then `CAMERA` (SR `KAMERA`) | Its line *webcam (USB Video Class ...)*, *The picture comes with the UVC driver*, *The camera is off for every program.* |
+| 2 | `CAMERA ALLOW snaps`, `CAMERA`, `CAMERA DENY snaps` | *May use the camera: snaps*, then *snaps may not use the camera any more.*; the list stays after a restart |
+| 3 | `KNOW BOOT:tools/neo-znanje.zim` (SR `ZNANJE`) | *ZIM 6.1, N entries*, *Main page: Neo: programi i priručnik* |
+| 4 | `KNOW BOOT:tools/neo-znanje.zim FIND kalk`, then `... READ Renewal` | *Kalkulator* found; the Renewal page as text |
+| 5 | (optional) a Kiwix ZIM from download.kiwix.org on a stick: `KNOW USB0:<name>.zim` and `FIND` | Its size and titles found; `READ` says *compressed with zstd (the decoder comes next)* |
+| 6 | `TREASURY` (SR `RIZNICA`), `TREASURY ADD office`, `TREASURY`, `TREASURY REMOVE office` | The shelf with *[Installed]* and *[Add]*; Office moves between them; Basics cannot be removed |
+| 7 | Menu bar › View › *Camera and permissions*, *Knowledge Library*; `PREFS privacy`, `PREFS devices` | Each runs; Prefs show *Camera: who may use it* and *Printer status* |
+
+Same as a list: 1) webcam named; 2) CAMERA ALLOW and DENY; 3) KNOW; 4) FIND and READ; 5) a real Kiwix file; 6) TREASURY shelf; 7) menus and Prefs.
+
+## 4bs. Report a bug from the Grim Reaper, menus in columns, ZIP with compression (17 December 2026, steps 772, 813)
+
+Start the installed Neo updated with the new files. Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `RUN crash` | The Grim Reaper window with five buttons; *Report* types `BUGREPORT Guru Meditation #... crash` and the report is in RAM:bug-report.txt |
+| 2 | Open the first menu of the menu bar (the long one) | It shows in columns and every item can be clicked, also the last ones (before, they went past the bottom of the screen) |
+| 3 | `PACK RAM:t.zip BOOT:s/`, `ZIP LIST RAM:t.zip` | The file packed with *deflate* (smaller than before); on Windows the ZIP opens |
+
+Same as a list: 1) Report button; 2) long menus in columns; 3) ZIP with deflate.
+
 ## 4br. Renewal: what an update brings, a differential update, going back (17 December 2026, steps 279, 280, 342)
 
 Start the **installed** Neo. **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Put the new `neo-update.tar` (or `neo-update-delta.tar`) on a FAT32 stick. Takes about 15 minutes.

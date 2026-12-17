@@ -489,6 +489,21 @@ pub fn corner_edge(s: &Screen, (x, y, w, h): Rect, line: u32) {
     }
 }
 
+/// The inner edge of a window in a round look (step 696, second part): a
+/// light line just inside the top and the left, a dark one inside the
+/// right and the bottom, so the window reads as a soft raised panel (MUI's
+/// frames, Amiga, 1993). It stays clear of the rounded corners.
+pub fn inner_edge(s: &Screen, (x, y, w, h): Rect, light: u32, dark: u32) {
+    let r = ROUND.len() as i32 + 1;
+    if w < 2 * r + 2 || h < 2 * r + 2 {
+        return;
+    }
+    s.rect(x + r, y + 1, w - 2 * r, 1, light);
+    s.rect(x + 1, y + r, 1, h - 2 * r, light);
+    s.rect(x + r, y + h - 2, w - 2 * r, 1, dark);
+    s.rect(x + w - 2, y + r, 1, h - 2 * r, dark);
+}
+
 // --- MUI backgrounds (E18) ---
 
 /// A colour made darker: `keep` thousandths of each channel.

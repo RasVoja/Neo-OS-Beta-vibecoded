@@ -251,7 +251,7 @@ Inspired by: FILENOTE (AmigaDOS, 1985), Ambient's Comment column (MorphOS), the 
 
 | Step | Done | Not yet |
 | --- | --- | --- |
-| 772 | neo-zip.library (alias xadmaster.library): ZIP read (stored and deflate, CRC-32 checked), written (stored); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <folder/ or pattern>`; names cannot leave the folder | Archives shown as folders in Cabinet Pro and the Drawer, compressed writing, LhA, 7z, tar.gz; archives over 2 MB |
+| 772 | neo-zip.library (alias xadmaster.library): ZIP read (stored and deflate, CRC-32 checked), written (stored and deflate, step 772 second part); `ZIP LIST`, `ZIP TYPE`, `UNPACK [TO]`, `PACK <folder/ or pattern>`; names cannot leave the folder | Archives shown as folders in Cabinet Pro and the Drawer, LhA, 7z, tar.gz; archives over 2 MB |
 | 763 | `DISKHEALTH`: the NVMe health log (temperature, life used, spare, hours, power cycles, unsafe shutdowns, media errors) and a verdict in plain words; the kernel keeps the admin queue for it (HW call 41) | SATA SMART through AHCI, the Caretaker's Disks page, the Lamp, the trend over time, `IMAGE WRITE` to a stick (writing to USB sticks needs the Installer's safety checks first) |
 | 765 | *Generalka* checks in CI: host tests that feed thousands of damaged inputs to every file reader Neo has in a library (ISO 9660/Joliet, ZIP and inflate, WAV header and markers, code pages); they found and fixed a crash on a too-short ISO directory record; `VER` names the release kind | Miri and sanitizers (need a nightly toolchain in CI), DOCX/XLSX/PNG/QOI readers (not coded yet), Renewal's label |
 

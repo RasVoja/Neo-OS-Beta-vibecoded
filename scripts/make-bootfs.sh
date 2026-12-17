@@ -28,6 +28,9 @@ fi
 layout="s l libs devs prefs tools expansion"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
+    # Neo's own small Knowledge Library (step 748): the program manual as
+    # a ZIM file, read with KNOW BOOT:tools/neo-znanje.zim.
+    python3 -I "$root/scripts/make-zim.py" "$stage/tools/neo-znanje.zim" "$root/docs/PROGRAMS.md" "$root/docs/PROGRAMS.sr.md"
 fi
 # LIBSTAT (step 861): every library-shaped crate, its version, the
 # programs in bin/ that carry a copy of it, and the size of its code, so
@@ -35,7 +38,7 @@ fi
 if [ "$kind" = boot ]; then
     {
         echo "# name|version|programs|code bytes (scripts/make-bootfs.sh, step 861)"
-        for lib in neo-rt neo-gfx neo-keys neo-ring neo-guide neo-dos neo-hw neo-look neo-locale neo-lux neo-basic neo-wave neo-disc neo-zip neo-jpeg neo-print; do
+        for lib in neo-rt neo-gfx neo-keys neo-ring neo-guide neo-dos neo-hw neo-look neo-locale neo-lux neo-basic neo-wave neo-disc neo-zip neo-jpeg neo-print neo-zim neo-font; do
             ver=$(sed -n 's/^version = "\(.*\)"/\1/p' "user/$lib/Cargo.toml" | head -n 1)
             users=""
             for prog in $(ls "$stage/bin"); do

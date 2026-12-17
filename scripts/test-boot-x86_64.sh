@@ -73,6 +73,7 @@ expect "Release 0.1-dev, test build "
 # Four processors and the power registers, from the ACPI tables; all four
 # are started and share the jobs of the self-test (step 124).
 expect "SMP: 4 processors listed, 4 running (local APIC IDs 0,1,2,3)."
+expect "Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits, BT.2020 true)"
 expect "Self-test: TLSF real-time allocator ok (512 blocks x 8 rounds, pool whole again"
 expect "Self-test: jobs on every processor ok (256 jobs on 4 of 4 processors)"
 expect "Self-test: a block per processor ok (4 blocks"
@@ -104,11 +105,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 22 files"
+expect "Boot image at 0x[0-9a-f]*: 23 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (22 files"
+expect "Self-test: boot image ok (23 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 21 files whole (SHA-256), read only."
+expect "^System volume: 22 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS Lite boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -164,10 +165,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *22 files"
+expect "  BOOT:  *23 files"
 expect "  DH0:  *11 files"
 expect "  bin/neodos "
-expect "22 files on BOOT:"
+expect "23 files on BOOT:"
 expect "Neo Boing Platinum OS Lite boot image"
 expect "Neo Boing Platinum OS Lite disk DH0:"
 expect "DH0:> crash"
@@ -1222,7 +1223,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 22"
+expect "^Фајлова на BOOT: 23"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -2224,7 +2225,7 @@ boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "PREFS hubs: exit status $status, expected 33"
 expect "^Prefs: eight hubs (PREFS <hub>):"
-expect "^  8. Privacy and security  (PREFS privacy; 1 easy, 1 more)"
+expect "^  8. Privacy and security  (PREFS privacy; 2 easy, 1 more)"
 expect "^  Goodbye screens: "
 expect "^  Lock screen and PIN: -  (LOCK PIN <pin>"
 expect "^  More… (1 advanced): PREFS privacy MORE"
@@ -2271,7 +2272,7 @@ input=""
 read_only_disk
 [ "$status" -eq 33 ] || fail "ZIP: exit status $status, expected 33"
 expect "^PACK: dh0:t.zip 1 files"
-expect "^  startup-sequence  *[0-9]* *[0-9]* stored"
+expect "^  startup-sequence  *[0-9]* *[0-9]* deflate"
 expect "^  startup-sequence  *[0-9]* CRC ok"
 expect "^UNPACK: 1 unpacked, 0 not"
 expect "^; S:Startup-Sequence"
@@ -2305,6 +2306,78 @@ read_only_disk
 [ "$status" -eq 33 ] || fail "event at start: exit status $status, expected 33"
 expect "^Event start (DH0:s/on-start)"
 expect "^Zdravo od starta$"
+
+# Round 4: step 630 PCL XL, step 364 RESCUE GPT without a GPT disk.
+fresh_disk
+input='print test to ram:t.pxl xl
+rescue gpt check nvme
+spas
+profile
+gfx card
+print test to ram:t.pwg ipp
+echo CODE=42000 >ram:s.txt
+printstatus ram:s.txt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 4: exit status $status, expected 33"
+expect "^PRINT: 1 pages of the test page (A4, one side, 300 dpi, toner normal, 1 cop.) written to ram:t.pxl ([0-9]* bytes of PCL XL)."
+expect "^The Installer did nothing: no such disk to install on"
+expect "^RESCUE GPT CHECK <disk> | SAVE <disk> VOL:file"
+expect "^x86-64 level: v[0-4]; tuned: .* (step 633)."
+expect "^Neo has no profile for this card yet"
+expect "^PRINT: 1 pages of the test page .* written to ram:t.pwg ([0-9]* bytes of IPP and PWG raster)."
+expect "^Printer (PJL): stopped, needs you"
+expect "^  Paper jam: open the back or front door"
+
+# Round 4: step 748 KNOW reads Neo's own ZIM, steps 738 and 741 CAMERA.
+fresh_disk
+input='know boot:tools/neo-znanje.zim
+know boot:tools/neo-znanje.zim find kalk
+know boot:tools/neo-znanje.zim read Renewal
+camera allow snaps
+camera
+camera deny snaps
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 4 (KNOW, CAMERA): exit status $status, expected 33"
+expect "^boot:tools/neo-znanje.zim: ZIM 6.1, [0-9]* entries"
+expect "^Main page: Neo: programi i priručnik"
+expect "^  Kalkulator"
+expect "^== Renewal =="
+expect "^Updates the installed Neo from a flash stick"
+expect "^No webcam on USB (USB Video Class)."
+expect "^May use the camera: snaps"
+expect "^snaps may not use the camera any more."
+
+# Round 4: steps 879, 752, 631, 887, 626, 753.
+fresh_disk
+input='treasury add office
+treasury
+scan job to ram:j.xml color
+scan caps ram:j.xml
+fonts boot:README
+sound map ritam 1
+wifi
+jpeg test
+copy prt: ram:test.jpg ram:test.jpg idcard
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "round 4 (TREASURY, SCAN, FONTS, SOUND MAP, WIFI, COPY PRT:): exit status $status, expected 33"
+expect "^Office is on the shelf as Installed."
+expect "^  \[Installed\] Office (450 MB)"
+expect "^SCAN: an eSCL scan job (300 dpi, colour, JPEG) written to ram:j.xml."
+expect "^Scanner: glass, 300-300 dpi, colour, JPEG"
+expect "^FONTS: boot:README: not a TrueType or OpenType font"
+expect "^  Ritam 8 *───> 1"
+expect "^Wi-Fi adapters:"
+expect "^Airplane mode: off"
+expect "^COPY: ID card, front and back on one page (A4, 1 cop.) written to ram:copy.pcl ([0-9]* bytes of PCL)."
 
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
@@ -2470,7 +2543,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 21 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 22 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"

@@ -270,6 +270,70 @@ _, used2 = table(alt)
 assert used == used2 == 3, (used, used2)
 print("GPT whole: 3 partitions in both copies")
 PY
+# Time Traveller Rescue for the GPT (step 364): the first copy is damaged,
+# CHECK sees it, REPAIR rebuilds it from the backup, SAVE keeps the table
+# on a stick; then both copies are wiped and RESTORE brings them back.
+gpt_whole() {
+    python3 - "$disk" <<'PY' || fail "$1"
+import struct, sys, zlib
+f = open(sys.argv[1], "rb")
+def table(lba):
+    f.seek(lba * 512)
+    h = bytearray(f.read(92))
+    crc = struct.unpack_from("<I", h, 16)[0]
+    struct.pack_into("<I", h, 16, 0)
+    assert h[:8] == b"EFI PART" and zlib.crc32(bytes(h)) == crc
+    alt, ent, n, size, ecrc = struct.unpack_from("<Q", h, 32)[0], *struct.unpack_from("<QIII", h, 72)
+    f.seek(ent * 512)
+    e = f.read(n * size)
+    assert zlib.crc32(e) == ecrc
+    return alt, sum(1 for i in range(n) if any(e[i * size:i * size + 16]))
+alt, used = table(1)
+_, used2 = table(alt)
+assert used == used2 == 3, (used, used2)
+PY
+}
+stick=$(mktemp)
+truncate -s 64M "$stick"
+mformat -i "$stick" -F -v RESCUE ::
+python3 - "$disk" <<'PY2'
+import sys
+f = open(sys.argv[1], "r+b")
+f.seek(512 + 40)
+f.write(b"\xde\xad")
+PY2
+usb="-drive file=$stick,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0"
+typed 15 'mount\rrescue gpt check nvme\rrescue gpt repair nvme yes\rrescue gpt repair nvme yes nvme\rrescue gpt check nvme\rrescue gpt save nvme usb0:gpt.neogpt\r' \
+    -drive file="$image",media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bus=ide.0,bootindex=0 $usb
+echo "--- UEFI: RESCUE GPT CHECK, REPAIR, SAVE (exit $status)"
+grep -a "^GPT on\|^  First copy\|^  Backup copy\|^  Both\|^  One\|^!!\|^Both copies\|^The partition table" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "RESCUE GPT: exit status $status, expected 33"; }
+expect "^  First copy (start of the disk): damaged: header CRC is wrong"
+expect "^  One copy is damaged: RESCUE GPT REPAIR rebuilds it from the good one."
+expect "^!! To confirm, add YES and the disk's name once more"
+expect "^Both copies of the table on NVME are written again from the good one."
+expect "^  Both copies are good and the same."
+expect "^The partition table of NVME (3 partitions, disk .*) is saved in usb0:gpt.neogpt"
+gpt_whole "RESCUE GPT REPAIR did not make both tables whole"
+mcopy -i "$stick" ::/gpt.neogpt - | head -c 8 | grep -q NEOGPT01 || fail "usb0:gpt.neogpt is not a saved table"
+python3 - "$disk" <<'PY2'
+import os, sys
+f = open(sys.argv[1], "r+b")
+f.seek(512)
+f.write(bytes(512 * 33))
+f.seek(-512 * 33, os.SEEK_END)
+f.write(bytes(512 * 33))
+PY2
+typed 15 'mount\rrescue gpt check nvme\rspas gpt vrati nvme usb0:gpt.neogpt da nvme\r' \
+    -drive file="$image",media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bus=ide.0,bootindex=0 $usb
+echo "--- UEFI: RESCUE GPT RESTORE after both copies were wiped (exit $status)"
+grep -a "^  Both\|^The partition table\|did nothing" "$log" || true
+[ "$status" -eq 33 ] || { tail -40 "$log"; fail "RESCUE GPT RESTORE: exit status $status, expected 33"; }
+expect "^  Both copies are damaged: only RESCUE GPT RESTORE from a saved file can help."
+expect "^Tabela particija diska NVME je vraćena\|^The partition table of NVME is back as saved in usb0:gpt.neogpt"
+gpt_whole "RESCUE GPT RESTORE did not bring both tables back"
+rm -f "$stick"
+echo "GPT rescue: repair, save and restore work"
 # SATA (steps 684 to 687): an empty SATA disk becomes Neo's whole disk
 # (INSTALL DO WHOLE: a new GPT, an EFI partition formatted FAT32, Neo),
 # the PC starts from it with DH0: on the Neo partition of the SATA disk,

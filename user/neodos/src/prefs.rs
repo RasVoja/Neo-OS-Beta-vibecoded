@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 38] = [
+const PREFS: [Pref; 48] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -341,6 +341,80 @@ const PREFS: [Pref; 38] = [
         false,
     ),
     p(PRIVACY, ("Secure Boot", "Secure Boot"), "", "SECUREBOOT", "secure boot potpis signature mok", true),
+    // Round 4 (17 December 2026): steps 741, 711, 634, 748 and 364.
+    p(
+        PRIVACY,
+        ("Kamera: ko sme da je koristi", "Camera: who may use it"),
+        "camera",
+        "CAMERA ALLOW <program> | CAMERA DENY <program> | CAMERA OFF",
+        "camera kamera webcam veb privatnost",
+        false,
+    ),
+    p(
+        DEVICES,
+        ("Stanje štampača", "Printer status"),
+        "",
+        "PRINTSTATUS <file>",
+        "printer stampac toner papir paper jam zaglavljen",
+        false,
+    ),
+    p(
+        GRAPHICS,
+        ("Profil grafičke kartice", "Graphics card profile"),
+        "",
+        "GFX CARD",
+        "gpu kartica card arc radeon geforce hdr",
+        false,
+    ),
+    p(
+        SYSTEM,
+        ("Biblioteka znanja", "Knowledge Library"),
+        "",
+        "KNOW <file.zim> [FIND | READ]",
+        "kiwix zim wikipedia znanje knowledge offline",
+        false,
+    ),
+    p(
+        SYSTEM,
+        ("Spas tabele particija", "Partition table rescue"),
+        "",
+        "RESCUE GPT CHECK|SAVE|REPAIR|RESTORE <disk>",
+        "gpt particije partitions rescue spas disk",
+        true,
+    ),
+    p(
+        DEVICES,
+        ("Skener", "Scanner"),
+        "",
+        "SCAN CAPS <file.xml> | SCAN JOB TO <file.xml>",
+        "scanner skener escl airscan",
+        false,
+    ),
+    p(
+        SYSTEM,
+        ("Riznica: polica programa", "Treasury: the shelf"),
+        "shelf",
+        "TREASURY ADD|REMOVE <group>",
+        "riznica treasury programi apps paketi packages",
+        false,
+    ),
+    p(LOOK, ("Fontovi", "Fonts"), "", "FONTS <file.ttf>", "font fontovi slova letters dejavu liberation", false),
+    p(
+        NET,
+        ("Wi-Fi i režim aviona", "Wi-Fi and airplane mode"),
+        "airplane",
+        "WIFI, WIFI AIRPLANE ON|OFF",
+        "wifi wlan bezicna wireless avion airplane",
+        false,
+    ),
+    p(
+        SOUND,
+        ("Mapa zvuka", "Sound map"),
+        "soundmap",
+        "SOUND MAP <program> <card>, SOUND MAP SAVE|LOAD <project>",
+        "mapa map zice wires kartice cards",
+        false,
+    ),
 ];
 
 /// Step 762: words other systems use, and the word Neo finds them by.

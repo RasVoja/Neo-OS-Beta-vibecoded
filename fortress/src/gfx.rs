@@ -51,6 +51,13 @@ pub struct Monitor {
     pub bits: u32,
     /// An HDR static metadata block in its CTA-861 extension.
     pub hdr: bool,
+    /// Its transfer functions (step 629): bit 0 SDR, 1 HDR gamma, 2 PQ
+    /// (SMPTE ST 2084, HDR10), 3 HLG.
+    pub hdr_eotf: u8,
+    /// The brightest the monitor says it can show (nits), if it says.
+    pub hdr_max_nits: u32,
+    /// BT.2020 colours in its colorimetry block.
+    pub bt2020: bool,
     pub modes: Vec<Mode>,
 }
 
@@ -394,6 +401,16 @@ pub fn parse_edid(e: &[u8; 256]) -> Monitor {
             let (tag, len) = (x[at] >> 5, (x[at] & 31) as usize);
             if tag == 7 && len >= 1 && x[at + 1] == 6 {
                 m.hdr = true;
+                if len >= 2 {
+                    m.hdr_eotf = x[at + 2] & 0x3F;
+                }
+                if len >= 4 && x[at + 4] != 0 {
+                    m.hdr_max_nits = luminance(x[at + 4]);
+                }
+            }
+            // Colorimetry (extended tag 5): BT.2020 YCC or RGB.
+            if tag == 7 && len >= 2 && x[at + 1] == 5 {
+                m.bt2020 = x[at + 2] & 0xE0 != 0;
             }
             at += len + 1;
         }
@@ -401,6 +418,42 @@ pub fn parse_edid(e: &[u8; 256]) -> Monitor {
     m.modes.sort_by(|a, b| (b.w * b.h, b.hz).cmp(&(a.w * a.h, a.hz)));
     m.modes.dedup_by(|a, b| a.w == b.w && a.h == b.h && a.hz == b.hz);
     m
+}
+
+/// Step 629's self-test: a made-up EDID with a CTA-861 extension that
+/// has an HDR static metadata block (PQ and HLG, coded 115 = 603 nits)
+/// and a colorimetry block with BT.2020.
+pub fn hdr_self_test() -> (bool, String) {
+    let mut e = [0u8; 256];
+    e[18] = 1;
+    e[19] = 4;
+    e[126] = 1;
+    e[128] = 2;
+    e[129] = 3;
+    let blocks = [0xE6, 6, 0x0D, 0x01, 115, 90, 0, 0xE3, 5, 0xC0, 0];
+    e[132..132 + blocks.len()].copy_from_slice(&blocks);
+    e[130] = (4 + blocks.len()) as u8;
+    let m = parse_edid(&e);
+    let ok = m.hdr && m.hdr_eotf == 0x0D && m.hdr_max_nits == 603 && m.bt2020 && luminance(0) == 50;
+    (
+        ok,
+        alloc::format!(
+            "PQ {}, HLG {}, {} nits, BT.2020 {}",
+            m.hdr_eotf & 4 != 0,
+            m.hdr_eotf & 8 != 0,
+            m.hdr_max_nits,
+            m.bt2020
+        ),
+    )
+}
+
+/// CTA-861.3 coded luminance: 50 x 2^(cv/32) nits (step 629).
+fn luminance(cv: u8) -> u32 {
+    const FRAC: [u32; 32] = [
+        1000, 1022, 1044, 1067, 1091, 1114, 1139, 1164, 1189, 1215, 1242, 1269, 1297, 1325, 1354, 1384, 1414, 1445,
+        1477, 1509, 1542, 1576, 1610, 1646, 1682, 1719, 1756, 1795, 1834, 1874, 1915, 1957,
+    ];
+    50 * (1u32 << (cv / 32)) * FRAC[(cv % 32) as usize] / 1000
 }
 
 /// What the Intel Xe display engine shows (step 336, read only): for each
@@ -555,6 +608,27 @@ pub fn board(modes: bool) -> String {
                 let _ = write!(t, ", {} bits a colour", m.bits);
             }
             let _ = writeln!(t, "{}.", if m.hdr { ", HDR" } else { "" });
+            if m.hdr {
+                // Step 629: what kind of HDR, how bright, which colours.
+                let mut kinds = String::new();
+                for (bit, name) in [(4u8, "PQ (HDR10)"), (8, "HLG"), (2, "HDR gamma")] {
+                    if m.hdr_eotf & bit != 0 {
+                        if !kinds.is_empty() {
+                            kinds.push_str(", ");
+                        }
+                        kinds.push_str(name);
+                    }
+                }
+                let _ = write!(t, "HDR: {}", if kinds.is_empty() { "said, no transfer named" } else { kinds.as_str() });
+                if m.hdr_max_nits > 0 {
+                    let _ = write!(t, ", up to {} nits", m.hdr_max_nits);
+                }
+                let _ = writeln!(
+                    t,
+                    "{}; GFX PROFILE HDR turns it on once the card's own driver runs (step 629).",
+                    if m.bt2020 { ", BT.2020 colours" } else { "" }
+                );
+            }
         }
         None => {
             let _ = writeln!(t, "Monitor: EDID not read yet (GFX EDID reads it over the cable of an Intel Arc card).");

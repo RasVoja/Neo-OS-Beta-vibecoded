@@ -188,6 +188,22 @@ impl Device {
                 // Creator wire their back jacks to a Realtek ALC1220-VB on
                 // USB, not to HD Audio (S-162 test: "no codec").
                 // Class 07: a printer (step 708); its Device ID is in PRINTERS.
+                // Class 0e: USB Video Class, a webcam (step 738): found and
+                // named; CAMERA shows it, the picture comes with its driver.
+                Kind::Other if self.interfaces.contains(" 0e.01.") => {
+                    alloc::format!(
+                        "webcam (USB Video Class; CAMERA shows it, the picture comes next; interfaces{})",
+                        self.interfaces
+                    )
+                }
+                // 07.01.04: IPP over USB (step 721), driverless printers such as
+                // the HP LaserJet MFP M139-M142.
+                Kind::Other if self.interfaces.contains(" 07.01.04") => {
+                    alloc::format!(
+                        "printer, IPP over USB (driverless; PRINTERS shows it; interfaces{})",
+                        self.interfaces
+                    )
+                }
                 Kind::Other if self.interfaces.contains(" 07.01.") => {
                     alloc::format!("printer (USB printer class; PRINTERS shows it; interfaces{})", self.interfaces)
                 }
