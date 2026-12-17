@@ -482,3 +482,58 @@ pub fn undo_complete<'w>(template: &str, was: impl Fn(&str) -> Option<&'w str>) 
     }
     true
 }
+
+/// Which text a catalog holds (step 866).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Tongue {
+    /// Serbian; the Cyrillic one is made from it.
+    Serbian,
+    English,
+}
+
+/// The guide's texts as catalog lines (`key = text`), the way
+/// `neo-locale` reads them: `title`, `ask.<var>`, `plan.<n>`. Each line
+/// is handed to `put` so the caller may change its script (Cyrillic).
+pub fn catalog(text: &str, tongue: Tongue, mut put: impl FnMut(&str, &str)) -> usize {
+    let mut n = 0;
+    let mut plan = 0;
+    let mut key = [0u8; 48];
+    for l in lines(text) {
+        let (k, sr, en): (&str, &str, &str) = match l {
+            Line::Title(sr, en) => ("title", sr, en),
+            Line::Ask(a) => {
+                let mut w = Out { out: &mut key, n: 0 };
+                w.push("ask.");
+                w.push(a.var);
+                let kn = w.n;
+                let k = core::str::from_utf8(&key[..kn]).unwrap_or("ask");
+                put(k, if tongue == Tongue::Serbian { a.sr } else { a.en });
+                n += 1;
+                continue;
+            }
+            Line::Plan(sr, en) => {
+                plan += 1;
+                let mut w = Out { out: &mut key, n: 0 };
+                w.push("plan.");
+                let mut d = [0u8; 4];
+                let mut i = d.len();
+                let mut v = plan;
+                while v > 0 && i > 0 {
+                    i -= 1;
+                    d[i] = b'0' + (v % 10) as u8;
+                    v /= 10;
+                }
+                w.push(core::str::from_utf8(&d[i..]).unwrap_or("0"));
+                let kn = w.n;
+                let k = core::str::from_utf8(&key[..kn]).unwrap_or("plan");
+                put(k, if tongue == Tongue::Serbian { sr } else { en });
+                n += 1;
+                continue;
+            }
+            _ => continue,
+        };
+        put(k, if tongue == Tongue::Serbian { sr } else { en });
+        n += 1;
+    }
+    n
+}

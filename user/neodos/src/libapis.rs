@@ -122,6 +122,35 @@ pub fn locale(arg: &str) {
         return;
     }
     if first.eq_ignore_ascii_case("catalog") || first.eq_ignore_ascii_case("katalog") {
+        // Step 866: `LOCALE CATALOG <guide>.<sr-Latn|sr-Cyrl|en> <key>`
+        // reads a catalog WIZARD CATALOG wrote in DH0:catalogs/.
+        if let Some((file, key)) = rest.split_once(' ').filter(|(f, _)| f.contains('.')) {
+            let mut p = [0u8; 80];
+            let mut n = 0;
+            for part in [crate::guide::CATALOGS, file, ".catalog"] {
+                let b = part.as_bytes();
+                let take = b.len().min(p.len() - n);
+                p[n..n + take].copy_from_slice(&b[..take]);
+                n += take;
+            }
+            let path = core::str::from_utf8(&p[..n]).unwrap_or("");
+            let mut buf = [0u8; 4096];
+            let got = crate::envver::read_small(crate::VOLUMES[crate::DH0].1, path, &mut buf);
+            let text = core::str::from_utf8(&buf[..got]).unwrap_or("");
+            if got == 0 {
+                println!(
+                    "LOCALE CATALOG: DH0:{} {}",
+                    path,
+                    tr("ne postoji (WIZARD CATALOG ga pravi).", "does not exist (WIZARD CATALOG makes it).")
+                );
+                return;
+            }
+            match neo_locale::lookup(text, key.trim()) {
+                Some((v, _)) => println!("{}: {}", key.trim(), v),
+                None => println!("LOCALE CATALOG: {} {}", key.trim(), tr("nije u katalogu.", "is not in the catalog.")),
+            }
+            return;
+        }
         match neo_locale::lookup(CATALOG, rest) {
             Some((sr, en)) => println!("{}: {} | {} | {}", rest, sr, cyr(sr), en),
             None => println!("LOCALE CATALOG: {} {}", rest, tr("nije u katalogu.", "is not in the catalog.")),

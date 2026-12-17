@@ -605,6 +605,22 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bb. Neo BASIC, katalozi vodiča i šta da instaliram (17. decembar 2026, koraci 865, 866 i 878)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 5 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT` | *1 2 3 4 5* |
+| 2 | `BASIC DOS "VER"` | Red sa verzijom Neo DOS-a |
+| 3 | Neo › *Alati › Neo BASIC* | Neo DOS pokazuje kako se koristi BASIC |
+| 4 | `VODIC CATALOG zvuk` | Tri fajla u DH0:catalogs/ |
+| 5 | `LOCALE CATALOG sound.sr-Cyrl title`, pa `TYPE DH0:catalogs/sound.sr-Latn.catalog` | *title: Звук*; srpski tekstovi vodiča za zvuk |
+| 6 | `INSTALL GROUPS`, `INSTALL GROUPS music,games`, pa `INSTALL PLAN` | Osam grupa; tvoj izbor sa veličinom; plan pokazuje *Grupe programa* |
+| 7 | Neo › *Šta da instaliram (grupe)* | Neo DOS pušta `INSTALL GROUPS` |
+
+Isto kao lista: 1) BASIC petlja; 2) DOS u BASIC-u; 3) stavka menija; 4) VODIC CATALOG; 5) čitanje kataloga; 6) INSTALL GROUPS i plan; 7) stavka menija.
+
 ## 4ba. Izgledi, jezik i radnje programa kao biblioteke (17. decembar 2026, koraci 862 do 864)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 5 minuta.

@@ -1,0 +1,10 @@
+[package]
+name = "neo-basic"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-basic.library (alias neobasic.library): embedded Neo BASIC, so any program can have macros (step 865)"
+
+[lib]
+test = false
+bench = false

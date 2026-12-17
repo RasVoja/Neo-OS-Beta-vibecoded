@@ -605,6 +605,22 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bb. Neo BASIC, guide catalogs and what to install (17 December 2026, steps 865, 866 and 878)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 5 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `BASIC FOR I=1 TO 5: PRINT I;" ";: NEXT: PRINT` | *1 2 3 4 5* |
+| 2 | `BASIC DOS "VER"` | Neo DOS's version line |
+| 3 | Neo › *Tools › Neo BASIC* | Neo DOS shows how to use BASIC |
+| 4 | `WIZARD CATALOG sound` | Three files in DH0:catalogs/ |
+| 5 | `LOCALE CATALOG sound.sr-Cyrl title`, then `TYPE DH0:catalogs/sound.en.catalog` | *title: Звук*; the English texts of the sound guide |
+| 6 | `INSTALL GROUPS`, `INSTALL GROUPS music,games`, then `INSTALL PLAN` | Eight groups; your choice with its size; the plan shows *Program groups* |
+| 7 | Neo › *What to install (groups)* | Neo DOS runs `INSTALL GROUPS` |
+
+Same as a list: 1) BASIC loop; 2) DOS inside BASIC; 3) menu item; 4) WIZARD CATALOG; 5) catalogs read; 6) INSTALL GROUPS and plan; 7) menu item.
+
 ## 4ba. Looks, language and program actions as libraries (17 December 2026, steps 862 to 864)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 5 minutes.

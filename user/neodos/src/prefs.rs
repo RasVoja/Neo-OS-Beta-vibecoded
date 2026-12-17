@@ -57,7 +57,7 @@ const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
 
-const PREFS: [Pref; 32] = [
+const PREFS: [Pref; 34] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -182,6 +182,23 @@ const PREFS: [Pref; 32] = [
         "LUX, LUX <program> <radnja|action>",
         "lux arexx radnje actions skripte",
         true,
+    ),
+    // Step 865: Neo BASIC; step 878: the groups of programs to install.
+    p(
+        SYSTEM,
+        ("Neo BASIC u programima", "Neo BASIC in programs"),
+        "",
+        "BASIC <fajl|file>, BASIC <naredbe|statements>",
+        "basic makro macro skripta script program",
+        true,
+    ),
+    p(
+        SYSTEM,
+        ("Šta da instaliram (grupe programa)", "What to install (groups of programs)"),
+        "installgroups",
+        "INSTALL GROUPS LITE|ALL|<grupe|groups>",
+        "instalacija install grupe groups paketi packages lite",
+        false,
     ),
     // Step 860: Settings › Devices, the one list of neo-hw.library.
     p(
