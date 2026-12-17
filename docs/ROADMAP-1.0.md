@@ -577,7 +577,7 @@ The owner asked how to improve on the weak points of GIMP, Inkscape and Kdenlive
 
 Serbian angle: correct Serbian Cyrillic italics (OpenType `locl`) in every program; print shop presets for Serbia (FOGRA39, PDF/X-4, Cyrillic fonts embedded); NeoFilm title templates *News*, *Wedding*, *Slava*, *School show*; the open LUT pack *Belgrade '85*.
 
-### Versions 1.0, 1.1 and 1.2: topics that had no step (steps 867 to 875)
+### Versions 1.0, 1.1 and 1.2: topics that had no step (steps 867 to 877)
 
 An audit on 17 December 2026 found topics that had been talked about but had no roadmap step, or only part of one. The owner answered *"Add all"* (17 December 2026). Documentation only, nothing is coded. No new programs: the audio editor is a mode of Gramophone, the drum machine and bass line live in its Production mode, discs go through Cabinet, Cinema and a file system handler in `DEVS:`, samples behind the logical name `SAMPLES:`. Every new function gets its place in the start menu or a menu of an existing program and an item in the pull-down menu. The browser name is decided (17 December 2026): **Voyager** in English, **Putnik** in Serbian, inspired by Voyager (Amiga, 1997), see [BROWSER.md](BROWSER.md); it is a name, not a step. The "millionaires" easter egg is not a step: it waits for the owner to confirm its text.
 
@@ -592,7 +592,9 @@ An audit on 17 December 2026 found topics that had been talked about but had no 
 | 873 | **A phone as the ARM tester, without flashing**: the Neo ARM image runs in QEMU inside Termux on an ordinary Android phone (no root, no unlocking, nothing written to the phone's system); a script and a page in REAL-PC-TEST; a report goes back the same way as from a PC tester. Target phones from the owner's list (for example Nothing Phone 2a, Redmi Turbo 5 Max) | Limbo PC Emulator (Android, 2012, to be checked); Termux (Fredrik Fornwall, Android, 2015); UTM SE (iOS, 2023) | 1.5 pm | planned for 1.2 |
 | 874 | **The Android room**: Android apps in a room of the Linux box through Waydroid with microG instead of Google services; apps open in Neo windows, files through a shared `ANDROID:` folder; installing from F-Droid; Settings › Rooms › Android. x86_64 first | Waydroid (2021); microG (Marvin Wißfeld, 2012); Anbox (2017) | 6 pm | planned for 1.1 |
 | 875 | **Goodbye screens on shutdown**: *"Dijana is sad to see you go"* (SR *„Dijani je žao što odlaziš"*) on Shut down and *"Good night"* (*„Laku noć"*) on Good night, in every look, two seconds, any key skips them, off in Settings › Look › *Goodbye screens*; Dijana curls up as in [MASCOT.md](MASCOT.md) | "It's now safe to turn off your computer" (Microsoft, Windows 95, 1995); Amiga Kickstart hand (Commodore, 1985) | 0.5 pm | planned for 1.0, group 4 |
-| | **Steps 867 to 875** | | **23 pm**: 1.0 = 3.5 (867 core, 868, 875); 1.1 = 18 (867 smart tools, 869 to 872, 874); 1.2 = 1.5 (873) | |
+| 876 | **Homage to Voyager in the browser** (the owner, 17 December 2026: Voyager in English, Putnik in Serbian): a spinning platinum ball in the toolbar while a page loads, Help › About Voyager with the name's origin and *in memory of Oliver Wagner, with thanks to David Gerber*; see [BROWSER.md](BROWSER.md) section 6 | Voyager (Oliver Wagner and David Gerber, VaporWare, Amiga, 1995; animated logo, to be checked) | 0.25 pm | planned for 1.0, with 700 to 703 |
+| 877 | **Retro view in Voyager**: per tab, the page as a 1997 to 2003 browser drew it (HTML 3.2 and 4, CSS 1 and 2, no JavaScript by default, Topaz fonts, optional 256 colours), a *Wayback Machine* button, also a light mode for weak PCs; NetSurf core as a small third engine; Voyager's GPL source (zapek/Voyager, amigazen/Voyager) only as a reference. Neo DOS `VOYAGER RETRO <address>` | Voyager (Amiga, 1995 to 2002); AWeb (Amiga, 1996); NetSurf (RISC OS, 2002); Wayback Machine (Internet Archive, 2001) | 2.5 pm | planned for 1.1 |
+| | **Steps 867 to 877** | | **25.75 pm**: 1.0 = 3.75 (867 core, 868, 875, 876); 1.1 = 20.5 (867 smart tools, 869 to 872, 874, 877); 1.2 = 1.5 (873) | |
 
 Serbian angle: the audio editor and the samples speak Serbian in Latin and Cyrillic, with shouts recorded in Serbian; the drum machine has a *kolo* and a *čoček* pattern (7/8, 9/8) beside the 4/4 rap and the one drop; *"Laku noć"* on shutdown follows the Yugonostalgia look's *"Kraj programa"*; the phone test means a Serbian tester with only a phone can still help.
 
@@ -614,7 +616,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 17 December 2026 (steps 832 to 851, the owner's "Da", [FUTURE-READY.md](FUTURE-READY.md), [APP-GAPS.md](APP-GAPS.md)):** 1.0 grows by **1.4 pm** (841, 845), 1.1 by **about 29.5 pm** (832 to 837, 840, 842 to 851 without the 1.2 part of 846) and 1.2 by **about 6 pm** (838, 839, generative fill in 846). The table above does not include them yet; 1.1 stays within about 3.5 to 6 % and 1.2 within about 2.5 to 4 % of 1.0.
 
-**Added on 17 December 2026 (steps 867 to 875, topics that had no step):** 1.0 grows by **3.5 pm** (867 core, 868, 875), 1.1 by **18 pm** (867 smart tools, 869 to 872, 874) and 1.2 by **1.5 pm** (873). The Android room moves from *Agreed items without a step* (4 to 8 pm) to step 874 (6 pm), so 1.1 really grows by about 12 pm. The table above does not include them yet; the percentages barely move.
+**Added on 17 December 2026 (steps 867 to 877, topics that had no step and the Voyager homage):** 1.0 grows by **3.75 pm** (867 core, 868, 875, 876), 1.1 by **20.5 pm** (867 smart tools, 869 to 872, 874, 877) and 1.2 by **1.5 pm** (873). The Android room moves from *Agreed items without a step* (4 to 8 pm) to step 874 (6 pm), so 1.1 really grows by about 14.5 pm. The table above does not include them yet; the percentages barely move.
 
 ## Inspirations → steps
 
@@ -629,6 +631,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | Limbo, Termux, UTM SE | Android, iOS | 2012 to 2023 | 873 | 6 (1.2) |
 | Waydroid, microG, Anbox | Linux, Android | 2012 to 2021 | 874 | 6 (1.1) |
 | Windows 95 shutdown screen, Amiga Kickstart hand | Windows, Amiga | 1985, 1995 | 875 | 4 |
+| Voyager, AWeb, NetSurf, Wayback Machine | Amiga, RISC OS, web | 1995 to 2002 | 876, 877 | 5, 6 (1.1) |
 | AmigaOS Exec, tasks and messages | Amiga | 1985 | threads on every processor, 206, 268 to 269 | 1, 2, 5 |
 | Ctrl+Amiga+Amiga reset | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |

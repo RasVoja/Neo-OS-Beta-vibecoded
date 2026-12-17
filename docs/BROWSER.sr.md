@@ -80,3 +80,21 @@ Vlasnik je odlučio (17. decembar 2026): Pregledač se na engleskom zove **Voyag
 | Docs i promocija | Voyager (the Neo browser) | Putnik (Neo pregledač) |
 
 **Inspirisano:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, proveriti). Provera imena (žigovi, drugi projekti sa imenom Voyager) ostaje da se uradi pre javnog izdanja; odluka važi dok ta provera ne kaže drugačije.
+
+### Omaž Voyager-u
+
+Voyager je bio veb pregledač za Amigu, koji je 1995. započeo **Oliver Wagner** (VaporWare) i razvijao ga zajedno sa **Davidom Gerberom** (zapek). Voyager 3 je najavljen 1999. (stabilna 3.3.125 u aprilu 2000) i radio je na AmigaOS-u, MorphOS-u (gde je dolazio uz sistem) i CaOS-u. Prikazivao je HTML 3.2 i deo HTML 4, sa okvirima, JavaScript-om, SSL-om i Flash-om, a kritičari su hvalili brze tabele i JavaScript. Oliver Wagner je preminuo 2016; 18. oktobra 2017. David Gerber je objavio izvorni kod pod GPL licencom. Istorijski kod je na [github.com/zapek/Voyager](https://github.com/zapek/Voyager), a razvoj se nastavlja na [github.com/amigazen/Voyager](https://github.com/amigazen/Voyager), gde je izašla nova verzija (verziju i licencu proveriti). Neo te repozitorijume koristi **samo kao referencu za ideje**; kod se ne kopira.
+
+| Iz Voyager-a | U Neo Putniku / Voyager-u | Korak |
+| --- | --- | --- |
+| Animirani logo na traci alata koji se pokreće dok se strana učitava (V³ pod MUI-jem; tačan izgled proveriti) | Mala **platinasta kugla koja se vrti** u uglu trake alata dok se strana učitava, mirna kad je gotovo; u Mirnim efektima samo menja boju | 876 |
+| Ime i ljudi | Pomoć › O Putniku: *„Ime po Voyager-u za Amigu (VaporWare, 1995). U spomen na Olivera Wagnera, uz zahvalnost Davidu Gerberu.”* | 876 |
+| Brz na slabim mašinama, brze tabele | **Retro prikaz** za slabe PC-jeve i stare strane (ispod) | 877 |
+| ARexx port za skripte u pregledaču | Radnje Putnika kao Lux portovi (`neo-lux.library`, korak 864) | 864 |
+| Podešavanja po sajtu, keš slika, lista preuzimanja | već u koracima 700 do 707 | 700 do 707 |
+
+### Retro prikaz: veb od 1997. do 2003.
+
+Opcioni režim po kartici (Prikaz › *Retro prikaz*, Neo DOS `PUTNIK RETRO <adresa>`): strana se crta kako ju je crtao pregledač tog vremena, HTML 3.2 i 4 sa CSS 1 i 2, podrazumevano bez JavaScript-a, okviri i tabele kao tada, fontovi Topaz i Workbench, po želji 256 boja sa ditheringom i prozor 800 × 600. Za: stare i arhivirane strane (dugme *Wayback Machine* otvara stranu kakva je bila u izabranoj godini), lične strane iz vremena Amige i jugoslovenskog interneta, ljubitelje retro računara i veoma slabe PC-jeve gde je pun engine pretežak. Engine: jezgro **NetSurf-a** (HTML 4, CSS 2.1, sopstvene male biblioteke; GPL-2.0 i MIT, proveriti), koje i danas radi na Amigi, kao treći, mali engine pored WebKit-a i drugog engine-a; bez novog programa.
+
+**Inspirisano:** Voyager (Oliver Wagner i David Gerber, VaporWare, Amiga, 1995 do 2002, GPL 2017); AWeb (Yvon Rozijn, Amiga, 1996, kasnije otvoren kod, proveriti); NetSurf (RISC OS, 2002, kasnije mnoge platforme); Wayback Machine (Internet Archive, 2001).

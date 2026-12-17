@@ -577,7 +577,7 @@ Vlasnik je pitao kako da popravimo slabosti GIMP-a, Inkscape-a i Kdenlive-a nasp
 
 Srpski ugao: ispravan srpski kurziv na ćirilici (OpenType `locl`) u svakom programu; postavke za štamparije u Srbiji (FOGRA39, PDF/X-4, ugrađeni ćirilični fontovi); šabloni naslova u NeoFilm-u *Vesti*, *Svadba*, *Slava*, *Školska priredba*; otvoreni LUT paket *Beograd '85*.
 
-### Verzije 1.0, 1.1 i 1.2: teme koje nisu imale korak (koraci 867 do 875)
+### Verzije 1.0, 1.1 i 1.2: teme koje nisu imale korak (koraci 867 do 877)
 
 Provera 17. decembra 2026 našla je teme o kojima se pričalo, a nisu imale korak u planu, ili su imale samo deo. Vlasnik je odgovorio *„Dodaj sve”* (17. decembar 2026). Samo dokumentacija, ništa nije kodirano. Nema novih programa: audio urednik je režim Gramofona, ritam mašina i bas linija su u režimu Produkcija, diskovi idu kroz Ormar, Bioskop i handler fajl sistema u `DEVS:`, semplovi iza logičkog imena `SAMPLES:`. Svaka nova funkcija dobija mesto u start meniju ili meniju postojećeg programa i stavku u pull-down meniju. Ime pregledača je odlučeno (17. decembar 2026): **Putnik** na srpskom, **Voyager** na engleskom, inspirisano Voyager-om (Amiga, 1997), vidi [BROWSER.sr.md](BROWSER.sr.md); to je ime, ne korak. Uskršnje jaje „milioneri” nije korak: čeka da vlasnik potvrdi tekst.
 
@@ -592,7 +592,9 @@ Provera 17. decembra 2026 našla je teme o kojima se pričalo, a nisu imale kora
 | 873 | **Telefon kao ARM tester, bez flešovanja**: Neo ARM slika radi u QEMU-u unutar Termux-a na običnom Android telefonu (bez root-a, bez otključavanja, ništa se ne upisuje u sistem telefona); skripta i strana u REAL-PC-TEST; izveštaj se vraća isto kao od testera na PC-ju. Ciljni telefoni sa vlasnikove liste (na primer Nothing Phone 2a, Redmi Turbo 5 Max) | Limbo PC Emulator (Android, 2012, proveriti); Termux (Fredrik Fornwall, Android, 2015); UTM SE (iOS, 2023) | 1,5 č-m | u planu za 1.2 |
 | 874 | **Android soba**: Android aplikacije u sobi Linux kutije kroz Waydroid, sa microG umesto Google servisa; aplikacije se otvaraju u Neo prozorima, fajlovi kroz zajedničku fasciklu `ANDROID:`; instalacija iz F-Droid-a; Podešavanja › Sobe › Android. Prvo x86_64 | Waydroid (2021); microG (Marvin Wißfeld, 2012); Anbox (2017) | 6 č-m | u planu za 1.1 |
 | 875 | **Ekrani za rastanak pri gašenju**: *„Dijani je žao što odlaziš”* (EN *"Dijana is sad to see you go"*) na Ugasi i *„Laku noć”* (*"Good night"*) na Laku noć, u svakom izgledu, dve sekunde, bilo koji taster ih preskače, isključuju se u Podešavanja › Izgled › *Ekrani za rastanak*; Dijana se sklupča kao u [MASCOT.sr.md](MASCOT.sr.md) | „It's now safe to turn off your computer” (Microsoft, Windows 95, 1995); ruka sa disketom u Amiga Kickstart-u (Commodore, 1985) | 0,5 č-m | u planu za 1.0, grupa 4 |
-| | **Koraci 867 do 875** | | **23 č-m**: 1.0 = 3,5 (jezgro 867, 868, 875); 1.1 = 18 (pametni alati 867, 869 do 872, 874); 1.2 = 1,5 (873) | |
+| 876 | **Omaž Voyager-u u pregledaču** (vlasnik, 17. decembar 2026: Putnik na srpskom, Voyager na engleskom): platinasta kugla koja se vrti na traci alata dok se strana učitava, Pomoć › O Putniku sa poreklom imena i *u spomen na Olivera Wagnera, uz zahvalnost Davidu Gerberu*; vidi [BROWSER.sr.md](BROWSER.sr.md) odeljak 6 | Voyager (Oliver Wagner i David Gerber, VaporWare, Amiga, 1995; animirani logo, proveriti) | 0,25 č-m | u planu za 1.0, uz 700 do 703 |
+| 877 | **Retro prikaz u Putniku**: po kartici, strana kakvu je crtao pregledač od 1997. do 2003. (HTML 3.2 i 4, CSS 1 i 2, podrazumevano bez JavaScript-a, Topaz fontovi, po želji 256 boja), dugme *Wayback Machine*, i lak režim za slabe PC-jeve; jezgro NetSurf-a kao mali treći engine; Voyager-ov GPL kod (zapek/Voyager, amigazen/Voyager) samo kao referenca. Neo DOS `PUTNIK RETRO <adresa>` | Voyager (Amiga, 1995 do 2002); AWeb (Amiga, 1996); NetSurf (RISC OS, 2002); Wayback Machine (Internet Archive, 2001) | 2,5 č-m | u planu za 1.1 |
+| | **Koraci 867 do 877** | | **25,75 č-m**: 1.0 = 3,75 (jezgro 867, 868, 875, 876); 1.1 = 20,5 (pametni alati 867, 869 do 872, 874, 877); 1.2 = 1,5 (873) | |
 
 Srpski aspekt: audio urednik i semplovi govore srpski latinicom i ćirilicom, sa uzvicima snimljenim na srpskom; ritam mašina ima obrasce *kolo* i *čoček* (7/8, 9/8) pored 4/4 repa i one drop ritma; *„Laku noć”* pri gašenju prati *„Kraj programa”* iz izgleda Jugonostalgija; test na telefonu znači da i srpski tester koji ima samo telefon može da pomogne.
 
@@ -614,7 +616,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 832 do 851, vlasnikovo „Da“, [FUTURE-READY.sr.md](FUTURE-READY.sr.md), [APP-GAPS.sr.md](APP-GAPS.sr.md)):** 1.0 raste za **1,4 č-m** (841, 845), 1.1 za **oko 29,5 č-m** (832 do 837, 840, 842 do 851 bez dela 846 za 1.2) i 1.2 za **oko 6 č-m** (838, 839, generativni fill u 846). Tabela gore ih još ne sadrži; 1.1 ostaje u okviru oko 3,5 do 6 %, a 1.2 oko 2,5 do 4 % od 1.0.
 
-**Dodato 17. decembra 2026 (koraci 867 do 875, teme koje nisu imale korak):** 1.0 raste za **3,5 č-m** (jezgro 867, 868, 875), 1.1 za **18 č-m** (pametni alati 867, 869 do 872, 874), a 1.2 za **1,5 č-m** (873). Android soba prelazi iz *Dogovorenih stavki bez koraka* (4 do 8 č-m) u korak 874 (6 č-m), pa 1.1 stvarno raste za oko 12 č-m. Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+**Dodato 17. decembra 2026 (koraci 867 do 877, teme koje nisu imale korak i omaž Voyager-u):** 1.0 raste za **3,75 č-m** (jezgro 867, 868, 875, 876), 1.1 za **20,5 č-m** (pametni alati 867, 869 do 872, 874, 877), a 1.2 za **1,5 č-m** (873). Android soba prelazi iz *Dogovorenih stavki bez koraka* (4 do 8 č-m) u korak 874 (6 č-m), pa 1.1 stvarno raste za oko 14,5 č-m. Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
 ## Inspiracije → koraci
 
@@ -629,6 +631,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | Limbo, Termux, UTM SE | Android, iOS | 2012 do 2023 | 873 | 6 (1.2) |
 | Waydroid, microG, Anbox | Linux, Android | 2012 do 2021 | 874 | 6 (1.1) |
 | ekran za gašenje u Windows 95, ruka u Amiga Kickstart-u | Windows, Amiga | 1985, 1995 | 875 | 4 |
+| Voyager, AWeb, NetSurf, Wayback Machine | Amiga, RISC OS, veb | 1995 do 2002 | 876, 877 | 5, 6 (1.1) |
 | AmigaOS Exec, zadaci i poruke | Amiga | 1985 | niti na svakom procesoru, 206, 268 do 269 | 1, 2, 5 |
 | Reset Ctrl+Amiga+Amiga | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |

@@ -80,3 +80,21 @@ The owner decided (17 December 2026): the Browser is called **Voyager** in Engli
 | Docs and promo | Voyager (the Neo browser) | Putnik (Neo pregledač) |
 
 **Inspired by:** Voyager (Oliver Wagner, VaporWare, Amiga, 1997, to be checked). A name check (trademarks, other projects named Voyager) is still to be done before the public release; the decision stands until that check says otherwise.
+
+### Homage to Voyager
+
+Voyager was a web browser for the Amiga, started in 1995 by **Oliver Wagner** (VaporWare) and developed with **David Gerber** (zapek). Voyager 3 was announced in 1999 (stable 3.3.125 in April 2000) and ran on AmigaOS, MorphOS (where it was bundled) and CaOS. It showed HTML 3.2 and part of HTML 4, with frames, JavaScript, SSL and Flash, and reviewers praised its fast tables and JavaScript. Oliver Wagner died in 2016; on 18 October 2017 David Gerber released the source under the GPL. The historical source is at [github.com/zapek/Voyager](https://github.com/zapek/Voyager), and development continues at [github.com/amigazen/Voyager](https://github.com/amigazen/Voyager), which has released a new version (its version and licence details to be checked). Neo uses these repositories **only as a reference for ideas**; no code is copied.
+
+| From Voyager | In Neo's Voyager / Putnik | Step |
+| --- | --- | --- |
+| The animated logo in the toolbar that moves while a page loads (V³ under MUI; exact look to be checked) | A small **spinning platinum ball** in the corner of the toolbar while a page loads, still when it is done; in Calm effects it only changes colour | 876 |
+| The name and the people | Help › About Voyager: *"Named after Voyager for the Amiga (VaporWare, 1995). In memory of Oliver Wagner, with thanks to David Gerber."* | 876 |
+| Fast on small machines, fast tables | **Retro view** for weak PCs and old pages (below) | 877 |
+| ARexx port for scripting the browser | The Voyager actions as Lux ports (`neo-lux.library`, step 864) | 864 |
+| Per-site settings, image cache, download list | already in steps 700 to 707 | 700 to 707 |
+
+### Retro view: the web of 1997 to 2003
+
+An optional mode per tab (View › *Retro view*, Neo DOS `VOYAGER RETRO <address>`): the page is drawn as a browser of that time drew it, HTML 3.2 and 4 with CSS 1 and 2, no JavaScript by default, frames and tables as then, Topaz and Workbench fonts, optionally 256 colours with dithering and an 800 × 600 window. For: old and archived pages (a *Wayback Machine* button opens the page as it was in a chosen year), home pages from Amiga and Yugoslav internet times, retro computer fans, and very weak PCs where the full engine is too heavy. Engine: the **NetSurf** core (HTML 4, CSS 2.1, its own small libraries; GPL-2.0 and MIT, to be checked), which also runs on the Amiga today, as a third, small engine beside WebKit and the second engine; no new program.
+
+**Inspired by:** Voyager (Oliver Wagner and David Gerber, VaporWare, Amiga, 1995 to 2002, GPL 2017); AWeb (Yvon Rozijn, Amiga, 1996, open source later, to be checked); NetSurf (RISC OS, 2002, later many platforms); the Wayback Machine (Internet Archive, 2001).
