@@ -605,6 +605,23 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bi. Stare kodne strane, Podešavanja rečima drugih sistema, beleške uz fajlove (17. decembar 2026, koraci 248, 762, 764)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže stari tekst sa Windows-a na stiku (Notepad *Save as* ANSI sa srpskim slovima, ili stari .txt iz devedesetih). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `CHARSETCONVERT LIST` | Osam skupova: UTF-8, CP1250, CP1251, ISO-8859-2, ISO-8859-5, CP852, CP855, YUSCII |
+| 2 | `ECHO Čačak Šabac >DH0:u.txt`, `CHARSETCONVERT UTF8 CP1250 DH0:u.txt DH0:w.txt`, `CHARSETCONVERT AUTO UTF8 DH0:w.txt` | *Pretvoreno ... 0 znakova bez mesta*; *izgleda kao CP1250*, pa `Čačak Šabac` |
+| 3 | Tvoj stari Windows tekst: `CHARSETCONVERT GUESS USB0:<fajl>.txt`, pa `CHARSETCONVERT AUTO UTF8 USB0:<fajl>.txt DH0:novo.txt`, `TYPE DH0:novo.txt` | Pravi skup (CP1250 za latinicu, CP1251 za ćirilicu); slova č ć š ž đ ili ćirilica ispravna |
+| 4 | `PREFS wallpaper`, `PREFS control panel sound`, `PREFS ease of access`, `PREFS bežična` | Svaka kaže koju Neo reč znači i pokazuje podešavanja koja odgovaraju |
+| 5 | `PREFS nešto što ne postoji` | *U Podešavanjima i Naprednim podešavanjima nema ...* |
+| 6 | `FILENOTE DH0:u.txt "moj prvi tekst"`, `DIR DH0:u#?` | Ispod u.txt: `: moj prvi tekst` |
+| 7 | `FILENOTE FIND prvi`, `FILENOTE LIST`, `FILENOTE DH0:u.txt ""` | Beleška nađena; na spisku; *beleška uklonjena* |
+| 8 | Neo › *Alati › Beleške fajlova (FILENOTE)* i *Alati › Kodne strane (CHARSETCONVERT)* | Neo DOS pokreće `FILENOTE LIST` i `CHARSETCONVERT LIST` |
+
+Isto kao lista: 1) skupovi; 2) UTF-8 u CP1250 i nazad; 3) tvoj stari Windows tekst; 4) PREFS drugim rečima; 5) ništa nađeno; 6) FILENOTE i DIR; 7) FIND, LIST, uklanjanje; 8) stavke menija.
+
 ## 4bh. Skripte na AmigaDOS način: šabloni, tvoje dodele, IF blokovi (17. decembar 2026, koraci 245, 246, 247)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.

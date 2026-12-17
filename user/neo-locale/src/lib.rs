@@ -19,7 +19,9 @@
 //! Inspired by: locale.library and catalogs (AmigaOS 2.1, 1992), gettext
 //! plural forms (GNU, 1995), CLDR (Unicode, 2003).
 
-#![no_std]
+#![cfg_attr(not(test), no_std)]
+
+pub mod charset;
 
 pub const NAME: &str = "neo-locale.library";
 pub const ALIAS: &str = "locale.library";
