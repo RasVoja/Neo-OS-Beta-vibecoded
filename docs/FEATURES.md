@@ -478,6 +478,17 @@ Planned, docs only, nothing coded; details and Inspired by in [ROADMAP-1.0.md](R
 
 *Inspired by (a few): Ubuntu Apport (2007), Apple Newton (1993), CellWriter (2007), HP-150 (1983), `fortune` (Unix V7, 1979), Talking Moose (Mac, 1986), AmigaOS Exec in 68000 assembly (1985).*
 
+## 3f. Giving back to free software: the upstream way (added 16 December 2026)
+
+A standard feature of the OS (the owner, 16 December 2026): whenever Neo extends a free program it ships, the work goes in one order: **Neo add-ons and services first, a patch upstream after, a fork only if upstream refuses**. Plan page: [UPSTREAM.md](UPSTREAM.md).
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 787 | Neo add-ons for GIMP and Inkscape (NeoPhoto) and Kdenlive (NeoFilm): plug-ins, extensions, presets, palettes, templates; the public upstream list, a *Neo and upstream* tab in the Treasury, Help › *Neo add-ons and upstream*, Start menu › System › *Giving back*, Neo DOS `UPSTREAM` [lite] | 1.0 | 1.5 pm |
+| 788 | Patches upstream (GNOME GitLab, Inkscape GitLab, KDE Invent) for what add-ons cannot do, Serbian translations to the GNOME and KDE teams, a small public fork only after a refusal; the same way for every FLOSS program Neo adds or extends later | 1.1 | 2 pm |
+
+Inspired by: Fedora "upstream first" (2008, to be checked), Debian DEP-3 (2009), GIMP plug-ins and Script-Fu (1997), Inkscape extensions (2000s, to be checked), ChromeOS upstream first (2010s, to be checked). Serbian angle: Serbian Cyrillic and Latin translations reach every Linux user in Serbia, not only Neo users.
+
 ## 4. Performance on today's hardware (estimate)
 
 NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist today. Three machines are the yardstick: a **Raspberry Pi 5** as the minimum, an **AMD Zen 2** PC as the reference, and an **Intel Core 10th generation** PC as its Intel equivalent.
@@ -548,11 +559,19 @@ The official leitmotiv, since 29 November 2026:
 - Where it appears: under the title of the README and in the brochure; on the **splash screen** under the name *Neo Boing Platinum OS* (small type, planned with the platinum piece, [EASTER-EGGS.md](EASTER-EGGS.md)); on the first-start welcome, in About and at the end of the videos. The motto *Every idea has its place* stays with DreamCatcher.
 - With the Grim Reaper (added 2 December 2026): *Fast. Safe. Works. (Unless you catch a Grim Reaper, and even then only that one program goes.)*
 - **Neo Zen** (added 30 November 2026): ten lines on how we build it, slogan *Neo Zen: less waiting, more making*, moniker *the calm OS*; how NBPOS stands against Windows 11 and Linux today, honestly: [NEO-ZEN.md](NEO-ZEN.md), [COMPARISON.md](COMPARISON.md). Inspired by: Zen of Amiga (Amiga users), Amiga User Interface Style Guide (Commodore, 1991), The Zen of Python (2004).
+- **Giving back** (added 16 December 2026): *Built on free software, giving back.* For the README, the brochure and the 1.0 launch; the upstream way of steps 787 and 788, [UPSTREAM.md](UPSTREAM.md).
 - **Eye candy by GPU class** (added 2 December 2026, MID): profiles Off, Calm (default) and Full plus Custom, GPU classes 0 to 3 (no driver, integrated, older dedicated, modern dedicated), 36 effects each with cost and credit, an effect budget bar, a watchdog that steps down and says so, Win+Shift+F12 to switch all off; *quality is free, motion is chosen*: [EYE-CANDY.md](EYE-CANDY.md). Inspired by: KDE Plasma KWin effects (KDE 4.0, 2008 onward), MUI (Stefan Stuntz, Amiga, 1993), MUI 4 alpha blending and gradients (MorphOS, 2005), Compiz (Linux, 2006), Exposé (Mac OS X 10.3, 2003), Aero (Windows Vista, 2007), Galaksija (Yugoslavia, 1983).
+
+### Working by task, the Room and the 3D desk (added 16 December 2026)
+
+- **Prefs hubs** (1.0, steps 789 and 790): 8 hubs with easy choices, *More…* in place, Advanced as a switch; one submenu level at most.
+- **The Task** in DreamCatcher (1.1, 791): open, park and finish a task with its windows and files; `TASK` in Neo DOS and Neo BASIC.
+- **"What do you want to do?"** with a plan and *Undo* (792), **Step into the file** (793), "this/here" by voice and pointer (794, 1.2), ambient triggers off by default (795).
+- **Room (2.5D)** desk mode for ordinary PCs (798, 1.1) and **Space (3D)** with VR (800, 1.2); libraries `neo-25dgui`, `neo-3dsound`, `neo-3dgui` (796, 797, 799); games Crystal: Jewels, Atoms, Arena 22, Orbit (801 to 804). Details: [TASK-3D.md](TASK-3D.md).
 
 ## Plan pages
 
-[NEO-ZEN.md](NEO-ZEN.md) · [EYE-CANDY.md](EYE-CANDY.md) · [COMPARISON.md](COMPARISON.md) · [NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md) · [MODERN-OS.md](MODERN-OS.md) · [RETROFUTURE.md](RETROFUTURE.md) · [THEME-KIT.md](THEME-KIT.md) · [SCREEN-RECORDER.md](SCREEN-RECORDER.md)
+[NEO-ZEN.md](NEO-ZEN.md) · [EYE-CANDY.md](EYE-CANDY.md) · [COMPARISON.md](COMPARISON.md) · [NETWORK-DATA.md](NETWORK-DATA.md) · [AMIGA.md](AMIGA.md) · [CLASSIC-MAC.md](CLASSIC-MAC.md) · [BEOS-HAIKU.md](BEOS-HAIKU.md) · [RISC-OS.md](RISC-OS.md) · [MUSIC.md](MUSIC.md) · [CREATIVE-APPS.md](CREATIVE-APPS.md) · [APP-NAMES.md](APP-NAMES.md) · [KIDS.md](KIDS.md) · [RAD.md](RAD.md) · [GAMES.md](GAMES.md) · [HELP.md](HELP.md) · [BACKUP.md](BACKUP.md) · [CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md) · [RESIDENTS.md](RESIDENTS.md) · [SYSTEM7-REFERENCE.md](SYSTEM7-REFERENCE.md) · [BUILD-ISO.md](BUILD-ISO.md) · [HANDOFF.md](HANDOFF.md) · [MULTI-MONITOR.md](MULTI-MONITOR.md) · [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md) · [PLAN9.md](PLAN9.md) · [DREAMCATCHER.md](DREAMCATCHER.md) · [TOGETHER.md](TOGETHER.md) · [EVERYDAY-APPS.md](EVERYDAY-APPS.md) · [WRITE-SEND-TALK.md](WRITE-SEND-TALK.md) · [TASKS.md](TASKS.md) · [MAP.md](MAP.md) · [MORPHOS.md](MORPHOS.md) · [LOOK-AND-KIT.md](LOOK-AND-KIT.md) · [INSTALLER.md](INSTALLER.md) · [ADVANCED.md](ADVANCED.md) · [NEO-DOS.md](NEO-DOS.md) · [MORE-IN-EACH.md](MORE-IN-EACH.md) · [NEO-BASIC.md](NEO-BASIC.md) · [THEMES.md](THEMES.md) · [GRAPHICS.md](GRAPHICS.md) · [FILESYSTEM.md](FILESYSTEM.md) · [MODERN-OS.md](MODERN-OS.md) · [RETROFUTURE.md](RETROFUTURE.md) · [THEME-KIT.md](THEME-KIT.md) · [SCREEN-RECORDER.md](SCREEN-RECORDER.md) · [UPSTREAM.md](UPSTREAM.md)
 
 ## Concept hardware (separate, not needed)
 
