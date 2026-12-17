@@ -104,6 +104,6 @@ Rules for all: name `neo-*.library`, Amiga name as alias; opened with a version;
 | `LIBSTAT` + Prefs › Libraries measuring | 1.0 | ~0.5 |
 | **Total** | | **~16.5** |
 
-Code: 852 to 854 done 17 December 2026 (WIZARD, `user/neo-guide/`).
+Code: 852 to 855, 859, 860 done 17 December 2026 (WIZARD, HW, `user/neo-guide/`, `user/neo-dos/`, `user/neo-hw/`).
 
 Steps: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7 = 858, `neo-dos` = 859, `neo-hw` = 860, `LIBSTAT` = 861, `neo-look` = 862, `neo-locale` = 863, `neo-lux` = 864, `neo-basic` = 865, catalogs and window editor = 866. The size table in ROADMAP-1.0 is updated.

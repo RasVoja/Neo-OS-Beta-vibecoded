@@ -1,0 +1,13 @@
+[package]
+name = "neo-hw"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-hw.library (alias hardware.library): one live list of the computer's devices (step 860)"
+
+[dependencies]
+neo-rt = { path = "../neo-rt" }
+
+[lib]
+test = false
+bench = false

@@ -9,6 +9,8 @@ description = "Neo DOS: the first, minimal Neo command line"
 neo-rt = { path = "../neo-rt" }
 neo-gfx = { path = "../neo-gfx" }
 neo-guide = { path = "../neo-guide" }
+neo-dos = { path = "../neo-dos" }
+neo-hw = { path = "../neo-hw" }
 
 [[bin]]
 name = "neodos"

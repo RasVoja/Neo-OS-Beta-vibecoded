@@ -1615,7 +1615,8 @@ expect "^Libraries (LIBS:, Settings › Libraries):"
 expect "^  neo-rt.library *0.0.1 *10 "
 expect "^  neo-gfx.library *0.0.1 *4 "
 expect "^  neo-guide.library *0.1.0 *1 "
-expect "^  neo-dos.library (dos.library): planned, step 859"
+expect "^  neo-dos.library *0.1.0 *1 "
+expect "^  neo-hw.library *0.1.0 *1 "
 expect "^Today every program carries its own copy ("
 expect "^Sharing would save about [1-9][0-9]* KB of code"
 expect "^neo-gfx.library 0.0.1 (also as: graphics.library)"
@@ -1674,6 +1675,60 @@ expect "^Guide done: 2 commands."
 expect "^Saved wizlevel=expert to ENVARC:"
 expect "^Guide level: Expert"
 grep -q "^2\. Efekti\|^2\. Effects" "$log" && fail "Ask only what matters asked about the effects"
+# Step 855: a guide as a Neo DOS script and its answers in a file, then
+# the same guide with no questions. Step 859: WIZARD ? shows the template,
+# a keyword with no value gets neo-dos.library's error, DIR takes #?.
+# Step 860: HW lists the devices by class, HW USB one class.
+fresh_disk
+extra="-device qemu-xhci -device usb-kbd"
+input='wizard ?
+wizard zvuk level
+wizard zvuk pretend script save=dh0:z.answers
+
+2
+no
+wizard zvuk answers=dh0:z.answers pretend
+type dh0:z.answers
+dir dh0: #?.answers
+hw
+hw usb
+hw foo
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD SCRIPT, HW: exit status $status, expected 33"
+expect "^WIZARD: NAME,LEVEL/K,PRETEND=PROBA=TRY/S,ANSWERS=ODGOVORI/K"
+expect "^WIZARD: keyword needs a value (LEVEL), error 114"
+expect "^As a Neo DOS script (EXECUTE runs it with no questions):"
+expect "^  ; WIZARD sound card= profile=studio test=no"
+expect "^  SOUND studio"
+grep -q "^  SOUND TEST" "$log" && fail "the script runs SOUND TEST though the answer was no"
+expect "^Answers saved to dh0:z.answers (3 answers)"
+expect "^Answers in advance: 3 from dh0:z.answers"
+expect "^2. Sound profile = studio"
+expect "^profile=studio"
+expect "z.answers"
+expect "^This computer's devices (neo-hw.library, Settings › Devices):"
+expect "^Network (1):"
+expect "^  00:02.0 *8086:10d3  Ethernet"
+expect "^  -> LAN: 8086:10d3"
+expect "^USB devices (1):"
+expect "^  USB port [0-9]* *0627:0001  .*keyboard"
+expect "^HW: foo is not a kind of device (HW ? for the template)."
+# Step 860: HW WATCH sees a USB keyboard plugged in while it watches.
+extra="-device qemu-xhci,id=xhci -monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 3 'hw watch 5\r{sleep 2}{device_add usb-kbd,bus=xhci.0,id=hot}{sleep 6}endcli\r' &
+keys=$!
+boot "neo.shell"
+wait $keys || true
+extra=""
+[ "$status" -eq 33 ] || fail "HW WATCH: exit status $status, expected 33"
+expect "^Watching the devices for 5 s"
+expect "^  + USB port [0-9]* 0627:0001 .*keyboard.*(USB devices)"
+expect "^HW WATCH: 1 changes in 5 s."
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's

@@ -57,7 +57,7 @@ const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
 
-const PREFS: [Pref; 28] = [
+const PREFS: [Pref; 29] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -158,6 +158,15 @@ const PREFS: [Pref; 28] = [
         false,
     ),
     p(START, ("Start skripte", "Start scripts"), "startup", "STARTUP, STARTUP SKIP", "startup skripte scripts", false),
+    // Step 860: Settings › Devices, the one list of neo-hw.library.
+    p(
+        SYSTEM,
+        ("Uređaji (neo-hw)", "Devices (neo-hw)"),
+        "",
+        "HW, HW WATCH, HW SENSORS, HWCHECK",
+        "uredjaji uređaji devices hardware hw usb pci",
+        false,
+    ),
     // Step 852: *Guide me*, the guides of neo-guide.library and their level (853).
     p(
         SYSTEM,

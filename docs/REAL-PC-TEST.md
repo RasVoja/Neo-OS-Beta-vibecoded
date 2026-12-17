@@ -605,6 +605,24 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ay. Guide as a script, answers in advance, templates, devices (17 December 2026, steps 855, 859, 860)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WIZARD ?` | The template `NAME,LEVEL/K,PRETEND=PROBA=TRY/S,...` |
+| 2 | `WIZARD look SCRIPT SAVE=DH0:look.answers`, answer the questions | The plan, *As a Neo DOS script* with SETENV, EFFECTS and GOODBYE, *Answers saved*; the look changes |
+| 3 | `WIZARD look ANSWERS=DH0:look.answers` | No questions; the same look again |
+| 4 | `DIR DH0: #?.answers` | `look.answers` |
+| 5 | `HW` | On the WRX80: the Arc B580 under Graphics, the LAN under Network, NVMe and SATA under Storage, the USB devices; photo |
+| 6 | `HW WATCH 20`, plug in a USB stick, pull it out | `+ USB port …` then `- USB port …`, *2 changes* |
+| 7 | `HW SENSORS` | The Threadripper's temperature |
+| 8 | `HW foo`, `WIZARD look LEVEL` | The same kind of error, with its number |
+| 9 | Menu bar › Neo › *Devices (HW)* | Neo DOS runs `HW` |
+
+Same as a list: 1) WIZARD ?; 2) SCRIPT and SAVE; 3) ANSWERS with no questions; 4) DIR #?; 5) HW (photo); 6) HW WATCH with a stick; 7) HW SENSORS; 8) errors; 9) Neo › Devices.
+
 ## 4ax. Neo Guide: guides, three levels, dry run (17 December 2026, steps 852 to 854)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.

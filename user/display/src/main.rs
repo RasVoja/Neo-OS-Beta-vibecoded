@@ -2063,6 +2063,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("startup", ("Start skripte (STARTUP)", "Start scripts (STARTUP)")),
             MAct::Dos("secureboot", ("Lanac poverenja (Secure Boot)", "Chain of trust (Secure Boot)")),
             MAct::Dos("hwcheck", ("Ovaj računar", "This computer")),
+            // Step 860: every device by class, live (neo-hw.library).
+            MAct::Dos("hw", ("Uređaji (HW)", "Devices (HW)")),
             MAct::Dos("drivers", ("Drajveri i firmver", "Drivers and firmware")),
             MAct::Dos("install plan", ("Instaliraj (plan)", "Install (plan)")),
             MAct::Dos("install check", ("Instalirani Neo (provera)", "Installed Neo (check)")),
