@@ -3882,3 +3882,16 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - `LIBSTAT` shows thirteen libraries.
 - Tested: `cargo test -p neo-disc --target x86_64-unknown-linux-gnu` (5 tests: SHA-256 against the standard vectors, an image read back through the ISO and Joliet trees, raw 2352, CUE, 200 random images), xorriso reads the image; QEMU boot test (DISC IMAGE of SAMPLES:, INFO, LIST, CHECK, VOYAGER). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bf.
 - About 330 h (869 200, 870 90, 876 40).
+
+## Commands from MorphOS, freezing a program by name, neo: links (17 December 2026, steps 776, 769 and 773)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 776 | `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` (details in [MORPHOS.md](MORPHOS.md)); `neo-rt` got an output capture for `TEE`; Neo DOS has one keyboard for all its readers now, so a command can ask a question without losing typed-ahead keys | `user/neodos/src/morphos.rs`, `user/neo-rt/src/lib.rs`, `user/neodos/src/main.rs` |
+| 769 | `FREEZE` / `THAW` by task number or program name, `FREEZE` lists the frozen ones | `user/neodos/src/morphos.rs` |
+| 773 | `neo:prefs/`, `neo:dos/`, `neo:folder/`, `neo:help/` links, typed or with `OPEN`; `LINK` makes them | `user/neodos/src/morphos.rs` |
+
+- Inspired by: MorphOS (2008 to 2025), AmigaDOS 3.1 (1994), Unix `tee` and `time` (1970s), Windows `ms-settings:` (2015).
+- Not done: `BATTERY` without AML, `NETSTAT` without TCP, the Caretaker's freeze button, *Copy link* to the clipboard.
+- Tested in QEMU (boot test: HASH SHA-256 and CRC32, TIMEIT, PATHPART, TEE into RAM:, NEWER, REQUESTSTRING and REQUESTCHOICE answered, WAITFOR, QUOTE, FREEZE, LINK and a `neo:prefs/` link). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bg.
+- About 260 h (776 170, 769 30, 773 60).

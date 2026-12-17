@@ -861,12 +861,37 @@ impl fmt::Write for ConsoleClient {
 
 pub struct Console;
 
+/// Where `print!` also copies its text while a capture runs (Neo DOS
+/// `TEE`, step 776): the buffer, its size and how much is used.
+static mut CAPTURE: (*mut u8, usize, usize) = (core::ptr::null_mut(), 0, 0);
+
+/// Starts copying everything printed into `buf` (what does not fit is
+/// left out). One capture at a time.
+pub fn capture_start(buf: &mut [u8]) {
+    unsafe { CAPTURE = (buf.as_mut_ptr(), buf.len(), 0) };
+}
+
+/// Ends the capture; returns how many bytes were copied.
+pub fn capture_end() -> usize {
+    unsafe { core::mem::replace(&mut *core::ptr::addr_of_mut!(CAPTURE), (core::ptr::null_mut(), 0, 0)).2 }
+}
+
 impl fmt::Write for Console {
     fn write_str(&mut self, s: &str) -> fmt::Result {
         // The kernel refuses an empty text, and one refused piece ends the
         // whole line: "{}." with an empty argument lost its full stop.
         if s.is_empty() {
             return Ok(());
+        }
+        // Safe: programs print from one thread; the buffer outlives the
+        // capture (capture_end is called before it goes).
+        unsafe {
+            let c = &mut *core::ptr::addr_of_mut!(CAPTURE);
+            if !c.0.is_null() {
+                let n = s.len().min(c.1 - c.2);
+                core::ptr::copy_nonoverlapping(s.as_ptr(), c.0.add(c.2), n);
+                c.2 += n;
+            }
         }
         print(s).map(|_| ()).map_err(|_| fmt::Error)
     }

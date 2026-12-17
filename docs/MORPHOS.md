@@ -227,3 +227,13 @@ The owner chose (16 December 2026): *"VNC server, RDesktop: put them in 1.1."*
 | 786 | 1.1 | M25, VNC server (wayvnc-style, off by default, password, lamp, view only or control, one-time *Help me* code) and RDP/VNC client in a Neo window (FreeRDP, LibVNCClient), clipboard and file drop; x86_64 first (ARM stub) | 2 pm |
 
 See also [ATARI.md](ATARI.md), [FEATURES.md](FEATURES.md), [AMIGA.md](AMIGA.md), [GAMES.md](GAMES.md), [NETWORK-DATA.md](NETWORK-DATA.md).
+
+## Code: steps 776, 769 and 773 (17 December 2026)
+
+| Step | What works | Not yet |
+| --- | --- | --- |
+| 776 | Neo DOS `HASH <file> [SHA256|CRC32]`, `TIMEIT <command>`, `NEWER <a> <b>` (sets `newer` 1 or 0), `PATHPART DIR|FILE|BASE|EXT|VOLUME <path>`, `TEE <file> <command>` (the output on the screen and in the file, through a capture in `neo-rt`), `REQUESTSTRING "<question>" [VAR=] [DEFAULT=]`, `REQUESTCHOICE "<title>" "<text>" "<a|b|c>" [VAR=]` (a number or the first letters), `WAITFOR <file> [TIMEOUT=]`, `BATTERY`, `NETSTAT`, `QUOTE <text>` (`*"` and `**` the AmigaDOS way) | `BATTERY` reads nothing yet (ACPI battery methods need AML); `NETSTAT` has no connections to list until TCP (step 276); requesters are text in Neo DOS, the Neo Kit window comes with the desk's requester |
+| 769 | `FREEZE <task|name>` and `THAW <task|name>` (PAUSE and RESUME of steps 206 and 207 by a program's name too), `FREEZE` alone lists the frozen ones; Neo › *Freeze a program (FREEZE)* | The button in the Caretaker and on the Bar |
+| 773 | `neo:` links typed alone or with `OPEN`: `neo:prefs/<word>`, `neo:dos/<command>` (`+` and `%20` for spaces), `neo:folder/<volume:path>`, `neo:help/<topic>`; `LINK <command>`, `LINK PREFS <word>`, `LINK FOLDER <path>` make one; Neo › *Tools › Make a link (LINK)* | *Copy link* in Prefs and Cabinet (clipboard), links clicked in Quill and Letter |
+
+Inspired by: MorphOS 2.0 to 3.20 (2008 to 2025), AmigaDOS 3.1 `PATHPART`, `REQUESTSTRING`, `REQUESTCHOICE` (1994), Unix `tee` (1974) and `time` (1971), Windows `ms-settings:` links (2015).

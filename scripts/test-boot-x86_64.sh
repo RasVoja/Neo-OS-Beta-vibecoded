@@ -2035,6 +2035,34 @@ expect "^SHA-256 [0-9a-f]\{64\}  dh0:s.iso"
 expect "^About Voyager (Putnik)"
 expect "^In memory of Oliver Wagner. With thanks to David Gerber."
 
+# Steps 776, 769, 773: commands from MorphOS, FREEZE by name, neo: links.
+input='tee ram:o.txt ver
+hash ram:o.txt crc32
+pathpart base dh0:m/pesma.wav
+newer ram:o.txt boot:README
+requeststring "Ime?" var=ime
+Vojin
+requestchoice "Neo" "Kafa?" "da|ne"
+2
+quote a "b"
+freeze
+neo:dos/pathpart ext x.wav
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "MorphOS commands: exit status $status, expected 33"
+expect "^TEE: [0-9]* bytes to ram:o.txt."
+expect "^CRC32 [0-9a-f]\{8\}  ram:o.txt"
+expect "^pesma$"
+expect "^ram:o.txt is newer than boot:README."
+expect "^ime = Vojin"
+expect "^choice = 2 (ne)"
+expect '^"a \*"b\*""$'
+expect "^No program is frozen."
+expect "^The link opens: pathpart ext x.wav"
+expect "^wav$"
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk
