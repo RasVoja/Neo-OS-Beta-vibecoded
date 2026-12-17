@@ -227,3 +227,13 @@ Vlasnik je izabrao (16. decembar 2026): *„VNC server, RDesktop: stavi u 1.1.�
 | 786 | 1.1 | M25, VNC server (po uzoru na wayvnc, podrazumevano ugašen, lozinka, Lampica, gledanje ili upravljanje, jednokratni kod *Pomozi mi*) i RDP/VNC klijent u Neo prozoru (FreeRDP, LibVNCClient), klipbord i prevlačenje fajlova; prvo x86_64 (ARM stub) | 2 č-m |
 
 Vidi i [ATARI.sr.md](ATARI.sr.md), [FEATURES.sr.md](FEATURES.sr.md), [AMIGA.sr.md](AMIGA.sr.md), [GAMES.sr.md](GAMES.sr.md), [NETWORK-DATA.sr.md](NETWORK-DATA.sr.md).
+
+## Kod: koraci 776, 769 i 773 (17. decembar 2026)
+
+| Korak | Šta radi | Još ne |
+| --- | --- | --- |
+| 776 | Neo DOS `HASH <fajl> [SHA256|CRC32]`, `TIMEIT <naredba>`, `NEWER <a> <b>` (postavlja `newer` na 1 ili 0), `PATHPART DIR|FILE|BASE|EXT|VOLUME <putanja>`, `TEE <fajl> <naredba>` (ispis na ekranu i u fajlu, preko hvatanja u `neo-rt`), `REQUESTSTRING "<pitanje>" [VAR=] [DEFAULT=]`, `REQUESTCHOICE "<naslov>" "<tekst>" "<a|b|c>" [VAR=]` (broj ili prva slova), `WAITFOR <fajl> [TIMEOUT=]`, `BATTERY`, `NETSTAT`, `QUOTE <tekst>` (`*"` i `**` na AmigaDOS način) | `BATTERY` još ništa ne čita (ACPI metode baterije traže AML); `NETSTAT` nema veze da navede do TCP-a (korak 276); pitanja su tekst u Neo DOS-u, Neo Kit prozor stiže sa pitanjima radnog stola |
+| 769 | `FREEZE <zadatak|ime>` i `THAW <zadatak|ime>` (PAUSE i RESUME iz koraka 206 i 207, sada i po imenu programa), samo `FREEZE` navodi zamrznute; Neo › *Zamrzni program (FREEZE)* | Dugme u Domaru i na Traci |
+| 773 | `neo:` linkovi otkucani sami ili sa `OPEN`: `neo:prefs/<reč>`, `neo:dos/<naredba>` (`+` i `%20` za razmak), `neo:folder/<disk:putanja>`, `neo:help/<tema>`; `LINK <naredba>`, `LINK PREFS <reč>`, `LINK FOLDER <putanja>` prave link; Neo › *Alati › Napravi link (LINK)* | *Kopiraj link* u Podešavanjima i Ormaru (klipbord), linkovi na klik u Quill-u i Pismu |
+
+Inspirisano: MorphOS 2.0 do 3.20 (2008 do 2025), AmigaDOS 3.1 `PATHPART`, `REQUESTSTRING`, `REQUESTCHOICE` (1994), Unix `tee` (1974) i `time` (1971), Windows `ms-settings:` linkovi (2015).

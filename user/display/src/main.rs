@@ -2098,6 +2098,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("install groups", ("Šta da instaliram (grupe)", "What to install (groups)")),
             // Steps 869 and 870: disc images (neo-disc.library).
             MAct::Dos("disc", ("Slike diskova (DISC)", "Disc images (DISC)")),
+            // Steps 769 and 773: freeze a program by name, neo: links.
+            MAct::Dos("freeze", ("Zamrzni program (FREEZE)", "Freeze a program (FREEZE)")),
+            MAct::Dos("link", ("Alati › Napravi link (LINK)", "Tools › Make a link (LINK)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),

@@ -605,6 +605,26 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bg. Commands from MorphOS, freezing a program, neo: links (17 December 2026, steps 776, 769, 773)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `HASH BOOT:README`, `HASH BOOT:README CRC32` | A SHA256 line and a CRC32 line |
+| 2 | `TIMEIT SYSCHECK` | SYSCHECK, then *TIMEIT: n.nn s* |
+| 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, then `wav` |
+| 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER on the screen, then the same text from the file |
+| 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, type your name, then `ECHO $ime` | `ime = <your name>`, then your name |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da|ne|možda"`, type `2` | `choice = 2 (ne)` |
+| 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *is newer than*; *is there*; `"a *"b*""` |
+| 8 | `BATTERY`, `NETSTAT` | Honest: no battery read yet; your LAN line, *Connections: none open* |
+| 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; the list shows it *paused*; *runs again* |
+| 10 | `LINK PREFS zvuk`, then type `neo:prefs/zvuk`; `neo:dos/ver` | `neo:prefs/zvuk`; the sound settings; VER |
+| 11 | Neo › *Freeze a program (FREEZE)* and *Tools › Make a link (LINK)* | Neo DOS runs `FREEZE` and `LINK` |
+
+Same as a list: 1) HASH; 2) TIMEIT; 3) PATHPART; 4) TEE; 5) REQUESTSTRING; 6) REQUESTCHOICE; 7) NEWER, WAITFOR, QUOTE; 8) BATTERY, NETSTAT; 9) FREEZE and THAW; 10) neo: links; 11) menu items.
+
 ## 4bf. Disc images both ways, what a disc holds, About Voyager (17 December 2026, first parts of steps 869, 870, 876)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). A FAT32 or exFAT stick helps (step 526). Takes about 10 minutes.

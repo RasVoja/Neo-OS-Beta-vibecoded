@@ -605,6 +605,26 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bg. Komande iz MorphOS-a, zamrzavanje programa, neo: linkovi (17. decembar 2026, koraci 776, 769, 773)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `HASH BOOT:README`, `HASH BOOT:README CRC32` | Red SHA256 i red CRC32 |
+| 2 | `TIMEIT SYSCHECK` | SYSCHECK, pa *TIMEIT: n.nn s* |
+| 3 | `PATHPART BASE DH0:muzika/pesma.wav`, `PATHPART EXT DH0:muzika/pesma.wav` | `pesma`, pa `wav` |
+| 4 | `TEE RAM:ver.txt VER`, `TYPE RAM:ver.txt` | VER na ekranu, pa isti tekst iz fajla |
+| 5 | `REQUESTSTRING "Kako se zoveš?" VAR=ime`, otkucaj ime, pa `ECHO $ime` | `ime = <tvoje ime>`, pa tvoje ime |
+| 6 | `REQUESTCHOICE "Neo" "Kafa?" "da|ne|možda"`, otkucaj `2` | `choice = 2 (ne)` |
+| 7 | `NEWER RAM:ver.txt BOOT:README`, `WAITFOR RAM:ver.txt`, `QUOTE a "b"` | *je noviji od*; *je tu*; `"a *"b*""` |
+| 8 | `BATTERY`, `NETSTAT` | Pošteno: baterija se još ne čita; tvoj LAN red, *Veze: nijedna otvorena* |
+| 9 | `RUN hello-window &`, `FREEZE hello-window`, `FREEZE`, `THAW hello-window` | *is paused*; spisak ga pokazuje kao *paused*; *runs again* |
+| 10 | `LINK PREFS zvuk`, pa otkucaj `neo:prefs/zvuk`; `neo:dos/ver` | `neo:prefs/zvuk`; podešavanja zvuka; VER |
+| 11 | Neo › *Zamrzni program (FREEZE)* i *Alati › Napravi link (LINK)* | Neo DOS pokreće `FREEZE` i `LINK` |
+
+Isto kao lista: 1) HASH; 2) TIMEIT; 3) PATHPART; 4) TEE; 5) REQUESTSTRING; 6) REQUESTCHOICE; 7) NEWER, WAITFOR, QUOTE; 8) BATTERY, NETSTAT; 9) FREEZE i THAW; 10) neo: linkovi; 11) stavke menija.
+
 ## 4bf. Slike diskova u oba smera, šta je na disku, O Putniku (17. decembar 2026, prvi delovi koraka 869, 870, 876)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Pomaže FAT32 ili exFAT stik (korak 526). Traje oko 10 minuta.
