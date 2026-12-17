@@ -605,6 +605,25 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4aw. Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868, 875, 861)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `SOUND CARDS` in Neo DOS | Every card numbered: on the WRX80 the board's HD Audio with *no codec*, the Arc B580's HDMI and DisplayPort sound, and *USB sound (USB Audio Class)* (the ALC1220-VB) with *step 689*; photo |
+| 2 | `SOUND WHY` | The checks in order; on the WRX80: *no codec behind it* and *This board's sound is on USB ... step 689*; photo |
+| 3 | On a PC whose sound works (or later on the WRX80): `SOUND TEST LEFT`, then `SOUND TEST RIGHT` | The chime from the left speaker only, then the right only |
+| 4 | Menu bar › Neo › *Sound cards* | Neo DOS comes to the front and runs `SOUND CARDS` |
+| 5 | `GOODBYE TEST` | For two seconds: Dijana curled up and *Dijani je žao što odlaziš · Dijana is sad to see you go*; then the desk again; photo |
+| 6 | `GOODBYE TEST NIGHT` | The same with *Laku noć · Good night* |
+| 7 | Neo menu › *Shut down* (Laku noć) | The goodbye screen for two seconds, then the PC switches off; on the next try press a key while it shows: it goes at once |
+| 8 | `GOODBYE OFF`, shut down, start again, `GOODBYE ON` | No goodbye screen while it is off |
+| 9 | `LIBSTAT`, then `LIBSTAT neo-gfx` | The table of libraries (neo-rt, neo-gfx, neo-keys, neo-ring), *Shared 0 KB*, what sharing would save, and the planned ones; then the programs that carry neo-gfx |
+| 10 | `PREFS FIND karte`, `PREFS FIND rastanak`, `PREFS FIND biblioteke` | *Sound cards*, *Goodbye screens*, *Libraries* |
+
+Same as a list: 1) SOUND CARDS (photo); 2) SOUND WHY (photo); 3) left and right where sound works; 4) Neo › Sound cards; 5) GOODBYE TEST (photo); 6) GOODBYE TEST NIGHT; 7) Shut down shows it, a key skips it; 8) GOODBYE OFF and ON; 9) LIBSTAT; 10) PREFS FIND finds all three.
+
 ## 4au. Words for the translation: your decision (16 December 2026, step 758)
 
 Nine Serbian words from [TRANSLATION-REVIEW.md](TRANSLATION-REVIEW.md) that wait for your decision. Nothing has been changed: look at the word in Neo and write in the Result column what stays or what it should be. Works on any ISO from S-165 on, with language `sr`. Takes about 10 minutes. The shortcuts are already decided (16 December 2026): Win+L stays for looks, the screen lock is Win+Shift+L.

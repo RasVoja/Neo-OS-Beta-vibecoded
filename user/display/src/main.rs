@@ -936,6 +936,7 @@ fn repaint(s: &Screen, area: Rect, desk: &Desk, now: (i32, i32, i32), dog: &Dija
             }
         }
     }
+    goodbye(s);
     s.set_clip(full_at());
 }
 
@@ -1592,6 +1593,67 @@ fn look_box_at() -> Rect {
     (desk_w() - 136, desk_h() - 32, 28, 24)
 }
 
+/// Goodbye screens (step 875): on when nothing says otherwise; Neo DOS
+/// `GOODBYE ON|OFF` (ENVARC:goodbye) and Settings › Look › *Goodbye
+/// screens* switch them.
+static GOODBYE_ON: AtomicBool = AtomicBool::new(true);
+/// The goodbye screen shown now: 0 none, 1 "Dijana is sad to see you go",
+/// 2 "Good night".
+static GOODBYE: AtomicU64 = AtomicU64::new(0);
+/// The RESET question's *Laku noć* button was pressed: good night, at any
+/// hour.
+static GOODBYE_NIGHT: AtomicBool = AtomicBool::new(false);
+/// How long a goodbye screen stays: two seconds, any key skips it.
+const GOODBYE_MS: i32 = 2_000;
+
+/// Which goodbye screen: *Good night* after the RESET question's *Laku
+/// noć* button or late (20:00 to 5:00 by the PC's clock), otherwise
+/// *Dijana is sad to see you go*.
+fn goodbye_kind(hour: i32) -> u64 {
+    if GOODBYE_NIGHT.load(Ordering::Relaxed) || !(5..20).contains(&hour) {
+        2
+    } else {
+        1
+    }
+}
+
+/// The goodbye screen over everything (step 875), in the look's own
+/// colours: Dijana curled up, the words in Serbian and English.
+/// Inspired by: "It's now safe to turn off your computer" (Microsoft,
+/// Windows 95, 1995), the Amiga Kickstart hand (Commodore, 1985).
+fn goodbye(s: &Screen) {
+    let kind = GOODBYE.load(Ordering::Relaxed);
+    if kind == 0 {
+        return;
+    }
+    let (w, h) = (desk_w(), desk_h());
+    s.rect(0, 0, w, h, pal().wall_bottom);
+    let (pw, ph) = (560.min(w - 20), 300);
+    let (px, py) = ((w - pw) / 2, (h - ph) / 2);
+    s.rect(px, py, pw, ph, pal().page);
+    for k in 0..2 {
+        s.frame(px + k, py + k, pw - 2 * k, ph - 2 * k, pal().line);
+    }
+    s.rect(px + 2, py + ph - 8, pw - 4, 6, pal().accent);
+    // Dijana curled up, asleep, four times her size.
+    let f = &dijana::FRAMES[dijana::SLEEP.0];
+    s.sprite((w - dijana::W * 3) / 2, py + 24, f, dijana::W, &dijana::PALETTE, 3);
+    let cyr = LOOK.load(Ordering::Relaxed) == SRBIJA_LOOK;
+    let (sr, en) = match (kind, cyr) {
+        (2, false) => ("Laku noć", "Good night"),
+        (2, true) => ("Лаку ноћ", "Good night"),
+        (_, false) => ("Dijani je žao što odlaziš", "Dijana is sad to see you go"),
+        (_, true) => ("Дијани је жао што одлазиш", "Dijana is sad to see you go"),
+    };
+    let line = |text: &str, y: i32, scale: i32, c: u32| {
+        let tw = text.chars().count() as i32 * 8 * scale;
+        s.text((w - tw) / 2, y, text, scale, c);
+    };
+    line(sr, py + 190, 2, pal().ink);
+    line(en, py + 230, 1, pal().muted);
+    line("Bilo koji taster preskače · Any key skips", py + 262, 1, pal().muted);
+}
+
 /// The RESET square on the Bar in the ICE looks (step 149, Q12), left of
 /// Dijana (she lives left of the look button): a click asks Restart, Shut down or Cancel in a QL
 /// information window. The keys stay as in every look: Ctrl+Win+Neo.
@@ -2016,6 +2078,9 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("access", ("Pristupačnost", "Accessibility")),
             MAct::Dos("notify", ("Obaveštenja", "Notifications")),
             MAct::Dos("tester", ("Testerski sto", "Tester's desk")),
+            // Step 868: the sound cards view and test; step 861: LIBSTAT.
+            MAct::Dos("sound cards", ("Zvučne karte", "Sound cards")),
+            MAct::Dos("libstat", ("Biblioteke (LIBS:)", "Libraries (LIBS:)")),
             MAct::Neo(PREFS_ITEM),
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),
@@ -2036,6 +2101,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("gfx", ("Ekran i grafička kartica", "Screen and card")),
             MAct::Dos("gfx mode", ("Mod ekrana", "Screen mode")),
             MAct::Dos("theme show", ("Tema iz fajla", "Theme file")),
+            // Step 875: the goodbye screens on shutting down.
+            MAct::Dos("goodbye", ("Ekrani za rastanak", "Goodbye screens")),
             MAct::BarOff,
         ],
     ),
@@ -5461,6 +5528,8 @@ fn neo_main() -> i64 {
     let mut tips: i64 = 0;
     // Time left before the desk goes, once Dijana has said good night.
     let mut closing: Option<i32> = None;
+    // A goodbye screen shown for a moment by GOODBYE TEST (step 875).
+    let mut goodbye_preview: Option<i32> = None;
     // The wheel's lines still to scroll, and the window's port (E20).
     let mut wheel: Option<(u64, i64)> = None;
     // A tile being moved: which, where the pointer took it, its offset then.
@@ -5476,7 +5545,28 @@ fn neo_main() -> i64 {
                     // Shutting down: a moment for her good night first.
                     add(dog.good_night());
                     closing = Some(GOOD_NIGHT_MS);
+                    // Step 875: the goodbye screen, not on a restart (a1).
+                    if GOODBYE_ON.load(Ordering::Relaxed) && m.a1 == 0 {
+                        let hour = time().map_or(12, |t| t.0);
+                        GOODBYE.store(goodbye_kind(hour), Ordering::Relaxed);
+                        closing = Some(GOODBYE_MS);
+                        add(full_at());
+                    }
                 }
+                // Any key skips the goodbye screen (the kernel sends the
+                // keys here while it is up).
+                neo_rt::EVENT_KEY if closing.is_some() && GOODBYE.load(Ordering::Relaxed) != 0 => {
+                    closing = Some(0);
+                }
+                neo_rt::GOODBYE => match m.a0 {
+                    0 | 1 => GOODBYE_ON.store(m.a0 == 1, Ordering::Relaxed),
+                    // GOODBYE TEST: two seconds now, the desk stays.
+                    kind => {
+                        GOODBYE.store(if kind == 3 { 2 } else { 1 }, Ordering::Relaxed);
+                        goodbye_preview = Some(GOODBYE_MS);
+                        add(full_at());
+                    }
+                },
                 QUIT => closing = Some(0),
                 neo_rt::DIJANA_TIP => {
                     if let Some(r) = dog.tip(m.a0) {
@@ -5550,6 +5640,8 @@ fn neo_main() -> i64 {
                                 let _ = neo_rt::restart(FOCUS);
                             }
                             Some(1) => {
+                                // Its button says Laku noć: good night at any hour.
+                                GOODBYE_NIGHT.store(true, Ordering::Relaxed);
                                 let _ = neo_rt::shut_down(FOCUS);
                             }
                             _ => {}
@@ -6638,6 +6730,15 @@ fn neo_main() -> i64 {
             let step = effects::wheel_step(left);
             let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, step as u64, neo_rt::WHEEL_IN_LINES);
             wheel = (left != step).then_some((port, left - step));
+        }
+        if let Some(left) = goodbye_preview {
+            if left <= 0 {
+                GOODBYE.store(0, Ordering::Relaxed);
+                goodbye_preview = None;
+                add(full_at());
+            } else {
+                goodbye_preview = Some(left - 20);
+            }
         }
         if let Some(left) = closing {
             if left <= 0 {

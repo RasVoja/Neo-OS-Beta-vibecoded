@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4aw. Zvučne karte, ekrani za rastanak i LIBSTAT (17. decembar 2026, koraci 868, 875, 861)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut iz Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `SOUND CARDS` u Neo DOS-u | Sve karte sa brojem: na WRX80 HD Audio ploče sa *no codec*, HDMI i DisplayPort zvuk Arc B580, i *USB zvuk (USB Audio Class)* (ALC1220-VB) sa *korak 689*; slika |
+| 2 | `SOUND WHY` | Provere redom; na WRX80: *nema kodek iza sebe* i *Zvuk ove ploče je na USB-u ... korak 689*; slika |
+| 3 | Na računaru gde zvuk radi (ili kasnije na WRX80): `SOUND TEST LEFT`, pa `SOUND TEST RIGHT` | Zvonce samo iz levog zvučnika, pa samo iz desnog |
+| 4 | Traka menija › Neo › *Zvučne karte* | Neo DOS dolazi napred i pokreće `SOUND CARDS` |
+| 5 | `GOODBYE TEST` | Dve sekunde: Dijana sklupčana i *Dijani je žao što odlaziš · Dijana is sad to see you go*; pa opet radni sto; slika |
+| 6 | `GOODBYE TEST NIGHT` | Isto sa *Laku noć · Good night* |
+| 7 | Neo meni › *Laku noć* (gašenje) | Ekran za rastanak dve sekunde, pa se računar gasi; sledeći put pritisni taster dok se vidi: odmah nestaje |
+| 8 | `GOODBYE OFF`, ugasi, pokreni ponovo, `GOODBYE ON` | Dok je isključeno, nema ekrana za rastanak |
+| 9 | `LIBSTAT`, pa `LIBSTAT neo-gfx` | Tabela biblioteka (neo-rt, neo-gfx, neo-keys, neo-ring), *Deljeno 0 KB*, koliko bi deljenje uštedelo, i one u planu; pa programi koji nose neo-gfx |
+| 10 | `PREFS FIND karte`, `PREFS FIND rastanak`, `PREFS FIND biblioteke` | *Zvučne karte*, *Ekrani za rastanak*, *Biblioteke* |
+
+Isto kao spisak: 1) SOUND CARDS (slika); 2) SOUND WHY (slika); 3) levo i desno gde zvuk radi; 4) Neo › Zvučne karte; 5) GOODBYE TEST (slika); 6) GOODBYE TEST NIGHT; 7) gašenje ga pokazuje, taster ga preskače; 8) GOODBYE OFF i ON; 9) LIBSTAT; 10) PREFS FIND nalazi sva tri.
+
 ## 4au. Reči za prevod: tvoja odluka (16. decembar 2026, korak 758)
 
 Devet srpskih reči iz [TRANSLATION-REVIEW.sr.md](TRANSLATION-REVIEW.sr.md) koje čekaju tvoju odluku. Ništa nije promenjeno: pogledaj reč u Neo-u i u kolonu Rezultat upiši šta da ostane ili šta da bude. Radi u bilo kom ISO-u od S-165 dalje, sa jezikom `sr`. Traje oko 10 minuta. Prečice su već odlučene (16. decembar 2026): Win+L ostaje za izglede, zaključavanje ekrana je Win+Shift+L.

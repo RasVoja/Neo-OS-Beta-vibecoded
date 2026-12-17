@@ -1574,6 +1574,61 @@ f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
 assert 400 < f < 480, ("the first note is not A", f)
 PY
 rm -f "$wav"
+# Step 868: the sound cards view and the channel test. SOUND CARDS lists
+# QEMU's HD Audio as the board's card in use, SOUND TEST LEFT plays the
+# chime on the left side only (the right stays silent in the WAV), SOUND
+# WHY finds the way out. Step 875: GOODBYE, its test on the desk and the
+# setting kept in ENVARC:. Step 861: LIBSTAT reads LIBS:LIBSTAT.list.
+wav=$(mktemp --suffix=.wav)
+fresh_disk
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='sound cards
+sound test left
+sound why
+goodbye
+goodbye test
+goodbye off
+goodbye on
+libstat
+libstat neo-gfx
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "SOUND CARDS: exit status $status, expected 33"
+expect "^Sound cards (Settings › Sound › Cards):"
+expect "^  1. Built-in (HD Audio, the board's jacks)  \[8086:2668 "
+expect "^     Driver: Neo HD Audio (step 146)"
+expect "^     Plays: 48 kHz, 16 bits, 2 channels (stereo)"
+expect "^     State: IN USE (SOUND TEST)"
+expect "^Played Neo's chime on the left side only: A, then E (0.6 s)."
+expect "^Why no sound? The checks in order:"
+expect "^  2. Neo has a way out to the speakers: OK."
+expect "^So: it should work."
+expect "^Goodbye screens: on"
+expect "^Goodbye screen on the desk for two seconds: Dijana is sad to see you go."
+expect "^Saved goodbye=off to ENVARC:"
+expect "^Goodbye screens: off."
+expect "^Libraries (LIBS:, Settings › Libraries):"
+expect "^  neo-rt.library *0.0.1 *10 "
+expect "^  neo-gfx.library *0.0.1 *4 "
+expect "^  neo-guide.library (wizard.library): planned, step 852"
+expect "^Today every program carries its own copy ("
+expect "^neo-gfx.library 0.0.1 (also as: graphics.library)"
+expect "^  Carried by: .*display"
+python3 - "$wav" <<'PY' || fail "SOUND TEST LEFT did not play on the left only"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+n = len(d) // 4
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(n)]
+right = [struct.unpack_from("<h", d, 4 * i + 2)[0] for i in range(n)]
+assert any(abs(x) > 1000 for x in left), "the left side is silent"
+assert all(abs(x) < 50 for x in right), "the right side played too"
+PY
+rm -f "$wav"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's

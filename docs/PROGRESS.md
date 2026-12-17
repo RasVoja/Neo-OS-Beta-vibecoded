@@ -3726,3 +3726,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Tested in QEMU: the boot test clicks Next, then the box (30 px above Next), then Skip, and expects `TOUR OFF` saved in ENVARC:.
 - About 50 h (box and Prefs 20, Serbian check 30).
 - Next free step number: 759.
+
+## Sound cards, goodbye screens and LIBSTAT (17 December 2026, steps 868, 875, 861)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 868 | **Sound cards view and test**: `SOUND CARDS` lists every card (the board's HD Audio, HDMI and DisplayPort on the graphics card, older AC'97-class chips, USB Audio Class) with its chip, driver, what it plays and its state; Bluetooth and FireWire get a line of their own. `SOUND TEST LEFT` and `SOUND TEST RIGHT` play the chime on one side only (new kernel calls `HW_SOUND_LEFT` 38 and `HW_SOUND_RIGHT` 39). `SOUND WHY` answers *Why no sound?* in words: any card, a way out, the jacks, the "no codec" case of boards with USB sound (step 689), system sounds off. Prefs › Sound › *Sound cards*; menu bar › Neo › *Sound cards* | `user/neodos/src/soundcards.rs`, `fortress/src/hda.rs` |
+| 875 | **Goodbye screens**: on shutting down, the desk shows Dijana curled up and *Dijani je žao što odlaziš · Dijana is sad to see you go*, or *Laku noć · Good night* after the RESET question's *Laku noć* button and between 20:00 and 5:00 by the PC's clock; in the look's own colours (Cyrillic in Ja volim Srbiju); two seconds, any key skips it (the kernel sends the keys to the desk while it is up), never on a restart. `GOODBYE ON\|OFF` (ENVARC:goodbye), `GOODBYE TEST [NIGHT]` shows it for two seconds without shutting down. Prefs › Look › *Goodbye screens*; menu bar › View › *Goodbye screens* | `user/display/src/main.rs`, `fortress/src/display.rs` |
+| 861 | **`LIBSTAT` and Prefs › Libraries**: the build writes `LIBS:LIBSTAT.list` (every library-shaped crate, its version, the programs that carry it, the size of its code); `LIBSTAT` shows the table with the Amiga alias, *Shared: 0 KB* and how much sharing would save (measured from the build), plus the 1.0 libraries still planned (852, 859, 860); `LIBSTAT <name>` one library and its programs. Menu bar › Neo › *Libraries (LIBS:)* | `user/neodos/src/libstat.rs`, `scripts/make-bootfs.sh` |
+
+- Inspired by: AHI Prefs (Martin Blom, Amiga, 1996), speaker-test (ALSA, Linux, 2000s), the Sound control panel (Windows 95, 1995); "It's now safe to turn off your computer" (Windows 95, 1995) and the Amiga Kickstart hand (1985); Avail and Version (AmigaDOS, 1985) and Scout (Amiga, 1990s).
+- Reading chosen for 875: Neo has one *Shut down* action (its Serbian label is *Laku noć*), so *Good night* shows after the RESET button that says *Laku noć* and late in the evening; any other shut down shows *Dijana is sad to see you go*.
+- Not yet: 5.1 and 7.1, the microphone meter and the loopback test of 868 need the recording side of the driver (with the mixer service); HDMI sound itself is not played yet.
+- Tested in QEMU (boot test: SOUND CARDS, SOUND TEST LEFT with the right side silent in the WAV, SOUND WHY, GOODBYE, LIBSTAT). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4aw.
+- About 320 h (868 160, 875 80, 861 80).

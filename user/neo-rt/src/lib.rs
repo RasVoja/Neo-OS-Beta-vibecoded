@@ -486,6 +486,10 @@ pub const HW_UEFI_LIST: u64 = 36;
 /// `first neo` or `first windows` in the buffer that entry goes first in
 /// the boot order instead: `first <####>`.
 pub const HW_BOOT_WINDOWS: u64 = 37;
+/// `which` for `hardware`: Neo's chime on the left side only, then the
+/// right (step 868, `SOUND TEST LEFT` and `SOUND TEST RIGHT`).
+pub const HW_SOUND_LEFT: u64 = 38;
+pub const HW_SOUND_RIGHT: u64 = 39;
 
 /// The screen grab and recorder (call 47, steps 520 to 522); only the
 /// console's program may use it. `GRAB_PICTURE` takes one picture (`plan`
@@ -943,6 +947,10 @@ pub const ICONIFY: u64 = 34;
 /// Accessibility for the desk (steps 151 and 153): a0 the pointer size
 /// (1, 2 or 3 times), a1 bit 0 the focus ring around the window in focus.
 pub const ACCESS: u64 = 35;
+/// The goodbye screens on shutting down (step 875): a0 0 off, 1 on, 2
+/// show "Dijana is sad to see you go" for two seconds now, 3 show "Good
+/// night" (GOODBYE TEST).
+pub const GOODBYE: u64 = 36;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

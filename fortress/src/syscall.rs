@@ -770,6 +770,8 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
             25 => crate::gfx::edid_over_cable(),
             27 => crate::acpi::numa_text(),
             30 => crate::gfx::mode_text(),
+            38 => crate::hda::chime_side(true),
+            39 => crate::hda::chime_side(false),
             _ => return Err(ERR_NOT_FOUND),
         }
     };
@@ -789,7 +791,7 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
                 alloc::format!("aperture=0 screen={} mode={}x{}\n", h * pitch, w, h)
             }
             13 | 14 => alloc::string::String::from("cores=0 one=0 all=0\n"),
-            8..=12 | 17 | 18 => {
+            8..=12 | 17 | 18 | 38 | 39 => {
                 alloc::string::String::from("Sound on ARM comes later (step 146 is HD Audio on PCs).\n")
             }
             15 | 16 => {

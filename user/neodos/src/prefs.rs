@@ -57,7 +57,7 @@ const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
 
-const PREFS: [Pref; 24] = [
+const PREFS: [Pref; 27] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -75,8 +75,24 @@ const PREFS: [Pref; 24] = [
         false,
     ),
     p(LOOK, ("Fajl teme", "Theme file"), "", "THEME LOAD <file>", "tema theme boje colours colors", false),
+    p(
+        LOOK,
+        ("Ekrani za rastanak", "Goodbye screens"),
+        "goodbye",
+        "GOODBYE ON|OFF (GOODBYE TEST)",
+        "rastanak goodbye gasenje shutdown laku noc good night dijana",
+        false,
+    ),
     p(SOUND, ("Zvuk sistema", "System sound"), "zvuk", "SETENV SAVE zvuk on|off", "sound zvuk frula", false),
     p(SOUND, ("Profil zvuka", "Sound profile"), "sound", "SOUND STUDIO | SOUND EVERYDAY", "audio studio", false),
+    p(
+        SOUND,
+        ("Zvučne karte", "Sound cards"),
+        "",
+        "SOUND CARDS, SOUND TEST LEFT|RIGHT, SOUND WHY",
+        "karte cards kartice audio hdmi usb levo desno left right zasto why",
+        false,
+    ),
     p(
         NET,
         ("Mreža (LAN, Wi-Fi)", "Network (LAN, Wi-Fi)"),
@@ -213,6 +229,14 @@ const PREFS: [Pref; 24] = [
         "SYSCHECK, SECUREBOOT",
         "secure boot sha provera check",
         true,
+    ),
+    p(
+        SYSTEM,
+        ("Biblioteke", "Libraries"),
+        "",
+        "LIBSTAT, LIBSTAT <name>",
+        "libs biblioteke libraries library deljene shared",
+        false,
     ),
     p(SYSTEM, ("Testerski sto", "Tester's desk"), "", "TESTER", "test tester iso greska bug", true),
 ];

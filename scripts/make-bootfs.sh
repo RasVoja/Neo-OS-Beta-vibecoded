@@ -29,6 +29,29 @@ layout="s l libs devs prefs tools expansion"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
 fi
+# LIBSTAT (step 861): every library-shaped crate, its version, the
+# programs in bin/ that carry a copy of it, and the size of its code, so
+# Neo DOS LIBSTAT can say what sharing would save (measured, not assumed).
+if [ "$kind" = boot ]; then
+    {
+        echo "# name|version|programs|code bytes (scripts/make-bootfs.sh, step 861)"
+        for lib in neo-rt neo-gfx neo-keys neo-ring; do
+            ver=$(sed -n 's/^version = "\(.*\)"/\1/p' "user/$lib/Cargo.toml" | head -n 1)
+            users=""
+            for prog in $(ls "$stage/bin"); do
+                if grep -q "^$lib *=" "user/$prog/Cargo.toml" 2>/dev/null; then
+                    users="${users:+$users,}$prog"
+                fi
+            done
+            rlib=$(ls "$root/target/user/$triple/release/deps/lib$(echo "$lib" | tr - _)"-*.rlib 2>/dev/null | head -n 1)
+            code=0
+            if [ -n "$rlib" ] && command -v size >/dev/null 2>&1; then
+                code=$(size -t "$rlib" 2>/dev/null | awk 'END { print $1 + 0 }')
+            fi
+            echo "$lib|$ver|$users|$code"
+        done
+    } >"$stage/libs/LIBSTAT.list"
+fi
 if [ "$kind" = disk ]; then
     echo "Neo Boing Platinum OS Lite disk DH0: ($arch)" > "$stage/README"
     image="$root/target/disk-$arch.img"
