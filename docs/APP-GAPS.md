@@ -2,7 +2,7 @@
 
 **English** · [Srpski](APP-GAPS.sr.md) · Added 16 December 2026
 
-The owner asked (16 December 2026) how to improve on the weak points of the programs we ship, with a comparison table of GIMP, Inkscape and Kdenlive against Adobe Photoshop, Illustrator, Premiere Pro and DaVinci Resolve. This page is an **analysis and a proposal**: the steps in section 5 (**841 to 851**) are **not in the roadmap** until the owner says yes.
+The owner asked (16 December 2026) how to improve on the weak points of the programs we ship, with a comparison table of GIMP, Inkscape and Kdenlive against Adobe Photoshop, Illustrator, Premiere Pro and DaVinci Resolve. The owner said **"Da"** on 17 December 2026: the steps in section 5 (**841 to 851**) are in [ROADMAP-1.0.md](ROADMAP-1.0.md). Docs only, nothing is coded yet.
 
 The project rules hold here too: **features go into existing programs** (NeoPhoto, NeoFilm, Album, Quill), no new applications; every idea has *Inspired by*; every AI help is **local, offline and off until you turn it on**, with no company cloud AI; fixes go back to the authors (upstream, steps 787 and 788).
 
@@ -69,7 +69,7 @@ Four kinds of answer: **(A)** ship and tune what already exists as free software
 - Generative AI in 1.0. It comes in 1.2 at the earliest, off, with an open model whose licence we have checked.
 - Dates we do not control: 10-bit colour in Kdenlive and colour-managed PDF in Inkscape depend on those programs' authors; we help, test and send fixes.
 
-## 5. Proposed steps 841 to 851 (not in the roadmap until yes)
+## 5. Steps 841 to 851 (in the roadmap since 17 December 2026)
 
 Numbers 832 to 840 are the advanced hardware proposal ([FUTURE-READY.md](FUTURE-READY.md)), so this one starts at **841**. Every item has a place in the program's menu and in the pull-down menu.
 
@@ -88,7 +88,7 @@ Numbers 832 to 840 are the advanced hardware proposal ([FUTURE-READY.md](FUTURE-
 | 851 | A gap table per release: after every new GIMP, Inkscape and Kdenlive (732) this page is refreshed, fixes go to the authors (787, 788) | 1.1, ongoing | 1 pm | — |
 | | **Total** | | **about 17 pm** (1.0: 1.4; 1.1: about 15.5; part of 846 in 1.2) | |
 
-## 6. Decisions for the owner
+## 6. Decisions (taken with the "Da", 17 December 2026, as proposed)
 
 | # | Question | Proposal |
 | --- | --- | --- |

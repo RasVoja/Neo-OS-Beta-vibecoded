@@ -6,7 +6,7 @@
 
 Vlasnik je usvojio ovaj moto 16. decembra 2026. U četiri reči kaže šta je ceo sistem: izgled, navike i zabava klasika, na osnovi koja koristi najnoviji hardver kad ga ima. Stoji uz lajtmotiv (*Lako za oko, lako za ruku, lako za rad, i prava zabava*) i podcelinu Retrofutura (*Napred u prošlost*, [RETROFUTURE.sr.md](RETROFUTURE.sr.md)); ne menja ih.
 
-Ova strana je **analiza i predlog**. Moto je usvojen; koraci u odeljku 6 (**832 do 840**) **nisu u roadmapu** dok vlasnik ne kaže da. Sve ovde je **[lite]**, za obične x86_64 i ARM računare. Konceptni računar (Neo 500, 2000, 4000) je odvojen i nije potreban (*konceptni hardver*, [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
+Moto je usvojen, a vlasnik je 17. decembra 2026. rekao **„Da“** koracima iz odeljka 6 (**832 do 840**): upisani su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Samo docs, još ništa nije kodirano. Sve ovde je **[lite]**, za obične x86_64 i ARM računare. Konceptni računar (Neo 500, 2000, 4000) je odvojen i nije potreban (*konceptni hardver*, [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
 
 ## 1. Četiri pravila koja se ne savijaju
 
@@ -89,7 +89,7 @@ Sistemski offload (836) daje dosadne poslove jedinicama napravljenim za njih: š
 | Pozdrav u motou | SR red *Retro, ali spreman za budućnost* na ekranu pokretanja izgleda Srbija i Jugonostalgija |
 | Istorija | Mihajlo Pupin (Pupinov kalem, 1899) u pomoći strane Čipovi, kao čovek zbog kog duge linije nose signal: *svaka jedinica na svojoj liniji* |
 
-## 6. Predloženi koraci 832 do 840 (nisu u roadmapu dok ne bude "da")
+## 6. Koraci 832 do 840 (u roadmapu od 17. decembra 2026)
 
 Koraci 789 do 805 (otvoren PR #238) i 807 do 831 (otvoreni PR #240 i #241) su zauzeti, pa predlog kreće od **832**. Svaki korak ima mesto u Neo meniju ili Podešavanjima i stavku u pull-down meniju, po pravilima projekta.
 
@@ -108,7 +108,7 @@ Koraci 789 do 805 (otvoren PR #238) i 807 do 831 (otvoreni PR #240 i #241) su za
 
 Od 20 č-m, oko 15,5 je za 1.1 i 4,5 za 1.2 (838, 839 i njihov deo 840). Ništa ne ulazi u 1.0, pa se veličina 1.0 ne menja.
 
-## 7. Odluke za vlasnika
+## 7. Odluke (donete uz „Da“, 17. decembra 2026, kako je predloženo)
 
 | # | Pitanje | Predlog |
 | --- | --- | --- |
