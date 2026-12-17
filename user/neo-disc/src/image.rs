@@ -208,12 +208,14 @@ pub fn list(src: &mut dyn Source, l: &Layout, dir: (u32, u32), joliet: bool, eac
         let mut at = 0;
         while at + 34 <= SECTOR {
             let len = s[at] as usize;
-            if len == 0 || at + len > SECTOR {
+            // A record is at least 34 bytes (Generalka, step 765, found
+            // shorter ones crash the name slice).
+            if len < 34 || at + len > SECTOR {
                 break;
             }
             let id_len = s[at + 32] as usize;
             let id = &s[at + 33..(at + 33 + id_len).min(at + len)];
-            if !(id_len == 1 && (id[0] == 0 || id[0] == 1)) {
+            if !(id.len() == 1 && (id[0] == 0 || id[0] == 1)) {
                 let mut e = Entry {
                     name: [0; 128],
                     name_len: 0,

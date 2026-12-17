@@ -30,6 +30,12 @@ use neo_rt::{print, println, Handle};
 const ROOM: usize = 4 * 1024 * 1024;
 static mut OUT: [u8; ROOM + 200] = [0; ROOM + 200];
 
+/// The same 4 MiB for ZIP (step 772): one big buffer for both, since
+/// only one command runs at a time.
+pub fn big() -> &'static mut [u8; ROOM + 200] {
+    unsafe { &mut *core::ptr::addr_of_mut!(OUT) }
+}
+
 struct FileSrc {
     h: Handle,
     size: u64,

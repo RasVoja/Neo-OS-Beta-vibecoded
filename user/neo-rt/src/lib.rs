@@ -1306,3 +1306,6 @@ fn panic(info: &core::panic::PanicInfo) -> ! {
     println!("panic: {}", info.message());
     exit(-1)
 }
+
+/// DISKHEALTH (step 763): the NVMe health log as `key=value` lines.
+pub const HW_DISK_HEALTH: u64 = 41;

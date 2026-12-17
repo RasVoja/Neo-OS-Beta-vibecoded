@@ -139,4 +139,46 @@ mod tests {
             let _ = cue(core::str::from_utf8(&v[..100]).unwrap_or("FILE"));
         }
     }
+
+    /// Generalka (step 765): damaged images never panic the reader.
+    #[test]
+    fn fuzz_never_panics() {
+        let base = image();
+        let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = move || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        for round in 0..2000 {
+            let mut img = base.clone();
+            for _ in 0..1 + next() % 6 {
+                // Mostly the descriptors and directories (sectors 16 to 40).
+                let at = if round % 3 == 0 {
+                    next() as usize % img.len()
+                } else {
+                    (16 * 2048 + next() as usize % (24 * 2048)) % img.len()
+                };
+                img[at] = next() as u8;
+            }
+            if round % 7 == 0 {
+                img.truncate(next() as usize % img.len());
+            }
+            let mut src: &[u8] = &img;
+            let Some(l) = detect(&mut src) else { continue };
+            let Some(v) = Volume::open(&mut src, l) else { continue };
+            let _ = content(&mut src, &v);
+            for (dir, joliet) in [(Some(v.root), false), (v.joliet, true)] {
+                let Some(dir) = dir else { continue };
+                let mut n = 0;
+                list(&mut src, &l, dir, joliet, &mut |_| {
+                    n += 1;
+                    n < 500
+                });
+                let _ = find(&mut src, &l, dir, joliet, "muzika");
+            }
+        }
+        let _ = cue("FILE \"x.bin\" BINARY\n  TRACK 01 MODE1/2352\n");
+    }
 }

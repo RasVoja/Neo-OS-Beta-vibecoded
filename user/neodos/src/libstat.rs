@@ -40,6 +40,7 @@ fn alias(name: &str) -> &'static str {
         "neo-basic" => "neobasic.library",
         "neo-wave" => "audio.device",
         "neo-disc" => "cdrom.library",
+        "neo-zip" => "xadmaster.library",
         _ => "-",
     }
 }

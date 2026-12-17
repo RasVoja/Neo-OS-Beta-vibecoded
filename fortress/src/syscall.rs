@@ -709,6 +709,11 @@ fn hardware(handle: u64, buf: u64, len: u64, which: u64) -> Result<u64, u64> {
         33 => Some(crate::sensors::text()),
         // The disk map for the installer and dual boot (steps 230, 231, 673).
         34 => Some(crate::mounts::disk_map()),
+        // DISKHEALTH (step 763): the NVMe health log.
+        #[cfg(target_arch = "x86_64")]
+        41 => Some(crate::nvme::health_text()),
+        #[cfg(not(target_arch = "x86_64"))]
+        41 => Some(alloc::string::String::from("none\n")),
         // INSTALL DO, UNDO and CHECK (steps 674 to 681): the plan's words,
         // then after a NUL the Windows script, may fill the buffer.
         35 => {

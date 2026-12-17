@@ -48,6 +48,8 @@ const CSTS_READY: u32 = 1;
 const ADMIN_CREATE_SQ: u32 = 0x01;
 const ADMIN_CREATE_CQ: u32 = 0x05;
 const ADMIN_IDENTIFY: u32 = 0x06;
+/// Get Log Page; page 2 is SMART / Health Information (step 763).
+const ADMIN_GET_LOG: u32 = 0x02;
 const IO_WRITE: u32 = 0x01;
 const IO_READ: u32 = 0x02;
 
@@ -106,6 +108,11 @@ pub struct Nvme {
     max_sectors: usize,
     /// Every active namespace (step 301): its id, sectors and sector size.
     namespaces: alloc::vec::Vec<(u32, u64, u32)>,
+    /// The admin queue, kept for the health log (step 763), with a page
+    /// for the answer.
+    admin: SpinLock<Option<(Queue, u32, u64)>>,
+    /// The model name from Identify Controller (bytes 24 to 63).
+    model: [u8; 40],
 }
 
 /// Registers for the controller at `regs`, before the queues exist.
@@ -223,6 +230,10 @@ impl Nvme {
         let identify = Command { dw0: ADMIN_IDENTIFY, prp1: page, dw10: 1, ..Default::default() };
         run(regs, &mut admin, &mut id, identify)?;
         let mdts = unsafe { read_volatile((page as *const u8).add(77)) };
+        let mut model = [0u8; 40];
+        for (k, b) in model.iter_mut().enumerate() {
+            *b = unsafe { read_volatile((page as *const u8).add(24 + k)) };
+        }
         let max_pages = if mdts == 0 { BOUNCE_PAGES } else { (1usize << mdts).min(BOUNCE_PAGES) };
 
         // A queue pair for each processor (step 298), as many as the
@@ -273,6 +284,8 @@ impl Nvme {
             blank: false,
             max_sectors: max_pages * PAGE_SIZE as usize / SECTOR,
             namespaces: alloc::vec::Vec::new(),
+            admin: SpinLock::new(None),
+            model,
         };
 
         // Namespace 1: its size and sector size.
@@ -340,7 +353,21 @@ impl Nvme {
                 d.blank = true;
             }
         }
+        *d.admin.lock() = Some((admin, id, page));
         Ok(d)
+    }
+
+    /// The SMART / Health Information log (512 bytes), read now.
+    fn health(&self) -> Result<[u8; 512], &'static str> {
+        let mut guard = self.admin.lock();
+        let (admin, id, page) = guard.as_mut().ok_or("no admin queue")?;
+        unsafe { (*page as *mut u8).write_bytes(0, 512) };
+        // 128 dwords of page 2, for the whole controller.
+        let cmd = Command { dw0: ADMIN_GET_LOG, nsid: 0xFFFF_FFFF, prp1: *page, dw10: (127 << 16) | 2, ..Default::default() };
+        run(self.regs, admin, id, cmd)?;
+        let mut log = [0u8; 512];
+        unsafe { core::ptr::copy_nonoverlapping(*page as *const u8, log.as_mut_ptr(), 512) };
+        Ok(log)
     }
 
     /// One command's worth on queue `io`: up to `max_sectors` sectors
@@ -559,4 +586,40 @@ pub fn namespace_lines() -> alloc::vec::Vec<alloc::string::String> {
             })
             .collect()
     })
+}
+
+/// DISKHEALTH (step 763): the NVMe disk's own health log, as lines
+/// `key=value` for Neo DOS: model, warning bits, temperature (°C), spare
+/// and its threshold (%), life used (%), data read and written (GB),
+/// power cycles, hours, unsafe shutdowns, media errors.
+pub fn health_text() -> alloc::string::String {
+    let Some(d) = disk() else { return alloc::string::String::from("none\n") };
+    let model = core::str::from_utf8(&d.model).unwrap_or("?").trim();
+    let log = match d.health() {
+        Ok(l) => l,
+        Err(e) => return alloc::format!("model={}\nerror={}\n", model, e),
+    };
+    let u128_at = |at: usize| {
+        let mut b = [0u8; 16];
+        b.copy_from_slice(&log[at..at + 16]);
+        u128::from_le_bytes(b)
+    };
+    let kelvin = u16::from_le_bytes([log[1], log[2]]) as i32;
+    // Data units are 1000 sectors of 512 bytes.
+    let gb = |units: u128| units * 512_000 / 1_000_000_000;
+    alloc::format!(
+        "model={}\nwarning={}\ntemp={}\nspare={}\nspare_min={}\nused={}\nread_gb={}\nwritten_gb={}\ncycles={}\nhours={}\nunsafe={}\nmedia_errors={}\n",
+        model,
+        log[0],
+        if kelvin > 0 { kelvin - 273 } else { 0 },
+        log[3],
+        log[4],
+        log[5],
+        gb(u128_at(32)),
+        gb(u128_at(48)),
+        u128_at(112),
+        u128_at(128),
+        u128_at(144),
+        u128_at(160)
+    )
 }

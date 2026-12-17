@@ -95,6 +95,7 @@ mod drawer;
 mod envver;
 mod groups;
 mod guide;
+mod health;
 mod hw;
 mod install;
 mod kitmore;
@@ -110,6 +111,7 @@ mod talas;
 mod tester;
 mod timetrip;
 mod voyager;
+mod zip;
 use neo_rt::lang::{cyr, Txt};
 use neo_rt::{print, println, Error, Handle, STOPPED_CODE};
 
@@ -5199,6 +5201,14 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // `COMMAND ?`: the AmigaDOS template (step 245).
     } else if is("ask") {
         scripts::ask(arg);
+    } else if is("zip") {
+        zip::zip(shell, arg);
+    } else if is("unpack") || is("unzip") || is("raspakuj") {
+        zip::zip(shell, join_words("unpack", arg).as_str());
+    } else if is("pack") || is("spakuj") {
+        zip::zip(shell, join_words("pack", arg).as_str());
+    } else if is("diskhealth") || is("zdravljediska") {
+        health::command(arg);
     } else if is("filenote") || is("beleska") {
         notes::filenote(shell, arg);
     } else if is("charsetconvert") || is("kodnastrana") {
@@ -6946,6 +6956,25 @@ fn ver(arg: &str) {
             Err(e) => println!("VER: cannot ask the kernel ({:?})", e),
         }
         println!("Neo DOS 0.7 on Fortress");
+        // Step 765: every fourth Renewal release is a Generalka, fixes only
+        // (built with NEO_GENERALKA=1).
+        if option_env!("NEO_GENERALKA").is_some() {
+            println!(
+                "{}",
+                tr(
+                    "Izdanje: Generalka (samo popravke, bez novih funkcija)",
+                    "Release: Generalka (fixes only, no new features)"
+                )
+            );
+        } else {
+            println!(
+                "{}",
+                tr(
+                    "Izdanje: nove funkcije (svako četvrto je Generalka, samo popravke)",
+                    "Release: new features (every fourth one is a Generalka, fixes only)"
+                )
+            );
+        }
         if arg.is_empty() {
             return;
         }
@@ -7365,4 +7394,14 @@ fn strip_comment(line: &str) -> &str {
         prev_space = c == ' ' || c == '\t';
     }
     line
+}
+
+/// "<word> <arg>" in a small buffer, for commands that are words of
+/// another (UNPACK is ZIP UNPACK).
+fn join_words(word: &str, arg: &str) -> Txt {
+    let mut t = Txt::new();
+    t.push(word);
+    t.push(" ");
+    t.push(arg);
+    t
 }

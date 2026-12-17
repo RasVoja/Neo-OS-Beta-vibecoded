@@ -17,7 +17,7 @@
 //! Windows, 1996), AudioMaster (Aegis, Amiga, 1987); Roland TR-808 (1980)
 //! and TB-303 (1981) as sounds to approach, Open303 (Robin Schmidt, 2009).
 //! The library needs no allocator.
-#![no_std]
+#![cfg_attr(not(test), no_std)]
 
 pub mod marks;
 
@@ -728,6 +728,40 @@ pub fn make_pack(k: usize, s: &mut [i16]) -> usize {
                 n = at + pattern(s, at, Drum::HatClosed, "..x...x...x...x.", 75);
             }
             n.min(s.len())
+        }
+    }
+}
+
+#[cfg(test)]
+mod generalka {
+    /// Generalka (step 765): damaged WAV headers and marker chunks never
+    /// panic the readers.
+    #[test]
+    fn fuzz_never_panics() {
+        let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = move || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        let mut base = std::vec::Vec::from(super::header(1000));
+        base.resize(44 + 2000, 0);
+        let mut marks = super::marks::Marks::default();
+        let _ = marks.add("a", 10, 20, 1000);
+        let mut chunks = [0u8; 2000];
+        let n = marks.chunks(&mut chunks);
+        base.extend_from_slice(&chunks[..n]);
+        for _ in 0..20_000 {
+            let mut d = base.clone();
+            for _ in 0..1 + next() % 6 {
+                let at = next() as usize % d.len();
+                d[at] = next() as u8;
+            }
+            let cut = next() as usize % d.len();
+            let _ = super::parse(&d[..cut.max(1)], d.len());
+            let mut m = super::marks::Marks::default();
+            m.read(&d[44..cut.max(44)], 1, 1, 1000);
         }
     }
 }
