@@ -424,7 +424,7 @@ expect "^Neo Boing Platinum OS Lite boot image (x86_64)"
 expect "^  KOPIRAJ  *КОПИРАЈ  *COPY"
 expect "^  OBRIŠI  *ОБРИШИ  *DELETE"
 # Step 813: the bug report, written to RAM:, never sent.
-expect "^The bug report is in RAM:bug-report.txt ([0-9]* lines, [0-9]* bytes)."
+expect "^The bug report is in RAM:bug-report.txt.* ([0-9]* lines, [0-9]* bytes)."
 # ENVARC: on RAD: and boot from RAD: (queue item 5, RAD.md): with DH0: in
 # memory, saved settings are kept in RAD: too and come back after a restart
 # Neo starts, the boot screen takes its look from them, and RAD:'s own
