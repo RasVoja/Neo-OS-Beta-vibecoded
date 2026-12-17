@@ -68,13 +68,13 @@ The same as plain text:
 | --- | --- | --- | --- |
 | 495 | CPUID profiles in the boot log, `PROFILE` in Neo DOS | nothing | done |
 | 496 | SSE2 on: CR4.OSFXSR and OSXMMEXCPT, FXSAVE/FXRSTOR per thread (lazy, only threads that used it), programs built with SSE2 | the scheduler | 0.3 pm |
-| 497 | NX on (EFER.NXE, also on every other processor): program data, stacks, heaps and device pages get the no-execute bit | CPUID 8000_0001 | 0.2 pm |
-| 498 | Global kernel pages (CR4.PGE, G bit on kernel entries) | CPUID 1 | 0.1 pm |
+| 497 | NX on (EFER.NXE, also on every other processor): program data, stacks, heaps and device pages get the no-execute bit **First part coded (17 December 2026), REAL-PC-TEST 4by.** | CPUID 8000_0001 | 0.2 pm |
+| 498 | Global kernel pages (CR4.PGE, G bit on kernel entries) **First part coded (17 December 2026), REAL-PC-TEST 4by.** | CPUID 1 | 0.1 pm |
 | 499 | PCID (CR4.PCIDE, an ID per address space, a CR3 switch without a flush), INVPCID where present | Intel; Zen 3 or newer on AMD | 0.4 pm |
-| 500 | SMEP, SMAP (STAC/CLAC around every copy from or to a program) and UMIP | CPUID 7 | 0.4 pm |
-| 501 | 1 GB pages for the kernel's identity map | CPUID 8000_0001 | 0.1 pm |
+| 500 | SMEP, SMAP (STAC/CLAC around every copy from or to a program) and UMIP **First part coded (17 December 2026), REAL-PC-TEST 4by.** | CPUID 7 | 0.4 pm |
+| 501 | 1 GB pages for the kernel's identity map **First part coded (17 December 2026), REAL-PC-TEST 4by.** | CPUID 8000_0001 | 0.1 pm |
 | 502 | XSAVE/XRSTOR with XCR0 for AVX state; `neo-vec`, a small vector library for blitting, mixing and scaling, with SSE2 and AVX2+FMA3 versions chosen at start | 496 | 0.8 pm |
-| 503 | The profile in About and Settings › This computer, and in the level detection of [REQUIREMENTS](REQUIREMENTS.md) (steps 400 to 411); `SETENV SAVE cpu-profile base` forces a lower profile for tests | 495 | 0.2 pm |
+| 503 | The profile in About and Settings › This computer, and in the level detection of [REQUIREMENTS](REQUIREMENTS.md) (steps 400 to 411); `SETENV SAVE cpu-profile base` forces a lower profile for tests **First part coded (17 December 2026), REAL-PC-TEST 4by.** | 495 | 0.2 pm |
 
 About 2.5 pm for steps 496 to 503. Each step has a CI test in QEMU twice: with the default processor (Base) and with `-cpu max` (all features), so both the feature and its fallback are tested.
 

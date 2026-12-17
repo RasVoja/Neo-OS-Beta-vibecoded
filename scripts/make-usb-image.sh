@@ -7,7 +7,7 @@
 # image as its first module. Prints the image's path.
 #
 # Menu entries: 0 Neo Boing Platinum OS Lite (default), 1 text only, 2 the boot self-test,
-# 3 restarts through the BIOS only (no warm jump).
+# 3 restarts through the BIOS only (no warm jump), 4 the Minimum profile (step 403).
 # Needs grub-pc-bin, grub-efi-amd64-bin, xorriso and mtools (Debian/Ubuntu).
 set -e
 cd "$(dirname "$0")/.."
@@ -86,6 +86,16 @@ menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts 
 # warm restart (kexec, docs/RAD.md) shows a black screen or freezes.
 menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm restart freezes)" {
     multiboot2 /boot/fortress neo.shell neo.restart=bios
+    module2 /boot/bootfs.tar bootfs
+    module2 /boot/fortress install:fortress
+    module2 /boot/install/grubx64.efi install:grubx64.efi
+    boot
+}
+
+# Step 403: every part at Minimum and the effects off, this once (an old
+# PC, a slow screen, or to see whether the effects are the trouble).
+menuentry "Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)" {
+    multiboot2 /boot/fortress neo.shell neo.level=min
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
     module2 /boot/install/grubx64.efi install:grubx64.efi

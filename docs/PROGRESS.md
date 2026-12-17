@@ -4006,3 +4006,33 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: sending jobs to a printer (USB bulk or IPP over USB transfer) and the eSCL transfer; zstd and xz in ZIM files (Kiwix files are compressed); the UVC picture; the font rasteriser and shipping DejaVu and Liberation in FONTS:; the Wi-Fi driver itself; the mixer that follows the sound map; the theme radius (696).
 - Tested in QEMU: boot test (PRINT XL and IPP, PRINTSTATUS, RESCUE without a disk, PROFILE, GFX CARD, the HDR self-test, KNOW with FIND and READ, CAMERA, TREASURY, SCAN, FONTS, SOUND MAP, WIFI, COPY PRT: IDCARD), USB test (GPT rescue: a broken primary header found and repaired, the table saved to a FAT stick, both copies wiped and restored). Host tests: neo-print (PCL XL, IPP, PWG, eSCL), neo-zim, neo-font (against system fonts). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bs to 4bx.
 - About 1 450 h (772 60, 364 120, 630 70, 711 70, 721 20, 751 90, 752 70, 753 60, 633 70, 634 60, 629 60, 738 50, 741 20, 748 130, 879 70, 631 90, 887 70, 626 50, 813 20, 696 30) plus the menu fix 30.
+
+## Round 5 of 17 December 2026: page protection, the PC's level, Neo Zen, start-up editor, cleaning, eggs, Neo BASIC (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 497 | NX (EFER.NXE, copied to every processor): programs' writable pages, stacks, device and shared pages, the kernel's read-only data, data and stacks, and RAM above 4 GiB are never executable (W^X as on ARM) | `fortress/src/arch/x86_64/paging.rs` |
+| 498 | Global kernel pages (CR4.PGE, G bit on the kernel's mappings only) | `fortress/src/arch/x86_64/paging.rs` |
+| 500 | SMEP and UMIP when the processor has them; SMAP not yet (needs STAC/CLAC around every copy) | `fortress/src/arch/x86_64/paging.rs` |
+| 501 | 1 GiB pages for RAM above 4 GiB (below it RAM and device registers share a GiB) | `fortress/src/arch/x86_64/paging.rs` |
+| 503 | First part: the *Page protection* line in PROFILE and BOOTLOG; `neo.noprotect` turns all of it off | `fortress/src/cpufeat.rs`, `fortress/src/start_x86_64.rs` |
+| 401 | `LEVEL` (SR `NIVO`): Minimum, Optimal or Maximum per part, `LEVEL SET <part> min|opt|max|auto` in ENVARC:level. Inspired by the Windows Experience Index (Vista, 2007) | `user/neodos/src/level.rs` |
+| 402 | First part: the level row in Prefs (System) | `user/neodos/src/prefs.rs` |
+| 403 | Boot menu entry *Minimum profile (effects off, this once)*: `neo.level=min` | `scripts/make-usb-image.sh`, `fortress/src/cpufeat.rs`, `user/neodos/src/level.rs` |
+| 404 | First part: `LEVEL APPLY` sets the effects from the level (Off, Calm, Full) | `user/neodos/src/level.rs` |
+| 408 | `LEVEL CHECK` remembers the hardware in ENVARC:hwprint; then one line at start when the processor, cores, memory or graphics card changed | `user/neodos/src/level.rs` |
+| 390 | Neo Zen: `ZEN`, `ZEN TIP`, the ten lines as rotating boot screen tips | `user/neodos/src/eggs.rs`, `fortress/src/bootline.rs` |
+| 391 | `scripts/zen-check.sh` with `scripts/zen-limits.txt`: kernel and boot image size limits checked in CI, start time and memory reported | `scripts/zen-check.sh` |
+| 840 | The motto *Retro but future ready* in About, VER and on the boot screen | `user/display/src/main.rs`, `user/neodos/src/main.rs`, `fortress/src/bootline.rs` |
+| 417 | Osternostalgie eggs in Neo DOS: `ROBI`, `PLAN` (the real progress), `MEGABIT`, `SPUTNIK` | `user/neodos/src/eggs.rs` |
+| 585 | Yugonostalgia eggs in Neo DOS: `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA <command>` | `user/neodos/src/eggs.rs` |
+| 273 | `TASKS GROUPS`: System, Yours, Background with processor time | `user/neodos/src/sysmore.rs` |
+| 235 | Startup Editor: `STARTUP LIST|OFF|ON|ADD|REMOVE` on DH0:s/user-startup | `user/neodos/src/sysmore.rs` |
+| 255 | `CLEAN` (SR `CISTI`): a list with sizes (TEMP:, DH0:t/, print jobs, screen grabs), `CLEAN DO` removes | `user/neodos/src/sysmore.rs` |
+| 259 | Neo BASIC errors: `ON ERROR GOTO` (and `WHEN ERROR GOTO`), `RESUME [NEXT|line]`, `ERR`, `ERL`, `ERR$` | `user/neo-basic/src/lib.rs` |
+| 261 | Neo BASIC text and numbers: `LEFT$`, `RIGHT$`, `MID$`, `INSTR`, `HEX$`, `BIN$`, `VAL`, `ASC`, `UPPER$`, `LOWER$` (Serbian letters too), `FILL$` | `user/neo-basic/src/lib.rs` |
+
+- Fixed on the way: Neo DOS had room for 24 variables only (ENV: and ENVARC: together); now 48. ROADMAP statuses of 868, 875 and 876 said *planned* though coded.
+- Not done: SMAP, PCID (499), XSAVE (502); the level page as a window (402), screen size from the level (404); desk animations of the eggs; seconds per start-up line (235); `PRINT_USING` and Neo BASIC's channels (260).
+- Tested in QEMU: boot test (page protection self-test, the protection line, LEVEL, LEVEL SET, ZEN TIP, TASKS GROUPS, STARTUP ADD/OFF/LIST, the Minimum profile, CLEAN, GALAKSIJA, PLAN, SAMOUPRAVA, BASIC INSTR and VAL, the motto in VER); with `-cpu max` and 6 GiB: NX, global pages, SMEP, UMIP and four 1 GiB pages. Host tests: neo-basic (text functions with Serbian letters, ON ERROR). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4by.
+- About 1 300 h (497 40, 498 20, 500 50, 501 20, 503 20, 401 90, 402 20, 403 50, 404 30, 408 50, 390 40, 391 50, 840 20, 417 60, 585 80, 273 50, 235 70, 255 70, 259 100, 261 90) plus fixes.

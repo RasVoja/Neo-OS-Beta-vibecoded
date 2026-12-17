@@ -86,7 +86,7 @@ Datumi i proizvođači su iz opštih izvora i označeni *za proveru* pre pisanja
 | 582 | Pokazivač „gurni da upali”, samoupravna traka napretka, štafeta pri kopiranju (J4 do J6) |
 | 583 | Čuvar ekrana TV kontrolna slika i gašenje uz kraj programa, skin Gramofona sa etiketom ploče i *VU kazaljke* (J7, J8; treba skinove tema iz koraka 384) |
 | 584 | Nesvrstano smeštanje u sredinu u menadžeru prozora (J9), Dijana na Jadranu (J10) |
-| 585 | Jaja `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, red pri gašenju posle ponoći |
+| 585 | Jaja `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, red pri gašenju posle ponoći **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 586 | Izgled u biraču tema, izbor jezika i tastature napred (J11, uz korake 372 do 374), provera tona i brendova, strane pomoći SR i EN, kartica u demou i video na sledećoj prekretnici |
 
 Oko **3 čovek-meseca** (izgled 0,75, režim Galaksija 0,5, pokazivač, traka plana i štafeta 0,5, kontrolna slika i skin ploče 0,5, smeštanje u sredinu i Dijana 0,25, jaja 0,25, birač, jezici, pomoć i demo 0,25). Treba im koraci 222 do 224 (klase gedžeta Neo Kita i fajl teme); J11 se oslanja na korake 372 do 374. Bez novih programa. Još nije u proceni od 5 350 čovek-meseci.

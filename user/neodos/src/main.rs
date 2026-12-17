@@ -96,6 +96,7 @@ mod clip;
 mod disc;
 mod drawer;
 mod dreamnotes;
+mod eggs;
 mod envver;
 mod events;
 mod fonts;
@@ -107,6 +108,7 @@ mod install;
 mod jpeg;
 mod kitmore;
 mod know;
+mod level;
 mod libapis;
 mod libstat;
 mod lockscreen;
@@ -121,6 +123,7 @@ mod scripts;
 mod soundcards;
 mod srdos;
 mod state;
+mod sysmore;
 mod talas;
 mod tester;
 mod timetrip;
@@ -1883,6 +1886,20 @@ const COMMANDS: &[&str] = &[
     "print",
     "stampaj",
     "rescue",
+    "level",
+    "nivo",
+    "zen",
+    "clean",
+    "cisti",
+    "galaksija",
+    "guraj",
+    "stafeta",
+    "plavivoz",
+    "samouprava",
+    "robi",
+    "plan",
+    "megabit",
+    "sputnik",
     "printstatus",
     "camera",
     "kamera",
@@ -4130,7 +4147,7 @@ fn alias(arg: &str) {
 }
 
 /// Most variables, and the longest name and value of one.
-const VARS: usize = 24;
+const VARS: usize = 48;
 const VAR_NAME: usize = 16;
 const VAR_TEXT: usize = 64;
 #[derive(Clone, Copy)]
@@ -5822,6 +5839,20 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // NOTE <text> | LIST | TASK | DONE | DEL | FIND (step 821):
         // DreamCatcher's Inbox, Win+D anywhere.
         dreamnotes::command(arg);
+    } else if is("level") || is("nivo") {
+        // LEVEL [CHECK | APPLY | SET] (steps 401, 403, 404, 408).
+        level::command(arg);
+    } else if is("zen") {
+        // ZEN [TIP] (step 390): the ten lines of Neo Zen.
+        eggs::zen(arg);
+    } else if is("clean") || is("cisti") || is("čisti") {
+        // CLEAN [DO] (step 255): the Caretaker's Cleaning, list first.
+        sysmore::clean(arg);
+    } else if let Some(approved) = eggs::egg(cmd, arg) {
+        // The eggs of steps 417 and 585; SAMOUPRAVA runs what it approved.
+        if let Some(c) = approved {
+            return command(shell, hist, c, depth + 1);
+        }
     } else if is("rescue") || is("spas") {
         // RESCUE GPT CHECK|SAVE|REPAIR|RESTORE (step 364): the GPT rescue.
         rescue::command(arg);
@@ -5905,6 +5936,11 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         task_act("pause", arg);
     } else if is("resume") {
         task_act("resume", arg);
+    } else if (is("tasks") || is("procs") || is("ps"))
+        && (arg.eq_ignore_ascii_case("groups") || arg.eq_ignore_ascii_case("grupe"))
+    {
+        // TASKS GROUPS (step 273): System, Yours, Background.
+        sysmore::tasks_groups();
     } else if is("tasks") || is("procs") || is("processes") || is("status") || is("ps") {
         hardware(neo_rt::HW_TASKS, "TASKS");
     } else if is("version") || is("ver") {
@@ -5943,7 +5979,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
             scripts::list();
         }
     } else if is("startup") {
-        startup(arg);
+        // STARTUP LIST|OFF|ON <n>|ADD|REMOVE (step 235), else the order.
+        if !sysmore::startup_edit(shell, arg) {
+            startup(arg);
+        }
     } else if is("temphours") {
         temphours(arg);
     } else if is("effects") || is("efekti") {
@@ -6504,6 +6543,9 @@ fn neo_main() -> i64 {
             shell.reaper_quiet = true;
         }
         say_last_guru();
+        // Steps 403 and 408: the boot menu's Minimum profile, and one line
+        // when the hardware changed since LEVEL CHECK.
+        level::start_check();
         // The look chooser at start (step 148), only when asked for.
         if var_value(b"lookmenu").is_some_and(|t| t.eq_ignore_ascii_case(b"on")) {
             look_menu(&mut *keys, &mut hist, true);
@@ -7281,6 +7323,8 @@ fn ver(arg: &str) {
             Err(e) => println!("VER: cannot ask the kernel ({:?})", e),
         }
         println!("Neo DOS 0.7 on Fortress");
+        // Step 840: the motto.
+        println!("{}", tr("Retro, ali spreman za budućnost.", "Retro but future ready."));
         // Step 765: every fourth Renewal release is a Generalka, fixes only
         // (built with NEO_GENERALKA=1).
         if option_env!("NEO_GENERALKA").is_some() {

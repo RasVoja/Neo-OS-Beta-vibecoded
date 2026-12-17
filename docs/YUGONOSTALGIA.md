@@ -86,7 +86,7 @@ Dates and makers are from general sources and are marked *to be checked* before 
 | 582 | Push-to-start busy pointer, the self-management progress bar, the relay baton when copying (J4 to J6) |
 | 583 | TV test card screensaver and the end-of-programme shutdown, the record-label Gramophone skin and *VU needles* (J7, J8; needs the theme skins of step 384) |
 | 584 | The non-aligned centre snap in the window manager (J9), Dijana on the Adriatic (J10) |
-| 585 | The eggs `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, the midnight shutdown line |
+| 585 | The eggs `GALAKSIJA`, `GURAJ`, `STAFETA`, `PLAVIVOZ`, `SAMOUPRAVA`, the midnight shutdown line **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 586 | The look in the theme picker, the language and keyboard choice up front (J11, with steps 372 to 374), the tone and brand check, help pages SR and EN, the demo tab and the video at the next milestone |
 
 About **3 person-months** (look 0.75, Galaksija mode 0.5, pointer, plan bar and baton 0.5, test card and record skin 0.5, centre snap and Dijana 0.25, eggs 0.25, picker, languages, help and demo 0.25). They need steps 222 to 224 (Neo Kit gadget classes and the theme file); J11 rests on steps 372 to 374. No new programs. Not yet in the 5 350 person-month estimate.

@@ -90,6 +90,8 @@ impl Error {
             "too deep" => "previše ugnežđeno",
             "program too long" => "program je predug",
             "too many steps" => "previše koraka (petlja bez kraja?)",
+            "RESUME without an error" => "RESUME bez greške",
+            "bad argument" => "loš argument",
             _ => "greška",
         }
     }
@@ -109,6 +111,12 @@ pub struct Basic<'p> {
     subs: [(usize, usize); 16],
     nsub: usize,
     pub steps: u32,
+    /// Step 259: ON ERROR GOTO's line index, the last error's number and
+    /// line, where it happened (for RESUME), and whether a handler runs.
+    on_error: Option<usize>,
+    err: (i64, u32),
+    err_at: (usize, usize),
+    in_handler: bool,
 }
 
 impl<'p> Basic<'p> {
@@ -125,6 +133,10 @@ impl<'p> Basic<'p> {
             subs: [(0, 0); 16],
             nsub: 0,
             steps: 0,
+            on_error: None,
+            err: (0, 0),
+            err_at: (0, 0),
+            in_handler: false,
         };
         let mut at = 0;
         for raw in program.split('\n') {
@@ -178,6 +190,16 @@ impl<'p> Basic<'p> {
                     pos = p;
                 }
                 Ok(Flow::End) => return Ok(()),
+                // Step 259: ON ERROR GOTO catches it (not inside its own
+                // handler, as in BBC BASIC and QL's WHEN ERRor).
+                Err(what) if self.on_error.is_some() && !self.in_handler => {
+                    let h = self.on_error.unwrap_or(0);
+                    self.err = (err_number(what), self.lines[li].0);
+                    self.err_at = (li, pos);
+                    self.in_handler = true;
+                    li = h;
+                    pos = self.lines[h].1;
+                }
                 Err(what) => return Err(Error { what, line: self.lines[li].0 }),
             }
         }
@@ -254,6 +276,40 @@ impl<'p> Basic<'p> {
             self.nsub -= 1;
             let (l, at) = self.subs[self.nsub];
             return Ok(Flow::Resume(l, at).fix(self));
+        }
+        // Step 259: ON ERROR GOTO <line> (0 turns it off), WHEN ERROR
+        // GOTO <line> as a second spelling, RESUME [NEXT | <line>].
+        if let Some(q) = self.kw(p, end, "ON").or_else(|| self.kw(p, end, "WHEN")) {
+            let q = self.kw(q, end, "ERROR").ok_or("syntax error")?;
+            let q = self.kw(q, end, "GOTO").ok_or("syntax error")?;
+            let (n, q) = self.expr(q, end)?;
+            let n = num(n)?;
+            self.on_error = if n == 0 { None } else { Some(self.find_line(n)?) };
+            return Ok(Flow::Next(q));
+        }
+        if let Some(q) = self.kw(p, end, "RESUME") {
+            if !self.in_handler {
+                return Err("RESUME without an error");
+            }
+            self.in_handler = false;
+            let (l, at) = self.err_at;
+            if self.kw(q, end, "NEXT").is_some() {
+                // On after the statement that failed.
+                let e = self.lines[l].2;
+                let mut r = at;
+                let mut quote = false;
+                while r < e && (quote || self.src[r] != b':') {
+                    quote ^= self.src[r] == b'"';
+                    r += 1;
+                }
+                return Ok(Flow::Resume(l, r).fix(self));
+            }
+            let w = self.ws(q, end);
+            if w < end && self.src[w].is_ascii_digit() {
+                let (n, _) = self.expr(w, end)?;
+                return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
+            }
+            return Ok(Flow::Jump(l, at));
         }
         if self.kw(p, end, "END").is_some() || self.kw(p, end, "STOP").is_some() {
             return Ok(Flow::End);
@@ -530,6 +586,45 @@ impl<'p> Basic<'p> {
             }
             return Ok((v, q + 1));
         }
+        // Step 259: ERR, ERL and ERR$ (before the variables E...).
+        if let Some(q) = self.kw(p, end, "ERR$") {
+            let mut t = Text::new();
+            t.push(err_text(self.err.0).as_bytes());
+            return Ok((Val::Str(t), q));
+        }
+        if let Some(q) = self.kw(p, end, "ERL") {
+            return Ok((Val::Num(self.err.1 as i64), q));
+        }
+        if let Some(q) = self.kw(p, end, "ERR") {
+            return Ok((Val::Num(self.err.0), q));
+        }
+        // Step 261: text and number functions with one to three arguments.
+        const MANY: [&str; 11] =
+            ["LEFT$(", "RIGHT$(", "MID$(", "INSTR(", "HEX$(", "BIN$(", "VAL(", "ASC(", "UPPER$(", "LOWER$(", "FILL$("];
+        for (f, name) in MANY.iter().enumerate() {
+            let Some(mut q) = self.kw(p, end, name) else { continue };
+            let mut args = [Val::Num(0), Val::Num(0), Val::Num(0)];
+            let mut n = 0;
+            loop {
+                let (v, r) = self.expr(q, end)?;
+                if n == 3 {
+                    return Err("syntax error");
+                }
+                args[n] = v;
+                n += 1;
+                let r = self.ws(r, end);
+                if r < end && self.src[r] == b',' {
+                    q = r + 1;
+                    continue;
+                }
+                if r >= end || self.src[r] != b')' {
+                    return Err("syntax error");
+                }
+                q = r + 1;
+                break;
+            }
+            return Ok((func(f, &args[..n])?, q));
+        }
         for (name, f) in [("LEN(", 0), ("ABS(", 1), ("STR$(", 2), ("CHR$(", 3)] {
             if let Some(q) = self.kw(p, end, name) {
                 let (v, q) = self.expr(q, end)?;
@@ -569,6 +664,141 @@ fn num(v: Val) -> R<i64> {
     match v {
         Val::Num(n) => Ok(n),
         Val::Str(_) => Err("type mismatch"),
+    }
+}
+
+/// Step 259: the error numbers (as ERR gives them) and their words.
+const ERRORS: [(&str, i64); 9] = [
+    ("syntax error", 1),
+    ("type mismatch", 2),
+    ("division by zero", 3),
+    ("no such line", 4),
+    ("RETURN without GOSUB", 5),
+    ("NEXT without FOR", 6),
+    ("too deep", 7),
+    ("bad argument", 8),
+    ("RESUME without an error", 9),
+];
+
+fn err_number(what: &str) -> i64 {
+    ERRORS.iter().find(|e| e.0 == what).map_or(99, |e| e.1)
+}
+
+fn err_text(n: i64) -> &'static str {
+    ERRORS.iter().find(|e| e.1 == n).map_or(if n == 0 { "" } else { "error" }, |e| e.0)
+}
+
+fn text_of(s: &str) -> Val {
+    let mut t = Text::new();
+    t.push(s.as_bytes());
+    Val::Str(t)
+}
+
+/// The byte where character `i` (from 0) of `s` starts.
+fn char_at(s: &str, i: usize) -> usize {
+    s.char_indices().nth(i).map_or(s.len(), |(b, _)| b)
+}
+
+/// Step 261: LEFT$, RIGHT$, MID$, INSTR, HEX$, BIN$, VAL, ASC, UPPER$,
+/// LOWER$, FILL$ (numbered as in `MANY`). Positions count characters
+/// from 1, so `MID$("Đurđevdan", 1, 2)` is "Đu".
+fn func(f: usize, a: &[Val]) -> R<Val> {
+    let s = |i: usize| -> R<&str> {
+        match a.get(i) {
+            Some(Val::Str(t)) => Ok(t.as_str()),
+            _ => Err("type mismatch"),
+        }
+    };
+    let n = |i: usize| -> R<i64> {
+        match a.get(i) {
+            Some(Val::Num(x)) => Ok(*x),
+            _ => Err("type mismatch"),
+        }
+    };
+    let need = |k: core::ops::RangeInclusive<usize>| if k.contains(&a.len()) { Ok(()) } else { Err("bad argument") };
+    match f {
+        0 | 1 => {
+            need(2..=2)?;
+            let (t, k) = (s(0)?, n(1)?.max(0) as usize);
+            let len = t.chars().count();
+            Ok(text_of(if f == 0 { &t[..char_at(t, k)] } else { &t[char_at(t, len.saturating_sub(k))..] }))
+        }
+        2 => {
+            need(2..=3)?;
+            let t = s(0)?;
+            let from = (n(1)?.max(1) - 1) as usize;
+            let len = t.chars().count();
+            let k = if a.len() == 3 { n(2)?.max(0) as usize } else { len };
+            let start = char_at(t, from);
+            let stop = char_at(t, (from + k).min(len));
+            Ok(text_of(&t[start..stop.max(start)]))
+        }
+        3 => {
+            need(2..=2)?;
+            let (t, find) = (s(0)?, s(1)?);
+            Ok(Val::Num(t.find(find).map_or(0, |b| t[..b].chars().count() as i64 + 1)))
+        }
+        4 | 5 => {
+            need(1..=1)?;
+            let v = n(0)? as u64;
+            let base = if f == 4 { 16 } else { 2 };
+            let mut b = [0u8; 64];
+            let mut i = 64;
+            let mut u = v;
+            loop {
+                i -= 1;
+                b[i] = b"0123456789ABCDEF"[(u % base) as usize];
+                u /= base;
+                if u == 0 {
+                    break;
+                }
+            }
+            Ok(text_of(core::str::from_utf8(&b[i..]).unwrap_or("0")))
+        }
+        6 => {
+            need(1..=1)?;
+            let t = s(0)?.trim();
+            let (neg, d) = match t.strip_prefix('-') {
+                Some(r) => (true, r),
+                None => (false, t),
+            };
+            let mut v: i64 = 0;
+            for c in d.bytes().take_while(u8::is_ascii_digit) {
+                v = v.wrapping_mul(10).wrapping_add((c - b'0') as i64);
+            }
+            Ok(Val::Num(if neg { -v } else { v }))
+        }
+        7 => {
+            need(1..=1)?;
+            Ok(Val::Num(s(0)?.chars().next().map_or(0, |c| c as i64)))
+        }
+        8 | 9 => {
+            need(1..=1)?;
+            let mut out = Text::new();
+            for c in s(0)?.chars() {
+                // Serbian letters too: č, ć, đ, š, ž and Cyrillic.
+                let mut b = [0u8; 4];
+                if f == 8 {
+                    for u in c.to_uppercase() {
+                        out.push(u.encode_utf8(&mut b).as_bytes());
+                    }
+                } else {
+                    for l in c.to_lowercase() {
+                        out.push(l.encode_utf8(&mut b).as_bytes());
+                    }
+                }
+            }
+            Ok(Val::Str(out))
+        }
+        _ => {
+            need(2..=2)?;
+            let (t, k) = (s(0)?, n(1)?.clamp(0, STR_MAX as i64));
+            let mut out = Text::new();
+            for _ in 0..k {
+                out.push(t.as_bytes());
+            }
+            Ok(Val::Str(out))
+        }
     }
 }
 
@@ -621,5 +851,54 @@ impl Flow {
             }
             f => f,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    extern crate std;
+    use super::*;
+    use std::string::String;
+
+    struct Out(String);
+    impl Host for Out {
+        fn print(&mut self, text: &str) {
+            self.0.push_str(text);
+        }
+        fn dos(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+    }
+
+    fn run(p: &str) -> String {
+        let mut b = Basic::new(p).unwrap();
+        let mut o = Out(String::new());
+        b.run(&mut o).unwrap();
+        o.0
+    }
+
+    #[test]
+    fn text_functions() {
+        assert_eq!(run("PRINT LEFT$(\"Đurđevdan\", 2); RIGHT$(\"Šećer\", 3)"), "Đućer\n");
+        assert_eq!(run("PRINT MID$(\"Ђурђевдан\", 3, 2); MID$(\"abc\", 2)"), "рђbc\n");
+        assert_eq!(run("PRINT INSTR(\"Šećer i so\", \"i\"), INSTR(\"abc\", \"x\")"), "7 0\n");
+        assert_eq!(
+            run("PRINT HEX$(255); \" \"; BIN$(5); \" \"; VAL(\"-42x\") + 1; \" \"; ASC(\"A\")"),
+            "FF 101 -41 65\n"
+        );
+        assert_eq!(run("PRINT UPPER$(\"čaša đak\"); LOWER$(\"ЉУБАВ\"); FILL$(\"=\", 3)"), "ČAŠA ĐAKљубав===\n");
+    }
+
+    #[test]
+    fn on_error() {
+        let p = "10 ON ERROR GOTO 100\n20 A = 1 / 0 : PRINT \"posle\"\n30 PRINT \"kraj\"\n40 END\n100 PRINT \"greska \"; ERR; \" u redu \"; ERL; \": \"; ERR$\n110 RESUME NEXT\n";
+        assert_eq!(run(p), "greska 3 u redu 20: division by zero\nposle\nkraj\n");
+        let mut b = Basic::new("10 ON ERROR GOTO 50\n20 ON ERROR GOTO 0\n30 A = 1 / 0\n50 PRINT 1").unwrap();
+        assert!(b.run(&mut Out(String::new())).is_err());
+        let w = "WHEN ERROR GOTO 4\nPRINT X$ + 1\nEND\nPRINT \"tip \"; ERR\nRESUME 6\nPRINT \"ok\"";
+        assert_eq!(run(w), "tip 2\nok\n");
     }
 }

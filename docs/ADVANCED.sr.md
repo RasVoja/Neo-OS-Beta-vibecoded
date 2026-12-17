@@ -34,7 +34,7 @@ Posle koraka 232 ([INSTALLER.sr.md](INSTALLER.sr.md)):
 | 234 | Meni pri pokretanju: provera držanog tastera na uvodnoj slici, bezbedno pokretanje, opširno pokretanje, prethodni sistem, *poslednji put kad je radilo* |
 | 757 | Meni za start Neo loader-a kao GRUB: spisak sa trakom, strelice, Enter, odbrojavanje, podrazumevana stavka, Windows i UEFI podešavanja kao stavke (urađeno 16. decembra 2026, vidi dole) |
 | 806 | Meni za start u Neo izgledu: Dijanin logo, Neo boje, stavke na engleskom i srpskom, odbrojavanje kao traka; K prebacuje na klasičan meni (urađeno 16. decembra 2026, vidi dole) |
-| 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija |
+| 235 | Neo uređivač pokretanja: `S:Startup-Sequence` i `S:User-Startup`, sekunde po redu, uključi i isključi, pokreni kasnije, istorija **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 236 | Stack & Tile u kompozitoru i Neo Kit-u, grupe sačuvane sa Projektima |
 | 237 | Servis za fontove: FreeType i HarfBuzz podešavanja za Neo Kit i Linux kutiju, srpski `locl` oblici |
 | 238 | Poseban ekran: zahtev za ekran u Neo Kit-u, koriste ga Arkada i NeoFilm, uz povlačenje ekrana |
@@ -108,7 +108,7 @@ Posle koraka 269 ([THEMES.sr.md](THEMES.sr.md)):
 | 270 | Zaglavlje modula, kontrolni zbir i potpis za drajvere, biblioteke i delove programa; poruka o odbijanju; provera hardvera u Instaleru čita zaglavlja (X12) |
 | 271 | Deljeni moduli sa brojačem veza, kartica *Moduli* u Domaru, Neo DOS `MDIR` (X13) |
 | 272 | Imenovani moduli podataka između zadataka sa pravilima Brave; primer Vreme, Sat i Traka (X14) |
-| 273 | Grupe zadataka Sistem, Tvoji, U pozadini u Domaru i `TASKS`/`PROCS`; starenje prioriteta i izuzetak za zvuk (X15, X16) |
+| 273 | Grupe zadataka Sistem, Tvoji, U pozadini u Domaru i `TASKS`/`PROCS`; starenje prioriteta i izuzetak za zvuk (X15, X16) **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 
 Oko **6 čovek-meseci**: provera modula i potpisi 2, deljeni moduli 1,5, imenovani podaci 1, grupe i starenje 1,5.
 

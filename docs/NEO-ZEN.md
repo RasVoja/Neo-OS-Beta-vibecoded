@@ -121,8 +121,8 @@ A small, fair note for the brochure and the classics page. We want the jokes to 
 
 | Step | What | Estimate |
 | --- | --- | --- |
-| 390 | **Neo Zen in the system:** the ten lines as rotating tips on the splash screen and in Dijana's *Did you know?*, a *Neo Zen* page in Help, the line under About; SR and EN | 0.3 person-months |
-| 391 | **Zen checks for developers:** `scripts/zen-check` reports base image size, start-to-desk time in QEMU and memory at the desk, and fails CI when a change grows them by more than a set limit | 0.5 person-months |
+| 390 | **Neo Zen in the system:** the ten lines as rotating tips on the splash screen and in Dijana's *Did you know?*, a *Neo Zen* page in Help, the line under About; SR and EN **First part coded (17 December 2026), REAL-PC-TEST 4by.** | 0.3 person-months |
+| 391 | **Zen checks for developers:** `scripts/zen-check` reports base image size, start-to-desk time in QEMU and memory at the desk, and fails CI when a change grows them by more than a set limit **First part coded (17 December 2026), REAL-PC-TEST 4by.** | 0.5 person-months |
 | 392 | **Neo Zen video and demo page:** the script in section 3 rendered at the next milestone, plus a small HTML page "Neo Zen" with the ten lines and the live boot timer (SR and EN) | 0.4 person-months |
 | 393 | **Anywhere badge** in Treasury and About, test that a badged program runs on x86_64, ARM (QEMU) and in the browser | 0.3 person-months |
 | 394 | **Carry your Neo:** guest session from a USB stick with `ENV:`, DreamCatcher and Anywhere programs, nothing left on the host | 1 person-month |

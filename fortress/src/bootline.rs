@@ -43,9 +43,10 @@ pub fn serbian_from(text: &str) -> bool {
     t.get(..2).is_some_and(|p| p.eq_ignore_ascii_case("sr")) || t.eq_ignore_ascii_case("cyr") || t.starts_with("ср")
 }
 
-/// The lines, English and Serbian: the leitmotiv, the Retrofuture lines
-/// and Neo Zen (docs/FEATURES.md section 6, RETROFUTURE.md, NEO-ZEN.md).
-const LINES: [(&str, &str); 6] = [
+/// The lines, English and Serbian: the leitmotiv, the Retrofuture lines,
+/// the motto (step 840) and the ten lines of Neo Zen as rotating tips
+/// (step 390; docs/FEATURES.md section 6, RETROFUTURE.md, NEO-ZEN.md).
+const LINES: [(&str, &str); 17] = [
     (
         "Ease of look, ease of feel, ease of work, and real fun.",
         "Lako za oko, lako za ruku, lako za rad, i prava zabava.",
@@ -55,6 +56,17 @@ const LINES: [(&str, &str); 6] = [
     ("Rewind. Evolve. Fast-Forward.", "Premotaj. Razvij. Ubrzaj."),
     ("Neo Zen: less waiting, more making.", "Neo Zen: manje čekanja, više stvaranja."),
     ("Timeless, yet ahead of time.", "Bezvremeno, a ipak ispred vremena."),
+    ("Retro but future ready.", "Retro, ali spreman za budućnost."),
+    ("Neo Zen 1: start in seconds.", "Neo Zen 1: pali se za par sekundi."),
+    ("Neo Zen 2: small is a feature.", "Neo Zen 2: malo je vrlina."),
+    ("Neo Zen 3: you are in charge.", "Neo Zen 3: ti si glavni."),
+    ("Neo Zen 4: you can read your own computer.", "Neo Zen 4: svoj računar možeš da pročitaš."),
+    ("Neo Zen 5: mouse and keyboard are equals.", "Neo Zen 5: miš i tastatura su ravnopravni."),
+    ("Neo Zen 6: one program per job, more inside it.", "Neo Zen 6: jedan program za posao, više u njemu."),
+    ("Neo Zen 7: every file opens everywhere.", "Neo Zen 7: svaki fajl se otvara svuda."),
+    ("Neo Zen 8: details are kindness.", "Neo Zen 8: sitnice su pažnja."),
+    ("Neo Zen 9: quiet by default.", "Neo Zen 9: tiho, dok ne pitaš."),
+    ("Neo Zen 10: fun is allowed.", "Neo Zen 10: zabava je dozvoljena."),
 ];
 
 /// The Roots look's own line (its `ONELOVE` egg, docs/RASTA-THEME.md).

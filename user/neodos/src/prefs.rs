@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 48] = [
+const PREFS: [Pref; 52] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -414,6 +414,42 @@ const PREFS: [Pref; 48] = [
         "SOUND MAP <program> <card>, SOUND MAP SAVE|LOAD <project>",
         "mapa map zice wires kartice cards",
         false,
+    ),
+    // Steps 401 to 404 and 408: the level, and what the desk takes from it.
+    p(
+        SYSTEM,
+        ("Nivo računara (Minimum, Optimalno, Maksimum)", "This PC's level (Minimum, Optimal, Maximum)"),
+        "level",
+        "LEVEL, LEVEL SET <part> min|opt|max|auto, LEVEL APPLY, LEVEL CHECK",
+        "nivo level zahtevi requirements minimum optimal maksimum hardver hardware",
+        false,
+    ),
+    // Step 235: the Neo Startup Editor.
+    p(
+        START,
+        ("Šta se pokreće na startu", "What runs at start"),
+        "",
+        "STARTUP LIST, STARTUP OFF|ON|REMOVE <n>, STARTUP ADD <line>",
+        "startup start pokretanje user-startup autostart",
+        false,
+    ),
+    // Step 255: the Caretaker's Cleaning.
+    p(
+        SYSTEM,
+        ("Čišćenje", "Cleaning"),
+        "",
+        "CLEAN, CLEAN DO",
+        "ciscenje cleaning temp smece junk prostor space",
+        false,
+    ),
+    // Step 273: the task groups.
+    p(
+        SYSTEM,
+        ("Grupe zadataka", "Task groups"),
+        "",
+        "TASKS GROUPS",
+        "zadaci tasks grupe groups procesi processes",
+        true,
     ),
 ];
 

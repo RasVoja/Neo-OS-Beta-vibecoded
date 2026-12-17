@@ -68,13 +68,13 @@ Isto kao običan tekst:
 | --- | --- | --- | --- |
 | 495 | CPUID profili u boot logu, `PROFILE` u Neo DOS-u | ništa | urađeno |
 | 496 | SSE2 uključen: CR4.OSFXSR i OSXMMEXCPT, FXSAVE/FXRSTOR po niti (lenjo, samo niti koje su ga koristile), programi prevedeni sa SSE2 | raspoređivač | 0,3 č-m |
-| 497 | NX uključen (EFER.NXE, i na svim ostalim procesorima): podaci, stekovi, hipovi i stranice uređaja programa dobijaju bit zabrane izvršavanja | CPUID 8000_0001 | 0,2 č-m |
-| 498 | Globalne kernel stranice (CR4.PGE, G bit na kernel unosima) | CPUID 1 | 0,1 č-m |
+| 497 | NX uključen (EFER.NXE, i na svim ostalim procesorima): podaci, stekovi, hipovi i stranice uređaja programa dobijaju bit zabrane izvršavanja **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | CPUID 8000_0001 | 0,2 č-m |
+| 498 | Globalne kernel stranice (CR4.PGE, G bit na kernel unosima) **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | CPUID 1 | 0,1 č-m |
 | 499 | PCID (CR4.PCIDE, ID po adresnom prostoru, promena CR3 bez pražnjenja), INVPCID gde postoji | Intel; na AMD-u Zen 3 ili noviji | 0,4 č-m |
-| 500 | SMEP, SMAP (STAC/CLAC oko svakog kopiranja iz programa ili u program) i UMIP | CPUID 7 | 0,4 č-m |
-| 501 | Stranice od 1 GB za kernel mapu memorije | CPUID 8000_0001 | 0,1 č-m |
+| 500 | SMEP, SMAP (STAC/CLAC oko svakog kopiranja iz programa ili u program) i UMIP **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | CPUID 7 | 0,4 č-m |
+| 501 | Stranice od 1 GB za kernel mapu memorije **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | CPUID 8000_0001 | 0,1 č-m |
 | 502 | XSAVE/XRSTOR sa XCR0 za AVX stanje; `neo-vec`, mala vektorska biblioteka za crtanje, mešanje zvuka i skaliranje, sa SSE2 i AVX2+FMA3 verzijom izabranom na startu | 496 | 0,8 č-m |
-| 503 | Profil u About i u Podešavanja › Ovaj računar, i u prepoznavanju nivoa iz [REQUIREMENTS](REQUIREMENTS.sr.md) (koraci 400 do 411); `SETENV SAVE cpu-profile base` nameće niži profil za testove | 495 | 0,2 č-m |
+| 503 | Profil u About i u Podešavanja › Ovaj računar, i u prepoznavanju nivoa iz [REQUIREMENTS](REQUIREMENTS.sr.md) (koraci 400 do 411); `SETENV SAVE cpu-profile base` nameće niži profil za testove **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** | 495 | 0,2 č-m |
 
 Oko 2,5 č-m za korake 496 do 503. Svaki korak ima CI test u QEMU-u dvaput: sa podrazumevanim procesorom (Bazni) i sa `-cpu max` (sve mogućnosti), pa se testiraju i mogućnost i njena rezerva.
 
