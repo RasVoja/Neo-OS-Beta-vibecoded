@@ -1729,6 +1729,45 @@ extra=""
 expect "^Watching the devices for 5 s"
 expect "^  + USB port [0-9]* 0627:0001 .*keyboard.*(USB devices)"
 expect "^HW WATCH: 1 changes in 5 s."
+# Step 856: what ENV: and neo-hw.library know is not asked (the sound
+# card, a look already set), ALL asks anyway. Step 857: a stopped guide
+# goes on with WIZARD RESUME; WIZARD UNDO puts the look back. Step 858:
+# WIZARD MAKE makes a guide from the lines typed.
+fresh_disk
+extra="-device intel-hda -device hda-output,audiodev=none0 -audiodev none,id=none0"
+input='setenv look ice
+wizard look level=essential pretend
+wizard look level=essential all
+roots
+wizard undo
+wizard zvuk pretend
+2
+x
+wizard resume
+no
+wizard make from=history as=moj
+wizard
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "WIZARD RESUME, UNDO, MAKE: exit status $status, expected 33"
+expect "^(already known) 1. Look = ice"
+expect "^Doing: SETENV SAVE look roots"
+expect "^WIZARD UNDO puts it back as it was."
+expect "^Undoing the guide look"
+expect "^Doing: SETENV SAVE look ice"
+expect "^Undone: 1 commands."
+expect "^(already known) 1. Sound card = HD Audio controller 8086:2668"
+expect "^WIZARD RESUME goes on with it, also after a restart."
+expect "^Going on with the guide: zvuk pretend"
+expect "^2. Sound profile = studio"
+expect "^  - The sound profile will be studio; test sound: no."
+expect "^Guide made: DH0:guides/moj.guide (1 questions, 1 commands). WIZARD moj runs it."
+expect "^  Yours (DH0:guides/):"
+expect "^    moj"
 # Step 625: the network. QEMU's e1000e (Intel 82574L) on its user-mode
 # network: link, DHCP gives 10.0.2.15, ARP finds the gateway. Then the
 # older e1000 (82540EM). Steps 333, 334, 339 on the way: GFX reads QEMU's

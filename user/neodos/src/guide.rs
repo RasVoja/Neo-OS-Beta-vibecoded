@@ -14,6 +14,15 @@
 //!   answers in advance: `SAVE=<file>` keeps the answers, `ANSWERS=<file>`
 //!   runs the same guide with no questions (a classroom of 30 PCs).
 //!
+//! - **856** the invisible wizard: what ENV: or neo-hw.library already
+//!   know is not asked but shown greyed (*already known*); `ALL` asks it
+//!   anyway.
+//! - **857** `WIZARD RESUME` goes on with a stopped guide (its answers are
+//!   kept on DH0:, so also after a restart) and `WIZARD UNDO` runs the
+//!   last guide's way back.
+//! - **858** `WIZARD MAKE FROM=<script|HISTORY> AS=<name>`: a guide from
+//!   what was done.
+//!
 //! Guides come built in (language, look, sound, the Installer's first
 //! screens) and as `.guide` files in `DH0:guides/`.
 //!
@@ -33,7 +42,7 @@ const BUILT_IN: [(&str, &str, &str); 4] = [
         "GUIDE language
 TITLE Jezik i tastatura | Language and keyboard
 ASK lang | Jezik sistema | The system's language | sr,cyr,en | sr | matters known=lang
-ASK kbd | Raspored tastature | Keyboard layout | sr,cyr,us | sr | known=kbd hw=kbd
+ASK kbd | Raspored tastature | Keyboard layout | sr,cyr,us | sr | known=kbd
 PLAN Jezik sistema biće {lang}, tastatura {kbd}. | The system's language will be {lang}, the keyboard {kbd}.
 DO SETENV SAVE lang {lang}
 DO SETENV SAVE kbd {kbd}
@@ -157,17 +166,29 @@ fn list() {
     }
     let (sr, en) = saved_level().names();
     println!("{} {} (WIZARD LEVEL GUIDE|ESSENTIAL|EXPERT)", tr("Nivo:", "Level:"), tr(sr, en));
+    // Step 857: a stopped guide and the way back.
+    let mut b = [0u8; 160];
+    let n = crate::envver::read_small(crate::VOLUMES[crate::DH0].1, RESUME, &mut b);
+    if let Some(l) =
+        core::str::from_utf8(&b[..n]).ok().and_then(|t| t.lines().next()).and_then(|l| l.strip_prefix("# WIZARD "))
+    {
+        println!("{} {} (WIZARD RESUME)", tr("Prekinut vodič čeka:", "A stopped guide waits:"), l);
+    }
+    if has_undo() {
+        println!("{}", tr("WIZARD UNDO vraća poslednji vodič.", "WIZARD UNDO takes the last guide back."));
+    }
     println!(
         "{}",
         tr(
-            "WIZARD <ime> [LEVEL=...] [PRETEND] [SCRIPT] [ANSWERS=<fajl>] [SAVE=<fajl>]; WIZARD ? šablon.",
-            "WIZARD <name> [LEVEL=...] [PRETEND] [SCRIPT] [ANSWERS=<file>] [SAVE=<file>]; WIZARD ? the template."
+            "WIZARD <ime> [LEVEL=...] [PRETEND] [SCRIPT] [ALL] [ANSWERS=<fajl>] [SAVE=<fajl>]; RESUME, UNDO, MAKE FROM=<skripta|HISTORY> AS=<ime>; WIZARD ? šablon.",
+            "WIZARD <name> [LEVEL=...] [PRETEND] [SCRIPT] [ALL] [ANSWERS=<file>] [SAVE=<file>]; RESUME, UNDO, MAKE FROM=<script|HISTORY> AS=<name>; WIZARD ? the template."
         )
     );
 }
 
 /// WIZARD's template (step 859, neo-dos.library; `WIZARD ?` shows it).
-pub const TEMPLATE: &str = "NAME,LEVEL/K,PRETEND=PROBA=TRY/S,ANSWERS=ODGOVORI/K,SAVE=SACUVAJ/K,SCRIPT=SKRIPTA/S";
+pub const TEMPLATE: &str =
+    "NAME,LEVEL/K,PRETEND=PROBA=TRY/S,ANSWERS=ODGOVORI/K,SAVE=SACUVAJ/K,SCRIPT=SKRIPTA/S,ALL=SVE/S,FROM=OD/K,AS=KAO/K";
 
 /// The options of one run.
 struct Opts<'l> {
@@ -177,6 +198,8 @@ struct Opts<'l> {
     answers: Option<&'l str>,
     save: Option<&'l str>,
     script: bool,
+    /// Step 856: ask even what is already known.
+    all: bool,
 }
 
 fn options<'l>(args: &neo_dos::Args<'l, '_>) -> Opts<'l> {
@@ -186,6 +209,7 @@ fn options<'l>(args: &neo_dos::Args<'l, '_>) -> Opts<'l> {
         answers: args.get("ANSWERS"),
         save: args.get("SAVE"),
         script: args.switch("SCRIPT"),
+        all: args.switch("ALL"),
     }
 }
 
@@ -255,6 +279,33 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
         crate::template("WIZARD", TEMPLATE);
         return;
     }
+    if first.eq_ignore_ascii_case("undo") || first.eq_ignore_ascii_case("vrati") {
+        undo(shell, hist);
+        return;
+    }
+    if first.eq_ignore_ascii_case("make") || first.eq_ignore_ascii_case("napravi") {
+        make(hist, rest);
+        return;
+    }
+    // Step 857: a guide that was stopped (or cut by a restart) goes on.
+    let resumed = first.eq_ignore_ascii_case("resume") || first.eq_ignore_ascii_case("nastavi");
+    let mut kept = [0u8; 1024];
+    let mut kept_line = [0u8; 160];
+    let (arg, first) = if resumed {
+        let n = crate::envver::read_small(crate::VOLUMES[crate::DH0].1, RESUME, &mut kept);
+        let t = core::str::from_utf8(&kept[..n]).unwrap_or("");
+        let Some(line) = t.lines().next().and_then(|l| l.strip_prefix("# WIZARD ")) else {
+            println!("{}", tr("Nema prekinutog vodiča (WIZARD RESUME).", "No stopped guide (WIZARD RESUME)."));
+            return;
+        };
+        let n = line.len().min(kept_line.len());
+        kept_line[..n].copy_from_slice(&line.as_bytes()[..n]);
+        let line = core::str::from_utf8(&kept_line[..n]).unwrap_or("");
+        println!("{} {}", tr("Nastavljam vodič:", "Going on with the guide:"), line);
+        (line, line.split(' ').next().unwrap_or(""))
+    } else {
+        (arg, first)
+    };
     let args = match neo_dos::read_args(TEMPLATE, arg) {
         Ok(a) => a,
         Err(e) => {
@@ -275,6 +326,10 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
     let mut answers = Answers::new();
     // Step 855: answers in advance; the guide asks nothing.
     let mut given = Answers::new();
+    if resumed {
+        let n = kept.iter().position(|&b| b == 0).unwrap_or(kept.len());
+        given.parse(core::str::from_utf8(&kept[..n]).unwrap_or(""));
+    }
     if let Some(file) = opts.answers {
         let buf = unsafe { &mut *core::ptr::addr_of_mut!(FILE) };
         let Some(t) = read_file(shell, file, buf) else {
@@ -288,10 +343,21 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
     let (lsr, len) = opts.level.names();
     println!("{} {} ({})", tr("Vodič:", "Guide:"), tr(sr, en), tr(lsr, len));
     let keys = if opts.answers.is_some() { None } else { keys };
-    if !ask_all(text, &opts, keys, &given, &mut answers) {
+    let asked = keys.is_some();
+    if !ask_all(text, arg, &opts, keys, &given, &mut answers) {
         println!("{}", tr("Vodič prekinut, ništa nije urađeno.", "Guide stopped, nothing was done."));
+        if asked {
+            println!(
+                "{}",
+                tr(
+                    "WIZARD RESUME ga nastavlja, i posle restarta.",
+                    "WIZARD RESUME goes on with it, also after a restart."
+                )
+            );
+        }
         return;
     }
+    forget_resume();
     // Step 854: the plan in sentences first.
     println!("{}", tr("Plan:", "The plan:"));
     for l in neo_guide::lines(text) {
@@ -311,6 +377,8 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
         println!("{}", tr("Proba (PRETEND): ništa nije promenjeno.", "A dry run (PRETEND): nothing was changed."));
         return;
     }
+    // Step 857: the way back, written before anything changes ({was:}).
+    keep_undo(text, &answers);
     let mut done = 0;
     for l in neo_guide::lines(text) {
         if let Line::Do(cmd) = l {
@@ -325,6 +393,243 @@ pub fn wizard(shell: &mut Shell, hist: &History, keys: Option<&mut Keyboard>, ar
         }
     }
     println!("{} {} {}", tr("Vodič gotov:", "Guide done:"), done, tr("komandi.", "commands."));
+    if has_undo() {
+        println!("{}", tr("WIZARD UNDO vraća kako je bilo.", "WIZARD UNDO puts it back as it was."));
+    }
+}
+
+/// Where a stopped guide waits (step 857) and the last guide's way back.
+const RESUME: &str = "wizard/resume";
+const UNDO: &str = "wizard/undo";
+
+/// Keeps the questions answered so far, so WIZARD RESUME goes on there
+/// (DH0: lasts over a restart).
+fn keep_resume(line: &str, answers: &Answers) {
+    let disk = crate::VOLUMES[crate::DH0].1;
+    if !crate::writable(disk) {
+        return;
+    }
+    let mut out = [0u8; 1200];
+    let mut w = neo_guide::Out { out: &mut out, n: 0 };
+    w.push(RESUME);
+    w.push("# WIZARD ");
+    w.push(line.trim());
+    w.push("\n");
+    for (n, v) in answers.iter() {
+        w.push(n);
+        w.push("=");
+        w.push(v);
+        w.push("\n");
+    }
+    let n = w.n;
+    let _ = neo_rt::put(disk, &out[..n], RESUME.len());
+}
+
+fn forget_resume() {
+    let _ = neo_rt::remove(crate::VOLUMES[crate::DH0].1, RESUME);
+}
+
+fn has_undo() -> bool {
+    let mut b = [0u8; 4];
+    crate::envver::read_small(crate::VOLUMES[crate::DH0].1, UNDO, &mut b) > 0
+}
+
+/// Writes the guide's UNDO lines, filled with the values of now.
+fn keep_undo(text: &str, answers: &Answers) {
+    let disk = crate::VOLUMES[crate::DH0].1;
+    let _ = neo_rt::remove(disk, UNDO);
+    if !crate::writable(disk) {
+        return;
+    }
+    let mut out = [0u8; 1200];
+    let mut w = neo_guide::Out { out: &mut out, n: 0 };
+    w.push(UNDO);
+    w.push("; WIZARD UNDO for guide ");
+    w.push(neo_guide::name(text));
+    w.push("\n");
+    let mut lines = 0;
+    for l in neo_guide::lines(text) {
+        if let Line::Undo(cmd) = l {
+            if neo_guide::undo_complete(cmd, var_text) {
+                w.push(fill(cmd, answers));
+                w.push("\n");
+                lines += 1;
+            }
+        }
+    }
+    let n = w.n;
+    if lines > 0 {
+        let _ = neo_rt::put(disk, &out[..n], UNDO.len());
+    }
+}
+
+/// WIZARD UNDO (step 857): runs the last guide's way back, newest first.
+fn undo(shell: &mut Shell, hist: &History) {
+    let mut buf = [0u8; 1200];
+    let n = crate::envver::read_small(crate::VOLUMES[crate::DH0].1, UNDO, &mut buf);
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    if text.is_empty() {
+        println!(
+            "{}",
+            tr(
+                "Nema šta da se vrati (nijedan vodič nije ništa promenio).",
+                "Nothing to undo (no guide has changed anything)."
+            )
+        );
+        return;
+    }
+    let guide = text.lines().next().and_then(|l| l.strip_prefix("; WIZARD UNDO for guide ")).unwrap_or("?");
+    println!("{} {}", tr("Vraćam vodič", "Undoing the guide"), guide);
+    let mut count = 0;
+    for l in text.lines().rev().filter(|l| !l.starts_with(';') && !l.trim().is_empty()) {
+        let mut copy = [0u8; 256];
+        let k = l.len().min(256);
+        copy[..k].copy_from_slice(&l.as_bytes()[..k]);
+        let cmd = core::str::from_utf8(&copy[..k]).unwrap_or("");
+        println!("{} {}", tr("Radim:", "Doing:"), cmd);
+        let _ = command(shell, hist, cmd, 1);
+        count += 1;
+    }
+    let _ = neo_rt::remove(crate::VOLUMES[crate::DH0].1, UNDO);
+    println!("{} {} {}", tr("Vraćeno:", "Undone:"), count, tr("komandi.", "commands."));
+}
+
+/// WIZARD MAKE FROM=<script|HISTORY> AS=<name> (step 858): a guide from
+/// what was done. `SETENV [SAVE] name value` becomes a question with that
+/// value as its default; every other line is run as it was. *Watch me*
+/// (step 240) records into the same kind of script later.
+fn make(hist: &History, rest: &str) {
+    let args = match neo_dos::read_args(TEMPLATE, rest) {
+        Ok(a) => a,
+        Err(e) => {
+            crate::fault("WIZARD MAKE", e);
+            return;
+        }
+    };
+    let (Some(from), Some(name)) = (args.get("FROM").or(args.get("NAME")), args.get("AS")) else {
+        println!("WIZARD MAKE FROM=<{}|HISTORY> AS=<{}>", tr("skripta", "script"), tr("ime", "name"));
+        return;
+    };
+    if name.is_empty() || name.len() > 30 || !name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+    {
+        println!(
+            "WIZARD MAKE: {}",
+            tr("ime: slova, brojevi, _ i -, do 30.", "name: letters, digits, _ and -, up to 30.")
+        );
+        return;
+    }
+    // The source lines: a script file, or the lines typed (HISTORY).
+    let mut src = [0u8; 2048];
+    let mut sn = 0;
+    if from.eq_ignore_ascii_case("history") || from.eq_ignore_ascii_case("istorija") {
+        for back in (2..=hist.count).rev() {
+            let l = hist.get(back);
+            if sn + l.len() + 1 < src.len() {
+                src[sn..sn + l.len()].copy_from_slice(l);
+                src[sn + l.len()] = b'\n';
+                sn += l.len() + 1;
+            }
+        }
+    } else {
+        let Some((v, path)) = from
+            .split_once(':')
+            .and_then(|(vol, p)| crate::VOLUMES.iter().position(|(n, _)| n.eq_ignore_ascii_case(vol)).map(|v| (v, p)))
+        else {
+            crate::fault("WIZARD MAKE", neo_dos::Error { fault: neo_dos::Fault::NotFound, name: "FROM" });
+            return;
+        };
+        sn = crate::envver::read_small(crate::VOLUMES[v].1, path, &mut src);
+        if sn == 0 {
+            crate::fault("WIZARD MAKE", neo_dos::Error { fault: neo_dos::Fault::NotFound, name: "FROM" });
+            return;
+        }
+    }
+    let src = core::str::from_utf8(&src[..sn]).unwrap_or("");
+    let mut p = [0u8; 64];
+    let path = path(&mut p, name);
+    let mut out = [0u8; 4096];
+    let mut w = neo_guide::Out { out: &mut out, n: 0 };
+    w.push(path);
+    let head = w.n;
+    w.push("GUIDE ");
+    w.push(name);
+    w.push("\nTITLE ");
+    w.push(name);
+    w.push(" (napravljeno od onoga što je urađeno) | ");
+    w.push(name);
+    w.push(" (made from what was done)\n");
+    let (mut asks, mut dos) = (0, 0);
+    for l in src.lines() {
+        let l = crate::strip_comment(l).trim();
+        let (word, after) = l.split_once(' ').unwrap_or((l, ""));
+        if l.is_empty() || crate::guide_words(l).is_some() || word.eq_ignore_ascii_case("history") {
+            continue;
+        }
+        if word.eq_ignore_ascii_case("setenv") {
+            let after = after.trim();
+            let after = after.strip_prefix("SAVE ").or(after.strip_prefix("save ")).unwrap_or(after);
+            if let Some((var, value)) = after.split_once(' ') {
+                if asks < neo_guide::ANSWERS {
+                    for part in [
+                        "ASK ",
+                        var,
+                        " | ",
+                        var,
+                        " | ",
+                        var,
+                        " |  | ",
+                        value.trim(),
+                        " | matters\nDO SETENV SAVE ",
+                        var,
+                        " {",
+                        var,
+                        "}\nUNDO SETENV SAVE ",
+                        var,
+                        " {was:",
+                        var,
+                        "}\nPLAN ",
+                        var,
+                        " = {",
+                        var,
+                        "} | ",
+                        var,
+                        " = {",
+                        var,
+                        "}\n",
+                    ] {
+                        w.push(part);
+                    }
+                    asks += 1;
+                    dos += 1;
+                    continue;
+                }
+            }
+        }
+        for part in ["PLAN Pokrenuću: ", l, " | I will run: ", l, "\nDO ", l, "\n"] {
+            w.push(part);
+        }
+        dos += 1;
+    }
+    let n = w.n;
+    if dos == 0 {
+        println!("WIZARD MAKE: {}", tr("nema komandi u izvoru.", "no commands in the source."));
+        return;
+    }
+    let disk = crate::VOLUMES[crate::DH0].1;
+    match neo_rt::put(disk, &out[..n], head) {
+        Ok(_) => println!(
+            "{} DH0:{} ({} {}, {} {}). WIZARD {} {}",
+            tr("Vodič napravljen:", "Guide made:"),
+            path,
+            asks,
+            tr("pitanja", "questions"),
+            dos,
+            tr("komandi", "commands"),
+            name,
+            tr("ga pušta.", "runs it.")
+        ),
+        Err(e) => Shell::say_write_error(path, e),
+    }
 }
 
 /// Step 855: the guide as Neo DOS commands, with the answers in them.
@@ -399,8 +704,31 @@ fn when<'c>(cmd: &'c str, answers: &Answers) -> Option<&'c str> {
     }
 }
 
+/// Step 856: the answer ENV: or neo-hw.library already has, checked.
+fn known(a: &Ask) -> Option<&'static str> {
+    if !a.known.is_empty() {
+        if let Some(v) = var_text(a.known) {
+            if a.check(v).is_ok() {
+                return Some(v);
+            }
+        }
+    }
+    if !a.hw.is_empty() {
+        let v = crate::hw::snapshot().known(a.hw)?;
+        return a.check(v).ok().map(|_| v);
+    }
+    None
+}
+
 /// Asks the questions at the level; false when stopped.
-fn ask_all(text: &str, opts: &Opts, mut keys: Option<&mut Keyboard>, given: &Answers, answers: &mut Answers) -> bool {
+fn ask_all(
+    text: &str,
+    run_line: &str,
+    opts: &Opts,
+    mut keys: Option<&mut Keyboard>,
+    given: &Answers,
+    answers: &mut Answers,
+) -> bool {
     let asks = || neo_guide::asks(text);
     let count = asks().count();
     // Expert (step 853): every question on one page, answered on one line
@@ -465,8 +793,17 @@ fn ask_all(text: &str, opts: &Opts, mut keys: Option<&mut Keyboard>, given: &Ans
                 }
             }
         }
-        match neo_guide::decide(&a, opts.level, false) {
-            Decision::Default | Decision::Known => {
+        // Step 856: what ENV: or neo-hw.library already know is not asked.
+        let known = if opts.all { None } else { known(&a) };
+        match neo_guide::decide(&a, opts.level, known.is_some()) {
+            Decision::Known => {
+                let v = known.unwrap_or("");
+                println!("({}) {}. {} = {}", tr("već poznato", "already known"), i + 1, tr(a.sr, a.en), v);
+                answers.set(a.var, v);
+                i += 1;
+                continue;
+            }
+            Decision::Default => {
                 let v = a.check("").unwrap_or("");
                 answers.set(a.var, v);
                 i += 1;
@@ -505,6 +842,10 @@ fn ask_all(text: &str, opts: &Opts, mut keys: Option<&mut Keyboard>, given: &Ans
                 }
                 answers.set(a.var, v);
                 i += 1;
+                // Step 857: kept after every answer, for WIZARD RESUME.
+                if keys.is_some() {
+                    keep_resume(run_line, answers);
+                }
             }
             Err(p) => {
                 let (sr, en) = p.text();
