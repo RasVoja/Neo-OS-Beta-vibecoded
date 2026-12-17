@@ -8,7 +8,7 @@
 |---|---|---|
 | (a) Proces „mozak” koji pamti i pomaže, radi na „Neo, uradi”, glasom i preko Dijane | **Da.** Dva sloja: *Pamćenje* (bez AI modela, radi na svakom PC-ju) i *Govor* (Neo asistent, otvoreni offline model, koraci 668-672) | Pamćenje 1.1, govor 1.2 |
 | (b) DreamCatcher sarađuje sa programima i pokazuje korake do klika | **Da.** Kroz portove programa (Lux, korak 670), Neo Razvodnik i objekat Zadatak; tri režima: *Pokaži mi*, *Radi sa mnom*, *Uradi posle potvrde* | 1.1 |
-| (c) Razgovor i artifakti po uzoru na Claude, bez plaćenog AI-ja i bez brainrota | **Da.** Razgovor pored table, a svaki rezultat je *Radni list* (čvor sa verzijama) na tabli. Lestvica pomoći „Prvo ti” | 1.1, slobodan tekst 1.2 |
+| (c) Razgovor i rezultati sa verzijama, bez plaćenog AI-ja i bez brainrota | **Da.** Razgovor pored table, a svaki rezultat je *Radni list* (čvor sa verzijama) na tabli. Lestvica pomoći „Prvo ti” | 1.1, slobodan tekst 1.2 |
 | DreamCatcher kao hub i umesto Notes widgeta | **Da** za Beleške (1.0), hub da, ali radni sto ostaje | 1.0 i 1.1 |
 | „Stanje mozga” kao prenosiv i zaštićen backup | **Da.** Šifrovan fajl `.neomozak`, ključ samo kod tebe | 1.1 |
 | Sinhronizacija sa Android, iOS, Windows, Linux, macOS u oba smera | **Da, preko otvorenih protokola** (CalDAV/CardDAV, Syncthing, KDE Connect), bez našeg oblaka | 1.1 |
@@ -46,9 +46,9 @@ Mozak **nije** čet-bot. To je lokalni servis koji pamti i povezuje:
 
 Kako tehnički: svaki program izlaže **port** (Lux, ARexx model). DreamCatcher šalje **Zadatak** (objekat iz predloga 791) programu, program vraća rezultat (fajl, broj, tekst) koji pada kao čvor sa vezom „nastalo iz”. Režim *Pokaži mi* čita menije programa iz Neo Kit-a, pa radi i za programe trećih strana koji koriste Neo Kit.
 
-## 3. Razgovor i radni listovi (po uzoru na Claude), bez zavisnosti
+## 3. Razgovor i radni listovi, bez zavisnosti
 
-Ono što se vlasniku dopada kod Claude-a su dve stvari: **razgovor** koji razume kontekst i **artifakt** (rezultat koji živi odvojeno, ima verzije i može da se nastavi). U Neo-u:
+Asistent je koristan zbog dve stvari: **razgovor** koji razume kontekst i **artifakt** (rezultat koji živi odvojeno, ima verzije i može da se nastavi). U Neo-u:
 
 - **Razgovor** je panel sa desne strane DreamCatcher table (i Neo DOS `NEO`), ne poseban program.
 - **Radni list** = Neo artifakt: dokument, tabela, Neo BASIC listing, mala web stranica ili plan. Svaki je čvor na tabli, sa verzijama (Vremeplov) i vezom ka razgovoru iz kog je nastao. Otvara se u svom programu (Pero, Abakus, Neo BASIC, Pregledač).
@@ -176,7 +176,7 @@ Retro i savremeni uzori za promo: Apple Guide „coach marks” (Mac OS 7.5, 199
 | 816 | Mozak jezgro: graf pamćenja, pravila, „Šta znam o tebi”, Zaboravi; `neo-brain.library`, `MOZAK:`, Neo DOS `MOZAK` | 1.1 | 3 č-m | TheBrain (1998); Plan 9 plumber (1992) |
 | 817 | „Neo, uradi”: gramatika namera SR/EN bez modela, plan pre izvršenja, potvrda; DOS `NEO URADI`, `NEO PLAN` | 1.1 | 2,5 | ARexx (1987); Quicksilver (Mac, 2003) |
 | 818 | „Pokaži mi kako”: obeleženi meniji i dugmad korak po korak, iz Pomoći 733-734 | 1.1 | 2 | Apple Guide (1994) |
-| 819 | Razgovor pored table + Radni listovi (artifakti kao čvorovi, verzije) | 1.1 | 3 | Claude Artifacts (2024); Leo outliner (1996) |
+| 819 | Razgovor pored table + Radni listovi (artifakti kao čvorovi, verzije) | 1.1 | 3 | Leo outliner (1996); Jupyter notebooks (2014) |
 | 820 | Lestvica pomoći „Prvo ti”, ponavljanje, limit, po profilu | 1.1 | 2 | Leitnerova kutija (1972); SuperMemo (1987) |
 | 821 | DreamCatcher Beleške umesto Notes widgeta (pločica, Prijemno, Win+D) | 1.0 | 1,5 | Stickies (Mac, 1994); Google Keep (2013) |
 | 822 | Stanje mozga: šifrovan `.neomozak`, TPM + PIN, fraza za oporavak | 1.1 | 1,5 | age (2019); BitLocker oporavak (2007) |

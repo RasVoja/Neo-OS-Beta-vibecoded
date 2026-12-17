@@ -8,7 +8,7 @@
 |---|---|---|
 | (a) A "brain" process that remembers and helps, answers "Neo, do…", by voice and through Dijana | **Yes.** Two layers: *Memory* (no AI model, runs on every PC) and *Speech* (Neo assistant, open offline model, steps 668-672) | Memory 1.1, speech 1.2 |
 | (b) DreamCatcher works with other programs and shows the steps down to the click | **Yes.** Through program ports (Lux, step 670), Neo Plumber and the Task object; three modes: *Show me*, *Do it with me*, *Do it after I confirm* | 1.1 |
-| (c) Conversation and artifacts modelled on Claude, without paid AI and without brain rot | **Yes.** Conversation beside the board; every result is a *Worksheet* (a versioned node) on the board. "You first" help ladder | 1.1, free text 1.2 |
+| (c) Conversation and versioned results, without paid AI and without brain rot | **Yes.** Conversation beside the board; every result is a *Worksheet* (a versioned node) on the board. "You first" help ladder | 1.1, free text 1.2 |
 | DreamCatcher as the hub and instead of the Notes widget | **Yes** for Notes (1.0); hub yes, but the desk stays | 1.0 and 1.1 |
 | "Brain state" as a portable, protected backup | **Yes.** Encrypted `.neobrain` file, key only with you | 1.1 |
 | Two-way sync with Android, iOS, Windows, Linux, macOS | **Yes, through open protocols** (CalDAV/CardDAV, Syncthing, KDE Connect), no cloud of ours | 1.1 |
@@ -46,9 +46,9 @@ The Brain is **not** a chatbot. It is a local service that remembers and connect
 
 How: every program exposes a **port** (Lux, ARexx model). DreamCatcher sends a **Task** (the object from proposal 791) to a program; the program returns a result (file, number, text) that lands as a node with a "made from" link. *Show me* reads program menus from Neo Kit, so it also works for third-party programs built on Neo Kit.
 
-## 3. Conversation and worksheets (modelled on Claude), without dependence
+## 3. Conversation and worksheets, without dependence
 
-What the owner likes about Claude is two things: a **conversation** that understands context and an **artifact** (a result that lives on its own, has versions and can be continued). In Neo:
+Two things make an assistant useful: a **conversation** that understands context and an **artifact** (a result that lives on its own, has versions and can be continued). In Neo:
 
 - **Conversation** is a panel on the right of the DreamCatcher board (and Neo DOS `NEO`), not a separate program.
 - **Worksheet** = a Neo artifact: document, table, Neo BASIC listing, small web page or plan. Each one is a node on the board, with versions (Time Traveller) and a link to the conversation it came from. It opens in its own program (Quill, Abacus, Neo BASIC, Browser).
@@ -176,7 +176,7 @@ Retro and modern references for promo: Apple Guide coach marks (Mac OS 7.5, 1994
 | 816 | Brain core: memory graph, rules, "What I know about you", Forget; `neo-brain.library`, `BRAIN:`, Neo DOS `BRAIN` | 1.1 | 3 pm | TheBrain (1998); Plan 9 plumber (1992) |
 | 817 | "Neo, do": SR/EN intent grammar without a model, plan before execution, confirmation; DOS `NEO DO`, `NEO PLAN` | 1.1 | 2.5 | ARexx (1987); Quicksilver (Mac, 2003) |
 | 818 | "Show me how": highlighted menus and buttons step by step, from Help 733-734 | 1.1 | 2 | Apple Guide (1994) |
-| 819 | Conversation beside the board + Worksheets (artifacts as nodes, versions) | 1.1 | 3 | Claude Artifacts (2024); Leo outliner (1996) |
+| 819 | Conversation beside the board + Worksheets (artifacts as nodes, versions) | 1.1 | 3 | Leo outliner (1996); Jupyter notebooks (2014) |
 | 820 | "You first" help ladder, spaced review, limits, per profile | 1.1 | 2 | Leitner box (1972); SuperMemo (1987) |
 | 821 | DreamCatcher Notes instead of the Notes widget (tile, Inbox, Win+D) | 1.0 | 1.5 | Stickies (Mac, 1994); Google Keep (2013) |
 | 822 | Brain state: encrypted `.neobrain`, TPM + PIN, recovery phrase | 1.1 | 1.5 | age (2019); BitLocker recovery (2007) |

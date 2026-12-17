@@ -4,7 +4,7 @@
 
 The owner asked (16 December 2026) how to improve on the weak points of the programs we ship, with a comparison table of GIMP, Inkscape and Kdenlive against Adobe Photoshop, Illustrator, Premiere Pro and DaVinci Resolve. This page is an **analysis and a proposal**: the steps in section 5 (**841 to 851**) are **not in the roadmap** until the owner says yes.
 
-The project rules hold here too: **features go into existing programs** (NeoPhoto, NeoFilm, Album, Quill), no new applications; every idea has *Inspired by*; every AI help is **local, offline and off until you turn it on**, with no Claude and no company cloud AI; fixes go back to the authors (upstream, steps 787 and 788).
+The project rules hold here too: **features go into existing programs** (NeoPhoto, NeoFilm, Album, Quill), no new applications; every idea has *Inspired by*; every AI help is **local, offline and off until you turn it on**, with no company cloud AI; fixes go back to the authors (upstream, steps 787 and 788).
 
 ## 1. What we ship and where it stands today
 
