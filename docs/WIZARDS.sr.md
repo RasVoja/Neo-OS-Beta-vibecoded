@@ -104,6 +104,6 @@ Pravila za sve: ime `neo-*.library`, Amiga ime kao alias; otvaranje sa verzijom;
 | `LIBSTAT` + Prefs › Biblioteke merenje | 1.0 | ~0,5 |
 | **Ukupno** | | **~16,5** |
 
-Kod: 852 do 855, 859, 860 urađeni 17. decembra 2026 (VODIC, HW, `user/neo-guide/`, `user/neo-dos/`, `user/neo-hw/`).
+Kod: 852 do 860 urađeni 17. decembra 2026 (VODIC, HW, `user/neo-guide/`, `user/neo-dos/`, `user/neo-hw/`).
 
 Koraci: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7 = 858, `neo-dos` = 859, `neo-hw` = 860, `LIBSTAT` = 861, `neo-look` = 862, `neo-locale` = 863, `neo-lux` = 864, `neo-basic` = 865, katalozi i editor prozora = 866. Tabela veličina u ROADMAP-1.0 je dopunjena.

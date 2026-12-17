@@ -605,6 +605,21 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4az. Invisible guide, resume and undo, a guide from what you did (17 December 2026, steps 856 to 858)
+
+Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `WIZARD language` | Both questions *(already known)* (your language and keyboard are saved); only the plan |
+| 2 | `WIZARD language ALL` | Both questions asked again |
+| 3 | `WIZARD look`, answer `roots`, the rest Enter; then `WIZARD UNDO` | The desk turns Roots, then back to the look you had |
+| 4 | `WIZARD zvuk`, answer the profile, then `x`; restart the PC; `WIZARD` then `WIZARD RESUME` | *A stopped guide waits*; RESUME starts at the next question |
+| 5 | `SETENV SAVE effects full`, `GOODBYE OFF`, then `WIZARD MAKE FROM=HISTORY AS=moj`, `WIZARD moj PRETEND` | *Guide made: DH0:guides/moj.guide*; the plan has both lines |
+| 6 | `WIZARD zvuk` on the WRX80 | *Sound card* is *(already known)* only where HD Audio has a codec; on the WRX80 it is asked (its sound is on USB, step 689) |
+
+Same as a list: 1) known answers not asked; 2) ALL; 3) UNDO; 4) RESUME after a restart; 5) MAKE from HISTORY; 6) sound card known or not.
+
 ## 4ay. Guide as a script, answers in advance, templates, devices (17 December 2026, steps 855, 859, 860)
 
 Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu › *Update Neo from a flash stick*). **Write down the BitLocker recovery key first** (Windows started through Neo's start menu can ask for it). Takes about 10 minutes.

@@ -3781,3 +3781,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - `LIBSTAT` lists neo-guide, neo-dos and neo-hw; no 1.0 library is planned any more.
 - Tested in QEMU (boot test: WIZARD ?, a keyword error, SCRIPT and SAVE, ANSWERS with no questions, DIR #?.answers, HW and HW USB, HW WATCH with a USB keyboard plugged in while it watches). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4ay.
 - About 420 h (855 100, 859 160, 860 160).
+
+## Invisible guide, resume and undo, a guide from what you did (17 December 2026, steps 856 to 858)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 856 | **Invisible wizard**: before each question the engine asks ENV: (`known=`) and neo-hw.library (`hw=`: the sound card, the network link, a USB keyboard); what is known is not asked but shown as *(already known)*; a guide that knows everything is only a plan to confirm. `ALL` asks everything anyway | `user/neodos/src/guide.rs` |
+| 857 | **Resume and undo**: every answer is kept in `DH0:wizard/resume`, so a stopped guide (`x`, or a restart) goes on with `WIZARD RESUME`; before a guide changes anything its UNDO lines are filled with the values of now (`{was:look}`) into `DH0:wizard/undo`, and `WIZARD UNDO` runs them, newest first. `WIZARD` alone says when a guide waits or can be undone | same |
+| 858 | **A guide from what I did**: `WIZARD MAKE FROM=<script\|HISTORY> AS=<name>` turns a Neo DOS script or the lines just typed into `DH0:guides/<name>.guide`: `SETENV` lines become questions with their value as the default, the rest run as they were, each with a plan sentence and a way back | same |
+
+- Moved forward from 1.1 into this round (they needed nothing more than 852 to 855): the owner asked for 20 steps that can be coded now.
+- Inspired by: Setup Assistant (Apple, Mac OS X, 2001), Time Machine (Apple, 2007), the Installer's undo record (step 232), Automator (Apple, Mac OS X, 2005).
+- Not yet: *Save as guide* inside *Watch me* (step 240 is not written yet; MAKE takes a script or HISTORY meanwhile).
+- Tested in QEMU (boot test: the known look and sound card, ALL, UNDO, a guide stopped and resumed, MAKE FROM=HISTORY). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4az.
+- About 300 h (856 110, 857 100, 858 90).

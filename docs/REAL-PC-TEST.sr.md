@@ -605,6 +605,21 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4az. Nevidljivi vodič, nastavi i vrati, vodič od onoga što si uradio (17. decembar 2026, koraci 856 do 858)
+
+Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `VODIC jezik` | Oba pitanja *(već poznato)* (jezik i tastatura su sačuvani); samo plan |
+| 2 | `VODIC jezik ALL` | Oba pitanja ponovo |
+| 3 | `VODIC izgled`, odgovor `roots`, ostalo Enter; pa `VODIC UNDO` | Radni sto postaje Roots, pa se vraća izgled koji je bio |
+| 4 | `VODIC zvuk`, odgovori na profil, pa `x`; restartuj PC; `VODIC` pa `VODIC RESUME` | *Prekinut vodič čeka*; RESUME počinje od sledećeg pitanja |
+| 5 | `SETENV SAVE effects full`, `GOODBYE OFF`, pa `VODIC MAKE FROM=HISTORY AS=moj`, `VODIC moj PRETEND` | *Vodič napravljen: DH0:guides/moj.guide*; plan ima oba reda |
+| 6 | `VODIC zvuk` na WRX80 | *Zvučna karta* je *(već poznato)* samo gde HD Audio ima kodek; na WRX80 se pita (zvuk je na USB-u, korak 689) |
+
+Isto kao lista: 1) poznati odgovori se ne pitaju; 2) ALL; 3) UNDO; 4) RESUME posle restarta; 5) MAKE iz HISTORY; 6) zvučna karta poznata ili ne.
+
 ## 4ay. Vodič kao skripta, odgovori unapred, šabloni, uređaji (17. decembar 2026, koraci 855, 859, 860)
 
 Pokreni **instalirani** Neo, osvežen novim `neo-update.tar` (Neo meni › *Osveži Neo sa fleša*). **Prvo zapiši BitLocker ključ za oporavak** (Windows pokrenut preko Neo menija za start može da ga traži). Traje oko 10 minuta.
