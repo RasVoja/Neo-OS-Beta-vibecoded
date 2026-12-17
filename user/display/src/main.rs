@@ -2122,6 +2122,10 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("look", ("Izgledi i njihove boje (LOOK)", "Looks and their colours (LOOK)")),
             MAct::Dos("locale", ("Jezik i datumi (LOCALE)", "Language and dates (LOCALE)")),
             MAct::BarOff,
+            // Steps 867, 871, 872: Gramophone's Edit mode, the synths and the
+            // pack (last, so the items above keep their places).
+            MAct::Dos("talas", ("Gramofon › Uredi zvuk (Talas)", "Gramophone › Edit sound (Wave)")),
+            MAct::Dos("ritam play", ("Gramofon › Ritam 8", "Gramophone › Ritam 8")),
         ],
     ),
     (

@@ -3825,3 +3825,31 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - `LIBSTAT` shows eleven libraries.
 - Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS LITE and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
 - About 300 h (865 150, 866 70, 878 80).
+
+## Wave, Ritam 8, Kiselina 3 and SAMPLES: (17 December 2026, steps 867, 871 and 872)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 867 | **Wave (Talas), the core of Gramophone's Edit mode**: `neo-wave.library` reads WAV (PCM 8 to 32 bits, mono or stereo, any rate) into 16-bit mono at 24 kHz (20 seconds for now) and writes it back. Neo DOS `TALAS` (`WAVE`): OPEN, NEW, VIEW (the wave in text), PLAY, CUT, KEEP, SILENCE, FADE IN/OUT with LINEAR, LOG or S curve, GAIN, NORMALIZE, REVERSE, ECHO, TRIM silence, UNDO, SAVE; cuts snap to zero crossings (Sound Forge). The kernel got **hardware call 40**: a program hands over one second of samples and the HD Audio card plays it (24 kHz stretched to the mode's rate) | `user/neo-wave/`, `user/neodos/src/talas.rs`, `fortress/src/hda.rs`, `fortress/src/syscall.rs` |
+| 871 | **Ritam 8 and Kiselina 3** (working names): `RITAM [TEMPO=] [BARS=] kick=X...x... snare=....X... [PLAY]`, eight voices synthesised from nothing (kick, snare, clap, closed and open hat, tom, rim, cowbell); `KISELINA C2 C2 C3 - ... ACCENT=x... SLIDE=..x.` a saw through a resonant filter with accent and slide. Both write into Wave, so the result is edited and saved like any sound | `user/neo-wave/` |
+| 872 | **`SAMPLES:`**: twelve sounds (the eight drums, a bass note, a dub siren, a rap beat at 90 BPM, a one-drop reggae beat at 75 BPM) made by the synths, so they are CC0; `SAMPLES MAKE` writes them with CREDITS.txt to DH0:samples/, `SAMPLES <name>` opens one in Wave. `SAMPLES:` is a new assign | `user/neo-wave/`, `user/neodos/src/main.rs` |
+
+- Moved forward (871, 872 from 1.1): the owner asked for 20 steps that can be coded now. No Roland names and no samples of other machines are in the product.
+- Inspired by: Audacity (Dominic Mazzoni and Roger Dannenberg, 2000), Sound Forge (Sonic Foundry, Windows, 1993), Cool Edit (Syntrillium, Windows, 1996), AudioMaster (Aegis, Amiga, 1987); Roland TR-808 (1980) and TB-303 (1981) as sounds to approach, Open303 (Robin Schmidt, 2009); Freesound (2005), Amiga ST-01 sample disks.
+- Pull-down View › Gramophone › *Edit sound (Wave)* and *Ritam 8*; Prefs › Sound; `LIBSTAT` shows twelve libraries.
+- Not done: the Audacity engine and the Gramophone Edit window (with the Linux box), FLAC, OGG, MP3, AIFF and 8SVX, markers, spectrum, longer files than 20 s, recorded samples; sound on ARM later.
+- Tested in QEMU (boot test: RITAM PLAY on QEMU's HD Audio, the kick's frequency checked in the captured WAV; TALAS cut, undo, view, KISELINA, normalise, save, open, SAMPLES MAKE, a pack sound opened). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bc.
+- About 400 h (867 220, 871 120, 872 60).
+
+## A phone as the ARM tester and speed profiles for the creative programs (17 December 2026, steps 873 and 845)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 873 | **A phone as the ARM tester, without flashing**: `scripts/make-arm-package.sh` builds the aarch64 kernel, BOOT: and DH0: into a zip named like the ISO (step, commit, date) with SHA256SUMS and the test page in Serbian and English. On the phone (Termux, `pkg install qemu-system-aarch64-headless`) `start-neo-arm.sh` checks QEMU and the sums, starts Neo DOS on the serial console and keeps everything Neo says in `neo-arm-report.txt` with the phone's model and Android version at the top; `start-neo-arm-screen.sh` shows the desk over VNC. No root, no unlocking, nothing written to the phone's system | `scripts/make-arm-package.sh`, `scripts/phone/` |
+| 845 | **Speed profiles for GIMP, Inkscape and Kdenlive**: `BENCH APPS` reads the memory, the cores and the GPU class and gives a profile (Light, Normal, Strong) with the settings: GIMP tile cache, undo memory, threads, OpenCL, *Quick view* for large canvases on a light PC; Inkscape render threads, cache and filter quality; Kdenlive proxy clips and their size, preview size, threads, GPU effects. `BENCH APPS SAVE` keeps it in ENVARC:appspeed | `user/neodos/src/appspeed.rs` |
+
+- Moved forward (873 from 1.2): the owner asked for 20 steps that can be coded now; the ARM package was asked for the same day.
+- Inspired by: Limbo PC Emulator (Android, 2012, to be checked), Termux (Fredrik Fornwall, Android, 2015), UTM SE (iOS, 2023); Photoshop's Performance preferences (Adobe), GIMP's tile cache, Kdenlive's proxy clips.
+- Not done: the three programs run in the Linux box, so the profile is written into their settings with step 727; Win key shortcuts cannot be tested on a phone (no PC keyboard in QEMU virt).
+- Tested in QEMU (boot test: BENCH APPS on QEMU's 512 MiB gives Light with Quick view; BENCH APPS SAVE). The phone itself: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bd.
+- About 200 h (873 120, 845 80).

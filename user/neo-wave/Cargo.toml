@@ -1,0 +1,10 @@
+[package]
+name = "neo-wave"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-wave.library: Wave (Talas) sound editing, the Ritam 8 and Kiselina 3 synths and the SAMPLES: pack (steps 867, 871, 872)"
+
+[lib]
+test = false
+bench = false

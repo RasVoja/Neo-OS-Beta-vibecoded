@@ -57,7 +57,7 @@ const MEMORY: (&str, &str) = ("Memorija i RAD:", "Memory and RAD:");
 const GRAPHICS: (&str, &str) = ("Grafika po GPU klasi", "Graphics by GPU class");
 const SYSTEM: (&str, &str) = ("Sistem", "System");
 
-const PREFS: [Pref; 34] = [
+const PREFS: [Pref; 35] = [
     p(
         LOOK,
         ("Izgled radnog stola", "Desk look"),
@@ -182,6 +182,15 @@ const PREFS: [Pref; 34] = [
         "LUX, LUX <program> <radnja|action>",
         "lux arexx radnje actions skripte",
         true,
+    ),
+    // Steps 867, 871, 872: Wave, the synths and the sample pack.
+    p(
+        SOUND,
+        ("Talas, Ritam 8, Kiselina 3 i semplovi", "Wave, Ritam 8, Kiselina 3 and samples"),
+        "",
+        "TALAS, RITAM, KISELINA, SAMPLES LIST|MAKE",
+        "talas wave zvuk sound uredi edit ritam beat bas bass semplovi samples gramofon gramophone",
+        false,
     ),
     // Step 865: Neo BASIC; step 878: the groups of programs to install.
     p(

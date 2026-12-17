@@ -683,6 +683,43 @@ impl Hda {
         fence(Ordering::SeqCst);
     }
 
+    /// Step 867: writes a clip of 16-bit mono samples at `CLIP_RATE` into
+    /// the sound buffer, stretched to the mode's rate by straight lines
+    /// between samples (no clicks from steps), silence after it.
+    fn render_pcm(&mut self, clip: &[i16]) -> usize {
+        let mode = self.mode();
+        let rate = mode.rate;
+        let wide = mode.frame_bytes() == 8;
+        let frames = rate;
+        let used = (clip.len() * rate / CLIP_RATE).min(frames);
+        for i in 0..frames {
+            let v: i32 = if i >= used || clip.is_empty() {
+                0
+            } else {
+                // Position in the clip in 1/256ths of a sample.
+                let pos = i * CLIP_RATE * 256 / rate;
+                let (a, f) = (pos / 256, (pos % 256) as i32);
+                let s0 = clip[a.min(clip.len() - 1)] as i32;
+                let s1 = clip[(a + 1).min(clip.len() - 1)] as i32;
+                s0 + (s1 - s0) * f / 256
+            };
+            // Same layout as `render`; checked by BUFFER_PAGES.
+            unsafe {
+                if wide {
+                    let out = self.buffer as *mut i32;
+                    out.add(2 * i).write(v << 16);
+                    out.add(2 * i + 1).write(v << 16);
+                } else {
+                    let out = self.buffer as *mut i16;
+                    out.add(2 * i).write(v as i16);
+                    out.add(2 * i + 1).write(v as i16);
+                }
+            }
+        }
+        fence(Ordering::SeqCst);
+        used * 1000 / rate
+    }
+
     /// The mode the profile plays in now.
     fn mode(&self) -> Mode {
         match self.profile {
@@ -1031,6 +1068,34 @@ pub fn play(tune: Tune) -> String {
     let ms = tune.notes().iter().map(|n| n.ms as u64).sum::<u64>() + 100;
     let said = match h.play(ms) {
         Ok(()) => String::from(tune.said()),
+        Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
+    };
+    *SOUND.lock() = Some(h);
+    PLAYING.store(false, Ordering::Release);
+    said
+}
+
+/// The rate of the clips programs hand over (step 867, Talas): 24 kHz,
+/// 16-bit mono; one call carries up to one second.
+pub const CLIP_RATE: usize = 24_000;
+
+/// Step 867: plays a clip of 16-bit mono samples at 24 kHz (one second at
+/// most) that a program handed over; returns what happened, as text.
+/// Inspired by: Amiga audio.device (1985), the Sound Blaster's DMA play
+/// (1989).
+pub fn play_clip(clip: &[i16]) -> String {
+    let clip = &clip[..clip.len().min(CLIP_RATE)];
+    if PLAYING.swap(true, Ordering::Acquire) {
+        return String::from("Sound: busy playing.\n");
+    }
+    let taken = SOUND.lock().take();
+    let Some(mut h) = taken else {
+        PLAYING.store(false, Ordering::Release);
+        return String::from("Sound: nothing to play on (SOUND tells why).\n");
+    };
+    let ms = h.render_pcm(clip) as u64;
+    let said = match h.play(ms + 30) {
+        Ok(()) => alloc::format!("Played a clip: {} samples, {} ms.\n", clip.len(), ms),
         Err(e) => alloc::format!("Sound: could not play: {}.\n", e),
     };
     *SOUND.lock() = Some(h);

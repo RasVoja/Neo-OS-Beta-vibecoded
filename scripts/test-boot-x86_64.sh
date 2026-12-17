@@ -1912,6 +1912,76 @@ assert 1100 < f < 1250, ("the frula does not start on D", f)
 PY
 rm -f "$wav"
 # The other boots have no sound card, and say so.
+# Step 867: Wave plays a clip handed over by hardware call 40; step 871:
+# Ritam 8 makes a beat into it. The kick's boom is low (under 200 Hz).
+wav=$(mktemp --suffix=.wav)
+extra="-audiodev wav,id=snd0,path=$wav -device intel-hda -device hda-output,audiodev=snd0"
+input='ritam tempo=120 bars=1 kick=X...X...X...X... play\rendcli\r'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "RITAM PLAY: exit status $status, expected 33"
+expect "^Ritam 8: 120 BPM, 1 × 16 steps, voices: 1."
+expect "^Wave played: 2000 ms."
+python3 - "$wav" <<'PY' || fail "RITAM PLAY did not play the beat"
+import struct, sys, wave
+w = wave.open(sys.argv[1])
+d = w.readframes(w.getnframes())
+left = [struct.unpack_from("<h", d, 4 * i)[0] for i in range(len(d) // 4)]
+loud = [i for i, x in enumerate(left) if abs(x) > 3000]
+assert loud, "silence"
+rate = w.getframerate()
+seg = left[loud[0]:loud[0] + rate // 5]
+f = sum(1 for a, b in zip(seg, seg[1:]) if a < 0 <= b) * rate / len(seg)
+assert 30 < f < 200, ("the kick is not low", f)
+PY
+rm -f "$wav"
+# Steps 867, 871, 872 without a sound card: edit, undo, save and open a
+# WAV, Kiselina 3, the SAMPLES: pack written to the disk.
+fresh_disk
+input='ritam tempo=90
+talas cut 0 500
+talas undo
+talas view
+kiselina c2 c3 - g1 accent=x... slide=x...
+talas normalize
+talas save dh0:k.wav
+talas open dh0:k.wav
+samples make
+samples rege-ritam-75
+talas play
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "TALAS: exit status $status, expected 33"
+expect "^Ritam 8: 90 BPM, 2 × 16 steps, voices: 3."
+expect "^Wave ritam8.wav: 5.333 s, 24 kHz mono"
+expect "^TALAS: cut.$"
+expect "^Wave ritam8.wav: 4.833 s"
+expect "^TALAS: one step undone.$"
+expect "^  |.*#.*|$"
+expect "^Kiselina 3: 4 steps, 125 BPM."
+expect "^TALAS: normalised to -0.3 dB.$"
+expect "^Saved: dh0:k.wav (23084 bytes)."
+expect "^Opened dh0:k.wav: 24 kHz, 16 bits, 1 channels."
+expect "^Made 12 sounds in DH0:samples/ (SAMPLES:), plus CREDITS.txt."
+expect "^Opened DH0:samples/rege-ritam-75.wav"
+expect "^Sound: nothing to play on (SOUND tells why)."
+
+# Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
+# Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
+fresh_disk
+input='bench apps\rbench apps save\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "BENCH APPS: exit status $status, expected 33"
+expect "^This PC: [0-9]* MiB RAM, 1 cores, GPU class [0-9]: profile Light"
+expect "^  NeoPhoto (GIMP):  tile cache [0-9]* MiB, undo [0-9]* MiB, 1 threads, OpenCL off, Quick view for large canvases"
+expect "^  NeoFilm (Kdenlive): proxy on, 640 px, preview half size"
+expect "^Saved: ENVARC:appspeed = light"
 
 # Steps 526, 527, 341, 343 and 344: USB sticks. Stick 0 has an MBR with
 # a FAT32 partition (long names, a folder) and an NTFS one; stick 1 is
