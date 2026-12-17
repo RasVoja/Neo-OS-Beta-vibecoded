@@ -129,6 +129,21 @@ Vlasnik je tražio (17. decembar 2026) centralni audio urednik **zasnovan na Aud
 | Olovka | Ručno precrtaš jedan klik na zumu do semplova | Cool Edit i Sound Forge (1990-e) | 1.0 (Audacity to već ima) |
 | Makroi | Ono što si uradio snimi se kao Neo BASIC makro (`neo-basic.library`, korak 865) | skriptovanje u Sound Forge-u (2000-e); Cool Edit skripte (1990-e, proveriti) | 1.1 |
 
+### Prenos zvuka između režima Gramofona (dodato 17. decembra 2026, deo koraka 867)
+
+Do sada je razmenu imala samo Produkcija (M6: MIDI portovi i zajednička Stems fascikla). Sa režimom Uredi sva četiri režima dele jedan put, pa se ništa ne kopira ručno:
+
+| Odakle › kuda | Kako | Šta biva sa fajlom |
+| --- | --- | --- |
+| Biblioteka › Uredi | desni klik na pesmu › *Uredi u Talasu*, ili prevlačenje na karticu Uredi | Talas otvara original; *Sačuvaj* piše novu verziju pored njega (Vremeplov čuva staru), *Sačuvaj kao* pravi kopiju |
+| Disk › Biblioteka ili Uredi | *Presnimi u Biblioteku* (sigurno presnimavanje, korak 869), pa *Uredi*; ili presnimavanje pravo u Uredi | FLAC u Biblioteci, sa imenima i omotom diska |
+| Uredi › Produkcija | *Pošalji u Produkciju*: izbor ili ceo fajl ulazi kao sempl ili stem | veza u projektu, ne kopija; `SAMPLES:` i Stems fascikla iz M6 su isto mesto |
+| Produkcija › Uredi | desni klik na sempl ili izvezen stem › *Uredi u Talasu*; posle snimanja Produkcija ga ponovo učita | jedan fajl, koriste ga oba |
+| Uredi ili Produkcija › Biblioteka | *Dodaj u Biblioteku* (izvoz sa predloškom glasnoće, pametni alati 867) | nova pesma u Biblioteci sa oznakama |
+| Biblioteka, Uredi ili Produkcija › Disk | *Dodaj u montažu diska* (montaža kao u WaveLab-u, pa snimanje kroz korak 869) | montaža samo pokazuje na fajlove do snimanja |
+
+Ispod svega: jedna **zajednička lista isečaka** (Gramofon › *Isečci*, i panel u svakom režimu) drži poslednjih 50 izbora i fajlova; prevlačenje između režima i u druge programe (NeoFilm, Pero, Pismo) ide kroz sistemske Isečke (koraci 215 do 221) i Smart Drop. Fajlovi se u Gramofonu nikad ne dupliraju: svaki režim pokazuje na isti fajl na disku, kopija nastaje samo na *Sačuvaj kao* ili pri izvozu. Neo DOS: `GRAMOPHONE SEND <fajl> TO EDIT|PRODUCTION|LIBRARY|DISC`.
+
 ### Šta preskačemo
 
 | Ideja | Zašto |

@@ -129,6 +129,21 @@ The owner asked (17 December 2026) for a central audio editor **based on Audacit
 | Pencil | Redraw a single click by hand at sample zoom | Cool Edit and Sound Forge (1990s) | 1.0 (Audacity already has it) |
 | Macros | Record what you did as a Neo BASIC macro (`neo-basic.library`, step 865) | Sound Forge scripting (2000s); Cool Edit scripts (1990s, to be checked) | 1.1 |
 
+### Moving sound between Gramophone's modes (added 17 December 2026, part of step 867)
+
+Until now only Production had an exchange (M6: MIDI ports and a shared Stems folder). With Edit, all four modes share one path, so nothing is copied by hand:
+
+| From › to | How | What happens to the file |
+| --- | --- | --- |
+| Library › Edit | right click on a song › *Edit in Wave*, or drag it onto the Edit tab | Wave opens the original; *Save* writes a new version next to it (Time Traveller keeps the old one), *Save as* makes a copy |
+| Disc › Library or Edit | *Rip to Library* (secure rip, step 869), then *Edit*; or rip straight into Edit | a FLAC in the Library, with the disc's names and cover |
+| Edit › Production | *Send to Production*: the selection or the whole file goes in as a sample or a stem | a link in the project, not a copy; `SAMPLES:` and the Stems folder of M6 are the same place |
+| Production › Edit | right click on a sample or a bounced stem › *Edit in Wave*; on save, Production reloads it | one file, used by both |
+| Edit or Production › Library | *Add to Library* (export with loudness preset, step 867 smart tools) | a new song in the Library with tags |
+| Library, Edit or Production › Disc | *Add to disc montage* (WaveLab-style montage, then burn through step 869) | the montage only points to the files until the burn |
+
+Under it: one **shared clip list** (Gramophone › *Clips*, also a panel in every mode) holds the last 50 selections and files; dragging between modes and to other programs (NeoFilm, Quill, Letter) goes through the system Clips (steps 215 to 221) and Smart Drop. Files are never duplicated inside Gramophone: every mode points to the same file on disk, a copy is made only on *Save as* or on export. Neo DOS: `GRAMOPHONE SEND <file> TO EDIT|PRODUCTION|LIBRARY|DISC`.
+
 ### What we skip
 
 | Idea | Why |
