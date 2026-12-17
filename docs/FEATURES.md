@@ -486,7 +486,8 @@ A standard feature of the OS (the owner, 16 December 2026): whenever Neo extends
 | Step | What | Version | About |
 | --- | --- | --- | --- |
 | 787 | Neo add-ons for GIMP and Inkscape (NeoPhoto) and Kdenlive (NeoFilm): plug-ins, extensions, presets, palettes, templates; the public upstream list, a *Neo and upstream* tab in the Treasury, Help › *Neo add-ons and upstream*, Start menu › System › *Giving back*, Neo DOS `UPSTREAM` [lite] | 1.0 | 1.5 pm |
-| 788 | Patches upstream (GNOME GitLab, Inkscape GitLab, KDE Invent) for what add-ons cannot do, Serbian translations to the GNOME and KDE teams, a small public fork only after a refusal; the same way for every FLOSS program Neo adds or extends later | 1.1 | 2 pm |
+| 867 | Wave (Audacity) joins the same way: Nyquist add-ons and presets first, then patches to Audacity on GitHub (added 17 December 2026); all contributions in one list in [UPSTREAM.md](UPSTREAM.md) | 1.0 and 1.1 | inside 867 |
+| 788 | Patches upstream (GNOME GitLab, Inkscape GitLab, KDE Invent, Audacity on GitHub) for what add-ons cannot do, Serbian translations to the GNOME and KDE teams, a small public fork only after a refusal; the same way for every FLOSS program Neo adds or extends later | 1.1 | 2 pm |
 
 Inspired by: Fedora "upstream first" (2008, to be checked), Debian DEP-3 (2009), GIMP plug-ins and Script-Fu (1997), Inkscape extensions (2000s, to be checked), ChromeOS upstream first (2010s, to be checked). Serbian angle: Serbian Cyrillic and Latin translations reach every Linux user in Serbia, not only Neo users.
 

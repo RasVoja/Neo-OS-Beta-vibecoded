@@ -15,7 +15,7 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 
 | Posao | NBPOS 1.0 | NBPOS 1.1 | NBPOS 1.2 | Windows 11 | macOS 27 | Ubuntu 26.04 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Veb pregledač | Vidik, pregledač (WebKit), privatnost, kartice koje spavaju, ćirilica/latinica jednim klikom (koraci 700 do 703) | + Tor prozor, kontejneri, odbrana na ulazu sa Karantinom (704 do 707) | Tri pogona: WebKit, pa Gecko, pa Chromium | Microsoft Edge, Bing kao podrazumevana pretraga [W7] | Safari [M1]; podrazumevana pretraga *proveriti* | Firefox *proveriti* (Ubuntu navodi Firefox među aplikacijama, ne kao unapred instaliran [U3]) |
+| Veb pregledač | Putnik, pregledač (WebKit), privatnost, kartice koje spavaju, ćirilica/latinica jednim klikom (koraci 700 do 703) | + Tor prozor, kontejneri, odbrana na ulazu sa Karantinom (704 do 707) | Tri pogona: WebKit, pa Gecko, pa Chromium | Microsoft Edge, Bing kao podrazumevana pretraga [W7] | Safari [M1]; podrazumevana pretraga *proveriti* | Firefox *proveriti* (Ubuntu navodi Firefox među aplikacijama, ne kao unapred instaliran [U3]) |
 | Podrazumevana pretraga | Mojeek, bez AI odgovora; DuckDuckGo NoAI na jedan klik | Isto | Isto | Bing [W7] | *proveriti* | *proveriti* |
 | Pošta | Pismo | Isto | Isto | Outlook (novi) [W2]; stari Mail i Calendar ugašeni 31. 12. 2024. [W1] | Mail [M1] | Thunderbird u punom skupu [U1] |
 | Pisanje, tabele, slajdovi | Pero, Abakus, Platno i Pozornica | + Pero čita i piše podskup ODT i DOCX; LibreOffice kao opcioni paket (spisak kandidata za 1.1) | Isto | Notepad [W2]; WordPad uklonjen u 24H2 [W3]; aplikacija Microsoft 365 Copilot (MicrosoftOfficeHub) [W2] | Pages, Numbers, Keynote, TextEdit (neke možda iz App Store-a) [M1] | LibreOffice u punom skupu [U1] |

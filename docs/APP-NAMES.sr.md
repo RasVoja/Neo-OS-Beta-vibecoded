@@ -14,6 +14,8 @@
 4. Zasluge stoje u jednom fajlu po programu (`CREDITS`), a sva četiri mesta ga čitaju, pa se ne mogu razilaziti.
 5. Program pod drugom licencom je poseban program (vidi [AMIGA.sr.md](AMIGA.sr.md)); tekst njegove licence prikazuje se u „O programu”.
 
+**Naši programi, ne čisti** (vlasnik, 17. decembar 2026): gde Neo ima svoj izmenjeni program, Riznica, Instaler, start meni i promocija nude samo Neo verziju, nikad čist upstream program pored nje; osnova se i dalje navodi i zahvaljuje joj se. Šta svaki dodaje i zašto je lakše: [UPSTREAM.sr.md](UPSTREAM.sr.md).
+
 ## Imena
 
 Preuzeto iz specifikacije; redovi od NeoFilm-a naniže su dopune iz novembra 2026. NeoFilm i NeoPhoto su se do 4. decembra 2026. zvali FilmCraft i PhotoCraft ([CREATIVE-APPS.sr.md](CREATIVE-APPS.sr.md), Imena).
@@ -21,7 +23,7 @@ Preuzeto iz specifikacije; redovi od NeoFilm-a naniže su dopune iz novembra 202
 | Neo ime | Radi | Zasnovano na |
 | --- | --- | --- |
 | Ormar | fajlovi | Haiku Tracker, libarchive, GVfs |
-| Vidik | veb | WPE WebKit, delovi Epiphany-ja |
+| Putnik (ranije radno ime Vidik; ime odlučeno 17. decembra 2026, inspirisano Voyager-om, Amiga, 1997) | veb | WPE WebKit, delovi Epiphany-ja |
 | Pismo | pošta: HTML pisanje, šabloni, pregled priloga, pravila (raniji radni naziv Golub; inspirisano sa YAM, Amiga 1995, i Iris, MorphOS) | jezgro Geary-ja, lettre, Sequoia-PGP (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
 | Pero | tekst: režimi običan tekst, Markdown i HTML; izvoz HTML, PDF, EPUB; pošalji kao mejl | jezgro LibreOffice Writer-a, pulldown-cmark, WPE WebKit (vidi [WRITE-SEND-TALK.sr.md](WRITE-SEND-TALK.sr.md)) |
 | Abakus | tabele | LibreOffice Calc |

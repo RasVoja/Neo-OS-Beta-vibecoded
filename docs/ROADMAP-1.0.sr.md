@@ -603,6 +603,27 @@ Vlasnik je pitao (16. decembar 2026) za čarobnjake *„ali ne samo za lamere”
 
 Srpski ugao: Dijana vodi kroz korake na srpskom, latinicom ili ćirilicom; škola u Srbiji podesi celu učionicu jednim fajlom sa odgovorima, bez znanja komandi; unuk od *Watch me* snimka napravi vodič za baku „Kako da pošalješ sliku”.
 
+### Verzije 1.0, 1.1 i 1.2: teme koje nisu imale korak (koraci 867 do 877)
+
+Provera 17. decembra 2026 našla je teme o kojima se pričalo, a nisu imale korak u planu, ili su imale samo deo. Vlasnik je odgovorio *„Dodaj sve”* (17. decembar 2026). Samo dokumentacija, ništa nije kodirano. Nema novih programa: audio urednik je režim Gramofona, ritam mašina i bas linija su u režimu Produkcija, diskovi idu kroz Ormar, Bioskop i handler fajl sistema u `DEVS:`, semplovi iza logičkog imena `SAMPLES:`. Svaka nova funkcija dobija mesto u start meniju ili meniju postojećeg programa i stavku u pull-down meniju. Ime pregledača je odlučeno (17. decembar 2026): **Putnik** na srpskom, **Voyager** na engleskom, inspirisano Voyager-om (Amiga, 1997), vidi [BROWSER.sr.md](BROWSER.sr.md); to je ime, ne korak. Uskršnje jaje „milioneri” nije korak: čeka da vlasnik potvrdi tekst.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 867 | **Talas (Wave), audio urednik kao režim Uredi u Gramofonu** (pored Biblioteke, Produkcije i Diska), ne nov program: talasni oblik i spektar, iseci, kopiraj, nalepi, utišavanje i pojačavanje, normalizacija, uklanjanje šuma, LV2 i LADSPA efekti, obrada više fajlova, istorija poništavanja, plus pametni alati iz Cool Edit-a, WaveLab-a i Sound Forge-a (pregled efekta uživo, rad u pozadini, rezovi na nultom prolazu, markeri i regioni, spektralna popravka, restauracija, glasnoća po EBU R128, lanac za mastering, obrada više fajlova, montaža za disk, makroi; sva četiri režima Gramofona dele fajlove bez kopija; šta uzimamo i šta preskačemo: [MUSIC.sr.md](MUSIC.sr.md), M10); otvara i snima WAV, FLAC, OGG, MP3, AIFF i Amiga 8SVX; desni klik na zvučni fajl › *Uredi u Talasu*; pull-down Gramofon › Režim › Uredi. Neo DOS `TALAS <fajl>` (EN `WAVE`). **Pravilo upstream-a kao za GIMP, Inkscape i Kdenlive** (787, 788): prvo Neo dodaci za Audacity, pa zakrpe Audacity-ju, fork samo ako odbiju ([UPSTREAM.sr.md](UPSTREAM.sr.md)) | Audacity (Dominic Mazzoni i Roger Dannenberg, 2000); AudioMaster (Aegis, Amiga, 1987, proveriti); Sound Forge (Sonic Foundry, Windows, 1993); Cool Edit (Syntrillium, Windows, 1996, proveriti); WaveLab (Steinberg, Windows, 1995) | 3,5 č-m (jezgro 2 u 1.0, pametni alati 1,5 u 1.1) | u planu za 1.0, grupa 5, i 1.1 |
+| 868 | **Prikaz i test zvučnih karata**: Podešavanja › Zvuk › *Karte* pokazuje svaku kartu (ugrađeni HDA, USB, HDMI i DisplayPort, FireWire, Bluetooth) sa čipom, kodekom, drajverom, frekvencijama, kanalima i kašnjenjem; test po kanalu (levo, desno, 5.1, 7.1), merač mikrofona, test povratne petlje i provere *Zašto nema zvuka?* rečima (HDA „no codec”, USB zvuk iz koraka 689). Neo DOS `SOUND CARDS`, `SOUND TEST` | AHI Prefs (Martin Blom, Amiga, 1996); speaker-test (ALSA, Linux, 2000-e); kontrolna tabla Zvuk (Microsoft, Windows 95, 1995) | 1 č-m | u planu za 1.0, uz 331 i 689 |
+| 869 | **Snimanje DVD i Blu-ray diskova kroz fajl sistem i slike u oba smera**: handler `UDF:` u `DEVS:` montira DVD±RW ili BD-RE kao stik (UDF packet writing, kopiraš i brišeš kao na svakom disku); ISO ili IMG se snima na disk, a disk se čita nazad u ISO ili IMG, uz proveru SHA-256; u Ormaru desni klik › *Snimi na disk* i *Sačuvaj disk kao sliku*. Neo DOS `DISC BURN`, `DISC IMAGE`, `DISC ERASE`. Sve što slobodan softver može (vlasnik, *„sve što je moguće”*): CD-RW, DVD-RAM, BD-R kao fajl sistem (UDF 2.60 pseudo-overwrite), BD-XL, M-DISC, zaštita podacima za ispravku grešaka, provera zdravlja diska, audio CD bez pauza sa CD-Text-om, svi uobičajeni formati slika uz `DISC CONVERT`. Nadograđuje čitanje ISO 9660 i UDF iz koraka 343, montiranje slika iz 215 i snimanje rezervnih kopija iz 362; detalji i otvorena pitanja: [DISCS.sr.md](DISCS.sr.md) | DirectCD (Adaptec, Windows, 1990-e); Toast (Astarte i Roxio, Mac, 1990-e); growisofs i K3b (Linux, 2000-e); dvdisaster (Carsten Gnörlich, Linux, 2004, proveriti) | 4 č-m | u planu za 1.1 |
+| 870 | **Puštanje DVD i Blu-ray diskova u Bioskopu**: diskovi i slike diskova sa menijima, poglavljima, audio trakama i titlovima (libdvdnav, libbluray); izgled kao Disk režim Gramofona. Neo **ne isporučuje AACS ključeve niti probijanje zaštite**: nezaštićeni i tvoji diskovi se puštaju, za zaštićen disk stiže iskrena poruka. Takođe: AVCHD, VCD, SVCD, DVD-Audio bez šifrovanja, HDR10 sa tvojih UHD diskova, nastavak po disku; NeoFilm › Izvoz › *Disk* pravi DVD-Video, Blu-ray ili AVCHD disk sa menijima (dvdauthor, tsMuxeR); *Sačuvaj disk kao video* kopira tvoje nezaštićene diskove u MKV; pravne granice ostaju otvorena pitanja A i G u [DISCS.sr.md](DISCS.sr.md) | VLC (VideoLAN, 2001); CDTV i CD32 plejeri (Commodore, Amiga, 1991 i 1993); DVDStyler (Linux i Windows, 2000-e, proveriti) | 3,5 č-m | u planu za 1.1, posle 869 |
+| 871 | **Ritam mašina u stilu 808 i bas linija u stilu 303 u Produkciji Gramofona**: otvoreni klonovi sintetizovani od nule (bez Roland semplova i bez Roland imena u proizvodu), sekvencer po koracima sa akcentom i klizanjem, MIDI sinhronizacija sa trekerom i bitmejkerom; predložena imena *Ritam 8* i *Kiselina 3* (čeka potvrdu) | Roland TR-808 (1980) i TB-303 (1981); Open303 (Robin Schmidt, 2009, proveriti); x0xb0x (otvoreni hardver, 2004, proveriti) | 2 č-m | u planu za 1.1 |
+| 872 | **Paket semplova za rep i rege**: samo CC0 i CC-BY zvuci sa fajlom zasluga (bubnjevi, bas, dub sirene, melodika, duvači, skrečevi, uzvici na srpskom snimljeni za Neo), iza logičkog imena `SAMPLES:`; opcioni paket Root Sounds (LTDFM) stoji pored; Gramofon › Produkcija › *Semplovi* i Neo DOS `SAMPLES LIST` | Freesound (Music Technology Group, 2005); Amiga ST-01 diskete sa semplovima za ProTracker (od 1987, proveriti) | 1 č-m | u planu za 1.1 |
+| 873 | **Telefon kao ARM tester, bez flešovanja**: Neo ARM slika radi u QEMU-u unutar Termux-a na običnom Android telefonu (bez root-a, bez otključavanja, ništa se ne upisuje u sistem telefona); skripta i strana u REAL-PC-TEST; izveštaj se vraća isto kao od testera na PC-ju. Ciljni telefoni sa vlasnikove liste (na primer Nothing Phone 2a, Redmi Turbo 5 Max) | Limbo PC Emulator (Android, 2012, proveriti); Termux (Fredrik Fornwall, Android, 2015); UTM SE (iOS, 2023) | 1,5 č-m | u planu za 1.2 |
+| 874 | **Android soba**: Android aplikacije u sobi Linux kutije kroz Waydroid, sa microG umesto Google servisa; aplikacije se otvaraju u Neo prozorima, fajlovi kroz zajedničku fasciklu `ANDROID:`; instalacija iz F-Droid-a; Podešavanja › Sobe › Android. Prvo x86_64 | Waydroid (2021); microG (Marvin Wißfeld, 2012); Anbox (2017) | 6 č-m | u planu za 1.1 |
+| 875 | **Ekrani za rastanak pri gašenju**: *„Dijani je žao što odlaziš”* (EN *"Dijana is sad to see you go"*) na Ugasi i *„Laku noć”* (*"Good night"*) na Laku noć, u svakom izgledu, dve sekunde, bilo koji taster ih preskače, isključuju se u Podešavanja › Izgled › *Ekrani za rastanak*; Dijana se sklupča kao u [MASCOT.sr.md](MASCOT.sr.md) | „It's now safe to turn off your computer” (Microsoft, Windows 95, 1995); ruka sa disketom u Amiga Kickstart-u (Commodore, 1985) | 0,5 č-m | u planu za 1.0, grupa 4 |
+| 876 | **Omaž Voyager-u u pregledaču** (vlasnik, 17. decembar 2026: Putnik na srpskom, Voyager na engleskom): platinasta kugla koja se vrti na traci alata dok se strana učitava, Pomoć › O Putniku sa poreklom imena i *u spomen na Olivera Wagnera, uz zahvalnost Davidu Gerberu*; vidi [BROWSER.sr.md](BROWSER.sr.md) odeljak 6 | Voyager (Oliver Wagner i David Gerber, VaporWare, Amiga, 1995; animirani logo, proveriti) | 0,25 č-m | u planu za 1.0, uz 700 do 703 |
+| 877 | **Retro prikaz u Putniku**: po kartici, strana kakvu je crtao pregledač od 1997. do 2003. (HTML 3.2 i 4, CSS 1 i 2, podrazumevano bez JavaScript-a, Topaz fontovi, po želji 256 boja), dugme *Wayback Machine*, i lak režim za slabe PC-jeve; jezgro NetSurf-a kao mali treći engine; Voyager-ov GPL kod (zapek/Voyager, amigazen/Voyager) samo kao referenca. Neo DOS `PUTNIK RETRO <adresa>` | Voyager (Amiga, 1995 do 2002); AWeb (Amiga, 1996); NetSurf (RISC OS, 2002); Wayback Machine (Internet Archive, 2001) | 2,5 č-m | u planu za 1.1 |
+| | **Koraci 867 do 877** | | **25,75 č-m**: 1.0 = 3,75 (jezgro 867, 868, 875, 876); 1.1 = 20,5 (pametni alati 867, 869 do 872, 874, 877); 1.2 = 1,5 (873) | |
+
+Srpski aspekt: audio urednik i semplovi govore srpski latinicom i ćirilicom, sa uzvicima snimljenim na srpskom; ritam mašina ima obrasce *kolo* i *čoček* (7/8, 9/8) pored 4/4 repa i one drop ritma; *„Laku noć”* pri gašenju prati *„Kraj programa”* iz izgleda Jugonostalgija; test na telefonu znači da i srpski tester koji ima samo telefon može da pomogne.
+
 ### Verzije 1.0 i 1.1: paketi po grupama, Riznica kao polica, generacije programa (koraci 878 do 884)
 
 Vlasnik je pitao (17. decembar 2026) šta Neo još može da preuzme od NixOS-a, i tražio instaler po većim paketima (programi, igre, učionica) sa kasnijim dodavanjem na klik, kao na Steamu; istog dana je usvojio svih sedam predloga (*„Da, hoću sve“*). Ceo tekst, šta već imamo (Neo recept 358, 277 i 278, Obnova A/B, Starter Pack 244) i šta ne uzimamo: [NIXOS.sr.md](NIXOS.sr.md). Samo dokumentacija, ništa nije kodirano; sve ide u programe koje Neo već ima.
@@ -619,6 +640,26 @@ Vlasnik je pitao (17. decembar 2026) šta Neo još može da preuzme od NixOS-a, 
 | | **Koraci 878 do 884** | | **10 č-m**: 1.0 = 3; 1.1 = 7 | |
 
 Srpski ugao: grupa Učionica prati nastavni plan informatike u osnovnoj školi (5. do 8. razred); recept za učionicu na USB stiku za škole sa sporim internetom; imena grupa na ćirilici i latinici; Galaksija na Retro polici.
+
+### Verzije 1.0, 1.1 i 1.2: Produkcija u Gramofonu kao mini DAW i pro zvuk (koraci 885 do 893)
+
+Vlasnik je uporedio bitmejker sa FL Studiom i odgovorio *„Da, da bude mini DAW”* (17. decembar 2026). Samo dokumentacija. Nema novog programa: Produkcija raste od bitmejkera i trekera u mali DAW, na osnovi **LMMS-a** (GPL-2.0 ili novija, proveriti), po pravilu upstream-a ([UPSTREAM.sr.md](UPSTREAM.sr.md)); Neo nudi samo svoju Produkciju, ne čist LMMS. Detalji: [MUSIC.sr.md](MUSIC.sr.md), M11.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 885 | **Piano roll, paterni i aranžman**: note sa jačinom i pomoć za lestvice (i frigijska dominantna, metri *kola* i *čočeka* 7/8, 9/8, 11/8), klipovi paterna za bubnjeve, bas i melodiju, vremenska linija pesme sa audio i MIDI klipovima i **klipovima automatizacije**; Hydrogen bubnjevi, treker, 808/303 (871) i Talas (867) kao izvori. Neo DOS `PRODUCTION NEW`, `PRODUCTION EXPORT` | FL Studio (Image-Line, Windows, 1997); LMMS (2004); OctaMED (Amiga, 1990-e, proveriti) | 4 č-m | u planu za 1.1 |
+| 886 | **Mikser i dodaci**: kanali sa efektima, sendovima i grupama, master lanac (predlošci za mastering iz Talasa); host za LV2, CLAP i VST3 instrumente i efekte kroz Carla-u, jedan spisak u Riznici; početni skup Surge XT, ZynAddSubFX, Dexed, sfizz, LSP, Dragonfly reverb | mikser FL Studija (1997); Carla (falkTX, Linux, 2011, proveriti) | 2,5 č-m | u planu za 1.1, posle 885 |
+| 887 | **Mapa zvuka**: Podešavanja › Zvuk › *Mapa* pokazuje žice između programa, karata i MIDI uređaja (PipeWire graf), prevlačenjem se povezuje, rasporedi se čuvaju po projektu; Studio profil Sonic Weapon-a (331) se sam uključi | qpwgraph (Linux, 2021); Patchage i JACK (Linux, 2000-e); AHI (Amiga, 1996) | 1 č-m | u planu za 1.0 |
+| 888 | **Projekti unutra i napolje**: izvoz stemova, MIDI-ja i otvorenog formata **DAWproject**, uvoz MIDI, MOD/XM/IT i DAWproject, deljenje fascikle projekta preko Syncthing-a; *Pošalji u Biblioteku* i *Dodaj u montažu diska* kao u M10 | DAWproject (Bitwig i PreSonus, 2023); MIDI (1983) | 1 č-m | u planu za 1.1 |
+| | **Koraci 885 do 888** | | **8,5 č-m**: 1.0 = 1 (887); 1.1 = 7,5 | |
+| 889 | **Snimanje i miks za muzičare** (*Pro* nivo Produkcije): mnogo audio traka, punch-in i snimanje u petlji, komping snimaka, rutiranje traka i grupa, master sekcija, kompenzacija kašnjenja; na jezgru Ardour-a, po pravilu upstream-a | Ardour (Paul Davis, Linux, 2005); Bars&Pipes Professional (Blue Ribbon, Amiga, 1990-e, proveriti) | 3 č-m | u planu za 1.1, posle 886 |
+| 890 | **Paket instrumenata i efekata** u Riznici kao jedna grupa *Neo Studio zvuci*: Surge XT, ZynAddSubFX, Dexed, OB-Xd, sfizz, DrumGizmo, LSP, Dragonfly reverb, x42, Guitarix; predlošci u Neo temama, besplatna SFZ tamburica i harmonika (uz 872) | Surge (Vember Audio, 2004, otvoren od 2018); ZynAddSubFX (2002); Guitarix (2008) | 1,5 č-m | u planu za 1.1 |
+| 891 | **Kontroleri i sinhronizacija**: MIDI learn na svakom dugmetu, MPE, Mackie Control i HUI površine, Ableton Link i MIDI clock između PC-jeva i telefona, OSC za tablete kao daljinske upravljače | Ableton Link (2016, GPL izdanje proveriti); Mackie Control (2002); OSC (CNMAT, 2002) | 1,5 č-m | u planu za 1.1 |
+| 892 | **Pametni alati na tvom PC-ju**: razdvajanje pesme na stemove (vokal, bubnjevi, bas, ostalo), tempo i tonalitet, promena brzine bez promene visine i obrnuto; bez oblaka, modeli rade lokalno, isključeni dok ih ne uključiš | Demucs (Meta AI research, MIT, 2019); Rubber Band (Breakfast Quay, 2007); aubio (2003) | 2 č-m | u planu za 1.2 |
+| 893 | **Note i DJ pored Gramofona**: MIDI iz Produkcije kao note za prikaz i štampu (MuseScore jezgro, izvoz MusicXML), DJ pult (Mixxx) čita biblioteku Gramofona i stemove Produkcije direktno | MuseScore (2002); Mixxx (2001); Deluxe Music Construction Set (Electronic Arts, Amiga, 1986) | 2 č-m | u planu za 1.2 |
+| | **Koraci 889 do 893** | | **10 č-m**: 1.1 = 6 (889 do 891); 1.2 = 4 (892, 893) | |
+
+Srpski aspekt: pomoć za lestvice sa srpskim i balkanskim narodnim lestvicama, neparni metri *kola* i *čočeka* kao gotovi paterni, besplatna SFZ tamburica i harmonika u početnom skupu (uz 872).
 
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
@@ -640,7 +681,13 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 17. decembra 2026 (koraci 852 do 866, [WIZARDS.sr.md](WIZARDS.sr.md)):** 1.0 raste za **6 č-m** (852 do 855, 859 do 861), a 1.1 za **10,5 č-m** (856 do 858, 862 do 866). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
+**Dodato 17. decembra 2026 (koraci 867 do 877, teme koje nisu imale korak i omaž Voyager-u):** 1.0 raste za **3,75 č-m** (jezgro 867, 868, 875, 876), 1.1 za **20,5 č-m** (pametni alati 867, 869 do 872, 874, 877), a 1.2 za **1,5 č-m** (873). Android soba prelazi iz *Dogovorenih stavki bez koraka* (4 do 8 č-m) u korak 874 (6 č-m), pa 1.1 stvarno raste za oko 14,5 č-m. Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+
 **Dodato 17. decembra 2026 (koraci 878 do 884, [NIXOS.sr.md](NIXOS.sr.md)):** 1.0 raste za **3 č-m** (878, 879), a 1.1 za **7 č-m** (880 do 884). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
+
+**Dodato 17. decembra 2026 (koraci 885 do 888, mini DAW, [MUSIC.sr.md](MUSIC.sr.md) M11):** 1.0 raste za **1 č-m** (887), a 1.1 za **7,5 č-m** (885, 886, 888).
+
+**Dodato 17. decembra 2026 (koraci 889 do 893, ostatak audio predloga, vlasnikovo *„Da, upiši sve”*):** 1.1 raste za **6 č-m** (889 do 891), a 1.2 za **4 č-m** (892, 893).
 
 ## Inspiracije → koraci
 
@@ -648,12 +695,23 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, više platformi | 2001 do 2019 | 889 do 893 | 6 (1.1, 1.2) |
+| FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990-e do 2023 | 885 do 888 | 5, 6 (1.1) |
 | Steam biblioteka | Valve | 2003 | 879 | 5 |
 | Amiga Installer, Windows 95 čarobnjaci | Amiga, Windows | 1992, 1995 | 852 do 855 | 5 |
 | Setup Assistant, Automator, Time Machine | Mac OS X | 2001, 2005, 2007 | 856 do 858 | 6 (1.1) |
 | dos.library, expansion.library, Avail, IOKit, udev | Amiga, Mac OS X, Linux | 1985, 2001, 2003 | 859 do 861 | 5 |
 | locale.library, MUI Prefs, ARexx, App Intents, VBA | Amiga, iOS, Windows | 1987 do 2022 | 862 do 865 | 6 (1.1) |
 | wizard.library, StormWizard | Amiga (HAAGE & PARTNER) | 1996 do 1998 | 866 | 6 (1.1) |
+
+| Audacity, AudioMaster, Sound Forge, Cool Edit, WaveLab | Windows, Amiga, Linux | 1987 do 2000 | 867 | 5, 6 (1.1) |
+| AHI Prefs, ALSA speaker-test, kontrolna tabla Zvuk u Windows-u | Amiga, Linux, Windows | 1995 do 2000-ih | 868 | 5 |
+| DirectCD, Toast, growisofs, K3b, VLC, CDTV i CD32 plejeri | Windows, Mac, Linux, Amiga | 1991 do 2001 | 869, 870 | 6 (1.1) |
+| Roland TR-808 i TB-303, Open303, x0xb0x, Freesound, ST-01 | hardver, Amiga, veb | 1980 do 2009 | 871, 872 | 6 (1.1) |
+| Limbo, Termux, UTM SE | Android, iOS | 2012 do 2023 | 873 | 6 (1.2) |
+| Waydroid, microG, Anbox | Linux, Android | 2012 do 2021 | 874 | 6 (1.1) |
+| ekran za gašenje u Windows 95, ruka u Amiga Kickstart-u | Windows, Amiga | 1985, 1995 | 875 | 4 |
+| Voyager, AWeb, NetSurf, Wayback Machine | Amiga, RISC OS, veb | 1995 do 2002 | 876, 877 | 5, 6 (1.1) |
 | AmigaOS Exec, zadaci i poruke | Amiga | 1985 | niti na svakom procesoru, 206, 268 do 269 | 1, 2, 5 |
 | Reset Ctrl+Amiga+Amiga | Amiga | 1985 | 138 | 1 |
 | Guru Meditation | Amiga | 1985 | 144 | 1 |
