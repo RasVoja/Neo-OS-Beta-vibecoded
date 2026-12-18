@@ -4163,3 +4163,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: arrays (so no `READ` into arrays), FOR epilogues after `NEXT` (B4), short keywords (B10), `PAR...` functions.
 - Tested: host tests in `user/neo-basic` (20: NEXT name from inside a FOR, FOR left by GOTO 50 times; by reference with numbers, text, functions and a built-in; labels with GOTO, GO SUB, THEN, ON ERROR and a missing label; DATA with quotes, labels and RESTORE; `%`; BEGIN/BEND with ELSE); boot test (x86_64): a new block types a by-reference call and DATA/READ in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 30 h.
+
+## Neo BASIC arrays, PAR functions, FOR epilogues, BGET/BPUT/TRUNCATE (18 December 2026, steps 258 and 260, B3, B4, B9, B22)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Arrays: `DIM a(10), m(3, 4), g$(5)`, counted from 0 to the size given; one or two sizes; numbers and texts; elements on both sides of `=` and in `READ`; a number array used without `DIM` has 0 to 10 (Microsoft BASIC); errors 24 "out of range" and 25 "out of memory" (room for 2 048 numbers and 128 texts in 16 arrays) (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | `PARTYP`, `PARUSE`, `PARNAM$`, `PARSTR$` (Toolkit II) about a procedure's parameter, by its name or place (B3) | `user/neo-basic/src/lib.rs` |
+| 258 | `END FOR v` closes a FOR like `NEXT`; lines between the last `NEXT v` and `END FOR v` run only when the loop ends normally (SuperBASIC epilogue); `EXIT v` leaves a FOR past its `END FOR` (B4) | `user/neo-basic/src/lib.rs` |
+| 260 | `BGET #n[\pos], a, b$` one byte per variable; `BPUT #n, 72, "ej"` bytes to the file's end; `TRUNCATE #n[\pos]` (B22) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): every size of a text array is a count of texts (Microsoft BASIC); SuperBASIC's last size, the text length, is not used, since every Neo text holds up to 80 bytes. `PARUSE` is 1 for a variable passed by reference and 0 for a value. `BPUT` writes only at the end of a file and `TRUNCATE` copies the kept part out and back, because the disk writes whole files. `GET`/`PUT` (QL internal format), `FTYP`, `FDAT` are not done: Neo files have no type or data space.
+- Fixed on the way: the boot test's recursion `f(8)` overflowed Neo DOS's 64 KiB stack again; arguments and by-reference values now live in the machine (`argv`, `back`), not on the stack (`call` frame 1 352 to 584 bytes).
+- Not done: whole arrays as parameters, `DIMN`, array slices, short keywords (B10).
+- Tested: host tests in `user/neo-basic` (24: arrays of numbers and texts, READ into elements, every error; PAR functions; epilogue found and not found, END FOR, EXIT without END FOR; BGET, BPUT, TRUNCATE over 256 bytes, errors); boot test (x86_64): a new block types an array, END FOR, BPUT and BGET in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.

@@ -2517,6 +2517,20 @@ input=""
 expect "^r12$"
 expect "^d5ok$"
 
+# Step 258 (B9, B4) and 260 (B22): arrays, END FOR and EXIT of a FOR, BPUT
+# and BGET.
+input='basic dim a(3): for i=0 to 3: a(i)=i*i: next: print "a"; a(3); a(2)
+basic for k=1 to 3: print k;: end for k: print "f"; k
+basic open_over #1,"ram:b": bput #1,78,"eo": close: open_in #1,"ram:b": bget #1,a,b$: print "b"; a; b$
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC arrays, END FOR, BGET: exit status $status, expected 33"
+expect "^a94$"
+expect "^123f4$"
+expect "^b78e$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

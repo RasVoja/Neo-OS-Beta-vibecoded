@@ -87,12 +87,20 @@ const LINES: usize = 200;
 /// long a name may be in bytes.
 const NAMES: usize = 64;
 const NAME_MAX: usize = 24;
+/// Step 258 (B9): arrays: how many per program, and room for all their
+/// numbers and texts together.
+const ARRAYS: usize = 16;
+const ANUMS: usize = 2048;
+const ATEXTS: usize = 128;
+/// Step 258: room for the arguments of every call running at once.
+const ARGV: usize = 8 * (CALLS + 1);
 
 /// A byte that may be in a name: letters, digits, `_` and the bytes of
 /// letters such as č, ć, đ, š, ž and Cyrillic.
 /// Step 258 (B3): which arguments of a call are variables passed by
 /// reference.
 type Refs = [Option<(usize, bool)>; 8];
+type Par = (usize, [(usize, bool); 8], Refs);
 
 fn name_byte(b: u8) -> bool {
     b.is_ascii_alphanumeric() || b == b'_' || b >= 0x80
@@ -172,6 +180,8 @@ impl Error {
             "name too long" => "predugo ime promenljive",
             "too many names" => "previše promenljivih",
             "out of DATA" => "nema više DATA podataka",
+            "out of range" => "indeks van opsega",
+            "out of memory" => "nema mesta za niz",
             _ => "greška",
         }
     }
@@ -206,6 +216,14 @@ pub struct Basic<'p> {
     /// start.
     depth: usize,
     calls: [(usize, usize, usize, usize, usize); CALLS],
+    /// Step 258 (B3): for each running call, its parameters (how many,
+    /// which variables) and the caller's variables passed by reference,
+    /// for PARTYP, PARUSE, PARNAM$ and PARSTR$.
+    pars: [Par; CALLS],
+    /// Arguments being passed, and the by-reference values coming back.
+    argv: [Val; ARGV],
+    nargv: usize,
+    back: [Val; 8],
     /// Variables a call's parameters and LOCAL hide, to give back.
     saved: [(usize, bool, Val); 32],
     nsaved: usize,
@@ -230,6 +248,14 @@ pub struct Basic<'p> {
     /// position, and whether that is inside a DATA list. None: from the
     /// program's start.
     data: Option<(usize, usize, bool)>,
+    /// Step 258 (B9): arrays made with DIM: (variable, text or not, where
+    /// its elements start, first and second size; 0 when it has one).
+    arrs: [(usize, bool, usize, usize, usize); ARRAYS],
+    narrs: usize,
+    anums: [i64; ANUMS],
+    nanums: usize,
+    atexts: [Text; ATEXTS],
+    natexts: usize,
 }
 
 impl<'p> Basic<'p> {
@@ -254,6 +280,10 @@ impl<'p> Basic<'p> {
             selects: 0,
             depth: 0,
             calls: [(0, 0, 0, 0, 0); CALLS],
+            pars: [(0, [(0, false); 8], [None; 8]); CALLS],
+            argv: [Val::Num(0); ARGV],
+            nargv: 0,
+            back: [Val::Num(0); 8],
             saved: [(0, false, Val::Num(0)); 32],
             nsaved: 0,
             nsub: 0,
@@ -267,6 +297,12 @@ impl<'p> Basic<'p> {
             now: 0,
             chans: [Chan { path: Text::new(), mode: 0, pos: 0, size: 0 }; CHANNELS],
             data: None,
+            arrs: [(0, false, 0, 0, 0); ARRAYS],
+            narrs: 0,
+            anums: [0; ANUMS],
+            nanums: 0,
+            atexts: [Text::new(); ATEXTS],
+            natexts: 0,
         }
     }
 
@@ -288,6 +324,7 @@ impl<'p> Basic<'p> {
         b.strs.iter_mut().for_each(|t| t.n = 0);
         (b.nfor, b.nsub, b.nloop, b.selects, b.depth, b.nsaved, b.steps) = (0, 0, 0, 0, 0, 0, 0);
         (b.on_error, b.data) = (None, None);
+        (b.narrs, b.nanums, b.natexts, b.nargv) = (0, 0, 0, 0);
         (b.err, b.err_at, b.in_handler) = ((0, 0), (0, 0), false);
         b.chans.iter_mut().for_each(|c| c.mode = 0);
         let mut at = 0;
@@ -598,38 +635,8 @@ impl<'p> Basic<'p> {
             return Ok(Flow::Next(body));
         }
         if let Some(p) = self.kw(p, end, "NEXT") {
-            let q = self.ws(p, end);
-            let (want, p) = if q < end && (self.src[q].is_ascii_alphabetic() || self.src[q] >= 0x80) {
-                let (v, p) = self.var(q, end)?;
-                (Some(v.0), p)
-            } else {
-                (None, p)
-            };
-            // The innermost FOR (or the one named).
-            while self.nfor > 0 {
-                let f = self.fors[self.nfor - 1];
-                if want.is_none_or(|w| w == f.0) {
-                    let v = self.nums[f.0] + f.2;
-                    self.nums[f.0] = v;
-                    let more = if f.2 >= 0 { v <= f.1 } else { v >= f.1 };
-                    if more {
-                        return Ok(Flow::Resume(f.3, f.4).fix(self));
-                    }
-                    if f.5 != 0 {
-                        // The next range of the list.
-                        let (from, to, step, q) = self.for_range(host, f.5, self.lines[f.3].2)?;
-                        let w = self.ws(q, self.lines[f.3].2);
-                        let rest = if w < self.lines[f.3].2 && self.src[w] == b',' { w + 1 } else { 0 };
-                        self.nums[f.0] = from;
-                        self.fors[self.nfor - 1] = (f.0, to, step, f.3, f.4, rest);
-                        return Ok(Flow::Resume(f.3, f.4).fix(self));
-                    }
-                    self.nfor -= 1;
-                    return Ok(Flow::Next(p));
-                }
-                self.nfor -= 1;
-            }
-            return Err("NEXT without FOR");
+            let (want, p) = self.for_var(p, end)?;
+            return self.next_for(host, want, p);
         }
         if let Some(p) = self.kw(p, end, "DOS") {
             let (v, p) = self.expr(host, p, end)?;
@@ -652,22 +659,22 @@ impl<'p> Basic<'p> {
         if let Some(r) = self.data_words(host, li, p, end) {
             return r.map(Flow::Next);
         }
+        if let Some(q) = self.kw(p, end, "DIM") {
+            return self.dim(host, q, end).map(Flow::Next);
+        }
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
+        let (at, p) = self.element(host, var, p, end)?;
         let p = self.ws(p, end);
         // Step 258 (B9): ime$(2 TO 3) = "xy" puts text in place of a part.
-        if var.1 && p < end && self.src[p] == b'(' {
+        if at.is_none() && var.1 && p < end && self.src[p] == b'(' {
             return self.slice_set(host, var.0, p + 1, end).map(Flow::Next);
         }
         if p >= end || self.src[p] != b'=' {
             return Err("syntax error");
         }
         let (v, p) = self.expr(host, p + 1, end)?;
-        match (var.1, v) {
-            (false, Val::Num(n)) => self.nums[var.0] = n,
-            (true, Val::Str(t)) => self.strs[var.0] = t,
-            _ => return Err("type mismatch"),
-        }
+        self.put(var, at, v)?;
         Ok(Flow::Next(p))
     }
 
@@ -835,15 +842,7 @@ impl<'p> Basic<'p> {
     /// argument that is only a variable's name goes by reference (`refs`
     /// names it, and the call writes the parameter back to it); `(x)` in
     /// brackets goes by value.
-    fn args(
-        &mut self,
-        host: &mut dyn Host,
-        p: usize,
-        end: usize,
-        out: &mut [Val; 8],
-        refs: &mut Refs,
-        paren: bool,
-    ) -> R<(usize, usize)> {
+    fn args(&mut self, host: &mut dyn Host, p: usize, end: usize, refs: &mut Refs, paren: bool) -> R<(usize, usize)> {
         let mut n = 0;
         let mut q = self.ws(p, end);
         if paren && q < end && self.src[q] == b')' {
@@ -854,10 +853,13 @@ impl<'p> Basic<'p> {
         }
         loop {
             let (v, r) = self.expr(host, q, end)?;
-            if n == out.len() {
+            if n == refs.len() || self.nargv == ARGV {
                 return Err("bad argument");
             }
-            out[n] = v;
+            // Kept in the machine, not on the stack (step 258: deep
+            // recursion must fit Neo DOS's 64 KiB).
+            self.argv[self.nargv] = v;
+            self.nargv += 1;
             refs[n] = self.by_ref(q, r, end);
             n += 1;
             let r = self.ws(r, end);
@@ -892,10 +894,16 @@ impl<'p> Basic<'p> {
     /// the call; the function must RETURN a value.
     #[inline(never)]
     fn call_fn(&mut self, host: &mut dyn Host, def: (usize, usize), p: usize, end: usize) -> R<(Val, usize)> {
-        let mut args = [Val::Num(0); 8];
         let mut refs = [None; 8];
-        let (n, r) = self.args(host, p, end, &mut args, &mut refs, true)?;
-        let v = self.call(host, def, &args[..n], &refs[..n])?;
+        let base = self.nargv;
+        let (n, r) = match self.args(host, p, end, &mut refs, true) {
+            Ok(x) => x,
+            Err(e) => {
+                self.nargv = base;
+                return Err(e);
+            }
+        };
+        let v = self.call(host, def, base, n, &refs[..n])?;
         Ok((v.ok_or("bad argument")?, r))
     }
 
@@ -989,24 +997,29 @@ impl<'p> Basic<'p> {
         &mut self,
         host: &mut dyn Host,
         def: (usize, usize),
-        args: &[Val],
+        base: usize,
+        nargs: usize,
         refs: &[Option<(usize, bool)>],
     ) -> R<Option<Val>> {
         if self.depth == CALLS {
+            self.nargv = base;
             return Err("too deep");
         }
         let (l, p) = def;
         let end = self.lines[l].2;
         self.calls[self.depth] = (self.nsub, self.nsaved, self.nfor, self.nloop, self.selects);
         self.depth += 1;
-        let mut params = [(0, false); 8];
-        let r = self.call_body(host, l, p, end, args, &mut params);
+        let mut by = [None; 8];
+        by[..refs.len()].copy_from_slice(refs);
+        self.pars[self.depth - 1] = (0, [(0, false); 8], by);
+        let r = self.call_body(host, l, p, end, base, nargs);
+        self.nargv = base;
+        let params = self.pars[self.depth - 1].1;
         // Step 258 (B3): the parameters' last values, for the arguments
-        // that went by reference.
-        let mut back = [Val::Num(0); 8];
-        for (k, v) in back.iter_mut().enumerate().take(refs.len()) {
+        // that went by reference (kept in the machine, not on the stack).
+        for k in 0..refs.len() {
             let (i, t) = params[k];
-            *v = if t { Val::Str(self.strs[i]) } else { Val::Num(self.nums[i]) };
+            self.back[k] = if t { Val::Str(self.strs[i]) } else { Val::Num(self.nums[i]) };
         }
         // Give back what the parameters and LOCAL hid.
         self.depth -= 1;
@@ -1024,7 +1037,7 @@ impl<'p> Basic<'p> {
         self.nsub = nsub;
         if r.is_ok() {
             for (k, to) in refs.iter().enumerate() {
-                match (to, back[k]) {
+                match (to, self.back[k]) {
                     (Some((i, true)), Val::Str(t)) => self.strs[*i] = t,
                     (Some((i, false)), Val::Num(x)) => self.nums[*i] = x,
                     _ => {}
@@ -1040,8 +1053,8 @@ impl<'p> Basic<'p> {
         l: usize,
         p: usize,
         end: usize,
-        args: &[Val],
-        params: &mut [(usize, bool); 8],
+        base: usize,
+        nargs: usize,
     ) -> R<Option<Val>> {
         // The parameters: (a, b$).
         let mut q = self.ws(p, end);
@@ -1055,9 +1068,13 @@ impl<'p> Basic<'p> {
                     break;
                 }
                 let (var, r) = self.var(w, end)?;
-                let arg = *args.get(n).ok_or("bad argument")?;
+                if n >= nargs {
+                    return Err("bad argument");
+                }
+                let arg = self.argv[base + n];
                 self.hide(var)?;
-                params[n] = var;
+                self.pars[self.depth - 1].1[n] = var;
+                self.pars[self.depth - 1].0 = n + 1;
                 match (var.1, arg) {
                     (false, Val::Num(x)) => self.nums[var.0] = x,
                     (true, Val::Str(t)) => self.strs[var.0] = t,
@@ -1068,9 +1085,10 @@ impl<'p> Basic<'p> {
                 q = if r < end && self.src[r] == b',' { r + 1 } else { r };
             }
         }
-        if n != args.len() {
+        if n != nargs {
             return Err("bad argument");
         }
+        self.nargv = base;
         // The body starts after the header: on its line after `:`, or on
         // the next line.
         let w = self.ws(q, end);
@@ -1138,14 +1156,15 @@ impl<'p> Basic<'p> {
             return None;
         }
         let def = self.find_def(name, false)?;
-        let mut args = [Val::Num(0); 8];
         let mut refs = [None; 8];
+        let base = self.nargv;
         // `name(a, b)` with the bracket right after the name; `name (b)`
         // passes (b), by value (B3).
         let paren = w == q && w < end && self.src[w] == b'(';
         let r = self
-            .args(host, if paren { w + 1 } else { w }, end, &mut args, &mut refs, paren)
-            .and_then(|(n, r)| self.call(host, def, &args[..n], &refs[..n]).map(|_| r));
+            .args(host, if paren { w + 1 } else { w }, end, &mut refs, paren)
+            .inspect_err(|_| self.nargv = base)
+            .and_then(|(n, r)| self.call(host, def, base, n, &refs[..n]).map(|_| r));
         Some(r.map(Flow::Next))
     }
 
@@ -1225,17 +1244,17 @@ impl<'p> Basic<'p> {
                 Ok(v) => v,
                 Err(e) => break Err(e),
             };
+            let (at, r) = match self.element(host, var, r, end) {
+                Ok(v) => v,
+                Err(e) => break Err(e),
+            };
             let item = match self.next_datum() {
                 Ok(t) => t,
                 Err(e) => break Err(e),
             };
-            if var.1 {
-                self.strs[var.0] = item;
-            } else {
-                match func(6, &[Val::Str(item)], self.marks).and_then(num) {
-                    Ok(x) => self.nums[var.0] = x,
-                    Err(e) => break Err(e),
-                }
+            let v = if var.1 { Ok(Val::Str(item)) } else { func(6, &[Val::Str(item)], self.marks) };
+            if let Err(e) = v.and_then(|v| self.put(var, at, v)) {
+                break Err(e);
             }
             let r = self.ws(r, end);
             if r >= end || self.src[r] != b',' {
@@ -1243,6 +1262,301 @@ impl<'p> Basic<'p> {
             }
             q = r + 1;
         })
+    }
+
+    /// Step 258 (B9): `DIM a(10), m$(3, 4)`: arrays counted from 0 up to
+    /// the size given (SuperBASIC and Microsoft BASIC alike), one or two
+    /// sizes. Texts in an array hold up to 80 bytes, like any text.
+    #[inline(never)]
+    fn dim(&mut self, host: &mut dyn Host, mut p: usize, end: usize) -> R<usize> {
+        loop {
+            let (var, q) = self.var(p, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b'(' {
+                return Err("syntax error");
+            }
+            let mut sizes = [0usize; 2];
+            let mut n = 0;
+            let mut r = q + 1;
+            loop {
+                let (v, s) = self.expr(host, r, end)?;
+                let v = num(v)?;
+                if n == 2 || !(0..ANUMS as i64).contains(&v) {
+                    return Err("out of range");
+                }
+                sizes[n] = v as usize + 1;
+                n += 1;
+                let s = self.ws(s, end);
+                if s < end && self.src[s] == b',' {
+                    r = s + 1;
+                    continue;
+                }
+                if s >= end || self.src[s] != b')' {
+                    return Err("syntax error");
+                }
+                r = s + 1;
+                break;
+            }
+            if self.array(var).is_some() {
+                return Err("already exists");
+            }
+            self.make_array(var, sizes[0], if n == 2 { sizes[1] } else { 0 })?;
+            let r = self.ws(r, end);
+            if r >= end || self.src[r] != b',' {
+                return Ok(r);
+            }
+            p = r + 1;
+        }
+    }
+
+    /// A number variable's index, if the program has that name (nothing
+    /// is made).
+    fn var_index(&self, p: usize, end: usize) -> Option<usize> {
+        let mut q = p;
+        while q < end && name_byte(self.src[q]) {
+            q += 1;
+        }
+        if q < end && self.src[q] == b'%' {
+            q += 1;
+        }
+        if q == p || (q < end && self.src[q] == b'$') {
+            return None;
+        }
+        let text = core::str::from_utf8(&self.src[p..q]).ok()?;
+        let mut folded = [0u8; NAME_MAX];
+        let mut k = 0;
+        for c in text.chars().flat_map(char::to_lowercase) {
+            let mut b = [0u8; 4];
+            let l = c.encode_utf8(&mut b).as_bytes();
+            if k + l.len() > NAME_MAX {
+                return None;
+            }
+            folded[k..k + l.len()].copy_from_slice(l);
+            k += l.len();
+        }
+        self.names[..self.nnames].iter().position(|(n, len, t)| !*t && n[..*len as usize] == folded[..k])
+    }
+
+    fn array(&self, var: (usize, bool)) -> Option<usize> {
+        (0..self.narrs).find(|&k| self.arrs[k].0 == var.0 && self.arrs[k].1 == var.1)
+    }
+
+    fn make_array(&mut self, var: (usize, bool), d1: usize, d2: usize) -> R<usize> {
+        let count = d1 * d2.max(1);
+        let (used, room) = if var.1 { (self.natexts, ATEXTS) } else { (self.nanums, ANUMS) };
+        if self.narrs == ARRAYS || used + count > room {
+            return Err("out of memory");
+        }
+        self.arrs[self.narrs] = (var.0, var.1, used, d1, d2);
+        self.narrs += 1;
+        if var.1 {
+            self.atexts[used..used + count].iter_mut().for_each(|t| t.n = 0);
+            self.natexts += count;
+        } else {
+            self.anums[used..used + count].fill(0);
+            self.nanums += count;
+        }
+        Ok(self.narrs - 1)
+    }
+
+    /// Step 258 (B9): when `(` after a variable at `p` picks an element of
+    /// its array: the element's place, and the position after `)`. A
+    /// number array used without DIM gets 0 to 10 (as in Microsoft
+    /// BASIC); a text without DIM is sliced instead (None).
+    #[inline(never)]
+    fn element(&mut self, host: &mut dyn Host, var: (usize, bool), p: usize, end: usize) -> R<(Option<usize>, usize)> {
+        let w = self.ws(p, end);
+        if w >= end || self.src[w] != b'(' {
+            return Ok((None, p));
+        }
+        let k = match self.array(var) {
+            Some(k) => k,
+            None if var.1 => return Ok((None, p)),
+            None => self.make_array(var, 11, 0)?,
+        };
+        let (_, _, base, d1, d2) = self.arrs[k];
+        let (a, r) = self.expr(host, w + 1, end)?;
+        let a = num(a)?;
+        let r = self.ws(r, end);
+        let (b, r) = if r < end && self.src[r] == b',' {
+            let (b, r) = self.expr(host, r + 1, end)?;
+            (Some(num(b)?), self.ws(r, end))
+        } else {
+            (None, r)
+        };
+        if r >= end || self.src[r] != b')' {
+            return Err("syntax error");
+        }
+        let at = match (b, d2) {
+            (None, 0) if (0..d1 as i64).contains(&a) => a as usize,
+            (Some(b), d2) if d2 > 0 && (0..d1 as i64).contains(&a) && (0..d2 as i64).contains(&b) => {
+                a as usize * d2 + b as usize
+            }
+            _ => return Err("out of range"),
+        };
+        Ok((Some(base + at), r + 1))
+    }
+
+    fn get_at(&self, var: (usize, bool), at: usize) -> Val {
+        if var.1 {
+            Val::Str(self.atexts[at])
+        } else {
+            Val::Num(self.anums[at])
+        }
+    }
+
+    /// Step 258 (B3, Toolkit II): about the running procedure's parameter
+    /// `x` (its name, or its place counted from 1): PARTYP 1 text, 3
+    /// whole number (0 when there is no such argument); PARUSE 1 when a
+    /// variable was passed (by reference), 0 a value; PARNAM$ that
+    /// variable's name; PARSTR$ the name, or the value as text.
+    #[inline(never)]
+    fn par_fn(&mut self, host: &mut dyn Host, p: usize, end: usize) -> Option<R<(Val, usize)>> {
+        let (f, q) = ["PARTYP(", "PARUSE(", "PARNAM$(", "PARSTR$("]
+            .iter()
+            .enumerate()
+            .find_map(|(f, w)| self.kw(p, end, w).map(|q| (f, q)))?;
+        Some(self.par_info(host, f, q, end))
+    }
+
+    fn par_info(&mut self, host: &mut dyn Host, f: usize, q: usize, end: usize) -> R<(Val, usize)> {
+        if self.depth == 0 {
+            return Err("not allowed");
+        }
+        let (n, vars, refs) = self.pars[self.depth - 1];
+        // A parameter's own name, or a number.
+        let (name, r) = self.word(q, end);
+        let w = self.ws(r, end);
+        let named = if !name.is_empty() && w < end && self.src[w] == b')' {
+            let names = self.nnames;
+            let found = self.var(q, end).ok().map(|(v, _)| v);
+            self.nnames = names;
+            found.and_then(|v| vars[..n].iter().position(|&p| p == v)).map(|k| (k, w))
+        } else {
+            None
+        };
+        let (k, r) = match named {
+            Some(x) => x,
+            None => {
+                let (v, r) = self.expr(host, q, end)?;
+                let r = self.ws(r, end);
+                if r >= end || self.src[r] != b')' {
+                    return Err("syntax error");
+                }
+                ((num(v)? - 1).clamp(-1, 8) as usize, r)
+            }
+        };
+        let r = r + 1;
+        if k >= n {
+            return Ok((if f < 2 { Val::Num(0) } else { Val::Str(Text::new()) }, r));
+        }
+        let name_of = |s: &Self, v: (usize, bool)| {
+            let (b, len, t) = s.names[v.0];
+            let mut out = Text::new();
+            out.push(&b[..len as usize]);
+            if t {
+                out.push(b"$");
+            }
+            out
+        };
+        let v = match (f, refs[k]) {
+            (0, _) => Val::Num(if vars[k].1 { 1 } else { 3 }),
+            (1, by) => Val::Num(by.is_some() as i64),
+            (2, Some(c)) | (3, Some(c)) => Val::Str(name_of(self, c)),
+            (2, None) => Val::Str(Text::new()),
+            _ => {
+                let (i, t) = vars[k];
+                if t {
+                    Val::Str(self.strs[i])
+                } else {
+                    let mut b = [0u8; 24];
+                    text_of(dec(self.nums[i], &mut b))
+                }
+            }
+        };
+        Ok((v, r))
+    }
+
+    /// Puts `v` into the variable, or into its array's element `at`.
+    fn put(&mut self, var: (usize, bool), at: Option<usize>, v: Val) -> R<()> {
+        match (var.1, at, v) {
+            (false, None, Val::Num(n)) => self.nums[var.0] = n,
+            (true, None, Val::Str(t)) => self.strs[var.0] = t,
+            (false, Some(a), Val::Num(n)) => self.anums[a] = n,
+            (true, Some(a), Val::Str(t)) => self.atexts[a] = t,
+            _ => return Err("type mismatch"),
+        }
+        Ok(())
+    }
+
+    /// The variable named after NEXT, END FOR or EXIT, if one is.
+    fn for_var(&mut self, p: usize, end: usize) -> R<(Option<usize>, usize)> {
+        let q = self.ws(p, end);
+        if q < end && (self.src[q].is_ascii_alphabetic() || self.src[q] >= 0x80) {
+            let (v, p) = self.var(q, end)?;
+            return Ok((Some(v.0), p));
+        }
+        Ok((None, p))
+    }
+
+    /// NEXT: the innermost FOR (or the one named) takes its next turn;
+    /// when it is over, on after the NEXT (where a SuperBASIC epilogue
+    /// may stand before END FOR).
+    fn next_for(&mut self, host: &mut dyn Host, want: Option<usize>, p: usize) -> R<Flow> {
+        // The innermost FOR (or the one named).
+        while self.nfor > 0 {
+            let f = self.fors[self.nfor - 1];
+            if want.is_none_or(|w| w == f.0) {
+                let v = self.nums[f.0] + f.2;
+                self.nums[f.0] = v;
+                let more = if f.2 >= 0 { v <= f.1 } else { v >= f.1 };
+                if more {
+                    return Ok(Flow::Resume(f.3, f.4).fix(self));
+                }
+                if f.5 != 0 {
+                    // The next range of the list.
+                    let (from, to, step, q) = self.for_range(host, f.5, self.lines[f.3].2)?;
+                    let w = self.ws(q, self.lines[f.3].2);
+                    let rest = if w < self.lines[f.3].2 && self.src[w] == b',' { w + 1 } else { 0 };
+                    self.nums[f.0] = from;
+                    self.fors[self.nfor - 1] = (f.0, to, step, f.3, f.4, rest);
+                    return Ok(Flow::Resume(f.3, f.4).fix(self));
+                }
+                self.nfor -= 1;
+                return Ok(Flow::Next(p));
+            }
+            self.nfor -= 1;
+        }
+        Err("NEXT without FOR")
+    }
+
+    /// Step 258 (B4): where the FOR loop of variable `v` that starts at
+    /// (`l`, `p`) ends: after its `END FOR v`, or else after `NEXT v`.
+    fn for_end(&self, v: usize, l: usize, p: usize) -> R<(usize, usize)> {
+        let mut found = None;
+        let (mut l, mut p) = (l, p);
+        while l < self.count {
+            let end = self.lines[l].2;
+            let q = self.ws(p, end);
+            let names = |s: &Self, r: usize| {
+                let w = s.ws(r, end);
+                w < end && (s.src[w].is_ascii_alphabetic() || s.src[w] >= 0x80) && s.var_index(w, end) == Some(v)
+            };
+            if let Some(r) = self.kw(q, end, "END").and_then(|r| self.kw(r, end, "FOR")) {
+                if names(self, r) {
+                    return Ok(self.next_stmt(l, q));
+                }
+            }
+            if found.is_none() {
+                if let Some(r) = self.kw(q, end, "NEXT") {
+                    if names(self, r) {
+                        found = Some(self.next_stmt(l, q));
+                    }
+                }
+            }
+            (l, p) = self.next_stmt(l, q);
+        }
+        found.ok_or("block without end")
     }
 
     /// Step 258 (B13): the next DATA item, as text (`"a, b"` in quotes,
@@ -1439,6 +1753,15 @@ impl<'p> Basic<'p> {
             if let Some(r) = self.kw(q, end, "IF") {
                 return Ok(Some(Flow::Next(r)));
             }
+            // Step 258 (B4): END FOR [v] ends a FOR like NEXT; once the
+            // loop is over (its epilogue ran), it does nothing.
+            if let Some(r) = self.kw(q, end, "FOR") {
+                let (want, r) = self.for_var(r, end)?;
+                if (0..self.nfor).any(|i| want.is_none_or(|w| w == self.fors[i].0)) {
+                    return self.next_for(host, want, r).map(Some);
+                }
+                return Ok(Some(Flow::Next(r)));
+            }
             if let Some(r) = self.kw(q, end, "SELECT") {
                 self.selects = self.selects.saturating_sub(1);
                 return Ok(Some(Flow::Next(r)));
@@ -1500,6 +1823,19 @@ impl<'p> Basic<'p> {
         }
         if let Some(q) = self.kw(p, end, "EXIT") {
             let (name, _) = self.loop_name(q, end);
+            // Step 258 (B4): EXIT v leaves FOR v, past its END FOR (so
+            // past the epilogue too).
+            if name != 0 && !(0..self.nloop).any(|i| self.loops[i].1 == name) {
+                let w = self.ws(q, end);
+                if let Some(v) = self.var_index(w, end) {
+                    if let Some(j) = (0..self.nfor).rev().find(|&j| self.fors[j].0 == v) {
+                        let (_, _, _, fl, fp, _) = self.fors[j];
+                        self.nfor = j;
+                        let (l, p) = self.for_end(v, fl, fp)?;
+                        return Ok(Some(Flow::Jump(l, p)));
+                    }
+                }
+            }
             let i =
                 (0..self.nloop).rev().find(|&i| name == 0 || self.loops[i].1 == name).ok_or("EXIT outside a loop")?;
             let (_, _, hl, hp) = self.loops[i];
@@ -1651,6 +1987,15 @@ impl<'p> Basic<'p> {
             self.list_channels(host);
             return Some(Ok(q));
         }
+        if let Some(q) = self.kw(p, end, "BGET") {
+            return Some(self.bget(host, q, end));
+        }
+        if let Some(q) = self.kw(p, end, "BPUT") {
+            return Some(self.bput(host, q, end));
+        }
+        if let Some(q) = self.kw(p, end, "TRUNCATE") {
+            return Some(self.truncate(host, q, end));
+        }
         if let Some(q) = self.kw(p, end, "DELETE") {
             return Some((|| {
                 let (v, q) = self.expr(host, q, end)?;
@@ -1670,6 +2015,147 @@ impl<'p> Basic<'p> {
             return Some(self.input(host, w, end));
         }
         None
+    }
+
+    /// Step 260 (B22, Toolkit II): `#n` and, after `\`, where in the file
+    /// the next byte is read (or, for TRUNCATE, where the file ends).
+    fn channel_at(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(usize, Option<u64>, usize)> {
+        let (c, q) = self.channel(host, p, end)?;
+        if self.chans[c].mode == 0 {
+            return Err("channel not open");
+        }
+        let w = self.ws(q, end);
+        if w < end && self.src[w] == b'\\' {
+            let (v, r) = self.expr(host, w + 1, end)?;
+            let at = num(v)?;
+            if at < 0 {
+                return Err("bad argument");
+            }
+            return Ok((c, Some(at as u64), r));
+        }
+        Ok((c, None, q))
+    }
+
+    /// Step 260 (B22): `BGET #n[\pos], a, b$`: one byte into each
+    /// variable (a number gets 0 to 255, a text that one byte).
+    #[inline(never)]
+    fn bget(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let (c, at, mut q) = self.channel_at(host, p, end)?;
+        if self.chans[c].mode != 1 {
+            return Err("channel not open");
+        }
+        if let Some(at) = at {
+            self.chans[c].pos = at.min(self.chans[c].size);
+        }
+        loop {
+            q = self.ws(q, end);
+            if q >= end || self.src[q] != b',' {
+                return Ok(q);
+            }
+            let (var, r) = self.var(q + 1, end)?;
+            let (el, r) = self.element(host, var, r, end)?;
+            q = r;
+            let ch = self.chans[c];
+            if ch.pos >= ch.size {
+                return Err("end of file");
+            }
+            let mut b = [0u8; 1];
+            let got = host.file_read(ch.path.as_str(), ch.pos, &mut b);
+            if got <= 0 {
+                return Err(if got < 0 { file_err(got) } else { "end of file" });
+            }
+            self.chans[c].pos += 1;
+            let v = if var.1 {
+                let mut t = Text::new();
+                t.push(&b);
+                Val::Str(t)
+            } else {
+                Val::Num(b[0] as i64)
+            };
+            self.put(var, el, v)?;
+        }
+    }
+
+    /// Step 260 (B22): `BPUT #n, 72, "ej", 10`: a number is one byte (0 to
+    /// 255), a text all its bytes; they go to the end of the file.
+    #[inline(never)]
+    fn bput(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let (c, at, mut q) = self.channel_at(host, p, end)?;
+        let ch = self.chans[c];
+        if ch.mode != 2 {
+            return Err("channel not open");
+        }
+        // Only at the end: the disk writes whole files (see TRUNCATE).
+        if at.is_some_and(|a| a != ch.size) {
+            return Err("not allowed");
+        }
+        loop {
+            q = self.ws(q, end);
+            if q >= end || self.src[q] != b',' {
+                return Ok(q);
+            }
+            let (v, r) = self.expr(host, q + 1, end)?;
+            q = r;
+            let one;
+            let bytes: &[u8] = match &v {
+                Val::Num(n) if (0..256).contains(n) => {
+                    one = [*n as u8];
+                    &one
+                }
+                Val::Num(_) => return Err("bad argument"),
+                Val::Str(t) => t.as_str().as_bytes(),
+            };
+            let r = host.file_write(ch.path.as_str(), bytes, true);
+            if r < 0 {
+                return Err(file_err(r));
+            }
+            self.chans[c].size += bytes.len() as u64;
+        }
+    }
+
+    /// Step 260 (B22): `TRUNCATE #n[\pos]`: the file ends at `pos` (or at
+    /// where the channel is). The disk has no call for it, so the part
+    /// kept is copied out and back, 256 bytes at a time.
+    #[inline(never)]
+    fn truncate(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let (c, at, q) = self.channel_at(host, p, end)?;
+        let ch = self.chans[c];
+        let keep = at.unwrap_or(if ch.mode == 1 { ch.pos } else { ch.size }).min(ch.size);
+        if keep < ch.size {
+            let mut tmp = ch.path;
+            tmp.push(b".trunc");
+            let copy = |host: &mut dyn Host, from: &str, to: &str| -> i64 {
+                let mut done = 0u64;
+                let mut first = true;
+                while done < keep || first {
+                    let mut b = [0u8; 256];
+                    let want = ((keep - done) as usize).min(256);
+                    let got = if want == 0 { 0 } else { host.file_read(from, done, &mut b[..want]) };
+                    if got < 0 {
+                        return got;
+                    }
+                    let w = host.file_write(to, &b[..got as usize], !first);
+                    if w < 0 {
+                        return w;
+                    }
+                    first = false;
+                    if got == 0 {
+                        break;
+                    }
+                    done += got as u64;
+                }
+                0
+            };
+            let r = copy(host, ch.path.as_str(), tmp.as_str());
+            let r = if r < 0 { r } else { copy(host, tmp.as_str(), ch.path.as_str()) };
+            host.file_delete(tmp.as_str());
+            if r < 0 {
+                return Err(file_err(r));
+            }
+        }
+        self.chans[c].size = keep;
+        self.chans[c].pos = self.chans[c].pos.min(keep);
+        Ok(q)
     }
 
     #[inline(never)]
@@ -2017,6 +2503,9 @@ impl<'p> Basic<'p> {
     /// stays small for procedures calling procedures (step 258).
     #[inline(never)]
     fn builtin(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<Option<(Val, usize)>> {
+        if let Some(r) = self.par_fn(host, p, end) {
+            return r.map(Some);
+        }
         // Step 260: FOP_IN, FOP_NEW, FOP_OVER and FOPEN open like the
         // statements on the first free channel and give its number, or
         // give a negative error number (-10 not found ...) instead of
@@ -2244,6 +2733,10 @@ impl<'p> Basic<'p> {
                 }
             }
             let ((i, s), q) = self.var(p, end)?;
+            // Step 258 (B9): an array's element, a(3) or m$(1, 2).
+            if let (Some(at), r) = self.element(host, (i, s), q, end)? {
+                return Ok((self.get_at((i, s), at), r));
+            }
             // Step 258 (B9): ime$(1 TO 3), ime$(5 TO), ime$(TO 2), ime$(4).
             let w = self.ws(q, end);
             if s && w < end && self.src[w] == b'(' {
@@ -2267,7 +2760,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 23] = [
+const ERRORS: [(&str, i64); 25] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -2291,6 +2784,8 @@ const ERRORS: [(&str, i64); 23] = [
     ("name too long", 21),
     ("too many names", 22),
     ("out of DATA", 23),
+    ("out of range", 24),
+    ("out of memory", 25),
 ];
 
 /// Step 260: a Host's FILE_* code as an error.
@@ -3297,5 +3792,62 @@ mod tests {
         assert_eq!(run(p), "112131 kraj\n");
         // Many FOR loops left by GOTO do not fill the stack.
         assert_eq!(run("N = 0\n@a FOR I = 1 TO 2\nN = N + 1: IF N < 50 THEN GOTO @a\nPRINT N"), "50\n");
+    }
+    #[test]
+    fn arrays() {
+        let p = "DIM a(3), m(2, 3), g$(2)\nFOR i = 0 TO 3: a(i) = i * i: NEXT\nm(1, 2) = 7: m(2, 3) = a(3) + 1\ng$(0) = \"Niš\": g$(2) = \"Čačak\"\nPRINT a(2); a(3); m(1, 2); m(2, 3); m(0, 0); g$(0); g$(1); g$(2)";
+        assert_eq!(run(p), "497100NišČačak\n");
+        // READ into elements; a number array without DIM has 0 to 10.
+        assert_eq!(run("FOR i = 1 TO 3: READ b(i): NEXT\nPRINT b(1) + b(2) + b(3); b(10)\nDATA 5, 6, 7"), "180\n");
+        // A text without DIM is still sliced.
+        assert_eq!(run("t$ = \"Beograd\": PRINT t$(1 TO 3)"), "Beo\n");
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("DIM a(3): a(4) = 1"), "out of range");
+        assert_eq!(e("PRINT x(11)"), "out of range");
+        assert_eq!(e("DIM a(3): DIM a(5)"), "already exists");
+        assert_eq!(e("DIM a(5000)"), "out of range");
+        assert_eq!(e("DIM a(2000), b(100)"), "out of memory");
+        assert_eq!(e("DIM m(2, 2): PRINT m(1)"), "out of range");
+    }
+    #[test]
+    fn par_functions() {
+        let p = "x = 5: ime$ = \"Ana\"\nopis x, 7 + 1, ime$\nDEF PROC opis(a, b, c$)\nPRINT PARTYP(a); PARTYP(c$); PARTYP(4); PARUSE(a); PARUSE(b)\nPRINT PARNAM$(a); \"|\"; PARNAM$(2); \"|\"; PARSTR$(1); \"|\"; PARSTR$(b); \"|\"; PARNAM$(3)\nEND DEF";
+        assert_eq!(run(p), "31010\nx||x|8|ime$\n");
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("PRINT PARUSE(1)"), "not allowed");
+    }
+    #[test]
+    fn for_epilogue() {
+        // SuperBASIC: NEXT inside goes on; after the last turn the lines
+        // before END FOR run; EXIT skips them.
+        let trazi = |x: i64| {
+            run(&std::format!("FOR i = 1 TO 4\nIF i = {} THEN PRINT \"nasao \"; i: EXIT i\nNEXT i\nPRINT \"nema\"\nEND FOR i\nPRINT \"kraj\"", x))
+        };
+        assert_eq!(trazi(3), "nasao 3\nkraj\n");
+        assert_eq!(trazi(9), "nema\nkraj\n");
+        // END FOR alone is a NEXT.
+        assert_eq!(run("FOR k = 1 TO 3: PRINT k;: END FOR k: PRINT"), "123\n");
+        // EXIT from a FOR without END FOR goes on after its NEXT.
+        assert_eq!(run("FOR k = 1 TO 9\nIF k = 2 THEN EXIT k\nNEXT k\nPRINT k"), "2\n");
+    }
+    #[test]
+    fn bytes_and_truncate() {
+        let mut d = Disk(Default::default(), String::new());
+        let w = "OPEN_NEW #2, \"RAM:b\": BPUT #2, 78, \"eo\", 10: PRINT FLEN(#2): CLOSE #2";
+        assert_eq!(run_on(&mut d, w).unwrap(), "4\n");
+        assert_eq!(d.0["RAM:b"], b"Neo\n");
+        let r = "OPEN_IN #1, \"RAM:b\": BGET #1, a, b$: BGET #1\\3, c: PRINT a; b$; c; FPOS(#1)";
+        assert_eq!(run_on(&mut d, r).unwrap(), "78e104\n");
+        // TRUNCATE keeps the first bytes.
+        d.0.insert("RAM:t".into(), (0..600u32).map(|i| (i % 251) as u8).collect());
+        run_on(&mut d, "OPEN #3, \"RAM:t\": TRUNCATE #3\\300: BPUT #3, 7: CLOSE").unwrap();
+        let t = &d.0["RAM:t"];
+        assert_eq!((t.len(), t[299], t[300]), (301, 48, 7));
+        assert!(!d.0.contains_key("RAM:t.trunc"));
+        let err = |d: &mut Disk, p: &str| run_on(d, p).unwrap_err().what;
+        assert_eq!(err(&mut d, "OPEN_IN #1, \"RAM:b\": BGET #1\\4, a"), "end of file");
+        assert_eq!(err(&mut d, "OPEN #1, \"RAM:b\": BPUT #1, 300"), "bad argument");
+        assert_eq!(err(&mut d, "OPEN #1, \"RAM:b\": BPUT #1\\0, 1"), "not allowed");
+        assert_eq!(err(&mut d, "BGET #4, a"), "channel not open");
     }
 }
