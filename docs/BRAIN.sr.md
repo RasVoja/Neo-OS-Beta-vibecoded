@@ -81,7 +81,8 @@ Asistent je koristan zbog dve stvari: **razgovor** koji razume kontekst i **arti
 | Šifrovanje | XChaCha20-Poly1305, ključ iz lozinke preko Argon2id; na disku ključ zapečaćen u TPM-u + PIN |
 | Oporavak | Fraza od 24 reči koju samo ti zapišeš (kao BitLocker ključ, samo tvoja) |
 | Prenos | Izvoz na stik ili kroz Syncthing; uvoz na bilo kom Neo-u traži lozinku |
-| Profili | Svaki profil (dete, običan, pro) ima svoj Mozak; ne vide jedan drugog |
+| Profili | Svaki profil (dete, običan, pro) ima svoj Mozak; ne vide jedan drugog. Dečji profil ima svoj, poseban Mozak. Deljenje samo uz izričit pristanak, kroz BBBS, chat ili Hive (korak 895, odeljak 16) |
+| Rezervna kopija i prenos | Izvoz i uvoz Mozga jednog profila, po istom pravilu pristanka (korak 896, odeljak 16) |
 | Krađa | Ukraden fajl bez lozinke je beskoristan; nema kopije na internetu |
 
 ## 6. Sinhronizacija sa telefonom i drugim OS-ovima
@@ -155,6 +156,7 @@ Pravilo: fizika **nikad sama ne pomera tvoje stvari**; radi samo dok ti nešto p
 | **Uči sa tobom, ne umesto tebe / Learns with you, not for you** | Usvojen kao moto Mozga; najjasnije kaže razliku od klasičnog AI-ja |
 | **Raste sa tobom / Grows with you** | Dobar; prati dodavanje i **uklanjanje** funkcija (Riznica, *Daj samo ovo* 780) |
 | **Po tvojoj meri / Made to measure** | Bolje od „fits your size” na engleskom |
+| **Tvoj Mozak, tvoj profil. Deli se samo kad ti kažeš. / Your Brain, your profile. Shared only when you say so.** | Promo rečenica za korake 895 do 897 (18. decembar 2026), uvek sa nastavkom *„Uči tvoja podešavanja, nikad ne prepravlja program.” / „It learns your settings, never rewrites the program.”* |
 
 Koliko OS liči na čoveka: **ponaša se kao dobar učitelj** (strpljiv, objasni, pamti šta znaš), a **ne glumi čoveka** (bez lažnih emocija, bez „nedostajao si mi”). Uči od čoveka: tvoj nivo, reči, navike, ali sve vidljivo na stranici „Šta znam o tebi”.
 
@@ -192,6 +194,8 @@ Retro i savremeni uzori za promo: Apple Guide „coach marks” (Mac OS 7.5, 199
 
 Ukupno oko **33,5 č-m**: 1.0 = 1,5; 1.1 = oko 29; 1.2 = oko 3. Tabela veličina u ROADMAP-1.0 je dopunjena.
 
+Dodato 18. decembra 2026 (odeljak 16): koraci **895 do 897**, svi 1.1, **4,5 č-m**. Sa njima blok Mozga ima oko **38 č-m**: 1.0 = 1,5; 1.1 = oko 33,5; 1.2 = oko 3.
+
 ## 14. Sinergija sa 2.5D i 3D prikazom (koraci 789 do 805)
 
 Vlasnik je pitao (16. decembar 2026): *„Da li neki od koncepata mogu da se primene i na naš 2.5D i 3D prikaz? Sinergija?”* Da, i to bez novih koraka: Mozak i 3D prikaz dele **jedan graf**, pa svaki od njih dobija ono što drugi već pravi.
@@ -225,5 +229,30 @@ Pravila ostaju: sto podrazumevano ostaje 2D, Soba radi i na GPU klasi 0, fizika 
 | D7 | IFF | Kontejner za naše formate + uvoz Amiga fajlova; ne pretvaramo sve fajlove |
 | D8 | newton.library | Da, Rapier, nikad sama ne pomera tvoje stvari |
 | D9 | Koraci | 816 do 831 upisani; 789 do 805 su usvojeni istog dana, preklapanja (791, 792, 796, 802) su rešena u odeljku 14 |
+| D10 | Mozak po profilu (18. decembar 2026) | Svaki profil u 1.1 ima svoj Mozak, dečji profil poseban; deljenje samo uz izričit pristanak kroz BBBS, chat ili Hive (895) |
+| D11 | Rezervna kopija i prenos (18. decembar 2026) | Izvoz i uvoz Mozga profila, po istom pravilu pristanka (896) |
+| D12 | Opcije po programu (18. decembar 2026) | Stavka Mozga u programu otvara opcije tog programa: šta je naučeno, uz poništavanje. Mozak nikad ne menja kod programa; samomodifikacija **nije** u planu (897) |
+
+## 16. Mozak po profilu, rezervna kopija i opcije po programu (koraci 895 do 897, 18. decembar 2026)
+
+Vlasnik je potvrdio (18. decembar 2026): svaki korisnički profil u 1.1 dobija svoj Mozak, Mozak može da se sačuva i prenese, a svaki program dobija svoje opcije Mozga. Samo dokumentacija, ništa nije kodirano.
+
+### Pravila
+
+- **Jedan profil, jedan Mozak.** Svaki profil (Dečja soba, običan, Pro; profili stižu u 1.1) ima svoj `.neobrain` (822) sa svojim ključem. **Dečji profil ima svoj, poseban Mozak**: nikad se ne meša sa Mozgom odraslog i čuva samo ono što treba dečjem nivou (nagoveštaji, nivo po predmetu, 820).
+- **Deljenje samo uz izričit pristanak.** Ništa ne prelazi iz jednog Mozga u drugi samo od sebe. Deli se samo kroz **BBBS, chat ili Hive**, posle prozora koji tačno pokazuje koje stavke idu, kome, i da li jednom ili uvek; i primalac prihvata. U Dečjoj sobi potvrđuje i odrasli, isto kao kod dozvola za kameru (743). Svako deljenje je u dnevniku Domara i može da se povuče.
+- **Rezervna kopija i prenos po istom pravilu.** Mozak profila može da se izveze i uveze, ceo ili izabrani delovi; uvoz u drugi profil ili na tuđi računar traži pristanak obe strane.
+- **Opcije po programu.** Klik na stavku Mozga u programu otvara **opcije tog programa**: šta je Mozak tu naučio, svaka stavka sa *Poništi* i *Zaboravi*, i prekidač *Uči u ovom programu*.
+- **Mozak nikad ne menja kod programa.** Uči podešavanja, šablone, reči i predloge, sve čuvano u profilu i sve može da se poništi. **Samomodifikacija nije u planu**: nijedan program ne prepravlja sam sebe, nikakav kod se ne generiše u sistem.
+
+### Koraci
+
+| Korak | Šta | Verzija | Procena | Inspirisano |
+|---|---|---|---|---|
+| 895 | **Mozak po profilu**: jedan `.neobrain` po profilu, dečji profil sa svojim posebnim Mozgom; deljenje izabranih stavki samo uz izričit pristanak kroz BBBS, chat ili Hive (potvrđuju pošiljalac i primalac, u Dečjoj sobi i odrasli), dnevnik u Domaru, povlačenje bilo kad; Podešavanja › Mozak › Deljenje (padajući meni Podešavanja › Mozak), Neo DOS `BRAIN SHARE` | 1.1 (sa profilima) | 1,5 č-m | Multiple Users (Apple, Mac OS 9, 1999); Screen Time (Apple, iOS 12, 2018) |
+| 896 | **Rezervna kopija i prenos Mozga**: izvoz i uvoz Mozga jednog profila (ceo ili izabrani delovi) na fleš, kroz Syncthing ili na drugi Neo, šifrovano kao u 822; Vremeplov ga čuva šifrovanog; uvoz u drugi profil pita obe strane; Podešavanja › Mozak › Sačuvaj i prenesi, Neo DOS `BRAIN EXPORT`, `BRAIN IMPORT` | 1.1 | 1 č-m | Time Machine (Apple, Mac OS X 10.5, 2007); pravo na prenosivost podataka (GDPR član 20, EU, 2016) |
+| 897 | **Opcije Mozga u svakom programu**: stavka *Mozak…* u meniju svakog programa (Neo Kit je daje i programima drugih autora) otvara opcije tog programa: šta je naučeno (podešavanja, šabloni, reči, prečice), svako sa *Poništi* i *Zaboravi*, prekidač *Uči u ovom programu*; Mozak nikad ne menja kod; Neo DOS `BRAIN SHOW <program>`, `BRAIN UNDO <program>` | 1.1 | 2 č-m | Workbench ToolTypes (Commodore, Amiga, 1985); Siri predlozi po aplikaciji „Learn from this app” (Apple, iOS 12, 2018, treba proveriti) |
+
+Ukupno **4,5 č-m**, sve 1.1. Srpski ugao: prozor za pristanak i strana po programu na jednostavnom srpskom, latinica i ćirilica; porodica na jednom računaru (roditelji i deca) je prvi primer u Pomoći.
 
 Izvori za telefon: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect za iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
