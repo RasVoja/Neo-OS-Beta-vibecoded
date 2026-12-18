@@ -215,6 +215,10 @@ Planned: one HTML demo *Neo BASIC* (`docs/html/en/demo/neo-basic.html` and `docs
 
 ## Coding steps and estimate
 
+**All of Neo BASIC is in version 1.0** (the owner, 18 December 2026: *"Move the full BASIC into 1.0"*): steps 258 to 266, 268, 269, 510 to 518 below, and also 815 (bilingual keywords), 865 (`neo-basic.library`) and 866 (catalogs and the window editor in the Neo BASIC IDE). Step numbers stay; 510 to 518 overlap Intelligent Crunch steps ([CRUNCH.md](CRUNCH.md)), so the roadmap marks them *(Neo BASIC)*. Sums: [ROADMAP-1.0.md](ROADMAP-1.0.md), *How big are 1.1 and 1.2*.
+
+**Rule for 1.1 and 1.2: everything is reachable from Neo DOS, the GUI and Neo BASIC** (the owner, 18 December 2026). Neo BASIC and Neo DOS grow with new OS capabilities: every new capability gets a GUI entry, a Neo DOS command and a Neo BASIC statement or function, within the step that brings it, with no separate steps.
+
 After step 257 ([MORE-IN-EACH.md](MORE-IN-EACH.md)):
 
 | Step | Work |
