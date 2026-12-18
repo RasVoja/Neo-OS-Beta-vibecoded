@@ -2460,6 +2460,18 @@ expect "^zdravo Ana$"
 expect "^c1-10$"
 expect "^#1 in   ram:u  at 0 of 2$"
 
+# Step 258: WHILE/WEND, SELECT ON with clauses and IF ... ELSE in Neo BASIC.
+input='basic i=0: while i<3: i=i+1: print i;: wend: print "w": select on 2: = 1: print "s1": = 2: print "s2": end select
+basic if 0 then print 0 else print "inace"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC WHILE, SELECT, ELSE: exit status $status, expected 33"
+expect "^123w$"
+expect "^s2$"
+expect "^inace$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

@@ -147,6 +147,9 @@ impl Error {
             "not allowed" => "nije dozvoljeno (disk samo za čitanje?)",
             "disk full" => "disk je pun",
             "no keyboard" => "nema tastature za INPUT",
+            "block without end" => "blok bez kraja (END IF, WEND, LOOP...)",
+            "EXIT outside a loop" => "EXIT van petlje",
+            "loop end without start" => "kraj petlje bez početka",
             _ => "greška",
         }
     }
@@ -164,6 +167,12 @@ pub struct Basic<'p> {
     fors: [(usize, i64, i64, usize, usize); 8],
     nfor: usize,
     subs: [(usize, usize); 16],
+    /// Step 258: open WHILE, REPEAT and DO loops: (kind, name, line index
+    /// and position of the loop's first statement).
+    loops: [(u8, u32, usize, usize); 8],
+    nloop: usize,
+    /// Step 258: SELect ON clauses running (how many are open).
+    selects: usize,
     nsub: usize,
     pub steps: u32,
     /// Step 259: ON ERROR GOTO's line index, the last error's number and
@@ -195,6 +204,9 @@ impl<'p> Basic<'p> {
             fors: [(0, 0, 0, 0, 0); 8],
             nfor: 0,
             subs: [(0, 0); 16],
+            loops: [(0, 0, 0, 0); 8],
+            nloop: 0,
+            selects: 0,
             nsub: 0,
             steps: 0,
             on_error: None,
@@ -355,8 +367,21 @@ impl<'p> Basic<'p> {
         if let Some(p) = self.kw(p, end, "IF") {
             let (v, p) = self.expr(host, p, end)?;
             let p = self.kw(p, end, "THEN").ok_or("syntax error")?;
+            // Step 258: IF ... THEN alone on its line opens a block that
+            // ends with END IF, with an ELSE line in it when wanted.
+            if self.ws(p, end) >= end {
+                if num(v)? != 0 {
+                    return Ok(Flow::Next(end));
+                }
+                let (l, q, k) = self.scan(li, pos, Scan::IfFalse)?;
+                return Ok(self.after(l, q, k));
+            }
             if num(v)? == 0 {
-                return Ok(Flow::Next(end));
+                // Step 258: IF c THEN a ELSE b on one line.
+                return Ok(match self.else_in(p, end) {
+                    Some(e) => Flow::Jump(li, e),
+                    None => Flow::Next(end),
+                });
             }
             // THEN 100 is GOTO 100.
             let q = self.ws(p, end);
@@ -420,6 +445,9 @@ impl<'p> Basic<'p> {
                 return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
             }
             return Ok(Flow::Jump(l, at));
+        }
+        if let Some(r) = self.blocks(host, li, p, end) {
+            return r;
         }
         if self.kw(p, end, "END").is_some() || self.kw(p, end, "STOP").is_some() {
             return Ok(Flow::End);
@@ -579,6 +607,349 @@ impl<'p> Basic<'p> {
             host.print("\n");
         }
         Ok(p)
+    }
+
+    /// Step 258: in `IF c THEN a ELSE b`, where `b` starts (after the
+    /// ELSE that is not in quotes), if there is one.
+    fn else_in(&self, p: usize, end: usize) -> Option<usize> {
+        let mut quote = false;
+        let mut i = p;
+        while i < end {
+            let c = self.src[i];
+            if c == b'"' {
+                quote = !quote;
+            } else if !quote && (i == p || !self.src[i - 1].is_ascii_alphanumeric()) {
+                if let Some(q) = self.kw(i, end, "ELSE") {
+                    return Some(q);
+                }
+            }
+            i += 1;
+        }
+        None
+    }
+
+    /// Where the statement at `pos` of line `li` ends: at a `:` outside
+    /// quotes or the line's end. A one-line IF, REM and `'` run to the end.
+    fn stmt_end(&self, li: usize, pos: usize) -> usize {
+        let end = self.lines[li].2;
+        let p = self.ws(pos, end);
+        if p < end && self.src[p] == b'\'' {
+            return end;
+        }
+        if self.kw(p, end, "REM").is_some() || self.kw(p, end, "IF").is_some() {
+            return end;
+        }
+        let mut quote = false;
+        let mut i = p;
+        while i < end && (quote || self.src[i] != b':') {
+            quote ^= self.src[i] == b'"';
+            i += 1;
+        }
+        i
+    }
+
+    /// The statement after the one at (`li`, `pos`): its line and position,
+    /// or (count, 0) past the program's end.
+    fn next_stmt(&self, li: usize, pos: usize) -> (usize, usize) {
+        let e = self.stmt_end(li, pos);
+        if e < self.lines[li].2 {
+            (li, e + 1)
+        } else if li + 1 < self.count {
+            (li + 1, self.lines[li + 1].1)
+        } else {
+            (self.count, 0)
+        }
+    }
+
+    /// Step 258: what kind of block word starts the statement at `p`.
+    fn block_word(&self, li: usize, p: usize) -> Word {
+        let end = self.lines[li].2;
+        let p = self.ws(p, end);
+        let k = |w: &str| self.kw(p, end, w);
+        if let Some(q) = k("END") {
+            if self.kw(q, end, "IF").is_some() {
+                return Word::EndIf;
+            }
+            if self.kw(q, end, "SELECT").is_some() {
+                return Word::EndSelect;
+            }
+            if self.kw(q, end, "REPEAT").is_some() || self.kw(q, end, "WHILE").is_some() {
+                return Word::LoopClose;
+            }
+            return Word::Other;
+        }
+        if k("ENDIF").is_some() {
+            return Word::EndIf;
+        }
+        if k("WEND").is_some() || k("UNTIL").is_some() || k("LOOP").is_some() {
+            return Word::LoopClose;
+        }
+        if k("WHILE").is_some() || k("REPEAT").is_some() || k("DO").is_some() {
+            return Word::LoopOpen;
+        }
+        if k("SELECT").is_some() {
+            return Word::Select;
+        }
+        if k("ELSE").is_some() {
+            return Word::Else;
+        }
+        if let Some(q) = k("IF") {
+            // A block IF has nothing after its THEN.
+            let mut quote = false;
+            let mut i = q;
+            let mut last_then = None;
+            while i < end {
+                quote ^= self.src[i] == b'"';
+                if !quote && !self.src[i - 1].is_ascii_alphanumeric() {
+                    if let Some(t) = self.kw(i, end, "THEN") {
+                        last_then = Some(t);
+                    }
+                }
+                i += 1;
+            }
+            if last_then.is_some_and(|t| self.ws(t, end) >= end) {
+                return Word::IfOpen;
+            }
+            return Word::Other;
+        }
+        if p < end && self.src[p] == b'=' {
+            return Word::Clause;
+        }
+        Word::Other
+    }
+
+    /// Step 258: walks on from the statement at (`li`, `pos`) to the word
+    /// that ends or splits its block, skipping blocks inside. Gives the
+    /// line, position and kind of what it found.
+    fn scan(&self, li: usize, pos: usize, what: Scan) -> R<(usize, usize, Word)> {
+        let (mut l, mut p) = self.next_stmt(li, pos);
+        let mut depth = 0usize;
+        while l < self.count {
+            let w = self.block_word(l, p);
+            let opens = matches!(
+                (what, w),
+                (Scan::IfFalse | Scan::IfEnd, Word::IfOpen)
+                    | (Scan::LoopEnd, Word::LoopOpen)
+                    | (Scan::Clause | Scan::SelectEnd, Word::Select)
+            );
+            let closes = matches!(
+                (what, w),
+                (Scan::IfFalse | Scan::IfEnd, Word::EndIf)
+                    | (Scan::LoopEnd, Word::LoopClose)
+                    | (Scan::Clause | Scan::SelectEnd, Word::EndSelect)
+            );
+            if opens {
+                depth += 1;
+            } else if closes && depth > 0 {
+                depth -= 1;
+            } else if depth == 0 {
+                let found = closes || matches!((what, w), (Scan::IfFalse, Word::Else) | (Scan::Clause, Word::Clause));
+                if found {
+                    return Ok((l, p, w));
+                }
+            }
+            (l, p) = self.next_stmt(l, p);
+        }
+        Err("block without end")
+    }
+
+    /// Step 258: carries on after the word found by `scan`: after an ELSE
+    /// or a clause's `= …` it runs what follows; after an end word, what
+    /// comes after it.
+    fn after(&self, l: usize, p: usize, _w: Word) -> Flow {
+        let (l, p) = self.next_stmt(l, p);
+        Flow::Jump(l, p)
+    }
+
+    /// The name after REPEAT, END REPEAT or EXIT, as a small number (0
+    /// for none), and the position after it.
+    fn loop_name(&self, p: usize, end: usize) -> (u32, usize) {
+        let mut q = self.ws(p, end);
+        let mut h: u32 = 0;
+        let start = q;
+        while q < end && (self.src[q].is_ascii_alphanumeric() || self.src[q] == b'_') {
+            h = h.wrapping_mul(31).wrapping_add(self.src[q].to_ascii_lowercase() as u32);
+            q += 1;
+        }
+        if q == start {
+            (0, p)
+        } else {
+            (h | 1, q)
+        }
+    }
+
+    /// Step 258: WHILE/WEND, REPEAT/UNTIL, REPEAT name/END REPEAT name,
+    /// DO/LOOP [WHILE|UNTIL], EXIT [name], ELSE and END IF of a block IF,
+    /// SELECT ON with `= value` clauses, `= a TO b`, `= REMAINDER` and END
+    /// SELECT. None when the statement is none of these.
+    fn blocks(&mut self, host: &mut dyn Host, li: usize, p: usize, end: usize) -> Option<R<Flow>> {
+        self.block_statement(host, li, p, end).transpose()
+    }
+
+    fn block_statement(&mut self, host: &mut dyn Host, li: usize, p: usize, end: usize) -> R<Option<Flow>> {
+        let p = self.ws(p, end);
+        // The END forms first: END alone still ends the program.
+        if let Some(q) = self.kw(p, end, "END") {
+            if let Some(r) = self.kw(q, end, "IF") {
+                return Ok(Some(Flow::Next(r)));
+            }
+            if let Some(r) = self.kw(q, end, "SELECT") {
+                self.selects = self.selects.saturating_sub(1);
+                return Ok(Some(Flow::Next(r)));
+            }
+            if let Some(r) = self.kw(q, end, "REPEAT").or_else(|| self.kw(q, end, "WHILE")) {
+                let (_, r) = self.loop_name(r, end);
+                return self.loop_back(r).map(Some);
+            }
+            return Ok(None);
+        }
+        if let Some(q) = self.kw(p, end, "ENDIF") {
+            return Ok(Some(Flow::Next(q)));
+        }
+        if self.kw(p, end, "ELSE").is_some() {
+            // Reached from the true part of a block IF: on after END IF.
+            let (l, q, _) = self.scan(li, p, Scan::IfEnd)?;
+            return Ok(Some(self.after(l, q, Word::EndIf)));
+        }
+        if let Some(q) = self.kw(p, end, "WHILE") {
+            let (v, q) = self.expr(host, q, end)?;
+            return self.loop_head(li, p, num(v)? != 0, 1, 0, q).map(Some);
+        }
+        if let Some(q) = self.kw(p, end, "REPEAT") {
+            let (name, q) = self.loop_name(q, end);
+            return self.loop_head(li, p, true, 2, name, q).map(Some);
+        }
+        if let Some(q) = self.kw(p, end, "DO") {
+            let (go, q) = self.loop_test(host, q, end)?;
+            return self.loop_head(li, p, go, 3, 0, q).map(Some);
+        }
+        if let Some(q) = self.kw(p, end, "WEND") {
+            return self.loop_back(q).map(Some);
+        }
+        if let Some(q) = self.kw(p, end, "LOOP") {
+            let (go, q) = self.loop_test(host, q, end)?;
+            if go {
+                return self.loop_back(q).map(Some);
+            }
+            self.nloop = self.nloop.checked_sub(1).ok_or("loop end without start")?;
+            return Ok(Some(Flow::Next(q)));
+        }
+        if let Some(q) = self.kw(p, end, "UNTIL") {
+            let (v, q) = self.expr(host, q, end)?;
+            if num(v)? == 0 {
+                return self.loop_back(q).map(Some);
+            }
+            self.nloop = self.nloop.checked_sub(1).ok_or("loop end without start")?;
+            return Ok(Some(Flow::Next(q)));
+        }
+        if let Some(q) = self.kw(p, end, "EXIT") {
+            let (name, _) = self.loop_name(q, end);
+            let i =
+                (0..self.nloop).rev().find(|&i| name == 0 || self.loops[i].1 == name).ok_or("EXIT outside a loop")?;
+            let (_, _, hl, hp) = self.loops[i];
+            self.nloop = i;
+            let (l, q, _) = self.scan(hl, hp, Scan::LoopEnd)?;
+            return Ok(Some(self.after(l, q, Word::LoopClose)));
+        }
+        if let Some(q) = self.kw(p, end, "SELECT") {
+            let q = self.kw(q, end, "ON").unwrap_or(q);
+            let (v, _) = self.expr(host, q, end)?;
+            // Try the clauses in turn; the first that matches runs.
+            let (mut l, mut c) = (li, p);
+            loop {
+                let (l2, c2, w) = self.scan(l, c, Scan::Clause)?;
+                if w == Word::EndSelect {
+                    return Ok(Some(self.after(l2, c2, w)));
+                }
+                let ce = self.lines[l2].2;
+                let after_eq = self.ws(c2, ce) + 1;
+                if let Some(body) = self.clause_matches(host, v, after_eq, ce)? {
+                    self.selects += 1;
+                    return Ok(Some(Flow::Jump(l2, body)));
+                }
+                (l, c) = (l2, c2);
+            }
+        }
+        if p < end && self.src[p] == b'=' && self.selects > 0 {
+            // The next clause: the one that ran is over.
+            self.selects -= 1;
+            let (l, q, _) = self.scan(li, p, Scan::SelectEnd)?;
+            return Ok(Some(self.after(l, q, Word::EndSelect)));
+        }
+        Ok(None)
+    }
+
+    /// `WHILE c` / `UNTIL c` after DO or LOOP: whether to go on (true
+    /// when there is neither).
+    fn loop_test(&mut self, host: &mut dyn Host, q: usize, end: usize) -> R<(bool, usize)> {
+        if let Some(r) = self.kw(q, end, "WHILE") {
+            let (v, r) = self.expr(host, r, end)?;
+            return Ok((num(v)? != 0, r));
+        }
+        if let Some(r) = self.kw(q, end, "UNTIL") {
+            let (v, r) = self.expr(host, r, end)?;
+            return Ok((num(v)? == 0, r));
+        }
+        Ok((true, q))
+    }
+
+    /// A loop's first statement: opens the loop, or skips past its end.
+    fn loop_head(&mut self, li: usize, p: usize, go: bool, kind: u8, name: u32, q: usize) -> R<Flow> {
+        if !go {
+            let (l, e, _) = self.scan(li, p, Scan::LoopEnd)?;
+            return Ok(self.after(l, e, Word::LoopClose));
+        }
+        if self.nloop == self.loops.len() {
+            return Err("too deep");
+        }
+        self.loops[self.nloop] = (kind, name, li, p);
+        self.nloop += 1;
+        Ok(Flow::Next(q))
+    }
+
+    /// A loop's end word when the loop goes on: back to its first
+    /// statement, which tests again (WHILE, DO) or just opens it (REPEAT).
+    fn loop_back(&mut self, _q: usize) -> R<Flow> {
+        self.nloop = self.nloop.checked_sub(1).ok_or("loop end without start")?;
+        let (_, _, l, p) = self.loops[self.nloop];
+        Ok(Flow::Jump(l, p))
+    }
+
+    /// Step 258: whether `= 1, 3 TO 5, "x"` or `= REMAINDER` matches `v`;
+    /// where the clause's statements start when it does.
+    fn clause_matches(&mut self, host: &mut dyn Host, v: Val, p: usize, end: usize) -> R<Option<usize>> {
+        let body = |s: &Self, q: usize| -> usize {
+            let q = s.ws(q, end);
+            if q < end && s.src[q] == b':' {
+                q + 1
+            } else {
+                q
+            }
+        };
+        if let Some(q) = self.kw(p, end, "REMAINDER") {
+            return Ok(Some(body(self, q)));
+        }
+        let mut q = p;
+        let mut hit = false;
+        loop {
+            let (a, r) = self.add(host, q, end)?;
+            let (b, r) = match self.kw(r, end, "TO") {
+                Some(t) => self.add(host, t, end)?,
+                None => (a, r),
+            };
+            let inside = match (v, a, b) {
+                (Val::Num(x), Val::Num(lo), Val::Num(hi)) => lo <= x && x <= hi,
+                (Val::Str(x), Val::Str(lo), Val::Str(hi)) => lo.as_str() <= x.as_str() && x.as_str() <= hi.as_str(),
+                _ => return Err("type mismatch"),
+            };
+            hit |= inside;
+            let r = self.ws(r, end);
+            if r < end && self.src[r] == b',' {
+                q = r + 1;
+                continue;
+            }
+            return Ok(hit.then(|| body(self, r)));
+        }
     }
 
     /// Step 260: `#n` (the `#` may be left out): the channel's index.
@@ -1164,7 +1535,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 17] = [
+const ERRORS: [(&str, i64); 20] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -1182,6 +1553,9 @@ const ERRORS: [(&str, i64); 17] = [
     ("not allowed", 15),
     ("disk full", 16),
     ("no keyboard", 17),
+    ("block without end", 18),
+    ("EXIT outside a loop", 19),
+    ("loop end without start", 20),
 ];
 
 /// Step 260: a Host's FILE_* code as an error.
@@ -1714,6 +2088,35 @@ fn dec(v: i64, buf: &mut [u8; 24]) -> &str {
     core::str::from_utf8(&buf[i..]).unwrap_or("0")
 }
 
+/// Step 258: the words that open, split and close blocks.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Word {
+    IfOpen,
+    Else,
+    EndIf,
+    LoopOpen,
+    LoopClose,
+    Select,
+    Clause,
+    EndSelect,
+    Other,
+}
+
+/// Step 258: what `scan` looks for.
+#[derive(Clone, Copy)]
+enum Scan {
+    /// ELSE or END IF of a block IF that was false.
+    IfFalse,
+    /// END IF (from an ELSE reached by running the true part).
+    IfEnd,
+    /// The end word of a loop.
+    LoopEnd,
+    /// The next `= …` clause of a SELECT, or END SELECT.
+    Clause,
+    /// END SELECT.
+    SelectEnd,
+}
+
 enum Flow {
     /// Go on after this position.
     Next(usize),
@@ -1998,5 +2401,38 @@ mod tests {
         assert_eq!(k.2, "? 42\n");
         let e = Basic::new("INPUT A: INPUT B").unwrap().run(&mut k).unwrap_err();
         assert_eq!(e.what, "no keyboard");
+    }
+
+    #[test]
+    fn blocks_and_loops() {
+        // Block IF with ELSE, nested, and one-line IF ... ELSE.
+        let p = "FOR I = 1 TO 3\nIF I = 2 THEN\nPRINT \"dva\"\nIF 1 THEN\nPRINT \"u\"\nEND IF\nELSE\nPRINT I\nEND IF\nNEXT\nIF 0 THEN PRINT \"da\" ELSE PRINT \"ne\"\nIF 1 THEN PRINT \"da\" ELSE PRINT \"ne\"";
+        assert_eq!(run(p), "1\ndva\nu\n3\nne\nda\n");
+        let p = "IF 0 THEN\nPRINT 1\nENDIF\nPRINT 2";
+        assert_eq!(run(p), "2\n");
+        // WHILE/WEND, REPEAT/UNTIL, DO/LOOP, a loop that never runs.
+        assert_eq!(run("I = 0\nWHILE I < 3\nI = I + 1: PRINT I;\nWEND\nPRINT"), "123\n");
+        assert_eq!(run("I = 5\nREPEAT\nPRINT I;: I = I - 2\nUNTIL I < 0\nPRINT"), "531\n");
+        assert_eq!(run("I = 0\nDO\nI = I + 1\nLOOP UNTIL I = 4\nPRINT I"), "4\n");
+        assert_eq!(
+            run("I = 9\nDO WHILE I < 3\nPRINT \"nikad\"\nLOOP\nWHILE 0: PRINT \"ne\": WEND\nPRINT \"kraj\""),
+            "kraj\n"
+        );
+        // Named loops (SuperBASIC): EXIT leaves the named one.
+        let p = "I = 0\nREPEAT spolja\nI = I + 1: J = 0\nREPEAT unutra\nJ = J + 1\nIF J = 2 THEN EXIT unutra\nEND REPEAT unutra\nPRINT I; J;\nIF I = 3 THEN EXIT spolja\nEND REPEAT spolja\nPRINT \" gotovo\"";
+        assert_eq!(run(p), "122232 gotovo\n");
+        assert_eq!(run("DO\nI = I + 1\nIF I > 4 THEN EXIT\nLOOP\nPRINT I"), "5\n");
+        // SELECT ON with values, ranges, text and REMAINDER.
+        let p = "FOR N = 1 TO 4\nSELECT ON N\n= 1: PRINT \"jedan\"\n= 2 TO 3\nPRINT \"dva-tri\"\n= REMAINDER: PRINT \"ostalo\"\nEND SELECT\nNEXT";
+        assert_eq!(run(p), "jedan\ndva-tri\ndva-tri\nostalo\n");
+        let p = "A$ = \"kruška\"\nSELECT ON A$\n= \"jabuka\", \"kruška\": PRINT \"voće\"\n= \"luk\": PRINT \"povrće\"\nEND SELECT\nSELECT ON 9\n= 1: PRINT 1\nEND SELECT\nPRINT \"kraj\"";
+        assert_eq!(run(p), "voće\nkraj\n");
+        // Errors.
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("IF 0 THEN\nPRINT 1"), "block without end");
+        assert_eq!(e("EXIT"), "EXIT outside a loop");
+        assert_eq!(e("WEND"), "loop end without start");
+        // END alone still ends the program.
+        assert_eq!(run("PRINT 1: END: PRINT 2"), "1\n");
     }
 }

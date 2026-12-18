@@ -4092,3 +4092,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: start later, history (the rest of 235); times for S:Startup-Sequence.
 - Tested: boot test (x86_64): a new block adds a line with STARTUP ADD, starts again, and STARTUP LIST shows its seconds. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 20 h.
+
+## Neo BASIC blocks and loops, first part (18 December 2026, step 258)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Block `IF c THEN` (nothing after THEN) ... `ELSE` ... `END IF` (or `ENDIF`), nested; `IF c THEN a ELSE b` on one line (B8) | `user/neo-basic/src/lib.rs` |
+| 258 | `WHILE`/`WEND`, `REPEAT`/`UNTIL`, `DO [WHILE|UNTIL c]` ... `LOOP [WHILE|UNTIL c]`, `EXIT` (B5) | `user/neo-basic/src/lib.rs` |
+| 258 | Named loops as in SuperBASIC: `REPEAT name` ... `END REPEAT name`, `EXIT name` leaves the named loop from deep inside (B4) | `user/neo-basic/src/lib.rs` |
+| 258 | `SELECT ON x` with clauses `= 1`, `= 2, 5`, `= 3 TO 9`, `= "text"`, `= REMAINDER`, `END SELECT`; a clause's statements may follow on its line or below it (B7) | `user/neo-basic/src/lib.rs` |
+| 258 | Three new errors: block without end (18), EXIT outside a loop (19), loop end without start (20) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): keywords are accepted in full only (`REPEAT`, not `REPeat` shortened to `REP`); shortening is B10, later. `END REPEAT` and `END WHILE` both close a loop; `END` alone still ends the program.
+- Not done: procedures and functions (B1 to B3), `NEXT name` for named loops and FOR epilogues, FOR lists (B6), BEGIN/BEND, slicing, `%` integers, long names, labels (B9 to B13). `EXIT` from a WHILE/REPEAT/DO does not close FOR loops opened inside it.
+- Tested: host tests in `user/neo-basic` (10: nested block IFs, every loop form, named EXIT, SELECT on numbers, ranges and text, the errors); boot test (x86_64): a new block runs WHILE, SELECT ON and IF ... ELSE typed in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 80 h.
