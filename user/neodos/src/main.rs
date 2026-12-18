@@ -121,6 +121,9 @@ mod progdocs;
 mod redirect;
 mod calendar;
 mod energy;
+mod offline;
+mod sheet;
+mod spell;
 mod rescue;
 mod scripts;
 mod soundcards;
@@ -1858,6 +1861,12 @@ const COMMANDS: &[&str] = &[
     "praznici",
     "energy",
     "energija",
+    "offline",
+    "bezmreze",
+    "spell",
+    "pravopis",
+    "sheet",
+    "tablica",
     "libstat",
     "tour",
     "grab",
@@ -5389,6 +5398,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // `COMMAND ?`: the AmigaDOS template (step 245).
     } else if is("ask") {
         scripts::ask(arg);
+    } else if (is("ntp") || is("trace") || is("traceroute") || is("tracert") || is("nslookup") || is("dns") || is("ping"))
+        && !offline::allow(arg)
+    {
+        // Step 577: the Offline day keeps the network quiet.
     } else if is("ntp") {
         nettools::ntp(arg);
     } else if is("route") {
@@ -5740,6 +5753,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         kitmore::icons_cmd();
     } else if is("thumb") || is("slicica") {
         kitmore::thumb_cmd(shell, arg);
+    } else if (is("notify") || is("javi")) && !arg.trim().is_empty() && offline::active() {
+        println!("{}", tr("Dan bez mreže: obaveštenje ćuti.", "Offline day: the notification keeps quiet."));
     } else if is("notify") || is("javi") {
         kitmore::notify(arg);
     } else if is("mount") || is("montiraj") {
@@ -5884,6 +5899,12 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         clip::command(shell, arg);
     } else if is("calendar") || is("kalendar") || is("cal") {
         calendar::command(arg);
+    } else if is("offline") || is("bezmreze") || is("bezmreže") {
+        offline::command(arg);
+    } else if is("spell") || is("pravopis") {
+        spell::command(shell, arg);
+    } else if is("sheet") || is("tablica") {
+        sheet::command(shell, arg);
     } else if is("energy") || is("energija") {
         energy::command(arg);
     } else if is("holidays") || is("praznici") {
