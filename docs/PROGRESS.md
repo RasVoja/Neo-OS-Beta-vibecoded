@@ -4122,3 +4122,15 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: by-reference parameters, `PARTYP` and friends (B3); FOR lists (B6); BEGIN/BEND; slicing; `%`; long names; labels.
 - Tested: host tests in `user/neo-basic` (11: procedures by name and PROC, functions with FN, recursion 8 deep, LOCAL, early RETURN, RETURN from SELECT and loops, GOSUB inside, END inside, wrong arguments, too deep); boot test (x86_64): a new block runs `f(8)` recursively (40320) and a procedure with LOCAL. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 90 h.
+
+## Neo BASIC long names (18 December 2026, step 258, B12)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Variables by their whole name: `ALPHA` and `A` are two variables (before, only the first letter counted); names up to 24 bytes with letters, digits and `_`, Serbian Latin and Cyrillic letters too (`brojač`, `površina_kuće`); capitals do not matter, Serbian ones included (`BROJAČ` is `brojač`); `ime` and `ime$` are two; up to 64 names a program | `user/neo-basic/src/lib.rs` |
+| 258 | Two new errors: name too long (21), too many names (22) | `user/neo-basic/src/lib.rs` |
+| 258 | `Basic::empty()` and `Basic::load()`: a carrier keeps one machine and loads programs into it in place; Neo DOS's machine is now a plain static, so no machine is ever built on the stack | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): a program that relied on `ALPHA` being `A` now sees two variables (SuperBASIC and every later BASIC on this page use whole names). The machine as a static costs Neo DOS about 18 KiB of initialised data (the boot image is 1 890 KiB of its 2 560 KiB limit).
+- Tested: host tests in `user/neo-basic` (12: whole names, Serbian capitals, `ime` and `ime$`, long-named parameters, both errors, a machine loaded again); boot test (x86_64): a new block types Serbian names in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.

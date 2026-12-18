@@ -2484,6 +2484,15 @@ expect "^40320$"
 expect "^p2$"
 expect "^x7$"
 
+# Step 258 (B12): long names, Serbian letters too, capitals do not matter.
+input='basic brojač=3: površina_kuće=4: alpha=5: a=1: print "n"; BROJAČ*Površina_kuće; alpha; a
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC long names: exit status $status, expected 33"
+expect "^n1251$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

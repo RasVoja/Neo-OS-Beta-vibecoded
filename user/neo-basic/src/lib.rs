@@ -83,6 +83,17 @@ struct Chan {
 
 const STR_MAX: usize = 80;
 const LINES: usize = 200;
+/// Step 258 (B12): how many variable names a program may have, and how
+/// long a name may be in bytes.
+const NAMES: usize = 64;
+const NAME_MAX: usize = 24;
+
+/// A byte that may be in a name: letters, digits, `_` and the bytes of
+/// letters such as č, ć, đ, š, ž and Cyrillic.
+fn name_byte(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || b == b'_' || b >= 0x80
+}
+
 /// Step 258: how deep procedures may call procedures.
 const CALLS: usize = 8;
 /// Step 258: what an END inside a procedure turns into on its way out.
@@ -154,6 +165,8 @@ impl Error {
             "block without end" => "blok bez kraja (END IF, WEND, LOOP...)",
             "EXIT outside a loop" => "EXIT van petlje",
             "loop end without start" => "kraj petlje bez početka",
+            "name too long" => "predugo ime promenljive",
+            "too many names" => "previše promenljivih",
             _ => "greška",
         }
     }
@@ -166,8 +179,12 @@ pub struct Basic<'p> {
     src: &'p [u8],
     lines: [(u32, usize, usize); LINES],
     count: usize,
-    nums: [i64; 26],
-    strs: [Text; 26],
+    /// Step 258 (B12): variables by their whole name, any length up to
+    /// NAME_MAX bytes, Serbian letters too (`brojač`, `površina_kuće`).
+    names: [([u8; NAME_MAX], u8, bool); NAMES],
+    nnames: usize,
+    nums: [i64; NAMES],
+    strs: [Text; NAMES],
     fors: [(usize, i64, i64, usize, usize); 8],
     nfor: usize,
     subs: [(usize, usize); 16],
@@ -206,13 +223,18 @@ pub struct Basic<'p> {
 
 impl<'p> Basic<'p> {
     /// Loads a program: lines, numbered or not (`10 PRINT 1` or `PRINT 1`).
-    pub fn new(program: &'p str) -> Result<Basic<'p>, Error> {
-        let mut b = Basic {
-            src: program.as_bytes(),
+    /// An empty machine with no program, for a carrier that keeps the
+    /// machine in static memory and loads programs with `load` (Neo DOS:
+    /// a machine is too big for a program's 64 KiB stack, step 258).
+    pub const fn empty() -> Basic<'p> {
+        Basic {
+            src: &[],
             lines: [(0, 0, 0); LINES],
             count: 0,
-            nums: [0; 26],
-            strs: [Text::new(); 26],
+            names: [([0; NAME_MAX], 0, false); NAMES],
+            nnames: 0,
+            nums: [0; NAMES],
+            strs: [Text::new(); NAMES],
             fors: [(0, 0, 0, 0, 0); 8],
             nfor: 0,
             subs: [(0, 0); 16],
@@ -233,7 +255,29 @@ impl<'p> Basic<'p> {
             serbian: false,
             now: 0,
             chans: [Chan { path: Text::new(), mode: 0, pos: 0, size: 0 }; CHANNELS],
-        };
+        }
+    }
+
+    /// Loads a program: lines, numbered or not (`10 PRINT 1` or `PRINT 1`).
+    pub fn new(program: &'p str) -> Result<Basic<'p>, Error> {
+        let mut b = Basic::empty();
+        b.load(program)?;
+        Ok(b)
+    }
+
+    /// Puts `program` into this machine, forgetting everything before it
+    /// (variables, channels, loops), in place.
+    pub fn load(&mut self, program: &'p str) -> Result<(), Error> {
+        let b = self;
+        b.src = program.as_bytes();
+        b.count = 0;
+        b.nnames = 0;
+        b.nums.fill(0);
+        b.strs.iter_mut().for_each(|t| t.n = 0);
+        (b.nfor, b.nsub, b.nloop, b.selects, b.depth, b.nsaved, b.steps) = (0, 0, 0, 0, 0, 0, 0);
+        b.on_error = None;
+        (b.err, b.err_at, b.in_handler) = ((0, 0), (0, 0), false);
+        b.chans.iter_mut().for_each(|c| c.mode = 0);
         let mut at = 0;
         for raw in program.split('\n') {
             let start = at;
@@ -256,7 +300,7 @@ impl<'p> Basic<'p> {
             b.lines[b.count] = (number, body, start + line.len());
             b.count += 1;
         }
-        Ok(b)
+        Ok(())
     }
 
     /// Step 261: numbers written the Serbian way (`1.234,50`) or the
@@ -1485,21 +1529,49 @@ impl<'p> Basic<'p> {
     }
 
     /// A variable: (letter 0..25, is text), and the position after it.
-    fn var(&self, p: usize, end: usize) -> R<((usize, bool), usize)> {
+    /// Step 258 (B12): the whole name counts (`ALPHA` and `A` are two
+    /// variables; capitals do not matter); `$` makes it a text. A name
+    /// seen for the first time gets its place.
+    fn var(&mut self, p: usize, end: usize) -> R<((usize, bool), usize)> {
         let p = self.ws(p, end);
-        if p >= end || !self.src[p].is_ascii_alphabetic() {
+        if p >= end || !(self.src[p].is_ascii_alphabetic() || self.src[p] >= 0x80) {
             return Err("syntax error");
         }
-        let i = (self.src[p].to_ascii_uppercase() - b'A') as usize;
         let mut q = p + 1;
-        // Longer names use their first letter (A, ALPHA are the same).
-        while q < end && self.src[q].is_ascii_alphanumeric() {
+        while q < end && name_byte(self.src[q]) {
             q += 1;
         }
-        if q < end && self.src[q] == b'$' {
-            return Ok(((i, true), q + 1));
+        let text = q < end && self.src[q] == b'$';
+        // Kept in small letters, so Brojač, BROJAČ and brojač are one.
+        let mut folded = [0u8; NAME_MAX];
+        let mut k = 0;
+        for c in core::str::from_utf8(&self.src[p..q]).map_err(|_| "syntax error")?.chars() {
+            for l in c.to_lowercase() {
+                let mut b = [0u8; 4];
+                let l = l.encode_utf8(&mut b).as_bytes();
+                if k + l.len() > NAME_MAX {
+                    return Err("name too long");
+                }
+                folded[k..k + l.len()].copy_from_slice(l);
+                k += l.len();
+            }
         }
-        Ok(((i, false), q))
+        let name = &folded[..k];
+        let after = if text { q + 1 } else { q };
+        let found = self.names[..self.nnames].iter().position(|(n, len, t)| *t == text && &n[..*len as usize] == name);
+        if let Some(i) = found {
+            return Ok(((i, text), after));
+        }
+        if self.nnames == NAMES {
+            return Err("too many names");
+        }
+        let i = self.nnames;
+        self.names[i].0[..name.len()].copy_from_slice(name);
+        (self.names[i].1, self.names[i].2) = (name.len() as u8, text);
+        self.nums[i] = 0;
+        self.strs[i] = Text::new();
+        self.nnames += 1;
+        Ok(((i, text), after))
     }
 
     fn expr(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
@@ -1870,7 +1942,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 20] = [
+const ERRORS: [(&str, i64); 22] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -1891,6 +1963,8 @@ const ERRORS: [(&str, i64); 20] = [
     ("block without end", 18),
     ("EXIT outside a loop", 19),
     ("loop end without start", 20),
+    ("name too long", 21),
+    ("too many names", 22),
 ];
 
 /// Step 260: a Host's FILE_* code as an error.
@@ -2803,5 +2877,29 @@ mod tests {
         assert_eq!(e("DEF FN f(n): RETURN f(n + 1): END DEF\nPRINT f(1)"), "too deep");
         assert_eq!(e("nema 1"), "syntax error");
         assert_eq!(e("DEF FN f(n): PRINT n: END DEF\nPRINT f(1)"), "bad argument");
+    }
+
+    #[test]
+    fn long_names() {
+        // Whole names count, Serbian letters too; capitals do not matter.
+        let p = "A = 1: ALPHA = 2: brojač = 3: površina_kuće = 4\nPRINT A; ALPHA; Brojač; POVRŠINA_KUĆE\nime$ = \"Ana\": ime = 5: PRINT ime$; ime";
+        assert_eq!(run(p), "1234\nAna5\n");
+        // Parameters with long names hide only that name.
+        let p = "sirina = 9: visina = 1\nPRINT povrsina(3, 4); sirina; visina\nDEF FN povrsina(sirina, visina): RETURN sirina * visina: END DEF";
+        assert_eq!(run(p), "1291\n");
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("ovo_je_jedno_vrlo_dugacko_ime = 1"), "name too long");
+        let mut many = String::new();
+        for i in 0..65 {
+            many.push_str(&std::format!("v{} = {}\n", i, i));
+        }
+        assert_eq!(e(&many), "too many names");
+        // A machine loaded again forgets the old program's variables.
+        let mut b = Basic::new("X = 5").unwrap();
+        b.run(&mut Out(String::new())).unwrap();
+        b.load("PRINT X").unwrap();
+        let mut o = Out(String::new());
+        b.run(&mut o).unwrap();
+        assert_eq!(o.0, "0\n");
     }
 }

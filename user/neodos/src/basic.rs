@@ -143,12 +143,12 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     }
     // Both buffers are static, so the program text lives as long as needed.
     let text: &'static str = unsafe { &*(text as *const str) };
-    if let Err(e) = load(text) {
+    // Safe: BUSY keeps anyone else out of the one machine.
+    let b = unsafe { &mut *core::ptr::addr_of_mut!(MACHINE) };
+    if let Err(e) = b.load(text) {
         println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
         return;
     }
-    // Safe: `load` just filled it, and BUSY keeps anyone else out.
-    let b = unsafe { (*core::ptr::addr_of_mut!(MACHINE)).assume_init_mut() };
     unsafe { BUSY = true };
     // Step 261: PRINT_USING and FDEC$ write 1.234,50 in Serbian, DATE$
     // and DAY$ give Serbian words.
@@ -164,16 +164,7 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
 
 /// Step 258: the Neo BASIC machine lives here, not on the stack, which
 /// is left for procedures calling procedures (programs have 64 KiB).
-static mut MACHINE: core::mem::MaybeUninit<neo_basic::Basic<'static>> = core::mem::MaybeUninit::uninit();
+static mut MACHINE: neo_basic::Basic<'static> = neo_basic::Basic::empty();
 static mut BUSY: bool = false;
 /// A one-line program, apart from the shell's own line.
 static mut LINE: [u8; 160] = [0; 160];
-
-/// Builds the machine for `text` in MACHINE; its own frame is gone before
-/// the program runs.
-#[inline(never)]
-fn load(text: &'static str) -> Result<(), neo_basic::Error> {
-    let b = neo_basic::Basic::new(text)?;
-    unsafe { (*core::ptr::addr_of_mut!(MACHINE)).write(b) };
-    Ok(())
-}
