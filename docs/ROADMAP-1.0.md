@@ -10,6 +10,8 @@ The owner asked (29 November 2026): *"Prioritise and apply all the listed OS ins
 
 Everything in groups 1 to 5 is **[lite]**: software for ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept apart.
 
+**Slogan for the whole road** (adopted 18 December 2026): *An OS that grows with you.* It grows with the person (kid, normal and pro profiles in 1.1, the Brain, programs that get new modes) and with the computer (from a Raspberry Pi 5 or an older PC to a workstation). It adds no steps and changes no estimate.
+
 ## Where we are
 
 ```
