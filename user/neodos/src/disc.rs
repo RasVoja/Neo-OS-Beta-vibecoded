@@ -627,7 +627,10 @@ fn mount(shell: &Shell, name: &str) {
         tr("je", "is"),
         v.label(),
         name,
-        tr("Samo za čitanje: DIR CD0:, TYPE CD0:<fajl>, COPY CD0:<fajl> TO <mesto>, EJECT.", "Read only: DIR CD0:, TYPE CD0:<file>, COPY CD0:<file> TO <place>, EJECT.")
+        tr(
+            "Samo za čitanje: DIR CD0:, TYPE CD0:<fajl>, COPY CD0:<fajl> TO <mesto>, EJECT.",
+            "Read only: DIR CD0:, TYPE CD0:<file>, COPY CD0:<file> TO <place>, EJECT."
+        )
     );
 }
 
@@ -674,7 +677,10 @@ pub fn cd0(shell: &Shell, cmd: &str, arg: &str) -> bool {
     }
     let path = &a[4..];
     if mounted().is_empty() {
-        println!("{}", tr("CD0: nije montiran: DISC MOUNT <slika.iso>.", "CD0: is not mounted: DISC MOUNT <image.iso>."));
+        println!(
+            "{}",
+            tr("CD0: nije montiran: DISC MOUNT <slika.iso>.", "CD0: is not mounted: DISC MOUNT <image.iso>.")
+        );
         return true;
     }
     if is("dir") || is("list") || is("ls") {
@@ -727,7 +733,10 @@ fn cd0_copy(shell: &Shell, src: &str, dst: &str) {
         return;
     }
     if mounted().is_empty() {
-        println!("{}", tr("CD0: nije montiran: DISC MOUNT <slika.iso>.", "CD0: is not mounted: DISC MOUNT <image.iso>."));
+        println!(
+            "{}",
+            tr("CD0: nije montiran: DISC MOUNT <slika.iso>.", "CD0: is not mounted: DISC MOUNT <image.iso>.")
+        );
         return;
     }
     let Some(mut f) = open(shell, mounted()) else { return };
@@ -747,11 +756,8 @@ fn cd0_copy(shell: &Shell, src: &str, dst: &str) {
     }
     // Folder as the target: the file keeps its name.
     let mut name = [0u8; 200];
-    let dst = if dst.ends_with('/') || dst.ends_with(':') {
-        join(&mut name, &[dst, e.name()]).unwrap_or(dst)
-    } else {
-        dst
-    };
+    let dst =
+        if dst.ends_with('/') || dst.ends_with(':') { join(&mut name, &[dst, e.name()]).unwrap_or(dst) } else { dst };
     let out = big();
     let n = read_file(&mut f, &l, &e, &mut out[200..200 + ROOM]);
     close(f);

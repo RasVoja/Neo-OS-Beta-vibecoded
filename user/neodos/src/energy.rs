@@ -88,7 +88,7 @@ pub fn command(arg: &str) {
     neo_rt::sleep(wait);
     let Ok((_, e1, t1)) = sample() else { return };
     let dt = t1.saturating_sub(t0).max(1); // hundredths of a second
-    // The counter is 32 bits of units; a wrap shows as going back.
+                                           // The counter is 32 bits of units; a wrap shows as going back.
     let du = if e1 >= e0 { e1 - e0 } else { 0 };
     // Milliwatts: microjoules per hundredth of a second * 100 / 1000.
     let mw = du * 100 / dt / 1000;

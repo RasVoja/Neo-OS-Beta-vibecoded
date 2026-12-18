@@ -179,7 +179,10 @@ pub fn command(shell: &mut Shell, arg: &str) {
         return;
     }
     if arg.eq_ignore_ascii_case("list") || arg.eq_ignore_ascii_case("spisak") {
-        println!("{}", tr("Česte greške koje Neo zna (pogrešno → ispravno):", "Common mistakes Neo knows (wrong → right):"));
+        println!(
+            "{}",
+            tr("Česte greške koje Neo zna (pogrešno → ispravno):", "Common mistakes Neo knows (wrong → right):")
+        );
         for (w, r) in WORDS {
             println!("  {} → {}", w, r);
         }
@@ -213,7 +216,13 @@ pub fn command(shell: &mut Shell, arg: &str) {
             old.push(".old");
             shell.put(old.as_str(), &buf[..len]);
             if shell.put(file, &out[..m]) {
-                println!("{} {} ({} {}.old)", tr("Ispravljeno:", "Fixed:"), file, tr("staro je u", "the old one is"), file);
+                println!(
+                    "{} {} ({} {}.old)",
+                    tr("Ispravljeno:", "Fixed:"),
+                    file,
+                    tr("staro je u", "the old one is"),
+                    file
+                );
             }
         }
     } else {

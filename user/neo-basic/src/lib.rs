@@ -1062,7 +1062,8 @@ pub fn renum(src: &str, start: u32, step: u32, out: &mut [u8]) -> Result<usize, 
     let mut lines = [(0u32, 0usize, 0usize); LINES];
     let count = split_lines(src, &mut lines).map_err(|_| "program too long")?;
     let s = src.as_bytes();
-    let new_of = |old: i64| (0..count).find(|&i| lines[i].0 as i64 == old).map(|i| start as u64 + i as u64 * step as u64);
+    let new_of =
+        |old: i64| (0..count).find(|&i| lines[i].0 as i64 == old).map(|i| start as u64 + i as u64 * step as u64);
     let mut n = 0;
     let mut put = |s: &[u8]| -> Result<(), &'static str> {
         if n + s.len() > out.len() {
@@ -1084,7 +1085,9 @@ pub fn renum(src: &str, start: u32, step: u32, out: &mut [u8]) -> Result<usize, 
             if c == b'"' {
                 quote = !quote;
             }
-            if !quote && (c == b'\'' || kw_at(s, p, end, "REM").is_some() && (p == body || !s[p - 1].is_ascii_alphanumeric())) {
+            if !quote
+                && (c == b'\'' || kw_at(s, p, end, "REM").is_some() && (p == body || !s[p - 1].is_ascii_alphanumeric()))
+            {
                 put(&s[p..end])?;
                 break;
             }
@@ -1467,7 +1470,8 @@ mod tests {
 
     #[test]
     fn renumber() {
-        let p = "5 PRINT \"GOTO 5\"\n7 IF A THEN 30\n9 GOSUB 30 : GOTO 7 ' GOTO 9\nPRINT 1\n30 ON ERROR GOTO 0 : RETURN";
+        let p =
+            "5 PRINT \"GOTO 5\"\n7 IF A THEN 30\n9 GOSUB 30 : GOTO 7 ' GOTO 9\nPRINT 1\n30 ON ERROR GOTO 0 : RETURN";
         let mut out = [0u8; 300];
         let n = renum(p, 100, 10, &mut out).unwrap();
         assert_eq!(

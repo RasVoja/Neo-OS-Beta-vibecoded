@@ -889,7 +889,10 @@ pub fn listing() -> String {
                 let _ = writeln!(text, "Sound: the HD Audio controller is not usable: {}.", e);
             }
             None => {
-                let _ = writeln!(text, "Sound: no HD Audio controller found (USB sound: SOUND shows a USB card when there is one).");
+                let _ = writeln!(
+                    text,
+                    "Sound: no HD Audio controller found (USB sound: SOUND shows a USB card when there is one)."
+                );
             }
         },
     }
@@ -1083,7 +1086,11 @@ pub fn play(tune: Tune) -> String {
         let pcm = tune_pcm(tune, CLIP_RATE);
         let said = crate::usbaudio::play(&pcm, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
         PLAYING.store(false, Ordering::Release);
-        return if said.starts_with("Played") { alloc::format!("{} (USB sound)\n", tune.said().trim_end()) } else { said };
+        return if said.starts_with("Played") {
+            alloc::format!("{} (USB sound)\n", tune.said().trim_end())
+        } else {
+            said
+        };
     }
     let Some(mut h) = taken else {
         PLAYING.store(false, Ordering::Release);

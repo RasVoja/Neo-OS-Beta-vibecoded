@@ -81,7 +81,14 @@ pub fn command(arg: &str) {
     }
     let state = if active() { tr("uključen sada", "on now") } else { tr("isključen sada", "off now") };
     match setting() {
-        Some(Some((x, y))) => println!("{}{} ({} {}-{} h)", tr("Dan bez mreže: ", "Offline day: "), state.as_str(), tr("svaki dan", "every day"), x, y),
+        Some(Some((x, y))) => println!(
+            "{}{} ({} {}-{} h)",
+            tr("Dan bez mreže: ", "Offline day: "),
+            state.as_str(),
+            tr("svaki dan", "every day"),
+            x,
+            y
+        ),
         _ => println!("{}{}", tr("Dan bez mreže: ", "Offline day: "), state.as_str()),
     }
     println!(

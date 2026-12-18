@@ -157,9 +157,7 @@ impl Found {
     /// then 16, 24, 32 bits, at 48 kHz (44.1 kHz if that is all).
     pub fn best(&self) -> Option<Alt> {
         let ok = |a: &&Alt| a.pcm && a.ep != 0 && matches!(a.subslot, 2..=4) && (a.has_48k || a.has_44k);
-        let score = |a: &Alt| {
-            (if a.channels == 2 { 0 } else { 10 }) + a.subslot as u32 + if a.has_48k { 0 } else { 5 }
-        };
+        let score = |a: &Alt| (if a.channels == 2 { 0 } else { 10 }) + a.subslot as u32 + if a.has_48k { 0 } else { 5 };
         self.alts.iter().filter(ok).min_by_key(|a| score(a)).copied()
     }
 }
@@ -412,7 +410,8 @@ pub fn feed(c: &mut Controller) {
         let last = p.queue.is_empty();
         let ioc = p.pushed % 8 == 7 || last;
         let bytes = (frames * frame_bytes) as u32;
-        let trb = p.ring.push(Trb { param: at, status: bytes, control: TRB_ISOCH << 10 | SIA | if ioc { IOC } else { 0 } });
+        let trb =
+            p.ring.push(Trb { param: at, status: bytes, control: TRB_ISOCH << 10 | SIA | if ioc { IOC } else { 0 } });
         p.pushed += 1;
         p.played_ms += p.interval_us as u64;
         if ioc {

@@ -35,7 +35,8 @@ type V = Result<i64, &'static str>;
 impl<'t> Sheet<'t> {
     fn new(text: &'t str) -> Sheet<'t> {
         let first = text.lines().next().unwrap_or("");
-        let sep = if first.matches(';').count() >= first.matches(',').count() && first.contains(';') { ';' } else { ',' };
+        let sep =
+            if first.matches(';').count() >= first.matches(',').count() && first.contains(';') { ';' } else { ',' };
         let mut s = Sheet { text, cells: [[(0, 0); COLS]; ROWS], rows: 0, cols: 0, comma_decimal: sep == ';' };
         let mut at = 0usize;
         for line in text.split_inclusive('\n') {
@@ -364,7 +365,13 @@ pub fn command(shell: &mut Shell, arg: &str) {
             }
         }
         if shell.put(to, &out[..m]) {
-            println!("{} {} ({} {})", tr("Vrednosti zapisane u", "Values written to"), to, s.rows, tr("redova", "rows"));
+            println!(
+                "{} {} ({} {})",
+                tr("Vrednosti zapisane u", "Values written to"),
+                to,
+                s.rows,
+                tr("redova", "rows")
+            );
         }
         return;
     }

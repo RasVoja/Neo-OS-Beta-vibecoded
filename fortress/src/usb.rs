@@ -210,7 +210,10 @@ impl Device {
                     alloc::format!("printer (USB printer class; PRINTERS shows it; interfaces{})", self.interfaces)
                 }
                 Kind::Other if self.audio => {
-                    alloc::format!("USB sound (USB Audio Class, played by Neo: step 689; interfaces{})", self.interfaces)
+                    alloc::format!(
+                        "USB sound (USB Audio Class, played by Neo: step 689; interfaces{})",
+                        self.interfaces
+                    )
                 }
                 Kind::Other if self.is_audio() => {
                     alloc::format!(

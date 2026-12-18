@@ -185,7 +185,10 @@ fn set_mark(n: usize, m: u8) {
     let Some(dir) = store() else {
         println!(
             "{}",
-            tr("TESTER: nema diska ni stika za oznake (DH0:, USB0:).", "TESTER: no disk or stick for the marks (DH0:, USB0:).")
+            tr(
+                "TESTER: nema diska ni stika za oznake (DH0:, USB0:).",
+                "TESTER: no disk or stick for the marks (DH0:, USB0:)."
+            )
         );
         return;
     };

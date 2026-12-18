@@ -91,12 +91,14 @@ mod access;
 mod appspeed;
 mod basic;
 mod bugreport;
+mod calendar;
 mod camera;
 mod clip;
 mod disc;
 mod drawer;
 mod dreamnotes;
 mod eggs;
+mod energy;
 mod envver;
 mod events;
 mod fonts;
@@ -115,18 +117,16 @@ mod lockscreen;
 mod morphos;
 mod nettools;
 mod notes;
+mod offline;
 mod prefs;
 mod printing;
 mod progdocs;
 mod redirect;
-mod calendar;
-mod energy;
-mod offline;
-mod sheet;
-mod spell;
 mod rescue;
 mod scripts;
+mod sheet;
 mod soundcards;
+mod spell;
 mod srdos;
 mod state;
 mod sysmore;
@@ -2329,11 +2329,20 @@ fn goodbye(arg: &str) {
     } else if is(words[0], &["test", "proba"]) && is(words[1], &["welcome", "dobrodoslica", "dobrodošlica"]) {
         // Step 899: Dijana's welcome, as at the desk's start.
         if neo_rt::tell_desk(neo_rt::GOODBYE, 4, 0) {
-            println!("{}", tr("Dijanina dobrodošlica na radnom stolu dve sekunde.", "Dijana's welcome on the desk for two seconds."));
+            println!(
+                "{}",
+                tr(
+                    "Dijanina dobrodošlica na radnom stolu dve sekunde.",
+                    "Dijana's welcome on the desk for two seconds."
+                )
+            );
         }
     } else if is(words[0], &["test", "proba"]) && is(words[1], &["logoff", "odjava"]) {
         if neo_rt::tell_desk(neo_rt::GOODBYE, 5, 0) {
-            println!("{}", tr("Ekran za odjavu na radnom stolu dve sekunde.", "The log off screen on the desk for two seconds."));
+            println!(
+                "{}",
+                tr("Ekran za odjavu na radnom stolu dve sekunde.", "The log off screen on the desk for two seconds.")
+            );
         }
     } else if is(words[0], &["test", "proba"]) {
         let night = is(words[1], &["night", "noc", "noć"]);
@@ -5398,7 +5407,13 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         // `COMMAND ?`: the AmigaDOS template (step 245).
     } else if is("ask") {
         scripts::ask(arg);
-    } else if (is("ntp") || is("trace") || is("traceroute") || is("tracert") || is("nslookup") || is("dns") || is("ping"))
+    } else if (is("ntp")
+        || is("trace")
+        || is("traceroute")
+        || is("tracert")
+        || is("nslookup")
+        || is("dns")
+        || is("ping"))
         && !offline::allow(arg)
     {
         // Step 577: the Offline day keeps the network quiet.
@@ -7759,9 +7774,16 @@ fn grab(arg: &str) {
         println!(
             "{} {}. {}",
             tr("Slike ekrana idu na", "Screen pictures go to"),
-            ["TEMP:", "DH0:t/", "USB0:t/", tr("stik, pa disk, pa TEMP:", "the stick, else the disk, else TEMP:").as_str()]
-                [disk as usize],
-            tr("Win+Shift+P slika, Win+Shift+R snima 60 s (opet: stani).", "Win+Shift+P a picture, Win+Shift+R records 60 s (again: stop).")
+            [
+                "TEMP:",
+                "DH0:t/",
+                "USB0:t/",
+                tr("stik, pa disk, pa TEMP:", "the stick, else the disk, else TEMP:").as_str()
+            ][disk as usize],
+            tr(
+                "Win+Shift+P slika, Win+Shift+R snima 60 s (opet: stani).",
+                "Win+Shift+P a picture, Win+Shift+R records 60 s (again: stop)."
+            )
         );
         return;
     }
