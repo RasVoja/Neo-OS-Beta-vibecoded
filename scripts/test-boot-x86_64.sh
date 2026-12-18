@@ -582,7 +582,7 @@ grabdisk=$(mktemp)
 cp "$disk" "$grabdisk"
 diskfile="$grabdisk"
 diskopt="cache=writethrough"
-input='grab\rrecord 2 5\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
+input='grab temp\rrecord 2 5 temp\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
 boot "neo.shell"
 input=""
 diskfile="$saved_disk"

@@ -643,12 +643,19 @@ fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
         Some(_) => return Err(ERR_DENIED),
         None => return Err(ERR_BAD_HANDLE),
     }
+    // 3: no place named, GRAB TO's choice (or the first that works).
     let to = |w: u64| match w & 3 {
         1 => crate::grab::TO_DISK,
         2 => crate::grab::TO_USB,
+        3 => crate::grab::auto_place(),
         _ => crate::grab::TO_TEMP,
     };
-    let place = to(if op == 0 { plan } else { plan >> 24 });
+    if op == 5 {
+        // GRAB TO <place> (kept in ENVARC:grabto).
+        crate::grab::DEFAULT_TO.store(plan & 3, core::sync::atomic::Ordering::Relaxed);
+        return Ok(plan & 3);
+    }
+    let place = to(if op == 0 || op == 6 { plan } else { plan >> 24 });
     if place == crate::grab::TO_DISK && !crate::virtio_blk::writable() {
         return Err(ERR_DENIED);
     }
@@ -661,8 +668,9 @@ fn grab(handle: u64, op: u64, plan: u64) -> Result<u64, u64> {
         e => disk_error(e),
     };
     match op {
-        0 => crate::grab::grab(to(plan)).map_err(err),
-        1 => crate::grab::start(plan & 0xFF, plan >> 8 & 0xFFFF, to(plan >> 24)).map_err(err),
+        0 => crate::grab::grab(place).map(|n| n | place << 32).map_err(err),
+        6 => crate::grab::grab_bmp(place).map(|n| n | place << 32).map_err(err),
+        1 => crate::grab::start(plan & 0xFF, plan >> 8 & 0xFFFF, place).map_err(err),
         2 => Ok(crate::grab::stop()),
         3 => Ok(crate::grab::status()),
         4 => Ok(crate::grab::elapsed()),

@@ -4253,6 +4253,16 @@ fn set_var(arg: &str) {
             tr("(Win+L ga menja odmah)", "(Win+L switches it at once)")
         );
     }
+    // Where screen pictures go (GRAB TO, Win+Shift+P), back at start.
+    if name.eq_ignore_ascii_case("grabto") {
+        let place = match text.trim().bytes().next().unwrap_or(b'a').to_ascii_lowercase() {
+            b't' => 0,
+            b'd' => 1,
+            b'u' => 2,
+            _ => 3,
+        };
+        let _ = neo_rt::grab(KEYBOARD, 5, place);
+    }
     // The goodbye screens (step 875): GOODBYE ON or OFF.
     if name.eq_ignore_ascii_case("goodbye") {
         neo_rt::tell_desk(neo_rt::GOODBYE, !text.trim().eq_ignore_ascii_case("off") as u64, 0);
@@ -7584,9 +7594,13 @@ fn temp(arg: &str) {
 /// The words of GRAB and RECORD: numbers in order, and DH0 for the disk.
 /// Where GRAB and RECORD write: 0 TEMP:, 1 DH0:t/, 2 USB0:t/ (step 527).
 fn grab_words(arg: &str) -> ([u64; 2], usize, u64) {
-    let (mut nums, mut count, mut disk) = ([0u64; 2], 0, 0);
+    // No place named: GRAB TO's choice, or the first of USB0:, DH0:,
+    // TEMP: that can be written (the owner, 18 December 2026).
+    let (mut nums, mut count, mut disk) = ([0u64; 2], 0, 3);
     for w in arg.split(' ').filter(|w| !w.is_empty()) {
-        if w.trim_end_matches(':').eq_ignore_ascii_case("dh0") {
+        if w.trim_end_matches(':').eq_ignore_ascii_case("temp") || w.eq_ignore_ascii_case("t:") {
+            disk = 0;
+        } else if w.trim_end_matches(':').eq_ignore_ascii_case("dh0") {
             disk = 1;
         } else if w.trim_end_matches(':').eq_ignore_ascii_case("usb0") {
             disk = 2;
@@ -7620,14 +7634,45 @@ fn grab_error(e: Error, disk: u64) {
     }
 }
 
-/// GRAB [DH0]: one picture of the screen (step 520).
+/// GRAB [BMP] [TEMP|DH0|USB0]: one picture of the screen (step 520);
+/// GRAB TO <place> keeps where pictures go (also Win+Shift+P).
 fn grab(arg: &str) {
     sweep_temp(false);
+    let first = arg.split(' ').next().unwrap_or("");
+    if first.eq_ignore_ascii_case("to") || first.eq_ignore_ascii_case("u") {
+        let (_, _, disk) = grab_words(&arg[first.len()..]);
+        let _ = neo_rt::grab(KEYBOARD, 5, disk);
+        let name = ["temp", "dh0", "usb0", "auto"][disk as usize];
+        let mut line = [0u8; 40];
+        let n = {
+            let s = b"save grabto ";
+            line[..s.len()].copy_from_slice(s);
+            line[s.len()..s.len() + name.len()].copy_from_slice(name.as_bytes());
+            s.len() + name.len()
+        };
+        setenv(core::str::from_utf8(&line[..n]).unwrap_or(""));
+        println!(
+            "{} {}. {}",
+            tr("Slike ekrana idu na", "Screen pictures go to"),
+            ["TEMP:", "DH0:t/", "USB0:t/", tr("stik, pa disk, pa TEMP:", "the stick, else the disk, else TEMP:").as_str()]
+                [disk as usize],
+            tr("Win+Shift+P slika, Win+Shift+R snima 60 s (opet: stani).", "Win+Shift+P a picture, Win+Shift+R records 60 s (again: stop).")
+        );
+        return;
+    }
     let (_, _, disk) = grab_words(arg);
-    match neo_rt::grab(KEYBOARD, neo_rt::GRAB_PICTURE, disk) {
+    let bmp = arg.split(' ').any(|w| w.eq_ignore_ascii_case("bmp"));
+    let op = if bmp { 6 } else { neo_rt::GRAB_PICTURE };
+    match neo_rt::grab(KEYBOARD, op, disk) {
         Ok(n) => {
-            let place = ["TEMP:", "DH0:t/", "USB0:t/"][disk as usize];
-            println!("{} {}grab-{:03}.qoi", tr("Ekran je snimljen u", "The screen is in"), place, n);
+            let place = ["TEMP:", "DH0:t/", "USB0:t/"][(n >> 32) as usize % 3];
+            println!(
+                "{} {}grab-{:03}.{}",
+                tr("Ekran je snimljen u", "The screen is in"),
+                place,
+                n & 0xFFFF_FFFF,
+                if bmp { "bmp" } else { "qoi" }
+            );
         }
         Err(e) => grab_error(e, disk),
     }
@@ -7679,7 +7724,7 @@ fn record(arg: &str) {
     let plan = fps | seconds << 8 | disk << 24;
     match neo_rt::grab(KEYBOARD, neo_rt::GRAB_RECORD, plan) {
         Ok(take) => {
-            let place = ["TEMP:", "DH0:t/", "USB0:t/"][disk as usize];
+            let place = ["TEMP:", "DH0:t/", "USB0:t/", "USB0:t/ | DH0:t/ | TEMP:"][disk as usize];
             println!(
                 "Recording {} s, {} pictures a second, into {}rec-{:02}-NNNN.qoi. RECORD STOP ends it sooner.",
                 seconds, fps, place, take

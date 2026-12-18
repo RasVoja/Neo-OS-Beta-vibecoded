@@ -8,6 +8,13 @@
 //!   task; the marks are kept in DH0:tester/marks.
 //! - `TESTER EXPORT`: the list with the marks as one Markdown file,
 //!   DH0:tester/results.md (or USB0: when a stick is there), no Word needed.
+//! - `TESTER NOTE <n> <text>` (and a note after PASS, FAIL or SKIP): what
+//!   you saw, kept in tester/notes beside the marks (step 691, second part).
+//! - `TESTER GO [n]` (SR `TESTER KRENI`): the tasks one by one: read it,
+//!   press P, F (N), S or Enter, type a comment; at the end the results go
+//!   to the stick by themselves.
+//! - `TESTER EXPORT` writes tester-results.txt (plain text, opens on any
+//!   phone or PC) and tester-results.md, on the stick when one is in.
 //! - `TESTER REPORT <text>`: one bug report file with the build, the marks
 //!   and the end of the boot log, on the stick or DH0:.
 //!
@@ -22,6 +29,9 @@ use neo_rt::println;
 
 const GITHUB: &str = "https://github.com/RasVoja/Neo-OS-Beta-vibecoded/issues";
 const MARKS: &str = "tester/marks";
+const NOTES: &str = "tester/notes";
+const NOTES_LEN: usize = 8 * 1024;
+static mut NOTE_BUF: [u8; NOTES_LEN] = [0; NOTES_LEN];
 const MOST: usize = 64;
 const TEXT_LEN: usize = 32 * 1024;
 static mut TASKS: [u8; TEXT_LEN] = [0; TEXT_LEN];
@@ -45,10 +55,78 @@ fn task_lines(text: &str) -> impl Iterator<Item = (usize, &str)> {
     })
 }
 
+/// Where marks and notes are kept: DH0: (an installed Neo), else the
+/// stick (a Neo started from the stick keeps them there).
+fn store() -> Option<neo_rt::Handle> {
+    if writable(VOLUMES[DH0].1) {
+        Some(VOLUMES[DH0].1)
+    } else if writable(VOLUMES[4].1) {
+        Some(VOLUMES[4].1)
+    } else {
+        None
+    }
+}
+
+/// The notes file: "<n>|<text>" lines.
+fn notes() -> &'static str {
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(NOTE_BUF) };
+    let n = store().map_or(0, |d| crate::envver::read_small(d, NOTES, buf));
+    core::str::from_utf8(&buf[..n]).unwrap_or("")
+}
+
+fn note_of(all: &str, n: usize) -> &str {
+    all.lines()
+        .filter_map(|l| l.split_once('|'))
+        .find(|(k, _)| k.trim().parse::<usize>().ok() == Some(n))
+        .map_or("", |(_, t)| t)
+}
+
+fn set_note(n: usize, text: &str) {
+    let Some(dir) = store() else { return };
+    let old = notes();
+    let mut out = [0u8; NOTES_LEN];
+    let mut k = 0;
+    let mut add = |b: &[u8], k: &mut usize| {
+        let m = b.len().min(NOTES_LEN - *k);
+        out[*k..*k + m].copy_from_slice(&b[..m]);
+        *k += m;
+    };
+    for l in old.lines() {
+        let own = l.split_once('|').is_some_and(|(x, _)| x.trim().parse::<usize>().ok() == Some(n));
+        if !own && !l.is_empty() {
+            add(l.as_bytes(), &mut k);
+            add(b"\n", &mut k);
+        }
+    }
+    let text = text.trim();
+    if !text.is_empty() {
+        let mut num = [0u8; 8];
+        let mut w = Buf { out: &mut num, n: 0 };
+        let _ = core::fmt::Write::write_fmt(&mut w, format_args!("{}|", n));
+        let used = w.n;
+        add(&num[..used], &mut k);
+        add(text.replace_bars().as_bytes(), &mut k);
+        add(b"\n", &mut k);
+    }
+    if put(dir, NOTES, &out[..k]) && !text.is_empty() {
+        println!("{} {}: {}", tr("Komentar uz", "Note for"), n, text);
+    }
+}
+
+trait Bars {
+    fn replace_bars(&self) -> &str;
+}
+impl Bars for str {
+    /// A note is one line; a `|` in it would split the table.
+    fn replace_bars(&self) -> &str {
+        self.split('|').next().unwrap_or("")
+    }
+}
+
 fn marks() -> [u8; MOST] {
     let mut m = [b' '; MOST];
     let mut buf = [0u8; MOST];
-    let n = crate::envver::read_small(VOLUMES[DH0].1, MARKS, &mut buf);
+    let n = store().map_or(0, |d| crate::envver::read_small(d, MARKS, &mut buf));
     m[..n].copy_from_slice(&buf[..n]);
     m
 }
@@ -104,14 +182,17 @@ fn set_mark(n: usize, m: u8) {
         println!("TESTER: 1..{}", MOST);
         return;
     }
-    if !writable(VOLUMES[DH0].1) {
-        println!("{}", tr("TESTER: nema diska za oznake (DH0:).", "TESTER: no disk for the marks (DH0:)."));
+    let Some(dir) = store() else {
+        println!(
+            "{}",
+            tr("TESTER: nema diska ni stika za oznake (DH0:, USB0:).", "TESTER: no disk or stick for the marks (DH0:, USB0:).")
+        );
         return;
-    }
+    };
     let mut all = marks();
     all[n - 1] = m;
     let len = all.iter().rposition(|&c| c != b' ').map_or(0, |i| i + 1);
-    if put(VOLUMES[DH0].1, MARKS, &all[..len]) {
+    if put(dir, MARKS, &all[..len]) {
         println!("{} {}: {}", tr("Zadatak", "Task"), n, mark_word(m));
     }
 }
@@ -145,19 +226,154 @@ fn markdown(out: &mut [u8], note: &str) -> usize {
     if !note.is_empty() {
         let _ = writeln!(w, "{}: {}\n", tr("Prijava", "Report"), note);
     }
+    let all_notes = notes();
     let _ = writeln!(
         w,
-        "| # | {} | {} | {} |\n|---|---|---|---|",
+        "| # | {} | {} | {} | {} |\n|---|---|---|---|---|",
         tr("Probaj", "Try"),
         tr("Očekuj", "Expect"),
-        tr("Oznaka", "Mark")
+        tr("Oznaka", "Mark"),
+        tr("Komentar", "Note")
     );
     for (n, rest) in task_lines(text) {
         let (try_, expect) = rest.split_once('|').unwrap_or((rest, ""));
         let mark = if n >= 1 && n <= MOST { m[n - 1] } else { b' ' };
-        let _ = writeln!(w, "| {} | {} | {} | {} |", n, try_.trim(), expect.trim(), mark_word(mark));
+        let _ = writeln!(
+            w,
+            "| {} | {} | {} | {} | {} |",
+            n,
+            try_.trim(),
+            expect.trim(),
+            mark_word(mark),
+            note_of(all_notes, n)
+        );
     }
     w.n
+}
+
+/// The same as plain text (any phone or PC opens it).
+fn plain(out: &mut [u8]) -> usize {
+    use core::fmt::Write;
+    let text = tasks();
+    let m = marks();
+    let build = build_line();
+    let all_notes = notes();
+    let mut w = Buf { out, n: 0 };
+    let title = text.lines().find(|l| l.starts_with('#')).unwrap_or("# Neo Boing Platinum OS");
+    let _ = write!(w, "{}\n{}\n\n", title.trim_start_matches('#').trim(), text_of(&build));
+    let (mut p, mut f, mut s, mut open) = (0, 0, 0, 0);
+    for (n, rest) in task_lines(text) {
+        let (try_, expect) = rest.split_once('|').unwrap_or((rest, ""));
+        let mark = if n >= 1 && n <= MOST { m[n - 1] } else { b' ' };
+        match mark {
+            b'P' => p += 1,
+            b'F' => f += 1,
+            b'S' => s += 1,
+            _ => open += 1,
+        }
+        let _ = write!(
+            w,
+            "{}. [{}] {}\n   {}: {}\n",
+            n,
+            mark_word(mark),
+            try_.trim(),
+            tr("Očekuj", "Expect"),
+            expect.trim()
+        );
+        let note = note_of(all_notes, n);
+        if !note.is_empty() {
+            let _ = write!(w, "   {}: {}\n", tr("Komentar", "Note"), note);
+        }
+    }
+    let _ = write!(
+        w,
+        "\n{}: {} {}, {} {}, {} {}, {} {}\n",
+        tr("Ukupno", "Total"),
+        p,
+        tr("prošlo", "passed"),
+        f,
+        tr("nije prošlo", "failed"),
+        s,
+        tr("preskočeno", "skipped"),
+        open,
+        tr("otvoreno", "open")
+    );
+    w.n
+}
+
+/// Writes tester-results.txt and .md to the stick (or DH0:).
+fn export() {
+    let Some((dir, vol)) = target() else {
+        println!("{}", tr("TESTER: nema stika ni diska za upis.", "TESTER: no stick or disk to write to."));
+        return;
+    };
+    let body = unsafe { &mut *core::ptr::addr_of_mut!(TASKS) };
+    let mut tmp = [0u8; 16 * 1024];
+    for (name, md) in [("tester-results.txt", false), ("tester-results.md", true)] {
+        let n = if md { markdown(&mut tmp, "") } else { plain(&mut tmp) };
+        body[..n].copy_from_slice(&tmp[..n]);
+        if put(dir, name, &body[..n]) {
+            println!("{} {}{} ({} B)", tr("Upisano", "Written to"), vol, name, n);
+        } else {
+            println!("{} {}{}", tr("TESTER: upis nije uspeo:", "TESTER: could not write"), vol, name);
+        }
+    }
+}
+
+/// TESTER GO [n]: the tasks one at a time, a key and a comment each.
+fn go(from: usize) {
+    let text = tasks();
+    // Copy: tasks() and notes() share buffers with what is written.
+    let mut copy = [0u8; 16 * 1024];
+    let k = text.len().min(copy.len());
+    copy[..k].copy_from_slice(&text.as_bytes()[..k]);
+    let text = core::str::from_utf8(&copy[..k]).unwrap_or("");
+    let total = task_lines(text).count();
+    if total == 0 {
+        println!("{}", tr("Na ovom ISO-u nema liste zadataka.", "This ISO has no task list."));
+        return;
+    }
+    println!(
+        "{}",
+        tr(
+            "Zadatak po zadatak: P prošlo, N nije, S preskoči, Enter sledeći, K kraj. Posle oznake upiši komentar (Enter: bez).",
+            "One task at a time: P passed, F failed, S skip, Enter next, Q quit. After a mark type a comment (Enter: none)."
+        )
+    );
+    for (n, rest) in task_lines(text) {
+        let m = marks();
+        let mark = if n >= 1 && n <= MOST { m[n - 1] } else { b' ' };
+        if n < from || (from == 0 && mark != b' ') {
+            continue;
+        }
+        let (try_, expect) = rest.split_once('|').unwrap_or((rest, ""));
+        println!("");
+        println!("{} {}/{}  [{}]", tr("Zadatak", "Task"), n, total, mark_word(mark));
+        println!("  {}: {}", tr("Probaj", "Try"), try_.trim());
+        println!("  {}: {}", tr("Očekuj", "Expect"), expect.trim());
+        let mut line = [0u8; crate::LINE_MAX];
+        let Some(key) = crate::morphos::ask_line(&mut line) else { break };
+        let key = key.trim().chars().next().map(|c| c.to_ascii_lowercase());
+        let m = match key {
+            None => continue,
+            Some('q') | Some('k') => break,
+            Some('p') => b'P',
+            Some('f') | Some('n') => b'F',
+            Some('s') => b'S',
+            Some(_) => continue,
+        };
+        set_mark(n, m);
+        println!("{}", tr("Komentar (Enter: bez):", "Comment (Enter: none):"));
+        let mut line = [0u8; crate::LINE_MAX];
+        if let Some(c) = crate::morphos::ask_line(&mut line) {
+            let mut keep = [0u8; crate::LINE_MAX];
+            let c = c.trim();
+            keep[..c.len()].copy_from_slice(c.as_bytes());
+            set_note(n, core::str::from_utf8(&keep[..c.len()]).unwrap_or(""));
+        }
+    }
+    println!("");
+    export();
 }
 
 /// TESTER [TASKS | PASS n | FAIL n | SKIP n | EXPORT | REPORT text].
@@ -175,8 +391,8 @@ pub fn command(arg: &str) {
             println!(
                 "  {}",
                 tr(
-                    "TESTER PASS|FAIL|SKIP <n> označava, TESTER EXPORT piše Markdown, TESTER REPORT <tekst> piše prijavu greške.",
-                    "TESTER PASS|FAIL|SKIP <n> marks, TESTER EXPORT writes Markdown, TESTER REPORT <text> writes a bug report."
+                    "TESTER KRENI: zadatak po zadatak sa komentarom. TESTER PASS|FAIL|SKIP <n> [komentar], TESTER EXPORT piše TXT i MD na stik, TESTER REPORT <tekst> piše prijavu greške.",
+                    "TESTER GO: task by task with a comment. TESTER PASS|FAIL|SKIP <n> [note], TESTER EXPORT writes TXT and MD to the stick, TESTER REPORT <text> writes a bug report."
                 )
             );
             println!("  GitHub: {}", GITHUB);
@@ -197,11 +413,31 @@ pub fn command(arg: &str) {
                 println!("{}", tr("Na ovom ISO-u nema liste zadataka.", "This ISO has no task list."));
             }
         }
-        "pass" | "proslo" | "prošlo" => set_mark(num(), b'P'),
-        "fail" | "nije" => set_mark(num(), b'F'),
-        "skip" | "preskoci" | "preskoči" => set_mark(num(), b'S'),
-        "export" | "izvoz" | "report" | "prijava" => {
-            let report = !first.eq_ignore_ascii_case("export") && !first.eq_ignore_ascii_case("izvoz");
+        "pass" | "proslo" | "prošlo" | "fail" | "nije" | "skip" | "preskoci" | "preskoči" => {
+            let m = match first.as_bytes()[0].to_ascii_lowercase() {
+                b'p' if !first.eq_ignore_ascii_case("preskoci") && !first.eq_ignore_ascii_case("preskoči") => b'P',
+                b'f' | b'n' => b'F',
+                _ => b'S',
+            };
+            set_mark(num(), m);
+            // The rest after the number is the note.
+            let note = rest.trim().split_once(' ').map_or("", |(_, t)| t.trim());
+            if !note.is_empty() {
+                set_note(num(), note);
+            }
+        }
+        "note" | "komentar" => {
+            let note = rest.trim().split_once(' ').map_or("", |(_, t)| t.trim());
+            if num() == 0 || note.is_empty() {
+                println!("TESTER NOTE <n> <{}>", tr("tekst", "text"));
+            } else {
+                set_note(num(), note);
+            }
+        }
+        "go" | "kreni" => go(num()),
+        "export" | "izvoz" => export(),
+        "report" | "prijava" => {
+            let report = true;
             let Some((dir, vol)) = target() else {
                 println!("{}", tr("TESTER: nema stika ni diska za upis.", "TESTER: no stick or disk to write to."));
                 return;
@@ -248,6 +484,9 @@ pub fn command(arg: &str) {
                 println!("{} {}{}", tr("TESTER: upis nije uspeo:", "TESTER: could not write"), vol, name);
             }
         }
-        _ => println!("TESTER [TASKS | PASS <n> | FAIL <n> | SKIP <n> | EXPORT | REPORT <{}>]", tr("tekst", "text")),
+        _ => println!(
+            "TESTER [GO [n] | TASKS | PASS|FAIL|SKIP <n> [note] | NOTE <n> <text> | EXPORT | REPORT <{}>]",
+            tr("tekst", "text")
+        ),
     }
 }

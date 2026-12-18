@@ -5905,6 +5905,22 @@ fn neo_main() -> i64 {
                     dog.say("Napiši belešku i Enter.", "Type the note and press Enter.");
                     add(union(dog_at(), bubble_at()));
                 }
+                // Win+Shift+P and Win+Shift+R: where the picture or take went.
+                neo_rt::DESK_KEY if m.a0 == 0x1B => {
+                    let (to, what) = (m.a1 & 3, m.a1 >> 2 & 3);
+                    let (sr, en) = match (what, to) {
+                        (3, _) => ("Snimak nije uspeo (GRAB kaže zašto).", "The grab failed (GRAB says why)."),
+                        (2, _) => ("Snimanje ekrana je stalo.", "Screen recording stopped."),
+                        (1, 2) => ("Snimam ekran na stik, 60 s.", "Recording the screen to the stick, 60 s."),
+                        (1, 1) => ("Snimam ekran na disk, 60 s.", "Recording the screen to the disk, 60 s."),
+                        (1, _) => ("Snimam ekran u TEMP:, 60 s.", "Recording the screen into TEMP:, 60 s."),
+                        (_, 2) => ("Slika ekrana je na stiku (USB0:t/).", "The picture is on the stick (USB0:t/)."),
+                        (_, 1) => ("Slika ekrana je na disku (DH0:t/).", "The picture is on the disk (DH0:t/)."),
+                        _ => ("Slika ekrana je u TEMP:.", "The picture is in TEMP:."),
+                    };
+                    dog.say(sr, en);
+                    add(union(dog_at(), bubble_at()));
+                }
                 // The lock screen (step 768): the kernel's messages.
                 neo_rt::DESK_KEY if m.a0 == 0x1D => {
                     if lock_message(m.a1) {
