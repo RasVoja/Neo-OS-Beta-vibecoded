@@ -6577,7 +6577,11 @@ fn neo_main() -> i64 {
             if let Ok(f) = neo_rt::open(VOLUMES[1].1, USER_STARTUP) {
                 let _ = neo_rt::close(f);
                 println!("Running {}:{}", VOLUMES[1].0, USER_STARTUP);
+                // Step 235: STARTUP LIST shows how long each line took.
+                scripts::time_lines(true);
                 shell.execute("dh0:s/user-startup", &hist, 0);
+                scripts::time_lines(false);
+                sysmore::save_startup_times();
                 set_start(START_USER);
             }
         }

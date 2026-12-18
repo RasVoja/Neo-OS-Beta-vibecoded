@@ -2460,6 +2460,18 @@ expect "^zdravo Ana$"
 expect "^c1-10$"
 expect "^#1 in   ram:u  at 0 of 2$"
 
+# Step 235: the start times each user-startup line; STARTUP LIST shows it.
+fresh_disk
+input='startup add echo hej\rendcli\r'
+boot "neo.shell"
+input='startup list\rendcli\r'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "STARTUP seconds: exit status $status, expected 33"
+expect "^hej"
+expect "^    1 echo hej (0\.[0-9][0-9] s)"
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

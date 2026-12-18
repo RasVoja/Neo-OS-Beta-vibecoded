@@ -360,6 +360,34 @@ pub fn load() -> usize {
 /// The return code of the last command (0 good, 5 WARN, 10 ERROR, 20 FAIL).
 static mut RC: u32 = 0;
 
+/// Step 235: while the start runs DH0:s/user-startup, how long each of its
+/// lines took, in milliseconds (index: the line, from 0; u32::MAX for a
+/// line that did not run).
+static mut LINE_MS: [u32; 64] = [u32::MAX; 64];
+static mut TIMING: bool = false;
+
+/// Step 235: turns the timing of script lines on (the start's
+/// user-startup) or off, and forgets the old times when turned on.
+pub fn time_lines(on: bool) {
+    // Safe: Neo DOS has one thread; only scripts::run reads these.
+    unsafe {
+        TIMING = on;
+        if on {
+            LINE_MS = [u32::MAX; 64];
+        }
+    }
+}
+
+/// The times of the last timed script: milliseconds per line.
+pub fn line_times() -> [u32; 64] {
+    unsafe { LINE_MS }
+}
+
+/// Milliseconds since boot, from the timer's ticks.
+fn now_ms() -> u64 {
+    neo_rt::stats().map_or(0, |s| s.ticks * 1000 / s.hz.max(1))
+}
+
 pub fn set_rc(rc: u32) {
     unsafe { RC = rc };
 }
@@ -525,7 +553,13 @@ pub fn run(shell: &mut Shell, hist: &History, script: &str) -> Option<i64> {
             ask(rest);
             continue;
         }
-        if let Some(code) = crate::command(shell, hist, line, 1) {
+        let timing = unsafe { TIMING };
+        let t0 = if timing { now_ms() } else { 0 };
+        let ended = crate::command(shell, hist, line, 1);
+        if timing && k - 1 < 64 {
+            unsafe { LINE_MS[k - 1] = (now_ms() - t0).min(u32::MAX as u64 - 1) as u32 };
+        }
+        if let Some(code) = ended {
             return Some(code);
         }
         if rc() >= failat {

@@ -4081,3 +4081,14 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: file facts (`FTYP`, `FDAT`...), direct access (`BGET`, `BPUT`, `GET`, `PUT`, `TRUNCATE`), default folders, wildcard care, the copy family, `FSERVE` (B21 to B27).
 - Tested: host tests in `user/neo-basic` (9: FOP functions with a full channel table, FTEST, FPOS, CHANNELS in English and Serbian, typed INPUT and its error); boot test (x86_64): a new block types an answer to INPUT and runs FOP_IN, FTEST and CHANNELS on a RAM: file. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 40 h.
+
+## Seconds per start-up line (18 December 2026, step 235)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 235 | The start times each line of DH0:s/user-startup (timer ticks, in milliseconds) and keeps the times in DH0:s/user-startup.times; `STARTUP LIST` shows them as `(0.25 s)` after each line | `user/neodos/src/scripts.rs`, `user/neodos/src/sysmore.rs`, `user/neodos/src/main.rs` |
+
+- Decided (unattended): the times live in a file next to user-startup, written at every start that runs it (nothing is written when DH0: is read only); lines that are off or did not run show no time.
+- Not done: start later, history (the rest of 235); times for S:Startup-Sequence.
+- Tested: boot test (x86_64): a new block adds a line with STARTUP ADD, starts again, and STARTUP LIST shows its seconds. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 20 h.

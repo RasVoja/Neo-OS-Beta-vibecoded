@@ -34,7 +34,7 @@ After step 232 ([INSTALLER.md](INSTALLER.md)):
 | 234 | Boot menu: hold-key check in the splash, safe start, verbose start, the previous system, *last time it worked* |
 | 757 | The Neo loader's start menu like GRUB: a list with a bar, arrows, Enter, a count, a default entry, Windows and the UEFI settings as entries (done 16 December 2026, see below) |
 | 806 | The start menu in the Neo look: Dijana's logo, Neo colours, entries in English and Serbian, the count as a bar; C switches to the classic menu (done 16 December 2026, see below) |
-| 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
+| 235 | Neo Startup Editor: `S:Startup-Sequence` and `S:User-Startup`, seconds per line, on and off, start later, history **First part coded (17 December 2026), REAL-PC-TEST 4by. Seconds per line coded (18 December 2026).** |
 | 236 | Stack & Tile in the compositor and Neo Kit, groups saved with Projects |
 | 237 | Font service: FreeType and HarfBuzz settings for Neo Kit and the Linux box, Serbian `locl` forms |
 | 238 | A screen of its own: the screen request in Neo Kit, used by Arcade and NeoFilm, with screen drag |
