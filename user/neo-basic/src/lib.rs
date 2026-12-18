@@ -83,6 +83,10 @@ struct Chan {
 
 const STR_MAX: usize = 80;
 const LINES: usize = 200;
+/// Step 258: how deep procedures may call procedures.
+const CALLS: usize = 8;
+/// Step 258: what an END inside a procedure turns into on its way out.
+const ENDED: &str = "END";
 /// Statements a run may take (so a loop that never ends stops).
 pub const STEPS: u32 = 200_000;
 
@@ -173,6 +177,14 @@ pub struct Basic<'p> {
     nloop: usize,
     /// Step 258: SELect ON clauses running (how many are open).
     selects: usize,
+    /// Step 258: procedure and function calls: how deep, and for each
+    /// call the GOSUB, saved-variable, FOR, loop and SELECT depths at its
+    /// start.
+    depth: usize,
+    calls: [(usize, usize, usize, usize, usize); CALLS],
+    /// Variables a call's parameters and LOCAL hide, to give back.
+    saved: [(usize, bool, Val); 32],
+    nsaved: usize,
     nsub: usize,
     pub steps: u32,
     /// Step 259: ON ERROR GOTO's line index, the last error's number and
@@ -207,6 +219,10 @@ impl<'p> Basic<'p> {
             loops: [(0, 0, 0, 0); 8],
             nloop: 0,
             selects: 0,
+            depth: 0,
+            calls: [(0, 0, 0, 0, 0); CALLS],
+            saved: [(0, false, Val::Num(0)); 32],
+            nsaved: 0,
             nsub: 0,
             steps: 0,
             on_error: None,
@@ -259,8 +275,13 @@ impl<'p> Basic<'p> {
 
     /// Runs the program to its end.
     pub fn run(&mut self, host: &mut dyn Host) -> Result<(), Error> {
-        let mut li = 0;
-        let mut pos = if self.count > 0 { self.lines[0].1 } else { 0 };
+        let pos = if self.count > 0 { self.lines[0].1 } else { 0 };
+        self.exec(host, 0, pos).map(|_| ())
+    }
+
+    /// Runs statements from (`li`, `pos`) until the program ends, or, in
+    /// a procedure, until it returns (with its value, for a function).
+    fn exec(&mut self, host: &mut dyn Host, mut li: usize, mut pos: usize) -> Result<Option<Val>, Error> {
         while li < self.count {
             self.steps += 1;
             if self.steps > STEPS {
@@ -284,10 +305,14 @@ impl<'p> Basic<'p> {
                     li = l;
                     pos = p;
                 }
-                Ok(Flow::End) => return Ok(()),
+                Ok(Flow::End) if self.depth > 0 => return Err(Error { what: ENDED, line: 0 }),
+                Ok(Flow::End) => return Ok(None),
+                Ok(Flow::Back(v)) => return Ok(v),
+                Err(ENDED) if self.depth == 0 => return Ok(None),
                 // Step 259: ON ERROR GOTO catches it (not inside its own
-                // handler, as in BBC BASIC and QL's WHEN ERRor).
-                Err(what) if self.on_error.is_some() && !self.in_handler => {
+                // handler, as in BBC BASIC and QL's WHEN ERRor; and not
+                // inside a procedure, whose caller's line gets the error).
+                Err(what) if self.on_error.is_some() && !self.in_handler && self.depth == 0 && what != ENDED => {
                     let h = self.on_error.unwrap_or(0);
                     self.err = (err_number(what), self.lines[li].0);
                     self.err_at = (li, pos);
@@ -298,7 +323,7 @@ impl<'p> Basic<'p> {
                 Err(what) => return Err(Error { what, line: self.lines[li].0 }),
             }
         }
-        Ok(())
+        Ok(None)
     }
 
     fn ws(&self, mut p: usize, end: usize) -> usize {
@@ -345,22 +370,7 @@ impl<'p> Basic<'p> {
             // Step 260: PRINT #3, ... writes to a channel.
             let q = self.ws(p, end);
             if q < end && self.src[q] == b'#' {
-                let (c, q) = self.channel(host, q, end)?;
-                if self.chans[c].mode != 2 {
-                    return Err("channel not open");
-                }
-                let q = self.ws(q, end);
-                let q = if q < end && (self.src[q] == b',' || self.src[q] == b';') { q + 1 } else { q };
-                let path = self.chans[c].path;
-                let mut out = FileOut { host, path: path.as_str(), buf: [0; 256], n: 0, written: 0, err: 0 };
-                let r = self.print(&mut out, q, end);
-                out.flush();
-                let (written, err) = (out.written, out.err);
-                self.chans[c].size += written;
-                if err < 0 {
-                    return Err(file_err(err));
-                }
-                return r.map(Flow::Next);
+                return self.print_channel(host, q, end).map(Flow::Next);
             }
             return self.print(host, p, end).map(Flow::Next);
         }
@@ -404,7 +414,17 @@ impl<'p> Basic<'p> {
             self.nsub += 1;
             return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
         }
-        if let Some(_p) = self.kw(p, end, "RETURN") {
+        if let Some(q) = self.kw(p, end, "RETURN") {
+            // Step 258: in a procedure (and not in a GOSUB of its own),
+            // RETURN leaves it; a function's RETURN gives its value.
+            if self.depth > 0 && self.nsub == self.calls[self.depth - 1].0 {
+                let w = self.ws(q, end);
+                if w >= end || self.src[w] == b':' {
+                    return Ok(Flow::Back(None));
+                }
+                let (v, _) = self.expr(host, w, end)?;
+                return Ok(Flow::Back(Some(v)));
+            }
             if self.nsub == 0 {
                 return Err("RETURN without GOSUB");
             }
@@ -448,6 +468,10 @@ impl<'p> Basic<'p> {
         }
         if let Some(r) = self.blocks(host, li, p, end) {
             return r;
+        }
+        // Step 258: END DEFINE (and its other spellings) is not END.
+        if self.def_end(self.ws(p, end), end).is_some() {
+            return Ok(if self.depth > 0 { Flow::Back(None) } else { Flow::Next(end) });
         }
         if self.kw(p, end, "END").is_some() || self.kw(p, end, "STOP").is_some() {
             return Ok(Flow::End);
@@ -519,6 +543,9 @@ impl<'p> Basic<'p> {
         if let Some(r) = self.files(host, p, end) {
             return r.map(Flow::Next);
         }
+        if let Some(r) = self.procs(host, li, p, end) {
+            return r;
+        }
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
         let p = self.ws(p, end);
@@ -577,6 +604,28 @@ impl<'p> Basic<'p> {
     /// More values than fields start the template again; fewer stop the
     /// line at the first field left without one. Ends the line unless
     /// the statement ends with `;`.
+    /// Step 260: `PRINT #n, ...`: what PRINT would show, into the file.
+    #[inline(never)]
+    fn print_channel(&mut self, host: &mut dyn Host, q: usize, end: usize) -> R<usize> {
+        let (c, q) = self.channel(host, q, end)?;
+        if self.chans[c].mode != 2 {
+            return Err("channel not open");
+        }
+        let q = self.ws(q, end);
+        let q = if q < end && (self.src[q] == b',' || self.src[q] == b';') { q + 1 } else { q };
+        let path = self.chans[c].path;
+        let mut out = FileOut { host, path: path.as_str(), buf: [0; 256], n: 0, written: 0, err: 0 };
+        let r = self.print(&mut out, q, end);
+        out.flush();
+        let (written, err) = (out.written, out.err);
+        self.chans[c].size += written;
+        if err < 0 {
+            return Err(file_err(err));
+        }
+        r
+    }
+
+    #[inline(never)]
     fn print_using(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
         let (t, mut p) = self.expr(host, p, end)?;
         let Val::Str(tpl) = t else { return Err("type mismatch") };
@@ -607,6 +656,262 @@ impl<'p> Basic<'p> {
             host.print("\n");
         }
         Ok(p)
+    }
+
+    /// A name: letters, digits and `_` (and a `$` at its end), as bytes.
+    fn word(&self, p: usize, end: usize) -> (&'p [u8], usize) {
+        let p = self.ws(p, end);
+        let mut q = p;
+        while q < end && (self.src[q].is_ascii_alphanumeric() || self.src[q] == b'_') {
+            q += 1;
+        }
+        if q > p && q < end && self.src[q] == b'$' {
+            q += 1;
+        }
+        let src: &'p [u8] = self.src;
+        (&src[p..q], q)
+    }
+
+    /// Step 258: the words that start a definition, and whether it is a
+    /// function: `DEFINE PROCEDURE`, `DEFINE FUNCTION`, `DEF PROC`, `DEF FN`,
+    /// `DEFPROC`, `DEFFN`. The position after them.
+    fn def_head(&self, p: usize, end: usize) -> Option<(bool, usize)> {
+        if let Some(q) = self.kw(p, end, "DEFINE").or_else(|| self.kw(p, end, "DEF")) {
+            if let Some(r) = self.kw(q, end, "PROCEDURE").or_else(|| self.kw(q, end, "PROC")) {
+                return Some((false, r));
+            }
+            if let Some(r) = self.kw(q, end, "FUNCTION").or_else(|| self.kw(q, end, "FN")) {
+                return Some((true, r));
+            }
+            return None;
+        }
+        if let Some(q) = self.kw(p, end, "DEFPROC") {
+            return Some((false, q));
+        }
+        self.kw(p, end, "DEFFN").map(|q| (true, q))
+    }
+
+    /// Step 258: whether the statement at `p` ends a definition: `END
+    /// DEFINE`, `END DEF`, `END PROC`, `ENDPROC`, `END FN`.
+    fn def_end(&self, p: usize, end: usize) -> Option<usize> {
+        if let Some(q) = self.kw(p, end, "END") {
+            return ["DEFINE", "DEF", "PROC", "FN"].iter().find_map(|w| self.kw(q, end, w));
+        }
+        self.kw(p, end, "ENDPROC")
+    }
+
+    /// Step 258: where the procedure or function `name` is defined: the
+    /// line, and the position after its name.
+    fn find_def(&self, name: &[u8], func: bool) -> Option<(usize, usize)> {
+        if name.is_empty() || self.count == 0 {
+            return None;
+        }
+        let (mut l, mut p) = (0, self.lines[0].1);
+        while l < self.count {
+            let end = self.lines[l].2;
+            if let Some((f, q)) = self.def_head(p, end) {
+                let (n, r) = self.word(q, end);
+                if f == func && n.eq_ignore_ascii_case(name) {
+                    return Some((l, r));
+                }
+            }
+            (l, p) = self.next_stmt(l, p);
+        }
+        None
+    }
+
+    /// Arguments `a, b$, 3` up to the end of the statement (or to `)` when
+    /// `paren`): how many, and the position after them.
+    fn args(
+        &mut self,
+        host: &mut dyn Host,
+        p: usize,
+        end: usize,
+        out: &mut [Val; 8],
+        paren: bool,
+    ) -> R<(usize, usize)> {
+        let mut n = 0;
+        let mut q = self.ws(p, end);
+        if paren && q < end && self.src[q] == b')' {
+            return Ok((0, q + 1));
+        }
+        if !paren && (q >= end || self.src[q] == b':') {
+            return Ok((0, q));
+        }
+        loop {
+            let (v, r) = self.expr(host, q, end)?;
+            if n == out.len() {
+                return Err("bad argument");
+            }
+            out[n] = v;
+            n += 1;
+            let r = self.ws(r, end);
+            if r < end && self.src[r] == b',' {
+                q = r + 1;
+                continue;
+            }
+            if paren {
+                if r >= end || self.src[r] != b')' {
+                    return Err("syntax error");
+                }
+                return Ok((n, r + 1));
+            }
+            return Ok((n, r));
+        }
+    }
+
+    /// Step 258: a function call in an expression: its arguments, then
+    /// the call; the function must RETURN a value.
+    #[inline(never)]
+    fn call_fn(&mut self, host: &mut dyn Host, def: (usize, usize), p: usize, end: usize) -> R<(Val, usize)> {
+        let mut args = [Val::Num(0); 8];
+        let (n, r) = self.args(host, p, end, &mut args, true)?;
+        let v = self.call(host, def, &args[..n])?;
+        Ok((v.ok_or("bad argument")?, r))
+    }
+
+    /// Step 258: hides variable `var` for the running call (it comes back
+    /// when the call returns).
+    fn hide(&mut self, var: (usize, bool)) -> R<()> {
+        if self.nsaved == self.saved.len() {
+            return Err("too deep");
+        }
+        let old = if var.1 { Val::Str(self.strs[var.0]) } else { Val::Num(self.nums[var.0]) };
+        self.saved[self.nsaved] = (var.0, var.1, old);
+        self.nsaved += 1;
+        Ok(())
+    }
+
+    /// Step 258: runs the procedure or function defined at `def` with
+    /// `args`. Its parameters are its own variables (SuperBASIC: they hide
+    /// the caller's of the same name until it returns).
+    fn call(&mut self, host: &mut dyn Host, def: (usize, usize), args: &[Val]) -> R<Option<Val>> {
+        if self.depth == CALLS {
+            return Err("too deep");
+        }
+        let (l, p) = def;
+        let end = self.lines[l].2;
+        self.calls[self.depth] = (self.nsub, self.nsaved, self.nfor, self.nloop, self.selects);
+        self.depth += 1;
+        let r = self.call_body(host, l, p, end, args);
+        // Give back what the parameters and LOCAL hid.
+        self.depth -= 1;
+        // Loops and SELECTs left open by a RETURN from inside them close.
+        let (nsub, nsaved, nfor, nloop, selects) = self.calls[self.depth];
+        (self.nfor, self.nloop, self.selects) = (nfor, nloop, selects);
+        while self.nsaved > nsaved {
+            self.nsaved -= 1;
+            match self.saved[self.nsaved] {
+                (i, true, Val::Str(t)) => self.strs[i] = t,
+                (i, false, Val::Num(x)) => self.nums[i] = x,
+                _ => {}
+            }
+        }
+        self.nsub = nsub;
+        r
+    }
+
+    fn call_body(&mut self, host: &mut dyn Host, l: usize, p: usize, end: usize, args: &[Val]) -> R<Option<Val>> {
+        // The parameters: (a, b$).
+        let mut q = self.ws(p, end);
+        let mut n = 0;
+        if q < end && self.src[q] == b'(' {
+            q += 1;
+            loop {
+                let w = self.ws(q, end);
+                if w < end && self.src[w] == b')' {
+                    q = w + 1;
+                    break;
+                }
+                let (var, r) = self.var(w, end)?;
+                let arg = *args.get(n).ok_or("bad argument")?;
+                self.hide(var)?;
+                match (var.1, arg) {
+                    (false, Val::Num(x)) => self.nums[var.0] = x,
+                    (true, Val::Str(t)) => self.strs[var.0] = t,
+                    _ => return Err("type mismatch"),
+                }
+                n += 1;
+                let r = self.ws(r, end);
+                q = if r < end && self.src[r] == b',' { r + 1 } else { r };
+            }
+        }
+        if n != args.len() {
+            return Err("bad argument");
+        }
+        // The body starts after the header: on its line after `:`, or on
+        // the next line.
+        let w = self.ws(q, end);
+        let (bl, bp) = if w < end && self.src[w] == b':' {
+            (l, w + 1)
+        } else if l + 1 < self.count {
+            (l + 1, self.lines[l + 1].1)
+        } else {
+            (self.count, 0)
+        };
+        self.exec(host, bl, bp).map_err(|e| e.what)
+    }
+
+    /// Step 258: a definition met while running is skipped; LOCAL; the end
+    /// of a definition returns; `name a, b` and `PROC name(a, b)` call a
+    /// procedure. None when the statement is none of these.
+    #[inline(never)]
+    fn procs(&mut self, host: &mut dyn Host, li: usize, p: usize, end: usize) -> Option<R<Flow>> {
+        let p = self.ws(p, end);
+        if self.def_head(p, end).is_some() {
+            // Skip to after its end.
+            let (mut l, mut q) = self.next_stmt(li, p);
+            while l < self.count {
+                let e = self.lines[l].2;
+                if self.def_end(self.ws(q, e), e).is_some() {
+                    let (l2, q2) = self.next_stmt(l, q);
+                    return Some(Ok(Flow::Jump(l2, q2)));
+                }
+                (l, q) = self.next_stmt(l, q);
+            }
+            return Some(Err("block without end"));
+        }
+        if self.def_end(p, end).is_some() {
+            return Some(Ok(if self.depth > 0 { Flow::Back(None) } else { Flow::Next(end) }));
+        }
+        if let Some(mut q) = self.kw(p, end, "LOCAL") {
+            if self.depth == 0 {
+                return Some(Err("syntax error"));
+            }
+            loop {
+                let (var, r) = match self.var(q, end) {
+                    Ok(v) => v,
+                    Err(e) => return Some(Err(e)),
+                };
+                if let Err(e) = self.hide(var) {
+                    return Some(Err(e));
+                }
+                if var.1 {
+                    self.strs[var.0] = Text::new();
+                } else {
+                    self.nums[var.0] = 0;
+                }
+                let r = self.ws(r, end);
+                if r < end && self.src[r] == b',' {
+                    q = r + 1;
+                    continue;
+                }
+                return Some(Ok(Flow::Next(r)));
+            }
+        }
+        let start = self.kw(p, end, "PROC").unwrap_or(p);
+        let (name, q) = self.word(start, end);
+        let w = self.ws(q, end);
+        if name.is_empty() || (w < end && self.src[w] == b'=') {
+            return None;
+        }
+        let def = self.find_def(name, false)?;
+        let mut args = [Val::Num(0); 8];
+        let paren = w < end && self.src[w] == b'(';
+        let r = self
+            .args(host, if paren { w + 1 } else { w }, end, &mut args, paren)
+            .and_then(|(n, r)| self.call(host, def, &args[..n]).map(|_| r));
+        Some(r.map(Flow::Next))
     }
 
     /// Step 258: in `IF c THEN a ELSE b`, where `b` starts (after the
@@ -786,6 +1091,7 @@ impl<'p> Basic<'p> {
         self.block_statement(host, li, p, end).transpose()
     }
 
+    #[inline(never)]
     fn block_statement(&mut self, host: &mut dyn Host, li: usize, p: usize, end: usize) -> R<Option<Flow>> {
         let p = self.ws(p, end);
         // The END forms first: END alone still ends the program.
@@ -917,6 +1223,7 @@ impl<'p> Basic<'p> {
 
     /// Step 258: whether `= 1, 3 TO 5, "x"` or `= REMAINDER` matches `v`;
     /// where the clause's statements start when it does.
+    #[inline(never)]
     fn clause_matches(&mut self, host: &mut dyn Host, v: Val, p: usize, end: usize) -> R<Option<usize>> {
         let body = |s: &Self, q: usize| -> usize {
             let q = s.ws(q, end);
@@ -970,6 +1277,7 @@ impl<'p> Basic<'p> {
     /// `OPEN` writes after what the file holds (making it when needed).
     /// `INPUT #n, A$, B` reads a line into each variable. `CLOSE #n`, or
     /// `CLOSE` alone for every channel. `DELETE path$`.
+    #[inline(never)]
     fn files(&mut self, host: &mut dyn Host, p: usize, end: usize) -> Option<R<usize>> {
         const OPENS: [&str; 4] = ["OPEN_IN", "OPEN_NEW", "OPEN_OVER", "OPEN"];
         for (k, name) in OPENS.iter().enumerate() {
@@ -1014,6 +1322,7 @@ impl<'p> Basic<'p> {
         None
     }
 
+    #[inline(never)]
     fn open(&mut self, host: &mut dyn Host, kind: usize, p: usize, end: usize) -> R<usize> {
         let (c, q) = self.channel(host, p, end)?;
         let q = self.ws(q, end);
@@ -1056,6 +1365,7 @@ impl<'p> Basic<'p> {
 
     /// Step 260: `CHANNELS` lists the open channels: number, way, file,
     /// position and length (Serbian when the carrier asks).
+    #[inline(never)]
     fn list_channels(&self, host: &mut dyn Host) {
         let mut any = false;
         for (i, c) in self.chans.iter().enumerate() {
@@ -1089,6 +1399,7 @@ impl<'p> Basic<'p> {
     /// Step 260: `INPUT ["question";] A$, B`: asks on the screen and reads
     /// one typed line per variable (numbers through VAL). Each variable
     /// after the first, and the first without a question, asks with `? `.
+    #[inline(never)]
     fn typed_input(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
         let mut q = self.ws(p, end);
         let mut asked = false;
@@ -1133,6 +1444,7 @@ impl<'p> Basic<'p> {
         }
     }
 
+    #[inline(never)]
     fn input(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
         let (c, mut q) = self.channel(host, p, end)?;
         if self.chans[c].mode != 1 {
@@ -1313,35 +1625,10 @@ impl<'p> Basic<'p> {
         self.primary(host, q, end)
     }
 
-    fn primary(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
-        let p = self.ws(p, end);
-        if p >= end {
-            return Err("syntax error");
-        }
-        let c = self.src[p];
-        if c.is_ascii_digit() {
-            let mut q = p;
-            let mut n: i64 = 0;
-            while q < end && self.src[q].is_ascii_digit() {
-                n = n.wrapping_mul(10).wrapping_add((self.src[q] - b'0') as i64);
-                q += 1;
-            }
-            return Ok((Val::Num(n), q));
-        }
-        if c == b'"' {
-            let close = self.src[p + 1..end].iter().position(|&b| b == b'"').ok_or("syntax error")?;
-            let mut t = Text::new();
-            t.push(&self.src[p + 1..p + 1 + close]);
-            return Ok((Val::Str(t), p + close + 2));
-        }
-        if c == b'(' {
-            let (v, q) = self.expr(host, p + 1, end)?;
-            let q = self.ws(q, end);
-            if q >= end || self.src[q] != b')' {
-                return Err("syntax error");
-            }
-            return Ok((v, q + 1));
-        }
+    /// The built-in functions, out of `primary` so that its stack frame
+    /// stays small for procedures calling procedures (step 258).
+    #[inline(never)]
+    fn builtin(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<Option<(Val, usize)>> {
         // Step 260: FOP_IN, FOP_NEW, FOP_OVER and FOPEN open like the
         // statements on the first free channel and give its number, or
         // give a negative error number (-10 not found ...) instead of
@@ -1357,16 +1644,16 @@ impl<'p> Basic<'p> {
             let Val::Str(path) = v else { return Err("type mismatch") };
             if kind == 4 {
                 let r = host.file_size(path.as_str());
-                return Ok((Val::Num(if r < 0 { -err_number(file_err(r)) } else { 0 }), q + 1));
+                return Ok(Some((Val::Num(if r < 0 { -err_number(file_err(r)) } else { 0 }), q + 1)));
             }
             let Some(c) = (1..CHANNELS).find(|&c| self.chans[c].mode == 0) else {
-                return Ok((Val::Num(-err_number("bad channel")), q + 1));
+                return Ok(Some((Val::Num(-err_number("bad channel")), q + 1)));
             };
             let r = match self.open_at(host, kind, c, path) {
                 Ok(()) => c as i64,
                 Err(e) => -err_number(e),
             };
-            return Ok((Val::Num(r), q + 1));
+            return Ok(Some((Val::Num(r), q + 1)));
         }
         // Step 260: EOF(#n) is true (-1) once everything is read; FLEN(#n)
         // the file's length in bytes, FPOS(#n) where the next read starts
@@ -1388,7 +1675,7 @@ impl<'p> Basic<'p> {
                 _ if ch.mode == 1 => ch.pos as i64,
                 _ => ch.size as i64,
             };
-            return Ok((Val::Num(v), q + 1));
+            return Ok(Some((Val::Num(v), q + 1)));
         }
         // Step 261: DATE$, DAY$, TIME$ (each with an optional time in
         // seconds) and DATE, the clock itself (before the variables D, T).
@@ -1428,22 +1715,22 @@ impl<'p> Basic<'p> {
                     }
                 }
             }
-            return Ok((Val::Str(out), q));
+            return Ok(Some((Val::Str(out), q)));
         }
         if let Some(q) = self.kw(p, end, "DATE") {
-            return Ok((Val::Num(self.now as i64), q));
+            return Ok(Some((Val::Num(self.now as i64), q)));
         }
         // Step 259: ERR, ERL and ERR$ (before the variables E...).
         if let Some(q) = self.kw(p, end, "ERR$") {
             let mut t = Text::new();
             t.push(err_text(self.err.0).as_bytes());
-            return Ok((Val::Str(t), q));
+            return Ok(Some((Val::Str(t), q)));
         }
         if let Some(q) = self.kw(p, end, "ERL") {
-            return Ok((Val::Num(self.err.1 as i64), q));
+            return Ok(Some((Val::Num(self.err.1 as i64), q)));
         }
         if let Some(q) = self.kw(p, end, "ERR") {
-            return Ok((Val::Num(self.err.0), q));
+            return Ok(Some((Val::Num(self.err.0), q)));
         }
         // Step 261: text and number functions with one to three arguments.
         const MANY: [&str; 20] = [
@@ -1490,7 +1777,7 @@ impl<'p> Basic<'p> {
                 q = r + 1;
                 break;
             }
-            return Ok((func(f, &args[..n], self.marks)?, q));
+            return Ok(Some((func(f, &args[..n], self.marks)?, q)));
         }
         for (name, f) in [("LEN(", 0), ("ABS(", 1), ("STR$(", 2), ("CHR$(", 3)] {
             if let Some(q) = self.kw(p, end, name) {
@@ -1516,10 +1803,58 @@ impl<'p> Basic<'p> {
                     }
                     _ => return Err("type mismatch"),
                 };
-                return Ok((out, q + 1));
+                return Ok(Some((out, q + 1)));
+            }
+        }
+        Ok(None)
+    }
+
+    fn primary(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
+        let p = self.ws(p, end);
+        if p >= end {
+            return Err("syntax error");
+        }
+        let c = self.src[p];
+        if c.is_ascii_digit() {
+            let mut q = p;
+            let mut n: i64 = 0;
+            while q < end && self.src[q].is_ascii_digit() {
+                n = n.wrapping_mul(10).wrapping_add((self.src[q] - b'0') as i64);
+                q += 1;
+            }
+            return Ok((Val::Num(n), q));
+        }
+        if c == b'"' {
+            let close = self.src[p + 1..end].iter().position(|&b| b == b'"').ok_or("syntax error")?;
+            let mut t = Text::new();
+            t.push(&self.src[p + 1..p + 1 + close]);
+            return Ok((Val::Str(t), p + close + 2));
+        }
+        if c == b'(' {
+            let (v, q) = self.expr(host, p + 1, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b')' {
+                return Err("syntax error");
+            }
+            return Ok((v, q + 1));
+        }
+        // The words: built-in functions, ERR, the clock, the channels.
+        if c.is_ascii_alphabetic() {
+            if let Some(r) = self.builtin(host, p, end)? {
+                return Ok(r);
             }
         }
         if c.is_ascii_alphabetic() {
+            // Step 258: a function of the program's own: area(3, 4), or
+            // FN area(3, 4) as in BBC BASIC.
+            let f = self.kw(p, end, "FN").unwrap_or(p);
+            let (name, q) = self.word(f, end);
+            let w = self.ws(q, end);
+            if w < end && self.src[w] == b'(' {
+                if let Some(def) = self.find_def(name, true) {
+                    return self.call_fn(host, def, w + 1, end);
+                }
+            }
             let ((i, s), q) = self.var(p, end)?;
             return Ok((if s { Val::Str(self.strs[i]) } else { Val::Num(self.nums[i]) }, q));
         }
@@ -2125,6 +2460,8 @@ enum Flow {
     /// Back into a line after a statement (GOSUB's return, FOR's body).
     Resume(usize, usize),
     End,
+    /// Step 258: a procedure returns (a function with its value).
+    Back(Option<Val>),
 }
 
 impl Flow {
@@ -2434,5 +2771,37 @@ mod tests {
         assert_eq!(e("WEND"), "loop end without start");
         // END alone still ends the program.
         assert_eq!(run("PRINT 1: END: PRINT 2"), "1\n");
+    }
+
+    #[test]
+    fn procedures_and_functions() {
+        // SuperBASIC style: called by name, parameters hide the caller's.
+        let p = "X = 7\nkuca 2, \"crvena\"\nPRINT \"X je \"; X\nEND\nDEFINE PROCEDURE kuca(x, b$)\nPRINT \"kuca \"; x; \" \"; b$\nEND DEFINE";
+        assert_eq!(run(p), "kuca 2 crvena\nX je 7\n");
+        // Functions with RETURN, recursion, FN prefix, use in expressions.
+        let p = "PRINT povrsina(3, 4) + 1; \" \"; FN fakt(5)\nDEF FN povrsina(w, h)\nRETURN w * h\nEND DEF\nDEF FN fakt(n)\nIF n <= 1 THEN RETURN 1\nRETURN n * fakt(n - 1)\nEND DEF";
+        assert_eq!(run(p), "13 120\n");
+        // LOCAL, PROC name(...), DEFPROC/ENDPROC, a definition in the
+        // middle is skipped, RETURN early from a procedure.
+        let p = "A = 1: B$ = \"spolja\"\nDEFPROC menjaj\nLOCAL a, b$\nA = 99: B$ = \"unutra\": PRINT A; B$\nIF A > 0 THEN RETURN\nPRINT \"nikad\"\nENDPROC\nPROC menjaj\nPROC menjaj()\nPRINT A; B$";
+        assert_eq!(run(p), "99unutra\n99unutra\n1spolja\n");
+        // A procedure without LOCAL changes the caller's variables.
+        assert_eq!(run("DEF PROC dodaj: S = S + 5: END DEF\ndodaj: dodaj\nPRINT S"), "10\n");
+        // GOSUB inside a procedure still returns to the procedure.
+        let p = "DEF PROC p\nGOSUB 90\nPRINT \"posle\"\nEND DEF\np\nEND\n90 PRINT \"gosub\"\n91 RETURN";
+        assert_eq!(run(p), "gosub\nposle\n");
+        // END inside a procedure ends the program.
+        assert_eq!(run("DEF PROC kraj: PRINT 1: END: END DEF\nkraj\nPRINT 2"), "1\n");
+        // RETURN from inside SELECT and loops, on one line, 8 calls deep.
+        let p = "print f(8): end: def fn f(n): select on n: = 1: return 1: = remainder: return n*f(n-1): end select: end def";
+        assert_eq!(run(p), "40320\n");
+        let p = "DEF FN g(n)\nFOR I = 1 TO 9\nWHILE 1\nRETURN n * 2\nWEND\nNEXT\nEND DEF\nFOR K = 1 TO 2: PRINT g(K);: NEXT: PRINT";
+        assert_eq!(run(p), "24\n");
+        // Errors: wrong argument count, too deep, unknown name.
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("DEF PROC p(a): END DEF\np 1, 2"), "bad argument");
+        assert_eq!(e("DEF FN f(n): RETURN f(n + 1): END DEF\nPRINT f(1)"), "too deep");
+        assert_eq!(e("nema 1"), "syntax error");
+        assert_eq!(e("DEF FN f(n): PRINT n: END DEF\nPRINT f(1)"), "bad argument");
     }
 }

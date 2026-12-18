@@ -2472,6 +2472,18 @@ expect "^123w$"
 expect "^s2$"
 expect "^inace$"
 
+# Step 258: procedures and a function 8 calls deep (recursion), in Neo DOS.
+input='basic print f(8): end: def fn f(n): select on n: = 1: return 1: = remainder: return n*f(n-1): end select: end def
+basic x=7: p 2: print "x";x: end: def proc p(x): local y: print "p";x: end def
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC procedures: exit status $status, expected 33"
+expect "^40320$"
+expect "^p2$"
+expect "^x7$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

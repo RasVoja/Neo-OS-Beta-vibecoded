@@ -4107,3 +4107,18 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: procedures and functions (B1 to B3), `NEXT name` for named loops and FOR epilogues, FOR lists (B6), BEGIN/BEND, slicing, `%` integers, long names, labels (B9 to B13). `EXIT` from a WHILE/REPEAT/DO does not close FOR loops opened inside it.
 - Tested: host tests in `user/neo-basic` (10: nested block IFs, every loop form, named EXIT, SELECT on numbers, ranges and text, the errors); boot test (x86_64): a new block runs WHILE, SELECT ON and IF ... ELSE typed in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 80 h.
+
+## Neo BASIC procedures and functions (18 December 2026, step 258 second part)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | `DEFINE PROCEDURE name(a, b$)` ... `END DEFINE` and `DEFINE FUNCTION`, also `DEF PROC`/`DEF FN` ... `END DEF` and `DEFPROC` ... `ENDPROC`; a procedure is called by its name like a command (`kuca 2, "crvena"`) or with `PROC name(...)`, a function inside expressions (`povrsina(3, 4)`, or `FN povrsina(3, 4)`) (B1) | `user/neo-basic/src/lib.rs` |
+| 258 | Parameters are the procedure's own (they hide the caller's variables of the same name until it returns, as in SuperBASIC); `LOCAL a, b$`; `RETURN` leaves early, a function's `RETURN value` gives its value; GOSUB still works inside (B1, B2) | `user/neo-basic/src/lib.rs` |
+| 258 | Recursion up to 8 calls deep; a RETURN from inside FOR, WHILE, REPEAT, DO or SELECT closes them; END inside a procedure ends the program; definitions met while running are skipped | `user/neo-basic/src/lib.rs` |
+| 258 | Neo DOS keeps the Neo BASIC machine in static memory, not on the 64 KiB program stack, which recursion needs; the built-in functions, PRINT_USING, PRINT # and the file statements run in their own small frames. BASIC inside a BASIC program (`DOS "BASIC ..."`) says Neo BASIC is already running | `user/neodos/src/basic.rs`, `user/neo-basic/src/lib.rs` |
+
+- Found by the boot test: `f(8)` recursion first overflowed Neo DOS's stack (a page fault, Neo DOS stopped); measured frames with objdump: the machine (about 13 KiB) and its copy took 26 KiB of `BASIC`'s frame.
+- Decided (unattended): parameters are passed by value only; by reference and the `PAR...` functions (B3) come later. Variables are still one per first letter, so `x` and `xa` are the same (long names are B12).
+- Not done: by-reference parameters, `PARTYP` and friends (B3); FOR lists (B6); BEGIN/BEND; slicing; `%`; long names; labels.
+- Tested: host tests in `user/neo-basic` (11: procedures by name and PROC, functions with FN, recursion 8 deep, LOCAL, early RETURN, RETURN from SELECT and loops, GOSUB inside, END inside, wrong arguments, too deep); boot test (x86_64): a new block runs `f(8)` recursively (40320) and a procedure with LOCAL. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 90 h.

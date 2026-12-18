@@ -128,26 +128,52 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
             }
         }
     }
-    let mut copy = [0u8; 160];
+    // Step 258: one Neo BASIC at a time (its machine and buffers are
+    // static); BASIC from inside a BASIC program's DOS "…" is refused.
+    if unsafe { BUSY } {
+        println!("{}", tr("Neo BASIC već radi.", "Neo BASIC is already running."));
+        return;
+    }
+    let copy = unsafe { &mut *core::ptr::addr_of_mut!(LINE) };
     if core::ptr::eq(text, arg) {
         // Keep the line apart from the shell's own buffer.
         let k = arg.len().min(copy.len());
         copy[..k].copy_from_slice(&arg.as_bytes()[..k]);
         text = core::str::from_utf8(&copy[..k]).unwrap_or("");
     }
-    let mut b = match neo_basic::Basic::new(text) {
-        Ok(b) => b,
-        Err(e) => {
-            println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
-            return;
-        }
-    };
+    // Both buffers are static, so the program text lives as long as needed.
+    let text: &'static str = unsafe { &*(text as *const str) };
+    if let Err(e) = load(text) {
+        println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
+        return;
+    }
+    // Safe: `load` just filled it, and BUSY keeps anyone else out.
+    let b = unsafe { (*core::ptr::addr_of_mut!(MACHINE)).assume_init_mut() };
+    unsafe { BUSY = true };
     // Step 261: PRINT_USING and FDEC$ write 1.234,50 in Serbian, DATE$
     // and DAY$ give Serbian words.
     b.serbian(crate::dos_lang() >= 2);
     let mut host = DosHost { shell, hist, depth };
-    if let Err(e) = b.run(&mut host) {
+    let r = b.run(&mut host);
+    unsafe { BUSY = false };
+    if let Err(e) = r {
         println!();
         println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
     }
+}
+
+/// Step 258: the Neo BASIC machine lives here, not on the stack, which
+/// is left for procedures calling procedures (programs have 64 KiB).
+static mut MACHINE: core::mem::MaybeUninit<neo_basic::Basic<'static>> = core::mem::MaybeUninit::uninit();
+static mut BUSY: bool = false;
+/// A one-line program, apart from the shell's own line.
+static mut LINE: [u8; 160] = [0; 160];
+
+/// Builds the machine for `text` in MACHINE; its own frame is gone before
+/// the program runs.
+#[inline(never)]
+fn load(text: &'static str) -> Result<(), neo_basic::Error> {
+    let b = neo_basic::Basic::new(text)?;
+    unsafe { (*core::ptr::addr_of_mut!(MACHINE)).write(b) };
+    Ok(())
 }
