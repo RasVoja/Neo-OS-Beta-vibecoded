@@ -281,9 +281,9 @@ Serbian angle: the dialogs and labels in plain Serbian, Latin and Cyrillic; the 
 
 Size: the rules fold into 816, 822, 896 and 897. If coding shows that the permission dialog and the access log need more than those steps allow, the estimate is about **+1 to +1.5 pm** in 1.1, to be decided when coded.
 
-## 18. More uses of the Brain (steps 898 to 915, adopted 18 December 2026)
+## 18. More uses of the Brain (steps 901 to 918, adopted 18 December 2026)
 
-The owner asked (18 December 2026): *"If you have more uses of the Brain, now is the time."* Proposals P1 to P18 were first given without numbers; the owner answered the same day **"Sve" (all)**, so all are adopted as steps 898 to 915 (the *Steps* table below) and written into [ROADMAP-1.0.md](ROADMAP-1.0.md). Every proposal follows the rules of section 17 (local, permission per thing, log, forget) and the motto *"Learns with you, not for you."*
+The owner asked (18 December 2026): *"If you have more uses of the Brain, now is the time."* Proposals P1 to P18 were first given without numbers; the owner answered the same day **"Sve" (all)**, so all are adopted as steps 901 to 918 (the *Steps* table below) and written into [ROADMAP-1.0.md](ROADMAP-1.0.md). Every proposal follows the rules of section 17 (local, permission per thing, log, forget) and the motto *"Learns with you, not for you."*
 
 | # | Idea | What it does | Version (proposal) | Why | Inspired by |
 |---|---|---|---|---|---|
@@ -306,29 +306,29 @@ The owner asked (18 December 2026): *"If you have more uses of the Brain, now is
 | P17 | **Faces and places in photos** | Groups photos by place (from EXIF, 1.1) and by face (local model, 1.2), only after explicit permission, never shared | 1.1 places, 1.2 faces | Faces are the most sensitive data: only local, off by default | People album (Apple Photos, 2016) |
 | P18 | **Digital legacy** | You choose a trusted person who can open your Brain export if something happens to you (sealed, with a waiting period) | 1.2 | Your memory should not be lost, nor opened without your will | Legacy Contact (Apple iOS 15.2, 2021); Inactive Account Manager (Google, 2013) |
 
-Coding order: 906 (P9) and 898 (P1) first, then 899, 901, 902, 905 (P2, P4, P5, P8); the 1.2 steps wait for the speech layer (668-672).
+Coding order: 909 (P9) and 901 (P1) first, then 902, 904, 905, 908 (P2, P4, P5, P8); the 1.2 steps wait for the speech layer (668-672).
 
 ### Steps
 
 | Step | Proposal | Version | Estimate |
 |---|---|---|---|
-| 898 | P1 | 1.1 | 1.5 pm |
-| 899 | P2 | 1.1 | 1.5 pm |
-| 900 | P3 | 1.1 | 1 pm |
-| 901 | P4 | 1.1 | 1 pm |
-| 902 | P5 | 1.1 | 1.5 pm |
-| 903 | P6 | 1.1 | 2 pm |
-| 904 | P7 | 1.1 | 1.5 pm |
-| 905 | P8 | 1.1 | 1 pm |
-| 906 | P9 | 1.1 | 1 pm |
-| 907 | P10 | 1.1 | 1.5 pm |
-| 908 | P11 | 1.1 | 1 pm |
-| 909 | P12 | 1.1 + 1.2 | 2.5 pm |
-| 910 | P13 | 1.1 | 1 pm |
-| 911 | P14 | 1.1 | 1.5 pm |
-| 912 | P15 | 1.2 | 1.5 pm |
-| 913 | P16 | 1.2 | 1 pm |
-| 914 | P17 | 1.1 + 1.2 | 3 pm |
-| 915 | P18 | 1.2 | 1.5 pm |
+| 901 | P1 | 1.1 | 1.5 pm |
+| 902 | P2 | 1.1 | 1.5 pm |
+| 903 | P3 | 1.1 | 1 pm |
+| 904 | P4 | 1.1 | 1 pm |
+| 905 | P5 | 1.1 | 1.5 pm |
+| 906 | P6 | 1.1 | 2 pm |
+| 907 | P7 | 1.1 | 1.5 pm |
+| 908 | P8 | 1.1 | 1 pm |
+| 909 | P9 | 1.1 | 1 pm |
+| 910 | P10 | 1.1 | 1.5 pm |
+| 911 | P11 | 1.1 | 1 pm |
+| 912 | P12 | 1.1 + 1.2 | 2.5 pm |
+| 913 | P13 | 1.1 | 1 pm |
+| 914 | P14 | 1.1 | 1.5 pm |
+| 915 | P15 | 1.2 | 1.5 pm |
+| 916 | P16 | 1.2 | 1 pm |
+| 917 | P17 | 1.1 + 1.2 | 3 pm |
+| 918 | P18 | 1.2 | 1.5 pm |
 
 Together **26.5 pm**: 1.1 = **19.5**, 1.2 = **7**. Every step has a pull-down menu item and a Neo DOS command (the DOS / GUI / BASIC rule) and follows the rules of section 17. Descriptions and "Inspired by" are in the table above and in ROADMAP.

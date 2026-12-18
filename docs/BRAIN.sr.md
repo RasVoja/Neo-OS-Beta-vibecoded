@@ -281,9 +281,9 @@ Srpski ugao: prozori i oznake na jednostavnom srpskom, latinica i ćirilica; pra
 
 Veličina: pravila ulaze u 816, 822, 896 i 897. Ako se pri kodiranju pokaže da prozor za dozvole i dnevnik pristupa traže više nego što ti koraci daju, procena je oko **+1 do +1,5 č-m** u 1.1, odlučuje se pri kodiranju.
 
-## 18. Još primena Mozga (koraci 898 do 915, usvojeno 18. decembra 2026)
+## 18. Još primena Mozga (koraci 901 do 918, usvojeno 18. decembra 2026)
 
-Vlasnik je pitao (18. decembar 2026): *„Ako imaš još primena mozga, sada je vreme.”* Predlozi P1 do P18 su prvo dati bez brojeva; vlasnik je istog dana odgovorio **„Sve”**, pa su svi usvojeni kao koraci 898 do 915 (tabela *Koraci* ispod) i upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Svaki predlog prati pravila iz odeljka 17 (lokalno, dozvola za svaku stvar, dnevnik, zaboravi) i moto *„Uči sa tobom, ne umesto tebe.”*
+Vlasnik je pitao (18. decembar 2026): *„Ako imaš još primena mozga, sada je vreme.”* Predlozi P1 do P18 su prvo dati bez brojeva; vlasnik je istog dana odgovorio **„Sve”**, pa su svi usvojeni kao koraci 901 do 918 (tabela *Koraci* ispod) i upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Svaki predlog prati pravila iz odeljka 17 (lokalno, dozvola za svaku stvar, dnevnik, zaboravi) i moto *„Uči sa tobom, ne umesto tebe.”*
 
 | # | Ideja | Šta radi | Verzija (predlog) | Zašto | Inspirisano |
 |---|---|---|---|---|---|
@@ -306,29 +306,29 @@ Vlasnik je pitao (18. decembar 2026): *„Ako imaš još primena mozga, sada je 
 | P17 | **Lica i mesta na slikama** | Grupiše slike po mestu (iz EXIF-a, 1.1) i po licu (lokalni model, 1.2), samo posle izričite dozvole, nikad se ne deli | 1.1 mesta, 1.2 lica | Lica su najosetljiviji podaci: samo lokalno, podrazumevano isključeno | People album (Apple Photos, 2016) |
 | P18 | **Digitalno nasleđe** | Biraš osobu od poverenja koja može da otvori izvoz tvog Mozga ako ti se nešto desi (zapečaćeno, uz period čekanja) | 1.2 | Tvoje pamćenje ne treba da se izgubi, ni da se otvori bez tvoje volje | Legacy Contact (Apple iOS 15.2, 2021); Inactive Account Manager (Google, 2013) |
 
-Redosled kodiranja: prvo 906 (P9) i 898 (P1), pa 899, 901, 902, 905 (P2, P4, P5, P8); koraci za 1.2 čekaju sloj govora (668-672).
+Redosled kodiranja: prvo 909 (P9) i 901 (P1), pa 902, 904, 905, 908 (P2, P4, P5, P8); koraci za 1.2 čekaju sloj govora (668-672).
 
 ### Koraci
 
 | Korak | Predlog | Verzija | Procena |
 |---|---|---|---|
-| 898 | P1 | 1.1 | 1,5 č-m |
-| 899 | P2 | 1.1 | 1,5 č-m |
-| 900 | P3 | 1.1 | 1 č-m |
-| 901 | P4 | 1.1 | 1 č-m |
-| 902 | P5 | 1.1 | 1,5 č-m |
-| 903 | P6 | 1.1 | 2 č-m |
-| 904 | P7 | 1.1 | 1,5 č-m |
-| 905 | P8 | 1.1 | 1 č-m |
-| 906 | P9 | 1.1 | 1 č-m |
-| 907 | P10 | 1.1 | 1,5 č-m |
-| 908 | P11 | 1.1 | 1 č-m |
-| 909 | P12 | 1.1 + 1.2 | 2,5 č-m |
-| 910 | P13 | 1.1 | 1 č-m |
-| 911 | P14 | 1.1 | 1,5 č-m |
-| 912 | P15 | 1.2 | 1,5 č-m |
-| 913 | P16 | 1.2 | 1 č-m |
-| 914 | P17 | 1.1 + 1.2 | 3 č-m |
-| 915 | P18 | 1.2 | 1,5 č-m |
+| 901 | P1 | 1.1 | 1,5 č-m |
+| 902 | P2 | 1.1 | 1,5 č-m |
+| 903 | P3 | 1.1 | 1 č-m |
+| 904 | P4 | 1.1 | 1 č-m |
+| 905 | P5 | 1.1 | 1,5 č-m |
+| 906 | P6 | 1.1 | 2 č-m |
+| 907 | P7 | 1.1 | 1,5 č-m |
+| 908 | P8 | 1.1 | 1 č-m |
+| 909 | P9 | 1.1 | 1 č-m |
+| 910 | P10 | 1.1 | 1,5 č-m |
+| 911 | P11 | 1.1 | 1 č-m |
+| 912 | P12 | 1.1 + 1.2 | 2,5 č-m |
+| 913 | P13 | 1.1 | 1 č-m |
+| 914 | P14 | 1.1 | 1,5 č-m |
+| 915 | P15 | 1.2 | 1,5 č-m |
+| 916 | P16 | 1.2 | 1 č-m |
+| 917 | P17 | 1.1 + 1.2 | 3 č-m |
+| 918 | P18 | 1.2 | 1,5 č-m |
 
 Ukupno **26,5 č-m**: 1.1 = **19,5**, 1.2 = **7**. Svaki korak ima stavku u padajućem meniju i Neo DOS komandu (pravilo DOS / GUI / BASIC) i prati pravila iz odeljka 17. Opisi i „Inspirisano” su u tabeli iznad i u ROADMAP-u.
