@@ -2376,6 +2376,11 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
             MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
             MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
+            MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
+            MAct::Dos("energy", ("Meter › Energija (W)", "Meter › Energy (W)")),
+            MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
+            MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
+            MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
         ],
     ),
     (
