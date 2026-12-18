@@ -106,4 +106,4 @@ Pravila za sve: ime `neo-*.library`, Amiga ime kao alias; otvaranje sa verzijom;
 
 Kod: 852 do 866 urađeni 17. decembra 2026 (VODIC, HW, LOOK, LOCALE, LUX, BASIC, VODIC CATALOG; `user/neo-look/`, `user/neo-locale/`, `user/neo-lux/`, `user/neo-basic/`, `user/neo-guide/`, `user/neo-dos/`, `user/neo-hw/`); uređivač prozora iz 866 čeka Neo BASIC IDE.
 
-Koraci: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7 = 858, `neo-dos` = 859, `neo-hw` = 860, `LIBSTAT` = 861, `neo-look` = 862, `neo-locale` = 863, `neo-lux` = 864, `neo-basic` = 865, katalozi i editor prozora = 866. Tabela veličina u ROADMAP-1.0 je dopunjena.
+Koraci: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7 = 858, `neo-dos` = 859, `neo-hw` = 860, `LIBSTAT` = 861, `neo-look` = 862, `neo-locale` = 863, `neo-lux` = 864, `neo-basic` = 865, katalozi i editor prozora = 866. Tabela veličina u ROADMAP-1.0 je dopunjena. Od 18. decembra 2026 su 865 i 866 u 1.0, sa celim Neo BASIC-om (1.0 = 10 č-m, 1.1 = 6,5 č-m).

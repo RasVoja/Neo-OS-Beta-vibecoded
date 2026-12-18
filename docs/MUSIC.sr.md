@@ -127,7 +127,7 @@ Vlasnik je tražio (17. decembar 2026) centralni audio urednik **zasnovan na Aud
 | Obrada više fajlova | Lanac, konverzija formata ili glasnoća na celoj fascikli; i kao Neo DOS `WAVE BATCH <fascikla> CHAIN=<predložak>` | Sound Forge Batch Converter; WaveLab Batch Processor (proveriti) | 1.1 |
 | Montaža za disk | Redosled pesama, pauze i pretapanja, pa snimanje audio CD-a ili slike diska kroz korak 869 | WaveLab Audio Montage (Steinberg, 2000-e) | 1.1, posle 869 |
 | Olovka | Ručno precrtaš jedan klik na zumu do semplova | Cool Edit i Sound Forge (1990-e) | 1.0 (Audacity to već ima) |
-| Makroi | Ono što si uradio snimi se kao Neo BASIC makro (`neo-basic.library`, korak 865) | skriptovanje u Sound Forge-u (2000-e); Cool Edit skripte (1990-e, proveriti) | 1.1 |
+| Makroi | Ono što si uradio snimi se kao Neo BASIC makro (`neo-basic.library`, korak 865, 1.0) | skriptovanje u Sound Forge-u (2000-e); Cool Edit skripte (1990-e, proveriti) | 1.1 |
 
 ### Prenos zvuka između režima Gramofona (dodato 17. decembra 2026, deo koraka 867)
 
