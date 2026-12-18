@@ -1564,11 +1564,11 @@ expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shi
 expect "^  RAD: in memory (experiment)"
 expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
 expect "^Tester's desk"
-expect "^  This ISO's test tasks: 13 (TESTER TASKS)"
-expect "^  1. \[-\] Press Ctrl+Alt+Del briefly"
+expect "^  This ISO's test tasks: 22 (TESTER TASKS)"
+expect "^  1. \[-\] USB, then SOUND"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | Press Ctrl+Alt+Del briefly and let go | .* | Passed |"
+expect "^| 1 | USB, then SOUND | .* | Passed |"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
