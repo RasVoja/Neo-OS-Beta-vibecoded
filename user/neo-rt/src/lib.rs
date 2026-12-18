@@ -1333,3 +1333,5 @@ pub const HW_CLIP: u64 = 44;
 /// PRINTERS (step 708): the USB printers, `path|vid:pid|protocol|Device ID`
 /// a line each.
 pub const HW_PRINTERS: u64 = 45;
+/// ENERGY (step 579): `rapl <source> <microjoules> <ticks>` or `none <why>`.
+pub const HW_ENERGY: u64 = 46;

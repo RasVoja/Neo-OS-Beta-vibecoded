@@ -119,6 +119,8 @@ mod prefs;
 mod printing;
 mod progdocs;
 mod redirect;
+mod calendar;
+mod energy;
 mod rescue;
 mod scripts;
 mod soundcards;
@@ -1851,6 +1853,11 @@ const COMMANDS: &[&str] = &[
     "goodbye",
     "logoff",
     "odjava",
+    "calendar",
+    "kalendar",
+    "praznici",
+    "energy",
+    "energija",
     "libstat",
     "tour",
     "grab",
@@ -5875,6 +5882,15 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("clip") || is("ostava") {
         // CLIP [LAST|LATIN|CYRILLIC|<text>] (step 771): the clipboard.
         clip::command(shell, arg);
+    } else if is("calendar") || is("kalendar") || is("cal") {
+        calendar::command(arg);
+    } else if is("energy") || is("energija") {
+        energy::command(arg);
+    } else if is("holidays") || is("praznici") {
+        let mut a = Txt::new();
+        a.push("holidays ");
+        a.push(arg);
+        calendar::command(a.as_str());
     } else if is("logoff") || is("odjava") || is("odjavi") {
         logoff();
     } else if is("lock") || is("zakljucaj") {

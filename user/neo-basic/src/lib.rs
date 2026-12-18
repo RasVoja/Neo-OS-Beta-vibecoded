@@ -36,6 +36,8 @@ pub trait Host {
 
 const STR_MAX: usize = 80;
 const LINES: usize = 200;
+/// Numbers all arrays share (step 263).
+const POOL: usize = 512;
 /// Statements a run may take (so a loop that never ends stops).
 pub const STEPS: u32 = 200_000;
 
@@ -92,6 +94,10 @@ impl Error {
             "too many steps" => "previše koraka (petlja bez kraja?)",
             "RESUME without an error" => "RESUME bez greške",
             "bad argument" => "loš argument",
+            "no END" => "nema END",
+            "END REPeat without REPeat" => "END REPeat bez REPeat",
+            "no DIM" => "niz nije napravljen (DIM)",
+            "out of memory" => "nema mesta za niz",
             _ => "greška",
         }
     }
@@ -117,6 +123,19 @@ pub struct Basic<'p> {
     err: (i64, u32),
     err_at: (usize, usize),
     in_handler: bool,
+    /// Step 263: numeric arrays (`DIM A(10)`): each letter's start and
+    /// size in one pool.
+    arr: [(usize, usize); 26],
+    pool: [i64; POOL],
+    used: usize,
+    /// Step 258: procedures (`DEFine PROCedure name` … `END DEFine`):
+    /// the name's bytes and the DEF line.
+    procs: [(usize, usize, usize); 16],
+    nproc: usize,
+    /// Step 258: named loops (`REPeat name` … `END REPeat name`, `EXIT
+    /// name`): the name and where the loop's body starts.
+    reps: [(usize, usize, usize, usize); 8],
+    nrep: usize,
 }
 
 impl<'p> Basic<'p> {
@@ -137,6 +156,13 @@ impl<'p> Basic<'p> {
             err: (0, 0),
             err_at: (0, 0),
             in_handler: false,
+            arr: [(0, 0); 26],
+            pool: [0; POOL],
+            used: 0,
+            procs: [(0, 0, 0); 16],
+            nproc: 0,
+            reps: [(0, 0, 0, 0); 8],
+            nrep: 0,
         };
         let mut at = 0;
         for raw in program.split('\n') {
@@ -160,7 +186,101 @@ impl<'p> Basic<'p> {
             b.lines[b.count] = (number, body, start + line.len());
             b.count += 1;
         }
+        // Step 258: the procedures, known before the program runs.
+        for li in 0..b.count {
+            let (_, body, end) = b.lines[li];
+            if let Some(q) = b.def_proc(body, end) {
+                let (ns, ne) = b.name_at(q, end);
+                if ne > ns && b.nproc < b.procs.len() {
+                    b.procs[b.nproc] = (ns, ne, li);
+                    b.nproc += 1;
+                }
+            }
+        }
         Ok(b)
+    }
+
+    /// A QL keyword, as short as its capitals: `REPeat` takes REP, REPE,
+    /// …, REPEAT (`min` letters at least).
+    fn kw_short(&self, p: usize, end: usize, full: &str, min: usize) -> Option<usize> {
+        let p = self.ws(p, end);
+        let mut q = p;
+        while q < end && self.src[q].is_ascii_alphabetic() {
+            q += 1;
+        }
+        let n = q - p;
+        (n >= min && n <= full.len() && self.src[p..q].eq_ignore_ascii_case(&full.as_bytes()[..n])).then_some(q)
+    }
+
+    /// `DEFine PROCedure` at `p`: the position after it.
+    fn def_proc(&self, p: usize, end: usize) -> Option<usize> {
+        let q = self.kw_short(p, end, "DEFINE", 3)?;
+        self.kw_short(q, end, "PROCEDURE", 4)
+    }
+
+    /// `END <word>` at `p` (`END DEFine`, `END REPeat`).
+    fn end_of(&self, p: usize, end: usize, full: &str, min: usize) -> Option<usize> {
+        let q = self.kw(p, end, "END")?;
+        self.kw_short(q, end, full, min)
+    }
+
+    /// A name (letters, digits, `_`) at `p`: its bytes.
+    fn name_at(&self, p: usize, end: usize) -> (usize, usize) {
+        let p = self.ws(p, end);
+        let mut q = p;
+        while q < end && (self.src[q].is_ascii_alphanumeric() || self.src[q] == b'_') {
+            q += 1;
+        }
+        (p, q)
+    }
+
+    fn same(&self, a: (usize, usize), b: (usize, usize)) -> bool {
+        self.src[a.0..a.1].eq_ignore_ascii_case(&self.src[b.0..b.1])
+    }
+
+    /// On after line `l` (or past the end).
+    fn after_line(&self, l: usize) -> Flow {
+        if l + 1 < self.count {
+            Flow::Jump(l + 1, self.lines[l + 1].1)
+        } else {
+            Flow::Jump(self.count, 0)
+        }
+    }
+
+    /// The first line after `from` that starts with `END <word> [name]`.
+    fn find_end(&self, from: usize, full: &str, min: usize, name: Option<(usize, usize)>) -> R<usize> {
+        for j in from + 1..self.count {
+            let (_, body, end) = self.lines[j];
+            if let Some(q) = self.end_of(body, end, full, min) {
+                let n = self.name_at(q, end);
+                if name.is_none_or(|w| n.1 == n.0 || self.same(w, n)) {
+                    return Ok(j);
+                }
+            }
+        }
+        Err("no END")
+    }
+
+    /// An array element's place in the pool (step 263).
+    fn element(&self, i: usize, at: i64) -> R<usize> {
+        let (start, len) = self.arr[i];
+        if len == 0 {
+            return Err("no DIM");
+        }
+        if at < 0 || at as usize >= len {
+            return Err("bad argument");
+        }
+        Ok(start + at as usize)
+    }
+
+    /// `(index)` after an array's name.
+    fn index(&self, p: usize, end: usize) -> R<(i64, usize)> {
+        let (v, q) = self.expr(p + 1, end)?;
+        let q = self.ws(q, end);
+        if q >= end || self.src[q] != b')' {
+            return Err("syntax error");
+        }
+        Ok((num(v)?, q + 1))
     }
 
     /// Runs the program to its end.
@@ -241,6 +361,104 @@ impl<'p> Basic<'p> {
         }
         if let Some(p) = self.kw(p, end, "PRINT").or_else(|| (self.src[p] == b'?').then_some(p + 1)) {
             return self.print(host, p, end).map(Flow::Next);
+        }
+        // Step 258: procedures. Reached in order, a DEFine is skipped.
+        if self.def_proc(p, end).is_some() {
+            let j = self.find_end(li, "DEFINE", 3, None)?;
+            return Ok(self.after_line(j));
+        }
+        if self.end_of(p, end, "DEFINE", 3).is_some() {
+            if self.nsub == 0 {
+                return Ok(Flow::Next(end));
+            }
+            self.nsub -= 1;
+            let (l, at) = self.subs[self.nsub];
+            return Ok(Flow::Resume(l, at).fix(self));
+        }
+        // Step 258: named loops, REPeat name … END REPeat name; EXIT name
+        // leaves one (an inner one too).
+        if let Some(q) = self.kw_short(p, end, "REPEAT", 3) {
+            let (ns, ne) = self.name_at(q, end);
+            if self.nrep == self.reps.len() {
+                return Err("too deep");
+            }
+            self.reps[self.nrep] = (ns, ne, li, ne);
+            self.nrep += 1;
+            return Ok(Flow::Next(ne));
+        }
+        if let Some(q) = self.end_of(p, end, "REPEAT", 3) {
+            let n = self.name_at(q, end);
+            while self.nrep > 0 {
+                let r = self.reps[self.nrep - 1];
+                if n.1 == n.0 || self.same(n, (r.0, r.1)) {
+                    return Ok(Flow::Resume(r.2, r.3).fix(self));
+                }
+                self.nrep -= 1;
+            }
+            return Err("END REPeat without REPeat");
+        }
+        if let Some(q) = self.kw(p, end, "EXIT") {
+            let n = self.name_at(q, end);
+            while self.nrep > 0 {
+                let r = self.reps[self.nrep - 1];
+                self.nrep -= 1;
+                if n.1 == n.0 || self.same(n, (r.0, r.1)) {
+                    let j = self.find_end(li, "REPEAT", 3, Some((r.0, r.1)))?;
+                    return Ok(self.after_line(j));
+                }
+            }
+            return Err("END REPeat without REPeat");
+        }
+        // Step 263: DIM A(n) (n + 1 numbers, 0 to n), MAT A = x fills,
+        // MAT PRINT A prints them.
+        if let Some(mut q) = self.kw(p, end, "DIM") {
+            loop {
+                let ((i, s), r) = self.var(q, end)?;
+                let r = self.ws(r, end);
+                if s || r >= end || self.src[r] != b'(' {
+                    return Err("syntax error");
+                }
+                let (n, r) = self.index(r, end)?;
+                if n < 0 || self.used + n as usize + 1 > POOL {
+                    return Err("out of memory");
+                }
+                self.arr[i] = (self.used, n as usize + 1);
+                self.pool[self.used..self.used + n as usize + 1].fill(0);
+                self.used += n as usize + 1;
+                let r = self.ws(r, end);
+                if r < end && self.src[r] == b',' {
+                    q = r + 1;
+                    continue;
+                }
+                return Ok(Flow::Next(r));
+            }
+        }
+        if let Some(q) = self.kw(p, end, "MAT") {
+            if let Some(q) = self.kw(q, end, "PRINT") {
+                let ((i, _), r) = self.var(q, end)?;
+                let (start, len) = self.arr[i];
+                if len == 0 {
+                    return Err("no DIM");
+                }
+                for k in 0..len {
+                    let mut b = [0u8; 24];
+                    host.print(dec(self.pool[start + k], &mut b));
+                    host.print(if k + 1 == len { "\n" } else { " " });
+                }
+                return Ok(Flow::Next(r));
+            }
+            let ((i, _), r) = self.var(q, end)?;
+            let r = self.ws(r, end);
+            if r >= end || self.src[r] != b'=' {
+                return Err("syntax error");
+            }
+            let (v, r) = self.expr(r + 1, end)?;
+            let (start, len) = self.arr[i];
+            if len == 0 {
+                return Err("no DIM");
+            }
+            self.pool[start..start + len].fill(num(v)?);
+            return Ok(Flow::Next(r));
         }
         if let Some(p) = self.kw(p, end, "IF") {
             let (v, p) = self.expr(p, end)?;
@@ -378,9 +596,36 @@ impl<'p> Basic<'p> {
             host.lux(t.as_str());
             return Ok(Flow::Next(p));
         }
+        // Step 258: a procedure called by its name.
+        let n = self.name_at(p, end);
+        if n.1 > n.0 {
+            let after = self.ws(n.1, end);
+            if after >= end || self.src[after] == b':' {
+                if let Some(k) = (0..self.nproc).find(|&k| self.same(n, (self.procs[k].0, self.procs[k].1))) {
+                    if self.nsub == self.subs.len() {
+                        return Err("too deep");
+                    }
+                    self.subs[self.nsub] = (li, after);
+                    self.nsub += 1;
+                    return Ok(self.after_line(self.procs[k].2));
+                }
+            }
+        }
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
         let p = self.ws(p, end);
+        // Step 263: A(i) = x.
+        if !var.1 && p < end && self.src[p] == b'(' {
+            let (at, q) = self.index(p, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b'=' {
+                return Err("syntax error");
+            }
+            let (v, q) = self.expr(q + 1, end)?;
+            let e = self.element(var.0, at)?;
+            self.pool[e] = num(v)?;
+            return Ok(Flow::Next(q));
+        }
         if p >= end || self.src[p] != b'=' {
             return Err("syntax error");
         }
@@ -654,6 +899,10 @@ impl<'p> Basic<'p> {
         }
         if c.is_ascii_alphabetic() {
             let ((i, s), q) = self.var(p, end)?;
+            if !s && q < end && self.src[q] == b'(' {
+                let (at, r) = self.index(q, end)?;
+                return Ok((Val::Num(self.pool[self.element(i, at)?]), r));
+            }
             return Ok((if s { Val::Str(self.strs[i]) } else { Val::Num(self.nums[i]) }, q));
         }
         Err("syntax error")
@@ -890,6 +1139,22 @@ mod tests {
             "FF 101 -41 65\n"
         );
         assert_eq!(run("PRINT UPPER$(\"čaša đak\"); LOWER$(\"ЉУБАВ\"); FILL$(\"=\", 3)"), "ČAŠA ĐAKљубав===\n");
+    }
+
+    #[test]
+    fn procedures_and_loops() {
+        let p = "DEFine PROCedure pozdrav\n PRINT \"Zdravo\"\nEND DEFine\nI = 0\nREPeat brojanje\n I = I + 1\n IF I > 3 THEN EXIT brojanje\n pozdrav\nEND REPeat brojanje\nPRINT \"kraj \"; I";
+        assert_eq!(run(p), "Zdravo\nZdravo\nZdravo\nkraj 4\n");
+        let q = "REP spolja\n REP unutra\n  N = N + 1\n  IF N = 2 THEN EXIT spolja\n END REP unutra\nEND REP spolja\nPRINT N";
+        assert_eq!(run(q), "2\n");
+    }
+
+    #[test]
+    fn arrays() {
+        let p = "DIM A(4), B(2)\nFOR I = 0 TO 4 : A(I) = I * I : NEXT\nPRINT A(3) + A(4)\nMAT B = 7\nMAT PRINT B\nMAT PRINT A";
+        assert_eq!(run(p), "25\n7 7 7\n0 1 4 9 16\n");
+        let mut b = Basic::new("DIM A(2)\nPRINT A(3)").unwrap();
+        assert!(b.run(&mut Out(String::new())).is_err());
     }
 
     #[test]
