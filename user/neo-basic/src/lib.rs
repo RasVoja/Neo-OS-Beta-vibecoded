@@ -21,6 +21,8 @@
 
 #![no_std]
 
+mod files;
+
 pub const NAME: &str = "neo-basic.library";
 pub const ALIAS: &str = "neobasic.library";
 pub const VERSION: &str = "0.1";
@@ -61,6 +63,17 @@ pub trait Host {
     fn read_line(&mut self, _buf: &mut [u8]) -> i64 {
         -1
     }
+    /// Step 260 (B19, B24): the name of file number `index` on the volume
+    /// of `volume` ("RAM:", or "" for the current one), without the
+    /// volume, into `buf`: its length, or negative past the last file.
+    fn file_list(&mut self, _volume: &str, _index: u64, _buf: &mut [u8]) -> i64 {
+        -1
+    }
+    /// Step 260 (B21): when `path` was written, in seconds since 1970; 0
+    /// or negative when that is not known.
+    fn file_time(&mut self, _path: &str) -> i64 {
+        0
+    }
 }
 
 /// Step 260: what a `Host` file call answers when it fails.
@@ -75,7 +88,7 @@ const CHANNELS: usize = 8;
 #[derive(Clone, Copy)]
 struct Chan {
     path: Text,
-    /// 0 closed, 1 reading, 2 writing.
+    /// 0 closed, 1 reading, 2 writing, 3 a folder's names (step 260).
     mode: u8,
     pos: u64,
     size: u64,
@@ -298,6 +311,10 @@ pub struct Basic<'p> {
     /// position, and whether that is inside a DATA list. None: from the
     /// program's start.
     data: Option<(usize, usize, bool)>,
+    /// Step 260 (B23, B27): the DATA_USE, PROG_USE and DEST_USE folders,
+    /// and an NFS_USE name with its place. Kept between programs.
+    dirs: [Text; 3],
+    alias: (Text, Text),
     /// Step 258 (B9): arrays made with DIM: (variable, text or not, where
     /// its elements start, first and second size; 0 when it has one).
     arrs: [(usize, bool, usize, usize, usize); ARRAYS],
@@ -348,6 +365,8 @@ impl<'p> Basic<'p> {
             now: 0,
             chans: [Chan { path: Text::new(), mode: 0, pos: 0, size: 0 }; CHANNELS],
             data: None,
+            dirs: [Text::new(); 3],
+            alias: (Text::new(), Text::new()),
             arrs: [(0, false, 0, 0, 0); ARRAYS],
             narrs: 0,
             anums: [0; ANUMS],
@@ -790,6 +809,9 @@ impl<'p> Basic<'p> {
             let Val::Str(t) = v else { return Err("type mismatch") };
             host.lux(t.as_str());
             return Ok(Flow::Next(p));
+        }
+        if let Some(r) = self.file_care(host, p, end) {
+            return r.map(Flow::Next);
         }
         if let Some(r) = self.files(host, p, end) {
             return r.map(Flow::Next);
@@ -2167,7 +2189,7 @@ impl<'p> Basic<'p> {
             return Some((|| {
                 let (v, q) = self.expr(host, q, end)?;
                 let Val::Str(t) = v else { return Err("type mismatch") };
-                let r = host.file_delete(t.as_str());
+                let r = host.file_delete(self.full(t).as_str());
                 if r < 0 {
                     return Err(file_err(r));
                 }
@@ -2341,6 +2363,7 @@ impl<'p> Basic<'p> {
     /// Opens `path` on channel `c` the way `kind` says (0 OPEN_IN, 1
     /// OPEN_NEW, 2 OPEN_OVER, 3 OPEN).
     fn open_at(&mut self, host: &mut dyn Host, kind: usize, c: usize, path: Text) -> R<()> {
+        let path = self.full(path);
         let size = host.file_size(path.as_str());
         let size = match kind {
             0 if size < 0 => return Err(file_err(size)),
@@ -2380,6 +2403,8 @@ impl<'p> Basic<'p> {
             host.print("#");
             host.print(dec(i as i64, &mut b));
             let way = match (c.mode, self.serbian) {
+                (3, false) => " dir  ",
+                (3, true) => " fold ",
                 (1, false) => " in   ",
                 (1, true) => " čita ",
                 (_, false) => " out  ",
@@ -2450,7 +2475,8 @@ impl<'p> Basic<'p> {
     #[inline(never)]
     fn input(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
         let (c, mut q) = self.channel(host, p, end)?;
-        if self.chans[c].mode != 1 {
+        let mode = self.chans[c].mode;
+        if mode != 1 && mode != 3 {
             return Err("channel not open");
         }
         loop {
@@ -2460,6 +2486,13 @@ impl<'p> Basic<'p> {
             }
             let (var, r) = self.var(q + 1, end)?;
             q = r;
+            // Step 260 (B19): a folder's channel gives names.
+            if mode == 3 {
+                let (at, r) = self.element(host, var, q, end)?;
+                q = r;
+                self.dir_input(host, c, var, at)?;
+                continue;
+            }
             let ch = self.chans[c];
             if ch.pos >= ch.size {
                 return Err("end of file");
@@ -2670,6 +2703,9 @@ impl<'p> Basic<'p> {
     /// stays small for procedures calling procedures (step 258).
     #[inline(never)]
     fn builtin(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<Option<(Val, usize)>> {
+        if let Some(r) = self.file_fn(host, p, end) {
+            return r.map(Some);
+        }
         if let Some(r) = self.par_fn(host, p, end) {
             return r.map(Some);
         }
@@ -2687,7 +2723,7 @@ impl<'p> Basic<'p> {
             }
             let Val::Str(path) = v else { return Err("type mismatch") };
             if kind == 4 {
-                let r = host.file_size(path.as_str());
+                let r = host.file_size(self.full(path).as_str());
                 return Ok(Some((Val::Num(if r < 0 { -err_number(file_err(r)) } else { 0 }), q + 1)));
             }
             let Some(c) = (1..CHANNELS).find(|&c| self.chans[c].mode == 0) else {
@@ -3582,6 +3618,7 @@ impl Flow {
 #[cfg(test)]
 mod tests {
     extern crate std;
+    use super::files::wild;
     use super::*;
     use std::string::String;
 
@@ -3745,6 +3782,65 @@ mod tests {
         }
         fn file_delete(&mut self, path: &str) -> i64 {
             self.0.remove(path).map_or(FILE_NOT_FOUND, |_| 0)
+        }
+        fn file_list(&mut self, volume: &str, index: u64, buf: &mut [u8]) -> i64 {
+            let vol = if volume.is_empty() { "RAM:" } else { volume };
+            let Some(name) = self.0.keys().filter(|k| k.starts_with(vol)).nth(index as usize) else { return -1 };
+            let n = &name.as_bytes()[vol.len()..];
+            buf[..n.len()].copy_from_slice(n);
+            n.len() as i64
+        }
+        fn file_time(&mut self, path: &str) -> i64 {
+            if self.0.contains_key(path) {
+                1_797_606_462
+            } else {
+                -1
+            }
+        }
+    }
+
+    /// The disk, and answers typed at the questions.
+    struct Asked<'a>(&'a mut Disk, std::vec::Vec<&'static str>);
+    impl Host for Asked<'_> {
+        fn print(&mut self, text: &str) {
+            self.0.print(text)
+        }
+        fn dos(&mut self, c: &str) -> i64 {
+            self.0.print("[dos ");
+            self.0.print(c);
+            self.0.print("]");
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn file_read(&mut self, path: &str, offset: u64, buf: &mut [u8]) -> i64 {
+            self.0.file_read(path, offset, buf)
+        }
+        fn file_size(&mut self, path: &str) -> i64 {
+            self.0.file_size(path)
+        }
+        fn file_write(&mut self, path: &str, data: &[u8], append: bool) -> i64 {
+            self.0.file_write(path, data, append)
+        }
+        fn file_delete(&mut self, path: &str) -> i64 {
+            self.0.file_delete(path)
+        }
+        fn file_list(&mut self, volume: &str, index: u64, buf: &mut [u8]) -> i64 {
+            self.0.file_list(volume, index, buf)
+        }
+        fn file_time(&mut self, path: &str) -> i64 {
+            self.0.file_time(path)
+        }
+        fn read_line(&mut self, buf: &mut [u8]) -> i64 {
+            if self.1.is_empty() {
+                return -1;
+            }
+            let a = self.1.remove(0);
+            self.0.print(a);
+            self.0.print("\n");
+            buf[..a.len()].copy_from_slice(a.as_bytes());
+            a.len() as i64
         }
     }
 
@@ -4071,5 +4167,36 @@ mod tests {
         let e = b.run(&mut Out(String::new())).unwrap_err();
         assert_eq!(b.failed_at(), Some((20, "PRINT a: PRINT  1 / 0: PRINT 2", 9, 12)));
         assert!(e.explain(true).starts_with("Deliš nulom"));
+    }
+    #[test]
+    fn file_care_260() {
+        let mut d = Disk(Default::default(), String::new());
+        // Default folders, the copy family, file facts.
+        let p = "DATA_USE \"RAM:docs\": OPEN_NEW #1, \"a.txt\": PRINT #1, \"zdravo\": CLOSE\nCOPY \"a.txt\" TO \"b.txt\": COPY_O \"a.txt\", \"b.txt\": RENAME \"b.txt\" TO \"c.txt\"\nDEST_USE \"RAM:bak\": COPY \"a.txt\"\nDDOWN \"x\": DLIST: DNEXT \"y\": DUP: DUP: DLIST\nDATA_USE \"RAM:docs/\": WDIR \"*.txt\"\nOPEN_DIR #2, \"\": PRINT FNAME$(#2); FTYP(#2); FTYP(\"a.txt\"); FUPDT(\"a.txt\"); FDAT(#2)\n10 IF EOF(#2) THEN CLOSE #2: GOTO 20\nINPUT #2, n$: PRINT \"[\"; n$; \"]\": GOTO 10\n20 WSTAT \"c*\"";
+        let out = run_on(&mut d, p).unwrap();
+        assert_eq!(
+            out,
+            "data: RAM:docs/x/\nprog: \ndest: RAM:bak/\ndata: RAM:\nprog: \ndest: RAM:bak/\nRAM:docs/a.txt\nRAM:docs/c.txt\nRAM:docs/255017976064620\n[a.txt]\n[c.txt]\nRAM:docs/c.txt  7 bytes  2026-12-18 15:07\n"
+        );
+        assert_eq!(d.0["RAM:bak/a.txt"], b"zdravo\n");
+        assert!(!d.0.contains_key("RAM:docs/b.txt"));
+        let err = |d: &mut Disk, p: &str| run_on(d, p).unwrap_err().what;
+        assert_eq!(err(&mut d, "COPY \"RAM:docs/a.txt\" TO \"RAM:docs/c.txt\""), "already exists");
+        // PUT and GET.
+        let p = "OPEN_OVER #3, \"RAM:v\": PUT #3, -5, \"Đak\", 70000: CLOSE\nOPEN_IN #3, \"RAM:v\": GET #3, a, b$, c: PRINT a; b$; c; FLEN(#3): GET #3\\8, x$: PRINT x$";
+        assert_eq!(run_on(&mut d, p).unwrap(), "-5Đak7000022\nĐak\n");
+        // Asking for each file: No, Yes; All; and a rename by pattern.
+        let p = "WDEL \"RAM:docs/*\"\nWCOPY \"RAM:bak/*\" TO \"RAM:k/\"\nWREN \"RAM:k/*.txt\" TO \"RAM:k/*.bak\"\nNFS_USE \"pi\", \"RAM:share/\": OPEN_NEW #1, \"pi:z\": CLOSE: FSERVE: SPL \"pi:z\"";
+        d.1.clear();
+        let mut a = Asked(&mut d, std::vec!["n", "y", "a", "d"]);
+        Basic::new(p).unwrap().run(&mut a).unwrap();
+        assert_eq!(
+            d.1,
+            "Delete RAM:docs/a.txt? (Yes, No, All, Quit) n\nDelete RAM:docs/c.txt? (Yes, No, All, Quit) y\nCopy RAM:bak/a.txt to RAM:k/a.txt? (Yes, No, All, Quit) a\nRename RAM:k/a.txt to RAM:k/a.bak? (Yes, No, All, Quit) d\nFSERVE: the Neo network disk is not there yet (step 243); no files are shared.\n[dos PRINT RAM:share/z]"
+        );
+        assert!(d.0.contains_key("RAM:docs/a.txt") && !d.0.contains_key("RAM:docs/c.txt"));
+        assert!(d.0.contains_key("RAM:k/a.bak") && !d.0.contains_key("RAM:k/a.txt") && d.0.contains_key("RAM:share/z"));
+        assert_eq!(err(&mut d, "WDEL \"RAM:k/*\""), "no keyboard");
+        assert!(wild(b"#?.txt", b"A.TXT") && !wild(b"a?c", b"ac") && wild(b"*", b""));
     }
 }

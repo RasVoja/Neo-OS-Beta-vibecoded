@@ -4192,3 +4192,20 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Decided (unattended): `REPORT` writes to the screen only (no `#channel`); only twelve `ERR_xx` have a Neo error to stand for (no `ERR_NC`, `ERR_IU`, `ERR_BN`...).
 - Tested: host tests in `user/neo-basic` (25: WHEN block with CONTINUE, RETRY after a fix, END WHEN stopping at the right line, TRAP and REPORT, ON ERROR GO TO, HELP's marked statement); boot test (x86_64): a new block types an error, HELP and a WHEN ERROR line. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 25 h.
+
+## Neo BASIC file care, the rest of step 260 (18 December 2026, B19 to B27)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | `OPEN_DIR #n, folder$` and `FOP_DIR(folder$)`: `INPUT #n` gives the names in the folder one by one, `EOF(#n)` after the last (B19, B20) | `user/neo-basic/src/files.rs` |
+| 260 | `FNAME$`, `FTYP` (0 a file, 255 a folder), `FUPDT` (when written, from the disk), `FDAT`, `FXTRA`, `FBKDT` (0), of a channel or a name (B21) | `user/neo-basic/src/files.rs` |
+| 260 | `PUT #n, 7, "ime"` and `GET #n[\pos], a, b$`: numbers as 8 bytes, texts as a 2-byte length and the bytes (QL style); `FLUSH` (B22) | `user/neo-basic/src/files.rs` |
+| 260 | `DATA_USE`, `PROG_USE`, `DEST_USE`, `DLIST`, `DDOWN`, `DUP`, `DNEXT`: default folders; names without a volume go to the DATA_USE folder (B23) | `user/neo-basic/src/files.rs` |
+| 260 | `WDIR`, `WSTAT`, `WCOPY`, `WDEL`, `WREN` with `*`, `?` and `#?`; the last three ask for each file "Yes, No, All, Quit" (Serbian "Da, Ne, Sve, Kraj") (B24) | `user/neo-basic/src/files.rs` |
+| 260 | `COPY a TO b` (error if b is there), `COPY_O`, `COPY_N`, `COPY_H`, `RENAME`; `COPY a` alone copies into the DEST_USE folder; `SPL`/`SPLF` print with Neo DOS `PRINT` (B25) | `user/neo-basic/src/files.rs` |
+| 260 | `NFS_USE "pi", "RAM:share/"`: a short name for a place; `FSERVE` says the Neo network disk is not there yet (step 243) (B27) | `user/neo-basic/src/files.rs` |
+| 260 | Neo DOS gives Neo BASIC the volume's file list and file times (`Host::file_list`, `Host::file_time`) | `user/neodos/src/basic.rs` |
+
+- Decided (unattended): Neo files have no QL header, so `COPY_N` and `COPY_H` copy as `COPY`; `GET`/`PUT` use Neo's own byte layout (8-byte whole numbers), not the QL floating point; with no keyboard the asking W... commands stop with "no keyboard" rather than act on every file; a wildcard command takes at most 32 files; the default folders stay between programs, as in Toolkit II; `RENAME` copies and deletes (the disk has no rename call for Neo BASIC); `FSERVE` waits for step 243.
+- Tested: host tests in `user/neo-basic` (26: default folders, the copy family, file facts, a folder's channel, GET/PUT, WDEL/WCOPY/WREN with answers, no keyboard, NFS_USE, SPL, patterns); boot test (x86_64): a new block types DATA_USE, COPY, WDIR, OPEN_DIR, FTYP and WDEL with an answer in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.

@@ -2548,6 +2548,22 @@ expect "^You divide by zero"
 expect "^w3$"
 expect "^dalje$"
 
+# Step 260: DATA_USE, COPY, WDIR, OPEN_DIR, FTYP, WDEL asking (answered y).
+input='basic data_use "ram:d": open_new #1,"a": print #1,"x": close: copy "a" to "b": wdir
+basic open_dir #2,"": input #2,a$: print "n"; a$; ftyp(#2): wdel "b"
+y
+basic print ftest("b"); ftest("a")
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC file care: exit status $status, expected 33"
+expect "^ram:d/a$"
+expect "^ram:d/b$"
+expect "^na255$"
+expect "Delete ram:d/b? (Yes, No, All, Quit)"
+expect "^-100$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

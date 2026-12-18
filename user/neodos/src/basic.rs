@@ -77,6 +77,19 @@ impl neo_basic::Host for DosHost<'_> {
         neo_rt::remove(crate::VOLUMES[v].1, rel).map_or(neo_basic::FILE_NOT_FOUND, |_| 0)
     }
 
+    /// Step 260 (B19, B24): the volume's file list, for OPEN_DIR and the
+    /// W... commands.
+    fn file_list(&mut self, volume: &str, index: u64, buf: &mut [u8]) -> i64 {
+        let Some((v, _)) = self.shell.resolve(volume) else { return -1 };
+        neo_rt::list(crate::VOLUMES[v].1, index, buf).map_or(-1, |n| n.min(buf.len()) as i64)
+    }
+
+    /// Step 260 (B21): FUPDT, when the file was written.
+    fn file_time(&mut self, path: &str) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return -1 };
+        neo_rt::file_time(crate::VOLUMES[v].1, rel).map_or(-1, |t| t as i64)
+    }
+
     /// Step 260: INPUT reads a line from the keyboard, as ASK does.
     fn read_line(&mut self, buf: &mut [u8]) -> i64 {
         let mut line = [0u8; crate::LINE_MAX];
