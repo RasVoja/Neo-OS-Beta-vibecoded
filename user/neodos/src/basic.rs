@@ -77,6 +77,21 @@ impl neo_basic::Host for DosHost<'_> {
         neo_rt::remove(crate::VOLUMES[v].1, rel).map_or(neo_basic::FILE_NOT_FOUND, |_| 0)
     }
 
+    /// Step 260: INPUT reads a line from the keyboard, as ASK does.
+    fn read_line(&mut self, buf: &mut [u8]) -> i64 {
+        let mut line = [0u8; crate::LINE_MAX];
+        let mut h = crate::History {
+            lines: [[0; crate::LINE_MAX]; crate::HISTORY],
+            lens: [0; crate::HISTORY],
+            count: 0,
+            next: 0,
+        };
+        let got = crate::read_line(crate::keys(), &mut line, &mut h).unwrap_or("");
+        let k = got.len().min(buf.len());
+        buf[..k].copy_from_slice(&got.as_bytes()[..k]);
+        k as i64
+    }
+
     /// Step 261: the wall clock in the zone set with TZ (UTC without one).
     fn now(&mut self) -> u64 {
         let utc = neo_rt::clock();

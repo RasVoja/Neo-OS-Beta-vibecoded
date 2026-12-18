@@ -2446,6 +2446,20 @@ expect "^1,234.561.23E+04$"
 expect "^d:[A-Z][a-z]*day x6$"
 expect "^zdravo7$"
 
+# Step 260: typed INPUT, FOP_IN, FTEST and CHANNELS.
+fresh_disk
+input='basic input "ime"; a$: print "zdravo "; a$
+Ana
+basic open_over #1,"ram:u": print #1,"a": close: c=fop_in("ram:u"): print "c"; c; ftest("ram:nema"): channels
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC INPUT, FOP_IN, CHANNELS: exit status $status, expected 33"
+expect "^zdravo Ana$"
+expect "^c1-10$"
+expect "^#1 in   ram:u  at 0 of 2$"
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

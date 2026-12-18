@@ -56,6 +56,11 @@ pub trait Host {
     fn file_delete(&mut self, _path: &str) -> i64 {
         FILE_NOT_FOUND
     }
+    /// Step 260: one line typed by the user (for `INPUT`), without its
+    /// newline: its length, or negative when there is no keyboard.
+    fn read_line(&mut self, _buf: &mut [u8]) -> i64 {
+        -1
+    }
 }
 
 /// Step 260: what a `Host` file call answers when it fails.
@@ -141,6 +146,7 @@ impl Error {
             "end of file" => "kraj fajla",
             "not allowed" => "nije dozvoljeno (disk samo za čitanje?)",
             "disk full" => "disk je pun",
+            "no keyboard" => "nema tastature za INPUT",
             _ => "greška",
         }
     }
@@ -327,7 +333,7 @@ impl<'p> Basic<'p> {
             // Step 260: PRINT #3, ... writes to a channel.
             let q = self.ws(p, end);
             if q < end && self.src[q] == b'#' {
-                let (c, q) = self.channel(q, end)?;
+                let (c, q) = self.channel(host, q, end)?;
                 if self.chans[c].mode != 2 {
                     return Err("channel not open");
                 }
@@ -347,7 +353,7 @@ impl<'p> Basic<'p> {
             return self.print(host, p, end).map(Flow::Next);
         }
         if let Some(p) = self.kw(p, end, "IF") {
-            let (v, p) = self.expr(p, end)?;
+            let (v, p) = self.expr(host, p, end)?;
             let p = self.kw(p, end, "THEN").ok_or("syntax error")?;
             if num(v)? == 0 {
                 return Ok(Flow::Next(end));
@@ -355,17 +361,17 @@ impl<'p> Basic<'p> {
             // THEN 100 is GOTO 100.
             let q = self.ws(p, end);
             if q < end && self.src[q].is_ascii_digit() {
-                let (n, _) = self.expr(q, end)?;
+                let (n, _) = self.expr(host, q, end)?;
                 return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
             }
             return self.statement(host, li, p, end);
         }
         if let Some(p) = self.kw(p, end, "GOTO") {
-            let (n, _) = self.expr(p, end)?;
+            let (n, _) = self.expr(host, p, end)?;
             return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
         }
         if let Some(p) = self.kw(p, end, "GOSUB") {
-            let (n, p) = self.expr(p, end)?;
+            let (n, p) = self.expr(host, p, end)?;
             if self.nsub == self.subs.len() {
                 return Err("too deep");
             }
@@ -386,7 +392,7 @@ impl<'p> Basic<'p> {
         if let Some(q) = self.kw(p, end, "ON").or_else(|| self.kw(p, end, "WHEN")) {
             let q = self.kw(q, end, "ERROR").ok_or("syntax error")?;
             let q = self.kw(q, end, "GOTO").ok_or("syntax error")?;
-            let (n, q) = self.expr(q, end)?;
+            let (n, q) = self.expr(host, q, end)?;
             let n = num(n)?;
             self.on_error = if n == 0 { None } else { Some(self.find_line(n)?) };
             return Ok(Flow::Next(q));
@@ -410,7 +416,7 @@ impl<'p> Basic<'p> {
             }
             let w = self.ws(q, end);
             if w < end && self.src[w].is_ascii_digit() {
-                let (n, _) = self.expr(w, end)?;
+                let (n, _) = self.expr(host, w, end)?;
                 return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
             }
             return Ok(Flow::Jump(l, at));
@@ -427,12 +433,12 @@ impl<'p> Basic<'p> {
             if p >= end || self.src[p] != b'=' {
                 return Err("syntax error");
             }
-            let (from, p) = self.expr(p + 1, end)?;
+            let (from, p) = self.expr(host, p + 1, end)?;
             let p = self.kw(p, end, "TO").ok_or("syntax error")?;
-            let (to, p) = self.expr(p, end)?;
+            let (to, p) = self.expr(host, p, end)?;
             let (step, p) = match self.kw(p, end, "STEP") {
                 Some(p) => {
-                    let (s, p) = self.expr(p, end)?;
+                    let (s, p) = self.expr(host, p, end)?;
                     (num(s)?, p)
                 }
                 None => (1, p),
@@ -471,13 +477,13 @@ impl<'p> Basic<'p> {
             return Err("NEXT without FOR");
         }
         if let Some(p) = self.kw(p, end, "DOS") {
-            let (v, p) = self.expr(p, end)?;
+            let (v, p) = self.expr(host, p, end)?;
             let Val::Str(t) = v else { return Err("type mismatch") };
             host.dos(t.as_str());
             return Ok(Flow::Next(p));
         }
         if let Some(p) = self.kw(p, end, "LUX") {
-            let (v, p) = self.expr(p, end)?;
+            let (v, p) = self.expr(host, p, end)?;
             let Val::Str(t) = v else { return Err("type mismatch") };
             host.lux(t.as_str());
             return Ok(Flow::Next(p));
@@ -491,7 +497,7 @@ impl<'p> Basic<'p> {
         if p >= end || self.src[p] != b'=' {
             return Err("syntax error");
         }
-        let (v, p) = self.expr(p + 1, end)?;
+        let (v, p) = self.expr(host, p + 1, end)?;
         match (var.1, v) {
             (false, Val::Num(n)) => self.nums[var.0] = n,
             (true, Val::Str(t)) => self.strs[var.0] = t,
@@ -507,7 +513,7 @@ impl<'p> Basic<'p> {
             if p >= end || self.src[p] == b':' {
                 break;
             }
-            let (v, q) = self.expr(p, end)?;
+            let (v, q) = self.expr(host, p, end)?;
             match v {
                 Val::Num(n) => {
                     let mut b = [0u8; 24];
@@ -544,7 +550,7 @@ impl<'p> Basic<'p> {
     /// line at the first field left without one. Ends the line unless
     /// the statement ends with `;`.
     fn print_using(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
-        let (t, mut p) = self.expr(p, end)?;
+        let (t, mut p) = self.expr(host, p, end)?;
         let Val::Str(tpl) = t else { return Err("type mismatch") };
         let mut vals = [Val::Num(0); 8];
         let mut n = 0;
@@ -563,7 +569,7 @@ impl<'p> Basic<'p> {
             if n == vals.len() {
                 return Err("bad argument");
             }
-            let (v, q) = self.expr(q, end)?;
+            let (v, q) = self.expr(host, q, end)?;
             vals[n] = v;
             n += 1;
             p = q;
@@ -576,10 +582,10 @@ impl<'p> Basic<'p> {
     }
 
     /// Step 260: `#n` (the `#` may be left out): the channel's index.
-    fn channel(&self, p: usize, end: usize) -> R<(usize, usize)> {
+    fn channel(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(usize, usize)> {
         let p = self.ws(p, end);
         let p = if p < end && self.src[p] == b'#' { p + 1 } else { p };
-        let (v, q) = self.unary(p, end)?;
+        let (v, q) = self.unary(host, p, end)?;
         let c = num(v)?;
         if !(1..CHANNELS as i64).contains(&c) {
             return Err("bad channel");
@@ -607,14 +613,18 @@ impl<'p> Basic<'p> {
                 }
                 return Some(Ok(w));
             }
-            return Some(self.channel(w, end).map(|(c, q)| {
+            return Some(self.channel(host, w, end).map(|(c, q)| {
                 self.chans[c].mode = 0;
                 q
             }));
         }
+        if let Some(q) = self.kw(p, end, "CHANNELS") {
+            self.list_channels(host);
+            return Some(Ok(q));
+        }
         if let Some(q) = self.kw(p, end, "DELETE") {
             return Some((|| {
-                let (v, q) = self.expr(q, end)?;
+                let (v, q) = self.expr(host, q, end)?;
                 let Val::Str(t) = v else { return Err("type mismatch") };
                 let r = host.file_delete(t.as_str());
                 if r < 0 {
@@ -626,8 +636,7 @@ impl<'p> Basic<'p> {
         if let Some(q) = self.kw(p, end, "INPUT") {
             let w = self.ws(q, end);
             if w >= end || self.src[w] != b'#' {
-                // Typed INPUT waits for the console (to come with step 258).
-                return Some(Err("syntax error"));
+                return Some(self.typed_input(host, w, end));
             }
             return Some(self.input(host, w, end));
         }
@@ -635,13 +644,20 @@ impl<'p> Basic<'p> {
     }
 
     fn open(&mut self, host: &mut dyn Host, kind: usize, p: usize, end: usize) -> R<usize> {
-        let (c, q) = self.channel(p, end)?;
+        let (c, q) = self.channel(host, p, end)?;
         let q = self.ws(q, end);
         if q >= end || self.src[q] != b',' {
             return Err("syntax error");
         }
-        let (v, q) = self.expr(q + 1, end)?;
+        let (v, q) = self.expr(host, q + 1, end)?;
         let Val::Str(path) = v else { return Err("type mismatch") };
+        self.open_at(host, kind, c, path)?;
+        Ok(q)
+    }
+
+    /// Opens `path` on channel `c` the way `kind` says (0 OPEN_IN, 1
+    /// OPEN_NEW, 2 OPEN_OVER, 3 OPEN).
+    fn open_at(&mut self, host: &mut dyn Host, kind: usize, c: usize, path: Text) -> R<()> {
         let size = host.file_size(path.as_str());
         let size = match kind {
             0 if size < 0 => return Err(file_err(size)),
@@ -664,11 +680,90 @@ impl<'p> Basic<'p> {
             _ => size as u64,
         };
         self.chans[c] = Chan { path, mode: if kind == 0 { 1 } else { 2 }, pos: 0, size };
-        Ok(q)
+        Ok(())
+    }
+
+    /// Step 260: `CHANNELS` lists the open channels: number, way, file,
+    /// position and length (Serbian when the carrier asks).
+    fn list_channels(&self, host: &mut dyn Host) {
+        let mut any = false;
+        for (i, c) in self.chans.iter().enumerate() {
+            if c.mode == 0 {
+                continue;
+            }
+            any = true;
+            let mut b = [0u8; 24];
+            host.print("#");
+            host.print(dec(i as i64, &mut b));
+            let way = match (c.mode, self.serbian) {
+                (1, false) => " in   ",
+                (1, true) => " čita ",
+                (_, false) => " out  ",
+                (_, true) => " piše ",
+            };
+            host.print(way);
+            host.print(c.path.as_str());
+            host.print(if self.serbian { "  na " } else { "  at " });
+            let at = if c.mode == 1 { c.pos } else { c.size };
+            host.print(dec(at as i64, &mut b));
+            host.print(if self.serbian { " od " } else { " of " });
+            host.print(dec(c.size as i64, &mut b));
+            host.print("\n");
+        }
+        if !any {
+            host.print(if self.serbian { "Nijedan kanal nije otvoren.\n" } else { "No channel is open.\n" });
+        }
+    }
+
+    /// Step 260: `INPUT ["question";] A$, B`: asks on the screen and reads
+    /// one typed line per variable (numbers through VAL). Each variable
+    /// after the first, and the first without a question, asks with `? `.
+    fn typed_input(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let mut q = self.ws(p, end);
+        let mut asked = false;
+        if q < end && self.src[q] == b'"' {
+            let (v, r) = self.primary(host, q, end)?;
+            let Val::Str(t) = v else { return Err("type mismatch") };
+            host.print(t.as_str());
+            let r = self.ws(r, end);
+            if r >= end || (self.src[r] != b';' && self.src[r] != b',') {
+                return Err("syntax error");
+            }
+            // `;` adds the question mark (as in Microsoft BASIC), `,` not.
+            if self.src[r] == b';' {
+                host.print("? ");
+            }
+            q = r + 1;
+            asked = true;
+        }
+        loop {
+            let (var, r) = self.var(q, end)?;
+            if !asked {
+                host.print("? ");
+            }
+            asked = false;
+            let mut buf = [0u8; STR_MAX];
+            let got = host.read_line(&mut buf);
+            if got < 0 {
+                return Err("no keyboard");
+            }
+            let mut t = Text::new();
+            t.push(&buf[..(got as usize).min(STR_MAX)]);
+            if var.1 {
+                self.strs[var.0] = t;
+            } else {
+                self.nums[var.0] = num(func(6, &[Val::Str(t)], self.marks)?)?;
+            }
+            let r = self.ws(r, end);
+            if r >= end || self.src[r] != b',' {
+                return Ok(r);
+            }
+            q = r + 1;
+        }
     }
 
     fn input(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
-        let (c, mut q) = self.channel(p, end)?;
+        let (c, mut q) = self.channel(host, p, end)?;
         if self.chans[c].mode != 1 {
             return Err("channel not open");
         }
@@ -724,43 +819,43 @@ impl<'p> Basic<'p> {
         Ok(((i, false), q))
     }
 
-    fn expr(&self, p: usize, end: usize) -> R<(Val, usize)> {
-        let (mut a, mut p) = self.and(p, end)?;
+    fn expr(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
+        let (mut a, mut p) = self.and(host, p, end)?;
         while let Some(q) = self.kw(p, end, "OR") {
-            let (b, q) = self.and(q, end)?;
+            let (b, q) = self.and(host, q, end)?;
             a = Val::Num(((num(a)? != 0) || (num(b)? != 0)) as i64 * -1);
             p = q;
         }
         Ok((a, p))
     }
 
-    fn and(&self, p: usize, end: usize) -> R<(Val, usize)> {
-        let (mut a, mut p) = self.not(p, end)?;
+    fn and(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
+        let (mut a, mut p) = self.not(host, p, end)?;
         while let Some(q) = self.kw(p, end, "AND") {
-            let (b, q) = self.not(q, end)?;
+            let (b, q) = self.not(host, q, end)?;
             a = Val::Num(((num(a)? != 0) && (num(b)? != 0)) as i64 * -1);
             p = q;
         }
         Ok((a, p))
     }
 
-    fn not(&self, p: usize, end: usize) -> R<(Val, usize)> {
+    fn not(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
         if let Some(q) = self.kw(p, end, "NOT") {
-            let (v, q) = self.not(q, end)?;
+            let (v, q) = self.not(host, q, end)?;
             return Ok((Val::Num((num(v)? == 0) as i64 * -1), q));
         }
-        self.compare(p, end)
+        self.compare(host, p, end)
     }
 
-    fn compare(&self, p: usize, end: usize) -> R<(Val, usize)> {
-        let (mut a, mut p) = self.add(p, end)?;
+    fn compare(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
+        let (mut a, mut p) = self.add(host, p, end)?;
         // Step 261: SuperBASIC's operator, `"ana" INSTR ime$`: where the
         // left text starts in the right one (0: nowhere), before any
         // comparison. The function form INSTR( ) is in `func`.
         if let Some(q) = self.kw(p, end, "INSTR") {
             let w = self.ws(q, end);
             if w < end && self.src[w] != b'(' {
-                let (b, r) = self.add(q, end)?;
+                let (b, r) = self.add(host, q, end)?;
                 a = func(3, &[b, a], self.marks)?;
                 p = r;
             }
@@ -776,7 +871,7 @@ impl<'p> Basic<'p> {
             (_, Some(b'>')) if q < end => (5, 1),
             _ => return Ok((a, p)),
         };
-        let (b, r) = self.add(q + len, end)?;
+        let (b, r) = self.add(host, q + len, end)?;
         let ord = match (a, b) {
             (Val::Num(x), Val::Num(y)) => x.cmp(&y),
             (Val::Str(x), Val::Str(y)) => x.as_str().cmp(y.as_str()),
@@ -794,15 +889,15 @@ impl<'p> Basic<'p> {
         Ok((Val::Num(t as i64 * -1), r))
     }
 
-    fn add(&self, p: usize, end: usize) -> R<(Val, usize)> {
-        let (mut a, mut p) = self.mul(p, end)?;
+    fn add(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
+        let (mut a, mut p) = self.mul(host, p, end)?;
         loop {
             let q = self.ws(p, end);
             if q >= end || (self.src[q] != b'+' && self.src[q] != b'-') {
                 return Ok((a, p));
             }
             let plus = self.src[q] == b'+';
-            let (b, r) = self.mul(q + 1, end)?;
+            let (b, r) = self.mul(host, q + 1, end)?;
             a = match (a, b, plus) {
                 (Val::Num(x), Val::Num(y), true) => Val::Num(x.wrapping_add(y)),
                 (Val::Num(x), Val::Num(y), false) => Val::Num(x.wrapping_sub(y)),
@@ -816,8 +911,8 @@ impl<'p> Basic<'p> {
         }
     }
 
-    fn mul(&self, p: usize, end: usize) -> R<(Val, usize)> {
-        let (mut a, mut p) = self.unary(p, end)?;
+    fn mul(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
+        let (mut a, mut p) = self.unary(host, p, end)?;
         loop {
             let q = self.ws(p, end);
             let op = if q < end && (self.src[q] == b'*' || self.src[q] == b'/') {
@@ -826,7 +921,7 @@ impl<'p> Basic<'p> {
                 self.kw(q, end, "MOD").map(|r| (b'%', r))
             };
             let Some((op, q)) = op else { return Ok((a, p)) };
-            let (b, r) = self.unary(q, end)?;
+            let (b, r) = self.unary(host, q, end)?;
             let (x, y) = (num(a)?, num(b)?);
             a = Val::Num(match op {
                 b'*' => x.wrapping_mul(y),
@@ -838,16 +933,16 @@ impl<'p> Basic<'p> {
         }
     }
 
-    fn unary(&self, p: usize, end: usize) -> R<(Val, usize)> {
+    fn unary(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
         let q = self.ws(p, end);
         if q < end && self.src[q] == b'-' {
-            let (v, r) = self.unary(q + 1, end)?;
+            let (v, r) = self.unary(host, q + 1, end)?;
             return Ok((Val::Num(-num(v)?), r));
         }
-        self.primary(q, end)
+        self.primary(host, q, end)
     }
 
-    fn primary(&self, p: usize, end: usize) -> R<(Val, usize)> {
+    fn primary(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(Val, usize)> {
         let p = self.ws(p, end);
         if p >= end {
             return Err("syntax error");
@@ -869,18 +964,45 @@ impl<'p> Basic<'p> {
             return Ok((Val::Str(t), p + close + 2));
         }
         if c == b'(' {
-            let (v, q) = self.expr(p + 1, end)?;
+            let (v, q) = self.expr(host, p + 1, end)?;
             let q = self.ws(q, end);
             if q >= end || self.src[q] != b')' {
                 return Err("syntax error");
             }
             return Ok((v, q + 1));
         }
-        // Step 260: EOF(#n) is true (-1) once everything is read; FLEN(#n)
-        // the file's length in bytes.
-        for (name, f) in [("EOF(", 0), ("FLEN(", 1)] {
+        // Step 260: FOP_IN, FOP_NEW, FOP_OVER and FOPEN open like the
+        // statements on the first free channel and give its number, or
+        // give a negative error number (-10 not found ...) instead of
+        // stopping the program. FTEST(path$) is 0 when the file is there.
+        const FOPS: [&str; 5] = ["FOP_IN(", "FOP_NEW(", "FOP_OVER(", "FOPEN(", "FTEST("];
+        for (kind, name) in FOPS.iter().enumerate() {
             let Some(q) = self.kw(p, end, name) else { continue };
-            let (c, q) = self.channel(q, end)?;
+            let (v, q) = self.expr(host, q, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b')' {
+                return Err("syntax error");
+            }
+            let Val::Str(path) = v else { return Err("type mismatch") };
+            if kind == 4 {
+                let r = host.file_size(path.as_str());
+                return Ok((Val::Num(if r < 0 { -err_number(file_err(r)) } else { 0 }), q + 1));
+            }
+            let Some(c) = (1..CHANNELS).find(|&c| self.chans[c].mode == 0) else {
+                return Ok((Val::Num(-err_number("bad channel")), q + 1));
+            };
+            let r = match self.open_at(host, kind, c, path) {
+                Ok(()) => c as i64,
+                Err(e) => -err_number(e),
+            };
+            return Ok((Val::Num(r), q + 1));
+        }
+        // Step 260: EOF(#n) is true (-1) once everything is read; FLEN(#n)
+        // the file's length in bytes, FPOS(#n) where the next read starts
+        // (for a file being written: its end).
+        for (name, f) in [("EOF(", 0), ("FLEN(", 1), ("FPOS(", 2)] {
+            let Some(q) = self.kw(p, end, name) else { continue };
+            let (c, q) = self.channel(host, q, end)?;
             let q = self.ws(q, end);
             if q >= end || self.src[q] != b')' {
                 return Err("syntax error");
@@ -889,7 +1011,12 @@ impl<'p> Basic<'p> {
             if ch.mode == 0 {
                 return Err("channel not open");
             }
-            let v = if f == 0 { -((ch.pos >= ch.size) as i64) } else { ch.size as i64 };
+            let v = match f {
+                0 => -((ch.pos >= ch.size) as i64),
+                1 => ch.size as i64,
+                _ if ch.mode == 1 => ch.pos as i64,
+                _ => ch.size as i64,
+            };
             return Ok((Val::Num(v), q + 1));
         }
         // Step 261: DATE$, DAY$, TIME$ (each with an optional time in
@@ -899,7 +1026,7 @@ impl<'p> Basic<'p> {
             let mut t = self.now;
             let w = self.ws(q, end);
             if w < end && self.src[w] == b'(' {
-                let (v, r) = self.expr(w + 1, end)?;
+                let (v, r) = self.expr(host, w + 1, end)?;
                 let r = self.ws(r, end);
                 if r >= end || self.src[r] != b')' {
                     return Err("syntax error");
@@ -975,7 +1102,7 @@ impl<'p> Basic<'p> {
             let mut args = [Val::Num(0), Val::Num(0), Val::Num(0)];
             let mut n = 0;
             loop {
-                let (v, r) = self.expr(q, end)?;
+                let (v, r) = self.expr(host, q, end)?;
                 if n == 3 {
                     return Err("syntax error");
                 }
@@ -996,7 +1123,7 @@ impl<'p> Basic<'p> {
         }
         for (name, f) in [("LEN(", 0), ("ABS(", 1), ("STR$(", 2), ("CHR$(", 3)] {
             if let Some(q) = self.kw(p, end, name) {
-                let (v, q) = self.expr(q, end)?;
+                let (v, q) = self.expr(host, q, end)?;
                 let q = self.ws(q, end);
                 if q >= end || self.src[q] != b')' {
                     return Err("syntax error");
@@ -1037,7 +1164,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 16] = [
+const ERRORS: [(&str, i64); 17] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -1054,6 +1181,7 @@ const ERRORS: [(&str, i64); 16] = [
     ("end of file", 14),
     ("not allowed", 15),
     ("disk full", 16),
+    ("no keyboard", 17),
 ];
 
 /// Step 260: a Host's FILE_* code as an error.
@@ -1105,6 +1233,26 @@ impl Host for FileOut<'_> {
     }
     fn lux(&mut self, words: &str) -> i64 {
         self.host.lux(words)
+    }
+    fn now(&mut self) -> u64 {
+        self.host.now()
+    }
+    fn file_read(&mut self, path: &str, offset: u64, buf: &mut [u8]) -> i64 {
+        self.host.file_read(path, offset, buf)
+    }
+    fn file_size(&mut self, path: &str) -> i64 {
+        self.host.file_size(path)
+    }
+    fn file_write(&mut self, path: &str, data: &[u8], append: bool) -> i64 {
+        // What PRINT # gathered goes first, so the file keeps its order.
+        self.flush();
+        self.host.file_write(path, data, append)
+    }
+    fn file_delete(&mut self, path: &str) -> i64 {
+        self.host.file_delete(path)
+    }
+    fn read_line(&mut self, buf: &mut [u8]) -> i64 {
+        self.host.read_line(buf)
     }
 }
 
@@ -1799,5 +1947,56 @@ mod tests {
         run_on(&mut d, "DELETE \"RAM:n\"").unwrap();
         assert!(!d.0.contains_key("RAM:n"));
         assert_eq!(err(&mut d, "DELETE \"RAM:n\""), "not found");
+    }
+
+    #[test]
+    fn fop_ftest_fpos_channels() {
+        let mut d = Disk(Default::default(), String::new());
+        d.0.insert("RAM:a".into(), b"prvi\ndrugi\n".to_vec());
+        let p = "C = FOP_IN(\"RAM:a\")\nINPUT #C, A$\nPRINT C; \" \"; A$; \" \"; FPOS(#C); \" \"; FLEN(#C)\nPRINT FOP_IN(\"RAM:nema\"); FTEST(\"RAM:a\"); FTEST(\"RAM:nema\")\nN = FOP_NEW(\"RAM:a\"): PRINT N\nW = FOP_NEW(\"RAM:b\"): PRINT #W, \"x\"\nCHANNELS";
+        assert_eq!(
+            run_on(&mut d, p).unwrap(),
+            "1 prvi 5 11\n-100-10\n-11\n#1 in   RAM:a  at 5 of 11\n#2 out  RAM:b  at 2 of 2\n"
+        );
+        // All seven taken: the eighth gets -13 (bad channel).
+        let p = "FOR I = 1 TO 8: C = FOPEN(\"RAM:c\"): NEXT: PRINT C";
+        assert_eq!(run_on(&mut d, p).unwrap(), "-13\n");
+        let mut b = Basic::new("CHANNELS").unwrap();
+        b.serbian(true);
+        d.1.clear();
+        b.run(&mut d).unwrap();
+        assert_eq!(d.1, "Nijedan kanal nije otvoren.\n");
+    }
+
+    /// Types its lines one by one for INPUT.
+    struct Keys(&'static [&'static str], usize, String);
+    impl Host for Keys {
+        fn print(&mut self, text: &str) {
+            self.2.push_str(text);
+        }
+        fn dos(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn read_line(&mut self, buf: &mut [u8]) -> i64 {
+            let Some(l) = self.0.get(self.1) else { return -1 };
+            self.1 += 1;
+            buf[..l.len()].copy_from_slice(l.as_bytes());
+            l.len() as i64
+        }
+    }
+
+    #[test]
+    fn typed_input() {
+        let mut k = Keys(&["Đorđe", "40"], 0, String::new());
+        Basic::new("INPUT \"Ime\"; I$, G\nPRINT \"Zdravo \"; I$; \", \"; G + 2").unwrap().run(&mut k).unwrap();
+        assert_eq!(k.2, "Ime? ? Zdravo Đorđe, 42\n");
+        let mut k = Keys(&["7"], 0, String::new());
+        Basic::new("INPUT A: PRINT A * 6").unwrap().run(&mut k).unwrap();
+        assert_eq!(k.2, "? 42\n");
+        let e = Basic::new("INPUT A: INPUT B").unwrap().run(&mut k).unwrap_err();
+        assert_eq!(e.what, "no keyboard");
     }
 }

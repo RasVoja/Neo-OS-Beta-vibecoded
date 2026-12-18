@@ -4067,3 +4067,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Tested: host tests in `user/neo-basic` (a disk in memory: write, read back line by line until EOF, numbers, OPEN adding, every error, ON ERROR, DELETE); `neodos` builds without warnings for x86_64 and AArch64. Boot tests passed in QEMU without KVM (with steps 261 and 260 together): `test-boot-x86_64.sh` (a new block types PRINT_USING, CDEC$, FEXP$, DAY$, the INSTR operator and a file written to RAM: and read back), `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - `scripts/setup-wsl.sh` now installs `dosfstools` and `gdisk`: `test-usb-x86_64.sh` needs `mkfs.fat` and `sgdisk`.
 - About 70 h.
+
+## Neo BASIC files and channels, second part; typed INPUT (18 December 2026, step 260)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | `FOP_IN`, `FOP_NEW`, `FOP_OVER`, `FOPEN` (adds to the end): open on the first free channel and give its number, or a negative error number (-10 not found, -11 already exists, -13 no free channel...) without stopping the program; `FTEST(path$)` 0 when the file is there | `user/neo-basic/src/lib.rs` |
+| 260 | `FPOS(#n)` (where the next read starts; a written file's end) and `CHANNELS` (number, way, file, position, length; Serbian words too) | `user/neo-basic/src/lib.rs` |
+| 260 | Typed `INPUT ["question";] A$, B`: one line per variable, `?` as in Microsoft BASIC; `Host::read_line`, which Neo DOS answers from the keyboard as ASK does; error 17 *no keyboard* | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+| 260 | Expressions now reach the `Host` (needed for the FOP functions) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): an `INPUT` with several variables reads one typed line for each (not one line split by commas); the negative numbers the FOP functions give are Neo BASIC's own error numbers, as `ERR` shows them.
+- Not done: file facts (`FTYP`, `FDAT`...), direct access (`BGET`, `BPUT`, `GET`, `PUT`, `TRUNCATE`), default folders, wildcard care, the copy family, `FSERVE` (B21 to B27).
+- Tested: host tests in `user/neo-basic` (9: FOP functions with a full channel table, FTEST, FPOS, CHANNELS in English and Serbian, typed INPUT and its error); boot test (x86_64): a new block types an answer to INPUT and runs FOP_IN, FTEST and CHANNELS on a RAM: file. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 40 h.
