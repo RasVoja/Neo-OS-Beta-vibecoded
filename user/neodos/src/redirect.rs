@@ -26,7 +26,7 @@ static mut OLD: [u8; MAX] = [0; MAX];
 pub const PIPE_FILE: &str = "RAM:t/pipe";
 
 /// Commands that read `>` or `|` themselves.
-const OWN: [&str; 8] = ["echo", "basic", "calc", "if", "alias", "bejzik", "racunaj", "ako"];
+const OWN: [&str; 9] = ["echo", "basic", "calc", "if", "alias", "bejzik", "racunaj", "ako", "for"];
 
 /// Splits off an unquoted `sep` (with a space before it).
 fn split_unquoted<'a>(text: &'a str, sep: &str) -> Option<(&'a str, &'a str)> {
