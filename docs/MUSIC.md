@@ -127,7 +127,7 @@ The owner asked (17 December 2026) for a central audio editor **based on Audacit
 | Batch processing | Run a chain, a format conversion or loudness on a whole folder; also as Neo DOS `WAVE BATCH <folder> CHAIN=<preset>` | Sound Forge Batch Converter; WaveLab Batch Processor (to be checked) | 1.1 |
 | Montage to disc | Order tracks, gaps and crossfades, then burn an audio CD or write a disc image through step 869 | WaveLab Audio Montage (Steinberg, 2000s) | 1.1, after 869 |
 | Pencil | Redraw a single click by hand at sample zoom | Cool Edit and Sound Forge (1990s) | 1.0 (Audacity already has it) |
-| Macros | Record what you did as a Neo BASIC macro (`neo-basic.library`, step 865) | Sound Forge scripting (2000s); Cool Edit scripts (1990s, to be checked) | 1.1 |
+| Macros | Record what you did as a Neo BASIC macro (`neo-basic.library`, step 865, 1.0) | Sound Forge scripting (2000s); Cool Edit scripts (1990s, to be checked) | 1.1 |
 
 ### Moving sound between Gramophone's modes (added 17 December 2026, part of step 867)
 

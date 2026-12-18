@@ -35,3 +35,18 @@ Paket: zip koji pravi `scripts/make-arm-package.sh` (ime nosi korak, commit i da
 Win taster: na telefonu i u QEMU-u (virt) nema tastature PC-ja, pa prečice sa Win tasterom (Win+L, Win+E) ovde ne rade; testiraj ih na ISO-u na PC-ju.
 
 Za izveštaj: pošalji **neo-arm-report.txt** iz fascikle paketa (`start-neo-arm.sh` u njega čuva sve što je Neo rekao, sa modelom telefona i verzijom Androida na vrhu), koji zadaci prolaze i snimak ekrana ako nešto padne (broj Guru Meditation).
+
+## Put B: ADB sa PC-ja (planirano za 1.2, još nije kodirano)
+Bez root-a, bez otključanog bootloadera, ništa se ne briše i ništa se ne upisuje u sistem telefona. Uključuje se samo *USB debugging*, a to nije otključavanje.
+
+| Br. | Korak | Šta se dešava |
+|---|---|---|
+| 1 | Telefon: Podešavanja › O telefonu, sedam puta dodirni *Broj verzije* (Build number), pa Opcije za programere › *USB debugging* uključeno | Telefon prihvata PC kad na njegovom ekranu dodirneš *Dozvoli* |
+| 2 | PC: raspakuj Platform Tools (adb) sa developer.android.com, `adb devices` | Telefon je na spisku kao `device` |
+| 3 | PC: `neo-arm-adb.cmd` (Windows) ili `sh neo-arm-adb.sh` | `adb push` kopira ARM test programe u `/data/local/tmp`, `adb shell` ih pokreće |
+| 4 | PC: skripta se završi | `adb pull` vraća `neo-arm-report.txt` (model telefona, verzija Androida, rezultati) u fasciklu paketa na PC-ju |
+
+Test programi su delovi Nea kojima ne treba hardver (parser Neo DOS-a, ENV:, crunch, BENCH), prevedeni kao obični aarch64 programi. Proveravaju Neo-ov kod na pravom ARM procesoru telefona, ali ne i Neo-ov kernel.
+
+## Zašto ne Neo-ov kernel na telefonu
+Pokretanje Neo-ovog kernela na pravom hardveru telefona (`fastboot boot`) traži **otključan bootloader**. Otključavanje briše sve podatke na telefonu i zavisi od proizvođača: Nothing Phone 2a to dozvoljava sa `fastboot flashing unlock`, Xiaomi/Redmi (Redmi Turbo 5 Max) traži čekanje na dozvolu u Mi Unlock-u, a neki modeli se uopšte ne mogu otključati. Zato ovaj put ostaje za kasnije, i samo na rezervnom telefonu. Root nikad nije potreban za puteve A i B.
