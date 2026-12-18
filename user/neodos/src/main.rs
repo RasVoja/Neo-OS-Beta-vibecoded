@@ -4845,7 +4845,9 @@ fn expand_and_run(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> O
     };
     // FOR fills in its own $name for each word, so its line is left as typed.
     let is_for = text.trim_start().get(..4).is_some_and(|w| w.eq_ignore_ascii_case("for "));
-    if !text.contains('$') || is_for {
+    // BASIC's A$ and LEFT$( are its own (step 261), never Neo DOS $names.
+    let is_basic = text.trim_start().get(..6).is_some_and(|w| w.eq_ignore_ascii_case("basic "));
+    if !text.contains('$') || is_for || is_basic {
         return alias_and_run(shell, hist, text, depth);
     }
     let mut line = [0u8; 256];

@@ -32,6 +32,48 @@ pub trait Host {
     fn dos(&mut self, command: &str) -> i64;
     /// `LUX "…"`: calls a program's action.
     fn lux(&mut self, words: &str) -> i64;
+    /// Step 261: the local wall clock, seconds since 1 January 1970 (the
+    /// user's time zone already added), for `DATE`, `DATE$`, `DAY$` and
+    /// `TIME$`. 0 when the program carrying Neo BASIC has no clock.
+    fn now(&mut self) -> u64 {
+        0
+    }
+    /// Step 260: reads `path` (a Neo DOS path) from byte `offset` into
+    /// `buf`: bytes read, or a negative `FILE_*` code.
+    fn file_read(&mut self, _path: &str, _offset: u64, _buf: &mut [u8]) -> i64 {
+        FILE_NOT_FOUND
+    }
+    /// Step 260: the size of `path` in bytes, or a negative `FILE_*` code.
+    fn file_size(&mut self, _path: &str) -> i64 {
+        FILE_NOT_FOUND
+    }
+    /// Step 260: writes `data` as `path`, after what it holds when
+    /// `append`, or in place of it. 0, or a negative `FILE_*` code.
+    fn file_write(&mut self, _path: &str, _data: &[u8], _append: bool) -> i64 {
+        FILE_DENIED
+    }
+    /// Step 260: deletes `path`. 0, or a negative `FILE_*` code.
+    fn file_delete(&mut self, _path: &str) -> i64 {
+        FILE_NOT_FOUND
+    }
+}
+
+/// Step 260: what a `Host` file call answers when it fails.
+pub const FILE_NOT_FOUND: i64 = -1;
+pub const FILE_DENIED: i64 = -2;
+pub const FILE_FULL: i64 = -3;
+
+/// Channels #1 to #7 (#0 would be the screen, as on the QL).
+const CHANNELS: usize = 8;
+
+/// Step 260: an open channel: the file, which way it goes, where it is.
+#[derive(Clone, Copy)]
+struct Chan {
+    path: Text,
+    /// 0 closed, 1 reading, 2 writing.
+    mode: u8,
+    pos: u64,
+    size: u64,
 }
 
 const STR_MAX: usize = 80;
@@ -92,6 +134,13 @@ impl Error {
             "too many steps" => "previše koraka (petlja bez kraja?)",
             "RESUME without an error" => "RESUME bez greške",
             "bad argument" => "loš argument",
+            "not found" => "nema tog fajla",
+            "already exists" => "fajl već postoji",
+            "channel not open" => "kanal nije otvoren",
+            "bad channel" => "loš kanal (od #1 do #7)",
+            "end of file" => "kraj fajla",
+            "not allowed" => "nije dozvoljeno (disk samo za čitanje?)",
+            "disk full" => "disk je pun",
             _ => "greška",
         }
     }
@@ -117,6 +166,15 @@ pub struct Basic<'p> {
     err: (i64, u32),
     err_at: (usize, usize),
     in_handler: bool,
+    /// Step 261: thousands and decimal marks for PRINT_USING and the FDEC$
+    /// family. English `1,234.50` until the carrier asks for Serbian.
+    marks: Marks,
+    /// Step 261: DATE$ and DAY$ in Serbian words.
+    serbian: bool,
+    /// The clock, read once per expression that asks (Host::now).
+    now: u64,
+    /// Step 260: channels #1 to #7.
+    chans: [Chan; CHANNELS],
 }
 
 impl<'p> Basic<'p> {
@@ -137,6 +195,10 @@ impl<'p> Basic<'p> {
             err: (0, 0),
             err_at: (0, 0),
             in_handler: false,
+            marks: Marks::ENGLISH,
+            serbian: false,
+            now: 0,
+            chans: [Chan { path: Text::new(), mode: 0, pos: 0, size: 0 }; CHANNELS],
         };
         let mut at = 0;
         for raw in program.split('\n') {
@@ -163,6 +225,20 @@ impl<'p> Basic<'p> {
         Ok(b)
     }
 
+    /// Step 261: numbers written the Serbian way (`1.234,50`) or the
+    /// English way (`1,234.50`). The carrier sets it from the user's
+    /// language, so a program never spells the marks itself.
+    pub fn serbian_numbers(&mut self, on: bool) {
+        self.marks = if on { Marks::SERBIAN } else { Marks::ENGLISH };
+    }
+
+    /// Step 261: Serbian for everything language-dependent: the number
+    /// marks and the words of `DATE$` and `DAY$`.
+    pub fn serbian(&mut self, on: bool) {
+        self.serbian_numbers(on);
+        self.serbian = on;
+    }
+
     /// Runs the program to its end.
     pub fn run(&mut self, host: &mut dyn Host) -> Result<(), Error> {
         let mut li = 0;
@@ -173,6 +249,7 @@ impl<'p> Basic<'p> {
                 return Err(Error { what: "too many steps", line: self.lines[li].0 });
             }
             let end = self.lines[li].2;
+            self.now = host.now();
             match self.statement(host, li, pos, end) {
                 Ok(Flow::Next(p)) => {
                     let p = self.ws(p, end);
@@ -239,7 +316,34 @@ impl<'p> Basic<'p> {
         if self.src[p] == b'\'' || self.kw(p, end, "REM").is_some() {
             return Ok(Flow::Next(end));
         }
+        // Step 261: PRINT_USING (Toolkit II) and PRINT USING (Microsoft),
+        // before PRINT, which would take `_USING` for an expression.
+        if let Some(q) =
+            self.kw(p, end, "PRINT_USING").or_else(|| self.kw(p, end, "PRINT").and_then(|q| self.kw(q, end, "USING")))
+        {
+            return self.print_using(host, q, end).map(Flow::Next);
+        }
         if let Some(p) = self.kw(p, end, "PRINT").or_else(|| (self.src[p] == b'?').then_some(p + 1)) {
+            // Step 260: PRINT #3, ... writes to a channel.
+            let q = self.ws(p, end);
+            if q < end && self.src[q] == b'#' {
+                let (c, q) = self.channel(q, end)?;
+                if self.chans[c].mode != 2 {
+                    return Err("channel not open");
+                }
+                let q = self.ws(q, end);
+                let q = if q < end && (self.src[q] == b',' || self.src[q] == b';') { q + 1 } else { q };
+                let path = self.chans[c].path;
+                let mut out = FileOut { host, path: path.as_str(), buf: [0; 256], n: 0, written: 0, err: 0 };
+                let r = self.print(&mut out, q, end);
+                out.flush();
+                let (written, err) = (out.written, out.err);
+                self.chans[c].size += written;
+                if err < 0 {
+                    return Err(file_err(err));
+                }
+                return r.map(Flow::Next);
+            }
             return self.print(host, p, end).map(Flow::Next);
         }
         if let Some(p) = self.kw(p, end, "IF") {
@@ -378,6 +482,9 @@ impl<'p> Basic<'p> {
             host.lux(t.as_str());
             return Ok(Flow::Next(p));
         }
+        if let Some(r) = self.files(host, p, end) {
+            return r.map(Flow::Next);
+        }
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
         let p = self.ws(p, end);
@@ -427,6 +534,178 @@ impl<'p> Basic<'p> {
         Ok(p)
     }
 
+    /// Step 261: `PRINT_USING "template", value, value…`. The template is
+    /// written the same in every language; the marks printed follow the
+    /// user's language (`serbian_numbers`). `#` is a digit,
+    /// `.` between `#`s the decimal mark, `,` between `#`s asks for
+    /// thousands marks, `&` takes a whole text, `\` makes the next
+    /// character plain. A number too wide for its field fills it with `*`.
+    /// More values than fields start the template again; fewer stop the
+    /// line at the first field left without one. Ends the line unless
+    /// the statement ends with `;`.
+    fn print_using(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let (t, mut p) = self.expr(p, end)?;
+        let Val::Str(tpl) = t else { return Err("type mismatch") };
+        let mut vals = [Val::Num(0); 8];
+        let mut n = 0;
+        let mut newline = true;
+        loop {
+            p = self.ws(p, end);
+            if p >= end || (self.src[p] != b',' && self.src[p] != b';') {
+                break;
+            }
+            p += 1;
+            let q = self.ws(p, end);
+            if q >= end || self.src[q] == b':' {
+                newline = false;
+                break;
+            }
+            if n == vals.len() {
+                return Err("bad argument");
+            }
+            let (v, q) = self.expr(q, end)?;
+            vals[n] = v;
+            n += 1;
+            p = q;
+        }
+        using(host, tpl.as_str(), &vals[..n], self.marks)?;
+        if newline {
+            host.print("\n");
+        }
+        Ok(p)
+    }
+
+    /// Step 260: `#n` (the `#` may be left out): the channel's index.
+    fn channel(&self, p: usize, end: usize) -> R<(usize, usize)> {
+        let p = self.ws(p, end);
+        let p = if p < end && self.src[p] == b'#' { p + 1 } else { p };
+        let (v, q) = self.unary(p, end)?;
+        let c = num(v)?;
+        if !(1..CHANNELS as i64).contains(&c) {
+            return Err("bad channel");
+        }
+        Ok((c as usize, q))
+    }
+
+    /// Step 260: the file statements, or None when the statement is none
+    /// of them. `OPEN_IN #n, path$` reads, `OPEN_NEW` makes a new file (an
+    /// error if it is there), `OPEN_OVER` makes it new or empties it,
+    /// `OPEN` writes after what the file holds (making it when needed).
+    /// `INPUT #n, A$, B` reads a line into each variable. `CLOSE #n`, or
+    /// `CLOSE` alone for every channel. `DELETE path$`.
+    fn files(&mut self, host: &mut dyn Host, p: usize, end: usize) -> Option<R<usize>> {
+        const OPENS: [&str; 4] = ["OPEN_IN", "OPEN_NEW", "OPEN_OVER", "OPEN"];
+        for (k, name) in OPENS.iter().enumerate() {
+            let Some(q) = self.kw(p, end, name) else { continue };
+            return Some(self.open(host, k, q, end));
+        }
+        if let Some(q) = self.kw(p, end, "CLOSE") {
+            let w = self.ws(q, end);
+            if w >= end || self.src[w] == b':' {
+                for c in self.chans.iter_mut() {
+                    c.mode = 0;
+                }
+                return Some(Ok(w));
+            }
+            return Some(self.channel(w, end).map(|(c, q)| {
+                self.chans[c].mode = 0;
+                q
+            }));
+        }
+        if let Some(q) = self.kw(p, end, "DELETE") {
+            return Some((|| {
+                let (v, q) = self.expr(q, end)?;
+                let Val::Str(t) = v else { return Err("type mismatch") };
+                let r = host.file_delete(t.as_str());
+                if r < 0 {
+                    return Err(file_err(r));
+                }
+                Ok(q)
+            })());
+        }
+        if let Some(q) = self.kw(p, end, "INPUT") {
+            let w = self.ws(q, end);
+            if w >= end || self.src[w] != b'#' {
+                // Typed INPUT waits for the console (to come with step 258).
+                return Some(Err("syntax error"));
+            }
+            return Some(self.input(host, w, end));
+        }
+        None
+    }
+
+    fn open(&mut self, host: &mut dyn Host, kind: usize, p: usize, end: usize) -> R<usize> {
+        let (c, q) = self.channel(p, end)?;
+        let q = self.ws(q, end);
+        if q >= end || self.src[q] != b',' {
+            return Err("syntax error");
+        }
+        let (v, q) = self.expr(q + 1, end)?;
+        let Val::Str(path) = v else { return Err("type mismatch") };
+        let size = host.file_size(path.as_str());
+        let size = match kind {
+            0 if size < 0 => return Err(file_err(size)),
+            0 => size as u64,
+            1 if size >= 0 => return Err("already exists"),
+            1 | 2 => {
+                let r = host.file_write(path.as_str(), b"", false);
+                if r < 0 {
+                    return Err(file_err(r));
+                }
+                0
+            }
+            _ if size < 0 => {
+                let r = host.file_write(path.as_str(), b"", false);
+                if r < 0 {
+                    return Err(file_err(r));
+                }
+                0
+            }
+            _ => size as u64,
+        };
+        self.chans[c] = Chan { path, mode: if kind == 0 { 1 } else { 2 }, pos: 0, size };
+        Ok(q)
+    }
+
+    fn input(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let (c, mut q) = self.channel(p, end)?;
+        if self.chans[c].mode != 1 {
+            return Err("channel not open");
+        }
+        loop {
+            q = self.ws(q, end);
+            if q >= end || (self.src[q] != b',' && self.src[q] != b';') {
+                return Ok(q);
+            }
+            let (var, r) = self.var(q + 1, end)?;
+            q = r;
+            let ch = self.chans[c];
+            if ch.pos >= ch.size {
+                return Err("end of file");
+            }
+            let mut buf = [0u8; STR_MAX + 2];
+            let got = host.file_read(ch.path.as_str(), ch.pos, &mut buf);
+            if got <= 0 {
+                return Err(if got < 0 { file_err(got) } else { "end of file" });
+            }
+            let got = got as usize;
+            // One line: up to the newline, or as much as a text holds.
+            let (line, used) = match buf[..got].iter().position(|&b| b == b'\n') {
+                Some(i) => (&buf[..i.min(STR_MAX)], i + 1),
+                None => (&buf[..got.min(STR_MAX)], got.min(STR_MAX)),
+            };
+            let line = line.strip_suffix(b"\r").unwrap_or(line);
+            let mut t = Text::new();
+            t.push(line);
+            self.chans[c].pos += used as u64;
+            if var.1 {
+                self.strs[var.0] = t;
+            } else {
+                self.nums[var.0] = num(func(6, &[Val::Str(t)], self.marks)?)?;
+            }
+        }
+    }
+
     /// A variable: (letter 0..25, is text), and the position after it.
     fn var(&self, p: usize, end: usize) -> R<((usize, bool), usize)> {
         let p = self.ws(p, end);
@@ -474,7 +753,18 @@ impl<'p> Basic<'p> {
     }
 
     fn compare(&self, p: usize, end: usize) -> R<(Val, usize)> {
-        let (a, p) = self.add(p, end)?;
+        let (mut a, mut p) = self.add(p, end)?;
+        // Step 261: SuperBASIC's operator, `"ana" INSTR ime$`: where the
+        // left text starts in the right one (0: nowhere), before any
+        // comparison. The function form INSTR( ) is in `func`.
+        if let Some(q) = self.kw(p, end, "INSTR") {
+            let w = self.ws(q, end);
+            if w < end && self.src[w] != b'(' {
+                let (b, r) = self.add(q, end)?;
+                a = func(3, &[b, a], self.marks)?;
+                p = r;
+            }
+        }
         let q = self.ws(p, end);
         let two = if q + 1 < end { &self.src[q..q + 2] } else { &[][..] };
         let (op, len) = match (two, self.src.get(q)) {
@@ -586,6 +876,65 @@ impl<'p> Basic<'p> {
             }
             return Ok((v, q + 1));
         }
+        // Step 260: EOF(#n) is true (-1) once everything is read; FLEN(#n)
+        // the file's length in bytes.
+        for (name, f) in [("EOF(", 0), ("FLEN(", 1)] {
+            let Some(q) = self.kw(p, end, name) else { continue };
+            let (c, q) = self.channel(q, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b')' {
+                return Err("syntax error");
+            }
+            let ch = self.chans[c];
+            if ch.mode == 0 {
+                return Err("channel not open");
+            }
+            let v = if f == 0 { -((ch.pos >= ch.size) as i64) } else { ch.size as i64 };
+            return Ok((Val::Num(v), q + 1));
+        }
+        // Step 261: DATE$, DAY$, TIME$ (each with an optional time in
+        // seconds) and DATE, the clock itself (before the variables D, T).
+        for (name, f) in [("DATE$", 0), ("DAY$", 1), ("TIME$", 2)] {
+            let Some(mut q) = self.kw(p, end, name) else { continue };
+            let mut t = self.now;
+            let w = self.ws(q, end);
+            if w < end && self.src[w] == b'(' {
+                let (v, r) = self.expr(w + 1, end)?;
+                let r = self.ws(r, end);
+                if r >= end || self.src[r] != b')' {
+                    return Err("syntax error");
+                }
+                t = num(v)?.max(0) as u64;
+                q = r + 1;
+            }
+            let (y, mo, d, h, mi, s) = civil(t);
+            let mut out = Text::new();
+            match f {
+                0 => {
+                    let mut b = [0u8; 64];
+                    let words = neo_locale::date(y, mo, d, self.serbian, &mut b);
+                    // Without the day: "18. decembar 2026." / "18 December 2026".
+                    out.push(words.split_once(", ").map_or(words, |w| w.1).as_bytes());
+                }
+                1 => {
+                    let mut b = [0u8; 64];
+                    let words = neo_locale::date(y, mo, d, self.serbian, &mut b);
+                    out.push(words.split(',').next().unwrap_or("").as_bytes());
+                }
+                _ => {
+                    for (i, v) in [h, mi, s].into_iter().enumerate() {
+                        if i > 0 {
+                            out.push(b":");
+                        }
+                        out.push(&[b'0' + (v / 10) as u8, b'0' + (v % 10) as u8]);
+                    }
+                }
+            }
+            return Ok((Val::Str(out), q));
+        }
+        if let Some(q) = self.kw(p, end, "DATE") {
+            return Ok((Val::Num(self.now as i64), q));
+        }
         // Step 259: ERR, ERL and ERR$ (before the variables E...).
         if let Some(q) = self.kw(p, end, "ERR$") {
             let mut t = Text::new();
@@ -599,8 +948,28 @@ impl<'p> Basic<'p> {
             return Ok((Val::Num(self.err.0), q));
         }
         // Step 261: text and number functions with one to three arguments.
-        const MANY: [&str; 11] =
-            ["LEFT$(", "RIGHT$(", "MID$(", "INSTR(", "HEX$(", "BIN$(", "VAL(", "ASC(", "UPPER$(", "LOWER$(", "FILL$("];
+        const MANY: [&str; 20] = [
+            "LEFT$(",
+            "RIGHT$(",
+            "MID$(",
+            "INSTR(",
+            "HEX$(",
+            "BIN$(",
+            "VAL(",
+            "ASC(",
+            "UPPER$(",
+            "LOWER$(",
+            "FILL$(",
+            "TRIM$(",
+            "PAD$(",
+            "FDEC$(",
+            "IDEC$(",
+            "CDEC$(",
+            "FEXP$(",
+            "HEX(",
+            "BIN(",
+            "INSTR_CASE(",
+        ];
         for (f, name) in MANY.iter().enumerate() {
             let Some(mut q) = self.kw(p, end, name) else { continue };
             let mut args = [Val::Num(0), Val::Num(0), Val::Num(0)];
@@ -623,7 +992,7 @@ impl<'p> Basic<'p> {
                 q = r + 1;
                 break;
             }
-            return Ok((func(f, &args[..n])?, q));
+            return Ok((func(f, &args[..n], self.marks)?, q));
         }
         for (name, f) in [("LEN(", 0), ("ABS(", 1), ("STR$(", 2), ("CHR$(", 3)] {
             if let Some(q) = self.kw(p, end, name) {
@@ -668,7 +1037,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 9] = [
+const ERRORS: [(&str, i64); 16] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -678,7 +1047,66 @@ const ERRORS: [(&str, i64); 9] = [
     ("too deep", 7),
     ("bad argument", 8),
     ("RESUME without an error", 9),
+    ("not found", 10),
+    ("already exists", 11),
+    ("channel not open", 12),
+    ("bad channel", 13),
+    ("end of file", 14),
+    ("not allowed", 15),
+    ("disk full", 16),
 ];
+
+/// Step 260: a Host's FILE_* code as an error.
+fn file_err(code: i64) -> &'static str {
+    match code {
+        FILE_NOT_FOUND => "not found",
+        FILE_FULL => "disk full",
+        _ => "not allowed",
+    }
+}
+
+/// Step 260: PRINT #n's output, gathered and written to the file in
+/// pieces of up to 256 bytes (the host appends each piece).
+struct FileOut<'a> {
+    host: &'a mut dyn Host,
+    path: &'a str,
+    buf: [u8; 256],
+    n: usize,
+    written: u64,
+    err: i64,
+}
+
+impl FileOut<'_> {
+    fn flush(&mut self) {
+        if self.n > 0 && self.err == 0 {
+            let r = self.host.file_write(self.path, &self.buf[..self.n], true);
+            if r < 0 {
+                self.err = r;
+            } else {
+                self.written += self.n as u64;
+            }
+        }
+        self.n = 0;
+    }
+}
+
+impl Host for FileOut<'_> {
+    fn print(&mut self, text: &str) {
+        for &b in text.as_bytes() {
+            if self.n == self.buf.len() {
+                self.flush();
+            }
+            self.buf[self.n] = b;
+            self.n += 1;
+        }
+    }
+    fn dos(&mut self, command: &str) -> i64 {
+        self.host.dos(command)
+    }
+    fn lux(&mut self, words: &str) -> i64 {
+        self.host.lux(words)
+    }
+}
 
 fn err_number(what: &str) -> i64 {
     ERRORS.iter().find(|e| e.0 == what).map_or(99, |e| e.1)
@@ -700,9 +1128,10 @@ fn char_at(s: &str, i: usize) -> usize {
 }
 
 /// Step 261: LEFT$, RIGHT$, MID$, INSTR, HEX$, BIN$, VAL, ASC, UPPER$,
-/// LOWER$, FILL$ (numbered as in `MANY`). Positions count characters
-/// from 1, so `MID$("Đurđevdan", 1, 2)` is "Đu".
-fn func(f: usize, a: &[Val]) -> R<Val> {
+/// LOWER$, FILL$, TRIM$, PAD$, FDEC$, IDEC$, CDEC$, FEXP$, HEX, BIN,
+/// INSTR_CASE (numbered as in `MANY`). Positions count characters from 1,
+/// so `MID$("Đurđevdan", 1, 2)` is "Đu".
+fn func(f: usize, a: &[Val], marks: Marks) -> R<Val> {
     let s = |i: usize| -> R<&str> {
         match a.get(i) {
             Some(Val::Str(t)) => Ok(t.as_str()),
@@ -790,6 +1219,65 @@ fn func(f: usize, a: &[Val]) -> R<Val> {
             }
             Ok(Val::Str(out))
         }
+        11 => {
+            need(1..=1)?;
+            Ok(text_of(s(0)?.trim_matches(' ')))
+        }
+        12 => {
+            // PAD$(text$, width): spaces after up to width characters;
+            // a negative width puts them before (right-aligned). Longer
+            // text is cut to the width.
+            need(2..=2)?;
+            let (t, w) = (s(0)?, n(1)?.clamp(-(STR_MAX as i64), STR_MAX as i64));
+            let k = w.unsigned_abs() as usize;
+            let len = t.chars().count();
+            let mut out = Text::new();
+            if w < 0 {
+                out.push(&FILL.as_bytes()[..k.saturating_sub(len)]);
+            }
+            out.push(&t.as_bytes()[..char_at(t, k)]);
+            if w > 0 {
+                out.push(&FILL.as_bytes()[..k.saturating_sub(len)]);
+            }
+            Ok(Val::Str(out))
+        }
+        13..=16 => {
+            // FDEC$(value, field, places): the whole number with places
+            // decimals of 0. IDEC$: value counted in 1/10^places (cents:
+            // IDEC$(12345, 8, 2) is "  123.45"). CDEC$: IDEC$ with
+            // thousands marks. FEXP$: exponent form, rounded.
+            need(3..=3)?;
+            let (v, field, places) = (n(0)?, n(1)?.clamp(0, STR_MAX as i64) as usize, n(2)?.clamp(0, 18) as u32);
+            let mut w = Out::new();
+            match f {
+                13 => fixed(&mut w, v, 0, places, false, marks),
+                14 => fixed(&mut w, v, places, places, false, marks),
+                15 => fixed(&mut w, v, places, places, true, marks),
+                _ => exp(&mut w, v, places, marks),
+            }
+            let mut out = Text::new();
+            out.push(w.right(field).as_bytes());
+            Ok(Val::Str(out))
+        }
+        17 | 18 => {
+            // HEX("ff") and BIN("101"): text back to a number; stops at the
+            // first character that is not a digit of that base.
+            need(1..=1)?;
+            let base = if f == 17 { 16 } else { 2 };
+            let mut v: i64 = 0;
+            for c in s(0)?.trim().chars() {
+                let Some(d) = c.to_digit(base) else { break };
+                v = v.wrapping_mul(base as i64).wrapping_add(d as i64);
+            }
+            Ok(Val::Num(v))
+        }
+        19 => {
+            // INSTR_CASE: INSTR that does not mind capitals (Serbian too).
+            need(2..=2)?;
+            let (t, find) = (fold(s(0)?), fold(s(1)?));
+            let (t, find) = (t.as_str(), find.as_str());
+            Ok(Val::Num(t.find(find).map_or(0, |b| t[..b].chars().count() as i64 + 1)))
+        }
         _ => {
             need(2..=2)?;
             let (t, k) = (s(0)?, n(1)?.clamp(0, STR_MAX as i64));
@@ -799,6 +1287,262 @@ fn func(f: usize, a: &[Val]) -> R<Val> {
             }
             Ok(Val::Str(out))
         }
+    }
+}
+
+/// Seconds since 1970 to (year, month, day, hour, minute, second), the
+/// Gregorian calendar (Howard Hinnant's days-from-civil, inverted).
+fn civil(t: u64) -> (u64, u64, u64, u64, u64, u64) {
+    let days = (t / 86_400) as i64;
+    let rem = t % 86_400;
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + (m <= 2) as i64;
+    (y as u64, m as u64, d as u64, rem / 3600, rem / 60 % 60, rem % 60)
+}
+
+/// Spaces to pad with (as long as a text can be).
+const FILL: &str = "                                                                                ";
+
+/// Step 261: which marks group thousands and start the decimals.
+#[derive(Clone, Copy)]
+struct Marks {
+    thousands: u8,
+    decimal: u8,
+}
+
+impl Marks {
+    const ENGLISH: Marks = Marks { thousands: b',', decimal: b'.' };
+    const SERBIAN: Marks = Marks { thousands: b'.', decimal: b',' };
+}
+
+/// A small line being written: numbers are built here, then placed.
+struct Out {
+    b: [u8; STR_MAX],
+    n: usize,
+    /// More was written than fits: the field shows stars.
+    over: bool,
+}
+
+impl Out {
+    fn new() -> Out {
+        Out { b: [0; STR_MAX], n: 0, over: false }
+    }
+    fn put(&mut self, c: u8) {
+        if self.n == STR_MAX {
+            self.over = true;
+            return;
+        }
+        self.b[self.n] = c;
+        self.n += 1;
+    }
+    fn as_str(&self) -> &str {
+        core::str::from_utf8(&self.b[..self.n]).unwrap_or("")
+    }
+    /// Right-aligned in `field` characters (0: as wide as it is); stars
+    /// when it does not fit, so a wrong number is never shown cut.
+    fn right(&mut self, field: usize) -> &str {
+        if field == 0 && !self.over {
+            return self.as_str();
+        }
+        if self.over || self.n > field {
+            self.b[..field].fill(b'*');
+            self.n = field;
+            return self.as_str();
+        }
+        let pad = field - self.n;
+        self.b.copy_within(..self.n, pad);
+        self.b[..pad].fill(b' ');
+        self.n = field;
+        self.as_str()
+    }
+}
+
+/// Step 261: `v`, counted in 1/10^`scale`, with `places` decimals
+/// (`scale` is 0 or `places`), thousands marks when `group`.
+fn fixed(w: &mut Out, v: i64, scale: u32, places: u32, group: bool, marks: Marks) {
+    let mut u = v.unsigned_abs() as u128 * 10u128.pow(places - scale);
+    let mut d = [0u8; 40];
+    let mut k = 0;
+    loop {
+        d[k] = b'0' + (u % 10) as u8;
+        u /= 10;
+        k += 1;
+        if u == 0 && k > places as usize {
+            break;
+        }
+    }
+    // d holds the digits backwards: the decimals first, then the whole part.
+    if v < 0 {
+        w.put(b'-');
+    }
+    let places = places as usize;
+    for i in (0..k).rev() {
+        w.put(d[i]);
+        if group && i > places && (i - places).is_multiple_of(3) {
+            w.put(marks.thousands);
+        }
+        if i == places && places > 0 {
+            w.put(marks.decimal);
+        }
+    }
+}
+
+/// Step 261: `v` as `d.ddE+XX` with `places` decimals, rounded half up.
+fn exp(w: &mut Out, v: i64, places: u32, marks: Marks) {
+    let mut d = [0u8; 20];
+    let mut k = 0;
+    let mut u = v.unsigned_abs();
+    loop {
+        d[k] = (u % 10) as u8;
+        u /= 10;
+        k += 1;
+        if u == 0 {
+            break;
+        }
+    }
+    d[..k].reverse();
+    let mut e = k as i64 - 1;
+    // The digits kept: places + 1 of them, rounded on the next one.
+    let keep = places as usize + 1;
+    let mut m = [0u8; 20];
+    for (i, x) in m.iter_mut().enumerate().take(keep.min(20)) {
+        *x = if i < k { d[i] } else { 0 };
+    }
+    if keep < k && d[keep] >= 5 {
+        let mut i = keep;
+        loop {
+            if i == 0 {
+                // 9.99 rounded up is 10.0: one more for the exponent.
+                m[0] = 1;
+                e += 1;
+                break;
+            }
+            i -= 1;
+            if m[i] == 9 {
+                m[i] = 0;
+            } else {
+                m[i] += 1;
+                break;
+            }
+        }
+    }
+    if v < 0 {
+        w.put(b'-');
+    }
+    for (i, x) in m.iter().enumerate().take(keep.min(20)) {
+        w.put(b'0' + x);
+        if i == 0 && places > 0 {
+            w.put(marks.decimal);
+        }
+    }
+    w.put(b'E');
+    w.put(if e < 0 { b'-' } else { b'+' });
+    let e = e.unsigned_abs();
+    if e < 10 {
+        w.put(b'0');
+    }
+    let mut b = [0u8; 24];
+    for c in dec(e as i64, &mut b).bytes() {
+        w.put(c);
+    }
+}
+
+/// Small letters, Serbian Latin and Cyrillic too (for INSTR_CASE).
+fn fold(s: &str) -> Text {
+    let mut out = Text::new();
+    let mut b = [0u8; 4];
+    for c in s.chars() {
+        for l in c.to_lowercase() {
+            out.push(l.encode_utf8(&mut b).as_bytes());
+        }
+    }
+    out
+}
+
+/// Step 261: writes PRINT_USING's template with the values in its fields.
+fn using(host: &mut dyn Host, tpl: &str, vals: &[Val], marks: Marks) -> R<()> {
+    let t = tpl.as_bytes();
+    let has_field = t.iter().any(|&c| c == b'#' || c == b'&');
+    if !vals.is_empty() && !has_field {
+        return Err("bad argument");
+    }
+    let mut next = 0;
+    let mut i = 0;
+    let mut plain = 0;
+    loop {
+        if i >= t.len() {
+            host.print(&tpl[plain..]);
+            // More values than fields: the template once more.
+            if next == 0 || next >= vals.len() {
+                return Ok(());
+            }
+            i = 0;
+            plain = 0;
+            continue;
+        }
+        let c = t[i];
+        if c == b'\\' && i + 1 < t.len() {
+            host.print(&tpl[plain..i]);
+            i += 1;
+            plain = i;
+            // Step past the whole character (it may be č or ж).
+            i += tpl[i..].chars().next().map_or(1, char::len_utf8);
+            continue;
+        }
+        let field_start = c == b'#' || c == b'&' || (c == b'.' && t.get(i + 1) == Some(&b'#'));
+        if !field_start {
+            i += 1;
+            continue;
+        }
+        host.print(&tpl[plain..i]);
+        let Some(v) = vals.get(next) else {
+            // Fewer values than fields: the line ends here.
+            return Ok(());
+        };
+        next += 1;
+        if c == b'&' {
+            match *v {
+                Val::Str(s) => host.print(s.as_str()),
+                Val::Num(n) => {
+                    let mut b = [0u8; 24];
+                    host.print(dec(n, &mut b));
+                }
+            }
+            i += 1;
+            plain = i;
+            continue;
+        }
+        // A number field: #, and . or , with a # after them.
+        let start = i;
+        let (mut places, mut point, mut group) = (0u32, false, false);
+        while i < t.len() {
+            let c = t[i];
+            let joins = t.get(i + 1) == Some(&b'#');
+            if c == b'#' {
+                if point {
+                    places += 1;
+                }
+            } else if c == b'.' && joins && !point {
+                point = true;
+            } else if c == b',' && joins && !point {
+                group = true;
+            } else {
+                break;
+            }
+            i += 1;
+        }
+        let Val::Num(n) = *v else { return Err("type mismatch") };
+        let mut w = Out::new();
+        fixed(&mut w, n, 0, places, group, marks);
+        host.print(w.right(i - start));
+        plain = i;
     }
 }
 
@@ -871,6 +1615,10 @@ mod tests {
         fn lux(&mut self, _: &str) -> i64 {
             0
         }
+        fn now(&mut self) -> u64 {
+            // Friday, 18 December 2026, 15:07:42.
+            1_797_606_462
+        }
     }
 
     fn run(p: &str) -> String {
@@ -900,5 +1648,156 @@ mod tests {
         assert!(b.run(&mut Out(String::new())).is_err());
         let w = "WHEN ERROR GOTO 4\nPRINT X$ + 1\nEND\nPRINT \"tip \"; ERR\nRESUME 6\nPRINT \"ok\"";
         assert_eq!(run(w), "tip 2\nok\n");
+    }
+
+    #[test]
+    fn print_using() {
+        assert_eq!(run("S = 1234\nPRINT_USING \"Total: ####.## din\", S"), "Total: 1234.00 din\n");
+        assert_eq!(run("PRINT USING \"[#,###,###]\", 1234567"), "[1,234,567]\n");
+        assert_eq!(run("PRINT_USING \"[###]\", 12345"), "[***]\n");
+        assert_eq!(run("PRINT_USING \"& ima ## god.\", \"Ana\", 7"), "Ana ima  7 god.\n");
+        // Fewer values: stops at the first empty field. More: again.
+        assert_eq!(run("PRINT_USING \"a=## b=##\", 1"), "a= 1 b=\n");
+        assert_eq!(run("PRINT_USING \"<##>\", 1, 2;"), "< 1>< 2>");
+        assert_eq!(run("PRINT_USING \"\\### kom.\", 5"), "# 5 kom.\n");
+        assert_eq!(run("PRINT_USING \"#.\", 3"), "3.\n");
+        assert_eq!(
+            run("print_using \"#,###.##\", 1234: print cdec$(123456,0,2); fexp$(12345,0,2)"),
+            "1,234.00\n1,234.561.23E+04\n"
+        );
+        // The template is the same in every language; the marks follow it.
+        let mut b = Basic::new("PRINT_USING \"Ukupno ###,###.## din\", -12345").unwrap();
+        b.serbian_numbers(true);
+        let mut o = Out(String::new());
+        b.run(&mut o).unwrap();
+        assert_eq!(o.0, "Ukupno -12.345,00 din\n");
+        let mut b = Basic::new("PRINT_USING \"x\", 1").unwrap();
+        assert_eq!(b.run(&mut Out(String::new())).unwrap_err().what, "bad argument");
+        let mut b = Basic::new("PRINT_USING \"##\", \"a\"").unwrap();
+        assert_eq!(b.run(&mut Out(String::new())).unwrap_err().what, "type mismatch");
+    }
+
+    #[test]
+    fn number_formats() {
+        assert_eq!(
+            run("PRINT FDEC$(42, 8, 2); \"|\"; IDEC$(12345, 8, 2); \"|\"; IDEC$(-5, 0, 2)"),
+            "   42.00|  123.45|-0.05\n"
+        );
+        assert_eq!(
+            run("PRINT CDEC$(123456789, 0, 2); \"|\"; CDEC$(1000, 0, 0); \"|\"; CDEC$(999, 0, 0)"),
+            "1,234,567.89|1,000|999\n"
+        );
+        assert_eq!(
+            run("PRINT FEXP$(12345, 0, 2); \"|\"; FEXP$(99999, 0, 2); \"|\"; FEXP$(0, 0, 1); \"|\"; FEXP$(-7, 0, 0)"),
+            "1.23E+04|1.00E+05|0.0E+00|-7E+00\n"
+        );
+        assert_eq!(run("PRINT FDEC$(123456, 4, 0)"), "****\n");
+        let mut b = Basic::new("PRINT CDEC$(123456789, 0, 2); \" \"; FEXP$(15, 0, 1)").unwrap();
+        b.serbian_numbers(true);
+        let mut o = Out(String::new());
+        b.run(&mut o).unwrap();
+        assert_eq!(o.0, "1.234.567,89 1,5E+01\n");
+    }
+
+    #[test]
+    fn trim_pad_hex_bin_case() {
+        assert_eq!(run("PRINT \"[\"; TRIM$(\"  čaj  \"); \"][\"; PAD$(\"Đak\", 5); \"][\"; PAD$(\"ž\", -3); \"][\"; PAD$(\"dugačko\", 3); \"]\""), "[čaj][Đak  ][  ž][dug]\n");
+        assert_eq!(run("PRINT HEX(\"ff\"), HEX(\"1A\"), BIN(\"101\"), BIN(\"12\")"), "255 26 5 1\n");
+        assert_eq!(run("PRINT INSTR_CASE(\"Ana i ŠUMA\", \"šuma\"), INSTR(\"Ana i ŠUMA\", \"šuma\"), INSTR_CASE(\"ЉУБАВ\", \"убав\")"), "7 0 2\n");
+    }
+
+    #[test]
+    fn dates_and_instr_operator() {
+        assert_eq!(
+            run("PRINT DATE$; \"|\"; DAY$; \"|\"; TIME$; \"|\"; DATE"),
+            "18 December 2026|Friday|15:07:42|1797606462\n"
+        );
+        assert_eq!(
+            run("PRINT DATE$(0); \"|\"; DAY$(951782400); \"|\"; TIME$(59)"),
+            "1 January 1970|Tuesday|00:00:59\n"
+        );
+        let mut b = Basic::new("PRINT DATE$; \" \"; DAY$").unwrap();
+        b.serbian(true);
+        let mut o = Out(String::new());
+        b.run(&mut o).unwrap();
+        assert_eq!(o.0, "18. decembar 2026. petak\n");
+        assert_eq!(
+            run("N$ = \"Marijana\"\nPRINT \"ana\" INSTR N$; \"x\" INSTR N$\nIF \"Mar\" INSTR N$ = 1 THEN PRINT \"da\""),
+            "60\nda\n"
+        );
+        // A variable that only starts with DATE stays a variable.
+        assert_eq!(run("DATEX = 5: PRINT DATEX"), "5\n");
+    }
+
+    /// A disk in memory for the file tests.
+    struct Disk(std::collections::BTreeMap<String, std::vec::Vec<u8>>, String);
+    impl Host for Disk {
+        fn print(&mut self, text: &str) {
+            self.1.push_str(text);
+        }
+        fn dos(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn file_read(&mut self, path: &str, offset: u64, buf: &mut [u8]) -> i64 {
+            let Some(f) = self.0.get(path) else { return FILE_NOT_FOUND };
+            let from = (offset as usize).min(f.len());
+            let k = buf.len().min(f.len() - from);
+            buf[..k].copy_from_slice(&f[from..from + k]);
+            k as i64
+        }
+        fn file_size(&mut self, path: &str) -> i64 {
+            self.0.get(path).map_or(FILE_NOT_FOUND, |f| f.len() as i64)
+        }
+        fn file_write(&mut self, path: &str, data: &[u8], append: bool) -> i64 {
+            if path.starts_with("BOOT:") {
+                return FILE_DENIED;
+            }
+            let f = self.0.entry(path.into()).or_default();
+            if !append {
+                f.clear();
+            }
+            f.extend_from_slice(data);
+            0
+        }
+        fn file_delete(&mut self, path: &str) -> i64 {
+            self.0.remove(path).map_or(FILE_NOT_FOUND, |_| 0)
+        }
+    }
+
+    fn run_on(disk: &mut Disk, p: &str) -> Result<String, Error> {
+        disk.1.clear();
+        let mut b = Basic::new(p)?;
+        b.run(disk)?;
+        Ok(disk.1.clone())
+    }
+
+    #[test]
+    fn files_and_channels() {
+        let mut d = Disk(Default::default(), String::new());
+        let w = "OPEN_NEW #3, \"RAM:spisak\"\nFOR I = 1 TO 3\nPRINT #3, \"red \"; I\nNEXT\nPRINT #3; \"Đurđevdan\"\nPRINT \"duzina \"; FLEN(#3)\nCLOSE #3";
+        assert_eq!(run_on(&mut d, w).unwrap(), "duzina 30\n");
+        assert_eq!(d.0["RAM:spisak"], b"red 1\nred 2\nred 3\n\xc4\x90ur\xc4\x91evdan\n");
+        let r = "OPEN_IN #1, \"RAM:spisak\"\n10 IF EOF(#1) THEN END\nINPUT #1, A$\nPRINT \"[\"; A$; \"]\"\nGOTO 10";
+        assert_eq!(run_on(&mut d, r).unwrap(), "[red 1]\n[red 2]\n[red 3]\n[Đurđevdan]\n");
+        // Numbers come back as numbers; OPEN adds to the end.
+        run_on(&mut d, "OPEN_OVER #2, \"RAM:n\": PRINT #2, 40: CLOSE: OPEN #2, \"RAM:n\": PRINT #2, 2: CLOSE #2")
+            .unwrap();
+        assert_eq!(run_on(&mut d, "OPEN_IN #1, \"RAM:n\": INPUT #1, A, B: PRINT A + B").unwrap(), "42\n");
+        // Errors, and ON ERROR sees them.
+        let err = |d: &mut Disk, p: &str| run_on(d, p).unwrap_err().what;
+        assert_eq!(err(&mut d, "OPEN_NEW #1, \"RAM:n\""), "already exists");
+        assert_eq!(err(&mut d, "OPEN_IN #1, \"RAM:nema\""), "not found");
+        assert_eq!(err(&mut d, "OPEN_NEW #1, \"BOOT:x\""), "not allowed");
+        assert_eq!(err(&mut d, "PRINT #4, 1"), "channel not open");
+        assert_eq!(err(&mut d, "OPEN_IN #9, \"RAM:n\""), "bad channel");
+        assert_eq!(err(&mut d, "OPEN_IN #1, \"RAM:n\": INPUT #1, A, B, C"), "end of file");
+        let p = "ON ERROR GOTO 9\nOPEN_IN #1, \"RAM:nema\"\nEND\n9 PRINT ERR; \" \"; ERR$";
+        assert_eq!(run_on(&mut d, p).unwrap(), "10 not found\n");
+        run_on(&mut d, "DELETE \"RAM:n\"").unwrap();
+        assert!(!d.0.contains_key("RAM:n"));
+        assert_eq!(err(&mut d, "DELETE \"RAM:n\""), "not found");
     }
 }

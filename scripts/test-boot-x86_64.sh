@@ -2430,6 +2430,22 @@ expect "^odobreno"
 expect "^54365"
 expect "^Retro but future ready."
 
+# Steps 261 and 260: Neo BASIC's PRINT_USING, number formats, DAY$, the
+# INSTR operator, and a file through channel #1 (written, read back).
+fresh_disk
+input='basic print_using "#,###.##", 1234: print cdec$(123456,0,2); fexp$(12345,0,2)
+basic print "d:"; day$; " x"; "ana" instr "marijana"
+basic open_over #1,"ram:t": print #1,"zdravo": close: open_in #1,"ram:t": input #1,a$: print a$; flen(#1)
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC PRINT_USING, DAY\$, channels: exit status $status, expected 33"
+expect "^1,234.00$"
+expect "^1,234.561.23E+04$"
+expect "^d:[A-Z][a-z]*day x6$"
+expect "^zdravo7$"
+
 # Step 845: BENCH APPS gives the speed profile for GIMP, Inkscape and
 # Kdenlive; QEMU's 512 MiB and one core make it Light, with Quick view.
 fresh_disk

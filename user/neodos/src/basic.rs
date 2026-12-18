@@ -33,9 +33,61 @@ impl neo_basic::Host for DosHost<'_> {
         crate::libapis::lux(self.shell, self.hist, words);
         0
     }
+
+    /// Step 260: files through the shell's volumes (BOOT:, DH0:, RAM:...).
+    fn file_read(&mut self, path: &str, offset: u64, buf: &mut [u8]) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        let Ok(f) = neo_rt::open(crate::VOLUMES[v].1, rel) else { return neo_basic::FILE_NOT_FOUND };
+        let r = neo_rt::read(f, buf, offset).map_or(neo_basic::FILE_DENIED, |k| k as i64);
+        crate::close_after(f, r)
+    }
+
+    fn file_size(&mut self, path: &str) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        let Ok(f) = neo_rt::open(crate::VOLUMES[v].1, rel) else { return neo_basic::FILE_NOT_FOUND };
+        let r = neo_rt::file_size(f).map_or(neo_basic::FILE_DENIED, |k| k as i64);
+        crate::close_after(f, r)
+    }
+
+    /// The disk writes whole files, so adding reads the file first: a
+    /// channel's file can grow to about 8 KiB.
+    fn file_write(&mut self, path: &str, data: &[u8], append: bool) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        let dir = crate::VOLUMES[v].1;
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(FILE) };
+        let name = rel.len();
+        if name + data.len() > buf.len() {
+            return neo_basic::FILE_FULL;
+        }
+        buf[..name].copy_from_slice(rel.as_bytes());
+        let mut n = name;
+        if append {
+            n += crate::envver::read_small(dir, rel, &mut buf[name..]);
+        }
+        if n + data.len() > buf.len() {
+            return neo_basic::FILE_FULL;
+        }
+        buf[n..n + data.len()].copy_from_slice(data);
+        n += data.len();
+        neo_rt::put(dir, &buf[..n], name).map_or(neo_basic::FILE_DENIED, |_| 0)
+    }
+
+    fn file_delete(&mut self, path: &str) -> i64 {
+        let Some((v, rel)) = self.shell.resolve(path) else { return neo_basic::FILE_NOT_FOUND };
+        neo_rt::remove(crate::VOLUMES[v].1, rel).map_or(neo_basic::FILE_NOT_FOUND, |_| 0)
+    }
+
+    /// Step 261: the wall clock in the zone set with TZ (UTC without one).
+    fn now(&mut self) -> u64 {
+        let utc = neo_rt::clock();
+        let off = crate::nettools::offset(utc).map_or(0, |o| o.0);
+        utc.saturating_add_signed(off)
+    }
 }
 
 static mut PROGRAM: [u8; 8192] = [0; 8192];
+/// Step 260: a channel's file while PRINT # adds to it (name, then contents).
+static mut FILE: [u8; 8192] = [0; 8192];
 
 pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     let arg = arg.trim();
@@ -75,6 +127,9 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
             return;
         }
     };
+    // Step 261: PRINT_USING and FDEC$ write 1.234,50 in Serbian, DATE$
+    // and DAY$ give Serbian words.
+    b.serbian(crate::dos_lang() >= 2);
     let mut host = DosHost { shell, hist, depth };
     if let Err(e) = b.run(&mut host) {
         println!();

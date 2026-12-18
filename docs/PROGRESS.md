@@ -4036,3 +4036,34 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: SMAP, PCID (499), XSAVE (502); the level page as a window (402), screen size from the level (404); desk animations of the eggs; seconds per start-up line (235); `PRINT_USING` and Neo BASIC's channels (260).
 - Tested in QEMU: boot test (page protection self-test, the protection line, LEVEL, LEVEL SET, ZEN TIP, TASKS GROUPS, STARTUP ADD/OFF/LIST, the Minimum profile, CLEAN, GALAKSIJA, PLAN, SAMOUPRAVA, BASIC INSTR and VAL, the motto in VER); with `-cpu max` and 6 GiB: NX, global pages, SMEP, UMIP and four 1 GiB pages. Host tests: neo-basic (text functions with Serbian letters, ON ERROR). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4by.
 - About 1 300 h (497 40, 498 20, 500 50, 501 20, 503 20, 401 90, 402 20, 403 50, 404 30, 408 50, 390 40, 391 50, 840 20, 417 60, 585 80, 273 50, 235 70, 255 70, 259 100, 261 90) plus fixes.
+
+## Neo BASIC numbers and text, second part (18 December 2026, step 261)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 261 | `PRINT_USING "Total: #,###.## din", sum` (also `PRINT USING`): `#` digits, `.` and `,` between `#`s for decimals and thousands, `&` for a whole text, `\` for a plain character; a number too wide fills its field with `*`; more values start the template again, fewer end the line at the first empty field | `user/neo-basic/src/lib.rs` |
+| 261 | `FDEC$(v, field, places)`, `IDEC$` (v in 1/10^places, so cents print as `123.45`), `CDEC$` (IDEC$ with thousands marks), `FEXP$` (`1.23E+04`, rounded half up) | `user/neo-basic/src/lib.rs` |
+| 261 | `TRIM$`, `PAD$(t$, width)` (negative width aligns right, longer text is cut), `HEX("ff")`, `BIN("101")`, `INSTR_CASE` (capitals ignored, Serbian Latin and Cyrillic too) | `user/neo-basic/src/lib.rs` |
+| 261 | `"ana" INSTR ime$` as an operator (SuperBASIC), before comparisons; `DATE` (local seconds since 1970), `DATE$`, `DAY$` in the user's words (`18. decembar 2026.`, `petak`; neo-locale.library) and `TIME$`, each with an optional time; `Host::now` gives the clock (Neo DOS: the wall clock in the TZ zone) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+| 261 | Marks by language: `Basic::serbian_numbers` gives `1.234,50`; Neo DOS `BASIC` sets it from the shell's language. The template is written the same in every language | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): templates keep the English marks (`#,###.##`) in every language, so one program prints right everywhere; only the output follows the language. Overflow shows `*` in the whole field (Toolkit II style), not Microsoft's `%` prefix.
+- Not done: `CLOCK`, `ALARM` (need the desk and timers); `DATE$` and `DAY$` are in Latin letters even when Neo DOS speaks Cyrillic; Neo BASIC still has whole numbers only, so `FDEC$` of a number always shows zero decimals (use `IDEC$` for money in cents).
+- Tested: host tests in `user/neo-basic` (`cargo test --target x86_64-unknown-linux-gnu`, 6 tests: PRINT_USING, the FDEC$ family in English and Serbian, TRIM$/PAD$/HEX/BIN/INSTR_CASE, dates and the INSTR operator); `neodos` builds without warnings for x86_64 and AArch64. Boot tests: with the next section.
+- About 90 h.
+
+## Neo BASIC files and channels, first part (18 December 2026, step 260)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 260 | Channels #1 to #7: `OPEN_IN #n, path$` reads, `OPEN_NEW` makes a new file (error if it exists), `OPEN_OVER` makes or empties it, `OPEN` adds to the end; `CLOSE #n` or `CLOSE` for all | `user/neo-basic/src/lib.rs` |
+| 260 | `PRINT #n, ...` (everything PRINT can, into the file), `INPUT #n, A$, B` (one line per variable, numbers through VAL), `EOF(#n)`, `FLEN(#n)`, `DELETE path$` | `user/neo-basic/src/lib.rs` |
+| 260 | Seven new errors that ON ERROR and ERR see: not found (10), already exists, channel not open, bad channel, end of file, not allowed, disk full (16), in English and Serbian | `user/neo-basic/src/lib.rs` |
+| 260 | The carrier gives the files: `Host::file_read`, `file_size`, `file_write`, `file_delete`; Neo DOS answers through its volumes (BOOT:, DH0:, RAM:, USB0: ...) | `user/neodos/src/basic.rs` |
+
+- Fixed on the way: Neo DOS filled in `$name`s on a `BASIC` line too, so `BASIC PRINT A$` and `LEFT$(` lost their `$`; a BASIC line is now left as typed, like FOR's.
+- Decided (unattended): the disk call writes whole files, so Neo DOS adds to a file by reading it first; a channel's file can grow to about 8 KiB for now. `PRINT #` gathers up to 256 bytes before each write.
+- Not done: typed `INPUT` from the keyboard, `FOP_*`, `FTEST`, file facts, direct access (`BGET`, `GET`, `FPOS`), default folders, wildcard care, the copy family, `CHANNELS`, `FSERVE` (B20 to B27).
+- Tested: host tests in `user/neo-basic` (a disk in memory: write, read back line by line until EOF, numbers, OPEN adding, every error, ON ERROR, DELETE); `neodos` builds without warnings for x86_64 and AArch64. Boot tests passed in QEMU without KVM (with steps 261 and 260 together): `test-boot-x86_64.sh` (a new block types PRINT_USING, CDEC$, FEXP$, DAY$, the INSTR operator and a file written to RAM: and read back), `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- `scripts/setup-wsl.sh` now installs `dosfstools` and `gdisk`: `test-usb-x86_64.sh` needs `mkfs.fat` and `sgdisk`.
+- About 70 h.
