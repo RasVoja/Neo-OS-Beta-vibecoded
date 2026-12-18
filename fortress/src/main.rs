@@ -86,6 +86,8 @@ mod virtio_blk;
 mod virtio_input;
 #[cfg(target_arch = "x86_64")]
 mod xhci;
+#[cfg(target_arch = "x86_64")]
+mod usbaudio;
 
 #[cfg(target_arch = "aarch64")]
 mod fdt;

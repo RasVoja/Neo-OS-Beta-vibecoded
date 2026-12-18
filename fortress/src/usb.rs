@@ -86,6 +86,8 @@ pub struct Device {
     interfaces: alloc::string::String,
     /// A stick's endpoints and control ring, until usbstore takes them.
     pub storage: Option<StorageEps>,
+    /// Step 689: its sound is played by usbaudio.
+    pub audio: bool,
 }
 
 /// What a USB stick needs (step 526): its interface, bulk IN and OUT
@@ -207,9 +209,12 @@ impl Device {
                 Kind::Other if self.interfaces.contains(" 07.01.") => {
                     alloc::format!("printer (USB printer class; PRINTERS shows it; interfaces{})", self.interfaces)
                 }
+                Kind::Other if self.audio => {
+                    alloc::format!("USB sound (USB Audio Class, played by Neo: step 689; interfaces{})", self.interfaces)
+                }
                 Kind::Other if self.is_audio() => {
                     alloc::format!(
-                        "USB sound (USB Audio Class, not driven yet: step 689; interfaces{})",
+                        "USB sound (USB Audio Class, not started: SOUND says why; interfaces{})",
                         self.interfaces
                     )
                 }
@@ -357,6 +362,7 @@ impl Device {
             hub: None,
             interfaces: alloc::string::String::new(),
             storage: None,
+            audio: false,
         }
     }
 }
@@ -470,11 +476,14 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
     // A printer interface (class 07, subclass 01; step 708): number,
     // alternate setting, protocol (1 one-way, 2 bidirectional, 4 IPP over USB).
     let mut printer: Option<(u8, u8, u8)> = None;
+    // Step 689: USB Audio interfaces, settings and units.
+    let mut audio = crate::usbaudio::Found::default();
     while i + 2 <= cfg.len() && cfg[i] >= 2 {
         let (len, kind) = (cfg[i] as usize, cfg[i + 1]);
         if i + len > cfg.len() {
             break;
         }
+        audio.descriptor(&cfg[i..i + len]);
         if kind == 4 && len >= 9 {
             use core::fmt::Write;
             let _ = write!(d.interfaces, " {:02x}.{:02x}.{:02x}", cfg[i + 5], cfg[i + 6], cfg[i + 7]);
@@ -566,6 +575,22 @@ fn setup(c: &mut Controller, place: &Place, at: usize, out: &mut alloc::vec::Vec
             _ => alloc::string::String::new(),
         };
         printer_found(&d, proto, &id);
+        return Ok(());
+    }
+    if interface.is_none() && !audio.alts.is_empty() {
+        // Step 689: USB sound. The board's sound on ASRock TRX40/WRX80.
+        let vendor = (d.vendor as u32) << 16 | d.product as u32;
+        let (slot_ctx, speed, path) = (d.slot_ctx, d.speed, d.path.clone());
+        match crate::usbaudio::start(c, &mut ring, slot, slot_ctx, speed, &audio, &path, vendor, buf) {
+            Ok(said) => {
+                crate::kprintln!("  USB port {}: {}", path, said);
+                out[at].audio = true;
+            }
+            Err(e) => {
+                crate::kprintln!("  USB port {}: USB sound not started: {}", path, e);
+                crate::usbaudio::trouble(&path, e);
+            }
+        }
         return Ok(());
     }
     if let Some((iface, Some(bulk_in), Some(bulk_out))) = storage.filter(|_| interface.is_none()) {
@@ -1074,6 +1099,9 @@ fn poll_one(id: usize) {
                 continue;
             }
             let (slot, dci) = (ev.control >> 24, (ev.control >> 16) & 0x1F);
+            if crate::usbaudio::event(id, slot, dci, &ev) {
+                continue;
+            }
             let Some(r) = readers.iter_mut().find(|r| r.ctl == id && r.slot == slot && r.dci == dci) else { continue };
             // The finished TRB holds its buffer; the event, what was not filled.
             let trb = unsafe { (ev.param as *const Trb).read_volatile() };
@@ -1108,6 +1136,7 @@ fn poll_one(id: usize) {
         for (slot, dci) in rang {
             c.doorbell(slot, dci);
         }
+        crate::usbaudio::feed(c);
         c.interrupt_done();
     });
     if changed.is_empty() && hubs.is_empty() {
@@ -1289,6 +1318,7 @@ fn forget(c: &mut Controller, path: &str) {
             }
         }
     }
+    crate::usbaudio::forget(c.id, &gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
     let sticks = crate::usbstore::forget(c.id, &gone.iter().map(|d| d.slot).collect::<alloc::vec::Vec<_>>());
     for d in gone.iter().filter(|d| d.slot != 0) {
         let _ = c.command(Trb { param: 0, status: 0, control: TRB_DISABLE_SLOT << 10 | d.slot << 24 });
