@@ -4147,3 +4147,19 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: arrays and their slices; `NEXT name` epilogues; by-reference parameters (B3); `%` (B11); labels (B13); short keywords (B10).
 - Tested: host tests in `user/neo-basic` (14: slices of Serbian text, out of range, empty, on the left, errors; FOR lists up and down, nested); boot test (x86_64): a new block types slicing and a FOR list in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 30 h.
+
+## Neo BASIC by-reference parameters, labels, DATA, `%`, BEGIN/BEND and NEXT name (18 December 2026, step 258, B3, B4, B8, B11, B13)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Parameters by reference (SuperBASIC): an argument that is only a variable's name gets the parameter's last value back when the call ends; `(x)` in brackets, numbers and expressions go by value. Procedures and functions alike; `name(a)` with the bracket right after the name is the bracketed call, `name (a)` passes `(a)` (B3) | `user/neo-basic/src/lib.rs` |
+| 258 | Labels: a line may start with `@name`; `GOTO`, `GO TO`, `GOSUB`, `GO SUB`, `THEN`, `ON ERROR GOTO`, `RESUME` and `RESTORE` take `@name` or a number (B13) | `user/neo-basic/src/lib.rs` |
+| 258 | `DATA`, `READ a, b$`, `RESTORE [line or @label]`; quoted items may hold commas; numbers are read as `VAL` reads them; error 23 "out of DATA" (B13) | `user/neo-basic/src/lib.rs` |
+| 258 | `count%` is a variable name of its own; a leading `%` before a number is accepted (B11) | `user/neo-basic/src/lib.rs` |
+| 258 | `IF c THEN BEGIN` ... `BEND` as a second spelling of a block `IF` ... `END IF`, with `ELSE` inside (B8) | `user/neo-basic/src/lib.rs` |
+| 258 | `NEXT name` starts the named `REPEAT` loop's next turn from however deep inside it; a `FOR` met again for the same variable drops the old one, so loops left with `GOTO` do not fill the stack (B4) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): every Neo BASIC number is whole, so `%` only names a variable; a built-in such as `ERL` passed bare is not written back. `PARTYP`, `PARUSE`, `PARNAM$`, `PARSTR$` are not done.
+- Not done: arrays (so no `READ` into arrays), FOR epilogues after `NEXT` (B4), short keywords (B10), `PAR...` functions.
+- Tested: host tests in `user/neo-basic` (20: NEXT name from inside a FOR, FOR left by GOTO 50 times; by reference with numbers, text, functions and a built-in; labels with GOTO, GO SUB, THEN, ON ERROR and a missing label; DATA with quotes, labels and RESTORE; `%`; BEGIN/BEND with ELSE); boot test (x86_64): a new block types a by-reference call and DATA/READ in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.

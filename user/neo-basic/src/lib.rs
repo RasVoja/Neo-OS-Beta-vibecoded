@@ -90,6 +90,10 @@ const NAME_MAX: usize = 24;
 
 /// A byte that may be in a name: letters, digits, `_` and the bytes of
 /// letters such as č, ć, đ, š, ž and Cyrillic.
+/// Step 258 (B3): which arguments of a call are variables passed by
+/// reference.
+type Refs = [Option<(usize, bool)>; 8];
+
 fn name_byte(b: u8) -> bool {
     b.is_ascii_alphanumeric() || b == b'_' || b >= 0x80
 }
@@ -167,6 +171,7 @@ impl Error {
             "loop end without start" => "kraj petlje bez početka",
             "name too long" => "predugo ime promenljive",
             "too many names" => "previše promenljivih",
+            "out of DATA" => "nema više DATA podataka",
             _ => "greška",
         }
     }
@@ -221,6 +226,10 @@ pub struct Basic<'p> {
     now: u64,
     /// Step 260: channels #1 to #7.
     chans: [Chan; CHANNELS],
+    /// Step 258 (B13): where READ takes its next DATA item: line index,
+    /// position, and whether that is inside a DATA list. None: from the
+    /// program's start.
+    data: Option<(usize, usize, bool)>,
 }
 
 impl<'p> Basic<'p> {
@@ -257,6 +266,7 @@ impl<'p> Basic<'p> {
             serbian: false,
             now: 0,
             chans: [Chan { path: Text::new(), mode: 0, pos: 0, size: 0 }; CHANNELS],
+            data: None,
         }
     }
 
@@ -277,7 +287,7 @@ impl<'p> Basic<'p> {
         b.nums.fill(0);
         b.strs.iter_mut().for_each(|t| t.n = 0);
         (b.nfor, b.nsub, b.nloop, b.selects, b.depth, b.nsaved, b.steps) = (0, 0, 0, 0, 0, 0, 0);
-        b.on_error = None;
+        (b.on_error, b.data) = (None, None);
         (b.err, b.err_at, b.in_handler) = ((0, 0), (0, 0), false);
         b.chans.iter_mut().for_each(|c| c.mode = 0);
         let mut at = 0;
@@ -393,6 +403,23 @@ impl<'p> Basic<'p> {
         Some(after)
     }
 
+    /// Step 258 (B13): where GOTO, GOSUB, THEN, RESUME and ON ERROR GOTO
+    /// go: a line number, or `@name`, the line that starts with that label.
+    /// (line index, position after the target).
+    fn target(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(usize, usize)> {
+        let q = self.ws(p, end);
+        if q < end && self.src[q] == b'@' {
+            let (name, r) = self.word(q + 1, end);
+            let at = (0..self.count).find(|&i| {
+                let (b, e) = (self.ws(self.lines[i].1, self.lines[i].2), self.lines[i].2);
+                b < e && self.src[b] == b'@' && self.word(b + 1, e).0.eq_ignore_ascii_case(name)
+            });
+            return Ok((at.ok_or("no such line")?, r));
+        }
+        let (n, r) = self.expr(host, q, end)?;
+        Ok((self.find_line(num(n)?)?, r))
+    }
+
     fn find_line(&self, number: i64) -> R<usize> {
         (0..self.count).find(|&i| self.lines[i].0 as i64 == number).ok_or("no such line")
     }
@@ -425,7 +452,7 @@ impl<'p> Basic<'p> {
             let p = self.kw(p, end, "THEN").ok_or("syntax error")?;
             // Step 258: IF ... THEN alone on its line opens a block that
             // ends with END IF, with an ELSE line in it when wanted.
-            if self.ws(p, end) >= end {
+            if self.block_then(p, end) {
                 if num(v)? != 0 {
                     return Ok(Flow::Next(end));
                 }
@@ -439,26 +466,38 @@ impl<'p> Basic<'p> {
                     None => Flow::Next(end),
                 });
             }
-            // THEN 100 is GOTO 100.
+            // THEN 100 is GOTO 100 (THEN @start too).
             let q = self.ws(p, end);
-            if q < end && self.src[q].is_ascii_digit() {
-                let (n, _) = self.expr(host, q, end)?;
-                return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
+            if q < end && (self.src[q].is_ascii_digit() || self.src[q] == b'@') {
+                let (l, _) = self.target(host, q, end)?;
+                return Ok(Flow::Jump(l, 0).fix(self));
             }
             return self.statement(host, li, p, end);
         }
-        if let Some(p) = self.kw(p, end, "GOTO") {
-            let (n, _) = self.expr(host, p, end)?;
-            return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
+        // Step 258 (B13): a label, `@start`, does nothing itself; a
+        // statement after it on the same line (without `:`) still runs.
+        if self.src[p] == b'@' {
+            let (_, r) = self.word(p + 1, end);
+            let r = self.ws(r, end);
+            if r < end && self.src[r] != b':' {
+                return self.statement(host, li, r, end);
+            }
+            return Ok(Flow::Next(r));
         }
-        if let Some(p) = self.kw(p, end, "GOSUB") {
-            let (n, p) = self.expr(host, p, end)?;
+        // GOTO and GOSUB take a number or a label; GO TO and GO SUB too.
+        let go = |s: &Self, w: &str| s.kw(p, end, "GO").and_then(|q| s.kw(q, end, w));
+        if let Some(p) = self.kw(p, end, "GOTO").or_else(|| go(self, "TO")) {
+            let (l, _) = self.target(host, p, end)?;
+            return Ok(Flow::Jump(l, 0).fix(self));
+        }
+        if let Some(p) = self.kw(p, end, "GOSUB").or_else(|| go(self, "SUB")) {
+            let (l, p) = self.target(host, p, end)?;
             if self.nsub == self.subs.len() {
                 return Err("too deep");
             }
             self.subs[self.nsub] = (li, p);
             self.nsub += 1;
-            return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
+            return Ok(Flow::Jump(l, 0).fix(self));
         }
         if let Some(q) = self.kw(p, end, "RETURN") {
             // Step 258: in a procedure (and not in a GOSUB of its own),
@@ -483,6 +522,12 @@ impl<'p> Basic<'p> {
         if let Some(q) = self.kw(p, end, "ON").or_else(|| self.kw(p, end, "WHEN")) {
             let q = self.kw(q, end, "ERROR").ok_or("syntax error")?;
             let q = self.kw(q, end, "GOTO").ok_or("syntax error")?;
+            let w = self.ws(q, end);
+            if w < end && self.src[w] == b'@' {
+                let (l, q) = self.target(host, w, end)?;
+                self.on_error = Some(l);
+                return Ok(Flow::Next(q));
+            }
             let (n, q) = self.expr(host, q, end)?;
             let n = num(n)?;
             self.on_error = if n == 0 { None } else { Some(self.find_line(n)?) };
@@ -506,9 +551,9 @@ impl<'p> Basic<'p> {
                 return Ok(Flow::Resume(l, r).fix(self));
             }
             let w = self.ws(q, end);
-            if w < end && self.src[w].is_ascii_digit() {
-                let (n, _) = self.expr(host, w, end)?;
-                return Ok(Flow::Jump(self.find_line(num(n)?)?, 0).fix(self));
+            if w < end && (self.src[w].is_ascii_digit() || self.src[w] == b'@') {
+                let (l, _) = self.target(host, w, end)?;
+                return Ok(Flow::Jump(l, 0).fix(self));
             }
             return Ok(Flow::Jump(l, at));
         }
@@ -540,6 +585,11 @@ impl<'p> Basic<'p> {
                 body = self.for_range(host, self.ws(body, end) + 1, end)?.3;
             }
             self.nums[var.0] = from;
+            // A FOR met again for the same variable (a loop left with GOTO,
+            // or NEXT name of a REPEAT around it) drops the old one.
+            if let Some(i) = (0..self.nfor).rev().find(|&i| self.fors[i].0 == var.0) {
+                self.nfor = i;
+            }
             if self.nfor == self.fors.len() {
                 return Err("too deep");
             }
@@ -598,6 +648,9 @@ impl<'p> Basic<'p> {
         }
         if let Some(r) = self.procs(host, li, p, end) {
             return r;
+        }
+        if let Some(r) = self.data_words(host, li, p, end) {
+            return r.map(Flow::Next);
         }
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
@@ -778,13 +831,17 @@ impl<'p> Basic<'p> {
     }
 
     /// Arguments `a, b$, 3` up to the end of the statement (or to `)` when
-    /// `paren`): how many, and the position after them.
+    /// `paren`): how many, and the position after them. Step 258 (B3): an
+    /// argument that is only a variable's name goes by reference (`refs`
+    /// names it, and the call writes the parameter back to it); `(x)` in
+    /// brackets goes by value.
     fn args(
         &mut self,
         host: &mut dyn Host,
         p: usize,
         end: usize,
         out: &mut [Val; 8],
+        refs: &mut Refs,
         paren: bool,
     ) -> R<(usize, usize)> {
         let mut n = 0;
@@ -801,6 +858,7 @@ impl<'p> Basic<'p> {
                 return Err("bad argument");
             }
             out[n] = v;
+            refs[n] = self.by_ref(q, r, end);
             n += 1;
             let r = self.ws(r, end);
             if r < end && self.src[r] == b',' {
@@ -817,13 +875,27 @@ impl<'p> Basic<'p> {
         }
     }
 
+    /// Step 258 (B3): whether the argument from `q` to `r` is a bare
+    /// variable that already exists (so not a built-in like PI): which.
+    fn by_ref(&mut self, q: usize, r: usize, end: usize) -> Option<(usize, bool)> {
+        let names = self.nnames;
+        let (var, after) = self.var(q, end).ok()?;
+        if self.nnames > names {
+            // var() just made it: not a variable the program has.
+            self.nnames = names;
+            return None;
+        }
+        (self.ws(after, end) == self.ws(r, end)).then_some(var)
+    }
+
     /// Step 258: a function call in an expression: its arguments, then
     /// the call; the function must RETURN a value.
     #[inline(never)]
     fn call_fn(&mut self, host: &mut dyn Host, def: (usize, usize), p: usize, end: usize) -> R<(Val, usize)> {
         let mut args = [Val::Num(0); 8];
-        let (n, r) = self.args(host, p, end, &mut args, true)?;
-        let v = self.call(host, def, &args[..n])?;
+        let mut refs = [None; 8];
+        let (n, r) = self.args(host, p, end, &mut args, &mut refs, true)?;
+        let v = self.call(host, def, &args[..n], &refs[..n])?;
         Ok((v.ok_or("bad argument")?, r))
     }
 
@@ -913,7 +985,13 @@ impl<'p> Basic<'p> {
     /// Step 258: runs the procedure or function defined at `def` with
     /// `args`. Its parameters are its own variables (SuperBASIC: they hide
     /// the caller's of the same name until it returns).
-    fn call(&mut self, host: &mut dyn Host, def: (usize, usize), args: &[Val]) -> R<Option<Val>> {
+    fn call(
+        &mut self,
+        host: &mut dyn Host,
+        def: (usize, usize),
+        args: &[Val],
+        refs: &[Option<(usize, bool)>],
+    ) -> R<Option<Val>> {
         if self.depth == CALLS {
             return Err("too deep");
         }
@@ -921,7 +999,15 @@ impl<'p> Basic<'p> {
         let end = self.lines[l].2;
         self.calls[self.depth] = (self.nsub, self.nsaved, self.nfor, self.nloop, self.selects);
         self.depth += 1;
-        let r = self.call_body(host, l, p, end, args);
+        let mut params = [(0, false); 8];
+        let r = self.call_body(host, l, p, end, args, &mut params);
+        // Step 258 (B3): the parameters' last values, for the arguments
+        // that went by reference.
+        let mut back = [Val::Num(0); 8];
+        for (k, v) in back.iter_mut().enumerate().take(refs.len()) {
+            let (i, t) = params[k];
+            *v = if t { Val::Str(self.strs[i]) } else { Val::Num(self.nums[i]) };
+        }
         // Give back what the parameters and LOCAL hid.
         self.depth -= 1;
         // Loops and SELECTs left open by a RETURN from inside them close.
@@ -936,10 +1022,27 @@ impl<'p> Basic<'p> {
             }
         }
         self.nsub = nsub;
+        if r.is_ok() {
+            for (k, to) in refs.iter().enumerate() {
+                match (to, back[k]) {
+                    (Some((i, true)), Val::Str(t)) => self.strs[*i] = t,
+                    (Some((i, false)), Val::Num(x)) => self.nums[*i] = x,
+                    _ => {}
+                }
+            }
+        }
         r
     }
 
-    fn call_body(&mut self, host: &mut dyn Host, l: usize, p: usize, end: usize, args: &[Val]) -> R<Option<Val>> {
+    fn call_body(
+        &mut self,
+        host: &mut dyn Host,
+        l: usize,
+        p: usize,
+        end: usize,
+        args: &[Val],
+        params: &mut [(usize, bool); 8],
+    ) -> R<Option<Val>> {
         // The parameters: (a, b$).
         let mut q = self.ws(p, end);
         let mut n = 0;
@@ -954,6 +1057,7 @@ impl<'p> Basic<'p> {
                 let (var, r) = self.var(w, end)?;
                 let arg = *args.get(n).ok_or("bad argument")?;
                 self.hide(var)?;
+                params[n] = var;
                 match (var.1, arg) {
                     (false, Val::Num(x)) => self.nums[var.0] = x,
                     (true, Val::Str(t)) => self.strs[var.0] = t,
@@ -1035,10 +1139,13 @@ impl<'p> Basic<'p> {
         }
         let def = self.find_def(name, false)?;
         let mut args = [Val::Num(0); 8];
-        let paren = w < end && self.src[w] == b'(';
+        let mut refs = [None; 8];
+        // `name(a, b)` with the bracket right after the name; `name (b)`
+        // passes (b), by value (B3).
+        let paren = w == q && w < end && self.src[w] == b'(';
         let r = self
-            .args(host, if paren { w + 1 } else { w }, end, &mut args, paren)
-            .and_then(|(n, r)| self.call(host, def, &args[..n]).map(|_| r));
+            .args(host, if paren { w + 1 } else { w }, end, &mut args, &mut refs, paren)
+            .and_then(|(n, r)| self.call(host, def, &args[..n], &refs[..n]).map(|_| r));
         Some(r.map(Flow::Next))
     }
 
@@ -1094,6 +1201,111 @@ impl<'p> Basic<'p> {
         }
     }
 
+    /// Step 258 (B13): DATA (skipped when run), READ a, b$ and RESTORE
+    /// [line | @label]. None when the statement is none of these.
+    #[inline(never)]
+    fn data_words(&mut self, host: &mut dyn Host, li: usize, p: usize, end: usize) -> Option<R<usize>> {
+        if self.kw(p, end, "DATA").is_some() {
+            return Some(Ok(self.stmt_end(li, p)));
+        }
+        if let Some(q) = self.kw(p, end, "RESTORE") {
+            let w = self.ws(q, end);
+            if w >= end || self.src[w] == b':' {
+                self.data = None;
+                return Some(Ok(w));
+            }
+            return Some(self.target(host, w, end).map(|(l, r)| {
+                self.data = Some((l, self.lines[l].1, false));
+                r
+            }));
+        }
+        let mut q = self.kw(p, end, "READ")?;
+        Some(loop {
+            let (var, r) = match self.var(q, end) {
+                Ok(v) => v,
+                Err(e) => break Err(e),
+            };
+            let item = match self.next_datum() {
+                Ok(t) => t,
+                Err(e) => break Err(e),
+            };
+            if var.1 {
+                self.strs[var.0] = item;
+            } else {
+                match func(6, &[Val::Str(item)], self.marks).and_then(num) {
+                    Ok(x) => self.nums[var.0] = x,
+                    Err(e) => break Err(e),
+                }
+            }
+            let r = self.ws(r, end);
+            if r >= end || self.src[r] != b',' {
+                break Ok(r);
+            }
+            q = r + 1;
+        })
+    }
+
+    /// Step 258 (B13): the next DATA item, as text (`"a, b"` in quotes,
+    /// or what stands up to the next `,`, without spaces around it).
+    fn next_datum(&mut self) -> R<Text> {
+        if self.count == 0 {
+            return Err("out of DATA");
+        }
+        let (mut l, mut p, mut inside) = self.data.unwrap_or((0, self.lines[0].1, false));
+        while l < self.count {
+            let end = self.lines[l].2;
+            let q = self.ws(p, end);
+            if !inside {
+                if q < end && self.src[q] == b'@' {
+                    // A label before DATA.
+                    p = self.word(q + 1, end).1;
+                    if self.ws(p, end) < end && self.src[self.ws(p, end)] != b':' {
+                        continue;
+                    }
+                }
+                if let Some(r) = self.kw(q, end, "DATA") {
+                    (p, inside) = (r, true);
+                } else {
+                    (l, p) = self.next_stmt(l, q);
+                }
+                continue;
+            }
+            if q >= end || self.src[q] == b':' {
+                inside = false;
+                (l, p) = self.next_stmt(l, q);
+                continue;
+            }
+            let mut t = Text::new();
+            let mut r = q;
+            if self.src[q] == b'"' {
+                r += 1;
+                while r < end && self.src[r] != b'"' {
+                    r += 1;
+                }
+                t.push(&self.src[q + 1..r]);
+                r = self.ws((r + 1).min(end), end);
+            } else {
+                while r < end && self.src[r] != b',' && self.src[r] != b':' {
+                    r += 1;
+                }
+                let text = core::str::from_utf8(&self.src[q..r]).map_err(|_| "syntax error")?;
+                t.push(text.trim_end().as_bytes());
+            }
+            // After a `,` the list goes on; otherwise it ends here.
+            let more = r < end && self.src[r] == b',';
+            self.data = Some((l, if more { r + 1 } else { r }, more));
+            return Ok(t);
+        }
+        Err("out of DATA")
+    }
+
+    /// Step 258: whether what follows THEN (at `t`) opens a block: nothing,
+    /// or BEGIN alone (B8: `IF c THEN BEGIN` ... `BEND`).
+    fn block_then(&self, t: usize, end: usize) -> bool {
+        let t = self.kw(t, end, "BEGIN").unwrap_or(t);
+        self.ws(t, end) >= end
+    }
+
     /// Step 258: what kind of block word starts the statement at `p`.
     fn block_word(&self, li: usize, p: usize) -> Word {
         let end = self.lines[li].2;
@@ -1111,7 +1323,7 @@ impl<'p> Basic<'p> {
             }
             return Word::Other;
         }
-        if k("ENDIF").is_some() {
+        if k("ENDIF").is_some() || k("BEND").is_some() {
             return Word::EndIf;
         }
         if k("WEND").is_some() || k("UNTIL").is_some() || k("LOOP").is_some() {
@@ -1140,7 +1352,7 @@ impl<'p> Basic<'p> {
                 }
                 i += 1;
             }
-            if last_then.is_some_and(|t| self.ws(t, end) >= end) {
+            if last_then.is_some_and(|t| self.block_then(t, end)) {
                 return Word::IfOpen;
             }
             return Word::Other;
@@ -1237,7 +1449,7 @@ impl<'p> Basic<'p> {
             }
             return Ok(None);
         }
-        if let Some(q) = self.kw(p, end, "ENDIF") {
+        if let Some(q) = self.kw(p, end, "ENDIF").or_else(|| self.kw(p, end, "BEND")) {
             return Ok(Some(Flow::Next(q)));
         }
         if self.kw(p, end, "ELSE").is_some() {
@@ -1275,6 +1487,16 @@ impl<'p> Basic<'p> {
             }
             self.nloop = self.nloop.checked_sub(1).ok_or("loop end without start")?;
             return Ok(Some(Flow::Next(q)));
+        }
+        // Step 258 (B4): NEXT name starts the named REPEAT loop's next
+        // turn, from however deep inside it. NEXT of a FOR goes on below.
+        if let Some(q) = self.kw(p, end, "NEXT") {
+            let (name, _) = self.loop_name(q, end);
+            if let Some(i) = (0..self.nloop).rev().find(|&i| name != 0 && self.loops[i].1 == name) {
+                let (_, _, hl, hp) = self.loops[i];
+                self.nloop = i;
+                return Ok(Some(Flow::Jump(hl, hp)));
+            }
         }
         if let Some(q) = self.kw(p, end, "EXIT") {
             let (name, _) = self.loop_name(q, end);
@@ -1626,6 +1848,11 @@ impl<'p> Basic<'p> {
             q += 1;
         }
         let text = q < end && self.src[q] == b'$';
+        // Step 258 (B11): `count%` is a whole-number variable of its own
+        // name (every number is whole in Neo BASIC for now).
+        if !text && q < end && self.src[q] == b'%' {
+            q += 1;
+        }
         // Kept in small letters, so Brojač, BROJAČ and brojač are one.
         let mut folded = [0u8; NAME_MAX];
         let mut k = 0;
@@ -1777,6 +2004,11 @@ impl<'p> Basic<'p> {
         if q < end && self.src[q] == b'-' {
             let (v, r) = self.unary(host, q + 1, end)?;
             return Ok((Val::Num(-num(v)?), r));
+        }
+        // Step 258 (B11): `%a+b*2` asks for whole-number sums, which every
+        // sum is for now: the `%` is taken and changes nothing.
+        if q < end && self.src[q] == b'%' {
+            return self.unary(host, q + 1, end);
         }
         self.primary(host, q, end)
     }
@@ -2035,7 +2267,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 22] = [
+const ERRORS: [(&str, i64); 23] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -2058,6 +2290,7 @@ const ERRORS: [(&str, i64); 22] = [
     ("loop end without start", 20),
     ("name too long", 21),
     ("too many names", 22),
+    ("out of DATA", 23),
 ];
 
 /// Step 260: a Host's FILE_* code as an error.
@@ -3013,5 +3246,56 @@ mod tests {
         assert_eq!(run("FOR k = 7, 5 TO 1 STEP -2\nPRINT k;\nNEXT\nPRINT \" kraj\""), "7531 kraj\n");
         // A plain FOR still works, nested with a list.
         assert_eq!(run("FOR a = 1 TO 2: FOR b = 5, 6: PRINT a * b;: NEXT b: NEXT a: PRINT"), "561012\n");
+    }
+    #[test]
+    fn percent_names() {
+        // count% is its own variable; a leading % is accepted and ignored.
+        assert_eq!(run("count% = 3: count = 7: PRINT count%; count; %2 + 3 * 2"), "378\n");
+    }
+
+    #[test]
+    fn labels() {
+        let p = "GOTO @kraj\nPRINT \"preskoceno\"\n@kraj\nGO SUB @pozdrav\nIF 1 THEN @dalje\nPRINT \"ne\"\n@dalje: PRINT \"kraj\"\nEND\n@pozdrav: PRINT \"zdravo\": RETURN";
+        assert_eq!(run(p), "zdravo\nkraj\n");
+        let p = "ON ERROR GOTO @h\nA = 1 / 0\nPRINT \"posle\"\nEND\n@h PRINT \"greska\": RESUME NEXT";
+        assert_eq!(run(p), "greska\nposle\n");
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("GOTO @nema"), "no such line");
+    }
+    #[test]
+    fn by_reference() {
+        // A bare variable goes by reference, (x) and expressions by value.
+        let p = "a = 1: b = 1: c$ = \"x\"\ndodaj a: dodaj (b): dodaj 5\nime c$\nPRINT a; b; c$\nDEF PROC dodaj(n): n = n + 10: END DEF\nDEF PROC ime(t$): t$ = t$ + \"yz\": END DEF";
+        assert_eq!(run(p), "111xyz\n");
+        // Functions too, and a parameter of the caller's own name.
+        let p = "n = 2\nPRINT dvaput(n); n\nDEF FN dvaput(n): n = n * 2: RETURN n: END DEF";
+        assert_eq!(run(p), "44\n");
+        // A built-in name is not a variable to write back to.
+        assert_eq!(run("p ERL: PRINT ERL\nDEF PROC p(x): x = 7: END DEF"), "0\n");
+    }
+
+    #[test]
+    fn begin_bend() {
+        let p = "x = 5\nIF x > 3 THEN BEGIN\nPRINT \"veliko\"\nPRINT \"da\"\nBEND\nIF x > 9 THEN BEGIN\nPRINT \"ne\"\nBEND\nPRINT \"kraj\"";
+        assert_eq!(run(p), "veliko\nda\nkraj\n");
+        let p = "IF 0 THEN BEGIN\nPRINT 1\nELSE\nPRINT 2\nBEND";
+        assert_eq!(run(p), "2\n");
+    }
+    #[test]
+    fn data_read_restore() {
+        let p = "READ a, b$, c\nPRINT a; b$; c\nRESTORE @drugi\nREAD n, x$: PRINT n; x$\nRESTORE: READ a: PRINT a\nEND\nDATA 1, \"Beograd, Srbija\"\n@drugi DATA  -7 , Novi Sad : PRINT \"ne\"";
+        assert_eq!(run(p), "1Beograd, Srbija-7\n-7Novi Sad\n1\n");
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("READ a, b\nDATA 1"), "out of DATA");
+        // A number is read the way VAL reads it.
+        assert_eq!(run("READ a, b\nPRINT a; b\nDATA 12x, x"), "120\n");
+    }
+    #[test]
+    fn next_name() {
+        // NEXT spolja starts the outer loop's next turn from inside a FOR.
+        let p = "I = 0\nREPEAT spolja\nI = I + 1: IF I > 3 THEN EXIT spolja\nFOR K = 1 TO 5\nIF K = 2 THEN NEXT spolja\nPRINT I; K;\nNEXT K\nEND REPEAT spolja\nPRINT \" kraj\"";
+        assert_eq!(run(p), "112131 kraj\n");
+        // Many FOR loops left by GOTO do not fill the stack.
+        assert_eq!(run("N = 0\n@a FOR I = 1 TO 2\nN = N + 1: IF N < 50 THEN GOTO @a\nPRINT N"), "50\n");
     }
 }

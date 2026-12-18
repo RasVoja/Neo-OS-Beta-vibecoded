@@ -2505,6 +2505,18 @@ expect "^Beorad$"
 expect "^Zemun-grad$"
 expect "^12310202530$"
 
+# Step 258 (B3, B13): a parameter by reference, DATA and READ (no % here:
+# printf would take it).
+input='basic n=4: d n: print "r"; n: end: def proc d(x): x=x*3: end def
+basic read a,b$: print "d"; a; b$: data 5, "ok"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC by reference, DATA: exit status $status, expected 33"
+expect "^r12$"
+expect "^d5ok$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'
