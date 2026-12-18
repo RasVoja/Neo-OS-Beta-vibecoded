@@ -1849,6 +1849,8 @@ const COMMANDS: &[&str] = &[
     "effects",
     "sound",
     "goodbye",
+    "logoff",
+    "odjava",
     "libstat",
     "tour",
     "grab",
@@ -2308,6 +2310,15 @@ fn goodbye(arg: &str) {
                 tr("Ekrani za rastanak: isključeni.", "Goodbye screens: off.")
             }
         );
+    } else if is(words[0], &["test", "proba"]) && is(words[1], &["welcome", "dobrodoslica", "dobrodošlica"]) {
+        // Step 899: Dijana's welcome, as at the desk's start.
+        if neo_rt::tell_desk(neo_rt::GOODBYE, 4, 0) {
+            println!("{}", tr("Dijanina dobrodošlica na radnom stolu dve sekunde.", "Dijana's welcome on the desk for two seconds."));
+        }
+    } else if is(words[0], &["test", "proba"]) && is(words[1], &["logoff", "odjava"]) {
+        if neo_rt::tell_desk(neo_rt::GOODBYE, 5, 0) {
+            println!("{}", tr("Ekran za odjavu na radnom stolu dve sekunde.", "The log off screen on the desk for two seconds."));
+        }
     } else if is(words[0], &["test", "proba"]) {
         let night = is(words[1], &["night", "noc", "noć"]);
         if neo_rt::tell_desk(neo_rt::GOODBYE, if night { 3 } else { 2 }, 0) {
@@ -2343,8 +2354,34 @@ fn goodbye(arg: &str) {
             )
         );
     } else {
-        println!("GOODBYE [ON | OFF | TEST | TEST NIGHT]  (the goodbye screens on shutting down; Settings › Look › Goodbye screens)");
+        println!("GOODBYE [ON | OFF | TEST | TEST NIGHT | TEST WELCOME | TEST LOGOFF]  (the goodbye screens on shutting down; Settings › Look › Goodbye screens)");
     }
+}
+
+/// Is a goodbye screen allowed (ENVARC:goodbye not off)?
+fn goodbye_on() -> bool {
+    !var_value(b"goodbye").is_some_and(|v| v.eq_ignore_ascii_case(b"off"))
+}
+
+/// LOGOFF (SR ODJAVA), step 900 (the owner, 18.12.2026: "Lepo je da
+/// imamo log off ekran"): the log off screen with Dijana for two seconds,
+/// then the lock screen; when it opens, Dijana says hello again (step
+/// 899). Programs and files stay as they are (one user until profiles in
+/// 1.1).
+/// Inspired by: Log Off in the Windows 95 Start menu (Microsoft, 1995)
+/// and the Mac OS Special › Log Out of At Ease (Apple, 1992).
+fn logoff() {
+    if goodbye_on() && neo_rt::tell_desk(neo_rt::GOODBYE, 5, 0) {
+        neo_rt::sleep(200);
+    }
+    lockscreen::command("now");
+    println!(
+        "{}",
+        tr(
+            "Odjavljen si. Programi i fajlovi ostaju; ukucaj PIN (ili Enter bez PIN-a) za povratak.",
+            "Logged off. Programs and files stay; type the PIN (or Enter with no PIN) to come back."
+        )
+    );
 }
 
 /// Prints what the kernel says for `which` (kernel call 28), the
@@ -5838,6 +5875,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("clip") || is("ostava") {
         // CLIP [LAST|LATIN|CYRILLIC|<text>] (step 771): the clipboard.
         clip::command(shell, arg);
+    } else if is("logoff") || is("odjava") || is("odjavi") {
+        logoff();
     } else if is("lock") || is("zakljucaj") {
         // LOCK [PIN <pin>|PIN OFF|STATE] (step 768): the lock screen.
         lockscreen::command(arg);
@@ -6655,6 +6694,10 @@ fn neo_main() -> i64 {
     // The state of the last restart or snapshot comes back (steps 697, 698).
     if present(VOLUMES[DH0].1) {
         state::restore(&mut shell);
+    }
+    // Step 899: Dijana's welcome on the desk (GOODBYE OFF keeps it away).
+    if goodbye_on() {
+        neo_rt::tell_desk(neo_rt::GOODBYE, 4, 0);
     }
     // Step 770: DH0:s/on-start, after every start script.
     events::fire(&mut shell, &hist, "start");
