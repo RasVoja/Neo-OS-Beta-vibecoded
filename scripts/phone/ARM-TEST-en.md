@@ -35,3 +35,18 @@ Package: the zip made by `scripts/make-arm-package.sh` (its name carries the ste
 Win key: a phone and QEMU (virt) have no PC keyboard, so Win key shortcuts (Win+L, Win+E) do not work here; test them on the ISO on a PC.
 
 For the report: send **neo-arm-report.txt** from the package folder (`start-neo-arm.sh` keeps everything Neo said in it, with the phone model and Android version at the top), which tasks pass, and a screenshot if something crashes (the Guru Meditation number).
+
+## Route B: ADB from the PC (planned for 1.2, not coded yet)
+No root, no unlocked boot loader, nothing wiped and nothing written to the phone's system. Only *USB debugging* is turned on, which is not an unlock.
+
+| No. | Step | What happens |
+|---|---|---|
+| 1 | Phone: Settings › About phone, tap *Build number* seven times, then Developer options › *USB debugging* on | The phone accepts the PC after you tap *Allow* on its screen |
+| 2 | PC: unpack Platform Tools (adb) from developer.android.com, `adb devices` | The phone is listed as `device` |
+| 3 | PC: `neo-arm-adb.cmd` (Windows) or `sh neo-arm-adb.sh` | `adb push` copies the ARM test programs to `/data/local/tmp`, `adb shell` runs them |
+| 4 | PC: the script ends | `adb pull` brings `neo-arm-report.txt` (phone model, Android version, results) into the package folder on the PC |
+
+The test programs are Neo's parts that do not need the hardware (the Neo DOS parser, ENV:, crunch, BENCH), built as ordinary aarch64 programs. They check Neo's code on the phone's real ARM CPU, but not Neo's kernel.
+
+## Why not Neo's own kernel on the phone
+Starting Neo's kernel on the phone's real hardware (`fastboot boot`) needs an **unlocked boot loader**. Unlocking wipes all data on the phone and depends on the maker: Nothing Phone 2a allows it with `fastboot flashing unlock`, Xiaomi/Redmi (Redmi Turbo 5 Max) makes you wait for permission in Mi Unlock, and some models cannot be unlocked at all. So this route stays for later, and only on a spare phone. Root is never needed for routes A and B.
