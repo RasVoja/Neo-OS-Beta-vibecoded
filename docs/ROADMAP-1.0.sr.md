@@ -688,6 +688,19 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
+## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
+
+Vlasnik je 18. decembra 2026, dok se runda 6 kodirala, tražio: prečicu na tastaturi za sliku ekrana koja snima na USB ili gde korisnik izabere, *„Zameni ekranom sa Dijanom"* za prvi prozor koji je pričao o jezgru i *„Lepo je da imamo log off ekran"*. Sva tri su kodirana (REAL-PC-TEST 4bz).
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 898 | **Slika ekrana tasterom**: Win+Shift+P slika (BMP koji Windows otvara), Win+Shift+R počinje i zaustavlja snimanje; `GRAB TO TEMP|DH0|USB0|AUTO` pamti gde idu (ENVARC:grabto, AUTO = prvo stik); Dijana kaže gde je fajl | Print Screen (IBM PC, 1981); Win+Shift+S (Windows 10, 2018); Shift+Cmd+5 (macOS Mojave, 2018) | 0,5 č-m | kodirano 18. decembra 2026. |
+| 899 | **Dijanina dobrodošlica**: dve sekunde na startu stola i kad se otključa, po satu (*Dobro jutro*, *Dobar dan*, *Dobro veče*); prvi prozor pozdravlja sa tasterima za početak (nema više reči o tome ko ga je nacrtao); `GOODBYE OFF` i nju isključuje | Ekran dobrodošlice Windows XP (Microsoft, 2001); dobrodošlica Workbench-a u Kickstart 1.x (Commodore, 1985) | 0,25 č-m | kodirano 18. decembra 2026. |
+| 900 | **Odjava**: Neo meni › *Odjavi se…* i Neo DOS `ODJAVA` (EN `LOGOFF`): ekran za odjavu sa Dijanom, pa ekran za zaključavanje; programi i fajlovi ostaju (jedan korisnik do profila u 1.1) | Log Off u Start meniju Windows 95 (Microsoft, 1995); odjava u At Ease (Apple, 1992) | 0,25 č-m | kodirano 18. decembra 2026. |
+| | **Koraci 898 do 900** | | **1 č-m**, sve 1.0 | |
+
+U istoj rundi kodirano (prvi delovi, osim gde piše drugačije): 689 USB zvuk (USB Audio Class 1 i 2 na xHCI), 691 drugi deo (TESTER KRENI, beleške, TXT i MD na USB0:), 274 preusmeravanje i cevi (`>`, `>>`, `NIL:`, `PIPE:`, `|`), 218 Isečci, 215 slike diskova kao `CD0:`, 578 `KALENDAR` sa praznicima Srbije i pravoslavnim Vaskrsom, 579 `ENERGIJA` (RAPL), 577 `BEZMREZE`, 759 `PRAVOPIS`, 761 `TABLICA`, 258, 260, 263, 264, 265 u Neo BASIC-u, 503 stavka Minimum na instaliranom disku, 235 vreme start skripti.
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.
@@ -732,6 +745,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 | | **Pomereno u 1.0** | | | **21,5 č-m** |
 
 **Novi zbirovi (procena):** 1.0 = oko 5 542 + 21,5 = **oko 5 563,5 č-m**. 1.1 gubi **4 č-m** (865, 866): tabela iznad (oko 157,5 č-m) se ne menja jer 865 i 866 nisu bili u njoj; svi koraci 1.1 sa brojem, sa dodacima ispod tabele, padaju sa oko 259 na **oko 255 č-m** (bez 728). 1.2 gubi **1,5 č-m** (815): oko 77,5 č-m koraka sa brojem, **oko 141,5 do 206,5 č-m** ukupno. Procenti se jedva pomeraju. Ostali koraci koji samo dodaju Neo BASIC naredbe uz svoju funkciju (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 kompajler u SDK-u, 747 kurs) ostaju u svojim verzijama, po pravilu *sve iz DOS-a, GUI-ja i BASIC-a*.
+**Dodato 18. decembra 2026. (koraci 898 do 900, slika ekrana tasterom, Dijanina dobrodošlica, odjava):** 1.0 raste za **1 č-m**, na **oko 5 564,5 č-m**; 1.1 i 1.2 se ne menjaju.
 
 ## Inspiracije → koraci
 

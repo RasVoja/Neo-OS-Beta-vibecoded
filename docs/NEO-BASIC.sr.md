@@ -223,14 +223,14 @@ Posle koraka 257 ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)):
 
 | Korak | Posao |
 | --- | --- |
-| 258 | Jezik: `DEFine PROCedure`/`FuNction`, `LOCal`, parametri po referenci i funkcije `PAR...`, petlje sa imenom sa `EXIT`/`NEXT`, opsezi u `FOR`, `SELect ON`, sečenje sa `TO`, kratke ključne reči velikim slovima, celi brojevi i `%`, oznake; sinonimi iz NextBASIC-a i BASIC-a 65 (B1 do B13) |
+| 258 | Jezik: `DEFine PROCedure`/`FuNction`, `LOCal`, parametri po referenci i funkcije `PAR...`, petlje sa imenom sa `EXIT`/`NEXT`, opsezi u `FOR`, `SELect ON`, sečenje sa `TO`, kratke ključne reči velikim slovima, celi brojevi i `%`, oznake; sinonimi iz NextBASIC-a i BASIC-a 65 (B1 do B13) **Prvi deo kodiran (18. decembar 2026): `DEFine PROCedure`/`END DEFine` sa pozivom po imenu, `REPeat`/`END REPeat`/`EXIT` sa imenima, kratke ključne reči; REAL-PC-TEST 4bz.** |
 | 259 | Greške: `WHEN ERRor`, `ERNUM`/`ERLIN`/`REPORT`/`RETRY`/`CONTINUE`, `ERR_xx`, `TRAP`/`RESUME`/`ON ERROR`, `HELP` sa Dijaninim savetom (B14 do B18) **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
-| 260 | Fajlovi i kanali: `OPEN_*`, `FOP_*`, podaci o fajlu, direktan pristup, podrazumevani folderi, rad po šablonu, porodica kopiranja, `CHANNELS`, `FSERVE` preko Neo mrežnog diska (B19 do B27) |
+| 260 | Fajlovi i kanali: `OPEN_*`, `FOP_*`, podaci o fajlu, direktan pristup, podrazumevani folderi, rad po šablonu, porodica kopiranja, `CHANNELS`, `FSERVE` preko Neo mrežnog diska (B19 do B27) **Prvi deo kodiran (18. decembar 2026): `OPEN_IN`, `OPEN_NEW`, `OPEN #n, f$ FOR INPUT\|OUTPUT\|APPEND`, `PRINT #`, `INPUT #`, `EOF(n)`, `CLOSE`; REAL-PC-TEST 4bz.** |
 | 261 | Tekst i brojevi: `PRINT_USING`, porodica `FDEC$`, `HEX$`/`BIN$`, `INSTR`, `FILL$`, `UPPER$`/`LOWER$`/`TRIM$`/`PAD$` sa srpskim pravilima, datum rečima, `CLOCK`, `ALARM` (B28 do B34) **Prvi deo kodiran (17. decembar 2026), REAL-PC-TEST 4by.** |
 | 262 | Programi kao zadaci: sopstveni interpreter za svaki program, `EX`/`EW`/`ET`, naredbe za poslove po pravilima Domara, `EXTRAS`, paketi proširenja iz Riznice, `BUFFER` (B35 do B40) |
-| 263 | Matrice (B41) |
-| 264 | Slike i zvuk: sprajtovi sa `SPRITE EDIT` u NeoPhoto-u, slojevi i pločice, QL reči za ekran, crtanje i kornjača, `PLAY` preko Gramofona (B42 do B46) |
-| 265 | Uređivač: `ED`, podeljeni uređivač i kolone, `RENUM` sa referencama, `AUTO`/`FIND`/`CHANGE`, kursor režima, `ALTKEY`, porodica učitavanja, stari listinzi, naredbe sa tačkom (B47 do B53, B55, B56) |
+| 263 | Matrice (B41) **Prvi deo kodiran (18. decembar 2026): `DIM A(n)`, `A(i)`, `MAT A = x`, `MAT PRINT A`; REAL-PC-TEST 4bz.** |
+| 264 | Slike i zvuk: sprajtovi sa `SPRITE EDIT` u NeoPhoto-u, slojevi i pločice, QL reči za ekran, crtanje i kornjača, `PLAY` preko Gramofona (B42 do B46) **Prvi deo kodiran (18. decembar 2026): `BEEP ms, hz` (HD Audio ili USB zvuk); REAL-PC-TEST 4bz.** |
+| 265 | Uređivač: `ED`, podeljeni uređivač i kolone, `RENUM` sa referencama, `AUTO`/`FIND`/`CHANGE`, kursor režima, `ALTKEY`, porodica učitavanja, stari listinzi, naredbe sa tačkom (B47 do B53, B55, B56) **Prvi deo kodiran (18. decembar 2026): `BASIC RENUM <fajl> [početak] [korak]` sa promenom GOTO, GOSUB, THEN, RESUME; REAL-PC-TEST 4bz.** |
 | 266 | Taster za zamrzavanje u Neo BASIC-u i Arkadi, snimci; ličnosti u Arkadi; kurs u Neo Školi; `HELP KEYS` (B54, N1 do N4) |
 | 267 | Teme **ICE Look** i **SymbOS Look** ([THEMES.sr.md](THEMES.sr.md)) |
 | 268 | Demo *Neo BASIC* u ICE Look-u i video, SR i EN |
