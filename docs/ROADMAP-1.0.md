@@ -6,6 +6,8 @@ The owner asked (29 November 2026): *"Prioritise and apply all the listed OS ins
 
 **Three lines that say where the road goes** (adopted for promotion, 17 December 2026): *Retro look, local brain.* · *Your assistant runs on your PC. Offline.* · *Retro but future ready.* The first holds for 1.0 (the classic look and the Brain on your computer), the second is the Neo Assistant of version 1.2, the third is the motto (steps 832 to 840). They add no steps and change no estimate.
 
+**Slogan for the way you work** (adopted 18 December 2026): *3 ways to do things: with graphics, with DOS commands, and in the BASIC programming language.* The three ways are the desktop (GUI), Neo DOS and Neo BASIC: everything is reachable from all three, and every new capability of the OS is added to all three. It adds no steps and changes no estimate.
+
 Everything in groups 1 to 5 is **[lite]**: software for ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept apart.
 
 ## Where we are

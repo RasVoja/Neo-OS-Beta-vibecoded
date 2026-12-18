@@ -6,6 +6,8 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 **Tri parole koje kažu kuda put vodi** (usvojene za promociju, 17. decembra 2026): *Retro izgled, lokalni mozak.* · *Asistent radi na tvom računaru. Offline.* · *Retro, ali spreman za budućnost.* Prva važi za 1.0 (klasičan izgled i Mozak na tvom računaru), druga je Neo asistent iz verzije 1.2, treća je moto (koraci 832 do 840). Ne dodaju korake i ne menjaju procenu.
 
+**Parola za način rada** (usvojena 18. decembra 2026): *3 načina za svaki posao: grafikom, DOS komandama i u programskom jeziku BASIC.* Tri načina su radni sto (GUI), Neo DOS i Neo BASIC: sve je dostupno iz sva tri, a svaka nova mogućnost OS-a dodaje se u sva tri. Ne dodaje korake i ne menja procenu.
+
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 ## Gde smo
