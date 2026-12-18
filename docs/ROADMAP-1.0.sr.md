@@ -8,6 +8,8 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 **Pravilo: sve je dostupno iz Neo DOS-a, GUI-ja i Neo BASIC-a** (vlasnik, 18. decembar 2026). Ceo Neo BASIC je u 1.0. U 1.1 i 1.2 Neo BASIC i Neo DOS rastu zajedno sa OS-om: svaka nova mogućnost OS-a dobija stavku u GUI-ju (meni, Start meni ili Prefs), komandu u Neo DOS-u i naredbu ili funkciju u Neo BASIC-u. Pravilo ne dodaje korake: dopune su deo koraka koji uvodi tu mogućnost. Vidi [NEO-BASIC.sr.md](NEO-BASIC.sr.md).
 
+**Parola za to pravilo** (usvojena 18. decembra 2026): *3 načina za svaki posao: grafikom, DOS komandama i u programskom jeziku BASIC.* (engleski *3 ways to do things.*) Ne dodaje korake i ne menja procenu.
+
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 ## Gde smo
