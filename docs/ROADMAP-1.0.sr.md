@@ -6,6 +6,8 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 **Tri parole koje kažu kuda put vodi** (usvojene za promociju, 17. decembra 2026): *Retro izgled, lokalni mozak.* · *Asistent radi na tvom računaru. Offline.* · *Retro, ali spreman za budućnost.* Prva važi za 1.0 (klasičan izgled i Mozak na tvom računaru), druga je Neo asistent iz verzije 1.2, treća je moto (koraci 832 do 840). Ne dodaju korake i ne menjaju procenu.
 
+**Grafički izlaz za svaku opciju** (vlasnik, 18. decembar 2026): svaka opcija i podešavanje u 1.0, 1.1 i 1.2, i u svakom kasnijem apdejtu, ima **grafički izlaz**: prozor, Gramofon, Traku, Dijanu ili stranu u Podešavanjima (Prefs). Korak koji daje samo Neo DOS komandu ili rezultat u komandnoj liniji nije završen. Svaka takva opcija nosi napomenu *isto i iz Neo DOS-a i Neo BASIC-a*, tako da se ista stvar radi sa Stola, iz Neo DOS-a i iz Neo BASIC-a. Koraci koji zasad navode samo komandu nabrojani su u odeljku [Grafički izlaz za svaku opciju](#grafički-izlaz-za-svaku-opciju-provera-od-18-decembra-2026); nijedan korak nije prenumerisan ni dodat.
+
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 ## Gde smo
@@ -682,6 +684,48 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 | | **Novo u 1.0 17. decembra 2026** | | **5 č-m** (894) |
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
+
+## Grafički izlaz za svaku opciju (provera od 18. decembra 2026)
+
+Vlasnik je 18. decembra 2026. tražio da se proveri da li svaka opcija iz 1.0, 1.1 i 1.2 daje grafički izlaz uz napomenu o Neo DOS-u i Neo BASIC-u, a ne samo Neo DOS. Ovo je rezultat prolaska kroz ovu stranu i [FEATURES.sr.md](FEATURES.sr.md). Nijedan korak nije prenumerisan i nijedan nije dodat; grafički deo naveden ovde radi se **unutar** koraka kome pripada.
+
+**Kako je provera rađena.** Korak se računa kao *samo Neo DOS* kad njegov red kao ono što korisnik vidi navodi samo komandu ili rezultat komande. Korak čiji red već navodi prozor, stavku menija, Traku, Gramofon, Dijanu ili stranu u Podešavanjima (Prefs) prolazi i treba mu samo napomena *isto i iz Neo DOS-a i Neo BASIC-a*. Koraci koji su prošli, na primer: 625, 626, 631, 633, 635, 645, 658, 662, 692, 695, 697 do 699, 707, 711, 716, 738, 741, 752, 753, 806, 814, 815, 817, 837, 843, 845, 860, 862, 867 do 872, 885, 894, 896, 897.
+
+| Korak | Verzija | Izlaz danas | Grafički izlaz koji se dodaje (isto i iz Neo DOS-a i Neo BASIC-a) |
+| --- | --- | --- | --- |
+| 140, 141 | 1.0 (urađeno) | samo Neo DOS: `GRAB`, `RECORD`, `TEMPHOURS` | Dugme za snimanje na Traci sa crvenom tačkom i sekundama dok snima; Podešavanja › Skladište › koliko sati `TEMP:` čuva fajlove; Dijana drži malu kameru dok se snima |
+| 146, 331 | 1.0 | zasad samo Neo DOS: `SOUND`, `SOUND TEST`, `SOUND STUDIO`, `SOUND EVERYDAY` | Podešavanja › Zvuk: izbor izlaza, *Svakodnevno* ili *Studio* sa pronađenim režimom rečima, dugme *Proba*; jačina zvuka kao pilula na Traci |
+| 333 do 336 | 1.0 | samo Neo DOS: `GFX`, `GFX MODES`, `GFX PROFILE`, `GFX EDID`, `GFX MODE` | Podešavanja › Ekran: ime monitora iz EDID-a, spisak veličina i osvežavanja, profil sa razlogom i pitanje *Zadržati ovaj režim?* koje odbrojava 15 sekundi i samo se vraća |
+| 298 do 303 | 1.0 | samo Neo DOS: `IOSTAT`, `IOSTAT BATCH`, `MEM NUMA`, `MOUNT … NVME`, `THUMB` | Merač › Diskovi (redovi i brzina kao grafikon po disku) i Merač › Memorija (NUMA čvorovi kao kutije); ostali NVMe namespace-ovi kao ikone diskova u Kabinetu; sličice u prikazu ikona u Kabinetu |
+| 339 do 344 | 1.0 | samo Neo DOS: `FSCHECK`, `MOUNT`, `SYSCHECK` | Kabinet: ikone volumena sa fajl sistemom i oznakom *samo za čitanje*, desni klik › *Proveri disk* (prozor sa napretkom, rezultat rečenicama), *Montiraj* i *Izbaci*; Domar › *Provera sistema* pokazuje rezultat za `BOOT:` zeleno ili crveno |
+| 442 | 1.0 (urađeno) | samo Neo DOS: `AVAIL`, `AVAIL VRAM`, `AVAIL FUN` | Pločica u Meraču i pilula memorije na Traci sa tri trake, VRAM, RAM i DISK (CHIP i FAST u Amiga izgledima); šaljiva rečenica u Dijaninom oblačiću |
+| 657 | 1.0 (urađeno) | samo Neo DOS: `SECUREBOOT` | O računaru › Ovaj računar › *Siguran start*: lanac nacrtan karika po karika (loader, Tvrđava, boot slika) sa kvačicom ili krstićem i jednom jasnom rečenicom |
+| 229 do 232, 673, 674 do 688 | 1.0 | zasad samo Neo DOS: `HWCHECK`, `PART`, `INSTALL PLAN`, `INSTALL DO`, `INSTALL CHECK`, `INSTALL UNDO`, `INSTALL UPDATE`, `DRIVERS`, `DUALBOOT …` | Prozor Instalera kao Neo Vodič (852): disk nacrtan kao traka sa označenim Neo delom, plan rečenicama, *Poništi*; strana *Ovaj računar* za `HWCHECK`; Podešavanja › Start › *Dva sistema* (Windows i Linux stavke, *Neo prvi*, *Napravi Windows skriptu*) |
+| 361 do 365 | 1.0 | zasad samo Neo DOS: `BACKUP`, `RESTORE` | Prozor Vremeplova kao u FEATURES: auto vozi dok pravi rezervnu kopiju, slika Stola iz kopije pored današnje, spisak promena, drugo „da” sa datumom; Dijana za volanom |
+| 277, 278 | 1.0 | samo Neo DOS: `ENVARC VERSIONS`, `ENVARC RESTORE` | Na svakoj strani Podešavanja *Ranije verzije…* sa datumima i dugmetom *Vrati*; Vremeplov navodi i podešavanja |
+| 245 do 250 | 1.0 | samo Neo DOS: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` (i iz FEATURES `CHARSETCONVERT`, `MIRROR`, `NTP`, `ROUTE`, `TRACE`) | `#?` u polju *Izaberi* i *Nađi* u Kabinetu; `ASSIGN` u Neo › Sistemske fascikle (655) sa *Dodaj* i *Ukloni*; `ASK` kao prozor sa pitanjem kad skripta radi sa Stola; `MOUNT SSH:` i `SMB:` kao Kabinet › *Poveži se sa serverom…*; `PING`, `ROUTE`, `TRACE` kao Neo › Mreža › *Proveri vezu*; `MIRROR` pokazuje plan u prozoru; `NTP` u Podešavanja › Datum i vreme; `CHARSETCONVERT` kao desni klik › *Pretvori slova* |
+| 274 do 276 | 1.0 | samo Neo DOS: `NIL:`, `PIPE:`, `TCP:`, `UDP:`, `SPEAK` | Podešavanja › Govor (glas, brzina, proba *Izgovori*) pored desnog klika › *Čitaj naglas*; `TCP:` i `UDP:` veze u Neo › Mreža › *Veze*, pitanje Brave kao prozor; `NIL:` i `PIPE:` su vodovod skripti: bez svog prozora, opisani u Pomoći |
+| 160 do 167 | 1.0 | samo Neo DOS: `p9fs`, namespace-ovi, Neo Plumber | Podešavanja › *Otvaranje fajlova* (pravila Plumber-a: šta se otvara čime, desni klik › *Otvori pomoću*); namespace-ovi nacrtani u Domarovoj Mapi sistema (779); 9P deljenja kao ikone u Kabinetu |
+| 270 do 273 | 1.0 | ništa nije navedeno za korisnika | Domar › *Moduli*: svaki modul sa kvačicom za zaglavlje, kontrolni zbir i potpis, i brojem veza; grupe zadataka kao grupe u Domaru |
+| 769 (od 768 do 773) | 1.0 | samo Neo DOS za pauzu: `FREEZE`, `THAW` | Desni klik na dugme programa na Traci › *Pauza* i *Nastavi*; zaleđen prozor sa pahuljom; isto u Domaru |
+| 776 | 1.0 | samo Neo DOS: `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` | `HASH` kao desni klik u Kabinetu › Info › *Kontrolni zbir* (SHA-256, nalepi očekivanu vrednost, zelena kvačica); `TIMEIT` u Merač › Brzina; `BATTERY` kao pilula baterije na Traci; `NETSTAT` u Neo › Mreža › *Veze*; `REQUESTSTRING` i `REQUESTCHOICE` već otvaraju prozore; `NEWER`, `PATHPART`, `TEE`, `QUOTE`, `WAITFOR` su delovi za skripte bez svog prozora, opisani u Pomoć › Neo DOS i Neo BASIC |
+| 852 do 858 | 1.0 (pogon urađen) | zasad samo Neo DOS: `WIZARD`, `PRETEND`, `SCRIPT`, `WIZARD RESUME`, `WIZARD UNDO`, `WIZARD LEVEL` | Prozor Vodiča: strane sa *Nazad* i *Dalje*, plan pre *Pokreni*, *Pokaži komande*, izbor nivoa, nezavršeni vodiči na Traci za nastavak; Dijana kao vodič |
+| 861 | 1.0 (prvi deo urađen) | zasad samo Neo DOS: `LIBSTAT` | Podešavanja › Biblioteke (već planirano uz Neo Kit prozor) |
+| 863 | 1.0 (prvi deo urađen) | zasad samo Neo DOS: `LOCALE` | Podešavanja › Jezik: pregled datuma, množine i padeža latinicom, ćirilicom i na engleskom |
+| 864 | 1.0 (prvi deo urađen) | zasad samo Neo DOS: `LUX` | Podešavanja › *Radnje*: radnje svakog programa na SR i EN sa dugmetom *Probaj*; isti spisak u Vodiču i u Zadatku (791) |
+| 865, 866 | 1.0 (prvi delovi urađeni) | zasad samo Neo DOS: `BASIC`, `WIZARD CATALOG`, `LOCALE CATALOG` | Stavka *Makroi…* u meniju svakog programa (snimi i pokreni); prozor Neo BASIC IDE; uređivač kataloga sa SR latinicom, SR ćirilicom i EN jedno pored drugog |
+| 653 | 1.1 | samo Neo DOS: `DF0:` | Ikona diskete u Kabinetu sa imenom diska; Greaseweazle i KryoFlux kao prozor *Napravi sliku diska* sa mapom staza (dobre i loše staze u boji) |
+| 654 | 1.1 | samo Neo DOS: `TERM SER:` | Podešavanja › Uređaji › *Portovi* (`SER:`, `PAR:`, brzina) i prozor serijskog terminala u duhu NComm-a sa izborom brzine i *Pošalji fajl* |
+| 795 | 1.1 | samo Neo DOS: `AUTOMATE` | Podešavanja › *Automatika*: redovi *Kad … uradi …*, dugme *Proba*, sve isključeno dok ne uključiš; izbor *Fokusa* na Traci; Dijana kaže koje pravilo je radilo |
+| 826 | 1.1 | samo biblioteka: `FORM NSCN` | Fajl › Uvoz i Izvoz u Albumu, Gramofonu i Quill-u za ILBM, 8SVX, ANIM i FTXT; navedena u Podešavanja › Biblioteke |
+| 877 | 1.1 | navedena je samo komanda: `VOYAGER RETRO` | Putnik: Prikaz › *Retro prikaz* po kartici, mala oznaka *1997* u polju adrese, dugme *Wayback* na traci alata |
+| 880 | 1.1 | delimično (Restart › prethodna generacija) | Riznica › *Istorija*: generacije sa datumom i šta se promenilo, dugmad *Nazad* i *Očisti* |
+| 883 | 1.1 | samo Neo DOS: `TRY`, `PROBAJ` | Dugme *Probaj* na kartici svakog programa u Riznici; prozor nosi traku *Proba, nestaje posle restarta* sa *Instaliraj* unutra |
+| 812 | 1.2 | samo alat komandne linije: `neo-sdk` | Start › Sistem › Za developere: *Novi projekat*, *Izgradi*, *Pokreni u test kutiji* (811), *Spakuj*, sa oknom za izveštaj; ista dugmad u Neo BASIC IDE |
+| 800 | 1.2 | samo Neo DOS za prebacivanje: `LOOK DESK SPACE` | Prikaz › Sto › *Ravan*, *Soba*, *Prostor*, isto u Podešavanja › Izgled (Soba je u 798, Prostor se dodaje) |
+| 828 | 1.2 | samo Neo DOS: `ROOM FOCUS` | Desni klik na predmet u Sobi › *Usredsredi se na ovo*; polje za pretragu na traci alata Sobe |
+
+Za **31 red** (oko 94 broja koraka) treba dodati grafički izlaz; ostali koraci iz 1.0, 1.1 i 1.2 ga već navode. Procene na ovoj strani ostaju iste: grafički deo se računa unutar č-m svakog koraka.
 
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 

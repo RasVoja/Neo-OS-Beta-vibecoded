@@ -6,6 +6,8 @@ The owner asked (29 November 2026): *"Prioritise and apply all the listed OS ins
 
 **Three lines that say where the road goes** (adopted for promotion, 17 December 2026): *Retro look, local brain.* · *Your assistant runs on your PC. Offline.* · *Retro but future ready.* The first holds for 1.0 (the classic look and the Brain on your computer), the second is the Neo Assistant of version 1.2, the third is the motto (steps 832 to 840). They add no steps and change no estimate.
 
+**Graphical output for every option** (the owner, 18 December 2026): every option and setting in 1.0, 1.1 and 1.2, and in every later update, has a **graphical output**: a window, Gramophone, the Bar, Dijana or a Settings (Prefs) page. A step that gives only a Neo DOS command or a command-line result is not finished. Every such option carries the note *also from Neo DOS and Neo BASIC*, so the same thing can be done from the desk, from Neo DOS and from Neo BASIC. The steps that so far name only a command are listed in [Graphical output for every option](#graphical-output-for-every-option-check-of-18-december-2026); no step was renumbered or added.
+
 Everything in groups 1 to 5 is **[lite]**: software for ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept apart.
 
 ## Where we are
@@ -682,6 +684,48 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 | | **New in 1.0 on 17 December 2026** | | **5 pm** (894) |
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
+
+## Graphical output for every option (check of 18 December 2026)
+
+The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1.2 gives a graphical output with a note on Neo DOS and Neo BASIC, and not Neo DOS alone. This is the result of going through this page and [FEATURES.md](FEATURES.md). No step was renumbered and no step was added; the graphical part listed here is done **inside** the step it belongs to.
+
+**How the check was made.** A step counts as *Neo DOS only* when its row names only a command or a command result as what the user sees. A step whose row already names a window, a menu item, the Bar, Gramophone, Dijana or a Settings (Prefs) page passes and only needs the note *also from Neo DOS and Neo BASIC*. Steps that passed, for example: 625, 626, 631, 633, 635, 645, 658, 662, 692, 695, 697 to 699, 707, 711, 716, 738, 741, 752, 753, 806, 814, 815, 817, 837, 843, 845, 860, 862, 867 to 872, 885, 894, 896, 897.
+
+| Step | Version | Output today | Graphical output to add (also from Neo DOS and Neo BASIC) |
+| --- | --- | --- | --- |
+| 140, 141 | 1.0 (done) | Neo DOS only: `GRAB`, `RECORD`, `TEMPHOURS` | A record button on the Bar with a red dot and the seconds while it records; Settings › Storage › how many hours `TEMP:` keeps files; Dijana holds a small camera while recording |
+| 146, 331 | 1.0 | Neo DOS only so far: `SOUND`, `SOUND TEST`, `SOUND STUDIO`, `SOUND EVERYDAY` | Settings › Sound: the output chooser, *Everyday* or *Studio* with the mode found said in words, a *Test* button; the volume pill on the Bar |
+| 333 to 336 | 1.0 | Neo DOS only: `GFX`, `GFX MODES`, `GFX PROFILE`, `GFX EDID`, `GFX MODE` | Settings › Screen: the monitor's name from EDID, a list of sizes and refresh rates, the profile with its reason, and a *Keep this mode?* requester that counts down 15 seconds and goes back by itself |
+| 298 to 303 | 1.0 | Neo DOS only: `IOSTAT`, `IOSTAT BATCH`, `MEM NUMA`, `MOUNT … NVME`, `THUMB` | Meter › Disks (queues and speed as a graph per disk) and Meter › Memory (NUMA nodes as boxes); other NVMe namespaces as disk icons in Cabinet; thumbnails in Cabinet's icon view |
+| 339 to 344 | 1.0 | Neo DOS only: `FSCHECK`, `MOUNT`, `SYSCHECK` | Cabinet: volume icons with the file system and a *read only* badge, right click › *Check disk* (progress window, result in sentences), *Mount* and *Eject*; Caretaker › *System check* shows the `BOOT:` result in green or red |
+| 442 | 1.0 (done) | Neo DOS only: `AVAIL`, `AVAIL VRAM`, `AVAIL FUN` | A Meter tile and a memory pill on the Bar with three bars, VRAM, RAM and DISK (CHIP and FAST in the Amiga looks); the wink line in Dijana's speech bubble |
+| 657 | 1.0 (done) | Neo DOS only: `SECUREBOOT` | About › This computer › *Secure start*: the chain drawn link by link (loader, Fortress, boot image) with a tick or a cross and one plain sentence |
+| 229 to 232, 673, 674 to 688 | 1.0 | Neo DOS only so far: `HWCHECK`, `PART`, `INSTALL PLAN`, `INSTALL DO`, `INSTALL CHECK`, `INSTALL UNDO`, `INSTALL UPDATE`, `DRIVERS`, `DUALBOOT …` | The Installer window as a Neo Guide (852): the disk drawn as a bar with the Neo part marked, the plan in sentences, *Undo*; *This computer* page for `HWCHECK`; Settings › Start › *Dual boot* (Windows and Linux entries, *Neo first*, *Make the Windows script*) |
+| 361 to 365 | 1.0 | Neo DOS only so far: `BACKUP`, `RESTORE` | The Time Traveller window as in FEATURES: the car drives while it backs up, the Desk picture from the backup beside today's, the list of changes, the second yes with the date; Dijana at the wheel |
+| 277, 278 | 1.0 | Neo DOS only: `ENVARC VERSIONS`, `ENVARC RESTORE` | On every Settings page *Earlier versions…* with dates and a *Restore* button; Time Traveller lists settings too |
+| 245 to 250 | 1.0 | Neo DOS only: `#?`, `ASSIGN`, `ASK`, `MOUNT SSH:`, `PING` (and from FEATURES `CHARSETCONVERT`, `MIRROR`, `NTP`, `ROUTE`, `TRACE`) | `#?` in Cabinet's *Select* and *Find* box; `ASSIGN` in Neo › System folders (655) with *Add* and *Remove*; `ASK` as a requester when a script runs from the desk; `MOUNT SSH:` and `SMB:` as Cabinet › *Connect to server…*; `PING`, `ROUTE`, `TRACE` as Neo › Network › *Test the connection*; `MIRROR` shows its plan in a window; `NTP` in Settings › Date and time; `CHARSETCONVERT` as right click › *Convert letters* |
+| 274 to 276 | 1.0 | Neo DOS only: `NIL:`, `PIPE:`, `TCP:`, `UDP:`, `SPEAK` | Settings › Speech (voice, speed, *Say it* test) next to right click › *Read aloud*; `TCP:` and `UDP:` connections listed in Neo › Network › *Connections*, the Lock question as a window; `NIL:` and `PIPE:` are script plumbing: no window of their own, shown in Help |
+| 160 to 167 | 1.0 | Neo DOS only: `p9fs`, namespaces, Neo Plumber | Settings › *Opening files* (Plumber rules: what opens with what, right click › *Open with*); namespaces drawn in Domar's System map (779); 9P shares as Cabinet icons |
+| 270 to 273 | 1.0 | nothing named for the user | Caretaker › *Modules*: every module with a tick for header, check sum and signature, and its link count; task groups as groups in Caretaker |
+| 769 (of 768 to 773) | 1.0 | Neo DOS only for the pause: `FREEZE`, `THAW` | Right click on the program's Bar button › *Pause* and *Go on*; a frosted window with a snowflake; the same in Caretaker |
+| 776 | 1.0 | Neo DOS only: `HASH`, `TIMEIT`, `NEWER`, `PATHPART`, `TEE`, `REQUESTSTRING`, `REQUESTCHOICE`, `WAITFOR`, `BATTERY`, `NETSTAT`, `QUOTE` | `HASH` as Cabinet right click › Info › *Checksum* (SHA-256, paste the expected value, a green tick); `TIMEIT` in Meter › Speed; `BATTERY` as the battery pill on the Bar; `NETSTAT` in Neo › Network › *Connections*; `REQUESTSTRING` and `REQUESTCHOICE` already open windows; `NEWER`, `PATHPART`, `TEE`, `QUOTE`, `WAITFOR` are script building blocks with no window of their own, listed in Help › Neo DOS and Neo BASIC |
+| 852 to 858 | 1.0 (engine done) | Neo DOS only so far: `WIZARD`, `PRETEND`, `SCRIPT`, `WIZARD RESUME`, `WIZARD UNDO`, `WIZARD LEVEL` | The Guide window: pages with *Back* and *Next*, the plan before *Run*, *Show the commands*, a level chooser, unfinished guides on the Bar to resume; Dijana as the guide |
+| 861 | 1.0 (first part done) | Neo DOS only so far: `LIBSTAT` | Settings › Libraries (already planned with the Neo Kit window) |
+| 863 | 1.0 (first part done) | Neo DOS only so far: `LOCALE` | Settings › Language: a preview of dates, plurals and cases in Latin, Cyrillic and English |
+| 864 | 1.0 (first part done) | Neo DOS only so far: `LUX` | Settings › *Actions*: each program's actions in SR and EN with a *Try it* button; the same list in the Guide and in Task (791) |
+| 865, 866 | 1.0 (first parts done) | Neo DOS only so far: `BASIC`, `WIZARD CATALOG`, `LOCALE CATALOG` | A *Macros…* item in every program's menu (record and run); the Neo BASIC IDE window; a catalog editor with SR Latin, SR Cyrillic and EN side by side |
+| 653 | 1.1 | Neo DOS only: `DF0:` | A floppy icon in Cabinet with the disk's name; Greaseweazle and KryoFlux as an *Image a disk* window with a track map (good and bad tracks in colour) |
+| 654 | 1.1 | Neo DOS only: `TERM SER:` | Settings › Devices › *Ports* (`SER:`, `PAR:`, speed) and a serial terminal window in the NComm spirit with a speed chooser and *Send file* |
+| 795 | 1.1 | Neo DOS only: `AUTOMATE` | Settings › *Automations*: *When … do …* lines, a *Test* button, all off by default; a *Focus* chooser on the Bar; Dijana says which rule ran |
+| 826 | 1.1 | a library only: `FORM NSCN` | File › Import and Export in Album, Gramophone and Quill for ILBM, 8SVX, ANIM and FTXT; listed in Settings › Libraries |
+| 877 | 1.1 | only the command is named: `VOYAGER RETRO` | Voyager: View › *Retro view* per tab, a small *1997* badge in the address bar, a *Wayback* button on the toolbar |
+| 880 | 1.1 | partly (Restart › previous generation) | Treasury › *History*: generations with date and what changed, *Back* and *Clean* buttons |
+| 883 | 1.1 | Neo DOS only: `TRY`, `PROBAJ` | A *Try it* button on every program card in Treasury; the window carries a strip *Trial, gone after a restart* with *Install* inside |
+| 812 | 1.2 | a command-line tool only: `neo-sdk` | Start › System › For developers: *New project*, *Build*, *Run in the test box* (811), *Pack*, with a log pane; the same buttons in the Neo BASIC IDE |
+| 800 | 1.2 | Neo DOS only for the switch: `LOOK DESK SPACE` | View › Desk › *Flat*, *Room*, *Space*, the same in Settings › Look (Room is in 798, Space is added) |
+| 828 | 1.2 | Neo DOS only: `ROOM FOCUS` | Right click on an object in the Room › *Focus on this*; a search field in the Room's toolbar |
+
+**31 rows** (about 94 step numbers) need a graphical output added; the rest of the 1.0, 1.1 and 1.2 steps already name one. The estimates in this page stay as they are: the graphical part is counted inside each step's pm.
 
 ## How big are 1.1 and 1.2 next to 1.0
 
