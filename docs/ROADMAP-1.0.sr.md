@@ -10,6 +10,8 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
+**Parola za ceo put** (usvojena 18. decembra 2026): *OS koji raste sa tobom.* Raste sa čovekom (dečji, običan i pro profil u 1.1, Mozak, programi koji dobijaju nove režime) i sa računarom (od Raspberry Pi 5 ili starijeg PC-ja do radne stanice). Ne dodaje korake i ne menja procenu.
+
 ## Gde smo
 
 ```
