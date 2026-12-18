@@ -4134,3 +4134,16 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Decided (unattended): a program that relied on `ALPHA` being `A` now sees two variables (SuperBASIC and every later BASIC on this page use whole names). The machine as a static costs Neo DOS about 18 KiB of initialised data (the boot image is 1 890 KiB of its 2 560 KiB limit).
 - Tested: host tests in `user/neo-basic` (12: whole names, Serbian capitals, `ime` and `ime$`, long-named parameters, both errors, a machine loaded again); boot test (x86_64): a new block types Serbian names in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 30 h.
+
+## Neo BASIC slicing and FOR lists (18 December 2026, step 258, B9 and B6)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | Slicing text with `TO` (SuperBASIC, after the ZX81 and Spectrum): `ime$(1 TO 3)`, `ime$(5 TO)`, `ime$(TO 2)`, `ime$(4)`, counted in characters, so Serbian letters are one each; out-of-range parts are cut to the text (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | Slicing on the left of `=`: `ime$(1 TO 3) = "Zemun-"` puts the text in place of the part, and the whole grows or shrinks (B9) | `user/neo-basic/src/lib.rs` |
+| 258 | `FOR i = 1 TO 5, 10, 20 TO 30 STEP 2`: one loop over several ranges and single values (B6) | `user/neo-basic/src/lib.rs` |
+
+- Decided (unattended): a slice on the left may change the text's length (SuperBASIC keeps the length); arrays do not exist yet, so slicing is for text only.
+- Not done: arrays and their slices; `NEXT name` epilogues; by-reference parameters (B3); `%` (B11); labels (B13); short keywords (B10).
+- Tested: host tests in `user/neo-basic` (14: slices of Serbian text, out of range, empty, on the left, errors; FOR lists up and down, nested); boot test (x86_64): a new block types slicing and a FOR list in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 30 h.

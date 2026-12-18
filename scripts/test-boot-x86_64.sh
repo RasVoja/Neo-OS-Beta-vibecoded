@@ -2493,6 +2493,18 @@ input=""
 [ "$status" -eq 33 ] || fail "BASIC long names: exit status $status, expected 33"
 expect "^n1251$"
 
+# Step 258 (B9, B6): slicing with TO, on both sides of =, and FOR lists.
+input='basic g$="Beograd": print g$(1 TO 3); g$(5 TO): g$(1 TO 3)="Zemun-": print g$
+basic for i = 1 to 3, 10, 20 to 30 step 5: print i;: next: print
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC slicing, FOR lists: exit status $status, expected 33"
+expect "^Beorad$"
+expect "^Zemun-grad$"
+expect "^12310202530$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

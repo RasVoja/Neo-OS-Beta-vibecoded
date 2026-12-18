@@ -185,7 +185,9 @@ pub struct Basic<'p> {
     nnames: usize,
     nums: [i64; NAMES],
     strs: [Text; NAMES],
-    fors: [(usize, i64, i64, usize, usize); 8],
+    /// FOR loops: variable, end, step, line and position of the body, and
+    /// (step 258, B6) where the next range of its list starts (0: none).
+    fors: [(usize, i64, i64, usize, usize, usize); 8],
     nfor: usize,
     subs: [(usize, usize); 16],
     /// Step 258: open WHILE, REPEAT and DO loops: (kind, name, line index
@@ -235,7 +237,7 @@ impl<'p> Basic<'p> {
             nnames: 0,
             nums: [0; NAMES],
             strs: [Text::new(); NAMES],
-            fors: [(0, 0, 0, 0, 0); 8],
+            fors: [(0, 0, 0, 0, 0, 0); 8],
             nfor: 0,
             subs: [(0, 0); 16],
             loops: [(0, 0, 0, 0); 8],
@@ -529,27 +531,25 @@ impl<'p> Basic<'p> {
             if p >= end || self.src[p] != b'=' {
                 return Err("syntax error");
             }
-            let (from, p) = self.expr(host, p + 1, end)?;
-            let p = self.kw(p, end, "TO").ok_or("syntax error")?;
-            let (to, p) = self.expr(host, p, end)?;
-            let (step, p) = match self.kw(p, end, "STEP") {
-                Some(p) => {
-                    let (s, p) = self.expr(host, p, end)?;
-                    (num(s)?, p)
-                }
-                None => (1, p),
-            };
-            self.nums[var.0] = num(from)?;
+            // Step 258 (B6): FOR i = 1 TO 5, 10, 20 TO 30 STEP 2: a list
+            // of ranges and single values, one after the other.
+            let (from, to, step, q) = self.for_range(host, p + 1, end)?;
+            let rest = if self.ws(q, end) < end && self.src[self.ws(q, end)] == b',' { self.ws(q, end) + 1 } else { 0 };
+            let mut body = q;
+            while self.ws(body, end) < end && self.src[self.ws(body, end)] == b',' {
+                body = self.for_range(host, self.ws(body, end) + 1, end)?.3;
+            }
+            self.nums[var.0] = from;
             if self.nfor == self.fors.len() {
                 return Err("too deep");
             }
-            self.fors[self.nfor] = (var.0, num(to)?, step, li, p);
+            self.fors[self.nfor] = (var.0, to, step, li, body, rest);
             self.nfor += 1;
-            return Ok(Flow::Next(p));
+            return Ok(Flow::Next(body));
         }
         if let Some(p) = self.kw(p, end, "NEXT") {
             let q = self.ws(p, end);
-            let (want, p) = if q < end && self.src[q].is_ascii_alphabetic() {
+            let (want, p) = if q < end && (self.src[q].is_ascii_alphabetic() || self.src[q] >= 0x80) {
                 let (v, p) = self.var(q, end)?;
                 (Some(v.0), p)
             } else {
@@ -563,6 +563,15 @@ impl<'p> Basic<'p> {
                     self.nums[f.0] = v;
                     let more = if f.2 >= 0 { v <= f.1 } else { v >= f.1 };
                     if more {
+                        return Ok(Flow::Resume(f.3, f.4).fix(self));
+                    }
+                    if f.5 != 0 {
+                        // The next range of the list.
+                        let (from, to, step, q) = self.for_range(host, f.5, self.lines[f.3].2)?;
+                        let w = self.ws(q, self.lines[f.3].2);
+                        let rest = if w < self.lines[f.3].2 && self.src[w] == b',' { w + 1 } else { 0 };
+                        self.nums[f.0] = from;
+                        self.fors[self.nfor - 1] = (f.0, to, step, f.3, f.4, rest);
                         return Ok(Flow::Resume(f.3, f.4).fix(self));
                     }
                     self.nfor -= 1;
@@ -593,6 +602,10 @@ impl<'p> Basic<'p> {
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
         let p = self.ws(p, end);
+        // Step 258 (B9): ime$(2 TO 3) = "xy" puts text in place of a part.
+        if var.1 && p < end && self.src[p] == b'(' {
+            return self.slice_set(host, var.0, p + 1, end).map(Flow::Next);
+        }
         if p >= end || self.src[p] != b'=' {
             return Err("syntax error");
         }
@@ -812,6 +825,77 @@ impl<'p> Basic<'p> {
         let (n, r) = self.args(host, p, end, &mut args, true)?;
         let v = self.call(host, def, &args[..n])?;
         Ok((v.ok_or("bad argument")?, r))
+    }
+
+    /// Step 258 (B6): one range of a FOR list: `a TO b [STEP s]`, or `a`
+    /// alone (from a to a). (from, to, step, position after it).
+    fn for_range(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<(i64, i64, i64, usize)> {
+        let (from, q) = self.expr(host, p, end)?;
+        let from = num(from)?;
+        let Some(q) = self.kw(q, end, "TO") else { return Ok((from, from, 1, q)) };
+        let (to, q) = self.expr(host, q, end)?;
+        match self.kw(q, end, "STEP") {
+            Some(r) => {
+                let (s, r) = self.expr(host, r, end)?;
+                Ok((from, num(to)?, num(s)?, r))
+            }
+            None => Ok((from, num(to)?, 1, q)),
+        }
+    }
+
+    /// Step 258 (B9): `a TO b)`, `a TO)`, `TO b)` or `a)` after a text
+    /// variable's `(`: the part as character offsets (from, to) counted
+    /// from 0, end not included, kept inside the text; and the position
+    /// after `)`. Characters count from 1, as in SuperBASIC.
+    fn slice(&mut self, host: &mut dyn Host, p: usize, end: usize, len: usize) -> R<((usize, usize), usize)> {
+        let (from, q) = match self.kw(p, end, "TO") {
+            Some(_) => (1, p),
+            None => {
+                let (v, q) = self.expr(host, p, end)?;
+                (num(v)?, q)
+            }
+        };
+        let (to, q) = match self.kw(q, end, "TO") {
+            Some(r) => {
+                let w = self.ws(r, end);
+                if w < end && self.src[w] == b')' {
+                    (len as i64, w)
+                } else {
+                    let (v, r) = self.expr(host, r, end)?;
+                    (num(v)?, r)
+                }
+            }
+            None => (from, q),
+        };
+        let q = self.ws(q, end);
+        if q >= end || self.src[q] != b')' {
+            return Err("syntax error");
+        }
+        let from = from.clamp(1, len as i64 + 1) as usize - 1;
+        let to = to.clamp(0, len as i64) as usize;
+        Ok(((from, to.max(from)), q + 1))
+    }
+
+    /// Step 258 (B9): `ime$(a TO b) = tekst$`: the part is replaced by the
+    /// text (which may be longer or shorter, so the whole text grows or
+    /// shrinks).
+    fn slice_set(&mut self, host: &mut dyn Host, i: usize, p: usize, end: usize) -> R<usize> {
+        let old = self.strs[i];
+        let ((from, to), q) = self.slice(host, p, end, old.as_str().chars().count())?;
+        let q = self.ws(q, end);
+        if q >= end || self.src[q] != b'=' {
+            return Err("syntax error");
+        }
+        let (v, q) = self.expr(host, q + 1, end)?;
+        let Val::Str(new) = v else { return Err("type mismatch") };
+        let st = old.as_str();
+        let (a, b) = (char_at(st, from), char_at(st, to));
+        let mut t = Text::new();
+        t.push(&st.as_bytes()[..a]);
+        t.push(new.as_str().as_bytes());
+        t.push(&st.as_bytes()[b..]);
+        self.strs[i] = t;
+        Ok(q)
     }
 
     /// Step 258: hides variable `var` for the running call (it comes back
@@ -1928,6 +2012,15 @@ impl<'p> Basic<'p> {
                 }
             }
             let ((i, s), q) = self.var(p, end)?;
+            // Step 258 (B9): ime$(1 TO 3), ime$(5 TO), ime$(TO 2), ime$(4).
+            let w = self.ws(q, end);
+            if s && w < end && self.src[w] == b'(' {
+                let t = self.strs[i];
+                let ((from, to), r) = self.slice(host, w + 1, end, t.as_str().chars().count())?;
+                let st = t.as_str();
+                let (a, b) = (char_at(st, from), char_at(st, to));
+                return Ok((text_of(&st[a..b.max(a)]), r));
+            }
             return Ok((if s { Val::Str(self.strs[i]) } else { Val::Num(self.nums[i]) }, q));
         }
         Err("syntax error")
@@ -2901,5 +2994,24 @@ mod tests {
         let mut o = Out(String::new());
         b.run(&mut o).unwrap();
         assert_eq!(o.0, "0\n");
+    }
+
+    #[test]
+    fn slicing() {
+        let p = "g$ = \"Đurđevdan\"\nPRINT g$(1 TO 3); \"|\"; g$(6 TO); \"|\"; g$(TO 2); \"|\"; g$(4); \"|\"; g$(8 TO 99); \"|\"; g$(5 TO 2); \"|\"";
+        assert_eq!(run(p), "Đur|vdan|Đu|đ|an||\n");
+        let p = "t$ = \"Beograd\": t$(1 TO 3) = \"Zemun-\": PRINT t$\nt$(TO 6) = \"\": PRINT t$\nt$(7 TO) = \"!\": PRINT t$";
+        assert_eq!(run(p), "Zemun-grad\ngrad\ngrad!\n");
+        let e = |p: &str| Basic::new(p).unwrap().run(&mut Out(String::new())).unwrap_err().what;
+        assert_eq!(e("a$ = \"x\": a$(1 TO 2) = 5"), "type mismatch");
+        assert_eq!(e("a$ = \"x\": PRINT a$(1 TO 2"), "syntax error");
+    }
+
+    #[test]
+    fn for_lists() {
+        assert_eq!(run("FOR i = 1 TO 3, 10, 20 TO 30 STEP 5: PRINT i;: NEXT i: PRINT"), "12310202530\n");
+        assert_eq!(run("FOR k = 7, 5 TO 1 STEP -2\nPRINT k;\nNEXT\nPRINT \" kraj\""), "7531 kraj\n");
+        // A plain FOR still works, nested with a list.
+        assert_eq!(run("FOR a = 1 TO 2: FOR b = 5, 6: PRINT a * b;: NEXT b: NEXT a: PRINT"), "561012\n");
     }
 }
