@@ -123,14 +123,28 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
         println!(
             "{}",
             tr(
-                "Neo BASIC (neo-basic.library): BASIC <fajl> pušta program, BASIC <naredbe> jedan red. Primer: BASIC FOR I=1 TO 3: PRINT I: NEXT",
-                "Neo BASIC (neo-basic.library): BASIC <file> runs a program, BASIC <statements> one line. Example: BASIC FOR I=1 TO 3: PRINT I: NEXT"
+                "Neo BASIC (neo-basic.library): BASIC <fajl> pušta program, BASIC <naredbe> jedan red, BASIC LIST <fajl> ga pokazuje. Primer: BASIC FOR I=1 TO 3: PRINT I: NEXT",
+                "Neo BASIC (neo-basic.library): BASIC <file> runs a program, BASIC <statements> one line, BASIC LIST <file> shows it. Example: BASIC FOR I=1 TO 3: PRINT I: NEXT"
             )
         );
         return;
     }
     // A file when the word names one, otherwise the line itself.
     let buf = unsafe { &mut *core::ptr::addr_of_mut!(PROGRAM) };
+    // Step 258 (B10): BASIC LIST <file> shows the program with its
+    // keywords written out, the letters you may type in capitals.
+    if let Some(file) = arg.get(..5).filter(|w| w.eq_ignore_ascii_case("list ")).map(|_| arg[5..].trim()) {
+        let n = shell.resolve(file).map_or(0, |(v, path)| crate::envver::read_small(crate::VOLUMES[v].1, path, buf));
+        if n == 0 {
+            println!("{}: {}", file, tr("nema tog fajla", "no such file"));
+            return;
+        }
+        let mut out = [0u8; 256];
+        for line in core::str::from_utf8(&buf[..n]).unwrap_or("").lines() {
+            println!("{}", neo_basic::show_keywords(line, &mut out));
+        }
+        return;
+    }
     let first = arg.split(' ').next().unwrap_or("");
     let mut text = arg;
     if !first.contains('"') {

@@ -2564,6 +2564,18 @@ expect "^na255$"
 expect "Delete ram:d/b? (Yes, No, All, Quit)"
 expect "^-100$"
 
+# Step 258 (B10): short keywords work, BASIC LIST writes them out.
+input='basic open_new #1,"ram:p": print #1,"def proc a: loc b: end def": close
+basic list ram:p
+basic x=2: d x: print "x"; x: end: def proc d(v): v=v+1: end def
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC short keywords: exit status $status, expected 33"
+expect "^DEFine PROCedure a: LOCal b: END DEFine$"
+expect "^x3$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

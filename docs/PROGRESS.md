@@ -4209,3 +4209,14 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Decided (unattended): Neo files have no QL header, so `COPY_N` and `COPY_H` copy as `COPY`; `GET`/`PUT` use Neo's own byte layout (8-byte whole numbers), not the QL floating point; with no keyboard the asking W... commands stop with "no keyboard" rather than act on every file; a wildcard command takes at most 32 files; the default folders stay between programs, as in Toolkit II; `RENAME` copies and deletes (the disk has no rename call for Neo BASIC); `FSERVE` waits for step 243.
 - Tested: host tests in `user/neo-basic` (26: default folders, the copy family, file facts, a folder's channel, GET/PUT, WDEL/WCOPY/WREN with answers, no keyboard, NFS_USE, SPL, patterns); boot test (x86_64): a new block types DATA_USE, COPY, WDIR, OPEN_DIR, FTYP and WDEL with an answer in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 30 h.
+
+## Neo BASIC short keywords, the last of step 258 (18 December 2026, B10)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 258 | SuperBASIC's short keywords: `def`/`DEFine`, `proc`/`PROCedure`, `func`/`FUNCtion`, `loc`/`LOCal`, `rep`/`REPeat`, `sel`/`SELect`, `ret`/`RETurn`, any length from the capitals up; a name that only starts like one (`rep1`, `loc$`) stays a name (B10) | `user/neo-basic/src/lib.rs` |
+| 258 | `show_keywords` and Neo DOS `BASIC LIST <file>`: the program with keywords written out and the letters you may type in capitals (`def proc` shows as `DEFine PROCedure`), texts and remarks as typed (B10) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs` |
+
+- Decided (unattended): only seven keywords have short forms (those SuperBASIC shows with lower-case tails); the shortest form is three letters (four for PROCedure and FUNCtion) so that common names stay free. Serbian keywords (`DEFiniši PROCeduru`) wait for the Serbian language pack of Neo BASIC.
+- Tested: host tests in `user/neo-basic` (27: a program in short words, names that only start like keywords, three listings); boot test (x86_64): a new block writes a program in short words, lists it and runs a short-word procedure in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 10 h.

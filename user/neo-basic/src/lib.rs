@@ -528,6 +528,22 @@ impl<'p> Basic<'p> {
         Ok(None)
     }
 
+    /// Step 258 (B10): SuperBASIC's short keywords: `def proc` for
+    /// `DEFine PROCedure`, `rep` for `REPeat`... (the capitals of SHORT).
+    fn kw_short(&self, p: usize, end: usize, kb: &[u8]) -> Option<usize> {
+        if p >= end || kb.len() < 5 || !self.src[p].eq_ignore_ascii_case(&kb[0]) {
+            return None;
+        }
+        let min = SHORT.iter().find(|(w, _)| w.as_bytes() == kb)?.1;
+        let mut q = p;
+        while q < end && self.src[q].is_ascii_alphabetic() {
+            q += 1;
+        }
+        let l = q - p;
+        let next_is_name = q < end && (name_byte(self.src[q]) || matches!(self.src[q], b'$' | b'%'));
+        (l >= min && l < kb.len() && !next_is_name && self.src[p..q].eq_ignore_ascii_case(&kb[..l])).then_some(q)
+    }
+
     fn ws(&self, mut p: usize, end: usize) -> usize {
         while p < end && (self.src[p] == b' ' || self.src[p] == b'\t') {
             p += 1;
@@ -540,7 +556,7 @@ impl<'p> Basic<'p> {
         let p = self.ws(p, end);
         let kb = k.as_bytes();
         if p + kb.len() > end || !self.src[p..p + kb.len()].eq_ignore_ascii_case(kb) {
-            return None;
+            return self.kw_short(p, end, kb);
         }
         let after = p + kb.len();
         if after < end && self.src[after].is_ascii_alphabetic() && kb[kb.len() - 1].is_ascii_alphabetic() {
@@ -3077,6 +3093,148 @@ impl Host for FileOut<'_> {
     }
 }
 
+/// Step 258 (B10): keywords that may be shortened, and how many letters
+/// are enough (SuperBASIC shows them as DEFine, PROCedure, FUNCtion,
+/// LOCal, REPeat, SELect, RETurn).
+const SHORT: [(&str, usize); 7] =
+    [("DEFINE", 3), ("PROCEDURE", 4), ("FUNCTION", 4), ("LOCAL", 3), ("REPEAT", 3), ("SELECT", 3), ("RETURN", 3)];
+
+/// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
+/// `show_keywords`.
+const WORDS: [&str; 62] = [
+    "PRINT",
+    "LET",
+    "IF",
+    "THEN",
+    "ELSE",
+    "GOTO",
+    "GOSUB",
+    "GO",
+    "TO",
+    "SUB",
+    "FOR",
+    "STEP",
+    "NEXT",
+    "END",
+    "STOP",
+    "REM",
+    "AND",
+    "OR",
+    "NOT",
+    "MOD",
+    "WHILE",
+    "WEND",
+    "UNTIL",
+    "DO",
+    "LOOP",
+    "EXIT",
+    "ON",
+    "REMAINDER",
+    "DEF",
+    "PROC",
+    "FN",
+    "ENDPROC",
+    "INPUT",
+    "DIM",
+    "DATA",
+    "READ",
+    "RESTORE",
+    "WHEN",
+    "ERROR",
+    "TRAP",
+    "RESUME",
+    "RETRY",
+    "CONTINUE",
+    "REPORT",
+    "OPEN",
+    "OPEN_IN",
+    "OPEN_NEW",
+    "OPEN_OVER",
+    "OPEN_DIR",
+    "CLOSE",
+    "DELETE",
+    "COPY",
+    "RENAME",
+    "BEGIN",
+    "BEND",
+    "ENDIF",
+    "DOS",
+    "LUX",
+    "CHANNELS",
+    "BGET",
+    "BPUT",
+    "TRUNCATE",
+];
+
+/// Step 258 (B10): a line of a program as a listing shows it: short and
+/// long keywords written out in SuperBASIC's way (`def proc` becomes
+/// `DEFine PROCedure`), other keywords in capitals, names, texts and
+/// remarks as typed. Into `out`; the part that fits.
+pub fn show_keywords<'o>(line: &str, out: &'o mut [u8; 256]) -> &'o str {
+    let b = line.as_bytes();
+    let mut n = 0;
+    let mut put = |s: &[u8], n: &mut usize| {
+        let k = s.len().min(out.len() - *n);
+        out[*n..*n + k].copy_from_slice(&s[..k]);
+        *n += k;
+    };
+    let mut i = 0;
+    while i < b.len() {
+        let c = b[i];
+        if c == b'"' {
+            let close = b[i + 1..].iter().position(|&x| x == b'"').map_or(b.len(), |k| i + 2 + k);
+            put(&b[i..close], &mut n);
+            i = close;
+            continue;
+        }
+        if c == b'\'' {
+            put(&b[i..], &mut n);
+            break;
+        }
+        if !c.is_ascii_alphabetic() || (i > 0 && name_byte(b[i - 1])) {
+            put(&b[i..i + 1], &mut n);
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < b.len() && (b[j].is_ascii_alphabetic() || b[j] == b'_') {
+            j += 1;
+        }
+        let w = &b[i..j];
+        let after_name = j < b.len() && (name_byte(b[j]) || matches!(b[j], b'$' | b'%'));
+        let short = SHORT
+            .iter()
+            .find(|(f, m)| w.len() >= *m && w.len() <= f.len() && f.as_bytes()[..w.len()].eq_ignore_ascii_case(w));
+        match short {
+            Some((f, m)) if !after_name => {
+                let mut word = [0u8; 16];
+                for (k, ch) in f.bytes().enumerate() {
+                    word[k] = if k < *m { ch } else { ch.to_ascii_lowercase() };
+                }
+                put(&word[..f.len()], &mut n);
+            }
+            _ if !after_name && WORDS.iter().any(|k| k.as_bytes().eq_ignore_ascii_case(w)) => {
+                let mut word = [0u8; 16];
+                for (k, ch) in w.iter().enumerate().take(16) {
+                    word[k] = ch.to_ascii_uppercase();
+                }
+                put(&word[..w.len().min(16)], &mut n);
+                if w.eq_ignore_ascii_case(b"REM") {
+                    put(&b[j..], &mut n);
+                    break;
+                }
+            }
+            _ => put(w, &mut n),
+        }
+        i = j;
+    }
+    let mut k = n;
+    while k > 0 && core::str::from_utf8(&out[..k]).is_err() {
+        k -= 1;
+    }
+    core::str::from_utf8(&out[..k]).unwrap_or("")
+}
+
 /// Step 259 (B16): Toolkit II's ERR_xx names and the Neo BASIC errors
 /// they stand for.
 const ERR_KINDS: [(&str, &str); 12] = [
@@ -4198,5 +4356,23 @@ mod tests {
         assert!(d.0.contains_key("RAM:k/a.bak") && !d.0.contains_key("RAM:k/a.txt") && d.0.contains_key("RAM:share/z"));
         assert_eq!(err(&mut d, "WDEL \"RAM:k/*\""), "no keyboard");
         assert!(wild(b"#?.txt", b"A.TXT") && !wild(b"a?c", b"ac") && wild(b"*", b""));
+    }
+    #[test]
+    fn short_keywords() {
+        // Typed short, they work as the long words.
+        let p = "x = 3: kvadrat x: PRINT dvaput(4)\ndef proc kvadrat(n)\nloc k: k = n * n: PRINT k\nend def\ndef func dvaput(a): ret a * 2: end def\ni = 0: rep petlja: i = i + 1: IF i = 2 THEN EXIT petlja\nEND REPEAT petlja: sel ON i: = 2: PRINT \"dva\": END SELECT";
+        assert_eq!(run(p), "9\n8\ndva\n");
+        // A name that only starts like a keyword stays a name.
+        assert_eq!(run("rep1 = 4: retx = 5: loc$ = \"x\": PRINT rep1; retx; loc$"), "45x\n");
+        let mut o = [0u8; 256];
+        assert_eq!(
+            show_keywords("def proc crtaj(x): loc y: print \"def proc\": ret", &mut o),
+            "DEFine PROCedure crtaj(x): LOCal y: PRINT \"def proc\": RETurn"
+        );
+        assert_eq!(
+            show_keywords("10 for i=1 to n: if i then gosub 20 ' def", &mut o),
+            "10 FOR i=1 TO n: IF i THEN GOSUB 20 ' def"
+        );
+        assert_eq!(show_keywords("rem def proc: brojač=1", &mut o), "REM def proc: brojač=1");
     }
 }
