@@ -32,12 +32,32 @@ pub trait Host {
     fn dos(&mut self, command: &str) -> i64;
     /// `LUX "…"`: calls a program's action.
     fn lux(&mut self, words: &str) -> i64;
+    /// `BEEP ms, hz` (step 264): a tone; nothing where there is no sound.
+    fn beep(&mut self, _ms: i64, _hz: i64) {}
+    /// `OPEN #n` (step 260): mode 0 read, 1 new file, 2 add to the end.
+    /// True when it opened.
+    fn open(&mut self, _ch: usize, _path: &str, _mode: u8) -> bool {
+        false
+    }
+    /// `PRINT #n`: text to a channel. False when it is not open for that.
+    fn write(&mut self, _ch: usize, _text: &str) -> bool {
+        false
+    }
+    /// `INPUT #n`: the next line into `buf`; None at the end.
+    fn read_line(&mut self, _ch: usize, _buf: &mut [u8]) -> Option<usize> {
+        None
+    }
+    /// `CLOSE #n`: what was written goes to the file.
+    fn close(&mut self, _ch: usize) {}
 }
+
+/// Channels a program may open (`#1` to `#8`).
+pub const CHANNELS: usize = 8;
 
 const STR_MAX: usize = 80;
 const LINES: usize = 200;
 /// Numbers all arrays share (step 263).
-const POOL: usize = 512;
+const POOL: usize = 256;
 /// Statements a run may take (so a loop that never ends stops).
 pub const STEPS: u32 = 200_000;
 
@@ -98,6 +118,9 @@ impl Error {
             "END REPeat without REPeat" => "END REPeat bez REPeat",
             "no DIM" => "niz nije napravljen (DIM)",
             "out of memory" => "nema mesta za niz",
+            "bad channel" => "loš kanal (#1 do #8)",
+            "channel not open" => "kanal nije otvoren",
+            "cannot open" => "fajl ne može da se otvori",
             _ => "greška",
         }
     }
@@ -136,6 +159,9 @@ pub struct Basic<'p> {
     /// name`): the name and where the loop's body starts.
     reps: [(usize, usize, usize, usize); 8],
     nrep: usize,
+    /// Step 260: open channels, and which reached their end (`EOF(n)`).
+    open: [bool; CHANNELS + 1],
+    eof: [bool; CHANNELS + 1],
 }
 
 impl<'p> Basic<'p> {
@@ -163,29 +189,10 @@ impl<'p> Basic<'p> {
             nproc: 0,
             reps: [(0, 0, 0, 0); 8],
             nrep: 0,
+            open: [false; CHANNELS + 1],
+            eof: [false; CHANNELS + 1],
         };
-        let mut at = 0;
-        for raw in program.split('\n') {
-            let start = at;
-            at += raw.len() + 1;
-            let line = raw.trim_end_matches('\r');
-            let trimmed = line.trim_start();
-            if trimmed.is_empty() {
-                continue;
-            }
-            if b.count == LINES {
-                return Err(Error { what: "program too long", line: b.count as u32 });
-            }
-            let lead = line.len() - trimmed.len();
-            let digits = trimmed.bytes().take_while(u8::is_ascii_digit).count();
-            let (number, body) = if digits > 0 {
-                (trimmed[..digits].parse().unwrap_or(0), start + lead + digits)
-            } else {
-                (b.count as u32 + 1, start + lead)
-            };
-            b.lines[b.count] = (number, body, start + line.len());
-            b.count += 1;
-        }
+        b.count = split_lines(program, &mut b.lines).map_err(|n| Error { what: "program too long", line: n })?;
         // Step 258: the procedures, known before the program runs.
         for li in 0..b.count {
             let (_, body, end) = b.lines[li];
@@ -273,6 +280,23 @@ impl<'p> Basic<'p> {
         Ok(start + at as usize)
     }
 
+    /// `#n` at `p`: the channel and the position after it (and after a
+    /// `,` or `;` that follows).
+    fn channel(&self, p: usize, end: usize) -> R<(usize, usize)> {
+        let p = self.ws(p, end);
+        if p >= end || self.src[p] != b'#' {
+            return Err("syntax error");
+        }
+        let (v, q) = self.unary(p + 1, end)?;
+        let ch = num(v)?;
+        if !(1..=CHANNELS as i64).contains(&ch) {
+            return Err("bad channel");
+        }
+        let q = self.ws(q, end);
+        let q = if q < end && (self.src[q] == b',' || self.src[q] == b';') { q + 1 } else { q };
+        Ok((ch as usize, q))
+    }
+
     /// `(index)` after an array's name.
     fn index(&self, p: usize, end: usize) -> R<(i64, usize)> {
         let (v, q) = self.expr(p + 1, end)?;
@@ -283,8 +307,19 @@ impl<'p> Basic<'p> {
         Ok((num(v)?, q + 1))
     }
 
-    /// Runs the program to its end.
+    /// Runs the program to its end; channels left open are closed.
     pub fn run(&mut self, host: &mut dyn Host) -> Result<(), Error> {
+        let r = self.run_lines(host);
+        for ch in 1..=CHANNELS {
+            if self.open[ch] {
+                host.close(ch);
+                self.open[ch] = false;
+            }
+        }
+        r
+    }
+
+    fn run_lines(&mut self, host: &mut dyn Host) -> Result<(), Error> {
         let mut li = 0;
         let mut pos = if self.count > 0 { self.lines[0].1 } else { 0 };
         while li < self.count {
@@ -326,25 +361,13 @@ impl<'p> Basic<'p> {
         Ok(())
     }
 
-    fn ws(&self, mut p: usize, end: usize) -> usize {
-        while p < end && (self.src[p] == b' ' || self.src[p] == b'\t') {
-            p += 1;
-        }
-        p
+    fn ws(&self, p: usize, end: usize) -> usize {
+        ws_at(self.src, p, end)
     }
 
     /// Takes keyword `k` at `p` (any case, not followed by a letter).
     fn kw(&self, p: usize, end: usize, k: &str) -> Option<usize> {
-        let p = self.ws(p, end);
-        let kb = k.as_bytes();
-        if p + kb.len() > end || !self.src[p..p + kb.len()].eq_ignore_ascii_case(kb) {
-            return None;
-        }
-        let after = p + kb.len();
-        if after < end && self.src[after].is_ascii_alphabetic() && kb[kb.len() - 1].is_ascii_alphabetic() {
-            return None;
-        }
-        Some(after)
+        kw_at(self.src, p, end, k)
     }
 
     fn find_line(&self, number: i64) -> R<usize> {
@@ -360,7 +383,107 @@ impl<'p> Basic<'p> {
             return Ok(Flow::Next(end));
         }
         if let Some(p) = self.kw(p, end, "PRINT").or_else(|| (self.src[p] == b'?').then_some(p + 1)) {
-            return self.print(host, p, end).map(Flow::Next);
+            // Step 260: PRINT #n; … writes to a channel.
+            let q = self.ws(p, end);
+            if q < end && self.src[q] == b'#' {
+                let (ch, q) = self.channel(q, end)?;
+                if !self.open[ch] {
+                    return Err("channel not open");
+                }
+                return self.print(host, Some(ch), q, end).map(Flow::Next);
+            }
+            return self.print(host, None, p, end).map(Flow::Next);
+        }
+        // Step 260: OPEN_IN #n, f$ / OPEN_NEW #n, f$ (QL), OPEN #n, f$
+        // [FOR INPUT | OUTPUT | APPEND], INPUT #n, A$ (or A), CLOSE [#n].
+        let open_kind = if let Some(q) = self.kw(p, end, "OPEN_IN") {
+            Some((q, 0))
+        } else if let Some(q) = self.kw(p, end, "OPEN_NEW") {
+            Some((q, 1))
+        } else {
+            self.kw(p, end, "OPEN").map(|q| (q, 3))
+        };
+        if let Some((q, kind)) = open_kind {
+            let (ch, q) = self.channel(q, end)?;
+            let (name, q) = self.expr(q, end)?;
+            let Val::Str(name) = name else { return Err("type mismatch") };
+            let (mode, q) = match self.kw(q, end, "FOR") {
+                Some(r) => {
+                    if let Some(r) = self.kw(r, end, "INPUT") {
+                        (0, r)
+                    } else if let Some(r) = self.kw(r, end, "OUTPUT") {
+                        (1, r)
+                    } else if let Some(r) = self.kw(r, end, "APPEND") {
+                        (2, r)
+                    } else {
+                        return Err("syntax error");
+                    }
+                }
+                None => (if kind == 3 { 0 } else { kind }, q),
+            };
+            if self.open[ch] {
+                host.close(ch);
+            }
+            if !host.open(ch, name.as_str(), mode) {
+                self.open[ch] = false;
+                return Err("cannot open");
+            }
+            self.open[ch] = true;
+            self.eof[ch] = false;
+            return Ok(Flow::Next(q));
+        }
+        if let Some(q) = self.kw(p, end, "CLOSE") {
+            let r = self.ws(q, end);
+            if r < end && self.src[r] == b'#' {
+                let (ch, r) = self.channel(r, end)?;
+                if self.open[ch] {
+                    host.close(ch);
+                    self.open[ch] = false;
+                }
+                return Ok(Flow::Next(r));
+            }
+            for ch in 1..=CHANNELS {
+                if self.open[ch] {
+                    host.close(ch);
+                    self.open[ch] = false;
+                }
+            }
+            return Ok(Flow::Next(r));
+        }
+        if let Some(q) = self.kw(p, end, "INPUT") {
+            let (ch, q) = self.channel(q, end)?;
+            if !self.open[ch] {
+                return Err("channel not open");
+            }
+            let (var, q) = self.var(q, end)?;
+            let mut buf = [0u8; STR_MAX];
+            let got = host.read_line(ch, &mut buf);
+            self.eof[ch] = got.is_none();
+            let n = got.unwrap_or(0);
+            let mut t = Text::new();
+            t.push(&buf[..n]);
+            if var.1 {
+                self.strs[var.0] = t;
+            } else {
+                self.nums[var.0] = match func(6, &[Val::Str(t)])? {
+                    Val::Num(v) => v,
+                    _ => 0,
+                };
+            }
+            return Ok(Flow::Next(q));
+        }
+        // Step 264: BEEP <ms>, <hz>.
+        if let Some(q) = self.kw(p, end, "BEEP") {
+            let (ms, q) = self.expr(q, end)?;
+            let q = self.ws(q, end);
+            let (hz, q) = if q < end && self.src[q] == b',' {
+                let (h, q) = self.expr(q + 1, end)?;
+                (num(h)?, q)
+            } else {
+                (880, q)
+            };
+            host.beep(num(ms)?.clamp(10, 1000), hz.clamp(40, 8000));
+            return Ok(Flow::Next(q));
         }
         // Step 258: procedures. Reached in order, a DEFine is skipped.
         if self.def_proc(p, end).is_some() {
@@ -638,8 +761,17 @@ impl<'p> Basic<'p> {
         Ok(Flow::Next(p))
     }
 
-    fn print(&mut self, host: &mut dyn Host, mut p: usize, end: usize) -> R<usize> {
+    fn print(&mut self, host: &mut dyn Host, ch: Option<usize>, mut p: usize, end: usize) -> R<usize> {
         let mut newline = true;
+        let out = |host: &mut dyn Host, s: &str| -> R<()> {
+            match ch {
+                Some(c) => host.write(c, s).then_some(()).ok_or("channel not open"),
+                None => {
+                    host.print(s);
+                    Ok(())
+                }
+            }
+        };
         loop {
             p = self.ws(p, end);
             if p >= end || self.src[p] == b':' {
@@ -649,9 +781,9 @@ impl<'p> Basic<'p> {
             match v {
                 Val::Num(n) => {
                     let mut b = [0u8; 24];
-                    host.print(dec(n, &mut b));
+                    out(host, dec(n, &mut b))?;
                 }
-                Val::Str(t) => host.print(t.as_str()),
+                Val::Str(t) => out(host, t.as_str())?,
             }
             p = self.ws(q, end);
             newline = true;
@@ -660,14 +792,14 @@ impl<'p> Basic<'p> {
                 newline = false;
             } else if p < end && self.src[p] == b',' {
                 p += 1;
-                host.print(" ");
+                out(host, " ")?;
                 newline = false;
             } else {
                 break;
             }
         }
         if newline {
-            host.print("\n");
+            out(host, "\n")?;
         }
         Ok(p)
     }
@@ -831,6 +963,16 @@ impl<'p> Basic<'p> {
             }
             return Ok((v, q + 1));
         }
+        // Step 260: EOF(n), true (-1) once INPUT #n found the end.
+        if let Some(q) = self.kw(p, end, "EOF(") {
+            let (v, q) = self.expr(q, end)?;
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b')' {
+                return Err("syntax error");
+            }
+            let ch = num(v)?.clamp(0, CHANNELS as i64) as usize;
+            return Ok((Val::Num(-(self.eof[ch] as i64)), q + 1));
+        }
         // Step 259: ERR, ERL and ERR$ (before the variables E...).
         if let Some(q) = self.kw(p, end, "ERR$") {
             let mut t = Text::new();
@@ -907,6 +1049,125 @@ impl<'p> Basic<'p> {
         }
         Err("syntax error")
     }
+}
+
+/// RENUM (step 265, first part): numbers the lines `start`, `start +
+/// step`, … and changes every `GOTO`, `GOSUB`, `THEN`, `RESUME` and
+/// `ERROR GOTO` that points at a line; unnumbered lines get numbers too.
+/// Text in quotes and after `REM` or `'` stays. The new program goes to
+/// `out`; its length, or why not.
+/// Inspired by: RENUM of Sinclair SuperBASIC (QL, 1984) and Toolkit II
+/// (Tony Tebby, 1986), RENUMBER of BBC BASIC (Acorn, 1981).
+pub fn renum(src: &str, start: u32, step: u32, out: &mut [u8]) -> Result<usize, &'static str> {
+    let mut lines = [(0u32, 0usize, 0usize); LINES];
+    let count = split_lines(src, &mut lines).map_err(|_| "program too long")?;
+    let s = src.as_bytes();
+    let new_of = |old: i64| (0..count).find(|&i| lines[i].0 as i64 == old).map(|i| start as u64 + i as u64 * step as u64);
+    let mut n = 0;
+    let mut put = |s: &[u8]| -> Result<(), &'static str> {
+        if n + s.len() > out.len() {
+            return Err("program too long");
+        }
+        out[n..n + s.len()].copy_from_slice(s);
+        n += s.len();
+        Ok(())
+    };
+    for i in 0..count {
+        let (_, body, end) = lines[i];
+        let mut d = [0u8; 24];
+        put(dec((start as u64 + i as u64 * step as u64) as i64, &mut d).as_bytes())?;
+        put(b" ")?;
+        let mut p = ws_at(s, body, end);
+        let mut quote = false;
+        while p < end {
+            let c = s[p];
+            if c == b'"' {
+                quote = !quote;
+            }
+            if !quote && (c == b'\'' || kw_at(s, p, end, "REM").is_some() && (p == body || !s[p - 1].is_ascii_alphanumeric())) {
+                put(&s[p..end])?;
+                break;
+            }
+            // A keyword that takes a line number.
+            let word = if quote || (p > body && s[p - 1].is_ascii_alphanumeric()) {
+                None
+            } else {
+                ["GOTO", "GOSUB", "THEN", "RESUME"].iter().find_map(|k| kw_at(s, p, end, k))
+            };
+            if let Some(q) = word {
+                put(&s[p..q])?;
+                let r = ws_at(s, q, end);
+                put(&s[q..r])?;
+                let mut e = r;
+                while e < end && s[e].is_ascii_digit() {
+                    e += 1;
+                }
+                if e > r {
+                    let old: i64 = core::str::from_utf8(&s[r..e]).ok().and_then(|t| t.parse().ok()).unwrap_or(-1);
+                    match new_of(old) {
+                        Some(v) => put(dec(v as i64, &mut d).as_bytes())?,
+                        // 0 (ON ERROR GOTO 0) and lines that are not there stay.
+                        None => put(&s[r..e])?,
+                    }
+                }
+                p = e;
+                continue;
+            }
+            put(&[c])?;
+            p += 1;
+        }
+        put(b"\n")?;
+    }
+    Ok(n)
+}
+
+/// The program's lines: (number, body start, end); their count, or the
+/// line where there was no more room.
+fn split_lines(program: &str, lines: &mut [(u32, usize, usize); LINES]) -> Result<usize, u32> {
+    let mut count = 0;
+    let mut at = 0;
+    for raw in program.split('\n') {
+        let start = at;
+        at += raw.len() + 1;
+        let line = raw.trim_end_matches('\r');
+        let trimmed = line.trim_start();
+        if trimmed.is_empty() {
+            continue;
+        }
+        if count == LINES {
+            return Err(count as u32);
+        }
+        let lead = line.len() - trimmed.len();
+        let digits = trimmed.bytes().take_while(u8::is_ascii_digit).count();
+        let (number, body) = if digits > 0 {
+            (trimmed[..digits].parse().unwrap_or(0), start + lead + digits)
+        } else {
+            (count as u32 + 1, start + lead)
+        };
+        lines[count] = (number, body, start + line.len());
+        count += 1;
+    }
+    Ok(count)
+}
+
+fn ws_at(src: &[u8], mut p: usize, end: usize) -> usize {
+    while p < end && (src[p] == b' ' || src[p] == b'\t') {
+        p += 1;
+    }
+    p
+}
+
+fn kw_at(src: &[u8], p: usize, end: usize, k: &str) -> Option<usize> {
+    let p = ws_at(src, p, end);
+    let kb = k.as_bytes();
+    if p + kb.len() > end || !src[p..p + kb.len()].eq_ignore_ascii_case(kb) {
+        return None;
+    }
+    let after = p + kb.len();
+    if after < end && src[after].is_ascii_alphabetic() && kb[kb.len() - 1].is_ascii_alphabetic() {
+        return None;
+    }
+    Some(after)
 }
 
 fn num(v: Val) -> R<i64> {
@@ -1147,6 +1408,72 @@ mod tests {
         assert_eq!(run(p), "Zdravo\nZdravo\nZdravo\nkraj 4\n");
         let q = "REP spolja\n REP unutra\n  N = N + 1\n  IF N = 2 THEN EXIT spolja\n END REP unutra\nEND REP spolja\nPRINT N";
         assert_eq!(run(q), "2\n");
+    }
+
+    struct Files {
+        out: String,
+        file: String,
+        read_at: usize,
+        beeps: i64,
+    }
+    impl Host for Files {
+        fn print(&mut self, text: &str) {
+            self.out.push_str(text);
+        }
+        fn dos(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn beep(&mut self, ms: i64, _: i64) {
+            self.beeps += ms;
+        }
+        fn open(&mut self, _: usize, path: &str, mode: u8) -> bool {
+            if mode == 1 {
+                self.file.clear();
+            }
+            self.read_at = 0;
+            path == "RAM:t.txt"
+        }
+        fn write(&mut self, _: usize, text: &str) -> bool {
+            self.file.push_str(text);
+            true
+        }
+        fn read_line(&mut self, _: usize, buf: &mut [u8]) -> Option<usize> {
+            let rest = &self.file[self.read_at..];
+            if rest.is_empty() {
+                return None;
+            }
+            let line = rest.split('\n').next().unwrap_or("");
+            self.read_at += line.len() + 1;
+            buf[..line.len()].copy_from_slice(line.as_bytes());
+            Some(line.len())
+        }
+    }
+
+    #[test]
+    fn channels_and_beep() {
+        let p = "OPEN_NEW #3, \"RAM:t.txt\"\nFOR I = 1 TO 3 : PRINT #3; \"red \"; I : NEXT\nCLOSE #3\nOPEN #3, \"RAM:t.txt\" FOR INPUT\nREPeat citaj\n INPUT #3, A$\n IF EOF(3) THEN EXIT citaj\n PRINT A$\nEND REPeat citaj\nBEEP 100, 440 : BEEP 50";
+        let mut b = Basic::new(p).unwrap();
+        let mut f = Files { out: String::new(), file: String::new(), read_at: 0, beeps: 0 };
+        b.run(&mut f).unwrap();
+        assert_eq!(f.file, "red 1\nred 2\nred 3\n");
+        assert_eq!(f.out, "red 1\nred 2\nred 3\n");
+        assert_eq!(f.beeps, 150);
+        let mut b = Basic::new("PRINT #2; 1").unwrap();
+        assert!(b.run(&mut f).is_err());
+    }
+
+    #[test]
+    fn renumber() {
+        let p = "5 PRINT \"GOTO 5\"\n7 IF A THEN 30\n9 GOSUB 30 : GOTO 7 ' GOTO 9\nPRINT 1\n30 ON ERROR GOTO 0 : RETURN";
+        let mut out = [0u8; 300];
+        let n = renum(p, 100, 10, &mut out).unwrap();
+        assert_eq!(
+            core::str::from_utf8(&out[..n]).unwrap(),
+            "100 PRINT \"GOTO 5\"\n110 IF A THEN 140\n120 GOSUB 140 : GOTO 110 ' GOTO 9\n130 PRINT 1\n140 ON ERROR GOTO 0 : RETURN\n"
+        );
     }
 
     #[test]
