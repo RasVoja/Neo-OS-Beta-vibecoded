@@ -5961,7 +5961,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
             None => help(),
         }
     } else if is("help") {
-        help();
+        // Step 259 (B18): right after a BASIC error, HELP explains it.
+        if !basic::help_after_error() {
+            help();
+        }
     } else if is("endcli") || is("exit") {
         // Step 770: DH0:s/on-shutdown, if there is one.
         events::fire(shell, hist, "shutdown");

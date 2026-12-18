@@ -4178,3 +4178,17 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: whole arrays as parameters, `DIMN`, array slices, short keywords (B10).
 - Tested: host tests in `user/neo-basic` (24: arrays of numbers and texts, READ into elements, every error; PAR functions; epilogue found and not found, END FOR, EXIT without END FOR; BGET, BPUT, TRUNCATE over 256 bytes, errors); boot test (x86_64): a new block types an array, END FOR, BPUT and BGET in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 30 h.
+
+## Neo BASIC errors, the rest of step 259 (18 December 2026, B14 to B18)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 259 | `WHEN ERRor` ... `END WHEN` (SuperBASIC): the lines inside run when an error happens below; reaching `END WHEN` stops the program with the error at its own line; `WHEN ERROR GOTO` still works (B14) | `user/neo-basic/src/lib.rs` |
+| 259 | `ERNUM`, `ERLIN`, `REPORT` (the error in words, Serbian when Neo DOS speaks Serbian), `RETRY [line or @label]` (the failing statement again), `CONTINUE [line or @label]` (on after it) (B15) | `user/neo-basic/src/lib.rs` |
+| 259 | `ERR_NF`, `ERR_EX`, `ERR_EF`, `ERR_DF`, `ERR_NO`, `ERR_BP`, `ERR_OR`, `ERR_OM`, `ERR_XP`, `ERR_OV`, `ERR_RO`, `ERR_BL`: -1 when the last error was of that kind (B16) | `user/neo-basic/src/lib.rs` |
+| 259 | `TRAP line or @label`, `TRAP` alone off (Commodore BASIC 7.0); `ON ERROR GO TO` with a space (B17) | `user/neo-basic/src/lib.rs` |
+| 259 | `HELP` right after a BASIC error in Neo DOS: the line with the failing statement marked `^^^`, what went wrong in plain words with what to try, Dijana's tip; the error line says "HELP tells more". Shown once, then HELP lists commands again (B18) | `user/neo-basic/src/lib.rs`, `user/neodos/src/basic.rs`, `user/neodos/src/main.rs` |
+
+- Decided (unattended): `REPORT` writes to the screen only (no `#channel`); only twelve `ERR_xx` have a Neo error to stand for (no `ERR_NC`, `ERR_IU`, `ERR_BN`...).
+- Tested: host tests in `user/neo-basic` (25: WHEN block with CONTINUE, RETRY after a fix, END WHEN stopping at the right line, TRAP and REPORT, ON ERROR GO TO, HELP's marked statement); boot test (x86_64): a new block types an error, HELP and a WHEN ERROR line. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- About 25 h.

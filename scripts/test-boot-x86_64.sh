@@ -2531,6 +2531,23 @@ expect "^a94$"
 expect "^123f4$"
 expect "^b78e$"
 
+# Step 259: HELP right after a BASIC error marks the statement and says
+# what went wrong; a WHEN ERROR block with ERNUM and CONTINUE.
+input='basic print 1/0
+help
+basic when error: print "w"; ernum: continue: end when: print 1/0: print "dalje"
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "BASIC HELP, WHEN ERROR: exit status $status, expected 33"
+expect "HELP tells more"
+expect "^  print 1/0$"
+expect "^  ^^^^^^^^^$"
+expect "^You divide by zero"
+expect "^w3$"
+expect "^dalje$"
+
 # Step 235: the start times each user-startup line; STARTUP LIST shows it.
 fresh_disk
 input='startup add echo hej\rendcli\r'

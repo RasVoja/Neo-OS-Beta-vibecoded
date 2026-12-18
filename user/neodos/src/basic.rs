@@ -156,10 +156,84 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
     let mut host = DosHost { shell, hist, depth };
     let r = b.run(&mut host);
     unsafe { BUSY = false };
+    let last = unsafe { &mut *core::ptr::addr_of_mut!(LAST) };
+    last.what = None;
     if let Err(e) = r {
         println!();
-        println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
+        println!(
+            "Neo BASIC: {} ({} {}). {}",
+            tr(e.serbian(), e.what),
+            tr("red", "line"),
+            e.line,
+            tr("HELP kaže više.", "HELP tells more.")
+        );
+        // Step 259 (B18): kept for HELP.
+        last.what = Some(e);
+        last.at = (0, 0);
+        last.n = 0;
+        if let Some((number, text, from, len)) = b.failed_at() {
+            let k = text.len().min(last.text.len());
+            let k = (0..=k).rev().find(|&i| text.is_char_boundary(i)).unwrap_or(0);
+            last.text[..k].copy_from_slice(&text.as_bytes()[..k]);
+            last.n = k;
+            last.number = number;
+            last.at = (from, len);
+        }
     }
+}
+
+/// Step 259 (B18): the last BASIC error, for HELP.
+struct Last {
+    what: Option<neo_basic::Error>,
+    number: u32,
+    text: [u8; 160],
+    n: usize,
+    at: (usize, usize),
+}
+static mut LAST: Last = Last { what: None, number: 0, text: [0; 160], n: 0, at: (0, 0) };
+
+/// Step 259 (B18): HELP right after a BASIC program stopped with an
+/// error: the line with the failing part marked, what went wrong in plain
+/// words, and Dijana's tip. False when there is no such error (HELP then
+/// lists the commands as always). Shown once.
+pub fn help_after_error() -> bool {
+    let last = unsafe { &mut *core::ptr::addr_of_mut!(LAST) };
+    let Some(e) = last.what.take() else { return false };
+    let sr = crate::dos_lang() >= 2;
+    println!("Neo BASIC: {} ({} {})", if sr { e.serbian() } else { e.what }, tr("red", "line"), e.line);
+    let text = core::str::from_utf8(&last.text[..last.n]).unwrap_or("");
+    if !text.is_empty() {
+        let mut lead = [0u8; 12];
+        let mut k = 0;
+        if last.number > 0 {
+            let mut n = last.number;
+            let mut d = [0u8; 10];
+            let mut m = 0;
+            while n > 0 || m == 0 {
+                d[m] = b'0' + (n % 10) as u8;
+                n /= 10;
+                m += 1;
+            }
+            while m > 0 && k < lead.len() - 1 {
+                m -= 1;
+                lead[k] = d[m];
+                k += 1;
+            }
+            lead[k] = b' ';
+            k += 1;
+        }
+        let lead = core::str::from_utf8(&lead[..k]).unwrap_or("");
+        println!("  {}{}", lead, text);
+        let (from, len) = last.at;
+        let mut mark = [b' '; 200];
+        let start = 2 + lead.len() + from;
+        let stop = (start + len).min(mark.len());
+        mark[start.min(stop)..stop].fill(b'^');
+        println!("{}", core::str::from_utf8(&mark[..stop]).unwrap_or(""));
+    }
+    println!("{}", e.explain(sr));
+    neo_rt::dijana_tip(neo_rt::TIP_PROGRAM_FAILED);
+    true
 }
 
 /// Step 258: the Neo BASIC machine lives here, not on the stack, which

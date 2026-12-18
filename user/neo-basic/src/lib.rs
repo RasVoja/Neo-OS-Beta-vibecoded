@@ -152,6 +152,53 @@ pub struct Error {
 }
 
 impl Error {
+    /// Step 259 (B18): what went wrong in plain words, and what to try,
+    /// for HELP after an error.
+    pub fn explain(&self, serbian: bool) -> &'static str {
+        let (sr, en) = match self.what {
+            "syntax error" => (
+                "Neo BASIC ne razume ovaj deo. Proveri zareze, zagrade i navodnike.",
+                "Neo BASIC does not understand this part. Check commas, brackets and quotes.",
+            ),
+            "type mismatch" => (
+                "Broj i tekst su pomešani. Tekst ide u promenljive sa $ na kraju (ime$).",
+                "A number and a text are mixed up. Texts go in variables ending in $ (name$).",
+            ),
+            "division by zero" => (
+                "Deliš nulom. Proveri pre deljenja: IF b <> 0 THEN ...",
+                "You divide by zero. Check first: IF b <> 0 THEN ...",
+            ),
+            "no such line" => (
+                "GOTO, GOSUB ili RESTORE traže red ili @oznaku koje nema.",
+                "GOTO, GOSUB or RESTORE look for a line or @label that is not there.",
+            ),
+            "NEXT without FOR" => ("Ovaj NEXT nema svoj FOR iznad.", "This NEXT has no FOR above it."),
+            "RETURN without GOSUB" => (
+                "RETURN bez GOSUB-a: možda nedostaje END pre potprograma.",
+                "RETURN without GOSUB: perhaps an END is missing before the subroutine.",
+            ),
+            "not found" => ("Nema tog fajla. DIR pokazuje šta postoji.", "No such file. DIR shows what is there."),
+            "out of range" => (
+                "Indeks je van niza. DIM a(10) daje mesta od 0 do 10.",
+                "The index is outside the array. DIM a(10) gives places 0 to 10.",
+            ),
+            "too many steps" => (
+                "Program se vrti predugo; možda petlji fali izlaz.",
+                "The program runs too long; perhaps a loop has no way out.",
+            ),
+            "block without end" => (
+                "Blok nema kraj: END IF, WEND, LOOP, END REPEAT, END DEF ili END WHEN.",
+                "A block has no end: END IF, WEND, LOOP, END REPEAT, END DEF or END WHEN.",
+            ),
+            _ => ("Pogledaj označeni deo reda.", "Look at the marked part of the line."),
+        };
+        if serbian {
+            sr
+        } else {
+            en
+        }
+    }
+
     /// The error in Serbian (the English is `what`).
     pub fn serbian(&self) -> &'static str {
         match self.what {
@@ -231,7 +278,10 @@ pub struct Basic<'p> {
     pub steps: u32,
     /// Step 259: ON ERROR GOTO's line index, the last error's number and
     /// line, where it happened (for RESUME), and whether a handler runs.
-    on_error: Option<usize>,
+    on_error: Option<(usize, usize)>,
+    /// Where the error that stopped the program happened (line index,
+    /// statement start), for HELP (step 259, B18).
+    fail: Option<(usize, usize)>,
     err: (i64, u32),
     err_at: (usize, usize),
     in_handler: bool,
@@ -289,6 +339,7 @@ impl<'p> Basic<'p> {
             nsub: 0,
             steps: 0,
             on_error: None,
+            fail: None,
             err: (0, 0),
             err_at: (0, 0),
             in_handler: false,
@@ -366,9 +417,35 @@ impl<'p> Basic<'p> {
         self.serbian = on;
     }
 
+    /// Step 259 (B18): where the last run stopped with an error: the line's
+    /// number (0 when it has none), its text (without the number), and which characters of it
+    /// the failing statement takes (from, how many), for HELP to mark.
+    pub fn failed_at(&self) -> Option<(u32, &'p str, usize, usize)> {
+        let (li, pos) = self.fail?;
+        if li >= self.count {
+            return None;
+        }
+        let (number, start, end) = self.lines[li];
+        // 0 for a line written without a number (its number is its place).
+        let mut b = start;
+        while b > 0 && (self.src[b - 1] == b' ' || self.src[b - 1] == b'\t') {
+            b -= 1;
+        }
+        let number = if b > 0 && self.src[b - 1].is_ascii_digit() { number } else { 0 };
+        let start = self.ws(start, end);
+        let src: &'p [u8] = self.src;
+        let text = core::str::from_utf8(&src[start..end]).ok()?;
+        let p = self.ws(pos.max(start), end);
+        let e = self.stmt_end(li, p).max(p);
+        let from = core::str::from_utf8(&src[start..p]).map_or(0, |t| t.chars().count());
+        let len = core::str::from_utf8(&src[p..e]).map_or(1, |t| t.trim_end().chars().count().max(1));
+        Some((number, text, from, len))
+    }
+
     /// Runs the program to its end.
     pub fn run(&mut self, host: &mut dyn Host) -> Result<(), Error> {
         let pos = if self.count > 0 { self.lines[0].1 } else { 0 };
+        self.fail = None;
         self.exec(host, 0, pos).map(|_| ())
     }
 
@@ -406,14 +483,27 @@ impl<'p> Basic<'p> {
                 // handler, as in BBC BASIC and QL's WHEN ERRor; and not
                 // inside a procedure, whose caller's line gets the error).
                 Err(what) if self.on_error.is_some() && !self.in_handler && self.depth == 0 && what != ENDED => {
-                    let h = self.on_error.unwrap_or(0);
+                    let (h, hp) = self.on_error.unwrap_or((0, 0));
                     self.err = (err_number(what), self.lines[li].0);
                     self.err_at = (li, pos);
                     self.in_handler = true;
+                    self.fail = None;
                     li = h;
-                    pos = self.lines[h].1;
+                    pos = hp;
                 }
-                Err(what) => return Err(Error { what, line: self.lines[li].0 }),
+                // Step 259 (B14): END WHEN gives the handled error back; it
+                // keeps the line where it happened.
+                Err(what) if self.in_handler && what == err_text(self.err.0) && what != ENDED => {
+                    let (l, at) = self.err_at;
+                    self.fail.get_or_insert((l, at));
+                    return Err(Error { what, line: self.err.1 });
+                }
+                Err(what) => {
+                    if what != ENDED {
+                        self.fail.get_or_insert((li, pos));
+                    }
+                    return Err(Error { what, line: self.lines[li].0 });
+                }
             }
         }
         Ok(None)
@@ -556,27 +646,69 @@ impl<'p> Basic<'p> {
         }
         // Step 259: ON ERROR GOTO <line> (0 turns it off), WHEN ERROR
         // GOTO <line> as a second spelling, RESUME [NEXT | <line>].
-        if let Some(q) = self.kw(p, end, "ON").or_else(|| self.kw(p, end, "WHEN")) {
-            let q = self.kw(q, end, "ERROR").ok_or("syntax error")?;
-            let q = self.kw(q, end, "GOTO").ok_or("syntax error")?;
+        // Step 259 (B17): TRAP <line | @label> as in Commodore BASIC 7.0;
+        // TRAP alone turns it off.
+        let trap = self.kw(p, end, "TRAP");
+        let on = self.kw(p, end, "ON").or_else(|| self.kw(p, end, "WHEN"));
+        if trap.is_some() || on.is_some() {
+            let q = match trap {
+                Some(q) => q,
+                None => {
+                    let q = on.unwrap_or(p);
+                    let q = self.kw(q, end, "ERROR").or_else(|| self.kw(q, end, "ERR")).ok_or("syntax error")?;
+                    let go =
+                        self.kw(q, end, "GOTO").or_else(|| self.kw(q, end, "GO").and_then(|r| self.kw(r, end, "TO")));
+                    match go {
+                        Some(r) => r,
+                        // Step 259 (B14): WHEN ERRor ... END WHEN, a block
+                        // that runs when an error happens below it.
+                        None if self.kw(p, end, "WHEN").is_some() => return self.when_block(li, p),
+                        None => return Err("syntax error"),
+                    }
+                }
+            };
             let w = self.ws(q, end);
+            if trap.is_some() && (w >= end || self.src[w] == b':') {
+                self.on_error = None;
+                return Ok(Flow::Next(w));
+            }
             if w < end && self.src[w] == b'@' {
                 let (l, q) = self.target(host, w, end)?;
-                self.on_error = Some(l);
+                self.on_error = Some((l, self.lines[l].1));
                 return Ok(Flow::Next(q));
             }
             let (n, q) = self.expr(host, q, end)?;
             let n = num(n)?;
-            self.on_error = if n == 0 { None } else { Some(self.find_line(n)?) };
+            self.on_error = if n == 0 {
+                None
+            } else {
+                let l = self.find_line(n)?;
+                Some((l, self.lines[l].1))
+            };
             return Ok(Flow::Next(q));
         }
-        if let Some(q) = self.kw(p, end, "RESUME") {
+        // RESUME [NEXT | line], and (step 259, B15) Toolkit II's RETRY
+        // [line] (the statement that failed again) and CONTINUE [line]
+        // (on after it).
+        let again =
+            self.kw(p, end, "RESUME").map(|q| (q, false)).or_else(|| self.kw(p, end, "RETRY").map(|q| (q, false)));
+        let after = self.kw(p, end, "CONTINUE").map(|q| (q, true));
+        if let Some((q, next)) = again.or(after) {
             if !self.in_handler {
                 return Err("RESUME without an error");
             }
+            let (q, next) = match self.kw(q, end, "NEXT") {
+                Some(r) => (r, true),
+                None => (q, next),
+            };
             self.in_handler = false;
             let (l, at) = self.err_at;
-            if self.kw(q, end, "NEXT").is_some() {
+            let w = self.ws(q, end);
+            if w < end && (self.src[w].is_ascii_digit() || self.src[w] == b'@') {
+                let (l, _) = self.target(host, w, end)?;
+                return Ok(Flow::Jump(l, 0).fix(self));
+            }
+            if next {
                 // On after the statement that failed.
                 let e = self.lines[l].2;
                 let mut r = at;
@@ -587,12 +719,21 @@ impl<'p> Basic<'p> {
                 }
                 return Ok(Flow::Resume(l, r).fix(self));
             }
-            let w = self.ws(q, end);
-            if w < end && (self.src[w].is_ascii_digit() || self.src[w] == b'@') {
-                let (l, _) = self.target(host, w, end)?;
-                return Ok(Flow::Jump(l, 0).fix(self));
-            }
             return Ok(Flow::Jump(l, at));
+        }
+        // Step 259 (B15): REPORT prints the last error in words, in the
+        // carrier's language, with its line.
+        if let Some(q) = self.kw(p, end, "REPORT") {
+            if self.err.0 != 0 {
+                let what = err_text(self.err.0);
+                let words = if self.serbian { Error { what, line: 0 }.serbian() } else { what };
+                let mut b = [0u8; 24];
+                host.print(words);
+                host.print(if self.serbian { ", red " } else { ", line " });
+                host.print(dec(self.err.1 as i64, &mut b));
+                host.print("\n");
+            }
+            return Ok(Flow::Next(q));
         }
         if let Some(r) = self.blocks(host, li, p, end) {
             return r;
@@ -1220,6 +1361,23 @@ impl<'p> Basic<'p> {
         }
     }
 
+    /// Step 259 (B14): `WHEN ERRor` met while running: the lines after it
+    /// become the handler, and running goes on after its `END WHEN`.
+    fn when_block(&mut self, li: usize, p: usize) -> R<Flow> {
+        let start = self.next_stmt(li, p);
+        let (mut l, mut q) = start;
+        while l < self.count {
+            let e = self.lines[l].2;
+            if self.kw(q, e, "END").and_then(|r| self.kw(r, e, "WHEN")).is_some() {
+                self.on_error = Some(start);
+                let (l2, q2) = self.next_stmt(l, q);
+                return Ok(Flow::Jump(l2, q2));
+            }
+            (l, q) = self.next_stmt(l, q);
+        }
+        Err("block without end")
+    }
+
     /// Step 258 (B13): DATA (skipped when run), READ a, b$ and RESTORE
     /// [line | @label]. None when the statement is none of these.
     #[inline(never)]
@@ -1751,6 +1909,15 @@ impl<'p> Basic<'p> {
         // The END forms first: END alone still ends the program.
         if let Some(q) = self.kw(p, end, "END") {
             if let Some(r) = self.kw(q, end, "IF") {
+                return Ok(Some(Flow::Next(r)));
+            }
+            // Step 259 (B14): END WHEN at the end of the handler stops
+            // the program with the error (after RETRY or CONTINUE it is
+            // not reached); met otherwise it does nothing.
+            if let Some(r) = self.kw(q, end, "WHEN") {
+                if self.in_handler && self.err.0 != 0 {
+                    return Err(err_text(self.err.0));
+                }
                 return Ok(Some(Flow::Next(r)));
             }
             // Step 258 (B4): END FOR [v] ends a FOR like NEXT; once the
@@ -2603,6 +2770,20 @@ impl<'p> Basic<'p> {
             t.push(err_text(self.err.0).as_bytes());
             return Ok(Some((Val::Str(t), q)));
         }
+        // Step 259 (B15, B16): ERNUM and ERLIN (Toolkit II), and ERR_xx,
+        // true (-1) when the last error was of that kind.
+        if let Some(q) = self.kw(p, end, "ERNUM") {
+            return Ok(Some((Val::Num(self.err.0), q)));
+        }
+        if let Some(q) = self.kw(p, end, "ERLIN") {
+            return Ok(Some((Val::Num(self.err.1 as i64), q)));
+        }
+        if let Some(q) = self.kw(p, end, "ERR_") {
+            let (code, q) = self.word(q, end);
+            let what = ERR_KINDS.iter().find(|k| k.0.as_bytes().eq_ignore_ascii_case(code)).ok_or("syntax error")?.1;
+            let hit = self.err.0 != 0 && err_text(self.err.0) == what;
+            return Ok(Some((Val::Num(-(hit as i64)), q)));
+        }
         if let Some(q) = self.kw(p, end, "ERL") {
             return Ok(Some((Val::Num(self.err.1 as i64), q)));
         }
@@ -2859,6 +3040,23 @@ impl Host for FileOut<'_> {
         self.host.read_line(buf)
     }
 }
+
+/// Step 259 (B16): Toolkit II's ERR_xx names and the Neo BASIC errors
+/// they stand for.
+const ERR_KINDS: [(&str, &str); 12] = [
+    ("NF", "not found"),
+    ("EX", "already exists"),
+    ("EF", "end of file"),
+    ("DF", "disk full"),
+    ("NO", "channel not open"),
+    ("BP", "bad argument"),
+    ("OR", "out of range"),
+    ("OM", "out of memory"),
+    ("XP", "syntax error"),
+    ("OV", "division by zero"),
+    ("RO", "not allowed"),
+    ("BL", "no such line"),
+];
 
 fn err_number(what: &str) -> i64 {
     ERRORS.iter().find(|e| e.0 == what).map_or(99, |e| e.1)
@@ -3849,5 +4047,29 @@ mod tests {
         assert_eq!(err(&mut d, "OPEN #1, \"RAM:b\": BPUT #1, 300"), "bad argument");
         assert_eq!(err(&mut d, "OPEN #1, \"RAM:b\": BPUT #1\\0, 1"), "not allowed");
         assert_eq!(err(&mut d, "BGET #4, a"), "channel not open");
+    }
+    #[test]
+    fn error_handling_259() {
+        // WHEN ERRor block: CONTINUE goes on after the statement that failed.
+        let p = "WHEN ERROR\nPRINT \"g\"; ERNUM; ERLIN; ERR_OV; ERR_NF\nCONTINUE\nEND WHEN\nPRINT \"a\"\n6 x = 1 / 0: PRINT \"b\"\nPRINT \"kraj\"";
+        assert_eq!(run(p), "a\ng36-10\nb\nkraj\n");
+        // RETRY runs the failing statement again (after fixing d).
+        let p = "d = 0\nWHEN ERROR\nd = 2: RETRY\nEND WHEN\nPRINT 10 / d";
+        assert_eq!(run(p), "5\n");
+        // Reaching END WHEN stops with the error, at its own line.
+        let mut b = Basic::new("WHEN ERROR\nPRINT \"x\"\nEND WHEN\nPRINT 1\nPRINT 1 / 0").unwrap();
+        let mut o = Out(String::new());
+        let e = b.run(&mut o).unwrap_err();
+        assert_eq!((o.0.as_str(), e.what, e.line), ("1\nx\n", "division by zero", 5));
+        // TRAP @label, REPORT, CONTINUE with a label; TRAP alone is off.
+        let p = "TRAP @h\nOPEN_IN #1, \"nema\"\nEND\n@h REPORT: CONTINUE @k\n@k TRAP: PRINT \"k\"";
+        let mut d = Disk(Default::default(), String::new());
+        assert_eq!(run_on(&mut d, p).unwrap(), "not found, line 2\nk\n");
+        assert_eq!(run("ON ERROR GO TO 4\nPRINT 1 / 0\nEND\nPRINT ERR_OV: RESUME NEXT"), "-1\n");
+        // HELP's facts: where it failed, the statement marked.
+        let mut b = Basic::new("10 a = 1\n20 PRINT a: PRINT  1 / 0: PRINT 2").unwrap();
+        let e = b.run(&mut Out(String::new())).unwrap_err();
+        assert_eq!(b.failed_at(), Some((20, "PRINT a: PRINT  1 / 0: PRINT 2", 9, 12)));
+        assert!(e.explain(true).starts_with("Deliš nulom"));
     }
 }
