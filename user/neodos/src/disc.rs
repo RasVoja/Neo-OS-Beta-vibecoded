@@ -68,7 +68,7 @@ fn close(f: FileSrc) {
 }
 
 fn usage() {
-    say_long("DISC INFO <slika> | LIST <slika> [fascikla] | CHECK <slika> [zbir] | IMAGE <fascikla/> TO <fajl.iso> [LABEL=ime] | CONVERT <slika> TO <fajl.iso> | BURN | ERASE | PLAY", "DISC INFO <image> | LIST <image> [folder] | CHECK <image> [sum] | IMAGE <folder/> TO <file.iso> [LABEL=name] | CONVERT <image> TO <file.iso> | BURN | ERASE | PLAY");
+    say_long("DISC MOUNT <slika> (pa DIR, TYPE, COPY CD0:) | EJECT | INFO <slika> | LIST <slika> [fascikla] | CHECK <slika> [zbir] | IMAGE <fascikla/> TO <fajl.iso> [LABEL=ime] | CONVERT <slika> TO <fajl.iso> | BURN | ERASE | PLAY", "DISC MOUNT <image> (then DIR, TYPE, COPY CD0:) | EJECT | INFO <image> | LIST <image> [folder] | CHECK <image> [sum] | IMAGE <folder/> TO <file.iso> [LABEL=name] | CONVERT <image> TO <file.iso> | BURN | ERASE | PLAY");
 }
 
 pub fn command(shell: &mut Shell, arg: &str) {
@@ -90,6 +90,17 @@ pub fn command(shell: &mut Shell, arg: &str) {
         make_image(shell, rest);
     } else if is("convert") || is("pretvori") {
         convert(shell, rest);
+    } else if is("mount") || is("montiraj") {
+        mount(shell, rest);
+    } else if is("eject") || is("izbaci") {
+        eject();
+    } else if is("copy") || is("kopiraj") {
+        // DISC COPY CD0:<path> TO <file>
+        let (src, dst) = match rest.split_once(" TO ").or_else(|| rest.split_once(" to ")) {
+            Some((a, b)) => (a.trim(), b.trim()),
+            None => (rest, ""),
+        };
+        cd0_copy(shell, src, dst);
     } else if is("burn") || is("narezi") || is("erase") || is("obrisi") || is("obriši") {
         say_long("DISC BURN i ERASE čekaju drajver za narezivač (SCSI MMC preko SATA i USB) i UDF: rukovalac, ostatak koraka 869. Danas: DISC IMAGE pravi sliku, a nareže je bilo koji Windows ili Linux (desni klik › Burn disc image).", "DISC BURN and ERASE wait for the burner driver (SCSI MMC over SATA and USB) and the UDF: handler, the rest of step 869. Today: DISC IMAGE makes the image and any Windows or Linux burns it (right click › Burn disc image).");
     } else if is("play") || is("pusti") {
@@ -559,5 +570,192 @@ fn convert(shell: &Shell, rest: &str) {
             sectors,
             tr("sektora od 2048 bajtova", "sectors of 2048 bytes")
         );
+    }
+}
+
+// Step 215: an image as the read-only volume CD0:. `DISC MOUNT <image>`
+// (right click › Mount in Cabinet later), then `DIR CD0:[folder]`,
+// `TYPE CD0:<file>` and `COPY CD0:<file> TO <place>` read inside it;
+// `DISC EJECT` (or `EJECT`) lets it go. ISO 9660 with Joliet names, and
+// BIN, IMG, MDF and NRG images; UDF-only discs wait for the UDF: handler.
+//
+// Inspired by: Daemon Tools (Windows, 2000), the Mount Image item of
+// MorphOS (to be checked), diskimage.device (Amiga, 2000s), Mac OS X
+// mounting .dmg and .iso by a double click (2001).
+
+static mut MOUNTED: [u8; 120] = [0; 120];
+static mut MOUNTED_LEN: usize = 0;
+
+fn mounted() -> &'static str {
+    let b = unsafe { &*core::ptr::addr_of!(MOUNTED) };
+    core::str::from_utf8(&b[..unsafe { MOUNTED_LEN }]).unwrap_or("")
+}
+
+fn mount(shell: &Shell, name: &str) {
+    if name.is_empty() {
+        if mounted().is_empty() {
+            println!("DISC MOUNT <{}>", tr("slika.iso", "image.iso"));
+        } else {
+            println!("CD0: = {}", mounted());
+        }
+        return;
+    }
+    let Some(mut f) = open(shell, name) else {
+        crate::no_file(name);
+        return;
+    };
+    let vol = image::detect(&mut f).and_then(|l| Volume::open(&mut f, l));
+    close(f);
+    let Some(v) = vol else {
+        println!(
+            "{}: {}",
+            name,
+            tr("ne može da se montira (DISC INFO kaže zašto).", "cannot be mounted (DISC INFO says why).")
+        );
+        return;
+    };
+    if name.len() > 120 {
+        println!("{}", tr("Ime je predugo.", "The name is too long."));
+        return;
+    }
+    unsafe {
+        (&mut *core::ptr::addr_of_mut!(MOUNTED))[..name.len()].copy_from_slice(name.as_bytes());
+        MOUNTED_LEN = name.len();
+    }
+    println!(
+        "CD0: {} \"{}\" ({}). {}",
+        tr("je", "is"),
+        v.label(),
+        name,
+        tr("Samo za čitanje: DIR CD0:, TYPE CD0:<fajl>, COPY CD0:<fajl> TO <mesto>, EJECT.", "Read only: DIR CD0:, TYPE CD0:<file>, COPY CD0:<file> TO <place>, EJECT.")
+    );
+}
+
+pub fn eject() {
+    if mounted().is_empty() {
+        println!("{}", tr("CD0: nije montiran.", "CD0: is not mounted."));
+        return;
+    }
+    println!("CD0: {} ({}).", tr("izbačen", "ejected"), mounted());
+    unsafe { MOUNTED_LEN = 0 };
+}
+
+/// The entry at `path` inside the mounted image (the root for "").
+fn walk(f: &mut FileSrc, l: &Layout, v: &Volume, path: &str) -> Option<image::Entry> {
+    let (mut dir, j) = match v.joliet {
+        Some(r) => (r, true),
+        None => (v.root, false),
+    };
+    let mut e = image::Entry { name: [0; 128], name_len: 0, at: dir.0, size: dir.1, dir: true };
+    for part in path.split('/').filter(|p| !p.is_empty()) {
+        if !e.dir {
+            return None;
+        }
+        e = image::find(f, l, dir, j, part)?;
+        dir = (e.at, e.size);
+    }
+    Some(e)
+}
+
+/// DIR, TYPE and COPY on CD0:; true when `arg` named CD0:.
+pub fn cd0(shell: &Shell, cmd: &str, arg: &str) -> bool {
+    let a = arg.trim();
+    if a.len() < 4 || !a[..4].eq_ignore_ascii_case("cd0:") {
+        return false;
+    }
+    let is = |w: &str| cmd.eq_ignore_ascii_case(w);
+    if is("copy") || is("cp") {
+        let (src, dst) = match a.split_once(' ') {
+            Some((x, y)) => (x, y.trim().trim_start_matches("TO ").trim_start_matches("to ").trim()),
+            None => (a, ""),
+        };
+        cd0_copy(shell, src, dst);
+        return true;
+    }
+    let path = &a[4..];
+    if mounted().is_empty() {
+        println!("{}", tr("CD0: nije montiran: DISC MOUNT <slika.iso>.", "CD0: is not mounted: DISC MOUNT <image.iso>."));
+        return true;
+    }
+    if is("dir") || is("list") || is("ls") {
+        list(shell, mounted(), path);
+        return true;
+    }
+    if is("type") || is("cat") {
+        let Some(mut f) = open(shell, mounted()) else { return true };
+        let Some((l, v)) = image::detect(&mut f).and_then(|l| Volume::open(&mut f, l).map(|v| (l, v))) else {
+            close(f);
+            return true;
+        };
+        match walk(&mut f, &l, &v, path).filter(|e| !e.dir) {
+            Some(e) => {
+                let out = big();
+                let n = read_file(&mut f, &l, &e, &mut out[..64 * 1024]);
+                crate::print_text(&out[..n], true);
+                println!("");
+            }
+            None => crate::no_file(a),
+        }
+        close(f);
+        return true;
+    }
+    println!("{}", tr("CD0: je samo za čitanje (DIR, TYPE, COPY).", "CD0: is read only (DIR, TYPE, COPY)."));
+    true
+}
+
+/// Reads a file of the image into `out`; returns its length (cut to `out`).
+fn read_file(f: &mut FileSrc, l: &Layout, e: &image::Entry, out: &mut [u8]) -> usize {
+    let size = (e.size as usize).min(out.len());
+    let mut s = [0u8; SECTOR];
+    let mut got = 0;
+    let mut k = 0u64;
+    while got < size {
+        if !l.read_sector(f, e.at as u64 + k, &mut s) {
+            break;
+        }
+        let n = (size - got).min(SECTOR);
+        out[got..got + n].copy_from_slice(&s[..n]);
+        got += n;
+        k += 1;
+    }
+    got
+}
+
+fn cd0_copy(shell: &Shell, src: &str, dst: &str) {
+    if src.len() < 4 || !src[..4].eq_ignore_ascii_case("cd0:") || dst.is_empty() {
+        println!("COPY CD0:<{}> TO <{}>", tr("fajl", "file"), tr("mesto", "place"));
+        return;
+    }
+    if mounted().is_empty() {
+        println!("{}", tr("CD0: nije montiran: DISC MOUNT <slika.iso>.", "CD0: is not mounted: DISC MOUNT <image.iso>."));
+        return;
+    }
+    let Some(mut f) = open(shell, mounted()) else { return };
+    let Some((l, v)) = image::detect(&mut f).and_then(|l| Volume::open(&mut f, l).map(|v| (l, v))) else {
+        close(f);
+        return;
+    };
+    let Some(e) = walk(&mut f, &l, &v, &src[4..]).filter(|e| !e.dir) else {
+        crate::no_file(src);
+        close(f);
+        return;
+    };
+    if e.size as usize > ROOM {
+        too_big(e.size as u64);
+        close(f);
+        return;
+    }
+    // Folder as the target: the file keeps its name.
+    let mut name = [0u8; 200];
+    let dst = if dst.ends_with('/') || dst.ends_with(':') {
+        join(&mut name, &[dst, e.name()]).unwrap_or(dst)
+    } else {
+        dst
+    };
+    let out = big();
+    let n = read_file(&mut f, &l, &e, &mut out[200..200 + ROOM]);
+    close(f);
+    if put(shell, dst, n) {
+        println!("{} {} {} ({} {})", src, tr("kopiran u", "copied to"), dst, n, tr("bajtova", "bytes"));
     }
 }

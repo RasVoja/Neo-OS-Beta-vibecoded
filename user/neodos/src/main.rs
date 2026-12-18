@@ -118,6 +118,7 @@ mod notes;
 mod prefs;
 mod printing;
 mod progdocs;
+mod redirect;
 mod rescue;
 mod scripts;
 mod soundcards;
@@ -1908,6 +1909,8 @@ const COMMANDS: &[&str] = &[
     "treasury",
     "fonts",
     "wifi",
+    "clips",
+    "isecci",
     "fontovi",
     "scan",
     "skeniraj",
@@ -5207,6 +5210,10 @@ fn command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Option<i
     if !first.eq_ignore_ascii_case("if") && !first.eq_ignore_ascii_case("rc") {
         scripts::set_rc(0);
     }
+    // Step 274: `>`, `>>`, `NIL:` and `|` for every command.
+    if let Some(r) = redirect::run(shell, hist, text, depth) {
+        return r;
+    }
     // The last typed command's whole output is kept for CLIP LAST (step
     // 771, *Copy the whole message*); TEE has its own capture, CLIP keeps
     // the one before it.
@@ -5320,6 +5327,10 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     };
     let is = |name: &str| cmd.eq_ignore_ascii_case(name);
     if cmd.is_empty() {
+    } else if arg.len() >= 4 && disc::cd0(shell, cmd, arg) {
+        // Step 215: DIR, TYPE and COPY inside a mounted image (CD0:).
+    } else if is("eject") || is("izbaci") {
+        disc::eject();
     } else if arg == "?" && scripts::template(cmd) {
         // `COMMAND ?`: the AmigaDOS template (step 245).
     } else if is("ask") {
@@ -5859,6 +5870,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("print") || is("stampaj") {
         // PRINT <file>|TEST TO <file.pcl> (steps 709, 710): PJL and PCL.
         printing::print(shell, arg);
+    } else if is("clips") || is("isecci") || is("isečci") {
+        // CLIPS [n | PIN | UNPIN | CLEAR] (step 218): the clipboard's history.
+        clip::clips(arg);
     } else if is("wifi") || is("wi-fi") {
         // WIFI [LIST | AIRPLANE ON|OFF] (step 626): the Wi-Fi box in words.
         wifi::command(arg);
@@ -7393,12 +7407,13 @@ fn ver(arg: &str) {
 /// 523 to 525). Longest names first. `S:` is not here: it is two places
 /// (see `s_place`). Inspired by: the AmigaOS 1.x to 3.x layout and ASSIGN
 /// (Commodore, 1985 to 1992).
-const ASSIGNS: [(&[u8], &[u8], &str, &str); 10] = [
+const ASSIGNS: [(&[u8], &[u8], &str, &str); 11] = [
     (b"SAMPLES:", b"DH0:samples/", "the CC0 sound pack (step 872)", "CC0 paket zvukova (korak 872)"),
     (b"EXPANSION:", b"BOOT:expansion/", "drivers for add-on cards", "drajveri za dodatne kartice"),
     (b"PREFS:", b"BOOT:prefs/", "the settings programs", "programi za podešavanja"),
     (b"TOOLS:", b"BOOT:tools/", "small tools", "mali alati"),
     (b"TEMP:", b"RAM:t/", "things made for a moment", "stvari za trenutak"),
+    (b"PIPE:", b"RAM:t/pipe", "what one command hands the next (|)", "što jedna naredba daje sledećoj (|)"),
     (b"LIBS:", b"BOOT:libs/", "shared libraries", "deljene biblioteke"),
     (b"DEVS:", b"BOOT:devs/", "device drivers, keymaps", "drajveri uređaja, rasporedi tastera"),
     (b"SYS:", b"BOOT:", "the system volume", "sistemski disk"),
