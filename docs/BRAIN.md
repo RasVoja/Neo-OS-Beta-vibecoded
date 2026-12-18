@@ -81,7 +81,8 @@ Two things make an assistant useful: a **conversation** that understands context
 | Encryption | XChaCha20-Poly1305, key derived from a passphrase with Argon2id; on disk the key is sealed in the TPM + PIN |
 | Recovery | A 24-word phrase only you write down (like a BitLocker key, but yours) |
 | Moving | Export to a stick or through Syncthing; import on any Neo asks for the passphrase |
-| Profiles | Every profile (child, regular, pro) has its own Brain; they cannot see each other |
+| Profiles | Every profile (child, regular, pro) has its own Brain; they cannot see each other. A child's profile has its own, separate Brain. Sharing only with explicit consent, through BBBS, chat or Hive (step 895, section 16) |
+| Backup and transfer | Export and import of one profile's Brain, under the same consent rule (step 896, section 16) |
 | Theft | A stolen file without the passphrase is useless; no copy on the internet |
 
 ## 6. Sync with the phone and other systems
@@ -155,6 +156,7 @@ Rule: physics **never moves your things by itself**; it acts only while you move
 | **Learns with you, not for you / Uči sa tobom, ne umesto tebe** | Adopted as the Brain's motto; states the difference from typical AI most clearly |
 | **Grows with you / Raste sa tobom** | Good; covers adding and **removing** features (Treasury, *Give only this* 780) |
 | **Made to measure / Po tvojoj meri** | Better English than "fits your size" |
+| **Your Brain, your profile. Shared only when you say so. / Tvoj Mozak, tvoj profil. Deli se samo kad ti kažeš.** | Promo line for steps 895 to 897 (18 December 2026), always with the follow-up *"It learns your settings, never rewrites the program." / "Uči tvoja podešavanja, nikad ne prepravlja program."* |
 
 How human the OS should feel: **it behaves like a good teacher** (patient, explains, remembers what you know) and **does not pretend to be a person** (no fake emotions, no "I missed you"). It learns from the person: level, words, habits, all visible on the "What I know about you" page.
 
@@ -192,6 +194,8 @@ Retro and modern references for promo: Apple Guide coach marks (Mac OS 7.5, 1994
 
 Total about **33.5 pm**: 1.0 = 1.5; 1.1 = about 29; 1.2 = about 3. The size table in ROADMAP-1.0 is updated.
 
+Added on 18 December 2026 (section 16): steps **895 to 897**, all 1.1, **4.5 pm**. With them the Brain block is about **38 pm**: 1.0 = 1.5; 1.1 = about 33.5; 1.2 = about 3.
+
 ## 14. Synergy with the 2.5D and 3D views (steps 789 to 805)
 
 The owner asked (16 December 2026): *"Can some of these concepts be applied to our 2.5D and 3D view too? Synergy?"* Yes, and with no new steps: the Brain and the 3D views share **one graph**, so each gets what the other already builds.
@@ -225,5 +229,30 @@ The rules stay: the desk is 2D by default, the Room runs on GPU class 0, physics
 | D7 | IFF | Container for our formats + Amiga file import; we do not convert every file |
 | D8 | newton.library | Yes, Rapier, never moves your things by itself |
 | D9 | Steps | 816 to 831 written in; 789 to 805 were adopted the same day, overlaps (791, 792, 796, 802) are resolved in section 14 |
+| D10 | Profile Brain (18 December 2026) | Every 1.1 profile has its own Brain, a child's profile a separate one; sharing only with explicit consent through BBBS, chat or Hive (895) |
+| D11 | Backup and transfer (18 December 2026) | Export and import of a profile's Brain, under the same consent rule (896) |
+| D12 | Per-program options (18 December 2026) | A Brain entry in a program opens that program's options: what was learned, with undo. The Brain never changes program code; self-modification is **not** planned (897) |
+
+## 16. Profile Brain, backup and per-program options (steps 895 to 897, 18 December 2026)
+
+The owner confirmed (18 December 2026): every user profile of 1.1 gets its own Brain, the Brain can be backed up and moved, and every program gets its own Brain options. Docs only, nothing is coded.
+
+### The rules
+
+- **One profile, one Brain.** Every profile (Kids' Room, regular, Pro; profiles come in 1.1) has its own `.neobrain` (822) with its own key. A **child's profile has its own, separate Brain**: it never mixes with an adult's Brain and holds only what a child's level needs (hints, level per subject, 820).
+- **Sharing only with explicit consent.** Nothing goes from one Brain to another by itself. Sharing goes only through **BBBS, chat or Hive**, after a dialog that shows exactly which entries go, to whom, and whether once or always; the receiver also accepts. In Kids' Room an adult confirms as well, the same way as the camera permissions (743). Every share is in the Caretaker log and can be withdrawn.
+- **Backup and transfer under the same rule.** A profile's Brain can be exported and imported, whole or in chosen parts; importing into another profile or on another person's computer asks for consent on both sides.
+- **Per-program options.** Clicking the Brain entry inside a program opens **that program's options**: what the Brain learned there, each item with *Undo* and *Forget*, and a switch *Learn in this program*.
+- **The Brain never changes program code.** It learns settings, templates, words and suggestions, all stored in the profile and all undoable. **Self-modification is not planned**: no program rewrites itself, no code is generated into the system.
+
+### Steps
+
+| Step | What | Version | Estimate | Inspired by |
+|---|---|---|---|---|
+| 895 | **Profile Brain**: one `.neobrain` per profile, a child's profile with its own separate Brain; sharing chosen entries only with explicit consent through BBBS, chat or Hive (sender and receiver confirm, an adult too in Kids' Room), log in Caretaker, withdraw at any time; Settings › Brain › Sharing (pull-down Settings › Brain), Neo DOS `BRAIN SHARE` | 1.1 (with profiles) | 1.5 pm | Multiple Users (Apple, Mac OS 9, 1999); Screen Time (Apple, iOS 12, 2018) |
+| 896 | **Brain backup and transfer**: export and import of one profile's Brain (whole or chosen parts) to a stick, Syncthing or another Neo, encrypted as in 822; Time Traveller backups keep it encrypted; import into another profile asks both sides; Settings › Brain › Back up and move, Neo DOS `BRAIN EXPORT`, `BRAIN IMPORT` | 1.1 | 1 pm | Time Machine (Apple, Mac OS X 10.5, 2007); right to data portability (GDPR article 20, EU, 2016) |
+| 897 | **Brain options in every program**: a *Brain…* item in each program's menu (Neo Kit gives it to third-party programs too) opens that program's options: what was learned (settings, templates, words, shortcuts), each with *Undo* and *Forget*, a switch *Learn in this program*; the Brain never changes code; Neo DOS `BRAIN SHOW <program>`, `BRAIN UNDO <program>` | 1.1 | 2 pm | Workbench ToolTypes (Commodore, Amiga, 1985); Siri Suggestions per app "Learn from this app" (Apple, iOS 12, 2018, to be checked) |
+
+Together **4.5 pm**, all 1.1. Serbian angle: the consent dialog and the per-program page in plain Serbian, Latin and Cyrillic; a family on one computer (parents and children) is the first example in Help.
 
 Phone sources: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect for iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).

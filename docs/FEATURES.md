@@ -497,6 +497,7 @@ Motto: **"Learns with you, not for you."** The Brain is local memory and rules, 
 
 - **1.0**: DreamCatcher Notes instead of the Notes widget, Win+D from anywhere (step 821).
 - **1.1**: the Brain and the *What I know about you* page (816), "Neo, do" with a plan before execution (817), "Show me how" (818), Conversation and Worksheets (819), "You first" help ladder (820), encrypted Brain state (822), sync with Android, iPhone, Windows, Linux and macOS over open protocols (823), Move to a new phone (824), NeoGenie (825), IFF and Neo objects with links (826, 827), `neo-newton.library` (829), motto and SDK (830, 831).
+- **1.1, added 18 December 2026**: every profile has its own Brain, a child's profile a separate one, shared only with explicit consent through BBBS, chat or Hive (895); Brain backup and transfer under the same rule (896); a *Brain…* item in every program opens its options with what was learned and *Undo*; the Brain never changes program code, self-modification is not planned (897). Promo line: *"Your Brain, your profile. Shared only when you say so."*
 - **1.2**: NeoGenie with free description (825) and a datatype that draws itself in 2.5D and 3D (828), in synergy with the Room and Space (789 to 805).
 
 ## 4. Performance on today's hardware (estimate)
