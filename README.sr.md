@@ -165,6 +165,19 @@ Vlasnik ju je usvojio 18. decembra 2026, uz tri parole za promociju i tri način
 - Raste sa **tobom**: dečji, običan i pro profil (verzija 1.1), svaki sa svojim podešavanjima i dokumentima; Mozak uči tvoje navike na tvom računaru ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)); programi dobijaju nove režime umesto da se menjaju novim aplikacijama.
 - Raste sa **tvojim računarom**: isti sistem od Raspberry Pi 5 ili starijeg PC-ja do radne stanice, a noviji hardver koristi kad ga ima (*Retro, ali spreman za budućnost*).
 
+### Lako na vrhu, snaga ispod
+
+Vlasnik ju je usvojio 23. decembra 2026. kao pravilo za svaku funkciju od sada (*„Ease of use, power is beneath”*).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **Lako na vrhu, snaga ispod.** | **Easy on top, power underneath.** |
+| Duže | **Lako za svakoga na prvi pogled. Sva snaga klik dublje.** | **Easy for everyone at first sight. All the power one click deeper.** |
+
+- **Na vrhu**: svaka funkcija ima jedan jednostavan ulaz: tri izgleda za izbor, jedno dugme *Popravi računar*, jedno polje za pretragu, rezervna kopija koja je sama uključena, jedan tih savet Mozga, igre i videi koji počinju odmah, tri do pet izbora na strani Prefs-a.
+- **Ispod**, nad istim podacima: Theme Central, Prva pomoć, filteri pretrage i Pametne fioke, svako podešavanje rezervne kopije, svako pravilo Mozga čitljivo i izmenljivo, NeoFilm Pro, *Prikaži stručne opcije*, svako podešavanje kao tekst fajl u `ENVARC:`, Neo DOS i Neo BASIC.
+- Ništa se ne pretvara i ne gubi kad odeš dublje i vratiš se. Koraci 1211 do 1217 u [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md#verzije-10-i-11-lako-na-vrhu-snaga-ispod-koraci-1211-do-1217); kako to pokazuju pomoć i tutorijali: [docs/HELP.sr.md](docs/HELP.sr.md#lako-na-vrhu-snaga-ispod).
+
 ## Pregledač
 
 Program koji se najčešće otvara dobija svoj pregled: **[docs/BROWSER.sr.md](docs/BROWSER.sr.md)**. Parole: *Kraj ratova pregledača* (*End of Web Wars*) · *Mirno pregledanje, tvoja pravila.*

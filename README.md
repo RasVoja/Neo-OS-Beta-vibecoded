@@ -165,6 +165,19 @@ Adopted by the owner on 18 December 2026, next to the three lines for promotion 
 - It grows with **you**: the kid, normal and pro profiles (version 1.1), each with its own settings and documents; the Brain learns your habits on your computer ([docs/BRAIN.md](docs/BRAIN.md)); programs get new modes instead of being swapped for new apps.
 - It grows with **your computer**: the same system from a Raspberry Pi 5 or an older PC to a workstation, using newer hardware when it is there (*Retro but future ready*).
 
+### Easy on top, power underneath
+
+Adopted by the owner on 23 December 2026 as a rule for every feature from now on (*"Ease of use, power is beneath."*).
+
+| | English | Srpski |
+| --- | --- | --- |
+| Slogan | **Easy on top, power underneath.** | **Lako na vrhu, snaga ispod.** |
+| Longer | **Easy for everyone at first sight. All the power one click deeper.** | **Lako za svakoga na prvi pogled. Sva snaga klik dublje.** |
+
+- **On top**: every feature has one simple way in: three looks to pick from, one *Fix my computer* button, one search box, backup that is on by itself, one quiet hint from the Brain, games and videos that start at once, three to five choices on a Prefs page.
+- **Underneath**, on the same data: Theme Central, First Aid, search filters and Smart drawers, every backup setting, every Brain rule readable and editable, NeoFilm Pro, *Show expert options*, every setting as an `ENVARC:` text file, Neo DOS and Neo BASIC.
+- Nothing is converted or lost when you go deeper and come back. Steps 1211 to 1217 in [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md#versions-10-and-11-easy-on-top-power-underneath-steps-1211-to-1217); how help and tutorials show it: [docs/HELP.md](docs/HELP.md#easy-on-top-power-underneath).
+
 ## The Browser
 
 The program people open most gets its own overview: **[docs/BROWSER.md](docs/BROWSER.md)**. Slogans: *End of Web Wars* · *Calm browsing, your rules.*
