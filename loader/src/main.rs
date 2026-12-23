@@ -386,7 +386,7 @@ pub struct Entry {
 
 /// The Neo entries, always there (the words are what `\boot\default.txt`
 /// may name).
-const NEO_ENTRIES: [Entry; 4] = [
+const NEO_ENTRIES: [Entry; 5] = [
     Entry {
         label: "Neo Boing Platinum OS Lite",
         sr: "Neo Boing Platinum OS Lite (radni sto)",
@@ -406,6 +406,13 @@ const NEO_ENTRIES: [Entry; 4] = [
         label: "Neo, restart through the BIOS (if the warm restart freezes)",
         sr: "Neo, restart kroz BIOS (ako se topli restart zamrzne)",
         choice: Choice::Neo("neo.shell neo.restart=bios"),
+    },
+    // Step 503 (the rest): the Minimum profile, as on the ISO's GRUB menu,
+    // now on an installed disk too: no effects, the safe level (LEVEL).
+    Entry {
+        label: "Neo, Minimum profile (when a start goes wrong)",
+        sr: "Neo, profil Minimum (kad start ne uspe)",
+        choice: Choice::Neo("neo.shell neo.level=min"),
     },
 ];
 

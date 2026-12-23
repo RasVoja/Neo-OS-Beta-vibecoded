@@ -33,7 +33,99 @@ impl neo_basic::Host for DosHost<'_> {
         crate::libapis::lux(self.shell, self.hist, words);
         0
     }
+
+    /// BEEP (step 264): a soft square tone through kernel call 40 (24 kHz
+    /// mono, HD Audio or USB sound).
+    fn beep(&mut self, ms: i64, hz: i64) {
+        let clip = unsafe { &mut *core::ptr::addr_of_mut!(TONE) };
+        let n = (24 * ms as usize).min(clip.len() / 2);
+        let half = (12_000 / hz.max(1)) as usize;
+        for k in 0..n {
+            // Square wave at a quarter of full scale, with 5 ms edges.
+            let edge = (k.min(n - k) as i32 * 4000 / 120).min(4000) as i16;
+            let v: i16 = if (k / half.max(1)) % 2 == 0 { edge } else { -edge };
+            clip[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+        }
+        let _ = neo_rt::hardware(crate::KEYBOARD, 40, &mut clip[..2 * n]);
+    }
+
+    /// OPEN #n (step 260): a channel is a 4 KB buffer; a read loads the
+    /// file, a write keeps it until CLOSE.
+    fn open(&mut self, ch: usize, path: &str, mode: u8) -> bool {
+        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
+        c.len = 0;
+        c.at = 0;
+        c.mode = mode;
+        let k = path.len().min(c.path.len());
+        c.path[..k].copy_from_slice(&path.as_bytes()[..k]);
+        c.plen = k;
+        if mode != 1 {
+            match self.shell.read_all(path, &mut c.buf) {
+                Some(n) => c.len = n,
+                None if mode == 2 => {}
+                None => return false,
+            }
+        } else if self.shell.resolve(path).is_none() {
+            return false;
+        }
+        c.open = true;
+        true
+    }
+
+    fn write(&mut self, ch: usize, text: &str) -> bool {
+        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
+        if !c.open || c.mode == 0 {
+            return false;
+        }
+        let k = text.len().min(c.buf.len() - c.len);
+        c.buf[c.len..c.len + k].copy_from_slice(&text.as_bytes()[..k]);
+        c.len += k;
+        k == text.len()
+    }
+
+    fn read_line(&mut self, ch: usize, buf: &mut [u8]) -> Option<usize> {
+        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
+        if !c.open || c.at >= c.len {
+            return None;
+        }
+        let rest = &c.buf[c.at..c.len];
+        let line = rest.iter().position(|&b| b == b'\n').unwrap_or(rest.len());
+        c.at += line + 1;
+        let mut n = line.min(buf.len());
+        if n > 0 && rest[n - 1] == b'\r' {
+            n -= 1;
+        }
+        buf[..n].copy_from_slice(&rest[..n]);
+        Some(n)
+    }
+
+    fn close(&mut self, ch: usize) {
+        let c = unsafe { &mut (*core::ptr::addr_of_mut!(CHAN))[ch % CH] };
+        if c.open && c.mode != 0 {
+            let path = core::str::from_utf8(&c.path[..c.plen]).unwrap_or("");
+            self.shell.put(path, &c.buf[..c.len]);
+        }
+        c.open = false;
+    }
 }
+
+/// BEEP's tone: one second at 24 kHz.
+static mut TONE: [u8; 48_000] = [0; 48_000];
+
+/// Channels #1 to #8 share four buffers (#n and #n+4 are one: a program
+/// keeps at most four open at once).
+const CH: usize = 4;
+struct Chan {
+    open: bool,
+    mode: u8,
+    path: [u8; 80],
+    plen: usize,
+    buf: [u8; 4096],
+    len: usize,
+    at: usize,
+}
+const NO_CHAN: Chan = Chan { open: false, mode: 0, path: [0; 80], plen: 0, buf: [0; 4096], len: 0, at: 0 };
+static mut CHAN: [Chan; CH] = [NO_CHAN; CH];
 
 static mut PROGRAM: [u8; 8192] = [0; 8192];
 
@@ -47,6 +139,12 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
                 "Neo BASIC (neo-basic.library): BASIC <file> runs a program, BASIC <statements> one line. Example: BASIC FOR I=1 TO 3: PRINT I: NEXT"
             )
         );
+        return;
+    }
+    // RENUM <file> [start] [step] (step 265): the program numbered anew.
+    let mut words = arg.split_whitespace();
+    if words.next().is_some_and(|w| w.eq_ignore_ascii_case("renum")) {
+        renum(shell, words.next().unwrap_or(""), words.next(), words.next());
         return;
     }
     // A file when the word names one, otherwise the line itself.
@@ -81,3 +179,46 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
         println!("Neo BASIC: {} ({} {})", tr(e.serbian(), e.what), tr("red", "line"), e.line);
     }
 }
+
+/// BASIC RENUM <file> [start] [step] (step 265): line numbers anew, the
+/// jumps changed with them; the old program stays as <file>.old.
+fn renum(shell: &mut Shell, file: &str, start: Option<&str>, step: Option<&str>) {
+    if file.is_empty() {
+        println!("BASIC RENUM <file> [start] [step]  (10 10)");
+        return;
+    }
+    let start = start.and_then(|v| v.parse().ok()).unwrap_or(10u32);
+    let step = step.and_then(|v| v.parse().ok()).unwrap_or(10u32).max(1);
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(PROGRAM) };
+    let Some(n) = shell.read_all(file, buf) else {
+        crate::no_file(file);
+        return;
+    };
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(RENUM_OUT) };
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    match neo_basic::renum(text, start, step, out) {
+        Ok(m) => {
+            let mut old = crate::Txt::new();
+            old.push(file);
+            old.push(".old");
+            shell.put(old.as_str(), &buf[..n]);
+            if shell.put(file, &out[..m]) {
+                let lines = out[..m].iter().filter(|&&b| b == b'\n').count();
+                println!(
+                    "{} {} ({} {}, {} {}; {} {}.old)",
+                    tr("Prenumerisano:", "Renumbered:"),
+                    file,
+                    lines,
+                    tr("redova", "lines"),
+                    start,
+                    step,
+                    tr("staro je u", "the old one is"),
+                    file
+                );
+            }
+        }
+        Err(e) => println!("BASIC RENUM: {}", e),
+    }
+}
+
+static mut RENUM_OUT: [u8; 8192] = [0; 8192];

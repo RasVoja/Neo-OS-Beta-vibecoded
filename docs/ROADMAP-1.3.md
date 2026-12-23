@@ -25,7 +25,8 @@ The owner asked (23 December 2026): *"Prepare plan for 1.3 (reserve steps)."* Th
 | Added under that table: 794, 799, 800, 803, 804 (15.5), 838, 839 and 846 (6), 873 (1.5), 892 and 893 (4) | 27 pm |
 | Brain uses of steps 901 to 918 for 1.2 (open PR #275) | 7 pm |
 | Agreed items without a step (live language switching, Neo Studio, Neo Revive, ReactOS box, Lite on phones, export to Android and iOS, Gecko and Chromium, Steam entry) | 64 to 131 pm |
-| **1.2 in all** | **about 175 to 245 pm**, just under the 250 pm line |
+| Menus from the Amiga world, steps 950 and 951 (23 December 2026, [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)) | 3.25 pm |
+| **1.2 in all** | **about 178.25 to 248.25 pm**, just under the 250 pm line |
 
 So 1.2 is close to full. From now on a large new feature (more than about 5 pm) goes to 1.3; small ones may still go to 1.2 while it stays under the line.
 
@@ -106,15 +107,31 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 
 Items moved from 1.2 if 1.2 overflows (Neo Studio, Lite on phones, export to Android and iOS) no longer have kept numbers; they get the next free numbers when the owner says so.
 
+## Theme 3: menus from the Amiga world (steps 953 to 959)
+
+The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 952 goes to 1.0"*): 952 is in 1.0, 950 and 951 in 1.2, and these seven in 1.3. Full rows, *Inspired by* and the Serbian angle are in [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md), section 5.
+
+| Step | What | About |
+| --- | --- | --- |
+| 953 | Menus by keyboard (Win+Right Alt), plain-menu bypass key | 0.75 pm |
+| 954 | Richer items: submenus that fill when opened, programs add entries, icons, multi-select, exclusive groups, hints | 1.5 pm |
+| 955 | Shadowed menus, 1 to 10 px and 1 to 100 %, by Effects profile | 1 pm |
+| 956 | Custom menus, the look: style per look, separators, delay, background, animation, Prefs in two columns | 1.5 pm |
+| 957 | Bar and menu bar hide after a time without use, back on mouse-over or Win | 1.5 pm |
+| 958 | See-through bars instead of hiding | 0.75 pm |
+| 959 | Focus mode in programs (Win+Shift+F) | 1 pm |
+| | **Theme 3 in all** | **8 pm** |
+
 ## Size of 1.3
 
 | Part | About |
 | --- | --- |
 | Theme 1: game tools and the first batch, steps 924 to 940 | 23.25 pm |
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
+| Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
-| **1.3 in all** | **about 90.75 pm** (about 1.6 % of 1.0); 135.75 to 180.75 pm if the three items move from 1.2 |
+| **1.3 in all** | **about 98.75 pm** (about 1.8 % of 1.0); 143.75 to 188.75 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 972** (950 to 959 are in PR #280).
+**Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

@@ -1613,7 +1613,8 @@ fn look_box_at() -> Rect {
 /// screens* switch them.
 static GOODBYE_ON: AtomicBool = AtomicBool::new(true);
 /// The goodbye screen shown now: 0 none, 1 "Dijana is sad to see you go",
-/// 2 "Good night".
+/// 2 "Good night", 3 Dijana's welcome (step 899, at the desk's start and
+/// after the lock opens), 4 "Logging off" (step 900, Neo DOS `LOGOFF`).
 static GOODBYE: AtomicU64 = AtomicU64::new(0);
 /// The RESET question's *Laku noć* button was pressed: good night, at any
 /// hour.
@@ -1650,11 +1651,16 @@ fn goodbye(s: &Screen) {
         s.frame(px + k, py + k, pw - 2 * k, ph - 2 * k, pal().line);
     }
     s.rect(px + 2, py + ph - 8, pw - 4, 6, pal().accent);
-    // Dijana curled up, asleep, four times her size.
-    let f = &dijana::FRAMES[dijana::SLEEP.0];
+    // Dijana curled up, asleep, three times her size; awake to say hello.
+    let f = &dijana::FRAMES[if kind == 3 { dijana::IDLE.0 } else { dijana::SLEEP.0 }];
     s.sprite((w - dijana::W * 3) / 2, py + 24, f, dijana::W, &dijana::PALETTE, 3);
     let cyr = LOOK.load(Ordering::Relaxed) == SRBIJA_LOOK;
+    let hour = time().map_or(12, |t| t.0);
     let (sr, en) = match (kind, cyr) {
+        (3, false) => (greeting(hour).0, greeting(hour).1),
+        (3, true) => (greeting_cyr(hour), greeting(hour).1),
+        (4, false) => ("Odjavljuješ se. Vidimo se!", "Logging off. See you soon!"),
+        (4, true) => ("Одјављујеш се. Видимо се!", "Logging off. See you soon!"),
         (2, false) => ("Laku noć", "Good night"),
         (2, true) => ("Лаку ноћ", "Good night"),
         (_, false) => ("Dijani je žao što odlaziš", "Dijana is sad to see you go"),
@@ -1669,6 +1675,26 @@ fn goodbye(s: &Screen) {
     line("Bilo koji taster preskače · Any key skips", py + 262, 1, pal().muted);
 }
 
+/// Dijana's welcome by the PC's clock (step 899): morning to 12, day to
+/// 18, evening after; Serbian first, English under it.
+/// Inspired by: the Windows XP Welcome screen (Microsoft, 2001) and the
+/// Amiga Workbench "Welcome" requester of Kickstart 1.x (Commodore, 1985).
+fn greeting(hour: i32) -> (&'static str, &'static str) {
+    match hour {
+        5..=11 => ("Dobro jutro! Dijana te čeka.", "Good morning! Dijana is waiting."),
+        12..=17 => ("Dobar dan! Dijana te čeka.", "Good day! Dijana is waiting."),
+        _ => ("Dobro veče! Dijana te čeka.", "Good evening! Dijana is waiting."),
+    }
+}
+
+fn greeting_cyr(hour: i32) -> &'static str {
+    match hour {
+        5..=11 => "Добро јутро! Дијана те чека.",
+        12..=17 => "Добар дан! Дијана те чека.",
+        _ => "Добро вече! Дијана те чека.",
+    }
+}
+
 /// The lock screen (step 768): the kernel says locked (1), the dots typed
 /// (2 | n << 8), a wrong PIN (3 | tries << 8), waiting (4 | s << 8) or
 /// open (0) as a desk key with code 0x1D; every key while it is up is
@@ -1681,11 +1707,19 @@ static LOCK_DOTS: AtomicU64 = AtomicU64::new(0);
 static LOCK_TRIES: AtomicU64 = AtomicU64::new(0);
 static LOCK_WAIT: AtomicU64 = AtomicU64::new(0);
 
+/// The lock opened: show Dijana's welcome once (step 899).
+static WELCOME_AGAIN: AtomicBool = AtomicBool::new(false);
+
 /// The kernel's lock messages (step 768). True when the screen changes.
 fn lock_message(a1: u64) -> bool {
     let n = a1 >> 8;
     match a1 & 0xFF {
         0 => {
+            // Back from the lock (or a log off, step 900): Dijana says
+            // hello again (step 899), when goodbye screens are on.
+            if LOCK_ON.load(Ordering::Relaxed) && GOODBYE_ON.load(Ordering::Relaxed) {
+                WELCOME_AGAIN.store(true, Ordering::Relaxed);
+            }
             LOCK_ON.store(false, Ordering::Relaxed);
             LOCK_NOTE.store(0, Ordering::Relaxed);
             LOCK_DOTS.store(0, Ordering::Relaxed);
@@ -2269,6 +2303,8 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("prefs advanced", ("Napredna podešavanja", "Advanced Prefs")),
             MAct::Neo(RESTART_ITEM),
             MAct::Neo(RESTART_ITEM + 1),
+            // Step 900: log off (the log off screen, then the lock).
+            MAct::Dos("logoff", ("Odjavi se…", "Log off…")),
         ],
     ),
     (("Prozor", "Window"), &[MAct::Win(0), MAct::Win(1), MAct::Win(2), MAct::Win(4), MAct::Win(3)]),
@@ -2333,6 +2369,18 @@ const MBAR: [((&str, &str), &[MAct]); 4] = [
             MAct::Dos("clean", ("Domar › Čišćenje (CLEAN)", "Caretaker › Cleaning (CLEAN)")),
             MAct::Dos("tasks groups", ("Domar › Grupe zadataka", "Caretaker › Task groups")),
             MAct::Dos("zen", ("Neo Zen", "Neo Zen")),
+            // Round 6: clips, disc images as CD0:, testing with notes,
+            // where screen pictures go.
+            MAct::Dos("clips", ("Isečci (CLIPS)", "Clips (CLIPS)")),
+            MAct::Dos("disc mount", ("Slika diska kao CD0:", "Disc image as CD0:")),
+            MAct::Dos("tester go", ("Testerski sto › Kreni", "Tester's desk › Go")),
+            MAct::Dos("tester export", ("Testerski sto › Izvoz na USB (TXT)", "Tester's desk › Export to USB (TXT)")),
+            MAct::Dos("grab to", ("Snimak ekrana › Gde (Win+Shift+P)", "Screen picture › Where (Win+Shift+P)")),
+            MAct::Dos("calendar", ("Kalendar i praznici", "Calendar and holidays")),
+            MAct::Dos("energy", ("Meter › Energija (W)", "Meter › Energy (W)")),
+            MAct::Dos("offline", ("Dan bez mreže", "Offline day")),
+            MAct::Dos("spell list", ("Pravopis (česte greške)", "Spelling (common mistakes)")),
+            MAct::Dos("sheet", ("Tablica (CSV sa formulama)", "Sheet (CSV with formulas)")),
         ],
     ),
     (
@@ -4306,11 +4354,13 @@ fn welcome(s: &Screen, (x, y): (i32, i32)) {
     s.sprite(x + 20, y + 52, &dijana::FRAMES[0], dijana::W, &dijana::PALETTE, 1);
     s.text(x + 96, y + 50, "Neo Boing", 2, pal().accent);
     s.text(x + 96, y + 78, "Platinum OS Lite", 2, pal().accent);
-    s.text(x + 24, y + 124, "Zdravo! Ovo je prvi prozor Neo-a.", 1, pal().ink);
-    s.text(x + 24, y + 144, "Nacrtao ga je program u korisničkom", 1, pal().ink);
-    s.text(x + 24, y + 164, "režimu, a ne jezgro.", 1, pal().ink);
-    s.text(x + 24, y + 194, "Hello! This is Neo's first window, drawn", 1, pal().muted);
-    s.text(x + 24, y + 214, "by a program in user mode, not the kernel.", 1, pal().muted);
+    // Step 899 (the owner, 18.12.2026): Dijana says hello and how to
+    // start, no more words about who drew the window.
+    s.text(x + 24, y + 124, "Zdravo! Ja sam Dijana, tvoja Neo drugarica.", 1, pal().ink);
+    s.text(x + 24, y + 144, "Win taster: meni · F1: pomoć · Win+Shift+P: slika", 1, pal().ink);
+    s.text(x + 24, y + 164, "Testiraš? U Neo DOS-u: TESTER KRENI", 1, pal().ink);
+    s.text(x + 24, y + 194, "Hi! I am Dijana, your Neo companion.", 1, pal().muted);
+    s.text(x + 24, y + 214, "Win key: menu · F1: help · Win+Shift+P: picture", 1, pal().muted);
     s.rect(x + 24, y + 236, 120, 2, pal().amber);
 }
 
@@ -5875,9 +5925,16 @@ fn neo_main() -> i64 {
                 }
                 neo_rt::GOODBYE => match m.a0 {
                     0 | 1 => GOODBYE_ON.store(m.a0 == 1, Ordering::Relaxed),
-                    // GOODBYE TEST: two seconds now, the desk stays.
+                    // GOODBYE TEST: two seconds now, the desk stays; 4 is
+                    // the welcome (step 899), 5 the log off (step 900).
                     kind => {
-                        GOODBYE.store(if kind == 3 { 2 } else { 1 }, Ordering::Relaxed);
+                        let show = match kind {
+                            3 => 2,
+                            4 => 3,
+                            5 => 4,
+                            _ => 1,
+                        };
+                        GOODBYE.store(show, Ordering::Relaxed);
                         goodbye_preview = Some(GOODBYE_MS);
                         add(full_at());
                     }
@@ -5903,6 +5960,22 @@ fn neo_main() -> i64 {
                         add(r);
                     }
                     dog.say("Napiši belešku i Enter.", "Type the note and press Enter.");
+                    add(union(dog_at(), bubble_at()));
+                }
+                // Win+Shift+P and Win+Shift+R: where the picture or take went.
+                neo_rt::DESK_KEY if m.a0 == 0x1B => {
+                    let (to, what) = (m.a1 & 3, m.a1 >> 2 & 3);
+                    let (sr, en) = match (what, to) {
+                        (3, _) => ("Snimak nije uspeo (GRAB kaže zašto).", "The grab failed (GRAB says why)."),
+                        (2, _) => ("Snimanje ekrana je stalo.", "Screen recording stopped."),
+                        (1, 2) => ("Snimam ekran na stik, 60 s.", "Recording the screen to the stick, 60 s."),
+                        (1, 1) => ("Snimam ekran na disk, 60 s.", "Recording the screen to the disk, 60 s."),
+                        (1, _) => ("Snimam ekran u TEMP:, 60 s.", "Recording the screen into TEMP:, 60 s."),
+                        (_, 2) => ("Slika ekrana je na stiku (USB0:t/).", "The picture is on the stick (USB0:t/)."),
+                        (_, 1) => ("Slika ekrana je na disku (DH0:t/).", "The picture is on the disk (DH0:t/)."),
+                        _ => ("Slika ekrana je u TEMP:.", "The picture is in TEMP:."),
+                    };
+                    dog.say(sr, en);
                     add(union(dog_at(), bubble_at()));
                 }
                 // The lock screen (step 768): the kernel's messages.
@@ -7087,6 +7160,11 @@ fn neo_main() -> i64 {
             let step = effects::wheel_step(left);
             let _ = neo_rt::try_send(port, neo_rt::EVENT_WHEEL, step as u64, neo_rt::WHEEL_IN_LINES);
             wheel = (left != step).then_some((port, left - step));
+        }
+        if WELCOME_AGAIN.swap(false, Ordering::Relaxed) {
+            GOODBYE.store(3, Ordering::Relaxed);
+            goodbye_preview = Some(GOODBYE_MS);
+            add(full_at());
         }
         if let Some(left) = goodbye_preview {
             if left <= 0 {
