@@ -53,7 +53,7 @@ The phone itself: Sagem Wireless with Puma, a proprietary Sagem system on ARM, 2
 
 ## 3. What Neo already has and what would add it
 
-Step numbers marked **P** are proposals only. If adopted, they get the next free numbers at that time (972-986 are claimed by open PRs #281 and #282, so the first free number is to be confirmed, probably 987 or later).
+Step numbers marked **P** are proposals only. If adopted, they get the next free numbers at that time (972-990 are taken by PRs #281 and #282, so the first free number is probably 991; to be confirmed at adoption).
 
 | # | In Neo today | Verdict | What would add it | Version, estimate |
 |---|---|---|---|---|

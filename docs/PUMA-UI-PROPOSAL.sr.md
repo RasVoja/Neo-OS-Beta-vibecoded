@@ -53,7 +53,7 @@ Sam telefon: Sagem Wireless sa Pumom, Sagemov zatvoreni sistem na ARM-u, 2,8" QV
 
 ## 3. Šta Neo već ima i šta bi ga dodalo
 
-Brojevi koraka sa oznakom **P** su samo predlozi. Ako se usvoje, dobijaju sledeće slobodne brojeve u tom trenutku (972-986 drže otvoreni PR-ovi #281 i #282, pa prvi slobodan broj treba potvrditi, verovatno 987 ili kasnije).
+Brojevi koraka sa oznakom **P** su samo predlozi. Ako se usvoje, dobijaju sledeće slobodne brojeve u tom trenutku (972-990 drže PR-ovi #281 i #282, pa je prvi slobodan broj verovatno 991; potvrđuje se pri usvajanju).
 
 | # | U Neou danas | Ocena | Šta bi ga dodalo | Verzija, procena |
 |---|---|---|---|---|
