@@ -253,6 +253,29 @@ The owner asked (4 and 10 December 2026): Wi-Fi and LAN drivers are a must, firs
 
 Serbian angle: the Wi-Fi box and the Bluetooth panel speak Serbian Latin and Cyrillic from the first day; fonts with the proper Serbian italic б, г, д, п, т; Dijana's line when the network is back: *"We have a network!"*. LAN and Wi-Fi come before the board specification review (owner's rule of 4 December 2026).
 
+### Version 1.0: simple, quick programs in the Puma Phone way (steps 991 to 1000)
+
+The owner decided (23 December 2026): *"Build it into 1.0."* Documentation only, nothing is coded. Details, sources, what was and was not verified, and the Serbian angle of each item: [PUMA-UI-PROPOSAL.md](PUMA-UI-PROPOSAL.md). Eight steps go into 1.0. Two steps cannot come before the desk mode they live in, so they stay with it: the Room's three walls (999) with the Room (798, 1.1) and the Space carousel (1000) with Space (800, 1.2). Every step has a GUI entry with graphical output, a Neo DOS command and a Neo BASIC statement.
+
+| Step | Work | Where (GUI, Neo DOS, Neo BASIC) | Inspired by (platform, year) | About | Version |
+| --- | --- | --- | --- | --- | --- |
+| 991 | **Quick panel**: Wi-Fi, Bluetooth, sound and mute, Do not disturb, look, language, Cyrillic/Latin, effects, one energy line (579) | A small button next to the Bar's clock (a click on the clock keeps showing the date), Win+A, a pull from the top edge on touch; `QUICK`, `QUICK wifi off`; `QUICK "mute", 1` | Puma Phone status tab (Sagem and Puma, 2010); Android quick settings (Google, 2012) | 1 pm | 1.0 |
+| 992 | **Settings corner**: every Neo Kit window has a small gear tab bottom right; it unfolds that program's settings in place (*More…* of 789), no new window | Gear tab, Win+, (comma), View › *Settings of this program*; `PREFS HERE`, `PREFS program/name`; `PREFS "here"` | Puma Phone settings corner (2010); AmigaOS Prefs (1985) | 0.5 pm | 1.0 (with 790) |
+| 993 | **Three pages**: desk preset *Work · Favourites · Play*, Favourites in the middle, start lands there; Kids profile default | Neo menu › Desks › *Three pages*; Win+Left/Right, three fingers (693); `DESK PAGES 3`; `DESKPAGE 2` | Puma Phone Sport · Favourites · Lifestyle (2010) | 1 pm | 1.0 |
+| 994 | **Favourites page**: at most 8 large program tiles, no folders, edited by drag | Favourites page, right-click › *Add to Favourites*; `FAVS ADD Gramophone`; `FAV ADD "Gramophone"` | Puma Phone favourites (2010); Pločice faces ([WIDGETS.md](WIDGETS.md)) | 0.5 pm | 1.0 |
+| 995 | **"One job" layout** in Neo Kit: one large heading, one main button, large type; used by wizards (852), the Energy page, first start (899), Kids | Neo Kit layout class `OneJob`; Settings › Look › *Large and simple*; `LOOK ONEJOB on`; `WINDOW ONEJOB` | Puma Phone ad cards (2010); Windows Phone 7 Metro (Microsoft, 2010) | 1.5 pm | 1.0 |
+| 996 | **Analogue gadgets** in Neo Kit: dial, gauge, VU meter, flip counter; Clock (stopwatch, timer), Meter, Gramophone, Energy page use them | Clock › View › *Analogue*; Meter › *Gauges*; `CLOCK ANALOG`; `GAUGE x, y, value` | Puma Phone stopwatch and compass (2010); 1980s hi-fi VU meters | 1 pm | 1.0 |
+| 997 | **Neo pictograms**: our own drawn set in FONTS: with SR and EN names, for Talk, Letter, Notes and Neo BASIC | Talk and Letter › *Pictogram* button; Notes › Insert; `PICTO LIST`; `PICTO "kafa"` | Puma Phone pictogram language (2010) | 1.5 pm | 1.0 |
+| 998 | **"Starke" look**: one strong colour (red, blue or green) on white or black, bold sans type, flat cards, no glass; no Puma names, logos or pictograms | Neo menu › Look › *Starke*; Win+L goes through it; `SETENV look starke`; `LOOK "starke"` | Puma Phone look (2010) | 1 pm | 1.0 |
+| 999 | **Room: three walls**: left wall Work shelf, the desk Favourites, right wall Play corner; the same keys turn by 90°; Quick panel = light switch and radio on the wall | Room › View › *Three walls*; `ROOM WALL 2`; `ROOMWALL 2` | Magic Cap (General Magic, 1994); Puma Phone pages (2010) | 1 pm | 1.1 (with 798) |
+| 1000 | **Space: carousel** of the three pages; the window you work in stays flat and sharp | Space › View › *Carousel*; `SPACE CAROUSEL`; `CAROUSEL 1` | Puma Phone pages (2010); Compiz cube (Linux, 2006) | 0.5 pm | 1.2 (with 800) |
+| in 579 | **Mood words** for energy and battery (*Full, Happy, Hungry, Eating*), switchable to plain % | Meter › Energy › *Show as words*; `ENERGY WORDS on` | Puma Phone battery words (2010) | +0.25 pm | 1.0 |
+| | **In all** | | | **9.75 pm** (1.0: 8.25, 1.1: 1, 1.2: 0.5) | |
+
+**Size table:** 1.0 grows by **8.25 pm** (991 to 998 and the addition to 579), 1.1 by **1 pm** (999), 1.2 by **0.5 pm** (1000). The size table under *How big are 1.1 and 1.2 next to 1.0* does not include them yet; the percentages barely move.
+
+Next free step: **1001**.
+
 ### Group 6: kept apart, not in the 1.0 count
 
 - **Concept hardware**: Neo 500, 2000 and 4000, NeoPocket, the FPGA chips. A future vision, never a blocker for the OS ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
@@ -946,6 +969,7 @@ Every inspiration that is in the plan, with the steps that use it. Years and aut
 | HP-150, iPhone multitouch, Windows 8 touch | HP, Apple, Microsoft | 1983, 2007, 2012 | 693 | 6 (1.2) |
 | `fortune`, Talking Moose, `SAY` | Unix, Mac, Amiga | 1979, 1986, 1985 | 694 | 6 (1.2) |
 | AmigaOS Exec in assembly, MenuetOS, KolibriOS | Amiga, x86 | 1985, 2000, 2004 | 695 | 6 (1.2) |
+| Puma Phone UI, Android quick settings, Windows Phone 7 Metro, Magic Cap | Sagem/Puma phone, Android, Windows Phone, Magic Cap | 1994 to 2012 | 991 to 1000 | 5 (1.0), 6 (1.1, 1.2) |
 
 ## New: the ICE Look comes early, with a look chooser and its own Restart (steps 148 and 149)
 
