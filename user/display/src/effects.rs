@@ -53,6 +53,13 @@ pub const ALL_EXTRAS: u64 = 0x1F;
 static PROFILE: AtomicU64 = AtomicU64::new(CALM);
 static REDUCED: AtomicBool = AtomicBool::new(false);
 static EXTRAS: AtomicU64 = AtomicU64::new(0);
+/// Step 922: *Animations: More* (bit 9 of Neo DOS's word). Off by
+/// default: Calm keeps only motion that says where something went (a
+/// window into the Bar and back, out of its icon), at most 150 ms, and
+/// nothing decorative (the Meter's lightning stays still).
+/// Inspired by: Neo Zen line 9 *Quiet by default*; Reduce Motion (Apple,
+/// iOS 7, 2013); Dieter Rams, *Less, but better* (1980s).
+static MORE: AtomicBool = AtomicBool::new(false);
 /// The profile before Win+E switched everything off.
 static BEFORE_OFF: AtomicU64 = AtomicU64::new(CALM);
 
@@ -76,6 +83,7 @@ pub fn set(a0: u64, extras: u64) -> bool {
     let p = (a0 & 0xFF).min(CUSTOM);
     PROFILE.store(p, Ordering::Relaxed);
     REDUCED.store(a0 >> 8 & 1 != 0, Ordering::Relaxed);
+    MORE.store(a0 >> 9 & 1 != 0, Ordering::Relaxed);
     EXTRAS.store(extras & ALL_EXTRAS, Ordering::Relaxed);
     if p != OFF {
         BEFORE_OFF.store(p, Ordering::Relaxed);
@@ -131,6 +139,22 @@ pub fn motion() -> bool {
     profile() != OFF && !REDUCED.load(Ordering::Relaxed)
 }
 
+/// Calm with *Animations: Fewer* (step 922, the default).
+pub fn fewer() -> bool {
+    profile() == CALM && !MORE.load(Ordering::Relaxed)
+}
+
+/// Motion that is only for the eye (the Meter's lightning blinking): not
+/// with Fewer.
+pub fn lively() -> bool {
+    motion() && !fewer()
+}
+
+/// The *more* bit for `set`, as it is now.
+pub fn more_bit() -> u64 {
+    (MORE.load(Ordering::Relaxed) as u64) << 9
+}
+
 /// A Custom extra is on (only in the Custom profile, rule Z2).
 pub fn extra(bit: u64) -> bool {
     profile() == CUSTOM && EXTRAS.load(Ordering::Relaxed) & bit != 0 && !REDUCED.load(Ordering::Relaxed)
@@ -146,6 +170,8 @@ pub fn frames(calm: i32) -> i32 {
     }
     match profile() {
         FULL if class() > 0 => (calm * 3 / 2).min(17),
+        // Step 922: at most 150 ms (7 frames of about 20 ms).
+        CALM if fewer() => calm.min(7),
         _ => calm.min(10),
     }
 }

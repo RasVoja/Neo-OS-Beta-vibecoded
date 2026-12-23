@@ -605,6 +605,30 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4cb. Brzi panel, poništi i ponovi, jedna pretraga, Šta sad?, podešavanja ovog programa, tri strane, sat na listiće i brojčanik, manje animacija, izgled Starke, budžet brzine, sat na Traci po tvojoj zoni, nema više „Lite" (23. decembar 2026, koraci 919, 920, 921, 922, 923, 991, 992, 993, 996, 998)
+
+Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo pogledaj Neo meni › O sistemu: datum builda mora biti 23. decembar 2026 ili kasniji, inače nadogradnja nije stigla na disk. Traje oko 20 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Restartuj i gledaj meni za start (GRUB i Neo loader) | Nijedna stavka ni naslov ne kaže *Lite*; stavke kažu *Neo Boing Platinum OS* |
+| 2 | Klikni malo dugme pored sata na Traci, pa **Win+A** | Brzi panel se otvara i zatvara: Wi-Fi, Bluetooth, zvuk, tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti; klik na sam sat i dalje pokazuje datum |
+| 3 | `QUICK mute on`, `QUICK dnd on`, pa `NOTIFY test` | *Tiho: uključeno*, *Ne uznemiravaj: uključeno*; obaveštenje ne iskače; `QUICK dnd off` ih vraća |
+| 4 | `RENAME RAM:a RAM:b` (prvo napravi `RAM:a` sa `ECHO >RAM:a zdravo`), pa **Win+U** na stolu, pa **Win+R** | Poništi vraća staro ime, ponovi novo; `UNDO LIST` pokazuje korake |
+| 5 | `SETENV SAVE look ice`, pa `UNDO` | Izgled se vraća na prethodni |
+| 6 | **Win+Space**, ukucaj `pristupacnost` (bez kvačica), Enter | `FIND ALL` pokazuje podešavanja Pristupačnosti, temu pomoći i komande; isto sa `приступачност` |
+| 7 | `TYPE RAM:nema`, pa `WHATNOW` i `WHATNOW DO` | Jedna mirna rečenica (*Fajl ne postoji*) i jedna predložena radnja, koju `WHATNOW DO` izvršava |
+| 8 | Otvori Gramofon, desni klik na naslov prozora › *Podešavanja ovog programa*, pa **Win+,** (zarez) | Oba otvaraju podešavanja Gramofona (`PREFS HERE Gramophone`) |
+| 9 | `DESK PAGES 3`, `DESKPAGE 1`, `DESKPAGE 3`, klikni traku strana | Traka *Rad · Omiljeno · Igra* na stolu; strana se menja klikom i komandom; `DESK PAGES 1` je sklanja |
+| 10 | `CLOCK DIGITAL`, `METER GAUGES ON`, otvori Merač | Pločica sata pokazuje sat na listiće; Merač pokazuje brojčanik za procesor; `CLOCK ANALOG` i `METER GAUGES OFF` vraćaju |
+| 11 | `EFFECTS`, `EFFECTS MORE`, otvori i zatvori prozor, `EFFECTS FEWER` | *Animacije: manje* podrazumevano; sa MORE pokret je duži i živahniji; FEWER je miran i kratak |
+| 12 | **Win+L** dok ne dođe izgled *Starke*, ili `SETENV SAVE look starke` | Belo sa jakom crvenom, debela slova, ravno; restart: izgled ostaje |
+| 13 | `TZ Europe/Belgrade`, pogledaj sat na Traci | Traka pokazuje lokalno vreme (zimi sat ispred UTC-a); red sa datumom kaže *(lokalno)* |
+| 14 | `SPEED`, pa `SPEED BUDGET` | Vremena ovog starta (kernel, sto, prompt) pored granica; *u budžetu* ili koje je preko; slika |
+| 15 | `INSTALL GROUPS` | Izbor kaže *Standardno*, nigde *Lite* |
+
+Isto kao spisak: 1) Nijedna stavka ni naslov ne kaže Lite; 2) Brzi panel se otvara i zatvara: Wi-Fi, Bluetooth, zvuk, tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti; 3) Tiho: uključeno, Ne uznemiravaj: uključeno; 4) Poništi vraća staro ime, ponovi novo; 5) Izgled se vraća na prethodni; 6) `FIND ALL` pokazuje podešavanja Pristupačnosti, temu pomoći i komande; 7) Jedna mirna rečenica (Fajl ne postoji) i jedna predložena radnja, koju `WHATNOW DO` izvršava; 8) Oba otvaraju podešavanja Gramofona (`PREFS HERE Gramophone`); 9) Traka Rad · Omiljeno · Igra na stolu; 10) Pločica sata pokazuje sat na listiće; 11) Animacije: manje podrazumevano; 12) Belo sa jakom crvenom, debela slova, ravno; 13) Traka pokazuje lokalno vreme (zimi sat ispred UTC-a); 14) Vremena ovog starta (kernel, sto, prompt) pored granica; 15) Izbor kaže Standardno, nigde Lite.
+
 ## 4bz. USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom, Dijanina dobrodošlica i odjava, kalendar, energija, Dan bez mreže, pravopis, tablica, Neo BASIC (18. decembar 2026, koraci 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 
 Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo uključi USB stik FAT32 ili exFAT: tamo idu rezultati i slike. USB zvuk ploče (Realtek ALC1220-VB na WRX80) ili bilo koje USB slušalice neka budu uključeni kao inače. Traje oko 25 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**

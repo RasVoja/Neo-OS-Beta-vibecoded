@@ -49,7 +49,7 @@ pub struct Look {
 }
 
 /// Every look, in the chooser's order.
-pub const LOOKS: [Look; 8] = [
+pub const LOOKS: [Look; 9] = [
     Look {
         number: 0,
         name: "Neo Silver",
@@ -200,6 +200,28 @@ pub const LOOKS: [Look; 8] = [
         },
         resident: "Dijana",
         progress: ("Crno-bela traka", "Black and white bar"),
+        sounds: "chip",
+    },
+    // Step 998: one strong colour on white, bold and flat, no glass.
+    // Inspired by: the Puma Phone look (Sagem and Puma, 2010); no Puma
+    // names, logos or pictograms.
+    Look {
+        number: 8,
+        name: "Starke",
+        word: "starke",
+        aliases: "starke,strong,jako,jaka",
+        colours: Colours {
+            wall_top: 0xFFFFFF,
+            wall_bottom: 0xEDEDED,
+            window: 0xFFFFFF,
+            page: 0xFFFFFF,
+            ink: 0x111111,
+            muted: 0x4A4A4A,
+            line: 0x111111,
+            accent: 0xD0021B,
+        },
+        resident: "Dijana",
+        progress: ("Puna crvena traka", "A solid red bar"),
         sounds: "chip",
     },
 ];

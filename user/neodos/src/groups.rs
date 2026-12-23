@@ -1,5 +1,5 @@
 //! `INSTALL GROUPS` (step 878): the Installer's screen *What to install*.
-//! Groups of programs with their sizes, and three ways to choose: *Lite*
+//! Groups of programs with their sizes, and three ways to choose: *Standard*
 //! (what a weak PC needs), *Everything*, or *My choice*. The choice is
 //! kept in `ENVARC:installgroups`, the install plan shows it, and the
 //! install guide asks it. Today Neo's own programs are all in *Basics*;
@@ -13,7 +13,7 @@
 use crate::{setenv, tr, var_text};
 use neo_rt::{print, println};
 
-/// (word, Serbian, English, planned size in MB, in Lite, what is in it:
+/// (word, Serbian, English, planned size in MB, in Standard, what is in it:
 /// Serbian, English).
 pub(crate) const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
     (
@@ -59,8 +59,8 @@ pub(crate) const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
         "Retro and Arcade",
         350,
         true,
-        "Arkada, MAME [lite], Amiga i Atari kutije",
-        "Arcade, MAME [lite], Amiga and Atari boxes",
+        "Arkada, MAME, Amiga i Atari kutije",
+        "Arcade, MAME, Amiga and Atari boxes",
     ),
     (
         "music",
@@ -75,7 +75,17 @@ pub(crate) const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
 ];
 
 pub(crate) fn chosen() -> &'static str {
-    var_text("installgroups").unwrap_or("lite")
+    // "lite" was the old word (before 23 December 2026: one OS, no Lite).
+    match var_text("installgroups") {
+        Some(c) if c.eq_ignore_ascii_case("lite") => "standard",
+        Some(c) => c,
+        None => "standard",
+    }
+}
+
+/// The standard choice: the groups marked for it (once called Lite).
+fn standard(choice: &str) -> bool {
+    ["standard", "standardno", "lite", "lajt"].iter().any(|w| choice.eq_ignore_ascii_case(w))
 }
 
 pub(crate) fn is_in(choice: &str, k: usize) -> bool {
@@ -83,7 +93,7 @@ pub(crate) fn is_in(choice: &str, k: usize) -> bool {
     if choice.eq_ignore_ascii_case("all") || choice.eq_ignore_ascii_case("sve") {
         return true;
     }
-    if choice.eq_ignore_ascii_case("lite") {
+    if standard(choice) {
         return g.4;
     }
     // My choice: basics always, then the words given (comma separated).
@@ -116,18 +126,18 @@ pub fn command(arg: &str) {
     if !arg.is_empty() {
         let word = if arg.eq_ignore_ascii_case("sve") || arg.eq_ignore_ascii_case("everything") {
             "all"
-        } else if arg.eq_ignore_ascii_case("lajt") {
-            "lite"
+        } else if standard(arg) {
+            "standard"
         } else {
             arg
         };
-        let mine = !(word.eq_ignore_ascii_case("all") || word.eq_ignore_ascii_case("lite"));
+        let mine = !(word.eq_ignore_ascii_case("all") || standard(word));
         if mine && word.split(',').any(|w| !GROUPS.iter().any(|g| g.0.eq_ignore_ascii_case(w.trim()))) {
             println!(
                 "INSTALL GROUPS: {}",
                 tr(
-                    "LITE, ALL ili grupe sa zarezom (npr. office,music).",
-                    "LITE, ALL or groups with commas (e.g. office,music)."
+                    "STANDARD, ALL ili grupe sa zarezom (npr. office,music).",
+                    "STANDARD, ALL or groups with commas (e.g. office,music)."
                 )
             );
             return;
@@ -152,8 +162,8 @@ pub fn command(arg: &str) {
     }
     let how = if c.eq_ignore_ascii_case("all") {
         tr("Sve", "Everything")
-    } else if c.eq_ignore_ascii_case("lite") {
-        tr("Lite", "Lite")
+    } else if standard(c) {
+        tr("Standardno", "Standard")
     } else {
         tr("Moj izbor", "My choice")
     };
@@ -161,8 +171,8 @@ pub fn command(arg: &str) {
     println!(
         "{}",
         tr(
-            "INSTALL GROUPS LITE | ALL | office,music...  Danas su Neo programi u grupi Osnovno; ostale grupe stižu sa Riznicom (korak 879), veličine su planirane.",
-            "INSTALL GROUPS LITE | ALL | office,music...  Today Neo's programs are in Basics; the other groups come with the Treasury (step 879), the sizes are planned ones."
+            "INSTALL GROUPS STANDARD | ALL | office,music...  Danas su Neo programi u grupi Osnovno; ostale grupe stižu sa Riznicom (korak 879), veličine su planirane.",
+            "INSTALL GROUPS STANDARD | ALL | office,music...  Today Neo's programs are in Basics; the other groups come with the Treasury (step 879), the sizes are planned ones."
         )
     );
 }

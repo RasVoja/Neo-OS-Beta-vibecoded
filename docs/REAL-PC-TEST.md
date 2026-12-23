@@ -605,6 +605,30 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cb. Quick panel, undo and redo, one search, What now?, settings of this program, three pages, flip clock and dial, fewer animations, the Starke look, speed budget, Bar clock in your time zone, no more "Lite" (23 December 2026, steps 919, 920, 921, 922, 923, 991, 992, 993, 996, 998)
+
+Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). First check Neo menu › About: the build date must be 23 December 2026 or later, otherwise the update did not reach the disk. Takes about 20 minutes. **Write your BitLocker recovery key down before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Restart and watch the start menu (GRUB and the Neo loader) | No entry or title says *Lite*; the entries say *Neo Boing Platinum OS* |
+| 2 | Click the small button next to the Bar's clock, then **Win+A** | The Quick panel opens and closes: Wi-Fi, Bluetooth, sound, mute, Do not disturb, look, language, Cyrillic/Latin, effects; a click on the clock itself still shows the date |
+| 3 | `QUICK mute on`, `QUICK dnd on`, then `NOTIFY test` | *Mute: on*, *Do not disturb: on*; the notification does not pop up; `QUICK dnd off` brings them back |
+| 4 | `RENAME RAM:a RAM:b` (make `RAM:a` first with `ECHO >RAM:a hi`), then **Win+U** on the desk, then **Win+R** | Undo gives the old name back, redo the new one; `UNDO LIST` shows the steps |
+| 5 | `SETENV SAVE look ice`, then `UNDO` | The look goes back to the one before |
+| 6 | **Win+Space**, type `pristupacnost` (no diacritics), Enter | `FIND ALL` shows the Accessibility settings, the help topic and the commands; the same with `приступачност` |
+| 7 | `TYPE RAM:nema`, then `WHATNOW` and `WHATNOW DO` | One calm sentence (*The file is not there*) and one suggested action, which `WHATNOW DO` runs |
+| 8 | Open Gramophone, right-click its title bar › *Settings of this program*, then **Win+,** (comma) | Both open the Gramophone settings (`PREFS HERE Gramophone`) |
+| 9 | `DESK PAGES 3`, `DESKPAGE 1`, `DESKPAGE 3`, click the page strip | A strip *Work · Favourites · Play* on the desk; the page changes with a click and the command; `DESK PAGES 1` takes it away |
+| 10 | `CLOCK DIGITAL`, `METER GAUGES ON`, open Meter | The clock tile shows a flip clock; Meter shows a dial for the processor; `CLOCK ANALOG` and `METER GAUGES OFF` go back |
+| 11 | `EFFECTS`, `EFFECTS MORE`, open and close a window, `EFFECTS FEWER` | *Animations: fewer* by default; with MORE the motion is longer and livelier; FEWER is calm and short |
+| 12 | **Win+L** until the *Starke* look comes, or `SETENV SAVE look starke` | White with strong red, bold type, flat; restart: the look stays |
+| 13 | `TZ Europe/Belgrade`, look at the Bar's clock | The Bar shows local time (an hour ahead of UTC in winter); the date line says *(local)* |
+| 14 | `SPEED`, then `SPEED BUDGET` | The start times from this start (kernel, desk, prompt) next to the limits; *within budget* or which one is over; photo |
+| 15 | `INSTALL GROUPS` | The choice says *Standard*, nowhere *Lite* |
+
+Same as a list: 1) No entry or title says Lite; 2) The Quick panel opens and closes: Wi-Fi, Bluetooth, sound, mute, Do not disturb, look, language, Cyrillic/Latin, effects; 3) Mute: on, Do not disturb: on; 4) Undo gives the old name back, redo the new one; 5) The look goes back to the one before; 6) `FIND ALL` shows the Accessibility settings, the help topic and the commands; 7) One calm sentence (The file is not there) and one suggested action, which `WHATNOW DO` runs; 8) Both open the Gramophone settings (`PREFS HERE Gramophone`); 9) A strip Work · Favourites · Play on the desk; 10) The clock tile shows a flip clock; 11) Animations: fewer by default; 12) White with strong red, bold type, flat; 13) The Bar shows local time (an hour ahead of UTC in winter); 14) The start times from this start (kernel, desk, prompt) next to the limits; 15) The choice says Standard, nowhere Lite.
+
 ## 4bz. USB sound, testing with notes on a stick, screen pictures by key, Dijana's welcome and log off, calendar, energy, Offline day, spelling, sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 
 Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). Plug in a FAT32 or exFAT USB stick first: the results and the pictures go there. Plug the board's USB sound (Realtek ALC1220-VB on the WRX80) or any USB headset in as usual. Takes about 25 minutes. **Write your BitLocker recovery key down before the test.**

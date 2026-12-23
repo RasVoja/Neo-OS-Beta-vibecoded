@@ -276,6 +276,9 @@ The owner decided (23 December 2026): *"Build it into 1.0."* Documentation only,
 
 **Size table:** 1.0 grows by **8.25 pm** (991 to 998 and the addition to 579), 1.1 by **1 pm** (999), 1.2 by **0.5 pm** (1000). The size table under *How big are 1.1 and 1.2 next to 1.0* does not include them yet; the percentages barely move.
 
+**State (23 December 2026):** first parts coded for **991** (Quick panel: button next to the Bar's clock, Win+A, `QUICK`, `QUICK wifi off`; Do not disturb holds notifications), **992** (View › *Settings of this program*, right-click on a window, Win+, (comma), `PREFS HERE <program>`), **993** (`DESK PAGES 3`, `DESKPAGE 2`, page strip on the desk), **996** (`CLOCK ANALOG|DIGITAL` with a flip clock, `METER GAUGES ON` with a dial) and **998** (the *Starke* look, white with red, `SETENV look starke`, Win+L goes through it), tested in QEMU; real PC [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cb. Not yet: the gear tab in Neo Kit windows, Favourites tiles (994), One job (995), pictograms (997), mood words in 579, Win+Left/Right between pages.
+
+
 Next free step: **1001**.
 
 ### Group 6: kept apart, not in the 1.0 count
@@ -774,6 +777,9 @@ The owner approved five usability and speed proposals and asked for steps (18 De
 | | **Steps 919 to 923** | | | | **8.5 pm**: 1.0 = 7.5; 1.1 = 1 (part of 920) |
 
 Order: 919 goes first, so every later step is measured; 922 is small and can ride with the soft look (696); 920, 921 and 923 belong to group 2 (the ISO milestone). Serbian angle: search and *What now?* understand Latin and Cyrillic, Serbian cases and words typed without diacritics; the window is called *Šta sad?* in Serbian; the speed budget is checked on the owner's WRX80 as well as in QEMU.
+
+**State (23 December 2026):** first parts coded for **919** (`SPEED`, `SPEED BUDGET`, limits in `scripts/speed-budget.txt`, copied to `BOOT:s/speed-budget`; the boot test checks them), **920** (`UNDO`, `UNDO LIST`, `REDO`, Win+U and Win+R on the desk: renamed, moved and deleted files and changed settings), **921** (`FIND ALL <word>`, Win+Space: commands, settings, help pages and files, Latin and Cyrillic, with or without diacritics), **922** (`EFFECTS FEWER` default, `EFFECTS MORE`, Calm caps motion at 7 frames) and **923** (`WHATNOW`, `WHATNOW DO`: one sentence and one suggested action after a Neo DOS error, a full disk, a read-only disk or a missing file), tested in QEMU; real PC [REAL-PC-TEST.md](REAL-PC-TEST.md) 4cb. Not yet: undo in Cabinet and for closed windows, search inside file contents and menu items, the *What now?* window on the desk (now a notification), CI timing of key-to-screen and window open.
+
 
 ### Versions 1.0, 1.1 and 1.3: the free photo and video programs with the full OS, Quill and LibreOffice (steps 1080 to 1091)
 

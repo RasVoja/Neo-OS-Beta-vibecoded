@@ -4098,3 +4098,24 @@ The owner asked: *"Put support for internet from the phone into 1.2: tethering o
 - Not added again: 625, 626, 650, 651 (LAN and Wi-Fi), 627, 628 (Bluetooth), 719 (4G and 5G modems without a phone), 720, 729, 730 (phone files and KDE Connect). The phone's Wi-Fi hotspot needs no step.
 - 1.2 grows by 1.75 pm: about 170.25 to 235.25 pm on main, about 180 to 250 pm with the open PRs #275 and #280. Motto added to the network section of the ROADMAP and to NETWORK-DATA (SR and EN).
 - Next free step number: 976.
+
+## Ten usability steps and the end of "Lite" (23 December 2026, steps 919 to 923, 991, 992, 993, 996, 998)
+
+The owner asked: *"Code the next ten steps. Remove the Lite label everywhere, this is the one and only OS."* First parts of ten 1.0 steps, tested in QEMU; real PC test list 4cb in [REAL-PC-TEST.md](REAL-PC-TEST.md).
+
+| Step | What is coded | Neo DOS | Keys and menus |
+| --- | --- | --- | --- |
+| 919 | Speed budget: start times against `scripts/speed-budget.txt` (`BOOT:s/speed-budget`) | `SPEED`, `SPEED BUDGET` | Neo menu › *Speed budget* |
+| 920 | Undo journal for rename, move, delete and settings | `UNDO`, `UNDO LIST`, `REDO` | Win+U, Win+R |
+| 921 | One search: commands, settings, help, files; Latin, Cyrillic, no diacritics | `FIND ALL <word>` | Win+Space, Help › *Find everywhere* |
+| 922 | Fewer animations by default, Calm capped at 7 frames | `EFFECTS FEWER`, `EFFECTS MORE` | View › Effects |
+| 923 | *What now?*: one sentence and one action after an error | `WHATNOW`, `WHATNOW DO` | Neo menu › *What now?* |
+| 991 | Quick panel next to the Bar's clock; Do not disturb | `QUICK`, `QUICK <item> ON|OFF` | Win+A, View › *Quick panel* |
+| 992 | Settings of this program | `PREFS HERE <program>` | Win+, (comma), right-click on a window |
+| 993 | Three pages *Work · Favourites · Play* with a strip on the desk | `DESK PAGES 3|1`, `DESKPAGE 1|2|3` | View › Desk pages |
+| 996 | Flip clock and Meter dial | `CLOCK ANALOG|DIGITAL`, `METER GAUGES ON|OFF` | View menu |
+| 998 | The *Starke* look (white with strong red) | `SETENV look starke` | Win+L, View › Look |
+
+- Also fixed: the Bar's clock follows `TZ` (it showed UTC; the test from the S-172 round). New desk messages 37 to 40 (clock offset, quick panel, pages, clock face).
+- *Lite* is gone from the code: GRUB and loader entries, the SBAT line, the Secure Boot certificate name, ISO and image file names (`target/neo-x86_64.iso`, `neo-x86_64-secureboot.img`), the install group *Standard* (the old word `lite` still works), test scripts and profiles. Docs are cleaned in their own pull request.
+- Not yet: gear tab in Neo Kit windows, 994, 995, 997, undo in Cabinet and for closed windows, search inside file contents, the *What now?* window, CI timing of keys and windows.

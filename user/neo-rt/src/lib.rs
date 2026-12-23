@@ -991,6 +991,17 @@ pub const ACCESS: u64 = 35;
 /// show "Dijana is sad to see you go" for two seconds now, 3 show "Good
 /// night" (GOODBYE TEST).
 pub const GOODBYE: u64 = 36;
+/// The time zone for the Bar's clock (the S-172 test: the Bar showed UTC
+/// while DATE knew the zone): a0 the seconds to add to UTC, as an i64.
+pub const CLOCK_OFFSET: u64 = 37;
+/// The Quick panel by the clock (step 991): a0 0 toggles it, 1 opens, 2
+/// closes.
+pub const QUICK_PANEL: u64 = 38;
+/// The three pages of the desk (step 993): a0 how many pages (1 or 3), a1
+/// the page shown (0 Work, 1 Favourites, 2 Play).
+pub const DESK_PAGES: u64 = 39;
+/// The Clock tile's face (step 996): a0 0 digital, 1 analogue.
+pub const CLOCK_FACE: u64 = 40;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.

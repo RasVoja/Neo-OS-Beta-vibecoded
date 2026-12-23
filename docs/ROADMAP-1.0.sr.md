@@ -276,6 +276,9 @@ Vlasnik je odlučio (23. decembar 2026): *„Ugradi u 1.0."* Samo dokumentacija,
 
 **Tabela veličina:** 1.0 raste za **8,25 č-m** (991 do 998 i dodatak u 579), 1.1 za **1 č-m** (999), 1.2 za **0,5 č-m** (1000). Tabela veličina pod *Koliko su veliki 1.1 i 1.2 u odnosu na 1.0* ih još ne uključuje; procenti se skoro ne pomeraju.
 
+**Stanje (23. decembar 2026):** prvi delovi kodirani za **991** (Brzi panel: dugme pored sata na Traci, Win+A, `QUICK`, `QUICK wifi off`; Ne uznemiravaj zadržava obaveštenja), **992** (Prikaz › *Podešavanja ovog programa*, desni klik na prozor, Win+, (zarez), `PREFS HERE <program>`), **993** (`DESK PAGES 3`, `DESKPAGE 2`, traka strana na stolu), **996** (`CLOCK ANALOG|DIGITAL` sa satom na listiće, `METER GAUGES ON` sa brojčanikom) i **998** (izgled *Starke*, belo sa crvenim, `SETENV look starke`, Win+L prolazi kroz njega), provereno u QEMU-u; pravi PC [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4cb. Još nije: zupčanik u Neo Kit prozorima, pločice Omiljeno (994), Jedan posao (995), piktogrami (997), reči raspoloženja u 579, Win+Levo/Desno između strana.
+
+
 Sledeći slobodan korak: **1001**.
 
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
@@ -774,6 +777,9 @@ Vlasnik je odobrio pet predloga za upotrebljivost i brzinu i tražio korake (18.
 | | **Koraci 919 do 923** | | | | **8,5 č-m**: 1.0 = 7,5; 1.1 = 1 (deo 920) |
 
 Redosled: 919 ide prvi, da se svaki kasniji korak meri; 922 je mali i može da ide uz mek izgled (696); 920, 921 i 923 spadaju u grupu 2 (ISO prekretnica). Srpski ugao: pretraga i *Šta sad?* razumeju latinicu i ćirilicu, padeže i reči kucane bez kvačica; budžet brzine se proverava i na vlasnikovom WRX80, ne samo u QEMU-u.
+
+**Stanje (23. decembar 2026):** prvi delovi kodirani za **919** (`SPEED`, `SPEED BUDGET`, granice u `scripts/speed-budget.txt`, kopiraju se u `BOOT:s/speed-budget`; test pri startu ih proverava), **920** (`UNDO`, `UNDO LIST`, `REDO`, Win+U i Win+R na stolu: preimenovani, premešteni i obrisani fajlovi i promenjena podešavanja), **921** (`FIND ALL <reč>`, Win+Space: komande, podešavanja, strane pomoći i fajlovi, latinica i ćirilica, sa kvačicama ili bez), **922** (`EFFECTS FEWER` podrazumevano, `EFFECTS MORE`, Mirno ograničava pokret na 7 slika) i **923** (`WHATNOW`, `WHATNOW DO`: jedna rečenica i jedna predložena radnja posle greške u Neo DOS-u, punog diska, diska samo za čitanje ili fajla koji ne postoji), provereno u QEMU-u; pravi PC [REAL-PC-TEST.sr.md](REAL-PC-TEST.sr.md) 4cb. Još nije: poništi u Ormanu i za zatvorene prozore, pretraga sadržaja fajlova i stavki menija, prozor *Šta sad?* na stolu (sada obaveštenje), merenje tastera do ekrana i otvaranja prozora u CI-ju.
+
 
 ### Verzije 1.0, 1.1 i 1.3: slobodni programi za foto i video sa punim OS-om, Pero i LibreOffice (koraci 1080 do 1091)
 

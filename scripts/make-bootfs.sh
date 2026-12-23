@@ -28,6 +28,8 @@ fi
 layout="s l libs devs prefs tools expansion"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
+    # The speed budget (step 919), read by SPEED BUDGET as BOOT:s/speed-budget.
+    cp "$root/scripts/speed-budget.txt" "$stage/s/speed-budget"
     # Neo's own small Knowledge Library (step 748): the program manual as
     # a ZIM file, read with KNOW BOOT:tools/neo-znanje.zim.
     python3 -I "$root/scripts/make-zim.py" "$stage/tools/neo-znanje.zim" "$root/docs/PROGRAMS.md" "$root/docs/PROGRAMS.sr.md"
@@ -58,10 +60,10 @@ if [ "$kind" = boot ]; then
     } >"$stage/libs/LIBSTAT.list"
 fi
 if [ "$kind" = disk ]; then
-    echo "Neo Boing Platinum OS Lite disk DH0: ($arch)" > "$stage/README"
+    echo "Neo Boing Platinum OS disk DH0: ($arch)" > "$stage/README"
     image="$root/target/disk-$arch.img"
 else
-    echo "Neo Boing Platinum OS Lite boot image ($arch)" > "$stage/README"
+    echo "Neo Boing Platinum OS boot image ($arch)" > "$stage/README"
     image="$root/target/bootfs-$arch.tar"
 fi
 # The system volume's list of SHA-256 sums (step 342): Fortress checks

@@ -1,0 +1,679 @@
+//! Usability and speed, first parts of steps 919 to 921 and 923
+//! (docs/ROADMAP-1.0.md, "fast, forgiving and quiet"; step 922 lives in
+//! EFFECTS and the desk's effects).
+//!
+//! - 919 `SPEED`, `SPEED BUDGET`: how long the start took (firmware, the
+//!   kernel, the desk with Neo DOS, the Neo DOS prompt), against the limits
+//!   in `BOOT:s/speed-budget` (from `scripts/speed-budget.txt`, the file
+//!   the CI boot test checks too). Over a limit says so.
+//! - 920 `UNDO`, `REDO` (Win+U, Win+R on the desk): the system undo list.
+//!   RENAME and MOVE of one file, DELETE (back from the Bin) and SETENV
+//!   SAVE (the value before) go on it; `UNDO LIST` shows it. Not Win+Z:
+//!   Z and Y swap places between the Serbian and the English keyboard.
+//! - 921 `FIND ALL <word>` (Win+Space): one search over Neo DOS commands,
+//!   help topics, Settings pages and the files of BOOT:, DH0: and RAM: by
+//!   name, grouped *Open it*, *Do it*, *Learn it*. Latin, Cyrillic and
+//!   words without diacritics find the same thing (trazi = traži = тражи).
+//!   Only local; the web is never asked.
+//! - 923 `WHATNOW` (SR `STASAD`): the last error in one calm sentence, one
+//!   big suggested action (`WHATNOW DO` does it), other options and the
+//!   details; the desk shows it as a notification. `WHATNOW LIST` is the
+//!   catalogue in both languages.
+//!
+//! The windows (the speed tab on the Tester's desk, the search box, the
+//! *What now?* window) come with the Neo Kit window of steps 617 to 619;
+//! today the desk's notification, the menus and Neo DOS show them.
+//!
+//! Inspired by: Chrome's and Firefox's performance budgets (2010s), the
+//! Amiga's quick boot (1985); Mac OS Undo (Apple, 1984), Windows Explorer's
+//! undo (1995); Spotlight (Apple, 2005), KRunner (KDE, 2008), Amiga
+//! `SEARCH` (1985); the Mac OS X error sheets (2001), GNOME's error
+//! dialogs with one main action (HIG, 2004), the Amiga requester (1985).
+
+use crate::{close_after, tr, var_value, History, Shell, Txt, DH0, VOLUMES};
+use core::sync::atomic::{AtomicU64, Ordering};
+use neo_rt::{print, println};
+
+// --- 919: the speed budget ---
+
+/// Ticks (100 a second) when the Neo DOS prompt first showed.
+static PROMPT_TICKS: AtomicU64 = AtomicU64::new(0);
+
+/// Called once, before the first prompt.
+pub fn prompt_ready() {
+    let (t, hz) = crate::ticks();
+    PROMPT_TICKS.store(t * 1000 / hz.max(1) + 1, Ordering::Relaxed);
+}
+
+/// The numbers BOOTLOG keeps (step 444): (the kernel up, the desk and
+/// Neo DOS started, firmware and boot loader), in milliseconds.
+fn boot_times() -> (Option<u64>, Option<u64>, Option<u64>) {
+    let (mut kernel, mut desk, mut before) = (None, None, None);
+    let mut chunk = [0u8; 512];
+    let mut line = [0u8; 256];
+    let (mut len, mut offset) = (0usize, 0u64);
+    let mut take = |l: &[u8]| {
+        let Ok(t) = core::str::from_utf8(l) else { return };
+        let Some(rest) = t.strip_prefix("Boot time: ") else { return };
+        let Some((what, after)) = rest.split_once(" after ") else { return };
+        let ms = after.split(' ').next().and_then(|n| n.parse::<u64>().ok());
+        if what.starts_with("the kernel") {
+            kernel = ms;
+        } else if what.starts_with("the desk") {
+            desk = ms;
+        }
+        if let Some(fw) = after.split("boot loader ").nth(1) {
+            let fw = fw.trim_end_matches(|c| c == ')' || c == '.' || c == 's').trim();
+            if let Some((s, d)) = fw.split_once('.') {
+                if let (Ok(s), Ok(d)) = (s.trim().parse::<u64>(), d.trim().parse::<u64>()) {
+                    before = Some(s * 1000 + d * 100);
+                }
+            }
+        }
+    };
+    while let Ok(n) = neo_rt::read_log(crate::KEYBOARD, &mut chunk, offset) {
+        if n == 0 {
+            break;
+        }
+        offset += n as u64;
+        for &b in &chunk[..n] {
+            if b == b'\n' {
+                take(&line[..len]);
+                len = 0;
+            } else if len < line.len() && b != b'\r' {
+                line[len] = b;
+                len += 1;
+            }
+        }
+    }
+    (kernel, desk, before)
+}
+
+/// The limits: `name ms` a line, # starts a remark.
+fn budget(name: &str) -> Option<u64> {
+    let mut buf = [0u8; 1024];
+    let n = crate::envver::read_small(VOLUMES[0].1, "s/speed-budget", &mut buf);
+    let text = core::str::from_utf8(&buf[..n]).ok()?;
+    text.lines().filter(|l| !l.trim_start().starts_with('#')).find_map(|l| {
+        let mut w = l.split_whitespace();
+        (w.next()? == name).then(|| w.next()?.parse().ok())?
+    })
+}
+
+pub fn speed(arg: &str) {
+    let a = arg.trim();
+    let check =
+        a.eq_ignore_ascii_case("budget") || a.eq_ignore_ascii_case("budzet") || a.eq_ignore_ascii_case("budžet");
+    if !a.is_empty() && !check {
+        println!("SPEED [BUDGET]  (BRZINA)");
+        return;
+    }
+    let (kernel, desk, before) = boot_times();
+    let prompt = PROMPT_TICKS.load(Ordering::Relaxed).checked_sub(1);
+    println!("{}", tr("Brzina starta (korak 919):", "Start speed (step 919):"));
+    let rows: [(&str, (&str, &str), Option<u64>); 4] = [
+        ("firmware_ms", ("firmver i učitavač", "firmware and loader"), before),
+        ("kernel_ms", ("jezgro spremno", "kernel up"), kernel),
+        ("desk_ms", ("radna površina i Neo DOS", "the desk and Neo DOS"), desk),
+        ("prompt_ms", ("Neo DOS čeka naredbu", "Neo DOS prompt"), prompt),
+    ];
+    let mut over = 0;
+    for (key, (sr, en), ms) in rows {
+        print!("  {:<28}", tr(sr, en).as_str());
+        match ms {
+            Some(ms) => print!(" {:>6} ms", ms),
+            None => print!(" {:>9}", "?"),
+        }
+        if check {
+            match (budget(key), ms) {
+                (Some(lim), Some(ms)) if ms > lim => {
+                    over += 1;
+                    print!("  {} {} ms", tr("PREKO granice", "OVER the limit"), lim);
+                }
+                (Some(lim), Some(_)) => print!("  {} {} ms", tr("u granici", "within"), lim),
+                _ => {}
+            }
+        }
+        println!();
+    }
+    if check {
+        if over == 0 {
+            println!("{}", tr("Budžet brzine: sve u granici.", "Speed budget: all within the limits."));
+        } else {
+            println!(
+                "{} {}",
+                over,
+                tr("preko granice (BOOT:s/speed-budget).", "over the limit (BOOT:s/speed-budget).")
+            );
+        }
+    } else {
+        println!(
+            "{}",
+            tr(
+                "SPEED BUDGET poredi sa granicama; ključ do ekrana i otvaranje prozora meri CI.",
+                "SPEED BUDGET compares with the limits; key to screen and window open are measured by the CI."
+            )
+        );
+    }
+}
+
+// --- 920: the system undo list ---
+
+const DEPTH: usize = 12;
+const PATH: usize = 100;
+
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    None,
+    /// a renamed (or moved) to b.
+    Rename,
+    /// a went to the Bin.
+    Delete,
+    /// Setting a was b (b empty: there was none).
+    Setting,
+}
+
+#[derive(Clone, Copy)]
+struct Step {
+    kind: Kind,
+    a: [u8; PATH],
+    an: u8,
+    b: [u8; PATH],
+    bn: u8,
+}
+
+const EMPTY: Step = Step { kind: Kind::None, a: [0; PATH], an: 0, b: [0; PATH], bn: 0 };
+
+impl Step {
+    fn new(kind: Kind, a: &str, b: &str) -> Step {
+        let mut s = EMPTY;
+        s.kind = kind;
+        let (an, bn) = (a.len().min(PATH), b.len().min(PATH));
+        s.a[..an].copy_from_slice(&a.as_bytes()[..an]);
+        s.b[..bn].copy_from_slice(&b.as_bytes()[..bn]);
+        (s.an, s.bn) = (an as u8, bn as u8);
+        s
+    }
+    fn a(&self) -> &str {
+        core::str::from_utf8(&self.a[..self.an as usize]).unwrap_or("")
+    }
+    fn b(&self) -> &str {
+        core::str::from_utf8(&self.b[..self.bn as usize]).unwrap_or("")
+    }
+}
+
+struct Stack {
+    s: [Step; DEPTH],
+    n: usize,
+}
+
+impl Stack {
+    fn push(&mut self, st: Step) {
+        if self.n == DEPTH {
+            self.s.copy_within(1.., 0);
+            self.n -= 1;
+        }
+        self.s[self.n] = st;
+        self.n += 1;
+    }
+    fn pop(&mut self) -> Option<Step> {
+        self.n = self.n.checked_sub(1)?;
+        Some(self.s[self.n])
+    }
+}
+
+static mut UNDO: Stack = Stack { s: [EMPTY; DEPTH], n: 0 };
+static mut REDO: Stack = Stack { s: [EMPTY; DEPTH], n: 0 };
+/// While UNDO or REDO run the commands, nothing new is recorded.
+static REPLAY: AtomicU64 = AtomicU64::new(0);
+
+fn undo_stack() -> &'static mut Stack {
+    // Safe: only the one thread of Neo DOS uses the lists.
+    unsafe { &mut *core::ptr::addr_of_mut!(UNDO) }
+}
+fn redo_stack() -> &'static mut Stack {
+    unsafe { &mut *core::ptr::addr_of_mut!(REDO) }
+}
+
+fn record(st: Step) {
+    if REPLAY.load(Ordering::Relaxed) == 0 {
+        undo_stack().push(st);
+        redo_stack().n = 0;
+    }
+}
+
+fn exists(shell: &Shell, name: &str) -> bool {
+    shell.open(name).map(|f| close_after(f, ())).is_some()
+}
+
+/// The two names of `RENAME a b` or `MOVE a b` (FORCE left out).
+fn two(arg: &str) -> Option<(&str, &str)> {
+    let (a, b) = arg.trim().split_once(' ')?;
+    let (b, _) = crate::strip_force(b.trim());
+    let b = b.trim();
+    (!a.contains(['*', '?']) && !b.is_empty() && !b.contains(' ')).then_some((a.trim(), b))
+}
+
+/// After RENAME or MOVE: on the list when it happened.
+pub fn after_rename(shell: &Shell, arg: &str) {
+    if let Some((a, b)) = two(arg) {
+        // MOVE to a folder ("dh0:docs/") keeps the name.
+        let mut to = [0u8; PATH];
+        let b = if b.ends_with('/') || b.ends_with(':') {
+            let base = a.rsplit(['/', ':']).next().unwrap_or(a);
+            let n = (b.len() + base.len()).min(PATH);
+            to[..b.len().min(PATH)].copy_from_slice(&b.as_bytes()[..b.len().min(PATH)]);
+            to[b.len().min(PATH)..n].copy_from_slice(&base.as_bytes()[..n - b.len().min(PATH)]);
+            core::str::from_utf8(&to[..n]).unwrap_or(b)
+        } else {
+            b
+        };
+        if exists(shell, b) && !exists(shell, a) {
+            record(Step::new(Kind::Rename, a, b));
+        }
+    }
+}
+
+/// After DELETE of one file on DH0: that went to the Bin.
+pub fn after_delete(shell: &Shell, arg: &str) {
+    let (name, _) = crate::strip_force(arg.trim());
+    let name = name.trim();
+    if name.is_empty() || name.contains(['*', '?']) || exists(shell, name) {
+        return;
+    }
+    let Some((v, path)) = shell.resolve(name) else { return };
+    if v != DH0 {
+        return;
+    }
+    let mut b = [0u8; 100];
+    let bin = crate::bin_path(&mut b, VOLUMES[v].0, path);
+    if exists(shell, bin) {
+        record(Step::new(Kind::Delete, path, ""));
+    }
+}
+
+/// Before SETENV SAVE: the value it had.
+pub fn before_setenv(arg: &str) {
+    let (rest, save) = crate::strip_save(arg);
+    if !save {
+        return;
+    }
+    let Some(name) = rest.split_whitespace().next() else { return };
+    let old = var_value(name.as_bytes()).and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("");
+    record(Step::new(Kind::Setting, name, old));
+}
+
+/// Runs `line` as a command, with nothing recorded.
+fn replay(shell: &mut Shell, hist: &History, line: &str) {
+    REPLAY.fetch_add(1, Ordering::Relaxed);
+    let _ = crate::command(shell, hist, line, 1);
+    REPLAY.fetch_sub(1, Ordering::Relaxed);
+}
+
+fn say(st: &Step, redo: bool) {
+    let (sr, en) = match (st.kind, redo) {
+        (Kind::Rename, false) => ("vraćam ime", "renaming back"),
+        (Kind::Rename, true) => ("opet preimenujem", "renaming again"),
+        (Kind::Delete, false) => ("vraćam iz Korpe", "back from the Bin"),
+        (Kind::Delete, true) => ("opet brišem", "deleting again"),
+        (Kind::Setting, false) => ("vraćam podešavanje", "the setting as it was"),
+        (Kind::Setting, true) => ("opet podešavanje", "the setting again"),
+        (Kind::None, _) => ("", ""),
+    };
+    println!("{} {}: {} {}", if redo { "REDO" } else { "UNDO" }, tr(sr, en).as_str(), st.a(), st.b());
+}
+
+/// UNDO [LIST]: takes the last change back (Win+U).
+pub fn undo(shell: &mut Shell, hist: &History, arg: &str) {
+    if arg.trim().eq_ignore_ascii_case("list") || arg.trim().eq_ignore_ascii_case("lista") {
+        let u = undo_stack();
+        if u.n == 0 {
+            println!("{}", tr("Spisak za poništavanje je prazan.", "The undo list is empty."));
+        }
+        for (k, st) in u.s[..u.n].iter().enumerate().rev() {
+            let what = match st.kind {
+                Kind::Rename => tr("preimenovano", "renamed"),
+                Kind::Delete => tr("obrisano (u Korpi)", "deleted (in the Bin)"),
+                Kind::Setting => tr("podešavanje", "setting"),
+                Kind::None => Txt::new(),
+            };
+            println!("  {:>2}. {} {} {}", u.n - k, what.as_str(), st.a(), st.b());
+        }
+        println!("{}", tr("Win+U poništi, Win+R ponovi.", "Win+U undo, Win+R redo."));
+        return;
+    }
+    let Some(st) = undo_stack().pop() else {
+        println!(
+            "{}",
+            tr(
+                "Nema šta da se poništi (UNDO LIST). U programima i dalje radi njihovo Ctrl+Z.",
+                "Nothing to undo (UNDO LIST). Inside programs their own Ctrl+Z still works."
+            )
+        );
+        return;
+    };
+    say(&st, false);
+    let mut line = Txt::new();
+    match st.kind {
+        Kind::Rename => {
+            line.push("rename ");
+            line.push(st.b());
+            line.push(" ");
+            line.push(st.a());
+        }
+        Kind::Delete => {
+            line.push("restore ");
+            line.push(st.a());
+        }
+        Kind::Setting if st.bn == 0 => {
+            line.push("unsetenv save ");
+            line.push(st.a());
+        }
+        Kind::Setting => {
+            // The value it has now goes on the redo list.
+            let now = var_value(st.a().as_bytes()).and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("");
+            redo_stack().push(Step::new(Kind::Setting, st.a(), now));
+            line.push("setenv save ");
+            line.push(st.a());
+            line.push(" ");
+            line.push(st.b());
+            replay(shell, hist, line.as_str());
+            return;
+        }
+        Kind::None => return,
+    }
+    if st.kind == Kind::Setting {
+        redo_stack().push(Step::new(Kind::Setting, st.a(), ""));
+    } else {
+        redo_stack().push(st);
+    }
+    replay(shell, hist, line.as_str());
+}
+
+/// REDO: does again what UNDO took back (Win+R).
+pub fn redo(shell: &mut Shell, hist: &History) {
+    let Some(st) = redo_stack().pop() else {
+        println!("{}", tr("Nema šta da se ponovi.", "Nothing to redo."));
+        return;
+    };
+    say(&st, true);
+    let mut line = Txt::new();
+    match st.kind {
+        Kind::Rename => {
+            line.push("rename ");
+            line.push(st.a());
+            line.push(" ");
+            line.push(st.b());
+        }
+        Kind::Delete => {
+            line.push("delete dh0:");
+            line.push(st.a());
+        }
+        Kind::Setting if st.bn == 0 => {
+            line.push("unsetenv save ");
+            line.push(st.a());
+        }
+        Kind::Setting => {
+            line.push("setenv save ");
+            line.push(st.a());
+            line.push(" ");
+            line.push(st.b());
+        }
+        Kind::None => return,
+    }
+    let old = var_value(st.a().as_bytes()).and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("");
+    let back = if st.kind == Kind::Setting { Step::new(Kind::Setting, st.a(), old) } else { st };
+    undo_stack().push(back);
+    replay(shell, hist, line.as_str());
+}
+
+// --- 921: one search across the system ---
+
+/// Serbian Cyrillic to Latin, lower case, and the letters with marks
+/// without them: trazi = traži = тражи.
+fn fold(text: &str, out: &mut [u8; 128]) -> usize {
+    let mut n = 0;
+    let mut put = |s: &str| {
+        for b in s.bytes() {
+            if n < out.len() {
+                out[n] = b.to_ascii_lowercase();
+                n += 1;
+            }
+        }
+    };
+    for c in text.chars() {
+        let lc = c.to_lowercase().next().unwrap_or(c);
+        let t = match lc {
+            'č' | 'ć' | 'ч' | 'ћ' => "c",
+            'š' | 'ш' => "s",
+            'ž' | 'ж' => "z",
+            'đ' | 'ђ' => "dj",
+            'а' => "a",
+            'б' => "b",
+            'в' => "v",
+            'г' => "g",
+            'д' => "d",
+            'е' => "e",
+            'з' => "z",
+            'и' => "i",
+            'ј' => "j",
+            'к' => "k",
+            'л' => "l",
+            'љ' => "lj",
+            'м' => "m",
+            'н' => "n",
+            'њ' => "nj",
+            'о' => "o",
+            'п' => "p",
+            'р' => "r",
+            'с' => "s",
+            'т' => "t",
+            'у' => "u",
+            'ф' => "f",
+            'х' => "h",
+            'ц' => "c",
+            'џ' => "dz",
+            _ => {
+                let mut b = [0u8; 4];
+                put(lc.encode_utf8(&mut b));
+                continue;
+            }
+        };
+        put(t);
+    }
+    n
+}
+
+/// Whether `hay` holds `needle`, both folded.
+pub fn finds(hay: &str, needle: &[u8]) -> bool {
+    let mut h = [0u8; 128];
+    let n = fold(hay, &mut h);
+    !needle.is_empty() && h[..n].windows(needle.len()).any(|w| w == needle)
+}
+
+/// FIND ALL <word>: commands, help, Settings and files.
+pub fn find_all(shell: &Shell, arg: &str) {
+    let word = arg.trim();
+    if word.is_empty() {
+        println!("FIND ALL <{}>  (Win+Space; NADJI SVE)", tr("reč", "word"));
+        return;
+    }
+    let mut nb = [0u8; 128];
+    let nn = fold(word, &mut nb);
+    let needle = &nb[..nn];
+    let mut total = 0;
+    // Do it: Neo DOS commands and Settings pages.
+    println!("{}", tr("Uradi:", "Do it:"));
+    let mut shown = 0;
+    for c in crate::COMMANDS.iter().filter(|c| finds(c, needle)).take(8) {
+        print!("  {}", c);
+        shown += 1;
+    }
+    if shown > 0 {
+        println!();
+    }
+    total += shown;
+    total += crate::prefs::find_into(needle);
+    // Learn it: help topics.
+    println!("{}", tr("Nauči:", "Learn it:"));
+    let sr = crate::dos_lang() >= 2;
+    for t in neo_rt::help::TOPICS.iter() {
+        if finds(t.key, needle) || finds(t.name.0, needle) || finds(t.name.1, needle) {
+            println!("  HELP {:<10} {}", t.key, if sr { t.name.0 } else { t.name.1 });
+            total += 1;
+        }
+    }
+    // Open it: files by name on BOOT:, DH0: and RAM:.
+    println!("{}", tr("Otvori:", "Open it:"));
+    for v in [0, DH0, 2] {
+        let (vol, dir) = VOLUMES[v];
+        let (mut buf, mut index, mut hits) = ([0u8; 100], 0, 0);
+        while let Ok(n) = neo_rt::list(dir, index, &mut buf) {
+            index += 1;
+            let Ok(name) = core::str::from_utf8(&buf[..n.min(100)]) else { continue };
+            if name.starts_with("trash/") || name.starts_with("envver/") {
+                continue;
+            }
+            if finds(name, needle) && hits < 10 {
+                println!("  {}:{}", vol, name);
+                hits += 1;
+            }
+            if index > 4000 {
+                break;
+            }
+        }
+        total += hits;
+    }
+    if total == 0 {
+        println!("{} \"{}\".", tr("Ništa za", "Nothing for"), word);
+    } else {
+        println!(
+            "{} {} \"{}\" {}",
+            total,
+            tr("nađeno za", "found for"),
+            word,
+            tr("(samo na ovom računaru; mreža se ne pita).", "(on this computer only; the web is not asked).")
+        );
+    }
+    let _ = shell;
+}
+
+// --- 923: "What now?" after an error ---
+
+/// The last error the user saw (an index into CATALOGUE + 1).
+static LAST: AtomicU64 = AtomicU64::new(0);
+
+/// (key, what happened sr/en, the big action sr/en, its command, other
+/// options sr/en).
+type Entry = (
+    &'static str,
+    (&'static str, &'static str),
+    (&'static str, &'static str),
+    &'static str,
+    (&'static str, &'static str),
+);
+
+const CATALOGUE: [Entry; 7] = [
+    (
+        "nofile",
+        ("Taj fajl nije tu.", "That file is not there."),
+        ("Potraži ga", "Look for it"),
+        "find all",
+        ("DIR, BIN (možda je u Korpi), RESTORE", "DIR, BIN (it may be in the Bin), RESTORE"),
+    ),
+    (
+        "full",
+        ("Disk je pun.", "The disk is full."),
+        ("Oslobodi prostor", "Free up space"),
+        "clean",
+        ("EMPTYBIN, TEMP CLEAN, AVAIL", "EMPTYBIN, TEMP CLEAN, AVAIL"),
+    ),
+    (
+        "readonly",
+        ("Na taj disk se ne može pisati.", "That disk cannot be written to."),
+        ("Snimi na DH0:", "Save to DH0:"),
+        "avail",
+        ("MOUNT, COPY na stik", "MOUNT, COPY to a stick"),
+    ),
+    (
+        "command",
+        ("Neo DOS ne zna tu naredbu.", "Neo DOS does not know that command."),
+        ("Potraži naredbu", "Look for the command"),
+        "find all",
+        ("HELP, Win+Space", "HELP, Win+Space"),
+    ),
+    (
+        "network",
+        ("Nema mreže.", "There is no network."),
+        ("Poveži se", "Connect"),
+        "net",
+        ("WIFI, OFFLINE (možda je Dan bez mreže)", "WIFI, OFFLINE (it may be the Offline day)"),
+    ),
+    (
+        "driver",
+        ("Za ovaj uređaj nema drajvera.", "There is no driver for this device."),
+        ("Pogledaj drajvere", "See the drivers"),
+        "drivers",
+        ("HWCHECK, DRIVERS SAVE (spisak za prijavu)", "HWCHECK, DRIVERS SAVE (a list to report)"),
+    ),
+    (
+        "start",
+        ("Program nije hteo da se pokrene.", "The program would not start."),
+        ("Probaj ponovo", "Try again"),
+        "tasks",
+        ("GURU, BUGREPORT (prijavi grešku)", "GURU, BUGREPORT (report a bug)"),
+    ),
+];
+
+/// Notes the error the user just saw, by its key.
+pub fn happened(key: &str) {
+    if let Some(i) = CATALOGUE.iter().position(|e| e.0 == key) {
+        LAST.store(i as u64 + 1, Ordering::Relaxed);
+    }
+}
+
+/// WHATNOW [DO | LIST | <key>].
+pub fn whatnow(shell: &mut Shell, hist: &History, arg: &str) {
+    let a = arg.trim();
+    if a.eq_ignore_ascii_case("list") || a.eq_ignore_ascii_case("lista") {
+        for (k, sr, act, cmd, _) in CATALOGUE.iter() {
+            println!("  {:<9} {}  [{} = {}]", k, tr(sr.0, sr.1).as_str(), tr(act.0, act.1).as_str(), cmd);
+        }
+        return;
+    }
+    let pick = CATALOGUE.iter().position(|e| e.0.eq_ignore_ascii_case(a));
+    let i = match pick {
+        Some(i) => i,
+        None => match LAST.load(Ordering::Relaxed).checked_sub(1) {
+            Some(i) => i as usize,
+            None => {
+                println!(
+                    "{}",
+                    tr("Šta sad? Nije bilo greške. Sve je u redu.", "What now? There was no error. All is well.")
+                );
+                return;
+            }
+        },
+    };
+    let (_, what, act, cmd, other) = CATALOGUE[i];
+    let doing = a.eq_ignore_ascii_case("do") || a.eq_ignore_ascii_case("uradi");
+    if doing {
+        println!("{} {}", tr("Šta sad: ", "What now: ").as_str(), tr(act.0, act.1).as_str());
+        LAST.store(0, Ordering::Relaxed);
+        let _ = crate::command(shell, hist, cmd, 1);
+        return;
+    }
+    println!("{} {}", tr("Šta sad?", "What now?"), tr(what.0, what.1).as_str());
+    println!("  [ {} ]  WHATNOW DO", tr(act.0, act.1).as_str());
+    println!("  {} {}", tr("Druge mogućnosti:", "Other options:"), tr(other.0, other.1).as_str());
+    println!(
+        "  {} {}",
+        tr("Detalji:", "Details:"),
+        tr("BOOTLOG, BUGREPORT (prijava greške).", "BOOTLOG, BUGREPORT (report a bug).")
+    );
+    let mut note = Txt::new();
+    note.push(tr(what.0, what.1).as_str());
+    note.push(" > ");
+    note.push(tr(act.0, act.1).as_str());
+    let _ = neo_rt::notify(note.as_str(), 2);
+}
