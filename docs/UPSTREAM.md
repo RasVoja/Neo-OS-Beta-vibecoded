@@ -33,7 +33,7 @@ Where Neo has its own modified program, **Neo offers only its own version**. The
 | **Wave / Talas** | Audacity | a mode of Gramophone, live effect preview, loudness to EBU R128, regions to files, sharing between modes | fix a recording without leaving the music program |
 | **Voyager / Putnik** | WebKit | engine per site, Shield on from the start, page in Cyrillic or Latin, Mojeek without AI, Retro view (877) | calm, private browsing with no setup |
 | **Gramophone / Gramofon** | HippoPlayer, libopenmpt, Hydrogen, projectM | Library, Disc, Production and Edit in one window, Amiga and chip formats, theme skins | all music work in one place |
-| **Quill / Pero** | LibreOffice Writer core | plain text, Markdown and HTML modes, send as mail | write and send without format worries |
+| **Quill / Pero** | Neo's own program (own DOCX, ODT, RTF in 1.0); LibreOffice behind it for hard cases | plain text, Markdown and HTML modes, send as mail | write and send without format worries |
 | **Album** | gThumb | Neo Kit interface, Smart Drop, camera import (738) | photos sorted with no setup |
 | **Cabinet / Ormar** | Haiku Tracker, libarchive | two panels, archives and discs as folders, `UDF:` (869) | one file manager for disks, discs, phones and archives |
 
