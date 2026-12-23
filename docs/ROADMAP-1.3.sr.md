@@ -133,6 +133,6 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
 | **1.3 ukupno** | **oko 98,75 č-m** (oko 1,8 % od 1.0); 143,75 do 188,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak: 1092** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 991 do 1000 u PR-u #285, 1001 do 1065 u ROADMAP-1.0, 1066 do 1118 u drugim PR-ovima).
+**Sledeći slobodan korak: 1119** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 991 do 1000 u PR-u #285, 1001 do 1065 u ROADMAP-1.0, 1066 do 1118 u drugim PR-ovima).
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
