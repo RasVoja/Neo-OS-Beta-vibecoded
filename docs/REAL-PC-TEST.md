@@ -1,4 +1,4 @@
-# Trying Neo Boing Platinum OS Lite on a real PC
+# Trying Neo Boing Platinum OS on a real PC
 
 **English** · [Srpski](REAL-PC-TEST.sr.md) · 28 November 2026
 
@@ -13,9 +13,9 @@ The ISO runs in QEMU on every change. What QEMU cannot show is how it behaves on
 
 ## What to expect on your machine
 
-The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes later. The machines we most want reports from are the yardsticks of Lite: any **AMD Zen 2** PC (Ryzen 3000, and Zen 2 APUs such as the Ryzen 5 4600G or 4500U) and any **Intel Core 10th generation** PC (such as the i5-10400). Older and newer PCs are welcome too.
+The image is x86_64 only for now; an ARM image for the Raspberry Pi 5 comes later. The machines we most want reports from are the yardsticks of NBPOS: any **AMD Zen 2** PC (Ryzen 3000, and Zen 2 APUs such as the Ryzen 5 4600G or 4500U) and any **Intel Core 10th generation** PC (such as the i5-10400). Older and newer PCs are welcome too.
 
-| | Today's image (this test) | Planned Lite 1.0 (estimate) |
+| | Today's image (this test) | Planned 1.0 (estimate) |
 | --- | --- | --- |
 | AMD Zen 2 (e.g. Ryzen 5 3600), 16 GB, reference | GRUB to desk in a few seconds; desk at 800 x 600; Neo DOS, mouse, Dijana | about 5–8 s to the desk; 4K at 60 Hz with all effects (with a graphics card); 50 or more windows |
 | Intel Core 10th gen (e.g. i5-10400), 16 GB | the same as Zen 2 | about 5–8 s; 1440p with all effects on UHD 630, 4K with fewer; about 40 windows |
@@ -63,7 +63,7 @@ Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-u
 1. **Windows with BitLocker:** if you change Secure Boot, Windows may later ask for its recovery key. Find the key first (your Microsoft account, "BitLocker recovery key").
 2. The image is not signed: switch **Secure Boot off** for the test, and back on afterwards.
 3. Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc while the PC starts).
-4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS Lite**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
+4. GRUB shows three entries for **one second** (press ↓ to stop the count). The first, **Neo Boing Platinum OS**, starts the desk. The second, **text only**, does not start the desk: it keeps the boot log on the screen (white letters on black), which is what to photograph when the first entry gives a black screen; since step 445 it has the name, a short line and the colours of the look above it. The third runs the boot self-test.
 
 ## 3. What you should see
 
@@ -538,7 +538,7 @@ The same as a list: 1) rounded corners follow the look; 2) keys press in; 3) the
 | 1 | Left Alt + Shift twice (the Bar's field shows СР) | Neo DOS shows `setenv save kbd sr`, then `setenv save kbd cyr` and *Keyboard: СР* |
 | 2 | Neo menu › Restart | on your PC (WRX80, ECC memory) `BOOTLOG rad` most likely says *RAD: nothing came back*: memory is cleared on a restart, so nothing in ENVARC: survives until Neo writes to a USB stick (steps 526 to 531); take a photo of that line |
 | 3 | Right after the start: `SETENV kbd cyr` | the Bar's field is СР, typing is Cyrillic (this sets the layout by hand while a restart cannot keep it) |
-| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS Lite), not the third |
+| 4 | Start the ISO and touch nothing | after one second GRUB starts the first entry (Neo Boing Platinum OS), not the third |
 | 5 | Neo menu › Gramophone, then click the time until Cyrillic | title *Грамофон*, below it *Стоји*, then *Свира* when you click the record |
 
 Same as a list: 1) Alt+Shift keeps the layout in ENVARC:kbd; 2) a restart on your PC does not keep it yet (memory is cleared), BOOTLOG rad says so; 3) SETENV kbd cyr brings Cyrillic back by hand; 4) GRUB starts the first entry by itself; 5) the Gramophone writes in Cyrillic.
@@ -647,7 +647,7 @@ Start the installed Neo updated with the new files. Takes about 15 minutes.
 | 3 | `LEVEL` (SR `NIVO`) | A line per part (Processor, Memory, Storage, Graphics, Screen) with Minimum, Optimal or Maximum; on the Threadripper: Processor Maximum, Memory Maximum, Storage Optimal, Graphics Minimum (no GPU driver yet), Screen Optimal; photo |
 | 4 | `LEVEL SET gfx opt`, `LEVEL`, then `LEVEL SET all auto` | Graphics shows *Optimal (set)*, then goes back |
 | 5 | `LEVEL CHECK`, restart, then `LEVEL CHECK` again | First *The hardware is remembered*, then *The hardware is the same as last time* |
-| 6 | Boot menu (from the stick): *Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
+| 6 | Boot menu (from the stick): *Neo Boing Platinum OS: Minimum profile (effects off, this once)* | Neo DOS says *The Minimum profile for this start*; no effects; the next normal start has them back |
 | 7 | The boot screen, a few starts | Now and then a Neo Zen line (*Neo Zen 3: you are in charge.*) or *Retro but future ready.*; `ZEN` lists the ten lines |
 | 8 | Neo menu › About | Under the version: *Retro but future ready* (SR *Retro, ali spreman za budućnost*) |
 | 9 | `TASKS GROUPS` | *System*, *Yours* and *Background* with tasks and processor time |
@@ -1160,7 +1160,7 @@ Start the **installed** Neo, updated with the new `neo-update.tar` (Neo menu ›
 
 | # | Try | Expect |
 | --- | --- | --- |
-| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS Lite" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
+| 1 | Switch the PC on (Neo first) and wait | The start menu: a frame with the entries, the first one in reverse colours (light bar), *"Neo Boing Platinum OS" starts in 10 s.* counting down; after 10 s Neo starts by itself; photo |
 | 2 | Restart, press **Down** once | The bar moves to *Neo, text only*; the line says *Count stopped: choose with ↑ ↓ and press Enter.* and nothing starts by itself |
 | 3 | **Up**, **Down**, **Home**, **End** a few times, then **Enter** on the first entry | The bar follows the keys (Up from the top goes to the bottom); Enter starts the entry under the bar |
 | 4 | Restart, press **2** | Neo text only starts at once (the number keys still work) |

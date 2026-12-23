@@ -1,6 +1,6 @@
 # Progress log
 
-Neo Boing Platinum OS Lite is coded in small steps. Each step must build and pass its boot
+Neo Boing Platinum OS is coded in small steps. Each step must build and pass its boot
 test before the next one starts. This file says where the work stopped, so the
 next session can pick it up without asking.
 
@@ -388,7 +388,7 @@ x86_64)" -append neo.shell`.
 - A directory handle now names its volume: the boot image (`BOOT:`) or the
   disk (`DH0:`). `open`, `read`, `list` and `spawn` work the same on both;
   a file read from the disk is held in memory while a handle refers to it.
-- The disk now has its own contents (README "Neo Boing Platinum OS Lite disk DH0:", old name at the time and the
+- The disk now has its own contents (README "Neo Boing Platinum OS disk DH0:", old name at the time and the
   programs), built by `make-bootfs.sh ARCH disk`.
 - Neo DOS 0.2 gets the disk as handle 2 when there is one. New commands:
   `CD vol:` (or just `vol:`), `INFO` (volumes and sizes), and `DIR vol:`.
@@ -900,7 +900,7 @@ are covered; next is trying the image on real machines.
   hint (HELP in Neo DOS). That is the behaviour of specification chapter
   8c that needs nothing more than the desk.
 - Her head is the logo at the left end of the Bar; the first window shows
-  her beside the name "Neo Boing Platinum OS Lite". The name also replaces
+  her beside the name "Neo Boing Platinum OS". The name also replaces
   the old name "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
   the boot image and the disk.
 - The display self-test checks her colours in her place, that her frame
@@ -948,7 +948,7 @@ are covered; next is trying the image on real machines.
   (27, for the holder of the console) reads them, and Neo DOS shows them
   with `BOOTLOG` (pages of 20 lines, or `BOOTLOG USB` for the lines with
   a word): on a real PC the screen is the only place to read them. The
-  kernel's banner now says "Neo Boing Platinum OS Lite".
+  kernel's banner now says "Neo Boing Platinum OS".
 - [REAL-PC-TEST.md](REAL-PC-TEST.md) (SR and EN) walks a tester through
   writing the stick, booting, what to look at and how to report it; a
   "Real PC report" issue template asks for the same.
@@ -2123,7 +2123,7 @@ The order of all planned steps, 138 to 443, with estimates, is in [ROADMAP-1.0.m
    theme; 609 sound sets for every theme; 610 animations that follow the
    music; 611 help, demo tab and video at a milestone. **Dependency:**
    sounds (609, 610) need the audio driver, step 146 (Intel HDA → ALSA
-   → PipeWire); Lite has none today and it is not planned for now, so
+   → PipeWire); NBPOS has none today and it is not planned for now, so
    they stay blocked; the animations do not wait for it. About 7.6
    person-months. See [THEME-SOUND-MOTION.md](THEME-SOUND-MOTION.md)
    (SR: [THEME-SOUND-MOTION.sr.md](THEME-SOUND-MOTION.sr.md)).
@@ -2367,7 +2367,7 @@ version, as on the Amiga.
 
 - The kernel's build script takes the date and short commit from git
   (the same commit always gives the same kernel); `hardware` call kind 4
-  (`HW_VERSION`) returns "Neo Boing Platinum OS Lite 0.1-dev (test build
+  (`HW_VERSION`) returns "Neo Boing Platinum OS 0.1-dev (test build
   DATE, COMMIT, ARCH)" and "Kernel: Fortress 0.0.1"; the boot log has a
   `Release` line.
 - `neo_rt::version!("display 0.6 (29.11.2026)")` puts an AmigaOS-style
@@ -2626,7 +2626,7 @@ The rest of the Roots look for the next test build (spec: RASTA-THEME.md); the o
 | Step | What | How to try |
 | --- | --- | --- |
 | 382 | Three backdrops drawn in code for any desk size: *Roots* (a palm against a setting sun, its roots going down as sound waves, three of them red, gold and green), *Vinyl* (a large record and a 7-inch single), *Sound system* (a wall of speaker boxes at dusk, silhouettes); the wallpaper is now one picture made when the look or backdrop changes and then only copied. Roots icons in the Neo menu: a crate of records (Neo DOS), a mixing desk knob (Look), a palm (Backdrop), a 7-inch single (Gramophone) | `SETENV look roots`, then Neo menu › *Pozadina · Backdrop* |
-| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: Lite has no audio driver | click the record; click 33 or 45 |
+| 383 | The **Gramophone** tile (top left): a palm-wood plinth, a record whose label (sand, three thin rings, two printed lines) turns at 33 or 45, a tonearm that swings onto the grooves and lifts on pause. On with the Roots look; in any look from Neo menu › *Gramofon · Gramophone* (it then stays when the look changes). No sound yet: NBPOS has no audio driver | click the record; click 33 or 45 |
 | 384 | **Dijana Roots**: a knitted red, gold and green cap, round sunglasses and headphones, one overlay moved with her head over all 12 frames (scripts/make-dijana-roots.py, assets/dijana/pixel/dijana-roots-sheet*.png, assets/dijana/svg/dijana-roots.svg), also on the Bar's head. She nods one pixel on the beat (75 a minute) while a record plays, not while she sleeps. The guest slot beside the turntable stays empty (named `roots-guest` since 10 December 2026; the Snake was dropped on 5 December) | Win+L to Roots; play the record |
 
 - The Neo menu has eight items now; the kernel's self-test and boot test 12 click lower for About. Boot test: in the Roots look GRAB shows the Gramophone's plinth and no Neo Silver at the top of the desk.
@@ -3371,7 +3371,7 @@ Queue item 9 ([EYE-CANDY.md](EYE-CANDY.md)), the part the processor draws on tod
 | FilmCraft (Kdenlive) | NeoFilm |
 | PhotoCraft (GIMP and Inkscape) | NeoPhoto |
 
-- Vojin's decision: the Lite video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
+- Vojin's decision: the NBPOS video and image programs take Neo names, so they are not confused with ArtCraft's own FilmCraft and PhotoCraft (October 2026).
 - Renamed in docs SR and EN, README, the guide, the demo pages and the beta manual. No code named them yet (they are Linux box programs, not on the desk).
 - Kept on purpose: "FilmCraft" where it means ArtCraft's Rust editor ([CREATIVE-APPS.md](CREATIVE-APPS.md)); the names of the later 1.1 pro editions are still open.
 

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>More games for 1.3 and 2.5D and 3D engine demos:
+proposal</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="more-games-for-13-and-25d-and-3d-engine-demos-proposal">More
+games for 1.3 and 2.5D and 3D engine demos: proposal</h1>
+<p><strong>English</strong> · <a
+href="../../docs/GAMES-1.3-PROPOSAL.sr.md">Srpski</a> · Proposal, 23 December 2026
+· <strong>Adopted the same day</strong></p>
+<blockquote>
+<p><strong>Adopted</strong> (the owner, 23 December 2026: <em>"Yes all
+with engine demos growth to games in 1.3"</em>): every item below is in
+<strong>1.3</strong>, Grandmaster and demos A and B too, plus Orbit and
+Arena 22 as full games. Steps: demos A to G = 941 to 947, Grandmaster
+948, Cosmos Pinball 949, School Bell 960, Midnight Poker 961, Block 70
+962, Uskoks 963, Potjera 964, Kolo 965, Preferans and Remi 966,
+Kalemegdan 967, Dijana and the Lost Gramophone 968, Trolleybus 28 969,
+Orbit full game 970, Arena 22 full game 971. See <a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>; the text below is the proposal
+as it was.</p>
+</blockquote>
+<p>The owner wrote (23 December 2026): <em>"We planned more games, check
+documentation and 2.5 - 3D engine demos as proposal for full
+games."</em> This page is a <strong>proposal</strong>: nothing here has
+a step number yet. Numbers come after the owner picks, starting at the
+next free step (950 today); the kept range 941 to 949 of <a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a> stays empty. Every number of
+work is an <strong>estimate</strong> (1 pm = 160 hours).</p>
+<p>Same rules as in <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>: art and
+sound only from CC0 and free licences, restyled to the Neo look; SR and
+EN together; <em>Win</em> in text; no shortcut and no default game key
+on Z or Y; each game gets an icon in Arcade and an item in Neo menu ›
+Games › Neo games.</p>
+<h2 id="1-what-is-already-planned-not-counted-again">1. What is already
+planned (not counted again)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Game or part</th>
+<th>Where</th>
+<th>Step</th>
+<th>Version</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Open Games Pack (strategy shelf, Flatpak in the Linux box)</td>
+<td><a href="GAMES.html">GAMES.md</a></td>
+<td>560 to 565</td>
+<td>1.0</td>
+<td>5 pm</td>
+</tr>
+<tr class="even">
+<td>Native ports of the Open Games Pack (SDL, OpenGL and Vulkan, 2D and
+3D ports, OpenXcom and OpenRA)</td>
+<td><a href="GAMES.html">GAMES.md</a></td>
+<td>566 to 571</td>
+<td>1.1</td>
+<td>24 pm</td>
+</tr>
+<tr class="odd">
+<td>Game pads on a cable</td>
+<td>ROADMAP-1.0</td>
+<td>640</td>
+<td>1.1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Games in VR through the Linux box</td>
+<td>ROADMAP-1.0</td>
+<td>666</td>
+<td>1.2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>neo-25dgui.library</code> (isometric, Voxel Space
+terrain)</td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>796</td>
+<td>1.1</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="even">
+<td><code>neo-3dsound.library</code></td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>797</td>
+<td>1.1</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td><code>neo-3dgui.library</code> (software rasteriser, Vulkan through
+Mesa)</td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>799</td>
+<td>1.2</td>
+<td>4 pm</td>
+</tr>
+<tr class="even">
+<td>Crystal: Jewels mode</td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>801</td>
+<td>1.1</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>Atoms (2D and 2.5D; 3D and VR in 1.2)</td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>802</td>
+<td>1.1 and 1.2</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="even">
+<td>Arena 22</td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>803</td>
+<td>1.2</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td>Orbit (space demo on our own engine)</td>
+<td><a href="TASK-3D.html">TASK-3D.md</a></td>
+<td>804</td>
+<td>1.2</td>
+<td>4 pm</td>
+</tr>
+<tr class="even">
+<td>Game tools and the first batch: Dijana's Trail, Forest Bane, Sputnik
+89</td>
+<td><a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a></td>
+<td>924 to 940</td>
+<td>1.3</td>
+<td>23.25 pm</td>
+</tr>
+<tr class="odd">
+<td>Solitaire and Minesweeper, Crystal (base game)</td>
+<td><a href="GAMES.html">GAMES.md</a></td>
+<td>no step</td>
+<td>1.0 plan, before 801</td>
+<td>stays as planned</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="2-games-already-named-in-gamesmd-that-have-no-step-or-version">2.
+Games already named in GAMES.md that have no step or version</h2>
+<p>These were planned on 27 and 29 November 2026 but never got a
+version. Proposal: give them one.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Game</th>
+<th>Genre</th>
+<th>Proposed version</th>
+<th>Built on</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Grandmaster</strong></td>
+<td>Chess, Stockfish engine (GPL)</td>
+<td>1.2 (small)</td>
+<td>Neo Kit board; 3D board with <code>neo-3dgui.library</code> when the
+desk has 3D</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td><strong>Cosmos Pinball</strong></td>
+<td>Pinball, several tables</td>
+<td>1.3</td>
+<td><code>neo-game.library</code> + Box2D physics (MIT)</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>School Bell</strong></td>
+<td>School adventure, ZX Spectrum style, questions from Neo School</td>
+<td>1.3</td>
+<td><code>neo-game.library</code>, Neo BASIC</td>
+<td>3 pm</td>
+</tr>
+<tr class="even">
+<td><strong>Midnight Poker</strong></td>
+<td>Cards, 18+, adult profile only</td>
+<td>1.3</td>
+<td><code>neo-game.library</code></td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>Block 70</strong></td>
+<td>First-person shooter</td>
+<td>1.3</td>
+<td>ioquake3 (GPL-2.0), see demo E below</td>
+<td>6 pm</td>
+</tr>
+<tr class="even">
+<td><strong>Uskoks</strong></td>
+<td>Naval adventure, Adriatic, 16th century; trade and sailing
+first</td>
+<td>1.3</td>
+<td><code>neo-25dgui.library</code>, see demo A</td>
+<td>8 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>Potjera</strong> (Pursuit)</td>
+<td>Combat racer</td>
+<td>1.3 (last, the largest)</td>
+<td><code>neo-3dgui.library</code>, see demo D; pixel-art mode for older
+PCs</td>
+<td>14 pm (estimate of 29 November 2026)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>In all</strong></td>
+<td>1.2: 2 pm, 1.3: 35.5 pm</td>
+<td></td>
+<td><strong>37.5 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Warblade Neo stays out until its licence exists.</p>
+<h2 id="3-new-full-games-indie-range">3. New full games (indie
+range)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Game (working name)</th>
+<th>Genre</th>
+<th>Serbian angle</th>
+<th>Inspired by</th>
+<th>Version</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Kolo</strong></td>
+<td>Rhythm game on Gramophone's beat: hit the steps of the dance in
+time; your own songs from Gramophone as levels</td>
+<td>Kolo, trubači, the CC0 rap and reggae samples of step 872</td>
+<td>Frequency (Harmonix, 2001), StepMania (free, 2001)</td>
+<td>1.3</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td><strong>Preferans and Remi</strong></td>
+<td>Traditional card games against the computer or friends on LAN</td>
+<td>The card games of Serbian kafanas, rules in Serbian first</td>
+<td>KPat and KDE card games (Linux, 1990s), Hoyle Card Games (1989)</td>
+<td>1.3</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>Kalemegdan</strong></td>
+<td>Tower defence through the history of the Belgrade fortress, wave by
+wave</td>
+<td>Kalemegdan, Sava and Danube, history levels for Neo School</td>
+<td>Mindustry (free, 2017), Kingdom Rush (2011)</td>
+<td>1.3</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="even">
+<td><strong>Dijana and the Lost Gramophone</strong></td>
+<td>Point-and-click adventure, Neo BASIC adventure kit</td>
+<td>Belgrade flat from '85 (the Room look of step 798), Dijana sniffs
+the clues</td>
+<td>Lucasfilm SCUMM games (1987 onward), ScummVM (free, 2001)</td>
+<td>1.3</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>Trolleybus 28</strong></td>
+<td>2.5D driving puzzle: get the trolleybus round the route on time,
+traffic and passengers</td>
+<td>Belgrade trolleybus line 28, Slavija and Studentski trg</td>
+<td>Mini Metro (2015), OpenTTD (free, 2004)</td>
+<td>1.3</td>
+<td>2.5 pm</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>In all</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>11.5 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>These fill the second batch of step 940 (racer: Potjera; rhythm:
+Kolo; board and cards: Preferans and Remi).</p>
+<h2 id="4-25d-and-3d-engine-demos-that-grow-into-full-games">4. 2.5D and
+3D engine demos that grow into full games</h2>
+<p>A demo is small (a few minutes of play), runs from Arcade › Neo games
+› Demos, shows one engine part, and comes with its Neo BASIC or Rust
+source as a learning example. Each one is the seed of a full game
+above.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Demo</th>
+<th>Engine</th>
+<th>What the demo shows</th>
+<th>Grows into</th>
+<th>Licence</th>
+<th>Version</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A. Harbour</strong> (2.5D)</td>
+<td><code>neo-25dgui.library</code> (step 796)</td>
+<td>An isometric Adriatic harbour: ships come and go, click to trade,
+day and night</td>
+<td>Uskoks</td>
+<td>GPL-3.0 (Neo code), CC0 art</td>
+<td>1.2 (small, the library is 1.1)</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="even">
+<td><strong>B. Over the mountains</strong> (2.5D)</td>
+<td>Voxel Space terrain in <code>neo-25dgui.library</code></td>
+<td>Free flight over Tara and Durmitor height maps from open map
+data</td>
+<td>an exploration or flight game</td>
+<td>GPL-3.0; the algorithm is free to use (open versions under MIT
+exist, s-macke/VoxelSpace); height data from Copernicus DEM or SRTM
+(free with credit)</td>
+<td>1.2 (small)</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>C. Corridor</strong> (2.5D)</td>
+<td>A raycaster in Neo BASIC on <code>neo-game.library</code></td>
+<td>Walk a maze with doors and sprites, the way games of 1992 drew it;
+the whole engine in about 500 lines of BASIC</td>
+<td>a light mode of Block 70, a lesson in <em>Learning with
+Neo</em></td>
+<td>GPL-3.0</td>
+<td>1.3</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td><strong>D. Night road</strong> (3D)</td>
+<td><code>neo-3dgui.library</code> (step 799), software rasteriser and
+Vulkan</td>
+<td>A 3D road through hills at night, headlights, one chase car; the
+frame budget shown on screen</td>
+<td>Potjera</td>
+<td>GPL-3.0, CC0 car and road models (Kenney, Quaternius)</td>
+<td>1.3</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>E. Block 70 room</strong> (3D)</td>
+<td>ioquake3 (GPL-2.0) built natively on Neo Kit through the SDL back
+end of step 566</td>
+<td>One level of a Belgrade block of flats with free art</td>
+<td>Block 70</td>
+<td>GPL-2.0 engine; free textures and models (LibreQuake set, licence to
+re-check, and CC0)</td>
+<td>1.3</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td><strong>F. Pinball table</strong> (2.5D)</td>
+<td><code>neo-game.library</code> + Box2D (MIT)</td>
+<td>One table with a tilted top-down view, real ball physics, the
+platinum Boing ball as the ball</td>
+<td>Cosmos Pinball</td>
+<td>GPL-3.0 + MIT</td>
+<td>1.3</td>
+<td>0.75 pm</td>
+</tr>
+<tr class="odd">
+<td><strong>G. Godot check</strong> (3D)</td>
+<td>Godot 4 (MIT) in the Linux box</td>
+<td>The same scene as demo D, made in Godot, to compare speed and work
+with our own engine; decides whether big 3D games use Godot or
+<code>neo-3dgui.library</code></td>
+<td>a decision for Potjera, Arena 22 and Orbit</td>
+<td>MIT</td>
+<td>1.3</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>In all</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1.2: 1.5 pm, 1.3: 3.75 pm</td>
+<td><strong>5.25 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by: the demo disks of Amiga magazines (1980s and 1990s),
+Wolfenstein 3D's raycasting (id Software, 1992), Comanche's Voxel Space
+(NovaLogic, 1992), Pinball Dreams (Digital Illusions, Amiga, 1992),
+Godot's demo projects (2014 onward).</p>
+<h2 id="5-sum-of-this-proposal">5. Sum of this proposal</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>1.2</th>
+<th>1.3</th>
+<th>In all</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Games already named, now with a version (section 2)</td>
+<td>2 pm</td>
+<td>35.5 pm</td>
+<td>37.5 pm</td>
+</tr>
+<tr class="even">
+<td>New full games (section 3)</td>
+<td></td>
+<td>11.5 pm</td>
+<td>11.5 pm</td>
+</tr>
+<tr class="odd">
+<td>Engine demos (section 4)</td>
+<td>1.5 pm</td>
+<td>3.75 pm</td>
+<td>5.25 pm</td>
+</tr>
+<tr class="even">
+<td><strong>This proposal</strong></td>
+<td><strong>3.5 pm</strong></td>
+<td><strong>50.75 pm</strong></td>
+<td><strong>54.25 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<p>If everything is taken, 1.3 grows from about 23 pm to <strong>about
+74 pm</strong> (about 1.3 % of 1.0) and 1.2 by 3.5 pm (it stays under
+the 250 pm line). The owner picks; then each picked item gets its step
+number from 950 on.</p>
+</body>
+</html>

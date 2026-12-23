@@ -1,4 +1,4 @@
-You are continuing NBPOS (Neo Boing Platinum OS), Lite first, unattended: nobody can answer questions, so decide, note the decision in PROGRESS.md, and carry on.
+You are continuing NBPOS (Neo Boing Platinum OS), 1.0 first, unattended: nobody can answer questions, so decide, note the decision in PROGRESS.md, and carry on.
 
 Read README.sr.md, docs/STATUS.sr.md, CONTRIBUTING.sr.md and docs/HANDOFF.sr.md. Read only the last section of docs/PROGRESS.md.
 

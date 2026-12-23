@@ -1,6 +1,6 @@
 # DreamCatcher: svaka ideja ima svoje mesto
 
-[English](DREAMCATCHER.md) · **Srpski** · Plan, 28. novembar 2026. · **[lite]**
+[English](DREAMCATCHER.md) · **Srpski** · Plan, 28. novembar 2026. · **[1.0]**
 
 DreamCatcher (Hvatač snova) je novi NBPOS program: **mapa uma**, **organizator dokumenata** i **pratilac toka rada** u jednom prozoru. Hvata ideje pre nego što odlete, pokazuje kako su dokumenti, ljudi i zadaci povezani i ide sa vama od prve skice do gotovog rada. Slogan: **„Svaka ideja ima svoje mesto.”**
 

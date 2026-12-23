@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Games in Lite</title>
+  <title>Games in 1.0, 1.3 and later</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,28 +26,30 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
-<h1 id="games-in-lite">Games in Lite</h1>
+<h1 id="games-in-10-13-and-later">Games in 1.0, 1.3 and later</h1>
 <p><strong>English</strong> · <a href="../html-sr/GAMES.sr.html">Srpski</a> · Plan,
 27 November 2026</p>
 <p>The owner asked to move the games, and as many earlier Pro features
-as possible, into the <strong>Lite</strong> version. Rule: a game goes
-into Lite if it runs in software on generic x86_64 or ARM hardware.
-Every game below runs in software on such hardware; how well each class
-of game runs on a Raspberry Pi 5, an Intel Core 10th generation and an
-AMD Zen 2 PC is estimated in <a
+as possible, into the plan for ordinary PCs. Rule: a game goes into the
+plan if it runs in software on generic x86_64 or ARM hardware. Every
+game below runs in software on such hardware. Ready-made games, Arcade
+and the strategy shelf are <strong>1.0</strong>; Neo's own games are
+<strong>1.3</strong> (<a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>). How
+well each class of game runs on a Raspberry Pi 5, an Intel Core 10th
+generation and an AMD Zen 2 PC is estimated in <a
 href="FEATURES.html#4-performance-on-todays-hardware-estimate">FEATURES.md,
 section 4</a>.</p>
 <p>Taken from the Neo games page of the overview. "Original" means an
 original game of the genre; licensed games need the rights holder's
 written licence before they ship.</p>
-<h2 id="neos-own-games-lite">Neo's own games [lite]</h2>
+<h2 id="neos-own-games-10-13">Neo's own games [1.0, 1.3]</h2>
 <table>
 <thead>
 <tr class="header">
 <th>Game</th>
 <th>Genre</th>
 <th>Source</th>
-<th>Lite plan</th>
+<th>Version and plan</th>
 </tr>
 </thead>
 <tbody>
@@ -55,54 +57,54 @@ written licence before they ship.</p>
 <td>Grandmaster</td>
 <td>Chess</td>
 <td>Original, Stockfish engine (GPL)</td>
-<td><strong>Lite.</strong> Engine plus Neo Kit board; 3D board only if
+<td><strong>1.3.</strong> Engine plus Neo Kit board; 3D board only if
 the desktop has 3D, otherwise a flat board</td>
 </tr>
 <tr class="even">
 <td>Solitaire and Minesweeper</td>
 <td>Classic pack (Solitaire, FreeCell, Hearts, Minesweeper)</td>
 <td>Original, genre of the Windows classics</td>
-<td><strong>Lite, from first start.</strong> Smallest and cheapest;
-first game to ship</td>
+<td><strong>1.0, from first start.</strong> Smallest and cheapest; first
+game to ship</td>
 </tr>
 <tr class="odd">
 <td>Crystal</td>
 <td>Falling blocks, hexagonal</td>
 <td>Original rules (Tetris is licensed)</td>
-<td><strong>Lite.</strong> Sound and particles tied to music, from
-Gramophone</td>
+<td><strong>Later</strong> (no step yet; its Jewels mode is 1.1, step
+801). Sound and particles tied to music, from Gramophone</td>
 </tr>
 <tr class="even">
 <td>Cosmos Pinball</td>
 <td>Pinball</td>
 <td>Original</td>
-<td><strong>Lite.</strong> Software physics, several tables</td>
+<td><strong>1.3.</strong> Software physics, several tables</td>
 </tr>
 <tr class="odd">
 <td>Forest Bane</td>
 <td>2D platformer</td>
 <td>Original</td>
-<td><strong>Lite.</strong> Colour 2D graphics</td>
+<td><strong>1.3</strong> (step 930). Colour 2D graphics</td>
 </tr>
 <tr class="even">
 <td>Block 70</td>
 <td>First-person shooter</td>
 <td>Original, Quake engine (GPL)</td>
-<td><strong>Lite, later.</strong> Needs 3D in the Linux box or a native
-renderer</td>
+<td><strong>1.3</strong> (step 962). Needs 3D in the Linux box or a
+native renderer</td>
 </tr>
 <tr class="odd">
 <td>Uskoks</td>
 <td>Naval adventure, Adriatic, 16th century</td>
 <td>Original</td>
-<td><strong>Lite, later.</strong> Largest game; start with trade and
+<td><strong>1.3.</strong> Largest game; start with trade and
 sailing</td>
 </tr>
 <tr class="even">
 <td>Midnight Poker</td>
 <td>Cards, 18+</td>
 <td>Original</td>
-<td><strong>Lite, adult profile only.</strong> Hidden from children's
+<td><strong>1.3, adult profile only.</strong> Hidden from children's
 profiles (<a href="KIDS.html">KIDS.md</a>); needs an age-checked
 profile</td>
 </tr>
@@ -111,7 +113,7 @@ profile</td>
 <td>School adventure, side view, ZX Spectrum style</td>
 <td><strong>Original</strong>, a homage to <em>Skool Daze</em>
 (Microsphere, 1984, ZX Spectrum)</td>
-<td><strong>Lite.</strong> Your own pupil in a school full of teachers
+<td><strong>1.3.</strong> Your own pupil in a school full of teachers
 and classmates who follow a timetable; instead of a catapult, you win by
 answering questions from Neo School (maths, languages, history) and by
 helping classmates. Spectrum look (8 colours, attribute clash as an
@@ -131,11 +133,10 @@ own</td>
 <h2 id="what-the-showcase-meant-and-what-changes">What the showcase
 meant, and what changes</h2>
 <p>In the specification each game also "showed a part of the hardware".
-On Lite every game runs in software or on the computer's own graphics
-card, so the line "Shows: …" is dropped from Lite documents (see the
-note at the end).</p>
-<h2 id="ready-made-games-for-lite-lite">Ready-made games for Lite
-[lite]</h2>
+On ordinary PCs every game runs in software or on the computer's own
+graphics card, so the line "Shows: …" is dropped from these documents
+(see the note at the end).</p>
+<h2 id="ready-made-games-for-10-10">Ready-made games for 1.0 [1.0]</h2>
 <p>Added 27 November 2026. These games already exist as free software
 for x86_64 and ARM Linux, so they do not wait for Neo games or Neo
 hardware. They run in the <strong>Linux box</strong> through
@@ -194,7 +195,7 @@ href="KIDS.html">KIDS.md</a>)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="arcade-and-emulators-lite">Arcade and emulators [lite]</h2>
+<h2 id="arcade-and-emulators-10">Arcade and emulators [1.0]</h2>
 <p>Arcade (emulators and boxes) runs these through Flatpak first and
 natively later. The user brings their own ROMs, disks and game files;
 Neo ships none.</p>
@@ -338,7 +339,7 @@ CDTV and CD32."</p>
 shape of the cover tiles, the title font, the small sounds and the short
 start. It is chosen <strong>apart from the theme of the system</strong>:
 a Neo Silver desk can open a Hall in Gold Cabinet. Everything here is
-<strong>[lite]</strong>.</p>
+<strong>[1.0]</strong>.</p>
 <table>
 <thead>
 <tr class="header">
@@ -420,7 +421,7 @@ sounds of every skin are Neo's own.</p>
 <h3 id="consoles-in-the-whole-system-added-29-november-2026">Consoles in
 the whole system (added 29 November 2026)</h3>
 <p>Console games are known by the whole system, not only inside Arcade.
-Everything here is <strong>[lite]</strong>, on ordinary x86_64 and ARM
+Everything here is <strong>[1.0]</strong>, on ordinary x86_64 and ARM
 computers.</p>
 <ul>
 <li><strong>Known by their content.</strong> Datatypes (<a
@@ -547,7 +548,7 @@ when the user has a copy.</li>
 programs, never merged into the system (the rule in <a
 href="AMIGA.html">AMIGA.md</a>).</p>
 <p>Downloading game and music files through <strong>qBittorrent</strong>
-is also a Lite app; see <a href="MUSIC.html">MUSIC.md</a> (M2).</p>
+is also a 1.0 app; see <a href="MUSIC.html">MUSIC.md</a> (M2).</p>
 <h2
 id="pursuit-working-title-potjera-a-combat-racer-for-the-full-version-added-29-november-2026">Pursuit
 (working title "Potjera"): a combat racer for the full version (added 29
@@ -632,7 +633,7 @@ in the package</td>
 <td>Small: the engine is a few MB, the original data about 30 MB (UFO)
 and 60 MB (TFTD); 2D, runs on a Raspberry Pi 5 and on any Zen 2 or Intel
 10th generation PC; big OXCE mods (The X-Com Files, Final Mod Pack) need
-more memory but still little. <strong>[lite] candidate</strong></td>
+more memory but still little. <strong>[1.0] candidate</strong></td>
 </tr>
 <tr class="even">
 <td>Big mods</td>
@@ -696,7 +697,7 @@ All licences are <strong>to be re-checked</strong> before release.</p>
 <th>Based on</th>
 <th>Genre</th>
 <th>Licence (to re-check)</th>
-<th>Size and Lite</th>
+<th>Size and version</th>
 </tr>
 </thead>
 <tbody>
@@ -707,7 +708,7 @@ All licences are <strong>to be re-checked</strong> before release.</p>
 3D</td>
 <td>GPL-2.0+ code; data mostly GPL and CC BY-SA, packaged in Debian
 main</td>
-<td>~1.5 GB, 3D; <strong>[lite]</strong> on Zen 2 and Intel 10th gen,
+<td>~1.5 GB, 3D; <strong>[1.0]</strong> on Zen 2 and Intel 10th gen,
 slow on a Pi 5. The <strong>fully free X-COM answer</strong>; last
 release 2.5 (2016), so check how alive it is</td>
 </tr>
@@ -716,22 +717,22 @@ release 2.5 (2016), so check how alive it is</td>
 <td>FreeOrion</td>
 <td>Turn-based space empire (4X)</td>
 <td>GPL-2.0 code, CC BY-SA 3.0 content</td>
-<td>~300 MB; <strong>[lite]</strong>, also on a Pi 5</td>
+<td>~300 MB; <strong>[1.0]</strong>, also on a Pi 5</td>
 </tr>
 <tr class="odd">
 <td><strong>Civilisation</strong></td>
 <td>Freeciv</td>
 <td>Turn-based empire building</td>
 <td>GPL-2.0+</td>
-<td>Small, 2D; <strong>[lite]</strong>, good first strategy, also on a
-Pi 5; web and network play</td>
+<td>Small, 2D; <strong>[1.0]</strong>, good first strategy, also on a Pi
+5; web and network play</td>
 </tr>
 <tr class="even">
 <td><strong>Railways</strong></td>
 <td>OpenTTD with OpenGFX, OpenSFX, OpenMSX</td>
 <td>Transport and economy</td>
 <td>GPL-2.0 (engine and the free graphics, sound and music sets)</td>
-<td>Small, 2D; <strong>[lite]</strong>, runs everywhere. The
+<td>Small, 2D; <strong>[1.0]</strong>, runs everywhere. The
 <strong>model case</strong>: it began needing the original <em>Transport
 Tycoon Deluxe</em> data and now ships with free sets of its own</td>
 </tr>
@@ -740,7 +741,7 @@ Tycoon Deluxe</em> data and now ships with free sets of its own</td>
 <td>Widelands</td>
 <td>Economy and building</td>
 <td>GPL-2.0+</td>
-<td>~400 MB, 2D; <strong>[lite]</strong></td>
+<td>~400 MB, 2D; <strong>[1.0]</strong></td>
 </tr>
 <tr class="even">
 <td><strong>Empires</strong></td>
@@ -761,15 +762,14 @@ Tycoon Deluxe</em> data and now ships with free sets of its own</td>
 <td>Warzone 2100</td>
 <td>Real-time strategy, near future</td>
 <td>GPL-2.0+ (released by Pumpkin Studios / Eidos in 2004)</td>
-<td>~500 MB, 3D; <strong>[lite]</strong> on Zen 2 and Intel 10th
-gen</td>
+<td>~500 MB, 3D; <strong>[1.0]</strong> on Zen 2 and Intel 10th gen</td>
 </tr>
 <tr class="odd">
 <td><strong>Tanks and worms</strong></td>
 <td>Hedgewars</td>
 <td>Turn-based artillery, funny</td>
 <td>GPL-2.0 code, mixed free art</td>
-<td>Small; <strong>[lite]</strong>, family game</td>
+<td>Small; <strong>[1.0]</strong>, family game</td>
 </tr>
 <tr class="even">
 <td><strong>Command</strong></td>
@@ -906,6 +906,11 @@ game files</em>; the LTDFM soundtrack pack only after a written
 agreement.</li>
 <li>Version 1.1: native Neo ports of the Open Games Pack (steps 566 to
 571).</li>
+<li>Version 1.3: Neo's own games made in Neo BASIC and Rust (Dijana's
+Trail, Forest Bane, Sputnik 89, steps 924 to 940), engine demos that
+grow into games and the rest of the games above with Orbit and Arena 22
+in full (steps 941 to 949 and 960 to 971) (<a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>).</li>
 </ol>
 <p>Games use the same help rules as other programs (<a
 href="HELP.html">HELP.md</a>): the simple name, the "based on" line, and a
@@ -915,7 +920,8 @@ first page of "How to play".</p>
 <p>On the concept computers (Neo 500, 2000, 4000 and the NeoPocket
 handheld; concept hardware, not needed) each game would also show off a
 Neo chip or an FPGA core, and Arcade would get FPGA cores. None of this
-is needed for Lite (<a
+is needed for NBPOS; a build tuned for that hardware would only be an
+optimisation sub-version (<a
 href="CONCEPT-COMPUTER.html">CONCEPT-COMPUTER.md</a>).</p>
 </blockquote>
 </body>

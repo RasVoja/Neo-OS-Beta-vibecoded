@@ -2,7 +2,7 @@
 
 [English](COMING-FROM.md) · **Srpski** · Korak 368, 11. decembar 2026.
 
-Neo Boing Platinum OS Lite pozajmljuje od mnogo sistema. Ako znaš neki od njih, ova strana kaže šta ovde radi isto. Iste tabele su u Neo DOS-u: `KEYS FROM <sistem>` (Windows, Mac, Amiga, Linux, QL, console, rare). Poslednja strana obilaska pri prvom paljenju ima dugme za svaki sistem, a `TOUR FROM <sistem>` čuva izbor u `ENVARC:from`.
+Neo Boing Platinum OS pozajmljuje od mnogo sistema. Ako znaš neki od njih, ova strana kaže šta ovde radi isto. Iste tabele su u Neo DOS-u: `KEYS FROM <sistem>` (Windows, Mac, Amiga, Linux, QL, console, rare). Poslednja strana obilaska pri prvom paljenju ima dugme za svaki sistem, a `TOUR FROM <sistem>` čuva izbor u `ENVARC:from`.
 
 ## Windows
 

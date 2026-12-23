@@ -1,4 +1,4 @@
-# Kako doprineti Neo Boing Platinum OS Lite-u
+# Kako doprineti Neo Boing Platinum OS-u
 
 *English: [CONTRIBUTING.md](CONTRIBUTING.md)*
 

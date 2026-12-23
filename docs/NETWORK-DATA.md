@@ -6,9 +6,9 @@
 
 NBPOS treats the network, file types and devices the way AmigaOS did: the system knows them, so every program gets them for free. This page lists the built-in network services, the way drivers are loaded, and what NBPOS offers for home networks and databases, with an honest note on how much each helps the user.
 
-Everything here is **[lite]** (or **[done]** where marked) and runs on ordinary x86_64 and ARM computers. Nothing needs Neo hardware. The first versions of the network services run in the **Linux box** (the applications domain) and move to native Neo components later; licences are re-checked before any code is merged, and programs under GPL-2.0-only, AGPL or other licences ship as separate programs, never merged into NBPOS code (which is GPLv3-or-later).
+Everything here is **[1.0]** (or **[done]** where marked) and runs on ordinary x86_64 and ARM computers. Nothing needs Neo hardware. The first versions of the network services run in the **Linux box** (the applications domain) and move to native Neo components later; licences are re-checked before any code is merged, and programs under GPL-2.0-only, AGPL or other licences ship as separate programs, never merged into NBPOS code (which is GPLv3-or-later).
 
-Tags: **[done]** works and is tested in CI · **[next]** being built · **[lite]** planned for Lite.
+Tags: **[done]** works and is tested in CI · **[next]** being built · **[1.0]**, **[1.1]**, **[1.2]**, **[1.3]** planned for that version of Neo Boing Platinum OS · **[later]** after 1.3, no version yet.
 
 ## 1. The idea: datatypes, for the network too
 
@@ -16,7 +16,7 @@ On the Amiga (AmigaOS 3.0, 1992) a *datatype* taught the whole system a file for
 
 **What the user gets:** one place to update and one set of privacy rules (Lock shows which service touches the network); smaller programs; the same right-click menu everywhere.
 
-## 2. Built-in network services [lite]
+## 2. Built-in network services [1.0]
 
 | Service | What the user does | Based on (licence) | How much it helps |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ Every service is off the network until a program asks for it, and Lock lists eac
 AmigaOS kept device drivers in `DEVS:` and started a device only when it was *mounted*, from its mount entry. Nothing was loaded for hardware that was not there. NBPOS follows the same rule:
 
 - **[done] in part:** the Fortress kernel already starts a driver only when it finds its device: USB (xHCI) only if a USB controller is on the PCI bus, virtio input only for virtio input devices, the disk only when a disk answers. The boot log (`BOOTLOG` in Neo DOS) shows what was found and what was started.
-- **[lite]:** drivers live as separate files in `DEVS:` (one small description per driver: PCI or USB class, vendor and device numbers). At start the system reads the PCI, USB and ACPI lists and starts only the matching drivers, each as its own isolated program. A device plugged in later (USB, Thunderbolt, a network share) is started at that moment and stopped when it is removed.
-- **[lite]:** every volume is mounted on purpose and has a name: `DH0:`, `USB0:`, `NAS:`, `RAD:`. The user sees and can change the mount entry in plain text (Neo DOS `MOUNT`, `ASSIGN`, and the *Devices* page in Settings), as on the Amiga.
+- **[1.0]:** drivers live as separate files in `DEVS:` (one small description per driver: PCI or USB class, vendor and device numbers). At start the system reads the PCI, USB and ACPI lists and starts only the matching drivers, each as its own isolated program. A device plugged in later (USB, Thunderbolt, a network share) is started at that moment and stopped when it is removed.
+- **[1.0]:** every volume is mounted on purpose and has a name: `DH0:`, `USB0:`, `NAS:`, `RAD:`. The user sees and can change the mount entry in plain text (Neo DOS `MOUNT`, `ASSIGN`, and the *Devices* page in Settings), as on the Amiga.
 
 **What the user gets:** faster start (the yardstick is under 5 seconds to the desk on an SSD, see the list in [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md)), less memory used, a smaller attack surface, and a clear answer to "what is running on my computer?". A broken driver for one device cannot stop the rest.
 
-## 4. Home networks and phones [lite]
+## 4. Home networks and phones [1.0]
 
 | What | Use | Based on (licence) |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ AmigaOS kept device drivers in `DEVS:` and started a device only when it was *mo
 | **Phone link** | Files, clipboard, notifications and the phone's camera on the computer; send a file to a phone nearby | KDE Connect (GPL-2.0 or later), LocalSend (Apache-2.0); see the [phone link demo](html/en/demo/neo-phone-link.html) |
 | **Neighbourhood** | File sending and mail between NBPOS computers in the house, borrowing power (Co-op) | see [FEATURES.md](FEATURES.md) |
 
-## 5. Databases [lite]
+## 5. Databases [1.0]
 
 | What | Who it is for | Based on (licence) |
 | --- | --- | --- |

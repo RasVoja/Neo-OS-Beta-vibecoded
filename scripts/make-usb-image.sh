@@ -1,12 +1,12 @@
 #!/bin/sh
-# Builds a bootable Neo Boing Platinum OS Lite image for x86_64 PCs:
+# Builds a bootable Neo Boing Platinum OS image for x86_64 PCs:
 #   scripts/make-usb-image.sh [default-entry]
 # The image is a hybrid ISO made by grub-mkrescue: it boots from a CD or,
 # written to a USB stick (dd, or Raspberry Pi Imager / balenaEtcher), on
 # PCs with BIOS or UEFI. GRUB loads Fortress with Multiboot2 and the boot
 # image as its first module. Prints the image's path.
 #
-# Menu entries: 0 Neo Boing Platinum OS Lite (default), 1 text only, 2 the boot self-test,
+# Menu entries: 0 Neo Boing Platinum OS (default), 1 text only, 2 the boot self-test,
 # 3 restarts through the BIOS only (no warm jump), 4 the Minimum profile (step 403).
 # Needs grub-pc-bin, grub-efi-amd64-bin, xorriso and mtools (Debian/Ubuntu).
 set -e
@@ -36,7 +36,7 @@ mkdir -p "$stage/guide"
 cp -r guide/html-en guide/html-sr "$stage/guide/"
 cat > "$stage/guide/index.html" <<'HTML'
 <!doctype html><meta charset="utf-8"><title>NBPOS guide</title>
-<h1>Neo Boing Platinum OS Lite</h1>
+<h1>Neo Boing Platinum OS</h1>
 <p><a href="html-en/index.html">User guide (English)</a></p>
 <p><a href="html-sr/index.html">Vodič (srpski)</a></p>
 HTML
@@ -58,7 +58,7 @@ set gfxpayload=1920x1080x32,1024x768x32,800x600x32,auto
 set timeout=1
 set default=$default
 
-menuentry "Neo Boing Platinum OS Lite" {
+menuentry "Neo Boing Platinum OS" {
     multiboot2 /boot/fortress neo.shell
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
@@ -66,7 +66,7 @@ menuentry "Neo Boing Platinum OS Lite" {
     boot
 }
 
-menuentry "Neo Boing Platinum OS Lite: text only (no desk, shows the boot log)" {
+menuentry "Neo Boing Platinum OS: text only (no desk, shows the boot log)" {
     multiboot2 /boot/fortress neo.text
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
@@ -74,7 +74,7 @@ menuentry "Neo Boing Platinum OS Lite: text only (no desk, shows the boot log)" 
     boot
 }
 
-menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts after)" {
+menuentry "Neo Boing Platinum OS: boot self-test (for developers; restarts after)" {
     multiboot2 /boot/fortress neo.test
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
@@ -84,7 +84,7 @@ menuentry "Neo Boing Platinum OS Lite: boot self-test (for developers; restarts 
 
 # Restarts always through the BIOS (no warm jump): for a PC where Neo's
 # warm restart (kexec, docs/RAD.md) shows a black screen or freezes.
-menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm restart freezes)" {
+menuentry "Neo Boing Platinum OS: restart through the BIOS (if the warm restart freezes)" {
     multiboot2 /boot/fortress neo.shell neo.restart=bios
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress
@@ -94,7 +94,7 @@ menuentry "Neo Boing Platinum OS Lite: restart through the BIOS (if the warm res
 
 # Step 403: every part at Minimum and the effects off, this once (an old
 # PC, a slow screen, or to see whether the effects are the trouble).
-menuentry "Neo Boing Platinum OS Lite: Minimum profile (effects off, this once)" {
+menuentry "Neo Boing Platinum OS: Minimum profile (effects off, this once)" {
     multiboot2 /boot/fortress neo.shell neo.level=min
     module2 /boot/bootfs.tar bootfs
     module2 /boot/fortress install:fortress

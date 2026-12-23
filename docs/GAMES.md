@@ -1,31 +1,31 @@
-# Games in Lite
+# Games in 1.0, 1.3 and later
 
 **English** · [Srpski](GAMES.sr.md) · Plan, 27 November 2026
 
-The owner asked to move the games, and as many earlier Pro features as possible, into the **Lite** version. Rule: a game goes into Lite if it runs in software on generic x86_64 or ARM hardware. Every game below runs in software on such hardware; how well each class of game runs on a Raspberry Pi 5, an Intel Core 10th generation and an AMD Zen 2 PC is estimated in [FEATURES.md, section 4](FEATURES.md#4-performance-on-todays-hardware-estimate).
+The owner asked to move the games, and as many earlier Pro features as possible, into the plan for ordinary PCs. Rule: a game goes into the plan if it runs in software on generic x86_64 or ARM hardware. Every game below runs in software on such hardware. Ready-made games, Arcade and the strategy shelf are **1.0**; Neo's own games are **1.3** ([ROADMAP-1.3.md](ROADMAP-1.3.md)). How well each class of game runs on a Raspberry Pi 5, an Intel Core 10th generation and an AMD Zen 2 PC is estimated in [FEATURES.md, section 4](FEATURES.md#4-performance-on-todays-hardware-estimate).
 
 Taken from the Neo games page of the overview. "Original" means an original game of the genre; licensed games need the rights holder's written licence before they ship.
 
-## Neo's own games [lite]
+## Neo's own games [1.0, 1.3]
 
-| Game | Genre | Source | Lite plan |
+| Game | Genre | Source | Version and plan |
 | --- | --- | --- | --- |
-| Grandmaster | Chess | Original, Stockfish engine (GPL) | **Lite.** Engine plus Neo Kit board; 3D board only if the desktop has 3D, otherwise a flat board |
-| Solitaire and Minesweeper | Classic pack (Solitaire, FreeCell, Hearts, Minesweeper) | Original, genre of the Windows classics | **Lite, from first start.** Smallest and cheapest; first game to ship |
-| Crystal | Falling blocks, hexagonal | Original rules (Tetris is licensed) | **Lite.** Sound and particles tied to music, from Gramophone |
-| Cosmos Pinball | Pinball | Original | **Lite.** Software physics, several tables |
-| Forest Bane | 2D platformer | Original | **Lite.** Colour 2D graphics |
-| Block 70 | First-person shooter | Original, Quake engine (GPL) | **Lite, later.** Needs 3D in the Linux box or a native renderer |
-| Uskoks | Naval adventure, Adriatic, 16th century | Original | **Lite, later.** Largest game; start with trade and sailing |
-| Midnight Poker | Cards, 18+ | Original | **Lite, adult profile only.** Hidden from children's profiles ([KIDS.md](KIDS.md)); needs an age-checked profile |
-| School Bell | School adventure, side view, ZX Spectrum style | **Original**, a homage to *Skool Daze* (Microsphere, 1984, ZX Spectrum) | **Lite.** Your own pupil in a school full of teachers and classmates who follow a timetable; instead of a catapult, you win by answering questions from Neo School (maths, languages, history) and by helping classmates. Spectrum look (8 colours, attribute clash as an optional filter), Spectrum-style beeper sound. Educational on purpose: the questions come from Neo School packs, teachers can add their own |
+| Grandmaster | Chess | Original, Stockfish engine (GPL) | **1.3.** Engine plus Neo Kit board; 3D board only if the desktop has 3D, otherwise a flat board |
+| Solitaire and Minesweeper | Classic pack (Solitaire, FreeCell, Hearts, Minesweeper) | Original, genre of the Windows classics | **1.0, from first start.** Smallest and cheapest; first game to ship |
+| Crystal | Falling blocks, hexagonal | Original rules (Tetris is licensed) | **Later** (no step yet; its Jewels mode is 1.1, step 801). Sound and particles tied to music, from Gramophone |
+| Cosmos Pinball | Pinball | Original | **1.3.** Software physics, several tables |
+| Forest Bane | 2D platformer | Original | **1.3** (step 930). Colour 2D graphics |
+| Block 70 | First-person shooter | Original, Quake engine (GPL) | **1.3** (step 962). Needs 3D in the Linux box or a native renderer |
+| Uskoks | Naval adventure, Adriatic, 16th century | Original | **1.3.** Largest game; start with trade and sailing |
+| Midnight Poker | Cards, 18+ | Original | **1.3, adult profile only.** Hidden from children's profiles ([KIDS.md](KIDS.md)); needs an age-checked profile |
+| School Bell | School adventure, side view, ZX Spectrum style | **Original**, a homage to *Skool Daze* (Microsphere, 1984, ZX Spectrum) | **1.3.** Your own pupil in a school full of teachers and classmates who follow a timetable; instead of a catapult, you win by answering questions from Neo School (maths, languages, history) and by helping classmates. Spectrum look (8 colours, attribute clash as an optional filter), Spectrum-style beeper sound. Educational on purpose: the questions come from Neo School packs, teachers can add their own |
 | Warblade Neo | Shoot 'em up | **Licensed**, rights holder named in the spec | **Not until the licence exists.** Original ran in a 68030 core; a software remake is possible once licensed |
 
 ## What the showcase meant, and what changes
 
-In the specification each game also "showed a part of the hardware". On Lite every game runs in software or on the computer's own graphics card, so the line "Shows: …" is dropped from Lite documents (see the note at the end).
+In the specification each game also "showed a part of the hardware". On ordinary PCs every game runs in software or on the computer's own graphics card, so the line "Shows: …" is dropped from these documents (see the note at the end).
 
-## Ready-made games for Lite [lite]
+## Ready-made games for 1.0 [1.0]
 
 Added 27 November 2026. These games already exist as free software for x86_64 and ARM Linux, so they do not wait for Neo games or Neo hardware. They run in the **Linux box** through **Flatpak** (Flathub), appear on the games shelf under a simple name with the "based on" line ([APP-NAMES.md](APP-NAMES.md)), and get only what Lock allows: their own save folder, sound, and network only when the game needs it. 3D games use Mesa (on old PCs its software renderer, slower but working).
 
@@ -37,7 +37,7 @@ Added 27 November 2026. These games already exist as free software for x86_64 an
 | Bubbles | Frozen Bubble | Puzzle | GPL-2.0 | 2D, small, good for first start |
 | Wesnoth | Battle for Wesnoth | Turn-based fantasy strategy | GPL-2.0+ | 2D; campaigns teach slowly, suits the Calm level |
 
-## Arcade and emulators [lite]
+## Arcade and emulators [1.0]
 
 Arcade (emulators and boxes) runs these through Flatpak first and natively later. The user brings their own ROMs, disks and game files; Neo ships none.
 
@@ -75,7 +75,7 @@ Coding steps 292 to 297, about 8 person-months ([PROGRESS.md](PROGRESS.md)). A d
 
 **Why** (Vojin, 29 November 2026): "give that kind of respect and support for consoles in the main OS too, and a separate skin that changes the look of the Arcade, including the Neo Geo but also the CDTV and CD32."
 
-A **skin** changes only how the Hall looks: colours, the shape of the cover tiles, the title font, the small sounds and the short start. It is chosen **apart from the theme of the system**: a Neo Silver desk can open a Hall in Gold Cabinet. Everything here is **[lite]**.
+A **skin** changes only how the Hall looks: colours, the shape of the cover tiles, the title font, the small sounds and the short start. It is chosen **apart from the theme of the system**: a Neo Silver desk can open a Hall in Gold Cabinet. Everything here is **[1.0]**.
 
 | Skin | What the Hall looks like | Inspired by (platform, year) |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Inspired by (platform, year): the system themes of EmulationStation (2012); the 
 
 ### Consoles in the whole system (added 29 November 2026)
 
-Console games are known by the whole system, not only inside Arcade. Everything here is **[lite]**, on ordinary x86_64 and ARM computers.
+Console games are known by the whole system, not only inside Arcade. Everything here is **[1.0]**, on ordinary x86_64 and ARM computers.
 
 - **Known by their content.** Datatypes ([NETWORK-DATA.md](NETWORK-DATA.md)) know console files by what is inside them, not by the name: Super Nintendo cartridges (`.sfc`, `.smc`), Mega Drive and Master System cartridges (`.md`, `.gen`, `.sms`), Neo Geo sets (checked against MAME's own list), Jaguar cartridges (`.j64`, `.jag`), CD32 and CDTV disc images (`.iso`, `.cue`, `.chd`). The open libretro database names the game by its checksum, without the internet.
 - **From Cabinet straight into the game.** A double click on a console game opens it in Arcade in the right engine; the right-click menu has *Play in Arcade* and *Add to shelf*. Cabinet shows a cover instead of a plain file icon when the user has one.
@@ -129,7 +129,7 @@ Arcade (MAME and the retro boxes) is partly a homage to the home computers of th
 
 Programs under GPL-2.0-only or with other licences ship as separate programs, never merged into the system (the rule in [AMIGA.md](AMIGA.md)).
 
-Downloading game and music files through **qBittorrent** is also a Lite app; see [MUSIC.md](MUSIC.md) (M2).
+Downloading game and music files through **qBittorrent** is also a 1.0 app; see [MUSIC.md](MUSIC.md) (M2).
 
 ## Pursuit (working title "Potjera"): a combat racer for the full version (added 29 November 2026)
 
@@ -151,7 +151,7 @@ The owner asked whether the free games Neo gives out can get a deeper strategy g
 | Licence | **GPL-3.0** (code); OpenXcom Extended (OXCE), the fork most big mods use, is also GPL-3.0 |
 | Data files | **Needed and not free.** OpenXcom says it needs a "vanilla copy" of the original game ([openxcom.org](https://openxcom.org/?p=916)). The graphics, sounds, music and maps belong to the rights holder (today Take-Two / 2K; to be checked). The game is still sold (Steam, GOG), so it is not abandonware and Neo may **not** put the files in the ISO, in Treasury or on a mirror |
 | Demo | A playable demo of *UFO: Enemy Unknown* existed in 1994 ([UFOpaedia, Demos](https://www.ufopaedia.org/index.php/Demos_(EU))); whether OpenXcom runs on demo data and whether the demo may be redistributed is **to be checked**. Until then: no demo in the package |
-| Size and needs | Small: the engine is a few MB, the original data about 30 MB (UFO) and 60 MB (TFTD); 2D, runs on a Raspberry Pi 5 and on any Zen 2 or Intel 10th generation PC; big OXCE mods (The X-Com Files, Final Mod Pack) need more memory but still little. **[lite] candidate** |
+| Size and needs | Small: the engine is a few MB, the original data about 30 MB (UFO) and 60 MB (TFTD); 2D, runs on a Raspberry Pi 5 and on any Zen 2 or Intel 10th generation PC; big OXCE mods (The X-Com Files, Final Mod Pack) need more memory but still little. **[1.0] candidate** |
 | Big mods | Most big mods (The X-Com Files, Final Mod Pack, X-Piratez) still **need the original data** under their own art; their licences differ mod by mod, so each one is checked before Treasury offers it (to be checked) |
 | Related | **OpenApoc** (GPL-3.0) does the same for *X-COM: Apocalypse* (1997) and also needs the original CD data |
 
@@ -173,17 +173,17 @@ Inspired by: the OpenXcom data-folder setup (2010 on), the MAME ROM set audit (M
 
 These ship as ready-made games through Flatpak like the table above. All licences are **to be re-checked** before release.
 
-| Shown as | Based on | Genre | Licence (to re-check) | Size and Lite |
+| Shown as | Based on | Genre | Licence (to re-check) | Size and version |
 | --- | --- | --- | --- | --- |
-| **Alien Invasion** | UFO: Alien Invasion | X-COM-style: geoscape, bases, research, turn-based squad battles in 3D | GPL-2.0+ code; data mostly GPL and CC BY-SA, packaged in Debian main | ~1.5 GB, 3D; **[lite]** on Zen 2 and Intel 10th gen, slow on a Pi 5. The **fully free X-COM answer**; last release 2.5 (2016), so check how alive it is |
-| **Galaxies** | FreeOrion | Turn-based space empire (4X) | GPL-2.0 code, CC BY-SA 3.0 content | ~300 MB; **[lite]**, also on a Pi 5 |
-| **Civilisation** | Freeciv | Turn-based empire building | GPL-2.0+ | Small, 2D; **[lite]**, good first strategy, also on a Pi 5; web and network play |
-| **Railways** | OpenTTD with OpenGFX, OpenSFX, OpenMSX | Transport and economy | GPL-2.0 (engine and the free graphics, sound and music sets) | Small, 2D; **[lite]**, runs everywhere. The **model case**: it began needing the original *Transport Tycoon Deluxe* data and now ships with free sets of its own |
-| **Settlers** | Widelands | Economy and building | GPL-2.0+ | ~400 MB, 2D; **[lite]** |
+| **Alien Invasion** | UFO: Alien Invasion | X-COM-style: geoscape, bases, research, turn-based squad battles in 3D | GPL-2.0+ code; data mostly GPL and CC BY-SA, packaged in Debian main | ~1.5 GB, 3D; **[1.0]** on Zen 2 and Intel 10th gen, slow on a Pi 5. The **fully free X-COM answer**; last release 2.5 (2016), so check how alive it is |
+| **Galaxies** | FreeOrion | Turn-based space empire (4X) | GPL-2.0 code, CC BY-SA 3.0 content | ~300 MB; **[1.0]**, also on a Pi 5 |
+| **Civilisation** | Freeciv | Turn-based empire building | GPL-2.0+ | Small, 2D; **[1.0]**, good first strategy, also on a Pi 5; web and network play |
+| **Railways** | OpenTTD with OpenGFX, OpenSFX, OpenMSX | Transport and economy | GPL-2.0 (engine and the free graphics, sound and music sets) | Small, 2D; **[1.0]**, runs everywhere. The **model case**: it began needing the original *Transport Tycoon Deluxe* data and now ships with free sets of its own |
+| **Settlers** | Widelands | Economy and building | GPL-2.0+ | ~400 MB, 2D; **[1.0]** |
 | **Empires** | 0 A.D. | Historical real-time strategy | GPL-2.0+ code, CC BY-SA art | Already in the table above |
 | **Wesnoth** | Battle for Wesnoth | Turn-based fantasy strategy | GPL-2.0+ | Already in the table above |
-| **Warzone** | Warzone 2100 | Real-time strategy, near future | GPL-2.0+ (released by Pumpkin Studios / Eidos in 2004) | ~500 MB, 3D; **[lite]** on Zen 2 and Intel 10th gen |
-| **Tanks and worms** | Hedgewars | Turn-based artillery, funny | GPL-2.0 code, mixed free art | Small; **[lite]**, family game |
+| **Warzone** | Warzone 2100 | Real-time strategy, near future | GPL-2.0+ (released by Pumpkin Studios / Eidos in 2004) | ~500 MB, 3D; **[1.0]** on Zen 2 and Intel 10th gen |
+| **Tanks and worms** | Hedgewars | Turn-based artillery, funny | GPL-2.0 code, mixed free art | Small; **[1.0]**, family game |
 | **Command** | OpenRA | Classic real-time strategy | GPL-3.0 engine | Needs the original *Command & Conquer* / *Red Alert* data, which EA released as **freeware** (2007/2008); OpenRA's own assistant downloads it, so Arcade only points to that assistant. Whether Neo may mirror those files is **to be checked**; until then it does not |
 
 **Recommendation for the strategy shelf, in order:** Freeciv and OpenTTD first (smallest, run on a Pi 5), then UFO: Alien Invasion as the free X-COM, FreeOrion and Widelands, then OpenXcom ("Defenders") with *Bring your game files* for those who own X-COM.
@@ -235,4 +235,4 @@ Games use the same help rules as other programs ([HELP.md](HELP.md)): the simple
 
 ## Concept hardware (separate)
 
-> On the concept computers (Neo 500, 2000, 4000 and the NeoPocket handheld; concept hardware, not needed) each game would also show off a Neo chip or an FPGA core, and Arcade would get FPGA cores. None of this is needed for Lite ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).
+> On the concept computers (Neo 500, 2000, 4000 and the NeoPocket handheld; concept hardware, not needed) each game would also show off a Neo chip or an FPGA core, and Arcade would get FPGA cores. None of this is needed for NBPOS; a build tuned for that hardware would only be an optimisation sub-version ([CONCEPT-COMPUTER.md](CONCEPT-COMPUTER.md)).

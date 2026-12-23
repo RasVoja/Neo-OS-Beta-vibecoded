@@ -24,7 +24,7 @@ Same rules as in [ROADMAP-1.3.md](ROADMAP-1.3.md): art and sound only from CC0 a
 | Arena 22 | [TASK-3D.md](TASK-3D.md) | 803 | 1.2 | 3 pm |
 | Orbit (space demo on our own engine) | [TASK-3D.md](TASK-3D.md) | 804 | 1.2 | 4 pm |
 | Game tools and the first batch: Dijana's Trail, Forest Bane, Sputnik 89 | [ROADMAP-1.3.md](ROADMAP-1.3.md) | 924 to 940 | 1.3 | 23.25 pm |
-| Solitaire and Minesweeper, Crystal (base game) | [GAMES.md](GAMES.md) | no step | Lite plan, before 801 | stays as planned |
+| Solitaire and Minesweeper, Crystal (base game) | [GAMES.md](GAMES.md) | no step | 1.0 plan, before 801 | stays as planned |
 
 ## 2. Games already named in GAMES.md that have no step or version
 
@@ -64,7 +64,7 @@ A demo is small (a few minutes of play), runs from Arcade › Neo games › Demo
 | --- | --- | --- | --- | --- | --- | --- |
 | **A. Harbour** (2.5D) | `neo-25dgui.library` (step 796) | An isometric Adriatic harbour: ships come and go, click to trade, day and night | Uskoks | GPL-3.0 (Neo code), CC0 art | 1.2 (small, the library is 1.1) | 0.75 pm |
 | **B. Over the mountains** (2.5D) | Voxel Space terrain in `neo-25dgui.library` | Free flight over Tara and Durmitor height maps from open map data | an exploration or flight game | GPL-3.0; the algorithm is free to use (open versions under MIT exist, s-macke/VoxelSpace); height data from Copernicus DEM or SRTM (free with credit) | 1.2 (small) | 0.75 pm |
-| **C. Corridor** (2.5D) | A raycaster in Neo BASIC on `neo-game.library` | Walk a maze with doors and sprites, the way games of 1992 drew it; the whole engine in about 500 lines of BASIC | a lite mode of Block 70, a lesson in *Learning with Neo* | GPL-3.0 | 1.3 | 0.5 pm |
+| **C. Corridor** (2.5D) | A raycaster in Neo BASIC on `neo-game.library` | Walk a maze with doors and sprites, the way games of 1992 drew it; the whole engine in about 500 lines of BASIC | a light mode of Block 70, a lesson in *Learning with Neo* | GPL-3.0 | 1.3 | 0.5 pm |
 | **D. Night road** (3D) | `neo-3dgui.library` (step 799), software rasteriser and Vulkan | A 3D road through hills at night, headlights, one chase car; the frame budget shown on screen | Potjera | GPL-3.0, CC0 car and road models (Kenney, Quaternius) | 1.3 | 1 pm |
 | **E. Block 70 room** (3D) | ioquake3 (GPL-2.0) built natively on Neo Kit through the SDL back end of step 566 | One level of a Belgrade block of flats with free art | Block 70 | GPL-2.0 engine; free textures and models (LibreQuake set, licence to re-check, and CC0) | 1.3 | 1 pm |
 | **F. Pinball table** (2.5D) | `neo-game.library` + Box2D (MIT) | One table with a tilted top-down view, real ball physics, the platinum Boing ball as the ball | Cosmos Pinball | GPL-3.0 + MIT | 1.3 | 0.75 pm |

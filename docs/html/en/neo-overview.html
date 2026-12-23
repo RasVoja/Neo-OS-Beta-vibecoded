@@ -1695,12 +1695,12 @@ tbody + thead th{border-top:2px solid var(--line)}
       <dt>Screen</dt><dd>Any TV, a used monitor or a cheap 10" IPS panel (about €30). Nothing has to be bought with it.</dd>
       <dt>Power</dt><dd>About 5 W over USB-C. Runs from a power bank or a small 20 W solar panel.</dd></dl></div>
     <div class="pr"><span class="name">Neo Revive</span><h3>An old computer, a new life</h3><dl>
-      <dt>What</dt><dd>Neo Boing Platinum OS Lite boots from a USB stick on old laptops, PCs and ARM tablets. Fortress (seL4) runs on both x86 and ARM.</dd>
+      <dt>What</dt><dd>Neo Boing Platinum OS boots from a USB stick on old laptops, PCs and ARM tablets. Fortress (seL4) runs on both x86 and ARM.</dd>
       <dt>Why</dt><dd>Used laptops cost €0 to 50, and would otherwise become e-waste.</dd>
       <dt>Where</dt><dd>Schools, libraries and clubs with an installation stick and a list of tested computers.</dd>
       <dt>Doesn't run everywhere</dt><dd>Only on tested computers: 64-bit Intel or AMD with UEFI, roughly from 2012, at least 2 GB, Intel or AMD graphics (Nvidia only basic), and a few ARM boards of the single-board computer class. An old 32-bit PC can't. Before installation the stick checks the computer and says whether it will work.</dd>
       <dt>Drivers</dt><dd>The only exception to the rule about our own drivers: for old PCs Linux driver code is used, locked in isolated parts of Fortress.</dd></dl></div>
-    <div class="pr"><span class="name">Neo Boing Platinum OS Lite</span><h3>Same kernel, less shine</h3><dl>
+    <div class="pr"><span class="name">Neo Boing Platinum OS</span><h3>Same kernel, less shine</h3><dl>
       <dt>Same</dt><dd>Fortress, Neo Kit, file formats, Quartet, Leaf, the Board, Lux and Neo BASIC.</dd>
       <dt>Less</dt><dd>Only the Retro style and the Calm level, no 3D effects. Old games run through an emulator (8 and 16 bits without problems), not through an FPGA.</dd>
       <dt>Easy</dt><dd>Easy mode is the default, and apps are chosen for 1 to 2 GB of RAM.</dd></dl></div>
@@ -1716,7 +1716,7 @@ tbody + thead th{border-top:2px solid var(--line)}
       <dt>Solidarity</dt><dd>Proposal: 2% of every Neo 2000 and 4000 goes into a fund for the Neo 100 in schools.</dd>
       <dt>Longevity</dt><dd>The same board for at least 7 years, parts and repair at home.</dd></dl></div>
   </div>
-  <p class="note">All prices are estimates for a run of 100,000 units a year and have not been checked against quotes. Neo 100 and Neo Boing Platinum OS Lite are planned for version 1.1, and Revive for 1.5. Neo 100 and Revive are part of the Neo community on an equal footing with the other models.</p>
+  <p class="note">All prices are estimates for a run of 100,000 units a year and have not been checked against quotes. Neo 100 and Neo Boing Platinum OS are planned for version 1.1, and Revive for 1.5. Neo 100 and Revive are part of the Neo community on an equal footing with the other models.</p>
 </section>
 
 <section id="znanje">
@@ -2596,11 +2596,11 @@ const F='IBM Plex Sans',M='IBM Plex Mono';
 const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.m?M:F}" font-size="${o.s||13}" ${o.b?'font-weight="600"':''} ${o.a?`text-anchor="${o.a}"`:''} fill="${o.c||'var(--fg)'}">${s}</text>`;
 let o=`<rect width="1200" height="430" fill="var(--panel)"/>`;
 o+=t(24,30,'One family, from an old laptop to a tower: the same formats, the same community',{b:1,s:14});
-const L=[['Neo Revive','€0 to 50','old laptop, PC or tablet','Neo Boing Platinum OS Lite from a USB key','#8a6a2a'],
+const L=[['Neo Revive','€0 to 50','old laptop, PC or tablet','Neo Boing Platinum OS from a USB key','#8a6a2a'],
 ['Neo 100','€60 to 90','ARM board in the keyboard','TV or a used monitor, 5 W','#2d6a4f'],
-['Neo 500','€700 to 900','Neo package, FPGA','full Neo Boing Platinum OS','#56616a'],
-['Neo 2000','€1,600 to 2,000','VSA-6000, Satellite option','full Neo Boing Platinum OS','#0d6f78'],
-['Neo 4000','€3,500 to 4,500','everything, up to 8 chiplets','full Neo Boing Platinum OS','#7a1f3d']];
+['Neo 500','€700 to 900','Neo package, FPGA','Neo Boing Platinum OS (Neo hardware sub-version)','#56616a'],
+['Neo 2000','€1,600 to 2,000','VSA-6000, Satellite option','Neo Boing Platinum OS (Neo hardware sub-version)','#0d6f78'],
+['Neo 4000','€3,500 to 4,500','everything, up to 8 chiplets','Neo Boing Platinum OS (Neo hardware sub-version)','#7a1f3d']];
 L.forEach((l,i)=>{const x=24+i*234,h=70+i*28,y=250-h;
 o+=`<rect x="${x}" y="${y}" width="214" height="${h}" rx="8" fill="${l[4]}"/>`+t(x+12,y+24,l[0],{c:'#fff',b:1,s:15})+t(x+12,y+44,l[1],{c:'#fff',s:12,m:1});
 o+=t(x,276,l[2],{s:12})+t(x,294,l[3],{s:11.5,c:'var(--muted)'});});

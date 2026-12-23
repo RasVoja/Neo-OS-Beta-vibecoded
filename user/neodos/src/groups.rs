@@ -59,8 +59,8 @@ pub(crate) const GROUPS: [(&str, &str, &str, u32, bool, &str, &str); 8] = [
         "Retro and Arcade",
         350,
         true,
-        "Arkada, MAME [lite], Amiga i Atari kutije",
-        "Arcade, MAME [lite], Amiga and Atari boxes",
+        "Arkada, MAME, Amiga i Atari kutije",
+        "Arcade, MAME, Amiga and Atari boxes",
     ),
     (
         "music",

@@ -4,7 +4,7 @@
 
 Svaki Neo video pripada jednoj od dve strane, isto kao i dokumenti (vidi [CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)):
 
-- **Sistem**: Neo Boing Platinum OS Lite na običnim x86_64 PC računarima i ARM pločama. Radi danas ili je u planu za Lite.
+- **Sistem**: Neo Boing Platinum OS na običnim x86_64 PC računarima i ARM pločama. Radi danas ili je u planu za 1.0 i kasnije.
 - **Konceptni hardver**: računari Neo 500, 2000 i 4000. Ne postoje; to je ideja za budućnost, i sistem ne zavisi od njih.
 
 Dijana, za sada logo sistema, otvara i zatvara videe o sistemu i sedi u uglu videa o mogućnostima. Konceptni video nosi oznaku *Konceptni hardver · ne postoji* na svakom slajdu koji pokazuje Neo hardver.
@@ -13,7 +13,7 @@ Dijana, za sada logo sistema, otvara i zatvara videe o sistemu i sedi u uglu vid
 
 | Video | Srpski | English | Šta prikazuje |
 | --- | --- | --- | --- |
-| Neo Boing Platinum OS: sistem (1:16) | [NBPOS-sistem-sr.mp4](video/sr/NBPOS-sistem-sr.mp4) | [NBPOS-system-en.mp4](video/en/NBPOS-system-en.mp4) | Pravi snimci ekrana iz QEMU-a: paljenje ISO-a preko BIOS-a i UEFI-ja, prvi prozor, Neo DOS, srpska latinica, drajveri; put ka Genode-u na seL4; zatim šta je u planu za Lite (Pločice i Traka, Prvi Sto, plan za AmigaOS, Ormar Pro, sve što ne traži poseban hardver) |
+| Neo Boing Platinum OS: sistem (1:16) | [NBPOS-sistem-sr.mp4](video/sr/NBPOS-sistem-sr.mp4) | [NBPOS-system-en.mp4](video/en/NBPOS-system-en.mp4) | Pravi snimci ekrana iz QEMU-a: paljenje ISO-a preko BIOS-a i UEFI-ja, prvi prozor, Neo DOS, srpska latinica, drajveri; put ka Genode-u na seL4; zatim šta je u planu za 1.0 (Pločice i Traka, Prvi Sto, plan za AmigaOS, Ormar Pro, sve što ne traži poseban hardver) |
 | Šta je novo u sistemu (0:46) | [NBPOS-sta-je-novo-sr.mp4](video/sr/NBPOS-sta-je-novo-sr.mp4) | [NBPOS-whats-new-en.mp4](video/en/NBPOS-whats-new-en.mp4) | Pravi snimci ekrana iz QEMU-a najnovijih koraka: Dijana na Traci (pozdravlja, njuška, drema), njen savet posle greške, laku noć pri gašenju, pločica Merač, raspored tastature na Traci; ispod haube: bez treperenja (bafer u memoriji), USB iza razdelnika, USB i PCI u Neo DOS-u |
 | Neo DOS 0.4 (0:53) | [Neo-DOS-0.4-sr.mp4](video/sr/Neo-DOS-0.4-sr.mp4) | [Neo-DOS-0.4-en.mp4](video/en/Neo-DOS-0.4-en.mp4) | Koraci 65 do 92, pravi snimci iz QEMU-a: skripte (ECHO >, EXECUTE, startup-sequence), RENAME, SEARCH, FIND, DIR sa šablonom, DATE i datumi u DIR-u, TOUCH, HEAD, TAIL, WC, SORT, TAC, CMP, NUMBER, CALC, HEXDUMP, ALIAS, REPEAT, WAIT, VERSION |
 | Radni sto raste (0:40) | [NBPOS-radni-sto-sr.mp4](video/sr/NBPOS-radni-sto-sr.mp4) | [NBPOS-the-desk-en.mp4](video/en/NBPOS-the-desk-en.mp4) | Koraci 67 do 73: Neo meni iz Dijanine glave, njeno „laku noć”, zatvaranje prozora i spisak prozora na Traci, spuštanje na Traku, sto na ekranu 1920 x 1080 |

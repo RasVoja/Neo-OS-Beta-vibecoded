@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Trying Neo Boing Platinum OS Lite on a real PC</title>
+  <title>Trying Neo Boing Platinum OS on a real PC</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -26,8 +26,8 @@
 </head>
 <body>
 <p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
-<h1 id="trying-neo-boing-platinum-os-lite-on-a-real-pc">Trying Neo Boing
-Platinum OS Lite on a real PC</h1>
+<h1 id="trying-neo-boing-platinum-os-on-a-real-pc">Trying Neo Boing
+Platinum OS on a real PC</h1>
 <p><strong>English</strong> · <a href="../html-sr/REAL-PC-TEST.sr.html">Srpski</a> ·
 28 November 2026</p>
 <p>The ISO runs in QEMU on every change. What QEMU cannot show is how it
@@ -46,7 +46,7 @@ disks.</p>
 machine</h2>
 <p>The image is x86_64 only for now; an ARM image for the Raspberry Pi 5
 comes later. The machines we most want reports from are the yardsticks
-of Lite: any <strong>AMD Zen 2</strong> PC (Ryzen 3000, and Zen 2 APUs
+of NBPOS: any <strong>AMD Zen 2</strong> PC (Ryzen 3000, and Zen 2 APUs
 such as the Ryzen 5 4600G or 4500U) and any <strong>Intel Core 10th
 generation</strong> PC (such as the i5-10400). Older and newer PCs are
 welcome too.</p>
@@ -55,7 +55,7 @@ welcome too.</p>
 <tr class="header">
 <th></th>
 <th>Today's image (this test)</th>
-<th>Planned Lite 1.0 (estimate)</th>
+<th>Planned 1.0 (estimate)</th>
 </tr>
 </thead>
 <tbody>
@@ -199,7 +199,7 @@ the test, and back on afterwards.</li>
 <li>Pick the stick in the one-time boot menu (often F8, F11, F12 or Esc
 while the PC starts).</li>
 <li>GRUB shows three entries for <strong>one second</strong> (press ↓ to
-stop the count). The first, <strong>Neo Boing Platinum OS Lite</strong>,
+stop the count). The first, <strong>Neo Boing Platinum OS</strong>,
 starts the desk. The second, <strong>text only</strong>, does not start
 the desk: it keeps the boot log on the screen (white letters on black),
 which is what to photograph when the first entry gives a black screen;
@@ -1979,8 +1979,8 @@ hand while a restart cannot keep it)</td>
 <tr class="even">
 <td>4</td>
 <td>Start the ISO and touch nothing</td>
-<td>after one second GRUB starts the first entry (Neo Boing Platinum OS
-Lite), not the third</td>
+<td>after one second GRUB starts the first entry (Neo Boing Platinum
+OS), not the third</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -2296,6 +2296,669 @@ RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and
 the NVMe queues (photo); 8) copy a file from the Windows partition; 9)
 NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the
 Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.</p>
+<h2
+id="4bz-usb-sound-testing-with-notes-on-a-stick-screen-pictures-by-key-dijanas-welcome-and-log-off-calendar-energy-offline-day-spelling-sheet-neo-basic-18-december-2026-steps-689-691-898-899-900-274-218-215-578-579-577-759-761-258-260-263-264-265-503-235">4bz.
+USB sound, testing with notes on a stick, screen pictures by key,
+Dijana's welcome and log off, calendar, energy, Offline day, spelling,
+sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274,
+218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503,
+235)</h2>
+<p>Start the installed Neo updated with the new files (INSTALL UPDATE,
+or Neo menu › Update Neo from a flash stick). Plug in a FAT32 or exFAT
+USB stick first: the results and the pictures go there. Plug the board's
+USB sound (Realtek ALC1220-VB on the WRX80) or any USB headset in as
+usual. Takes about 25 minutes. <strong>Write your BitLocker recovery key
+down before the test.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>USB</code>, then <code>SOUND</code></td>
+<td>A line <em>USB sound (USB Audio Class, played by Neo: step 689)</em>
+for the sound device; <code>SOUND</code> names the USB card with UAC 1
+or 2, channels, bits and rate; photo of both</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND TEST</code>, <code>SOUND TEST LEFT</code>,
+<code>FRULA</code></td>
+<td>You hear the chime, then only the left side, then the frula, from
+the USB sound; if not: <code>SOUND WHY</code> and
+<code>BOOTLOG usb</code> (photo)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>TALAS OPEN samples:rege-ritam-75.wav</code>, then
+<code>TALAS PLAY</code></td>
+<td>The beat plays through the USB sound</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>TESTER KRENI</code> (EN <code>TESTER GO</code>): P, F with a
+comment, S, then Q</td>
+<td>Task by task with your comment kept; at the end <em>Written to
+USB0:tester-results.txt</em> and <em>.md</em>; open the TXT on Windows:
+one line per task with your note and the total</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>TESTER PASS 3 radi</code>,
+<code>TESTER NOTE 4 nisam stigao</code>, <code>TESTER EXPORT</code></td>
+<td><em>Note for 4: ...</em>; the files on the stick are refreshed</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Press <strong>Win+Shift+P</strong> on the desk</td>
+<td>Dijana says where the picture went: <em>USB0:t/grab-NNN.bmp</em>; on
+Windows the BMP opens and shows the desk</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Win+Shift+R</strong>, wait 10 s,
+<strong>Win+Shift+R</strong> again</td>
+<td>A recording starts, then stops; the frames are on the stick</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>GRAB TO DH0</code>, Win+Shift+P,
+<code>GRAB TO AUTO</code></td>
+<td>The picture goes to DH0:t/ while set; AUTO goes back to USB0:
+first</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Restart Neo</td>
+<td>At the start Dijana's welcome for two seconds (<em>Dobar dan! Dijana
+te čeka.</em> by the hour); the first window says <em>Hi! I am
+Dijana...</em> with the keys, no more words about the kernel</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Neo menu › <em>Log off…</em> (or <code>ODJAVA</code>)</td>
+<td><em>Logging off. See you soon!</em> with Dijana, then the lock
+screen; Enter (or your PIN) opens it and Dijana says hello again</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>GOODBYE OFF</code>, restart, then <code>GOODBYE ON</code></td>
+<td>No welcome while off; back when on</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>KALENDAR</code>, <code>KALENDAR GODINA</code>,
+<code>PRAZNICI 2027</code></td>
+<td>This month with today in brackets and holidays starred, working
+days; the year with working days per month; Orthodox Easter 2027 on 2
+May, Labour Day moved to 4 May</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>ENERGIJA</code>, then <code>ENERGIJA CENA 9,5</code> and
+<code>ENERGIJA 5</code></td>
+<td>On the Threadripper: <em>The processor draws now: NN.N W (AMD
+RAPL...)</em> and the cost of a month at your price; photo</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>BEZMREZE ON</code>, <code>NTP</code>,
+<code>NOTIFY zdravo</code>, <code>BEZMREZE OFF</code></td>
+<td>NTP waits (<em>Offline day: the network rests</em>), NOTIFY keeps
+quiet; after OFF both work</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Write a text with <em>neznam</em> and <em>predpostavka</em> (WRITE
+or a stick file), <code>PRAVOPIS &lt;file&gt;</code>, then
+<code>PRAVOPIS &lt;file&gt; ISPRAVI</code></td>
+<td>Both found with the right form; the file corrected, the old one as
+.old</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>A CSV from Excel with <code>;</code> and a formula cell
+<code>=SUM(B2:B4)</code> on the stick,
+<code>TABLICA usb0:&lt;file&gt;.csv</code></td>
+<td>The table with the sum to the para;
+<code>TABLICA ... SAVE usb0:out.csv</code> opens in Excel with
+values</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><code>BASIC DIM A(3) : A(2) = 5 : MAT PRINT A</code>,
+<code>BASIC BEEP 300, 440</code></td>
+<td><em>0 0 5 0</em>; a short beep from the USB sound</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>A Neo BASIC program on the stick with <code>DEFine PROCedure</code>,
+<code>REPeat ... EXIT</code>, <code>OPEN_NEW #1</code> and
+<code>PRINT #1</code>; then
+<code>BASIC RENUM usb0:&lt;file&gt; 100 10</code></td>
+<td>It runs and writes its file; RENUM numbers it anew with the GOTOs
+changed</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td><code>DIR DH0: &gt; usb0:dir.txt</code>,
+<code>DIR DH0: | GREP s</code>, <code>CLIPS</code></td>
+<td>The list in the file, the filtered lines, the last clips</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td><code>DISC MOUNT &lt;an .iso on the stick&gt;</code>,
+<code>DIR CD0:</code>, <code>EJECT</code></td>
+<td>The disc image as CD0:, its files, then ejected</td>
+</tr>
+<tr class="odd">
+<td>21</td>
+<td>Start menu of the installed disk</td>
+<td>A new row <em>Neo, Minimum profile (when a start goes
+wrong)</em></td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td><code>STARTUP</code></td>
+<td>Each start script with <em>ran, N ms</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) USB sound found; 2) chime, left, frula; 3) Talas
+on USB; 4) TESTER KRENI to the stick; 5) PASS, NOTE, EXPORT; 6)
+Win+Shift+P; 7) Win+Shift+R; 8) GRAB TO; 9) welcome at start; 10) Log
+off; 11) GOODBYE OFF; 12) calendar; 13) energy; 14) Offline day; 15)
+spelling; 16) sheet; 17) arrays and BEEP; 18) procedures, files, RENUM;
+19) &gt; and |, CLIPS; 20) CD0:; 21) Minimum in the start menu; 22)
+start times.</p>
+<h2
+id="4by-page-protection-the-pcs-level-neo-zen-start-up-lines-cleaning-the-eggs-neo-basic-17-december-2026-steps-497-498-500-501-503-401-to-404-408-390-391-840-417-585-273-235-255-259-261">4by.
+Page protection, the PC's level, Neo Zen, start-up lines, cleaning, the
+eggs, Neo BASIC (17 December 2026, steps 497, 498, 500, 501, 503, 401 to
+404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)</h2>
+<p>Start the installed Neo updated with the new files. Takes about 15
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PROFILE</code></td>
+<td>A line <em>Page protection: NX on, global kernel pages on, SMEP on,
+UMIP on, SMAP not yet; 1 GiB pages: N in use</em>; on the Threadripper
+all four <em>on</em> and about 60 GiB pages; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Use the desk for a few minutes (windows, Neo DOS, Gramophone)</td>
+<td>Nothing stops or freezes that worked before; if something does,
+start once with <code>neo.noprotect</code> (boot menu, <code>e</code>)
+and tell what changed</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>LEVEL</code> (SR <code>NIVO</code>)</td>
+<td>A line per part (Processor, Memory, Storage, Graphics, Screen) with
+Minimum, Optimal or Maximum; on the Threadripper: Processor Maximum,
+Memory Maximum, Storage Optimal, Graphics Minimum (no GPU driver yet),
+Screen Optimal; photo</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>LEVEL SET gfx opt</code>, <code>LEVEL</code>, then
+<code>LEVEL SET all auto</code></td>
+<td>Graphics shows <em>Optimal (set)</em>, then goes back</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>LEVEL CHECK</code>, restart, then <code>LEVEL CHECK</code>
+again</td>
+<td>First <em>The hardware is remembered</em>, then <em>The hardware is
+the same as last time</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Boot menu (from the stick): <em>Neo Boing Platinum OS: Minimum
+profile (effects off, this once)</em></td>
+<td>Neo DOS says <em>The Minimum profile for this start</em>; no
+effects; the next normal start has them back</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>The boot screen, a few starts</td>
+<td>Now and then a Neo Zen line (<em>Neo Zen 3: you are in charge.</em>)
+or <em>Retro but future ready.</em>; <code>ZEN</code> lists the ten
+lines</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Neo menu › About</td>
+<td>Under the version: <em>Retro but future ready</em> (SR <em>Retro,
+ali spreman za budućnost</em>)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>TASKS GROUPS</code></td>
+<td><em>System</em>, <em>Yours</em> and <em>Background</em> with tasks
+and processor time</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code>STARTUP ADD echo zdravo</code>, <code>STARTUP LIST</code>,
+<code>STARTUP OFF 1</code>, restart, <code>STARTUP ON 1</code></td>
+<td>The line is listed; when off it does not run at start; on again it
+does</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code>CLEAN</code>, then <code>CLEAN DO</code></td>
+<td>A list with sizes first, nothing removed; then <em>Removed: N
+files</em></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>GALAKSIJA</code>, <code>GURAJ</code>, <code>STAFETA</code>,
+<code>PLAVIVOZ</code>, <code>SAMOUPRAVA ver</code>, <code>ROBI</code>,
+<code>PLAN</code>, <code>MEGABIT</code>, <code>SPUTNIK</code></td>
+<td>Each plays in Neo DOS; SAMOUPRAVA approves and runs
+<code>VER</code></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>BASIC PRINT INSTR("Đurđevdan","đ"); VAL("41")+1</code> and a
+program with <code>ON ERROR GOTO</code> (docs/NEO-BASIC)</td>
+<td><em>442</em>; the error is caught, <code>ERR</code>,
+<code>ERL</code>, <code>ERR$</code> and <code>RESUME NEXT</code>
+work</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Menu bar: <em>This PC's level</em>, <em>What runs at start</em>,
+<em>Caretaker › Cleaning</em>, <em>Task groups</em>, <em>Neo Zen</em>;
+<code>PREFS FIND level</code></td>
+<td>Each runs; Prefs show the level row</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) PROFILE page protection; 2) everyday use; 3)
+LEVEL; 4) LEVEL SET; 5) LEVEL CHECK; 6) Minimum profile in the boot
+menu; 7) Zen lines at start; 8) the motto in About; 9) TASKS GROUPS; 10)
+STARTUP editor; 11) CLEAN; 12) the eggs; 13) Neo BASIC; 14) menus and
+Prefs.</p>
+<h2
+id="4bx-fonts-the-sound-map-wi-fi-and-airplane-mode-photocopies-from-scans-soft-window-edges-17-december-2026-steps-631-887-626-753-696">4bx.
+Fonts, the sound map, Wi-Fi and airplane mode, photocopies from scans,
+soft window edges (17 December 2026, steps 631, 887, 626, 753, 696)</h2>
+<p>Start the installed Neo updated with the new files. Takes about 10
+minutes. For row 1 put a TrueType font from Windows (for example
+<code>C:\Windows\Fonts\arial.ttf</code>) on a FAT32 stick.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>MOUNT</code>, then <code>FONTS USB0:arial.ttf</code> (SR
+<code>FONTOVI</code>)</td>
+<td><em>Arial Regular, outlines, N glyphs, ... KB</em> and <em>Has every
+Serbian letter, Latin and Cyrillic.</em> (or the letters it misses)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>SOUND MAP</code></td>
+<td><em>Sound map (Settings › Sound › Map):</em>, a line per program
+with a wire to card 1 and its name</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>SOUND MAP ritam 2</code>, <code>SOUND MAP SAVE pesma</code>,
+<code>SOUND MAP ritam 1</code>, <code>SOUND MAP LOAD pesma</code></td>
+<td>Ritam 8 moves to card 2 and comes back with the saved project (needs
+two cards, for example the onboard and a USB one)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WIFI</code></td>
+<td><em>Wi-Fi adapters:</em> with the card's name if the board has Wi-Fi
+(<em>... found; its driver comes in step 625</em>), else <em>No Wi-Fi
+adapter</em>; <em>Airplane mode: off</em>; photo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>WIFI AIRPLANE ON</code>, restart, <code>WIFI</code>, then
+<code>WIFI AIRPLANE OFF</code></td>
+<td><em>Airplane mode: on</em> stays after the restart</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Copy a JPEG photo of a document (for example a phone photo of an ID
+card front and back) to the stick, then
+<code>COPY PRT: USB0:front.jpg USB0:back.jpg IDCARD</code></td>
+<td><em>COPY: ID card, front and back on one page (A4, 1 cop.) written
+to RAM:copy.pcl (N bytes of PCL).</em></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>COPY PRT: USB0:front.jpg TWOUP</code> and
+<code>COPY PRT: USB0:front.jpg DARKER COPIES 2 TO RAM:c.pcl</code></td>
+<td><em>TWOUP and IDCARD need two scans</em>; the second is written with
+<em>darker, ... 2 cop.</em></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>View › Effects › Full, open two windows</td>
+<td>Rounded windows now have a soft light edge inside the top and left
+and a dark one inside the right and bottom; photo</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>The menu bar menu with <em>Fonts (FONTS)</em>, <em>Network › Wi-Fi
+(WIFI)</em>, <em>Gramophone › Sound map</em>; <code>PREFS</code></td>
+<td>Neo DOS runs each; Prefs list <em>Fonts</em>, <em>Wi-Fi and airplane
+mode</em>, <em>Sound map</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) FONTS on a Windows font; 2) SOUND MAP; 3) move a
+wire, SAVE and LOAD; 4) WIFI; 5) airplane mode after a restart; 6) ID
+card copy; 7) TWOUP and DARKER; 8) soft window edges; 9) menus and
+Prefs.</p>
+<h2 id="4bw-partition-table-rescue-17-december-2026-step-364">4bw.
+Partition table rescue (17 December 2026, step 364)</h2>
+<p>Start Neo <strong>from the stick</strong> (the ISO). <strong>Write
+down the BitLocker recovery key first</strong> (Windows started through
+Neo's start menu can ask for it). Use a FAT32 stick for the saved table.
+Takes about 10 minutes. Only <code>CHECK</code> and <code>SAVE</code>
+are needed on your PC; <code>REPAIR</code> and <code>RESTORE</code>
+write the table, so try them only on a spare disk.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PART</code>, then <code>RESCUE GPT CHECK nvme</code> (SR
+<code>SPAS GPT PROVERI nvme</code>)</td>
+<td><em>GPT on NVME: ... sectors</em>, <em>First copy (start of the
+disk): good</em>, <em>Backup copy (end of the disk): good</em>, <em>Both
+copies are good and the same.</em>; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>MOUNT</code>, then
+<code>RESCUE GPT SAVE nvme USB0:gpt-nvme.neogpt</code></td>
+<td><em>The partition table of NVME (N partitions, disk ...) is saved in
+USB0:gpt-nvme.neogpt</em>; on Windows the file is about 17 KB</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>RESCUE GPT REPAIR nvme</code> (no confirmation)</td>
+<td>Two red lines <em>!! This writes the disk's partition table...</em>
+and nothing is written</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Menu bar › Tools › <em>Partition table rescue (RESCUE)</em></td>
+<td>Neo DOS runs <code>RESCUE GPT CHECK nvme</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>(spare disk only)
+<code>RESCUE GPT RESTORE &lt;disk&gt; USB0:gpt-&lt;disk&gt;.neogpt YES &lt;disk&gt;</code></td>
+<td><em>The partition table of ... is back as saved</em>; with the file
+of another disk: <em>... wrong disk</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) RESCUE GPT CHECK; 2) SAVE to a stick; 3) REPAIR
+without confirmation writes nothing; 4) the menu item; 5) RESTORE on a
+spare disk only.</p>
+<h2
+id="4bv-printing-without-drivers-pcl-xl-ipp-printer-status-scanning-17-december-2026-steps-630-711-721-751-752">4bv.
+Printing without drivers: PCL XL, IPP, printer status, scanning (17
+December 2026, steps 630, 711, 721, 751, 752)</h2>
+<p>Start the installed Neo updated with the new files. Takes about 15
+minutes. Sending to the printer itself comes in the next part, so the
+jobs are written to files; on Windows you can send a file to a printer
+to check it.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PRINT TEST TO RAM:t.pxl XL</code></td>
+<td><em>PRINT: 1 pages of the test page ... written to RAM:t.pxl (N
+bytes of PCL XL)</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>PRINT TEST TO RAM:t.pwg IPP</code></td>
+<td><em>... (N bytes of IPP and PWG raster)</em>; this is the format of
+the HP LaserJet MFP M139-M142</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Plug in the M139-M142 (or another printer) by USB, then
+<code>PRINTERS</code> and <code>USB</code></td>
+<td>The printer with its Device ID; <code>USB</code> says <em>printer,
+IPP over USB (driverless)</em> for the M139-M142; photo</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WRITE RAM:s.txt CODE=41000</code>, then
+<code>PRINTSTATUS RAM:s.txt</code></td>
+<td><em>Printer (PJL): stopped, needs you</em> and <em>Out of paper: put
+paper in the tray.</em></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>SCAN JOB TO RAM:j.xml COLOR PDF</code>, then
+<code>TYPE RAM:j.xml</code></td>
+<td><em>an eSCL scan job (300 dpi, colour, PDF) written to
+RAM:j.xml</em>; the XML Neo will send to the scanner</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Menu bar › View › <em>Printers › Test page (PCL XL)</em>,
+<em>(IPP)</em>, <em>Status</em></td>
+<td>Neo DOS runs each</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>(optional, on Windows) copy <code>t.pxl</code> to a stick and send
+it to a PCL 6 LaserJet
+(<code>copy /b t.pxl \\localhost\&lt;shared printer&gt;</code>)</td>
+<td>The Serbian test page with č, ć, đ and Cyrillic; photo</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) PCL XL file; 2) IPP file; 3) USB printer named; 4)
+PRINTSTATUS; 5) SCAN JOB; 6) menu items; 7) optional print from
+Windows.</p>
+<h2
+id="4bu-tuned-for-this-pc-processor-graphics-card-hdr-17-december-2026-steps-629-633-634">4bu.
+Tuned for this PC: processor, graphics card, HDR (17 December 2026,
+steps 629, 633, 634)</h2>
+<p>Start the installed Neo updated with the new files. Takes about 5
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>PROFILE</code> (or Menu bar › View › <em>Processor
+profile</em>)</td>
+<td><em>CPU family 0x17, model 0x31 ...: AMD Zen 2 (Ryzen 3000/4000,
+Threadripper 3000, EPYC Rome)</em> and <em>x86-64 level: v3; tuned: v3
+build; 4-core CCX ...</em>; photo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>GFX CARD</code> (or View › <em>Graphics card
+profile</em>)</td>
+<td><em>Card: 8086:e20b Intel Arc B580</em>, <em>Family: Intel Xe2
+(Battlemage)</em>, the best mode, 10 bits, HDR, AV1, <em>Resizable BAR:
+used when it is on in the BIOS</em>; photo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>GFX EDID</code>, then <code>GFX</code></td>
+<td>With an HDR monitor a line <em>HDR: PQ (HDR10) ..., up to N nits,
+BT.2020 colours</em>; without one no HDR line</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>BOOTLOG HDR</code></td>
+<td><em>Self-test: HDR from the EDID ok (PQ true, HLG true, 603 nits,
+BT.2020 true)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) PROFILE with Zen 2 and v3; 2) GFX CARD with Arc
+B580; 3) HDR line from the monitor; 4) the HDR self-test.</p>
+<h2
+id="4bt-camera-knowledge-library-the-treasury-shelf-17-december-2026-steps-738-741-748-879">4bt.
+Camera, Knowledge Library, the Treasury shelf (17 December 2026, steps
+738, 741, 748, 879)</h2>
+<p>Start the installed Neo updated with the new files. Takes about 10
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Plug in a USB webcam, then <code>CAMERA</code> (SR
+<code>KAMERA</code>)</td>
+<td>Its line <em>webcam (USB Video Class ...)</em>, <em>The picture
+comes with the UVC driver</em>, <em>The camera is off for every
+program.</em></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>CAMERA ALLOW snaps</code>, <code>CAMERA</code>,
+<code>CAMERA DENY snaps</code></td>
+<td><em>May use the camera: snaps</em>, then <em>snaps may not use the
+camera any more.</em>; the list stays after a restart</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>KNOW BOOT:tools/neo-znanje.zim</code> (SR
+<code>ZNANJE</code>)</td>
+<td><em>ZIM 6.1, N entries</em>, <em>Main page: Neo: programi i
+priručnik</em></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>KNOW BOOT:tools/neo-znanje.zim FIND kalk</code>, then
+<code>... READ Renewal</code></td>
+<td><em>Kalkulator</em> found; the Renewal page as text</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>(optional) a Kiwix ZIM from download.kiwix.org on a stick:
+<code>KNOW USB0:&lt;name&gt;.zim</code> and <code>FIND</code></td>
+<td>Its size and titles found; <code>READ</code> says <em>compressed
+with zstd (the decoder comes next)</em></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>TREASURY</code> (SR <code>RIZNICA</code>),
+<code>TREASURY ADD office</code>, <code>TREASURY</code>,
+<code>TREASURY REMOVE office</code></td>
+<td>The shelf with <em>[Installed]</em> and <em>[Add]</em>; Office moves
+between them; Basics cannot be removed</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Menu bar › View › <em>Camera and permissions</em>, <em>Knowledge
+Library</em>; <code>PREFS privacy</code>,
+<code>PREFS devices</code></td>
+<td>Each runs; Prefs show <em>Camera: who may use it</em> and
+<em>Printer status</em></td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) webcam named; 2) CAMERA ALLOW and DENY; 3) KNOW;
+4) FIND and READ; 5) a real Kiwix file; 6) TREASURY shelf; 7) menus and
+Prefs.</p>
+<h2
+id="4bs-report-a-bug-from-the-grim-reaper-menus-in-columns-zip-with-compression-17-december-2026-steps-772-813">4bs.
+Report a bug from the Grim Reaper, menus in columns, ZIP with
+compression (17 December 2026, steps 772, 813)</h2>
+<p>Start the installed Neo updated with the new files. Takes about 5
+minutes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Try</th>
+<th>Expect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>RUN crash</code></td>
+<td>The Grim Reaper window with five buttons; <em>Report</em> types
+<code>BUGREPORT Guru Meditation #... crash</code> and the report is in
+RAM:bug-report.txt</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Open the first menu of the menu bar (the long one)</td>
+<td>It shows in columns and every item can be clicked, also the last
+ones (before, they went past the bottom of the screen)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>PACK RAM:t.zip BOOT:s/</code>,
+<code>ZIP LIST RAM:t.zip</code></td>
+<td>The file packed with <em>deflate</em> (smaller than before); on
+Windows the ZIP opens</td>
+</tr>
+</tbody>
+</table>
+<p>Same as a list: 1) Report button; 2) long menus in columns; 3) ZIP
+with deflate.</p>
 <h2
 id="4br-renewal-what-an-update-brings-a-differential-update-going-back-17-december-2026-steps-279-280-342">4br.
 Renewal: what an update brings, a differential update, going back (17
@@ -4020,8 +4683,8 @@ it). Takes about 10 minutes.</p>
 <td>1</td>
 <td>Switch the PC on (Neo first) and wait</td>
 <td>The start menu: a frame with the entries, the first one in reverse
-colours (light bar), <em>"Neo Boing Platinum OS Lite" starts in 10
-s.</em> counting down; after 10 s Neo starts by itself; photo</td>
+colours (light bar), <em>"Neo Boing Platinum OS" starts in 10 s.</em>
+counting down; after 10 s Neo starts by itself; photo</td>
 </tr>
 <tr class="even">
 <td>2</td>

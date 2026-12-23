@@ -1,6 +1,6 @@
 # DreamCatcher: every idea has its place
 
-**English** · [Srpski](DREAMCATCHER.sr.md) · Plan, 28 November 2026 · **[lite]**
+**English** · [Srpski](DREAMCATCHER.sr.md) · Plan, 28 November 2026 · **[1.0]**
 
 DreamCatcher is a new NBPOS program: a **mind map**, a **document organiser** and a **workflow companion** in one window. It catches ideas before they fly away, shows how documents, people and tasks are tied together, and walks with you from the first sketch to the finished work. Tagline: **"Every idea has its place."**
 

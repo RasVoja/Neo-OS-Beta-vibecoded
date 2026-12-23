@@ -2,7 +2,7 @@
 
 **English** · [Srpski](FILESYSTEM.sr.md) · Plan, 29 November 2026.
 
-**Where we are today:** the Fortress has block devices (virtio, and NVMe on PCs, read only unless it is a Neo disk) and a first file system that can be written: files are appended to a ustar archive, so `tar` still reads it ([STATUS.md](STATUS.md)). There is no native Neo file system yet, no foreign file systems and no installer ([INSTALLER.md](INSTALLER.md)). This page plans them. Everything here is **[lite]**: software only, on ordinary x86_64 and ARM computers.
+**Where we are today:** the Fortress has block devices (virtio, and NVMe on PCs, read only unless it is a Neo disk) and a first file system that can be written: files are appended to a ustar archive, so `tar` still reads it ([STATUS.md](STATUS.md)). There is no native Neo file system yet, no foreign file systems and no installer ([INSTALLER.md](INSTALLER.md)). This page plans them. Everything here is **[1.0]**: software only, on ordinary x86_64 and ARM computers.
 
 ## The native Neo file system
 

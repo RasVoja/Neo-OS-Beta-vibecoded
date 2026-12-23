@@ -14,7 +14,7 @@ keys=${NEO_SB_KEY_DIR:-target/secure-boot}
 mkdir -p "$keys"
 if [ ! -f "$keys/neo-sb.key" ]; then
     openssl req -new -x509 -newkey rsa:2048 -sha256 -nodes -days 3650 \
-        -subj "/CN=Neo Boing Platinum OS Lite Secure Boot key/" \
+        -subj "/CN=Neo Boing Platinum OS Secure Boot key/" \
         -keyout "$keys/neo-sb.key" -out "$keys/neo-sb.crt" >/dev/null 2>&1
     openssl x509 -in "$keys/neo-sb.crt" -outform DER -out "$keys/neo-sb.der"
 fi

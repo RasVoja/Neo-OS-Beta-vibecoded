@@ -1,31 +1,31 @@
-# Igre u Lite-u
+# Igre u 1.0, 1.3 i kasnije
 
 [English](GAMES.md) · **Srpski** · Plan, 27. novembar 2026.
 
-Vlasnik je tražio da se igre, i što više ranijih Pro mogućnosti, prebace u **Lite** verziju. Pravilo: igra ulazi u Lite ako radi u softveru na običnom x86_64 ili ARM hardveru. Svaka igra ispod radi u softveru na takvom hardveru; koliko dobro koja vrsta igara radi na Raspberry Pi 5, Intel Core 10. generacije i AMD Zen 2 računaru procenjeno je u [FEATURES.sr.md, odeljak 4](FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
+Vlasnik je tražio da se igre, i što više ranijih Pro mogućnosti, prebace u plan za obične računare. Pravilo: igra ulazi u plan ako radi u softveru na običnom x86_64 ili ARM hardveru. Svaka igra ispod radi u softveru na takvom hardveru. Gotove igre, Arkada i polica sa strategijama su **1.0**; naše Neo igre su **1.3** ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Koliko dobro koja vrsta igara radi na Raspberry Pi 5, Intel Core 10. generacije i AMD Zen 2 računaru procenjeno je u [FEATURES.sr.md, odeljak 4](FEATURES.sr.md#4-performanse-na-današnjem-hardveru-procena).
 
 Preuzeto sa strane Neo igre iz pregleda. „Originalno” znači originalna igra žanra; licencirane igre traže pisanu licencu nosioca prava pre isporuke.
 
-## Naše Neo igre [lite]
+## Naše Neo igre [1.0, 1.3]
 
-| Igra | Žanr | Izvor | Plan za Lite |
+| Igra | Žanr | Izvor | Verzija i plan |
 | --- | --- | --- | --- |
-| Velemajstor | Šah | Originalno, motor Stockfish (GPL) | **Lite.** Motor i tabla u Neo Kitu; 3D tabla samo ako radna površina ima 3D, inače ravna tabla |
-| Pasijans i Minolovac | Paket klasika (Pasijans, Ćelije, Srca, Minolovac) | Originalno, žanr Windows klasika | **Lite, od prvog paljenja.** Najmanja i najjeftinija; prva igra koja se isporučuje |
-| Kristal | Padajući blokovi, šestougaoni | Originalna pravila (Tetris je licenciran) | **Lite.** Zvuk i čestice vezani za muziku iz Gramofona |
-| Fliper Kosmos | Fliper | Originalno | **Lite.** Softverska fizika, više stolova |
-| Šumski Bane | 2D platformer | Originalno | **Lite.** Šarena 2D grafika |
-| Blok 70 | Pucačina iz prvog lica | Originalno, Quake motor (GPL) | **Lite, kasnije.** Traži 3D u Linux boxu ili nativni renderer |
-| Uskoci | Pomorska avantura, Jadran, 16. vek | Originalno | **Lite, kasnije.** Najveća igra; početi od trgovine i plovidbe |
-| Ponoćni poker | Karte, 18+ | Originalno | **Lite, samo odrasli profil.** Skriven na dečjim profilima ([KIDS.sr.md](KIDS.sr.md)); traži profil sa proverenim uzrastom |
-| Školsko zvono | Školska avantura, pogled sa strane, u stilu ZX Spectruma | **Originalno**, omaž igri *Skool Daze* (Microsphere, 1984, ZX Spectrum) | **Lite.** Svoj đak u školi punoj nastavnika i drugara koji idu po rasporedu časova; umesto praćke, pobeđuje se odgovorima na pitanja iz Neo Škole (matematika, jezici, istorija) i pomaganjem drugarima. Izgled Spectruma (8 boja, „sudar atributa” kao filter po želji), zvuk u stilu Spectrum zvučnika. Namerno edukativna: pitanja dolaze iz paketa Neo Škole, nastavnici mogu dodati svoja |
+| Velemajstor | Šah | Originalno, motor Stockfish (GPL) | **1.3.** Motor i tabla u Neo Kitu; 3D tabla samo ako radna površina ima 3D, inače ravna tabla |
+| Pasijans i Minolovac | Paket klasika (Pasijans, Ćelije, Srca, Minolovac) | Originalno, žanr Windows klasika | **1.0, od prvog paljenja.** Najmanja i najjeftinija; prva igra koja se isporučuje |
+| Kristal | Padajući blokovi, šestougaoni | Originalna pravila (Tetris je licenciran) | **Kasnije** (još bez koraka; režim Dragulji je 1.1, korak 801). Zvuk i čestice vezani za muziku iz Gramofona |
+| Fliper Kosmos | Fliper | Originalno | **1.3.** Softverska fizika, više stolova |
+| Šumski Bane | 2D platformer | Originalno | **1.3** (korak 930). Šarena 2D grafika |
+| Blok 70 | Pucačina iz prvog lica | Originalno, Quake motor (GPL) | **1.3** (korak 962). Traži 3D u Linux boxu ili nativni renderer |
+| Uskoci | Pomorska avantura, Jadran, 16. vek | Originalno | **1.3.** Najveća igra; početi od trgovine i plovidbe |
+| Ponoćni poker | Karte, 18+ | Originalno | **1.3, samo odrasli profil.** Skriven na dečjim profilima ([KIDS.sr.md](KIDS.sr.md)); traži profil sa proverenim uzrastom |
+| Školsko zvono | Školska avantura, pogled sa strane, u stilu ZX Spectruma | **Originalno**, omaž igri *Skool Daze* (Microsphere, 1984, ZX Spectrum) | **1.3.** Svoj đak u školi punoj nastavnika i drugara koji idu po rasporedu časova; umesto praćke, pobeđuje se odgovorima na pitanja iz Neo Škole (matematika, jezici, istorija) i pomaganjem drugarima. Izgled Spectruma (8 boja, „sudar atributa” kao filter po želji), zvuk u stilu Spectrum zvučnika. Namerno edukativna: pitanja dolaze iz paketa Neo Škole, nastavnici mogu dodati svoja |
 | Warblade Neo | Pucačina | **Licencirano**, nosilac prava imenovan u specifikaciji | **Ne dok licenca ne postoji.** Original je radio u 68030 jezgru; softverski remake je moguć kad se licenca dobije |
 
 ## Šta je izloga značila i šta se menja
 
-U specifikaciji je svaka igra i „pokazivala deo hardvera”. Na Lite-u svaka igra radi u softveru ili na grafičkoj kartici samog računara, pa se red „Pokazuje: …” izbacuje iz Lite dokumenata (vidi napomenu na kraju).
+U specifikaciji je svaka igra i „pokazivala deo hardvera”. Na običnim računarima svaka igra radi u softveru ili na grafičkoj kartici samog računara, pa se red „Pokazuje: …” izbacuje iz ovih dokumenata (vidi napomenu na kraju).
 
-## Gotove igre za Lite [lite]
+## Gotove igre za 1.0 [1.0]
 
 Dodato 27. novembra 2026. Ove igre već postoje kao slobodan softver za x86_64 i ARM Linux, pa ne čekaju ni Neo igre ni Neo hardver. Rade u **Linux kutiji** preko **Flatpaka** (Flathub), pojavljuju se na polici sa igrama pod jednostavnim imenom i sa redom „zasnovano na” ([APP-NAMES.sr.md](APP-NAMES.sr.md)) i dobijaju samo ono što Brava dozvoli: svoj folder za snimljene pozicije, zvuk, a mrežu samo kad igri treba. 3D igre koriste Mesu (na starim PC-jima njen softverski renderer, sporije, ali radi).
 
@@ -37,7 +37,7 @@ Dodato 27. novembra 2026. Ove igre već postoje kao slobodan softver za x86_64 i
 | Mehurići | Frozen Bubble | Mozgalica | GPL-2.0 | 2D, mala, dobra za prvo paljenje |
 | Wesnoth | Battle for Wesnoth | Fantastična strategija na poteze | GPL-2.0+ | 2D; kampanje uče polako, pristaje nivou Mirno |
 
-## Arkada i emulatori [lite]
+## Arkada i emulatori [1.0]
 
 Arkada (emulatori i kutije) ih prvo pokreće preko Flatpaka, a kasnije izvorno. Korisnik donosi sopstvene ROM-ove, diskove i fajlove igara; Neo ne isporučuje nijedan.
 
@@ -75,7 +75,7 @@ Koraci kodiranja 292 do 297, oko 8 čovek-meseci ([PROGRESS.md](PROGRESS.md)). D
 
 **Zašto** (Vojin, 29. novembar 2026): „Da, daj i tu vrstu poštovanja i podrške za konzole i u glavnom OS-u i poseban skin uticaj na izgled Arkade (uključuje i NeoGeo ali i CDTV-CD32).”
 
-**Skin** menja samo kako Sala izgleda: boje, oblik pločica sa omotima, font naslova, male zvuke i kratak početak. Bira se **odvojeno od teme sistema**: sto u Neo Srebru može da otvori Salu u Zlatnom ormariću. Sve ovde je **[lite]**.
+**Skin** menja samo kako Sala izgleda: boje, oblik pločica sa omotima, font naslova, male zvuke i kratak početak. Bira se **odvojeno od teme sistema**: sto u Neo Srebru može da otvori Salu u Zlatnom ormariću. Sve ovde je **[1.0]**.
 
 | Skin | Kako Sala izgleda | Inspirisano (platforma, godina) |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Inspirisano (platforma, godina): sistemske teme EmulationStation-a (2012); izbor
 
 ### Konzole u celom sistemu (dodato 29. novembra 2026)
 
-Konzolne igre poznaje ceo sistem, ne samo Arkada. Sve ovde je **[lite]**, na običnim x86_64 i ARM računarima.
+Konzolne igre poznaje ceo sistem, ne samo Arkada. Sve ovde je **[1.0]**, na običnim x86_64 i ARM računarima.
 
 - **Prepoznaju se po sadržaju.** Datatipovi ([NETWORK-DATA.sr.md](NETWORK-DATA.sr.md)) prepoznaju konzolne fajlove po onome što je u njima, ne po imenu: kertridže za Super Nintendo (`.sfc`, `.smc`), Mega Drive i Master System (`.md`, `.gen`, `.sms`), Neo Geo setove (provereno prema MAME-ovoj listi), Jaguar kertridže (`.j64`, `.jag`), slike diskova za CD32 i CDTV (`.iso`, `.cue`, `.chd`). Otvorena libretro baza daje ime igre po kontrolnom zbiru, bez interneta.
 - **Iz Ormara pravo u igru.** Dvostruki klik na konzolnu igru otvara je u Arkadi u pravom motoru; meni desnog klika ima *Igraj u Arkadi* i *Dodaj na policu*. Ormar pokazuje omot umesto obične ikone fajla kad ga korisnik ima.
@@ -129,7 +129,7 @@ Arkada (MAME i retro kutije) je delom omaž kućnim računarima osamdesetih, a n
 
 Programi pod GPL-2.0-only ili drugim licencama idu kao posebni programi, nikad spojeni sa sistemom (pravilo u [AMIGA.sr.md](AMIGA.sr.md)).
 
-Preuzimanje fajlova igara i muzike preko **qBittorrenta** je takođe Lite program; vidi [MUSIC.sr.md](MUSIC.sr.md) (M2).
+Preuzimanje fajlova igara i muzike preko **qBittorrenta** je takođe program iz 1.0; vidi [MUSIC.sr.md](MUSIC.sr.md) (M2).
 
 ## Potjera: borbena vožnja za punu verziju (dodato 29. novembra 2026)
 
@@ -151,7 +151,7 @@ Vlasnik je pitao da li slobodne igre koje Neo daje mogu da dobiju dublju strateg
 | Licenca | **GPL-3.0** (kod); OpenXcom Extended (OXCE), fork koji koristi većina velikih modova, takođe GPL-3.0 |
 | Data fajlovi | **Potrebni i nisu slobodni.** OpenXcom kaže da traži „čistu kopiju” originalne igre ([openxcom.org](https://openxcom.org/?p=916)). Grafika, zvuci, muzika i mape pripadaju vlasniku prava (danas Take-Two / 2K; treba proveriti). Igra se još prodaje (Steam, GOG), nije abandonware, i Neo **ne sme** da stavi fajlove u ISO, u Riznicu ili na mirror |
 | Demo | Igrivi demo *UFO: Enemy Unknown* postojao je 1994. ([UFOpaedia, Demos](https://www.ufopaedia.org/index.php/Demos_(EU))); da li OpenXcom radi sa demo podacima i da li demo sme da se deli **treba proveriti**. Do tada: nema dema u paketu |
-| Veličina i zahtevi | Mali: motor nekoliko MB, originalni podaci oko 30 MB (UFO) i 60 MB (TFTD); 2D, radi na Raspberry Pi 5 i na svakom Zen 2 ili Intel 10. generacije PC-ju; veliki OXCE modovi (The X-Com Files, Final Mod Pack) traže više memorije, ali i dalje malo. **[lite] kandidat** |
+| Veličina i zahtevi | Mali: motor nekoliko MB, originalni podaci oko 30 MB (UFO) i 60 MB (TFTD); 2D, radi na Raspberry Pi 5 i na svakom Zen 2 ili Intel 10. generacije PC-ju; veliki OXCE modovi (The X-Com Files, Final Mod Pack) traže više memorije, ali i dalje malo. **[1.0] kandidat** |
 | Veliki modovi | Većina velikih modova (The X-Com Files, Final Mod Pack, X-Piratez) i dalje **traži originalne podatke** ispod svoje grafike; licence se razlikuju od moda do moda, pa se svaki proverava pre nego što ga Riznica ponudi (treba proveriti) |
 | Srodno | **OpenApoc** (GPL-3.0) radi isto za *X-COM: Apocalypse* (1997) i takođe traži podatke sa originalnog CD-a |
 
@@ -173,17 +173,17 @@ Inspirisano: podešavanje foldera sa podacima u OpenXcom-u (od 2010), provera ko
 
 Dolaze kao gotove igre preko Flatpaka, kao u tabeli gore. Sve licence **treba ponovo proveriti** pre izdanja.
 
-| Prikazano kao | Zasnovano na | Žanr | Licenca (proveriti) | Veličina i Lite |
+| Prikazano kao | Zasnovano na | Žanr | Licenca (proveriti) | Veličina i verzija |
 | --- | --- | --- | --- | --- |
-| **Invazija** | UFO: Alien Invasion | U stilu X-COM-a: globus, baze, istraživanje, bitke odreda na poteze u 3D | GPL-2.0+ kod; podaci uglavnom GPL i CC BY-SA, u Debian main | ~1,5 GB, 3D; **[lite]** na Zen 2 i Intel 10. gen., sporo na Pi 5. **Potpuno slobodan odgovor na X-COM**; poslednje izdanje 2.5 (2016), proveriti koliko je živ |
-| **Galaksije** | FreeOrion | Svemirsko carstvo na poteze (4X) | GPL-2.0 kod, CC BY-SA 3.0 sadržaj | ~300 MB; **[lite]**, i na Pi 5 |
-| **Civilizacija** | Freeciv | Gradnja carstva na poteze | GPL-2.0+ | Mala, 2D; **[lite]**, dobra prva strategija, i na Pi 5; igra preko veba i mreže |
-| **Pruge** | OpenTTD sa OpenGFX, OpenSFX, OpenMSX | Prevoz i ekonomija | GPL-2.0 (motor i slobodni kompleti grafike, zvuka i muzike) | Mala, 2D; **[lite]**, radi svuda. **Uzoran primer**: počeo je uz originalne podatke *Transport Tycoon Deluxe*, a sada dolazi sa svojim slobodnim kompletima |
-| **Naseljenici** | Widelands | Ekonomija i gradnja | GPL-2.0+ | ~400 MB, 2D; **[lite]** |
+| **Invazija** | UFO: Alien Invasion | U stilu X-COM-a: globus, baze, istraživanje, bitke odreda na poteze u 3D | GPL-2.0+ kod; podaci uglavnom GPL i CC BY-SA, u Debian main | ~1,5 GB, 3D; **[1.0]** na Zen 2 i Intel 10. gen., sporo na Pi 5. **Potpuno slobodan odgovor na X-COM**; poslednje izdanje 2.5 (2016), proveriti koliko je živ |
+| **Galaksije** | FreeOrion | Svemirsko carstvo na poteze (4X) | GPL-2.0 kod, CC BY-SA 3.0 sadržaj | ~300 MB; **[1.0]**, i na Pi 5 |
+| **Civilizacija** | Freeciv | Gradnja carstva na poteze | GPL-2.0+ | Mala, 2D; **[1.0]**, dobra prva strategija, i na Pi 5; igra preko veba i mreže |
+| **Pruge** | OpenTTD sa OpenGFX, OpenSFX, OpenMSX | Prevoz i ekonomija | GPL-2.0 (motor i slobodni kompleti grafike, zvuka i muzike) | Mala, 2D; **[1.0]**, radi svuda. **Uzoran primer**: počeo je uz originalne podatke *Transport Tycoon Deluxe*, a sada dolazi sa svojim slobodnim kompletima |
+| **Naseljenici** | Widelands | Ekonomija i gradnja | GPL-2.0+ | ~400 MB, 2D; **[1.0]** |
 | **Carstva** | 0 A.D. | Istorijska strategija u realnom vremenu | GPL-2.0+ kod, CC BY-SA crteži | Već u tabeli gore |
 | **Wesnoth** | Battle for Wesnoth | Fantastična strategija na poteze | GPL-2.0+ | Već u tabeli gore |
-| **Warzone** | Warzone 2100 | Strategija u realnom vremenu, bliska budućnost | GPL-2.0+ (oslobodili Pumpkin Studios / Eidos 2004) | ~500 MB, 3D; **[lite]** na Zen 2 i Intel 10. gen. |
-| **Tenkovi i crvi** | Hedgewars | Artiljerija na poteze, smešna | GPL-2.0 kod, mešoviti slobodni crteži | Mala; **[lite]**, porodična igra |
+| **Warzone** | Warzone 2100 | Strategija u realnom vremenu, bliska budućnost | GPL-2.0+ (oslobodili Pumpkin Studios / Eidos 2004) | ~500 MB, 3D; **[1.0]** na Zen 2 i Intel 10. gen. |
+| **Tenkovi i crvi** | Hedgewars | Artiljerija na poteze, smešna | GPL-2.0 kod, mešoviti slobodni crteži | Mala; **[1.0]**, porodična igra |
 | **Komanda** | OpenRA | Klasična strategija u realnom vremenu | GPL-3.0 motor | Traži originalne podatke *Command & Conquer* / *Red Alert*, koje je EA objavio kao **freeware** (2007/2008); OpenRA-in pomoćnik ih sam preuzima, pa Arkada samo upućuje na njega. Da li Neo sme da ih preslika **treba proveriti**; do tada ne |
 
 **Preporuka za policu strategija, redom:** prvo Freeciv i OpenTTD (najmanji, rade na Pi 5), pa UFO: Alien Invasion kao slobodni X-COM, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa *Donesi fajlove svoje igre* za one koji imaju X-COM.
@@ -235,4 +235,4 @@ Igre koriste ista pravila pomoći kao ostali programi ([HELP.sr.md](HELP.sr.md))
 
 ## Konceptni hardver (odvojeno)
 
-> Na konceptnim računarima (Neo 500, 2000, 4000 i ručni NeoPocket; konceptni hardver, nije potreban) svaka igra bi pokazivala i neki Neo čip ili FPGA jezgro, a Arkada bi dobila FPGA jezgra. Ništa od toga nije potrebno za Lite ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
+> Na konceptnim računarima (Neo 500, 2000, 4000 i ručni NeoPocket; konceptni hardver, nije potreban) svaka igra bi pokazivala i neki Neo čip ili FPGA jezgro, a Arkada bi dobila FPGA jezgra. Ništa od toga nije potrebno za NBPOS; izdanje podešeno za taj hardver bilo bi samo optimizovana podverzija ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).

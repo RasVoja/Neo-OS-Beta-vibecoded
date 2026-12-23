@@ -1,4 +1,4 @@
-# Contributing to Neo Boing Platinum OS Lite
+# Contributing to Neo Boing Platinum OS
 
 *Srpski: [CONTRIBUTING.sr.md](CONTRIBUTING.sr.md)*
 

@@ -4027,7 +4027,7 @@ fn bench_save(results: &[u64; 13], cores: u64) {
     let got = neo_rt::hardware(KEYBOARD, neo_rt::HW_VERSION, &mut ver).unwrap_or(0);
     let ver = core::str::from_utf8(&ver[..got.min(512)]).unwrap_or("");
     for l in ver.lines() {
-        if let Some(v) = l.strip_prefix("Neo Boing Platinum OS Lite ") {
+        if let Some(v) = l.strip_prefix("Neo Boing Platinum OS ") {
             put("os=");
             put(v);
             put("\n");

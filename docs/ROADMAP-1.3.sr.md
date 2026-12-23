@@ -24,7 +24,7 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Koraci sa brojem u tabeli veličina u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) | 77,5 č-m |
 | Dodato ispod te tabele: 794, 799, 800, 803, 804 (15,5), 838, 839 i 846 (6), 873 (1,5), 892 i 893 (4) | 27 č-m |
 | Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275) | 7 č-m |
-| Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, Lite na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam) | 64 do 131 č-m |
+| Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, NBPOS na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam) | 64 do 131 č-m |
 | Meniji iz Amiga sveta, koraci 950 i 951 (23. decembar 2026, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)) | 3,25 č-m |
 | **1.2 ukupno** | **oko 178,25 do 248,25 č-m**, tik ispod granice od 250 č-m |
 
@@ -105,7 +105,7 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 | 971 | **Arena 22, puna igra**: kampanja kroz dane na Ušću u Beogradu 2126, pravljenje i nadogradnja borbenog robota između dana, priča, LAN saradnja i dueli, mod fajlovi | Borba u areni | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 5 č-m |
 | | **Tema 2 ukupno** | | | | **67,25 č-m** (demoi 5,25, igre 62) |
 
-Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, Lite na telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve; dobijaju sledeće slobodne brojeve kad vlasnik kaže.
+Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, NBPOS na telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve; dobijaju sledeće slobodne brojeve kad vlasnik kaže.
 
 ## Tema 3: meniji iz Amiga sveta (koraci 953 do 959)
 

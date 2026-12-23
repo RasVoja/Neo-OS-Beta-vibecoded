@@ -8,7 +8,7 @@ Vlasnik je tražio jednu tabelu **svih alata koji dolaze u kutiji** sa NBPOS-om,
 
 - **Konkurenti, provereno 12. decembra 2026:** Windows 11 verzija 25H2, macOS 27 Golden Gate, Ubuntu 26.04 LTS (Desktop). Računa se samo ono što dolazi sa sistemom, ne ono što se kasnije preuzima.
 - **Svaka tvrdnja o konkurentu ima izvor** u uglastim zagradama, na primer [W1]; spisak je na kraju. Tvrdnje za koje nismo mogli da pročitamo zvaničan izvor označene su ***proveriti***. **Red sa oznakom *proveriti* ne ide u promo** dok ga neko ne potvrdi na stranici samog proizvođača.
-- **NBPOS kolone su plan**, podeljen po verzijama: **1.0**, **1.1** i **1.2**. "Isto" znači da verzija zadržava ono što ima kolona levo od nje. Današnji NBPOS Lite je rana verzija (prvi sto, Neo DOS, mali alati, instaler, testiran u QEMU-u i na jednom pravom računaru); vidi [STATUS.sr.md](STATUS.sr.md). Gde nešto već radi danas, u polju piše **(radi danas)**.
+- **NBPOS kolone su plan**, podeljen po verzijama: **1.0**, **1.1** i **1.2**. "Isto" znači da verzija zadržava ono što ima kolona levo od nje. Današnji NBPOS je rana verzija (prvi sto, Neo DOS, mali alati, instaler, testiran u QEMU-u i na jednom pravom računaru); vidi [STATUS.sr.md](STATUS.sr.md). Gde nešto već radi danas, u polju piše **(radi danas)**.
 - Ova strana ne dodaje nove korake u roadmap. Brojevi koraka upućuju na [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) i [FEATURES.sr.md](FEATURES.sr.md).
 
 ## 1. Programi u kutiji

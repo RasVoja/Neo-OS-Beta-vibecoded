@@ -6,11 +6,11 @@ For a developer, or an AI assistant with a small context window (for example a f
 
 ## Read in this order
 
-1. [README.md](../README.md): what NBPOS is and what Lite means.
+1. [README.md](../README.md): what NBPOS is and how features are split by version (1.0, 1.1, 1.2, 1.3, later).
 2. [STATUS.md](STATUS.md): milestones and what is done.
 3. [CONTRIBUTING.md](../CONTRIBUTING.md): build, test, code rules, how to add a program or a service.
 4. [decisions/0001-fortress-and-genode.md](decisions/0001-fortress-and-genode.md): why the kernel will give way to Genode on seL4.
-5. [FEATURES.md](FEATURES.md): scope, **Lite first**, concept art kept apart.
+5. [FEATURES.md](FEATURES.md): scope, **1.0 first**, concept art kept apart.
 6. This page. [PROGRESS.md](PROGRESS.md) is about 50 KB: read only its last section.
 
 ## Rules for every step
@@ -49,4 +49,4 @@ The `RISC-OS.md` items marked **new** (BeOS and Haiku items H9 to H11 are accept
 
 ## Paste this at the start of a session
 
-> You are continuing NBPOS (Neo Boing Platinum OS), Lite first. Read README.md, docs/STATUS.md, CONTRIBUTING.md and docs/HANDOFF.md. Work on the first unchecked item of the queue in HANDOFF.md, one branch and one step. Keep the boot tests green, update PROGRESS.md and STATUS.md, write documents in English and Serbian, and say plainly what you did not test.
+> You are continuing NBPOS (Neo Boing Platinum OS), 1.0 first. Read README.md, docs/STATUS.md, CONTRIBUTING.md and docs/HANDOFF.md. Work on the first unchecked item of the queue in HANDOFF.md, one branch and one step. Keep the boot tests green, update PROGRESS.md and STATUS.md, write documents in English and Serbian, and say plainly what you did not test.

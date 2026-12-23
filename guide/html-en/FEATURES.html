@@ -34,10 +34,13 @@ to do, tagged by scope. Details live in <a
 href="STATUS.html">STATUS.md</a> (milestones), the specification (PDF) and
 the plan pages linked at the end.</p>
 <h2 id="scope-rule">Scope rule</h2>
-<p><strong>Lite first.</strong> Neo Boing Platinum OS Lite on x86_64 and
-ARM takes in everything from the earlier full and pro design that
-software can do on today's hardware. The goal is to prove the system on
-an existing platform first.</p>
+<p><strong>One system, split by version.</strong> Neo Boing Platinum OS
+on x86_64 and ARM takes in everything from the earlier full and pro
+design that software can do on today's hardware. The goal is to prove
+the system on an existing platform first. Features are split across
+versions 1.0, 1.1, 1.2, 1.3 and later. A build tuned for Neo hardware
+would only be an optimisation sub-version of the same OS, not a separate
+edition.</p>
 <p><strong>Platforms: x86_64 and ARM only.</strong> The yardsticks are a
 Raspberry Pi 5 (minimum), an AMD Zen 2 PC (reference) and an Intel Core
 10th generation PC; what each one is expected to do is in section 4.</p>
@@ -46,11 +49,16 @@ Raspberry Pi 5 (minimum), an AMD Zen 2 PC (reference) and an Intel Core
 and in documents, videos and examples it carries a visible "concept"
 label so it is never mistaken for what runs.</p>
 <p>Tags: <strong>[done]</strong> works and is tested in CI ·
-<strong>[next]</strong> being built · <strong>[lite]</strong> planned
-for Lite, can enter the plan now · <strong>[concept]</strong> needs
-hardware that does not exist (concept hardware).</p>
-<p>Rule for the tags: anything that does not need Neo hardware is
-<strong>[lite]</strong> and can go into the development plan now.</p>
+<strong>[next]</strong> being built · <strong>[1.0]</strong>,
+<strong>[1.1]</strong>, <strong>[1.2]</strong>, <strong>[1.3]</strong>
+planned for that version of Neo Boing Platinum OS ·
+<strong>[later]</strong> after 1.3, no version yet ·
+<strong>[concept]</strong> needs hardware that does not exist (concept
+hardware).</p>
+<p>Rule for the tags: anything that does not need Neo hardware gets the
+version it is planned for (<strong>[1.0]</strong> unless the roadmap
+puts it in 1.1, 1.2, 1.3 or later) and can go into the development plan
+now.</p>
 <h2 id="at-a-glance">At a glance</h2>
 <table>
 <thead>
@@ -58,7 +66,7 @@ hardware that does not exist (concept hardware).</p>
 <th>Area</th>
 <th>[done]</th>
 <th>[next]</th>
-<th>[lite]</th>
+<th>[1.0]</th>
 </tr>
 </thead>
 <tbody>
@@ -308,7 +316,8 @@ messages, then Neo DOS.</li>
 slide), more tiles, resizing windows, Shelf and Bar, drag and drop, Neo
 menu, command palette, then the Neo Silver look.</li>
 </ul>
-<h2 id="3-planned-for-lite-lite">3. Planned for Lite [lite]</h2>
+<h2 id="3-planned-for-10-and-later-10">3. Planned for 1.0 and later
+[1.0]</h2>
 <p><strong>System</strong></p>
 <ul>
 <li>Renewal (one signed A/B update with one-click return), Chronos
@@ -364,14 +373,14 @@ everywhere.</li>
 <li>Retro style with the Calm level only, Neo Silver look, First Desk
 theme, Serbian Latin and Cyrillic and English (UK and US), voice and
 "Ask Neo" with local models.</li>
-<li><strong>Smart Drop [lite]</strong> (unique feature, added 28
-November 2026): drag and drop that knows the type of what you drag
-(Datatypes) and shows on the target, before you let go, what will
-happen; converts on the fly (TIFF to JPEG for a web form, a URL to a
-link note in DreamCatcher); a <strong>Shelf</strong> on the screen edge
-as a parking place between programs; none = move, Ctrl = copy, Alt =
-link, Shift = ask; program icons on the Bar accept drops. Neo Kit gives
-it to every program; Linux box programs get the basics through the usual
+<li><strong>Smart Drop [1.0]</strong> (unique feature, added 28 November
+2026): drag and drop that knows the type of what you drag (Datatypes)
+and shows on the target, before you let go, what will happen; converts
+on the fly (TIFF to JPEG for a web form, a URL to a link note in
+DreamCatcher); a <strong>Shelf</strong> on the screen edge as a parking
+place between programs; none = move, Ctrl = copy, Alt = link, Shift =
+ask; program icons on the Bar accept drops. Neo Kit gives it to every
+program; Linux box programs get the basics through the usual
 drag-and-drop protocols. About 4 person-months, coding steps 190 to 193
 (<a href="UNIQUE-FEATURES.html">UNIQUE-FEATURES.md</a>).</li>
 <li>Projects (the Lisa-style task workspaces, renamed so that
@@ -388,7 +397,7 @@ switch of every open window is the target for version 1.2, in the plan
 (the owner, 10 December 2026); 1.0 has the choice at first start, the
 quick switch next to the clock for newly opened windows and a bilingual
 Neo DOS (steps 372 to 374 below).</li>
-<li><strong>Open Translation [lite]:</strong> right-click a document, a
+<li><strong>Open Translation [1.0]:</strong> right-click a document, a
 web page or selected text (in Cabinet, Quill, Browser, Readers and
 Letter) and choose <em>Translate to…</em>, then a major world language:
 English, Spanish, French, German, Portuguese, Italian, Russian, Chinese,
@@ -402,7 +411,7 @@ offline. Nothing goes to Google Translate or any other cloud service;
 Lock shows that the service has no network access once the packs are in
 place. LibreTranslate ships as a separate program because of its
 licence; licences are re-checked before code is merged.</li>
-<li><strong>Screen drag [lite]</strong> (added 28 November 2026), after
+<li><strong>Screen drag [1.0]</strong> (added 28 November 2026), after
 the Amiga: pull the title bar of a full-screen program down and the
 desk, or the program behind it, shows underneath; it stays where you
 drop it. A depth button, Super+M for the next screen, three fingers down
@@ -412,7 +421,7 @@ Brisk, and no motion when the system asks for reduced motion. Done in
 the compositor (a full-screen program is one surface that it moves),
 after "a buffer per window". See <a href="AMIGA.html">AMIGA.md</a> (A10)
 and the <a href="../../docs/html/en/demo/neo-screen-drag.html">demo</a>.</li>
-<li><strong>Widgets as a screen behind [lite, Pro mode] (unique
+<li><strong>Widgets as a screen behind [1.0, Pro mode] (unique
 feature)</strong> (added 28 November 2026): in the Pro mode, under
 advanced settings, the widgets (Clock, Meter, Calendar, notes, weather)
 can be pinned to a screen of their own, a separate compositor surface
@@ -453,22 +462,22 @@ School (<a href="GAMES.html">GAMES.md</a>).</li>
 <li>Every program shows a simple name and says what it is based on, on
 its splash screen, in About, in Help and in the documentation (<a
 href="APP-NAMES.html">APP-NAMES.md</a>).</li>
-<li><strong>Neo Boing Platinum OS Lite for children:</strong> the same
-Lite with the Kids' room profile as default, a smaller program set and
-adult functions locked (<a href="KIDS.html">KIDS.md</a>).</li>
+<li><strong>Neo Boing Platinum OS for children:</strong> the same system
+with the Kids' room profile as default, a smaller program set and adult
+functions locked (<a href="KIDS.html">KIDS.md</a>).</li>
 </ul>
 <p><strong>Ideas, video and people together</strong> (added 28 November
 2026)</p>
 <ul>
-<li><strong>DreamCatcher [lite]</strong>, "Every idea has its place": a
+<li><strong>DreamCatcher [1.0]</strong>, "Every idea has its place": a
 mind map, document organiser and workflow companion in one. Ideas, files
 from Cabinet Pro, Quill documents, links and tasks are nodes on a board;
 the same board shows as a map, an outline (opens in Quill) or a task
 list; Neo + D catches an idea from anywhere; several people can edit one
 board on the local network. About 8 person-months (<a
 href="DREAMCATCHER.html">DREAMCATCHER.md</a>).</li>
-<li><strong>Channel [lite]:</strong> YouTube and PeerTube without
-adverts or an account, the desktop counterpart of NewPipe, based on
+<li><strong>Channel [1.0]:</strong> YouTube and PeerTube without adverts
+or an account, the desktop counterpart of NewPipe, based on
 <strong>FreeTube</strong> first and later on yt-dlp and mpv. A separate
 program from the Treasury, because YouTube's terms do not allow such
 players and it can break.</li>
@@ -500,7 +509,7 @@ href="TOGETHER.html">TOGETHER.md</a>.</li>
 inspirations and steps in <a
 href="WRITE-SEND-TALK.html">WRITE-SEND-TALK.md</a>)</p>
 <ul>
-<li><strong>Quill in three modes [lite]:</strong> plain text for quick
+<li><strong>Quill in three modes [1.0]:</strong> plain text for quick
 notes and code, <strong>Markdown WYSIWYG</strong> as the default,
 <strong>HTML WYSIWYG</strong> with a source view beside the page; one
 button or Neo + 1/2/3 switches. Export to HTML, PDF and EPUB from the
@@ -508,24 +517,24 @@ same document. <strong>Send as mail</strong> hands the document to
 Letter as an HTML mail with inline pictures. Inspired by: Dreamweaver
 (Macromedia, 1997), MetalWeb (Amiga, late 1990s), RocketCake (Ambiera,
 2010s), Typora (2015).</li>
-<li><strong>Letter [lite]</strong> (the mail program; earlier working
+<li><strong>Letter [1.0]</strong> (the mail program; earlier working
 name Pigeon): WYSIWYG HTML writing in the same WebKit engine, templates
 as Pads, attachment previews inside the letter, local drafts saved while
 you type, a 30-second send delay, rules and a Lux port, folders as saved
 searches. <strong>Send to a Neo user</strong> goes through Talk as a
 live file the receiver edits. Inspired by: YAM (Amiga, 1995), Iris
 (MorphOS, 2020s), BeOS Mail (1998).</li>
-<li><strong>Talk [lite]:</strong> chat on the local network with
+<li><strong>Talk [1.0]:</strong> chat on the local network with
 <strong>no account</strong> (mDNS discovery), GIF, JPG and PNG inline,
 files by drag and drop straight from computer to computer (LocalSend
 protocol), encrypted, themes and a retro window; an optional XMPP or
 Matrix bridge for friends outside the home network. Inspired by:
 WookieChat (Amiga, 2000s), Bonjour (Mac OS X, 2002), LocalSend
 (2022).</li>
-<li><strong>SchoolDesk on the school network [lite]:</strong> the
-teacher sees every computer in the class, broadcasts a screen to every
-monitor, hands out and collects files locally (not over the internet),
-and DreamCatcher tasks arrive with a quiet note on the pupil's desk; the
+<li><strong>SchoolDesk on the school network [1.0]:</strong> the teacher
+sees every computer in the class, broadcasts a screen to every monitor,
+hands out and collects files locally (not over the internet), and
+DreamCatcher tasks arrive with a quiet note on the pupil's desk; the
 pupil always sees when the screen is watched. Inspired by: Veyon (2017,
 earlier iTALC 2004), Google Classroom (2014).</li>
 <li><strong>Plain text, Markdown or HTML:</strong> plain text for notes
@@ -540,12 +549,12 @@ short video (SR and EN).</li>
 details in <a href="TASKS.html">TASKS.md</a> and <a
 href="MAP.html">MAP.md</a>)</p>
 <ul>
-<li><strong>A running program is a task [lite]:</strong> the same word
-in Caretaker (the system monitor), Neo DOS (<code>TASKS</code>,
+<li><strong>A running program is a task [1.0]:</strong> the same word in
+Caretaker (the system monitor), Neo DOS (<code>TASKS</code>,
 <code>STATUS</code>, <code>BREAK n</code>), Meter, Lock and Help;
 <em>process</em> only in kernel and Linux box text. Inspired by: AmigaOS
 Exec (Amiga, 1985), Windows Task Manager (1996).</li>
-<li><strong>Temperature on the Bar [lite]:</strong> a quiet thermometer
+<li><strong>Temperature on the Bar [1.0]:</strong> a quiet thermometer
 and one number next to the clock (the warmer of processor and graphics
 card), grey, amber or red against each part's own limit; hover for every
 sensor, click for Caretaker's <em>Temperature</em> page with the last
@@ -554,7 +563,7 @@ Read through Linux <code>hwmon</code> (<code>k10temp</code> for the Zen
 2 reference PC, <code>xe</code> for the Arc B580,
 <code>cpu-thermal</code> on the Raspberry Pi 5), later ACPI in the
 Fortress. Inspired by: BeOS Deskbar (1998), RISC OS iconbar (1987).</li>
-<li><strong>Map [lite]:</strong> offline OpenStreetMap maps, routes on
+<li><strong>Map [1.0]:</strong> offline OpenStreetMap maps, routes on
 foot, by bike and by car, search with no account, GPX and KML files;
 <strong>every address in every program is a place</strong> (the address
 datatype: click to open in Map, Route from here); Send location in Talk,
@@ -570,28 +579,28 @@ person-months) and 210 to 214 (Map, about 10 person-months).</li>
 by MorphOS, 2002 on, with other sources credited in <a
 href="MORPHOS.html">MORPHOS.md</a>)</p>
 <ul>
-<li><strong>Mount an ISO by right-click [lite]:</strong>
+<li><strong>Mount an ISO by right-click [1.0]:</strong>
 <code>.iso</code>, <code>.img</code>, <code>.dmg</code>,
 <code>.adf</code>, <code>.hdf</code> become a named disk icon,
 read-only, <em>Eject</em> to unmount; also <code>MOUNT</code> and
 <code>EJECT</code> in Neo DOS.</li>
-<li><strong>Arcade Amiga wizard [lite]:</strong> legal Kickstart ROMs
-(or the free AROS ROM), Workbench 3.1 or 3.2 from the user's own disks,
-a model, WHDLoad games, all saved as one Arcade box. Also inspired by
+<li><strong>Arcade Amiga wizard [1.0]:</strong> legal Kickstart ROMs (or
+the free AROS ROM), Workbench 3.1 or 3.2 from the user's own disks, a
+model, WHDLoad games, all saved as one Arcade box. Also inspired by
 Amiga Forever (1997).</li>
-<li><strong>Gadget menus [lite]:</strong> right-click the close, zoom or
+<li><strong>Gadget menus [1.0]:</strong> right-click the close, zoom or
 minimise gadget for <em>Minimise all others</em>, <em>Send to back</em>,
 <em>Full screen</em>, <em>Move to › Monitor 2</em>, <em>Keep on
 top</em>, <em>Roll up</em>.</li>
-<li><strong>A disk as a file [lite]:</strong> every disk and partition
-as a raw image file in <code>DEVS:Disks/</code> for full backup and
+<li><strong>A disk as a file [1.0]:</strong> every disk and partition as
+a raw image file in <code>DEVS:Disks/</code> for full backup and
 restore, behind Lock and a confirmation that names the disk.</li>
-<li><strong>Breadcrumb bar in Cabinet Pro [lite]:</strong> the path as
+<li><strong>Breadcrumb bar in Cabinet Pro [1.0]:</strong> the path as
 buttons, drop on one to move, right-click for siblings.</li>
-<li><strong>Emulation in a window [lite]:</strong> every Arcade emulator
+<li><strong>Emulation in a window [1.0]:</strong> every Arcade emulator
 in an ordinary window with pixel-sharp scaling, Neo + Enter for full
 screen (E-UAE <code>screen_type=public</code>).</li>
-<li><strong>Clips [lite]</strong> (clipboard history, earlier
+<li><strong>Clips [1.0]</strong> (clipboard history, earlier
 <em>Zbirka</em>): the last 50 copied items on the Bar, Neo + Shift + V,
 pinning, never passwords.</li>
 <li>Coding steps 215 to 221, about 9 person-months.</li>
@@ -601,26 +610,26 @@ December 2026; the owner asked to learn from PageBasics and CellBasics
 and to read every MorphOS release note; details, credits and the Serbian
 angle in <a href="MORPHOS.html">MORPHOS.md</a>, M8 to M16)</p>
 <ul>
-<li><strong>Spelling in every text field [lite]:</strong> Serbian in
-both scripts, ekavian and ijekavian, English UK and US, in every Neo Kit
+<li><strong>Spelling in every text field [1.0]:</strong> Serbian in both
+scripts, ekavian and ijekavian, English UK and US, in every Neo Kit
 field; Edit › Spelling (F7), Prefs › Language and spelling. Inspired by:
 MUI spell checking (MorphOS 3.12), Hunspell (2002).</li>
-<li><strong>Quill page tools [lite]:</strong> table of contents,
+<li><strong>Quill page tools [1.0]:</strong> table of contents,
 bookmarks, cross-references, comments, footnotes, symbol and emoji
 picker, document colours, an <em>Official letter</em> template; the
 Insert menu. Inspired by: PageBasics (MorphOS, 2026), Wordsworth (Amiga,
 early 1990s).</li>
-<li><strong>Sheet [lite]:</strong> DreamCatcher tables get a sheet view
+<li><strong>Sheet [1.0]:</strong> DreamCatcher tables get a sheet view
 with Excel-compatible formulas (IronCalc, Rust), currency in dinars, CSV
 and XLSX, <em>Open in Abacus</em>; its own <em>Sheet</em> entry in the
 start menu. Inspired by: CellBasics (MorphOS, 2026), MUIbase (Amiga,
 1990s).</li>
-<li><strong>Prefs search and <em>Settings for this…</em>
-[lite]</strong>, <strong>disk health and <em>Write to USB stick…</em>
-[lite]</strong> in Caretaker and Cabinet Pro, <strong>file notes
-[lite]</strong> (Amiga <code>FILENOTE</code>) in Cabinet Pro, and
-<strong>Generalka</strong>, a fixes-only Renewal release every fourth
-time (after MorphOS 3.22, 2026).</li>
+<li><strong>Prefs search and <em>Settings for this…</em> [1.0]</strong>,
+<strong>disk health and <em>Write to USB stick…</em> [1.0]</strong> in
+Caretaker and Cabinet Pro, <strong>file notes [1.0]</strong> (Amiga
+<code>FILENOTE</code>) in Cabinet Pro, and <strong>Generalka</strong>, a
+fixes-only Renewal release every fourth time (after MorphOS 3.22,
+2026).</li>
 <li>In 1.1: Quill and Sheet open and save DOCX, ODT, RTF, XLSX and ODS
 natively (step 766); contacts and calendars through CardDAV and CalDAV
 (step 767).</li>
@@ -654,12 +663,12 @@ nothing coded.</li>
 <p><strong>One look, one kit</strong> (added 28 November 2026; details
 and credits in <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
 <ul>
-<li><strong>System gadget classes [lite]:</strong> ListViewer (100 000+
+<li><strong>System gadget classes [1.0]:</strong> ListViewer (100 000+
 rows), Tabs, ToolBar, ProgressBar, PieChart in Neo Kit, the same in
 every program. Inspired by: MUI (Stefan Stuntz, Amiga, 1993), MUI 5
 sortable and multi-column lists for the ListViewer (MUI 5.0-2016R1,
 AmigaOS 3 and 4, 2016), Enhancer Software (AmigaOS 4).</li>
-<li><strong>More from MUI 4 and MUI 5 [lite]</strong> (the owner, 10
+<li><strong>More from MUI 4 and MUI 5 [1.0]</strong> (the owner, 10
 December 2026): edit in the list (F2), tabs you open, close and drag,
 status lamps, a link gadget, one About window with the program's
 <em>Inspired by</em> list, work in the background without a frozen
@@ -668,20 +677,20 @@ theme (an <em>Iskra</em> set for Yugonostalgia); all in Neo Kit, steps
 617 to 619, <a href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a> K33 to K40.
 Inspired by: MUI 4 (MorphOS and AmigaOS 4, 2005 to 2015), MUI 5 (AmigaOS
 3 and 4, 2016 to 2021), MorphOS 3.10 button sets (2018).</li>
-<li><strong>SSH server as a folder [lite]</strong>
-(<code>sftp://</code>, <code>SSH:</code>), <strong>thumbnails as icons
-[lite]</strong> through Datatypes, <strong>one notification server
-[lite]</strong> (after Ringhio, AmigaOS 4.1, 2008), <strong>Neo icons
-[lite]</strong> with one 16-colour core palette and four sizes (after
-MagicWB, Martin Huttenloher, 1993, and GlowIcons, 1999), <strong>iconify
-to the desk [lite]</strong> (AmigaOS 4, MorphOS), <strong>one theme file
-[lite]</strong> for every program (after MUI preferences).</li>
+<li><strong>SSH server as a folder [1.0]</strong> (<code>sftp://</code>,
+<code>SSH:</code>), <strong>thumbnails as icons [1.0]</strong> through
+Datatypes, <strong>one notification server [1.0]</strong> (after
+Ringhio, AmigaOS 4.1, 2008), <strong>Neo icons [1.0]</strong> with one
+16-colour core palette and four sizes (after MagicWB, Martin
+Huttenloher, 1993, and GlowIcons, 1999), <strong>iconify to the desk
+[1.0]</strong> (AmigaOS 4, MorphOS), <strong>one theme file
+[1.0]</strong> for every program (after MUI preferences).</li>
 <li>Coding steps 222 to 228, about 11 person-months.</li>
 </ul>
 <p><strong>Installer and drivers</strong> (added 28 November 2026;
 details in <a href="INSTALLER.html">INSTALLER.md</a>)</p>
 <ul>
-<li><strong>NBPOS Installer [lite]:</strong> five screens; a picture of
+<li><strong>NBPOS Installer [1.0]:</strong> five screens; a picture of
 every disk with named partitions; <em>Beside Windows</em> with a slider,
 <em>Whole disk</em> after typing its name, or <em>By hand</em> with the
 partition editor; the whole plan in plain sentences before anything is
@@ -689,7 +698,7 @@ written; an undo record; never the Windows system or EFI partition.
 Inspired by: Enhancer PartitionWizard (AmigaOS 4), the MorphOS
 installer, HDToolBox (1990), GParted (2004), Ubuntu Ubiquity and Boot
 Camp (2006).</li>
-<li><strong>Hardware check and driver offers [lite]:</strong> every PCI,
+<li><strong>Hardware check and driver offers [1.0]:</strong> every PCI,
 USB and ACPI device marked works, needs a driver from Treasury, or not
 supported yet; signed drivers and firmware offered with their source and
 licence; device firmware through fwupd and LVFS; common firmware on the
@@ -700,62 +709,62 @@ Additional Drivers (2008), fwupd and LVFS (2015).</li>
 <p><strong>Advanced features</strong> (added 28 November 2026; details
 and credits in <a href="ADVANCED.html">ADVANCED.md</a>)</p>
 <ul>
-<li><strong>Start of the system [lite]:</strong> a <strong>boot
+<li><strong>Start of the system [1.0]:</strong> a <strong>boot
 menu</strong> by holding Esc or both mouse buttons (safe start, verbose
 start, the previous system, <em>last time it worked</em>), after the
 Amiga Early Startup Control (Kickstart 2.0, 1990); the <strong>Neo
 Startup Editor</strong> for <code>S:Startup-Sequence</code> and
 <code>S:User-Startup</code>, with the seconds each line costs, after
 AmigaOS <code>Startup-Sequence</code> (1985).</li>
-<li><strong>Start menu like GRUB [lite]</strong> (step 757, done 16
+<li><strong>Start menu like GRUB [1.0]</strong> (step 757, done 16
 December 2026): the Neo loader's menu is a list with a light bar; Up,
 Down, Home, End and Enter, a 10-second count, a default entry, and the
 number keys still start an entry at once; Windows and the UEFI firmware
 settings are entries of it, and the Neo menu on the desk no longer has
 <em>Restart into Windows</em> (in its place <em>Restart the PC (through
 the BIOS)</em>). Inspired by: GRUB 2 (GNU, 2009), rEFInd (2012).</li>
-<li><strong>Start menu in the Neo look [lite]</strong> (step 806, done
-16 December 2026): the Neo loader's start menu drawn in Neo's colours
-with Dijana's logo, every entry in English and Serbian, a blue bar with
-her red scarf dot, the count as a bar; <strong>C</strong> (or
+<li><strong>Start menu in the Neo look [1.0]</strong> (step 806, done 16
+December 2026): the Neo loader's start menu drawn in Neo's colours with
+Dijana's logo, every entry in English and Serbian, a blue bar with her
+red scarf dot, the count as a bar; <strong>C</strong> (or
 <strong>K</strong>) switches to the classic menu and is remembered;
 <code>DUALBOOT MENU NEO|CLASSIC|SWITCH</code>, menu bar › Neo ›
 <em>Start menu look (Neo / classic)</em>. Inspired by: rEFInd (2012),
 Haiku boot menu (2009), Apple Startup Manager (2006), GRUB gfxmenu
 (2009). See <a href="ADVANCED.html">ADVANCED.md</a>.</li>
-<li><strong>Windows and screens [lite]:</strong> <strong>Stack &amp;
+<li><strong>Windows and screens [1.0]:</strong> <strong>Stack &amp;
 Tile</strong> (Haiku, 2010s), a <strong>screen of its own</strong> for a
 program (Amiga custom screens, 1985, kept by MorphOS), <strong>system
 font rendering</strong> with FreeType and HarfBuzz and Serbian italic
 forms.</li>
-<li><strong>Programs working together [lite]:</strong> <strong>one
-script drives every program</strong> through the Lux ports, from Neo DOS
+<li><strong>Programs working together [1.0]:</strong> <strong>one script
+drives every program</strong> through the Lux ports, from Neo DOS
 (<code>ADDRESS QUILL ...</code>) or Lua, with a <em>Watch me</em>
 recorder (after ARexx, Amiga, 1987, and AppleScript, 1993);
 <strong>network printing without drivers</strong> as <code>PRT:</code>
 icons (IPP Everywhere, CUPS).</li>
-<li><strong>Folders and network [lite]:</strong> <strong>union folders
+<li><strong>Folders and network [1.0]:</strong> <strong>union folders
 you can see</strong> in Cabinet Pro and Lock (Plan 9, 1992), the
 <strong>Neo network disk</strong> over <code>p9fs</code> for a NAS or a
 Raspberry Pi (Plan 9 9P, RISC OS ShareFS).</li>
-<li><strong>AxRT [lite]:</strong> AROS programs rebuilt from source run
+<li><strong>AxRT [1.0]:</strong> AROS programs rebuilt from source run
 as Neo programs, no emulator (AxRT, AROS runtime for Linux). <strong>Neo
-Starter Pack [lite]:</strong> first-start questions and packs from
+Starter Pack [1.0]:</strong> first-start questions and packs from
 Treasury (after the MorphOS Chrysalis pack and Ubuntu's first-start
-setup). <strong>Packages by group and a Treasury shelf [lite]</strong>
-(steps 878 to 884, <a href="NIXOS.html">NIXOS.md</a>): the installer asks
-<em>What to install</em> by groups (Office, Classroom, Games, Retro…),
-Treasury adds and removes in one click like a game library, programs
-keep generations you can start again from Restart, <em>Try it</em> runs
-a program without installing it. Inspired by: NixOS (2003/2006), Steam
-library (Valve, 2003).</li>
+setup). <strong>Packages by group and a Treasury shelf [1.0,
+1.1]</strong> (steps 878 to 884, <a href="NIXOS.html">NIXOS.md</a>): the
+installer asks <em>What to install</em> by groups (Office, Classroom,
+Games, Retro…), Treasury adds and removes in one click like a game
+library, programs keep generations you can start again from Restart,
+<em>Try it</em> runs a program without installing it. Inspired by: NixOS
+(2003/2006), Steam library (Valve, 2003).</li>
 <li>Coding steps 233 to 244, about 22 person-months.</li>
 </ul>
 <p><strong>Neo DOS commands from AmigaDOS and MorphOS</strong> (added 28
 November 2026; details and credits in <a
 href="NEO-DOS.html">NEO-DOS.md</a>)</p>
 <ul>
-<li><strong>From AmigaDOS (1985 and 2.0, 1990) [lite]:</strong>
+<li><strong>From AmigaDOS (1985 and 2.0, 1990) [1.0]:</strong>
 <code>ASSIGN</code> with <code>ADD</code>, <code>PREPEND</code>,
 <code>REMOVE</code>, <code>DEFER</code>, <code>PATH</code>, plus
 <code>SAVE</code> and <code>LOAD</code>; templates with
@@ -763,7 +772,7 @@ href="NEO-DOS.html">NEO-DOS.md</a>)</p>
 patterns; <code>CHARSETCONVERT</code> with the Serbian code pages;
 <code>ASK</code> with <code>IF WARN</code>, <code>ELSE</code>,
 <code>ENDIF</code>; <code>CHANGETASKPRI</code>.</li>
-<li><strong>From MorphOS [lite]:</strong> <code>MOUNT SSH:</code>,
+<li><strong>From MorphOS [1.0]:</strong> <code>MOUNT SSH:</code>,
 <code>SMB:</code>, <code>P9:</code>; <code>MIRROR</code> that shows its
 plan first; <code>AUTOMATE</code> for open programs; <code>NTP</code>;
 <code>PING</code>, <code>ROUTE</code>, <code>TRACE</code>.</li>
@@ -805,13 +814,13 @@ November 2026; details and credits in <a
 href="NEO-BASIC.html">NEO-BASIC.md</a> and <a
 href="THEMES.html">THEMES.md</a>)</p>
 <ul>
-<li><strong>From SuperBASIC (Sinclair QL, 1984) [lite]:</strong>
+<li><strong>From SuperBASIC (Sinclair QL, 1984) [1.0]:</strong>
 <code>DEFine PROCedure</code> and <code>FuNction</code> with
 <code>LOCal</code>, named <code>REPeat</code> loops with
 <code>EXIT</code> and <code>NEXT</code>, <code>FOR</code> over ranges,
 <code>SELect ON</code>, slicing with <code>TO</code>, keywords you may
 shorten shown in capitals, <code>WHEN ERRor</code>.</li>
-<li><strong>From Toolkit II (QJump, 1986 on) [lite]:</strong>
+<li><strong>From Toolkit II (QJump, 1986 on) [1.0]:</strong>
 <code>OPEN_NEW</code>, <code>FOPEN</code> and the file facts, direct
 access, wildcard <code>WCOPY</code>, <code>WDEL</code>,
 <code>WREN</code>, <code>PRINT_USING</code> and <code>FDEC$</code>,
@@ -819,7 +828,7 @@ access, wildcard <code>WCOPY</code>, <code>WDEL</code>,
 <code>ALTKEY</code>, <code>ERR_xx</code>, <code>EXTRAS</code>; matrices
 after the QL Math Package.</li>
 <li><strong>From NextBASIC (ZX Spectrum Next, 2017 on) and BASIC 65
-(MEGA65, 2020, from Commodore BASIC 7.0, 1985) [lite]:</strong>
+(MEGA65, 2020, from Commodore BASIC 7.0, 1985) [1.0]:</strong>
 <code>DEFPROC</code>, <code>DO</code>/<code>LOOP</code>,
 <code>TRAP</code>, <code>HELP</code> after an error, the split editor
 with 40/64/85 columns, <code>RENUM</code> that fixes references,
@@ -827,16 +836,18 @@ with 40/64/85 columns, <code>RENUM</code> that fixes references,
 <code>PLAY</code> through Gramophone, dot commands for Neo DOS, a
 <strong>freeze key</strong> in Neo BASIC and Arcade (after the MEGA65
 Freezer and Multiface, 1986).</li>
-<li><strong>ICE Look [lite]:</strong> an optional theme after QL ICE
+<li><strong>ICE Look [1.0]:</strong> an optional theme after QL ICE
 (Eidersoft, 1985) and the QJump Pointer Environment: paper, ink, strip
 and border colours, ICE 4 and ICE 8 palettes, square windows with Move,
 Resize, Sleep and Esc gadgets, the Neo QL font. <strong>SymbOS Look
-[lite]:</strong> grey raised windows, Start button and taskbar, compact
+[1.0]:</strong> grey raised windows, Start button and taskbar, compact
 icons, after SymbOS (Prodatron, Amstrad CPC, 2006). From SymbOS also:
 <strong>tiles as tasks of their own</strong> that talk to the desk by
 messages, and windows described as data.</li>
-<li>Coding steps 258 to 269, about 20 person-months. No new
-programs.</li>
+<li>Coding steps 258 to 269, about 20 person-months. No new programs.
+<strong>All of Neo BASIC is in 1.0</strong> (the owner, 18 December
+2026), with 815, 865 and 866; in 1.1 and 1.2 the rule <em>everything
+from DOS, GUI and BASIC</em> applies.</li>
 </ul>
 <p><strong>Neo BASIC in the Hollywood style, visual coding, a mind map
 becomes a program</strong> (added 30 November 2026; details and credits
@@ -844,7 +855,7 @@ in <a href="NEO-BASIC.html">NEO-BASIC.md</a>, sections 9 to 11, and <a
 href="DREAMCATCHER.html">DREAMCATCHER.md</a>)</p>
 <ul>
 <li><strong>From Hollywood (Airsoft Softwair, Amiga, 2002; Lua VM 2006)
-[lite]:</strong> pictures, sounds, videos and buttons as objects with a
+[1.0]:</strong> pictures, sounds, videos and buttons as objects with a
 number or a name, layers that redraw themselves, transitions in one word
 (<code>SHOW 2 WITH "crossfade"</code>), events instead of busy loops
 (<code>ON CLICK</code>, <code>EVERY 20 MS</code>,
@@ -853,29 +864,29 @@ number or a name, layers that redraw themselves, transitions in one word
 NBPOS on x86_64 and ARM and for other systems, a Neo BASIC Player, a
 sandbox so a program never crashes the system, forms with Neo Kit
 controls (after RapaGUI), double buffer, SVG and video in layers.</li>
-<li><strong>Visual coding [lite]:</strong> the same program as text,
+<li><strong>Visual coding [1.0]:</strong> the same program as text,
 blocks (after Scratch, 2007, and Blockly, 2012), a flow (after
 AmigaVision, Amiga, 1990, and DRAKON, 1986), a stage (after Hollywood
 Designer, Amiga, 2004, and CanDo, Amiga, 1989), an event sheet (after
 Klik &amp; Play, 1994) and paths (after AMAL in AMOS, Amiga, 1990), with
 live values while it runs.</li>
 <li><strong>From a DreamCatcher map to a program and back
-[lite]:</strong> nodes become procedures,
+[1.0]:</strong> nodes become procedures,
 <em>When</em>/<em>Ask</em>/<em>Show</em> nodes become events and
 commands, a workflow becomes a state machine; any program can be shown
 as a map; in the Kids' room a picture map becomes blocks.</li>
-<li>Coding steps 510 to 518, about 16 person-months. No new
-programs.</li>
+<li>Coding steps 510 to 518, about 16 person-months, version 1.0 (since
+18 December 2026). No new programs.</li>
 </ul>
 <p><strong>Ideas from OS-9</strong> (added 29 November 2026; details in
 <a href="ADVANCED.html">ADVANCED.md</a>)</p>
 <ul>
-<li><strong>[lite]:</strong> every driver and library is a module
-checked by header, check sum and signature before it loads (after OS-9
-module CRC, Microware, 1979), which the Installer's driver check also
-reads; one shared copy with link counts in a Caretaker <em>Modules</em>
-tab and Neo DOS <code>MDIR</code>; named shared data between tiles
-(after OS-9 data modules); tasks in groups System, Yours and Background,
+<li><strong>[1.0]:</strong> every driver and library is a module checked
+by header, check sum and signature before it loads (after OS-9 module
+CRC, Microware, 1979), which the Installer's driver check also reads;
+one shared copy with link counts in a Caretaker <em>Modules</em> tab and
+Neo DOS <code>MDIR</code>; named shared data between tiles (after OS-9
+data modules); tasks in groups System, Yours and Background,
 <code>PROCS</code>; priority aging so background jobs never starve.</li>
 <li>Coding steps 270 to 273, about 6 person-months.</li>
 </ul>
@@ -887,20 +898,20 @@ href="EASTER-EGGS.html">EASTER-EGGS.md</a>, <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, <a
 href="GAMES.html">GAMES.md</a>)</p>
 <ul>
-<li><strong>Named I/O handlers in Neo DOS [lite]:</strong>
+<li><strong>Named I/O handlers in Neo DOS [1.0]:</strong>
 <code>&gt;NIL:</code> throws output away, <code>PIPE:</code> joins two
 tasks, <code>TCP:host:port</code> and <code>UDP:host:port</code> make a
 network connection a file, with Lock asking first. Inspired by: AmigaDOS
 <code>NIL:</code> (1985) and <code>PIPE:</code> (AmigaOS 1.3, 1988), the
 AmiTCP <code>TCP:</code> handler (Amiga, 1990s), Plan 9
 <code>/net</code> (Bell Labs, 1992).</li>
-<li><strong>SPEAK and Read aloud [lite]:</strong>
+<li><strong>SPEAK and Read aloud [1.0]:</strong>
 <code>SPEAK "text"</code> and <code>&gt;SPEAK:</code> in Neo DOS,
 <em>Read aloud</em> on right-click of any text in Quill, Letter, Reader
 and the Browser; local voices only (Piper, espeak-ng). Inspired by:
 AmigaOS <code>SAY</code> and the <code>SPEAK:</code> handler (Commodore,
 1985).</li>
-<li><strong>Your settings are ENV:, kept and taken back [lite]:</strong>
+<li><strong>Your settings are ENV:, kept and taken back [1.0]:</strong>
 the system is a signed read-only layer, so what is yours is documents
 and settings; every program keeps its settings in its own isolated
 <code>ENV:</code> folder, the last 10 versions are kept for one-click
@@ -912,24 +923,24 @@ can carry it to your other computers, and an update never touches it.
 loaded at start and protected from deleting. Inspired by: AmigaOS
 <code>ENV:</code> and <code>ENVARC:</code> (AmigaOS 2.0, 1990), NixOS
 generations (2006).</li>
-<li><strong>Renewal, the Grunch way [lite]:</strong> <em>What is
-new</em> in plain words and one <em>Update</em> button; upstream
-releases and Neo patches built and signed together; differential
-downloads of only the changed blocks. Inspired by: Grunch (MorphOS,
-around 2012), OSTree static deltas (2012).</li>
-<li><strong>AutoTune [lite]:</strong> the right build for this processor
+<li><strong>Renewal, the Grunch way [1.0]:</strong> <em>What is new</em>
+in plain words and one <em>Update</em> button; upstream releases and Neo
+patches built and signed together; differential downloads of only the
+changed blocks. Inspired by: Grunch (MorphOS, around 2012), OSTree
+static deltas (2012).</li>
+<li><strong>AutoTune [1.0]:</strong> the right build for this processor
 at install (x86-64-v2/v3/v4, ARMv8.2), runtime CPU feature detection
 (AVX2, AVX-512), an optional PGO rebuild after about 24 hours of use,
 kept beside the original, and GPU compute for thumbnails and media.
 Inspired by: Apple Rosetta 2 ahead-of-time translation (2020), Android
 ART profile-guided compilation (2016).</li>
-<li><strong>Screen savers from the Hidden Treasure [lite]:</strong>
+<li><strong>Screen savers from the Hidden Treasure [1.0]:</strong>
 Boing, Plan 9 flying saucers, the Knight, the Ulla tripod and a Haiku
 poet as screen savers and idle pictures; right-click the desk ›
 <em>Screen saver</em>, or <code>BLANKER BOING</code> in Neo DOS.
 Inspired by: the Amiga Blanker commodity (AmigaOS 2.0, 1990), After Dark
 (Berkeley Systems, 1989).</li>
-<li><strong>News widget with feeds you choose [lite]:</strong> feeds in
+<li><strong>News widget with feeds you choose [1.0]:</strong> feeds in
 categories you make (<em>School</em>, <em>Town</em>, <em>Science</em>),
 an <strong>offline queue</strong> (articles are fetched while online and
 read later, also on the train), and a <strong>keyword filter</strong>
@@ -938,14 +949,13 @@ recommendations, no propaganda; step 284, about 1 person-month. Inspired
 by: AmRSS (AmigaOS, 2008; detail to be checked), and RSS readers such as
 NetNewsWire (2002).</li>
 <li><strong>ICE Look rules in the dark and high-contrast themes
-[lite]:</strong> borders of at least 3 pixels, white text on deep black,
+[1.0]:</strong> borders of at least 3 pixels, white text on deep black,
 one red or orange focus accent, square corners; ICE Look and SymbOS Look
 stay separate themes. Inspired by: QL ICE (Eidersoft, 1985) and the
 QJump Pointer Environment (1986).</li>
-<li><strong>Potjera (Pursuit) [lite, full version later]:</strong> an
-original combat racer, chase and stop getaway cars. Inspired by: Chase
-H.Q. (Taito, 1988, and its 1992 sequels), Road Blasters (Atari Games,
-1987).</li>
+<li><strong>Potjera (Pursuit) [1.3]:</strong> an original combat racer,
+chase and stop getaway cars. Inspired by: Chase H.Q. (Taito, 1988, and
+its 1992 sequels), Road Blasters (Atari Games, 1987).</li>
 <li><strong>Why it works on any PC:</strong> Amithlon (Haage &amp;
 Partner, 2002) and Umilator (early 2000s) already ran an Amiga system
 above a small Linux that did only the hardware; NBPOS is a native OS
@@ -958,25 +968,25 @@ apart, about 14). No new programs.</li>
 credits in <a href="THEMES.html">THEMES.md</a> and <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
 <ul>
-<li><strong>Ambient Look [lite]:</strong> grey metal surfaces, rounded
+<li><strong>Ambient Look [1.0]:</strong> grey metal surfaces, rounded
 windows with gradients, the Bar as a bottom panel. Inspired by: Ambient
 (MorphOS Team, MorphOS, early 2000s; year to be checked).</li>
-<li><strong>Workbench Look [lite], with an AROS variant:</strong> grey
+<li><strong>Workbench Look [1.0], with an AROS variant:</strong> grey
 and blue, flat bevelled edges, the Neo Topaz font, pattern backdrops,
 optional right-button menus. Inspired by: AmigaOS Workbench 3.1
 (Commodore, 1994), AROS (open source, from 1995).</li>
-<li><strong>AmigaOS 4 Look [lite] (Reaction):</strong> 24-bit icons,
+<li><strong>AmigaOS 4 Look [1.0] (Reaction):</strong> 24-bit icons,
 translucent windows, Reaction-style gadgets, a dock. Inspired by:
 AmigaOS 4.1 (Hyperion, 2008), ReAction and AmiDock (AmigaOS 3.5,
 1999).</li>
-<li><strong>Gold Cabinet [lite]:</strong> black and gold arcade look,
+<li><strong>Gold Cabinet [1.0]:</strong> black and gold arcade look,
 pixel-perfect icons, bigger elements and focus navigation by gamepad in
 every Neo program. Inspired by: Neo Geo MVS and AES (SNK, 1990).</li>
-<li><strong>GEOS Look [lite] ("retro lite"):</strong> small windows,
+<li><strong>GEOS Look [1.0] ("retro light"):</strong> small windows,
 black and white or four colours, fill patterns, pages of files, the
 lightest look for a Raspberry Pi 5 or an old PC. Inspired by: GEOS
 (Berkeley Softworks, Commodore 64, 1986).</li>
-<li><strong>Spectrum Look [lite]:</strong> black screen, the 15 Spectrum
+<li><strong>Spectrum Look [1.0]:</strong> black screen, the 15 Spectrum
 colours, 8 x 8 attribute cells, the border as a frame, BRIGHT for
 emphasis, the 128 menu with rainbow stripes, a Next mode with 256
 colours and 80 columns; attribute clash as a hidden <code>CLASH</code>
@@ -991,37 +1001,36 @@ each look is one theme file.</li>
 href="THEMES.html">THEMES.md</a> and <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
 <ul>
-<li><strong>Grey Office [lite]:</strong> grey 3D bevels, blue title
-bars, compact windows, a classic one-column menu, no gloss, for people
-coming from NT and 2000. Inspired by: Windows NT 4.0 (Microsoft, 1996),
-Windows 2000 (Microsoft, 2000).</li>
-<li><strong>Glass [lite]:</strong> optional frosted glass title bars,
+<li><strong>Grey Office [1.0]:</strong> grey 3D bevels, blue title bars,
+compact windows, a classic one-column menu, no gloss, for people coming
+from NT and 2000. Inspired by: Windows NT 4.0 (Microsoft, 1996), Windows
+2000 (Microsoft, 2000).</li>
+<li><strong>Glass [1.0]:</strong> optional frosted glass title bars,
 rounded corners, depth, live window previews on the Bar; visual elements
 only, not the whole Aero stack. Inspired by: Windows Vista Aero
 (Microsoft, 2007), Windows 7 (Microsoft, 2009).</li>
-<li><strong>Retro Window [lite, lower priority]:</strong> 16 VGA
-colours, flat grey, program groups, a 95/ME variant. Inspired by:
-Windows 3.1 (Microsoft, 1992), Windows 95 (Microsoft, 1995), Windows ME
-(Microsoft, 2000).</li>
-<li><strong>Clear Grey [lite]:</strong> compact grey with a green-grey
+<li><strong>Retro Window [1.0, lower priority]:</strong> 16 VGA colours,
+flat grey, program groups, a 95/ME variant. Inspired by: Windows 3.1
+(Microsoft, 1992), Windows 95 (Microsoft, 1995), Windows ME (Microsoft,
+2000).</li>
+<li><strong>Clear Grey [1.0]:</strong> compact grey with a green-grey
 selection, two panels, three menus, Linux programs fit in best. Inspired
 by: GNOME 2 (2002), Clearlooks (2005), MATE Desktop (from 2011).</li>
-<li><strong>Soft Dock [lite]:</strong> modern and gentle, rounded
+<li><strong>Soft Dock [1.0]:</strong> modern and gentle, rounded
 corners, a dock at the bottom, a layout chooser for the Bar. Inspired
 by: Zorin OS (Zorin Group, from 2009), Ubuntu with Ubuntu Dock
 (Canonical, 2017).</li>
-<li><strong>Frost [lite]:</strong> animated and glassy, blurred panels,
-a full-screen launcher, two dock modes. Inspired by: Deepin Desktop
+<li><strong>Frost [1.0]:</strong> animated and glassy, blurred panels, a
+full-screen launcher, two dock modes. Inspired by: Deepin Desktop
 Environment (Deepin, 2015 look; to be checked).</li>
-<li><strong>GEM Look [lite]:</strong> grey or green desk, black and
-white GEM windows, square edges, menus that drop when touched. Inspired
-by: Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research,
-1985 to 1993).</li>
-<li><strong>MiNT Look [lite]:</strong> a more modern TOS with 3D
-objects, colour icons and iconify. Inspired by: FreeMiNT with N.AES and
-XaAES (1998 on; to be checked), AES 4.1 (Atari Falcon, 1992 to
-1993).</li>
-<li><strong>Press Desk [lite]:</strong> a clean white page on a grey
+<li><strong>GEM Look [1.0]:</strong> grey or green desk, black and white
+GEM windows, square edges, menus that drop when touched. Inspired by:
+Atari TOS 1.x and 2.x with GEM (Atari Corp. and Digital Research, 1985
+to 1993).</li>
+<li><strong>MiNT Look [1.0]:</strong> a more modern TOS with 3D objects,
+colour icons and iconify. Inspired by: FreeMiNT with N.AES and XaAES
+(1998 on; to be checked), AES 4.1 (Atari Falcon, 1992 to 1993).</li>
+<li><strong>Press Desk [1.0]:</strong> a clean white page on a grey
 pasteboard, rulers, precise tool panels for DTP work. Inspired by:
 Calamus (Ditek and DMC, Atari ST, 1987).</li>
 <li>The Windows looks have Neo's own names, because Windows, Luna and
@@ -1033,27 +1042,26 @@ whole system</strong> (added 29 November 2026; details and credits in <a
 href="THEMES.html">THEMES.md</a>, <a href="GAMES.html">GAMES.md</a> and <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>)</p>
 <ul>
-<li><strong>Lilac Pad [lite]:</strong> soft lilac and light grey, round
+<li><strong>Lilac Pad [1.0]:</strong> soft lilac and light grey, round
 buttons in the four pad colours (always with text), L and R switch tabs,
 an optional tilted floor backdrop. Inspired by: Super Famicom and Super
 Nintendo (Nintendo, 1990 and 1991), Mode 7 (1990).</li>
-<li><strong>Turbo Black [lite]:</strong> black with sharp corners, one
+<li><strong>Turbo Black [1.0]:</strong> black with sharp corners, one
 theme with an 8-bit mode (red accent, grid) and a 16-bit mode (blue
 accent, chrome title bars), three and six button pads. Inspired by: Sega
 Master System (Sega, 1985/1986), Mega Drive / Genesis (Sega,
 1988/1989).</li>
-<li><strong>Night Cat [lite]:</strong> black and red-orange with a
-purple variant, heavy bevels, a keypad overlay that shows the shortcuts
-of the program in front. Inspired by: Atari Jaguar and its keypad
-overlays (Atari Corp., 1993), Virtual Light Machine (Jeff Minter,
-1995).</li>
-<li><strong>Arcade Hall skins [lite]:</strong> the Hall's look is chosen
+<li><strong>Night Cat [1.0]:</strong> black and red-orange with a purple
+variant, heavy bevels, a keypad overlay that shows the shortcuts of the
+program in front. Inspired by: Atari Jaguar and its keypad overlays
+(Atari Corp., 1993), Virtual Light Machine (Jeff Minter, 1995).</li>
+<li><strong>Arcade Hall skins [1.0]:</strong> the Hall's look is chosen
 apart from the system's theme: Platinum, Gold Cabinet (Neo Geo), Silver
 Remote (CDTV), Blue Disc (CD32), Lilac Pad, Turbo Black, Night Cat;
 optionally it follows the shelf you open. Inspired by: EmulationStation
 system themes (2012), Neo Geo MVS (SNK, 1990), Amiga CDTV (1991) and
 CD32 (1993).</li>
-<li><strong>Consoles in the whole system [lite]:</strong> console games
+<li><strong>Consoles in the whole system [1.0]:</strong> console games
 known by their content, <em>Play in Arcade</em> from Cabinet, the right
 free engine per console, the user's own BIOS checked, pads in the
 console's own layout. Inspired by: datatypes (AmigaOS 3.0, 1992), the
@@ -1067,39 +1075,39 @@ programs.</li>
 Library</strong> (added 30 November 2026; details and credits in <a
 href="RETROFUTURE.html">RETROFUTURE.md</a>)</p>
 <ul>
-<li><strong>Brass Works [lite]:</strong> steampunk look in brass,
-copper, walnut and green glass; valve and cog gadgets, a pressure-gauge
-progress bar, gear pointer, gauge Meter, pocket-watch Clock, a brass
-Time Traveller, steam and spring effects (off with <em>Reduced
-motion</em>). Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne
-illustrations (1860s), Babbage's Difference Engine (1822).</li>
-<li><strong>Anarcho [lite]:</strong> red and black cyberpunk look with
+<li><strong>Brass Works [1.0]:</strong> steampunk look in brass, copper,
+walnut and green glass; valve and cog gadgets, a pressure-gauge progress
+bar, gear pointer, gauge Meter, pocket-watch Clock, a brass Time
+Traveller, steam and spring effects (off with <em>Reduced motion</em>).
+Inspired by: steampunk (K. W. Jeter, 1987), Jules Verne illustrations
+(1860s), Babbage's Difference Engine (1822).</li>
+<li><strong>Anarcho [1.0]:</strong> red and black cyberpunk look with
 stencil titles, a signal-line progress bar, short glitch and scanline
 effects (with <em>Reduced flashing</em>) and zine backdrops. Inspired
 by: the red and black flag of anarcho-syndicalism (1930s), punk zines
 (1970s), cyberpunk (<em>Neuromancer</em>, 1984).</li>
-<li><strong>Pass it on [lite]:</strong> a mode of Cabinet and Talk:
-cards on the local network, three-word codes for a direct encrypted
-transfer, Syncthing folders, peer-to-peer among friends, metadata
-removed first. Inspired by: LocalSend (2022), Magic Wormhole (2016),
-Syncthing (2013), AirDrop (2011).</li>
-<li><strong>The Library [lite]:</strong> a shelf in Reader with OPDS
+<li><strong>Pass it on [1.0]:</strong> a mode of Cabinet and Talk: cards
+on the local network, three-word codes for a direct encrypted transfer,
+Syncthing folders, peer-to-peer among friends, metadata removed first.
+Inspired by: LocalSend (2022), Magic Wormhole (2016), Syncthing (2013),
+AirDrop (2011).</li>
+<li><strong>The Library [1.0]:</strong> a shelf in Reader with OPDS
 catalogues of open libraries in English and Serbian (The Anarchist
 Library, Project Gutenberg, Standard Ebooks, Wikisource, Internet
 Archive, Projekat Rastko); links only, offline only where the licence
 allows. Inspired by: OPDS (2010), Calibre (2006).</li>
-<li><strong>Strongroom, Beehive, Station, Zine mode [lite]:</strong> an
+<li><strong>Strongroom, Beehive, Station, Zine mode [1.0]:</strong> an
 encrypted folder with <em>Lock and blank</em> (VeraCrypt, 2013;
 Cryptomator, 2016); exchange over Bluetooth and Wi-Fi Direct with no
 internet (Briar, 2018; FireChat, 2014); a local community stream with a
 board (PirateBox, 2011; Icecast, 1999); an eight-page fold zine in
 Quill.</li>
-<li><strong>Skins and one visualisation per theme [lite]:</strong> a
+<li><strong>Skins and one visualisation per theme [1.0]:</strong> a
 theme file can skin Gramophone, Clock, Calculator, Meter, Neo DOS and
 Cabinet's toolbar, and bring one visualisation (Steam Organ, Pirate
 Signal, Platinum Ball…). Inspired by: Winamp skins (1997), Sonique
 (1998), MilkDrop (2001).</li>
-<li><strong>Theme kit for every theme [lite]</strong> (added 2 December
+<li><strong>Theme kit for every theme [1.0]</strong> (added 2 December
 2026): every theme can carry program skins, one Gramophone
 visualisation, progress bar, pointers, sounds, effects, backdrops, a
 screen saver, Dijana's costume and a boot line; mix and match in the
@@ -1117,7 +1125,7 @@ law; both looks optional, never default. Coding steps 382 to 389, about
 (added 30 November 2026, low priority; details, tone and credits in <a
 href="OSTERNOSTALGIE.html">OSTERNOSTALGIE.md</a>)</p>
 <ul>
-<li><strong>Osternostalgie [lite]:</strong> poster red, cream and cosmic
+<li><strong>Osternostalgie [1.0]:</strong> poster red, cream and cosmic
 navy, windows as beige plastic cases with lamp gadgets, crayon
 space-poster backdrops (<em>To the stars!</em>), Neo DOS in KC mode, the
 <em>five-year plan</em> progress bar, Sputnik on the Clock, Planetarium
@@ -1125,7 +1133,7 @@ and Laser show screensavers, Gramophone as a cassette deck. Inspired by:
 VEB Kombinat Robotron (GDR, 1969 to 1990), U880 (Z80 clone, GDR, about
 1980), KC 85 and CAOS (GDR, 1984 to 1988), Sputnik 1 (USSR, 1957), Carl
 Zeiss Jena planetarium projectors (from 1923).</li>
-<li><strong>Comrade Robi and Peak 1989 [lite]:</strong> a tin robot who
+<li><strong>Comrade Robi and Peak 1989 [1.0]:</strong> a tin robot who
 answers <em>"Yes, comrade!"</em>, Dijana the cosmonaut, the eggs
 <code>ROBI</code>, <code>PLAN</code>, <code>MEGABIT</code>,
 <code>SPUTNIK</code>. Inspired by: East European children's space
@@ -1138,7 +1146,7 @@ emblems, flags, party slogans or leaders. Coding steps 412 to 418, about
 (added 3 December 2026, low priority; details, tone and credits in <a
 href="YUGONOSTALGIA.html">YUGONOSTALGIA.md</a>)</p>
 <ul>
-<li><strong>Yugonostalgia [lite]:</strong> orange, mustard, olive and
+<li><strong>Yugonostalgia [1.0]:</strong> orange, mustard, olive and
 walnut veneer, windows like 1980s radio and TV sets, Neo DOS in
 Galaksija mode, a <em>push to start</em> busy pointer, the
 self-management progress bar, the relay baton when copying, a TV test
@@ -1146,10 +1154,10 @@ card and <em>End of programme</em>, a record-label Gramophone skin.
 Inspired by: Galaksija (Voja Antonić, 1983), Lola 8 and TIM-011 (Mihajlo
 Pupin Institute, 1980s), Pecom (Ei Niš, 1985), Orao (1984), Iskra Delta
 Partner (1983), JRT test cards.</li>
-<li><strong>The non-aligned window [lite]:</strong> a real centre snap
+<li><strong>The non-aligned window [1.0]:</strong> a real centre snap
 (Win+C) with the line <em>Non-aligned, and proud of it.</em> Inspired
 by: the Non-Aligned Movement (Belgrade, 1961).</li>
-<li><strong>All our languages up front [lite]:</strong> Serbian (Latin
+<li><strong>All our languages up front [1.0]:</strong> Serbian (Latin
 and Cyrillic), Croatian, Bosnian, Montenegrin, Slovenian, Macedonian,
 with Albanian and Hungarian, and a keyboard for each (with steps 372 to
 374).</li>
@@ -1161,7 +1169,7 @@ flags, red star, portraits or 1990s wars. Coding steps 580 to 586, about
 2026, the very end of the roadmap; details in <a
 href="THEME-SOUND-MOTION.html">THEME-SOUND-MOTION.md</a>)</p>
 <ul>
-<li><strong>Theme animations [lite]:</strong> the pushed car, the
+<li><strong>Theme animations [1.0]:</strong> the pushed car, the
 workers' council vote and Galaksija palettes (Yugonostalgia), the piglet
 that turns golden on the spit and the Kolo (Cyrillic look), the
 Gramophone at 33 and 45 (Roots), cogs and steam (Brass Works), scanlines
@@ -1170,7 +1178,7 @@ QL palettes and the Microdrive (ICE Look), one set for every other
 theme. Calm by default, off with <em>Reduced motion</em>; Neo menu ›
 Look › <em>Sound and motion</em>. Inspired by: Galaksija (1983), Boing
 Ball (Amiga, 1984), Sinclair QL (1984).</li>
-<li><strong>Theme sounds [lite]:</strong> one sound set per theme, our
+<li><strong>Theme sounds [1.0]:</strong> one sound set per theme, our
 own recordings. The audio driver's first slice is in (step 146, HD
 Audio, <code>SOUND TEST</code>); the sets themselves are not planned for
 now. Steps 600 to 611, about 7.6 person-months.</li>
@@ -1178,25 +1186,25 @@ now. Steps 600 to 611, about 7.6 person-months.</li>
 <p><strong>Video, the trade of our day</strong> (added 29 November 2026;
 details in <a href="CREATIVE-APPS.html">CREATIVE-APPS.md</a>)</p>
 <ul>
-<li><strong>NeoFilm is the default video program [lite]</strong>, with
+<li><strong>NeoFilm is the default video program [1.0]</strong>, with
 the pro path inside it, not in a new program. One video, three jobs:
 <strong>FFV1</strong> (lossless master for editing and archive),
 <strong>ProRes or DNxHR proxies</strong> (smooth cutting),
 <strong>AV1</strong> (delivery to the web and YouTube).</li>
-<li><strong>Proxy editing [lite]:</strong> proxies are made in the
+<li><strong>Proxy editing [1.0]:</strong> proxies are made in the
 background for 4K or on slow machines, you cut on them, the export reads
 the originals at full resolution; a <em>Proxy / Original</em> switch
 above the preview.</li>
-<li><strong>Codecs out of the box [lite]:</strong> H.264, H.265/HEVC,
+<li><strong>Codecs out of the box [1.0]:</strong> H.264, H.265/HEVC,
 AV1, VP9, FFV1 and DNxHR read and write, ProRes read (and written as a
 proxy), through FFmpeg and MLT; licence check for H.264 and H.265 before
 the first release.</li>
-<li><strong>Hardware encoding and decoding [lite]:</strong> Intel Arc
+<li><strong>Hardware encoding and decoding [1.0]:</strong> Intel Arc
 B580 with AV1 encode (VA-API and oneVPL, <code>xe</code> driver), AMD
 through VA-API, NVIDIA NVENC (with the NVIDIA driver), the processor as
 fallback (SVT-AV1, x264, x265); the engine in use is shown in one
 line.</li>
-<li><strong>Convert to… [lite]:</strong> right-click a video in Cabinet,
+<li><strong>Convert to… [1.0]:</strong> right-click a video in Cabinet,
 Album, Letter or Channel, choose <em>Web</em>, <em>Phone</em>,
 <em>Archive</em>, <em>YouTube</em> or <em>For editing</em>; runs in the
 background (the VideoCraft engine, HandBrake and FFmpeg) on the graphics
@@ -1213,17 +1221,17 @@ programs.</li>
 <p><strong>I/O for modern hardware</strong> (added 29 November 2026;
 details in <a href="ADVANCED.html">ADVANCED.md</a>, X19)</p>
 <ul>
-<li><strong>No needless copy, wait or lock [lite]:</strong> NVMe with a
+<li><strong>No needless copy, wait or lock [1.0]:</strong> NVMe with a
 queue per core and DMA straight into the program's memory through the
 IOMMU; requests handed in on shared rings in the io_uring way, many at
 once; lock-free rings between services.</li>
-<li><strong>Memory near the work [lite]:</strong> huge pages for the
-file cache, memory given near the core that uses it (NUMA), the
-framebuffer write-combining (already done, step 125).</li>
-<li><strong>Disk to graphics card [lite]:</strong> with the native Xe
+<li><strong>Memory near the work [1.0]:</strong> huge pages for the file
+cache, memory given near the core that uses it (NUMA), the framebuffer
+write-combining (already done, step 125).</li>
+<li><strong>Disk to graphics card [1.0]:</strong> with the native Xe
 driver, NVMe straight into the Arc B580's memory through Resizable BAR;
 one shared thumbnail cache for Cabinet, Album and the Desk.</li>
-<li><strong>Disk [lite]:</strong> NVMe namespaces as separate volumes,
+<li><strong>Disk [1.0]:</strong> NVMe namespaces as separate volumes,
 zstd in the file system layer, readahead by kind of file.</li>
 <li>Inspired by: Plan 9 (Bell Labs, 1992), BeOS (Be Inc., 1995),
 io_uring (Linux, 2019).</li>
@@ -1232,25 +1240,25 @@ io_uring (Linux, 2019).</li>
 <p><strong>Disc mode, the Neo CD player</strong> (added 29 November
 2026; details in <a href="MUSIC.html">MUSIC.md</a>, M7)</p>
 <ul>
-<li><strong>A mode of Gramophone, not a new program [lite]:</strong> put
+<li><strong>A mode of Gramophone, not a new program [1.0]:</strong> put
 a CD in and Gramophone opens on a <strong>spinning disc</strong> with
 the cover printed on it; cover art and track names found by themselves
 (MusicBrainz Disc ID, Cover Art Archive, GnuDB, CD-Text first), then
 kept offline.</li>
-<li><strong>Concert mode [lite]:</strong> full screen for the TV and the
+<li><strong>Concert mode [1.0]:</strong> full screen for the TV and the
 sofa, projectM or a light show behind the cover, keyboard, remote or
 game controller (as on the CD32 pad); an optional <strong>lyrics
 overlay</strong> (local <code>.lrc</code> or LRCLIB), off by default;
 skins <em>Platinum</em>, <em>CDTV</em>, <em>CD32</em>,
 <em>3DO</em>.</li>
-<li><strong>Plays what those consoles never could [lite]:</strong> FLAC,
+<li><strong>Plays what those consoles never could [1.0]:</strong> FLAC,
 MP3, Ogg, Opus, AAC, WAV, ALAC and modules, disc images, CD+G,
 <strong>gapless</strong> and ReplayGain, <strong>internet radio</strong>
 (radio-browser.info) and <strong>podcasts</strong> in the offline queue
 of the News widget.</li>
-<li><strong>Physical CD [lite]:</strong> auto-mount with the album's
-name on the icon, <code>CD0:</code> in Neo DOS, <strong>Eject</strong>
-on screen, by key, by dragging to the Bin or <code>EJECT</code>;
+<li><strong>Physical CD [1.0]:</strong> auto-mount with the album's name
+on the icon, <code>CD0:</code> in Neo DOS, <strong>Eject</strong> on
+screen, by key, by dragging to the Bin or <code>EJECT</code>;
 <strong>Rip to library</strong> with paranoia reading and an AccurateRip
 check.</li>
 <li>Inspired by: 3DO CD Player (The 3DO Company, 1993; detail to be
@@ -1265,14 +1273,14 @@ Weapon</strong> (added 29 November 2026; details in <a
 href="WIDGETS.html">WIDGETS.md</a> and <a href="MUSIC.html">MUSIC.md</a>,
 M8)</p>
 <ul>
-<li><strong>Every program has a widget form [lite]:</strong> not only
+<li><strong>Every program has a widget form [1.0]:</strong> not only
 iconify; minimise a native or supported program and it becomes a small
 live, clickable widget on the desk (small and large face, declared in
 the program's manifest and its icon's tool types); a program and its
 tile are one thing. Inspired by: BeOS Replicants (Be Inc., 1998),
 Android widgets (Google, 2009), Amiga Workbench tool types (Commodore,
 1985).</li>
-<li><strong>The music player as a widget [lite]:</strong> Gramophone
+<li><strong>The music player as a widget [1.0]:</strong> Gramophone
 minimised is a small player like a phone's home-screen music widget:
 cover, title, play/pause, next and previous, seek, shuffle and repeat;
 looks for every theme and skins <em>Pocket</em>, <em>Deck</em>,
@@ -1280,7 +1288,7 @@ looks for every theme and skins <em>Pocket</em>, <em>Deck</em>,
 too. Inspired by: Winamp (Nullsoft, 1997), AmigaAMP (Amiga, 1997; to be
 checked), the Marshall London phone's music player (Marshall, 2016; to
 be checked).</li>
-<li><strong>Multimedia keys [lite]:</strong> the USB HID Consumer Page
+<li><strong>Multimedia keys [1.0]:</strong> the USB HID Consumer Page
 (Volume Up/Down, Mute, Play/Pause, Next, Previous, Shuffle, Repeat,
 Eject) and Bluetooth AVRCP, sent to the player that played last; a
 software version as a mini widget next to the clock or in the Neo menu;
@@ -1289,7 +1297,7 @@ basic <strong>offline voice commands</strong> (Play, Pause, Next, Volume
 up/down) by push-to-talk. Motto: <em>Music everywhere, always.</em>
 Inspired by: the Apple Pro Keyboard (Apple, 2000), the Amiga keyboard
 (Commodore, 1985).</li>
-<li><strong>Sonic Weapon, the sound system [lite]:</strong> from a Sound
+<li><strong>Sonic Weapon, the sound system [1.0]:</strong> from a Sound
 Blaster 16 to ASIO-class pro cards: HDA, AC'97, USB Audio → ALSA →
 PipeWire; finds the card and its best mode by itself (bit depth, rate,
 channels, the output plugged in), <em>Everyday</em> and <em>Studio</em>
@@ -1326,18 +1334,18 @@ person-months (<a href="PLAN9.html">PLAN9.md</a>).</li>
 <p><strong>Monitors and video walls</strong> (added 28 November
 2026)</p>
 <ul>
-<li><strong>Several monitors [lite]:</strong> one continuous desk across
+<li><strong>Several monitors [1.0]:</strong> one continuous desk across
 all monitors (windows carry on across the edge at the right size, even
 with mixed resolutions); every window remembers its monitor by the
 monitor's identity and goes back to it when the monitor is plugged in
 again; right-click the title bar for <strong>Move to › Monitor
 2</strong>, or Neo + Shift + arrow; "always open here" rules per
 program; one Bar or a Bar on every monitor.</li>
-<li><strong>Monitor profiles [lite]:</strong> "Work", "Cinema",
+<li><strong>Monitor profiles [1.0]:</strong> "Work", "Cinema",
 "Presenting", "Gaming" save the monitors, resolutions, the Bar and which
 program goes on which monitor; one click to switch, offered (not forced)
 when the monitors are plugged in.</li>
-<li><strong>Video wall [lite]:</strong> many monitors or projectors as
+<li><strong>Video wall [1.0]:</strong> many monitors or projectors as
 one picture, drawn by the compositor as one large frame split across the
 screens, with bezel correction; later across several NBPOS computers
 (Co-op). <strong>Show on › Projector</strong> sends a live copy of one
@@ -1348,15 +1356,15 @@ graphics drivers): <a href="MULTI-MONITOR.html">MULTI-MONITOR.md</a>.</li>
 <p><strong>Arcade Hall, the game launcher</strong> (added 29 November
 2026; details in <a href="GAMES.html">GAMES.md</a>)</p>
 <ul>
-<li><strong>The Hall [lite]:</strong> a view inside Arcade with big
-cover tiles like cartridges in a slot, a short silent clip when you stop
-on a game, shelves by genre, platform, players and decade, quick search
-as you type, a couch mode for the TV, gamepad first; game data from
-MAME's list and the libretro database, offline; attract mode as a screen
-saver. Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO (The 3DO
-Company, 1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012),
+<li><strong>The Hall [1.0]:</strong> a view inside Arcade with big cover
+tiles like cartridges in a slot, a short silent clip when you stop on a
+game, shelves by genre, platform, players and decade, quick search as
+you type, a couch mode for the TV, gamepad first; game data from MAME's
+list and the libretro database, offline; attract mode as a screen saver.
+Inspired by: Neo Geo MVS and AES (SNK, 1990), 3DO (The 3DO Company,
+1993), Amiga CD32 (Commodore, 1993), EmulationStation (2012),
 Attract-Mode (2013).</li>
-<li><strong>Emulators kept fresh [lite]:</strong> upstream MAME and the
+<li><strong>Emulators kept fresh [1.0]:</strong> upstream MAME and the
 other emulators are built with the Neo patches, tested, signed and
 offered through Renewal; ROM sets checked after an update, the previous
 version kept for rollback. Inspired by: Grunch (MorphOS, around
@@ -1369,26 +1377,26 @@ details in <a href="ATARI.html">ATARI.md</a>)</p>
 <ul>
 <li><strong>The looks are already planned:</strong> GEM Look, MiNT Look
 and Press Desk (above, steps 322 to 324).</li>
-<li><strong>GEM conveniences [lite]:</strong> a live iconified window,
+<li><strong>GEM conveniences [1.0]:</strong> a live iconified window,
 <em>Run with parameters</em> for every command line program (the TTP
 way), a function key per program, a file mask per Cabinet Pro window.
 Inspired by: <code>.TTP</code> programs (TOS, 1985), <em>Install
 application</em> (TOS desktop), MultiTOS iconify (1993).</li>
-<li><strong>Open drag and drop and program talk [lite]:</strong> a
-public protocol in which receiver and sender agree on the best data
-type, plus desk messages such as <em>open this</em> and <em>this file
-changed</em>. Inspired by: GEM drag and drop protocol (Atari, 1993), AV
-protocol (Gemini desktop, early 1990s; to be checked).</li>
-<li><strong>Arcade Atari box [lite]:</strong> Hatari with the free
-EmuTOS by default (no copyrighted ROM needed), ST/STE/TT/Falcon,
-FreeMiNT + XaAES on ARAnyM, Atari consoles through RetroArch and MAME.
-Inspired by: Hatari (2001 to today), EmuTOS (2001 to today).</li>
-<li><strong>Page mode in Quill and the Print room [lite]:</strong>
+<li><strong>Open drag and drop and program talk [1.0]:</strong> a public
+protocol in which receiver and sender agree on the best data type, plus
+desk messages such as <em>open this</em> and <em>this file changed</em>.
+Inspired by: GEM drag and drop protocol (Atari, 1993), AV protocol
+(Gemini desktop, early 1990s; to be checked).</li>
+<li><strong>Arcade Atari box [1.0]:</strong> Hatari with the free EmuTOS
+by default (no copyrighted ROM needed), ST/STE/TT/Falcon, FreeMiNT +
+XaAES on ARAnyM, Atari consoles through RetroArch and MAME. Inspired by:
+Hatari (2001 to today), EmuTOS (2001 to today).</li>
+<li><strong>Page mode in Quill and the Print room [1.0]:</strong>
 frames, linked text, master pages, masks, a separations preview, PDF/X-4
 and rasterising for cheap printers. Quill grows, no new program.
 Inspired by: Calamus (DMC, Atari ST, 1987; invers Software, 1997 to
 2017).</li>
-<li><strong>MIDI from the first minute [lite]:</strong> plug in a USB
+<li><strong>MIDI from the first minute [1.0]:</strong> plug in a USB
 MIDI keyboard and it plays, with a General MIDI fallback synth and MIDI
 clock between programs. Inspired by: the built-in MIDI ports of the
 Atari ST (1985), Cubase (Steinberg, ST, 1989), Notator (C-Lab, ST,
@@ -1400,42 +1408,42 @@ programs.</li>
 (added 29 November 2026; details in <a
 href="MORPHOS.html">MORPHOS.md</a>)</p>
 <ul>
-<li><strong>Tidy-up after a program [lite]:</strong> when a program ends
+<li><strong>Tidy-up after a program [1.0]:</strong> when a program ends
 or crashes, NBPOS also takes back its Bar icons, tiles, ports, assigns
 and timers, and Caretaker says what was cleaned. Inspired by: p.OS
 resource tracking (proDAD, Amiga, 1996; to be checked).</li>
-<li><strong>A classic session from the boot menu [lite]:</strong> pick a
+<li><strong>A classic session from the boot menu [1.0]:</strong> pick a
 saved Arcade box (an Amiga 1200, an Atari Falcon) in the boot menu and
 NBPOS starts straight into it in full screen, like a machine of its own.
 Inspired by: Amithlon (Harald Frank and Bernie Meyer, x86 PC,
 2001).</li>
-<li><strong>Neo Anywhere programs [lite]:</strong> small programs as
+<li><strong>Neo Anywhere programs [1.0]:</strong> small programs as
 WebAssembly, one file for x86_64 and ARM, translated once into native
 code on install, each in its own sandbox. Inspired by: Tao Group VP and
 intent (1998), Amiga Anywhere (Amiga Inc., 2001; to be checked).</li>
 <li>Coding steps 351 to 354, about 12 person-months. <strong>Strategy
 shelf and games that need your own files</strong> (added 30 November
 2026; details in <a href="GAMES.html">GAMES.md</a>)</li>
-<li><strong>Free strategy games [lite]:</strong> Freeciv, OpenTTD (with
+<li><strong>Free strategy games [1.0]:</strong> Freeciv, OpenTTD (with
 its free OpenGFX/OpenSFX/OpenMSX sets), UFO: Alien Invasion (the fully
 free X-COM-style game), FreeOrion, Widelands, Warzone 2100 and Hedgewars
 join 0 A.D. and Wesnoth as ready-made games through Flatpak.</li>
-<li><strong>OpenXcom as "Defenders" [lite]:</strong> the GPL-3.0 engine
+<li><strong>OpenXcom as "Defenders" [1.0]:</strong> the GPL-3.0 engine
 ships; the original X-COM data is not free, so the user brings it from
 their own copy (Steam, GOG or CD). Neo never ships protected game
 files.</li>
-<li><strong>"This game needs your own files" [lite]:</strong> one page
-in Arcade for OpenXcom, OpenApoc, Pyskool, ROMs and BIOS files: find
-them on this computer, choose a folder or a CD/ISO, check names and
+<li><strong>"This game needs your own files" [1.0]:</strong> one page in
+Arcade for OpenXcom, OpenApoc, Pyskool, ROMs and BIOS files: find them
+on this computer, choose a folder or a CD/ISO, check names and
 checksums, copy into <code>DOCS:Games/</code>, re-check after a Renewal
 update. Inspired by: the OpenXcom data folder (2010 on), the MAME ROM
 audit (1997 on), the OpenRA content installer (2010 on).</li>
-<li><strong>LTDFM soundtrack pack [lite, plan]:</strong> music and art
-of the LTDFM label for Neo's own games (Crystal, Cosmos Pinball,
-Potjera) as a separate optional package, only after a written agreement
-with the publisher; the ISO stays free. Inspired by: licensed
-soundtracks in <em>Wipeout</em> (Psygnosis, 1995) and <em>Tony Hawk's
-Pro Skater</em> (Neversoft, 1999).</li>
+<li><strong>LTDFM soundtrack pack [1.3, plan]:</strong> music and art of
+the LTDFM label for Neo's own games (Crystal, Cosmos Pinball, Potjera)
+as a separate optional package, only after a written agreement with the
+publisher; the ISO stays free. Inspired by: licensed soundtracks in
+<em>Wipeout</em> (Psygnosis, 1995) and <em>Tony Hawk's Pro Skater</em>
+(Neversoft, 1999).</li>
 <li>Coding steps 560 to 565, about 5 person-months. <strong>Version
 1.1:</strong> native Neo ports of these games through SDL on Neo Kit,
 steps 566 to 571, about 24 person-months.</li>
@@ -1445,7 +1453,7 @@ November 2026; details in <a href="GRAPHICS.html">GRAPHICS.md</a>, <a
 href="FILESYSTEM.html">FILESYSTEM.md</a>, <a
 href="INSTALLER.html">INSTALLER.md</a>)</p>
 <ul>
-<li><strong>Neo RTG [lite]:</strong> one graphics layer over every card:
+<li><strong>Neo RTG [1.0]:</strong> one graphics layer over every card:
 a capability record per card and monitor (Vulkan features, EDID, GOP
 modes), one API (Vulkan 1.4, OpenGL through Zink, Direct3D through DXVK
 in the Linux box), a light native display driver starting with the Intel
@@ -1458,7 +1466,7 @@ brighter sharpest display.</em> Inspired by: CyberGraphX (AmigaOS,
 1995), Picasso96 (AmigaOS, 1996), the ECS Productivity mode (Amiga,
 1990) and the AGA chipset with DblPAL (Amiga, 1992), BeOS graphics
 add-ons (BeOS, 1995 on).</li>
-<li><strong>Neo for Retro PC [lite]:</strong> processor profiles for
+<li><strong>Neo for Retro PC [1.0]:</strong> processor profiles for
 early x86_64 (Athlon 64, Opteron, Pentium 4 with EM64T), Core 2 and
 older ARM boards (Raspberry Pi 3 and 4, Allwinner H5 and H6, Rockchip
 RK3399, untested); minimum x86_64 or ARMv8-A, graphics OpenGL 2.1 or
@@ -1466,7 +1474,7 @@ software drawing; an OpenGL 2.1 path for Intel GMA, Radeon X1000 and
 GeForce 6/7. Cyrix 6x86MX/MII, Pentium III and 32-bit Pentium 4 cannot
 run the 64-bit kernel; a <em>Neo Retro i686</em> edition is only an
 idea. Inspired by: Amithlon (AmigaOS on x86 PCs, 2002).</li>
-<li><strong>The native Neo file system [lite]:</strong> no swap
+<li><strong>The native Neo file system [1.0]:</strong> no swap
 (compressed memory and an early warning instead), copy-on-write with
 extents so there is little fragmentation, a journal and checksums by
 itself, a B+ tree index for fast search, a <strong>dynamic disk
@@ -1476,7 +1484,7 @@ until the system goes to ROM, and the user volume (<code>ENV:</code>,
 documents) ranked above every system component on update. Inspired by:
 BeOS BFS (BeOS, 1997), ZFS (Solaris, 2005), Plan 9 (Bell Labs,
 1992).</li>
-<li><strong>Every disk you have [lite]:</strong> read and write FAT32,
+<li><strong>Every disk you have [1.0]:</strong> read and write FAT32,
 exFAT, ext3/4, NTFS; btrfs, ISO 9660 and UDF read; Amiga OFS/FFS and SFS
 read and write, PFS3 read. A new file system is one module (a handler),
 no kernel rebuild. The installer needs one free partition or a smart
@@ -1489,7 +1497,7 @@ PC 4, file systems 34).</li>
 <p><strong>Time Traveller, backup and restore</strong> (added 29
 November 2026; details in <a href="BACKUP.html">BACKUP.md</a>)</p>
 <ul>
-<li><strong>Time Traveller [lite]</strong> is the backup program (the
+<li><strong>Time Traveller [1.0]</strong> is the backup program (the
 earlier name Keeper), drawn as our own retro-futuristic car that drives
 forward while it backs up and turns into a Victorian time machine (after
 H. G. Wells, <em>The Time Machine</em>, 1895) that travels back while it
@@ -1520,13 +1528,13 @@ after a fresh install, and old settings are converted by their
 emergencies: a partition image and GPT backup from the boot menu or the
 USB stick when the system cannot start, in a red frame with a double
 confirmation.</li>
-<li><strong>First Aid [lite]</strong> (steps 504 to 507): a 256 MB
-signed slot with Neo DOS and an automatic restore ladder after three
-failed starts (settings from the last good start, safe start, previous
-A/B system, restore from the ISO, network), every step also by hand; the
+<li><strong>First Aid [1.0]</strong> (steps 504 to 507): a 256 MB signed
+slot with Neo DOS and an automatic restore ladder after three failed
+starts (settings from the last good start, safe start, previous A/B
+system, restore from the ISO, network), every step also by hand; the
 partition image above and a local ISO copy only with an explanation and
 consent to the space (<a href="RECOVERY.html">RECOVERY.md</a>).</li>
-<li><strong>Intelligent Crunch [lite]</strong> (steps 508 to 514):
+<li><strong>Intelligent Crunch [1.0]</strong> (steps 508 to 514):
 <code>crunch.library</code> with signed sublibraries (zstd, LZ4, LZMA2 +
 BCJ for programs, FLAC, JPEG XL lossless, Brotli, Shrinkler),
 transparent in the Neo FS and a user Crunch only where it pays; reads
@@ -1545,16 +1553,15 @@ Keeper grows into Time Traveller.</li>
 <p><strong>Help, tutorial and "If you are coming from…"</strong> (added
 29 November 2026; details in <a href="HELP.html">HELP.md</a>)</p>
 <ul>
-<li><strong>Help and search at the level of the whole OS
-[lite]:</strong> one box finds help pages, menu items, Settings pages,
-programs, Neo DOS commands and files, grouped as <em>Do it</em>,
-<em>Learn it</em>, <em>Watch it</em>, <em>Open it</em>; words from other
-systems (<em>Control Panel</em>, <em>Finder</em>, <em>Workbench</em>)
-lead to the Neo name; "Show me" points at the real control.</li>
-<li><strong>First-start tutorial [lite]:</strong> interactive,
-skippable, with a practice folder; again any time from Help and
-Settings.</li>
-<li><strong>If you are coming from… [lite]:</strong> Windows, macOS,
+<li><strong>Help and search at the level of the whole OS [1.0]:</strong>
+one box finds help pages, menu items, Settings pages, programs, Neo DOS
+commands and files, grouped as <em>Do it</em>, <em>Learn it</em>,
+<em>Watch it</em>, <em>Open it</em>; words from other systems
+(<em>Control Panel</em>, <em>Finder</em>, <em>Workbench</em>) lead to
+the Neo name; "Show me" points at the real control.</li>
+<li><strong>First-start tutorial [1.0]:</strong> interactive, skippable,
+with a practice folder; again any time from Help and Settings.</li>
+<li><strong>If you are coming from… [1.0]:</strong> Windows, macOS,
 Linux, AmigaOS/MorphOS/AROS, Sinclair QL, ZX Spectrum and Commodore,
 consoles and rare 8- to 32-bit computers: what is the same, what is
 different, where things are now, with key tables and the matching promo
@@ -1572,14 +1579,14 @@ the Help program grows.</li>
 <p><strong>The pointer</strong> (added 29 November 2026; details in <a
 href="THEMES.html">THEMES.md</a>)</p>
 <ul>
-<li><strong>Always visible [lite]:</strong> the default pointer is
+<li><strong>Always visible [1.0]:</strong> the default pointer is
 <strong>white with a black edge</strong>, readable on any background;
 the accessibility variant is <strong>black with a white
 edge</strong>.</li>
-<li><strong>Three sizes [lite]:</strong> 1x, 2x and 3x, sharp at every
+<li><strong>Three sizes [1.0]:</strong> 1x, 2x and 3x, sharp at every
 size (drawn as vectors, not stretched); the large profile starts at 2x;
 optional <em>shake to find</em> makes it grow for a moment.</li>
-<li><strong>Every theme has its pointer [lite]:</strong> the Workbench,
+<li><strong>Every theme has its pointer [1.0]:</strong> the Workbench,
 ICE, Spectrum, GEOS and First Desk looks bring their own pointer in the
 theme file; a small pointer editor in Settings, the Amiga Preferences
 way.</li>
@@ -1593,11 +1600,11 @@ Access, Mac OS X 10.4, 2005) and shake to locate (OS X 10.11,
 <p><strong>Two languages and Serbian Cyrillic</strong> (added 29
 November 2026)</p>
 <ul>
-<li><strong>Quick language switch [lite]:</strong> a language item next
+<li><strong>Quick language switch [1.0]:</strong> a language item next
 to the clock in the Bar and in the system menu; the first start offers
 <strong>English</strong> or <strong>Serbian (Latin)</strong>, Cyrillic
 is one more choice.</li>
-<li><strong>Bilingual Neo DOS [lite]:</strong> messages and
+<li><strong>Bilingual Neo DOS [1.0]:</strong> messages and
 <code>HELP</code> in Serbian or English, the commands stay the same
 words in both.</li>
 <li><strong>Realistic order:</strong> for 1.0 the choice at first start,
@@ -1612,31 +1619,31 @@ fonts are planned and are not a blocker for 1.0.</li>
 research, sources and credits in <a
 href="MODERN-OS.html">MODERN-OS.md</a>)</p>
 <ul>
-<li><strong>Window to my Neo [lite]:</strong> your own desk in any
+<li><strong>Window to my Neo [1.0]:</strong> your own desk in any
 browser (pairing code, home network first, never a company cloud);
 <strong>Neo in a tab</strong>, a live demo desk for the README. Inspired
 by: Friend OS (Friend Software Labs, 2014/2017), FlowOS (web desktop,
 2020s), noVNC (2010).</li>
-<li><strong>Home Server [lite]:</strong> a mode of Settings and Cabinet:
+<li><strong>Home Server [1.0]:</strong> a mode of Settings and Cabinet:
 mirrored disks, <code>NAS:</code> shares, Jellyfin, house backups (Time
 Traveller), <strong>Buddy Backup</strong> to a friend's NBPOS, no online
 account ever. Inspired by: HexOS (Eshtek, 2024), TrueNAS SCALE (2022),
 CrashPlan (Code42, 2007).</li>
-<li><strong>Guests [lite]:</strong> free systems (Haiku, AROS, FreeDOS,
+<li><strong>Guests [1.0]:</strong> free systems (Haiku, AROS, FreeDOS,
 Plan 9, Redox, ReactOS, a BSD) one click away in the Linux box,
 <code>GUEST:</code> over 9P, <code>GUEST</code> in Neo DOS. Inspired by:
 AnyVM (anyvm-org, 2020s), GNOME Boxes (2011).</li>
-<li><strong>Guardian, swap without restart, Neo Recipe [lite]:</strong>
+<li><strong>Guardian, swap without restart, Neo Recipe [1.0]:</strong>
 crashed drivers come back by themselves; Neo services update without a
 restart; your whole setup as one readable recipe file. Inspired by:
 MINIX 3 (2005), Redox OS (2015), Theseus OS (OSDI 2020), NixOS
 (2003/2006).</li>
-<li><strong>Trust colours and the permission card [lite]:</strong> a
+<li><strong>Trust colours and the permission card [1.0]:</strong> a
 title-bar colour no program can paint over says where a program comes
 from; before the first run Lock shows its rights in four plain lines.
 Inspired by: Qubes OS (2012), Fuchsia (Google, 2016 onward), Android
 runtime permissions (2015).</li>
-<li><strong>Live captions, Switch Access, head pointer [lite]:</strong>
+<li><strong>Live captions, Switch Access, head pointer [1.0]:</strong>
 all on the device, no cloud. Inspired by: Android Live Caption (2019),
 Android Switch Access (2014), macOS Head Pointer (2019), Project
 Gameface (Google, 2023).</li>
@@ -1647,7 +1654,7 @@ programs.</li>
 2026; details and credits in <a
 href="LOOK-AND-KIT.html">LOOK-AND-KIT.md</a>, PB1 to PB7)</p>
 <ul>
-<li><strong>Themed progress bar [lite]:</strong> the Neo Kit ProgressBar
+<li><strong>Themed progress bar [1.0]:</strong> the Neo Kit ProgressBar
 takes track, fill, border, shape and style from the theme file, with a
 style for every look (segmented blocks in Grey Office, a moving shine in
 Glass, loading stripes in Spectrum...). Today only the <em>Hello</em>
@@ -1656,7 +1663,7 @@ window has a bar, a fixed amber one. Inspired by: MUI preferences
 (MorphOS, MUI 4 alpha 2005), Mac OS 8 Platinum (Apple, 1997), Windows NT
 4.0/2000 (Microsoft, 1996/2000), Windows Vista/7 (Microsoft,
 2007/2009).</li>
-<li><strong>Your own bar [lite]:</strong> "as the theme" or any style,
+<li><strong>Your own bar [1.0]:</strong> "as the theme" or any style,
 colour, thickness and text, kept in <code>ENV:</code>; a still bar with
 words under <em>Reduced motion</em>; progress on the program's Bar
 button and in Neo DOS; the resident (Dijana, or another) adds its own
@@ -1701,36 +1708,36 @@ id="network-bluetooth-hdr-printing-fonts-wayland-and-the-newest-chips-added-10-d
 Bluetooth, HDR, printing, fonts, Wayland and the newest chips (added 10
 December 2026)</h3>
 <ul>
-<li><strong>Wired network and Wi-Fi [lite]:</strong> Ethernet (Intel
+<li><strong>Wired network and Wi-Fi [1.0]:</strong> Ethernet (Intel
 I21x/I22x, Realtek RTL8111/8125) and Wi-Fi (Intel, MediaTek, Realtek;
 WPA2 and WPA3), x86_64 first, the Pi 5 later (drivers: step 625); a
 <strong>Wi-Fi box</strong> (step 626) on the Bar and in Settings ›
 Network, Neo DOS <code>NET</code> and <code>WIFI</code>. <em>Inspired
 by: AmiTCP (Amiga, 1994), iwd (Intel, Linux, 2018), Mac OS AirPort menu
 (Apple, 1999).</em></li>
-<li><strong>Full Bluetooth [lite]:</strong> the adapters already found
+<li><strong>Full Bluetooth [1.0]:</strong> the adapters already found
 start to work: keyboards, mice, game pads, headphones (A2DP, HFP), media
 keys, file sending; Settings › Bluetooth and a Bar icon. <em>Inspired
 by: BlueZ (Linux, 2001), Mac OS X Bluetooth Setup Assistant (Apple,
 2002).</em></li>
-<li><strong>HDR [lite]:</strong> the HDR profile of Neo RTG on HDR10 and
+<li><strong>HDR [1.0]:</strong> the HDR profile of Neo RTG on HDR10 and
 HLG monitors, the desk mapped into HDR at the white level you choose,
 Settings › Screen › HDR. <em>Inspired by: Windows HDR (2017), KDE Plasma
 HDR (2024), macOS EDR (Apple, 2019).</em></li>
-<li><strong>PCL printing [lite]:</strong> laser printers that do not
+<li><strong>PCL printing [1.0]:</strong> laser printers that do not
 speak IPP Everywhere get PCL 5 and PCL 6 over USB or the network, as a
 <code>PRT:</code> icon. <em>Inspired by: HP PCL (Hewlett-Packard, 1984),
 Amiga <code>DEVS:printers</code> (1985), CUPS (1999).</em></li>
-<li><strong>Base fonts [lite]:</strong> DejaVu and Liberation
+<li><strong>Base fonts [1.0]:</strong> DejaVu and Liberation
 (metric-compatible with Arial, Times New Roman, Courier New), with
 Serbian Cyrillic and Latin and the Serbian italic б, г, д, п, т;
 Settings › Fonts. <em>Inspired by: DejaVu (2004), Liberation (Red Hat,
 2007), Amiga <code>FONTS:</code> (1985).</em></li>
-<li><strong>Wayland in the Linux box [lite]:</strong> Linux programs as
+<li><strong>Wayland in the Linux box [1.0]:</strong> Linux programs as
 Neo windows through Wayland, Xwayland for older X11 programs.
 <em>Inspired by: Wayland (Linux, 2008), Xwayland (2014).</em></li>
-<li><strong>Tuned for the newest chips [lite]:</strong> profiles per
-chip for the newest Intel and AMD processors (x86-64 v2/v3/v4, AVX-512,
+<li><strong>Tuned for the newest chips [1.0]:</strong> profiles per chip
+for the newest Intel and AMD processors (x86-64 v2/v3/v4, AVX-512,
 AVX10, AMX only after a CPUID check) and Neo RTG profiles for the newest
 graphics cards (Arc B580 first). <em>Inspired by: x86-64
 microarchitecture levels (2020), CachyOS (2021), Picasso96 (Amiga,
@@ -1738,16 +1745,17 @@ microarchitecture levels (2020), CachyOS (2021), Picasso96 (Amiga,
 <li>Coding steps 626 to 634, about 17 person-months (<a
 href="../../docs/ROADMAP-1.0.md">ROADMAP-1.0.md</a>).</li>
 </ul>
-<h2 id="3b-moved-from-pro-to-lite-27-november-2026">3b. Moved from Pro
-to Lite (27 November 2026)</h2>
-<p>Everything that does not wait for full hardware is now Lite. Where
-the Pro text needed dedicated hardware, Lite uses a software
-version.</p>
+<h2
+id="3b-moved-from-pro-into-the-plan-for-ordinary-pcs-27-november-2026">3b.
+Moved from Pro into the plan for ordinary PCs (27 November 2026)</h2>
+<p>Everything that does not wait for full hardware is now in the plan
+(1.0 unless a later version is named). Where the Pro text needed
+dedicated hardware, NBPOS uses a software version.</p>
 <table>
 <thead>
 <tr class="header">
 <th>Pro idea</th>
-<th>In Lite</th>
+<th>In NBPOS</th>
 </tr>
 </thead>
 <tbody>
@@ -1794,23 +1802,23 @@ only with the written licence of its author, DJ Nick; Dijana is its host
 </tr>
 <tr class="odd">
 <td>Easy/Pro switch, Kids' room, large profile, accessibility</td>
-<td>Lite, with the kids' version (<a href="KIDS.html">KIDS.md</a>)</td>
+<td>1.0, with the kids' version (<a href="KIDS.html">KIDS.md</a>)</td>
 </tr>
 <tr class="even">
 <td>Sound themes (Neo basic, Crystal, Wood, Chip)</td>
-<td>Lite, software mixer</td>
+<td>1.0, software mixer</td>
 </tr>
 <tr class="odd">
 <td>Looks: Neo Silver, First Desk, Crystal, High contrast, ICE, SymbOS,
 Ambient, Workbench (AROS), AmigaOS 4, Gold Cabinet, GEOS, Spectrum, Grey
 Office, Glass, Retro Window, Clear Grey, Soft Dock, Frost, GEM, MiNT,
 Press Desk, Lilac Pad, Turbo Black, Night Cat, Brass Works, Anarcho</td>
-<td>Lite, one theme file each (<a href="THEMES.html">THEMES.md</a>)</td>
+<td>1.0, one theme file each (<a href="THEMES.html">THEMES.md</a>)</td>
 </tr>
 <tr class="even">
 <td>Pro tools: Chronos, Renewal, Lock, Time Traveller (Keeper), Find,
 Treasury</td>
-<td>Lite (section 3 above)</td>
+<td>1.0 (section 3 above)</td>
 </tr>
 <tr class="odd">
 <td>Graphics, AI and physics that the Pro text gave to dedicated
@@ -2014,7 +2022,7 @@ href="UPSTREAM.html">UPSTREAM.md</a>.</p>
 plug-ins, extensions, presets, palettes, templates; the public upstream
 list, a <em>Neo and upstream</em> tab in the Treasury, Help › <em>Neo
 add-ons and upstream</em>, Start menu › System › <em>Giving back</em>,
-Neo DOS <code>UPSTREAM</code> [lite]</td>
+Neo DOS <code>UPSTREAM</code> [1.0]</td>
 <td>1.0</td>
 <td>1.5 pm</td>
 </tr>
@@ -2060,25 +2068,46 @@ ladder (820), encrypted Brain state (822), sync with Android, iPhone,
 Windows, Linux and macOS over open protocols (823), Move to a new phone
 (824), NeoGenie (825), IFF and Neo objects with links (826, 827),
 <code>neo-newton.library</code> (829), motto and SDK (830, 831).</li>
+<li><strong>1.1, added 18 December 2026</strong>: every profile has its
+own Brain, a child's profile a separate one, shared only with explicit
+consent through BBBS, chat or Hive (895); Brain backup and transfer
+under the same rule, carrying the progress with you and the Brain's own
+growth (Apprentice → Journeyman → Master) so it continues where it
+stopped, always with a password you choose a warning at every backup to
+keep the password in 3 places, as an optional protected part of a full
+backup or on its own, with protected import (896, unique feature 35); a
+<em>Brain…</em> item in every program opens its options with what was
+learned and <em>Undo</em>; the Brain never changes program code,
+self-modification is not planned (897). Promo line: <em>"Your Brain,
+your profile. Shared only when you say so."</em></li>
+<li><strong>Added 18 December 2026 (the owner's "Sve", all)</strong>:
+Brain privacy rules (local only, permission per thing, summary answers,
+access log, forget, encrypted with your password, never marketing; <a
+href="BRAIN.html">BRAIN.md</a> section 17) and 18 more uses, steps 901 to
+918: in 1.1 resume my project, music studio memory, skill map,
+accessibility memory, my words, household bills with IPS QR, family
+calendar with slava, what is normal for my PC, privacy guard, Neo BASIC
+coach, exam planner, find it the way I remember it, knowledge links,
+simple mode for older users, places in photos; in 1.2 games at your
+level, voice notes, faces in photos, digital legacy.</li>
 <li><strong>1.2</strong>: NeoGenie with free description (825) and a
 datatype that draws itself in 2.5D and 3D (828), in synergy with the
 Room and Space (789 to 805).</li>
 </ul>
 <h2 id="4-performance-on-todays-hardware-estimate">4. Performance on
 today's hardware (estimate)</h2>
-<p>NBPOS Lite is made for x86_64 and ARM (AArch64) computers that exist
+<p>NBPOS is made for x86_64 and ARM (AArch64) computers that exist
 today. Three machines are the yardstick: a <strong>Raspberry Pi
 5</strong> as the minimum, an <strong>AMD Zen 2</strong> PC as the
 reference, and an <strong>Intel Core 10th generation</strong> PC as its
 Intel equivalent.</p>
-<p>These are engineering estimates for the planned Lite 1.0 desktop,
-worked out from what comparable systems (Haiku, light Linux desktops,
-Raspberry Pi OS) do on the same hardware. They are targets, not
-measurements: today's code shows the first desk only, and the Raspberry
-Pi 5 port has not started yet (ARM runs in QEMU <code>virt</code>).
-Reports from real machines (<a
-href="REAL-PC-TEST.html">REAL-PC-TEST.md</a>) will replace them with
-measured numbers.</p>
+<p>These are engineering estimates for the planned 1.0 desktop, worked
+out from what comparable systems (Haiku, light Linux desktops, Raspberry
+Pi OS) do on the same hardware. They are targets, not measurements:
+today's code shows the first desk only, and the Raspberry Pi 5 port has
+not started yet (ARM runs in QEMU <code>virt</code>). Reports from real
+machines (<a href="REAL-PC-TEST.html">REAL-PC-TEST.md</a>) will replace
+them with measured numbers.</p>
 <table>
 <thead>
 <tr class="header">
@@ -2184,7 +2213,7 @@ on the graphics card</td>
 <ul>
 <li>A <strong>Raspberry Pi 5 with 4 GB</strong> runs the same desk, with
 fewer Linux box programs open at once. A Raspberry Pi 4 and old PCs (Neo
-Revive, about 2012 on) run Lite with the effects off.</li>
+Revive, about 2012 on) run NBPOS with the effects off.</li>
 <li><strong>Zen 2 with built-in graphics</strong> (Ryzen 4000 and 5000
 APUs such as the Ryzen 5 4600G, and laptops with the Ryzen 5 4500U) sit
 between the Intel and the Ryzen columns: the processor of the reference,
@@ -2284,6 +2313,24 @@ there is no company cloud AI in the product. Analysis and steps 832 to
 840 (in the roadmap since 17 December 2026): <a
 href="FUTURE-READY.html">FUTURE-READY.md</a>. Inspired by: the Amiga
 custom chips (Commodore, 1985), Core ML (Apple, 2017).</li>
+<li><strong>Three lines for promotion</strong> (adopted by the owner, 17
+December 2026), used together in this order: 1. the look, <em>Retro
+look, local brain.</em>; 2. the assistant, <em>Your assistant runs on
+your PC. Offline.</em> (the Neo Assistant, version 1.2, so "coming in
+1.2" until then); 3. the whole picture, the motto <em>Retro but future
+ready.</em> Serbian: <em>Retro izgled, lokalni mozak.</em> ·
+<em>Asistent radi na tvom računaru. Offline.</em> · <em>Retro, ali
+spreman za budućnost.</em> Table and notes: <a
+href="../../README.md#three-lines-for-promotion">README.md</a>. Inspired
+by: local-first software (Ink &amp; Switch essay, 2019).</li>
+<li><strong>3 ways to do things</strong> (adopted by the owner, 18
+December 2026; Serbian <em>3 načina za svaki posao.</em>): with graphics
+(the desktop), with DOS commands (Neo DOS) and in the BASIC programming
+language (Neo BASIC), with everything reachable from all three. Joke for
+the promo plan: <em>More ways to compute a cat, instead of skinning
+it.</em> (Serbian <em>Više je puteva do cilja.</em>). Table: <a
+href="../../README.md#three-ways-to-do-things">README.md</a>. Inspired by:
+AmigaOS (Workbench, AmigaShell and ARexx, 1987).</li>
 <li>With the Grim Reaper (added 2 December 2026): <em>Fast. Safe. Works.
 (Unless you catch a Grim Reaper, and even then only that one program
 goes.)</em></li>
