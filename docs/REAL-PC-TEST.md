@@ -621,8 +621,10 @@ Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) 
 | 8 | Two quick clicks on **Neo DOS's button on the Bar at the bottom** (not inside the window) | the window comes to the front and fills the desk; two clicks again put it back |
 | 9 | At the top *View › Language* | the language changes (the item is in the *View* menu, once called Look) |
 | 10 | Drag Neo DOS by its title bar to the left edge of the screen and let go | the window takes the left half; if it covers the whole screen again and goes past it, Win+Shift+P (picture to the stick) and `BOOTLOG` |
+| 11 | Look at the menu bar's right end | the language button (**S·E**, ENG, SRP, СРП) is there now, apart from the keyboard layout (US/SR/СР) on the Bar below; a click changes the language as before |
+| 12 | Neo menu › *Caretaker* | no *idle* row any more; at the bottom *Processor in use: N %* (near 0 % when quiet) |
 
-Same as a list: 1) About shows the new build; 2) Alt+Shift changes the layout on letting go; 3) Shift+Alt+Alt held 2 s restarts without changing the layout; 4) Ctrl+Alt+Del held 2 s; 5) DISK shows the Neo partition; 6) X on Neo DOS and Dijana's explanation; 7) the whole text in the bubble; 8) double click on the Bar button; 9) View › Language; 10) a window at the left edge takes half.
+Same as a list: 1) About shows the new build; 2) Alt+Shift changes the layout on letting go; 3) Shift+Alt+Alt held 2 s restarts without changing the layout; 4) Ctrl+Alt+Del held 2 s; 5) DISK shows the Neo partition; 6) X on Neo DOS and Dijana's explanation; 7) the whole text in the bubble; 8) double click on the Bar button; 9) View › Language; 10) a window at the left edge takes half; 11) the language at the top right; 12) Caretaker shows the processor's use.
 
 ## 4bz. USB sound, testing with notes on a stick, screen pictures by key, Dijana's welcome and log off, calendar, energy, Offline day, spelling, sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 

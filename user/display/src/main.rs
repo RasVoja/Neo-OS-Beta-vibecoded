@@ -1902,13 +1902,21 @@ fn layout_box_at() -> Rect {
 fn time_box_at() -> Rect {
     (desk_w() - 62, desk_h() - 34, 56, 28)
 }
-/// The language button on the Bar (step 615), left of Dijana and of the
+/// The language button (step 615), left of Dijana and of the
 /// ICE RESET square: one click, the next language of the desk. Also in the
 /// Neo menu and the View pull-down.
 /// Inspired by: the language bar of Windows XP (2001) and the input menu of
 /// Mac OS X (2001), as a button of its own, not under the clock.
+/// With the menu bar on, it sits at the bar's right end, apart from the
+/// keyboard layout on the Bar (the owner's choice after the S-172 test, 23
+/// December 2026: the two looked alike side by side); without it, on the
+/// Bar as before.
 fn lang_box_at() -> Rect {
-    (desk_w() - 276, desk_h() - 32, 32, 24)
+    if mbar_on() {
+        (desk_w() - 44, 2, 38, MBAR_H - 4)
+    } else {
+        (desk_w() - 276, desk_h() - 32, 32, 24)
+    }
 }
 static LANG_CLICKED: AtomicBool = AtomicBool::new(false);
 /// The processor's temperature on the Bar (step 209), left of the language
@@ -2618,7 +2626,8 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
     };
     let picked = lang::pick_joined(name);
     let n = picked.as_str().chars().count() as i32;
-    s.text(desk_w() - 12 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    s.text(lang_box_at().0 - 10 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    draw_lang_box(s);
     if open == 0 {
         return;
     }
@@ -2895,11 +2904,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         degree(s, end + 1, y + 4, 1, heat_colour(h));
         s.text(end + 6, y + 4, "C", 1, heat_colour(h));
     }
-    // The language button (step 615): the desk's language in three letters.
-    let (x, y, w, bh) = lang_box_at();
-    s.rect(x, y, w, bh, pal().page);
-    s.frame(x, y, w, bh, pal().line);
-    s.text(x + 4, y + 4, lang_short(lang::get()), 1, pal().ink);
+    // The language button (step 615): the desk's language in three letters
+    // (in the menu bar when it is on).
+    if !mbar_on() {
+        draw_lang_box(s);
+    }
     let (x, y, w, bh) = layout_box_at();
     let layout = LAYOUT.load(Ordering::Relaxed);
     let serbian = layout != 0;
@@ -2908,6 +2917,13 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
     // US, SR (Latin), СР (Cyrillic): both scripts alike.
     let name = ["US", "SR", "СР"][layout.min(2) as usize];
     s.text(x + 10, y + 4, name, 1, if serbian { pal().page } else { pal().ink });
+}
+
+fn draw_lang_box(s: &Screen) {
+    let (x, y, w, bh) = lang_box_at();
+    s.rect(x, y, w, bh, pal().page);
+    s.frame(x, y, w, bh, pal().line);
+    s.text(x + (w - 24) / 2, y + (bh - 16) / 2, lang_short(lang::get()), 1, pal().ink);
 }
 
 /// Iconified windows so far (step 228), for the tests.
@@ -4187,6 +4203,14 @@ fn caretaker_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
     }
     if count == 0 {
         s.text(x + 16, y + 90, "TASKS?", 1, pal().muted);
+    }
+    let idle = caretaker::IDLE_SHARE.load(Ordering::Relaxed);
+    if idle <= 100 {
+        let (mut sr, mut en) = (lang::Txt::new(), lang::Txt::new());
+        let _ = core::fmt::Write::write_fmt(&mut sr, format_args!("Procesor zauzet: {} %", 100 - idle));
+        let _ = core::fmt::Write::write_fmt(&mut en, format_args!("Processor in use: {} %", 100 - idle));
+        let t = lang::pick(sr.as_str(), en.as_str());
+        s.text(x + 12, y + wh - 26, t.as_str(), 1, pal().ink);
     }
 }
 
@@ -6174,6 +6198,14 @@ fn neo_main() -> i64 {
                     if mbar_on() && chosen.is_none() {
                         let title = mbar_title_at(p);
                         let let_go = desk.buttons & 2 != 0 && buttons & 2 == 0;
+                        let (gx, gy, gw, gh) = lang_box_at();
+                        if clicked && (gx..gx + gw).contains(&p.0) && (gy..gy + gh).contains(&p.1) {
+                            // The language button at the bar's right end.
+                            next_language(&mut desk, &mut dog);
+                            add(full_at());
+                            desk.buttons = buttons;
+                            continue;
+                        }
                         if (clicked || right) && p.1 < MBAR_H {
                             add(mbar_area());
                             let to = match title {

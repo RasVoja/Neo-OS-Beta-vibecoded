@@ -621,8 +621,10 @@ Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) 
 | 8 | Dva brza klika na **dugme Neo DOS-a na Traci dole** (ne u prozor) | prozor dođe napred i raširi se preko radne površine; opet dva klika ga vraćaju |
 | 9 | Gore *Prikaz › Jezik* | jezik se menja (stavka je u meniju *Prikaz*, ranije zvanom Izgled) |
 | 10 | Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti | prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan njega, Win+Shift+P (slika na stik) i `BOOTLOG` |
+| 11 | Pogledaj traku menija gore desno | dugme za jezik (**S·E**, ENG, SRP, СРП) je sada tamo, odvojeno od rasporeda tastature (US/SR/СР) dole na Traci; klik menja jezik kao ranije |
+| 12 | Neo meni › *Domar* | nema više reda *idle*; dole piše *Procesor zauzet: N %* (u mirovanju blizu 0 %) |
 
-Isto kao lista: 1) O sistemu pokazuje novi build; 2) Alt+Shift menja raspored kad pustiš; 3) Shift+Alt+Alt držan 2 s restartuje bez promene rasporeda; 4) Ctrl+Alt+Del držan 2 s; 5) DISK pokazuje Neo particiju; 6) X na Neo DOS-u i Dijanino objašnjenje; 7) ceo tekst u balončiću; 8) dupli klik na dugme na Traci; 9) Prikaz › Jezik; 10) prozor na levoj ivici zauzme polovinu.
+Isto kao lista: 1) O sistemu pokazuje novi build; 2) Alt+Shift menja raspored kad pustiš; 3) Shift+Alt+Alt držan 2 s restartuje bez promene rasporeda; 4) Ctrl+Alt+Del držan 2 s; 5) DISK pokazuje Neo particiju; 6) X na Neo DOS-u i Dijanino objašnjenje; 7) ceo tekst u balončiću; 8) dupli klik na dugme na Traci; 9) Prikaz › Jezik; 10) prozor na levoj ivici zauzme polovinu; 11) jezik gore desno; 12) Domar pokazuje zauzeće procesora.
 
 ## 4bz. USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom, Dijanina dobrodošlica i odjava, kalendar, energija, Dan bez mreže, pravopis, tablica, Neo BASIC (18. decembar 2026, koraci 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 
