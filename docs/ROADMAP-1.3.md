@@ -115,6 +115,6 @@ Items moved from 1.2 if 1.2 overflows (Neo Studio 1030, Lite on phones 1033, exp
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | **1.3 in all** | **about 90.5 pm** (about 1.6 % of 1.0); 135.5 to 180.5 pm if the three items move from 1.2 |
 
-**Next free step number: 1066** (950 to 959 are in PR #280, 972 to 990 in PRs #281 and #282, 991 to 1000 in PR #285, 1001 to 1065 in ROADMAP-1.0).
+**Next free step number: 1092** (950 to 959 are in PR #280, 972 to 990 in PRs #281 and #282, 991 to 1000 in PR #285, 1001 to 1065 in ROADMAP-1.0).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

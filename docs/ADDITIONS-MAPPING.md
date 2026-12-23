@@ -55,7 +55,7 @@ Two old references in ADDITIONS-REVIEW are out of date: "Theme Central 382 to 38
 | Kids' room as a profile | KIDS.md | 1.1 (with profiles) | NONE (only the parts in 741, 743, 895) |
 | User profiles kid, normal, pro | ROADMAP-1.0 size table | 1.1 | NONE (4 to 6 pm) |
 | Language, Application and Theme SDK | ROADMAP-1.0 size table, WIZARDS.md | 1.1 | NONE (16 to 30 pm) |
-| Full native office over LibreOfficeKit | ROADMAP-1.0 size table, neo-1.1 list | 1.1 | NONE (about 92 pm; Quill DOCX and ODT is 766) |
+| Full native office over LibreOfficeKit | ROADMAP-1.0 size table, neo-1.1 list | 1.1 | NONE (about 92 pm; Quill DOCX and ODT are the Quill half of 766, in 1.0) |
 | Pro editions on ArtCraft (NeoFilm Pro, NeoPhoto Pro) | ROADMAP-1.0 size table | 1.1 | NONE (name still open) |
 | Open Translation by right-click | FEATURES.md 3 | 1.0 | NONE (only the NPU part in 642) |
 | Solitaire and Minesweeper, Crystal base game | GAMES.md | 1.0 (Lite) | NONE |
@@ -85,7 +85,7 @@ The coded side keeps its number. The other side needs new numbers from the next 
 
 ## Done on 23 December 2026
 
-The owner said *"Add steps, update readme and other doc files"*. Every feature in section 2 now has a step, **1001 to 1039**, and the BeOS ideas H5 and H8 to H11 and the RISC OS ideas R4 and R7 got **1059 to 1065** (the owner: *"Add all"*); only Amithlon and Umilator (a design note) have no step. The four clashes of section 3 moved to **1040 to 1058**; School Bell is 960 only. 573 to 581 and Theme Central are in FEATURES.md. Full tables: [ROADMAP-1.0.md](ROADMAP-1.0.md), *Versions 1.0 to 1.3: features that had no step*. Next free step: **1066**.
+The owner said *"Add steps, update readme and other doc files"*. Every feature in section 2 now has a step, **1001 to 1039**, and the BeOS ideas H5 and H8 to H11 and the RISC OS ideas R4 and R7 got **1059 to 1065** (the owner: *"Add all"*); only Amithlon and Umilator (a design note) have no step. The four clashes of section 3 moved to **1040 to 1058**; School Bell is 960 only. 573 to 581 and Theme Central are in FEATURES.md. Full tables: [ROADMAP-1.0.md](ROADMAP-1.0.md), *Versions 1.0 to 1.3: features that had no step*. Next free step: **1092**.
 
 ## 4. Suggested next steps (for the owner to decide)
 

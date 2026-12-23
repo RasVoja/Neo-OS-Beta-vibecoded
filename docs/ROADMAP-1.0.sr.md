@@ -754,7 +754,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 | 1023 | **Language SDK**: katalozi, pravila množine, alat za proveru, novi jezik za jedan dan | Amiga `locale.library` i katalozi (1992) | 6 č-m | planirano |
 | 1024 | **Application SDK**: Neo Kit, `LIBS:` biblioteke, šabloni, dokumentacija iz koda | Amiga NDK (od 1985), BeOS Be Book (1996) | 11 č-m | planirano |
 | 1025 | **Theme SDK**: fajl teme, provera teme, skinovi, zvuci i pokret spakovani za deljenje | Winamp skinovi (1997), Mac OS 8 Appearance (1997) | 6 č-m | planirano |
-| 1026 | **Pun nativni office nad LibreOfficeKit-om** (Quill DOCX i ODT ostaje korak 766) | LibreOffice (2011), LibreOfficeKit (2015) | 92 č-m | planirano |
+| 1026 | **Pun nativni office nad LibreOfficeKit-om** (sopstveni DOCX, ODT i RTF u Peru (Quill) su Perova polovina koraka 766, u **1.0** od 23. decembra 2026: Pero je nativni program; ovaj korak je samo pun office za ostalo) | LibreOffice (2011), LibreOfficeKit (2015) | 92 č-m | planirano |
 | 1027 | **Pro izdanja na ArtCraft-u** (NeoFilm Pro i NeoPhoto Pro, ime još otvoreno) | ArtCraft | 9 č-m | planirano |
 | 1028 | **Most ka školskom serveru** (Moodle, Nextcloud): domaći od kuće u Školskoj klupi ([LEARNING.sr.md](LEARNING.sr.md)) | Moodle (2002), Nextcloud (2016) | 2 č-m (procena) | planirano |
 
@@ -802,7 +802,7 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 
 Ukupno oko **9,5 č-m**: 1.0 4 č-m, 1.1 4 č-m, 1.2 1,5 č-m.
 
-**Sledeći slobodan broj koraka: 1066.**
+**Sledeći slobodan broj koraka: 1092** (1066 do 1079 su u PR-u #286, 1080 do 1091 u PR-u #287).
 
 ## Grafički izlaz za svaku opciju (provera od 18. decembra 2026)
 

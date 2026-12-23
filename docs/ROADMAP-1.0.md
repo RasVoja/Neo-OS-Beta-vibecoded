@@ -754,7 +754,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 | 1023 | **Language SDK**: catalogs, plural rules, a check tool, a new language in a day | Amiga `locale.library` and catalogs (1992) | 6 pm | planned |
 | 1024 | **Application SDK**: Neo Kit, `LIBS:` libraries, templates, docs from code | Amiga NDK (1985 onward), BeOS Be Book (1996) | 11 pm | planned |
 | 1025 | **Theme SDK**: theme file, theme check, skins, sounds and motion packed for sharing | Winamp skins (1997), Mac OS 8 Appearance (1997) | 6 pm | planned |
-| 1026 | **Full native office over LibreOfficeKit** (Quill DOCX and ODT stays step 766) | LibreOffice (2011), LibreOfficeKit (2015) | 92 pm | planned |
+| 1026 | **Full native office over LibreOfficeKit** (Quill's own DOCX, ODT and RTF are the Quill half of step 766, in **1.0** since 23 December 2026: Quill is a native program; this step is only the full office for the rest) | LibreOffice (2011), LibreOfficeKit (2015) | 92 pm | planned |
 | 1027 | **Pro editions on ArtCraft** (NeoFilm Pro and NeoPhoto Pro, the name still open) | ArtCraft | 9 pm | planned |
 | 1028 | **Bridge to a school server** (Moodle, Nextcloud): homework from home in SchoolDesk ([LEARNING.md](LEARNING.md)) | Moodle (2002), Nextcloud (2016) | 2 pm (estimate) | planned |
 
@@ -802,7 +802,7 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 
 Together about **9.5 pm**: 1.0 4 pm, 1.1 4 pm, 1.2 1.5 pm.
 
-**Next free step number: 1066.**
+**Next free step number: 1092** (1066 to 1079 are in PR #286, 1080 to 1091 in PR #287).
 
 ## Graphical output for every option (check of 18 December 2026)
 

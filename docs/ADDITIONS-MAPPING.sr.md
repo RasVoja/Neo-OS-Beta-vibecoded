@@ -55,7 +55,7 @@ Dve stare reference u ADDITIONS-REVIEW su zastarele: "Centrala tema 382 do 385" 
 | Dečja soba kao profil | KIDS | 1.1 (uz profile) | NEMA (samo delovi u 741, 743, 895) |
 | Profili korisnika: dečji, običan, pro | ROADMAP-1.0 tabela veličina | 1.1 | NEMA (4 do 6 č-m) |
 | Language, Application i Theme SDK | ROADMAP-1.0 tabela veličina, WIZARDS | 1.1 | NEMA (16 do 30 č-m) |
-| Pun nativni office nad LibreOfficeKit-om | ROADMAP-1.0 tabela veličina, neo-1.1 spisak | 1.1 | NEMA (oko 92 č-m; Quill DOCX i ODT je 766) |
+| Pun nativni office nad LibreOfficeKit-om | ROADMAP-1.0 tabela veličina, neo-1.1 spisak | 1.1 | NEMA (oko 92 č-m; DOCX i ODT u Peru su Perova polovina 766, u 1.0) |
 | Pro izdanja na ArtCraft-u (NeoFilm Pro, NeoPhoto Pro) | ROADMAP-1.0 tabela veličina | 1.1 | NEMA (ime još otvoreno) |
 | Otvoreni prevodilac desnim klikom | FEATURES 3 | 1.0 | NEMA (samo NPU deo u 642) |
 | Pasijans i Minolovac, osnovna igra Kristal | GAMES | 1.0 (Lite) | NEMA |
@@ -85,7 +85,7 @@ Kodirana strana zadržava svoj broj. Druga strana treba nove brojeve od sledeće
 
 ## Urađeno 23. decembra 2026
 
-Vlasnik je rekao *„Add steps, update readme and other doc files”*. Svaka funkcija iz odeljka 2 sada ima korak, **1001 do 1039**, a BeOS ideje H5 i H8 do H11 i RISC OS ideje R4 i R7 dobile su **1059 do 1065** (vlasnik: *„Add all”*); samo Amithlon i Umilator (beleška o dizajnu) nemaju korak. Četiri sudara iz odeljka 3 pomerena su na **1040 do 1058**; Školsko zvono je samo 960. 573 do 581 i Centrala tema su u FEATURES. Pune tabele: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), *Verzije 1.0 do 1.3: funkcije koje nisu imale korak*. Sledeći slobodan korak: **1066**.
+Vlasnik je rekao *„Add steps, update readme and other doc files”*. Svaka funkcija iz odeljka 2 sada ima korak, **1001 do 1039**, a BeOS ideje H5 i H8 do H11 i RISC OS ideje R4 i R7 dobile su **1059 do 1065** (vlasnik: *„Add all”*); samo Amithlon i Umilator (beleška o dizajnu) nemaju korak. Četiri sudara iz odeljka 3 pomerena su na **1040 do 1058**; Školsko zvono je samo 960. 573 do 581 i Centrala tema su u FEATURES. Pune tabele: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), *Verzije 1.0 do 1.3: funkcije koje nisu imale korak*. Sledeći slobodan korak: **1092**.
 
 ## 4. Predlog sledećih koraka (odlučuje vlasnik)
 

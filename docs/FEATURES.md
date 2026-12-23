@@ -439,7 +439,7 @@ From [ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md) and [ADDITIONS-MAPPING.md](ADDIT
 - **1.1:** user profiles kid, normal and pro (1021), the Kids' room profile (1022), Language, Application and Theme SDK (1023 to 1025), the full native office over LibreOfficeKit (1026), Pro editions on ArtCraft (1027), a bridge to a school server (1028).
 - **1.2:** live language switching (1029), Neo Studio, Cut and Broadcast (1030), Neo Revive (1031), ReactOS box (1032), Lite on phones (1033), export to Android and iOS (1034), Gecko and Chromium in Voyager (1035), the Steam menu entry (1036), a personal adapter for the Neo Assistant (1037).
 - **1.3 and later:** Warblade Neo once licensed (1038); Neo Retro i686 stays an idea (1039).
-- **New numbers, nothing else changed:** Retrofuture is now 1040 to 1047, Neo ASIO 1048 to 1050, the theme kit 1051 to 1053, Intelligent Crunch 508, 509 and 1054 to 1058. Next free step: 1066.
+- **New numbers, nothing else changed:** Retrofuture is now 1040 to 1047, Neo ASIO 1048 to 1050, the theme kit 1051 to 1053, Intelligent Crunch 508, 509 and 1054 to 1058. Next free step: 1092.
 - **From BeOS and RISC OS [lite]** (1059 to 1065): attributes and live queries in Cabinet (1059), a media graph for the audio server (1060), file types with a preferred program (1061), all 1.0; vector icons (1062), mail as queries in Letter (1063), a program as a folder (1064), all 1.1; RISC OS in Arcade through RPCEmu (1065), 1.2. Inspired by BFS and Tracker (BeOS, 1997), the Media Kit (BeOS R4, 1998), HVIF (Haiku, 2006) and RISC OS `!App` folders (Acorn, 1988).
 
 ## 3b. Moved from Pro to Lite (27 November 2026)

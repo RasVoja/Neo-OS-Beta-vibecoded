@@ -115,6 +115,6 @@ Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio 1030, Lite na telefonima 1
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | **1.3 ukupno** | **oko 90,5 č-m** (oko 1,6 % od 1.0); 135,5 do 180,5 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak: 1066** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 991 do 1000 u PR-u #285, 1001 do 1065 u ROADMAP-1.0).
+**Sledeći slobodan korak: 1092** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 991 do 1000 u PR-u #285, 1001 do 1065 u ROADMAP-1.0).
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
