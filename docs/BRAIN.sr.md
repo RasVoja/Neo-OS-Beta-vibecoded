@@ -194,7 +194,7 @@ Retro i savremeni uzori za promo: Apple Guide „coach marks” (Mac OS 7.5, 199
 
 Ukupno oko **33,5 č-m**: 1.0 = 1,5; 1.1 = oko 29; 1.2 = oko 3. Tabela veličina u ROADMAP-1.0 je dopunjena.
 
-Dodato 18. decembra 2026 (odeljak 16): koraci **895 do 897**, svi 1.1, **4,5 č-m**. Sa njima blok Mozga ima oko **38 č-m**: 1.0 = 1,5; 1.1 = oko 33,5; 1.2 = oko 3.
+Dodato 18. decembra 2026 (odeljak 16): koraci **895 do 897**, svi 1.1, **4,5 č-m**. Sa njima blok Mozga ima oko **39 č-m**: 1.0 = 1,5; 1.1 = oko 34,5; 1.2 = oko 3.
 
 ## 14. Sinergija sa 2.5D i 3D prikazom (koraci 789 do 805)
 
@@ -254,9 +254,22 @@ Vlasnik je potvrdio (18. decembar 2026): svaki korisnički profil u 1.1 dobija s
 |---|---|---|---|---|
 | 895 | **Mozak po profilu**: jedan `.neobrain` po profilu, dečji profil sa svojim posebnim Mozgom; deljenje izabranih stavki samo uz izričit pristanak kroz BBBS, chat ili Hive (potvrđuju pošiljalac i primalac, u Dečjoj sobi i odrasli), dnevnik u Domaru, povlačenje bilo kad; Podešavanja › Mozak › Deljenje (padajući meni Podešavanja › Mozak), Neo DOS `BRAIN SHARE` | 1.1 (sa profilima) | 1,5 č-m | Multiple Users (Apple, Mac OS 9, 1999); Screen Time (Apple, iOS 12, 2018) |
 | 896 | **Rezervna kopija i prenos Mozga, sa napretkom** (jedinstvena funkcija 35): izvoz i uvoz Mozga jednog profila, ceo ili izabrani delovi, na fleš, kroz Syncthing ili na drugi Neo. Izvoz nosi ne samo biblioteku (šta Mozak zna) nego i **napredak sa ovim korisnikom**: šta je naučio o tebi, nivo po predmetu (820), stepenik na lestvici pomoći, otvorene lekcije i dokle je stigao, pa posle uvoza **nastavlja gde je stao**. Bekap Mozga je ujedno i bekap **njegovog rasta**: nivo (Šegrt → Kalfa → Majstor) i sve što je naučio čuvaju se i vraćaju zajedno sa Mozgom, pod istom lozinkom. Izvoz je uvek šifrovan i **obavezno traži lozinku koju bira korisnik** (bez lozinke nema izvoza; ključ i fraza za oporavak iz 822 je ne zamenjuju); pri **svakom** bekapu, ne samo prvom, upozorenje traži da **lozinku čuvaš na 3 mesta** (na primer na papiru, u menadžeru lozinki, na drugom uređaju), jer bez nje niko ne može da otvori kopiju, ni Neo; u punom bekapu Vremeplova Mozak je **opcioni, zaštićeni deo**: sistem se osnovno vraća i bez njega, a sa njim se vraća i napredak; **izvoz samo Mozga** je dovoljan da nastaviš na drugom računaru; **zaštićeni uvoz** traži lozinku, proverava da je fajl ceo i nepromenjen, i pokaže šta ulazi pre nego što bilo šta upiše; uvoz u drugi profil ili na tuđi računar pita obe strane (pravilo pristanka iz 895); Podešavanja › Mozak › Sačuvaj i prenesi, Neo DOS `BRAIN EXPORT` (traži lozinku), `BRAIN IMPORT` (zaštićeno, traži lozinku) | 1.1 | 1 č-m (veličina ista, 18. decembar 2026: šifrovanje koristi 822, a napredak već stoji u `.neobrain`; prozor za lozinku i upozorenje su mali, rizik do +0,5 č-m) | Time Machine (Apple, Mac OS X 10.5, 2007); pravo na prenosivost podataka (GDPR član 20, EU, 2016); pravilo 3-2-1 za rezervne kopije (Peter Krogh, The DAM Book, 2000-te); izvoz zaštićen lozinkom (Bitwarden, 2020-te) |
-| 897 | **Opcije Mozga u svakom programu**: stavka *Mozak…* u meniju svakog programa (Neo Kit je daje i programima drugih autora) otvara opcije tog programa: šta je naučeno (podešavanja, šabloni, reči, prečice), svako sa *Poništi* i *Zaboravi*, prekidač *Uči u ovom programu*; Mozak nikad ne menja kod; Neo DOS `BRAIN SHOW <program>`, `BRAIN UNDO <program>` | 1.1 | 2 č-m | Workbench ToolTypes (Commodore, Amiga, 1985); Siri predlozi po aplikaciji „Learn from this app” (Apple, iOS 12, 2018, treba proveriti) |
+| 897 | **Opcije Mozga u svakom programu**: stavka *Mozak…* u meniju svakog programa (Neo Kit je daje i programima drugih autora) otvara opcije tog programa: šta je naučeno (podešavanja, šabloni, reči, prečice), svako sa *Poništi* i *Zaboravi*, prekidač *Uči u ovom programu*; Mozak nikad ne menja kod; Neo DOS `BRAIN SHOW <program>`, `BRAIN UNDO <program>` | 1.1 | 3 č-m (sa *Raste sa tobom*) | Workbench ToolTypes (Commodore, Amiga, 1985); Siri predlozi po aplikaciji „Learn from this app” (Apple, iOS 12, 2018, treba proveriti) |
 
-Ukupno **4,5 č-m**, sve 1.1. Srpski ugao: prozor za pristanak i strana po programu na jednostavnom srpskom, latinica i ćirilica; porodica na jednom računaru (roditelji i deca) je prvi primer u Pomoći.
+### Raste sa tobom: Šegrt, Kalfa, Majstor (korak 897 sa 853, dodato 18. decembra 2026)
+
+Vlasnik je pitao da li Mozak treba da se sam menja dok uči, da prati rast i znanje korisnika. Odgovor, usvojen istog dana: **da za njegovu sliku o tebi, nikad za njegov kod.** Nema novog koraka; posao je unutar 897 (1 č-m više, sada 3 č-m) i koristi nivoe Vodiča iz 853.
+
+| Šta raste | Kako (bez AI modela, lokalna pravila i brojanje) |
+|---|---|
+| Nivo po programu | Korišćene prečice, otvorena Pomoć, Poništi; *Šegrt → Kalfa → Majstor* (stari srpski zanatski redosled, EN *Apprentice → Journeyman → Master*); Mozak **predlaže** pomeranje nivoa Vodiča (853) i pomera ga tek kad potvrdiš |
+| Šta već znaš | Mapa naučenih tema (Pomoć › Uči, Neo Škola 747): Mozak prestaje da objašnjava ono što znaš i predlaže sledeći korak |
+| Predlozi | Prihvaćeni dobijaju veću težinu, odbijeni manju, stare navike vremenom blede |
+| Kontrola | Strana *Mozak…* u svakom programu pokazuje nivo sa *Poništi*, *Zaboravi* i prekidačem *Uči u ovom programu*; Neo DOS `BRAIN LEVEL <program>` |
+
+Pouka: lični meniji u Office 2000 (Microsoft, 1999) pomerali su stavke bez pitanja i smetali ljudima, zato Mozak samo predlaže i ništa ne pomera sam. Za 1.2 samo ideja, bez koraka: Neo asistent (668 do 672) mogao bi da dobije mali lokalni dodatak modelu naučen na tvojim podacima, isključen dok ga ne uključiš, uz *Izvezi* i *Obriši*.
+
+Ukupno **5,5 č-m**, sve 1.1. Srpski ugao: prozor za pristanak i strana po programu na jednostavnom srpskom, latinica i ćirilica; porodica na jednom računaru (roditelji i deca) je prvi primer u Pomoći.
 
 Izvori za telefon: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect za iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
 
