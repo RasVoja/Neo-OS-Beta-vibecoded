@@ -103,6 +103,10 @@ When the system **cannot start**, the normal backup cannot run. For that case th
 
 Restoring with a **preview of the past** (the Desk picture from the backup next to today's, and a plain list of what will change), **two confirmations, the second naming the date**, and an automatic **return ticket**, in a file that any system can open. See [UNIQUE-FEATURES.md](UNIQUE-FEATURES.md), item 24.
 
+## The Time Traveller show, first part (23 December 2026, step 365)
+
+While `BACKUP` writes, a small car drives across the bottom of the screen; before `RESTORE` writes, a brass time machine turns its wheel. With reduced motion the picture stays still. End user: nothing to do. Power user: desk tag 45 (1 car, 2 machine) for scripts and other programs.
+
 ## Coding steps 361 to 365 (about 10 person-months)
 
 | Step | What |

@@ -1,23 +1,18 @@
-# NBPOS S-172: USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom, dobrodošlica i odjava, kalendar, energija, Neo BASIC
-1 | USB, pa SOUND | Red "USB sound (USB Audio Class, played by Neo: step 689)" za zvučni uređaj; SOUND imenuje USB kartu sa UAC 1 ili 2, kanalima, bitovima i frekvencijom; slika oba
-2 | SOUND TEST, SOUND TEST LEFT, FRULA | Čuješ zvonce, pa samo levu stranu, pa frulu, sa USB zvuka; ako ne: SOUND WHY i BOOTLOG usb (slika)
-3 | TALAS OPEN samples:rege-ritam-75.wav, pa TALAS PLAY | Ritam svira preko USB zvuka
-4 | TESTER KRENI: P, F sa komentarom, S, pa Q | Zadatak po zadatak, komentar ostaje; na kraju "Written to USB0:tester-results.txt" i ".md"; otvori TXT na Windows-u: red po zadatku sa tvojom beleškom i zbirom
-5 | TESTER PASS 3 radi, TESTER NOTE 4 nisam stigao, TESTER EXPORT | "Note for 4: ..."; fajlovi na stiku osveženi
-6 | Pritisni Win+Shift+P na stolu | Dijana kaže gde je slika: "USB0:t/grab-NNN.bmp"; na Windows-u se BMP otvara i pokazuje sto
-7 | Win+Shift+R, sačekaj 10 s, pa opet Win+Shift+R | Snimanje počinje, pa staje; kadrovi su na stiku
-8 | GRAB TO DH0, Win+Shift+P, GRAB TO AUTO | Dok je podešeno, slika ide u DH0:t/; AUTO opet prvo bira USB0:
-9 | Restartuj Neo | Na startu Dijanina dobrodošlica dve sekunde ("Dobar dan! Dijana te čeka." po satu); prvi prozor kaže "Zdravo! Ja sam Dijana..." sa tasterima, nema više reči o jezgru
-10 | Neo meni › "Odjavi se…" (ili ODJAVA) | "Odjavljuješ se. Vidimo se!" sa Dijanom, pa ekran za zaključavanje; Enter (ili tvoj PIN) otvara i Dijana opet pozdravlja
-11 | GOODBYE OFF, restart, pa GOODBYE ON | Dok je isključeno nema dobrodošlice; vraća se kad je uključeno
-12 | KALENDAR, KALENDAR GODINA, PRAZNICI 2027 | Ovaj mesec, danas u zagradama, praznici sa zvezdicom, radni dani; godina sa radnim danima po mesecu; pravoslavni Vaskrs 2027. 2. maja, Praznik rada pomeren na 4. maj
-13 | ENERGIJA, pa ENERGIJA CENA 9,5 i ENERGIJA 5 | Na Threadripper-u: "The processor draws now: NN.N W (AMD RAPL...)" (SR: "Procesor sada troši") i cena meseca po tvojoj ceni; slika
-14 | BEZMREZE ON, NTP, NOTIFY zdravo, BEZMREZE OFF | NTP čeka ("Dan bez mreže: mreža odmara"), NOTIFY ćuti; posle OFF oba rade
-15 | Napiši tekst sa "neznam" i "predpostavka" (WRITE ili fajl na stiku), PRAVOPIS <fajl>, pa PRAVOPIS <fajl> ISPRAVI | Obe greške nađene sa ispravnim oblikom; fajl ispravljen, stari kao .old
-16 | CSV iz Excel-a sa ; i ćelijom =SUM(B2:B4) na stiku, TABLICA usb0:<fajl>.csv | Tabela sa zbirom do pare; TABLICA ... SAVE usb0:out.csv se otvara u Excel-u sa vrednostima
-17 | BASIC DIM A(3) : A(2) = 5 : MAT PRINT A, BASIC BEEP 300, 440 | "0 0 5 0"; kratak pisak sa USB zvuka
-18 | Neo BASIC program na stiku sa DEFine PROCedure, REPeat ... EXIT, OPEN_NEW #1 i PRINT #1; pa BASIC RENUM usb0:<fajl> 100 10 | Radi i piše svoj fajl; RENUM ga prenumeriše i menja GOTO brojeve
-19 | DIR DH0: > usb0:dir.txt; DIR DH0: i GREP s spojeni znakom za cev; ISECCI | Spisak u fajlu, filtrirani redovi, poslednji isečci
-20 | DISC MOUNT <.iso na stiku>, DIR CD0:, EJECT | Slika diska kao CD0:, njeni fajlovi, pa izbačena
-21 | Meni za start instaliranog diska | Novi red "Neo, profil Minimum (kad start ne uspe)"
-22 | STARTUP | Svaka start skripta sa "ran, N ms" (SR "pokrenuta, N ms")
+# NBPOS S-173: devet novih izgleda, tvoj pokazivač, veći ekran i tekst, red čitača, auto Vremeplovca, utisci o Pomoći, izvoz iz Pera
+1 | Prikaz › Izaberi izgled… | dve kolone izgleda (17), svaki sa malom živom slikom stola i prozora u svojim bojama; slika
+2 | Izaberi Spectrum (ili SETENV SAVE look spectrum) | cijan okvir oko stola, naslovi prozora sa četiri obojene pruge; Dijana kaže Probaj CLASH
+3 | CLASH | nekoliko sekundi okvir pokazuje pruge učitavanja sa kasete i boje stola se sudaraju u kvadratima, pa se smiri
+4 | Win+L više puta | posle Kontrasta idu Ambient, AmigaOS 4, Workbench (tkani sto), AROS, Zlatni ormar, GEOS (sto sa tačkicama, naslovi sa linijama), Spectrum, SymbOS, Sivi Office 2000, pa nazad Neo Silver; Dijana imenuje svaki
+5 | ICE izgled, pa ICE STIPPLE ON | sto dobija QL šaru tačkica; pokazivač je zelen sa tamnom ivicom; ICE STIPPLE OFF skida tačkice
+6 | POINTER THEME OFF, pa POINTER THEME ON | OFF: bela strelica u svakom izgledu; ON: pokazivač opet u bojama izgleda (zlatan u Zlatnom ormaru, narandžast u Workbench-u)
+7 | Prikaz › Uređivač pokazivača | mreža 12 x 19 polja i pokazivač u 1x, 2x, 3x; klik menja polje: prazno, ivica, telo; Sačuvaj i novi pokazivač se kreće po stolu; slika
+8 | Restartuj Neo, pa POINTER SHOW, pa POINTER RESET | tvoj pokazivač je tu posle starta; SHOW ispisuje mrežu i red POINTER SAVE; RESET vraća nacrtanu strelicu
+9 | ACCESS SCALE 150, pa ACCESS SCALE 300, pa ACCESS SCALE 100 | na 150 sve (prozori, tekst, Traka, Dijana) je za pola veće; 300 se svodi na koliko ekran dozvoljava (180 % na 1920 x 1080) i Dijana to kaže; 100 nazad na normalno
+10 | ACCESS READER ON, pomeri pokazivač preko Trake, prozora, sata, Dijane | red na dnu kaže šta je ispod pokazivača (Traka: Neo DOS, Sat, ...); ACCESS READER OFF ga sklanja
+11 | ACCESS TEXT 2, pa ACCESS TEXT 1 | slova u Neo DOS-u duplo veća (manje kolona), pa opet normalna
+12 | ACCESS LARGE ON, pa ACCESS LARGE OFF | ON: razmera, tekst i pokazivač krupni odjednom; OFF: vraćaju se ranija podešavanja
+13 | BACKUP DH0: (sa stikom: BACKUP DH0: TO USB0:) | dok piše, mali auto prolazi dnom ekrana; sa Prikaz › Efekti › Isključeno i dalje se vidi, ali mirno
+14 | Pomoć › Pomoć za ceo sistem, otvori temu, klikni Nije pomoglo · Did not help | Dijana se zahvaljuje; HELP FEEDBACK pokazuje tu temu sa datumom; HELP REVIEW ispisuje spisak pregleda
+15 | PERO NEW usb0:probni.md, pa PERO VIEW usb0:probni.md | novi Markdown fajl sa naslovom, podebljanim tekstom i listom; VIEW ga pokazuje uređenog, bez oznaka
+16 | PERO EXPORT usb0:probni.md PDF, … EPUB, … HTML | tri fajla na stiku; na Windows-u PDF se otvara u pregledaču (A4, broj strane), HTML u pregledaču, EPUB u bilo kom programu za e-knjige (i na telefonu); slika
+17 | PERO MODE usb0:probni.md HTML | novi probni.html pored njega; .md ostaje

@@ -605,6 +605,32 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4cc. Nine new looks, the look chooser, your own pointer, larger screen and text, the reader line, the Time Traveller's car, Help feedback, Quill export (23 December 2026, steps 304 to 309, 285, 316, 267, 370, 371, 155 to 158, 365, 369, 194, 195, 197)
+
+Do list 4ca first (About must show this build). Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick) and plug in a FAT32 or exFAT stick. **Write down your BitLocker key before the test** (Windows started from the Neo menu can ask for it). Takes about 30 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | View › *Choose a look…* | two columns of looks (17), each with a small live picture of a desk and a window in its colours; photo |
+| 2 | Pick *Spectrum* (or `SETENV SAVE look spectrum`) | a cyan border round the desk, window titles with four coloured stripes; Dijana says *Try CLASH* |
+| 3 | `CLASH` | for a few seconds the border shows the tape loading stripes and the colours of the desk clash in squares, then it calms down |
+| 4 | Win+L several times | after Contrast come Ambient, AmigaOS 4, Workbench (a woven desk), AROS, Gold Cabinet, GEOS (dotted desk, lined titles), Spectrum, SymbOS, Grey Office 2000, then back to Neo Silver; Dijana names each one |
+| 5 | ICE Look, then `ICE STIPPLE ON` | the desk gets the QL dot pattern; the pointer is green with a dark edge; `ICE STIPPLE OFF` takes the dots away |
+| 6 | `POINTER THEME OFF`, then `POINTER THEME ON` | OFF: the white arrow in every look; ON: the pointer again in the look's colours (gold in Gold Cabinet, orange in Workbench) |
+| 7 | View › *Pointer editor* | a grid of 12 x 19 cells and the pointer at 1x, 2x, 3x; a click turns a cell clear, edge, body; *Save* and the new pointer moves on the desk; photo |
+| 8 | Restart Neo, then `POINTER SHOW`, then `POINTER RESET` | your pointer is back after the start; SHOW prints its grid and a POINTER SAVE line; RESET brings the drawn arrow back |
+| 9 | `ACCESS SCALE 150`, then `ACCESS SCALE 300`, then `ACCESS SCALE 100` | at 150 everything (windows, text, Bar, Dijana) is half again as large; 300 is cut to what the screen allows (180 % on 1920 x 1080) and Dijana says so; 100 back to normal |
+| 10 | `ACCESS READER ON`, move the pointer over the Bar, a window, the clock, Dijana | a line at the bottom names what is under the pointer (*Bar: Neo DOS*, *Clock*, ...); `ACCESS READER OFF` hides it |
+| 11 | `ACCESS TEXT 2`, then `ACCESS TEXT 1` | Neo DOS letters twice as large (fewer columns), then normal again |
+| 12 | `ACCESS LARGE ON`, then `ACCESS LARGE OFF` | ON: scale, text and pointer all large in one go; OFF: your earlier settings come back |
+| 13 | `BACKUP DH0:` (a stick in: `BACKUP DH0: TO USB0:`) | while it writes a small car drives across the bottom of the screen; with View › Effects › Off it still shows, but calmly |
+| 14 | Help › *Help for the system*, open a topic, click *Nije pomoglo · Did not help* | Dijana thanks you; `HELP FEEDBACK` lists that topic with the date; `HELP REVIEW` prints the review list |
+| 15 | `QUILL NEW usb0:probni.md`, then `QUILL VIEW usb0:probni.md` | a new Markdown file with a heading, bold text and a list; VIEW shows it formatted, the marks gone |
+| 16 | `QUILL EXPORT usb0:probni.md PDF`, `… EPUB`, `… HTML` | three files on the stick; on Windows the PDF opens in the browser (A4, page number), the HTML in the browser, the EPUB in any e-book app (also on a phone); photo |
+| 17 | `QUILL MODE usb0:probni.md HTML` | a new probni.html beside it; the .md stays |
+
+Same as a list: 1) the chooser in two columns; 2) Spectrum; 3) CLASH; 4) Win+L through the new looks; 5) ICE stipple and green pointer; 6) POINTER THEME; 7) the pointer editor; 8) your pointer after a restart; 9) ACCESS SCALE; 10) the reader line; 11) ACCESS TEXT; 12) ACCESS LARGE; 13) the car during BACKUP; 14) Did not help; 15) QUILL NEW and VIEW; 16) PDF, EPUB, HTML; 17) QUILL MODE
+
 ## 4bz. USB sound, testing with notes on a stick, screen pictures by key, Dijana's welcome and log off, calendar, energy, Offline day, spelling, sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 
 Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). Plug in a FAT32 or exFAT USB stick first: the results and the pictures go there. Plug the board's USB sound (Realtek ALC1220-VB on the WRX80) or any USB headset in as usual. Takes about 25 minutes. **Write your BitLocker recovery key down before the test.**

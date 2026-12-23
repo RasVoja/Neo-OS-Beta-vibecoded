@@ -79,6 +79,15 @@ Promena režima čuva sadržaj. Pri prelazu iz HTML-a u Markdown Pero upozori pr
 
 Da, za **brze beleške i kod**: otvara se svuda, mali je i ništa ne može da ga pokvari. Za skoro sve ostalo **Markdown je bolji kompromis**: ispod je i dalje običan tekst, pa traje i svaki program ga čita, ali ima naslove, spiskove, veze i slike. AI modeli prirodno pišu Markdown, a Git može da uporedi dve verzije red po red, što sa DOCX fajlom ne ide. Zato se Pero otvara u Markdown WYSIWYG režimu, običan tekst je jedan klik dalje, a HTML se koristi kad dokumentu treba pravi raspored ili ide kao mejl ili e-knjiga.
 
+## Pero (Quill), prvi deo (23. decembar 2026, koraci 194, 195, 197)
+
+| Ko | Šta |
+| --- | --- |
+| Obični korisnik | Prikaz › *Pero*; `PERO NEW beleska.md`, `PERO VIEW beleska.md`, `PERO EXPORT beleska.md PDF` |
+| Napredni korisnik | `PERO MODE <fajl> TEXT|MARKDOWN|HTML`, `PERO EXPORT <fajl> HTML|EPUB|PDF TO <izlaz>` |
+
+PDF je A4 sa Helvetica slovima i brojevima strana, EPUB 3 se otvara u svakom programu za e-knjige, HTML je jedna UTF-8 strana. Ništa ne napušta računar. Prozor stiže sa Neo Kit-om (617 do 619); WebKit prikaz (196) čeka mašinu pregledača. Inspirisano: Markdown (2004), Pandoc (2006), EPUB 3 (2011).
+
 ## Demo i video
 
 - **HTML demo** `docs/html/sr/demo/neo-pisi-posalji-pricaj.html` (EN: `docs/html/en/demo/neo-write-send-talk.html`): tri režima Pera na jednom dokumentu, Pošalji kao mejl u Pismo, Razgovor sa slikom u tekstu i prevučenim fajlom, i pregled razreda u Školskoj klupi. To je maketa u pregledaču; ništa se ne šalje.
