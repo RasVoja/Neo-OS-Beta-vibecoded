@@ -856,6 +856,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **Added on 23 December 2026 (steps 950 to 959, menus from the Amiga world, [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)):** 1.0 grows by **0.75 pm** (952, moved into 1.0 by the owner) to **about 5 564.25 pm**; 1.2 grows by **3.25 pm** (950, 951) and stays under the 250 pm line of the 1.3 plan (about 178.25 to 248.25 pm); 1.3 grows by **8 pm** (953 to 959), written into [ROADMAP-1.3.md](ROADMAP-1.3.md) as theme 3. 1.1 does not change. Next free step: 972 (960 to 971 are taken by the games plan).
 
+**Added on 23 December 2026 (steps 1114 to 1129, Neo games use the whole system, [GAMES-OS.md](GAMES-OS.md)):** 1.3 grows by **16 pm** to **about 114.5 pm** (theme 4 of [ROADMAP-1.3.md](ROADMAP-1.3.md)); 1.0, 1.1 and 1.2 do not change. Next free step: 1130.
+
 **Added on 18 December 2026 (steps 901 to 918, more uses of the Brain, the owner's "Sve" (all), [BRAIN.md](BRAIN.md) section 18):** 1.1 grows by **19.5 pm** (to about 178 pm of planned steps), 1.2 by **7 pm** (to about 84.5 pm); both are written into the table above (after the Neo BASIC move into 1.0, below). 1.0 does not change. 1.1 is now about 3.5 to 6 % of 1.0, 1.2 stays about 2.5 to 4 %.
 
 ## Inspirations → steps

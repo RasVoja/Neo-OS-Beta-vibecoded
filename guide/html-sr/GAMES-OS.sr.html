@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Naše Neo igre koje koriste ceo sistem</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="naše-neo-igre-koje-koriste-ceo-sistem">Naše Neo igre koje
+koriste ceo sistem</h1>
+<p><a href="../html-en/GAMES-OS.html">English</a> · <strong>Srpski</strong> · Plan,
+23. decembar 2026 · samo dokumentacija, ništa nije kodirano</p>
+<p>Vlasnik je tražio (23. decembar 2026): <em>„Dodaj plan za naše native
+igre, i osmisli kako da naše igre što više koriste mogućnosti
+OS-a.”</em> Same igre su već planirane za <strong>1.3</strong> (<a
+href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a>, koraci 924 do 971). Ova
+strana dodaje polovinu koja je falila: <strong>Neo igra je građanin
+sistema, a ne ostrvo preko celog ekrana.</strong> Svaka Neo igra je
+napravljena na <code>neo-game.library</code> (korak 924), pa se sve što
+piše ovde radi <strong>jednom u biblioteci</strong> i svaka igra to
+dobija besplatno. Koraci <strong>1114 do 1129</strong>, oko <strong>16
+čovek-meseci</strong>, tema 4 verzije 1.3. Nesigurne godine su označene
+<em>treba proveriti</em>.</p>
+<h2 id="plan-za-naše-native-igre-na-jednom-mestu">Plan za naše native
+igre na jednom mestu</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Kada</th>
+<th>Šta</th>
+<th>Koraci</th>
+<th>Gde piše</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Open Games Pack u Linux kutiji (Freeciv, OpenTTD, UFO: Alien
+Invasion, OpenXcom uz tvoje fajlove…); Pasijans i Minolovac</td>
+<td>560 do 565</td>
+<td><a href="GAMES.sr.html">GAMES.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>Open Games Pack domaći: SDL pozadina na Neo Kitu, Neo RTG, taster za
+zamrzavanje, sejvovi u <code>DOCS:Games/</code></td>
+<td>566 do 571</td>
+<td><a href="GAMES.sr.html">GAMES.sr.md</a></td>
+</tr>
+<tr class="odd">
+<td>1.3, tema 1</td>
+<td>Alati za igre (<code>neo-game.library</code>, naredbe za igre u Neo
+BASIC-u, uređivač nivoa, provera licenci) i prva tura: <em>Dijanin
+trag</em>, <em>Šumski Bane</em>, <em>Sputnik 89</em></td>
+<td>924 do 940</td>
+<td><a href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a></td>
+</tr>
+<tr class="even">
+<td>1.3, tema 2</td>
+<td>Demoi motora koji rastu u igre, i pune igre: Velemajstor, Fliper
+Kosmos, Školsko zvono, Ponoćni poker, Blok 70, Uskoci, Potjera, Kolo,
+Preferans i Remi, Kalemegdan, Dijana i izgubljeni gramofon, Trolejbus
+28, Orbita, Arena 22</td>
+<td>941 do 949, 960 do 971</td>
+<td><a href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a>, <a
+href="../../docs/GAMES-1.3-PROPOSAL.sr.md">GAMES-1.3-PROPOSAL.sr.md</a></td>
+</tr>
+<tr class="odd">
+<td><strong>1.3, tema 4 (novo)</strong></td>
+<td><strong>Igre koriste ceo sistem</strong> (ova strana)</td>
+<td><strong>1114 do 1129</strong></td>
+<td>ovde</td>
+</tr>
+</tbody>
+</table>
+<p>Redosled u 1.3: biblioteka i OS veze sa ove strane dolaze
+<strong>zajedno</strong> sa prvom turom (koraci 1114 do 1121 trebaju već
+<em>Dijaninom tragu</em>), ostalo (1122 do 1129) sa punim igrama.</p>
+<h2 id="pravila">Pravila</h2>
+<ol type="1">
+<li><strong>Jednom u biblioteci, besplatno u svakoj igri.</strong> Igra
+ne piše svoj meni za pauzu, sistem sejvova, mikser zvuka ni mrežni kod;
+<code>neo-game.library</code> poziva sistem.</li>
+<li><strong>DOS, prozor i BASIC.</strong> Svaka veza ispod je dostupna
+iz Neo DOS-a, iz prozora i iz Neo BASIC-a (pravilo iz <a
+href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a>).</li>
+<li><strong>Korisnik odlučuje.</strong> Mreža, mikrofon i kamera samo
+kroz Lock sa karticom dozvole; ništa na mreži po podrazumevanju; bez
+naloga.</li>
+<li><strong>Poštene igre.</strong> Bez reklama, bez kutija sa nagradama
+(loot box), bez plaćenih dodataka u igri, bez „vrati se ili gubiš”
+navaljivanja, bez praćenja. Ovo je pravilo za svaku igru na Neo polici,
+i našu i iz Riznice.</li>
+<li><strong>SR i EN, ćirilica i latinica</strong> od prve verzije; Win
+se piše <em>Win</em>; nijedan podrazumevani taster na Z ili Y.</li>
+</ol>
+<h2 id="veze-korak-po-korak">Veze, korak po korak</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta igra dobija od sistema</th>
+<th>Neo DOS / BASIC</th>
+<th>Inspirisano (platforma, godina)</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1114</td>
+<td><strong>Profil sistema za igru</strong>: kad igra dođe napred, Neo
+RTG bira najbolje osvežavanje i promenljivo osvežavanje, AutoTune i
+profil procesora idu na <em>Brzo</em>, Sonic Weapon prelazi na profil
+zvuka za igre, <em>Ne uznemiravaj</em> zadržava obaveštenja i Dijana
+ćuti, Traka se sklanja; sve se vraća kako je bilo kad se igra završi ili
+izgubi fokus</td>
+<td><code>GAME PROFILE ON/OFF</code>, <code>PROFILE "game"</code></td>
+<td>Feral GameMode (Linux, 2018), Windows Game Mode (Windows 10,
+2017)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1115</td>
+<td><strong>Igra na svom ekranu</strong>: svaka Neo igra se otvara na
+sopstvenom Neo ekranu sa svojom rezolucijom i paletom; povuci ga dole za
+traku sa naslovom (na Amiga način, korak 128) da vidiš radnu površinu, a
+igra stoji ili ide dalje, kako igrač želi</td>
+<td><code>SCREEN GAME</code></td>
+<td>Amiga ekrani i povlačenje ekrana (AmigaOS 1.0, 1985)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1116</td>
+<td><strong>Zamrzni, sačuvaj bilo gde, vrati unazad</strong>: taster za
+zamrzavanje zaustavlja svaku Neo igru i otvara sistemski meni (sačuvaj,
+učitaj, podešavanja, izađi); pošto <code>neo-game.library</code> drži
+stanje na jednom mestu, svaka igra može da se sačuva bilo gde i vrati 30
+sekundi unazad; sejvovi su obični fajlovi u
+<code>DOCS:Games/&lt;igra&gt;/</code>, pa ih DeLorean i Chronos
+čuvaju</td>
+<td><code>GAME SAVE</code>, <code>GAME LOAD</code>,
+<code>REWIND</code></td>
+<td>Action Replay kertridž (Datel, Amiga, 1989, treba proveriti),
+premotavanje u RetroArch-u (2010-te)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1117</td>
+<td><strong>Svaka igra ima port</strong>: Lux port na ARexx način, pa
+skripta može da pita rezultat, pokrene nivo, promeni podešavanje ili
+puni tabelu turnira; <em>Pokaži mi</em> (Watch me) snima makro; modovi
+su skripte, ne prepravljeni programi. U zajedničkim tabelama rezultata
+igra vođena skriptom je tako i označena</td>
+<td><code>ADDRESS SPUTNIK89 "SCORE"</code>, BASIC <code>PORT</code></td>
+<td>ARexx (William Hawes, Amiga 1987; u AmigaOS 2.0, 1990)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>1118</td>
+<td><strong>Sadržaj igre kao datatype-ovi</strong>: nivoi, listovi
+sprajtova, kompleti pločica i muzički moduli imaju datatype-ove, pa
+Ormar pokazuje pregled, NeoPhoto uređuje sprajt, Gramofon pušta muziku
+igre, Pretraga nalazi nivo; <strong>Smart Drop</strong> sliku na
+uređivač nivoa i ona postaje komplet pločica (prerađen u Neo izgled,
+korak 926)</td>
+<td><code>TYPE level.neolvl</code></td>
+<td>AmigaOS datatypes (AmigaOS 3.0, 1992), Smart Drop (Neo, 2026)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1119</td>
+<td><strong>Dijana i Mozak kao drugari</strong>: Dijana daje savete u
+stilu same igre kad je pitaš (dugme za savet), raduje se rekordu, jednom
+po nivou nanjuši skrivenu sobu; Mozak pamti gde si stao i šta si naučio
+(Školsko zvono pita matematiku koju si vežbao u Neo školi). <em>Uči sa
+tobom, ne umesto tebe</em>: Mozak nikad ne igra umesto tebe. Sve
+lokalno</td>
+<td><code>DIJANA HINT</code></td>
+<td>Sierra knjige saveta (1980-te) i LucasArts linija za savete
+(1990-te), Navi u <em>Ocarina of Time</em> (Nintendo, 1998)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>1120</td>
+<td><strong>Vidžeti i Traka</strong>: vidžet <em>Dnevna zagonetka</em>
+(novi nivo Dijaninog traga svaki dan, bez mreže), vidžet <em>Ti si na
+potezu</em> za igre na poteze preko LAN-a (Preferans, Kolo), pauzirana
+igra kao mala pločica na Traci sa slikom mesta gde si stao</td>
+<td><code>WIDGET ADD "dailypuzzle"</code></td>
+<td>Dashboard vidžeti (Mac OS X 10.4, 2005), obaveštenja o potezu u
+igrama dopisivanjem (1980-te)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1121</td>
+<td><strong>Muzika na Neo način</strong>: muzika i efekti igre idu kroz
+Gramofonov mikser i <code>neo-ahi.library</code>; medijski tasteri rade
+u svakoj igri; <em>tvoja muzika</em> može da zameni muziku igre, a
+Kristal, Fliper Kosmos i Sputnik 89 prate njen ritam; LTDFM paket samo
+uz pisani dogovor</td>
+<td><code>GAME MUSIC OWN</code></td>
+<td>sopstvena muzika u igrama (Xbox 360, 2005), Audiosurf (Dylan
+Fitterer, 2008)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1122</td>
+<td><strong>Drugi monitor i kauč</strong>: igra može da stavi mapu,
+inventar ili radar na drugi monitor (Uskoci, Orbita, Kalemegdan,
+Trolejbus 28), režim za kauč Arkadne sale na televizor, video zid za
+klub ili školsko veče</td>
+<td><code>GAME MONITOR 2 "map"</code></td>
+<td>Nintendo DS (2004), Wii U GamePad (2012), Supreme Commander na dva
+ekrana (2007)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1123</td>
+<td><strong>Zajedno bez naloga</strong>: LAN igre se nalaze kroz
+komšiluk (Co-op), glasovno društvo kroz Razgovor (Jitsi), nivoi, snimci
+partija i modovi se dele kroz Hive ili BBBS samo uz pristanak autora;
+<strong>Igraj zajedno na daljinu</strong> šalje prozor igre na
+prijateljev Neo kroz <em>Prozor u moj Neo</em>. Dečji profil vidi samo
+LAN drugare koje je roditelj dozvolio</td>
+<td><code>GAME HOST</code>, <code>GAME JOIN</code></td>
+<td>igra preko null-modema i IPX LAN-a (Amiga i DOS, <em>Doom</em>,
+1993), Steam Remote Play Together (Valve, 2019)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="odd">
+<td>1124</td>
+<td><strong>Igre u Neo DOS-u i BASIC-u, dublje</strong>: pored
+<code>GAME LIST/RUN/SCORES</code> (korak 925): događaji
+(<code>ON GAMEOVER</code>, <code>ON RECORD</code> pokreću skriptu),
+rezultati u <code>ENVARC:</code>, <code>BLANKER GAME</code> pušta
+snimljene partije kao čuvar ekrana</td>
+<td><code>ON RECORD DO …</code></td>
+<td>AmigaDOS skripte (1985), attract mode (arkade 1980-ih)</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1125</td>
+<td><strong>Poverenje i dečja soba</strong>: kartica dozvole po igri
+(mreža, mikrofon, kamera), boje poverenja na polici, ograničenje vremena
+igre iz dečjeg profila koje prvo sačuva igru pa lepo kaže da je vreme
+isteklo, pravilo <em>Poštene igre</em> provereno kad igra uđe u
+Riznicu</td>
+<td><code>GAME LIMIT 45m</code></td>
+<td>Nintendo Switch Parental Controls (2017), Neo kartica dozvole
+(2026)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1126</td>
+<td><strong>Igra prati sistem</strong>: meniji i dijalozi svake Neo igre
+uzimaju trenutni izgled (Neo Srebro, ICE, Roots i ostali kroz komplet za
+teme), veličinu pokazivača, ICE kontrast, titlove za sav govor, Speak
+čita menije naglas, promena SR/EN/ćirilica uživo radi i u igri</td>
+<td><code>LOOK ice</code> radi i u igri</td>
+<td>sistemska podešavanja MUI-ja (Amiga, 1993), Xbox podešavanja
+pristupačnosti (2018)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1127</td>
+<td><strong>Vidi kako je napravljeno</strong>: <em>Kako je ovo
+napravljeno?</em> u meniju igre otvara Neo BASIC izvorni kod BASIC igara
+(Dijanin trag, demoi) u IDE-u, samo za čitanje, uz lekciju u <em>Učenju
+sa Neom</em>; Rust igre pokazuju kratak obilazak svojih delova</td>
+<td><code>GAME SOURCE</code></td>
+<td>QBasic Gorillas i Nibbles (MS-DOS 5, 1991), View Source u
+pregledačima (1990-te)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1128</td>
+<td><strong>Medalje, bez mreže</strong>: male lokalne medalje po profilu
+(završen svet, prolaz bez saveta, pomogao drugu u Školskom zvonu),
+prikazane na pločici igre u Arkadnoj sali, čuva ih DeLorean; bez mreže,
+bez poređenja osim ako sam podeliš</td>
+<td><code>GAME MEDALS</code></td>
+<td>dostignuća (Xbox 360, 2005), ovde bez mreže</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1129</td>
+<td><strong>Oznaka Neo native i spisak za autore igara</strong>: kratka
+strana za svakog ko pravi igru za Neo (nas ili druge) sa vezama iznad;
+provera u CI-ju ih broji, a igra sa osnovnim skupom (1114, 1116, 1117,
+1121, 1125, 1126) dobija oznaku <em>Neo native</em> na polici</td>
+<td><code>GAME CHECK</code></td>
+<td>program logoa <em>Designed for Windows 95</em> (Microsoft, 1995),
+Haiku smernice za domaće programe (2010-te, treba proveriti)</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Tema 4 ukupno</strong></td>
+<td></td>
+<td></td>
+<td><strong>oko 16 č-m</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="koja-igra-šta-najviše-koristi">Koja igra šta najviše
+koristi</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Igra</th>
+<th>Mogućnosti OS-a koje najbolje pokazuje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dijanin trag</td>
+<td>Vidžet dnevne zagonetke, Dijanini saveti, <em>Kako je ovo
+napravljeno?</em>, Smart Drop svoje fotografije kao pozadine nivoa</td>
+</tr>
+<tr class="even">
+<td>Šumski Bane</td>
+<td>Zamrzavanje i premotavanje, blagi režim sa sistemskim podešavanjima
+pristupačnosti, svoj ekran sa povlačenjem</td>
+</tr>
+<tr class="odd">
+<td>Sputnik 89</td>
+<td>Tvoja muzika vodi talase neprijatelja, port za turnire,
+Osternostalgie izgled koji prati sistem</td>
+</tr>
+<tr class="even">
+<td>Kristal, Fliper Kosmos</td>
+<td>Gramofonov mikser, tvoja muzika, medijski tasteri,
+<code>BLANKER GAME</code></td>
+</tr>
+<tr class="odd">
+<td>Školsko zvono</td>
+<td>Mozak pita ono što si vežbao u Neo školi, medalje za pomoć,
+ograničenja dečje sobe</td>
+</tr>
+<tr class="even">
+<td>Preferans i Remi, Kolo</td>
+<td>LAN kroz komšiluk, vidžet <em>Ti si na potezu</em>, glasovno društvo
+u Razgovoru</td>
+</tr>
+<tr class="odd">
+<td>Uskoci, Orbita, Kalemegdan, Trolejbus 28</td>
+<td>Mapa na drugom monitoru, sejv bilo gde, režim za kauč</td>
+</tr>
+<tr class="even">
+<td>Arena 22</td>
+<td>Mod fajlovi kao datatype-ovi, LAN dueli, <em>Igraj zajedno na
+daljinu</em></td>
+</tr>
+<tr class="odd">
+<td>Velemajstor</td>
+<td>Port za skripte analize (Stockfish), Dijanin savet za najbolji potez
+samo kad ga tražiš</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-i-video">Demo i video</h2>
+<p>Demo strana <em>Neo igre koriste ceo sistem</em> (SR+EN) i video su
+planirani za milestone kad <em>Dijanin trag</em> proradi sa koracima
+1114 do 1121; bez renderovanja sada (pravilo za renderovanje).</p>
+<p>Vidi i: <a href="GAMES.sr.html">GAMES.sr.md</a>, <a
+href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a>, <a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, <a
+href="KIDS.sr.html">KIDS.sr.md</a>, <a href="BRAIN.sr.html">BRAIN.sr.md</a>,
+<a href="MULTI-MONITOR.sr.html">MULTI-MONITOR.sr.md</a>.</p>
+</body>
+</html>

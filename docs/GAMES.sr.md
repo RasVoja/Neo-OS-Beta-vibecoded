@@ -230,6 +230,7 @@ Inspirisano: SDL portovi za AmigaOS 4 i MorphOS (2000-te), domaći portovi igara
 6. Polica strategija: Freeciv i OpenTTD, pa UFO: Alien Invasion, FreeOrion i Widelands, pa OpenXcom („Branioci”) sa *Donesi fajlove svoje igre*; LTDFM paket muzike tek posle pisanog dogovora.
 7. Verzija 1.1: domaći Neo portovi Open Games Pack-a (koraci 566 do 571).
 8. Verzija 1.3: Neo igre napravljene u Neo BASIC-u i Rust-u (Dijanin trag, Šumski Bane, Sputnik 89, koraci 924 do 940), demoi motora koji rastu u igre i ostale igre iznad sa Orbitom i Arenom 22 u punoj verziji (koraci 941 do 949 i 960 do 971) ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)).
+9. Verzija 1.3, tema 4: Neo igre koriste ceo sistem (profil za igru, svoj ekran, sejv bilo gde, port po igri, datatype-ovi, Dijanini saveti, vidžeti, tvoja muzika, drugi monitor, LAN bez naloga, pravilo poštenih igara), koraci 1114 do 1129 ([GAMES-OS.sr.md](GAMES-OS.sr.md)).
 
 Igre koriste ista pravila pomoći kao ostali programi ([HELP.sr.md](HELP.sr.md)): jednostavno ime, red „zasnovano na” i prva strana „Kako se igra”.
 

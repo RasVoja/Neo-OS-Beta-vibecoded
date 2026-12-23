@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo Boing Platinum OS 1.3: plan i rezervisani koraci</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="neo-boing-platinum-os-13-plan-i-rezervisani-koraci">Neo Boing
+Platinum OS 1.3: plan i rezervisani koraci</h1>
+<p><a href="../../docs/ROADMAP-1.3.md">English</a> · <strong>Srpski</strong> ·
+Plan, 23. decembar 2026</p>
+<p>Vlasnik je tražio (23. decembar 2026): <em>„Pripremi plan za 1.3
+(rezerviši korake).”</em> Ova strana nosi plan za verziju 1.3 i brojeve
+koraka sačuvane za nju. Svaki broj rada je <strong>procena</strong> (1
+č-m = 160 sati). Ništa sa ove strane još nije kodirano.</p>
+<h2 id="pravila-za-13">Pravila za 1.3</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Pravilo</th>
+<th>Šta znači</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prvo 1.2, pa 1.3</td>
+<td>Nova funkcija ide u 1.2 dok 1.2 ima mesta. 1.3 nosi ono što 1.2 ne
+može da primi.</td>
+</tr>
+<tr class="even">
+<td>Kad je 1.2 puna</td>
+<td>Kad 1.2 pređe <strong>oko 250 č-m</strong> ukupno (koraci sa brojem
+i dogovorene stavke bez koraka), koliko su koraci sa brojem u 1.1. Danas
+je 1.2 oko 175 do 245 č-m (vidi ispod), pa još ima mesta.</td>
+</tr>
+<tr class="odd">
+<td>Igre posle programa</td>
+<td>Neo igre su tema verzije 1.3, jer traže da programi iz 1.0 do 1.2
+prvo porastu: Neo BASIC, NeoPhoto, Produkcija u Gramofonu, Neo Vodič,
+Riznica i profili Mozga.</td>
+</tr>
+<tr class="even">
+<td>Rastu programi, ne nove aplikacije</td>
+<td>Alati za igre žive u programima koji postoje: uređivač u Neo BASIC
+IDE-u, filter za izgled u NeoPhoto-u, polica u Arkadi.</td>
+</tr>
+<tr class="odd">
+<td>DOS, GUI i BASIC</td>
+<td>Svaka mogućnost igara dostupna je iz Neo DOS-a, iz prozora i iz Neo
+BASIC-a.</td>
+</tr>
+<tr class="even">
+<td>Meniji</td>
+<td>Svaka igra dobija ikonu u Arkadi i stavku u Neo meni › Igre › Neo
+igre i u padajućem meniju Arkada › Neo igre.</td>
+</tr>
+<tr class="odd">
+<td>Tasteri</td>
+<td>Win se u tekstu piše <em>Win</em>. <strong>Nijedna prečica i nijedan
+podrazumevani taster u igri na Z ili Y</strong> (menjaju mesta između
+srpskog i engleskog rasporeda). Podrazumevani tasteri: strelice ili W A
+S D za kretanje, Space za glavnu radnju, Ctrl za drugu, Esc ili P za
+pauzu.</td>
+</tr>
+<tr class="even">
+<td>SR i EN</td>
+<td>Svaka igra, meni i strana pomoći na srpskom (ćirilica i latinica) i
+engleskom od prvog builda.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="koliko-je-12-puna-danas">Koliko je 1.2 puna danas</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo verzije 1.2</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Koraci sa brojem u tabeli veličina u <a
+href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a></td>
+<td>77,5 č-m</td>
+</tr>
+<tr class="even">
+<td>Dodato ispod te tabele: 794, 799, 800, 803, 804 (15,5), 838, 839 i
+846 (6), 873 (1,5), 892 i 893 (4)</td>
+<td>27 č-m</td>
+</tr>
+<tr class="odd">
+<td>Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275)</td>
+<td>7 č-m</td>
+</tr>
+<tr class="even">
+<td>Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo
+Oživi, ReactOS kutija, Lite na telefonima, izvoz za Android i iOS, Gecko
+i Chromium, stavka za Steam)</td>
+<td>64 do 131 č-m</td>
+</tr>
+<tr class="odd">
+<td>Meniji iz Amiga sveta, koraci 950 i 951 (23. decembar 2026, <a
+href="MENU-AMIGA-RESEARCH.sr.html">MENU-AMIGA-RESEARCH.sr.md</a>)</td>
+<td>3,25 č-m</td>
+</tr>
+<tr class="even">
+<td><strong>1.2 ukupno</strong></td>
+<td><strong>oko 178,25 do 248,25 č-m</strong>, tik ispod granice od 250
+č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Dakle 1.2 je skoro puna. Od sada velika nova funkcija (više od oko 5
+č-m) ide u 1.3; male još mogu u 1.2 dok je ispod granice.</p>
+<h2 id="tema-1-neo-igre-koraci-924-do-940">Tema 1: Neo igre (koraci 924
+do 940)</h2>
+<p>Igre na nivou nezavisnih (indie) studija, napravljene u samom Neu, u
+<strong>Neo BASIC-u</strong> (male igre i primeri za učenje) i u
+<strong>Rust-u</strong> (veće), sa slikama i zvukom samo iz <strong>CC0
+i slobodnih licenci</strong>, prerađenim u Neo izgled. <strong>Open
+Games Pack</strong> iz 1.0 (koraci 560 do 565) i njegovi nativni portovi
+u 1.1 (koraci 566 do 571, <a href="GAMES.sr.html">GAMES.sr.md</a>) su
+uzor: 1.3 koristi njihov SDL sloj, taster za zamrzavanje, snimanje i
+strane <em>Kako se igra</em> umesto da ih pravi ponovo.</p>
+<h3 id="prva-tura-zagonetka-platformer-i-pucačina">Prva tura: zagonetka,
+platformer i pucačina</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Igra (radno ime)</th>
+<th>Žanr</th>
+<th>Pravi se u</th>
+<th>Srpski ugao</th>
+<th>Inspired by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dijanin trag</strong> (EN <em>Dijana's Trail</em>)</td>
+<td>Zagonetka: okreći pločice da trag mirisa dovede baseta Dijanu do
+kosti; u kasnijim nivoima još pasa, mostovi i jednosmerne pločice</td>
+<td>Neo BASIC (i primer za učenje)</td>
+<td>Nivoi nose imena beogradskih ulica i parkova; saveti ćirilicom i
+latinicom</td>
+<td>Pipe Mania (The Assembly Line, Amiga, 1989), Lemmings (DMA Design,
+Amiga, 1991)</td>
+</tr>
+<tr class="even">
+<td><strong>Šumski Bane</strong> (EN <em>Forest Bane</em>)</td>
+<td>2D platformer, igra koja već postoji u <a
+href="GAMES.sr.html">GAMES.sr.md</a> bez koraka; ovde dobija korake</td>
+<td>Rust na <code>neo-game.library</code></td>
+<td>Svetovi na Fruškoj gori, Tari, u Đerdapskoj klisuri i na Staroj
+planini, domaće životinje kao prijatelji i protivnici</td>
+<td>Giana Sisters (Time Warp, Amiga i C64, 1987), SuperTux (slobodna,
+Linux, 2003)</td>
+</tr>
+<tr class="odd">
+<td><strong>Sputnik 89</strong> (radno ime)</td>
+<td>Pucačina sa bočnim pomeranjem u Osternostalgie izgledu</td>
+<td>Rust na <code>neo-game.library</code></td>
+<td>Istočnoevropski svemirski stil, ekran za start kao na Galaksiji,
+uskršnje jaje SPUTNIK iz koraka 417 raste u igru</td>
+<td>Project-X (Team17, Amiga, 1992), Chromium B.S.U. (slobodna, Linux,
+2000)</td>
+</tr>
+</tbody>
+</table>
+<p>Warblade Neo ostaje van dok licenca ne postoji (<a
+href="GAMES.sr.html">GAMES.sr.md</a>). Kristal i njegov režim Dragulji
+(korak 801) imaju svoj plan.</p>
+<h3 id="koraci">Koraci</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Inspired by</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>924</td>
+<td><strong><code>neo-game.library</code></strong>: petlja igre na
+stalnih 60 Hz, sprajtovi, mape pločica, pomeranje, sudari, čestice, zvuk
+kroz <code>neo-ahi.library</code>, džojped, pauza, snimanje u
+<code>DOCS:Games/</code>; u <code>LIBS:</code> kao svaki deljeni
+deo</td>
+<td>AMOS (Europress, Amiga, 1990), Blitz Basic 2 (Acid Software, Amiga,
+1993), SDL (1998)</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="even">
+<td>925</td>
+<td><strong>Naredbe za igre u Neo BASIC-u</strong> (<code>SPRITE</code>,
+<code>TILES</code>, <code>HIT</code>, <code>PAD</code>,
+<code>SCORE</code>, dvojezično kao korak 815) i <strong>Neo DOS</strong>
+<code>IGRA LIST</code>, <code>IGRA RUN &lt;ime&gt;</code>,
+<code>IGRA SCORES</code> (EN <code>GAME</code>)</td>
+<td>AMOS (1990), PICO-8 (Lexaloffle, 2015)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>926</td>
+<td><strong>Prerada u Neo izgled</strong>: NeoPhoto › Filteri › <em>Neo
+izgled za igru</em> i <code>ASSETS RESTYLE</code>: Neo paleta, tamna
+kontura, razmera piksela 1x, 2x, 4x, Dijanine boje, paleta izabranog
+izgleda kao opcija</td>
+<td>Grafx2 (slobodan, 1996), palete Deluxe Painta (Electronic Arts,
+Amiga, 1985)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="even">
+<td>927</td>
+<td><strong>Provera licenci i zasluge</strong>:
+<code>ASSETS IMPORT</code> i <code>ASSETS CHECK</code> primaju samo CC0,
+CC-BY, CC-BY-SA, OFL i fajlove spojive sa GPL-om, čuvaju adresu izvora,
+autora i licencu svakog fajla, same pišu stranu <em>Zasluge</em> u igri;
+provera radi u CI-ju. Izvori: Kenney (CC0), OpenGameArt (filteri CC0 i
+CC-BY), Quaternius (CC0), Freesound (CC0), Liberated Pixel Cup
+(CC-BY-SA, GPL)</td>
+<td>Debian smernice za slobodan softver (1997), REUSE (FSFE, 2017)</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>928</td>
+<td><strong>Uređivač pločica i nivoa</strong> u Neo BASIC IDE-u (pored
+uređivača prozora iz koraka 866): crtaj pločice, postavljaj predmete,
+probaj nivo jednim tasterom (F5)</td>
+<td>Tiled (2008), AMOS TOME (1990)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="even">
+<td>929</td>
+<td><strong>Dijanin trag</strong>, zagonetka (vidi tabelu gore): 60
+nivoa, dugme za savet, dečji režim bez sata</td>
+<td>Pipe Mania (1989)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="odd">
+<td>930</td>
+<td><strong>Šumski Bane</strong>, platformer: četiri sveta, glavni
+protivnik u svakom, kontrolne tačke, blagi režim</td>
+<td>Giana Sisters (1987)</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>931</td>
+<td><strong>Sputnik 89</strong>, pucačina: pet etapa, oružja za
+skupljanje, režim za dva igrača na jednoj tastaturi, CRT izgled kao
+opcija</td>
+<td>Project-X (1992)</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>932</td>
+<td><strong>Polica Neo igre</strong> u Arkadi i <strong>najbolji
+rezultati</strong> po profilu (<code>ENVARC:</code> svakog profila;
+dečji profil ima svoju listu i nema rezultata preko mreže)</td>
+<td>ekrani Hall of Fame (arkadne mašine, 1980-ih)</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>933</td>
+<td><strong>Kontrole za svakoga</strong>: svaki taster ili dugme
+džojpeda može da se premesti (podrazumevano nikad na Z ili Y), spori
+režim, palete za daltoniste, režim sa jednim dugmetom, režim bez
+bleskanja</td>
+<td>Xbox Adaptive Controller (Microsoft, 2018), režim pomoći u igri
+Celeste (2018)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>934</td>
+<td><strong>Zvuk i muzika</strong>: CC0 efekti; muzika napravljena u
+Produkciji Gramofona sa CC0 semplovima iz koraka 872; vlasnikova LTDFM
+muzika samo uz pisani dogovor</td>
+<td>Protracker (Amiga, 1990), SFXR (2007)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>935</td>
+<td><strong>Napravi svoju igru</strong>: čarobnjak Neo Vodiča (korak
+852) sa tri šablona (zagonetka, platformer, pucačina) koji otvara igru
+koja radi u Neo BASIC IDE-u, plus serija lekcija u <em>Učenju sa
+Neom</em> (<a href="LEARNING.sr.html">LEARNING.sr.md</a>)</td>
+<td>Game Maker (1999), Scratch (MIT, 2007)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>936</td>
+<td><strong>Pakovanje i deljenje</strong>: igra postaje paket
+<code>.neogame</code> na polici Riznice (korak 879); deli se samo kroz
+BBBS, čet ili Hive i samo uz jasan pristanak autora</td>
+<td>itch.io (2013), Aminet (1992)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>937</td>
+<td><strong>Testovi igara u CI-ju</strong>: snimljena partija se
+ponavlja sličicu po sličicu (<code>IGRA TEST</code>), rezultat mora da
+se poklopi; budžet brzine iz koraka 919 pokriva i igre</td>
+<td>ponovljive partije (Doom demoi, id Software, 1993)</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>938</td>
+<td><strong>ARM i dodir</strong>: kontrole na ekranu za radni sto na
+dodir iz koraka 693, buildovi za Raspberry Pi 5; netestirano dok ARM
+tester ne javi</td>
+<td>kontrole na dodir na Androidu (2010-e)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>939</td>
+<td><strong>Zajedničko sa Open Games Pack-om</strong>: jedan SDL sloj
+(566), taster za zamrzavanje, snimanje u <code>DOCS:Games/</code> za
+DeLorean i strane <em>Kako se igra</em> (571) služe i portovima i Neo
+igrama, pa se ništa ne pravi dvaput</td>
+<td>HaikuPorts (2010-e)</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>940</td>
+<td><strong>Plan za sledeću turu</strong>: druga tura su sada koraci 948
+do 971 (tema 2); ovaj korak vodi spisak onoga što igrači i testeri traže
+sledeće i daje mu korake posle 971</td>
+<td></td>
+<td>0,25 č-m</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Igre ukupno</strong></td>
+<td></td>
+<td><strong>oko 23,25 č-m</strong></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="tema-2-demoi-motora-koji-rastu-u-pune-igre-još-igara-orbita-i-arena-22-u-punoj-verziji-koraci-941-do-949-i-960-do-971">Tema
+2: demoi motora koji rastu u pune igre, još igara, Orbita i Arena 22 u
+punoj verziji (koraci 941 do 949 i 960 do 971)</h2>
+<p>Vlasnik, 23. decembar 2026, na predlog <a
+href="../../docs/GAMES-1.3-PROPOSAL.sr.md">GAMES-1.3-PROPOSAL.sr.md</a>: <em>„Da,
+sve, sa demoima motora koji rastu u igre u 1.3 (inspirisano FFE-om, 21st
+century gladiator itd.)”</em>. Zato je svaka stavka predloga u 1.3, i
+svaki 2.5D ili 3D demo dolazi prvi i raste u svoju punu igru. Sačuvani
+koraci 941 do 949 su iskorišćeni za ovo; koraci 950 do 959 pripadaju
+Amiga menijima (PR #280), pa se ostatak nastavlja od 960.</p>
+<p><strong>Prvo demoi</strong> (svaki nekoliko minuta igre, u Arkada ›
+Neo igre › Demoi, sa svojim izvorom kao primerom za učenje):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Demo</th>
+<th>Motor</th>
+<th>Raste u</th>
+<th>Licenca</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>941</td>
+<td><strong>A. Luka</strong> (2.5D): izometrijska jadranska luka,
+brodovi, trgovina klikom, dan i noć</td>
+<td><code>neo-25dgui.library</code> (796)</td>
+<td>Uskoci (963)</td>
+<td>GPL-3.0, CC0 slike</td>
+<td>0,75 č-m</td>
+</tr>
+<tr class="even">
+<td>942</td>
+<td><strong>B. Preko planina</strong> (2.5D): slobodan let iznad
+visinskih mapa Tare i Durmitora</td>
+<td>Voxel Space u <code>neo-25dgui.library</code></td>
+<td>sletanje na planete u Orbiti (970)</td>
+<td>GPL-3.0; visine iz Copernicus DEM ili SRTM uz navođenje</td>
+<td>0,75 č-m</td>
+</tr>
+<tr class="odd">
+<td>943</td>
+<td><strong>C. Hodnik</strong> (2.5D): lavirint sa vratima i
+sprajtovima, raycaster u oko 500 redova Neo BASIC-a</td>
+<td><code>neo-game.library</code> (924)</td>
+<td>lak režim Bloka 70 (962), lekcija</td>
+<td>GPL-3.0</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>944</td>
+<td><strong>D. Noćni put</strong> (3D): brda noću, farovi, jedan auto u
+poteri, budžet sličice na ekranu</td>
+<td><code>neo-3dgui.library</code> (799)</td>
+<td>Potjera (964)</td>
+<td>GPL-3.0, CC0 modeli</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>945</td>
+<td><strong>E. Soba u Bloku 70</strong> (3D): jedan nivo beogradske
+zgrade u bloku</td>
+<td>ioquake3 (GPL-2.0) na SDL sloju (566)</td>
+<td>Blok 70 (962)</td>
+<td>GPL-2.0, slobodne teksture (LibreQuake, licencu proveriti, i
+CC0)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>946</td>
+<td><strong>F. Sto za fliper</strong> (2.5D): jedan nagnut sto, prava
+fizika kugle, platinasta Boing kugla</td>
+<td><code>neo-game.library</code> + Box2D (MIT)</td>
+<td>Fliper Kosmos (949)</td>
+<td>GPL-3.0 + MIT</td>
+<td>0,75 č-m</td>
+</tr>
+<tr class="odd">
+<td>947</td>
+<td><strong>G. Provera Godota</strong> (3D): scena demoa D napravljena u
+Godotu da se uporede brzina i rad; odlučuje Godot ili
+<code>neo-3dgui.library</code> za velike 3D igre</td>
+<td>Godot 4 (MIT) u Linux kutiji</td>
+<td>odluka za 964, 970, 971</td>
+<td>MIT</td>
+<td>0,5 č-m</td>
+</tr>
+</tbody>
+</table>
+<p>Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš
+motor); 970 i 971 ih razvijaju u pune igre.</p>
+<p><strong>Pune igre:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Igra</th>
+<th>Žanr</th>
+<th>Iz demoa</th>
+<th>Inspired by</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>948</td>
+<td><strong>Velemajstor</strong> (EN <em>Grandmaster</em>)</td>
+<td>Šah, Stockfish (GPL), 3D tabla kad radni sto ima 3D</td>
+<td></td>
+<td>Battle Chess (Interplay, Amiga, 1988), Chessmaster (1986)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="even">
+<td>949</td>
+<td><strong>Fliper Kosmos</strong> (EN <em>Cosmos Pinball</em>)</td>
+<td>Fliper, više stolova</td>
+<td>946</td>
+<td>Pinball Dreams (Digital Illusions, Amiga, 1992)</td>
+<td>3 č-m</td>
+</tr>
+<tr class="odd">
+<td>960</td>
+<td><strong>Školsko zvono</strong> (EN <em>School Bell</em>)</td>
+<td>Školska avantura u stilu ZX Spectruma, pitanja iz Neo škole</td>
+<td></td>
+<td>Skool Daze (Microsphere, ZX Spectrum, 1984)</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>961</td>
+<td><strong>Ponoćni poker</strong> (EN <em>Midnight Poker</em>)</td>
+<td>Karte, 18+, samo odrasli profil</td>
+<td></td>
+<td>automati za video poker (1970-e)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>962</td>
+<td><strong>Blok 70</strong> (EN <em>Block 70</em>)</td>
+<td>Pucačina iz prvog lica u beogradskom bloku, lak raycaster režim za
+stare PC-jeve</td>
+<td>943, 945</td>
+<td>Quake (id Software, 1996), Wolfenstein 3D (1992)</td>
+<td>6 č-m</td>
+</tr>
+<tr class="even">
+<td>963</td>
+<td><strong>Uskoci</strong> (EN <em>Uskoks</em>)</td>
+<td>Pomorska avantura, Jadran, 16. vek: prvo trgovina i plovidba</td>
+<td>941</td>
+<td>Pirates! (MicroProse, 1987)</td>
+<td>8 č-m</td>
+</tr>
+<tr class="odd">
+<td>964</td>
+<td><strong>Potjera</strong> (EN <em>Pursuit</em>)</td>
+<td>Trka sa poterom</td>
+<td>944</td>
+<td>Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987)</td>
+<td>14 č-m</td>
+</tr>
+<tr class="even">
+<td>965</td>
+<td><strong>Kolo</strong></td>
+<td>Ritam igra na taktu Gramofona</td>
+<td></td>
+<td>Frequency (Harmonix, 2001), StepMania (2001)</td>
+<td>2 č-m</td>
+</tr>
+<tr class="odd">
+<td>966</td>
+<td><strong>Preferans i Remi</strong></td>
+<td>Tradicionalne igre kartama, LAN</td>
+<td></td>
+<td>KDE igre kartama (Linux, 1990-e)</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>967</td>
+<td><strong>Kalemegdan</strong></td>
+<td>Odbrana kulama kroz istoriju tvrđave</td>
+<td></td>
+<td>Mindustry (2017), Kingdom Rush (2011)</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>968</td>
+<td><strong>Dijana i izgubljeni gramofon</strong> (EN <em>Dijana and the
+Lost Gramophone</em>)</td>
+<td>Avantura klikni-i-istraži, Neo BASIC komplet za avanture</td>
+<td></td>
+<td>Lucasfilm SCUMM igre (od 1987), ScummVM (2001)</td>
+<td>3 č-m</td>
+</tr>
+<tr class="even">
+<td>969</td>
+<td><strong>Trolejbus 28</strong> (EN <em>Trolleybus 28</em>)</td>
+<td>2.5D vozačka zagonetka na beogradskoj liniji</td>
+<td></td>
+<td>Mini Metro (2015), OpenTTD (2004)</td>
+<td>2,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>970</td>
+<td><strong>Orbita, puna igra</strong> (EN <em>Orbit</em>): mnogo
+zvezdanih sistema od sistema <em>Milanković</em>, sletanje na planete
+bez ekrana za učitavanje (demo 942), Njutnov let i borba, misije,
+frakcije, trgovina, brod <em>Galeb</em>; korisnici dodaju sisteme i
+brodove</td>
+<td>Svemirska trgovina i borba</td>
+<td>804, 942</td>
+<td>Frontier: First Encounters (Frontier Developments, 1995) i njegov
+motor koji su napravili fanovi, FFE/JJFFE (ne koristi se, traži
+originalne podatke), Frontier: Elite II (1993), Elite (1984), Oolite
+(2004)</td>
+<td>8 č-m</td>
+</tr>
+<tr class="even">
+<td>971</td>
+<td><strong>Arena 22, puna igra</strong>: kampanja kroz dane na Ušću u
+Beogradu 2126, pravljenje i nadogradnja borbenog robota između dana,
+priča, LAN saradnja i dueli, mod fajlovi</td>
+<td>Borba u areni</td>
+<td>803</td>
+<td>Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST,
+1991)</td>
+<td>5 č-m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Tema 2 ukupno</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>67,25 č-m</strong> (demoi 5,25, igre 62)</td>
+</tr>
+</tbody>
+</table>
+<p>Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, Lite na
+telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve;
+dobijaju sledeće slobodne brojeve kad vlasnik kaže.</p>
+<h2 id="tema-3-meniji-iz-amiga-sveta-koraci-953-do-959">Tema 3: meniji
+iz Amiga sveta (koraci 953 do 959)</h2>
+<p>Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (<em>„Da
+prihvatam ali 952 ide u 1.0”</em>): 952 je u 1.0, 950 i 951 u 1.2, a
+ovih sedam u 1.3. Puni redovi, <em>Inspired by</em> i srpski aspekt su u
+<a href="MENU-AMIGA-RESEARCH.sr.html">MENU-AMIGA-RESEARCH.sr.md</a>,
+odeljak 5.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>953</td>
+<td>Meniji sa tastature (Win+desni Alt), taster za običan meni</td>
+<td>0,75 č-m</td>
+</tr>
+<tr class="even">
+<td>954</td>
+<td>Bogatije stavke: podmeniji koji se pune pri otvaranju, programi
+dodaju stavke, ikone, višestruki izbor, grupe, saveti</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>955</td>
+<td>Meniji sa senkom, 1 do 10 px i 1 do 100 %, po profilu Efekata</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>956</td>
+<td>Meniji po meri, izgled: stil po izgledu, razdelnici, kašnjenje,
+pozadina, animacija, Prefs u dve kolone</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>957</td>
+<td>Traka i traka menija se sakriju posle vremena bez upotrebe, vraćaju
+se na miš ili Win</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>958</td>
+<td>Providne trake umesto sakrivanja</td>
+<td>0,75 č-m</td>
+</tr>
+<tr class="odd">
+<td>959</td>
+<td>Režim fokusa u programima (Win+Shift+F)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Tema 3 ukupno</strong></td>
+<td><strong>8 č-m</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="tema-4-igre-koriste-ceo-sistem-koraci-1114-do-1129">Tema 4: igre
+koriste ceo sistem (koraci 1114 do 1129)</h2>
+<p>Vlasnik, 23. decembar 2026: <em>„Dodaj plan za naše native igre, i
+osmisli kako da naše igre što više koriste mogućnosti OS-a.”</em> Svaka
+Neo igra je građanin sistema: veze se prave jednom u
+<code>neo-game.library</code> i svaka igra ih dobija. Pune vrste,
+<em>Inspirisano</em> i tabela po igrama su u <a
+href="GAMES-OS.sr.html">GAMES-OS.sr.md</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Šta</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1114</td>
+<td>Profil sistema za igru (osvežavanje, profil procesora, zvuk za igre,
+<em>Ne uznemiravaj</em>, Traka se sklanja)</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1115</td>
+<td>Igra na svom ekranu, povlači se dole na Amiga način</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1116</td>
+<td>Zamrzni, sačuvaj bilo gde, vrati unazad; sejvovi u
+<code>DOCS:Games/</code> za DeLorean i Chronos</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1117</td>
+<td>Svaka igra ima Lux port (na ARexx način), modovi kao skripte,
+<em>Pokaži mi</em> makroi</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>1118</td>
+<td>Sadržaj igre kao datatype-ovi, Smart Drop u uređivač nivoa</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1119</td>
+<td>Dijanini saveti i Mozak kao drugari, nikad ne igraju umesto
+tebe</td>
+<td>1,5 č-m</td>
+</tr>
+<tr class="odd">
+<td>1120</td>
+<td>Vidžeti: dnevna zagonetka, <em>Ti si na potezu</em>, pauzirana igra
+na Traci</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1121</td>
+<td>Muzika kroz Gramofon, medijski tasteri, tvoja muzika vodi igru</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1122</td>
+<td>Drugi monitor za mapu i inventar, režim za kauč, video zid</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1123</td>
+<td>Zajedno bez naloga: LAN kroz komšiluk, društvo u Razgovoru, deljenje
+uz pristanak, <em>Igraj zajedno na daljinu</em></td>
+<td>2 č-m</td>
+</tr>
+<tr class="odd">
+<td>1124</td>
+<td>Događaji u Neo DOS-u i BASIC-u (<code>ON RECORD</code>),
+<code>BLANKER GAME</code></td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1125</td>
+<td>Kartica dozvole po igri, ograničenje vremena za decu, pravilo
+<em>Poštene igre</em></td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1126</td>
+<td>Igra prati izgled sistema, pokazivač, kontrast, titlove i jezik</td>
+<td>1 č-m</td>
+</tr>
+<tr class="even">
+<td>1127</td>
+<td><em>Kako je ovo napravljeno?</em>: izvorni kod BASIC igara u IDE-u,
+lekcija</td>
+<td>1 č-m</td>
+</tr>
+<tr class="odd">
+<td>1128</td>
+<td>Medalje, bez mreže, po profilu</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="even">
+<td>1129</td>
+<td>Oznaka <em>Neo native</em> i spisak za autore igara, provera u
+CI-ju</td>
+<td>0,5 č-m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Tema 4 ukupno</strong></td>
+<td><strong>oko 16 č-m</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Koraci 1114 do 1121 dolaze sa prvom turom (tema 1), ostali sa punim
+igrama (tema 2).</p>
+<h2 id="veličina-verzije-13">Veličina verzije 1.3</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Deo</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tema 1: alati za igre i prva tura, koraci 924 do 940</td>
+<td>23,25 č-m</td>
+</tr>
+<tr class="even">
+<td>Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971</td>
+<td>67,25 č-m</td>
+</tr>
+<tr class="odd">
+<td>Tema 3: meniji iz Amiga sveta, koraci 953 do 959</td>
+<td>8 č-m</td>
+</tr>
+<tr class="even">
+<td>Tema 4: igre koriste ceo sistem, koraci 1114 do 1129</td>
+<td>16 č-m</td>
+</tr>
+<tr class="odd">
+<td><strong>1.3 ukupno</strong></td>
+<td><strong>oko 114,5 č-m</strong> (oko 2,1 % od 1.0); 159,5 do 204,5
+č-m ako tri stavke pređu iz 1.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sledeći slobodan korak posle ove strane: 972</strong> (950 do
+959 su meniji, tema 3 i <a
+href="MENU-AMIGA-RESEARCH.sr.html">MENU-AMIGA-RESEARCH.sr.md</a>). Tema 4
+uzima 1114 do 1129, jer su 972 do 1113 već zauzeli druge strane i
+otvoreni pull requestovi 23. decembra 2026; posle nje sledeći slobodan
+broj je <strong>1130</strong>.</p>
+<p>Vidi i: <a href="../../docs/ROADMAP-1.0.sr.md">ROADMAP-1.0.sr.md</a> (tabela
+veličina svih verzija), <a href="GAMES.sr.html">GAMES.sr.md</a>, <a
+href="NEO-BASIC.sr.html">NEO-BASIC.sr.md</a>, <a
+href="LEARNING.sr.html">LEARNING.sr.md</a>.</p>
+</body>
+</html>

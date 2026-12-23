@@ -4083,3 +4083,7 @@ The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used
 - Rule written down: 1.2 counts as full at about 250 pm; today it is about 175 to 245 pm.
 - No game key or shortcut on Z or Y.
 - Next free step number: 972.
+
+## Neo games use the whole system (23 December 2026, steps 1114 to 1129, docs only)
+
+The owner asked for a plan for our native games and how they can use the OS as much as possible. The games were already planned for 1.3 (steps 924 to 971); [GAMES-OS.md](GAMES-OS.md) adds theme 4 of [ROADMAP-1.3.md](ROADMAP-1.3.md): sixteen hooks built once in `neo-game.library` (game profile, own screen, freeze and rewind, a Lux port per game, datatypes, Dijana and the Brain, widgets, Gramophone music, second monitor, LAN and remote play without accounts, Trust and kids' limits, system look and language, *How is this made?*, offline medals, *Neo native* badge), the *Fair games* rule, and a table of which game shows which ability. About 16 pm; 1.3 now about 114.5 pm. Numbers 972 to 1113 were taken, so this starts at 1114; next free 1130.

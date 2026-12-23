@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Neo's own games that use the whole system</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: user guide</a></p>
+<h1 id="neos-own-games-that-use-the-whole-system">Neo's own games that
+use the whole system</h1>
+<p><strong>English</strong> · <a href="../html-sr/GAMES-OS.sr.html">Srpski</a> ·
+Plan, 23 December 2026 · docs only, nothing is coded</p>
+<p>The owner asked (23 December 2026): <em>"Add a plan for our native
+games, and work out how our games can use the abilities of the OS as
+much as possible."</em> The games themselves are already planned for
+<strong>1.3</strong> (<a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>, steps
+924 to 971). This page adds the missing half: <strong>a Neo game is a
+citizen of the system, not a full-screen island.</strong> Every Neo game
+is built on <code>neo-game.library</code> (step 924), so what is written
+here is done <strong>once in the library</strong> and every game gets it
+for free. Steps <strong>1114 to 1129</strong>, about <strong>16
+person-months</strong>, theme 4 of 1.3. Uncertain years are marked
+<em>to be checked</em>.</p>
+<h2 id="the-plan-for-our-native-games-in-one-place">The plan for our
+native games, in one place</h2>
+<table>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>What</th>
+<th>Steps</th>
+<th>Where it is written</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Open Games Pack in the Linux box (Freeciv, OpenTTD, UFO: Alien
+Invasion, OpenXcom with your own files…); Solitaire and Minesweeper</td>
+<td>560 to 565</td>
+<td><a href="GAMES.html">GAMES.md</a></td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>The Open Games Pack made native: SDL back end on Neo Kit, Neo RTG,
+freeze key, saves in <code>DOCS:Games/</code></td>
+<td>566 to 571</td>
+<td><a href="GAMES.html">GAMES.md</a></td>
+</tr>
+<tr class="odd">
+<td>1.3, theme 1</td>
+<td>Game tools (<code>neo-game.library</code>, game statements in Neo
+BASIC, level editor, licence check) and the first batch: <em>Dijana's
+Trail</em>, <em>Forest Bane</em>, <em>Sputnik 89</em></td>
+<td>924 to 940</td>
+<td><a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a></td>
+</tr>
+<tr class="even">
+<td>1.3, theme 2</td>
+<td>Engine demos that grow into games, and the full games: Grandmaster,
+Cosmos Pinball, School Bell, Midnight Poker, Block 70, Uskoks, Potjera,
+Kolo, Preferans and Remi, Kalemegdan, Dijana and the Lost Gramophone,
+Trolleybus 28, Orbit, Arena 22</td>
+<td>941 to 949, 960 to 971</td>
+<td><a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>, <a
+href="../../docs/GAMES-1.3-PROPOSAL.md">GAMES-1.3-PROPOSAL.md</a></td>
+</tr>
+<tr class="odd">
+<td><strong>1.3, theme 4 (new)</strong></td>
+<td><strong>The games use the whole system</strong> (this page)</td>
+<td><strong>1114 to 1129</strong></td>
+<td>here</td>
+</tr>
+</tbody>
+</table>
+<p>Order inside 1.3: the library and the OS hooks of this page come
+<strong>with</strong> the first batch (steps 1114 to 1121 are needed by
+<em>Dijana's Trail</em> already), the rest (1122 to 1129) with the full
+games.</p>
+<h2 id="rules">Rules</h2>
+<ol type="1">
+<li><strong>Once in the library, free in every game.</strong> A game
+does not write its own pause menu, save system, sound mixer or network
+code; <code>neo-game.library</code> calls the system.</li>
+<li><strong>DOS, window and BASIC.</strong> Every hook below is
+reachable from Neo DOS, from a window and from Neo BASIC (the rule of <a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>).</li>
+<li><strong>The user stays in charge.</strong> Network, microphone and
+camera only through Lock with a permission card; nothing online by
+default; no account.</li>
+<li><strong>Fair games.</strong> No ads, no loot boxes, no paid extras
+inside a game, no "come back or you lose" nagging, no tracking. This is
+a rule for every game on the Neo shelf, ours and the Treasury's.</li>
+<li><strong>SR and EN, Cyrillic and Latin</strong> from the first build;
+Win written as <em>Win</em>; no default key on Z or Y.</li>
+</ol>
+<h2 id="the-hooks-step-by-step">The hooks, step by step</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What the game gets from the system</th>
+<th>Neo DOS / BASIC</th>
+<th>Inspired by (platform, year)</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1114</td>
+<td><strong>Game profile of the system</strong>: when a game takes the
+front, Neo RTG picks the best refresh and variable refresh, AutoTune and
+the CPU profile go to <em>Fast</em>, Sonic Weapon switches to its game
+sound profile, <em>Do not disturb</em> holds notifications and Dijana
+keeps quiet, the Bar hides; all back as they were when the game ends or
+loses focus</td>
+<td><code>GAME PROFILE ON/OFF</code>, <code>PROFILE "game"</code></td>
+<td>Feral GameMode (Linux, 2018), Windows Game Mode (Windows 10,
+2017)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1115</td>
+<td><strong>The game on its own screen</strong>: every Neo game opens on
+a Neo screen of its own resolution and palette; pull it down by its
+title strip (the Amiga way, step 128) to see the desk, the game pauses
+or runs on, as the player likes</td>
+<td><code>SCREEN GAME</code></td>
+<td>Amiga screens and screen dragging (AmigaOS 1.0, 1985)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1116</td>
+<td><strong>Freeze, save anywhere, rewind</strong>: the freeze key stops
+any Neo game and opens the system menu (save, load, settings, quit);
+because <code>neo-game.library</code> keeps the state in one place,
+every game can save anywhere and rewind the last 30 seconds; saves are
+plain files in <code>DOCS:Games/&lt;game&gt;/</code>, so DeLorean and
+Chronos keep them</td>
+<td><code>GAME SAVE</code>, <code>GAME LOAD</code>,
+<code>REWIND</code></td>
+<td>Action Replay cartridge (Datel, Amiga, 1989 to be checked),
+RetroArch rewind (2010s)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>1117</td>
+<td><strong>Every game has a port</strong>: a Lux port in the ARexx way,
+so a script can ask the score, start a level, change a setting or feed a
+tournament table; <em>Watch me</em> records a macro; mods are scripts,
+not hacked binaries. In ranked or shared high scores a scripted game is
+marked as such</td>
+<td><code>ADDRESS SPUTNIK89 "SCORE"</code>, BASIC <code>PORT</code></td>
+<td>ARexx (William Hawes, Amiga 1987; in AmigaOS 2.0, 1990)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>1118</td>
+<td><strong>Game content as datatypes</strong>: levels, sprite sheets,
+tile sets and music modules have datatypes, so Cabinet shows a preview,
+NeoPhoto edits a sprite, Gramophone plays a game's music, Search finds a
+level; <strong>Smart Drop</strong> a picture onto the level editor and
+it becomes a tile set (restyled to the Neo look, step 926)</td>
+<td><code>TYPE level.neolvl</code></td>
+<td>AmigaOS datatypes (AmigaOS 3.0, 1992), Smart Drop (Neo, 2026)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>1119</td>
+<td><strong>Dijana and the Brain as companions</strong>: Dijana gives
+hints in the game's own style when asked (the hint button), cheers at a
+record, sniffs out a hidden room once per level; the Brain remembers
+where you stopped and what you learned (School Bell asks the maths you
+practised in Neo School). <em>Learns with you, not for you</em>: the
+Brain never plays for you. All local</td>
+<td><code>DIJANA HINT</code></td>
+<td>Sierra hint books (1980s) and the LucasArts hint line (1990s), Navi
+in <em>Ocarina of Time</em> (Nintendo, 1998)</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="odd">
+<td>1120</td>
+<td><strong>Widgets and the Bar</strong>: a <em>Daily puzzle</em> widget
+(a new Dijana's Trail level every day, offline), a <em>Your turn</em>
+widget for turn-based games over LAN (Preferans, Kolo), a paused game as
+a small tile on the Bar with a picture of where you stopped</td>
+<td><code>WIDGET ADD "dailypuzzle"</code></td>
+<td>Dashboard widgets (Mac OS X 10.4, 2005), play-by-mail turn notices
+(1980s)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1121</td>
+<td><strong>Music the Neo way</strong>: game music and effects go
+through the Gramophone mixer and <code>neo-ahi.library</code>; media
+keys work in every game; <em>your own music</em> can replace the game's,
+and Crystal, Cosmos Pinball and Sputnik 89 react to its beat; the LTDFM
+pack only with a written agreement</td>
+<td><code>GAME MUSIC OWN</code></td>
+<td>custom soundtracks (Xbox 360, 2005), Audiosurf (Dylan Fitterer,
+2008)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1122</td>
+<td><strong>Second monitor and couch</strong>: a game can put its map,
+inventory or radar on the second monitor (Uskoks, Orbit, Kalemegdan,
+Trolleybus 28), the couch mode of the Arcade Hall on the TV, the video
+wall for a club or school evening</td>
+<td><code>GAME MONITOR 2 "map"</code></td>
+<td>Nintendo DS (2004), Wii U GamePad (2012), Supreme Commander two
+screens (2007)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1123</td>
+<td><strong>Together without accounts</strong>: LAN games find each
+other through the neighbourhood (Co-op), a voice party through Talk
+(Jitsi), levels, replays and mods shared through Hive or BBBS only with
+the maker's consent; <strong>Play together remotely</strong> streams the
+game window to a friend's Neo through <em>Window to my Neo</em>. The
+kids' profile sees only LAN friends the parent allowed</td>
+<td><code>GAME HOST</code>, <code>GAME JOIN</code></td>
+<td>null-modem and IPX LAN play (Amiga and DOS, <em>Doom</em>, 1993),
+Steam Remote Play Together (Valve, 2019)</td>
+<td>2 pm</td>
+</tr>
+<tr class="odd">
+<td>1124</td>
+<td><strong>Games in Neo DOS and BASIC, deeper</strong>: beyond
+<code>GAME LIST/RUN/SCORES</code> (step 925): events
+(<code>ON GAMEOVER</code>, <code>ON RECORD</code> run a script), high
+scores in <code>ENVARC:</code>, <code>BLANKER GAME</code> plays recorded
+replays as a screen saver</td>
+<td><code>ON RECORD DO …</code></td>
+<td>AmigaDOS scripts (1985), attract mode (1980s arcades)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>1125</td>
+<td><strong>Trust and the kids' room</strong>: a permission card per
+game (network, microphone, camera), Trust colours on the shelf,
+play-time limits from the kids' profile that save the game first and say
+kindly that time is up, the <em>Fair games</em> rule checked when a game
+enters the Treasury</td>
+<td><code>GAME LIMIT 45m</code></td>
+<td>Nintendo Switch Parental Controls (2017), Neo permission card
+(2026)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1126</td>
+<td><strong>The game follows the system</strong>: menus and dialogs of
+every Neo game take the current look (Neo Silver, ICE, Roots and the
+others through the theme kit), the pointer size, the ICE contrast,
+captions for all speech, Speak reads menus aloud, the live
+SR/EN/Cyrillic switch works inside the game</td>
+<td><code>LOOK ice</code> works in the game too</td>
+<td>MUI system-wide prefs (Amiga, 1993), Xbox accessibility settings
+(2018)</td>
+<td>1 pm</td>
+</tr>
+<tr class="even">
+<td>1127</td>
+<td><strong>See how it is made</strong>: <em>How is this made?</em> in
+the game menu opens the Neo BASIC source of BASIC games (Dijana's Trail,
+the demos) in the IDE, read-only, with a lesson in <em>Learning with
+Neo</em>; Rust games show a short tour of their parts</td>
+<td><code>GAME SOURCE</code></td>
+<td>QBasic Gorillas and Nibbles (MS-DOS 5, 1991), browsers' View Source
+(1990s)</td>
+<td>1 pm</td>
+</tr>
+<tr class="odd">
+<td>1128</td>
+<td><strong>Medals, offline</strong>: small local medals per profile
+(finished a world, no-hint run, helped a classmate in School Bell),
+shown on the game's tile in the Arcade Hall, kept by DeLorean; no
+online, no comparing unless you share</td>
+<td><code>GAME MEDALS</code></td>
+<td>achievements (Xbox 360, 2005), offline here</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="even">
+<td>1129</td>
+<td><strong>Neo native badge and the game developer's
+checklist</strong>: a short page for anyone who makes a game for Neo (us
+or others) with the hooks above; a CI check counts them, and a game with
+the core set (1114, 1116, 1117, 1121, 1125, 1126) gets a <em>Neo
+native</em> mark on the shelf</td>
+<td><code>GAME CHECK</code></td>
+<td>the <em>Designed for Windows 95</em> logo programme (Microsoft,
+1995), Haiku's native app guidelines (2010s, to be checked)</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Theme 4 in all</strong></td>
+<td></td>
+<td></td>
+<td><strong>about 16 pm</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="which-game-uses-what-most">Which game uses what most</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Game</th>
+<th>The OS abilities it shows best</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dijana's Trail</td>
+<td>Daily puzzle widget, Dijana's hints, <em>How is this made?</em>,
+Smart Drop your own photo as a level background</td>
+</tr>
+<tr class="even">
+<td>Forest Bane</td>
+<td>Freeze and rewind, gentle mode with the system accessibility
+settings, own screen with screen drag</td>
+</tr>
+<tr class="odd">
+<td>Sputnik 89</td>
+<td>Your own music drives the waves, the port for tournaments,
+Osternostalgie look following the system</td>
+</tr>
+<tr class="even">
+<td>Crystal, Cosmos Pinball</td>
+<td>Gramophone mixer, your music, media keys,
+<code>BLANKER GAME</code></td>
+</tr>
+<tr class="odd">
+<td>School Bell</td>
+<td>The Brain asks what you practised in Neo School, medals for helping,
+kids' room limits</td>
+</tr>
+<tr class="even">
+<td>Preferans and Remi, Kolo</td>
+<td>LAN through the neighbourhood, <em>Your turn</em> widget, Talk voice
+party</td>
+</tr>
+<tr class="odd">
+<td>Uskoks, Orbit, Kalemegdan, Trolleybus 28</td>
+<td>Map on the second monitor, saves anywhere, couch mode</td>
+</tr>
+<tr class="even">
+<td>Arena 22</td>
+<td>Mod files as datatypes, LAN duels, <em>Play together
+remotely</em></td>
+</tr>
+<tr class="odd">
+<td>Grandmaster</td>
+<td>Port for analysis scripts (Stockfish), Dijana's hint of the best
+move only when asked</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demo-and-video">Demo and video</h2>
+<p>A demo page <em>Neo games use the whole system</em> (SR+EN) and a
+video are planned for the milestone when <em>Dijana's Trail</em> runs
+with steps 1114 to 1121; no render now (the render rule).</p>
+<p>See also: <a href="GAMES.html">GAMES.md</a>, <a
+href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>, <a
+href="NEO-BASIC.html">NEO-BASIC.md</a>, <a href="KIDS.html">KIDS.md</a>, <a
+href="BRAIN.html">BRAIN.md</a>, <a
+href="MULTI-MONITOR.html">MULTI-MONITOR.md</a>.</p>
+</body>
+</html>
