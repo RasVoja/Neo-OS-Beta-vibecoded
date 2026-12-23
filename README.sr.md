@@ -153,6 +153,17 @@ Vlasnik ju je usvojio 18. decembra 2026, uz tri parole iznad (one ostaju kakve j
 
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
 
+### OS koji raste sa tobom
+
+Vlasnik ju je usvojio 18. decembra 2026, uz tri parole za promociju i tri načina za svaki posao (oni ostaju kakvi jesu).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **OS koji raste sa tobom.** | **An OS that grows with you.** |
+
+- Raste sa **tobom**: dečji, običan i pro profil (verzija 1.1), svaki sa svojim podešavanjima i dokumentima; Mozak uči tvoje navike na tvom računaru ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)); programi dobijaju nove režime umesto da se menjaju novim aplikacijama.
+- Raste sa **tvojim računarom**: isti sistem od Raspberry Pi 5 ili starijeg PC-ja do radne stanice, a noviji hardver koristi kad ga ima (*Retro, ali spreman za budućnost*).
+
 ## Pregledač
 
 Program koji se najčešće otvara dobija svoj pregled: **[docs/BROWSER.sr.md](docs/BROWSER.sr.md)**. Parole: *Kraj ratova pregledača* (*End of Web Wars*) · *Mirno pregledanje, tvoja pravila.*
