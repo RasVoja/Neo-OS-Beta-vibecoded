@@ -351,4 +351,4 @@ Together **26.5 pm**: 1.1 = **19.5**, 1.2 = **7**. Every step has a pull-down me
 
 ## 19. Working with Ask Neo and the Knowledge Library (proposal, 23 December 2026)
 
-How the Brain and Ask Neo search the offline Knowledge Library first, offer the web only with permission and say plainly when an answer is partial or unsure: [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md). Proposed steps 1140 to 1153, not yet adopted.
+How the Brain and Ask Neo search the offline Knowledge Library first, offer the web only with permission and say plainly when an answer is partial or unsure: [BRAIN-ASKNEO.md](BRAIN-ASKNEO.md). Proposed steps 1159 to 1172, not yet adopted.

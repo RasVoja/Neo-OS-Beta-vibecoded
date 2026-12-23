@@ -351,4 +351,4 @@ Ukupno **26,5 č-m**: 1.1 = **19,5**, 1.2 = **7**. Svaki korak ima stavku u pada
 
 ## 19. Rad sa Pitaj Neo i Bibliotekom znanja (predlog, 23. decembar 2026)
 
-Kako Mozak i Pitaj Neo prvo pretražuju offline Biblioteku znanja, internet nude samo uz dozvolu i pošteno kažu kad je odgovor delimičan ili nesiguran: [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md). Predloženi koraci 1140 do 1153, još nisu usvojeni.
+Kako Mozak i Pitaj Neo prvo pretražuju offline Biblioteku znanja, internet nude samo uz dozvolu i pošteno kažu kad je odgovor delimičan ili nesiguran: [BRAIN-ASKNEO.sr.md](BRAIN-ASKNEO.sr.md). Predloženi koraci 1159 do 1172, još nisu usvojeni.
