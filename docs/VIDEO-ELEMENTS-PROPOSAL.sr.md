@@ -108,6 +108,7 @@ Jedan video program, **NeoFilm**, jedna ikona, jedna stavka u Neo meniju. Unutra
 - **Podrazumevano:** Brzo za novog korisnika i u Dečjoj sobi, Stručno kad ga korisnik izabere; izbor se čuva po profilu (`ENVARC:film/level`).
 - **Prelazak naviše** je jedan klik (*Prikaz › Nivo › Stručno*); **prelazak u Pro** je *Fajl › Otvori u Pro modu*, koji napiše OTIO fajl i otvori ga u Kdenlive-u; originalni Shotcut projekat ostaje.
 - **Meniji i tasteri:** ikona NeoFilm u Start › Video i padajući meni *NeoFilm › Nivo*; prečice sa Win tasterom, nijedna na Z ili Y; Neo DOS `FILM LEVEL QUICK | GUIDED | EXPERT | PRO`, `FILM NEW FROM ALBUM`, `FILM ENGINE`.
+- **Elements izgled uključen ili isključen (vlasnik, 23. decembar 2026):** *Podešavanja › Video › Elements izgled* (i NeoFilm › Podešavanja) je jedan prekidač, podrazumevano **Uključeno**. **Uključeno**: tamna tema *Montažna sala* i raspored kao u Elements-u (traka velikih dugmadi, veliki plejer). **Isključeno**: običan Shotcut izgled i raspored, prati izgled stola (svetao ili taman). Nivo (Brzo, Vođeno, Stručno, Pro) i prekidač su nezavisni, pa i Stručno može u Elements izgledu. Čuva se po profilu u `ENVARC:film/elements` (`ON` / `OFF`); Neo DOS `FILM LOOK ELEMENTS ON | OFF`; padajući meni *NeoFilm › Prikaz › Elements izgled*. Deo V1 i V2.
 - **Tamna tema:** *Montažna sala* (EN *Editing Room*): Neo tamna paleta nad Fusion Dark, mekši kontrast, Neo boja naglaska; svetla varijanta prati izgled stola. Inspirisano tamnim montažnim salama televizija i sivom Elements-a (Adobe, 2023).
 
 **Ime jednostavnog editora:** „Video Elements" je dobro **radno ime**, ali *Elements* je deo Adobe-ovih imena proizvoda (Premiere Elements, Photoshop Elements); javna upotreba može da se sukobi (*proveriti*). Predlog: javno ime **NeoFilm** sa nivoom **Brzo / Quick**, a „Video Elements" samo u našem planiranju (D2).
@@ -177,6 +178,7 @@ Main se danas završava na koraku **1000**; otvoreni PR-ovi #284, #286 i #287 dr
 | D3 | Kdenlive u 1.3 i Shotcut sa Elements rasporedom u 1.0 | **Da** |
 | D4 | Opcija B (male zakrpe za Shotcut, ponuđene autorima) ili samo A (bez zakrpa) | **B** |
 | D5 | Podrazumevani nivo za novog korisnika | **Brzo**; Dečja soba uvek Brzo ili Vođeno |
+| D6 | Elements izgled kao prekidač | **Odlučio vlasnik (23. decembar 2026)**: jedan video program sa nivoima, a tamni editor u stilu Elements-a uključen ili isključen u Podešavanjima |
 
 ## Izvori
 

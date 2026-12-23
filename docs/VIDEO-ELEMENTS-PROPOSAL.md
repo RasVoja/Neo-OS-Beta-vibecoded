@@ -108,6 +108,7 @@ One video program, **NeoFilm**, one icon, one entry in the Neo menu. Inside it, 
 - **Default:** Quick for a new user and in Kids' Room, Expert once the user picks it; the choice is kept per profile (`ENVARC:film/level`).
 - **Moving up** is one click (*View › Level › Expert*); **moving to Pro** is *File › Open in Pro mode*, which writes an OTIO file and opens it in Kdenlive; the original Shotcut project stays.
 - **Menus and keys:** NeoFilm icon in Start › Video and a pull-down *NeoFilm › Level*; shortcuts with the Win key, none on Z or Y; Neo DOS `FILM LEVEL QUICK | GUIDED | EXPERT | PRO`, `FILM NEW FROM ALBUM`, `FILM ENGINE`.
+- **Elements look on or off (owner, 23 December 2026):** *Settings › Video › Elements look* (also NeoFilm › Settings) is one switch, **On** by default. **On**: the dark *Editing Room* theme and the Elements-style layout (big buttons strip, large player). **Off**: the plain Shotcut look and layout, following the desk look (light or dark). The level (Quick, Guided, Expert, Pro) and the switch are independent, so Expert can also run in the Elements look. Kept per profile in `ENVARC:film/elements` (`ON` / `OFF`); Neo DOS `FILM LOOK ELEMENTS ON | OFF`; pull-down *NeoFilm › View › Elements look*. Part of V1 and V2.
 - **Dark theme:** *Editing Room* (SR *Montažna sala*): Neo dark palette on Fusion Dark, softer contrast, Neo accent colour; a light variant follows the desk look. Inspired by the dark editing rooms of TV broadcasters and by Elements' grey (Adobe, 2023).
 
 **Name of the simple editor:** "Video Elements" is a good **working name**, but *Elements* is part of Adobe's product names (Premiere Elements, Photoshop Elements); using it publicly may clash (*to be checked*). Proposal: public name **NeoFilm** with the level **Quick / Brzo**, and "Video Elements" only in our planning (D2).
@@ -177,6 +178,7 @@ Main ends at step **1000** today; open PRs #284, #286 and #287 hold 1001 to 1091
 | D3 | Kdenlive to 1.3 and Shotcut with the Elements layout in 1.0 | **Yes** |
 | D4 | Option B (small Shotcut patches, offered upstream) or A only (no patches) | **B** |
 | D5 | Default level for a new user | **Quick**; Kids' Room always Quick or Guided |
+| D6 | Elements look as a switch | **Decided by the owner (23 December 2026)**: one video program with levels, and the dark Elements-style editor on or off in Settings |
 
 ## Sources
 
