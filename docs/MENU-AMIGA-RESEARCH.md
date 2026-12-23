@@ -156,7 +156,7 @@ Every step follows the project rules: a menu entry and a Prefs item, Neo DOS and
 | 1.3 | 953 to 959 | 8 pm |
 | **In all** | **950 to 959** | **12 pm** |
 
-Next free step after these: **960**.
+Next free step after these: **972** (960 to 971 are taken by the games plan).
 
 ## Inspired by
 
