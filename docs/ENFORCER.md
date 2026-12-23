@@ -1,8 +1,8 @@
 # What Neo's developer tools can learn from Amiga Enforcer and Mungwall
 
-*Proposal, docs only, nothing coded. Written 23 December 2026 after the owner asked: "Developer Tools: What can we learn from Amiga Enforcer?" ([Michael Sinz's Enforcer page](http://www.sinz.org/Michael.Sinz/Enforcer/index.html)). Serbian version: [ENFORCER.sr.md](ENFORCER.sr.md).*
+*Adopted proposal, docs only, nothing coded. Written 23 December 2026 after the owner asked: "Developer Tools: What can we learn from Amiga Enforcer?" ([Michael Sinz's Enforcer page](http://www.sinz.org/Michael.Sinz/Enforcer/index.html)). Serbian version: [ENFORCER.sr.md](ENFORCER.sr.md).*
 
-**Step numbers.** Main has steps up to 999 and the open pull requests take 1001 to 1101 (checked 23 December 2026). The ideas below are marked E1 to E12 with **proposed** numbers 1102 to 1113. They go into [ROADMAP-1.0.md](ROADMAP-1.0.md) only after the owner says yes.
+**Step numbers.** Main has steps up to 999 and the open pull requests take 1001 to 1101 (checked 23 December 2026). The ideas below are marked E1 to E12 and are **steps 1102 to 1113**, adopted by the owner on 23 December 2026 (*"Ugradi i zatvori"*) and written into [ROADMAP-1.0.md](ROADMAP-1.0.md). Answers A to C below follow the proposal.
 
 ## 1. The tools, in short
 
@@ -42,7 +42,7 @@ The big difference from the Amiga: on Neo a bad pointer **already** stops the pr
 
 Everything goes into programs Neo already has (Grim Reaper window, Tester's desk, Neo DOS, Help, the SDK, the test box, Domar / the Control panel); no new application. Each idea gets a Start menu or pull-down entry as the rule for new features says.
 
-| # | Proposed step | Idea | Where in Neo | Version | About (pm) | Serbian or Yugoslav angle | Inspired by (source, platform, year, checked?) |
+| # | Step | Idea | Where in Neo | Version | About (pm) | Serbian or Yugoslav angle | Inspired by (source, platform, year, checked?) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E1 | 1102 | **Enforcer mode for programs**: a bad access becomes a *hit* with an Enforcer-style report (program, PC, address, READ/WRITE and size, registers, stack lines). Default stays *stop the program*; for test builds and developers `ENFORCER ON` lets a read return 0 and drops the write, so the program goes on and **all** hits are collected, not only the first. Options with the old names: `QUIET`, `TINY`, `SMALL`, `STACKLINES`, `DATESTAMP`, `DEADLY` | Neo DOS `ENFORCER` (SR `ČUVAR`); Grim Reaper window › *Details*; Settings › For developers | 1.0 | 1.5 | Serbian name **Čuvar** (the guard) and the report in Serbian Latin or Cyrillic with the English one under it | Enforcer V37 (Michael Sinz, Amiga, 1992 to 2001, checked) |
 | E2 | 1103 | **Mungwall for the kernel heap**: in debug and test builds the Fortress heap puts walls before and after each block, checks them on free, fills new and freed memory with patterns, and reports wrong-size and double frees. GRUB *Neo (debug)* entry gets `mungwall`; `MUNGWALL INFO` shows the counts | `fortress/src/mem/heap.rs`; GRUB menu; Neo DOS `MUNGWALL` (SR `BEDEM`) | 1.0 | 1.5 | Classic Amiga patterns stay (anyone can search for `$DEADBEEF`), plus one Serbian hex word for freed memory, `$BEDABEDA` ("beda" = misery), explained in Help | Mungwall (Ewout Walraven, Amiga, 1993, checked); AROS `mungwall` boot option (AROS, year to be checked) |
@@ -81,10 +81,10 @@ Everything goes into programs Neo already has (Grim Reaper window, Tester's desk
 | AROS mungwall, CheckMem, LeakWatch, `__debug_mem` | AROS | to be checked | checked (AROS debugging page) |
 | Miri, AddressSanitizer, KASAN, rr, x86 debug registers | Rust, LLVM, Linux, Mozilla, Intel | see table | to be checked |
 
-## 6. Open questions for the owner
+## 6. Decisions (23 December 2026)
 
-| # | Question | Proposal |
+| # | Question | Decided |
 | --- | --- | --- |
-| A | Take E1 to E12 into the roadmap as steps 1102 to 1113? | yes, 1.0 part (E1 to E6, 6.5 pm) after the current round |
+| A | Take E1 to E12 into the roadmap as steps 1102 to 1113? | yes, all twelve; the 1.0 part (E1 to E6, 6.5 pm) after the current round |
 | B | Serbian names Čuvar / Bedem / Prekršilac, or keep Enforcer / Mungwall only? | both, English as aliases |
 | C | `$BEDABEDA` as an extra pattern, or classic Amiga patterns only? | both, classic first |

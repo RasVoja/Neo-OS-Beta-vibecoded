@@ -1,8 +1,8 @@
 # Šta Neo alati za programere mogu da nauče od Amiga Enforcer-a i Mungwall-a
 
-*Predlog, samo dokumentacija, ništa nije kodirano. Napisano 23. decembra 2026. posle pitanja vlasnika: „Developer Tools: What can we learn from Amiga Enforcer?” ([stranica Enforcer-a, Michael Sinz](http://www.sinz.org/Michael.Sinz/Enforcer/index.html)). Engleska verzija: [ENFORCER.md](ENFORCER.md).*
+*Usvojen predlog, samo dokumentacija, ništa nije kodirano. Napisano 23. decembra 2026. posle pitanja vlasnika: „Developer Tools: What can we learn from Amiga Enforcer?” ([stranica Enforcer-a, Michael Sinz](http://www.sinz.org/Michael.Sinz/Enforcer/index.html)). Engleska verzija: [ENFORCER.md](ENFORCER.md).*
 
-**Brojevi koraka.** Main ima korake do 999, a otvoreni PR-ovi zauzimaju 1001 do 1101 (provereno 23. decembra 2026). Ideje ispod su označene E1 do E12 sa **predloženim** brojevima 1102 do 1113. U [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) ulaze tek kad vlasnik kaže da.
+**Brojevi koraka.** Main ima korake do 999, a otvoreni PR-ovi zauzimaju 1001 do 1101 (provereno 23. decembra 2026). Ideje ispod su označene E1 do E12 i to su **koraci 1102 do 1113**, koje je vlasnik usvojio 23. decembra 2026. (*„Ugradi i zatvori”*) i koji su upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Odgovori A do C ispod prate predlog.
 
 ## 1. Alati, ukratko
 
@@ -42,7 +42,7 @@ Velika razlika od Amige: na Neu loš pokazivač **već** zaustavlja program umes
 
 Sve ide u programe koje Neo već ima (prozor Grim Reaper, Testerski sto, Neo DOS, Pomoć, SDK, test kutija, Domar / Kontrolna tabla); nema nove aplikacije. Svaka ideja dobija stavku u Start meniju ili pull-down meniju, po pravilu za nove funkcije.
 
-| # | Predloženi korak | Ideja | Gde u Neu | Verzija | Oko (č-m) | Srpski ili jugoslovenski ugao | Inspired by (izvor, platforma, godina, provereno?) |
+| # | Korak | Ideja | Gde u Neu | Verzija | Oko (č-m) | Srpski ili jugoslovenski ugao | Inspired by (izvor, platforma, godina, provereno?) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | E1 | 1102 | **Enforcer režim za programe**: loš pristup postaje *hit* sa izveštajem u stilu Enforcer-a (program, PC, adresa, READ/WRITE i veličina, registri, linije steka). Podrazumevano ostaje *zaustavi program*; za test izdanja i programere `ENFORCER ON` pušta da čitanje vrati 0 i odbacuje upis, pa program nastavlja i skupljaju se **svi** hitovi, ne samo prvi. Opcije sa starim imenima: `QUIET`, `TINY`, `SMALL`, `STACKLINES`, `DATESTAMP`, `DEADLY` | Neo DOS `ENFORCER` (SR `ČUVAR`); prozor Grim Reaper › *Detalji*; Podešavanja › Za programere | 1.0 | 1,5 | Srpsko ime **Čuvar** i izveštaj na srpskoj latinici ili ćirilici, sa engleskim ispod | Enforcer V37 (Michael Sinz, Amiga, 1992. do 2001, provereno) |
 | E2 | 1103 | **Mungwall za hip kernela**: u debug i test izdanjima hip Tvrđave stavlja zidove pre i posle svakog bloka, proverava ih pri oslobađanju, puni novu i oslobođenu memoriju šarama i prijavljuje oslobađanje pogrešne veličine i dvostruko oslobađanje. Stavka GRUB-a *Neo (debug)* dobija `mungwall`; `MUNGWALL INFO` pokazuje brojače | `fortress/src/mem/heap.rs`; GRUB meni; Neo DOS `MUNGWALL` (SR `BEDEM`) | 1.0 | 1,5 | Klasične Amiga šare ostaju (svako može da potraži `$DEADBEEF`), plus jedna srpska heks reč za oslobođenu memoriju, `$BEDABEDA`, objašnjena u Pomoći | Mungwall (Ewout Walraven, Amiga, 1993, provereno); AROS opcija `mungwall` (AROS, godina za proveru) |
@@ -81,10 +81,10 @@ Sve ide u programe koje Neo već ima (prozor Grim Reaper, Testerski sto, Neo DOS
 | AROS mungwall, CheckMem, LeakWatch, `__debug_mem` | AROS | za proveru | provereno (AROS stranica o debagovanju) |
 | Miri, AddressSanitizer, KASAN, rr, x86 debug registri | Rust, LLVM, Linux, Mozilla, Intel | vidi tabelu | za proveru |
 
-## 6. Otvorena pitanja za vlasnika
+## 6. Odluke (23. decembar 2026)
 
-| # | Pitanje | Predlog |
+| # | Pitanje | Odlučeno |
 | --- | --- | --- |
-| A | Uneti E1 do E12 u roadmap kao korake 1102 do 1113? | da, deo za 1.0 (E1 do E6, 6,5 č-m) posle tekuće runde |
+| A | Uneti E1 do E12 u roadmap kao korake 1102 do 1113? | da, svih dvanaest; deo za 1.0 (E1 do E6, 6,5 č-m) posle tekuće runde |
 | B | Srpska imena Čuvar / Bedem / Prekršilac, ili samo Enforcer / Mungwall? | oba, engleska kao aliasi |
 | C | `$BEDABEDA` kao dodatna šara, ili samo klasične Amiga šare? | oba, klasične prve |

@@ -716,6 +716,26 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+### Versions 1.0 to 1.3: lessons from Amiga Enforcer and Mungwall for the developer tools (steps 1102 to 1113)
+
+The owner asked (23 December 2026): *"Developer Tools: What can we learn from Amiga Enforcer?"* and adopted the proposal the same day (*"Ugradi i zatvori"*). Docs only, nothing coded. Details, licences and sources: [ENFORCER.md](ENFORCER.md). Everything goes into programs Neo already has (Grim Reaper, Tester's desk, Neo DOS, Help, SDK, test box, Domar); Serbian names are the default on a Serbian desk, the English ones stay as aliases.
+
+| Step | What | Inspired by (source, platform, year) | About | Version |
+| --- | --- | --- | --- | --- |
+| 1102 | **Enforcer mode** (`ENFORCER`, SR `ČUVAR`): a bad access becomes a *hit* with a full report; for testers and developers the program can go on so all hits are collected; options `QUIET`, `TINY`, `SMALL`, `STACKLINES`, `DATESTAMP`, `DEADLY`. Grim Reaper › Details; Settings › For developers | Enforcer V37 (Michael Sinz, Amiga, 1992 to 2001) | 1.5 pm | 1.0 |
+| 1103 | **Mungwall for the kernel heap** (`MUNGWALL`, SR `BEDEM`): walls around every block, fill patterns (`$ABADCAFE`, `$DEADF00D`, `$DEADBEEF`, plus `$BEDABEDA`), wrong-size and double frees reported; GRUB *Neo (debug)* entry | Mungwall (Ewout Walraven, Amiga, 1993); AROS `mungwall` (to be checked) | 1.5 pm | 1.0 |
+| 1104 | **Prekršilac / LawBreaker**: `crash` grows into a test with four known hits and one Guru; a standard REAL-PC-TEST item. Tester's desk › Test the guard | LawBreaker (Michael Sinz, Amiga, 1992 to 2001) | 0.5 pm | 1.0 |
+| 1105 | **SegTracker and FindHit for Neo** (`FINDHIT`, SR `NAĐI`): any address becomes program or library + function + file and line; one resolver `neo-debug.library` for Grim Reaper (491), `BUGREPORT` (813) and the SDK | SegTracker, FindHit (Michael Sinz, Amiga, 1992 to 2001) | 2 pm | 1.0 |
+| 1106 | **Where hits go**: serial, `RAM:hits.log`, `DH0:`, one note on the Bar, a Caps Lock blink; the same hit counts once | Enforcer output options (Amiga, 1992 to 2001) | 0.5 pm | 1.0 |
+| 1107 | **Hits on the Tester's desk**: *Hits this session* and *Heap walls* lines, hit log in `TESTER REPORT` and `BUGREPORT`; zero hits is a pass rule | Enforcer reports from beta testers (Amiga, 1990s, to be checked) | 0.5 pm | 1.0 |
+| 1108 | **Mungwall for programs**: per program in `neo_rt` and `LIBS:`, `TASK`, `WAIT`, `NAMETAG`; Domar › Programs › Watch memory | Mungwall options (Amiga, 1993); Wipeout (Olaf Barthel, Amiga, to be checked) | 2 pm | 1.1 |
+| 1109 | **MungList and LeakWatch**: who owns which memory, before and after a program; Control panel › Memory; feeds 781 | MungList (Amiga, 1993); AROS LeakWatch (to be checked) | 1.5 pm | 1.1 |
+| 1110 | **MMU map** (`MMU`, SR `MAPA`): one line per range of a program's address space, in the System map (779) | MMU tool (Michael Sinz, Amiga, V37.62) | 1 pm | 1.1 |
+| 1111 | **SDK and test box with the guards on**: `neo-sdk run --guard`, `neo-sdk test` with Miri and AddressSanitizer, a CI job that boots QEMU, runs Prekršilac and fails on unexpected hits | Amiga Mail I-47 (Carolyn Scheppner, to be checked); Miri, AddressSanitizer (to be checked) | 2 pm | 1.2 |
+| 1112 | **Bug report with the hit inside**: 813 adds the last hits with file and line, deduped and filtered for privacy, label *memory* | Enforcer logs to developers (Amiga, 1990s, to be checked); Ubuntu Apport (Linux, 2007) | 1 pm | 1.2 |
+| 1113 | **Watchpoints and replay** in the Neo debugger (x86 debug registers, ARM untested), record and replay of one program, KASAN for the Linux driver domain | Intel 80386 debug registers (1985), rr (Mozilla, 2014), KASAN (Linux, 2015), all to be checked | 3 pm | 1.3 |
+| | **Steps 1102 to 1113** | | **17 pm**: 1.0 6.5, 1.1 4.5, 1.2 3, 1.3 3 | |
+
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
 The owner asked on 18 December 2026 while round 6 was coded: a keyboard shortcut for screen pictures that can save to USB or where the user chooses, *"Zameni ekranom sa Dijanom"* for the first window that spoke of the kernel, and *"Lepo je da imamo log off ekran"*. All three are coded (REAL-PC-TEST 4bz).
@@ -816,6 +836,8 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
 **Added on 18 December 2026 (steps 898 to 900, screen pictures by key, Dijana's welcome, log off):** 1.0 grows by **1 pm** to **about 5 564.5 pm**; 1.1 and 1.2 do not change.
+
+**Added on 23 December 2026 (steps 1102 to 1113, Enforcer and Mungwall lessons, [ENFORCER.md](ENFORCER.md)):** 1.0 grows by **6.5 pm** (1102 to 1107), 1.1 by **4.5 pm** (1108 to 1110), 1.2 by **3 pm** (1111, 1112) and 1.3 by **3 pm** (1113). The table above does not include them yet; the percentages barely move.
 
 ## Inspirations → steps
 
