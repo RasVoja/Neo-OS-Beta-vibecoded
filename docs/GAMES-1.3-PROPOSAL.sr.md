@@ -1,6 +1,8 @@
 # Još igara za 1.3 i demoi 2.5D i 3D motora: predlog
 
-[English](GAMES-1.3-PROPOSAL.md) · **Srpski** · Predlog, 23. decembar 2026
+[English](GAMES-1.3-PROPOSAL.md) · **Srpski** · Predlog, 23. decembar 2026 · **Usvojeno istog dana**
+
+> **Usvojeno** (vlasnik, 23. decembar 2026: *„Da, sve, sa demoima motora koji rastu u igre u 1.3”*): svaka stavka ispod je u **1.3**, i Velemajstor i demoi A i B, plus Orbita i Arena 22 kao pune igre. Koraci: demoi A do G = 941 do 947, Velemajstor 948, Fliper Kosmos 949, Školsko zvono 960, Ponoćni poker 961, Blok 70 962, Uskoci 963, Potjera 964, Kolo 965, Preferans i Remi 966, Kalemegdan 967, Dijana i izgubljeni gramofon 968, Trolejbus 28 969, Orbita puna igra 970, Arena 22 puna igra 971. Vidi [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md); tekst ispod je predlog kakav je bio.
 
 Vlasnik je napisao (23. decembar 2026): *„Planirali smo više igara, proveri dokumentaciju i 2.5 - 3D demoe motora kao predlog za pune igre.”* Ova strana je **predlog**: ništa ovde još nema broj koraka. Brojevi dolaze kad vlasnik izabere, od sledećeg slobodnog koraka (danas 950); sačuvani opseg 941 do 949 iz [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) ostaje prazan. Svaki broj rada je **procena** (1 č-m = 160 sati).
 

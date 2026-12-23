@@ -1,6 +1,8 @@
 # More games for 1.3 and 2.5D and 3D engine demos: proposal
 
-**English** · [Srpski](GAMES-1.3-PROPOSAL.sr.md) · Proposal, 23 December 2026
+**English** · [Srpski](GAMES-1.3-PROPOSAL.sr.md) · Proposal, 23 December 2026 · **Adopted the same day**
+
+> **Adopted** (the owner, 23 December 2026: *"Yes all with engine demos growth to games in 1.3"*): every item below is in **1.3**, Grandmaster and demos A and B too, plus Orbit and Arena 22 as full games. Steps: demos A to G = 941 to 947, Grandmaster 948, Cosmos Pinball 949, School Bell 960, Midnight Poker 961, Block 70 962, Uskoks 963, Potjera 964, Kolo 965, Preferans and Remi 966, Kalemegdan 967, Dijana and the Lost Gramophone 968, Trolleybus 28 969, Orbit full game 970, Arena 22 full game 971. See [ROADMAP-1.3.md](ROADMAP-1.3.md); the text below is the proposal as it was.
 
 The owner wrote (23 December 2026): *"We planned more games, check documentation and 2.5 - 3D engine demos as proposal for full games."* This page is a **proposal**: nothing here has a step number yet. Numbers come after the owner picks, starting at the next free step (950 today); the kept range 941 to 949 of [ROADMAP-1.3.md](ROADMAP-1.3.md) stays empty. Every number of work is an **estimate** (1 pm = 160 hours).
 

@@ -63,31 +63,57 @@ Warblade Neo stays out until its licence exists ([GAMES.md](GAMES.md)). Crystal 
 | 937 | **Game tests in CI**: a recorded run is replayed frame by frame (`GAME TEST`), the result must match; the speed budget of step 919 covers the games | deterministic replays (Doom demos, id Software, 1993) | 0.5 pm |
 | 938 | **ARM and touch**: on-screen controls for the touch desk of step 693, builds for the Raspberry Pi 5; untested until an ARM tester reports | Android touch controls (2010s) | 1 pm |
 | 939 | **Shared with the Open Games Pack**: one SDL back end (566), the freeze key, `DOCS:Games/` saves for DeLorean and *How to play* pages (571) serve both the ports and Neo's own games, so nothing is built twice | HaikuPorts (2010s) | 0.5 pm |
-| 940 | **Plan the second batch**: choose the next three genres (proposal: a top-down racer, a rhythm game on Gramophone's beat, a board or card game) and give them steps after 949 | | 0.25 pm |
+| 940 | **Plan the next batch**: the second batch is now steps 948 to 971 (theme 2); this step keeps the list of what players and testers ask for next and gives it steps after 971 | | 0.25 pm |
 | | **Games in all** | | **about 23.25 pm** |
 
-## Kept for what 1.2 cannot hold (steps 941 to 949)
+## Theme 2: engine demos that grow into full games, more games, Orbit and Arena 22 in full (steps 941 to 949 and 960 to 971)
 
-These nine numbers are reserved and empty today. When 1.2 passes the 250 pm line, the next large items move here in this order and take these numbers, each with its own estimate:
+The owner, 23 December 2026, on the proposal [GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md): *"Yes all with engine demos growth to games in 1.3 (inspired by FFE, 21st century gladiator etc.)"*. So every item of the proposal is in 1.3, and every 2.5D or 3D demo comes first and grows into its full game. The kept steps 941 to 949 were used for this; steps 950 to 959 belong to the Amiga menus (PR #280), so the rest continues at 960.
 
-| Order | Item now in 1.2 without a step | About |
-| --- | --- | --- |
-| 1 | Neo Studio, Cut and Broadcast | 20 to 40 pm |
-| 2 | Lite on phones (experimental) | 15 to 30 pm |
-| 3 | Export from Neo Studio to Android and iOS | 10 to 20 pm |
+**Demos first** (each a few minutes of play, in Arcade › Neo games › Demos, with its source as a learning example):
 
-Nothing moves until the owner says so.
+| Step | Demo | Engine | Grows into | Licence | About |
+| --- | --- | --- | --- | --- | --- |
+| 941 | **A. Harbour** (2.5D): an isometric Adriatic harbour, ships, trade by click, day and night | `neo-25dgui.library` (796) | Uskoks (963) | GPL-3.0, CC0 art | 0.75 pm |
+| 942 | **B. Over the mountains** (2.5D): free flight over Tara and Durmitor height maps | Voxel Space in `neo-25dgui.library` | landing on planets in Orbit (970) | GPL-3.0; Copernicus DEM or SRTM height data with credit | 0.75 pm |
+| 943 | **C. Corridor** (2.5D): a raycaster maze with doors and sprites in about 500 lines of Neo BASIC | `neo-game.library` (924) | the lite mode of Block 70 (962), a lesson | GPL-3.0 | 0.5 pm |
+| 944 | **D. Night road** (3D): hills at night, headlights, one chase car, the frame budget on screen | `neo-3dgui.library` (799) | Potjera (964) | GPL-3.0, CC0 models | 1 pm |
+| 945 | **E. Block 70 room** (3D): one level of a Belgrade block of flats | ioquake3 (GPL-2.0) on the SDL back end (566) | Block 70 (962) | GPL-2.0, free textures (LibreQuake, licence to re-check, and CC0) | 1 pm |
+| 946 | **F. Pinball table** (2.5D): one tilted table, real ball physics, the platinum Boing ball | `neo-game.library` + Box2D (MIT) | Cosmos Pinball (949) | GPL-3.0 + MIT | 0.75 pm |
+| 947 | **G. Godot check** (3D): demo D's scene made in Godot to compare speed and work; decides Godot or `neo-3dgui.library` for the big 3D games | Godot 4 (MIT) in the Linux box | a decision for 964, 970, 971 | MIT | 0.5 pm |
+
+The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own engine); 970 and 971 grow them into full games.
+
+**Full games:**
+
+| Step | Game | Genre | From demo | Inspired by | About |
+| --- | --- | --- | --- | --- | --- |
+| 948 | **Grandmaster** (SR *Velemajstor*) | Chess, Stockfish (GPL), 3D board when the desk has 3D | | Battle Chess (Interplay, Amiga, 1988), Chessmaster (1986) | 2 pm |
+| 949 | **Cosmos Pinball** (SR *Fliper Kosmos*) | Pinball, several tables | 946 | Pinball Dreams (Digital Illusions, Amiga, 1992) | 3 pm |
+| 960 | **School Bell** (SR *Školsko zvono*) | School adventure, ZX Spectrum style, questions from Neo School | | Skool Daze (Microsphere, ZX Spectrum, 1984) | 3 pm |
+| 961 | **Midnight Poker** (SR *Ponoćni poker*) | Cards, 18+, adult profile only | | Video poker machines (1970s) | 1.5 pm |
+| 962 | **Block 70** (SR *Blok 70*) | First-person shooter in a Belgrade block, lite raycaster mode for old PCs | 943, 945 | Quake (id Software, 1996), Wolfenstein 3D (1992) | 6 pm |
+| 963 | **Uskoks** (SR *Uskoci*) | Naval adventure, Adriatic, 16th century: trade and sailing first | 941 | Pirates! (MicroProse, 1987) | 8 pm |
+| 964 | **Potjera** (Pursuit) | Combat racer | 944 | Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987) | 14 pm |
+| 965 | **Kolo** | Rhythm game on Gramophone's beat | | Frequency (Harmonix, 2001), StepMania (2001) | 2 pm |
+| 966 | **Preferans and Remi** | Traditional card games, LAN | | KDE card games (Linux, 1990s) | 1.5 pm |
+| 967 | **Kalemegdan** | Tower defence through the fortress's history | | Mindustry (2017), Kingdom Rush (2011) | 2.5 pm |
+| 968 | **Dijana and the Lost Gramophone** (SR *Dijana i izgubljeni gramofon*) | Point-and-click adventure, Neo BASIC adventure kit | | Lucasfilm SCUMM games (1987 onward), ScummVM (2001) | 3 pm |
+| 969 | **Trolleybus 28** (SR *Trolejbus 28*) | 2.5D driving puzzle on a Belgrade line | | Mini Metro (2015), OpenTTD (2004) | 2.5 pm |
+| 970 | **Orbit, the full game** (SR *Orbita*): many star systems from the *Milanković* system on, landing on planets without a loading screen (demo 942), Newtonian flight and combat, missions, factions, trade, the ship *Galeb*; users add systems and ships | Space trading and combat | 804, 942 | Frontier: First Encounters (Frontier Developments, 1995) and its fan engine FFE/JJFFE (not used, it needs the original data), Frontier: Elite II (1993), Elite (1984), Oolite (2004) | 8 pm |
+| 971 | **Arena 22, the full game**: a campaign of days at Ušće in Belgrade in 2126, build and upgrade your fighting robot between days, a story, LAN co-op and duels, mod files | Arena combat | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga and Atari ST, 1991) | 5 pm |
+| | **Theme 2 in all** | | | | **67.25 pm** (demos 5.25, games 62) |
+
+Items moved from 1.2 if 1.2 overflows (Neo Studio, Lite on phones, export to Android and iOS) no longer have kept numbers; they get the next free numbers when the owner says so.
 
 ## Size of 1.3
 
 | Part | About |
 | --- | --- |
-| Games, steps 924 to 940 | 23.25 pm |
-| Kept steps 941 to 949 | 0 today; 45 to 90 pm if all three items above move from 1.2 |
-| **1.3 in all** | **about 23 pm today** (about 0.4 % of 1.0), up to about 113 pm (about 2 %) with the moved items |
+| Theme 1: game tools and the first batch, steps 924 to 940 | 23.25 pm |
+| Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
+| **1.3 in all** | **about 90.5 pm** (about 1.6 % of 1.0); 135.5 to 180.5 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 950.**
-
-**Proposal (23 December 2026), no step numbers yet:** more games (the named games that have no version, five new ones) and 2.5D and 3D engine demos that grow into full games, about 54 pm: [GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md).
+**Next free step number after this page: 972** (950 to 959 are in PR #280).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
