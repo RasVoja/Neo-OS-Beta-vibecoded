@@ -440,10 +440,14 @@ fn run_shell() {
     kprintln!("Restart keys: Shift+Alt+Alt or Ctrl+Alt+Del (soft), left Shift + right Shift + Esc (hard).");
     // Neo DOS may look ports up by name, so the programs it starts can
     // find the display service and open windows.
+    // Said just before Neo DOS starts: once it runs, its banner and prompt
+    // go out on another processor, and a kernel line printed after the
+    // start can land in the middle of the prompt (the USB typing test then
+    // finds the typed text on its own line).
+    #[cfg(target_arch = "x86_64")]
+    start_x86_64::boot_time("the desk and Neo DOS start");
     match process::spawn_elf("neodos", file, caps, true) {
         Ok(id) => {
-            #[cfg(target_arch = "x86_64")]
-            start_x86_64::boot_time("the desk and Neo DOS start");
             let code = process::wait(id);
             kprintln!(
                 "Neo DOS ended (code {}), {} input interrupts.",
