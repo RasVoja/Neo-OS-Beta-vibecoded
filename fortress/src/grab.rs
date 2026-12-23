@@ -244,6 +244,114 @@ fn frame_name(take: u64, frame: u64) -> Vec<u8> {
     s
 }
 
+/// One picture as a 24-bit BMP (Windows, phones and every PC open it).
+fn bmp_picture() -> Option<Vec<u8>> {
+    let src = source()?;
+    let (w, h) = (src.w as u32, src.h as u32);
+    let row = (w * 3).div_ceil(4) * 4;
+    let size = 54 + row * h;
+    let mut out = Vec::with_capacity(size as usize);
+    out.extend_from_slice(b"BM");
+    out.extend_from_slice(&size.to_le_bytes());
+    out.extend_from_slice(&[0, 0, 0, 0]);
+    out.extend_from_slice(&54u32.to_le_bytes());
+    out.extend_from_slice(&40u32.to_le_bytes());
+    out.extend_from_slice(&w.to_le_bytes());
+    out.extend_from_slice(&h.to_le_bytes());
+    out.extend_from_slice(&1u16.to_le_bytes());
+    out.extend_from_slice(&24u16.to_le_bytes());
+    out.extend_from_slice(&[0; 4]);
+    out.extend_from_slice(&(row * h).to_le_bytes());
+    out.extend_from_slice(&2835u32.to_le_bytes());
+    out.extend_from_slice(&2835u32.to_le_bytes());
+    out.extend_from_slice(&[0; 8]);
+    let (px, py, _) = if src.back { crate::pointer::position() } else { (-100, -100, 0) };
+    for y in (0..h).rev() {
+        for x in 0..w {
+            let c = match arrow(x as i64 - px, y as i64 - py) {
+                1 => 0x000000,
+                2 => 0xFFFFFF,
+                _ => src.pixel(x, y),
+            };
+            out.extend_from_slice(&[c as u8, (c >> 8) as u8, (c >> 16) as u8]);
+        }
+        out.resize(out.len() + (row - w * 3) as usize, 0);
+    }
+    Some(out)
+}
+
+/// Where Win+Shift+P and GRAB go when no place is named: 0 TEMP:, 1 DH0:,
+/// 2 USB0:, 3 the first that can be written of USB0:, DH0:, TEMP:
+/// (`GRAB TO`, kept in ENVARC:grabto).
+pub static DEFAULT_TO: AtomicU64 = AtomicU64::new(3);
+
+fn usb_ok() -> bool {
+    matches!(crate::mounts::status(0), Ok((true, _)))
+}
+
+/// The place for a picture taken with no place named.
+pub fn auto_place() -> u64 {
+    match DEFAULT_TO.load(Ordering::Relaxed) {
+        TO_USB if usb_ok() => TO_USB,
+        TO_DISK if crate::virtio_blk::writable() => TO_DISK,
+        TO_TEMP => TO_TEMP,
+        _ if usb_ok() => TO_USB,
+        _ if crate::virtio_blk::writable() => TO_DISK,
+        _ => TO_TEMP,
+    }
+}
+
+/// Takes one picture as `t/grab-NNN.bmp`; returns NNN.
+pub fn grab_bmp(to: u64) -> Result<u64, &'static str> {
+    let data = bmp_picture().ok_or("no screen")?;
+    let n = GRABS.fetch_add(1, Ordering::Relaxed) % 1000 + 1;
+    let mut name = grab_name(n);
+    let len = name.len();
+    name[len - 3..].copy_from_slice(b"bmp");
+    store(to, core::str::from_utf8(&name).unwrap_or("t/grab.bmp"), &data)?;
+    Ok(n)
+}
+
+/// Win+Shift+P (a picture, BMP) and Win+Shift+R (a 60 s take, or its end):
+/// the desk keys of the screen recorder, run in their own thread so the
+/// keyboard never waits. The desk's Dijana says where it went.
+pub fn key(record: bool) {
+    KEY_RECORD.store(record, Ordering::Relaxed);
+    sched::spawn("grab key", key_job);
+}
+
+static KEY_RECORD: AtomicBool = AtomicBool::new(false);
+
+/// What the desk is told (code 0x1B): bits 0-1 the place, 2-3 what
+/// (0 picture, 1 take started, 2 take ended, 3 failed), 8.. the number.
+pub const GRAB_CODE: u64 = 0x1B;
+
+fn key_job() {
+    let to = auto_place();
+    let (what, n) = if KEY_RECORD.load(Ordering::Relaxed) {
+        if RUNNING.load(Ordering::Relaxed) {
+            (2, stop())
+        } else {
+            match start(5, 60, to) {
+                Ok(t) => (1, t),
+                Err(_) => (3, 0),
+            }
+        }
+    } else {
+        match grab_bmp(to) {
+            Ok(n) => (0, n),
+            Err(_) => (3, 0),
+        }
+    };
+    crate::kprintln!(
+        "Screen grab key: {} ({}, number {}).",
+        ["picture", "take started", "take ended", "failed"][what as usize],
+        ["TEMP:", "DH0:t/", "USB0:t/"][to as usize % 3],
+        n
+    );
+    crate::input::desk_message(GRAB_CODE, to | what << 2 | n << 8);
+}
+
 /// Takes one picture into `t/grab-NNN.qoi`; returns NNN.
 pub fn grab(to: u64) -> Result<u64, &'static str> {
     let data = picture().ok_or("no screen")?;
