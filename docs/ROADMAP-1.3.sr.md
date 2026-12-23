@@ -122,6 +122,32 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | 959 | Režim fokusa u programima (Win+Shift+F) | 1 č-m |
 | | **Tema 3 ukupno** | **8 č-m** |
 
+## Tema 4: igre koriste ceo sistem (koraci 1143 do 1158)
+
+Vlasnik, 23. decembar 2026: *„Dodaj plan za naše native igre, i osmisli kako da naše igre što više koriste mogućnosti OS-a.”* Svaka Neo igra je građanin sistema: veze se prave jednom u `neo-game.library` i svaka igra ih dobija. Pune vrste, *Inspirisano* i tabela po igrama su u [GAMES-OS.sr.md](GAMES-OS.sr.md).
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 1143 | Profil sistema za igru (osvežavanje, profil procesora, zvuk za igre, *Ne uznemiravaj*, Traka se sklanja) | 1 č-m |
+| 1144 | Igra na svom ekranu, povlači se dole na Amiga način | 1 č-m |
+| 1145 | Zamrzni, sačuvaj bilo gde, vrati unazad; sejvovi u `DOCS:Games/` za DeLorean i Chronos | 1,5 č-m |
+| 1146 | Svaka igra ima Lux port (na ARexx način), modovi kao skripte, *Pokaži mi* makroi | 1,5 č-m |
+| 1147 | Sadržaj igre kao datatype-ovi, Smart Drop u uređivač nivoa | 1,5 č-m |
+| 1148 | Dijanini saveti i Mozak kao drugari, nikad ne igraju umesto tebe | 1,5 č-m |
+| 1149 | Vidžeti: dnevna zagonetka, *Ti si na potezu*, pauzirana igra na Traci | 1 č-m |
+| 1150 | Muzika kroz Gramofon, medijski tasteri, tvoja muzika vodi igru | 1 č-m |
+| 1151 | Drugi monitor za mapu i inventar, režim za kauč, video zid | 1 č-m |
+| 1152 | Zajedno bez naloga: LAN kroz komšiluk, društvo u Razgovoru, deljenje uz pristanak, *Igraj zajedno na daljinu* | 2 č-m |
+| 1153 | Događaji u Neo DOS-u i BASIC-u (`ON RECORD`), `BLANKER GAME` | 0,5 č-m |
+| 1154 | Kartica dozvole po igri, ograničenje vremena za decu, pravilo *Poštene igre* | 1 č-m |
+| 1155 | Igra prati izgled sistema, pokazivač, kontrast, titlove i jezik | 1 č-m |
+| 1156 | *Kako je ovo napravljeno?*: izvorni kod BASIC igara u IDE-u, lekcija | 1 č-m |
+| 1157 | Medalje, bez mreže, po profilu | 0,5 č-m |
+| 1158 | Oznaka *Neo native* i spisak za autore igara, provera u CI-ju | 0,5 č-m |
+| | **Tema 4 ukupno** | **oko 16 č-m** |
+
+Koraci 1143 do 1150 dolaze sa prvom turom (tema 1), ostali sa punim igrama (tema 2).
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -131,8 +157,9 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
 | Akteri sa komponentama za alate za igre, korak 1142 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), pouke iz Blueprints-a; dodato 23. decembra 2026) | 2 č-m |
-| **1.3 ukupno** | **oko 100,75 č-m** (oko 1,8 % od 1.0); 145,75 do 190,75 č-m ako tri stavke pređu iz 1.2 |
+| Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
+| **1.3 ukupno** | **oko 116,75 č-m** (oko 2,1 % od 1.0); 161,75 do 206,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)).
+**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 još jedan otvoren pull request; posle nje sledeći slobodan broj je **1173**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
