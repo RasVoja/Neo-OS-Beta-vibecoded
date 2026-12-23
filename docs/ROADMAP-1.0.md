@@ -693,6 +693,31 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+### Versions 1.0, 1.1 and 1.2: Neo Anywhere, export of Neo BASIC and visual coding, ideas from Visual Basic, CanDo, AMOS and HyperCard (steps 976 to 990)
+
+The owner decided (23 December 2026): *"Write to roadmap, enable any licensing, we cannot restrict to GPL unless user choice is to be FLOSS."* Documentation only, nothing is coded. Details, sources and the Serbian angle of each idea: [BASIC-EXPORT-PROPOSAL.md](BASIC-EXPORT-PROPOSAL.md). **Neo Anywhere** becomes an OS service for small programs (Neo BASIC, its visual views, DreamCatcher maps, tiles, Kids' room games): one `.neoapp` file with the source, WebAssembly, assets and a manifest, native on NBPOS and exported to the web, Windows, macOS, Linux and phones. **Licence:** the author of an exported program picks any licence; the runtime inside an exported file carries a runtime exception, so GPLv3 is never forced on a program, only used when the author chooses a FLOSS licence. Every step has a GUI entry with graphical output, a Neo DOS command and a Neo BASIC statement.
+
+| Step | Work | Where (GUI, Neo DOS, Neo BASIC) | Inspired by (platform, year) | About | Version |
+| --- | --- | --- | --- | --- | --- |
+| 976 | **`.neoapp` package and Neo Anywhere as an OS service**: manifest, source always inside, *Look inside* (Win+I) | Cabinet right-click › *Make a Neo Anywhere package*, Look inside; `ANYWHERE PACK`, `ANYWHERE RUN`, `ANYWHERE INFO`, `LOOK INSIDE`; `MAKE APP` writes `.neoapp` | Tao VP (1998); RISC OS `!Run` (1988); HyperCard (Apple, 1987) | 2 pm | 1.0 |
+| 977 | **Export wizard "Share outside Neo"**: web as one HTML file, Windows and Linux Player builds, a plain-words list of what will not work outside, licence choice with the runtime exception | Neo BASIC › File › *Share outside Neo*; start menu › Neo BASIC › Share; `MAKE APP FOR "web"` | Hollywood (Amiga, 2002); Decker (2022); AOZ Studio (2019) | 2.5 pm | 1.0 |
+| 978 | **Light Neo Kit for exports**: forms, buttons and the theme drawn on a canvas | Automatic in exports; Settings › Export › Look | RapaGUI (Hollywood); MUI (Amiga, 1993) | 2 pm | 1.1 |
+| 979 | **Property panel, double-click to code, change while paused** | Neo BASIC IDE › View › Properties; `PROPS`, `CONTINUE` | Visual Basic (Microsoft, 1991); HyperCard message box (1987) | 2 pm | 1.0 |
+| 980 | **Pick a command and word completion in two languages** | Neo BASIC › Insert › Command; Settings › Neo BASIC › Completion | CanDo (Inovatronics, Amiga, 1989); IntelliSense (Visual Basic 5, 1997) | 1 pm | 1.0 |
+| 981 | **Levels of use and Easy mode**, tied to the 1.1 profiles | Neo BASIC › View › Level; `LEVEL n` | HyperCard user levels (1987); Easy AMOS (Europress, 1992) | 1 pm | 1.1 |
+| 982 | **Cards, backgrounds, messages that bubble up, plain-word synonyms** (SR and EN) | Stage view › Cards, Background; language | HyperCard and HyperTalk (1987); CanDo (1989) | 2 pm | 1.1 |
+| 983 | **A script port for every Neo BASIC program; the macro recorder writes Neo BASIC** | Automatic; Tools › Watch me; `PORT`, `RECORD MACRO` | CanDo with ARexx (1989); Excel VBA recorder (1993) | 1 pm | 1.0 |
+| 984 | **`neo-blocks.library`**: blocks and event sheet for macros and rules in every program | Quill, Cabinet, Magellan, Startup Editor, DreamCatcher › *Show as blocks*; `BLOCKS "macro"` | Scratch (2007); Blockly (Google, 2012); Apple Shortcuts (2018) | 3 pm | 1.1 |
+| 985 | **Play this map and node scripts** in DreamCatcher | DreamCatcher › Map › *Play this map*, node › Script; `PLAY MAP "Ideas/Quiz"` | HyperCard (1987); AmigaVision (Commodore, 1990) | 2 pm | 1.1 |
+| 986 | **Tile maps in NeoPhoto and the object inspector** | NeoPhoto › Mode › Tile map; freeze panel › Objects; `MAP EDIT`, `OBJECTS` | AMOS TOME and AMOS Professional monitor (Amiga, 1990s) | 1.5 pm | 1.1 |
+| 987 | **Import of old listings**: AMOS and STOS text, QBasic, 8-bit BASICs for learning | Neo BASIC › File › Import listing; `IMPORT` | AOZ Studio AMOS mode (2019); AMOS Professional source (2020) | 2 pm | 1.2 |
+| 988 | **Printed listing with a QR code** that brings the program back in | Neo BASIC › File › Print listing; `LIST TO PRINTER QR` | type-in listings in 1980s magazines (*Računari u vašoj kući*, *Svet kompjutera*) | 0.5 pm | 1.1 |
+| 989 | **Neo Player for Android and iOS** (web app first on iOS) | Share outside Neo › Phone | Hollywood Player for Android (2010s, to be checked) | 3 pm | 1.2 |
+| 990 | **Demo and video** *"Make it in Neo, play it anywhere"*, UNIQUE-FEATURES item 36, browser demo on GitHub Pages, at the next milestone | `docs/html/en/demo/neo-anywhere.html`, `docs/html/sr/demo/neo-svuda.html` | | 0.5 pm | 1.0 |
+| | **In all** | | | **26 pm** (1.0: 9, 1.1: 12, 1.2: 5) | |
+
+Next free step: **991**.
+
 ## Graphical output for every option (check of 18 December 2026)
 
 The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1.2 gives a graphical output with a note on Neo DOS and Neo BASIC, and not Neo DOS alone. This is the result of going through this page and [FEATURES.md](FEATURES.md). No step was renumbered and no step was added; the graphical part listed here is done **inside** the step it belongs to.
@@ -781,12 +806,15 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
 
+**Added on 23 December 2026 (steps 976 to 990, Neo Anywhere and Neo BASIC export, [BASIC-EXPORT-PROPOSAL.md](BASIC-EXPORT-PROPOSAL.md)):** 1.0 grows by **9 pm** (976, 977, 979, 980, 983, 990), 1.1 by **12 pm** (978, 981, 982, 984 to 986, 988) and 1.2 by **5 pm** (987, 989). New sum for 1.0 (estimate): about 5 563.5 + 9 = **about 5 572.5 pm**; the table above does not include them yet.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| Visual Basic, CanDo, AMOS, Easy AMOS, HyperCard, HyperTalk, Decker, AOZ Studio, Tao VP | Windows, Amiga, Mac, web | 1987 to 2022 | 976 to 990 | 6 (1.0, 1.1, 1.2) |
 | Multiple Users, Screen Time, Time Machine, GDPR data portability, Workbench ToolTypes, Siri Suggestions per app | Mac OS 9, iOS, Mac OS X, EU, Amiga | 1985 to 2018 | 895 to 897 | 6 (1.1) |
 | Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, many | 2001 to 2019 | 889 to 893 | 6 (1.1, 1.2) |
 | FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990s to 2023 | 885 to 888 | 5, 6 (1.1) |
