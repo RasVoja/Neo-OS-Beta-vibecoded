@@ -125,6 +125,7 @@ Lajtmotiv (zvanični od 29. novembra 2026): **Lako za oko, lako za ruku, lako za
 - *Bez panike. To je samo operativni sistem.* (Daglas Adams)
 - *Napred u prošlost.* · *Nadograđena nostalgija.* · *Premotaj. Razvij. Ubrzaj.* (podcelina Retrofutura, [docs/RETROFUTURE.sr.md](docs/RETROFUTURE.sr.md))
 - **Retro, ali spreman za budućnost.** · *Retro but future ready.* (usvojeno 16. decembra 2026: izgled i navike klasika na osnovi koja koristi najnovije čipove kad ih ima, a radi i bez njih; plan za napredni hardver: [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md))
+- **Sve najbolje od otvorenog softvera, sa novim idejama.** · *The best of open source, with new ideas.* Kratko: *Otvoren motor, Neo srce.* · *Open engine, Neo heart.* (usvojeno 23. decembra 2026: isporučujemo najbolje slobodne programe sa Neo licem, Neo vezama i novim idejama, a popravke vraćamo; [docs/FLOSS-APPS-PROPOSAL.sr.md](docs/FLOSS-APPS-PROPOSAL.sr.md))
 
 ### Tri parole za promociju
 

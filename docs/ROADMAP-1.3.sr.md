@@ -129,7 +129,8 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | Tema 1: alati za igre i prva tura, koraci 924 do 940 | 23,25 č-m |
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
-| **1.3 ukupno** | **oko 98,5 č-m** (oko 1,8 % od 1.0); 143,5 do 188,5 č-m ako tri stavke pređu iz 1.2 |
+| Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| **1.3 ukupno** | **oko 98,75 č-m** (oko 1,8 % od 1.0); 143,75 do 188,75 č-m ako tri stavke pređu iz 1.2 |
 
 **Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)).
 
