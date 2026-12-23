@@ -156,7 +156,7 @@ Svaki korak prati pravila projekta: stavka u meniju i u Prefs-u, Neo DOS i Neo B
 | 1.3 | 953 do 959 | 8 č-m |
 | **Ukupno** | **950 do 959** | **12 č-m** |
 
-Sledeći slobodan korak posle ovih: **972** (960 do 971 zauzima plan igara).
+Sledeći slobodan korak posle ovih: **1102** (960 do 1101 su rezervisani za druge planove, PR-ovi 284, 286, 287, 289).
 
 ## Inspired by
 
