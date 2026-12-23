@@ -183,3 +183,14 @@ Main se danas završava na koraku **1000**; otvoreni PR-ovi #284, #286 i #287 dr
 ## Izvori
 
 [Premiere Elements 2023, šta je novo (Adobe)](https://helpx.adobe.com/premiere-elements/desktop/using/whats-new-2023.html) · [Shotcut blog (izdanja 26.1 do 26.11)](https://shotcut.org/blog/) · [Shotcut 26.6: HDR](https://shotcut.org/blog/new-release-26.6.25/) · [Shotcut 26.9 (Phoronix)](https://www.phoronix.com/news/Shotcut-26.9) · [Stanje Kdenlive-a 2026](https://planet.kde.org/kdenlive-2026-04-18-state-of-kdenlive-2026/) · [Kdenlive 26.04](https://kdenlive.org/news/releases/26.04.0/) · [Kdenlive 26.12 (Linuxiac)](https://linuxiac.com/kdenlive-26-12-video-editor-adds-automatic-audio-ducking-11-new-effects/) · [DaVinci Resolve (Blackmagic Design)](https://www.blackmagicdesign.com/products/davinciresolve/) · [DaVinci Resolve 20 vodič kroz nove funkcije](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_New_Features_Guide.pdf)
+
+## 11. Ista ideja za ceo OS (23. decembar 2026)
+
+Vlasnik, iste večeri: *„Ugradi Jednostavno (simple, tamna tema), tj. jednostavno-lako mod prikaza, kao princip za sve Neo aplikacije, čak i igre. Takođe i princip da što više koriste mogućnosti OS-a.”* Oba su sada pravila na vrhu [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md):
+
+| Pravilo | Šta | Korak |
+|---|---|---|
+| Jednostavan izgled svuda | svaki Neo program i igra ima taman Jednostavan izgled sa glavnim radnjama napred; jedan prekidač za sistem i po jedan za program; `SIMPLE`, `ENVARC:simple`; u igrama veliki meniji, podrazumevani tasteri, lak nivo | **1102** (`neo-ui.library`, prvo programi stola i Arkada), 1.0, 2 č-m |
+| Pun OS | datatipovi, logička imena, Lux port, Plumber, Vremeplov, Mozak, DreamCatcher, Gramofon, Pločice, Pomoć, Neo DOS i Neo BASIC umesto sopstvenih kopija svakog programa; proverava se pre nego što se korak računa kao završen | bez koraka, svaki korak nosi svoj deo |
+
+Sledeći slobodan korak: **1103**.

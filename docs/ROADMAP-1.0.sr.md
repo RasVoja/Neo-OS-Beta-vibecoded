@@ -12,6 +12,10 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 **Grafički izlaz za svaku opciju** (vlasnik, 18. decembar 2026): svaka opcija i podešavanje u 1.0, 1.1 i 1.2, i u svakom kasnijem apdejtu, ima **grafički izlaz**: prozor, Gramofon, Traku, Dijanu ili stranu u Podešavanjima (Prefs). Korak koji daje samo Neo DOS komandu ili rezultat u komandnoj liniji nije završen. Svaka takva opcija nosi napomenu *isto i iz Neo DOS-a i Neo BASIC-a*, tako da se ista stvar radi sa Stola, iz Neo DOS-a i iz Neo BASIC-a. Koraci koji zasad navode samo komandu nabrojani su u odeljku [Grafički izlaz za svaku opciju](#grafički-izlaz-za-svaku-opciju-provera-od-18-decembra-2026); nijedan korak nije prenumerisan ni dodat.
 
+**Pravilo: Jednostavan izgled u svakom Neo programu, i u igrama** (vlasnik, 23. decembar 2026: *„Ugradi Jednostavno (simple, tamna tema), tj. jednostavno-lako mod prikaza, kao princip za sve Neo aplikacije, čak i igre.”*). Svaki Neo program i svaka Neo igra ima **Jednostavan izgled** (EN *Simple*), istu ideju kao NeoFilm Jednostavno (koraci 1092 do 1101): mirna **tamna tema**, nekoliko velikih radnji programa napred, ostalo na jedan klik pod *Još* ili na nivou *Stručno*, ništa se ne oduzima. Jedan prekidač za ceo sistem *Podešavanja › Izgled › Jednostavan izgled* (podrazumevano uključen za novog korisnika i uvek u Dečjoj sobi) i isti prekidač po programu u njegovom uglu podešavanja i u padajućem meniju *Prikaz › Jednostavan izgled*; Neo DOS `SIMPLE ON | OFF [program]`, Neo BASIC `SIMPLE`; čuva se po profilu u `ENVARC:simple`. U igrama Jednostavno znači veliki meniji, podrazumevani tasteri (strelice ili W A S D, Space, Ctrl, Esc ili P, nikad Z ili Y), lak nivo težine i pomoć na ekranu. Programi iz Linux kutije ga dobijaju gde njihov toolkit dozvoljava (Qt i GTK stilovi, koraci 723 do 728 i 750). Pravi se jednom u `neo-ui.library` (korak 1102); svaki novi korak programa ili igre donosi svoj Jednostavan izgled.
+
+**Pravilo: Neo programi koriste što više mogućnosti OS-a** (vlasnik, 23. decembar 2026). Svaki program, naš ili preuzet iz slobodnog softvera, i svaka igra koristi usluge OS-a umesto svojih kopija: datatipove za fajlove, logička imena (`WORK:`, `FONTS:`, `LIBS:`), Lux port i `neo-bridge.library`, Plumber i Smart Drop, snimke Vremeplova, Mozak i DreamCatcher, Gramofon za zvuk i muziku, Pločice i režim vidžeta, Pomoć i Neo Vodič, izveštaj Grim Reaper-a, Neo DOS i Neo BASIC, pravilo grafičkog izlaza iznad. Korak se proverava prema ovom spisku pre nego što se računa kao završen. Pravilo ne dodaje korake: svaki korak nosi svoj deo (FLOSS programi: koraci 1080 do 1091).
+
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 **Parola za ceo put** (usvojena 18. decembra 2026): *OS koji raste sa tobom.* Raste sa čovekom (dečji, običan i pro profil u 1.1, Mozak, programi koji dobijaju nove režime) i sa računarom (od Raspberry Pi 5 ili starijeg PC-ja do radne stanice). Ne dodaje korake i ne menja procenu.
@@ -760,7 +764,7 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
-### Verzije 1.0, 1.1 i 1.3: NeoFilm Jednostavno i NeoFilm Pro (koraci 1092 do 1101)
+### Verzije 1.0, 1.1 i 1.3: NeoFilm Jednostavno i NeoFilm Pro, i Jednostavan izgled svuda (koraci 1092 do 1102)
 
 Vlasnik je odlučio (23. decembra 2026): *„Jedan video program sa nivoima, a u Podešavanjima tamni editor u stilu Elements-a uključen ili isključen. Umesto Elements neka se zove Simple. Pro mod NeoFilm Pro. Rezerviši korake."* Samo dokumentacija, ništa nije kodirano ([VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)). NeoFilm ostaje jedini video program. U 1.0 radi na **Shotcut-u** sa **Jednostavnim izgledom** (taman, Premiere Elements 2023 kao uzor) i nivoima **Brzo, Vođeno, Stručno**; **Kdenlive** se vraća u 1.3 kao **NeoFilm Pro**, na istom MLT motoru. VideoCraft ostaje konvertor. Šta se menja u ranijim koracima: Kdenlive deo koraka 727 (oko 0,3 č-m) i Kdenlive delovi koraka 847 i 848 prelaze u 1100; 286 do 291 ostaju (isti FFmpeg i MLT, sada ispod Shotcut-a); Lak režim 1081 i NeoFilm sa DreamCatcher-om 1084 (PR #287) u 1.1 važe za Shotcut.
 
@@ -776,7 +780,8 @@ Vlasnik je odlučio (23. decembra 2026): *„Jedan video program sa nivoima, a u
 | 1099 | **Otvori u NeoFilm Pro**: OpenTimelineIO most Shotcut → Kdenlive, i nazad gde može | NeoFilm › Fajl › Otvori u NeoFilm Pro; `FILM LEVEL PRO` | OpenTimelineIO (Pixar, 2017) | 2 č-m | 1.3 |
 | 1100 | **NeoFilm Pro = Kdenlive**: Kdenlive delovi koraka 727, 847 i 848 prelaze ovde; Neo tamna tema za Kdenlive; više kamera, maske, prepoznavanje scena | Start › Video › NeoFilm (nivo Pro) | Kdenlive (KDE, 2002) | 3 č-m (plus premešteni Kdenlive posao) | 1.3 |
 | 1101 | **Provera u 1.3**, uz 1091: zadržati Shotcut i Kdenlive, ili jedan Neo Kit prozor nad MLT-om | — | — | 0,25 č-m | 1.3 |
-| | **Ukupno** | | | **1.0: 6,5 č-m; 1.1: 7 č-m; 1.3: 5,25 č-m** | |
+| 1102 | **Jednostavan izgled za svaki Neo program i igru** (pravilo na vrhu ove strane): režim Jednostavno u `neo-ui.library` (tamna tema, velike glavne radnje, *Još*, nivo Stručno), prekidač za sistem i po programu, `SIMPLE`, `ENVARC:simple`; prvo na programima stola (Ormar, Pero, Gramofon, Album, Podešavanja) i Arkadi; kasniji programi i igre ga donose u svojim koracima | Podešavanja › Izgled › Jednostavan izgled; Prikaz › Jednostavan izgled u svakom programu; `SIMPLE ON/OFF` | Premiere Elements Quick view (Adobe, 2010-te); Puma Phone (2010); KDE Plasma jednostavna podešavanja (2020-te) | 2 č-m | 1.0 |
+| | **Ukupno** | | | **1.0: 8,5 č-m (sa 1102); 1.1: 7 č-m; 1.3: 5,25 č-m** | |
 
 ### Verzije 1.0, 1.2 i 1.3: meniji iz Amiga sveta (koraci 950 do 959)
 
@@ -904,7 +909,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Dodato 23. decembra 2026 (koraci 972 do 975, internet sa telefona):** 1.2 raste za **1,75 č-m** (972: 0,75, 973: 0,5, 974: 0,25, 975: 0,25). U main-u je danas 1.2 oko 168,5 do 233,5 č-m (tabela plus dodaci za 1.2 nabrojani ispod nje), pa sa ovim koracima **oko 170,25 do 235,25 č-m**; računato sa otvorenim pull request-ovima iste nedelje (#275 još primena Mozga: +7, #280 meniji 950 i 951: +3,25), **oko 180 do 250 č-m**, tačno na granici od 250 č-m iz plana za 1.3 (PR #279). 1.0 i 1.1 se ne menjaju; hotspot telefona ne traži korak (625, 626). Sledeći slobodan korak: 976.
 
-**Dodato 23. decembra 2026. (koraci 1092 do 1101, NeoFilm Jednostavno i NeoFilm Pro, [VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)):** 1.0 raste za **oko 6,2 č-m** (1092, 1093, deo koraka 1094 za 1.0, 1096, 1097: 6,5, minus oko 0,3 č-m Kdenlive posla u 727 koji prelazi u 1.3), 1.1 za **7 č-m** (ostatak 1094, 1095, 1098), a 1.3 za **oko 5,25 č-m** (1099 do 1101) plus premešteni Kdenlive posao. Tabela iznad ih još ne uključuje.
+**Dodato 23. decembra 2026. (koraci 1092 do 1101, NeoFilm Jednostavno i NeoFilm Pro, [VIDEO-SIMPLE-PROPOSAL.sr.md](VIDEO-SIMPLE-PROPOSAL.sr.md)):** 1.0 raste za **oko 8,2 č-m** (1102 Jednostavan izgled za svaki program: 2; 1092, 1093, deo koraka 1094 za 1.0, 1096, 1097: 6,5, minus oko 0,3 č-m Kdenlive posla u 727 koji prelazi u 1.3), 1.1 za **7 č-m** (ostatak 1094, 1095, 1098), a 1.3 za **oko 5,25 č-m** (1099 do 1101) plus premešteni Kdenlive posao. Tabela iznad ih još ne uključuje.
 
 ## Inspiracije → koraci
 

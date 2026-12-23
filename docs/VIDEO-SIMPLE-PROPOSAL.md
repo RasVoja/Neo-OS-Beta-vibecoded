@@ -183,3 +183,14 @@ Main ends at step **1000** today; open PRs #284, #286 and #287 hold 1001 to 1091
 ## Sources
 
 [Premiere Elements 2023, what's new (Adobe)](https://helpx.adobe.com/premiere-elements/desktop/using/whats-new-2023.html) · [Shotcut blog (releases 26.1 to 26.11)](https://shotcut.org/blog/) · [Shotcut 26.6: HDR](https://shotcut.org/blog/new-release-26.6.25/) · [Shotcut 26.9 (Phoronix)](https://www.phoronix.com/news/Shotcut-26.9) · [State of Kdenlive 2026](https://planet.kde.org/kdenlive-2026-04-18-state-of-kdenlive-2026/) · [Kdenlive 26.04](https://kdenlive.org/news/releases/26.04.0/) · [Kdenlive 26.12 (Linuxiac)](https://linuxiac.com/kdenlive-26-12-video-editor-adds-automatic-audio-ducking-11-new-effects/) · [DaVinci Resolve (Blackmagic Design)](https://www.blackmagicdesign.com/products/davinciresolve/) · [DaVinci Resolve 20 New Features Guide](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_New_Features_Guide.pdf)
+
+## 11. The same idea for the whole OS (23 December 2026)
+
+The owner, the same evening: *"Build the Simple look, the easy mode, as a principle for all Neo programs, even games, and the principle that they use the OS's features as much as they can."* Both are now rules at the top of [ROADMAP-1.0.md](ROADMAP-1.0.md):
+
+| Rule | What | Step |
+|---|---|---|
+| Simple look everywhere | every Neo program and game has a dark Simple look with the main actions in front; one system switch plus one per program; `SIMPLE`, `ENVARC:simple`; in games big menus, default keys, easy level | **1102** (`neo-ui.library`, desk programs and Arcade first), 1.0, 2 pm |
+| Use the OS fully | datatypes, logical names, Lux port, Plumber, Time Traveller, Brain, DreamCatcher, Gramophone, Tiles, Help, Neo DOS and Neo BASIC instead of each program's own copies; checked before a step counts as done | no step, every step carries its part |
+
+Next free step: **1103**.
