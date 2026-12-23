@@ -4,7 +4,17 @@
 
 Vlasnik je pitao (23. decembra 2026): Gramofon, Pero (Quill) i DreamCatcher su praktično jedini Neo programi koji koriste sve što OS može. Kako slobodni (FLOSS) programi za foto i video koje preuzimamo da postanu upotrebljiviji, lakši od originala i da koriste pune mogućnosti OS-a? Koliko je to dodatnog posla, može li deo da ode upstream kao doprinos a da nama da početnu prednost, i koliko lako dugoročno možemo da vučemo njihove apdejte? Da li od 1.3 da razvijamo svoje zamene ili da zadržimo princip *sve najbolje od otvorenog softvera, sa novim idejama*? I da li je Neo GUI za LibreOffice već upisan?
 
-**Samo predlog. Ništa ovde nije kodirano i ništa još nema broj koraka.** Stavke imaju radne oznake **FA-1 do FA-12**; brojevi se daju od sledećeg slobodnog koraka u `main` tek kad vlasnik kaže da. Svaka količina rada je **procena** (1 č-m = 160 sati).
+**Usvojeno 23. decembra 2026.** Vlasnik: *„Zadržati princip. Izmeniti da je Pero native aplikacija ali kodirati da već u 1.0 ima docx i odt podršku. Upisati NeoGUI za Libre Office. I Neo lice. Prihvatam sve navedeno, ubaci u korake.”* Samo dokumentacija, ništa nije kodirano. Svaka količina rada je **procena** (1 č-m = 160 sati). Radne oznake sada imaju korake u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md):
+
+| Oznaka | Korak | Verzija |
+| --- | --- | --- |
+| FA-1 do FA-10 | 1080 do 1089 | 1.1 |
+| FA-11 Neo lice za LibreOffice | 1090 | 1.1 |
+| FA-12 provera „zadrži ili zameni” | 1091 | 1.3 |
+| Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a: Abakus, Platno, Pozornica, Arhiva) | 1026 (otvoreni PR #284) | 1.1 |
+| Pero DOCX, ODT, RTF (polovina 766 za Pero) | 766, prešao u 1.0 | 1.0 |
+
+Odluke O1 do O5 dole: sve **da**, kako je predloženo; O3 promenjena: Neo GUI za LibreOffice se takođe upisuje, ne ostavlja za kasnije.
 
 "MindCatcher" iz pitanja čitamo kao **DreamCatcher** (sa Mozgom); program MindCatcher ne postoji u dokumentaciji.
 

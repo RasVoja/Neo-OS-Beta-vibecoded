@@ -4,7 +4,17 @@
 
 The owner asked (23 December 2026): Gramophone, Quill and DreamCatcher are practically the only Neo programs that use everything the OS can do. How can the free (FLOSS) photo and video programs we take in become more useful, easier than the originals and able to use the full OS? How much extra work is that, can part of it go back upstream as a contribution while giving us a head start, and how easily can we keep pulling their updates in the long run? Should we build our own replacements from 1.3, or keep the principle *the best of open source, with new ideas*? And is a Neo GUI for LibreOffice already in the plan?
 
-**Proposal only. Nothing here is coded and nothing here has a step number yet.** Items carry working ids **FA-1 to FA-12**; numbers are given from the next free step on `main` only after the owner says yes. Every number of work is an **estimate** (1 pm = 160 hours).
+**Adopted on 23 December 2026.** The owner: *"Keep the principle. Quill is a native program, coded so that it already has DOCX and ODT in 1.0. Write in the Neo GUI for LibreOffice. And the Neo face. I accept everything listed, put it into steps."* Docs only, nothing is coded. Every number of work is an **estimate** (1 pm = 160 hours). The working ids now have steps in [ROADMAP-1.0.md](ROADMAP-1.0.md):
+
+| Id | Step | Version |
+| --- | --- | --- |
+| FA-1 to FA-10 | 1080 to 1089 | 1.1 |
+| FA-11 Neo face for LibreOffice | 1090 | 1.1 |
+| FA-12 check "keep or replace" | 1091 | 1.3 |
+| Neo GUI for LibreOffice (native office over LibreOfficeKit: Abacus, Canvas, Stage, Archive) | 1026 (open PR #284) | 1.1 |
+| Quill DOCX, ODT, RTF (Quill half of 766) | 766, moved to 1.0 | 1.0 |
+
+Decisions D1 to D5 below: all **yes**, as proposed; D3 changed: the Neo GUI for LibreOffice is written in too, not left for later.
 
 "MindCatcher" in the question is read as **DreamCatcher** (with the Brain); there is no program called MindCatcher in the docs.
 

@@ -112,7 +112,8 @@ Items moved from 1.2 if 1.2 overflows (Neo Studio, Lite on phones, export to And
 | --- | --- |
 | Theme 1: game tools and the first batch, steps 924 to 940 | 23.25 pm |
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
-| **1.3 in all** | **about 90.5 pm** (about 1.6 % of 1.0); 135.5 to 180.5 pm if the three items move from 1.2 |
+| Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
+| **1.3 in all** | **about 90.75 pm** (about 1.6 % of 1.0); 135.75 to 180.75 pm if the three items move from 1.2 |
 
 **Next free step number after this page: 972** (950 to 959 are in PR #280).
 
