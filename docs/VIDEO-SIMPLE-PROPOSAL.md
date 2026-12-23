@@ -169,15 +169,15 @@ Main ends at step **1000** today; open PRs #284, #286 and #287 hold 1001 to 1091
 
 **In all:** 1.0 about **6.5 pm** (V1, V2, V3 first part, V5, V6), 1.1 about **7 pm** (V3 rest, V4, V7), 1.3 about **5.25 pm** (V8 to V10). The Kdenlive part of 727 (about 0.3 pm) leaves 1.0 for 1.3.
 
-## 10. Decisions for the owner
+## 10. Decisions (all made by the owner on 23 December 2026)
 
 | # | Question | Proposal |
 |---|---|---|
 | D1 | Name of the pro mode (VideoCraft is the converter today) | **Decided by the owner (23 December 2026): NeoFilm Pro**; VideoCraft stays the converter |
 | D2 | Public name of the simple editor | **Decided by the owner (23 December 2026): Simple** (*NeoFilm Simple*, SR *NeoFilm Jednostavno*), not *Elements* |
-| D3 | Kdenlive to 1.3 and Shotcut with the Simple look in 1.0 | **Yes** |
-| D4 | Option B (small Shotcut patches, offered upstream) or A only (no patches) | **B** |
-| D5 | Default level for a new user | **Quick**; Kids' Room always Quick or Guided |
+| D3 | Kdenlive to 1.3 and Shotcut with the Simple look in 1.0 | **Decided by the owner (23 December 2026): yes**, NeoFilm Pro (Kdenlive) in 1.3 |
+| D4 | Option B (small Shotcut patches, offered upstream) or A only (no patches) | **Decided by the owner (23 December 2026): B**, all the Shotcut patches accepted |
+| D5 | Default level for a new user | **Decided by the owner (23 December 2026): Quick**; Kids' Room always Quick or Guided |
 | D6 | Simple look as a switch | **Decided by the owner (23 December 2026)**: one video program with levels, and the dark Simple editor on or off in Settings |
 
 ## Sources

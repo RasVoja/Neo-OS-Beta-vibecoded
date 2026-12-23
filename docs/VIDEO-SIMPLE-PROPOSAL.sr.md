@@ -169,15 +169,15 @@ Main se danas završava na koraku **1000**; otvoreni PR-ovi #284, #286 i #287 dr
 
 **Ukupno:** 1.0 oko **6,5 č-m** (V1, V2, prvi deo V3, V5, V6), 1.1 oko **7 č-m** (ostatak V3, V4, V7), 1.3 oko **5,25 č-m** (V8 do V10). Kdenlive deo koraka 727 (oko 0,3 č-m) izlazi iz 1.0 u 1.3.
 
-## 10. Odluke za vlasnika
+## 10. Odluke (sve doneo vlasnik 23. decembra 2026)
 
 | # | Pitanje | Predlog |
 |---|---|---|
 | D1 | Ime pro moda (VideoCraft je danas konvertor) | **Odlučio vlasnik (23. decembar 2026): NeoFilm Pro**; VideoCraft ostaje konvertor |
 | D2 | Javno ime jednostavnog editora | **Odlučio vlasnik (23. decembar 2026): Simple / Jednostavno** (*NeoFilm Jednostavno*, EN *NeoFilm Simple*), ne *Elements* |
-| D3 | Kdenlive u 1.3 i Shotcut sa Jednostavnim izgledom u 1.0 | **Da** |
-| D4 | Opcija B (male zakrpe za Shotcut, ponuđene autorima) ili samo A (bez zakrpa) | **B** |
-| D5 | Podrazumevani nivo za novog korisnika | **Brzo**; Dečja soba uvek Brzo ili Vođeno |
+| D3 | Kdenlive u 1.3 i Shotcut sa Jednostavnim izgledom u 1.0 | **Odlučio vlasnik (23. decembar 2026): da**, NeoFilm Pro (Kdenlive) u 1.3 |
+| D4 | Opcija B (male zakrpe za Shotcut, ponuđene autorima) ili samo A (bez zakrpa) | **Odlučio vlasnik (23. decembar 2026): B**, sve zakrpe za Shotcut prihvaćene |
+| D5 | Podrazumevani nivo za novog korisnika | **Odlučio vlasnik (23. decembar 2026): Brzo**; Dečja soba uvek Brzo ili Vođeno |
 | D6 | Jednostavan izgled kao prekidač | **Odlučio vlasnik (23. decembar 2026)**: jedan video program sa nivoima, a tamni Jednostavan editor uključen ili isključen u Podešavanjima |
 
 ## Izvori
