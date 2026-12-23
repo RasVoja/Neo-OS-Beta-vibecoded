@@ -889,19 +889,23 @@ pub fn listing() -> String {
                 let _ = writeln!(text, "Sound: the HD Audio controller is not usable: {}.", e);
             }
             None => {
-                let _ = writeln!(text, "Sound: no HD Audio controller found (USB sound comes later).");
+                let _ = writeln!(
+                    text,
+                    "Sound: no HD Audio controller found (USB sound: SOUND shows a USB card when there is one)."
+                );
             }
         },
     }
     text += &OTHERS.lock();
     #[cfg(target_arch = "x86_64")]
     {
+        text += &crate::usbaudio::listing();
         let usb = crate::usb::AUDIO_SEEN.load(Ordering::Relaxed);
-        if usb != 0 && SOUND.lock().as_ref().is_none_or(|h| !h.has_out()) {
+        if usb != 0 && SOUND.lock().as_ref().is_none_or(|h| !h.has_out()) && !crate::usbaudio::ready() {
             let _ = writeln!(
                 text,
                 "Sound: this PC's sound chip is on USB ({:04x}:{:04x}, USB Audio Class), as on ASRock's TRX40 and WRX80 Creator boards: \
-                 the HD Audio controller has no codec behind it. Neo's USB sound driver is step 689 (not done yet).",
+                 the HD Audio controller has no codec behind it. Neo's USB sound driver (step 689) could not start it; the line above says why.",
                 usb >> 16,
                 usb & 0xFFFF
             );
@@ -979,6 +983,19 @@ impl Tune {
             Tune::Truba => "Played the truba: G, then D (0.38 s).\n",
         }
     }
+}
+
+/// A tune as 16-bit mono samples at `rate` (for USB sound, step 689).
+#[cfg(target_arch = "x86_64")]
+fn tune_pcm(tune: Tune, rate: usize) -> alloc::vec::Vec<i16> {
+    let mut out = alloc::vec::Vec::new();
+    for &n in tune.notes() {
+        let len = rate * n.ms as usize / 1000;
+        for i in 0..len {
+            out.push(sample(n, i, len, rate).clamp(-32768, 32767) as i16);
+        }
+    }
+    out
 }
 
 /// Sample `i` of a note `len` samples long.
@@ -1060,6 +1077,21 @@ pub fn play(tune: Tune) -> String {
         return String::from("Sound: busy playing.\n");
     }
     let taken = SOUND.lock().take();
+    #[cfg(target_arch = "x86_64")]
+    if taken.as_ref().is_none_or(|h| !h.has_out()) && crate::usbaudio::ready() {
+        // Step 689: the sound chip is on USB.
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let pcm = tune_pcm(tune, CLIP_RATE);
+        let said = crate::usbaudio::play(&pcm, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return if said.starts_with("Played") {
+            alloc::format!("{} (USB sound)\n", tune.said().trim_end())
+        } else {
+            said
+        };
+    }
     let Some(mut h) = taken else {
         PLAYING.store(false, Ordering::Release);
         return String::from("Sound: nothing to play on (SOUND tells why).\n");
@@ -1089,6 +1121,15 @@ pub fn play_clip(clip: &[i16]) -> String {
         return String::from("Sound: busy playing.\n");
     }
     let taken = SOUND.lock().take();
+    #[cfg(target_arch = "x86_64")]
+    if taken.as_ref().is_none_or(|h| !h.has_out()) && crate::usbaudio::ready() {
+        if let Some(h) = taken {
+            *SOUND.lock() = Some(h);
+        }
+        let said = crate::usbaudio::play(clip, CLIP_RATE as u32, SIDE.load(Ordering::Relaxed));
+        PLAYING.store(false, Ordering::Release);
+        return said;
+    }
     let Some(mut h) = taken else {
         PLAYING.store(false, Ordering::Release);
         return String::from("Sound: nothing to play on (SOUND tells why).\n");

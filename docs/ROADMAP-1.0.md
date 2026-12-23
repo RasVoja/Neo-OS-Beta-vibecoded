@@ -716,6 +716,18 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
+
+The owner asked on 18 December 2026 while round 6 was coded: a keyboard shortcut for screen pictures that can save to USB or where the user chooses, *"Zameni ekranom sa Dijanom"* for the first window that spoke of the kernel, and *"Lepo je da imamo log off ekran"*. All three are coded (REAL-PC-TEST 4bz).
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 898 | **Screen pictures by key**: Win+Shift+P a picture (BMP that Windows opens), Win+Shift+R starts and stops a recording; `GRAB TO TEMP|DH0|USB0|AUTO` keeps where they go (ENVARC:grabto, AUTO = the stick first); Dijana says where the file went | Print Screen (IBM PC, 1981); Win+Shift+S (Windows 10, 2018); Shift+Cmd+5 (macOS Mojave, 2018) | 0.5 pm | coded 18 December 2026 |
+| 899 | **Dijana's welcome**: two seconds at the desk's start and after the lock opens, by the hour (*Dobro jutro*, *Dobar dan*, *Dobro veče*); the first window says hello with the keys to start (no more words about who drew it); `GOODBYE OFF` turns it off too | Windows XP Welcome screen (Microsoft, 2001); the Workbench welcome of Kickstart 1.x (Commodore, 1985) | 0.25 pm | coded 18 December 2026 |
+| 900 | **Log off**: Neo menu › *Log off…* and Neo DOS `LOGOFF` (SR `ODJAVA`): the log off screen with Dijana, then the lock screen; programs and files stay (one user until profiles in 1.1) | Log Off in the Windows 95 Start menu (Microsoft, 1995); At Ease log out (Apple, 1992) | 0.25 pm | coded 18 December 2026 |
+| | **Steps 898 to 900** | | **1 pm**, all 1.0 | |
+
+Coded in the same round (first parts unless said): 689 USB sound (USB Audio Class 1 and 2 on xHCI), 691 second part (TESTER GO, notes, TXT and MD to USB0:), 274 redirection and pipes (`>`, `>>`, `NIL:`, `PIPE:`, `|`), 218 Clips, 215 disc images as `CD0:`, 578 `CALENDAR` with Serbia's holidays and the Orthodox Easter, 579 `ENERGY` (RAPL), 577 `OFFLINE`, 759 `SPELL`, 761 `SHEET`, 258, 260, 263, 264, 265 in Neo BASIC, 503 the Minimum entry on an installed disk, 235 start script times.
 ## Graphical output for every option (check of 18 December 2026)
 
 The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1.2 gives a graphical output with a note on Neo DOS and Neo BASIC, and not Neo DOS alone. This is the result of going through this page and [FEATURES.md](FEATURES.md). No step was renumbered and no step was added; the graphical part listed here is done **inside** the step it belongs to.
@@ -803,6 +815,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 | | **Moved into 1.0** | | | **21.5 pm** |
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
+**Added on 18 December 2026 (steps 898 to 900, screen pictures by key, Dijana's welcome, log off):** 1.0 grows by **1 pm** to **about 5 564.5 pm**; 1.1 and 1.2 do not change.
 
 ## Inspirations → steps
 
