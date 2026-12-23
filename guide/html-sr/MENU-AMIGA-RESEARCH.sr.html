@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Meniji iz Amiga sveta: istraživanje za Neo menije</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<p class="guide-nav"><a href="index.html">Neo Boing Platinum OS: korisnički vodič</a></p>
+<h1 id="meniji-iz-amiga-sveta-istraživanje-za-neo-menije">Meniji iz
+Amiga sveta: istraživanje za Neo menije</h1>
+<p><a href="../html-en/MENU-AMIGA-RESEARCH.html">English</a> ·
+<strong>Srpski</strong> · Istraživanje, 23. decembar 2026; koraci 950 do
+959 dodati istog dana posle vlasnikovog odgovora (odeljak 5). Samo docs,
+kod nije menjan.</p>
+<p>Vlasnik (23. decembar 2026): <em>"user dopune menija nisu loša ideja,
+vidi amiga magic menu 2.x i 3.x github aminet, preuzmi shadow, custom i
+pop up menus i sve što ima smisla, čitaj readme i github kod. Vidi
+VisualPrefs i NewIcons."</em></p>
+<p>NBPOS već ima meni na desni klik (korak 613, prvi deo urađen) i traku
+menija gore (korak 614, prvi deo urađen); oba crta
+<code>user/display</code>. Sve ispod bi raslo na ta dva, plus Prefs
+(korak 699) i <code>neo-ui.library</code> (korak 696), po pravilu
+"dopuni program pre nego što dodaš novi" i pravilu modularnosti (deljeni
+kod u <code>LIBS:</code>, podešavanja u <code>ENVARC:</code>).</p>
+<h2 id="1-šta-je-pročitano">1. Šta je pročitano</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Program</th>
+<th>Pročitana verzija</th>
+<th>Autori</th>
+<th>Licenca</th>
+<th>Izvor</th>
+<th>Pročitano</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MagicMenu 2.x</strong></td>
+<td>2.35 (20. mart 2002, poslednja 2.x)</td>
+<td>Martin Korndörfer, Olaf Barthel, Stephan Rupprecht, Jens
+Langner</td>
+<td><strong>GPL-2.0-or-later</strong> (otvoren 1. juna 2009)</td>
+<td><a
+href="https://github.com/jens-maus/magicmenu">github.com/jens-maus/magicmenu</a>,
+<a href="https://aminet.net/package/util/wb/MagicMenu_2.35">Aminet
+util/wb/MagicMenu_2.35</a>, <a
+href="https://sourceforge.net/projects/magicmenu/">SourceForge</a></td>
+<td><code>COPYING</code>, <code>src/prefs.h</code>,
+<code>docu/MagicMenu.guide</code> (sve strane podešavanja),
+<code>ChangeLog</code></td>
+</tr>
+<tr class="even">
+<td><strong>MagicMenu 3.x</strong></td>
+<td>3.0 (22. jul 2026), 3.1 (15. avgust 2026)</td>
+<td>isti, plus Jan Zahurancik (AmiKit)</td>
+<td><strong>GPL-2.0-or-later</strong></td>
+<td><a
+href="https://github.com/AmiKit/MagicMenu">github.com/AmiKit/MagicMenu</a>,
+<a href="http://generic.aminet.net/package/util/wb/MagicMenu_3.1">Aminet
+util/wb/MagicMenu_3.1</a>, <a
+href="https://www.amiga-news.de/en/news/AN-2026-08-00086-EN.html">amiga-news.de</a></td>
+<td><code>LICENSE</code>, <code>README.md</code></td>
+</tr>
+<tr class="odd">
+<td><strong>popupmenu.library</strong> (iskačući meniji)</td>
+<td>10.11 (2026, amigazen project); 10.10 od autora</td>
+<td>Henrik Isaksson (1996-2002), amigazen project</td>
+<td><strong>BSD-2-Clause</strong> (autor je dozvolio "bilo koju licencu"
+kad je dao izvor AROS-u)</td>
+<td><a
+href="https://github.com/amigazen/popupmenu.library">github.com/amigazen/popupmenu.library</a>;
+i u AROS-u <code>workbench/libs/popupmenu</code></td>
+<td><code>LICENSE.md</code>, <code>README.md</code>,
+<code>CHANGELOG.md</code>, <code>PM_</code> oznake u
+<code>SDK/</code></td>
+</tr>
+<tr class="even">
+<td><strong>ToolsMenu</strong> (sopstvene stavke korisnika)</td>
+<td>1.11.4 (27. septembar 2024)</td>
+<td>Kim Fastrup Larsen</td>
+<td>nije navedena na Aminet-u</td>
+<td>ceo izvor u arhivi</td>
+<td><a href="https://se.aminet.net/util/cdity/ToolsMenu.readme">Aminet
+readme</a></td>
+</tr>
+<tr class="odd">
+<td><strong>MyMenu</strong></td>
+<td>1.0 (8. mart 1998)</td>
+<td>Ralf Stecher</td>
+<td>nije navedena</td>
+<td>izvor u arhivi</td>
+<td><a
+href="https://mos.aminet.net/package/util/wb/MyMenu">Aminet</a></td>
+</tr>
+<tr class="even">
+<td><strong>WBMenuEditor</strong> (uređivač za MenuTools u AmigaOS
+3.2)</td>
+<td>1.0</td>
+<td>C.R.A.N.E (TecniMan)</td>
+<td>nije navedena</td>
+<td>JavaScript izvor u arhivi</td>
+<td><a href="https://aminet.net/util/wb/WBMenuEditorV1.0.readme">Aminet
+readme</a></td>
+</tr>
+<tr class="odd">
+<td><strong>UserMenus</strong></td>
+<td>1.01 (19. februar 2023)</td>
+<td>Nathan Hesterman</td>
+<td>nije navedena</td>
+<td>bez izvora</td>
+<td><a
+href="https://pup.aminet.net/package/util/wb/UserMenus">Aminet</a></td>
+</tr>
+<tr class="even">
+<td><strong>NewIcons</strong></td>
+<td>4.6 (23. jun 1999)</td>
+<td>Nicola Salmoria (prvi), Eric Sauvageau, Phil Vedovatti</td>
+<td>"potpuno besplatno", bez formalne licence</td>
+<td>samo izvor DefIcons podešavanja i ShowNI</td>
+<td><a href="https://aminet.net/package/util/wb/NewIcons46">Aminet
+util/wb/NewIcons46</a></td>
+</tr>
+<tr class="odd">
+<td><strong>VisualPrefs</strong></td>
+<td>1.5k (20. oktobar 2001)</td>
+<td>Massimo Tantignone</td>
+<td><strong>shareware</strong></td>
+<td>bez izvora</td>
+<td><a
+href="https://generic.aminet.net/util/wb/VisualPrefs.readme">Aminet
+readme</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>"Shadow" i "Custom" meniji:</strong> na Aminet-u i GitHub-u
+nije nađen Amiga alat po imenu <em>ShadowMenu</em>, a
+<code>CUSTOMMENU</code> na Aminet-u je dodatak za CNet BBS, ne meni za
+radni sto. Zato ova strana to čita kao <em>funkcije</em>: senke ispod
+menija (MagicMenu, popupmenu.library) i sopstveni meniji korisnika
+(ToolsMenu, MyMenu, MenuTools, UserMenus). Vlasnik je to potvrdio istog
+dana (odeljak 5).</p>
+<h2 id="2-funkcije-tabela-po-izvoru">2. Funkcije, tabela po izvoru</h2>
+<p><strong>Uklapanje u Neo:</strong> <em>da</em> = ide u 1.0 uz korake
+613/614/696/699; <em>kasnije</em> = 1.1 ili uz Efekte; <em>ne</em> = ne
+treba ili se ne uklapa. Svaki red ima srpski aspekt (pravilo
+projekta).</p>
+<h3 id="2a-magicmenu-2x-i-3x-gpl-20-or-later-smemo-da-preuzmemo">2a.
+MagicMenu 2.x i 3.x (GPL-2.0-or-later, smemo da preuzmemo)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Funkcija</th>
+<th>Šta radi</th>
+<th>Neo</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MM1</td>
+<td><strong>Lepljivi meniji</strong></td>
+<td>Meni se otvara desnim tasterom i ostaje otvoren kad pustiš; ponovni
+pritisak ga zatvara</td>
+<td>da</td>
+<td>Podešavanje glasi <em>"Meni ostaje otvoren"</em>, dobro za starije
+koji ne mogu da drže taster</td>
+</tr>
+<tr class="even">
+<td>MM2</td>
+<td><strong>Pametan izbor</strong></td>
+<td>Meni ostaje otvoren, stavke se biraju levim tasterom</td>
+<td>da</td>
+<td>Podrazumevano u dečjem profilu i uz ACCESS (koraci 150-154)</td>
+</tr>
+<tr class="odd">
+<td>MM3</td>
+<td><strong>Spušteni ili iskačući meni po mestu pokazivača</strong></td>
+<td>Na gornjoj traci dobiješ spušteni meni; bilo gde drugde isti meniji
+iskaču pod pokazivačem</td>
+<td>da</td>
+<td>Primer menija u demou: <em>Datoteka, Uredi, Prikaz</em> na oba
+pisma</td>
+</tr>
+<tr class="even">
+<td>MM4</td>
+<td><strong>Upravljanje tastaturom</strong></td>
+<td>Prečica (Amiga: desni Amiga + Space ili desni Amiga + desni Alt)
+otvara menije; strelice, Enter, Esc</td>
+<td>da</td>
+<td>Win + Space je paleta komandi, pa bi taster za meni bio <strong>Win
++ desni Alt</strong> (kao desni Amiga + desni Alt); radi sa srpskim
+rasporedom, slova Č Ć Š Ž Đ kao prečice</td>
+</tr>
+<tr class="odd">
+<td>MM5</td>
+<td><strong>Tri izgleda: ravan, stari 3D, višebojni 3D</strong>
+(MagicWB)</td>
+<td>Crtanje menija prati stil, sa svojom kvačicom i slikom Amiga
+tastera</td>
+<td>da</td>
+<td>Svaki Neo izgled donosi svoj stil menija; Korenje i Osternostalgie
+dobijaju svoju kvačicu</td>
+</tr>
+<tr class="even">
+<td>MM6</td>
+<td><strong>Senke, podesive</strong> (3.x: 1-10 px, 1-100 %)</td>
+<td>Senka ispod menija; na truecolor ekranu tamni stvarne piksele</td>
+<td>da</td>
+<td>Senka prati profil Efekata: <em>Isključeno / Mirno / Puno</em></td>
+</tr>
+<tr class="odd">
+<td>MM7</td>
+<td><strong>Providnost i slika u pozadini</strong></td>
+<td>Pozadina menija se providi, ili prikazuje sliku (i providnu)</td>
+<td>kasnije</td>
+<td>Slika u pozadini može biti šara <em>ćilima</em> (pirotski ćilim) u
+narodnom izgledu</td>
+</tr>
+<tr class="even">
+<td>MM8</td>
+<td><strong>Kašnjenje otvaranja</strong> (3.x: 0-1000 ms)</td>
+<td>Podmeniji se otvaraju tek kad miš stane, pa veliki meniji ne
+trepere</td>
+<td>da</td>
+<td>Klizač <em>"Sačekaj pre otvaranja"</em></td>
+</tr>
+<tr class="odd">
+<td>MM9</td>
+<td><strong>Stil razdelnika: udubljen ili preko celog</strong></td>
+<td>Kratka udubljena linija ili linija preko celog menija</td>
+<td>da</td>
+<td>Sitnica; narodni izgled može da koristi liniju kao <em>vez</em></td>
+</tr>
+<tr class="even">
+<td>MM10</td>
+<td><strong>Oznaka podmenija</strong></td>
+<td>Strelica na stavkama koje imaju podmeni</td>
+<td>da</td>
+<td>Strana strelice prati smer teksta, isto i na ćirilici</td>
+</tr>
+<tr class="odd">
+<td>MM11</td>
+<td><strong>Isticanje nedostupnih stavki</strong></td>
+<td>I sive stavke svetle pod pokazivačem, radi mirnog izgleda</td>
+<td>da</td>
+<td>Uz ACCESS (koraci 150-154): izgovoreno <em>"nedostupno"</em></td>
+</tr>
+<tr class="even">
+<td>MM12</td>
+<td><strong>Taster za zaobilaženje</strong></td>
+<td>Držanje Alt ili Ctrl pri otvaranju daje običan sistemski meni</td>
+<td>da</td>
+<td>Siguran izlaz kad se tema pokvari; objašnjeno u <em>Prvoj
+pomoći</em></td>
+</tr>
+<tr class="odd">
+<td>MM13</td>
+<td><strong>Ctrl menja 3D/ravno dok je otvoren</strong></td>
+<td>Brza promena izgleda u otvorenom meniju</td>
+<td>ne</td>
+<td>Previše skriveno; Win+L već menja izgled</td>
+</tr>
+<tr class="even">
+<td>MM14</td>
+<td><strong>Posebna podešavanja za spušteni i iskačući meni, Prefs koji
+posivi ono što ne važi, oblačići pomoći</strong> (3.x)</td>
+<td>Dve kolone jedna do druge; kad nešto isključiš, njegovi klizači
+posive</td>
+<td>da</td>
+<td>U Prefs-u (korak 699): svaki red ima SR/EN oblačić</td>
+</tr>
+<tr class="odd">
+<td>MM15</td>
+<td><strong>Meniji koji ne blokiraju</strong></td>
+<td>Ekran se osvežava dok je meni otvoren; nema zamrzavanja</td>
+<td>da (pravilo)</td>
+<td>Neo kompozitor to već radi; zapisati kao pravilo</td>
+</tr>
+<tr class="even">
+<td>MM16</td>
+<td><strong>Provera i popravka zakrpa</strong></td>
+<td>Čuva MagicMenu zakrpe OS-a od drugih zakrpa</td>
+<td>ne</td>
+<td>Neo meniji su nativni, nema šta da se krpi</td>
+</tr>
+<tr class="odd">
+<td>MM17</td>
+<td><strong>Sopstvena slika banera u Prefs-u</strong>
+(<code>magicmenuprefs.pic</code>)</td>
+<td>Slika korisnika na vrhu uređivača</td>
+<td>kasnije</td>
+<td>Dijana na baneru po podrazumevanom</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2b-popupmenulibrary-bsd-2-clause-smemo-da-preuzmemo">2b.
+popupmenu.library (BSD-2-Clause, smemo da preuzmemo)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Funkcija</th>
+<th>Šta radi</th>
+<th>Neo</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PM1</td>
+<td><strong>Biblioteka menija za svaki program</strong></td>
+<td>Jedna deljena biblioteka crta iskačuće i spuštene menije za sve
+programe, iz jednog fajla podešavanja</td>
+<td>da</td>
+<td>Kao deo <code>neo-ui.library</code> u <code>LIBS:</code>, sa Amiga
+imenom <code>popupmenu.library</code> kao aliasom</td>
+</tr>
+<tr class="even">
+<td>PM2</td>
+<td><strong>Ikone i slike u stavkama</strong></td>
+<td>Mala ikona pored teksta, i izabrano/neizabrano stanje</td>
+<td>da</td>
+<td>Ikone iz Neo seta; srpska zastavica pored stavke jezika</td>
+</tr>
+<tr class="odd">
+<td>PM3</td>
+<td><strong>Višestruki izbor</strong></td>
+<td>Štikliraš više stavki a meni se ne zatvara</td>
+<td>da</td>
+<td>Dobro za opcije u <em>Prikazu</em> (skriveni fajlovi, veličine)</td>
+</tr>
+<tr class="even">
+<td>PM4</td>
+<td><strong>Grupe koje se isključuju</strong></td>
+<td>Izbor jedne stavke briše ostale u grupi</td>
+<td>da</td>
+<td>Izbor pisma <em>ćirilica / latinica</em> kao par</td>
+</tr>
+<tr class="odd">
+<td>PM5</td>
+<td><strong>Podmeniji koji se pune pri otvaranju</strong>
+(<code>PM_SubConstruct</code>, <code>PM_AbortHook</code>)</td>
+<td>Podmeni se puni tek kad se otvori: skorašnji fajlovi, Wi-Fi mreže,
+diskovi</td>
+<td>da</td>
+<td><em>Skorašnji dokumenti</em>, <em>Wi-Fi mreže</em> i
+<em>Diskovi</em> sa srpskim imenima</td>
+</tr>
+<tr class="even">
+<td>PM6</td>
+<td><strong>Dodavanje i uklanjanje stavki u radu</strong></td>
+<td>Programi dodaju i sklanjaju svoje stavke</td>
+<td>da</td>
+<td>Korak 613 to već traži (Otvori, Info, Crunch, <em>Prevedi</em>)</td>
+</tr>
+<tr class="odd">
+<td>PM7</td>
+<td><strong>Meniji u naslovnoj traci prozora</strong> ("windowbar")</td>
+<td>Spušteni meni ispada iz samog prozora, ne iz trake ekrana</td>
+<td>kasnije</td>
+<td>Za one koji isključe gornju traku
+(<code>SETENV menubar off</code>)</td>
+</tr>
+<tr class="even">
+<td>PM8</td>
+<td><strong>Oblačić / kutija sa savetom</strong>
+(<code>PM_HintBox</code>)</td>
+<td>Kratak savet kad pokazivač stane, nestaje kad se pomeri</td>
+<td>da</td>
+<td>Dijanini saveti mogu da koriste istu kutiju</td>
+</tr>
+<tr class="odd">
+<td>PM9</td>
+<td><strong>Kuka za jezik</strong> (<code>PM_LocaleHook</code>,
+<code>PM_StringID</code>)</td>
+<td>Tekst menija iz kataloga po ID-u</td>
+<td>da</td>
+<td>SR latinica, SR ćirilica i EN iz jednog ID-a; vezano za Language SDK
+(1.1)</td>
+</tr>
+<tr class="even">
+<td>PM10</td>
+<td><strong>Podebljan, kurziv, senka, obris teksta; stavke sa kutijom
+boje</strong></td>
+<td>Stilizovan tekst stavke i uzorci boja</td>
+<td>da</td>
+<td>Kutija boje za birač boja (K lista, koraci 617-619)</td>
+</tr>
+<tr class="odd">
+<td>PM11</td>
+<td><strong>Animacije otvaranja/zatvaranja</strong> (Fade, Pixels,
+Rez/Derez)</td>
+<td>Meniji se rastapaju pri pojavljivanju i nestajanju</td>
+<td>kasnije</td>
+<td>Samo uz Efekte <em>Puno</em>; <em>Rez</em> efekat pristaje retro
+izgledima</td>
+</tr>
+<tr class="even">
+<td>PM12</td>
+<td><strong>Obaveštenja koja se slažu sa animacijom</strong>
+(10.11)</td>
+<td>Iskačuća obaveštenja koja kliznu kad jedno nestane</td>
+<td>ne</td>
+<td>Neo već ima Lampicu na Traci</td>
+</tr>
+<tr class="odd">
+<td>PM13</td>
+<td><strong>Jačina senke, dubina, isključivanje "prave"
+senke</strong></td>
+<td>Snaga senke i granice</td>
+<td>da</td>
+<td>Isto kao MM6</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="2c-sopstvene-stavke-korisnika-toolsmenu-mymenu-menutools--wbmenueditor-usermenus-licence-nisu-navedene-samo-inspiracija">2c.
+Sopstvene stavke korisnika: ToolsMenu, MyMenu, MenuTools + WBMenuEditor,
+UserMenus (licence nisu navedene: samo inspiracija)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Funkcija</th>
+<th>Šta radi</th>
+<th>Neo</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UM1</td>
+<td><strong>Stavke korisnika u meniju Alati</strong></td>
+<td>Korisnik dodaje programe, skripte i dokumente u meni <em>Alati</em>
+gore</td>
+<td>da</td>
+<td>Ime menija <strong>Alati / Tools</strong>; prve primer stavke
+<em>Kalkulator</em>, <em>Pero</em>, jedna Neo DOS skripta</td>
+</tr>
+<tr class="even">
+<td>UM2</td>
+<td><strong>Izabrane ikone idu kao argumenti</strong></td>
+<td>Izabereš fajlove u Kabinetu, pa stavku iz Alata: program dobija te
+fajlove</td>
+<td>da</td>
+<td>Primer: <em>"Pošalji na štampač"</em> za izabrane PDF-ove</td>
+</tr>
+<tr class="odd">
+<td>UM3</td>
+<td><strong>Dokumenti se otvaraju svojim programom</strong></td>
+<td>Dokument u meniju se otvara podrazumevanim programom</td>
+<td>da</td>
+<td>Radi kroz datatypes; primer je fajl sa srpskim receptom</td>
+</tr>
+<tr class="even">
+<td>UM4</td>
+<td><strong>Sopstveni meniji i podmeniji</strong> (MenuTools u AmigaOS
+3.2)</td>
+<td>Ne samo Alati: korisnik pravi novi meni gore, sa podmenijima</td>
+<td>da</td>
+<td>Npr. meniji <em>Škola</em>, <em>Posao</em>, <em>Muzika</em> koje
+porodica napravi</td>
+</tr>
+<tr class="odd">
+<td>UM5</td>
+<td><strong>Tekstualni fajl + vizuelni uređivač, rezerva pre
+snimanja</strong></td>
+<td><code>ENVARC:menus</code> kao običan tekst, uređivač u Prefs-u,
+<code>.bak</code> pre svakog snimanja</td>
+<td>da</td>
+<td>Uređivač ceo na srpskom; fajl može da ima ćirilična imena</td>
+</tr>
+<tr class="even">
+<td>UM6</td>
+<td><strong>Prozor sa spiskom na prečicu, sortiranje i
+premeštanje</strong> (ToolsMenu: Ctrl+Alt+T)</td>
+<td>Mali prozor sa svim stavkama; prevlačenjem menjaš redosled, sortiraš
+A-Z</td>
+<td>da</td>
+<td>Sortiranje po srpskoj azbuci/abecedi (Č posle C, Dž, Lj, Nj kao
+slova)</td>
+</tr>
+<tr class="odd">
+<td>UM7</td>
+<td><strong>Razdelnik po imenu</strong> (<code>-</code>, <code>_</code>
+ili <code>~</code>)</td>
+<td>Stavka koja se zove samo <code>-</code> postaje linija</td>
+<td>da</td>
+<td>Isto na oba pisma, bez prevoda</td>
+</tr>
+<tr class="even">
+<td>UM8</td>
+<td><strong>Pokreće i komande i programe sa stola</strong></td>
+<td>Stavka može biti Neo DOS komanda ili program sa radnog stola</td>
+<td>da</td>
+<td>Neo DOS komande na oba jezika (korak 815)</td>
+</tr>
+<tr class="odd">
+<td>UM9</td>
+<td><strong>Mala plutajuća traka menija</strong> (UserMenus)</td>
+<td>Meniji korisnika u malom prozoru na traci, mogu da se pomeraju</td>
+<td>kasnije</td>
+<td><em>Pločica</em> sa sopstvenim menijem korisnika</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2d-newicons-besplatno-bez-formalne-licence-samo-inspiracija">2d.
+NewIcons (besplatno, bez formalne licence: samo inspiracija)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Funkcija</th>
+<th>Šta radi</th>
+<th>Neo</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NI1</td>
+<td><strong>Višebojne ikone bez obzira na paletu</strong></td>
+<td>Ikone imaju prave boje na svakom ekranu</td>
+<td>ne</td>
+<td>Neo je već truecolor</td>
+</tr>
+<tr class="even">
+<td>NI2</td>
+<td><strong>Podrazumevane ikone po tipu fajla</strong> (DefIcons, po
+sadržaju)</td>
+<td>Fajl bez svoje ikone dobija ikonu svog tipa</td>
+<td>da</td>
+<td>Tipovi sa srpskim imenima (<em>Slika, Pesma, Dokument</em>)</td>
+</tr>
+<tr class="odd">
+<td>NI3</td>
+<td><strong>Ikone bez okvira</strong></td>
+<td>Ikone bez rama</td>
+<td>da</td>
+<td>Podešavanje izgleda; Korenje bez okvira</td>
+</tr>
+<tr class="even">
+<td>NI4</td>
+<td><strong>Providno prevlačenje</strong></td>
+<td>Ikone su providne dok se vuku</td>
+<td>kasnije</td>
+<td>Uz Efekte <em>Mirno</em> i jače</td>
+</tr>
+<tr class="odd">
+<td>NI5</td>
+<td><strong>Podaci ikona u brzoj memoriji, uključi/isključi kao
+commodity</strong></td>
+<td>Brzina i prekidač</td>
+<td>ne</td>
+<td>Ne treba na današnjim PC-jevima</td>
+</tr>
+<tr class="even">
+<td>NI6</td>
+<td><strong>Čitanje starih NewIcons i <code>.info</code>
+ikona</strong></td>
+<td>Prikaz ikona Amiga korisnika kakve su bile</td>
+<td>kasnije</td>
+<td>Uz stavku <code>.info</code> ikona na kraju 1.0; zasluga u
+<em>Inspired by</em>. MIT biblioteka <a
+href="https://github.com/damir-sijakovic/iffliction">iffliction</a> čita
+ove formate i smemo da je preuzmemo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2e-visualprefs-shareware-samo-inspiracija">2e. VisualPrefs
+(shareware: samo inspiracija)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Funkcija</th>
+<th>Šta radi</th>
+<th>Neo</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VP1</td>
+<td><strong>Boje ivica aktivnog i neaktivnog prozora</strong></td>
+<td>Druge boje za prednji prozor i ostale</td>
+<td>da</td>
+<td>Deo svakog izgleda; boje Iskre i Osternostalgie</td>
+</tr>
+<tr class="even">
+<td>VP2</td>
+<td><strong>Debljina okvira, visina naslovne trake nevezana za
+font</strong></td>
+<td>Deblji ili tanji okviri i naslovne trake</td>
+<td>da</td>
+<td>Veća naslovna traka uz ACCESS veliki tekst</td>
+</tr>
+<tr class="odd">
+<td>VP3</td>
+<td><strong>Položaj naslova: na sredini trake za vučenje ili cele
+trake</strong></td>
+<td>Gde stoji naslov prozora</td>
+<td>da</td>
+<td>Malo podešavanje u Prefs › Izgled</td>
+</tr>
+<tr class="even">
+<td>VP4</td>
+<td><strong>Dugmad za kruženje kao iskačući meniji</strong></td>
+<td>Dugme za kruženje otvara spisak umesto da korača</td>
+<td>da</td>
+<td>Direktno ide uz menije: biranje jezika i pisma postaje iskačuće</td>
+</tr>
+<tr class="odd">
+<td>VP5</td>
+<td><strong>Isti stil dugmadi u svim alatima</strong> (MUI, ClassAct,
+DirOpus, Scalos)</td>
+<td>Jedan izgled u svakom programu</td>
+<td>kasnije</td>
+<td>Poklapa se sa korakom 750 (Linux programi u Neo izgledu, 1.2)</td>
+</tr>
+<tr class="even">
+<td>VP6</td>
+<td><strong>Izgled po ekranu ili jedan za sve</strong></td>
+<td>Svaki ekran svoj stil</td>
+<td>kasnije</td>
+<td>Uz planove za više monitora; jedan monitor na ćirilici, drugi na
+latinici?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-šta-smemo-da-preuzmemo-a-šta-samo-inspiriše">3. Šta smemo da
+preuzmemo, a šta samo inspiriše</h2>
+<p>NBPOS je GPLv3-or-later i pisan u Rust-u, pa "preuzeti" znači preneti
+logiku, zadržati redove o autorskim pravima i navesti izvor; originalni
+C kod se ne ubacuje.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Licenca</th>
+<th>Sa GPLv3</th>
+<th>Šta to znači za Neo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MagicMenu 2.x i 3.x</td>
+<td>GPL-2.0-or-later</td>
+<td><strong>slaže se</strong> ("or later" dozvoljava upotrebu pod
+GPLv3)</td>
+<td>Smemo da prenesemo ponašanje, raspored podešavanja, računanje senke
+i providnosti; autori ostaju u zaglavlju fajla i u <em>Inspired
+by</em></td>
+</tr>
+<tr class="even">
+<td>popupmenu.library</td>
+<td>BSD-2-Clause</td>
+<td><strong>slaže se</strong></td>
+<td>Smemo da prenesemo ideje API-ja, imena oznaka, kod senke i
+animacije; BSD napomena ostaje</td>
+</tr>
+<tr class="odd">
+<td>ToolsMenu, MyMenu, WBMenuEditor</td>
+<td>nije navedena</td>
+<td><strong>nejasno</strong></td>
+<td>Samo inspiracija dok autor ne potvrdi licencu; ToolsMenu i MyMenu
+imaju izvor, pa možemo da pitamo</td>
+</tr>
+<tr class="even">
+<td>UserMenus</td>
+<td>nije navedena, bez izvora</td>
+<td>ne</td>
+<td>Samo inspiracija</td>
+</tr>
+<tr class="odd">
+<td>AmigaOS 3.2 MenuTools</td>
+<td>zatvoreno (Hyperion)</td>
+<td>ne</td>
+<td>Samo inspiracija</td>
+</tr>
+<tr class="even">
+<td>NewIcons</td>
+<td>"besplatno", bez licence</td>
+<td>ne</td>
+<td>Samo inspiracija; format ikona čitati iz javne dokumentacije ili MIT
+biblioteke iffliction</td>
+</tr>
+<tr class="odd">
+<td>VisualPrefs</td>
+<td>shareware</td>
+<td>ne</td>
+<td>Samo inspiracija</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-prvih-pet-za-neo">4. Prvih pet za Neo</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Funkcija</th>
+<th>Zašto prvo</th>
+<th>Gradi na</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>UM1 + UM4 + UM5: sopstveni meniji korisnika (Alati /
+Tools)</strong></td>
+<td>Tačno vlasnikova želja; mali posao na traci menija</td>
+<td>614, 699</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>MM1 + MM2: lepljivi meniji i pametan izbor</strong></td>
+<td>Lakše za starije, decu i touchpad</td>
+<td>613, 614</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>MM3: spušteni ili iskačući meni po mestu
+pokazivača</strong></td>
+<td>Spaja 613 i 614 u jedan osećaj</td>
+<td>613, 614</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>MM4: puno upravljanje menijima sa tastature</strong></td>
+<td>Pristupačnost i brzina; taster Menu i Shift+F10 već postoje</td>
+<td>613, 150-154</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>PM5 + PM6: meniji koji se sami pune i programi koji dodaju
+stavke</strong></td>
+<td>Skorašnji fajlovi, Wi-Fi, diskovi, i "programi dodaju svoje stavke"
+iz koraka 613</td>
+<td>613, 625</td>
+</tr>
+</tbody>
+</table>
+<p>Blizu vrha: MM6 podesive senke, PM2 ikone u menijima, VP4 dugmad za
+kruženje kao iskačući meniji.</p>
+<h2 id="5-koraci-950-do-959">5. Koraci 950 do 959</h2>
+<p>Vlasnikov odgovor (23. decembar 2026): "shadow" i "custom" su značili
+<strong>menije sa senkom i menije po meri kao funkcije</strong>, ne
+programe. Napraviti korake za pet predloga iznad, plus senke i opcije
+prilagođavanja, i dodati njegove nove ideje: <strong>Traka i traka
+menija se sakriju posle nekog vremena bez upotrebe i vrate kad ih miš
+dotakne</strong>, <strong>desni klik u gornjem delu ekrana otvara
+menije</strong>, <strong>providne trake kao zamena za
+sakrivanje</strong> i <strong>režim fokusa u programima, kad trake
+nestanu</strong>.</p>
+<p><strong>Koja verzija:</strong> po pravilu iz <a
+href="../../docs/ROADMAP-1.3.sr.md">ROADMAP-1.3.sr.md</a> (PR #279), funkcija ide u
+1.2 dok je 1.2 ispod oko 250 č-m; veći posao ide u 1.3. 1.2 je danas oko
+175 do 245 č-m, pa u 1.2 idu samo najmanji koraci koje vlasnik najviše
+želi i 1.2 ostaje ispod granice. Ostalih sedam (8 č-m) ide u 1.3.
+Vlasnik je istog dana prihvatio korake i prebacio <strong>952 u
+1.0</strong> (<em>„Da prihvatam ali 952 ide u 1.0”</em>): 950 i 951
+ostaju u 1.2 (3,25 č-m, 1.2 oko 178,25 do 248,25 č-m). Koraci 613 (meni
+na desni klik) i 614 (traka menija) ostaju u 1.0 kakvi jesu; ovi koraci
+grade na njima.</p>
+<p>Svaki korak prati pravila projekta: stavka u meniju i u Prefs-u, Neo
+DOS i Neo BASIC pored GUI-ja, docs SR + EN, <em>Inspired by</em> i
+demo/video na milestone-u. Tasteri su predlozi, proveravaju se prema
+tabeli Win tastera pri kodiranju.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Verzija</th>
+<th>Šta</th>
+<th>Inspired by (izvor, platforma, godina)</th>
+<th>Oko</th>
+<th>Srpski aspekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>950</strong></td>
+<td><strong>1.2</strong></td>
+<td><strong>Tvoji sopstveni meniji</strong>: meni <strong>Alati</strong>
+(EN <em>Tools</em>) na traci menija u koji dodaješ programe, skripte,
+dokumente i Neo DOS komande; sopstveni meniji gore sa podmenijima (npr.
+<em>Škola</em>, <em>Posao</em>, <em>Muzika</em>); fajlovi izabrani u
+Kabinetu idu kao argumenti; stavka koja se zove <code>-</code> je linija
+razdelnika. Čuva se kao običan tekst u <code>ENVARC:menus</code>
+(ćirilica dozvoljena), uređuje u Prefs › Meniji sa prevlačenjem i
+sortiranjem A-Š, <code>.bak</code> pre svakog snimanja;
+<strong>Win+Alt+T</strong> otvara mali spisak svih stavki; Neo DOS
+<code>MENU ADD/REMOVE/LIST</code>, Neo BASIC <code>MENU ADD</code>
+(UM1-UM8)</td>
+<td>ToolsMenu (Kim Fastrup Larsen, AmigaOS, 1990-te do 2024), MyMenu
+(Ralf Stecher, AmigaOS, 1998), MenuTools (AmigaOS 3.2, 2021)</td>
+<td>2,5 č-m</td>
+<td>Sortiranje po srpskom redu (Č posle C; Dž, Lj, Nj kao slova); prve
+primer stavke <em>Kalkulator</em>, <em>Pero</em>, jedna Neo DOS
+skripta</td>
+</tr>
+<tr class="even">
+<td><strong>951</strong></td>
+<td><strong>1.2</strong></td>
+<td><strong>Meniji koji ostaju otvoreni</strong>: <em>lepljivi</em>
+(otvara se desnim tasterom, ostaje kad pustiš, drugi pritisak zatvara) i
+<em>pametan izbor</em> (ostaje otvoren, biraš levim tasterom); posebno
+za spuštene i iskačuće menije; pametan izbor je podrazumevan u dečjem
+profilu i uz ACCESS (MM1, MM2)</td>
+<td>MagicMenu (Martin Korndörfer, AmigaOS, 1993), lepljivi režim
+popupmenu.library (Henrik Isaksson, 1997)</td>
+<td>0,75 č-m</td>
+<td>Podešavanje glasi <em>"Meni ostaje otvoren"</em>; pomaže starijima
+koji ne mogu da drže taster</td>
+</tr>
+<tr class="odd">
+<td><strong>952</strong></td>
+<td><strong>1.0</strong> (owner, 23 Dec)</td>
+<td><strong>Spušteni ili iskačući po mestu pokazivača, i desni klik
+gore</strong>: na traci menija meniji se spuštaju; bilo gde drugde isti
+meniji prednjeg programa iskaču pod pokazivačem (podešavanje, isključeno
+po podrazumevanom, jer običan desni klik na stolu zadržava meni iz
+koraka 613); <strong>desni klik u gornjem delu ekrana</strong> (gornji
+pojas; kasnije i kad je traka menija sakrivena korakom 957) otvara
+menije trake menija, kao na Amigi (MM3 + vlasnikova ideja)</td>
+<td>MagicMenu "zavisno od položaja pokazivača" (AmigaOS, 1993); desni
+taster miša i meniji naslovne trake ekrana na Amigi (Commodore,
+1985)</td>
+<td>0,75 č-m</td>
+<td>Demo pokazuje <em>Datoteka, Uredi, Prikaz</em> na oba pisma</td>
+</tr>
+<tr class="even">
+<td><strong>953</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Meniji sa tastature</strong>: <strong>Win+desni Alt</strong>
+otvara traku menija (kao desni Amiga + desni Alt), strelice se kreću,
+Enter otvara ili bira, Esc vraća nazad; podvučeno slovo bira, i Č Ć Š Ž
+Đ; držanje Alt ili Ctrl pri otvaranju daje običan sistemski meni,
+siguran izlaz kad se izgled pokvari (MM4, MM12)</td>
+<td>Upravljanje tastaturom u MagicMenu (AmigaOS, 1993); Alt meniji u
+Windows-u (1985)</td>
+<td>0,75 č-m</td>
+<td>Radi sa srpskim rasporedima (latinica i ćirilica)</td>
+</tr>
+<tr class="odd">
+<td><strong>954</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Bogatije stavke menija</strong>: podmeniji koji se pune pri
+otvaranju (skorašnji dokumenti, Wi-Fi mreže, diskovi), programi dodaju i
+sklanjaju svoje stavke dok rade, male ikone pored stavki, više kvačica
+bez zatvaranja menija, grupe u kojima jedan izbor briše ostale (ćirilica
+/ latinica), kutije sa savetom; tekst iz kataloga po ID-u; deo
+<code>neo-ui.library</code> u <code>LIBS:</code> sa
+<code>popupmenu.library</code> kao Amiga aliasom (PM1-PM6, PM8,
+PM9)</td>
+<td>popupmenu.library (Henrik Isaksson, AmigaOS, 1996-2002; BSD-2,
+amigazen 2026)</td>
+<td>1,5 č-m</td>
+<td><em>Skorašnji dokumenti</em>, <em>Wi-Fi mreže</em>,
+<em>Diskovi</em>; jedan ID daje SR latinicu, SR ćirilicu i EN</td>
+</tr>
+<tr class="even">
+<td><strong>955</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Meniji sa senkom</strong>: senka ispod svakog menija i
+iskačućeg prozorčića, udaljenost 1 do 10 px i jačina 1 do 100 %, tamni
+stvarne piksele; prati profil Efekata (<em>Isključeno</em>: bez,
+<em>Mirno</em>: blaga, <em>Puno</em>: duboka) i GPU klasu (MM6,
+PM13)</td>
+<td>Podesive senke u MagicMenu 3 (AmiKit, AmigaOS, 2026), senke u
+popupmenu.library (1997)</td>
+<td>1 č-m</td>
+<td>Imena profila <em>Isključeno / Mirno / Puno</em></td>
+</tr>
+<tr class="odd">
+<td><strong>956</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Meniji po meri, izgled</strong>: svaki izgled donosi svoj
+stil menija (ravan, 3D, višebojni 3D) sa svojom kvačicom; razdelnici
+kratki ili preko cele širine; kašnjenje otvaranja 0 do 1000 ms; strelica
+podmenija; isticanje sivih stavki; providna pozadina ili slika;
+animacija otvaranja/zatvaranja (rastapanje, <em>rez</em>) samo uz Efekte
+<em>Puno</em>; u Prefs › Meniji dve kolone (spušteni, iskačući) koje
+posive ono što ne važi, sa SR/EN oblačićem u svakom redu (MM5, MM7-MM11,
+MM14, PM10, PM11)</td>
+<td>MagicMenu 2.x i 3.x (AmigaOS, 1993-2026), MagicWB (Martin
+Huttenloher, 1993), popupmenu.library (1996-2002)</td>
+<td>1,5 č-m</td>
+<td>Pozadina <em>ćilim</em> (pirotski ćilim) i razdelnik kao vez u
+narodnom izgledu</td>
+</tr>
+<tr class="even">
+<td><strong>957</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Trake koje se same sakriju</strong>: posle vremena bez
+upotrebe (Prefs: 2, 5, 10 s ili nikad) Traka i traka menija kliznu van
+ekrana; dodir ivice ekrana mišem, pritisak na Win ili obaveštenje
+Lampice ih vraća; isključeno po podrazumevanom, u dečjem profilu nikad
+uključeno osim ako ga odrasli uključi</td>
+<td>Automatsko sakrivanje trake zadataka u Windows 95 (1995), automatsko
+sakrivanje trake menija u OS X El Capitan (2015), Amiga backdrop prozori
+preko naslovne trake (1985)</td>
+<td>1,5 č-m</td>
+<td>Podešavanje glasi <em>"Sakrij trake kad miruju"</em></td>
+</tr>
+<tr class="odd">
+<td><strong>958</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Providne trake umesto sakrivanja</strong>: treći izbor pored
+<em>Uvek vidljive</em> i <em>Sakrij</em>: posle istog čekanja trake
+izblede do zadate providnosti (20 do 80 %) i postanu pune kad se miš
+približi; uz Efekte <em>Isključeno</em> prelazi na obično
+sakrivanje</td>
+<td>Aero staklo u Windows Vista (2007), prilagodljiva providnost panela
+u KDE Plasma (2014), providni meniji u MagicMenu (1997)</td>
+<td>0,75 č-m</td>
+<td>Tri izbora <em>Uvek vidljive / Sakrij / Providne</em></td>
+</tr>
+<tr class="even">
+<td><strong>959</strong></td>
+<td><strong>1.3</strong></td>
+<td><strong>Režim fokusa u programima</strong>: Prikaz › Fokus
+(<strong>Win+Shift+F</strong>) sakriva Traku, traku menija i trake alata
+samog programa, pa ostaje samo posao; miš na gornjoj ivici ili Win ih
+pokaže na tren, Win+Shift+F ili dva puta Esc završava; prvo Quill, Pero,
+NeoPhoto, NeoFilm i Putnik; Neo DOS <code>FOCUS ON/OFF</code>, Neo BASIC
+<code>FOCUS</code></td>
+<td>WriteRoom (Hog Bay Software, macOS, 2007), ceo ekran u Mac OS X Lion
+(2011), Zen režim u VS Code (2016)</td>
+<td>1 č-m</td>
+<td>Ime <em>Fokus</em> / <em>Focus mode</em>; mala Dijana u uglu prvi
+put kaže <em>"Samo ti i tekst"</em></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Verzija</th>
+<th>Koraci</th>
+<th>Oko</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>952 (vlasnik ga je prebacio, 23. decembar 2026)</td>
+<td>0,75 č-m (1.0 oko 5 564,25 č-m)</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>950, 951</td>
+<td>3,25 č-m (1.2 oko 178,25 do 248,25 č-m, ispod granice od 250)</td>
+</tr>
+<tr class="odd">
+<td>1.3</td>
+<td>953 do 959</td>
+<td>8 č-m</td>
+</tr>
+<tr class="even">
+<td><strong>Ukupno</strong></td>
+<td><strong>950 do 959</strong></td>
+<td><strong>12 č-m</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Sledeći slobodan korak posle ovih: <strong>972</strong> (960 do 971
+zauzima plan igara).</p>
+<h2 id="inspired-by">Inspired by</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Izvor</th>
+<th>Platforma</th>
+<th>Godina</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MagicMenu (Martin Korndörfer; kasnije Olaf Barthel, Stephan
+Rupprecht, Jens Langner; 3.x Jan Zahurancik, AmiKit)</td>
+<td>AmigaOS</td>
+<td>1993; GPL 2009; 3.0/3.1 2026</td>
+</tr>
+<tr class="even">
+<td>popupmenu.library (Henrik Isaksson; amigazen project)</td>
+<td>AmigaOS, AROS</td>
+<td>1996-2002; 10.11 2026</td>
+</tr>
+<tr class="odd">
+<td>ToolsMenu (Kim Fastrup Larsen)</td>
+<td>AmigaOS</td>
+<td>1.11.4, 2024</td>
+</tr>
+<tr class="even">
+<td>MyMenu (Ralf Stecher)</td>
+<td>AmigaOS</td>
+<td>1998</td>
+</tr>
+<tr class="odd">
+<td>MenuTools (AmigaOS 3.2) i WBMenuEditor (C.R.A.N.E)</td>
+<td>AmigaOS 3.2</td>
+<td>2021+</td>
+</tr>
+<tr class="even">
+<td>UserMenus (Nathan Hesterman)</td>
+<td>AmigaOS, AROS</td>
+<td>2023</td>
+</tr>
+<tr class="odd">
+<td>NewIcons (Nicola Salmoria, Eric Sauvageau, Phil Vedovatti)</td>
+<td>AmigaOS</td>
+<td>1995-1999</td>
+</tr>
+<tr class="even">
+<td>VisualPrefs (Massimo Tantignone)</td>
+<td>AmigaOS</td>
+<td>1998-2001</td>
+</tr>
+<tr class="odd">
+<td>MagicWB izgled (Martin Huttenloher)</td>
+<td>AmigaOS</td>
+<td>1993</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -122,6 +122,34 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | 959 | Režim fokusa u programima (Win+Shift+F) | 1 č-m |
 | | **Tema 3 ukupno** | **8 č-m** |
 
+## Tema 4: igre koriste ceo sistem (koraci 1143 do 1158)
+
+Vlasnik, 23. decembar 2026: *„Dodaj plan za naše native igre, i osmisli kako da naše igre što više koriste mogućnosti OS-a.”* Svaka Neo igra je građanin sistema: veze se prave jednom u `neo-game.library` i svaka igra ih dobija. Pune vrste, *Inspirisano* i tabela po igrama su u [GAMES-OS.sr.md](GAMES-OS.sr.md).
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 1143 | Profil sistema za igru (osvežavanje, profil procesora, zvuk za igre, *Ne uznemiravaj*, Traka se sklanja) | 1 č-m |
+| 1144 | Igra na svom ekranu, povlači se dole na Amiga način | 1 č-m |
+| 1145 | Zamrzni, sačuvaj bilo gde, vrati unazad; sejvovi u `DOCS:Games/` za DeLorean i Chronos | 1,5 č-m |
+| 1146 | Svaka igra ima Lux port (na ARexx način), modovi kao skripte, *Pokaži mi* makroi | 1,5 č-m |
+| 1147 | Sadržaj igre kao datatype-ovi, Smart Drop u uređivač nivoa | 1,5 č-m |
+| 1148 | Dijanini saveti i Mozak kao drugari, nikad ne igraju umesto tebe | 1,5 č-m |
+| 1149 | Vidžeti: dnevna zagonetka, *Ti si na potezu*, pauzirana igra na Traci | 1 č-m |
+| 1150 | Muzika kroz Gramofon, medijski tasteri, tvoja muzika vodi igru | 1 č-m |
+| 1151 | Drugi monitor za mapu i inventar, režim za kauč, video zid | 1 č-m |
+| 1152 | Zajedno bez naloga: LAN kroz komšiluk, društvo u Razgovoru, deljenje uz pristanak, *Igraj zajedno na daljinu* | 2 č-m |
+| 1153 | Događaji u Neo DOS-u i BASIC-u (`ON RECORD`), `BLANKER GAME` | 0,5 č-m |
+| 1154 | Kartica dozvole po igri, ograničenje vremena za decu, pravilo *Poštene igre* | 1 č-m |
+| 1155 | Igra prati izgled sistema, pokazivač, kontrast, titlove i jezik | 1 č-m |
+| 1156 | *Kako je ovo napravljeno?*: izvorni kod BASIC igara u IDE-u, lekcija | 1 č-m |
+| 1157 | Medalje, bez mreže, po profilu | 0,5 č-m |
+| 1158 | Oznaka *Neo native* i spisak za autore igara, provera u CI-ju | 0,5 č-m |
+| | **Tema 4 ukupno** | **oko 16 č-m** |
+
+Koraci 1143 do 1150 dolaze sa prvom turom (tema 1), ostali sa punim igrama (tema 2).
+
+Korak 1143 (profil igre za Neo igre) koristi sistemski režim igre iz koraka 1187 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md)): 1187 prebacuje sistem za svaku igru, Neo, Arkadu ili Linux kutiju; 1143 dodaje ono što samo Neo igre mogu da kažu sistemu.
+
 ## Ideje iz WildOS-a i HarmonyOS-a (koraci 1191, 1198, 1199)
 
 Vlasnik je 23. decembra 2026 prihvatio korake 1185 do 1199 (*„Sve, kako je predloženo”*); ova tri su u 1.3. Puni redovi: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), istraživanje i srpski ugao: [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md).
@@ -141,9 +169,10 @@ Vlasnik je 23. decembra 2026 prihvatio korake 1185 do 1199 (*„Sve, kako je pre
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| Tema 4: igre koriste ceo sistem, koraci 1143 do 1158 | 16 č-m |
 | Ideje iz WildOS-a i HarmonyOS-a, koraci 1191, 1198, 1199 (dodato 23. decembra 2026) | 9 č-m |
-| **1.3 ukupno** | **oko 107,75 č-m** (oko 1,9 % od 1.0); 152,75 do 197,75 č-m ako tri stavke pređu iz 1.2 |
+| **1.3 ukupno** | **oko 123,75 č-m** (oko 2,2 % od 1.0); 168,75 do 213,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 1200** (972 pre koraka iz WildOS-a i HarmonyOS-a od 23. decembra 2026) (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)).
+**Sledeći slobodan korak posle ove strane: 1200** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)). Tema 4 uzima 1143 do 1158, jer su 972 do 1142 već zauzeli druge strane i otvoreni pull requestovi 23. decembra 2026, a 1159 do 1172 još jedan otvoren pull request; 1173 do 1184 drže koraci Enforcer-a, a 1185 do 1199 koraci iz WildOS-a i HarmonyOS-a, pa je sledeći slobodan broj **1200**.
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
