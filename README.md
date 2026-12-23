@@ -315,7 +315,7 @@ Anything that already exists as a mature open project is used as the foundation;
 | Odysee | system videos and the NeoBoing playlist | [@RasVoja](https://odysee.com/@RasVoja:f) |
 | GitHub | code, issues, pull requests | [RasVoja/Neo-OS-Beta-vibecoded](https://github.com/RasVoja/Neo-OS-Beta-vibecoded) |
 
-Avatar and banner pictures for these channels are in [assets/logo/social/](assets/logo/social/) (see [docs/LOGO.md](docs/LOGO.md#pictures-for-channels)).
+These links and the channel logo go on every promo material (brochures, posters, demo pages, PDFs) and at the end of every system video. Avatar and banner pictures for these channels are in [assets/logo/social/](assets/logo/social/) (see [docs/LOGO.md](docs/LOGO.md#pictures-for-channels)).
 
 ## How to help
 

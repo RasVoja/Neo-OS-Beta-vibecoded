@@ -9,7 +9,7 @@ Every Neo video belongs to one of two sides, the same way the documents do (see 
 
 Dijana, the system's logo for now, opens and closes the system videos and sits in the corner of the feature videos. The concept video carries the label *Concept hardware · does not exist* on every slide that shows Neo hardware.
 
-**Channel links in videos.** From the next milestone render on, every system video ends with the channel card: [Telegram](https://t.me/neoboing), [Reddit r/neoboing](https://www.reddit.com/r/neoboing/), [Odysee](https://odysee.com/@RasVoja:f) and GitHub, with the Odysee address in a corner of the frame. Videos already rendered get the card when they are rendered again; they are not re-rendered only for the links. The videos are published on Odysee, in the NeoBoing playlist.
+**Channel links in videos and promo.** The same links also go on every promo material (brochure, poster, demo page, PDF) when it is next made or refreshed. From the next milestone render on, every system video ends with the channel card: [Telegram](https://t.me/neoboing), [Reddit r/neoboing](https://www.reddit.com/r/neoboing/), [Odysee](https://odysee.com/@RasVoja:f) and GitHub, with the Odysee address in a corner of the frame. Videos already rendered get the card when they are rendered again; they are not re-rendered only for the links. The videos are published on Odysee, in the NeoBoing playlist.
 
 ## System
 

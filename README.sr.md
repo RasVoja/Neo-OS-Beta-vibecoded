@@ -315,7 +315,7 @@ Sve što već postoji kao zreo otvoren projekat uzima se kao temelj, ispočetka 
 | Odysee | video snimci sistema i NeoBoing plejlista | [@RasVoja](https://odysee.com/@RasVoja:f) |
 | GitHub | kod, issues, pull requests | [RasVoja/Neo-OS-Beta-vibecoded](https://github.com/RasVoja/Neo-OS-Beta-vibecoded) |
 
-Slike za avatar i baner ovih kanala su u [assets/logo/social/](assets/logo/social/) (vidi [docs/LOGO.sr.md](docs/LOGO.sr.md#slike-za-kanale)).
+Ovi linkovi i logo kanala idu na svaki promo materijal (brošure, plakate, demo strane, PDF-ove) i na kraj svakog videa o sistemu. Slike za avatar i baner ovih kanala su u [assets/logo/social/](assets/logo/social/) (vidi [docs/LOGO.sr.md](docs/LOGO.sr.md#slike-za-kanale)).
 
 ## Kako pomoći
 

@@ -9,7 +9,7 @@ Svaki Neo video pripada jednoj od dve strane, isto kao i dokumenti (vidi [CONCEP
 
 Dijana, za sada logo sistema, otvara i zatvara videe o sistemu i sedi u uglu videa o mogućnostima. Konceptni video nosi oznaku *Konceptni hardver · ne postoji* na svakom slajdu koji pokazuje Neo hardver.
 
-**Linkovi kanala u videima.** Od sledećeg rendera na milestone-u, svaki video o sistemu se završava karticom kanala: [Telegram](https://t.me/neoboing), [Reddit r/neoboing](https://www.reddit.com/r/neoboing/), [Odysee](https://odysee.com/@RasVoja:f) i GitHub, sa Odysee adresom u uglu kadra. Već gotovi videi dobijaju karticu kad se ponovo renderuju; ne renderuju se iznova samo zbog linkova. Videi se objavljuju na Odysee-ju, u NeoBoing plejlisti.
+**Linkovi kanala u videima i promo materijalu.** Isti linkovi idu i na svaki promo materijal (brošuru, plakat, demo stranu, PDF) kad se sledeći put pravi ili osvežava. Od sledećeg rendera na milestone-u, svaki video o sistemu se završava karticom kanala: [Telegram](https://t.me/neoboing), [Reddit r/neoboing](https://www.reddit.com/r/neoboing/), [Odysee](https://odysee.com/@RasVoja:f) i GitHub, sa Odysee adresom u uglu kadra. Već gotovi videi dobijaju karticu kad se ponovo renderuju; ne renderuju se iznova samo zbog linkova. Videi se objavljuju na Odysee-ju, u NeoBoing plejlisti.
 
 ## Sistem
 
