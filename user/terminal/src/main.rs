@@ -80,9 +80,23 @@ struct Term {
     shown: i64,
     /// The picked lines (first, last) on the view, or one picked end.
     picked: Option<(usize, usize)>,
+    /// The text size, 1 to 3 times (step 157, `ACCESS TEXT`): Neo DOS
+    /// prints ESC # 1, 2 or 3 and the cells grow, fewer of them fitting.
+    k: i32,
+    /// Where an ESC # sequence has got to: 0 none, 1 after ESC, 2 after #.
+    esc: u8,
+    /// The window's inside in pixels, as last told.
+    px: (i32, i32),
 }
 
 impl Term {
+    fn cw(&self) -> i32 {
+        CW * self.k
+    }
+    fn ch(&self) -> i32 {
+        CH * self.k
+    }
+
     /// The character shown at a cell: from the history while scrolled back.
     fn shown_at(&self, col: usize, row: usize) -> char {
         if self.back == 0 {
@@ -97,21 +111,21 @@ impl Term {
     }
 
     fn draw_cell(&self, col: usize, row: usize) {
-        let (x, y) = (col as i32 * CW, row as i32 * CH);
+        let (x, y) = (col as i32 * self.cw(), row as i32 * self.ch());
         let c = &self.win.canvas;
         let picked = self.picked.is_some_and(|(a, b)| (a..=b).contains(&row));
-        c.rect(x, y, CW, CH, if picked { PICKED } else { PAGE });
+        c.rect(x, y, self.cw(), self.ch(), if picked { PICKED } else { PAGE });
         let ch = self.shown_at(col, row);
         if ch != ' ' && ch != '\0' {
-            c.text(x, y, ch.encode_utf8(&mut [0; 4]), 1, INK);
+            c.text(x, y, ch.encode_utf8(&mut [0; 4]), self.k, INK);
         }
     }
 
     fn draw_cursor(&self, on: bool) {
         if self.col < self.cols {
             if on {
-                let (x, y) = (self.col as i32 * CW, self.row as i32 * CH);
-                self.win.canvas.rect(x, y + CH - 3, CW, 2, CURSOR);
+                let (x, y) = (self.col as i32 * self.cw(), self.row as i32 * self.ch());
+                self.win.canvas.rect(x, y + self.ch() - 3, self.cw(), 2, CURSOR);
             } else {
                 self.draw_cell(self.col, self.row);
             }
@@ -127,9 +141,15 @@ impl Term {
         if self.back > 0 {
             // Where the view is in the whole: a bar on the right edge.
             let all = (self.kept + self.rows) as i32;
-            let h = self.rows as i32 * CH;
+            let h = self.rows as i32 * self.ch();
             let top = (self.kept - self.back) as i32 * h / all;
-            self.win.canvas.rect(self.cols as i32 * CW - 3, top, 3, (self.rows as i32 * h / all).max(4), SCROLL_BAR);
+            self.win.canvas.rect(
+                self.cols as i32 * self.cw() - 3,
+                top,
+                3,
+                (self.rows as i32 * h / all).max(4),
+                SCROLL_BAR,
+            );
         }
     }
 
@@ -137,8 +157,8 @@ impl Term {
     /// rows as fit. Lines that no longer fit go up into the history, so
     /// the line being typed stays in view. Returns whether it changed.
     fn resize(&mut self, w: i32, h: i32) -> bool {
-        let cols = ((w / CW) as usize).clamp(MIN_COLS, MAX_COLS);
-        let rows = ((h / CH) as usize).clamp(MIN_ROWS, MAX_ROWS);
+        let cols = ((w / self.cw()) as usize).clamp(MIN_COLS, MAX_COLS);
+        let rows = ((h / self.ch()) as usize).clamp(MIN_ROWS, MAX_ROWS);
         if (cols, rows) == (self.cols, self.rows) {
             return false;
         }
@@ -162,7 +182,7 @@ impl Term {
 
     /// Shows the text at the current size.
     fn show(&self) -> Result<(), Error> {
-        self.win.drawn_at(self.cols as i32 * CW, self.rows as i32 * CH)
+        self.win.drawn_at(self.cols as i32 * self.cw(), self.rows as i32 * self.ch())
     }
 
     /// The wheel: `lines` up (positive) or down. Returns whether the view
@@ -262,6 +282,30 @@ impl Term {
 
     fn byte(&mut self, b: u8) {
         self.shown += 1;
+        // ESC # 1|2|3: the text size (step 157).
+        match (self.esc, b) {
+            (_, 0x1B) => {
+                self.esc = 1;
+                return;
+            }
+            (1, b'#') => {
+                self.esc = 2;
+                return;
+            }
+            (2, b'1'..=b'3') => {
+                self.esc = 0;
+                self.k = (b - b'0') as i32;
+                let (w, h) = self.px;
+                self.cols = 0;
+                self.resize(w, h);
+                let c = &self.win.canvas;
+                c.rect(0, 0, c.w, c.h, PAGE);
+                self.redraw();
+                return;
+            }
+            (1 | 2, _) => self.esc = 0,
+            _ => {}
+        }
         match b {
             b'\n' => self.newline(),
             b'\r' => self.col = 0,
@@ -324,6 +368,9 @@ fn run() -> Result<i64, Error> {
         row: 0,
         shown: 0,
         picked: None,
+        k: 1,
+        esc: 0,
+        px: (COLS as i32 * CW, ROWS as i32 * CH),
     };
     t.redraw();
     t.draw_cursor(true);
@@ -386,6 +433,7 @@ fn run() -> Result<i64, Error> {
                     }
                 }
                 Event::Resize(w, h) => {
+                    t.px = (w, h);
                     if t.resize(w, h) {
                         // The whole block is cleared: what was beyond the
                         // old size must not show.
@@ -397,7 +445,7 @@ fn run() -> Result<i64, Error> {
                     }
                 }
                 Event::Click { y, buttons, .. } if buttons & 1 != 0 => {
-                    t.pick((y.max(0) / CH) as usize);
+                    t.pick((y.max(0) / t.ch()) as usize);
                     if t.back == 0 {
                         t.draw_cursor(true);
                     }

@@ -991,6 +991,28 @@ pub const ACCESS: u64 = 35;
 /// show "Dijana is sad to see you go" for two seconds now, 3 show "Good
 /// night" (GOODBYE TEST).
 pub const GOODBYE: u64 = 36;
+/// Tags 37 to 40 are taken by the desk pages of steps 991 to 996.
+/// Effects of the looks (round 8, 23 December 2026): a0 1 the Spectrum's
+/// loading stripes and attribute clash for three seconds (`CLASH`, step
+/// 308), 2 the ICE stipple on the desk, a1 1 on or 0 off (step 267).
+pub const LOOK_FX: u64 = 41;
+/// One row of your own pointer (step 371): a0 the row (0 to 18), a1 two
+/// bits a cell for its 12 cells (0 clear, 1 the edge, 2 the body); a0 99
+/// brings the drawn arrow back, a0 98 puts your own pointer on.
+pub const POINTER_ROW: u64 = 42;
+/// The pointer follows the look (step 370): a0 1 on, 0 always white with
+/// a black edge.
+pub const POINTER_THEME: u64 = 43;
+/// More accessibility for the desk (steps 155 to 158): a0 1 the scale in
+/// percent (a1: 100 to 300), 2 the reader line on (a1 1) or off, 3 the
+/// text size of window titles and the reader line (a1: 1 to 3).
+pub const ACCESS_MORE: u64 = 44;
+/// The Time Traveller's picture runs across the desk (step 365): a0 1 the
+/// car drives forward (a backup), 2 the machine travels back (a restore).
+pub const TIMETRIP_SHOW: u64 = 45;
+/// Help: *This page did not help* was pressed (step 369); the desk only
+/// says thanks, Neo DOS keeps the note. a0 the topic.
+pub const HELP_NOT_HELPED: u64 = 46;
 
 /// Sends `tag` with `a0` and `a1` to the desk, waiting for room; false
 /// with no desk.
