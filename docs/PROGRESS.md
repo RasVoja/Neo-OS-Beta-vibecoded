@@ -4229,3 +4229,21 @@ Merged in one branch from the twelve patches of 18 December (`git am`, in order,
 - Still open: `FSERVE` (waits for the Neo network disk, step 243); `CLOCK` and `ALARM` (wait for the desk's timers); 262 (programs as tasks), 263 (matrices), 264 (pictures and sound), 265 (editor), 266 (freeze key), 268 (demo), 269 (SymbOS ideas); 235 start later and history.
 - The size estimate for the 258 to 269 group (19 pm) is not yet reduced; it needs a re-estimate by the owner.
 - Tested: 27 host tests in `user/neo-basic` pass (`cargo test --target x86_64-unknown-linux-gnu`). Boot tests were run in the patch session (QEMU without KVM): `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+
+## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
+
+The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.
+
+| Steps | What | About |
+| --- | --- | --- |
+| 924 to 928 | Game tools: `neo-game.library`, game statements in Neo BASIC and `GAME` in Neo DOS, restyle to the Neo look in NeoPhoto, licence check and credits for CC0 and free assets, tile and level editor in the Neo BASIC IDE | 8.5 pm |
+| 929 to 931 | First batch: *Dijana's Trail* (puzzle, Neo BASIC), *Forest Bane* (platformer, Rust), *Sputnik 89* (shooter, Rust) | 7.5 pm |
+| 932 to 940 | Shelf and high scores, controls for everyone, sound and music, the *Make your own game* wizard, `.neogame` packages, replay tests in CI, ARM and touch, shared parts with the Open Games Pack, planning the second batch | 7.25 pm |
+| 941 to 947 | Engine demos A to G (2.5D harbour, Voxel Space mountains, raycaster in Neo BASIC, 3D night road, Block 70 room on ioquake3, pinball table on Box2D, Godot check) that grow into full games | 5.25 pm |
+| 948, 949, 960 to 971 | Full games: Grandmaster, Cosmos Pinball, School Bell, Midnight Poker, Block 70, Uskoks, Potjera, Kolo, Preferans and Remi, Kalemegdan, Dijana and the Lost Gramophone, Trolleybus 28, Orbit in full (inspired by Frontier: First Encounters), Arena 22 in full (inspired by Trex Warrior: 22nd Century Gladiator) | 62 pm |
+
+- Plan: [ROADMAP-1.3.md](ROADMAP-1.3.md) and [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md); 1.3 row added to the size table of [ROADMAP-1.0.md](ROADMAP-1.0.md) (SR and EN); a line in [GAMES.md](GAMES.md).
+- The owner took the whole games proposal ([GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md)) into 1.3 the same day. 941 to 949 were used for it; 950 to 959 are the Amiga menus (PR #280), so the rest is 960 to 971. 1.3 in all: about 90.5 pm.
+- Rule written down: 1.2 counts as full at about 250 pm; today it is about 175 to 245 pm.
+- No game key or shortcut on Z or Y.
+- Next free step number: 972.
