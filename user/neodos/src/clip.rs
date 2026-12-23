@@ -274,3 +274,101 @@ pub fn command(shell: &Shell, arg: &str) {
     let got = set(arg.as_bytes());
     println!("{} {} {}", tr("U ostavi:", "In the clipboard:"), got, tr("bajtova", "bytes"));
 }
+
+/// `CLIPS` (SR `ISECCI`), step 218: the clipboard's history, newest first,
+/// kept by the kernel (12 texts, the pinned ones stay). `CLIPS <n>` puts
+/// text n back in the clipboard, `CLIPS PIN <n>` and `UNPIN <n>` pin it,
+/// `CLIPS CLEAR` forgets what is not pinned.
+///
+/// Inspired by: Clips (MorphOS, to be checked), the Windows clipboard
+/// history Win+V (Windows 10 1809, 2018), ClipX (Windows, 2000s),
+/// Klipper (KDE, 1998).
+pub fn clips(arg: &str) {
+    let mut w = arg.split_whitespace();
+    let first = w.next().unwrap_or("");
+    let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
+    let ask = |words: &str| -> &'static str {
+        let buf = unsafe { &mut *core::ptr::addr_of_mut!(BUF) };
+        let k = words.len().min(60);
+        buf[..k].copy_from_slice(&words.as_bytes()[..k]);
+        buf[k] = 0;
+        let n = neo_rt::hardware(crate::KEYBOARD, neo_rt::HW_CLIP, &mut buf[..]).unwrap_or(0).min(buf.len());
+        core::str::from_utf8(&buf[..n]).unwrap_or("")
+    };
+    let mut line = [0u8; 40];
+    let mut say = |word: &str, n: &str| -> &'static str {
+        let mut k = 0;
+        for part in [word, "\n", n] {
+            let b = part.as_bytes();
+            let m = b.len().min(line.len() - k);
+            line[k..k + m].copy_from_slice(&b[..m]);
+            k += m;
+        }
+        ask(core::str::from_utf8(&line[..k]).unwrap_or(""))
+    };
+    if is("pin", "zakaci") || is("unpin", "otkaci") {
+        let n = w.next().unwrap_or("");
+        let r = say(if is("pin", "zakaci") { "pin" } else { "unpin" }, n);
+        if r.starts_with("ok") {
+            let pin = is("pin", "zakaci");
+            println!(
+                "{} {} {}.",
+                tr("Isečak", "Clip"),
+                n,
+                if pin { tr("zakačen", "pinned") } else { tr("otkačen", "unpinned") }.as_str()
+            );
+        } else {
+            println!("{}", tr("Nema tog isečka.", "No such clip."));
+        }
+        return;
+    }
+    if is("clear", "ocisti") {
+        say("clear", "");
+        println!("{}", tr("Isečci očišćeni (zakačeni ostaju).", "Clips cleared (pinned ones stay)."));
+        return;
+    }
+    if let Ok(n) = first.parse::<usize>() {
+        let r = say("pick", first);
+        if r.starts_with("ok") {
+            println!(
+                "{} {} {}",
+                tr("Isečak", "Clip"),
+                n,
+                tr("je opet u ostavi (Ctrl+V ga kuca).", "is in the clipboard again (Ctrl+V types it).")
+            );
+        } else {
+            println!("{}", tr("Nema tog isečka.", "No such clip."));
+        }
+        return;
+    }
+    if !first.is_empty() && !is("list", "spisak") {
+        println!("CLIPS [<n> | PIN <n> | UNPIN <n> | CLEAR]");
+        return;
+    }
+    let list = say("clips", "");
+    if list.is_empty() {
+        println!(
+            "{}",
+            tr(
+                "Isečaka još nema: sve što ide u ostavu (CLIP, izbor mišem) ostaje ovde.",
+                "No clips yet: everything put in the clipboard (CLIP, a mouse pick) is kept here."
+            )
+        );
+        return;
+    }
+    println!("{}", tr("Isečci (najnoviji prvi, * zakačen):", "Clips (newest first, * pinned):"));
+    for l in list.lines() {
+        let mut f = l.splitn(4, ' ');
+        let (Some(n), Some(pin), Some(len), text) = (f.next(), f.next(), f.next(), f.next().unwrap_or("")) else {
+            continue;
+        };
+        println!("  {:>2}{} {:<62} {} {}", n, if pin == "1" { "*" } else { " " }, text, len, tr("B", "B"));
+    }
+    println!(
+        "{}",
+        tr(
+            "CLIPS <broj> vraća isečak u ostavu; Win+V na Traci uskoro.",
+            "CLIPS <n> puts a clip back; Win+V on the Bar later."
+        )
+    );
+}

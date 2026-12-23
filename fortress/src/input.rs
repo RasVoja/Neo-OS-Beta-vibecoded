@@ -186,10 +186,20 @@ fn desk_key(b: u8, modifiers: u64) -> bool {
     if modifiers & NEO == 0
         || !matches!(
             b.to_ascii_lowercase(),
-            b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | b'd' | 0x1C | 0x1E | 0x1F
+            b'\t' | b'h' | b'w' | b'f' | b'm' | b'n' | b'l' | b'e' | b'd' | b'p' | b'r' | 0x1C | 0x1E | 0x1F
         )
     {
         return false;
+    }
+    // Win+Shift+P a picture of the screen, Win+Shift+R a take (the owner,
+    // 18 December 2026: a key, saved to the stick or where GRAB TO says).
+    if matches!(b.to_ascii_lowercase(), b'p' | b'r') {
+        if modifiers & SHIFT == 0 {
+            return false;
+        }
+        crate::grab::key(b.eq_ignore_ascii_case(&b'r'));
+        DESK_KEYS.fetch_add(1, Ordering::Relaxed);
+        return true;
     }
     // Win+Shift+L locks the desk (step 768); Win+L alone is the look.
     if b.eq_ignore_ascii_case(&b'l') && modifiers & SHIFT != 0 && LAYOUT_SINK.lock().is_some() {
