@@ -828,6 +828,20 @@ The owner asked (23 December 2026): *"user additions to the menus are not a bad 
 | | **New on 23 December 2026** | | **1.0: 0.75 pm, 1.2: 3.25 pm, 1.3: 8 pm** |
 
 
+### Versions 1.1 and 1.3: the former Pro pack programs that had no step (steps 1207 to 1210)
+
+The owner asked (23 December 2026): *"Check that all the former pro features and programs are in 1.1 to 1.3."* There is no Lite and no Pro edition any more: one OS, features split by version. The old Neo Workshop pro pack (Sculptor, Brush, Vector, Type, Darkroom, Cut Pro, Studio, Director) and the Workstation's *Full throttle* mode were checked one by one; Vector (Inkscape, 723 to 727 and 728), Darkroom (842), Cut Pro (NeoFilm Pro, 1100), Studio (889 to 893) and Director (the ArtCraft pro programs, 732) already have steps. Four had none:
+
+| Step | What | DOS / GUI / BASIC | Inspired by (source, platform, year) | Version | About |
+| --- | --- | --- | --- | --- | --- |
+| 1207 | **Brush: Krita as NeoPhoto's painting room**: painting and drawing with pressure (pens of 1001 and the tablets of 635 to 654), the Neo look, Serbian menus, files through datatypes | NeoPhoto › Room › *Brush*; `NEOPHOTO BRUSH file`; `PHOTO "brush", file$` | Deluxe Paint (Electronic Arts, Amiga, 1985); Krita (KDE, 2005) | 1.1 | 2 pm |
+| 1208 | **Type: Scribus as Quill's layout room**: books, posters, the school paper, Latin and Cyrillic hyphenation, print export through 843 | Quill › Room › *Layout*; `QUILL LAYOUT file`; `QUILL "layout", file$` | PageStream (Soft-Logik, Amiga, 1986); Scribus (2003) | 1.1 | 2 pm |
+| 1209 | **Sculptor: Blender as an optional 3D package** in the Treasury, in the Neo look, with Neo's file dialogs and help; models go to Neo BASIC and the game tools of 1.3 | Treasury › *Sculptor (3D)*; `INSTALL SCULPTOR`; `MODEL "open", file$` | Imagine and LightWave 3D (Impulse and NewTek, Amiga, 1990); Blender (1994) | 1.3 | 2.5 pm |
+| 1210 | **Full throttle for any program**: one program gets the big cores, the top graphics class and the cache, background work pauses, everything comes back after; for work programs (rendering, exports, builds) as Game mode (1187) is for games | Caretaker › right-click › *Full throttle*, Quick panel; `TURBO program`, `TURBO OFF`; `TURBO "on"` | the Turbo button (PC clones, 1980s); Windows Game Mode (Microsoft, 2017) | 1.1 | 1 pm |
+| | **Steps 1207 to 1210** | | | | **7.5 pm**: 1.1 = 5; 1.3 = 2.5 |
+
+Not added again, because they have a home: the native pro look (728) and the newest upstream (732) in 1.1, manuals for the pro package (736), Natron (848), user profiles Kids, Easy and Pro (1.1), Arcade and MAME (1.0, no more *[lite]*), several monitors (1001), Potjera in full (964, 1.3), Neo Revive and Android room (874). Concept-hardware items (FPGA cores, the Neo 100) are not OS steps. NeoPhoto Pro keeps its open name and lives with 732.
+
 ## Round 6 additions: screen pictures by key, Dijana's welcome, log off (steps 898 to 900)
 
 The owner asked on 18 December 2026 while round 6 was coded: a keyboard shortcut for screen pictures that can save to USB or where the user chooses, *"Zameni ekranom sa Dijanom"* for the first window that spoke of the kernel, and *"Lepo je da imamo log off ekran"*. All three are coded (REAL-PC-TEST 4bz).
@@ -934,6 +948,9 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 18 December 2026 (steps 901 to 918, more uses of the Brain, the owner's "Sve" (all), [BRAIN.md](BRAIN.md) section 18):** 1.1 grows by **19.5 pm** (to about 178 pm of planned steps), 1.2 by **7 pm** (to about 84.5 pm); both are written into the table above (after the Neo BASIC move into 1.0, below). 1.0 does not change. 1.1 is now about 3.5 to 6 % of 1.0, 1.2 stays about 2.5 to 4 %.
 
 **Added on 23 December 2026 (steps 972 to 975, internet from the phone):** 1.2 grows by **1.75 pm** (972: 0.75, 973: 0.5, 974: 0.25, 975: 0.25). On main today 1.2 is about 168.5 to 233.5 pm (the table plus the 1.2 additions listed under it), so **about 170.25 to 235.25 pm** with these steps; counted with the open pull requests of the same week (#275 more Brain uses: +7, #280 menus 950 and 951: +3.25), **about 180 to 250 pm**, right at the 250 pm line of the 1.3 plan (PR #279). 1.0 and 1.1 do not change; the phone hotspot needs no step (625, 626). Next free step: 976.
+
+
+**Added on 23 December 2026 (steps 1207 to 1210, the former Pro pack programs that had no step):** 1.1 grows by **5 pm** (1207: 2, 1208: 2, 1210: 1) and 1.3 by **2.5 pm** (1209). 1.0 and 1.2 do not change. The percentages barely move. Next free step: 1211.
 
 **Added on 18 December 2026 (steps 919 to 923, usability and speed, the owner's *"Yes, but give me the steps too"*):** 1.0 grows by **7.5 pm** (919, 921 to 923 and the 1.0 part of 920) and 1.1 by **1 pm** (the rest of 920). New sum for 1.0 (estimate): the 1.0 sum in force on this page plus 7.5 pm (with all of Neo BASIC in 1.0, from about 5 563.5 pm to about **5 571 pm**). 1.2 does not change. The percentages barely move.
 
