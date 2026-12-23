@@ -4066,3 +4066,20 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Not done: USB sound recording and the volume mixer, UAC 2 tested only by code; the welcome as a real login with profiles (1.1); `SELect ON`, `LOCal`, functions with parameters, `PRINT_USING`; the Meter's energy page and the Eco profile; Hunspell dictionaries; the Sheet view as a window; the Paper look.
 - Tested in QEMU: boot test (redirection, pipes, CLIPS, CD0:, USB sound into a WAV file, TESTER GO with notes and TXT, Win+Shift+P to a BMP, GRAB TO and BMP, welcome and LOGOFF, CALENDAR, ENERGY without a counter, OFFLINE, SPELL FIX, SHEET, BASIC arrays, channels and RENUM). Host tests: neo-basic (procedures, loops, arrays, channels, BEEP, RENUM). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bz.
 - About 1 280 h (689 260, 691 50, 898 70, 899 40, 900 30, 274 90, 218 50, 215 60, 578 70, 579 60, 577 40, 759 50, 761 90, 258 80, 263 40, 260 70, 264 20, 265 40, 503 10, 235 20, menus and docs 40).
+## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
+
+The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.
+
+| Steps | What | About |
+| --- | --- | --- |
+| 924 to 928 | Game tools: `neo-game.library`, game statements in Neo BASIC and `GAME` in Neo DOS, restyle to the Neo look in NeoPhoto, licence check and credits for CC0 and free assets, tile and level editor in the Neo BASIC IDE | 8.5 pm |
+| 929 to 931 | First batch: *Dijana's Trail* (puzzle, Neo BASIC), *Forest Bane* (platformer, Rust), *Sputnik 89* (shooter, Rust) | 7.5 pm |
+| 932 to 940 | Shelf and high scores, controls for everyone, sound and music, the *Make your own game* wizard, `.neogame` packages, replay tests in CI, ARM and touch, shared parts with the Open Games Pack, planning the second batch | 7.25 pm |
+| 941 to 947 | Engine demos A to G (2.5D harbour, Voxel Space mountains, raycaster in Neo BASIC, 3D night road, Block 70 room on ioquake3, pinball table on Box2D, Godot check) that grow into full games | 5.25 pm |
+| 948, 949, 960 to 971 | Full games: Grandmaster, Cosmos Pinball, School Bell, Midnight Poker, Block 70, Uskoks, Potjera, Kolo, Preferans and Remi, Kalemegdan, Dijana and the Lost Gramophone, Trolleybus 28, Orbit in full (inspired by Frontier: First Encounters), Arena 22 in full (inspired by Trex Warrior: 22nd Century Gladiator) | 62 pm |
+
+- Plan: [ROADMAP-1.3.md](ROADMAP-1.3.md) and [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md); 1.3 row added to the size table of [ROADMAP-1.0.md](ROADMAP-1.0.md) (SR and EN); a line in [GAMES.md](GAMES.md).
+- The owner took the whole games proposal ([GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md)) into 1.3 the same day. 941 to 949 were used for it; 950 to 959 are the Amiga menus (PR #280), so the rest is 960 to 971. 1.3 in all: about 90.5 pm.
+- Rule written down: 1.2 counts as full at about 250 pm; today it is about 175 to 245 pm.
+- No game key or shortcut on Z or Y.
+- Next free step number: 972.
