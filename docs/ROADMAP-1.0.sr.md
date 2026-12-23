@@ -12,6 +12,8 @@ Vlasnik je tražio (29. novembra 2026): *„Prioritizuj i primeni sve navedene i
 
 **Grafički izlaz za svaku opciju** (vlasnik, 18. decembar 2026): svaka opcija i podešavanje u 1.0, 1.1 i 1.2, i u svakom kasnijem apdejtu, ima **grafički izlaz**: prozor, Gramofon, Traku, Dijanu ili stranu u Podešavanjima (Prefs). Korak koji daje samo Neo DOS komandu ili rezultat u komandnoj liniji nije završen. Svaka takva opcija nosi napomenu *isto i iz Neo DOS-a i Neo BASIC-a*, tako da se ista stvar radi sa Stola, iz Neo DOS-a i iz Neo BASIC-a. Koraci koji zasad navode samo komandu nabrojani su u odeljku [Grafički izlaz za svaku opciju](#grafički-izlaz-za-svaku-opciju-provera-od-18-decembra-2026); nijedan korak nije prenumerisan ni dodat.
 
+**Pravilo: kompletna pomoć, dokumentacija, uputstva i tutorijali na kraju svake verzije** (vlasnik, 23. decembar 2026: *„Uradi kompletan help, docs, user manuals i tutoriale na kraju 1.0 za softver koji ulazi u tu verziju, isto i za 1.1, 1.2 i 1.3 i upiši kao pravilo”*). Verzije 1.0, 1.1, 1.2 i 1.3 završavaju se **zaključnom rundom pomoći**: za svaki program i svaku funkciju koju ta verzija isporučuje gotovi su (1) pomoć u programu (F1, Pomoć › Ovaj program), (2) dokumentacija u `docs/`, (3) korisničko uputstvo (*Uputstvo* i *Priručnik*, HTML i PDF iz jednog izvora) i (4) tutorijali, interaktivni u programu gde program to podržava, inače korak po korak sa slikama pravog programa. Sve na srpskom (latinica i ćirilica iz istog izvora) i engleskom zajedno, nijedan jezik ne kasni. Verzija nije gotova dok zaključna runda nije gotova. Pravilo ne briše korake 733 do 737 i 754: oni grade pomoć usput, a zaključna runda proverava i dopunjuje sve što verzija nosi, uključujući programe iz Linux kutije i nove režime postojećih programa. Procena po verziji je u tabeli [Pomoć i uputstva na kraju verzije](#pomoć-i-uputstva-na-kraju-verzije-pravilo-od-23-decembra-2026). Još bez broja koraka.
+
 Sve u grupama 1 do 5 je **[lite]**: softver za obične x86_64 i ARM računare, bez Neo hardvera. Grupa 6 je odvojena.
 
 **Parola za ceo put** (usvojena 18. decembra 2026): *OS koji raste sa tobom.* Raste sa čovekom (dečji, običan i pro profil u 1.1, Mozak, programi koji dobijaju nove režime) i sa računarom (od Raspberry Pi 5 ili starijeg PC-ja do radne stanice). Ne dodaje korake i ne menja procenu.
@@ -885,6 +887,20 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 18. decembra 2026 (koraci 901 do 918, još primena Mozga, vlasnik „Sve”, [BRAIN.sr.md](BRAIN.sr.md) odeljak 18):** 1.1 raste za **19,5 č-m** (na oko 178 č-m planiranih koraka), 1.2 za **7 č-m** (na oko 84,5 č-m); oba su upisana u tabelu iznad (posle prelaska Neo BASIC-a u 1.0, ispod). 1.0 se ne menja. 1.1 je sada oko 3,5 do 6 % od 1.0, 1.2 ostaje oko 2,5 do 4 %.
 
 **Dodato 23. decembra 2026 (koraci 972 do 975, internet sa telefona):** 1.2 raste za **1,75 č-m** (972: 0,75, 973: 0,5, 974: 0,25, 975: 0,25). U main-u je danas 1.2 oko 168,5 do 233,5 č-m (tabela plus dodaci za 1.2 nabrojani ispod nje), pa sa ovim koracima **oko 170,25 do 235,25 č-m**; računato sa otvorenim pull request-ovima iste nedelje (#275 još primena Mozga: +7, #280 meniji 950 i 951: +3,25), **oko 180 do 250 č-m**, tačno na granici od 250 č-m iz plana za 1.3 (PR #279). 1.0 i 1.1 se ne menjaju; hotspot telefona ne traži korak (625, 626). Sledeći slobodan korak: 976.
+
+### Pomoć i uputstva na kraju verzije (pravilo od 23. decembra 2026)
+
+Zaključna runda pomoći za svaku verziju (pravilo na vrhu strane). Brojevi su **procena**, dodatak na korake koji već grade pomoć; još bez broja koraka. 1 č-m = 160 sati.
+
+| Verzija | Šta zaključna runda pokriva | Već u planu | Dodatak (oko) |
+| --- | --- | --- | --- |
+| **1.0** | pomoć, docs, puno uputstvo i tutorijali za radnu površinu, Neo DOS, Neo BASIC i sve programe 1.0 (deo 735 i 737 dolazi ranije, za programe 1.0) | 733, 734: 4 č-m; 754 mesečno | **10 č-m** |
+| **1.1** | isto za programe i funkcije 1.1 (profili, Mozak, Office, igre, škola, hardver 2000 do 2027), osvežena uputstva programa 1.0 koji su se promenili | 735, 736: 7,5 č-m | **5 č-m** |
+| **1.2** | isto za 1.2 (VR, Neo asistent, rukopis i dodir, Linux programi u Neo izgledu, AROS i alati za developere, internet sa telefona) | 737: 4 č-m | **5 č-m** |
+| **1.3** | isto za 1.3 (Neo igre, alati i motori za igre, meniji iz plana 1.3), uputstva za igrače i za autore igara | ništa | **3 č-m** |
+| | **Ukupno dodatak** | | **23 č-m** |
+
+Novi zbirovi (procena): 1.0 oko 5 564,25 + 10 = **oko 5 574,25 č-m**; 1.1 raste za 5, 1.2 za 5 (oko 175,25 do 240,25 č-m u main-u, i dalje ispod granice od 250 č-m), 1.3 za 3 (oko 93,5 č-m). Procenti prema 1.0 se jedva pomeraju.
 
 ## Inspiracije → koraci
 

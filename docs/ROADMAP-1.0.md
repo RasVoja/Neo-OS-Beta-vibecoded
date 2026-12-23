@@ -12,6 +12,8 @@ The owner asked (29 November 2026): *"Prioritise and apply all the listed OS ins
 
 **Graphical output for every option** (the owner, 18 December 2026): every option and setting in 1.0, 1.1 and 1.2, and in every later update, has a **graphical output**: a window, Gramophone, the Bar, Dijana or a Settings (Prefs) page. A step that gives only a Neo DOS command or a command-line result is not finished. Every such option carries the note *also from Neo DOS and Neo BASIC*, so the same thing can be done from the desk, from Neo DOS and from Neo BASIC. The steps that so far name only a command are listed in [Graphical output for every option](#graphical-output-for-every-option-check-of-18-december-2026); no step was renumbered or added.
 
+**Rule: complete help, documentation, user manuals and tutorials at the end of every version** (the owner, 23 December 2026: *"Do complete help, docs, user manuals and tutorials at the end of 1.0 for the software that goes into that version, the same for 1.1, 1.2 and 1.3, and write it down as a rule"*). Versions 1.0, 1.1, 1.2 and 1.3 each end with a **closing help round**: for every program and every feature that the version ships, these are finished: (1) help inside the program (F1, Help › This program), (2) documentation in `docs/`, (3) the user manual (*Guide* and *Reference*, HTML and PDF from one source) and (4) tutorials, interactive inside the program where the program supports it, otherwise step by step with pictures of the real program. All in Serbian (Latin and Cyrillic from one source) and English together; neither language lags. A version is not done until its closing round is done. The rule does not remove steps 733 to 737 and 754: they build help along the way, and the closing round checks and completes everything the version carries, including Linux box programs and new modes of existing programs. The estimate per version is in the table [Help and manuals at the end of a version](#help-and-manuals-at-the-end-of-a-version-rule-of-23-december-2026). No step number yet.
+
 Everything in groups 1 to 5 is **[lite]**: software for ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept apart.
 
 **Slogan for the whole road** (adopted 18 December 2026): *An OS that grows with you.* It grows with the person (kid, normal and pro profiles in 1.1, the Brain, programs that get new modes) and with the computer (from a Raspberry Pi 5 or an older PC to a workstation). It adds no steps and changes no estimate.
@@ -885,6 +887,20 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 **Added on 18 December 2026 (steps 901 to 918, more uses of the Brain, the owner's "Sve" (all), [BRAIN.md](BRAIN.md) section 18):** 1.1 grows by **19.5 pm** (to about 178 pm of planned steps), 1.2 by **7 pm** (to about 84.5 pm); both are written into the table above (after the Neo BASIC move into 1.0, below). 1.0 does not change. 1.1 is now about 3.5 to 6 % of 1.0, 1.2 stays about 2.5 to 4 %.
 
 **Added on 23 December 2026 (steps 972 to 975, internet from the phone):** 1.2 grows by **1.75 pm** (972: 0.75, 973: 0.5, 974: 0.25, 975: 0.25). On main today 1.2 is about 168.5 to 233.5 pm (the table plus the 1.2 additions listed under it), so **about 170.25 to 235.25 pm** with these steps; counted with the open pull requests of the same week (#275 more Brain uses: +7, #280 menus 950 and 951: +3.25), **about 180 to 250 pm**, right at the 250 pm line of the 1.3 plan (PR #279). 1.0 and 1.1 do not change; the phone hotspot needs no step (625, 626). Next free step: 976.
+
+### Help and manuals at the end of a version (rule of 23 December 2026)
+
+The closing help round for each version (rule at the top of this page). The numbers are **estimates**, added on top of the steps that already build help; no step number yet. 1 pm = 160 hours.
+
+| Version | What the closing round covers | Already planned | Added (about) |
+| --- | --- | --- | --- |
+| **1.0** | help, docs, full manual and tutorials for the desktop, Neo DOS, Neo BASIC and every 1.0 program (part of 735 and 737 comes earlier, for 1.0 programs) | 733, 734: 4 pm; 754 monthly | **10 pm** |
+| **1.1** | the same for 1.1 programs and features (profiles, Brain, Office, games, school, hardware 2000 to 2027), refreshed manuals for 1.0 programs that changed | 735, 736: 7.5 pm | **5 pm** |
+| **1.2** | the same for 1.2 (VR, Neo Assistant, handwriting and touch, Linux programs in the Neo look, AROS and developer tools, internet from the phone) | 737: 4 pm | **5 pm** |
+| **1.3** | the same for 1.3 (Neo games, game tools and engines, the menus planned for 1.3), manuals for players and for game authors | nothing | **3 pm** |
+| | **Total added** | | **23 pm** |
+
+New totals (estimate): 1.0 about 5 564.25 + 10 = **about 5 574.25 pm**; 1.1 grows by 5, 1.2 by 5 (about 175.25 to 240.25 pm on main, still under the 250 pm limit), 1.3 by 3 (about 93.5 pm). The percentages against 1.0 barely move.
 
 ## Inspirations → steps
 
