@@ -2,6 +2,8 @@
 
 **English** · [Srpski](NETWORK-DATA.sr.md) · Plan, 28 November 2026
 
+> **Motto (the owner, 23 December 2026): *Internet from LAN, Wi-Fi or phone. Be everywhere, by any means available.*** As much native support for LAN and Wi-Fi as possible (steps 625, 626, 650, 651), and internet from phones of several generations of Android, iOS and Sailfish OS by USB cable or Bluetooth (steps 972 to 975, version 1.2; the phone's Wi-Fi hotspot works as any Wi-Fi network). Details in [ROADMAP-1.0.md](ROADMAP-1.0.md).
+
 NBPOS treats the network, file types and devices the way AmigaOS did: the system knows them, so every program gets them for free. This page lists the built-in network services, the way drivers are loaded, and what NBPOS offers for home networks and databases, with an honest note on how much each helps the user.
 
 Everything here is **[lite]** (or **[done]** where marked) and runs on ordinary x86_64 and ARM computers. Nothing needs Neo hardware. The first versions of the network services run in the **Linux box** (the applications domain) and move to native Neo components later; licences are re-checked before any code is merged, and programs under GPL-2.0-only, AGPL or other licences ship as separate programs, never merged into NBPOS code (which is GPLv3-or-later).

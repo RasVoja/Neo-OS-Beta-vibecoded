@@ -25,7 +25,8 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Dodato ispod te tabele: 794, 799, 800, 803, 804 (15,5), 838, 839 i 846 (6), 873 (1,5), 892 i 893 (4) | 27 č-m |
 | Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275) | 7 č-m |
 | Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, Lite na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam) | 64 do 131 č-m |
-| **1.2 ukupno** | **oko 175 do 245 č-m**, tik ispod granice od 250 č-m |
+| Meniji iz Amiga sveta, koraci 950 i 951 (23. decembar 2026, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)) | 3,25 č-m |
+| **1.2 ukupno** | **oko 178,25 do 248,25 č-m**, tik ispod granice od 250 č-m |
 
 Dakle 1.2 je skoro puna. Od sada velika nova funkcija (više od oko 5 č-m) ide u 1.3; male još mogu u 1.2 dok je ispod granice.
 
@@ -106,7 +107,22 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 
 Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, Lite na telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve; dobijaju sledeće slobodne brojeve kad vlasnik kaže.
 
-## Tema 3: GEOS ideje za vlasnike Commodore-a (koraci 1074 do 1077)
+## Tema 3: meniji iz Amiga sveta (koraci 953 do 959)
+
+Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 952 ide u 1.0”*): 952 je u 1.0, 950 i 951 u 1.2, a ovih sedam u 1.3. Puni redovi, *Inspired by* i srpski aspekt su u [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md), odeljak 5.
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 953 | Meniji sa tastature (Win+desni Alt), taster za običan meni | 0,75 č-m |
+| 954 | Bogatije stavke: podmeniji koji se pune pri otvaranju, programi dodaju stavke, ikone, višestruki izbor, grupe, saveti | 1,5 č-m |
+| 955 | Meniji sa senkom, 1 do 10 px i 1 do 100 %, po profilu Efekata | 1 č-m |
+| 956 | Meniji po meri, izgled: stil po izgledu, razdelnici, kašnjenje, pozadina, animacija, Prefs u dve kolone | 1,5 č-m |
+| 957 | Traka i traka menija se sakriju posle vremena bez upotrebe, vraćaju se na miš ili Win | 1,5 č-m |
+| 958 | Providne trake umesto sakrivanja | 0,75 č-m |
+| 959 | Režim fokusa u programima (Win+Shift+F) | 1 č-m |
+| | **Tema 3 ukupno** | **8 č-m** |
+
+## Tema 4: GEOS ideje za vlasnike Commodore-a (koraci 1074 do 1077)
 
 Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija. Ideje G9 do G12 iz [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md); G1 do G8 i koraci promocije su koraci 1066 do 1073, 1078 i 1079 za 1.1 i 1.2 u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ovde su jer je 1.2 skoro puna.
 
@@ -116,7 +132,7 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | 1075 | **Nacrtaj svoju formu** u Kolekciji (G10): nacrtaš karticu, popunjavaš zapise, tražiš popunjavanjem iste kartice; gotove forme za školsku biblioteku, zimnicu, klub; ređanje po srpskoj azbuci i abecedi; Kolekcija › Novo › Sopstvena forma, Neo DOS `FORM` | geoFile (Berkeley Softworks, Commodore 64, 1987, za proveru) | 1,5 č-m |
 | 1076 | **Bilo koji uređaj kao pokazivač** u Prefs (G11): miš, gejmped ili džojstik, grafička tabla, dodir, menja se bez restarta, jedan drajver po uređaju u `DEVS:`; Prefs › Pokazivač, Neo DOS `POINTER <uređaj>` | GEOS ulazni drajveri za miš 1351, džojstik, svetlosnu olovku i KoalaPad (Berkeley Softworks, Commodore 64, 1986) | 1 č-m |
 | 1077 | **FreeGEOS u Arkadi** (G12): opcioni paket, PC GEOS kancelarija u DOSBox-u, pokreće se iz Arkada › Klasici kancelarije; Neo srpski prevod ide upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, od 2016); Breadbox Ensemble (2001. do 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 č-m |
-| | **Tema 3 ukupno** | | **6,5 č-m** |
+| | **Tema 4 ukupno** | | **6,5 č-m** |
 
 ## Veličina verzije 1.3
 
@@ -124,9 +140,10 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | --- | --- |
 | Tema 1: alati za igre i prva tura, koraci 924 do 940 | 23,25 č-m |
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
-| Tema 3: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
-| **1.3 ukupno** | **oko 97 č-m** (oko 1,7 % od 1.0); 142 do 187 č-m ako tri stavke pređu iz 1.2 |
+| Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
+| Tema 4: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
+| **1.3 ukupno** | **oko 105 č-m** (oko 1,9 % od 1.0); 150 do 195 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 1080** (23. decembar 2026; 950 do 959 su u PR-u #280, 972 do 1065 u drugim predlozima, 1066 do 1079 GEOS).
+**Sledeći slobodan korak posle ove strane: 1080** (23. decembar 2026; 950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md); 972 do 1065 su na drugim stranama; 1066 do 1079 GEOS).
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
