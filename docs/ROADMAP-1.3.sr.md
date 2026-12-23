@@ -1,0 +1,119 @@
+# Neo Boing Platinum OS 1.3: plan i rezervisani koraci
+
+[English](ROADMAP-1.3.md) · **Srpski** · Plan, 23. decembar 2026
+
+Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši korake).”* Ova strana nosi plan za verziju 1.3 i brojeve koraka sačuvane za nju. Svaki broj rada je **procena** (1 č-m = 160 sati). Ništa sa ove strane još nije kodirano.
+
+## Pravila za 1.3
+
+| Pravilo | Šta znači |
+| --- | --- |
+| Prvo 1.2, pa 1.3 | Nova funkcija ide u 1.2 dok 1.2 ima mesta. 1.3 nosi ono što 1.2 ne može da primi. |
+| Kad je 1.2 puna | Kad 1.2 pređe **oko 250 č-m** ukupno (koraci sa brojem i dogovorene stavke bez koraka), koliko su koraci sa brojem u 1.1. Danas je 1.2 oko 175 do 245 č-m (vidi ispod), pa još ima mesta. |
+| Igre posle programa | Neo igre su tema verzije 1.3, jer traže da programi iz 1.0 do 1.2 prvo porastu: Neo BASIC, NeoPhoto, Produkcija u Gramofonu, Neo Vodič, Riznica i profili Mozga. |
+| Rastu programi, ne nove aplikacije | Alati za igre žive u programima koji postoje: uređivač u Neo BASIC IDE-u, filter za izgled u NeoPhoto-u, polica u Arkadi. |
+| DOS, GUI i BASIC | Svaka mogućnost igara dostupna je iz Neo DOS-a, iz prozora i iz Neo BASIC-a. |
+| Meniji | Svaka igra dobija ikonu u Arkadi i stavku u Neo meni › Igre › Neo igre i u padajućem meniju Arkada › Neo igre. |
+| Tasteri | Win se u tekstu piše *Win*. **Nijedna prečica i nijedan podrazumevani taster u igri na Z ili Y** (menjaju mesta između srpskog i engleskog rasporeda). Podrazumevani tasteri: strelice ili W A S D za kretanje, Space za glavnu radnju, Ctrl za drugu, Esc ili P za pauzu. |
+| SR i EN | Svaka igra, meni i strana pomoći na srpskom (ćirilica i latinica) i engleskom od prvog builda. |
+
+## Koliko je 1.2 puna danas
+
+| Deo verzije 1.2 | Oko |
+| --- | --- |
+| Koraci sa brojem u tabeli veličina u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) | 77,5 č-m |
+| Dodato ispod te tabele: 794, 799, 800, 803, 804 (15,5), 838, 839 i 846 (6), 873 (1,5), 892 i 893 (4) | 27 č-m |
+| Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275) | 7 č-m |
+| Dogovorene stavke bez koraka (promena jezika uživo, Neo Studio, Neo Oživi, ReactOS kutija, Lite na telefonima, izvoz za Android i iOS, Gecko i Chromium, stavka za Steam) | 64 do 131 č-m |
+| **1.2 ukupno** | **oko 175 do 245 č-m**, tik ispod granice od 250 č-m |
+
+Dakle 1.2 je skoro puna. Od sada velika nova funkcija (više od oko 5 č-m) ide u 1.3; male još mogu u 1.2 dok je ispod granice.
+
+## Tema 1: Neo igre (koraci 924 do 940)
+
+Igre na nivou nezavisnih (indie) studija, napravljene u samom Neu, u **Neo BASIC-u** (male igre i primeri za učenje) i u **Rust-u** (veće), sa slikama i zvukom samo iz **CC0 i slobodnih licenci**, prerađenim u Neo izgled. **Open Games Pack** iz 1.0 (koraci 560 do 565) i njegovi nativni portovi u 1.1 (koraci 566 do 571, [GAMES.sr.md](GAMES.sr.md)) su uzor: 1.3 koristi njihov SDL sloj, taster za zamrzavanje, snimanje i strane *Kako se igra* umesto da ih pravi ponovo.
+
+### Prva tura: zagonetka, platformer i pucačina
+
+| Igra (radno ime) | Žanr | Pravi se u | Srpski ugao | Inspired by |
+| --- | --- | --- | --- | --- |
+| **Dijanin trag** (EN *Dijana's Trail*) | Zagonetka: okreći pločice da trag mirisa dovede baseta Dijanu do kosti; u kasnijim nivoima još pasa, mostovi i jednosmerne pločice | Neo BASIC (i primer za učenje) | Nivoi nose imena beogradskih ulica i parkova; saveti ćirilicom i latinicom | Pipe Mania (The Assembly Line, Amiga, 1989), Lemmings (DMA Design, Amiga, 1991) |
+| **Šumski Bane** (EN *Forest Bane*) | 2D platformer, igra koja već postoji u [GAMES.sr.md](GAMES.sr.md) bez koraka; ovde dobija korake | Rust na `neo-game.library` | Svetovi na Fruškoj gori, Tari, u Đerdapskoj klisuri i na Staroj planini, domaće životinje kao prijatelji i protivnici | Giana Sisters (Time Warp, Amiga i C64, 1987), SuperTux (slobodna, Linux, 2003) |
+| **Sputnik 89** (radno ime) | Pucačina sa bočnim pomeranjem u Osternostalgie izgledu | Rust na `neo-game.library` | Istočnoevropski svemirski stil, ekran za start kao na Galaksiji, uskršnje jaje SPUTNIK iz koraka 417 raste u igru | Project-X (Team17, Amiga, 1992), Chromium B.S.U. (slobodna, Linux, 2000) |
+
+Warblade Neo ostaje van dok licenca ne postoji ([GAMES.sr.md](GAMES.sr.md)). Kristal i njegov režim Dragulji (korak 801) imaju svoj plan.
+
+### Koraci
+
+| Korak | Šta | Inspired by | Oko |
+| --- | --- | --- | --- |
+| 924 | **`neo-game.library`**: petlja igre na stalnih 60 Hz, sprajtovi, mape pločica, pomeranje, sudari, čestice, zvuk kroz `neo-ahi.library`, džojped, pauza, snimanje u `DOCS:Games/`; u `LIBS:` kao svaki deljeni deo | AMOS (Europress, Amiga, 1990), Blitz Basic 2 (Acid Software, Amiga, 1993), SDL (1998) | 2,5 č-m |
+| 925 | **Naredbe za igre u Neo BASIC-u** (`SPRITE`, `TILES`, `HIT`, `PAD`, `SCORE`, dvojezično kao korak 815) i **Neo DOS** `IGRA LIST`, `IGRA RUN <ime>`, `IGRA SCORES` (EN `GAME`) | AMOS (1990), PICO-8 (Lexaloffle, 2015) | 1,5 č-m |
+| 926 | **Prerada u Neo izgled**: NeoPhoto › Filteri › *Neo izgled za igru* i `ASSETS RESTYLE`: Neo paleta, tamna kontura, razmera piksela 1x, 2x, 4x, Dijanine boje, paleta izabranog izgleda kao opcija | Grafx2 (slobodan, 1996), palete Deluxe Painta (Electronic Arts, Amiga, 1985) | 2 č-m |
+| 927 | **Provera licenci i zasluge**: `ASSETS IMPORT` i `ASSETS CHECK` primaju samo CC0, CC-BY, CC-BY-SA, OFL i fajlove spojive sa GPL-om, čuvaju adresu izvora, autora i licencu svakog fajla, same pišu stranu *Zasluge* u igri; provera radi u CI-ju. Izvori: Kenney (CC0), OpenGameArt (filteri CC0 i CC-BY), Quaternius (CC0), Freesound (CC0), Liberated Pixel Cup (CC-BY-SA, GPL) | Debian smernice za slobodan softver (1997), REUSE (FSFE, 2017) | 0,5 č-m |
+| 928 | **Uređivač pločica i nivoa** u Neo BASIC IDE-u (pored uređivača prozora iz koraka 866): crtaj pločice, postavljaj predmete, probaj nivo jednim tasterom (F5) | Tiled (2008), AMOS TOME (1990) | 2 č-m |
+| 929 | **Dijanin trag**, zagonetka (vidi tabelu gore): 60 nivoa, dugme za savet, dečji režim bez sata | Pipe Mania (1989) | 2 č-m |
+| 930 | **Šumski Bane**, platformer: četiri sveta, glavni protivnik u svakom, kontrolne tačke, blagi režim | Giana Sisters (1987) | 3 č-m |
+| 931 | **Sputnik 89**, pucačina: pet etapa, oružja za skupljanje, režim za dva igrača na jednoj tastaturi, CRT izgled kao opcija | Project-X (1992) | 2,5 č-m |
+| 932 | **Polica Neo igre** u Arkadi i **najbolji rezultati** po profilu (`ENVARC:` svakog profila; dečji profil ima svoju listu i nema rezultata preko mreže) | ekrani Hall of Fame (arkadne mašine, 1980-ih) | 0,5 č-m |
+| 933 | **Kontrole za svakoga**: svaki taster ili dugme džojpeda može da se premesti (podrazumevano nikad na Z ili Y), spori režim, palete za daltoniste, režim sa jednim dugmetom, režim bez bleskanja | Xbox Adaptive Controller (Microsoft, 2018), režim pomoći u igri Celeste (2018) | 1 č-m |
+| 934 | **Zvuk i muzika**: CC0 efekti; muzika napravljena u Produkciji Gramofona sa CC0 semplovima iz koraka 872; vlasnikova LTDFM muzika samo uz pisani dogovor | Protracker (Amiga, 1990), SFXR (2007) | 1 č-m |
+| 935 | **Napravi svoju igru**: čarobnjak Neo Vodiča (korak 852) sa tri šablona (zagonetka, platformer, pucačina) koji otvara igru koja radi u Neo BASIC IDE-u, plus serija lekcija u *Učenju sa Neom* ([LEARNING.sr.md](LEARNING.sr.md)) | Game Maker (1999), Scratch (MIT, 2007) | 1,5 č-m |
+| 936 | **Pakovanje i deljenje**: igra postaje paket `.neogame` na polici Riznice (korak 879); deli se samo kroz BBBS, čet ili Hive i samo uz jasan pristanak autora | itch.io (2013), Aminet (1992) | 1 č-m |
+| 937 | **Testovi igara u CI-ju**: snimljena partija se ponavlja sličicu po sličicu (`IGRA TEST`), rezultat mora da se poklopi; budžet brzine iz koraka 919 pokriva i igre | ponovljive partije (Doom demoi, id Software, 1993) | 0,5 č-m |
+| 938 | **ARM i dodir**: kontrole na ekranu za radni sto na dodir iz koraka 693, buildovi za Raspberry Pi 5; netestirano dok ARM tester ne javi | kontrole na dodir na Androidu (2010-e) | 1 č-m |
+| 939 | **Zajedničko sa Open Games Pack-om**: jedan SDL sloj (566), taster za zamrzavanje, snimanje u `DOCS:Games/` za DeLorean i strane *Kako se igra* (571) služe i portovima i Neo igrama, pa se ništa ne pravi dvaput | HaikuPorts (2010-e) | 0,5 č-m |
+| 940 | **Plan za sledeću turu**: druga tura su sada koraci 948 do 971 (tema 2); ovaj korak vodi spisak onoga što igrači i testeri traže sledeće i daje mu korake posle 971 | | 0,25 č-m |
+| | **Igre ukupno** | | **oko 23,25 č-m** |
+
+## Tema 2: demoi motora koji rastu u pune igre, još igara, Orbita i Arena 22 u punoj verziji (koraci 941 do 949 i 960 do 971)
+
+Vlasnik, 23. decembar 2026, na predlog [GAMES-1.3-PROPOSAL.sr.md](GAMES-1.3-PROPOSAL.sr.md): *„Da, sve, sa demoima motora koji rastu u igre u 1.3 (inspirisano FFE-om, 21st century gladiator itd.)”*. Zato je svaka stavka predloga u 1.3, i svaki 2.5D ili 3D demo dolazi prvi i raste u svoju punu igru. Sačuvani koraci 941 do 949 su iskorišćeni za ovo; koraci 950 do 959 pripadaju Amiga menijima (PR #280), pa se ostatak nastavlja od 960.
+
+**Prvo demoi** (svaki nekoliko minuta igre, u Arkada › Neo igre › Demoi, sa svojim izvorom kao primerom za učenje):
+
+| Korak | Demo | Motor | Raste u | Licenca | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 941 | **A. Luka** (2.5D): izometrijska jadranska luka, brodovi, trgovina klikom, dan i noć | `neo-25dgui.library` (796) | Uskoci (963) | GPL-3.0, CC0 slike | 0,75 č-m |
+| 942 | **B. Preko planina** (2.5D): slobodan let iznad visinskih mapa Tare i Durmitora | Voxel Space u `neo-25dgui.library` | sletanje na planete u Orbiti (970) | GPL-3.0; visine iz Copernicus DEM ili SRTM uz navođenje | 0,75 č-m |
+| 943 | **C. Hodnik** (2.5D): lavirint sa vratima i sprajtovima, raycaster u oko 500 redova Neo BASIC-a | `neo-game.library` (924) | lak režim Bloka 70 (962), lekcija | GPL-3.0 | 0,5 č-m |
+| 944 | **D. Noćni put** (3D): brda noću, farovi, jedan auto u poteri, budžet sličice na ekranu | `neo-3dgui.library` (799) | Potjera (964) | GPL-3.0, CC0 modeli | 1 č-m |
+| 945 | **E. Soba u Bloku 70** (3D): jedan nivo beogradske zgrade u bloku | ioquake3 (GPL-2.0) na SDL sloju (566) | Blok 70 (962) | GPL-2.0, slobodne teksture (LibreQuake, licencu proveriti, i CC0) | 1 č-m |
+| 946 | **F. Sto za fliper** (2.5D): jedan nagnut sto, prava fizika kugle, platinasta Boing kugla | `neo-game.library` + Box2D (MIT) | Fliper Kosmos (949) | GPL-3.0 + MIT | 0,75 č-m |
+| 947 | **G. Provera Godota** (3D): scena demoa D napravljena u Godotu da se uporede brzina i rad; odlučuje Godot ili `neo-3dgui.library` za velike 3D igre | Godot 4 (MIT) u Linux kutiji | odluka za 964, 970, 971 | MIT | 0,5 č-m |
+
+Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970 i 971 ih razvijaju u pune igre.
+
+**Pune igre:**
+
+| Korak | Igra | Žanr | Iz demoa | Inspired by | Oko |
+| --- | --- | --- | --- | --- | --- |
+| 948 | **Velemajstor** (EN *Grandmaster*) | Šah, Stockfish (GPL), 3D tabla kad radni sto ima 3D | | Battle Chess (Interplay, Amiga, 1988), Chessmaster (1986) | 2 č-m |
+| 949 | **Fliper Kosmos** (EN *Cosmos Pinball*) | Fliper, više stolova | 946 | Pinball Dreams (Digital Illusions, Amiga, 1992) | 3 č-m |
+| 960 | **Školsko zvono** (EN *School Bell*) | Školska avantura u stilu ZX Spectruma, pitanja iz Neo škole | | Skool Daze (Microsphere, ZX Spectrum, 1984) | 3 č-m |
+| 961 | **Ponoćni poker** (EN *Midnight Poker*) | Karte, 18+, samo odrasli profil | | automati za video poker (1970-e) | 1,5 č-m |
+| 962 | **Blok 70** (EN *Block 70*) | Pucačina iz prvog lica u beogradskom bloku, lak raycaster režim za stare PC-jeve | 943, 945 | Quake (id Software, 1996), Wolfenstein 3D (1992) | 6 č-m |
+| 963 | **Uskoci** (EN *Uskoks*) | Pomorska avantura, Jadran, 16. vek: prvo trgovina i plovidba | 941 | Pirates! (MicroProse, 1987) | 8 č-m |
+| 964 | **Potjera** (EN *Pursuit*) | Trka sa poterom | 944 | Chase H.Q. (Taito, 1988), Road Blasters (Atari Games, 1987) | 14 č-m |
+| 965 | **Kolo** | Ritam igra na taktu Gramofona | | Frequency (Harmonix, 2001), StepMania (2001) | 2 č-m |
+| 966 | **Preferans i Remi** | Tradicionalne igre kartama, LAN | | KDE igre kartama (Linux, 1990-e) | 1,5 č-m |
+| 967 | **Kalemegdan** | Odbrana kulama kroz istoriju tvrđave | | Mindustry (2017), Kingdom Rush (2011) | 2,5 č-m |
+| 968 | **Dijana i izgubljeni gramofon** (EN *Dijana and the Lost Gramophone*) | Avantura klikni-i-istraži, Neo BASIC komplet za avanture | | Lucasfilm SCUMM igre (od 1987), ScummVM (2001) | 3 č-m |
+| 969 | **Trolejbus 28** (EN *Trolleybus 28*) | 2.5D vozačka zagonetka na beogradskoj liniji | | Mini Metro (2015), OpenTTD (2004) | 2,5 č-m |
+| 970 | **Orbita, puna igra** (EN *Orbit*): mnogo zvezdanih sistema od sistema *Milanković*, sletanje na planete bez ekrana za učitavanje (demo 942), Njutnov let i borba, misije, frakcije, trgovina, brod *Galeb*; korisnici dodaju sisteme i brodove | Svemirska trgovina i borba | 804, 942 | Frontier: First Encounters (Frontier Developments, 1995) i njegov motor koji su napravili fanovi, FFE/JJFFE (ne koristi se, traži originalne podatke), Frontier: Elite II (1993), Elite (1984), Oolite (2004) | 8 č-m |
+| 971 | **Arena 22, puna igra**: kampanja kroz dane na Ušću u Beogradu 2126, pravljenje i nadogradnja borbenog robota između dana, priča, LAN saradnja i dueli, mod fajlovi | Borba u areni | 803 | Trex Warrior: 22nd Century Gladiator (Thalion, Amiga i Atari ST, 1991) | 5 č-m |
+| | **Tema 2 ukupno** | | | | **67,25 č-m** (demoi 5,25, igre 62) |
+
+Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio, Lite na telefonima, izvoz za Android i iOS) više nemaju sačuvane brojeve; dobijaju sledeće slobodne brojeve kad vlasnik kaže.
+
+## Veličina verzije 1.3
+
+| Deo | Oko |
+| --- | --- |
+| Tema 1: alati za igre i prva tura, koraci 924 do 940 | 23,25 č-m |
+| Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
+| **1.3 ukupno** | **oko 90,5 č-m** (oko 1,6 % od 1.0); 135,5 do 180,5 č-m ako tri stavke pređu iz 1.2 |
+
+**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su u PR-u #280).
+
+Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
