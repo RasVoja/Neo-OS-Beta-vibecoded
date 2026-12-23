@@ -84,6 +84,7 @@ Reči na komandnoj liniji jezgra:
 5. **Drajveri žive u korisničkom režimu kad god mogu.** Drajver dobija tačno one sposobnosti koje mu trebaju (portove, liniju prekida, memoriju uređaja) i ništa više. Drajveri u jezgru (`virtio_blk`, `virtio_input`) su privremeni, dok DMA baferi ne počnu da se dele kao sposobnosti.
 6. **Komentari kažu zašto.** Svaka datoteka počinje pasusom `//!` o tome čemu služi. Kod i komentari su na engleskom, jednostavnom, da ga početnik prati.
 7. **Jedan korak po pull request-u,** uz kratak unos u `docs/PROGRESS.md`: šta se promenilo i kako je testirano.
+8. **Svaka nova funkcija donosi jedno poboljšanje za krajnjeg korisnika i jedno za prilagođavanje** (vlasnik, 23. decembar 2026). Njen korak u jednom redu kaže šta postaje lakše nekome ko nikad ne otvara Prefs, a u jednom redu šta čovek može da promeni, skriptuje ili isključi, i prolazi listu od deset tačaka u [docs/EASY-EVERY-DAY.sr.md](docs/EASY-EVERY-DAY.sr.md).
 
 ## Dodavanje korisničkog programa
 

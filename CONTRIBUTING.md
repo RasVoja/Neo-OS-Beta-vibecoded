@@ -84,6 +84,7 @@ The kernel's `build.rs` builds the `user/` workspace and embeds the programs the
 5. **Drivers live in user mode when they can.** A driver gets exactly the capabilities it needs (ports, an interrupt line, device memory) and nothing more. Kernel drivers (`virtio_blk`, `virtio_input`) are a bootstrap until DMA buffers can be handed out as capabilities.
 6. **Comments say why.** Each file starts with a `//!` paragraph on what it is for. Write in plain English that a newcomer can follow.
 7. **One step per pull request,** with a short entry in `docs/PROGRESS.md`: what changed and how it is tested.
+8. **Every new feature brings one end-user improvement and one customisation improvement** (the owner, 23 December 2026). Its step says in one line what gets easier for someone who never opens Prefs and in one line what a person can change, script or switch off, and it passes the ten-point list in [docs/EASY-EVERY-DAY.md](docs/EASY-EVERY-DAY.md).
 
 ## Adding a user program
 
