@@ -190,7 +190,7 @@ The owner, the same evening: *"Build the Simple look, the easy mode, as a princi
 
 | Rule | What | Step |
 |---|---|---|
-| Simple look everywhere | every Neo program and game has a dark Simple look with the main actions in front; one system switch plus one per program; `SIMPLE`, `ENVARC:simple`; in games big menus, default keys, easy level | **1102** (`neo-ui.library`, desk programs and Arcade first), 1.0, 2 pm |
+| Simple look everywhere | every Neo program and game has a dark Simple look with the main actions in front; one system switch plus one per program; `SIMPLE`, `ENVARC:simple`; in games big menus, default keys, easy level | **1118** (`neo-ui.library`, desk programs and Arcade first), 1.0, 2 pm |
 | Use the OS fully | datatypes, logical names, Lux port, Plumber, Time Traveller, Brain, DreamCatcher, Gramophone, Tiles, Help, Neo DOS and Neo BASIC instead of each program's own copies; checked before a step counts as done | no step, every step carries its part |
 
-Next free step: **1103**.
+Steps 1102 to 1117 are held by other open proposals (Enforcer 1102 to 1113, browser import 1114 to 1117), so this step is **1118**; next free: **1119**.

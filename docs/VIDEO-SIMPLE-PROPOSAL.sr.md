@@ -190,7 +190,7 @@ Vlasnik, iste večeri: *„Ugradi Jednostavno (simple, tamna tema), tj. jednosta
 
 | Pravilo | Šta | Korak |
 |---|---|---|
-| Jednostavan izgled svuda | svaki Neo program i igra ima taman Jednostavan izgled sa glavnim radnjama napred; jedan prekidač za sistem i po jedan za program; `SIMPLE`, `ENVARC:simple`; u igrama veliki meniji, podrazumevani tasteri, lak nivo | **1102** (`neo-ui.library`, prvo programi stola i Arkada), 1.0, 2 č-m |
+| Jednostavan izgled svuda | svaki Neo program i igra ima taman Jednostavan izgled sa glavnim radnjama napred; jedan prekidač za sistem i po jedan za program; `SIMPLE`, `ENVARC:simple`; u igrama veliki meniji, podrazumevani tasteri, lak nivo | **1118** (`neo-ui.library`, prvo programi stola i Arkada), 1.0, 2 č-m |
 | Pun OS | datatipovi, logička imena, Lux port, Plumber, Vremeplov, Mozak, DreamCatcher, Gramofon, Pločice, Pomoć, Neo DOS i Neo BASIC umesto sopstvenih kopija svakog programa; proverava se pre nego što se korak računa kao završen | bez koraka, svaki korak nosi svoj deo |
 
-Sledeći slobodan korak: **1103**.
+Koraci 1102 do 1117 su zauzeti drugim otvorenim predlozima (Enforcer 1102 do 1113, uvoz u pregledač 1114 do 1117), pa je ovaj korak **1118**; sledeći slobodan: **1119**.
