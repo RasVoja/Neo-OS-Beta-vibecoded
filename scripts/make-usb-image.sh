@@ -140,6 +140,6 @@ if [ "\$grub_platform" = "efi" ]; then
     }
 fi
 CFG
-image=target/neo-lite-x86_64.iso
+image=target/neo-x86_64.iso
 grub-mkrescue -o "$image" "$stage" >/dev/null 2>&1 || { grub-mkrescue -o "$image" "$stage"; exit 1; }
 echo "$image"

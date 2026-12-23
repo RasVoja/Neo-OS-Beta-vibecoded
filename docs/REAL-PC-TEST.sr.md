@@ -56,7 +56,7 @@ Dosadašnji test buildovi:
 
 ## 1. Upiši sliku
 
-Preuzmi `neo-boing-platinum-os-lite-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
+Preuzmi `neo-boing-platinum-os-x86_64.iso` (ili ga napravi: `./scripts/make-usb-image.sh`) i upiši ga na ključ programom balenaEtcher, Raspberry Pi Imager, Rufus u **DD režimu**, ili sa `dd if=… of=/dev/sdX bs=4M` na Linuksu.
 
 ## 2. Pokreni
 
@@ -1305,7 +1305,7 @@ Stik ne treba, osim za stavku 14 (Secure Boot stik, po želji).
 | 11 | `DRAWER BOOT:`, pa `GRAB` i `DRAWER RAM:t/` | prozor *Drawer* sa ikonama: programi, strane teksta sa redovima, skripta; snimak ekrana kao sopstvena mala slika; slika |
 | 12 | `RUN hello-window &`, pa traka menija › Prozor › *Ikona na radnom stolu* (ili `ICONIFY`) | prozor postane svoja mala slika gore levo na radnom stolu; dupli klik ga vraća |
 | 13 | `KEYS FROM AMIGA` (i WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Pomoć › Prvi koraci, poslednja strana | tabela tastera; sedam dugmadi na poslednjoj strani (QL/8-bit, Konzola, Retko su nova) |
-| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
+| 14 | Po želji, sa Secure Boot stikom (`neo-boing-platinum-os-x86_64-secureboot.img`, Secure Boot uključen, ključ upisan): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, karike 1 do 5 *yes* |
 
 Isto kao spisak: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (slika); 6) stepeni na Baru i grafik sata; 7) Neo › Domar; 8) Stani, Dalje, X; 9) dugme ?; 10) TASKS, BREAK 5; 11) DRAWER (slika); 12) ikona na stolu; 13) KEYS FROM i sedam dugmadi; 14) po želji Secure Boot stik.
 

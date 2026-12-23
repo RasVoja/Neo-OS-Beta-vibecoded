@@ -56,7 +56,7 @@ Test builds so far:
 
 ## 1. Write the image
 
-Download `neo-boing-platinum-os-lite-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
+Download `neo-boing-platinum-os-x86_64.iso` (or build it: `./scripts/make-usb-image.sh`) and write it to the stick with balenaEtcher, Raspberry Pi Imager, Rufus in **DD mode**, or `dd if=… of=/dev/sdX bs=4M` on Linux.
 
 ## 2. Boot it
 
@@ -1305,7 +1305,7 @@ No stick needed, except for item 14 (the Secure Boot stick, optional).
 | 11 | `DRAWER BOOT:`, then `GRAB` and `DRAWER RAM:t/` | a *Drawer* window with icons: programs, text pages with their lines, the script; the grab shows as its own small picture; photo |
 | 12 | `RUN hello-window &`, then menu bar › Window › *Iconify to the desk* (or `ICONIFY`) | the window becomes a small picture of itself at the top left of the desk; a double click brings it back |
 | 13 | `KEYS FROM AMIGA` (and WINDOWS, MAC, LINUX, QL, CONSOLE, RARE); Help › First steps, last page | the key table; seven buttons on the tour's last page (QL/8-bit, Console, Rare are new) |
-| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-lite-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
+| 14 | Optional, with the Secure Boot stick (`neo-boing-platinum-os-x86_64-secureboot.img`, Secure Boot on, key enrolled): `SECUREBOOT` | *Secure Boot: on; shim, loader, Fortress and BOOT: all checked.*, links 1 to 5 *yes* |
 
 Same as a list: 1) ASSIGN; 2) DIR C:, TYPE S:, LIBS:; 3) STARTUP; 4) SECUREBOOT; 5) SENSORS (photo); 6) degrees on the Bar and the hour graph; 7) Neo › Caretaker; 8) Hold, Go, X; 9) the ? button; 10) TASKS, BREAK 5; 11) DRAWER (photo); 12) iconify; 13) KEYS FROM and the tour's seven buttons; 14) optional Secure Boot stick.
 

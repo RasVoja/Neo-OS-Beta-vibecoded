@@ -1688,7 +1688,7 @@ tbody + thead th{border-top:2px solid var(--line)}
 <section id="svima">
   <div class="sec-head"><span class="eyebrow">Neo svima</span><h2>Neo 100 i Neo Oživi: isti duh za mnogo manje novca</h2>
   <p class="note">Neo 500 i jeftin OLED ekran su i dalje previše za veći deo sveta. Zato porodica dobija dve stepenice ispod: Neo 100, jednu ARM ploču u tastaturi, i Neo Oživi, isti sistem na starim računarima. Oba razmenjuju fajlove i rade u istoj zajednici kao i veliki Neo.</p></div>
-  <div class="figure wide"><h3>Neo porodica od €0 do €4.500</h3><svg id="lite-porodica" viewBox="0 0 1200 430" role="img" aria-label="Pet stepenica: Neo Oživi od 0 do 50 evra, Neo 100 od 60 do 90 evra, Neo 500, 2000 i 4000. Svima zajednički formati fajlova, Tabla, Zadruga, Pošta po komšiluku, Znanje van mreže i Riznica sa ključa"></svg></div>
+  <div class="figure wide"><h3>Neo porodica od €0 do €4.500</h3><svg id="neo-porodica-svg" viewBox="0 0 1200 430" role="img" aria-label="Pet stepenica: Neo Oživi od 0 do 50 evra, Neo 100 od 60 do 90 evra, Neo 500, 2000 i 4000. Svima zajednički formati fajlova, Tabla, Zadruga, Pošta po komšiluku, Znanje van mreže i Riznica sa ključa"></svg></div>
   <div class="principles">
     <div class="pr"><span class="name">Neo 100</span><h3>Računar u tastaturi za €60 do 90</h3><dl>
       <dt>Šta</dt><dd>Jedan ARM čip klase malih pločastih računara (4 jezgra, 4 do 8 GB), eMMC, WiFi, dva USB-a, HDMI i kompozitni izlaz. Bez FPGA, VSA-6000 i Satelita.</dd>
@@ -2608,7 +2608,7 @@ o+=`<rect x="24" y="318" width="1150" height="44" rx="8" fill="none" stroke="var
 o+=t(40,345,'Zajedničko svima:  isti formati fajlova  ·  Tabla  ·  Zadruga i pozajmica snage  ·  Pošta po komšiluku  ·  Znanje van mreže  ·  Riznica sa ključa',{s:12.5,b:1});
 o+=t(24,392,'Neo 100 i Oživi pozajmljuju snagu od većih Neo računara u klubu ili školi preko Zadruge, za render, prevod i velike poslove.',{s:11.5,m:1,c:'var(--muted)'});
 o+=t(24,412,'Cene su procena. Neo 100 i Oživi rade samo u stilu Retro i bez FPGA, a stare igre idu kroz emulator.',{s:11.5,m:1,c:'var(--muted)'});
-$("lite-porodica").innerHTML=o;
+$("neo-porodica-svg").innerHTML=o;
 })();
 // Lepota bez tereta + zvuk
 (function(){

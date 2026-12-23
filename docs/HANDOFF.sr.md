@@ -15,7 +15,7 @@ Za programera, ili AI asistenta sa malim kontekstom (na primer besplatan nalog),
 
 ## Pravila za svaki korak
 
-- Jedan korak, jedna grana, nazvana `claude/neo-lite-stepNN-kratak-naziv`, jedan pull request.
+- Jedan korak, jedna grana, nazvana `claude/neo-stepNN-kratak-naziv`, jedan pull request.
 - Probe paljenja moraju da prolaze: `./scripts/test-boot-x86_64.sh`, `./scripts/test-boot-aarch64.sh`, `./scripts/test-usb-x86_64.sh`. Kad se doda program, ažurirati brojeve fajlova u skriptama.
 - Formatirati sa `cargo fmt` u korenu i u `user/`.
 - Na kraju koraka dodati zapis u PROGRESS.md i štiklirati liniju u STATUS.md.

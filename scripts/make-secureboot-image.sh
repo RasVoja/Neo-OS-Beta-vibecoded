@@ -32,7 +32,7 @@ rm -rf "$stage"
 mkdir -p "$stage"
 sbsign --key "$keys/neo-sb.key" --cert "$keys/neo-sb.crt" \
     --output "$stage/grubx64.efi" loader/target/x86_64-unknown-uefi/release/neo-loader.efi >/dev/null
-image=target/neo-lite-x86_64-secureboot.img
+image=target/neo-x86_64-secureboot.img
 rm -f "$image"
 truncate -s 96M "$image"
 # One partition (type EF, EFI System) from 1 MiB to the end, in an MBR.

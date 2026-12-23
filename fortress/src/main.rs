@@ -266,8 +266,8 @@ fn heap_test() -> bool {
     }
 
     let mut s = String::from("Neo");
-    s.push_str(" Lite");
-    ok &= s == "Neo Lite";
+    s.push_str(" Boing");
+    ok &= s == "Neo Boing";
     drop(s);
 
     // Everything the test took was given back, and merged again: the free

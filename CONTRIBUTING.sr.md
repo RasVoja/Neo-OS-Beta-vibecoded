@@ -43,11 +43,11 @@ Neo DOS sa slikom za podizanje i ekranom pokreće se sa istim QEMU opcijama koje
 ### Slika za podizanje na PC-ju
 
 ```sh
-./scripts/make-usb-image.sh        # target/neo-lite-x86_64.iso, za PC sa BIOS-om i UEFI-jem
+./scripts/make-usb-image.sh        # target/neo-x86_64.iso, za PC sa BIOS-om i UEFI-jem
 ./scripts/test-usb-x86_64.sh       # podiže tu sliku sa BIOS-om i sa UEFI-jem i pokreće samoproveru
 ```
 
-Slika je hibridni ISO: GRUB učitava Tvrđavu preko Multiboot2, a sliku za podizanje kao modul. Podigni je u QEMU-u (`qemu-system-x86_64 -machine q35 -m 512M -cdrom target/neo-lite-x86_64.iso`) ili je upiši na USB fleš. Prva stavka menija pokreće radnu površinu i Neo DOS, druga samoproveru. Potrebni su `grub-pc-bin`, `grub-efi-amd64-bin`, `xorriso`, `mtools` i, za UEFI test, `ovmf`. Na pravom PC-ju radna površina se pojavljuje na ekranu koji podesi GRUB (UEFI GOP ili VBE); kucanje i miš rade sa USB tastaturom i mišem uključenim direktno u PC (xHCI, boot protokol) ili sa PS/2.
+Slika je hibridni ISO: GRUB učitava Tvrđavu preko Multiboot2, a sliku za podizanje kao modul. Podigni je u QEMU-u (`qemu-system-x86_64 -machine q35 -m 512M -cdrom target/neo-x86_64.iso`) ili je upiši na USB fleš. Prva stavka menija pokreće radnu površinu i Neo DOS, druga samoproveru. Potrebni su `grub-pc-bin`, `grub-efi-amd64-bin`, `xorriso`, `mtools` i, za UEFI test, `ovmf`. Na pravom PC-ju radna površina se pojavljuje na ekranu koji podesi GRUB (UEFI GOP ili VBE); kucanje i miš rade sa USB tastaturom i mišem uključenim direktno u PC (xHCI, boot protokol) ili sa PS/2.
 
 Reči na komandnoj liniji jezgra:
 

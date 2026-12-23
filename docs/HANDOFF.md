@@ -15,7 +15,7 @@ For a developer, or an AI assistant with a small context window (for example a f
 
 ## Rules for every step
 
-- One step, one branch, named `claude/neo-lite-stepNN-short-name`, one pull request.
+- One step, one branch, named `claude/neo-stepNN-short-name`, one pull request.
 - Keep the boot tests green: `./scripts/test-boot-x86_64.sh`, `./scripts/test-boot-aarch64.sh`, `./scripts/test-usb-x86_64.sh`. Update the file counts in the scripts when you add a program.
 - Format with `cargo fmt` in the root and in `user/`.
 - At the end of a step, add an entry to PROGRESS.md and tick the line in STATUS.md.

@@ -756,7 +756,7 @@ x86_64)" -append neo.shell`.
   loader's magic to `kmain`, which turns the Multiboot2 information
   (command line, first module, memory map) into the PVH start info the
   rest of the kernel already reads (`pvh::BootInfo::from_multiboot2`).
-- `scripts/make-usb-image.sh` builds `target/neo-lite-x86_64.iso`, a hybrid
+- `scripts/make-usb-image.sh` builds `target/neo-x86_64.iso`, a hybrid
   ISO from grub-mkrescue for CD or USB stick. Its menu starts the desk and
   Neo DOS, or the self-test.
 - `scripts/test-usb-x86_64.sh` boots it with SeaBIOS and with OVMF (UEFI);
@@ -901,7 +901,7 @@ are covered; next is trying the image on real machines.
   8c that needs nothing more than the desk.
 - Her head is the logo at the left end of the Bar; the first window shows
   her beside the name "Neo Boing Platinum OS". The name also replaces
-  the old name "Neo OS Lite" in the GRUB menu, Neo DOS VERSION and the README files of
+  the old name "Neo OS" in the GRUB menu, Neo DOS VERSION and the README files of
   the boot image and the disk.
 - The display self-test checks her colours in her place, that her frame
   changes, and the greeting bubble, on both architectures.
@@ -3817,13 +3817,13 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 | --- | --- | --- |
 | 865 | **`neo-basic.library`** (alias `neobasic.library`): a small Neo BASIC any program can carry for macros. PRINT (and `?`), LET, IF THEN, GOTO, GOSUB/RETURN, FOR/NEXT/STEP, END, REM, `:` between statements, LEN, ABS, STR$, CHR$, MOD, AND, OR, NOT; `DOS "…"` runs a Neo DOS command, `LUX "…"` a program's action. A step limit stops a program that never ends. `BASIC <file>` runs a program, `BASIC <statements>` one line. Neo menu › *Tools › Neo BASIC* | `user/neo-basic/`, `user/neodos/src/basic.rs` |
 | 866 | **Catalogs from a guide**: `WIZARD CATALOG <guide>` writes `DH0:catalogs/<guide>.sr-Latn.catalog`, `.sr-Cyrl.catalog` (made from the Latin one) and `.en.catalog` with the title, every question and every plan line as `key = text`; a translator changes the text after `=`. `LOCALE CATALOG <guide>.en title` reads one. The window editor of step 866 waits for the Neo BASIC IDE | `user/neo-guide/`, `user/neodos/src/guide.rs`, `user/neodos/src/libapis.rs` |
-| 878 | **What to install**: `INSTALL GROUPS` shows eight groups (Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop) with planned sizes; `INSTALL GROUPS LITE`, `ALL` or `office,music`. The choice is kept in ENVARC:installgroups, `INSTALL PLAN` shows it and the install guide asks it. Neo menu › *What to install (groups)* | `user/neodos/src/groups.rs`, `install.rs` |
+| 878 | **What to install**: `INSTALL GROUPS` shows eight groups (Basics, Office, Classroom, Creative, Games, Retro and Arcade, Music, Develop) with planned sizes; `INSTALL GROUPS SMALL`, `ALL` or `office,music`. The choice is kept in ENVARC:installgroups, `INSTALL PLAN` shows it and the install guide asks it. Neo menu › *What to install (groups)* | `user/neodos/src/groups.rs`, `install.rs` |
 
 - Moved forward from 1.1 (865, 866): the owner asked for 20 steps that can be coded now.
 - Inspired by: ARexx in every Amiga program (1987), VBA (Microsoft, 1993), SuperBASIC (Sinclair QL, 1984); locale.library catalogs and CatComp (AmigaOS 2.1, 1992), wizard.library (HAAGE & PARTNER, Amiga, 1996); the NixOS installer's package sets (2003/2006), MorphOS Chrysalis.
 - Not done: the window editor (866) needs the Neo BASIC IDE; the groups other than Basics have no packages yet (Treasury, 879).
 - `LIBSTAT` shows eleven libraries.
-- Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS LITE and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
+- Tested in QEMU (boot test: a FOR loop, functions and DOS inside BASIC, INSTALL GROUPS SMALL and a choice of groups, WIZARD CATALOG sound with LOCALE CATALOG reading English, Cyrillic and Latin). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bb.
 - About 300 h (865 150, 866 70, 878 80).
 
 ## Wave, Ritam 8, Kiselina 3 and SAMPLES: (17 December 2026, steps 867, 871 and 872)

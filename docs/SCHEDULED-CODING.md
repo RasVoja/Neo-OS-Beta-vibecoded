@@ -34,7 +34,7 @@ Goal: your Threadripper PRO 3945WX (Windows) runs Claude Code on a schedule. Eac
 | `timeout 4h` | wall-clock cap |
 | `flock` | never two runs at once |
 
-The rules for the step itself are in [scripts/nightly-prompt.md](../scripts/nightly-prompt.md): one branch `claude/neo-lite-stepNN-…`, boot tests before and after, no force-push, never `main`, PROGRESS and STATUS updated, a PR. If a test fails, the step is reverted and nothing is pushed.
+The rules for the step itself are in [scripts/nightly-prompt.md](../scripts/nightly-prompt.md): one branch `claude/neo-stepNN-…`, boot tests before and after, no force-push, never `main`, PROGRESS and STATUS updated, a PR. If a test fails, the step is reverted and nothing is pushed.
 
 **What the script does not guarantee by itself:** the pattern `git push origin claude/*` does not explicitly forbid `--force`. Turn on branch protection for `main` on GitHub (no direct pushes, no force-push) and merge PRs only yourself.
 
