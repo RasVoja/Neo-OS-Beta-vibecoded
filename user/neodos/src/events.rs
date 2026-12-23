@@ -79,7 +79,8 @@ pub fn fire_network() {
 /// Called before each prompt: runs what is waiting.
 pub fn pending(shell: &mut Shell, hist: &History) {
     let go = unsafe { core::mem::replace(&mut *core::ptr::addr_of_mut!(NETWORK_PENDING), false) };
-    if go {
+    // Step 577: not on an Offline day.
+    if go && !crate::offline::active() {
         fire(shell, hist, "network");
     }
     let stick = unsafe { core::mem::replace(&mut *core::ptr::addr_of_mut!(STICK_PENDING), false) };

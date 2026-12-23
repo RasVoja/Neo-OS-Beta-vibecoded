@@ -873,7 +873,19 @@ pub fn capture_start(buf: &mut [u8]) {
 
 /// Ends the capture; returns how many bytes were copied.
 pub fn capture_end() -> usize {
+    unsafe { QUIET = false };
     unsafe { core::mem::replace(&mut *core::ptr::addr_of_mut!(CAPTURE), (core::ptr::null_mut(), 0, 0)).2 }
+}
+
+/// While a quiet capture runs, `print!` writes only into the buffer, not
+/// on the screen (Neo DOS `>`, `>>`, `NIL:` and `|`, step 274).
+static mut QUIET: bool = false;
+
+/// Like `capture_start`, but nothing reaches the screen until
+/// `capture_end`.
+pub fn capture_quiet(buf: &mut [u8]) {
+    capture_start(buf);
+    unsafe { QUIET = true };
 }
 
 impl fmt::Write for Console {
@@ -891,6 +903,9 @@ impl fmt::Write for Console {
                 let n = s.len().min(c.1 - c.2);
                 core::ptr::copy_nonoverlapping(s.as_ptr(), c.0.add(c.2), n);
                 c.2 += n;
+            }
+            if QUIET {
+                return Ok(());
             }
         }
         print(s).map(|_| ()).map_err(|_| fmt::Error)
@@ -1318,3 +1333,5 @@ pub const HW_CLIP: u64 = 44;
 /// PRINTERS (step 708): the USB printers, `path|vid:pid|protocol|Device ID`
 /// a line each.
 pub const HW_PRINTERS: u64 = 45;
+/// ENERGY (step 579): `rapl <source> <microjoules> <ticks>` or `none <why>`.
+pub const HW_ENERGY: u64 = 46;

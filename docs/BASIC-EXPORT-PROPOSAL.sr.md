@@ -143,7 +143,7 @@ Ideje koje su već u docs se ne ponavljaju: događaji (H4), dugmad od površina 
 | 989 | **Neo Player za Android i iOS** (na iOS-u prvo veb aplikacija) | Podeli van Nea › Telefon | Hollywood Player za Android (2010-e, za proveru) | 3 č-m | 1.2 |
 | 990 | **Demo i video** *„Napravi u Neu, igraj bilo gde”* (mapa › blokovi › tekst › izvoz › pregledač), stavka 36 u UNIQUE-FEATURES, demo u pregledaču na GitHub Pages, na sledećem milestone-u | docs, `docs/html/en/demo/neo-anywhere.html`, `docs/html/sr/demo/neo-svuda.html` | | 0,5 č-m | 1.0 |
 
-**Zbirovi (predlog):** 1.0 = 976, 977, 979, 980, 983, 990 = **9 č-m**; 1.1 = 978, 981, 982, 984, 985, 986, 988 = **12 č-m**; 1.2 = 987, 989 = **5 č-m**; ukupno **26 č-m**. Upisano u ROADMAP-1.0 (SR i EN) sa napomenom o veličini i redom inspiracija 23. decembra 2026. Sledeći slobodan korak: **991**.
+**Zbirovi (predlog):** 1.0 = 976, 977, 979, 980, 983, 990 = **9 č-m**; 1.1 = 978, 981, 982, 984, 985, 986, 988 = **12 č-m**; 1.2 = 987, 989 = **5 č-m**; ukupno **26 č-m**. Upisano u ROADMAP-1.0 (SR i EN) sa napomenom o veličini i redom inspiracija 23. decembra 2026. Sledeći slobodan korak: **1001** (991 do 1000 su otišli na korake u stilu Puma Phone-a).
 
 ## Pitanja za vlasnika
 

@@ -143,7 +143,7 @@ Ideas already in the docs are not repeated: events (H4), buttons from areas (H5,
 | 989 | **Neo Player for Android and iOS** (web app first on iOS) | Share outside Neo › Phone | Hollywood Player for Android (2010s, to be checked) | 3 pm | 1.2 |
 | 990 | **Demo and video** *"Make it in Neo, play it anywhere"* (map › blocks › text › export › browser), UNIQUE-FEATURES item 36, browser demo on GitHub Pages, at the next milestone | docs, `docs/html/en/demo/neo-anywhere.html`, `docs/html/sr/demo/neo-svuda.html` | | 0.5 pm | 1.0 |
 
-**Sums (proposal):** 1.0 = 976, 977, 979, 980, 983, 990 = **9 pm**; 1.1 = 978, 981, 982, 984, 985, 986, 988 = **12 pm**; 1.2 = 987, 989 = **5 pm**; total **26 pm**. Written into ROADMAP-1.0 (SR and EN) with the size note and the inspirations row on 23 December 2026. Next free step: **991**.
+**Sums (proposal):** 1.0 = 976, 977, 979, 980, 983, 990 = **9 pm**; 1.1 = 978, 981, 982, 984, 985, 986, 988 = **12 pm**; 1.2 = 987, 989 = **5 pm**; total **26 pm**. Written into ROADMAP-1.0 (SR and EN) with the size note and the inspirations row on 23 December 2026. Next free step: **1001** (991 to 1000 went to the Puma Phone style steps).
 
 ## Questions for the owner
 

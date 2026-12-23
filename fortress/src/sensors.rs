@@ -60,7 +60,7 @@ fn amd_smn(reg: u32) -> Option<u32> {
 }
 
 #[cfg(target_arch = "x86_64")]
-fn cpu_ids() -> ([u8; 12], u32, u32, u32) {
+pub(crate) fn cpu_ids() -> ([u8; 12], u32, u32, u32) {
     use core::arch::x86_64::__cpuid;
     let l0 = __cpuid(0);
     let mut vendor = [0u8; 12];
