@@ -8,6 +8,8 @@ The owner asked (29 November 2026): *"Prioritise and apply all the listed OS ins
 
 **Rule: everything is reachable from Neo DOS, the GUI and Neo BASIC** (the owner, 18 December 2026). All of Neo BASIC is in 1.0. In 1.1 and 1.2, Neo BASIC and Neo DOS grow with the OS: every new OS capability gets an entry in the GUI (a menu, the Start menu or Prefs), a Neo DOS command and a Neo BASIC statement or function. The rule adds no steps: the additions belong to the step that brings the capability. See [NEO-BASIC.md](NEO-BASIC.md).
 
+**Slogan for that rule** (adopted 18 December 2026): *3 ways to do things: with graphics, with DOS commands, and in the BASIC programming language.* (Serbian *3 načina za svaki posao.*) It adds no steps and changes no estimate.
+
 Everything in groups 1 to 5 is **[lite]**: software for ordinary x86_64 and ARM computers, with no Neo hardware. Group 6 is kept apart.
 
 ## Where we are
