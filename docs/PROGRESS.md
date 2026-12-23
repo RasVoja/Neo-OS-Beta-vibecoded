@@ -4220,3 +4220,12 @@ The rest of 4aq passed on the WRX80 (INSTALL UPDATE NVME, Windows first, looks, 
 - Decided (unattended): only seven keywords have short forms (those SuperBASIC shows with lower-case tails); the shortest form is three letters (four for PROCedure and FUNCtion) so that common names stay free. Serbian keywords (`DEFiniši PROCeduru`) wait for the Serbian language pack of Neo BASIC.
 - Tested: host tests in `user/neo-basic` (27: a program in short words, names that only start like keywords, three listings); boot test (x86_64): a new block writes a program in short words, lists it and runs a short-word procedure in Neo DOS. Boot tests passed in QEMU without KVM: `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 - About 10 h.
+
+## Neo BASIC steps 258 to 261: what is left (23 December 2026)
+
+Merged in one branch from the twelve patches of 18 December (`git am`, in order, on `bcddefd`): steps 258 (all of B1 to B13), 259 (all of B14 to B18), 260 (except `FSERVE`) and 261 (except `CLOCK` and `ALARM`), plus step 235 for seconds per start-up line.
+
+- Done and removed from the open roadmap: 258 and 259 in full; 260 files, channels, folders, wildcards, copy family, `GET`/`PUT`; 261 text and number functions, `PRINT_USING`, date words; 235 seconds per line.
+- Still open: `FSERVE` (waits for the Neo network disk, step 243); `CLOCK` and `ALARM` (wait for the desk's timers); 262 (programs as tasks), 263 (matrices), 264 (pictures and sound), 265 (editor), 266 (freeze key), 268 (demo), 269 (SymbOS ideas); 235 start later and history.
+- The size estimate for the 258 to 269 group (19 pm) is not yet reduced; it needs a re-estimate by the owner.
+- Tested: 27 host tests in `user/neo-basic` pass (`cargo test --target x86_64-unknown-linux-gnu`). Boot tests were run in the patch session (QEMU without KVM): `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
