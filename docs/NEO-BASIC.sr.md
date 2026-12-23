@@ -183,6 +183,8 @@ Da, Neo BASIC može da se kodira vizuelno. Pravilo je **jedan program, više lic
 | V5 | **Putanje za ono što se kreće: `PATH 1 DRAW`, `SPRITE 2 FOLLOW PATH 1`** | Nacrtaj putanju mišem na pozornici; sprajt ili sloj je prati, sa brzinom i ponavljanjem, bez koda za svaki korak | AMAL, jezik animacije u AMOS-u (Europress, Amiga, 1990) | |
 | V6 | **Žive vrednosti na slici** | Dok program radi, svaki blok ili ikona toka pokazuje koliko puta se izvršila i koje vrednosti koristi; taster za zamrzavanje (B54) staje na bloku | Scratchovo živo izvršavanje (2007); ideja MEGA65 Freezera (B54) | |
 
+**Pouke iz Blueprints-a (predlog, 23. decembar 2026):** priključci i žice sa tipom, živi debager na grafu, pretraga čvorova po kontekstu, skupljanje u proceduru ili makro, događaji i interfejsi, i čista podela između Rust biblioteka i Neo BASIC-a, predloženi kao koraci 1114 do 1125 u [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md).
+
 ## 11. Od DreamCatcher mape uma do programa, i nazad
 
 Da, i lako, jer je DreamCatcher tabla već običan tekstualni fajl čvorova i veza ([DREAMCATCHER.sr.md](DREAMCATCHER.sr.md)). **Napravi program od ove mape** u meniju DreamCatchera (i `FROM MAP "Ideje/Igra"` u Neo BASIC-u) pretvara tablu u kostur Neo BASIC programa po jednostavnim, vidljivim pravilima:

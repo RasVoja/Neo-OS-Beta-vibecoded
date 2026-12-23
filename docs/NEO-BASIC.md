@@ -183,6 +183,8 @@ Yes, Neo BASIC can be coded visually. The rule is **one program, several faces**
 | V5 | **Paths for moving things: `PATH 1 DRAW`, `SPRITE 2 FOLLOW PATH 1`** | Draw a path with the mouse on the stage; a sprite or layer follows it, with speed and loops, without code for each step | AMAL, the animation language of AMOS (Europress, Amiga, 1990) | |
 | V6 | **Live values on the picture** | While the program runs, each block or flow icon shows how many times it ran and the values it is using; the freeze key (B54) stops on a block | Scratch's live run (2007); MEGA65 Freezer idea (B54) | |
 
+**Lessons from Blueprints (proposal, 23 December 2026):** typed pins and wires, a live debugger on the graph, context search for nodes, collapse to procedure or macro, events and interfaces, and a clean split between Rust libraries and Neo BASIC, proposed as steps 1114 to 1125 in [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md).
+
 ## 11. From a DreamCatcher mind map to a program, and back
 
 Yes, and easily, because a DreamCatcher board is already a plain text file of nodes and links ([DREAMCATCHER.md](DREAMCATCHER.md)). **Make a program from this map** in DreamCatcher's menu (and `FROM MAP "Ideas/Game"` in Neo BASIC) turns the board into a Neo BASIC skeleton by simple, visible rules:
