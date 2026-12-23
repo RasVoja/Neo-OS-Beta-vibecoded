@@ -88,4 +88,6 @@ Nothing moves until the owner says so.
 
 **Next free step number after this page: 950.**
 
+**Proposal (23 December 2026), no step numbers yet:** more games (the named games that have no version, five new ones) and 2.5D and 3D engine demos that grow into full games, about 54 pm: [GAMES-1.3-PROPOSAL.md](GAMES-1.3-PROPOSAL.md).
+
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

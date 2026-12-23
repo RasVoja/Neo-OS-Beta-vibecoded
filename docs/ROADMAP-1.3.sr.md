@@ -88,4 +88,6 @@ Ništa ne prelazi dok vlasnik ne kaže.
 
 **Sledeći slobodan korak posle ove strane: 950.**
 
+**Predlog (23. decembar 2026), još bez brojeva koraka:** još igara (imenovane igre bez verzije, pet novih) i demoi 2.5D i 3D motora koji rastu u pune igre, oko 54 č-m: [GAMES-1.3-PROPOSAL.sr.md](GAMES-1.3-PROPOSAL.sr.md).
+
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).
