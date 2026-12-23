@@ -1,6 +1,6 @@
-# Video Elements: jednostavan, taman video editor koji raste u profesionalni
+# NeoFilm Jednostavno (Simple): jednostavan, taman video editor koji raste u profesionalni
 
-[English](VIDEO-ELEMENTS-PROPOSAL.md) · **Srpski** · Predlog od 23. decembra 2026. Samo dokumentacija, ništa nije kodirano. **Još nije usvojeno**; brojevi koraka ispod su privremeni (vidi odeljak 9)
+[English](VIDEO-SIMPLE-PROPOSAL.md) · **Srpski** · Predlog od 23. decembra 2026 (radno ime *Video Elements*, vlasnik ga je istog dana preimenovao u **Simple / Jednostavno**). Samo dokumentacija, ništa nije kodirano. **Još nije usvojeno**; brojevi koraka ispod su privremeni (vidi odeljak 9)
 
 Vlasnik je pitao (23. decembra 2026): *„Više mi se sviđa izgled Adobe Premiere Elements-a, pa i jednostavniji izgled Shotcut-a, nego Kdenlive 2026 (ili profesionalni izgled DaVinci Resolve-a). I voleo bih tamnu temu za montažu. Da li je to moguće? Koliko posla, i da li je lakše preobući Shotcut nego Kdenlive u taj izgled i lakoću rada? Kako to utiče na mogućnosti korisnika i snagu editora koji nudimo? Uzmi Premiere Elements 2023 kao uzor za izgled i mogućnosti. Ili da to bude budući Video Elements editor u 1.3? Pošto Kdenlive još nije kodiran, a moćniji je i složeniji, možda da ga pomerimo u 1.3, a sada uradimo Shotcut sa Elements izgledom? Idealno jedan video program koji raste od Elements / Normalno do pro moda. Da li se video motor može menjati kao web motor ili audio sloj?"*
 
@@ -14,8 +14,8 @@ Vlasnik je pitao (23. decembra 2026): *„Više mi se sviđa izgled Adobe Premie
 | Da li korisnik gubi snagu? | Na kraju ne. U 1.0 dobija punu snagu Shotcut-a na jedan klik (*Stručno*), što pokriva većinu kućnog, školskog i rada za kanale. Do Pro moda (Kdenlive, 1.3) čekaju: više kamera, prepoznavanje scena, maske predmeta, napredni naslovi i dublji niz efekata |
 | Jedan video program od Elements-a do pro? | **Da: NeoFilm ostaje jedini video program**, sa nivoima Brzo → Vođeno → Stručno (Shotcut) i kasnije **Pro** (Kdenlive). Oba rade na istom motoru (MLT), pa projekat može da pređe naviše |
 | Može li se video motor menjati kao web motor? | **Delimično.** Slojevi *ispod* editora (dekodiranje, kodiranje, obrada na GPU-u, prikaz) menjaju se kao audio sloj. Sam motor montaže (MLT) dele Shotcut i Kdenlive, pa ga ne treba menjati; projekti prelaze između editora preko OpenTimelineIO-a, a ne zamenom motora |
-| Kdenlive u 1.3, Shotcut sa Elements izgledom u 1.0? | **Da, ima smisla** (tabela u odeljku 8). Smanjuje rizik 1.0, daje traženi izgled odmah, a Kdenlive se vraća kao Pro mod kad 1.0 do 1.2 budu gotovi |
-| Jedan sukob imena | **VideoCraft** je već naš video **konvertor** (HandBrake, *Konvertuj u…*, [APP-NAMES.sr.md](APP-NAMES.sr.md)). Pro mod treba drugo ime, ili konvertor treba preimenovati (D1) |
+| Kdenlive u 1.3, Shotcut sa Jednostavnim izgledom u 1.0? | **Da, ima smisla** (tabela u odeljku 8). Smanjuje rizik 1.0, daje traženi izgled odmah, a Kdenlive se vraća kao Pro mod kad 1.0 do 1.2 budu gotovi |
+| Imena (odlučeno) | **NeoFilm Jednostavno (Simple)** za jednostavan izgled, **NeoFilm Pro** za pro mod; **VideoCraft** ostaje naš video konvertor (HandBrake, *Konvertuj u…*, [APP-NAMES.sr.md](APP-NAMES.sr.md)) |
 
 ## 1. Gde smo danas
 
@@ -72,7 +72,7 @@ Proverene verzije: **Premiere Elements 2023** (Adobe, Windows i macOS, plaćen),
 
 | Opcija | Šta je | Shotcut | Kdenlive | Šta korisnik dobija |
 |---|---|---|---|---|
-| **A. Samo tema i raspored** | Neo tamna paleta i Qt stilski list, raspored *Elements* (veliki plejer, linija ispod, traka velikih dugmadi), Neo fontovi, jezik, prečice sa Win tasterom | **1,5 do 2,5 č-m**; bez promene koda Shotcut-a | 2,5 do 4 č-m; mnogo više panela, KDE šema boja i XMLGUI menija za skraćivanje | izgled, ali i dalje svi meniji |
+| **A. Samo tema i raspored** | Neo tamna paleta i Qt stilski list, raspored *Jednostavno* (veliki plejer, linija ispod, traka velikih dugmadi), Neo fontovi, jezik, prečice sa Win tasterom | **1,5 do 2,5 č-m**; bez promene koda Shotcut-a | 2,5 do 4 č-m; mnogo više panela, KDE šema boja i XMLGUI menija za skraćivanje | izgled, ali i dalje svi meniji |
 | **B. A + nivoi Brzo i Vođeno** | A, plus mala zakrpa za Shotcut za **Prost raspored** (skriva panele, velika dugmad, nudimo je autorima), plus Vođena montaža i Brzi film sa Neo strane (Neo Vodič napiše MLT projekat i otvori ga) | **6 do 8 č-m** (1.0 i 1.1) | 10 do 14 č-m; Kdenlive projekat ima više sopstvene strukture, više za krpljenje i održavanje | osećaj Elements-a, puna snaga Shotcut-a na jedan klik |
 | **C. Nov Neo Kit prozor nad MLT-om** | Naš Rust/Neo Kit editor nad MLT motorom | 25 do 45 č-m (bilo koji motor) | isto | pun Neo izgled, ali godine rada da stigne Shotcut; nijedno uputstvo sa mreže više ne važi |
 
@@ -84,7 +84,7 @@ Proverene verzije: **Premiere Elements 2023** (Adobe, Windows i macOS, plaćen),
 
 ## 4. Kako to menja mogućnosti i snagu
 
-| | Kdenlive kao NeoFilm u 1.0 (današnji plan) | Shotcut sa Elements rasporedom u 1.0 (ovaj predlog) |
+| | Kdenlive kao NeoFilm u 1.0 (današnji plan) | Shotcut sa Jednostavnim izgledom u 1.0 (ovaj predlog) |
 |---|---|---|
 | Početnik, dete, škola | strmo; morali bismo mnogo da sakrijemo | **nivoi Brzo i Vođeno**, tamno i mirno |
 | Porodični film, svadba, slava, kanal | da | da |
@@ -103,15 +103,15 @@ Jedan video program, **NeoFilm**, jedna ikona, jedna stavka u Neo meniju. Unutra
 | **Brzo** | Quick | Shotcut, Prost raspored, velika dugmad, vidi se jedna video i jedna muzička linija | 1.0 | Elements *Quick* |
 | **Vođeno** | Guided | isti prozor, sa čarobnjakom Neo Vodiča u bočnom panelu (*Iseci dosadan deo*, *Dodaj naslov*, *Muzika ispod govora*, *Napravi za telefon*, *Stari VHS izgled*…) | 1.0 prva 3 vodiča, 1.1 ostali | Elements *Guided* |
 | **Stručno** | Expert | pun Shotcut, svi paneli, u Neo tamnoj temi | 1.0 | Shotcut / Elements *Expert* |
-| **Pro** | Pro (ime u D1) | Kdenlive otvara isti projekat (preko OpenTimelineIO-a) za više kamera, maske i dubok niz efekata | 1.3 | Kdenlive u Neo tamnoj temi |
+| **Pro** | **NeoFilm Pro** | Kdenlive otvara isti projekat (preko OpenTimelineIO-a) za više kamera, maske i dubok niz efekata | 1.3 | Kdenlive u Neo tamnoj temi |
 
 - **Podrazumevano:** Brzo za novog korisnika i u Dečjoj sobi, Stručno kad ga korisnik izabere; izbor se čuva po profilu (`ENVARC:film/level`).
 - **Prelazak naviše** je jedan klik (*Prikaz › Nivo › Stručno*); **prelazak u Pro** je *Fajl › Otvori u Pro modu*, koji napiše OTIO fajl i otvori ga u Kdenlive-u; originalni Shotcut projekat ostaje.
 - **Meniji i tasteri:** ikona NeoFilm u Start › Video i padajući meni *NeoFilm › Nivo*; prečice sa Win tasterom, nijedna na Z ili Y; Neo DOS `FILM LEVEL QUICK | GUIDED | EXPERT | PRO`, `FILM NEW FROM ALBUM`, `FILM ENGINE`.
-- **Elements izgled uključen ili isključen (vlasnik, 23. decembar 2026):** *Podešavanja › Video › Elements izgled* (i NeoFilm › Podešavanja) je jedan prekidač, podrazumevano **Uključeno**. **Uključeno**: tamna tema *Montažna sala* i raspored kao u Elements-u (traka velikih dugmadi, veliki plejer). **Isključeno**: običan Shotcut izgled i raspored, prati izgled stola (svetao ili taman). Nivo (Brzo, Vođeno, Stručno, Pro) i prekidač su nezavisni, pa i Stručno može u Elements izgledu. Čuva se po profilu u `ENVARC:film/elements` (`ON` / `OFF`); Neo DOS `FILM LOOK ELEMENTS ON | OFF`; padajući meni *NeoFilm › Prikaz › Elements izgled*. Deo V1 i V2.
+- **Jednostavan izgled (Simple) uključen ili isključen (vlasnik, 23. decembar 2026):** *Podešavanja › Video › Jednostavan izgled* (i NeoFilm › Podešavanja) je jedan prekidač, podrazumevano **Uključeno**. **Uključeno**: tamna tema *Montažna sala* i Jednostavan raspored (traka velikih dugmadi, veliki plejer). **Isključeno**: običan Shotcut izgled i raspored, prati izgled stola (svetao ili taman). Nivo (Brzo, Vođeno, Stručno, Pro) i prekidač su nezavisni, pa i Stručno može u Jednostavnom izgledu. Čuva se po profilu u `ENVARC:film/simple` (`ON` / `OFF`); Neo DOS `FILM LOOK SIMPLE ON | OFF`; padajući meni *NeoFilm › Prikaz › Jednostavan izgled*. Deo V1 i V2.
 - **Tamna tema:** *Montažna sala* (EN *Editing Room*): Neo tamna paleta nad Fusion Dark, mekši kontrast, Neo boja naglaska; svetla varijanta prati izgled stola. Inspirisano tamnim montažnim salama televizija i sivom Elements-a (Adobe, 2023).
 
-**Ime jednostavnog editora:** „Video Elements" je dobro **radno ime**, ali *Elements* je deo Adobe-ovih imena proizvoda (Premiere Elements, Photoshop Elements); javna upotreba može da se sukobi (*proveriti*). Predlog: javno ime **NeoFilm** sa nivoom **Brzo / Quick**, a „Video Elements" samo u našem planiranju (D2).
+**Ime jednostavnog editora:** radno ime je bilo „Video Elements", ali *Elements* je deo Adobe-ovih imena proizvoda (Premiere Elements, Photoshop Elements). Vlasnik je odlučio (23. decembar 2026): zove se **Simple / Jednostavno** (*NeoFilm Jednostavno*, EN *NeoFilm Simple*), a prekidač je *Jednostavan izgled*. Premiere Elements ostaje samo uzor sa kojim poredimo (D2).
 
 ## 6. Može li se video motor menjati kao web motor ili audio sloj?
 
@@ -136,7 +136,7 @@ Dakle Neo može da ponudi **Podešavanja › Video › Motor** sa *Automatski* (
 | Inspirisano | Avala film i Neoplanta (jugoslovenski filmski studiji); montažne sale TV Beograd (RTB) |
 | Doprinos autorima | srpski prevod Shotcut-a održavan na 100 % (deo koraka 788) |
 
-## 8. Kdenlive u 1.3 i Shotcut sa Elements rasporedom u 1.0: za i protiv
+## 8. Kdenlive u 1.3 i Shotcut sa Jednostavnim izgledom u 1.0: za i protiv
 
 | | Za | Protiv |
 |---|---|---|
@@ -148,7 +148,7 @@ Dakle Neo može da ponudi **Podešavanja › Video › Motor** sa *Automatski* (
 | **Zašto 1.3, a ne 1.2** | 1.2 je blizu granice od 250 č-m ([ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)); Pro mod sa mostom je više od 5 č-m | Ako 1.2 kasnije ima mesta, Pro mod može da se pomeri napred |
 | **Uputstva i navike** | I Shotcut i Kdenlive uputstva ostaju tačna | Ko dolazi sa Premiere Pro-a, Kdenlive mu je bliži; to čeka 1.3 |
 
-**Predlog: da.** Shotcut sa Elements rasporedom kao NeoFilm u 1.0, Kdenlive kao Pro mod NeoFilm-a u 1.3.
+**Predlog: da.** Shotcut sa Jednostavnim izgledom kao NeoFilm u 1.0, Kdenlive kao Pro mod NeoFilm-a u 1.3.
 
 ## 9. Predloženi koraci (privremeni brojevi)
 
@@ -173,12 +173,12 @@ Main se danas završava na koraku **1000**; otvoreni PR-ovi #284, #286 i #287 dr
 
 | # | Pitanje | Predlog |
 |---|---|---|
-| D1 | Pro mod ne može prosto da se zove **VideoCraft**: to je danas konvertor | Pro mod = **NeoFilm Pro**; VideoCraft ostaje konvertor (ili preimenovati konvertor i dati ime VideoCraft pro modu) |
-| D2 | Javno ime jednostavnog editora | **NeoFilm, nivo Brzo / Quick**; „Video Elements" samo kao radno ime |
-| D3 | Kdenlive u 1.3 i Shotcut sa Elements rasporedom u 1.0 | **Da** |
+| D1 | Ime pro moda (VideoCraft je danas konvertor) | **Odlučio vlasnik (23. decembar 2026): NeoFilm Pro**; VideoCraft ostaje konvertor |
+| D2 | Javno ime jednostavnog editora | **Odlučio vlasnik (23. decembar 2026): Simple / Jednostavno** (*NeoFilm Jednostavno*, EN *NeoFilm Simple*), ne *Elements* |
+| D3 | Kdenlive u 1.3 i Shotcut sa Jednostavnim izgledom u 1.0 | **Da** |
 | D4 | Opcija B (male zakrpe za Shotcut, ponuđene autorima) ili samo A (bez zakrpa) | **B** |
 | D5 | Podrazumevani nivo za novog korisnika | **Brzo**; Dečja soba uvek Brzo ili Vođeno |
-| D6 | Elements izgled kao prekidač | **Odlučio vlasnik (23. decembar 2026)**: jedan video program sa nivoima, a tamni editor u stilu Elements-a uključen ili isključen u Podešavanjima |
+| D6 | Jednostavan izgled kao prekidač | **Odlučio vlasnik (23. decembar 2026)**: jedan video program sa nivoima, a tamni Jednostavan editor uključen ili isključen u Podešavanjima |
 
 ## Izvori
 

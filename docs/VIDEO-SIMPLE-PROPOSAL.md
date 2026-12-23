@@ -1,6 +1,6 @@
-# Video Elements: a simple, dark video editor that grows into a pro one
+# NeoFilm Simple: a simple, dark video editor that grows into a pro one
 
-**English** · [Srpski](VIDEO-ELEMENTS-PROPOSAL.sr.md) · Proposal of 23 December 2026. Docs only, nothing coded. **Not adopted yet**; the step numbers below are provisional (see section 9)
+**English** · [Srpski](VIDEO-SIMPLE-PROPOSAL.sr.md) · Proposal of 23 December 2026 (working name *Video Elements*, renamed **Simple** by the owner the same day). Docs only, nothing coded. **Not adopted yet**; the step numbers below are provisional (see section 9)
 
 The owner asked (23 December 2026): *"I prefer the Adobe Premiere Elements interface, and even the simpler Shotcut NLE look, much more than Kdenlive 2026 (or the DaVinci Resolve pro look). And I would love a dark-themed NLE. Is this possible? How much work, and is it easier to reskin Shotcut than Kdenlive to this look and ease of use? How does that affect the options for users and the power of the NLE we offer? Take Premiere Elements 2023 as the reference for look and abilities. Or make it a future Video Elements editor in 1.3? Since Kdenlive is not coded yet and is more powerful and more complex, maybe move it to 1.3 and do Shotcut with an Elements interface now? Ideally one video manager that grows from Elements / Normal into a pro mode. Can the video engine be switched like the web engine or the audio layer?"*
 
@@ -14,8 +14,8 @@ The owner asked (23 December 2026): *"I prefer the Adobe Premiere Elements inter
 | Does the user lose power? | Not in the end. In 1.0 they get Shotcut's full power one click away (*Expert*), which covers most home, school and channel work. What waits until the Pro mode (Kdenlive, 1.3): multicam, scene detection, object masking, advanced titling and the deeper effect stack |
 | One video manager from Elements to pro? | **Yes: NeoFilm stays the one video program** with levels Quick → Guided → Expert (Shotcut) and later **Pro** (Kdenlive). Both run on the same engine (MLT), so a project can move up |
 | Can the video engine be switched like the web engine? | **Partly.** The layers *below* the editor (decoding, encoding, GPU processing, display) switch like the audio layer. The editing engine itself (MLT) is shared by Shotcut and Kdenlive, so it does not need switching; projects move between editors through OpenTimelineIO, not by swapping engines |
-| Kdenlive to 1.3, Shotcut with Elements layout in 1.0? | **Yes, it makes sense** (table in section 8). It lowers 1.0 risk, gives the owner the asked-for look first, and Kdenlive comes back as Pro mode when 1.0 to 1.2 are done |
-| One name clash | **VideoCraft** is already our video **converter** (HandBrake, *Convert to…*, [APP-NAMES.md](APP-NAMES.md)). The pro mode needs another name, or the converter must be renamed (D1) |
+| Kdenlive to 1.3, Shotcut with the Simple look in 1.0? | **Yes, it makes sense** (table in section 8). It lowers 1.0 risk, gives the owner the asked-for look first, and Kdenlive comes back as Pro mode when 1.0 to 1.2 are done |
+| Names (decided) | **NeoFilm Simple** for the simple look, **NeoFilm Pro** for the pro mode; **VideoCraft** stays our video converter (HandBrake, *Convert to…*, [APP-NAMES.md](APP-NAMES.md)) |
 
 ## 1. Where we stand today
 
@@ -72,7 +72,7 @@ Versions checked: **Premiere Elements 2023** (Adobe, Windows and macOS, paid), *
 
 | Option | What it is | Shotcut | Kdenlive | What the user gets |
 |---|---|---|---|---|
-| **A. Theme and layout only** | Neo dark palette and Qt style sheet, an *Elements* layout preset (player large, timeline below, a strip of big buttons), Neo fonts, language, Win key shortcuts | **1.5 to 2.5 pm**; no code change in Shotcut | 2.5 to 4 pm; many more panels, KDE colour schemes and XMLGUI menus to trim | the look, but still all the menus |
+| **A. Theme and layout only** | Neo dark palette and Qt style sheet, a *Simple* layout preset (player large, timeline below, a strip of big buttons), Neo fonts, language, Win key shortcuts | **1.5 to 2.5 pm**; no code change in Shotcut | 2.5 to 4 pm; many more panels, KDE colour schemes and XMLGUI menus to trim | the look, but still all the menus |
 | **B. A + Quick and Guided modes** | A, plus a small Shotcut patch for a **Simple layout** (hide panels, big buttons, offered upstream), plus Guided Edits and Quick film from the Neo side (the Neo Guide writes an MLT project and opens it) | **6 to 8 pm** (1.0 and 1.1) | 10 to 14 pm; Kdenlive's project file has more of its own structure, more to patch and maintain | the Elements feel, full Shotcut power one click away |
 | **C. A new Neo Kit front end on MLT** | Our own Rust/Neo Kit editor window over the MLT engine | 25 to 45 pm (any engine) | same | full Neo look, but years of work to reach Shotcut's features; every tutorial in the world stops applying |
 
@@ -84,7 +84,7 @@ Versions checked: **Premiere Elements 2023** (Adobe, Windows and macOS, paid), *
 
 ## 4. How it changes options and power
 
-| | Kdenlive as NeoFilm in 1.0 (today's plan) | Shotcut with the Elements layout in 1.0 (this proposal) |
+| | Kdenlive as NeoFilm in 1.0 (today's plan) | Shotcut with the Simple look in 1.0 (this proposal) |
 |---|---|---|
 | Beginner, child, school | steep; we would have to hide a lot | **Quick and Guided modes**, dark and calm |
 | Family film, wedding, *slava*, channel | yes | yes |
@@ -103,15 +103,15 @@ One video program, **NeoFilm**, one icon, one entry in the Neo menu. Inside it, 
 | **Quick** | **Brzo** | Shotcut, Simple layout, big buttons, one video and one music track shown | 1.0 | Elements *Quick* |
 | **Guided** | **Vođeno** | the same window, with a Neo Guide wizard in a side panel (*Cut out the boring part*, *Add a title*, *Music under speech*, *Make it for the phone*, *Old VHS look*…) | 1.0 first 3 guides, 1.1 the rest | Elements *Guided* |
 | **Expert** | **Stručno** | full Shotcut, every panel, in the Neo dark theme | 1.0 | Shotcut / Elements *Expert* |
-| **Pro** | **Pro** (name in D1) | Kdenlive opens the same project (through OpenTimelineIO) for multicam, masking and the deep effect stack | 1.3 | Kdenlive in the Neo dark theme |
+| **Pro** | **NeoFilm Pro** | Kdenlive opens the same project (through OpenTimelineIO) for multicam, masking and the deep effect stack | 1.3 | Kdenlive in the Neo dark theme |
 
 - **Default:** Quick for a new user and in Kids' Room, Expert once the user picks it; the choice is kept per profile (`ENVARC:film/level`).
 - **Moving up** is one click (*View › Level › Expert*); **moving to Pro** is *File › Open in Pro mode*, which writes an OTIO file and opens it in Kdenlive; the original Shotcut project stays.
 - **Menus and keys:** NeoFilm icon in Start › Video and a pull-down *NeoFilm › Level*; shortcuts with the Win key, none on Z or Y; Neo DOS `FILM LEVEL QUICK | GUIDED | EXPERT | PRO`, `FILM NEW FROM ALBUM`, `FILM ENGINE`.
-- **Elements look on or off (owner, 23 December 2026):** *Settings › Video › Elements look* (also NeoFilm › Settings) is one switch, **On** by default. **On**: the dark *Editing Room* theme and the Elements-style layout (big buttons strip, large player). **Off**: the plain Shotcut look and layout, following the desk look (light or dark). The level (Quick, Guided, Expert, Pro) and the switch are independent, so Expert can also run in the Elements look. Kept per profile in `ENVARC:film/elements` (`ON` / `OFF`); Neo DOS `FILM LOOK ELEMENTS ON | OFF`; pull-down *NeoFilm › View › Elements look*. Part of V1 and V2.
+- **Simple look on or off (owner, 23 December 2026):** *Settings › Video › Simple look* (also NeoFilm › Settings) is one switch, **On** by default. **On**: the dark *Editing Room* theme and the Simple layout (big buttons strip, large player). **Off**: the plain Shotcut look and layout, following the desk look (light or dark). The level (Quick, Guided, Expert, Pro) and the switch are independent, so Expert can also run in the Simple look. Kept per profile in `ENVARC:film/simple` (`ON` / `OFF`); Neo DOS `FILM LOOK SIMPLE ON | OFF`; pull-down *NeoFilm › View › Simple look*. Part of V1 and V2.
 - **Dark theme:** *Editing Room* (SR *Montažna sala*): Neo dark palette on Fusion Dark, softer contrast, Neo accent colour; a light variant follows the desk look. Inspired by the dark editing rooms of TV broadcasters and by Elements' grey (Adobe, 2023).
 
-**Name of the simple editor:** "Video Elements" is a good **working name**, but *Elements* is part of Adobe's product names (Premiere Elements, Photoshop Elements); using it publicly may clash (*to be checked*). Proposal: public name **NeoFilm** with the level **Quick / Brzo**, and "Video Elements" only in our planning (D2).
+**Name of the simple editor:** the working name was "Video Elements", but *Elements* is part of Adobe's product names (Premiere Elements, Photoshop Elements). The owner decided (23 December 2026): it is called **Simple** (*NeoFilm Simple*, SR *NeoFilm Jednostavno*), and the switch is *Simple look*. Premiere Elements stays only as the reference we compare with (D2).
 
 ## 6. Can the video engine be switched like the web engine or the audio layer?
 
@@ -136,7 +136,7 @@ So Neo can offer **Settings › Video › Engine** with *Automatic* (default) an
 | Inspired by | Avala Film and Neoplanta (Yugoslav film studios); the editing rooms of TV Belgrade (RTB) |
 | Upstream | Serbian translation of Shotcut kept at 100 % (part of 788) |
 
-## 8. Kdenlive to 1.3 and Shotcut with the Elements layout in 1.0: trade-offs
+## 8. Kdenlive to 1.3 and Shotcut with the Simple look in 1.0: trade-offs
 
 | | For | Against |
 |---|---|---|
@@ -148,7 +148,7 @@ So Neo can offer **Settings › Video › Engine** with *Automatic* (default) an
 | **Why 1.3, not 1.2** | 1.2 is close to its 250 pm line ([ROADMAP-1.3.md](ROADMAP-1.3.md)); Pro mode with the bridge is more than 5 pm | If 1.2 has room later, Pro mode can move forward |
 | **Tutorials and habits** | Shotcut and Kdenlive tutorials both stay valid | Users switching from Premiere Pro find Kdenlive closer; that waits for 1.3 |
 
-**Recommendation: yes.** Shotcut with the Elements layout as NeoFilm in 1.0, Kdenlive as NeoFilm's Pro mode in 1.3.
+**Recommendation: yes.** Shotcut with the Simple look as NeoFilm in 1.0, Kdenlive as NeoFilm's Pro mode in 1.3.
 
 ## 9. Proposed steps (provisional numbers)
 
@@ -173,12 +173,12 @@ Main ends at step **1000** today; open PRs #284, #286 and #287 hold 1001 to 1091
 
 | # | Question | Proposal |
 |---|---|---|
-| D1 | The pro mode cannot simply be called **VideoCraft**: that is the converter today | Pro mode = **NeoFilm Pro**; VideoCraft stays the converter (or rename the converter and give VideoCraft to the pro mode) |
-| D2 | Public name of the simple editor | **NeoFilm, level Quick / Brzo**; "Video Elements" only as working name |
-| D3 | Kdenlive to 1.3 and Shotcut with the Elements layout in 1.0 | **Yes** |
+| D1 | Name of the pro mode (VideoCraft is the converter today) | **Decided by the owner (23 December 2026): NeoFilm Pro**; VideoCraft stays the converter |
+| D2 | Public name of the simple editor | **Decided by the owner (23 December 2026): Simple** (*NeoFilm Simple*, SR *NeoFilm Jednostavno*), not *Elements* |
+| D3 | Kdenlive to 1.3 and Shotcut with the Simple look in 1.0 | **Yes** |
 | D4 | Option B (small Shotcut patches, offered upstream) or A only (no patches) | **B** |
 | D5 | Default level for a new user | **Quick**; Kids' Room always Quick or Guided |
-| D6 | Elements look as a switch | **Decided by the owner (23 December 2026)**: one video program with levels, and the dark Elements-style editor on or off in Settings |
+| D6 | Simple look as a switch | **Decided by the owner (23 December 2026)**: one video program with levels, and the dark Simple editor on or off in Settings |
 
 ## Sources
 
