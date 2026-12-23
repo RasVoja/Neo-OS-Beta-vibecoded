@@ -139,7 +139,30 @@ Adopted by the owner on 17 December 2026. They go together, in this order, in po
 - *Local brain* means the Brain ([docs/BRAIN.md](docs/BRAIN.md)): it learns on your computer and sends nothing off the device.
 - *Your assistant* is the Neo Assistant, an open model that runs offline on your PC. It is planned for version 1.2, so until then the line is used with "coming in 1.2". There is no cloud AI from any company in the product.
 
+### Three ways to do things
+
+Adopted by the owner on 18 December 2026, next to the three lines above (they stay as they are).
+
+| | English | Srpski |
+| --- | --- | --- |
+| Slogan | **3 ways to do things.** | **3 načina za svaki posao.** |
+| Full statement | **3 ways to do things: with graphics, with DOS commands, and in the BASIC programming language.** | **3 načina za svaki posao: grafikom, DOS komandama i u programskom jeziku BASIC.** |
+| Joke (promo plan only, not the name or the logo) | *More ways to compute a cat, instead of skinning it.* | *Više je puteva do cilja.* |
+
+- The three ways are **Neo DOS, the desktop (GUI) and Neo BASIC**. The rule (the owner, 18 December 2026): everything in the system can be reached from all three, and every new capability of the OS is added to all three.
+
 The jokes inside the system, its lines for the day, haiku, Silly mode and the name for your computer are in [docs/EASTER-EGGS.md](docs/EASTER-EGGS.md).
+
+### An OS that grows with you
+
+Adopted by the owner on 18 December 2026, next to the three lines for promotion and the three ways to do things (they stay as they are).
+
+| | English | Srpski |
+| --- | --- | --- |
+| Slogan | **An OS that grows with you.** | **OS koji raste sa tobom.** |
+
+- It grows with **you**: the kid, normal and pro profiles (version 1.1), each with its own settings and documents; the Brain learns your habits on your computer ([docs/BRAIN.md](docs/BRAIN.md)); programs get new modes instead of being swapped for new apps.
+- It grows with **your computer**: the same system from a Raspberry Pi 5 or an older PC to a workstation, using newer hardware when it is there (*Retro but future ready*).
 
 ## The Browser
 

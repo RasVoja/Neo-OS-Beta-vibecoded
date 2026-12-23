@@ -106,4 +106,4 @@ Rules for all: name `neo-*.library`, Amiga name as alias; opened with a version;
 
 Code: 852 to 866 done 17 December 2026 (WIZARD, HW, LOOK, LOCALE, LUX, BASIC, WIZARD CATALOG; `user/neo-look/`, `user/neo-locale/`, `user/neo-lux/`, `user/neo-basic/`, `user/neo-guide/`, `user/neo-dos/`, `user/neo-hw/`); the window editor of 866 waits for the Neo BASIC IDE.
 
-Steps: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7 = 858, `neo-dos` = 859, `neo-hw` = 860, `LIBSTAT` = 861, `neo-look` = 862, `neo-locale` = 863, `neo-lux` = 864, `neo-basic` = 865, catalogs and window editor = 866. The size table in ROADMAP-1.0 is updated.
+Steps: V1 = 852, V2 = 853, V3 = 854, V4 = 855, V5 = 856, V6 = 857, V7 = 858, `neo-dos` = 859, `neo-hw` = 860, `LIBSTAT` = 861, `neo-look` = 862, `neo-locale` = 863, `neo-lux` = 864, `neo-basic` = 865, catalogs and window editor = 866. The size table in ROADMAP-1.0 is updated. Since 18 December 2026, 865 and 866 are in 1.0 with all of Neo BASIC (1.0 = 10 pm, 1.1 = 6.5 pm).

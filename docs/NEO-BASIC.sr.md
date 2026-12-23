@@ -215,6 +215,10 @@ Planirano: jedan HTML demo *Neo BASIC* (`docs/html/en/demo/neo-basic.html` i `do
 
 ## Koraci kodiranja i procena
 
+**Ceo Neo BASIC je u verziji 1.0** (vlasnik, 18. decembar 2026: *„Pomeri full BASIC u 1.0”*): koraci 258 do 266, 268, 269, 510 do 518 ispod, kao i 815 (dvojezične ključne reči), 865 (`neo-basic.library`) i 866 (katalozi i editor prozora u Neo BASIC IDE). Brojevi koraka ostaju; 510 do 518 se poklapaju sa koracima Intelligent Crunch-a ([CRUNCH.sr.md](CRUNCH.sr.md)), pa u ROADMAP-u nose oznaku *(Neo BASIC)*. Zbirovi: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), *Koliko su veliki 1.1 i 1.2*.
+
+**Pravilo za 1.1 i 1.2: sve je dostupno iz Neo DOS-a, GUI-ja i Neo BASIC-a** (vlasnik, 18. decembar 2026). Neo BASIC i Neo DOS se dopunjuju novim mogućnostima OS-a: svaka nova mogućnost dobija stavku u GUI-ju, komandu u Neo DOS-u i naredbu ili funkciju u Neo BASIC-u, u okviru koraka koji je uvodi, bez posebnih koraka.
+
 Posle koraka 257 ([MORE-IN-EACH.sr.md](MORE-IN-EACH.sr.md)):
 
 | Korak | Posao |

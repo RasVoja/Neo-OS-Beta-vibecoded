@@ -139,7 +139,30 @@ Vlasnik ih je usvojio 17. decembra 2026. Idu zajedno, ovim redom, u objavama, br
 - *Lokalni mozak* je Mozak ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)): uči na tvom računaru i ništa ne šalje van uređaja.
 - *Asistent* je Neo asistent, otvoreni model koji radi offline na tvom računaru. Planiran je za verziju 1.2, pa se do tada parola koristi uz „stiže u 1.2“. U proizvodu nema AI iz oblaka nijedne kompanije.
 
+### Tri načina za svaki posao
+
+Vlasnik ju je usvojio 18. decembra 2026, uz tri parole iznad (one ostaju kakve jesu).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **3 načina za svaki posao.** | **3 ways to do things.** |
+| Puna izjava | **3 načina za svaki posao: grafikom, DOS komandama i u programskom jeziku BASIC.** | **3 ways to do things: with graphics, with DOS commands, and in the BASIC programming language.** |
+| Šala (samo u planu promocije, ne u imenu ni logu) | *Više je puteva do cilja.* | *More ways to compute a cat, instead of skinning it.* |
+
+- Tri načina su **Neo DOS, radni sto (GUI) i Neo BASIC**. Pravilo (vlasnik, 18. decembar 2026): sve u sistemu je dostupno iz sva tri, a svaka nova mogućnost OS-a dodaje se u sva tri.
+
 Šale u samom sistemu, rečenice dana, haiku, Šašavi mod i ime za tvoj računar su u [docs/EASTER-EGGS.sr.md](docs/EASTER-EGGS.sr.md).
+
+### OS koji raste sa tobom
+
+Vlasnik ju je usvojio 18. decembra 2026, uz tri parole za promociju i tri načina za svaki posao (oni ostaju kakvi jesu).
+
+| | Srpski | English |
+| --- | --- | --- |
+| Parola | **OS koji raste sa tobom.** | **An OS that grows with you.** |
+
+- Raste sa **tobom**: dečji, običan i pro profil (verzija 1.1), svaki sa svojim podešavanjima i dokumentima; Mozak uči tvoje navike na tvom računaru ([docs/BRAIN.sr.md](docs/BRAIN.sr.md)); programi dobijaju nove režime umesto da se menjaju novim aplikacijama.
+- Raste sa **tvojim računarom**: isti sistem od Raspberry Pi 5 ili starijeg PC-ja do radne stanice, a noviji hardver koristi kad ga ima (*Retro, ali spreman za budućnost*).
 
 ## Pregledač
 
