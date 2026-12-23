@@ -1,10 +1,12 @@
 # What Neo can learn from GEOS: proposal
 
-**English** · [Srpski](GEOS-PROPOSAL.sr.md) · Proposal, 23 December 2026 · **Not adopted yet**
+**English** · [Srpski](GEOS-PROPOSAL.sr.md) · Proposal, 23 December 2026 · **Adopted the same day**
 
 The owner asked (23 December 2026): *"What can we learn from GEOS and the GEOS office programs for the C64 and the 16/32-bit computers, and add to the Inspired by list for Commodore owners? Also research the updated GEOS for today's C64 Ultimate, MEGA65 and similar computers."*
 
-This page is a **proposal**. Nothing here is in the roadmap and no step number is taken. The numbers in section 5 are only a suggestion, starting at the next free step (**1001**: main is at 972, and open proposals already hold 972 to 1000). Every amount of work is an **estimate** (1 pm = 160 hours). "GEOS Office" is not the name of one product: here it means the GEOS office programs on the C64 and C128 (geoWrite, geoPaint, geoCalc, geoFile, geoPublish and the rest) and the PC office suite that grew out of GEOS (GeoWorks Ensemble, NewDeal Office, Breadbox Ensemble).
+> **Adopted** (the owner, 23 December 2026: *"We accept all, and write the Inspired by Commodore features and a plan for promotion among them"*): all twelve ideas, with steps **1066 to 1077** (section 5), the Commodore owners' *Inspired by* list (section 4, also in [COMING-FROM.md](COMING-FROM.md)) and the promotion plan (section 7, steps 1078 and 1079). Steps 1066 to 1073, 1078, 1079 are in [ROADMAP-1.0.md](ROADMAP-1.0.md), 1074 to 1077 in [ROADMAP-1.3.md](ROADMAP-1.3.md). The numbers 1001 to 1012 first suggested here were taken by another proposal the same day, so the GEOS steps start at 1066. Next free step: **1080**.
+
+The text below is the proposal, with the final step numbers. Every amount of work is an **estimate** (1 pm = 160 hours). "GEOS Office" is not the name of one product: here it means the GEOS office programs on the C64 and C128 (geoWrite, geoPaint, geoCalc, geoFile, geoPublish and the rest) and the PC office suite that grew out of GEOS (GeoWorks Ensemble, NewDeal Office, Breadbox Ensemble).
 
 Same rules as for every proposal: new features go into programs that already exist, not into new programs; each one gets an icon or a place in the Neo menu and an item in a pull-down menu; everything is reachable from the GUI, Neo DOS and Neo BASIC; SR and EN together; *Win* in text; no shortcut on Z or Y.
 
@@ -98,24 +100,26 @@ A list to add to the *Inspired by* pages and to the Commodore part of [COMING-FR
 - **C64 Ultimate**: Commodore, 2025. Ideas G6 and G7.
 - **TeensyROM 0.9.1**: TeensyROM, Commodore 64 and 128, December 2026. GEOS with no disk drive and a USB mouse, the model for the G6 wizard.
 
-## 5. Suggested step numbers (only a list, nothing taken)
+## 5. Step numbers (adopted)
 
-If the owner says yes, the numbers would be, from the next free step:
+| Step | Idea | Version |
+| --- | --- | --- |
+| 1066 | G1 Scrap albums in Clips | 1.1 |
+| 1067 | G2 Desk accessories in every program | 1.1 |
+| 1068 | G3 Mail merge in Quill and Letter | 1.1 |
+| 1069 | G4 Bitmap font editor in the Theme SDK | 1.1 |
+| 1070 | G5 User levels in every program | 1.1 |
+| 1071 | G6 Commodore 64 box with the GEOS wizard | 1.2 |
+| 1072 | G7 Bridge to a real Commodore in Cabinet | 1.2 |
+| 1073 | G8 Open GEOS documents | 1.2 |
+| 1074 | G9 Page mode in Quill | 1.3 |
+| 1075 | G10 Draw your own form in Collection | 1.3 |
+| 1076 | G11 Any device as the pointer | 1.3 |
+| 1077 | G12 FreeGEOS in Arcade | 1.3 |
+| 1078 | Promotion for Commodore owners: materials (section 7) | 1.1 |
+| 1079 | Promotion for Commodore owners: release (section 7) | 1.2 |
 
-- **1001** G1 Scrap albums in Clips (1.1)
-- **1002** G2 Desk accessories in every program (1.1)
-- **1003** G3 Mail merge in Quill and Letter (1.1)
-- **1004** G4 Bitmap font editor in the Theme SDK (1.1)
-- **1005** G5 User levels in every program (1.1)
-- **1006** G6 Commodore 64 box with the GEOS wizard (1.2)
-- **1007** G7 Bridge to a real Commodore in Cabinet (1.2)
-- **1008** G8 Open GEOS documents (1.2)
-- **1009** G9 Page mode in Quill (1.3)
-- **1010** G10 Draw your own form in Collection (1.3)
-- **1011** G11 Any device as the pointer (1.3)
-- **1012** G12 FreeGEOS in Arcade (1.3)
-
-Before taking them, check main and the open proposals again: another thread may take numbers first. Once adopted, the size table of ROADMAP-1.0 and the planned updates list get the new rows.
+Sizes: 1.1 = 6 pm, 1.2 = 5.25 pm, 1.3 = 6.5 pm, about **17.75 pm** in all.
 
 ## 6. Open points
 
@@ -124,6 +128,30 @@ Before taking them, check main and the open proposals again: another thread may 
 | P1 | GEOS itself is not free software. May Neo ship it? | No. Only VICE (GPL) and FreeGEOS (Apache-2.0) ship; the user brings their own GEOS 64 disks, the TeensyROM and GeoUltra way |
 | P2 | Is the C64 Ultimate firmware open enough for G7? | Use only the documented network features of each firmware, check them when G7 starts, and keep MEGA65 and Ultimate 64 as the first targets if the C64 Ultimate stays closed |
 | P3 | Years marked *to be checked* | Check against the original manuals before any of it goes into promotion |
+
+## 7. Promotion plan for Commodore owners (steps 1078 and 1079)
+
+Part of the Neo promotion plan of 10 December 2026: nothing is posted to any channel without the owner's go for that channel, and every claim says what is in the ISO today and what is coming.
+
+| Phase | When | What | Where |
+| --- | --- | --- | --- |
+| 0. Quiet | now, until 1.1 | Only the GEOS Look (307) and the existing retro looks in screenshots; no Commodore claims before something ships | the devlog channels already in the plan (GitHub, Telegram, Odysee) |
+| 1. Materials (1078) | with the 1.1 release | Page *Neo for Commodore owners* (SR and EN), 2-page PDF, a video of about one minute, built like *What NBPOS owes the classics*: each feature marked *in the ISO today* or *coming in 1.2*; real screenshots only, illustrations marked as such | repository `docs/html`, the Neo folder, project files |
+| 2. Release (1079) | with the 1.2 release, once 1071 to 1073 work on a real PC | One post per community, in its language, with the video and a short *what works today* list | Commodore and GEOS forums (for example Lemon64, Forum64, the 8bitboyz GEOS board, to be checked), MEGA65 and Ultimate 64 communities, the Commodore subreddits, Serbian retro groups and *Svet kompjutera* |
+| 3. Thanks | after phase 2 | Ask the owner first, then offer thanks and links to the people whose work inspired the steps (GDOS64, GeoUltra, geos65, FreeGEOS) and offer Neo's Serbian translations upstream where they want them | their own channels, only with the owner's go |
+
+**The message.** EN: *"Neo for Commodore owners: GEOS habits on a modern PC, and a bridge to your C64 Ultimate and MEGA65."* SR: *„Neo za vlasnike Commodore-a: GEOS navike na savremenom PC-ju i most do tvog C64 Ultimate-a i MEGA65.”* With it, the three promo lines in their usual order.
+
+**Rules for this audience.**
+
+| Rule | Why |
+| --- | --- |
+| *Commodore*, *C64 Ultimate*, *MEGA65*, *Ultimate 64* and *GEOS* are names of their owners; no logos of theirs, and a short trademark note on every page and in the video | they are not ours |
+| Never say Neo ships GEOS; say *bring your own GEOS disks* | the real GEOS is not free software |
+| No claim about the C64 Ultimate firmware before 1072 is tested on it | its network features are still to be checked |
+| Jokes only about promises versus product, never about a person (the Commodore USA tone rule) | the Neo Zen tone rule |
+| Say up front that Neo's code is written with AI help | the promotion plan's honesty rule |
+| Serbian angle: the C64 in 1980s Yugoslavia, Cyrillic and Latin in every screenshot set, Galaksija only as history next to the C64, never as a successor | the promotion plan's Galaksija rule |
 
 ## Sources
 

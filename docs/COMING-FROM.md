@@ -66,6 +66,21 @@ Neo Boing Platinum OS Lite borrows from many systems. If you know one of them, t
 
 Neo BASIC comes with steps 258 to 269.
 
+### Coming from GEOS (Commodore 64 and 128)
+
+| There | Here |
+| --- | --- |
+| the GEOS look | the GEOS Look, step 307 (planned, not in the ISO yet) |
+| the GEOS menu with desk accessories | the leftmost menu of every program › Desk accessories (1067, 1.1) |
+| Photo Scrap, Text Scrap, Photo and Text Manager | Clips and its albums (218, 1066) |
+| geoWrite, geoPaint | Quill, NeoPhoto; your old files open and convert (1073, 1.2) |
+| geoPublish, geoFile, geoMerge | Quill page mode (1074), own forms in Collection (1075), mail merge (1068) |
+| geoSpell | spelling in every text field (759) |
+| REU RAM disk | `RAD:`, `TEMP:` |
+| your C64 Ultimate, Ultimate 64 or MEGA65 | Cabinet › Send to › Commodore (1072, 1.2); the Commodore 64 box in Arcade (1071, 1.2) |
+
+**Inspired by, for Commodore owners:** GEOS 64 (Berkeley Softworks, Commodore 64, 1986); GEOS 128 (Berkeley Softworks, Commodore 128, 1987); geoWrite and geoPaint (1986); geoPublish (1987); geoFile, geoMerge, geoLabel, geoDex, geoFont (1987 to 1988, to be checked); GeoWorks Ensemble (GeoWorks, PC, 1990); FreeGEOS (bluewaysw, Apache-2.0, 2016 onward); GEOS 2.0 rebuilt source (Maciej Witkowiak and Michael Steil, 2016); MegaPatch 3 and GDOS64 (Markus Kanet, 2018 and 2026); geos65 (Falk Rehwagen, MEGA65, beta); GeoUltra (Xander Mol, Ultimate 64, 2026); C64 Ultimate (Commodore, 2025); TeensyROM 0.9.1 (2026). Full list: [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md), section 4.
+
 ## Consoles
 
 | There | Here |

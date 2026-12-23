@@ -693,6 +693,26 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
+### Versions 1.1 and 1.2: what Neo learns from GEOS, for Commodore owners (steps 1066 to 1073, 1078, 1079)
+
+The owner asked what Neo can learn from GEOS and the GEOS office programs, and adopted every idea on 23 December 2026: *"We accept all, and write the Inspired by Commodore features and a plan for promotion among them."* Docs only, nothing is coded. Details, sources and the Serbian angle of each idea: [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md). Ideas G9 to G12 are 1.3 steps 1074 to 1077 in [ROADMAP-1.3.md](ROADMAP-1.3.md). The real GEOS is not free software and never ships: the user brings their own GEOS disks. Every step comes with an icon or a Neo menu place, a pull-down item, and the same from Neo DOS and Neo BASIC.
+
+| Step | What | Inspired by (source, platform, year) | About | State |
+| --- | --- | --- | --- | --- |
+| 1066 | **Scrap albums** in Clips (G1): named albums of pictures and text that survive a restart, leafed through page by page; Clips › Albums, Neo DOS `CLIPS ALBUM` | Photo Manager and Text Manager (Berkeley Softworks, Commodore 64, 1986) | 0.5 pm | planned for 1.1, after 218 |
+| 1067 | **Desk accessories in every program** (G2): the leftmost menu opens Calculator, Notes, Clock and alarm, Clips and Prefs as small windows over the program; Neo DOS `ACCESSORY <name>` | GEOS desk accessories (Berkeley Softworks, Commodore 64, 1986); Macintosh desk accessories (Apple, 1984) | 1 pm | planned for 1.1 |
+| 1068 | **Mail merge** in Quill and Letter (G3): letters, labels and envelopes from an Abacus table, Collection or the address book; Quill › Tools › Mail merge, Letter › New › Series, Neo DOS `MERGE` | geoMerge, geoLabel and geoDex (Berkeley Softworks, Commodore 64, 1987 to 1988, to be checked) | 1.5 pm | planned for 1.1 |
+| 1069 | **Bitmap font editor** in the Theme SDK (G4): pixel fonts for the GEOS, ICE and Spectrum looks, saved into `FONTS:`, with the Serbian italic forms; Neo DOS `FONTEDIT` | geoFont (Berkeley Softworks, Commodore 64, 1987, to be checked) | 1 pm | planned for 1.1, with the Theme SDK |
+| 1070 | **User levels** in every program (G5): Options › Level: Beginner, Intermediate, Advanced, tied to the kid, normal and pro profiles; Neo DOS `LEVEL` | User levels of GeoWorks Ensemble 2.0 (GeoWorks, PC, 1993, to be checked) | 1.5 pm | planned for 1.1, with the profiles |
+| 1071 | **Commodore 64 box** in Arcade with a GEOS wizard (G6): VICE like the Spectrum box; the wizard puts the 1351 mouse on the real mouse, a 16 MB REU and your own GEOS disk images; Arcade › Commodore 64 box, Neo DOS `C64BOX` | GEOS 64 (Berkeley Softworks, Commodore 64, 1986); C64 Ultimate (Commodore, 2025); TeensyROM 0.9.1 (2026); VICE (GPL-2.0, 1993 onward) | 1.5 pm | planned for 1.2 |
+| 1072 | **Bridge to a real Commodore** in Cabinet (G7): D64, D71 and D81 images as folders, GEOS files kept by `.cvt` conversion, send files to a C64 Ultimate, Ultimate 64 or MEGA65 on the local network; Cabinet › Send to › Commodore, Neo DOS `SEND C64:` | GeoUltra (Xander Mol, Ultimate 64, 2026); GDOS64 (Markus Kanet, Commodore 64, 2026); geos65 (Falk Rehwagen, MEGA65, beta) | 2 pm | planned for 1.2, after 221 (disk as a file) |
+| 1073 | **Open GEOS documents** (G8): Quill opens geoWrite, Album and NeoPhoto open geoPaint and scraps; *Convert to…* ODT, Markdown, PNG; Neo DOS `CONVERT <file> TO odt` | geoWrite and geoPaint (Berkeley Softworks, Commodore 64, 1986); GEOS 2.0 rebuilt source (Maciej Witkowiak and Michael Steil, 2016) | 1.5 pm | planned for 1.2 |
+| 1078 | **Promotion for Commodore owners: materials** (plan in [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md), section 7): page *Neo for Commodore owners* in SR and EN, a 2-page PDF and a video of about one minute, every feature marked *in the ISO today* or *coming in 1.1 / 1.2*; rendered at a milestone | *What NBPOS owes the classics* promo (Neo, 2026); GEOS ads in Commodore magazines (Berkeley Softworks, 1986 to 1988, to be checked) | 0.5 pm | planned with the 1.1 release |
+| 1079 | **Promotion for Commodore owners: release** when 1071 to 1073 ship: posts in Commodore and GEOS forums, MEGA65 and Ultimate communities, Serbian retro groups, only after the owner's go for each channel | Neo promotion plan, phases (Neo, 10 December 2026) | 0.25 pm | planned with the 1.2 release |
+| | **Steps 1066 to 1073, 1078, 1079** | | **11.25 pm**: 1.1 = 6 (1066 to 1070, 1078); 1.2 = 5.25 (1071 to 1073, 1079) | |
+
+Serbian angle: Serbian number format and both calendars' holidays in the desk accessories, Post of Serbia address order in mail merge, Serbian italic б г д п т in the font editor, Cyrillic as the default for the Beginner level at school, the C64 as one of the most common home computers of 1980s Yugoslavia, PETSCII-safe names for č ć š ž đ shown before sending.
+
 ## Graphical output for every option (check of 18 December 2026)
 
 The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1.2 gives a graphical output with a note on Neo DOS and Neo BASIC, and not Neo DOS alone. This is the result of going through this page and [FEATURES.md](FEATURES.md). No step was renumbered and no step was added; the graphical part listed here is done **inside** the step it belongs to.
@@ -781,12 +801,15 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
 
+**Added on 23 December 2026 (steps 1066 to 1079, GEOS ideas and the Commodore owners' promotion, the owner's *"We accept all"*, [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md)):** 1.0 does not change; 1.1 grows by **6 pm** (1066 to 1070, 1078), 1.2 by **5.25 pm** (1071 to 1073, 1079) and 1.3 by **6.5 pm** (1074 to 1077). The table above does not include them yet. Next free step: **1080**.
+
 ## Inspirations → steps
 
 Every inspiration that is in the plan, with the steps that use it. Years and authors marked "to be checked" on the topic pages stay so here.
 
 | Source | Platform | Year | Steps | Group |
 | --- | --- | --- | --- | --- |
+| GEOS 64 and its office programs (desk accessories, Photo and Text Manager, geoMerge, geoFont, geoWrite, geoPaint, geoPublish, geoFile, input drivers), GeoWorks Ensemble user levels, FreeGEOS, GDOS64, GeoUltra, geos65, C64 Ultimate | Commodore 64 and 128, PC, MEGA65, Ultimate 64 | 1986 to 2026 | 1066 to 1079 | 6 (1.1, 1.2, 1.3) |
 | Multiple Users, Screen Time, Time Machine, GDPR data portability, Workbench ToolTypes, Siri Suggestions per app | Mac OS 9, iOS, Mac OS X, EU, Amiga | 1985 to 2018 | 895 to 897 | 6 (1.1) |
 | Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, many | 2001 to 2019 | 889 to 893 | 6 (1.1, 1.2) |
 | FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990s to 2023 | 885 to 888 | 5, 6 (1.1) |

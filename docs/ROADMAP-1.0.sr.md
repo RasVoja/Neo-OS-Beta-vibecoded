@@ -693,6 +693,26 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
+### Verzije 1.1 i 1.2: šta Neo uči od GEOS-a, za vlasnike Commodore-a (koraci 1066 do 1073, 1078, 1079)
+
+Vlasnik je pitao šta Neo može da nauči od GEOS-a i GEOS kancelarijskih programa i usvojio je sve ideje 23. decembra 2026: *„Prihvatamo sve, i upisati inspired by commodore features i plan za promo kod njih.”* Samo dokumentacija, ništa nije kodirano. Detalji, izvori i srpski ugao svake ideje: [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md). Ideje G9 do G12 su koraci 1074 do 1077 za 1.3 u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md). Pravi GEOS nije slobodan softver i nikad se ne isporučuje: korisnik donosi svoje GEOS diskove. Svaki korak dolazi sa ikonom ili mestom u Neo meniju, stavkom u padajućem meniju, i isto iz Neo DOS-a i Neo BASIC-a.
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 1066 | **Albumi isečaka** u Isečcima (G1): imenovani albumi slika i teksta koji preživljavaju restart, listaju se stranu po stranu; Isečci › Albumi, Neo DOS `CLIPS ALBUM` | Photo Manager i Text Manager (Berkeley Softworks, Commodore 64, 1986) | 0,5 č-m | planirano za 1.1, posle 218 |
+| 1067 | **Dodaci stola u svakom programu** (G2): krajnji levi meni otvara Kalkulator, Beleške, Sat i alarm, Isečke i Prefs kao male prozore preko programa; Neo DOS `ACCESSORY <ime>` | GEOS dodaci stola (Berkeley Softworks, Commodore 64, 1986); Macintosh desk accessories (Apple, 1984) | 1 č-m | planirano za 1.1 |
+| 1068 | **Spajanje pošte** u Peru i Pismu (G3): pisma, nalepnice i koverte iz Abakus tabele, Kolekcije ili adresara; Pero › Alati › Spajanje pošte, Pismo › Novo › Serija, Neo DOS `MERGE` | geoMerge, geoLabel i geoDex (Berkeley Softworks, Commodore 64, 1987. do 1988, za proveru) | 1,5 č-m | planirano za 1.1 |
+| 1069 | **Editor bitmap fontova** u Theme SDK-u (G4): piksel fontovi za GEOS, ICE i Spectrum izgled, snimaju se u `FONTS:`, sa srpskim kurzivnim oblicima; Neo DOS `FONTEDIT` | geoFont (Berkeley Softworks, Commodore 64, 1987, za proveru) | 1 č-m | planirano za 1.1, uz Theme SDK |
+| 1070 | **Nivoi korisnika** u svakom programu (G5): Opcije › Nivo: Početni, Srednji, Napredni, vezano za profile dete, obično i pro; Neo DOS `LEVEL` | Nivoi korisnika u GeoWorks Ensemble 2.0 (GeoWorks, PC, 1993, za proveru) | 1,5 č-m | planirano za 1.1, uz profile |
+| 1071 | **Commodore 64 kutija** u Arkadi sa GEOS čarobnjakom (G6): VICE kao Spectrum kutija; čarobnjak stavlja miš 1351 na pravi miš, REU od 16 MB i tvoje GEOS disk slike; Arkada › Commodore 64 kutija, Neo DOS `C64BOX` | GEOS 64 (Berkeley Softworks, Commodore 64, 1986); C64 Ultimate (Commodore, 2025); TeensyROM 0.9.1 (2026); VICE (GPL-2.0, od 1993) | 1,5 č-m | planirano za 1.2 |
+| 1072 | **Most do pravog Commodore-a** u Ormaru (G7): D64, D71 i D81 slike kao fascikle, GEOS fajlovi čuvani kroz `.cvt` pretvaranje, slanje fajlova na C64 Ultimate, Ultimate 64 ili MEGA65 u lokalnoj mreži; Ormar › Pošalji na › Commodore, Neo DOS `SEND C64:` | GeoUltra (Xander Mol, Ultimate 64, 2026); GDOS64 (Markus Kanet, Commodore 64, 2026); geos65 (Falk Rehwagen, MEGA65, beta) | 2 č-m | planirano za 1.2, posle 221 (disk kao fajl) |
+| 1073 | **Otvaranje GEOS dokumenata** (G8): Pero otvara geoWrite, Album i NeoPhoto otvaraju geoPaint i isečke; *Pretvori u…* ODT, Markdown, PNG; Neo DOS `CONVERT <fajl> TO odt` | geoWrite i geoPaint (Berkeley Softworks, Commodore 64, 1986); rekonstruisan kod GEOS 2.0 (Maciej Witkowiak i Michael Steil, 2016) | 1,5 č-m | planirano za 1.2 |
+| 1078 | **Promocija za vlasnike Commodore-a: materijal** (plan u [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md), odeljak 7): strana *Neo za vlasnike Commodore-a* na SR i EN, PDF od 2 strane i video od oko jednog minuta, svaka funkcija označena *u ISO-u danas* ili *stiže u 1.1 / 1.2*; renderuje se na prekretnici | Promo *Šta NBPOS duguje klasicima* (Neo, 2026); GEOS reklame u Commodore časopisima (Berkeley Softworks, 1986. do 1988, za proveru) | 0,5 č-m | planirano uz izdanje 1.1 |
+| 1079 | **Promocija za vlasnike Commodore-a: objava** kad 1071 do 1073 izađu: objave na Commodore i GEOS forumima, u MEGA65 i Ultimate zajednicama, srpskim retro grupama, tek posle vlasnikovog odobrenja za svaki kanal | Neo plan promocije, faze (Neo, 10. decembar 2026) | 0,25 č-m | planirano uz izdanje 1.2 |
+| | **Koraci 1066 do 1073, 1078, 1079** | | **11,25 č-m**: 1.1 = 6 (1066 do 1070, 1078); 1.2 = 5,25 (1071 do 1073, 1079) | |
+
+Srpski ugao: srpski format brojeva i praznici oba kalendara u dodacima stola, redosled adrese Pošte Srbije u spajanju pošte, srpski kurziv б г д п т u editoru fontova, ćirilica kao podrazumevana za Početni nivo u školi, C64 kao jedan od najraširenijih kućnih računara u Jugoslaviji 1980-ih, imena bezbedna za PETSCII za č ć š ž đ prikazana pre slanja.
+
 ## Grafički izlaz za svaku opciju (provera od 18. decembra 2026)
 
 Vlasnik je 18. decembra 2026. tražio da se proveri da li svaka opcija iz 1.0, 1.1 i 1.2 daje grafički izlaz uz napomenu o Neo DOS-u i Neo BASIC-u, a ne samo Neo DOS. Ovo je rezultat prolaska kroz ovu stranu i [FEATURES.sr.md](FEATURES.sr.md). Nijedan korak nije prenumerisan i nijedan nije dodat; grafički deo naveden ovde radi se **unutar** koraka kome pripada.
@@ -781,12 +801,15 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Novi zbirovi (procena):** 1.0 = oko 5 542 + 21,5 = **oko 5 563,5 č-m**. 1.1 gubi **4 č-m** (865, 866): tabela iznad (oko 157,5 č-m) se ne menja jer 865 i 866 nisu bili u njoj; svi koraci 1.1 sa brojem, sa dodacima ispod tabele, padaju sa oko 259 na **oko 255 č-m** (bez 728). 1.2 gubi **1,5 č-m** (815): oko 77,5 č-m koraka sa brojem, **oko 141,5 do 206,5 č-m** ukupno. Procenti se jedva pomeraju. Ostali koraci koji samo dodaju Neo BASIC naredbe uz svoju funkciju (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 kompajler u SDK-u, 747 kurs) ostaju u svojim verzijama, po pravilu *sve iz DOS-a, GUI-ja i BASIC-a*.
 
+**Dodato 23. decembra 2026 (koraci 1066 do 1079, GEOS ideje i promocija za vlasnike Commodore-a, vlasnik: *„Prihvatamo sve”*, [GEOS-PROPOSAL.sr.md](GEOS-PROPOSAL.sr.md)):** 1.0 se ne menja; 1.1 raste za **6 č-m** (1066 do 1070, 1078), 1.2 za **5,25 č-m** (1071 do 1073, 1079), a 1.3 za **6,5 č-m** (1074 do 1077). Tabela gore ih još ne uključuje. Sledeći slobodan korak: **1080**.
+
 ## Inspiracije → koraci
 
 Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori označeni sa „treba proveriti” na tematskim stranama ostaju takvi i ovde.
 
 | Izvor | Platforma | Godina | Koraci | Grupa |
 | --- | --- | --- | --- | --- |
+| GEOS 64 i njegovi kancelarijski programi (dodaci stola, Photo i Text Manager, geoMerge, geoFont, geoWrite, geoPaint, geoPublish, geoFile, ulazni drajveri), nivoi korisnika u GeoWorks Ensemble, FreeGEOS, GDOS64, GeoUltra, geos65, C64 Ultimate | Commodore 64 i 128, PC, MEGA65, Ultimate 64 | 1986. do 2026. | 1066 do 1079 | 6 (1.1, 1.2, 1.3) |
 | Multiple Users, Screen Time, Time Machine, GDPR prenosivost podataka, Workbench ToolTypes, Siri predlozi po aplikaciji | Mac OS 9, iOS, Mac OS X, EU, Amiga | 1985 do 2018 | 895 do 897 | 6 (1.1) |
 | Ardour, Surge, ZynAddSubFX, Guitarix, Ableton Link, Demucs, MuseScore, Mixxx | Linux, više platformi | 2001 do 2019 | 889 do 893 | 6 (1.1, 1.2) |
 | FL Studio, LMMS, OctaMED, Carla, qpwgraph, DAWproject | Windows, Linux, Amiga | 1990-e do 2023 | 885 do 888 | 5, 6 (1.1) |

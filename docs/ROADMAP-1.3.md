@@ -106,14 +106,27 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 
 Items moved from 1.2 if 1.2 overflows (Neo Studio, Lite on phones, export to Android and iOS) no longer have kept numbers; they get the next free numbers when the owner says so.
 
+## Theme 3: GEOS ideas for Commodore owners (steps 1074 to 1077)
+
+Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 to G12 of [GEOS-PROPOSAL.md](GEOS-PROPOSAL.md); G1 to G8 and the promotion steps are 1.1 and 1.2 steps 1066 to 1073, 1078 and 1079 in [ROADMAP-1.0.md](ROADMAP-1.0.md). They are here because 1.2 is close to full.
+
+| Step | What | Inspired by (source, platform, year) | About |
+| --- | --- | --- | --- |
+| 1074 | **Page mode** in Quill (G9): master pages, text frames linked across columns and pages, text around pictures; templates for a school paper, a leaflet and a club bulletin in Cyrillic and Latin; Quill › View › Page, Neo DOS `QUILL PAGE` | geoPublish (Berkeley Softworks, Commodore 64, 1987); GeoWrite (GeoWorks Ensemble, PC, 1990) | 3 pm |
+| 1075 | **Draw your own form** in Collection (G10): draw a card, fill in records, search by filling in the same card; ready forms for a school library, a pantry, a club; Serbian alphabet sorting; Collection › New › Own form, Neo DOS `FORM` | geoFile (Berkeley Softworks, Commodore 64, 1987, to be checked) | 1.5 pm |
+| 1076 | **Any device as the pointer** in Prefs (G11): mouse, game pad or joystick, graphics tablet, touch, changed without a restart, one driver per device in `DEVS:`; Prefs › Pointer, Neo DOS `POINTER <device>` | GEOS input drivers for the 1351 mouse, joystick, light pen and KoalaPad (Berkeley Softworks, Commodore 64, 1986) | 1 pm |
+| 1077 | **FreeGEOS in Arcade** (G12): an optional package, the PC GEOS office in DOSBox, started from Arcade › Office classics; Neo's Serbian translation sent upstream (787); Neo DOS `ARCADE FREEGEOS` | FreeGEOS (bluewaysw, Apache-2.0, 2016 onward); Breadbox Ensemble (2001 to 2009); GeoWorks Ensemble (GeoWorks, PC, 1990) | 1 pm |
+| | **Theme 3 in all** | | **6.5 pm** |
+
 ## Size of 1.3
 
 | Part | About |
 | --- | --- |
 | Theme 1: game tools and the first batch, steps 924 to 940 | 23.25 pm |
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
-| **1.3 in all** | **about 90.5 pm** (about 1.6 % of 1.0); 135.5 to 180.5 pm if the three items move from 1.2 |
+| Theme 3: GEOS ideas for Commodore owners, steps 1074 to 1077 | 6.5 pm |
+| **1.3 in all** | **about 97 pm** (about 1.7 % of 1.0); 142 to 187 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 972** (950 to 959 are in PR #280).
+**Next free step number after this page: 1080** (23 December 2026; 950 to 959 are in PR #280, 972 to 1065 in other proposals, 1066 to 1079 GEOS).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

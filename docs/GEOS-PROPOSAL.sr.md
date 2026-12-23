@@ -1,10 +1,12 @@
 # Šta Neo može da nauči od GEOS-a: predlog
 
-[English](GEOS-PROPOSAL.md) · **Srpski** · Predlog, 23. decembar 2026 · **Još nije usvojeno**
+[English](GEOS-PROPOSAL.md) · **Srpski** · Predlog, 23. decembar 2026 · **Usvojeno istog dana**
 
 Vlasnik je pitao (23. decembar 2026): *„Šta možemo da naučimo od GEOS-a i GEOS Office-a za C64 i 16/32-bitne računare? I dodamo u Inspired by za Commodore vlasnike? Istraži i apdejtovani GEOS za savremene C64 Ultimate, MEGA65 i slične računare.”*
 
-Ova strana je **predlog**. Ništa od ovoga nije u roadmapu i nijedan broj koraka nije zauzet. Brojevi u odeljku 5 su samo predlog, od sledećeg slobodnog koraka (**1001**: main je na 972, a otvoreni predlozi već drže 972 do 1000). Svaki obim posla je **procena** (1 č-m = 160 sati). „GEOS Office” nije ime jednog proizvoda: ovde znači GEOS kancelarijske programe na C64 i C128 (geoWrite, geoPaint, geoCalc, geoFile, geoPublish i ostali) i PC kancelarijski paket koji je izrastao iz GEOS-a (GeoWorks Ensemble, NewDeal Office, Breadbox Ensemble).
+> **Usvojeno** (vlasnik, 23. decembar 2026: *„Prihvatamo sve, i upisati inspired by commodore features i plan za promo kod njih”*): svih dvanaest ideja, sa koracima **1066 do 1077** (odeljak 5), spisak *Inspired by* za vlasnike Commodore-a (odeljak 4, i u [COMING-FROM.sr.md](COMING-FROM.sr.md)) i plan promocije (odeljak 7, koraci 1078 i 1079). Koraci 1066 do 1073, 1078, 1079 su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), 1074 do 1077 u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md). Brojeve 1001 do 1012 koje je ova strana prvo predložila istog dana je zauzeo drugi predlog, pa GEOS koraci počinju od 1066. Sledeći slobodan korak: **1080**.
+
+Tekst ispod je predlog, sa konačnim brojevima koraka. Svaki obim posla je **procena** (1 č-m = 160 sati). „GEOS Office” nije ime jednog proizvoda: ovde znači GEOS kancelarijske programe na C64 i C128 (geoWrite, geoPaint, geoCalc, geoFile, geoPublish i ostali) i PC kancelarijski paket koji je izrastao iz GEOS-a (GeoWorks Ensemble, NewDeal Office, Breadbox Ensemble).
 
 Ista pravila kao za svaki predlog: nove funkcije idu u programe koji već postoje, ne u nove programe; svaka dobija ikonu ili mesto u Neo meniju i stavku u padajućem meniju; sve je dostupno iz GUI-ja, Neo DOS-a i Neo BASIC-a; SR i EN zajedno; *Win* u tekstu; nijedna prečica na Z ili Y.
 
@@ -98,24 +100,26 @@ Spisak koji se dodaje na *Inspired by* strane i u Commodore deo [COMING-FROM.sr.
 - **C64 Ultimate**: Commodore, 2025. Ideje G6 i G7.
 - **TeensyROM 0.9.1**: TeensyROM, Commodore 64 i 128, decembar 2026. GEOS bez disk jedinice i sa USB mišem, uzor za čarobnjak iz G6.
 
-## 5. Predloženi brojevi koraka (samo spisak, ništa nije zauzeto)
+## 5. Brojevi koraka (usvojeno)
 
-Ako vlasnik kaže da, brojevi bi bili, od sledećeg slobodnog koraka:
+| Korak | Ideja | Verzija |
+| --- | --- | --- |
+| 1066 | G1 Albumi isečaka u Isečcima | 1.1 |
+| 1067 | G2 Dodaci stola u svakom programu | 1.1 |
+| 1068 | G3 Spajanje pošte u Peru i Pismu | 1.1 |
+| 1069 | G4 Editor bitmap fontova u Theme SDK-u | 1.1 |
+| 1070 | G5 Nivoi korisnika u svakom programu | 1.1 |
+| 1071 | G6 Commodore 64 kutija sa GEOS čarobnjakom | 1.2 |
+| 1072 | G7 Most do pravog Commodore-a u Ormaru | 1.2 |
+| 1073 | G8 Otvaranje GEOS dokumenata | 1.2 |
+| 1074 | G9 Režim Strana u Peru | 1.3 |
+| 1075 | G10 Nacrtaj svoju formu u Kolekciji | 1.3 |
+| 1076 | G11 Bilo koji uređaj kao pokazivač | 1.3 |
+| 1077 | G12 FreeGEOS u Arkadi | 1.3 |
+| 1078 | Promocija za vlasnike Commodore-a: materijal (odeljak 7) | 1.1 |
+| 1079 | Promocija za vlasnike Commodore-a: objava (odeljak 7) | 1.2 |
 
-- **1001** G1 Albumi isečaka u Isečcima (1.1)
-- **1002** G2 Dodaci stola u svakom programu (1.1)
-- **1003** G3 Spajanje pošte u Peru i Pismu (1.1)
-- **1004** G4 Editor bitmap fontova u Theme SDK-u (1.1)
-- **1005** G5 Nivoi korisnika u svakom programu (1.1)
-- **1006** G6 Commodore 64 kutija sa GEOS čarobnjakom (1.2)
-- **1007** G7 Most do pravog Commodore-a u Ormaru (1.2)
-- **1008** G8 Otvaranje GEOS dokumenata (1.2)
-- **1009** G9 Režim Strana u Peru (1.3)
-- **1010** G10 Nacrtaj svoju formu u Kolekciji (1.3)
-- **1011** G11 Bilo koji uređaj kao pokazivač (1.3)
-- **1012** G12 FreeGEOS u Arkadi (1.3)
-
-Pre zauzimanja ponovo proveriti main i otvorene predloge: druga nit može prva da uzme brojeve. Posle usvajanja, tabela veličina u ROADMAP-1.0 i spisak planiranih ažuriranja dobijaju nove redove.
+Veličine: 1.1 = 6 č-m, 1.2 = 5,25 č-m, 1.3 = 6,5 č-m, ukupno oko **17,75 č-m**.
 
 ## 6. Otvorena pitanja
 
@@ -124,6 +128,30 @@ Pre zauzimanja ponovo proveriti main i otvorene predloge: druga nit može prva d
 | P1 | Sam GEOS nije slobodan softver. Sme li Neo da ga isporuči? | Ne. Isporučuju se samo VICE (GPL) i FreeGEOS (Apache-2.0); korisnik donosi svoje GEOS 64 diskove, kao kod TeensyROM-a i GeoUltra-e |
 | P2 | Da li je firmver C64 Ultimate-a dovoljno otvoren za G7? | Koristiti samo dokumentovane mrežne funkcije svakog firmvera, proveriti ih kad G7 krene, i držati MEGA65 i Ultimate 64 kao prve ciljeve ako C64 Ultimate ostane zatvoren |
 | P3 | Godine označene *za proveru* | Proveriti u originalnim priručnicima pre nego što išta ode u promociju |
+
+## 7. Plan promocije za vlasnike Commodore-a (koraci 1078 i 1079)
+
+Deo Neo plana promocije od 10. decembra 2026: ništa se ne objavljuje ni na jednom kanalu bez vlasnikovog odobrenja za taj kanal, i svaka tvrdnja kaže šta je u ISO-u danas, a šta stiže.
+
+| Faza | Kada | Šta | Gde |
+| --- | --- | --- | --- |
+| 0. Tiho | sada, do 1.1 | Samo GEOS izgled (307) i postojeći retro izgledi na snimcima; nema Commodore tvrdnji pre nego što nešto izađe | devlog kanali koji su već u planu (GitHub, Telegram, Odysee) |
+| 1. Materijal (1078) | uz izdanje 1.1 | Strana *Neo za vlasnike Commodore-a* (SR i EN), PDF od 2 strane, video od oko jednog minuta, napravljeni kao *Šta NBPOS duguje klasicima*: svaka funkcija označena *u ISO-u danas* ili *stiže u 1.2*; samo pravi snimci, ilustracije označene kao ilustracije | repozitorijum `docs/html`, Neo folder, fajlovi projekta |
+| 2. Objava (1079) | uz izdanje 1.2, kad 1071 do 1073 rade na pravom PC-ju | Jedna objava po zajednici, na njenom jeziku, sa videom i kratkim spiskom *šta radi danas* | Commodore i GEOS forumi (na primer Lemon64, Forum64, GEOS tabla na 8bitboyz, za proveru), MEGA65 i Ultimate 64 zajednice, Commodore subrediti, srpske retro grupe i *Svet kompjutera* |
+| 3. Zahvalnost | posle faze 2 | Prvo pitati vlasnika, pa zahvaliti i dati linkove ljudima čiji je rad inspirisao korake (GDOS64, GeoUltra, geos65, FreeGEOS) i ponuditi Neo srpske prevode upstream gde ih žele | njihovi kanali, samo uz vlasnikovo odobrenje |
+
+**Poruka.** SR: *„Neo za vlasnike Commodore-a: GEOS navike na savremenom PC-ju i most do tvog C64 Ultimate-a i MEGA65.”* EN: *"Neo for Commodore owners: GEOS habits on a modern PC, and a bridge to your C64 Ultimate and MEGA65."* Uz nju, tri promo parole uobičajenim redom.
+
+**Pravila za ovu publiku.**
+
+| Pravilo | Zašto |
+| --- | --- |
+| *Commodore*, *C64 Ultimate*, *MEGA65*, *Ultimate 64* i *GEOS* su imena njihovih vlasnika; bez njihovih logotipa, uz kratku napomenu o žigovima na svakoj strani i u videu | nisu naši |
+| Nikad ne reći da Neo isporučuje GEOS; reći *donesi svoje GEOS diskove* | pravi GEOS nije slobodan softver |
+| Nijedna tvrdnja o firmveru C64 Ultimate-a pre nego što se 1072 testira na njemu | njegove mrežne funkcije su još za proveru |
+| Šale samo o obećanjima naspram proizvoda, nikad o osobi (pravilo tona za Commodore USA) | Neo Zen pravilo tona |
+| Odmah reći da je Neo kod pisan uz pomoć AI-ja | pravilo iskrenosti iz plana promocije |
+| Srpski ugao: C64 u Jugoslaviji 1980-ih, ćirilica i latinica u svakom kompletu snimaka, Galaksija samo kao istorija pored C64, nikad kao naslednik | pravilo o Galaksiji iz plana promocije |
 
 ## Izvori
 
