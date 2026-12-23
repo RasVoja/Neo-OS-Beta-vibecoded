@@ -142,8 +142,9 @@ Usvojeno 23. decembra 2026 (vlasnik: *„Prihvatamo sve”*), samo dokumentacija
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Tema 4: GEOS ideje za vlasnike Commodore-a, koraci 1074 do 1077 | 6,5 č-m |
-| **1.3 ukupno** | **oko 105 č-m** (oko 1,9 % od 1.0); 150 do 195 č-m ako tri stavke pređu iz 1.2 |
+| Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| **1.3 ukupno** | **oko 105,25 č-m** (oko 1,9 % od 1.0); 150,25 do 195,25 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 1080** (23. decembar 2026; 950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md); 972 do 1065 su na drugim stranama; 1066 do 1079 GEOS).
+**Sledeći slobodan korak posle ove strane: 1092** (23. decembar 2026; 950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md); 972 do 1065 su na drugim stranama; 1066 do 1079 GEOS; 1080 do 1091 slobodni programi za foto i video).
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

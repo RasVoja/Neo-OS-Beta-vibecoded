@@ -142,8 +142,9 @@ Adopted on 23 December 2026 (the owner: *"We accept all"*), docs only. Ideas G9 
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Theme 4: GEOS ideas for Commodore owners, steps 1074 to 1077 | 6.5 pm |
-| **1.3 in all** | **about 105 pm** (about 1.9 % of 1.0); 150 to 195 pm if the three items move from 1.2 |
+| Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
+| **1.3 in all** | **about 105.25 pm** (about 1.9 % of 1.0); 150.25 to 195.25 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 1080** (23 December 2026; 950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md); 972 to 1065 are in other pages; 1066 to 1079 GEOS).
+**Next free step number after this page: 1092** (23 December 2026; 950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md); 972 to 1065 are in other pages; 1066 to 1079 GEOS; 1080 to 1091 the free photo and video programs).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
