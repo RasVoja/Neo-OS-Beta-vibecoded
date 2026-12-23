@@ -85,7 +85,7 @@ Kodirana strana zadržava svoj broj. Druga strana treba nove brojeve od sledeće
 
 ## Urađeno 23. decembra 2026
 
-Vlasnik je rekao *„Add steps, update readme and other doc files”*. Svaka funkcija iz odeljka 2 sada ima korak, **1001 do 1039**, osim BeOS ideja H5 i H8 do H11, RISC OS ideja R4 i R7 (čekaju vlasnikov izbor) i Amithlona i Umilatora (beleška o dizajnu). Četiri sudara iz odeljka 3 pomerena su na **1040 do 1058**; Školsko zvono je samo 960. 573 do 581 i Centrala tema su u FEATURES. Pune tabele: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), *Verzije 1.0 do 1.3: funkcije koje nisu imale korak*. Sledeći slobodan korak: **1059**.
+Vlasnik je rekao *„Add steps, update readme and other doc files”*. Svaka funkcija iz odeljka 2 sada ima korak, **1001 do 1039**, a BeOS ideje H5 i H8 do H11 i RISC OS ideje R4 i R7 dobile su **1059 do 1065** (vlasnik: *„Add all”*); samo Amithlon i Umilator (beleška o dizajnu) nemaju korak. Četiri sudara iz odeljka 3 pomerena su na **1040 do 1058**; Školsko zvono je samo 960. 573 do 581 i Centrala tema su u FEATURES. Pune tabele: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), *Verzije 1.0 do 1.3: funkcije koje nisu imale korak*. Sledeći slobodan korak: **1066**.
 
 ## 4. Predlog sledećih koraka (odlučuje vlasnik)
 

@@ -9,7 +9,7 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Pravilo | Šta znači |
 | --- | --- |
 | Prvo 1.2, pa 1.3 | Nova funkcija ide u 1.2 dok 1.2 ima mesta. 1.3 nosi ono što 1.2 ne može da primi. |
-| Kad je 1.2 puna | Kad 1.2 pređe **oko 250 č-m** ukupno (koraci sa brojem i dogovorene stavke bez koraka), koliko su koraci sa brojem u 1.1. Danas je 1.2 oko 212 č-m (vidi ispod), pa još ima mesta. |
+| Kad je 1.2 puna | Kad 1.2 pređe **oko 250 č-m** ukupno (koraci sa brojem i dogovorene stavke bez koraka), koliko su koraci sa brojem u 1.1. Danas je 1.2 oko 213,5 č-m (vidi ispod), pa još ima mesta. |
 | Igre posle programa | Neo igre su tema verzije 1.3, jer traže da programi iz 1.0 do 1.2 prvo porastu: Neo BASIC, NeoPhoto, Produkcija u Gramofonu, Neo Vodič, Riznica i profili Mozga. |
 | Rastu programi, ne nove aplikacije | Alati za igre žive u programima koji postoje: uređivač u Neo BASIC IDE-u, filter za izgled u NeoPhoto-u, polica u Arkadi. |
 | DOS, GUI i BASIC | Svaka mogućnost igara dostupna je iz Neo DOS-a, iz prozora i iz Neo BASIC-a. |
@@ -25,7 +25,8 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Dodato ispod te tabele: 794, 799, 800, 803, 804 (15,5), 838, 839 i 846 (6), 873 (1,5), 892 i 893 (4) | 27 č-m |
 | Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275) | 7 č-m |
 | Stavke koje nisu imale korak, numerisane 23. decembra 2026: 1029 promena jezika uživo, 1030 Neo Studio, 1031 Neo Oživi, 1032 ReactOS kutija, 1033 Lite na telefonima, 1034 izvoz za Android i iOS, 1035 Gecko i Chromium, 1036 stavka za Steam, plus 1037 lični adapter asistenta | 100,75 č-m |
-| **1.2 ukupno** | **oko 212 č-m**, ispod granice od 250 č-m |
+| BeOS i RISC OS ideje za 1.2: 1065 RISC OS u Arkadi | 1,5 č-m |
+| **1.2 ukupno** | **oko 213,5 č-m**, ispod granice od 250 č-m |
 
 Dakle 1.2 je skoro puna. Od sada velika nova funkcija (više od oko 5 č-m) ide u 1.3; male još mogu u 1.2 dok je ispod granice.
 
@@ -114,6 +115,6 @@ Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio 1030, Lite na telefonima 1
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | **1.3 ukupno** | **oko 90,5 č-m** (oko 1,6 % od 1.0); 135,5 do 180,5 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak: 1059** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 1001 do 1058 u ROADMAP-1.0).
+**Sledeći slobodan korak: 1066** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 991 do 1000 u PR-u #285, 1001 do 1065 u ROADMAP-1.0).
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

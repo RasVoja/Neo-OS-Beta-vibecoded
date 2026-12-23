@@ -693,9 +693,9 @@ Vlasnik je odlučio (17. decembar 2026): *„Prvi pregledač, sada Voyager, nam 
 
 **Engine po verzijama.** 1.0: prvo WebKit (894), drugi engine po kartici kad strana ne radi (251, kako je već planirano); 1.1 dodaje jezgro NetSurf-a samo za Retro prikaz (877), nikad kao rezervu. 1.2: **WebKit, pa Gecko, pa Chromium**, bez promene. Korak 894 koristi engine koji je već bio prvi, pa se redosled za 1.2 ne menja; svaka promena tog redosleda ostaje vlasnikova odluka.
 
-### Verzije 1.0 do 1.3: funkcije koje nisu imale korak i četiri razrešena sudara brojeva (koraci 1001 do 1058)
+### Verzije 1.0 do 1.3: funkcije koje nisu imale korak i četiri razrešena sudara brojeva (koraci 1001 do 1065)
 
-Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md), tražio: *„Add steps, update readme and other doc files.”* Samo dokumentacija, ništa nije kodirano. Svaka funkcija koju docs opisuju, a koja nije imala korak, sada ga ima. BeOS ideje H5 i H8 do H11 ([BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md)) i RISC OS ideje R4 i R7 ([RISC-OS.sr.md](RISC-OS.sr.md)) čekaju vlasnikov izbor i još nemaju korak. Amithlon i Umilator ([ADVANCED.sr.md](ADVANCED.sr.md)) su beleška o dizajnu, a ne funkcija, pa ni oni ne dobijaju korak. Nema novih programa: svaki korak dograđuje program koji Neo već ima, a svaka nova funkcija dobija mesto u start meniju ili meniju programa i stavku u pull-down meniju.
+Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md), tražio: *„Add steps, update readme and other doc files.”* Samo dokumentacija, ništa nije kodirano. Svaka funkcija koju docs opisuju, a koja nije imala korak, sada ga ima. BeOS ideje H5 i H8 do H11 ([BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md)) i RISC OS ideje R4 i R7 ([RISC-OS.sr.md](RISC-OS.sr.md)) dobile su korake iste večeri, 1059 do 1065 (vlasnik: *„Add all”*). Amithlon i Umilator ([ADVANCED.sr.md](ADVANCED.sr.md)) su beleška o dizajnu, a ne funkcija, pa ni oni ne dobijaju korak. Nema novih programa: svaki korak dograđuje program koji Neo već ima, a svaka nova funkcija dobija mesto u start meniju ili meniju programa i stavku u pull-down meniju.
 
 **1.0**
 
@@ -765,7 +765,21 @@ Vlasnik je 23. decembra 2026, posle provere u [ADDITIONS-MAPPING.sr.md](ADDITION
 | 425 do 427 | **1051 do 1053** | Komplet teme T1 do T12, skinovi za svaku temu, red pri paljenju ([THEME-KIT.sr.md](THEME-KIT.sr.md)) | Eye candy 425 do 427 (kodirano) |
 | 510 do 514 | **1054 do 1058** | Intelligent Crunch: korisnički Crunch, izlaz napolje raspakovano, EXE politika, `CRUNCH` i `UNCRUNCH`, JPEG XL i FLAC ([CRUNCH.sr.md](CRUNCH.sr.md)); 508 i 509 ostaju | Neo BASIC 510 do 518 |
 
-**Sledeći slobodan broj koraka: 1059.**
+**BeOS i RISC OS ideje** (vlasnik, 23. decembar 2026: *„Add all”*). Godine koje nismo mogli da potvrdimo označene su *za proveru*.
+
+| Korak | Šta | Inspirisano (platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- |
+| 1059 | **Atributi i žive pretrage** (H5): fajlovi nose atribute (autor, ocena, album), a sačuvana pretraga je fascikla u Ormaru koja se sama osvežava; kolone atributa u Ormaru ([BEOS-HAIKU.sr.md](BEOS-HAIKU.sr.md)) | BFS i Tracker (BeOS, 1997) | 1.0, uz rad na stolu i Ormaru | 2 č-m |
+| 1060 | **Medijski graf za audio server** (H9): Sonic Weapon (331) se pravi kao graf medijskih čvorova sa malim kašnjenjem; odluka o dizajnu sa svojim testom | BeOS Media Kit (BeOS R4, 1998) | 1.0, pre stavke M1 u [MUSIC.sr.md](MUSIC.sr.md) | 1 č-m |
+| 1061 | **Tipovi fajlova sa atributima i omiljenim programom** (H10): svaki tip navodi podrazumevani pregledač, ikonu i atribute; hrani datatypes | BeOS MIME tipovi (BeOS, 1996 do 1997, za proveru) | 1.0, uz datatypes | 1 č-m |
+| 1062 | **Vektorske ikone** (H8): male, oštre u svakoj veličini, pored `.info` ikona iz koraka 1015 | HVIF i Icon-O-Matic (Haiku, 2006) | 1.1 | 1,5 č-m |
+| 1063 | **Pošta kao pretrage** (H11): Pismo prikazuje fascikle kao sačuvane pretrage nad atributima svake poruke | BeOS Mail (BeOS, kraj 1990-ih, za proveru) | 1.1, uz Pismo | 1,5 č-m |
+| 1064 | **Program kao fascikla** (R4): dupli klik ga pokreće, Shift i dupli klik ga otvara i pokazuje šta sadrži i šta sme; Neovi programi u jednom fajlu zadržavaju veličinu | RISC OS fascikle programa `!App` (Acorn, RISC OS 2, 1988) | 1.1 | 1 č-m |
+| 1065 | **RISC OS u Arkadi** (R7): RPCEmu kao poseban program za stare RISC OS programe, posle procene licence i brzine | RPCEmu (emulator Risc PC-a, sredina 2000-ih, za proveru), RISC OS (Acorn, 1987) | 1.2 | 1,5 č-m |
+
+Ukupno oko **9,5 č-m**: 1.0 4 č-m, 1.1 4 č-m, 1.2 1,5 č-m.
+
+**Sledeći slobodan broj koraka: 1066.**
 
 ## Grafički izlaz za svaku opciju (provera od 18. decembra 2026)
 
@@ -855,7 +869,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 
 **Novi zbirovi (procena):** 1.0 = oko 5 542 + 21,5 = **oko 5 563,5 č-m**. 1.1 gubi **4 č-m** (865, 866): tabela iznad (oko 157,5 č-m) se ne menja jer 865 i 866 nisu bili u njoj; svi koraci 1.1 sa brojem, sa dodacima ispod tabele, padaju sa oko 259 na **oko 255 č-m** (bez 728). 1.2 gubi **1,5 č-m** (815): oko 77,5 č-m koraka sa brojem, **oko 141,5 do 206,5 č-m** ukupno. Procenti se jedva pomeraju. Ostali koraci koji samo dodaju Neo BASIC naredbe uz svoju funkciju (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 kompajler u SDK-u, 747 kurs) ostaju u svojim verzijama, po pravilu *sve iz DOS-a, GUI-ja i BASIC-a*.
 
-**Dodato 23. decembra 2026 (koraci 1001 do 1039, funkcije koje nisu imale korak, i sudari pomereni na 1040 do 1058):** većina ovoga je već bila brojana kao redovi bez broja ili u koloni *Dogovorene stavke još bez koraka*; sada imaju brojeve. **1.0**: 1001 do 1014 zamenjuju tri reda „još bez broja” u grupi 5 (monitori 18, AmigaOS skup 106 neto, Klasični Mac 13; AmigaOS koraci zajedno daju 126 č-m, od čega se 20 č-m preklapa sa Neo DOS-om, Ormarom Pro i Arkadom); novo u zbiru 1.0 su 1015 (2), 1016 (1,5), 1018 (3), 1019 (2) i 1020 (0,1), zajedno **8,6 č-m**, pa je 1.0 sada oko 5 563,5 + 8,6 = **oko 5 572 č-m** (1017 Chronos je u osnovnoj proceni). **1.1**: 1021 i 1023 do 1027 (oko 129 č-m) bili su u koloni bez koraka i sada imaju brojeve; novo su 1022 (2) i 1028 (2), **4 č-m**; svi numerisani koraci 1.1 sa dodacima ispod tabele sada su oko 255 + 129 + 4 = **oko 388 č-m** (bez 728). **1.2**: 1029 do 1036 (oko 98,75 č-m) bili su u koloni bez koraka; novo je 1037 (2 č-m); sa delovima izbrojanim u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) (111,5 č-m) 1.2 je sada **oko 212 č-m**, ispod granice od 250 č-m iz [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md). **1.3**: 1038 Warblade Neo, 3 č-m, samo uz licencu; 1039 Neo Retro i686 nije brojan. Prenumerisani koraci 1040 do 1058 ne menjaju nijedan zbir. Svi brojevi su procene.
+**Dodato 23. decembra 2026 (koraci 1001 do 1039, funkcije koje nisu imale korak, i sudari pomereni na 1040 do 1058):** većina ovoga je već bila brojana kao redovi bez broja ili u koloni *Dogovorene stavke još bez koraka*; sada imaju brojeve. **1.0**: 1001 do 1014 zamenjuju tri reda „još bez broja” u grupi 5 (monitori 18, AmigaOS skup 106 neto, Klasični Mac 13; AmigaOS koraci zajedno daju 126 č-m, od čega se 20 č-m preklapa sa Neo DOS-om, Ormarom Pro i Arkadom); novo u zbiru 1.0 su 1015 (2), 1016 (1,5), 1018 (3), 1019 (2) i 1020 (0,1), zajedno **8,6 č-m**, pa je 1.0 sada oko 5 563,5 + 8,6 = **oko 5 572 č-m** (1017 Chronos je u osnovnoj proceni). **1.1**: 1021 i 1023 do 1027 (oko 129 č-m) bili su u koloni bez koraka i sada imaju brojeve; novo su 1022 (2) i 1028 (2), **4 č-m**; svi numerisani koraci 1.1 sa dodacima ispod tabele sada su oko 255 + 129 + 4 = **oko 388 č-m** (bez 728). **1.2**: 1029 do 1036 (oko 98,75 č-m) bili su u koloni bez koraka; novo je 1037 (2 č-m); sa delovima izbrojanim u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) (111,5 č-m) 1.2 je sada **oko 212 č-m**, ispod granice od 250 č-m iz [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md). **1.3**: 1038 Warblade Neo, 3 č-m, samo uz licencu; 1039 Neo Retro i686 nije brojan. Prenumerisani koraci 1040 do 1058 ne menjaju nijedan zbir. **Iste večeri** BeOS i RISC OS ideje dobile su korake 1059 do 1065 (9,5 č-m, sve novo): 1.0 +4 č-m (**oko 5 576 č-m**), 1.1 +4 č-m (**oko 392 č-m**), 1.2 +1,5 č-m (**oko 213,5 č-m**). Svi brojevi su procene.
 
 ## Inspiracije → koraci
 

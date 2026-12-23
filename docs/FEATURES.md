@@ -423,7 +423,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 
 ### Owner's additions of 3 December 2026 and features that had no step (added 23 December 2026)
 
-From [ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md) and [ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md). Details and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), steps 572 to 581, 439 and 1001 to 1058.
+From [ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md) and [ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md). Details and estimates: [ROADMAP-1.0.md](ROADMAP-1.0.md), steps 572 to 581, 439 and 1001 to 1065.
 
 - **Theme Central [lite]** (step 439): detailed settings for every look, with a small theme editor, an icon editor and a pixel editor.
 - **Per-program look [lite]** (573): each program's gadgets, fonts, colours and frames set by you in Theme Central, kept in `ENVARC:`. Inspired by MUI per-application settings (Stefan Stuntz, Amiga, 1993).
@@ -439,7 +439,8 @@ From [ADDITIONS-REVIEW.md](ADDITIONS-REVIEW.md) and [ADDITIONS-MAPPING.md](ADDIT
 - **1.1:** user profiles kid, normal and pro (1021), the Kids' room profile (1022), Language, Application and Theme SDK (1023 to 1025), the full native office over LibreOfficeKit (1026), Pro editions on ArtCraft (1027), a bridge to a school server (1028).
 - **1.2:** live language switching (1029), Neo Studio, Cut and Broadcast (1030), Neo Revive (1031), ReactOS box (1032), Lite on phones (1033), export to Android and iOS (1034), Gecko and Chromium in Voyager (1035), the Steam menu entry (1036), a personal adapter for the Neo Assistant (1037).
 - **1.3 and later:** Warblade Neo once licensed (1038); Neo Retro i686 stays an idea (1039).
-- **New numbers, nothing else changed:** Retrofuture is now 1040 to 1047, Neo ASIO 1048 to 1050, the theme kit 1051 to 1053, Intelligent Crunch 508, 509 and 1054 to 1058. Next free step: 1059.
+- **New numbers, nothing else changed:** Retrofuture is now 1040 to 1047, Neo ASIO 1048 to 1050, the theme kit 1051 to 1053, Intelligent Crunch 508, 509 and 1054 to 1058. Next free step: 1066.
+- **From BeOS and RISC OS [lite]** (1059 to 1065): attributes and live queries in Cabinet (1059), a media graph for the audio server (1060), file types with a preferred program (1061), all 1.0; vector icons (1062), mail as queries in Letter (1063), a program as a folder (1064), all 1.1; RISC OS in Arcade through RPCEmu (1065), 1.2. Inspired by BFS and Tracker (BeOS, 1997), the Media Kit (BeOS R4, 1998), HVIF (Haiku, 2006) and RISC OS `!App` folders (Acorn, 1988).
 
 ## 3b. Moved from Pro to Lite (27 November 2026)
 

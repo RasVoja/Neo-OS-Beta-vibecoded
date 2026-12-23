@@ -693,9 +693,9 @@ The owner decided (17 December 2026): *"We need the first browser, now Voyager, 
 
 **Engines by version.** 1.0: WebKit first (894), a second engine per tab when a page fails (251, as already planned); 1.1 adds the NetSurf core only for Retro view (877), never as a fallback. 1.2: **WebKit, then Gecko, then Chromium**, unchanged. Step 894 uses the engine that was already first, so the 1.2 order does not change; any change of that order stays the owner's decision.
 
-### Versions 1.0 to 1.3: features that had no step, and four number clashes resolved (steps 1001 to 1058)
+### Versions 1.0 to 1.3: features that had no step, and four number clashes resolved (steps 1001 to 1065)
 
-The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md): *"Add steps, update readme and other doc files."* Documentation only, nothing is coded. Every feature that the docs described but that had no step now has one. The BeOS ideas H5 and H8 to H11 ([BEOS-HAIKU.md](BEOS-HAIKU.md)) and the RISC OS ideas R4 and R7 ([RISC-OS.md](RISC-OS.md)) wait for the owner's choice and get no step yet. Amithlon and Umilator ([ADVANCED.md](ADVANCED.md)) are a design note, not a feature, so they get no step either. No new programs: every step grows a program Neo already has, and every new function gets its place in the start menu or a program's menu and an item in the pull-down menu.
+The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](ADDITIONS-MAPPING.md): *"Add steps, update readme and other doc files."* Documentation only, nothing is coded. Every feature that the docs described but that had no step now has one. The BeOS ideas H5 and H8 to H11 ([BEOS-HAIKU.md](BEOS-HAIKU.md)) and the RISC OS ideas R4 and R7 ([RISC-OS.md](RISC-OS.md)) got their steps the same evening, 1059 to 1065 (the owner: *"Add all"*). Amithlon and Umilator ([ADVANCED.md](ADVANCED.md)) are a design note, not a feature, so they get no step either. No new programs: every step grows a program Neo already has, and every new function gets its place in the start menu or a program's menu and an item in the pull-down menu.
 
 **1.0**
 
@@ -765,7 +765,21 @@ The owner asked on 23 December 2026, after the check in [ADDITIONS-MAPPING.md](A
 | 425 to 427 | **1051 to 1053** | Theme kit T1 to T12, skins for every theme, the boot line ([THEME-KIT.md](THEME-KIT.md)) | Eye candy 425 to 427 (coded) |
 | 510 to 514 | **1054 to 1058** | Intelligent Crunch: user Crunch, going out uncompressed, EXE policy, `CRUNCH` and `UNCRUNCH`, JPEG XL and FLAC ([CRUNCH.md](CRUNCH.md)); 508 and 509 stay | Neo BASIC 510 to 518 |
 
-**Next free step number: 1059.**
+**BeOS and RISC OS ideas** (the owner, 23 December 2026: *"Add all"*). Years we could not confirm are marked *to be checked*.
+
+| Step | What | Inspired by (platform, year) | Version | About |
+| --- | --- | --- | --- | --- |
+| 1059 | **Attributes and live queries** (H5): files carry attributes (author, rating, album), and a saved search is a folder in Cabinet that refreshes itself; attribute columns in Cabinet ([BEOS-HAIKU.md](BEOS-HAIKU.md)) | BFS and Tracker (BeOS, 1997) | 1.0, with the desk and Cabinet work | 2 pm |
+| 1060 | **Media graph for the audio server** (H9): Sonic Weapon (331) is designed as a graph of media nodes with low latency; a design decision with its own test | BeOS Media Kit (BeOS R4, 1998) | 1.0, before [MUSIC.md](MUSIC.md) item M1 | 1 pm |
+| 1061 | **File types that carry attributes and a preferred program** (H10): each type names its default viewer, icon and attributes; feeds the datatypes | BeOS MIME types (BeOS, 1996 to 1997, to be checked) | 1.0, with the datatypes | 1 pm |
+| 1062 | **Vector icons** (H8): small, sharp at any size, next to the `.info` icons of step 1015 | HVIF and Icon-O-Matic (Haiku, 2006) | 1.1 | 1.5 pm |
+| 1063 | **Mail as queries** (H11): Letter shows its folders as saved queries over the attributes of each message | BeOS Mail (BeOS, late 1990s, to be checked) | 1.1, with Letter | 1.5 pm |
+| 1064 | **A program as a folder** (R4): double-click runs it, Shift and double-click opens it to show what it contains and what it may do; Neo's single-file programs keep their size | RISC OS application directories `!App` (Acorn, RISC OS 2, 1988) | 1.1 | 1 pm |
+| 1065 | **RISC OS in Arcade** (R7): RPCEmu as a separate program for old RISC OS software, after an evaluation of licence and speed | RPCEmu (Risc PC emulator, mid-2000s, to be checked), RISC OS (Acorn, 1987) | 1.2 | 1.5 pm |
+
+Together about **9.5 pm**: 1.0 4 pm, 1.1 4 pm, 1.2 1.5 pm.
+
+**Next free step number: 1066.**
 
 ## Graphical output for every option (check of 18 December 2026)
 
@@ -855,7 +869,7 @@ Which parts are estimates: all of them. The step sums are the *About* column of 
 
 **New sums (estimate):** 1.0 = about 5 542 + 21.5 = **about 5 563.5 pm**. 1.1 loses **4 pm** (865, 866): the table above (about 157.5 pm) does not change because 865 and 866 were not in it; all numbered 1.1 steps, with the additions under the table, drop from about 259 to **about 255 pm** (without 728). 1.2 loses **1.5 pm** (815): about 77.5 pm of numbered steps, **about 141.5 to 206.5 pm** in all. The percentages barely move. Other steps that only add Neo BASIC statements for their own feature (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 the compiler in the SDK, 747 the course) stay in their versions, under the rule *everything from DOS, GUI and BASIC*.
 
-**Added on 23 December 2026 (steps 1001 to 1039, features that had no step, and the clashes moved to 1040 to 1058):** most of these were already counted as rows with no number or in the column *Agreed items without a step*; now they have numbers. **1.0**: 1001 to 1014 replace the three "no number yet" rows of group 5 (monitors 18, AmigaOS set 106 net, Classic Mac 13; the AmigaOS steps add up to 126 pm, of which 20 pm overlap with Neo DOS, Cabinet Pro and Arcade); new to the 1.0 sum are 1015 (2), 1016 (1.5), 1018 (3), 1019 (2) and 1020 (0.1), together **8.6 pm**, so 1.0 is now about 5 563.5 + 8.6 = **about 5 572 pm** (1017 Chronos is in the base estimate). **1.1**: 1021 and 1023 to 1027 (about 129 pm) were in the column without a step and are now numbered; new are 1022 (2) and 1028 (2), **4 pm**; all numbered 1.1 steps with the additions under the table are now about 255 + 129 + 4 = **about 388 pm** (without 728). **1.2**: 1029 to 1036 (about 98.75 pm) were in the column without a step; new is 1037 (2 pm); with the parts counted in [ROADMAP-1.3.md](ROADMAP-1.3.md) (111.5 pm) 1.2 is now **about 212 pm**, under the 250 pm line of [ROADMAP-1.3.md](ROADMAP-1.3.md). **1.3**: 1038 Warblade Neo, 3 pm, only with the licence; 1039 Neo Retro i686 is not counted. The renumbered steps 1040 to 1058 change no sum. All numbers are estimates.
+**Added on 23 December 2026 (steps 1001 to 1039, features that had no step, and the clashes moved to 1040 to 1058):** most of these were already counted as rows with no number or in the column *Agreed items without a step*; now they have numbers. **1.0**: 1001 to 1014 replace the three "no number yet" rows of group 5 (monitors 18, AmigaOS set 106 net, Classic Mac 13; the AmigaOS steps add up to 126 pm, of which 20 pm overlap with Neo DOS, Cabinet Pro and Arcade); new to the 1.0 sum are 1015 (2), 1016 (1.5), 1018 (3), 1019 (2) and 1020 (0.1), together **8.6 pm**, so 1.0 is now about 5 563.5 + 8.6 = **about 5 572 pm** (1017 Chronos is in the base estimate). **1.1**: 1021 and 1023 to 1027 (about 129 pm) were in the column without a step and are now numbered; new are 1022 (2) and 1028 (2), **4 pm**; all numbered 1.1 steps with the additions under the table are now about 255 + 129 + 4 = **about 388 pm** (without 728). **1.2**: 1029 to 1036 (about 98.75 pm) were in the column without a step; new is 1037 (2 pm); with the parts counted in [ROADMAP-1.3.md](ROADMAP-1.3.md) (111.5 pm) 1.2 is now **about 212 pm**, under the 250 pm line of [ROADMAP-1.3.md](ROADMAP-1.3.md). **1.3**: 1038 Warblade Neo, 3 pm, only with the licence; 1039 Neo Retro i686 is not counted. The renumbered steps 1040 to 1058 change no sum. **The same evening** the BeOS and RISC OS ideas got steps 1059 to 1065 (9.5 pm, all new): 1.0 +4 pm (**about 5 576 pm**), 1.1 +4 pm (**about 392 pm**), 1.2 +1.5 pm (**about 213.5 pm**). All numbers are estimates.
 
 ## Inspirations → steps
 

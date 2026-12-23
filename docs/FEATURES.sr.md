@@ -423,7 +423,7 @@ Ostale prečice: Alt+Shift menja raspored tastature (US, srpska latinica, srpska
 
 ### Dodaci vlasnika od 3. decembra 2026 i funkcije koje nisu imale korak (dodato 23. decembra 2026)
 
-Iz [ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md) i [ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md). Detalji i procene: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 572 do 581, 439 i 1001 do 1058.
+Iz [ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md) i [ADDITIONS-MAPPING.sr.md](ADDITIONS-MAPPING.sr.md). Detalji i procene: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 572 do 581, 439 i 1001 do 1065.
 
 - **Centrala tema [lite]** (korak 439): detaljna podešavanja svakog izgleda, sa malim uređivačem tema, uređivačem ikona i pikselskim uređivačem.
 - **Izgled po programu [lite]** (573): gedžeti, fontovi, boje i okviri svakog programa po tvom izboru u Centrali tema, čuvaju se u `ENVARC:`. Inspirisano MUI podešavanjima po programu (Stefan Stuntz, Amiga, 1993).
@@ -439,7 +439,8 @@ Iz [ADDITIONS-REVIEW.sr.md](ADDITIONS-REVIEW.sr.md) i [ADDITIONS-MAPPING.sr.md](
 - **1.1:** profili korisnika dečji, običan i pro (1021), profil Dečja soba (1022), Language, Application i Theme SDK (1023 do 1025), pun nativni office nad LibreOfficeKit-om (1026), Pro izdanja na ArtCraft-u (1027), most ka školskom serveru (1028).
 - **1.2:** promena jezika uživo (1029), Neo Studio, Cut i Broadcast (1030), Neo Oživi (1031), ReactOS kutija (1032), Lite na telefonima (1033), izvoz za Android i iOS (1034), Gecko i Chromium u Putniku (1035), stavka za Steam (1036), lični adapter za Neo asistenta (1037).
 - **1.3 i kasnije:** Warblade Neo kad bude licence (1038); Neo Retro i686 ostaje ideja (1039).
-- **Novi brojevi, ništa drugo se ne menja:** Retrofutura je sada 1040 do 1047, Neo ASIO 1048 do 1050, komplet teme 1051 do 1053, Intelligent Crunch 508, 509 i 1054 do 1058. Sledeći slobodan korak: 1059.
+- **Novi brojevi, ništa drugo se ne menja:** Retrofutura je sada 1040 do 1047, Neo ASIO 1048 do 1050, komplet teme 1051 do 1053, Intelligent Crunch 508, 509 i 1054 do 1058. Sledeći slobodan korak: 1066.
+- **Iz BeOS-a i RISC OS-a [lite]** (1059 do 1065): atributi i žive pretrage u Ormaru (1059), medijski graf za audio server (1060), tipovi fajlova sa omiljenim programom (1061), sve 1.0; vektorske ikone (1062), pošta kao pretrage u Pismu (1063), program kao fascikla (1064), sve 1.1; RISC OS u Arkadi preko RPCEmu-a (1065), 1.2. Inspirisano BFS-om i Tracker-om (BeOS, 1997), Media Kit-om (BeOS R4, 1998), HVIF-om (Haiku, 2006) i RISC OS `!App` fasciklama (Acorn, 1988).
 
 ## 3b. Prebačeno iz Pro u Lite (27. novembar 2026)
 
