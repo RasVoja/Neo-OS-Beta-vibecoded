@@ -663,7 +663,7 @@ fn walk(f: &mut FileSrc, l: &Layout, v: &Volume, path: &str) -> Option<image::En
 /// DIR, TYPE and COPY on CD0:; true when `arg` named CD0:.
 pub fn cd0(shell: &Shell, cmd: &str, arg: &str) -> bool {
     let a = arg.trim();
-    if a.len() < 4 || !a[..4].eq_ignore_ascii_case("cd0:") {
+    if a.len() < 4 || !a.as_bytes()[..4].eq_ignore_ascii_case(b"cd0:") {
         return false;
     }
     let is = |w: &str| cmd.eq_ignore_ascii_case(w);
