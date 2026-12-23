@@ -1,6 +1,6 @@
 # Šta DreamCatcher i Neo BASIC mogu da nauče od Blueprints-a
 
-[English](BLUEPRINTS-LESSONS.md) · **Srpski** · Predlog, 23. decembar 2026 · samo dokumentacija, ništa nije kodirano · **[lite]**
+[English](BLUEPRINTS-LESSONS.md) · **Srpski** · Usvojeno 23. decembra 2026 (vlasnik: *„Ugradi”*) · samo dokumentacija, ništa nije kodirano · **[lite]**
 
 Vlasnik je pitao (23. decembar 2026): *„Šta možemo da naučimo za DreamCatcher i Neo BASIC od Blueprints-a (Blueprints Visual Scripting) firme Epic Games?”* Ova strana čita Epic-ovu javnu dokumentaciju za Blueprints, poredi je sa onim što Neo već planira i predlaže šta da uzmemo. **Uzimamo samo ideje.** Unreal Engine i njegov editor su pod Epic-ovom licencom, pa u Neo ne ide ni kod, ni slike, ni imena Epic-ovih proizvoda; Neo ostaje GPLv3.
 

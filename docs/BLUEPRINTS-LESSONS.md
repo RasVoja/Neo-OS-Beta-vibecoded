@@ -1,6 +1,6 @@
 # What DreamCatcher and Neo BASIC can learn from Blueprints
 
-**English** · [Srpski](BLUEPRINTS-LESSONS.sr.md) · Proposal, 23 December 2026 · docs only, nothing coded · **[lite]**
+**English** · [Srpski](BLUEPRINTS-LESSONS.sr.md) · Adopted 23 December 2026 (the owner: *"Build it in"*) · docs only, nothing coded · **[lite]**
 
 The owner asked (23 December 2026): *"What can we learn for DreamCatcher and Neo BASIC from Blueprints (Blueprints Visual Scripting) by Epic Games?"* This page reads Epic's public Blueprints documentation, compares it with what Neo already plans, and proposes what to take. **Only ideas are taken.** Unreal Engine and its editor are under Epic's own licence, so no code, no pictures and no names of Epic's products go into Neo; Neo stays GPLv3.
 

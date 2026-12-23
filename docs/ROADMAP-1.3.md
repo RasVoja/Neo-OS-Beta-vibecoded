@@ -130,7 +130,8 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
-| **1.3 in all** | **about 98.75 pm** (about 1.8 % of 1.0); 143.75 to 188.75 pm if the three items move from 1.2 |
+| Actors with components for the game tools, step 1142 ([ROADMAP-1.0.md](ROADMAP-1.0.md), lessons from Blueprints; added 23 December 2026) | 2 pm |
+| **1.3 in all** | **about 100.75 pm** (about 1.8 % of 1.0); 145.75 to 190.75 pm if the three items move from 1.2 |
 
 **Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)).
 

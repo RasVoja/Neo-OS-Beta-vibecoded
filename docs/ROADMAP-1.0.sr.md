@@ -803,6 +803,27 @@ Vlasnik je pitao (23. decembra 2026) kako slobodni programi za foto i video koje
 
 Dugoročna cena praćenja upstream-a (procena): oko 2,5 do 3,5 č-m godišnje za šest programa samo sa dodacima, 1,5 do 2 č-m sa vozom (1089). Sledeći slobodan korak posle ovog odeljka: **1092**.
 
+### Verzije 1.0 do 1.3: pouke iz Blueprints-a za DreamCatcher i Neo BASIC (koraci 1131 do 1142)
+
+Vlasnik je pitao (23. decembar 2026) šta DreamCatcher i Neo BASIC mogu da nauče od Epic-ovog Blueprints Visual Scripting-a, i istog dana rekao *„Ugradi”*. Puni redovi, *Inspired by* i srpski ugao: [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md). Graf ostaje lice istog Neo BASIC teksta i čuva se kao tekst; uzimamo samo ideje, bez Epic-ovog koda i crteža. Srpske reči: *čvor*, *priključak*, *žica*. Brojeve 1114 do 1130 drže drugi otvoreni predlozi.
+
+| Korak | Šta | Gde | Inspired by | Procena | Verzija |
+| --- | --- | --- | --- | --- | --- |
+| 1131 | **Priključci i žice sa tipom** u prikazu toka: tip bojom i oblikom, pogrešna žica se ne kači, čvorovi za pretvaranje, čisti čvorovi, čvor formule | Neo BASIC › Prikaz › Tok; `FLOW TYPES ON` | Blueprints (Epic, 2014); LabVIEW (National Instruments, 1986) | 1,5 č-m | 1.0 |
+| 1132 | **Živi debager na grafu**: F9 tačke prekida, vrednosti priključaka dok je pauzirano, Prati, izvršne žice svetle, jedan stek poziva sa pozivima biblioteka | Neo BASIC › Debag; `BREAK AT`, `WATCH`, `TRON`/`TROFF`; Neo DOS `BASIC DEBUG` | Blueprint Debugger (Epic); Scratch (MIT, 2007) | 2 č-m | 1.0 |
+| 1133 | **Skupi u proceduru ili makro**, biblioteke procedura i makroa kao `MODULE` | Prikaz toka › Uredi › Skupi u…; `MODULE`, `USE` | Blueprint functions and macros (Epic, 2014); AmigaBASIC `SUB` (1985) | 1 č-m | 1.1 |
+| 1134 | **Čvorovi događaja i objave** na koje se prijavljuju drugi programi i Pločice, kroz Lux port | Prikaz toka › Dodaj › Događaj, Objavi; `ANNOUNCE`, `ON ANNOUNCE`; Neo DOS `PORT LISTEN` | Event Dispatchers (Epic, 2014); ARexx (Amiga, 1987) | 1 č-m | 1.1 |
+| 1135 | **Interfejsi** (*ovaj objekat ume da štampa, pušta, pokaže se u Sobi*) | Neo BASIC › Ubaci › Interfejs; `CAN`; Podešavanja › Biblioteke | Blueprint Interfaces (Epic, 2014); Amiga datatypes (1992) | 1 č-m | 1.1 |
+| 1136 | **Skripta za postavljanje** na objektima scene i table, radi dok uređuješ | Prikaz scene › objekat › Postavljanje; `ON SETUP` | Construction Script (Epic, 2014); HyperCard (1987) | 1 č-m | 1.1 |
+| 1137 | **Pretraga čvorova po kontekstu**, po tipu priključka, SR (latinica i ćirilica) i EN | Prikaz toka › desni klik › Dodaj čvor | Blueprint action menu (Epic, 2014); IntelliSense (1997) | 0,5 č-m | 1.0 |
+| 1138 | **Rust biblioteke i Neo BASIC čisto podeljeni**: opis nalik na `.fd` pravi BASIC reč, DOS komandu, čvor i Pomoć; profajler predlaže *prebaci u biblioteku*; bez nativizacije | Podešavanja › Biblioteke › Šta nudi; `LIBSTAT`; Neo BASIC › Debag › Profil | `UFUNCTION` specifiers (Epic); Nativization removed (UE 5.0, 2022); Amiga `.fd` files (1985) | 2 č-m | 1.1 |
+| 1139 | **Snimač koji piše graf**: *Gledaj me* (983) se otvara kao tok koji se uređuje | Alati › Gledaj me › Otvori kao graf; `RECORD MACRO`, `FLOW` | Excel VBA recorder (1993); Blueprint macros (Epic, 2014) | 0,5 č-m | 1.1 |
+| 1140 | **Uredni grafovi sačuvani kao tekst**: okviri za komentare, tačke za preusmeravanje, mini-mapa, razlika i spajanje u Vremeplovu | Prikaz toka › Rasporedi; Vremeplov › Uporedi; `FLOW DIFF` | Blueprint Diff tool (Epic); Godot VisualScript removed (Godot 4, 2023) | 1 č-m | 1.1 |
+| 1141 | **Lice toka za automatizaciju u svakom programu** kroz `neo-blocks.library` (984) | Alati › Automatizacija › Pokaži kao tok; `FLOW "S:startup-sequence"` | Node-RED (IBM, 2013); Quartz Composer (Apple, 2005) | 1,5 č-m | 1.2 |
+| 1142 | **Akteri sa komponentama** za alate za igre iz 1.3, potomci samo sa podacima | Alati za igre › Akter; `ACTOR`, `COMPONENT` | Blueprint Class and components (Epic, 2014); Kismet (UE3, about 2006) | 2 č-m | 1.3 |
+
+Zbir **15 č-m**: 1.0 4 č-m (1131, 1132, 1137), 1.1 7,5 č-m, 1.2 1,5 č-m (1141), 1.3 2 č-m (1142). Sledeći slobodan korak posle ovog odeljka: **1143**.
+
 ### Verzije 1.0, 1.2 i 1.3: meniji iz Amiga sveta (koraci 950 do 959)
 
 Vlasnik je tražio (23. decembar 2026): *„user dopune menija nisu loša ideja, vidi MagicMenu 2.x i 3.x, menije sa senkom, po meri i iskačuće”*, i dodao: trake se sakriju posle nekog vremena i vrate kad miš pređe preko njih, desni klik gore otvara menije, providne trake kao zamena, i režim fokusa u programima. Samo dokumentacija, ništa nije kodirano. Istraživanje, licence i srpski aspekt svakog koraka su u [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md). Po pravilu plana za 1.3 (PR #279: 1.2 prima novi posao dok je ispod oko 250 č-m), najmanji koraci idu u 1.2, a ostali u 1.3; vlasnik ih je prihvatio i prebacio 952 u 1.0 (23. decembar 2026). Grade na koracima 613 i 614 (1.0).
@@ -932,6 +953,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 18. decembra 2026 (koraci 919 do 923, upotrebljivost i brzina, vlasnikovo *„Da, ali daj i korake”*):** 1.0 raste za **7,5 č-m** (919, 921 do 923 i deo 920 za 1.0), a 1.1 za **1 č-m** (ostatak 920). Novi zbir za 1.0 (procena): zbir za 1.0 koji važi na ovoj strani plus 7,5 č-m (sa celim Neo BASIC-om u 1.0, sa oko 5 563,5 č-m na oko **5 571 č-m**). 1.2 se ne menja. Procenti se jedva pomeraju.
 
 **Dodato 23. decembra 2026 (koraci 1080 do 1091, [FLOSS-APPS-PROPOSAL.sr.md](FLOSS-APPS-PROPOSAL.sr.md), vlasnik: *„Prihvatam sve navedeno, ubaci u korake”*):** 1.0 raste za **oko 4 č-m** (polovina 766 za Pero, DOCX, ODT i RTF, prešla iz 1.1), 1.1 raste za **22 č-m** (1080 do 1090) i gubi 4 č-m te polovine 766, dakle oko **18 č-m** neto; 1.3 raste za **0,25 č-m** (1091). Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a, 1.1) se i dalje broji pod *Dogovoreno bez koraka* dok se ne spoji PR #284 (korak 1026); bez Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
+
+**Dodato 23. decembra 2026 (koraci 1131 do 1142, [BLUEPRINTS-LESSONS.sr.md](BLUEPRINTS-LESSONS.sr.md), vlasnik: *„Ugradi”*):** 1.0 raste za **4 č-m** (1131, 1132, 1137), 1.1 za **7,5 č-m** (1133 do 1136, 1138 do 1140), 1.2 za **1,5 č-m** (1141, i dalje ispod granice od 250 č-m), a 1.3 za **2 č-m** (1142, upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md)). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju.
 
 ## Inspiracije → koraci
 
