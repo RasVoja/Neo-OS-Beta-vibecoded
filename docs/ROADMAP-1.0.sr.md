@@ -253,6 +253,29 @@ Vlasnik je tražio (4. i 10. decembar 2026): drajveri za Wi-Fi i LAN su obavezni
 
 Srpski ugao: kutak za Wi-Fi i Bluetooth panel govore srpsku latinicu i ćirilicu od prvog dana; fontovi sa pravim srpskim kurzivnim б, г, д, п, т; Dijanina rečenica kad se mreža vrati: *„Ima mreže!”*. LAN i Wi-Fi dolaze pre pregleda specifikacije ploče (vlasnikovo pravilo od 4. decembra 2026).
 
+### Verzija 1.0: jednostavni, brzi programi na Puma Phone način (koraci 991 do 1000)
+
+Vlasnik je odlučio (23. decembar 2026): *„Ugradi u 1.0."* Samo dokumentacija, ništa nije kodirano. Detalji, izvori, šta je provereno a šta nije i srpski ugao svake stavke: [PUMA-UI-PROPOSAL.sr.md](PUMA-UI-PROPOSAL.sr.md). Osam koraka ide u 1.0. Dva koraka ne mogu pre režima stola u kom žive, pa ostaju uz njega: tri zida Sobe (999) uz Sobu (798, 1.1) i vrteška u Prostoru (1000) uz Prostor (800, 1.2). Svaki korak ima ulaz u GUI-ju sa grafičkim izlazom, Neo DOS komandu i Neo BASIC naredbu.
+
+| Korak | Posao | Gde (GUI, Neo DOS, Neo BASIC) | Nadahnuto (platforma, godina) | Oko | Verzija |
+| --- | --- | --- | --- | --- | --- |
+| 991 | **Brzi panel**: Wi-Fi, Bluetooth, zvuk i tiho, Ne uznemiravaj, izgled, jezik, ćirilica/latinica, efekti, red za energiju (579) | Malo dugme pored sata na Traci (klik na sat i dalje pokazuje datum), Win+A, povlačenje sa gornje ivice na dodir; `QUICK`, `QUICK wifi off`; `QUICK "mute", 1` | Puma Phone statusni jezičak (Sagem i Puma, 2010); Android brza podešavanja (Google, 2012) | 1 č-m | 1.0 |
+| 992 | **Ugao za podešavanja**: svaki Neo Kit prozor ima mali jezičak sa zupčanikom dole desno; otvara podešavanja tog programa na licu mesta (*Još…* iz 789), bez novog prozora | Jezičak sa zupčanikom, Win+, (zarez), Prikaz › *Podešavanja ovog programa*; `PREFS HERE`, `PREFS program/ime`; `PREFS "here"` | Puma Phone ugao za podešavanja (2010); AmigaOS Prefs (1985) | 0,5 č-m | 1.0 (uz 790) |
+| 993 | **Tri strane**: raspored stolova *Rad · Omiljeno · Zabava*, Omiljeno u sredini, start se otvara tu; podrazumevano u dečjem profilu | Neo meni › Stolovi › *Tri strane*; Win+Levo/Desno, tri prsta (693); `DESK PAGES 3`; `DESKPAGE 2` | Puma Phone Sport · Omiljeno · Lifestyle (2010) | 1 č-m | 1.0 |
+| 994 | **Strana Omiljeno**: najviše 8 velikih pločica programa, bez fascikli, uređuje se prevlačenjem | Strana Omiljeno, desni klik › *Dodaj u Omiljeno*; `FAVS ADD Gramofon`; `FAV ADD "Gramofon"` | Puma Phone omiljeno (2010); lica Pločica ([WIDGETS.sr.md](WIDGETS.sr.md)) | 0,5 č-m | 1.0 |
+| 995 | **Raspored „Jedan posao"** u Neo Kit-u: jedan krupan naslov, jedno glavno dugme, krupna slova; koriste ga čarobnjaci (852), strana Energija, prvi start (899), deca | Neo Kit klasa rasporeda `OneJob`; Podešavanja › Izgled › *Krupno i jednostavno*; `LOOK ONEJOB on`; `WINDOW ONEJOB` | Puma Phone kartice iz reklame (2010); Windows Phone 7 Metro (Microsoft, 2010) | 1,5 č-m | 1.0 |
+| 996 | **Analogni elementi** u Neo Kit-u: brojčanik, kazaljka, VU metar, preklopni brojač; koriste ih Sat (štoperica, tajmer), Merač, Gramofon, strana Energija | Sat › Prikaz › *Analogno*; Merač › *Kazaljke*; `CLOCK ANALOG`; `GAUGE x, y, vrednost` | Puma Phone štoperica i kompas (2010); VU metri hi-fi uređaja iz osamdesetih | 1 č-m | 1.0 |
+| 997 | **Neo piktogrami**: naš nacrtan set u FONTS: sa imenima SR i EN, za Pričaj, Pismo, Beleške i Neo BASIC | Pričaj i Pismo › dugme *Piktogram*; Beleške › Umetni; `PICTO LIST`; `PICTO "kafa"` | Puma Phone jezik piktograma (2010) | 1,5 č-m | 1.0 |
+| 998 | **Izgled „Starke"**: jedna jaka boja (crvena, plava ili zelena) na beloj ili crnoj, podebljana slova bez serifa, ravne kartice, bez stakla; bez Puma imena, logotipa i piktograma | Neo meni › Izgled › *Starke*; Win+L prolazi i kroz njega; `SETENV look starke`; `LOOK "starke"` | Puma Phone izgled (2010) | 1 č-m | 1.0 |
+| 999 | **Soba: tri zida**: levi zid polica Rad, sto Omiljeno, desni zid kutak Zabava; isti tasteri okreću za 90°; Brzi panel = prekidač za svetlo i radio na zidu | Soba › Prikaz › *Tri zida*; `ROOM WALL 2`; `ROOMWALL 2` | Magic Cap (General Magic, 1994); Puma Phone strane (2010) | 1 č-m | 1.1 (uz 798) |
+| 1000 | **Prostor: vrteška** od tri strane; prozor u kom radiš ostaje ravan i oštar | Prostor › Prikaz › *Vrteška*; `SPACE CAROUSEL`; `CAROUSEL 1` | Puma Phone strane (2010); Compiz kocka (Linux, 2006) | 0,5 č-m | 1.2 (uz 800) |
+| u 579 | **Reči raspoloženja** za energiju i bateriju (*Pun, Srećan, Gladan, Jede*), sa izborom običnog % | Merač › Energija › *Prikaži rečima*; `ENERGY WORDS on` | Puma Phone reči za bateriju (2010) | +0,25 č-m | 1.0 |
+| | **Ukupno** | | | **9,75 č-m** (1.0: 8,25, 1.1: 1, 1.2: 0,5) | |
+
+**Tabela veličina:** 1.0 raste za **8,25 č-m** (991 do 998 i dodatak u 579), 1.1 za **1 č-m** (999), 1.2 za **0,5 č-m** (1000). Tabela veličina pod *Koliko su veliki 1.1 i 1.2 u odnosu na 1.0* ih još ne uključuje; procenti se skoro ne pomeraju.
+
+Sledeći slobodan korak: **1001**.
+
 ### Grupa 6: odvojeno, ne ulazi u račun za 1.0
 
 - **Konceptni hardver**: Neo 500, 2000 i 4000, NeoPocket, FPGA čipovi. Vizija za budućnost, nikad prepreka za OS ([CONCEPT-COMPUTER.sr.md](CONCEPT-COMPUTER.sr.md)).
@@ -711,6 +734,19 @@ Vlasnik je tražio (23. decembar 2026): *„user dopune menija nisu loša ideja,
 | 959 | Režim fokusa u programima (Win+Shift+F) | 1.3 | 1 č-m |
 | | **Novo 23. decembra 2026** | | **1.0: 0,75 č-m, 1.2: 3,25 č-m, 1.3: 8 č-m** |
 
+
+## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
+
+Vlasnik je 18. decembra 2026, dok se runda 6 kodirala, tražio: prečicu na tastaturi za sliku ekrana koja snima na USB ili gde korisnik izabere, *„Zameni ekranom sa Dijanom"* za prvi prozor koji je pričao o jezgru i *„Lepo je da imamo log off ekran"*. Sva tri su kodirana (REAL-PC-TEST 4bz).
+
+| Korak | Šta | Inspirisano (izvor, platforma, godina) | Oko | Stanje |
+| --- | --- | --- | --- | --- |
+| 898 | **Slika ekrana tasterom**: Win+Shift+P slika (BMP koji Windows otvara), Win+Shift+R počinje i zaustavlja snimanje; `GRAB TO TEMP|DH0|USB0|AUTO` pamti gde idu (ENVARC:grabto, AUTO = prvo stik); Dijana kaže gde je fajl | Print Screen (IBM PC, 1981); Win+Shift+S (Windows 10, 2018); Shift+Cmd+5 (macOS Mojave, 2018) | 0,5 č-m | kodirano 18. decembra 2026. |
+| 899 | **Dijanina dobrodošlica**: dve sekunde na startu stola i kad se otključa, po satu (*Dobro jutro*, *Dobar dan*, *Dobro veče*); prvi prozor pozdravlja sa tasterima za početak (nema više reči o tome ko ga je nacrtao); `GOODBYE OFF` i nju isključuje | Ekran dobrodošlice Windows XP (Microsoft, 2001); dobrodošlica Workbench-a u Kickstart 1.x (Commodore, 1985) | 0,25 č-m | kodirano 18. decembra 2026. |
+| 900 | **Odjava**: Neo meni › *Odjavi se…* i Neo DOS `ODJAVA` (EN `LOGOFF`): ekran za odjavu sa Dijanom, pa ekran za zaključavanje; programi i fajlovi ostaju (jedan korisnik do profila u 1.1) | Log Off u Start meniju Windows 95 (Microsoft, 1995); odjava u At Ease (Apple, 1992) | 0,25 č-m | kodirano 18. decembra 2026. |
+| | **Koraci 898 do 900** | | **1 č-m**, sve 1.0 | |
+
+U istoj rundi kodirano (prvi delovi, osim gde piše drugačije): 689 USB zvuk (USB Audio Class 1 i 2 na xHCI), 691 drugi deo (TESTER KRENI, beleške, TXT i MD na USB0:), 274 preusmeravanje i cevi (`>`, `>>`, `NIL:`, `PIPE:`, `|`), 218 Isečci, 215 slike diskova kao `CD0:`, 578 `KALENDAR` sa praznicima Srbije i pravoslavnim Vaskrsom, 579 `ENERGIJA` (RAPL), 577 `BEZMREZE`, 759 `PRAVOPIS`, 761 `TABLICA`, 258, 260, 263, 264, 265 u Neo BASIC-u, 503 stavka Minimum na instaliranom disku, 235 vreme start skripti.
 ## Grafički izlaz za svaku opciju (provera od 18. decembra 2026)
 
 Vlasnik je 18. decembra 2026. tražio da se proveri da li svaka opcija iz 1.0, 1.1 i 1.2 daje grafički izlaz uz napomenu o Neo DOS-u i Neo BASIC-u, a ne samo Neo DOS. Ovo je rezultat prolaska kroz ovu stranu i [FEATURES.sr.md](FEATURES.sr.md). Nijedan korak nije prenumerisan i nijedan nije dodat; grafički deo naveden ovde radi se **unutar** koraka kome pripada.
@@ -798,6 +834,7 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 | | **Pomereno u 1.0** | | | **21,5 č-m** |
 
 **Novi zbirovi (procena):** 1.0 = oko 5 542 + 21,5 = **oko 5 563,5 č-m**. 1.1 gubi **4 č-m** (865, 866): tabela iznad (oko 157,5 č-m) se ne menja jer 865 i 866 nisu bili u njoj; svi koraci 1.1 sa brojem, sa dodacima ispod tabele, padaju sa oko 259 na **oko 255 č-m** (bez 728). 1.2 gubi **1,5 č-m** (815): oko 77,5 č-m koraka sa brojem, **oko 141,5 do 206,5 č-m** ukupno. Procenti se jedva pomeraju. Ostali koraci koji samo dodaju Neo BASIC naredbe uz svoju funkciju (665 `XR`, 667, 791 `TASK`, 825 NeoGenie, 829 `GRAVITY`, 812 kompajler u SDK-u, 747 kurs) ostaju u svojim verzijama, po pravilu *sve iz DOS-a, GUI-ja i BASIC-a*.
+**Dodato 18. decembra 2026. (koraci 898 do 900, slika ekrana tasterom, Dijanina dobrodošlica, odjava):** 1.0 raste za **1 č-m**, na **oko 5 564,5 č-m**; 1.1 i 1.2 se ne menjaju.
 
 **Dodato 23. decembra 2026 (koraci 950 do 959, meniji iz Amiga sveta, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)):** 1.0 raste za **0,75 č-m** (952, vlasnik ga je prebacio u 1.0) na **oko 5 564,25 č-m**; 1.2 raste za **3,25 č-m** (950, 951) i ostaje ispod granice od 250 č-m iz plana za 1.3 (oko 178,25 do 248,25 č-m); 1.3 raste za **8 č-m** (953 do 959), upisano u [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md) kao tema 3. 1.1 se ne menja. Sledeći slobodan korak: 972 (960 do 971 zauzima plan igara).
 
@@ -966,6 +1003,7 @@ Svaka inspiracija koja je u planu, sa koracima koji je koriste. Godine i autori 
 | HP-150, iPhone multitouch, Windows 8 dodir | HP, Apple, Microsoft | 1983, 2007, 2012 | 693 | 6 (1.2) |
 | `fortune`, Talking Moose, `SAY` | Unix, Mac, Amiga | 1979, 1986, 1985 | 694 | 6 (1.2) |
 | AmigaOS Exec u asembleru, MenuetOS, KolibriOS | Amiga, x86 | 1985, 2000, 2004 | 695 | 6 (1.2) |
+| Puma Phone UI, Android brza podešavanja, Windows Phone 7 Metro, Magic Cap | Sagem/Puma telefon, Android, Windows Phone, Magic Cap | 1994 do 2012 | 991 do 1000 | 5 (1.0), 6 (1.1, 1.2) |
 
 ## Novo: ICE Look ide rano, sa izborom izgleda i svojim Restartom (koraci 148 i 149)
 
