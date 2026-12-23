@@ -344,7 +344,7 @@ Other shortcuts: Alt+Shift switches the keyboard layout (US, Serbian Latin, Serb
 - **A game is a citizen of the system [lite]:** the hooks are built once in `neo-game.library`, so every Neo game gets them: a game profile of the system (refresh, CPU profile, game sound, *Do not disturb*), its own screen pulled down the Amiga way, freeze, save anywhere and rewind with saves kept by DeLorean, a Lux port per game for scripts and mods, game content as datatypes with Smart Drop, Dijana's hints and the Brain that never plays for you, widgets (daily puzzle, *Your turn*), your own music through Gramophone, map on the second monitor, LAN and remote play without accounts, per-game permission cards and kids' time limits, the system look and language inside the game, *How is this made?*, offline medals, a *Neo native* badge.
 - **Fair games rule:** no ads, no loot boxes, no paid extras, no tracking in any game on the Neo shelf.
 - Inspired by: Amiga screens (AmigaOS 1.0, 1985), ARexx (Amiga, 1987), AmigaOS datatypes (AmigaOS 3.0, 1992), Feral GameMode (Linux, 2018), Action Replay (Datel, Amiga, 1989, to be checked), Nintendo DS (2004), Steam Remote Play Together (Valve, 2019), QBasic Gorillas (MS-DOS 5, 1991).
-- Coding steps 1114 to 1129, about 16 person-months (1.3, theme 4).
+- Coding steps 1143 to 1158, about 16 person-months (1.3, theme 4).
 
 **Strategy shelf and games that need your own files** (added 30 November 2026; details in [GAMES.md](GAMES.md))
 - **Free strategy games [lite]:** Freeciv, OpenTTD (with its free OpenGFX/OpenSFX/OpenMSX sets), UFO: Alien Invasion (the fully free X-COM-style game), FreeOrion, Widelands, Warzone 2100 and Hedgewars join 0 A.D. and Wesnoth as ready-made games through Flatpak.

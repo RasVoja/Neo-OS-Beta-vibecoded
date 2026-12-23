@@ -2200,6 +2200,12 @@ planned (Settings, the Bar, Neo RTG, <code>PRT:</code>, the Linux box),
 and every one gets an icon or a place in the Neo menu plus an entry in
 the pull-down menu. x86_64 first, ARM as a stub that must build (ARM
 stays "untested" until an ARM tester reports).</p>
+<p><strong>Motto of the network (the owner, 23 December 2026):
+<em>"Internet from LAN, Wi-Fi or phone. Be everywhere, by any means
+available."</em></strong> How: as much <strong>native</strong> support
+as possible for LAN and Wi-Fi (625, 626, 650, 651), and internet from
+phones of <strong>several generations of Android, iOS and Sailfish
+OS</strong> (steps 972 to 975, 1.2).</p>
 <table>
 <thead>
 <tr class="header">
@@ -2664,7 +2670,10 @@ first refresh. Inspired by: Debian freeze before a release (1990s);
 Flathub updates of Flatpak apps (2017); Grunch on MorphOS (around
 2012).</li>
 <li><strong>Office files and contacts from MorphOS ideas, 1.1, steps 766
-and 767</strong> (the owner, 13 December 2026): Quill reads and writes
+and 767</strong> (the owner, 13 December 2026; <strong>changed 23
+December 2026</strong>: the Quill half of 766, DOCX, ODT and RTF, is now
+in <strong>1.0</strong> with Quill's steps 194 to 197, see steps 1080 to
+1091; the <em>Sheet</em> half stays in 1.1): Quill reads and writes
 DOCX, ODT and RTF and the DreamCatcher <em>Sheet</em> reads and writes
 ODS and full XLSX natively, in Rust, with LibreOffice and <em>Convert
 to…</em> for the hard cases (option E of the 1.1 office list, now with a
@@ -4007,6 +4016,171 @@ itself</td>
 registration card read and signed with open tools; Serbian operators'
 APNs ready for 4G and 5G; OCR that knows both Serbian scripts; old
 YUSCII documents printed right on old office printers.</p>
+<h3
+id="version-12-internet-from-the-phone-by-cable-or-bluetooth-steps-972-to-975">Version
+1.2: internet from the phone, by cable or Bluetooth (steps 972 to
+975)</h3>
+<p>The owner asked (23 December 2026): <em>"Put support for internet
+from the phone into 1.2: tethering or by cable, 4G and 5G from the
+phone"</em>, with the motto <em>"Internet from LAN, Wi-Fi or phone. Be
+everywhere, by any means available."</em> and the realisation: maximum
+native support for LAN and Wi-Fi, and for phones of several generations
+of Android, iOS and Sailfish OS. Documentation only, nothing is coded.
+The phone does the 4G or 5G work; Neo only has to talk to the phone.
+Same rules as everywhere: no new program (the Wi-Fi box of 626, Settings
+› Network, the Bar, Neo DOS and Neo BASIC), every step an entry in the
+Neo menu and the pull-down menu and a graphical result, x86_64 first,
+ARM as a stub that must build (untested until an ARM tester
+reports).</p>
+<p><strong>Already planned, so not counted again:</strong> LAN and Wi-Fi
+drivers (625, part 2 with the Intel, Marvell AQtion and Realtek chips),
+the Wi-Fi box (626), older wired cards (650), older Wi-Fi cards and USB
+sticks (651), Bluetooth (627, 628), USB and M.2 4G and 5G modems without
+a phone (719), phone files by cable and Bluetooth (729, 720) and the
+phone link through KDE Connect (730, <em>Tether</em> in the
+specification), WireGuard (706). <strong>The phone's Wi-Fi hotspot needs
+no new step:</strong> it is a normal network in the Wi-Fi box (625,
+626); step 972 only adds that Neo recognises it as a phone and counts
+the data.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by (source, platform, year)</th>
+<th>About</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>972</td>
+<td><strong>Android phone internet by USB cable (USB
+tethering)</strong>: a <strong>native</strong> USB network driver in
+Fortress for the three ways phones speak: <strong>RNDIS</strong> (most
+Android phones from Android 2.2, 2010), <strong>CDC NCM</strong> (newer
+phones and Android versions that offer it, to be checked per model) and
+<strong>CDC ECM</strong> (other phones and USB network adapters); odd
+models through the Linux driver box (<code>rndis_host</code>,
+<code>cdc_ether</code>, <code>cdc_ncm</code>). The phone shows as
+<strong>Phone (USB)</strong> in the Wi-Fi box and on the Bar with its
+name; the network is marked <strong>metered</strong> by itself
+(Android's <code>ANDROID_METERED</code> DHCP hint; for a phone's Wi-Fi
+hotspot the same hint, and the iPhone hotspot's 172.20.10.x network),
+updates and the Treasury wait for Wi-Fi or LAN unless you allow them,
+and a <strong>data counter</strong> with a monthly or weekly reset day
+sits on the Bar. Neo menu › Network › Phone internet, pull-down Settings
+› Network › Phone; Neo DOS <code>NET PHONE</code>,
+<code>NET PHONE DATA</code>; Neo BASIC <code>NETPHONE()</code>. Serbian
+angle: the reset day of the data counter fits the weekly and monthly
+packages of Serbian operators (mts, Yettel, A1); phone names in Cyrillic
+(<code>Војинов телефон</code>) shown unchanged; Dijana's line <em>"Net
+from the phone!"</em></td>
+<td>Android USB tethering (Google, Android 2.2, 2010); RNDIS (Microsoft,
+about 2000); CDC ECM and NCM (USB-IF, 1999 and 2010); Miami dial-up
+(Amiga, 1997); metered connections (Windows 8, 2012)</td>
+<td>0.75 pm</td>
+<td>planned for 1.2, after 625, 626 and the USB steps 526 to 531</td>
+</tr>
+<tr class="even">
+<td>973</td>
+<td><strong>iPhone and iPad internet by USB cable</strong>: Personal
+Hotspot over the cable through <strong>Apple's USB Ethernet</strong>
+(the way of Linux <code>ipheth</code>), after the phone asks <em>Trust
+this computer?</em> once (the pairing is kept in <code>ENVARC:</code>);
+newer iOS versions that offer NCM use the 972 driver (to be checked);
+all iPhones from the 3GS (iPhone OS 3, 2009) where the operator allows
+the hotspot. The same Phone (USB) entry, metered mode and data counter
+as 972. Neo DOS <code>NET PHONE</code> shows <em>iPhone</em>. Serbian
+angle: the <em>Trust</em> step explained in Serbian in plain words,
+because the question on the phone may be in English</td>
+<td>Internet Tethering (Apple, iPhone OS 3.0, 2009); Personal Hotspot
+(Apple, iOS 4.3, 2011); ipheth (Linux, 2010); libimobiledevice (open
+source, 2000s)</td>
+<td>0.5 pm</td>
+<td>planned for 1.2, after 972</td>
+</tr>
+<tr class="odd">
+<td>974</td>
+<td><strong>Sailfish OS phones</strong>: Jolla phones, the Jolla C2 and
+Sony Xperia phones with Sailfish X, from Sailfish OS 1 (2013) to today:
+internet by USB cable over RNDIS (the 972 driver; whether stock Sailfish
+shares its mobile data over USB or only over the Wi-Fi hotspot is to be
+checked per version), otherwise the Wi-Fi hotspot or Bluetooth (975); a
+short page in Help <em>Sailfish phone as a modem</em>. Serbian angle:
+Sailfish is a European, Linux-based phone system, close to Neo's own
+idea; the Help page in Serbian Latin and Cyrillic</td>
+<td>Sailfish OS (Jolla, Finland, 2013); MeeGo Harmattan on the Nokia N9
+(Nokia, 2011); ConnMan tethering (Intel, Linux, 2009)</td>
+<td>0.25 pm</td>
+<td>planned for 1.2, after 972</td>
+</tr>
+<tr class="even">
+<td>975</td>
+<td><strong>Internet over Bluetooth (PAN)</strong>: Neo as a
+<strong>PANU</strong> client over BNEP, on the Bluetooth of 627 and 628:
+Android <em>Bluetooth tethering</em>, iPhone Personal Hotspot over
+Bluetooth and Sailfish; pair once, then Neo menu › Network › Phone over
+Bluetooth; slower than the cable, but no cable and little battery; old
+phones that only have <strong>DUN</strong> (dial-up over Bluetooth)
+through PPP as an extra where they still work (to be checked). Neo DOS
+<code>NET PHONE BT</code>. Serbian angle: the old Nokia and Sony
+Ericsson phones that went round Serbia in the 2000s with DUN still get a
+chance</td>
+<td>Bluetooth PAN profile (Bluetooth SIG, 2003); Dial-Up Networking over
+Bluetooth (Nokia and Ericsson, early 2000s); BlueZ (Linux, 2001)</td>
+<td>0.25 pm</td>
+<td>planned for 1.2, after 627, 628 and 972</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Steps 972 to 975</strong></td>
+<td></td>
+<td><strong>1.75 pm</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Which phone, which way (all 1.2):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Phone system</th>
+<th>Generations</th>
+<th>USB cable</th>
+<th>Bluetooth</th>
+<th>Wi-Fi hotspot</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Android</td>
+<td>2.2 (2010) to today</td>
+<td>972 (RNDIS, NCM on newer, to be checked)</td>
+<td>975</td>
+<td>625, 626 (metered from 972)</td>
+</tr>
+<tr class="even">
+<td>iOS and iPadOS</td>
+<td>iPhone OS 3 (2009) to today</td>
+<td>973 (Apple USB Ethernet, NCM on newer, to be checked)</td>
+<td>975</td>
+<td>625, 626 (metered from 972)</td>
+</tr>
+<tr class="odd">
+<td>Sailfish OS</td>
+<td>1 (2013) to today</td>
+<td>974 (RNDIS, to be checked)</td>
+<td>975</td>
+<td>625, 626 (metered from 972)</td>
+</tr>
+</tbody>
+</table>
+<p>Serbian angle: internet from the phone is how many people in Serbia
+get online at the weekend house, in the village and on the road, so Neo
+makes it one click and counts the data in the operator's own rhythm;
+Dijana's line when the phone network comes up: <em>"Net from the
+phone!"</em>.</p>
 <h3
 id="versions-11-and-12-full-manuals-and-tutorials-inside-programs-steps-735-to-737">Versions
 1.1 and 1.2: full manuals and tutorials inside programs (steps 735 to
@@ -6105,6 +6279,325 @@ adds the NetSurf core only for Retro view (877), never as a fallback.
 894 uses the engine that was already first, so the 1.2 order does not
 change; any change of that order stays the owner's decision.</p>
 <h3
+id="versions-10-and-11-fast-forgiving-and-quiet-usability-and-speed-steps-919-to-923">Versions
+1.0 and 1.1: fast, forgiving and quiet, usability and speed (steps 919
+to 923)</h3>
+<p>The owner approved five usability and speed proposals and asked for
+steps (18 December 2026: <em>"Yes, but give me the steps too"</em>).
+Documentation only, nothing is coded. No new program: everything goes
+into what Neo already has (CI and the Tester's desk 691, Neo Kit and
+<code>neo-ui.library</code>, the Win+Space box from <a
+href="HELP.html">HELP.md</a>, the effects profiles of <a
+href="EYE-CANDY.html">EYE-CANDY.md</a>, the Grim Reaper requester 490).
+Under the owner's rule every step is reachable from <strong>Neo DOS, the
+GUI and Neo BASIC</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>DOS / GUI / BASIC</th>
+<th>Inspired by (source, platform, year)</th>
+<th>Version</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>919</td>
+<td><strong>Speed budget in CI</strong>: every pull request boots Neo in
+QEMU and measures time to the desk, time to the Neo DOS prompt,
+key-to-screen delay and time to open a window; the limits live in one
+file (<code>scripts/speed-budget.txt</code>, starting proposal: desk in
+5 s in QEMU, key to screen 50 ms, window 150 ms; the owner may change
+them). Over the limit, the check fails unless the pull request says why
+and the owner raises the limit. The same numbers come from BOOTLOG on
+the real PC and go into the test lists</td>
+<td><code>SPEED</code>, <code>SPEED BUDGET</code> / Tester's desk ›
+<em>Speed</em>, Advanced Prefs / <code>SPEED("desk")</code> returns
+milliseconds</td>
+<td>Mozilla Talos (Firefox, 2007); Neo Zen line 1 <em>Start in
+seconds</em>; AmigaOS boot from Kickstart ROM (1985)</td>
+<td>1.0</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td>920</td>
+<td><strong>Undo with Win+U in every program</strong>: Win+U goes to the
+program's own undo where it has one; otherwise the system undo list
+takes it: moved, renamed and deleted files (Cabinet and Neo DOS),
+changed settings, closed windows and tabs, the desk layout. Win+R
+redoes. Not Win+Z: Z and Y swap places between the Serbian and the
+English keyboard (the owner, 21 December 2026), so Win+U (<em>undo</em>)
+and Win+R (<em>redo</em>) work on both; Ctrl+Z inside programs stays as
+it is. <em>Edit › Undo</em> in every pull-down menu through Neo Kit. The
+Installer (232), guides (857), the "What do you want to do?" bar (792)
+and the Brain (897) write into the same list. 1.0: the list in
+<code>neo-ui.library</code>, the desk, Cabinet, Settings, Neo DOS and
+our own programs; 1.1: every program we ship, Linux box programs get
+Win+U mapped to their Ctrl+Z, and a window with the whole undo
+history</td>
+<td><code>UNDO</code>, <code>UNDO LIST</code>, <code>REDO</code> /
+Win+U, Edit › Undo, Neo menu › <em>Undo last</em> / <code>UNDO</code>,
+<code>REDO</code></td>
+<td>Undo in Xerox Bravo (Xerox PARC, Alto, 1974, to be checked); Undo on
+Command+Z (Apple Lisa and Macintosh, 1983 to 1984); <em>Undo move</em>
+in Explorer (Windows 95, 1995)</td>
+<td>1.0 (2 pm) + 1.1 (1 pm)</td>
+<td>3 pm</td>
+</tr>
+<tr class="odd">
+<td>921</td>
+<td><strong>One search across the system</strong>: one box (Win+Space,
+and the field in the Neo menu) finds files by name and content,
+programs, Neo DOS commands, help pages, Settings pages and menu items of
+the open program; results grouped <em>Open it</em>, <em>Do it</em>,
+<em>Learn it</em>; only local, the web is a separate row (Mojeek) only
+when the user chooses it. Latin and Cyrillic and words without
+diacritics find the same thing (<em>trazi</em> = <em>traži</em> =
+<em>тражи</em>). In 1.1 the same box becomes the verb bar of 792 and 817
+(one bar, never two)</td>
+<td><code>FIND ALL &lt;word&gt;</code> / Win+Space, Neo menu field /
+<code>FIND ALL "word" TO list$()</code></td>
+<td>Spotlight (Apple, Mac OS X 10.4, 2005); KRunner (KDE, 2008);
+Quicksilver (Blacktree, Mac, 2003)</td>
+<td>1.0</td>
+<td>2 pm</td>
+</tr>
+<tr class="even">
+<td>922</td>
+<td><strong>Quiet elegance, fewer animations by default</strong>: the
+default <em>Calm</em> profile keeps only motion that says where
+something went (a window into the Bar and back, a window out of its
+icon), at most 150 ms; no fades on menus, no bouncing, no decorative
+motion. One switch <em>Animations: Fewer (default) / More</em> brings
+back today's Calm; Full and Custom do not change; Reduced motion still
+wins</td>
+<td><code>EFFECTS FEWER</code>, <code>EFFECTS MORE</code> / Prefs › Look
+› <em>Animations</em> / <code>EFFECTS "more"</code></td>
+<td>Neo Zen line 9 <em>Quiet by default</em>; Reduce Motion (Apple, iOS
+7, 2013); <em>Less, but better</em> (Dieter Rams, Braun, 1970s)</td>
+<td>1.0</td>
+<td>0.5 pm</td>
+</tr>
+<tr class="odd">
+<td>923</td>
+<td><strong>"What now?" after an error</strong>: every error the user
+sees (a failed copy, a full disk, a missing driver, a program that will
+not start, no network, a Neo DOS error) opens one calm window: one
+sentence about what happened, <strong>one big suggested action</strong>
+(<em>Try again</em>, <em>Free up space</em>, <em>Connect</em>, <em>Open
+read-only</em>…), and below it <em>Other options</em> and
+<em>Details</em> (code, log, Report a bug 813). The texts live in a
+catalogue in both languages; the Grim Reaper (490) uses the same layout
+for crashes</td>
+<td><code>WHATNOW</code>, <code>WHATNOW DO</code> / the <em>What
+now?</em> window, Help › <em>What went wrong?</em> /
+<code>WHATNOW$(ERR)</code></td>
+<td>Amiga requesters <em>Retry / Cancel</em> (Commodore, 1985); Elm
+compiler messages (Evan Czaplicki, 2015); Rust compiler <em>help:</em>
+hints (2016)</td>
+<td>1.0</td>
+<td>1.5 pm</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Steps 919 to 923</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>8.5 pm</strong>: 1.0 = 7.5; 1.1 = 1 (part of 920)</td>
+</tr>
+</tbody>
+</table>
+<p>Order: 919 goes first, so every later step is measured; 922 is small
+and can ride with the soft look (696); 920, 921 and 923 belong to group
+2 (the ISO milestone). Serbian angle: search and <em>What now?</em>
+understand Latin and Cyrillic, Serbian cases and words typed without
+diacritics; the window is called <em>Šta sad?</em> in Serbian; the speed
+budget is checked on the owner's WRX80 as well as in QEMU.</p>
+<h3
+id="versions-10-11-and-13-the-free-photo-and-video-programs-with-the-full-os-quill-and-libreoffice-steps-1080-to-1091">Versions
+1.0, 1.1 and 1.3: the free photo and video programs with the full OS,
+Quill and LibreOffice (steps 1080 to 1091)</h3>
+<p>The owner asked (23 December 2026) how the FLOSS photo and video
+programs we ship can use the full OS, be easier than the originals and
+give back upstream, and whether to build our own replacements from 1.3.
+Answer and numbers: <a
+href="FLOSS-APPS-PROPOSAL.html">FLOSS-APPS-PROPOSAL.md</a>. The owner (23
+December 2026): <em>"Keep the principle. Quill is a native program,
+coded so that it already has DOCX and ODT in 1.0. Write in the Neo GUI
+for LibreOffice. And the Neo face. I accept everything listed, put it
+into steps."</em> Docs only, nothing is coded.</p>
+<p><strong>Decided:</strong> no own replacements of GIMP, Inkscape,
+Kdenlive, gThumb, darktable or mpv; the principle and motto
+<em><strong>The best of open source, with new ideas</strong></em> (SR
+<em>Sve najbolje od otvorenog softvera, sa novim idejama</em>), short
+form <em>Open engine, Neo heart</em> (SR <em>Otvoren motor, Neo
+srce</em>). Every item has an icon or start-menu place and a pull-down
+item, and works from Neo DOS, a window and Neo BASIC.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What</th>
+<th>Inspired by</th>
+<th>About</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1080</td>
+<td><strong><code>neo-bridge.library</code></strong>: one bridge from
+the Lux port, Datatypes, Neo Plumber, logical names, the Brain and Time
+Traveller to the programs' own automation (D-Bus, Python, Lua, JSON
+IPC), one adapter per program; Neo DOS <code>BRIDGE</code> lists
+them</td>
+<td>ARexx (Amiga, 1987; AmigaOS 2.0, 1990), D-Bus (2006), KParts (KDE,
+2000)</td>
+<td>4 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1081</td>
+<td><strong>Easy mode</strong> (SR <em>Lako</em>) in NeoPhoto (GIMP and
+Inkscape), NeoFilm and Develop RAW: a start screen by task, a short tool
+set, one switch to the full program; View › Easy mode</td>
+<td>Photoshop Elements (Adobe, 2001), iMovie (Apple, 1999)</td>
+<td>3 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1082</td>
+<td><strong>Album and Cinema fully connected</strong>: Lux ports,
+slideshow and now-playing Tiles, subtitles switched live between Latin
+and Cyrillic, <code>ALBUM</code> and <code>PLAY</code> in Neo DOS</td>
+<td>MPC-HC (2006), Amiga datatypes (1992)</td>
+<td>2 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1083</td>
+<td><strong>One NeoPhoto window over GIMP and Inkscape</strong> (add-on
+way, before 728): <em>Edit as vector</em> and <em>Edit as photo</em>
+hand one file over with layers kept</td>
+<td>Affinity personas (Serif, 2015)</td>
+<td>1.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1084</td>
+<td><strong>NeoFilm with DreamCatcher and Gramophone</strong>: a
+storyboard board becomes a Kdenlive project, a music bed from Gramophone
+ducks under speech, a render-queue Tile on the Bar</td>
+<td>Storyboard Pro (Toon Boom, 2000s), Final Cut Pro X ducking (Apple,
+2011)</td>
+<td>2.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1085</td>
+<td><strong>Media commands in Neo DOS and Neo BASIC</strong>:
+<code>PHOTO RESIZE</code>, <code>PHOTO FIX</code>,
+<code>DRAW EXPORT</code>, <code>FILM RENDER</code>,
+<code>RAW DEVELOP</code> (SR <code>SLIKA</code>, <code>CRTEŽ</code>,
+<code>FILM</code>, <code>RAW</code>)</td>
+<td>ImageMagick (1990), AmigaDOS scripts (1985)</td>
+<td>1.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1086</td>
+<td><strong>Brain hooks</strong> in these programs (on 897): presets,
+export targets, title texts; local only, the kids' profile apart</td>
+<td>step 897</td>
+<td>1 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1087</td>
+<td><strong>Time Traveller and Grim Reaper for projects</strong>: a
+snapshot before export or overwrite, the last autosave offered after a
+crash</td>
+<td>Premiere auto-save (Adobe), Guru Meditation (Amiga, 1985)</td>
+<td>1 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1088</td>
+<td><strong>The upstream package of this work</strong> (with 788):
+automation fixes, Serbian translations of GIMP, Inkscape, Kdenlive,
+gThumb and darktable kept at 100 %, the <code>sr</code> text language,
+portal and global-menu fixes, darktable Lua scripts, mpv scripts</td>
+<td>step 788</td>
+<td>1 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1089</td>
+<td><strong>Upstream train</strong>: CI builds the newest upstream
+Flatpak of each program with the Neo add-ons and runs the 727 test sheet
+in every theme before users get it</td>
+<td>Debian autopkgtest (2000s), openQA (openSUSE, 2010s)</td>
+<td>1.5 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>1090</td>
+<td><strong>Neo face for LibreOffice</strong>: LibreOffice's Qt 6 front
+end with the Neo Qt style (750 part a, early), the Neo menu bar (725),
+the Neo file dialog (726), a Lux port over UNO, Serbian templates
+(<em>zahtev</em>, <em>izjava</em>, CV, <em>faktura</em>) in both
+scripts, Latin ↔︎ Cyrillic for the whole document, <em>Convert to…</em>;
+Start › Office › LibreOffice and the pull-down File › Open in
+LibreOffice in Quill</td>
+<td>Collabora Office (2015), KDE integration of LibreOffice (2010s)</td>
+<td>3 pm</td>
+<td>1.1</td>
+</tr>
+<tr class="even">
+<td>1091</td>
+<td><strong>1.3 check "keep or replace"</strong>: one review per
+program; replace only if upstream refuses a needed change and the fork
+passes about 1 pm a year, the project stops for 18 months, the licence
+becomes one Neo cannot ship, or a small own program would clearly serve
+better</td>
+<td>—</td>
+<td>0.25 pm</td>
+<td>1.3</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>In all</strong></td>
+<td></td>
+<td><strong>22.25 pm</strong> (1.1: 22, 1.3: 0.25)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quill is Neo's own program and gets DOCX and ODT in
+1.0.</strong> The Quill half of step <strong>766</strong> (read and
+write DOCX, ODT and RTF in Rust, <em>Open in LibreOffice</em> for what
+it cannot keep) moves from 1.1 into <strong>1.0</strong>, coded together
+with Quill's steps 194 to 197, about <strong>4 pm</strong>; the
+DreamCatcher <em>Sheet</em> half of 766 (ODS and full XLSX) stays in
+1.1, about 4 pm. Quill is <strong>not</strong> built on the LibreOffice
+core.</p>
+<p><strong>The Neo GUI for LibreOffice</strong> is the full native
+office over LibreOfficeKit (Abacus, Canvas, Stage, Archive as Neo Kit
+programs on the LibreOffice core), version <strong>1.1</strong>. It has
+the number <strong>1026</strong> in the open PR #284; if that PR does
+not keep it, it takes the next free number. Step 1090 (the Neo face)
+comes first, so people have a Neo-looking LibreOffice before the native
+office is ready; since Quill is native, the Quill part is no longer in
+that estimate (about 92 pm in the 1.1 list, to be re-estimated without
+Quill when 1.1 is planned).</p>
+<p>Long-term cost of following upstream (estimate): about 2.5 to 3.5 pm
+a year for the six programs with add-ons only, 1.5 to 2 pm with the
+train (1089). Next free step after this section:
+<strong>1092</strong>.</p>
+<h3
 id="versions-10-12-and-13-menus-from-the-amiga-world-steps-950-to-959">Versions
 1.0, 1.2 and 1.3: menus from the Amiga world (steps 950 to 959)</h3>
 <p>The owner asked (23 December 2026): <em>"user additions to the menus
@@ -6829,11 +7322,12 @@ pm</strong> (950, 951) and stays under the 250 pm line of the 1.3 plan
 959), written into <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a> as theme
 3. 1.1 does not change. Next free step: 972 (960 to 971 are taken by the
 games plan).</p>
-<p><strong>Added on 23 December 2026 (steps 1114 to 1129, Neo games use
+<p><strong>Added on 23 December 2026 (steps 1143 to 1158, Neo games use
 the whole system, <a href="GAMES-OS.html">GAMES-OS.md</a>):</strong> 1.3
-grows by <strong>16 pm</strong> to <strong>about 114.5 pm</strong>
+grows by <strong>16 pm</strong> to <strong>about 114.75 pm</strong>
 (theme 4 of <a href="../../docs/ROADMAP-1.3.md">ROADMAP-1.3.md</a>); 1.0, 1.1 and
-1.2 do not change. Next free step: 1130.</p>
+1.2 do not change. Next free step: 1173 (1114 to 1142 and 1159 to 1172
+are taken by open pull requests).</p>
 <p><strong>Added on 18 December 2026 (steps 901 to 918, more uses of the
 Brain, the owner's "Sve" (all), <a href="BRAIN.html">BRAIN.md</a> section
 18):</strong> 1.1 grows by <strong>19.5 pm</strong> (to about 178 pm of
@@ -6841,6 +7335,35 @@ planned steps), 1.2 by <strong>7 pm</strong> (to about 84.5 pm); both
 are written into the table above (after the Neo BASIC move into 1.0,
 below). 1.0 does not change. 1.1 is now about 3.5 to 6 % of 1.0, 1.2
 stays about 2.5 to 4 %.</p>
+<p><strong>Added on 23 December 2026 (steps 972 to 975, internet from
+the phone):</strong> 1.2 grows by <strong>1.75 pm</strong> (972: 0.75,
+973: 0.5, 974: 0.25, 975: 0.25). On main today 1.2 is about 168.5 to
+233.5 pm (the table plus the 1.2 additions listed under it), so
+<strong>about 170.25 to 235.25 pm</strong> with these steps; counted
+with the open pull requests of the same week (#275 more Brain uses: +7,
+#280 menus 950 and 951: +3.25), <strong>about 180 to 250 pm</strong>,
+right at the 250 pm line of the 1.3 plan (PR #279). 1.0 and 1.1 do not
+change; the phone hotspot needs no step (625, 626). Next free step:
+976.</p>
+<p><strong>Added on 18 December 2026 (steps 919 to 923, usability and
+speed, the owner's <em>"Yes, but give me the steps too"</em>):</strong>
+1.0 grows by <strong>7.5 pm</strong> (919, 921 to 923 and the 1.0 part
+of 920) and 1.1 by <strong>1 pm</strong> (the rest of 920). New sum for
+1.0 (estimate): the 1.0 sum in force on this page plus 7.5 pm (with all
+of Neo BASIC in 1.0, from about 5 563.5 pm to about <strong>5 571
+pm</strong>). 1.2 does not change. The percentages barely move.</p>
+<p><strong>Added on 23 December 2026 (steps 1080 to 1091, <a
+href="FLOSS-APPS-PROPOSAL.html">FLOSS-APPS-PROPOSAL.md</a>, the owner:
+<em>"I accept everything listed, put it into steps"</em>):</strong> 1.0
+grows by <strong>about 4 pm</strong> (the Quill half of 766, DOCX, ODT
+and RTF, moved from 1.1), 1.1 grows by <strong>22 pm</strong> (1080 to
+1090) and loses the 4 pm of that half of 766, so about <strong>18
+pm</strong> net; 1.3 grows by <strong>0.25 pm</strong> (1091). The Neo
+GUI for LibreOffice (native office over LibreOfficeKit, 1.1) is still
+counted under <em>Agreed items without a step</em> until PR #284 (step
+1026) is merged; without Quill it will be re-estimated below the 92 pm.
+The table above does not include these yet; the percentages barely
+move.</p>
 <h2 id="inspirations--steps">Inspirations → steps</h2>
 <p>Every inspiration that is in the plan, with the steps that use it.
 Years and authors marked "to be checked" on the topic pages stay so

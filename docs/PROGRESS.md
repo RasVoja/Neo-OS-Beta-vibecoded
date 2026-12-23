@@ -4084,6 +4084,20 @@ The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used
 - No game key or shortcut on Z or Y.
 - Next free step number: 972.
 
-## Neo games use the whole system (23 December 2026, steps 1114 to 1129, docs only)
+## Internet from the phone for 1.2 (23 December 2026, docs only, steps 972 to 975)
 
-The owner asked for a plan for our native games and how they can use the OS as much as possible. The games were already planned for 1.3 (steps 924 to 971); [GAMES-OS.md](GAMES-OS.md) adds theme 4 of [ROADMAP-1.3.md](ROADMAP-1.3.md): sixteen hooks built once in `neo-game.library` (game profile, own screen, freeze and rewind, a Lux port per game, datatypes, Dijana and the Brain, widgets, Gramophone music, second monitor, LAN and remote play without accounts, Trust and kids' limits, system look and language, *How is this made?*, offline medals, *Neo native* badge), the *Fair games* rule, and a table of which game shows which ability. About 16 pm; 1.3 now about 114.5 pm. Numbers 972 to 1113 were taken, so this starts at 1114; next free 1130.
+The owner asked: *"Put support for internet from the phone into 1.2: tethering or by cable, 4G and 5G from the phone"*, with the motto *"Internet from LAN, Wi-Fi or phone. Be everywhere, by any means available."* (maximum native LAN and Wi-Fi, phones of several generations of Android, iOS and Sailfish OS). Nothing coded; details, Inspired by and the Serbian angle in [ROADMAP-1.0.md](ROADMAP-1.0.md), section *Version 1.2: internet from the phone*.
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 972 | Android by USB cable: native RNDIS, CDC NCM and CDC ECM driver, Phone (USB) in the Wi-Fi box, metered network, data counter, `NET PHONE` | 1.2 | 0.75 pm |
+| 973 | iPhone and iPad by USB cable (Apple USB Ethernet, *Trust this computer*) | 1.2 | 0.5 pm |
+| 974 | Sailfish OS phones (RNDIS, hotspot or Bluetooth) | 1.2 | 0.25 pm |
+| 975 | Internet over Bluetooth PAN (BNEP, PANU), DUN for old phones | 1.2 | 0.25 pm |
+
+- Not added again: 625, 626, 650, 651 (LAN and Wi-Fi), 627, 628 (Bluetooth), 719 (4G and 5G modems without a phone), 720, 729, 730 (phone files and KDE Connect). The phone's Wi-Fi hotspot needs no step.
+- 1.2 grows by 1.75 pm: about 170.25 to 235.25 pm on main, about 180 to 250 pm with the open PRs #275 and #280. Motto added to the network section of the ROADMAP and to NETWORK-DATA (SR and EN).
+- Next free step number: 976.
+## Neo games use the whole system (23 December 2026, steps 1143 to 1158, docs only)
+
+The owner asked for a plan for our native games and how they can use the OS as much as possible. The games were already planned for 1.3 (steps 924 to 971); [GAMES-OS.md](GAMES-OS.md) adds theme 4 of [ROADMAP-1.3.md](ROADMAP-1.3.md): sixteen hooks built once in `neo-game.library` (game profile, own screen, freeze and rewind, a Lux port per game, datatypes, Dijana and the Brain, widgets, Gramophone music, second monitor, LAN and remote play without accounts, Trust and kids' limits, system look and language, *How is this made?*, offline medals, *Neo native* badge), the *Fair games* rule, and a table of which game shows which ability. About 16 pm; 1.3 now about 114.75 pm. Numbers up to 1142 and 1159 to 1172 were taken on main and by open pull requests, so this is 1143 to 1158; next free 1173.
