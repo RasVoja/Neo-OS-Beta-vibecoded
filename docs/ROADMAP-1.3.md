@@ -122,6 +122,17 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | 959 | Focus mode in programs (Win+Shift+F) | 1 pm |
 | | **Theme 3 in all** | **8 pm** |
 
+## Ideas from WildOS and HarmonyOS (steps 1191, 1198, 1199)
+
+The owner accepted steps 1185 to 1199 on 23 December 2026 (*"All, as proposed"*); these three are in 1.3. Full rows: [ROADMAP-1.0.md](ROADMAP-1.0.md), research and the Serbian angle: [WILDOS-HARMONYOS.md](WILDOS-HARMONYOS.md).
+
+| Step | What | About |
+| --- | --- | --- |
+| 1191 | Continue on the other device (Quill, Voyager, Gramophone), only between your own paired PCs | 3 pm |
+| 1198 | Tile programs without install, local only | 2 pm |
+| 1199 | One program across a wall of screens, phones and tablets as pointers | 4 pm |
+| | **In all** | **9 pm** |
+
 ## Size of 1.3
 
 | Part | About |
@@ -130,8 +141,9 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
 | Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
-| **1.3 in all** | **about 98.75 pm** (about 1.8 % of 1.0); 143.75 to 188.75 pm if the three items move from 1.2 |
+| Ideas from WildOS and HarmonyOS, steps 1191, 1198, 1199 (added 23 December 2026) | 9 pm |
+| **1.3 in all** | **about 107.75 pm** (about 1.9 % of 1.0); 152.75 to 197.75 pm if the three items move from 1.2 |
 
-**Next free step number after this page: 972** (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)).
+**Next free step number after this page: 1200** (972 before the WildOS and HarmonyOS steps of 23 December 2026) (950 to 959 are the menus, theme 3 and [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).

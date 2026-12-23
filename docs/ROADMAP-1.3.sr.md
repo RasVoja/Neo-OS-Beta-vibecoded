@@ -122,6 +122,17 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | 959 | Režim fokusa u programima (Win+Shift+F) | 1 č-m |
 | | **Tema 3 ukupno** | **8 č-m** |
 
+## Ideje iz WildOS-a i HarmonyOS-a (koraci 1191, 1198, 1199)
+
+Vlasnik je 23. decembra 2026 prihvatio korake 1185 do 1199 (*„Sve, kako je predloženo”*); ova tri su u 1.3. Puni redovi: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), istraživanje i srpski ugao: [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md).
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 1191 | Nastavi na drugom uređaju (Quill, Putnik, Gramofon), samo između tvojih uparenih PC-jeva | 3 č-m |
+| 1198 | Programi na pločici bez instalacije, samo lokalno | 2 č-m |
+| 1199 | Jedan program preko zida ekrana, telefoni i tableti kao pokazivači | 4 č-m |
+| | **Ukupno** | **9 č-m** |
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
@@ -130,8 +141,9 @@ Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
 | Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
 | Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
-| **1.3 ukupno** | **oko 98,75 č-m** (oko 1,8 % od 1.0); 143,75 do 188,75 č-m ako tri stavke pređu iz 1.2 |
+| Ideje iz WildOS-a i HarmonyOS-a, koraci 1191, 1198, 1199 (dodato 23. decembra 2026) | 9 č-m |
+| **1.3 ukupno** | **oko 107,75 č-m** (oko 1,9 % od 1.0); 152,75 do 197,75 č-m ako tri stavke pređu iz 1.2 |
 
-**Sledeći slobodan korak posle ove strane: 972** (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)).
+**Sledeći slobodan korak posle ove strane: 1200** (972 pre koraka iz WildOS-a i HarmonyOS-a od 23. decembra 2026) (950 do 959 su meniji, tema 3 i [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)).
 
 Vidi i: [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) (tabela veličina svih verzija), [GAMES.sr.md](GAMES.sr.md), [NEO-BASIC.sr.md](NEO-BASIC.sr.md), [LEARNING.sr.md](LEARNING.sr.md).

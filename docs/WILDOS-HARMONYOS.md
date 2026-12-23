@@ -37,9 +37,9 @@ So Neo does not need new programs here, only **two system modes** that switch ex
 
 ## Ideas table
 
-Version means the Neo release we propose: 1.0 (the first full release), 1.1, 1.2 or 1.3. Steps are **proposed**, not in the roadmap until the owner says yes.
+Version means the Neo release we propose: 1.0 (the first full release), 1.1, 1.2 or 1.3. The owner accepted every step on 23 December 2026 (*"All, as proposed"*); they are written into [ROADMAP-1.0.md](ROADMAP-1.0.md) and [ROADMAP-1.3.md](ROADMAP-1.3.md).
 
-| Proposed step | Idea | Source (platform, year) | What it does in Neo | Version | Serbian or Yugoslav angle | Effort |
+| Step | Idea | Source (platform, year) | What it does in Neo | Version | Serbian or Yugoslav angle | Effort |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1185 | **Focus modes** (Rad, Učenje, Spavanje, Čitanje, Po meri) | OpenHarmony intelligentScene (API 23, 2026); HarmonyOS DND (2021); macOS Focus (2021) | One switch in the Quick panel (991) and menu bar › Neo › *Focus*; uses the notification server K4; allow list of people and programs; *repeated call within 15 min rings*; `FOCUS WORK\|STUDY\|SLEEP\|OFF` (`FOKUS RAD\|UCENJE\|SPAVANJE\|ISKLJUCI`) in Neo DOS | 1.0 | *Učenje* mode for pupils during homework, with the school bell timetable (45 minutes on, 5 off, the long break) as a ready rhythm | 1.5 pm |
 | 1186 | **Focus that turns on by itself** | OpenHarmony scenes (2026); HarmonyOS schedules (2021) | Rules: by time, by program, by full screen, when the screen is shared or recorded; a little card says *Focus Work is on because Quill is full screen*; one click to undo; rules in Prefs › Focus | 1.1 | Weekday rule *posle 22h tišina* (quiet after 10 pm, as in a Belgrade apartment block's house rules) as a ready example | 1 pm |
@@ -57,7 +57,7 @@ Version means the Neo release we propose: 1.0 (the first full release), 1.1, 1.2
 | 1198 | **Card programs without install** | HarmonyOS atomic services and service widgets (2021) | A Tile (Pločica) can open a small program from the Treasury without a full install, and remove it when you are done; local only, no cloud | 1.3 | Example tile: the daily name days and Orthodox and Catholic holidays, timetable of the city bus | 2 pm |
 | 1199 | **One program across a wall of screens** | WildOS (ex)situ, LRI / Inria, MIT, 2010s **(to be checked: year)** | For the video wall plan: Neo spreads one desk over many monitors and lets phones and tablets in the same room act as pointers and controllers | 1.3 | A school or Galaksija museum room: one big map of Yugoslav computers on the wall, pupils point with their phones | 4 pm |
 
-Total if all are adopted: 1.0 = 4.5 pm (1185, 1187, 1193, 1194, 1195), 1.1 = 5 pm (1186, 1188, 1192, 1196), 1.2 = 8 pm (1189, 1190, 1197), 1.3 = 9 pm (1191, 1198, 1199). About 26.5 pm in all. Next free step after this page: **1200**.
+Total (adopted): 1.0 = 4.5 pm (1185, 1187, 1193, 1194, 1195), 1.1 = 5 pm (1186, 1188, 1192, 1196), 1.2 = 8 pm (1189, 1190, 1197), 1.3 = 9 pm (1191, 1198, 1199). About 26.5 pm in all. Next free step after this page: **1200**.
 
 ## What Neo should avoid
 

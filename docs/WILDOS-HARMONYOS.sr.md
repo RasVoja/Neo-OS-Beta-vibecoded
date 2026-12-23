@@ -37,9 +37,9 @@ Zato ovde Neo ne treba nove programe, nego **dva sistemska režima** koji zajedn
 
 ## Tabela ideja
 
-Verzija je Neo izdanje koje predlažemo: 1.0 (prvo puno izdanje), 1.1, 1.2 ili 1.3. Koraci su **predloženi** i nisu u roadmapu dok vlasnik ne kaže da.
+Verzija je Neo izdanje koje predlažemo: 1.0 (prvo puno izdanje), 1.1, 1.2 ili 1.3. Vlasnik je 23. decembra 2026 prihvatio sve korake (*„Sve, kako je predloženo”*); upisani su u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md) i [ROADMAP-1.3.sr.md](ROADMAP-1.3.sr.md).
 
-| Predloženi korak | Ideja | Izvor (platforma, godina) | Šta radi u Neo-u | Verzija | Srpski ili jugoslovenski ugao | Rad |
+| Korak | Ideja | Izvor (platforma, godina) | Šta radi u Neo-u | Verzija | Srpski ili jugoslovenski ugao | Rad |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1185 | **Režimi fokusa** (Rad, Učenje, Spavanje, Čitanje, Po meri) | OpenHarmony intelligentScene (API 23, 2026); HarmonyOS Ne uznemiravaj (2021); macOS Focus (2021) | Jedan prekidač u Brzom panelu (991) i u traci menija › Neo › *Fokus*; koristi server obaveštenja K4; lista dozvoljenih ljudi i programa; *ponovljen poziv u 15 min zvoni*; `FOCUS WORK\|STUDY\|SLEEP\|OFF` (`FOKUS RAD\|UCENJE\|SPAVANJE\|ISKLJUCI`) u Neo DOS-u | 1.0 | Režim *Učenje* za đake dok rade domaći, sa školskim zvonom kao gotovim ritmom (45 minuta rad, 5 odmor, veliki odmor) | 1,5 č-m |
 | 1186 | **Fokus koji se sam uključuje** | OpenHarmony scene (2026); HarmonyOS rasporedi (2021) | Pravila: po vremenu, po programu, po celom ekranu, kad se ekran deli ili snima; mala kartica kaže *Fokus Rad je uključen jer je Quill preko celog ekrana*; jedan klik za poništavanje; pravila u Prefs › Fokus | 1.1 | Gotov primer pravila *posle 22h tišina*, kao kućni red u beogradskoj zgradi | 1 č-m |
@@ -57,7 +57,7 @@ Verzija je Neo izdanje koje predlažemo: 1.0 (prvo puno izdanje), 1.1, 1.2 ili 1
 | 1198 | **Programi na pločici bez instalacije** | HarmonyOS atomic services i service widgets (2021) | Pločica može da otvori mali program iz Riznice bez pune instalacije i da ga ukloni kad završiš; samo lokalno, bez oblaka | 1.3 | Primer pločice: imendani i pravoslavni i katolički praznici za danas, red vožnje gradskog autobusa | 2 č-m |
 | 1199 | **Jedan program preko zida ekrana** | WildOS (ex)situ, LRI / Inria, MIT, 2010-e **(treba proveriti: godina)** | Za plan video zida: Neo raširi jedan radni sto preko mnogo monitora, a telefoni i tableti u istoj sobi služe kao pokazivači i upravljači | 1.3 | Školska soba ili soba muzeja Galaksije: velika mapa jugoslovenskih računara na zidu, đaci pokazuju telefonima | 4 č-m |
 
-Ukupno ako se sve usvoji: 1.0 = 4,5 č-m (1185, 1187, 1193, 1194, 1195), 1.1 = 5 č-m (1186, 1188, 1192, 1196), 1.2 = 8 č-m (1189, 1190, 1197), 1.3 = 9 č-m (1191, 1198, 1199). Ukupno oko 26,5 č-m. Sledeći slobodan korak posle ove strane: **1200**.
+Ukupno (usvojeno): 1.0 = 4,5 č-m (1185, 1187, 1193, 1194, 1195), 1.1 = 5 č-m (1186, 1188, 1192, 1196), 1.2 = 8 č-m (1189, 1190, 1197), 1.3 = 9 č-m (1191, 1198, 1199). Ukupno oko 26,5 č-m. Sledeći slobodan korak posle ove strane: **1200**.
 
 ## Šta Neo treba da izbegne
 

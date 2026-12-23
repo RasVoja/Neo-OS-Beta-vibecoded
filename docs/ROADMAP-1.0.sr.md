@@ -822,6 +822,31 @@ Vlasnik je tražio (23. decembar 2026): *„user dopune menija nisu loša ideja,
 | | **Novo 23. decembra 2026** | | **1.0: 0,75 č-m, 1.2: 3,25 č-m, 1.3: 8 č-m** |
 
 
+### Verzije 1.0 do 1.3: ideje iz WildOS-a i HarmonyOS-a, režimi Fokus i Igra (koraci 1185 do 1199)
+
+Vlasnik je pitao (23. decembar 2026): *„Šta možemo da naučimo od WildOS i HarmonyOS?”* i *„Focus i Gaming auto modovi”*, i prihvatio sve predložene korake (*„Sve, kako je predloženo”*). Samo dokumentacija, ništa nije kodirano. Istraživanje, izvori, licence, šta izbeći i srpski ugao svakog koraka: [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md). Nema novog programa: režimi Fokus i Igra zajedno prebacuju delove koje Neo već ima (server obaveštenja K4, Brzi panel 991, profili efekata, CPU profili 495 do 503, GPU klase, GRAB i RECORD 898). Svaka stavka ima mesto u Brzom panelu ili meniju, stavku u pull-down meniju, i radi iz Neo DOS-a, prozora i Neo BASIC-a. Bez naloga i bez oblaka: uređaji se povezuju kodom sa ekrana, preko LAN-a ili Bluetooth-a.
+
+| Korak | Šta | Inspired by (izvor, platforma, godina) | Verzija | Oko |
+| --- | --- | --- | --- | --- |
+| 1185 | **Režimi fokusa** Rad, Učenje, Spavanje, Čitanje, Po meri: jedan prekidač u Brzom panelu i Neo meni › *Fokus*, lista dozvoljenih, ponovljen poziv u roku od 15 minuta zvoni; `FOKUS` (EN `FOCUS`) | OpenHarmony intelligentScene (API 23, 2026); HarmonyOS Ne uznemiravaj (2021); macOS Focus (2021) | 1.0 | 1,5 č-m |
+| 1186 | **Fokus koji se sam uključuje**: po vremenu, programu, celom ekranu, deljenju ekrana; kartica kaže zašto, jedan klik poništava | OpenHarmony scene (2026); HarmonyOS rasporedi (2021) | 1.1 | 1 č-m |
+| 1187 | **Režim igre, automatski**: kreće sa policom Igre, Arkadom, Steam-om u Linux kutiji ili isključivim celim ekranom; Ne uznemiravaj, efekti Isključeno, CPU Performanse, najviša GPU klasa, pauza poslova u pozadini, zaključan Win taster; posle se sve vraća; `IGRA` (EN `GAMEMODE`) | HarmonyOS NEXT režim igre (2025); Feral GameMode (Linux, 2018); Windows Game Mode (2017) | 1.0 | 1,5 č-m |
+| 1188 | **Traka za igru** Win+G: snimak ekrana, snimanje, brojač sličica, temperature, Ne uznemiravaj, izlaz iz režima igre | HarmonyOS traka za igru (2025); Xbox Game Bar (Windows 10, 2016) | 1.1 | 1 č-m |
+| 1189 | **Telefon kao džojped** za Arkadu, uparen kodom, bez naloga | HarmonyOS NEXT nativno povezivanje (2024) | 1.2 | 2 č-m |
+| 1190 | **Panel Moji uređaji**: prevuci telefon ili drugi PC na *Ovaj PC* da deliš clipboard, fajlove ili prikažeš ekran telefona; gradi se na 729 do 731 | HarmonyOS Super Device (2022); Wild OS povezani uređaji (2026) | 1.2 | 3 č-m |
+| 1191 | **Nastavi na drugom uređaju**: Quill, Putnik, Gramofon na istom mestu na tvom drugom Neo PC-ju | HarmonyOS nastavak aplikacije (2021); Apple Handoff (2014) | 1.3 | 3 č-m |
+| 1192 | **Biraš, ne daješ**: sistemski birač daje samo izabrani fajl; dugmad Nalepi, Sačuvaj i Lokacija jednim dodirom u `neo-ui.library`; proširuje 359 i 780 | HarmonyOS NEXT System Picker i Security Controls (2024) | 1.1 | 2 č-m |
+| 1193 | Kartica **„Šta može da dohvati”** u Riznici pre instalacije, običnim rečima, sa bojom poverenja iz 359 | Wild OS prodavnica (2026); Flathub dozvole (2018) | 1.0 | 0,5 č-m |
+| 1194 | **Tačka vraćanja pre svakog ažuriranja**: INSTALL UPDATE prvo napravi snimak Vremeplova i pri sledećem startu ponudi *vrati nazad*; restart posle ažuriranja prvo pita (spojiti sa INSTALL UPDATE koracima ako to već rade) | Wild OS ažuriranja (2026); System Restore (Windows ME, 2000) | 1.0 | 0,5 č-m |
+| 1195 | Strana **„Umesto ovog Windows programa”** u Riznici | Wild OS *Swap from Windows* (2026); AlternativeTo (2009) | 1.0 | 0,5 č-m |
+| 1196 | **Nov USB uređaj prvo pita** (zaštita od BadUSB-a); podrazumevano u Fortress-u, opciono u Lite-u | Wild OS i Kicksecure (2026); USBGuard (Linux, 2015) | 1.1 | 1 č-m |
+| 1197 | **Jedan prozor, mnogo veličina ekrana**: tačke prelaza u `neo-ui.library` za telefon, tablet, laptop i 4K, prvo testirano na srpskom | OpenHarmony ArkUI (2021 do 2026); responzivni veb dizajn (2010) | 1.2 | 3 č-m |
+| 1198 | **Programi na pločici bez instalacije**, samo lokalno | HarmonyOS atomic services i service widgets (2021) | 1.3 | 2 č-m |
+| 1199 | **Jedan program preko zida ekrana**, telefoni i tableti u sobi kao pokazivači | WildOS softver (ex)situ, LRI i Inria, MIT, 2010-e, treba proveriti) | 1.3 | 4 č-m |
+| | **Koraci 1185 do 1199** | | | **26,5 č-m**: 1.0 = 4,5, 1.1 = 5, 1.2 = 8, 1.3 = 9 |
+
+Ako 1.2 pređe granicu od 250 č-m iz plana za 1.3, prvo 1190 i 1197 prelaze u 1.3. Sledeći slobodan korak posle ovog odeljka: **1200**.
+
 ## Dodaci runde 6: slika ekrana tasterom, Dijanina dobrodošlica, odjava (koraci 898 do 900)
 
 Vlasnik je 18. decembra 2026, dok se runda 6 kodirala, tražio: prečicu na tastaturi za sliku ekrana koja snima na USB ili gde korisnik izabere, *„Zameni ekranom sa Dijanom"* za prvi prozor koji je pričao o jezgru i *„Lepo je da imamo log off ekran"*. Sva tri su kodirana (REAL-PC-TEST 4bz).
@@ -932,6 +957,8 @@ Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1
 **Dodato 18. decembra 2026 (koraci 919 do 923, upotrebljivost i brzina, vlasnikovo *„Da, ali daj i korake”*):** 1.0 raste za **7,5 č-m** (919, 921 do 923 i deo 920 za 1.0), a 1.1 za **1 č-m** (ostatak 920). Novi zbir za 1.0 (procena): zbir za 1.0 koji važi na ovoj strani plus 7,5 č-m (sa celim Neo BASIC-om u 1.0, sa oko 5 563,5 č-m na oko **5 571 č-m**). 1.2 se ne menja. Procenti se jedva pomeraju.
 
 **Dodato 23. decembra 2026 (koraci 1080 do 1091, [FLOSS-APPS-PROPOSAL.sr.md](FLOSS-APPS-PROPOSAL.sr.md), vlasnik: *„Prihvatam sve navedeno, ubaci u korake”*):** 1.0 raste za **oko 4 č-m** (polovina 766 za Pero, DOCX, ODT i RTF, prešla iz 1.1), 1.1 raste za **22 č-m** (1080 do 1090) i gubi 4 č-m te polovine 766, dakle oko **18 č-m** neto; 1.3 raste za **0,25 č-m** (1091). Neo GUI za LibreOffice (nativni office preko LibreOfficeKit-a, 1.1) se i dalje broji pod *Dogovoreno bez koraka* dok se ne spoji PR #284 (korak 1026); bez Pera dobiće procenu manju od 92 č-m. Tabela iznad ih još ne uključuje; procenti se jedva pomeraju.
+
+**Dodato 23. decembra 2026 (koraci 1185 do 1199, [WILDOS-HARMONYOS.sr.md](WILDOS-HARMONYOS.sr.md), vlasnik: *„Sve, kako je predloženo”*):** 1.0 raste za **4,5 č-m** (1185, 1187, 1193 do 1195), 1.1 za **5 č-m** (1186, 1188, 1192, 1196), 1.2 za **8 č-m** (1189, 1190, 1197; ako 1.2 pređe granicu od 250 č-m, 1190 i 1197 prelaze u 1.3) i 1.3 za **9 č-m** (1191, 1198, 1199). Tabela iznad ih još ne sadrži; procenti se jedva pomeraju. Sledeći slobodan korak: 1200.
 
 ## Inspiracije → koraci
 
