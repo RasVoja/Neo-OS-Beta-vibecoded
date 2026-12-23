@@ -876,6 +876,28 @@ Vlasnik je 18. decembra 2026. tražio da se proveri da li svaka opcija iz 1.0, 1
 
 Za **31 red** (oko 94 broja koraka) treba dodati grafički izlaz; ostali koraci iz 1.0, 1.1 i 1.2 ga već navode. Procene na ovoj strani ostaju iste: grafički deo se računa unutar č-m svakog koraka.
 
+## Kriterijumi za izdanje 1.0 (lista za proveru)
+
+Dodato 23. decembra 2026. iz inženjerske beleške o Rust mikrojezgrima (njen odeljak 8, *Definition of LTS readiness*), prilagođeno Neu. Odluka vlasnika: **rad na funkcijama za 1.0 se nastavlja, jezgro se ne piše iznova**; ova lista je ono što mora da se pokaže, sa dokazom, pre nego što se 1.0 proglasi izdatim. **Ne dodaje brojeve koraka ni č-m**: svaka stavka se zatvara u koracima koji već postoje (grupa 2 ISO milestone, instaler, Renewal i Vremeplov) ili na samom kraju 1.0. Ako se pokaže da stavka traži poseban rad, tada dobija sledeći slobodan broj koraka. Pravila za svaku izmenu su u [AI_ENGINEERING_RULES.sr.md](../AI_ENGINEERING_RULES.sr.md).
+
+*Inspirisano:* inženjerskom beleškom (decembar 2026); Debian kriterijumima za izdanje (Debian, devedesete); seL4 dokazima (NICTA, 2009). Srpski aspekt: JUS navika izveštaja o ispitivanju pre nego što proizvod ide u prodaju.
+
+| # | Kriterijum | Dokaz koji ga zatvara | Stanje 23. decembra 2026. |
+|---|---|---|---|
+| R1 | **Ponovljiv build** sa dokumentovanim, zakucanim alatima: isti commit daje iste bajtove ISO-a | `rust-toolchain.toml` zakucan na tačnu verziju (danas piše `stable`), `SOURCE_DATE_EPOCH` u ISO skriptama, dva CI builda upoređena po SHA256 | nije počelo |
+| R2 | **Testovi podizanja na obe arhitekture**: x86_64 blokira spajanje; AArch64 se gradi i podiže u QEMU-u | CI poslovi `x86_64`, `pc-image`, `secure-boot` i `aarch64` | postoji za x86_64; AArch64 podizanje ne blokira (prvo AMD64) |
+| R3 | **Viđeno podizanje na pravom hardveru**, ne pretpostavljeno | vlasnikov REAL-PC-TEST izveštaj na WRX80 za ISO izdanja; izveštaj ARM testera, ili ARM ide označen kao *netestiran* | x86_64 testiran svake runde; ARM netestiran |
+| R4 | **Regresioni testovi** za memoriju, raspoređivač, IPC i sistemske pozive | samotestovi jezgra u boot skriptama (broj okvira i niti se vraća), testovi na build mašini, regresioni test uz svaku popravku | delimično: samotestovi i host testovi postoje; stres testovi alokatora treba da se dodaju |
+| R5 | **Dokumentovan sistemski interfejs (ABI) sa verzijom**: brojevi i značenja zaključani za 1.0, promene samo dodavanjem | tabela poziva iz `fortress/src/syscall.rs` prepisana u dokument sa brojem verzije; CI provera da se postojeći brojevi ne menjaju | tabela postoji u kodu; nema verzije ni provere |
+| R6 | **Pregled `unsafe` Rust-a i granica privilegija** | svaki `unsafe` u Tvrđavi ima komentar `// SAFETY:` (oko 390 upotreba, danas oko 10 sa komentarom); spisak šta svaki drajver i servis sme da dira (prava) | počelo |
+| R7 | **Testovi integriteta i oporavka fajl sistema** | testovi koji prekidaju struju usred pisanja (QEMU) za Neo disk, FAT i exFAT; Prva pomoć (504-507) | delimično |
+| R8 | **Pravila za nadogradnju, vraćanje i podršku** | testirani nadogradnja u mestu (INSTALL UPDATE) i povratak jednim klikom u Renewal-u; pisana strana: koliko dugo i kako 1.0 dobija popravke | nadogradnja u mestu urađena; strana sa pravilima nedostaje |
+| R9 | **Postupak za bezbednosne popravke**: kako se prijavljen problem razvrstava, popravlja i šalje korisnicima 1.0 | `SECURITY.md` (SR + EN) sa kontaktom, rokom odgovora i pravilom za prenos popravki | nedostaje |
+| R10 | **Provera kvaliteta na svakom pull request-u** | `cargo fmt --check`, `cargo clippy` (jezgro na obe arhitekture, korisnički programi, loader), host testovi, oba builda; CI zelen na poslednjem commitu | postoji (clippy dodat 23. decembra 2026) |
+| R11 | **Dokumenti i pomoć za 1.0 kompletni na SR i EN** | koraci 733 i 734, pravilo *pomoć na kraju svake verzije* | planirano |
+
+**Šta nije uzeto iz beleške i zašto:** novo stablo izvornog koda jezgra (`fortress/kernel/...`, `arch/...`): kod već razdvaja arhitekture u `fortress/src/arch/`, a premeštanje fajlova sada bi samo pokvarilo otvorene pull request-ove; *prvo jezgro, funkcije kasnije*: vlasnik nastavlja da gradi funkcije za 1.0; POSIX kasnije i drajveri van jezgra: to je već plan (Tvrđava, Linux kutija, odluka u `docs/decisions/0001`); fuzzing IPC-a i Miri: dobre ideje, uzimaju se kad se radi R4, ne kao posebni koraci sada.
+
 ## Koliko su veliki 1.1 i 1.2 u odnosu na 1.0
 
 Vlasnik je pitao (12. decembar 2026): *„Koliko su monstruozno veliki apdejti 1.1 i 1.2 u odnosu na 1.0? Čini mi se da sam ih baš napucao.”* Zbirovi ispod su sa ove stranice i iz otvorenih PR-ova od 12. decembra 2026 (#223 LaserJet i uređaji, #224 Linux programi u Neo izgledu, #226 uputstva, #228 kamera i škola, #230 LaserJet M139-M142). **Svaki broj je procena**, ne izmeren rad; 1 č-m = 160 sati.

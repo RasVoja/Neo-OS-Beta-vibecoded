@@ -876,6 +876,28 @@ The owner asked on 18 December 2026 to check that every option of 1.0, 1.1 and 1
 
 **31 rows** (about 94 step numbers) need a graphical output added; the rest of the 1.0, 1.1 and 1.2 steps already name one. The estimates in this page stay as they are: the graphical part is counted inside each step's pm.
 
+## Release criteria for 1.0 (checklist)
+
+Added on 23 December 2026 from an engineering note on Rust microkernels (its section 8, *Definition of LTS readiness*), adapted to Neo. The owner's decision: **feature work for 1.0 goes on and the kernel is not rewritten**; this list is what must be shown, with evidence, before 1.0 is called released. It adds **no step numbers and no person-months**: each item is closed inside steps that already exist (Group 2 the ISO milestone, the installer, Renewal and Time Traveller) or at the very end of 1.0. If an item turns out to need its own work, it gets the next free step number then. The rules for every change are in [AI_ENGINEERING_RULES.md](../AI_ENGINEERING_RULES.md).
+
+*Inspired by:* the engineering note (December 2026); Debian's release criteria (Debian, 1990s); the seL4 proofs (NICTA, 2009). Serbian angle: the JUS habit of an inspection report before a product goes on sale.
+
+| # | Criterion | Evidence that closes it | State on 23 December 2026 |
+|---|---|---|---|
+| R1 | **Reproducible build** from a documented, pinned toolchain: the same commit gives the same ISO bytes | `rust-toolchain.toml` pinned to an exact version (today it says `stable`), `SOURCE_DATE_EPOCH` in the ISO scripts, two CI builds compared by SHA256 | not started |
+| R2 | **Boot tests on both architectures**: x86_64 blocks a merge; AArch64 builds and boots in QEMU | the `x86_64`, `pc-image`, `secure-boot` and `aarch64` CI jobs | in place for x86_64; AArch64 boot does not block (AMD64 first) |
+| R3 | **Boot on real hardware observed**, not assumed | the owner's REAL-PC-TEST report on the WRX80 for the release ISO; an ARM tester's report, or ARM is shipped marked *untested* | x86_64 tested every round; ARM untested |
+| R4 | **Regression tests** for memory, the scheduler, IPC and system calls | the kernel self-tests in the boot scripts (frame and thread counts come back), host tests, a regression test with every bug fix | partly: self-tests and host tests exist; allocator stress tests to add |
+| R5 | **A documented, versioned system-call interface (ABI)**: numbers and meanings fixed for 1.0, changes only by adding | the call table in `fortress/src/syscall.rs` copied into a doc with a version number; a CI check that existing numbers do not change | table exists in code; no version, no check |
+| R6 | **Review of `unsafe` Rust and privilege boundaries** | every `unsafe` in Fortress has a `// SAFETY:` comment (about 390 uses, about 10 commented today); a list of what each driver and service may touch (capabilities) | started |
+| R7 | **File system integrity and recovery tests** | tests that cut power in the middle of a write (QEMU) for the Neo disk, FAT and exFAT; First Aid recovery (504-507) | partly |
+| R8 | **Upgrade, rollback and support policy** | update in place (INSTALL UPDATE) and one-click return in Renewal tested; a written page: how long 1.0 gets fixes and how | update in place done; policy page missing |
+| R9 | **Security fix process**: how a reported problem is triaged, fixed and sent to 1.0 users | `SECURITY.md` (SR + EN) with contact, response time and the backport rule | missing |
+| R10 | **Quality gate on every pull request** | `cargo fmt --check`, `cargo clippy` (kernel on both architectures, user programs, loader), host tests, both builds; CI green on the final commit | in place (clippy added 23 December 2026) |
+| R11 | **Docs and help for 1.0 complete in SR and EN** | steps 733 and 734, the rule *help at the end of every version* | planned |
+
+**Not taken from the note, and why:** a new source tree for the kernel (`fortress/kernel/...`, `arch/...`): the code already separates the architectures under `fortress/src/arch/`, and moving files now would only break open pull requests; *kernel first, features later*: the owner keeps building 1.0 features; POSIX later and drivers outside the kernel: already the plan (Fortress, the Linux box, the decision in `docs/decisions/0001`); fuzzing of IPC and Miri: good ideas, taken up when R4 is worked on, not as separate steps now.
+
 ## How big are 1.1 and 1.2 next to 1.0
 
 The owner asked (12 December 2026): *"How monstrously big are the 1.1 and 1.2 updates next to 1.0? It seems I really pumped them up."* The sums below are from this page and from the open pull requests of 12 December 2026 (#223 LaserJet and devices, #224 Linux programs in the Neo look, #226 manuals, #228 camera and school, #230 LaserJet M139-M142). **Every number is an estimate**, not measured work; 1 pm = 160 hours.
