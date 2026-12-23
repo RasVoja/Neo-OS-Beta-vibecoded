@@ -194,7 +194,7 @@ Retro and modern references for promo: Apple Guide coach marks (Mac OS 7.5, 1994
 
 Total about **33.5 pm**: 1.0 = 1.5; 1.1 = about 29; 1.2 = about 3. The size table in ROADMAP-1.0 is updated.
 
-Added on 18 December 2026 (section 16): steps **895 to 897**, all 1.1, **4.5 pm**. With them the Brain block is about **38 pm**: 1.0 = 1.5; 1.1 = about 33.5; 1.2 = about 3.
+Added on 18 December 2026 (section 16): steps **895 to 897**, all 1.1, **4.5 pm**. With them the Brain block is about **39 pm**: 1.0 = 1.5; 1.1 = about 34.5; 1.2 = about 3.
 
 ## 14. Synergy with the 2.5D and 3D views (steps 789 to 805)
 
@@ -254,8 +254,21 @@ The owner confirmed (18 December 2026): every user profile of 1.1 gets its own B
 |---|---|---|---|---|
 | 895 | **Profile Brain**: one `.neobrain` per profile, a child's profile with its own separate Brain; sharing chosen entries only with explicit consent through BBBS, chat or Hive (sender and receiver confirm, an adult too in Kids' Room), log in Caretaker, withdraw at any time; Settings › Brain › Sharing (pull-down Settings › Brain), Neo DOS `BRAIN SHARE` | 1.1 (with profiles) | 1.5 pm | Multiple Users (Apple, Mac OS 9, 1999); Screen Time (Apple, iOS 12, 2018) |
 | 896 | **Brain backup and transfer, with the progress** (unique feature 35): export and import of one profile's Brain, whole or chosen parts, to a stick, through Syncthing or to another Neo. The export carries not only the library (what the Brain knows) but **the progress with this user**: what it learned about you, level per subject (820), the rung of the help ladder, open lessons and where it stopped, so after import it **continues where it stopped**. The backup of the Brain is also the backup of **its growth**: its level (Apprentice → Journeyman → Master) and everything it learned are saved and restored together with the Brain, under the same password. The export is always encrypted and **requires a password the user chooses** (no export without one; the 822 key and recovery phrase do not replace it); at **every** backup, not only the first, a warning asks you to **keep the password in 3 places** (for example on paper, in a password manager, on a second device), because without it nobody can open the backup, not even Neo; in a full Time Traveller backup the Brain is an **optional, protected part**: the system restores its basics without it, and with it the progress comes back too; a **Brain-only export** is enough to continue on another computer; **protected import** asks for the password, checks the file is whole and unchanged, and shows what comes in before writing anything; importing into another profile or on another person's computer asks both sides (the consent rule of 895); Settings › Brain › Back up and move, Neo DOS `BRAIN EXPORT` (asks for the password), `BRAIN IMPORT` (protected, asks for the password) | 1.1 | 1 pm (size unchanged, 18 December 2026: encryption reuses 822 and the progress already lives in `.neobrain`; the password dialog and warning are small, risk up to +0.5 pm) | Time Machine (Apple, Mac OS X 10.5, 2007); right to data portability (GDPR article 20, EU, 2016); the 3-2-1 backup rule (Peter Krogh, The DAM Book, 2000s); password-protected export (Bitwarden, 2020s) |
-| 897 | **Brain options in every program**: a *Brain…* item in each program's menu (Neo Kit gives it to third-party programs too) opens that program's options: what was learned (settings, templates, words, shortcuts), each with *Undo* and *Forget*, a switch *Learn in this program*; the Brain never changes code; Neo DOS `BRAIN SHOW <program>`, `BRAIN UNDO <program>` | 1.1 | 2 pm | Workbench ToolTypes (Commodore, Amiga, 1985); Siri Suggestions per app "Learn from this app" (Apple, iOS 12, 2018, to be checked) |
+| 897 | **Brain options in every program**: a *Brain…* item in each program's menu (Neo Kit gives it to third-party programs too) opens that program's options: what was learned (settings, templates, words, shortcuts), each with *Undo* and *Forget*, a switch *Learn in this program*; the Brain never changes code; Neo DOS `BRAIN SHOW <program>`, `BRAIN UNDO <program>` | 1.1 | 3 pm (with *Growing with you*) | Workbench ToolTypes (Commodore, Amiga, 1985); Siri Suggestions per app "Learn from this app" (Apple, iOS 12, 2018, to be checked) |
 
-Together **4.5 pm**, all 1.1. Serbian angle: the consent dialog and the per-program page in plain Serbian, Latin and Cyrillic; a family on one computer (parents and children) is the first example in Help.
+### Growing with you: Apprentice, Journeyman, Master (step 897 with 853, added 18 December 2026)
+
+The owner asked whether the Brain should change itself while it learns, to follow the user's growth and knowledge. The answer, adopted the same day: **yes for its picture of you, never for its code.** No new step; the work is inside 897 (1 pm more, now 3 pm) and uses the Guide levels of 853.
+
+| What grows | How (no AI model, local rules and counts) |
+|---|---|
+| Level per program | Shortcuts used, Help opened, Undo; *Apprentice → Journeyman → Master* (SR *Šegrt → Kalfa → Majstor*, the old Serbian craft ranks); the Brain **suggests** moving the Guide level (853) and moves it only after you confirm |
+| What you already know | A map of learned topics (Help › Learn, Neo School 747): the Brain stops explaining what you know and suggests the next step |
+| Suggestions | Accepted ones weigh more, refused ones less, old habits fade over time |
+| Control | The *Brain…* page of every program shows the level with *Undo*, *Forget* and the switch *Learn in this program*; Neo DOS `BRAIN LEVEL <program>` |
+
+Lesson taken: the personalised menus of Office 2000 (Microsoft, 1999) moved items without asking and annoyed people, so the Brain only suggests and never moves anything by itself. For 1.2 an idea only, no step: the Neo Assistant (668 to 672) could get a small local adapter trained on your data, off until you turn it on, with *Export* and *Delete*.
+
+Together **5.5 pm**, all 1.1. Serbian angle: the consent dialog and the per-program page in plain Serbian, Latin and Cyrillic; a family on one computer (parents and children) is the first example in Help.
 
 Phone sources: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect for iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
