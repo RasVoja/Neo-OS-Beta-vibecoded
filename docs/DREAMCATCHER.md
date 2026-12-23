@@ -31,7 +31,7 @@ The name is a working name; a trademark check comes before release (several prod
 
 **Make a program from this map** turns a board into a Neo BASIC skeleton: the central node is the program, child nodes become procedures with their notes as comments, nodes marked *When*, *Ask*, *Show*, *Repeat* or *Choose* become events and commands, pictures and sounds on nodes become `USE` lines, and a workflow board becomes a small state machine. It also works the other way: Neo BASIC shows any program as a map, and hand-written lines are never overwritten. In the Kids' room a picture map becomes blocks. Rules and credits (FreeMind 2000, ThinkTank 1984, Leo, DRAKON 1986, Statecharts 1987): [NEO-BASIC.md](NEO-BASIC.md), section 11 (M1 to M6); coding step 517.
 
-Lessons from Epic's Blueprints for the map-to-program path (typed pins, a live debugger, recorder that writes a graph, automation as flow): proposal [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md), steps 1114 to 1125.
+Lessons from Epic's Blueprints for the map-to-program path (typed pins, a live debugger, recorder that writes a graph, automation as flow): proposal [BLUEPRINTS-LESSONS.md](BLUEPRINTS-LESSONS.md), steps 1131 to 1142.
 
 ## The Brain, Notes and Worksheets (added 16 December 2026)
 
