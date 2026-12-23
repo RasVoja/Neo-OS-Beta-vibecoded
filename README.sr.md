@@ -275,7 +275,7 @@ Pomoć koja uči dok radiš, kratka pomoć u svakom programu i pisano uputstvo (
 | --- | --- |
 | [docs/FEATURES.sr.md](docs/FEATURES.sr.md) | Sve što sistem radi ili planira, sa oznakama [gotovo], [u izradi], [lite] ili [koncept] |
 | [docs/STATUS.sr.md](docs/STATUS.sr.md) | Etape i napredak |
-| [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md), [docs/ROADMAP-1.3.sr.md](docs/ROADMAP-1.3.sr.md) | Svaki korak po prioritetu za 1.0, 1.1 i 1.2, i plan za 1.3; sledeći slobodan broj koraka **1092** (23. decembar 2026) |
+| [docs/ROADMAP-1.0.sr.md](docs/ROADMAP-1.0.sr.md), [docs/ROADMAP-1.3.sr.md](docs/ROADMAP-1.3.sr.md) | Svaki korak po prioritetu za 1.0, 1.1 i 1.2, i plan za 1.3; sledeći slobodan broj koraka **1119** (23. decembar 2026) |
 | [docs/ADDITIONS-MAPPING.sr.md](docs/ADDITIONS-MAPPING.sr.md) | Novo 23. decembra 2026: koje opisane funkcije su imale korak, a koje nisu; sada imaju korake **1001 do 1039** i **1059 do 1065** (BeOS i RISC OS ideje), a četiri sudara brojeva su pomerena na **1040 do 1058** (Retrofutura, Neo ASIO, komplet teme, Intelligent Crunch) |
 | [docs/BROWSER.sr.md](docs/BROWSER.sr.md) | Pregledač u 1.0, 1.1 i 1.2 na jednoj strani: motori, pretraga bez AI, privatnost, parole, scenario videa; dodato 12. decembra 2026 |
 | [docs/FUTURE-READY.sr.md](docs/FUTURE-READY.sr.md) | *Retro, ali spreman za budućnost*: moto i napredni hardver (3D GUI, lokalni Neural API, Mozak na tihom čipu, sistemski offload, instrukcije po poslu) uz pravilo da sve radi i bez njega; koraci 832 do 840 (u roadmapu); dodato 16. decembra 2026 |

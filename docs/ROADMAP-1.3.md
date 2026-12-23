@@ -133,6 +133,6 @@ The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 95
 | Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
 | **1.3 in all** | **about 98.75 pm** (about 1.8 % of 1.0); 143.75 to 188.75 pm if the three items move from 1.2 |
 
-**Next free step number: 1092** (950 to 959 are in PR #280, 972 to 990 in PRs #281 and #282, 991 to 1000 in PR #285, 1001 to 1065 in ROADMAP-1.0).
+**Next free step number: 1092** (950 to 959 are in PR #280, 972 to 990 in PRs #281 and #282, 991 to 1000 in PR #285, 1001 to 1065 in ROADMAP-1.0, 1066 to 1118 in other PRs).
 
 See also: [ROADMAP-1.0.md](ROADMAP-1.0.md) (the size table of all versions), [GAMES.md](GAMES.md), [NEO-BASIC.md](NEO-BASIC.md), [LEARNING.md](LEARNING.md).
