@@ -1,6 +1,6 @@
 # Jednostavni, brzi programi na Puma Phone način: šta Neo može da uzme
 
-[English](PUMA-UI-PROPOSAL.md) · **Srpski** · Predlog od 23. decembra 2026, **samo dokumentacija, ništa nije kodirano, nijedan korak još nije usvojen**
+[English](PUMA-UI-PROPOSAL.md) · **Srpski** · Predlog od 23. decembra 2026, **usvojen istog dana** (*„Ugradi u 1.0"*): koraci **991 do 1000** u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Samo dokumentacija, još ništa nije kodirano
 
 Vlasnik je pitao (23. decembar 2026): *„Kod Puma Phonea mi se dopada UI i aplikacije kao i settings dostupni ispod. Da li je moguće težiti ovako jednostavnim a efikasnim aplikacijama i u osnovnom, a posebno u 2.5D i 3D Neou?"*
 
@@ -53,7 +53,7 @@ Sam telefon: Sagem Wireless sa Pumom, Sagemov zatvoreni sistem na ARM-u, 2,8" QV
 
 ## 3. Šta Neo već ima i šta bi ga dodalo
 
-Brojevi koraka sa oznakom **P** su samo predlozi. Ako se usvoje, dobijaju sledeće slobodne brojeve u tom trenutku (972-990 drže PR-ovi #281 i #282, pa je prvi slobodan broj verovatno 991; potvrđuje se pri usvajanju).
+**Usvojeno 23. decembra 2026:** P3 = 991, P4 = 992, P1 = 993, P2 = 994, P5 = 995, P6 = 996, P7 = 997, P10 = 998 (sve 1.0), P8 = 999 (1.1, uz Sobu 798), P9 = 1000 (1.2, uz Prostor 800); reči raspoloženja idu u 579 (1.0). Verzije u tabeli ispod su prvi predlog; odlukom vlasnika sve što može ide u 1.0. P8 i P9 ne mogu pre režima stola u kom žive.
 
 | # | U Neou danas | Ocena | Šta bi ga dodalo | Verzija, procena |
 |---|---|---|---|---|

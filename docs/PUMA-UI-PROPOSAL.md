@@ -1,6 +1,6 @@
 # Simple, quick apps in the Puma Phone way: what Neo can take
 
-**English** · [Srpski](PUMA-UI-PROPOSAL.sr.md) · Proposal of 23 December 2026, **docs only, nothing coded, no step adopted yet**
+**English** · [Srpski](PUMA-UI-PROPOSAL.sr.md) · Proposal of 23 December 2026, **adopted the same day** (*"Build it into 1.0"*): steps **991 to 1000** in [ROADMAP-1.0.md](ROADMAP-1.0.md). Docs only, nothing coded yet
 
 The owner asked (23 December 2026): *"I like the Puma Phone UI, its apps and the settings reachable from below. Can Neo aim for apps this simple and efficient, in the basic look and especially in 2.5D and 3D Neo?"*
 
@@ -53,7 +53,7 @@ The phone itself: Sagem Wireless with Puma, a proprietary Sagem system on ARM, 2
 
 ## 3. What Neo already has and what would add it
 
-Step numbers marked **P** are proposals only. If adopted, they get the next free numbers at that time (972-990 are taken by PRs #281 and #282, so the first free number is probably 991; to be confirmed at adoption).
+**Adopted 23 December 2026:** P3 = 991, P4 = 992, P1 = 993, P2 = 994, P5 = 995, P6 = 996, P7 = 997, P10 = 998 (all 1.0), P8 = 999 (1.1, with the Room 798), P9 = 1000 (1.2, with Space 800); the mood words go into 579 (1.0). The versions in the table below were the first proposal; by the owner's decision everything that can go into 1.0 does. P8 and P9 cannot come before the desk mode they live in.
 
 | # | In Neo today | Verdict | What would add it | Version, estimate |
 |---|---|---|---|---|
