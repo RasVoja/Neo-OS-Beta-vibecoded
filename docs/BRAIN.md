@@ -272,3 +272,79 @@ Lesson taken: the personalised menus of Office 2000 (Microsoft, 1999) moved item
 Together **5.5 pm**, all 1.1. Serbian angle: the consent dialog and the per-program page in plain Serbian, Latin and Cyrillic; a family on one computer (parents and children) is the first example in Help.
 
 Phone sources: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect for iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
+
+## 17. Permissions and privacy (18 December 2026)
+
+The owner confirmed (18 December 2026): the Brain holds personal data, so it gets firm privacy rules. These rules apply to every Brain step already planned (816, 822, 895 to 897) and to every future one. No new step number: the rules are carried by 816 (core), 822 (encryption), 896 (export) and 897 (per-program options). Docs only, nothing is coded.
+
+**The Brain never sends data for marketing, advertising or profiling.** Not to us, not to anyone. There is no telemetry from the Brain, no ad ID, no "anonymous statistics". This rule has no switch.
+
+### The rules
+
+| # | Rule | What it means in practice | Inspired by |
+|---|---|---|---|
+| 1 | **Local only** | The Brain lives only on your computer (`BRAIN:`). No cloud, no account, no server, no sign-in. Sync with your own devices (section 6) is device to device and off until you turn it on | Syncthing (2013); local-first software (Ink & Switch, 2019) |
+| 2 | **Permission per program, per thing** | A program does not get "the Brain". It asks for one specific thing (for example *your level in spreadsheets*, *your working hours*, *your words for translation*). A dialog in plain language: **Allow once / While the program is open / Always / Don't allow**. Default is *Don't allow*. In Kids' Room an adult confirms too (as in 743 and 895) | Runtime permissions (Android 6.0, 2015); one-time permissions (Android 11, 2020) |
+| 3 | **Summary answers, not raw data** | A program gets an answer, not the records behind it: "level: beginner", not your history; "usually works 9-17", not every login. A program never reads the Brain's graph directly, only through `neo-brain.library` questions | Approximate location (Apple iOS 14, 2020; Android 12, 2021) |
+| 4 | **Access log** | Every question is written down: which program asked, what, when and how often, and whether it was allowed. Settings › Brain › Who asked (pull-down Settings › Brain › Who asked), Neo DOS `BRAIN LOG`, Neo BASIC reads the same log. Unusual asking (many questions, at night, from a program you rarely use) is marked | App Privacy Report (Apple iOS 15.2, 2021); Privacy Dashboard (Android 12, 2021) |
+| 5 | **Undo and forget** | Every permission can be withdrawn with one click, and every memory can be forgotten (*Forget this*, section 1). **Forget really deletes** (from the graph, from search indexes and, at the next backup, from backups). Before forgetting, Neo offers to **export** what is being deleted, so nothing is lost by mistake. Neo DOS `BRAIN DENY <program>`, `BRAIN FORGET` | Right to erasure (GDPR article 17, EU, 2016); data portability (GDPR article 20) |
+| 6 | **Encryption at rest, with your password** | The Brain on disk is always encrypted (822: XChaCha20-Poly1305, Argon2id). The key cannot be opened **without your password**; the TPM may add a second lock and the recovery phrase is the way back, but neither replaces the password. A stolen disk or file is useless | FileVault (Mac OS X 10.3, 2003); LUKS (Linux, 2004) |
+| 7 | **Export only with a password** | No export, backup or share leaves the computer unencrypted. Every export asks for a password you choose (896) and warns to keep it in 3 places | Password-protected export (Bitwarden, 2020s) |
+| 8 | **Clear label for every program** | Treasury and each program's *Brain…* page (897) show a short label: what the program may ask the Brain, and what it has asked so far | App Privacy labels (Apple, iOS 14.3, 2020) |
+| 9 | **No marketing, ever** | Nothing from the Brain is used for ads, offers or profiles, inside or outside Neo. A program that tries to send Brain answers off the computer is stopped and shown in the log | App Tracking Transparency (Apple iOS 14.5, 2021) |
+
+Serbian angle: the dialogs and labels in plain Serbian, Latin and Cyrillic; the rules follow the Serbian *Zakon o zaštiti podataka o ličnosti* (Personal Data Protection Act, 2018, modelled on GDPR), and Help explains them on the example of a family sharing one computer.
+
+Size: the rules fold into 816, 822, 896 and 897. If coding shows that the permission dialog and the access log need more than those steps allow, the estimate is about **+1 to +1.5 pm** in 1.1, to be decided when coded.
+
+## 18. More uses of the Brain (steps 901 to 918, adopted 18 December 2026)
+
+The owner asked (18 December 2026): *"If you have more uses of the Brain, now is the time."* Proposals P1 to P18 were first given without numbers; the owner answered the same day **"Sve" (all)**, so all are adopted as steps 901 to 918 (the *Steps* table below) and written into [ROADMAP-1.0.md](ROADMAP-1.0.md). Every proposal follows the rules of section 17 (local, permission per thing, log, forget) and the motto *"Learns with you, not for you."*
+
+| # | Idea | What it does | Version (proposal) | Why | Inspired by |
+|---|---|---|---|---|---|
+| P1 | **Resume my project** | Remembers which files, windows and programs belong to a project and opens them together, where you stopped ("Continue: song *Legalize It*") | 1.1 | Uses the snapshots from 697-699 and the Brain graph; saves time every day | Resume (Apple, Mac OS X 10.7, 2011) |
+| P2 | **Music studio memory** | In Gramofon/Talas and the mini DAW (885-888) remembers your templates, favourite samples, effect chains and BPM habits; offers "your usual vocal chain" | 1.1 | The owner produces music; it fits the Produkcija programs without a model | Ableton Live templates (2001) |
+| P3 | **Skill map per program** | Shows what you already know in each program and offers the next feature to learn, with *Show me* (818) | 1.1 | Learning instead of dependence; uses the level per subject from 820 | Khan Academy mastery (2010s) |
+| P4 | **Accessibility memory** | Remembers the font size, contrast, speech speed and pointer size you need, and applies them in every program and on every Neo you move to | 1.1 | Builds on ACCESS (150-154) and on export (896) | Accessibility Wizard (Windows 98, 1998) |
+| P5 | **My words: writing and translation** | Remembers your typos, terms and script (Latin/Cyrillic); Quill and the translator use your choices | 1.1 | Translation and writing get better with your own vocabulary, with no model | OmegaT translation memory (2002); AutoCorrect (Word 6.0, 1993) |
+| P6 | **Household papers and bills** | Recognises recurring bills in your scans and notes (Infostan, EPS, phone) and reminds you before the due date; reads the IPS QR code | 1.1 | Real everyday help; all local, no bank access | Bill reminders (Microsoft Money, 1990s); IPS QR code (National Bank of Serbia, 2020s) |
+| P7 | **Family calendar with slava and birthdays** | One family calendar across profiles (with consent), Orthodox holidays, slava, name days, school schedule | 1.1 | Serbian angle; uses profiles (895) and CalDAV sync (823) | Cozi family organizer (2005) |
+| P8 | **What is normal for my PC** | Learns normal boot time, temperatures and disk speed and tells you when something changes ("the disk got slower since Tuesday") | 1.1 | Fits Caretaker and IOSTAT; no personal data at all | Reliability Monitor (Windows Vista, 2007) |
+| P9 | **Privacy guard** | Watches the access log (section 17) and warns when a program asks unusually (many questions, at night, after an update) | 1.1 | Makes the privacy rules active, not only written | Little Snitch (macOS, 2003) |
+| P10 | **Neo BASIC coach** | Remembers which commands you know and explains errors at your level; offers the next command | 1.1 | All of Neo BASIC is in 1.0; the coach makes it a learning tool for children and adults | Scratch (MIT, 2007) |
+| P11 | **Exam and learning planner** | From the school timetable and the date of a test, plans short reviews (Leitner, 820) day by day | 1.1 | Neo School and the camera/education steps (738-747) | Anki (2006) |
+| P12 | **Find it the way I remember it** | Search by context: "the document I wrote last week while the Kopaonik photos were open"; free sentences in 1.2 | 1.1 (graph), 1.2 (free text) | The graph already knows when and with what you worked | Lifestreams (Yale, 1996); Spotlight (Mac OS X 10.4, 2005) |
+| P13 | **Knowledge links** | Connects your notes with articles in the Knowledge Library (Kiwix, 748-749) and shows "you wrote about this too" | 1.1 | Offline Wikipedia becomes part of your own map | Memex (Vannevar Bush, 1945) |
+| P14 | **Simple mode for older users** | Remembers which steps a person repeats and offers a big, calm "my 5 things" screen; repeats guidance patiently | 1.1 | "OS with a human face" for grandparents too | Assistive Access (Apple, iOS 17, 2023) |
+| P15 | **Games at your level** | Neo games and chess remember your level and adjust difficulty, and after a game show where it could be better | 1.2 | The chess coach philosophy from section 3, in play | Dynamic difficulty (Resident Evil 4, 2005) |
+| P16 | **Voice notes into nodes** | You speak, whisper.cpp writes it down offline, the Brain places it on the board as a note with links | 1.2 | Needs the speech layer (668-672) | whisper.cpp (2022) |
+| P17 | **Faces and places in photos** | Groups photos by place (from EXIF, 1.1) and by face (local model, 1.2), only after explicit permission, never shared | 1.1 places, 1.2 faces | Faces are the most sensitive data: only local, off by default | People album (Apple Photos, 2016) |
+| P18 | **Digital legacy** | You choose a trusted person who can open your Brain export if something happens to you (sealed, with a waiting period) | 1.2 | Your memory should not be lost, nor opened without your will | Legacy Contact (Apple iOS 15.2, 2021); Inactive Account Manager (Google, 2013) |
+
+Coding order: 909 (P9) and 901 (P1) first, then 902, 904, 905, 908 (P2, P4, P5, P8); the 1.2 steps wait for the speech layer (668-672).
+
+### Steps
+
+| Step | Proposal | Version | Estimate |
+|---|---|---|---|
+| 901 | P1 | 1.1 | 1.5 pm |
+| 902 | P2 | 1.1 | 1.5 pm |
+| 903 | P3 | 1.1 | 1 pm |
+| 904 | P4 | 1.1 | 1 pm |
+| 905 | P5 | 1.1 | 1.5 pm |
+| 906 | P6 | 1.1 | 2 pm |
+| 907 | P7 | 1.1 | 1.5 pm |
+| 908 | P8 | 1.1 | 1 pm |
+| 909 | P9 | 1.1 | 1 pm |
+| 910 | P10 | 1.1 | 1.5 pm |
+| 911 | P11 | 1.1 | 1 pm |
+| 912 | P12 | 1.1 + 1.2 | 2.5 pm |
+| 913 | P13 | 1.1 | 1 pm |
+| 914 | P14 | 1.1 | 1.5 pm |
+| 915 | P15 | 1.2 | 1.5 pm |
+| 916 | P16 | 1.2 | 1 pm |
+| 917 | P17 | 1.1 + 1.2 | 3 pm |
+| 918 | P18 | 1.2 | 1.5 pm |
+
+Together **26.5 pm**: 1.1 = **19.5**, 1.2 = **7**. Every step has a pull-down menu item and a Neo DOS command (the DOS / GUI / BASIC rule) and follows the rules of section 17. Descriptions and "Inspired by" are in the table above and in ROADMAP.
