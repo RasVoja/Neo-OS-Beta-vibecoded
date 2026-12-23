@@ -125,6 +125,7 @@ The leitmotiv (official since 29 November 2026): **Ease of look, ease of feel, e
 - *Don't panic. It's only an operating system.* (Douglas Adams)
 - *Retrograde to the Future.* · *Upgraded Nostalgia.* · *Rewind. Evolve. Fast-Forward.* (the Retrofuture sub-line, [docs/RETROFUTURE.md](docs/RETROFUTURE.md))
 - **Retro but future ready.** (adopted 16 December 2026: the classics' look and habits on a base that uses the newest chips when they are there, and works fine without them; advanced hardware plan: [docs/FUTURE-READY.md](docs/FUTURE-READY.md))
+- **The best of open source, with new ideas.** / *Sve najbolje od otvorenog softvera, sa novim idejama.* Short: *Open engine, Neo heart.* / *Otvoren motor, Neo srce.* (adopted 23 December 2026: we ship the best free programs with the Neo face, the Neo connections and new ideas, and send fixes back; [docs/FLOSS-APPS-PROPOSAL.md](docs/FLOSS-APPS-PROPOSAL.md))
 
 ### Three lines for promotion
 

@@ -605,6 +605,37 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4bz. USB sound, testing with notes on a stick, screen pictures by key, Dijana's welcome and log off, calendar, energy, Offline day, spelling, sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
+
+Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). Plug in a FAT32 or exFAT USB stick first: the results and the pictures go there. Plug the board's USB sound (Realtek ALC1220-VB on the WRX80) or any USB headset in as usual. Takes about 25 minutes. **Write your BitLocker recovery key down before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | `USB`, then `SOUND` | A line *USB sound (USB Audio Class, played by Neo: step 689)* for the sound device; `SOUND` names the USB card with UAC 1 or 2, channels, bits and rate; photo of both |
+| 2 | `SOUND TEST`, `SOUND TEST LEFT`, `FRULA` | You hear the chime, then only the left side, then the frula, from the USB sound; if not: `SOUND WHY` and `BOOTLOG usb` (photo) |
+| 3 | `TALAS OPEN samples:rege-ritam-75.wav`, then `TALAS PLAY` | The beat plays through the USB sound |
+| 4 | `TESTER KRENI` (EN `TESTER GO`): P, F with a comment, S, then Q | Task by task with your comment kept; at the end *Written to USB0:tester-results.txt* and *.md*; open the TXT on Windows: one line per task with your note and the total |
+| 5 | `TESTER PASS 3 radi`, `TESTER NOTE 4 nisam stigao`, `TESTER EXPORT` | *Note for 4: ...*; the files on the stick are refreshed |
+| 6 | Press **Win+Shift+P** on the desk | Dijana says where the picture went: *USB0:t/grab-NNN.bmp*; on Windows the BMP opens and shows the desk |
+| 7 | **Win+Shift+R**, wait 10 s, **Win+Shift+R** again | A recording starts, then stops; the frames are on the stick |
+| 8 | `GRAB TO DH0`, Win+Shift+P, `GRAB TO AUTO` | The picture goes to DH0:t/ while set; AUTO goes back to USB0: first |
+| 9 | Restart Neo | At the start Dijana's welcome for two seconds (*Dobar dan! Dijana te čeka.* by the hour); the first window says *Hi! I am Dijana...* with the keys, no more words about the kernel |
+| 10 | Neo menu › *Log off…* (or `ODJAVA`) | *Logging off. See you soon!* with Dijana, then the lock screen; Enter (or your PIN) opens it and Dijana says hello again |
+| 11 | `GOODBYE OFF`, restart, then `GOODBYE ON` | No welcome while off; back when on |
+| 12 | `KALENDAR`, `KALENDAR GODINA`, `PRAZNICI 2027` | This month with today in brackets and holidays starred, working days; the year with working days per month; Orthodox Easter 2027 on 2 May, Labour Day moved to 4 May |
+| 13 | `ENERGIJA`, then `ENERGIJA CENA 9,5` and `ENERGIJA 5` | On the Threadripper: *The processor draws now: NN.N W (AMD RAPL...)* and the cost of a month at your price; photo |
+| 14 | `BEZMREZE ON`, `NTP`, `NOTIFY zdravo`, `BEZMREZE OFF` | NTP waits (*Offline day: the network rests*), NOTIFY keeps quiet; after OFF both work |
+| 15 | Write a text with *neznam* and *predpostavka* (WRITE or a stick file), `PRAVOPIS <file>`, then `PRAVOPIS <file> ISPRAVI` | Both found with the right form; the file corrected, the old one as .old |
+| 16 | A CSV from Excel with `;` and a formula cell `=SUM(B2:B4)` on the stick, `TABLICA usb0:<file>.csv` | The table with the sum to the para; `TABLICA ... SAVE usb0:out.csv` opens in Excel with values |
+| 17 | `BASIC DIM A(3) : A(2) = 5 : MAT PRINT A`, `BASIC BEEP 300, 440` | *0 0 5 0*; a short beep from the USB sound |
+| 18 | A Neo BASIC program on the stick with `DEFine PROCedure`, `REPeat ... EXIT`, `OPEN_NEW #1` and `PRINT #1`; then `BASIC RENUM usb0:<file> 100 10` | It runs and writes its file; RENUM numbers it anew with the GOTOs changed |
+| 19 | `DIR DH0: > usb0:dir.txt`, `DIR DH0: \| GREP s`, `CLIPS` | The list in the file, the filtered lines, the last clips |
+| 20 | `DISC MOUNT <an .iso on the stick>`, `DIR CD0:`, `EJECT` | The disc image as CD0:, its files, then ejected |
+| 21 | Start menu of the installed disk | A new row *Neo, Minimum profile (when a start goes wrong)* |
+| 22 | `STARTUP` | Each start script with *ran, N ms* |
+
+Same as a list: 1) USB sound found; 2) chime, left, frula; 3) Talas on USB; 4) TESTER KRENI to the stick; 5) PASS, NOTE, EXPORT; 6) Win+Shift+P; 7) Win+Shift+R; 8) GRAB TO; 9) welcome at start; 10) Log off; 11) GOODBYE OFF; 12) calendar; 13) energy; 14) Offline day; 15) spelling; 16) sheet; 17) arrays and BEEP; 18) procedures, files, RENUM; 19) > and |, CLIPS; 20) CD0:; 21) Minimum in the start menu; 22) start times.
+
 ## 4by. Page protection, the PC's level, Neo Zen, start-up lines, cleaning, the eggs, Neo BASIC (17 December 2026, steps 497, 498, 500, 501, 503, 401 to 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)
 
 Start the installed Neo updated with the new files. Takes about 15 minutes.

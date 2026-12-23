@@ -9,7 +9,7 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Pravilo | Šta znači |
 | --- | --- |
 | Prvo 1.2, pa 1.3 | Nova funkcija ide u 1.2 dok 1.2 ima mesta. 1.3 nosi ono što 1.2 ne može da primi. |
-| Kad je 1.2 puna | Kad 1.2 pređe **oko 250 č-m** ukupno (koraci sa brojem i dogovorene stavke bez koraka), koliko su koraci sa brojem u 1.1. Danas je 1.2 oko 213,5 č-m (vidi ispod), pa još ima mesta. |
+| Kad je 1.2 puna | Kad 1.2 pređe **oko 250 č-m** ukupno (koraci sa brojem i dogovorene stavke bez koraka), koliko su koraci sa brojem u 1.1. Danas je 1.2 oko 216,75 č-m (vidi ispod), pa još ima mesta. |
 | Igre posle programa | Neo igre su tema verzije 1.3, jer traže da programi iz 1.0 do 1.2 prvo porastu: Neo BASIC, NeoPhoto, Produkcija u Gramofonu, Neo Vodič, Riznica i profili Mozga. |
 | Rastu programi, ne nove aplikacije | Alati za igre žive u programima koji postoje: uređivač u Neo BASIC IDE-u, filter za izgled u NeoPhoto-u, polica u Arkadi. |
 | DOS, GUI i BASIC | Svaka mogućnost igara dostupna je iz Neo DOS-a, iz prozora i iz Neo BASIC-a. |
@@ -26,7 +26,8 @@ Vlasnik je tražio (23. decembar 2026): *„Pripremi plan za 1.3 (rezerviši kor
 | Primene Mozga iz koraka 901 do 918 za 1.2 (otvoren PR #275) | 7 č-m |
 | Stavke koje nisu imale korak, numerisane 23. decembra 2026: 1029 promena jezika uživo, 1030 Neo Studio, 1031 Neo Oživi, 1032 ReactOS kutija, 1033 Lite na telefonima, 1034 izvoz za Android i iOS, 1035 Gecko i Chromium, 1036 stavka za Steam, plus 1037 lični adapter asistenta | 100,75 č-m |
 | BeOS i RISC OS ideje za 1.2: 1065 RISC OS u Arkadi | 1,5 č-m |
-| **1.2 ukupno** | **oko 213,5 č-m**, ispod granice od 250 č-m |
+| Meniji iz Amiga sveta, koraci 950 i 951 (23. decembar 2026, [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md)) | 3,25 č-m |
+| **1.2 ukupno** | **oko 216,75 č-m**, ispod granice od 250 č-m |
 
 Dakle 1.2 je skoro puna. Od sada velika nova funkcija (više od oko 5 č-m) ide u 1.3; male još mogu u 1.2 dok je ispod granice.
 
@@ -107,13 +108,30 @@ Demoi Orbite i Arene 22 već postoje kao koraci 804 i 803 (1.2, naš motor); 970
 
 Stavke koje prelaze iz 1.2 ako se prepuni (Neo Studio 1030, Lite na telefonima 1033, izvoz za Android i iOS 1034) zadržavaju svoje brojeve kad pređu. Warblade Neo (1038) ide ovde kad licenca postoji ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1001 do 1058).
 
+## Tema 3: meniji iz Amiga sveta (koraci 953 do 959)
+
+Vlasnik je 23. decembra 2026. prihvatio korake 950 do 959 (*„Da prihvatam ali 952 ide u 1.0”*): 952 je u 1.0, 950 i 951 u 1.2, a ovih sedam u 1.3. Puni redovi, *Inspired by* i srpski aspekt su u [MENU-AMIGA-RESEARCH.sr.md](MENU-AMIGA-RESEARCH.sr.md), odeljak 5.
+
+| Korak | Šta | Oko |
+| --- | --- | --- |
+| 953 | Meniji sa tastature (Win+desni Alt), taster za običan meni | 0,75 č-m |
+| 954 | Bogatije stavke: podmeniji koji se pune pri otvaranju, programi dodaju stavke, ikone, višestruki izbor, grupe, saveti | 1,5 č-m |
+| 955 | Meniji sa senkom, 1 do 10 px i 1 do 100 %, po profilu Efekata | 1 č-m |
+| 956 | Meniji po meri, izgled: stil po izgledu, razdelnici, kašnjenje, pozadina, animacija, Prefs u dve kolone | 1,5 č-m |
+| 957 | Traka i traka menija se sakriju posle vremena bez upotrebe, vraćaju se na miš ili Win | 1,5 č-m |
+| 958 | Providne trake umesto sakrivanja | 0,75 č-m |
+| 959 | Režim fokusa u programima (Win+Shift+F) | 1 č-m |
+| | **Tema 3 ukupno** | **8 č-m** |
+
 ## Veličina verzije 1.3
 
 | Deo | Oko |
 | --- | --- |
 | Tema 1: alati za igre i prva tura, koraci 924 do 940 | 23,25 č-m |
 | Tema 2: demoi i pune igre, koraci 941 do 949 i 960 do 971 | 67,25 č-m |
-| **1.3 ukupno** | **oko 90,5 č-m** (oko 1,6 % od 1.0); 135,5 do 180,5 č-m ako tri stavke pređu iz 1.2 |
+| Tema 3: meniji iz Amiga sveta, koraci 953 do 959 | 8 č-m |
+| Provera „zadrži ili zameni” za slobodne programe za foto i video, korak 1091 ([ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md), koraci 1080 do 1091; dodato 23. decembra 2026) | 0,25 č-m |
+| **1.3 ukupno** | **oko 98,75 č-m** (oko 1,8 % od 1.0); 143,75 do 188,75 č-m ako tri stavke pređu iz 1.2 |
 
 **Sledeći slobodan korak: 1092** (950 do 959 su u PR-u #280, 972 do 990 u PR-ovima #281 i #282, 991 do 1000 u PR-u #285, 1001 do 1065 u ROADMAP-1.0).
 

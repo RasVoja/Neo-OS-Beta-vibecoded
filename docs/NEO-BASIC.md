@@ -223,14 +223,14 @@ After step 257 ([MORE-IN-EACH.md](MORE-IN-EACH.md)):
 
 | Step | Work |
 | --- | --- |
-| 258 | Language: `DEFine PROCedure`/`FuNction`, `LOCal`, reference parameters and `PAR...` functions, named loops with `EXIT`/`NEXT`, `FOR` ranges, `SELect ON`, slicing with `TO`, short keywords in capitals, integers and `%`, labels; synonyms from NextBASIC and BASIC 65 (B1 to B13) |
+| 258 | Language: `DEFine PROCedure`/`FuNction`, `LOCal`, reference parameters and `PAR...` functions, named loops with `EXIT`/`NEXT`, `FOR` ranges, `SELect ON`, slicing with `TO`, short keywords in capitals, integers and `%`, labels; synonyms from NextBASIC and BASIC 65 (B1 to B13) **First part coded (18 December 2026): `DEFine PROCedure`/`END DEFine` called by name, `REPeat`/`END REPeat`/`EXIT` with names, short keywords; REAL-PC-TEST 4bz.** |
 | 259 | Errors: `WHEN ERRor`, `ERNUM`/`ERLIN`/`REPORT`/`RETRY`/`CONTINUE`, `ERR_xx`, `TRAP`/`RESUME`/`ON ERROR`, `HELP` with Dijana's tip (B14 to B18) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
-| 260 | Files and channels: `OPEN_*`, `FOP_*`, file facts, direct access, default folders, wildcard care, copy family, `CHANNELS`, `FSERVE` through the Neo network disk (B19 to B27) |
+| 260 | Files and channels: `OPEN_*`, `FOP_*`, file facts, direct access, default folders, wildcard care, copy family, `CHANNELS`, `FSERVE` through the Neo network disk (B19 to B27) **First part coded (18 December 2026): `OPEN_IN`, `OPEN_NEW`, `OPEN #n, f$ FOR INPUT\|OUTPUT\|APPEND`, `PRINT #`, `INPUT #`, `EOF(n)`, `CLOSE`; REAL-PC-TEST 4bz.** |
 | 261 | Text and numbers: `PRINT_USING`, `FDEC$` family, `HEX$`/`BIN$`, `INSTR`, `FILL$`, `UPPER$`/`LOWER$`/`TRIM$`/`PAD$` with Serbian rules, date words, `CLOCK`, `ALARM` (B28 to B34) **First part coded (17 December 2026), REAL-PC-TEST 4by.** |
 | 262 | Programs as tasks: own interpreter per program, `EX`/`EW`/`ET`, job commands through Caretaker's rules, `EXTRAS`, extension packs from Treasury, `BUFFER` (B35 to B40) |
-| 263 | Matrices (B41) |
-| 264 | Pictures and sound: sprites with `SPRITE EDIT` in NeoPhoto, layers and tiles, QL screen words, drawing and turtle, `PLAY` through Gramophone (B42 to B46) |
-| 265 | Editor: `ED`, split editor and columns, `RENUM` with references, `AUTO`/`FIND`/`CHANGE`, mode cursor, `ALTKEY`, load family, old listings, dot commands (B47 to B53, B55, B56) |
+| 263 | Matrices (B41) **First part coded (18 December 2026): `DIM A(n)`, `A(i)`, `MAT A = x`, `MAT PRINT A`; REAL-PC-TEST 4bz.** |
+| 264 | Pictures and sound: sprites with `SPRITE EDIT` in NeoPhoto, layers and tiles, QL screen words, drawing and turtle, `PLAY` through Gramophone (B42 to B46) **First part coded (18 December 2026): `BEEP ms, hz` (HD Audio or USB sound); REAL-PC-TEST 4bz.** |
+| 265 | Editor: `ED`, split editor and columns, `RENUM` with references, `AUTO`/`FIND`/`CHANGE`, mode cursor, `ALTKEY`, load family, old listings, dot commands (B47 to B53, B55, B56) **First part coded (18 December 2026): `BASIC RENUM <file> [start] [step]` with GOTO, GOSUB, THEN, RESUME changed; REAL-PC-TEST 4bz.** |
 | 266 | The freeze key in Neo BASIC and Arcade, snapshots; Arcade personalities; Neo School course; `HELP KEYS` (B54, N1 to N4) |
 | 267 | The **ICE Look** and **SymbOS Look** themes ([THEMES.md](THEMES.md)) |
 | 268 | Demo *Neo BASIC* in ICE Look and the video, SR and EN |

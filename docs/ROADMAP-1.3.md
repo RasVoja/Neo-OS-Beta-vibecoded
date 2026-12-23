@@ -9,7 +9,7 @@ The owner asked (23 December 2026): *"Prepare plan for 1.3 (reserve steps)."* Th
 | Rule | What it means |
 | --- | --- |
 | 1.2 first, then 1.3 | A new feature goes to 1.2 while 1.2 still has room. 1.3 holds what 1.2 cannot. |
-| When is 1.2 full | When 1.2 passes **about 250 pm** in all (numbered steps plus agreed items without a step), the size of 1.1's numbered steps. Today 1.2 is about 213.5 pm (see below), so it still has room. |
+| When is 1.2 full | When 1.2 passes **about 250 pm** in all (numbered steps plus agreed items without a step), the size of 1.1's numbered steps. Today 1.2 is about 216.75 pm (see below), so it still has room. |
 | Games after the programs | Neo's own games are the theme of 1.3, because they need the programs of 1.0 to 1.2 to have grown first: Neo BASIC, NeoPhoto, Gramophone's Production, the Neo Guide, Treasury and the Brain profiles. |
 | Grow programs, not new apps | The game tools live in programs that exist: the editor in the Neo BASIC IDE, the restyle filter in NeoPhoto, the shelf in Arcade. |
 | DOS, GUI and BASIC | Every game feature is reachable from Neo DOS, from a window and from Neo BASIC. |
@@ -26,7 +26,8 @@ The owner asked (23 December 2026): *"Prepare plan for 1.3 (reserve steps)."* Th
 | Brain uses of steps 901 to 918 for 1.2 (open PR #275) | 7 pm |
 | Items that had no step, numbered on 23 December 2026: 1029 live language switching, 1030 Neo Studio, 1031 Neo Revive, 1032 ReactOS box, 1033 Lite on phones, 1034 export to Android and iOS, 1035 Gecko and Chromium, 1036 Steam entry, plus 1037 the assistant's personal adapter | 100.75 pm |
 | BeOS and RISC OS ideas for 1.2: 1065 RISC OS in Arcade | 1.5 pm |
-| **1.2 in all** | **about 213.5 pm**, under the 250 pm line |
+| Menus from the Amiga world, steps 950 and 951 (23 December 2026, [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md)) | 3.25 pm |
+| **1.2 in all** | **about 216.75 pm**, under the 250 pm line |
 
 So 1.2 is close to full. From now on a large new feature (more than about 5 pm) goes to 1.3; small ones may still go to 1.2 while it stays under the line.
 
@@ -107,13 +108,30 @@ The demos of Orbit and Arena 22 already exist as steps 804 and 803 (1.2, our own
 
 Items moved from 1.2 if 1.2 overflows (Neo Studio 1030, Lite on phones 1033, export to Android and iOS 1034) keep their numbers when they move. Warblade Neo (1038) belongs here once its licence exists ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1001 to 1058).
 
+## Theme 3: menus from the Amiga world (steps 953 to 959)
+
+The owner accepted steps 950 to 959 on 23 December 2026 (*"Yes, I accept, but 952 goes to 1.0"*): 952 is in 1.0, 950 and 951 in 1.2, and these seven in 1.3. Full rows, *Inspired by* and the Serbian angle are in [MENU-AMIGA-RESEARCH.md](MENU-AMIGA-RESEARCH.md), section 5.
+
+| Step | What | About |
+| --- | --- | --- |
+| 953 | Menus by keyboard (Win+Right Alt), plain-menu bypass key | 0.75 pm |
+| 954 | Richer items: submenus that fill when opened, programs add entries, icons, multi-select, exclusive groups, hints | 1.5 pm |
+| 955 | Shadowed menus, 1 to 10 px and 1 to 100 %, by Effects profile | 1 pm |
+| 956 | Custom menus, the look: style per look, separators, delay, background, animation, Prefs in two columns | 1.5 pm |
+| 957 | Bar and menu bar hide after a time without use, back on mouse-over or Win | 1.5 pm |
+| 958 | See-through bars instead of hiding | 0.75 pm |
+| 959 | Focus mode in programs (Win+Shift+F) | 1 pm |
+| | **Theme 3 in all** | **8 pm** |
+
 ## Size of 1.3
 
 | Part | About |
 | --- | --- |
 | Theme 1: game tools and the first batch, steps 924 to 940 | 23.25 pm |
 | Theme 2: demos and full games, steps 941 to 949 and 960 to 971 | 67.25 pm |
-| **1.3 in all** | **about 90.5 pm** (about 1.6 % of 1.0); 135.5 to 180.5 pm if the three items move from 1.2 |
+| Theme 3: menus from the Amiga world, steps 953 to 959 | 8 pm |
+| Check "keep or replace" for the free photo and video programs, step 1091 ([ROADMAP-1.0.md](ROADMAP-1.0.md), steps 1080 to 1091; added 23 December 2026) | 0.25 pm |
+| **1.3 in all** | **about 98.75 pm** (about 1.8 % of 1.0); 143.75 to 188.75 pm if the three items move from 1.2 |
 
 **Next free step number: 1092** (950 to 959 are in PR #280, 972 to 990 in PRs #281 and #282, 991 to 1000 in PR #285, 1001 to 1065 in ROADMAP-1.0).
 

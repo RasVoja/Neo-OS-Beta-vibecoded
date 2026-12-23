@@ -2,6 +2,8 @@
 
 [English](NETWORK-DATA.md) · **Srpski** · Plan, 28. novembar 2026.
 
+> **Moto (vlasnik, 23. decembar 2026): *Internet sa LAN-a, Wi-Fi-ja ili telefona. Budi svuda, svim sredstvima koja imaš.*** (EN: *Internet from LAN, Wi-Fi or phone. Be everywhere, by any means available.*) Što više nativne podrške za LAN i Wi-Fi (koraci 625, 626, 650, 651) i internet sa telefona više generacija Androida, iOS-a i Sailfish OS-a USB kablom ili Bluetooth-om (koraci 972 do 975, verzija 1.2; Wi-Fi hotspot telefona radi kao svaka Wi-Fi mreža). Detalji u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md).
+
 NBPOS se prema mreži, tipovima fajlova i uređajima ponaša kao AmigaOS: sistem ih poznaje, pa ih svaki program dobija besplatno. Ova strana navodi ugrađene mrežne servise, način na koji se drajveri podižu i šta NBPOS nudi za kućne mreže i baze podataka, uz pošten komentar koliko koja stvar koristi korisniku.
 
 Sve ovde je **[lite]** (ili **[gotovo]** gde tako piše) i radi na običnim x86_64 i ARM računarima. Ništa ne traži Neo hardver. Prve verzije mrežnih servisa rade u **Linux boxu** (domen Aplikacije), a kasnije prelaze u izvorne Neo komponente; licence se ponovo proveravaju pre spajanja koda, a programi pod GPL-2.0-only, AGPL ili drugim licencama isporučuju se kao zasebni programi, nikad spojeni sa kodom NBPOS-a (koji je GPLv3 ili novija).
