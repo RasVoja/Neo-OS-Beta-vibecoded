@@ -1920,6 +1920,9 @@ fn temp_box_at() -> Rect {
 }
 static TEMP_CLICKED: AtomicBool = AtomicBool::new(false);
 static CLOCK_CLICKED: AtomicBool = AtomicBool::new(false);
+/// Neo DOS's X was clicked: it went to the Bar, and Dijana says why (the
+/// S-172 test, 23 December 2026: "X does not close, it minimises").
+static DOS_X_CLICKED: AtomicBool = AtomicBool::new(false);
 
 /// The language button's word: S·E (both), ENG, SRP, СРП.
 fn lang_short(l: u64) -> &'static str {
@@ -4428,8 +4431,49 @@ const HELP_TIPS: [(&str, &str); 5] = [
 ];
 static HELP_SAID: AtomicU64 = AtomicU64::new(0);
 
+/// The most a speech bubble takes (its area to draw again): the bubble
+/// itself is as wide as its text and wraps long lines, so nothing runs past
+/// its edge (the S-172 test, 23 December 2026: "bre" and "Uf, vruće mi je"
+/// went out of it). Its right edge and bottom stay where they were.
+const BUBBLE_MAX_W: i32 = 480;
+const BUBBLE_MAX_H: i32 = 12 + 12 + 4 * BUBBLE_LINE_H;
+const BUBBLE_LINE_H: i32 = 18;
 fn bubble_at() -> Rect {
-    (dog_x_at() - 200, dog_y_at() - 62, 316, 62)
+    (dog_x_at() + 116 - BUBBLE_MAX_W, dog_y_at() - BUBBLE_MAX_H, BUBBLE_MAX_W, BUBBLE_MAX_H)
+}
+
+/// `text` broken at spaces into lines of at most `max` characters (a word
+/// longer than that gets a line of its own); at most `room` lines go into
+/// `out`, the count is returned.
+fn wrap<'a>(text: &'a str, max: usize, out: &mut [&'a str], room: usize) -> usize {
+    let mut n = 0;
+    let mut rest = text.trim();
+    while !rest.is_empty() && n < room.min(out.len()) {
+        if rest.chars().count() <= max {
+            out[n] = rest;
+            return n + 1;
+        }
+        // The last space within `max` characters, or the first after.
+        let mut cut = None;
+        for (count, (i, c)) in rest.char_indices().enumerate() {
+            if c == ' ' {
+                if count <= max || cut.is_none() {
+                    cut = Some(i);
+                }
+                if count > max {
+                    break;
+                }
+            }
+        }
+        let Some(i) = cut else {
+            out[n] = rest;
+            return n + 1;
+        };
+        out[n] = &rest[..i];
+        n += 1;
+        rest = rest[i..].trim_start();
+    }
+    n
 }
 /// How close the pointer comes before she sniffs at it.
 const SNIFF_REACH: i32 = 48;
@@ -4624,8 +4668,36 @@ impl Dijana {
         let off = neo_gfx::dijana_roots::OFFSET;
         srbija::dijana_over(s, (dog_x_at(), y), off[self.frame % off.len()]);
         if let Some((sr, en)) = self.says {
-            let (bx, by, bw, bh) = bubble_at();
-            let body = bh - 12;
+            let (mx, my, mw, mh) = bubble_at();
+            let max = ((mw - 20) / 8) as usize;
+            let one = lang::one(sr, en);
+            // Up to four lines: one language wrapped, or Serbian (ink) over
+            // English (muted), two lines each.
+            let mut lines: [(&str, bool); 4] = [("", false); 4];
+            let mut n = 0;
+            let mut part = [""; 4];
+            match &one {
+                Some(t) => {
+                    let k = wrap(t.as_str(), max, &mut part, 4);
+                    for &l in &part[..k] {
+                        lines[n] = (l, false);
+                        n += 1;
+                    }
+                }
+                None => {
+                    for (text, muted) in [(sr, false), (en, true)] {
+                        let k = wrap(text, max, &mut part, 2);
+                        for &l in &part[..k] {
+                            lines[n] = (l, muted);
+                            n += 1;
+                        }
+                    }
+                }
+            }
+            let widest = lines[..n].iter().map(|(l, _)| l.chars().count() as i32).max().unwrap_or(0);
+            let bw = (widest * 8 + 20).clamp(140, mw);
+            let body = n as i32 * BUBBLE_LINE_H + 12;
+            let (bx, by) = (mx + mw - bw, my + mh - body - 12);
             s.rect(bx, by, bw, body, pal().page);
             s.frame(bx, by, bw, body, pal().ink);
             // The tail points down to her head.
@@ -4634,14 +4706,9 @@ impl Dijana {
                 s.put(bx + bw - 60 + d, by + body - 1 + d, pal().ink);
                 s.put(bx + bw - 48, by + body - 1 + d, pal().ink);
             }
-            match lang::one(sr, en) {
-                Some(one) => {
-                    s.text(bx + 10, by + 16, one.as_str(), 1, pal().ink);
-                }
-                None => {
-                    s.text(bx + 10, by + 6, sr, 1, pal().ink);
-                    s.text(bx + 10, by + 26, en, 1, pal().muted);
-                }
+            for (k, (l, muted)) in lines[..n].iter().enumerate() {
+                let ink = if *muted { pal().muted } else { pal().ink };
+                s.text(bx + 10, by + 6 + k as i32 * BUBBLE_LINE_H, l, 1, ink);
             }
         }
     }
@@ -5495,6 +5562,7 @@ impl Desk {
         // puts it on the Bar, and the Neo menu brings it back (the owner's
         // report, 30.11.2026).
         if Some(i) == self.neodos() {
+            DOS_X_CLICKED.store(true, Ordering::Relaxed);
             return Some(self.minimize(i));
         }
         match w.content {
@@ -6707,6 +6775,14 @@ fn neo_main() -> i64 {
                         if let Some(r) = show_caretaker(&mut desk, 2) {
                             add(r);
                         }
+                    }
+                    if DOS_X_CLICKED.swap(false, Ordering::Relaxed) {
+                        dog.say(
+                            "Neo DOS ostaje uključen (on je ljuska sistema): sklonjen je na Traku, klik na njegovo dugme ga vraća.",
+                            "Neo DOS stays on (it is the system's shell): it went to the Bar, a click on its button brings it back.",
+                        );
+                        dog.wake();
+                        add(union(dog_at(), bubble_at()));
                     }
                     if CLOCK_CLICKED.swap(false, Ordering::Relaxed) {
                         let (sr, en) = date_words(neo_rt::clock());

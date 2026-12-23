@@ -605,6 +605,25 @@ Bring a USB stick formatted in Windows (FAT32 or exFAT, nothing on it you need; 
 
 Same as a list: 1) a stick plugged in shows as USB0:; 2) DIR and TYPE on it; 3) COPY to a new folder, clean on Windows; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT and pull out; 7) MOUNT shows disks, DH1: and the NVMe queues (photo); 8) copy a file from the Windows partition; 9) NET on an Intel chip; 10) GFX EDID; 11) Help › Neo Kit; 12) KIT; 13) the Meter's VRAM, DISK and lightning; 14) Neo › Disks and sticks.
 
+## 4ca. Fixes from the S-172 test (23 December 2026)
+
+**First check which Neo is on the disk.** In the test photos About says *test build 2026-12-17, d182127*: that is a build from before S-172, so the USB sound (step 689) and Dijana's welcome (step 899) have not reached your disk yet, and list 4bz has not been tried. Update Neo with the new files (`INSTALL UPDATE`, or Neo menu › *Update Neo from a flash stick*), then this list. **Write your BitLocker recovery key down before the test.** Takes about 10 minutes.
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › *About* | *test build* with this ISO's date and code, not *2026-12-17, d182127*; photo |
+| 2 | Left Alt + Shift, then let go of both | the layout on the Bar changes when you let go (no longer as soon as you press) |
+| 3 | Shift + left Alt + right Alt, hold 2 seconds, let go | a warm restart; the keyboard layout stays the same (before, Shift+Alt+Alt changed the layout) |
+| 4 | Ctrl+Alt+Del (the Del above the arrows), hold 2 seconds, let go | Neo saves the state and restarts; a short press does nothing on purpose (step 697); if not: `BOOTLOG keys`, photo |
+| 5 | Look at the Meter, row DISK | used / total for the Neo partition: the total is the partition's size (about 230 GB on your disk), no longer 458.8/685.1 |
+| 6 | Click X on Neo DOS | Neo DOS goes to the Bar and Dijana says why it stays on (it is the system's shell); a click on its button on the Bar brings it back |
+| 7 | The *Ја волим Србију* look, then Neo Silver; and language ENG | Dijana's sentence *…на ћирилици, бре.* is whole inside the bubble; the bubble is as wide as its text, longer sentences take two lines |
+| 8 | Two quick clicks on **Neo DOS's button on the Bar at the bottom** (not inside the window) | the window comes to the front and fills the desk; two clicks again put it back |
+| 9 | At the top *View › Language* | the language changes (the item is in the *View* menu, once called Look) |
+| 10 | Drag Neo DOS by its title bar to the left edge of the screen and let go | the window takes the left half; if it covers the whole screen again and goes past it, Win+Shift+P (picture to the stick) and `BOOTLOG` |
+
+Same as a list: 1) About shows the new build; 2) Alt+Shift changes the layout on letting go; 3) Shift+Alt+Alt held 2 s restarts without changing the layout; 4) Ctrl+Alt+Del held 2 s; 5) DISK shows the Neo partition; 6) X on Neo DOS and Dijana's explanation; 7) the whole text in the bubble; 8) double click on the Bar button; 9) View › Language; 10) a window at the left edge takes half.
+
 ## 4bz. USB sound, testing with notes on a stick, screen pictures by key, Dijana's welcome and log off, calendar, energy, Offline day, spelling, sheet, Neo BASIC (18 December 2026, steps 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 
 Start the installed Neo updated with the new files (INSTALL UPDATE, or Neo menu › Update Neo from a flash stick). Plug in a FAT32 or exFAT USB stick first: the results and the pictures go there. Plug the board's USB sound (Realtek ALC1220-VB on the WRX80) or any USB headset in as usual. Takes about 25 minutes. **Write your BitLocker recovery key down before the test.**

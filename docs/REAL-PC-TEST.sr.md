@@ -605,6 +605,25 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4ca. Popravke iz testa S-172 (23. decembar 2026)
+
+**Prvo proveri koji Neo je na disku.** Na slikama iz testa O sistemu kaže *test build 2026-12-17, d182127*: to je build pre S-172, pa USB zvuk (korak 689) i Dijanina dobrodošlica (korak 899) još nisu stigli na tvoj disk, a lista 4bz još nije probana. Osveži Neo novim fajlovima (`INSTALL UPDATE` ili Neo meni › *Osveži Neo sa fleša*), pa ova lista. **Zapiši BitLocker ključ za oporavak pre testa.** Traje oko 10 minuta.
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › *O sistemu* | *test build* sa datumom i kodom ovog ISO-a, ne *2026-12-17, d182127*; slika |
+| 2 | Levi Alt + Shift, pa pusti oba | raspored na Traci se menja kad pustiš tastere (ne više čim ih pritisneš) |
+| 3 | Shift + levi Alt + desni Alt, drži 2 sekunde, pa pusti | topli restart; raspored tastature ostaje isti (ranije je Shift+Alt+Alt menjao raspored) |
+| 4 | Ctrl+Alt+Del (Del iznad strelica), drži 2 sekunde, pa pusti | Neo snima stanje i restartuje se; kratak pritisak namerno ne radi ništa (korak 697); ako ne: `BOOTLOG keys`, slika |
+| 5 | Pogledaj Merač, red DISK | zauzeto / ukupno za Neo particiju: ukupno je veličina particije (oko 230 GB na tvom disku), ne više 458.8/685.1 |
+| 6 | Klik na X na Neo DOS-u | Neo DOS ide na Traku i Dijana kaže zašto ostaje uključen (on je ljuska sistema); klik na njegovo dugme na Traci ga vraća |
+| 7 | Izgled *Ја волим Србију*, pa Neo Silver; i jezik ENG | Dijanina rečenica *…на ћирилици, бре.* je cela u balončiću; balončić je širok koliko tekst, a duže rečenice idu u dva reda |
+| 8 | Dva brza klika na **dugme Neo DOS-a na Traci dole** (ne u prozor) | prozor dođe napred i raširi se preko radne površine; opet dva klika ga vraćaju |
+| 9 | Gore *Prikaz › Jezik* | jezik se menja (stavka je u meniju *Prikaz*, ranije zvanom Izgled) |
+| 10 | Povuci Neo DOS za naslovnu traku do leve ivice ekrana i pusti | prozor zauzme levu polovinu; ako opet pokrije ceo ekran i ode izvan njega, Win+Shift+P (slika na stik) i `BOOTLOG` |
+
+Isto kao lista: 1) O sistemu pokazuje novi build; 2) Alt+Shift menja raspored kad pustiš; 3) Shift+Alt+Alt držan 2 s restartuje bez promene rasporeda; 4) Ctrl+Alt+Del držan 2 s; 5) DISK pokazuje Neo particiju; 6) X na Neo DOS-u i Dijanino objašnjenje; 7) ceo tekst u balončiću; 8) dupli klik na dugme na Traci; 9) Prikaz › Jezik; 10) prozor na levoj ivici zauzme polovinu.
+
 ## 4bz. USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom, Dijanina dobrodošlica i odjava, kalendar, energija, Dan bez mreže, pravopis, tablica, Neo BASIC (18. decembar 2026, koraci 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
 
 Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo uključi USB stik FAT32 ili exFAT: tamo idu rezultati i slike. USB zvuk ploče (Realtek ALC1220-VB na WRX80) ili bilo koje USB slušalice neka budu uključeni kao inače. Traje oko 25 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**
