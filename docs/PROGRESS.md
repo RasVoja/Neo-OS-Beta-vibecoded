@@ -4227,9 +4227,41 @@ Merged in one branch from the twelve patches of 18 December (`git am`, in order,
 
 - Done and removed from the open roadmap: 258 and 259 in full; 260 files, channels, folders, wildcards, copy family, `GET`/`PUT`; 261 text and number functions, `PRINT_USING`, date words; 235 seconds per line.
 - Still open: `FSERVE` (waits for the Neo network disk, step 243); `CLOCK` and `ALARM` (wait for the desk's timers); 262 (programs as tasks), 263 (matrices), 264 (pictures and sound), 265 (editor), 266 (freeze key), 268 (demo), 269 (SymbOS ideas); 235 start later and history.
+- Merged with round 6 (PR #278, 23 December 2026): round 6 had its own smaller Neo BASIC for 258, 260 and 235. This branch's interpreter stays; from round 6 it takes `BEEP ms[, hz]` (264), `MAT PRINT` and `MAT a = x` (263, first part; two sizes too), `BASIC RENUM` (265), and round 6's own tests (procedures, named loops, channels, BEEP, RENUM, MAT), now 31 host tests. Round 6's channel calls in `Host` (`open`, `write`, `read_line(ch)`, `close`) are dropped: channels live in the interpreter over `Host::file_*`. Step 235 keeps both: seconds per line (this branch) and time per start script (round 6). The hours of 258, 260 and 235 are counted in both sections; the owner may take round 6's 258 80, 260 70 and 235 20 h off.
+- Also fixed: the kernel's "Boot time: the desk and Neo DOS start" line is printed just before Neo DOS starts; printed after, it could land inside the `BOOT:>` prompt on another processor and break the boot test's USB typing check.
 - The size estimate for the 258 to 269 group (19 pm) is not yet reduced; it needs a re-estimate by the owner.
-- Tested: 27 host tests in `user/neo-basic` pass (`cargo test --target x86_64-unknown-linux-gnu`). Boot tests were run in the patch session (QEMU without KVM): `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
+- Tested: 31 host tests in `user/neo-basic` pass (`cargo test --target x86_64-unknown-linux-gnu`). Boot tests were run in the patch session (QEMU without KVM): `test-boot-x86_64.sh`, `test-boot-aarch64.sh`, `test-usb-x86_64.sh`. Real PC: not tried.
 
+
+## Round 6 of 18 December 2026: USB sound, testing with notes, screen pictures by key, Dijana's welcome and log off, calendar, energy, Neo BASIC (20 steps)
+
+| Step | What | Where |
+| --- | --- | --- |
+| 689 | USB sound: USB Audio Class 1 and 2 descriptors, `SET_INTERFACE`, the sample rate, unmute; an isochronous OUT endpoint on xHCI (Configure Endpoint, Isoch TRBs, a ring of 256 slots); SOUND, SOUND TEST, FRULA, BEEP and Talas fall back to it when there is no HD Audio output. Tested on QEMU's usb-audio (UAC 1); UAC 2 and high speed wait for the WRX80 | `fortress/src/usbaudio.rs`, `fortress/src/usb.rs`, `fortress/src/hda.rs` |
+| 691 | Second part: `TESTER GO` (SR `KRENI`) task by task with a comment, `NOTE`, notes in the Markdown and in a TXT for Windows, `EXPORT` to USB0: (DH0: without a stick) | `user/neodos/src/tester.rs` |
+| 898 | Win+Shift+P a picture (24-bit BMP), Win+Shift+R a recording; `GRAB TO TEMP|DH0|USB0|AUTO` (ENVARC:grabto), `GRAB BMP`; Dijana tells where | `fortress/src/grab.rs`, `fortress/src/input.rs`, `user/display/src/main.rs` |
+| 899 | Dijana's welcome at the desk's start and after the lock, by the hour; the first window's new text | `user/display/src/main.rs`, `user/neodos/src/main.rs` |
+| 900 | `LOGOFF` (SR `ODJAVA`), Neo menu › Log off: the log off screen, then the lock | same |
+| 274 | `>`, `>>`, `> NIL:`, pipes `a | b | c` through `PIPE:` (RAM:t/pipe), `GREP` after a pipe | `user/neodos/src/redirect.rs` |
+| 218 | `CLIPS` (SR `ISECCI`): the last twelve clips, `PIN`, `UNPIN`, `CLEAR`, a clip back by number | `fortress/src/clip.rs`, `user/neodos/src/clip.rs` |
+| 215 | `DISC MOUNT <image>` as `CD0:` (DIR, TYPE, COPY inside), `EJECT` | `user/neodos/src/disc.rs` |
+| 578 | `CALENDAR` (SR `KALENDAR`): day, week, month, year; Serbia's holidays with the Sunday rule and the Orthodox Easter (1900 to 2099), working days | `user/neodos/src/calendar.rs` |
+| 579 | `ENERGY` (SR `ENERGIJA`): watts from the package energy counter (AMD RAPL, Intel RAPL by model; kernel call 46), the cost of a month at `ENERGY PRICE` | `fortress/src/energy.rs`, `user/neodos/src/energy.rs` |
+| 577 | `OFFLINE` (SR `BEZMREZE`): ON, OFF or hours; NTP, PING, TRACE, NSLOOKUP wait, NOTIFY keeps quiet, no on-network script | `user/neodos/src/offline.rs` |
+| 759 | `SPELL` (SR `PRAVOPIS`): common mistakes in Serbian (both scripts) and English, `FIX` keeps the old file | `user/neodos/src/spell.rs` |
+| 761 | `SHEET` (SR `TABLICA`): CSV with `;` or `,`, decimal comma, formulas with cells, `SUM`/`ZBIR`, `AVG`, `MIN`, `MAX`, `COUNT`, amounts to the para, `SAVE` | `user/neodos/src/sheet.rs` |
+| 258 | Neo BASIC: `DEFine PROCedure`/`END DEFine`, called by name; `REPeat name`/`END REPeat`/`EXIT name`; QL short keywords | `user/neo-basic/src/lib.rs` |
+| 263 | Neo BASIC: `DIM`, array elements, `MAT A = x`, `MAT PRINT` | same |
+| 260 | Neo BASIC: `OPEN_IN`, `OPEN_NEW`, `OPEN … FOR INPUT|OUTPUT|APPEND`, `PRINT #`, `INPUT #`, `EOF`, `CLOSE` | same, `user/neodos/src/basic.rs` |
+| 264 | Neo BASIC: `BEEP ms, hz` | same |
+| 265 | `BASIC RENUM <file> [start] [step]` | same |
+| 503 | The rest: *Neo, Minimum profile* in the installed disk's start menu | `loader/src/main.rs` |
+| 235 | The rest: STARTUP shows how long each start script took | `user/neodos/src/main.rs` |
+
+- Fixed on the way: the stack of Neo DOS was too small for RENUM next to a Neo BASIC machine (the line splitter no longer builds one); the tester's task list on the ISO was still the one of S-165 (now the 22 tasks of 4bz).
+- Not done: USB sound recording and the volume mixer, UAC 2 tested only by code; the welcome as a real login with profiles (1.1); `SELect ON`, `LOCal`, functions with parameters, `PRINT_USING`; the Meter's energy page and the Eco profile; Hunspell dictionaries; the Sheet view as a window; the Paper look.
+- Tested in QEMU: boot test (redirection, pipes, CLIPS, CD0:, USB sound into a WAV file, TESTER GO with notes and TXT, Win+Shift+P to a BMP, GRAB TO and BMP, welcome and LOGOFF, CALENDAR, ENERGY without a counter, OFFLINE, SPELL FIX, SHEET, BASIC arrays, channels and RENUM). Host tests: neo-basic (procedures, loops, arrays, channels, BEEP, RENUM). Real PC: [REAL-PC-TEST.md](REAL-PC-TEST.md) 4bz.
+- About 1 280 h (689 260, 691 50, 898 70, 899 40, 900 30, 274 90, 218 50, 215 60, 578 70, 579 60, 577 40, 759 50, 761 90, 258 80, 263 40, 260 70, 264 20, 265 40, 503 10, 235 20, menus and docs 40).
 ## Plan for version 1.3 and reserved steps (23 December 2026, steps 924 to 949 and 960 to 971, docs only)
 
 The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used on main or in an open pull request was 923 (PR #276), so 1.3 starts at 924.
@@ -4247,3 +4279,18 @@ The owner asked: *"Prepare plan for 1.3 (reserve steps)."* The highest step used
 - Rule written down: 1.2 counts as full at about 250 pm; today it is about 175 to 245 pm.
 - No game key or shortcut on Z or Y.
 - Next free step number: 972.
+
+## Internet from the phone for 1.2 (23 December 2026, docs only, steps 972 to 975)
+
+The owner asked: *"Put support for internet from the phone into 1.2: tethering or by cable, 4G and 5G from the phone"*, with the motto *"Internet from LAN, Wi-Fi or phone. Be everywhere, by any means available."* (maximum native LAN and Wi-Fi, phones of several generations of Android, iOS and Sailfish OS). Nothing coded; details, Inspired by and the Serbian angle in [ROADMAP-1.0.md](ROADMAP-1.0.md), section *Version 1.2: internet from the phone*.
+
+| Step | What | Version | About |
+| --- | --- | --- | --- |
+| 972 | Android by USB cable: native RNDIS, CDC NCM and CDC ECM driver, Phone (USB) in the Wi-Fi box, metered network, data counter, `NET PHONE` | 1.2 | 0.75 pm |
+| 973 | iPhone and iPad by USB cable (Apple USB Ethernet, *Trust this computer*) | 1.2 | 0.5 pm |
+| 974 | Sailfish OS phones (RNDIS, hotspot or Bluetooth) | 1.2 | 0.25 pm |
+| 975 | Internet over Bluetooth PAN (BNEP, PANU), DUN for old phones | 1.2 | 0.25 pm |
+
+- Not added again: 625, 626, 650, 651 (LAN and Wi-Fi), 627, 628 (Bluetooth), 719 (4G and 5G modems without a phone), 720, 729, 730 (phone files and KDE Connect). The phone's Wi-Fi hotspot needs no step.
+- 1.2 grows by 1.75 pm: about 170.25 to 235.25 pm on main, about 180 to 250 pm with the open PRs #275 and #280. Motto added to the network section of the ROADMAP and to NETWORK-DATA (SR and EN).
+- Next free step number: 976.

@@ -582,7 +582,7 @@ grabdisk=$(mktemp)
 cp "$disk" "$grabdisk"
 diskfile="$grabdisk"
 diskopt="cache=writethrough"
-input='grab\rrecord 2 5\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
+input='grab temp\rrecord 2 5 temp\rwait 3\rrecord\rdir temp:\rtemp\rtemp clean\rtemp\rgrab dh0\rt:\rassign\rtemphours\rtemphours 2\rendcli\r'
 boot "neo.shell"
 input=""
 diskfile="$saved_disk"
@@ -1564,11 +1564,11 @@ expect "^  Hard reset (full PC reset through the BIOS)  (RESTART FULL, Shift+Shi
 expect "^  RAD: in memory (experiment)"
 expect "^  System sound: -  (SETENV SAVE zvuk on|off) \[Prefs\]"
 expect "^Tester's desk"
-expect "^  This ISO's test tasks: 13 (TESTER TASKS)"
-expect "^  1. \[-\] Press Ctrl+Alt+Del briefly"
+expect "^  This ISO's test tasks: 22 (TESTER TASKS)"
+expect "^  1. \[-\] USB, then SOUND"
 expect "^Task 2: Failed"
 expect "^Written to DH0:tester-results.md"
-expect "^| 1 | Press Ctrl+Alt+Del briefly and let go | .* | Passed |"
+expect "^| 1 | USB, then SOUND | .* | Passed |"
 
 # Step 146: sound. An HD Audio controller with QEMU's output codec; the
 # kernel finds the way out (pin, converter), SOUND shows it, SOUND TEST
@@ -2424,7 +2424,7 @@ input=""
 expect "^The Minimum profile for this start (boot menu): effects off, every part at Minimum."
 expect "^Cleaning (nothing is removed before CLEAN DO):"
 expect "^READY"
-expect "^Plan: 2.9% fulfilled"
+expect "^Plan: 3.1% fulfilled"
 expect "^Motion \"echo odobreno\": for 7, against 0. Approved!"
 expect "^odobreno"
 expect "^54365"
@@ -2862,6 +2862,237 @@ expect "^  High contrast  *on"
 expect "^  Pointer size  *3x"
 expect "^Look: Neo Silver"
 expect "^  Win+Tab  *the next window"
+
+# Round 6 (steps 274, 218, 215, 689, 691, 898, 899, 900, 578, 579, 263,
+# 260, 264, 265, 759, 761, 577).
+
+# Steps 274, 218, 215 (round 6): an image mounted as CD0:; >, >>, NIL:
+# and | for every command; Clips, the clipboard's history.
+fresh_disk
+input='samples make
+disc image dh0:samples/ to dh0:s.iso label=Semplovi
+disc mount dh0:s.iso
+dir cd0:
+copy cd0:rege-ritam-75.wav to ram:
+eject
+echo prvi red > ram:a.txt
+ver >> ram:a.txt
+type ram:a.txt
+endcli
+'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "CD0: exit status $status, expected 33"
+expect '^CD0: is "SEMPLOVI" (dh0:s.iso)'
+expect "^  rege-ritam-75.wav  *307244 bytes"
+expect "^cd0:rege-ritam-75.wav copied to ram:rege-ritam-75.wav (307244 bytes)"
+expect "^CD0: ejected (dh0:s.iso)."
+expect "^prvi red$"
+expect "^Neo DOS 0"
+input='ver > nil:
+dir dh0:samples/ | grep rege
+dir dh0:samples/ | sort | head 2
+clip prvi
+clip drugi
+clips
+clips 2
+clips pin 1
+clip
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "pipes and Clips: exit status $status, expected 33"
+expect "^  samples/rege-ritam-75.wav"
+expect "^   1  drugi "
+expect "^   2  prvi "
+expect "^Clip 2 is in the clipboard again"
+expect "^Clipboard (4 bytes):"
+
+
+# Step 689: USB sound. QEMU's usb-audio (UAC 1, full speed, 48 kHz
+# stereo) on the xHCI controller, written to a WAV file: SOUND names it,
+# SOUND TEST and SOUND TEST LEFT play through it.
+wav=$(mktemp -u).wav
+# Only where this QEMU has the usb-audio device.
+if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-audio"'; then
+extra="-device qemu-xhci,id=xhci -device usb-audio,audiodev=snd0,bus=xhci.0 -audiodev wav,id=snd0,path=$wav"
+input='usb
+sound
+sound test
+sound test left
+endcli
+'
+boot "neo.shell"
+input=""
+extra=""
+[ "$status" -eq 33 ] || fail "USB sound: exit status $status, expected 33"
+expect "USB sound ready: UAC 1, 2 channels, 16 bits, 48000 Hz, every 1000 us"
+expect "^Sound: USB card on port [0-9.]* (46f4:0002), UAC 1, 2 channels, 16 bits, 48000 Hz"
+expect "^Played Neo's chime: A, then E (0.6 s). (USB sound)"
+size=$(stat -c %s "$wav" 2>/dev/null || echo 0)
+echo "USB sound WAV: $size bytes"
+python3 - "$wav" <<'PY' || fail "USB sound: the WAV file holds no chime"
+import sys, wave, struct
+w = wave.open(sys.argv[1])
+data = w.readframes(w.getnframes())
+s = struct.unpack("<%dh" % (len(data) // 2), data)
+loud = sum(1 for v in s if abs(v) > 1000)
+print("frames", w.getnframes(), "loud samples", loud)
+sys.exit(0 if loud > 10000 else 1)
+PY
+rm -f "$wav"
+fi
+
+
+# Step 691, second part: TESTER GO (task by task, a key and a comment),
+# notes, and the results as TXT and MD.
+fresh_disk
+input='tester go
+p
+radi lepo
+n
+
+k
+tester note 3 nisam stigao
+type dh0:tester-results.txt
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "TESTER GO: exit status $status, expected 33"
+expect "^Task 1/[0-9]*  \[-\]"
+expect "^Note for 1: radi lepo"
+expect "^Task 2: Failed"
+expect "^Written to DH0:tester-results.txt"
+expect "^Written to DH0:tester-results.md"
+expect "^Note for 3: nisam stigao"
+expect "^1. \[Passed\] "
+expect "^   Note: radi lepo"
+expect "^Total: 1 passed, 1 failed, 0 skipped"
+
+
+# Step 898: Win+Shift+P takes a picture of the screen as BMP where GRAB TO
+# says (the first of USB0:, DH0:, TEMP: by itself); GRAB TO keeps it.
+fresh_disk
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 '{sleep 3}{sendkey meta_l-shift-p}{sleep 3}grab to temp\r{sleep 1}grab bmp\r{sleep 2}dir dh0:t/\r{sleep 1}endcli\r' &
+boot "neo.shell"
+extra=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "grab key: exit status $status, expected 33"
+expect "Screen grab key: picture (DH0:t/, number 1)."
+expect "^Screen pictures go to TEMP:."
+expect "^The screen is in TEMP:grab-002.bmp"
+expect "t/grab-001.bmp  *[0-9]* bytes"
+
+# Steps 899 and 900: Dijana's welcome (GOODBYE TEST WELCOME, and at the
+# start), the log off screen and LOGOFF (the lock comes after it).
+fresh_disk
+input='goodbye test welcome
+goodbye test logoff
+logoff
+
+lock state
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "LOGOFF: exit status $status, expected 33"
+expect "^Dijana's welcome on the desk for two seconds."
+expect "^The log off screen on the desk for two seconds."
+expect "^Logged off. Programs and files stay"
+
+# Step 578: CALENDAR (Serbian holidays, the Orthodox Easter, the zoom),
+# step 579: ENERGY (no counter in QEMU), step 263: DIM and MAT in Neo BASIC.
+fresh_disk
+input='calendar 2026-04
+praznici 2029
+kalendar year 2027
+energy
+energija cena 9,5
+basic DIM A(3) : A(2) = 5 : MAT PRINT A
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "CALENDAR: exit status $status, expected 33"
+expect "^April 2026"
+expect "^  \* 10. Good Friday (Orthodox)"
+expect "^  \* 12. Easter (Orthodox)"
+expect "^  \* 13. Easter Monday (Orthodox)"
+expect "^Working days: 20"
+expect "^  2029-11-12 Monday      Armistice Day (World War I) (day off: the holiday fell on a Sunday)"
+expect "^  May        19 working  1\*  2\*  3\*  4\*$"
+expect "^ENERGY: no energy counter: "
+expect "^Saved energyprice=9,5 to ENVARC:"
+expect "^0 0 5 0"
+
+# Steps 260, 264, 265: Neo BASIC channels (OPEN_NEW, PRINT #, CLOSE), BEEP
+# with no sound card, RENUM with the jumps changed.
+fresh_disk
+input='basic OPEN_NEW #1, "DH0:p.bas" : PRINT #1; "20 GOTO 40" : PRINT #1; "40 PRINT 7" : CLOSE #1
+basic renum dh0:p.bas 100 5
+type dh0:p.bas
+basic dh0:p.bas
+basic BEEP 50, 440 : PRINT "bip"
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "BASIC RENUM: exit status $status, expected 33"
+expect "^Renumbered: dh0:p.bas (2 lines, 100 5; the old one is dh0:p.bas.old)"
+expect "^100 GOTO 105"
+expect "^105 PRINT 7"
+expect "^7$"
+expect "^bip"
+
+# Steps 759 (SPELL), 761 (SHEET, CSV with formulas), 577 (OFFLINE).
+fresh_disk
+input='basic OPEN_NEW #1, "DH0:t.txt" : PRINT #1; "Neznam zasto, ali" : PRINT #1; "teh podpis je tu." : CLOSE #1
+spell dh0:t.txt fix
+type dh0:t.txt
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "SPELL: exit status $status, expected 33"
+expect "^  line 1: Neznam → ne znam"
+expect "^  line 2: podpis → potpis"
+expect "^Spelling: mistakes 4"
+expect "^Fixed: dh0:t.txt"
+expect "^Ne znam zašto, ali"
+expect "^the potpis je tu."
+input='basic OPEN_NEW #1, "DH0:r.csv" : PRINT #1; "Stavka;Cena;Kom" : PRINT #1; "Hleb;65,50;2" : PRINT #1; "Mleko;139;1" : CLOSE #1
+basic OPEN #1, "DH0:r.csv" FOR APPEND : PRINT #1; "Ukupno;=B2*C2+B3*C3;=SUM(C2:C3)" : CLOSE #1
+sheet dh0:r.csv
+endcli
+'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "SHEET: exit status $status, expected 33"
+expect "^     A      B     C"
+expect "^  2  Hleb   65,50   2"
+expect "^  4  Ukupno   270   3"
+input='offline 0-0
+offline on
+ntp
+ping
+offline off
+offline
+endcli
+'
+boot "neo.shell"
+input=""
+read_only_disk
+[ "$status" -eq 33 ] || fail "OFFLINE: exit status $status, expected 33"
+expect "^Saved offline=on to ENVARC:"
+expect "^Offline day: the network rests"
+expect "^Saved offline=off to ENVARC:"
+expect "^Offline day: off now"
 
 # 9. Switching off through ACPI when Neo DOS ends.
 # BOOTLOG shows the kernel's messages first (as a word search and as

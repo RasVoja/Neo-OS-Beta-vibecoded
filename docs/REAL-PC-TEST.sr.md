@@ -605,6 +605,37 @@ Ponesi USB stik formatiran u Windows-u (FAT32 ili exFAT, bez ičega što ti treb
 
 Isto kao lista: 1) uključen stik se vidi kao USB0:; 2) DIR i TYPE na njemu; 3) COPY u novu fasciklu, čisto na Windows-u; 4) GRAB USB0; 5) RECORD 5 USB0; 6) DISMOUNT i izvlačenje; 7) MOUNT pokazuje diskove, DH1: i NVMe redove (slika); 8) kopiranje fajla sa Windows particije; 9) NET na Intel čipu; 10) GFX EDID; 11) Pomoć › Neo Kit; 12) KIT; 13) VRAM, DISK i munja na Meraču; 14) Neo › Diskovi i stikovi.
 
+## 4bz. USB zvuk, testiranje sa beleškama na stiku, slika ekrana tasterom, Dijanina dobrodošlica i odjava, kalendar, energija, Dan bez mreže, pravopis, tablica, Neo BASIC (18. decembar 2026, koraci 689, 691, 898, 899, 900, 274, 218, 215, 578, 579, 577, 759, 761, 258, 260, 263, 264, 265, 503, 235)
+
+Pokreni instalirani Neo osvežen novim fajlovima (INSTALL UPDATE ili Neo meni › Osveži Neo sa fleša). Prvo uključi USB stik FAT32 ili exFAT: tamo idu rezultati i slike. USB zvuk ploče (Realtek ALC1220-VB na WRX80) ili bilo koje USB slušalice neka budu uključeni kao inače. Traje oko 25 minuta. **Zapiši BitLocker ključ za oporavak pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | `USB`, pa `SOUND` | Red *USB sound (USB Audio Class, played by Neo: step 689)* za zvučni uređaj; `SOUND` imenuje USB kartu sa UAC 1 ili 2, kanalima, bitovima i frekvencijom; slika oba |
+| 2 | `SOUND TEST`, `SOUND TEST LEFT`, `FRULA` | Čuješ zvonce, pa samo levu stranu, pa frulu, sa USB zvuka; ako ne: `SOUND WHY` i `BOOTLOG usb` (slika) |
+| 3 | `TALAS OPEN samples:rege-ritam-75.wav`, pa `TALAS PLAY` | Ritam svira preko USB zvuka |
+| 4 | `TESTER KRENI`: P, F sa komentarom, S, pa Q | Zadatak po zadatak, komentar ostaje; na kraju *Written to USB0:tester-results.txt* i *.md*; otvori TXT na Windows-u: red po zadatku sa tvojom beleškom i zbirom |
+| 5 | `TESTER PASS 3 radi`, `TESTER NOTE 4 nisam stigao`, `TESTER EXPORT` | *Note for 4: ...*; fajlovi na stiku osveženi |
+| 6 | Pritisni **Win+Shift+P** na stolu | Dijana kaže gde je slika: *USB0:t/grab-NNN.bmp*; na Windows-u se BMP otvara i pokazuje sto |
+| 7 | **Win+Shift+R**, sačekaj 10 s, pa opet **Win+Shift+R** | Snimanje počinje, pa staje; kadrovi su na stiku |
+| 8 | `GRAB TO DH0`, Win+Shift+P, `GRAB TO AUTO` | Dok je podešeno, slika ide u DH0:t/; AUTO opet prvo bira USB0: |
+| 9 | Restartuj Neo | Na startu Dijanina dobrodošlica dve sekunde (*Dobar dan! Dijana te čeka.* po satu); prvi prozor kaže *Zdravo! Ja sam Dijana...* sa tasterima, nema više reči o jezgru |
+| 10 | Neo meni › *Odjavi se…* (ili `ODJAVA`) | *Odjavljuješ se. Vidimo se!* sa Dijanom, pa ekran za zaključavanje; Enter (ili tvoj PIN) otvara i Dijana opet pozdravlja |
+| 11 | `GOODBYE OFF`, restart, pa `GOODBYE ON` | Dok je isključeno nema dobrodošlice; vraća se kad je uključeno |
+| 12 | `KALENDAR`, `KALENDAR GODINA`, `PRAZNICI 2027` | Ovaj mesec, danas u zagradama, praznici sa zvezdicom, radni dani; godina sa radnim danima po mesecu; pravoslavni Vaskrs 2027. 2. maja, Praznik rada pomeren na 4. maj |
+| 13 | `ENERGIJA`, pa `ENERGIJA CENA 9,5` i `ENERGIJA 5` | Na Threadripper-u: *The processor draws now: NN.N W (AMD RAPL...)* (SR: *Procesor sada troši*) i cena meseca po tvojoj ceni; slika |
+| 14 | `BEZMREZE ON`, `NTP`, `NOTIFY zdravo`, `BEZMREZE OFF` | NTP čeka (*Dan bez mreže: mreža odmara*), NOTIFY ćuti; posle OFF oba rade |
+| 15 | Napiši tekst sa *neznam* i *predpostavka* (WRITE ili fajl na stiku), `PRAVOPIS <fajl>`, pa `PRAVOPIS <fajl> ISPRAVI` | Obe greške nađene sa ispravnim oblikom; fajl ispravljen, stari kao .old |
+| 16 | CSV iz Excel-a sa `;` i ćelijom `=SUM(B2:B4)` na stiku, `TABLICA usb0:<fajl>.csv` | Tabela sa zbirom do pare; `TABLICA ... SAVE usb0:out.csv` se otvara u Excel-u sa vrednostima |
+| 17 | `BASIC DIM A(3) : A(2) = 5 : MAT PRINT A`, `BASIC BEEP 300, 440` | *0 0 5 0*; kratak pisak sa USB zvuka |
+| 18 | Neo BASIC program na stiku sa `DEFine PROCedure`, `REPeat ... EXIT`, `OPEN_NEW #1` i `PRINT #1`; pa `BASIC RENUM usb0:<fajl> 100 10` | Radi i piše svoj fajl; RENUM ga prenumeriše i menja GOTO brojeve |
+| 19 | `DIR DH0: > usb0:dir.txt`, `DIR DH0: \| GREP s`, `ISECCI` | Spisak u fajlu, filtrirani redovi, poslednji isečci |
+| 20 | `DISC MOUNT <.iso na stiku>`, `DIR CD0:`, `EJECT` | Slika diska kao CD0:, njeni fajlovi, pa izbačena |
+| 21 | Meni za start instaliranog diska | Novi red *Neo, profil Minimum (kad start ne uspe)* |
+| 22 | `STARTUP` | Svaka start skripta sa *ran, N ms* (SR *pokrenuta, N ms*) |
+
+Isto kao spisak: 1) USB zvuk nađen; 2) zvonce, levo, frula; 3) Talas na USB-u; 4) TESTER KRENI na stik; 5) PASS, NOTE, EXPORT; 6) Win+Shift+P; 7) Win+Shift+R; 8) GRAB TO; 9) dobrodošlica na startu; 10) Odjava; 11) GOODBYE OFF; 12) kalendar; 13) energija; 14) Dan bez mreže; 15) pravopis; 16) tablica; 17) nizovi i BEEP; 18) procedure, fajlovi, RENUM; 19) > i |, ISECCI; 20) CD0:; 21) Minimum u meniju za start; 22) vreme start skripti.
+
 ## 4by. Zaštita stranica, nivo računara, Neo Zen, redovi na startu, čišćenje, uskršnja jaja, Neo BASIC (17. decembar 2026, koraci 497, 498, 500, 501, 503, 401 do 404, 408, 390, 391, 840, 417, 585, 273, 235, 255, 259, 261)
 
 Pokreni instalirani Neo osvežen novim fajlovima. Traje oko 15 minuta.

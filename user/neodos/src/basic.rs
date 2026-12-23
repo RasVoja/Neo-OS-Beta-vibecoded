@@ -111,7 +111,25 @@ impl neo_basic::Host for DosHost<'_> {
         let off = crate::nettools::offset(utc).map_or(0, |o| o.0);
         utc.saturating_add_signed(off)
     }
+
+    /// BEEP (step 264): a soft square tone through kernel call 40 (24 kHz
+    /// mono, HD Audio or USB sound).
+    fn beep(&mut self, ms: i64, hz: i64) {
+        let clip = unsafe { &mut *core::ptr::addr_of_mut!(TONE) };
+        let n = (24 * ms as usize).min(clip.len() / 2);
+        let half = (12_000 / hz.max(1)) as usize;
+        for k in 0..n {
+            // Square wave at a quarter of full scale, with 5 ms edges.
+            let edge = (k.min(n - k) as i32 * 4000 / 120).min(4000) as i16;
+            let v: i16 = if (k / half.max(1)) % 2 == 0 { edge } else { -edge };
+            clip[2 * k..2 * k + 2].copy_from_slice(&v.to_le_bytes());
+        }
+        let _ = neo_rt::hardware(crate::KEYBOARD, 40, &mut clip[..2 * n]);
+    }
 }
+
+/// BEEP's tone: one second at 24 kHz.
+static mut TONE: [u8; 48_000] = [0; 48_000];
 
 static mut PROGRAM: [u8; 8192] = [0; 8192];
 /// Step 260: a channel's file while PRINT # adds to it (name, then contents).
@@ -127,6 +145,12 @@ pub fn basic(shell: &mut Shell, hist: &History, arg: &str, depth: u8) {
                 "Neo BASIC (neo-basic.library): BASIC <file> runs a program, BASIC <statements> one line, BASIC LIST <file> shows it. Example: BASIC FOR I=1 TO 3: PRINT I: NEXT"
             )
         );
+        return;
+    }
+    // RENUM <file> [start] [step] (step 265): the program numbered anew.
+    let mut words = arg.split_whitespace();
+    if words.next().is_some_and(|w| w.eq_ignore_ascii_case("renum")) {
+        renum(shell, words.next().unwrap_or(""), words.next(), words.next());
         return;
     }
     // A file when the word names one, otherwise the line itself.
@@ -269,3 +293,46 @@ static mut MACHINE: neo_basic::Basic<'static> = neo_basic::Basic::empty();
 static mut BUSY: bool = false;
 /// A one-line program, apart from the shell's own line.
 static mut LINE: [u8; 160] = [0; 160];
+
+/// BASIC RENUM <file> [start] [step] (step 265): line numbers anew, the
+/// jumps changed with them; the old program stays as <file>.old.
+fn renum(shell: &mut Shell, file: &str, start: Option<&str>, step: Option<&str>) {
+    if file.is_empty() {
+        println!("BASIC RENUM <file> [start] [step]  (10 10)");
+        return;
+    }
+    let start = start.and_then(|v| v.parse().ok()).unwrap_or(10u32);
+    let step = step.and_then(|v| v.parse().ok()).unwrap_or(10u32).max(1);
+    let buf = unsafe { &mut *core::ptr::addr_of_mut!(PROGRAM) };
+    let Some(n) = shell.read_all(file, buf) else {
+        crate::no_file(file);
+        return;
+    };
+    let out = unsafe { &mut *core::ptr::addr_of_mut!(RENUM_OUT) };
+    let text = core::str::from_utf8(&buf[..n]).unwrap_or("");
+    match neo_basic::renum(text, start, step, out) {
+        Ok(m) => {
+            let mut old = crate::Txt::new();
+            old.push(file);
+            old.push(".old");
+            shell.put(old.as_str(), &buf[..n]);
+            if shell.put(file, &out[..m]) {
+                let lines = out[..m].iter().filter(|&&b| b == b'\n').count();
+                println!(
+                    "{} {} ({} {}, {} {}; {} {}.old)",
+                    tr("Prenumerisano:", "Renumbered:"),
+                    file,
+                    lines,
+                    tr("redova", "lines"),
+                    start,
+                    step,
+                    tr("staro je u", "the old one is"),
+                    file
+                );
+            }
+        }
+        Err(e) => println!("BASIC RENUM: {}", e),
+    }
+}
+
+static mut RENUM_OUT: [u8; 8192] = [0; 8192];

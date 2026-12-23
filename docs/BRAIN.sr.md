@@ -272,3 +272,79 @@ Pouka: lični meniji u Office 2000 (Microsoft, 1999) pomerali su stavke bez pita
 Ukupno **5,5 č-m**, sve 1.1. Srpski ugao: prozor za pristanak i strana po programu na jednostavnom srpskom, latinica i ćirilica; porodica na jednom računaru (roditelji i deca) je prvi primer u Pomoći.
 
 Izvori za telefon: [Redmi Turbo 5 Max (GSMArena)](https://www.gsmarena.com/redmi_turbo_5_max-14453.php), [Syncthing-Fork (F-Droid)](https://f-droid.org/en/packages/com.github.catfriend1.syncthingfork), [KDE Connect za iPhone (App Store)](https://apps.apple.com/us/app/kde-connect/id1580245991).
+
+## 17. Dozvole i privatnost (18. decembar 2026)
+
+Vlasnik je potvrdio (18. decembar 2026): Mozak čuva lične podatke, pa dobija čvrsta pravila privatnosti. Pravila važe za svaki već planirani korak Mozga (816, 822, 895 do 897) i za svaki budući. Nema novog broja koraka: pravila nose 816 (jezgro), 822 (šifrovanje), 896 (izvoz) i 897 (opcije po programu). Samo dokumentacija, ništa nije kodirano.
+
+**Mozak nikad ne šalje podatke za marketing, reklame ili profilisanje.** Ni nama, ni bilo kome. Nema telemetrije iz Mozga, nema ID-a za reklame, nema „anonimne statistike”. Ovo pravilo nema prekidač.
+
+### Pravila
+
+| # | Pravilo | Šta znači u praksi | Inspirisano |
+|---|---|---|---|
+| 1 | **Samo lokalno** | Mozak živi samo na tvom računaru (`BRAIN:`). Nema oblaka, naloga, servera ni prijave. Usklađivanje sa tvojim uređajima (odeljak 6) ide od uređaja do uređaja i isključeno je dok ga ne uključiš | Syncthing (2013); local-first software (Ink & Switch, 2019) |
+| 2 | **Dozvola po programu, za svaku stvar** | Program ne dobija „Mozak”. Traži jednu određenu stvar (na primer *tvoj nivo u tabelama*, *tvoje radno vreme*, *tvoje reči za prevod*). Prozor na jednostavnom jeziku: **Dozvoli jednom / Dok je program otvoren / Uvek / Ne dozvoli**. Podrazumevano je *Ne dozvoli*. U Dečjoj sobi potvrđuje i odrasli (kao u 743 i 895) | Dozvole tokom rada (Android 6.0, 2015); jednokratne dozvole (Android 11, 2020) |
+| 3 | **Sažeti odgovori, ne sirovi podaci** | Program dobija odgovor, ne zapise iza njega: „nivo: početnik”, ne tvoju istoriju; „obično radi 9-17”, ne svako prijavljivanje. Program nikad ne čita graf Mozga direktno, samo kroz pitanja `neo-brain.library` | Približna lokacija (Apple iOS 14, 2020; Android 12, 2021) |
+| 4 | **Dnevnik pristupa** | Svako pitanje se zapisuje: koji program je pitao, šta, kada i koliko često, i da li je dozvoljeno. Podešavanja › Mozak › Ko je pitao (padajući meni Podešavanja › Mozak › Ko je pitao), Neo DOS `BRAIN LOG`, Neo BASIC čita isti dnevnik. Neobično pitanje (mnogo pitanja, noću, od programa koji retko koristiš) se označava | App Privacy Report (Apple iOS 15.2, 2021); Privacy Dashboard (Android 12, 2021) |
+| 5 | **Poništi i zaboravi** | Svaka dozvola se povlači jednim klikom, a svako sećanje može da se zaboravi (*Zaboravi ovo*, odeljak 1). **Zaboravi zaista briše** (iz grafa, iz indeksa pretrage i, pri sledećoj rezervnoj kopiji, iz kopija). Pre brisanja Neo nudi da **izveze** ono što se briše, da se ništa ne izgubi greškom. Neo DOS `BRAIN DENY <program>`, `BRAIN FORGET` | Pravo na brisanje (GDPR član 17, EU, 2016); prenosivost podataka (GDPR član 20) |
+| 6 | **Šifrovano na disku, tvojom lozinkom** | Mozak je na disku uvek šifrovan (822: XChaCha20-Poly1305, Argon2id). Ključ ne može da se otvori **bez tvoje lozinke**; TPM može da doda drugu bravu, a fraza za oporavak je put nazad, ali nijedno ne zamenjuje lozinku. Ukraden disk ili fajl je beskoristan | FileVault (Mac OS X 10.3, 2003); LUKS (Linux, 2004) |
+| 7 | **Izvoz samo uz lozinku** | Nijedan izvoz, rezervna kopija ili deljenje ne napušta računar nešifrovano. Svaki izvoz traži lozinku koju biraš (896) i upozorava da je čuvaš na 3 mesta | Izvoz zaštićen lozinkom (Bitwarden, 2020-ih) |
+| 8 | **Jasna oznaka za svaki program** | Riznica i strana *Mozak…* svakog programa (897) pokazuju kratku oznaku: šta program sme da pita Mozak i šta je do sada pitao | App Privacy oznake (Apple, iOS 14.3, 2020) |
+| 9 | **Nikad marketing** | Ništa iz Mozga se ne koristi za reklame, ponude ili profile, ni u Neu ni van njega. Program koji pokuša da pošalje odgovore Mozga van računara se zaustavlja i prikazuje u dnevniku | App Tracking Transparency (Apple iOS 14.5, 2021) |
+
+Srpski ugao: prozori i oznake na jednostavnom srpskom, latinica i ćirilica; pravila prate srpski *Zakon o zaštiti podataka o ličnosti* (2018, po uzoru na GDPR), a Pomoć ih objašnjava na primeru porodice koja deli jedan računar.
+
+Veličina: pravila ulaze u 816, 822, 896 i 897. Ako se pri kodiranju pokaže da prozor za dozvole i dnevnik pristupa traže više nego što ti koraci daju, procena je oko **+1 do +1,5 č-m** u 1.1, odlučuje se pri kodiranju.
+
+## 18. Još primena Mozga (koraci 901 do 918, usvojeno 18. decembra 2026)
+
+Vlasnik je pitao (18. decembar 2026): *„Ako imaš još primena mozga, sada je vreme.”* Predlozi P1 do P18 su prvo dati bez brojeva; vlasnik je istog dana odgovorio **„Sve”**, pa su svi usvojeni kao koraci 901 do 918 (tabela *Koraci* ispod) i upisani u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Svaki predlog prati pravila iz odeljka 17 (lokalno, dozvola za svaku stvar, dnevnik, zaboravi) i moto *„Uči sa tobom, ne umesto tebe.”*
+
+| # | Ideja | Šta radi | Verzija (predlog) | Zašto | Inspirisano |
+|---|---|---|---|---|---|
+| P1 | **Nastavi moj projekat** | Pamti koji fajlovi, prozori i programi pripadaju projektu i otvara ih zajedno, tamo gde si stao („Nastavi: pesma *Legalize It*”) | 1.1 | Koristi snimke stanja iz 697-699 i graf Mozga; štedi vreme svaki dan | Resume (Apple, Mac OS X 10.7, 2011) |
+| P2 | **Pamćenje muzičkog studija** | U Gramofonu/Talasu i mini DAW-u (885-888) pamti tvoje šablone, omiljene semplove, lance efekata i BPM navike; nudi „tvoj uobičajeni lanac za vokal” | 1.1 | Vlasnik pravi muziku; uklapa se u programe Produkcije bez modela | Ableton Live šabloni (2001) |
+| P3 | **Mapa veština po programu** | Pokazuje šta već znaš u svakom programu i nudi sledeću funkciju za učenje, uz *Pokaži mi* (818) | 1.1 | Učenje umesto zavisnosti; koristi nivo po predmetu iz 820 | Khan Academy mastery (2010-ih) |
+| P4 | **Pamćenje pristupačnosti** | Pamti veličinu slova, kontrast, brzinu govora i veličinu pokazivača koji ti trebaju i primenjuje ih u svakom programu i na svakom Neu na koji pređeš | 1.1 | Nadovezuje se na ACCESS (150-154) i izvoz (896) | Accessibility Wizard (Windows 98, 1998) |
+| P5 | **Moje reči: pisanje i prevod** | Pamti tvoje tipfelere, termine i pismo (latinica/ćirilica); Quill i prevodilac koriste tvoje izbore | 1.1 | Prevod i pisanje su bolji sa tvojim rečnikom, bez modela | OmegaT prevodilačka memorija (2002); AutoCorrect (Word 6.0, 1993) |
+| P6 | **Kućni papiri i računi** | Prepoznaje račune koji se ponavljaju u skenovima i beleškama (Infostan, EPS, telefon) i podseća pre roka; čita IPS QR kod | 1.1 | Prava svakodnevna pomoć; sve lokalno, bez pristupa banci | Podsetnici za račune (Microsoft Money, 1990-ih); IPS QR kod (Narodna banka Srbije, 2020-ih) |
+| P7 | **Porodični kalendar sa slavom i rođendanima** | Jedan porodični kalendar kroz profile (uz pristanak), pravoslavni praznici, slava, imendani, školski raspored | 1.1 | Srpski ugao; koristi profile (895) i CalDAV usklađivanje (823) | Cozi porodični organizator (2005) |
+| P8 | **Šta je normalno za moj PC** | Uči uobičajeno vreme pokretanja, temperature i brzinu diska i javlja kad se nešto promeni („disk je sporiji od utorka”) | 1.1 | Uklapa se u Domara i IOSTAT; uopšte nema ličnih podataka | Reliability Monitor (Windows Vista, 2007) |
+| P9 | **Čuvar privatnosti** | Prati dnevnik pristupa (odeljak 17) i upozorava kad program pita neobično (mnogo pitanja, noću, posle ažuriranja) | 1.1 | Pravila privatnosti postaju aktivna, ne samo napisana | Little Snitch (macOS, 2003) |
+| P10 | **Neo BASIC trener** | Pamti koje komande znaš i objašnjava greške na tvom nivou; nudi sledeću komandu | 1.1 | Ceo Neo BASIC je u 1.0; trener ga pretvara u alat za učenje dece i odraslih | Scratch (MIT, 2007) |
+| P11 | **Planer za ispite i učenje** | Iz školskog rasporeda i datuma kontrolnog planira kratka ponavljanja (Leitner, 820) dan po dan | 1.1 | Neo škola i koraci za kameru/obrazovanje (738-747) | Anki (2006) |
+| P12 | **Nađi kako pamtim** | Pretraga po kontekstu: „dokument koji sam pisao prošle nedelje dok su bile otvorene slike sa Kopaonika”; slobodne rečenice u 1.2 | 1.1 (graf), 1.2 (slobodan tekst) | Graf već zna kada i sa čim si radio | Lifestreams (Yale, 1996); Spotlight (Mac OS X 10.4, 2005) |
+| P13 | **Veze znanja** | Povezuje tvoje beleške sa člancima u Biblioteci znanja (Kiwix, 748-749) i pokazuje „i ti si pisao o ovome” | 1.1 | Oflajn Vikipedija postaje deo tvoje mape | Memex (Vannevar Bush, 1945) |
+| P14 | **Jednostavan režim za starije** | Pamti koje korake osoba ponavlja i nudi veliki, miran ekran „mojih 5 stvari”; strpljivo ponavlja uputstva | 1.1 | „OS sa ljudskim licem” i za bake i deke | Assistive Access (Apple, iOS 17, 2023) |
+| P15 | **Igre na tvom nivou** | Neo igre i šah pamte tvoj nivo i prilagođavaju težinu, a posle partije pokazuju šta je moglo bolje | 1.2 | Filozofija šahovskog trenera iz odeljka 3, u igri | Dinamička težina (Resident Evil 4, 2005) |
+| P16 | **Glasovne beleške u čvorove** | Govoriš, whisper.cpp zapisuje oflajn, Mozak to stavlja na tablu kao belešku sa vezama | 1.2 | Traži sloj govora (668-672) | whisper.cpp (2022) |
+| P17 | **Lica i mesta na slikama** | Grupiše slike po mestu (iz EXIF-a, 1.1) i po licu (lokalni model, 1.2), samo posle izričite dozvole, nikad se ne deli | 1.1 mesta, 1.2 lica | Lica su najosetljiviji podaci: samo lokalno, podrazumevano isključeno | People album (Apple Photos, 2016) |
+| P18 | **Digitalno nasleđe** | Biraš osobu od poverenja koja može da otvori izvoz tvog Mozga ako ti se nešto desi (zapečaćeno, uz period čekanja) | 1.2 | Tvoje pamćenje ne treba da se izgubi, ni da se otvori bez tvoje volje | Legacy Contact (Apple iOS 15.2, 2021); Inactive Account Manager (Google, 2013) |
+
+Redosled kodiranja: prvo 909 (P9) i 901 (P1), pa 902, 904, 905, 908 (P2, P4, P5, P8); koraci za 1.2 čekaju sloj govora (668-672).
+
+### Koraci
+
+| Korak | Predlog | Verzija | Procena |
+|---|---|---|---|
+| 901 | P1 | 1.1 | 1,5 č-m |
+| 902 | P2 | 1.1 | 1,5 č-m |
+| 903 | P3 | 1.1 | 1 č-m |
+| 904 | P4 | 1.1 | 1 č-m |
+| 905 | P5 | 1.1 | 1,5 č-m |
+| 906 | P6 | 1.1 | 2 č-m |
+| 907 | P7 | 1.1 | 1,5 č-m |
+| 908 | P8 | 1.1 | 1 č-m |
+| 909 | P9 | 1.1 | 1 č-m |
+| 910 | P10 | 1.1 | 1,5 č-m |
+| 911 | P11 | 1.1 | 1 č-m |
+| 912 | P12 | 1.1 + 1.2 | 2,5 č-m |
+| 913 | P13 | 1.1 | 1 č-m |
+| 914 | P14 | 1.1 | 1,5 č-m |
+| 915 | P15 | 1.2 | 1,5 č-m |
+| 916 | P16 | 1.2 | 1 č-m |
+| 917 | P17 | 1.1 + 1.2 | 3 č-m |
+| 918 | P18 | 1.2 | 1,5 č-m |
+
+Ukupno **26,5 č-m**: 1.1 = **19,5**, 1.2 = **7**. Svaki korak ima stavku u padajućem meniju i Neo DOS komandu (pravilo DOS / GUI / BASIC) i prati pravila iz odeljka 17. Opisi i „Inspirisano” su u tabeli iznad i u ROADMAP-u.

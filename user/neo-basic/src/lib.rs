@@ -40,6 +40,8 @@ pub trait Host {
     fn now(&mut self) -> u64 {
         0
     }
+    /// `BEEP ms[, hz]` (step 264): a tone; nothing where there is no sound.
+    fn beep(&mut self, _ms: i64, _hz: i64) {}
     /// Step 260: reads `path` (a Neo DOS path) from byte `offset` into
     /// `buf`: bytes read, or a negative `FILE_*` code.
     fn file_read(&mut self, _path: &str, _offset: u64, _buf: &mut [u8]) -> i64 {
@@ -228,6 +230,7 @@ impl Error {
             "bad argument" => "loš argument",
             "not found" => "nema tog fajla",
             "already exists" => "fajl već postoji",
+            "no DIM" => "niz nije napravljen (DIM)",
             "channel not open" => "kanal nije otvoren",
             "bad channel" => "loš kanal (od #1 do #7)",
             "end of file" => "kraj fajla",
@@ -840,6 +843,12 @@ impl<'p> Basic<'p> {
         }
         if let Some(q) = self.kw(p, end, "DIM") {
             return self.dim(host, q, end).map(Flow::Next);
+        }
+        if let Some(q) = self.kw(p, end, "BEEP") {
+            return self.beep(host, q, end).map(Flow::Next);
+        }
+        if let Some(q) = self.kw(p, end, "MAT") {
+            return self.mat(host, q, end).map(Flow::Next);
         }
         let p = self.kw(p, end, "LET").unwrap_or(p);
         let (var, p) = self.var(p, end)?;
@@ -1503,6 +1512,51 @@ impl<'p> Basic<'p> {
             }
             p = r + 1;
         }
+    }
+
+    /// Step 264: `BEEP ms[, hz]`, 880 Hz when no pitch is given.
+    #[inline(never)]
+    fn beep(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let (ms, q) = self.expr(host, p, end)?;
+        let q = self.ws(q, end);
+        let (hz, q) = if q < end && self.src[q] == b',' {
+            let (h, q) = self.expr(host, q + 1, end)?;
+            (num(h)?, q)
+        } else {
+            (880, q)
+        };
+        host.beep(num(ms)?.clamp(10, 1000), hz.clamp(40, 8000));
+        Ok(q)
+    }
+
+    /// Step 263 (first part): `MAT PRINT a` shows a number array (a row
+    /// per line when it has two sizes), `MAT a = <number>` fills it.
+    #[inline(never)]
+    fn mat(&mut self, host: &mut dyn Host, p: usize, end: usize) -> R<usize> {
+        let show = self.kw(p, end, "PRINT");
+        let (var, q) = self.var(show.unwrap_or(p), end)?;
+        if var.1 {
+            return Err("type mismatch");
+        }
+        let k = self.array(var).ok_or("no DIM")?;
+        let (_, _, base, d1, d2) = self.arrs[k];
+        let count = d1 * d2.max(1);
+        if show.is_some() {
+            let row = if d2 > 0 { d2 } else { count };
+            for i in 0..count {
+                let mut b = [0u8; 24];
+                host.print(dec(self.anums[base + i], &mut b));
+                host.print(if (i + 1) % row == 0 { "\n" } else { " " });
+            }
+            return Ok(q);
+        }
+        let q = self.ws(q, end);
+        if q >= end || self.src[q] != b'=' {
+            return Err("syntax error");
+        }
+        let (v, q) = self.expr(host, q + 1, end)?;
+        self.anums[base..base + count].fill(num(v)?);
+        Ok(q)
     }
 
     /// A number variable's index, if the program has that name (nothing
@@ -2372,6 +2426,18 @@ impl<'p> Basic<'p> {
         }
         let (v, q) = self.expr(host, q + 1, end)?;
         let Val::Str(path) = v else { return Err("type mismatch") };
+        // Microsoft BASIC's `OPEN #n, f$ FOR INPUT | OUTPUT | APPEND` too
+        // (round 6): reads, makes or empties, adds to the end.
+        let (kind, q) = match self.kw(q, end, "FOR") {
+            Some(r) => match [("INPUT", 0), ("OUTPUT", 2), ("APPEND", 3)]
+                .iter()
+                .find_map(|&(w, k)| Some((k, self.kw(r, end, w)?)))
+            {
+                Some(f) => f,
+                None => return Err("syntax error"),
+            },
+            None => (kind, q),
+        };
         self.open_at(host, kind, c, path)?;
         Ok(q)
     }
@@ -3101,7 +3167,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 62] = [
+const WORDS: [&str; 64] = [
     "PRINT",
     "LET",
     "IF",
@@ -3136,6 +3202,8 @@ const WORDS: [&str; 62] = [
     "ENDPROC",
     "INPUT",
     "DIM",
+    "MAT",
+    "BEEP",
     "DATA",
     "READ",
     "RESTORE",
@@ -3691,6 +3759,121 @@ fn using(host: &mut dyn Host, tpl: &str, vals: &[Val], marks: Marks) -> R<()> {
 }
 
 /// A number as text.
+/// Step 265: `BASIC RENUM`: the program numbered anew from `start` by
+/// `step`, the numbers after GOTO, GOSUB, THEN and RESUME changed with
+/// it (a REM or `'` comment is left as it is). The new text goes to `out`.
+pub fn renum(src: &str, start: u32, step: u32, out: &mut [u8]) -> Result<usize, &'static str> {
+    let mut lines = [(0u32, 0usize, 0usize); LINES];
+    let count = split_lines(src, &mut lines).ok_or("program too long")?;
+    let s = src.as_bytes();
+    let new_of =
+        |old: i64| (0..count).find(|&i| lines[i].0 as i64 == old).map(|i| start as u64 + i as u64 * step as u64);
+    let mut n = 0;
+    let mut put = |s: &[u8]| -> Result<(), &'static str> {
+        if n + s.len() > out.len() {
+            return Err("program too long");
+        }
+        out[n..n + s.len()].copy_from_slice(s);
+        n += s.len();
+        Ok(())
+    };
+    for (at, &(_, body, end)) in lines[..count].iter().enumerate() {
+        let mut d = [0u8; 24];
+        put(dec((start as u64 + at as u64 * step as u64) as i64, &mut d).as_bytes())?;
+        put(b" ")?;
+        let mut p = ws_at(s, body, end);
+        let mut quote = false;
+        while p < end {
+            let c = s[p];
+            if c == b'"' {
+                quote = !quote;
+            }
+            if !quote
+                && (c == b'\'' || kw_at(s, p, end, "REM").is_some() && (p == body || !s[p - 1].is_ascii_alphanumeric()))
+            {
+                put(&s[p..end])?;
+                break;
+            }
+            let word = if quote || (p > body && s[p - 1].is_ascii_alphanumeric()) {
+                None
+            } else {
+                ["GOTO", "GOSUB", "THEN", "RESUME"].iter().find_map(|k| kw_at(s, p, end, k))
+            };
+            if let Some(q) = word {
+                put(&s[p..q])?;
+                let r = ws_at(s, q, end);
+                put(&s[q..r])?;
+                let mut e = r;
+                while e < end && s[e].is_ascii_digit() {
+                    e += 1;
+                }
+                if e > r {
+                    let old: i64 = core::str::from_utf8(&s[r..e]).ok().and_then(|t| t.parse().ok()).unwrap_or(-1);
+                    match new_of(old) {
+                        Some(v) => put(dec(v as i64, &mut d).as_bytes())?,
+                        None => put(&s[r..e])?,
+                    }
+                }
+                p = e;
+                continue;
+            }
+            put(&[c])?;
+            p += 1;
+        }
+        put(b"\n")?;
+    }
+    Ok(n)
+}
+
+/// The program's lines for RENUM: (number, where the statements start,
+/// end); a line without a number counts as its place in the program.
+fn split_lines(program: &str, lines: &mut [(u32, usize, usize); LINES]) -> Option<usize> {
+    let mut count = 0;
+    let mut at = 0;
+    for raw in program.split('\n') {
+        let start = at;
+        at += raw.len() + 1;
+        let line = raw.trim_end_matches('\r');
+        let trimmed = line.trim_start();
+        if trimmed.is_empty() {
+            continue;
+        }
+        if count == LINES {
+            return None;
+        }
+        let lead = line.len() - trimmed.len();
+        let digits = trimmed.bytes().take_while(u8::is_ascii_digit).count();
+        let (number, body) = if digits > 0 {
+            (trimmed[..digits].parse().unwrap_or(0), start + lead + digits)
+        } else {
+            (count as u32 + 1, start + lead)
+        };
+        lines[count] = (number, body, start + line.len());
+        count += 1;
+    }
+    Some(count)
+}
+
+fn ws_at(src: &[u8], mut p: usize, end: usize) -> usize {
+    while p < end && (src[p] == b' ' || src[p] == b'\t') {
+        p += 1;
+    }
+    p
+}
+
+fn kw_at(src: &[u8], p: usize, end: usize, k: &str) -> Option<usize> {
+    let p = ws_at(src, p, end);
+    let kb = k.as_bytes();
+    if p + kb.len() > end || !src[p..p + kb.len()].eq_ignore_ascii_case(kb) {
+        return None;
+    }
+    let after = p + kb.len();
+    if after < end && src[after].is_ascii_alphabetic() && kb[kb.len() - 1].is_ascii_alphabetic() {
+        return None;
+    }
+    Some(after)
+}
+
 fn dec(v: i64, buf: &mut [u8; 24]) -> &str {
     let neg = v < 0;
     let mut u = v.unsigned_abs();
@@ -3955,6 +4138,69 @@ mod tests {
                 -1
             }
         }
+    }
+
+    /// Round 6's tests (steps 258, 260, 263, 264, 265), on this machine.
+    #[test]
+    fn procedures_and_loops() {
+        let p = "DEFine PROCedure pozdrav\n PRINT \"Zdravo\"\nEND DEFine\nI = 0\nREPeat brojanje\n I = I + 1\n IF I > 3 THEN EXIT brojanje\n pozdrav\nEND REPeat brojanje\nPRINT \"kraj \"; I";
+        assert_eq!(run(p), "Zdravo\nZdravo\nZdravo\nkraj 4\n");
+        let q = "REP spolja\n REP unutra\n  N = N + 1\n  IF N = 2 THEN EXIT spolja\n END REP unutra\nEND REP spolja\nPRINT N";
+        assert_eq!(run(q), "2\n");
+    }
+
+    struct Beeps(String, i64);
+    impl Host for Beeps {
+        fn print(&mut self, text: &str) {
+            self.0.push_str(text);
+        }
+        fn dos(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn lux(&mut self, _: &str) -> i64 {
+            0
+        }
+        fn beep(&mut self, ms: i64, _: i64) {
+            self.1 += ms;
+        }
+    }
+
+    #[test]
+    fn channels_and_beep() {
+        let p = "OPEN_NEW #3, \"RAM:t.txt\"\nFOR I = 1 TO 3 : PRINT #3; \"red \"; I : NEXT\nCLOSE #3\nOPEN_IN #3, \"RAM:t.txt\"\nREPeat citaj\n IF EOF(#3) THEN EXIT citaj\n INPUT #3, A$\n PRINT A$\nEND REPeat citaj\nCLOSE #3";
+        let mut d = Disk(Default::default(), String::new());
+        Basic::new(p).unwrap().run(&mut d).unwrap();
+        assert_eq!(d.0["RAM:t.txt"], b"red 1\nred 2\nred 3\n");
+        assert_eq!(d.1, "red 1\nred 2\nred 3\n");
+        assert!(Basic::new("PRINT #2; 1").unwrap().run(&mut d).is_err());
+        let q = "OPEN #1, \"RAM:f\" FOR OUTPUT : PRINT #1; \"a\" : CLOSE\nOPEN #1, \"RAM:f\" FOR APPEND : PRINT #1; \"b\" : CLOSE\nOPEN #1, \"RAM:f\" FOR INPUT : INPUT #1, X$ : PRINT X$; EOF(1)";
+        Basic::new(q).unwrap().run(&mut d).unwrap();
+        assert_eq!(d.0["RAM:f"], b"a\nb\n");
+        assert!(d.1.ends_with("a0\n"));
+        assert!(Basic::new("OPEN #1, \"RAM:f\" FOR LUNCH").unwrap().run(&mut d).is_err());
+        let mut b = Beeps(String::new(), 0);
+        Basic::new("BEEP 100, 440 : BEEP 50").unwrap().run(&mut b).unwrap();
+        assert_eq!(b.1, 150);
+    }
+
+    #[test]
+    fn renumber() {
+        let p =
+            "5 PRINT \"GOTO 5\"\n7 IF A THEN 30\n9 GOSUB 30 : GOTO 7 ' GOTO 9\nPRINT 1\n30 ON ERROR GOTO 0 : RETURN";
+        let mut out = [0u8; 300];
+        let n = renum(p, 100, 10, &mut out).unwrap();
+        assert_eq!(
+            core::str::from_utf8(&out[..n]).unwrap(),
+            "100 PRINT \"GOTO 5\"\n110 IF A THEN 140\n120 GOSUB 140 : GOTO 110 ' GOTO 9\n130 PRINT 1\n140 ON ERROR GOTO 0 : RETURN\n"
+        );
+    }
+
+    #[test]
+    fn mat_arrays() {
+        let p = "DIM A(4), B(2)\nFOR I = 0 TO 4 : A(I) = I * I : NEXT\nPRINT A(3) + A(4)\nMAT B = 7\nMAT PRINT B\nMAT PRINT A";
+        assert_eq!(run(p), "25\n7 7 7\n0 1 4 9 16\n");
+        assert!(Basic::new("DIM A(2)\nPRINT A(3)").unwrap().run(&mut Out(String::new())).is_err());
+        assert_eq!(run("DIM M(1, 2)\nMAT M = 3\nM(1, 2) = 5\nMAT PRINT M"), "3 3 3\n3 3 5\n");
     }
 
     /// The disk, and answers typed at the questions.

@@ -51,6 +51,7 @@ mod delta;
 #[cfg(target_arch = "x86_64")]
 mod efi;
 mod elf;
+mod energy;
 mod exfat;
 mod fat;
 mod input;
@@ -79,6 +80,8 @@ mod syscall;
 mod thread_tests;
 #[cfg(target_arch = "x86_64")]
 mod usb;
+#[cfg(target_arch = "x86_64")]
+mod usbaudio;
 #[cfg(target_arch = "x86_64")]
 mod usbstore;
 mod virtio_blk;
