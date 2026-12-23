@@ -229,6 +229,7 @@ Inspired by: the SDL ports to AmigaOS 4 and MorphOS (2000s), Haiku's native game
 5. Warblade Neo only with a licence.
 6. Strategy shelf: Freeciv and OpenTTD, then UFO: Alien Invasion, FreeOrion and Widelands, then OpenXcom ("Defenders") with *Bring your game files*; the LTDFM soundtrack pack only after a written agreement.
 7. Version 1.1: native Neo ports of the Open Games Pack (steps 566 to 571).
+8. Version 1.3: Neo's own games made in Neo BASIC and Rust (Dijana's Trail, Forest Bane, Sputnik 89), steps 924 to 940 ([ROADMAP-1.3.md](ROADMAP-1.3.md)).
 
 Games use the same help rules as other programs ([HELP.md](HELP.md)): the simple name, the "based on" line, and a first page of "How to play".
 
